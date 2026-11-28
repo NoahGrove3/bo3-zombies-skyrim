@@ -230,7 +230,7 @@ namespace coa
 		void             CallHerald();        // the Herald quest: fog rolls in and Grimmvar rises
 		void             CrumbleNear(const RE::NiPoint3& a_at, float a_radius);  // a freed city: its undead fall
 		void             LiftWave(const RE::NiPoint3& a_from);
-		void             UndeadNear(const RE::NiPoint3& a_from, float a_range, std::vector<std::array<float, 4>>& a_out);  // (dx, dy, dist, 1 boss/champion)  // the curse lifted: a wave of light from the shrine strikes the dead down
+		void             UndeadNear(const RE::NiPoint3& a_from, float a_range, std::vector<std::array<float, 5>>& a_out);  // (dx, dy, dist, 1 boss/champion, its form id's bits)  // the curse lifted: a wave of light from the shrine strikes the dead down
 		void             NetFill(Net::State& a_state);  // host: the night as the party should see it
 		// for the new dead (Undead.cpp): a telegraphed blow on the ground, a hit on the player, one more risen
 		void             Hazard(const RE::NiPoint3& a_at, float a_delay, float a_radius, float a_share, std::string_view a_look, bool a_stagger);
@@ -1301,7 +1301,7 @@ namespace coa
 			std::string objLabel;
 			float       objAng{ 0 };  // the objective's bearing from you (radians, 0 north, clockwise)
 			// the compass (The Curse of Alduin's own, over Skyrim's hidden one): which way you face, and what lies around you
-			struct CompassMark { float ang, dist; int kind; std::string label; int icon = -1; bool known = true; };  // icon: the map marker type (its map icon)  // kind: 1 rite, 2 shrine, 3 city, 4 town, 5 dungeon, 6 place, 7 friend, 8 undead, 9 boss
+			struct CompassMark { float ang, dist; int kind; std::string label; int icon = -1; bool known = true; float wx = 0, wy = 0; bool world = false; std::uint32_t id = 0; };  // icon: the map marker type (its map icon)  // kind: 1 rite, 2 shrine, 3 city, 4 town, 5 dungeon, 6 place, 7 friend, 8 undead, 9 boss
 			bool        compassOn{ false };
 			float       heading{ 0 };
 			float       shoutCd{ 0 };     // your shout's cooldown still to run (1 just shouted .. 0 ready), on the shout card
@@ -1309,6 +1309,8 @@ namespace coa
 			float       shoutLeft{ 0 };   // ... in seconds
 			std::string shoutName;        // the shout (or power) you have equipped - the shout card under the spell dock
 			std::vector<CompassMark> compass;
+			std::vector<CompassMark> compassDead;   // the dead round you, every frame (their places, not bearings)
+			float       meX{ 0 }, meY{ 0 };       // where you stand, every frame (the marks' bearings are worked out from it as drawn)
 			struct QuestMark { float x, y, dist; bool front; std::string label; };  // a quest's target on the screen (0..1), drawn in our style
 			std::vector<QuestMark> qmarks;
 			// the quests chosen in the journal (Skyrim's and the Echo Altar's rites alike), top left: name and open goals

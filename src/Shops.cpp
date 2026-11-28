@@ -1436,6 +1436,51 @@ namespace coa
 			}
 		}
 
+		// (Noah, Nov 28: "the Tablet of Mysteries should be a tablet logo on the compass and the map") the Tablet's own icon on the
+		// world map where it has come down - Skyrim's standing-stone slab (the Doomstone icon), named for it; it follows the Tablet
+		// from city to city and is hidden while none stands. (An X-marker underneath, not a map marker, so the Echo Altars' icon
+		// keeping never takes it for one of theirs.)
+		RE::ObjectRefHandle g_tabletMarker;
+		void EnsureTabletMarker(RE::PlayerCharacter* a_player)
+		{
+			auto* tb = Tablet::Town() >= 0 ? Shops::Placed(Tablet::Town(), 7) : nullptr;
+			auto  ref = g_tabletMarker.get();
+			if (!tb || tb->GetWorldspace() != a_player->GetWorldspace()) {
+				if (ref) {
+					if (auto* x = ref->extraList.GetByType<RE::ExtraMapMarker>(); x && x->mapData) x->mapData->flags.reset(RE::MapMarkerData::Flag::kVisible, RE::MapMarkerData::Flag::kCanTravelTo);
+				}
+				return;
+			}
+			auto* base = RE::TESForm::LookupByID<RE::TESBoundObject>(0x3B);  // XMarker
+			if (!base) return;
+			if (!ref) {
+				ref = tb->PlaceObjectAtMe(base, true);
+				if (!ref) return;
+				g_tabletMarker = ref->CreateRefHandle();
+			}
+			if (ref->GetPosition().GetDistance(tb->GetPosition()) > 50.0f) ref->SetPosition(tb->GetPosition());
+			auto* x = ref->extraList.GetByType<RE::ExtraMapMarker>();
+			if (!x) {
+				auto* tmpl = TemplateMarkerData(a_player);
+				if (!tmpl) return;
+				auto* data = static_cast<RE::MapMarkerData*>(RE::malloc(0x40));
+				std::memset(static_cast<void*>(data), 0, 0x40);
+				std::memcpy(static_cast<void*>(data), tmpl, sizeof(RE::MapMarkerData));
+				new (&data->locationName.fullName) RE::BSFixedString("Tablet of Mysteries");
+				data->flags.reset(RE::MapMarkerData::Flag::kShowAllHidden, RE::MapMarkerData::Flag::kCanTravelTo);
+				data->type = RE::MARKER_TYPE::kDoomstone;
+				x = RE::BSExtraData::Create<RE::ExtraMapMarker>();
+				x->mapData = data;
+				ref->extraList.Add(x);
+				g_madeMarkers.insert(x);
+				logger::info("shops: the Tablet's map icon at ({:.0f},{:.0f})", tb->GetPosition().x, tb->GetPosition().y);
+			}
+			if (x->mapData) x->mapData->flags.set(RE::MapMarkerData::Flag::kVisible);
+			auto& list = a_player->GetPlayerRuntimeData().currentMapMarkers;
+			const auto handle = ref->CreateRefHandle();
+			if (std::none_of(list.begin(), list.end(), [&](const RE::ObjectRefHandle& h) { return h.native_handle() == handle.native_handle(); })) list.push_back(handle);
+		}
+
 		void TickMarkers(RE::PlayerCharacter* a_player, float a_delta)
 		{
 			if ((g_markerTimer -= a_delta) > 0) {
@@ -1445,6 +1490,7 @@ namespace coa
 			for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) {
 				EnsureMarker(a_player, t);
 			}
+			EnsureTabletMarker(a_player);
 		}
 
 		// Pieces from older layouts that no town owns any more (stands that used to be inside a city, before stands
@@ -2718,6 +2764,12 @@ namespace coa::Shops
 			}
 			h = {};
 		}
+		if (auto r = g_tabletMarker.get()) {   // (the Tablet's: lifted, and the X-marker under it put away)
+			if (auto* x = r->extraList.GetByType<RE::ExtraMapMarker>(); x && g_madeMarkers.contains(x)) r->extraList.Remove(RE::ExtraDataType::kMapMarker, x), ++n;
+			r->Disable();
+			r->SetDelete(true);
+		}
+		g_tabletMarker = {};
 		g_madeMarkers.clear();
 		g_markerScanned = {};
 		if (n) logger::info("shops: {} hand-made map markers lifted before the load", n);

@@ -5121,7 +5121,7 @@ namespace coa
 			std::erase_if(g_lifted, [](const Lifted& l) { return l.fade <= 0 && l.struck; });
 		}
 
-		void UndeadNear(const RE::NiPoint3& a_from, float a_range, std::vector<std::array<float, 4>>& a_out)
+		void UndeadNear(const RE::NiPoint3& a_from, float a_range, std::vector<std::array<float, 5>>& a_out)
 		{
 			auto boss = g_boss.handle.get();
 			auto champ = g_champ.handle.get();
@@ -5133,7 +5133,7 @@ namespace coa
 				const auto  p = a->GetPosition();
 				const float d = p.GetDistance(a_from);
 				if (d < a_range) {
-					a_out.push_back({ p.x - a_from.x, p.y - a_from.y, d, (a == boss || a == champ) ? 1.0f : 0.0f });
+					a_out.push_back({ p.x - a_from.x, p.y - a_from.y, d, (a == boss || a == champ) ? 1.0f : 0.0f, std::bit_cast<float>(a->GetFormID()) });
 				}
 			}
 		}

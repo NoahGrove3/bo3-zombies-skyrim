@@ -183,8 +183,27 @@ namespace coa::Compass
 		if (!cam || !cam->cameraRoot) return;
 		const auto& m = cam->cameraRoot->world.rotate;
 		const float heading = std::atan2(m.entry[0][1], m.entry[1][1]);
+		// (Noah, Nov 28: "All of the enemy icons are at like 3 FPS on the compass ... nice and smooth"; the altar and Tablet "don't move
+		// smoothly when looking around") every frame: where you stand and where each of the dead stands - the HUD works out every mark's
+		// bearing from them as it draws, so turning and walking and the dead moving all show at once
+		auto* pl = RE::PlayerCharacter::GetSingleton();
+		std::vector<Hud::State::CompassMark> dead;
+		RE::NiPoint3 me{};
+		if (pl && pl->Is3DLoaded()) {
+			me = pl->GetPosition();
+			std::vector<std::array<float, 5>> near;
+			Director::UndeadNear(me, 4500.0f, near);
+			dead.reserve(near.size());
+			for (const auto& u : near) {
+				Hud::State::CompassMark k{ 0.0f, u[2], u[3] > 0.5f ? 9 : 8, std::string() };
+				k.wx = me.x + u[0], k.wy = me.y + u[1], k.world = true, k.id = std::bit_cast<std::uint32_t>(u[4]);
+				dead.push_back(std::move(k));
+			}
+		}
 		std::scoped_lock l(Hud::Lock());
-		Hud::Edit().heading = heading;
+		auto& h = Hud::Edit();
+		h.heading = heading;
+		if (pl) h.meX = me.x, h.meY = me.y, h.compassDead = std::move(dead);
 	}
 	void Tick(float a_delta)
 	{
@@ -222,7 +241,7 @@ namespace coa::Compass
 			if (d < nearD) nearD = d, nearest = &p;
 			const float reach = p.kind == 3 ? 60000.0f : p.known ? 30000.0f : 9000.0f;  // (Noah: the map's markers on the compass)
 			if (d < reach && d > 300.0f) {
-				marks.push_back({ bearing(p.at), d, p.kind, p.name, p.type, p.known });
+				marks.push_back({ bearing(p.at), d, p.kind, p.name, p.type, p.known, p.at.x, p.at.y, true });
 				++shownPlaces;
 			}
 		}
@@ -237,13 +256,14 @@ namespace coa::Compass
 				if (auto* s = Shops::Placed(static_cast<int>(t), 0); s && s->GetWorldspace() == world) {
 					const float d = s->GetPosition().GetDistance(me);
 					if (d < 40000.0f && d > 150.0f) {
-						marks.push_back({ bearing(s->GetPosition()), d, 2, "Echo Altar" });
+						// (Noah, Nov 28: "The Echo Altars icon on the compass should be the shrine logo") Skyrim's Shrine icon (the map's own)
+						marks.push_back({ bearing(s->GetPosition()), d, 2, "Echo Altar", 34, true, s->GetPosition().x, s->GetPosition().y, true });
 					}
 				}
 			}
 			if (auto* tb = Tablet::Town() >= 0 ? Shops::Placed(Tablet::Town(), 7) : nullptr; tb && tb->GetWorldspace() == world) {
 				const float d = tb->GetPosition().GetDistance(me);
-				if (d < 40000.0f && d > 150.0f) marks.push_back({ bearing(tb->GetPosition()), d, 2, "Tablet of Mysteries" });
+				if (d < 40000.0f && d > 150.0f) marks.push_back({ bearing(tb->GetPosition()), d, 2, "Tablet of Mysteries", 18, true, tb->GetPosition().x, tb->GetPosition().y, true });   // (a tablet: the map's standing-stone slab)
 			}
 		}
 		// (Noah: my map markers on the compass) the marker you placed on the map yourself: a quest-style mark there, and over
@@ -252,7 +272,7 @@ namespace coa::Compass
 			const auto  at = mm->GetPosition();
 			const float d = std::hypot(at.x - me.x, at.y - me.y);
 			if (d > 150.0f) {
-				marks.push_back({ bearing(at), d, 1, "Your marker" });
+				marks.push_back({ bearing(at), d, 1, "Your marker", -1, true, at.x, at.y, true });
 				if (auto* wc = RE::Main::WorldRootCamera(); wc && d < 12000.0f) {
 					float x = 0, y = 0, z = 0;
 					wc->WorldPtToScreenPt3(at + RE::NiPoint3{ 0, 0, 120.0f }, x, y, z, 1e-5f);
@@ -260,11 +280,7 @@ namespace coa::Compass
 				}
 			}
 		}
-		std::vector<std::array<float, 4>> dead;
-		Director::UndeadNear(me, 4500.0f, dead);
-		for (const auto& u : dead) {
-			marks.push_back({ std::atan2(u[0], u[1]), u[2], u[3] > 0.5f ? 9 : 8, std::string() });
-		}
+		// (the dead: every frame, in Heading)
 		// Skyrim's own quests: their targets (what its compass would have shown) among our marks, as the rite's are
 		{
 			RE::BSSpinLockGuard guard(pl->GetQuestTargetsLock());
@@ -288,7 +304,7 @@ namespace coa::Compass
 					}
 					if (const float d = ref->GetPosition().GetDistance(me); d > 150.0f) {
 						const char* qn = quest->GetName();
-						marks.push_back({ bearing(ref->GetPosition()), d, 1, qn ? qn : "" });
+						marks.push_back({ bearing(ref->GetPosition()), d, 1, qn ? qn : "", -1, true, ref->GetPosition().x, ref->GetPosition().y, true });
 						++shown;
 						// and over the target itself, on the screen (Skyrim's floating marker, in our style)
 						if (auto* cam = RE::Main::WorldRootCamera(); cam && d < 12000.0f) {

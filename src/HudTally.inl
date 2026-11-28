@@ -299,8 +299,15 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 		const float ny = base + 0.12f * u, nr = 0.24f * u;
 		dl->AddTriangleFilled({ cx - nr, ny + nr * 1.2f }, { cx + nr, ny + nr * 1.2f }, { cx, ny }, Fade(kTAcc, 0.9f));
 	}
+	// (the way you face, read off the camera as this frame is drawn)
+	float hd = s.heading;
+	if (auto* cam = RE::PlayerCamera::GetSingleton(); cam && cam->cameraRoot) {
+		const auto& m = cam->cameraRoot->world.rotate;
+		const float h = std::atan2(m.entry[0][1], m.entry[1][1]);
+		if (std::isfinite(h)) hd = h;
+	}
 	auto place = [&](float a_ang, float& a_x, float& a_edge) {
-		float d = std::remainder(a_ang - s.heading, 6.2831853f);
+		float d = std::remainder(a_ang - hd, 6.2831853f);
 		a_edge = std::clamp(1.0f - (std::abs(d) - span * 0.8f) / (span * 0.2f), 0.0f, 1.0f);
 		if (std::abs(d) > span) return false;
 		a_x = cx + d / span * half;
@@ -315,21 +322,51 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 		TTextC(dl, HF(), fs, px, y + (card ? 0.0f : 0.15f * u), Fade(card ? IM_COL32(239, 231, 216, 255) : IM_COL32(239, 231, 216, 170), edge), kDir[i], 0.25f);
 	}
 	// (the marks: the quest in ember, altars and cities, the dead and bosses as red dots)
+	// (Noah, Nov 28: smooth, and "should display the actual Skyrim map icons"; the Echo Altars the shrine, the Tablet a tablet) each
+	// mark's bearing worked out as it is drawn, from where it stands and where you stand this frame; the places in the map's own icons
+	const float dtc = std::clamp(ImGui::GetIO().DeltaTime, 0.0f, 0.1f);
+	auto angOf = [&](const Hud::State::CompassMark& m) { return m.world ? std::atan2(m.wx - s.meX, m.wy - s.meY) : m.ang; };
+	auto icon = [&](int a_icon, float px, float my, float r, float edge, ImU32 tint) {
+		if (!g_mapIcons || a_icon <= 0 || a_icon >= 64) return false;
+		const ImVec2 uv0{ (a_icon % 8) / 8.0f, (a_icon / 8) / 8.0f }, uv1{ uv0.x + 0.125f, uv0.y + 0.125f };
+		const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(g_mapIcons));
+		dl->AddImage(tex, { px - r + 0.06f * u, my - r + 0.06f * u }, { px + r + 0.06f * u, my + r + 0.06f * u }, uv0, uv1, IM_COL32(0, 0, 0, static_cast<int>(170 * edge)));
+		dl->AddImage(tex, { px - r, my - r }, { px + r, my + r }, uv0, uv1, Fade(tint, edge));
+		return true;
+	};
 	for (const auto& m : s.compass) {
 		float px, edge;
-		if (!place(m.ang, px, edge)) continue;
+		if (!place(angOf(m), px, edge)) continue;
 		const float my = y + 0.42f * u;
-		if (m.kind == 8 || m.kind == 9) {
-			dl->AddCircleFilled({ px, my }, (m.kind == 9 ? 0.32f : 0.2f) * u, Fade(kTRed, edge), 12);
-		} else if (m.kind == 7) {
+		if (m.kind == 7) {
 			dl->AddCircleFilled({ px, my }, 0.22f * u, Fade(IM_COL32(90, 167, 255, 255), edge), 12);
-		} else if (m.kind == 1 || m.kind == 2) {
+		} else if (m.kind == 2) {   // the Echo Altar (the shrine) and the Tablet (the slab), lit gold
+			if (!icon(m.icon, px, my, 0.5f * u, edge, kTGold)) {
+				const float r = 0.32f * u;
+				dl->AddQuadFilled({ px, my - r }, { px + r, my }, { px, my + r }, { px - r, my }, Fade(kTGold, edge));
+			}
+		} else if (m.kind == 1) {
 			const float r = 0.32f * u;
-			dl->AddQuadFilled({ px, my - r }, { px + r, my }, { px, my + r }, { px - r, my }, Fade(m.kind == 2 ? kTGold : kTEmb, edge));
-		} else if (m.kind == 3 || m.kind == 4) {
-			dl->AddCircle({ px, my }, 0.22f * u, Fade(IM_COL32(239, 231, 216, 200), edge), 12, 0.08f * u);
+			dl->AddQuadFilled({ px, my - r }, { px + r, my }, { px, my + r }, { px - r, my }, Fade(kTEmb, edge));
+		} else if (m.kind >= 3 && m.kind <= 6) {
+			if (!icon(m.icon, px, my, (m.kind == 3 ? 0.46f : 0.4f) * u, edge * (m.known ? 1.0f : 0.55f), m.kind == 3 ? IM_COL32(255, 236, 196, 255) : IM_COL32(236, 232, 224, 230))) {
+				dl->AddCircle({ px, my }, 0.22f * u, Fade(IM_COL32(239, 231, 216, 200), edge), 12, 0.08f * u);
+			}
 		}
 	}
+	// the dead: each eased toward where it is now (no step from one reading to the next)
+	static std::unordered_map<std::uint32_t, float> shown;
+	std::unordered_map<std::uint32_t, float> next;
+	for (const auto& m : s.compassDead) {
+		const float want = std::remainder(angOf(m) - hd, 6.2831853f);
+		float rel = want;
+		if (auto it = shown.find(m.id); it != shown.end()) rel = it->second + std::remainder(want - it->second, 6.2831853f) * (1.0f - std::exp(-dtc * 18.0f));
+		next[m.id] = rel;
+		float px, edge;
+		if (!place(rel + hd, px, edge)) continue;
+		dl->AddCircleFilled({ px, y + 0.42f * u }, (m.kind == 9 ? 0.32f : 0.2f) * u, Fade(kTRed, edge), 12);
+	}
+	shown.swap(next);
 	if (s.objOn) {
 		float px, edge;
 		if (place(s.objAng, px, edge)) {
