@@ -414,25 +414,34 @@ namespace coa::Compass
 		if (!dh) return out;
 		using T = RE::QUEST_DATA::Type;
 		for (auto* q : dh->GetFormArray<RE::TESQuest>()) {
-			if (!q || !q->IsRunning() || q->IsCompleted()) continue;
+			if (!q) continue;
+			const bool done = q->IsCompleted();
+			if (!done && !q->IsRunning()) continue;
 			JournalQuest j;
 			for (auto* o : q->objectives) {
 				if (!o || o->displayText.empty()) continue;
 				const auto st = o->state.get();
 				if (st == RE::QUEST_OBJECTIVE_STATE::kDisplayed) j.goals.emplace_back(Fill(q, o->displayText.c_str()), false);
-				else if (st == RE::QUEST_OBJECTIVE_STATE::kCompletedDisplayed) j.goals.emplace_back(Fill(q, o->displayText.c_str()), true);
+				else if (st == RE::QUEST_OBJECTIVE_STATE::kCompletedDisplayed || (done && st == RE::QUEST_OBJECTIVE_STATE::kCompleted)) j.goals.emplace_back(Fill(q, o->displayText.c_str()), true);
 			}
 			const char* n = q->GetName();
 			if (!n || !*n || j.goals.empty()) continue;
-			j.quest = q, j.title = n, j.active = q->IsActive();
+			j.quest = q, j.title = n, j.active = !done && q->IsActive(), j.done = done;
 			const auto t = q->GetType();
 			j.kind = t == T::kMainQuest ? "Main quest" : t == T::kSideQuest ? "Side quest" : t == T::kMiscellaneous ? "Miscellaneous" : t == T::kDaedric ? "Daedric" :
 			         t == T::kCivilWar ? "Civil War" : t == T::kMagesGuild ? "College of Winterhold" : t == T::kThievesGuild ? "Thieves Guild" : t == T::kDarkBrotherhood ? "Dark Brotherhood" :
-			         t == T::kCompanionsQuest ? "Companions" : "Quest";
+			         t == T::kCompanionsQuest ? "Companions" : t == T::kDLC01_Vampire ? "Dawnguard" : t == T::kDLC02_Dragonborn ? "Dragonborn" : "Quest";
+			j.section = done ? "COMPLETED" : t == T::kMainQuest ? "MAIN QUEST" : t == T::kDaedric ? "DAEDRIC" : t == T::kSideQuest ? "SIDE QUESTS" :
+			            (t == T::kMiscellaneous || t == T::kNone) ? "MISCELLANEOUS" : "FACTIONS";
 			std::reverse(j.goals.begin(), j.goals.end());   // (the newest goal first, as Skyrim's journal lists them)
 			out.push_back(std::move(j));
 		}
-		std::stable_sort(out.begin(), out.end(), [](const JournalQuest& a, const JournalQuest& b) { return a.active != b.active ? a.active : a.title < b.title; });
+		static constexpr const char* kOrder[] = { "MAIN QUEST", "FACTIONS", "DAEDRIC", "SIDE QUESTS", "MISCELLANEOUS", "COMPLETED" };
+		auto rank = [](const std::string& a) { for (int i = 0; i < 6; ++i) if (a == kOrder[i]) return i; return 6; };
+		std::stable_sort(out.begin(), out.end(), [&](const JournalQuest& a, const JournalQuest& b) {
+			const int ra = rank(a.section), rb = rank(b.section);
+			return ra != rb ? ra < rb : a.active != b.active ? a.active : a.title < b.title;
+		});
 		return out;
 	}
 	void Track(RE::TESQuest* a_quest, bool a_on)

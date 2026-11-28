@@ -621,7 +621,8 @@ namespace coa
 		void Tick(float a_delta);  // game thread: the heading and the marks round you, for the HUD's compass
 		void Heading();            // game thread, every frame: just the heading
 		// (Noah, Nov 28: our own journal) every quest under way with its goals as Skyrim's journal shows them
-		struct JournalQuest { RE::TESQuest* quest = nullptr; std::string title, kind; bool active = false; std::vector<std::pair<std::string, bool>> goals; };  // goal, done
+		// (Nov 28: the journal's QUESTS as Edge UI's were) its section, a done one, our own (the Curse's, not Skyrim's) and a lore page's paragraphs
+		struct JournalQuest { RE::TESQuest* quest = nullptr; std::string title, kind, section; bool active = false, done = false, ours = false; std::vector<std::pair<std::string, bool>> goals; std::vector<std::string> text; };  // goal, done
 		std::vector<JournalQuest> Journal();
 		void Track(RE::TESQuest* a_quest, bool a_on);   // the journal's "show on the compass" (Papyrus Quest.SetActive)
 		void OnCast(RE::FormID a_spell);  // a spell you cast: one of your equipped shout's words starts its cooldown

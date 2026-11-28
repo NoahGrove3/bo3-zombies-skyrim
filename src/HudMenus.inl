@@ -359,20 +359,19 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 		}
 		TTextC(dl, HFB(), 0.9f * u, md.at.x, md.at.y + mr + 0.5f * u, Fade(hover ? kTInk : kTTxt, br), md.name, 0.3f);
 	}
-	// the night and your essence over them; your class under
+	// (Noah, Nov 28: "Instead of the night counter and cursed essence balance at the top make it display my players level and current
+	// class") your class and level over them, the level's progress under it
 	{
-		const std::string night = s.round > 0 ? fmt::format("NIGHT {}", s.round) : std::string("THE CURSE OF ALDUIN");
-		TTextC(dl, HFB(), 2.0f * u, c.x, c.y - R - mr - 5.2f * u, kTInk, night, 0.2f, IM_COL32(232, 90, 40, 255), 0.3f * u);
-		EssenceBadge(dl, c.x, c.y - R - mr - 3.0f * u, u, s.points, 1.0f, 1);
 		const int cls = Classes::Get();
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		const int lvl = p ? p->GetLevel() : 0;
-		const std::string foot = (cls >= 0 ? Upper(std::string(Classes::Name(cls))) + "  \xC2\xB7  " : std::string()) + fmt::format("LEVEL {}", lvl);
-		const float fy = c.y + R + mr + 2.6f * u;
-		TTextC(dl, HF(), 0.85f * u, c.x, fy, kTLab, foot, 0.3f);
+		const std::string top = cls >= 0 ? Upper(std::string(Classes::Name(cls))) : std::string("THE CURSE OF ALDUIN");
+		TTextC(dl, HFB(), 2.0f * u, c.x, c.y - R - mr - 5.2f * u, kTInk, top, 0.2f, IM_COL32(232, 90, 40, 255), 0.3f * u);
+		const float fy = c.y - R - mr - 3.0f * u;
+		TTextC(dl, HF(), 0.95f * u, c.x, fy, kTLab, fmt::format("LEVEL {}", lvl), 0.3f);
 		float xp = 0.0f;
 		if (p) if (auto* sk = p->GetInfoRuntimeData().skills; sk && sk->data && sk->data->levelThreshold > 0) xp = std::clamp(sk->data->xp / sk->data->levelThreshold, 0.0f, 1.0f);
-		TBar(dl, { c.x - 6.0f * u, fy + 1.4f * u }, 12.0f * u, 0.16f * u, xp, kTAcc, IM_COL32(255, 255, 255, 40), true);
+		TBar(dl, { c.x - 6.0f * u, fy + 1.3f * u }, 12.0f * u, 0.16f * u, xp, kTAcc, IM_COL32(255, 255, 255, 40), true);
 	}
 }
 
@@ -416,8 +415,58 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 	if (fresh) {
 		openA = 0.0f, page = 0, focus = 0, ask = 0, qsel = 0, qscroll = 0;
 		if (g_startTab.load() < 0) g_startTab = g_startViaEsc ? 2 : 0;
-		quests = Compass::Journal();
-		logger::info("journal: ours - {} quests under way, opened on {}", quests.size(), g_startTab.load() == 2 ? "SYSTEM" : "QUESTS");
+		// (Noah, Nov 28: "The quests tab needs to look as good as the edges UI look make sure it works for my mod as well as base Skyrim
+		// quests and lore") the Curse's own first, Skyrim's by kind (the DLCs' and every other mod's quests among them), the lore's
+		// pages, then what's done
+		quests.clear();
+		{
+			int freed = 0;
+			for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) freed += Curse::Freed(t) ? 1 : 0;
+			Compass::JournalQuest c;
+			c.title = "The Curse of Alduin", c.kind = s.round > 0 ? fmt::format("Night {}  \xC2\xB7  {} of {} cities freed", s.round, freed, gen::kTowns.size()) : fmt::format("{} of {} cities freed", freed, gen::kTowns.size());
+			c.section = "THE CURSE OF ALDUIN", c.ours = true, c.active = true;
+			if (s.round > 0) c.goals.emplace_back(fmt::format("Survive the night: wave {}", s.round), false);
+			c.goals.emplace_back(fmt::format("Free every city's Echo Altar from the curse ({} of {})", freed, gen::kTowns.size()), freed >= static_cast<int>(gen::kTowns.size()));
+			quests.push_back(std::move(c));
+			std::string st, goal;
+			float frac = 0, timer = 0;
+			if (Eggs::Strip(st, goal, frac, timer) && !st.empty()) {
+				Compass::JournalQuest e;
+				e.title = st, e.kind = "A whisper of the Echo Altar", e.section = "THE CURSE OF ALDUIN", e.ours = true, e.active = true;
+				if (!goal.empty()) e.goals.emplace_back(goal, false);
+				quests.push_back(std::move(e));
+			}
+			if (const std::string line = Eggs::Line(); !line.empty()) {
+				Compass::JournalQuest e;
+				e.title = Classes::Get() >= 0 ? std::string(Classes::Name(Classes::Get())) + "'s Path" : std::string("Your Path");
+				e.kind = "Your class's quest", e.section = "THE CURSE OF ALDUIN", e.ours = true;
+				e.goals.emplace_back(line, false);
+				quests.push_back(std::move(e));
+			}
+		}
+		{
+			auto sk = Compass::Journal();
+			std::vector<Compass::JournalQuest> done;
+			for (auto& q : sk) (q.done ? done : quests).push_back(std::move(q));
+			// the lore: the Greybeard's account and each freed city's page
+			auto strip = [](std::string_view a_html) {
+				std::string o;
+				bool tag = false;
+				for (const char ch : a_html) { if (ch == '<') tag = true; else if (ch == '>') tag = false; else if (!tag) o += ch; }
+				return o;
+			};
+			for (const auto& ch : codex::kChapters) {
+				const bool city = ch.book >= 5;
+				if (ch.book != 0 && !(city && Curse::Freed(ch.book - 5))) continue;
+				Compass::JournalQuest l;
+				l.title = std::string(ch.title), l.kind = std::string(codex::kBooks[std::clamp(ch.book, 0, static_cast<int>(codex::kBooks.size()) - 1)]);
+				l.section = "LORE", l.ours = true;
+				for (auto para : ch.paras) l.text.push_back(strip(para));
+				quests.push_back(std::move(l));
+			}
+			for (auto& q : done) quests.push_back(std::move(q));
+		}
+		logger::info("journal: ours - {} entries (quests, lore), opened on {}", quests.size(), g_startTab.load() == 2 ? "SYSTEM" : "QUESTS");
 	}
 	openA = std::min(1.0f, openA + dt * 5.0f);
 	dl->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 2, 1, static_cast<int>(215 * openA)));
@@ -467,70 +516,124 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 	}
 	g_startTab = tab;
 	if (tab == 0) {
-		// QUESTS: the list at the left, the chosen one's goals at the right
-		const float L = W * 0.14f, lw = W * 0.3f, top = 10.5f * u, rowH = 2.5f * u, bottom = H - 5.0f * u;
-		const float R = L + lw + 3.0f * u, rw = W * 0.86f - R;
+		// QUESTS (as Edge UI's): the list at the left under its sections, the chosen one's page at the right - its title, kind, a
+		// carved rule, then its goals (or a lore page's text)
+		const float L = W * 0.12f, lw = W * 0.29f, top = 10.5f * u, rowH = 2.5f * u, headH = 2.0f * u, bottom = H - 5.0f * u;
+		const float R = L + lw + 3.5f * u, rw = W * 0.88f - R;
 		const int n = static_cast<int>(quests.size());
 		if (n == 0) {
 			TTextC(dl, Inter(), 1.0f * u, W * 0.5f, top + 3.0f * u, Fade(kTTxt, openA), "No quests under way.");
 		} else {
 			if (in.moves) qsel = std::clamp(qsel + in.moves, 0, n - 1);
-			if (in.wheel) qscroll = std::clamp(qscroll + in.wheel * 1.0f, 0.0f, std::max(0.0f, static_cast<float>(n) - (bottom - top) / rowH));
-			const int fits = std::max(1, static_cast<int>((bottom - top) / rowH));
-			if (qsel < qscroll) qscroll = static_cast<float>(qsel);
-			if (qsel >= qscroll + fits) qscroll = static_cast<float>(qsel - fits + 1);
+			// the rows: a section's name before its first entry
+			struct Line { int q; float y, h; };
+			std::vector<Line> rows;
+			float yy = 0;
+			for (int i = 0; i < n; ++i) {
+				if (i == 0 || quests[i].section != quests[i - 1].section) rows.push_back({ -1 - i, yy, headH }), yy += headH;
+				rows.push_back({ i, yy, rowH }), yy += rowH;
+			}
+			const float view = bottom - top, maxScroll = std::max(0.0f, yy - view);
+			if (in.wheel) qscroll = std::clamp(qscroll + in.wheel * rowH, 0.0f, maxScroll);
+			for (const auto& r : rows) if (r.q == qsel) {   // (the chosen one kept in sight)
+				if (r.y - qscroll < 0) qscroll = std::max(0.0f, r.y - headH);
+				if (r.y + r.h - qscroll > view) qscroll = r.y + r.h - view;
+			}
+			qscroll = std::clamp(qscroll, 0.0f, maxScroll);
 			static TmMouse mouse;
 			mouse.Note(cur, in);
-			dl->PushClipRect({ L - 1.0f * u, top - 0.5f * u }, { L + lw + 1.0f * u, bottom }, true);
-			for (int i = 0; i < n; ++i) {
-				const float y = top + (static_cast<float>(i) - qscroll) * rowH;
-				if (y < top - rowH || y > bottom) continue;
+			// the list's panel: a dark glass with an ember edge, like the ring's
+			dl->AddRectFilledMultiColor({ L - 1.2f * u, top - 1.0f * u }, { L + lw + 1.2f * u, bottom + 0.6f * u }, IM_COL32(20, 10, 6, static_cast<int>(150 * openA)), IM_COL32(20, 10, 6, static_cast<int>(90 * openA)), IM_COL32(20, 10, 6, static_cast<int>(90 * openA)), IM_COL32(20, 10, 6, static_cast<int>(150 * openA)));
+			dl->AddLine({ L + lw + 1.2f * u, top - 1.0f * u }, { L + lw + 1.2f * u, bottom + 0.6f * u }, IM_COL32(255, 122, 60, static_cast<int>(70 * openA)), 1.0f);
+			dl->PushClipRect({ L - 1.2f * u, top - 0.5f * u }, { L + lw + 1.2f * u, bottom }, true);
+			for (const auto& r : rows) {
+				const float y = top + r.y - qscroll;
+				if (y < top - r.h || y > bottom) continue;
+				if (r.q < 0) {   // a section's name, an ember rule after it
+					const auto& sec = quests[-1 - r.q].section;
+					TText(dl, HF(), 0.72f * u, { L + 0.4f * u, y + 0.55f * u }, Fade(kTAcc, openA), sec, 0.35f);
+					const float sx = L + 0.4f * u + TMeasure(HF(), 0.72f * u, sec, 0.35f).x + 0.8f * u;
+					dl->AddRectFilledMultiColor({ sx, y + 1.0f * u }, { L + lw, y + 1.06f * u }, IM_COL32(255, 122, 60, static_cast<int>(90 * openA)), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, static_cast<int>(90 * openA)));
+					continue;
+				}
+				const int i = r.q;
 				const bool over = mouse.on && cur.x >= L && cur.x <= L + lw && cur.y >= y && cur.y < y + rowH - 0.3f * u;
 				if (over) qsel = i;
 				const bool on = i == qsel;
+				const auto& q = quests[i];
 				if (on) {
 					dl->AddRectFilledMultiColor({ L, y }, { L + lw, y + rowH - 0.3f * u }, IM_COL32(255, 122, 60, static_cast<int>(70 * openA)), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(255, 122, 60, static_cast<int>(70 * openA)));
 					dl->AddRectFilled({ L, y }, { L + 0.22f * u, y + rowH - 0.3f * u }, Fade(kTAcc, openA));
 				}
-				if (quests[i].active) {   // (on the compass: a small ember diamond)
-					const ImVec2 dc{ L + 1.1f * u, y + rowH * 0.42f };
-					const float r = 0.32f * u;
-					dl->AddQuadFilled({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTEmb, openA));
-				}
-				std::string t = quests[i].title;
+				const ImVec2 dc{ L + 1.1f * u, y + rowH * 0.42f };
+				const float dr = 0.32f * u;
+				if (q.active) dl->AddQuadFilled({ dc.x, dc.y - dr }, { dc.x + dr, dc.y }, { dc.x, dc.y + dr }, { dc.x - dr, dc.y }, Fade(kTEmb, openA));   // (on the compass)
+				else if (q.done) dl->AddQuad({ dc.x, dc.y - dr }, { dc.x + dr, dc.y }, { dc.x, dc.y + dr }, { dc.x - dr, dc.y }, Fade(kTGold, openA * 0.6f), 0.07f * u);
+				std::string t = q.title;
 				while (t.size() > 4 && TMeasure(HF(), 1.0f * u, t, 0.03f).x > lw - 3.5f * u) t = t.substr(0, t.size() - 4) + "...";
-				TText(dl, HF(), 1.0f * u, { L + 2.0f * u, y + 0.2f * u }, Fade(on ? kTInk : kTTxt, openA), t, 0.03f);
-				TText(dl, Inter(), 0.6f * u, { L + 2.0f * u, y + 1.3f * u }, Fade(kTLab, openA * 0.9f), quests[i].kind);
+				TText(dl, HF(), 1.0f * u, { L + 2.0f * u, y + 0.2f * u }, Fade(on ? kTInk : kTTxt, openA * (q.done ? 0.6f : 1.0f)), t, 0.03f);
+				TText(dl, Inter(), 0.6f * u, { L + 2.0f * u, y + 1.3f * u }, Fade(kTLab, openA * 0.85f), q.kind);
 				if (over && click) {
 					if (on) in.accepts++;   // (a click on the one chosen: on or off the compass)
 					click = false;
 				}
 			}
 			dl->PopClipRect();
+			if (maxScroll > 0) {   // (a thin ember scroll mark)
+				const float bh = view * view / (yy + 1e-3f), by = top + (view - bh) * (qscroll / maxScroll);
+				dl->AddRectFilled({ L + lw + 0.7f * u, by }, { L + lw + 0.95f * u, by + bh }, Fade(kTAcc, openA * 0.6f), 0.1f * u);
+			}
 			qsel = std::clamp(qsel, 0, n - 1);
 			auto& q = quests[qsel];
-			if (in.accepts > 0) {
+			const bool trackable = q.quest && !q.done;
+			if (in.accepts > 0 && trackable) {
 				q.active = !q.active;
 				Compass::Track(q.quest, q.active);
 				Forms::Play(gen::Sound::quest_step);
 			}
-			// the goals
+			// the page: its title, kind and what accept does, a carved rule with a diamond at its heart
 			TText(dl, HFB(), 1.6f * u, { R, top }, Fade(kTInk, openA), Upper(q.title), 0.12f);
-			TText(dl, HF(), 0.7f * u, { R, top + 2.2f * u }, Fade(q.active ? kTAcc : kTLab, openA), q.active ? std::string("ON THE COMPASS  \xC2\xB7  ACCEPT TO TAKE IT OFF") : std::string("ACCEPT TO SHOW IT ON THE COMPASS"), 0.3f);
-			float gy = top + 4.2f * u;
-			for (const auto& [goal, done] : q.goals) {
+			TText(dl, HF(), 0.72f * u, { R, top + 2.2f * u }, Fade(kTLab, openA), Upper(q.kind), 0.3f);
+			const std::string how = q.done ? std::string("COMPLETED") : !q.text.empty() ? std::string("FROM THE CURSE OF ALDUIN") : q.ours ? std::string("ALWAYS ON THE COMPASS WHILE IT IS UNDER WAY") :
+			                        q.active ? std::string("ON THE COMPASS  \xC2\xB7  ACCEPT TO TAKE IT OFF") : std::string("ACCEPT TO SHOW IT ON THE COMPASS");
+			TText(dl, HF(), 0.62f * u, { R, top + 3.4f * u }, Fade(q.active ? kTAcc : kTLab, openA * 0.85f), how, 0.3f);
+			{
+				const float ry = top + 4.9f * u, mid = R + rw * 0.5f, d = 0.32f * u;
+				dl->AddRectFilledMultiColor({ R, ry }, { mid - 1.0f * u, ry + 0.06f * u }, IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, static_cast<int>(70 * openA)), IM_COL32(220, 207, 185, static_cast<int>(70 * openA)), IM_COL32(220, 207, 185, 0));
+				dl->AddRectFilledMultiColor({ mid + 1.0f * u, ry }, { R + rw, ry + 0.06f * u }, IM_COL32(220, 207, 185, static_cast<int>(70 * openA)), IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, static_cast<int>(70 * openA)));
+				dl->AddQuadFilled({ mid, ry - d }, { mid + d, ry + 0.03f * u }, { mid, ry + d }, { mid - d, ry + 0.03f * u }, Fade(kTAcc, openA));
+			}
+			float gy = top + 6.4f * u;
+			auto wrap = [&](const std::string& a_s, float a_px, float a_w) {
 				std::vector<std::string> lines(1);
-				std::istringstream ws{ goal };
+				std::istringstream ws{ a_s };
 				std::string wd;
 				while (ws >> wd) {
-					if (!lines.back().empty() && Measure(Inter(), 0.95f * u, lines.back() + " " + wd).x > rw - 2.0f * u) lines.emplace_back();
+					if (!lines.back().empty() && Measure(Inter(), a_px, lines.back() + " " + wd).x > a_w) lines.emplace_back();
 					lines.back() += (lines.back().empty() ? "" : " ") + wd;
 				}
+				return lines;
+			};
+			if (!q.text.empty()) {   // a lore page
+				for (const auto& para : q.text) {
+					for (const auto& ln : wrap(para, 0.92f * u, rw - 1.0f * u)) {
+						if (gy > bottom) break;
+						TText(dl, Inter(), 0.92f * u, { R, gy }, Fade(kTTxt, openA), ln);
+						gy += 1.32f * u;
+					}
+					gy += 0.7f * u;
+				}
+			}
+			if (!q.goals.empty()) {
+				TText(dl, HF(), 0.72f * u, { R, gy }, Fade(kTAcc, openA), q.done ? "WHAT WAS DONE" : "OBJECTIVES", 0.35f);
+				gy += 1.6f * u;
+			}
+			for (const auto& [goal, done] : q.goals) {
 				const float r = 0.3f * u;
 				const ImVec2 dc{ R + 0.4f * u, gy + 0.6f * u };
 				if (done) dl->AddQuad({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTGold, openA * 0.6f), 0.07f * u);
 				else dl->AddQuadFilled({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTAcc, openA));
-				for (const auto& ln : lines) {
+				for (const auto& ln : wrap(goal, 0.95f * u, rw - 2.0f * u)) {
 					TText(dl, Inter(), 0.95f * u, { R + 1.4f * u, gy }, Fade(done ? kTLab : kTInk, openA * (done ? 0.7f : 1.0f)), ln);
 					if (done) dl->AddLine({ R + 1.4f * u, gy + 0.62f * u }, { R + 1.4f * u + Measure(Inter(), 0.95f * u, ln).x, gy + 0.62f * u }, Fade(kTLab, openA * 0.6f), 1.0f);
 					gy += 1.35f * u;
@@ -553,13 +656,34 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 		const std::string race = p && p->GetRace() && p->GetRace()->GetName() ? std::string(p->GetRace()->GetName()) : std::string();
 		TTextC(dl, HFB(), 1.9f * u, W * 0.5f, 10.0f * u, Fade(kTInk, openA), Upper(you), 0.12f);
 		TTextC(dl, HF(), 0.8f * u, W * 0.5f, 12.6f * u, Fade(kTLab, openA), Upper((cls >= 0 ? std::string(Classes::Name(cls)) + "  \xC2\xB7  " : std::string()) + race + fmt::format("  \xC2\xB7  LEVEL {}", p ? p->GetLevel() : 0)), 0.3f);
+		// (Noah, Nov 28: "Make sure the base Skyrim information as well as my mods information is visible") Skyrim's own first - your
+		// health, magicka, stamina, armour, what you carry, your gold and dragon souls, your best skills - then the Curse's
+		auto* avo = p ? p->AsActorValueOwner() : nullptr;
+		auto av = [&](RE::ActorValue a) { return avo ? avo->GetActorValue(a) : 0.0f; };
+		auto avMax = [&](RE::ActorValue a) { return avo ? avo->GetPermanentActorValue(a) : 0.0f; };
+		auto of = [](float a, float b) { return fmt::format("{} / {}", static_cast<int>(std::lround(a)), static_cast<int>(std::lround(b))); };
+		std::vector<std::pair<float, std::string>> skills;
+		for (int a = static_cast<int>(RE::ActorValue::kOneHanded); a <= static_cast<int>(RE::ActorValue::kEnchanting); ++a) {
+			const char* nm = RE::ActorValueList::GetActorValueName(static_cast<RE::ActorValue>(a));
+			skills.emplace_back(av(static_cast<RE::ActorValue>(a)), nm ? Upper(std::string(nm)) : std::string("SKILL"));
+		}
+		std::stable_sort(skills.begin(), skills.end(), [](const auto& x, const auto& y) { return x.first > y.first; });
+		std::vector<Fig> best;
+		for (int i = 0; i < 4 && i < static_cast<int>(skills.size()); ++i) best.push_back({ "", Num(static_cast<int>(skills[i].first)) });
+		static std::array<std::string, 4> bestName;
+		for (int i = 0; i < static_cast<int>(best.size()); ++i) bestName[i] = skills[i].second, best[i].name = bestName[i].c_str();
 		const std::vector<std::pair<const char*, std::vector<Fig>>> groups = {
-			{ "THE CURSE", { { "NIGHT", Num(s.round) }, { "CITIES FREED", fmt::format("{} of {}", freed, gen::kTowns.size()) }, { "CURSED ESSENCE", Num(s.points) }, { "DAYS PASSED", Num(days) } } },
+			{ "SKYRIM", { { "HEALTH", of(av(RE::ActorValue::kHealth), avMax(RE::ActorValue::kHealth)) }, { "MAGICKA", of(av(RE::ActorValue::kMagicka), avMax(RE::ActorValue::kMagicka)) },
+			              { "STAMINA", of(av(RE::ActorValue::kStamina), avMax(RE::ActorValue::kStamina)) }, { "ARMOUR", Num(static_cast<int>(av(RE::ActorValue::kDamageResist))) } } },
+			{ "", { { "CARRYING", of(av(RE::ActorValue::kInventoryWeight), av(RE::ActorValue::kCarryWeight)) }, { "GOLD", Num(p ? p->GetGoldAmount() : 0) },
+			        { "DRAGON SOULS", Num(static_cast<int>(av(RE::ActorValue::kDragonSouls))) }, { "DAYS PASSED", Num(days) } } },
+			{ "YOUR BEST SKILLS", best },
+			{ "THE CURSE", { { "NIGHT", Num(s.round) }, { "CITIES FREED", fmt::format("{} of {}", freed, gen::kTowns.size()) }, { "CURSED ESSENCE", Num(s.points) }, { "CLASS SET", Classes::Get() >= 0 && Kit::ArmourTier(Classes::Get()) >= 0 ? fmt::format("TIER {}", Kit::ArmourTier(Classes::Get())) : std::string("-") } } },
 			{ "RECORDS", { { "BEST NIGHT", Num(rec.bestNight) }, { "NIGHTS SURVIVED", Num(rec.nights) }, { "KILLS", Num(rec.kills) }, { "TRIALS COMPLETED", Num(rec.trials) } } },
 			{ "", { { "BEST STREAK", Num(rec.bestStreak) }, { "MINI-BOSSES", Num(rec.minis) }, { "WONDERS WON", Num(rec.wonders) }, { "PATH SECRETS", Num(rec.quests) } } },
 		};
 		const float L = W * 0.5f - 25.5f * u, tw = 51.0f * u, cw = tw / 4.0f;
-		float y = 16.0f * u;
+		float y = 15.0f * u;
 		for (const auto& [head, figs] : groups) {
 			if (*head) {
 				TText(dl, HF(), 0.9f * u, { L, y }, Fade(kTAcc, openA), head, 0.3f);
@@ -570,10 +694,10 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			for (int i = 0; i < static_cast<int>(figs.size()); ++i) {
 				const float cx = L + cw * (static_cast<float>(i) + 0.5f);
 				if (i > 0) dl->AddLine({ L + cw * i, y + 0.2f * u }, { L + cw * i, y + 3.2f * u }, IM_COL32(220, 207, 185, static_cast<int>(26 * openA)), 1.0f);
-				TTextC(dl, HFB(), 1.9f * u, cx, y, Fade(kTInk, openA), figs[i].v);
-				TTextC(dl, HF(), 0.62f * u, cx, y + 2.35f * u, Fade(kTLab, openA * 0.9f), figs[i].name, 0.35f);
+				TTextC(dl, HFB(), 1.55f * u, cx, y, Fade(kTInk, openA), figs[i].v);
+				TTextC(dl, HF(), 0.6f * u, cx, y + 1.95f * u, Fade(kTLab, openA * 0.9f), figs[i].name, 0.35f);
 			}
-			y += 4.6f * u;
+			y += 3.7f * u;
 		}
 		TTextC(dl, Inter(), 0.75f * u, W * 0.5f, y + 1.0f * u, Fade(kTLab, openA * 0.85f), "Your skills: the ring (Circle / B, or Tab) - SKILLS");
 	} else {
