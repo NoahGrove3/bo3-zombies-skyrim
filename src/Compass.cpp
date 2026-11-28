@@ -191,10 +191,10 @@ namespace coa::Compass
 		RE::NiPoint3 me{};
 		if (pl && pl->Is3DLoaded()) {
 			me = pl->GetPosition();
-			std::vector<std::array<float, 5>> near;
-			Director::UndeadNear(me, 4500.0f, near);
-			dead.reserve(near.size());
-			for (const auto& u : near) {
+			std::vector<std::array<float, 5>> ring;   // (not "near": Windows defines it)
+			Director::UndeadNear(me, 4500.0f, ring);
+			dead.reserve(ring.size());
+			for (const auto& u : ring) {
 				Hud::State::CompassMark k{ 0.0f, u[2], u[3] > 0.5f ? 9 : 8, std::string() };
 				k.wx = me.x + u[0], k.wy = me.y + u[1], k.world = true, k.id = std::bit_cast<std::uint32_t>(u[4]);
 				dead.push_back(std::move(k));
