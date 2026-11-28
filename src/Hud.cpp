@@ -6878,7 +6878,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// (Noah, Nov 27: the Inventory and Magic menus remade - its 3D model and item card kept)
 				TallyItemMenu(uiM, io.DisplaySize, clicks, uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME) && !uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME));
 			} else if (journal || escJournal) {
-				if (journal && Hud::kTally) TallyTween(uiM, io.DisplaySize, s, static_cast<float>(ImGui::GetTime()));   // (Noah, Nov 27: the Tab menu remade)
+				if (journal && Hud::kTally) TallyTween(uiM, io.DisplaySize, s, static_cast<float>(ImGui::GetTime()), clicks);   // (Noah, Nov 27: the Tab menu remade; Nov 28: its keys ours)
+				if (!journal) g_tweenOwn = false;
 				// (Noah: the Party tab in Skyrim's system menu) in the Esc journal a PARTY tab at the top left (click it, or P /
 				// Triangle-Y): it opens the party window - the lobby, everyone's night, last night's score and your records
 				if (escJournal && g_tmGame) {   // (Noah, Nov 28) our Settings page over the Esc menu
@@ -6893,6 +6894,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					if (!TmSettings(dl, io.DisplaySize, static_cast<float>(ImGui::GetTime()), ga, g_cursor, clicks > 0, tin, dtt)) {
 						g_tmGame = false, g_tmSettings = false, ga = 0;
 					}
+				} else if (escJournal && Hud::kTally) {   // (Noah, Nov 28: "Build ours now") the Esc journal ours: QUESTS, STATS, SYSTEM
+					TallyStart(uiM, io.DisplaySize, s, clicks, io.DeltaTime > 0 ? io.DeltaTime : 1.0f / 60.0f);
 				} else if (escJournal) {
 					const float kk = io.DisplaySize.y / 1080.0f;
 					auto*       dl = ImGui::GetForegroundDrawList();
@@ -6913,6 +6916,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					g_partyOpen = false;
 					g_sys = {};  // (the journal closed: its list is gone)
 					if (g_tmGame) g_tmGame = false, g_tmSettings = false, g_bindWait = -1;
+					g_journalRaw = false, g_startTab = -1;   // (the journal closed: ours again next time, on its own tab)
 				}
 			} else if (InGame() && (!DevTools::HudOff() || keepUi)) {
 				Draw(s, io.DisplaySize);
@@ -6972,6 +6976,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				if (static int vb = 0; vb++ % 15 == 0) {
 					if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {
 						if (!Hud::kEdgeHud) hud->uiMovie->SetVariable("_root.HUDMovieBaseInstance.EnemyHealth_mc._visible", RE::GFxValue(false));
+						// (Nov 28: Edge UI out - Skyrim's own HUD under ours again) its health, magicka and stamina bars give way to our plate, its
+						// enemy bar to TrueHUD's over each foe
+						// (hidden every frame below, with the crosshair)
 						// Skyrim's compass gives way to ours - its shout meter too (Noah: the cooldown is drawn round our compass's
 						// border instead: src/Hud.cpp DrawCompass)
 						if (!Hud::kEdgeHud || Hud::kTally) {   // (Ember Tally: our compass)
@@ -7015,7 +7022,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			if (InGame()) {
 				if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {
 					for (const char* v : { "_root.HUDMovieBaseInstance.CrosshairInstance", "_root.HUDMovieBaseInstance.CrosshairAlert", "_root.HUDMovieBaseInstance.Crosshair",
-						     "_root.HUDMovieBaseInstance.FloatingQuestMarkerInstance", "_root.HUDMovieBaseInstance.FloatingQuestMarker_mc" }) {
+						     "_root.HUDMovieBaseInstance.FloatingQuestMarkerInstance", "_root.HUDMovieBaseInstance.FloatingQuestMarker_mc",
+						     "_root.HUDMovieBaseInstance.Health", "_root.HUDMovieBaseInstance.Magica", "_root.HUDMovieBaseInstance.Stamina", "_root.HUDMovieBaseInstance.EnemyHealth_mc" }) {
 						hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(0.0));
 						hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(false));
 					}
@@ -7225,7 +7233,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				if (a_ev && *a_ev) RaceTidy::Keys(*a_ev);
 				// (Noah, Nov 28: "a keybinds section ... in game settings" - his pick: our Settings page in game too) the Esc menu's
 				// Settings opens ours: its press (Enter / E / A, or a click while it is the one chosen) never reaches Skyrim's
-				if (a_ev && *a_ev && !g_tmGame && Hud::kTally && g_sysSettings.load() >= 0 && !g_sysPath.empty()) {
+				if (a_ev && *a_ev && !g_tmGame && Hud::kTally && g_sysSettings.load() >= 0 && !g_sysPath.empty() && !StartOwn(RE::UI::GetSingleton())) {
 					auto* ui = RE::UI::GetSingleton();
 					if (ui && ui->IsMenuOpen(RE::JournalMenu::MENU_NAME) && !ui->IsMenuOpen(RE::MainMenu::MENU_NAME) && !g_partyOpen) {
 						bool press = false;
@@ -7247,11 +7255,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						}
 					}
 				}
-				if ((g_partyOpen || g_menuOwn || g_tmGame) && a_ev && *a_ev) {
+				auto* gui = RE::UI::GetSingleton();
+				const bool oursUp = gui && (StartOwn(gui) || (Hud::kTally && TweenOurs(gui)));   // (Noah, Nov 28: our ring and our journal take every key)
+				if ((g_partyOpen || g_menuOwn || g_tmGame || oursUp) && a_ev && *a_ev) {
 					auto* ui = RE::UI::GetSingleton();
 					const bool main = ui && ui->IsMenuOpen(RE::MainMenu::MENU_NAME);
 					if (ui && ((g_partyOpen && (ui->IsMenuOpen(RE::JournalMenu::MENU_NAME) || main)) || (g_menuOwn && main && !ui->IsMenuOpen(RE::MessageBoxMenu::MENU_NAME)) ||
-							   (g_tmGame && ui->IsMenuOpen(RE::JournalMenu::MENU_NAME)))) {
+							   (g_tmGame && ui->IsMenuOpen(RE::JournalMenu::MENU_NAME)) || oursUp)) {
 						// (Noah, Nov 28: "the selection is not accurate to where the mouse cursor is") only the keys, the buttons and the
 						// sticks are kept from the menu under ours - the mouse's movement still reaches Skyrim, so its cursor (where
 						// its own boxes take clicks) and ours never part. The batch is relinked without them, then put back as it was.
@@ -7656,7 +7666,15 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				});
 				return;
 			}
-			if (!a_b || !a_b->IsDown() || !ui || (!ui->IsMenuOpen(RE::MainMenu::MENU_NAME) && !(g_tmGame && ui->IsMenuOpen(RE::JournalMenu::MENU_NAME)))) {
+			// (Noah, Nov 28) which key opened the journal: Esc / Start on SYSTEM, the journal key / Back on QUESTS
+			if (a_b && a_b->IsDown() && ui && !ui->IsMenuOpen(RE::JournalMenu::MENU_NAME)) {
+				const auto id = a_b->GetIDCode();
+				const auto dev = a_b->GetDevice();
+				if ((dev == RE::INPUT_DEVICE::kKeyboard && id == 0x01) || (dev == RE::INPUT_DEVICE::kGamepad && id == 0x0010)) g_startViaEsc = true;
+				else if ((dev == RE::INPUT_DEVICE::kKeyboard && id == 0x24) || (dev == RE::INPUT_DEVICE::kGamepad && id == 0x0020)) g_startViaEsc = false;
+			}
+			const bool oursKeys = ui && (StartOwn(ui) || (Hud::kTally && TweenOurs(ui)));
+			if (!a_b || !a_b->IsDown() || !ui || (!ui->IsMenuOpen(RE::MainMenu::MENU_NAME) && !(g_tmGame && ui->IsMenuOpen(RE::JournalMenu::MENU_NAME)) && !oursKeys)) {
 				return;
 			}
 			const auto id = a_b->GetIDCode();
@@ -7670,11 +7688,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				else if (id == 0x0100) --g_padTab;    // LB
 				else if (id == 0x0200) ++g_padTab;    // RB
 				else if (id == 0x4000) ++g_padDel;    // X
+				else if ((id == 0x0010 || id == 0x0020) && oursKeys) ++g_padBack;   // Start, Back: out of our journal
 			} else if (a_b->GetDevice() == RE::INPUT_DEVICE::kKeyboard) {
 				if (id == 0xC8 || id == 0x11) --g_padMove;       // up, W
 				else if (id == 0xD0 || id == 0x1F) ++g_padMove; // down, S
-				else if (id == 0x12 && g_tmSettings) ++g_padTab;  // E, on the Settings page: the next tab
-				else if (id == 0x10 && g_tmSettings) --g_padTab;  // Q ... the one before
+				else if (id == 0x12 && (g_tmSettings || (StartOwn(ui) && !g_tmGame))) ++g_padTab;  // E, on the Settings page (and our journal): the next tab
+				else if (id == 0x10 && (g_tmSettings || (StartOwn(ui) && !g_tmGame))) --g_padTab;  // Q ... the one before
+				else if ((id == 0x0F || id == 0x24) && oursKeys) ++g_padBack;  // Tab, J: out of the ring and our journal
 				else if (id == 0x1C || id == 0x12 || id == 0x39) ++g_padAccept; // Enter, E, Space
 				else if (id == 0x0E || id == 0x01) ++g_padBack;   // Backspace, Esc
 				else if (id == 0xCB || id == 0x1E) --g_padSide;   // left, A

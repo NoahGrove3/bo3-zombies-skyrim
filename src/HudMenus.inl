@@ -61,7 +61,7 @@ bool ResolveLists(RE::GFxMovieView* mv, MenuLists& a_l, const char* a_menu)
 	logger::info("menus: {} - items {}, categories {}, holder {}", a_menu, a_l.items.empty() ? "not found" : a_l.items, a_l.cats.empty() ? "none" : a_l.cats, a_l.holder);
 	return !a_l.items.empty();
 }
-struct MenuRow { std::string text, sub, right; int index = -1; bool equipped = false, selected = false; RE::FormID form = 0; };
+struct MenuRow { std::string text, sub, right; int index = -1; bool equipped = false, selected = false; RE::FormID form = 0; float damage = -1, armor = -1, weight = -1, value = -1, cost = -1; int count = 1; };
 // the entries the list shows now (its filter applied: SkyUI's listEnumeration, else every entry), and which is selected
 std::vector<MenuRow> ReadList(RE::GFxMovieView* mv, const std::string& a_path, int& a_sel, bool a_cats)
 {
@@ -79,6 +79,15 @@ std::vector<MenuRow> ReadList(RE::GFxMovieView* mv, const std::string& a_path, i
 		if (e.GetMember("equipState", &eq) && eq.IsNumber()) r.equipped = eq.GetNumber() > 0.5;
 		r.index = e.GetMember("itemIndex", &ii) && ii.IsNumber() ? static_cast<int>(ii.GetNumber()) : idx;
 		if (e.GetMember("formId", &fid) && fid.IsNumber()) r.form = static_cast<RE::FormID>(fid.GetNumber());
+		r.count = count;
+		{
+			RE::GFxValue x;
+			if (e.GetMember("infoDamage", &x) && x.IsNumber()) r.damage = static_cast<float>(x.GetNumber());
+			if (e.GetMember("infoArmor", &x) && x.IsNumber()) r.armor = static_cast<float>(x.GetNumber());
+			if (e.GetMember("infoWeight", &x) && x.IsNumber()) r.weight = static_cast<float>(x.GetNumber());
+			if (e.GetMember("infoValue", &x) && x.IsNumber()) r.value = static_cast<float>(x.GetNumber());
+			if ((e.GetMember("infoSpellCost", &x) || e.GetMember("spellCost", &x) || e.GetMember("magickaCost", &x)) && x.IsNumber()) r.cost = static_cast<float>(x.GetNumber());
+		}
 		if (!a_cats) {
 			if (count > 1) r.sub = fmt::format("x{}", count);
 			if (e.GetMember("infoDamage", &d) && d.IsNumber() && d.GetNumber() > 0) r.right = fmt::format("{:.0f}", d.GetNumber());
@@ -141,7 +150,7 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 {
 	auto menu = a_ui->GetMenu(a_magic ? RE::MagicMenu::MENU_NAME : RE::InventoryMenu::MENU_NAME);
 	auto* mv = menu ? menu->uiMovie.get() : nullptr;
-	if (mv && !a_magic) {
+	if (mv && !a_magic && false) {   // (Nov 28: Edge UI out - the Inventory remade as his pick: our list, our card, the game's 3D model)
 		// (Noah's later pick, Nov 27: the Inventory "recoloured" - Untarnished UI's layout as he has it, in the Curse's colours)
 		// the whole page warmed: its whites to our parchment, its greys to ember-browns (its 3D model is the game's, not the page's)
 		RE::GFxValue root;
@@ -160,8 +169,12 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 	int sel = -1, csel = -1;
 	auto rows = ReadList(mv, L.items, sel, false);
 	auto cats = L.cats.empty() ? std::vector<MenuRow>{} : ReadList(mv, L.cats, csel, true);
-	// Skyrim's own bar and list out of sight (they still take the keys); ours over where they were
+	// Skyrim's own bar and list out of sight (they still take the keys); ours over where they were - and (Nov 28) its item card and
+	// bottom bar too: ours stand at the right, under the item's own 3D model
 	if (!L.holder.empty()) mv->SetVariable((L.holder + "._alpha").c_str(), RE::GFxValue(0.0));
+	for (const char* v : { "_root.Menu_mc.itemCard._alpha", "_root.Menu_mc.bottomBar._alpha", "_root.Menu_mc.itemCardFadeHolder._alpha", "_root.Menu_mc.ItemCardFadeHolder_mc._alpha", "_root.Menu_mc.BottomBar_mc._alpha" }) {
+		mv->SetVariable(v, RE::GFxValue(0.0));
+	}
 	auto* dl = ImGui::GetForegroundDrawList();
 	const float u = TU(size);
 	const ImVec2 A{ size.x * 0.03f, size.y * 0.1f };
@@ -226,25 +239,79 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 		dl->AddRectFilled({ A.x + W + 0.5f * u, listTop + (track - bh) * f }, { A.x + W + 0.7f * u, listTop + (track - bh) * f + bh }, IM_COL32(232, 112, 63, 150));
 	}
 	if (rows.empty()) TText(dl, Inter(), 0.8f * u, { A.x + 1.0f * u, listTop }, kTTxt, "Nothing here");
+	// (Noah, Nov 28: the Inventory remade, "the item models on the right side too ... a nice space under the weapon information on
+	// the right box") the chosen one's card at the right, under where the game turns its 3D model
+	if (sel >= 0 && sel < static_cast<int>(rows.size())) {
+		const auto& r = rows[sel];
+		const float px0 = size.x * 0.64f, px1 = size.x * 0.95f, py1 = size.y * 0.9f;
+		std::vector<std::pair<std::string, std::string>> facts;
+		if (r.damage > 0) facts.emplace_back("DAMAGE", fmt::format("{:.0f}", r.damage));
+		if (r.armor > 0) facts.emplace_back("ARMOR", fmt::format("{:.0f}", r.armor));
+		if (r.cost > 0) facts.emplace_back("MAGICKA", fmt::format("{:.0f}", r.cost));
+		if (r.weight >= 0 && !a_magic) facts.emplace_back("WEIGHT", fmt::format("{:.1f}", r.weight));
+		if (r.value >= 0 && !a_magic) facts.emplace_back("VALUE", fmt::format("{:.0f}", r.value));
+		if (r.count > 1) facts.emplace_back("CARRIED", fmt::format("{}", r.count));
+		const float ph = 6.6f * u;
+		const float py0 = py1 - ph;
+		dl->AddRectFilledMultiColor({ px0, py0 }, { px1, py1 }, IM_COL32(12, 7, 4, 0), IM_COL32(12, 7, 4, 190), IM_COL32(12, 7, 4, 190), IM_COL32(12, 7, 4, 0));
+		dl->AddRectFilled({ px0 + 2.0f * u, py0 }, { px1, py0 + 0.06f * u }, IM_COL32(232, 112, 63, 110));
+		const ImU32 rc = RowRarity(r.form);
+		std::string nm = Upper(r.text);
+		while (nm.size() > 4 && TMeasure(HFB(), 1.5f * u, nm, 0.1f).x > px1 - px0 - 3.0f * u) nm = nm.substr(0, nm.size() - 4) + "...";
+		TTextR(dl, HFB(), 1.5f * u, px1 - 1.0f * u, py0 + 0.8f * u, rc ? rc : kTInk, nm, 0.1f);
+		if (r.equipped) TTextR(dl, HF(), 0.62f * u, px1 - 1.0f * u, py0 + 2.55f * u, kTGold, "EQUIPPED", 0.35f);
+		const float cw = std::min(7.0f * u, (px1 - px0 - 2.0f * u) / std::max<std::size_t>(1, facts.size()));
+		float fx = px1 - 1.0f * u - cw * static_cast<float>(facts.size());
+		for (const auto& [k, v] : facts) {
+			TTextC(dl, HFB(), 1.3f * u, fx + cw * 0.5f, py0 + 3.4f * u, kTInk, v);
+			TTextC(dl, HF(), 0.55f * u, fx + cw * 0.5f, py0 + 5.0f * u, kTLab, k, 0.3f);
+			fx += cw;
+		}
+	}
+	// (the bottom bar's place: what you carry, against what you can)
+	if (!a_magic) {
+		if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+			auto* av = pl->AsActorValueOwner();
+			const float w = av->GetActorValue(RE::ActorValue::kInventoryWeight), cap = av->GetActorValue(RE::ActorValue::kCarryWeight);
+			TText(dl, HF(), 0.7f * u, { A.x, size.y * 0.94f }, w > cap ? IM_COL32(230, 110, 90, 255) : kTLab, fmt::format("CARRYING {:.0f} / {:.0f}", w, cap), 0.3f);
+		}
+	}
 	if (!L.logged) {
 		L.logged = true;
 		logger::info("menus: {} drawn ours - {} rows, {} categories", a_magic ? "Magic" : "Inventory", rows.size(), cats.size());
 	}
 }
-// the Tab menu: Skyrim's own (hidden) keeps its keys; four medallions round the middle in their places, the night and essence
-// over them, your class under them
-void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now)
+// the Tab menu: Skyrim's own hidden, and ours whole - four medallions round the middle, the night and essence over them, your class
+// under them. (Noah, Nov 28: "when I hit circle, I can't go into my magic menu, items, or skills, or the map. But when I hit circle
+// and then I click X, it brings up the Edges UI inventory") the ring takes its own keys now: the stick, the d-pad, W A S D or the
+// arrows point at one, the mouse lights the one under it; A / Cross, Enter, E or a click opens it; B / Circle, Tab, Esc or a right
+// click closes the ring. Skyrim's own Tab menu never sees a key while ours is up (MenuControlsGate).
+std::atomic<bool> g_tweenOwn{ false };   // ours is up (the gate keeps Skyrim's Tab menu's keys from it)
+// the Tab menu up on its own (not under a menu it opened)
+bool TweenOurs(RE::UI* a_ui)
+{
+	return a_ui && a_ui->IsMenuOpen(RE::TweenMenu::MENU_NAME) && !a_ui->IsMenuOpen(RE::MainMenu::MENU_NAME) && !a_ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME) &&
+	       !a_ui->IsMenuOpen(RE::MagicMenu::MENU_NAME) && !a_ui->IsMenuOpen(RE::MapMenu::MENU_NAME) && !a_ui->IsMenuOpen(RE::StatsMenu::MENU_NAME);
+}
+void TweenOpen(int a_which)
+{
+	static constexpr const char* kName[4] = { "SKILLS", "MAGIC", "ITEMS", "MAP" };
+	logger::info("menus: the ring - {}", kName[std::clamp(a_which, 0, 3)]);
+	Tasks::AddUI([a_which] {
+		auto* q = RE::UIMessageQueue::GetSingleton();
+		if (!q) return;
+		q->AddMessage(RE::TweenMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr);
+		const RE::BSFixedString menu = a_which == 0 ? RE::StatsMenu::MENU_NAME : a_which == 1 ? RE::MagicMenu::MENU_NAME : a_which == 2 ? RE::InventoryMenu::MENU_NAME : RE::MapMenu::MENU_NAME;
+		q->AddMessage(menu, RE::UI_MESSAGE_TYPE::kShow, nullptr);
+	});
+}
+void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a_clicks)
 {
 	auto menu = a_ui->GetMenu(RE::TweenMenu::MENU_NAME);
 	auto* mv = menu ? menu->uiMovie.get() : nullptr;
 	if (!mv) return;
-	static bool logged = false;
-	if (!logged) {   // (what the Tab menu holds - for the next fit if a mod changed it)
-		logged = true;
-		RE::GFxValue root;
-		if (mv->GetVariable(&root, "_root")) root.VisitMembers([](const char* a_name, const RE::GFxValue& a_v) { if (a_name && a_v.IsDisplayObject()) logger::info("menus: Tab menu holds {}", a_name); });
-	}
 	mv->SetVisible(false);
+	g_tweenOwn = true;
 	auto* dl = ImGui::GetForegroundDrawList();
 	const float u = TU(size);
 	const ImVec2 c{ size.x * 0.5f, size.y * 0.5f };
@@ -252,9 +319,31 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now)
 	const float R = 9.0f * u, mr = 3.2f * u;
 	struct Med { const char* name; ImVec2 at; int icon; };
 	const Med meds[4] = { { "SKILLS", { c.x, c.y - R }, 0 }, { "MAGIC", { c.x - R * 1.35f, c.y }, 1 }, { "ITEMS", { c.x + R * 1.35f, c.y }, 2 }, { "MAP", { c.x, c.y + R }, 3 } };
+	// the keys: a direction points at its medallion; accept opens it; back closes the ring
+	static int sel = -1;
+	static double lastSeen = -10.0;
+	if (ImGui::GetTime() - lastSeen > 0.3) sel = -1;   // (newly opened: none chosen until you point)
+	lastSeen = ImGui::GetTime();
+	TmIn in{ g_padMove.exchange(0), g_padAccept.exchange(0), g_padBack.exchange(0), g_padSide.exchange(0), g_wheel.exchange(0), g_padTab.exchange(0), g_padDel.exchange(0) };
+	{
+		const float lx = g_lsX.load(), ly = g_lsY.load();   // (the stick, held: where it points)
+		if (std::hypot(lx, ly) > 0.5f) sel = std::abs(ly) >= std::abs(lx) ? (ly > 0 ? 0 : 3) : (lx < 0 ? 1 : 2);
+	}
+	if (in.moves < 0) sel = 0;
+	else if (in.moves > 0) sel = 3;
+	if (in.sides < 0) sel = 1;
+	else if (in.sides > 0) sel = 2;
 	const ImVec2 m = Cursor(size);
+	static TmMouse mouse;
+	mouse.Note(m, in);
+	for (int i = 0; i < 4; ++i) if (mouse.on && std::hypot(m.x - meds[i].at.x, m.y - meds[i].at.y) < mr * 1.25f) sel = i;
+	if (in.backs > 0) {
+		Tasks::AddUI([] { if (auto* q = RE::UIMessageQueue::GetSingleton()) q->AddMessage(RE::TweenMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr); });
+	} else if ((in.accepts > 0 && sel >= 0) || (a_clicks > 0 && sel >= 0 && std::hypot(m.x - meds[sel].at.x, m.y - meds[sel].at.y) < mr * 1.25f)) {
+		TweenOpen(sel);
+	}
 	for (const auto& md : meds) {
-		const bool hover = std::hypot(m.x - md.at.x, m.y - md.at.y) < mr * 1.2f;
+		const bool hover = md.icon == sel;
 		const float br = hover ? 1.0f : 0.75f + 0.1f * std::sin(now * 1.5f + md.icon);
 		for (int g = 3; g >= 1; --g) dl->AddCircleFilled(md.at, mr + g * 0.25f * u, IM_COL32(255, 122, 60, static_cast<int>(20 * br)), 40);
 		dl->AddCircleFilled(md.at, mr, IM_COL32(18, 11, 7, 235), 40);
@@ -285,4 +374,256 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now)
 		if (p) if (auto* sk = p->GetInfoRuntimeData().skills; sk && sk->data && sk->data->levelThreshold > 0) xp = std::clamp(sk->data->xp / sk->data->levelThreshold, 0.0f, 1.0f);
 		TBar(dl, { c.x - 6.0f * u, fy + 1.4f * u }, 12.0f * u, 0.16f * u, xp, kTAcc, IM_COL32(255, 255, 255, 40), true);
 	}
+}
+
+// ---- (Noah, Nov 28: "I also still see Edge's UI's quests, general stats, and system settings when I click start" - his pick: "Build
+// ours now") the Esc journal, ours: QUESTS, STATS and SYSTEM along the top (LB / RB, Q / E, or a click), Skyrim's own journal hidden
+// under it and never sent a key (MenuControlsGate). SYSTEM holds Resume, Save, Load, Settings, Mod Configuration (Skyrim's journal shown
+// again for SkyUI's pages), Co-op Party and Quit. QUESTS lists what is under way with its goals; a quest chosen and accepted goes on
+// (or off) the compass. STATS: you, the Curse and your records.
+std::atomic<bool> g_journalRaw{ false };   // (Mod Configuration) Skyrim's journal shown as it is, its keys its own, until it closes
+std::atomic<int>  g_startTab{ -1 };        // -1: chosen as the journal opens (Esc: SYSTEM; the journal key: QUESTS)
+std::atomic<bool> g_startViaEsc{ true };
+bool StartOwn(RE::UI* a_ui)
+{
+	return Hud::kTally && a_ui && a_ui->IsMenuOpen(RE::JournalMenu::MENU_NAME) && !a_ui->IsMenuOpen(RE::MainMenu::MENU_NAME) && !g_journalRaw;
+}
+void CloseJournal()
+{
+	Tasks::AddUI([] { if (auto* q = RE::UIMessageQueue::GetSingleton()) q->AddMessage(RE::JournalMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr); });
+}
+// returns false while it isn't ours (Mod Configuration's raw journal)
+bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, float dt)
+{
+	auto jm = a_ui->GetMenu(RE::JournalMenu::MENU_NAME);
+	auto* mv = jm ? jm->uiMovie.get() : nullptr;
+	if (g_journalRaw) {
+		if (mv) mv->SetVisible(true);
+		return false;
+	}
+	if (mv) mv->SetVisible(false);
+	auto* dl = ImGui::GetForegroundDrawList();
+	const float u = TU(size), W = size.x, H = size.y;
+	static double lastSeen = -10.0;
+	static float openA = 0.0f;
+	static int page = 0;       // 0 the tabs, 1 Load
+	static int focus = 0, ask = 0, askFocus = 0;   // ask: 0 none, 1 quit to the main menu, 2 quit to the desktop
+	static std::vector<Compass::JournalQuest> quests;
+	static int qsel = 0;
+	static float qscroll = 0;
+	const bool fresh = ImGui::GetTime() - lastSeen > 0.3;
+	lastSeen = ImGui::GetTime();
+	if (fresh) {
+		openA = 0.0f, page = 0, focus = 0, ask = 0, qsel = 0, qscroll = 0;
+		if (g_startTab.load() < 0) g_startTab = g_startViaEsc ? 2 : 0;
+		quests = Compass::Journal();
+		logger::info("journal: ours - {} quests under way, opened on {}", quests.size(), g_startTab.load() == 2 ? "SYSTEM" : "QUESTS");
+	}
+	openA = std::min(1.0f, openA + dt * 5.0f);
+	dl->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 2, 1, static_cast<int>(215 * openA)));
+	TmIn in{ g_padMove.exchange(0), g_padAccept.exchange(0), g_padBack.exchange(0), g_padSide.exchange(0), g_wheel.exchange(0), g_padTab.exchange(0), g_padDel.exchange(0) };
+	TmStick(in, dt);
+	const ImVec2 cur = Cursor(size);
+	bool click = a_clicks > 0;
+	// pages over it: the party, Load
+	if (g_partyOpen) {
+		TallyPartyPanel(dl, size, click, false);
+		if (in.backs > 0) g_partyOpen = false;
+		return true;
+	}
+	if (page == 1) {
+		if (!TmLoad(dl, size, static_cast<float>(ImGui::GetTime()), dt, openA, cur, click, in)) page = 0;
+		return true;
+	}
+	if (ask) {
+		const int r = TmAsk(dl, size, openA, ask == 1 ? "QUIT TO THE MAIN MENU?" : "QUIT TO THE DESKTOP?", "Anything since your last save is lost.", cur, click, in, askFocus);
+		if (r == 1) {
+			const bool desk = ask == 2;
+			logger::info("journal: quit to the {}", desk ? "desktop" : "main menu");
+			CloseJournal();
+			Tasks::Add([desk] { if (auto* mn = RE::Main::GetSingleton()) { if (desk) mn->GetRuntimeData().quitGame = true; else mn->GetRuntimeData().resetGame = true; } });
+			ask = 0;
+		} else if (r == 0) ask = 0;
+		return true;
+	}
+	// the tabs
+	static constexpr const char* kTabs[3] = { "QUESTS", "STATS", "SYSTEM" };
+	int tab = std::clamp(g_startTab.load(), 0, 2);
+	if (in.tabs) tab = (tab + (in.tabs > 0 ? 1 : 2)) % 3, focus = 0;
+	{
+		const float ty = 5.2f * u;
+		float total = 0;
+		for (const char* t : kTabs) total += TMeasure(HF(), 1.25f * u, t, 0.4f).x + 4.0f * u;
+		float x = W * 0.5f - total * 0.5f;
+		for (int i = 0; i < 3; ++i) {
+			const float tw = TMeasure(HF(), 1.25f * u, kTabs[i], 0.4f).x;
+			bool hv = false;
+			if (TmWord(dl, HF(), 1.25f * u, x + tw * 0.5f, ty, kTabs[i], i == tab, cur, click, 0.4f, openA, &hv)) tab = i, focus = 0, click = false;
+			if (i == tab) dl->AddRectFilled({ x, ty + 1.75f * u }, { x + tw, ty + 1.88f * u }, Fade(kTAcc, openA));
+			x += tw + 4.0f * u;
+		}
+		dl->AddRectFilledMultiColor({ W * 0.2f, ty + 2.6f * u }, { W * 0.5f, ty + 2.66f * u }, IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, 60), IM_COL32(220, 207, 185, 60), IM_COL32(220, 207, 185, 0));
+		dl->AddRectFilledMultiColor({ W * 0.5f, ty + 2.6f * u }, { W * 0.8f, ty + 2.66f * u }, IM_COL32(220, 207, 185, 60), IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, 60));
+	}
+	g_startTab = tab;
+	if (tab == 0) {
+		// QUESTS: the list at the left, the chosen one's goals at the right
+		const float L = W * 0.14f, lw = W * 0.3f, top = 10.5f * u, rowH = 2.5f * u, bottom = H - 5.0f * u;
+		const float R = L + lw + 3.0f * u, rw = W * 0.86f - R;
+		const int n = static_cast<int>(quests.size());
+		if (n == 0) {
+			TTextC(dl, Inter(), 1.0f * u, W * 0.5f, top + 3.0f * u, Fade(kTTxt, openA), "No quests under way.");
+		} else {
+			if (in.moves) qsel = std::clamp(qsel + in.moves, 0, n - 1);
+			if (in.wheel) qscroll = std::clamp(qscroll + in.wheel * 1.0f, 0.0f, std::max(0.0f, static_cast<float>(n) - (bottom - top) / rowH));
+			const int fits = std::max(1, static_cast<int>((bottom - top) / rowH));
+			if (qsel < qscroll) qscroll = static_cast<float>(qsel);
+			if (qsel >= qscroll + fits) qscroll = static_cast<float>(qsel - fits + 1);
+			static TmMouse mouse;
+			mouse.Note(cur, in);
+			dl->PushClipRect({ L - 1.0f * u, top - 0.5f * u }, { L + lw + 1.0f * u, bottom }, true);
+			for (int i = 0; i < n; ++i) {
+				const float y = top + (static_cast<float>(i) - qscroll) * rowH;
+				if (y < top - rowH || y > bottom) continue;
+				const bool over = mouse.on && cur.x >= L && cur.x <= L + lw && cur.y >= y && cur.y < y + rowH - 0.3f * u;
+				if (over) qsel = i;
+				const bool on = i == qsel;
+				if (on) {
+					dl->AddRectFilledMultiColor({ L, y }, { L + lw, y + rowH - 0.3f * u }, IM_COL32(255, 122, 60, static_cast<int>(70 * openA)), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(255, 122, 60, static_cast<int>(70 * openA)));
+					dl->AddRectFilled({ L, y }, { L + 0.22f * u, y + rowH - 0.3f * u }, Fade(kTAcc, openA));
+				}
+				if (quests[i].active) {   // (on the compass: a small ember diamond)
+					const ImVec2 dc{ L + 1.1f * u, y + rowH * 0.42f };
+					const float r = 0.32f * u;
+					dl->AddQuadFilled({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTEmb, openA));
+				}
+				std::string t = quests[i].title;
+				while (t.size() > 4 && TMeasure(HF(), 1.0f * u, t, 0.03f).x > lw - 3.5f * u) t = t.substr(0, t.size() - 4) + "...";
+				TText(dl, HF(), 1.0f * u, { L + 2.0f * u, y + 0.2f * u }, Fade(on ? kTInk : kTTxt, openA), t, 0.03f);
+				TText(dl, Inter(), 0.6f * u, { L + 2.0f * u, y + 1.3f * u }, Fade(kTLab, openA * 0.9f), quests[i].kind);
+				if (over && click) {
+					if (on) in.accepts++;   // (a click on the one chosen: on or off the compass)
+					click = false;
+				}
+			}
+			dl->PopClipRect();
+			qsel = std::clamp(qsel, 0, n - 1);
+			auto& q = quests[qsel];
+			if (in.accepts > 0) {
+				q.active = !q.active;
+				Compass::Track(q.quest, q.active);
+				Forms::Play(gen::Sound::quest_step);
+			}
+			// the goals
+			TText(dl, HFB(), 1.6f * u, { R, top }, Fade(kTInk, openA), Upper(q.title), 0.12f);
+			TText(dl, HF(), 0.7f * u, { R, top + 2.2f * u }, Fade(q.active ? kTAcc : kTLab, openA), q.active ? std::string("ON THE COMPASS  \xC2\xB7  ACCEPT TO TAKE IT OFF") : std::string("ACCEPT TO SHOW IT ON THE COMPASS"), 0.3f);
+			float gy = top + 4.2f * u;
+			for (const auto& [goal, done] : q.goals) {
+				std::vector<std::string> lines(1);
+				std::istringstream ws{ goal };
+				std::string wd;
+				while (ws >> wd) {
+					if (!lines.back().empty() && Measure(Inter(), 0.95f * u, lines.back() + " " + wd).x > rw - 2.0f * u) lines.emplace_back();
+					lines.back() += (lines.back().empty() ? "" : " ") + wd;
+				}
+				const float r = 0.3f * u;
+				const ImVec2 dc{ R + 0.4f * u, gy + 0.6f * u };
+				if (done) dl->AddQuad({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTGold, openA * 0.6f), 0.07f * u);
+				else dl->AddQuadFilled({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTAcc, openA));
+				for (const auto& ln : lines) {
+					TText(dl, Inter(), 0.95f * u, { R + 1.4f * u, gy }, Fade(done ? kTLab : kTInk, openA * (done ? 0.7f : 1.0f)), ln);
+					if (done) dl->AddLine({ R + 1.4f * u, gy + 0.62f * u }, { R + 1.4f * u + Measure(Inter(), 0.95f * u, ln).x, gy + 0.62f * u }, Fade(kTLab, openA * 0.6f), 1.0f);
+					gy += 1.35f * u;
+				}
+				gy += 0.55f * u;
+				if (gy > bottom) break;
+			}
+		}
+	} else if (tab == 1) {
+		// STATS: you, the Curse, your records - each a number over its name
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		const auto rec = Stats::Lifetime();
+		int freed = 0;
+		for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) freed += Curse::Freed(t) ? 1 : 0;
+		auto* cal = RE::Calendar::GetSingleton();
+		const int days = cal && cal->gameDaysPassed ? static_cast<int>(cal->gameDaysPassed->value) : 0;
+		const int cls = Classes::Get();
+		struct Fig { const char* name; std::string v; };
+		const std::string you = p && p->GetName() ? std::string(p->GetName()) : std::string("You");
+		const std::string race = p && p->GetRace() && p->GetRace()->GetName() ? std::string(p->GetRace()->GetName()) : std::string();
+		TTextC(dl, HFB(), 1.9f * u, W * 0.5f, 10.0f * u, Fade(kTInk, openA), Upper(you), 0.12f);
+		TTextC(dl, HF(), 0.8f * u, W * 0.5f, 12.6f * u, Fade(kTLab, openA), Upper((cls >= 0 ? std::string(Classes::Name(cls)) + "  \xC2\xB7  " : std::string()) + race + fmt::format("  \xC2\xB7  LEVEL {}", p ? p->GetLevel() : 0)), 0.3f);
+		const std::vector<std::pair<const char*, std::vector<Fig>>> groups = {
+			{ "THE CURSE", { { "NIGHT", Num(s.round) }, { "CITIES FREED", fmt::format("{} of {}", freed, gen::kTowns.size()) }, { "CURSED ESSENCE", Num(s.points) }, { "DAYS PASSED", Num(days) } } },
+			{ "RECORDS", { { "BEST NIGHT", Num(rec.bestNight) }, { "NIGHTS SURVIVED", Num(rec.nights) }, { "KILLS", Num(rec.kills) }, { "TRIALS COMPLETED", Num(rec.trials) } } },
+			{ "", { { "BEST STREAK", Num(rec.bestStreak) }, { "MINI-BOSSES", Num(rec.minis) }, { "WONDERS WON", Num(rec.wonders) }, { "PATH SECRETS", Num(rec.quests) } } },
+		};
+		const float L = W * 0.5f - 25.5f * u, tw = 51.0f * u, cw = tw / 4.0f;
+		float y = 16.0f * u;
+		for (const auto& [head, figs] : groups) {
+			if (*head) {
+				TText(dl, HF(), 0.9f * u, { L, y }, Fade(kTAcc, openA), head, 0.3f);
+				y += 1.5f * u;
+				dl->AddLine({ L, y }, { L + tw, y }, IM_COL32(220, 207, 185, static_cast<int>(42 * openA)), 1.0f);
+				y += 1.0f * u;
+			}
+			for (int i = 0; i < static_cast<int>(figs.size()); ++i) {
+				const float cx = L + cw * (static_cast<float>(i) + 0.5f);
+				if (i > 0) dl->AddLine({ L + cw * i, y + 0.2f * u }, { L + cw * i, y + 3.2f * u }, IM_COL32(220, 207, 185, static_cast<int>(26 * openA)), 1.0f);
+				TTextC(dl, HFB(), 1.9f * u, cx, y, Fade(kTInk, openA), figs[i].v);
+				TTextC(dl, HF(), 0.62f * u, cx, y + 2.35f * u, Fade(kTLab, openA * 0.9f), figs[i].name, 0.35f);
+			}
+			y += 4.6f * u;
+		}
+		TTextC(dl, Inter(), 0.75f * u, W * 0.5f, y + 1.0f * u, Fade(kTLab, openA * 0.85f), "Your skills: the ring (Circle / B, or Tab) - SKILLS");
+	} else {
+		// SYSTEM
+		std::string why;
+		const bool maySave = Director::MayRest(why);
+		struct Row { const char* text; int what; bool dim; };
+		const Row rows[8] = { { "RESUME", 0, false }, { "SAVE", 1, !maySave }, { "LOAD", 2, false }, { "SETTINGS", 3, false }, { "MOD CONFIGURATION", 4, false },
+			{ "CO-OP PARTY", 5, !Net::Available() }, { "QUIT TO THE MAIN MENU", 6, false }, { "QUIT TO THE DESKTOP", 7, false } };
+		if (in.moves) focus = std::clamp(focus + in.moves, 0, 7);
+		static TmMouse mouse;
+		mouse.Note(cur, in);
+		float y = H * 0.27f;
+		for (int i = 0; i < 8; ++i) {
+			bool hv = false;
+			const bool hit = TmWord(dl, HF(), 1.45f * u, W * 0.5f, y, rows[i].text, i == focus, mouse.on ? cur : ImVec2{ -1e5f, -1e5f }, click, 0.35f, openA * (rows[i].dim ? 0.45f : 1.0f), &hv);
+			if (hv && mouse.on) focus = i;
+			if (hit || (in.accepts > 0 && i == focus)) {
+				in.accepts = 0;
+				switch (rows[i].what) {
+				case 0: CloseJournal(); break;
+				case 1:
+					if (!maySave) { Hud::Banner(why.empty() ? std::string("You can't save now") : why, 3.0f); break; }
+					Tasks::Add([] {
+						auto* pl = RE::PlayerCharacter::GetSingleton();
+						auto* sl = RE::BGSSaveLoadManager::GetSingleton();
+						if (!pl || !sl) return;
+						const auto t = std::time(nullptr);
+						std::tm lt{};
+						localtime_s(&lt, &t);
+						char stamp[32];
+						std::strftime(stamp, sizeof(stamp), "%Y%m%d-%H%M%S", &lt);
+						const std::string name = fmt::format("CurseOfAlduin - {} - Save - {}", pl->GetName(), stamp);
+						sl->Save(name.c_str());
+						Hud::Banner("GAME SAVED", 2.5f);
+						logger::info("journal: saved '{}'", name);
+					});
+					break;
+				case 2: page = 1, RequestSaves(); break;
+				case 3: g_tmGame = true; break;
+				case 4: g_journalRaw = true, logger::info("journal: Skyrim's own journal shown for Mod Configuration"); break;
+				case 5: if (Net::Available()) g_partyOpen = true, g_partyFocus = 0; break;
+				case 6: ask = 1, askFocus = 1; break;
+				default: ask = 2, askFocus = 1; break;
+				}
+			}
+			y += 2.6f * u;
+		}
+		if (!maySave && focus == 1) TTextC(dl, Inter(), 0.75f * u, W * 0.5f, y + 1.0f * u, Fade(kTLab, openA), why);
+	}
+	if (in.backs > 0) CloseJournal();
+	return true;
 }

@@ -404,3 +404,47 @@ namespace coa::Compass
 		h.watchers = watchers;
 	}
 }
+
+namespace coa::Compass
+{
+	std::vector<JournalQuest> Journal()
+	{
+		std::vector<JournalQuest> out;
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		if (!dh) return out;
+		using T = RE::QUEST_DATA::Type;
+		for (auto* q : dh->GetFormArray<RE::TESQuest>()) {
+			if (!q || !q->IsRunning() || q->IsCompleted()) continue;
+			JournalQuest j;
+			for (auto* o : q->objectives) {
+				if (!o || o->displayText.empty()) continue;
+				const auto st = o->state.get();
+				if (st == RE::QUEST_OBJECTIVE_STATE::kDisplayed) j.goals.emplace_back(Fill(q, o->displayText.c_str()), false);
+				else if (st == RE::QUEST_OBJECTIVE_STATE::kCompletedDisplayed) j.goals.emplace_back(Fill(q, o->displayText.c_str()), true);
+			}
+			const char* n = q->GetName();
+			if (!n || !*n || j.goals.empty()) continue;
+			j.quest = q, j.title = n, j.active = q->IsActive();
+			const auto t = q->GetType();
+			j.kind = t == T::kMainQuest ? "Main quest" : t == T::kSideQuest ? "Side quest" : t == T::kMiscellaneous ? "Miscellaneous" : t == T::kDaedric ? "Daedric" :
+			         t == T::kCivilWar ? "Civil War" : t == T::kMagesGuild ? "College of Winterhold" : t == T::kThievesGuild ? "Thieves Guild" : t == T::kDarkBrotherhood ? "Dark Brotherhood" :
+			         t == T::kCompanionsQuest ? "Companions" : "Quest";
+			std::reverse(j.goals.begin(), j.goals.end());   // (the newest goal first, as Skyrim's journal lists them)
+			out.push_back(std::move(j));
+		}
+		std::stable_sort(out.begin(), out.end(), [](const JournalQuest& a, const JournalQuest& b) { return a.active != b.active ? a.active : a.title < b.title; });
+		return out;
+	}
+	void Track(RE::TESQuest* a_quest, bool a_on)
+	{
+		auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		auto* policy = vm ? vm->GetObjectHandlePolicy() : nullptr;
+		if (!a_quest || !policy) return;
+		const auto h = policy->GetHandleForObject(RE::TESQuest::FORMTYPE, a_quest);
+		if (!h) return;
+		RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
+		auto* args = RE::MakeFunctionArguments(static_cast<bool>(a_on));
+		vm->DispatchMethodCall2(h, "Quest", "SetActive", args, none);
+		logger::info("journal: {} {}", a_quest->GetName(), a_on ? "shown on the compass" : "taken off the compass");
+	}
+}
