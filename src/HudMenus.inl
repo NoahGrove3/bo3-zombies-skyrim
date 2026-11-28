@@ -274,7 +274,7 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now)
 	{
 		const std::string night = s.round > 0 ? fmt::format("NIGHT {}", s.round) : std::string("THE CURSE OF ALDUIN");
 		TTextC(dl, HFB(), 2.0f * u, c.x, c.y - R - mr - 5.2f * u, kTInk, night, 0.2f, IM_COL32(232, 90, 40, 255), 0.3f * u);
-		TTextC(dl, HF(), 0.85f * u, c.x, c.y - R - mr - 2.6f * u, kTGold, Num(s.points) + "  CURSED ESSENCE", 0.2f);
+		EssenceBadge(dl, c.x, c.y - R - mr - 3.0f * u, u, s.points, 1.0f, 1);
 		const int cls = Classes::Get();
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		const int lvl = p ? p->GetLevel() : 0;

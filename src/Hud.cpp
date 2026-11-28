@@ -36,6 +36,7 @@ namespace coa
 		PresentFn            g_present = nullptr;
 		std::mutex           g_lock;
 		float                g_loadCover = 0;   // (a saved game from the main menu) our loading screen's alpha
+		float                g_loadP = 0;       // its bar: filling while Skyrim loads, full as the world comes in
 		Hud::State           g_state;
 		std::deque<std::pair<std::string, float>>                    g_bannerQ;  // (messages waiting their turn)
 		std::deque<std::tuple<std::string, std::string, float>>     g_loreQ;
@@ -50,6 +51,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_menuBg = nullptr;   // the main menu's backdrop (tools/cover.py, MENU=1)
 		ID3D11ShaderResourceView* g_menuFog = nullptr;  // a tileable fog layer that drifts over it
 		ID3D11ShaderResourceView* g_mapIcons = nullptr;  // the world map's marker icons, an 8x8 atlas (tools/mapicons.py)
+		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
 		ID3D11ShaderResourceView* g_tallyTex = nullptr;   // (Noah, Nov 28: the tallies as carved runes) 4 groove strokes (tools/tallytex.py)
 		ID3D11ShaderResourceView* g_essence = nullptr;  // the Cursed Essence emblem: 8x6 flipbook (tools/essence.py)
 		ID3D11ShaderResourceView* g_moon = nullptr;     // the night box's blood moon: 8x6 flipbook (tools/bloodmoon.py)
@@ -2017,7 +2019,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float tx = onRight ? coin.x - cr - 22 * k - numW : coin.x + cr + 22 * k;
 				const float lx = onRight ? coin.x - cr - 23 * k - Measure(g_body, 11 * k, "CURSED ESSENCE").x : coin.x + cr + 23 * k;
 				Txt(dl, g_num, 26 * k, { tx, coin.y - 9 * k }, rising ? IM_COL32(200, 228, 255, 255) : kParch, num, rising ? 2 * k : 1.2f * k, rising ? IM_COL32(90, 150, 255, 255) : IM_COL32(0, 0, 0, 220));
-				Txt(dl, g_body, 11 * k, { lx, coin.y - 23 * k }, IM_COL32(190, 160, 255, 230), "CURSED ESSENCE", 1 * k, IM_COL32(0, 0, 0, 200));
+				Txt(dl, g_body, 11 * k, { lx, coin.y - 23 * k }, IM_COL32(150, 195, 255, 230), "CURSED ESSENCE", 1 * k, IM_COL32(0, 0, 0, 200));
 				for (const auto& m : s.motes) {  // the kills' essence, flying in
 					const float u = std::clamp(m[2] / 0.75f, 0.0f, 1.0f), e = u * u * (3 - 2 * u);
 					const ImVec2 from{ m[0] * size.x, m[1] * size.y };
@@ -2025,14 +2027,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					const float  iu = 1 - e;
 					const ImVec2 p{ iu * iu * from.x + 2 * iu * e * mid.x + e * e * coin.x, iu * iu * from.y + 2 * iu * e * mid.y + e * e * coin.y };
 					const float  r = (5.5f - 2.5f * e) * k;
-					dl->AddCircleFilled(p, r * 2.6f, IM_COL32(150, 90, 255, 60), 16);
-					dl->AddCircleFilled(p, r, IM_COL32(205, 175, 255, 235), 16);
+					dl->AddCircleFilled(p, r * 2.6f, IM_COL32(80, 150, 255, 60), 16);   // (Noah, Nov 28: blue, as the essence is)
+					dl->AddCircleFilled(p, r, IM_COL32(170, 210, 255, 235), 16);
 					dl->AddCircleFilled(p, r * 0.45f, IM_COL32(245, 250, 255, 255), 10);
 				}
 				if (s.gainTime > 0) {
 					const std::string g = (s.lastGain > 0 ? "+" : "") + std::to_string(s.lastGain);
 					const float       rise = (1.0f - s.gainTime) * 22 * k;
-					Txt(dl, g_num, 20 * k, { onRight ? coin.x - cr - 9 * k - Measure(g_num, 20 * k, g).x : coin.x + cr + 9 * k, coin.y - 52 * k - rise }, Fade(s.lastGain < 0 ? IM_COL32(230, 60, 50, 255) : IM_COL32(240, 205, 90, 255), s.gainTime), g, 1.2f * k, IM_COL32(0, 0, 0, 200));
+					Txt(dl, g_num, 20 * k, { onRight ? coin.x - cr - 9 * k - Measure(g_num, 20 * k, g).x : coin.x + cr + 9 * k, coin.y - 52 * k - rise }, Fade(s.lastGain < 0 ? IM_COL32(230, 60, 50, 255) : IM_COL32(170, 210, 255, 255), s.gainTime), g, 1.2f * k, IM_COL32(0, 0, 0, 200));
 				}
 				if (s.styleTime > 0 && !s.styleTag.empty()) {  // (Noah: points for style) its tag over the septims
 					const float a = std::min(1.0f, s.styleTime / 0.4f), pop = 1.0f + 0.25f * std::max(0.0f, s.styleTime - 1.5f) / 0.3f;
@@ -5860,6 +5862,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\menu_fire.png", nullptr, &g_fire);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\essence.png", nullptr, &g_essence);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\tally.png", nullptr, &g_tallyTex);
+			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\altaricons.png", nullptr, &g_altarIcons);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\bloodmoon.png", nullptr, &g_moon);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\divider.png", nullptr, &g_divider);
 			g_init = true;
@@ -6756,6 +6759,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				else if (!loadIn.time_since_epoch().count()) loadIn = tCover;
 				if ((loadIn.time_since_epoch().count() && secs(tCover - loadIn) > 0.6f) || secs(tCover - loadStart) > 180.0f) loadCover = 2, loadFade = tCover;
 			}
+			// (Noah, Nov 28: "the loading bar is full from the beginning instead of filling up then when its full it loads into the game") the
+			// bar fills as the load goes - quickly at first, slowing as it nears the end (a load's length can't be known) - and runs to
+			// full once the world is in, before the screen fades
+			{
+				static bool was = false;
+				const bool on = loadCover == 1;
+				if (on && !was) g_loadP = 0.0f;
+				was = on;
+				if (on) {
+					if (!loadIn.time_since_epoch().count()) g_loadP = std::max(g_loadP, 0.9f * (1.0f - std::exp(-secs(tCover - loadStart) / 6.0f)));
+					else g_loadP += (1.0f - g_loadP) * std::min(1.0f, dt * 9.0f);
+				} else if (loadCover == 2) g_loadP = 1.0f;
+			}
 			g_loadCover = loadCover == 1 ? 1.0f : loadCover == 2 ? std::max(0.0f, 1.0f - secs(tCover - loadFade) / 1.0f) : 0.0f;
 			if (loadCover == 2 && g_loadCover <= 0.0f) loadCover = 0;
 			constexpr const char* kNewGameFile = "Data/SKSE/Plugins/CurseOfAlduin/newgame_seconds.txt";
@@ -7051,7 +7067,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			if (g_loadCover > 0.0f && !coverPhase) {
 				const float u = g_loadCover;
 				// (Noah, Nov 27: "The curse of Alduin loading screen on an existing save should say 'loading save' on the bottom right")
-				DrawBootScreen(io.DisplaySize, u * u * (3.0f - 2.0f * u), -1.0f, "LOADING SAVE");
+				DrawBootScreen(io.DisplaySize, u * u * (3.0f - 2.0f * u), std::clamp(g_loadP, 0.0f, 1.0f), "LOADING SAVE");
 			}
 			// (the launch's loading screen, once Skyrim's data is in and our menu ready: faded off over it)
 			if (!g_bootDone && !bootScreen) {

@@ -67,6 +67,29 @@ void TTextR(ImDrawList* dl, ImFont* f, float px, float rx, float y, ImU32 col, c
 {
 	TText(dl, f, px, { rx - TMeasure(f, px, s, a_track).x, y }, col, s, a_track, a_glow, a_glowR);
 }
+// (Noah, Nov 28: "in the echo alter and menu selection UI the cursed essence balance should use that same blue UI look") your essence
+// as the HUD's corner shows it: the turning blue soul, the number, CURSED ESSENCE in blue - a_align 0 left, 1 centred, 2 right of a_x
+constexpr ImU32 kEssBlue = IM_COL32(120, 180, 255, 255);
+void EssenceBadge(ImDrawList* dl, float a_x, float a_y, float u, int a_points, float a_alpha, int a_align)
+{
+	const std::string num = Num(a_points);
+	const float nh = 1.15f * u, lh = 0.55f * u, cr = 0.95f * u;
+	const float tw = std::max(TMeasure(HFB(), nh, num).x, TMeasure(HF(), lh, "CURSED ESSENCE", 0.35f).x);
+	const float W = cr * 2.0f + 0.6f * u + tw;
+	const float x0 = a_align == 0 ? a_x : a_align == 1 ? a_x - W * 0.5f : a_x - W;
+	const ImVec2 coin{ x0 + cr, a_y + cr * 0.85f };
+	if (auto* tex = g_essence) {
+		const int fr = static_cast<int>(ImGui::GetTime() * 24.0) % 48;
+		const float uu = (fr % 8) / 8.0f, vv = (fr / 8) / 6.0f, hh = cr * 1.55f;
+		dl->AddCircleFilled(coin, cr * 1.05f, IM_COL32(0, 0, 0, static_cast<int>(110 * a_alpha)), 32);
+		dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { coin.x - hh, coin.y - hh }, { coin.x + hh, coin.y + hh }, { uu, vv }, { uu + 0.125f, vv + 1.0f / 6.0f }, IM_COL32(255, 255, 255, static_cast<int>(255 * a_alpha)));
+	} else {
+		dl->AddCircleFilled(coin, cr * 0.8f, Fade(kEssBlue, a_alpha), 28);
+	}
+	const float tx = x0 + cr * 2.0f + 0.6f * u;
+	TText(dl, HFB(), nh, { tx, a_y - 0.1f * u }, Fade(IM_COL32(232, 240, 255, 255), a_alpha), num, 0.0f, IM_COL32(90, 150, 255, 255), 0.06f * u);
+	TText(dl, HF(), lh, { tx, a_y + nh + 0.05f * u }, Fade(kEssBlue, a_alpha * 0.95f), "CURSED ESSENCE", 0.35f);
+}
 // a box's soft fade (Noah: "make the transitions and visuals fade in and out smoothly"): in over a_in seconds, out over its last
 // a_out of a_total
 float TFade(float a_left, float a_total, float a_in = 0.35f, float a_out = 0.6f)
@@ -406,7 +429,8 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 		if (age > 0.75f) continue;   // (a kill's essence mote lives 0.75 s)
 		const float a = std::clamp(1.0f - (age - 0.45f) / 0.3f, 0.0f, 1.0f) * std::clamp(age / 0.06f, 0.0f, 1.0f);
 		const ImVec2 p{ m[0] * size.x, m[1] * size.y - age * 2.2f * u };
-		TTextC(dl, HFB(), 0.95f * u, p.x, p.y, Fade(kTGold, a), "+" + std::to_string(std::max(1, s.lastGain > 0 ? std::min(s.lastGain, 100) : 10)), 0.0f, IM_COL32(241, 170, 70, 255), 0.2f * u);
+		// (Noah, Nov 28: "the motes flying in are gold instead of blue") the essence's own blue
+		TTextC(dl, HFB(), 0.95f * u, p.x, p.y, Fade(IM_COL32(200, 225, 255, 255), a), "+" + std::to_string(std::max(1, s.lastGain > 0 ? std::min(s.lastGain, 100) : 10)), 0.0f, IM_COL32(90, 150, 255, 255), 0.2f * u);
 	}
 }
 
@@ -603,8 +627,33 @@ void TallyAltarQuest(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 // ---- the Echo Altar (Noah, Nov 27: the new altar menu - "the class painting, the tab icons along the top, every brew with its own
 // icon"): a wide panel over a dimmed world, its tabs along the top (Q / E or the shoulder buttons step between them), the open tab's
 // rows under them; the row in focus lit with an ember bar at its left (the altar is driven by Shops' focus rows, as before)
+// one of the altar's carved glyphs (tools/altaricons.py: 8 x 2), tinted; a soft dark shadow under it
+bool AltarIcon(ImDrawList* dl, int a_idx, ImVec2 c, float r, ImU32 col)
+{
+	if (!g_altarIcons || a_idx < 0 || a_idx > 15) return false;
+	const ImVec2 uv0{ (a_idx % 8) / 8.0f, (a_idx / 8) / 2.0f }, uv1{ uv0.x + 0.125f, uv0.y + 0.5f };
+	const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(g_altarIcons));
+	const float al = ((col >> IM_COL32_A_SHIFT) & 0xFF) / 255.0f, o = std::max(1.0f, r * 0.06f);
+	dl->AddImage(tex, { c.x - r + o, c.y - r + o }, { c.x + r + o, c.y + r + o }, uv0, uv1, IM_COL32(0, 0, 0, static_cast<int>(150 * al)));
+	dl->AddImage(tex, { c.x - r, c.y - r }, { c.x + r, c.y + r }, uv0, uv1, col);
+	return true;
+}
+// a kit or Armory item's glyph by what it is (its name says)
+int KitIcon(const std::string& a_name)
+{
+	auto has = [&](const char* w) { return a_name.find(w) != std::string::npos; };
+	if (has("Set") || has("Armor") || has("Armour")) return 10;
+	if (has("Flask") || has("Brew")) return 11;
+	if (has("Conjure") || has("Call of") || has("Summon") || has("Bound") || has("Wyrm")) return 9;
+	if (has("Staff") || has("Sword") || has("Blade") || has("Scythe") || has("Rapier") || has("Wand") || has("Bow") || has("Mace") || has("Axe") || has("Dagger") || has("Hammer") || has("Spear") || has("Pike") || has("Quarterstaff") || has("Edge") || has("Fang")) return 7;
+	return 8;
+}
 void TallyTabIcon(ImDrawList* dl, int a_sec, ImVec2 c, float r, ImU32 col)
 {
+	{   // (Noah, Nov 28: "the icons ... need to be enhanced and polished") the carved glyphs, where they are installed
+		const int idx = a_sec == 210 ? 0 : a_sec == 211 ? 1 : a_sec == 212 ? 2 : a_sec == 213 ? 3 : a_sec == 214 ? 4 : a_sec == 217 ? 5 : 6;
+		if (AltarIcon(dl, idx, c, r * 1.25f, col)) return;
+	}
 	const float w = std::max(1.0f, r * 0.16f);
 	switch (a_sec) {
 	case 210: {   // Your Kit: a shield
@@ -721,7 +770,9 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		if (s.altarFreed) right = "CURSE LIFTED  \xC2\xB7  " + right;
 		TTextR(dl, HF(), 0.7f * u, B.x, A.y - 1.4f * u, Fade(s.altarFreed ? kTGold : kTLab, fade), right, 0.3f);
 	}
-	dl->AddRectFilled({ A.x, A.y + 2 * u }, { B.x, B.y + 2 * u }, IM_COL32(0, 0, 0, static_cast<int>(90 * fade)));   // (its shadow)
+	// (Noah, Nov 28: "Towards the bottom of the Echo Alter UI, there's an extra black bar past the orange border" - its drop shadow, a
+	// second box 2 units lower) no hard shadow: a soft one that fades out below the panel
+	dl->AddRectFilledMultiColor({ A.x, B.y }, { B.x, B.y + 1.6f * u }, IM_COL32(0, 0, 0, static_cast<int>(60 * fade)), IM_COL32(0, 0, 0, static_cast<int>(60 * fade)), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0));
 	dl->AddRectFilled(A, B, IM_COL32(12, 7, 4, static_cast<int>(184 * fade)));
 	dl->AddRect(A, B, IM_COL32(232, 112, 63, static_cast<int>(89 * fade)), 0.0f, 0, 0.08f * u);
 	// the tabs
@@ -787,15 +838,19 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 	auto price = [&](float rx, float py, int cost, bool can) {
 		TTextR(dl, HF(), 0.9f * u, rx, py, Fade(can ? kTGold : IM_COL32(200, 90, 70, 255), bodyA), Num(cost));
 	};
-	auto line = [&](int a_row, float x0, float x1, ImU32 a_dot, const std::string& a_name, const std::string& a_sub, const std::string& a_right, ImU32 a_rightCol, int a_tier = -1, bool a_lock = false) {
+	auto line = [&](int a_row, float x0, float x1, ImU32 a_dot, const std::string& a_name, const std::string& a_sub, const std::string& a_right, ImU32 a_rightCol, int a_tier = -1, bool a_lock = false, int a_icon = -1) {
 		const float h = (a_sub.empty() ? 2.2f : 3.0f) * u;
 		rowBg(a_row, x0, y, x1, y + h, a_lock);
 		const float tx = x0 + 1.0f * u + (a_dot ? 1.6f * u : 0.0f);
 		if (a_dot) {
 			const ImVec2 c{ x0 + 1.6f * u, y + h * 0.5f };
-			dl->AddCircleFilled(c, 0.75f * u, Fade(a_dot, 0.25f * bodyA), 20);
-			const float r = 0.45f * u;
-			dl->AddQuadFilled({ c.x, c.y - r }, { c.x + r, c.y }, { c.x, c.y + r }, { c.x - r, c.y }, Fade(a_dot, bodyA));
+			// (the item's own glyph in its colour, in a soft ring of it; the old diamond where the glyphs are missing)
+			dl->AddCircleFilled(c, 0.95f * u, Fade(a_dot, 0.16f * bodyA), 24);
+			dl->AddCircle(c, 0.95f * u, Fade(a_dot, 0.45f * bodyA), 24, 0.06f * u);
+			if (a_icon < 0 || !AltarIcon(dl, a_icon, c, 0.72f * u, Fade(a_dot, bodyA * (a_lock ? 0.5f : 1.0f)))) {
+				const float r = 0.45f * u;
+				dl->AddQuadFilled({ c.x, c.y - r }, { c.x + r, c.y }, { c.x, c.y + r }, { c.x - r, c.y }, Fade(a_dot, bodyA));
+			}
 		}
 		const float al = a_lock ? 0.45f : 1.0f;
 		TText(dl, HF(), 1.0f * u, { tx, y + (a_sub.empty() ? 0.55f : 0.35f) * u }, Fade(kTInk, bodyA * al), a_name, 0.03f);
@@ -813,7 +868,11 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 				static constexpr float kFocusX[4] = { 0.44f, 0.50f, 0.50f, 0.42f };
 				const float ar = (pw / (py1 - py0)) / (16.0f / 9.0f);
 				const float u0 = std::clamp(kFocusX[cls] - ar * 0.5f, 0.0f, 1.0f - ar);
-				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { px0, py0 }, { px0 + pw, py1 }, { u0, 0 }, { u0 + ar, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * bodyA)));
+				// (Noah, Nov 28: "the character class picture is stretched in the card under your kit" - the clip: a black band over a squashed
+				// figure; the painting is only the middle 2048 x 1152 of its square texture, and the whole square was drawn) only the
+				// painting's own rows, at its own shape
+				constexpr float kV0 = (2048.0f - 1152.0f) * 0.5f / 2048.0f, kV1 = 1.0f - kV0;
+				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { px0, py0 }, { px0 + pw, py1 }, { u0, kV0 }, { u0 + ar, kV1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * bodyA)));
 			} else {
 				dl->AddRectFilled({ px0, py0 }, { px0 + pw, py1 }, IM_COL32(30, 20, 14, static_cast<int>(220 * bodyA)));
 			}
@@ -831,7 +890,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		for (const auto& l : s.kitLines) {
 			const bool all = l.tier < 0;
 			const std::string right = !l.carried ? std::string(all ? "Claim all" : "Claim") : l.cost > 0 ? (l.cost > 0 ? Num(l.cost) : std::string()) : std::string();
-			line(l.id, lx0, lx1, all ? 0 : rgb(l.color), l.name, l.info, right, !l.carried ? kTAcc : l.can ? kTGold : IM_COL32(200, 90, 70, 255), all ? -1 : std::clamp(l.tier, 0, 3));
+			line(l.id, lx0, lx1, all ? 0 : rgb(l.color), l.name, l.info, right, !l.carried ? kTAcc : l.can ? kTGold : IM_COL32(200, 90, 70, 255), all ? -1 : std::clamp(l.tier, 0, 3), false, KitIcon(l.name));
 		}
 		if (cls >= 0) {   // the dragon glider (its bonds)
 			static constexpr const char* kBond[4] = { "", "Wind-Rider", "Talon Strike", "Alduin's Thrall" };
@@ -860,7 +919,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 	} else if (open == 211) {   // the Armory: each with its colour, its tier as pips, the cost; locked ones faint
 		for (const auto& l : s.armoryLines) {
 			const bool lock = l.cost <= 0;
-			line(l.id, L0, R0, rgb(l.color), l.name, l.info, lock ? std::string("Locked") : Num(l.cost), lock ? kTTxt : l.can ? kTGold : IM_COL32(200, 90, 70, 255), std::clamp(l.tier, 0, 3), lock);
+			line(l.id, L0, R0, rgb(l.color), l.name, l.info, lock ? std::string("Locked") : Num(l.cost), lock ? kTTxt : l.can ? kTGold : IM_COL32(200, 90, 70, 255), std::clamp(l.tier, 0, 3), lock, KitIcon(l.name));
 		}
 	} else if (open == 212) {   // Brews: every brew with its own icon, what it does, its price; the ones you have glow
 		const auto menu = Perks::Menu();
@@ -942,12 +1001,28 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			const bool on = s.altarFocus == 10 + q;
 			if (q < 3) dl->AddRectFilled({ cx + 2.2f * u, y + 1.65f * u }, { cx + sw * 0.5f + gap + sw * 0.5f - 2.2f * u, y + 1.75f * u }, IM_COL32(232, 112, 63, static_cast<int>(89 * bodyA)));
 			const ImVec2 c{ cx, y + 1.7f * u };
-			if (on) { focusY0 = y - 0.5f * u, focusY1 = y + 9.0f * u; dl->AddRectFilled({ cx - sw * 0.5f, y - 0.5f * u }, { cx + sw * 0.5f, y + 9.0f * u }, IM_COL32(255, 122, 60, static_cast<int>(40 * bodyA))); }
+			// (Noah, Nov 28: "The orange square to select the trial does not look right" - his pick: "Ember frame") the trial you're on:
+			// a thin gold frame round its seal, glowing softly, breathing a little
+			if (on) {
+				focusY0 = y - 0.5f * u, focusY1 = y + 9.0f * u;
+				const float br = 0.85f + 0.15f * std::sin(static_cast<float>(ImGui::GetTime()) * 3.2f);
+				for (int g = 4; g >= 1; --g) dl->AddCircle(c, 2.35f * u + g * 0.14f * u, IM_COL32(241, 190, 100, static_cast<int>(16 * br * bodyA)), 48, 0.22f * u);
+				dl->AddCircleFilled(c, 2.3f * u, IM_COL32(255, 150, 70, static_cast<int>(26 * br * bodyA)), 48);
+				dl->AddCircle(c, 2.35f * u, Fade(kTGold, bodyA * br), 48, 0.1f * u);
+				for (int q2 = 0; q2 < 4; ++q2) {   // (four small notches on the frame, as on the altar's seals)
+					const float an = 0.7853982f + q2 * 1.5707963f;
+					const ImVec2 o{ c.x + std::cos(an) * 2.35f * u, c.y + std::sin(an) * 2.35f * u };
+					const float r = 0.2f * u;
+					dl->AddQuadFilled({ o.x, o.y - r }, { o.x + r, o.y }, { o.x, o.y + r }, { o.x - r, o.y }, Fade(kTGold, bodyA));
+				}
+			}
 			if (dn) dl->AddCircleFilled(c, 1.7f * u, IM_COL32(241, 200, 110, static_cast<int>(89 * bodyA)), 32);
 			if (next || active) { dl->AddCircle(c, 1.7f * u + 0.1f * u, Fade(kTAcc, bodyA), 32, 0.16f * u); dl->AddCircleFilled(c, 2.6f * u, IM_COL32(255, 122, 60, static_cast<int>(30 * bodyA)), 32); }
 			else if (!dn) dl->AddCircle(c, 1.7f * u, IM_COL32(220, 207, 185, static_cast<int>(90 * bodyA)), 32, 0.08f * u);
 			const float al = dn || next || active ? 1.0f : 0.45f;
-			TTextC(dl, g_title, 1.0f * u, c.x, c.y - 0.6f * u, Fade(next || active ? kTAcc : kTInk, bodyA * al), kRoman[q]);
+			if (!AltarIcon(dl, 12 + q, c, 1.15f * u, Fade(next || active ? kTAcc : dn ? kTGold : kTInk, bodyA * al)))
+				TTextC(dl, g_title, 1.0f * u, c.x, c.y - 0.6f * u, Fade(next || active ? kTAcc : kTInk, bodyA * al), kRoman[q]);
+			else TTextC(dl, HF(), 0.5f * u, c.x, c.y + 1.85f * u, Fade(kTLab, bodyA * al), kRoman[q], 0.3f);
 			TTextC(dl, HFB(), 0.78f * u, cx, y + 4.0f * u, Fade(kTInk, bodyA * al), Curse::TrialTitle(q));
 			TTextC(dl, Inter(), 0.58f * u, cx, y + 5.1f * u, Fade(kTTxt, bodyA * al), dn ? std::string("Done") : active ? std::string("Under way") : next ? std::string("Next - tonight") : std::string("Locked"));
 			std::vector<std::string> rows(1);
@@ -1008,6 +1083,6 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			dl->AddRectFilled({ L0, ly - 0.3f * u }, { L0 + 0.22f * u, ly + 1.9f * u }, Fade(kTAcc, fade));
 		}
 		TText(dl, HF(), 0.95f * u, { L0 + 0.8f * u, ly }, Fade(on ? kTInk : kTTxt, fade), "LEAVE THE ALTAR", 0.2f);
-		TTextR(dl, HFB(), 1.0f * u, R0, ly - 0.1f * u, Fade(kTGold, fade), Num(s.points) + "  CURSED ESSENCE", 0.04f);
+		EssenceBadge(dl, R0, ly - 0.7f * u, u, s.points, fade, 2);
 	}
 }
