@@ -451,6 +451,9 @@ namespace coa
 			if (a_amount <= 0 || std::chrono::steady_clock::now() < g_dodgeUntil) {
 				if (static int said = 0; said++ < 8) logger::info("hurt: a blow of {:.1f} missed (dodging {})", a_amount, std::chrono::steady_clock::now() < g_dodgeUntil);
 			}
+			if (p && !p->IsDead() && a_amount > 0 && std::chrono::steady_clock::now() < g_dodgeUntil) {
+				Movement::CloseCall();  // (Noah, Nov 28: "Skyrim's combat but improved and flashy") a blow slipped mid-dodge
+			}
 			if (!p || p->IsDead() || a_amount <= 0 || std::chrono::steady_clock::now() < g_dodgeUntil) {
 				return;  // (mid-roll: the blow misses)
 			}

@@ -1939,6 +1939,7 @@ namespace coa
 					Movement::PoseGlideArms(a_this);
 					Movement::SwingBody(a_this);
 					Classes::PoseWand(a_this);
+					Movement::PoseMoves(a_this);
 				} catch (...) {
 				}
 			}

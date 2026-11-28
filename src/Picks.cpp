@@ -148,6 +148,7 @@ namespace coa::Picks
 	{
 		if (const char* k = HeldWeaponKey()) Card(k, "hit", a_at);
 	}
+	void Hold(RE::Actor* a_actor, float a_seconds) { HoldFor(a_actor, a_seconds); }
 	void WeaponDrawn()
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();

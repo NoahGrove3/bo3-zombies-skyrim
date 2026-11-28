@@ -587,6 +587,10 @@ namespace coa
 		void        SetScout(bool a_on);
 		float       FogStrength();                // the night's fog, 0 .. 1.5
 		bool        ScreenShake();
+		int         DodgeStyle();    // (our own movement) 0 our roll, 1 our quick step, 2 TK Dodge's rolls if it is installed
+		bool        LandSlide();     // crouch held (or pressed) in the air lands you into a slide
+		bool        SlideStrike();   // an attack in a slide sweeps the dead in front off their feet
+		bool        CloseCall();     // a blow dodged at the last moment holds the dead near you for a breath
 		bool        ReduceFlashes();              // softer lightning, fewer white flashes
 		bool        Subtitles();                  // (MCM: View & Effects) the Echo Altar's voice and your character's lines subtitled
 		float       SubtitleSize();               // their size, 0.5 .. 2 (1 = Edge UI's own)
@@ -1061,6 +1065,8 @@ namespace coa
 		bool Riding();  // on a horse
 		void PoseGlideArms(RE::PlayerCharacter* a_player);
 		void SwingBody(RE::PlayerCharacter* a_player);
+		void PoseMoves(RE::PlayerCharacter* a_player);   // (Gun's pose hook, last) the slide's and the dodge's own body: our movement, no animation files
+		void CloseCall();   // (Perks) a blow just missed you mid-dodge
 		void DevChase(bool a_on, float a_dist, float a_yaw, float a_pitch, float a_height, float a_spin);  // dev: a camera following you  // hanging from the dragon's harness, your body swings
 		// the Echo Altar's dragon bonds: I Wind-Rider, II Talon Strike, III Alduin's Thrall (kept for the whole game)
 		inline constexpr int kBondCost[3] = { 5000, 9000, 14000 };
@@ -1468,6 +1474,7 @@ namespace coa
 		void  SoulTorn(RE::Actor* a_dying);                          // (Noah's death pick) a kill by shadow, spirit or arcane: its soul rises out of it
 		bool  HasTrial(std::string_view a_event);                    // a trial moment he gave a sound of its own
 		void  OnMeleeHit(RE::Actor* a_target, const RE::TESForm* a_source, bool a_heavy);   // hit-stop, shake, a heavy kill's throw
+		void  Hold(RE::Actor* a_actor, float a_seconds);              // that one's animation held still a while (the close call)
 		int   Crowd();                                               // the dead near you (counted twice a second)
 		void  Tick(float a_delta);
 	}
