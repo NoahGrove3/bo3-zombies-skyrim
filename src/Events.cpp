@@ -1566,6 +1566,36 @@ namespace coa
 		void OnDataLoaded()
 		{
 			Picks::OnDataLoaded();   // (Noah's workshop picks: Skyrim's weapon sounds at 20%)
+			// (Noah, Nov 28: "only the very difficult to replace or larger mods stay a requirement everything else is optional") which
+			// of the mods the Curse can use are here, and what is missing without each - for the log, so a test shows at once
+			if (auto* dh = RE::TESDataHandler::GetSingleton()) {
+				static constexpr std::pair<const char*, const char*> kMods[] = {
+					{ "mihailzombies.esp", "REQUIRED - the night's zombies (our plugin's master)" },
+					{ "Skyrim Immersive Creatures Special Edition.esp", "its creatures sit out of the night" },
+					{ "mihailhighfantasypack.esp", "its monsters sit out of the night" },
+					{ "DiverseDragonsCollectionSE.esp", "the dragon nights' named dragons sit out" },
+					{ "Apocalypse - Magic of Skyrim.esp", "its spells are left out of the altar and the kits" },
+					{ "MysticismMagic.esp", "its spells are left out of the altar" },
+					{ "Spellsword.esp", "the Spellsword's own spells and blades from it are left out" },
+					{ "Paragliding.esp", "no dragon glider" },
+					{ "NewArmoury.esp", "our class weapons swing as Skyrim's own; the Tablet's claws and pike unseen" },
+					{ "Fulcimentum - More Staves and Wands of Skyrim.esp", "the Soulcaller's staff falls back" },
+					{ "Light Greatswords.esp", "the class swords at the hip can't be made" },
+					{ "Thunderchild - Epic Shout Package.esp", "the cities' shouts are our own" },
+					{ "TKDodge.esp", "our own roll (its rolls only if picked)" },
+					{ "LoadScreenCompendium.esp", "the loading screens' paintings are Skyrim's" },
+					{ "SkyrimTogether.esp", "no co-op" },
+					{ "SkyUI_SE.esp", "no Mod Configuration menu (our Esc > Settings has everything)" },
+					{ "RaceMenu.esp", "Skyrim's own character creator" },
+				};
+				int missing = 0;
+				for (const auto& [plugin, without] : kMods) {
+					const bool here = dh->LookupModByName(plugin) != nullptr;
+					if (!here) ++missing;
+					logger::info("mods: {} {}{}", plugin, here ? "here" : "MISSING - ", here ? "" : without);
+				}
+				logger::info("mods: {} of {} the Curse can use are missing (none of them stops it but the first)", missing, std::size(kMods));
+			}
 			Gun::PreloadFx();        // (Big nights: every effect model in memory before the first night)
 			// (the class-coloured Black Mage robes are gone - each class wears its lookbook set as its mod made it - so ArmorForge::Build no longer runs)
 			ArmorForge::BuildHipBlades();
