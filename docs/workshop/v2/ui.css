@@ -357,3 +357,19 @@
 .c-journal .jgrid b { font-size: calc(1.4 * var(--u)); color: #f5e2b8; } .c-journal .jgrid span { font-size: calc(.45 * var(--u)); letter-spacing: .3em; color: #b9ab93; }
 .c-journal .jy { position: absolute; top: 24%; left: 0; right: 0; display: grid; justify-items: center; gap: calc(1 * var(--u)); font-size: calc(1.15 * var(--u)); letter-spacing: .35em; }
 .c-journal .jy span.on { color: #f08a3c; text-shadow: 0 0 calc(.8 * var(--u)) rgba(232,112,63,.7); }
+
+/* (Nov 28) his final picks only: what he didn't pick put away (the switch above the Weapons page brings it back) */
+.finalbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 4px;color:var(--mut,#b9ad99);font-size:14px}
+#wbody.final .wgrid:has(.wcard[data-picked="true"]) .wcard[data-picked="false"]:not([data-ours-on="true"]){display:none}
+#wbody.final .wcard[data-ours-on="false"]{display:none}
+#wbody.final .mvopts:has([aria-pressed="true"]) .mvopt:not([aria-pressed="true"]){display:none}
+#wbody.final [data-fo]:has(.chip[aria-pressed="true"]) .chip[aria-pressed="false"]{display:none}
+#wbody.final [data-tb][data-choice="cut"]{display:none}
+#wbody.final [data-tn][data-pick="no"]{display:none}
+#wbody.final .wcard[data-ours-on="true"]{outline:2px solid var(--acc,#ff7a3c)}
+
+/* (Nov 28 night) the journal's sections and page rule */
+.c-journal .jl h6{margin:8px 0 2px;font:600 9px/1.2 var(--uifont,serif);letter-spacing:.3em;color:#ff7a3c;border-bottom:1px solid rgba(255,122,60,.35);padding-bottom:2px}
+.c-journal .jg .jk{display:block;letter-spacing:.3em;opacity:.8;font-size:9px}
+.c-journal .jg hr.jr{border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(220,207,185,.5),transparent);margin:6px 0}
+.c-journal .jg .jo{display:block;color:#ff7a3c;letter-spacing:.3em;font-size:9px;margin-bottom:2px}

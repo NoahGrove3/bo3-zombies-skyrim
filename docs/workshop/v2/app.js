@@ -302,13 +302,18 @@ ${m && m.note ? `<p class="note">You, build ${esc(BUILD)}: ${esc(m.note)}</p>` :
 
 // ================================================================ WEAPONS & EFFECTS
 let wTab = 'classes', kitEl = 'fire';
+let FINAL = true;   // (Noah, Nov 28: "for my finalized choices make those save those and remove the other unused choices") only his picks shown, the rest put away
 function drawWeapons() {
   const el = $('section[data-s="weapons"]');
   el.innerHTML = `<h2 class="sec">Weapons &amp; effects</h2>
 <p class="lead">The foundation for every weapon and effect. <b>Element kits</b> set how each element looks and sounds, once; each <b>class weapon</b> then gets its four tier looks on the model you picked; the <b>Tablet</b> gets its new lineup. Abilities are built per weapon from its element's kit next.</p>
 <div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
+<div class="finalbar"><span id="finaltxt"></span><button class="btn neutral" id="finalbtn" aria-pressed="false"></button></div>
 <div id="wbody"></div>`;
   $('#wtabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; wTab = b.dataset.w; $$('#wtabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); paintWeapons(true); });
+  const fin = () => { $('#wbody').classList.toggle('final', FINAL); $('#finaltxt').textContent = FINAL ? 'Your final picks only - the options you didn\'t pick are put away.' : 'Every option, to change a pick.'; const fb = $('#finalbtn'); fb.textContent = FINAL ? 'Show every option' : 'Back to my final picks'; fb.setAttribute('aria-pressed', String(!FINAL)); };
+  $('#finalbtn').onclick = () => { FINAL = !FINAL; fin(); };
+  fin();
   paintWeapons(true);
 }
 const VIEWS = [];
@@ -377,7 +382,7 @@ function drawClass(id) {
   const c = D.classes.find(x => x.id === id), box = $('#clsbody');
   box.innerHTML = `<div class="classblock" data-cls="${c.id}"><div class="classhead"><h4>${esc(c.name)}: ${esc(c.weapon)}</h4><span>Today: ${esc(c.now)}</span></div>
 <h3 class="sub">1. The model</h3>
-<div class="wgrid">${c.cands.map(m => `<article class="wcard" data-key="${m.key}"><canvas aria-label="${esc(m.name)}, turnable 3D model"></canvas><div class="wb"><h4>${esc(m.name)}</h4><p>${esc(m.src)}</p>
+<div class="wgrid">${c.cands.map(m => `<article class="wcard" data-key="${m.key}"${m.ours ? ` data-ours="${m.ours}"` : ''}><canvas aria-label="${esc(m.name)}, turnable 3D model"></canvas><div class="wb"><h4>${esc(m.name)}</h4><p>${esc(m.src)}</p>
 <div class="row"><button class="btn pass" data-pick="${m.key}" aria-pressed="false">Pick this model</button></div></div></article>`).join('')}</div>
 <textarea rows="1" placeholder="A note on the ${esc(c.name)}'s model (optional)" aria-label="Note on the ${esc(c.name)} model" style="margin-top:10px" data-note="model"></textarea><span class="saved" data-sv="model"></span>
 <div id="tiers"></div></div>`;
@@ -401,7 +406,7 @@ function paintClass(rebuildTiers) {
   if (!curCls) return;
   const c = D.classes.find(x => x.id === curCls), box = $('#clsbody'); if (!box) return;
   const p = DB.get('cwpick', c.id) || {};
-  $$('.wcard[data-key]', box).forEach(a => { const on = p.model === a.dataset.key; a.dataset.picked = String(on); const b = $('button[data-pick]', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this model'; });
+  $$('.wcard[data-key]', box).forEach(a => { const on = p.model === a.dataset.key; a.dataset.picked = String(on); if (a.dataset.ours) a.dataset.oursOn = String(p.model === a.dataset.ours); const b = $('button[data-pick]', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this model'; });
   const ta = $('[data-note="model"]', box); if (document.activeElement !== ta) ta.value = p.note || '';
   const picks = DB.get('tierlook', c.id) || {}, key = p.model;
   const opts = tierOptions(c, picks), sig = key + '|' + JSON.stringify(opts);
@@ -792,7 +797,7 @@ ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div clas
 }
 function paintTablet() {
   const box = $('#wbody'); if (!box || wTab !== 'tablet') return;
-  $$('[data-tb]', box).forEach(card => { const p = DB.get('tablet', card.dataset.tb) || {}; $$('button[data-tc]', card).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.tc))); const ta = $('textarea', card); if (document.activeElement !== ta) ta.value = p.note || ''; });
+  $$('[data-tb]', box).forEach(card => { const p = DB.get('tablet', card.dataset.tb) || {}; card.dataset.choice = p.choice || ''; $$('button[data-tc]', card).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.tc))); const ta = $('textarea', card); if (document.activeElement !== ta) ta.value = p.note || ''; });
   let add = 0, maybe = 0;
   $$('[data-tn]', box).forEach(card => { const p = DB.get('tabnew', card.dataset.tn) || {}; $$('button[data-tnc]', card).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.tnc))); card.dataset.picked = String(p.choice === 'add'); const ta = $('textarea', card); if (document.activeElement !== ta) ta.value = p.note || ''; });
   const line = tabLineup();

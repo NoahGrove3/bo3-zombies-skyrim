@@ -1,5 +1,5 @@
 {
- "updated": "Nov 28 2026 (build 10b1084)",
+ "updated": "Nov 28 2026 (built after 10b1084: our own movement, combat and class weapon models)",
  "about": "Everything the mod is, as built - kept in the repo (docs/workshop/modnow.json) and updated with every build. The workshop's \"The mod now\" tab is drawn from it.",
  "sections": [
   [
@@ -10,7 +10,7 @@
     "<b>The dead</b> (Nov 26, your keep/remove marks): Mihail's zombies (walkers, headless, dread, deranged runners), our six Thriceborn, Rag Draugr and Restless Rag Draugr, Rotten and Bloody Skeletons, the Feral Death Hound, the Hulking Draugr, Ash Spawn and Immolators, the Frost Brute, the Hunger, the Ogrim and the Winged Twilight. Bosses: Grimmvar (a Vile dragon, every 10th night), the Hunting Ground King (from 10), Gehenoth (from 15), Grahzah (a level-4 Necro dragon, from 20). Mini-bosses: the Giant Brute Berserker, Minotaur Lord, Ogrim Lord and a Plague Dragon. 99 others taken out.",
     "<b>Dragons</b> are half size and fly as Skyrim flies them; a dragon boss's breath and the dead it calls land on the ground near you. The three word-dragons: Sanguine (flesh), Aether (time), Otherworld (undoing); the Echo of Alduin a level-7 Dark dragon.",
     "<b>Bosses</b>: night 5 one of your kept mini-bosses at random (Giant Brute, Minotaur Lord, Ogrim Lord, Plague Dragon), the Hunting Ground King from 10, Gehenoth from 15, Grahzah from 20. No noise hunter (off since Nov 17).",
-    "<b>Movement</b> (your BO3 movement): the sprint winds up (180 ms) to 440 and widens the view 7 degrees; the slide (sprint + crouch) tilts the view 3 degrees and its speed carries into a jump; light swings 1.2x.",
+    "<b>Movement</b> (your BO3 movement, ours alone from Nov 28 - no other mod's animations or keys): the sprint winds up (180 ms) to 440 and widens the view 7 degrees; the slide (sprint + crouch) tilts the view 3 degrees, and in third person your body takes the slide (posed on your skeleton); crouch on the way down and you land sliding; jump out of a slide and the speed carries (slide, jump, slide); the dodge (Left Ctrl, a tap of sprint on the pad) is our own roll or quick step, untouchable; attack in a slide sweeps the dead ahead off their feet; a blow dodged at the last moment holds the dead round you still for a breath. Light swings 1.2x.",
     "<b>The ability ladder</b>: the class weapons' Tier I light ability, Tier II heavy, Tier III ultimate from a 25-kill meter (Aetherial Host, Starfall, Soul Harvest, Spell Lance); each Ascend +15% damage, +10% size.",
     "<b>On screen</b>: the night counter a plain number top left with the quests under it; the essence bottom left; the held weapon's card bottom right; the ultimate's meter above the perks; no banners or hints; a 10 s countdown before a night only.",
     "<b>Loading screens</b>: 123 of the Load Screen Compendium's that fit the Curse, at random; our own Curse of Alduin screen when a saved game loads from the main menu. <b>Sounds</b>: every weapon its own draw, swing, heavy and hit; the abilities on their picked or recommended sounds; all at 20%.",
@@ -42,10 +42,10 @@
   [
    "The four classes",
    [
-    "<b>Summoner</b>: the Radiant Quarterstaff (Steel, Ebony, Daedric, Dragonbone by tier), conjurations of our own; wonder: the Soulcaller's Staff; Necromancer robes.",
-    "<b>Battle-mage (Destruction)</b>: the Carian Wand (Steel, Stalhrim, Glass, Daedric by tier), Destruction spells; wonder: the Wyrmspine Javelin (tap jabs, hold throws); Arch-Mage's robes.",
+    "<b>Summoner</b>: the Radiant Quarterstaff (our own Ebony quarterstaff at every tier, built from Skyrim's Ebony Battleaxe), conjurations of our own; wonder: the Soulcaller's Staff; Necromancer robes.",
+    "<b>Battle-mage (Destruction)</b>: the Carian Wand (our own Daedric wand at every tier, built from Skyrim's Daedric Greatsword), Destruction spells; wonder: the Wyrmspine Javelin (tap jabs, hold throws); Arch-Mage's robes.",
     "<b>Alchemist</b>: the Shadowflame Scythe (Forsworn, Falmer, Dwarven, Dragon Priest by tier; sheathe it for your flasks), six flasks; wonder: the Mutagen Staff; Morag Tong set.",
-    "<b>Spellsword</b>: the Spellbound Rapier (Steel, Ebony, Daedric, Dragonbone by tier; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
+    "<b>Spellsword</b>: the Spellbound Rapier (our own Daedric rapier at every tier, built from Skyrim's Daedric Greatsword; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
     "Every item climbs Base, Tier I, II, III and Ascended. <b>Ascended adds damage only; it keeps Tier III's model.</b> Class weapons wear their look from Tier I. Class sets: hoods only, a class-colour aura that grows; Tier III sets breathe and trail wisps. The Spellsword's set wears the Black Mage robe's trousers and greaves (from your install, fitted to your body) with its Draugr cuirass cut at the belt behind (Nov 27)."
    ]
   ],
@@ -144,7 +144,7 @@
   [
    "The screen",
    [
-    "Ember Tally throughout, in one font - <b>Philosopher</b> - for every word we draw. <b>Edge UI is out</b> (Nov 28; its files moved aside): the Tab ring, the journal (Quests, Stats, System) and the Inventory are ours; SkyUI / Skyrim's own draw the rest. The night's tallies carved in stone, pointed at both ends, the new one cut in with sparks; the countdown's digits sharp; the compass smooth every frame in the world map's own icons (the Echo Altars a shrine, the Tablet a slab - on the map too).",
+    "Ember Tally throughout, in one font - <b>Philosopher</b> - for every word we draw. <b>Edge UI is out</b> (Nov 28; its files moved aside): the Tab ring, the journal (Quests, Stats, System) and the Inventory are ours; SkyUI / Skyrim's own draw the rest. The night's tallies carved in stone, pointed at both ends, the new one cut in with sparks; the countdown's digits sharp; the compass smooth every frame in the world map's own icons (the Echo Altars a shrine, the Tablet a slab - on the map too). The ring's top shows your class and level; the journal's QUESTS lists the Curse's own, Skyrim's and every mod's quests by section, the lore's pages and what's done, each with its page; STATS shows Skyrim's figures and the Curse's.",
     "Only these pop-ups: the Carian Wand and Mutagen Staff hints, the Dragon Priest slain card, and the small callouts (essence, style tags, round tally, hit marker). No crosshair marks.",
     "The MCM: only The Curse of Alduin's is shown (the others hidden); its pages current - Start Here, Gameplay, View & Effects, Controls.",
     "<b>Keybinds</b> (Nov 28): the Curse's keys (perk, Thu'um, leave and bond at the altar, the Codex, the party) and Skyrim's controls, keyboard & mouse and controller, every one rebindable. Keyboard & mouse and controller switch by which you really use (a controller left on the desk doesn't take over). Keyboard: dodge on Left Ctrl, sneak on C.",
@@ -159,7 +159,8 @@
     "Old kit: guns, altar bows and crossbows, staves, power-ups (until Nordic boons), crew picker, Atronach Reforge, Bone-Throne, Runes, Cloaks, breath spells, relic infusions, the Summoner's heroes and armies, the old wonders (Frostbinder Gauntlets, Wolf Queen's Crown, Horn), the Ranger class.",
     "Mods turned off Nov 26 (Mod stack picks): ENB Light, Faction Crossbows, OffhandBows, Bow Charge Plus, Calling of the Conjurer, Gondorian Ranger Armor, Black Mage Armor SE, Populated Dungeons, The Restless Dead, Rogues 'n Raiders and its 3 add-ons, VAE, Vibrant Weapons Lite, Mihail's Bone Colossus, Old God, Giant Family, Fogling and Indrik Mounts. Traps were declined. The Elixir stays out.",
     "Enemies taken out Nov 26: every caster (necromancers, cultists, prophets, liches, skeleton mages), the skeleton soldiers and heroes of Rogues 'n Raiders and the Restless Dead, ghosts, Undead Blades, draugr overlords and reapers, Draman, daedroth, dremora, clannfear, hybrids, werewolves, wereskeevers, the soul wraith, the Immortal Draugr Overlord boss, eight mini-bosses and the Resonant Centurion. The Radiant Quarterstaff's sky-bolt heavy (now Holy Water's pillar).",
-    "Nov 26 evening: the night and wave banners, the between-wave countdown, the weapon hints, the blood-moon night counter; Tamrielic Grass, Veydosebrom, Origins of Forest."
+    "Nov 26 evening: the night and wave banners, the between-wave countdown, the weapon hints, the blood-moon night counter; Tamrielic Grass, Veydosebrom, Origins of Forest.",
+    "Nov 28 (your ticks, moved aside once your PC is linked): Animation Motion Revolution, Black Mage Armor, Character Menu, Cover Animation, Crafting Categories, Dynamic Animation Casting, Edge UI's subtitles, the face mods, Better Jumping, the small extras, moreHUD, the NPC mods, the places, Dragon Races, Skyrim Souls, True Directional Movement, Thunderchild, TK Dodge, Tween Menu, the old Underwear, Modern Wait Menu."
    ]
   ]
  ]

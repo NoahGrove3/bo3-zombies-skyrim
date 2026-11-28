@@ -117,12 +117,12 @@
   {
    "id": "mv_slide",
    "sys": "movement",
-   "t": "Slide from a sprint",
-   "st": "building",
+   "t": "Slide (superseded)",
+   "st": "done",
    "what": "Crouch while sprinting slides you; a jump out of it keeps the speed.",
    "how": "Sprint for two or three seconds, then crouch. Then slide again and jump while sliding. Stand still and crouch once, then stand.",
    "look": "A slide every time from a sprint; after it you stand up and the sneak eye goes away. Crouching from a stand still sneaks normally.",
-   "note": "Your test of f922230 (clip 1): no slide. The log shows the game never even received the crouch in that clip - another mod takes it first (True Directional Movement, SkyParkour and Better Jumping all read movement and the crouch). Tick those out under Mods: keep or take out, and the slide is tested again on a plainer stack.",
+   "note": "Rebuilt as our own below: \"Our own BO3 movement\".",
    "since": "f88dc6b"
   },
   {
@@ -1548,11 +1548,121 @@
    "id": "ui_questback",
    "sys": "hud",
    "t": "The quest list's backing",
-   "st": "idea",
+   "st": "building",
    "what": "Your note: cleaner than the black oval. Three previews in the In-game UI tab: A no backing (shadowed words), B an ember rule on the left, C a straight fade strip. Pick one there.",
    "how": "",
    "look": "",
-   "note": "Your note (Nov 28): \"I also want the quest border to look a lot cleaner than just a gradient black oval\"; your pick: \"Show me previews first\".",
+   "note": "Your doc: B (an ember rule) and C (a straight fade) both marked OK - which one? Tell me in chat.",
+   "since": ""
+  },
+  {
+   "id": "mv_bo3",
+   "sys": "movement",
+   "t": "Our own BO3 movement: slide, land sliding, slide-jump-slide",
+   "st": "ready",
+   "what": "Your note: \"our own combat and movement ... bo3 movement. Fluid smooth sliding with the ability to land sliding and jump to keep momentum\". No other mod's animations, behaviours or keys any more (True Directional Movement and Better Jumping are on your out list): crouch while sprinting slides you; crouch on the way down - or hold it as you land - and you land sliding at the speed you came down with; jump out of a slide and the speed carries, so slide, jump, slide keeps going. In third person you turn to face along the slide and your body takes the slide itself - leaned back, the leading leg out, the other folded under, a hand trailing on the ground - posed on your skeleton each frame (no animation files: the same way the glider holds you). First person: the view drops into the crouch, widens and tilts a little.",
+   "how": "Sprint, crouch (C / the stick); sprint-jump and press crouch in the air; slide, jump, crouch as you land, again. In both views.",
+   "look": "A slide from the sprint and from every landing; the speed kept through the chain; in third person the slide pose, not a sneak walk.",
+   "note": "Your test of f922230 (clip 1): no slide - the crouch never reached us. With True Directional Movement and Better Jumping out, nothing else reads it first; SkyParkour (kept) still does, and the slide is also seen from the crouch itself.",
+   "since": "9296830"
+  },
+  {
+   "id": "mv_dodge2",
+   "sys": "movement",
+   "t": "Our own dodge",
+   "st": "ready",
+   "what": "TK Dodge is on your out list, so the dodge is ours: Left Ctrl (a quick tap of sprint on the pad) rolls you the way you push - tucked, once right round, forward, back or to the side, posed on your skeleton - untouchable for its length and about 4.5 m along. Mod Configuration > Gameplay > Dodge: Roll, Quick step (a lean and a dip, shorter), or TK Dodge's rolls (only while TK Dodge is installed). First person: the view rushes, a side dodge tips it.",
+   "how": "Dodge each way in third person and in first; switch to Quick step and try again.",
+   "look": "A tucked roll each way; nothing hits you through it.",
+   "note": "",
+   "since": "9296830"
+  },
+  {
+   "id": "cb_slide",
+   "sys": "combat",
+   "t": "Slide strike",
+   "st": "ready",
+   "what": "Your note: \"Skyrim's combat but improved and flashy\". Attack while sliding and everything just ahead of you is swept off its feet (a stagger and a sixth of one of the dead's health, your weapon's heavy sound and hit), and the slide runs a moment longer. Off in Mod Configuration > Gameplay if you don't want it.",
+   "how": "Slide into a group of the dead and attack.",
+   "look": "Those in front stagger; the slide carries on.",
+   "note": "",
+   "since": "9296830"
+  },
+  {
+   "id": "cb_close",
+   "sys": "combat",
+   "t": "Close call",
+   "st": "ready",
+   "what": "A blow that would have landed in the middle of a dodge: the dead round you are held still for a breath (0.8 s) and the view punches wide - your opening. Once every few seconds at most. Off in Mod Configuration > Gameplay.",
+   "how": "Dodge just as one of the dead swings at you.",
+   "look": "The dead freeze for a moment around you.",
+   "note": "",
+   "since": "9296830"
+  },
+  {
+   "id": "cw_ours",
+   "sys": "classes",
+   "t": "Our own class weapon models",
+   "st": "ready",
+   "what": "Your note: \"all the models for our weapons to be made from us so we can drop those mods\". Your three picks rebuilt from Skyrim's own weapons: the Spellsword's Daedric rapier (from the Daedric Greatsword - a one-hand grip, the guard drawn in, the blade narrowed and drawn out), the Battle-mage's Daedric wand (the greatsword's grip, its guard as the crown, its blade's point) and the Summoner's Ebony quarterstaff (the Ebony Battleaxe's haft drawn out, its collar and spike capping both ends - the two heads). Each wears your tier looks, refitted to it. The Alchemist's Dragon Priest scythe was ours already. While Animated Armoury and Fulcimentum are installed they still lend their swings (the quarterstaff's moveset); without them the staff swings as a greatsword, the rapier as a sword. See them in Weapons > Class weapons.",
+   "how": "Each class's weapon: in the hand, sheathed, in the inventory, at each tier.",
+   "look": "Our models; the looks on the rapier's blade, the staff's two heads, the whole wand; the wand's glowing tip at its point.",
+   "note": "",
+   "since": "9296830"
+  },
+  {
+   "id": "ui_ring3",
+   "sys": "hud",
+   "t": "The ring: your class and level at the top",
+   "st": "ready",
+   "what": "Your note on the ring: \"Instead of the night counter and cursed essence balance at the top make it display my players level and current class\". Your class large at the top, LEVEL under it and the level's progress bar.",
+   "how": "Tab / Circle.",
+   "look": "Your class and level over the medallions.",
+   "note": "",
+   "since": "9296830"
+  },
+  {
+   "id": "ui_quests2",
+   "sys": "hud",
+   "t": "Quests as good as Edge UI's",
+   "st": "ready",
+   "what": "Your note: \"The quests tab needs to look as good as the edges UI look make sure it works for my mod as well as base Skyrim quests and lore\". The list under its sections - THE CURSE OF ALDUIN (the Curse itself, the whisper you're following, your class's path), MAIN QUEST, FACTIONS, DAEDRIC, SIDE QUESTS, MISCELLANEOUS, LORE (the Greybeard's account and every freed city's page), COMPLETED - on a dark glass with an ember edge. The chosen one's page: its title, its kind, what accept does, a carved rule, then its objectives (done ones struck through) or the lore's text. Every mod's quests are Skyrim quests, so they show too.",
+   "how": "Esc > QUESTS (or the journal key): scroll the list; put a quest on the compass; open a LORE page.",
+   "look": "Sections, the page, the lore's text.",
+   "note": "",
+   "since": "9296830"
+  },
+  {
+   "id": "ui_stats2",
+   "sys": "hud",
+   "t": "Stats: Skyrim's and the Curse's",
+   "st": "ready",
+   "what": "Your note: \"Make sure the base Skyrim information as well as my mods information is visible\". SKYRIM: health, magicka, stamina (now / full), armour, what you carry, gold, dragon souls, days passed; YOUR BEST SKILLS (your four highest); THE CURSE: the night, cities freed, essence, your class set's tier; then your records.",
+   "how": "Esc > STATS.",
+   "look": "Skyrim's figures first, then the Curse's and your records.",
+   "note": "",
+   "since": "9296830"
+  },
+  {
+   "id": "mods_out",
+   "sys": "world",
+   "t": "The mods you ticked out",
+   "st": "building",
+   "what": "Your ticks in Now > Mods: Animation Motion Revolution, Black Mage Armor (the Spellsword's trousers are already ours in the Curse's own folder), Character Menu, Cover Animation, Crafting Categories, Dynamic Animation Casting, Edge UI's subtitles, the face mods, Better Jumping, the small extras, moreHUD, the NPC mods, the places, Dragon Races, Skyrim Souls, True Directional Movement, Thunderchild (the cities' shouts are ours), TK Dodge (the dodge is ours), Tween Menu, the old Underwear, Modern Wait Menu. Ready to go (tools/modsout.py: switched off in your load order and moved to Data\\_to_delete, never deleted) - it runs as soon as your PC is linked to this chat again, with the game closed.",
+   "how": "",
+   "look": "",
+   "note": "Your doc (Nov 28).",
+   "since": ""
+  },
+  {
+   "id": "mods_need",
+   "sys": "world",
+   "t": "Which mods stay required",
+   "st": "idea",
+   "what": "Your note: \"only the very difficult to replace or larger mods stay a requirement everything else is optional\". The game now writes at load which of the mods it can use are there and what is missing without each. As it stands: REQUIRED - Mihail's zombies (our plugin is built on them), SKSE and Address Library, CBBE 3BA / HIMBO / XP32 (our armour and underwear are fitted to them). OPTIONAL, with what goes without it - Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons (their creatures and dragons sit out of the night), Apocalypse and Mysticism (their spells leave the altar), Spellsword, Paragliding (no glider), Animated Armoury (our class weapons swing as Skyrim's; the Tablet's claws, pike and Frostmourn rapier are still its models), Fulcimentum, Light Greatswords (the class swords at the hip), MCO / SCAR / Precision / TrueHUD, Experience, SkyUI, RaceMenu, Load Screen Compendium, Skyrim Together. Tell me which of these you want required.",
+   "how": "",
+   "look": "",
+   "note": "Your doc (Nov 28).",
    "since": ""
   }
  ],
@@ -2016,6 +2126,26 @@
   }
  ],
  "builds": [
+  {
+   "sha": "9296830",
+   "when": "2026-11-28 18:43",
+   "what": "Mods: the log says at load which of the mods the Curse can use are here and what is missing without each; tools/modsout.py switches off and moves aside (never deletes) the mods ticked out in the workshop"
+  },
+  {
+   "sha": "98a71b6",
+   "when": "2026-11-28 18:41",
+   "what": "Our own class weapons: the Spellsword's Daedric rapier, the Battle-mage's Daedric wand and the Summoner's Ebony quarterstaff built from Skyrim's own weapons (tools/classweapons.py), each with its first-person record and its looks fitted to it; Animated Armoury's and Fulcimentum's swings lent only while they are installed"
+  },
+  {
+   "sha": "2b53915",
+   "when": "2026-11-28 18:36",
+   "what": "Tab ring: your class and level at its top (the night and essence gone from there); the journal's QUESTS as Edge UI's were - sections (the Curse's own, main, factions, Daedric, side, miscellaneous, lore, completed), a page with its kind and a carved rule, the lore's pages; STATS shows Skyrim's own (health, magicka, stamina, armour, carrying, gold, dragon souls, best skills) beside the Curse's"
+  },
+  {
+   "sha": "d6b4f69",
+   "when": "2026-11-28 18:32",
+   "what": "Our own movement: the slide's body posed on your skeleton (no animation files), crouch on the way down lands you sliding, the slide-jump-slide chain keeps its speed; our own dodge (a roll or a quick step, TK Dodge's only if picked and installed); a slide strike and a close call"
+  },
   {
    "sha": "10b1084",
    "when": "2026-11-28 14:11",
@@ -2726,6 +2856,12 @@
      "key": "cls_dragonbonestaff_radiant",
      "name": "Dragonbone quarterstaff",
      "src": "Animated Armoury - to be rebuilt from Skyrim's meshes"
+    },
+    {
+     "key": "cw_staff",
+     "ours": "cls_ebonystaff_radiant",
+     "name": "Ebony quarterstaff - ours",
+     "src": "Your pick, rebuilt from Skyrim's Ebony Battleaxe: its haft drawn out, its collar and spike capping both ends (in the game from this build)"
     }
    ],
    "looks": [
@@ -2782,6 +2918,12 @@
      "key": "cls_daedricwand_carian",
      "name": "Daedric wand",
      "src": "Fulcimentum - to be rebuilt from Skyrim's meshes"
+    },
+    {
+     "key": "cw_wand",
+     "ours": "cls_daedricwand_carian",
+     "name": "Daedric wand - ours",
+     "src": "Your pick, rebuilt from Skyrim's Daedric Greatsword: its grip, its guard as the crown, the point of its blade (in the game from this build)"
     }
    ],
    "looks": [
@@ -2838,6 +2980,12 @@
      "key": "cls_dragonbonerapier_ss_none",
      "name": "Dragonbone rapier",
      "src": "Animated Armoury - to be rebuilt from Skyrim's meshes"
+    },
+    {
+     "key": "cw_rapier",
+     "ours": "cls_daedricrapier_ss_none",
+     "name": "Daedric rapier - ours",
+     "src": "Your pick, rebuilt from Skyrim's Daedric Greatsword: a one-hand grip, its guard drawn in, the blade narrowed and drawn out (in the game from this build)"
     }
    ],
    "looks": [
@@ -7065,6 +7213,89 @@
      "note": "when I created a new character, my character started with the dragon glider in its inventory at the base level.",
      "choice": "Move file + remove feature",
      "done": "The test file moved aside and no longer read."
+    }
+   ]
+  },
+  {
+   "build": "Your doc and note of Nov 28 evening - built as 9296830",
+   "date": "2026-11-28",
+   "notes": [
+    {
+     "when": "2026-11-28 18:19",
+     "where": "chat",
+     "note": "The goal would be to have as minimal strings attached to other mods used so only the very difficult to replace or larger mods stay a requirement everything else is optional.",
+     "choice": "",
+     "done": "The game writes at load which mods it can use are there and what is missing without each; the required / optional list is in Testing > World (Which mods stay required) for you to settle."
+    },
+    {
+     "when": "2026-11-28 18:19",
+     "where": "chat",
+     "note": "I want to use our own combat and movement for my mod ... I want the movement to feel like bo3 movement. Fluid smooth sliding with the ability to land sliding and jump to keep momentum, with Skyrims combat but improved and flashy.",
+     "choice": "",
+     "done": "Our own slide (posed on your skeleton), landing into a slide, the slide-jump-slide chain, our own dodge (roll or quick step), a slide strike and a close call."
+    },
+    {
+     "when": "2026-11-28 18:19",
+     "where": "chat",
+     "note": "I also want all the models for our weapons to be made from us so we can drop those mods.",
+     "choice": "",
+     "done": "The Daedric rapier, Daedric wand and Ebony quarterstaff rebuilt from Skyrim's own weapons, their looks refitted; the Tablet's claws, pike and Frostmourn rapier are next (they still need Animated Armoury's swings)."
+    },
+    {
+     "when": "2026-11-28 18:19",
+     "where": "chat",
+     "note": "In the doc for my finalized choices make those save those and remove the other unused choices like the extra weapon visual previews that aren't being used or selected.",
+     "choice": "",
+     "done": "The Weapons page shows only your picks (a switch brings every option back)."
+    },
+    {
+     "when": "2026-11-28",
+     "where": "doc/In-game UI: j_quests",
+     "note": "The quests tab needs to look as good as the edges UI look make sure it works for my mod as well as base Skyrim quests and lore",
+     "choice": "",
+     "done": "Sections, the Curse's own quests, Skyrim's and every mod's, the lore's pages, completed ones; a page with its kind and a carved rule."
+    },
+    {
+     "when": "2026-11-28",
+     "where": "doc/In-game UI: j_stats",
+     "note": "Make sure the base Skyrim information as well as my mods information is visible.",
+     "choice": "",
+     "done": "Skyrim's figures (health, magicka, stamina, armour, carrying, gold, dragon souls, best skills) before the Curse's."
+    },
+    {
+     "when": "2026-11-28",
+     "where": "doc/In-game UI: tab_new (picked)",
+     "note": "Instead of the night counter and cursed essence balance at the top make it display my players level and current class.",
+     "choice": "pick",
+     "done": "Your class and level at the ring's top."
+    },
+    {
+     "when": "2026-11-28",
+     "where": "doc/In-game UI: j_system, m_keys, m_settings, e_subs",
+     "note": "",
+     "choice": "ok",
+     "done": "Kept as they are."
+    },
+    {
+     "when": "2026-11-28",
+     "where": "doc/In-game UI: qb_b and qb_c (both OK)",
+     "note": "",
+     "choice": "ok",
+     "done": "Asked which one of the two."
+    },
+    {
+     "when": "2026-11-28",
+     "where": "doc/Now: Mods keep or take out",
+     "note": "Out: amr, black, charsheet, cover, craft, dac, edgesub, faces, jump, misc, morehud, npcs, places, races, souls, tdm, thunder, tkd, tween, underwear, wait",
+     "choice": "out",
+     "done": "Ready to move aside (tools/modsout.py) the moment your PC is linked again; the Curse no longer needs any of them."
+    },
+    {
+     "when": "2026-11-28",
+     "where": "doc/Weapons: class models",
+     "note": "Alchemist: Dragon Priest scythe; Battle-mage: Daedric wand; Spellsword: Daedric rapier; Summoner: Ebony quarterstaff",
+     "choice": "pick",
+     "done": "Saved as final; the wand, rapier and staff rebuilt as ours."
     }
    ]
   }
@@ -12838,7 +13069,7 @@
   ]
  },
  "modnow": {
-  "updated": "Nov 28 2026 (build 10b1084)",
+  "updated": "Nov 28 2026 (built after 10b1084: our own movement, combat and class weapon models)",
   "about": "Everything the mod is, as built - kept in the repo (docs/workshop/modnow.json) and updated with every build. The workshop's \"The mod now\" tab is drawn from it.",
   "sections": [
    [
@@ -12849,7 +13080,7 @@
      "<b>The dead</b> (Nov 26, your keep/remove marks): Mihail's zombies (walkers, headless, dread, deranged runners), our six Thriceborn, Rag Draugr and Restless Rag Draugr, Rotten and Bloody Skeletons, the Feral Death Hound, the Hulking Draugr, Ash Spawn and Immolators, the Frost Brute, the Hunger, the Ogrim and the Winged Twilight. Bosses: Grimmvar (a Vile dragon, every 10th night), the Hunting Ground King (from 10), Gehenoth (from 15), Grahzah (a level-4 Necro dragon, from 20). Mini-bosses: the Giant Brute Berserker, Minotaur Lord, Ogrim Lord and a Plague Dragon. 99 others taken out.",
      "<b>Dragons</b> are half size and fly as Skyrim flies them; a dragon boss's breath and the dead it calls land on the ground near you. The three word-dragons: Sanguine (flesh), Aether (time), Otherworld (undoing); the Echo of Alduin a level-7 Dark dragon.",
      "<b>Bosses</b>: night 5 one of your kept mini-bosses at random (Giant Brute, Minotaur Lord, Ogrim Lord, Plague Dragon), the Hunting Ground King from 10, Gehenoth from 15, Grahzah from 20. No noise hunter (off since Nov 17).",
-     "<b>Movement</b> (your BO3 movement): the sprint winds up (180 ms) to 440 and widens the view 7 degrees; the slide (sprint + crouch) tilts the view 3 degrees and its speed carries into a jump; light swings 1.2x.",
+     "<b>Movement</b> (your BO3 movement, ours alone from Nov 28 - no other mod's animations or keys): the sprint winds up (180 ms) to 440 and widens the view 7 degrees; the slide (sprint + crouch) tilts the view 3 degrees, and in third person your body takes the slide (posed on your skeleton); crouch on the way down and you land sliding; jump out of a slide and the speed carries (slide, jump, slide); the dodge (Left Ctrl, a tap of sprint on the pad) is our own roll or quick step, untouchable; attack in a slide sweeps the dead ahead off their feet; a blow dodged at the last moment holds the dead round you still for a breath. Light swings 1.2x.",
      "<b>The ability ladder</b>: the class weapons' Tier I light ability, Tier II heavy, Tier III ultimate from a 25-kill meter (Aetherial Host, Starfall, Soul Harvest, Spell Lance); each Ascend +15% damage, +10% size.",
      "<b>On screen</b>: the night counter a plain number top left with the quests under it; the essence bottom left; the held weapon's card bottom right; the ultimate's meter above the perks; no banners or hints; a 10 s countdown before a night only.",
      "<b>Loading screens</b>: 123 of the Load Screen Compendium's that fit the Curse, at random; our own Curse of Alduin screen when a saved game loads from the main menu. <b>Sounds</b>: every weapon its own draw, swing, heavy and hit; the abilities on their picked or recommended sounds; all at 20%.",
@@ -12881,10 +13112,10 @@
    [
     "The four classes",
     [
-     "<b>Summoner</b>: the Radiant Quarterstaff (Steel, Ebony, Daedric, Dragonbone by tier), conjurations of our own; wonder: the Soulcaller's Staff; Necromancer robes.",
-     "<b>Battle-mage (Destruction)</b>: the Carian Wand (Steel, Stalhrim, Glass, Daedric by tier), Destruction spells; wonder: the Wyrmspine Javelin (tap jabs, hold throws); Arch-Mage's robes.",
+     "<b>Summoner</b>: the Radiant Quarterstaff (our own Ebony quarterstaff at every tier, built from Skyrim's Ebony Battleaxe), conjurations of our own; wonder: the Soulcaller's Staff; Necromancer robes.",
+     "<b>Battle-mage (Destruction)</b>: the Carian Wand (our own Daedric wand at every tier, built from Skyrim's Daedric Greatsword), Destruction spells; wonder: the Wyrmspine Javelin (tap jabs, hold throws); Arch-Mage's robes.",
      "<b>Alchemist</b>: the Shadowflame Scythe (Forsworn, Falmer, Dwarven, Dragon Priest by tier; sheathe it for your flasks), six flasks; wonder: the Mutagen Staff; Morag Tong set.",
-     "<b>Spellsword</b>: the Spellbound Rapier (Steel, Ebony, Daedric, Dragonbone by tier; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
+     "<b>Spellsword</b>: the Spellbound Rapier (our own Daedric rapier at every tier, built from Skyrim's Daedric Greatsword; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
      "Every item climbs Base, Tier I, II, III and Ascended. <b>Ascended adds damage only; it keeps Tier III's model.</b> Class weapons wear their look from Tier I. Class sets: hoods only, a class-colour aura that grows; Tier III sets breathe and trail wisps. The Spellsword's set wears the Black Mage robe's trousers and greaves (from your install, fitted to your body) with its Draugr cuirass cut at the belt behind (Nov 27)."
     ]
    ],
@@ -12983,7 +13214,7 @@
    [
     "The screen",
     [
-     "Ember Tally throughout, in one font - <b>Philosopher</b> - for every word we draw. <b>Edge UI is out</b> (Nov 28; its files moved aside): the Tab ring, the journal (Quests, Stats, System) and the Inventory are ours; SkyUI / Skyrim's own draw the rest. The night's tallies carved in stone, pointed at both ends, the new one cut in with sparks; the countdown's digits sharp; the compass smooth every frame in the world map's own icons (the Echo Altars a shrine, the Tablet a slab - on the map too).",
+     "Ember Tally throughout, in one font - <b>Philosopher</b> - for every word we draw. <b>Edge UI is out</b> (Nov 28; its files moved aside): the Tab ring, the journal (Quests, Stats, System) and the Inventory are ours; SkyUI / Skyrim's own draw the rest. The night's tallies carved in stone, pointed at both ends, the new one cut in with sparks; the countdown's digits sharp; the compass smooth every frame in the world map's own icons (the Echo Altars a shrine, the Tablet a slab - on the map too). The ring's top shows your class and level; the journal's QUESTS lists the Curse's own, Skyrim's and every mod's quests by section, the lore's pages and what's done, each with its page; STATS shows Skyrim's figures and the Curse's.",
      "Only these pop-ups: the Carian Wand and Mutagen Staff hints, the Dragon Priest slain card, and the small callouts (essence, style tags, round tally, hit marker). No crosshair marks.",
      "The MCM: only The Curse of Alduin's is shown (the others hidden); its pages current - Start Here, Gameplay, View & Effects, Controls.",
      "<b>Keybinds</b> (Nov 28): the Curse's keys (perk, Thu'um, leave and bond at the altar, the Codex, the party) and Skyrim's controls, keyboard & mouse and controller, every one rebindable. Keyboard & mouse and controller switch by which you really use (a controller left on the desk doesn't take over). Keyboard: dodge on Left Ctrl, sneak on C.",
@@ -12998,7 +13229,8 @@
      "Old kit: guns, altar bows and crossbows, staves, power-ups (until Nordic boons), crew picker, Atronach Reforge, Bone-Throne, Runes, Cloaks, breath spells, relic infusions, the Summoner's heroes and armies, the old wonders (Frostbinder Gauntlets, Wolf Queen's Crown, Horn), the Ranger class.",
      "Mods turned off Nov 26 (Mod stack picks): ENB Light, Faction Crossbows, OffhandBows, Bow Charge Plus, Calling of the Conjurer, Gondorian Ranger Armor, Black Mage Armor SE, Populated Dungeons, The Restless Dead, Rogues 'n Raiders and its 3 add-ons, VAE, Vibrant Weapons Lite, Mihail's Bone Colossus, Old God, Giant Family, Fogling and Indrik Mounts. Traps were declined. The Elixir stays out.",
      "Enemies taken out Nov 26: every caster (necromancers, cultists, prophets, liches, skeleton mages), the skeleton soldiers and heroes of Rogues 'n Raiders and the Restless Dead, ghosts, Undead Blades, draugr overlords and reapers, Draman, daedroth, dremora, clannfear, hybrids, werewolves, wereskeevers, the soul wraith, the Immortal Draugr Overlord boss, eight mini-bosses and the Resonant Centurion. The Radiant Quarterstaff's sky-bolt heavy (now Holy Water's pillar).",
-     "Nov 26 evening: the night and wave banners, the between-wave countdown, the weapon hints, the blood-moon night counter; Tamrielic Grass, Veydosebrom, Origins of Forest."
+     "Nov 26 evening: the night and wave banners, the between-wave countdown, the weapon hints, the blood-moon night counter; Tamrielic Grass, Veydosebrom, Origins of Forest.",
+     "Nov 28 (your ticks, moved aside once your PC is linked): Animation Motion Revolution, Black Mage Armor, Character Menu, Cover Animation, Crafting Categories, Dynamic Animation Casting, Edge UI's subtitles, the face mods, Better Jumping, the small extras, moreHUD, the NPC mods, the places, Dragon Races, Skyrim Souls, True Directional Movement, Thunderchild, TK Dodge, Tween Menu, the old Underwear, Modern Wait Menu."
     ]
    ]
   ]

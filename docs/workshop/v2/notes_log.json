@@ -1041,5 +1041,88 @@
     "done": "The test file moved aside and no longer read."
    }
   ]
+ },
+ {
+  "build": "Your doc and note of Nov 28 evening - built as 9296830",
+  "date": "2026-11-28",
+  "notes": [
+   {
+    "when": "2026-11-28 18:19",
+    "where": "chat",
+    "note": "The goal would be to have as minimal strings attached to other mods used so only the very difficult to replace or larger mods stay a requirement everything else is optional.",
+    "choice": "",
+    "done": "The game writes at load which mods it can use are there and what is missing without each; the required / optional list is in Testing > World (Which mods stay required) for you to settle."
+   },
+   {
+    "when": "2026-11-28 18:19",
+    "where": "chat",
+    "note": "I want to use our own combat and movement for my mod ... I want the movement to feel like bo3 movement. Fluid smooth sliding with the ability to land sliding and jump to keep momentum, with Skyrims combat but improved and flashy.",
+    "choice": "",
+    "done": "Our own slide (posed on your skeleton), landing into a slide, the slide-jump-slide chain, our own dodge (roll or quick step), a slide strike and a close call."
+   },
+   {
+    "when": "2026-11-28 18:19",
+    "where": "chat",
+    "note": "I also want all the models for our weapons to be made from us so we can drop those mods.",
+    "choice": "",
+    "done": "The Daedric rapier, Daedric wand and Ebony quarterstaff rebuilt from Skyrim's own weapons, their looks refitted; the Tablet's claws, pike and Frostmourn rapier are next (they still need Animated Armoury's swings)."
+   },
+   {
+    "when": "2026-11-28 18:19",
+    "where": "chat",
+    "note": "In the doc for my finalized choices make those save those and remove the other unused choices like the extra weapon visual previews that aren't being used or selected.",
+    "choice": "",
+    "done": "The Weapons page shows only your picks (a switch brings every option back)."
+   },
+   {
+    "when": "2026-11-28",
+    "where": "doc/In-game UI: j_quests",
+    "note": "The quests tab needs to look as good as the edges UI look make sure it works for my mod as well as base Skyrim quests and lore",
+    "choice": "",
+    "done": "Sections, the Curse's own quests, Skyrim's and every mod's, the lore's pages, completed ones; a page with its kind and a carved rule."
+   },
+   {
+    "when": "2026-11-28",
+    "where": "doc/In-game UI: j_stats",
+    "note": "Make sure the base Skyrim information as well as my mods information is visible.",
+    "choice": "",
+    "done": "Skyrim's figures (health, magicka, stamina, armour, carrying, gold, dragon souls, best skills) before the Curse's."
+   },
+   {
+    "when": "2026-11-28",
+    "where": "doc/In-game UI: tab_new (picked)",
+    "note": "Instead of the night counter and cursed essence balance at the top make it display my players level and current class.",
+    "choice": "pick",
+    "done": "Your class and level at the ring's top."
+   },
+   {
+    "when": "2026-11-28",
+    "where": "doc/In-game UI: j_system, m_keys, m_settings, e_subs",
+    "note": "",
+    "choice": "ok",
+    "done": "Kept as they are."
+   },
+   {
+    "when": "2026-11-28",
+    "where": "doc/In-game UI: qb_b and qb_c (both OK)",
+    "note": "",
+    "choice": "ok",
+    "done": "Asked which one of the two."
+   },
+   {
+    "when": "2026-11-28",
+    "where": "doc/Now: Mods keep or take out",
+    "note": "Out: amr, black, charsheet, cover, craft, dac, edgesub, faces, jump, misc, morehud, npcs, places, races, souls, tdm, thunder, tkd, tween, underwear, wait",
+    "choice": "out",
+    "done": "Ready to move aside (tools/modsout.py) the moment your PC is linked again; the Curse no longer needs any of them."
+   },
+   {
+    "when": "2026-11-28",
+    "where": "doc/Weapons: class models",
+    "note": "Alchemist: Dragon Priest scythe; Battle-mage: Daedric wand; Spellsword: Daedric rapier; Summoner: Ebony quarterstaff",
+    "choice": "pick",
+    "done": "Saved as final; the wand, rapier and staff rebuilt as ours."
+   }
+  ]
  }
 ]
