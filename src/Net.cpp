@@ -42,7 +42,7 @@ namespace coa::Net
 		struct Hello { std::uint8_t type, version; char build[8]; };
 		struct PlayerMsg { std::uint8_t type, life; float x, y, z, left; std::int8_t wonder; std::int8_t cls{ -1 }; std::int8_t held{ 0 }; std::uint32_t credit{ 0 }; };  // held: the wonders they carry out of the Reliquary (bits)  // credit: their own trials per city (3 bits a city)  // cls: their class (the party HUD)
 		struct ReviveMsg { std::uint8_t type; std::uint64_t target; };
-		struct StatsMsg { std::uint8_t type; std::int32_t kills, heads, best, septims, revives, style, waves, minis, night; };  // (Noah: everyone's night in the Party tab)
+		struct StatsMsg { std::uint8_t type; std::int32_t kills, heads, best, septims, revives, style, waves, minis, night, trials; };  // (Noah: everyone's night in the Party tab)
 #pragma pack(pop)
 		void SendHello(std::uint64_t a_to);
 		std::string g_mismatch;  // a friend on another build (shown until the party ends)
@@ -529,7 +529,7 @@ namespace coa::Net
 						if (sz >= static_cast<int>(sizeof(StatsMsg))) {
 							StatsMsg m{};
 							std::memcpy(&m, d, sizeof(StatsMsg));
-							Stats::Heard(from, A.GetFriendPersonaName(A.fr, from), { m.kills, m.heads, m.best, m.septims, m.revives, m.style, m.waves, m.minis, m.night });
+							Stats::Heard(from, A.GetFriendPersonaName(A.fr, from), { m.kills, m.heads, m.best, m.septims, m.revives, m.style, m.waves, m.minis, m.night, m.trials });
 						}
 						break;
 					case kPlayer:
@@ -796,7 +796,7 @@ namespace coa::Net
 			if ((st -= a_delta) <= 0) {
 				st = 1.0f;
 				const auto      n = Stats::Tonight();
-				const StatsMsg  m{ kStats, n.kills, n.heads, n.best, n.septims, n.revives, n.style, n.waves, n.minis, n.night };
+				const StatsMsg  m{ kStats, n.kills, n.heads, n.best, n.septims, n.revives, n.style, n.waves, n.minis, n.night, n.trials };
 				ToAll(&m, sizeof(m), false);
 			}
 		}

@@ -2389,6 +2389,7 @@ namespace coa
 			}
 			cal->gameHour->value = nh;
 			cal->gameDaysPassed->value += a_hours / 24.0f;
+			cal->rawDaysPassed += a_hours / 24.0f;   // (Skyrim's own count kept in step, or it puts the days back)
 		}
 
 		void StartRound(int a_round);
@@ -4673,8 +4674,9 @@ namespace coa
 		{
 			bool  open = false, waiting = false, armed = false;
 			int   hours = 1;
-			float target = 0, done = 0, total = 0;
+			float target = 0, done = 0, total = 0, from = 0, stall = 0;
 		};
+		std::atomic<bool> g_restRunning{ false };  // (the wait is moving the clock: TickClock leaves the timescale to it)
 		Rest       g_rest;
 		std::mutex g_restLock;
 		RestView   g_restView;  // (built on the game's thread, read by the HUD's)
@@ -4702,6 +4704,9 @@ namespace coa
 			}
 			g_restClosed = std::chrono::steady_clock::now();
 			RestControls(false);
+			if (g_restRunning.exchange(false)) {  // (the wait's fast clock handed back: the day's own pace from the next tick)
+				if (auto* ts = RE::TESForm::LookupByID<RE::TESGlobal>(0x3A)) ts->value = std::round(std::fmod(DuskHour() - DawnHour() + 24.0f, 24.0f) * 60.0f / gen::kDayMinutes);
+			}
 			// (the bed's bug) a sleep Skyrim began and never finished, with no bed of ours under way: you're set on your feet
 			if (auto* p = RE::PlayerCharacter::GetSingleton(); p && !g_bed.stage) {
 				const auto st = p->AsActorState()->GetSitSleepState();
@@ -4722,6 +4727,7 @@ namespace coa
 			}
 			cal->gameHour->value = nh;
 			cal->gameDaysPassed->value += a_hours / 24.0f;
+			cal->rawDaysPassed += a_hours / 24.0f;
 		}
 		float NightScale() { return std::round(std::fmod(DawnHour() - DuskHour() + 24.0f, 24.0f) * 60.0f / kNightMinutes); }
 		// when the first of the night's dead come up: the countdown after dusk, in game hours
@@ -4774,11 +4780,30 @@ namespace coa
 			RestControls(true);
 			if (!r.waiting) return;
 			// the hours run by in about two seconds (the hand sweeps the dial), stopping at dusk
+			// (Noah, Nov 28: "when I tried to rest to 9 p.m., it reverses the wait" - the clip: WAITING until 9:00 PM, RESTED, and the
+			// clock a minute on; the hours written straight onto Skyrim's clock were undone each frame) Skyrim's own clock runs them
+			// now: its timescale raised for the wait, so the hours pass the way any hour passes, and what has passed is read back off
+			// the clock itself
 			const float dt = std::clamp(RE::GetSecondsSinceLastFrame(), 0.0f, 0.1f);
-			const float step = std::min(r.total - r.done, std::max(2.0f, r.total / 1.8f) * dt);
-			AddHours(step);
-			r.done += step;
-			if (IsNight() || r.done >= r.total - 1e-4f) {
+			auto* cal = RE::Calendar::GetSingleton();
+			const float now = cal ? cal->GetHour() : r.from;
+			const float was = r.done;
+			r.done = std::fmod(now - r.from + 24.0f, 24.0f);
+			if (r.done > r.total + 2.0f) r.done = 0;   // (a hair back from where it began reads as nearly a day: none yet)
+			r.stall = r.done > was + 1e-5f ? 0.0f : r.stall + dt;
+			if (r.stall > 1.5f) {   // (the clock refuses to move at all: our own hand once more, and said in the log)
+				logger::warn("rest: the clock did not move for 1.5 s ({:.2f} of {:.2f} hours) - moved by hand", r.done, r.total);
+				AddHours(r.total - r.done);
+				r.done = r.total;
+			}
+			const float rate = std::max(2.0f, r.total / 1.8f);   // (hours a second)
+			if (auto* ts = RE::TESForm::LookupByID<RE::TESGlobal>(0x3A); ts && r.done < r.total - 1e-3f) {
+				const float left = r.total - r.done;
+				ts->value = std::max(1.0f, std::min(rate, left / std::max(dt, 1.0f / 240.0f)) * 3600.0f);   // (never past the hour chosen)
+				g_restRunning = true;
+			}
+			if (IsNight() || r.done >= r.total - 2e-3f) {
+				logger::info("rest: waited {:.2f} of {:.2f} hours (from {:.2f} to {:.2f})", r.done, r.total, r.from, now);
 				auto* av = pl->AsActorValueOwner();
 				for (auto v : { RE::ActorValue::kHealth, RE::ActorValue::kMagicka, RE::ActorValue::kStamina }) {
 					av->RestoreActorValue(v, av->GetPermanentActorValue(v));  // (rested)
@@ -4788,7 +4813,7 @@ namespace coa
 				return;
 			}
 			std::scoped_lock l(g_restLock);
-			g_rest.done = r.done;
+			g_rest.done = r.done, g_rest.stall = r.stall;
 		}
 		void OpenRest()
 		{
@@ -4883,7 +4908,8 @@ namespace coa
 				} else if (accept) {
 					auto* cal = RE::Calendar::GetSingleton();
 					const float toDusk = cal ? std::fmod(DuskHour() - cal->GetHour() + 24.0f, 24.0f) : 24.0f;
-					g_rest.total = std::min<float>(static_cast<float>(g_rest.hours), toDusk), g_rest.done = 0;
+					g_rest.total = std::min<float>(static_cast<float>(g_rest.hours), toDusk), g_rest.done = 0, g_rest.stall = 0;
+					g_rest.from = cal ? cal->GetHour() : 0.0f;
 					g_rest.waiting = g_rest.total > 0.01f;
 				} else if (skip) {
 					Hud::Banner("Skip the Night opens once the dead have risen", 2.5f);
@@ -5774,6 +5800,7 @@ namespace coa
 				return;
 			}
 			t = 5.0f;
+			if (g_restRunning) return;   // (a wait is running the clock fast)
 			static auto* ts = RE::TESForm::LookupByID<RE::TESGlobal>(0x3A);  // TimeScale
 			// (Noah: 18 minutes of day; the night lasts as long as its waves) the day's hours (05:36-20:00, 14.4 of the 24)
 			// pass in dayMinutes: 48 (whole numbers: Skyrim Together's server runs the same). While the night is fought

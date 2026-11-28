@@ -572,8 +572,14 @@ namespace coa::Classes
 		// (Noah: "since the curse of Alduin book contains everything for the classes and the lore remove the class path books so
 		// everyone just gets the curse of Alduin book") your class's pages are a tab in it
 		TakeGuides();
-		Hud::Lore("THE CURSE OF ALDUIN", "Claim your starting kit in the Echo Altar's Your Kit. Your class's path is a tab in The Curse of Alduin, in your pack under Books (F1).", 9.0f);
 		logger::info("classes: {} -> {}{}", Name(from), Name(a_cls), g_switching ? " (switched at an altar)" : "");
+		// (Noah, Nov 28: "when my character died and went back to my save before I selected my class, it still thinks I have the
+		// summoner class selected ... and I can't reselect it" - the log: the class's save was written a moment after the choice,
+		// before the kit was claimed and the set put on; his pick: "Save after the gear") the starting kit and the set come straight
+		// into your pack, worn, and the save is made after them
+		const int got = Kit::ClaimAll(a_cls);
+		logger::info("classes: {} - {} kit items into your pack before the save", Name(a_cls), got);
+		Hud::Lore("THE CURSE OF ALDUIN", "Your starting kit is in your pack and your set is on. Your class's path is a tab in The Curse of Alduin, in your pack under Books (F1).", 9.0f);
 		Party::CheckpointSave(std::string(coffer::kClassName[a_cls]) + " chosen");
 	}
 
@@ -599,6 +605,15 @@ namespace coa::Classes
 				for (auto* o : worn) em->EquipObject(p, o, nullptr, 1, nullptr, false, false, false, true);
 				if (!worn.empty()) logger::info("classes: {} worn pieces put back on unlocked", worn.size());
 			}
+		}
+		// (his pick, "Save after the gear": loading it gives back anything missing) what the class owns and isn't in your pack
+		// comes back a moment after the load
+		if (g_class.load() >= 0) {
+			Tasks::Later(3.0f, [] {
+				const int c = g_class.load();
+				const int n = c >= 0 ? Kit::ClaimAll(c) : 0;
+				if (n > 0) logger::info("classes: {} kit items missing from your pack after the load - given back", n);
+			});
 		}
 		if (g_class.load() < 0 && Save::Flag(Save::kFlagStarted)) Hud::Banner("Choose your class at an Echo Altar", 6.0f);
 	}

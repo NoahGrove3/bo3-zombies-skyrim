@@ -1129,10 +1129,10 @@ namespace coa
 	// (Noah) the night's score, records and style points (src/Stats.cpp)
 	namespace Stats
 	{
-		struct Line { int kills = 0, heads = 0, best = 0, septims = 0, revives = 0, style = 0, waves = 0, minis = 0, night = 0; };
-		struct Records { int bestNight = 0, kills = 0, heads = 0, nights = 0, minis = 0, bestStreak = 0, quests = 0, wonders = 0; };
+		struct Line { int kills = 0, heads = 0, best = 0, septims = 0, revives = 0, style = 0, waves = 0, minis = 0, night = 0, trials = 0; };
+		struct Records { int bestNight = 0, kills = 0, heads = 0, nights = 0, minis = 0, bestStreak = 0, quests = 0, wonders = 0, trials = 0; };
 		struct Friend { std::string name; Line line; };
-		enum Kind { kMiniBoss, kRevive, kWave, kQuest, kWonder };
+		enum Kind { kMiniBoss, kRevive, kWave, kQuest, kWonder, kTrial };
 		void OnKill(RE::Actor* a_dying, bool a_gun, bool a_head, bool a_melee, bool a_bow, float a_dist);
 		void Style(std::string_view a_tag, int a_points);  // a style bonus: the points and the tag by the septims
 		void OnHurt();                                     // the streak ends
@@ -1409,6 +1409,7 @@ namespace coa
 	namespace Kit
 	{
 		void  OnKitGiven(int a_cls);              // a class's starting kit handed over: those items are owned
+		int   ClaimAll(int a_cls);                // every owned thing not in your pack, into it (-1: a menu in the way)
 		void  Fill(Hud::State& a_h);              // the altar's lines (under the Hud lock)
 		std::vector<int> Rows();                  // the altar's rows for the kit (their ids, in order: kit, Armory)
 		bool  Select(int a_id, RE::TESObjectREFR* a_altar);  // a kit row taken: upgrade (or take it out of the chest); an Armory row: buy

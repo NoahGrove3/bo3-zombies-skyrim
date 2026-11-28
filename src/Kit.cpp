@@ -410,6 +410,22 @@ namespace coa::Kit
 	int NightGate(int a_next) { return a_next <= 0 ? 0 : a_next == 1 ? 3 : a_next == 2 ? 7 : a_next == 3 ? 12 : 18; }
 	bool NightLocked(int a_next) { return !Testing() && NightNow() < NightGate(a_next); }
 
+	// every owned thing of the class not in your pack, into it (the first weapon or spell to hand, the set worn): -1 when a menu
+	// stands in the way
+	int ClaimAll(int a_cls)
+	{
+		if (a_cls < 0 || a_cls > 3 || ItemMenusOpen()) return -1;
+		auto&      st = g_cls[a_cls];
+		const auto defs = Defs(a_cls);
+		int        n = 0;
+		for (int i = 0; i < static_cast<int>(defs.size()); ++i) {
+			if (!(st.owned >> i & 1) || Carried(a_cls, i)) continue;
+			Grant(a_cls, i, n == 0 || defs[i].kind == Kind::Armour);
+			++n;
+		}
+		return n;
+	}
+
 	bool Select(int a_id, RE::TESObjectREFR* a_altar)
 	{
 		const int c = Cls();
@@ -433,14 +449,8 @@ namespace coa::Kit
 			return true;
 		}
 		if (a_id == kClaimAll) {   // every unclaimed thing, into your pack
-			if (ItemMenusOpen()) return false;
-			int n = 0;
-			for (int i = 0; i < static_cast<int>(defs.size()); ++i) {
-				if (!(st.owned >> i & 1) || Carried(c, i)) continue;
-				Grant(c, i, n == 0 || defs[i].kind == Kind::Armour);   // (the first weapon or spell to hand, the set worn)
-				++n;
-			}
-			if (n == 0) return false;
+			const int n = ClaimAll(c);
+			if (n <= 0) return false;
 			Hud::Banner(fmt::format("{} {} claimed", n, n == 1 ? "item" : "items"), 2.5f);
 			logger::info("kit: claim all - {} items ({})", n, Classes::Name(c));
 			return true;

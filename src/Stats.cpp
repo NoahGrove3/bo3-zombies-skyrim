@@ -40,6 +40,7 @@ namespace coa::Stats
 				if (bar == std::string::npos || line.substr(0, bar) != a_who) continue;
 				std::istringstream v(line.substr(bar + 1));
 				v >> g_rec.bestNight >> g_rec.kills >> g_rec.heads >> g_rec.nights >> g_rec.minis >> g_rec.bestStreak >> g_rec.quests >> g_rec.wonders;
+				if (!(v >> g_rec.trials)) g_rec.trials = 0;   // (Nov 28: trials completed, kept from here on)
 			}
 		}
 		void SaveRecords()
@@ -53,7 +54,7 @@ namespace coa::Stats
 					if (line.rfind(g_recName + "|", 0) != 0 && !line.empty()) lines.push_back(line);
 				}
 			}
-			lines.push_back(fmt::format("{}|{} {} {} {} {} {} {} {}", g_recName, g_rec.bestNight, g_rec.kills, g_rec.heads, g_rec.nights, g_rec.minis, g_rec.bestStreak, g_rec.quests, g_rec.wonders));
+			lines.push_back(fmt::format("{}|{} {} {} {} {} {} {} {} {}", g_recName, g_rec.bestNight, g_rec.kills, g_rec.heads, g_rec.nights, g_rec.minis, g_rec.bestStreak, g_rec.quests, g_rec.wonders, g_rec.trials));
 			std::ofstream out(File(), std::ios::trunc);
 			for (auto& l : lines) out << l << "\n";
 		}
@@ -133,6 +134,7 @@ namespace coa::Stats
 		case kWave: ++g_now.waves; break;
 		case kQuest: ++g_rec.quests; break;
 		case kWonder: ++g_rec.wonders; break;
+		case kTrial: ++g_now.trials, ++g_rec.trials; break;
 		}
 	}
 	void NightBegins(int a_night)

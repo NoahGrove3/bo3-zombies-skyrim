@@ -796,6 +796,20 @@ namespace coa
 					}
 					if (auto* b = e->AsButtonEvent()) {
 						if ((b->GetDevice() == RE::INPUT_DEVICE::kKeyboard || b->GetDevice() == RE::INPUT_DEVICE::kMouse) && b->IsDown()) InputSwitch::OnKeyboardOrMouse(false);
+						// (Noah, Nov 28: with the PS5 controller connected "nothing responds at all" on the laptop's keyboard) the first
+						// keys in play written down with what could have stood in their way, to find where they are lost
+						if (b->GetDevice() == RE::INPUT_DEVICE::kKeyboard && b->IsDown()) {
+							static int told = 0;
+							auto* ui = RE::UI::GetSingleton();
+							auto* cm = RE::ControlMap::GetSingleton();
+							auto* pc = RE::PlayerControls::GetSingleton();
+							if (ui && !ui->IsMenuOpen(RE::MainMenu::MENU_NAME) && told < 40) {
+								++told;
+								logger::info("keys: {:02X} '{}' - paused {} movement on {} looking on {} menus {} kbm {} move ({:.2f},{:.2f})", b->GetIDCode(), b->QUserEvent().c_str() ? b->QUserEvent().c_str() : "",
+									ui->GameIsPaused(), cm && cm->IsMovementControlsEnabled(), cm && cm->IsLookingControlsEnabled(), ui->menuStack.size(), InputSwitch::KeyboardMouse(),
+									pc ? pc->data.moveInputVec.x : 0.0f, pc ? pc->data.moveInputVec.y : 0.0f);
+							}
+						}
 						if (b->GetDevice() == RE::INPUT_DEVICE::kMouse && b->GetIDCode() == 0 && b->IsDown()) {
 							Hud::OnClick();
 						}

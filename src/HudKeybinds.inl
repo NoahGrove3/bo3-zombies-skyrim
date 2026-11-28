@@ -92,6 +92,7 @@ void KbSkyApply(const char* a_event, bool a_pad, int a_code)
 	else put(RE::INPUT_DEVICE::kKeyboard, a_code), put(RE::INPUT_DEVICE::kMouse, 0xFF);
 }
 // our saved ones onto Skyrim's map, once it is loaded (each launch)
+void KbSkySet(const char* a_event, bool a_pad, int a_code);
 void KbApplySaved()
 {
 	static bool done = false;
@@ -107,6 +108,14 @@ void KbApplySaved()
 			SKSE::GetTaskInterface()->AddTask([ev, pad, v] { KbSkyApply(ev.c_str(), pad, v); });
 			++n;
 		}
+	}
+	// (Noah, Nov 28: Left Alt is Skyrim's sprint and was our dodge too - his pick: "Its own key: Left Ctrl", the crouch to C) once:
+	// Sneak from Left Ctrl to C, and Auto-move (C's own) unbound - both shown and changeable in Keybinds
+	if (Settings::Number(L"SkyrimKeys", L"iMovedForDodge", 0.0f) < 0.5f) {
+		Settings::SetNumber(L"SkyrimKeys", L"iMovedForDodge", 1.0f, true);
+		if (KbSkyGet("Sneak", false) == 0x1D) KbSkySet("Sneak", false, 0x2E);
+		if (KbSkyGet("Auto-Move", false) == 0x2E) KbSkySet("Auto-Move", false, -1);
+		logger::info("keybinds: the dodge took Left Ctrl - Sneak on C, Auto-move unbound");
 	}
 	logger::info("keybinds: {} of Skyrim's controls set as you chose ({} remembered as Skyrim had them)", n, KbOriginals().size());
 }

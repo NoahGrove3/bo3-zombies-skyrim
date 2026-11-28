@@ -1218,23 +1218,10 @@ namespace coa
 		}
 		// (Noah: "the test kit to unlock the glider and shout for me so I can get clips") the glider unlocked on this computer
 		// without Whiterun's altar (a flag file beside the log, set by the dev 'basekit' and 'allkit')
-		bool DevGliderFlag()
-		{
-			static bool on = false;
-			static auto checked = std::chrono::steady_clock::now() - std::chrono::seconds(10);
-			if (std::chrono::steady_clock::now() - checked > std::chrono::seconds(3)) {
-				checked = std::chrono::steady_clock::now();
-				std::error_code ec;
-				auto dir = SKSE::log::log_directory();
-				on = dir && std::filesystem::exists(*dir / "CurseOfAlduin-glider.flag", ec);
-			}
-			return on;
-		}
-		void DevUnlockGlider()
-		{
-			if (auto dir = SKSE::log::log_directory()) std::ofstream(*dir / "CurseOfAlduin-glider.flag") << "glider unlocked for testing\n";
-			GiveUpdraft();
-		}
+		// (Noah, Nov 28: "my character started with the dragon glider in its inventory at the base level" - the flag file was still
+		// on his PC; his pick: "Move file + remove feature") no flag any more: the glider is Whiterun's, or the Tester's Kit's
+		bool DevGliderFlag() { return false; }
+		void DevUnlockGlider() { GiveUpdraft(); }
 		void GiveUpdraft()
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -2456,8 +2443,9 @@ namespace coa
 				else if (q == ue0->strafeRight) g_keyR = held;
 				if (q == ue0->sprint) g_sprintKey = held;
 			}
-			// the dodge (Left Alt; on a controller a quick tap of sprint, LB / L1 - holding it still sprints)
-			if (a_event && a_event->GetDevice() == RE::INPUT_DEVICE::kKeyboard && a_event->GetIDCode() == 0x38 && a_event->IsDown()) {
+			// the dodge (Left Ctrl - Noah, Nov 28: Left Alt is Skyrim's keyboard sprint, so every sprint dodged; his pick "Its own key:
+			// Left Ctrl", the crouch moved to C; on a controller a quick tap of sprint, LB / L1 - holding it still sprints)
+			if (a_event && a_event->GetDevice() == RE::INPUT_DEVICE::kKeyboard && a_event->GetIDCode() == 0x1D && a_event->IsDown()) {
 				Dodge();
 			}
 			if (a_event && a_event->GetDevice() == RE::INPUT_DEVICE::kGamepad) {

@@ -855,7 +855,6 @@ void TallyPartyPanel(ImDrawList* dl, ImVec2 size, bool click, bool a_dim = true)
 		friends = Net::InLobby() ? std::vector<Net::FriendGame>{} : Net::FriendsInParties();
 	}
 	const auto  me = Stats::Tonight();
-	const auto  last = Stats::LastNight();
 	const auto  rec = Stats::Lifetime();
 	const auto  party = Stats::Party();
 	const float W = size.x, H = size.y, u = TU(size);
@@ -894,6 +893,8 @@ void TallyPartyPanel(ImDrawList* dl, ImVec2 size, bool click, bool a_dim = true)
 		y += 2.4f * u;
 	}
 	// tonight: the table, in the preview's columns (16.5 : 6 : 6 : 6 : 10 : 6 of 51u)
+	// (Noah, Nov 28: "headshots shouldn't be on there. Should be trials completed instead"; "remove last night in the records part";
+	// "look a lot better and more organized") TRIALS in the table, no LAST NIGHT, the records as a grid of figures
 	const float tL = W * 0.5f - 25.5f * u, tW = 51.0f * u;
 	static constexpr float kFr[6] = { 16.5f, 6.0f, 6.0f, 6.0f, 10.0f, 6.0f };
 	float cols[6];
@@ -902,44 +903,61 @@ void TallyPartyPanel(ImDrawList* dl, ImVec2 size, bool click, bool a_dim = true)
 		for (int c = 0; c < 6; ++c) cols[c] = x, x += tW * kFr[c] / 50.5f;
 	}
 	y = std::max(y + 1.6f * u, H * 0.33f);
-	const char* heads[6] = { me.night > 0 ? "TONIGHT" : "PLAYER", "KILLS", "HEADS", "STREAK", "ESSENCE", "REVIVES" };
+	TText(dl, HF(), 0.72f * u, { tL, y }, Fade(kTLab, 0.9f), me.night > 0 ? fmt::format("TONIGHT  \xc2\xb7  NIGHT {}", me.night) : std::string("THE PARTY"), 0.4f);
+	y += 1.3f * u;
+	const char* heads[6] = { "PLAYER", "KILLS", "TRIALS", "STREAK", "ESSENCE", "REVIVES" };
 	for (int c = 0; c < 6; ++c) TText(dl, HF(), 0.85f * u, { cols[c], y }, Fade(kTAcc, 0.95f), heads[c], 0.25f);
 	y += 1.35f * u;
 	dl->AddLine({ tL, y }, { tL + tW, y }, IM_COL32(220, 207, 185, 42), 1.0f);
 	y += 0.55f * u;
+	int row = 0;
 	auto line = [&](const std::string& who, const Stats::Line& v, ImU32 col) {
-		const std::string vals[6] = { who, Num(v.kills), Num(v.heads), Num(v.best), Num(v.septims), Num(v.revives) };
+		if (row++ % 2 == 1) dl->AddRectFilledMultiColor({ tL - 0.6f * u, y - 0.3f * u }, { tL + tW, y + 1.45f * u }, IM_COL32(255, 230, 200, 9), IM_COL32(255, 230, 200, 0), IM_COL32(255, 230, 200, 0), IM_COL32(255, 230, 200, 9));
+		const std::string vals[6] = { who, Num(v.kills), Num(v.trials), Num(v.best), Num(v.septims), Num(v.revives) };
 		for (int c = 0; c < 6; ++c) TText(dl, Inter(), 1.0f * u, { cols[c], y }, col, vals[c]);
 		y += 1.75f * u;
 	};
-	auto* pl = RE::PlayerCharacter::GetSingleton();
-	line(pl && pl->GetName() && *pl->GetName() ? std::string(pl->GetName()) + " (you)" : "You", me, kTInk);
-	for (const auto& f : party) line(f.name, f.line, kTTxt);
-	// last night, then your records
-	y = std::max(y + 1.4f * u, H * 0.48f);
-	TText(dl, HF(), 1.0f * u, { tL, y }, Fade(kTAcc, 0.95f), last.night > 0 ? fmt::format("LAST NIGHT  \xc2\xb7  NIGHT {}", last.night) : std::string("LAST NIGHT"), 0.25f);
-	y += 1.75f * u;
-	if (last.night > 0) {
-		TText(dl, Inter(), 0.95f * u, { tL, y }, kTTxt, fmt::format("{} kills   \xc2\xb7   {} headshots   \xc2\xb7   best streak {}   \xc2\xb7   {} Cursed Essence", Num(last.kills), Num(last.heads), Num(last.best), Num(last.septims)));
-		y += 1.55f * u;
-		std::string mvp = pl && pl->GetName() ? pl->GetName() : "You";
-		int best = last.kills * 2 + last.heads + last.style / 50;
-		for (const auto& f : party) {
-			const int sc = f.line.kills * 2 + f.line.heads + f.line.style / 50;
-			if (sc > best) best = sc, mvp = f.name;
+	// (Noah, Nov 28: "like prisoner, and then you in parentheses, needs to auto update with active saves. And if there's not a new save
+	// for the character, it should just say (you)") your name as your saves know it: in play, this character's if it has a save; on the
+	// main menu, the newest save's - the saves read again each time the page opens and every few seconds while it is up
+	static bool wasOpen = false;
+	static float reread = 0;
+	static double lastDrawn = -10.0;
+	if (ImGui::GetTime() - lastDrawn > 0.5) wasOpen = false;   // (the page newly opened)
+	lastDrawn = ImGui::GetTime();
+	reread -= ImGui::GetIO().DeltaTime;
+	if (!wasOpen || reread <= 0) RequestSaves(), reread = 20.0f;
+	wasOpen = true;
+	std::string you = "(you)";
+	{
+		auto* pl = RE::PlayerCharacter::GetSingleton();
+		auto* ui = RE::UI::GetSingleton();
+		const bool menu = ui && ui->IsMenuOpen(RE::MainMenu::MENU_NAME);
+		const std::string mine = !menu && pl && pl->GetName() ? std::string(pl->GetName()) : std::string();
+		std::scoped_lock l(g_saveLock);
+		for (const auto& sv : g_saves) {   // (newest first)
+			if (sv.name.empty()) continue;
+			if (menu || sv.name == mine) { you = sv.name + " (you)"; break; }
 		}
-		TText(dl, Inter(), 0.95f * u, { tL, y }, kTTxt, fmt::format("style {}   \xc2\xb7   waves {}   \xc2\xb7   mini-bosses {}{}", Num(last.style), last.waves, last.minis, party.empty() ? std::string() : "   \xc2\xb7   MVP " + mvp));
-		y += 1.55f * u;
-	} else {
-		TText(dl, Inter(), 0.95f * u, { tL, y }, Fade(kTLab, 0.8f), "Survive a night and its score shows here.");
-		y += 1.55f * u;
 	}
-	y += 1.2f * u;
+	line(you, me, kTInk);
+	for (const auto& f : party) line(f.name, f.line, kTTxt);
+	// your records: a grid of figures, each its number over its name
+	y = std::max(y + 2.0f * u, H * 0.50f);
 	TText(dl, HF(), 1.0f * u, { tL, y }, Fade(kTAcc, 0.95f), "RECORDS", 0.25f);
-	y += 1.75f * u;
-	TText(dl, Inter(), 0.95f * u, { tL, y }, kTTxt, fmt::format("best night {}   \xc2\xb7   nights survived {}   \xc2\xb7   kills {}   \xc2\xb7   headshots {}", rec.bestNight, rec.nights, Num(rec.kills), Num(rec.heads)));
-	y += 1.55f * u;
-	TText(dl, Inter(), 0.95f * u, { tL, y }, kTTxt, fmt::format("best streak {}   \xc2\xb7   mini-bosses {}   \xc2\xb7   wonders won {}   \xc2\xb7   path secrets {}", rec.bestStreak, rec.minis, rec.wonders, rec.quests));
+	y += 1.6f * u;
+	dl->AddLine({ tL, y }, { tL + tW, y }, IM_COL32(220, 207, 185, 42), 1.0f);
+	y += 1.0f * u;
+	struct Fig { const char* name; int v; };
+	const Fig figs[8] = { { "BEST NIGHT", rec.bestNight }, { "NIGHTS SURVIVED", rec.nights }, { "KILLS", rec.kills }, { "TRIALS COMPLETED", rec.trials },
+		{ "BEST STREAK", rec.bestStreak }, { "MINI-BOSSES", rec.minis }, { "WONDERS WON", rec.wonders }, { "PATH SECRETS", rec.quests } };
+	const float cw = tW / 4.0f;
+	for (int i = 0; i < 8; ++i) {
+		const float cx = tL + cw * (static_cast<float>(i % 4) + 0.5f), fy = y + static_cast<float>(i / 4) * 4.4f * u;
+		if (i % 4 > 0) dl->AddLine({ tL + cw * static_cast<float>(i % 4), fy + 0.2f * u }, { tL + cw * static_cast<float>(i % 4), fy + 3.2f * u }, IM_COL32(220, 207, 185, 26), 1.0f);
+		TTextC(dl, HFB(), 1.9f * u, cx, fy, kTInk, Num(figs[i].v));
+		TTextC(dl, HF(), 0.62f * u, cx, fy + 2.35f * u, Fade(kTLab, 0.9f), figs[i].name, 0.35f);
+	}
 	if (TmBack(dl, size, cur, click, 1.0f)) g_partyOpen = false;
 }
 

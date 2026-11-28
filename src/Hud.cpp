@@ -6834,6 +6834,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			io.DeltaTime = dt;
 
 			UpdateCursor(io.DisplaySize);
+			KbApplySaved();   // (the keys you chose, onto Skyrim's map as soon as it is loaded - not only once Keybinds is opened)
 			if (!mainMenu) g_menuOwn = false, g_tmSettings = false;   // (the main menu's keys are ours only while it is up)
 			ImGui_ImplDX11_NewFrame();
 			ImGui::NewFrame();

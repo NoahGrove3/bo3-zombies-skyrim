@@ -2,13 +2,13 @@
 tally strokes as grooves cut into dark stone with ember glowing deep inside: four variants, each a horizontal stroke 512 x 64
 (the stroke runs along x; the HUD lays each one along its mark and cuts the newest in along u).
 
-    python3 tools/tallytex.py            -> assets/ui/tally.png (512 x 256, RGBA)"""
+    python3 tools/tallytex.py            -> assets/ui/tally.png (1024 x 512, RGBA)"""
 import pathlib
 import numpy as np
 from PIL import Image
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'ui' / 'tally.png'
-W, H, N = 512, 64, 4
+W, H, N = 1024, 128, 4   # (Nov 28: twice as fine - "the textures look blurry")
 
 
 def noise(w, h, cell, seed):
@@ -21,10 +21,10 @@ def stroke(seed):
     x = np.linspace(0, 1, W)[None, :]
     y = np.linspace(-1, 1, H)[:, None]
     # the chisel's path: thickest a little before the middle, tapering to points, the edges chipped
-    taper = np.clip(np.minimum(x / 0.10, (1 - x) / 0.14), 0, 1) ** 0.55 * (0.9 + 0.1 * np.sin(x * 11 + seed))
-    chip = noise(W, H, 10, seed) * 2 - 1
-    grain = noise(W, H, 3, seed + 7)
-    fine = noise(W, H, 1, seed + 13)
+    taper = np.clip(np.minimum(x / 0.24, (1 - x) / 0.30), 0, 1) ** 0.95 * (0.9 + 0.1 * np.sin(x * 11 + seed))
+    chip = noise(W, H, 20, seed) * 2 - 1
+    grain = noise(W, H, 6, seed + 7)
+    fine = noise(W, H, 2, seed + 13)
     half = 0.62 * taper * (1 + 0.28 * chip)          # the groove's half-width, in -1..1 of the strip
     d = np.abs(y + 0.06 * chip) / np.maximum(half, 1e-3)   # 0 at the groove's floor, 1 at its lip
     inside = np.clip((1.0 - d) * 6, 0, 1)
@@ -36,7 +36,8 @@ def stroke(seed):
     r = 255 * np.clip(1.2 * heat, 0, 1) + 70 * wall * (0.5 + 0.5 * (1 - d)) + 120 * stone
     g = 255 * np.clip(0.56 * heat ** 1.25, 0, 1) + 30 * wall * (0.5 + 0.5 * (1 - d)) + 104 * stone
     b = 255 * np.clip(0.2 * heat ** 2.2, 0, 1) + 16 * wall + 90 * stone
-    a = np.clip(inside + 0.75 * lip, 0, 1) * 255
+    ends = np.clip(np.minimum(x / 0.05, (1 - x) / 0.05), 0, 1) ** 1.5   # (each end fades to nothing: a point, never a cut edge)
+    a = np.clip(inside + 0.75 * lip, 0, 1) * ends * 255
     return np.dstack([np.clip(r, 0, 255), np.clip(g, 0, 255), np.clip(b, 0, 255), a]).astype(np.uint8)
 
 

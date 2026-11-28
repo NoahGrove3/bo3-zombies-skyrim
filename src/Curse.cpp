@@ -369,6 +369,7 @@ namespace coa
 			} else {
 				Hud::QuestBanner(Upper(std::string(Title(tr))) + " - COMPLETE   " + std::string(BossName(a_town)) + " comes", 6.0f);
 			}
+			Stats::Note(Stats::kTrial);   // (the party page: trials completed, tonight and for good)
 			logger::info("curse: {} trial {} done ({} of {}), next {}", gen::kTowns[a_town], gen::kTrials[tr].id, s.Count(), kNeeded, next < kTrialCount ? gen::kTrials[next].id : std::string_view("the Dragon Priest"));
 		}
 		// the city's places (the sheet's spot, or where it was snapped to the navmesh once the trial was near)
@@ -1227,6 +1228,7 @@ namespace coa
 					Forms::Play(gen::Sound::quest_step);
 					Hud::QuestBanner(Upper(std::string(Title(i))) + " - COMPLETE (your party)", 5.0f);
 					Points::Add(500 * after.Count());
+					Stats::Note(Stats::kTrial);
 					logger::info("curse: {} trial {} done by the party", gen::kTowns[a_town], gen::kTrials[i].id);
 				}
 			}

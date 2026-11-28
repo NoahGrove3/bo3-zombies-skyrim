@@ -51,7 +51,7 @@ void TText(ImDrawList* dl, ImFont* f, float px, ImVec2 p, ImU32 col, const std::
 		}
 	};
 	if (a_glow && a_glowR > 0.0f) {
-		const float r = a_glowR;
+		const float r = std::min(a_glowR, std::max(1.0f, px * 0.05f));   // (a rim, never a smear: Noah, Nov 28 "the textures look blurry")
 		for (const auto& o : { ImVec2{ -r, 0 }, ImVec2{ r, 0 }, ImVec2{ 0, -r }, ImVec2{ 0, r }, ImVec2{ -r * 0.7f, -r * 0.7f }, ImVec2{ r * 0.7f, r * 0.7f }, ImVec2{ r * 0.7f, -r * 0.7f }, ImVec2{ -r * 0.7f, r * 0.7f } }) {
 			run({ p.x + o.x, p.y + o.y }, Fade(a_glow, 0.16f * alpha));
 		}
@@ -145,8 +145,22 @@ void TallyMarks(ImDrawList* dl, ImVec2 p, float a_h, int n, float a_new, float a
 		if (L < 0.5f) continue;
 		// the ember's glow round the groove (brighter on the one being cut)
 		const float hot = newest ? 1.6f : 1.0f;
-		dl->AddLine(A, B, IM_COL32(232, 90, 40, static_cast<int>(std::min(255.0f, 34 * hot * a_alpha))), 16.0f * s);
-		dl->AddLine(A, B, IM_COL32(232, 90, 40, static_cast<int>(std::min(255.0f, 52 * hot * a_alpha))), 9.0f * s);
+		// (Noah, Nov 28: "The night tally marker has a hard line on the top and bottom of it instead of it coming to a point" - the glow
+		// was two thick lines, square at their ends) the glow is a lens now, widest in the middle and closing to a point at each end
+		{
+			const ImVec2 d{ (B.x - A.x) / L, (B.y - A.y) / L }, nrm{ -d.y, d.x };
+			auto lens = [&](float a_half, int a_al) {
+				ImVec2 pts[26];
+				for (int k = 0; k <= 12; ++k) {
+					const float t = static_cast<float>(k) / 12.0f, w = a_half * std::pow(std::sin(t * 3.14159265f), 0.8f);
+					pts[k] = { A.x + (B.x - A.x) * t + nrm.x * w, A.y + (B.y - A.y) * t + nrm.y * w };
+					pts[25 - k] = { A.x + (B.x - A.x) * t - nrm.x * w, A.y + (B.y - A.y) * t - nrm.y * w };
+				}
+				dl->AddConvexPolyFilled(pts, 26, IM_COL32(232, 90, 40, std::min(255, a_al)));
+			};
+			lens(8.0f * s, static_cast<int>(34 * hot * a_alpha));
+			lens(4.5f * s, static_cast<int>(52 * hot * a_alpha));
+		}
 		if (g_tallyTex) {
 			const ImVec2 d{ (B.x - A.x) / L, (B.y - A.y) / L }, nrm{ -d.y, d.x };
 			const float T = 14.0f * s * 0.5f;
@@ -432,7 +446,21 @@ void TallyCountdown(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 	const float a = std::clamp((gen::kRounds.breakSeconds - s.countdown) / 0.5f, 0.0f, 1.0f);   // (it fades in)
 	const float cy = size.y * 0.5f;
 	TTextC(dl, HF(), 0.7f * u, size.x * 0.5f, cy - 3.4f * u, Fade(kTLab, a), "THE NIGHT BEGINS IN", 0.4f);
-	TTextC(dl, HFB(), 6.0f * u * pop, size.x * 0.5f, cy - 2.4f * u - (pop - 1.0f) * 3.0f * u, Fade(kTAcc, a), std::to_string(n), 0.0f, IM_COL32(232, 90, 40, 255), 0.6f * u);
+	// (Noah, Nov 28: "the night countdown for the numbers needs to be higher quality as well. The textures look blurry" - the clip: eight
+	// faint copies of the digit spread 0.6 of a unit round it, a smear) the digit drawn once, sharp, at its size: a thin dark rim and a
+	// soft ember light behind it (a round glow, not copies of the number)
+	const float px = 6.0f * u * pop, y = cy - 2.4f * u - (pop - 1.0f) * 3.0f * u;
+	const std::string d = std::to_string(n);
+	const ImVec2 sz = TMeasure(HFB(), px, d, 0.0f);
+	const ImVec2 c{ size.x * 0.5f, y + sz.y * 0.55f };
+	for (int i = 0; i < 14; ++i) {   // (the light: wide and faint outside, warmer inside)
+		const float t = static_cast<float>(i) / 13.0f;
+		dl->AddCircleFilled(c, px * (0.95f - 0.6f * t), IM_COL32(232, 90, 40, static_cast<int>(10.0f * a * (0.4f + 0.6f * t))), 48);
+	}
+	const float x = size.x * 0.5f - sz.x * 0.5f, r = std::max(1.0f, px * 0.012f);
+	for (const auto& o : { ImVec2{ -r, 0 }, ImVec2{ r, 0 }, ImVec2{ 0, -r }, ImVec2{ 0, r } }) dl->AddText(HFB(), px, { x + o.x, y + o.y }, IM_COL32(40, 10, 4, static_cast<int>(200 * a)), d.c_str());
+	dl->AddText(HFB(), px, { x, y + std::max(2.0f, px * 0.04f) }, IM_COL32(0, 0, 0, static_cast<int>(170 * a)), d.c_str());
+	dl->AddText(HFB(), px, { x, y }, Fade(kTAcc, a), d.c_str());
 }
 
 // ---- the Tablet weapon's uses (Noah, Nov 28: "the tablet weapons usage meter doesnt match the rest of the UI" - his pick: A, a thin bar,
