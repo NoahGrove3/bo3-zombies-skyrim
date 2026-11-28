@@ -162,6 +162,7 @@ POWERUPS = [('instakill', 'FF3030'), ('double', 'FFD040'), ('kaboom', 'FF8A20'),
 
 # (Noah, 2026-11-25: our own scythes, built from Skyrim's own weapons - tools/scythes.py; the glass one is still Battle Scythe's)
 def scythe_model(n): return ('CurseOfAlduin\\scythes\\' if n == 'glass' else 'CurseOfAlduin\\reapers\\') + n + '.nif'
+CLASS_WEAPONS = ['rapier', 'wand', 'staff']
 SCYTHES = ['forsworn', 'falmer', 'dwarven', 'glass', 'dragonpriest', 'silver', 'Skeleton', 'dragonTeeth', 'vampire', 'daedric']
 
 
@@ -213,6 +214,10 @@ def dressing(S):
             records[('STAT', '1st_tab_' + w['id'])] = {'model': w['model'], 'color': '', 'radius': 0}
     for n in SCYTHES:
         records[('STAT', '1st_scythe_' + n.lower())] = {'model': scythe_model(n), 'color': '', 'radius': 0}
+    # (Noah, Nov 28: "all the models for our weapons to be made from us so we can drop those mods") our class weapons
+    # (tools/classweapons.py): each its first-person STAT, the item menu's view and the hands'
+    for n in CLASS_WEAPONS:
+        records[('STAT', '1st_cw_' + n)] = {'model': 'CurseOfAlduin\\classweap\\' + n + '.nif', 'color': '', 'radius': 0}
     records[('STAT', 'tablet_beacon')] = {'model': 'DLC01\\Effects\\DLC1WayshrineLightBeam01.nif', 'color': '', 'radius': 0}
     records[('STAT', 'tablet_mask')] = {'model': 'Armor\\DragonPriestHelms\\dragonhelm_ultra_go.nif', 'color': '', 'radius': 0}
     records[('STAT', 'whirlwind')] = {'model': 'CurseOfAlduin\\fx\\whirlwind.nif', 'color': '', 'radius': 0}  # Bond II's Updraft shout: the whirlwind round you

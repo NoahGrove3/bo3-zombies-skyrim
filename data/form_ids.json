@@ -2238,6 +2238,9 @@
   "WEAP:tab_eggsac": "0x413",
   "SPEL:tab_apocrypha": "0x414",
   "MGEF:tab_apocrypha": "0x415",
-  "ARMO:tab_wardshield": "0x416"
+  "ARMO:tab_wardshield": "0x416",
+  "STAT:1st_cw_rapier": "0x417",
+  "STAT:1st_cw_wand": "0x418",
+  "STAT:1st_cw_staff": "0x419"
  }
 }

@@ -3343,6 +3343,24 @@ namespace coa::Classes
 		}
 		return changed;
 	}
+	// (Noah, Nov 28: "I also want all the models for our weapons to be made from us so we can drop those mods") our own model
+	// (tools/classweapons.py, from Skyrim's own weapons) and its first-person STAT; a_kin - the mod's weapon it replaces, while
+	// that mod is still installed - lends its swings, reach, sounds and moveset keyword. Without it the weapon swings as
+	// Skyrim's own of its kind
+	bool OurLook(RE::TESObjectWEAP* a_w, const char* a_model, std::uint32_t a_first, RE::TESObjectWEAP* a_kin, RE::WEAPON_TYPE a_type, bool a_twoHands)
+	{
+		if (!a_w || !a_model) return false;
+		bool changed = std::string_view(a_w->GetModel()) != std::string_view(a_model);
+		if (a_kin) AdoptLook(a_w, a_kin);
+		else {
+			changed |= a_w->weaponData.animationType != a_type;
+			a_w->weaponData.animationType = a_type;
+			if (a_twoHands) { if (auto* both = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F45)) a_w->SetEquipSlot(both); }
+		}
+		a_w->SetModel(a_model);
+		if (auto* f = Forms::Ours(a_first); f && f->As<RE::TESObjectSTAT>()) a_w->firstPersonModelObject = f->As<RE::TESObjectSTAT>();
+		return changed;
+	}
 	// (Noah: "for the quarter staffs, wands, whips, and Rapier make it steel/iron, ebony, daedric, dragon bone for ascent
 	// upgrades") Base and Tier I steel or iron, Tier II ebony, Tier III daedric, Ascended dragonbone
 	bool AdoptTierLook(RE::TESObjectWEAP* a_w, int a_tier)
@@ -3358,11 +3376,11 @@ namespace coa::Classes
 			// the last") Steel, Stalhrim, Glass, then the Daedric wand from Tier III on; the Ebony wand is no longer worn
 			// (Noah, Nov 27 workshop: "one model per class weapon" - his pick, the Glass wand, at every tier; the tiers change its look only)
 			static constexpr std::uint32_t kWand[5] = { 0x000816, 0x000816, 0x000816, 0x000816, 0x000816 };   // (Nov 27 final: his pick changed to the Daedric wand)
+			// (Noah, Nov 28: our own models) the Daedric wand ours now (Fulcimentum's swings and sounds lent while it is installed)
 			auto* f = Lookup(kWand[std::clamp(a_tier, 0, 4)], "Fulcimentum - More Staves and Wands of Skyrim.esp");
 			auto* s = f ? f->As<RE::TESObjectWEAP>() : nullptr;
-			if (!s) return false;
-			const bool changed = AdoptLook(a_w, s);
-			if (changed) logger::info("classes: the {} takes the look of {}", a_w->GetName(), s->GetName());
+			const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\wand.nif", gen::kCwFirstWand, s, RE::WEAPON_TYPE::kStaff, false);
+			if (changed) logger::info("classes: the {} takes our Daedric wand", a_w->GetName());
 			return changed;
 		}
 		// (Noah: the whip out, a scythe in - "Forsworn -> Falmer -> Dwarven -> Glass -> Dragon Priest") Battle Scythe's models, read
@@ -3383,13 +3401,15 @@ namespace coa::Classes
 		if (!src) return false;
 		// (Noah, 2026-11-24: "One per tier") Base Steel, Tier I Ebony, Tier II Daedric, Tier III Dragonbone - and Ascended keeps it
 		// (Noah, Nov 27 workshop: one model per class weapon at every tier - the Ebony quarterstaff, the Daedric rapier)
+		// (Noah, Nov 28: our own models) the Ebony quarterstaff and the Daedric rapier ours now - Animated Armoury's quarterstaff
+		// moveset and sounds lent while it is installed; without it the staff swings as a greatsword, the rapier as a sword
 		const int i = c == 0 ? 1 : 2;
 		(void)a_tier;
 		auto* f = Lookup(src->id[i], src->plugin);
 		auto* s = f ? f->As<RE::TESObjectWEAP>() : nullptr;
-		if (!s) return false;
-		const bool changed = AdoptLook(a_w, s);
-		if (changed) logger::info("classes: the {} takes the look of {}", a_w->GetName(), s->GetName());
+		const bool changed = c == 0 ? OurLook(a_w, "CurseOfAlduin\\classweap\\staff.nif", gen::kCwFirstStaff, s, RE::WEAPON_TYPE::kTwoHandSword, true)
+		                            : OurLook(a_w, "CurseOfAlduin\\classweap\\rapier.nif", gen::kCwFirstRapier, s, RE::WEAPON_TYPE::kOneHandSword, false);
+		if (changed) logger::info("classes: the {} takes our own {}", a_w->GetName(), c == 0 ? "Ebony quarterstaff" : "Daedric rapier");
 		return changed;
 	}
 	// (Animated Armoury's whips swing their own chain by a variable its script sets on equipping - ours carry no script, so

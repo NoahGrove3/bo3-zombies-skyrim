@@ -106,13 +106,16 @@ CLASS_MODELS = {   # the look key(s), each model: its steel shapes and band
     'radiant': [('weapons\\NewArmoury\\QuarterStaffs\\SteelStaff.nif', ['SteelPikeShaft'], [(66.5, 99), (-99, -29.5)]),
                 ('weapons\\NewArmoury\\QuarterStaffs\\EbonyStaff.nif', ['EbonyStaffShaft'], [(71.5, 99), (-99, -34.5)]),
                 ('weapons\\NewArmoury\\QuarterStaffs\\DaedricStaff.nif', ['DaedricStaffShaft'], [(60.5, 99), (-99, -23.5)]),
-                ('weapons\\NewArmoury\\QuarterStaffs\\DragonBoneStaff.nif', ['DragonboneStaffBlade'], [(30, 99), (-99, -26)])],
+                ('weapons\\NewArmoury\\QuarterStaffs\\DragonBoneStaff.nif', ['DragonboneStaffBlade'], [(30, 99), (-99, -26)]),
+                # (Noah, Nov 28: "all the models for our weapons to be made from us" - tools/classweapons.py: its two heads)
+                ('CurseOfAlduin\\classweap\\staff.nif', ['Head'], None)],
     # (Noah, 2026-11-24: "the effects on the wand should be the whole wand but turn the intensity down" - and Tier III takes the
     # Daedric wand, the Ebony one no longer worn) every lit shape of the wand, softer (GAIN)
     'carian': [('SSS\\SteelWand.nif', ['*'], None),
                ('SSS\\StahlrimWand.nif', ['*'], None),
                ('SSS\\GlassWand.nif', ['*'], None),
-               ('SSS\\DaedricWand.nif', ['*'], None)],
+               ('SSS\\DaedricWand.nif', ['*'], None),
+               ('CurseOfAlduin\\classweap\\wand.nif', ['*'], None)],
     'alch': [('CurseOfAlduin\\reapers\\forsworn.nif', ['Blade'], None),
              ('CurseOfAlduin\\reapers\\falmer.nif', ['Blade'], None),
              ('CurseOfAlduin\\reapers\\dwarven.nif', ['Blade'], None),
@@ -120,7 +123,8 @@ CLASS_MODELS = {   # the look key(s), each model: its steel shapes and band
     'ss': [('weapons\\NewArmoury\\Rapier\\SteelRapier.nif', ['1stPersonSteelRapier:22'], (13, 99)),
            ('weapons\\NewArmoury\\Rapier\\EbonyRapier.nif', ['1stPersonEbonyRapier:22'], (20, 99)),
            ('weapons\\NewArmoury\\Rapier\\DaedricRapier.nif', ['1stPersonDaedricRapier:29'], (14, 99)),
-           ('weapons\\NewArmoury\\Rapier\\DragonboneRapier.nif', ['1stPersonDragonboneRapier:'], (8.8, 99))],
+           ('weapons\\NewArmoury\\Rapier\\DragonboneRapier.nif', ['1stPersonDragonboneRapier:'], (8.8, 99)),
+           ('CurseOfAlduin\\classweap\\rapier.nif', ['Blade'], None)],
     'slayer': [('CurseOfAlduin\\slayer\\dragonslayer.nif', ['Dbone:1'], None)],
 }
 CLASS = {}   # art key -> (model, shapes, band, look, colour, the look key, the model)
