@@ -323,10 +323,91 @@ def drape(P0, Fl, offset, tipl=(), it=600, P0s=None, skin=0.1):
     return S
 
 
-def piece(b, recipe, Fl, offset, tipl=()):
+def nipples_smoothed(b, it=220):
+    """(Noah, Nov 28: fitted) the body with only its nipples smoothed away - a small patch round each breast's tip - so the cloth's
+    padding rises just there and nowhere else"""
+    if getattr(b, '_vn', None) is None:
+        avg = graph(b.F, len(b.V), b.V)
+        w = np.zeros(len(b.V))
+        for tip, _ in tips(b):
+            d = np.linalg.norm(b.V - tip, axis=1)
+            w = np.maximum(w, smooth(d, 4.6, 2.4))
+        S = b.V.copy()
+        for _ in range(it):
+            S = S + 0.5 * w[:, None] * (avg(S) - S)
+        b._vn = S
+    return b._vn
+
+
+def bridge_field(b, kind):
+    """where the cloth spans a hollow instead of lying in it, 0..1 on the body: between her breasts (the bra) and between the legs
+    (the briefs) - everywhere else it lies flush"""
+    fs = front_sign(b)
+    X, Y, Z = b.V[:, 0], b.V[:, 1] * fs, b.V[:, 2]
+    if kind == 'bandeau':
+        tp = tips(b)
+        xt = np.mean([abs(t[0][0]) for t in tp]) if tp else 6.0
+        breast = b.weight('Breast')
+        under = b.V[breast > 0.3, 2].min()
+        over = np.percentile(b.V[breast > 0.3, 2], 92)
+        return smooth(Y, -1.0, 2.0) * smooth(xt * 0.95 - np.abs(X), 0.0, 1.5) * smooth(Z, under - 2.0, under + 0.5) * smooth(over + 3.0 - Z, 0.0, 2.0)
+    c = crotch(b)
+    return smooth(np.abs(X), 4.5, 2.0) * smooth(Z, c + 9.0, c + 4.0) * smooth(Z, c - 5.0, c - 2.0) * (1 - np.abs(b.N[:, 0])) ** 2
+
+
+def fit(P0, Fl, offset, mask, P0n, skin=0.08, it=500):
+    """(Noah, Nov 28: "there's a gap in between my character's bra and the actual player model. It needs to be flush without poking
+    through" - and the briefs poking through as she runs; his pick: "Fitted cloth") the cloth lies on the body at its thickness,
+    vertex on vertex, weighted to the same bones as the skin under it - so it bends exactly as the body does and never parts from it
+    or falls inside it - padded only over her nipples, and drawn straight across the two hollows (between the breasts, between the
+    legs) the way cloth spans them"""
+    n = len(P0)
+    avg = graph(Fl, n, P0)
+    Nr = normals(P0, Fl)
+    E = np.sort(np.concatenate([Fl[:, [0, 1]], Fl[:, [1, 2]], Fl[:, [2, 0]]]), 1)
+    uniq, cnt = np.unique(E, axis=0, return_counts=True)
+    edge = np.zeros(n, bool); edge[uniq[cnt == 1].ravel()] = True
+    _, first, inv = np.unique(np.round(P0, 4), axis=0, return_index=True, return_inverse=True)
+    rep = first[inv.ravel()]
+    edge_w = np.zeros(n, bool); np.logical_or.at(edge_w, rep, edge); edge = edge_w[rep]
+    # the padding over the nipples: as much as each stands out of its smoothed self, blurred into a gentle swell
+    Nn = normals(P0n, Fl)
+    d0 = np.maximum(((P0 - P0n) * Nn).sum(1), 0)
+    dl = d0[rep].copy()
+    for _ in range(12):
+        dl = np.maximum(dl * 0.97, 0.5 * dl + 0.5 * avg(dl))
+    for _ in range(60):
+        dl = 0.5 * dl + 0.5 * avg(dl)
+    dl = dl[rep]
+    if (d0 > 1e-3).any():   # (the blur takes the top off: raised until the soft mound clears each nipple)
+        dl = dl * min(3.0, max(1.0, float((d0[d0 > 1e-3] / np.maximum(dl[d0 > 1e-3], 1e-6)).max())))
+    off = offset + dl
+    # laid over the body with its nipples smoothed away, raised into a soft mound where they were: no print of them
+    S = P0n + Nn * off[:, None]
+    dd = ((S - P0) * Nr).sum(1)
+    S = S + Nr * np.maximum(offset - dd, 0)[:, None]
+    m = np.clip(mask, 0, 1)
+    if m.max() > 0.01:
+        held = S.copy()
+        free = m > 0.05
+        for _ in range(it):
+            L = avg(S) - S
+            S = S + 0.55 * m[:, None] * L
+            d = ((S - P0) * Nr).sum(1)
+            S = S + Nr * np.maximum(offset - d, 0)[:, None]     # (never nearer the skin than its thickness)
+            S[~free] = held[~free]                              # (flush wherever it isn't spanning a hollow)
+            S[edge & (m < 0.5)] = held[edge & (m < 0.5)]
+    d = ((S - P0) * Nr).sum(1)
+    S = S + Nr * np.maximum(skin + offset * 0.5 - d, 0)[:, None]
+    return S
+
+
+def piece(b, recipe, Fl, offset, tipl=(), kind='briefs'):
     P0, UV, BW = blend(b, recipe, 0.0)
-    P0s, _, _ = blend(b, recipe, 0.0, b.smooth())
-    return drape(P0, Fl, offset, tipl, P0s=P0s), UV, BW, Fl
+    P0n, _, _ = blend(b, recipe, 0.0, nipples_smoothed(b))
+    f = bridge_field(b, kind)
+    mask = np.array([sum(f[i] * x for i, x in parts) for parts in recipe])
+    return fit(P0, Fl, offset, mask, P0n), UV, BW, Fl
 
 
 # ================================================================== the linen
@@ -537,9 +618,9 @@ def build(do_render=False):
         r, f = clip(b1.F, briefs(b1, sex == 'female'))
         r, f, nh = fill_holes(b1, r, f)
         print(f'{sex}: {nh} openings in the body closed under the briefs')
-        parts = {'briefs': ((r, f), 0.35)}
+        parts = {'briefs': ((r, f), 0.18)}   # (Nov 28, fitted: its thickness over the skin itself)
         if sex == 'female':
-            parts['bandeau'] = (clip(b1.F, bandeau(b1)), 0.55)
+            parts['bandeau'] = (clip(b1.F, bandeau(b1)), 0.2)
         made[sex] = (bodies, parts)
         for (recipe, Fl), off in parts.values():
             _, UV, _, _ = piece(b1, recipe, Fl, off)
@@ -551,7 +632,7 @@ def build(do_render=False):
     for sex, (bodies, parts) in made.items():
         for w, b in bodies.items():
             tipl = ()   # (the nipple mound tried: it showed more, not less - left out)
-            pieces = {f'{sex}_{k}': piece(b, recipe, Fl, off, tipl if k == 'bandeau' else ()) for k, ((recipe, Fl), off) in parts.items()}
+            pieces = {f'{sex}_{k}': piece(b, recipe, Fl, off, tipl if k == 'bandeau' else (), k) for k, ((recipe, Fl), off) in parts.items()}
             write(f'{sex}_underwear_{w}', GAME / f'{sex}body_{w}.nif', pieces, mat)
             if w == 1: worn = pieces
             if do_render and w == 1:

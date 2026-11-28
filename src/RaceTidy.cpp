@@ -404,6 +404,43 @@ namespace coa::RaceTidy
 				}
 			}
 		}
+		// (Noah, Nov 28: "when I hit R2 or left 2 ... it still brings up the hidden tabs that we had for the presets, and the face
+		// morphing. I only want to keep the camera position tab") RaceMenu's mode switcher keeps only Sliders and Camera: Presets and
+		// Sculpt are taken out of its list of modes, so the triggers step between the two left
+		{
+			RE::GFxValue modes;
+			if (mv->GetVariable(&modes, "_root.RaceSexMenuBaseInstance.RaceSexPanelsInstance.modeSelect._modes") && modes.IsArray()) {
+				int cut = 0;
+				for (int i = static_cast<int>(modes.GetArraySize()) - 1; i >= 0; --i) {
+					RE::GFxValue m;
+					if (!modes.GetElement(static_cast<std::uint32_t>(i), &m) || !m.IsObject()) continue;
+					std::string name;
+					for (const char* k : { "name", "text", "label", "_name", "modeName" }) {
+						RE::GFxValue v;
+						if (m.GetMember(k, &v) && v.IsString() && v.GetString() && *v.GetString()) { name = v.GetString(); break; }
+					}
+					if (name.empty() && m.IsDisplayObject()) {   // (a tab clip: its text field)
+						RE::GFxValue tf;
+						if (m.GetMember("textField", &tf) && tf.IsObject()) { RE::GFxValue t; if (tf.GetMember("text", &t) && t.IsString()) name = t.GetString(); }
+					}
+					static int seen = 0;
+					if (seen++ < 8) logger::info("race menu: mode {} is '{}'", i, name);
+					std::string low = name;
+					for (auto& ch : low) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+					if (low.find("preset") != std::string::npos || low.find("sculpt") != std::string::npos) {
+						RE::GFxValue args[2] = { RE::GFxValue(static_cast<double>(i)), RE::GFxValue(1.0) };
+						modes.Invoke("splice", nullptr, args, 2);
+						++cut;
+					}
+				}
+				if (cut) logger::info("race menu: {} modes taken out (Presets, Sculpt) - Sliders and Camera left", cut);
+			}
+			RE::GFxValue panels;
+			if (mv->GetVariable(&panels, "_root.RaceSexMenuBaseInstance.RaceSexPanelsInstance") && panels.IsObject()) {
+				RE::GFxValue en;
+				if (!panels.GetMember("bEnableSculpting", &en) || !en.IsBool() || en.GetBool()) panels.SetMember("bEnableSculpting", RE::GFxValue(false));
+			}
+		}
 		if (tabs || moved) {
 			static int told = 0;
 			if (told++ < 12) logger::info("race menu: tidied ({} tab lists, {} sliders moved)", tabs, moved);

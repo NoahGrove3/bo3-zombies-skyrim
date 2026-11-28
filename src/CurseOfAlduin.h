@@ -563,6 +563,7 @@ namespace coa
 	// The player's settings (CurseOfAlduin.ini [Settings]; the panel in the System menu)
 	namespace Settings
 	{
+		void HideOtherMcms();   // (Noah, Nov 28) only The Curse of Alduin's page in Mod Configuration: the others' names blanked in SkyUI's list
 		inline constexpr float kFovMin = 60.0f, kFovMax = 130.0f;
 		inline constexpr int   kShrineKeys = 7;    // the shrine's keys: roll, reforge, perk, shout, leave, bond the dragon, call a bow
 		inline constexpr int   kKeys = 9;          // ... and (Noah, Nov 28: the Keybinds tab) the Codex and the co-op party

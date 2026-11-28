@@ -482,3 +482,51 @@ namespace coa::Settings
 		}
 	}
 }
+
+namespace coa::Settings
+{
+	// (Noah, Nov 28: "I only want that mod configuration menu to show up ... the other menus like immersive creatures or diverse dragons,
+	// I don't want to be visible" - his pick: "Hide the others now") SkyUI's list of pages is the names its config manager keeps: every
+	// name but ours is blanked as the journal opens (SkyUI shows no page for an empty name, and the others keep their places, so
+	// ours still opens its own page). The other mods keep working with their settings as they are.
+	void HideOtherMcms()
+	{
+		auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		if (!vm || !dh) return;
+		static RE::VMHandle manager = 0;
+		if (!manager) {
+			auto* policy = vm->GetObjectHandlePolicy();
+			for (auto* q : dh->GetFormArray<RE::TESQuest>()) {
+				auto* f = q ? q->GetFile(0) : nullptr;
+				if (!f || std::string_view(f->GetFilename()).find("SkyUI") == std::string_view::npos) continue;
+				const auto h = policy ? policy->GetHandleForObject(RE::TESQuest::FORMTYPE, q) : 0;
+				RE::BSTSmartPointer<RE::BSScript::Object> obj;
+				if (h && vm->FindBoundObject(h, "SKI_ConfigManager", obj) && obj) { manager = h; break; }
+			}
+			if (!manager) {
+				static bool said = false;
+				if (!said) said = true, logger::info("mcm: SkyUI's config manager not found - the other menus stay");
+				return;
+			}
+		}
+		RE::BSTSmartPointer<RE::BSScript::Object> obj;
+		if (!vm->FindBoundObject(manager, "SKI_ConfigManager", obj) || !obj) return;
+		auto* names = obj->GetVariable("_modNames");
+		if (!names || !names->IsArray()) return;
+		auto arr = names->GetArray();
+		if (!arr) return;
+		int hidden = 0, ours = 0;
+		for (std::uint32_t i = 0; i < arr->size(); ++i) {
+			auto& v = (*arr)[i];
+			if (!v.IsString()) continue;
+			const std::string n(v.GetString());
+			if (n.empty()) continue;
+			if (n.find("Curse of Alduin") != std::string::npos) { ++ours; continue; }
+			v.SetString("");
+			++hidden;
+		}
+		static int told = 0;
+		if (hidden && told++ < 6) logger::info("mcm: {} other mods' menus hidden ({} of ours left)", hidden, ours);
+	}
+}

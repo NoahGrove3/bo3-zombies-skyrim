@@ -44,31 +44,22 @@ def text(t, help=''):
 
 # (Noah: easier for new players - which mod changes what - and The Curse of Alduin first in the list) the pages run from a
 # Start Here guide through the game's own settings to the other mods' pages; the "!" sorts it to the top of SkyUI's list
+# (Noah, Nov 28: "make the Curse of Alduin mod configuration menu up to date with the current version of the game" - and the only one
+# shown, src/Settings.cpp HideOtherMcms) the pages as the game is now: Start Here, Gameplay, View & Effects, Controls
 PAGES = [
     {'pageDisplayName': '1. Start Here', 'cursorFillMode': 'topToBottom', 'content': [
         header('Welcome to The Curse of Alduin'),
-        text('Survive the nights: the dead rise in waves.', 'Every night brings more waves of undead. Clear the last wave and dawn breaks. Day lasts about 18 minutes.'),
-        text('F1 opens the Codex (story + guide).', 'The Survivor\'s Guide explains the Echo Altar, trials, spells, bows, shouts, the dragon and the hidden quests.'),
-        text('Esc > PARTY: lobby, stats, records.', 'In the Esc menu press P (Y / Triangle on a controller) for the Party window: host or join friends, see everyone\'s night and your records.'),
-        text('Echo Altar: spells, bows, perks, trials.', 'Every city has an Echo Altar. Stand on its base to open it.'),
+        text('Survive the nights: the dead rise in waves.', 'At dusk the countdown starts and the dead rise in waves. Clear the last wave and dawn breaks. Fall and the night begins again from your last save.'),
+        text('Choose your class at an Echo Altar.', 'Summoner, Destruction, Alchemist or Spellsword. Riverwood\'s altar is the first: your starting kit goes straight into your pack.'),
+        text('Echo Altar: Your Kit, Armory, Brews, Thu\'um, Trials.', 'Every city has one. Spend Cursed Essence on your kit\'s upgrades, the Armory, brews and shouts; take on the city\'s four trials to lift its curse.'),
+        text('The Tablet of Mysteries: a weapon of chance.', 'It comes down in a city each night: its icon is on the compass and the map.'),
+        text('F1 opens The Curse of Alduin (lore + your class).', 'Also in your pack under Books.'),
+        text('Co-op: the main menu\'s CO-OP PARTY, or P in game.', 'Host or join a friend\'s party and see everyone\'s night and your records.'),
+        text('Settings and Keybinds: Esc > Settings.', 'Graphics, display, gameplay, controls, every key and button, and audio.'),
         header('The pages of this menu'),
         text('2. Gameplay - the night, difficulty'),
         text('3. View & Effects - field of view, blood, fog, flashes, subtitles'),
-        text('4. Controls - keys, controller icons, the dragon glider'),
-        text('5. Other Mods - QuickLoot, Character Menu'),
-        header('What the other menus in this list change'),
-        text('True Directional Movement - camera, lock-on, moving direction'),
-        text('TrueHUD - enemy health bars, floating damage'),
-        text('TK Dodge - the dodge roll'),
-        text('SkyParkour - climbing and vaulting'),
-        text('Experience - how leveling works'),
-        text('Frozen Electrocuted Combustion - death effects (burned, frozen, shocked bodies)'),
-        text('Embers XD - fire and spell lighting'),
-        text('Realistic Water Two - water'),
-        text('Floating Subtitles - subtitles over speakers'),
-        text('Follower Stats - your followers\' stats'),
-        text('Local Map Upgrade / Fantasy Paper Maps - the map'),
-        text('SkyUI - the menus themselves'),
+        text('4. Controls - the altar\'s keys, controller icons, the dragon glider'),
     ], 'position': 0},
     {'pageDisplayName': '2. Gameplay', 'cursorFillMode': 'topToBottom', 'content': [
         header('The night'),
@@ -93,8 +84,8 @@ PAGES = [
         toggle('bScreenShake:Effects', 'Screen shake', 'The camera shakes with the undead rising, big impacts and the mini-boss\'s arrival.'),
         toggle('bReduceFlashes:Effects', 'Reduce flashes', 'Softer lightning and fewer white flashes (headshots, the sky at wave starts).'),
         header('Subtitles'),
-        toggle('bSubtitles:Subtitles', 'Subtitles', 'The Echo Altar\'s voice and your character\'s lines written along the bottom of the screen, in Edge UI\'s subtitle line.'),
-        slider('fSubtitleSize:Subtitles', 'Subtitle size', 'How big the subtitles are (1.00 = Edge UI\'s own size).', 0.5, 2.0, 0.05, '{2}x'),
+        toggle('bSubtitles:Subtitles', 'Subtitles', 'The Echo Altar\'s voice and your character\'s lines written along the bottom of the screen.'),
+        slider('fSubtitleSize:Subtitles', 'Subtitle size', 'How big the subtitles are.', 0.5, 2.0, 0.05, '{2}x'),
         header('Voices'),
         slider('fAltarVoiceVolume:Voices', 'Echo Altar voice volume', 'How loud the voice that speaks from the Echo Altars is.', 0, 100, 5, '{0}%'),
     ]},
@@ -102,33 +93,18 @@ PAGES = [
         header('Controller'),
         toggle('bPlayStationIcons:Controls', 'PlayStation button icons', 'Show the PlayStation buttons (Cross, Circle, Square, Triangle, L1/R1, L2/R2) in the mod\'s prompts instead of the Xbox ones. Skyrim sees any controller as an Xbox pad, so this is your choice.'),
         header('Echo Altar keys'),
-        key('iShrineRoll:Keys', 'Roll the Coffer', 'Spin the shrine for a spell (or take the one it offers).'),
-        key('iShrineReforge:Keys', 'Reforge', 'Reforge the spell in your hand.'),
         key('iShrineBless:Keys', 'Take a perk', 'Buy the chosen perk.'),
         key('iShrineShout:Keys', 'Learn the Thu\'um', 'Learn a freed city\'s shout.'),
-        key('iShrineLeave:Keys', 'Leave the shrine', 'Close the shrine\'s menu.'),
         key('iShrineBond:Keys', 'Bond the dragon', 'Bind your glider\'s dragon closer: its next bond.'),
-        key('iShrineBow:Keys', 'Call a bow', 'Spin the altar\'s bow wheel for an elemental bow (or take the one it offers).'),
+        key('iShrineLeave:Keys', 'Leave the altar', 'Close the altar.'),
         text('Or move with W/S (D-pad) and select with Enter (A / Cross).'),
         header('The Curse\'s keys'),
-        key('iCodex:Keys', 'Open the Codex', 'The Curse of Alduin\'s book: the lore and your class\'s guide.'),
-        key('iParty:Keys', 'Co-op party', 'Open the party window (in the Esc menu or the main menu).'),
-        text('Controller buttons and Skyrim\'s own controls: Settings > Keybinds (the Esc menu or the main menu).'),
+        key('iCodex:Keys', 'Open The Curse of Alduin', 'The book: the lore and your class\'s path.'),
+        key('iParty:Keys', 'Co-op party', 'Open the party page (in game or on the main menu).'),
+        text('Dodge: Left Ctrl (a quick tap of sprint on a controller).', 'Sneak is on C. Every key and button: Esc > Settings > Keybinds.'),
         header('Dragon glider'),
         toggle('bBankReverse:Dragon', 'Reverse the dragon\'s lean', 'Off: the dragon leans into its turns like a real flyer (turning left, its left wing dips). On: it leans the other way (turning left, its right wing dips).'),
         toggle('bInvertDive:Dragon', 'Invert dive / pull up', 'Off: forward (W / left stick up) dives and back pulls up. On: forward pulls up and back dives, like an aircraft stick.'),
-    ]},
-    {'pageDisplayName': '5. Other Mods', 'cursorFillMode': 'topToBottom', 'content': [
-        text('These mods have no menu of their own.', 'Changes here are written to their files when the game starts: they count from the next launch.'),
-        header('QuickLoot - looting bodies and chests'),
-        toggle('bCloseInCombat:QuickLoot', 'Close in combat', 'Close the loot window when a fight starts.'),
-        toggle('bCloseOnEmpty:QuickLoot', 'Close when empty', 'Close the loot window once the container is empty.'),
-        slider('fScale:QuickLoot', 'Size', 'The loot window\'s size (%).', 50, 150, 5, '{0}%'),
-        slider('fHorizontal:QuickLoot', 'Left / right', 'Moves the loot window by this share of the screen\'s width (%).', -50, 50, 1, '{0}%'),
-        slider('fVertical:QuickLoot', 'Up / down', 'Moves the loot window by this share of the screen\'s height (%).', -50, 50, 1, '{0}%'),
-        header('Character Menu - the character sheet'),
-        key('iOpenMenu:CharacterMenu', 'Open the character sheet', 'The key that opens Character Menu SE.'),
-        toggle('bBlur:CharacterMenu', 'Blur behind the sheet', 'Blur the world behind the character sheet.'),
     ]},
 ]
 DEFAULTS = {
@@ -161,7 +137,7 @@ def main():
     cfg = OUT / 'MCM' / 'Config' / 'CurseOfAlduin'   # (MCM Helper names a mod's folder after its plugin)
     cfg.mkdir(parents=True, exist_ok=True)
     pages = [{k: v for k, v in p.items() if k != 'position'} for p in PAGES]
-    (cfg / 'config.json').write_text(json.dumps({'modName': 'CurseOfAlduin', 'displayName': '! The Curse of Alduin', 'minMcmVersion': 9,
+    (cfg / 'config.json').write_text(json.dumps({'modName': 'CurseOfAlduin', 'displayName': 'The Curse of Alduin', 'minMcmVersion': 9,
                                                  'cursorFillMode': 'topToBottom', 'pages': pages}, indent=2))
     ini = []
     for sec, vals in DEFAULTS.items():

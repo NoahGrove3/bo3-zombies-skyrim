@@ -475,6 +475,7 @@ namespace coa
 					early = true;
 					Hud::Install(false);
 				}
+				if (a_event->opening && a_event->menuName == RE::JournalMenu::MENU_NAME) Settings::HideOtherMcms();
 				if (a_event->opening && a_event->menuName == RE::TutorialMenu::MENU_NAME) {
 					// Skyrim's tutorial pop-ups (low health, low stamina, low magicka...) close the moment they open
 					if (auto* q = RE::UIMessageQueue::GetSingleton()) {
