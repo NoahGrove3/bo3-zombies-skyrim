@@ -95,6 +95,7 @@ function drawNow() {
 <h3 class="sub">Test by category</h3><div id="cats"></div>
 <h3 class="sub">Back to fix</h3><div id="fails"></div>
 <h3 class="sub">Decisions waiting for you</h3><div id="decs"></div>
+<h3 class="sub">Mods: keep or take out</h3><p class="hint">Your question (Nov 28): would it be easier from a plainer Skyrim? Every mod in your game, in three groups: what The Curse of Alduin uses (keep these), what it doesn't, and the looks mods (your pick: keep). Tick Take out on any you want gone - at the next build I move them aside (never deleted) and turn their plugins off. Your ticks save as you make them.</p><div id="mods"></div>
 <h3 class="sub">Decisions you've made</h3><p class="hint">Every answer you've given - here or in chat - and what was done with it, newest first. A pick you make above moves down here (you can still change it until the next build).</p><div id="decmade"></div>
 <h3 class="sub">Being built next</h3><div id="next"></div>`;
   // the categories with something to test
@@ -110,6 +111,8 @@ function drawNow() {
 <div class="marks">${d.opts.map(o => `<button class="btn neutral" data-opt="${o.id}" aria-pressed="false" title="${esc(o.about)}">${esc(o.name)}</button>`).join('')}</div>
 <div class="optabout muted" style="font-size:13px"></div>
 <textarea rows="1" placeholder="A note (optional)" aria-label="Note on: ${esc(d.q)}"></textarea><span class="saved"></span></div></div>`).join('');
+  // the mods (Nov 28)
+  paintMods();
   // being built
   const nx = D.features.filter(f => f.st === 'building' || f.st === 'idea');
   $('#next').innerHTML = `<div class="flist">${nx.sort((a, b) => ST_ORDER.indexOf(a.st) - ST_ORDER.indexOf(b.st)).map(f => `<div class="frow"><div class="ttl"><b>${esc(f.t)}</b><span>${pill(f.st)} <span class="lbl">&nbsp;${esc(SYS[f.sys].name)}</span></span></div><p>${esc(f.what)}</p>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}</div>`).join('')}</div>`;
@@ -196,6 +199,34 @@ function mediaHtml(list) {
     return `<figure>${body}<figcaption>${esc(m.name || '')}<button class="x" data-unmedia="${i}" aria-label="Remove ${esc(m.name || 'this')}">\u00d7</button></figcaption></figure>`;
   }).join('');
 }
+// (Noah, Nov 28: "remove any unnecessary or extra mods that aren't being used directly from our mod" - his pick: "List in workshop, I
+// tick") mods/<id> {pick: 'keep'|'out', note}
+const MOD_GROUPS = [['used', 'Used by The Curse of Alduin', 'The mod needs these: keep them.'], ['notused', 'Not used by our mod', 'Nothing of ours needs these. Tick the ones to take out.'], ['looks', 'Looks (your pick: keep)', 'They only change how Skyrim looks.']];
+function paintMods() {
+  const host = $('#mods'); if (!host || !D.mods) return;
+  const open = new Set($$('#mods details[open]').map(d => d.dataset.g));
+  host.innerHTML = MOD_GROUPS.map(([g, name, about]) => {
+    const rows = D.mods.filter(m => m.group === g);
+    const outN = rows.filter(m => (DB.get('mods', m.id) || {}).pick === 'out').length;
+    return `<details class="cat" data-g="${g}"${open.has(g) || (!open.size && g === 'notused') ? ' open' : ''}><summary><h4>${esc(name)}</h4><span class="meta">${esc(about)}${outN ? ` &middot; <b>${outN} to take out</b>` : ''}</span></summary><div class="body">
+${rows.map(m => { const p = (DB.get('mods', m.id) || {}).pick || 'keep'; return `<div class="item" data-mod="${m.id}"><div class="ttl"><b>${esc(m.name)}</b></div><p class="muted" style="margin:2px 0 6px;font-size:13px">${esc(m.why)}</p><p class="lbl" style="font-size:12px;margin:0 0 8px">${esc(m.files)}</p>
+<div class="marks"><button class="btn pass" data-modpick="keep" aria-pressed="${p === 'keep'}">Keep</button><button class="btn fail" data-modpick="out" aria-pressed="${p === 'out'}">Take out</button><span class="saved"></span></div></div>`; }).join('')}
+${g === 'notused' ? `<div class="catfoot"><span class="saved gs"></span><button class="btn big fail" data-modall="out">Take out all of these</button><button class="btn big pass" data-modall="keep">Keep all</button></div>` : ''}</div></details>`;
+  }).join('');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-modpick]');
+  if (b) {
+    const it = b.closest('[data-mod]');
+    try { await DB.set('mods', it.dataset.mod, { pick: b.dataset.modpick, note: '' }); } catch (er) { savedMsg($('.saved', it), er); }
+    paintMods(); return;
+  }
+  const a = e.target.closest('button[data-modall]');
+  if (a) {
+    for (const m of D.mods.filter(x => x.group === 'notused')) { try { await DB.set('mods', m.id, { pick: a.dataset.modall, note: '' }); } catch (er) { savedMsg($('.gs', a.parentNode), er); break; } }
+    paintMods();
+  }
+});
 function paintNow() {
   if (!drawn.now) return;
   const ready = D.features.filter(f => f.st === 'ready');
@@ -971,6 +1002,7 @@ const DRAW = { now: drawNow, systems: drawSystems, weapons: drawWeapons, ui: dra
 DB.watch('marks', () => { paintBadge(); paintNow(); paintSystems(); paintHistory(); });
 DB.watch('groups', () => { paintBadge(); paintNow(); paintSystems(); });
 DB.watch('decisions', () => paintNow());
+DB.watch('mods', () => paintMods());
 DB.watch('cwpick', () => { if (drawn.weapons && wTab === 'classes') paintClass(); });
 DB.watch('tierlook', () => { if (drawn.weapons && wTab === 'classes') paintClass(); });
 DB.watch('kits', () => { if (drawn.weapons && wTab === 'kits') paintKits(); });

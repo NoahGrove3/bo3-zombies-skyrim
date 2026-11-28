@@ -1,0 +1,373 @@
+[
+ {
+  "id": "coa",
+  "name": "The Curse of Alduin",
+  "files": "CurseOfAlduin.esp, CurseOfAlduin - Spellsword.esp, CurseOfAlduin.dll",
+  "group": "used",
+  "why": "Ours."
+ },
+ {
+  "id": "sic",
+  "name": "Skyrim Immersive Creatures",
+  "files": "Skyrim Immersive Creatures Special Edition.esp",
+  "group": "used",
+  "why": "The night's creatures: 113 of our records point at it."
+ },
+ {
+  "id": "apoc",
+  "name": "Apocalypse - Magic of Skyrim",
+  "files": "Apocalypse - Magic of Skyrim.esp",
+  "group": "used",
+  "why": "Spells the altar and the classes give (96 records)."
+ },
+ {
+  "id": "myst",
+  "name": "Mysticism",
+  "files": "MysticismMagic.esp",
+  "group": "used",
+  "why": "Spells the altar gives (40 records)."
+ },
+ {
+  "id": "mihail",
+  "name": "Mihail's High Fantasy pack, zombies and old god",
+  "files": "mihailhighfantasypack.esp, mihailzombies.esp",
+  "group": "used",
+  "why": "The night's monsters and zombies."
+ },
+ {
+  "id": "newarm",
+  "name": "New Armoury",
+  "files": "NewArmoury.esp",
+  "group": "used",
+  "why": "Weapons in the kits and the Tablet."
+ },
+ {
+  "id": "spsw",
+  "name": "Spellsword",
+  "files": "Spellsword.esp, Spell Sword.esp",
+  "group": "used",
+  "why": "The Spellsword's spells."
+ },
+ {
+  "id": "dd",
+  "name": "Diverse Dragons Collection",
+  "files": "DiverseDragonsCollectionSE.esp",
+  "group": "used",
+  "why": "The dragons of the dragon nights."
+ },
+ {
+  "id": "para",
+  "name": "Paragliding",
+  "files": "Paragliding.esp, Paraglider.dll",
+  "group": "used",
+  "why": "The dragon glider."
+ },
+ {
+  "id": "fulc",
+  "name": "Fulcimentum - Staves and Wands",
+  "files": "Fulcimentum - More Staves and Wands of Skyrim.esp",
+  "group": "used",
+  "why": "Wands and staves in the kits."
+ },
+ {
+  "id": "thunder",
+  "name": "Thunderchild",
+  "files": "Thunderchild - Epic Shout Package.esp",
+  "group": "used",
+  "why": "The cities' shouts."
+ },
+ {
+  "id": "lsc",
+  "name": "Load Screen Compendium / Lore-Based Loading Screens",
+  "files": "LoadScreenCompendium.esp",
+  "group": "used",
+  "why": "The paintings on the class cards and loading screens."
+ },
+ {
+  "id": "st",
+  "name": "Skyrim Together",
+  "files": "SkyrimTogether.esp, SkyrimTogetherQuestPatches.esp",
+  "group": "used",
+  "why": "Co-op."
+ },
+ {
+  "id": "greats",
+  "name": "Light and Ultra Greatswords",
+  "files": "Light Greatswords.esp, Ultra Greatswords.esp",
+  "group": "used",
+  "why": "The class swords sheathed at the hip."
+ },
+ {
+  "id": "tkd",
+  "name": "TK Dodge",
+  "files": "TKDodge.esp, TKDodgeSE sound.esp",
+  "group": "used",
+  "why": "The dodge roll's animations."
+ },
+ {
+  "id": "prec",
+  "name": "Precision + TrueHUD",
+  "files": "Precision.esp, Precision.dll, TrueHUD.esl, TrueHUD.dll",
+  "group": "used",
+  "why": "Hits land where the weapon is; the enemy health bars."
+ },
+ {
+  "id": "mco",
+  "name": "MCO / SCAR movesets and Open Animation Replacer",
+  "files": "scar-adxp-patch.esp, SCAR.dll, OpenAnimationReplacer (+Math, RaySense), Draugr_MCO-DXP.esl, Troll_MCO.esp, BehaviorDataInjector.dll, PayloadInterpreter.dll",
+  "group": "used",
+  "why": "The class weapons' and the dead's attack animations."
+ },
+ {
+  "id": "skyui",
+  "name": "SkyUI + MCM Helper",
+  "files": "SkyUI_SE.esp, MCMHelper.esp",
+  "group": "used",
+  "why": "The Mod Configuration menu (ours)."
+ },
+ {
+  "id": "rm",
+  "name": "RaceMenu",
+  "files": "RaceMenu.esp, RaceMenuPlugin.esp, skee64.dll",
+  "group": "used",
+  "why": "The character creator."
+ },
+ {
+  "id": "bodies",
+  "name": "CBBE 3BA, HIMBO, XP32 skeleton, SMP physics",
+  "files": "CBBE.esp, HIMBO.esp, RaceMenuMorphsHIMBO.esp, XPMSE.esp, hdtsmp64.dll, FSMPM - The FSMP MCM.esp",
+  "group": "used",
+  "why": "The bodies our underwear and armour are fitted to."
+ },
+ {
+  "id": "exp",
+  "name": "Experience",
+  "files": "Experience.dll",
+  "group": "used",
+  "why": "Levelling: we set how much each of the dead gives."
+ },
+ {
+  "id": "black",
+  "name": "Black Mage Armor",
+  "files": "Black Mage Armor SE.bsa",
+  "group": "used",
+  "why": "The Spellsword set's trousers and greaves."
+ },
+ {
+  "id": "fixes",
+  "name": "Engine Fixes, Crash Logger, po3 Papyrus Extender / Tweaks, SPID, KID, SkyPatcher",
+  "files": "EngineFixes.dll, CrashLogger.dll, po3_*.dll, SkyPatcher.dll",
+  "group": "used",
+  "why": "Keep the game running; other mods here need them."
+ },
+ {
+  "id": "ussep",
+  "name": "Unofficial Skyrim Special Edition Patch",
+  "files": "unofficial skyrim special edition patch.esp",
+  "group": "used",
+  "why": "Skyrim's own bugs fixed."
+ },
+ {
+  "id": "tdm",
+  "name": "True Directional Movement",
+  "files": "TrueDirectionalMovement.esp, TrueDirectionalMovement.dll",
+  "group": "notused",
+  "why": "Turns you to run and takes over the camera - it fights our slide, sprint and dodge (the likely reason the slide fails)."
+ },
+ {
+  "id": "parkour",
+  "name": "SkyParkour",
+  "files": "SkyParkour.esp, SkyParkourNG.dll",
+  "group": "notused",
+  "why": "Climbing and vaulting; it also reads the crouch key (its slide is off but it still takes the key)."
+ },
+ {
+  "id": "jump",
+  "name": "Better Jumping",
+  "files": "BetterJumpingSE.dll",
+  "group": "notused",
+  "why": "Changes the jump - our slide-jump and glider launch do their own."
+ },
+ {
+  "id": "amr",
+  "name": "Animation Motion Revolution",
+  "files": "AnimationMotionRevolution.dll",
+  "group": "notused",
+  "why": "Moves you with animations (needed only by some movesets)."
+ },
+ {
+  "id": "beam",
+  "name": "Beam Walking",
+  "files": "Beam Walk.esp, BeamWalking.dll",
+  "group": "notused",
+  "why": "Balance-walking on beams."
+ },
+ {
+  "id": "cover",
+  "name": "Cover Animation",
+  "files": "CoverAnimation.dll",
+  "group": "notused",
+  "why": "Leaning on walls."
+ },
+ {
+  "id": "dac",
+  "name": "Dynamic Animation Casting",
+  "files": "loki_DynamicAnimationCasting.dll",
+  "group": "notused",
+  "why": "Spells cast from animations."
+ },
+ {
+  "id": "souls",
+  "name": "Skyrim Souls RE",
+  "files": "SkyrimSoulsRE.dll",
+  "group": "notused",
+  "why": "Menus that don't pause the game - against our own menus and the night."
+ },
+ {
+  "id": "wait",
+  "name": "Modern Wait Menu",
+  "files": "ModernWaitMenu.esl, Modern-Wait-Menu.dll",
+  "group": "notused",
+  "why": "Skyrim's wait menu animated - we have our own rest screen."
+ },
+ {
+  "id": "tween",
+  "name": "Tween Menu Overhaul",
+  "files": "TweenMenuOverhaul.dll",
+  "group": "notused",
+  "why": "The Tab menu - ours now."
+ },
+ {
+  "id": "edgesub",
+  "name": "Edge UI subtitles plugin",
+  "files": "UntarnishedUI_Subtitle.esp",
+  "group": "notused",
+  "why": "Edge UI's subtitle plugin (Edge UI itself goes out this build)."
+ },
+ {
+  "id": "underwear",
+  "name": "Underwear (the old one)",
+  "files": "Underwear.esp",
+  "group": "notused",
+  "why": "Replaced by our own underwear."
+ },
+ {
+  "id": "morehud",
+  "name": "moreHUD + icon add-ons",
+  "files": "AHZmoreHUD.esp, AHZmoreHUDPlugin.dll, I4IconAddon.esp, RotolsMoreIcons.esp, BOOBIES_*.esp, ASS_IconsAddon.esp, PENIS_IconsAddon.esp, InventoryInjector.dll",
+  "group": "notused",
+  "why": "Extra item info and icons in Skyrim's menus - our menus draw their own."
+ },
+ {
+  "id": "craft",
+  "name": "Crafting Categories",
+  "files": "CraftingCategories.dll",
+  "group": "notused",
+  "why": "Sorting in the crafting menus."
+ },
+ {
+  "id": "charsheet",
+  "name": "Character Menu SE / Character Sheet",
+  "files": "Character Menu SE.esp, CharacterSheet.dll",
+  "group": "notused",
+  "why": "A character sheet - our journal's STATS replaces it."
+ },
+ {
+  "id": "maps",
+  "name": "Map mods: Flat Map Markers, HD Local Map, Local Map Upgrade, Baka World Map, Legendary Map, Fantasy Paper Maps (FWMF) and patches",
+  "files": "FlatMapMarkersSSE.dll, HDLocalMap.dll, LocalMapUpgrade.esp, BakaWorldMapFOV/Speed.dll, Legendary Map.esp, FWMF*.esp, Lux patch for FWMF.esp, RW2 - Patch - FWMF..., MCM for FWMF.esp",
+  "group": "notused",
+  "why": "How the world and local maps look."
+ },
+ {
+  "id": "followers",
+  "name": "Followers: Fabulous Followers, Follower Stats, SerketHetyt's Elisif / Serana / Jordis, Ysolda, Faithful Faces, PAN NPCs",
+  "files": "FabulousFollowersAIO.esp (+patch), Follower Stats.esp, The Wolven Widow..., Evigheden..., Jordis of Solitude..., YsoldaDF.esp, Faithful Faces(0).esp, PAN_NPCs.esp",
+  "group": "notused",
+  "why": "NPC looks and followers."
+ },
+ {
+  "id": "npcs",
+  "name": "Sentinel, Modern Combat AI, Bandit dialogue",
+  "files": "Sentinel*.esp, Modern Combat AI.esp, Bandit Lines Expansion.esp, Extended Bandit Dialogue.esp",
+  "group": "notused",
+  "why": "Guards, priests, combat AI and bandit lines - the night's dead use our own AI."
+ },
+ {
+  "id": "races",
+  "name": "Dragon Races of Skyrim",
+  "files": "Dragon Races of Skyrim.esp",
+  "group": "notused",
+  "why": "Playable dragon races."
+ },
+ {
+  "id": "places",
+  "name": "College of Winterhold Immersive, Opulent Thieves Guild, Unique Jarl Throne Sitting",
+  "files": "CollegeOfWinterholdImmersive.esp, OpulentThievesGuild.esp, Unique Jarl Throne Sitting Animation.esp",
+  "group": "notused",
+  "why": "Places and idles."
+ },
+ {
+  "id": "faces",
+  "name": "Faces: eyes, brows, ears, hair, High Poly Head, scars",
+  "files": "MikanEyes, KaliliesBrows, LDD_*, ChooeyDintEarsEdit, BnP Eyepack, Eyes Nouveaux, Brows, Kala's Elven Eyes, Xing SMP Hairs (x3), High Poly Head (+fix), Expressive Facegen Morphs, AFB_ScarSliderHP",
+  "group": "notused",
+  "why": "More choice in the character creator - keep if you want them for your own character."
+ },
+ {
+  "id": "magicfx",
+  "name": "Spell look mods: Embers XD, FEC, Deadly Spell Impacts, Strange Runes, Thundering Shouts, GhostLight",
+  "files": "Embers XD*.esp, FEC.esp, po3_FEC.dll, DeadlySpellImpacts.esp, StrangeRunes.esp, Thundering Shouts.esp, GhostLight.esp",
+  "group": "notused",
+  "why": "How Skyrim's spells, fire and deaths look - not ours."
+ },
+ {
+  "id": "misc",
+  "name": "Small extras",
+  "files": "SmartTalk.dll, MaxsuDetectionMeter.dll, ArteFake.esp, Cloaks&Capes.esp, Fluffworks.esp, SpiderAnim.esl, Giant_New_Anim.esl, po3_LockVariations.dll, PriorityMod.dll, STB_NSLIC.dll, WidescreenScaleRemoved.dll, 90fps.esp",
+  "group": "notused",
+  "why": "Each a small change of its own."
+ },
+ {
+  "id": "lux",
+  "name": "Lux, Lux Via, Lux Orbis",
+  "files": "Lux*.esm/esp",
+  "group": "looks",
+  "why": "Lighting."
+ },
+ {
+  "id": "water",
+  "name": "Realistic Water Two, Skyland Watercolor",
+  "files": "RealisticWaterTwo*.esp, Skyland Watercolor - Slow Green-RW2.esp",
+  "group": "looks",
+  "why": "Water."
+ },
+ {
+  "id": "weather",
+  "name": "Azurite Weathers III",
+  "files": "Azurite Weathers III.esp",
+  "group": "looks",
+  "why": "Weather and sky."
+ },
+ {
+  "id": "grass",
+  "name": "Grass, trees and land: Folkvangr, Cathedral Pine Grass, Short Grass Mixed, Landscape Fixes, Happy Little Trees, Freak's Floral Fields, Icy remasters, Snow Over Skyrim, Seasons",
+  "files": "Folkvangr*.esp, Cathedral - 3D Pine Grass.esp, Short Grass Mixed.esp, Landscape Fixes For Grass Mods.esp, HappyLittleTrees.esp, Freak's Floral Fields.esp, Icy*.esp, SnowOverSkyrim.esp, Seasonal Landscapes.esp, po3_SeasonsOfSkyrim.dll",
+  "group": "looks",
+  "why": "Grass, trees, snow, seasons."
+ },
+ {
+  "id": "smim",
+  "name": "SMIM, Lit Road Signs",
+  "files": "SMIM-SE-Merged-All.esp, Lit Road Signs.esp",
+  "group": "looks",
+  "why": "Objects and signs."
+ },
+ {
+  "id": "cs",
+  "name": "Community Shaders",
+  "files": "CommunityShaders.dll",
+  "group": "looks",
+  "why": "Light, shadows, materials."
+ }
+]

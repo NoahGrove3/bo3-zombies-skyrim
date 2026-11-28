@@ -325,3 +325,35 @@
 /* (Noah, Nov 28) the compass: a third larger, from the screen's middle, a notch where you face */
 .dA .c-comp { left: 29% !important; right: 29% !important; font-size: calc(1.01 * var(--u)) !important; }
 .dA .c-comp::after { content: ""; position: absolute; left: 50%; bottom: calc(-.5 * var(--u)); transform: translateX(-50%); border: calc(.3 * var(--u)) solid transparent; border-bottom-color: #ff7a3c; }
+
+/* (Nov 28) the party's records as a grid; the quest-list backings; our journal */
+.c-mpage .mprec { position: absolute; left: calc(50% - 25.5 * var(--u)); width: calc(51 * var(--u)); top: 54%; display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(.9 * var(--u)) 0; margin-top: calc(.6 * var(--u)); }
+.c-mpage .mprec div { display: grid; justify-items: center; gap: calc(.15 * var(--u)); border-left: 1px solid rgba(220,207,185,.12); }
+.c-mpage .mprec div:nth-child(4n+1) { border-left: 0; }
+.c-mpage .mprec b { font: 700 calc(1.5 * var(--u)) Philosopher, serif; color: #f5e2b8; }
+.c-mpage .mprec span { font: calc(.5 * var(--u)) Philosopher, serif; letter-spacing: .3em; color: #b9ab93; }
+.stage .c-quests.qb { left: 2.4%; top: 17.5%; width: calc(17 * var(--u)); display: grid; gap: calc(.7 * var(--u)); position: absolute; }
+.stage .c-quests.qb .q { display: grid; gap: calc(.15 * var(--u)); }
+.stage .c-quests.qb b { font: 700 calc(.74 * var(--u)) Philosopher, serif; letter-spacing: .16em; color: #f5e2b8; }
+.stage .c-quests.qb span { font: calc(.66 * var(--u)) Philosopher, serif; color: #e6dac4; }
+.stage .qb-a b, .stage .qb-a span { text-shadow: 0 0 1px #000, 0 0 2px #000, 0 1px 3px rgba(0,0,0,.9); }
+.stage .qb-b { padding-left: calc(.9 * var(--u)); border-left: calc(.12 * var(--u)) solid #e8b24a; }
+.stage .qb-b b, .stage .qb-b span { text-shadow: 0 1px 2px #000; }
+.stage .qb-c { padding: calc(.7 * var(--u)) calc(4 * var(--u)) calc(.7 * var(--u)) calc(.9 * var(--u)); margin-left: calc(-.9 * var(--u)); background: linear-gradient(90deg, rgba(8,5,3,.72), rgba(8,5,3,.55) 55%, rgba(8,5,3,0)); }
+.stage .c-journal { position: absolute; inset: 0; font-family: Philosopher, serif; color: #dccfb9; }
+.c-journal .jt { position: absolute; top: 7%; left: 0; right: 0; display: flex; justify-content: center; gap: calc(3 * var(--u)); font-size: calc(1.1 * var(--u)); letter-spacing: .4em; border-bottom: 1px solid rgba(220,207,185,.2); padding-bottom: calc(.8 * var(--u)); margin: 0 18%; }
+.c-journal .jt span.on { color: #f5e2b8; border-bottom: 2px solid #e8703f; }
+.c-journal .jq { position: absolute; top: 20%; left: 12%; right: 12%; display: grid; grid-template-columns: 1fr 1.4fr; gap: calc(3 * var(--u)); }
+.c-journal .jl div { position: relative; padding: calc(.5 * var(--u)) calc(1.6 * var(--u)); display: grid; }
+.c-journal .jl div.on { background: linear-gradient(90deg, rgba(255,122,60,.28), transparent); border-left: 3px solid #e8703f; }
+.c-journal .jl i { position: absolute; left: calc(.5 * var(--u)); top: calc(.9 * var(--u)); width: calc(.5 * var(--u)); height: calc(.5 * var(--u)); background: #f08a3c; transform: rotate(45deg); }
+.c-journal .jl b { font-size: calc(.9 * var(--u)); color: #f5e2b8; } .c-journal .jl small { font-size: calc(.55 * var(--u)); color: #b9ab93; }
+.c-journal .jg b { font-size: calc(1.4 * var(--u)); color: #f5e2b8; letter-spacing: .1em; } .c-journal .jg em { display: block; font-style: normal; font-size: calc(.55 * var(--u)); letter-spacing: .3em; color: #e8703f; margin: calc(.4 * var(--u)) 0 calc(1.2 * var(--u)); }
+.c-journal .jg p { font-size: calc(.85 * var(--u)); margin: 0 0 calc(.7 * var(--u)); display: flex; gap: calc(.7 * var(--u)); align-items: center; } .c-journal .jg p i { width: calc(.45 * var(--u)); height: calc(.45 * var(--u)); background: #e8703f; transform: rotate(45deg); flex: none; }
+.c-journal .jg p.done { color: #8f846f; text-decoration: line-through; } .c-journal .jg p.done i { background: none; border: 1px solid #c9a457; }
+.c-journal .js { position: absolute; top: 19%; left: 18%; right: 18%; text-align: center; } .c-journal .js .who { display: block; font-size: calc(1.6 * var(--u)); color: #f5e2b8; letter-spacing: .12em; } .c-journal .js small { font-size: calc(.6 * var(--u)); letter-spacing: .3em; color: #b9ab93; }
+.c-journal .js h5 { text-align: left; color: #e8703f; letter-spacing: .3em; font-size: calc(.7 * var(--u)); margin: calc(1.5 * var(--u)) 0 calc(.6 * var(--u)); border-bottom: 1px solid rgba(220,207,185,.15); padding-bottom: calc(.4 * var(--u)); }
+.c-journal .jgrid { display: grid; grid-template-columns: repeat(4, 1fr); } .c-journal .jgrid div { display: grid; gap: calc(.2 * var(--u)); border-left: 1px solid rgba(220,207,185,.12); } .c-journal .jgrid div:first-child { border: 0; }
+.c-journal .jgrid b { font-size: calc(1.4 * var(--u)); color: #f5e2b8; } .c-journal .jgrid span { font-size: calc(.45 * var(--u)); letter-spacing: .3em; color: #b9ab93; }
+.c-journal .jy { position: absolute; top: 24%; left: 0; right: 0; display: grid; justify-items: center; gap: calc(1 * var(--u)); font-size: calc(1.15 * var(--u)); letter-spacing: .35em; }
+.c-journal .jy span.on { color: #f08a3c; text-shadow: 0 0 calc(.8 * var(--u)) rgba(232,112,63,.7); }

@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "f922230",
+  "sha": "10b1084",
   "date": "2026-11-28",
-  "label": "The menu with no prompts (right-click backs out), sliders you drag, Load's choose-then-load or delete, the party as its own page, soft shades instead of boxes, our loading screen from the start of a save's load, a larger centred compass, carved-rune tallies cut in with sparks, the Tablet's uses as a bar left of magicka",
-  "extra": "On top of 168adac (the menu's keys, pad and cursor; Keybinds; Philosopher everywhere; the blue Cursed Essence) and f88dc6b (the Ember Tally main menu, ours entirely)"
+  "label": "Edge UI out: our Tab ring, journal (Quests, Stats, System) and Inventory; the party page with trials; the compass smooth in the map's icons; the altar's painting, edge, ember-framed trial and carved icons; fitted underwear; waits that keep their hours; your class saved after its gear; dodge on Left Ctrl; sharp digits and pointed tallies; our MCM alone",
+  "extra": "On top of f922230 (the menu without prompts, Load, Settings, carved tallies) and 168adac (keys, pad, Keybinds, Philosopher)"
  },
  "systems": [
   {
@@ -118,11 +118,11 @@
    "id": "mv_slide",
    "sys": "movement",
    "t": "Slide from a sprint",
-   "st": "ready",
-   "what": "Crouch while sprinting (any time in it, the omni-sprint too): you slide, the view tilts, and a jump out of it keeps the speed. Fixed: Skyrim took the crouch key first, so the sprint had ended and you were sneaking before we heard it - no slide, and the sneak it left stood you up still sneaking. Now how you were a moment before the press is what counts.",
+   "st": "building",
+   "what": "Crouch while sprinting slides you; a jump out of it keeps the speed.",
    "how": "Sprint for two or three seconds, then crouch. Then slide again and jump while sliding. Stand still and crouch once, then stand.",
    "look": "A slide every time from a sprint; after it you stand up and the sneak eye goes away. Crouching from a stand still sneaks normally.",
-   "note": "Last test (3edd0b7): \"Nothing changed\". Now also started by the crouch itself (sneaking a moment after a sprint), and every try written to the log.",
+   "note": "Your test of f922230 (clip 1): no slide. The log shows the game never even received the crouch in that clip - another mod takes it first (True Directional Movement, SkyParkour and Better Jumping all read movement and the crouch). Tick those out under Mods: keep or take out, and the slide is tested again on a plainer stack.",
    "since": "f88dc6b"
   },
   {
@@ -294,11 +294,11 @@
    "id": "nov27_small",
    "sys": "hud",
    "t": "Gold class cards, menu music, Slay the Undead",
-   "st": "ready",
+   "st": "building",
    "what": "The class cards' words in Ember Tally gold (the screen as it was); the main menu plays Skyrim's main theme; the first trial is Slay the Undead.",
    "how": "Start the game; open the class choice at an altar; look at a city's trials.",
    "look": "Dragonborn at the menu; gold names and words on the class cards; \"Slay the Undead\" first.",
-   "note": "",
+   "note": "Your mark on f922230: fail (no note) - which part: the gold class cards, the menu music, or Slay the Undead first?",
    "since": "3edd0b7"
   },
   {
@@ -337,12 +337,12 @@
   {
    "id": "ui_menus",
    "sys": "hud",
-   "t": "Inventory, Magic and Tab menus ours",
-   "st": "ready",
+   "t": "Inventory, Magic and Tab menus ours (superseded)",
+   "st": "done",
    "what": "The Inventory recoloured (Untarnished UI's layout in our colours - your latest pick); the Magic menu remade (our categories and list); the Tab menu's four medallions.",
    "how": "Open the inventory, the magic menu, Tab.",
    "look": "Warm Ember Tally colours on the inventory; our list on magic.",
-   "note": "",
+   "note": "Your test of f922230: \"Clicking on the options on controller or with the mouse doesnt do anything and when i click X with that menu upen it opens Edge's UI inventory\" - rebuilt below: \"The ring opens your menus\", \"Your journal\", \"The Inventory remade\".",
    "since": "f88dc6b"
   },
   {
@@ -624,23 +624,23 @@
    "id": "ui_bars",
    "sys": "hud",
    "t": "The bars hide when full",
-   "st": "ready",
+   "st": "done",
    "what": "Your health, magicka and stamina plate keeps its look, and fades out once all three have been full for two seconds (and your shout is ready); it comes back the moment any drops or you shout.",
    "how": "Stand still with everything full; then take a hit, cast, sprint, shout.",
    "look": "The plate fades away when full and returns the moment a bar drops.",
    "note": "",
-   "since": "f88dc6b"
+   "since": "f922230"
   },
   {
    "id": "ui_cursor",
    "sys": "hud",
    "t": "The Rune Arrow cursor",
-   "st": "ready",
+   "st": "done",
    "what": "Your pick: a Nordic arrowhead in dark iron with a gold edge and one rune cut in it, glowing - in every menu (it replaces the cursor drawn there before).",
    "how": "Open the main menu, the inventory, the map and the altar with the mouse.",
    "look": "The iron arrowhead with its gold edge and a slowly glowing rune, its point exactly where you click.",
    "note": "",
-   "since": "f88dc6b"
+   "since": "f922230"
   },
   {
    "id": "tb_lineup",
@@ -976,23 +976,23 @@
    "id": "hd_night",
    "sys": "hud",
    "t": "Ember Tally HUD",
-   "st": "ready",
+   "st": "done",
    "what": "The night's ember tally, quests under it (a trial over its altar), the compass, Essence with kill pops, brews, the boss bar, the hold prompt, the countdown, the Tablet uses ring, the priest's card, falling.",
    "how": "Play a night.",
    "look": "As the workshop's In-game UI.",
    "note": "\"Make it larger as well as the quests under it\".",
-   "since": "f88dc6b"
+   "since": "f922230"
   },
   {
    "id": "hd_banner",
    "sys": "hud",
    "t": "Banners and lore cards",
-   "st": "ready",
+   "st": "done",
    "what": "Ember Tally banners and lore fading in and out.",
    "how": "Free a trial step; read a lore card.",
    "look": "Ember Tally words fading in and out.",
    "note": "\"the banner looks off and the size needs to be a bit larger\".",
-   "since": "f88dc6b"
+   "since": "f922230"
   },
   {
    "id": "hd_impacts2d",
@@ -1009,12 +1009,12 @@
    "id": "ld_continue",
    "sys": "loading",
    "t": "A save loads under our screen from the start",
-   "st": "ready",
+   "st": "done",
    "what": "The Ember Tally main menu (the Alduin painting, embers rising, the title); our loading screen for every save you load - from the menu, the journal, or after you fall - reading LOADING SAVE; Continue never taken for a new game.",
    "how": "Launch; Continue; then load from the journal.",
    "look": "The painting with embers; our screen with LOADING SAVE each time.",
-   "note": "Last test (3edd0b7): see History.",
-   "since": "f88dc6b"
+   "note": "Passed your test of f922230, with a note: \"the loading bar is full from the beginning\" - see \"The loading bar fills\" below.",
+   "since": "f922230"
   },
   {
    "id": "ld_doors",
@@ -1119,7 +1119,7 @@
    "id": "ld_menuload",
    "sys": "menu",
    "t": "Load: choose a save, then load or delete it",
-   "st": "ready",
+   "st": "done",
    "what": "Your note on 168adac (it passed; then): a click, A / Cross or Enter chooses a save; the same again loads it. Once chosen, LOAD and DELETE stand under its picture (left / right or the mouse between them); DELETE asks first and puts the save aside in Saves\\Deleted. Square / Delete goes straight to the question; right-click, Esc or B lets the choice go, then leaves.",
    "how": "LOAD: click a save, then click it again; choose another and press DELETE, NO; with the pad A, A; A, right, A.",
    "look": "The chosen save lit with its bar, LOAD and DELETE under its picture; a second press loads.",
@@ -1130,7 +1130,7 @@
    "id": "ld_menusettings",
    "sys": "menu",
    "t": "Settings: sliders you drag",
-   "st": "ready",
+   "st": "done",
    "what": "Six tabs centred under SETTINGS, in the menu and from the Esc menu in game (passed on 168adac). New: hold the left button on a slider and it follows the cursor; the prompts at the foot are gone - click a tab to change it; right-click, Esc or B to leave.",
    "how": "SETTINGS: drag Brightness and a volume; click through the tabs; right-click out.",
    "look": "The slider moves smoothly with the cursor while held.",
@@ -1163,23 +1163,23 @@
    "id": "ld_menuparty",
    "sys": "menu",
    "t": "The co-op party page, cleaner",
-   "st": "ready",
+   "st": "done",
    "what": "Your note: the party is its own page now - the menu's title and words give way to it - laid out as the preview: the heading and line, your party's words in the middle, the night's table in even columns under a thin rule, last night and your records; no box. Right-click, Esc or B closes it.",
    "how": "CO-OP PARTY on the main menu; then P in the Esc journal.",
    "look": "Nothing of the menu behind it; the columns lined up under their headings.",
-   "note": "Your note (Nov 28): \"I want the stats part to look better and cleaner to match the UI in the Party Menu\".",
+   "note": "Passed your test of f922230; then your notes - see \"The party page: trials, records, your save's name\" below.",
    "since": "f922230"
   },
   {
    "id": "edge_out",
    "sys": "hud",
-   "t": "Replacing Edge UI, then removing it",
-   "st": "building",
-   "what": "Your pick (Nov 28): Edge UI still draws these, and each becomes ours first (previewed in the UI tab, approved, built): 1. HUD leftovers - compass, shout meter, subtitles, quest / location / level-up notices, Activate prompts (all approved Nov 28; the subtitles in Philosopher - being built). 2. The Esc pause menu and journal - System, Quests, Stats (skills, level up). 3. Message boxes and dialogue. 4. Everyday menus - the Inventory remade (your pick: the item's 3D model in the right box), Favorites (Q), sleep / wait, containers and trading, the map. 5. The rest - crafting (smithing, alchemy, enchanting), lockpicking, books, training, tutorials, naming, the console. Then Edge UI comes out: its files moved aside (not deleted) and the SkyUI / Untarnished UI files it had replaced put back.",
-   "how": "",
-   "look": "",
-   "note": "Your question (Nov 28): \"Can we remove edges UI mod now since we have our own?\"",
-   "since": ""
+   "t": "Edge UI taken out",
+   "st": "ready",
+   "what": "Your pick (Nov 28): \"Build ours now\", then Edge UI out. Its files for Skyrim's menus (inventory, magic, journal, map, HUD, the main menu, fonts and its own folders - 289 files) are moved aside to Skyrim Special Edition\\_to_delete\\EdgeUI, never deleted; SkyUI's own come back from its archive. Other mods' Edge skins (TrueHUD, moreHUD, TDM) stay. Under our HUD, Skyrim's own bars, crosshair and floating markers are hidden.",
+   "how": "Play a night; open every menu: Tab ring, Esc, the journal key, the inventory, magic, the map, a container, a shop, the Mod Configuration.",
+   "look": "Ours where we made them; SkyUI / Skyrim's own elsewhere (no Edge look); nothing doubled on the HUD.",
+   "note": "Your notes (Nov 28): \"when I hit circle and then I click X, it brings up the Edges UI inventory, which I don't want\"; \"I also still see Edge's UI's quests, general stats, and system settings when I click start\".",
+   "since": "10b1084"
   },
   {
    "id": "ws_media",
@@ -1196,40 +1196,40 @@
    "id": "ui_font",
    "sys": "hud",
    "t": "One font for the whole UI: Philosopher",
-   "st": "ready",
+   "st": "done",
    "what": "Your note on the subtitles (\"make the font nordic like how Edge UI's subtitles looked ... make sure the text font is consistent among the entire UI\") and your picks: Philosopher - free to ship, the nearest to Edge UI's Berserker - for everything we draw: titles, the menu's words, numbers, subtitles and every line of text. (Skyrim's own menus that Edge UI still draws keep its font until each is replaced.)",
    "how": "Look over the main menu, Settings, the HUD on a night, the altar menu and a subtitle.",
    "look": "One Nordic face everywhere; nothing cut off or overlapping (it is wider than the old one - tell me where it is tight).",
    "note": "Your notes (Nov 28): Berserker first, then \"give me more options this is not the look im going for\" - Philosopher from the 19 free ones.",
-   "since": "168adac"
+   "since": "f922230"
   },
   {
    "id": "ui_essence",
    "sys": "hud",
    "t": "Cursed Essence: the old blue look",
-   "st": "ready",
+   "st": "done",
    "what": "Your note on the preview: the blue soul burning in its turning dragon-script, the number beside it and each kill's essence flying into it - bottom right now (the brews keep the left) - with the kill pops still rising where each of the dead fell.",
    "how": "Kill a few of the dead and watch the bottom right.",
    "look": "The blue soul and number in the corner; the motes flying in; the gold +10 pops where they fell.",
-   "note": "Your note (Nov 28): \"use the current Cursed essence UI our old blue look and kill pops\".",
-   "since": "168adac"
+   "note": "Passed your test of f922230, with a note on the motes and the altar - see \"Your essence in blue everywhere\" below.",
+   "since": "f922230"
   },
   {
    "id": "mn_prompts",
    "sys": "menu",
    "t": "No prompts at the bottom of the menu",
-   "st": "ready",
+   "st": "building",
    "what": "Your note and pick: the key prompts along the bottom of the menu's pages are gone; right-click (or Esc / B) backs out of a page or a question. In Keybinds the chosen key has its own small x to clear it.",
    "how": "Go through Load, Settings, Keybinds and the party with the mouse only, backing out with right-click.",
    "look": "No prompts anywhere along the bottom; right-click always takes you back one step.",
-   "note": "Your note (Nov 28): \"I want to remove the control prompts that show up on the bottom of the screen in the menu\"; your pick: \"Right-click backs out\".",
+   "note": "Your mark on f922230: fail (no note) - where do you still see prompts? Tell me in chat or with a picture on this test.",
    "since": "f922230"
   },
   {
    "id": "ui_shade",
    "sys": "hud",
    "t": "No black boxes behind the words",
-   "st": "ready",
+   "st": "done",
    "what": "Your note: the dark backing behind questions, the quest list and the menu's pages was a box with notched corners. Now it is a soft haze that thins out past the words, round at the corners.",
    "how": "Press NEW on the main menu (the question); in game, track a quest (top left).",
    "look": "No box edges or corners anywhere - only a soft darkness behind the words.",
@@ -1240,7 +1240,7 @@
    "id": "ui_compass",
    "sys": "hud",
    "t": "Compass larger and centred",
-   "st": "ready",
+   "st": "done",
    "what": "Your note: a third larger and wider, laid out from the screen's own middle, with a small ember notch under the line where you face.",
    "how": "Look at the compass in play; turn to face a quest marker.",
    "look": "Bigger letters, the marker sliding to the notch in the very middle.",
@@ -1251,7 +1251,7 @@
    "id": "ui_tally",
    "sys": "hud",
    "t": "The tallies as carved runes",
-   "st": "ready",
+   "st": "done",
    "what": "Your picks: A, Carved runes - each mark a groove cut in stone, ember glowing deep in it, its lip chipped - and \"Cut in with sparks\": when a night begins its new mark is cut in stroke by stroke, a white-hot tip throwing sparks.",
    "how": "Survive a night and watch the top left as the next begins.",
    "look": "Textured grooves, not lines; the new one cut in with sparks.",
@@ -1345,10 +1345,315 @@
    "look": "",
    "note": "\"when hitting enemies with the frostmourn rapier they twitch or teleport for a split second ... this needs to be fixed for all weapons\".",
    "since": ""
+  },
+  {
+   "id": "pt_trials",
+   "sys": "menu",
+   "t": "The party page: trials, records, your save's name",
+   "st": "ready",
+   "what": "Your notes: TRIALS in the table (trials completed) where HEADS was; LAST NIGHT gone; your records as a grid of figures - best night, nights survived, kills, trials completed, best streak, mini-bosses, wonders, path secrets; your name as your saves know it (\"Prisoner (you)\"), read again from your saves each time the page opens - just \"(you)\" if this character has no save yet.",
+   "how": "CO-OP PARTY on the main menu; then P in game; save, and open it again.",
+   "look": "TRIALS column; the records grid; \"<your character> (you)\".",
+   "note": "Your notes (Nov 28): \"headshots shouldn't be on there. Should be trials completed\"; \"remove last night\"; \"like prisoner, and then you in parentheses, needs to auto update with active saves. And if there's not a new save for the character, it should just say (you)\"; \"look a lot better and more organized\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ui_ring",
+   "sys": "hud",
+   "t": "The ring opens your menus",
+   "st": "ready",
+   "what": "The Tab ring is wholly ours now: the stick, the d-pad, W A S D or the arrows point at a medallion (the mouse lights the one under it); A / Cross, Enter, E or a click opens Skills, Magic, Items or the Map; B / Circle, Tab, Esc or a right click closes it. Skyrim's own Tab menu underneath never gets a key, so X never opens anything you didn't choose.",
+   "how": "Circle / Tab: point at each and open it, with the pad, the keys and the mouse.",
+   "look": "Each medallion lights as you point; the right menu opens.",
+   "note": "Your note (Nov 28): \"when I hit circle, I can't go into my magic menu, items, or skills, or the map\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ui_journal",
+   "sys": "hud",
+   "t": "Your journal: Quests, Stats, System",
+   "st": "ready",
+   "what": "Your pick \"Build ours now\": Esc (Start) opens ours on SYSTEM, the journal key (Back) on QUESTS. QUESTS: what is under way, its goals (done ones struck through); accept or a click on the chosen one puts it on the compass or takes it off. STATS: you, the Curse (night, cities freed, essence, days) and your records. SYSTEM: Resume, Save (not at night), Load, Settings, Mod Configuration (SkyUI's pages), Co-op Party, Quit to the main menu or desktop (asked first). LB / RB or Q / E change the tab.",
+   "how": "Esc, then each tab; save; load; Settings; Mod Configuration; the journal key; track a quest.",
+   "look": "As the previews in the In-game UI tab (Your journal); Edge UI's journal never shows.",
+   "note": "Your note (Nov 28): \"I also still see Edge's UI's quests, general stats, and system settings when I click start\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ui_inv",
+   "sys": "hud",
+   "t": "The Inventory remade",
+   "st": "ready",
+   "what": "Your pick: our list and categories over the inventory (as the Magic menu), the chosen item's card at the right under where the game turns its 3D model - its name in its rarity colour, damage or armour, weight, value, how many - and what you carry against what you can at the foot.",
+   "how": "Open the inventory; go through the categories; equip something.",
+   "look": "Our list and card; the item's 3D model above the card.",
+   "note": "Your pick (Nov 28): \"Remade - make sure this includes the item models on the right side too\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ui_wait",
+   "sys": "nights",
+   "t": "Waiting to an hour",
+   "st": "ready",
+   "what": "Your note and clip: waiting to 9 PM ran to \"RESTED\" with the clock a minute on - the hours we wrote onto Skyrim's clock were put back every frame. Now Skyrim's own clock runs the wait (fast, for the seconds it takes), and what has passed is read off the clock itself.",
+   "how": "At 6 PM, wait 3 hours; then wait from morning to dusk.",
+   "look": "The hand sweeps round and the clock lands on the hour you chose (it stops at dusk if the night comes first).",
+   "note": "Your note (Nov 28): \"when I tried to rest to 9 p.m., it reverses the wait instead of just waiting until 9 p.m.\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "cl_reload",
+   "sys": "classes",
+   "t": "Your class after a fall",
+   "st": "ready",
+   "what": "Your pick \"Save after the gear\": choosing a class puts its starting kit in your pack and its set on you, then the save is made - so falling and loading it brings back the class with everything. A save from before that fix: what the class owns and isn't in your pack comes back a moment after the load.",
+   "how": "New character: choose a class; die on night 1; look in your pack.",
+   "look": "The class, its weapon, spells and set all there after the load.",
+   "note": "Your note (Nov 28): \"it still thinks I have the summoner class selected, but I don't, and I can't reselect it\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "gl_start",
+   "sys": "movement",
+   "t": "No glider at the start",
+   "st": "ready",
+   "what": "A test file from earlier (CurseOfAlduin-glider.flag, in your SKSE logs folder) gave every character the dragon glider. Your pick: the file moved to _to_delete and the mod no longer reads it - the glider is Whiterun's (or the Tester's Kit's).",
+   "how": "Start a new character and look in your pack.",
+   "look": "No dragon harness until Whiterun's altar is won.",
+   "note": "Your note (Nov 28): \"my character started with the dragon glider in its inventory at the base level\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "kb_dodge",
+   "sys": "movement",
+   "t": "Keyboard: dodge on Left Ctrl",
+   "st": "ready",
+   "what": "Left Alt is Skyrim's keyboard sprint and was our dodge too - each sprint dodged. Your pick: dodge on Left Ctrl; Sneak moved to C (Auto-move, C's own, unbound - both in Keybinds). The keys you choose in Keybinds now go on at launch, not only once the page is opened.",
+   "how": "On the keyboard: sprint (Alt), dodge (Ctrl), sneak (C).",
+   "look": "Sprinting no longer rolls you; Ctrl rolls; C sneaks.",
+   "note": "Found in your log (Nov 28): a dodge after every key press on the keyboard.",
+   "since": "10b1084"
+  },
+  {
+   "id": "kb_dead",
+   "sys": "menu",
+   "t": "Keyboard dead with the controller connected",
+   "st": "building",
+   "what": "Your answers: nothing responds at all, and the PS5 controller was connected. The log shows the keys reaching the game; this build writes the first 40 keys you press in play to the log with what could have stopped them (paused, controls off, menus up, the movement it saw) to find where they are lost.",
+   "how": "",
+   "look": "",
+   "note": "Your note (Nov 28): \"it doesn't work when I use my laptop's keyboard and trackpad\".",
+   "since": ""
+  },
+  {
+   "id": "ui_count",
+   "sys": "hud",
+   "t": "The countdown's digits sharp",
+   "st": "ready",
+   "what": "Your note: the digits were blurry - eight faint copies of each spread round it. Now the digit is drawn once at its size, with a thin dark rim and a round ember light behind it; every glow in the HUD is a thin rim now, never a smear.",
+   "how": "Wait for dusk: watch THE NIGHT BEGINS IN.",
+   "look": "Crisp digits, a soft round glow behind.",
+   "note": "Your note (Nov 28): \"the night countdown for the numbers needs to be higher quality as well. The textures look blurry\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ui_tallytip",
+   "sys": "hud",
+   "t": "Tally strokes come to a point",
+   "st": "ready",
+   "what": "Your note: each stroke had hard flat ends. Its glow is a lens now, closing to a point at each end, and the carved groove (twice as fine) tapers and fades out at both ends.",
+   "how": "Look at the tally top left.",
+   "look": "Every stroke pointed at both ends.",
+   "note": "Your note (Nov 28): \"The night tally marker has a hard line on the top and bottom of it instead of it coming to a point\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ui_compass2",
+   "sys": "hud",
+   "t": "The compass smooth, in the map's icons",
+   "st": "ready",
+   "what": "Your notes: every mark is placed as it is drawn, from where it stands and where you stand this frame - turning and walking are smooth, and the dead ease along every frame (they were 15 a second). Places wear the world map's own icons; the Echo Altars the map's shrine; the Tablet the map's standing-stone slab - on the compass and as its own icon on the world map, following it from city to city.",
+   "how": "Turn quickly near Riverwood's altar on a night; open the map.",
+   "look": "Icons glide; the shrine on the altar, the slab on the Tablet, on both.",
+   "note": "Your notes (Nov 28): \"don't move smoothly when looking around\"; \"should display the actual Skyrim map icons\"; \"All of the enemy icons are at like 3 FPS\"; \"The Echo Altars icon ... should be the shrine logo ... the Tablet of Mysteries should be a tablet logo on the compass and the map\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "al_fix",
+   "sys": "altars",
+   "t": "The Echo Altar: painting, edge, trial pick, icons",
+   "st": "ready",
+   "what": "Your notes: the class painting at its own shape (only its picture, not the black above it); the hard dark bar under the panel gone (a soft shadow instead); the trial you're on in an ember frame (your pick) - a gold ring round its seal, glowing, breathing; carved glyphs (tools/altaricons.py) for the tabs, each kit and Armory item by what it is, and each trial (a skull, a standing stone with an eye, a lantern, a cracked seal).",
+   "how": "Open an altar: Your Kit, the Armory, Brews, Trials.",
+   "look": "The painting unsquashed; no bar under the frame; the ember frame on the chosen trial; the new icons.",
+   "note": "Your notes (Nov 28): \"the character class picture is stretched\"; \"the icons ... need to be enhanced and polished\"; \"there's an extra black bar past the orange border\"; \"The orange square to select the trial does not look right\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ui_essence2",
+   "sys": "hud",
+   "t": "Your essence in blue everywhere",
+   "st": "ready",
+   "what": "Your note: the kills' essence flying in and their pops are the essence's blue (they were gold), and the altar's and the ring's essence wear the HUD's blue look - the turning soul, the number, CURSED ESSENCE in blue.",
+   "how": "Kill a few of the dead; open an altar and the ring.",
+   "look": "Blue motes and pops; the blue essence in the altar's corner and over the ring.",
+   "note": "Your note on f922230: \"the motes flying in are gold instead of blue and in the echo alter and menu selection UI the cursed essence balance should use that same blue UI look\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ld_loadbar",
+   "sys": "loading",
+   "t": "The loading bar fills",
+   "st": "ready",
+   "what": "Your note: the bar was full from the start. It fills as the save loads - quickly at first, slowing near the end - and runs to full once the world is in, then the screen fades.",
+   "how": "Load a save from the menu and from the journal.",
+   "look": "The bar filling, full just before the game appears.",
+   "note": "Your note on f922230: \"the loading bar is full from the beginning instead of filling up then when its full it loads into the game\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "cc_modes",
+   "sys": "loading",
+   "t": "Character creator: Sliders and Camera only",
+   "st": "ready",
+   "what": "Your note: the triggers still opened the hidden Presets and Sculpt (face-morphing) modes. They are taken out of RaceMenu's list of modes, so LT / RT step only between the sliders and the camera.",
+   "how": "New character: press LT / RT a few times.",
+   "look": "Only the sliders and the camera.",
+   "note": "Your note (Nov 28): \"when I hit R2 or left 2 ... it still brings up the hidden tabs ... I only want to keep the camera position tab\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "uw_fit",
+   "sys": "armour",
+   "t": "Underwear fitted",
+   "st": "ready",
+   "what": "Your pick \"Fitted cloth\": it lies on the skin at its thickness, vertex on vertex, on the same bones as the skin under it - so it bends exactly as the body does and never falls inside it as you run - a soft mound over the nipples, and straight across between the breasts and the legs.",
+   "how": "A female character in underwear: walk, run, sprint; look from the side.",
+   "look": "No gap under the bra, nothing poking through.",
+   "note": "Your notes (Nov 28): \"poking through the underwear a bit when sprinting and walking\"; \"there's a gap in between my character's bra and the actual player model. It needs to be flush\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "mcm_only",
+   "sys": "menu",
+   "t": "Mod Configuration: ours only, up to date",
+   "st": "ready",
+   "what": "Your pick \"Hide the others now\": SkyUI's list shows only The Curse of Alduin (the others keep working with their settings). Our pages up to date: Start Here as the game is now, Gameplay, View & Effects, Controls (the altar's keys today, the dodge and sneak keys, Keybinds in Settings).",
+   "how": "Esc > SYSTEM > MOD CONFIGURATION.",
+   "look": "One entry: The Curse of Alduin, its four pages current.",
+   "note": "Your note (Nov 28): \"make the Curse of Alduin mod configuration menu up to date ... I don't want [the others] to be visible\".",
+   "since": "10b1084"
+  },
+  {
+   "id": "ui_questback",
+   "sys": "hud",
+   "t": "The quest list's backing",
+   "st": "idea",
+   "what": "Your note: cleaner than the black oval. Three previews in the In-game UI tab: A no backing (shadowed words), B an ember rule on the left, C a straight fade strip. Pick one there.",
+   "how": "",
+   "look": "",
+   "note": "Your note (Nov 28): \"I also want the quest border to look a lot cleaner than just a gradient black oval\"; your pick: \"Show me previews first\".",
+   "since": ""
   }
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-11-28",
+   "sys": "hud",
+   "q": "\"The UFL screen quality needs to be better\": which screen?",
+   "pick": "The HUD and the Echo Altar screen",
+   "where": "chat",
+   "done": "The countdown and every glow in the HUD sharp (no smeared copies), the tallies twice as fine and pointed, the altar's icons carved and its painting at its own shape."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "hud",
+   "q": "The quest list's black oval: what should replace it?",
+   "pick": "Show me previews first",
+   "where": "chat",
+   "done": "Three previews in the In-game UI tab: A no backing, B an ember rule, C a straight fade."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "armour",
+   "q": "The female underwear fit",
+   "pick": "Fitted cloth",
+   "where": "chat",
+   "done": "Flush on the skin on the skin's own bones, a soft mound over the nipples, straight across between the breasts and legs."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "classes",
+   "q": "After dying, what should loading back do about your class?",
+   "pick": "Save after the gear",
+   "where": "chat",
+   "done": "The kit and set go into your pack before the class's save; a load gives back anything missing."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "world",
+   "q": "Removing the mods our mod doesn't use: how?",
+   "pick": "List in workshop, I tick",
+   "where": "chat",
+   "done": "Every mod in Now > Mods: keep or take out; your ticks are moved aside at the next build."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "world",
+   "q": "The looks mods (Lux, water, grass, weathers, Community Shaders)",
+   "pick": "Keep them",
+   "where": "chat",
+   "done": "Listed as Looks (keeping)."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "menu",
+   "q": "Mod Configuration: when should only ours show?",
+   "pick": "Hide the others now",
+   "where": "chat",
+   "done": "Only The Curse of Alduin in SkyUI's list from this build; ours brought up to date."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "movement",
+   "q": "On the keyboard, how should the dodge work (Left Alt is Skyrim's sprint)?",
+   "pick": "Its own key: Left Ctrl",
+   "where": "chat",
+   "done": "Dodge on Left Ctrl; Sneak moved to C; Auto-move unbound."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "menu",
+   "q": "When WASD doesn't move you on the laptop, what else is true?",
+   "pick": "Nothing responds at all; the PS5 controller was connected",
+   "where": "chat",
+   "done": "The first 40 keys in play are written to the log with what could stop them - to find it from your next test."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "hud",
+   "q": "The ring's Items opens Edge UI's inventory: what should this build do?",
+   "pick": "Build ours now",
+   "where": "chat",
+   "done": "The ring, the journal (Quests, Stats, System) and the Inventory ours; Edge UI taken out (moved aside)."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "movement",
+   "q": "The test file that hands out the glider",
+   "pick": "Move file + remove feature",
+   "where": "chat",
+   "done": "Moved to _to_delete; the mod no longer reads it."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "altars",
+   "q": "How should the selected trial look?",
+   "pick": "Ember frame",
+   "where": "chat",
+   "done": "A thin gold ring round the trial's seal, glowing and breathing."
+  },
   {
    "when": "2026-11-28",
    "sys": "menu",
@@ -1711,6 +2016,36 @@
   }
  ],
  "builds": [
+  {
+   "sha": "10b1084",
+   "when": "2026-11-28 14:11",
+   "what": "Our own Tab ring (its keys ours: Skills, Magic, Items, Map open), our own journal (Quests, Stats, System: save, load, settings, mod configuration, party, quit), the Inventory remade with its card at the right; Skyrim's own HUD bars hidden under ours"
+  },
+  {
+   "sha": "b40482b",
+   "when": "2026-11-28 14:04",
+   "what": "Compass: a name Windows doesn't define"
+  },
+  {
+   "sha": "2b26be9",
+   "when": "2026-11-28 14:03",
+   "what": "Underwear fitted: flush on the skin, the skin's own bones, a soft mound over the nipples, straight across between the breasts and the legs; the character creator's triggers step only between Sliders and Camera; the Mod Configuration menu up to date and the only one shown"
+  },
+  {
+   "sha": "9dccd08",
+   "when": "2026-11-28 13:56",
+   "what": "Echo Altar: the class painting at its own shape, no hard bar under the panel, the chosen trial in an ember frame, carved glyphs for the tabs, the kit and the trials; your essence in its blue look in the altar and the ring, the kills' essence blue; the save's loading bar fills as it loads"
+  },
+  {
+   "sha": "4612a1c",
+   "when": "2026-11-28 13:52",
+   "what": "Compass: every mark's bearing worked out as it is drawn (the dead eased, every frame), the places in the map's own icons, the Echo Altar the shrine, the Tablet the slab - and the Tablet's own icon on the world map"
+  },
+  {
+   "sha": "91e9c50",
+   "when": "2026-11-28 13:49",
+   "what": "Wait runs on Skyrim's own clock; the class's kit in your pack before its save; no glider flag; dodge on Left Ctrl (Sneak to C); sharp countdown digits; pointed tally marks; the party page with trials and a records grid, named from your saves"
+  },
   {
    "sha": "f922230",
    "when": "2026-11-28 03:09",
@@ -2098,6 +2433,7 @@
   }
  ],
  "installs": {
+  "10b1084": "2026-11-28 19:35",
   "f922230": "2026-11-28 03:40",
   "168adac": "2026-11-28 02:00",
   "f88dc6b": "2026-11-28 00:30",
@@ -6576,6 +6912,159 @@
      "note": "",
      "choice": "ok",
      "done": "Approved; in the game since 168adac."
+    }
+   ]
+  },
+  {
+   "build": "Your test of f922230 (Nov 28) - built as 10b1084",
+   "date": "2026-11-28",
+   "notes": [
+    {
+     "when": "2026-11-28 13:10",
+     "where": "test/hd_banner, hd_night, ld_menuload, ld_menusettings, ui_bars, ui_cursor, ui_font, ui_tally, ui_shade, ui_compass, ld_continue, ld_menuparty, ui_essence",
+     "note": "",
+     "choice": "pass",
+     "done": "Marked done."
+    },
+    {
+     "when": "2026-11-28 13:08",
+     "where": "test/ld_continue",
+     "note": "It works and looks good but the loading bar is full from the beginning instead of filling up then when its full it loads into the game.",
+     "choice": "pass",
+     "done": "The bar fills as the save loads and runs to full once the world is in."
+    },
+    {
+     "when": "2026-11-28 13:22",
+     "where": "test/ui_essence",
+     "note": "the motes flying in are gold instead of blue and in the echo alter and menu selection UI the cursed essence balance should use that same blue UI look.",
+     "choice": "pass",
+     "done": "Blue motes and pops; the blue essence look in the altar and over the ring."
+    },
+    {
+     "when": "2026-11-28 12:55",
+     "where": "test/mn_prompts (fail)",
+     "note": "",
+     "choice": "fail",
+     "done": "Back to building - asked where the prompts still show."
+    },
+    {
+     "when": "2026-11-28 13:10",
+     "where": "test/nov27_small (fail)",
+     "note": "",
+     "choice": "fail",
+     "done": "Back to building - asked which part failed."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "test/mv_slide (fail) + chat",
+     "note": "In the first clip attached, you can see me trying to test the movement from slide from a sprint, and it still does not work. Maybe it's because we have the other movement mods installed ... I kind of want to remove any unnecessary or extra mods that aren't being used directly from our mod.",
+     "choice": "List in workshop, I tick",
+     "done": "The clip's log: the crouch never reached the game. Every mod listed in Now > Mods: keep or take out."
+    },
+    {
+     "when": "2026-11-28 12:52",
+     "where": "test/ui_menus (fail)",
+     "note": "Clicking on the options on controller or with the mouse doesnt do anything and when i click X with that menu upen it opens Edge's UI inventory.",
+     "choice": "Build ours now",
+     "done": "The ring wholly ours (its keys, the mouse, opening each menu); our journal and Inventory; Edge UI taken out."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/party page",
+     "note": "no change with the party menu, stats, the records ... headshots shouldn't be on there. Should be trials completed ... remove last night ... like prisoner, and then you in parentheses, needs to auto update with active saves.",
+     "choice": "",
+     "done": "TRIALS in the table, LAST NIGHT gone, the records a grid, your name from your saves."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/character creation",
+     "note": "when I hit R2 or left 2 ... it still brings up the hidden tabs ... presets, and the face morphing. I only want to keep the camera position tab.",
+     "choice": "",
+     "done": "Presets and Sculpt taken out of RaceMenu's modes."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/underwear",
+     "note": "my female character models are poking through the underwear a bit when sprinting and walking ... there's a gap in between my character's bra and the actual player model. It needs to be flush without poking through.",
+     "choice": "Fitted cloth",
+     "done": "The underwear made again, fitted (see Underwear fitted)."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/quest border",
+     "note": "I also want the quest border to look a lot cleaner than just a gradient black oval.",
+     "choice": "Show me previews first",
+     "done": "Three previews in the In-game UI tab."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/compass",
+     "note": "Echo Altar and Tablet icons don't move smoothly ... should display the actual Skyrim map icons ... All of the enemy icons are at like 3 FPS ... The Echo Altars icon ... should be the shrine logo ... the Tablet of Mysteries should be a tablet logo on the compass and the map.",
+     "choice": "",
+     "done": "Smooth every frame; the map's icons; the shrine and the slab, and the Tablet's icon on the world map."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/Tab ring",
+     "note": "when I hit circle, I can't go into my magic menu, items, or skills, or the map. But when I hit circle and then I click X, it brings up the Edges UI inventory, which I don't want in the game anymore.",
+     "choice": "Build ours now",
+     "done": "See the ring, journal and Inventory."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/MCM",
+     "note": "make the Curse of Alduin mod configuration menu up to date ... I only want that mod configuration menu to show up ... the other menus like immersive creatures or diverse dragons, I don't want to be visible.",
+     "choice": "Hide the others now",
+     "done": "Ours only, its pages current."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/journal",
+     "note": "I also still see Edge's UI's quests, general stats, and system settings when I click start.",
+     "choice": "Build ours now",
+     "done": "Our journal: Quests, Stats, System."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/Echo Altar (fail)",
+     "note": "the character class picture is stretched ... the icons for the kit, weapons, the armory, and the bruise, as well as the trial icons, need to be enhanced and polished ... an extra black bar past the orange border ... The orange square to select the trial does not look right.",
+     "choice": "Ember frame",
+     "done": "The painting at its shape, no bar, the ember frame, carved icons."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/keyboard",
+     "note": "the gameplay works with my PS5 controller, but it doesn't work when I use my laptop's keyboard and trackpad.",
+     "choice": "Nothing responds; controller connected",
+     "done": "The dodge moved off sprint (Left Ctrl); a key log to find the rest."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/wait",
+     "note": "when I tried to rest to 9 p.m., it reverses the wait instead of just waiting until 9 p.m.",
+     "choice": "",
+     "done": "Skyrim's own clock runs the wait."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/quality",
+     "note": "I think the UFL screen quality needs to be better, and the night countdown for the numbers needs to be higher quality as well. The textures look blurry. The night tally marker has a hard line on the top and bottom.",
+     "choice": "The HUD and the Echo Altar",
+     "done": "Sharp digits and glows, finer pointed tallies, carved altar icons."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/class",
+     "note": "when my character died and went back to my save before I selected my class, it still thinks I have the summoner class selected, but I don't, and I can't reselect it.",
+     "choice": "Save after the gear",
+     "done": "The kit and set before the save; a load gives back what is missing."
+    },
+    {
+     "when": "2026-11-28 13:23",
+     "where": "chat/glider",
+     "note": "when I created a new character, my character started with the dragon glider in its inventory at the base level.",
+     "choice": "Move file + remove feature",
+     "done": "The test file moved aside and no longer read."
     }
    ]
   }
@@ -11230,6 +11719,379 @@
    ]
   }
  ],
+ "mods": [
+  {
+   "id": "coa",
+   "name": "The Curse of Alduin",
+   "files": "CurseOfAlduin.esp, CurseOfAlduin - Spellsword.esp, CurseOfAlduin.dll",
+   "group": "used",
+   "why": "Ours."
+  },
+  {
+   "id": "sic",
+   "name": "Skyrim Immersive Creatures",
+   "files": "Skyrim Immersive Creatures Special Edition.esp",
+   "group": "used",
+   "why": "The night's creatures: 113 of our records point at it."
+  },
+  {
+   "id": "apoc",
+   "name": "Apocalypse - Magic of Skyrim",
+   "files": "Apocalypse - Magic of Skyrim.esp",
+   "group": "used",
+   "why": "Spells the altar and the classes give (96 records)."
+  },
+  {
+   "id": "myst",
+   "name": "Mysticism",
+   "files": "MysticismMagic.esp",
+   "group": "used",
+   "why": "Spells the altar gives (40 records)."
+  },
+  {
+   "id": "mihail",
+   "name": "Mihail's High Fantasy pack, zombies and old god",
+   "files": "mihailhighfantasypack.esp, mihailzombies.esp",
+   "group": "used",
+   "why": "The night's monsters and zombies."
+  },
+  {
+   "id": "newarm",
+   "name": "New Armoury",
+   "files": "NewArmoury.esp",
+   "group": "used",
+   "why": "Weapons in the kits and the Tablet."
+  },
+  {
+   "id": "spsw",
+   "name": "Spellsword",
+   "files": "Spellsword.esp, Spell Sword.esp",
+   "group": "used",
+   "why": "The Spellsword's spells."
+  },
+  {
+   "id": "dd",
+   "name": "Diverse Dragons Collection",
+   "files": "DiverseDragonsCollectionSE.esp",
+   "group": "used",
+   "why": "The dragons of the dragon nights."
+  },
+  {
+   "id": "para",
+   "name": "Paragliding",
+   "files": "Paragliding.esp, Paraglider.dll",
+   "group": "used",
+   "why": "The dragon glider."
+  },
+  {
+   "id": "fulc",
+   "name": "Fulcimentum - Staves and Wands",
+   "files": "Fulcimentum - More Staves and Wands of Skyrim.esp",
+   "group": "used",
+   "why": "Wands and staves in the kits."
+  },
+  {
+   "id": "thunder",
+   "name": "Thunderchild",
+   "files": "Thunderchild - Epic Shout Package.esp",
+   "group": "used",
+   "why": "The cities' shouts."
+  },
+  {
+   "id": "lsc",
+   "name": "Load Screen Compendium / Lore-Based Loading Screens",
+   "files": "LoadScreenCompendium.esp",
+   "group": "used",
+   "why": "The paintings on the class cards and loading screens."
+  },
+  {
+   "id": "st",
+   "name": "Skyrim Together",
+   "files": "SkyrimTogether.esp, SkyrimTogetherQuestPatches.esp",
+   "group": "used",
+   "why": "Co-op."
+  },
+  {
+   "id": "greats",
+   "name": "Light and Ultra Greatswords",
+   "files": "Light Greatswords.esp, Ultra Greatswords.esp",
+   "group": "used",
+   "why": "The class swords sheathed at the hip."
+  },
+  {
+   "id": "tkd",
+   "name": "TK Dodge",
+   "files": "TKDodge.esp, TKDodgeSE sound.esp",
+   "group": "used",
+   "why": "The dodge roll's animations."
+  },
+  {
+   "id": "prec",
+   "name": "Precision + TrueHUD",
+   "files": "Precision.esp, Precision.dll, TrueHUD.esl, TrueHUD.dll",
+   "group": "used",
+   "why": "Hits land where the weapon is; the enemy health bars."
+  },
+  {
+   "id": "mco",
+   "name": "MCO / SCAR movesets and Open Animation Replacer",
+   "files": "scar-adxp-patch.esp, SCAR.dll, OpenAnimationReplacer (+Math, RaySense), Draugr_MCO-DXP.esl, Troll_MCO.esp, BehaviorDataInjector.dll, PayloadInterpreter.dll",
+   "group": "used",
+   "why": "The class weapons' and the dead's attack animations."
+  },
+  {
+   "id": "skyui",
+   "name": "SkyUI + MCM Helper",
+   "files": "SkyUI_SE.esp, MCMHelper.esp",
+   "group": "used",
+   "why": "The Mod Configuration menu (ours)."
+  },
+  {
+   "id": "rm",
+   "name": "RaceMenu",
+   "files": "RaceMenu.esp, RaceMenuPlugin.esp, skee64.dll",
+   "group": "used",
+   "why": "The character creator."
+  },
+  {
+   "id": "bodies",
+   "name": "CBBE 3BA, HIMBO, XP32 skeleton, SMP physics",
+   "files": "CBBE.esp, HIMBO.esp, RaceMenuMorphsHIMBO.esp, XPMSE.esp, hdtsmp64.dll, FSMPM - The FSMP MCM.esp",
+   "group": "used",
+   "why": "The bodies our underwear and armour are fitted to."
+  },
+  {
+   "id": "exp",
+   "name": "Experience",
+   "files": "Experience.dll",
+   "group": "used",
+   "why": "Levelling: we set how much each of the dead gives."
+  },
+  {
+   "id": "black",
+   "name": "Black Mage Armor",
+   "files": "Black Mage Armor SE.bsa",
+   "group": "used",
+   "why": "The Spellsword set's trousers and greaves."
+  },
+  {
+   "id": "fixes",
+   "name": "Engine Fixes, Crash Logger, po3 Papyrus Extender / Tweaks, SPID, KID, SkyPatcher",
+   "files": "EngineFixes.dll, CrashLogger.dll, po3_*.dll, SkyPatcher.dll",
+   "group": "used",
+   "why": "Keep the game running; other mods here need them."
+  },
+  {
+   "id": "ussep",
+   "name": "Unofficial Skyrim Special Edition Patch",
+   "files": "unofficial skyrim special edition patch.esp",
+   "group": "used",
+   "why": "Skyrim's own bugs fixed."
+  },
+  {
+   "id": "tdm",
+   "name": "True Directional Movement",
+   "files": "TrueDirectionalMovement.esp, TrueDirectionalMovement.dll",
+   "group": "notused",
+   "why": "Turns you to run and takes over the camera - it fights our slide, sprint and dodge (the likely reason the slide fails)."
+  },
+  {
+   "id": "parkour",
+   "name": "SkyParkour",
+   "files": "SkyParkour.esp, SkyParkourNG.dll",
+   "group": "notused",
+   "why": "Climbing and vaulting; it also reads the crouch key (its slide is off but it still takes the key)."
+  },
+  {
+   "id": "jump",
+   "name": "Better Jumping",
+   "files": "BetterJumpingSE.dll",
+   "group": "notused",
+   "why": "Changes the jump - our slide-jump and glider launch do their own."
+  },
+  {
+   "id": "amr",
+   "name": "Animation Motion Revolution",
+   "files": "AnimationMotionRevolution.dll",
+   "group": "notused",
+   "why": "Moves you with animations (needed only by some movesets)."
+  },
+  {
+   "id": "beam",
+   "name": "Beam Walking",
+   "files": "Beam Walk.esp, BeamWalking.dll",
+   "group": "notused",
+   "why": "Balance-walking on beams."
+  },
+  {
+   "id": "cover",
+   "name": "Cover Animation",
+   "files": "CoverAnimation.dll",
+   "group": "notused",
+   "why": "Leaning on walls."
+  },
+  {
+   "id": "dac",
+   "name": "Dynamic Animation Casting",
+   "files": "loki_DynamicAnimationCasting.dll",
+   "group": "notused",
+   "why": "Spells cast from animations."
+  },
+  {
+   "id": "souls",
+   "name": "Skyrim Souls RE",
+   "files": "SkyrimSoulsRE.dll",
+   "group": "notused",
+   "why": "Menus that don't pause the game - against our own menus and the night."
+  },
+  {
+   "id": "wait",
+   "name": "Modern Wait Menu",
+   "files": "ModernWaitMenu.esl, Modern-Wait-Menu.dll",
+   "group": "notused",
+   "why": "Skyrim's wait menu animated - we have our own rest screen."
+  },
+  {
+   "id": "tween",
+   "name": "Tween Menu Overhaul",
+   "files": "TweenMenuOverhaul.dll",
+   "group": "notused",
+   "why": "The Tab menu - ours now."
+  },
+  {
+   "id": "edgesub",
+   "name": "Edge UI subtitles plugin",
+   "files": "UntarnishedUI_Subtitle.esp",
+   "group": "notused",
+   "why": "Edge UI's subtitle plugin (Edge UI itself goes out this build)."
+  },
+  {
+   "id": "underwear",
+   "name": "Underwear (the old one)",
+   "files": "Underwear.esp",
+   "group": "notused",
+   "why": "Replaced by our own underwear."
+  },
+  {
+   "id": "morehud",
+   "name": "moreHUD + icon add-ons",
+   "files": "AHZmoreHUD.esp, AHZmoreHUDPlugin.dll, I4IconAddon.esp, RotolsMoreIcons.esp, BOOBIES_*.esp, ASS_IconsAddon.esp, PENIS_IconsAddon.esp, InventoryInjector.dll",
+   "group": "notused",
+   "why": "Extra item info and icons in Skyrim's menus - our menus draw their own."
+  },
+  {
+   "id": "craft",
+   "name": "Crafting Categories",
+   "files": "CraftingCategories.dll",
+   "group": "notused",
+   "why": "Sorting in the crafting menus."
+  },
+  {
+   "id": "charsheet",
+   "name": "Character Menu SE / Character Sheet",
+   "files": "Character Menu SE.esp, CharacterSheet.dll",
+   "group": "notused",
+   "why": "A character sheet - our journal's STATS replaces it."
+  },
+  {
+   "id": "maps",
+   "name": "Map mods: Flat Map Markers, HD Local Map, Local Map Upgrade, Baka World Map, Legendary Map, Fantasy Paper Maps (FWMF) and patches",
+   "files": "FlatMapMarkersSSE.dll, HDLocalMap.dll, LocalMapUpgrade.esp, BakaWorldMapFOV/Speed.dll, Legendary Map.esp, FWMF*.esp, Lux patch for FWMF.esp, RW2 - Patch - FWMF..., MCM for FWMF.esp",
+   "group": "notused",
+   "why": "How the world and local maps look."
+  },
+  {
+   "id": "followers",
+   "name": "Followers: Fabulous Followers, Follower Stats, SerketHetyt's Elisif / Serana / Jordis, Ysolda, Faithful Faces, PAN NPCs",
+   "files": "FabulousFollowersAIO.esp (+patch), Follower Stats.esp, The Wolven Widow..., Evigheden..., Jordis of Solitude..., YsoldaDF.esp, Faithful Faces(0).esp, PAN_NPCs.esp",
+   "group": "notused",
+   "why": "NPC looks and followers."
+  },
+  {
+   "id": "npcs",
+   "name": "Sentinel, Modern Combat AI, Bandit dialogue",
+   "files": "Sentinel*.esp, Modern Combat AI.esp, Bandit Lines Expansion.esp, Extended Bandit Dialogue.esp",
+   "group": "notused",
+   "why": "Guards, priests, combat AI and bandit lines - the night's dead use our own AI."
+  },
+  {
+   "id": "races",
+   "name": "Dragon Races of Skyrim",
+   "files": "Dragon Races of Skyrim.esp",
+   "group": "notused",
+   "why": "Playable dragon races."
+  },
+  {
+   "id": "places",
+   "name": "College of Winterhold Immersive, Opulent Thieves Guild, Unique Jarl Throne Sitting",
+   "files": "CollegeOfWinterholdImmersive.esp, OpulentThievesGuild.esp, Unique Jarl Throne Sitting Animation.esp",
+   "group": "notused",
+   "why": "Places and idles."
+  },
+  {
+   "id": "faces",
+   "name": "Faces: eyes, brows, ears, hair, High Poly Head, scars",
+   "files": "MikanEyes, KaliliesBrows, LDD_*, ChooeyDintEarsEdit, BnP Eyepack, Eyes Nouveaux, Brows, Kala's Elven Eyes, Xing SMP Hairs (x3), High Poly Head (+fix), Expressive Facegen Morphs, AFB_ScarSliderHP",
+   "group": "notused",
+   "why": "More choice in the character creator - keep if you want them for your own character."
+  },
+  {
+   "id": "magicfx",
+   "name": "Spell look mods: Embers XD, FEC, Deadly Spell Impacts, Strange Runes, Thundering Shouts, GhostLight",
+   "files": "Embers XD*.esp, FEC.esp, po3_FEC.dll, DeadlySpellImpacts.esp, StrangeRunes.esp, Thundering Shouts.esp, GhostLight.esp",
+   "group": "notused",
+   "why": "How Skyrim's spells, fire and deaths look - not ours."
+  },
+  {
+   "id": "misc",
+   "name": "Small extras",
+   "files": "SmartTalk.dll, MaxsuDetectionMeter.dll, ArteFake.esp, Cloaks&Capes.esp, Fluffworks.esp, SpiderAnim.esl, Giant_New_Anim.esl, po3_LockVariations.dll, PriorityMod.dll, STB_NSLIC.dll, WidescreenScaleRemoved.dll, 90fps.esp",
+   "group": "notused",
+   "why": "Each a small change of its own."
+  },
+  {
+   "id": "lux",
+   "name": "Lux, Lux Via, Lux Orbis",
+   "files": "Lux*.esm/esp",
+   "group": "looks",
+   "why": "Lighting."
+  },
+  {
+   "id": "water",
+   "name": "Realistic Water Two, Skyland Watercolor",
+   "files": "RealisticWaterTwo*.esp, Skyland Watercolor - Slow Green-RW2.esp",
+   "group": "looks",
+   "why": "Water."
+  },
+  {
+   "id": "weather",
+   "name": "Azurite Weathers III",
+   "files": "Azurite Weathers III.esp",
+   "group": "looks",
+   "why": "Weather and sky."
+  },
+  {
+   "id": "grass",
+   "name": "Grass, trees and land: Folkvangr, Cathedral Pine Grass, Short Grass Mixed, Landscape Fixes, Happy Little Trees, Freak's Floral Fields, Icy remasters, Snow Over Skyrim, Seasons",
+   "files": "Folkvangr*.esp, Cathedral - 3D Pine Grass.esp, Short Grass Mixed.esp, Landscape Fixes For Grass Mods.esp, HappyLittleTrees.esp, Freak's Floral Fields.esp, Icy*.esp, SnowOverSkyrim.esp, Seasonal Landscapes.esp, po3_SeasonsOfSkyrim.dll",
+   "group": "looks",
+   "why": "Grass, trees, snow, seasons."
+  },
+  {
+   "id": "smim",
+   "name": "SMIM, Lit Road Signs",
+   "files": "SMIM-SE-Merged-All.esp, Lit Road Signs.esp",
+   "group": "looks",
+   "why": "Objects and signs."
+  },
+  {
+   "id": "cs",
+   "name": "Community Shaders",
+   "files": "CommunityShaders.dll",
+   "group": "looks",
+   "why": "Light, shadows, materials."
+  }
+ ],
  "modstack": {
   "about": "Every mod The Curse of Alduin plays with in your game. Updated Nov 26 evening: Screen-Space GI added, the grass down to Folkvangr and the pine grass (your Plugins.txt kept as Plugins.txt.before-grass-nov26), 20 plugins off from the morning (kept as Plugins.txt.before-modstack-nov26). Your pick shows on each.",
   "groups": [
@@ -11976,7 +12838,7 @@
   ]
  },
  "modnow": {
-  "updated": "Nov 28 2026 (build f922230)",
+  "updated": "Nov 28 2026 (build 10b1084)",
   "about": "Everything the mod is, as built - kept in the repo (docs/workshop/modnow.json) and updated with every build. The workshop's \"The mod now\" tab is drawn from it.",
   "sections": [
    [
@@ -12003,8 +12865,8 @@
     "New character",
     [
      "One loading screen from NEW to the character creator (sliders only, by body area); our own launch screen (the Alduin painting) and menu music; the main menu in Ember Tally, ours entirely (Nov 27): the painting, rising sparks, the title and our own words, moved by W/S/A/D and a click, or the D-pad / left stick and A, with no prompts along the bottom - right-click, Esc or B backs out (Nov 28); Settings' sliders dragged with the mouse; our own Load (choose a save, then LOAD or DELETE it; each save's picture; a filter by character), Settings (Graphics, Display, Gameplay, Controls, <b>Keybinds</b>, Audio - restart settings marked; the same page from the Esc menu's Settings in game) and co-op party page, and Skyrim's questions in our words.",
-     "At Riverwood you choose your Helgen companion (<b>Ralof or Hadvar</b>) and <b>Survival Mode</b> on or off. No starting weapons. Skyrim's own underwear on both bodies (3BA, HIMBO).",
-     "The class is chosen later, at the Echo Altar (changing it costs 50,000 Cursed Essence; one shared inventory)."
+     "At Riverwood you choose your Helgen companion (<b>Ralof or Hadvar</b>) and <b>Survival Mode</b> on or off. No starting weapons. Our own fitted underwear on her (flush on the skin, on its own bones - Nov 28); his body's own.",
+     "The class is chosen later, at the Echo Altar: its starting kit goes straight into your pack and its set on you, then the game saves (changing it costs 50,000 Cursed Essence; one shared inventory). The character creator: sliders and the camera only. No glider until Whiterun's altar."
     ]
    ],
    [
@@ -12121,11 +12983,12 @@
    [
     "The screen",
     [
-     "Ember Tally throughout, in one font - <b>Philosopher</b> (Nov 28) - for every word we draw; Edge UI still draws its HUD leftovers and Skyrim's other menus until each is replaced (then it comes out). The night's tallies carved in stone with ember glowing inside, the new one cut in with sparks; the compass larger, centred, a notch where you face; no dark boxes behind words (a soft haze). The <b>Cursed Essence</b> in its blue look bottom right, each kill's essence flying in and a gold pop where it fell.",
+     "Ember Tally throughout, in one font - <b>Philosopher</b> - for every word we draw. <b>Edge UI is out</b> (Nov 28; its files moved aside): the Tab ring, the journal (Quests, Stats, System) and the Inventory are ours; SkyUI / Skyrim's own draw the rest. The night's tallies carved in stone, pointed at both ends, the new one cut in with sparks; the countdown's digits sharp; the compass smooth every frame in the world map's own icons (the Echo Altars a shrine, the Tablet a slab - on the map too).",
      "Only these pop-ups: the Carian Wand and Mutagen Staff hints, the Dragon Priest slain card, and the small callouts (essence, style tags, round tally, hit marker). No crosshair marks.",
-     "The MCM: subtitles on/off and size, Echo Altar voice volume, screen shake and the rest.",
-     "<b>Keybinds</b> (Nov 28): the Curse's keys (perk, Thu'um, leave and bond at the altar, the Codex, the party) and Skyrim's controls, keyboard & mouse and controller, every one rebindable. Keyboard & mouse and controller switch by which you really use (a controller left on the desk doesn't take over).",
-     "The Tablet weapon's uses: its name and uses over a thin bar in its rarity colour, left of the magicka bar."
+     "The MCM: only The Curse of Alduin's is shown (the others hidden); its pages current - Start Here, Gameplay, View & Effects, Controls.",
+     "<b>Keybinds</b> (Nov 28): the Curse's keys (perk, Thu'um, leave and bond at the altar, the Codex, the party) and Skyrim's controls, keyboard & mouse and controller, every one rebindable. Keyboard & mouse and controller switch by which you really use (a controller left on the desk doesn't take over). Keyboard: dodge on Left Ctrl, sneak on C.",
+     "The Tablet weapon's uses: its name and uses over a thin bar in its rarity colour, left of the magicka bar.",
+     "Waiting runs Skyrim's own clock to the hour you choose (stopping at dusk). Your essence in its blue look on the HUD, the altar and the ring; the kills' essence flies in blue. The save's loading bar fills as it loads. The party page: trials, a records grid, your name from your saves."
     ]
    ],
    [

@@ -888,5 +888,158 @@
     "done": "Approved; in the game since 168adac."
    }
   ]
+ },
+ {
+  "build": "Your test of f922230 (Nov 28) - built as 10b1084",
+  "date": "2026-11-28",
+  "notes": [
+   {
+    "when": "2026-11-28 13:10",
+    "where": "test/hd_banner, hd_night, ld_menuload, ld_menusettings, ui_bars, ui_cursor, ui_font, ui_tally, ui_shade, ui_compass, ld_continue, ld_menuparty, ui_essence",
+    "note": "",
+    "choice": "pass",
+    "done": "Marked done."
+   },
+   {
+    "when": "2026-11-28 13:08",
+    "where": "test/ld_continue",
+    "note": "It works and looks good but the loading bar is full from the beginning instead of filling up then when its full it loads into the game.",
+    "choice": "pass",
+    "done": "The bar fills as the save loads and runs to full once the world is in."
+   },
+   {
+    "when": "2026-11-28 13:22",
+    "where": "test/ui_essence",
+    "note": "the motes flying in are gold instead of blue and in the echo alter and menu selection UI the cursed essence balance should use that same blue UI look.",
+    "choice": "pass",
+    "done": "Blue motes and pops; the blue essence look in the altar and over the ring."
+   },
+   {
+    "when": "2026-11-28 12:55",
+    "where": "test/mn_prompts (fail)",
+    "note": "",
+    "choice": "fail",
+    "done": "Back to building - asked where the prompts still show."
+   },
+   {
+    "when": "2026-11-28 13:10",
+    "where": "test/nov27_small (fail)",
+    "note": "",
+    "choice": "fail",
+    "done": "Back to building - asked which part failed."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "test/mv_slide (fail) + chat",
+    "note": "In the first clip attached, you can see me trying to test the movement from slide from a sprint, and it still does not work. Maybe it's because we have the other movement mods installed ... I kind of want to remove any unnecessary or extra mods that aren't being used directly from our mod.",
+    "choice": "List in workshop, I tick",
+    "done": "The clip's log: the crouch never reached the game. Every mod listed in Now > Mods: keep or take out."
+   },
+   {
+    "when": "2026-11-28 12:52",
+    "where": "test/ui_menus (fail)",
+    "note": "Clicking on the options on controller or with the mouse doesnt do anything and when i click X with that menu upen it opens Edge's UI inventory.",
+    "choice": "Build ours now",
+    "done": "The ring wholly ours (its keys, the mouse, opening each menu); our journal and Inventory; Edge UI taken out."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/party page",
+    "note": "no change with the party menu, stats, the records ... headshots shouldn't be on there. Should be trials completed ... remove last night ... like prisoner, and then you in parentheses, needs to auto update with active saves.",
+    "choice": "",
+    "done": "TRIALS in the table, LAST NIGHT gone, the records a grid, your name from your saves."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/character creation",
+    "note": "when I hit R2 or left 2 ... it still brings up the hidden tabs ... presets, and the face morphing. I only want to keep the camera position tab.",
+    "choice": "",
+    "done": "Presets and Sculpt taken out of RaceMenu's modes."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/underwear",
+    "note": "my female character models are poking through the underwear a bit when sprinting and walking ... there's a gap in between my character's bra and the actual player model. It needs to be flush without poking through.",
+    "choice": "Fitted cloth",
+    "done": "The underwear made again, fitted (see Underwear fitted)."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/quest border",
+    "note": "I also want the quest border to look a lot cleaner than just a gradient black oval.",
+    "choice": "Show me previews first",
+    "done": "Three previews in the In-game UI tab."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/compass",
+    "note": "Echo Altar and Tablet icons don't move smoothly ... should display the actual Skyrim map icons ... All of the enemy icons are at like 3 FPS ... The Echo Altars icon ... should be the shrine logo ... the Tablet of Mysteries should be a tablet logo on the compass and the map.",
+    "choice": "",
+    "done": "Smooth every frame; the map's icons; the shrine and the slab, and the Tablet's icon on the world map."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/Tab ring",
+    "note": "when I hit circle, I can't go into my magic menu, items, or skills, or the map. But when I hit circle and then I click X, it brings up the Edges UI inventory, which I don't want in the game anymore.",
+    "choice": "Build ours now",
+    "done": "See the ring, journal and Inventory."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/MCM",
+    "note": "make the Curse of Alduin mod configuration menu up to date ... I only want that mod configuration menu to show up ... the other menus like immersive creatures or diverse dragons, I don't want to be visible.",
+    "choice": "Hide the others now",
+    "done": "Ours only, its pages current."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/journal",
+    "note": "I also still see Edge's UI's quests, general stats, and system settings when I click start.",
+    "choice": "Build ours now",
+    "done": "Our journal: Quests, Stats, System."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/Echo Altar (fail)",
+    "note": "the character class picture is stretched ... the icons for the kit, weapons, the armory, and the bruise, as well as the trial icons, need to be enhanced and polished ... an extra black bar past the orange border ... The orange square to select the trial does not look right.",
+    "choice": "Ember frame",
+    "done": "The painting at its shape, no bar, the ember frame, carved icons."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/keyboard",
+    "note": "the gameplay works with my PS5 controller, but it doesn't work when I use my laptop's keyboard and trackpad.",
+    "choice": "Nothing responds; controller connected",
+    "done": "The dodge moved off sprint (Left Ctrl); a key log to find the rest."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/wait",
+    "note": "when I tried to rest to 9 p.m., it reverses the wait instead of just waiting until 9 p.m.",
+    "choice": "",
+    "done": "Skyrim's own clock runs the wait."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/quality",
+    "note": "I think the UFL screen quality needs to be better, and the night countdown for the numbers needs to be higher quality as well. The textures look blurry. The night tally marker has a hard line on the top and bottom.",
+    "choice": "The HUD and the Echo Altar",
+    "done": "Sharp digits and glows, finer pointed tallies, carved altar icons."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/class",
+    "note": "when my character died and went back to my save before I selected my class, it still thinks I have the summoner class selected, but I don't, and I can't reselect it.",
+    "choice": "Save after the gear",
+    "done": "The kit and set before the save; a load gives back what is missing."
+   },
+   {
+    "when": "2026-11-28 13:23",
+    "where": "chat/glider",
+    "note": "when I created a new character, my character started with the dragon glider in its inventory at the base level.",
+    "choice": "Move file + remove feature",
+    "done": "The test file moved aside and no longer read."
+   }
+  ]
  }
 ]
