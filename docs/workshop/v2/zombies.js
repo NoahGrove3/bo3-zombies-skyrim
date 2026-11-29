@@ -254,7 +254,7 @@ function plrActs(key, style, show) {
 function plrPose(z, t, acts, info) {
   const sd = z.side.rua, sl = z.side.lua;
   let ru = new THREE.Vector3(sd * 0.25, 0.35, -1), rf = new THREE.Vector3(sd * 0.1, 1, -0.25), lu = new THREE.Vector3(sl * 0.2, 0.05, -1), lf = new THREE.Vector3(sl * 0.15, 0.4, -0.9);
-  let twist = 0, bend = 0.04 * Math.sin(t * 1.3), lean = 0;
+  let twist = 0, bend = 0.04 * Math.sin(t * 1.3), lean = 0, kneel = 0;
   const L = (a, b, k) => a.clone().normalize().lerp(b.clone().normalize(), Math.max(0, Math.min(1, k)));
   for (const a of acts) {
     const u = t - a.t;
@@ -275,6 +275,45 @@ function plrPose(z, t, acts, info) {
       const w = sm((u + 0.12) / 0.12), kick = Math.exp(-Math.max(0, u) * 9) * (u > 0 ? 1 : 0);
       ru = L(ru, new THREE.Vector3(sd * 0.12, 1, 0.12 + 0.2 * kick), w * back); rf = L(rf, new THREE.Vector3(sd * 0.05, 1, 0.1 + 0.25 * kick), w * back);
       lean = -0.06 * kick;
+    } else if (a.k === 'thrust' || a.k === 'punch') {   // (Nov 29, the Movesets tab's fighting styles) straight out ahead
+      const sp = a.k === 'punch' ? 0.07 : 0.1, w = sm((u + 0.12) / 0.12), s2 = sm(u / sp);
+      ru = L(ru, L(new THREE.Vector3(sd * 0.35, -0.5, -0.1), new THREE.Vector3(sd * 0.05, 1, 0.08), s2), w * back);
+      rf = L(rf, L(new THREE.Vector3(sd * 0.1, 0.3, 0.9), new THREE.Vector3(0, 1, 0.02), s2), w * back);
+      twist = (0.25 * (1 - s2) - 0.2 * s2) * w * back; lean = 0.12 * s2 * w * back;
+    } else if (a.k === 'overhead') {   // up over the head and down in front
+      const w = sm((u + 0.16) / 0.16), s2 = sm(u / 0.13);
+      ru = L(ru, L(new THREE.Vector3(sd * 0.1, -0.1, 1), new THREE.Vector3(sd * 0.05, 1, -0.6), s2), w * back);
+      rf = L(rf, L(new THREE.Vector3(0, -0.6, 0.8), new THREE.Vector3(0, 1, -0.4), s2), w * back);
+      lu = L(lu, L(new THREE.Vector3(-sl * 0.05, -0.1, 1), new THREE.Vector3(-sl * 0.15, 1, -0.5), s2), w * back * 0.7);
+      bend = -0.3 * s2 * w * back;
+    } else if (a.k === 'backhand') {   // the swing the other way
+      const w = sm((u + 0.12) / 0.12), s2 = sm(u / 0.12);
+      ru = L(ru, L(new THREE.Vector3(-sd * 0.45, 0.95, -0.1), new THREE.Vector3(sd * 0.95, -0.1, 0.25), s2), w * back);
+      rf = L(rf, L(new THREE.Vector3(-sd * 0.6, 0.8, 0), new THREE.Vector3(sd * 0.3, -0.1, 1), s2), w * back);
+      twist = (-0.45 * (1 - s2) + 0.5 * s2) * w * back;
+    } else if (a.k === 'spin') {   // a full turning sweep, arms out
+      const w = sm((u + 0.1) / 0.1), s2 = sm(u / 0.3);
+      ru = L(ru, new THREE.Vector3(sd * 0.95, 0.3, 0.05), w * back); rf = L(rf, new THREE.Vector3(sd * 0.6, 0.8, 0), w * back);
+      lu = L(lu, new THREE.Vector3(sl * 0.9, -0.2, 0), w * back * 0.8);
+      twist = (0.9 - 1.8 * s2) * w * back;
+    } else if (a.k === 'draw') {   // a bow drawn and loosed
+      const w = sm((u + 0.2) / 0.2), rel = u > 0.35 ? sm((u - 0.35) / 0.06) : 0;
+      lu = L(lu, new THREE.Vector3(sl * 0.05, 1, 0.08), w * back); lf = L(lf, new THREE.Vector3(0, 1, 0.05), w * back);
+      ru = L(ru, L(new THREE.Vector3(sd * 0.7, -0.4, 0.15), new THREE.Vector3(sd * 0.9, -0.2, 0.25), rel), w * back); rf = L(rf, new THREE.Vector3(-sd * 0.9, 0.35, 0), w * back);
+      twist = 0.35 * w * back;
+    } else if (a.k === 'raise') {   // both hands raised high
+      const w = sm((u + 0.25) / 0.25);
+      ru = L(ru, new THREE.Vector3(sd * 0.25, 0.25, 1), w * back); rf = L(rf, new THREE.Vector3(sd * 0.1, 0.1, 1), w * back);
+      lu = L(lu, new THREE.Vector3(sl * 0.25, 0.25, 1), w * back); lf = L(lf, new THREE.Vector3(sl * 0.1, 0.1, 1), w * back);
+      lean = -0.15 * w * back;
+    } else if (a.k === 'shout') {   // the Thu'um: drawn back, then thrown forward
+      const w = sm((u + 0.2) / 0.2), s2 = sm(u / 0.1);
+      ru = L(ru, new THREE.Vector3(sd * 0.55, -0.45, -0.6), w * back); lu = L(lu, new THREE.Vector3(sl * 0.55, -0.45, -0.6), w * back);
+      lean = (-0.2 * (1 - s2) + 0.22 * s2) * w * back;
+    } else if (a.k === 'kneel') {   // down on one knee, a hand on the ground
+      const w = sm((u + 0.3) / 0.3);
+      kneel = Math.max(kneel, w * back);
+      lu = L(lu, new THREE.Vector3(sl * 0.2, 0.6, -0.8), w * back); bend = Math.min(bend, -0.25 * w * back);
     } else if (a.k === 'throw') {
       const w = sm((u + 0.12) / 0.12), s2 = sm(u / 0.12);
       ru = L(ru, L(new THREE.Vector3(sd * 0.4, -0.75, 0.6), new THREE.Vector3(sd * 0.1, 1, 0.1), s2), w * back);
@@ -284,7 +323,7 @@ function plrPose(z, t, acts, info) {
   }
   zRot(z, 'spine', ZZ, twist * 0.5); zRot(z, 'spine1', ZZ, twist * 0.5); zRot(z, 'spine', ZX, bend + lean);
   zAim(z, 'rua', ru); zAim(z, 'rfa', rf, 0.9); zAim(z, 'lua', lu); zAim(z, 'lfa', lf, 0.9);
-  zRot(z, 'lthigh', ZX, 0.08); zRot(z, 'rthigh', ZX, -0.05); zRot(z, 'lcalf', ZX, -0.1); zRot(z, 'rcalf', ZX, -0.1);
+  zRot(z, 'lthigh', ZX, 0.08 - 1.2 * kneel); zRot(z, 'rthigh', ZX, -0.05 + 0.25 * kneel); zRot(z, 'lcalf', ZX, -0.1 + 1.3 * kneel); zRot(z, 'rcalf', ZX, -0.1 + 1.9 * kneel);
   zApply(z);
-  z.holder.position.copy(info.home); z.holder.rotation.y = info.face;
+  z.holder.position.copy(info.home); z.holder.position.y -= 34 * kneel; z.holder.rotation.y = info.face;
 }

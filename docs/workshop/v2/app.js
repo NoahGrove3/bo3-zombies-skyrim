@@ -395,13 +395,8 @@ function paintWeapons(full) {
   } else if (wTab === 'light') {
     drawLight();
   } else if (wTab === 'movesets') {
-    // (Noah, Nov 28: "let's do the animation keyed by code for all the new weapon types and polish the base Skyrim ones")
-    const M = D.movesets, st = { todo: 'To make', doing: 'Being made', review: 'Yours to review', done: 'In the game' };
-    box.innerHTML = `<p class="hint">${esc(M.about)}</p>
-<h3 class="sub">How each set is made</h3><ol class="steps">${M.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-<h3 class="sub">Every set's animations</h3><p class="hint">${esc(M.clipsAbout)}</p><div class="chips">${M.clips.map(c => `<span class="chip" aria-pressed="false" title="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
-${M.groups.map(([g, rows]) => `<h3 class="sub">${esc(g)}</h3><div class="mvtab">${rows.map(r => `<div class="mvrow"><b>${esc(r.name)}</b><span class="pill st-${r.st === 'done' ? 'done' : r.st === 'todo' ? 'idea' : 'ready'}">${esc(st[r.st] || r.st)}</span><span class="muted">${esc(r.note)}</span></div>`).join('')}</div>`).join('')}
-<h3 class="sub">Where it stands</h3><p>${esc(M.now)}</p>`;
+    if (full) drawMovesets(); else paintMovesets();
+  } else if (wTab === 'tablet') {
     if (full) drawTablet(); else paintTablet();
   } else {
     box.innerHTML = `<p class="hint">The Test Range: a place in the game where each new effect plays on dummies, one labelled step at a time, so you can record it with NVIDIA. Your clips come from your Videos folder into this page, next to what they show. It comes once the element kits are picked.</p>
@@ -444,6 +439,66 @@ function paintLight() {
   const p = DB.get('lightsrc', 'pick') || {};
   $$('[data-lsrc]', box).forEach(a => { const on = p.pick === a.dataset.lsrc; a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this light'; });
   const n = $('#lnote'); if (n && document.activeElement !== n) n.value = p.note || '';
+}
+// ---- the Movesets tab (Noah, Nov 29: "include the echo alter freeing animations with new options to choose. The tablet animations as it
+// has currently. ... previews and options of what each weapon fighting style and attack animations they could have. for the class weapons,
+// tablet, wonders and normal skyrim weapons"): each played on you, the dead in front of you; click a design to watch it, then Use it
+const MVV = {};
+function mvBlock(id, name, cls, key, opts, sub) {
+  return `<div class="abcol mvst" data-mvs="${esc(id)}" data-cls="${esc(cls)}" data-key="${esc(key || '')}"><div class="classhead"><h4 style="font-size:17px">${esc(name)}</h4>${sub ? `<span>${esc(sub)}</span>` : ''}</div>
+<div class="cvw"><canvas aria-label="${esc(name)}, playing"></canvas></div>
+<div class="mvopts">${opts.map(o => `<button class="mvopt" data-sty="${esc(o.id)}"><b>${esc(o.name)}</b><span>${esc(o.what)}</span></button>`).join('')}</div>
+<div class="row"><button class="btn pass" data-mvuse="${esc(id)}" aria-pressed="false">Use this</button><span class="saved"></span></div>
+<textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(name)}"></textarea></div>`;
+}
+function mvOpts(id) { if (id === 'altar') return D.altarfree; for (const g of D.movestyles) for (const it of g.items) if (it.id === id) return it.styles; return []; }
+function mvStart(col) {
+  if (!GL.ok || col.__v) return;
+  const v = actionView($('canvas', col)); VIEWS.push(v); col.__v = v; MVV[col.dataset.mvs] = v;
+  v.setPlayer(col.dataset.cls, col.dataset.key || null, 'o1');
+  const p = DB.get('mvpick', col.dataset.mvs) || {}, opts = mvOpts(col.dataset.mvs), o = opts.find(x => x.id === p.pick) || opts[0];
+  mvPlay(col, o.id);
+}
+function mvPlay(col, sid) {
+  const o = mvOpts(col.dataset.mvs).find(x => x.id === sid); if (!o || !col.__v) return;
+  col.__v.script(o.acts, col.dataset.mvs === 'altar' ? 'holy' : 'fire');
+  $$('.mvopt', col).forEach(b => b.classList.toggle('playing', b.dataset.sty === sid)); col.dataset.showing = sid;
+}
+function drawMovesets() {
+  clearViews();
+  const box = $('#wbody'), M = D.movesets, st = { todo: 'To make', doing: 'Being made', review: 'Yours to review', done: 'In the game' };
+  box.innerHTML = `<p class="hint">How you move: freeing an altar, the Tablet's roll, and how every weapon fights - Skyrim's own three-swing chains (your pick: no MCO) and a heavy. Click a design to watch it played, then Use it; what you pick is keyed into our own animation files for the game.</p>
+<h3 class="sub">1. Freeing an Echo Altar</h3><p class="hint">What you do at the moment an altar's curse breaks. New - pick one.</p>
+<div class="abgrid one">${mvBlock('altar', 'Freeing an altar', 'summoner', 'cw_staff', D.altarfree, 'Played with the Summoner')}</div>
+<h3 class="sub">2. The Tablet's roll</h3><p class="hint">As it is now: your pick, the Storm, rolls the lineup's own weapons. The four rolls are here to compare; the pick is in Tablet lineup too.</p>
+<div class="chips" id="mvrollrar">${['rare', 'epic', 'legendary'].map(r => `<button class="chip" data-rr="${r}" aria-pressed="${r === rollRar}"><span class="dot" style="background:${RCOL[r]}"></span>${RNAME[r]} win</button>`).join('')}</div>
+<div class="wgrid">${D.rolls.map(r => `<article class="wcard" data-roll="${r.id}"><canvas aria-label="${esc(r.name)}, playing"></canvas><div class="wb"><h4>${esc(r.name)}</h4><p>${esc(r.about)}</p><div class="row"><button class="btn pass" data-rpick="${r.id}" aria-pressed="false">Pick this roll</button></div></div></article>`).join('')}</div>
+<h3 class="sub">3. How each weapon fights</h3><p class="hint">Open a group to watch its weapons. Each has two or three styles; the light chain then the heavy.</p>
+${D.movestyles.map((g, gi) => `<details class="cat mvgrp" data-g="${gi}"${gi === 0 ? ' open' : ''}><summary><h4>${esc(g.group)}</h4><span class="meta">${g.items.length} weapons</span></summary><div class="body"><div class="abgrid">${g.items.map(it => mvBlock(it.id, it.name, it.cls, it.key, it.styles)).join('')}</div></div></details>`).join('')}
+<details class="more"><summary>How our animations are made (the plan, every set's clips)</summary><p class="hint">${esc(M.about)}</p><ol class="steps">${M.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+<p class="hint">${esc(M.clipsAbout)}</p><div class="chips">${M.clips.map(c => `<span class="chip" aria-pressed="false" title="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
+${M.groups.map(([g, rows]) => `<h4>${esc(g)}</h4><div class="mvtab">${rows.map(r => `<div class="mvrow"><b>${esc(r.name)}</b><span class="pill st-${r.st === 'done' ? 'done' : r.st === 'todo' ? 'idea' : 'ready'}">${esc(st[r.st] || r.st)}</span><span class="muted">${esc(r.note)}</span></div>`).join('')}</div>`).join('')}<p>${esc(M.now)}</p></details>`;
+  mvStart($('[data-mvs="altar"]', box));
+  $$('.mvgrp', box).forEach(d => { const go = () => $$('.mvst', d).forEach(mvStart); if (d.open) go(); d.addEventListener('toggle', () => { if (d.open) go(); }); });
+  if (GL.ok) $$('.wcard[data-roll]', box).forEach(a => { const v = rollView($('canvas', a), a.dataset.roll, tabLineup().map(w => ({ key: 'tab_' + w.id, rar: rarOf(w.id) }))); v.setRarity(rollRar); VIEWS.push(v); a.__v = v; });
+  box.onclick = async e => {
+    const o = e.target.closest('button[data-sty]'); if (o) { const col = o.closest('[data-mvs]'); mvStart(col); mvPlay(col, o.dataset.sty); return; }
+    const u = e.target.closest('button[data-mvuse]'); if (u) { const col = u.closest('[data-mvs]'), prev = DB.get('mvpick', col.dataset.mvs) || {}, sid = col.dataset.showing || mvOpts(col.dataset.mvs)[0].id;
+      await saveTo('mvpick', col.dataset.mvs, { pick: prev.pick === sid ? '' : sid, note: $('textarea', col).value.slice(0, 2000) }, $('.saved', col)); paintMovesets(); return; }
+    const rr = e.target.closest('#mvrollrar button[data-rr]'); if (rr) { rollRar = rr.dataset.rr; $$('#mvrollrar .chip').forEach(c => c.setAttribute('aria-pressed', String(c === rr))); $$('.wcard[data-roll]', box).forEach(a => a.__v && a.__v.setRarity(rollRar)); return; }
+    const rp = e.target.closest('button[data-rpick]'); if (rp) { const prev = DB.get('tabroll', 'pick') || {}; await saveTo('tabroll', 'pick', Object.assign({}, prev, { pick: prev.pick === rp.dataset.rpick ? '' : rp.dataset.rpick }), null); paintMovesets(); }
+  };
+  box.onchange = async e => { if (e.target.tagName !== 'TEXTAREA') return; const col = e.target.closest('[data-mvs]'); if (!col) return; const prev = DB.get('mvpick', col.dataset.mvs) || {};
+    await saveTo('mvpick', col.dataset.mvs, { pick: prev.pick || '', note: e.target.value.slice(0, 2000) }, $('.saved', col)); };
+  paintMovesets();
+}
+function paintMovesets() {
+  const box = $('#wbody'); if (!box || wTab !== 'movesets') return;
+  $$('[data-mvs]', box).forEach(col => { const p = DB.get('mvpick', col.dataset.mvs) || {}; $$('.mvopt', col).forEach(b => b.setAttribute('aria-pressed', String(p.pick === b.dataset.sty)));
+    const ub = $('button[data-mvuse]', col); ub.setAttribute('aria-pressed', String(!!p.pick)); ub.textContent = p.pick ? 'Your pick: ' + ((mvOpts(col.dataset.mvs).find(x => x.id === p.pick) || {}).name || '') : 'Use this';
+    const ta = $('textarea', col); if (document.activeElement !== ta) ta.value = p.note || ''; });
+  const rp = (DB.get('tabroll', 'pick') || {}).pick;
+  $$('.wcard[data-roll]', box).forEach(a => { const on = rp === a.dataset.roll; a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this roll'; });
 }
 let curCls = null;
 function drawClass(id) {
@@ -1079,7 +1134,9 @@ function drawLore() {
   const qa = list => list && list.length ? `<div class="qa">${list.map(x => `<details><summary>${esc(x.q)}</summary>${x.a.map(t => `<p>${esc(t)}</p>`).join('')}</details>`).join('')}</div>` : '';
   el.innerHTML = `<h2 class="sec">Lore</h2>
 <p class="lead">The story of The Curse of Alduin, its trials and its hidden quests, as the mod tells it now: read from the game's own text and Felldir's ${D.lore.reduce((n, c) => n + (c.qa || []).reduce((m, x) => m + x.a.length, 0), 0)} lines. Approve a chapter, or mark what to change with a note - fixes where it contradicts Skyrim are welcome.</p>
-<nav class="lnav">${D.lore.map(c => `<a href="#lore" data-lj="${c.id}">${esc(c.title)}</a>`).join('')}</nav>
+<nav class="lnav"><a href="#lore" data-lj="puzzles">The puzzle trials (new)</a>${D.lore.map(c => `<a href="#lore" data-lj="${c.id}">${esc(c.title)}</a>`).join('')}</nav>
+<article class="lchap" id="lore-puzzles"><h3>The puzzle trials</h3><p class="llead">Your note (Nov 29): one more trial at every Echo Altar, a puzzle with nothing to kill, each altar's its own. Two designs for each city, from its own place and story - pick one for each (or say what to change); the night's dead leave you alone while you solve it.</p>
+<div class="pzgrid">${(D.puzzles || []).map(z => `<div class="pzcity" data-pz="${esc(z.city)}"><h4>${esc(z.city)}</h4>${z.opts.map(o => `<button class="mvopt" data-pzo="${o.id}"><b>${esc(o.name)}</b><span>${esc(o.how)}</span></button>`).join('')}<textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(z.city)}'s puzzle"></textarea><span class="saved"></span></div>`).join('')}</div></article>
 ${D.lore.map(c => `<article class="lchap" id="lore-${c.id}" data-lid="${c.id}"><h3>${esc(c.title)}</h3><p class="llead">${esc(c.lead)}</p>
 ${(c.items || []).length ? `<div class="litems">${c.items.map(i => `<div class="litem"><b>${esc(i.t)}</b>${i.s ? `<span class="lbl">${esc(i.s)}</span>` : ''}<p>${esc(i.d)}</p></div>`).join('')}</div>` : ''}
 ${(c.eggs || []).map(g => `<div class="legg"><h4>${esc(g.t)} <span class="lbl">${esc(g.cls)}</span></h4>${g.open ? `<p class="lopen">"${esc(g.open)}"</p>` : ''}<ol>${g.steps.map(st => `<li><b>${esc(st.t)}</b> - ${esc(st.d)}${st.hint ? `<small>Felldir: "${esc(st.hint)}"</small>` : ''}</li>`).join('')}</ol><p class="muted">Reward: ${esc(g.reward)}</p>${g.whispers.length ? `<details><summary>Felldir's whispers for it (${g.whispers.length})</summary>${g.whispers.map(w => `<p>${esc(w)}</p>`).join('')}</details>` : ''}</div>`).join('')}
@@ -1088,15 +1145,20 @@ ${c.qa && c.qa.length ? `<h4 class="lq">Felldir, asked</h4>${qa(c.qa)}` : ''}
 <textarea rows="2" placeholder="What to change in this chapter (optional)" aria-label="Note on ${esc(c.title)}"></textarea></article>`).join('')}`;
   el.onclick = async e => {
     const j = e.target.closest('[data-lj]'); if (j) { e.preventDefault(); $('#lore-' + j.dataset.lj).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const pz = e.target.closest('button[data-pzo]');
+    if (pz) { const box = pz.closest('[data-pz]'), prev = DB.get('puzzle', box.dataset.pz) || {}; await saveTo('puzzle', box.dataset.pz, { pick: prev.pick === pz.dataset.pzo ? '' : pz.dataset.pzo, note: $('textarea', box).value.slice(0, 2000) }, $('.saved', box)); paintLore(); return; }
     const b = e.target.closest('button[data-lc]'); if (!b) return; const card = b.closest('[data-lid]'), prev = DB.get('lore', card.dataset.lid) || {};
     await saveTo('lore', card.dataset.lid, { choice: prev.choice === b.dataset.lc ? '' : b.dataset.lc, note: $('textarea', card).value.slice(0, 2000) }, $('.saved', card)); paintLore();
   };
-  el.onchange = async e => { if (e.target.tagName !== 'TEXTAREA') return; const card = e.target.closest('[data-lid]'), prev = DB.get('lore', card.dataset.lid) || {};
+  el.onchange = async e => { if (e.target.tagName !== 'TEXTAREA') return;
+    const pzb = e.target.closest('[data-pz]'); if (pzb) { const prev = DB.get('puzzle', pzb.dataset.pz) || {}; await saveTo('puzzle', pzb.dataset.pz, { pick: prev.pick || '', note: e.target.value.slice(0, 2000) }, $('.saved', pzb)); return; }
+    const card = e.target.closest('[data-lid]'), prev = DB.get('lore', card.dataset.lid) || {};
     await saveTo('lore', card.dataset.lid, { choice: prev.choice || '', note: e.target.value.slice(0, 2000) }, $('.saved', card)); };
   paintLore();
 }
 function paintLore() {
   if (!drawn.lore) return;
+  $$('[data-pz]').forEach(box => { const p = DB.get('puzzle', box.dataset.pz) || {}; $$('button[data-pzo]', box).forEach(b => b.setAttribute('aria-pressed', String(p.pick === b.dataset.pzo))); const ta = $('textarea', box); if (document.activeElement !== ta) ta.value = p.note || ''; });
   $$('[data-lid]').forEach(card => { const p = DB.get('lore', card.dataset.lid) || {}; $$('button[data-lc]', card).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.lc))); const ta = $('textarea', card); if (document.activeElement !== ta) ta.value = p.note || ''; });
 }
 function paintHistory() {
@@ -1117,8 +1179,10 @@ DB.watch('kits', () => { if (drawn.weapons && wTab === 'kits') paintKits(); });
 DB.watch('tabnew', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
 DB.watch('tablet', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
 DB.watch('tabrar', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
-DB.watch('tabroll', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
+DB.watch('tabroll', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); if (drawn.weapons && wTab === 'movesets') paintMovesets(); });
 DB.watch('lore', () => paintLore());
+DB.watch('puzzle', () => paintLore());
+DB.watch('mvpick', () => { if (drawn.weapons && wTab === 'movesets') paintMovesets(); });
 DB.watch('lightsrc', () => { if (drawn.weapons && wTab === 'light') paintLight(); });
 DB.watch('flasks', () => { if (drawn.weapons && wTab === 'flasks') paintFlasks(); });
 DB.watch('armourlook', () => { if (drawn.weapons && wTab === 'armour') paintArmour(); });

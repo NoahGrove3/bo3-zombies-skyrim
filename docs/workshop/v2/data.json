@@ -246,7 +246,8 @@
    "how": "Each class weapon at I, III and Legendary.",
    "look": "Glowing from every side, never a flat card.",
    "note": "",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Remade as \"Tiers told apart at a glance\" (Nov 29)."
   },
   {
    "id": "nov27_models",
@@ -748,7 +749,8 @@
    "how": "Tester's Kit: the wand at Tier I then II; the quarterstaff and rapier at Tier III then Ascend.",
    "look": "The wand's look changes from Tier I to II; the quarterstaff and rapier gain a second look at Ascend.",
    "note": "Last test (3edd0b7): \"it's the old preview selections ... the low quality 2D effects\". The aura the preview draws is now in the game on every look.",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Remade as \"Tiers told apart at a glance\" (Nov 29)."
   },
   {
    "id": "wd_soulmana",
@@ -1279,7 +1281,8 @@
    "how": "Win a weapon at the Tablet and use it.",
    "look": "The bar beside magicka, draining as you use it.",
    "note": "Your note (Nov 28): \"the tablet weapons usage meter doesnt match the rest of the UI so it stands out\"; your pick: \"A but make its placement lined up next to the health bar on the left side of the screen so to the left of the Magika bar\".",
-   "since": "f922230"
+   "since": "f922230",
+   "old": "Remade as \"The uses bar over the health bar\" (Nov 29)."
   },
   {
    "id": "st_crash27",
@@ -1489,7 +1492,8 @@
    "how": "Turn quickly near Riverwood's altar on a night; open the map.",
    "look": "Icons glide; the shrine on the altar, the slab on the Tablet, on both.",
    "note": "Your notes (Nov 28): \"don't move smoothly when looking around\"; \"should display the actual Skyrim map icons\"; \"All of the enemy icons are at like 3 FPS\"; \"The Echo Altars icon ... should be the shrine logo ... the Tablet of Mysteries should be a tablet logo on the compass and the map\".",
-   "since": "10b1084"
+   "since": "10b1084",
+   "old": "Remade as \"Compass: N, E, S, W only\" (Nov 29)."
   },
   {
    "id": "al_fix",
@@ -1646,7 +1650,8 @@
    "how": "Esc > QUESTS (or the journal key): scroll the list; put a quest on the compass; open a LORE page.",
    "look": "Sections, the page, the lore's text.",
    "note": "",
-   "since": "9296830"
+   "since": "9296830",
+   "old": "Remade as \"Quests: gold, centred, every description\" (Nov 29)."
   },
   {
    "id": "ui_stats2",
@@ -1735,9 +1740,164 @@
    "look": "The jump and landing play slow and smooth (about 1.6x slower). A stiff, frozen or broken pose means the game didn't take our file - send a clip.",
    "note": "",
    "since": "06f33da"
+  },
+  {
+   "id": "tb_storm2",
+   "sys": "tablet",
+   "t": "The Tablet rolls as the Storm",
+   "st": "ready",
+   "what": "Your pick: eight of the lineup's real weapons whirl up round the Tablet in a storm, each in its rarity's light, rising and falling as they circle; the last fifth the storm draws in and the won one settles at the front, where it's offered. The claws are out of the roll (your pick).",
+   "how": "Turn the Tablet at night, a few times.",
+   "look": "Real weapon models whirling round it in their colours (blue, purple, gold), never a claw; they shrink into the middle and the won one comes to the front.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "ui_death2",
+   "sys": "hud",
+   "t": "YOU DIED, then Respawn",
+   "st": "ready",
+   "what": "Your note: YOU DIED and Night X under it, fading in slowly and growing a little the whole time, an eerie toll as it comes up; the bar fills, then \"A / X or Left click to Respawn\" - a press loads your most recent save; nothing happens on its own.",
+   "how": "Alone, let the dead kill you.",
+   "look": "The toll; YOU DIED growing slowly with the night under it; the bar fills; only then the Respawn line; Left click (A on a pad) loads your last save.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "co_bleed2",
+   "sys": "hud",
+   "t": "Co-op: down, revive, dead",
+   "st": "ready",
+   "what": "Your note: down for 45 s on a bar draining green, yellow, then red; a friend reviving you holds it while they do (10 s, both of you see it fill; let go and it starts over); your friends see your bar and name over you from any range; empty, you're dead until the night ends, watching the others from behind; if everyone falls, every game loads the host's last dawn save.",
+   "how": "In a party with a friend, go down at night; have them revive you once, and once let it run out.",
+   "look": "Your bar draining green to red; their \"REVIVING\" bar and your \"IS REVIVING YOU\" bar filling together, the drain stopped; when it runs out you watch them until the night ends.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "ui_compass3",
+   "sys": "hud",
+   "t": "Compass: N, E, S, W only",
+   "st": "ready",
+   "what": "Your note: the NE / SE / SW / NW are gone; small ticks between.",
+   "how": "Look at the compass and turn round.",
+   "look": "Only N, E, S and W, and the quest and altar marks.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "ui_esspop",
+   "sys": "hud",
+   "t": "Essence over the head of the one killed",
+   "st": "ready",
+   "what": "Your note: what a kill gives pops up over its head in the essence's blue with the soul, rises a little and fades.",
+   "how": "Kill some of the dead at night.",
+   "look": "A blue \"+N\" with the turning soul over each one you kill.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "ui_brews5",
+   "sys": "hud",
+   "t": "Five brew slots, bottom left",
+   "st": "ready",
+   "what": "Your note: the limit is 5; your brews glow in their slots and the empty ones show as carved sockets after them, bottom left.",
+   "how": "Buy a brew or two at an altar.",
+   "look": "Five slots bottom left: yours filled, the rest empty sockets.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "ui_uses2",
+   "sys": "hud",
+   "t": "The uses bar over the health bar",
+   "st": "ready",
+   "what": "Your note: the Tablet weapon's uses bar centred over the health bar, as wide - its name left, uses right, in its rarity colour.",
+   "how": "Take a weapon from the Tablet.",
+   "look": "The bar sits just over your health bar, centred.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "ui_quests3",
+   "sys": "hud",
+   "t": "Quests: gold, centred, every description",
+   "st": "ready",
+   "what": "Your notes: gold, not orange; the list and the page each half of the window and the page centred; no compass line; no Lore; every Skyrim quest with its description (its newest journal entry) and objectives.",
+   "how": "Open the journal (J) on Quests; pick a few of Skyrim's quests.",
+   "look": "Gold headings, the two halves even, each quest's journal paragraph over its objectives, no Lore section.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "ui_system2",
+   "sys": "hud",
+   "t": "System: eight tiles",
+   "st": "ready",
+   "what": "Your note: not words stacked - eight tiles in two columns, each with its glyph, name and a line on what it does.",
+   "how": "Esc to the journal's System.",
+   "look": "Two columns of tiles; arrows or the mouse move between them; each still does what it did.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "ui_models",
+   "sys": "hud",
+   "t": "Item and spell models larger",
+   "st": "ready",
+   "what": "Your notes: no words under the model and the model much larger (every item, Skyrim's and every mod's, and every spell's): 1.7x the size it had.",
+   "how": "Open the Inventory and the Magic menu; look at a few weapons, armour and spells.",
+   "look": "The turning model much larger at the right. Tell me if it's too big, too small or covers the card.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "cw_tiers2",
+   "sys": "classes",
+   "t": "Tiers told apart at a glance",
+   "st": "ready",
+   "what": "Your note: less busy, and a bigger difference between the tiers. Each tier shows more of the look's own parts: I only light in the steel's faces, II and one clean line along the edges, III the whole look, Legendary the whole look and its second, brighter. The same in the game and in the workshop's ladders (pick your row there).",
+   "how": "Use a class weapon at Tier I, then upgrade it through Tier II, III and Legendary at the altar.",
+   "look": "Each tier clearly more than the last, as the ladder in Weapons > Class weapons shows.",
+   "note": "",
+   "since": "Nov 29"
+  },
+  {
+   "id": "cw_elder",
+   "sys": "classes",
+   "t": "The Elder Wand",
+   "st": "ready",
+   "what": "Your note: the Battle-mage's wand remade to look like the Elder Wand - dark knotted wood from Skyrim's Dragon Priest staff, a run of knots up its length, a bulb for a pommel, a fine point; its look fitted to it.",
+   "how": "Play the Battle-mage; draw the wand, first and third person.",
+   "look": "A long knotted wooden wand, not a dagger; the look sits on it.",
+   "note": "",
+   "since": "Nov 29"
   }
  ],
- "decisions": [],
+ "decisions": [
+  {
+   "id": "moremoves",
+   "sys": "classes",
+   "q": "You asked for 3 more elemental moves \"for all weapons abilities\": they're in for the four class weapons. Do you want three more for the wonders and the Tablet weapons too?",
+   "opts": [
+    {
+     "id": "yes",
+     "name": "Yes, all of them",
+     "about": "Three more designs for every wonder's and Tablet weapon's moves next build."
+    },
+    {
+     "id": "wonders",
+     "name": "The wonders only",
+     "about": ""
+    },
+    {
+     "id": "no",
+     "name": "No, the class weapons were what I meant",
+     "about": ""
+    }
+   ]
+  }
+ ],
  "decided": [
   {
    "when": "2026-11-29",
@@ -2285,17 +2445,62 @@
   }
  ],
  "latest": {
-  "build": "06f33da",
-  "when": "Nov 28 night",
-  "title": "No dodge; your mods out; our own animation files",
+  "build": "this build",
+  "when": "Nov 29",
+  "title": "Your doc notes: the UI, co-op, the Tablet's Storm, clearer tiers, the Elder Wand",
   "changes": [
-   "The dodge, slide strike and close call taken out: sprint any way, slide, and land into a slide.",
-   "The 21 mods you ticked switched off and moved to Data\\_to_delete (nothing deleted).",
-   "Our own animation files: a reader and writer for Skyrim's format, and a first test (the bow's jump, slowed).",
-   "Your five decisions applied: claws out of the Tablet, Skyrim's own combos, Sneak on C, the prompts passed, the Nov 27 fixes back to test."
+   "The death screen: YOU DIED and the night, slowly growing, an eerie toll; the bar fills, then A / X or Left click to Respawn loads your save.",
+   "Co-op: 45 s bleed-out bar (green, yellow, red), 10 s revive that holds it with a bar for both, names over the downed from any range, dead until the night ends.",
+   "The compass N, E, S, W only; essence pops over the head of each kill; five brew slots bottom left; the uses bar over the health bar.",
+   "Quests in gold with every Skyrim quest's description, no Lore; System as eight tiles; item and spell models 1.7x larger.",
+   "The Tablet rolls as the Storm with the lineup's real weapons; the claws are out.",
+   "Tiers told apart by the look's parts (I faces, II an edge line, III whole, Legendary layered), in the game and the doc; the Elder Wand.",
+   "New to pick: tier ladders, 36 elemental moves, five lights, altar-freeing and fighting styles, a puzzle per altar."
   ]
  },
+ "waiting": [
+  {
+   "tab": "weapons",
+   "sub": "classes",
+   "where": "Weapons > Class weapons",
+   "what": "Each class weapon's tier ladder",
+   "about": "Your note made them less busy and clearer: Base, I, II, III and Legendary side by side, three looks per weapon - pick a row for each of the four."
+  },
+  {
+   "tab": "weapons",
+   "sub": "classes",
+   "where": "Weapons > Class weapons, 3. Its own moves",
+   "what": "36 new elemental moves",
+   "about": "Three more for every Light, Heavy and Special, each bringing another element - watch them and Use any you want instead."
+  },
+  {
+   "tab": "weapons",
+   "sub": "light",
+   "where": "Weapons > Light source",
+   "what": "Your light: five to pick from",
+   "about": "Hip Lantern, Ember Wisp, Soul Cage, Rune Brand or Shrine Censer, in place of the Light Orb."
+  },
+  {
+   "tab": "weapons",
+   "sub": "movesets",
+   "where": "Weapons > Movesets",
+   "what": "Freeing an altar, and how every weapon fights",
+   "about": "Four ways to free an altar; two or three fighting styles for every class weapon, Tablet weapon, wonder and Skyrim weapon."
+  },
+  {
+   "tab": "lore",
+   "sub": "",
+   "where": "Lore > The puzzle trials",
+   "what": "A puzzle for each Echo Altar",
+   "about": "Two designs for each of the ten cities, nothing to kill: pick one each."
+  }
+ ],
  "builds": [
+  {
+   "sha": "75c6d96",
+   "when": "2026-11-28 23:39",
+   "what": "Your doc, Nov 29: the tiers told apart by the look's parts (I the faces' light, II and a line along the edges, III the whole look, Legendary its second over it), the same in the game and the workshop's ladders; the Elder Wand (knotted dark wood) as the Battle-mage's wand; 36 new elemental moves to pick from; five lights to carry; the Now tab named To-Do"
+  },
   {
    "sha": "f1a81f7",
    "when": "2026-11-28 23:20",
@@ -6430,6 +6635,126 @@
      "where": "chat/the doc",
      "note": "The NOW tab in the doc should only be a summary of the most recent update and changes made as well as the test list and decisions needed so nothing is assumed. The decisions youve made section in the NOW tab should also be in history. Reorganize the History Tab so everything is clean easy to access/navigate and doesnt miss any details. ... the systems tab should also hold the MODs keep or take out information and update the current mod stack and move taken out mods to the history tab.",
      "done": "Now: the latest update, the choices waiting, the tests. Systems: categories, every feature at its newest, Mods: keep or take out (your mod stack now), Being built next, with jump links. History: six parts with jump links - Decisions you've made, Picks round by round, Your notes, Old and remade features (16), Mods taken out (25), Builds."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/compass",
+     "note": "remove the NW SW NE SE from the compass so it should only be N, S, E, W.",
+     "done": "Only N, E, S and W now, small ticks between - in the game and the preview."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/death",
+     "note": "can you change the text to just YOU DIED and Night X under it and remove the hold to rise replace it with X/A or Left click to Respawn that pops up when the load bar is finished so when I click the action key it loads Me back to my most recent save. Make it fade in smoothly and slowly grow with an earie death sound effect that plays when the UI pops up.",
+     "done": "YOU DIED and Night X, fading in over 2 s and growing for 6 s; a new eerie toll (the Soul Cairn portal slowed far down, a soul trap under it); the bar fills in 5 s, then \"A / X or Left click to Respawn\" pops up; a press loads your most recent save; it never loads on its own."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/essence",
+     "note": "make them pop up above the head of the night enemy killed in the same blue theme for the cursed essence.",
+     "done": "Each kill's essence pops over its head in the essence's blue with the turning soul, rises and fades over 1.3 s."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/inv_new",
+     "note": "remove that text under the model and make the model much larger so it almost fills that bottom right space on the card. this should apply to all of skyrims and my mods items.",
+     "done": "The words under it are gone and every item's model is 1.7x larger (it's the game's own model of every item, Skyrim's and every mod's) - tell me if it needs to be bigger or smaller."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/j_quests",
+     "note": "Make the window text centered evenenly for both sides and make the text gold not orange. remove \"on the compass accept to take it off\" the quest window needs to include ALL of Skyrims quests, quest descriptions, main story or side quest, and everything base skyrim has on their quest menu to there isnt any missing information about the quests. also remove the Lore section since the echo alter and the book explain it.",
+     "done": "Gold throughout; the list and the page each half of the window, the page's title centred; the compass line removed; the Lore section removed; every quest Skyrim lists, with its description (its newest entry in your journal, read from Skyrim) and its objectives, by kind."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/j_system",
+     "note": "This window could look better instead of a bunch of words stacked on eachother.",
+     "done": "Eight tiles in two columns, each with a carved glyph, its name and what it does; Save says why when you can't."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/mag_new",
+     "note": "add animated magic models under the cards on the bottom right and make the model larger so it almost fills that bottom right space on the card. this should apply to all of skyrims and my mods magic. you are also missing some magic tabs like alteration and the other skyrim magic. make sure all the inventory screens contain access to ALL of Skyrims items magic weapons and armor so players can use my UI for a full skyrim playthrough along with my mod.",
+     "done": "Every spell's model 1.7x larger at the bottom right; every school shows (the tabs are read from the game, so Alteration, Illusion and the rest appear as you have spells in them); the inventory and magic read the game's own lists, so every Skyrim item, spell, weapon and armour is there. The preview shows all the tabs and an animated spell model."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/perks",
+     "note": "These look good but make sure the old brew empty and filled slots are where they are supposed to be on the bottom left of the screen. make the perk limit 5",
+     "done": "Five slots bottom left: your brews filled, the empty ones carved sockets after them; the perk limit is 5."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/weapon",
+     "note": "Since the perk slots are on the bottom left of the screen make this use bar centered above the healthbar.",
+     "done": "The Tablet weapon's uses bar is centred over the health bar, as wide."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "ui/co_bleed",
+     "note": "make it have the same fill bar as the death screen but reversed so it would start full and slowly drain starting green then yellow halfway through and red at the end and when the bar goes empty the player full dies until the current night ends or everyone else dies. The player would be spectating any alive players from 3rd person and if all players die they reload to the last save with the host when they respawn. Other players should be able to see a downed players bar as it driains from any range with their name above the bar. the bleed out time should be 45 seconds and take 10s to revive during the revive the bar drain should stop unless the other player cancels the revive or finishes the revive. both players should get a pop up that shows the revive 10s duration. like the bar fills up.",
+     "done": "All of it: 45 s bar draining green, yellow, red; dead until the night ends (no longer back at a trial), watching the living from behind them; a party wipe loads the last dawn save everywhere; friends see your bar and name from any range; 10 s revive that holds the drain, both of you seeing it fill; letting go starts it over."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "weapons/cwpick destruction",
+     "note": "Give me a new more improved wand model the Daedric wand - OURS just looks like a cool dagger not a magical wand. Can you make it look like the Elder Wand from harry potter.",
+     "done": "The wand remade as an Elder-Wand-like wand: dark knotted wood from Skyrim's Dragon Priest staff, a run of knots, a bulb pommel, a fine point; its look refitted."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "weapons/tierlook (all four classes)",
+     "note": "I want to make the all of the look animation options on our weapons not as overwhelming and busy to look at but a larger difference between how base - tier 1 - tier 2 - tier 3 - & Legendary animations look visually so its easier to identify the tiers visual changes. redesign all of the options.",
+     "done": "Redesigned: each tier shows more of one look's own parts - I faces only, II and one edge line, III the whole look, Legendary with its second - in the game and as ladders (Base to Legendary side by side) in Weapons > Class weapons; your old per-tier picks cleared for the new rows."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "weapons/tabroll",
+     "note": "Make sure this shows the actual weapon models from each rarity group when the roll animation is happening.",
+     "done": "The Storm (your pick) whirls eight of the lineup's real weapons in their rarity colours, in the game and the preview, the won one from the rarity won."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "chat/the doc",
+     "note": "can you also add 3 more awesome elemental & moves for all weapons abilities to choose from?",
+     "done": "36 new designs: three more for every class weapon's Light, Heavy and Special, each with another element. Whether the wonders and Tablet weapons get them too is a choice in To-Do."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "chat/the doc",
+     "note": "I also want to change the Light orb can you give me like 5 previews to choose from for players light source? could be a hip lantern or something else.",
+     "done": "Five in Weapons > Light source: Hip Lantern, Ember Wisp, Soul Cage, Rune Brand, Shrine Censer."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "chat/the doc",
+     "note": "I also want to add one more trial to the echo alter that doesnt require killing enemies it should be a puzzle of some sort unique to each echo alter.",
+     "done": "Two puzzle designs for each of the ten altars in Lore > The puzzle trials, to pick."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "chat/the doc",
+     "note": "For the new moveset tab can you make this include the echo alter freeing animations with new options to choose. The tablet animations as it has currently. The moveset tab should also have previews and options of what each weapon fighting style and attack animations they could have. for the class weapons, tablet, wonders and normal skyrim weapons.",
+     "done": "Movesets now: four ways to free an altar; the Tablet's four rolls; two or three fighting styles (Skyrim's three-swing chain and a heavy) for every class weapon, Tablet weapon, wonder and Skyrim weapon type, each played; the plan folded under them."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "chat/the doc",
+     "note": "The changes I make in the doc should also apply to the previews as well as in game so the doc and what's in game is on the same page after every update.",
+     "done": "Every note this round changed the game and its preview together; the tier ladders show the game's own look art."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "chat/the doc",
+     "note": "can you also organize and improve the way this part looks? (the build box at the top)",
+     "done": "A small card: On your PC, the build and date, one line, what's in it folded away, and links to what's left to test and the choices waiting."
+    },
+    {
+     "when": "2026-11-29 03:00",
+     "where": "chat/the doc",
+     "note": "Change the Now tab name to TO-DO",
+     "done": "Renamed To-Do."
     }
    ]
   },
@@ -14150,6 +14475,2665 @@
    ]
   }
  ],
+ "altarfree": [
+  {
+   "id": "kneel",
+   "name": "Kneel and Lay a Hand",
+   "what": "You go down on one knee before the altar and lay your hand on its stone; a pillar of gold light climbs out of it into the sky.",
+   "acts": [
+    {
+     "k": "act",
+     "a": "kneel",
+     "t": 0.2
+    },
+    {
+     "k": "fx",
+     "t": 1.1,
+     "role": "above",
+     "opt": "pillar",
+     "at": "front",
+     "size": 1.0,
+     "el": "holy"
+    },
+    {
+     "k": "fx",
+     "t": 1.3,
+     "role": "ground",
+     "opt": "rune",
+     "at": "front",
+     "size": 0.8,
+     "el": "holy"
+    }
+   ]
+  },
+  {
+   "id": "lift",
+   "name": "Lift the Curse",
+   "what": "You raise both hands and the curse is pulled up out of the altar as black smoke, then burns away gold.",
+   "acts": [
+    {
+     "k": "act",
+     "a": "raise",
+     "t": 0.2
+    },
+    {
+     "k": "fx",
+     "t": 0.6,
+     "role": "burst",
+     "opt": "nova",
+     "at": "front",
+     "size": 0.7,
+     "el": "shadowfire"
+    },
+    {
+     "k": "fx",
+     "t": 1.2,
+     "role": "above",
+     "opt": "pillar",
+     "at": "front",
+     "size": 0.9,
+     "el": "holy"
+    }
+   ]
+  },
+  {
+   "id": "shout",
+   "name": "Shout It Free",
+   "what": "You draw breath and Shout at the altar; the Thu'um cracks the curse off it in a ring of light.",
+   "acts": [
+    {
+     "k": "act",
+     "a": "shout",
+     "t": 0.2
+    },
+    {
+     "k": "fx",
+     "t": 0.45,
+     "role": "burst",
+     "opt": "nova",
+     "at": "front",
+     "size": 1.0,
+     "el": "wind"
+    },
+    {
+     "k": "fx",
+     "t": 0.6,
+     "role": "ground",
+     "opt": "wave",
+     "at": "front",
+     "size": 0.9,
+     "el": "holy"
+    }
+   ]
+  },
+  {
+   "id": "plunge",
+   "name": "Drive the Weapon In",
+   "what": "Your class weapon raised high and driven into the ground before the altar: runes race to it and it erupts in light.",
+   "acts": [
+    {
+     "k": "act",
+     "a": "overhead",
+     "t": 0.2
+    },
+    {
+     "k": "react",
+     "t": 0.34,
+     "who": "t0",
+     "r": "flinch"
+    },
+    {
+     "k": "fx",
+     "t": 0.5,
+     "role": "ground",
+     "opt": "rune",
+     "at": "front",
+     "size": 1.0,
+     "el": "holy"
+    },
+    {
+     "k": "fx",
+     "t": 1.0,
+     "role": "above",
+     "opt": "pillar",
+     "at": "front",
+     "size": 1.0,
+     "el": "holy"
+    }
+   ]
+  }
+ ],
+ "movestyles": [
+  {
+   "group": "Class weapons",
+   "items": [
+    {
+     "id": "cw_scythe",
+     "name": "The Alchemist's scythe",
+     "cls": "alchemist",
+     "key": "cls_dragonpriest_alch",
+     "styles": [
+      {
+       "id": "reaper",
+       "name": "Reaper",
+       "what": "Wide reaping sweeps: right, back left, then a full turn; the heavy brings the blade down over your head.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "harvester",
+       "name": "Harvester",
+       "what": "Low hooking cuts that pull the dead in: backhand, swing, swing; the heavy is a spinning reap.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "executioner",
+       "name": "Executioner",
+       "what": "Slow and heavy: two overhead chops and a sweep; the heavy a turning cut.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.0
+        },
+        {
+         "k": "react",
+         "t": 1.14,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.8
+        },
+        {
+         "k": "react",
+         "t": 1.94,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.35
+        },
+        {
+         "k": "react",
+         "t": 2.49,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cw_staff",
+     "name": "The Summoner's quarterstaff",
+     "cls": "summoner",
+     "key": "cw_staff",
+     "styles": [
+      {
+       "id": "monk",
+       "name": "Monk",
+       "what": "Both ends in turn: a swing, a backhand, a thrust of the butt; the heavy both heads driven down.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "whirl",
+       "name": "Whirlwind",
+       "what": "The staff kept turning: swing, spin, backhand; the heavy a full spin.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 1.55
+        },
+        {
+         "k": "react",
+         "t": 1.69,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "warden",
+       "name": "Warden",
+       "what": "Measured jabs and a sweep: thrust, thrust, swing; the heavy a crushing overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cw_wand",
+     "name": "The Battle-mage's Elder Wand",
+     "cls": "destruction",
+     "key": "cw_wand",
+     "styles": [
+      {
+       "id": "duelist",
+       "name": "Duelist",
+       "what": "A flick for every tap, the wand held out like a blade; the heavy held steady for the beam.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "conductor",
+       "name": "Conductor",
+       "what": "Wide sweeping casts as if conducting: swing, backhand, cast; the heavy raised overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "raise",
+         "t": 1.85
+        }
+       ]
+      },
+      {
+       "id": "gunslinger",
+       "name": "Quick-draw",
+       "what": "Short sharp jabs from the hip: punch, punch, thrust; the heavy a two-handed cast.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "punch",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "punch",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cw_rapier",
+     "name": "The Spellsword's rapier",
+     "cls": "spellsword",
+     "key": "cls_daedricrapier_ss_none",
+     "styles": [
+      {
+       "id": "fencer",
+       "name": "Fencer",
+       "what": "Thrusts from guard: thrust, thrust, a cutting swing; the heavy a lunge.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "dancer",
+       "name": "Blade Dancer",
+       "what": "Flowing cuts: swing, backhand, spin; the heavy a leaping overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "duelmaster",
+       "name": "Duel Master",
+       "what": "Feint and strike: backhand, thrust, thrust; the heavy a turning slash.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Tablet weapons",
+   "items": [
+    {
+     "id": "tab_pike",
+     "name": "Pikes (Wyrmspine, Eclipse)",
+     "cls": "summoner",
+     "key": "tab_wyrmspine",
+     "styles": [
+      {
+       "id": "phalanx",
+       "name": "Phalanx",
+       "what": "Long thrusts at reach: thrust, thrust, thrust; the heavy a sweeping arc.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "lancer",
+       "name": "Lancer",
+       "what": "A thrust, a sweep, a thrust; the heavy driven down overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tab_scythe",
+     "name": "Scythes (Silver Scythe, Wyrmtooth, Bonereaper, Bloodmoon)",
+     "cls": "alchemist",
+     "key": "tab_silverscythe",
+     "styles": [
+      {
+       "id": "reap",
+       "name": "Reaper",
+       "what": "As the Alchemist's: swing, backhand, spin; the heavy overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "scything",
+       "name": "Scything",
+       "what": "Low and wide: backhand, swing, backhand; the heavy a spin.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tab_rapier",
+     "name": "Rapier (Frostmourn)",
+     "cls": "spellsword",
+     "key": "tab_frostmourn",
+     "styles": [
+      {
+       "id": "fencer",
+       "name": "Fencer",
+       "what": "Thrust, thrust, swing; the heavy a lunge.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "slasher",
+       "name": "Slasher",
+       "what": "Swing, backhand, swing; the heavy a spin.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tab_mace",
+     "name": "Mace and halberd (Gravebell, Riverstone)",
+     "cls": "summoner",
+     "key": "tab_gravebell",
+     "styles": [
+      {
+       "id": "crusher",
+       "name": "Crusher",
+       "what": "Heavy blows: overhead, swing, overhead; the heavy a turning smash.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.0
+        },
+        {
+         "k": "react",
+         "t": 1.14,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.55
+        },
+        {
+         "k": "react",
+         "t": 1.69,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.35
+        },
+        {
+         "k": "react",
+         "t": 2.49,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "bellringer",
+       "name": "Bell-ringer",
+       "what": "Swing, backhand, swing; the heavy brought down overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tab_staff",
+     "name": "Quarterstaff (Lanternwick)",
+     "cls": "summoner",
+     "key": "tab_lanternwick",
+     "styles": [
+      {
+       "id": "monk",
+       "name": "Monk",
+       "what": "As the Summoner's: swing, backhand, thrust; the heavy overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "whirl",
+       "name": "Whirlwind",
+       "what": "Swing, spin, backhand; the heavy a spin.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 1.55
+        },
+        {
+         "k": "react",
+         "t": 1.69,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Wonders",
+   "items": [
+    {
+     "id": "wd_soulcaller",
+     "name": "The Soulcaller's Staff",
+     "cls": "summoner",
+     "key": "soulcaller",
+     "styles": [
+      {
+       "id": "caller",
+       "name": "Caller",
+       "what": "The staff raised to call, then swung: cast, swing, cast; the heavy both hands raised for the beam.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "raise",
+         "t": 1.85
+        }
+       ]
+      },
+      {
+       "id": "shepherd",
+       "name": "Shepherd",
+       "what": "Sweeping the dead aside: swing, backhand, thrust; the heavy overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wd_javelin",
+     "name": "The Wyrmspine Javelin",
+     "cls": "spellsword",
+     "key": "javelin",
+     "styles": [
+      {
+       "id": "hunter",
+       "name": "Hunter",
+       "what": "Thrust, thrust, then thrown: the javelin flies and comes back.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "throw",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "throw",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "skirmisher",
+       "name": "Skirmisher",
+       "what": "Swing, thrust, throw; the heavy a spinning throw.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "throw",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wd_mutagen",
+     "name": "The Mutagen Staff",
+     "cls": "alchemist",
+     "key": "flaskweap_philosopher",
+     "styles": [
+      {
+       "id": "brewer",
+       "name": "Brewer",
+       "what": "Flasks thrown overhand: throw, throw, swing; the heavy a slam.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "throw",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "throw",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "striker",
+       "name": "Striker",
+       "what": "Struck like a mace: swing, backhand, overhead; the heavy a thrown flask.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "throw",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wd_slayer",
+     "name": "The Dragon Slayer",
+     "cls": "spellsword",
+     "key": "cls_dragonslayer_slayer",
+     "styles": [
+      {
+       "id": "cleaver",
+       "name": "Cleaver",
+       "what": "Two-handed: overhead, swing, spin; the heavy a leaping overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.0
+        },
+        {
+         "k": "react",
+         "t": 1.14,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.55
+        },
+        {
+         "k": "react",
+         "t": 1.69,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 2.35
+        },
+        {
+         "k": "react",
+         "t": 2.49,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "juggernaut",
+       "name": "Juggernaut",
+       "what": "Swing, backhand, overhead; the heavy a full spin.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "wd_bane",
+     "name": "Alduin's Bane",
+     "cls": "spellsword",
+     "key": "fang",
+     "styles": [
+      {
+       "id": "worldeater",
+       "name": "World-Eater",
+       "what": "Great sweeps: swing, backhand, overhead; the heavy a turning cleave.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "dragonknight",
+       "name": "Dragon Knight",
+       "what": "Overhead, thrust, swing; the heavy a crushing overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.0
+        },
+        {
+         "k": "react",
+         "t": 1.14,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.55
+        },
+        {
+         "k": "react",
+         "t": 1.69,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Skyrim's own weapons (polished)",
+   "items": [
+    {
+     "id": "sk_1h",
+     "name": "One-handed swords, axes and maces",
+     "cls": "spellsword",
+     "key": "cw_hip_daedric",
+     "styles": [
+      {
+       "id": "vanilla",
+       "name": "Skyrim's, smoother",
+       "what": "Skyrim's own chain made smoother: swing, backhand, swing; the heavy overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "soldier",
+       "name": "Soldier",
+       "what": "Swing, thrust, backhand; the heavy a power thrust.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "berserker",
+       "name": "Berserker",
+       "what": "Swing, swing, spin; the heavy overhead.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sk_2h",
+     "name": "Greatswords, battleaxes and warhammers",
+     "cls": "spellsword",
+     "key": "cw_hip_silver",
+     "styles": [
+      {
+       "id": "vanilla",
+       "name": "Skyrim's, smoother",
+       "what": "Skyrim's own two-handed chain made smoother: swing, backhand, overhead; the heavy a spin.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "breaker",
+       "name": "Breaker",
+       "what": "Overhead, overhead, swing; the heavy a turning cleave.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.0
+        },
+        {
+         "k": "react",
+         "t": 1.14,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.8
+        },
+        {
+         "k": "react",
+         "t": 1.94,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.35
+        },
+        {
+         "k": "react",
+         "t": 2.49,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sk_dagger",
+     "name": "Daggers (shown with the rapier)",
+     "cls": "spellsword",
+     "key": "cls_rapier_ss_none",
+     "styles": [
+      {
+       "id": "vanilla",
+       "name": "Skyrim's, smoother",
+       "what": "Quick stabs: punch, punch, thrust; the heavy a backhand.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "punch",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "punch",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "assassin",
+       "name": "Assassin",
+       "what": "Backhand, thrust, punch; the heavy a spin.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "backhand",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "punch",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sk_bow",
+     "name": "Bows and crossbows",
+     "cls": "spellsword",
+     "key": "",
+     "styles": [
+      {
+       "id": "vanilla",
+       "name": "Skyrim's, smoother",
+       "what": "Draw and loose, with a smoother draw and a quicker nock.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "draw",
+         "t": 0.2
+        },
+        {
+         "k": "act",
+         "a": "draw",
+         "t": 1.2
+        },
+        {
+         "k": "act",
+         "a": "draw",
+         "t": 2.2
+        }
+       ]
+      },
+      {
+       "id": "hunter",
+       "name": "Quick Shot",
+       "what": "A faster, half-drawn shot, three in a row.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "draw",
+         "t": 0.2
+        },
+        {
+         "k": "act",
+         "a": "draw",
+         "t": 0.8
+        },
+        {
+         "k": "act",
+         "a": "draw",
+         "t": 1.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sk_staff",
+     "name": "Staves (Skyrim's)",
+     "cls": "destruction",
+     "key": "soulcaller",
+     "styles": [
+      {
+       "id": "vanilla",
+       "name": "Skyrim's, smoother",
+       "what": "The staff held out and cast; a bash to push the dead back.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "channeler",
+       "name": "Channeler",
+       "what": "Raised high to cast; a sweep when the dead come close.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "raise",
+         "t": 0.2
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 1.0
+        },
+        {
+         "k": "react",
+         "t": 1.14,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.55
+        },
+        {
+         "k": "react",
+         "t": 1.69,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sk_fists",
+     "name": "Unarmed",
+     "cls": "spellsword",
+     "key": "",
+     "styles": [
+      {
+       "id": "vanilla",
+       "name": "Skyrim's, smoother",
+       "what": "Jab, jab, cross; the heavy a haymaker.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "punch",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "punch",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "thrust",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.85
+        },
+        {
+         "k": "react",
+         "t": 1.99,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      },
+      {
+       "id": "brawler",
+       "name": "Brawler",
+       "what": "Jab, hook, uppercut; the heavy a spinning backfist.",
+       "acts": [
+        {
+         "k": "act",
+         "a": "punch",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.75
+        },
+        {
+         "k": "react",
+         "t": 0.89,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "overhead",
+         "t": 1.3
+        },
+        {
+         "k": "react",
+         "t": 1.44,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "act",
+         "a": "spin",
+         "t": 2.1
+        },
+        {
+         "k": "react",
+         "t": 2.24,
+         "who": "t0",
+         "r": "flinch"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "city": "Riverwood",
+   "opts": [
+    {
+     "id": "stones",
+     "name": "The River Stones",
+     "how": "The altar chimes five notes; five flat stones in the river light up as they sound. Step on them in the order you heard - a wrong one and they go dark and the chimes start over, one note longer each time you get it right."
+    },
+    {
+     "id": "millwheel",
+     "name": "The Mill's Runes",
+     "how": "Four runes carved on the sawmill's wheel are out of turn. Turn the wheel (activate it) and set each rune under the altar's painting so the four read as the painting does."
+    }
+   ]
+  },
+  {
+   "city": "Whiterun",
+   "opts": [
+    {
+     "id": "sap",
+     "name": "The Gildergreen's Sap",
+     "how": "Carry three lights of sap from the Gildergreen to the altar along its glowing roots; step off the roots and the light you carry dims and goes back to the tree."
+    },
+    {
+     "id": "banners",
+     "name": "The Wind's Banners",
+     "how": "Four banners on the Plains District's walls; the altar shows which way the wind blows. Turn each banner (activate it) to fly with the wind."
+    }
+   ]
+  },
+  {
+   "city": "Solitude",
+   "opts": [
+    {
+     "id": "refrain",
+     "name": "The Bard's Refrain",
+     "how": "The altar plays a four-note phrase on a lute; play it back on the four bells at the Bards College, in order. Each time, the phrase grows by one note, up to seven."
+    },
+    {
+     "id": "mirrors",
+     "name": "The Blue Palace Mirrors",
+     "how": "Three mirrors stand round the courtyard; turn each until the moonlight bounces from one to the next and onto the altar."
+    }
+   ]
+  },
+  {
+   "city": "Windhelm",
+   "opts": [
+    {
+     "id": "shields",
+     "name": "Ysgramor's Shields",
+     "how": "Five clan shields hang in the Palace of Kings; the altar shows them in Ysgramor's order for a few seconds. Hang them back in that order on the altar's five hooks."
+    },
+    {
+     "id": "bells",
+     "name": "The Frozen Bells",
+     "how": "Five bells sheathed in ice round the Grey Quarter; the frost melts off them one by one. Ring each as it thaws, in the order they thawed."
+    }
+   ]
+  },
+  {
+   "city": "Markarth",
+   "opts": [
+    {
+     "id": "dials",
+     "name": "The Dwemer Lock",
+     "how": "Three Dwemer dials beside the altar, each with eight symbols; three clues carved on the altar point to one symbol each. Set the three and the lock opens."
+    },
+    {
+     "id": "steam",
+     "name": "The Steam Valves",
+     "how": "Steam pipes run under the city; turn five valves so the steam reaches the altar and nowhere else - a wrong turn vents it with a hiss."
+    }
+   ]
+  },
+  {
+   "city": "Riften",
+   "opts": [
+    {
+     "id": "lockbox",
+     "name": "The Guild's Lockbox",
+     "how": "A warded lockbox on the altar: turn its dial and listen - the tumbler hums louder as you near each number. Find the three numbers."
+    },
+    {
+     "id": "canal",
+     "name": "The Canal Lanterns",
+     "how": "Six lanterns along the canal; their reflections show a pattern on the altar. Light and put out lanterns until the water shows the same."
+    }
+   ]
+  },
+  {
+   "city": "Falkreath",
+   "opts": [
+    {
+     "id": "graves",
+     "name": "The Graveyard's Names",
+     "how": "The altar carries a word; four graves in the Hall of the Dead's yard begin with its letters. Lay a candle on each, in the word's order."
+    },
+    {
+     "id": "fog",
+     "name": "The Wisps in the Fog",
+     "how": "Fog rolls in; a wisp of light leads you, but three false wisps flicker off it. Follow the true one (it never flickers) to a rune hidden in the trees, and bring it back."
+    }
+   ]
+  },
+  {
+   "city": "Morthal",
+   "opts": [
+    {
+     "id": "lilypads",
+     "name": "The Swamp Lights",
+     "how": "Wisps blink over the swamp in a pattern; step on the lily-pads under them in the same pattern. Miss one and you sink to your knees and start again."
+    },
+    {
+     "id": "reflection",
+     "name": "The True Reflection",
+     "how": "Four shimmering doubles of the altar rise from the marsh; only one casts a reflection in the water. Find it and touch it."
+    }
+   ]
+  },
+  {
+   "city": "Dawnstar",
+   "opts": [
+    {
+     "id": "candles",
+     "name": "The Nightmare's Candles",
+     "how": "A dream shows the order candles go out; ten candles round the altar. Snuff them in that order - a wrong one and they all light again."
+    },
+    {
+     "id": "stars",
+     "name": "The Star Chart",
+     "how": "Three stone rings on the altar carry the stars; turn them until the constellation on the altar matches tonight's sky over Dawnstar."
+    }
+   ]
+  },
+  {
+   "city": "Winterhold",
+   "opts": [
+    {
+     "id": "lens",
+     "name": "The College's Lens",
+     "how": "Three focusing crystals on the cliff; turn each so a beam of magicka passes through all three and strikes the altar."
+    },
+    {
+     "id": "tiles",
+     "name": "The Frozen Rune",
+     "how": "A rune broken into nine ice tiles, one missing: slide them back into the rune (a sliding puzzle) before the frost seals them."
+    }
+   ]
+  }
+ ],
  "movesets": {
   "about": "Your pick (Nov 28): real animation files, keyed by code, for every new weapon type - then Skyrim's own types polished. Each set is made here, shown to you, and fixed from your clips until it is right; then the next.",
   "steps": [
@@ -15238,7 +18222,7 @@
   ]
  },
  "nexus": {
-  "updated": "Nov 28, 2026 (night)",
+  "updated": "Nov 29, 2026",
   "groups": [
    [
     "Gameplay",

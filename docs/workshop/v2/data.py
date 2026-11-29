@@ -429,13 +429,75 @@ OLD = {
     'tb_claws': 'Claws cut from the Tablet (your pick, Nov 29) until our own moveset has claws.', 'tb_storm': 'Claws cut from the Tablet (your pick, Nov 29).',
 }
 for _i, _why in OLD.items(): U(_i, old=_why)
+# ---- (Nov 29, your doc: every note built - the game and the previews the same)
+NB5 = 'Nov 29'
+F('tb_storm2', 'tablet', 'The Tablet rolls as the Storm', 'ready', 'Your pick: eight of the lineup\'s real weapons whirl up round the Tablet in a storm, each in its rarity\'s light, rising and falling as they circle; the last fifth the storm draws in and the won one settles at the front, where it\'s offered. The claws are out of the roll (your pick).',
+  how='Turn the Tablet at night, a few times.', look='Real weapon models whirling round it in their colours (blue, purple, gold), never a claw; they shrink into the middle and the won one comes to the front.', since=NB5)
+F('ui_death2', 'hud', 'YOU DIED, then Respawn', 'ready', 'Your note: YOU DIED and Night X under it, fading in slowly and growing a little the whole time, an eerie toll as it comes up; the bar fills, then "A / X or Left click to Respawn" - a press loads your most recent save; nothing happens on its own.',
+  how='Alone, let the dead kill you.', look='The toll; YOU DIED growing slowly with the night under it; the bar fills; only then the Respawn line; Left click (A on a pad) loads your last save.', since=NB5)
+F('co_bleed2', 'hud', 'Co-op: down, revive, dead', 'ready', 'Your note: down for 45 s on a bar draining green, yellow, then red; a friend reviving you holds it while they do (10 s, both of you see it fill; let go and it starts over); your friends see your bar and name over you from any range; empty, you\'re dead until the night ends, watching the others from behind; if everyone falls, every game loads the host\'s last dawn save.',
+  how='In a party with a friend, go down at night; have them revive you once, and once let it run out.', look='Your bar draining green to red; their "REVIVING" bar and your "IS REVIVING YOU" bar filling together, the drain stopped; when it runs out you watch them until the night ends.', since=NB5)
+F('ui_compass3', 'hud', 'Compass: N, E, S, W only', 'ready', 'Your note: the NE / SE / SW / NW are gone; small ticks between.', how='Look at the compass and turn round.', look='Only N, E, S and W, and the quest and altar marks.', since=NB5)
+F('ui_esspop', 'hud', 'Essence over the head of the one killed', 'ready', 'Your note: what a kill gives pops up over its head in the essence\'s blue with the soul, rises a little and fades.', how='Kill some of the dead at night.', look='A blue "+N" with the turning soul over each one you kill.', since=NB5)
+F('ui_brews5', 'hud', 'Five brew slots, bottom left', 'ready', 'Your note: the limit is 5; your brews glow in their slots and the empty ones show as carved sockets after them, bottom left.', how='Buy a brew or two at an altar.', look='Five slots bottom left: yours filled, the rest empty sockets.', since=NB5)
+F('ui_uses2', 'hud', 'The uses bar over the health bar', 'ready', 'Your note: the Tablet weapon\'s uses bar centred over the health bar, as wide - its name left, uses right, in its rarity colour.', how='Take a weapon from the Tablet.', look='The bar sits just over your health bar, centred.', since=NB5)
+F('ui_quests3', 'hud', 'Quests: gold, centred, every description', 'ready', 'Your notes: gold, not orange; the list and the page each half of the window and the page centred; no compass line; no Lore; every Skyrim quest with its description (its newest journal entry) and objectives.',
+  how='Open the journal (J) on Quests; pick a few of Skyrim\'s quests.', look='Gold headings, the two halves even, each quest\'s journal paragraph over its objectives, no Lore section.', since=NB5)
+F('ui_system2', 'hud', 'System: eight tiles', 'ready', 'Your note: not words stacked - eight tiles in two columns, each with its glyph, name and a line on what it does.', how='Esc to the journal\'s System.', look='Two columns of tiles; arrows or the mouse move between them; each still does what it did.', since=NB5)
+F('ui_models', 'hud', 'Item and spell models larger', 'ready', 'Your notes: no words under the model and the model much larger (every item, Skyrim\'s and every mod\'s, and every spell\'s): 1.7x the size it had.',
+  how='Open the Inventory and the Magic menu; look at a few weapons, armour and spells.', look='The turning model much larger at the right. Tell me if it\'s too big, too small or covers the card.', since=NB5)
+F('cw_tiers2', 'classes', 'Tiers told apart at a glance', 'ready', 'Your note: less busy, and a bigger difference between the tiers. Each tier shows more of the look\'s own parts: I only light in the steel\'s faces, II and one clean line along the edges, III the whole look, Legendary the whole look and its second, brighter. The same in the game and in the workshop\'s ladders (pick your row there).',
+  how='Use a class weapon at Tier I, then upgrade it through Tier II, III and Legendary at the altar.', look='Each tier clearly more than the last, as the ladder in Weapons > Class weapons shows.', since=NB5)
+F('cw_elder', 'classes', 'The Elder Wand', 'ready', 'Your note: the Battle-mage\'s wand remade to look like the Elder Wand - dark knotted wood from Skyrim\'s Dragon Priest staff, a run of knots up its length, a bulb for a pommel, a fine point; its look fitted to it.',
+  how='Play the Battle-mage; draw the wand, first and third person.', look='A long knotted wooden wand, not a dagger; the look sits on it.', since=NB5)
+OLD.update({'ui_compass2': 'Remade as "Compass: N, E, S, W only" (Nov 29).', 'ui_uses': 'Remade as "The uses bar over the health bar" (Nov 29).', 'ui_quests2': 'Remade as "Quests: gold, centred, every description" (Nov 29).',
+            'cw_tierlooks': 'Remade as "Tiers told apart at a glance" (Nov 29).', 'cw_layers': 'Remade as "Tiers told apart at a glance" (Nov 29).', 'tb_lineup': 'The lineup since: claws out, the Storm roll.'})
+for _i in ('ui_compass2', 'ui_uses', 'ui_quests2', 'cw_tierlooks', 'cw_layers'): U(_i, old=OLD[_i])
+# (choices waiting on the other tabs - Noah, Nov 28: "easy for me to find what choices I need to make") each a link there
+WAITING = [
+    dict(tab='weapons', sub='classes', where='Weapons > Class weapons', what='Each class weapon\'s tier ladder', about='Your note made them less busy and clearer: Base, I, II, III and Legendary side by side, three looks per weapon - pick a row for each of the four.'),
+    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, 3. Its own moves', what='36 new elemental moves', about='Three more for every Light, Heavy and Special, each bringing another element - watch them and Use any you want instead.'),
+    dict(tab='weapons', sub='light', where='Weapons > Light source', what='Your light: five to pick from', about='Hip Lantern, Ember Wisp, Soul Cage, Rune Brand or Shrine Censer, in place of the Light Orb.'),
+    dict(tab='weapons', sub='movesets', where='Weapons > Movesets', what='Freeing an altar, and how every weapon fights', about='Four ways to free an altar; two or three fighting styles for every class weapon, Tablet weapon, wonder and Skyrim weapon.'),
+    dict(tab='lore', sub='', where='Lore > The puzzle trials', what='A puzzle for each Echo Altar', about='Two designs for each of the ten cities, nothing to kill: pick one each.'),
+]
 # (the Now tab's summary of the latest update - Noah, Nov 28: "The NOW tab in the doc should only be a summary of the most recent update")
-LATEST = dict(build='06f33da', when='Nov 28 night', title='No dodge; your mods out; our own animation files', changes=[
-    'The dodge, slide strike and close call taken out: sprint any way, slide, and land into a slide.',
-    'The 21 mods you ticked switched off and moved to Data\\_to_delete (nothing deleted).',
-    'Our own animation files: a reader and writer for Skyrim\'s format, and a first test (the bow\'s jump, slowed).',
-    'Your five decisions applied: claws out of the Tablet, Skyrim\'s own combos, Sneak on C, the prompts passed, the Nov 27 fixes back to test.',
+LATEST = dict(build='this build', when='Nov 29', title='Your doc notes: the UI, co-op, the Tablet\'s Storm, clearer tiers, the Elder Wand', changes=[
+    'The death screen: YOU DIED and the night, slowly growing, an eerie toll; the bar fills, then A / X or Left click to Respawn loads your save.',
+    'Co-op: 45 s bleed-out bar (green, yellow, red), 10 s revive that holds it with a bar for both, names over the downed from any range, dead until the night ends.',
+    'The compass N, E, S, W only; essence pops over the head of each kill; five brew slots bottom left; the uses bar over the health bar.',
+    'Quests in gold with every Skyrim quest\'s description, no Lore; System as eight tiles; item and spell models 1.7x larger.',
+    'The Tablet rolls as the Storm with the lineup\'s real weapons; the claws are out.',
+    'Tiers told apart by the look\'s parts (I faces, II an edge line, III whole, Legendary layered), in the game and the doc; the Elder Wand.',
+    'New to pick: tier ladders, 36 elemental moves, five lights, altar-freeing and fighting styles, a puzzle per altar.',
 ])
+
+
+# ------------------------------------------------------------------------------------------------ (Noah, Nov 29: "add one more trial to the echo alter
+# that doesnt require killing enemies it should be a puzzle of some sort unique to each echo alter") each city's altar its own puzzle -
+# two designs each, from that city's own place and story, to pick from; nothing to kill, and the night's dead leave you alone in it
+PUZZLES = [
+    ('Riverwood', [('stones', 'The River Stones', 'The altar chimes five notes; five flat stones in the river light up as they sound. Step on them in the order you heard - a wrong one and they go dark and the chimes start over, one note longer each time you get it right.'),
+                   ('millwheel', 'The Mill\'s Runes', 'Four runes carved on the sawmill\'s wheel are out of turn. Turn the wheel (activate it) and set each rune under the altar\'s painting so the four read as the painting does.')]),
+    ('Whiterun', [('sap', 'The Gildergreen\'s Sap', 'Carry three lights of sap from the Gildergreen to the altar along its glowing roots; step off the roots and the light you carry dims and goes back to the tree.'),
+                  ('banners', 'The Wind\'s Banners', 'Four banners on the Plains District\'s walls; the altar shows which way the wind blows. Turn each banner (activate it) to fly with the wind.')]),
+    ('Solitude', [('refrain', 'The Bard\'s Refrain', 'The altar plays a four-note phrase on a lute; play it back on the four bells at the Bards College, in order. Each time, the phrase grows by one note, up to seven.'),
+                  ('mirrors', 'The Blue Palace Mirrors', 'Three mirrors stand round the courtyard; turn each until the moonlight bounces from one to the next and onto the altar.')]),
+    ('Windhelm', [('shields', 'Ysgramor\'s Shields', 'Five clan shields hang in the Palace of Kings; the altar shows them in Ysgramor\'s order for a few seconds. Hang them back in that order on the altar\'s five hooks.'),
+                  ('bells', 'The Frozen Bells', 'Five bells sheathed in ice round the Grey Quarter; the frost melts off them one by one. Ring each as it thaws, in the order they thawed.')]),
+    ('Markarth', [('dials', 'The Dwemer Lock', 'Three Dwemer dials beside the altar, each with eight symbols; three clues carved on the altar point to one symbol each. Set the three and the lock opens.'),
+                  ('steam', 'The Steam Valves', 'Steam pipes run under the city; turn five valves so the steam reaches the altar and nowhere else - a wrong turn vents it with a hiss.')]),
+    ('Riften', [('lockbox', 'The Guild\'s Lockbox', 'A warded lockbox on the altar: turn its dial and listen - the tumbler hums louder as you near each number. Find the three numbers.'),
+                ('canal', 'The Canal Lanterns', 'Six lanterns along the canal; their reflections show a pattern on the altar. Light and put out lanterns until the water shows the same.')]),
+    ('Falkreath', [('graves', 'The Graveyard\'s Names', 'The altar carries a word; four graves in the Hall of the Dead\'s yard begin with its letters. Lay a candle on each, in the word\'s order.'),
+                   ('fog', 'The Wisps in the Fog', 'Fog rolls in; a wisp of light leads you, but three false wisps flicker off it. Follow the true one (it never flickers) to a rune hidden in the trees, and bring it back.')]),
+    ('Morthal', [('lilypads', 'The Swamp Lights', 'Wisps blink over the swamp in a pattern; step on the lily-pads under them in the same pattern. Miss one and you sink to your knees and start again.'),
+                 ('reflection', 'The True Reflection', 'Four shimmering doubles of the altar rise from the marsh; only one casts a reflection in the water. Find it and touch it.')]),
+    ('Dawnstar', [('candles', 'The Nightmare\'s Candles', 'A dream shows the order candles go out; ten candles round the altar. Snuff them in that order - a wrong one and they all light again.'),
+                  ('stars', 'The Star Chart', 'Three stone rings on the altar carry the stars; turn them until the constellation on the altar matches tonight\'s sky over Dawnstar.')]),
+    ('Winterhold', [('lens', 'The College\'s Lens', 'Three focusing crystals on the cliff; turn each so a beam of magicka passes through all three and strikes the altar.'),
+                    ('tiles', 'The Frozen Rune', 'A rune broken into nine ice tiles, one missing: slide them back into the rune (a sliding puzzle) before the frost seals them.')]),
+]
 
 # ------------------------------------------------------------------------------------------------ the class weapons: one model each (his pick)
 CLASSES = [
@@ -563,6 +625,8 @@ ROLLS = [
 
 # ------------------------------------------------------------------------------------------------ decisions waiting for Noah
 DECISIONS = [   # (every choice open for you, in one place - each moves to History > Decisions you've made at the next build)
+    dict(id='moremoves', sys='classes', q='You asked for 3 more elemental moves "for all weapons abilities": they\'re in for the four class weapons. Do you want three more for the wonders and the Tablet weapons too?',
+         opts=[('yes', 'Yes, all of them', 'Three more designs for every wonder\'s and Tablet weapon\'s moves next build.'), ('wonders', 'The wonders only', ''), ('no', 'No, the class weapons were what I meant', '')]),
 ]
 
 
@@ -1154,6 +1218,102 @@ def wonder_looks():
         w['looks'] = [dict(id=f'o{i + 1}', name=x['name'], desc=x['desc']) for i, x in enumerate(weaponlooks.W[lk[w['id']]][1])]
 
 
+# ------------------------------------------------------------------------------------------------ (Noah, Nov 29: "For the new moveset tab can you make this
+# include the echo alter freeing animations with new options to choose. The tablet animations as it has currently. The moveset tab should
+# also have previews and options of what each weapon fighting style and attack animations they could have. for the class weapons, tablet,
+# wonders and normal skyrim weapons") each a short played preview: you, holding it, against the night's dead; the light chain is Skyrim's
+# own three swings (your pick: no MCO), then the heavy
+def ACTS(*seq, el=None, fx=()):
+    out, t = [], .2
+    for a in seq:
+        if isinstance(a, tuple): t = a[1]; a = a[0]
+        out.append(dict(k='act', a=a, t=round(t, 2)))
+        if a not in ('kneel', 'raise', 'shout', 'draw'): out.append(dict(k='react', t=round(t + .14, 2), who='t0', r='flinch'))
+        t += .55 if a not in ('spin', 'overhead', 'kneel', 'raise') else .8
+    return out + list(fx)
+def STY(i, n, what, *seq, fx=()): return dict(id=i, name=n, what=what, acts=ACTS(*seq, fx=fx))
+ALTAR_FREE = [   # (the moment an Echo Altar is freed: what you do before it)
+    STY('kneel', 'Kneel and Lay a Hand', 'You go down on one knee before the altar and lay your hand on its stone; a pillar of gold light climbs out of it into the sky.', 'kneel', fx=[FX(1.1, 'above', 'pillar', 'front', 1.0, 'holy'), FX(1.3, 'ground', 'rune', 'front', .8, 'holy')]),
+    STY('lift', 'Lift the Curse', 'You raise both hands and the curse is pulled up out of the altar as black smoke, then burns away gold.', 'raise', fx=[FX(.6, 'burst', 'nova', 'front', .7, 'shadowfire'), FX(1.2, 'above', 'pillar', 'front', .9, 'holy')]),
+    STY('shout', 'Shout It Free', 'You draw breath and Shout at the altar; the Thu\'um cracks the curse off it in a ring of light.', 'shout', fx=[FX(.45, 'burst', 'nova', 'front', 1.0, 'wind'), FX(.6, 'ground', 'wave', 'front', .9, 'holy')]),
+    STY('plunge', 'Drive the Weapon In', 'Your class weapon raised high and driven into the ground before the altar: runes race to it and it erupts in light.', 'overhead', fx=[FX(.5, 'ground', 'rune', 'front', 1.0, 'holy'), FX(1.0, 'above', 'pillar', 'front', 1.0, 'holy')]),
+]
+MOVESTYLES = [
+    ('Class weapons', [
+        dict(id='cw_scythe', name='The Alchemist\'s scythe', cls='alchemist', key='cls_dragonpriest_alch', styles=[
+            STY('reaper', 'Reaper', 'Wide reaping sweeps: right, back left, then a full turn; the heavy brings the blade down over your head.', 'swing', 'backhand', 'spin', 'overhead'),
+            STY('harvester', 'Harvester', 'Low hooking cuts that pull the dead in: backhand, swing, swing; the heavy is a spinning reap.', 'backhand', 'swing', 'swing', 'spin'),
+            STY('executioner', 'Executioner', 'Slow and heavy: two overhead chops and a sweep; the heavy a turning cut.', 'overhead', 'overhead', 'swing', 'spin')]),
+        dict(id='cw_staff', name='The Summoner\'s quarterstaff', cls='summoner', key='cw_staff', styles=[
+            STY('monk', 'Monk', 'Both ends in turn: a swing, a backhand, a thrust of the butt; the heavy both heads driven down.', 'swing', 'backhand', 'thrust', 'overhead'),
+            STY('whirl', 'Whirlwind', 'The staff kept turning: swing, spin, backhand; the heavy a full spin.', 'swing', 'spin', 'backhand', 'spin'),
+            STY('warden', 'Warden', 'Measured jabs and a sweep: thrust, thrust, swing; the heavy a crushing overhead.', 'thrust', 'thrust', 'swing', 'overhead')]),
+        dict(id='cw_wand', name='The Battle-mage\'s Elder Wand', cls='destruction', key='cw_wand', styles=[
+            STY('duelist', 'Duelist', 'A flick for every tap, the wand held out like a blade; the heavy held steady for the beam.', 'cast', 'cast', 'cast', 'thrust'),
+            STY('conductor', 'Conductor', 'Wide sweeping casts as if conducting: swing, backhand, cast; the heavy raised overhead.', 'swing', 'backhand', 'cast', 'raise'),
+            STY('gunslinger', 'Quick-draw', 'Short sharp jabs from the hip: punch, punch, thrust; the heavy a two-handed cast.', 'punch', 'punch', 'thrust', 'cast')]),
+        dict(id='cw_rapier', name='The Spellsword\'s rapier', cls='spellsword', key='cls_daedricrapier_ss_none', styles=[
+            STY('fencer', 'Fencer', 'Thrusts from guard: thrust, thrust, a cutting swing; the heavy a lunge.', 'thrust', 'thrust', 'swing', 'thrust'),
+            STY('dancer', 'Blade Dancer', 'Flowing cuts: swing, backhand, spin; the heavy a leaping overhead.', 'swing', 'backhand', 'spin', 'overhead'),
+            STY('duelmaster', 'Duel Master', 'Feint and strike: backhand, thrust, thrust; the heavy a turning slash.', 'backhand', 'thrust', 'thrust', 'spin')]),
+    ]),
+    ('Tablet weapons', [
+        dict(id='tab_pike', name='Pikes (Wyrmspine, Eclipse)', cls='summoner', key='tab_wyrmspine', styles=[
+            STY('phalanx', 'Phalanx', 'Long thrusts at reach: thrust, thrust, thrust; the heavy a sweeping arc.', 'thrust', 'thrust', 'thrust', 'swing'),
+            STY('lancer', 'Lancer', 'A thrust, a sweep, a thrust; the heavy driven down overhead.', 'thrust', 'swing', 'thrust', 'overhead')]),
+        dict(id='tab_scythe', name='Scythes (Silver Scythe, Wyrmtooth, Bonereaper, Bloodmoon)', cls='alchemist', key='tab_silverscythe', styles=[
+            STY('reap', 'Reaper', 'As the Alchemist\'s: swing, backhand, spin; the heavy overhead.', 'swing', 'backhand', 'spin', 'overhead'),
+            STY('scything', 'Scything', 'Low and wide: backhand, swing, backhand; the heavy a spin.', 'backhand', 'swing', 'backhand', 'spin')]),
+        dict(id='tab_rapier', name='Rapier (Frostmourn)', cls='spellsword', key='tab_frostmourn', styles=[
+            STY('fencer', 'Fencer', 'Thrust, thrust, swing; the heavy a lunge.', 'thrust', 'thrust', 'swing', 'thrust'),
+            STY('slasher', 'Slasher', 'Swing, backhand, swing; the heavy a spin.', 'swing', 'backhand', 'swing', 'spin')]),
+        dict(id='tab_mace', name='Mace and halberd (Gravebell, Riverstone)', cls='summoner', key='tab_gravebell', styles=[
+            STY('crusher', 'Crusher', 'Heavy blows: overhead, swing, overhead; the heavy a turning smash.', 'overhead', 'swing', 'overhead', 'spin'),
+            STY('bellringer', 'Bell-ringer', 'Swing, backhand, swing; the heavy brought down overhead.', 'swing', 'backhand', 'swing', 'overhead')]),
+        dict(id='tab_staff', name='Quarterstaff (Lanternwick)', cls='summoner', key='tab_lanternwick', styles=[
+            STY('monk', 'Monk', 'As the Summoner\'s: swing, backhand, thrust; the heavy overhead.', 'swing', 'backhand', 'thrust', 'overhead'),
+            STY('whirl', 'Whirlwind', 'Swing, spin, backhand; the heavy a spin.', 'swing', 'spin', 'backhand', 'spin')]),
+    ]),
+    ('Wonders', [
+        dict(id='wd_soulcaller', name='The Soulcaller\'s Staff', cls='summoner', key='soulcaller', styles=[
+            STY('caller', 'Caller', 'The staff raised to call, then swung: cast, swing, cast; the heavy both hands raised for the beam.', 'cast', 'swing', 'cast', 'raise'),
+            STY('shepherd', 'Shepherd', 'Sweeping the dead aside: swing, backhand, thrust; the heavy overhead.', 'swing', 'backhand', 'thrust', 'overhead')]),
+        dict(id='wd_javelin', name='The Wyrmspine Javelin', cls='spellsword', key='javelin', styles=[
+            STY('hunter', 'Hunter', 'Thrust, thrust, then thrown: the javelin flies and comes back.', 'thrust', 'thrust', 'throw', 'throw'),
+            STY('skirmisher', 'Skirmisher', 'Swing, thrust, throw; the heavy a spinning throw.', 'swing', 'thrust', 'throw', 'spin')]),
+        dict(id='wd_mutagen', name='The Mutagen Staff', cls='alchemist', key='flaskweap_philosopher', styles=[
+            STY('brewer', 'Brewer', 'Flasks thrown overhand: throw, throw, swing; the heavy a slam.', 'throw', 'throw', 'swing', 'overhead'),
+            STY('striker', 'Striker', 'Struck like a mace: swing, backhand, overhead; the heavy a thrown flask.', 'swing', 'backhand', 'overhead', 'throw')]),
+        dict(id='wd_slayer', name='The Dragon Slayer', cls='spellsword', key='cls_dragonslayer_slayer', styles=[
+            STY('cleaver', 'Cleaver', 'Two-handed: overhead, swing, spin; the heavy a leaping overhead.', 'overhead', 'swing', 'spin', 'overhead'),
+            STY('juggernaut', 'Juggernaut', 'Swing, backhand, overhead; the heavy a full spin.', 'swing', 'backhand', 'overhead', 'spin')]),
+        dict(id='wd_bane', name='Alduin\'s Bane', cls='spellsword', key='fang', styles=[
+            STY('worldeater', 'World-Eater', 'Great sweeps: swing, backhand, overhead; the heavy a turning cleave.', 'swing', 'backhand', 'overhead', 'spin'),
+            STY('dragonknight', 'Dragon Knight', 'Overhead, thrust, swing; the heavy a crushing overhead.', 'overhead', 'thrust', 'swing', 'overhead')]),
+    ]),
+    ('Skyrim\'s own weapons (polished)', [
+        dict(id='sk_1h', name='One-handed swords, axes and maces', cls='spellsword', key='cw_hip_daedric', styles=[
+            STY('vanilla', 'Skyrim\'s, smoother', 'Skyrim\'s own chain made smoother: swing, backhand, swing; the heavy overhead.', 'swing', 'backhand', 'swing', 'overhead'),
+            STY('soldier', 'Soldier', 'Swing, thrust, backhand; the heavy a power thrust.', 'swing', 'thrust', 'backhand', 'thrust'),
+            STY('berserker', 'Berserker', 'Swing, swing, spin; the heavy overhead.', 'swing', 'swing', 'spin', 'overhead')]),
+        dict(id='sk_2h', name='Greatswords, battleaxes and warhammers', cls='spellsword', key='cw_hip_silver', styles=[
+            STY('vanilla', 'Skyrim\'s, smoother', 'Skyrim\'s own two-handed chain made smoother: swing, backhand, overhead; the heavy a spin.', 'swing', 'backhand', 'overhead', 'spin'),
+            STY('breaker', 'Breaker', 'Overhead, overhead, swing; the heavy a turning cleave.', 'overhead', 'overhead', 'swing', 'spin')]),
+        dict(id='sk_dagger', name='Daggers (shown with the rapier)', cls='spellsword', key='cls_rapier_ss_none', styles=[
+            STY('vanilla', 'Skyrim\'s, smoother', 'Quick stabs: punch, punch, thrust; the heavy a backhand.', 'punch', 'punch', 'thrust', 'backhand'),
+            STY('assassin', 'Assassin', 'Backhand, thrust, punch; the heavy a spin.', 'backhand', 'thrust', 'punch', 'spin')]),
+        dict(id='sk_bow', name='Bows and crossbows', cls='spellsword', key='', styles=[
+            STY('vanilla', 'Skyrim\'s, smoother', 'Draw and loose, with a smoother draw and a quicker nock.', 'draw', ('draw', 1.2), ('draw', 2.2)),
+            STY('hunter', 'Quick Shot', 'A faster, half-drawn shot, three in a row.', ('draw', .2), ('draw', .8), ('draw', 1.4))]),
+        dict(id='sk_staff', name='Staves (Skyrim\'s)', cls='destruction', key='soulcaller', styles=[
+            STY('vanilla', 'Skyrim\'s, smoother', 'The staff held out and cast; a bash to push the dead back.', 'cast', 'cast', 'thrust'),
+            STY('channeler', 'Channeler', 'Raised high to cast; a sweep when the dead come close.', 'raise', 'cast', 'swing')]),
+        dict(id='sk_fists', name='Unarmed', cls='spellsword', key='', styles=[
+            STY('vanilla', 'Skyrim\'s, smoother', 'Jab, jab, cross; the heavy a haymaker.', 'punch', 'punch', 'thrust', 'swing'),
+            STY('brawler', 'Brawler', 'Jab, hook, uppercut; the heavy a spinning backfist.', 'punch', 'swing', 'overhead', 'spin')]),
+    ]),
+]
+
 def main():
     class_looks()
     wonder_looks()
@@ -1166,10 +1326,10 @@ def main():
             assert f['how'] and f['look'], 'a ready feature needs how and look: ' + f['id']
     data = dict(installed=INSTALLED, systems=[dict(id=a, name=b, about=c) for a, b, c in SYSTEMS], features=FEATURES,
                 decisions=[dict(d, opts=[dict(id=a, name=b, about=c) for a, b, c in d['opts']]) for d in DECISIONS],
-                decided=DECIDED, latest=LATEST,
+                decided=DECIDED, latest=LATEST, waiting=WAITING,
                 builds=builds(), installs=INSTALLS, bible=BIBLE,
                 elements=[dict(id=a, name=b, col=c, about=d) for a, b, c, d in ELEMENTS], kit=[dict(name=a, about=b) for a, b in KIT_PARTS],
-                classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, wonders=WONDERS)
+                classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, wonders=WONDERS, altarfree=ALTAR_FREE, movestyles=[dict(group=g, items=it) for g, it in MOVESTYLES], puzzles=[dict(city=c, opts=[dict(id=i, name=n, how=h) for i, n, h in o]) for c, o in PUZZLES])
     data['movesets'] = MOVESETS
     data['mods'] = json.loads((HERE / 'mods.json').read_text())   # (Nov 28: every mod, used or not, for his ticks)
     for k in ('modstack', 'nexus', 'modnow'):
