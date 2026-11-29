@@ -42,12 +42,6 @@ namespace coa
 		float        g_airLast = 0;         // how long the last time in the air lasted
 		RE::NiPoint3 g_airVel{};            // your speed along the ground the moment before landing
 		float        g_slideW = 0;          // the slide's pose, blended in (0..1)
-		float        g_rollT = -1;          // our dodge's body: its time (s), -1 none
-		int          g_rollWay = 0;         // 0 forward, 1 back, 2 left, 3 right
-		int          g_rollStyle = 0;       // 0 our roll, 1 a quick step
-		bool         g_struck = false;      // this slide's strike made
-		float        g_closeT = -1;         // since the close call (s), -1 none
-		constexpr float kRollSecs = 0.55f, kStepSecs = 0.32f;
 		float        g_punchDeg = 0, g_punchLen = 1;   // (the night's last kill: the view drawn in) degrees and real seconds
 		std::chrono::steady_clock::time_point g_punchFrom{};
 
@@ -1438,8 +1432,6 @@ namespace coa
 		// to reach your hand (two joints turned until the foot is at it, a little each frame) and the dragon itself
 		// drawn the last of the way, so the closed claws sit round your grip
 		RE::BSSoundHandle g_breathSound;
-		float             g_dodgeT = -1;     // a dodge's push: its time, and which way
-		RE::NiPoint3      g_dodgeDir{};
 		float             g_divePitch = 0;   // Bond III: the dragon's nose down in a dive
 		float        g_ik[2][2]{};   // the legs' bend toward your hands (hip, knee), radians on top of their own motion
 		RE::NiPoint3 g_grabOff{};    // the dragon moved (DG_Space's own units) so its bar reaches your hands
@@ -2373,111 +2365,9 @@ namespace coa
 			return p && p->IsOnMount();
 		}
 
-		// The dodge (Noah: rolls backwards too, and every way in first person). (Noah, Nov 28: "our own combat and movement" - TK Dodge
-		// taken out) ours: which way is the stick or WASD against the camera; the roll (or a quick step - the Mod Configuration
-		// menu) is posed on your own skeleton by PoseMoves, untouchable for its length, shoved about 4.5 m. TK Dodge's own rolls
-		// play only if you pick them there and it is still installed
+		// (Noah, Nov 28 night: "I want to remove the dodge as well so it's just Omni movement (sprinting in any direction) and the slide
+		// carrying momentum" - and the slide strike and the close call out: "I didn't ask for those") no dodge of ours
 		float g_shadowT = 0;
-		bool g_dodgeGhost = false;  // the roll's i-frames (setghost)
-		void Dodge()
-		{
-			auto* p = RE::PlayerCharacter::GetSingleton();
-			auto* ui = RE::UI::GetSingleton();
-			static std::chrono::steady_clock::time_point last{};
-			const auto now = std::chrono::steady_clock::now();
-			if (!p || (ui && ui->GameIsPaused()) || now - last < std::chrono::milliseconds(650) || Riding() || g_hadDragon || !OnGround(p)) {
-				return;
-			}
-			auto* st = p->AsActorState();
-			if ((st->IsSneaking() && !g_forcedSneak) || st->IsSwimming() || p->IsDead()) {
-				return;
-			}
-			auto* av = p->AsActorValueOwner();
-			if (av->GetActorValue(RE::ActorValue::kStamina) < 10.0f) {
-				return;
-			}
-			if (Eggs::ShadowStep()) {  // (Noah: the Nightingale's Debt) the dodge hides you from the dead for two seconds
-				g_shadowT = 2.0f;
-				av->SetActorValue(RE::ActorValue::kInvisibility, 1.0f);
-			}
-			if (g_slide > 0) {  // (out of a slide: it ends here, standing)
-				g_slide = 0.0001f;
-			}
-			const float camYaw = ViewYaw(p);  // (where the camera looks: your heading plus its free rotation)
-			int         way = 1;               // (standing still: a step back)
-			RE::NiPoint3 dir{ -std::sin(camYaw), -std::cos(camYaw), 0 };
-			if (auto* pc = RE::PlayerControls::GetSingleton()) {
-				const auto in = pc->data.moveInputVec;  // x right, y forward - against the camera
-				if (in.x * in.x + in.y * in.y > 0.04f) {
-					way = std::abs(in.y) >= std::abs(in.x) ? (in.y > 0 ? 0 : 1) : (in.x > 0 ? 3 : 2);
-					const RE::NiPoint3 f{ std::sin(camYaw), std::cos(camYaw), 0 }, r{ std::cos(camYaw), -std::sin(camYaw), 0 };
-					dir = way == 0 ? f : way == 1 ? f * -1.0f : way == 3 ? r : r * -1.0f;
-				}
-			}
-			TurnKeepView(p, camYaw);  // face where you look (the camera stays put): the roll goes the way you meant
-			const int style = Settings::DodgeStyle();
-			static const bool tk = [] { auto* dh = RE::TESDataHandler::GetSingleton(); return dh && dh->LookupModByName("TKDodge.esp"); }();
-			bool theirs = false;
-			if (style == 2 && tk) {
-				static constexpr const char* kEv[4] = { "TKDodgeForward", "TKDodgeBack", "TKDodgeLeft", "TKDodgeRight" };
-				theirs = p->NotifyAnimationGraph(kEv[way]);
-			}
-			if (!theirs) {
-				g_rollT = 0, g_rollWay = way, g_rollStyle = style == 1 ? 1 : 0;
-				Forms::Play(gen::Sound::knife);  // (the whoosh)
-			}
-			if (static int said = 0; said++ < 20) logger::info("dodge: {} {} ({})", way == 0 ? "forward" : way == 1 ? "back" : way == 2 ? "left" : "right", theirs ? "TK Dodge's roll" : g_rollStyle ? "our quick step" : "our roll", style);
-			last = now;
-			av->DamageActorValue(RE::ActorValue::kStamina, 10.0f);
-			Perks::Dodged(g_rollStyle == 1 && !theirs ? 0.4f : 0.55f);
-			Party::Ghost(Party::kGhostRoll, true);  // (Noah: untouchable for the whole roll - blows, arrows and spells pass through)
-			g_dodgeGhost = true;
-			g_dodgeT = 0, g_dodgeDir = dir;  // (Noah: farther - first person barely moved) carried along, below
-		}
-		// (Noah, Nov 28: "Skyrim's combat but improved and flashy") an attack in a slide: everything just ahead is swept off its feet
-		// - a blow of a sixth of one of the night's dead's health, a stagger - and the slide carries on a little longer
-		void SlideStrike(RE::PlayerCharacter* a_p)
-		{
-			if (!a_p) return;
-			const RE::NiPoint3 at = a_p->GetPosition(), f = g_slideDir;
-			int n = 0;
-			for (auto* a : Gun::FoesNear(at + f * 120.0f, 230.0f)) {
-				if (!a || a->IsDead()) continue;
-				RE::NiPoint3 d = a->GetPosition() - at;
-				d.z = 0;
-				const float len = d.Length();
-				if (len > 1.0f && (d.x * f.x + d.y * f.y) / len < 0.25f) continue;   // (in front: a cone of about 150 degrees)
-				Gun::HitShare(a, 0.16f);
-				if (!a->IsDead()) {
-					a->SetGraphVariableFloat("staggerMagnitude", 1.0f);
-					a->NotifyAnimationGraph("staggerStart");
-				}
-				Picks::WeaponHit(a->GetPosition());
-				++n;
-			}
-			Picks::WeaponSwing(true);
-			if (n && Settings::ScreenShake()) RE::ShakeCamera(0.35f, at, 0.3f);
-			g_slide = std::min(gen::kSlideSeconds, g_slide + 0.18f);
-			logger::info("slide: the strike - {} swept", n);
-		}
-		// (Noah, Nov 28: flashy) a blow that would have landed mid-dodge: the dead near you held still for a breath, the view
-		// punched wide
-		void CloseCallNow()
-		{
-			auto* p = RE::PlayerCharacter::GetSingleton();
-			if (!p || !Settings::CloseCall()) return;
-			static auto last = std::chrono::steady_clock::time_point{};
-			const auto  now = std::chrono::steady_clock::now();
-			if (now - last < std::chrono::milliseconds(2500)) return;
-			last = now;
-			int n = 0;
-			for (auto* a : Gun::FoesNear(p->GetPosition(), 450.0f)) {
-				if (a && !a->IsDead()) Picks::Hold(a, 0.8f), ++n;
-			}
-			g_closeT = 0;
-			Forms::Play(gen::Sound::shout_gale);
-			logger::info("dodge: a close call - {} of the dead held for 0.8 s", n);
-		}
 
 		// the left stick's own events (the glide reads it when the game's movement reading has nothing)
 		float FovKick()
@@ -2496,7 +2386,7 @@ namespace coa
 		if (a_tag.find("attackpower") != std::string_view::npos || a_tag.find("powerattack") != std::string_view::npos) g_power = true;
 		else if (a_tag == "attackstop" || a_tag == "attackstart") g_power = false;
 	}
-	bool Dodging() { return g_dodgeT >= 0.0f && g_dodgeT < 0.6f; }
+	bool Dodging() { return false; }   // (no dodge any more)
 	void Shove(const RE::NiPoint3& a_vel, float a_seconds) { g_shove = a_vel, g_shoveT = a_seconds; }
 		bool Gliding() { return g_hadDragon || g_dive; }
 		void OnStick(const RE::ThumbstickEvent* a_event)
@@ -2520,26 +2410,6 @@ namespace coa
 					// (BO3: crouch on the way down and you land sliding) pressed in the air, the landing slides
 					if (auto* p0 = RE::PlayerCharacter::GetSingleton(); a_event->IsDown() && p0 && !OnGround(p0) && !Riding() && Settings::LandSlide()) {
 						g_airCrouch = true;
-					}
-				}
-			}
-			// the dodge (Left Ctrl - Noah, Nov 28: Left Alt is Skyrim's keyboard sprint, so every sprint dodged; his pick "Its own key:
-			// Left Ctrl", the crouch moved to C; on a controller a quick tap of sprint, LB / L1 - holding it still sprints)
-			if (a_event && a_event->GetDevice() == RE::INPUT_DEVICE::kKeyboard && a_event->GetIDCode() == 0x1D && a_event->IsDown()) {
-				Dodge();
-			}
-			if (a_event && a_event->GetDevice() == RE::INPUT_DEVICE::kGamepad) {
-				static std::chrono::steady_clock::time_point down{};
-				static bool held = false;
-				auto* ue0 = RE::UserEvents::GetSingleton();
-				if (ue0 && a_event->QUserEvent() == ue0->sprint) {
-					if (a_event->IsDown()) {
-						down = std::chrono::steady_clock::now(), held = true;
-					} else if (a_event->IsUp() && held) {
-						held = false;
-						if (std::chrono::steady_clock::now() - down < std::chrono::milliseconds(220) && !Riding()) {
-							Dodge();
-						}
 					}
 				}
 			}
@@ -2611,10 +2481,6 @@ namespace coa
 			if (ev == ue->jump && g_slide > 0) {
 				g_wantJumpCarry = true;
 			}
-			if ((ev == ue->rightAttack || ev == ue->leftAttack) && g_slide > 0 && !g_struck && Settings::SlideStrike()) {
-				g_struck = true;
-				SlideStrike(player);
-			}
 		}
 
 		void Reset()
@@ -2622,8 +2488,7 @@ namespace coa
 			g_applied = 0, g_slide = 0, g_carry = 0, g_air = 0, g_smooth = 0;
 			g_fpGlide = 0, g_fpWant = false;
 			g_wasAir = false, g_wantSlide = false, g_wantJumpCarry = false, g_forcedSneak = false;
-			g_dodgeT = -1.0f, g_dodgeGhost = false;  // (the audit: a roll's leftover shove landed on the loaded game)
-			g_rollT = -1, g_slideW = 0, g_airCrouch = false, g_crouchHeld = false, g_closeT = -1, g_struck = false;
+			g_slideW = 0, g_airCrouch = false, g_crouchHeld = false;
 		}
 
 		// ---- hanging from the harness (after the animation each frame: Gun's pose hook). In order:
@@ -3006,26 +2871,21 @@ namespace coa
 			}
 		}
 
-		void CloseCall() { CloseCallNow(); }
 		void FovPunch(float a_deg, float a_seconds)
 		{
 			g_punchDeg = a_deg, g_punchLen = std::max(0.1f, a_seconds);
 			g_punchFrom = std::chrono::steady_clock::now();
 		}
-		// (Noah, Nov 28: "our own combat and movement ... bo3 movement") the slide's body and our dodge's, on your third-person
+		// (Noah, Nov 28: "our own combat and movement ... bo3 movement") the slide's body, on your third-person
 		// skeleton after Skyrim's animation each frame - no animation files, no behaviour patches. Each limb is aimed along a line
 		// in your own frame (ahead, right, up), so it holds whatever Skyrim's animation under it was doing:
 		//  - the slide: leaned back, the leading leg out straight ahead, the other folded under, the left hand trailing on the
 		//    ground; the whole body lowered until the lowest of the feet, knees and hand just clears the ground
-		//  - the roll: tucked (knees to the chest, the back curled) and turned once right round, forward, back or to the side
-		//  - the quick step: a lean into it and a dip at the knees
 		void PoseMoves(RE::PlayerCharacter* a_p)
 		{
 			if (!a_p || g_hadDragon || g_place || g_holding) return;
 			const float sw = Smooth(std::clamp(g_slideW, 0.0f, 1.0f));
-			const float dur = g_rollStyle ? kStepSecs : kRollSecs;
-			const float rp = g_rollT >= 0 ? std::clamp(g_rollT / dur, 0.0f, 1.0f) : -1.0f;
-			if (sw < 0.01f && rp < 0) return;
+			if (sw < 0.01f) return;
 			auto* root = a_p->Get3D(false);
 			if (!root) return;
 			auto n = [&](const char* a) { return root->GetObjectByName(a); };
@@ -3062,34 +2922,6 @@ namespace coa
 				float low = std::min({ lft->world.translate.z, rft->world.translate.z, lcf->world.translate.z, rcf->world.translate.z });
 				if (lhd) low = std::min(low, lhd->world.translate.z);
 				lower(std::clamp(low - (ground + 6.0f), 0.0f, 70.0f) * sw);
-			}
-			if (rp >= 0) {
-				if (g_rollStyle == 1) {   // the quick step: a lean into it, a dip at the knees
-					const float w = std::sin(3.14159f * rp);
-					const RE::NiPoint3 D = g_rollWay == 0 ? F : g_rollWay == 1 ? F * -1.0f : g_rollWay == 3 ? R : R * -1.0f;
-					aim(spn, neck, U * 0.9f + D * 0.42f, w * 0.8f);
-					aim(lth, lcf, limb(22, F), w * 0.5f), aim(rth, rcf, limb(22, F), w * 0.5f);
-					aim(lcf, lft, limb(-14, F), w * 0.5f), aim(rcf, rft, limb(-14, F), w * 0.5f);
-					lower(10.0f * w);
-				} else {                  // the roll: tucked, then once right round
-					const float wt = Smooth(std::min(1.0f, rp / 0.16f)) * Smooth(std::min(1.0f, (1.0f - rp) / 0.2f));
-					aim(spn, neck, U * std::cos(0.9f) + F * std::sin(0.9f), wt);               // the back curled
-					aim(neck, head, U * 0.35f + F * 0.9f, wt * 0.8f);
-					aim(lth, lcf, limb(145, F, R * -0.12f), wt), aim(rth, rcf, limb(145, F, R * 0.12f), wt);   // knees to the chest
-					aim(lcf, lft, U * -0.85f - F * 0.35f, wt), aim(rcf, rft, U * -0.85f - F * 0.35f, wt);
-					if (lua && lfa && lhd) aim(lua, lfa, F * 0.75f - U * 0.45f - R * 0.25f, wt * 0.7f), aim(lfa, lhd, F * 0.2f - U * 0.9f, wt * 0.7f);
-					// lowered so the tucked body's middle rides about 30 units up, then turned about that middle
-					auto* pel = n("NPC Pelvis [Pelv]");
-					const float pz = pel ? pel->world.translate.z : com->world.translate.z;
-					lower(std::clamp(pz - (ground + 30.0f), 0.0f, 80.0f) * wt);
-					const float turn = 6.28318f * Smooth(std::clamp((rp - 0.06f) / 0.86f, 0.0f, 1.0f));
-					const RE::NiPoint3 pivot = (pel ? pel->world.translate : com->world.translate) + U * 8.0f;
-					// (forward: the head goes ahead and under - about your right, the other way round; back the reverse; the
-					// sides about your forward line)
-					const float th = g_rollWay == 0 ? -turn : g_rollWay == 1 ? turn : 0.0f;
-					const float ph = g_rollWay == 2 ? -turn : g_rollWay == 3 ? turn : 0.0f;
-					if (std::abs(th) + std::abs(ph) > 1e-3f) SwingCom(com, pivot, F, R, th, ph, ud);
-				}
 			}
 		}
 
@@ -3361,25 +3193,6 @@ namespace coa
 			LandUnstick(player, a_delta);
 			BondTick(player, a_delta);
 			Dragon(player, a_delta);
-			if (g_dodgeT >= 0) {  // the dodge's push: a quick shove along the roll, easing off over its length
-				g_dodgeT += a_delta;
-				if (g_dodgeGhost && g_dodgeT > 0.55f) {
-					g_dodgeGhost = false;
-					Party::Ghost(Party::kGhostRoll, false);  // (the fall's own ghost stays if you fell mid-roll)
-				}
-				// (Noah: "increase the distance of the dodge roll - I don't get far enough out of range") about 4.5 m of shove,
-				// was 2.6 m: a roll now clears a swing's reach
-				if (auto* dcc = player->GetCharController(); dcc && g_dodgeT < 0.5f) {
-					RE::NiPoint3 dv{};
-					GetVel(dcc, dv);
-					const float k = 1.0f - Smooth(g_dodgeT / 0.5f);
-					const float sp = 1280.0f * k;
-					dv.x = g_dodgeDir.x * sp + dv.x * (1 - k), dv.y = g_dodgeDir.y * sp + dv.y * (1 - k);
-					SetVel(dcc, dv);
-				} else {
-					g_dodgeT = -1;
-				}
-			}
 			if (cc) {  // no fall damage at all: the fall is always measured from where you are now, so every landing is from nowhere
 				// (the fall's time is left alone: Better Jumping allows a jump while it is short - zeroing it gave endless jumps)
 				cc->fallStartHeight = player->GetPositionZ();
@@ -3401,7 +3214,6 @@ namespace coa
 				g_slide = gen::kSlideSeconds;
 				g_slideDir = a_dir;
 				g_slideSpeed = a_speed;
-				g_struck = false;
 				st->actorState1.sneaking = 1;
 				player->SetGraphVariableBool("IsSneaking", true);
 				player->NotifyAnimationGraph("SneakStart");
@@ -3445,8 +3257,6 @@ namespace coa
 				TurnKeepView(player, std::atan2(g_slideDir.x, g_slideDir.y));
 			}
 			g_slideW += ((sliding && !air ? 1.0f : 0.0f) - g_slideW) * std::min(1.0f, a_delta * (sliding ? 12.0f : 7.0f));
-			if (g_rollT >= 0 && (g_rollT += a_delta) > (g_rollStyle ? kStepSecs : kRollSecs)) g_rollT = -1;
-			if (g_closeT >= 0 && (g_closeT += a_delta) > 0.9f) g_closeT = -1;
 			if (sliding && cc && !air) {
 				// steer toward the stick, slowly (about 70 degrees a second)
 				if (auto w = WishDir(player); w.x != 0 || w.y != 0) {
@@ -3541,16 +3351,11 @@ namespace coa
 			// the view widens with the sprint (less in a slide and the jump out of one); Gun's FOV line adds it each frame
 			{
 				float kick = gen::kSprintFov * (g_slide > 0 ? 0.6f : air && g_groundVel.Length() > 350.0f ? 0.4f : std::max(windK, g_omni));
-				if (g_rollT >= 0) kick += 4.0f * std::sin(3.14159f * g_rollT / (g_rollStyle ? kStepSecs : kRollSecs));   // (the dodge's rush)
-				if (g_closeT >= 0) kick += 9.0f * std::sin(3.14159f * std::min(1.0f, g_closeT / 0.9f));                    // (the close call's punch)
 				g_fovKick += (kick - g_fovKick) * std::min(1.0f, a_delta * (kick > g_fovKick ? 10.0f : 6.0f));
 			}
 			// the slide tilts the first-person camera a little (applied as a change on top of what the camera has, undone after)
 			if (auto* cam = RE::PlayerCamera::GetSingleton(); cam && cam->cameraRoot) {
 				float want = g_slide > 0 && cam->IsInFirstPerson() ? gen::kSlideRoll * 3.14159265f / 180.0f : 0.0f;
-				if (g_rollT >= 0 && g_rollWay >= 2 && cam->IsInFirstPerson()) {   // (a dodge to the side tips the view into it)
-					want += (g_rollWay == 2 ? -1.0f : 1.0f) * 7.0f * 0.0174533f * std::sin(3.14159f * g_rollT / (g_rollStyle ? kStepSecs : kRollSecs));
-				}
 				const float next = g_rollNow + (want - g_rollNow) * std::min(1.0f, a_delta * 10.0f);
 				if (std::abs(next - g_rollNow) > 1e-5f) {
 					const float d = next - g_rollNow, c = std::cos(d), sn = std::sin(d);

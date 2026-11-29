@@ -632,16 +632,7 @@ std::vector<std::vector<TOpt>>& SettingsTabs()
 		t.push_back(ours("Melee swing speed", 2, L"General", L"iMeleeSpeedStep", 3.0f, 0, 10, 1, true, [](float v) { char b[16]; std::snprintf(b, sizeof(b), "%.1fx", 1.0f + 0.1f * v); return std::string(b); }));
 		t.push_back(ours("Bow draw speed", 2, L"General", L"iDrawSpeedStep", 0.0f, 0, 10, 1, true, [](float v) { char b[16]; std::snprintf(b, sizeof(b), "%.1fx", 1.0f + 0.1f * v); return std::string(b); }));
 		t.push_back(ours("Bodies stay", 2, L"General", L"fCorpseSeconds", 10.0f, 3, 60, 1, false, [](float v) { return std::to_string(static_cast<int>(v)) + " s"; }));
-		{   // (Noah, Nov 28: our own movement and combat)
-			TOpt o;
-			o.label = "Dodge", o.kind = 1, o.names = { "ROLL", "QUICK STEP", "TK DODGE'S ROLLS" };
-			o.get = [] { return Settings::Number(L"Movement", L"iDodgeStyle", 0.0f); };
-			o.set = [](float v) { Settings::SetNumber(L"Movement", L"iDodgeStyle", std::clamp(v, 0.0f, 2.0f), true); };
-			t.push_back(o);
-		}
 		t.push_back(ours("Land into a slide", 0, L"Movement", L"bLandSlide", 1.0f, 0, 1, 1, true));
-		t.push_back(ours("Slide strike", 0, L"Movement", L"bSlideStrike", 1.0f, 0, 1, 1, true));
-		t.push_back(ours("Close call (a dodge at the last moment)", 0, L"Movement", L"bCloseCall", 1.0f, 0, 1, 1, true));
 		t.push_back(ours("Weapon trails", 0, L"Movement", L"bWeaponTrails", 1.0f, 0, 1, 1, true));
 		t.push_back(onoff("Compass", "bShowCompass:Interface"));
 		t.push_back(onoff("Crosshair", "bCrosshairEnabled:MAIN"));
