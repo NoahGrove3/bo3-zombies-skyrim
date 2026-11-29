@@ -2156,15 +2156,15 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					TxtC(dl, g_num, 13 * k, cx + 1 * k, y + 1.5f * k, IM_COL32(0, 0, 0, 170), hpS);   // (Tempered: a shadow under it)
 					TxtC(dl, g_num, 13 * k, cx, y + 0.5f * k, IM_COL32(255, 238, 220, 240), hpS);
 					// magicka and stamina's own numbers, only while they're down
-					const auto small = [&](float bx, float cur, float mx) {
+					const auto smallNum = [&](float bx, float cur, float mx) {
 						if (mx <= 0 || cur >= mx - 0.5f) return;
 						const std::string t2 = std::to_string(std::max(0, static_cast<int>(std::ceil(cur)))) + " / " + std::to_string(static_cast<int>(mx));
 						const float ty2 = y + (h - sh) / 2 - 1.5f * k;
 						TxtC(dl, g_num, 10 * k, bx + 0.8f * k, ty2 + 0.8f * k, IM_COL32(0, 0, 0, 190), t2);
 						TxtC(dl, g_num, 10 * k, bx, ty2, IM_COL32(255, 244, 230, 235), t2);
 					};
-					small(cx - hw / 2 - gap - sw / 2, s.mp, s.mpMax);
-					small(cx + hw / 2 + gap + sw / 2, s.sp, s.spMax);
+					smallNum(cx - hw / 2 - gap - sw / 2, s.mp, s.mpMax);
+					smallNum(cx + hw / 2 + gap + sw / 2, s.sp, s.spMax);
 					for (const float sx : { -1.0f, 1.0f }) {   // the bronze diamonds where the bars meet
 						const ImVec2 dc{ cx + sx * (hw / 2 + gap / 2), y + h * 0.5f };
 						const float r4 = 4 * k;

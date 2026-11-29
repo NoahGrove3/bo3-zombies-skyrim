@@ -73,6 +73,15 @@ namespace coa
 		inline constexpr int kFlagInit = 0, kFlagReserveV2 = 4, kFlagStarted = 5, kFlagMoved = 11, kPerkShift = 14, kFlagPerksV2 = 23, kOldPerkBits = 9;  // bits: init | (the old crew 1-3) | (old perks 4-10) | moved 11 | (the old weapon slot 12-13) | perks 14-22 | v2 23
 	}
 
+	namespace Puzzles   // (src/Puzzles.cpp, Noah's Nov 29 picks) the cities' optional puzzles, 10,000 Cursed Essence each
+	{
+		void          Tick(float a_delta);
+		void          OnKill(RE::Actor* a_dying);
+		std::uint32_t Bits();                    // the cities solved (the co-save's 'PUZL')
+		void          SetBits(std::uint32_t a_bits);
+		bool          Solved(int a_town);
+	}
+
 	namespace Ground   // (src/Ground.cpp) trees, plants and rocks hanging over nothing set down onto what's under them
 	{
 		void Tick(float a_delta);
@@ -150,6 +159,8 @@ namespace coa
 	namespace WeaponFx
 	{
 		void Tick();   // (Noah, 2026-11-24) the weapon in your hand wears its own effect art (src/WeaponFx.cpp)
+		std::string_view ItemArt(const RE::TESForm* a_w);                 // the look an item wears (the inventory's model)
+		void             CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w);   // its parts for the tier it's at
 	}
 
 	namespace Director

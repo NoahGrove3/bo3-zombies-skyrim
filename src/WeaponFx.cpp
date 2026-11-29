@@ -113,6 +113,21 @@ namespace coa::WeaponFx
 		}
 	}
 
+	// (Noah, Nov 29: the inventory's model - "if the weapon has animations it should show the animations"; his answer: its look
+	// moving on it) the look an item wears, for the inventory's turning model: ours by the weapon, a class weapon's as you hold it
+	std::string_view ItemArt(const RE::TESForm* a_w) { return ArtFor(a_w, false); }
+	void CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w)
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		const bool cls = p && p->GetEquippedObject(false) == a_w && Classes::HandLookKey() >= 0;
+		const int t = cls ? Kit::TierOfWeapon(a_w) : -1;
+		if (!a_obj || t < 0) return;
+		RE::BSVisit::TraverseScenegraphGeometries(a_obj, [&](RE::BSGeometry* g) {
+			g->SetAppCulled(!TierShows(g->name.c_str(), t));
+			return RE::BSVisit::BSVisitControl::kContinue;
+		});
+	}
+
 	void Tick()
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();

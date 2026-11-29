@@ -379,6 +379,9 @@ namespace coa
 				if (const auto rs = Shops::RollState(); a_s->OpenRecord('ROLL', 1)) {  // each altar's price tonight
 					a_s->WriteRecordData(rs.data(), static_cast<std::uint32_t>(rs.size()));
 				}
+				if (const std::uint32_t pz = Puzzles::Bits(); a_s->OpenRecord('PUZL', 1)) {   // (the cities' puzzles solved)
+					a_s->WriteRecordData(&pz, sizeof(pz));
+				}
 				const auto sh = Director::Sheltered();
 				if (a_s->OpenRecord('SHLT', 1)) {
 					a_s->WriteRecordData(sh.data(), static_cast<std::uint32_t>(sizeof(RE::FormID) * sh.size()));
@@ -388,8 +391,13 @@ namespace coa
 			{
 				bool          found = false, crs2 = false, kit = false;
 				std::uint32_t type = 0, version = 0, length = 0;
+				Puzzles::SetBits(0);
 				while (a_s->GetNextRecordInfo(type, version, length)) {
-					if (type == kRecord && length == sizeof(int) * g_val.size()) {
+					if (type == 'PUZL' && length == sizeof(std::uint32_t)) {
+						std::uint32_t pz = 0;
+						a_s->ReadRecordData(&pz, sizeof(pz));
+						Puzzles::SetBits(pz);
+					} else if (type == kRecord && length == sizeof(int) * g_val.size()) {
 						found = a_s->ReadRecordData(g_val.data(), length) == length;
 					} else if (type == 'PRKS' && (length == sizeof(int) * g_stacks.size() || length == sizeof(int) * 16)) {  // (16: before the class perks)
 						g_stacks.fill(0);

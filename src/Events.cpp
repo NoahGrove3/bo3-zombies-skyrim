@@ -392,7 +392,7 @@ namespace coa
 					T("gun");
 					{ Scope q(Perf::kGun); Gun::Tick(a_delta); }
 					T("shops");
-					{ Scope q(Perf::kShops); Shops::Tick(a_delta); Kit::Tick(a_delta); Tablet::Tick(a_delta); WeaponFx::Tick(); }
+					{ Scope q(Perf::kShops); Shops::Tick(a_delta); Kit::Tick(a_delta); Tablet::Tick(a_delta); WeaponFx::Tick(); Puzzles::Tick(a_delta); }
 					{ Scope q(Perf::kClasses); Classes::Tick(); Classes::TickFast(a_delta); }
 					{  // (your summons' health this frame: a blow of yours on one is given back - HitWatch)
 						g_summonHp.clear();
@@ -724,6 +724,7 @@ namespace coa
 					static int told = 0;
 					if (summon && told < 6) ++told, logger::info("classes: a summon's kill ({}, killer {})", dying->GetName(), killer ? killer->GetName() : "none");
 					if (mine || summon) Classes::OnKill(summon, dying, killer);
+					if (mine || summon) Puzzles::OnKill(dying);   // (Riverwood's soul chests)
 					Tablet::OnDeath(dying, mine);   // (Nov 27: the Chaurus Fang's acid, the Bound's shadowfire, the Soulrender's souls, FUS RO DAH's count)
 				}
 				if (!dying || !Director::IsRoundUndead(dying)) {

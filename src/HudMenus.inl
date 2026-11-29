@@ -146,6 +146,41 @@ ImU32 RowRarity(RE::FormID a_form)
 	}
 	return 0;
 }
+// (Noah, Nov 29: "the model needs to be centered and if the weapon has animations it should show the animations" - his answer: the
+// look's effect moving on it as it turns) the item's own turning model: turned about its middle, not its grip (every child moved so
+// the model's bound centres on the point it turns round), and a weapon of ours wearing its look, at the tier it's at
+void InvModelTouch()
+{
+	auto* m = RE::Inventory3DManager::GetSingleton();
+	if (!m) return;
+	auto& lm = m->GetRuntimeData().loadedModels;
+	static RE::NiAVObject* done = nullptr;
+	if (lm.empty()) { done = nullptr; return; }
+	auto* node = lm[0].spModel ? lm[0].spModel->AsNode() : nullptr;
+	if (!node || node == done) return;
+	done = node;
+	RE::NiUpdateData ud;
+	node->Update(ud);
+	const float sc = node->world.scale > 0.0001f ? node->world.scale : 1.0f;
+	RE::NiPoint3 d = node->world.rotate.Transpose() * (node->worldBound.center - node->world.translate);
+	d = d * (1.0f / sc);
+	if (d.Length() < 2000.0f) {
+		for (auto& ch : node->GetChildren()) {
+			if (ch) ch->local.translate = ch->local.translate - d;
+		}
+	}
+	if (auto* item = lm[0].itemBase; item && item->IsWeapon()) {
+		if (const auto art = WeaponFx::ItemArt(item); !art.empty()) {
+			if (auto look = Gun::LoadModel(std::string(art))) {
+				look->local.translate = RE::NiPoint3{} - d;
+				node->AttachChild(look.get(), true);
+				WeaponFx::CullForTier(look.get(), item);
+				logger::info("inventory: {} turned about its middle ({:.1f},{:.1f},{:.1f}), wearing {}", item->GetName(), d.x, d.y, d.z, art);
+			}
+		}
+	}
+	node->Update(ud);
+}
 void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 {
 	auto menu = a_ui->GetMenu(a_magic ? RE::MagicMenu::MENU_NAME : RE::InventoryMenu::MENU_NAME);
@@ -164,6 +199,7 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 		}
 		return;
 	}
+	SKSE::GetTaskInterface()->AddUITask([] { InvModelTouch(); });   // (the item's model: centred, wearing its look)
 	auto& L = a_magic ? g_magLists : g_invLists;
 	if (!mv || !ResolveLists(mv, L, a_magic ? "Magic" : "Inventory")) return;
 	// (Noah, Nov 29: "make the model much larger so it almost fills that bottom right space on the card. this should apply to all of
@@ -366,11 +402,81 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 		dl->AddCircle(md.at, mr - 0.45f * u, Fade(kTEmb, 0.5f * br), 40, 0.06f * u);
 		const float r = 1.0f * u;
 		const ImU32 ic = Fade(hover ? kTAcc : kTInk, br);
+		// (Noah, Nov 29: "make the icons for each category animated that makes sense for the menu like the magic tab should have a
+		// magical high quality animation") each medallion's sign alive: the skills' bars rising in turn, an arcane circle turning
+		// round a living flame with sparks orbiting it, the pack swaying with a coin flashing out of it, the map's route drawing
+		// itself to its mark under a swinging needle
+		const ImVec2 o = md.at;
+		const float sp = hover ? 1.6f : 1.0f;
 		switch (md.icon) {
-		case 0: for (int q = 0; q < 3; ++q) dl->AddLine({ md.at.x - r + q * r, md.at.y + r * 0.8f }, { md.at.x - r + q * r, md.at.y + r * 0.8f - (q + 1) * r * 0.55f }, ic, 0.2f * u); break;   // (rising bars)
-		case 1: { const ImVec2 p[5] = { { md.at.x, md.at.y - r * 1.1f }, { md.at.x + r * 0.7f, md.at.y + r * 0.1f }, { md.at.x, md.at.y + r * 0.9f }, { md.at.x - r * 0.7f, md.at.y + r * 0.1f }, { md.at.x, md.at.y - r * 1.1f } }; dl->AddPolyline(p, 5, ic, 0, 0.16f * u); break; }   // (a flame)
-		case 2: { const ImVec2 p[4] = { { md.at.x - r * 0.8f, md.at.y - r * 0.3f }, { md.at.x + r * 0.8f, md.at.y - r * 0.3f }, { md.at.x + r * 0.6f, md.at.y + r * 0.9f }, { md.at.x - r * 0.6f, md.at.y + r * 0.9f } }; dl->AddPolyline(p, 4, ic, ImDrawFlags_Closed, 0.16f * u); dl->PathArcTo({ md.at.x, md.at.y - r * 0.3f }, r * 0.45f, 3.1416f, 6.2832f, 12); dl->PathStroke(ic, 0, 0.16f * u); break; }   // (a pack)
-		default: { const ImVec2 p[8] = { { md.at.x - r, md.at.y - r * 0.6f }, { md.at.x - r * 0.33f, md.at.y - r * 0.9f }, { md.at.x + r * 0.33f, md.at.y - r * 0.6f }, { md.at.x + r, md.at.y - r * 0.9f }, { md.at.x + r, md.at.y + r * 0.6f }, { md.at.x + r * 0.33f, md.at.y + r * 0.9f }, { md.at.x - r * 0.33f, md.at.y + r * 0.6f }, { md.at.x - r, md.at.y + r * 0.9f } }; dl->AddPolyline(p, 8, ic, ImDrawFlags_Closed, 0.16f * u); break; }   // (a folded map)
+		case 0: {   // skills: three bars rising in turn, each topped with a spark as it peaks
+			for (int q = 0; q < 3; ++q) {
+				const float ph = std::fmod(now * 0.9f * sp + q * 0.33f, 1.0f), hgt = (0.45f + 0.35f * (q + 1) / 3.0f + 0.25f * std::sin(ph * 6.2832f)) * r * 1.4f;
+				const float x = o.x - r + q * r;
+				dl->AddLine({ x, o.y + r * 0.8f }, { x, o.y + r * 0.8f - hgt }, ic, 0.24f * u);
+				dl->AddCircleFilled({ x, o.y + r * 0.8f - hgt - 0.18f * u }, 0.1f * u * (0.6f + 0.4f * std::sin(ph * 6.2832f)), Fade(kTAcc, br), 8);
+			}
+			break;
+		}
+		case 1: {   // magic: two rune rings turning against each other round a living flame, sparks orbiting
+			const float t = now * sp;
+			const ImU32 arc = IM_COL32(150, 190, 255, static_cast<int>(220 * br)), arc2 = IM_COL32(190, 150, 255, static_cast<int>(200 * br));
+			dl->AddCircle(o, r * 1.25f, Fade(arc, 0.55f), 40, 0.06f * u);
+			for (int q = 0; q < 8; ++q) {   // the outer ring's runes
+				const float an = t * 0.6f + q * 0.7854f;
+				const ImVec2 rp{ o.x + std::cos(an) * r * 1.25f, o.y + std::sin(an) * r * 1.25f };
+				dl->AddLine({ rp.x - std::sin(an) * 0.14f * u, rp.y + std::cos(an) * 0.14f * u }, { rp.x + std::cos(an) * 0.18f * u, rp.y + std::sin(an) * 0.18f * u }, arc, 0.07f * u);
+			}
+			ImVec2 tri[2][3];   // the inner star, turning the other way
+			for (int k = 0; k < 2; ++k)
+				for (int v = 0; v < 3; ++v) { const float an = -t * 0.9f + k * 3.1416f + v * 2.0944f - 1.5708f; tri[k][v] = { o.x + std::cos(an) * r * 0.95f, o.y + std::sin(an) * r * 0.95f }; }
+			dl->AddPolyline(tri[0], 3, Fade(arc2, 0.7f), ImDrawFlags_Closed, 0.06f * u);
+			dl->AddPolyline(tri[1], 3, Fade(arc2, 0.7f), ImDrawFlags_Closed, 0.06f * u);
+			// the flame: three tongues flickering, white at the heart
+			for (int k = 0; k < 3; ++k) {
+				const float fl = 0.85f + 0.2f * std::sin(t * (7.0f + k * 2.3f) + k), w = r * (0.55f - k * 0.13f), hgt = r * (1.15f - k * 0.25f) * fl;
+				const ImU32 col = k == 0 ? Fade(IM_COL32(120, 150, 255, 255), br) : k == 1 ? Fade(IM_COL32(190, 170, 255, 255), br) : Fade(IM_COL32(245, 240, 255, 255), br);
+				const float sway = std::sin(t * 3.1f + k) * 0.12f * r;
+				const ImVec2 fp[7] = { { o.x - w, o.y + r * 0.5f }, { o.x - w * 0.9f, o.y }, { o.x - w * 0.35f + sway * 0.5f, o.y - hgt * 0.5f }, { o.x + sway, o.y - hgt * 0.9f },
+					{ o.x + w * 0.35f + sway * 0.5f, o.y - hgt * 0.5f }, { o.x + w * 0.9f, o.y }, { o.x + w, o.y + r * 0.5f } };
+				dl->AddConvexPolyFilled(fp, 7, (col & 0x00FFFFFF) | (static_cast<ImU32>(k == 2 ? 230 : 150) << 24));
+			}
+			for (int q = 0; q < 5; ++q) {   // sparks orbiting, each fading as it turns
+				const float an = t * (1.2f + q * 0.17f) + q * 1.2566f, rr = r * (1.4f + 0.12f * std::sin(t * 2.0f + q));
+				dl->AddCircleFilled({ o.x + std::cos(an) * rr, o.y + std::sin(an) * rr * 0.9f }, 0.08f * u, IM_COL32(220, 230, 255, static_cast<int>(255 * br * (0.4f + 0.6f * (0.5f + 0.5f * std::sin(an * 2.0f))))), 8);
+			}
+			break;
+		}
+		case 2: {   // items: the pack swaying, a coin flashing up out of it now and then
+			const float sw = std::sin(now * 1.8f * sp) * 0.1f;
+			const auto rot = [&](float x, float y) { return ImVec2{ o.x + x * std::cos(sw) - y * std::sin(sw), o.y + x * std::sin(sw) + y * std::cos(sw) }; };
+			const ImVec2 p[4] = { rot(-r * 0.8f, -r * 0.3f), rot(r * 0.8f, -r * 0.3f), rot(r * 0.6f, r * 0.9f), rot(-r * 0.6f, r * 0.9f) };
+			dl->AddPolyline(p, 4, ic, ImDrawFlags_Closed, 0.16f * u);
+			const ImVec2 hc = rot(0, -r * 0.3f);
+			dl->PathArcTo(hc, r * 0.45f, 3.1416f + sw, 6.2832f + sw, 12);
+			dl->PathStroke(ic, 0, 0.16f * u);
+			const float ph = std::fmod(now * 0.6f * sp, 1.0f);
+			if (ph < 0.45f) {
+				const float q = ph / 0.45f, cy = o.y - r * 0.3f - std::sin(q * 3.1416f) * r * 1.1f;
+				dl->AddCircleFilled({ o.x + r * 0.2f, cy }, 0.2f * u, Fade(IM_COL32(255, 205, 90, 255), br * (1.0f - q * 0.3f)), 12);
+				dl->AddLine({ o.x + r * 0.2f - 0.08f * u, cy - 0.06f * u }, { o.x + r * 0.2f + 0.04f * u, cy - 0.12f * u }, IM_COL32(255, 255, 230, static_cast<int>(220 * br)), 0.05f * u);
+			}
+			break;
+		}
+		default: {   // map: the folded map, a route drawing itself to its mark, the needle swinging
+			const ImVec2 p[8] = { { o.x - r, o.y - r * 0.6f }, { o.x - r * 0.33f, o.y - r * 0.9f }, { o.x + r * 0.33f, o.y - r * 0.6f }, { o.x + r, o.y - r * 0.9f }, { o.x + r, o.y + r * 0.6f }, { o.x + r * 0.33f, o.y + r * 0.9f }, { o.x - r * 0.33f, o.y + r * 0.6f }, { o.x - r, o.y + r * 0.9f } };
+			dl->AddPolyline(p, 8, ic, ImDrawFlags_Closed, 0.16f * u);
+			const float ph = std::fmod(now * 0.45f * sp, 1.0f);
+			const int n = static_cast<int>(ph * 10);
+			for (int q = 0; q < n; ++q) {   // the route, dot by dot
+				const float t2 = q / 9.0f;
+				dl->AddCircleFilled({ o.x - r * 0.7f + t2 * r * 1.3f, o.y + r * 0.45f - std::sin(t2 * 3.1416f) * r * 0.7f }, 0.06f * u, Fade(kTAcc, br), 6);
+			}
+			if (ph > 0.9f) dl->AddText(nullptr, 0.8f * u, { o.x + r * 0.5f, o.y + r * 0.2f }, Fade(kTAcc, br), "x");
+			const float nd = std::sin(now * 2.2f * sp) * 0.6f;   // the needle
+			dl->AddLine({ o.x - std::sin(nd) * r * 0.5f, o.y + std::cos(nd) * r * 0.5f }, { o.x + std::sin(nd) * r * 0.5f, o.y - std::cos(nd) * r * 0.5f }, Fade(IM_COL32(230, 90, 60, 255), br), 0.1f * u);
+			break;
+		}
 		}
 		TTextC(dl, HFB(), 0.9f * u, md.at.x, md.at.y + mr + 0.5f * u, Fade(hover ? kTInk : kTTxt, br), md.name, 0.3f);
 	}
