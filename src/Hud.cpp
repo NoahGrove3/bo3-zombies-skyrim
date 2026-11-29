@@ -2103,12 +2103,17 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				}
 				const int barsV0 = dl->VtxBuffer.Size;
 				// the plate: black iron with a bronze rim, points at both ends
+				// (Noah's pick, Nov 29 afternoon: the stat bars "A, Tempered" - his own, finished more finely: the iron shaded top to
+				// bottom with a fine inner rim; a glow, a bevel and a bright leading edge on every bar; magicka and stamina's numbers
+				// while they're down; bronze diamonds where the bars meet; a keystone in the rim, frost-bright when the shout is ready)
 				{
 					const float t = y - 13 * k, b = y + h + 13 * k, m = (t + b) * 0.5f;
 					const ImVec2 plate[6] = { { L - 18 * k, m }, { L, t }, { R, t }, { R + 18 * k, m }, { R, b }, { L, b } };
-					dl->AddConvexPolyFilled(plate, 6, IM_COL32(10, 9, 11, 205));
-					dl->AddPolyline(plate, 6, Fade(kGoldDim, 0.9f), ImDrawFlags_Closed, 1.4f * k);
-					dl->AddLine({ L + 6 * k, t + 3 * k }, { R - 6 * k, t + 3 * k }, IM_COL32(255, 220, 160, 26), 1.0f * k);
+					dl->AddConvexPolyFilled(plate, 6, IM_COL32(8, 7, 9, 200));
+					dl->AddRectFilledMultiColor({ L, t + 1 * k }, { R, m }, IM_COL32(26, 23, 28, 120), IM_COL32(26, 23, 28, 120), IM_COL32(26, 23, 28, 0), IM_COL32(26, 23, 28, 0));
+					dl->AddPolyline(plate, 6, Fade(kGold, 0.75f), ImDrawFlags_Closed, 1.4f * k);
+					const ImVec2 inner[6] = { { L - 13 * k, m }, { L + 3 * k, t + 3 * k }, { R - 3 * k, t + 3 * k }, { R + 13 * k, m }, { R - 3 * k, b - 3 * k }, { L + 3 * k, b - 3 * k } };
+					dl->AddPolyline(inner, 6, IM_COL32(255, 226, 170, 40), ImDrawFlags_Closed, 1.0f * k);
 				}
 				// one bar: its trough, the trailing wound, the fill (lit top, deep bottom), a sheen, notches
 				const auto bar = [&](float x0, float w, float top, float bh, float f, float ghost, ImU32 lit, ImU32 deep, bool fromRight, int notches) {
@@ -2119,8 +2124,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					auto [g0, g1] = span(std::clamp(ghost, 0.0f, 1.0f));
 					dl->AddRectFilled({ g0, top }, { g1, top + bh }, IM_COL32(236, 214, 178, 120));
 					auto [f0, f1] = span(std::clamp(f, 0.0f, 1.0f));
+					for (int gI = 3; gI >= 1; --gI) {   // (Tempered: a soft glow off the fill)
+						const float gx = gI * 1.6f * k;
+						dl->AddRectFilled({ f0 - (fromRight ? gx : 0), top - gx }, { f1 + (fromRight ? 0 : gx), top + bh + gx }, (lit & 0x00FFFFFF) | (static_cast<ImU32>(14) << 24), 3 * k);
+					}
 					dl->AddRectFilledMultiColor({ f0, top }, { f1, top + bh }, lit, lit, deep, deep);
 					dl->AddRectFilled({ f0, top + 1 * k }, { f1, top + bh * 0.38f }, IM_COL32(255, 255, 255, 34));
+					dl->AddRectFilled({ f0, top + bh - 1.2f * k }, { f1, top + bh }, IM_COL32(0, 0, 0, 90));   // (the bevel's dark foot)
+					if (f > 0.001f && f < 0.999f) {   // (the bright leading edge where it's draining)
+						const float lx = fromRight ? f0 : f1;
+						const ImU32 hot = (lit & 0x00FFFFFF) | 0xFF000000;
+						dl->AddRectFilledMultiColor({ lx - 6 * k, top }, { lx, top + bh }, hot & 0x00FFFFFF, (hot & 0x00FFFFFF) | (140u << 24), (hot & 0x00FFFFFF) | (140u << 24), hot & 0x00FFFFFF);
+						dl->AddRectFilled({ lx - 1.2f * k, top }, { lx, top + bh }, IM_COL32(255, 245, 230, 235));
+					}
 					for (int n = 1; n < notches; ++n) {
 						const float nx = x0 + w * n / notches;
 						dl->AddLine({ nx, top + 1 * k }, { nx, top + bh - 1 * k }, IM_COL32(0, 0, 0, 120), 1.0f * k);
@@ -2135,7 +2151,28 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					dl->AddRectFilled({ cx - hw / 2 - 2 * k, y - 2 * k }, { cx + hw / 2 + 2 * k, y + h + 2 * k }, IM_COL32(255, 40, 30, static_cast<int>(70 * low)), 2 * k);
 					dl->AddRect({ cx - hw / 2 - 2 * k, y - 2 * k }, { cx + hw / 2 + 2 * k, y + h + 2 * k }, IM_COL32(255, 70, 50, static_cast<int>(220 * low)), 2 * k, 0, 1.6f * k);
 				}
-				TxtC(dl, g_num, 13 * k, cx, y + 0.5f * k, IM_COL32(255, 238, 220, 235), std::to_string(std::max(0, static_cast<int>(std::ceil(s.hp)))) + " / " + std::to_string(static_cast<int>(s.hpMax)));
+				{
+					const std::string hpS = std::to_string(std::max(0, static_cast<int>(std::ceil(s.hp)))) + " / " + std::to_string(static_cast<int>(s.hpMax));
+					TxtC(dl, g_num, 13 * k, cx + 1 * k, y + 1.5f * k, IM_COL32(0, 0, 0, 170), hpS);   // (Tempered: a shadow under it)
+					TxtC(dl, g_num, 13 * k, cx, y + 0.5f * k, IM_COL32(255, 238, 220, 240), hpS);
+					// magicka and stamina's own numbers, only while they're down
+					const auto small = [&](float bx, float cur, float mx) {
+						if (mx <= 0 || cur >= mx - 0.5f) return;
+						const std::string t2 = std::to_string(std::max(0, static_cast<int>(std::ceil(cur)))) + " / " + std::to_string(static_cast<int>(mx));
+						const float ty2 = y + (h - sh) / 2 - 1.5f * k;
+						TxtC(dl, g_num, 10 * k, bx + 0.8f * k, ty2 + 0.8f * k, IM_COL32(0, 0, 0, 190), t2);
+						TxtC(dl, g_num, 10 * k, bx, ty2, IM_COL32(255, 244, 230, 235), t2);
+					};
+					small(cx - hw / 2 - gap - sw / 2, s.mp, s.mpMax);
+					small(cx + hw / 2 + gap + sw / 2, s.sp, s.spMax);
+					for (const float sx : { -1.0f, 1.0f }) {   // the bronze diamonds where the bars meet
+						const ImVec2 dc{ cx + sx * (hw / 2 + gap / 2), y + h * 0.5f };
+						const float r4 = 4 * k;
+						const ImVec2 dm[4] = { { dc.x, dc.y - r4 * 1.4f }, { dc.x + r4, dc.y }, { dc.x, dc.y + r4 * 1.4f }, { dc.x - r4, dc.y } };
+						dl->AddConvexPolyFilled(dm, 4, IM_COL32(40, 32, 22, 255));
+						dl->AddPolyline(dm, 4, kGold, ImDrawFlags_Closed, 1.0f * k);
+					}
+				}
 				// the sigils at the outer ends: an arcane seal for magicka, a whirlwind for stamina
 				{
 					const ImVec2 mc{ cx - hw / 2 - gap - sw - 14 * k, y + h * 0.5f }, sc{ cx + hw / 2 + gap + sw + 14 * k, y + h * 0.5f };
@@ -2213,6 +2250,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					};
 					// what is left of the cooldown is what is still lit, from the tips in: s in [1 - cd, 1] of each run
 					if (ShoutCdShown(s.shoutCd) > 0.001f) run(std::clamp(1.0f - ShoutCdShown(s.shoutCd), 0.0f, 1.0f), 1.0f, 0.9f);
+					// (Tempered) the shout's keystone at the top of the rim: dark while it comes back, frost-bright when it's ready
+					const bool ready = ShoutCdShown(s.shoutCd) <= 0.001f;
+					const ImVec2 kc{ cx, t };
+					const float r2 = 9 * k;
+					const ImVec2 ko[4] = { { kc.x, kc.y - r2 * 1.25f }, { kc.x + r2, kc.y }, { kc.x, kc.y + r2 * 1.25f }, { kc.x - r2, kc.y } };
+					const ImVec2 ki[4] = { { kc.x, kc.y - r2 * 0.7f }, { kc.x + r2 * 0.55f, kc.y }, { kc.x, kc.y + r2 * 0.7f }, { kc.x - r2 * 0.55f, kc.y } };
+					dl->AddConvexPolyFilled(ko, 4, IM_COL32(20, 18, 22, 255));
+					dl->AddPolyline(ko, 4, kGold, ImDrawFlags_Closed, 1.3f * k);
+					if (ready) {
+						const float pulse = 0.75f + 0.25f * std::sin(now * 2.6f);
+						dl->AddCircleFilled(kc, r2 * 1.3f, IM_COL32(120, 190, 255, static_cast<int>(50 * pulse)), 20);
+					}
+					dl->AddConvexPolyFilled(ki, 4, ready ? IM_COL32(160, 212, 255, 255) : IM_COL32(40, 46, 60, 255));
 				}
 				if (barsA < 0.999f) {   // (everything the plate drew, faded together)
 					for (int i = barsV0; i < dl->VtxBuffer.Size; ++i) {

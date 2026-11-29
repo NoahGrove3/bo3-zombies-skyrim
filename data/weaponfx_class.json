@@ -105,9 +105,19 @@
   "art": "CurseOfAlduin\\wfx\\cls_forsworn_alch.nif"
  },
  {
+  "model": "curseofalduin\\reapers\\forsworn.nif",
+  "key": 18,
+  "art": "CurseOfAlduin\\wfx\\cls_forsworn_alch_L.nif"
+ },
+ {
   "model": "curseofalduin\\reapers\\falmer.nif",
   "key": 0,
   "art": "CurseOfAlduin\\wfx\\cls_falmer_alch.nif"
+ },
+ {
+  "model": "curseofalduin\\reapers\\falmer.nif",
+  "key": 18,
+  "art": "CurseOfAlduin\\wfx\\cls_falmer_alch_L.nif"
  },
  {
   "model": "curseofalduin\\reapers\\dwarven.nif",
@@ -115,9 +125,19 @@
   "art": "CurseOfAlduin\\wfx\\cls_dwarven_alch.nif"
  },
  {
+  "model": "curseofalduin\\reapers\\dwarven.nif",
+  "key": 18,
+  "art": "CurseOfAlduin\\wfx\\cls_dwarven_alch_L.nif"
+ },
+ {
   "model": "curseofalduin\\reapers\\dragonpriest.nif",
   "key": 0,
   "art": "CurseOfAlduin\\wfx\\cls_dragonpriest_alch.nif"
+ },
+ {
+  "model": "curseofalduin\\reapers\\dragonpriest.nif",
+  "key": 18,
+  "art": "CurseOfAlduin\\wfx\\cls_dragonpriest_alch_L.nif"
  },
  {
   "model": "weapons\\newarmoury\\rapier\\steelrapier.nif",

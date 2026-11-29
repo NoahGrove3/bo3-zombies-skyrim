@@ -13,7 +13,7 @@ page = page.replace('__VIEWER__', (HERE / 'viewer.js').read_text()).replace('__V
 (out / 'index.html').write_text(page)
 keys = [m['key'] for c in data['classes'] for m in c['cands']] + [w['key'] for w in data['tablet'] if w['key']] + [w['key'] for w in data['wonders']] + ['flask_' + e for e in ('fire', 'frost', 'shock', 'poison', 'sun', 'blood')] + ['tablet']
 keys += ['altar', 'alt_heartstone', 'alt_pillarrock', 'alt_runecircle']   # (Nov 29: the real Echo Altar for the Movesets' freeing)
-keys += ['cls_staff_radiant', 'cls_wand_carian', 'cls_rapier_ss_none', 'cw_hip_daedric', 'cw_hip_silver']   # (Nov 29: our own models' own art, for the tier ladders - app.js ART_OF)
+keys += ['cls_staff_radiant', 'cls_wand_carian', 'cw_hip_daedric', 'cw_hip_silver'] + ['cls_rapier_ss_' + e for e in ('none', 'fire', 'frost', 'shock', 'sun', 'blood')]   # (Nov 29 afternoon: the Spellsword's look in each element)   # (Nov 29: our own models' own art, for the tier ladders - app.js ART_OF)
 FRESH = HERE.parent.parent.parent / 'build' / 'preview' / 'live'   # (re-exported from the game's models now: tools/preview/export_live.py)
 (out / 'live').mkdir(exist_ok=True)
 texs = set()

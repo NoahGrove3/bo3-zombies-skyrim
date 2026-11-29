@@ -257,6 +257,8 @@ namespace coa::Compass
 		}
 		if (world) {  // the shrines of the cities
 			for (std::size_t t = 0; t < gen::kTowns.size(); ++t) {
+				// (Noah's answer, Nov 29 afternoon: the Echo Altars and the Tablet too, "only once that city is discovered")
+				if (!Shops::Discovered(static_cast<int>(t))) continue;
 				if (auto* s = Shops::Placed(static_cast<int>(t), 0); s && s->GetWorldspace() == world) {
 					const float d = s->GetPosition().GetDistance(me);
 					if (d < 40000.0f && d > 150.0f) {
@@ -265,7 +267,7 @@ namespace coa::Compass
 					}
 				}
 			}
-			if (auto* tb = Tablet::Town() >= 0 ? Shops::Placed(Tablet::Town(), 7) : nullptr; tb && tb->GetWorldspace() == world) {
+			if (auto* tb = Tablet::Town() >= 0 && Shops::Discovered(Tablet::Town()) ? Shops::Placed(Tablet::Town(), 7) : nullptr; tb && tb->GetWorldspace() == world) {
 				const float d = tb->GetPosition().GetDistance(me);
 				if (d < 40000.0f && d > 150.0f) marks.push_back({ bearing(tb->GetPosition()), d, 2, "Tablet of Mysteries", 18, true, tb->GetPosition().x, tb->GetPosition().y, true });   // (a tablet: the map's standing-stone slab)
 			}

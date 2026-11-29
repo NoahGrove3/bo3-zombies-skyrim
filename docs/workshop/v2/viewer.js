@@ -203,10 +203,13 @@ function weaponFx(d, look) {
   const g = new THREE.Group(), list = [], bbs = [], pts = [];
   for (const { s, pos, uv, a, idx } of d.fx[look]) {
     if (s.tex === 'fxfireanim04loop' && typeof Flames === 'function') {   // (real fire: Skyrim's filmed flames in game, a tongue of flame here)
-      const cy = s.corner ? s.corner.filter((_, i) => i % 2) : [0, 9], mesh = Flames([{ at: s.at, pal: s.pal, h: Math.max(...cy) - Math.min(...cy) }]);
+      const cy = s.corner ? s.corner.filter((_, i) => i % 2) : [0, 9], hh = Math.max(...cy) - Math.min(...cy), kk = +((s.nm || '').match(/_fl(\d+)$/) || [0, 0])[1];
+      const mesh = Flames([{ at: s.at, pal: s.pal, h: hh, u: kk * .38 + (/^l1_/.test(s.nm || '') ? 7.3 : 0) }]);
       g.add(mesh); pts.push(s.at); list.push({ s, u: mesh.u, mesh, flame: true }); continue;
     }
     const m = fxMat(s.tex, s.pal, s.scale, { flip: s.flip, clamp: s.clamp, game: true, dark: s.dark, alpha: s.alpha, fo: s.fo });
+    // (Nov 29 afternoon: the faces' skin lies on the steel itself - drawn just in front of it, so Tier I's light shows instead of being lost in the surface)
+    if (/^(?:[pl]\d_)*(?:shell|fill)/.test(s.nm || '')) { m.polygonOffset = true; m.polygonOffsetFactor = -4; m.polygonOffsetUnits = -8; }
     const geo = new THREE.BufferGeometry();
     if (s.bb) {
       const c = s.corner, P = new Float32Array(s.n * 3);
@@ -368,7 +371,7 @@ function lookStyle(d, look) {
   for (const { s } of shapes) {
     if (s.tex === 'fxfireanim04loop') {   // (real fire: drawn as flames where the game stands them, not as a look's colour)
       const cy = s.corner ? s.corner.filter((_, i) => i % 2) : [0, 9];
-      (st.flames = st.flames || []).push({ at: s.at, pal: s.pal, h: Math.max(...cy) - Math.min(...cy), k: Math.min(1.4, s.scale || 1), nm: s.nm });
+      (st.flames = st.flames || []).push({ at: s.at, pal: s.pal, h: Math.max(...cy) - Math.min(...cy), k: Math.min(1.4, s.scale || 1), nm: s.nm, u: +((s.nm || '').match(/_fl(\d+)$/) || [0, 0])[1] * .38 });
       continue;
     }
     if (s.tex === 'bolt_edge') st.boltEdge = true;

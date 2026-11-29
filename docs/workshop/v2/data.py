@@ -1528,6 +1528,8 @@ def class_looks():
     for c in CLASSES:
         v = weaponlooks.W[c['lk']]
         c['looks'] = [dict(id=f'o{i + 1}', name=x['name'], desc=x['desc']) for i, x in enumerate(v[1])]
+        if c['id'] == 'spellsword':   # (Nov 29 afternoon: its looks in each element, as the game switches them by the spell in your other hand)
+            c['ellooks'] = {e: [dict(id=f'o{i + 1}', name=x['name'], desc=x['desc']) for i, x in enumerate(weaponlooks.W['ss_' + e][1])] for e in ('none', 'fire', 'frost', 'shock', 'sun', 'blood')}
 
 
 def wonder_looks():

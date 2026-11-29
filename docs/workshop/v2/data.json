@@ -3612,12 +3612,12 @@
     {
      "id": "o1",
      "name": "Shadowflame",
-     "desc": "Real violet fire licking up all along the scythe's blade."
+     "desc": "One living violet flame burning along the whole blade."
     },
     {
      "id": "o2",
-     "name": "Alchemist's Smoke",
-     "desc": "Dark violet smoke boiling off the blade like a spilled flask."
+     "name": "Alchemist's Fumes",
+     "desc": "Green-violet poison vapour curling off the blade, spores drifting away from it."
     },
     {
      "id": "o3",
@@ -3803,7 +3803,7 @@
     {
      "id": "o1",
      "name": "Bare Blade",
-     "desc": "A thin white line of light along the rapier's edge, nothing more."
+     "desc": "A white line of light along the rapier's edge, a gleam sweeping it."
     },
     {
      "id": "o2",
@@ -3825,7 +3825,171 @@
      "name": "Fencer's Runes",
      "desc": "Fine runes etched down the blade, faintly lit."
     }
-   ]
+   ],
+   "ellooks": {
+    "none": [
+     {
+      "id": "o1",
+      "name": "Bare Blade",
+      "desc": "A white line of light along the rapier's edge, a gleam sweeping it."
+     },
+     {
+      "id": "o2",
+      "name": "Spellbound",
+      "desc": "A faint blue enchantment glow over the steel, waiting for a spell."
+     },
+     {
+      "id": "o3",
+      "name": "Duelist's Gleam",
+      "desc": "A bright gleam sweeping along the blade now and then."
+     },
+     {
+      "id": "o4",
+      "name": "Mirror Steel",
+      "desc": "Polished steel with a bright sheen sweeping up it now and then."
+     },
+     {
+      "id": "o5",
+      "name": "Fencer's Runes",
+      "desc": "Fine runes etched down the blade, faintly lit."
+     }
+    ],
+    "fire": [
+     {
+      "id": "o1",
+      "name": "Fire-Bound",
+      "desc": "Fire running up the rapier with sparks lifting off the point."
+     },
+     {
+      "id": "o2",
+      "name": "Searing Edge",
+      "desc": "A white-hot edge, then one living flame along the blade."
+     },
+     {
+      "id": "o3",
+      "name": "Cinder Thrust",
+      "desc": "Embers streaming back off the blade as if from a thrust."
+     },
+     {
+      "id": "o4",
+      "name": "Flame Runes",
+      "desc": "Fire runes burning down the rapier, flickering."
+     },
+     {
+      "id": "o5",
+      "name": "Heat Shimmer",
+      "desc": "The steel glowing red along its spine with a heat haze above it."
+     }
+    ],
+    "frost": [
+     {
+      "id": "o1",
+      "name": "Frost-Bound",
+      "desc": "A cold white edge, then ice needles and frost breathing off the blade."
+     },
+     {
+      "id": "o2",
+      "name": "Cold Steel",
+      "desc": "Skyrim's frost cloud drifting slowly over the blade."
+     },
+     {
+      "id": "o3",
+      "name": "Ice Fang",
+      "desc": "A sharp white-blue cold gathered toward the point."
+     },
+     {
+      "id": "o4",
+      "name": "Frost Runes",
+      "desc": "Frost runes down the rapier, rime gathering round them."
+     },
+     {
+      "id": "o5",
+      "name": "Snow Thrust",
+      "desc": "Snow streaming off the point with every thrust."
+     }
+    ],
+    "shock": [
+     {
+      "id": "o1",
+      "name": "Storm-Bound",
+      "desc": "A charged blue edge, then lightning crackling along the rapier, sparks at its point."
+     },
+     {
+      "id": "o2",
+      "name": "Live Wire",
+      "desc": "A blue-white charge running in pulses up the blade."
+     },
+     {
+      "id": "o3",
+      "name": "Static Haze",
+      "desc": "A faint crackling shimmer round the steel."
+     },
+     {
+      "id": "o4",
+      "name": "Spark Runes",
+      "desc": "Runes that spark and jump with small bolts."
+     },
+     {
+      "id": "o5",
+      "name": "Arc Light",
+      "desc": "A steady white arc running the length of the edge."
+     }
+    ],
+    "sun": [
+     {
+      "id": "o1",
+      "name": "Sun-Bound",
+      "desc": "A golden edge, then sunfire burning along the rapier and rays standing off it."
+     },
+     {
+      "id": "o2",
+      "name": "Dawnguard",
+      "desc": "Golden light running along the blade like sunrise on steel."
+     },
+     {
+      "id": "o3",
+      "name": "Solar Edge",
+      "desc": "Bright sunfire licking along the edge."
+     },
+     {
+      "id": "o4",
+      "name": "Sun Runes",
+      "desc": "Dawn runes down the rapier, warm gold."
+     },
+     {
+      "id": "o5",
+      "name": "Sunbeam Edge",
+      "desc": "Thin rays of sunlight fanning off the edge."
+     }
+    ],
+    "blood": [
+     {
+      "id": "o1",
+      "name": "Arcane-Bound",
+      "desc": "A blue edge, then spirit wisps streaming tipward off the rapier."
+     },
+     {
+      "id": "o2",
+      "name": "Mana Edge",
+      "desc": "Arcane light running along the edge in bright beads."
+     },
+     {
+      "id": "o3",
+      "name": "Void Mist",
+      "desc": "A dark arcane mist clinging to the blade, blue only at its rim."
+     },
+     {
+      "id": "o4",
+      "name": "Arcane Runes",
+      "desc": "Arcane sigils floating down the blade, blue and bright."
+     },
+     {
+      "id": "o5",
+      "name": "Starlit Edge",
+      "desc": "Little stars glinting along the edge and drifting off."
+     }
+    ]
+   }
   }
  ],
  "tablet": [

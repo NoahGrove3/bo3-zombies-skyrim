@@ -3933,6 +3933,7 @@ namespace coa::Classes
 		// the Summoner's quarterstaff and the Spellsword's rapier wear their look with a second laid over it
 		// (Nov 29: one look through every tier - Tier I shows its faces alone, WeaponFx TierShows - so Sorcery at Tier I is retired)
 		if (t >= 4 && key == 2) return 11;
+		if (t >= 4 && key == 0) return 18;   // (Noah, Nov 29 afternoon: the Alchemist's Legendary "the most expressive" - its same flame twice over)
 		if (t >= 4 && key >= 3 && key <= 8) return key + 9;
 		return key;
 	}

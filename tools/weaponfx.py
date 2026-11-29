@@ -93,7 +93,8 @@ LEFT = {'tab_stormtalons_l', 'tab_talons_l', 'tab_cinderclaws_l'}
 # the class weapons: each takes another model at each tier (src/Classes.cpp AdoptTierLook), so each tier's model has its own
 # art; the Spellbound Rapier's look follows the element in your other hand (its BLADE_VIZ key: src/Classes.cpp LookKey)
 BV_KEYS = ['alch', 'carian', 'radiant', 'ss_none', 'ss_fire', 'ss_frost', 'ss_shock', 'ss_sun', 'ss_blood', 'slayer',
-           'carian1', 'radiant_L', 'ss_none_L', 'ss_fire_L', 'ss_frost_L', 'ss_shock_L', 'ss_sun_L', 'ss_blood_L']   # (Nov 27 final: 10 Destruction's Tier I; 11-17 the Legendary layers: src/Classes.cpp HandLookKey)
+           'carian1', 'radiant_L', 'ss_none_L', 'ss_fire_L', 'ss_frost_L', 'ss_shock_L', 'ss_sun_L', 'ss_blood_L',
+           'alch_L']   # (18, Nov 29 afternoon: the Alchemist's Legendary - the same living flame twice over, src/Classes.cpp HandLookKey)   # (Nov 27 final: 10 Destruction's Tier I; 11-17 the Legendary layers: src/Classes.cpp HandLookKey)
 BV_PICK = {'alch': ('o1', 'shadow'), 'carian': ('o1', 'purple'), 'radiant': ('o2', 'gold'), 'ss_none': ('o1', 'white'), 'ss_fire': ('o2', 'orange'), 'ss_frost': ('o1', 'iceblue'), 'ss_shock': ('o1', 'iceblue'), 'ss_sun': ('o1', 'orange'), 'ss_blood': ('o1', 'blue'), 'slayer': ('o3', 'gold')}   # (Noah's picks, the workshop 2026-11-25, doc 8cd53a1; ss_fire and slayer changed in doc 5865977, 2026-11-26)
 # (Noah's final tier picks, Nov 27: Destruction Tier I Sorcery then Glintstone Mist; Legendary: the Summoner's + Dawn Halo, the
 # Spellsword's + Spellbound; the Alchemist and Destruction at their brightest - the tier's strength alone)
@@ -102,7 +103,8 @@ BV_PICK.update({'carian1': ('o3', 'purple'), 'radiant_L': ('o1+o3', 'gold'), 'sl
 # Legendary; the Battle-mage's and the Spellsword's as they were)
 BV_PICK.update({'radiant_L': ('o2+o3', 'gold')})
 BV_PICK.update({k + '_L': (BV_PICK[k][0] + '+o2', BV_PICK[k][1]) for k in ['ss_none', 'ss_fire', 'ss_frost', 'ss_shock', 'ss_sun', 'ss_blood']})
-BV_PICK['ss_fire_L'] = ('o2+o1', BV_PICK['ss_fire'][1])   # (its own look is already Spellbound's: the bare blade's laid over it)
+BV_PICK['ss_fire_L'] = ('o2+o1', BV_PICK['ss_fire'][1])
+BV_PICK['alch_L'] = ('o1+o1', 'shadow')   # (Noah: "tier 2-legendary look the same. Legendary should look the most expressive")   # (its own look is already Spellbound's: the bare blade's laid over it)
 CLASS_MODELS = {   # the look key(s), each model: its steel shapes and band
     # (Noah, 2026-11-25: "the weapon effects are at the ends of each side of the staff ... the weapon heads, not the handles") each
     # staff's two capped heads - where its detail is - and none of the plain shaft between
@@ -955,7 +957,7 @@ def art_part(F, rows, rng, pre):
                 # coloured by our ramp, each a card that turns to face you (so never flat, never edge-on), every few units along the
                 # edge, each at its own moment of the burn - fire licking up, not a pattern sliding down
                 step = max(2.5, st['rep']) * wsc
-                ramp = {'shadow': 'violet', 'purple': 'violet', 'gold': 'gold', 'orange': 'fire', 'red': 'red', 'iceblue': 'frost', 'blue': 'blue', 'white': 'white'}.get(pal, 'violet')
+                ramp = {'shadow': 'violet', 'purple': 'violet', 'gold': 'gold', 'orange': 'fire', 'ss_none': 'fire', 'red': 'red', 'iceblue': 'frost', 'blue': 'blue', 'white': 'white'}.get(pal, 'violet')
                 for k_, sk in enumerate(np.arange(step * 0.5, s[-1], step)):
                     i = int(np.searchsorted(s, sk)); i = min(max(i, 1), n - 1)
                     f = (sk - s[i - 1]) / max(1e-6, s[i] - s[i - 1])

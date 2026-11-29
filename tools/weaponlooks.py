@@ -198,13 +198,18 @@ W['fang'] = (('orange', 'shadow'), [
     L('Black Dragon', 'Dark smoke pouring off the blade, orange burning only at its rim.',
       [E('shade_strip', 6.5, 3.6, 3.2, 0.9, 1.0, along='axis', blend='alpha', dark=True), E('stream_strip', 1.6, 1.0, 1.4, 1.0, 0.8)], [Fc('sk_swirls', 'all', 26.0, 0.55, scroll=6.0, blend='alpha', dark=True)])])
 W['alch'] = (('shadow', 'purple'), [
-    # (Noah, Nov 29: "should look like real purple fire not pulses or waves of flames going down the blade") real flames standing up
-    # all along the blade (tools/weaponfx.py REALFIRE: Skyrim's own fire, filmed with Ultimate HD Fire Effects, in violet), the
-    # enchantment's skin kept faint under them
-    L('Shadowflame', 'Real violet fire licking up all along the scythe\'s blade.',
-      [E('REALFIRE', 28.0, 0, 0, 8.5, 0.8), E('REALFIRE', 14.0, 0, 0, 5.5, 0.5, col='c2')], [Fc('sk_enchfill', 'all', 34.0, 0.18, scroll=3.0)]),
-    L('Alchemist\'s Smoke', 'Dark violet smoke boiling off the blade like a spilled flask.',
-      [E('shade_strip', 6.0, 3.4, 2.6, 0.9, 0.9, along='axis', blend='alpha', dark=True), E('sig_embers', 3.0, 1.6, 1.0, 0.8, 0.8, along='axis', col='c2')], [Fc('sk_swirls', 'all', 26.0, 0.5, scroll=5.0, blend='alpha', dark=True)]),
+    # (Noah, Nov 29: "should look like real purple fire not pulses or waves of flames going down the blade"; then, Nov 29 afternoon:
+    # "The flame look should be one living flame on the blade and tier 2-legendary look the same. Legendary should look the most
+    # expressive") one living flame: Skyrim's own filmed fire in violet, the tongues packed so close along the blade's edge they burn
+    # as one sheet, each at its own moment - one strip, so Tier II to Legendary show the same flame (Legendary: alch_L, the same
+    # flame twice over and brighter, src/WeaponFx.cpp kTierGain)
+    L('Shadowflame', 'One living violet flame burning along the whole blade.',
+      [E('REALFIRE', 24.0, 0, 0, 4.2, 0.42)], [Fc('sk_enchfill', 'all', 34.0, 0.18, scroll=3.0)]),
+    # (Noah's answer, Nov 29: "Toxic fumes - green-violet poison vapour curling off, spores drifting") so it can't be taken for the
+    # Shadowflame: a poison vapour, green at its heart and violet at its edges, curling up off the blade, spores drifting off it
+    L('Alchemist\'s Fumes', 'Green-violet poison vapour curling off the blade, spores drifting away from it.',
+      [E('vapour_strip', 5.2, 3.0, 3.4, 0.9, 0.7, along='axis', col='green'), E('mist_strip1', 3.6, 2.2, 4.6, 1.1, 0.35, col='c2'),
+       E('sig_embers', 3.2, 1.8, 1.4, 0.7, 0.75, along='axis', col='green')], [Fc('sk_vapour', 'all', 24.0, 0.4, scroll=6.0, col='green')]),
     L('Transmuted Edge', 'A violet line of heat along the blade, the steel glowing as if being changed.',
       [E('molten_strip', 2.0, 1.2, 2.4, 1.0, 1.1, col='c2')], [Fc('cracks', 'all', 22.0, 1.2, pulse=(3.0, 0.5, 1.2))])])
 W['carian'] = (('purple', 'blue'), [
@@ -224,8 +229,11 @@ W['radiant'] = (('gold', 'white'), [
     L('Dawn Halo', 'A halo of sunlight round each head, rays standing off it.',
       [E('ray_strip', 8.0, 0, 7.0, 0.6, 0.45), E('stream_strip', 1.2, 0.8, 1.6, 1.0, 0.8, col='c2')], [Fc('halo_shell', 'all', 18.0, 0.35, pulse=(4.0, 0.7, 1.1))])])
 W['ss_none'] = (('white', 'blue'), [
-    L('Bare Blade', 'A thin white line of light along the rapier\'s edge, nothing more.',
-      [E('molten_strip', 1.2, 0.8, 3.0, 1.0, 0.8)], [Fc('cracks', 'all', 16.0, 0.7)]),
+    # (Noah, Nov 29 afternoon: "The look from base-legendary [is] too similar and the spellsword should have a different look
+    # depending on what element the spell on the other hand is") every element's look built as a ladder: Tier I its skin, Tier II
+    # one thin line along the edge, Tier III the element itself, Legendary its second look laid over it
+    L('Bare Blade', 'A white line of light along the rapier\'s edge, a gleam sweeping it.',
+      [E('molten_strip', 3.0, 1.6, 3.0, 1.0, 2.0), E('sig_band', 1.8, 1.0, 2.6, 0.3, 1.1)], [Fc('cracks', 'all', 16.0, 1.8)]),
     L('Spellbound', 'A faint blue enchantment glow over the steel, waiting for a spell.',
       [E('stream_strip', 1.0, 0.6, 2.0, 1.0, 0.6, col='c2')], [Fc('sk_enchfill', 'all', 20.0, 0.35, scroll=5.0, col='c2')]),
     L('Duelist\'s Gleam', 'A bright gleam sweeping along the blade now and then.',
@@ -233,34 +241,34 @@ W['ss_none'] = (('white', 'blue'), [
 W['ss_fire'] = (('ss_none', 'orange'), [
     L('Fire-Bound', 'Fire running up the rapier with sparks lifting off the point.',
       [E('fire_rise0', 4.6, 2.6, 0.7, 1.2, 0.75, along='axis'), E('sig_embers', 2.4, 1.2, 0.8, 0.8, 1.0, along='axis', col='c2')], [Fc('sk_enchfill', 'all', 20.0, 0.3, scroll=3.0)]),
-    L('Searing Edge', 'A white-hot line along the edge with heat shimmering off it.',
-      [E('molten_strip', 1.4, 0.8, 1.6, 1.6, 1.2, col='c2'), E('fire_rise1', 2.4, 1.4, 0.5, 1.8, 0.4, along='axis')], [Fc('haze', 'edge', 14.0, 0.3, scroll=3.0)]),
+    L('Searing Edge', 'A white-hot edge, then one living flame along the blade.',
+      [E('molten_strip', 3.0, 1.6, 1.6, 1.6, 2.0, col='c2'), E('REALFIRE', 13.0, 0, 0, 3.0, 0.4)], [Fc('sk_enchfill', 'all', 18.0, 1.2, scroll=3.0)]),
     L('Cinder Thrust', 'Embers streaming back off the blade as if from a thrust.',
       [E('sig_embers', 3.0, 1.6, 0.6, 0.8, 1.2, along='axisdown'), E('stream_strip', 1.0, 0.6, 1.0, 1.0, 0.6, col='c2')], [Fc('sk_enchfill', 'band', 18.0, 0.3, scroll=3.0)])])
 W['ss_frost'] = (('iceblue', 'white'), [
-    L('Frost-Bound', 'Frost along the rapier with fine ice needles on its edge.',
-      [E('rime_strip', 2.6, 1.4, 24.0, 1.6, 1.2), E('vapour_strip', 3.6, 2.0, 5.0, 0.9, 0.4, along='axisdown', col='c2')], [Fc('frost_shell', 'edge', 12.0, 1.2, pulse=(3.4, 0.75, 1.1))]),
+    L('Frost-Bound', 'A cold white edge, then ice needles and frost breathing off the blade.',
+      [E('molten_strip', 3.0, 1.6, 2.0, 1.0, 2.0, col='c2'), E('rime_strip', 3.2, 1.8, 24.0, 1.6, 1.6), E('mist_strip0', 4.4, 2.4, 5.0, 0.9, 0.55), E('vapour_strip', 3.6, 2.0, 5.0, 0.9, 0.5, along='axisdown', col='c2')], [Fc('frost_shell', 'all', 12.0, 2.2, pulse=(3.4, 0.75, 1.1))]),
     L('Cold Steel', 'Skyrim\'s frost cloud drifting slowly over the blade.',
       [E('stream_strip', 1.0, 0.6, 2.0, 1.0, 0.6, col='c2')], [Fc('sk_frost', 'all', 16.0, 0.45, scroll=8.0)]),
     L('Ice Fang', 'A sharp white-blue cold gathered toward the point.',
       [E('sig_streak', 2.6, 1.4, 1.0, 0.6, 0.9, along='axis', col='c2'), E('molten_strip', 1.0, 0.6, 2.0, 1.0, 0.8)], [Fc('sk_frost', 'band', 14.0, 0.3, scroll=6.0)])])
 W['ss_shock'] = (('iceblue', 'white'), [
-    L('Storm-Bound', 'Lightning crackling along the rapier, sparks at its point.',
-      [E('bolt_edge', 3.0, 1.6, 0, 1, 1.2, **BOLT), E('stream_strip', 1.0, 0.6, 0.7, 2.0, 0.5, col='c2')], [Fc('bolt_shell', 'all', 14.0, 0.9, flip=(8, 4), fps=22)]),
+    L('Storm-Bound', 'A charged blue edge, then lightning crackling along the rapier, sparks at its point.',
+      [E('molten_strip', 3.0, 1.6, 1.0, 1.4, 2.0, col='c2'), E('bolt_edge', 3.0, 1.6, 0, 1, 1.2, **BOLT), E('stream_strip', 1.0, 0.6, 0.7, 2.0, 0.5, col='c2')], [Fc('bolt_shell', 'all', 14.0, 1.4, flip=(8, 4), fps=22)]),
     L('Live Wire', 'A blue-white charge running in pulses up the blade.',
       [E('sig_band', 1.4, 0.8, 0.8, 0.5, 1.1, along='axis', col='c2'), E('stream_strip', 1.2, 0.8, 0.5, 2.4, 0.8)], [Fc('sk_shock', 'all', 14.0, 0.6, scroll=1.4)]),
     L('Static Haze', 'A faint crackling shimmer round the steel.',
       [E('sig_embers', 2.0, 1.0, 0.5, 0.8, 1.0, along='axis', col='c2')], [Fc('sk_shock', 'band', 16.0, 0.4, scroll=2.0), Fc('haze', 'edge', 14.0, 0.3, scroll=2.0)])])
 W['ss_sun'] = (('orange', 'gold'), [
-    L('Sun-Bound', 'Orange radiance round the rapier, rays standing off it.',
-      [E('ray_strip', 7.0, 0, 8.0, 0.6, 0.45), E('stream_strip', 1.2, 0.8, 1.2, 1.0, 0.8, col='c2')], [Fc('halo_shell', 'all', 18.0, 0.35, pulse=(4.0, 0.7, 1.1))]),
+    L('Sun-Bound', 'A golden edge, then sunfire burning along the rapier and rays standing off it.',
+      [E('molten_strip', 3.0, 1.6, 2.0, 1.0, 2.0, col='c2'), E('REALFIRE', 11.0, 0, 0, 3.2, 0.35, col='gold'), E('ray_strip', 7.0, 0, 8.0, 0.6, 0.4)], [Fc('halo_shell', 'all', 18.0, 1.2, pulse=(4.0, 0.7, 1.1))]),
     L('Dawnguard', 'Golden light running along the blade like sunrise on steel.',
       [E('stream_strip', 1.6, 1.0, 1.4, 1.0, 0.9, along='axis', col='c2'), E('sig_band', 2.0, 1.0, 3.0, 0.3, 0.6)], [Fc('sk_enchfill', 'all', 18.0, 0.35, scroll=4.0, col='c2')]),
     L('Solar Edge', 'Bright sunfire licking along the edge.',
       [E('fire_rise1', 3.0, 1.6, 0.6, 1.6, 0.55, along='axis'), E('molten_strip', 1.0, 0.6, 2.0, 1.0, 0.8, col='c2')], [Fc('halo_shell', 'edge', 14.0, 0.3)])])
 W['ss_blood'] = (('blue', 'arcane'), [
-    L('Arcane-Bound', 'Blue spirit wisps streaming tipward off the rapier.',
-      [E('wisp_strip', 4.6, 2.6, 1.8, 0.7, 0.42, along='axis'), E('wisp_strip', 3.4, 1.8, 1.2, 1.1, 0.28, along='axis', col='c2')], [Fc('sk_wisps', 'all', 16.0, 0.3, flip=(2, 2), fps=3)]),
+    L('Arcane-Bound', 'A blue edge, then spirit wisps streaming tipward off the rapier.',
+      [E('molten_strip', 3.0, 1.6, 1.6, 1.4, 2.0, col='c2'), E('wisp_strip', 4.6, 2.6, 1.8, 0.7, 0.42, along='axis'), E('wisp_strip', 3.4, 1.8, 1.2, 1.1, 0.28, along='axis', col='c2')], [Fc('sk_wisps', 'all', 16.0, 1.2, flip=(2, 2), fps=3)]),
     L('Mana Edge', 'Arcane light running along the edge in bright beads.',
       [E('molten_strip', 1.2, 0.8, 1.6, 1.8, 1.1, col='c2'), E('stream_strip', 1.0, 0.6, 1.0, 1.0, 0.6)], [Fc('sk_enchfill', 'band', 16.0, 0.3, scroll=4.0)]),
     L('Void Mist', 'A dark arcane mist clinging to the blade, blue only at its rim.',
@@ -487,8 +495,8 @@ for _k, _v in MORE.items(): W[_k][1].extend(_v)
 # (the sixth, after the five, so the looks already picked keep their numbers)
 W['carian'][1].append(
     L('Elemental Trinity', 'Fire, frost and lightning wound round each other along the wand.',
-      [E('REALFIRE', 8.0, 0, 0, 4.0, 0.75, col='orange'), E('mist_strip0', 3.4, 2.0, 3.0, 1.0, 0.45, along='axis', col='iceblue'),
-       E('bolt_edge', 2.8, 1.6, 0, 1, 1.1, col='blue', **BOLT)], [Fc('sk_frost', 'band', 16.0, 0.3, scroll=2.0, col='iceblue')]))
+      [E('REALFIRE', 8.0, 0, 0, 2.6, 0.5, col='orange'), E('mist_strip0', 4.2, 2.4, 3.0, 1.0, 0.85, along='axis', col='iceblue'),
+       E('bolt_edge', 3.4, 2.0, 0, 1, 1.7, col='blue', **BOLT)], [Fc('sk_frost', 'band', 16.0, 0.5, scroll=2.0, col='iceblue')]))
 assert all(len(v[1]) == (6 if k == 'carian' else 5) for k, v in W.items()), [k for k, v in W.items() if len(v[1]) != (6 if k == 'carian' else 5)]   # (the Carian Wand: a sixth, the Elemental Trinity, Noah's Nov 29 ask)
 
 LOOKS3 = {k: v[1] for k, v in W.items()}

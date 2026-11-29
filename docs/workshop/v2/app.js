@@ -537,14 +537,28 @@ const ART_OF = { cw_staff: 'cls_staff_radiant', cw_wand: 'cls_wand_carian', cw_r
 // what each class's Legendary lays over its look today (the game's _L arts); none: the look alone, brighter
 const LEG_LAYER = { summoner: 'o3', spellsword: 'o2', alchemist: '', destruction: '' };
 const CUR_LOOK = { summoner: 'o1', spellsword: 'o1', alchemist: 'o3', destruction: 'o1' };
+const ASKED_LOOK = { destruction: 'o6' };   // (the Elemental Trinity, his ask of Nov 29)
+const LEG_SELF = { alchemist: true };       // (Nov 29 afternoon: the Alchemist's Legendary is its own flame twice over, brighter - the game's alch_L)
+// (Noah, Nov 29 afternoon: "the spellsword should have a different look depending on what element the spell on the other hand is")
+// the rapier's look shown in each element, as the game switches it by the spell in your other hand
+const SS_ELS = [['none', 'No spell'], ['fire', 'Fire'], ['frost', 'Frost'], ['shock', 'Shock'], ['sun', 'Sun'], ['blood', 'Arcane']];
+let ssEl = 'fire';
+// (what the game wears in each element today: tools/weaponfx.py BV_PICK - its look and its Legendary's)
+const SS_BASE = { none: ['o1', 'o2'], fire: ['o2', 'o1'], frost: ['o1', 'o2'], shock: ['o1', 'o2'], sun: ['o1', 'o2'], blood: ['o1', 'o2'] };
+// the Spellsword's picks are kept per element (ladder_fire, layer_fire ...); the rest as they were
+const elPicks = (c, picks) => c.id !== 'spellsword' ? picks : { ladder: picks['ladder_' + ssEl] || (ssEl === 'none' ? picks.ladder : '') || '', layer: picks['layer_' + ssEl] != null ? picks['layer_' + ssEl] : (ssEl === 'none' ? picks.layer : SS_BASE[ssEl][1]), note: picks.note };
+const looksOf = c => c.ellooks && c.ellooks[ssEl] ? c.ellooks[ssEl] : c.looks;
 function ladders(c, picks) {
-  const ids = c.looks.map(l => l.id), cur = picks.ladder || CUR_LOOK[c.id] || ids[0];
-  const lay = look => { const l = picks.ladder === look && picks.layer != null ? picks.layer : LEG_LAYER[c.id]; return l === look ? ids.find(x => x !== look) : l; };
-  const order = [cur].concat(ids.filter(x => x !== cur)).slice(0, 3);
-  return order.map((look, i) => ({ look, layer: lay(look) || '', cur: i === 0 && !picks.ladder }));
+  const ids = looksOf(c).map(l => l.id), cur = picks.ladder || (c.id === 'spellsword' ? SS_BASE[ssEl][0] : CUR_LOOK[c.id]) || ids[0];
+  const lay = look => { const l = picks.ladder === look && picks.layer != null ? picks.layer : c.id === 'spellsword' ? SS_BASE[ssEl][1] : LEG_LAYER[c.id]; return l === look ? ids.find(x => x !== look) : l; };
+  // (Noah, Nov 29 afternoon: "I don't see the fire, frost, and lightning look on the [Carian] wand") a look made at his ask always
+  // has its row, second after his own
+  const asked = ASKED_LOOK[c.id] && ids.includes(ASKED_LOOK[c.id]) && ASKED_LOOK[c.id] !== cur ? [ASKED_LOOK[c.id]] : [];
+  const order = [cur].concat(asked, ids.filter(x => x !== cur && !asked.includes(x))).slice(0, 3);
+  return order.map((look, i) => ({ look, layer: LEG_SELF[c.id] && look === cur ? look : (lay(look) || ''), cur: i === 0 && !picks.ladder }));
 }
-const ladName = (c, L) => (c.looks.find(l => l.id === L.look) || {}).name || L.look;
-function ladAbout(c, L) { const n = id => (c.looks.find(l => l.id === id) || {}).name || id; return L.layer ? `Legendary lays ${n(L.layer)} over it.` : 'Legendary: the whole look, brighter.'; }
+const ladName = (c, L) => (looksOf(c).find(l => l.id === L.look) || {}).name || L.look;
+function ladAbout(c, L) { const n = id => (looksOf(c).find(l => l.id === id) || {}).name || id; return L.layer === L.look ? 'Tier II to Legendary the same flame; Legendary burns it twice over, brighter.' : L.layer ? `Legendary lays ${n(L.layer)} over it.` : 'Legendary: the whole look, brighter.'; }
 let tierSig = '';
 function paintClass(rebuildTiers) {
   if (!curCls) return;
@@ -555,11 +569,12 @@ function paintClass(rebuildTiers) {
   const picks = DB.get('tierlook', c.id) || {}, key = p.model;
   const tiers = $('#tiers', box);
   if (!key) { tiers.innerHTML = `<h3 class="sub">2. Its look at each tier</h3><p class="empty">Pick the model first: its tier looks show here, on it.</p>`; tierSig = ''; return; }
-  const art = ART_OF[key] || key, lads = ladders(c, picks), sig = art + '|' + JSON.stringify(lads);
+  const art = key === 'cw_rapier' ? 'cls_rapier_ss_' + ssEl : (ART_OF[key] || key), ep = elPicks(c, picks), lads = ladders(c, ep), sig = art + '|' + JSON.stringify(lads);
   if (sig !== tierSig) {
     tierSig = sig;
     VIEWS.filter(v => v.cv.closest('#tiers')).forEach(v => { GL.remove(v); VIEWS.splice(VIEWS.indexOf(v), 1); });
     tiers.innerHTML = `<h3 class="sub">2. Its look at each tier</h3><p class="hint">(Your note, Nov 29: less busy, and a bigger difference from one tier to the next.) Each tier now shows more of one look's own parts, so you can tell them apart at a glance: <b>Base</b> the bare model; <b>Tier I</b> only a soft light in the steel's faces; <b>Tier II</b> and one clean line of light along the edges; <b>Tier III</b> the whole look; <b>Legendary</b> the whole look with a second laid over it, brighter. Pick the row you want - the game shows exactly these parts at each tier.</p>`
+      + (key === 'cw_rapier' ? `<div class="chips" id="ssel" role="group" aria-label="The spell in your other hand">${SS_ELS.map(([e, n]) => `<button class="chip" data-el="${e}" aria-pressed="${e === ssEl}">${n}</button>`).join('')}</div><p class="hint">The spell in your other hand picks the rapier's look - pick one to see its ladder.</p>` : '')
       + lads.map((L, i) => `<div class="ladder" data-lad="${i}"><div class="classhead"><h4 style="font-size:18px">${esc(ladName(c, L))}</h4><span>${esc(ladAbout(c, L))}</span></div>
 <div class="ladrow">${LADDER.map(([t, tn, tsub]) => `<figure class="ladcell"><canvas aria-label="${esc(ladName(c, L))} at ${tn}, turning"></canvas><figcaption><b>${tn}</b><span>${tsub}</span></figcaption></figure>`).join('')}</div>
 <div class="row"><button class="btn pass" data-ladder="${i}" aria-pressed="false">Use this look</button>${L.cur ? '<span class="lbl">&nbsp;Your look today, redesigned</span>' : ''}</div></div>`).join('')
@@ -570,13 +585,15 @@ function paintClass(rebuildTiers) {
       const apply = () => { tierParts(v.fx, t); if (t === 4 && L.layer) { v.layer(L.layer, 0.8); tierParts(v.fx2, 4); } };
       const wait = setInterval(() => { if (v.fx) { clearInterval(wait); apply(); } }, 120);
     }));
-    tiers.onclick = async e => { const b = e.target.closest('button[data-ladder]'); if (!b) return; const L = lads[+b.dataset.ladder], prev = DB.get('tierlook', c.id) || {};
-      const on = prev.ladder === L.look && (prev.layer || '') === (L.layer || '');
-      await saveTo('tierlook', c.id, { ladder: on ? '' : L.look, layer: on ? '' : (L.layer || ''), note: prev.note || '' }, $('[data-sv="tiers"]', tiers)); paintClass(); };
+    tiers.onclick = async e => { const ch = e.target.closest('#ssel button[data-el]'); if (ch) { ssEl = ch.dataset.el; tierSig = ''; paintClass(true); return; }
+      const b = e.target.closest('button[data-ladder]'); if (!b) return; const L = lads[+b.dataset.ladder], prev = DB.get('tierlook', c.id) || {}, pe = elPicks(c, prev);
+      const on = pe.ladder === L.look && (pe.layer || '') === (L.layer || '');
+      const row = Object.assign({}, prev, c.id === 'spellsword' && ssEl !== 'none' ? { ['ladder_' + ssEl]: on ? '' : L.look, ['layer_' + ssEl]: on ? '' : (L.layer || '') } : { ladder: on ? '' : L.look, layer: on ? '' : (L.layer || '') });
+      delete row.savedAt; await saveTo('tierlook', c.id, row, $('[data-sv="tiers"]', tiers)); paintClass(); };
     drawAbil(c, key, picks.ladder || lads[0].look);
   }
   paintAbil(c);
-  $$('.ladder', tiers).forEach(a => { const L = lads[+a.dataset.lad], on = picks.ladder === L.look && (picks.layer || '') === (L.layer || ''); a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Use this look'; });
+  $$('.ladder', tiers).forEach(a => { const L = lads[+a.dataset.lad], on = ep.ladder === L.look && (ep.layer || '') === (L.layer || ''); a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Use this look'; });
   const tn = $('[data-note="tiers"]', tiers); if (tn && document.activeElement !== tn) tn.value = picks.note || '';
 }
 

@@ -568,13 +568,15 @@ function membraneGeo(tris) {
 const FLAME_RAMP = { violet: ['#12001c', '#7a22f0', '#d9a8ff'], fire: ['#3a0700', '#ff5a10', '#fff1b8'], gold: ['#4a2600', '#ffa424', '#ffe9b0'],
   frost: ['#06213a', '#6cc0ff', '#ffffff'], blue: ['#0a1450', '#4f7bff', '#e8f0ff'], white: ['#30343f', '#dfe8ff', '#ffffff'], red: ['#200000', '#e0262b', '#ffc0a0'],
   flame: ['#3a0700', '#ff5a10', '#fff1b8'], sun: ['#4a2600', '#ffb52e', '#fffbe6'], blood: ['#140000', '#9a0010', '#ff5a48'] };
-const FLAMEVS = `attribute vec3 aC, aC0, aC1, aC2; attribute float aH, aSeed, aK; uniform vec3 up; varying vec2 vUv; varying float vSeed, vK; varying vec3 vC0, vC1, vC2;
+const FLAMEVS = `attribute vec3 aC, aC0, aC1, aC2; attribute float aH, aSeed, aK, aU; uniform vec3 up; varying vec2 vUv; varying float vSeed, vK, vU; varying vec3 vC0, vC1, vC2;
 void main(){ vec4 cv = modelViewMatrix * vec4(aC, 1.); vec3 u = normalize(mat3(modelViewMatrix) * up); vec3 r = normalize(cross(u, vec3(0., 0., 1.)));
-  vec3 p = cv.xyz + r * position.x * aH * .62 + u * (position.y - .12) * aH; vUv = position.xy; vSeed = aSeed; vK = aK; vC0 = aC0; vC1 = aC1; vC2 = aC2;
+  vec3 p = cv.xyz + r * position.x * aH * .62 + u * (position.y - .12) * aH; vUv = position.xy; vSeed = aSeed; vK = aK; vU = aU; vC0 = aC0; vC1 = aC1; vC2 = aC2;
   gl_Position = projectionMatrix * vec4(p, 1.); }`;
-const FLAMEFS = NOISE + `uniform float time, gain; varying vec2 vUv; varying float vSeed, vK; varying vec3 vC0, vC1, vC2;
-void main(){ float x = vUv.x, y = vUv.y, t = time + vSeed * 10.;
-  vec3 q = vec3(x * 2.2, y * 1.6 - t * 1.9, vSeed * 7. + t * .35);
+// (Nov 29 afternoon, Noah: "one living flame on the blade") every card reads one shared field of fire at its own place along the
+// edge (vU), so the tongues side by side move as one flame, not a row of separate ones
+const FLAMEFS = NOISE + `uniform float time, gain; varying vec2 vUv; varying float vSeed, vK, vU; varying vec3 vC0, vC1, vC2;
+void main(){ float x = vUv.x, y = vUv.y, t = time + vSeed * .6;
+  vec3 q = vec3((x * .62 + vU) * 1.5, y * 1.6 - t * 1.9, t * .35);
   float n1 = fbm(q * 1.6), n2 = fbm(q * 3.4 + vec3(0., -t * 1.2, 3.));
   float xs = x + (n1 * .22 + sin(t * 2.3 + vSeed * 6.) * .04) * y;
   float w = .34 * pow(max(1. - y, 0.), .55) * smoothstep(0., .18, y) + .015;
@@ -586,12 +588,12 @@ void main(){ float x = vUv.x, y = vUv.y, t = time + vSeed * 10.;
 function Flames(list) {
   const base = new THREE.PlaneGeometry(1, 1).translate(0, .5, 0), geo = new THREE.InstancedBufferGeometry();
   geo.index = base.index; geo.setAttribute('position', base.attributes.position); geo.instanceCount = list.length;
-  const C = new Float32Array(list.length * 3), K0 = new Float32Array(list.length * 3), K1 = new Float32Array(list.length * 3), K2 = new Float32Array(list.length * 3), H = new Float32Array(list.length), S = new Float32Array(list.length), K = new Float32Array(list.length);
+  const U = new Float32Array(list.length), C = new Float32Array(list.length * 3), K0 = new Float32Array(list.length * 3), K1 = new Float32Array(list.length * 3), K2 = new Float32Array(list.length * 3), H = new Float32Array(list.length), S = new Float32Array(list.length), K = new Float32Array(list.length);
   list.forEach((f, i) => {
-    C.set(f.at, i * 3); H[i] = f.h; S[i] = Math.random(); K[i] = f.k == null ? 1 : f.k;
+    C.set(f.at, i * 3); H[i] = f.h; S[i] = Math.random(); U[i] = f.u != null ? f.u : i * .45; K[i] = f.k == null ? 1 : f.k;
     const R = FLAME_RAMP[f.pal] || FLAME_RAMP.fire; v3c(R[0]).toArray(K0, i * 3); v3c(R[1]).toArray(K1, i * 3); v3c(R[2]).toArray(K2, i * 3);
   });
-  for (const [n, a, w] of [['aC', C, 3], ['aC0', K0, 3], ['aC1', K1, 3], ['aC2', K2, 3], ['aH', H, 1], ['aSeed', S, 1], ['aK', K, 1]]) geo.setAttribute(n, new THREE.InstancedBufferAttribute(a, w));
+  for (const [n, a, w] of [['aC', C, 3], ['aC0', K0, 3], ['aC1', K1, 3], ['aC2', K2, 3], ['aH', H, 1], ['aSeed', S, 1], ['aK', K, 1], ['aU', U, 1]]) geo.setAttribute(n, new THREE.InstancedBufferAttribute(a, w));
   const u = { time: { value: 0 }, gain: { value: 1.7 }, up: { value: new THREE.Vector3(0, 1, 0) } };
   const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: u, vertexShader: FLAMEVS, fragmentShader: FLAMEFS, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...ADD() }));
   m.frustumCulled = false; m.layers.enable(1); m.renderOrder = 7; m.u = u;
@@ -642,7 +644,7 @@ function weaponAura(d, regionPts, o) {
   if (fl) {
     flm = Flames(fl.map(f => Object.assign({}, f, { k: (f.k == null ? 1 : f.k) * Math.min(1.5, k) }))); g.add(flm);
     const R = FLAME_RAMP[fl[0].pal] || FLAME_RAMP.fire, c = fl.reduce((a, f) => [a[0] + f.at[0], a[1] + f.at[1], a[2] + f.at[2]], [0, 0, 0]).map(x => x / fl.length);
-    lamp = new THREE.PointLight(new THREE.Color(R[1]), 1.6 * Math.min(1.4, k), span * 1.4, 1.6); lamp.position.set(...c); g.add(lamp);   // (the fire's own light on the steel)
+    // (Noah's answer, Nov 29 afternoon: "Only the flames' own glow" - no light thrown on the steel, as in the game)
   }
   let bolts = null;
   if ((E.bolts || (o.boltEdge && fl)) && pts.length > 20) { bolts = Bolts({ el: o.el, width: span * .006, gain: 2.4 * k }); g.add(bolts); }
