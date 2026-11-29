@@ -413,6 +413,19 @@ namespace coa::Compass
 		auto* dh = RE::TESDataHandler::GetSingleton();
 		if (!dh) return out;
 		using T = RE::QUEST_DATA::Type;
+		// (Noah, Nov 29: "the quest window needs to include ALL of Skyrims quests, quest descriptions ... and everything base skyrim has
+		// on their quest menu") each quest's description is its newest entry in your quest log - the paragraph Skyrim's own journal
+		// shows - read from the player's log (each entry's owner, its text read by the game)
+		std::unordered_map<RE::TESQuest*, std::pair<int, std::string>> desc;
+		if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+			for (auto* it : pl->GetQuestLog()) {
+				if (!it || !it->owner || !it->hasLogEntry) continue;
+				const int stage = it->owningStage ? static_cast<int>(it->owningStage->data.index) : 0;
+				auto& d = desc[it->owner];
+				if (!d.second.empty() && stage < d.first) continue;   // (the newest: the furthest stage reached)
+				if (const char* e = it->GetLogEntry(it->owner); e && *e) d = { stage, e };
+			}
+		}
 		for (auto* q : dh->GetFormArray<RE::TESQuest>()) {
 			if (!q) continue;
 			const bool done = q->IsCompleted();
@@ -425,7 +438,8 @@ namespace coa::Compass
 				else if (st == RE::QUEST_OBJECTIVE_STATE::kCompletedDisplayed || (done && st == RE::QUEST_OBJECTIVE_STATE::kCompleted)) j.goals.emplace_back(Fill(q, o->displayText.c_str()), true);
 			}
 			const char* n = q->GetName();
-			if (!n || !*n || j.goals.empty()) continue;
+			if (const auto d = desc.find(q); d != desc.end()) j.text.push_back(Fill(q, d->second.second));
+			if (!n || !*n || (j.goals.empty() && j.text.empty())) continue;
 			j.quest = q, j.title = n, j.active = !done && q->IsActive(), j.done = done;
 			const auto t = q->GetType();
 			j.kind = t == T::kMainQuest ? "Main quest" : t == T::kSideQuest ? "Side quest" : t == T::kMiscellaneous ? "Miscellaneous" : t == T::kDaedric ? "Daedric" :

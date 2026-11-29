@@ -166,6 +166,21 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 	}
 	auto& L = a_magic ? g_magLists : g_invLists;
 	if (!mv || !ResolveLists(mv, L, a_magic ? "Magic" : "Inventory")) return;
+	// (Noah, Nov 29: "make the model much larger so it almost fills that bottom right space on the card. this should apply to all of
+	// skyrims and my mods items" - and the magic's the same) the game turns every item's and spell's own 3D model: its size is
+	// Skyrim's interface settings, which SkyUI sets again as a menu opens - ours are set over them every frame the menu is up, the
+	// size it had times 1.7 (a size Skyrim keeps for this session only, never written to your Skyrim.ini)
+	{
+		static float base[2] = { -1.0f, -1.0f };
+		static constexpr const char* kScale[2] = { "fInventory3DItemPosScaleWide:Interface", "fMagic3DItemPosScaleWide:Interface" };
+		if (auto* ini = RE::INISettingCollection::GetSingleton()) {
+			if (auto* st = ini->GetSetting(kScale[a_magic ? 1 : 0])) {
+				float& b0 = base[a_magic ? 1 : 0];
+				if (b0 < 0.0f || std::abs(st->GetFloat() - b0 * 1.7f) > 0.001f) b0 = st->GetFloat();   // (SkyUI set it again: that's the base)
+				st->data.f = b0 * 1.7f;
+			}
+		}
+	}
 	int sel = -1, csel = -1;
 	auto rows = ReadList(mv, L.items, sel, false);
 	auto cats = L.cats.empty() ? std::vector<MenuRow>{} : ReadList(mv, L.cats, csel, true);
@@ -448,25 +463,10 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			auto sk = Compass::Journal();
 			std::vector<Compass::JournalQuest> done;
 			for (auto& q : sk) (q.done ? done : quests).push_back(std::move(q));
-			// the lore: the Greybeard's account and each freed city's page
-			auto strip = [](std::string_view a_html) {
-				std::string o;
-				bool tag = false;
-				for (const char ch : a_html) { if (ch == '<') tag = true; else if (ch == '>') tag = false; else if (!tag) o += ch; }
-				return o;
-			};
-			for (const auto& ch : codex::kChapters) {
-				const bool city = ch.book >= 5;
-				if (ch.book != 0 && !(city && Curse::Freed(ch.book - 5))) continue;
-				Compass::JournalQuest l;
-				l.title = std::string(ch.title), l.kind = std::string(codex::kBooks[std::clamp(ch.book, 0, static_cast<int>(codex::kBooks.size()) - 1)]);
-				l.section = "LORE", l.ours = true;
-				for (auto para : ch.paras) l.text.push_back(strip(para));
-				quests.push_back(std::move(l));
-			}
+			// (Noah, Nov 29: "also remove the Lore section since the echo alter and the book explain it")
 			for (auto& q : done) quests.push_back(std::move(q));
 		}
-		logger::info("journal: ours - {} entries (quests, lore), opened on {}", quests.size(), g_startTab.load() == 2 ? "SYSTEM" : "QUESTS");
+		logger::info("journal: ours - {} entries (quests), opened on {}", quests.size(), g_startTab.load() == 2 ? "SYSTEM" : "QUESTS");
 	}
 	openA = std::min(1.0f, openA + dt * 5.0f);
 	dl->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 2, 1, static_cast<int>(215 * openA)));
@@ -518,8 +518,10 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 	if (tab == 0) {
 		// QUESTS (as Edge UI's): the list at the left under its sections, the chosen one's page at the right - its title, kind, a
 		// carved rule, then its goals (or a lore page's text)
-		const float L = W * 0.12f, lw = W * 0.29f, top = 10.5f * u, rowH = 2.5f * u, headH = 2.0f * u, bottom = H - 5.0f * u;
-		const float R = L + lw + 3.5f * u, rw = W * 0.88f - R;
+		// (Noah, Nov 29: "Make the window text centered evenly for both sides and make the text gold not orange") the list and the page
+		// each half of the window, either side of the middle
+		const float gap = 3.5f * u, L = W * 0.12f, lw = W * 0.5f - gap * 0.5f - L, top = 10.5f * u, rowH = 2.5f * u, headH = 2.0f * u, bottom = H - 5.0f * u;
+		const float R = W * 0.5f + gap * 0.5f, rw = W * 0.88f - R;
 		const int n = static_cast<int>(quests.size());
 		if (n == 0) {
 			TTextC(dl, Inter(), 1.0f * u, W * 0.5f, top + 3.0f * u, Fade(kTTxt, openA), "No quests under way.");
@@ -544,16 +546,16 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			mouse.Note(cur, in);
 			// the list's panel: a dark glass with an ember edge, like the ring's
 			dl->AddRectFilledMultiColor({ L - 1.2f * u, top - 1.0f * u }, { L + lw + 1.2f * u, bottom + 0.6f * u }, IM_COL32(20, 10, 6, static_cast<int>(150 * openA)), IM_COL32(20, 10, 6, static_cast<int>(90 * openA)), IM_COL32(20, 10, 6, static_cast<int>(90 * openA)), IM_COL32(20, 10, 6, static_cast<int>(150 * openA)));
-			dl->AddLine({ L + lw + 1.2f * u, top - 1.0f * u }, { L + lw + 1.2f * u, bottom + 0.6f * u }, IM_COL32(255, 122, 60, static_cast<int>(70 * openA)), 1.0f);
+			dl->AddLine({ L + lw + 1.2f * u, top - 1.0f * u }, { L + lw + 1.2f * u, bottom + 0.6f * u }, IM_COL32(241, 200, 110, static_cast<int>(70 * openA)), 1.0f);
 			dl->PushClipRect({ L - 1.2f * u, top - 0.5f * u }, { L + lw + 1.2f * u, bottom }, true);
 			for (const auto& r : rows) {
 				const float y = top + r.y - qscroll;
 				if (y < top - r.h || y > bottom) continue;
 				if (r.q < 0) {   // a section's name, an ember rule after it
 					const auto& sec = quests[-1 - r.q].section;
-					TText(dl, HF(), 0.72f * u, { L + 0.4f * u, y + 0.55f * u }, Fade(kTAcc, openA), sec, 0.35f);
+					TText(dl, HF(), 0.72f * u, { L + 0.4f * u, y + 0.55f * u }, Fade(kTGold, openA), sec, 0.35f);
 					const float sx = L + 0.4f * u + TMeasure(HF(), 0.72f * u, sec, 0.35f).x + 0.8f * u;
-					dl->AddRectFilledMultiColor({ sx, y + 1.0f * u }, { L + lw, y + 1.06f * u }, IM_COL32(255, 122, 60, static_cast<int>(90 * openA)), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, static_cast<int>(90 * openA)));
+					dl->AddRectFilledMultiColor({ sx, y + 1.0f * u }, { L + lw, y + 1.06f * u }, IM_COL32(241, 200, 110, static_cast<int>(90 * openA)), IM_COL32(241, 200, 110, 0), IM_COL32(241, 200, 110, 0), IM_COL32(241, 200, 110, static_cast<int>(90 * openA)));
 					continue;
 				}
 				const int i = r.q;
@@ -562,8 +564,8 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 				const bool on = i == qsel;
 				const auto& q = quests[i];
 				if (on) {
-					dl->AddRectFilledMultiColor({ L, y }, { L + lw, y + rowH - 0.3f * u }, IM_COL32(255, 122, 60, static_cast<int>(70 * openA)), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(255, 122, 60, static_cast<int>(70 * openA)));
-					dl->AddRectFilled({ L, y }, { L + 0.22f * u, y + rowH - 0.3f * u }, Fade(kTAcc, openA));
+					dl->AddRectFilledMultiColor({ L, y }, { L + lw, y + rowH - 0.3f * u }, IM_COL32(241, 200, 110, static_cast<int>(70 * openA)), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(241, 200, 110, static_cast<int>(70 * openA)));
+					dl->AddRectFilled({ L, y }, { L + 0.22f * u, y + rowH - 0.3f * u }, Fade(kTGold, openA));
 				}
 				const ImVec2 dc{ L + 1.1f * u, y + rowH * 0.42f };
 				const float dr = 0.32f * u;
@@ -581,7 +583,7 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			dl->PopClipRect();
 			if (maxScroll > 0) {   // (a thin ember scroll mark)
 				const float bh = view * view / (yy + 1e-3f), by = top + (view - bh) * (qscroll / maxScroll);
-				dl->AddRectFilled({ L + lw + 0.7f * u, by }, { L + lw + 0.95f * u, by + bh }, Fade(kTAcc, openA * 0.6f), 0.1f * u);
+				dl->AddRectFilled({ L + lw + 0.7f * u, by }, { L + lw + 0.95f * u, by + bh }, Fade(kTGold, openA * 0.6f), 0.1f * u);
 			}
 			qsel = std::clamp(qsel, 0, n - 1);
 			auto& q = quests[qsel];
@@ -592,16 +594,15 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 				Forms::Play(gen::Sound::quest_step);
 			}
 			// the page: its title, kind and what accept does, a carved rule with a diamond at its heart
-			TText(dl, HFB(), 1.6f * u, { R, top }, Fade(kTInk, openA), Upper(q.title), 0.12f);
-			TText(dl, HF(), 0.72f * u, { R, top + 2.2f * u }, Fade(kTLab, openA), Upper(q.kind), 0.3f);
-			const std::string how = q.done ? std::string("COMPLETED") : !q.text.empty() ? std::string("FROM THE CURSE OF ALDUIN") : q.ours ? std::string("ALWAYS ON THE COMPASS WHILE IT IS UNDER WAY") :
-			                        q.active ? std::string("ON THE COMPASS  \xC2\xB7  ACCEPT TO TAKE IT OFF") : std::string("ACCEPT TO SHOW IT ON THE COMPASS");
-			TText(dl, HF(), 0.62f * u, { R, top + 3.4f * u }, Fade(q.active ? kTAcc : kTLab, openA * 0.85f), how, 0.3f);
+			TTextC(dl, HFB(), 1.6f * u, R + rw * 0.5f, top, Fade(kTGold, openA), Upper(q.title), 0.12f);
+			TTextC(dl, HF(), 0.72f * u, R + rw * 0.5f, top + 2.2f * u, Fade(kTLab, openA), Upper(q.kind), 0.3f);
+			// (Nov 29: "remove 'on the compass accept to take it off'") only whether it's done
+			if (q.done) TTextC(dl, HF(), 0.62f * u, R + rw * 0.5f, top + 3.4f * u, Fade(kTGold, openA * 0.85f), "COMPLETED", 0.3f);
 			{
 				const float ry = top + 4.9f * u, mid = R + rw * 0.5f, d = 0.32f * u;
 				dl->AddRectFilledMultiColor({ R, ry }, { mid - 1.0f * u, ry + 0.06f * u }, IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, static_cast<int>(70 * openA)), IM_COL32(220, 207, 185, static_cast<int>(70 * openA)), IM_COL32(220, 207, 185, 0));
 				dl->AddRectFilledMultiColor({ mid + 1.0f * u, ry }, { R + rw, ry + 0.06f * u }, IM_COL32(220, 207, 185, static_cast<int>(70 * openA)), IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, 0), IM_COL32(220, 207, 185, static_cast<int>(70 * openA)));
-				dl->AddQuadFilled({ mid, ry - d }, { mid + d, ry + 0.03f * u }, { mid, ry + d }, { mid - d, ry + 0.03f * u }, Fade(kTAcc, openA));
+				dl->AddQuadFilled({ mid, ry - d }, { mid + d, ry + 0.03f * u }, { mid, ry + d }, { mid - d, ry + 0.03f * u }, Fade(kTGold, openA));
 			}
 			float gy = top + 6.4f * u;
 			auto wrap = [&](const std::string& a_s, float a_px, float a_w) {
@@ -614,7 +615,7 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 				}
 				return lines;
 			};
-			if (!q.text.empty()) {   // a lore page
+			if (!q.text.empty()) {   // its description (Skyrim's journal's paragraph)
 				for (const auto& para : q.text) {
 					for (const auto& ln : wrap(para, 0.92f * u, rw - 1.0f * u)) {
 						if (gy > bottom) break;
@@ -625,14 +626,14 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 				}
 			}
 			if (!q.goals.empty()) {
-				TText(dl, HF(), 0.72f * u, { R, gy }, Fade(kTAcc, openA), q.done ? "WHAT WAS DONE" : "OBJECTIVES", 0.35f);
+				TText(dl, HF(), 0.72f * u, { R, gy }, Fade(kTGold, openA), q.done ? "WHAT WAS DONE" : "OBJECTIVES", 0.35f);
 				gy += 1.6f * u;
 			}
 			for (const auto& [goal, done] : q.goals) {
 				const float r = 0.3f * u;
 				const ImVec2 dc{ R + 0.4f * u, gy + 0.6f * u };
 				if (done) dl->AddQuad({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTGold, openA * 0.6f), 0.07f * u);
-				else dl->AddQuadFilled({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTAcc, openA));
+				else dl->AddQuadFilled({ dc.x, dc.y - r }, { dc.x + r, dc.y }, { dc.x, dc.y + r }, { dc.x - r, dc.y }, Fade(kTGold, openA));
 				for (const auto& ln : wrap(goal, 0.95f * u, rw - 2.0f * u)) {
 					TText(dl, Inter(), 0.95f * u, { R + 1.4f * u, gy }, Fade(done ? kTLab : kTInk, openA * (done ? 0.7f : 1.0f)), ln);
 					if (done) dl->AddLine({ R + 1.4f * u, gy + 0.62f * u }, { R + 1.4f * u + Measure(Inter(), 0.95f * u, ln).x, gy + 0.62f * u }, Fade(kTLab, openA * 0.6f), 1.0f);
@@ -707,14 +708,46 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 		struct Row { const char* text; int what; bool dim; };
 		const Row rows[8] = { { "RESUME", 0, false }, { "SAVE", 1, !maySave }, { "LOAD", 2, false }, { "SETTINGS", 3, false }, { "MOD CONFIGURATION", 4, false },
 			{ "CO-OP PARTY", 5, !Net::Available() }, { "QUIT TO THE MAIN MENU", 6, false }, { "QUIT TO THE DESKTOP", 7, false } };
-		if (in.moves) focus = std::clamp(focus + in.moves, 0, 7);
+		// (Noah, Nov 29: "This window could look better instead of a bunch of words stacked on eachother") eight tiles in two columns,
+		// each with its carved glyph, its name and a line on what it does; up / down a row, left / right a column
+		if (in.moves) focus = std::clamp(focus + in.moves * 2, 0, 7);
+		if (in.sides) focus = std::clamp(focus + (in.sides > 0 ? 1 : -1), 0, 7);
 		static TmMouse mouse;
 		mouse.Note(cur, in);
-		float y = H * 0.27f;
+		static constexpr const char* kSub[8] = { "Back to Skyrim", "Write a new save", "Your saves", "Display, sound and controls", "Every mod's own pages",
+			"Play the nights with friends", "Leave this game", "Close Skyrim" };
+		const float tw = 19.0f * u, th = 4.2f * u, tg = 1.2f * u;
+		const float gx = W * 0.5f - tw - tg * 0.5f, gy = H * 0.24f;
+		auto glyph = [&](int a_i, ImVec2 c, float r, ImU32 col) {
+			const float w = std::max(1.0f, 0.12f * r);
+			switch (a_i) {
+			case 0: dl->AddTriangleFilled({ c.x - r * 0.45f, c.y - r * 0.6f }, { c.x - r * 0.45f, c.y + r * 0.6f }, { c.x + r * 0.6f, c.y }, col); break;   // resume
+			case 1: dl->AddRect({ c.x - r * 0.6f, c.y - r * 0.6f }, { c.x + r * 0.6f, c.y + r * 0.6f }, col, 0.1f * r, 0, w); dl->AddRectFilled({ c.x - r * 0.3f, c.y - r * 0.6f }, { c.x + r * 0.3f, c.y - r * 0.15f }, col); break;   // save
+			case 2: dl->AddRect({ c.x - r * 0.65f, c.y - r * 0.4f }, { c.x + r * 0.65f, c.y + r * 0.55f }, col, 0.1f * r, 0, w); dl->AddLine({ c.x - r * 0.65f, c.y - r * 0.4f }, { c.x - r * 0.2f, c.y - r * 0.65f }, col, w); dl->AddLine({ c.x - r * 0.2f, c.y - r * 0.65f }, { c.x + r * 0.1f, c.y - r * 0.4f }, col, w); break;   // load
+			case 3: dl->AddCircle(c, r * 0.42f, col, 20, w); for (int k2 = 0; k2 < 8; ++k2) { const float an = k2 * 0.785f; dl->AddLine({ c.x + std::cos(an) * r * 0.5f, c.y + std::sin(an) * r * 0.5f }, { c.x + std::cos(an) * r * 0.72f, c.y + std::sin(an) * r * 0.72f }, col, w * 1.6f); } break;   // settings
+			case 4: for (int k2 = 0; k2 < 3; ++k2) { const float yy = c.y - r * 0.45f + k2 * r * 0.45f; dl->AddLine({ c.x - r * 0.6f, yy }, { c.x + r * 0.6f, yy }, col, w); dl->AddCircleFilled({ c.x + (k2 == 1 ? r * 0.3f : -r * 0.25f), yy }, r * 0.14f, col, 10); } break;   // mod configuration
+			case 5: dl->AddCircleFilled({ c.x - r * 0.3f, c.y - r * 0.25f }, r * 0.2f, col, 12); dl->AddCircleFilled({ c.x + r * 0.3f, c.y - r * 0.25f }, r * 0.2f, col, 12); dl->PathArcTo({ c.x - r * 0.3f, c.y + r * 0.45f }, r * 0.32f, 3.1416f, 6.2832f, 10); dl->PathFillConvex(col); dl->PathArcTo({ c.x + r * 0.3f, c.y + r * 0.45f }, r * 0.32f, 3.1416f, 6.2832f, 10); dl->PathFillConvex(col); break;   // party
+			case 6: dl->AddRect({ c.x - r * 0.6f, c.y - r * 0.6f }, { c.x + r * 0.15f, c.y + r * 0.6f }, col, 0, 0, w); dl->AddLine({ c.x - r * 0.1f, c.y }, { c.x + r * 0.65f, c.y }, col, w); dl->AddTriangleFilled({ c.x + r * 0.7f, c.y }, { c.x + r * 0.4f, c.y - r * 0.25f }, { c.x + r * 0.4f, c.y + r * 0.25f }, col); break;   // quit to the menu
+			default: dl->AddLine({ c.x - r * 0.5f, c.y - r * 0.5f }, { c.x + r * 0.5f, c.y + r * 0.5f }, col, w * 1.4f); dl->AddLine({ c.x + r * 0.5f, c.y - r * 0.5f }, { c.x - r * 0.5f, c.y + r * 0.5f }, col, w * 1.4f); break;   // quit to the desktop
+			}
+		};
 		for (int i = 0; i < 8; ++i) {
-			bool hv = false;
-			const bool hit = TmWord(dl, HF(), 1.45f * u, W * 0.5f, y, rows[i].text, i == focus, mouse.on ? cur : ImVec2{ -1e5f, -1e5f }, click, 0.35f, openA * (rows[i].dim ? 0.45f : 1.0f), &hv);
-			if (hv && mouse.on) focus = i;
+			const ImVec2 a{ gx + (i % 2) * (tw + tg), gy + (i / 2) * (th + tg) }, b{ a.x + tw, a.y + th };
+			const bool hv = mouse.on && cur.x >= a.x && cur.x <= b.x && cur.y >= a.y && cur.y <= b.y;
+			if (hv) focus = i;
+			const bool on = i == focus, dim = rows[i].dim;
+			const float al = openA * (dim ? 0.45f : 1.0f);
+			dl->AddRectFilledMultiColor(a, b, IM_COL32(24, 14, 8, static_cast<int>((on ? 215 : 160) * openA)), IM_COL32(24, 14, 8, static_cast<int>(120 * openA)), IM_COL32(24, 14, 8, static_cast<int>(120 * openA)), IM_COL32(24, 14, 8, static_cast<int>((on ? 215 : 160) * openA)));
+			dl->AddRect(a, b, Fade(kTGold, (on ? 0.85f : 0.25f) * openA), 0.25f * u, 0, on ? 0.09f * u : 0.05f * u);
+			if (on) dl->AddRectFilled({ a.x, a.y + 0.6f * u }, { a.x + 0.18f * u, b.y - 0.6f * u }, Fade(kTGold, openA));
+			const ImVec2 gc{ a.x + 2.4f * u, (a.y + b.y) * 0.5f };
+			dl->AddCircle(gc, 1.35f * u, Fade(kTGold, (on ? 0.7f : 0.35f) * al), 32, 0.05f * u);
+			glyph(i, gc, 0.85f * u, Fade(on ? kTInk : kTGold, al));
+			TText(dl, HF(), 1.05f * u, { a.x + 4.6f * u, a.y + 0.75f * u }, Fade(on ? kTInk : kTTxt, al), rows[i].text, 0.25f);
+			const std::string sub = i == 1 && dim && !why.empty() ? why : i == 5 && dim ? std::string("Not available here") : std::string(kSub[i]);
+			TText(dl, Inter(), 0.62f * u, { a.x + 4.6f * u, a.y + 2.35f * u }, Fade(kTLab, al), sub);
+			const bool hit = hv && click;
+			if (hit) click = false;
 			if (hit || (in.accepts > 0 && i == focus)) {
 				in.accepts = 0;
 				switch (rows[i].what) {
@@ -744,9 +777,7 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 				default: ask = 2, askFocus = 1; break;
 				}
 			}
-			y += 2.6f * u;
 		}
-		if (!maySave && focus == 1) TTextC(dl, Inter(), 0.75f * u, W * 0.5f, y + 1.0f * u, Fade(kTLab, openA), why);
 	}
 	if (in.backs > 0) CloseJournal();
 	return true;
