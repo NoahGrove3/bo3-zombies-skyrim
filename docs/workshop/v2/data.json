@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "75c6d96",
+  "sha": "d027ec3",
   "date": "2026-11-29",
-  "label": "YOU DIED and Respawn; co-op bleed-out and revive bars; the compass N, E, S, W; essence over the head; five brew slots; the uses bar over the health bar; gold quests with descriptions; System tiles; larger item and spell models; the Tablet's Storm without claws; tiers told apart; the Elder Wand",
-  "extra": "On top of 06f33da (no dodge, your mods out, our first animation file)"
+  "label": "A hand on the Echo Altar frees the city; the Storm dimmer, its colour climbing to the rarity rolled; the Dragonborn Cloak; the class weapons' cards; your tier looks with every edge glow round",
+  "extra": "On top of 75c6d96 (the UI, co-op, the Storm, the Elder Wand)"
  },
  "systems": [
   {
@@ -2559,7 +2559,7 @@
  ],
  "latest": {
   "build": "d027ec3",
-  "when": "Nov 29, your doc notes",
+  "when": "Nov 29, installed on your PC",
   "title": "Your doc notes: six moves per tier, the real movesets, the Storm, the altar's hand, the Dragonborn Cloak",
   "changes": [
    "Every class weapon: 6 moves for each of Light, Heavy and Special, all in its own element; the picks are what the game does, and the cards say so (the Elder Wand named).",
@@ -3109,6 +3109,7 @@
   }
  ],
  "installs": {
+  "d027ec3": "2026-11-29 02:25",
   "75c6d96": "2026-11-29 00:05",
   "06f33da": "2026-11-28 23:30",
   "10b1084": "2026-11-28 19:35",

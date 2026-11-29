@@ -14,8 +14,8 @@ import json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 
-INSTALLED = {'sha': '75c6d96', 'date': '2026-11-29', 'label': 'YOU DIED and Respawn; co-op bleed-out and revive bars; the compass N, E, S, W; essence over the head; five brew slots; the uses bar over the health bar; gold quests with descriptions; System tiles; larger item and spell models; the Tablet\'s Storm without claws; tiers told apart; the Elder Wand',
-             'extra': 'On top of 06f33da (no dodge, your mods out, our first animation file)'}
+INSTALLED = {'sha': 'd027ec3', 'date': '2026-11-29', 'label': 'A hand on the Echo Altar frees the city; the Storm dimmer, its colour climbing to the rarity rolled; the Dragonborn Cloak; the class weapons\' cards; your tier looks with every edge glow round',
+            'extra': 'On top of 75c6d96 (the UI, co-op, the Storm, the Elder Wand)'}
 
 # ------------------------------------------------------------------------------------------------ the systems (categories)
 SYSTEMS = [   # (Noah, Nov 28: "organize the testing by category so the tests at the top are as close to the start of the game like the menu tests
@@ -479,7 +479,7 @@ WAITING = [
     dict(tab='weapons', sub='classes', where='Weapons > Class weapons', what='Each class weapon\'s tier ladder', about='Base, I, II, III and Legendary side by side. Your Summoner and Spellsword layers and the Alchemist and Destruction looks are built; pick rows for any you want changed.'),
 ]
 # (the Now tab's summary of the latest update - Noah, Nov 28: "The NOW tab in the doc should only be a summary of the most recent update")
-LATEST = dict(build=NB6, when='Nov 29, your doc notes', title='Your doc notes: six moves per tier, the real movesets, the Storm, the altar\'s hand, the Dragonborn Cloak', changes=[
+LATEST = dict(build=NB6, when='Nov 29, installed on your PC', title='Your doc notes: six moves per tier, the real movesets, the Storm, the altar\'s hand, the Dragonborn Cloak', changes=[
     'Every class weapon: 6 moves for each of Light, Heavy and Special, all in its own element; the picks are what the game does, and the cards say so (the Elder Wand named).',
     'Every Tablet weapon in the lineup: 3 designs for each of its two moves, to pick.',
     'Movesets play the game\'s own animations from your install at real speed and weight - each attack into the next, then the power attack.',
@@ -1461,7 +1461,7 @@ def builds():
     return out
 
 INSTALLS = {   # (each build installed on Noah's PC, and when)
-    '75c6d96': '2026-11-29 00:05', '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
+    'd027ec3': '2026-11-29 02:25', '75c6d96': '2026-11-29 00:05', '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
     '3edd0b7': '2026-11-27 03:20',
     '3938d82': '2026-11-27 01:10',
     'f696bbb': '2026-11-26 20:00', '15cfd57': '2026-11-26 17:20', 'a4584e6': '2026-11-26 15:01', '5865977': '2026-11-26 01:30',
