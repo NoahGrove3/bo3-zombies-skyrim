@@ -325,8 +325,8 @@ for i in ('hd_banner', 'hd_night', 'ld_menuload', 'ld_menusettings', 'ui_bars', 
 U('ld_continue', st='done', since=T4, note='Passed your test of f922230, with a note: "the loading bar is full from the beginning" - see "The loading bar fills" below.')
 U('ui_essence', st='done', since=T4, note='Passed your test of f922230, with a note on the motes and the altar - see "Your essence in blue everywhere" below.')
 U('ld_menuparty', st='done', since=T4, note='Passed your test of f922230; then your notes - see "The party page: trials, records, your save\'s name" below.')
-U('mn_prompts', st='building', note='Your mark on f922230: fail (no note) - where do you still see prompts? Tell me in chat or with a picture on this test.')
-U('nov27_small', st='building', note='Your mark on f922230: fail (no note) - which part: the gold class cards, the menu music, or Slay the Undead first?')
+U('mn_prompts', st='building', note='Your mark on f922230: fail (no note) - where do you still see prompts? It is a choice in Now > Decisions waiting for you.')
+U('nov27_small', st='building', note='Your mark on f922230: fail (no note) - which part? It is a choice in Now > Decisions waiting for you.')
 U('mv_slide', st='building', what='Crouch while sprinting slides you; a jump out of it keeps the speed.', note='Your test of f922230 (clip 1): no slide. The log shows the game never even received the crouch in that clip - another mod takes it first (True Directional Movement, SkyParkour and Better Jumping all read movement and the crouch). Tick those out under Mods: keep or take out, and the slide is tested again on a plainer stack.')
 U('ui_menus', st='done', t='Inventory, Magic and Tab menus ours (superseded)', note='Your test of f922230: "Clicking on the options on controller or with the mouse doesnt do anything and when i click X with that menu upen it opens Edge\'s UI inventory" - rebuilt below: "The ring opens your menus", "Your journal", "The Inventory remade".')
 U('edge_out', st='ready', t='Edge UI taken out', what='Your pick (Nov 28): "Build ours now", then Edge UI out. Its files for Skyrim\'s menus (inventory, magic, journal, map, HUD, the main menu, fonts and its own folders - 289 files) are moved aside to Skyrim Special Edition\\_to_delete\\EdgeUI, never deleted; SkyUI\'s own come back from its archive. Other mods\' Edge skins (TrueHUD, moreHUD, TDM) stay. Under our HUD, Skyrim\'s own bars, crosshair and floating markers are hidden.',
@@ -535,7 +535,22 @@ ROLLS = [
 ]
 
 # ------------------------------------------------------------------------------------------------ decisions waiting for Noah
-DECISIONS = []   # (none waiting: the three of Nov 27 afternoon are below in DECIDED)
+DECISIONS = [   # (Nov 28 night: every choice open for you, in one place - each moves to Decisions you've made at the next build)
+    dict(id='sneakkey', sys='movement', q='The dodge is gone, so Left Ctrl is free. Where should Sneak go?',
+         opts=[('ctrl', 'Back to Left Ctrl', 'Skyrim\'s own key for it; Auto-move back on C.'), ('c', 'Keep it on C', 'As it is now; Left Ctrl does nothing.')]),
+    dict(id='moveset', sys='classes', q='Our own movesets with real animation files: where do we start?',
+         opts=[('proof', 'One first: the scythe', 'Set up the tools on your PC and make one whole moveset, so you can judge the quality before the rest.'),
+               ('ours', 'Our four class weapons', 'Scythe, quarterstaff, rapier and wand, one after another.'),
+               ('all', 'Every type, ours and Skyrim\'s', 'Our seven types, then Skyrim\'s ten.'),
+               ('later', 'Not now', 'Keep Skyrim\'s and Animated Armoury\'s swings for now.')]),
+    dict(id='claws', sys='tablet', q='The Tablet\'s claws (Stormtalons, Cinderclaws) swing only with Animated Armoury. Until our own moveset has claws:',
+         opts=[('keep', 'Keep them as they are', 'Animated Armoury\'s claws while it is installed.'), ('cut', 'Take them out of the Tablet', 'No claws until ours exist.'),
+               ('daggers', 'Make them daggers of ours', 'Our own models, swung as Skyrim\'s daggers.')]),
+    dict(id='prompts', sys='menu', q='You failed "Button prompts gone" with no note: where do you still see prompts?',
+         opts=[('menu', 'The main menu', ''), ('creator', 'The character creator', ''), ('hud', 'In play (the HUD)', ''), ('other', 'Somewhere else (say in the note)', '')]),
+    dict(id='nov27', sys='menu', q='You failed the Nov 27 small fixes with no note: which part?',
+         opts=[('cards', 'The gold class cards', ''), ('music', 'The menu music', ''), ('slay', 'Slay the Undead first', ''), ('all', 'All of them', '')]),
+]
 
 
 

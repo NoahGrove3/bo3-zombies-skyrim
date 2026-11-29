@@ -373,3 +373,7 @@
 .c-journal .jg .jk{display:block;letter-spacing:.3em;opacity:.8;font-size:9px}
 .c-journal .jg hr.jr{border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(220,207,185,.5),transparent);margin:6px 0}
 .c-journal .jg .jo{display:block;color:#ff7a3c;letter-spacing:.3em;font-size:9px;margin-bottom:2px}
+
+/* (Nov 28) the choices waiting, on every page */
+.choicebar{display:block;margin:10px 0 0;padding:10px 14px;border:1px solid rgba(241,200,110,.55);border-left:4px solid #f1c86e;border-radius:6px;background:rgba(241,200,110,.10);color:#f1c86e;font-weight:600;text-decoration:none}
+.choicebar:hover{background:rgba(241,200,110,.18)}

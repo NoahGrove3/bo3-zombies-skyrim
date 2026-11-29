@@ -1,5 +1,5 @@
 {
- "about": "Every mod The Curse of Alduin plays with in your game. Updated Nov 26 evening: Screen-Space GI added, the grass down to Folkvangr and the pine grass (your Plugins.txt kept as Plugins.txt.before-grass-nov26), 20 plugins off from the morning (kept as Plugins.txt.before-modstack-nov26). Your pick shows on each.",
+ "about": "Every mod The Curse of Alduin plays with in your game. Updated Nov 28 night: required - Mihail's zombies, Paragliding, the creature mods (Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons) and the spell mods (Apocalypse, Mysticism, Spellsword), with SKSE, Address Library and the bodies; everything else optional. Your 21 \"take out\" ticks (Now > Mods) are moved aside, never deleted, at your next install.",
  "groups": [
   [
    "Rendering and light",

@@ -71,7 +71,12 @@ const readyIn = sys => D.features.filter(f => f.sys === sys && f.st === 'ready')
 function paintBadge() {   // (the Now tab's count: what's left to test, whichever section is open)
   const left = D.features.filter(f => f.st === 'ready' && statusOf(f) === 'ready').length, n = $('#n-now');
   n.hidden = !left; n.textContent = left;
+  // (Noah, Nov 28: "so it's easy for me to find what choices I need to make") on every page: how many choices wait for you, one
+  // click to them
+  const dec = D.decisions.filter(d => !(DB.get('decisions', d.id) || {}).pick).length, cb = $('#choicebar');
+  if (cb) { cb.hidden = !dec; cb.textContent = `${dec} choice${dec === 1 ? '' : 's'} waiting for you - open them`; }
 }
+document.addEventListener('click', e => { if (e.target.closest('#choicebar')) setTimeout(() => { const d = $('#decs'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); });
 // ---------------------------------------------------------------- the header and the sections
 $('#installed').innerHTML = `Installed on your PC<br><b>Build ${esc(BUILD)}</b> &middot; ${esc(D.installed.label)} &middot; ${esc(D.installed.date)}`;
 const SECTIONS = ['now', 'systems', 'weapons', 'ui', 'lore', 'release', 'history'];
@@ -1006,7 +1011,7 @@ const DRAW = { now: drawNow, systems: drawSystems, weapons: drawWeapons, ui: dra
 // (everything marked anywhere repaints what shows it)
 DB.watch('marks', () => { paintBadge(); paintNow(); paintSystems(); paintHistory(); });
 DB.watch('groups', () => { paintBadge(); paintNow(); paintSystems(); });
-DB.watch('decisions', () => paintNow());
+DB.watch('decisions', () => { paintBadge(); paintNow(); });
 DB.watch('mods', () => paintMods());
 DB.watch('cwpick', () => { if (drawn.weapons && wTab === 'classes') paintClass(); });
 DB.watch('tierlook', () => { if (drawn.weapons && wTab === 'classes') paintClass(); });

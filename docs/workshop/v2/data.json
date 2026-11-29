@@ -298,7 +298,7 @@
    "what": "The class cards' words in Ember Tally gold (the screen as it was); the main menu plays Skyrim's main theme; the first trial is Slay the Undead.",
    "how": "Start the game; open the class choice at an altar; look at a city's trials.",
    "look": "Dragonborn at the menu; gold names and words on the class cards; \"Slay the Undead\" first.",
-   "note": "Your mark on f922230: fail (no note) - which part: the gold class cards, the menu music, or Slay the Undead first?",
+   "note": "Your mark on f922230: fail (no note) - which part? It is a choice in Now > Decisions waiting for you.",
    "since": "3edd0b7"
   },
   {
@@ -1222,7 +1222,7 @@
    "what": "Your note and pick: the key prompts along the bottom of the menu's pages are gone; right-click (or Esc / B) backs out of a page or a question. In Keybinds the chosen key has its own small x to clear it.",
    "how": "Go through Load, Settings, Keybinds and the party with the mouse only, backing out with right-click.",
    "look": "No prompts anywhere along the bottom; right-click always takes you back one step.",
-   "note": "Your mark on f922230: fail (no note) - where do you still see prompts? Tell me in chat or with a picture on this test.",
+   "note": "Your mark on f922230: fail (no note) - where do you still see prompts? It is a choice in Now > Decisions waiting for you.",
    "since": "f922230"
   },
   {
@@ -1710,7 +1710,128 @@
    "since": "NEXTSHA4"
   }
  ],
- "decisions": [],
+ "decisions": [
+  {
+   "id": "sneakkey",
+   "sys": "movement",
+   "q": "The dodge is gone, so Left Ctrl is free. Where should Sneak go?",
+   "opts": [
+    {
+     "id": "ctrl",
+     "name": "Back to Left Ctrl",
+     "about": "Skyrim's own key for it; Auto-move back on C."
+    },
+    {
+     "id": "c",
+     "name": "Keep it on C",
+     "about": "As it is now; Left Ctrl does nothing."
+    }
+   ]
+  },
+  {
+   "id": "moveset",
+   "sys": "classes",
+   "q": "Our own movesets with real animation files: where do we start?",
+   "opts": [
+    {
+     "id": "proof",
+     "name": "One first: the scythe",
+     "about": "Set up the tools on your PC and make one whole moveset, so you can judge the quality before the rest."
+    },
+    {
+     "id": "ours",
+     "name": "Our four class weapons",
+     "about": "Scythe, quarterstaff, rapier and wand, one after another."
+    },
+    {
+     "id": "all",
+     "name": "Every type, ours and Skyrim's",
+     "about": "Our seven types, then Skyrim's ten."
+    },
+    {
+     "id": "later",
+     "name": "Not now",
+     "about": "Keep Skyrim's and Animated Armoury's swings for now."
+    }
+   ]
+  },
+  {
+   "id": "claws",
+   "sys": "tablet",
+   "q": "The Tablet's claws (Stormtalons, Cinderclaws) swing only with Animated Armoury. Until our own moveset has claws:",
+   "opts": [
+    {
+     "id": "keep",
+     "name": "Keep them as they are",
+     "about": "Animated Armoury's claws while it is installed."
+    },
+    {
+     "id": "cut",
+     "name": "Take them out of the Tablet",
+     "about": "No claws until ours exist."
+    },
+    {
+     "id": "daggers",
+     "name": "Make them daggers of ours",
+     "about": "Our own models, swung as Skyrim's daggers."
+    }
+   ]
+  },
+  {
+   "id": "prompts",
+   "sys": "menu",
+   "q": "You failed \"Button prompts gone\" with no note: where do you still see prompts?",
+   "opts": [
+    {
+     "id": "menu",
+     "name": "The main menu",
+     "about": ""
+    },
+    {
+     "id": "creator",
+     "name": "The character creator",
+     "about": ""
+    },
+    {
+     "id": "hud",
+     "name": "In play (the HUD)",
+     "about": ""
+    },
+    {
+     "id": "other",
+     "name": "Somewhere else (say in the note)",
+     "about": ""
+    }
+   ]
+  },
+  {
+   "id": "nov27",
+   "sys": "menu",
+   "q": "You failed the Nov 27 small fixes with no note: which part?",
+   "opts": [
+    {
+     "id": "cards",
+     "name": "The gold class cards",
+     "about": ""
+    },
+    {
+     "id": "music",
+     "name": "The menu music",
+     "about": ""
+    },
+    {
+     "id": "slay",
+     "name": "Slay the Undead first",
+     "about": ""
+    },
+    {
+     "id": "all",
+     "name": "All of them",
+     "about": ""
+    }
+   ]
+  }
+ ],
  "decided": [
   {
    "when": "2026-11-28",
@@ -12474,7 +12595,7 @@
   }
  ],
  "modstack": {
-  "about": "Every mod The Curse of Alduin plays with in your game. Updated Nov 26 evening: Screen-Space GI added, the grass down to Folkvangr and the pine grass (your Plugins.txt kept as Plugins.txt.before-grass-nov26), 20 plugins off from the morning (kept as Plugins.txt.before-modstack-nov26). Your pick shows on each.",
+  "about": "Every mod The Curse of Alduin plays with in your game. Updated Nov 28 night: required - Mihail's zombies, Paragliding, the creature mods (Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons) and the spell mods (Apocalypse, Mysticism, Spellsword), with SKSE, Address Library and the bodies; everything else optional. Your 21 \"take out\" ticks (Now > Mods) are moved aside, never deleted, at your next install.",
   "groups": [
    [
     "Rendering and light",
@@ -12984,7 +13105,7 @@
   ]
  },
  "nexus": {
-  "updated": "Nov 26, 2026 (early morning)",
+  "updated": "Nov 28, 2026 (night)",
   "groups": [
    [
     "Gameplay",
@@ -12998,8 +13119,8 @@
      [
       "classes",
       "Four classes, kits and tiers",
-      "doing",
-      "Refining class by class (Summoner first); tier models settled Nov 24."
+      "testing",
+      "One model per class, ours now (Nov 28): the scythe, rapier, wand and quarterstaff built from Skyrim's own weapons."
      ],
      [
       "trials",
@@ -13054,6 +13175,12 @@
       "Co-op for 1-4 (Skyrim Together)",
       "todo",
       "Solo first."
+     ],
+     [
+      "movement",
+      "BO3 movement (no other mod)",
+      "testing",
+      "Ours alone (Nov 28): sprint any way, the slide, landing into it, the slide-jump chain; no dodge."
      ]
     ]
    ],
@@ -13087,8 +13214,8 @@
      [
       "scythes",
       "Our own scythe models (dropping Battle Scythe)",
-      "doing",
-      "Nine built from Skyrim's weapons; in the workshop for Noah's OK."
+      "done",
+      "Ours, in the game."
      ],
      [
       "bane",
@@ -13131,6 +13258,30 @@
       "The dead die by what kills them",
       "doing",
       "The dead tab."
+     ],
+     [
+      "models",
+      "Our own weapon models (dropping weapon mods)",
+      "doing",
+      "Ours (Nov 28): the class rapier, wand and quarterstaff, Frostmourn, Wyrmspine, the Soulcaller's Staff, the hip swords. Left: the Tablet's claws (they need claw animations), and making them more unique."
+     ],
+     [
+      "movesets",
+      "Our own movesets (dropping Animated Armoury)",
+      "todo",
+      "Your wish (Nov 28): real animation files for every weapon type - a decision in Now: where to start."
+     ],
+     [
+      "trails",
+      "Combat flash: trails, the last kill",
+      "testing",
+      "Weapon trails and the slow last kill (Nov 28)."
+     ],
+     [
+      "ui",
+      "Our own menus (dropping Edge UI)",
+      "testing",
+      "Edge UI out (Nov 28): our ring, journal (quests by section, lore, stats), inventory, quest list rule."
      ]
     ]
    ],
@@ -13182,7 +13333,7 @@
       "reqs",
       "Final requirements list and permissions audit",
       "doing",
-      "Six mods dropped so far."
+      "Decided Nov 28: required - Mihail's zombies, Paragliding, the creature mods, the spell mods (with SKSE, Address Library and the bodies). Everything else optional; the log says at load what's missing. 21 more mods ticked out, moved aside at your next install."
      ],
      [
       "page",
