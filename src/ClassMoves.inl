@@ -283,24 +283,24 @@ void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
 	const RE::NiPoint3 from = WandTip(a_p);
 	const RE::NiPoint3 dir = Gun::SwingDir();
-	// the dead nearest your aim, two different ones (the second the next nearest)
-	std::vector<std::pair<float, RE::Actor*>> near;
+	// (not 'near': Windows defines it) the dead nearest your aim, two different ones (the second the next nearest)
+	std::vector<std::pair<float, RE::Actor*>> cand;
 	for (auto* f : NearFoes(from + dir * 900.0f, 1100.0f, 24)) {
 		RE::NiPoint3 to = f->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f } - from;
 		const float len = to.Length();
 		if (len < 1.0f || len > 2400.0f) continue;
 		const float d = to.Dot(dir) / len;
 		if (d < 0.5f) continue;   // (in front, within about 60 degrees)
-		near.push_back({ len * (2.0f - d), f });
+		cand.push_back({ len * (2.0f - d), f });
 	}
-	std::sort(near.begin(), near.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
+	std::sort(cand.begin(), cand.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.75f;
-	RE::Actor* a0 = near.size() > 0 ? near[0].second : nullptr;
-	RE::Actor* a1 = near.size() > 1 ? near[1].second : a0;
+	RE::Actor* a0 = cand.size() > 0 ? cand[0].second : nullptr;
+	RE::Actor* a1 = cand.size() > 1 ? cand[1].second : a0;
 	SeekerMote(from, a0, dir, -1.0f, share);
 	if (MoveTier(a_w) >= kLightTier) SeekerMote(from, a1, dir, 1.0f, share);   // (the base wand looses one; Tier I, the pair)
 	if (g_familiarT > 0.0f) {
-		RE::Actor* a2 = near.size() > 2 ? near[2].second : a0;
+		RE::Actor* a2 = cand.size() > 2 ? cand[2].second : a0;
 		SeekerMote(a_p->GetPosition() + RE::NiPoint3{ 0, 0, 150.0f }, a2, dir, 0.0f, share);
 	}
 	WandKick(0);
