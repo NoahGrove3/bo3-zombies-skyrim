@@ -189,12 +189,18 @@ function burstInto(P, n, at, o) {
 const BOLTVS = `attribute vec3 nxt; attribute float side, w; varying float vS, vW; uniform float width;
 void main(){ vec4 a = modelViewMatrix * vec4(position, 1.), b = modelViewMatrix * vec4(nxt, 1.);
   vec2 d = normalize((b.xy - a.xy) + vec2(1e-5)); vec2 n = vec2(-d.y, d.x); a.xy += n * side * width * w; vS = side; vW = w; gl_Position = projectionMatrix * a; }`;
-const BOLTFS = `uniform vec3 c1, c2; uniform float gain, flash; varying float vS, vW;
-void main(){ float x = abs(vS); float core = pow(1. - x, 3.); vec3 col = mix(c1, c2, core); gl_FragColor = vec4(col * gain * flash * (core * 1.6 + (1. - x) * .5), 0.); }`;
+const BOLTFS = `uniform vec3 c1, c2; uniform float gain, flash, soft; varying float vS, vW;
+void main(){ float x = abs(vS); float core = pow(1. - x, 3.); vec3 col = mix(c1, c2, core);
+  float k = soft > .5 ? pow(1. - x, 2.2) * .32 : core * 1.6 + (1. - x) * .5; gl_FragColor = vec4(col * gain * flash * k, 0.); }`;
 function Bolts(o) {
-  const E = ELEM[o.el] || ELEM.shock, u = { width: { value: o.width || 4 }, c1: { value: v3c(E.c[1]) }, c2: { value: v3c(E.c[2]) }, gain: { value: o.gain || 3 }, flash: { value: 1 } };
+  const E = ELEM[o.el] || ELEM.shock, u = { width: { value: o.width || 4 }, c1: { value: v3c(E.c[1]) }, c2: { value: v3c(E.c[2]) }, gain: { value: o.gain || 3 }, flash: { value: 1 }, soft: { value: 0 } };
   const m = new THREE.ShaderMaterial(Object.assign({ uniforms: u, vertexShader: BOLTVS, fragmentShader: BOLTFS, transparent: true, depthWrite: false, side: THREE.DoubleSide }, ADD()));
   const geo = new THREE.BufferGeometry(), mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false; mesh.layers.enable(1); mesh.renderOrder = 6;
+  // (Nov 29: "the glow and lightning ... hyper realistic") the air round the bolt lit too: a wide soft halo along the same path, the
+  // ionised glow real lightning throws, seen from every side like the bolt itself (both always face you)
+  const uh = Object.assign({}, u, { width: { value: (o.width || 4) * 6 }, soft: { value: 1 } });
+  const halo = new THREE.Mesh(geo, new THREE.ShaderMaterial(Object.assign({ uniforms: uh, vertexShader: BOLTVS, fragmentShader: BOLTFS, transparent: true, depthWrite: false, side: THREE.DoubleSide }, ADD())));
+  halo.frustumCulled = false; halo.layers.enable(1); halo.renderOrder = 5; mesh.add(halo);
   let key = -1;
   function strike(rnd, list) {   // list: [[from, to, jag], ...] -> a polyline each, with branches
     const P = [], N = [], S = [], Wd = [], I = [];

@@ -94,10 +94,13 @@ LEFT = {'tab_stormtalons_l', 'tab_talons_l', 'tab_cinderclaws_l'}
 # art; the Spellbound Rapier's look follows the element in your other hand (its BLADE_VIZ key: src/Classes.cpp LookKey)
 BV_KEYS = ['alch', 'carian', 'radiant', 'ss_none', 'ss_fire', 'ss_frost', 'ss_shock', 'ss_sun', 'ss_blood', 'slayer',
            'carian1', 'radiant_L', 'ss_none_L', 'ss_fire_L', 'ss_frost_L', 'ss_shock_L', 'ss_sun_L', 'ss_blood_L']   # (Nov 27 final: 10 Destruction's Tier I; 11-17 the Legendary layers: src/Classes.cpp HandLookKey)
-BV_PICK = {'alch': ('o3', 'shadow'), 'carian': ('o1', 'purple'), 'radiant': ('o1', 'gold'), 'ss_none': ('o1', 'white'), 'ss_fire': ('o2', 'orange'), 'ss_frost': ('o1', 'iceblue'), 'ss_shock': ('o1', 'iceblue'), 'ss_sun': ('o1', 'orange'), 'ss_blood': ('o1', 'blue'), 'slayer': ('o3', 'gold')}   # (Noah's picks, the workshop 2026-11-25, doc 8cd53a1; ss_fire and slayer changed in doc 5865977, 2026-11-26)
+BV_PICK = {'alch': ('o1', 'shadow'), 'carian': ('o1', 'purple'), 'radiant': ('o2', 'gold'), 'ss_none': ('o1', 'white'), 'ss_fire': ('o2', 'orange'), 'ss_frost': ('o1', 'iceblue'), 'ss_shock': ('o1', 'iceblue'), 'ss_sun': ('o1', 'orange'), 'ss_blood': ('o1', 'blue'), 'slayer': ('o3', 'gold')}   # (Noah's picks, the workshop 2026-11-25, doc 8cd53a1; ss_fire and slayer changed in doc 5865977, 2026-11-26)
 # (Noah's final tier picks, Nov 27: Destruction Tier I Sorcery then Glintstone Mist; Legendary: the Summoner's + Dawn Halo, the
 # Spellsword's + Spellbound; the Alchemist and Destruction at their brightest - the tier's strength alone)
 BV_PICK.update({'carian1': ('o3', 'purple'), 'radiant_L': ('o1+o3', 'gold'), 'slayer': ('o4+o1', 'gold')})
+# (Noah's tier ladders, Nov 29: the Alchemist's Shadowflame Look 1 through every tier, the Summoner's Look 2 with Look 3 laid over it at
+# Legendary; the Battle-mage's and the Spellsword's as they were)
+BV_PICK.update({'radiant_L': ('o2+o3', 'gold')})
 BV_PICK.update({k + '_L': (BV_PICK[k][0] + '+o2', BV_PICK[k][1]) for k in ['ss_none', 'ss_fire', 'ss_frost', 'ss_shock', 'ss_sun', 'ss_blood']})
 BV_PICK['ss_fire_L'] = ('o2+o1', BV_PICK['ss_fire'][1])   # (its own look is already Spellbound's: the bare blade's laid over it)
 CLASS_MODELS = {   # the look key(s), each model: its steel shapes and band
@@ -897,8 +900,8 @@ def art_part(F, rows, rng, pre):
     wsc = 0.45 if small else 1.0   # (a claw's blade: the flames and mist in its own small measure)
     G = F.get('gain', 1.0)         # (a weapon's own intensity: the Carian Wand's softer)
 
-    def emit(name, tex, pal, scale, verts, uvs, tris, cols_=None, flip=None, fps=None, vscroll=0.0, pulse=None, clamp=None, blend='add', dark=False):
-        head = f'shape {pre}{name} tex={GT}{tex}.dds color=1,1,1,1 scale={scale * G:.2f} blend={blend} palette={GT}{"pald" if dark else "pal"}_{pal}.dds'
+    def emit(name, tex, pal, scale, verts, uvs, tris, cols_=None, flip=None, fps=None, vscroll=0.0, pulse=None, clamp=None, blend='add', dark=False, falloff=False):
+        head = f'shape {pre}{name} tex={GT}{tex}.dds color=1,1,1,1 scale={scale * G:.2f} blend={blend} palette={GT}{"pald" if dark else "pal"}_{pal}.dds' + (' falloff=1 single=0' if falloff else '')
         if flip: head += f' flip={flip[0]}x{flip[1]} fps={fps} phase={rng.random() * 2:.2f}'
         if vscroll: head += f' vscroll={vscroll:.2f}'
         if pulse: head += f' pulse={pulse[0]},{pulse[1]},{pulse[2]}'
@@ -949,36 +952,34 @@ def art_part(F, rows, rng, pre):
             flipbook = bool(st['flip'])
             P_, N_, F_ = (cpts, cnor, cfade) if flipbook else (pts, nor, fade)
             m_ = len(P_)
-            for mode in ('out', 'cross', 'diag+', 'diag-'):
-                ww = (st['w'] if mode in ('out', 'diag+', 'diag-') else st['wc']) * wsc * (0.75 if mode.startswith('diag') else 1.0)
-                if ww <= 0 or (mode.startswith('diag') and st['wc'] <= 0): continue
-                tap = taper(ww)
-                if flipbook: tap = np.interp(np.linspace(0, 1, len(cpts)), np.linspace(0, 1, n), tap)
-                if flipbook: vv = cv
-                elif st['along'] == 'axis': vv = list(pts[:, 0] / 40.0 * st['rep'] / wsc)
-                elif st['along'] == 'axisdown': vv = list(-pts[:, 0] / 40.0 * st['rep'] / wsc)
-                else: vv = [s[i] / 40.0 * st['rep'] / wsc for i in range(n)]
-                verts, uvs, al, tris = [], [], [], []
-                # (the sheet's far border always clear - its last quarter fades to nothing: no line traced round the effect)
-                rows_ = (((-0.5 * wsc, 0.0, 1.0), (0.72, 0.72, 1.0), (1.0, 1.0, 0.0)) if mode != 'cross' else
-                         ((-1.0, 1.0, 0.0), (-0.72, 0.72, 1.0), (0.0, 0.0, 1.0), (0.72, 0.72, 1.0), (1.0, 1.0, 0.0)))
-                k_ = len(rows_)
-                c45 = 0.7071
-                for i in range(m_):
-                    wi = ww * tap[i]
-                    for r_, (off, uu, aa) in enumerate(rows_):
-                        o = (0.0 if mode.startswith('diag') else off) if (r_ == 0 and mode != 'cross') else off * wi   # (a slanted sheet starts at the edge itself, never through the steel)
-                        if mode == 'out': P = to3(F, P_[i] + N_[i] * o, 0.0)[0]
-                        elif mode == 'cross': P = to3(F, P_[i], o)[0]
-                        else: P = to3(F, P_[i] + N_[i] * o * c45, o * c45 * (1 if mode == 'diag+' else -1))[0]
-                        verts.append(P); uvs.append((uu, vv[i])); al.append(F_[i] * aa * (0.55 if mode.startswith('diag') else 1.0))
-                for i in range(m_ - 1):
-                    if flipbook and ccut[i + 1]: continue   # (the doubled point: the next cell starts here)
-                    for r in range(k_ - 1):
-                        a, b = i * k_ + r, i * k_ + r + 1; c2, d = a + k_, b + k_
-                        tris += [(a, b, d), (a, d, c2)]
-                emit(f'e{ei}_{li}_{mode.replace("+", "p").replace("-", "m")}', st['tex'], pal, st['gain'] * (1.0 if mode == 'out' else 0.8), verts, uvs, tris, al,
-                     flip=st['flip'], fps=st['fps'], vscroll=0 if flipbook else st['per'], clamp=None if flipbook else 1, blend=st['blend'], dark=st['dark'])
+            # (Noah, Nov 29: "make sure the glow and lightning on all weapon effects ellements and looks are hyper realistic all 3D 360
+            # degrees nothing 2D or only visible at certain angles") the light along each edge is a tube round it, not flat sheets: seen
+            # from any side it's the same round glow, its rim softening to nothing where you look across it (the shader's falloff), so
+            # there's no flat card to catch edge-on. One tube per strip of the look, as wide as the strip reached
+            ww = max(st['w'], st['wc']) * wsc
+            if ww <= 0: continue
+            tap = taper(ww)
+            if flipbook: tap = np.interp(np.linspace(0, 1, len(cpts)), np.linspace(0, 1, n), tap)
+            if flipbook: vv = cv
+            elif st['along'] == 'axis': vv = list(pts[:, 0] / 40.0 * st['rep'] / wsc)
+            elif st['along'] == 'axisdown': vv = list(-pts[:, 0] / 40.0 * st['rep'] / wsc)
+            else: vv = [s[i] / 40.0 * st['rep'] / wsc for i in range(n)]
+            K = 10
+            verts, uvs, al, tris = [], [], [], []
+            for i in range(m_):
+                r = ww * tap[i] * 0.42
+                c2 = P_[i] + N_[i] * (r * 0.55)          # (hugging the edge, a little out from the steel)
+                for k in range(K + 1):
+                    th = 2.0 * np.pi * k / K
+                    P = to3(F, c2 + N_[i] * (np.cos(th) * r), np.sin(th) * r * 0.9)[0]
+                    verts.append(P); uvs.append((0.30 + 0.30 * abs(np.cos(th * 0.5)), vv[i])); al.append(F_[i])
+            for i in range(m_ - 1):
+                if flipbook and ccut[i + 1]: continue
+                for k in range(K):
+                    a_, b_ = i * (K + 1) + k, i * (K + 1) + k + 1; c_, d_ = a_ + K + 1, b_ + K + 1
+                    tris += [(a_, b_, d_), (a_, d_, c_)]
+            emit(f'e{ei}_{li}_out', st['tex'], pal, st['gain'] * 1.15, verts, uvs, tris, al,
+                 flip=st['flip'], fps=st['fps'], vscroll=0 if flipbook else st['per'], clamp=None if flipbook else 1, blend=st['blend'], dark=st['dark'], falloff=True)
     # the shell over both faces, and Skyrim's own enchantment membrane over it (the look's fill)
     any_tris = False
     shells = L['shells'] if 'shells' in L else [L['shell'], L.get('fill')]

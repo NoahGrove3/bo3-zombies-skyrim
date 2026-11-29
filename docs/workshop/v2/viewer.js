@@ -88,6 +88,13 @@ const GL = (function () {
 
 // ================================================================ the effect shader: a greyscale texture coloured through a palette (Skyrim's greyscale-to-palette)
 const FXVS = `attribute float va; varying vec2 vUv; varying float vA; void main(){ vUv = uv; vA = va; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
+// (Nov 29: the edges' tubes - a round glow seen the same from every side, its rim fading where you look across it, as Skyrim's falloff does)
+const FXVS_FO = `attribute float va; varying vec2 vUv; varying float vA, vF; void main(){ vUv = uv; vA = va; vec4 mv = modelViewMatrix * vec4(position, 1.);
+  vec3 n = normalize(normalMatrix * normal); vF = pow(abs(dot(n, normalize(-mv.xyz))), 1.35); gl_Position = projectionMatrix * mv; }`;
+const FXFS_FO = `uniform sampler2D tex, pal; uniform float gain, alpha, clampU; uniform vec2 off, cell, cellAt; varying vec2 vUv; varying float vA, vF;
+void main(){ vec2 uv = vUv + off; if (cell.x < 1.0) uv = (clamp(vUv, 0.002, 0.998) + cellAt) * cell; if (clampU > 0.5) uv.x = clamp(uv.x, 0.002, 0.998);
+  vec4 t = texture2D(tex, uv); vec4 p = texture2D(pal, vec2(clamp(t.r * (0.55 + 0.6 * vF), 0.004, 0.996), clamp(vA, 0.01, 0.99)));
+  gl_FragColor = vec4(p.rgb * gain, t.a * vA * alpha * vF); }`;
 const FXFS = `uniform sampler2D tex, pal; uniform float gain, alpha, clampU; uniform vec2 off, cell, cellAt; varying vec2 vUv; varying float vA;
 void main(){ vec2 uv = vUv + off; if (cell.x < 1.0) uv = (clamp(vUv, 0.002, 0.998) + cellAt) * cell; if (clampU > 0.5) uv.x = clamp(uv.x, 0.002, 0.998);
   vec4 t = texture2D(tex, uv); vec4 p = texture2D(pal, vec2(clamp(t.r, 0.004, 0.996), clamp(vA, 0.01, 0.99)));
@@ -137,7 +144,7 @@ function fxMat(texName, palKey, gain, o = {}) {
   const u = { tex: { value: tex(texName, o.game) }, pal: { value: (o.dark ? palD : pal)(palKey) }, gain: { value: gain }, alpha: { value: 1 }, off: { value: new THREE.Vector2() },
     cell: { value: new THREE.Vector2(1, 1) }, cellAt: { value: new THREE.Vector2() }, clampU: { value: o.clamp ? 1 : 0 } };
   if (o.flip) u.cell.value.set(1 / o.flip[0], 1 / o.flip[1]);
-  return new THREE.ShaderMaterial({ uniforms: u, vertexShader: FXVS, fragmentShader: FXFS, transparent: true, depthWrite: false,
+  return new THREE.ShaderMaterial({ uniforms: u, vertexShader: o.fo ? FXVS_FO : FXVS, fragmentShader: o.fo ? FXFS_FO : FXFS, transparent: true, depthWrite: false,
     blending: o.alpha ? THREE.NormalBlending : THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: o.alpha ? THREE.OneMinusSrcAlphaFactor : THREE.OneFactor, side: THREE.DoubleSide });
 }
 function fxLayer(m) { m.layers.enable(1); m.renderOrder = 2; m.frustumCulled = false; return m; }
@@ -195,7 +202,7 @@ function weaponModel(d) {
 function weaponFx(d, look) {
   const g = new THREE.Group(), list = [], bbs = [], pts = [];
   for (const { s, pos, uv, a, idx } of d.fx[look]) {
-    const m = fxMat(s.tex, s.pal, s.scale, { flip: s.flip, clamp: s.clamp, game: true, dark: s.dark, alpha: s.alpha });
+    const m = fxMat(s.tex, s.pal, s.scale, { flip: s.flip, clamp: s.clamp, game: true, dark: s.dark, alpha: s.alpha, fo: s.fo });
     const geo = new THREE.BufferGeometry();
     if (s.bb) {
       const c = s.corner, P = new Float32Array(s.n * 3);
@@ -205,6 +212,7 @@ function weaponFx(d, look) {
     geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     const A = new Float32Array(s.n); for (let i = 0; i < s.n; i++) A[i] = a[i] / 255; geo.setAttribute('va', new THREE.BufferAttribute(A, 1));
     geo.setIndex(new THREE.BufferAttribute(idx, 1));
+    if (s.fo) geo.computeVertexNormals();
     const mesh = fxLayer(new THREE.Mesh(geo, m));
     if (s.bb) { const h = new THREE.Group(); h.position.set(...s.at); h.add(mesh); g.add(h); bbs.push(h); pts.push(s.at); }
     else { g.add(mesh); for (let i = 0; i < pos.length; i += 30) pts.push([pos[i], pos[i + 1], pos[i + 2]]); }

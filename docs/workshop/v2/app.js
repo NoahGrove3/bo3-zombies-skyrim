@@ -510,7 +510,8 @@ function drawClass(id) {
 <div class="row"><button class="btn pass" data-pick="${m.key}" aria-pressed="false">Pick this model</button></div></div></article>`).join('')}</div>
 <textarea rows="1" placeholder="A note on the ${esc(c.name)}'s model (optional)" aria-label="Note on the ${esc(c.name)} model" style="margin-top:10px" data-note="model"></textarea><span class="saved" data-sv="model"></span>
 <div id="tiers"></div></div>`;
-  $$('.wcard[data-key]', box).forEach(a => view3d($('canvas', a), a.dataset.key, { look: 'o1', gain: 0.8 }));
+  // (Noah, Nov 29: "remove the effect look on the models preview ... 1. The model") the bare model: its looks are in 2. below
+  $$('.wcard[data-key]', box).forEach(a => view3d($('canvas', a), a.dataset.key, { look: 'o1', bare: true, vol: false }));
   box.onclick = async e => {
     const pb = e.target.closest('button[data-pick]');
     if (pb) { const prev = DB.get('cwpick', c.id) || {}; await saveTo('cwpick', c.id, { model: prev.model === pb.dataset.pick ? '' : pb.dataset.pick, note: $('[data-note="model"]', box).value.slice(0, 2000) }, $('[data-sv="model"]', box)); paintClass(true); return; }
@@ -560,7 +561,7 @@ function paintClass(rebuildTiers) {
 <div class="row"><button class="btn pass" data-ladder="${i}" aria-pressed="false">Use this look</button>${L.cur ? '<span class="lbl">&nbsp;Your look today, redesigned</span>' : ''}</div></div>`).join('')
       + `<textarea rows="2" data-note="tiers" placeholder="Anything about the tier looks (optional)" aria-label="Note on the tier looks" style="margin-top:12px"></textarea><span class="saved" data-sv="tiers"></span><div id="abil"></div>`;
     lads.forEach((L, i) => $$(`.ladder[data-lad="${i}"] canvas`, tiers).forEach((cv, k) => {
-      const t = LADDER[k][3], v = view3d(cv, art, { look: L.look, gain: t === 4 && !L.layer ? 1.6 : t === 4 ? 1.35 : 1, vol: false, spin: true });
+      const t = LADDER[k][3], v = view3d(cv, art, { look: L.look, gain: t === 4 ? 1.35 : 1, vol: false, spin: true });
       if (!v) return;
       const apply = () => { tierParts(v.fx, t); if (t === 4 && L.layer) { v.layer(L.layer, 0.8); tierParts(v.fx2, 4); } };
       const wait = setInterval(() => { if (v.fx) { clearInterval(wait); apply(); } }, 120);

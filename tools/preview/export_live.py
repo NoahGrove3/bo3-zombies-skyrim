@@ -146,7 +146,7 @@ def export(key):
         lh = []
         for sh in shapes:
             A = np.array(sh['v']); T = np.array(sh['t'])
-            d = {k: sh[k] for k in ('nm', 'tex', 'pal', 'scale', 'flip', 'fps', 'phase', 'vscroll', 'pulse', 'clamp', 'bb', 'at', 'dark', 'alpha') if k in sh}
+            d = {k: sh[k] for k in ('nm', 'tex', 'pal', 'scale', 'flip', 'fps', 'phase', 'vscroll', 'pulse', 'clamp', 'bb', 'at', 'dark', 'alpha', 'fo') if k in sh}
             d.update(n=len(A), nt=len(T), i32=len(A) >= 65536)
             lh.append(d)
             buf.write(pos(A[:, :3] if not sh.get('bb') else A[:, :3] * 0 + (np.array(sh['at']) if sh.get('bb') else 0)).tobytes())
