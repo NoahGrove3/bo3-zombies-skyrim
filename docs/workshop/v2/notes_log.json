@@ -1158,5 +1158,25 @@
     "done": "The last kill two seconds at a fifth, the view drawn in; trails in the weapon's colour."
    }
   ]
+ },
+ {
+  "build": "Your note of Nov 28, 20:16 - built as NEXTSHA4",
+  "date": "2026-11-28",
+  "notes": [
+   {
+    "when": "2026-11-28 20:16",
+    "where": "chat",
+    "note": "Can you remove the slide attack and dodge freeze? I didn't ask for those and I want to remove the dodge as well so it's just Omni movement (sprinting in any direction) and the slide carrying momentum.",
+    "choice": "",
+    "done": "The slide strike, the close call and the dodge taken out of the game, the settings and the Mod Configuration menu; sprinting any way and the slide stay."
+   },
+   {
+    "when": "2026-11-28 20:16",
+    "where": "chat",
+    "note": "For the moveset question I would want it to be really well made with real animation files how long would that take for every weapon type we create and the types already in Skyrim?",
+    "choice": "",
+    "done": "Answered in chat with the estimate."
+   }
+  ]
  }
 ]
