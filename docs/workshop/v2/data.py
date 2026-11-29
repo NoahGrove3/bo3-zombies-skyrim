@@ -505,19 +505,42 @@ F('ui_tab3', 'hud', 'Animated category icons', 'building', 'Your note: each cate
 U('ui_statbars', t='The stat bars: remade on yours', what='Your note (Nov 29 morning): "The current health bar still looks better than those ones." The three remade on yours: the same plate, sizes and places, the shout still in the rim - A Tempered (finer iron, glowing bar edges, numbers on magicka and stamina, a shout keystone), B Dragonbone (bone horns at the points, spines along the top, a claw-mark medallion for the shout), C Word Wall (dragon script cut in the plate, the shout\'s three words lighting as it comes back). Yours is shown beside them, drawn as the game draws it, to keep if you like it best.')
 U('pz_bo3', st='building', what='Your picks: Riverwood soul chests (15 kills each), Falkreath graves, Markarth pylons, Morthal lily pads, Riften skulls, Solitude ravens, Whiterun sap, Windhelm defend, Winterhold lens, Dawnstar candles (6). Your answer: each is optional, with a reward - the reward is a question in Now > Decisions.')
 U('mv_real', st='building', what='Your picks for every weapon, and your answer: we make our own animations, modelled on your picks, so nothing else is needed. Staffs and wands point where they fire; the Javelin keeps its throw.')
+NB9 = 'NB9SHA'
+# ---- (your doc notes and answers of Nov 29 afternoon, and "all the stuff 1-7 in what else needs to be done") built in NB9SHA
+F('cw_livingflame', 'classes', 'The Alchemist: one living flame, Tier II to Legendary', 'ready', 'Your note: "The flame look should be one living flame on the blade and tier 2-legendary look the same. Legendary should look the most expressive." Shadowflame is now one row of Skyrim\'s filmed flames packed so close along the blade they burn as one sheet; Tier II, III and Legendary show that same flame, and Legendary burns it twice over, brighter. In the doc the flames share one field of fire, so they move as one.',
+  how='The scythe at Tier II, III and Legendary.', look='One violet flame along the whole blade; at Legendary, bigger and brighter.', since=NB9)
+F('cw_fumes', 'classes', 'Alchemist\'s Fumes (the Smoke made its own)', 'idea', 'Your answer: toxic fumes. The Alchemist\'s second look is now a green-violet poison vapour curling off the blade, spores drifting from it - nothing like the Shadowflame. Pick it in Weapons > Class weapons to wear it.', since=NB9)
+F('cw_sselements', 'classes', 'The Spellsword: its look in each element, a clear ladder', 'ready', 'Your note: "The look from base-legendary [too] similar and the spellsword should have a different look depending on what element the spell on the other hand is." The rapier already changes its look by the spell in your other hand - the workshop now shows each (No spell, Fire, Frost, Shock, Sun, Arcane) with its own buttons. Every element is a ladder: Tier I its skin, Tier II a bright line along the edge, Tier III the element itself (one living flame for fire, ice needles and frost for frost, crawling lightning for shock, sunfire and rays for sun, wisps for arcane), Legendary its second look laid over. Your picks are now kept per element.',
+  how='The rapier with a fire, a frost and a shock spell in your other hand, at each tier.', look='Each element plainly its own; each tier plainly more than the last.', since=NB9)
+F('cw_trinity2', 'classes', 'The Elemental Trinity: now in the ladder', 'idea', 'Your note: "I don\'t see the fire, frost, and lightning look on the [Carian] wand." The ladder only showed three looks, so the sixth never appeared - it now has its own row, second. It is also wound tighter: a denser flame, stronger frost and lightning. Pick it to put it in the game.', since=NB9)
+F('ui_bars_a', 'hud', 'The stat bars: A, Tempered', 'ready', 'Your pick. Your bars finished more finely: the iron shaded with a fine inner rim; a glow, a bevel and a bright leading edge on each bar; magicka and stamina show their numbers while they\'re down; bronze diamonds where the bars meet; a keystone at the top of the rim, frost-bright when your shout is ready.',
+  how='Take a hit, cast, sprint and shout.', look='The numbers on magicka and stamina appear only while they\'re down; the keystone lights when the shout comes back.', since=NB9)
+F('ui_compass5', 'hud', 'The Echo Altars and the Tablet on the compass once found', 'ready', 'Your answer: they show only once their city is discovered, like every other map icon.', how='Start a new game and look at the compass before and after finding a city.', look='No altar or Tablet on the compass until its city is found.', since=NB9)
+U('ui_inv3', st='ready', what='Your note and answer: the model centred, and its look moving on it. The item\'s own model now turns about its middle, not its grip, and a weapon of ours wears its look on it (a class weapon as you hold it, at its tier).',
+  how='Open the inventory on a weapon of ours, a Tablet weapon and one of Skyrim\'s.', look='The model centred in its space; ours glowing with their look.')
+U('ui_mag3', st='ready', what='Your note: "the magic model previews needs to look like the base skyrim element inventory models." In the game the spell\'s model is Skyrim\'s own (the 3D the magic menu turns), now large; the workshop\'s preview is drawn to look like it - a ball of crackling lightning for Chain Lightning.',
+  how='Open Magic on a spell of each element.', look='Skyrim\'s own spell model, large, at the bottom right.')
+U('ui_tab3', st='ready', what='Your note: the Tab menu\'s signs are alive - Skills\' bars rising in turn, the Items pack swaying with a coin flashing out, the Map\'s route drawing itself under a swinging needle, and Magic an arcane circle turning round a living flame with sparks orbiting it. (The workshop\'s mock now shows the game\'s four: Skills, Items, Map, Magic.)',
+  how='Press Tab and look at each medallion; hover each.', look='Each sign moving; Magic the richest.')
+U('pz_bo3', st='ready', what='Your picks and answers: ten optional puzzles, 10,000 Cursed Essence each, once a game. Each wakes when you come near a found city\'s Echo Altar, its task in the tracker (no pop-ups): Riverwood\'s soul chests (15 kills each), Whiterun\'s sap (three carries), Solitude\'s seven ravens, Windhelm\'s flame (carry it, hold the altar 60 s), Markarth\'s pylons and lifts, Riften\'s five skulls (seen only under your aim), Falkreath\'s graves, Morthal\'s lily pads, Dawnstar\'s six candles, Winterhold\'s crystals. Their pieces are our altar stones, crystals, flames and lights, set round each altar - their places are a first guess and may want moving once you\'ve walked them.',
+  how='Walk to a city you\'ve found and go near its Echo Altar; follow the tracker\'s line.', look='The pieces round the altar; 10,000 essence when it\'s solved.')
+U('cw_rapiershock', st='ready', what='The rapier\'s shock look rebuilt as a ladder: a charged edge at Tier II, crawling lightning at Tier III, Live Wire laid over at Legendary.', how='A shock spell in your other hand, the rapier at each tier.', look='Lightning crawling along the blade from Tier III.')
+U('cw_radiant', st='ready', what='Pillar of Dawn, your pick for the quarterstaff\'s heavy, built in 515a4b2.', how='A heavy attack with the quarterstaff.', look='A pillar of dawn light where you strike.')
+U('fl_rest', st='ready', what='Every flask now bursts with the nova and burns with the cork flame (your picks), built in 515a4b2.', how='Throw each flask.', look='The nova where it lands.')
+U('cw_onemodel', st='ready', what='Your picks - the Dragon Priest scythe, our own quarterstaff, wand and rapier - in the game, our own models made solid.', how='Pick each class and climb its tiers.', look='One model through every tier.')
+U('mv_real', st='building', what='Your answer: all at once, our own animations. Most of your picks are Skyrim\'s own swings (the one- and two-handed sets, the bow, the fists) - the game already plays those, nothing needed. The staffs and wands cast pointing where they fire, and the Javelin throws, as now. Our own quarterstaff and pike sets come next with our animation writer; one question first in Now > Decisions.')
 WAITING = [
-    dict(tab='now', sub='decisions', where='Now > Decisions', what='Questions from this build', about='The puzzles\' reward, the Alchemist\'s Smoke, a real light on the Summoner staff, the inventory\'s animations, and the order of the movesets.'),
-    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, tier looks', what='The new real fire, and a sixth Destruction look', about='Shadowflame and Sunfire are real fire now; the Elemental Trinity is there to pick for the wand.'),
-    dict(tab='ui', sub='screens', where='In-game UI > Every screen', what='The stat bars, remade on yours', about='Your note: yours still looked better. Now yours as the game draws it, beside three remakes built on it (Tempered, Dragonbone, Word Wall). Pick one, or keep yours.'),
+    dict(tab='now', sub='decisions', where='Now > Decisions', what='Three questions from this build', about='The animation test from Nov 28, Falkreath\'s graves, and the relics\' abilities.'),
+    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, tier looks', what='The Spellsword in each element, the Trinity, the Fumes', about='Pick per element for the Spellsword; the Elemental Trinity and the Alchemist\'s Fumes are there to pick.'),
+    dict(tab='lore', sub='puzzles', where='Lore > Puzzles', what='The puzzles are in', about='Each optional, 10,000 Cursed Essence. Walk them when you\'re home and tell me where a piece should stand instead.'),
 ]
-LATEST = dict(build=NB8, when='Nov 29, installed on your PC', title='Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword', changes=[
-    'Your move picks built: Black Pyre and Essence Distillation (Alchemist), Seeker Motes every 0.75 s with two bolts, Forking Beam and the Arcane Familiar (Destruction), Spell Aegis (Spellsword), Radiant Orbit (Summoner).',
-    'Shadowflame and Sunfire are real fire now - Skyrim\'s filmed flames, violet and gold - in the game and the doc; the Carian Wand has a sixth look to pick, fire, frost and lightning together.',
-    'Every model of ours closed solid and less shiny; every flask with the cork flame.',
-    'The Spellsword set dark blue, the Destruction sheen light blue.',
-    '"Press Any Key To Continue" when you die; white lines between quests.',
-    'Every map icon on the compass once that place is on your map; your Tablet picks for the Gravebell, Wyrmspine and Eclipse.',
-    'Next: the inventory and magic previews, the animated icons, the puzzles, and our own movesets.',
+LATEST = dict(build=NB9, when='Nov 29, afternoon', title='Your doc notes and items 1-7: one living flame, the Spellsword by element, Tempered bars, the city puzzles', changes=[
+    'Shadowflame is one living flame on the blade, the same from Tier II to Legendary; Legendary burns it twice over. The Smoke is now Alchemist\'s Fumes.',
+    'The Spellsword\'s look shown and built per element (fire, frost, shock, sun, arcane, none), each a clear ladder from Tier I to Legendary.',
+    'The Elemental Trinity has its row in the Carian Wand\'s ladder.',
+    'The stat bars: Tempered. The Tab menu\'s signs animated; the inventory\'s model centred and wearing its look; the magic preview like Skyrim\'s own.',
+    'The ten city puzzles: optional, 10,000 Cursed Essence each, in the tracker as you come near.',
+    'Echo Altars and the Tablet on the compass only once their city is found.',
 ])
 
 
@@ -683,29 +706,17 @@ ROLLS = [
 
 # ------------------------------------------------------------------------------------------------ decisions waiting for Noah
 DECISIONS = [   # (every choice open for you, in one place - each moves to History > Decisions you've made at the next build)
-    dict(id='pzreward', sys='altars', q='The city puzzles are optional (your answer). What should solving one give?',
-         opts=[('perk', 'A free perk', 'The perk menu opens with one pick on the house.'),
-               ('weapon', 'A Tablet roll at Legendary odds', 'A free turn of the Tablet with the best odds of a Legendary.'),
-               ('essence', 'A large Cursed Essence payout', 'Enough essence for a whole tier of your class weapon.'),
-               ('relic', 'A relic unique to that city', 'Each city\'s own small trinket with its own power, kept for the run.')]),
-    dict(id='smoke', sys='classes', q='Your note: the Alchemist\'s Smoke looks too much like Shadowflame. Which way should it go?',
-         opts=[('brew', 'A boiling brew', 'Violet liquid running down the blade and dripping off it, bubbles popping.'),
-               ('fumes', 'Toxic fumes', 'Green-violet poison vapour curling off, spores drifting.'),
-               ('dust', 'Transmutation dust', 'Gold and violet alchemical dust swirling round the blade, glittering.')]),
-    dict(id='sumlight', sys='classes', q='Your note asked for lighting effects on the Summoner\'s looks. In the game too?',
-         opts=[('light', 'A real light from the staff', 'The flames light you, the ground and the dead round you, warm gold.'),
-               ('glow', 'Only the flames\' own glow', 'No extra light (lighter on the game).')]),
-    dict(id='invanim', sys='hud', q='The inventory\'s model: "if the weapon has animations it should show the animations." Which?',
-         opts=[('look', 'Its look effect moving', 'The flames, mist or runes play on the model as it turns.'),
-               ('swing', 'Its attack', 'The model swings through its light attack in a loop.'),
-               ('both', 'Both', 'Its look moving, and a swing now and then.')]),
-    dict(id='altarfound', sys='hud', q='Map icons now show only once a place is on your map. Should the Echo Altars and the Tablet wait too?',
-         opts=[('always', 'Always show them', 'They are what each night is about: always on the compass, as now.'),
-               ('found', 'Only once that city is discovered', 'An altar shows once you have found its city.')]),
-    dict(id='mvorder', sys='classes', q='Our own animations, modelled on your picks: which first?',
-         opts=[('class', 'The four class weapons', 'The scythe, the staff, the wand and the rapier.'),
-               ('tablet', 'The Tablet weapons', 'The pike, the quarterstaff and the rest of the lineup.'),
-               ('all', 'All at once', 'Every weapon in one longer build.')]),
+    dict(id='animtest', sys='classes', q='Our own animations: on Nov 28 a test went in - the bow\'s jump, in first person, 1.6 times slower, written by our own writer. Did you see it?',
+         opts=[('slow', 'Yes - the jump was slow and smooth', 'The game reads our files: our own quarterstaff and pike sets can be made the same way.'),
+               ('broken', 'It looked stiff or broken', 'The writer needs fixing first.'),
+               ('notried', 'I haven\'t tried it', 'Draw a bow in first person and jump.')]),
+    dict(id='falkgraves', sys='altars', q='Falkreath\'s graves: your pick was a word on the altar whose letters start four graves\' names. The game has no carved letters to show yet, so the graves now light in turn instead. Which?',
+         opts=[('light', 'Keep the graves lighting in turn', 'As built.'),
+               ('letters', 'Carve the letters', 'I make the four graves with their names carved, and the altar\'s word.')]),
+    dict(id='relics', sys='relics', q='The relics\' abilities, rebuilt on the element kits (Systems: "Relic abilities rebuilt"): how?',
+         opts=[('likeclass', 'Like the class weapons', 'Each relic a light, a heavy and a special, from the kits\' effects, with workshop previews to pick from.'),
+               ('keep', 'Keep them, only new effects', 'Their moves as they are, their effects redone on the kits.'),
+               ('later', 'Later', 'Leave the relics for now.')]),
 ]
 
 
@@ -714,6 +725,12 @@ DECISIONS = [   # (every choice open for you, in one place - each moves to Histo
 # the question, your answer, where you gave it, and what was done with it - kept here for good, newest first. A pick you make in the
 # workshop moves here at the next build.
 DECIDED = [
+    dict(when='2026-11-29', sys='altars', q='The city puzzles are optional. What should solving one give?', pick='A large Cursed Essence payout - "like 10k cursed essence"', where='doc', done='10,000 Cursed Essence each, built.'),
+    dict(when='2026-11-29', sys='classes', q='The Alchemist\'s Smoke looks too much like Shadowflame. Which way?', pick='Toxic fumes', where='doc', done='Alchemist\'s Fumes: green-violet poison vapour and spores.'),
+    dict(when='2026-11-29', sys='classes', q='Lighting effects on the Summoner\'s looks in the game too?', pick='Only the flames\' own glow', where='doc', done='No extra light, in the game or the doc.'),
+    dict(when='2026-11-29', sys='hud', q='The inventory\'s model: what should animate?', pick='Its look effect moving', where='doc', done='A weapon of ours wears its look on the inventory model.'),
+    dict(when='2026-11-29', sys='hud', q='Should the Echo Altars and the Tablet wait until their city is found?', pick='Only once that city is discovered', where='doc', done='Built.'),
+    dict(when='2026-11-29', sys='classes', q='Our own animations: which first?', pick='All at once', where='doc', done='Planned; one question first (the Nov 28 test).'),
     dict(when='2026-11-29', sys='classes', q='Animations from other mods: require them, make our own, or only Skyrim\'s?', pick='We make our own, modelled on your pick', where='doc', done='Planned: our own animation files for every weapon, from your Movesets picks.'),
     dict(when='2026-11-29', sys='altars', q='The city puzzles: needed to free the city, or optional?', pick='Optional, with a reward', where='chat', done='Built into the plan; the reward is your next question.'),
     dict(when='2026-11-29', sys='armour', q='"Dark blue" for the Spellsword: what changes?', pick='Armour and its sheen', where='chat', done='Both recoloured dark blue in 515a4b2.'),

@@ -80,6 +80,7 @@ namespace coa
 		std::uint32_t Bits();                    // the cities solved (the co-save's 'PUZL')
 		void          SetBits(std::uint32_t a_bits);
 		bool          Solved(int a_town);
+		std::pair<std::string, std::string> Tracker();   // the waking puzzle's name and what it asks now (empty: none)
 	}
 
 	namespace Ground   // (src/Ground.cpp) trees, plants and rocks hanging over nothing set down onto what's under them

@@ -1,5 +1,46 @@
 [
  {
+  "build": "Your doc, Nov 29 afternoon (built in NB9SHA)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-29 19:12",
+    "where": "doc: Weapons > Class weapons, tier looks (alchemist)",
+    "note": "The flame look should be one living flame on the blade and tier 2-legendary look the same. Legendary should look the most expressive ",
+    "choice": "",
+    "done": "Shadowflame is one living flame along the blade - its tongues packed into one sheet, moving as one - the same from Tier II to Legendary; Legendary burns it twice over, brighter (alch_L)."
+   },
+   {
+    "when": "2026-11-29 19:15",
+    "where": "doc: Weapons > Class weapons, tier looks (destruction)",
+    "note": "I don’t see the fire, frost, and lightning look on the charisma wand. ",
+    "choice": "",
+    "done": "The ladder showed only three looks; the Elemental Trinity now has its own row (second), and is wound tighter. Pick it to wear it in the game."
+   },
+   {
+    "when": "2026-11-29 19:16",
+    "where": "doc: Weapons > Class weapons, tier looks (spellsword)",
+    "note": "The look from base-legendary look to similar and the spells sword should have a different look depending on what element the spell on the other hand is. ",
+    "choice": "",
+    "done": "The rapier's look in each element shown with its own buttons; every element rebuilt as a clear ladder (skin, edge line, the element, its second look at Legendary); picks kept per element."
+   },
+   {
+    "when": "2026-11-29 19:08",
+    "where": "doc: Now > Decisions (the puzzles' reward)",
+    "note": "Make it like 10k cursed essence ",
+    "choice": "",
+    "done": "10,000 Cursed Essence for each puzzle, once a game - built with all ten puzzles."
+   },
+   {
+    "when": "2026-11-29 19:19",
+    "where": "doc: In-game UI > Every screen (stat bars)",
+    "note": "(picked A, Tempered)",
+    "choice": "sb_a",
+    "done": "Built in the game: Tempered."
+   }
+  ]
+ },
+ {
   "build": "Your doc, Nov 29 03:30 (built in 515a4b2)",
   "date": "2026-11-29",
   "notes": [

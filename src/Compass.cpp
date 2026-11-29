@@ -404,6 +404,9 @@ namespace coa::Compass
 		h.compass = std::move(marks);
 		h.qmarks = std::move(qmarks);
 		h.tracked = tracked;
+		// (Noah's picks, Nov 29: the cities' puzzles) the one waking near you, in the tracker with what it asks now (the banners
+		// across the screen are his "no pop ups" - this is the quest list's own line)
+		if (auto [pt, pg] = Puzzles::Tracker(); !pt.empty()) h.tracked.push_back({ std::move(pt), { std::move(pg) } });
 		h.sneaking = sneaking;
 		h.aware = aware;
 		h.seen = seen;

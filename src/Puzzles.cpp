@@ -9,7 +9,7 @@
 //   Windhelm   - Hold Ysgramor's Flame: light the brazier, carry its flame to the altar, hold the altar 60 s while they pour in
 //   Markarth   - The Dwemer Pylons: shock three pylons with lightning, then stand on each lift in order before they power down
 //   Riften     - The Skeever Skulls: five skulls that glow only when you aim at them; shoot all five in one night
-//   Falkreath  - The Graveyard's Names: the altar carries a word; stand at the four graves in the order of its letters
+//   Falkreath  - The Graveyard's Names: the four graves' names light in turn; stand at each in that order
 //   Morthal    - The Swamp Lights: wisps blink over lily pads in a pattern; step on the pads in the same pattern
 //   Dawnstar   - The Nightmare's Candles: six candles go out in an order; snuff them in that order (stand at each, strike)
 //   Winterhold - The College's Lens: three crystals; turn each (strike it) until all three face the altar
@@ -74,11 +74,14 @@ namespace CurseOfAlduin::Puzzles
 			if (a_c.carry) Gun::RemoveModel(a_c.carry);
 			a_c = City{};
 		}
+		std::string g_trackTitle, g_trackGoal;
+		int         g_trackTown = -1;
 		void Say(int a_town, const std::string& a_text, float a_secs = 4.0f)
 		{
+			(void)a_secs;
 			auto& c = g_city[a_town];
 			c.told = c.t;
-			Hud::Banner(a_text, a_secs);
+			g_trackTown = a_town, g_trackGoal = a_text;   // (the tracker's line: his "no pop ups" - not across the screen)
 			logger::info("puzzles: {} - {}", gen::kTowns[a_town], a_text);
 		}
 		void Solve(int a_town, const RE::NiPoint3& a_at)
@@ -193,7 +196,14 @@ namespace CurseOfAlduin::Puzzles
 			for (auto& pc : c.p) Show(pc);
 			static constexpr const char* kName[10] = { "THE SOUL CHESTS", "THE GILDERGREEN'S SAP", "THE HIDDEN RAVENS", "HOLD YSGRAMOR'S FLAME", "THE DWEMER PYLONS",
 				"THE SKEEVER SKULLS", "THE GRAVEYARD'S NAMES", "THE SWAMP LIGHTS", "THE NIGHTMARE'S CANDLES", "THE COLLEGE'S LENS" };
-			Say(a_town, std::string(kName[a_town]) + "  -  A PUZZLE STIRS NEAR THE ECHO ALTAR", 5.0f);
+			static constexpr const char* kAsk[10] = { "Kill the dead near the three soul chests until each has eaten 15 souls",
+				"Carry the Gildergreen's sap to the altar, three times - a blow from the dead and it goes back",
+				"Find and shoot the seven glowing ravens perched round the city", "Light Ysgramor's brazier, carry its flame to the altar, hold it 60 s",
+				"Shock the three Dwemer pylons with lightning, then stand on their lifts in order", "Five skeever skulls glow only under your aim - shoot all five",
+				"Watch the four graves' names light in turn, then stand at each in that order", "Watch the wisps over the lily pads, then step on the pads in their order",
+				"Watch the candles go out in the dream, then snuff them in that order", "Strike the three crystals to turn them until all face the altar" };
+			g_trackTitle = std::string(kName[a_town]) + "  (" + std::string(gen::kTowns[a_town]) + ", optional)";
+			Say(a_town, kAsk[a_town], 5.0f);
 		}
 
 		void Run(int a_town, City& c, const RE::NiPoint3& a_altar, RE::PlayerCharacter* a_p, float dt)
@@ -314,11 +324,10 @@ namespace CurseOfAlduin::Puzzles
 			case 6:     // the graves: in the word's order
 			case 7: {   // the lily pads: the wisps' pattern, then step on them in it
 				const int n = static_cast<int>(c.p.size());
-				if (a_town == 7) {   // the wisps blink the pattern over the pads, again and again until you start
+				{   // the pattern shown, again and again until you start: the wisps over the pads, the graves' names lit in turn
 					const int k = static_cast<int>(c.t * 1.2f) % (n + 2);
-					for (int i = 0; i < n; ++i) Gun::PoseModel(c.p[i].ref, c.p[i].at, {}, (c.step == 0 && k < n && c.order[k] == i) ? 0.3f : 0.18f);
-				} else if (c.t - c.told > 25.0f && std::hypot(me.x - a_altar.x, me.y - a_altar.y) < 600.0f) {
-					Say(a_town, "THE ALTAR'S WORD:  ZAHL  -  STAND AT THE GRAVES IN ITS LETTERS' ORDER", 4.0f);
+					const float lo = a_town == 7 ? 0.18f : 0.7f, hi = a_town == 7 ? 0.3f : 0.9f;
+					for (int i = 0; i < n; ++i) Gun::PoseModel(c.p[i].ref, c.p[i].at, {}, (c.step == 0 && k < n && c.order[k] == i) ? hi : lo);
 				}
 				for (int i = 0; i < n; ++i) {
 					auto& pc = c.p[i];
@@ -383,6 +392,11 @@ namespace CurseOfAlduin::Puzzles
 		}
 	}
 
+	std::pair<std::string, std::string> Tracker()
+	{
+		if (g_trackTown < 0 || !g_city[g_trackTown].laid) return {};
+		return { g_trackTitle, g_trackGoal };
+	}
 	std::uint32_t Bits() { return g_solved; }
 	void SetBits(std::uint32_t a_bits)
 	{
