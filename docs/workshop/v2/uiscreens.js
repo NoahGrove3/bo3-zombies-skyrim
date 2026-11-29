@@ -121,6 +121,102 @@ UIP.stats = (variant, hp, mp, sp, sh, w) => {
   if (variant === 'b') return `<div class="c-stats sb"><div class="top">${SB_BAR('mp', mp)}<div class="gem ${shc}" style="--v:${sh * 100}%"><i></i><b>${w}</b></div>${SB_BAR('sp', sp)}</div>${SB_BAR('hp', hp, hp + .12)}<span class="cap l"></span><span class="cap r"></span></div>`;
   return `<div class="c-stats sc"><div class="half l">${SB_BAR('hp', hp, hp + .12)}${SB_BAR('mp', mp)}</div><div class="ring ${shc}" style="--v:${sh * 100}%"><b>${w}</b><small>${ready ? 'READY' : Math.round(sh * 100) + '%'}</small></div><div class="half r">${SB_BAR('hp', hp, hp + .12)}${SB_BAR('sp', sp)}</div></div>`;
 };
+// (Noah, Nov 29 morning: "Can you remake the health bar options? The current health bar still looks better than those ones") the
+// bars drawn the way the game draws them (src/Hud.cpp, the plate, the three bars, the sigils, the shout in the rim), at their real
+// size on the still - "yours now" exactly, and three remakes built on it, each keeping what makes yours good
+UIP.bars = (v, hp, mp, sp, cd) => {
+  const k = .93, cx = 800, y = 1000 - 64 * k, hw = 360 * k, sw = 220 * k, h = 16 * k, sh = 10 * k, gap = 30 * k;
+  const L = cx - hw / 2 - gap - sw - 26 * k, R = cx + hw / 2 + gap + sw + 26 * k, t = y - 13 * k, b = y + h + 13 * k, m = (t + b) / 2, e = 18 * k;
+  const id = 'sb' + v, f = n => n.toFixed(1);
+  const G = { gold: 'rgb(196,170,112)', dim: 'rgba(196,170,112,.41)' };
+  let o = `<svg class="c-bars" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="${id}hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(220,42,36)"/><stop offset="1" stop-color="rgb(110,8,10)"/></linearGradient>
+<linearGradient id="${id}mp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(80,150,255)"/><stop offset="1" stop-color="rgb(24,52,140)"/></linearGradient>
+<linearGradient id="${id}sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(110,210,90)"/><stop offset="1" stop-color="rgb(30,100,30)"/></linearGradient>
+<linearGradient id="${id}pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${v === 'c' ? 'rgb(30,27,26)' : 'rgb(20,18,22)'}"/><stop offset="1" stop-color="rgb(6,5,7)"/></linearGradient>
+<linearGradient id="${id}bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e3c2"/><stop offset=".55" stop-color="#cbb488"/><stop offset="1" stop-color="#7d6a49"/></linearGradient>
+<filter id="${id}gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${f(2.2 * k)}"/></filter></defs>`;
+  // the plate (yours: flat black iron, a bronze rim, points at both ends)
+  const plate = [[L - e, m], [L, t], [R, t], [R + e, m], [R, b], [L, b]].map(q => q.map(f).join(',')).join(' ');
+  if (v === 'now') o += `<polygon points="${plate}" fill="rgba(10,9,11,.8)" stroke="${G.dim}" stroke-width="${f(1.4 * k)}"/>`;
+  else o += `<polygon points="${plate}" fill="url(#${id}pl)" fill-opacity=".86" stroke="${v === 'b' ? `url(#${id}bone)` : G.gold}" stroke-opacity="${v === 'b' ? .95 : .75}" stroke-width="${f((v === 'b' ? 2 : 1.4) * k)}"/>
+<polygon points="${[[L - e + 5 * k, m], [L + 3 * k, t + 3 * k], [R - 3 * k, t + 3 * k], [R + e - 5 * k, m], [R - 3 * k, b - 3 * k], [L + 3 * k, b - 3 * k]].map(q => q.map(f).join(',')).join(' ')}" fill="none" stroke="rgba(255,226,170,.16)" stroke-width="${f(k)}"/>`;
+  o += `<line x1="${f(L + 6 * k)}" y1="${f(t + 3 * k)}" x2="${f(R - 6 * k)}" y2="${f(t + 3 * k)}" stroke="rgba(255,220,160,.1)" stroke-width="${f(k)}"/>`;
+  // C: the plate a Word Wall - dragon script cut faintly into it, between and round the bars
+  if (v === 'c') { let rs = ''; for (let i = 0; i < 46; i++) { const x = L + 8 * k + i * (R - L - 16 * k) / 46, r = (Math.sin(i * 12.9898) * 43758.5453) % 1, q = Math.abs(r);
+      const yy = i % 2 ? b - 6 * k : t + 6 * k; rs += `<path d="M${f(x)} ${f(yy - 3 * k)} l${f(2.2 * k)} ${f(3 * k)} l${f(-2.2 * k)} ${f(3 * k)}${q > .5 ? ` m${f(3.2 * k)} ${f(-6 * k)} l${f(0)} ${f(6 * k)}` : ''}" />`; }
+    o += `<g fill="none" stroke="rgba(214,190,140,.16)" stroke-width="${f(.9 * k)}">${rs}</g>`; }
+  // B: the points are a dragon's horns - bone, swept back, a ridge of small spines along the top
+  if (v === 'b') {   // the points become a pair of ridged bone horns sweeping out and back, above and below
+    const horn = (s2, up) => { const X = s2 < 0 ? L - e + 2 * k : R + e - 2 * k, d = s2, u = up ? -1 : 1, Y = m;
+      const tip = [X + d * 26 * k, Y + u * 30 * k], c1 = [X + d * 4 * k, Y + u * 18 * k], c2 = [X + d * 22 * k, Y + u * 30 * k];
+      const o1 = `M${f(X - d * 6 * k)} ${f(Y + u * 2 * k)} C${f(c1[0] - d * 6 * k)} ${f(c1[1])} ${f(c2[0] - d * 6 * k)} ${f(c2[1] + u * 2 * k)} ${f(tip[0])} ${f(tip[1])} C${f(c2[0] - d * 4 * k)} ${f(c2[1] - u * 6 * k)} ${f(c1[0] + d * 6 * k)} ${f(c1[1] - u * 10 * k)} ${f(X + d * 4 * k)} ${f(Y)} Z`;
+      let rings = ''; for (let i = 1; i < 5; i++) { const q = i / 5, bx = X + d * (q * 20 * k), by = Y + u * (2 + q * 22) * k; rings += `<path d="M${f(bx - d * 4 * (1 - q) * k)} ${f(by + u * (1 - q) * 2 * k)} q${f(d * 4 * k)} ${f(-u * 3 * k)} ${f(d * 7 * (1 - q * .6) * k)} ${f(-u * 6 * (1 - q * .5) * k)}" stroke="rgba(70,50,26,.7)" stroke-width="${f(.9 * k)}" fill="none"/>`; }
+      return `<path d="${o1}" fill="url(#${id}bone)" stroke="rgba(40,28,14,.95)" stroke-width="${f(1.1 * k)}"/>${rings}`; };
+    o = o.replace('</defs>', '</defs>') + horn(-1, true) + horn(-1, false) + horn(1, true) + horn(1, false);
+    let sp2 = ''; for (const s0 of [-1, 1]) for (let i = 0; i < 7; i++) { const x = cx + s0 * (hw / 2 + 14 * k + i * 34 * k); if ((s0 < 0 && x < L + 10 * k) || (s0 > 0 && x > R - 10 * k)) continue; const hh = (14 - i * 1.3) * k; sp2 += `<path d="M${f(x - 6 * k)} ${f(t + .6)} Q${f(x - s0 * 1 * k)} ${f(t - hh * .5)} ${f(x + s0 * 5 * k)} ${f(t - hh)} Q${f(x + s0 * 2 * k)} ${f(t - hh * .4)} ${f(x + 6 * k)} ${f(t + .6)} Z"/>`; }
+    o += `<g fill="url(#${id}bone)" stroke="rgba(40,28,14,.9)" stroke-width="${f(.8 * k)}">${sp2}</g>`;
+  }
+  // a bar: its trough, the trailing wound, the fill (lit top, deep bottom), a sheen, notches, a bronze rim
+  const bar = (x0, w, top, bh, fr, ghost, key, notches, label) => {
+    const x1 = x0 + w; let q = `<rect x="${f(x0 - 2 * k)}" y="${f(top - 2 * k)}" width="${f(w + 4 * k)}" height="${f(bh + 4 * k)}" rx="${f(2 * k)}" fill="rgba(0,0,0,.78)"/>
+<rect x="${f(x0)}" y="${f(top)}" width="${f(w)}" height="${f(bh)}" rx="${f(k)}" fill="rgba(28,12,12,.9)"/>`;
+    if (ghost > fr) q += `<rect x="${f(x0)}" y="${f(top)}" width="${f(w * Math.min(1, ghost))}" height="${f(bh)}" fill="rgba(236,214,178,.47)"/>`;
+    q += `<rect x="${f(x0)}" y="${f(top)}" width="${f(w * fr)}" height="${f(bh)}" fill="url(#${id}${key})"/><rect x="${f(x0)}" y="${f(top + k)}" width="${f(w * fr)}" height="${f(bh * .38 - k)}" fill="rgba(255,255,255,.13)"/>`;
+    if (v !== 'now') {   // (the remakes: a soft glow off the fill, a bevel and a bright leading edge on every bar)
+      const lead = x0 + w * fr, col = { hp: '255,150,120', mp: '160,205,255', sp: '190,255,160' }[key];
+      q = `<rect x="${f(x0)}" y="${f(top - 1 * k)}" width="${f(w * fr)}" height="${f(bh + 2 * k)}" fill="rgba(${col},.32)" filter="url(#${id}gl)"/>` + q;
+      q += `<rect x="${f(x0)}" y="${f(top + bh - 1.2 * k)}" width="${f(w * fr)}" height="${f(1.2 * k)}" fill="rgba(0,0,0,.35)"/>`;
+      if (fr < .999) q += `<rect x="${f(lead - 6 * k)}" y="${f(top)}" width="${f(6 * k)}" height="${f(bh)}" fill="rgba(${col},.55)" filter="url(#${id}gl)"/><rect x="${f(lead - 1.2 * k)}" y="${f(top)}" width="${f(1.2 * k)}" height="${f(bh)}" fill="rgba(${col},.95)"/>`;
+    }
+    for (let n = 1; n < notches; n++) { const nx = x0 + w * n / notches; q += `<line x1="${f(nx)}" y1="${f(top + k)}" x2="${f(nx)}" y2="${f(top + bh - k)}" stroke="rgba(0,0,0,.47)" stroke-width="${f(k)}"/>`; }
+    q += `<rect x="${f(x0 - 2 * k)}" y="${f(top - 2 * k)}" width="${f(w + 4 * k)}" height="${f(bh + 4 * k)}" rx="${f(2 * k)}" fill="none" stroke="${G.dim}" stroke-opacity=".8" stroke-width="${f(k)}"/>`;
+    if (label) q += `<text x="${f(x0 + w / 2)}" y="${f(top + bh / 2 + 3.4 * k)}" text-anchor="middle" font-size="${f(9.5 * k)}" font-weight="700" fill="#fff4e6" style="font-family:Philosopher,serif;paint-order:stroke fill" stroke="rgba(0,0,0,.75)" stroke-width="${f(2.2 * k)}" stroke-linejoin="round">${label}</text>`;
+    return q;
+  };
+  const ghostHp = hp + .12;
+  o += bar(cx - hw / 2, hw, y, h, hp, ghostHp, 'hp', 10, '');
+  o += bar(cx - hw / 2 - gap - sw, sw, y + (h - sh) / 2, sh, mp, mp, 'mp', 5, v === 'a' && mp < 1 ? `${Math.round(mp * 180)} / 180` : '');
+  o += bar(cx + hw / 2 + gap, sw, y + (h - sh) / 2, sh, sp, sp, 'sp', 5, v === 'a' && sp < 1 ? `${Math.round(sp * 150)} / 150` : '');
+  o += `<text x="${cx}" y="${f(y + h / 2 + 4.6 * k)}" text-anchor="middle" font-size="${f(13 * k)}" fill="rgba(255,238,220,.92)" style="font-family:Philosopher,serif${v === 'now' ? '' : ';paint-order:stroke fill'}"${v === 'now' ? '' : ` stroke="rgba(0,0,0,.6)" stroke-width="${f(2.2 * k)}" stroke-linejoin="round" font-weight="700"`}>${Math.ceil(hp * 240)} / 240</text>`;
+  // A: small bronze diamonds where the bars meet; C/B: their own studs
+  if (v !== 'now') for (const s0 of [-1, 1]) { const dx = cx + s0 * (hw / 2 + gap / 2), dy = y + h / 2, r = 4 * k;
+    o += v === 'b' ? `<ellipse cx="${f(dx)}" cy="${f(dy)}" rx="${f(5 * k)}" ry="${f(7 * k)}" fill="url(#${id}bone)" stroke="rgba(40,28,14,.9)" stroke-width="${f(.8 * k)}"/><ellipse cx="${f(dx)}" cy="${f(dy)}" rx="${f(1.6 * k)}" ry="${f(3 * k)}" fill="rgba(60,40,20,.8)"/>`
+      : `<path d="M${f(dx)} ${f(dy - r * 1.4)} L${f(dx + r)} ${f(dy)} L${f(dx)} ${f(dy + r * 1.4)} L${f(dx - r)} ${f(dy)} Z" fill="rgb(40,32,22)" stroke="${G.gold}" stroke-width="${f(k)}"/>`; }
+  // the sigils at the outer ends: an arcane seal for magicka, a whirlwind for stamina (turning, as in the game)
+  const r = 9 * k, mc = [cx - hw / 2 - gap - sw - 14 * k, y + h / 2], sc = [cx + hw / 2 + gap + sw + 14 * k, y + h / 2];
+  const tri = (c, rr, rot) => [0, 1, 2].map(q => { const an = rot + q * 2.0944 - 1.5708; return f(c[0] + Math.cos(an) * rr) + ',' + f(c[1] + Math.sin(an) * rr); }).join(' ');
+  o += `<g><circle cx="${f(mc[0])}" cy="${f(mc[1])}" r="${f(r)}" fill="rgb(14,12,14)" stroke="${G.gold}" stroke-width="${f(1.3 * k)}"/><circle cx="${f(mc[0])}" cy="${f(mc[1])}" r="${f(r * .8)}" fill="rgba(40,80,200,.3)"/><circle cx="${f(mc[0])}" cy="${f(mc[1])}" r="${f(r * .66)}" fill="none" stroke="rgb(90,160,255)" stroke-width="${f(1.1 * k)}"/>
+<g><polygon points="${tri(mc, r * .66, 0)}" fill="none" stroke="rgb(170,210,255)" stroke-width="${f(1.1 * k)}"/><polygon points="${tri(mc, r * .66, Math.PI)}" fill="none" stroke="rgb(170,210,255)" stroke-width="${f(1.1 * k)}"/><animateTransform attributeName="transform" type="rotate" from="0 ${f(mc[0])} ${f(mc[1])}" to="360 ${f(mc[0])} ${f(mc[1])}" dur="18s" repeatCount="indefinite"/></g>
+<circle cx="${f(mc[0])}" cy="${f(mc[1])}" r="${f(r * .17)}" fill="rgb(230,245,255)"/></g>`;
+  let arms = ''; for (let a = 0; a < 2; a++) { const pts = []; for (let q = 0; q <= 28; q++) { const t0 = q / 28, ra = r * (.12 + .7 * t0), aa = a * Math.PI + t0 * 4.4; pts.push(f(sc[0] + Math.cos(aa) * ra) + ',' + f(sc[1] + Math.sin(aa) * ra * .92)); } arms += `<polyline points="${pts.join(' ')}" fill="none" stroke="rgb(120,220,100)" stroke-width="${f(1.5 * k)}" stroke-linecap="round"/>`; }
+  o += `<g><circle cx="${f(sc[0])}" cy="${f(sc[1])}" r="${f(r)}" fill="rgb(14,12,14)" stroke="${G.gold}" stroke-width="${f(1.3 * k)}"/><g>${arms}<animateTransform attributeName="transform" type="rotate" from="0 ${f(sc[0])} ${f(sc[1])}" to="360 ${f(sc[0])} ${f(sc[1])}" dur="4.5s" repeatCount="indefinite"/></g><circle cx="${f(sc[0])}" cy="${f(sc[1])}" r="${f(r * .12)}" fill="rgb(220,255,210)"/></g>`;
+  // the shout: yours - the rim lit blue when you shout, going out from the middle to both points as it comes back (what's still lit is
+  // what's left of the wait). cd: what's left (0 ready)
+  if (cd > 0) {
+    const runs = [[[cx, t], [R, t], [R + e, m]], [[cx, b], [R, b], [R + e, m]], [[cx, t], [L, t], [L - e, m]], [[cx, b], [L, b], [L - e, m]]];
+    const seg = (rn, s0) => { const l0 = Math.hypot(rn[1][0] - rn[0][0], rn[1][1] - rn[0][1]), l1 = Math.hypot(rn[2][0] - rn[1][0], rn[2][1] - rn[1][1]), LL = l0 + l1, d = s0 * LL;
+      const at = d <= l0 ? [rn[0][0] + (rn[1][0] - rn[0][0]) * d / l0, rn[0][1] + (rn[1][1] - rn[0][1]) * d / l0] : [rn[1][0] + (rn[2][0] - rn[1][0]) * (d - l0) / l1, rn[1][1] + (rn[2][1] - rn[1][1]) * (d - l0) / l1];
+      return [at].concat(d < l0 ? [rn[1]] : []).concat([rn[2]]).map(q => q.map(f).join(',')).join(' '); };
+    for (const rn of runs) { const pts = seg(rn, 1 - cd); o += `<polyline points="${pts}" fill="none" stroke="rgba(60,150,255,.27)" stroke-width="${f(5 * k)}"/><polyline points="${pts}" fill="none" stroke="rgba(150,205,255,.92)" stroke-width="${f(1.8 * k)}"/>`; }
+  }
+  // A: a keystone at the top of the rim, the shout's own - dark while it comes back, frost-bright when it's ready
+  if (v === 'a') { const kx = cx, ky = t, r2 = 9 * k, ready = cd <= 0;
+    o += `<path d="M${f(kx)} ${f(ky - r2 * 1.25)} L${f(kx + r2)} ${f(ky)} L${f(kx)} ${f(ky + r2 * 1.25)} L${f(kx - r2)} ${f(ky)} Z" fill="rgb(20,18,22)" stroke="${G.gold}" stroke-width="${f(1.3 * k)}"/>
+<path d="M${f(kx)} ${f(ky - r2 * .7)} L${f(kx + r2 * .55)} ${f(ky)} L${f(kx)} ${f(ky + r2 * .7)} L${f(kx - r2 * .55)} ${f(ky)} Z" fill="${ready ? 'rgb(160,212,255)' : 'rgb(40,46,60)'}"${ready ? ' filter="drop-shadow(0 0 4px rgba(120,190,255,1))"' : ''}/>`; }
+  // B: a bone medallion at the top of the rim with a dragon's three claw marks in it - they light frost when the shout is ready
+  if (v === 'b') { const kx = cx, ky = t - 3 * k, R2 = 11 * k, ready = cd <= 0, cl = ready ? 'rgb(175,222,255)' : 'rgba(70,48,24,.95)';
+    o += `<circle cx="${f(kx)}" cy="${f(ky)}" r="${f(R2)}" fill="url(#${id}bone)" stroke="rgba(40,28,14,.95)" stroke-width="${f(1.2 * k)}"/><circle cx="${f(kx)}" cy="${f(ky)}" r="${f(R2 - 2.4 * k)}" fill="rgb(22,18,16)"/>
+<g stroke="${cl}" stroke-width="${f(1.8 * k)}" stroke-linecap="round" fill="none"${ready ? ' filter="drop-shadow(0 0 3px rgba(120,190,255,1))"' : ''}>${[-3.6, 0, 3.6].map(dx => `<path d="M${f(kx + dx * k - 2.4 * k)} ${f(ky - 5.4 * k)} Q${f(kx + dx * k + .6 * k)} ${f(ky)} ${f(kx + dx * k + 2 * k)} ${f(ky + 5.4 * k)}"/>`).join('')}</g>`; }
+  // C: the shout's three words cut over the middle of the plate, lighting one by one as it comes back; all three bright when ready
+  if (v === 'c') { const lit = cd <= 0 ? 3 : Math.floor((1 - cd) * 3), TW = 38 * k, TH = 15 * k, ty = t - TH + 2 * k;
+    // (three words in the dragon tongue's claw script: strokes and dots, as on Skyrim's Word Walls)
+    const glyphs = [`M-4 -5 L0 1 L4 -5 M0 1 L0 5 M-3 5 L3 5`, `M-4 -4 L4 -4 M-2 -4 L-4 4 M2 -4 L4 4 M0 0 L0 1`, `M-4 5 L0 -5 L4 5 M-2 1 L2 1 M0 -1 L0 -1`];
+    const word = (x, gI, on) => `<g transform="translate(${f(x)} ${f(ty + TH / 2)}) scale(${f(k)})" stroke="${on ? 'rgb(178,222,255)' : 'rgba(214,190,140,.5)'}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"${on ? ' filter="drop-shadow(0 0 2.5px rgba(120,190,255,1))"' : ''}><path d="${glyphs[gI]}"/></g>`;
+    o += `<path d="M${f(cx - TW / 2 - 8 * k)} ${f(t + .6)} L${f(cx - TW / 2)} ${f(ty)} L${f(cx + TW / 2)} ${f(ty)} L${f(cx + TW / 2 + 8 * k)} ${f(t + .6)} Z" fill="url(#${id}pl)" stroke="${G.gold}" stroke-opacity=".8" stroke-width="${f(1.2 * k)}"/>`
+      + word(cx - 12.5 * k, 0, lit >= 1) + word(cx, 1, lit >= 2) + word(cx + 12.5 * k, 2, lit >= 3); }
+  return o + '</svg>';
+};
 const NIGHT_HUD = () => UIP.night(12, 3, 17) + UIP.quests([['BEFORE THE STORM', 'Talk to the Jarl of Whiterun']]) + UIP.compass() + UIP.essence('12,480') + UIP.brews(4);
 // [group id, group name, [[id, name, what it is, frame, draw]]] - frame: the real still behind it (frames/<name>.jpg)
 const UI_SCREENS = [
@@ -144,9 +240,10 @@ const UI_SCREENS = [
     ['qb_a', 'Quest list: A, no backing', 'Your note (Nov 28): cleaner than the black oval. A: no dark at all - the words alone, each letter with a tight dark edge so it reads on snow and sky.', 'village', () => UIP.night(4, 1, 9) + UIP.questsB('a', QB_LIST) + UIP.compass()],
     ['qb_b', 'Quest list: B, an ember rule', 'B: a slim gold line down the left of the list, the words beside it - no dark area.', 'village', () => UIP.night(4, 1, 9) + UIP.questsB('b', QB_LIST) + UIP.compass()],
     ['qb_c', 'Quest list: C, a straight fade', 'C: a clean straight-edged strip behind the list, dark at the left fading to nothing at the right - no rounded oval.', 'village', () => UIP.night(4, 1, 9) + UIP.questsB('c', QB_LIST) + UIP.compass()],
-    ['sb_a', 'Stat bars: A, Ember Line', 'Your note (Nov 29). Closest to yours now: one slim dark-glass box across the bottom with angled ends. Magicka on the left, health in the middle (longest), stamina on the right, each with a bright leading edge and a pale trail where it just dropped. The shout is a thin ember line under the health bar, inside the box, its word in the middle; when it is ready the line burns bright and breathes.', 'night', () => UIP.stats('a', .78, .55, .9, .62, 'FUS'), 'nobar'],
-    ['sb_b', 'Stat bars: B, Dragonbone', 'Your note (Nov 29). A carved bone-and-gold frame across the bottom. Magicka and stamina on the top row, with the shout between them as a diamond gem that fills with ember from the bottom and its word inside. Health runs the full width under all three. The gem flares when the shout is ready.', 'night', () => UIP.stats('b', .78, .55, .9, 1, 'FUS'), 'nobar'],
-    ['sb_c', 'Stat bars: C, Twin Wings', 'Your note (Nov 29). Symmetric, built round the shout: a ring in the middle of the box, filling clockwise in ember with its word in it. Health drains in from both ends toward the ring. Magicka sits under the left wing, stamina under the right.', 'night', () => UIP.stats('c', .78, .55, .9, .62, 'FUS'), 'nobar'],
+    ['sb_now', 'Stat bars: yours now', 'Your bars as the game draws them today, for side-by-side: the black iron plate pointed at both ends, health in the middle with its number, magicka and stamina with their turning sigils, and the shout in the rim - it lights blue when you shout and goes out from the middle to both points as it comes back. Pick this to keep them as they are.', 'night_clean', () => UIP.bars('now', .78, .55, .9, .55)],
+    ['sb_a', 'Stat bars: A, Tempered', 'Yours, finished more finely - the same plate, size and places. The iron shaded top to bottom with a fine inner rim; a bevel and a bright leading edge on each bar, so you see where it is draining; magicka and stamina show their numbers while they are down; small bronze diamonds where the bars meet. The shout stays in the rim as now, plus a keystone at the top: dark while it comes back, frost-bright when it is ready.', 'night_clean', () => UIP.bars('a', .78, .55, .9, .55)],
+    ['sb_b', 'Stat bars: B, Dragonbone', 'Yours with a dragon\'s bones: the plate\'s points become swept bone horns above and below, a ridge of small spines runs along its top, and bone knuckles sit where the bars meet. The bars as A. The shout stays in the rim as now, with a small dragon skull at the top whose eyes light frost when it is ready.', 'night_clean', () => UIP.bars('b', .78, .55, .9, 0)],
+    ['sb_c', 'Stat bars: C, Word Wall', 'Yours cut from a Word Wall: dragon script carved faintly into the stone of the plate, round the bars. The bars as A. The shout stays in the rim as now, and over the middle sit its three words, carved: they light one by one as it comes back, all three bright when it is ready.', 'night_clean', () => UIP.bars('c', .78, .55, .9, .4)],
     ['weapon', 'A Tablet weapon\'s uses', 'Your note (Nov 29): the brews are bottom left now, so the bar sits centred over the health bar, as wide - the weapon\'s name at the left, its uses at the right, in its rarity\'s colour.', 'firstperson', () => UIP.uses('FROSTMOURN', 66, 0.66, '#a84dff')],
   ]],
   ['pop', 'Pop-ups and words', [
@@ -203,9 +300,9 @@ const UI_STATE = { night: 'next', quests: 'next', compass: 'next', essence: 'nex
   e_compass: 'edge', e_shout: 'edge', e_subs: 'edge', e_notify: 'edge', e_levelup: 'edge', e_prompt: 'edge', weapon: 'next', slain: 'next', subs: 'in', death: 'next', msg: 'next', altarmenu: 'next', armory: 'next', perkmenu: 'next', thuum: 'next', trialsmenu: 'next', talk: 'next',
   tablet: 'next', classpick: 'next', codex: 'keep', boot: 'in', main: 'in', m_load: 'in', m_settings: 'in', m_keys: 'in', m_party: 'in', m_ask: 'in', setup: 'keep', loading: 'in',
   co_team: 'next', co_down: 'next', co_bleed: 'next', co_plates: 'next', co_score: 'next', co_trial: 'next', co_feed: 'next',
-  sb_a: 'pick3', sb_b: 'pick3', sb_c: 'pick3', inv_re: 'menu', inv_new: 'menu', mag_re: 'menu', mag_new: 'menu', tab_re: 'menu', tab_new: 'menu' };
+  sb_now: 'pick3', sb_a: 'pick3', sb_b: 'pick3', sb_c: 'pick3', inv_re: 'menu', inv_new: 'menu', mag_re: 'menu', mag_new: 'menu', tab_re: 'menu', tab_new: 'menu' };
 // the two ways for each of Skyrim's menus (pick one of each pair)
-const MENU_PAIRS = { sb_a: 'sb', sb_b: 'sb', sb_c: 'sb', inv_re: 'inv', inv_new: 'inv', mag_re: 'mag', mag_new: 'mag', tab_re: 'tab', tab_new: 'tab' };
+const MENU_PAIRS = { sb_now: 'sb', sb_a: 'sb', sb_b: 'sb', sb_c: 'sb', inv_re: 'inv', inv_new: 'inv', mag_re: 'mag', mag_new: 'mag', tab_re: 'tab', tab_new: 'tab' };
 function uiStage(frame, dir, inner, extra) {   // (D and E are built on A's places: the same screen, a new look)
   const cls = dir === 'A' ? 'dA' : 'dA d' + dir;
   return `<div class="stage ${cls}${extra ? ' ' + extra : ''}"><div class="bg" style="background-image:url('frames/${frame}.jpg')"></div>${inner}</div>`;

@@ -520,3 +520,5 @@ a.wlink { display: block; color: inherit; text-decoration: none; } a.wlink:hover
 /* (the still's own bars of today painted out under the three designs) */
 .stage.nobar::after { content: ''; position: absolute; left: 20%; right: 20%; bottom: 2.6%; height: 4.6%; backdrop-filter: blur(calc(.5 * var(--u))) brightness(.8); -webkit-backdrop-filter: blur(calc(.5 * var(--u))) brightness(.8); z-index: 1; pointer-events: none; }
 .stage.nobar .c-stats { z-index: 2; }
+/* (Nov 29 morning: the stat bars remade on Noah's own - drawn as the game draws them, at their real size on the still) */
+.stage .c-bars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }

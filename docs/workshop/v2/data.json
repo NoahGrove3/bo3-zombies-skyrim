@@ -1943,9 +1943,9 @@
   {
    "id": "ui_statbars",
    "sys": "hud",
-   "t": "The stat bars: three designs",
+   "t": "The stat bars: remade on yours",
    "st": "idea",
-   "what": "Your note: three well-made designs for health, magicka and stamina with the shout part of the same box, like now. Pick one in In-game UI > Every screen (\"Stat bars\").",
+   "what": "Your note (Nov 29 morning): \"The current health bar still looks better than those ones.\" The three remade on yours: the same plate, sizes and places, the shout still in the rim - A Tempered (finer iron, glowing bar edges, numbers on magicka and stamina, a shout keystone), B Dragonbone (bone horns at the points, spines along the top, a claw-mark medallion for the shout), C Word Wall (dragon script cut in the plate, the shout's three words lighting as it comes back). Yours is shown beside them, drawn as the game draws it, to keep if you like it best.",
    "how": "",
    "look": "",
    "note": "",
@@ -2848,8 +2848,8 @@
    "tab": "ui",
    "sub": "screens",
    "where": "In-game UI > Every screen",
-   "what": "The stat bars: three designs",
-   "about": "Health, magicka and stamina with the shout in the same box. Pick one."
+   "what": "The stat bars, remade on yours",
+   "about": "Your note: yours still looked better. Now yours as the game draws it, beside three remakes built on it (Tempered, Dragonbone, Word Wall). Pick one, or keep yours."
   }
  ],
  "builds": [
