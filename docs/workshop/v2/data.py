@@ -529,18 +529,26 @@ U('cw_radiant', st='ready', what='Pillar of Dawn, your pick for the quarterstaff
 U('fl_rest', st='ready', what='Every flask now bursts with the nova and burns with the cork flame (your picks), built in 515a4b2.', how='Throw each flask.', look='The nova where it lands.')
 U('cw_onemodel', st='ready', what='Your picks - the Dragon Priest scythe, our own quarterstaff, wand and rapier - in the game, our own models made solid.', how='Pick each class and climb its tiers.', look='One model through every tier.')
 U('mv_real', st='building', what='Your answer: all at once, our own animations. Most of your picks are Skyrim\'s own swings (the one- and two-handed sets, the bow, the fists) - the game already plays those, nothing needed. The staffs and wands cast pointing where they fire, and the Javelin throws, as now. Our own quarterstaff and pike sets come next with our animation writer; one question first in Now > Decisions.')
+NB10 = '4c2537e'
+# ---- (your doc notes of Nov 29 evening) built in 4c2537e
+F('cw_oneflame', 'classes', 'One flame over the whole blade, flowing to the tip', 'ready', 'Your note on the Alchemist, the Summoner and the Spellsword\'s fire: "one flame covering the whole blade moving towards the blades tip. It should not be a bunch of different fire pieces." Each is now one sheet of fire standing out of the whole edge - fanned round it so it\'s a flame from every side - its tongues flowing tipward end to end, the steel burning faintly under it. The scythe\'s Legendary burns it twice over.',
+  how='The scythe, the quarterstaff (Legendary) and the rapier with a fire spell, at each tier.', look='One flame along the whole edge, flowing toward the tip - no separate pieces.', since=NB10)
+F('cw_wandtip', 'classes', 'The Carian Wand: one mist, brighter each tier, a glowing tip', 'ready', 'Your note: "one flame covering the whole blade moving towards the blades tip and gets brighter through the tiers remember to add the glowing tip on this new wand model that pulses lightly each cast with the cast sound effect." Glintstone Mist now wraps the whole wand, flowing to its tip; the wand wears all of it from Tier I and grows brighter each tier; a glowing star sits on the tip and swells with each cast, as the cast sounds.',
+  how='Cast with the wand at each tier.', look='A purple mist wrapping the wand, brighter each tier; the tip\'s star pulsing with each cast.', since=NB10)
+F('cw_ssbolt', 'classes', 'The Spellsword: one bolt hilt to tip, a holy glow that grows', 'ready', 'Your notes: shock "real lightning moving from the hilt to the blade tip as one piece"; sun "a holy glow that grows through the tiers". Storm-Bound is now one bolt the length of the blade, crackling; Sun-Bound is a holy golden glow - no flames - growing each tier. Your per-element picks are in: Arcane wears Mana Edge with Arcane-Bound over it at Legendary.',
+  how='The rapier with a shock, a sun and an arcane spell in your other hand, at each tier.', look='One bolt down the blade; a golden glow growing; arcane beads along the edge.', since=NB10)
+U('rl_abilities', st='building', what='Your answer: keep the relics\' moves as they are, their effects redone on the element kits. Next.')
+U('pz_bo3', what='Your picks and answers: ten optional puzzles, 10,000 Cursed Essence each, once a game. Each wakes when you come near a found city\'s Echo Altar, its task in the tracker (no pop-ups): Riverwood\'s soul chests (15 kills each), Whiterun\'s sap (three carries), Solitude\'s seven ravens, Windhelm\'s flame (carry it, hold the altar 60 s), Markarth\'s pylons and lifts, Riften\'s five skulls (seen only under your aim), Falkreath\'s graves (they light in turn - your answer), Morthal\'s lily pads, Dawnstar\'s six candles, Winterhold\'s crystals. Their pieces stand round each altar - their places are a first guess and may want moving once you\'ve walked them.')
 WAITING = [
-    dict(tab='now', sub='decisions', where='Now > Decisions', what='Three questions from this build', about='The animation test from Nov 28, Falkreath\'s graves, and the relics\' abilities.'),
-    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, tier looks', what='The Spellsword in each element, the Trinity, the Fumes', about='Pick per element for the Spellsword; the Elemental Trinity and the Alchemist\'s Fumes are there to pick.'),
-    dict(tab='lore', sub='puzzles', where='Lore > Puzzles', what='The puzzles are in', about='Each optional, 10,000 Cursed Essence. Walk them when you\'re home and tell me where a piece should stand instead.'),
+    dict(tab='now', sub='decisions', where='Now > Decisions', what='The animation test', about='When you\'re home: draw a bow in first person and jump - tell me if the jump is slow and smooth.'),
+    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, tier looks', what='One flame, one bolt, the wand\'s tip', about='The fire looks are one flame flowing to the tip; the wand brighter each tier with its glowing tip.'),
+    dict(tab='lore', sub='puzzles', where='Lore > Puzzles', what='The puzzles are in', about='Each optional, 10,000 Cursed Essence. Walk them and tell me where a piece should stand instead.'),
 ]
-LATEST = dict(build=NB9, when='Nov 29, afternoon', title='Your doc notes and items 1-7: one living flame, the Spellsword by element, Tempered bars, the city puzzles', changes=[
-    'Shadowflame is one living flame on the blade, the same from Tier II to Legendary; Legendary burns it twice over. The Smoke is now Alchemist\'s Fumes.',
-    'The Spellsword\'s look shown and built per element (fire, frost, shock, sun, arcane, none), each a clear ladder from Tier I to Legendary.',
-    'The Elemental Trinity has its row in the Carian Wand\'s ladder.',
-    'The stat bars: Tempered. The Tab menu\'s signs animated; the inventory\'s model centred and wearing its look; the magic preview like Skyrim\'s own.',
-    'The ten city puzzles: optional, 10,000 Cursed Essence each, in the tracker as you come near.',
-    'Echo Altars and the Tablet on the compass only once their city is found.',
+LATEST = dict(build=NB10, when='Nov 29, evening', title='Your doc notes: one flame over the whole blade, one bolt, the wand\'s glowing tip', changes=[
+    'The Alchemist\'s, the Summoner\'s and the Spellsword\'s fire: one flame over the whole blade, flowing toward the tip - no separate pieces.',
+    'The Spellsword\'s shock: one bolt hilt to tip. Its sun: a holy glow that grows each tier. Your per-element picks in.',
+    'The Carian Wand: one mist wrapping it, brighter each tier, a glowing tip that pulses with each cast.',
+    'Earlier today (d331bd6): the city puzzles, the Tempered bars, the Tab menu\'s signs, the inventory\'s model.',
 ])
 
 
@@ -706,17 +714,10 @@ ROLLS = [
 
 # ------------------------------------------------------------------------------------------------ decisions waiting for Noah
 DECISIONS = [   # (every choice open for you, in one place - each moves to History > Decisions you've made at the next build)
-    dict(id='animtest', sys='classes', q='Our own animations: on Nov 28 a test went in - the bow\'s jump, in first person, 1.6 times slower, written by our own writer. Did you see it?',
-         opts=[('slow', 'Yes - the jump was slow and smooth', 'The game reads our files: our own quarterstaff and pike sets can be made the same way.'),
-               ('broken', 'It looked stiff or broken', 'The writer needs fixing first.'),
-               ('notried', 'I haven\'t tried it', 'Draw a bow in first person and jump.')]),
-    dict(id='falkgraves', sys='altars', q='Falkreath\'s graves: your pick was a word on the altar whose letters start four graves\' names. The game has no carved letters to show yet, so the graves now light in turn instead. Which?',
-         opts=[('light', 'Keep the graves lighting in turn', 'As built.'),
-               ('letters', 'Carve the letters', 'I make the four graves with their names carved, and the altar\'s word.')]),
-    dict(id='relics', sys='relics', q='The relics\' abilities, rebuilt on the element kits (Systems: "Relic abilities rebuilt"): how?',
-         opts=[('likeclass', 'Like the class weapons', 'Each relic a light, a heavy and a special, from the kits\' effects, with workshop previews to pick from.'),
-               ('keep', 'Keep them, only new effects', 'Their moves as they are, their effects redone on the kits.'),
-               ('later', 'Later', 'Leave the relics for now.')]),
+    dict(id='animtest', sys='classes', q='Our own animations: on Nov 28 a test went in - the bow\'s jump, in first person, 1.6 times slower, written by our own writer. You haven\'t tried it yet (your answer) - when you\'re home: draw a bow in first person and jump. What do you see?',
+         opts=[('slow', 'The jump is slow and smooth', 'The game reads our files: our own quarterstaff and pike sets can be made the same way.'),
+               ('broken', 'It looks stiff or broken', 'The writer needs fixing first.'),
+               ('normal', 'The jump looks normal speed', 'Our files aren\'t being read.')]),
 ]
 
 
@@ -725,6 +726,8 @@ DECISIONS = [   # (every choice open for you, in one place - each moves to Histo
 # the question, your answer, where you gave it, and what was done with it - kept here for good, newest first. A pick you make in the
 # workshop moves here at the next build.
 DECIDED = [
+    dict(when='2026-11-29', sys='altars', q='Falkreath\'s graves: carve the letters, or the graves lighting in turn?', pick='Keep the graves lighting in turn', where='doc', done='As built in d331bd6.'),
+    dict(when='2026-11-29', sys='relics', q='The relics\' abilities on the element kits: how?', pick='Keep their moves, only new effects', where='doc', done='Next build.'),
     dict(when='2026-11-29', sys='altars', q='The city puzzles are optional. What should solving one give?', pick='A large Cursed Essence payout - "like 10k cursed essence"', where='doc', done='10,000 Cursed Essence each, built.'),
     dict(when='2026-11-29', sys='classes', q='The Alchemist\'s Smoke looks too much like Shadowflame. Which way?', pick='Toxic fumes', where='doc', done='Alchemist\'s Fumes: green-violet poison vapour and spores.'),
     dict(when='2026-11-29', sys='classes', q='Lighting effects on the Summoner\'s looks in the game too?', pick='Only the flames\' own glow', where='doc', done='No extra light, in the game or the doc.'),

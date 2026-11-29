@@ -1,5 +1,39 @@
 [
  {
+  "build": "Your doc, Nov 29 evening (built in 4c2537e)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-29 20:47",
+    "where": "doc: Weapons > Class weapons, tier looks (alchemist)",
+    "note": "The fire should look like one flame covering the whole blade moving towards the blades tip. It should not be a bunch of different fire pieces along the blade. ",
+    "choice": "",
+    "done": "Shadowflame is one sheet of fire standing out of the whole edge, fanned round it, flowing to the tip; the steel burns faintly under it."
+   },
+   {
+    "when": "2026-11-29 20:48",
+    "where": "doc: Weapons > Class weapons, tier looks (summoner)",
+    "note": "The fire should look like one flame covering the whole blade moving towards the blades tip. It should not be a bunch of different fire pieces along the blade. ",
+    "choice": "",
+    "done": "Sunfire rebuilt the same way: one golden flame over each head, flowing outward."
+   },
+   {
+    "when": "2026-11-29 20:51",
+    "where": "doc: Weapons > Class weapons, tier looks (destruction)",
+    "note": "The effect should look like one flame covering the whole blade moving towards the blades tip and gets brighter through the tiers remember to add the glowing tip on this new wand model that pulses lightly each cast with the cast sound effect. It should not be a bunch of smaller effect pieces along the weapon. ",
+    "choice": "",
+    "done": "Glintstone Mist wraps the whole wand flowing to its tip, its whole look from Tier I and brighter each tier; a glowing star on the tip swells with each cast."
+   },
+   {
+    "when": "2026-11-29 20:53",
+    "where": "doc: Weapons > Class weapons, tier looks (spellsword)",
+    "note": "The fire should look like one flame covering the whole blade moving towards the blades tip. It should not be a bunch of different fire pieces along the blade. The shock effect should look like real lightning moving from the hilt to the blade tip as one piece not a bunch of small pieces. The sun effect should be a holy glow that grows through the tiers ",
+    "choice": "",
+    "done": "Fire one flame to the tip; shock one bolt hilt to tip; sun a holy glow growing each tier; your per-element picks in (Arcane: Mana Edge + Arcane-Bound)."
+   }
+  ]
+ },
+ {
   "build": "Your doc, Nov 29 afternoon (built in d331bd6)",
   "date": "2026-11-29",
   "notes": [
