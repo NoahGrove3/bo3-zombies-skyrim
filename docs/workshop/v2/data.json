@@ -1750,7 +1750,7 @@
    "how": "Turn the Tablet at night, a few times.",
    "look": "Real weapon models whirling round it in their colours (blue, purple, gold), never a claw; they shrink into the middle and the won one comes to the front.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "ui_death2",
@@ -1761,7 +1761,7 @@
    "how": "Alone, let the dead kill you.",
    "look": "The toll; YOU DIED growing slowly with the night under it; the bar fills; only then the Respawn line; Left click (A on a pad) loads your last save.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "co_bleed2",
@@ -1772,7 +1772,7 @@
    "how": "In a party with a friend, go down at night; have them revive you once, and once let it run out.",
    "look": "Your bar draining green to red; their \"REVIVING\" bar and your \"IS REVIVING YOU\" bar filling together, the drain stopped; when it runs out you watch them until the night ends.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "ui_compass3",
@@ -1783,7 +1783,7 @@
    "how": "Look at the compass and turn round.",
    "look": "Only N, E, S and W, and the quest and altar marks.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "ui_esspop",
@@ -1794,7 +1794,7 @@
    "how": "Kill some of the dead at night.",
    "look": "A blue \"+N\" with the turning soul over each one you kill.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "ui_brews5",
@@ -1805,7 +1805,7 @@
    "how": "Buy a brew or two at an altar.",
    "look": "Five slots bottom left: yours filled, the rest empty sockets.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "ui_uses2",
@@ -1816,7 +1816,7 @@
    "how": "Take a weapon from the Tablet.",
    "look": "The bar sits just over your health bar, centred.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "ui_quests3",
@@ -1827,7 +1827,7 @@
    "how": "Open the journal (J) on Quests; pick a few of Skyrim's quests.",
    "look": "Gold headings, the two halves even, each quest's journal paragraph over its objectives, no Lore section.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "ui_system2",
@@ -1838,7 +1838,7 @@
    "how": "Esc to the journal's System.",
    "look": "Two columns of tiles; arrows or the mouse move between them; each still does what it did.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "ui_models",
@@ -1849,7 +1849,7 @@
    "how": "Open the Inventory and the Magic menu; look at a few weapons, armour and spells.",
    "look": "The turning model much larger at the right. Tell me if it's too big, too small or covers the card.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "cw_tiers2",
@@ -1860,7 +1860,7 @@
    "how": "Use a class weapon at Tier I, then upgrade it through Tier II, III and Legendary at the altar.",
    "look": "Each tier clearly more than the last, as the ladder in Weapons > Class weapons shows.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   },
   {
    "id": "cw_elder",
@@ -1871,7 +1871,7 @@
    "how": "Play the Battle-mage; draw the wand, first and third person.",
    "look": "A long knotted wooden wand, not a dagger; the look sits on it.",
    "note": "",
-   "since": "Nov 29"
+   "since": "75c6d96"
   }
  ],
  "decisions": [
@@ -2445,8 +2445,8 @@
   }
  ],
  "latest": {
-  "build": "this build",
-  "when": "Nov 29",
+  "build": "75c6d96",
+  "when": "Nov 29, early",
   "title": "Your doc notes: the UI, co-op, the Tablet's Storm, clearer tiers, the Elder Wand",
   "changes": [
    "The death screen: YOU DIED and the night, slowly growing, an eerie toll; the bar fills, then A / X or Left click to Respawn loads your save.",

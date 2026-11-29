@@ -430,7 +430,7 @@ OLD = {
 }
 for _i, _why in OLD.items(): U(_i, old=_why)
 # ---- (Nov 29, your doc: every note built - the game and the previews the same)
-NB5 = 'Nov 29'
+NB5 = '75c6d96'
 F('tb_storm2', 'tablet', 'The Tablet rolls as the Storm', 'ready', 'Your pick: eight of the lineup\'s real weapons whirl up round the Tablet in a storm, each in its rarity\'s light, rising and falling as they circle; the last fifth the storm draws in and the won one settles at the front, where it\'s offered. The claws are out of the roll (your pick).',
   how='Turn the Tablet at night, a few times.', look='Real weapon models whirling round it in their colours (blue, purple, gold), never a claw; they shrink into the middle and the won one comes to the front.', since=NB5)
 F('ui_death2', 'hud', 'YOU DIED, then Respawn', 'ready', 'Your note: YOU DIED and Night X under it, fading in slowly and growing a little the whole time, an eerie toll as it comes up; the bar fills, then "A / X or Left click to Respawn" - a press loads your most recent save; nothing happens on its own.',
@@ -462,7 +462,7 @@ WAITING = [
     dict(tab='lore', sub='', where='Lore > The puzzle trials', what='A puzzle for each Echo Altar', about='Two designs for each of the ten cities, nothing to kill: pick one each.'),
 ]
 # (the Now tab's summary of the latest update - Noah, Nov 28: "The NOW tab in the doc should only be a summary of the most recent update")
-LATEST = dict(build='this build', when='Nov 29', title='Your doc notes: the UI, co-op, the Tablet\'s Storm, clearer tiers, the Elder Wand', changes=[
+LATEST = dict(build='75c6d96', when='Nov 29, early', title='Your doc notes: the UI, co-op, the Tablet\'s Storm, clearer tiers, the Elder Wand', changes=[
     'The death screen: YOU DIED and the night, slowly growing, an eerie toll; the bar fills, then A / X or Left click to Respawn loads your save.',
     'Co-op: 45 s bleed-out bar (green, yellow, red), 10 s revive that holds it with a bar for both, names over the downed from any range, dead until the night ends.',
     'The compass N, E, S, W only; essence pops over the head of each kill; five brew slots bottom left; the uses bar over the health bar.',
