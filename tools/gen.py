@@ -104,7 +104,7 @@ o.append('\t} };')
 for i, p in enumerate(P): o.append(f'\tinline constexpr int kPerk_{p["id"]} = {i};')
 o.append(f'\tinline constexpr std::array<std::string_view, {len(P)}> kPerkDesc{{ {{ {", ".join(cs(p["description"]) for p in P)} }} }};')
 o.append(f'\tinline constexpr int kMaxPerks = {S["perks"]["limits"]["maxPerks"]};')
-o.append('\tinline constexpr std::array<int, 4> kPerkSlotNights{ ' + ', '.join(str(n) for n in S['perks']['limits']['slotNights']) + ' };  // (the nights each perk slot opens)')
+o.append('\tinline constexpr std::array<int, ' + str(len(S['perks']['limits']['slotNights'])) + '> kPerkSlotNights{ ' + ', '.join(str(n) for n in S['perks']['limits']['slotNights']) + ' };  // (the nights each perk slot opens)')
 _PCLS = {'': -1, 'summoner': 0, 'destruction': 1, 'alchemist': 2, 'spellsword': 3}
 o.append(f'\tinline constexpr std::array<int, {len(P)}> kPerkClass{{ {{ {", ".join(str(_PCLS[p.get("cls", "")]) for p in P)} }} }};  // the class a perk belongs to (-1: every class)')
 C = S['crew']['rows']; passives = {'gun_damage_mult': 0, 'bonus_health': 1, 'knife_damage_mult': 2, 'box_cost': 3}

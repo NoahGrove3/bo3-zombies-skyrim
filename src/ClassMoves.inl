@@ -114,7 +114,7 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 			for (auto* f : NearFoes(at, 280.0f, 16)) Shadowburn(f, std::clamp(Kit::TierOfWeapon(a_src), 0, 3));
 			const int bonus = static_cast<int>(150.0f * Director::KillEssenceScale());
 			Points::Add(bonus);
-			Hud::Essence(at);
+			Hud::Essence(at + RE::NiPoint3{ 0, 0, 140.0f });
 			logger::info("moves: Philosopher's Edge - a kill transmuted (+{} essence)", bonus);
 		} else if (++g_moveKills[2] >= 10) {
 			g_moveKills[2] = 0, g_philArmed = true;

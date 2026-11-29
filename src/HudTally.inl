@@ -405,6 +405,7 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 	static const char* kDir[8] = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
 	for (int i = 0; i < 8; ++i) {
 		float px, edge;
+		if (i % 2) continue;   // (Noah, Nov 29: "remove the NW SW NE SE from the compass so it should only be N, S, E, W")
 		if (!place(i * 0.7853982f, px, edge)) continue;
 		const bool card = i % 2 == 0;
 		const float fs = (card ? 0.78f : 0.58f) * u;
@@ -492,11 +493,22 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 	const float u = TU(size);
 	for (const auto& m : s.motes) {
 		const float age = m[2];
-		if (age > 0.75f) continue;   // (a kill's essence mote lives 0.75 s)
-		const float a = std::clamp(1.0f - (age - 0.45f) / 0.3f, 0.0f, 1.0f) * std::clamp(age / 0.06f, 0.0f, 1.0f);
-		const ImVec2 p{ m[0] * size.x, m[1] * size.y - age * 2.2f * u };
-		// (Noah, Nov 28: "the motes flying in are gold instead of blue") the essence's own blue
-		TTextC(dl, HFB(), 0.95f * u, p.x, p.y, Fade(IM_COL32(200, 225, 255, 255), a), "+" + std::to_string(std::max(1, s.lastGain > 0 ? std::min(s.lastGain, 100) : 10)), 0.0f, IM_COL32(90, 150, 255, 255), 0.2f * u);
+		if (age > 1.3f) continue;
+		// (Noah, Nov 29: "make them pop up above the head of the night enemy killed in the same blue theme for the cursed essence")
+		// over the head of the one killed: a pop in (a little large, settling), a slow rise, a fade; the soul icon beside it as the HUD's
+		const float a = std::clamp(1.0f - (age - 0.95f) / 0.35f, 0.0f, 1.0f) * std::clamp(age / 0.08f, 0.0f, 1.0f);
+		const float pop = 1.0f + 0.35f * std::max(0.0f, 1.0f - age / 0.18f);
+		const ImVec2 p{ m[0] * size.x, m[1] * size.y - age * 1.4f * u };
+		const std::string t = "+" + std::to_string(static_cast<int>(m[3]));
+		const float fs = 1.05f * u * pop, tw = TMeasure(HFB(), fs, t).x;
+		if (auto* tex = g_essence) {
+			const float r = 0.42f * u * pop;
+			const ImVec2 ic{ p.x - tw * 0.5f - r - 0.15f * u, p.y + fs * 0.52f };
+			const int fr = static_cast<int>(ImGui::GetTime() * 24.0) % 48;
+			const float uu = (fr % 8) / 8.0f, vv = (fr / 8) / 6.0f;
+			dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { ic.x - r, ic.y - r }, { ic.x + r, ic.y + r }, { uu, vv }, { uu + 0.125f, vv + 1.0f / 6.0f }, Fade(IM_COL32(255, 255, 255, 255), a));
+		}
+		TTextC(dl, HFB(), fs, p.x, p.y, Fade(IM_COL32(200, 225, 255, 255), a), t, 0.0f, IM_COL32(90, 150, 255, 255), 0.25f * u);
 	}
 }
 
@@ -507,8 +519,17 @@ void TallyBrews(ImDrawList* dl, const Hud::State& s, ImVec2 size, ID3D11ShaderRe
 	const float d = 1.9f * u, gap = 0.45f * u;
 	float x = size.x * 0.024f;
 	const float cy = size.y * (1.0f - 0.034f) - d * 0.5f;
+	// (Noah, Nov 29: "make sure the old brew empty and filled slots are where they are supposed to be on the bottom left of the screen.
+	// make the perk limit 5") every slot shown: the ones you've drunk filled with their brew, the rest empty sockets after them
+	int drawn = 0;
+	const auto socket = [&](ImVec2 c, bool a_open) {
+		dl->AddCircleFilled(c, d * 0.5f, IM_COL32(0, 0, 0, a_open ? 110 : 60), 32);
+		dl->AddCircle(c, d * 0.5f, Fade(kTGold, a_open ? 0.55f : 0.22f), 40, 0.09f * u);
+		dl->AddCircle(c, d * 0.36f, Fade(kTGold, a_open ? 0.18f : 0.08f), 32, 0.05f * u);
+	};
 	for (std::size_t q = 0; q < a_n && q < s.perkStacks.size(); ++q) {
 		if (s.perkStacks[q] <= 0) continue;
+		++drawn;
 		const ImVec2 c{ x + d * 0.5f, cy };
 		const std::uint32_t pc = q < gen::kPerkColor.size() ? gen::kPerkColor[q] : 0xC8B48CFF;   // (0xRRGGBBAA)
 		const ImU32 glow = IM_COL32((pc >> 24) & 0xFF, (pc >> 16) & 0xFF, (pc >> 8) & 0xFF, 255);
@@ -521,6 +542,10 @@ void TallyBrews(ImDrawList* dl, const Hud::State& s, ImVec2 size, ID3D11ShaderRe
 			dl->AddCircleFilled(c, d * 0.5f, glow, 32);
 		}
 		if (s.perkStacks[q] > 1) TTextR(dl, HFB(), 0.62f * u, c.x + d * 0.55f, c.y + d * 0.1f, kTInk, std::to_string(s.perkStacks[q]));
+		x += d + gap;
+	}
+	for (int i = drawn; i < gen::kMaxPerks; ++i) {   // (the empty ones: open slots brighter than ones not open yet)
+		socket({ x + d * 0.5f, cy }, i < s.perkSlots);
 		x += d + gap;
 	}
 }
@@ -592,31 +617,25 @@ void TallyCountdown(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 
 // ---- the Tablet weapon's uses (Noah, Nov 28: "the tablet weapons usage meter doesnt match the rest of the UI" - his pick: A, a thin bar,
 // "lined up next to the health bar on the left side of the screen so to the left of the Magika bar") its name and uses over a thin
-// bar in its rarity's colour, on the bars' line just left of the magicka bar
+// bar in its rarity's colour - now centred over the health bar (Nov 29)
 void TallyUses(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 {
 	if (s.tabletWear < 0.0f) return;
 	const float u = TU(size), k = size.y / 1080.0f;
 	static constexpr ImU32 kRare[3] = { IM_COL32(61, 140, 255, 255), IM_COL32(168, 77, 255, 255), IM_COL32(255, 179, 41, 255) };
 	const ImU32 col = kRare[std::clamp(s.tabletRarity, 0, 2)];
-	// (the bars' plate: health 360 wide in the middle, a 30 gap, magicka 220, its 26 sigil - see the plate in Hud.cpp)
-	const float cx = size.x * 0.5f, plateL = cx - 180.0f * k - 30.0f * k - 220.0f * k - 26.0f * k;
-	// (the brews' row runs in from the left on the same line: the bar shortens to keep clear of it, and rises over it when it can't)
-	int brews = 0;
-	for (const int st : s.perkStacks) brews += st > 0 ? 1 : 0;
-	const float brewsR = brews > 0 ? size.x * 0.024f + static_cast<float>(brews) * 2.35f * u + 1.0f * u : 0.0f;
-	const float x1 = plateL - 26.0f * k;
-	float w = 200.0f * k, by = size.y - 64.0f * k + 5.0f * k;
-	if (x1 - w < brewsR) w = std::max(120.0f * k, x1 - brewsR);
-	if (x1 - w < brewsR) by -= 3.4f * u;
-	const float x0 = x1 - w, bh = std::max(2.0f, 6.0f * k);
+	// (Noah, Nov 29: "Since the perk slots are on the bottom left of the screen make this use bar centered above the healthbar") the
+	// health bar is 360 wide in the middle of the bars' line (the plate in Hud.cpp): this one sits centred over it, as wide
+	const float cx = size.x * 0.5f, w = 360.0f * k;
+	const float by = size.y - 64.0f * k - 2.4f * u;
+	const float x0 = cx - w * 0.5f, x1 = cx + w * 0.5f, bh = std::max(2.0f, 6.0f * k);
 	const float f = std::clamp(s.tabletWear, 0.0f, 1.0f);
 	const float blink = f < 0.1f ? 0.55f + 0.45f * std::sin(static_cast<float>(ImGui::GetTime()) * 9.0f) : 1.0f;
 	const std::string name = s.tabletName.empty() ? std::string("TABLET WEAPON") : Upper(s.tabletName);
 	TText(dl, HF(), 0.66f * u, { x0, by - 1.05f * u }, IM_COL32(245, 226, 184, 255), name, 0.18f);
 	TTextR(dl, HFB(), 0.74f * u, x1, by - 1.12f * u, Fade(col, blink), Num(s.tabletUses), 0.04f);
 	TBar(dl, { x0, by }, w, bh, f, Fade(col, blink), IM_COL32(255, 255, 255, 41), true);
-	TText(dl, HF(), 0.5f * u, { x0, by + bh + 0.25f * u }, kTLab, "USES", 0.4f);
+	TTextR(dl, HF(), 0.5f * u, x1 - TMeasure(HFB(), 0.74f * u, Num(s.tabletUses), 0.04f).x - 0.3f * u, by - 0.98f * u, kTLab, "USES", 0.4f);
 }
 
 // ---- a card in the middle-top: a small ember line, the name large, a gold line (a Dragon Priest slain, the Tablet's win)

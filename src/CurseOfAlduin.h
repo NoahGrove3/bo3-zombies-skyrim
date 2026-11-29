@@ -1259,7 +1259,7 @@ namespace coa
 			float                armorBonus{ 0 };   // the class's armour from its upgrades (0..0.3)
 			int         dragonBond{ 0 };   // the glider's dragon: its bond (0-3)
 			bool        bondLocked{ false };
-			std::vector<std::array<float, 3>> motes;  // (Noah: the dead give up their essence) screen x, y (0-1) where a kill fell, its age in seconds
+			std::vector<std::array<float, 4>> motes;  // (Noah: the dead give up their essence) screen x, y (0-1) over the head of the one killed, its age in seconds, the essence it gave
 			int         freedCount{ 0 }, forgeAt{ 3 };  // Echo Altars freed; the reforge opens at this many
 			// the altar's trials (the city still held): which are done, the one under way, the controller's pick, each with tonight's numbers
 			bool        trialsOn{ false };

@@ -754,7 +754,7 @@ namespace coa
 					if (summonKill) {
 						// (the audit: since a summon's kill became the summon's, it paid nothing) your summons' and allies' kills pay
 						Points::Add(static_cast<int>(std::lround(gen::kPoints_kill * Director::KillEssenceScale() * Perks::KillEssenceMult(dying))));
-						Hud::Essence(dying->GetPosition());
+						Hud::Essence(dying->GetPosition() + RE::NiPoint3{ 0, 0, dying->GetHeight() + 18.0f });   // (Nov 29: over its head)
 						return RE::BSEventNotifyControl::kContinue;
 					}
 					if (!playerKill) {
@@ -763,7 +763,7 @@ namespace coa
 				}
 				const auto [gun, head] = Gun::RecentHit(dying->GetFormID());
 				Points::Add(static_cast<int>(std::lround((gun ? (head ? gen::kPoints_headshot_kill : gen::kPoints_kill) : gen::kPoints_melee_kill) * Director::KillEssenceScale() * Perks::KillEssenceMult(dying))));
-				Hud::Essence(dying->GetPosition());
+				Hud::Essence(dying->GetPosition() + RE::NiPoint3{ 0, 0, dying->GetHeight() + 18.0f });   // (Nov 29: over its head)
 				Stats::OnKill(dying, gun, head, !gun, false, dying->GetPosition().GetDistance(player->GetPosition()));
 				return RE::BSEventNotifyControl::kContinue;
 			}

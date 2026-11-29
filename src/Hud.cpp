@@ -630,10 +630,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					static const char* kW[4] = { "N", "E", "S", "W" };
 					const ImU32 c = i == 0 ? IM_COL32(220, 50, 40, 255) : kParch;
 					TxtC(dl, g_title, 20 * k, x, cy - 11 * k, Fade(c, f), kW[i / 6], i == 0 ? 2 * k : 0, IM_COL32(255, 40, 20, 255));
-				} else if (i % 3 == 0) {
-					static const char* kI[4] = { "NE", "SE", "SW", "NW" };
-					TxtC(dl, g_body, 12 * k, x, cy - 7 * k, Fade(kGold, 0.75f * f), kI[i / 6]);
-				} else {  // a rune tick
+				} else {   // (Nov 29: N, S, E, W only - the in-betweens are ticks)  // a rune tick
 					dl->AddLine({ x, b.y - 8 * k }, { x, b.y - 3 * k }, Fade(kGold, 0.6f * f), 1.2f * k);
 					dl->AddLine({ x - 2 * k, b.y - 6 * k }, { x + 2 * k, b.y - 6 * k }, Fade(kGold, 0.4f * f), 1.0f * k);
 				}
@@ -2059,6 +2056,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				Txt(dl, g_num, 26 * k, { tx, coin.y - 9 * k }, rising ? IM_COL32(200, 228, 255, 255) : kParch, num, rising ? 2 * k : 1.2f * k, rising ? IM_COL32(90, 150, 255, 255) : IM_COL32(0, 0, 0, 220));
 				Txt(dl, g_body, 11 * k, { lx, coin.y - 23 * k }, IM_COL32(150, 195, 255, 230), "CURSED ESSENCE", 1 * k, IM_COL32(0, 0, 0, 200));
 				for (const auto& m : s.motes) {  // the kills' essence, flying in
+					if (m[2] >= 0.75f) continue;
 					const float u = std::clamp(m[2] / 0.75f, 0.0f, 1.0f), e = u * u * (3 - 2 * u);
 					const ImVec2 from{ m[0] * size.x, m[1] * size.y };
 					const ImVec2 mid{ (from.x + coin.x) * 0.5f, std::min(from.y, coin.y) - 120 * k };
@@ -6600,7 +6598,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				g_state.revealTime = std::max(0.0f, g_state.revealTime - dt);
 				g_state.questNoteTime = std::max(0.0f, g_state.questNoteTime - dt);
 				for (auto& m : g_state.motes) m[2] += dt;
-				std::erase_if(g_state.motes, [](const auto& m) { return m[2] >= 0.75f; });
+				std::erase_if(g_state.motes, [](const auto& m) { return m[2] >= 1.3f; });   // (the pop over the head lives 1.3 s; the mote flies in the first 0.75)
 				s = g_state;
 			}
 			if (!Init(a_swap)) {
@@ -7345,11 +7343,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			auto* cam = RE::Main::WorldRootCamera();
 			if (!cam) return;
 			float x = 0, y = 0, z = 0;
-			cam->WorldPtToScreenPt3(a_at + RE::NiPoint3{ 0, 0, 70.0f }, x, y, z, 1e-5f);
+			cam->WorldPtToScreenPt3(a_at, x, y, z, 1e-5f);   // (Noah, Nov 29: "pop up above the head of the night enemy killed" - the callers give the point over the head)
 			if (z < 0 || x < -0.2f || x > 1.2f || y < -0.2f || y > 1.2f) { x = 0.5f, y = 0.45f; }  // (off screen: from the middle)
 			else y = 1.0f - y;
 			std::scoped_lock l(g_lock);
-			if (g_state.motes.size() < 24) g_state.motes.push_back({ x, y, 0.0f });
+			if (g_state.motes.size() < 24) g_state.motes.push_back({ x, y, 0.0f, static_cast<float>(std::max(1, g_state.lastGain > 0 ? g_state.lastGain : 10)) });
 		}
 		// (Noah, 2026-11-23: "include subtitles for the echo alter and character (player) voices ... use Edge's UI for subtitles so
 		// it's all consistent" - "subtitle the altar with Edge UI's subtitle design, not a pop-up card") the line goes into the HUD's
