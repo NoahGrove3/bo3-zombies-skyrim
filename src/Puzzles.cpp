@@ -16,7 +16,7 @@
 // (Not yet seen in the game: the pieces stand at set places round each altar; their places may want moving once Noah has walked them.)
 #include "CurseOfAlduin.h"
 
-namespace CurseOfAlduin::Puzzles
+namespace coa::Puzzles
 {
 	namespace
 	{
