@@ -1647,6 +1647,8 @@ namespace coa
 						g_waveTheme = -1;
 						Curse::OnNightCleared();
 						Forms::Play(gen::Sound::round_end);
+						// (Noah, Nov 28: "slow-mo last kill") the night's last kill - its Dragon Priest - in slow time, the view drawn in
+						SlowBeat(2.0f, 0.22f), Movement::FovPunch(-9.0f, 2.0f);
 						Director::SkipToDawn(fmt::format("{} FALLS - DAWN BREAKS", champName).c_str());
 					}
 				} else if (town == -2) {
@@ -2795,7 +2797,8 @@ namespace coa
 			Curse::OnWave(true);
 			Stats::Note(Stats::kWave);
 			// (the last of the wave falls in slow time; Noah's workshop pick: the night's very last kill holds longer, slower)
-			if (const bool last = Picks::kLastKillSlow && g_wave >= g_waves && !Echo::SiegeActive(); last) SlowBeat(1.6f, 0.25f);
+			// (Noah, Nov 28: "slow-mo last kill" - longer and slower again, the view drawn in on it)
+			if (const bool last = Picks::kLastKillSlow && g_wave >= g_waves && !Echo::SiegeActive(); last) SlowBeat(2.0f, 0.22f), Movement::FovPunch(-9.0f, 2.0f);
 			else SlowBeat(0.55f, 0.3f);
 			Audio::Duck(3.0f);
 			if (auto* pav = a_player->AsActorValueOwner(); pav && !a_player->IsDead() &&

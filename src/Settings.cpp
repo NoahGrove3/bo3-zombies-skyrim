@@ -15,7 +15,7 @@ namespace coa::Settings
 		float g_melee = 1.3f, g_draw = 1.0f, g_fovFirst = 130.0f, g_fovThird = 120.0f, g_corpse = 10.0f, g_hp = 1.0f, g_dmg = 1.0f, g_bright = 1.5f;  // (Noah's own: 130 / 120 / 1.5)
 		bool  g_shelter = true, g_follow = true, g_padPS = false, g_bankRev = false, g_diveInv = false;
 		int   g_dodgeStyle = 0;   // (Noah, Nov 28: our own movement) 0 our roll, 1 our quick step, 2 TK Dodge's rolls when it is installed
-		bool  g_landSlide = true, g_slideStrike = true, g_closeCall = true;
+		bool  g_landSlide = true, g_slideStrike = true, g_closeCall = true, g_trails = true;
 		bool  g_blood = true, g_shake = true, g_softFlash = false, g_scout = false;
 		bool  g_subs = true;      // (Noah, 2026-11-23) subtitles for the Echo Altar's voice and your character's lines
 		float g_subSize = 1.0f;   // their size, against Edge UI's own
@@ -224,6 +224,7 @@ namespace coa::Settings
 			g_landSlide = Read(L"Movement", L"bLandSlide", 1.0f) != 0.0f;
 			g_slideStrike = Read(L"Movement", L"bSlideStrike", 1.0f) != 0.0f;
 			g_closeCall = Read(L"Movement", L"bCloseCall", 1.0f) != 0.0f;
+			g_trails = Read(L"Movement", L"bWeaponTrails", 1.0f) != 0.0f;
 			g_diveInv = Read(L"Dragon", L"bInvertDive", 0.0f) != 0.0f;
 			g_corpse = std::clamp(Read(L"General", L"fCorpseSeconds", 10.0f), 3.0f, 60.0f);
 			g_melee = 1.0f + 0.1f * std::clamp(std::round(Read(L"General", L"iMeleeSpeedStep", 3.0f)), 0.0f, 10.0f);  // (Noah: faster melee swings) 1.0x to 2.0x
@@ -318,6 +319,7 @@ namespace coa::Settings
 	bool  LandSlide() { Ensure(); return g_landSlide; }
 	bool  SlideStrike() { Ensure(); return g_slideStrike; }
 	bool  CloseCall() { Ensure(); return g_closeCall; }
+	bool  WeaponTrails() { Ensure(); return g_trails; }
 	bool  DragonInvertDive() { Ensure(); return g_diveInv; }
 	float CorpseSeconds() { Ensure(); return g_corpse; }
 	float MeleeSpeed() { Ensure(); return g_melee; }

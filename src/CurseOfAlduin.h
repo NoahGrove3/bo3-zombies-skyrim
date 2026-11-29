@@ -591,6 +591,7 @@ namespace coa
 		bool        LandSlide();     // crouch held (or pressed) in the air lands you into a slide
 		bool        SlideStrike();   // an attack in a slide sweeps the dead in front off their feet
 		bool        CloseCall();     // a blow dodged at the last moment holds the dead near you for a breath
+		bool        WeaponTrails();  // a streak of light behind every swing
 		bool        ReduceFlashes();              // softer lightning, fewer white flashes
 		bool        Subtitles();                  // (MCM: View & Effects) the Echo Altar's voice and your character's lines subtitled
 		float       SubtitleSize();               // their size, 0.5 .. 2 (1 = Edge UI's own)
@@ -1068,6 +1069,7 @@ namespace coa
 		void SwingBody(RE::PlayerCharacter* a_player);
 		void PoseMoves(RE::PlayerCharacter* a_player);   // (Gun's pose hook, last) the slide's and the dodge's own body: our movement, no animation files
 		void CloseCall();   // (Perks) a blow just missed you mid-dodge
+		void FovPunch(float a_deg, float a_seconds);   // the view widened (+) or drawn in (-) a while, eased in and out (real seconds)
 		void DevChase(bool a_on, float a_dist, float a_yaw, float a_pitch, float a_height, float a_spin);  // dev: a camera following you  // hanging from the dragon's harness, your body swings
 		// the Echo Altar's dragon bonds: I Wind-Rider, II Talon Strike, III Alduin's Thrall (kept for the whole game)
 		inline constexpr int kBondCost[3] = { 5000, 9000, 14000 };

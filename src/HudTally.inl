@@ -291,8 +291,14 @@ void TallyQuests(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_top)
 		std::vector<std::vector<std::string>> gl;
 		float h = 0.74f * u + 0.3f * u;
 		for (const auto& g : t.goals) { gl.push_back(wrap(Inter(), 0.66f * u, g)); h += 0.95f * u * gl.back().size(); }
-		TShade(dl, { x - 0.4f * u, y0 - 0.3f * u }, { x + w, y0 + h }, 2.0f * u, 0.45f);
-		TText(dl, HF(), 0.74f * u, { x, y }, kTInk, Upper(t.title), 0.16f);
+		// (Noah, Nov 28: "the quest border to look a lot cleaner than just a gradient black oval" - his pick B) a slim gold rule down
+		// the left of each quest, fading at its ends, the words beside it with a soft shadow - no dark area
+		{
+			const float rx = x - 0.85f * u, ry0 = y0 - 0.15f * u, ry1 = y0 + h - 0.35f * u, rm = (ry0 + ry1) * 0.5f;
+			dl->AddRectFilledMultiColor({ rx, ry0 }, { rx + 0.12f * u, rm }, IM_COL32(232, 178, 74, 40), IM_COL32(232, 178, 74, 40), IM_COL32(232, 178, 74, 230), IM_COL32(232, 178, 74, 230));
+			dl->AddRectFilledMultiColor({ rx, rm }, { rx + 0.12f * u, ry1 }, IM_COL32(232, 178, 74, 230), IM_COL32(232, 178, 74, 230), IM_COL32(232, 178, 74, 40), IM_COL32(232, 178, 74, 40));
+		}
+		TText(dl, HF(), 0.74f * u, { x, y }, kTInk, Upper(t.title), 0.16f);   // (TText's own soft shadow under the words)
 		y += 0.74f * u + 0.3f * u;
 		for (const auto& rows : gl) {
 			for (const auto& r : rows) {
@@ -302,6 +308,66 @@ void TallyQuests(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_top)
 		}
 		y += 0.7f * u;
 		if (y > size.y * 0.62f) break;
+	}
+}
+
+// ---- (Noah, Nov 28: "Skyrim's combat but improved and flashy" - his pick: weapon trails) a streak of light behind every swing,
+// in the colour of the look your weapon wears: the blade's line from its middle to its point, kept for 0.16 s and drawn on the
+// screen as a ribbon fading behind it, brighter along the point's edge
+void SwingTrail(ImDrawList* dl, ImVec2 size)
+{
+	struct Smp { RE::NiPoint3 a, b; double t; };
+	static std::deque<Smp> trail;
+	const double now = ImGui::GetTime();
+	while (!trail.empty() && now - trail.front().t > 0.16) trail.pop_front();
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	auto* cam = RE::Main::WorldRootCamera();
+	auto* pc = RE::PlayerCamera::GetSingleton();
+	if (!p || !cam || !pc || !Settings::WeaponTrails()) { trail.clear(); return; }
+	auto* obj = p->GetEquippedObject(false);
+	auto* wp = obj ? obj->As<RE::TESObjectWEAP>() : nullptr;
+	auto* root = p->Get3D(pc->IsInFirstPerson());
+	auto* wn = root ? root->GetObjectByName("WEAPON") : nullptr;
+	const bool swinging = wp && p->IsAttacking() && !wp->IsBow() && !wp->IsCrossbow() && !wp->IsStaff();
+	if (swinging && wn && wn->worldBound.radius > 1.0f) {
+		const auto& R = wn->world.rotate;
+		const RE::NiPoint3 dir{ R.entry[0][1], R.entry[1][1], R.entry[2][1] };   // (the model's +Y in the world: up the blade)
+		const RE::NiPoint3 o = wn->world.translate;
+		const float mid = (wn->worldBound.center - o).Dot(dir), r = wn->worldBound.radius;
+		const float tip = std::max(10.0f, mid + r * 0.85f), base = std::max(3.0f, mid - r * 0.15f);
+		if (trail.empty() || (trail.back().b - (o + dir * tip)).Length() > 0.5f) trail.push_back({ o + dir * base, o + dir * tip, now });
+	} else if (!swinging && trail.size() > 0 && now - trail.back().t > 0.16) trail.clear();
+	if (trail.size() < 2) return;
+	ImU32 col = IM_COL32(255, 214, 170, 255);   // (no look: a warm white)
+	switch (Classes::HandLookKey()) {
+	case 0: col = IM_COL32(154, 59, 255, 255); break;                    // the scythe's shadowflame
+	case 1: case 10: col = IM_COL32(165, 75, 255, 255); break;           // the wand's glintstone
+	case 2: case 9: case 11: col = IM_COL32(255, 197, 74, 255); break;   // radiant gold, the Slayer
+	case 3: case 12: col = IM_COL32(234, 241, 255, 255); break;
+	case 4: case 7: case 13: case 16: col = IM_COL32(255, 122, 31, 255); break;
+	case 5: case 6: case 14: case 15: col = IM_COL32(143, 216, 255, 255); break;
+	case 8: case 17: col = IM_COL32(79, 139, 255, 255); break;
+	default: break;
+	}
+	auto scr = [&](const RE::NiPoint3& a_w, ImVec2& a_out) {
+		float x = 0, y = 0, z = 0;
+		if (!cam->WorldPtToScreenPt3(a_w, x, y, z, 1e-5f) || z < 0) return false;
+		a_out = { x * size.x, (1.0f - y) * size.y };
+		return true;
+	};
+	auto with = [](ImU32 c, float a) { return (c & 0x00FFFFFF) | (static_cast<ImU32>(std::clamp(a, 0.0f, 1.0f) * 255.0f) << IM_COL32_A_SHIFT); };
+	const ImVec2 uv = ImGui::GetFontTexUvWhitePixel();
+	for (std::size_t i = 1; i < trail.size(); ++i) {
+		ImVec2 a0, b0, a1, b1;
+		if (!scr(trail[i - 1].a, a0) || !scr(trail[i - 1].b, b0) || !scr(trail[i].a, a1) || !scr(trail[i].b, b1)) continue;
+		const float k0 = std::pow(1.0f - static_cast<float>((now - trail[i - 1].t) / 0.16), 1.5f), k1 = std::pow(1.0f - static_cast<float>((now - trail[i].t) / 0.16), 1.5f);
+		dl->PrimReserve(6, 4);
+		const auto v0 = static_cast<ImDrawIdx>(dl->_VtxCurrentIdx);
+		dl->PrimWriteIdx(v0), dl->PrimWriteIdx(static_cast<ImDrawIdx>(v0 + 1)), dl->PrimWriteIdx(static_cast<ImDrawIdx>(v0 + 2));
+		dl->PrimWriteIdx(v0), dl->PrimWriteIdx(static_cast<ImDrawIdx>(v0 + 2)), dl->PrimWriteIdx(static_cast<ImDrawIdx>(v0 + 3));
+		dl->PrimWriteVtx(a0, uv, with(col, 0.0f)), dl->PrimWriteVtx(b0, uv, with(col, 0.55f * k0));
+		dl->PrimWriteVtx(b1, uv, with(col, 0.55f * k1)), dl->PrimWriteVtx(a1, uv, with(col, 0.0f));
+		dl->AddLine(b0, b1, with(IM_COL32(255, 255, 255, 255), 0.7f * k1), std::max(1.0f, size.y * 0.0018f));   // (the point's bright edge)
 	}
 }
 

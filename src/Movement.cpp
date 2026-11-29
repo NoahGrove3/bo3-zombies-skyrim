@@ -48,6 +48,8 @@ namespace coa
 		bool         g_struck = false;      // this slide's strike made
 		float        g_closeT = -1;         // since the close call (s), -1 none
 		constexpr float kRollSecs = 0.55f, kStepSecs = 0.32f;
+		float        g_punchDeg = 0, g_punchLen = 1;   // (the night's last kill: the view drawn in) degrees and real seconds
+		std::chrono::steady_clock::time_point g_punchFrom{};
 
 		void Apply(float a_want)
 		{
@@ -2478,7 +2480,16 @@ namespace coa
 		}
 
 		// the left stick's own events (the glide reads it when the game's movement reading has nothing)
-		float FovKick() { return g_fovKick; }
+		float FovKick()
+		{
+			float punch = 0.0f;
+			if (g_punchDeg != 0.0f) {   // (in real seconds, never eased: the world may be slowed)
+				const float pt = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_punchFrom).count() / g_punchLen;
+				if (pt >= 1.0f) g_punchDeg = 0.0f;
+				else punch = g_punchDeg * std::sin(3.14159f * std::clamp(pt, 0.0f, 1.0f));
+			}
+			return g_fovKick + punch;
+		}
 	bool  PowerSwing() { return g_power; }
 	void  OnSwingTag(std::string_view a_tag)
 	{
@@ -2996,6 +3007,11 @@ namespace coa
 		}
 
 		void CloseCall() { CloseCallNow(); }
+		void FovPunch(float a_deg, float a_seconds)
+		{
+			g_punchDeg = a_deg, g_punchLen = std::max(0.1f, a_seconds);
+			g_punchFrom = std::chrono::steady_clock::now();
+		}
 		// (Noah, Nov 28: "our own combat and movement ... bo3 movement") the slide's body and our dodge's, on your third-person
 		// skeleton after Skyrim's animation each frame - no animation files, no behaviour patches. Each limb is aimed along a line
 		// in your own frame (ahead, right, up), so it holds whatever Skyrim's animation under it was doing:

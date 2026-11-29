@@ -72,6 +72,7 @@ PAGES = [
         toggle('bLandSlide:Movement', 'Land into a slide', 'Crouch on the way down (or hold it as you land) and you land sliding at the speed you came down with. Jump out of the slide to keep it going.'),
         toggle('bSlideStrike:Movement', 'Slide strike', 'Attack while sliding: everything just ahead of you is swept off its feet and the slide carries on a little longer.'),
         toggle('bCloseCall:Movement', 'Close call', 'A blow that would have landed in the middle of a dodge: the dead around you are held still for a breath.'),
+        toggle('bWeaponTrails:Movement', 'Weapon trails', 'A streak of light behind every swing, in your weapon\'s colour.'),
         header('Difficulty'),
         toggle('bFollowSkyrim:Difficulty', 'Follow Skyrim\'s difficulty', 'Skyrim\'s difficulty (Settings > Gameplay) also sets how tough the night\'s dead are and how hard they hit: from Novice to Legendary, 0.6x to 1.8x their health and 0.5x to 2x their blows.'),
         slider('fUndeadHealth:Difficulty', 'Undead health', 'On top of Skyrim\'s difficulty: how much health the night\'s dead have.', 0.25, 3.0, 0.05, '{2}x'),
@@ -115,7 +116,7 @@ PAGES = [
 DEFAULTS = {
     'General': {'fFovFirst': 130.0, 'fFovThird': 120.0, 'iFovFirstStep': 14, 'iFovThirdStep': 12, 'fBrightness': 1.5, 'fAdsSensitivity': 1.0, 'bShelter': 1, 'fCorpseSeconds': 10.0, 'iMeleeSpeedStep': 3, 'iDrawSpeedStep': 0},
     'Controls': {'bPlayStationIcons': 0},
-    'Movement': {'iDodgeStyle': 0, 'bLandSlide': 1, 'bSlideStrike': 1, 'bCloseCall': 1},
+    'Movement': {'iDodgeStyle': 0, 'bLandSlide': 1, 'bSlideStrike': 1, 'bCloseCall': 1, 'bWeaponTrails': 1},
     'Dragon': {'bBankReverse': 0, 'bInvertDive': 0},
     'Scout': {'bScout': 0},
     'Effects': {'bBlood': 1, 'fFogStrength': 1.0, 'bScreenShake': 1, 'bReduceFlashes': 0},
