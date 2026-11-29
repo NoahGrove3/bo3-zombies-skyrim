@@ -76,12 +76,13 @@ WEAPONS = {
     # (Noah, Nov 27: "the effect change on the mutagen staff where its on the head needs to also be done on the other staffs like the
     # soulcallers staff") the very top of its glass head only
     'soulcaller':        ('CurseOfAlduin\\classweap\\soulcaller.nif', ['Gem', 'Staff'], (30, 99), 'o3+o5', 'white'),   # (Nov 28: ours - a Dragon Priest's staff, a soul gem in its claws)   # (Nov 27 final: Spectral Mist + Soul Fire)   # (doc WSKjuLEJ: o2 white)
-    'javelin':           ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o5', 'orange'),   # (Nov 27 final: Elemental Edge + Dragonfire)
+    'javelin':           ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o1', 'orange'),   # (Nov 27 final: Elemental Edge + Dragonfire)
     # (Noah, Nov 27: "I want the javelins look effect to change depending on which element is being held in the other hand like the
     # spellsword") its look in each element of the spell in your other hand (src/WeaponFx.cpp picks by it)
-    'javelin_fire':      ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o5', 'orange'),
-    'javelin_frost':     ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o5', 'iceblue'),
-    'javelin_shock':     ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o5', 'shockv'),
+    # (Noah's pick, Nov 29 evening, each element: Elemental Edge with Wyrm Ember laid over it)
+    'javelin_fire':      ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o1', 'orange'),
+    'javelin_frost':     ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o1', 'iceblue'),
+    'javelin_shock':     ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o1', 'shockv'),
     'tab_cinderclaws_l': ('weapons\\NewArmoury\\Fists\\DaedricClawLft.nif', ['DaedricClaws_MTL_B'], None, 'o3', 'orange'),   # (its right hand's pick)
 }
 # (the claws: several blades fanned out - each its own outline in its own plane)

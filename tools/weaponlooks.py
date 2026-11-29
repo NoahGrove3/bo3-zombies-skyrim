@@ -222,7 +222,7 @@ W['carian'] = (('purple', 'blue'), [
     # remember to add the glowing tip on this new wand model that pulses lightly each cast ... not a bunch of smaller effect pieces")
     # one glintstone mist wrapping the whole wand, flowing to its tip, the tip a glowing star (pulsed by each cast, src/WeaponFx.cpp)
     L('Glintstone Mist', 'One purple glintstone mist wrapping the whole wand, flowing to a glowing tip.',
-      [E('mist_strip0', 9.0, 9.0, 1.2, 0.4, 0.8, along='axis', fan=3)], [Fc('haze', 'all', 16.0, 0.35, scroll=3.0)], tip=('sig_flare', 7.0, 1.4)),
+      [E('mist_strip0', 4.2, 4.2, 1.2, 0.4, 0.95, along='axis', fan=3)], [Fc('haze', 'all', 16.0, 0.35, scroll=3.0)], tip=('sig_flare', 7.0, 1.4)),   # (Noah, Nov 29 evening: "make the effect thinner so it aligns with the wand shape better")
     L('Starlight', 'Blue-violet starlight running along the wand and gathering at its tip.',
       [E('stream_strip', 1.4, 0.8, 1.0, 1.2, 0.9, along='axis', col='c2'), E('ray_strip', 4.0, 0, 6.0, 0.6, 0.3)], [Fc('sk_wisps', 'all', 14.0, 0.3, flip=(2, 2), fps=3)]),
     L('Sorcery', 'Runes glowing along the wand\'s length.',
