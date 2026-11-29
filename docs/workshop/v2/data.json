@@ -1894,7 +1894,7 @@
    "how": "Roll the Gravebell, Wyrmspine and Eclipse from the Tablet (or the Tester's Kit); light and heavy attacks into a crowd.",
    "look": "Heavy Gravebell: an instant toll; Wyrmspine light: everyone in front staggered; Eclipse heavy: a blue beam then a gold one through the line.",
    "note": "",
-   "since": "27cb96d"
+   "since": "f33bb91"
   },
   {
    "id": "mv_real",
@@ -2048,7 +2048,7 @@
    "how": "Walk out of a city you know into country you have not explored; then discover a new place.",
    "look": "Icons only for places on your map; a new one appears on the compass once you discover it.",
    "note": "",
-   "since": "27cb96d"
+   "since": "f33bb91"
   },
   {
    "id": "ui_inv3",
@@ -2816,7 +2816,7 @@
   }
  ],
  "latest": {
-  "build": "27cb96d",
+  "build": "f33bb91",
   "when": "Nov 29, early morning",
   "title": "Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword",
   "changes": [
@@ -2853,6 +2853,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "f33bb91",
+   "when": "2026-11-29 04:16",
+   "what": "Fix the build: 'near' is a Windows macro (Seeker Motes' list renamed)"
+  },
   {
    "sha": "27cb96d",
    "when": "2026-11-29 04:14",

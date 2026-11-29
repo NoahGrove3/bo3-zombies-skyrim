@@ -471,7 +471,7 @@ OLD.update({'tb_storm2': 'Remade as "The Storm: dimmer, its colour climbing to t
 U('tb_storm2', old=OLD['tb_storm2'])
 # (choices waiting on the other tabs - Noah, Nov 28: "easy for me to find what choices I need to make") each a link there
 NB7 = '515a4b2'
-NB8 = '27cb96d'   # (the same night: the compass\'s icons and the Tablet moves, on top of 515a4b2)
+NB8 = 'f33bb91'   # (the same night: the compass\'s icons and the Tablet moves, on top of 515a4b2)
 # ---- (your doc notes and picks of Nov 29, 03:30, and your answers: puzzles optional with a reward, the Spellsword dark blue armour and
 # sheen, the triple-element look as a choice) built in 515a4b2
 U('mv_alchemist', t='Alchemist: Reaping Arc, Black Pyre, Essence Distillation', st='ready', what='Your picks. Reaping Arc (light): the sweep catches every one of the dead in front of you. Black Pyre (heavy): a wall of shadowfire rises across your front and burns for 5 s, burning whatever crosses it. Essence Distillation (special): every 25 kills arm it, essence motes drift off each kill, and your next heavy is the great eruption.',
