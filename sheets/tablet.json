@@ -32,7 +32,8 @@
    "show": "weapons\\NewArmoury\\Fists\\GlassClaw.nif",
    "gloves": [],
    "rarity": "epic",
-   "pool": true
+   "pool": false,
+   "cut": "Noah, Nov 28: claws cut from the Tablet until our own moveset has claws"
   },
   {
    "id": "gravebell",
@@ -144,7 +145,8 @@
    "show": "weapons\\NewArmoury\\Fists\\DaedricClaw.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": true
+   "pool": false,
+   "cut": "Noah, Nov 28: claws cut from the Tablet until our own moveset has claws"
   },
   {
    "id": "eclipse",

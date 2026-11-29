@@ -2,7 +2,9 @@
 // options in a preview for me to select"): the Tablet of Mysteries itself (our model, read from the mod), the weapons it holds, and four
 // ways for it to roll - each ending in the won weapon's rarity colour: Rare blue, Epic purple, Legendary gold.
 const RARITY = { rare: { n: 'Rare', c: ['#06163a', '#3d8bff', '#d8e8ff'] }, epic: { n: 'Epic', c: ['#14052e', '#a34bff', '#f0dcff'] }, legendary: { n: 'Legendary', c: ['#2e1600', '#ffb52e', '#fff4d6'] } };
-const ROLL_KEYS = ['tab_stormtalons', 'tab_cinderclaws', 'tab_frostmourn', 'tab_lanternwick', 'tab_wyrmspine', 'tab_eclipse'];
+// (Noah, Nov 29, his pick Storm: "Make sure this shows the actual weapon models from each rarity group when the roll animation is happening")
+// the roll draws from the real lineup: every weapon with a model, each glowing its own rarity's colour, and the winner one of the rarity won
+const ROLL_KEYS = ['tab_frostmourn', 'tab_lanternwick', 'tab_wyrmspine', 'tab_eclipse'];
 function standUp(d, len) {   // a weapon stood up on its long axis, centred, len units long
   const m = weaponModel(d), { C, ev } = pca(m.pts), ax = ev[0], ay = ev[1];
   const az = [ax[1] * ay[2] - ax[2] * ay[1], ax[2] * ay[0] - ax[0] * ay[2], ax[0] * ay[1] - ax[1] * ay[0]];
@@ -17,17 +19,22 @@ function ghostOf(w, col) {   // the same weapon as a ghost of light (the reel's 
   g.traverse(x => { if (x.isMesh) { x.material = new THREE.MeshBasicMaterial(Object.assign({ color: v3c(col), transparent: true, depthWrite: false, side: THREE.DoubleSide }, ADD())); x.layers.enable(1); } });
   return g;
 }
-function rollView(cv, kind) {
+function rollView(cv, kind, pool) {
   const v = fxStage(cv, { az: 0.15, el: .2, r: 520, ty: 150, spin: false });
   const scene = v.scene, top = 175;   // (the tablet's face, and where the weapon shows above it)
   const stand = new THREE.Group(); scene.add(stand);
   loadWeapon('tablet').then(d => { const m = weaponModel(d).g; m.rotation.x = -Math.PI / 2; stand.add(m); }).catch(() => {});
-  let W = [], G = [], rar = 'epic', P = null, disc = null, vols = [], winner = null;
-  const pool = Promise.all(ROLL_KEYS.map(k => loadWeapon(k).catch(() => null))).then(ds => { W = ds.filter(Boolean).map(d => standUp(d, 110)); build(); });
+  let W = [], G = [], WR = [], ALL = [], rar = 'epic', P = null, disc = null, vols = [], winner = null, turn = 0;
+  pool = (pool && pool.length ? pool : ROLL_KEYS.map(k => ({ key: k, rar: 'epic' })));
+  Promise.all(pool.map(p => loadWeapon(p.key).then(d => ({ m: standUp(d, 110), rar: p.rar })).catch(() => null))).then(ds => { ALL = ds.filter(Boolean); build(); });
   function build() {
     for (const x of [...G, ...W, ...vols, P, disc]) if (x && x.parent) x.parent.remove(x);
     const R = RARITY[rar];
-    G = W.map(w => ghostOf(w, R.c[1]));
+    // the winner: the next weapon of the rarity won (another each time it's shown); the rest of the lineup rolls before it
+    const ofRar = ALL.filter(a => a.rar === rar), win = ofRar.length ? ofRar[turn++ % ofRar.length] : ALL[ALL.length - 1];
+    const rest = ALL.filter(a => a !== win).slice(0, 9);
+    W = rest.map(a => a.m).concat(win ? [win.m] : []); WR = rest.map(a => a.rar).concat(win ? [rar] : []);
+    G = W.map((w, i) => ghostOf(w, RARITY[WR[i]].c[1]));
     for (const w of W) { w.visible = false; scene.add(w); }
     for (const g of G) { g.visible = false; scene.add(g); }
     winner = W[W.length - 1];
@@ -51,7 +58,7 @@ function rollView(cv, kind) {
     }
     v.ready = true;
   }
-  v.setRarity = r => { rar = r; if (W.length) build(); };
+  v.setRarity = r => { rar = r; if (ALL.length) build(); };
   const DUR = 5.2;
   v.play({ g: new THREE.Group(), dur: DUR, lightAt: new THREE.Vector3(0, top + 40, 40), col: '#ffffff', f: () => {}, light: t => .4 + 1.6 * env(t, 3.2, 3.4, 4.6, 5.2) });
   const base = v.tick;
@@ -77,7 +84,7 @@ function rollView(cv, kind) {
         const A = (i - (W.length - 1)) / W.length * 6.283 + (14 - ang); w.position.set(Math.sin(A) * 150, top - 10, Math.cos(A) * 150); w.rotation.set(0, A, 0);
         if (i === W.length - 1 && tt > 3.5) { const k = ease((tt - 3.5) / .6); w.position.set(0, top - 10 + 40 * k, 150 * (1 - k)); w.rotation.set(0, spinY * k, 0); } });
     } else {
-      if (tt < 3.3) W.forEach((w, i) => { w.visible = true; const a = tt * (5 + i) + i * 1.05, r = 70 + 20 * Math.sin(tt * 3 + i), y = top + 40 + ((tt * 60 + i * 40) % 160); w.position.set(Math.cos(a) * r, y, Math.sin(a) * r); w.rotation.set(tt * (3 + i), tt * 2, tt * (2 + i * .5)); });
+      if (tt < 3.3) W.forEach((w, i) => { w.visible = true; const g = G[i]; g.visible = true; g.traverse(x => { if (x.isMesh) x.material.opacity = .3; }); const a = tt * (5 + i) + i * 1.05, r = 70 + 20 * Math.sin(tt * 3 + i), y = top + 40 + ((tt * 60 + i * 40) % 160); w.position.set(Math.cos(a) * r, y, Math.sin(a) * r); w.rotation.set(tt * (3 + i), tt * 2, tt * (2 + i * .5)); g.position.copy(w.position); g.rotation.copy(w.rotation); g.scale.copy(w.scale).multiplyScalar(1.05); });
       else { winner.visible = true; winner.position.set(0, top + 60 + 5 * Math.sin(t * 2), 0); winner.rotation.set(0, spinY, 0); }
     }
     // the winner wears its rarity's light once it shows (a ghost of light laid over it)

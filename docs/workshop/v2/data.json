@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "10b1084",
+  "sha": "06f33da",
   "date": "2026-11-28",
-  "label": "Edge UI out: our Tab ring, journal (Quests, Stats, System) and Inventory; the party page with trials; the compass smooth in the map's icons; the altar's painting, edge, ember-framed trial and carved icons; fitted underwear; waits that keep their hours; your class saved after its gear; dodge on Left Ctrl; sharp digits and pointed tallies; our MCM alone",
-  "extra": "On top of f922230 (the menu without prompts, Load, Settings, carved tallies) and 168adac (keys, pad, Keybinds, Philosopher)"
+  "label": "No dodge (sprint any way, slide, land into a slide); weapon trails; the last kill in slow motion; our own class weapon models and the hip swords; the ring with your class; Quests and Stats remade; the 21 mods you ticked moved aside; our first animation file (the bow jump)",
+  "extra": "On top of 10b1084 (Edge UI out, the ring, journal and Inventory)"
  },
  "systems": [
   {
@@ -123,7 +123,8 @@
    "how": "Sprint for two or three seconds, then crouch. Then slide again and jump while sliding. Stand still and crouch once, then stand.",
    "look": "A slide every time from a sprint; after it you stand up and the sneak eye goes away. Crouching from a stand still sneaks normally.",
    "note": "Rebuilt as our own below: \"Our own BO3 movement\".",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Remade as \"Our own BO3 movement\" (9296830)."
   },
   {
    "id": "mv_omni",
@@ -233,7 +234,8 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": ""
+   "since": "",
+   "old": "Remade as \"Our own class weapon models\" (9296830)."
   },
   {
    "id": "cw_tierlooks",
@@ -255,7 +257,8 @@
    "how": "Tester's Kit: each class weapon at base, I, III, Legendary; hit one of your summons.",
    "look": "The aura on the weapon from every side; the summon never turns on you.",
    "note": "Last test (3edd0b7): see History - the looks, the summons, the wand, the moves, the descriptions.",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Remade as \"Our own class weapon models\": the models are ours now, not other mods'."
   },
   {
    "id": "nov27_tablet",
@@ -294,11 +297,11 @@
    "id": "nov27_small",
    "sys": "hud",
    "t": "Gold class cards, menu music, Slay the Undead",
-   "st": "building",
+   "st": "ready",
    "what": "The class cards' words in Ember Tally gold (the screen as it was); the main menu plays Skyrim's main theme; the first trial is Slay the Undead.",
    "how": "Start the game; open the class choice at an altar; look at a city's trials.",
    "look": "Dragonborn at the menu; gold names and words on the class cards; \"Slay the Undead\" first.",
-   "note": "Your mark on f922230: fail (no note) - which part? It is a choice in Now > Decisions waiting for you.",
+   "note": "Your answer (Nov 29): \"I can't remember which test this was for\" - back in the test list for you to confirm. It is the three small fixes from Nov 27 below.",
    "since": "3edd0b7"
   },
   {
@@ -343,7 +346,8 @@
    "how": "Open the inventory, the magic menu, Tab.",
    "look": "Warm Ember Tally colours on the inventory; our list on magic.",
    "note": "Your test of f922230: \"Clicking on the options on controller or with the mouse doesnt do anything and when i click X with that menu upen it opens Edge's UI inventory\" - rebuilt below: \"The ring opens your menus\", \"Your journal\", \"The Inventory remade\".",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Remade as the ring, the journal and the Inventory (10b1084)."
   },
   {
    "id": "tb_rarity",
@@ -365,7 +369,8 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Tested as \"The Wheel\"."
   },
   {
    "id": "cw_ownmodels",
@@ -376,7 +381,8 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": ""
+   "since": "",
+   "old": "Done as \"Our own class weapon models\"."
   },
   {
    "id": "cw_abilities",
@@ -618,7 +624,8 @@
    "how": "Throw each flask you have at a crowd, at its tier.",
    "look": "A small burst and a ring spreading on the ground, not a screen-filling explosion.",
    "note": "\"the explosion size for the flasks needs to be much less its a bit overwhelming currently\".",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Folded into \"Flask bursts as the preview\"."
   },
   {
    "id": "ui_bars",
@@ -662,7 +669,8 @@
    "how": "Tester's Kit: the Tablet weapons; equip Stormtalons and Cinderclaws from the inventory.",
    "look": "A claw in each hand every time.",
    "note": "\"The test kit was only giving me one claw\".",
-   "since": "3edd0b7"
+   "since": "3edd0b7",
+   "old": "Claws cut from the Tablet (your pick, Nov 29) until our own moveset has claws."
   },
   {
    "id": "tb_storm",
@@ -673,7 +681,8 @@
    "how": "Stormtalons: heavy hits, and three light hits in a row.",
    "look": "Lightning on the heavy and on every 3rd hit; no ice anywhere.",
    "note": "",
-   "since": "3edd0b7"
+   "since": "3edd0b7",
+   "old": "Claws cut from the Tablet (your pick, Nov 29)."
   },
   {
    "id": "tb_bonereaper",
@@ -1003,7 +1012,8 @@
    "how": "",
    "look": "",
    "note": "\"impact effects ... look really low quality in 2D\".",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Tested with each class's moves."
   },
   {
    "id": "ld_continue",
@@ -1212,17 +1222,18 @@
    "how": "Kill a few of the dead and watch the bottom right.",
    "look": "The blue soul and number in the corner; the motes flying in; the gold +10 pops where they fell.",
    "note": "Passed your test of f922230, with a note on the motes and the altar - see \"Your essence in blue everywhere\" below.",
-   "since": "f922230"
+   "since": "f922230",
+   "old": "Remade as \"Your essence in blue everywhere\" (10b1084)."
   },
   {
    "id": "mn_prompts",
    "sys": "menu",
    "t": "No prompts at the bottom of the menu",
-   "st": "building",
+   "st": "done",
    "what": "Your note and pick: the key prompts along the bottom of the menu's pages are gone; right-click (or Esc / B) backs out of a page or a question. In Keybinds the chosen key has its own small x to clear it.",
    "how": "Go through Load, Settings, Keybinds and the party with the mouse only, backing out with right-click.",
    "look": "No prompts anywhere along the bottom; right-click always takes you back one step.",
-   "note": "Your mark on f922230: fail (no note) - where do you still see prompts? It is a choice in Now > Decisions waiting for you.",
+   "note": "Your answer (Nov 29): \"This was a mistake on my part they're gone so it should be a pass\" - passed.",
    "since": "f922230"
   },
   {
@@ -1245,7 +1256,8 @@
    "how": "Look at the compass in play; turn to face a quest marker.",
    "look": "Bigger letters, the marker sliding to the notch in the very middle.",
    "note": "Your note (Nov 28): \"The compass needs to be a bit larger and centered with the screen\".",
-   "since": "f922230"
+   "since": "f922230",
+   "old": "Remade as \"The compass smooth, in the map's icons\" (10b1084)."
   },
   {
    "id": "ui_tally",
@@ -1432,7 +1444,8 @@
    "how": "On the keyboard: sprint (Alt), dodge (Ctrl), sneak (C).",
    "look": "Sprinting no longer rolls you; Ctrl rolls; C sneaks.",
    "note": "Found in your log (Nov 28): a dodge after every key press on the keyboard.",
-   "since": "10b1084"
+   "since": "10b1084",
+   "old": "The dodge was taken out, so Left Ctrl does nothing; Sneak stays on C (your pick, Nov 29)."
   },
   {
    "id": "kb_dead",
@@ -1575,7 +1588,8 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "06f33da"
+   "since": "06f33da",
+   "old": "Taken out (your note, Nov 28: \"I didn't ask for those\")."
   },
   {
    "id": "cb_slide",
@@ -1586,7 +1600,8 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "06f33da"
+   "since": "06f33da",
+   "old": "Taken out (your note, Nov 28)."
   },
   {
    "id": "cb_close",
@@ -1597,7 +1612,8 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "06f33da"
+   "since": "06f33da",
+   "old": "Taken out (your note, Nov 28)."
   },
   {
    "id": "cw_ours",
@@ -1646,11 +1662,11 @@
   {
    "id": "mods_out",
    "sys": "world",
-   "t": "The mods you ticked out",
-   "st": "building",
-   "what": "Your ticks in Now > Mods: Animation Motion Revolution, Black Mage Armor (the Spellsword's trousers are already ours in the Curse's own folder), Character Menu, Cover Animation, Crafting Categories, Dynamic Animation Casting, Edge UI's subtitles, the face mods, Better Jumping, the small extras, moreHUD, the NPC mods, the places, Dragon Races, Skyrim Souls, True Directional Movement, Thunderchild (the cities' shouts are ours), TK Dodge (the dodge is ours), Tween Menu, the old Underwear, Modern Wait Menu. Ready to go (tools/modsout.py: switched off in your load order and moved to Data\\_to_delete, never deleted) - it runs as soon as your PC is linked to this chat again, with the game closed.",
-   "how": "",
-   "look": "",
+   "t": "The mods you ticked out: gone",
+   "st": "ready",
+   "what": "Done on your PC Nov 28 night (the game closed): the 21 mods you ticked switched off in your load order (47 plugins) and their 84 files moved to Data\\_to_delete - nothing deleted. FabFollowers_ImmCoW_Patch went with them (it needed College of Winterhold Immersive). Every other plugin still finds its masters.",
+   "how": "Start Skyrim and load your save.",
+   "look": "The game starts and loads as before; no box about a missing master; True Directional Movement, TK Dodge, moreHUD, Tween Menu and Modern Wait Menu are gone from your game (the Curse's own movement, HUD and menus in their place).",
    "note": "Your doc (Nov 28).",
    "since": ""
   },
@@ -1721,119 +1737,48 @@
    "since": "06f33da"
   }
  ],
- "decisions": [
+ "decisions": [],
+ "decided": [
   {
-   "id": "sneakkey",
-   "sys": "movement",
-   "q": "The dodge is gone, so Left Ctrl is free. Where should Sneak go?",
-   "opts": [
-    {
-     "id": "ctrl",
-     "name": "Back to Left Ctrl",
-     "about": "Skyrim's own key for it; Auto-move back on C."
-    },
-    {
-     "id": "c",
-     "name": "Keep it on C",
-     "about": "As it is now; Left Ctrl does nothing."
-    }
-   ]
-  },
-  {
-   "id": "claws",
+   "when": "2026-11-29",
    "sys": "tablet",
    "q": "The Tablet's claws (Stormtalons, Cinderclaws) swing only with Animated Armoury. Until our own moveset has claws:",
-   "opts": [
-    {
-     "id": "keep",
-     "name": "Keep them as they are",
-     "about": "Animated Armoury's claws while it is installed."
-    },
-    {
-     "id": "cut",
-     "name": "Take them out of the Tablet",
-     "about": "No claws until ours exist."
-    },
-    {
-     "id": "daggers",
-     "name": "Make them daggers of ours",
-     "about": "Our own models, swung as Skyrim's daggers."
-    }
-   ]
+   "pick": "Take them out of the Tablet",
+   "where": "doc",
+   "done": "Both out of the Tablet's roll and its wheel; their models and moves kept for when our claws moveset is made."
   },
   {
-   "id": "prompts",
+   "when": "2026-11-29",
+   "sys": "classes",
+   "q": "Four-hit combos need MCO. Use MCO, or Skyrim's own chains?",
+   "pick": "Skyrim's own chains only",
+   "where": "doc",
+   "done": "Our movesets are planned on Skyrim's own two- and three-swing chains; MCO is not required."
+  },
+  {
+   "when": "2026-11-29",
+   "sys": "movement",
+   "q": "The dodge is gone, so Left Ctrl is free. Where should Sneak go?",
+   "pick": "Keep it on C",
+   "where": "doc",
+   "done": "Nothing changed: Sneak on C, Left Ctrl free."
+  },
+  {
+   "when": "2026-11-29",
    "sys": "menu",
    "q": "You failed \"Button prompts gone\" with no note: where do you still see prompts?",
-   "opts": [
-    {
-     "id": "menu",
-     "name": "The main menu",
-     "about": ""
-    },
-    {
-     "id": "creator",
-     "name": "The character creator",
-     "about": ""
-    },
-    {
-     "id": "hud",
-     "name": "In play (the HUD)",
-     "about": ""
-    },
-    {
-     "id": "other",
-     "name": "Somewhere else (say in the note)",
-     "about": ""
-    }
-   ]
+   "pick": "\"This was a mistake on my part they're gone so it should be a pass\"",
+   "where": "doc",
+   "done": "Marked passed."
   },
   {
-   "id": "combos",
-   "sys": "classes",
-   "q": "Our movesets: four-hit combos need MCO (in your game, now optional). Without it Skyrim chains only two or three swings. Which?",
-   "opts": [
-    {
-     "id": "mco",
-     "name": "Use MCO for longer combos",
-     "about": "Four-hit combos and more; MCO stays required."
-    },
-    {
-     "id": "vanilla",
-     "name": "Skyrim's own chains only",
-     "about": "Fewer mods required; shorter combos."
-    }
-   ]
-  },
-  {
-   "id": "nov27",
+   "when": "2026-11-29",
    "sys": "menu",
    "q": "You failed the Nov 27 small fixes with no note: which part?",
-   "opts": [
-    {
-     "id": "cards",
-     "name": "The gold class cards",
-     "about": ""
-    },
-    {
-     "id": "music",
-     "name": "The menu music",
-     "about": ""
-    },
-    {
-     "id": "slay",
-     "name": "Slay the Undead first",
-     "about": ""
-    },
-    {
-     "id": "all",
-     "name": "All of them",
-     "about": ""
-    }
-   ]
-  }
- ],
- "decided": [
+   "pick": "\"I can't remember which test this was for so just put it back in the test list for me to confirm it\"",
+   "where": "doc",
+   "done": "Back in Now > Test (Gold class cards, menu music, Slay the Undead)."
+  },
   {
    "when": "2026-11-28",
    "sys": "classes",
@@ -2339,6 +2284,17 @@
    "done": "Immolate is back; Fire Storm takes Inferno's place in Walls (this build)."
   }
  ],
+ "latest": {
+  "build": "06f33da",
+  "when": "Nov 28 night",
+  "title": "No dodge; your mods out; our own animation files",
+  "changes": [
+   "The dodge, slide strike and close call taken out: sprint any way, slide, and land into a slide.",
+   "The 21 mods you ticked switched off and moved to Data\\_to_delete (nothing deleted).",
+   "Our own animation files: a reader and writer for Skyrim's format, and a first test (the bow's jump, slowed).",
+   "Your five decisions applied: claws out of the Tablet, Skyrim's own combos, Sneak on C, the prompts passed, the Nov 27 fixes back to test."
+  ]
+ },
  "builds": [
   {
    "sha": "62706c0",
@@ -2802,6 +2758,7 @@
   }
  ],
  "installs": {
+  "06f33da": "2026-11-28 23:30",
   "10b1084": "2026-11-28 19:35",
   "f922230": "2026-11-28 03:40",
   "168adac": "2026-11-28 02:00",
@@ -6412,6 +6369,48 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your doc, Nov 29 (on build 06f33da)",
+   "date": "2026-11-29",
+   "notes": [
+    {
+     "when": "2026-11-29 02:30",
+     "where": "decisions/claws",
+     "note": "Pick: take them out of the Tablet",
+     "done": "Stormtalons and Cinderclaws out of the Tablet's roll and wheel (sheets/tablet.json pool off); kept for our claws moveset."
+    },
+    {
+     "when": "2026-11-29 02:30",
+     "where": "decisions/combos",
+     "note": "Pick: Skyrim's own chains only",
+     "done": "Movesets planned on Skyrim's own chains; MCO not required."
+    },
+    {
+     "when": "2026-11-29 02:30",
+     "where": "decisions/sneakkey",
+     "note": "Pick: keep it on C",
+     "done": "Nothing to change: Sneak on C."
+    },
+    {
+     "when": "2026-11-29 02:30",
+     "where": "decisions/prompts",
+     "note": "This was a mistake on my part they're gone so it should be a pass",
+     "done": "\"No prompts at the bottom of the menu\" marked passed."
+    },
+    {
+     "when": "2026-11-29 02:30",
+     "where": "decisions/nov27",
+     "note": "I can't remember which test this was for so just put it back in the test list for me to confirm it",
+     "done": "\"Gold class cards, menu music, Slay the Undead\" back in Now > Test."
+    },
+    {
+     "when": "2026-11-29 02:56",
+     "where": "chat/the doc",
+     "note": "The NOW tab in the doc should only be a summary of the most recent update and changes made as well as the test list and decisions needed so nothing is assumed. The decisions youve made section in the NOW tab should also be in history. Reorganize the History Tab so everything is clean easy to access/navigate and doesnt miss any details. ... the systems tab should also hold the MODs keep or take out information and update the current mod stack and move taken out mods to the history tab.",
+     "done": "Now: the latest update, the choices waiting, the tests. Systems: categories, every feature at its newest, Mods: keep or take out (your mod stack now), Being built next, with jump links. History: six parts with jump links - Decisions you've made, Picks round by round, Your notes, Old and remade features (16), Mods taken out (25), Builds."
+    }
+   ]
+  },
   {
    "build": "Your test of 2b534e1, Nov 27 night - the main menu",
    "date": "2026-11-27",
@@ -12500,8 +12499,10 @@
    "id": "thunder",
    "name": "Thunderchild",
    "files": "Thunderchild - Epic Shout Package.esp",
-   "group": "used",
-   "why": "The cities' shouts."
+   "group": "out",
+   "why": "The cities' shouts.",
+   "was": "used",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\thunder (your tick)"
   },
   {
    "id": "lsc",
@@ -12528,8 +12529,10 @@
    "id": "tkd",
    "name": "TK Dodge",
    "files": "TKDodge.esp, TKDodgeSE sound.esp",
-   "group": "used",
-   "why": "The dodge roll's animations."
+   "group": "out",
+   "why": "The dodge roll's animations.",
+   "was": "used",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\tkd (your tick)"
   },
   {
    "id": "prec",
@@ -12577,8 +12580,10 @@
    "id": "black",
    "name": "Black Mage Armor",
    "files": "Black Mage Armor SE.bsa",
-   "group": "used",
-   "why": "The Spellsword set's trousers and greaves."
+   "group": "out",
+   "why": "The Spellsword set's trousers and greaves.",
+   "was": "used",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\black (your tick)"
   },
   {
    "id": "fixes",
@@ -12598,8 +12603,10 @@
    "id": "tdm",
    "name": "True Directional Movement",
    "files": "TrueDirectionalMovement.esp, TrueDirectionalMovement.dll",
-   "group": "notused",
-   "why": "Turns you to run and takes over the camera - it fights our slide, sprint and dodge (the likely reason the slide fails)."
+   "group": "out",
+   "why": "Turns you to run and takes over the camera - it fights our slide, sprint and dodge (the likely reason the slide fails).",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\tdm (your tick)"
   },
   {
    "id": "parkour",
@@ -12612,15 +12619,19 @@
    "id": "jump",
    "name": "Better Jumping",
    "files": "BetterJumpingSE.dll",
-   "group": "notused",
-   "why": "Changes the jump - our slide-jump and glider launch do their own."
+   "group": "out",
+   "why": "Changes the jump - our slide-jump and glider launch do their own.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\jump (your tick)"
   },
   {
    "id": "amr",
    "name": "Animation Motion Revolution",
    "files": "AnimationMotionRevolution.dll",
-   "group": "notused",
-   "why": "Moves you with animations (needed only by some movesets)."
+   "group": "out",
+   "why": "Moves you with animations (needed only by some movesets).",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\amr (your tick)"
   },
   {
    "id": "beam",
@@ -12633,71 +12644,91 @@
    "id": "cover",
    "name": "Cover Animation",
    "files": "CoverAnimation.dll",
-   "group": "notused",
-   "why": "Leaning on walls."
+   "group": "out",
+   "why": "Leaning on walls.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\cover (your tick)"
   },
   {
    "id": "dac",
    "name": "Dynamic Animation Casting",
    "files": "loki_DynamicAnimationCasting.dll",
-   "group": "notused",
-   "why": "Spells cast from animations."
+   "group": "out",
+   "why": "Spells cast from animations.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\dac (your tick)"
   },
   {
    "id": "souls",
    "name": "Skyrim Souls RE",
    "files": "SkyrimSoulsRE.dll",
-   "group": "notused",
-   "why": "Menus that don't pause the game - against our own menus and the night."
+   "group": "out",
+   "why": "Menus that don't pause the game - against our own menus and the night.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\souls (your tick)"
   },
   {
    "id": "wait",
    "name": "Modern Wait Menu",
    "files": "ModernWaitMenu.esl, Modern-Wait-Menu.dll",
-   "group": "notused",
-   "why": "Skyrim's wait menu animated - we have our own rest screen."
+   "group": "out",
+   "why": "Skyrim's wait menu animated - we have our own rest screen.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\wait (your tick)"
   },
   {
    "id": "tween",
    "name": "Tween Menu Overhaul",
    "files": "TweenMenuOverhaul.dll",
-   "group": "notused",
-   "why": "The Tab menu - ours now."
+   "group": "out",
+   "why": "The Tab menu - ours now.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\tween (your tick)"
   },
   {
    "id": "edgesub",
    "name": "Edge UI subtitles plugin",
    "files": "UntarnishedUI_Subtitle.esp",
-   "group": "notused",
-   "why": "Edge UI's subtitle plugin (Edge UI itself goes out this build)."
+   "group": "out",
+   "why": "Edge UI's subtitle plugin (Edge UI itself goes out this build).",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\edgesub (your tick)"
   },
   {
    "id": "underwear",
    "name": "Underwear (the old one)",
    "files": "Underwear.esp",
-   "group": "notused",
-   "why": "Replaced by our own underwear."
+   "group": "out",
+   "why": "Replaced by our own underwear.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\underwear (your tick)"
   },
   {
    "id": "morehud",
    "name": "moreHUD + icon add-ons",
    "files": "AHZmoreHUD.esp, AHZmoreHUDPlugin.dll, I4IconAddon.esp, RotolsMoreIcons.esp, BOOBIES_*.esp, ASS_IconsAddon.esp, PENIS_IconsAddon.esp, InventoryInjector.dll",
-   "group": "notused",
-   "why": "Extra item info and icons in Skyrim's menus - our menus draw their own."
+   "group": "out",
+   "why": "Extra item info and icons in Skyrim's menus - our menus draw their own.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\morehud (your tick)"
   },
   {
    "id": "craft",
    "name": "Crafting Categories",
    "files": "CraftingCategories.dll",
-   "group": "notused",
-   "why": "Sorting in the crafting menus."
+   "group": "out",
+   "why": "Sorting in the crafting menus.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\craft (your tick)"
   },
   {
    "id": "charsheet",
    "name": "Character Menu SE / Character Sheet",
    "files": "Character Menu SE.esp, CharacterSheet.dll",
-   "group": "notused",
-   "why": "A character sheet - our journal's STATS replaces it."
+   "group": "out",
+   "why": "A character sheet - our journal's STATS replaces it.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\charsheet (your tick)"
   },
   {
    "id": "maps",
@@ -12717,29 +12748,37 @@
    "id": "npcs",
    "name": "Sentinel, Modern Combat AI, Bandit dialogue",
    "files": "Sentinel*.esp, Modern Combat AI.esp, Bandit Lines Expansion.esp, Extended Bandit Dialogue.esp",
-   "group": "notused",
-   "why": "Guards, priests, combat AI and bandit lines - the night's dead use our own AI."
+   "group": "out",
+   "why": "Guards, priests, combat AI and bandit lines - the night's dead use our own AI.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\npcs (your tick)"
   },
   {
    "id": "races",
    "name": "Dragon Races of Skyrim",
    "files": "Dragon Races of Skyrim.esp",
-   "group": "notused",
-   "why": "Playable dragon races."
+   "group": "out",
+   "why": "Playable dragon races.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\races (your tick)"
   },
   {
    "id": "places",
    "name": "College of Winterhold Immersive, Opulent Thieves Guild, Unique Jarl Throne Sitting",
    "files": "CollegeOfWinterholdImmersive.esp, OpulentThievesGuild.esp, Unique Jarl Throne Sitting Animation.esp",
-   "group": "notused",
-   "why": "Places and idles."
+   "group": "out",
+   "why": "Places and idles.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\places (your tick)"
   },
   {
    "id": "faces",
    "name": "Faces: eyes, brows, ears, hair, High Poly Head, scars",
    "files": "MikanEyes, KaliliesBrows, LDD_*, ChooeyDintEarsEdit, BnP Eyepack, Eyes Nouveaux, Brows, Kala's Elven Eyes, Xing SMP Hairs (x3), High Poly Head (+fix), Expressive Facegen Morphs, AFB_ScarSliderHP",
-   "group": "notused",
-   "why": "More choice in the character creator - keep if you want them for your own character."
+   "group": "out",
+   "why": "More choice in the character creator - keep if you want them for your own character.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\faces (your tick)"
   },
   {
    "id": "magicfx",
@@ -12752,8 +12791,10 @@
    "id": "misc",
    "name": "Small extras",
    "files": "SmartTalk.dll, MaxsuDetectionMeter.dll, ArteFake.esp, Cloaks&Capes.esp, Fluffworks.esp, SpiderAnim.esl, Giant_New_Anim.esl, po3_LockVariations.dll, PriorityMod.dll, STB_NSLIC.dll, WidescreenScaleRemoved.dll, 90fps.esp",
-   "group": "notused",
-   "why": "Each a small change of its own."
+   "group": "out",
+   "why": "Each a small change of its own.",
+   "was": "notused",
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\misc (your tick)"
   },
   {
    "id": "lux",

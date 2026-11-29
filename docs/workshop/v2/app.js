@@ -13,6 +13,8 @@ const D = JSON.parse(document.getElementById('wsdata').textContent);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const BUILD = D.installed.sha;
+// (Nov 28: "anything old or remade should go into the history tab") old or remade features only in History
+D.oldFeatures = D.features.filter(f => f.old); D.features = D.features.filter(f => !f.old);
 const ST_NAME = { idea: 'Idea', building: 'Building', ready: 'Ready to test', passed: 'Passed', failed: 'Failed', done: 'Done' };
 const ST_ORDER = ['ready', 'failed', 'building', 'idea', 'passed', 'done'];
 const SYS = Object.fromEntries(D.systems.map(s => [s.id, s]));
@@ -90,19 +92,24 @@ function route() {
   window.scrollTo({ top: 0 });
 }
 window.addEventListener('hashchange', route);
+// (a choice waiting on another tab: open that tab, and its sub-tab)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-go]'); if (!a) return;
+  const sub = a.dataset.sub; if (!sub) return;
+  setTimeout(() => { const c = $(`#${a.dataset.go === 'ui' ? 'utabs' : 'wtabs'} .chip[data-${a.dataset.go === 'ui' ? 'u' : 'w'}="${sub}"]`); if (c) c.click(); }, 0);
+});
 
 // ================================================================ NOW: what to test, what to decide, what's being built
 function drawNow() {
   const el = $('section[data-s="now"]');
+  const L = D.latest || {};
   el.innerHTML = `<h2 class="sec">Now</h2>
-<p class="lead">What's on your PC to test, sorted by category; the decisions waiting for you; and what's being built next. Mark each item, or pass a whole category at once. A fail goes straight back to the fix list with your note.</p>
+<p class="lead">Only three things here: what the latest update changed, the choices waiting for you, and what to test. Everything you've decided is in History; every feature and the mod stack are in Systems.</p>
+<div class="latest"><span class="lbl">Latest update &middot; build ${esc(L.build || BUILD)} &middot; ${esc(L.when || '')}</span><h3>${esc(L.title || '')}</h3><ul>${(L.changes || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
 <div class="stats" id="nowstats"></div>
+<h3 class="sub">Choices waiting for you</h3><p class="hint">Every choice open, wherever it is in the doc. Answer here or on its tab; at the next build it moves to History &gt; Decisions you've made.</p><div id="decs"></div><div id="waiting"></div>
 <h3 class="sub">Test by category</h3><div id="cats"></div>
-<h3 class="sub">Back to fix</h3><div id="fails"></div>
-<h3 class="sub">Decisions waiting for you</h3><div id="decs"></div>
-<h3 class="sub">Mods: keep or take out</h3><p class="hint">Your question (Nov 28): would it be easier from a plainer Skyrim? Every mod in your game, in three groups: what The Curse of Alduin uses (keep these), what it doesn't, and the looks mods (your pick: keep). Tick Take out on any you want gone - at the next build I move them aside (never deleted) and turn their plugins off. Your ticks save as you make them.</p><div id="mods"></div>
-<h3 class="sub">Decisions you've made</h3><p class="hint">Every answer you've given - here or in chat - and what was done with it, newest first. A pick you make above moves down here (you can still change it until the next build).</p><div id="decmade"></div>
-<h3 class="sub">Being built next</h3><div id="next"></div>`;
+<h3 class="sub">Back to fix</h3><div id="fails"></div>`;
   // the categories with something to test
   const cats = D.systems.filter(s => readyIn(s.id).length);
   $('#cats').innerHTML = cats.map(s => `<details class="cat" data-sys="${s.id}"><summary><h4>${esc(s.name)}</h4><span class="prog"><span class="c"></span><i></i></span>
@@ -116,11 +123,9 @@ function drawNow() {
 <div class="marks">${d.opts.map(o => `<button class="btn neutral" data-opt="${o.id}" aria-pressed="false" title="${esc(o.about)}">${esc(o.name)}</button>`).join('')}</div>
 <div class="optabout muted" style="font-size:13px"></div>
 <textarea rows="1" placeholder="A note (optional)" aria-label="Note on: ${esc(d.q)}"></textarea><span class="saved"></span></div></div>`).join('');
-  // the mods (Nov 28)
-  paintMods();
-  // being built
-  const nx = D.features.filter(f => f.st === 'building' || f.st === 'idea');
-  $('#next').innerHTML = `<div class="flist">${nx.sort((a, b) => ST_ORDER.indexOf(a.st) - ST_ORDER.indexOf(b.st)).map(f => `<div class="frow"><div class="ttl"><b>${esc(f.t)}</b><span>${pill(f.st)} <span class="lbl">&nbsp;${esc(SYS[f.sys].name)}</span></span></div><p>${esc(f.what)}</p>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}</div>`).join('')}</div>`;
+  // (picks waiting on other tabs: each a link there)
+  $('#waiting').innerHTML = (D.waiting || []).length ? `<div class="flist">${D.waiting.map(w => `<a class="frow wlink" href="#${esc(w.tab)}" data-go="${esc(w.tab)}" data-sub="${esc(w.sub || '')}"><div class="ttl"><b>${esc(w.what)}</b><span class="lbl">${esc(w.where)}</span></div>${w.about ? `<p>${esc(w.about)}</p>` : ''}</a>`).join('')}</div>` : '';
+  if (!D.decisions.length && !(D.waiting || []).length) $('#decs').innerHTML = '<p class="empty">Nothing waiting: every choice answered.</p>';
   el.addEventListener('click', async e => {
     const mb = e.target.closest('button[data-mark]');
     if (mb) {
@@ -255,16 +260,7 @@ function paintNow() {
   const fails = ready.filter(f => statusOf(f) === 'failed');
   $('#fails').innerHTML = fails.length ? `<div class="flist">${fails.map(f => `<div class="frow"><div class="ttl"><b>${esc(f.t)}</b><span>${pill('failed')}</span></div><p>${esc((markOf(f) || {}).note || 'No note yet: what went wrong?')}</p></div>`).join('')}</div>`
     : '<p class="empty">Nothing failed in this build so far.</p>';
-  // (Nov 27: "save the older ones I make") answered ones move to the made list; the record of earlier builds under them
-  $$('#decs [data-dec], #decmade [data-dec]').forEach(box => {
-    const p = DB.get('decisions', box.dataset.dec) || {};
-    const want = p.pick ? $('#decmade') : $('#decs');
-    if (box.parentElement !== want) want.prepend(box);
-  });
-  if (!$('#decs [data-dec]')) { if (!$('#decs .empty')) $('#decs').insertAdjacentHTML('beforeend', '<p class="empty">Nothing waiting: every decision answered.</p>'); }
-  else $$('#decs .empty').forEach(x => x.remove());
-  if (!$('#decmade .made')) $('#decmade').insertAdjacentHTML('beforeend', `<div class="flist made">${(D.decided || []).map(d => `<div class="frow"><div class="ttl"><b>${esc(d.q)}</b><span>${pill('done')} <span class="lbl">&nbsp;${esc(SYS[d.sys] ? SYS[d.sys].name : d.sys)} &middot; ${esc(d.when)} &middot; ${esc(d.where)}</span></span></div><p><b>Your answer:</b> ${esc(d.pick)}</p><p class="muted">${esc(d.done)}</p></div>`).join('')}</div>`);
-  $$('#decs [data-dec], #decmade [data-dec]').forEach(box => {
+  $$('#decs [data-dec]').forEach(box => {
     const d = D.decisions.find(x => x.id === box.dataset.dec), p = DB.get('decisions', d.id) || {};
     $$('button[data-opt]', box).forEach(b => b.setAttribute('aria-pressed', String(p.pick === b.dataset.opt)));
     const o = d.opts.find(x => x.id === p.pick); $('.optabout', box).textContent = o ? o.about : 'Hover or tap an option to choose it; tap it again to clear.';
@@ -272,15 +268,24 @@ function paintNow() {
   });
 }
 
+function drawNext() {
+  const nx = D.features.filter(f => f.st === 'building' || f.st === 'idea');
+  $('#next').innerHTML = `<div class="flist">${nx.sort((a, b) => ST_ORDER.indexOf(a.st) - ST_ORDER.indexOf(b.st)).map(f => `<div class="frow"><div class="ttl"><b>${esc(f.t)}</b><span>${pill(f.st)} <span class="lbl">&nbsp;${esc(SYS[f.sys].name)}</span></span></div><p>${esc(f.what)}</p>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}</div>`).join('')}</div>`;
+}
 // ================================================================ SYSTEMS: every part of the mod and where it stands
 let selSys = '', selSt = '';
 function drawSystems() {
   const el = $('section[data-s="systems"]');
   el.innerHTML = `<h2 class="sec">Systems</h2>
-<p class="lead">Every part of the mod, by category, with where each feature stands. This is the record of what the mod is: anything done stays here, so old ideas don't come back as suggestions.</p>
+<p class="lead">The mod as it is now: every part by category, every feature at its newest, the mods it runs with, and what's being built next. Anything old, remade or taken out is in History.</p>
+<nav class="jumpnav"><a href="#systems" data-j="sgrid">Categories</a><a href="#systems" data-j="fhead">Every feature</a><a href="#systems" data-j="modshead">Mods: keep or take out</a><a href="#systems" data-j="nexthead">Being built next</a></nav>
 <div class="legend">${ST_ORDER.map(s => pill(s)).join('')}</div>
 <div class="sgrid" id="sgrid"></div>
-<h3 class="sub" id="fhead">Every feature</h3><div class="chips" id="stchips"></div><div class="flist" id="flist"></div>`;
+<h3 class="sub" id="fhead">Every feature</h3><div class="chips" id="stchips"></div><div class="flist" id="flist"></div>
+<h3 class="sub" id="modshead">Mods: keep or take out</h3><p class="hint">This is your mod stack now: every mod in your game, in three groups. Mark any to take out; at the next build they're switched off and moved to Data\\_to_delete (never deleted), and listed in History &gt; Mods taken out.</p><div id="mods"></div>
+<h3 class="sub" id="nexthead">Being built next</h3><div id="next"></div>`;
+  el.querySelector('.jumpnav').addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; e.preventDefault(); $('#' + a.dataset.j).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  paintMods(); drawNext();
   $('#sgrid').addEventListener('click', e => { const b = e.target.closest('.scard'); if (!b) return; selSys = selSys === b.dataset.sys ? '' : b.dataset.sys; paintSystems(); $('#fhead').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#stchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; selSt = b.dataset.st; paintSystems(); });
   paintSystems();
@@ -745,7 +750,7 @@ function kitView3d(cv, el, role, opt) {
 const RCOL = { rare: '#3d8bff', epic: '#a34bff', legendary: '#ffb52e' }, RNAME = { rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
 let rollRar = 'epic';
 function tabLineup() {
-  const kept = D.tablet.filter(w => (DB.get('tablet', w.id) || {}).choice === 'keep').map(w => ({ id: w.id, name: w.name, kind: w.kind, does: w.does, src: 'kept' }));
+  const kept = D.tablet.filter(w => !w.cut && (DB.get('tablet', w.id) || {}).choice === 'keep').map(w => ({ id: w.id, name: w.name, kind: w.kind, does: w.does, src: 'kept' }));
   const added = D.tabnew.concat(D.tabnew2).filter(w => (DB.get('tabnew', w.id) || {}).choice === 'add').map(w => ({ id: w.id, name: w.name, kind: w.kind, does: [w.light, w.heavy !== '-' ? 'Heavy: ' + w.heavy : '', w.special].filter(Boolean).join(' '), src: 'added', el: w.el }));
   return kept.concat(added);
 }
@@ -759,7 +764,7 @@ function drawTablet() {
 <div class="row"><button class="btn pass" data-tnc="add" aria-pressed="false">Add it</button><button class="btn skip" data-tnc="maybe" aria-pressed="false">Maybe</button><button class="btn fail" data-tnc="no" aria-pressed="false">No</button></div>
 <textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(w.name)}"></textarea><span class="saved"></span></div></article>`; };
   const allNew = [...D.tabnew, ...D.tabnew2.filter(w => !D.tabnew.some(x => x.id === w.id))], chNew = w => (DB.get('tabnew', w.id) || {}).choice;
-  const openNew = allNew.filter(w => !chNew(w) || chNew(w) === 'maybe'), addedNew = allNew.filter(w => chNew(w) === 'add'), keptOld = D.tablet.filter(w => (DB.get('tablet', w.id) || {}).choice !== 'cut');
+  const openNew = allNew.filter(w => !chNew(w) || chNew(w) === 'maybe'), addedNew = allNew.filter(w => chNew(w) === 'add'), keptOld = D.tablet.filter(w => !w.cut && (DB.get('tablet', w.id) || {}).choice !== 'cut');
   box.innerHTML = `<p class="hint">The Tablet is the Curse's Mystery Box. Its weapons now come in three rarities by how strong their abilities are: <b style="color:${RCOL.rare}">Rare</b>, <b style="color:${RCOL.epic}">Epic</b> and <b style="color:${RCOL.legendary}">Legendary</b>, and rarer ones roll less often (your pick). Their uses get rebalanced once you finalize the lineup.</p>
 <h3 class="sub">1. The lineup, by rarity</h3>
 <p class="hint">Your kept weapons and the ones you added. I sorted them by strength; move any with its R / E / L buttons.</p>
@@ -782,7 +787,7 @@ ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div clas
 <textarea rows="1" placeholder="Why, or what to change (optional)" aria-label="Note on ${esc(w.name)}"></textarea><span class="saved"></span></div></article>`).join('')}</div>
 <h3 class="sub">Your own ideas</h3><div data-tb="_ideas"><textarea rows="3" placeholder="Any weapon you'd like in the Tablet: what it is and what it does" aria-label="Ideas for new Tablet weapons"></textarea><span class="saved"></span></div>`;
   $$('.wcard[data-tb]', box).forEach(a => { const w = D.tablet.find(x => x.id === a.dataset.tb); if (w.key) view3d($('canvas', a), w.key, { gain: 0.8 }); });
-  if (GL.ok) $$('.wcard[data-roll]', box).forEach(a => { const v = rollView($('canvas', a), a.dataset.roll); v.setRarity(rollRar); VIEWS.push(v); a.__v = v; });
+  if (GL.ok) $$('.wcard[data-roll]', box).forEach(a => { const v = rollView($('canvas', a), a.dataset.roll, tabLineup().map(w => ({ key: 'tab_' + w.id, rar: rarOf(w.id) }))); v.setRarity(rollRar); VIEWS.push(v); a.__v = v; });
   box.onclick = async e => {
     const b = e.target.closest('button[data-tc]');
     if (b) { const card = b.closest('[data-tb]'), prev = DB.get('tablet', card.dataset.tb) || {}; await saveTo('tablet', card.dataset.tb, { choice: prev.choice === b.dataset.tc ? '' : b.dataset.tc, note: $('textarea', card).value.slice(0, 2000) }, $('.saved', card)); paintTablet(); return; }
@@ -908,7 +913,7 @@ function drawRelease() {
   const el = $('section[data-s="release"]'), B = D.bible;
   const stMap = { done: 'done', doing: 'building', testing: 'ready', todo: 'idea', next: 'idea' };
   el.innerHTML = `<h2 class="sec">Release</h2>
-<p class="lead">Where the mod stands on the way to Nexus, the mods it plays with, and the design bible every decision is checked against.</p>
+<p class="lead">Where the mod stands on the way to Nexus, and the design bible every decision is checked against. (The mod stack is in Systems.)</p>
 <h3 class="sub">The design bible</h3>
 <p class="motto">Skyrim look, <span>BO3 punch.</span></p>
 <p class="lead" style="margin-bottom:14px">Black Ops 3 Zombies, played in Skyrim: each piece of Zombies and what it is in The Curse of Alduin.</p>
@@ -917,8 +922,7 @@ function drawRelease() {
 <h3 class="sub">How a feature gets done</h3><div class="flow">${B.flow.map(([a, b]) => `<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div>
 <h3 class="sub">Road to Nexus</h3><p class="muted" style="margin-top:-4px;font-size:13px">Updated ${esc(D.nexus.updated)}.</p>
 <div class="rgrid">${D.nexus.groups.map(([g, rows]) => `<div class="rbox"><h4>${esc(g)}</h4>${rows.map(r => `<div class="rrow"><span>${esc(r[1])}</span>${pill(stMap[r[2]] || 'idea')}${r[3] ? `<small>${esc(r[3])}</small>` : ''}</div>`).join('')}</div>`).join('')}</div>
-<h3 class="sub">The mod stack</h3><p class="muted" style="margin-top:-4px;font-size:13px">${esc(D.modstack.about)}</p>
-<div class="rgrid">${D.modstack.groups.map(([g, rows]) => `<div class="rbox"><h4>${esc(g)}</h4>${rows.map(r => `<div class="rrow"><span>${esc(r[1])}</span><span class="lbl">${esc(r[4] || r[3] || '')}</span><small>${esc(r[2])}</small></div>`).join('')}</div>`).join('')}</div>`;
+`;
 }
 
 // ---- the cursor (Nov 27: "add where i can change my cursor design for my map inventory and overall UI navigation like at the main
@@ -967,18 +971,32 @@ function paintCursor() {
 // ================================================================ HISTORY: every build, installed or not, and your marks on it
 function drawHistory() {
   const el = $('section[data-s="history"]');
+  // (Nov 28: "Reorganize the History Tab so everything is clean easy to access/navigate and doesnt miss any details") one record of the
+  // whole mod, in six parts, each with its own jump link; everything old, decided or taken out lands here and nowhere else
+  const parts = [['h-dec', 'Decisions you\'ve made', (D.decided || []).length], ['h-picks', 'Picks, round by round', (D.picklog || []).length],
+    ['h-notes', 'Your notes and what was done', (D.notelog || []).reduce((n, r) => n + r.notes.length, 0)], ['h-old', 'Old and remade features', D.oldFeatures.length],
+    ['h-mods', 'Mods taken out', D.mods.filter(m => m.group === 'out').length + D.modstack.groups.reduce((n, [, rows]) => n + rows.filter(r => r[4] === 'drop').length, 0)], ['h-builds', 'Builds', D.builds.length]];
+  const sysName = id => SYS[id] ? SYS[id].name : id;
+  const dropped = D.modstack.groups.flatMap(([g, rows]) => rows.filter(r => r[4] === 'drop').map(r => ({ g, r })));
   el.innerHTML = `<h2 class="sec">History</h2>
-<p class="lead">Every build since Nov 24, newest first. The ones installed on your PC are marked; your test marks on this build are counted below.</p>
+<p class="lead">The record of the whole mod: every decision, every pick and note and what was done with it, every feature that was remade or taken out, every mod taken out, and every build. Nothing here is current; Now and Systems are.</p>
 <div class="stats" id="hstats"></div>
-<h3 class="sub">Your picks and decisions, round by round</h3>
-<p class="hint">What you picked, changed or decided in each round, in words, so every build goes from what you chose last and nothing older is assumed. The newest round also lists everything as it stands.</p>
+<nav class="jumpnav">${parts.map(([id, n, k]) => `<a href="#history" data-j="${id}">${esc(n)} <span class="lbl">${k}</span></a>`).join('')}</nav>
+<h3 class="sub" id="h-dec">Decisions you've made</h3><p class="hint">Every answer you've given - in the doc or in chat - and what was done with it, newest first.</p>
+<div class="flist">${(D.decided || []).map(d => `<div class="frow"><div class="ttl"><b>${esc(d.q)}</b><span>${pill('done')} <span class="lbl">&nbsp;${esc(sysName(d.sys))} &middot; ${esc(d.when)} &middot; ${esc(d.where)}</span></span></div><p><b>Your answer:</b> ${esc(d.pick)}</p><p class="muted">${esc(d.done)}</p></div>`).join('')}</div>
+<h3 class="sub" id="h-picks">Picks, round by round</h3><p class="hint">What you picked, changed or decided in each round of the doc, so every build goes from what you chose last. The newest round also lists everything as it stands.</p>
 ${(D.picklog || []).map((r, i) => `<details class="more"${i === 0 ? ' open' : ''}><summary>${esc(r.round)} &middot; ${r.changed.length} changes</summary><div class="plog">${r.changed.map(c => `<div class="prow"><span class="lbl">${esc(c.where)}</span><span>${esc(c.pick)}</span></div>`).join('') || '<p class="empty">Nothing changed.</p>'}</div>
 ${r.now ? `<details class="more"><summary>Everything as it stands (${r.now.length})</summary><div class="plog">${r.now.map(c => `<div class="prow"><span class="lbl">${esc(c.where)}</span><span>${esc(c.pick)}</span></div>`).join('')}</div></details>` : ''}</details>`).join('')}
-<h3 class="sub">Your notes, and what was done with them</h3>
-<p class="hint">Each time I build from your notes, they are cleared from their boxes and kept here with what I did, so the boxes are empty for your next round.</p>
-${(D.notelog || []).map(r => `<details class="more" open><summary>${esc(r.build)} &middot; ${r.notes.length} notes</summary><div class="nlog">${r.notes.map(n => `<div class="nrow"><span class="lbl">${esc(n.where.replace('/', ' > '))}</span><p class="q">"${esc(n.note)}"</p>${(n.pics || []).length ? `<div class="media">${n.pics.map(p => `<figure><a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="Your screenshot" loading="lazy"></a></figure>`).join('')}</div>` : ''}<p class="a">${esc(n.done)}</p></div>`).join('')}</div></details>`).join('')}
-<h3 class="sub">Builds</h3>
+<h3 class="sub" id="h-notes">Your notes and what was done</h3><p class="hint">Each time I build from your notes they're cleared from their boxes and kept here, word for word, with what I did. Newest round open.</p>
+${(D.notelog || []).map((r, i) => `<details class="more"${i === 0 ? ' open' : ''}><summary>${esc(r.build)} &middot; ${r.notes.length} notes</summary><div class="nlog">${r.notes.map(n => `<div class="nrow"><span class="lbl">${esc(n.where.replace('/', ' > '))}${n.when ? ' &middot; ' + esc(n.when) : ''}</span><p class="q">"${esc(n.note)}"</p>${(n.pics || []).length ? `<div class="media">${n.pics.map(p => `<figure><a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="Your screenshot" loading="lazy"></a></figure>`).join('')}</div>` : ''}<p class="a">${esc(n.done)}</p></div>`).join('')}</div></details>`).join('')}
+<h3 class="sub" id="h-old">Old and remade features</h3><p class="hint">Features that were replaced by a newer version or taken out, with what replaced them, by category.</p>
+${D.systems.filter(sy => D.oldFeatures.some(f => f.sys === sy.id)).map(sy => `<details class="more"><summary>${esc(sy.name)} &middot; ${D.oldFeatures.filter(f => f.sys === sy.id).length}</summary><div class="flist">${D.oldFeatures.filter(f => f.sys === sy.id).map(f => `<div class="frow"><div class="ttl"><b>${esc(f.t)}</b>${f.since ? `<span class="lbl">build ${esc(f.since)}</span>` : ''}</div><p>${esc(f.what)}</p><p class="note">${esc(f.old)}</p></div>`).join('')}</div></details>`).join('') || '<p class="empty">Nothing yet.</p>'}
+<h3 class="sub" id="h-mods">Mods taken out</h3><p class="hint">Every mod taken out of your game, when, and where its files went (switched off in your load order and moved aside; nothing deleted).</p>
+<div class="flist">${D.mods.filter(m => m.group === 'out').map(m => `<div class="frow"><div class="ttl"><b>${esc(m.name)}</b><span class="lbl">${esc(m.files || '')}</span></div><p>${esc(m.why)}</p><p class="note">${esc(m.out)}</p></div>`).join('')}
+${dropped.map(({ g, r }) => `<div class="frow"><div class="ttl"><b>${esc(r[1])}</b><span class="lbl">${esc(g)}</span></div><p>${esc(r[2])}</p><p class="note">${esc(r[5] || '')}</p></div>`).join('')}</div>
+<h3 class="sub" id="h-builds">Builds</h3><p class="hint">Every build since Nov 24, newest first; the ones installed on your PC are marked.</p>
 <div class="hist">${D.builds.map(b => `<div class="hrow${D.installs[b.sha] ? ' inst' : ''}"><div><code>${esc(b.sha)}</code><div class="when">${esc(b.when)}</div>${D.installs[b.sha] ? '<span class="pill st-ready">Installed</span>' : ''}</div><p>${esc(b.what)}</p></div>`).join('')}</div>`;
+  el.querySelector('.jumpnav').addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; e.preventDefault(); const t = $('#' + a.dataset.j); const d = t.nextElementSibling; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   paintHistory();
 }
 

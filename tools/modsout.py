@@ -48,11 +48,20 @@ FILES = {
 SIDE = ('.bsa', '.ini', '.toml', '.json', '.pdb')   # (what moves with a plugin or DLL of the same name)
 
 
+_LIST = {}
+def listing(folder):
+    """a folder's files, read once (Skyrim's Data holds thousands)"""
+    k = str(folder).lower()
+    if k not in _LIST:
+        try: _LIST[k] = [folder / n for n in os.listdir(folder)]
+        except FileNotFoundError: _LIST[k] = []
+    return _LIST[k]
+
+
 def matches(data, pat):
     folder = data / pathlib.Path(pat).parent
-    if not folder.exists(): return []
     name = pathlib.Path(pat).name.lower()
-    return [p for p in folder.iterdir() if p.is_file() and fnmatch.fnmatch(p.name.lower(), name)]
+    return [p for p in listing(folder) if fnmatch.fnmatch(p.name.lower(), name) and p.suffix]
 
 
 def main():
@@ -65,13 +74,18 @@ def main():
     for i in ids:
         for pat in FILES.get(i, []):
             for f in matches(data, pat):
-                group = [f] + [s for s in f.parent.iterdir() if s.is_file() and s != f and s.stem.lower() == f.stem.lower() and s.suffix.lower() in SIDE]
+                group = [f] + [s for s in listing(f.parent) if s != f and s.stem.lower() == f.stem.lower() and s.suffix.lower() in SIDE]
                 # (an archive named "<plugin> - Textures.bsa" goes with its plugin too)
                 if f.suffix.lower() in ('.esp', '.esm', '.esl'):
-                    group += [s for s in f.parent.glob('*.bsa') if s.stem.lower().startswith(f.stem.lower() + ' - ')]
+                    group += [s for s in listing(f.parent) if s.suffix.lower() == '.bsa' and s.stem.lower().startswith(f.stem.lower() + ' - ')]
                     off.add(f.name.lower())
                 for g in dict.fromkeys(group):
                     moves.append((i, g, bin_ / i / g.relative_to(data)))
+    seen, uniq = set(), []   # (a file matched twice - an archive named and also beside its plugin - moved once)
+    for i, src, dst in moves:
+        if str(src).lower() in seen: continue
+        seen.add(str(src).lower()); uniq.append((i, src, dst))
+    moves = uniq
     for i, src, dst in moves: print(('MOVE ' if go else 'would move ') + f'[{i}] {src} -> {dst}')
     new = []
     for l in lines:
@@ -86,6 +100,7 @@ def main():
     with open(bin_ / 'moved.txt', 'a', encoding='utf-8') as log:
         for i, src, dst in moves:
             dst.parent.mkdir(parents=True, exist_ok=True)
+            if not src.exists(): continue
             if dst.exists(): dst = dst.with_name(dst.stem + '.again' + dst.suffix)
             shutil.move(str(src), str(dst))
             log.write(f'{src}\t{dst}\n')

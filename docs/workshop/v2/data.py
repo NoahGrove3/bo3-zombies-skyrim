@@ -14,8 +14,8 @@ import json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 
-INSTALLED = {'sha': '10b1084', 'date': '2026-11-28', 'label': 'Edge UI out: our Tab ring, journal (Quests, Stats, System) and Inventory; the party page with trials; the compass smooth in the map\'s icons; the altar\'s painting, edge, ember-framed trial and carved icons; fitted underwear; waits that keep their hours; your class saved after its gear; dodge on Left Ctrl; sharp digits and pointed tallies; our MCM alone',
-             'extra': 'On top of f922230 (the menu without prompts, Load, Settings, carved tallies) and 168adac (keys, pad, Keybinds, Philosopher)'}
+INSTALLED = {'sha': '06f33da', 'date': '2026-11-28', 'label': 'No dodge (sprint any way, slide, land into a slide); weapon trails; the last kill in slow motion; our own class weapon models and the hip swords; the ring with your class; Quests and Stats remade; the 21 mods you ticked moved aside; our first animation file (the bow jump)',
+             'extra': 'On top of 10b1084 (Edge UI out, the ring, journal and Inventory)'}
 
 # ------------------------------------------------------------------------------------------------ the systems (categories)
 SYSTEMS = [   # (Noah, Nov 28: "organize the testing by category so the tests at the top are as close to the start of the game like the menu tests
@@ -412,6 +412,31 @@ F('mv_nododge', 'movement', 'No dodge: sprint any way and the slide', 'ready', '
 F('an_pipe', 'classes', 'Our animation files: the first test', 'ready', 'Your pick: our own movesets with real animation files. Step one built tonight: our own reader and writer for Skyrim\'s animation files. To prove the game reads ours, the bow\'s first-person jumps (already in your game) are written again by us 1.6x slower, as an Open Animation Replacer folder of our own just above them.',
   how='Draw a bow, first person, and jump - standing, running, and land.', look='The jump and landing play slow and smooth (about 1.6x slower). A stiff, frozen or broken pose means the game didn\'t take our file - send a clip.', since=NB4)
 
+# ---- (Nov 29, your answers in the doc) the five decisions, applied
+U('mn_prompts', st='done', note='Your answer (Nov 29): "This was a mistake on my part they\'re gone so it should be a pass" - passed.')
+U('nov27_small', st='ready', note='Your answer (Nov 29): "I can\'t remember which test this was for" - back in the test list for you to confirm. It is the three small fixes from Nov 27 below.')
+U('mods_out', st='ready', t='The mods you ticked out: gone', what='Done on your PC Nov 28 night (the game closed): the 21 mods you ticked switched off in your load order (47 plugins) and their 84 files moved to Data\\_to_delete - nothing deleted. FabFollowers_ImmCoW_Patch went with them (it needed College of Winterhold Immersive). Every other plugin still finds its masters.',
+  how='Start Skyrim and load your save.', look='The game starts and loads as before; no box about a missing master; True Directional Movement, TK Dodge, moreHUD, Tween Menu and Modern Wait Menu are gone from your game (the Curse\'s own movement, HUD and menus in their place).')
+# (old or remade: kept in History > Old and remade features, never in Systems - Noah, Nov 28: "anything old or remade should go into the history tab")
+OLD = {
+    'mv_slide': 'Remade as "Our own BO3 movement" (9296830).', 'ui_menus': 'Remade as the ring, the journal and the Inventory (10b1084).',
+    'tb_roll': 'Tested as "The Wheel".', 'fl_size': 'Folded into "Flask bursts as the preview".', 'hd_impacts2d': 'Tested with each class\'s moves.',
+    'mv_dodge2': 'Taken out (your note, Nov 28: "I didn\'t ask for those").', 'cb_slide': 'Taken out (your note, Nov 28).', 'cb_close': 'Taken out (your note, Nov 28).',
+    'kb_dodge': 'The dodge was taken out, so Left Ctrl does nothing; Sneak stays on C (your pick, Nov 29).',
+    'cw_onemodel': 'Remade as "Our own class weapon models" (9296830).', 'cw_ownmodels': 'Done as "Our own class weapon models".',
+    'nov27_models': 'Remade as "Our own class weapon models": the models are ours now, not other mods\'.',
+    'ui_compass': 'Remade as "The compass smooth, in the map\'s icons" (10b1084).', 'ui_essence': 'Remade as "Your essence in blue everywhere" (10b1084).',
+    'tb_claws': 'Claws cut from the Tablet (your pick, Nov 29) until our own moveset has claws.', 'tb_storm': 'Claws cut from the Tablet (your pick, Nov 29).',
+}
+for _i, _why in OLD.items(): U(_i, old=_why)
+# (the Now tab's summary of the latest update - Noah, Nov 28: "The NOW tab in the doc should only be a summary of the most recent update")
+LATEST = dict(build='06f33da', when='Nov 28 night', title='No dodge; your mods out; our own animation files', changes=[
+    'The dodge, slide strike and close call taken out: sprint any way, slide, and land into a slide.',
+    'The 21 mods you ticked switched off and moved to Data\\_to_delete (nothing deleted).',
+    'Our own animation files: a reader and writer for Skyrim\'s format, and a first test (the bow\'s jump, slowed).',
+    'Your five decisions applied: claws out of the Tablet, Skyrim\'s own combos, Sneak on C, the prompts passed, the Nov 27 fixes back to test.',
+])
+
 # ------------------------------------------------------------------------------------------------ the class weapons: one model each (his pick)
 CLASSES = [
     dict(id='alchemist', lk='alch', name='Alchemist', weapon='Shadowflame Scythe', now='Forsworn at Tier I, Falmer II, Dwarven III, Dragon Priest Legendary',
@@ -441,10 +466,10 @@ CLASSES = [
 
 # ------------------------------------------------------------------------------------------------ the Tablet's lineup today (keep / cut / rework, his marks)
 TABLET = [
-    dict(id='stormtalons', key='tab_stormtalons', name='Stormtalons', kind='Glass claws - worn', does='Every 3rd hit chains lightning to 2 more. Heavy: a lightning stun.'),
+    dict(id='stormtalons', cut='Your pick, Nov 29: claws out of the Tablet until our claws moveset exists', key='tab_stormtalons', name='Stormtalons', kind='Glass claws - worn', does='Every 3rd hit chains lightning to 2 more. Heavy: a lightning stun.'),
     dict(id='gravebell', key='tab_gravebell', name='Gravebell Mace', kind='Mace - worn', does='Every 5th hit tolls the bell, stunning the dead within 5 m.'),
     dict(id='riverstone', key='tab_riverstone', name='Riverstone Halberd', kind='Halberd - worn', does='Hits knock the dead back. Heavy: splits the ground in a line ahead.'),
-    dict(id='cinderclaws', key='tab_cinderclaws', name='Cinderclaws', kind='Ember claws - worn', does='Every swipe sets the dead burning. Heavy: a fan of embers.'),
+    dict(id='cinderclaws', cut='Your pick, Nov 29: claws out of the Tablet until our claws moveset exists', key='tab_cinderclaws', name='Cinderclaws', kind='Ember claws - worn', does='Every swipe sets the dead burning. Heavy: a fan of embers.'),
     dict(id='frostmourn', key='tab_frostmourn', name='Frostmourn Rapier', kind='Rapier - worn', does='Thrusts slow the dead. Heavy: freezes a ring of the dead round you.'),
     dict(id='silverscythe', key='tab_silverscythe', name='Silver Reaping Scythe', kind='Scythe - worn', does='Every 4th hit: a silver flash that briefly slows the dead.'),
     dict(id='wyrmtooth', key='tab_wyrmtooth', name='Wyrmtooth Scythe', kind='Scythe - worn', does='Hits make the dead bleed. Heavy: a shockwave that staggers within 8 m.'),
@@ -537,18 +562,7 @@ ROLLS = [
 ]
 
 # ------------------------------------------------------------------------------------------------ decisions waiting for Noah
-DECISIONS = [   # (Nov 28 night: every choice open for you, in one place - each moves to Decisions you've made at the next build)
-    dict(id='sneakkey', sys='movement', q='The dodge is gone, so Left Ctrl is free. Where should Sneak go?',
-         opts=[('ctrl', 'Back to Left Ctrl', 'Skyrim\'s own key for it; Auto-move back on C.'), ('c', 'Keep it on C', 'As it is now; Left Ctrl does nothing.')]),
-    dict(id='claws', sys='tablet', q='The Tablet\'s claws (Stormtalons, Cinderclaws) swing only with Animated Armoury. Until our own moveset has claws:',
-         opts=[('keep', 'Keep them as they are', 'Animated Armoury\'s claws while it is installed.'), ('cut', 'Take them out of the Tablet', 'No claws until ours exist.'),
-               ('daggers', 'Make them daggers of ours', 'Our own models, swung as Skyrim\'s daggers.')]),
-    dict(id='prompts', sys='menu', q='You failed "Button prompts gone" with no note: where do you still see prompts?',
-         opts=[('menu', 'The main menu', ''), ('creator', 'The character creator', ''), ('hud', 'In play (the HUD)', ''), ('other', 'Somewhere else (say in the note)', '')]),
-    dict(id='combos', sys='classes', q='Our movesets: four-hit combos need MCO (in your game, now optional). Without it Skyrim chains only two or three swings. Which?',
-         opts=[('mco', 'Use MCO for longer combos', 'Four-hit combos and more; MCO stays required.'), ('vanilla', 'Skyrim\'s own chains only', 'Fewer mods required; shorter combos.')]),
-    dict(id='nov27', sys='menu', q='You failed the Nov 27 small fixes with no note: which part?',
-         opts=[('cards', 'The gold class cards', ''), ('music', 'The menu music', ''), ('slay', 'Slay the Undead first', ''), ('all', 'All of them', '')]),
+DECISIONS = [   # (every choice open for you, in one place - each moves to History > Decisions you've made at the next build)
 ]
 
 
@@ -557,6 +571,11 @@ DECISIONS = [   # (Nov 28 night: every choice open for you, in one place - each 
 # the question, your answer, where you gave it, and what was done with it - kept here for good, newest first. A pick you make in the
 # workshop moves here at the next build.
 DECIDED = [
+    dict(when='2026-11-29', sys='tablet', q='The Tablet\'s claws (Stormtalons, Cinderclaws) swing only with Animated Armoury. Until our own moveset has claws:', pick='Take them out of the Tablet', where='doc', done='Both out of the Tablet\'s roll and its wheel; their models and moves kept for when our claws moveset is made.'),
+    dict(when='2026-11-29', sys='classes', q='Four-hit combos need MCO. Use MCO, or Skyrim\'s own chains?', pick='Skyrim\'s own chains only', where='doc', done='Our movesets are planned on Skyrim\'s own two- and three-swing chains; MCO is not required.'),
+    dict(when='2026-11-29', sys='movement', q='The dodge is gone, so Left Ctrl is free. Where should Sneak go?', pick='Keep it on C', where='doc', done='Nothing changed: Sneak on C, Left Ctrl free.'),
+    dict(when='2026-11-29', sys='menu', q='You failed "Button prompts gone" with no note: where do you still see prompts?', pick='"This was a mistake on my part they\'re gone so it should be a pass"', where='doc', done='Marked passed.'),
+    dict(when='2026-11-29', sys='menu', q='You failed the Nov 27 small fixes with no note: which part?', pick='"I can\'t remember which test this was for so just put it back in the test list for me to confirm it"', where='doc', done='Back in Now > Test (Gold class cards, menu music, Slay the Undead).'),
     dict(when='2026-11-28', sys='classes', q='Our own movesets: how, and for which weapons?', pick='"Let\'s do the animation keyed by code for all the new weapon types and polish the base Skyrim ones"', where='chat', done='Step one built: our own reader and writer for Skyrim\'s animation files, and a first in-game test (the bow\'s jump, slowed). The plan and every set\'s progress: Weapons > Movesets. The scythe first.'),
     dict(when='2026-11-28', sys='movement', q='Remove the slide strike, close call and dodge?', pick='"Remove the slide attack and dodge freeze ... remove the dodge as well so it\'s just Omni movement and the slide carrying momentum"', where='chat', done='All three taken out; sprinting any way and the slide stay.'),
     dict(when='2026-11-28', sys='hud', q='The quest list\'s backing: B (an ember rule) or C (a straight fade)?', pick='B: ember rule', where='chat', done='A slim gold rule down the left of each quest, no dark area.'),
@@ -1009,7 +1028,7 @@ def builds():
     return out
 
 INSTALLS = {   # (each build installed on Noah's PC, and when)
-    '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
+    '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
     '3edd0b7': '2026-11-27 03:20',
     '3938d82': '2026-11-27 01:10',
     'f696bbb': '2026-11-26 20:00', '15cfd57': '2026-11-26 17:20', 'a4584e6': '2026-11-26 15:01', '5865977': '2026-11-26 01:30',
@@ -1046,7 +1065,7 @@ def main():
             assert f['how'] and f['look'], 'a ready feature needs how and look: ' + f['id']
     data = dict(installed=INSTALLED, systems=[dict(id=a, name=b, about=c) for a, b, c in SYSTEMS], features=FEATURES,
                 decisions=[dict(d, opts=[dict(id=a, name=b, about=c) for a, b, c in d['opts']]) for d in DECISIONS],
-                decided=DECIDED,
+                decided=DECIDED, latest=LATEST,
                 builds=builds(), installs=INSTALLS, bible=BIBLE,
                 elements=[dict(id=a, name=b, col=c, about=d) for a, b, c, d in ELEMENTS], kit=[dict(name=a, about=b) for a, b in KIT_PARTS],
                 classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, wonders=WONDERS)

@@ -1665,13 +1665,13 @@ namespace coa::gen
 	inline constexpr std::uint32_t kArtIceShell = 0xBC0, kArtRoots = 0xBC1, kArtBurn = 0xBC2, kArtPoison = 0xBC3, kArtPortal = 0xCB2, kArtPortalBig = 0xCB5;  // status looks on the struck
 	struct TabletWeapon { std::string_view id, label; bool battered; int type, uses, rarity; bool pool; std::uint32_t form, show, gloves; std::string_view lookPlugin; std::uint32_t look, left; };  // look: another mod's weapon it wears (left: its left-hand twin)  // type: 0 fists 1 mace 2 dagger 3 battleaxe 4 bow 5 staff 6 greatsword 7 book 8 scythe 9 throw 10 shield 11 warhammer 12 sword
 	inline constexpr std::array<TabletWeapon, 25> kTabletWeapons{ {
-		TabletWeapon{ "stormtalons", "Stormtalons", false, 2, 100, 1, true, 0xEE5, 0xEE0, 0x000, "NewArmoury.esp", 0x19AAAA, 0x19AAE0 },
+		TabletWeapon{ "stormtalons", "Stormtalons", false, 2, 100, 1, false, 0xEE5, 0xEE0, 0x000, "NewArmoury.esp", 0x19AAAA, 0x19AAE0 },
 		TabletWeapon{ "gravebell", "Gravebell Mace", false, 1, 100, 0, true, 0xEBE, 0xEB5, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "talons", "Talons of Woe", true, 2, 30, 0, false, 0xEE6, 0xEE1, 0x000, "NewArmoury.esp", 0x19AAB2, 0x19AAEE },
 		TabletWeapon{ "riverstone", "Riverstone Halberd", false, 3, 100, 0, false, 0xEC0, 0xEB7, 0x000, "NewArmoury.esp", 0x16801F, 0x0 },
 		TabletWeapon{ "wyrmspine", "Wyrmspine Pike", true, 6, 30, 0, true, 0xEE7, 0xEE2, 0x000, "NewArmoury.esp", 0x153BB9, 0x0 },
 		TabletWeapon{ "lanternwick", "Rimewick Quarterstaff", true, 3, 30, 1, true, 0xEC2, 0xEB9, 0x000, "NewArmoury.esp", 0x18B765, 0x0 },
-		TabletWeapon{ "cinderclaws", "Cinderclaws", false, 2, 100, 0, true, 0xEE8, 0xEE3, 0x000, "NewArmoury.esp", 0x19AAAC, 0x19AAE8 },
+		TabletWeapon{ "cinderclaws", "Cinderclaws", false, 2, 100, 0, false, 0xEE8, 0xEE3, 0x000, "NewArmoury.esp", 0x19AAAC, 0x19AAE8 },
 		TabletWeapon{ "eclipse", "Eclipse Edge", true, 6, 30, 1, true, 0xEC4, 0xEBA, 0x000, "NewArmoury.esp", 0x153BB0, 0x0 },
 		TabletWeapon{ "wanderstar", "The Wandering Star", true, 5, 30, 0, false, 0xEC5, 0xEBB, 0x000, "Fulcimentum - More Staves and Wands of Skyrim.esp", 0x800, 0x0 },
 		TabletWeapon{ "frostmourn", "Frostmourn Rapier", false, 2, 100, 0, true, 0xEE9, 0xEE4, 0x000, "NewArmoury.esp", 0x01EE21, 0x0 },

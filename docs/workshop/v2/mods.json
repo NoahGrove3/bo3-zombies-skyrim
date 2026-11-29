@@ -73,8 +73,10 @@
   "id": "thunder",
   "name": "Thunderchild",
   "files": "Thunderchild - Epic Shout Package.esp",
-  "group": "used",
-  "why": "The cities' shouts."
+  "group": "out",
+  "why": "The cities' shouts.",
+  "was": "used",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\thunder (your tick)"
  },
  {
   "id": "lsc",
@@ -101,8 +103,10 @@
   "id": "tkd",
   "name": "TK Dodge",
   "files": "TKDodge.esp, TKDodgeSE sound.esp",
-  "group": "used",
-  "why": "The dodge roll's animations."
+  "group": "out",
+  "why": "The dodge roll's animations.",
+  "was": "used",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\tkd (your tick)"
  },
  {
   "id": "prec",
@@ -150,8 +154,10 @@
   "id": "black",
   "name": "Black Mage Armor",
   "files": "Black Mage Armor SE.bsa",
-  "group": "used",
-  "why": "The Spellsword set's trousers and greaves."
+  "group": "out",
+  "why": "The Spellsword set's trousers and greaves.",
+  "was": "used",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\black (your tick)"
  },
  {
   "id": "fixes",
@@ -171,8 +177,10 @@
   "id": "tdm",
   "name": "True Directional Movement",
   "files": "TrueDirectionalMovement.esp, TrueDirectionalMovement.dll",
-  "group": "notused",
-  "why": "Turns you to run and takes over the camera - it fights our slide, sprint and dodge (the likely reason the slide fails)."
+  "group": "out",
+  "why": "Turns you to run and takes over the camera - it fights our slide, sprint and dodge (the likely reason the slide fails).",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\tdm (your tick)"
  },
  {
   "id": "parkour",
@@ -185,15 +193,19 @@
   "id": "jump",
   "name": "Better Jumping",
   "files": "BetterJumpingSE.dll",
-  "group": "notused",
-  "why": "Changes the jump - our slide-jump and glider launch do their own."
+  "group": "out",
+  "why": "Changes the jump - our slide-jump and glider launch do their own.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\jump (your tick)"
  },
  {
   "id": "amr",
   "name": "Animation Motion Revolution",
   "files": "AnimationMotionRevolution.dll",
-  "group": "notused",
-  "why": "Moves you with animations (needed only by some movesets)."
+  "group": "out",
+  "why": "Moves you with animations (needed only by some movesets).",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\amr (your tick)"
  },
  {
   "id": "beam",
@@ -206,71 +218,91 @@
   "id": "cover",
   "name": "Cover Animation",
   "files": "CoverAnimation.dll",
-  "group": "notused",
-  "why": "Leaning on walls."
+  "group": "out",
+  "why": "Leaning on walls.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\cover (your tick)"
  },
  {
   "id": "dac",
   "name": "Dynamic Animation Casting",
   "files": "loki_DynamicAnimationCasting.dll",
-  "group": "notused",
-  "why": "Spells cast from animations."
+  "group": "out",
+  "why": "Spells cast from animations.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\dac (your tick)"
  },
  {
   "id": "souls",
   "name": "Skyrim Souls RE",
   "files": "SkyrimSoulsRE.dll",
-  "group": "notused",
-  "why": "Menus that don't pause the game - against our own menus and the night."
+  "group": "out",
+  "why": "Menus that don't pause the game - against our own menus and the night.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\souls (your tick)"
  },
  {
   "id": "wait",
   "name": "Modern Wait Menu",
   "files": "ModernWaitMenu.esl, Modern-Wait-Menu.dll",
-  "group": "notused",
-  "why": "Skyrim's wait menu animated - we have our own rest screen."
+  "group": "out",
+  "why": "Skyrim's wait menu animated - we have our own rest screen.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\wait (your tick)"
  },
  {
   "id": "tween",
   "name": "Tween Menu Overhaul",
   "files": "TweenMenuOverhaul.dll",
-  "group": "notused",
-  "why": "The Tab menu - ours now."
+  "group": "out",
+  "why": "The Tab menu - ours now.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\tween (your tick)"
  },
  {
   "id": "edgesub",
   "name": "Edge UI subtitles plugin",
   "files": "UntarnishedUI_Subtitle.esp",
-  "group": "notused",
-  "why": "Edge UI's subtitle plugin (Edge UI itself goes out this build)."
+  "group": "out",
+  "why": "Edge UI's subtitle plugin (Edge UI itself goes out this build).",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\edgesub (your tick)"
  },
  {
   "id": "underwear",
   "name": "Underwear (the old one)",
   "files": "Underwear.esp",
-  "group": "notused",
-  "why": "Replaced by our own underwear."
+  "group": "out",
+  "why": "Replaced by our own underwear.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\underwear (your tick)"
  },
  {
   "id": "morehud",
   "name": "moreHUD + icon add-ons",
   "files": "AHZmoreHUD.esp, AHZmoreHUDPlugin.dll, I4IconAddon.esp, RotolsMoreIcons.esp, BOOBIES_*.esp, ASS_IconsAddon.esp, PENIS_IconsAddon.esp, InventoryInjector.dll",
-  "group": "notused",
-  "why": "Extra item info and icons in Skyrim's menus - our menus draw their own."
+  "group": "out",
+  "why": "Extra item info and icons in Skyrim's menus - our menus draw their own.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\morehud (your tick)"
  },
  {
   "id": "craft",
   "name": "Crafting Categories",
   "files": "CraftingCategories.dll",
-  "group": "notused",
-  "why": "Sorting in the crafting menus."
+  "group": "out",
+  "why": "Sorting in the crafting menus.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\craft (your tick)"
  },
  {
   "id": "charsheet",
   "name": "Character Menu SE / Character Sheet",
   "files": "Character Menu SE.esp, CharacterSheet.dll",
-  "group": "notused",
-  "why": "A character sheet - our journal's STATS replaces it."
+  "group": "out",
+  "why": "A character sheet - our journal's STATS replaces it.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\charsheet (your tick)"
  },
  {
   "id": "maps",
@@ -290,29 +322,37 @@
   "id": "npcs",
   "name": "Sentinel, Modern Combat AI, Bandit dialogue",
   "files": "Sentinel*.esp, Modern Combat AI.esp, Bandit Lines Expansion.esp, Extended Bandit Dialogue.esp",
-  "group": "notused",
-  "why": "Guards, priests, combat AI and bandit lines - the night's dead use our own AI."
+  "group": "out",
+  "why": "Guards, priests, combat AI and bandit lines - the night's dead use our own AI.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\npcs (your tick)"
  },
  {
   "id": "races",
   "name": "Dragon Races of Skyrim",
   "files": "Dragon Races of Skyrim.esp",
-  "group": "notused",
-  "why": "Playable dragon races."
+  "group": "out",
+  "why": "Playable dragon races.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\races (your tick)"
  },
  {
   "id": "places",
   "name": "College of Winterhold Immersive, Opulent Thieves Guild, Unique Jarl Throne Sitting",
   "files": "CollegeOfWinterholdImmersive.esp, OpulentThievesGuild.esp, Unique Jarl Throne Sitting Animation.esp",
-  "group": "notused",
-  "why": "Places and idles."
+  "group": "out",
+  "why": "Places and idles.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\places (your tick)"
  },
  {
   "id": "faces",
   "name": "Faces: eyes, brows, ears, hair, High Poly Head, scars",
   "files": "MikanEyes, KaliliesBrows, LDD_*, ChooeyDintEarsEdit, BnP Eyepack, Eyes Nouveaux, Brows, Kala's Elven Eyes, Xing SMP Hairs (x3), High Poly Head (+fix), Expressive Facegen Morphs, AFB_ScarSliderHP",
-  "group": "notused",
-  "why": "More choice in the character creator - keep if you want them for your own character."
+  "group": "out",
+  "why": "More choice in the character creator - keep if you want them for your own character.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\faces (your tick)"
  },
  {
   "id": "magicfx",
@@ -325,8 +365,10 @@
   "id": "misc",
   "name": "Small extras",
   "files": "SmartTalk.dll, MaxsuDetectionMeter.dll, ArteFake.esp, Cloaks&Capes.esp, Fluffworks.esp, SpiderAnim.esl, Giant_New_Anim.esl, po3_LockVariations.dll, PriorityMod.dll, STB_NSLIC.dll, WidescreenScaleRemoved.dll, 90fps.esp",
-  "group": "notused",
-  "why": "Each a small change of its own."
+  "group": "out",
+  "why": "Each a small change of its own.",
+  "was": "notused",
+  "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\misc (your tick)"
  },
  {
   "id": "lux",

@@ -1,5 +1,47 @@
 [
  {
+  "build": "Your doc, Nov 29 (on build 06f33da)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-29 02:30",
+    "where": "decisions/claws",
+    "note": "Pick: take them out of the Tablet",
+    "done": "Stormtalons and Cinderclaws out of the Tablet's roll and wheel (sheets/tablet.json pool off); kept for our claws moveset."
+   },
+   {
+    "when": "2026-11-29 02:30",
+    "where": "decisions/combos",
+    "note": "Pick: Skyrim's own chains only",
+    "done": "Movesets planned on Skyrim's own chains; MCO not required."
+   },
+   {
+    "when": "2026-11-29 02:30",
+    "where": "decisions/sneakkey",
+    "note": "Pick: keep it on C",
+    "done": "Nothing to change: Sneak on C."
+   },
+   {
+    "when": "2026-11-29 02:30",
+    "where": "decisions/prompts",
+    "note": "This was a mistake on my part they're gone so it should be a pass",
+    "done": "\"No prompts at the bottom of the menu\" marked passed."
+   },
+   {
+    "when": "2026-11-29 02:30",
+    "where": "decisions/nov27",
+    "note": "I can't remember which test this was for so just put it back in the test list for me to confirm it",
+    "done": "\"Gold class cards, menu music, Slay the Undead\" back in Now > Test."
+   },
+   {
+    "when": "2026-11-29 02:56",
+    "where": "chat/the doc",
+    "note": "The NOW tab in the doc should only be a summary of the most recent update and changes made as well as the test list and decisions needed so nothing is assumed. The decisions youve made section in the NOW tab should also be in history. Reorganize the History Tab so everything is clean easy to access/navigate and doesnt miss any details. ... the systems tab should also hold the MODs keep or take out information and update the current mod stack and move taken out mods to the history tab.",
+    "done": "Now: the latest update, the choices waiting, the tests. Systems: categories, every feature at its newest, Mods: keep or take out (your mod stack now), Being built next, with jump links. History: six parts with jump links - Decisions you've made, Picks round by round, Your notes, Old and remade features (16), Mods taken out (25), Builds."
+   }
+  ]
+ },
+ {
   "build": "Your test of 2b534e1, Nov 27 night - the main menu",
   "date": "2026-11-27",
   "notes": [

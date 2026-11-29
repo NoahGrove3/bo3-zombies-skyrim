@@ -66,7 +66,7 @@ namespace coa::Tablet
 		RE::ObjectRefHandle g_wheelRunes;
 		float g_wheelTot = 0.0f;    // how far it turns in the roll (radians): whole turns, so the won one ends in front
 		float g_wheelOff = 0.0f;    // (the skull's roll: it stops anywhere)
-		constexpr int   kWheelN = 6;
+		constexpr int   kWheelN = 8;   // (the Storm, Noah Nov 29: eight of the lineup whirling)
 		constexpr float kWheelR = 62.0f;   // (tools/tabletwheel.py: the rune band 54-70 round the slab, 28 half-wide)
 		int   g_held = -1;          // the donated weapon you carry (kTabletWeapons), -1 none
 		int   g_uses = 0;           // its uses left
@@ -508,11 +508,22 @@ namespace coa::Tablet
 			const float out = std::clamp(g_t / 0.5f, 0.0f, 1.0f), grow = 1.0f - (1.0f - out) * (1.0f - out);
 			int front = -1;
 			float bestC = -2.0f;
+			// (Noah, Nov 29, his pick "Storm": the lineup's real weapons whirl up round the Tablet in a storm, each in its own rarity's
+			// light, rising and falling as they circle; the last fifth of the roll the storm draws in - the rest shrink into its eye and
+			// the won one settles at the front, where it's offered)
+			const float settle = std::clamp((a_k - 0.8f) / 0.2f, 0.0f, 1.0f), se = settle * settle * (3.0f - 2.0f * settle);
 			for (int i = 0; i < n; ++i) {
 				auto r = g_wheel[i].get();
 				if (!r) continue;
-				const float ang = 2.0f * RE::NI_PI * i / std::max(1, n) + turn;
-				PoseRing(r.get(), a_body, g_wheelW[i], ang, kWheelR * grow, 0.0f, WheelScale(g_wheelW[i]) * (0.3f + 0.7f * grow), 0.0f);
+				const bool won = i == 0 && g_prize >= 0;
+				const float ph = 2.0f * RE::NI_PI * i / std::max(1, n);
+				const float ang = ph + turn;
+				const float rad = kWheelR * grow * (0.6f + 0.25f * std::sin(g_t * 2.3f + i * 1.7f));
+				const float z = (45.0f + 35.0f * std::sin(g_t * 2.0f + ph * 1.3f)) * grow;
+				const float tumble = 1.2f * std::sin(g_t * 3.0f + i);
+				const float sz = WheelScale(g_wheelW[i]) * (0.3f + 0.7f * grow);
+				if (won) PoseRing(r.get(), a_body, g_wheelW[i], ang, rad + (kWheelR - rad) * se, z * (1.0f - se), sz, tumble * (1.0f - se));
+				else PoseRing(r.get(), a_body, g_wheelW[i], ang, rad * (1.0f - 0.8f * se), z, sz * std::max(0.02f, 1.0f - se), tumble);
 				bool done = g_wheelGlow[i];
 				Glow(r.get(), g_wheelW[i], done);
 				g_wheelGlow[i] = done;
