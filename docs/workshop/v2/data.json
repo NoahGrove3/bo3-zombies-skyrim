@@ -723,7 +723,7 @@
    "sys": "wonders",
    "t": "The javelin's look follows your other hand",
    "st": "ready",
-   "what": "Your pick, Elemental Edge with Dragonfire over it, now in the element of the spell in your other hand: fire orange, frost ice-blue, shock violet-blue.",
+   "what": "Your pick (Nov 29 evening): Elemental Edge with Wyrm Ember laid over it, in the element of the spell in your other hand - fire orange, frost ice-blue, shock violet-blue. (It had Dragonfire over it before.)",
    "how": "Hold the javelin with a fire spell in your other hand, then frost, then shock.",
    "look": "Its look changes colour with the spell in your other hand.",
    "note": "Last test (3edd0b7): \"It stays the same looking like a white flaming effect\". The aura in the element's colour is new.",
@@ -2181,6 +2181,17 @@
    "look": "One bolt down the blade; a golden glow growing; arcane beads along the edge.",
    "note": "",
    "since": "4c2537e"
+  },
+  {
+   "id": "cw_wandthin",
+   "sys": "classes",
+   "t": "The Carian Wand's mist thinner",
+   "st": "ready",
+   "what": "Your note: \"Looks fantastic but make the effect thinner so it aligns with the wand shape better.\" The mist now hugs the wand, half as wide.",
+   "how": "Draw the wand at each tier.",
+   "look": "The mist close round the wand, following its shape.",
+   "note": "",
+   "since": "bb017e8"
   }
  ],
  "decisions": [
@@ -2874,13 +2885,14 @@
   }
  ],
  "latest": {
-  "build": "4c2537e",
+  "build": "bb017e8",
   "when": "Nov 29, evening",
   "title": "Your doc notes: one flame over the whole blade, one bolt, the wand's glowing tip",
   "changes": [
    "The Alchemist's, the Summoner's and the Spellsword's fire: one flame over the whole blade, flowing toward the tip - no separate pieces.",
    "The Spellsword's shock: one bolt hilt to tip. Its sun: a holy glow that grows each tier. Your per-element picks in.",
    "The Carian Wand: one mist wrapping it, brighter each tier, a glowing tip that pulses with each cast.",
+   "The Carian Wand's mist thinner, hugging the wand; the javelin with Wyrm Ember over Elemental Edge in every element.",
    "Earlier today (d331bd6): the city puzzles, the Tempered bars, the Tab menu's signs, the inventory's model."
   ]
  },
@@ -2908,6 +2920,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "bb017e8",
+   "when": "2026-11-29 16:30",
+   "what": "The Carian Wand's mist thinner, hugging the wand; the javelin: Elemental Edge with Wyrm Ember over it in every element (Noah's picks, Nov 29 evening)"
+  },
   {
    "sha": "4c2537e",
    "when": "2026-11-29 16:14",
@@ -7230,6 +7247,26 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your doc, Nov 29 evening (built in bb017e8)",
+   "date": "2026-11-29",
+   "notes": [
+    {
+     "when": "2026-11-29 21:25",
+     "where": "doc: Weapons > Class weapons, tier looks (destruction)",
+     "note": "Looks fantastic but make the effect thinner so it aligns with the wand shape better ",
+     "choice": "",
+     "done": "The mist half as wide, hugging the wand."
+    },
+    {
+     "when": "2026-11-29 21:26",
+     "where": "doc: Weapons > Wonders (javelin)",
+     "note": "(approved: Elemental Edge + Wyrm Ember, in each element)",
+     "choice": "o4 + layer o1",
+     "done": "The game's javelin now Elemental Edge with Wyrm Ember over it (was Dragonfire), in fire, frost and shock."
+    }
+   ]
+  },
   {
    "build": "Your doc, Nov 29 evening (built in 4c2537e)",
    "date": "2026-11-29",

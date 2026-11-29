@@ -544,10 +544,15 @@ WAITING = [
     dict(tab='weapons', sub='classes', where='Weapons > Class weapons, tier looks', what='One flame, one bolt, the wand\'s tip', about='The fire looks are one flame flowing to the tip; the wand brighter each tier with its glowing tip.'),
     dict(tab='lore', sub='puzzles', where='Lore > Puzzles', what='The puzzles are in', about='Each optional, 10,000 Cursed Essence. Walk them and tell me where a piece should stand instead.'),
 ]
-LATEST = dict(build=NB10, when='Nov 29, evening', title='Your doc notes: one flame over the whole blade, one bolt, the wand\'s glowing tip', changes=[
+NB11 = 'bb017e8'
+F('cw_wandthin', 'classes', 'The Carian Wand\'s mist thinner', 'ready', 'Your note: "Looks fantastic but make the effect thinner so it aligns with the wand shape better." The mist now hugs the wand, half as wide.',
+  how='Draw the wand at each tier.', look='The mist close round the wand, following its shape.', since=NB11)
+U('wd_javlook', what='Your pick (Nov 29 evening): Elemental Edge with Wyrm Ember laid over it, in the element of the spell in your other hand - fire orange, frost ice-blue, shock violet-blue. (It had Dragonfire over it before.)')
+LATEST = dict(build=NB11, when='Nov 29, evening', title='Your doc notes: one flame over the whole blade, one bolt, the wand\'s glowing tip', changes=[
     'The Alchemist\'s, the Summoner\'s and the Spellsword\'s fire: one flame over the whole blade, flowing toward the tip - no separate pieces.',
     'The Spellsword\'s shock: one bolt hilt to tip. Its sun: a holy glow that grows each tier. Your per-element picks in.',
     'The Carian Wand: one mist wrapping it, brighter each tier, a glowing tip that pulses with each cast.',
+    'The Carian Wand\'s mist thinner, hugging the wand; the javelin with Wyrm Ember over Elemental Edge in every element.',
     'Earlier today (d331bd6): the city puzzles, the Tempered bars, the Tab menu\'s signs, the inventory\'s model.',
 ])
 

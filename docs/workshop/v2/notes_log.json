@@ -1,5 +1,25 @@
 [
  {
+  "build": "Your doc, Nov 29 evening (built in bb017e8)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-29 21:25",
+    "where": "doc: Weapons > Class weapons, tier looks (destruction)",
+    "note": "Looks fantastic but make the effect thinner so it aligns with the wand shape better ",
+    "choice": "",
+    "done": "The mist half as wide, hugging the wand."
+   },
+   {
+    "when": "2026-11-29 21:26",
+    "where": "doc: Weapons > Wonders (javelin)",
+    "note": "(approved: Elemental Edge + Wyrm Ember, in each element)",
+    "choice": "o4 + layer o1",
+    "done": "The game's javelin now Elemental Edge with Wyrm Ember over it (was Dragonfire), in fire, frost and shock."
+   }
+  ]
+ },
+ {
   "build": "Your doc, Nov 29 evening (built in 4c2537e)",
   "date": "2026-11-29",
   "notes": [
