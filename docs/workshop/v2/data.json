@@ -1889,12 +1889,12 @@
    "id": "tb_moves3",
    "sys": "tablet",
    "t": "Three designs for each Tablet weapon's moves",
-   "st": "idea",
-   "what": "Your note: each Tablet weapon with 3 abilities for its light and heavy, or however it works (throwables: the throw and what it does after; the shield: block and bash). The first is what it does today. Pick in Tablet lineup > Each weapon's moves; the picks get built.",
-   "how": "",
-   "look": "",
+   "st": "ready",
+   "what": "Your picks built for the Tablet weapons in the game today: Gravebell - The Toll (light) and Grave Toll (heavy: the slam tolls at once, stunning the dead within 5 m); Wyrmspine - Spine Sweep (light: the pike swept wide, every one in front struck and staggered) and its Shockwave; Eclipse - Frost and Sun (light) and Twilight Beam (heavy: a frost beam freezes a line of the dead, then a sun beam burns it). The rest wait on their weapons' models.",
+   "how": "Roll the Gravebell, Wyrmspine and Eclipse from the Tablet (or the Tester's Kit); light and heavy attacks into a crowd.",
+   "look": "Heavy Gravebell: an instant toll; Wyrmspine light: everyone in front staggered; Eclipse heavy: a blue beam then a gold one through the line.",
    "note": "",
-   "since": "d027ec3"
+   "since": "27cb96d"
   },
   {
    "id": "mv_real",
@@ -2043,12 +2043,12 @@
    "id": "ui_compass4",
    "sys": "hud",
    "t": "Every map icon on the compass, once discovered",
-   "st": "building",
-   "what": "Your note and clarification: every one of Skyrim's map icons and our structures on the compass, but only once that place is discovered.",
-   "how": "",
-   "look": "",
+   "st": "ready",
+   "what": "Your note and clarification: every one of Skyrim's map icons on the compass once it is on your map (none before), out to about 570 m (cities further); our Echo Altars and the Tablet as before. Whether the altars should also wait until found is a question in Now > Decisions.",
+   "how": "Walk out of a city you know into country you have not explored; then discover a new place.",
+   "look": "Icons only for places on your map; a new one appears on the compass once you discover it.",
    "note": "",
-   "since": "515a4b2"
+   "since": "27cb96d"
   },
   {
    "id": "ui_inv3",
@@ -2170,6 +2170,23 @@
      "id": "both",
      "name": "Both",
      "about": "Its look moving, and a swing now and then."
+    }
+   ]
+  },
+  {
+   "id": "altarfound",
+   "sys": "hud",
+   "q": "Map icons now show only once a place is on your map. Should the Echo Altars and the Tablet wait too?",
+   "opts": [
+    {
+     "id": "always",
+     "name": "Always show them",
+     "about": "They are what each night is about: always on the compass, as now."
+    },
+    {
+     "id": "found",
+     "name": "Only once that city is discovered",
+     "about": "An altar shows once you have found its city."
     }
    ]
   },
@@ -2799,7 +2816,7 @@
   }
  ],
  "latest": {
-  "build": "515a4b2",
+  "build": "27cb96d",
   "when": "Nov 29, early morning",
   "title": "Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword",
   "changes": [
@@ -2808,7 +2825,8 @@
    "Every model of ours closed solid and less shiny; every flask with the cork flame.",
    "The Spellsword set dark blue, the Destruction sheen light blue.",
    "\"Press Any Key To Continue\" when you die; white lines between quests.",
-   "Next: every map icon on the compass once discovered, the inventory and magic previews, the animated icons, the puzzles, and our own movesets."
+   "Every map icon on the compass once that place is on your map; your Tablet picks for the Gravebell, Wyrmspine and Eclipse.",
+   "Next: the inventory and magic previews, the animated icons, the puzzles, and our own movesets."
   ]
  },
  "waiting": [
@@ -2835,6 +2853,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "27cb96d",
+   "when": "2026-11-29 04:14",
+   "what": "Tablet: your move picks for the weapons in game - Grave Toll, Spine Sweep, Twilight Beam (Noah, Nov 29)"
+  },
+  {
+   "sha": "8b17c62",
+   "when": "2026-11-29 04:13",
+   "what": "Compass: every map icon, Skyrim's and ours, once it is on your map - none before (Noah, Nov 29)"
+  },
   {
    "sha": "515a4b2",
    "when": "2026-11-29 04:08",

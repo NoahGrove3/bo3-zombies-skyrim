@@ -471,6 +471,7 @@ OLD.update({'tb_storm2': 'Remade as "The Storm: dimmer, its colour climbing to t
 U('tb_storm2', old=OLD['tb_storm2'])
 # (choices waiting on the other tabs - Noah, Nov 28: "easy for me to find what choices I need to make") each a link there
 NB7 = '515a4b2'
+NB8 = '27cb96d'   # (the same night: the compass\'s icons and the Tablet moves, on top of 515a4b2)
 # ---- (your doc notes and picks of Nov 29, 03:30, and your answers: puzzles optional with a reward, the Spellsword dark blue armour and
 # sheen, the triple-element look as a choice) built in 515a4b2
 U('mv_alchemist', t='Alchemist: Reaping Arc, Black Pyre, Essence Distillation', st='ready', what='Your picks. Reaping Arc (light): the sweep catches every one of the dead in front of you. Black Pyre (heavy): a wall of shadowfire rises across your front and burns for 5 s, burning whatever crosses it. Essence Distillation (special): every 25 kills arm it, essence motes drift off each kill, and your next heavy is the great eruption.',
@@ -494,7 +495,10 @@ F('ui_death3', 'hud', '"Press Any Key To Continue"', 'ready', 'Your note: the de
   how='Die once with the keyboard, once with the controller.', look='"Press Any Key To Continue"; any key or button carries on.', since=NB7)
 F('ui_quests4', 'hud', 'White lines between quests', 'ready', 'Your note: the lines between the quests white.',
   how='Open the journal\'s Quests.', look='White lines between the quests.', since=NB7)
-F('ui_compass4', 'hud', 'Every map icon on the compass, once discovered', 'building', 'Your note and clarification: every one of Skyrim\'s map icons and our structures on the compass, but only once that place is discovered.', since=NB7)
+F('ui_compass4', 'hud', 'Every map icon on the compass, once discovered', 'ready', 'Your note and clarification: every one of Skyrim\'s map icons on the compass once it is on your map (none before), out to about 570 m (cities further); our Echo Altars and the Tablet as before. Whether the altars should also wait until found is a question in Now > Decisions.',
+  how='Walk out of a city you know into country you have not explored; then discover a new place.', look='Icons only for places on your map; a new one appears on the compass once you discover it.', since=NB8)
+U('tb_moves3', st='ready', what='Your picks built for the Tablet weapons in the game today: Gravebell - The Toll (light) and Grave Toll (heavy: the slam tolls at once, stunning the dead within 5 m); Wyrmspine - Spine Sweep (light: the pike swept wide, every one in front struck and staggered) and its Shockwave; Eclipse - Frost and Sun (light) and Twilight Beam (heavy: a frost beam freezes a line of the dead, then a sun beam burns it). The rest wait on their weapons\' models.',
+  how='Roll the Gravebell, Wyrmspine and Eclipse from the Tablet (or the Tester\'s Kit); light and heavy attacks into a crowd.', look='Heavy Gravebell: an instant toll; Wyrmspine light: everyone in front staggered; Eclipse heavy: a blue beam then a gold one through the line.', since=NB8)
 F('ui_inv3', 'hud', 'The inventory\'s model centred and moving', 'building', 'Your note: the model centred, and if the weapon has animations it shows them. A question on what to show is in Now > Decisions.', since=NB7)
 F('ui_mag3', 'hud', 'Magic previews like Skyrim\'s own', 'building', 'Your note: the magic model previews look like the base Skyrim element inventory models.', since=NB7)
 F('ui_tab3', 'hud', 'Animated category icons', 'building', 'Your note: each category\'s icon animated to suit it, the magic tab a high-quality magical one.', since=NB7)
@@ -505,13 +509,14 @@ WAITING = [
     dict(tab='weapons', sub='classes', where='Weapons > Class weapons, tier looks', what='The new real fire, and a sixth Destruction look', about='Shadowflame and Sunfire are real fire now; the Elemental Trinity is there to pick for the wand.'),
     dict(tab='ui', sub='screens', where='In-game UI > Every screen', what='The stat bars: three designs', about='Health, magicka and stamina with the shout in the same box. Pick one.'),
 ]
-LATEST = dict(build=NB7, when='Nov 29, early morning', title='Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword', changes=[
+LATEST = dict(build=NB8, when='Nov 29, early morning', title='Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword', changes=[
     'Your move picks built: Black Pyre and Essence Distillation (Alchemist), Seeker Motes every 0.75 s with two bolts, Forking Beam and the Arcane Familiar (Destruction), Spell Aegis (Spellsword), Radiant Orbit (Summoner).',
     'Shadowflame and Sunfire are real fire now - Skyrim\'s filmed flames, violet and gold - in the game and the doc; the Carian Wand has a sixth look to pick, fire, frost and lightning together.',
     'Every model of ours closed solid and less shiny; every flask with the cork flame.',
     'The Spellsword set dark blue, the Destruction sheen light blue.',
     '"Press Any Key To Continue" when you die; white lines between quests.',
-    'Next: every map icon on the compass once discovered, the inventory and magic previews, the animated icons, the puzzles, and our own movesets.',
+    'Every map icon on the compass once that place is on your map; your Tablet picks for the Gravebell, Wyrmspine and Eclipse.',
+    'Next: the inventory and magic previews, the animated icons, the puzzles, and our own movesets.',
 ])
 
 
@@ -693,6 +698,9 @@ DECISIONS = [   # (every choice open for you, in one place - each moves to Histo
          opts=[('look', 'Its look effect moving', 'The flames, mist or runes play on the model as it turns.'),
                ('swing', 'Its attack', 'The model swings through its light attack in a loop.'),
                ('both', 'Both', 'Its look moving, and a swing now and then.')]),
+    dict(id='altarfound', sys='hud', q='Map icons now show only once a place is on your map. Should the Echo Altars and the Tablet wait too?',
+         opts=[('always', 'Always show them', 'They are what each night is about: always on the compass, as now.'),
+               ('found', 'Only once that city is discovered', 'An altar shows once you have found its city.')]),
     dict(id='mvorder', sys='classes', q='Our own animations, modelled on your picks: which first?',
          opts=[('class', 'The four class weapons', 'The scythe, the staff, the wand and the rapier.'),
                ('tablet', 'The Tablet weapons', 'The pike, the quarterstaff and the rest of the lineup.'),
