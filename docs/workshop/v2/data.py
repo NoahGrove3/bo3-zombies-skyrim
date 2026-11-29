@@ -470,24 +470,48 @@ F('pz_bo3', 'altars', 'A BO3-style puzzle for each city', 'idea', 'Your note on 
 OLD.update({'tb_storm2': 'Remade as "The Storm: dimmer, its colour climbing to the rarity rolled" (Nov 29).'})
 U('tb_storm2', old=OLD['tb_storm2'])
 # (choices waiting on the other tabs - Noah, Nov 28: "easy for me to find what choices I need to make") each a link there
+NB7 = '515a4b2'
+# ---- (your doc notes and picks of Nov 29, 03:30, and your answers: puzzles optional with a reward, the Spellsword dark blue armour and
+# sheen, the triple-element look as a choice) built in 515a4b2
+U('mv_alchemist', t='Alchemist: Reaping Arc, Black Pyre, Essence Distillation', st='ready', what='Your picks. Reaping Arc (light): the sweep catches every one of the dead in front of you. Black Pyre (heavy): a wall of shadowfire rises across your front and burns for 5 s, burning whatever crosses it. Essence Distillation (special): every 25 kills arm it, essence motes drift off each kill, and your next heavy is the great eruption.',
+  how='Tester\'s Kit: the scythe at Tier I (light), II (heavy), III (25 kills, then a heavy).', look='The sweep; a burning wall in front of you for 5 s; after 25 kills, a far bigger eruption.', since=NB7)
+U('mv_destruction', t='Destruction: Seeker Motes, Forking Beam, Arcane Familiar', st='ready', what='Your picks and note. Seeker Motes: one homing mote of magicka every 0.75 s, two from Tier I on, each to a different foe. Forking Beam (heavy): the ray forks to two more of the dead near what it hits. Arcane Familiar (Tier III): every 25 kills a familiar orbits you for 15 s and adds a third mote.',
+  how='Tester\'s Kit: the wand at base, I, II, III; hold the cast in a crowd.', look='Motes curving into the dead, one tap each 0.75 s; the beam splitting; a familiar circling you after 25 kills.', since=NB7)
+U('mv_spellsword', t='Spellsword: Spellthrust, Spell Pillar, Spell Aegis', st='ready', what='Your picks (fire). Spell Aegis (Tier III): with the rapier drawn your block stops every blow; the 4th blow blocked bursts a nova of your element round you (6 s to come back).',
+  how='Tester\'s Kit: the rapier at Tier III; block four hits from the dead.', look='No damage while blocking; on the 4th blow a ring of fire (or your element) throws them back.', since=NB7)
+U('mv_summoner', t='Summoner: Radiant Strike, Pillar of Dawn, Radiant Orbit', st='ready', what='Your picks. Radiant Orbit (Tier III): with the staff drawn, three orbs of sunlight circle you and burn whatever they touch.',
+  how='Tester\'s Kit: the staff at Tier III, drawn, in a crowd.', look='Three gold orbs circling you, burning and knocking back the dead they hit.', since=NB7)
+F('cw_realfire', 'classes', 'Real fire on the Shadowflame Scythe and the Sunfire staff', 'ready', 'Your notes: "should look like real purple fire not pulses or waves" and the Summoner\'s looks "too shapey ... a bunch of circles". Both are now Skyrim\'s own filmed flames (with Ultimate HD Fire Effects), violet on the scythe and gold on the staff, standing up all along the edges, each turned to you; no waves. The doc draws them the same way, with the fire\'s own light on the steel.',
+  how='Look at the Alchemist scythe at Tier II and III, and the Summoner staff at Legendary, in first and third person.', look='Licking violet flames along the blade; gold flames off both heads of the staff.', since=NB7)
+F('cw_trinity', 'classes', 'A sixth Destruction look: the Elemental Trinity', 'idea', 'Your note: "a triple elemental version like frost fire and lightning intertwined". Added as a choice (your answer): fire, frost mist and crawling lightning together along the wand. Pick it in Weapons > Class weapons to put it in the game; your look stays o1 until then.', since=NB7)
+F('cw_solid', 'classes', 'Every model of ours solid, less shiny', 'ready', 'Your note: "Our model looks see through ... make sure every weapon model we make are solid objects ... the textures are too shiny." Every open edge of our weapons is now capped closed, and the steel shines less, in the game and the doc.',
+  how='Look at the wand, the rapier, the staff, the Soulcaller\'s Staff and the hip swords up close from every side.', look='No see-through holes; duller steel.', since=NB7)
+F('fl_cork', 'flasks', 'Every flask burns with the cork flame', 'ready', 'Your picks: Blood, Fire, Frost, Poison, Shock and Sun flasks all with the flame at the cork, the nova impact and the swirling liquid at half size; the Philosopher keeps its wisp.',
+  how='Throw each flask at the dead.', look='A small flame at the cork, a nova where it lands, the liquid swirling.', since=NB7)
+F('ar_blue', 'armour', 'Spellsword dark blue, Destruction light blue', 'ready', 'Your notes and answer: the Spellsword set dark blue, armour and sheen; the Destruction set\'s sheen light blue.',
+  how='Wear each set at each tier.', look='A dark blue Spellsword set with a blue sheen; a light blue sheen on the Destruction set.', since=NB7)
+F('ui_death3', 'hud', '"Press Any Key To Continue"', 'ready', 'Your note: the death screen says "Press Any Key To Continue"; any key, button or click goes on.',
+  how='Die once with the keyboard, once with the controller.', look='"Press Any Key To Continue"; any key or button carries on.', since=NB7)
+F('ui_quests4', 'hud', 'White lines between quests', 'ready', 'Your note: the lines between the quests white.',
+  how='Open the journal\'s Quests.', look='White lines between the quests.', since=NB7)
+F('ui_compass4', 'hud', 'Every map icon on the compass, once discovered', 'building', 'Your note and clarification: every one of Skyrim\'s map icons and our structures on the compass, but only once that place is discovered.', since=NB7)
+F('ui_inv3', 'hud', 'The inventory\'s model centred and moving', 'building', 'Your note: the model centred, and if the weapon has animations it shows them. A question on what to show is in Now > Decisions.', since=NB7)
+F('ui_mag3', 'hud', 'Magic previews like Skyrim\'s own', 'building', 'Your note: the magic model previews look like the base Skyrim element inventory models.', since=NB7)
+F('ui_tab3', 'hud', 'Animated category icons', 'building', 'Your note: each category\'s icon animated to suit it, the magic tab a high-quality magical one.', since=NB7)
+U('pz_bo3', st='building', what='Your picks: Riverwood soul chests (15 kills each), Falkreath graves, Markarth pylons, Morthal lily pads, Riften skulls, Solitude ravens, Whiterun sap, Windhelm defend, Winterhold lens, Dawnstar candles (6). Your answer: each is optional, with a reward - the reward is a question in Now > Decisions.')
+U('mv_real', st='building', what='Your picks for every weapon, and your answer: we make our own animations, modelled on your picks, so nothing else is needed. Staffs and wands point where they fire; the Javelin keeps its throw.')
 WAITING = [
-    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, 3. Its own moves', what='Six moves per tier, all in its own element', about='The 3 off-element extras are replaced by 3 new ones in each weapon\'s own element. Watch them and Use any you want.'),
-    dict(tab='weapons', sub='tablet', where='Weapons > Tablet lineup, Each weapon\'s moves', what='Three designs for each Tablet weapon\'s two moves', about='All 16 in the lineup: light and heavy, or throw and after, block and bash. The first is today\'s.'),
-    dict(tab='weapons', sub='movesets', where='Weapons > Movesets', what='How every weapon fights, with the game\'s own animations', about='Real speed and weight now. Pick one set per weapon.'),
+    dict(tab='now', sub='decisions', where='Now > Decisions', what='Questions from this build', about='The puzzles\' reward, the Alchemist\'s Smoke, a real light on the Summoner staff, the inventory\'s animations, and the order of the movesets.'),
+    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, tier looks', what='The new real fire, and a sixth Destruction look', about='Shadowflame and Sunfire are real fire now; the Elemental Trinity is there to pick for the wand.'),
     dict(tab='ui', sub='screens', where='In-game UI > Every screen', what='The stat bars: three designs', about='Health, magicka and stamina with the shout in the same box. Pick one.'),
-    dict(tab='lore', sub='', where='Lore > The puzzle trials', what='A puzzle for each Echo Altar', about='Now three designs per city; the third feels like BO3 Zombies. Pick one each.'),
-    dict(tab='weapons', sub='classes', where='Weapons > Class weapons', what='Each class weapon\'s tier ladder', about='Base, I, II, III and Legendary side by side. Your Summoner and Spellsword layers and the Alchemist and Destruction looks are built; pick rows for any you want changed.'),
 ]
-# (the Now tab's summary of the latest update - Noah, Nov 28: "The NOW tab in the doc should only be a summary of the most recent update")
-LATEST = dict(build=NB6, when='Nov 29, installed on your PC', title='Your doc notes: six moves per tier, the real movesets, the Storm, the altar\'s hand, the Dragonborn Cloak', changes=[
-    'Every class weapon: 6 moves for each of Light, Heavy and Special, all in its own element; the picks are what the game does, and the cards say so (the Elder Wand named).',
-    'Every Tablet weapon in the lineup: 3 designs for each of its two moves, to pick.',
-    'Movesets play the game\'s own animations from your install at real speed and weight - each attack into the next, then the power attack.',
-    'The Soul Storm dimmer, its colour climbing blue, purple, gold to the rarity rolled; the weapon pulses while it waits and fades after 10 s (game and doc).',
-    'A city is freed by a hand on its Echo Altar after its Dragon Priest falls - any of you - then the freeing as before; shown on the real Echo Altar.',
-    'The Light Orb is now the Dragonborn Cloak: embers round you, ember-warm light, worn or taken off.',
-    'Your tier picks built into the game\'s looks: Alchemist and Destruction ladder o1, Spellsword o1 + o2, Summoner o2 + o3; every edge glow round and lit from every side.',
-    'New to pick: three stat-bar designs with the shout, a BO3-style puzzle per city.',
+LATEST = dict(build=NB7, when='Nov 29, early morning', title='Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword', changes=[
+    'Your move picks built: Black Pyre and Essence Distillation (Alchemist), Seeker Motes every 0.75 s with two bolts, Forking Beam and the Arcane Familiar (Destruction), Spell Aegis (Spellsword), Radiant Orbit (Summoner).',
+    'Shadowflame and Sunfire are real fire now - Skyrim\'s filmed flames, violet and gold - in the game and the doc; the Carian Wand has a sixth look to pick, fire, frost and lightning together.',
+    'Every model of ours closed solid and less shiny; every flask with the cork flame.',
+    'The Spellsword set dark blue, the Destruction sheen light blue.',
+    '"Press Any Key To Continue" when you die; white lines between quests.',
+    'Next: every map icon on the compass once discovered, the inventory and magic previews, the animated icons, the puzzles, and our own movesets.',
 ])
 
 
@@ -497,7 +521,7 @@ LATEST = dict(build=NB6, when='Nov 29, installed on your PC', title='Your doc no
 PUZZLES = [   # (Nov 29, your note on every city: "give me another option for this that feels like bo3 zombies" - each city's third)
     ('Riverwood', [('stones', 'The River Stones', 'The altar chimes five notes; five flat stones in the river light up as they sound. Step on them in the order you heard - a wrong one and they go dark and the chimes start over, one note longer each time you get it right.'),
                    ('millwheel', 'The Mill\'s Runes', 'Four runes carved on the sawmill\'s wheel are out of turn. Turn the wheel (activate it) and set each rune under the altar\'s painting so the four read as the painting does.'),
-                   ('soulchests', 'The Soul Chests (BO3)', 'Like Origins\' soul boxes: three carved chests open round the village, hungry. Kill the dead close to each until it has eaten 20 souls and snaps shut; when all three are full, their runes light the altar.')]),
+                   ('soulchests', 'The Soul Chests (BO3)', 'Like Origins\' soul boxes: three carved chests open round the village, hungry. Kill the dead close to each until it has eaten 15 souls (your note) and snaps shut; when all three are full, their runes light the altar.')]),
     ('Whiterun', [('sap', 'The Gildergreen\'s Sap', 'Carry three lights of sap from the Gildergreen to the altar along its glowing roots; step off the roots and the light you carry dims and goes back to the tree.'),
                   ('banners', 'The Wind\'s Banners', 'Four banners on the Plains District\'s walls; the altar shows which way the wind blows. Turn each banner (activate it) to fly with the wind.'),
                    ('dragonheads', 'Feed the Stone Dragons (BO3)', 'Like Der Eisendrache: three stone dragon heads wake on Whiterun\'s walls. Kill the dead in front of each until it is fed and closes its jaws; then the skull in Dragonsreach opens and gives the altar its rune.')]),
@@ -519,7 +543,7 @@ PUZZLES = [   # (Nov 29, your note on every city: "give me another option for th
     ('Morthal', [('lilypads', 'The Swamp Lights', 'Wisps blink over the swamp in a pattern; step on the lily-pads under them in the same pattern. Miss one and you sink to your knees and start again.'),
                  ('reflection', 'The True Reflection', 'Four shimmering doubles of the altar rise from the marsh; only one casts a reflection in the water. Find it and touch it.'),
                    ('cauldron', 'The Witch\'s Brew (BO3)', 'Like BO3\'s part drops: three glowing swamp dead each carry a reagent. Kill them, bring the three to the old cauldron, and pour the brew onto the altar while the dead come for you.')]),
-    ('Dawnstar', [('candles', 'The Nightmare\'s Candles', 'A dream shows the order candles go out; ten candles round the altar. Snuff them in that order - a wrong one and they all light again.'),
+    ('Dawnstar', [('candles', 'The Nightmare\'s Candles', 'A dream shows the order candles go out; six candles round the altar (your note). Snuff them in that order - a wrong one and they all light again.'),
                   ('stars', 'The Star Chart', 'Three stone rings on the altar carry the stars; turn them until the constellation on the altar matches tonight\'s sky over Dawnstar.'),
                    ('totems', 'The Dream Totems (BO3)', 'Like Shadows of Evil\'s rituals: four totems ring the town. Kill the dead inside each totem\'s circle until it is fed, then Shout at it; the four in order wake the altar.')]),
     ('Winterhold', [('lens', 'The College\'s Lens', 'Three focusing crystals on the cliff; turn each so a beam of magicka passes through all three and strikes the altar.'),
@@ -653,10 +677,26 @@ ROLLS = [
 
 # ------------------------------------------------------------------------------------------------ decisions waiting for Noah
 DECISIONS = [   # (every choice open for you, in one place - each moves to History > Decisions you've made at the next build)
-    dict(id='animsrc', sys='classes', q='The Movesets now play real animations from your install: Skyrim\'s own, Animated Armoury\'s, the magic casting set, and the MCO sets. Skyrim\'s are in every copy of the game. The others belong to their authors, so the Curse can\'t carry them inside itself. For the ones you pick that aren\'t Skyrim\'s own:',
-         opts=[('need', 'Make their mod a requirement', 'The Curse checks for the mod (Animated Armoury, the casting set) and plays its moves; without it, Skyrim\'s own.'),
-               ('ours', 'We make our own, modelled on your pick', 'Our own animation files with the same weight and timing, so the Curse carries them itself (slower to build).'),
-               ('vanilla', 'Only Skyrim\'s own chains', 'Every weapon uses Skyrim\'s one-handed, greatsword or battleaxe chain; nothing extra is needed.')]),
+    dict(id='pzreward', sys='altars', q='The city puzzles are optional (your answer). What should solving one give?',
+         opts=[('perk', 'A free perk', 'The perk menu opens with one pick on the house.'),
+               ('weapon', 'A Tablet roll at Legendary odds', 'A free turn of the Tablet with the best odds of a Legendary.'),
+               ('essence', 'A large Cursed Essence payout', 'Enough essence for a whole tier of your class weapon.'),
+               ('relic', 'A relic unique to that city', 'Each city\'s own small trinket with its own power, kept for the run.')]),
+    dict(id='smoke', sys='classes', q='Your note: the Alchemist\'s Smoke looks too much like Shadowflame. Which way should it go?',
+         opts=[('brew', 'A boiling brew', 'Violet liquid running down the blade and dripping off it, bubbles popping.'),
+               ('fumes', 'Toxic fumes', 'Green-violet poison vapour curling off, spores drifting.'),
+               ('dust', 'Transmutation dust', 'Gold and violet alchemical dust swirling round the blade, glittering.')]),
+    dict(id='sumlight', sys='classes', q='Your note asked for lighting effects on the Summoner\'s looks. In the game too?',
+         opts=[('light', 'A real light from the staff', 'The flames light you, the ground and the dead round you, warm gold.'),
+               ('glow', 'Only the flames\' own glow', 'No extra light (lighter on the game).')]),
+    dict(id='invanim', sys='hud', q='The inventory\'s model: "if the weapon has animations it should show the animations." Which?',
+         opts=[('look', 'Its look effect moving', 'The flames, mist or runes play on the model as it turns.'),
+               ('swing', 'Its attack', 'The model swings through its light attack in a loop.'),
+               ('both', 'Both', 'Its look moving, and a swing now and then.')]),
+    dict(id='mvorder', sys='classes', q='Our own animations, modelled on your picks: which first?',
+         opts=[('class', 'The four class weapons', 'The scythe, the staff, the wand and the rapier.'),
+               ('tablet', 'The Tablet weapons', 'The pike, the quarterstaff and the rest of the lineup.'),
+               ('all', 'All at once', 'Every weapon in one longer build.')]),
 ]
 
 
@@ -665,6 +705,10 @@ DECISIONS = [   # (every choice open for you, in one place - each moves to Histo
 # the question, your answer, where you gave it, and what was done with it - kept here for good, newest first. A pick you make in the
 # workshop moves here at the next build.
 DECIDED = [
+    dict(when='2026-11-29', sys='classes', q='Animations from other mods: require them, make our own, or only Skyrim\'s?', pick='We make our own, modelled on your pick', where='doc', done='Planned: our own animation files for every weapon, from your Movesets picks.'),
+    dict(when='2026-11-29', sys='altars', q='The city puzzles: needed to free the city, or optional?', pick='Optional, with a reward', where='chat', done='Built into the plan; the reward is your next question.'),
+    dict(when='2026-11-29', sys='armour', q='"Dark blue" for the Spellsword: what changes?', pick='Armour and its sheen', where='chat', done='Both recoloured dark blue in 515a4b2.'),
+    dict(when='2026-11-29', sys='classes', q='The triple-element look: in place of today\'s, or a choice?', pick='Add it as a choice', where='chat', done='The Elemental Trinity, a sixth Destruction look to pick.'),
     dict(when='2026-11-29', sys='world', q='Your light source: five to pick from, in place of the Light Orb.', pick='Your own: the Dragonborn Cloak - embers of fire round you, not dense enough to blind, an item to equip', where='doc', done='Built in the game in place of the Light Orb, and shown in Weapons > Light source.'),
     dict(when='2026-11-29', sys='altars', q='Freeing an Echo Altar: four ways.', pick='Kneel and lay a hand - any player, after the Dragon Priest and all trials', where='doc', done='Built: once the Dragon Priest falls, a hand on the altar frees the city, then the freeing as before; the preview is on the real Echo Altar.'),
     dict(when='2026-11-29', sys='classes', q='Three more moves for the wonders and the Tablet weapons too?', pick='Yes, all of them - 6 per tier (3 + 3 new)', where='doc', done='Every class weapon now has 6 designs for each of Light, Heavy and Special, all in its own element (the 3 off-element extras replaced). Every Tablet weapon in the lineup has 3 designs for each of its two moves (Tablet lineup > Each weapon\'s moves). The wonders already had 3 for each of their moves.'),

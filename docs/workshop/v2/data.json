@@ -399,46 +399,46 @@
   {
    "id": "mv_summoner",
    "sys": "classes",
-   "t": "Summoner: Radiant Strike, Pillar of Dawn, Ancestor's Guard",
+   "t": "Summoner: Radiant Strike, Pillar of Dawn, Radiant Orbit",
    "st": "ready",
-   "what": "Radiant Strike (Tier I): the preview's holy impact on each strike. Pillar of Dawn (Tier II): the preview's holy pillar on the one ahead (the old sunbeam gone). Ancestor's Guard (Tier III): every 20 kills.",
-   "how": "Quarterstaff at Tier I, II, III: light hits, heavies, 20 kills.",
-   "look": "The same golden impact and pillar as the workshop's preview.",
+   "what": "Your picks. Radiant Orbit (Tier III): with the staff drawn, three orbs of sunlight circle you and burn whatever they touch.",
+   "how": "Tester's Kit: the staff at Tier III, drawn, in a crowd.",
+   "look": "Three gold orbs circling you, burning and knocking back the dead they hit.",
    "note": "Last test (3edd0b7): \"I want the preview effects in this workshop to be exactly how it shows in game if not better\"; \"still using the old ... attacks\".",
-   "since": "f88dc6b"
+   "since": "515a4b2"
   },
   {
    "id": "mv_destruction",
    "sys": "classes",
-   "t": "Destruction: Glintstone Bolt, Arcane Ray, Starfall",
+   "t": "Destruction: Seeker Motes, Forking Beam, Arcane Familiar",
    "st": "ready",
-   "what": "The tap is the Glintstone Bolt from base (your pick); the Arcane Ray from Tier II (hold attack), each start written to the log; Starfall from Tier III (every 25th bolt, the preview's arcane impact where each lands).",
-   "how": "Wand at Tier II: hold attack 2-3 s. Tier III: tap 25 bolts.",
-   "look": "The violet beam from the tip, magicka dropping; twelve bolts falling ahead.",
+   "what": "Your picks and note. Seeker Motes: one homing mote of magicka every 0.75 s, two from Tier I on, each to a different foe. Forking Beam (heavy): the ray forks to two more of the dead near what it hits. Arcane Familiar (Tier III): every 25 kills a familiar orbits you for 15 s and adds a third mote.",
+   "how": "Tester's Kit: the wand at base, I, II, III; hold the cast in a crowd.",
+   "look": "Motes curving into the dead, one tap each 0.75 s; the beam splitting; a familiar circling you after 25 kills.",
    "note": "Last test (3edd0b7): \"Arcane ray doesn't work\"; \"doesn't cast the beam when holding attack\".",
-   "since": "f88dc6b"
+   "since": "515a4b2"
   },
   {
    "id": "mv_alchemist",
    "sys": "classes",
-   "t": "Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher's Edge",
+   "t": "Alchemist: Reaping Arc, Black Pyre, Essence Distillation",
    "st": "ready",
-   "what": "Reaping Arc (Tier I): the sweep itself catches every one of the dead in front of you - your Shadowfire impact on each, the burn stacking (as the preview: no ball). Shadowfire Eruption (Tier II): the preview's eruption, its geysers the reach of the blow. Philosopher's Edge (Tier III): every 10th kill, the next bursts into Essence and shadowfire.",
-   "how": "Tester's Kit: the scythe at base (plain), Tier I (light), II (heavy), III (10 kills and one more).",
-   "look": "Nothing extra at base; the sweep from I, the eruption from II, the burst from III.",
+   "what": "Your picks. Reaping Arc (light): the sweep catches every one of the dead in front of you. Black Pyre (heavy): a wall of shadowfire rises across your front and burns for 5 s, burning whatever crosses it. Essence Distillation (special): every 25 kills arm it, essence motes drift off each kill, and your next heavy is the great eruption.",
+   "how": "Tester's Kit: the scythe at Tier I (light), II (heavy), III (25 kills, then a heavy).",
+   "look": "The sweep; a burning wall in front of you for 5 s; after 25 kills, a far bigger eruption.",
    "note": "Last test (3edd0b7): \"it all works from base tier when it should be unlocked as it's fully upgraded\"; \"Light attack from base is shooting the purple fire ball but it explodes like 3m in front\".",
-   "since": "f88dc6b"
+   "since": "515a4b2"
   },
   {
    "id": "mv_spellsword",
    "sys": "classes",
-   "t": "Spellsword: Spellthrust, Spell Pillar, Elemental Wake",
+   "t": "Spellsword: Spellthrust, Spell Pillar, Spell Aegis",
    "st": "ready",
-   "what": "Spellthrust (Tier I) with the preview's impact in your element; Spell Pillar (Tier II): the preview's pillar, one beam; Elemental Wake (Tier III).",
-   "how": "Rapier at Tier I, II, III with fire, frost, shock in the other hand.",
-   "look": "One pillar in the element, as the preview.",
+   "what": "Your picks (fire). Spell Aegis (Tier III): with the rapier drawn your block stops every blow; the 4th blow blocked bursts a nova of your element round you (6 s to come back).",
+   "how": "Tester's Kit: the rapier at Tier III; block four hits from the dead.",
+   "look": "No damage while blocking; on the 4th blow a ring of fire (or your element) throws them back.",
    "note": "Last test (3edd0b7): \"The heavy attacks ... look very poor in game\"; \"casts the heavy attack at base tier\"; \"casting 2 beams instead of one\".",
-   "since": "f88dc6b"
+   "since": "515a4b2"
   },
   {
    "id": "cw_ults",
@@ -1900,8 +1900,8 @@
    "id": "mv_real",
    "sys": "classes",
    "t": "Movesets from the game's own animations",
-   "st": "idea",
-   "what": "Your note: the previews too fast, weightless and choppy. They now play the real attack animations from your install (Skyrim's own, Animated Armoury's, the casting set, the MCO sets), at their real speed and weight, each attack running into the next where the game allows. Pick one per weapon in Weapons > Movesets.",
+   "st": "building",
+   "what": "Your picks for every weapon, and your answer: we make our own animations, modelled on your picks, so nothing else is needed. Staffs and wands point where they fire; the Javelin keeps its throw.",
    "how": "",
    "look": "",
    "note": "",
@@ -1955,39 +1955,280 @@
    "id": "pz_bo3",
    "sys": "altars",
    "t": "A BO3-style puzzle for each city",
-   "st": "idea",
-   "what": "Your note on every city: a third option for each that feels like BO3 Zombies - soul chests, stone dragons to feed, hidden ravens to shoot, a flame to defend and more. Pick in Lore > The puzzle trials.",
+   "st": "building",
+   "what": "Your picks: Riverwood soul chests (15 kills each), Falkreath graves, Markarth pylons, Morthal lily pads, Riften skulls, Solitude ravens, Whiterun sap, Windhelm defend, Winterhold lens, Dawnstar candles (6). Your answer: each is optional, with a reward - the reward is a question in Now > Decisions.",
    "how": "",
    "look": "",
    "note": "",
    "since": "d027ec3"
+  },
+  {
+   "id": "cw_realfire",
+   "sys": "classes",
+   "t": "Real fire on the Shadowflame Scythe and the Sunfire staff",
+   "st": "ready",
+   "what": "Your notes: \"should look like real purple fire not pulses or waves\" and the Summoner's looks \"too shapey ... a bunch of circles\". Both are now Skyrim's own filmed flames (with Ultimate HD Fire Effects), violet on the scythe and gold on the staff, standing up all along the edges, each turned to you; no waves. The doc draws them the same way, with the fire's own light on the steel.",
+   "how": "Look at the Alchemist scythe at Tier II and III, and the Summoner staff at Legendary, in first and third person.",
+   "look": "Licking violet flames along the blade; gold flames off both heads of the staff.",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "cw_trinity",
+   "sys": "classes",
+   "t": "A sixth Destruction look: the Elemental Trinity",
+   "st": "idea",
+   "what": "Your note: \"a triple elemental version like frost fire and lightning intertwined\". Added as a choice (your answer): fire, frost mist and crawling lightning together along the wand. Pick it in Weapons > Class weapons to put it in the game; your look stays o1 until then.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "cw_solid",
+   "sys": "classes",
+   "t": "Every model of ours solid, less shiny",
+   "st": "ready",
+   "what": "Your note: \"Our model looks see through ... make sure every weapon model we make are solid objects ... the textures are too shiny.\" Every open edge of our weapons is now capped closed, and the steel shines less, in the game and the doc.",
+   "how": "Look at the wand, the rapier, the staff, the Soulcaller's Staff and the hip swords up close from every side.",
+   "look": "No see-through holes; duller steel.",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "fl_cork",
+   "sys": "flasks",
+   "t": "Every flask burns with the cork flame",
+   "st": "ready",
+   "what": "Your picks: Blood, Fire, Frost, Poison, Shock and Sun flasks all with the flame at the cork, the nova impact and the swirling liquid at half size; the Philosopher keeps its wisp.",
+   "how": "Throw each flask at the dead.",
+   "look": "A small flame at the cork, a nova where it lands, the liquid swirling.",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "ar_blue",
+   "sys": "armour",
+   "t": "Spellsword dark blue, Destruction light blue",
+   "st": "ready",
+   "what": "Your notes and answer: the Spellsword set dark blue, armour and sheen; the Destruction set's sheen light blue.",
+   "how": "Wear each set at each tier.",
+   "look": "A dark blue Spellsword set with a blue sheen; a light blue sheen on the Destruction set.",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "ui_death3",
+   "sys": "hud",
+   "t": "\"Press Any Key To Continue\"",
+   "st": "ready",
+   "what": "Your note: the death screen says \"Press Any Key To Continue\"; any key, button or click goes on.",
+   "how": "Die once with the keyboard, once with the controller.",
+   "look": "\"Press Any Key To Continue\"; any key or button carries on.",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "ui_quests4",
+   "sys": "hud",
+   "t": "White lines between quests",
+   "st": "ready",
+   "what": "Your note: the lines between the quests white.",
+   "how": "Open the journal's Quests.",
+   "look": "White lines between the quests.",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "ui_compass4",
+   "sys": "hud",
+   "t": "Every map icon on the compass, once discovered",
+   "st": "building",
+   "what": "Your note and clarification: every one of Skyrim's map icons and our structures on the compass, but only once that place is discovered.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "ui_inv3",
+   "sys": "hud",
+   "t": "The inventory's model centred and moving",
+   "st": "building",
+   "what": "Your note: the model centred, and if the weapon has animations it shows them. A question on what to show is in Now > Decisions.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "ui_mag3",
+   "sys": "hud",
+   "t": "Magic previews like Skyrim's own",
+   "st": "building",
+   "what": "Your note: the magic model previews look like the base Skyrim element inventory models.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "515a4b2"
+  },
+  {
+   "id": "ui_tab3",
+   "sys": "hud",
+   "t": "Animated category icons",
+   "st": "building",
+   "what": "Your note: each category's icon animated to suit it, the magic tab a high-quality magical one.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "515a4b2"
   }
  ],
  "decisions": [
   {
-   "id": "animsrc",
-   "sys": "classes",
-   "q": "The Movesets now play real animations from your install: Skyrim's own, Animated Armoury's, the magic casting set, and the MCO sets. Skyrim's are in every copy of the game. The others belong to their authors, so the Curse can't carry them inside itself. For the ones you pick that aren't Skyrim's own:",
+   "id": "pzreward",
+   "sys": "altars",
+   "q": "The city puzzles are optional (your answer). What should solving one give?",
    "opts": [
     {
-     "id": "need",
-     "name": "Make their mod a requirement",
-     "about": "The Curse checks for the mod (Animated Armoury, the casting set) and plays its moves; without it, Skyrim's own."
+     "id": "perk",
+     "name": "A free perk",
+     "about": "The perk menu opens with one pick on the house."
     },
     {
-     "id": "ours",
-     "name": "We make our own, modelled on your pick",
-     "about": "Our own animation files with the same weight and timing, so the Curse carries them itself (slower to build)."
+     "id": "weapon",
+     "name": "A Tablet roll at Legendary odds",
+     "about": "A free turn of the Tablet with the best odds of a Legendary."
     },
     {
-     "id": "vanilla",
-     "name": "Only Skyrim's own chains",
-     "about": "Every weapon uses Skyrim's one-handed, greatsword or battleaxe chain; nothing extra is needed."
+     "id": "essence",
+     "name": "A large Cursed Essence payout",
+     "about": "Enough essence for a whole tier of your class weapon."
+    },
+    {
+     "id": "relic",
+     "name": "A relic unique to that city",
+     "about": "Each city's own small trinket with its own power, kept for the run."
+    }
+   ]
+  },
+  {
+   "id": "smoke",
+   "sys": "classes",
+   "q": "Your note: the Alchemist's Smoke looks too much like Shadowflame. Which way should it go?",
+   "opts": [
+    {
+     "id": "brew",
+     "name": "A boiling brew",
+     "about": "Violet liquid running down the blade and dripping off it, bubbles popping."
+    },
+    {
+     "id": "fumes",
+     "name": "Toxic fumes",
+     "about": "Green-violet poison vapour curling off, spores drifting."
+    },
+    {
+     "id": "dust",
+     "name": "Transmutation dust",
+     "about": "Gold and violet alchemical dust swirling round the blade, glittering."
+    }
+   ]
+  },
+  {
+   "id": "sumlight",
+   "sys": "classes",
+   "q": "Your note asked for lighting effects on the Summoner's looks. In the game too?",
+   "opts": [
+    {
+     "id": "light",
+     "name": "A real light from the staff",
+     "about": "The flames light you, the ground and the dead round you, warm gold."
+    },
+    {
+     "id": "glow",
+     "name": "Only the flames' own glow",
+     "about": "No extra light (lighter on the game)."
+    }
+   ]
+  },
+  {
+   "id": "invanim",
+   "sys": "hud",
+   "q": "The inventory's model: \"if the weapon has animations it should show the animations.\" Which?",
+   "opts": [
+    {
+     "id": "look",
+     "name": "Its look effect moving",
+     "about": "The flames, mist or runes play on the model as it turns."
+    },
+    {
+     "id": "swing",
+     "name": "Its attack",
+     "about": "The model swings through its light attack in a loop."
+    },
+    {
+     "id": "both",
+     "name": "Both",
+     "about": "Its look moving, and a swing now and then."
+    }
+   ]
+  },
+  {
+   "id": "mvorder",
+   "sys": "classes",
+   "q": "Our own animations, modelled on your picks: which first?",
+   "opts": [
+    {
+     "id": "class",
+     "name": "The four class weapons",
+     "about": "The scythe, the staff, the wand and the rapier."
+    },
+    {
+     "id": "tablet",
+     "name": "The Tablet weapons",
+     "about": "The pike, the quarterstaff and the rest of the lineup."
+    },
+    {
+     "id": "all",
+     "name": "All at once",
+     "about": "Every weapon in one longer build."
     }
    ]
   }
  ],
  "decided": [
+  {
+   "when": "2026-11-29",
+   "sys": "classes",
+   "q": "Animations from other mods: require them, make our own, or only Skyrim's?",
+   "pick": "We make our own, modelled on your pick",
+   "where": "doc",
+   "done": "Planned: our own animation files for every weapon, from your Movesets picks."
+  },
+  {
+   "when": "2026-11-29",
+   "sys": "altars",
+   "q": "The city puzzles: needed to free the city, or optional?",
+   "pick": "Optional, with a reward",
+   "where": "chat",
+   "done": "Built into the plan; the reward is your next question."
+  },
+  {
+   "when": "2026-11-29",
+   "sys": "armour",
+   "q": "\"Dark blue\" for the Spellsword: what changes?",
+   "pick": "Armour and its sheen",
+   "where": "chat",
+   "done": "Both recoloured dark blue in 515a4b2."
+  },
+  {
+   "when": "2026-11-29",
+   "sys": "classes",
+   "q": "The triple-element look: in place of today's, or a choice?",
+   "pick": "Add it as a choice",
+   "where": "chat",
+   "done": "The Elemental Trinity, a sixth Destruction look to pick."
+  },
   {
    "when": "2026-11-29",
    "sys": "world",
@@ -2558,41 +2799,32 @@
   }
  ],
  "latest": {
-  "build": "d027ec3",
-  "when": "Nov 29, installed on your PC",
-  "title": "Your doc notes: six moves per tier, the real movesets, the Storm, the altar's hand, the Dragonborn Cloak",
+  "build": "515a4b2",
+  "when": "Nov 29, early morning",
+  "title": "Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword",
   "changes": [
-   "Every class weapon: 6 moves for each of Light, Heavy and Special, all in its own element; the picks are what the game does, and the cards say so (the Elder Wand named).",
-   "Every Tablet weapon in the lineup: 3 designs for each of its two moves, to pick.",
-   "Movesets play the game's own animations from your install at real speed and weight - each attack into the next, then the power attack.",
-   "The Soul Storm dimmer, its colour climbing blue, purple, gold to the rarity rolled; the weapon pulses while it waits and fades after 10 s (game and doc).",
-   "A city is freed by a hand on its Echo Altar after its Dragon Priest falls - any of you - then the freeing as before; shown on the real Echo Altar.",
-   "The Light Orb is now the Dragonborn Cloak: embers round you, ember-warm light, worn or taken off.",
-   "Your tier picks built into the game's looks: Alchemist and Destruction ladder o1, Spellsword o1 + o2, Summoner o2 + o3; every edge glow round and lit from every side.",
-   "New to pick: three stat-bar designs with the shout, a BO3-style puzzle per city."
+   "Your move picks built: Black Pyre and Essence Distillation (Alchemist), Seeker Motes every 0.75 s with two bolts, Forking Beam and the Arcane Familiar (Destruction), Spell Aegis (Spellsword), Radiant Orbit (Summoner).",
+   "Shadowflame and Sunfire are real fire now - Skyrim's filmed flames, violet and gold - in the game and the doc; the Carian Wand has a sixth look to pick, fire, frost and lightning together.",
+   "Every model of ours closed solid and less shiny; every flask with the cork flame.",
+   "The Spellsword set dark blue, the Destruction sheen light blue.",
+   "\"Press Any Key To Continue\" when you die; white lines between quests.",
+   "Next: every map icon on the compass once discovered, the inventory and magic previews, the animated icons, the puzzles, and our own movesets."
   ]
  },
  "waiting": [
   {
+   "tab": "now",
+   "sub": "decisions",
+   "where": "Now > Decisions",
+   "what": "Questions from this build",
+   "about": "The puzzles' reward, the Alchemist's Smoke, a real light on the Summoner staff, the inventory's animations, and the order of the movesets."
+  },
+  {
    "tab": "weapons",
    "sub": "classes",
-   "where": "Weapons > Class weapons, 3. Its own moves",
-   "what": "Six moves per tier, all in its own element",
-   "about": "The 3 off-element extras are replaced by 3 new ones in each weapon's own element. Watch them and Use any you want."
-  },
-  {
-   "tab": "weapons",
-   "sub": "tablet",
-   "where": "Weapons > Tablet lineup, Each weapon's moves",
-   "what": "Three designs for each Tablet weapon's two moves",
-   "about": "All 16 in the lineup: light and heavy, or throw and after, block and bash. The first is today's."
-  },
-  {
-   "tab": "weapons",
-   "sub": "movesets",
-   "where": "Weapons > Movesets",
-   "what": "How every weapon fights, with the game's own animations",
-   "about": "Real speed and weight now. Pick one set per weapon."
+   "where": "Weapons > Class weapons, tier looks",
+   "what": "The new real fire, and a sixth Destruction look",
+   "about": "Shadowflame and Sunfire are real fire now; the Elemental Trinity is there to pick for the wand."
   },
   {
    "tab": "ui",
@@ -2600,23 +2832,14 @@
    "where": "In-game UI > Every screen",
    "what": "The stat bars: three designs",
    "about": "Health, magicka and stamina with the shout in the same box. Pick one."
-  },
-  {
-   "tab": "lore",
-   "sub": "",
-   "where": "Lore > The puzzle trials",
-   "what": "A puzzle for each Echo Altar",
-   "about": "Now three designs per city; the third feels like BO3 Zombies. Pick one each."
-  },
-  {
-   "tab": "weapons",
-   "sub": "classes",
-   "where": "Weapons > Class weapons",
-   "what": "Each class weapon's tier ladder",
-   "about": "Base, I, II, III and Legendary side by side. Your Summoner and Spellsword layers and the Alchemist and Destruction looks are built; pick rows for any you want changed."
   }
  ],
  "builds": [
+  {
+   "sha": "515a4b2",
+   "when": "2026-11-29 04:08",
+   "what": "Round 2 of Noah's Nov 29 notes: new class moves, real fire looks, solid models, dark-blue Spellsword"
+  },
   {
    "sha": "d027ec3",
    "when": "2026-11-29 02:00",
@@ -6729,6 +6952,173 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your doc, Nov 29 03:30 (built in 515a4b2)",
+   "date": "2026-11-29",
+   "notes": [
+    {
+     "when": "2026-11-29 07:28",
+     "where": "doc: Weapons > Class weapons, moves (destruction)",
+     "note": "for seeker motes make the cast time .75 every second since it will shoot 2 homing arcane bolts. ",
+     "choice": "",
+     "done": "Seeker Motes fires one homing mote every 0.75 s, two from Tier I on (to different foes), a third from the Arcane Familiar; your Forking Beam and Arcane Familiar built too."
+    },
+    {
+     "when": "2026-11-29 07:45",
+     "where": "doc: Armour (destruction)",
+     "note": "make the color a light blue",
+     "choice": "",
+     "done": "The Destruction set's sheen is now light blue (in game)."
+    },
+    {
+     "when": "2026-11-29 07:45",
+     "where": "doc: Armour (spellsword)",
+     "note": "change the color of the armor and look to dark blue ",
+     "choice": "",
+     "done": "The Spellsword set is recoloured dark blue, armour and sheen both (your answer: \"Armour and its sheen\")."
+    },
+    {
+     "when": "2026-11-29 07:24",
+     "where": "doc: Weapons > Class weapons, model (destruction)",
+     "note": "Our model looks see through make sure every weapon model we make are solid objects not hollow half made designs. I also think the textures are too shiny. ",
+     "choice": "",
+     "done": "Every model of ours is now closed solid (every open edge capped) and the steel less shiny, in the game and the previews."
+    },
+    {
+     "when": "2026-11-29 07:29",
+     "where": "doc: Weapons > Class weapons, model (spellsword)",
+     "note": "Our model looks see through make sure every weapon model we make are solid objects not hollow half made designs. I also think the textures are too shiny. ",
+     "choice": "",
+     "done": "Every model of ours is now closed solid (every open edge capped) and the steel less shiny, in the game and the previews."
+    },
+    {
+     "when": "2026-11-29 07:17",
+     "where": "doc: Weapons > Class weapons, model (summoner)",
+     "note": "Our model looks see through make sure every weapon model we make are solid objects not hollow half made designs. I also think the textures are too shiny. ",
+     "choice": "",
+     "done": "Every model of ours is now closed solid (every open edge capped) and the steel less shiny, in the game and the previews."
+    },
+    {
+     "when": "2026-11-29 08:06",
+     "where": "doc: Weapons > Movesets (cw_wand)",
+     "note": "The animation should be pointing the wand in the direction its being fired like how it is now. ",
+     "choice": "",
+     "done": "Kept: the wand points where it fires. Saved with your pick; our own casting set is planned on it (Weapons > Movesets)."
+    },
+    {
+     "when": "2026-11-29 08:11",
+     "where": "doc: Weapons > Movesets (sk_staff)",
+     "note": "The animation should be pointing the staff in the direction its being fired like how it is now. ",
+     "choice": "",
+     "done": "Kept: the staff points where it fires. Saved with your pick for our own casting set."
+    },
+    {
+     "when": "2026-11-29 08:09",
+     "where": "doc: Weapons > Movesets (wd_javelin)",
+     "note": "this will have its current throw animation that we already made not a staff cast",
+     "choice": "",
+     "done": "Kept: the Javelin keeps the throw we made, not a staff cast."
+    },
+    {
+     "when": "2026-11-29 08:09",
+     "where": "doc: Weapons > Movesets (wd_mutagen)",
+     "note": "The animation should be pointing the staff in the direction its being fired like how it is now. ",
+     "choice": "",
+     "done": "Kept: the staff points where it fires. Saved with your pick for our own casting set."
+    },
+    {
+     "when": "2026-11-29 08:08",
+     "where": "doc: Weapons > Movesets (wd_soulcaller)",
+     "note": "The animation should be pointing the staff in the direction its being fired like how it is now. ",
+     "choice": "",
+     "done": "Kept: the staff points where it fires. Saved with your pick for our own casting set."
+    },
+    {
+     "when": "2026-11-29 08:26",
+     "where": "doc: Lore > Puzzles (Dawnstar)",
+     "note": "make it 6 candles ",
+     "choice": "",
+     "done": "Six candles, written into the design. The puzzles are optional with a reward (your answer); the reward is a question in Now > Decisions."
+    },
+    {
+     "when": "2026-11-29 08:20",
+     "where": "doc: Lore > Puzzles (Riverwood)",
+     "note": "make them 15 kills to fill. ",
+     "choice": "",
+     "done": "15 kills to fill each chest, written into the design. The puzzles are optional with a reward; the reward is a question in Now > Decisions."
+    },
+    {
+     "when": "2026-11-29 07:13",
+     "where": "doc: Weapons > Class weapons, tier looks (alchemist)",
+     "note": "The shadow flame effect on the blade looks worse than it did that last build. The shadow flame effect should look like real purple fire not pulses or waves of flames going down the blade. Alchemists smoke looks almost identical to shadow flame the weapon looks should be more unique instead. ",
+     "choice": "",
+     "done": "Shadowflame is now real fire: Skyrim's own filmed flames in violet standing up all along the blade, no waves (game and doc). Alchemist's Smoke made more its own: a question in Now > Decisions."
+    },
+    {
+     "when": "2026-11-29 07:24",
+     "where": "doc: Weapons > Class weapons, tier looks (destruction)",
+     "note": "can you make a triple elemental verion like frost fire and lightning intertwined?",
+     "choice": "",
+     "done": "Added as a sixth look for the Carian Wand, the Elemental Trinity (fire, frost and lightning together): your Destruction look stays o1 until you pick it."
+    },
+    {
+     "when": "2026-11-29 07:19",
+     "where": "doc: Weapons > Class weapons, tier looks (summoner)",
+     "note": "The weapon looks are too shapey It just looks like a bunch of circles when It should be more high quality 4k particles with lighting effects. ",
+     "choice": "",
+     "done": "Sunfire is now real fire (Skyrim's filmed flames in gold) with its own light on the steel in the doc; a real light in game is a question in Now > Decisions."
+    },
+    {
+     "when": "2026-11-29 08:13",
+     "where": "doc: In-game UI (compass)",
+     "note": "make sure all the skyrim map icons show on the compass as well. It should show my mods structures and skyrims base.",
+     "choice": "",
+     "done": "Your clarification taken: every map icon (Skyrim's and ours) shows on the compass once that place is discovered. Not built yet: next build (in Now > Waiting on me, with what it needs)."
+    },
+    {
+     "when": "2026-11-29 08:15",
+     "where": "doc: In-game UI (death)",
+     "note": "Make it say \"Press Any Key To Continue\"",
+     "choice": "",
+     "done": "The death screen now says \"Press Any Key To Continue\" (game and doc)."
+    },
+    {
+     "when": "2026-11-29 08:16",
+     "where": "doc: In-game UI (inv_new)",
+     "note": "the model needs to be centered and if the weapon has animations it should show the animations. ",
+     "choice": "",
+     "done": "Not built yet: next build (in Now > Waiting on me, with what it needs). A question on the animations is in Now > Decisions."
+    },
+    {
+     "when": "2026-11-29 08:17",
+     "where": "doc: In-game UI (j_quests)",
+     "note": "make the lines in between the quests white",
+     "choice": "",
+     "done": "The lines between quests are white (game and doc)."
+    },
+    {
+     "when": "2026-11-29 08:16",
+     "where": "doc: In-game UI (mag_new)",
+     "note": "the magic model previews needs to look like the base skyrim element inventory models. ",
+     "choice": "",
+     "done": "Not built yet: next build (in Now > Waiting on me, with what it needs)."
+    },
+    {
+     "when": "2026-11-29 08:18",
+     "where": "doc: In-game UI (tab_new)",
+     "note": "make the icons for each category animated that makes sense for the menu like the magic tab should have a magical high quality animatio. ",
+     "choice": "",
+     "done": "Not built yet: next build (in Now > Waiting on me, with what it needs)."
+    },
+    {
+     "when": "2026-11-29 07:37",
+     "where": "doc: Weapons > Wonders (soulcaller)",
+     "note": "Our model looks see through make sure every weapon model we make are solid objects not hollow half made designs. I also think the textures are too shiny. ",
+     "choice": "",
+     "done": "Every model of ours is now closed solid (every open edge capped) and the steel less shiny, in the game and the previews."
+    }
+   ]
+  },
   {
    "build": "Your doc, Nov 29 night (on build 75c6d96)",
    "date": "2026-11-29",
@@ -20089,7 +20479,7 @@
     {
      "id": "soulchests",
      "name": "The Soul Chests (BO3)",
-     "how": "Like Origins' soul boxes: three carved chests open round the village, hungry. Kill the dead close to each until it has eaten 20 souls and snaps shut; when all three are full, their runes light the altar."
+     "how": "Like Origins' soul boxes: three carved chests open round the village, hungry. Kill the dead close to each until it has eaten 15 souls (your note) and snaps shut; when all three are full, their runes light the altar."
     }
    ]
   },
@@ -20239,7 +20629,7 @@
     {
      "id": "candles",
      "name": "The Nightmare's Candles",
-     "how": "A dream shows the order candles go out; ten candles round the altar. Snuff them in that order - a wrong one and they all light again."
+     "how": "A dream shows the order candles go out; six candles round the altar (your note). Snuff them in that order - a wrong one and they all light again."
     },
     {
      "id": "stars",

@@ -1,5 +1,172 @@
 [
  {
+  "build": "Your doc, Nov 29 03:30 (built in 515a4b2)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-29 07:28",
+    "where": "doc: Weapons > Class weapons, moves (destruction)",
+    "note": "for seeker motes make the cast time .75 every second since it will shoot 2 homing arcane bolts. ",
+    "choice": "",
+    "done": "Seeker Motes fires one homing mote every 0.75 s, two from Tier I on (to different foes), a third from the Arcane Familiar; your Forking Beam and Arcane Familiar built too."
+   },
+   {
+    "when": "2026-11-29 07:45",
+    "where": "doc: Armour (destruction)",
+    "note": "make the color a light blue",
+    "choice": "",
+    "done": "The Destruction set's sheen is now light blue (in game)."
+   },
+   {
+    "when": "2026-11-29 07:45",
+    "where": "doc: Armour (spellsword)",
+    "note": "change the color of the armor and look to dark blue ",
+    "choice": "",
+    "done": "The Spellsword set is recoloured dark blue, armour and sheen both (your answer: \"Armour and its sheen\")."
+   },
+   {
+    "when": "2026-11-29 07:24",
+    "where": "doc: Weapons > Class weapons, model (destruction)",
+    "note": "Our model looks see through make sure every weapon model we make are solid objects not hollow half made designs. I also think the textures are too shiny. ",
+    "choice": "",
+    "done": "Every model of ours is now closed solid (every open edge capped) and the steel less shiny, in the game and the previews."
+   },
+   {
+    "when": "2026-11-29 07:29",
+    "where": "doc: Weapons > Class weapons, model (spellsword)",
+    "note": "Our model looks see through make sure every weapon model we make are solid objects not hollow half made designs. I also think the textures are too shiny. ",
+    "choice": "",
+    "done": "Every model of ours is now closed solid (every open edge capped) and the steel less shiny, in the game and the previews."
+   },
+   {
+    "when": "2026-11-29 07:17",
+    "where": "doc: Weapons > Class weapons, model (summoner)",
+    "note": "Our model looks see through make sure every weapon model we make are solid objects not hollow half made designs. I also think the textures are too shiny. ",
+    "choice": "",
+    "done": "Every model of ours is now closed solid (every open edge capped) and the steel less shiny, in the game and the previews."
+   },
+   {
+    "when": "2026-11-29 08:06",
+    "where": "doc: Weapons > Movesets (cw_wand)",
+    "note": "The animation should be pointing the wand in the direction its being fired like how it is now. ",
+    "choice": "",
+    "done": "Kept: the wand points where it fires. Saved with your pick; our own casting set is planned on it (Weapons > Movesets)."
+   },
+   {
+    "when": "2026-11-29 08:11",
+    "where": "doc: Weapons > Movesets (sk_staff)",
+    "note": "The animation should be pointing the staff in the direction its being fired like how it is now. ",
+    "choice": "",
+    "done": "Kept: the staff points where it fires. Saved with your pick for our own casting set."
+   },
+   {
+    "when": "2026-11-29 08:09",
+    "where": "doc: Weapons > Movesets (wd_javelin)",
+    "note": "this will have its current throw animation that we already made not a staff cast",
+    "choice": "",
+    "done": "Kept: the Javelin keeps the throw we made, not a staff cast."
+   },
+   {
+    "when": "2026-11-29 08:09",
+    "where": "doc: Weapons > Movesets (wd_mutagen)",
+    "note": "The animation should be pointing the staff in the direction its being fired like how it is now. ",
+    "choice": "",
+    "done": "Kept: the staff points where it fires. Saved with your pick for our own casting set."
+   },
+   {
+    "when": "2026-11-29 08:08",
+    "where": "doc: Weapons > Movesets (wd_soulcaller)",
+    "note": "The animation should be pointing the staff in the direction its being fired like how it is now. ",
+    "choice": "",
+    "done": "Kept: the staff points where it fires. Saved with your pick for our own casting set."
+   },
+   {
+    "when": "2026-11-29 08:26",
+    "where": "doc: Lore > Puzzles (Dawnstar)",
+    "note": "make it 6 candles ",
+    "choice": "",
+    "done": "Six candles, written into the design. The puzzles are optional with a reward (your answer); the reward is a question in Now > Decisions."
+   },
+   {
+    "when": "2026-11-29 08:20",
+    "where": "doc: Lore > Puzzles (Riverwood)",
+    "note": "make them 15 kills to fill. ",
+    "choice": "",
+    "done": "15 kills to fill each chest, written into the design. The puzzles are optional with a reward; the reward is a question in Now > Decisions."
+   },
+   {
+    "when": "2026-11-29 07:13",
+    "where": "doc: Weapons > Class weapons, tier looks (alchemist)",
+    "note": "The shadow flame effect on the blade looks worse than it did that last build. The shadow flame effect should look like real purple fire not pulses or waves of flames going down the blade. Alchemists smoke looks almost identical to shadow flame the weapon looks should be more unique instead. ",
+    "choice": "",
+    "done": "Shadowflame is now real fire: Skyrim's own filmed flames in violet standing up all along the blade, no waves (game and doc). Alchemist's Smoke made more its own: a question in Now > Decisions."
+   },
+   {
+    "when": "2026-11-29 07:24",
+    "where": "doc: Weapons > Class weapons, tier looks (destruction)",
+    "note": "can you make a triple elemental verion like frost fire and lightning intertwined?",
+    "choice": "",
+    "done": "Added as a sixth look for the Carian Wand, the Elemental Trinity (fire, frost and lightning together): your Destruction look stays o1 until you pick it."
+   },
+   {
+    "when": "2026-11-29 07:19",
+    "where": "doc: Weapons > Class weapons, tier looks (summoner)",
+    "note": "The weapon looks are too shapey It just looks like a bunch of circles when It should be more high quality 4k particles with lighting effects. ",
+    "choice": "",
+    "done": "Sunfire is now real fire (Skyrim's filmed flames in gold) with its own light on the steel in the doc; a real light in game is a question in Now > Decisions."
+   },
+   {
+    "when": "2026-11-29 08:13",
+    "where": "doc: In-game UI (compass)",
+    "note": "make sure all the skyrim map icons show on the compass as well. It should show my mods structures and skyrims base.",
+    "choice": "",
+    "done": "Your clarification taken: every map icon (Skyrim's and ours) shows on the compass once that place is discovered. Not built yet: next build (in Now > Waiting on me, with what it needs)."
+   },
+   {
+    "when": "2026-11-29 08:15",
+    "where": "doc: In-game UI (death)",
+    "note": "Make it say \"Press Any Key To Continue\"",
+    "choice": "",
+    "done": "The death screen now says \"Press Any Key To Continue\" (game and doc)."
+   },
+   {
+    "when": "2026-11-29 08:16",
+    "where": "doc: In-game UI (inv_new)",
+    "note": "the model needs to be centered and if the weapon has animations it should show the animations. ",
+    "choice": "",
+    "done": "Not built yet: next build (in Now > Waiting on me, with what it needs). A question on the animations is in Now > Decisions."
+   },
+   {
+    "when": "2026-11-29 08:17",
+    "where": "doc: In-game UI (j_quests)",
+    "note": "make the lines in between the quests white",
+    "choice": "",
+    "done": "The lines between quests are white (game and doc)."
+   },
+   {
+    "when": "2026-11-29 08:16",
+    "where": "doc: In-game UI (mag_new)",
+    "note": "the magic model previews needs to look like the base skyrim element inventory models. ",
+    "choice": "",
+    "done": "Not built yet: next build (in Now > Waiting on me, with what it needs)."
+   },
+   {
+    "when": "2026-11-29 08:18",
+    "where": "doc: In-game UI (tab_new)",
+    "note": "make the icons for each category animated that makes sense for the menu like the magic tab should have a magical high quality animatio. ",
+    "choice": "",
+    "done": "Not built yet: next build (in Now > Waiting on me, with what it needs)."
+   },
+   {
+    "when": "2026-11-29 07:37",
+    "where": "doc: Weapons > Wonders (soulcaller)",
+    "note": "Our model looks see through make sure every weapon model we make are solid objects not hollow half made designs. I also think the textures are too shiny. ",
+    "choice": "",
+    "done": "Every model of ours is now closed solid (every open edge capped) and the steel less shiny, in the game and the previews."
+   }
+  ]
+ },
+ {
   "build": "Your doc, Nov 29 night (on build 75c6d96)",
   "date": "2026-11-29",
   "notes": [
