@@ -454,7 +454,7 @@ OLD.update({'ui_compass2': 'Remade as "Compass: N, E, S, W only" (Nov 29).', 'ui
             'cw_tierlooks': 'Remade as "Tiers told apart at a glance" (Nov 29).', 'cw_layers': 'Remade as "Tiers told apart at a glance" (Nov 29).', 'tb_lineup': 'The lineup since: claws out, the Storm roll.'})
 for _i in ('ui_compass2', 'ui_uses', 'ui_quests2', 'cw_tierlooks', 'cw_layers'): U(_i, old=OLD[_i])
 # ---- (Nov 29 night, your doc: the abilities, the real movesets, the Storm, the altar's hand, the Dragonborn Cloak)
-NB6 = '__NB6__'
+NB6 = 'd027ec3'
 F('cw_moves6', 'classes', 'Six moves per tier, each in the weapon\'s own element', 'ready', 'Your note: more abilities for each weapon, unique to it and in its own element - the shadowflame scythe all shadowflame. Every class weapon now has 6 designs for each of Light, Heavy and Special (its 3 and 3 new), all its own. The ones you picked are what the game does, with each tier\'s card saying so.',
   how='Play each class; read the weapon\'s card in the inventory at each tier.', look='The card names the move the game plays at that tier (Summoner: Radiant Strike, Pillar of Dawn, Ancestor\'s Guard; Battle-mage: Glintstone Bolt, Arcane Ray, Starfall; Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher\'s Edge; Spellsword: Spellthrust, Spell Pillar, Elemental Wake). The Battle-mage\'s card names the Elder Wand.', since=NB6)
 F('tb_moves3', 'tablet', 'Three designs for each Tablet weapon\'s moves', 'idea', 'Your note: each Tablet weapon with 3 abilities for its light and heavy, or however it works (throwables: the throw and what it does after; the shield: block and bash). The first is what it does today. Pick in Tablet lineup > Each weapon\'s moves; the picks get built.', since=NB6)

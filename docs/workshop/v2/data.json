@@ -1883,7 +1883,7 @@
    "how": "Play each class; read the weapon's card in the inventory at each tier.",
    "look": "The card names the move the game plays at that tier (Summoner: Radiant Strike, Pillar of Dawn, Ancestor's Guard; Battle-mage: Glintstone Bolt, Arcane Ray, Starfall; Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher's Edge; Spellsword: Spellthrust, Spell Pillar, Elemental Wake). The Battle-mage's card names the Elder Wand.",
    "note": "",
-   "since": "__NB6__"
+   "since": "d027ec3"
   },
   {
    "id": "tb_moves3",
@@ -1894,7 +1894,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "__NB6__"
+   "since": "d027ec3"
   },
   {
    "id": "mv_real",
@@ -1905,7 +1905,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "__NB6__"
+   "since": "d027ec3"
   },
   {
    "id": "tb_storm3",
@@ -1916,7 +1916,7 @@
    "how": "Turn the Tablet at night a few times, for each rarity if you can; once, leave the weapon there.",
    "look": "A dim storm whose one colour drifts blue to purple to gold and ends on the rarity won; the weapon breathing softly; left alone, it slowly fades after 10 s.",
    "note": "",
-   "since": "__NB6__"
+   "since": "d027ec3"
   },
   {
    "id": "alt_hand",
@@ -1927,7 +1927,7 @@
    "how": "Beat a city's Dragon Priest; once the night ends, walk to its Echo Altar and Activate it.",
    "look": "\"LAY A HAND ON ... ECHO ALTAR TO FREE IT\"; Activate kneels you at the altar, then the charge, the burst and the runes. In a party, a friend can do it too.",
    "note": "",
-   "since": "__NB6__"
+   "since": "d027ec3"
   },
   {
    "id": "lt_cloak",
@@ -1938,7 +1938,7 @@
    "how": "Open the inventory: equip and unequip the Dragonborn Cloak, in first and third person, at night.",
    "look": "Embers round you in third person, a warm light round you; nothing over your eyes in first person; dark when taken off.",
    "note": "",
-   "since": "__NB6__"
+   "since": "d027ec3"
   },
   {
    "id": "ui_statbars",
@@ -1949,7 +1949,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "__NB6__"
+   "since": "d027ec3"
   },
   {
    "id": "pz_bo3",
@@ -1960,7 +1960,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "__NB6__"
+   "since": "d027ec3"
   }
  ],
  "decisions": [
@@ -2558,7 +2558,7 @@
   }
  ],
  "latest": {
-  "build": "__NB6__",
+  "build": "d027ec3",
   "when": "Nov 29, your doc notes",
   "title": "Your doc notes: six moves per tier, the real movesets, the Storm, the altar's hand, the Dragonborn Cloak",
   "changes": [
@@ -2617,6 +2617,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "d027ec3",
+   "when": "2026-11-29 02:00",
+   "what": "Your doc of Nov 29 night: a hand on the Echo Altar frees the city, the Storm dimmer with its colour climbing to the rarity rolled, the Dragonborn Cloak, six moves per tier, real movesets"
+  },
   {
    "sha": "75c6d96",
    "when": "2026-11-28 23:39",
