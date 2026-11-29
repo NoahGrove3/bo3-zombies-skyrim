@@ -1124,5 +1124,39 @@
     "done": "Saved as final; the wand, rapier and staff rebuilt as ours."
    }
   ]
+ },
+ {
+  "build": "Your answers in chat, Nov 28 night - built as NEXTSHA3",
+  "date": "2026-11-28",
+  "notes": [
+   {
+    "when": "2026-11-28 19:15",
+    "where": "chat: the quest list",
+    "note": "B: ember rule",
+    "choice": "pick",
+    "done": "A slim gold rule down the left of each quest, no oval."
+   },
+   {
+    "when": "2026-11-28 19:15",
+    "where": "chat: required mods",
+    "note": "Paragliding, creature mods, spell mods. Can we make our own moveset mod for our weapons instead of using animated armory?",
+    "choice": "pick",
+    "done": "Those stay required; Animated Armoury optional; the moveset answered in chat with the ways it can be done."
+   },
+   {
+    "when": "2026-11-28 19:15",
+    "where": "chat: next models",
+    "note": "Tablet claws, pike, rapier; Soulcaller's staff; class swords at the hip. I think we could make them look even better when we remake all the weapon models as well as more unique weapons since we won't rely on weapon mods anymore",
+    "choice": "pick",
+    "done": "Frostmourn, Wyrmspine, the Soulcaller's Staff and the four hip swords rebuilt from Skyrim's own; the claws wait on the moveset."
+   },
+   {
+    "when": "2026-11-28 19:15",
+    "where": "chat: combat",
+    "note": "Slow-mo last kill, weapon trails",
+    "choice": "pick",
+    "done": "The last kill two seconds at a fifth, the view drawn in; trails in the weapon's colour."
+   }
+  ]
  }
 ]

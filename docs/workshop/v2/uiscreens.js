@@ -91,6 +91,8 @@ const MHINTS = list => '';
 // the HUD of a night, as it stands (every night screen starts from it)
 // (Noah, Nov 28: "I also want the quest border to look a lot cleaner than just a gradient black oval" - "Show me previews first")
 UIP.questsB = (variant, list) => `<div class="c-quests qb qb-${variant}">${list.map(([t, l]) => `<div class="q"><b>${t}</b><span>${l}</span></div>`).join('')}</div>`;
+// (Noah, Nov 28: his pick B) every HUD's quest list wears the gold rule now
+UIP.quests = list => UIP.questsB('b', list);
 const QB_LIST = [['BEFORE THE STORM', 'Talk to the Jarl of Whiterun'], ['THE CURSE OF RIVERWOOD', 'Slay the Undead  12 / 25']];
 // (Noah, Nov 28: "Build ours now") our own journal over the Esc menu: QUESTS, STATS, SYSTEM
 UIP.journal = tab => `<div class="c-journal"><div class="jt">${['QUESTS', 'STATS', 'SYSTEM'].map(t => `<span class="${t === tab ? 'on' : ''}">${t}</span>`).join('')}</div>${tab === 'QUESTS'
