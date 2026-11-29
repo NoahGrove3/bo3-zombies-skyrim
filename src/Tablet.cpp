@@ -2037,9 +2037,15 @@ namespace coa::Tablet
 			auto* s = f ? f->As<RE::TESObjectWEAP>() : nullptr;
 			auto* w = Forms::Ours(d.form) ? Forms::Ours(d.form)->As<RE::TESObjectWEAP>() : nullptr;
 			if (!s || !w) { logger::warn("tablet: {} can't wear {:06X} of {} - is the mod installed?", d.label, d.look, d.lookPlugin); continue; }
+			// (Noah, Nov 28: "all the models for our weapons to be made from us") a weapon with our own model keeps it - the other mod's
+			// weapon lends only how it's held and swung, its reach and its sounds
+			const std::string own = w->GetModel() ? w->GetModel() : "";
+			auto* ownFirst = w->firstPersonModelObject;
+			const bool ours = own.size() > 23 && _strnicmp(own.c_str(), "CurseOfAlduin\\classweap", 23) == 0;
 			Classes::AdoptLook(w, s);
+			if (ours) w->SetModel(own.c_str()), w->firstPersonModelObject = ownFirst;
 			// (Noah: "the wandering star weapon should be a wand") Fulcimentum's wood wand, held and cast as a wand (its held cast: TickStarWand)
-			if (auto* show = Forms::Ours(d.show) ? Forms::Ours(d.show)->As<RE::TESObjectSTAT>() : nullptr) show->SetModel(s->GetModel());
+			if (auto* show = Forms::Ours(d.show) ? Forms::Ours(d.show)->As<RE::TESObjectSTAT>() : nullptr) show->SetModel(ours ? own.c_str() : s->GetModel());
 			logger::info("tablet: the {} takes the look of {}", d.label, s->GetName());
 		}
 	}

@@ -94,7 +94,7 @@
    "grade": "battered",
    "type": "greatsword",
    "uses": 30,
-   "model": "weapons\\NewArmoury\\Pikes\\DragonBonePike.nif",
+   "model": "CurseOfAlduin\\classweap\\wyrmspine.nif",
    "power": "A pike. Thrusts pierce 2 more of the dead in a line. Heavy: a shockwave that staggers the dead within 8 m.",
    "owner": "Carved from the spine of the first dragon Alduin raised.",
    "look": {
@@ -190,7 +190,7 @@
    "grade": "worn",
    "type": "dagger",
    "uses": 100,
-   "model": "weapons\\NewArmoury\\Rapier\\StahlrimRapier.nif",
+   "model": "CurseOfAlduin\\classweap\\frostmourn.nif",
    "power": "A rapier. Thrusts slow the dead. Heavy: freezes a ring of the dead around you.",
    "owner": "Brought from Solstheim by a duellist of Raven Rock.",
    "look": {

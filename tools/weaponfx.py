@@ -57,11 +57,11 @@ WEAPONS = {
     'tab_gravebell':     ('CurseOfAlduin\\tablet\\gravebell.nif', ['Bronze:3'], None, 'o1', 'white'),
     'tab_talons':        ('weapons\\NewArmoury\\Fists\\DBClaw.nif', ['DBClaw_MTL_B'], None, 'o1', 'red'),
     'tab_riverstone':    ('weapons\\NewArmoury\\Halberds\\NordicHalberd.nif', ['NordicPikeShaft', 'NordicPikeTip'], (70, 999), 'o1', 'green'),
-    'tab_wyrmspine':     ('weapons\\NewArmoury\\Pikes\\DragonbonePike.nif', ['DragonbonePikeTip'], None, 'o1', 'fear'),
+    'tab_wyrmspine':     ('CurseOfAlduin\\classweap\\wyrmspine.nif', ['Blade'], None, 'o1', 'fear'),   # (Nov 28: ours - tools/classweapons.py)
     'tab_lanternwick':   ('weapons\\NewArmoury\\QuarterStaffs\\StalhrimStaff.nif', ['StahlrimStaffBlade'], [(42, 999), (-999, -30)], 'o3', 'iceblue'),
     'tab_cinderclaws':   ('weapons\\NewArmoury\\Fists\\DaedricClaw.nif', ['DaedricClaws_MTL_B'], None, 'o3', 'orange'),   # (Noah's pick, workshop 2b2b079)
     'tab_eclipse':       ('weapons\\NewArmoury\\Pikes\\GlassPike.nif', ['GlassPikeTip'], None, 'o1', 'moon'),
-    'tab_frostmourn':    ('weapons\\NewArmoury\\Rapier\\StahlrimRapier.nif', ['StahlrimRapier:18'], (9.5, 999), 'o2', 'iceblue'),
+    'tab_frostmourn':    ('CurseOfAlduin\\classweap\\frostmourn.nif', ['Blade'], None, 'o2', 'iceblue'),   # (Nov 28: ours)
     'tab_silverscythe':  ('CurseOfAlduin\\reapers\\silver.nif', ['Blade'], None, 'o2', 'moon'),   # (Noah's pick, workshop 2b2b079)
     'tab_bonereaper':    ('CurseOfAlduin\\reapers\\Skeleton.nif', ['Blade'], None, 'o1', 'green'),
     'tab_wyrmtooth':     ('CurseOfAlduin\\reapers\\dragonTeeth.nif', ['Blade'], None, 'o1', 'green'),
@@ -75,7 +75,7 @@ WEAPONS = {
     'flaskweap_philosopher': ('CurseOfAlduin\\alchemist\\mutagen_staff_qs.nif', ['Brass:1', 'Orbglass:4'], (70, 99), 'o4+o1', 'poison'),   # (Nov 27 final: Transmutation Runes + Living Mutagen)
     # (Noah, Nov 27: "the effect change on the mutagen staff where its on the head needs to also be done on the other staffs like the
     # soulcallers staff") the very top of its glass head only
-    'soulcaller':        ('SSS\\GlassStaff.nif', ['1stPersonGlassMace:0'], (47, 99), 'o3+o5', 'white'),   # (Nov 27 final: Spectral Mist + Soul Fire)   # (doc WSKjuLEJ: o2 white)
+    'soulcaller':        ('CurseOfAlduin\\classweap\\soulcaller.nif', ['Gem', 'Staff'], (30, 99), 'o3+o5', 'white'),   # (Nov 28: ours - a Dragon Priest's staff, a soul gem in its claws)   # (Nov 27 final: Spectral Mist + Soul Fire)   # (doc WSKjuLEJ: o2 white)
     'javelin':           ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o5', 'orange'),   # (Nov 27 final: Elemental Edge + Dragonfire)
     # (Noah, Nov 27: "I want the javelins look effect to change depending on which element is being held in the other hand like the
     # spellsword") its look in each element of the spell in your other hand (src/WeaponFx.cpp picks by it)

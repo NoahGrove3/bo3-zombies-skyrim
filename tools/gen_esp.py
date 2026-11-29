@@ -324,7 +324,7 @@ for w in S['tablet']['rows']:
         elif name == 'KWDA': b = struct.pack(f'<{len(kws)}I', *kws)
         elif name == 'DESC': b = z(desc)
         elif name == 'WNAM':
-            if not (w.get('model') and not w.get('look')): continue
+            if not (w.get('model') and (not w.get('look') or w['model'].lower().startswith('curseofalduin\\classweap'))): continue
             b = struct.pack('<I', fid('STAT', '1st_tab_' + w['id']))   # (its first-person model: the item menu shows it by this)
         elif name == 'DATA': b = struct.pack('<IfH', 0, wt, 0 if w['type'] == 'throw' else 20)
         elif name == 'DNAM':

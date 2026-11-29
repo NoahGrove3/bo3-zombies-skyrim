@@ -162,7 +162,7 @@ POWERUPS = [('instakill', 'FF3030'), ('double', 'FFD040'), ('kaboom', 'FF8A20'),
 
 # (Noah, 2026-11-25: our own scythes, built from Skyrim's own weapons - tools/scythes.py; the glass one is still Battle Scythe's)
 def scythe_model(n): return ('CurseOfAlduin\\scythes\\' if n == 'glass' else 'CurseOfAlduin\\reapers\\') + n + '.nif'
-CLASS_WEAPONS = ['rapier', 'wand', 'staff']
+CLASS_WEAPONS = ['rapier', 'wand', 'staff', 'soulcaller']
 SCYTHES = ['forsworn', 'falmer', 'dwarven', 'glass', 'dragonpriest', 'silver', 'Skeleton', 'dragonTeeth', 'vampire', 'daedric']
 
 
@@ -210,7 +210,7 @@ def dressing(S):
     # (Noah: "The scythes still don't have an inventory model same goes for the gravebell mace") the item menu shows a weapon by its
     # first-person model: the donated weapons wearing their own model, and every scythe, get one (the same model)
     for w in S['tablet']['rows']:
-        if w['type'] not in ('book', 'shield') and w.get('model') and not w.get('look'):
+        if w['type'] not in ('book', 'shield') and w.get('model') and (not w.get('look') or w['model'].lower().startswith('curseofalduin\\classweap')):   # (Nov 28: our own models over the ones they wore)
             records[('STAT', '1st_tab_' + w['id'])] = {'model': w['model'], 'color': '', 'radius': 0}
     for n in SCYTHES:
         records[('STAT', '1st_scythe_' + n.lower())] = {'model': scythe_model(n), 'color': '', 'radius': 0}

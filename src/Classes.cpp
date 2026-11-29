@@ -924,9 +924,12 @@ namespace coa::Classes
 			soul = true;
 			auto* sc = Soulcaller();
 			auto* gf = Lookup(0x000808, "Fulcimentum - More Staves and Wands of Skyrim.esp");
-			if (auto* gs = gf ? gf->As<RE::TESObjectWEAP>() : nullptr; sc && gs) {
+			// (Noah, Nov 28: "all the models for our weapons to be made from us") our own model - a Dragon Priest's staff, a soul gem in its
+			// claws (tools/classweapons.py); Fulcimentum's swings and sounds lent only while it is installed
+			if (sc) {
 				auto* keep = sc->formEnchanting;
-				AdoptLook(sc, gs);
+				auto* gs = gf ? gf->As<RE::TESObjectWEAP>() : nullptr;
+				OurLook(sc, "CurseOfAlduin\\classweap\\soulcaller.nif", gen::kCwFirstSoul, gs, RE::WEAPON_TYPE::kStaff, false);
 				sc->formEnchanting = keep, sc->amountofEnchantment = 0;
 			}
 			auto* mg = Magnus();

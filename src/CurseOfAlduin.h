@@ -478,6 +478,7 @@ namespace coa
 		RE::TESObjectWEAP* ClassWeapon(int a_cls);    // a class's weapon (0 Summoner .. 3 Spellsword)
 		int                SwordClass(const RE::TESForm* a_w);   // whose class sword (0 Summoner, 1 Destruction, 2 Alchemist, 3 Spellsword; -1 none)
 		bool                 AdoptLook(RE::TESObjectWEAP* a_w, const RE::TESObjectWEAP* a_src);   // an Animated Armoury weapon's look and feel on ours
+		bool                 OurLook(RE::TESObjectWEAP* a_w, const char* a_model, std::uint32_t a_first, RE::TESObjectWEAP* a_kin, RE::WEAPON_TYPE a_type, bool a_twoHands);   // our own model (its kin's swings lent while that mod is installed)
 		void                 NameSetPieces();   // the class sets' pieces named for their class ("Alchemist Set Hood")
 		bool                 AdoptTierLook(RE::TESObjectWEAP* a_w, int a_tier);   // a class weapon's material for its tier
 		void                 WhipEquipped(RE::Actor* a_a, bool a_left);   // a whip's chain told it's in hand

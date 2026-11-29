@@ -82,6 +82,9 @@ namespace coa::ArmorForge
 		int made = 0, kept = 0;
 		for (const char* m : { "silver", "stahlrim", "daedric", "nordic" }) {
 			const auto out = data / "Meshes" / "CurseOfAlduin" / "hipblades" / (std::string(m) + ".nif");
+			// (Noah, Nov 28: "all the models for our weapons to be made from us") our own ship in that folder now (tools/classweapons.py,
+			// from Skyrim's greatswords): one there is never overwritten; Light Greatswords' made only where none is
+			if (std::error_code ec0; std::filesystem::exists(out, ec0)) { ++kept; continue; }
 			const auto src = ReadGameFile(std::string("meshes\\Light Greatswords\\") + m + "\\LightGreatsword.nif");
 			if (src.empty()) { logger::warn("hip blades: Light Greatswords' {} sword not found - its class sword can't be made", m); continue; }
 			const auto nif = HipPrn(src);

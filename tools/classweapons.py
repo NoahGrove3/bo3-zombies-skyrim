@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'preview'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import scythes as SC   # (its mesh helpers: subdivide, keep, on_pole, normals)
 
-SRC = [pathlib.Path('/mnt/user-data/uploads/un_tmp/scy/meshes'), ROOT / 'build' / 'van27' / 'meshes']
+SRC = [pathlib.Path('/mnt/user-data/uploads/un_tmp/scy/meshes'), ROOT / 'build' / 'van27' / 'meshes', ROOT / 'build' / 'vanilla' / 'meshes']
 OUT = ROOT / 'build' / 'classweap'
 MESHDIR = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'classweap'
 GS = 'weapons/daedric/daedricgreatsword.nif'
@@ -31,7 +31,14 @@ AXE = 'weapons/ebony/ebonybattleaxe.nif'
 
 TITLES = {'rapier': ("The Spellsword's Daedric Rapier", 'WeaponSword', "Built from Skyrim's Daedric Greatsword: a one-hand grip, its guard drawn in, the blade narrowed and drawn out (ours)"),
           'wand': ("The Battle-mage's Daedric Wand", 'WeaponStaff', "Built from Skyrim's Daedric Greatsword: its grip, its guard as the crown, the blade's point (ours)"),
-          'staff': ("The Summoner's Ebony Quarterstaff", 'WeaponBack', "Built from Skyrim's Ebony Battleaxe: its haft drawn out, its pommel capping both ends (ours)")}
+          'staff': ("The Summoner's Ebony Quarterstaff", 'WeaponBack', "Built from Skyrim's Ebony Battleaxe: its haft drawn out, its pommel capping both ends (ours)"),
+          'frostmourn': ("Frostmourn Rapier", 'WeaponSword', "The Tablet's: built from Skyrim's Silver Greatsword - a one-hand grip, the blade narrowed and drawn out (ours)"),
+          'wyrmspine': ("Wyrmspine", 'WeaponBack', "The Tablet's pike: the Dragonbone Battleaxe's haft drawn out, the Dragonbone Greatsword's guard as its collar and its point as the spearhead (ours)"),
+          'soulcaller': ("The Soulcaller's Staff", 'WeaponStaff', "The Summoner's wonder: a Dragon Priest's staff with a soul gem held in its claws (ours)"),
+          'hip_silver': ("Class sword: Silver", 'WeaponSword', "Skyrim's Silver Greatsword, its blade a little longer, worn at the hip (ours)"),
+          'hip_daedric': ("Class sword: Daedric", 'WeaponSword', "Skyrim's Daedric Greatsword, its blade a little longer, worn at the hip (ours)"),
+          'hip_nordic': ("Class sword: Ancient Nord", 'WeaponSword', "Skyrim's Ancient Nord Greatsword, its blade a little longer, worn at the hip (ours)"),
+          'hip_stahlrim': ("Class sword: Dragonbone", 'WeaponSword', "Skyrim's Dragonbone Greatsword, its blade a little longer, worn at the hip (ours)")}
 
 
 def load(rel):
@@ -53,22 +60,85 @@ def ramp(y, a, b):
     return x * x * (3 - 2 * x)
 
 
-def rapier():
-    sh = SC.subdivide(load(GS)[0], 3.0)
+def make_rapier(rel, G0, G1, kb=0.34, top_to=99.0):
+    sh = SC.subdivide(load(rel)[0], 3.0)
     V = sh['V'].copy(); y = V[:, 1]
-    G0, G1 = -8.0, 16.0              # (the greatsword's guard)
     # the grip: one hand's length (the pommel kept), a touch slimmer
     yg = np.where(y < G0, G0 + (y - G0) * 0.72, y)
-    # across: the guard drawn in to 75%, the blade to 34% (eased over the ricasso, no step), a little thinner through
-    kx = np.where(y < G0, 0.85, 0.75 + (0.34 - 0.75) * ramp(y, G1, G1 + 7))
+    # across: the guard drawn in to 75%, the blade to kb (eased over the ricasso, no step), a little thinner through
+    kx = np.where(y < G0, 0.85, 0.75 + (kb - 0.75) * ramp(y, G1, G1 + 7))
     kz = np.where(y < G0, 0.9, 0.95 + (0.7 - 0.95) * ramp(y, G1, G1 + 7))
-    # along: the blade drawn out to a rapier's reach (its point at 99, as the one it replaces)
+    # along: the blade drawn out to a rapier's reach (its point where the one it replaces has its own)
     top = y.max()
-    yb = np.where(y > G1, G1 + (y - G1) * (99.0 - G1) / (top - G1), yg)
+    yb = np.where(y > G1, G1 + (y - G1) * (top_to - G1) / (top - G1), yg)
     V = np.stack([V[:, 0] * kx, yb, V[:, 2] * kz], 1)
     blade = SC.keep(dict(sh, V=V), y > G1 - 0.5)
     hilt = SC.keep(dict(sh, V=V), y <= G1 + 0.5)
     return [dict(blade, role='Blade'), dict(hilt, role='Hilt')]
+
+
+def rapier(): return make_rapier(GS, -8.0, 16.0)
+def frostmourn(): return make_rapier('weapons/silver/silvergreatsword.nif', 0.0, 12.0, 0.55, 74.0)   # (the Tablet's Frostmourn Rapier, from the Silver Greatsword)
+
+
+def hipblade(rel, G1, stretch=1.07):
+    """(the class swords sheathed at the hip, Light Greatswords' until now - which are Skyrim's greatswords swung in one hand) a
+    greatsword as it is, its blade a little longer"""
+    out = []
+    for sh in load(rel):
+        V = sh['V'].copy(); y = V[:, 1]
+        V[:, 1] = np.where(y > G1, G1 + (y - G1) * stretch, y)
+        out.append(dict(sh, V=V, role='Blade' if True else 'Hilt'))
+    sh = SC.subdivide(out[0], 4.0) if len(out) == 1 else out[0]
+    y0 = load(rel)[0]['V'][:, 1]
+    blade = SC.keep(sh, sh['V'][:, 1] > G1 - 0.5)
+    hilt = SC.keep(sh, sh['V'][:, 1] <= G1 + 0.5)
+    return [dict(blade, role='Blade'), dict(hilt, role='Hilt')]
+
+
+def pike():
+    """(the Tablet's Wyrmspine) the Dragonbone Battleaxe's haft drawn out to a pike's reach, the Dragonbone Greatsword's guard as
+    its collar and the last 40 units of its blade as the spearhead"""
+    out = []
+    for sh in load('dlc01/weapons/dragonbone/battleaxe.nif'):   # (its haft: what stays within the pole's own width, as the staff's)
+        V0 = sh['V']
+        if not (V0[:, 1] < 0).any(): continue
+        r0 = np.percentile(np.abs(V0[V0[:, 1] < 0][:, 0]), 96)
+        k = SC.keep(sh, np.abs(V0[:, 0]) <= r0 * 1.35 + 0.4)
+        k = SC.on_pole(k, r0) if k is not None else None
+        if k is None: continue
+        k = SC.keep(k, k['V'][:, 1] < 1.0)   # (the plain haft below the head: the rest of it is inside the axe's head)
+        if k is None: continue
+        k = SC.subdivide(k, 6.0)
+        V = k['V'].copy(); y = V[:, 1]; y0, y1 = y.min(), y.max()
+        # (its foot as it is; the rest drawn out so the top comes to 100)
+        V[:, 1] = np.where(y < y0 + 12, -30.0 + (y - y0), -30.0 + 12 + (y - y0 - 12) * (98.0 - (-30.0 + 12)) / (y1 - y0 - 12))
+        out.append(dict(k, V=V, role='Pole'))
+    gs = SC.subdivide(load('dlc01/weapons/dragonbone/greatsword.nif')[0], 3.0)
+    gy = gs['V'][:, 1]
+    collar = SC.keep(gs, (gy > 3.0) & (gy < 14.0))
+    C = collar['V'].copy(); C[:, 1] = 96.0 + (C[:, 1] - 3.0) * 0.8; C[:, 0] *= 0.42; C[:, 2] *= 1.1
+    out.append(dict(collar, V=C, role='Pole'))
+    top = gy.max()
+    head = SC.keep(gs, gy > top - 42.0)
+    Hd = head['V'].copy(); Hd[:, 1] = 103.0 + (Hd[:, 1] - (top - 42.0)) * 0.95; Hd[:, 0] *= 0.62
+    out.append(dict(head, V=Hd, role='Blade'))
+    return out
+
+
+def soulcaller():
+    """(the Summoner's wonder, Fulcimentum's Glass Staff until now) a Dragon Priest's staff with a soul gem held in its claws"""
+    out = []
+    st = load('weapons/dragonpriest/dragonprieststaff.nif')[0]
+    V = st['V'].copy(); V[:, 1] = -61.6 + (V[:, 1] - V[:, 1].min()) * (124.6 / np.ptp(V[:, 1]))
+    out.append(dict(st, V=V, role='Staff'))
+    gem = load('clutter/soulgem/soulgempetty01.nif')[0]
+    G = gem['V'].copy()
+    G = np.stack([G[:, 0] - G[:, 0].mean(), G[:, 2] - G[:, 2].mean(), G[:, 1] - G[:, 1].mean()], 1) * 1.25   # (its long axis up the staff)
+    band = V[(V[:, 1] > 36) & (V[:, 1] < 56)]
+    G += np.array([(band[:, 0].min() + band[:, 0].max()) / 2 if len(band) else 0.0, 46.0, (band[:, 2].min() + band[:, 2].max()) / 2 if len(band) else 0.0])
+    out.append(dict(gem, V=G, T=np.asarray(gem['T'])[:, [0, 2, 1]], role='Gem'))   # (that turn mirrors it: wound the other way)
+    return out
 
 
 def wand():
@@ -134,7 +204,9 @@ def staff():
     return out
 
 
-BUILD = {'rapier': rapier, 'wand': wand, 'staff': staff}
+BUILD = {'rapier': rapier, 'wand': wand, 'staff': staff, 'frostmourn': frostmourn, 'wyrmspine': pike, 'soulcaller': soulcaller,
+         'hip_silver': lambda: hipblade('weapons/silver/silvergreatsword.nif', 12.0), 'hip_daedric': lambda: hipblade(GS, 16.0),
+         'hip_nordic': lambda: hipblade('weapons/draugr/draugrgreatsword.nif', 14.0), 'hip_stahlrim': lambda: hipblade('dlc01/weapons/dragonbone/greatsword.nif', 14.0)}
 
 
 def preview():
@@ -175,12 +247,12 @@ def preview():
 
 def sheet():
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    fig, axs = plt.subplots(1, 6, figsize=(18, 8))
+    fig, axs = plt.subplots(1, 2 * len(BUILD), figsize=(6 * len(BUILD), 8))
     for i, (k, f) in enumerate(BUILD.items()):
         for p in f():
             axs[2 * i].triplot(p['V'][:, 0], p['V'][:, 1], p['T'], lw=0.15)
             axs[2 * i + 1].triplot(p['V'][:, 2], p['V'][:, 1], p['T'], lw=0.15)
-        for a in axs[2 * i:2 * i + 2]: a.set_aspect('equal'); a.axhline(0, c='k', lw=.4); a.set_ylim(-60, 105)
+        for a in axs[2 * i:2 * i + 2]: a.set_aspect('equal'); a.axhline(0, c='k', lw=.4); a.set_ylim(-75, 150)
         axs[2 * i].set_title(k)
     OUT.mkdir(parents=True, exist_ok=True); plt.savefig(OUT / 'sheet.png', dpi=60)
 
@@ -212,7 +284,8 @@ def game():
             n = seen.get(role, 0); seen[role] = n + 1
             M.groups.append((role if n == 0 else f'{role}{n + 1}', m, np.vstack(e[0]), np.vstack(e[1]), np.vstack(e[2]), np.vstack(e[3])))
         obj = WORK / f'{k}.obj'; M.write_obj(obj)
-        nif = MESHDIR / f'{k}.nif'
+        nif = (MESHDIR.parent / 'hipblades' / f'{k[4:]}.nif') if k.startswith('hip_') else MESHDIR / f'{k}.nif'   # (the class swords: where their records look)
+        nif.parent.mkdir(parents=True, exist_ok=True)
         job = [f'in {obj}', f'out {nif}', 'scale 1', 'ground 0', 'origin 1', 'offset 0 0 0'] + [f'mat {a} {b}' for a, b in mats.items()]
         (WORK / f'{k}.job').write_text('\n'.join(job) + '\n')
         r = subprocess.run([str(TOOLS / 'modelconv'), str(WORK / f'{k}.job')], capture_output=True, text=True)
