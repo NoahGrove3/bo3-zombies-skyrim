@@ -1575,7 +1575,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "NEXTSHA4"
+   "since": "06f33da"
   },
   {
    "id": "cb_slide",
@@ -1586,7 +1586,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "NEXTSHA4"
+   "since": "06f33da"
   },
   {
    "id": "cb_close",
@@ -1597,7 +1597,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "NEXTSHA4"
+   "since": "06f33da"
   },
   {
    "id": "cw_ours",
@@ -1707,7 +1707,7 @@
    "how": "Sprint backwards and sideways; slide, jump, land sliding; tap Left Ctrl and the pad's sprint.",
    "look": "No roll anywhere; the sprint and slide as before.",
    "note": "",
-   "since": "NEXTSHA4"
+   "since": "06f33da"
   }
  ],
  "decisions": [
@@ -7551,7 +7551,7 @@
    ]
   },
   {
-   "build": "Your note of Nov 28, 20:16 - built as NEXTSHA4",
+   "build": "Your note of Nov 28, 20:16 - built as 06f33da",
    "date": "2026-11-28",
    "notes": [
     {
