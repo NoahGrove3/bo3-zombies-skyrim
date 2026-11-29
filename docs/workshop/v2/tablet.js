@@ -38,7 +38,7 @@ function rollView(cv, kind, pool) {
     for (const w of W) { w.visible = false; scene.add(w); }
     for (const g of G) { g.visible = false; scene.add(g); }
     winner = W[W.length - 1];
-    P = Particles({ el: 'arcane', cap: 900, c: R.c, gain: 2.6, grav: [0, kind === 'storm' ? 90 : 20, 0], turb: kind === 'storm' ? 90 : 25, psz: 3 }); scene.add(P);
+    P = Particles({ el: 'arcane', cap: 900, c: R.c, gain: kind === 'storm' ? 1.3 : 2.6, grav: [0, kind === 'storm' ? 90 : 20, 0], turb: kind === 'storm' ? 90 : 25, psz: 3 }); scene.add(P);
     vols = [];
     const vol = (o, f) => { const x = Volume(Object.assign({ el: 'arcane' }, o)); x.u.c0.value = v3c(R.c[0]); x.u.c1.value = v3c(R.c[1]); x.u.c2.value = v3c(R.c[2]); scene.add(x); vols.push({ x, f }); return x; };
     if (kind === 'reel') {
@@ -52,15 +52,21 @@ function rollView(cv, kind, pool) {
       disc = RuneDisc('arcane', 170); disc.u.c1.value = v3c(R.c[1]); disc.u.c2.value = v3c(R.c[2]); scene.add(disc);
       for (let i = 0; i < 400; i++) { const a = Math.random() * 6.283; P.add1([Math.cos(a) * 150, 6, Math.sin(a) * 150], [0, 70 + Math.random() * 90, 0], Math.random() * 4.6, 1, 2.5, .5, .2, 0); }
     } else {   // storm
-      vol({ shape: 1, sp: [.55, .9, 0, 0], dens: 5, cut: .2, swirl: 2.2, rise: 1.8 }, (x, t) => { x.position.set(0, top + 120, 0); x.scale.set(110 * (1 - .7 * env(t, 3, 3.6, 9, 9)), 140, 110 * (1 - .7 * env(t, 3, 3.6, 9, 9))); x.u.life.value = env(t, 0, .4, 3.2, 3.7); });
-      vol({ shape: 0, sp: [.9, 0, 0, 0], dens: 12, cut: .05 }, (x, t) => { x.position.set(0, top + 60, 0); const s = 20 + 90 * ease((t - 3.3) / .4); x.scale.set(s, s, s); x.u.life.value = env(t, 3.3, 3.35, 3.5, 4); });
+      vol({ shape: 1, sp: [.55, .9, 0, 0], dens: 3, cut: .2, swirl: 2.2, rise: 1.8, gain: .55 }, (x, t) => { x.position.set(0, top + 120, 0); x.scale.set(110 * (1 - .7 * env(t, 3, 3.6, 9, 9)), 140, 110 * (1 - .7 * env(t, 3, 3.6, 9, 9))); x.u.life.value = env(t, 0, .4, 3.2, 3.7) * .7; });
+      vol({ shape: 0, sp: [.9, 0, 0, 0], dens: 6, cut: .05, gain: .6 }, (x, t) => { x.position.set(0, top + 60, 0); const s = 20 + 70 * ease((t - 3.3) / .4); x.scale.set(s, s, s); x.u.life.value = env(t, 3.3, 3.35, 3.5, 4) * .6; });
       for (let i = 0; i < 700; i++) { const a = Math.random() * 6.283, r = 30 + Math.random() * 90; P.add1([Math.cos(a) * r, top - 20, Math.sin(a) * r], [-Math.sin(a) * 260, 90 + Math.random() * 160, Math.cos(a) * 260], Math.random() * 3.1, 1.1, 3, .8, .6, 0); }
     }
     v.ready = true;
   }
   v.setRarity = r => { rar = r; if (ALL.length) build(); };
-  const DUR = 5.2;
-  v.play({ g: new THREE.Group(), dur: DUR, lightAt: new THREE.Vector3(0, top + 40, 40), col: '#ffffff', f: () => {}, light: t => .4 + 1.6 * env(t, 3.2, 3.4, 4.6, 5.2) });
+  // (Noah, Nov 29, the Storm: "the brightness needs to be lower and the color of the aura should change based on the rarity rolled so it
+  // should slowly fade through blue purple gold until it fades to the color of the weapon rolled then lightly pulses when the weapon is
+  // ready to be picked up or slowly fades away after 10s") the storm's one colour: blue, slowly to purple, to gold, then the won one's
+  const mixc = (a, b, k) => { k = Math.max(0, Math.min(1, k)); k = k * k * (3 - 2 * k); const A = v3c(a), B = v3c(b); return A.lerp(B, k); };
+  const stormCol = (tt, i) => { const b = RARITY.rare.c[i], p = RARITY.epic.c[i], g = RARITY.legendary.c[i], w = RARITY[rar].c[i], k = tt / 3.3;
+    return k < .35 ? mixc(b, p, k / .35) : k < .7 ? mixc(p, g, (k - .35) / .35) : mixc(g, w, (k - .7) / .3); };
+  const DUR = kind === 'storm' ? 3.3 + 10 + 2.5 : 5.2;
+  v.play({ g: new THREE.Group(), dur: DUR, lightAt: new THREE.Vector3(0, top + 40, 40), col: '#ffffff', f: () => {}, light: t => kind === 'storm' ? (.25 + .5 * env(t, 0, .5, 3.0, 3.3) + (.55 + .15 * Math.sin(t * 2.4)) * env(t, 3.2, 3.6, 13.3, 15.8)) : .4 + 1.6 * env(t, 3.2, 3.4, 4.6, 5.2) });
   const base = v.tick;
   v.tick = t => {
     base(t);
@@ -84,14 +90,17 @@ function rollView(cv, kind, pool) {
         const A = (i - (W.length - 1)) / W.length * 6.283 + (14 - ang); w.position.set(Math.sin(A) * 150, top - 10, Math.cos(A) * 150); w.rotation.set(0, A, 0);
         if (i === W.length - 1 && tt > 3.5) { const k = ease((tt - 3.5) / .6); w.position.set(0, top - 10 + 40 * k, 150 * (1 - k)); w.rotation.set(0, spinY * k, 0); } });
     } else {
-      if (tt < 3.3) W.forEach((w, i) => { w.visible = true; const g = G[i]; g.visible = true; g.traverse(x => { if (x.isMesh) x.material.opacity = .3; }); const a = tt * (5 + i) + i * 1.05, r = 70 + 20 * Math.sin(tt * 3 + i), y = top + 40 + ((tt * 60 + i * 40) % 160); w.position.set(Math.cos(a) * r, y, Math.sin(a) * r); w.rotation.set(tt * (3 + i), tt * 2, tt * (2 + i * .5)); g.position.copy(w.position); g.rotation.copy(w.rotation); g.scale.copy(w.scale).multiplyScalar(1.05); });
-      else { winner.visible = true; winner.position.set(0, top + 60 + 5 * Math.sin(t * 2), 0); winner.rotation.set(0, spinY, 0); }
+      const sc = stormCol(Math.min(tt, 3.3), 1); for (const k of [0, 1, 2]) { const c = stormCol(Math.min(tt, 3.3), k); P.u['c' + k].value.copy(c); for (const { x } of vols) x.u['c' + k].value.copy(c); }
+      if (tt < 3.3 && winner.userData.s0) winner.scale.setScalar(winner.userData.s0);
+      if (tt < 3.3) W.forEach((w, i) => { w.visible = true; const g = G[i]; g.visible = true; g.traverse(x => { if (x.isMesh) { x.material.opacity = .18; x.material.color.copy(sc); } }); const a = tt * (5 + i) + i * 1.05, r = 70 + 20 * Math.sin(tt * 3 + i), y = top + 40 + ((tt * 60 + i * 40) % 160); w.position.set(Math.cos(a) * r, y, Math.sin(a) * r); w.rotation.set(tt * (3 + i), tt * 2, tt * (2 + i * .5)); g.position.copy(w.position); g.rotation.copy(w.rotation); g.scale.copy(w.scale).multiplyScalar(1.05); });
+      else { const fade = 1 - Math.max(0, Math.min(1, (tt - 13.3) / 2.5)); winner.visible = fade > .02; winner.position.set(0, top + 60 + 5 * Math.sin(t * 2) - 30 * (1 - fade), 0); winner.rotation.set(0, spinY, 0); winner.scale.setScalar(winner.userData.s0 || (winner.userData.s0 = winner.scale.x)); winner.scale.multiplyScalar(.3 + .7 * fade); }
     }
     // the winner wears its rarity's light once it shows (a ghost of light laid over it)
     if (tt >= 3.2 && winner.visible) { const g = G[G.length - 1]; g.visible = true; g.position.copy(winner.position); g.rotation.copy(winner.rotation); g.scale.copy(winner.scale).multiplyScalar(1.03);
-      g.traverse(x => { if (x.isMesh) x.material.opacity = .35 + .25 * Math.sin(t * 6); }); }
-    // the winner's rarity light round it once it shows
-    v.scene.children.forEach(c => { if (c.isPointLight) c.color.set(R.c[1]); });
+      const fade = kind === 'storm' ? 1 - Math.max(0, Math.min(1, (tt - 13.3) / 2.5)) : 1;
+      g.traverse(x => { if (x.isMesh) { x.material.opacity = kind === 'storm' ? (.18 + .08 * Math.sin(t * 2.4)) * fade : .35 + .25 * Math.sin(t * 6); if (kind === 'storm') x.material.color.set(R.c[1]); } }); }
+    // the winner's rarity light round it once it shows (the Storm's: its shifting colour while it rolls)
+    v.scene.children.forEach(c => { if (c.isPointLight) c.color.copy(kind === 'storm' ? stormCol(Math.min(tt, 3.3), 1) : v3c(R.c[1])); });
   };
   return v;
 }

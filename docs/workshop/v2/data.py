@@ -453,50 +453,78 @@ F('cw_elder', 'classes', 'The Elder Wand', 'ready', 'Your note: the Battle-mage\
 OLD.update({'ui_compass2': 'Remade as "Compass: N, E, S, W only" (Nov 29).', 'ui_uses': 'Remade as "The uses bar over the health bar" (Nov 29).', 'ui_quests2': 'Remade as "Quests: gold, centred, every description" (Nov 29).',
             'cw_tierlooks': 'Remade as "Tiers told apart at a glance" (Nov 29).', 'cw_layers': 'Remade as "Tiers told apart at a glance" (Nov 29).', 'tb_lineup': 'The lineup since: claws out, the Storm roll.'})
 for _i in ('ui_compass2', 'ui_uses', 'ui_quests2', 'cw_tierlooks', 'cw_layers'): U(_i, old=OLD[_i])
+# ---- (Nov 29 night, your doc: the abilities, the real movesets, the Storm, the altar's hand, the Dragonborn Cloak)
+NB6 = '__NB6__'
+F('cw_moves6', 'classes', 'Six moves per tier, each in the weapon\'s own element', 'ready', 'Your note: more abilities for each weapon, unique to it and in its own element - the shadowflame scythe all shadowflame. Every class weapon now has 6 designs for each of Light, Heavy and Special (its 3 and 3 new), all its own. The ones you picked are what the game does, with each tier\'s card saying so.',
+  how='Play each class; read the weapon\'s card in the inventory at each tier.', look='The card names the move the game plays at that tier (Summoner: Radiant Strike, Pillar of Dawn, Ancestor\'s Guard; Battle-mage: Glintstone Bolt, Arcane Ray, Starfall; Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher\'s Edge; Spellsword: Spellthrust, Spell Pillar, Elemental Wake). The Battle-mage\'s card names the Elder Wand.', since=NB6)
+F('tb_moves3', 'tablet', 'Three designs for each Tablet weapon\'s moves', 'idea', 'Your note: each Tablet weapon with 3 abilities for its light and heavy, or however it works (throwables: the throw and what it does after; the shield: block and bash). The first is what it does today. Pick in Tablet lineup > Each weapon\'s moves; the picks get built.', since=NB6)
+F('mv_real', 'classes', 'Movesets from the game\'s own animations', 'idea', 'Your note: the previews too fast, weightless and choppy. They now play the real attack animations from your install (Skyrim\'s own, Animated Armoury\'s, the casting set, the MCO sets), at their real speed and weight, each attack running into the next where the game allows. Pick one per weapon in Weapons > Movesets.', since=NB6)
+F('tb_storm3', 'tablet', 'The Storm: dimmer, its colour climbing to the rarity rolled', 'ready', 'Your note: the brightness lower; the aura fades slowly blue, purple, gold, then settles on the rarity rolled; the won weapon pulses lightly while it waits, and fades slowly after 10 s.',
+  how='Turn the Tablet at night a few times, for each rarity if you can; once, leave the weapon there.', look='A dim storm whose one colour drifts blue to purple to gold and ends on the rarity won; the weapon breathing softly; left alone, it slowly fades after 10 s.', since=NB6)
+F('alt_hand', 'altars', 'Lay a hand on the altar to free the city', 'ready', 'Your note: after the Dragon Priest falls (the trials done before him), the city is freed when any of you lays a hand on its Echo Altar: you kneel, then the freeing plays as it does now.',
+  how='Beat a city\'s Dragon Priest; once the night ends, walk to its Echo Altar and Activate it.', look='"LAY A HAND ON ... ECHO ALTAR TO FREE IT"; Activate kneels you at the altar, then the charge, the burst and the runes. In a party, a friend can do it too.', since=NB6)
+F('lt_cloak', 'world', 'The Dragonborn Cloak', 'ready', 'Your note: the Light Orb replaced by the Dragonborn Cloak - fire-embers drifting up round you from your feet to your shoulders, sparse, never in front of your eyes - an item you equip and unequip; worn it lights 15 m in ember-warm light.',
+  how='Open the inventory: equip and unequip the Dragonborn Cloak, in first and third person, at night.', look='Embers round you in third person, a warm light round you; nothing over your eyes in first person; dark when taken off.', since=NB6)
+F('ui_statbars', 'hud', 'The stat bars: three designs', 'idea', 'Your note: three well-made designs for health, magicka and stamina with the shout part of the same box, like now. Pick one in In-game UI > Every screen ("Stat bars").', since=NB6)
+F('pz_bo3', 'altars', 'A BO3-style puzzle for each city', 'idea', 'Your note on every city: a third option for each that feels like BO3 Zombies - soul chests, stone dragons to feed, hidden ravens to shoot, a flame to defend and more. Pick in Lore > The puzzle trials.', since=NB6)
+OLD.update({'tb_storm2': 'Remade as "The Storm: dimmer, its colour climbing to the rarity rolled" (Nov 29).'})
+U('tb_storm2', old=OLD['tb_storm2'])
 # (choices waiting on the other tabs - Noah, Nov 28: "easy for me to find what choices I need to make") each a link there
 WAITING = [
-    dict(tab='weapons', sub='classes', where='Weapons > Class weapons', what='Each class weapon\'s tier ladder', about='Your note made them less busy and clearer: Base, I, II, III and Legendary side by side, three looks per weapon - pick a row for each of the four.'),
-    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, 3. Its own moves', what='36 new elemental moves', about='Three more for every Light, Heavy and Special, each bringing another element - watch them and Use any you want instead.'),
-    dict(tab='weapons', sub='light', where='Weapons > Light source', what='Your light: five to pick from', about='Hip Lantern, Ember Wisp, Soul Cage, Rune Brand or Shrine Censer, in place of the Light Orb.'),
-    dict(tab='weapons', sub='movesets', where='Weapons > Movesets', what='Freeing an altar, and how every weapon fights', about='Four ways to free an altar; two or three fighting styles for every class weapon, Tablet weapon, wonder and Skyrim weapon.'),
-    dict(tab='lore', sub='', where='Lore > The puzzle trials', what='A puzzle for each Echo Altar', about='Two designs for each of the ten cities, nothing to kill: pick one each.'),
+    dict(tab='weapons', sub='classes', where='Weapons > Class weapons, 3. Its own moves', what='Six moves per tier, all in its own element', about='The 3 off-element extras are replaced by 3 new ones in each weapon\'s own element. Watch them and Use any you want.'),
+    dict(tab='weapons', sub='tablet', where='Weapons > Tablet lineup, Each weapon\'s moves', what='Three designs for each Tablet weapon\'s two moves', about='All 16 in the lineup: light and heavy, or throw and after, block and bash. The first is today\'s.'),
+    dict(tab='weapons', sub='movesets', where='Weapons > Movesets', what='How every weapon fights, with the game\'s own animations', about='Real speed and weight now. Pick one set per weapon.'),
+    dict(tab='ui', sub='screens', where='In-game UI > Every screen', what='The stat bars: three designs', about='Health, magicka and stamina with the shout in the same box. Pick one.'),
+    dict(tab='lore', sub='', where='Lore > The puzzle trials', what='A puzzle for each Echo Altar', about='Now three designs per city; the third feels like BO3 Zombies. Pick one each.'),
+    dict(tab='weapons', sub='classes', where='Weapons > Class weapons', what='Each class weapon\'s tier ladder', about='Base, I, II, III and Legendary side by side. Your Summoner and Spellsword layers and the Alchemist and Destruction looks are built; pick rows for any you want changed.'),
 ]
 # (the Now tab's summary of the latest update - Noah, Nov 28: "The NOW tab in the doc should only be a summary of the most recent update")
-LATEST = dict(build='75c6d96', when='Nov 29, installed on your PC', title='Your doc notes: the UI, co-op, the Tablet\'s Storm, clearer tiers, the Elder Wand', changes=[
-    'The death screen: YOU DIED and the night, slowly growing, an eerie toll; the bar fills, then A / X or Left click to Respawn loads your save.',
-    'Co-op: 45 s bleed-out bar (green, yellow, red), 10 s revive that holds it with a bar for both, names over the downed from any range, dead until the night ends.',
-    'The compass N, E, S, W only; essence pops over the head of each kill; five brew slots bottom left; the uses bar over the health bar.',
-    'Quests in gold with every Skyrim quest\'s description, no Lore; System as eight tiles; item and spell models 1.7x larger.',
-    'The Tablet rolls as the Storm with the lineup\'s real weapons; the claws are out.',
-    'Tiers told apart by the look\'s parts (I faces, II an edge line, III whole, Legendary layered), in the game and the doc; the Elder Wand.',
-    'New to pick: tier ladders, 36 elemental moves, five lights, altar-freeing and fighting styles, a puzzle per altar.',
+LATEST = dict(build=NB6, when='Nov 29, your doc notes', title='Your doc notes: six moves per tier, the real movesets, the Storm, the altar\'s hand, the Dragonborn Cloak', changes=[
+    'Every class weapon: 6 moves for each of Light, Heavy and Special, all in its own element; the picks are what the game does, and the cards say so (the Elder Wand named).',
+    'Every Tablet weapon in the lineup: 3 designs for each of its two moves, to pick.',
+    'Movesets play the game\'s own animations from your install at real speed and weight - each attack into the next, then the power attack.',
+    'The Soul Storm dimmer, its colour climbing blue, purple, gold to the rarity rolled; the weapon pulses while it waits and fades after 10 s (game and doc).',
+    'A city is freed by a hand on its Echo Altar after its Dragon Priest falls - any of you - then the freeing as before; shown on the real Echo Altar.',
+    'The Light Orb is now the Dragonborn Cloak: embers round you, ember-warm light, worn or taken off.',
+    'Your tier picks built into the game\'s looks: Alchemist and Destruction ladder o1, Spellsword o1 + o2, Summoner o2 + o3; every edge glow round and lit from every side.',
+    'New to pick: three stat-bar designs with the shout, a BO3-style puzzle per city.',
 ])
 
 
 # ------------------------------------------------------------------------------------------------ (Noah, Nov 29: "add one more trial to the echo alter
 # that doesnt require killing enemies it should be a puzzle of some sort unique to each echo alter") each city's altar its own puzzle -
 # two designs each, from that city's own place and story, to pick from; nothing to kill, and the night's dead leave you alone in it
-PUZZLES = [
+PUZZLES = [   # (Nov 29, your note on every city: "give me another option for this that feels like bo3 zombies" - each city's third)
     ('Riverwood', [('stones', 'The River Stones', 'The altar chimes five notes; five flat stones in the river light up as they sound. Step on them in the order you heard - a wrong one and they go dark and the chimes start over, one note longer each time you get it right.'),
-                   ('millwheel', 'The Mill\'s Runes', 'Four runes carved on the sawmill\'s wheel are out of turn. Turn the wheel (activate it) and set each rune under the altar\'s painting so the four read as the painting does.')]),
+                   ('millwheel', 'The Mill\'s Runes', 'Four runes carved on the sawmill\'s wheel are out of turn. Turn the wheel (activate it) and set each rune under the altar\'s painting so the four read as the painting does.'),
+                   ('soulchests', 'The Soul Chests (BO3)', 'Like Origins\' soul boxes: three carved chests open round the village, hungry. Kill the dead close to each until it has eaten 20 souls and snaps shut; when all three are full, their runes light the altar.')]),
     ('Whiterun', [('sap', 'The Gildergreen\'s Sap', 'Carry three lights of sap from the Gildergreen to the altar along its glowing roots; step off the roots and the light you carry dims and goes back to the tree.'),
-                  ('banners', 'The Wind\'s Banners', 'Four banners on the Plains District\'s walls; the altar shows which way the wind blows. Turn each banner (activate it) to fly with the wind.')]),
+                  ('banners', 'The Wind\'s Banners', 'Four banners on the Plains District\'s walls; the altar shows which way the wind blows. Turn each banner (activate it) to fly with the wind.'),
+                   ('dragonheads', 'Feed the Stone Dragons (BO3)', 'Like Der Eisendrache: three stone dragon heads wake on Whiterun\'s walls. Kill the dead in front of each until it is fed and closes its jaws; then the skull in Dragonsreach opens and gives the altar its rune.')]),
     ('Solitude', [('refrain', 'The Bard\'s Refrain', 'The altar plays a four-note phrase on a lute; play it back on the four bells at the Bards College, in order. Each time, the phrase grows by one note, up to seven.'),
-                  ('mirrors', 'The Blue Palace Mirrors', 'Three mirrors stand round the courtyard; turn each until the moonlight bounces from one to the next and onto the altar.')]),
+                  ('mirrors', 'The Blue Palace Mirrors', 'Three mirrors stand round the courtyard; turn each until the moonlight bounces from one to the next and onto the altar.'),
+                   ('ravens', 'The Hidden Ravens (BO3)', 'Like BO3\'s hidden things to shoot: seven glowing ravens perch in hard-to-see places across the city. Shoot each with an arrow or a spell; each drops a feather, and the seven together free the altar.')]),
     ('Windhelm', [('shields', 'Ysgramor\'s Shields', 'Five clan shields hang in the Palace of Kings; the altar shows them in Ysgramor\'s order for a few seconds. Hang them back in that order on the altar\'s five hooks.'),
-                  ('bells', 'The Frozen Bells', 'Five bells sheathed in ice round the Grey Quarter; the frost melts off them one by one. Ring each as it thaws, in the order they thawed.')]),
+                  ('bells', 'The Frozen Bells', 'Five bells sheathed in ice round the Grey Quarter; the frost melts off them one by one. Ring each as it thaws, in the order they thawed.'),
+                   ('defend', 'Hold Ysgramor\'s Flame (BO3)', 'Like a BO3 defend step: light the old brazier in the Palace of Kings, carry its flame to the altar, then hold the altar for 60 s while a horde pours in. Let the dead touch the flame and it goes out.')]),
     ('Markarth', [('dials', 'The Dwemer Lock', 'Three Dwemer dials beside the altar, each with eight symbols; three clues carved on the altar point to one symbol each. Set the three and the lock opens.'),
-                  ('steam', 'The Steam Valves', 'Steam pipes run under the city; turn five valves so the steam reaches the altar and nowhere else - a wrong turn vents it with a hiss.')]),
+                  ('steam', 'The Steam Valves', 'Steam pipes run under the city; turn five valves so the steam reaches the altar and nowhere else - a wrong turn vents it with a hiss.'),
+                   ('pylons', 'The Dwemer Pylons (BO3)', 'Like Ascension\'s landers: shock three Dwemer pylons with lightning (a spell or a weapon) to power their lifts, then ride the three lifts in order before they power down again.')]),
     ('Riften', [('lockbox', 'The Guild\'s Lockbox', 'A warded lockbox on the altar: turn its dial and listen - the tumbler hums louder as you near each number. Find the three numbers.'),
-                ('canal', 'The Canal Lanterns', 'Six lanterns along the canal; their reflections show a pattern on the altar. Light and put out lanterns until the water shows the same.')]),
+                ('canal', 'The Canal Lanterns', 'Six lanterns along the canal; their reflections show a pattern on the altar. Light and put out lanterns until the water shows the same.'),
+                   ('skulls', 'The Skeever Skulls (BO3)', 'Like BO3\'s hidden collectibles: five skeever skulls glow only when you aim at them, hidden round the canals and rooftops. Shoot all five within one night.')]),
     ('Falkreath', [('graves', 'The Graveyard\'s Names', 'The altar carries a word; four graves in the Hall of the Dead\'s yard begin with its letters. Lay a candle on each, in the word\'s order.'),
-                   ('fog', 'The Wisps in the Fog', 'Fog rolls in; a wisp of light leads you, but three false wisps flicker off it. Follow the true one (it never flickers) to a rune hidden in the trees, and bring it back.')]),
+                   ('fog', 'The Wisps in the Fog', 'Fog rolls in; a wisp of light leads you, but three false wisps flicker off it. Follow the true one (it never flickers) to a rune hidden in the trees, and bring it back.'),
+                   ('thief', 'The Phantom Thief (BO3)', 'Like a BO3 runner step: a phantom child snatches the altar\'s rune and runs for the woods, leaving a trail of light. Chase it down and kill it before it reaches the trees, or it hides the rune until the next night.')]),
     ('Morthal', [('lilypads', 'The Swamp Lights', 'Wisps blink over the swamp in a pattern; step on the lily-pads under them in the same pattern. Miss one and you sink to your knees and start again.'),
-                 ('reflection', 'The True Reflection', 'Four shimmering doubles of the altar rise from the marsh; only one casts a reflection in the water. Find it and touch it.')]),
+                 ('reflection', 'The True Reflection', 'Four shimmering doubles of the altar rise from the marsh; only one casts a reflection in the water. Find it and touch it.'),
+                   ('cauldron', 'The Witch\'s Brew (BO3)', 'Like BO3\'s part drops: three glowing swamp dead each carry a reagent. Kill them, bring the three to the old cauldron, and pour the brew onto the altar while the dead come for you.')]),
     ('Dawnstar', [('candles', 'The Nightmare\'s Candles', 'A dream shows the order candles go out; ten candles round the altar. Snuff them in that order - a wrong one and they all light again.'),
-                  ('stars', 'The Star Chart', 'Three stone rings on the altar carry the stars; turn them until the constellation on the altar matches tonight\'s sky over Dawnstar.')]),
+                  ('stars', 'The Star Chart', 'Three stone rings on the altar carry the stars; turn them until the constellation on the altar matches tonight\'s sky over Dawnstar.'),
+                   ('totems', 'The Dream Totems (BO3)', 'Like Shadows of Evil\'s rituals: four totems ring the town. Kill the dead inside each totem\'s circle until it is fed, then Shout at it; the four in order wake the altar.')]),
     ('Winterhold', [('lens', 'The College\'s Lens', 'Three focusing crystals on the cliff; turn each so a beam of magicka passes through all three and strikes the altar.'),
-                    ('tiles', 'The Frozen Rune', 'A rune broken into nine ice tiles, one missing: slide them back into the rune (a sliding puzzle) before the frost seals them.')]),
+                    ('tiles', 'The Frozen Rune', 'A rune broken into nine ice tiles, one missing: slide them back into the rune (a sliding puzzle) before the frost seals them.'),
+                   ('cores', 'The Frozen Cores (BO3)', 'Like the Eisendrache bow quests: freeze three wisps over the cliffs with frost, carry each frozen core to the College\'s broken lens, and fight off the wave that comes as each is set in place.')]),
 ]
 
 # ------------------------------------------------------------------------------------------------ the class weapons: one model each (his pick)
@@ -620,13 +648,15 @@ ROLLS = [
     dict(id='reel', name='The Reel', about='The design we have now, remade: the glyph ring grinds round, ghostly weapons flicker in the centre like a reel slowing down, and the won one rises out of the face in its rarity\'s light.'),
     dict(id='pillar', name='Pillar of Light', about='BO3\'s box beam: a column of the rarity\'s light shoots into the sky from the Tablet; the weapons flick up inside it, faster then slower, and the won one hangs in the beam.'),
     dict(id='wheel', name='The Wheel', about='The weapons circle the Tablet on a ring of runes, spinning fast and easing to a stop with the won one in front; it floats in to you.'),
-    dict(id='storm', name='Soul Storm', about='A vortex of souls rises off the Tablet with the weapons tumbling in it; the storm collapses into the won one with a burst of its rarity\'s colour.'),
+    dict(id='storm', name='Soul Storm', about='Your pick, remade from your note: a dimmer vortex of souls rises off the Tablet with the weapons tumbling in it. Its colour fades slowly from blue to purple to gold, then settles on the rarity rolled. The won one pulses lightly while it waits; left 10 s, it slowly fades away.'),
 ]
 
 # ------------------------------------------------------------------------------------------------ decisions waiting for Noah
 DECISIONS = [   # (every choice open for you, in one place - each moves to History > Decisions you've made at the next build)
-    dict(id='moremoves', sys='classes', q='You asked for 3 more elemental moves "for all weapons abilities": they\'re in for the four class weapons. Do you want three more for the wonders and the Tablet weapons too?',
-         opts=[('yes', 'Yes, all of them', 'Three more designs for every wonder\'s and Tablet weapon\'s moves next build.'), ('wonders', 'The wonders only', ''), ('no', 'No, the class weapons were what I meant', '')]),
+    dict(id='animsrc', sys='classes', q='The Movesets now play real animations from your install: Skyrim\'s own, Animated Armoury\'s, the magic casting set, and the MCO sets. Skyrim\'s are in every copy of the game. The others belong to their authors, so the Curse can\'t carry them inside itself. For the ones you pick that aren\'t Skyrim\'s own:',
+         opts=[('need', 'Make their mod a requirement', 'The Curse checks for the mod (Animated Armoury, the casting set) and plays its moves; without it, Skyrim\'s own.'),
+               ('ours', 'We make our own, modelled on your pick', 'Our own animation files with the same weight and timing, so the Curse carries them itself (slower to build).'),
+               ('vanilla', 'Only Skyrim\'s own chains', 'Every weapon uses Skyrim\'s one-handed, greatsword or battleaxe chain; nothing extra is needed.')]),
 ]
 
 
@@ -635,6 +665,9 @@ DECISIONS = [   # (every choice open for you, in one place - each moves to Histo
 # the question, your answer, where you gave it, and what was done with it - kept here for good, newest first. A pick you make in the
 # workshop moves here at the next build.
 DECIDED = [
+    dict(when='2026-11-29', sys='world', q='Your light source: five to pick from, in place of the Light Orb.', pick='Your own: the Dragonborn Cloak - embers of fire round you, not dense enough to blind, an item to equip', where='doc', done='Built in the game in place of the Light Orb, and shown in Weapons > Light source.'),
+    dict(when='2026-11-29', sys='altars', q='Freeing an Echo Altar: four ways.', pick='Kneel and lay a hand - any player, after the Dragon Priest and all trials', where='doc', done='Built: once the Dragon Priest falls, a hand on the altar frees the city, then the freeing as before; the preview is on the real Echo Altar.'),
+    dict(when='2026-11-29', sys='classes', q='Three more moves for the wonders and the Tablet weapons too?', pick='Yes, all of them - 6 per tier (3 + 3 new)', where='doc', done='Every class weapon now has 6 designs for each of Light, Heavy and Special, all in its own element (the 3 off-element extras replaced). Every Tablet weapon in the lineup has 3 designs for each of its two moves (Tablet lineup > Each weapon\'s moves). The wonders already had 3 for each of their moves.'),
     dict(when='2026-11-29', sys='tablet', q='The Tablet\'s claws (Stormtalons, Cinderclaws) swing only with Animated Armoury. Until our own moveset has claws:', pick='Take them out of the Tablet', where='doc', done='Both out of the Tablet\'s roll and its wheel; their models and moves kept for when our claws moveset is made.'),
     dict(when='2026-11-29', sys='classes', q='Four-hit combos need MCO. Use MCO, or Skyrim\'s own chains?', pick='Skyrim\'s own chains only', where='doc', done='Our movesets are planned on Skyrim\'s own two- and three-swing chains; MCO is not required.'),
     dict(when='2026-11-29', sys='movement', q='The dodge is gone, so Left Ctrl is free. Where should Sneak go?', pick='Keep it on C', where='doc', done='Nothing changed: Sneak on C, Left Ctrl free.'),
@@ -777,10 +810,92 @@ CLASS_MOVES = {
             ('focus', 'Duelist\'s Focus', 'Go 5 s without being hit and your next thrust is a sure critical.', [FX(.1, 'impact', 'drain', 'me', .5), A('swing', .9), FX(1.02, 'impact', 'spark', 't0', 1.4), R(1.05, 't0', 'die')])]),
     ]),
 }
-# (Noah, Nov 29: "can you also add 3 more awesome elemental & moves for all weapons abilities to choose from?") three more designs for
+# (Noah, Nov 29: "more weapon abilities to choose from for each weapon. not the same abilities across all weapons ... the shadowflame
+# scythe should be 9 total shadowflame abilities"; answered "6 per tier (3 + 3 new)") three more designs for every class's Light, Heavy
+# and Special, all in the class weapon's own element and unique to that weapon (the Spellsword's ride the element you pick); the one
+# you pick gets built into the game
+NEW_MOVES = {
+    'alchemist': {
+        'light': [
+            ('cinderreap', 'Cinder Crescent', 'Each swing throws a crescent of shadowfire off the blade that flies 6 m ahead, burning every one of the dead it passes.',
+             [A('swing', .2), BOLT(.3, 't1', .45, False, SMALL('impact', 'spark', .6), 'hand', .8), R(.42, 't0', 'burn'), R(.72, 't1', 'burn')]),
+            ('hexbrand', 'Hexbrand', 'Every 3rd swing burns a violet hex into the one struck: for 6 s every hit on it, from anyone in the party, adds shadowfire.',
+             [A('swing', .2), FX(.32, 'impact', 'core', 't0', .5), A('swing', .6), FX(.72, 'impact', 'core', 't0', .5), A('swing', 1.0), FX(1.12, 'impact', 'drain', 't0', .9), dict(k='mark', t=1.15, at='t0', d=1.3), R(1.15, 't0', 'burn'), R(2.2, 't0', 'die')]),
+            ('ashwake', 'Ashen Step', 'Every swing leaves smouldering violet ash where you stand; the dead that walk through it catch shadowfire.',
+             [A('swing', .2), FX(.32, 'impact', 'spark', 't0', .6), R(.34, 't0'), FX(.4, 'ground', 'mist', 'me', .8), R(1.1, 'near:260@me', 'burn')])],
+        'heavy': [
+            ('pyre', 'Black Pyre', 'The scythe dragged across the ground: a wall of shadowfire rises in front of you for 5 s and the dead burn walking through it.',
+             [A('slam', .2), FX(.42, 'ground', 'wave', 'front', 1.1), FX(.5, 'burst', 'spikes', 'front', .8), R(.7, 'near:320@front', 'burn'), R(1.8, 'near:320@front', 'die')]),
+            ('souleater', 'Soul Eater', 'A great reap; every one of the dead it kills feeds the blade, and your next heavy bursts in shadowfire for each (up to 3).',
+             [A('swing', .2), FX(.36, 'impact', 'spark', 't0', .8), R(.38, 't0', 'die'), R(.42, 't4', 'die'), dict(k='motes', t=.5, **{'from': 't0'}, to='me', d=.6), A('slam', 1.3), FX(1.5, 'burst', 'big', 't2', 1.2), R(1.55, 'near:300@t2', 'die')])],
+        'special': [
+            ('wildfire', 'Wildfire', 'Shadowfire on a dying one leaps to the dead around it, and on from them, until it runs out of the dead within 3 m.',
+             [A('swing', .2), R(.34, 't0', 'die'), FX(.38, 'impact', 'core', 't0', .7), ARC(.5, 't0', 't4', .3), R(.55, 't4', 'burn'), ARC(.8, 't4', 't2', .3), R(.85, 't2', 'burn'), R(1.6, 't4', 'die')]),
+            ('blacksun', 'Black Sun', 'Every 30 kills a black sun opens over you for 8 s and rains shadowfire on the dead near you.',
+             [A('cast', .2), FX(.35, 'above', 'sky', 'me', .8), dict(k='rain', t=.6, n=14, d=1.6, at='me', R=300, size=.6, hit=SMALL('impact', 'core', .6)), R(1.2, 'near:320@me', 'burn'), R(2.0, 'near:320@me', 'die')]),
+            ('distill', 'Essence Distillation', 'Each kill drips Cursed Essence into the blade; at 25, your next heavy is a giant shadowfire eruption.',
+             [A('swing', .2), R(.34, 't0', 'die'), dict(k='motes', t=.4, **{'from': 't0'}, to='me', d=.6, c=['#2a0a40', '#a050ff', '#ffd0ff']), A('slam', 1.2), FX(1.4, 'burst', 'spikes', 'me', 1.5), R(1.5, 'near:420@me', 'die')])],
+    },
+    'summoner': {
+        'light': [
+            ('smite', 'Smite', 'Every 4th strike calls a lance of sunlight straight down onto the one you hit.',
+             [A('swing', .2), FX(.32, 'impact', 'core', 't0', .5), A('swing', .7), BOLT(.8, 't0', .15, False, SMALL('impact', 'core', 1), 'sky', .9), R(.95, 't0', 'die')]),
+            ('sunflare', 'Sun Flare', 'Each strike throws a small orb of light off the staff that arcs onto the next of the dead and bursts.',
+             [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6), R(.34, 't0', 'burn'), BOLT(.42, 't4', .5, True, SMALL('burst', 'big', .5), 't0', .5), R(.95, 't4', 'burn')]),
+            ('sunspear', 'Sunspear', 'The staff\'s end drives a short spear of light through the one you hit and into the one behind it.',
+             [A('thrust', .2), dict(k='beam', t=.3, d=.3, to='t1'), R(.35, 't0', 'burn'), R(.45, 't1', 'burn')])],
+        'heavy': [
+            ('herald', 'Herald of Dawn', 'The slam calls a winged spirit of light that dives onto the spot and bursts, blinding the dead around it.',
+             [A('slam', .2), dict(k='ghost', t=.35, d=.7, at=[-40, 60], face='t0', swings=[.5], el='holy'), FX(.9, 'burst', 'big', 't0', 1.1), R(.95, 'near:300@t0', 'lost'), R(1.4, 't0', 'die')]),
+            ('sunbeam', 'Sunbeam', 'Both heads raised: a beam of sunlight pours down where you aim and follows the dead you look at for 3 s.',
+             [A('raise', .2), FX(.4, 'above', 'pillar', 't0', .8), R(.6, 't0', 'burn'), FX(1.2, 'above', 'pillar', 't4', .8), R(1.4, 't4', 'burn'), R(1.6, 't0', 'die')])],
+        'special': [
+            ('aura', 'Aura of Dawn', 'Your summons and the party near you glow with light; the dead that touch any of them burn.',
+             [A('cast', .2), FX(.35, 'burst', 'nova', 'me', .6), dict(k='ghost', t=.5, d=1.8, at=[60, 100], face='t0', swings=[.7, 1.2]), R(.8, 't0', 'burn'), R(1.3, 't0', 'die')]),
+            ('beacon', 'Beacon', 'Every 15 kills a beacon of light stands where you aim for 8 s: the dead are drawn to it and burn.',
+             [A('cast', .2), FX(.4, 'above', 'pillar', 'front', .7), R(.6, 'near:420@front', 'pull'), R(1.2, 'near:420@front', 'burn'), R(2.0, 'near:240@front', 'die')])],
+    },
+    'destruction': {
+        'light': [
+            ('seeker', 'Seeker Motes', 'A tap fires two small motes of magicka that loop out and each seek a different one of the dead.',
+             [A('cast', .2), BOLT(.25, 't4', .6, True, SMALL(size=.4), size=.45), BOLT(.3, 't2', .65, True, SMALL(size=.4), size=.45), R(.85, 't4'), R(.95, 't2')]),
+            ('runebolt', 'Rune Bolt', 'Each bolt writes a rune on the one it hits; the 3rd rune on the same one bursts on the dead around it.',
+             [A('cast', .2), BOLT(.25, 't0', .35, False, SMALL()), A('cast', .7), BOLT(.75, 't0', .35, False, SMALL()), dict(k='mark', t=1.1, at='t0', d=.6), A('cast', 1.2), BOLT(1.25, 't0', .35, False, SMALL()), FX(1.62, 'burst', 'nova', 't0', .8), R(1.65, 'near:260@t0', 'stagger'), R(1.7, 't0', 'die')]),
+            ('shard', 'Crystal Shard', 'A tap fires a slow, heavy crystal of magicka that shatters on the one it hits, cutting the dead beside it.',
+             [A('cast', .2), BOLT(.25, 't0', .6, False, SMALL('burst', 'spikes', .6), size=.9), R(.86, 't0', 'stagger'), R(.9, 'near:220@t0')])],
+        'heavy': [
+            ('orb', 'Arcane Orb', 'Hold to grow a crackling orb on the wand\'s tip (it costs magicka); let go and it flies out and bursts.',
+             [A('hold', .2, 1.4), FX(.3, 'impact', 'drain', 'me', .5), FX(.9, 'impact', 'core', 'me', .7), A('cast', 1.6), BOLT(1.65, 't0', .5, False, SMALL('burst', 'big', 1.1), size=1.3), R(2.2, 'near:320@t0', 'die')]),
+            ('tether', 'Mana Tether', 'Hold: the beam lifts the one it holds off the ground; let go and it slams down, staggering the dead round it (it costs magicka).',
+             [A('hold', .2, 1.8), dict(k='beam', mana=1, t=.3, d=1.7, to='t0'), R(.4, 't0', 'lift'), FX(2.05, 'burst', 'nova', 't0', .8), R(2.1, 'near:280@t0', 'stagger'), R(2.1, 't0', 'die')])],
+        'special': [
+            ('blink', 'Blink', 'Every 20th bolt charges a blink: your next dodge teleports you 6 m and leaves an arcane burst where you stood.',
+             [A('cast', .2), FX(.3, 'burst', 'nova', 'me', .7), dict(k='dash', t=.32, d=.12, to=[-120, 80]), R(.4, 'near:280@me', 'stagger'), A('cast', 1.0), BOLT(1.05, 't0', .35, False, SMALL()), R(1.4, 't0', 'die')]),
+            ('familiar', 'Arcane Familiar', 'Every 25 kills an arcane wisp joins you for 15 s and fires a bolt with every one of yours.',
+             [dict(k='orbit', t=.1, d=2.0, n=1), A('cast', .5), BOLT(.55, 't0', .35, False, SMALL()), BOLT(.6, 't4', .4, True, SMALL(size=.4), 'me', .5), R(.9, 't0'), R(1.0, 't4'), A('cast', 1.3), BOLT(1.35, 't2', .35, False, SMALL()), BOLT(1.4, 't2', .4, True, SMALL(size=.4), 'me', .5), R(1.75, 't2', 'die')]),
+            ('overcharge', 'Overcharge', 'Hold the beam 3 s on the same one and it overcharges, erupting in a nova round the one it holds.',
+             [A('hold', .2, 2.3), dict(k='beam', mana=1, t=.3, d=2.2, to='t0'), R(.4, 't0', 'shock'), FX(2.3, 'burst', 'nova', 't0', 1.2), R(2.35, 'near:340@t0', 'die')])],
+    },
+    'spellsword': {
+        'light': [
+            ('fleche', 'Fleche', 'A darting lunge: you cross 3 m in a blink and the thrust leaves your element in the one struck.',
+             [dict(k='dash', t=.15, d=.2, to=[60, -20]), A('thrust', .25), FX(.36, 'impact', 'spark', 't0', .8), R(.38, 't0')]),
+            ('needle', 'Spell Needle', 'Each thrust flicks a needle of your element off the point at the next of the dead.',
+             [A('thrust', .2), FX(.32, 'impact', 'core', 't0', .5), R(.34, 't0'), BOLT(.4, 't4', .3, False, SMALL('impact', 'spark', .5), 'hand', .4), R(.7, 't4')]),
+            ('imbue', 'Imbued Point', 'Thrusts stack your element in the one struck; the 5th bursts it on the dead beside it.',
+             [A('thrust', .2), A('thrust', .45), A('thrust', .7), A('thrust', .95), FX(1.0, 'impact', 'core', 't0', .5), A('thrust', 1.2), FX(1.3, 'burst', 'big', 't0', .9), R(1.32, 't0', 'die'), R(1.38, 'near:240@t0')])],
+        'special': [
+            ('swordrain', 'Spectral Rapiers', 'Every 20 kills five rapiers of your element hang over you; each of your next five thrusts sends one down on the one you hit.',
+             [A('cast', .2), dict(k='orbit', t=.3, d=1.2, n=5), A('thrust', 1.0), BOLT(1.05, 't0', .2, False, SMALL('impact', 'spark', .8), 'sky', .5), R(1.25, 't0', 'die'), A('thrust', 1.5), BOLT(1.55, 't4', .2, False, SMALL('impact', 'spark', .8), 'sky', .5), R(1.75, 't4', 'die')])],
+    },
+}
+# the ones from the first pass that were already in the weapon's own element stay as choices
+KEEP_MOVES = {'alchemist': {'heavy': ['cauldron']}, 'summoner': {'heavy': ['sunburst'], 'special': ['halo']}, 'destruction': {'heavy': ['voidbeam']},
+              'spellsword': {'heavy': ['crescent', 'starfall2', 'mirror'], 'special': ['aegis', 'sigil']}}
+# the first pass (Nov 29: "can you also add 3 more awesome elemental & moves for all weapons abilities to choose from?") three more designs for
 # every class's Light, Heavy and Special - each bringing another element into the class's own - shown in action like the first three;
 # the one you pick gets built into the game
-NEW_MOVES = {
+_FIRST_PASS = {
     'alchemist': {
         'light': [
             ('venomreap', 'Venom Reap', 'Each swing splashes a green venom off the blade: the dead it touches rot and slow, and a kill splashes the next one.',
@@ -874,10 +989,163 @@ NEW_MOVES = {
              [A('swing', .2), R(.34, 't0', 'die'), FX(.5, 'ground', 'rune', 't0', .7), A('swing', 1.2), FX(1.3, 'impact', 'spark', 't4', 1.2), R(1.32, 't4', 'die')])],
     },
 }
+for _c, _slots in KEEP_MOVES.items():
+    for _slot, _ids in _slots.items():
+        NEW_MOVES[_c].setdefault(_slot, []).extend(m for m in _FIRST_PASS[_c][_slot] if m[0] in _ids)
 for _c, _slots in NEW_MOVES.items():
     for _slot in CLASS_MOVES[_c]['moves']:
         for _m in _slots.get(_slot[0], []):
             _slot[2].append((_m[0], _m[1], 'New: ' + _m[2], _m[3]))
+# (Noah, Nov 29: "for the tablet weapons they should have 3 abilities to choose from for light and heavy attack or however the unique
+# weapon works") each Tablet weapon in the lineup: its two moves (light and heavy, or block and bash, throw and what it does after),
+# three designs each, each unique to that weapon; the first is what it does today, or (new) where it had none
+def TS(t, at, size=1, el=None): return FX(t, 'burst', 'spikes', at, size, el)
+TABLET_MOVES = [
+    dict(id='frostmourn', cls='spellsword', el='frost', slots=[
+        ('light', 'Light attack', [
+            ('chill', 'Chilling Thrust (today)', 'Thrusts slow the dead.', [A('thrust', .2), FX(.32, 'impact', 'spark', 't0', .7), R(.34, 't0', 'slow'), A('thrust', .8), FX(.92, 'impact', 'spark', 't4', .7), R(.94, 't4', 'slow')]),
+            ('rime', 'Rime Lunge', 'Every 3rd thrust is a lunge that freezes the one it strikes solid.', [A('thrust', .2), R(.34, 't0', 'slow'), A('thrust', .55), R(.68, 't0', 'slow'), dict(k='dash', t=.85, d=.2, to=[50, -10]), A('thrust', .9), TS(1.02, 't0', .6), R(1.04, 't0', 'freeze')]),
+            ('icicle', 'Icicle Flick', 'Each thrust flicks an icicle off the point at the next of the dead, slowing it too.', [A('thrust', .2), R(.34, 't0', 'slow'), BOLT(.38, 't4', .3, False, SMALL('impact', 'spark', .5), 'hand', .4), R(.7, 't4', 'slow')])]),
+        ('heavy', 'Heavy attack', [
+            ('frostring', 'Frost Ring (today)', 'Freezes a ring of the dead round you.', [A('slam', .2), TS(.42, 'me', 1), R(.5, 'near:340@me', 'freeze')]),
+            ('glacier', 'Glacier Lance', 'A thrust that drives a line of ice spikes 8 m ahead, freezing every one of the dead in it.', [A('thrust', .2), TS(.35, 't0', .8), TS(.5, 't1', .8), R(.4, 't0', 'freeze'), R(.55, 't1', 'freeze')]),
+            ('shatterpoint', 'Shatter Point', 'The heavy shatters every frozen one within 6 m, and the shards cut the rest.', [A('slam', .2), FX(.42, 'burst', 'nova', 'me', 1), R(.48, 'near:360@me', 'shatter')])])]),
+    dict(id='gravebell', cls='summoner', el='spirit', slots=[
+        ('light', 'Light attack', [
+            ('toll', 'The Toll (today)', 'Every 5th hit tolls the bell, stunning the dead within 5 m.', [A('swing', .2), R(.34, 't0'), A('swing', .7), FX(.82, 'burst', 'nova', 'me', .8), R(.85, 'near:360@me', 'stun')]),
+            ('dirge', 'Dirge', 'Every 5th hit tolls a dirge: the dead within 5 m cower away from you for 3 s.', [A('swing', .2), R(.34, 't0'), A('swing', .7), FX(.82, 'burst', 'nova', 'me', .8), R(.85, 'near:360@me', 'cower')]),
+            ('peal', 'Echoing Peal', 'Every 3rd hit rings a wave of sound out in a line ahead that staggers the dead in it.', [A('swing', .2), R(.34, 't0'), A('swing', .7), FX(.82, 'ground', 'wave', 't0', .9), R(.9, 't0', 'stagger'), R(1.0, 't1', 'stagger')])]),
+        ('heavy', 'Heavy attack', [
+            ('gravetoll', 'Grave Toll (new)', 'The slam rings the bell at once: the dead within 5 m are stunned.', [A('slam', .2), FX(.42, 'burst', 'nova', 'me', 1), R(.48, 'near:360@me', 'stun')]),
+            ('funeral', 'Funeral March', 'The bell rings slow: the dead within 8 m sink to their knees for 4 s.', [A('overhead', .2), FX(.45, 'burst', 'nova', 'me', 1.2), R(.5, 'near:460@me', 'sleep')]),
+            ('soultoll', 'Soul Toll', 'The toll pulls the spirits out of two of the dead near you; they fight for you for 6 s.', [A('slam', .2), FX(.42, 'burst', 'nova', 'me', .8), R(.5, 't0', 'die'), R(.55, 't4', 'die'), dict(k='ghost', t=.8, d=1.6, at=[60, 60], face='t2', swings=[.6, 1.1]), R(1.5, 't2', 'die')])])]),
+    dict(id='lanternwick', cls='summoner', el='frost', slots=[
+        ('light', 'Light attack', [
+            ('freeze3', 'Freezing Strike (today)', 'Hits freeze the dead for 3 s.', [A('swing', .2), FX(.32, 'impact', 'spark', 't0', .8), R(.34, 't0', 'freeze')]),
+            ('frostbite', 'Frostbite', 'Hits chill; three chills freeze, and the next hit shatters the frozen one.', [A('swing', .2), R(.34, 't0', 'slow'), A('swing', .55), R(.68, 't0', 'slow'), A('swing', .9), R(1.02, 't0', 'freeze'), A('swing', 1.4), TS(1.52, 't0', .6), R(1.54, 't0', 'shatter')]),
+            ('snowdrift', 'Snowdrift', 'Hits throw a drift of snow ahead that slows every one of the dead in it.', [A('swing', .2), R(.34, 't0'), FX(.4, 'ground', 'mist', 't0', .9), R(.6, 'near:260@t0', 'slow')])]),
+        ('heavy', 'Heavy attack', [
+            ('blizzard', 'Blizzard (today)', 'A 10 m blizzard for 6 s.', [A('slam', .2), dict(k='rain', t=.4, n=16, d=1.8, at='me', R=320, size=.5, hit=SMALL('impact', 'spark', .5)), R(.8, 'near:360@me', 'slow'), R(1.8, 'near:360@me', 'freeze')]),
+            ('icewall', 'Ice Wall', 'A wall of ice rises ahead for 5 s; the dead can\'t pass it, and it bursts into shards when it breaks.', [A('slam', .2), TS(.4, 'front', 1.2), R(.5, 'near:200@front', 'knock'), FX(1.8, 'burst', 'nova', 'front', .8), R(1.85, 'near:300@front', 'stagger')]),
+            ('avalanche', 'Avalanche', 'A rolling wave of ice runs ahead, knocking the dead down and freezing them.', [A('slam', .2), FX(.4, 'ground', 'wave', 't0', 1.1), R(.5, 't0', 'knock'), R(.6, 't1', 'freeze')])])]),
+    dict(id='wyrmspine', cls='summoner', el='earth', slots=[
+        ('light', 'Light attack', [
+            ('pierce', 'Piercing Thrust (today)', 'Thrusts pierce 2 more of the dead in a line.', [A('thrust', .2), dict(k='beam', t=.3, d=.25, to='t1'), R(.34, 't0'), R(.4, 't1')]),
+            ('fang', 'Dragon Fang', 'Every 4th thrust is a long lunge that throws the one struck 6 m back.', [A('thrust', .2), R(.34, 't0'), A('thrust', .6), R(.72, 't0'), dict(k='dash', t=.95, d=.2, to=[50, 0]), A('thrust', 1.0), FX(1.12, 'impact', 'spark', 't0', .9), R(1.14, 't0', 'fling')]),
+            ('sweep', 'Spine Sweep', 'The pike swept wide at full length, hitting every one of the dead in front of you.', [A('spin', .2), R(.4, 't0', 'stagger'), R(.45, 't4', 'stagger'), R(.5, 't2', 'stagger')])]),
+        ('heavy', 'Heavy attack', [
+            ('quake', 'Shockwave (today)', 'A shockwave that staggers the dead within 8 m.', [A('slam', .2), FX(.42, 'burst', 'nova', 'me', 1.1), R(.5, 'near:460@me', 'stagger')]),
+            ('spines', 'Wyrm\'s Spines', 'Stone spines burst up in a ring round you, throwing the dead off their feet.', [A('slam', .2), TS(.42, 'me', 1.2), R(.5, 'near:360@me', 'fling')]),
+            ('vault', 'Pole Vault', 'You vault 5 m forward on the pike and land in a shockwave.', [dict(k='dash', t=.15, d=.45, to=[120, -30]), A('slam', .45), FX(.62, 'burst', 'nova', 't0', 1), R(.66, 'near:320@t0', 'knock')])])]),
+    dict(id='eclipse', cls='summoner', el='holy', slots=[
+        ('light', 'Light attack', [
+            ('alternate', 'Frost and Sun (today)', 'Hits alternate frost and sun.', [A('thrust', .2), FX(.32, 'impact', 'spark', 't0', .7, 'frost'), R(.34, 't0', 'freeze'), A('thrust', .8), FX(.92, 'impact', 'core', 't4', .7), R(.94, 't4', 'burn')]),
+            ('equinox', 'Equinox', 'A frozen one struck with sun bursts in steam, burning the dead beside it.', [A('thrust', .2), FX(.32, 'impact', 'spark', 't0', .7, 'frost'), R(.34, 't0', 'freeze'), A('thrust', .8), FX(.92, 'burst', 'big', 't0', .8), R(.95, 'near:260@t0', 'burn')]),
+            ('corona', 'Corona', 'Every hit adds a ring of light round the blade; at five they fly into the dead in front.', [dict(k='orbit', t=.1, d=1.2, n=5), A('thrust', .3), A('thrust', .7), BOLT(1.3, 't0', .3, False, SMALL(), 'me', .5), BOLT(1.3, 't4', .3, False, SMALL(), 'me', .5), BOLT(1.3, 't2', .3, False, SMALL(), 'me', .5), R(1.6, 't0', 'burn'), R(1.6, 't4', 'burn'), R(1.6, 't2', 'burn')])]),
+        ('heavy', 'Heavy attack', [
+            ('twinwave', 'Twin Shockwave (today)', 'An ice shockwave, then a sun shockwave.', [A('slam', .2), TS(.42, 'me', 1, 'frost'), R(.48, 'near:340@me', 'freeze'), FX(1.1, 'burst', 'nova', 'me', 1.1), R(1.15, 'near:340@me', 'burn')]),
+            ('totality', 'Totality', 'The light goes out round you for 3 s - the dead lose you - then the sun flares back and burns them.', [A('raise', .2), FX(.4, 'above', 'sky', 'me', .8, 'shadowfire'), R(.5, 'near:420@me', 'lost'), FX(1.6, 'burst', 'big', 'me', 1.2), R(1.65, 'near:420@me', 'burn')]),
+            ('twilight', 'Twilight Beam', 'A beam half frost, half sun burns a line through the dead ahead, freezing then burning them.', [A('thrust', .2), dict(k='beam', t=.3, d=.8, to='t1', el='frost'), R(.4, 'line', 'freeze'), dict(k='beam', t=1.0, d=.6, to='t1'), R(1.1, 'line', 'burn')])])]),
+    dict(id='fushammer', cls='spellsword', el='wind', slots=[
+        ('light', 'Light attack', [
+            ('stagger', 'Weight of the Mountain (today)', 'Every hit staggers the dead back a step.', [A('overhead', .2), FX(.42, 'impact', 'spark', 't0', .8), R(.44, 't0', 'stagger')]),
+            ('fuswhisper', 'Fus Whisper', 'Every 3rd hit lets out a small FUS that knocks the one struck flat.', [A('swing', .2), R(.34, 't0', 'stagger'), A('swing', .6), R(.74, 't0', 'stagger'), A('overhead', 1.0), FX(1.22, 'impact', 'core', 't0', .9), R(1.24, 't0', 'knock')]),
+            ('galehammer', 'Gale Hammer', 'Each hit throws a gust through the one struck that pushes the dead behind it back too.', [A('swing', .2), FX(.32, 'impact', 'spark', 't0', .8), R(.34, 't0', 'stagger'), FX(.4, 'ground', 'wave', 't0', .6), R(.5, 't1', 'stagger')])]),
+        ('heavy', 'Heavy attack (a Shout)', [
+            ('fus', 'FUS (today)', 'A short roaring cone (5 m) that knocks down the dead in front of you.', [A('shout', .2), FX(.45, 'ground', 'wave', 'front', 1), R(.5, 'near:300@front', 'knock')]),
+            ('yol', 'YOL', 'The hammer\'s head breathes the Fire Breath Shout: a cone of fire that sets the dead in front burning.', [A('shout', .2), dict(k='beam', t=.4, d=.8, to='t0', fork=['t1', 't4'], el='fire'), R(.5, 't0', 'burn'), R(.55, 't1', 'burn'), R(.55, 't4', 'burn')]),
+            ('fo', 'FO', 'The Frost Breath Shout: a cone of frost that freezes the dead in front of you.', [A('shout', .2), dict(k='beam', t=.4, d=.8, to='t0', fork=['t1', 't4'], el='frost'), R(.5, 't0', 'freeze'), R(.55, 't1', 'freeze'), R(.55, 't4', 'freeze')])])]),
+    dict(id='giantclub', cls='spellsword', el='wind', slots=[
+        ('light', 'Light attack', [
+            ('launch', 'Giant Launch (today)', 'Every hit sends one of the dead flying into the sky.', [A('overhead', .2), FX(.42, 'impact', 'core', 't0', .8), R(.44, 't0', 'fling', dist=900)]),
+            ('bowl', 'Bowling', 'Every hit sends the one struck sliding back into the dead behind it, knocking them all down.', [A('swing', .2), FX(.32, 'impact', 'spark', 't0', .8), R(.34, 't0', 'fling', dist=300), R(.55, 't1', 'knock'), R(.6, 't3', 'knock')]),
+            ('thump', 'Thump', 'Every hit drives the one struck into the ground to its knees; it is stuck there for 2 s.', [A('overhead', .2), FX(.42, 'impact', 'core', 't0', .8), R(.44, 't0', 'shrink'), R(.44, 't0', 'stun')])]),
+        ('heavy', 'Heavy attack', [
+            ('stomp', 'Giant Stomp (today)', 'A ground stomp that knocks down every one of the dead within 8 m.', [A('slam', .2), FX(.42, 'burst', 'nova', 'me', 1.2), R(.5, 'near:460@me', 'knock')]),
+            ('mammoth', 'Mammoth Charge', 'You charge 6 m with the club out in front, flinging the dead in your path.', [dict(k='dash', t=.15, d=.5, to=[140, -40]), A('swing', .3), R(.4, 't0', 'fling'), R(.5, 't1', 'fling')]),
+            ('skyfall', 'Skyfall', 'The club slammed so hard the dead within 5 m are thrown up into the air, then come crashing down.', [A('slam', .2), FX(.42, 'burst', 'nova', 'me', 1), R(.5, 'near:360@me', 'lift'), R(2.0, 'near:360@me', 'die')])])]),
+    dict(id='soulrender', cls='summoner', el='spirit', slots=[
+        ('light', 'Light attack', [
+            ('trap', 'Soul Trap (today)', 'Every kill traps a soul: the gem fills and glows brighter.', [A('swing', .2), R(.34, 't0', 'die'), dict(k='motes', t=.45, **{'from': 't0'}, to='me', d=.6)]),
+            ('siphon', 'Soul Siphon', 'Every hit draws a wisp of soul out of the one struck and into you, healing you a little.', [A('swing', .2), FX(.32, 'impact', 'drain', 't0', .7), R(.34, 't0', 'drain'), dict(k='motes', t=.4, **{'from': 't0'}, to='me', d=.5)]),
+            ('soulburst', 'Soul Burst', 'Kills tear the soul out in a burst that staggers the dead round it.', [A('swing', .2), R(.34, 't0', 'die'), FX(.38, 'burst', 'big', 't0', .7), R(.42, 'near:260@t0', 'stagger')])]),
+        ('heavy', 'Heavy attack (a full gem)', [
+            ('storm', 'Soul Storm (today)', 'With a full gem: the trapped souls rise as spectral warriors and fight beside you for 12 s.', [A('raise', .2), FX(.4, 'burst', 'nova', 'me', .8), dict(k='ghost', t=.6, d=1.8, at=[60, 60], face='t0', swings=[.6, 1.1]), dict(k='ghost', t=.7, d=1.8, at=[-60, 80], face='t4', swings=[.7, 1.2]), R(1.3, 't0', 'die'), R(1.5, 't4', 'die')]),
+            ('wraithwind', 'Wraith Wind', 'With a full gem: the souls stream out as a whirlwind round you for 6 s, cutting the dead that come close.', [A('raise', .2), dict(k='orbit', t=.3, d=1.8, n=8), R(.8, 'near:300@me', 'drain'), R(1.6, 'near:300@me', 'die')]),
+            ('dremora', 'Dremora Lord', 'With a full gem: all the souls together call one great Dremora warrior to fight for you for 20 s.', [A('slam', .2), FX(.4, 'above', 'pillar', [-40, 90], .8), dict(k='ghost', t=.6, d=2.2, at=[-40, 90], face='t0', swings=[.9, 1.5, 2.0]), R(1.4, 't0', 'die'), R(2.1, 't4', 'die')])])]),
+    dict(id='chaurus', cls='alchemist', el='poison', slots=[
+        ('light', 'Light attack', [
+            ('venom', 'Venom (today)', 'Hits poison the dead.', [A('swing', .2), FX(.32, 'impact', 'drain', 't0', .7), R(.34, 't0', 'poison')]),
+            ('paralytic', 'Paralytic Bite', 'Three hits on the same one of the dead paralyse it for 2 s.', [A('swing', .2), R(.34, 't0', 'poison'), A('swing', .55), A('swing', .9), FX(1.02, 'impact', 'core', 't0', .7), R(1.04, 't0', 'stun')]),
+            ('acidedge', 'Acid Edge', 'Hits eat through armour: the poison stacks twice as fast on armoured dead.', [A('swing', .2), FX(.32, 'impact', 'drain', 't0', .9), R(.34, 't0', 'poison'), FX(.5, 'ground', 'mist', 't0', .5)])]),
+        ('heavy', 'Heavy attack', [
+            ('spray', 'Venom Spray (today)', 'A spray of venom in a cone.', [A('swing', .2), dict(k='beam', t=.35, d=.5, to='t0', fork=['t1', 't4']), R(.45, 't0', 'poison'), R(.5, 't1', 'poison'), R(.5, 't4', 'poison')]),
+            ('brood', 'Chaurus Brood', 'The slam bursts a sac of chaurus young that swarm and bite the dead near you.', [A('slam', .2), FX(.42, 'burst', 'big', 'me', .7), BOLT(.5, 't0', .5, True, SMALL('impact', 'drain', .5), 'me', .4), BOLT(.55, 't4', .5, True, SMALL('impact', 'drain', .5), 'me', .4), BOLT(.6, 't2', .5, True, SMALL('impact', 'drain', .5), 'me', .4), R(1.0, 't0', 'poison'), R(1.05, 't4', 'poison'), R(1.1, 't2', 'poison')]),
+            ('spit', 'Hunter\'s Spit', 'A glob of venom flung 10 m that bursts into a pool the dead rot in.', [A('swing', .2), BOLT(.3, 't1', .5, True, SMALL('burst', 'big', .6), 'hand', .7), FX(.85, 'ground', 'mist', 't1', .9), R(.9, 'near:260@t1', 'poison')])])]),
+    dict(id='bound', cls='alchemist', el='shadowfire', slots=[
+        ('light', 'Light attack', [
+            ('brand', 'Brand (today)', 'Hits brand the dead with a violet mark.', [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6), dict(k='mark', t=.35, at='t0', d=1.4), R(.34, 't0')]),
+            ('binding', 'Binding Chain', 'Each hit chains the one struck to the nearest other: whatever hurts one hurts both.', [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6), ARC(.4, 't0', 't4', .9), R(.34, 't0', 'shackle'), R(.45, 't4', 'shackle')]),
+            ('banish', 'Banish', 'The 4th hit on the same one banishes it back to Oblivion in a burst of violet fire.', [A('swing', .2), A('swing', .5), A('swing', .8), A('overhead', 1.1), FX(1.32, 'burst', 'big', 't0', .9), R(1.34, 't0', 'shrink'), R(1.36, 'near:240@t0', 'burn')])]),
+        ('heavy', 'Heavy attack', [
+            ('brandslam', 'Branding Slam (today)', 'A slam that brands every one of the dead within 6 m.', [A('slam', .2), FX(.42, 'ground', 'rune', 'me', 1.1), R(.5, 'near:400@me', 'burn')]),
+            ('chains', 'Chains of Oblivion', 'Violet chains burst from the ground and hold every one of the dead within 6 m for 3 s.', [A('slam', .2), FX(.42, 'ground', 'rune', 'me', 1), R(.5, 'near:400@me', 'shackle')]),
+            ('gate', 'Oblivion Gate', 'The slam tears a small gate open ahead that pulls the dead in for 2 s, then snaps shut in fire.', [A('slam', .2), FX(.42, 'ground', 'rune', 't0', .9), R(.5, 'near:340@t0', 'pull'), FX(1.6, 'burst', 'nova', 't0', 1), R(1.65, 'near:340@t0', 'die')])])]),
+    dict(id='apocrypha', cls='summoner', el='poison', slots=[
+        ('light', 'Cast (light)', [
+            ('lash', 'Tentacle Lash (today)', 'A tentacle lashes up from the ground at the one you aim at.', [A('cast', .2), TS(.4, 't0', .7), R(.45, 't0', 'fling', dist=200)]),
+            ('eye', 'Watcher\'s Eye', 'An eye of Hermaeus Mora opens over the one you aim at; the dead near it forget you for 3 s.', [A('cast', .2), FX(.4, 'above', 'sky', 't0', .5), R(.6, 'near:300@t0', 'lost')]),
+            ('pages', 'Black Pages', 'Pages tear from the book and fly out, slicing the dead in front of you.', [A('cast', .2), BOLT(.25, 't0', .4, True, SMALL(size=.4), size=.4), BOLT(.3, 't4', .4, True, SMALL(size=.4), size=.4), BOLT(.35, 't2', .45, True, SMALL(size=.4), size=.4), R(.65, 't0', 'bleed'), R(.7, 't4', 'bleed'), R(.8, 't2', 'bleed')])]),
+        ('heavy', 'Hold (heavy)', [
+            ('ring', 'Drowning Ring (today)', 'A ring of tentacles bursts round you and drags the dead within 6 m under for 5 s.', [A('raise', .2), TS(.42, 'me', 1.1), R(.5, 'near:400@me', 'shrink'), R(.5, 'near:400@me', 'stun')]),
+            ('seeker', 'Seeker', 'A Seeker rises beside you for 10 s and casts at the dead you fight.', [A('cast', .2), FX(.35, 'ground', 'mist', [-50, 60], .6), dict(k='ghost', t=.5, d=2.0, at=[-50, 60], face='t0', swings=[]), BOLT(.9, 't0', .4, True, SMALL(), [-50, 60], .6), BOLT(1.5, 't4', .4, True, SMALL(), [-50, 60], .6), R(1.3, 't0', 'poison'), R(1.9, 't4', 'poison')]),
+            ('lurker', 'Lurker\'s Arm', 'One giant tentacle rises and sweeps a wide arc in front of you, knocking every one of the dead down.', [A('raise', .2), TS(.4, 't4', 1.1), FX(.6, 'ground', 'wave', 't0', 1), R(.6, 't4', 'knock'), R(.7, 't0', 'knock'), R(.8, 't2', 'knock')])])]),
+    dict(id='spriggan', cls='summoner', el='poison', slots=[
+        ('light', 'Light attack', [
+            ('heartsap', 'Heartsap (today)', 'Hits heal you a little.', [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6), R(.34, 't0'), dict(k='motes', t=.4, **{'from': 't0'}, to='me', d=.5, c=['#0a3a10', '#6aff7a', '#e8ffd0'])]),
+            ('swarm', 'Swarm', 'Hits shake loose a swarm of glowing insects that keeps stinging the one struck.', [A('swing', .2), R(.34, 't0'), dict(k='orbit', t=.4, d=1.2, n=6), R(.6, 't0', 'poison')]),
+            ('thorn', 'Thornlash', 'Hits leave thorns in the dead that make them bleed.', [A('swing', .2), FX(.32, 'impact', 'spark', 't0', .7), R(.34, 't0', 'bleed'), A('swing', .8), R(.94, 't4', 'bleed')])]),
+        ('heavy', 'Heavy attack', [
+            ('roots', 'Roots (today)', 'Roots burst from the ground and hold every one of the dead within 6 m for 4 s.', [A('slam', .2), TS(.42, 'me', 1, 'earth'), R(.5, 'near:400@me', 'shackle')]),
+            ('grove', 'Spriggan\'s Grove', 'A ring of glowing growth spreads round you for 6 s: the party in it heals and the dead in it slow.', [A('slam', .2), FX(.42, 'ground', 'rune', 'me', 1.1), R(.6, 'near:380@me', 'slow')]),
+            ('wildcall', 'Call of the Wild', 'A spectral bear charges out of the wood ahead, knocking the dead aside.', [A('slam', .2), dict(k='ghost', t=.4, d=1.2, at=[0, 80], face='t1', swings=[.4, .8]), R(.8, 't0', 'fling'), R(1.0, 't1', 'knock')])])]),
+    dict(id='wardshield', cls='spellsword', el='holy', slots=[
+        ('block', 'Block (hold)', [
+            ('ward', 'Ward (today)', 'Hold it up: the dead can\'t hit you from the front.', [R(.1, 't0', 'flinch'), FX(.2, 'impact', 'core', 'front', .6), R(.6, 't0', 'flinch')]),
+            ('reflect', 'Reflecting Ward', 'Blows you block flash back as light and burn the one that struck.', [R(.1, 't0', 'flinch'), FX(.2, 'impact', 'core', 'front', .6), BOLT(.3, 't0', .15, False, SMALL(), 'front', .5), R(.45, 't0', 'burn')]),
+            ('dragonward', 'Dragonguard', 'Block a blow at the last moment and a flash stuns every one of the dead in front of you.', [R(.1, 't0', 'flinch'), FX(.25, 'burst', 'nova', 'front', .9), R(.3, 't0', 'stun'), R(.32, 't4', 'stun'), R(.34, 't2', 'stun')])]),
+        ('bash', 'Bash (heavy)', [
+            ('charge', 'Shield Charge (today)', 'A shield charge that flings the dead in your path.', [dict(k='dash', t=.15, d=.4, to=[120, -30]), A('punch', .2), R(.35, 't0', 'fling'), R(.45, 't1', 'fling')]),
+            ('sunbash', 'Sun Bash', 'The bash bursts a ring of light that blinds the dead within 4 m.', [A('punch', .2), FX(.3, 'burst', 'nova', 'front', 1), R(.35, 't0', 'knock'), R(.4, 'near:300@front', 'blind')]),
+            ('shieldwall', 'Shield Wall', 'Plant the shield: a wall of light stands in front of you for 4 s that the dead can\'t pass.', [A('slam', .2), FX(.4, 'above', 'pillar', 'front', .8), R(.5, 'near:260@front', 'knock'), R(1.2, 'near:260@front', 'burn')])])]),
+    dict(id='sweetroll', cls='summoner', el='fire', slots=[
+        ('throw', 'The throw', [
+            ('sing', 'Singing Roll (today)', 'Throw it: it sings a little Nord tune, and every one of the dead nearby runs to it.', [A('throw', .2), BOLT(.3, 'front', .5, True, None, 'hand', .4), R(.9, 'near:500@front', 'pull')]),
+            ('bounce', 'Bouncing Roll', 'It bounces three times, each bounce a little burst of fire.', [A('throw', .2), BOLT(.3, 't0', .35, True, SMALL('burst', 'big', .5), 'hand', .4), BOLT(.7, 't4', .35, True, SMALL('burst', 'big', .5), 't0', .4), BOLT(1.1, 't2', .35, True, SMALL('burst', 'big', .5), 't4', .4), R(.66, 't0', 'burn'), R(1.06, 't4', 'burn'), R(1.46, 't2', 'burn')]),
+            ('sticky', 'Sticky Roll', 'It sticks to the one it hits, and the rest of the dead chase that one.', [A('throw', .2), BOLT(.3, 't0', .45, True, None, 'hand', .4), dict(k='mark', t=.8, at='t0', d=1.4), R(1.0, 'near:500@t0', 'pull')])]),
+        ('end', 'What it does after', [
+            ('fireball', 'Fireball (today)', 'After 6 s it explodes in a fireball. (Someone always steals it first.)', [FX(.2, 'impact', 'core', 'front', .4), R(.2, 'near:400@front', 'pull'), FX(1.4, 'burst', 'big', 'front', 1.2), R(1.45, 'near:340@front', 'die')]),
+            ('sugarrush', 'Sugar Rush', 'It bursts into a sweet cloud that sends the dead in it running from you for 4 s.', [FX(.2, 'impact', 'core', 'front', .4), R(.2, 'near:400@front', 'pull'), FX(1.4, 'ground', 'mist', 'front', 1.1), R(1.5, 'near:340@front', 'cower')]),
+            ('inferno', 'Cinnamon Inferno', 'It bursts into a ring of fire that burns for 5 s.', [FX(.2, 'impact', 'core', 'front', .4), R(.2, 'near:400@front', 'pull'), FX(1.4, 'ground', 'rune', 'front', 1), R(1.5, 'near:340@front', 'burn'), R(2.4, 'near:340@front', 'die')])])]),
+    dict(id='atronach', cls='summoner', el='fire', slots=[
+        ('throw', 'The throw', [
+            ('flame', 'Flame Atronach (today)', 'Throw it: a knee-high Flame Atronach pops out and spins, blasting the dead round it with fire for 10 s.', [A('throw', .2), BOLT(.3, 'front', .5, True, SMALL('burst', 'big', .5), 'hand', .4), dict(k='ghost', t=.85, d=1.4, at=[0, 160], face='t0', swings=[.4, .8], el='fire'), R(1.2, 'near:260@front', 'burn')]),
+            ('frostatro', 'Frost Atronach', 'A little Frost Atronach instead: it stamps the ground and freezes the dead round it.', [A('throw', .2), BOLT(.3, 'front', .5, True, SMALL('burst', 'spikes', .5, ), 'hand', .4, 'frost'), dict(k='ghost', t=.85, d=1.4, at=[0, 160], face='t0', swings=[.5], el='frost'), TS(1.3, 'front', .8, 'frost'), R(1.35, 'near:260@front', 'freeze')]),
+            ('stormatro', 'Storm Atronach', 'A little Storm Atronach: it spins and throws lightning to the dead round it.', [A('throw', .2), BOLT(.3, 'front', .5, True, SMALL('impact', 'spark', .5), 'hand', .4, 'shock'), dict(k='ghost', t=.85, d=1.4, at=[0, 160], face='t0', swings=[.5], el='shock'), ARC(1.2, 'front', 't0', .3), ARC(1.3, 'front', 't4', .3), R(1.25, 't0', 'shock'), R(1.35, 't4', 'shock')])]),
+        ('end', 'When it\'s done', [
+            ('dance', 'The Dance (today)', 'It dances when it\'s done, then fades.', [dict(k='ghost', t=.1, d=1.6, at=[0, 160], face='me', swings=[.3, .6, .9, 1.2], el='fire'), FX(1.7, 'impact', 'core', 'front', .5)]),
+            ('lastblast', 'Last Blast', 'When it\'s done it bursts in fire, burning every one of the dead round it.', [dict(k='ghost', t=.1, d=1.0, at=[0, 160], face='t0', swings=[.4], el='fire'), FX(1.1, 'burst', 'big', 'front', 1.1), R(1.15, 'near:300@front', 'burn')]),
+            ('hopback', 'Hop Back', 'When it\'s done it hops back into your hand: one more throw.', [dict(k='ghost', t=.1, d=1.0, at=[0, 160], face='me', swings=[.4], el='fire'), BOLT(1.0, 'me', .5, True, None, 'front', .4)])])]),
+    dict(id='eggsac', cls='summoner', el='poison', slots=[
+        ('throw', 'The throw', [
+            ('web', 'Webs (today)', 'Throw it: it bursts into webs that stick the dead in place for 6 s while spiderlings bite them.', [A('throw', .2), BOLT(.3, 't0', .5, True, SMALL('burst', 'big', .5), 'hand', .4), FX(.85, 'ground', 'rune', 't0', .9), R(.9, 'near:300@t0', 'shackle')]),
+            ('broodmother', 'Brood Mother', 'One big frostbite spider bursts out instead and fights for you for 10 s.', [A('throw', .2), BOLT(.3, 't0', .5, True, SMALL('burst', 'big', .5), 'hand', .4), dict(k='ghost', t=.85, d=1.6, at=[40, 200], face='t0', swings=[.5, 1.0]), R(1.4, 't0', 'die'), R(1.9, 't4', 'poison')]),
+            ('frostweb', 'Frostbite Web', 'The webs are rimed with frost: the dead stuck in them freeze solid.', [A('throw', .2), BOLT(.3, 't0', .5, True, SMALL('burst', 'spikes', .5), 'hand', .4, 'frost'), FX(.85, 'ground', 'rune', 't0', .9, 'frost'), R(.9, 'near:300@t0', 'freeze')])]),
+        ('end', 'The webbed dead', [
+            ('double', 'Double Damage (today)', 'The webbed dead take double damage.', [FX(.2, 'ground', 'rune', 't0', .9), R(.2, 'near:300@t0', 'shackle'), A('swing', .8), FX(.92, 'impact', 'core', 't0', 1), R(.95, 't0', 'die')]),
+            ('venomburst', 'Venom Burst', 'When the web fades it bursts in venom on every one still in it.', [FX(.2, 'ground', 'rune', 't0', .9), R(.2, 'near:300@t0', 'shackle'), FX(1.4, 'burst', 'big', 't0', 1), R(1.45, 'near:300@t0', 'poison')]),
+            ('cocoon', 'Cocoon', 'The dead that die in the web are wrapped up, and burst into more spiderlings.', [FX(.2, 'ground', 'rune', 't0', .9), R(.2, 'near:300@t0', 'shackle'), R(.9, 't0', 'die'), BOLT(1.1, 't4', .4, True, SMALL('impact', 'drain', .4), 't0', .4), BOLT(1.15, 't2', .4, True, SMALL('impact', 'drain', .4), 't0', .4), R(1.5, 't4', 'poison'), R(1.55, 't2', 'poison')])])]),
+]
 # the wonders (Nov 27: "the wonders aren't in the weapon & effects"): each its model, its look, and what its description says it does
 def JAV(t, to, d, curve, frm, size=1.0): return dict(BOLT(t, to, d, curve, None, frm, size), model='javelin', len=150)
 # the wonders (Nov 27: "the wonders aren't in the weapon & effects"; "it needs to look and have the more customizable options like the
@@ -1233,10 +1501,10 @@ def ACTS(*seq, el=None, fx=()):
     return out + list(fx)
 def STY(i, n, what, *seq, fx=()): return dict(id=i, name=n, what=what, acts=ACTS(*seq, fx=fx))
 ALTAR_FREE = [   # (the moment an Echo Altar is freed: what you do before it)
-    STY('kneel', 'Kneel and Lay a Hand', 'You go down on one knee before the altar and lay your hand on its stone; a pillar of gold light climbs out of it into the sky.', 'kneel', fx=[FX(1.1, 'above', 'pillar', 'front', 1.0, 'holy'), FX(1.3, 'ground', 'rune', 'front', .8, 'holy')]),
-    STY('lift', 'Lift the Curse', 'You raise both hands and the curse is pulled up out of the altar as black smoke, then burns away gold.', 'raise', fx=[FX(.6, 'burst', 'nova', 'front', .7, 'shadowfire'), FX(1.2, 'above', 'pillar', 'front', .9, 'holy')]),
-    STY('shout', 'Shout It Free', 'You draw breath and Shout at the altar; the Thu\'um cracks the curse off it in a ring of light.', 'shout', fx=[FX(.45, 'burst', 'nova', 'front', 1.0, 'wind'), FX(.6, 'ground', 'wave', 'front', .9, 'holy')]),
-    STY('plunge', 'Drive the Weapon In', 'Your class weapon raised high and driven into the ground before the altar: runes race to it and it erupts in light.', 'overhead', fx=[FX(.5, 'ground', 'rune', 'front', 1.0, 'holy'), FX(1.0, 'above', 'pillar', 'front', 1.0, 'holy')]),
+    STY('kneel', 'Kneel and Lay a Hand (your pick - in the game now)', 'Any of you, once the Dragon Priest has fallen: you go down on one knee before the altar and lay your hand on its stone; a pillar of gold light climbs out of it, then the freeing as it is in the game.', 'kneel', fx=[FX(1.1, 'above', 'pillar', 'front', 1.0, 'holy'), FX(1.3, 'ground', 'rune', 'front', .8, 'holy'), dict(k='altarfree', t=1.6)]),
+    STY('lift', 'Lift the Curse', 'You raise both hands and the curse is pulled up out of the altar as black smoke, then burns away gold.', 'raise', fx=[FX(.6, 'burst', 'nova', 'front', .7, 'shadowfire'), FX(1.2, 'above', 'pillar', 'front', .9, 'holy'), dict(k='altarfree', t=1.5)]),
+    STY('shout', 'Shout It Free', 'You draw breath and Shout at the altar; the Thu\'um cracks the curse off it in a ring of light.', 'shout', fx=[FX(.45, 'burst', 'nova', 'front', 1.0, 'wind'), FX(.6, 'ground', 'wave', 'front', .9, 'holy'), dict(k='altarfree', t=1.0)]),
+    STY('plunge', 'Drive the Weapon In', 'Your class weapon raised high and driven into the ground before the altar: runes race to it and it erupts in light.', 'overhead', fx=[FX(.5, 'ground', 'rune', 'front', 1.0, 'holy'), FX(1.0, 'above', 'pillar', 'front', 1.0, 'holy'), dict(k='altarfree', t=1.4)]),
 ]
 MOVESTYLES = [
     ('Class weapons', [
@@ -1314,6 +1582,56 @@ MOVESTYLES = [
     ]),
 ]
 
+# (Noah, Nov 29, every Movesets card: "the attack speed is too fast in the preview it make the weapon appear weightless and looks
+# choppy these previews needs to look exactly how they would in game from an actual player") the movesets now are the game's own:
+# the attack animations installed in your game (MCO, OAR and DAR movesets), read from your files and played on you at their own
+# speed - each light attack runs into the next where the game lets it (its combo window), the body carried as far as the game
+# carries it, then the power attack. tools/hkx/anim_export.py writes them for the page (other authors' work: built, never committed)
+_D, _O = 'anims_mco/DynamicAnimationReplacer/_CustomConditions/', 'anims_mco/OpenAnimationReplacer/'
+def _mco(folder, light, heavy, ext='hkx', pre='mco_'): return [f'{folder}/{pre}attack{i}.{ext}' for i in light], [f'{folder}/{pre}powerattack{i}.{ext}' for i in heavy]
+ANIMSETS = [
+    dict(id='scythe', name='MCO Scythe', src='DAR 31117046 (the scythe keyword)', **dict(zip(('light', 'heavy'), _mco(_D + '31117046', range(1, 9), [1], pre='MCO_')))),
+    dict(id='wolong', name='Wo Long Quarterstaff', src='DAR 7001301 (Animated Armoury\'s quarterstaff keyword)', **dict(zip(('light', 'heavy'), _mco(_D + '7001301', range(1, 7), [1], ext='HKX')))),
+    dict(id='spear', name='Spear', src='DAR 8900003 (spear and pike keywords)', **dict(zip(('light', 'heavy'), _mco(_D + '8900003', range(1, 5), [1])))),
+    dict(id='rapier', name='Rapier', src='OAR RapierAnimaton (the rapier keyword)', **dict(zip(('light', 'heavy'), _mco(_O + 'RapierAnimaton/Rapier', range(1, 6), [1])))),
+    dict(id='sword1h', name='MCO One-handed sword', src='DAR 21 (any one-handed sword)', **dict(zip(('light', 'heavy'), _mco(_D + '21', range(1, 4), [1])))),
+    dict(id='dagger', name='MCO Dagger', src='DAR 22 (any dagger)', **dict(zip(('light', 'heavy'), _mco(_D + '22', range(1, 3), [1])))),
+    dict(id='waraxe', name='MCO War axe', src='DAR 23 (any war axe)', **dict(zip(('light', 'heavy'), _mco(_D + '23', range(1, 3), [1])))),
+    dict(id='mace', name='MCO Mace', src='DAR 24 (any mace)', **dict(zip(('light', 'heavy'), _mco(_D + '24', range(1, 3), [1])))),
+    dict(id='lgs2', name='Light Greatsword (two hands)', src='OAR ERmoveset Light Greatswords 2hm (any greatsword)', light=[f'anims_er/017 ERmoveset_LightGreatswords2hm/Base/mco_attack{i}.hkx' for i in range(1, 6)], heavy=['anims_er/017 ERmoveset_LightGreatswords2hm/Base/mco_powerattack1.hkx']),
+    dict(id='lgs1', name='Light Greatsword (one hand)', src='OAR ERmoveset Light Greatswords 1hm', light=[f'anims_er/016 ERmoveset_LightGreatswords1hm/Base/mco_attack{i}.hkx' for i in range(1, 6)], heavy=['anims_er/016 ERmoveset_LightGreatswords1hm/Base/mco_powerattack1.hkx']),
+    dict(id='gs2h', name='MCO Greatsword', src='DAR 25 (greatswords, under the Light Greatswords)', **dict(zip(('light', 'heavy'), _mco(_D + '25', range(1, 3), [1])))),
+    dict(id='axe2h', name='MCO Battleaxe and warhammer', src='DAR 26 (battleaxes and warhammers)', **dict(zip(('light', 'heavy'), _mco(_D + '26', range(1, 4), [1])))),
+    # Skyrim's own chains (your pick, Nov 29: no MCO): two swings that alternate, then the power attack - Skyrim's own, or Animated
+    # Armoury's for its own weapon types
+    dict(id='van1h', name='Skyrim\'s one-handed chain', src='Skyrim\'s own (no MCO)', mco=0, light=[f'anims_van/meshes/actors/character/animations/1hm_attack{x}.hkx' for x in ('right', 'left', 'right')], heavy=['anims_van/meshes/actors/character/animations/1hm_attackpower.hkx']),
+    dict(id='van2hm', name='Skyrim\'s greatsword chain', src='Skyrim\'s own (no MCO)', mco=0, light=[f'anims_van/meshes/actors/character/animations/2hm_attack{x}.hkx' for x in ('right', 'left', 'right')], heavy=['anims_van/meshes/actors/character/animations/2hm_attackpower.hkx']),
+    dict(id='van2hw', name='Skyrim\'s battleaxe chain', src='Skyrim\'s own (no MCO)', mco=0, light=[f'anims_van/meshes/actors/character/animations/2hw_attack{x}.hkx' for x in ('right', 'left', 'right')], heavy=['anims_van/meshes/actors/character/animations/2hw_attackpower.hkx']),
+    dict(id='aa_qstaff', name='Animated Armoury quarterstaff chain', src='Animated Armoury (no MCO)', mco=0, light=[f'anims_aa/2000000013/2hw_attack{x}.hkx' for x in ('right', 'left', 'right')], heavy=['anims_van/meshes/actors/character/animations/2hw_attackpower.hkx']),
+    dict(id='aa_pike', name='Animated Armoury pike chain', src='Animated Armoury (no MCO)', mco=0, light=[f'anims_aa/2000000011/2hm_attack{x}.hkx' for x in ('right', 'left', 'right')], heavy=['anims_van/meshes/actors/character/animations/2hm_attackpower.hkx']),
+    dict(id='aa_rapier', name='Animated Armoury rapier chain', src='Animated Armoury (no MCO)', mco=0, light=[f'anims_aa/2000000014/1hm_attack{x}.hkx' for x in ('right', 'left', 'right')], heavy=['anims_aa/2000000014/1hm_attackpower.hkx']),
+    dict(id='aa_halberd', name='Animated Armoury halberd chain', src='Animated Armoury (no MCO)', mco=0, light=[f'anims_aa/2000000012/2hw_attack{x}.hkx' for x in ('right', 'left', 'right')], heavy=['anims_van/meshes/actors/character/animations/2hw_attackpower.hkx']),
+    dict(id='staffcast', name='Staff cast (right hand)', src='OAR Magic Spell Casting (staves and wands; no MCO)', mco=0, light=['anims_mag/OpenAnimationReplacer/Magic Spell Casting/Main/mrh_Release.hkx'] * 3, heavy=['anims_mag/OpenAnimationReplacer/Magic Spell Casting/Main/mrh_preaimedcon.hkx', 'anims_mag/OpenAnimationReplacer/Magic Spell Casting/Main/mrh_aimedconcentration.hkx', 'anims_mag/OpenAnimationReplacer/Magic Spell Casting/Main/mrh_aimedconcentration.hkx']),
+    dict(id='ritual', name='Ritual cast (both hands)', src='OAR Magic Spell Casting (ritual spells; no MCO)', mco=0, light=['anims_mag/OpenAnimationReplacer/Magic Spell Casting/Main/ritualspell_aimrelease.hkx'] * 2, heavy=['anims_mag/OpenAnimationReplacer/Magic Spell Casting/Main/ritualspell_release.hkx']),
+    dict(id='fists', name='Fists', src='Skyrim\'s own (with SkySA; no MCO)', mco=0, light=['anims_mag/h2h_attackright.hkx', 'anims_mag/h2h_attackleft.hkx', 'anims_mag/h2h_attackright.hkx'], heavy=['anims_mag/skysa_power2hw1.hkx']),
+]
+# each weapon's choices: the first is the one your game plays now (by its type and keywords), the others installed sets that fit it
+MOVESET_OF = {   # (first: Skyrim's own chain, your pick - no MCO; the MCO set your game plays now with MCO installed is last)
+    'cw_scythe': ['van2hw', 'aa_halberd', 'scythe'], 'cw_staff': ['aa_qstaff', 'van2hw', 'wolong'], 'cw_wand': ['staffcast', 'ritual'],
+    'cw_rapier': ['aa_rapier', 'van1h', 'rapier'], 'tab_pike': ['aa_pike', 'van2hm', 'spear'], 'tab_scythe': ['van2hw', 'scythe'],
+    'tab_rapier': ['aa_rapier', 'van1h', 'rapier'], 'tab_mace': ['van1h', 'mace'], 'tab_staff': ['aa_qstaff', 'van2hw', 'wolong'],
+    'wd_soulcaller': ['staffcast', 'ritual'], 'wd_javelin': ['staffcast', 'aa_pike'], 'wd_mutagen': ['staffcast', 'van1h'],
+    'wd_slayer': ['van1h', 'aa_rapier', 'sword1h'], 'wd_bane': ['van2hm', 'lgs2'],
+    'sk_1h': ['van1h', 'sword1h', 'mace'], 'sk_2h': ['van2hm', 'van2hw', 'lgs2'], 'sk_dagger': ['van1h', 'dagger'], 'sk_fists': ['fists'], 'sk_staff': ['staffcast', 'ritual'],
+}
+_AS = {a['id']: a for a in ANIMSETS}
+for _g, _items in MOVESTYLES:
+    for _it in _items:
+        if _it['id'] not in MOVESET_OF: continue
+        _it['styles'] = [dict(id=_sid, name=_AS[_sid]['name'] + (' - needs MCO (your game now)' if _AS[_sid].get('mco', 1) else ''), clips=[f'{_sid}_l{j}' for j in range(len(_AS[_sid]['light']))] + [f'{_sid}_h{j}' for j in range(len(_AS[_sid]['heavy']))], heavyAt=len(_AS[_sid]['light']),
+                              what=f"{len(_AS[_sid]['light'])} light attacks in a row as the game chains them, then the power attack. From {_AS[_sid]['src']}.") for _i, _sid in enumerate(MOVESET_OF[_it['id']])]
+        _it['real'] = True
+
 def main():
     class_looks()
     wonder_looks()
@@ -1329,7 +1647,7 @@ def main():
                 decided=DECIDED, latest=LATEST, waiting=WAITING,
                 builds=builds(), installs=INSTALLS, bible=BIBLE,
                 elements=[dict(id=a, name=b, col=c, about=d) for a, b, c, d in ELEMENTS], kit=[dict(name=a, about=b) for a, b in KIT_PARTS],
-                classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, wonders=WONDERS, altarfree=ALTAR_FREE, movestyles=[dict(group=g, items=it) for g, it in MOVESTYLES], puzzles=[dict(city=c, opts=[dict(id=i, name=n, how=h) for i, n, h in o]) for c, o in PUZZLES])
+                classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, tabmoves=TABLET_MOVES, wonders=WONDERS, altarfree=ALTAR_FREE, movestyles=[dict(group=g, items=it) for g, it in MOVESTYLES], animsets=[dict(id=a['id'], clips=[dict(id=f"{a['id']}_l{j}", src=x) for j, x in enumerate(a['light'])] + [dict(id=f"{a['id']}_h{j}", src=x) for j, x in enumerate(a['heavy'])]) for a in ANIMSETS if any(a['id'] in v for v in MOVESET_OF.values())], puzzles=[dict(city=c, opts=[dict(id=i, name=n, how=h) for i, n, h in o]) for c, o in PUZZLES])
     data['movesets'] = MOVESETS
     data['mods'] = json.loads((HERE / 'mods.json').read_text())   # (Nov 28: every mod, used or not, for his ticks)
     for k in ('modstack', 'nexus', 'modnow'):

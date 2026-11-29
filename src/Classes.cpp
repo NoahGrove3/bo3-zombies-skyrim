@@ -197,7 +197,7 @@ namespace coa::Classes
 			g_lanternGiven = true;
 			if (a_p->GetItemCount(l) > 0) return;
 			GiveItem(a_p, l, 1, true);
-			logger::info("classes: the Light Orb given, worn");
+			logger::info("classes: the Dragonborn Cloak given, worn");
 		}
 		void GiveKit(int a_cls)
 		{
@@ -989,7 +989,7 @@ namespace coa::Classes
 		// (Noah: the belt lantern is an item now) a character from before it is handed one, worn
 		if (g_class.load() >= 0 && !g_lanternGiven && p->Is3DLoaded() && !ItemMenusOpen()) {
 			GiveLantern(p);
-			Hud::Banner("The Light Orb floats over your head - take it off and it goes dark", 5.0f);
+			Hud::Banner("The Dragonborn Cloak's embers drift round you - take it off and it goes dark", 5.0f);
 		}
 		// (Noah: the Madness Sword for the Spellsword) a Spellsword from before it trades the Bolgan Sword for it, once
 		if (static bool madGiven = false; !madGiven && g_class.load() == coffer::kSpellsword && p->Is3DLoaded() && !ItemMenusOpen()) {
@@ -4000,17 +4000,17 @@ namespace coa::Classes
 		inline const Card kCards[] = {
 			// (Noah, Nov 27 test of 3edd0b7: "All the weapons descriptions needs to be updated with the changes too") each class's own
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
-			{ "Radiant Quarterstaff", "The Summoner's Ebony quarterstaff. Its moves wake as it is upgraded.",
-				{ "Tier I - Radiant Strike: each strike flares with sunlight that sears the dead and staggers them.", "Tier II - Pillar of Dawn: your heavy attack calls a pillar of sunlight down on the one ahead.",
+			{ "Radiant Quarterstaff", "The Summoner's own Ebony quarterstaff. Its moves wake as it is upgraded.",
+				{ "Tier I - Radiant Strike: each strike flares with sunlight that sears the dead and blinds them for a moment.", "Tier II - Pillar of Dawn: your heavy attack calls a pillar of sunlight down on the one ahead.",
 				  "Tier III - Ancestor's Guard: every 20 kills, a warrior of light rises where the 20th fell and fights beside you for 12 s." } },
-			{ "Carian Wand", "Destruction's Daedric wand. Tap attack: a glintstone bolt that bends toward the nearest of the dead (one every 0.5 s).",
+			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a glintstone bolt that bends toward the nearest of the dead (one every 0.5 s).",
 				{ "Tier I - Glintstone Bolt: the bolts strike harder.", "Tier II - Arcane Ray: hold attack for a beam from the tip, wider and hotter the longer you hold; it drains magicka.",
 				  "Tier III - Starfall: every 25th bolt, twelve great bolts rain down in front of you." } },
 			{ "Shadowflame Scythe", "The Alchemist's Dragon Priest scythe. Sheathe it to bring your flasks to hand.",
 				{ "Tier I - Reaping Arc: each sweep cuts every one of the dead in front of you and sets them smouldering in shadowfire (it stacks three deep).",
 				  "Tier II - Shadowfire Eruption: your heavy attack drives the blade down and geysers of shadowfire burst up round you.",
 				  "Tier III - Philosopher's Edge: every 10th kill, your next kill bursts into Cursed Essence (+150) and shadowfire." } },
-			{ "Spellbound Rapier", "The Spellsword's Daedric rapier. Its moves follow the spell in your other hand.",
+			{ "Spellbound Rapier", "The Spellsword's own Daedric rapier. Its moves follow the spell in your other hand.",
 				{ "Tier I - Spellthrust: each thrust that lands carries the spell - fire burns, frost slows, shock arcs to one more.",
 				  "Tier II - Spell Pillar: your heavy attack pours a pillar of your element down on the one ahead.",
 				  "Tier III - Elemental Wake: your kills leave a patch of your element for 4 s that hurts the dead crossing it." } },

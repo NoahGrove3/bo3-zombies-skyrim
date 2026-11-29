@@ -714,7 +714,10 @@ namespace coa
 		void  OnWave(bool a_cleared);       // the night's waves: one begins (false) or is cleared (true)
 		void  OnChampionSlain(int a_town);  // a city's champion fell (Director)
 		bool  PriestWaits();        // here, a city whose trials are done waits for its Dragon Priest (the night's last foe)
-		void  OnNightCleared();     // the night's last wave fell: a city whose Dragon Priest fell tonight is freed now
+		void  OnNightCleared();     // the night's last wave fell: a city whose Dragon Priest fell tonight waits for a hand on its altar
+		void  PriestFell(int a_town);                        // (a friend's Dragon Priest fell: the city waits for a hand here too)
+		bool  WaitsForHand(int a_town);                      // its Dragon Priest fallen: a hand on its Echo Altar frees it
+		bool  LayHand(RE::PlayerCharacter* a_p, int a_town); // (Noah, Nov 29) you kneel and lay a hand on it: the freeing
 		void  ForgetPendingLift();  // a load: no Jarl's fall is waiting
 		void  MigrateRites();               // a save from the four-rite cities: freed stays freed, the rest begin the trials
 		void  NewGamePlus();                // Stage 5, the Seat of the Awakened: every city back under the curse, the nights start over

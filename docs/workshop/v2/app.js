@@ -406,6 +406,9 @@ ${(D.clips || []).length ? `<div class="wgrid">${D.clips.map(c => `<div class="c
 // ---- (Noah, Nov 29: "I also want to change the Light orb can you give me like 5 previews to choose from for players light source? could
 // be a hip lantern or something else") five lights you carry through the night, each on you from behind at night, lighting the ground
 const LIGHTS = [
+  // (Noah, Nov 29, his choice: "a player aura of light embers of fire not dense enough to blind vision titled "Dragonborn Cloak" as an
+  // equipable and unequipable item") - in the game now (tools/dragoncloak.py), replacing the Light Orb
+  { id: 'cloak', name: 'Dragonborn Cloak (your pick)', about: 'Your note, built: fire-embers drifting up all round you from your feet to your shoulders, sparse and kept out from your body so they never cloud your view. It lights everything within 15 m in ember-warm light. It\'s an item in your inventory: worn, it glows; taken off, it goes dark. It replaces the Light Orb.', light: '#ff9a4a', at: [50, 66], r: 40 },
   { id: 'lantern', name: 'Hip Lantern', about: 'An iron lantern hooked to your belt at the left hip: a warm candle flame behind smoked glass that sways with your steps and throws a pool of firelight round your feet. Most like Skyrim.', light: '#ffb45a', at: [43, 67], r: 34 },
   { id: 'wisp', name: 'Ember Wisp', about: 'A small spirit of embers that floats at your shoulder and slowly circles you, trailing sparks; its light moves with it, so the shadows turn as it goes round.', light: '#ff8a3c', at: [62, 40], r: 34 },
   { id: 'soul', name: 'Soul Cage', about: 'A little caged soul hung from your right shoulder plate: a cold blue-white light that breathes slowly, ghostly, like the Echo Altar\'s.', light: '#9fd0ff', at: [57, 45], r: 32 },
@@ -416,6 +419,7 @@ function lightSvg(id) {
   // (you from behind: hood, cloak over the shoulders, arms, the belt, legs apart)
   const fig = `<path class="fig" d="M50 27c-3.6 0-6 2.8-6 6.4 0 2.6 1.2 4.6 3 5.6l-6.6 2.6c-3 1.2-4.6 3.6-5.2 7l-2.6 13.4c-.3 1.6.6 2.6 1.8 2.6s1.8-.8 2.1-2.2l2.4-10.6.4 12.4-1.2 4h1.8l-.6 23.8h5.4l2.2-20.6h2l2.2 20.6h5.4l-.6-23.8h1.8l-1.2-4 .4-12.4 2.4 10.6c.3 1.4.9 2.2 2.1 2.2s2.1-1 1.8-2.6l-2.6-13.4c-.6-3.4-2.2-5.8-5.2-7l-6.6-2.6c1.8-1 3-3 3-5.6 0-3.6-2.4-6.4-6-6.4z"/><path d="M41.6 62.4h16.8" stroke="#3a2c20" stroke-width="1.2"/>`;
   const L = {
+    cloak: `<g><circle cx="63.1" cy="67.3" r="0.74" fill="#ff8a3c" class="ember" style="animation-delay:-2.56s;animation-duration:2.27s"/><circle cx="34.8" cy="47.5" r="0.44" fill="#ff8a3c" class="ember" style="animation-delay:-2.55s;animation-duration:3.50s"/><circle cx="37.7" cy="73.7" r="0.54" fill="#ff8a3c" class="ember" style="animation-delay:-2.01s;animation-duration:3.37s"/><circle cx="66.1" cy="40.8" r="0.72" fill="#ffd27a" class="ember" style="animation-delay:-0.79s;animation-duration:3.07s"/><circle cx="44.2" cy="74.7" r="0.42" fill="#ffd27a" class="ember" style="animation-delay:-0.00s;animation-duration:2.41s"/><circle cx="37.2" cy="82.9" r="0.38" fill="#ff8a3c" class="ember" style="animation-delay:-1.23s;animation-duration:2.22s"/><circle cx="38.3" cy="45.8" r="0.63" fill="#ffd27a" class="ember" style="animation-delay:-0.01s;animation-duration:2.45s"/><circle cx="45.4" cy="83.3" r="0.51" fill="#ff8a3c" class="ember" style="animation-delay:-1.63s;animation-duration:2.24s"/><circle cx="42.3" cy="65.7" r="0.76" fill="#ff8a3c" class="ember" style="animation-delay:-0.41s;animation-duration:3.20s"/><circle cx="37.9" cy="40.9" r="0.36" fill="#ff8a3c" class="ember" style="animation-delay:-1.56s;animation-duration:3.37s"/><circle cx="56.1" cy="79.5" r="0.60" fill="#ffd27a" class="ember" style="animation-delay:-1.00s;animation-duration:2.65s"/><circle cx="38.8" cy="50.4" r="0.50" fill="#ff8a3c" class="ember" style="animation-delay:-0.92s;animation-duration:3.19s"/><circle cx="65.1" cy="45.9" r="0.60" fill="#ff8a3c" class="ember" style="animation-delay:-0.47s;animation-duration:3.50s"/><circle cx="64.7" cy="92.2" r="0.52" fill="#ffd27a" class="ember" style="animation-delay:-1.75s;animation-duration:2.23s"/><circle cx="60.6" cy="67.0" r="0.44" fill="#ffd27a" class="ember" style="animation-delay:-0.04s;animation-duration:2.26s"/><circle cx="42.7" cy="81.1" r="0.70" fill="#ffd27a" class="ember" style="animation-delay:-0.67s;animation-duration:2.82s"/><circle cx="37.4" cy="50.3" r="0.80" fill="#ffd27a" class="ember" style="animation-delay:-0.89s;animation-duration:2.56s"/><circle cx="61.6" cy="85.7" r="0.57" fill="#ffd27a" class="ember" style="animation-delay:-2.29s;animation-duration:3.08s"/><circle cx="36.1" cy="78.0" r="0.62" fill="#ff8a3c" class="ember" style="animation-delay:-0.49s;animation-duration:2.57s"/><circle cx="47.0" cy="72.9" r="0.46" fill="#ff8a3c" class="ember" style="animation-delay:-2.14s;animation-duration:2.42s"/><circle cx="66.3" cy="42.7" r="0.75" fill="#ff8a3c" class="ember" style="animation-delay:-0.76s;animation-duration:3.44s"/><circle cx="34.8" cy="61.7" r="0.42" fill="#ffd27a" class="ember" style="animation-delay:-1.24s;animation-duration:2.49s"/><circle cx="42.0" cy="83.3" r="0.61" fill="#ffd27a" class="ember" style="animation-delay:-0.83s;animation-duration:2.96s"/><circle cx="61.2" cy="73.7" r="0.55" fill="#ff8a3c" class="ember" style="animation-delay:-0.05s;animation-duration:2.26s"/></g>`,
     lantern: `<g class="sway" style="transform-origin:44px 62px" transform="translate(-1,1)"><line x1="44" y1="58" x2="44" y2="62" stroke="#3a2c20" stroke-width=".8"/><rect x="41.6" y="62" width="4.8" height="6.4" rx=".8" fill="#2a2018" stroke="#6a5030" stroke-width=".5"/><rect x="42.4" y="62.8" width="3.2" height="4.8" fill="#ffcf7a" class="flick"/><path d="M41.2 62 h5.6 l-1-1.4 h-3.6z" fill="#3a2c20"/></g>`,
     wisp: `<g class="orbit" style="transform-origin:50px 46px"><circle cx="62" cy="40" r="1.6" fill="#fff1c8" class="flick"/><circle cx="62" cy="40" r="3.6" fill="#ff8a3c" opacity=".55"/><circle cx="59" cy="42" r=".7" fill="#ffb060"/><circle cx="57" cy="43.4" r=".5" fill="#ff8a3c"/><circle cx="55.4" cy="44.2" r=".35" fill="#c8401c"/></g>`,
     soul: `<g><line x1="57" y1="41" x2="57" y2="43" stroke="#555" stroke-width=".5"/><path d="M54.8 43h4.4v5.4h-4.4z" fill="none" stroke="#8a8f99" stroke-width=".45"/><path d="M56.3 43v5.4M57.7 43v5.4" stroke="#8a8f99" stroke-width=".3"/><circle cx="57" cy="45.8" r="1.5" fill="#e6f4ff" class="breathe"/></g>`,
@@ -427,7 +431,7 @@ function lightSvg(id) {
 function drawLight() {
   clearViews();
   const box = $('#wbody');
-  box.innerHTML = `<p class="hint">Your light through the night. Today it's the Light Orb over your head; your note asks for something else. Five to choose from, each shown on you from behind on a night in Riverwood, lighting the ground round you as it would in the game. Pick one and it replaces the orb in the next build (it keeps the orb's reach: about 15 m).</p>
+  box.innerHTML = `<p class="hint">Your light through the night. Your pick, the Dragonborn Cloak, is in the game now in place of the Light Orb. Five to choose from, each shown on you from behind on a night in Riverwood, lighting the ground round you as it would in the game. Pick one and it replaces the orb in the next build (it keeps the orb's reach: about 15 m).</p>
 <div class="lgrid">${LIGHTS.map(l => `<article class="wcard lcard" data-lsrc="${l.id}"><div class="lstage" style="--lc:${l.light};--lx:${l.at[0]}%;--ly:${l.at[1]}%;--lr:${l.r}%"><div class="bg" style="background-image:url('frames/night.jpg')"></div><div class="lpool"></div>${lightSvg(l.id)}</div><div class="wb"><h4>${esc(l.name)}</h4><p>${esc(l.about)}</p><div class="row"><button class="btn pass" data-lpick="${l.id}" aria-pressed="false">Pick this light</button></div></div></article>`).join('')}</div>
 <textarea rows="2" id="lnote" placeholder="Anything about your light (optional)" aria-label="Note on your light" style="margin-top:12px"></textarea><span class="saved" id="lsaved"></span>`;
   box.onclick = async e => { const b = e.target.closest('button[data-lpick]'); if (!b) return; const prev = DB.get('lightsrc', 'pick') || {}; await saveTo('lightsrc', 'pick', { pick: prev.pick === b.dataset.lpick ? '' : b.dataset.lpick, note: $('#lnote').value.slice(0, 2000) }, $('#lsaved')); paintLight(); };
@@ -454,26 +458,26 @@ function mvBlock(id, name, cls, key, opts, sub) {
 function mvOpts(id) { if (id === 'altar') return D.altarfree; for (const g of D.movestyles) for (const it of g.items) if (it.id === id) return it.styles; return []; }
 function mvStart(col) {
   if (!GL.ok || col.__v) return;
-  const v = actionView($('canvas', col)); VIEWS.push(v); col.__v = v; MVV[col.dataset.mvs] = v;
+  const v = actionView($('canvas', col), { altar: col.dataset.mvs === 'altar' }); VIEWS.push(v); col.__v = v; MVV[col.dataset.mvs] = v;
   v.setPlayer(col.dataset.cls, col.dataset.key || null, 'o1');
   const p = DB.get('mvpick', col.dataset.mvs) || {}, opts = mvOpts(col.dataset.mvs), o = opts.find(x => x.id === p.pick) || opts[0];
   mvPlay(col, o.id);
 }
 function mvPlay(col, sid) {
   const o = mvOpts(col.dataset.mvs).find(x => x.id === sid); if (!o || !col.__v) return;
-  col.__v.script(o.acts, col.dataset.mvs === 'altar' ? 'holy' : 'fire');
+  if (o.clips) col.__v.clips(o.clips, o.heavyAt, 'fire'); else col.__v.script(o.acts, col.dataset.mvs === 'altar' ? 'holy' : 'fire');
   $$('.mvopt', col).forEach(b => b.classList.toggle('playing', b.dataset.sty === sid)); col.dataset.showing = sid;
 }
 function drawMovesets() {
   clearViews();
   const box = $('#wbody'), M = D.movesets, st = { todo: 'To make', doing: 'Being made', review: 'Yours to review', done: 'In the game' };
   box.innerHTML = `<p class="hint">How you move: freeing an altar, the Tablet's roll, and how every weapon fights - Skyrim's own three-swing chains (your pick: no MCO) and a heavy. Click a design to watch it played, then Use it; what you pick is keyed into our own animation files for the game.</p>
-<h3 class="sub">1. Freeing an Echo Altar</h3><p class="hint">What you do at the moment an altar's curse breaks. New - pick one.</p>
+<h3 class="sub">1. Freeing an Echo Altar</h3><p class="hint">Your pick is in the game now. Once a city's Dragon Priest has fallen (its trials done before him), any of you lays a hand on its Echo Altar to free it, and the freeing plays as it does today: the charge, the burst, the runes growing, the stone lit blue and the stones rising. Shown on the real Echo Altar, its stones idling as they do in the game.</p>
 <div class="abgrid one">${mvBlock('altar', 'Freeing an altar', 'summoner', 'cw_staff', D.altarfree, 'Played with the Summoner')}</div>
 <h3 class="sub">2. The Tablet's roll</h3><p class="hint">As it is now: your pick, the Storm, rolls the lineup's own weapons. The four rolls are here to compare; the pick is in Tablet lineup too.</p>
 <div class="chips" id="mvrollrar">${['rare', 'epic', 'legendary'].map(r => `<button class="chip" data-rr="${r}" aria-pressed="${r === rollRar}"><span class="dot" style="background:${RCOL[r]}"></span>${RNAME[r]} win</button>`).join('')}</div>
 <div class="wgrid">${D.rolls.map(r => `<article class="wcard" data-roll="${r.id}"><canvas aria-label="${esc(r.name)}, playing"></canvas><div class="wb"><h4>${esc(r.name)}</h4><p>${esc(r.about)}</p><div class="row"><button class="btn pass" data-rpick="${r.id}" aria-pressed="false">Pick this roll</button></div></div></article>`).join('')}</div>
-<h3 class="sub">3. How each weapon fights</h3><p class="hint">Open a group to watch its weapons. Each has two or three styles; the light chain then the heavy.</p>
+<h3 class="sub">3. How each weapon fights</h3><p class="hint">These are the game's own animations now, read from your install and played on you at their real speed and weight. Each light attack runs into the next where the game allows, then the power attack follows. Skyrim's own chains are first (your pick: no MCO). The MCO set your game plays now, while MCO is installed, is last for comparison. Bows still show the old sketch.</p>
 ${D.movestyles.map((g, gi) => `<details class="cat mvgrp" data-g="${gi}"${gi === 0 ? ' open' : ''}><summary><h4>${esc(g.group)}</h4><span class="meta">${g.items.length} weapons</span></summary><div class="body"><div class="abgrid">${g.items.map(it => mvBlock(it.id, it.name, it.cls, it.key, it.styles)).join('')}</div></div></details>`).join('')}
 <details class="more"><summary>How our animations are made (the plan, every set's clips)</summary><p class="hint">${esc(M.about)}</p><ol class="steps">${M.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
 <p class="hint">${esc(M.clipsAbout)}</p><div class="chips">${M.clips.map(c => `<span class="chip" aria-pressed="false" title="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
@@ -914,8 +918,10 @@ ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div clas
 <div class="wgrid">${keptOld.map(w => `<article class="wcard" data-tb="${w.id}">${w.key ? '<canvas aria-label="' + esc(w.name) + ', turnable 3D model"></canvas>' : '<div class="noview">No preview</div>'}<div class="wb"><h4>${esc(w.name)}</h4><span class="lbl">${esc(w.kind)}</span><p>${esc(w.does)}</p>
 <div class="row"><button class="btn pass" data-tc="keep" aria-pressed="false">Keep</button><button class="btn skip" data-tc="rework" aria-pressed="false">Rework</button><button class="btn fail" data-tc="cut" aria-pressed="false">Cut</button></div>
 <textarea rows="1" placeholder="Why, or what to change (optional)" aria-label="Note on ${esc(w.name)}"></textarea><span class="saved"></span></div></article>`).join('')}</div>
+<div id="tabmv"></div>
 <h3 class="sub">Your own ideas</h3><div data-tb="_ideas"><textarea rows="3" placeholder="Any weapon you'd like in the Tablet: what it is and what it does" aria-label="Ideas for new Tablet weapons"></textarea><span class="saved"></span></div>`;
   $$('.wcard[data-tb]', box).forEach(a => { const w = D.tablet.find(x => x.id === a.dataset.tb); if (w.key) view3d($('canvas', a), w.key, { gain: 0.8 }); });
+  drawTabMoves();
   if (GL.ok) $$('.wcard[data-roll]', box).forEach(a => { const v = rollView($('canvas', a), a.dataset.roll, tabLineup().map(w => ({ key: 'tab_' + w.id, rar: rarOf(w.id) }))); v.setRarity(rollRar); VIEWS.push(v); a.__v = v; });
   box.onclick = async e => {
     const b = e.target.closest('button[data-tc]');
@@ -940,6 +946,62 @@ ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div clas
     if (tn) { const prev = DB.get('tabnew', tn.dataset.tn) || {}; await saveTo('tabnew', tn.dataset.tn, { choice: prev.choice || '', note: e.target.value.slice(0, 2000) }, $('.saved', tn)); }
   };
   paintTablet();
+}
+// (Nov 29: "for the tablet weapons they should have 3 abilities to choose from for light and heavy attack or however the unique weapon
+// works") each weapon in the lineup: its two moves, three designs each, played with the weapon in hand; the first is what it does today
+let curTm = '', TMVIEWS = {};
+function drawTabMoves() {
+  const host = $('#tabmv'); if (!host) return;
+  const line = tabLineup().map(w => w.id), list = D.tabmoves.filter(t => line.includes(t.id));
+  if (!list.length) { host.innerHTML = ''; return; }
+  if (!list.some(t => t.id === curTm)) curTm = list[0].id;
+  const nm = id => { const w = D.tablet.concat(D.tabnew, D.tabnew2).find(x => x.id === id); return w ? w.name : id; };
+  host.innerHTML = `<h3 class="sub">Each weapon's moves</h3><p class="hint">Three designs for each of its two moves (light and heavy, or however the weapon works), all its own. The first is what it does today. Click a design to watch it, then Use it. The new weapons show without their model until it's made.</p>
+<div class="chips" id="tmch">${list.map(t => { const k = D.kits.find(x => x.id === t.el), p = DB.get('tabmove', t.id) || {}, done = t.slots.every(([sl]) => p['mv_' + sl]); return `<button class="chip" data-tmc="${t.id}" aria-pressed="${t.id === curTm}"><span class="dot" style="background:${k ? k.col : '#888'}"></span>${esc(nm(t.id))}${done ? ' &#10003;' : ''}</button>`; }).join('')}</div><div id="tmbody"></div>`;
+  $('#tmch').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; curTm = b.dataset.tmc; $$('#tmch .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawTabMove(); };
+  drawTabMove();
+}
+function drawTabMove() {
+  const box = $('#tmbody'); if (!box) return;
+  VIEWS.filter(v => v.cv.closest('#tmbody')).forEach(v => { GL.remove(v); VIEWS.splice(VIEWS.indexOf(v), 1); }); TMVIEWS = {};
+  const t = D.tabmoves.find(x => x.id === curTm), old = D.tablet.find(x => x.id === t.id), key = old && old.key ? old.key : null, p = DB.get('tabmove', t.id) || {};
+  box.innerHTML = `<div class="abgrid">${t.slots.map(([sl, sn, opts]) => `<div class="abcol" data-ab="${sl}"><div class="classhead"><h4 style="font-size:18px">${esc(sn)}</h4></div>
+<div class="cvw"><canvas aria-label="${esc(sn)}, playing"></canvas></div>
+<div class="mvopts">${opts.map(([id, n, what]) => `<button class="mvopt" data-tmv="${id}"><b>${esc(n)}</b><span>${esc(what)}</span></button>`).join('')}</div>
+<div class="row"><button class="btn pass" data-tmuse="${sl}" aria-pressed="false">Use this</button><span class="saved" data-sv="tm_${sl}"></span></div></div>`).join('')}</div>
+<textarea rows="1" data-note="tm" placeholder="Anything about these moves (optional)" aria-label="Note on these moves" style="margin-top:10px"></textarea><span class="saved" data-sv="tm"></span>`;
+  for (const [sl, , opts] of t.slots) {
+    const cv = $(`.abcol[data-ab="${sl}"] canvas`, box);
+    if (GL.ok) { const v = actionView(cv); VIEWS.push(v); TMVIEWS[sl] = v; v.setPlayer(t.cls, key, 'o1'); }
+    playTm(t, sl, p['mv_' + sl] || opts[0][0]);
+  }
+  const save = async (row, sv) => { const prev = DB.get('tabmove', t.id) || {}; await saveTo('tabmove', t.id, Object.assign({}, prev, row), $(`[data-sv="${sv}"]`, box)); paintTabMoves(); };
+  box.onclick = async e => {
+    const ob = e.target.closest('button[data-tmv]'); if (ob) { playTm(t, ob.closest('.abcol').dataset.ab, ob.dataset.tmv); return; }
+    const ub = e.target.closest('button[data-tmuse]'); if (ub) { const sl = ub.dataset.tmuse, cur = ub.closest('.abcol').dataset.playing, q = DB.get('tabmove', t.id) || {}; await save({ ['mv_' + sl]: q['mv_' + sl] === cur ? '' : cur }, 'tm_' + sl); }
+  };
+  box.onchange = async e => { if (e.target.dataset.note === 'tm') await save({ note: e.target.value.slice(0, 2000) }, 'tm'); };
+  paintTabMoves();
+}
+function playTm(t, sl, id) {
+  const col = $(`#tmbody .abcol[data-ab="${sl}"]`); if (!col) return;
+  const opts = t.slots.find(x => x[0] === sl)[2], o = opts.find(x => x[0] === id) || opts[0];
+  col.dataset.playing = o[0]; $$('button[data-tmv]', col).forEach(b => b.dataset.on = String(b.dataset.tmv === o[0]));
+  const v = TMVIEWS[sl]; if (v) v.script(o[3], t.el);
+  paintTabMoves();
+}
+function paintTabMoves() {
+  const box = $('#tmbody'); if (!box) return;
+  const t = D.tabmoves.find(x => x.id === curTm); if (!t) return;
+  const p = DB.get('tabmove', t.id) || {};
+  for (const [sl] of t.slots) {
+    const col = $(`.abcol[data-ab="${sl}"]`, box); if (!col) continue;
+    const saved = p['mv_' + sl];
+    $$('button[data-tmv]', col).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tmv === saved)));
+    const ub = $('button[data-tmuse]', col), on = saved && saved === col.dataset.playing; ub.setAttribute('aria-pressed', String(!!on)); ub.textContent = on ? 'In use' : 'Use this';
+  }
+  const ta = $('[data-note="tm"]', box); if (ta && document.activeElement !== ta) ta.value = p.note || '';
+  $$('#tmch .chip').forEach(c => { const q = DB.get('tabmove', c.dataset.tmc) || {}, tt = D.tabmoves.find(x => x.id === c.dataset.tmc); c.dataset.done = String(tt.slots.every(([sl]) => q['mv_' + sl])); });
 }
 function paintTablet() {
   const box = $('#wbody'); if (!box || wTab !== 'tablet') return;
@@ -969,7 +1031,7 @@ const DIRS = [
     pts: ['Every panel is dark frosted glass that blurs the world behind it, a thin line of soul-light round its edge.', 'The night\'s tally drawn in cold blue-white light; clean modern type (Jost, the mod\'s own font).', 'Pale blue and violet - the colours of the altar crystal and BO3\'s Apothicon - with soft glows, nothing heavy.', 'The most modern and the cleanest; the most like a new game\'s HUD.'] },
 ];
 const dirNow = () => DIRS.find(d => d.id === ((DB.get('uidir', 'pick') || {}).pick || 'tally')) || DIRS[0];
-const UI_STATE_T = { in: 'In the game now (old look)', next: 'To be built in your direction', own: 'Skyrim\'s own: stays', removed: 'Removed', keep: 'Kept as it is in your game (your note)', menu: 'Pick one of the two for this menu', edge: 'Edge UI draws it now: ours to replace it (approve or note)' };
+const UI_STATE_T = { in: 'In the game now (old look)', next: 'To be built in your direction', own: 'Skyrim\'s own: stays', removed: 'Removed', keep: 'Kept as it is in your game (your note)', menu: 'Pick one of the two for this menu', pick3: 'Pick one of the three (your note)', edge: 'Edge UI draws it now: ours to replace it (approve or note)' };
 const RES = [['2560x1600', '16 / 10', '2560 x 1600 (16:10)'], ['1920x1080', '16 / 9', '1920 x 1080 (16:9)'], ['2560x1440', '16 / 9', '2560 x 1440 (16:9)'], ['3440x1440', '43 / 18', '3440 x 1440 (21:9)']];
 let uRes = '2560x1600', uPlay = true;
 function drawUI() {
@@ -1015,13 +1077,13 @@ function paintUI(full) {
       box.innerHTML = `<p class="hint">Every screen in <b>${esc(d.name)}</b> (change it in The direction), on real stills of your game. Click a still to see it full width; Approve what's right, Change with a note what isn't.</p>
 <div class="chips" id="ufil">${[['all', `Everything (${all.length})`]].concat(UI_SCREENS.map(([g, gl, l]) => [g, `${gl} (${l.length})`])).map(([g, n]) => `<button class="chip" data-g="${g}" aria-pressed="${g === uFilter}">${esc(n)}</button>`).join('')}</div>
 <div class="ugrid">${all.map(x => `<article class="ucard" data-id="${x.id}" data-g="${x.g}">${uiStage(x.frame, d.L, x.draw(), x.extra)}<div class="wb"><h4>${esc(x.name)}</h4>${UI_STATE[x.id] ? `<span class="lbl">${UI_STATE_T[UI_STATE[x.id]]}</span>` : ''}<p>${esc(x.d)}</p>
-${UI_STATE[x.id] === 'own' ? '' : UI_STATE[x.id] === 'menu' ? `<div class="row"><button class="btn pass" data-c="pick" aria-pressed="false">Use this one</button><button class="btn skip" data-c="change" aria-pressed="false">Change</button><span class="saved"></span></div>
+${UI_STATE[x.id] === 'own' ? '' : ['menu', 'pick3'].includes(UI_STATE[x.id]) ? `<div class="row"><button class="btn pass" data-c="pick" aria-pressed="false">Use this one</button><button class="btn skip" data-c="change" aria-pressed="false">Change</button><span class="saved"></span></div>
 <textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(x.name)}"></textarea>` : `<div class="row"><button class="btn pass" data-c="ok" aria-pressed="false">Approve</button><button class="btn skip" data-c="change" aria-pressed="false">Change</button><span class="saved"></span></div>
 <textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(x.name)}"></textarea>`}</div></article>`).join('')}</div><div class="status-line" id="usum"></div>`;
       box.onclick = async e => {
         const f = e.target.closest('#ufil .chip'); if (f) { uFilter = f.dataset.g; $$('#ufil .chip').forEach(c => c.setAttribute('aria-pressed', String(c === f))); paintUI(false); return; }
         const b = e.target.closest('button[data-c]'); if (!b) return; const card = b.closest('.ucard'), prev = DB.get('uiscreens', card.dataset.id) || {};
-        if (b.dataset.c === 'pick' && prev.choice !== 'pick') { const other = Object.keys(MENU_PAIRS).find(k => k !== card.dataset.id && MENU_PAIRS[k] === MENU_PAIRS[card.dataset.id]); const po = DB.get('uiscreens', other) || {}; if (po.choice === 'pick') await saveTo('uiscreens', other, Object.assign({}, po, { choice: '' }), null); }
+        if (b.dataset.c === 'pick' && prev.choice !== 'pick') for (const other of Object.keys(MENU_PAIRS).filter(k => k !== card.dataset.id && MENU_PAIRS[k] === MENU_PAIRS[card.dataset.id])) { const po = DB.get('uiscreens', other) || {}; if (po.choice === 'pick') await saveTo('uiscreens', other, Object.assign({}, po, { choice: '' }), null); }
         await saveTo('uiscreens', card.dataset.id, { choice: prev.choice === b.dataset.c ? '' : b.dataset.c, note: $('textarea', card).value.slice(0, 2000), dir: d.id }, $('.saved', card)); paintUI(false); };
       box.onchange = async e => { if (e.target.tagName !== 'TEXTAREA') return; const card = e.target.closest('.ucard'), prev = DB.get('uiscreens', card.dataset.id) || {};
         await saveTo('uiscreens', card.dataset.id, { choice: prev.choice || '', note: e.target.value.slice(0, 2000), dir: d.id }, $('.saved', card)); };
@@ -1178,6 +1240,7 @@ DB.watch('cwpick', () => { if (drawn.weapons && wTab === 'classes') paintClass()
 DB.watch('tierlook', () => { if (drawn.weapons && wTab === 'classes') paintClass(); });
 DB.watch('kits', () => { if (drawn.weapons && wTab === 'kits') paintKits(); });
 DB.watch('tabnew', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
+DB.watch('tabmove', () => { if (drawn.weapons && wTab === 'tablet') paintTabMoves(); });
 DB.watch('tablet', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
 DB.watch('tabrar', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
 DB.watch('tabroll', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); if (drawn.weapons && wTab === 'movesets') paintMovesets(); });

@@ -2702,6 +2702,8 @@ namespace coa
 			logger::info("shops: activated {} ({} points)", o.id, Points::Get());
 			switch (o.kind) {
 			case 0:  // the shrine: take a waiting spell, else open (or close) its menu - only standing on it
+				// (Noah, Nov 29: its Dragon Priest fallen, a hand on the altar frees the city - before its menu)
+				if (const int town = TownOfAltar(a_ref); town >= 0 && !(g_menu && g_menuRef.get().get() == a_ref) && Curse::LayHand(RE::PlayerCharacter::GetSingleton(), town)) break;
 				if (!OnAltarBase(a_ref) && !(g_menu && g_menuRef.get().get() == a_ref)) {
 					Hud::Banner("Step up onto the altar", 1.5f);
 					break;

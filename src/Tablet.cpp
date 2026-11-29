@@ -77,7 +77,7 @@ namespace coa::Tablet
 		// (Noah: "the weapon rolled should dissapear after 10 seconds if not picked up")
 		// (Noah: "The tablet of mysteries should feel just like the mystery box from Black Ops 3 Zombies" - "About 5 seconds",
 		// "Box style": the won weapon hangs where it landed, turning, and sinks back into the tablet over about 12 seconds)
-		constexpr float kRollTime = 5.0f, kOfferTime = 12.0f, kSinkTime = 2.5f;
+		constexpr float kRollTime = 5.0f, kOfferTime = 12.5f, kSinkTime = 2.5f;   // (Noah, Nov 29: the won weapon waits 10 s, then slowly fades)
 		// (Noah: "Rise above the top", "Three-quarter size") the weapons rise out of the slab's top (tools/tablet.py: its arch's
 		// top at Z1 158) and turn over it, three-quarters of their size
 		constexpr float kTopZ = 158.0f;
@@ -341,12 +341,29 @@ namespace coa::Tablet
 			default: return { 0.24f, 0.55f, 1.0f };
 			}
 		}
+		// (Noah, Nov 29, the Storm: "the brightness needs to be lower and the color of the aura should change based on the rarity
+		// rolled so it should slowly fade through blue purple gold until it fades to the color of the weapon rolled") the storm's
+		// one colour a_k of the way through the roll: blue, slowly to purple, to gold, then - as it draws in - to the won one's
+		float g_stormK = 0.0f;
+		RE::NiColor StormColour(float a_k)
+		{
+			const RE::NiColor b{ 0.24f, 0.55f, 1.0f }, p{ 0.66f, 0.30f, 1.0f }, g{ 1.0f, 0.70f, 0.16f };
+			const auto mix = [](const RE::NiColor& x, const RE::NiColor& y, float t) { t = std::clamp(t, 0.0f, 1.0f); t = t * t * (3.0f - 2.0f * t); return RE::NiColor{ x.red + (y.red - x.red) * t, x.green + (y.green - x.green) * t, x.blue + (y.blue - x.blue) * t }; };
+			if (a_k < 0.35f) return mix(b, p, a_k / 0.35f);
+			if (a_k < 0.7f) return mix(p, g, (a_k - 0.35f) / 0.35f);
+			return mix(g, RarityColour(g_prize), (a_k - 0.7f) / 0.3f);
+		}
+		int StormMotes(float a_k)   // (the motes' colour: the nearest of the three)
+		{
+			const int r = a_k < 0.2f ? 0 : a_k < 0.55f ? 1 : a_k < 0.85f || g_prize < 0 ? 2 : gen::kTabletWeapons[g_prize].rarity;
+			return r == 2 ? 8 : r == 1 ? 9 : 1;
+		}
 		// its model lit from within in that colour (every lit shader of it given its own glow), breathing a little
-		void RarityLight(RE::TESObjectREFR* a_r, int a_w, float a_k)
+		void RarityLight(RE::TESObjectREFR* a_r, int a_w, float a_k, const RE::NiColor* a_col = nullptr)
 		{
 			auto* root = a_r && a_w >= 0 ? a_r->Get3D() : nullptr;
 			if (!root) return;
-			const RE::NiColor c = RarityColour(a_w);
+			const RE::NiColor c = a_col ? *a_col : RarityColour(a_w);
 			RE::BSVisit::TraverseScenegraphGeometries(root, [&](RE::BSGeometry* g) {
 				if (auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get())) {
 					lp->SetFlags(RE::BSShaderProperty::EShaderPropertyFlag8::kOwnEmit, true);
@@ -512,6 +529,7 @@ namespace coa::Tablet
 			// light, rising and falling as they circle; the last fifth of the roll the storm draws in - the rest shrink into its eye and
 			// the won one settles at the front, where it's offered)
 			const float settle = std::clamp((a_k - 0.8f) / 0.2f, 0.0f, 1.0f), se = settle * settle * (3.0f - 2.0f * settle);
+			g_stormK = a_k;
 			for (int i = 0; i < n; ++i) {
 				auto r = g_wheel[i].get();
 				if (!r) continue;
@@ -524,12 +542,11 @@ namespace coa::Tablet
 				const float sz = WheelScale(g_wheelW[i]) * (0.3f + 0.7f * grow);
 				if (won) PoseRing(r.get(), a_body, g_wheelW[i], ang, rad + (kWheelR - rad) * se, z * (1.0f - se), sz, tumble * (1.0f - se));
 				else PoseRing(r.get(), a_body, g_wheelW[i], ang, rad * (1.0f - 0.8f * se), z, sz * std::max(0.02f, 1.0f - se), tumble);
-				bool done = g_wheelGlow[i];
-				Glow(r.get(), g_wheelW[i], done);
-				g_wheelGlow[i] = done;
+				// (Nov 29: no rarity shader on each while they whirl - the storm is one colour, shifting, and dimmer)
 				const float c = std::cos(ang);   // (1 at the front)
 				if (c > bestC) bestC = c, front = i;
-				RarityLight(r.get(), g_wheelW[i], 0.45f + 0.55f * std::max(0.0f, c));
+				const RE::NiColor sc = StormColour(a_k);
+				RarityLight(r.get(), g_wheelW[i], 0.2f + 0.3f * std::max(0.0f, c), &sc);
 			}
 			if (front >= 0) g_reel = g_wheel[front], g_reelAt = g_wheelW[front];
 			// the ring of runes turns with them (its band laid level under them)
@@ -571,7 +588,9 @@ namespace coa::Tablet
 			if (mask) r->SetAngle({ 0.0f, 0.0f, a_tab->GetAngleZ() + RE::NI_PI + 0.35f * std::sin(g_clock * 1.7f) });
 			if (g_phase == Phase::Offering) {
 				Glow(r.get(), g_prize, g_showGlow);
-				RarityLight(r.get(), g_prize, 0.9f + 0.35f * std::sin(g_clock * 3.0f));   // (the won one brighter, breathing)
+				// (Nov 29: "then lightly pulses when the weapon is ready to be picked up or slowly fades away after 10s")
+				const float fade = 1.0f - std::clamp((g_t - (kOfferTime - kSinkTime)) / kSinkTime, 0.0f, 1.0f);
+				RarityLight(r.get(), g_prize, (0.5f + 0.15f * std::sin(g_clock * 2.4f)) * fade);
 			}
 		}
 
@@ -599,8 +618,10 @@ namespace coa::Tablet
 			// (its light the colour of the weapon over the slab: green for a worn one rolling by, gold for a legendary)
 			const int lw = g_phase == Phase::Offering ? g_prize : g_phase == Phase::Rolling ? g_reelAt : -1;
 			if (auto* xl = lamp ? lamp->extraList.GetByType<RE::ExtraLight>() : nullptr; xl && xl->lightData && xl->lightData->light) {
-				const RE::NiColor c = RarityColour(lw);
-				const float k = lw >= 0 ? 1.25f : 1.0f;
+				// (Nov 29, dimmer: the storm's one shifting colour while it rolls; the won one's, pulsing lightly, then fading out)
+				const RE::NiColor c = g_phase == Phase::Rolling ? StormColour(g_stormK) : RarityColour(lw);
+				const float fade = g_phase == Phase::Offering ? 1.0f - std::clamp((g_t - (kOfferTime - kSinkTime)) / kSinkTime, 0.0f, 1.0f) : 1.0f;
+				const float k = (g_phase == Phase::Rolling ? 0.6f : g_phase == Phase::Offering ? 0.55f + 0.15f * std::sin(g_clock * 2.4f) : 0.8f) * fade;
 				xl->lightData->light->GetLightRuntimeData().diffuse = RE::NiColor{ c.red * k, c.green * k, c.blue * k };
 			}
 			static float next = 0.0f;
@@ -611,7 +632,8 @@ namespace coa::Tablet
 			if (w >= 0 && sh) {
 				const auto* o = sh->Get3D();
 				const RE::NiPoint3 mid = o && o->worldBound.radius > 1.0f ? o->worldBound.center : sh->GetPosition() + RE::NiPoint3{ 0, 0, 40.0f };
-				Gun::Motes(gen::kTabletWeapons[w].rarity == 2 ? 8 : gen::kTabletWeapons[w].rarity == 1 ? 9 : 1, mid, g_phase == Phase::Offering ? 0.45f : 0.25f, 1.1f);
+				const int kind = g_phase == Phase::Rolling ? StormMotes(g_stormK) : gen::kTabletWeapons[w].rarity == 2 ? 8 : gen::kTabletWeapons[w].rarity == 1 ? 9 : 1;
+				if (g_phase != Phase::Offering || g_t < kOfferTime - kSinkTime) Gun::Motes(kind, mid, g_phase == Phase::Offering ? 0.3f : 0.18f, 1.1f);
 			}
 		}
 		// how high over its plinth the tablet is: coming down the beam (falling faster and faster), going up it

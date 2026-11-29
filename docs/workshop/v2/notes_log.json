@@ -1,5 +1,60 @@
 [
  {
+  "build": "Your doc, Nov 29 night (on build 75c6d96)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-29 01:12",
+    "where": "doc: Decisions (moremoves)",
+    "note": "To clarify I want more weapon abilities to choose from for each weapon. not the same ablities across all weapons because most of our weapons have unique abilities and some are elemental like the shadowflame scythe should be 9 total shadowflame abilities to choose from so for the class weapons it would be 3 for each tier I II III unique to that classes weapon. for the tablet weapons they should have 3 abilities to choose from for light and heavy attack or however the unique weapon works. For the elemental abilitites and effects enhance the current ones to make them look even higher quality and hyper realistic. make sure the glow and lightning on all weapon effects ellements and looks are hyper realistic all 3D 360 degrees nothing 2D or only visible at certain angles. Also remove the effect look on the models preview at the top of the list \"1. The model\" in the WEAPONS & EFFECTS Tab. also the abilities selected for each weapon should be what they actually do in game with their dectription updated on what the weapon does.",
+    "choice": "Yes, all of them; in chat: 6 per tier (3 + 3 new)",
+    "done": "Class weapons: 6 per Light/Heavy/Special, all in their own element. Tablet weapons: 3 per move. Every edge glow is a round 3D tube lit from every side (game and doc); lightning has a halo. The models in \"1. The model\" are bare. The picks are what the game does; the cards name our models (the Elder Wand)."
+   },
+   {
+    "when": "2026-11-29 01:12",
+    "where": "doc: Weapons > Light source",
+    "note": "For the player light source I want to make a player aura of light embers of fire not dense enough to blind vision titled \"Dragonborn Cloak\" as an equipable and unequipable item in the players inventory.",
+    "choice": "",
+    "done": "The Dragonborn Cloak in place of the Light Orb: embers from your feet to your shoulders, ember-warm 15 m light, an item to wear or take off."
+   },
+   {
+    "when": "2026-11-29 01:12",
+    "where": "doc: Weapons > Movesets (the altar)",
+    "note": "I like the idea of placing a hand from any of the players to free the alter after the dragon priest is defeated and all trials are done. but the model preview should look like the actual echo alter and its stones and idle animation then tie in the new echo alter freeing animations like how the ones currently is in game. For the soul storm tablet animation the brightness needs to be lower and the color of the aura should change based on the rarity rolled so it should slowly fade through blue purple gold until it fades to the color of the weapon rolled then lightly pulses when the weapon is ready to be picked up or slowly fades away after 10s.",
+    "choice": "Kneel and Lay a Hand",
+    "done": "Built: a hand on the altar (any player) frees the city after its Dragon Priest falls, then the freeing as before; the preview is on the real Echo Altar with its stones idling. The Storm: dimmer, blue - purple - gold - the rarity rolled, a light pulse, fades after 10 s (game and doc)."
+   },
+   {
+    "when": "2026-11-29 01:12",
+    "where": "doc: Weapons > Movesets (all 20 weapons)",
+    "note": "the attack speed is too fast in the preview it make he weapon appear weightless and looks choppy these previews needs to look exactly how they would in game from an actual player so we can accurately assign the movements for each weapon type.",
+    "choice": "",
+    "done": "The previews play the game's own attack animations from your install at real speed: Skyrim's chains first (your no-MCO pick), Animated Armoury's, the casting set, and the MCO set your game plays now."
+   },
+   {
+    "when": "2026-11-29 01:12",
+    "where": "doc: Lore > The puzzle trials (all 10 cities)",
+    "note": "give me another option for this that feels like bo3 zombies",
+    "choice": "",
+    "done": "A third design for every city, in BO3 Zombies' way: soul chests, stone dragons, hidden ravens, a flame to defend, pylons, skulls, a phantom thief, a brew, totems, frozen cores."
+   },
+   {
+    "when": "2026-11-29 01:12",
+    "where": "doc: Weapons > Class weapons (tier ladders)",
+    "note": "Alchemist o1, Destruction o1, Spellsword o1 with o2 laid over it, Summoner o2 with o3 laid over it.",
+    "choice": "",
+    "done": "Built into the game's looks and shown in the ladders."
+   },
+   {
+    "when": "2026-11-29 01:51",
+    "where": "chat",
+    "note": "In the UI tab on the doc can you give me 3 really well made stat bars for the Magika stamina and health. As well as the shout bar apart of the same stat bar box somehow like how it is now",
+    "choice": "",
+    "done": "Three designs in In-game UI > Every screen: Ember Line, Dragonbone, Twin Wings - each with the shout in the box. Pick one."
+   }
+  ]
+ },
+ {
   "build": "Your doc, Nov 29 (on build 06f33da)",
   "date": "2026-11-29",
   "notes": [

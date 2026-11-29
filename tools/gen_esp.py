@@ -1620,7 +1620,7 @@ for name, hx in T['weap_draugr_gs']['subs']:
     elif name == 'DATA': b = bytearray(struct.pack('<IfH', 5000, 16.0, 38))
     ws.append(sub(name, bytes(b)))
 recs['WEAP'].append(record('WEAP', fid('WEAP', 'fang'), ws))
-for key, col, radius in (('rel_blue', '5AA8FF', 620), ('rel_warm', 'FFD9A0', 1100), ('rel_relic', '6AB8FF', 700), ('lantern', 'FFD48A', 700), ('tablet_lamp', 'FFEBD2', 240)):  # (Noah: the Tablet "needs more lighting so you can see what you roll")  # (Noah, 2026-11-11: the Light Orb "radius to 10 meters around the player and make it slightly dimmer")  # (Noah: "a soft, warm light that makes everywhere around me visible, but not blindingly bright, within 15 meters")
+for key, col, radius in (('rel_blue', '5AA8FF', 620), ('rel_warm', 'FFD9A0', 1100), ('rel_relic', '6AB8FF', 700), ('lantern', 'FFB070', 700), ('tablet_lamp', 'FFEBD2', 240)):  # (Noah: the Tablet "needs more lighting so you can see what you roll")  # (Noah, 2026-11-11: the Light Orb "radius to 10 meters around the player and make it slightly dimmer")  # (Noah: "a soft, warm light that makes everywhere around me visible, but not blindingly bright, within 15 meters")
     data = bytearray(tsub('ligh', 'DATA')); c = int(col, 16)
     struct.pack_into('<I', data, 4, radius); struct.pack_into('<BBBB', data, 8, c >> 16, (c >> 8) & 255, c & 255, 0)
     # (the Light Orb: a steady light, no flicker. Its omnidirectional shadows (0x1000, added with the orb) went with the crash
@@ -1648,10 +1648,10 @@ LANTERN_NIF = 'CurseOfAlduin\\lantern\\beltlantern.nif'
 recs['ARMA'].append(record('ARMA', fid('ARMA', 'lantern'), [sub('EDID', z('COA_BeltLanternAA')), sub('BOD2', struct.pack('<II', 1 << 30, 2)), sub('RNAM', struct.pack('<I', 0x19)),
     sub('DNAM', bytes.fromhex('0a0a00000000000000000000'))] +   # (Noah: the Light Orb - nothing worn on the body: the orb floats over your head, src/Gun.cpp)
     [sub('MODL', bytes.fromhex(h)) for h in '40370100 3a880800 41370100 3c880800 3d7a0900 42370100 3d880800 d87c0600 ba820a00 43370100 40880800 44370100 44880800 45370100 45880800 0a761000 46370100 94870800 47370100 b9820a00 48370100 46880800 49370100 84880800'.split()]))
-recs['ARMO'].append(record('ARMO', fid('ARMO', 'lantern'), [sub('EDID', z('COA_BeltLantern')), sub('OBND', struct.pack('<6h', -6, -6, 0, 6, 6, 18)), sub('FULL', z('Light Orb')),
+recs['ARMO'].append(record('ARMO', fid('ARMO', 'lantern'), [sub('EDID', z('COA_BeltLantern')), sub('OBND', struct.pack('<6h', -6, -6, 0, 6, 6, 18)), sub('FULL', z('Dragonborn Cloak')),
     sub('MOD2', z('CurseOfAlduin\\fx\\lightorb_inv.nif')), sub('BOD2', struct.pack('<II', 1 << 30, 2)), sub('RNAM', struct.pack('<I', 0x19)),
     sub('KSIZ', struct.pack('<I', 1)), sub('KWDA', struct.pack('<I', 0x08F95B)),   # (ArmorClothing)
-    sub('DESC', z('A small orb of golden light. Worn, it floats above your head and lights everything within 15 m; taken off, it goes dark.')),
+    sub('DESC', z('A cloak of fire-embers drifting up round you, faint enough to see through. Worn, it lights everything within 15 m; taken off, it goes dark.')),
     sub('MODL', struct.pack('<I', fid('ARMA', 'lantern'))), sub('DATA', struct.pack('<If', 25, 1.0)), sub('DNAM', struct.pack('<I', 0))]))
 
 # (Noah: the creature overhaul - "combine both zombie mods") the Thriceborn: Mihail's CC Zombies' bodies (its plugin needs

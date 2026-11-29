@@ -12,6 +12,7 @@ page = page.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('<'
 page = page.replace('__VIEWER__', (HERE / 'viewer.js').read_text()).replace('__VFX__', (HERE / 'vfx.js').read_text()).replace('__ZOMBIES__', (HERE / 'zombies.js').read_text()).replace('__ACTION__', (HERE / 'action.js').read_text() + '\n' + (HERE / 'tablet.js').read_text() + '\n' + (HERE / 'armour.js').read_text() + '\n' + (HERE / 'flasks.js').read_text()).replace('__UISCREENS__', (HERE / 'uiscreens.js').read_text()).replace('__APP__', (HERE / 'app.js').read_text())
 (out / 'index.html').write_text(page)
 keys = [m['key'] for c in data['classes'] for m in c['cands']] + [w['key'] for w in data['tablet'] if w['key']] + [w['key'] for w in data['wonders']] + ['flask_' + e for e in ('fire', 'frost', 'shock', 'poison', 'sun', 'blood')] + ['tablet']
+keys += ['altar', 'alt_heartstone', 'alt_pillarrock', 'alt_runecircle']   # (Nov 29: the real Echo Altar for the Movesets' freeing)
 keys += ['cls_staff_radiant', 'cls_wand_carian', 'cls_rapier_ss_none', 'cw_hip_daedric', 'cw_hip_silver']   # (Nov 29: our own models' own art, for the tier ladders - app.js ART_OF)
 FRESH = HERE.parent.parent.parent / 'build' / 'preview' / 'live'   # (re-exported from the game's models now: tools/preview/export_live.py)
 (out / 'live').mkdir(exist_ok=True)
@@ -25,6 +26,10 @@ for k in keys:
     for s in d['shapes']:
         if s.get('map') and not s['map'].startswith('data:'): texs.add('MAP:' + s['map'])
 (out / 'live' / 'tex').mkdir(exist_ok=True)
+# the game's own attack animations for the Movesets (tools/hkx/anim_export.py, from Noah's install - never committed)
+(out / 'live' / 'anim').mkdir(exist_ok=True)
+for a in data.get('animsets', []):
+    for c in a['clips']: shutil.copy(FRESH / 'anim' / f"{c['id']}.json", out / 'live' / 'anim' / f"{c['id']}.json")
 # the night's dead and you (Mihail's zombies, the Nord in each class set - tools/zombiepreview.py, playerpreview.py): bodies, skeletons, their textures
 for k in ['zom_skel', 'plr_skel'] + ['zom_' + z for z in ('mangled', 'foul', 'putrid', 'malignant', 'relentless', 'dread_putrid')] + ['plr_' + c for c in ('alchemist', 'summoner', 'destruction', 'spellsword')]:
     shutil.copy(LIVE / f'{k}.json', out / 'live' / f'{k}.json')

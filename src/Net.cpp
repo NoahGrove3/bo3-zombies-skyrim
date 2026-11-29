@@ -516,7 +516,7 @@ namespace coa::Net
 					case kPriest:  // (Noah: "all players receive the weapon") a Dragon Priest fell in the host's game
 						if (sz >= 2 && d[1] < 16) {
 							const int town = d[1];
-							Tasks::Add([town] { Kit::PriestDrop(town); });
+							Tasks::Add([town] { Kit::PriestDrop(town); Curse::PriestFell(town); });
 						}
 						break;
 					case kEgg:

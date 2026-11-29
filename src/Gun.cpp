@@ -2547,27 +2547,22 @@ namespace coa
 			// that same first frame) it waits until the world has settled
 			if (Save::SinceWorldReady() < 4.0f) return;
 			if (!g_orb.fx.obj) {
-				g_orb.fx = Spellcraft::Fx{ Spellcraft::LoadPath("CurseOfAlduin\\fx\\lightorb.nif") };
+				// (Noah, Nov 29: the Light Orb became the Dragonborn Cloak - "a player aura of light embers of fire not dense enough to
+				// blind vision": tools/dragoncloak.py, embers drifting up round you from your feet to your shoulders)
+				g_orb.fx = Spellcraft::Fx{ Spellcraft::LoadPath("CurseOfAlduin\\fx\\dragoncloak.nif") };
 				if (!g_orb.fx.obj) return;
 			}
 			// (hung loose in the scene it was dropped by the renderer in third person) it rides your body's own root, drawn
 			// whenever you are; Fx::Attach does nothing when it's already there, and hangs it again on a rebuilt body
 			if (auto* body = root->AsNode()) g_orb.fx.Attach(body);
 			g_orb.t += a_delta;
-			RE::NiPoint3 head = p->GetPosition() + RE::NiPoint3{ 0, 0, 128.0f };
-			if (auto* h = root->GetObjectByName("NPC Head [Head]")) head = h->world.translate;
 			const float t = g_orb.t;
-			// (Noah: "make the animation and orb size smaller in 3rd person I think it's distracting when fighting") in third
-			// person a smaller orb, in a tighter circle with a smaller bob
-			auto*       cam = RE::PlayerCamera::GetSingleton();
-			const bool  third = !(cam && cam->IsInFirstPerson());
-			const float circ = third ? 3.5f : 9.0f, bob = third ? 1.0f : 2.5f;
-			const RE::NiPoint3 want = head + RE::NiPoint3{ std::cos(t * 0.9f) * circ, std::sin(t * 0.9f) * circ, (third ? 40.0f : 52.0f) + std::sin(t * 1.7f) * bob };  // (at 30 it sat in the hair: unseen)
-			g_orb.at = g_orb.placed ? g_orb.at + (want - g_orb.at) * std::min(1.0f, a_delta * 12.0f) : want;  // (it follows you a touch softly)
+			// (the cloak stands round you from your feet, turning slowly so its embers never sit still; it keeps up with you at once)
+			g_orb.at = p->GetPosition();
 			g_orb.placed = true;
 			RE::NiMatrix3 turn;
-			turn.SetEulerAnglesXYZ(0.0f, 0.0f, t * 0.6f);
-			g_orb.fx.Place(g_orb.at, turn, third ? 0.55f : 1.05f);  // (Noah: "a little bit smaller" - 1.5 before; its light is its own, the same 15 m)
+			turn.SetEulerAnglesXYZ(0.0f, 0.0f, t * 0.25f);
+			g_orb.fx.Place(g_orb.at, turn, 1.0f);
 			// (Noah: the game crashed twice a few seconds after loading into Dragonsreach - the light had been moved onto a node of
 			// our own hung on the scene's root) the light rides your body's own root, as the belt lantern's did for weeks without
 			// trouble, a little over your head in the body's frame; hung again when the game takes it down or the body is rebuilt
@@ -2582,7 +2577,7 @@ namespace coa
 			if (!g_orb.light && body) {
 				auto* ligh = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESObjectLIGH>(gen::kLanternLight, gen::kPlugin);
 				if (auto* l = ligh ? ligh->GenDynamic(p, body, 1, 1, 0) : nullptr) {
-					l->local.translate = RE::NiPoint3{ 0.0f, 0.0f, 175.0f };
+					l->local.translate = RE::NiPoint3{ 0.0f, 0.0f, 110.0f };   // (Nov 29: from inside the Dragonborn Cloak, chest-high)
 					g_orb.light.reset(l);
 					logger::info("light orb: lit (radius {})", ligh->data.radius);
 				}

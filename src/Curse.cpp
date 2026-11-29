@@ -1176,14 +1176,58 @@ namespace coa
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			return !s.freed && s.Boss() && s.prog == 0 && p && Shops::StandFrame(g_zone, c, yaw, ws) && ws == p->GetWorldspace();
 		}
+		// (Noah, Nov 29: "I like the idea of placing a hand from any of the players to free the alter after the dragon priest is
+		// defeated and all trials are done") the night won, the city waits: it is freed when one of you lays a hand on its Echo
+		// Altar (LayHand) - you kneel, your hand on its stone, a pillar of gold light climbs out of it, then the freeing as before
 		void OnNightCleared()
 		{
 			auto* player = RE::PlayerCharacter::GetSingleton();
 			if (!player) return;
 			for (int t = 0; t < static_cast<int>(gen::kCurseCities.size()); ++t) {
-				if (const St st = Get(t); st.Boss() && (st.prog >= 1 || t == g_pendingLift)) Lift(player, t);
+				if (St st = Get(t); st.Boss() && (st.prog >= 1 || t == g_pendingLift)) {
+					st.prog = 2;
+					Put(t, st);
+					Hud::QuestBanner("LAY A HAND ON " + Upper(std::string(gen::kTowns[t])) + "'S ECHO ALTAR TO FREE IT", 8.0f);
+					logger::info("curse: {} waits for a hand on its altar", gen::kTowns[t]);
+				}
 			}
 			g_pendingLift = -1;
+		}
+		// (a friend's Dragon Priest fell: the city waits for a hand here too)
+		void PriestFell(int a_town)
+		{
+			if (a_town < 0 || a_town >= static_cast<int>(gen::kCurseCities.size())) return;
+			if (St st = Get(a_town); st.Boss() && st.prog == 0) st.prog = 1, Put(a_town, st);
+		}
+		bool WaitsForHand(int a_town) { return a_town >= 0 && a_town < static_cast<int>(gen::kCurseCities.size()) && Get(a_town).Boss() && Get(a_town).prog >= 1; }
+		// the kneel: Skyrim's own kneeling idle (found by its animation event; a crouch or a prayer if not), held, then the freeing
+		bool g_laying = false;
+		bool LayHand(RE::PlayerCharacter* a_p, int a_town)
+		{
+			if (!a_p || g_laying || !WaitsForHand(a_town)) return false;
+			g_laying = true;
+			static std::string kneel;
+			if (kneel.empty()) {
+				int best = 9;
+				if (auto* dh = RE::TESDataHandler::GetSingleton()) for (auto* idle : dh->GetFormArray<RE::TESIdleForm>()) {
+					if (!idle || idle->GetFormID() >> 24 != 0 || !idle->animEventName.c_str()) continue;
+					std::string ev = idle->animEventName.c_str(), lo = ev;
+					std::transform(lo.begin(), lo.end(), lo.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+					const int rank = lo.find("kneel") != std::string::npos ? 0 : lo.find("pray") != std::string::npos ? 1 : lo.find("crouch") != std::string::npos ? 2 : 9;
+					if (rank < best) best = rank, kneel = ev;
+				}
+				logger::info("curse: the altar's kneel plays '{}'", kneel);
+			}
+			if (!kneel.empty()) a_p->NotifyAnimationGraph(kneel);
+			Forms::Play(gen::Sound::quest_step);
+			Hud::Banner("You lay your hand on the Echo Altar...", 2.0f);
+			Tasks::Later(1.8f, [a_town] {
+				auto* p = RE::PlayerCharacter::GetSingleton();
+				if (p) p->NotifyAnimationGraph("IdleForceDefaultState");
+				if (p && WaitsForHand(a_town)) Lift(p, a_town);
+				g_laying = false;
+			});
+			return true;
 		}
 		void ForgetPendingLift() { g_pendingLift = -1; }
 

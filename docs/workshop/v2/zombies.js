@@ -62,7 +62,7 @@ function makeZombie(sk, body, seed) {
   // each bone's rest, and its rest turn in the body's own space (x right, y forward, z up) - the frame its poses are given in
   const innerQ = new THREE.Quaternion(); inner.getWorldQuaternion(innerQ); const innerQi = innerQ.clone().invert();
   const rest = {};
-  for (const [n, b] of Object.entries(bones)) { const w = new THREE.Quaternion(); b.getWorldQuaternion(w); w.premultiply(innerQi); const p = new THREE.Vector3(); b.getWorldPosition(p); inner.worldToLocal(p); rest[n] = { q: b.quaternion.clone(), w, wi: w.clone().invert(), p }; }
+  for (const [n, b] of Object.entries(bones)) { const w = new THREE.Quaternion(); b.getWorldQuaternion(w); w.premultiply(innerQi); const p = new THREE.Vector3(); b.getWorldPosition(p); inner.worldToLocal(p); rest[n] = { q: b.quaternion.clone(), pos: b.position.clone(), w, wi: w.clone().invert(), p }; }
   const z = { holder, tilt, inner, bones, rest, mats, seed, D: {} };
   z.find = part => Object.keys(bones).find(n => n.indexOf(part) >= 0);
   z.B = {}; for (const [k, part] of Object.entries({ com: '[COM ]', pelvis: '[Pelv]', spine: '[Spn0]', spine1: '[Spn1]', spine2: '[Spn2]', neck: '[Neck]', head: '[Head]', lua: '[LUar]', rua: '[RUar]', lfa: '[LLar]', rfa: '[RLar]', lhand: '[LHnd]', rhand: '[RHnd]', lthigh: '[LThg]', rthigh: '[RThg]', lcalf: '[LClf]', rcalf: '[RClf]', lfoot: '[LLft', rfoot: '[Rft' })) z.B[k] = z.find(part);
@@ -78,6 +78,7 @@ function zAim(z, k, to, amt) { const n = z.B[k]; if (!n) return; const from = z.
 function zApply(z) {
   for (const [n, b] of Object.entries(z.bones)) {
     const r = z.rest[n], d = z.D[n];
+    if (z.clipped) b.position.copy(r.pos);
     if (!d) { b.quaternion.copy(r.q); continue; }
     b.quaternion.copy(r.q).multiply(r.wi.clone().multiply(d).multiply(r.w));
   }
@@ -326,4 +327,81 @@ function plrPose(z, t, acts, info) {
   zRot(z, 'lthigh', ZX, 0.08 - 1.2 * kneel); zRot(z, 'rthigh', ZX, -0.05 + 0.25 * kneel); zRot(z, 'lcalf', ZX, -0.1 + 1.3 * kneel); zRot(z, 'rcalf', ZX, -0.1 + 1.9 * kneel);
   zApply(z);
   z.holder.position.copy(info.home); z.holder.position.y -= 34 * kneel; z.holder.rotation.y = info.face;
+}
+
+// ---- the game's own attack animations (Nov 29: "these previews needs to look exactly how they would in game"): read from your
+// install's movesets by tools/hkx/anim_export.py - each bone's own turn (and move) 30 times a second - played on you at their speed
+const ANIM = {};
+function animData(id) {
+  if (!ANIM[id]) ANIM[id] = (async () => {
+    const d = await (await fetch('live/anim/' + id + '.json')).json();
+    const bin = Uint8Array.from(atob(d.gz), ch => ch.charCodeAt(0));
+    const buf = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    let off = 0;
+    d.Q = d.q.map(([n, c]) => { const a = new Int16Array(buf, off, c * 4); off += c * 8; return [n, c, a]; });
+    d.P = d.p.map(([n, c]) => { const a = new Float32Array(buf.slice(off, off + c * 12)); off += c * 12; return [n, c, a]; });
+    return d;
+  })();
+  return ANIM[id];
+}
+// one clip's pose at u seconds: {bone: [quaternion, position|null]}
+function clipPose(d, u) {
+  const f = Math.max(0, Math.min(d.n - 1, u * d.fps)), i = Math.floor(f), j = Math.min(d.n - 1, i + 1), k = f - i, out = {};
+  for (const [n, c, a] of d.Q) {
+    const A = c === 1 ? 0 : i * 4, B = c === 1 ? 0 : j * 4;
+    let bx = a[B], by = a[B + 1], bz = a[B + 2], bw = a[B + 3]; if (a[A] * bx + a[A + 1] * by + a[A + 2] * bz + a[A + 3] * bw < 0) { bx = -bx; by = -by; bz = -bz; bw = -bw; }
+    out[n] = [new THREE.Quaternion(a[A] + (bx - a[A]) * k, a[A + 1] + (by - a[A + 1]) * k, a[A + 2] + (bz - a[A + 2]) * k, a[A + 3] + (bw - a[A + 3]) * k).normalize(), null];
+  }
+  for (const [n, c, a] of d.P) {
+    const A = c === 1 ? 0 : i * 3, B = c === 1 ? 0 : j * 3, p = new THREE.Vector3(a[A] + (a[B] - a[A]) * k, a[A + 1] + (a[B + 1] - a[A + 1]) * k, a[A + 2] + (a[B + 2] - a[A + 2]) * k);
+    (out[n] = out[n] || [null, null])[1] = p;
+  }
+  return out;
+}
+// how far the game carries the body by u seconds into a clip (its animmotion): [sideways, forward]
+function clipMotion(d, u) {
+  const m = d.mot || []; if (!m.length || u <= m[0][0]) return [0, 0];
+  for (let i = 1; i < m.length; i++) if (u < m[i][0]) { const k = (u - m[i - 1][0]) / (m[i][0] - m[i - 1][0]); return [m[i - 1][1] + (m[i][1] - m[i - 1][1]) * k, m[i - 1][2] + (m[i][2] - m[i - 1][2]) * k]; }
+  return [m[m.length - 1][1], m[m.length - 1][2]];
+}
+// a chain as the game plays it: each light attack runs into the next at its combo window (as a player pressing again would), a
+// short breath, then the power attack; blended 0.15 s from one into the next. -> {items: [{d, at, cut, base}], dur, hits: [[t, heavy]]}
+function clipChain(ds, heavyAt) {
+  const items = []; let t = 0, base = [0, 0];
+  ds.forEach((d, i) => {
+    const heavy = i >= heavyAt, last = i === ds.length - 1, nextHeavy = i + 1 === heavyAt;
+    if (i === heavyAt && i > 0) t += 0.35;
+    const cut = last ? d.d : (!heavy && !nextHeavy && d.win) ? Math.max(d.win, (d.hit[0] || 0) + 0.12) : d.d;
+    items.push({ d, at: t, cut, base: base.slice(), heavy });
+    const m = clipMotion(d, cut); base = [base[0] + m[0], base[1] + m[1]];
+    t += cut;
+  });
+  const hits = []; for (const it of items) for (const h of it.d.hit || []) if (h < it.cut) hits.push([it.at + h, it.heavy]);
+  return { items, dur: t + 0.6, hits };
+}
+function plrClip(z, ch, t, info) {
+  let i = 0; while (i + 1 < ch.items.length && t >= ch.items[i + 1].at) i++;
+  const it = ch.items[i], u = Math.min(t - it.at, it.d.d), cur = clipPose(it.d, u);
+  let pose = cur;
+  const fade = 0.15;
+  if (i > 0 && t - it.at < fade) {   // (the one before, blended out)
+    const pv = ch.items[i - 1], pp = clipPose(pv.d, Math.min(pv.d.d, t - pv.at)), w = sm((t - it.at) / fade);
+    pose = {};
+    for (const n of new Set([...Object.keys(pp), ...Object.keys(cur)])) {
+      const r = z.rest[n]; if (!r) continue;
+      const qa = (pp[n] && pp[n][0]) || r.q, qb = (cur[n] && cur[n][0]) || r.q;
+      const pa = (pp[n] && pp[n][1]) || r.pos, pb = (cur[n] && cur[n][1]) || r.pos;
+      pose[n] = [qa.clone().slerp(qb, w), pa && pb ? pa.clone().lerp(pb, w) : null];
+    }
+  }
+  for (const [n, b] of Object.entries(z.bones)) {
+    const r = z.rest[n], p = pose[n];
+    b.quaternion.copy(p && p[0] ? p[0] : r.q);
+    if (r.pos) b.position.copy(p && p[1] ? p[1] : r.pos);
+  }
+  z.D = {}; z.clipped = true;
+  const m = clipMotion(it.d, u), side = it.base[0] + m[0], fwd = it.base[1] + m[1];
+  const off = new THREE.Vector3(side, 0, -fwd).applyAxisAngle(ZY, info.face);
+  z.holder.position.copy(info.home).add(off); z.holder.rotation.y = info.face;
+  return off;
 }
