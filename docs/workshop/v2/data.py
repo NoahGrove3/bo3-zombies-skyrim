@@ -14,8 +14,8 @@ import json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 
-INSTALLED = {'sha': '06f33da', 'date': '2026-11-28', 'label': 'No dodge (sprint any way, slide, land into a slide); weapon trails; the last kill in slow motion; our own class weapon models and the hip swords; the ring with your class; Quests and Stats remade; the 21 mods you ticked moved aside; our first animation file (the bow jump)',
-             'extra': 'On top of 10b1084 (Edge UI out, the ring, journal and Inventory)'}
+INSTALLED = {'sha': '75c6d96', 'date': '2026-11-29', 'label': 'YOU DIED and Respawn; co-op bleed-out and revive bars; the compass N, E, S, W; essence over the head; five brew slots; the uses bar over the health bar; gold quests with descriptions; System tiles; larger item and spell models; the Tablet\'s Storm without claws; tiers told apart; the Elder Wand',
+             'extra': 'On top of 06f33da (no dodge, your mods out, our first animation file)'}
 
 # ------------------------------------------------------------------------------------------------ the systems (categories)
 SYSTEMS = [   # (Noah, Nov 28: "organize the testing by category so the tests at the top are as close to the start of the game like the menu tests
@@ -462,7 +462,7 @@ WAITING = [
     dict(tab='lore', sub='', where='Lore > The puzzle trials', what='A puzzle for each Echo Altar', about='Two designs for each of the ten cities, nothing to kill: pick one each.'),
 ]
 # (the Now tab's summary of the latest update - Noah, Nov 28: "The NOW tab in the doc should only be a summary of the most recent update")
-LATEST = dict(build='75c6d96', when='Nov 29, early', title='Your doc notes: the UI, co-op, the Tablet\'s Storm, clearer tiers, the Elder Wand', changes=[
+LATEST = dict(build='75c6d96', when='Nov 29, installed on your PC', title='Your doc notes: the UI, co-op, the Tablet\'s Storm, clearer tiers, the Elder Wand', changes=[
     'The death screen: YOU DIED and the night, slowly growing, an eerie toll; the bar fills, then A / X or Left click to Respawn loads your save.',
     'Co-op: 45 s bleed-out bar (green, yellow, red), 10 s revive that holds it with a bar for both, names over the downed from any range, dead until the night ends.',
     'The compass N, E, S, W only; essence pops over the head of each kill; five brew slots bottom left; the uses bar over the health bar.',
@@ -1193,7 +1193,7 @@ def builds():
     return out
 
 INSTALLS = {   # (each build installed on Noah's PC, and when)
-    '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
+    '75c6d96': '2026-11-29 00:05', '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
     '3edd0b7': '2026-11-27 03:20',
     '3938d82': '2026-11-27 01:10',
     'f696bbb': '2026-11-26 20:00', '15cfd57': '2026-11-26 17:20', 'a4584e6': '2026-11-26 15:01', '5865977': '2026-11-26 01:30',

@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "06f33da",
-  "date": "2026-11-28",
-  "label": "No dodge (sprint any way, slide, land into a slide); weapon trails; the last kill in slow motion; our own class weapon models and the hip swords; the ring with your class; Quests and Stats remade; the 21 mods you ticked moved aside; our first animation file (the bow jump)",
-  "extra": "On top of 10b1084 (Edge UI out, the ring, journal and Inventory)"
+  "sha": "75c6d96",
+  "date": "2026-11-29",
+  "label": "YOU DIED and Respawn; co-op bleed-out and revive bars; the compass N, E, S, W; essence over the head; five brew slots; the uses bar over the health bar; gold quests with descriptions; System tiles; larger item and spell models; the Tablet's Storm without claws; tiers told apart; the Elder Wand",
+  "extra": "On top of 06f33da (no dodge, your mods out, our first animation file)"
  },
  "systems": [
   {
@@ -2446,7 +2446,7 @@
  ],
  "latest": {
   "build": "75c6d96",
-  "when": "Nov 29, early",
+  "when": "Nov 29, installed on your PC",
   "title": "Your doc notes: the UI, co-op, the Tablet's Storm, clearer tiers, the Elder Wand",
   "changes": [
    "The death screen: YOU DIED and the night, slowly growing, an eerie toll; the bar fills, then A / X or Left click to Respawn loads your save.",
@@ -2983,6 +2983,7 @@
   }
  ],
  "installs": {
+  "75c6d96": "2026-11-29 00:05",
   "06f33da": "2026-11-28 23:30",
   "10b1084": "2026-11-28 19:35",
   "f922230": "2026-11-28 03:40",
