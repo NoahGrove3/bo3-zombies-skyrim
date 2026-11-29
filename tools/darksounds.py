@@ -100,6 +100,10 @@ M = {  # id: (files, pitch shift %, layer id, 2d/3d)
  'nuke': (f(*n('fx\\explosion\\firestorm\\fx_explosion_firestorm_near', 2)), -25, 'shout_dragon'),
  'powerup_spawn': (f('dlc02\\mag\\mag_standingstoneactivate_b_01.wav'), -20, None),
  'powerup_grab': (f('ui\\enchanting\\ui_enchanting_learneffect_01.wav'), -10, None),
+ # (Noah, Nov 29: "an earie death sound effect that plays when the UI pops up") the Soul Cairn's portal opening, slowed far down, with a
+ # soul trap's capture under it
+ 'death_toll_soul': (f('mag\\mysticism\\soultrap\\mag_mysticism_soultrap_capture.wav'), -45, None),
+ 'death_toll': (f('dlc01\\qst\\soulcairnportal\\qst_soul_cairn_portal_open_01.wav'), -35, 'death_toll_soul'),
 }
 S = json.load(open(ROOT / 'sheets/sounds.json'))
 rows = {r['id']: r for r in S['rows']}

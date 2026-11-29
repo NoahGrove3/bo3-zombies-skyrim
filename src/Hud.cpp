@@ -1032,6 +1032,29 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			if (!g_padLast && m.x >= 0) DrawPingCursor(dl, m, k, now, false);
 		}
 
+		// (Noah, Nov 29: the co-op bleed-out bar - "the same fill bar as the death screen but reversed so it would start full and slowly
+		// drain starting green then yellow halfway through and red at the end") a_left 1 full .. 0 empty
+		ImU32 BleedCol(float a_left)
+		{
+			const float f = std::clamp(a_left, 0.0f, 1.0f);
+			const auto mix = [](ImU32 a, ImU32 b, float t) {
+				const auto ch = [&](int sh) { return static_cast<ImU32>(((a >> sh) & 255) + (static_cast<float>((b >> sh) & 255) - static_cast<float>((a >> sh) & 255)) * t) << sh; };
+				return ch(0) | ch(8) | ch(16) | (255u << 24);
+			};
+			const ImU32 G = IM_COL32(70, 205, 90, 255), Y = IM_COL32(240, 205, 60, 255), R = IM_COL32(220, 45, 35, 255);
+			return f > 0.5f ? mix(Y, G, (f - 0.5f) * 2.0f) : mix(R, Y, f * 2.0f);
+		}
+		void BleedBar(ImDrawList* dl, ImVec2 a_center, float a_w, float a_h, float a_left, float a_alpha = 1.0f)
+		{
+			const ImVec2 a{ a_center.x - a_w * 0.5f, a_center.y - a_h * 0.5f };
+			TBar(dl, a, a_w, a_h, a_left, Fade(BleedCol(a_left), a_alpha), IM_COL32(255, 255, 255, static_cast<int>(38 * a_alpha)), true);
+		}
+		void ReviveBar(ImDrawList* dl, ImVec2 a_center, float a_w, float a_h, float a_frac, float a_alpha = 1.0f)
+		{
+			const ImVec2 a{ a_center.x - a_w * 0.5f, a_center.y - a_h * 0.5f };
+			TBar(dl, a, a_w, a_h, a_frac, Fade(IM_COL32(120, 235, 255, 255), a_alpha), IM_COL32(255, 255, 255, static_cast<int>(38 * a_alpha)), true);
+		}
+
 		// (Noah: "BO3 death style instead of reloading a save - high quality, Edge's UI") you fell: the world darkens and
 		// drains of colour, the night's tally rises out of it in Edge's smoked pane, and a ring fills toward rising again
 		void DrawDeath(ImDrawList* dl, const Hud::State& s, ImVec2 size, float k, float now)
@@ -1045,7 +1068,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const ImU32 edge = IM_COL32(0, 0, 0, static_cast<int>(170 * g)), clr = IM_COL32(0, 0, 0, 0);
 				dl->AddRectFilledMultiColor({ 0, 0 }, { size.x, e }, edge, edge, clr, clr);
 				dl->AddRectFilledMultiColor({ 0, size.y - e }, size, clr, clr, edge, edge);
-				TallyDeath(dl, s, size, EaseOut(std::clamp((t - 0.5f) / 0.8f, 0.0f, 1.0f)));
+				TallyDeath(dl, s, size, EaseOut(std::clamp((t - 0.3f) / 2.2f, 0.0f, 1.0f)));   // (Nov 29: fading in slowly)
 				return;
 			}
 			// the dark: deep at the edges, a little lighter at the heart, and a slow blood bloom from below
@@ -1730,17 +1753,29 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					dl->PathFillConvex(col);
 					const std::string label = m.name + (m.cls >= 0 ? "  -  " + std::string(Classes::Name(m.cls)) : std::string()) + "   " + std::to_string(static_cast<int>(m.dist / 70.0f)) + " m";  // (their class)
 					TxtC(dl, g_title, 18 * k, p.x, p.y + r + 6 * k, col, label);
+					if (m.life == Party::Life::Down) {   // (Nov 29: "Other players should be able to see a downed players bar as it drains from any range with their name above the bar")
+						const float bw = 150 * k, by = p.y - r - 18 * k;
+						TxtC(dl, g_title, 17 * k, p.x, by - 26 * k, IM_COL32(245, 236, 222, 255), Upper(m.name), 1 * k, IM_COL32(0, 0, 0, 200));
+						BleedBar(dl, { p.x, by }, bw, 7 * k, m.left / Party::kDownSeconds);
+						if (m.help >= 0.0f) ReviveBar(dl, { p.x, by + 11 * k }, bw, 4 * k, m.help);
+					}
 				}
 				if (pv.life == Party::Life::Down) {
-					dl->AddRectFilled({ 0, 0 }, size, IM_COL32(60, 0, 0, 90));
-					const ImVec2 c{ size.x / 2, size.y * 0.42f };
-					const float  f = std::clamp(pv.left / 30.0f, 0.0f, 1.0f);
-					dl->AddCircle(c, 46 * k, IM_COL32(40, 10, 10, 200), 64, 8 * k);
-					dl->PathArcTo(c, 46 * k, -1.5708f, -1.5708f + 6.2832f * f, 64);
-					dl->PathStroke(IM_COL32(230, 50, 40, 255), 0, 8 * k);
-					TxtC(dl, g_title, 30 * k, c.x, c.y - 17 * k, IM_COL32(240, 220, 200, 255), std::to_string(static_cast<int>(std::ceil(pv.left))));
-					TxtC(dl, g_title, 40 * k, c.x, c.y + 64 * k, IM_COL32(230, 60, 50, 255), "YOU ARE DOWN", 3 * k, IM_COL32(120, 0, 0, 255));
-					TxtC(dl, g_body, 22 * k, c.x, c.y + 114 * k, IM_COL32(220, 210, 196, 230), "A friend can revive you: they stand by you and hold E (A on a controller)");
+					// (Noah, Nov 29) the death screen's bar, reversed: full, draining green - yellow - red over 45 s; held still while a friend
+					// revives you, with their revive filling under it
+					dl->AddRectFilled({ 0, 0 }, size, IM_COL32(60, 0, 0, 70));
+					const ImVec2 c{ size.x / 2, size.y * 0.40f };
+					const float  f = std::clamp(pv.left / Party::kDownSeconds, 0.0f, 1.0f);
+					TxtC(dl, g_title, 44 * k, c.x, c.y - 70 * k, IM_COL32(230, 60, 50, 255), "YOU ARE DOWN", 3 * k, IM_COL32(120, 0, 0, 255));
+					BleedBar(dl, { c.x, c.y }, 420 * k, 10 * k, f);
+					TxtC(dl, g_num, 18 * k, c.x, c.y + 14 * k, IM_COL32(236, 226, 210, 235), std::to_string(static_cast<int>(std::ceil(pv.left))) + "s");
+					if (pv.helpFrac >= 0.0f) {
+						TxtC(dl, g_title, 24 * k, c.x, c.y + 50 * k, IM_COL32(150, 235, 255, 255), Upper(pv.helpName) + " IS REVIVING YOU", 1 * k, IM_COL32(0, 30, 50, 200));
+						ReviveBar(dl, { c.x, c.y + 92 * k }, 320 * k, 8 * k, pv.helpFrac);
+						TxtC(dl, g_num, 16 * k, c.x, c.y + 104 * k, IM_COL32(200, 230, 240, 220), std::to_string(static_cast<int>(std::ceil((1.0f - pv.helpFrac) * Party::kReviveSeconds))) + "s");
+					} else {
+						TxtC(dl, g_body, 20 * k, c.x, c.y + 50 * k, IM_COL32(220, 210, 196, 230), "A friend can revive you: they stand by you and hold E (A on a controller)");
+					}
 				} else if (pv.life == Party::Life::Dead) {
 					TxtC(dl, g_title, 34 * k, size.x / 2, size.y * 0.10f, IM_COL32(230, 60, 50, 255), "YOU DIED", 3 * k, IM_COL32(120, 0, 0, 255));
 					TxtC(dl, g_body, 24 * k, size.x / 2, size.y * 0.10f + 46 * k, IM_COL32(230, 220, 205, 240),
@@ -1794,21 +1829,22 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						dl->AddCircleFilled({ sc.x - 5.5f * k, sc.y - 4 * k }, 4 * k, IM_COL32(120, 10, 10, 255), 12);
 						dl->AddCircleFilled({ sc.x + 5.5f * k, sc.y - 4 * k }, 4 * k, IM_COL32(120, 10, 10, 255), 12);
 						TxtC(dl, g_title, 30 * k, size.x / 2 + 20 * k, y + 8 * k, IM_COL32(245, 90, 70, 255), head, 2 * k, IM_COL32(100, 0, 0, 255));
-						const float fl = std::clamp(f.left / 30.0f, 0.0f, 1.0f);
+						const float fl = std::clamp(f.left / Party::kDownSeconds, 0.0f, 1.0f);
 						const float bx0 = a.x + 70 * k, bx1 = b.x - 20 * k, by = y + 50 * k;
-						dl->AddRectFilled({ bx0, by }, { bx1, by + 6 * k }, IM_COL32(40, 10, 10, 230));
-						dl->AddRectFilled({ bx0, by }, { bx0 + (bx1 - bx0) * fl, by + 6 * k }, IM_COL32(230, 60, 40, 255));
+						BleedBar(dl, { (bx0 + bx1) * 0.5f, by + 3 * k }, bx1 - bx0, 6 * k, fl);
 						const std::string sub = std::to_string(static_cast<int>(std::ceil(f.left))) + "s to save them   -   " + std::to_string(static_cast<int>(f.dist / 70.0f)) + " m";
 						TxtC(dl, g_body, 15 * k, size.x / 2 + 20 * k, by + 8 * k, IM_COL32(230, 214, 196, 230), sub);
 						y += 92 * k;
 					}
 					if (pv.reviveFrac >= 0 && !pv.reviveName.empty()) {
+						// (Nov 29: "both players should get a pop up that shows the revive 10s duration. like the bar fills up")
 						const ImVec2 c{ size.x / 2, size.y * 0.62f };
-						dl->AddCircle(c, 30 * k, IM_COL32(20, 30, 26, 200), 48, 6 * k);
 						if (pv.reviveFrac > 0) {
-							dl->PathArcTo(c, 30 * k, -1.5708f, -1.5708f + 6.2832f * pv.reviveFrac, 48);
-							dl->PathStroke(IM_COL32(110, 255, 190, 255), 0, 6 * k);
+							TxtC(dl, g_title, 24 * k, c.x, c.y - 40 * k, IM_COL32(150, 235, 255, 255), "REVIVING " + Upper(pv.reviveName), 1 * k, IM_COL32(0, 30, 50, 200));
+							ReviveBar(dl, { c.x, c.y }, 320 * k, 8 * k, pv.reviveFrac);
+							TxtC(dl, g_num, 16 * k, c.x, c.y + 12 * k, IM_COL32(200, 230, 240, 220), std::to_string(static_cast<int>(std::ceil((1.0f - pv.reviveFrac) * Party::kReviveSeconds))) + "s");
 						}
+						if (pv.reviveFrac <= 0) {
 						const std::string tail = "to revive " + pv.reviveName;
 						const float       tw = Measure(g_title, 24 * k, tail).x, gw = 34 * k;
 						const float       x0 = c.x - (tw + gw + 60 * k) / 2;
@@ -1820,6 +1856,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							TxtC(dl, g_num, 18 * k, x0 + 52 * k + (gw - 6 * k) / 2, c.y + 45 * k, kParch, "E");
 						}
 						Txt(dl, g_title, 24 * k, { x0 + 60 * k + gw, c.y + 42 * k }, IM_COL32(230, 240, 230, 255), tail);
+						}
 					}
 				}
 			}

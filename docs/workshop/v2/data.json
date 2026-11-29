@@ -2297,6 +2297,11 @@
  },
  "builds": [
   {
+   "sha": "95c1b03",
+   "when": "2026-11-28 23:10",
+   "what": "Your doc, Nov 29: claws out of the Tablet; the Tablet rolls as the Storm (the lineup's real weapons whirling, the won one settling at the front); workshop restructured - Now (latest update, choices, tests), Systems (newest only, the mod stack, being built), History (six parts: decisions, picks, notes, old and remade, mods taken out, builds)"
+  },
+  {
    "sha": "62706c0",
    "when": "2026-11-28 21:08",
    "what": "Our own animations, step one: tools/hkx reads Skyrim SE's animation files (packfile, spline-compressed tracks, decoded to the byte on 35 of Skyrim-format files) and writes them as Skyrim's own (THREECOMP40 rotations, the events as annotations); a first in-game test built from the bow's jump"
@@ -3216,6 +3221,7 @@
  "tablet": [
   {
    "id": "stormtalons",
+   "cut": "Your pick, Nov 29: claws out of the Tablet until our claws moveset exists",
    "key": "tab_stormtalons",
    "name": "Stormtalons",
    "kind": "Glass claws - worn",
@@ -3237,6 +3243,7 @@
   },
   {
    "id": "cinderclaws",
+   "cut": "Your pick, Nov 29: claws out of the Tablet until our claws moveset exists",
    "key": "tab_cinderclaws",
    "name": "Cinderclaws",
    "kind": "Ember claws - worn",

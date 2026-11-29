@@ -654,17 +654,36 @@ void TallyBanner(ImDrawList* dl, ImVec2 size, const std::string& a_text, float a
 	}
 }
 
-// ---- falling: the world drains grey (drawn by the caller), YOU FELL in red, the night and the dead, the bar to rising
+// ---- falling: the world drains grey (drawn by the caller). (Noah, Nov 29: "change the text to just YOU DIED and Night X under it and
+// remove the hold to rise replace it with X/A or Left click to Respawn that pops up when the load bar is finished ... Make it fade in
+// smoothly and slowly grow") YOU DIED fades in slowly and keeps growing a little, the night under it, the bar fills, and only when it's
+// full does the prompt come up; a press loads your most recent save
 void TallyDeath(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_alpha)
 {
 	const float u = TU(size);
 	const float cx = size.x * 0.5f, cy = size.y * 0.5f;
-	const float rise = (1.0f - a_alpha) * 1.0f * u;
-	TTextC(dl, HFB(), 4.2f * u, cx, cy - 4.2f * u + rise, Fade(IM_COL32(255, 90, 54, 255), a_alpha), "YOU FELL", 0.12f, IM_COL32(200, 40, 20, 255), 0.7f * u * a_alpha);
-	TTextC(dl, HF(), 0.9f * u, cx, cy + 0.6f * u + rise, Fade(IM_COL32(239, 231, 216, 255), a_alpha), fmt::format("Night {} \xC2\xB7 {} of the dead", s.deathNight, s.deathKills), 0.1f);
-	const float bw = 16.0f * u;
-	TBar(dl, { cx - bw * 0.5f, cy + 2.3f * u + rise }, bw, 0.25f * u, s.deathRise, Fade(kTAcc, a_alpha), IM_COL32(255, 255, 255, static_cast<int>(38 * a_alpha)), true);
-	TTextC(dl, HF(), 0.65f * u, cx, cy + 3.1f * u + rise, Fade(kTLab, a_alpha), s.deathLoading ? "RISING" : s.deathReady ? "PRESS TO RISE" : "HOLD TO RISE", 0.4f);
+	const float g = 1.0f - (1.0f - std::clamp(s.deathT / 6.0f, 0.0f, 1.0f)) * (1.0f - std::clamp(s.deathT / 6.0f, 0.0f, 1.0f));
+	const float big = 4.6f * u * (0.86f + 0.14f * g);
+	TTextC(dl, HFB(), big, cx, cy - 1.2f * u - big, Fade(IM_COL32(210, 36, 28, 255), a_alpha), "YOU DIED", 0.16f, IM_COL32(120, 0, 0, 255), 0.9f * u * a_alpha);
+	TTextC(dl, HF(), 1.0f * u, cx, cy - 0.6f * u, Fade(IM_COL32(239, 231, 216, 255), a_alpha), fmt::format("Night {}", std::max(1, s.deathNight)), 0.2f);
+	const float bw = 16.0f * u, by = cy + 1.4f * u;
+	TBar(dl, { cx - bw * 0.5f, by }, bw, 0.22f * u, s.deathRise, Fade(kTAcc, a_alpha), IM_COL32(255, 255, 255, static_cast<int>(38 * a_alpha)), true);
+	static float popAt = -1.0f;   // (when the prompt came up)
+	if (s.deathReady || s.deathLoading) {
+		const float now = static_cast<float>(ImGui::GetTime());
+		if (popAt < 0.0f) popAt = now;
+		const float p = EaseOut(std::clamp((now - popAt) / 0.45f, 0.0f, 1.0f)) * a_alpha;
+		const float py = by + 1.4f * u + (1.0f - p) * 0.4f * u;
+		if (s.deathLoading) TTextC(dl, HF(), 0.7f * u, cx, py, Fade(kTLab, p), "RESPAWNING", 0.4f);
+		else if (g_padLast) {
+			const std::string w = "  /  X   to Respawn";
+			const float tw = TMeasure(HF(), 0.75f * u, w, 0.1f).x, gx = cx - (tw + 1.2f * u) * 0.5f;
+			PadGlyph(dl, { gx + 0.5f * u, py + 0.45f * u }, 0.5f * u, "A", p);
+			TText(dl, HF(), 0.75f * u, { gx + 1.2f * u, py }, Fade(kTInk, p), w, 0.1f);
+		} else {
+			TTextC(dl, HF(), 0.75f * u, cx, py, Fade(kTInk, p), "LEFT CLICK  to Respawn", 0.1f);
+		}
+	} else popAt = -1.0f;
 }
 
 // ---- the Echo Altar's trial, over the altar in the world while its circle stands (Noah: "for the echo altar quests it should only

@@ -70,7 +70,8 @@ function statusOf(f) {
 }
 const readyIn = sys => D.features.filter(f => f.sys === sys && f.st === 'ready');
 
-function paintBadge() {   // (the Now tab's count: what's left to test, whichever section is open)
+function paintBadge() {
+  paintWait();   // (the Now tab's count: what's left to test, whichever section is open)
   const left = D.features.filter(f => f.st === 'ready' && statusOf(f) === 'ready').length, n = $('#n-now');
   n.hidden = !left; n.textContent = left;
   // (Noah, Nov 28: "so it's easy for me to find what choices I need to make") on every page: how many choices wait for you, one
@@ -80,7 +81,19 @@ function paintBadge() {   // (the Now tab's count: what's left to test, whicheve
 }
 document.addEventListener('click', e => { if (e.target.closest('#choicebar')) setTimeout(() => { const d = $('#decs'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); });
 // ---------------------------------------------------------------- the header and the sections
-$('#installed').innerHTML = `Installed on your PC<br><b>Build ${esc(BUILD)}</b> &middot; ${esc(D.installed.label)} &middot; ${esc(D.installed.date)}`;
+{   // (the build on your PC: one line, what's in it folded away, and what's waiting for you)
+  const I = D.installed, parts = I.label.split(/;\s*/).filter(Boolean), L = D.latest || {};
+  $('#installed').innerHTML = `<div class="ih"><span class="tag">On your PC</span><code>${esc(BUILD)}</code><span class="idate">${esc(new Date(I.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }))}</span></div>
+<p class="ititle">${esc(L.build === BUILD && L.title ? L.title : parts[0] || '')}</p>
+<details><summary>What's in it (${parts.length})</summary><ul>${parts.map(x => `<li>${esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join('')}</ul>${I.extra ? `<p class="muted" style="font-size:12px;margin:4px 0 0">${esc(I.extra)}</p>` : ''}</details>
+<div class="iwait" id="iwait"></div>`;
+}
+function paintWait() {
+  const el = $('#iwait'); if (!el) return;
+  const left = D.features.filter(f => f.st === 'ready' && statusOf(f) === 'ready').length;
+  const dec = D.decisions.filter(d => !(DB.get('decisions', d.id) || {}).pick).length + (D.waiting || []).length;
+  el.innerHTML = `<a href="#now"><b>${left}</b> to test</a><a href="#now"><b>${dec}</b> ${dec === 1 ? 'choice' : 'choices'} waiting</a>`;
+}
 const SECTIONS = ['now', 'systems', 'weapons', 'ui', 'lore', 'release', 'history'];
 const drawn = {};
 function route() {

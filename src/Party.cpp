@@ -1,10 +1,11 @@
 #include "CurseOfAlduin.h"
 
 // Co-op life and death (only while in a party with friends; alone, Skyrim's own death and reload stand):
-//   down     at zero health you fall (Skyrim's bleedout) instead of dying, for 30 seconds
-//   revive   a teammate who stands by you and holds Activate (E / pad A) for 3 seconds brings you back up
-//   dead     if nobody does, you watch the living (Left / Right arrows, or the
-//            mouse buttons, switch who) until a shrine's rite is completed or dawn comes; then you rise again
+//   down     at zero health you fall (Skyrim's bleedout) instead of dying, for 45 seconds (Noah, Nov 29); while a friend is
+//            reviving you the bleed-out stops
+//   revive   a teammate who stands by you and holds Activate (E / pad A) for 10 seconds brings you back up
+//   dead     if nobody does, you watch the living from behind them (Left / Right arrows, or the
+//            mouse buttons, switch who) until the night ends; then you rise again
 //   wiped    if every player in the party is dead at once, everyone's game loads its most recent save
 // Every player tells the others where they stand four times a second (Net carries it, kPlayer); a revive is a
 // message to the fallen (kRevive). The game thread runs this; Net (the render thread) moves the messages.
@@ -26,7 +27,7 @@ namespace coa::Party
 	namespace
 	{
 		using Clock = std::chrono::steady_clock;
-		constexpr float kDownSeconds = 30.0f, kReviveSeconds = 3.0f, kReviveReach = 170.0f;
+		constexpr float kReviveReach = 170.0f;   // (kDownSeconds, kReviveSeconds: CurseOfAlduin.h)
 
 		struct Remote
 		{
@@ -40,6 +41,8 @@ namespace coa::Party
 			std::int8_t      cls{ -1 };     // their class (-1 none chosen)
 			std::int8_t      held{ 0 };     // the wonders they carry out of the Reliquary (bits)
 			std::uint32_t    credit{ 0 };   // their own trials per city (3 bits a city)
+			std::uint64_t    helping{ 0 };  // whom they're reviving now (Steam id), and how far
+			float            helpFrac{ 0 };
 		};
 
 		std::mutex                                     g_lock;
@@ -62,6 +65,9 @@ namespace coa::Party
 		bool                                           g_essentialSet = false;
 		std::atomic<bool>                              g_wipeLoading{ false };
 		std::vector<View::Mark>                        g_marks;  // friends on screen (game thread, for the HUD)
+		std::uint64_t                                  g_helpBy = 0;   // down: the friend reviving us now
+		float                                          g_helpFrac = 0;
+		Clock::time_point                              g_helpAt{};
 
 		bool Active() { return Net::InLobby() && Net::Members() > 0; }
 
@@ -215,7 +221,7 @@ namespace coa::Party
 		bool            g_soloLoading = false;
 		std::atomic<int> g_fallGen{ 0 };  // (the audit) each fall, rise and load a new number: a stale save-load task does nothing
 		float           g_soloLoadAt = 0;
-		constexpr float kSoloAuto = 8.0f, kSoloMayRise = 3.2f;
+		constexpr float kSoloFill = 5.0f;   // (Noah, Nov 29: the bar fills, then "X/A or Left click to Respawn" - no rising on its own)
 		// (Noah: "the death screen came up but I could still move and fight") while you lie there Skyrim's own controls are
 		// off too - moving, fighting, jumping, sneaking, activating - and you go down on your knees
 		constexpr auto kFallControls = static_cast<RE::UserEvents::USER_EVENT_FLAG>(
@@ -262,7 +268,7 @@ namespace coa::Party
 			Ghost(kGhostFall, true);  // (nothing more lands on you while you lie there)
 			Director::SlowTime(1.1f, 0.3f);
 			Audio::Duck(10.0f);
-			Forms::Play(gen::Sound::rite_fail);
+			Forms::Play(gen::Sound::death_toll);   // (Nov 29: "an earie death sound effect that plays when the UI pops up")
 			const auto line = Stats::Tonight();
 			int perks = 0;
 			for (int i = 0; i < static_cast<int>(gen::kPerks.size()); ++i) perks += Save::PerkStacks(i);
@@ -361,8 +367,9 @@ namespace coa::Party
 			(void)a_delta;
 			g_soloT += dt;
 			HoldDown();
-			const float rise = std::clamp(g_soloT / kSoloAuto, 0.0f, 1.0f);
-			const bool  ready = g_soloT >= kSoloMayRise;
+			const float rise = std::clamp(g_soloT / kSoloFill, 0.0f, 1.0f);
+			const bool  ready = g_soloT >= kSoloFill;
+			if (!ready) g_soloPressed = false;   // (a press before the bar is full doesn't count)
 			{
 				std::scoped_lock l(Hud::Lock());
 				auto& h = Hud::Edit();
@@ -373,7 +380,7 @@ namespace coa::Party
 			// screen says so, then your most recent save loads (you are still alive in the game as it loads: on your knees,
 			// not dead - the state every crash after a death loaded from). Should no save load in a few seconds (none made
 			// yet), you rise where you fell instead.
-			if (!g_soloLoading && (g_soloT >= kSoloAuto || (ready && g_soloPressed))) {
+			if (!g_soloLoading && ready && g_soloPressed) {
 				g_soloLoading = true, g_soloLoadAt = g_soloT;
 				{
 					std::scoped_lock l(Hud::Lock());
@@ -486,7 +493,13 @@ namespace coa::Party
 					at.z += 150.0f;
 					float x = 0, y = 0, z = 0;
 					cam->WorldPtToScreenPt3(at, x, y, z, 1e-5f);
-					marks.push_back({ r.name, x, 1.0f - y, at.GetDistance(p->GetPosition()), z > 0.0f, static_cast<Life>(r.state), hp, std::atan2(at.x - p->GetPosition().x, at.y - p->GetPosition().y), r.cls });
+					// (a fallen friend's bar, seen from any range, and whether someone is lifting them)
+					float help = -1.0f;
+					if (r.state == static_cast<std::uint8_t>(Life::Down)) {
+						if (g_reviveWho == id && g_activateHeld) help = std::clamp(g_reviveT / (kReviveSeconds * Perks::ReviveSecondsMult()), 0.0f, 1.0f);
+						for (auto& [oid, o] : g_remote) if (oid != id && o.helping == id && Clock::now() - o.heard < std::chrono::seconds(1)) help = std::max(help, o.helpFrac);
+					}
+					marks.push_back({ r.name, x, 1.0f - y, at.GetDistance(p->GetPosition()), z > 0.0f, static_cast<Life>(r.state), hp, std::atan2(at.x - p->GetPosition().x, at.y - p->GetPosition().y), r.cls, r.left, help });
 				}
 			}
 			std::scoped_lock l(g_lock);
@@ -520,7 +533,10 @@ namespace coa::Party
 				Rise(0.5f, ("Revived by " + (g_remote.contains(who) ? g_remote[who].name : std::string("a friend"))).c_str());
 				break;
 			}
-			if (g_life == Life::Down && (g_left -= a_delta) <= 0) {
+			// (Nov 29: "during the revive the bar drain should stop unless the other player cancels the revive or finishes")
+			const bool helped = g_helpBy && Clock::now() - g_helpAt < std::chrono::milliseconds(700);
+			if (!helped) g_helpBy = 0;
+			if (g_life == Life::Down && !helped && (g_left -= a_delta) <= 0) {
 				g_life = Life::Dead;
 				Tablet::OnFell();
 				// ("YOU DIED" is on the screen itself)
@@ -538,11 +554,10 @@ namespace coa::Party
 		std::sort(living.begin(), living.end());
 		if (g_life == Life::Dead) {
 			HoldDown();
-			// back when a rite is completed anywhere (the shrine's work) or at dawn
-			const int  sum = RiteSum();
+			// (Noah, Nov 29: dead "until the current night ends or everyone else dies") back when the night is over
 			const bool fighting = Director::Fighting();
-			if ((g_riteSum >= 0 && sum > g_riteSum) || (g_wasFighting && !fighting)) {
-				Rise(1.0f, sum > g_riteSum ? "A trial is done: you rise again" : "Dawn: you rise again");
+			if (g_wasFighting && !fighting) {
+				Rise(1.0f, "The night is over: you rise again");
 			} else {
 				g_watch += g_watchStep;
 				g_watchStep = 0;
@@ -608,7 +623,7 @@ namespace coa::Party
 				g_reviveT = 0, g_reviveWho = 0;
 			}
 		} else {
-			g_reviveT = std::max(0.0f, g_reviveT - a_delta * 2);
+			g_reviveT = 0.0f;   // (letting go cancels the revive: it starts over)
 			if (!nearId) {
 				g_reviveWho = 0;
 			}
@@ -646,8 +661,9 @@ namespace coa::Party
 		const auto id = a_b->GetIDCode();
 		if ((dev == RE::INPUT_DEVICE::kKeyboard && id == 18) || (dev == RE::INPUT_DEVICE::kGamepad && id == 0x1000)) {
 			g_activateHeld = a_b->IsPressed();
-			if (g_soloT >= 0.0f && a_b->IsDown()) g_soloPressed = true;
 		}
+		// (Nov 29: "X/A or Left click to Respawn") the pad's A (X on a PlayStation pad), the left mouse button, or E
+		if (g_soloT >= 0.0f && a_b->IsDown() && ((dev == RE::INPUT_DEVICE::kKeyboard && id == 18) || (dev == RE::INPUT_DEVICE::kGamepad && id == 0x1000) || (dev == RE::INPUT_DEVICE::kMouse && id == 0))) g_soloPressed = true;
 		if (g_soloT >= 0.0f) return true;  // (fallen: nothing else answers)
 		std::scoped_lock l(g_lock);
 		if (g_life != Life::Dead || !a_b->IsDown()) {
@@ -673,6 +689,10 @@ namespace coa::Party
 		v.left = g_left;
 		v.watching = g_watchName;
 		v.reviveFrac = g_reviveWho ? std::clamp(g_reviveT / (kReviveSeconds * Perks::ReviveSecondsMult()), 0.0f, 1.0f) : -1.0f;
+		if (g_life == Life::Down && g_helpBy && Clock::now() - g_helpAt < std::chrono::milliseconds(700)) {
+			v.helpFrac = g_helpFrac;
+			v.helpName = g_remote.contains(g_helpBy) ? g_remote[g_helpBy].name : std::string("A friend");
+		}
 		if (g_reviveWho && g_remote.contains(g_reviveWho)) {
 			v.reviveName = g_remote[g_reviveWho].name;
 		}
@@ -696,6 +716,7 @@ namespace coa::Party
 		o.revive = 0;
 		o.wonder = static_cast<std::int8_t>(g_wonder.load());
 		o.held = static_cast<std::int8_t>(g_held.load() & 0xF);
+		if (g_reviveWho && g_activateHeld && g_reviveT > 0.0f) o.helping = g_reviveWho, o.helpFrac = std::clamp(g_reviveT / (kReviveSeconds * Perks::ReviveSecondsMult()), 0.0f, 1.0f);
 		o.cls = static_cast<std::int8_t>(Classes::Get());
 		if (g_outRevive.size() == 8) {
 			std::memcpy(&o.revive, g_outRevive.data(), 8);
@@ -727,14 +748,15 @@ namespace coa::Party
 		return m;
 	}
 	std::string WonderHolder(int) { return {}; }  // (retired: the staffs' one-wielder rule)
-	void Heard(std::uint64_t a_from, const std::string& a_name, std::uint8_t a_life, const RE::NiPoint3& a_at, float a_left, std::int8_t a_wonder, std::int8_t a_cls, std::uint32_t a_credit, std::int8_t a_held)
+	void Heard(std::uint64_t a_from, const std::string& a_name, std::uint8_t a_life, const RE::NiPoint3& a_at, float a_left, std::int8_t a_wonder, std::int8_t a_cls, std::uint32_t a_credit, std::int8_t a_held, std::uint64_t a_helping, float a_helpFrac, std::uint64_t a_me)
 	{
 		std::scoped_lock l(g_lock);
 		auto& r = g_remote[a_from];
 		if (a_life == static_cast<std::uint8_t>(Life::Down) && r.state != a_life) {
 			Tasks::Add([] { Forms::Play(gen::Sound::rite_fail); });  // a friend just went down: you hear it
 		}
-		r.state = a_life, r.at = a_at, r.left = a_left, r.heard = Clock::now(), r.name = a_name, r.wonder = a_wonder, r.cls = a_cls, r.credit = a_credit, r.held = a_held;
+		r.state = a_life, r.at = a_at, r.left = a_left, r.heard = Clock::now(), r.name = a_name, r.wonder = a_wonder, r.cls = a_cls, r.credit = a_credit, r.held = a_held, r.helping = a_helping, r.helpFrac = a_helpFrac;
+		if (a_me && a_helping == a_me) g_helpBy = a_from, g_helpFrac = a_helpFrac, g_helpAt = Clock::now();   // (a friend is lifting us)
 	}
 
 	// (Noah: in a party every player takes three trials at an altar) who of the party (heard in the last 15 s) still lacks them

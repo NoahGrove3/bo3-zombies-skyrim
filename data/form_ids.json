@@ -2244,6 +2244,8 @@
   "STAT:1st_cw_staff": "0x419",
   "STAT:1st_tab_wyrmspine": "0x41a",
   "STAT:1st_tab_frostmourn": "0x41b",
-  "STAT:1st_cw_soulcaller": "0x41c"
+  "STAT:1st_cw_soulcaller": "0x41c",
+  "SNDR:death_toll_soul": "0x41d",
+  "SNDR:death_toll": "0x41e"
  }
 }

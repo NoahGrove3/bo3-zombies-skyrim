@@ -653,6 +653,7 @@ namespace coa
 		inline constexpr std::uint32_t kGhostRoll = 1, kGhostFall = 2, kGhostShadow = 4;
 		void  Ghost(std::uint32_t a_why, bool a_on);     // untouchable while any reason holds (setghost, counted)
 		enum class Life : std::uint8_t { Alive = 0, Down = 1, Dead = 2 };
+		inline constexpr float kDownSeconds = 45.0f, kReviveSeconds = 10.0f;   // (Noah, Nov 29: "the bleed out time should be 45 seconds and take 10s to revive")
 		struct Fallen { std::string name; float left, dist; };
 		struct View
 		{
@@ -660,12 +661,14 @@ namespace coa
 			float               left{ 0 };        // down: seconds to bleed out
 			std::string         watching;         // dead: whom you watch
 			float               reviveFrac{ -1 };  // reviving a friend: 0..1 (-1 none near)
+			float               helpFrac{ -1 };    // down: a friend reviving us, 0..1 (-1 nobody)
+			std::string         helpName;          // down: who
 			std::string         reviveName;
 			std::vector<Fallen> fallen;           // friends down right now
-			struct Mark { std::string name; float x, y, dist; bool front; Life life; float hp{ 1.0f }; float ang{ 0 }; int cls{ -1 }; };  // cls: their class  // hp: 0..1 from their figure
+			struct Mark { std::string name; float x, y, dist; bool front; Life life; float hp{ 1.0f }; float ang{ 0 }; int cls{ -1 }; float left{ 0 }; float help{ -1 }; };  // left: down, seconds to bleed out; help: being revived 0..1  // cls: their class  // hp: 0..1 from their figure
 			std::vector<Mark>   marks;            // where each friend is (screen 0..1)
 		};
-		struct Out { std::uint8_t life; RE::NiPoint3 at; float left; std::uint64_t revive; std::int8_t wonder; std::int8_t cls{ -1 }; std::int8_t held{ 0 }; };
+		struct Out { std::uint8_t life; RE::NiPoint3 at; float left; std::uint64_t revive; std::int8_t wonder; std::int8_t cls{ -1 }; std::int8_t held{ 0 }; std::uint64_t helping{ 0 }; float helpFrac{ 0 }; };  // helping: the friend we're reviving now, and how far
 		void OnLoad();                                 // a save is loading: the fall's screen and hold let go
 		void Tick(float a_delta);                      // game thread
 		bool OnButton(const RE::ButtonEvent* a_b);     // Activate held (revive); arrows switch whom you watch
@@ -673,7 +676,7 @@ namespace coa
 		Life State();
 		View Now();
 		Out  Outgoing();                               // Net: what to tell the party
-		void Heard(std::uint64_t a_from, const std::string& a_name, std::uint8_t a_life, const RE::NiPoint3& a_at, float a_left, std::int8_t a_wonder = -1, std::int8_t a_cls = -1, std::uint32_t a_credit = 0, std::int8_t a_held = 0);
+		void Heard(std::uint64_t a_from, const std::string& a_name, std::uint8_t a_life, const RE::NiPoint3& a_at, float a_left, std::int8_t a_wonder = -1, std::int8_t a_cls = -1, std::uint32_t a_credit = 0, std::int8_t a_held = 0, std::uint64_t a_helping = 0, float a_helpFrac = 0, std::uint64_t a_me = 0);
 		int  FriendsShort(int a_town, int a_need, std::string* a_names = nullptr);  // (co-op altars) friends in the party with fewer than a_need own trials there
 		int  FriendCount();                                // other players in the party now
 		std::string WonderHolder(int a_wonder);         // (retired: always '')

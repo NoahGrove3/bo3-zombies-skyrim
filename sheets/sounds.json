@@ -1,6 +1,6 @@
 {
   "sheet": "sounds",
-  "about": "Every sound of the mod (SNDR). Clips come only from the supplied The Curse of Alduin SFX library (tools/sfx.py, sheets/sfx.json). Rebuilt by tools/soundmap.py.",
+  "about": "Sound descriptors. Rows with plugin CurseOfAlduin.esp are ours: with 'files', Skyrim's own effects from the player's Skyrim - Sounds.bsa (tools/darksounds.py: pitched by 'shift' percent, 'layer' another of ours played with it); without, synthesized by tools/synth.py into Data/Sound/fx/CurseOfAlduin. The rest are Skyrim's own descriptors.",
   "columns": [
     "id",
     "plugin",
@@ -23,16 +23,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_sidearm",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\mag\\illusion\\release\\mag_illusion_release_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\mag\\illusion\\release\\mag_illusion_release_01.wav"
       ],
-      "shift": 15,
+      "shift": -18,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -62,14 +59,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_sidearm",
-      "file": "fx\\CurseOfAlduin\\un\\champ_telegraph.wav",
+      "file": "fx\\mag\\conjure\\impact\\mag_conjure_impact_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\champ_telegraph.wav"
+        "fx\\mag\\conjure\\impact\\mag_conjure_impact_01.wav"
       ],
-      "shift": 20,
-      "layer": "none",
+      "shift": -25,
+      "layer": "cast_sidearm",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -116,13 +113,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_centurion",
-      "file": "fx\\CurseOfAlduin\\un\\sp_crunch.wav",
+      "file": "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_fire_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_crunch.wav"
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_fire_01.wav",
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_fire_02.wav",
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_fire_03.wav"
       ],
-      "shift": 10,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -152,16 +151,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_centurion",
-      "file": "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
+      "file": "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_impact_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_1.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_2.wav"
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_impact_01.wav",
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_impact_02.wav",
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_impact_03.wav"
       ],
-      "shift": 10,
-      "layer": "none",
+      "shift": -15,
+      "layer": "unleash_dread",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -208,17 +207,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_triad",
-      "file": "fx\\CurseOfAlduin\\un\\sp_ice_0.wav",
+      "file": "fx\\mag\\mysticism\\soultrap\\mag_mysticism_soultrap_capture.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_ice_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_3.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_4.wav"
+        "fx\\mag\\mysticism\\soultrap\\mag_mysticism_soultrap_capture.wav"
       ],
-      "shift": 25,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -248,16 +243,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_triad",
-      "file": "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
+      "file": "fx\\mag\\mysticism\\soultrap\\mag_mysticism_captureshader.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_1.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_2.wav"
+        "fx\\mag\\mysticism\\soultrap\\mag_mysticism_captureshader.wav"
       ],
-      "shift": 0,
-      "layer": "none",
+      "shift": -20,
+      "layer": "unleash_dread",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -304,13 +297,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_spider",
-      "file": "fx\\CurseOfAlduin\\un\\sp_crunch.wav",
+      "file": "fx\\dlc02\\mag\\power\\morasgrasp\\mag_power_moras_grasp_projectile_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_crunch.wav"
+        "fx\\dlc02\\mag\\power\\morasgrasp\\mag_power_moras_grasp_projectile_01.wav",
+        "fx\\dlc02\\mag\\power\\morasgrasp\\mag_power_moras_grasp_projectile_02.wav"
       ],
-      "shift": 0,
+      "shift": -10,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -394,20 +388,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_drill",
-      "file": "fx\\CurseOfAlduin\\un\\sp_fire_0.wav",
+      "file": "fx\\dlc01\\mag\\alteration\\mag_alteration_vampiredrainrelease_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_fire_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_3.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_4.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_5.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_6.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_7.wav"
+        "fx\\dlc01\\mag\\alteration\\mag_alteration_vampiredrainrelease_01.wav"
       ],
-      "shift": -25,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -491,14 +478,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_steampump",
-      "file": "fx\\CurseOfAlduin\\un\\sp_crunch.wav",
+      "file": "fx\\npc\\skeleton\\attack\\npc_skeleton_attack_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_crunch.wav"
+        "fx\\npc\\skeleton\\attack\\npc_skeleton_attack_01.wav",
+        "fx\\npc\\skeleton\\attack\\npc_skeleton_attack_02.wav",
+        "fx\\npc\\skeleton\\attack\\npc_skeleton_attack_03.wav"
       ],
-      "shift": -15,
-      "layer": "none",
+      "shift": -25,
+      "layer": "cast_heavy",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -583,13 +572,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_marksman",
-      "file": "fx\\CurseOfAlduin\\un\\sp_cold_whoosh.wav",
+      "file": "fx\\mag\\light\\mag_light_fire.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_cold_whoosh.wav"
+        "fx\\mag\\light\\mag_light_fire.wav"
       ],
-      "shift": 10,
+      "shift": -28,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -681,20 +670,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_animunculi",
-      "file": "fx\\CurseOfAlduin\\un\\sp_fire_0.wav",
+      "file": "fx\\dlc02\\mag\\blackbookpowers\\mag_blackbookpowers_a_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_fire_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_3.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_4.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_5.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_6.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_7.wav"
+        "fx\\dlc02\\mag\\blackbookpowers\\mag_blackbookpowers_a_01.wav",
+        "fx\\dlc02\\mag\\blackbookpowers\\mag_blackbookpowers_c_01.wav"
       ],
-      "shift": 10,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -724,14 +707,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_animunculi",
-      "file": "fx\\CurseOfAlduin\\un\\sp_hex.wav",
+      "file": "fx\\dlc02\\fx\\explosion\\fx_explosion_fishman_tentacle_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_hex.wav"
+        "fx\\dlc02\\fx\\explosion\\fx_explosion_fishman_tentacle_01.wav",
+        "fx\\dlc02\\fx\\explosion\\fx_explosion_fishman_tentacle_02.wav"
       ],
-      "shift": 0,
-      "layer": "none",
+      "shift": -15,
+      "layer": "unleash_dread",
       "atten": 2,
       "cat": "sfx",
       "loop": false,
@@ -778,16 +762,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_kagrenac",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\mag\\illusion\\releaseaimed\\mag_illusion_release_aimed_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\mag\\illusion\\releaseaimed\\mag_illusion_release_aimed_01.wav"
       ],
-      "shift": 25,
+      "shift": -22,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -817,14 +798,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_kagrenac",
-      "file": "fx\\CurseOfAlduin\\un\\champ_telegraph.wav",
+      "file": "fx\\mag\\illusion\\charm\\mag_illusion_charm_on_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\champ_telegraph.wav"
+        "fx\\mag\\illusion\\charm\\mag_illusion_charm_on_01.wav"
       ],
-      "shift": 30,
-      "layer": "none",
+      "shift": -25,
+      "layer": "unleash_dread",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -871,13 +852,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_mammothlmg",
-      "file": "fx\\CurseOfAlduin\\un\\champ_telegraph.wav",
+      "file": "fx\\mag\\conjure\\mag_conjure_fire.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\champ_telegraph.wav"
+        "fx\\mag\\conjure\\mag_conjure_fire.wav"
       ],
-      "shift": -20,
+      "shift": -32,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -907,13 +888,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_mammothlmg",
-      "file": "fx\\CurseOfAlduin\\un\\sp_void_hit.wav",
+      "file": "fx\\dlc01\\qst\\soulcairnportal\\qst_soul_cairn_portal_open_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_void_hit.wav"
+        "fx\\dlc01\\qst\\soulcairnportal\\qst_soul_cairn_portal_open_01.wav"
       ],
-      "shift": 0,
+      "shift": -20,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -961,16 +942,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_longshot",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\mag\\alteration\\mag_alteration_release.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\mag\\alteration\\mag_alteration_release.wav"
       ],
-      "shift": -5,
+      "shift": -18,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1000,13 +978,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_longshot",
-      "file": "fx\\CurseOfAlduin\\un\\sp_starfall.wav",
+      "file": "fx\\dlc02\\obj\\standingstone\\obj_standing_stone_explode_01_mono.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_starfall.wav"
+        "fx\\dlc02\\obj\\standingstone\\obj_standing_stone_explode_01_mono.wav"
       ],
-      "shift": 0,
+      "shift": -10,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1054,20 +1032,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_aetherium",
-      "file": "fx\\CurseOfAlduin\\un\\sp_fire_0.wav",
+      "file": "fx\\dlc01\\mag\\destruction\\stendarrsaura\\mag_destruction_stendarrsaura_fire.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_fire_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_3.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_4.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_5.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_6.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_7.wav"
+        "fx\\dlc01\\mag\\destruction\\stendarrsaura\\mag_destruction_stendarrsaura_fire.wav"
       ],
-      "shift": 20,
+      "shift": -8,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1097,13 +1068,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_aetherium",
-      "file": "fx\\CurseOfAlduin\\un\\sp_holy_burst.wav",
+      "file": "fx\\dlc01\\fx\\explosions\\aurielssun\\fx_explosion_aurielssun_near_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_holy_burst.wav"
+        "fx\\dlc01\\fx\\explosions\\aurielssun\\fx_explosion_aurielssun_near_01.wav",
+        "fx\\dlc01\\fx\\explosions\\aurielssun\\fx_explosion_aurielssun_near_02.wav"
       ],
-      "shift": 0,
+      "shift": -10,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1151,20 +1123,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_flamerepeater",
-      "file": "fx\\CurseOfAlduin\\un\\sp_fire_0.wav",
+      "file": "fx\\mgk\\firebolt\\mgk_firebolt_03_fire.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_fire_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_3.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_4.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_5.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_6.wav",
-        "fx\\CurseOfAlduin\\un\\sp_fire_7.wav"
+        "fx\\mgk\\firebolt\\mgk_firebolt_03_fire.wav"
       ],
-      "shift": 0,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1194,13 +1159,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_flamerepeater",
-      "file": "fx\\CurseOfAlduin\\un\\sp_ignite.wav",
+      "file": "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_ignite.wav"
+        "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_01.wav",
+        "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_02.wav"
       ],
-      "shift": 0,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1250,17 +1216,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_frostlancer",
-      "file": "fx\\CurseOfAlduin\\un\\sp_ice_0.wav",
+      "file": "fx\\mag\\icicle\\fire\\mag_icicle_fire.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_ice_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_3.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_4.wav"
+        "fx\\mag\\icicle\\fire\\mag_icicle_fire.wav"
       ],
-      "shift": 0,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1291,13 +1253,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_frostlancer",
-      "file": "fx\\CurseOfAlduin\\un\\sp_cold_whoosh.wav",
+      "file": "fx\\mag\\destruction\\frostbitedragon\\mag_destruction_forstbitedragon_explosion_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_cold_whoosh.wav"
+        "fx\\mag\\destruction\\frostbitedragon\\mag_destruction_forstbitedragon_explosion_01.wav"
       ],
-      "shift": -10,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1349,13 +1311,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_stormcaller",
-      "file": "fx\\CurseOfAlduin\\un\\sp_shock_cast.wav",
+      "file": "fx\\mag\\shock\\concentrationbolt\\mag_shock_concentration_bolt_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_shock_cast.wav"
+        "fx\\mag\\shock\\concentrationbolt\\mag_shock_concentration_bolt_01.wav",
+        "fx\\mag\\shock\\concentrationbolt\\mag_shock_concentration_bolt_02.wav",
+        "fx\\mag\\shock\\concentrationbolt\\mag_shock_concentration_bolt_03.wav"
       ],
-      "shift": 0,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1386,13 +1350,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_stormcaller",
-      "file": "fx\\CurseOfAlduin\\un\\sp_thunder.wav",
+      "file": "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_thunder.wav"
+        "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_01.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_02.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_03.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_04.wav"
       ],
-      "shift": 0,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1440,13 +1407,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_embermortar",
-      "file": "fx\\CurseOfAlduin\\un\\sp_wind_cast.wav",
+      "file": "fx\\voc\\shout\\projectile\\push\\voc_shout_projectile_push.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_wind_cast.wav"
+        "fx\\voc\\shout\\projectile\\push\\voc_shout_projectile_push.wav"
       ],
-      "shift": 0,
+      "shift": -18,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1476,13 +1443,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_embermortar",
-      "file": "fx\\CurseOfAlduin\\un\\sp_wind_unleash.wav",
+      "file": "fx\\qst\\hrothgarpushback\\qst_windhrothgarpushback_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_wind_unleash.wav"
+        "fx\\qst\\hrothgarpushback\\qst_windhrothgarpushback_01.wav",
+        "fx\\qst\\hrothgarpushback\\qst_windhrothgarpushback_02.wav"
       ],
-      "shift": 0,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1530,16 +1498,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_wabbajack",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\mag\\illusion\\release\\mag_illusion_release_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\mag\\illusion\\release\\mag_illusion_release_01.wav"
       ],
-      "shift": -15,
+      "shift": -40,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -1623,13 +1588,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_skyforgearc",
-      "file": "fx\\CurseOfAlduin\\un\\sp_shock_cast.wav",
+      "file": "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_shock_cast.wav"
+        "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_01.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_02.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_03.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_extrathunder_04.wav"
       ],
-      "shift": -10,
+      "shift": -5,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -3187,13 +3155,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_charge_ready",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
+      "file": "fx\\mag\\mysticism\\soultrap\\mag_mysticism_captureshader.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav"
+        "fx\\mag\\mysticism\\soultrap\\mag_mysticism_captureshader.wav"
       ],
-      "shift": -15,
+      "shift": -25,
       "layer": "none",
       "atten": 2,
       "cat": "sfx",
@@ -3205,13 +3173,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_charge_up",
-      "file": "fx\\CurseOfAlduin\\un\\sp_cold_whoosh.wav",
+      "file": "fx\\mag\\conjure\\mag_conjuration_charge_050.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_cold_whoosh.wav"
+        "fx\\mag\\conjure\\mag_conjuration_charge_050.wav"
       ],
-      "shift": 25,
+      "shift": -30,
       "layer": "none",
       "atten": 8,
       "cat": "sfx",
@@ -3241,13 +3209,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_mana_empty",
-      "file": "fx\\CurseOfAlduin\\un\\ui_close.wav",
+      "file": "fx\\mgk\\firebolt\\mag_firebolt_fail.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\ui_close.wav"
+        "fx\\mgk\\firebolt\\mag_firebolt_fail.wav"
       ],
-      "shift": -30,
+      "shift": -20,
       "layer": "none",
       "atten": 0,
       "cat": "ui",
@@ -3259,13 +3227,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_heavy",
-      "file": "fx\\CurseOfAlduin\\un\\sp_void_hit.wav",
+      "file": "fx\\mag\\conjure\\impact\\mag_conjure_impact_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_void_hit.wav"
+        "fx\\mag\\conjure\\impact\\mag_conjure_impact_01.wav"
       ],
-      "shift": -10,
+      "shift": -30,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -3277,13 +3245,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_hitmarker",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\fx\\melee\\punchmedium\\fx_melee_punchmedium_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav"
+        "fx\\fx\\melee\\punchmedium\\fx_melee_punchmedium_01.wav",
+        "fx\\fx\\melee\\punchmedium\\fx_melee_punchmedium_02.wav",
+        "fx\\fx\\melee\\punchmedium\\fx_melee_punchmedium_03.wav"
       ],
-      "shift": 40,
+      "shift": -35,
       "layer": "none",
       "atten": 10,
       "cat": "sfx",
@@ -3295,13 +3265,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_headshot",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
+      "file": "fx\\fx\\melee\\metalimpact\\large\\flesh\\fx_melee_metalimpactlarge_flesh_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav"
+        "fx\\fx\\melee\\metalimpact\\large\\flesh\\fx_melee_metalimpactlarge_flesh_01.wav",
+        "fx\\fx\\melee\\metalimpact\\large\\flesh\\fx_melee_metalimpactlarge_flesh_02.wav"
       ],
-      "shift": 30,
+      "shift": -25,
       "layer": "none",
       "atten": 6,
       "cat": "sfx",
@@ -3313,13 +3284,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_knife",
-      "file": "fx\\CurseOfAlduin\\un\\sp_cold_whoosh.wav",
+      "file": "fx\\fx\\melee\\clawsmall\\flesh\\fx_melee_clawsmall_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_cold_whoosh.wav"
+        "fx\\fx\\melee\\clawsmall\\flesh\\fx_melee_clawsmall_01.wav",
+        "fx\\fx\\melee\\clawsmall\\flesh\\fx_melee_clawsmall_02.wav",
+        "fx\\fx\\melee\\clawsmall\\flesh\\fx_melee_clawsmall_03.wav",
+        "fx\\fx\\melee\\clawsmall\\flesh\\fx_melee_clawsmall_04.wav"
       ],
-      "shift": -25,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -3331,16 +3305,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_light",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\mag\\illusion\\release\\mag_illusion_release_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\mag\\illusion\\release\\mag_illusion_release_01.wav"
       ],
-      "shift": -10,
+      "shift": -18,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -3352,16 +3323,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_rapid",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\mgk\\firebolt\\mgk_firebolt_03_fire.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\mgk\\firebolt\\mgk_firebolt_03_fire.wav"
       ],
-      "shift": -10,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -3373,16 +3341,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_cast_scatter",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\mag\\shock\\concentrationbolt\\mag_shock_concentration_bolt_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\mag\\shock\\concentrationbolt\\mag_shock_concentration_bolt_01.wav",
+        "fx\\mag\\shock\\concentrationbolt\\mag_shock_concentration_bolt_02.wav",
+        "fx\\mag\\shock\\concentrationbolt\\mag_shock_concentration_bolt_03.wav"
       ],
-      "shift": -10,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -4099,15 +4066,17 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_unleash_dread",
-      "file": "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
+      "file": "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_1.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_2.wav"
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_01.wav",
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_02.wav",
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_03.wav",
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_04.wav",
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_05.wav"
       ],
-      "shift": -20,
+      "shift": -22,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -4119,14 +4088,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_ember",
-      "file": "fx\\CurseOfAlduin\\un\\sp_ignite.wav",
+      "file": "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_ignite.wav"
+        "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_01.wav",
+        "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_02.wav"
       ],
       "shift": -10,
-      "layer": "none",
+      "layer": "shout_roar",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4137,14 +4107,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_gale",
-      "file": "fx\\CurseOfAlduin\\un\\sp_wind_unleash.wav",
+      "file": "fx\\qst\\hrothgarpushback\\qst_windhrothgarpushback_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_wind_unleash.wav"
+        "fx\\qst\\hrothgarpushback\\qst_windhrothgarpushback_01.wav",
+        "fx\\qst\\hrothgarpushback\\qst_windhrothgarpushback_02.wav"
       ],
-      "shift": -10,
-      "layer": "none",
+      "shift": -8,
+      "layer": "shout_roar",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4155,15 +4126,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_wail",
-      "file": "fx\\CurseOfAlduin\\un\\en_wail_0.wav",
+      "file": "fx\\npc\\wisp\\npc_wisp_ambush.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_wail_0.wav",
-        "fx\\CurseOfAlduin\\un\\en_wail_1.wav"
+        "fx\\npc\\wisp\\npc_wisp_ambush.wav"
       ],
-      "shift": -15,
-      "layer": "none",
+      "shift": -20,
+      "layer": "shout_roar",
       "atten": 2,
       "cat": "sfx",
       "loop": false,
@@ -4174,18 +4144,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_rime",
-      "file": "fx\\CurseOfAlduin\\un\\sp_ice_0.wav",
+      "file": "fx\\mag\\destruction\\frostbitedragon\\mag_destruction_forstbitedragon_explosion_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_ice_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_3.wav",
-        "fx\\CurseOfAlduin\\un\\sp_ice_4.wav"
+        "fx\\mag\\destruction\\frostbitedragon\\mag_destruction_forstbitedragon_explosion_01.wav"
       ],
-      "shift": -30,
-      "layer": "none",
+      "shift": -10,
+      "layer": "shout_roar",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4196,16 +4162,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_quake",
-      "file": "fx\\CurseOfAlduin\\un\\boss_quake_0.wav",
+      "file": "fx\\npc\\dragon\\landcrash\\long\\npc_dragon_landcrash_long.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\boss_quake_0.wav",
-        "fx\\CurseOfAlduin\\un\\boss_quake_1.wav",
-        "fx\\CurseOfAlduin\\un\\boss_quake_2.wav"
+        "fx\\npc\\dragon\\landcrash\\long\\npc_dragon_landcrash_long.wav"
       ],
-      "shift": 0,
-      "layer": "none",
+      "shift": -15,
+      "layer": "shout_roar",
       "atten": 2,
       "cat": "sfx",
       "loop": false,
@@ -4216,16 +4180,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_shroud",
-      "file": "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
+      "file": "fx\\mag\\illusion\\invisibility\\mag_illusion_invisibility_in.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_1.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_2.wav"
+        "fx\\mag\\illusion\\invisibility\\mag_illusion_invisibility_in.wav"
       ],
-      "shift": -10,
-      "layer": "none",
+      "shift": -25,
+      "layer": "shout_roar",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4236,14 +4198,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_toll",
-      "file": "fx\\CurseOfAlduin\\un\\sp_thunder.wav",
+      "file": "fx\\dlc01\\qst\\stonetombserana\\qst_serana_tomb_puzzle_solve_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_thunder.wav"
+        "fx\\dlc01\\qst\\stonetombserana\\qst_serana_tomb_puzzle_solve_01.wav"
       ],
       "shift": -20,
-      "layer": "none",
+      "layer": "shout_roar",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4254,14 +4216,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_mire",
-      "file": "fx\\CurseOfAlduin\\un\\sp_crunch_low.wav",
+      "file": "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_impact_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_crunch_low.wav"
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_impact_01.wav",
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_impact_02.wav",
+        "fx\\dlc02\\mag\\morasagony\\mag_morasagony_projectile_impact_03.wav"
       ],
-      "shift": -20,
-      "layer": "none",
+      "shift": -18,
+      "layer": "shout_roar",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4272,14 +4236,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_dread",
-      "file": "fx\\CurseOfAlduin\\un\\sp_void_hit.wav",
+      "file": "fx\\dlc01\\npc\\dogdeathhound\\npc_dogdeathhound_attack_a_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_void_hit.wav"
+        "fx\\dlc01\\npc\\dogdeathhound\\npc_dogdeathhound_attack_a_01.wav",
+        "fx\\dlc01\\npc\\dogdeathhound\\npc_dogdeathhound_attack_a_02.wav"
       ],
-      "shift": -15,
-      "layer": "none",
+      "shift": -25,
+      "layer": "shout_roar",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4290,14 +4255,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_shatter",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bones.wav",
+      "file": "fx\\dlc02\\obj\\standingstone\\obj_standing_stone_explode_01_mono.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bones.wav"
+        "fx\\dlc02\\obj\\standingstone\\obj_standing_stone_explode_01_mono.wav"
       ],
-      "shift": -10,
-      "layer": "none",
+      "shift": -12,
+      "layer": "shout_roar",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4308,14 +4273,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_roar",
-      "file": "fx\\CurseOfAlduin\\un\\boss_growl.wav",
+      "file": "fx\\voc\\shout\\projectile\\push\\voc_shout_projectile_push.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\boss_growl.wav"
+        "fx\\voc\\shout\\projectile\\push\\voc_shout_projectile_push.wav"
       ],
-      "shift": 10,
-      "layer": "none",
+      "shift": -20,
+      "layer": "shout_dragon",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -4326,13 +4291,17 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_shout_dragon",
-      "file": "fx\\CurseOfAlduin\\un\\boss_growl.wav",
+      "file": "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\boss_growl.wav"
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_01.wav",
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_02.wav",
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_03.wav",
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_04.wav",
+        "fx\\npc\\dragon\\flightroar\\npc_dragon_flightroar_05.wav"
       ],
-      "shift": 0,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -5092,15 +5061,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_rise",
-      "file": "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
+      "file": "fx\\npc\\draugr\\alcoveexit\\a\\npc_draugr_alcoveexit_a_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_ghost_0.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_1.wav",
-        "fx\\CurseOfAlduin\\un\\en_ghost_2.wav"
+        "fx\\npc\\draugr\\alcoveexit\\a\\npc_draugr_alcoveexit_a_01.wav",
+        "fx\\npc\\draugr\\alcoveexit\\a\\npc_draugr_alcoveexit_a_02.wav",
+        "fx\\npc\\draugr\\alcoveexit\\b\\npc_draugr_alcoveexit_b_01.wav",
+        "fx\\npc\\draugr\\alcoveexit\\b\\npc_draugr_alcoveexit_b_02.wav"
       ],
-      "shift": -50,
+      "shift": -22,
       "layer": "none",
       "atten": 13,
       "cat": "sfx",
@@ -5689,14 +5659,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_wailer_scream",
-      "file": "fx\\CurseOfAlduin\\un\\en_wail_0.wav",
+      "file": "fx\\npc\\wisp\\npc_wisp_ambush.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_wail_0.wav",
-        "fx\\CurseOfAlduin\\un\\en_wail_1.wav"
+        "fx\\npc\\wisp\\npc_wisp_ambush.wav"
       ],
-      "shift": 0,
+      "shift": -28,
       "layer": "none",
       "atten": 2,
       "cat": "sfx",
@@ -5708,13 +5677,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_bloater_burst",
-      "file": "fx\\CurseOfAlduin\\un\\en_burst.wav",
+      "file": "fx\\dlc02\\fx\\explosion\\fx_explosion_fishman_tentacle_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_burst.wav"
+        "fx\\dlc02\\fx\\explosion\\fx_explosion_fishman_tentacle_01.wav",
+        "fx\\dlc02\\fx\\explosion\\fx_explosion_fishman_tentacle_02.wav"
       ],
-      "shift": 0,
+      "shift": -25,
       "layer": "none",
       "atten": 2,
       "cat": "sfx",
@@ -5726,13 +5696,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_grab",
-      "file": "fx\\CurseOfAlduin\\un\\en_runner_attack.wav",
+      "file": "fx\\fx\\melee\\clawmedium\\flesh\\fx_melee_clawmedium_flesh_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\en_runner_attack.wav"
+        "fx\\fx\\melee\\clawmedium\\flesh\\fx_melee_clawmedium_flesh_01.wav",
+        "fx\\fx\\melee\\clawmedium\\flesh\\fx_melee_clawmedium_flesh_02.wav"
       ],
-      "shift": -10,
+      "shift": -20,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6036,13 +6007,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_hound_night",
-      "file": "fx\\CurseOfAlduin\\un\\boss_arrive.wav",
+      "file": "fx\\npc\\dragon\\attack\\npc_dragon_attack_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\boss_arrive.wav"
+        "fx\\npc\\dragon\\attack\\npc_dragon_attack_01.wav",
+        "fx\\npc\\dragon\\attack\\npc_dragon_attack_02.wav",
+        "fx\\npc\\dragon\\attack\\npc_dragon_attack_03.wav",
+        "fx\\npc\\dragon\\attack\\npc_dragon_attack_04.wav"
       ],
-      "shift": -5,
+      "shift": -18,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6054,14 +6028,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_night_falls",
-      "file": "fx\\CurseOfAlduin\\un\\sp_drone_loop.wav",
+      "file": "fx\\npc\\wolf\\howl\\npc_wolf_howl_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_drone_loop.wav"
+        "fx\\npc\\wolf\\howl\\npc_wolf_howl_01.wav",
+        "fx\\npc\\wolf\\howl\\npc_wolf_howl_02.wav",
+        "fx\\npc\\wolf\\howl\\npc_wolf_howl_03.wav"
       ],
-      "shift": -40,
-      "layer": "none",
+      "shift": -25,
+      "layer": "night_thunder",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -6072,14 +6048,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_night_start",
-      "file": "fx\\CurseOfAlduin\\un\\champ_arrive.wav",
+      "file": "fx\\npc\\wolf\\howl\\npc_wolf_howl_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\champ_arrive.wav"
+        "fx\\npc\\wolf\\howl\\npc_wolf_howl_01.wav",
+        "fx\\npc\\wolf\\howl\\npc_wolf_howl_02.wav",
+        "fx\\npc\\wolf\\howl\\npc_wolf_howl_03.wav"
       ],
       "shift": -15,
-      "layer": "none",
+      "layer": "night_thunder",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -6090,13 +6068,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_night_end",
-      "file": "fx\\CurseOfAlduin\\un\\coffer_land.wav",
+      "file": "fx\\dlc01\\qst\\stonetombserana\\qst_serana_tomb_puzzle_solve_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\coffer_land.wav"
+        "fx\\dlc01\\qst\\stonetombserana\\qst_serana_tomb_puzzle_solve_01.wav"
       ],
-      "shift": -10,
+      "shift": -5,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6144,13 +6122,16 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_night_thunder",
-      "file": "fx\\CurseOfAlduin\\un\\sp_thunder.wav",
+      "file": "fx\\amb\\weather\\thunder\\amb_weather_thunder_distant_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_thunder.wav"
+        "fx\\amb\\weather\\thunder\\amb_weather_thunder_distant_01.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_thunder_distant_02.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_thunder_distant_03.wav",
+        "fx\\amb\\weather\\thunder\\amb_weather_thunder_distant_04.wav"
       ],
-      "shift": -30,
+      "shift": -10,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6234,16 +6215,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_nuke",
-      "file": "fx\\CurseOfAlduin\\un\\boss_quake_0.wav",
+      "file": "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\boss_quake_0.wav",
-        "fx\\CurseOfAlduin\\un\\boss_quake_1.wav",
-        "fx\\CurseOfAlduin\\un\\boss_quake_2.wav"
+        "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_01.wav",
+        "fx\\fx\\explosion\\firestorm\\fx_explosion_firestorm_near_02.wav"
       ],
-      "shift": -15,
-      "layer": "none",
+      "shift": -25,
+      "layer": "shout_dragon",
       "atten": 2,
       "cat": "sfx",
       "loop": false,
@@ -6254,11 +6234,11 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_powerup_spawn",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_3.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav"
       ],
       "shift": -20,
       "layer": "none",
@@ -6272,13 +6252,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_powerup_grab",
-      "file": "fx\\CurseOfAlduin\\un\\coffer_take.wav",
+      "file": "fx\\ui\\enchanting\\ui_enchanting_learneffect_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\coffer_take.wav"
+        "fx\\ui\\enchanting\\ui_enchanting_learneffect_01.wav"
       ],
-      "shift": 0,
+      "shift": -10,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6290,13 +6270,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_coffer_open",
-      "file": "fx\\CurseOfAlduin\\un\\ui_open.wav",
+      "file": "fx\\drs\\drs_coffinnightmother_open.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\ui_open.wav"
+        "fx\\drs\\drs_coffinnightmother_open.wav"
       ],
-      "shift": 0,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6326,14 +6306,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_coffer_spin",
-      "file": "fx\\CurseOfAlduin\\un\\coffer_tick.wav",
+      "file": "fx\\dlc02\\mag\\blackbookpowers\\mag_blackbookpowers_b_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\coffer_tick.wav"
+        "fx\\dlc02\\mag\\blackbookpowers\\mag_blackbookpowers_b_01.wav"
       ],
-      "shift": 0,
-      "layer": "none",
+      "shift": -22,
+      "layer": "coffer_open",
       "atten": 2,
       "cat": "sfx",
       "loop": false,
@@ -6380,13 +6360,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_coffer_cheese",
-      "file": "fx\\CurseOfAlduin\\un\\ui_close.wav",
+      "file": "fx\\npc\\wisp\\npc_wisp_death_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\ui_close.wav"
+        "fx\\npc\\wisp\\npc_wisp_death_01.wav",
+        "fx\\npc\\wisp\\npc_wisp_death_02.wav"
       ],
-      "shift": -20,
+      "shift": -25,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6398,14 +6379,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_coffer_skull",
-      "file": "fx\\CurseOfAlduin\\un\\ui_close.wav",
+      "file": "fx\\dlc01\\qst\\arkngthamzpuzzle\\qst_arkngthamz_puzzle_fail.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\ui_close.wav"
+        "fx\\dlc01\\qst\\arkngthamzpuzzle\\qst_arkngthamz_puzzle_fail.wav"
       ],
-      "shift": -20,
-      "layer": "none",
+      "shift": -15,
+      "layer": "hound_night",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -6416,13 +6397,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_buy",
-      "file": "fx\\CurseOfAlduin\\un\\coffer_take.wav",
+      "file": "fx\\ui\\enchanting\\ui_enchanting_learneffect_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\coffer_take.wav"
+        "fx\\ui\\enchanting\\ui_enchanting_learneffect_01.wav"
       ],
-      "shift": -10,
+      "shift": -18,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6434,13 +6415,17 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_drink",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
+      "file": "fx\\npc\\human\\drink\\npc_human_drink_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav"
+        "fx\\npc\\human\\drink\\npc_human_drink_01.wav",
+        "fx\\npc\\human\\drink\\npc_human_drink_02.wav",
+        "fx\\npc\\human\\drink\\npc_human_drink_03.wav",
+        "fx\\npc\\human\\drink\\npc_human_drink_04.wav",
+        "fx\\npc\\human\\drink\\npc_human_drink_05.wav"
       ],
-      "shift": -25,
+      "shift": -10,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6452,14 +6437,15 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_forge_upgrade",
-      "file": "fx\\CurseOfAlduin\\un\\sp_ignite.wav",
+      "file": "fx\\ui\\smithing\\ui_smithing_improveweapon_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_ignite.wav"
+        "fx\\ui\\smithing\\ui_smithing_improveweapon_01.wav",
+        "fx\\ui\\smithing\\ui_smithing_improveweapon_02.wav"
       ],
-      "shift": 10,
-      "layer": "none",
+      "shift": -15,
+      "layer": "forge_ritual",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -6470,13 +6456,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_forge_ritual",
-      "file": "fx\\CurseOfAlduin\\un\\sp_ignite.wav",
+      "file": "fx\\mag\\altars\\mag_altars_blessing_fire_01_2d.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_ignite.wav"
+        "fx\\mag\\altars\\mag_altars_blessing_fire_01_2d.wav"
       ],
-      "shift": -10,
+      "shift": -20,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6488,16 +6474,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_trollshide",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav"
       ],
-      "shift": -30,
+      "shift": -6,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6509,16 +6492,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_quicksilver",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_a_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_a_01.wav"
       ],
-      "shift": -20,
+      "shift": -9,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6530,16 +6510,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_twinstrike",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav"
       ],
-      "shift": -10,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6551,16 +6528,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_hearthfire",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_a_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_a_01.wav"
       ],
-      "shift": 0,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6572,16 +6546,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_windrunner",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav"
       ],
-      "shift": 10,
+      "shift": -18,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6593,16 +6564,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_hawkeye",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_a_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_a_01.wav"
       ],
-      "shift": 20,
+      "shift": -21,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6614,16 +6582,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_mammoth",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav"
       ],
-      "shift": -25,
+      "shift": -24,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6635,16 +6600,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_frostbite",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_a_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_a_01.wav"
       ],
-      "shift": -5,
+      "shift": -27,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6656,16 +6618,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_brew_stormcrown",
-      "file": "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_bright_0.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_1.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_2.wav",
-        "fx\\CurseOfAlduin\\un\\sp_bright_3.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneactivate_b_01.wav"
       ],
-      "shift": 15,
+      "shift": -30,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6731,13 +6690,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_quest_start",
-      "file": "fx\\CurseOfAlduin\\un\\rite_start.wav",
+      "file": "fx\\dlc02\\qst\\blackbookrewards\\qst_black_book_open_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\rite_start.wav"
+        "fx\\dlc02\\qst\\blackbookrewards\\qst_black_book_open_01.wav"
       ],
-      "shift": 0,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6749,13 +6708,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_quest_step",
-      "file": "fx\\CurseOfAlduin\\un\\rite_step.wav",
+      "file": "fx\\dlc02\\mag\\mag_standingstoneblessing_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\rite_step.wav"
+        "fx\\dlc02\\mag\\mag_standingstoneblessing_01.wav"
       ],
-      "shift": 0,
+      "shift": -12,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6821,13 +6780,13 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_ward_lit",
-      "file": "fx\\CurseOfAlduin\\un\\sp_ignite_small.wav",
+      "file": "fx\\mag\\altars\\mag_altars_blessing_fire_02_2d.wav",
       "space": "3d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\sp_ignite_small.wav"
+        "fx\\mag\\altars\\mag_altars_blessing_fire_02_2d.wav"
       ],
-      "shift": -10,
+      "shift": -15,
       "layer": "none",
       "atten": 0,
       "cat": "sfx",
@@ -6858,14 +6817,14 @@
       "plugin": "CurseOfAlduin.esp",
       "localId": "auto",
       "editorId": "COA_curse_lifted",
-      "file": "fx\\CurseOfAlduin\\un\\shout_learned.wav",
+      "file": "fx\\qst\\sovengardeportal\\qst_sovengarde_portal_open_01.wav",
       "space": "2d",
       "verify": [],
       "files": [
-        "fx\\CurseOfAlduin\\un\\shout_learned.wav"
+        "fx\\qst\\sovengardeportal\\qst_sovengarde_portal_open_01.wav"
       ],
-      "shift": -10,
-      "layer": "none",
+      "shift": -8,
+      "layer": "shout_dragon",
       "atten": 0,
       "cat": "sfx",
       "loop": false,
@@ -9129,6 +9088,34 @@
       "cat": "sfx",
       "loop": false,
       "use": "Lay the Restless to Rest: a soul rises from the altar's light"
+    },
+    {
+      "id": "death_toll_soul",
+      "plugin": "CurseOfAlduin.esp",
+      "localId": "auto",
+      "editorId": "COA_death_toll_soul",
+      "file": "fx\\mag\\mysticism\\soultrap\\mag_mysticism_soultrap_capture.wav",
+      "space": "2d",
+      "verify": [],
+      "files": [
+        "fx\\mag\\mysticism\\soultrap\\mag_mysticism_soultrap_capture.wav"
+      ],
+      "shift": -45,
+      "layer": "none"
+    },
+    {
+      "id": "death_toll",
+      "plugin": "CurseOfAlduin.esp",
+      "localId": "auto",
+      "editorId": "COA_death_toll",
+      "file": "fx\\dlc01\\qst\\soulcairnportal\\qst_soul_cairn_portal_open_01.wav",
+      "space": "2d",
+      "verify": [],
+      "files": [
+        "fx\\dlc01\\qst\\soulcairnportal\\qst_soul_cairn_portal_open_01.wav"
+      ],
+      "shift": -35,
+      "layer": "death_toll_soul"
     }
   ]
 }

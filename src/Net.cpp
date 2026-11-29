@@ -40,7 +40,7 @@ namespace coa::Net
 		constexpr char kBuild[8] = COA_BUILD;  // the commit this game was built from (CI): every player must run the same one
 #pragma pack(push, 1)
 		struct Hello { std::uint8_t type, version; char build[8]; };
-		struct PlayerMsg { std::uint8_t type, life; float x, y, z, left; std::int8_t wonder; std::int8_t cls{ -1 }; std::int8_t held{ 0 }; std::uint32_t credit{ 0 }; };  // held: the wonders they carry out of the Reliquary (bits)  // credit: their own trials per city (3 bits a city)  // cls: their class (the party HUD)
+		struct PlayerMsg { std::uint8_t type, life; float x, y, z, left; std::int8_t wonder; std::int8_t cls{ -1 }; std::int8_t held{ 0 }; std::uint32_t credit{ 0 }; std::uint64_t helping{ 0 }; float helpFrac{ 0 }; };  // helping: whom they revive now, and how far (Nov 29: the fallen sees it and stops bleeding out)  // held: the wonders they carry out of the Reliquary (bits)  // credit: their own trials per city (3 bits a city)  // cls: their class (the party HUD)
 		struct ReviveMsg { std::uint8_t type; std::uint64_t target; };
 		struct StatsMsg { std::uint8_t type; std::int32_t kills, heads, best, septims, revives, style, waves, minis, night, trials; };  // (Noah: everyone's night in the Party tab)
 #pragma pack(pop)
@@ -533,10 +533,10 @@ namespace coa::Net
 						}
 						break;
 					case kPlayer:
-						if (sz >= static_cast<int>(sizeof(PlayerMsg))) {
+						if (sz >= static_cast<int>(offsetof(PlayerMsg, helping))) {   // (an older build's, without the revive in progress, still heard)
 							PlayerMsg m{};
-							std::memcpy(&m, d, sizeof(PlayerMsg));
-							Party::Heard(from, A.GetFriendPersonaName(A.fr, from), m.life, { m.x, m.y, m.z }, m.left, m.wonder, m.cls, m.credit, m.held);
+							std::memcpy(&m, d, std::min<std::size_t>(sz, sizeof(PlayerMsg)));
+							Party::Heard(from, A.GetFriendPersonaName(A.fr, from), m.life, { m.x, m.y, m.z }, m.left, m.wonder, m.cls, m.credit, m.held, m.helping, m.helpFrac, g_me);
 						}
 						break;
 					case kRevive:
@@ -789,7 +789,7 @@ namespace coa::Net
 			}
 			if ((t -= a_delta) <= 0) {
 				t = 0.25f;
-				const PlayerMsg m{ kPlayer, o.life, o.at.x, o.at.y, o.at.z, o.left, o.wonder, o.cls, o.held, Curse::CreditBits() };
+				const PlayerMsg m{ kPlayer, o.life, o.at.x, o.at.y, o.at.z, o.left, o.wonder, o.cls, o.held, Curse::CreditBits(), o.helping, o.helpFrac };
 				ToAll(&m, sizeof(m), false);
 			}
 			static float st = 0;
