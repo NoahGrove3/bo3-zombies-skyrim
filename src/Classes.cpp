@@ -2668,6 +2668,7 @@ namespace coa::Classes
 		last = k;
 		const int bolt = kOrder[k];
 		if (auto* snd = ReleaseSound(kSnd[k])) Audio::Game(snd->GetFormID(), p, great ? 1.0f : 0.85f);
+		WeaponFx::Pulse();   // (Noah, Nov 29 evening: the tip "pulses lightly each cast with the cast sound effect")
 		auto fire = [&](const RE::NiPoint3& d, float sizeMul, float shareMul) {
 			Gun::SlashSpec sl;
 			sl.model = ArcModel(bolt);

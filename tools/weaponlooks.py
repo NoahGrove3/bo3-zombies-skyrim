@@ -10,10 +10,13 @@ own motion, width, speed and colour. A weapon's five looks come from what it doe
 """
 
 
-def E(tex, w, wc, per, rep, gain, along='contour', col='c1', flip=None, fps=None, blend='add', dark=False):
+def E(tex, w, wc, per, rep, gain, along='contour', col='c1', flip=None, fps=None, blend='add', dark=False, fan=0):
     """a sheet along the edges: its width out and across the face, seconds per scroll, repeats per 40 units, gain, which way it
     runs (contour round the outline; axis hilt to tip; axisdown tip to hilt), its colour (c1 / c2 / a colour name)"""
-    return dict(tex=tex, w=w, wc=wc, per=per, rep=rep, gain=gain, along=along, col=col, flip=flip, fps=fps, blend=blend, dark=dark)
+    # (fan: Noah, Nov 29 evening - "one flame covering the whole blade moving towards the blade's tip ... not a bunch of different
+    # fire pieces": the flame as one sheet standing out of the whole edge, its tongues across it, flowing tipward; fanned round the edge
+    # in that many sheets so it's a flame from every side, not a flat card)
+    return dict(tex=tex, w=w, wc=wc, per=per, rep=rep, gain=gain, along=along, col=col, flip=flip, fps=fps, blend=blend, dark=dark, fan=fan)
 
 
 def Fc(tex, how, tile, gain, scroll=0.0, pulse=None, flip=None, fps=None, blend='add', dark=False, col='c1'):
@@ -21,8 +24,8 @@ def Fc(tex, how, tile, gain, scroll=0.0, pulse=None, flip=None, fps=None, blend=
     return dict(tex=tex, how=how, tile=tile, gain=gain, scroll=scroll, pulse=pulse, flip=flip, fps=fps, blend=blend, dark=dark, col=col)
 
 
-def L(name, desc, edges, faces=()):
-    return dict(name=name, desc=desc, edges=list(edges), faces=list(faces))
+def L(name, desc, edges, faces=(), tip=None):
+    return dict(name=name, desc=desc, edges=list(edges), faces=list(faces), tip=tip)
 
 
 BOLT = dict(flip=(8, 4), fps=26)
@@ -203,8 +206,10 @@ W['alch'] = (('shadow', 'purple'), [
     # expressive") one living flame: Skyrim's own filmed fire in violet, the tongues packed so close along the blade's edge they burn
     # as one sheet, each at its own moment - one strip, so Tier II to Legendary show the same flame (Legendary: alch_L, the same
     # flame twice over and brighter, src/WeaponFx.cpp kTierGain)
-    L('Shadowflame', 'One living violet flame burning along the whole blade.',
-      [E('REALFIRE', 24.0, 0, 0, 4.2, 0.42)], [Fc('sk_enchfill', 'all', 34.0, 0.18, scroll=3.0)]),
+    # (Noah, Nov 29 evening: "one flame covering the whole blade moving towards the blade's tip. It should not be a bunch of different fire pieces") one flame: a sheet of
+    # violet fire standing out of the whole edge, its tongues flowing tipward end to end, the faces burning faintly under it
+    L('Shadowflame', 'One violet flame covering the whole blade, flowing toward its tip.',
+      [E('fire_rise0', 24.0, 24.0, 1.4, 0.5, 0.75, along='axis', fan=3)], [Fc('fire_rise1', 'all', 30.0, 0.25, scroll=1.6)]),
     # (Noah's answer, Nov 29: "Toxic fumes - green-violet poison vapour curling off, spores drifting") so it can't be taken for the
     # Shadowflame: a poison vapour, green at its heart and violet at its edges, curling up off the blade, spores drifting off it
     L('Alchemist\'s Fumes', 'Green-violet poison vapour curling off the blade, spores drifting away from it.',
@@ -213,8 +218,11 @@ W['alch'] = (('shadow', 'purple'), [
     L('Transmuted Edge', 'A violet line of heat along the blade, the steel glowing as if being changed.',
       [E('molten_strip', 2.0, 1.2, 2.4, 1.0, 1.1, col='c2')], [Fc('cracks', 'all', 22.0, 1.2, pulse=(3.0, 0.5, 1.2))])])
 W['carian'] = (('purple', 'blue'), [
-    L('Glintstone Mist', 'Soft purple mist over the whole wand, glinting faintly.',
-      [E('mist_strip0', 4.0, 2.2, 6.0, 0.8, 0.3), E('mist_strip1', 3.0, 1.8, 4.2, 1.2, 0.22, col='c2')], [Fc('haze', 'edge', 16.0, 0.3, scroll=6.0)]),
+    # (Noah, Nov 29 evening: "one flame covering the whole blade moving towards the blades tip and gets brighter through the tiers
+    # remember to add the glowing tip on this new wand model that pulses lightly each cast ... not a bunch of smaller effect pieces")
+    # one glintstone mist wrapping the whole wand, flowing to its tip, the tip a glowing star (pulsed by each cast, src/WeaponFx.cpp)
+    L('Glintstone Mist', 'One purple glintstone mist wrapping the whole wand, flowing to a glowing tip.',
+      [E('mist_strip0', 9.0, 9.0, 1.2, 0.4, 0.8, along='axis', fan=3)], [Fc('haze', 'all', 16.0, 0.35, scroll=3.0)], tip=('sig_flare', 7.0, 1.4)),
     L('Starlight', 'Blue-violet starlight running along the wand and gathering at its tip.',
       [E('stream_strip', 1.4, 0.8, 1.0, 1.2, 0.9, along='axis', col='c2'), E('ray_strip', 4.0, 0, 6.0, 0.6, 0.3)], [Fc('sk_wisps', 'all', 14.0, 0.3, flip=(2, 2), fps=3)]),
     L('Sorcery', 'Runes glowing along the wand\'s length.',
@@ -225,7 +233,8 @@ W['radiant'] = (('gold', 'white'), [
     L('Sunfire', 'Golden flames rising off both heads.',
       # (Noah, Nov 29: "The weapon looks are too shapey It just looks like a bunch of circles when It should be more high quality 4k
       # particles with lighting effects") real fire, Skyrim's own filmed flames in gold, standing off both heads
-      [E('REALFIRE', 11.0, 0, 0, 4.4, 0.8), E('REALFIRE', 6.5, 0, 0, 3.2, 0.45, col='c2')], [Fc('sk_enchfill', 'all', 20.0, 0.22, scroll=3.0)]),
+      # (Noah, Nov 29 evening: "one flame covering the whole blade moving towards the blade's tip. It should not be a bunch of different fire pieces")
+      [E('fire_rise0', 14.0, 14.0, 1.4, 0.6, 0.7, along='axis', fan=3)], [Fc('fire_rise1', 'all', 20.0, 0.25, scroll=1.6)]),
     L('Dawn Halo', 'A halo of sunlight round each head, rays standing off it.',
       [E('ray_strip', 8.0, 0, 7.0, 0.6, 0.45), E('stream_strip', 1.2, 0.8, 1.6, 1.0, 0.8, col='c2')], [Fc('halo_shell', 'all', 18.0, 0.35, pulse=(4.0, 0.7, 1.1))])])
 W['ss_none'] = (('white', 'blue'), [
@@ -242,7 +251,8 @@ W['ss_fire'] = (('ss_none', 'orange'), [
     L('Fire-Bound', 'Fire running up the rapier with sparks lifting off the point.',
       [E('fire_rise0', 4.6, 2.6, 0.7, 1.2, 0.75, along='axis'), E('sig_embers', 2.4, 1.2, 0.8, 0.8, 1.0, along='axis', col='c2')], [Fc('sk_enchfill', 'all', 20.0, 0.3, scroll=3.0)]),
     L('Searing Edge', 'A white-hot edge, then one living flame along the blade.',
-      [E('molten_strip', 3.0, 1.6, 1.6, 1.6, 2.0, col='c2'), E('REALFIRE', 13.0, 0, 0, 3.0, 0.4)], [Fc('sk_enchfill', 'all', 18.0, 1.2, scroll=3.0)]),
+      # (Noah, Nov 29 evening: "one flame covering the whole blade moving towards the blade's tip. It should not be a bunch of different fire pieces")
+      [E('molten_strip', 3.0, 1.6, 1.6, 1.6, 2.0, col='c2'), E('fire_rise0', 14.0, 14.0, 1.3, 0.6, 0.7, along='axis', fan=3)], [Fc('sk_enchfill', 'all', 18.0, 1.2, scroll=3.0)]),
     L('Cinder Thrust', 'Embers streaming back off the blade as if from a thrust.',
       [E('sig_embers', 3.0, 1.6, 0.6, 0.8, 1.2, along='axisdown'), E('stream_strip', 1.0, 0.6, 1.0, 1.0, 0.6, col='c2')], [Fc('sk_enchfill', 'band', 18.0, 0.3, scroll=3.0)])])
 W['ss_frost'] = (('iceblue', 'white'), [
@@ -253,15 +263,19 @@ W['ss_frost'] = (('iceblue', 'white'), [
     L('Ice Fang', 'A sharp white-blue cold gathered toward the point.',
       [E('sig_streak', 2.6, 1.4, 1.0, 0.6, 0.9, along='axis', col='c2'), E('molten_strip', 1.0, 0.6, 2.0, 1.0, 0.8)], [Fc('sk_frost', 'band', 14.0, 0.3, scroll=6.0)])])
 W['ss_shock'] = (('iceblue', 'white'), [
-    L('Storm-Bound', 'A charged blue edge, then lightning crackling along the rapier, sparks at its point.',
-      [E('molten_strip', 3.0, 1.6, 1.0, 1.4, 2.0, col='c2'), E('bolt_edge', 3.0, 1.6, 0, 1, 1.2, **BOLT), E('stream_strip', 1.0, 0.6, 0.7, 2.0, 0.5, col='c2')], [Fc('bolt_shell', 'all', 14.0, 1.4, flip=(8, 4), fps=22)]),
+    # (Noah, Nov 29 evening: "The shock effect should look like real lightning moving from the hilt to the blade tip as one piece not
+    # a bunch of small pieces") one bolt the length of the blade, hilt to tip, crackling (its own flipbook), a charge streaming tipward
+    L('Storm-Bound', 'A charged blue edge, then one bolt of lightning running the blade from hilt to tip.',
+      [E('molten_strip', 3.0, 1.6, 1.0, 1.4, 2.0, col='c2'), E('bolt_edge', 5.0, 5.0, 0, 1, 1.5, along='axis', fan=2, **BOLT), E('stream_strip', 1.0, 0.6, 0.7, 2.0, 0.5, along='axis', col='c2')], [Fc('bolt_shell', 'all', 14.0, 1.0, flip=(8, 4), fps=22)]),
     L('Live Wire', 'A blue-white charge running in pulses up the blade.',
       [E('sig_band', 1.4, 0.8, 0.8, 0.5, 1.1, along='axis', col='c2'), E('stream_strip', 1.2, 0.8, 0.5, 2.4, 0.8)], [Fc('sk_shock', 'all', 14.0, 0.6, scroll=1.4)]),
     L('Static Haze', 'A faint crackling shimmer round the steel.',
       [E('sig_embers', 2.0, 1.0, 0.5, 0.8, 1.0, along='axis', col='c2')], [Fc('sk_shock', 'band', 16.0, 0.4, scroll=2.0), Fc('haze', 'edge', 14.0, 0.3, scroll=2.0)])])
 W['ss_sun'] = (('orange', 'gold'), [
-    L('Sun-Bound', 'A golden edge, then sunfire burning along the rapier and rays standing off it.',
-      [E('molten_strip', 3.0, 1.6, 2.0, 1.0, 2.0, col='c2'), E('REALFIRE', 11.0, 0, 0, 3.2, 0.35, col='gold'), E('ray_strip', 7.0, 0, 8.0, 0.6, 0.4)], [Fc('halo_shell', 'all', 18.0, 1.2, pulse=(4.0, 0.7, 1.1))]),
+    # (Noah, Nov 29 evening: "The sun effect should be a holy glow that grows through the tiers") a holy glow, no flames: the steel
+    # lit gold at Tier I, a bright edge at II, the glow round the whole blade at III, brighter still at Legendary
+    L('Sun-Bound', 'A holy golden glow that grows with every tier.',
+      [E('molten_strip', 3.0, 1.6, 2.0, 1.0, 2.0, col='c2'), E('mist_strip1', 6.0, 6.0, 4.0, 0.4, 0.7, along='axis', col='gold', fan=3)], [Fc('halo_shell', 'all', 18.0, 1.2, pulse=(4.0, 0.85, 1.1))]),
     L('Dawnguard', 'Golden light running along the blade like sunrise on steel.',
       [E('stream_strip', 1.6, 1.0, 1.4, 1.0, 0.9, along='axis', col='c2'), E('sig_band', 2.0, 1.0, 3.0, 0.3, 0.6)], [Fc('sk_enchfill', 'all', 18.0, 0.35, scroll=4.0, col='c2')]),
     L('Solar Edge', 'Bright sunfire licking along the edge.',

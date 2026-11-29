@@ -161,6 +161,7 @@ namespace coa
 	{
 		void Tick();   // (Noah, 2026-11-24) the weapon in your hand wears its own effect art (src/WeaponFx.cpp)
 		std::string_view ItemArt(const RE::TESForm* a_w);                 // the look an item wears (the inventory's model)
+		void             Pulse();   // a cast: the wand's glowing tip swells and settles
 		void             CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w);   // its parts for the tier it's at
 	}
 

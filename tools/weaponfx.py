@@ -104,7 +104,9 @@ BV_PICK.update({'carian1': ('o3', 'purple'), 'radiant_L': ('o1+o3', 'gold'), 'sl
 BV_PICK.update({'radiant_L': ('o2+o3', 'gold')})
 BV_PICK.update({k + '_L': (BV_PICK[k][0] + '+o2', BV_PICK[k][1]) for k in ['ss_none', 'ss_fire', 'ss_frost', 'ss_shock', 'ss_sun', 'ss_blood']})
 BV_PICK['ss_fire_L'] = ('o2+o1', BV_PICK['ss_fire'][1])
-BV_PICK['alch_L'] = ('o1+o1', 'shadow')   # (Noah: "tier 2-legendary look the same. Legendary should look the most expressive")   # (its own look is already Spellbound's: the bare blade's laid over it)
+BV_PICK['alch_L'] = ('o1+o1', 'shadow')
+# (Noah's per-element picks, Nov 29 evening: Arcane - Mana Edge with Arcane-Bound over it at Legendary; the rest as they were)
+BV_PICK['ss_blood'] = ('o2', 'blue'); BV_PICK['ss_blood_L'] = ('o2+o1', 'blue')   # (Noah: "tier 2-legendary look the same. Legendary should look the most expressive")   # (its own look is already Spellbound's: the bare blade's laid over it)
 CLASS_MODELS = {   # the look key(s), each model: its steel shapes and band
     # (Noah, 2026-11-25: "the weapon effects are at the ends of each side of the staff ... the weapon heads, not the handles") each
     # staff's two capped heads - where its detail is - and none of the plain shaft between
@@ -777,9 +779,9 @@ def look_of(key, look):
     sk = WS.sig_key(key); n = int(look[1:]) - 1
     o = WL.LOOKS3[sk][n]
     # (seen beside the old families, these read dim: the edges a third brighter, the skins over the faces 1.7x)
-    strips = [dict(S(e['tex'], e['w'], e['wc'], e['per'], e['rep'], e['gain'] * (1.0 if e['dark'] else 1.35), e['along'], e['flip'], e['fps'], e['blend'], e['dark']), col=e['col']) for e in o['edges']]
+    strips = [dict(S(e['tex'], e['w'], e['wc'], e['per'], e['rep'], e['gain'] * (1.0 if e['dark'] else 1.35), e['along'], e['flip'], e['fps'], e['blend'], e['dark']), col=e['col'], fan=e.get('fan', 0)) for e in o['edges']]
     shells = [dict(Sh(f['tex'], f['how'], f['tile'], f['gain'] * (1.0 if f['dark'] else 1.7), f['flip'], f['fps'], f['scroll'], f['pulse'], f['blend'], f['dark']), col=f['col']) for f in o['faces']]
-    return dict(strips=strips, shells=shells, motes=('drift', 0.0), c2=WL.COLS2[sk][1])
+    return dict(strips=strips, shells=shells, motes=('drift', 0.0), c2=WL.COLS2[sk][1], tip=o.get('tip'))
 
 
 # ---------------------------------------------------------------- the aura (Noah, Nov 27 test of 3edd0b7: "The look changes on the class weapons
@@ -973,6 +975,28 @@ def art_part(F, rows, rng, pre):
                         rows.append(f'v {X:.2f} {Y - h * 0.12:.2f} 0 {u} {v} 1 1 1 1')
                     rows += ['t 0 1 2', 't 0 2 3']
                 continue
+            if st.get('fan'):
+                # one living flame: sheets standing out of the whole edge (fanned round it), the flame texture's tongues across each
+                # (u: 0 at the steel, 1 at the tips) and its length along the blade, scrolling tipward - one piece, end to end
+                ww = max(st['w'], st['wc']) * wsc
+                tap = taper(ww)
+                vv = (pts[:, 0] / 40.0 * st['rep'] / wsc) if st['along'] == 'axis' else np.array([s[i] / 40.0 * st['rep'] / wsc for i in range(n)])
+                if st['flip']: vv = (pts[:, 0] - pts[:, 0].min()) / max(1e-6, np.ptp(pts[:, 0]))   # (a flipbook: one cell, hilt to tip - one bolt)
+                K = int(st['fan'])
+                for fk in range(K):
+                    ang = (fk - (K - 1) / 2.0) * (1.0 if K < 2 else 1.2 / (K - 1))   # (spread over about +-35 degrees round the edge)
+                    verts, uvs, al, tris = [], [], [], []
+                    for i in range(n):
+                        r = ww * tap[i]
+                        P0 = to3(F, pts[i] + nor[i] * 0.2, 0.0)[0]
+                        P1 = to3(F, pts[i] + nor[i] * (0.2 + np.cos(ang) * r), np.sin(ang) * r)[0]
+                        verts += [P0, P1]; uvs += [(0.0, vv[i]), (1.0, vv[i])]; al += [fade[i], fade[i]]
+                    for i in range(n - 1):
+                        a_ = 2 * i
+                        tris += [(a_, a_ + 1, a_ + 3), (a_, a_ + 3, a_ + 2)]
+                    emit(f'e{ei}_{li}_out' + (f'_f{fk}' if fk else ''), st['tex'], pal, st['gain'] * (1.0 if K < 2 else 1.6 / K), verts, uvs, tris, al,
+                         flip=st['flip'], fps=st['fps'], vscroll=0 if st['flip'] else st['per'], clamp=1, blend=st['blend'], dark=st['dark'])
+                continue
             flipbook = bool(st['flip'])
             P_, N_, F_ = (cpts, cnor, cfade) if flipbook else (pts, nor, fade)
             m_ = len(P_)
@@ -1004,6 +1028,19 @@ def art_part(F, rows, rng, pre):
                     tris += [(a_, b_, d_), (a_, d_, c_)]
             emit(f'e{ei}_{li}_out', st['tex'], pal, st['gain'] * 1.15, verts, uvs, tris, al,
                  flip=st['flip'], fps=st['fps'], vscroll=0 if flipbook else st['per'], clamp=None if flipbook else 1, blend=st['blend'], dark=st['dark'], falloff=True)
+    # (Noah, Nov 29 evening: "remember to add the glowing tip on this new wand model that pulses lightly each cast") a glowing star at
+    # the weapon's tip - the farthest point along its length - turned to you; named a skin's part so it shows from Tier I, and
+    # src/WeaponFx.cpp swells it with each cast
+    if L.get('tip') and F['edges']:
+        ttex, tsz, tg = L['tip']
+        allp = np.concatenate([p for p, _ in F['edges']])
+        at = to3(F, allp[int(np.argmax(allp[:, 0]))], 0.0)[0]
+        h_ = tsz * wsc
+        rows.append(f'shape {pre}shell_tip tex={GT}{ttex}.dds color=1,1,1,1 scale={tg * G:.2f} blend=add palette={GT}pal_{cols[0]}.dds billboard=2 '
+                    f'at={at[0]:.3f},{at[1]:.3f},{at[2]:.3f}')
+        for X, Y, u_, v_ in ((-h_, h_, 0, 0), (h_, h_, 1, 0), (h_, -h_, 1, 1), (-h_, -h_, 0, 1)):
+            rows.append(f'v {X:.2f} {Y:.2f} 0 {u_} {v_} 1 1 1 1')
+        rows += ['t 0 1 2', 't 0 2 3']
     # the shell over both faces, and Skyrim's own enchantment membrane over it (the look's fill)
     any_tris = False
     shells = L['shells'] if 'shells' in L else [L['shell'], L.get('fill')]

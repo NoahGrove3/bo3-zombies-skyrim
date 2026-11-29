@@ -532,6 +532,7 @@ function drawClass(id) {
 }
 // (Nov 29) the tier ladder: Base, I, II, III, Legendary - [id, name, what shows, the tier the game counts it as]
 const LADDER = [['b', 'Base', 'The bare model', 0], ['t1', 'Tier I', 'Light in the faces', 1], ['t2', 'Tier II', '+ a line along the edges', 2], ['t3', 'Tier III', 'The whole look', 3], ['t4', 'Legendary', '+ a second look, brighter', 4]];
+const LADDER_RAMP = [['b', 'Base', 'The bare model', 0], ['t1', 'Tier I', 'The whole look, faint', 1], ['t2', 'Tier II', 'Brighter', 2], ['t3', 'Tier III', 'Brighter still', 3], ['t4', 'Legendary', 'Its brightest', 4]];
 // (the art each picked model wears: our own models' own art)
 const ART_OF = { cw_staff: 'cls_staff_radiant', cw_wand: 'cls_wand_carian', cw_rapier: 'cls_rapier_ss_none' };
 // what each class's Legendary lays over its look today (the game's _L arts); none: the look alone, brighter
@@ -576,13 +577,16 @@ function paintClass(rebuildTiers) {
     tiers.innerHTML = `<h3 class="sub">2. Its look at each tier</h3><p class="hint">(Your note, Nov 29: less busy, and a bigger difference from one tier to the next.) Each tier now shows more of one look's own parts, so you can tell them apart at a glance: <b>Base</b> the bare model; <b>Tier I</b> only a soft light in the steel's faces; <b>Tier II</b> and one clean line of light along the edges; <b>Tier III</b> the whole look; <b>Legendary</b> the whole look with a second laid over it, brighter. Pick the row you want - the game shows exactly these parts at each tier.</p>`
       + (key === 'cw_rapier' ? `<div class="chips" id="ssel" role="group" aria-label="The spell in your other hand">${SS_ELS.map(([e, n]) => `<button class="chip" data-el="${e}" aria-pressed="${e === ssEl}">${n}</button>`).join('')}</div><p class="hint">The spell in your other hand picks the rapier's look - pick one to see its ladder.</p>` : '')
       + lads.map((L, i) => `<div class="ladder" data-lad="${i}"><div class="classhead"><h4 style="font-size:18px">${esc(ladName(c, L))}</h4><span>${esc(ladAbout(c, L))}</span></div>
-<div class="ladrow">${LADDER.map(([t, tn, tsub]) => `<figure class="ladcell"><canvas aria-label="${esc(ladName(c, L))} at ${tn}, turning"></canvas><figcaption><b>${tn}</b><span>${tsub}</span></figcaption></figure>`).join('')}</div>
+<div class="ladrow">${(c.id === 'destruction' ? LADDER_RAMP : LADDER).map(([t, tn, tsub]) => `<figure class="ladcell"><canvas aria-label="${esc(ladName(c, L))} at ${tn}, turning"></canvas><figcaption><b>${tn}</b><span>${tsub}</span></figcaption></figure>`).join('')}</div>
 <div class="row"><button class="btn pass" data-ladder="${i}" aria-pressed="false">Use this look</button>${L.cur ? '<span class="lbl">&nbsp;Your look today, redesigned</span>' : ''}</div></div>`).join('')
       + `<textarea rows="2" data-note="tiers" placeholder="Anything about the tier looks (optional)" aria-label="Note on the tier looks" style="margin-top:12px"></textarea><span class="saved" data-sv="tiers"></span><div id="abil"></div>`;
     lads.forEach((L, i) => $$(`.ladder[data-lad="${i}"] canvas`, tiers).forEach((cv, k) => {
-      const t = LADDER[k][3], v = view3d(cv, art, { look: L.look, gain: t === 4 ? 1.35 : 1, vol: false, spin: true });
+      // (Noah, Nov 29 evening: the Carian Wand "gets brighter through the tiers") the wand's whole look from Tier I, brighter each tier
+      // - as the game does it (src/WeaponFx.cpp kRamp); the others show more of their look each tier
+      const ramp = c.id === 'destruction', RAMP = [0, .45, .7, 1, 1.35];
+      const t = LADDER[k][3], v = view3d(cv, art, { look: L.look, gain: ramp ? RAMP[t] : t === 4 ? 1.35 : 1, vol: false, spin: true });
       if (!v) return;
-      const apply = () => { tierParts(v.fx, t); if (t === 4 && L.layer) { v.layer(L.layer, 0.8); tierParts(v.fx2, 4); } };
+      const apply = () => { tierParts(v.fx, ramp && t >= 1 ? Math.max(t, 3) : t); if (t === 4 && L.layer) { v.layer(L.layer, 0.8); tierParts(v.fx2, 4); } };
       const wait = setInterval(() => { if (v.fx) { clearInterval(wait); apply(); } }, 120);
     }));
     tiers.onclick = async e => { const ch = e.target.closest('#ssel button[data-el]'); if (ch) { ssEl = ch.dataset.el; tierSig = ''; paintClass(true); return; }

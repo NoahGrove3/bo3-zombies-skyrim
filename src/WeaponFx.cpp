@@ -17,6 +17,7 @@ namespace coa::WeaponFx
 			std::string                   path;
 			float                         gain = -1.0f;   // (the tier strength applied to it)
 			int                           shown = -9;     // (the tier whose parts are shown)
+			float                         tipK = 1.0f;    // (the tip's swell, a cast's pulse)
 			std::vector<std::pair<RE::BSEffectShaderMaterial*, RE::NiColorA>> base;   // (each effect shader's own colour, before the tier's strength)
 			void Detach()
 			{
@@ -24,6 +25,7 @@ namespace coa::WeaponFx
 			}
 		};
 		Hung g_hung[2][2];   // [hand: 0 right, 1 left][0 third person, 1 first person]
+		std::chrono::steady_clock::time_point g_pulseAt{};   // (the last cast: the wand's tip swells)
 
 		// (Noah, Nov 29: "not as overwhelming and busy to look at but a larger difference between how base - tier 1 - tier 2 - tier 3 -
 		// & Legendary animations look") each tier shows more of the look's own parts, by their names (tools/weaponfx.py: e<edge>_<strip>_
@@ -116,6 +118,7 @@ namespace coa::WeaponFx
 	// (Noah, Nov 29: the inventory's model - "if the weapon has animations it should show the animations"; his answer: its look
 	// moving on it) the look an item wears, for the inventory's turning model: ours by the weapon, a class weapon's as you hold it
 	std::string_view ItemArt(const RE::TESForm* a_w) { return ArtFor(a_w, false); }
+	void Pulse() { g_pulseAt = std::chrono::steady_clock::now(); }
 	void CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -147,7 +150,7 @@ namespace coa::WeaponFx
 					H.Detach();
 					H.obj = Gun::LoadModel(std::string(art));
 					H.path = std::string(art);
-					H.gain = -1.0f, H.shown = -9, H.base.clear();
+					H.gain = -1.0f, H.shown = -9, H.tipK = 1.0f, H.base.clear();
 					if (H.obj) RE::BSVisit::TraverseScenegraphGeometries(H.obj.get(), [&](RE::BSGeometry* g) {
 						if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get())) {
 							if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) H.base.emplace_back(m, m->baseColor);
@@ -162,16 +165,35 @@ namespace coa::WeaponFx
 				// brighter still) a class weapon's art at its tier's strength; every other weapon of ours at full
 				{
 					static constexpr float kTierGain[5] = { 0.9f, 0.9f, 1.0f, 1.0f, 1.35f };   // (Nov 29: the parts shown tell the tiers apart now, not the strength)
-					const int t = hand == 0 && Classes::HandLookKey() >= 0 ? Kit::TierOfWeapon(held) : -1;
-					const float gain = t < 0 ? 1.0f : kTierGain[std::clamp(t, 0, 4)];
+					const int lk = hand == 0 ? Classes::HandLookKey() : -1;
+					const int t = lk >= 0 ? Kit::TierOfWeapon(held) : -1;
+					// (Noah, Nov 29 evening: the Carian Wand's look "gets brighter through the tiers") the wand wears its whole look
+					// from Tier I, brighter each tier; every other class weapon shows more of its look each tier
+					static constexpr float kRamp[5] = { 0.45f, 0.45f, 0.7f, 1.0f, 1.35f };
+					const bool ramp = lk == 1 || lk == 10;
+					const float gain = t < 0 ? 1.0f : (ramp ? kRamp : kTierGain)[std::clamp(t, 0, 4)];
+					const int shownT = ramp && t >= 1 ? std::max(t, 3) : t;
 					if (gain != H.gain) {
 						H.gain = gain;
 						for (auto& [m, c] : H.base) m->baseColor = RE::NiColorA{ c.red, c.green, c.blue, std::min(1.0f, c.alpha * gain) }, m->baseColorScale = gain > 1.0f ? gain : 1.0f;
 					}
-					if (t != H.shown) {   // (which of its parts this tier shows: every part at full past Tier III; ours only for a class weapon)
-						H.shown = t;
+					if (shownT != H.shown) {   // (which of its parts this tier shows: every part at full past Tier III; ours only for a class weapon)
+						H.shown = shownT;
 						RE::BSVisit::TraverseScenegraphGeometries(H.obj.get(), [&](RE::BSGeometry* g) {
-							g->SetAppCulled(t >= 0 && !TierShows(g->name.c_str(), t));
+							g->SetAppCulled(shownT >= 0 && !TierShows(g->name.c_str(), shownT));
+							return RE::BSVisit::BSVisitControl::kContinue;
+						});
+					}
+				}
+				// (Noah, Nov 29 evening: the wand's glowing tip "pulses lightly each cast") its star swells and settles with each cast
+				{
+					using clk = std::chrono::steady_clock;
+					const float since = std::chrono::duration<float>(clk::now() - g_pulseAt).count();
+					const float k = since < 0.45f ? 1.0f + 0.6f * std::sin(since / 0.45f * 3.1416f) : 1.0f;
+					if (std::abs(k - H.tipK) > 0.002f) {
+						H.tipK = k;
+						RE::BSVisit::TraverseScenegraphGeometries(H.obj.get(), [&](RE::BSGeometry* g) {
+							if (std::string_view(g->name.c_str()).find("shell_tip") != std::string_view::npos) g->local.scale = k;
 							return RE::BSVisit::BSVisitControl::kContinue;
 						});
 					}
