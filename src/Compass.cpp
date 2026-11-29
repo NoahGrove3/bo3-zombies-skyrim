@@ -239,7 +239,11 @@ namespace coa::Compass
 		for (const auto& p : g_places) {
 			const float d = p.at.GetDistance(me);
 			if (d < nearD) nearD = d, nearest = &p;
-			const float reach = p.kind == 3 ? 60000.0f : p.known ? 30000.0f : 9000.0f;  // (Noah: the map's markers on the compass)
+			// (Noah, Nov 29: "make sure all the skyrim map icons show on the compass as well ... my mods structures and skyrims base",
+			// and "showing every map icon once the location is discovered not everywhere unlocked from the start") every one of the
+			// map's icons, Skyrim's and ours, once it is on your map - none before
+			if (!p.known) continue;
+			const float reach = p.kind == 3 ? 60000.0f : 40000.0f;
 			if (d < reach && d > 300.0f) {
 				marks.push_back({ bearing(p.at), d, p.kind, p.name, p.type, p.known, p.at.x, p.at.y, true });
 				++shownPlaces;
