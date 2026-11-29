@@ -1648,7 +1648,7 @@ namespace coa
 						Curse::OnNightCleared();
 						Forms::Play(gen::Sound::round_end);
 						// (Noah, Nov 28: "slow-mo last kill") the night's last kill - its Dragon Priest - in slow time, the view drawn in
-						SlowBeat(2.0f, 0.22f), Movement::FovPunch(-9.0f, 2.0f);
+						Director::SlowTime(2.0f, 0.22f), Movement::FovPunch(-9.0f, 2.0f);
 						Director::SkipToDawn(fmt::format("{} FALLS - DAWN BREAKS", champName).c_str());
 					}
 				} else if (town == -2) {
