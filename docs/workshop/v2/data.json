@@ -2297,6 +2297,21 @@
  },
  "builds": [
   {
+   "sha": "f1a81f7",
+   "when": "2026-11-28 23:20",
+   "what": "Your UI notes, part 3: Quests - gold, the list and the page each half of the window, the page centred, no compass line, no Lore, every Skyrim quest's description (its newest journal entry); System - eight tiles with glyphs and what each does; every item's and spell's 3D model 1.7x larger"
+  },
+  {
+   "sha": "c897e44",
+   "when": "2026-11-28 23:16",
+   "what": "Your UI notes, part 2: the compass N, E, S, W only; the essence a kill gives pops over its head in the essence's blue with the soul; five brew slots bottom left, the empty ones shown; the Tablet weapon's uses centred over the health bar"
+  },
+  {
+   "sha": "9675183",
+   "when": "2026-11-28 23:14",
+   "what": "Your UI notes, part 1: the death screen (YOU DIED and the night, slowly growing; the bar fills, then A / X or Left click to Respawn loads your save; an eerie toll); co-op bleed-out (45 s bar draining green-yellow-red, seen by friends at any range with the name over it; 10 s revive that holds the drain, a bar for both players; dead until the night ends); the workshop's build card"
+  },
+  {
    "sha": "95c1b03",
    "when": "2026-11-28 23:10",
    "what": "Your doc, Nov 29: claws out of the Tablet; the Tablet rolls as the Storm (the lineup's real weapons whirling, the won one settling at the front); workshop restructured - Now (latest update, choices, tests), Systems (newest only, the mod stack, being built), History (six parts: decisions, picks, notes, old and remade, mods taken out, builds)"

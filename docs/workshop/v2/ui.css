@@ -391,3 +391,59 @@ ol.steps{padding-left:20px;line-height:1.6}
 .jumpnav a { border: 1px solid var(--line2); border-radius: 999px; padding: 5px 12px; color: var(--fg); text-decoration: none; font-size: 13px; background: var(--panel); }
 .jumpnav a:hover { border-color: var(--gold); } .jumpnav .lbl { margin-left: 4px; }
 a.wlink { display: block; color: inherit; text-decoration: none; } a.wlink:hover { border-color: var(--gold); }
+/* ---- (Noah, Nov 29) his UI notes, as the game draws them now */
+.stage .m-new .mtabs { flex-wrap: wrap; row-gap: calc(.5 * var(--u)); column-gap: calc(1.3 * var(--u)) !important; } .stage .m-new .mtabs span { font-size: calc(.62 * var(--u)) !important; letter-spacing: .16em !important; }
+.stage .m-new .mmodel.big { border-top: 0; padding-top: 0; margin-top: calc(.4 * var(--u)); min-height: calc(17 * var(--u)); place-items: center; }
+.stage .m-new .mmodel.big img { height: calc(19 * var(--u)); max-width: 100%; object-fit: contain; }
+.stage .m-new .mmodel.spell { position: relative; }
+.stage .m-new .mmodel.spell .orb { width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%; background: radial-gradient(circle, #fff 0 12%, #bfe4ff 22%, #5aa8ff 45%, rgba(40,90,255,.25) 66%, transparent 72%); filter: blur(.5px) drop-shadow(0 0 calc(1.4 * var(--u)) #6fb6ff); animation: orbp 1.6s ease-in-out infinite; }
+.stage .m-new .mmodel.spell .arc { position: absolute; left: 50%; top: 50%; width: calc(12 * var(--u)); height: calc(12 * var(--u)); margin: calc(-6 * var(--u)); border-radius: 50%; border: calc(.12 * var(--u)) solid transparent; border-top-color: #cfe9ff; border-right-color: rgba(120,180,255,.5); animation: arcspin 1.1s linear infinite; filter: drop-shadow(0 0 calc(.4 * var(--u)) #7fc2ff); }
+.stage .m-new .mmodel.spell .a2 { width: calc(9 * var(--u)); height: calc(9 * var(--u)); margin: calc(-4.5 * var(--u)); animation-duration: .8s; animation-direction: reverse; }
+.stage .m-new .mmodel.spell .a3 { width: calc(15 * var(--u)); height: calc(15 * var(--u)); margin: calc(-7.5 * var(--u)); animation-duration: 1.7s; opacity: .6; }
+@keyframes orbp { 50% { transform: scale(1.12); } } @keyframes arcspin { to { transform: rotate(360deg); } }
+/* death: YOU DIED grows slowly, the prompt pops in */
+.dA .c-death.died b { color: #d2241c; text-shadow: 0 0 calc(1.6 * var(--u)) rgba(120,0,0,.95); font-size: calc(4.6 * var(--u)); letter-spacing: .16em; animation: diedgrow 6s ease-out both; }
+.dA .c-death.died span { letter-spacing: .2em; }
+.dA .c-death.died .resp { letter-spacing: .1em; font-size: calc(.75 * var(--u)); color: #f2ead9; margin-top: calc(.8 * var(--u)); animation: resppop .5s ease-out both; }
+.dA .c-death.died kbd { font: 700 calc(.6 * var(--u)) 'Barlow Condensed', sans-serif; border: 1px solid rgba(241,200,110,.7); border-radius: 4px; padding: 0 calc(.3 * var(--u)); color: #f1c86e; }
+@keyframes diedgrow { from { transform: scale(.86); opacity: 0; } 35% { opacity: 1; } to { transform: scale(1); } } @keyframes resppop { from { opacity: 0; transform: translateY(6px); } }
+/* bleed-out bar, revive bars, a downed friend's mark */
+.stage .c-bleed.bar i.bb, .stage .c-downmark i.bb { display: block; width: calc(18 * var(--u)); height: calc(.4 * var(--u)); border-radius: 0; background: linear-gradient(90deg, var(--bc) var(--v), rgba(255,255,255,.15) var(--v)); box-shadow: 0 0 calc(.5 * var(--u)) var(--bc); -webkit-mask: none; mask: none; }
+.stage .c-bleed.bar i.rb, .stage .c-downmark i.rb, .stage .c-reviving i.rb { display: block; width: calc(14 * var(--u)); height: calc(.3 * var(--u)); border-radius: 0; background: linear-gradient(90deg, #78ebff var(--v), rgba(255,255,255,.15) var(--v)); box-shadow: 0 0 calc(.4 * var(--u)) #78ebff; -webkit-mask: none; mask: none; }
+.stage .c-bleed.bar em, .stage .c-reviving em { font: 600 calc(.7 * var(--u)) 'Barlow Condensed', sans-serif; font-style: normal; color: #ece2d0; letter-spacing: .1em; }
+.stage .c-bleed.bar strong { font: 700 calc(.9 * var(--u)) var(--hf); letter-spacing: .14em; color: #96ebff; margin-top: calc(.8 * var(--u)); }
+.stage .c-downmark { position: absolute; transform: translateX(-50%); display: grid; justify-items: center; gap: calc(.3 * var(--u)); }
+.stage .c-downmark b { font: 700 calc(.7 * var(--u)) var(--hf); letter-spacing: .14em; color: #f5ecde; text-shadow: 0 1px 3px #000; }
+.stage .c-downmark i.bb { width: calc(6.5 * var(--u)); height: calc(.28 * var(--u)); } .stage .c-downmark i.rb { width: calc(6.5 * var(--u)); height: calc(.18 * var(--u)); }
+.stage .c-downmark .ico { width: calc(1.4 * var(--u)); height: calc(1.4 * var(--u)); border-radius: 50%; border: calc(.1 * var(--u)) solid #f04640; background: rgba(12,12,18,.85); margin-top: calc(.3 * var(--u)); }
+.stage .c-reviving { position: absolute; left: 50%; top: 60%; transform: translateX(-50%); display: grid; justify-items: center; gap: calc(.35 * var(--u)); }
+.stage .c-reviving b { font: 700 calc(.9 * var(--u)) var(--hf); letter-spacing: .14em; color: #96ebff; text-shadow: 0 1px 3px #000; }
+/* the essence over a kill's head */
+.stage .c-esspop { position: absolute; transform: translateX(-50%); display: inline-flex; align-items: center; gap: calc(.25 * var(--u)); font: 700 calc(1.05 * var(--u)) var(--hf); color: #c8e1ff; text-shadow: 0 0 calc(.5 * var(--u)) rgba(90,150,255,.9), 0 1px 2px #000; animation: esspop 1.3s ease-out infinite; }
+.stage .c-esspop i { width: calc(.9 * var(--u)); height: calc(.9 * var(--u)); background-size: 800% 600%; background-position: 0 0; }
+@keyframes esspop { 0% { opacity: 0; transform: translate(-50%, 4px) scale(1.35); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, calc(-1.4 * var(--u))); } }
+/* five brew slots: empties as carved sockets */
+.dA .c-brews span.empty { background: rgba(0,0,0,.45); box-shadow: inset 0 0 0 calc(.09 * var(--u)) rgba(241,200,110,.55), 0 0 0 calc(.05 * var(--u)) rgba(0,0,0,.6); }
+/* the uses bar centred over the health bar */
+.dA .c-uses.mid { left: 50%; transform: translateX(-50%); width: 18.75%; bottom: calc(5.9% + 2.4 * var(--u)); }
+.dA .c-uses.mid em small { font-size: calc(.5 * var(--u)); letter-spacing: .4em; color: #e6d6bb; margin-right: calc(.3 * var(--u)); }
+.dA .c-hpbar { position: absolute; left: 50%; transform: translateX(-50%); width: 18.75%; bottom: 5.9%; } .dA .c-hpbar i { display: block; height: calc(.34 * var(--u)); background: linear-gradient(90deg, #c62b24 var(--v), rgba(255,255,255,.16) var(--v)); }
+/* journal: gold quests, two even halves, the page centred; System as tiles */
+.c-journal .jq.gold { grid-template-columns: 1fr 1fr; }
+.c-journal .jq.gold .jl div.on { background: linear-gradient(90deg, rgba(241,200,110,.26), transparent); border-left-color: #f1c86e; }
+.c-journal .jq.gold .jl i { background: #f1c86e; } .c-journal .jq.gold .jl h6 { color: #f1c86e; border-bottom-color: rgba(241,200,110,.35); }
+.c-journal .jq.gold .jg { text-align: center; } .c-journal .jq.gold .jg > b { color: #f1c86e; } .c-journal .jq.gold .jg .jo { color: #f1c86e; }
+.c-journal .jq.gold .jg p { justify-content: center; } .c-journal .jq.gold .jg p.jd { display: block; text-align: left; color: #e3d8c4; line-height: 1.5; font-size: calc(.78 * var(--u)); margin: calc(.6 * var(--u)) 0 calc(1 * var(--u)); }
+.c-journal .jq.gold .jg p i { background: #f1c86e; }
+.c-journal .jy.tiles { top: 22%; left: 50%; right: auto; transform: translateX(-50%); grid-template-columns: repeat(2, calc(19 * var(--u))); gap: calc(1.2 * var(--u)); letter-spacing: normal; justify-items: stretch; }
+.c-journal .jy.tiles div { position: relative; display: grid; grid-template-columns: calc(3.2 * var(--u)) 1fr; grid-template-rows: auto auto; column-gap: calc(1 * var(--u)); align-items: center; height: calc(4.2 * var(--u)); padding: 0 calc(1 * var(--u)); background: linear-gradient(90deg, rgba(24,14,8,.82), rgba(24,14,8,.5)); border: 1px solid rgba(241,200,110,.25); border-radius: calc(.25 * var(--u)); }
+.c-journal .jy.tiles div.on { border-color: rgba(241,200,110,.85); box-shadow: inset calc(.18 * var(--u)) 0 0 #f1c86e; }
+.c-journal .jy.tiles .g { grid-row: 1 / 3; width: calc(2.7 * var(--u)); height: calc(2.7 * var(--u)); border-radius: 50%; border: 1px solid rgba(241,200,110,.5); display: grid; place-items: center; color: #f1c86e; font-size: calc(.95 * var(--u)); }
+.c-journal .jy.tiles b { font: 600 calc(.85 * var(--u)) var(--hf); letter-spacing: .22em; color: #e9dcc4; align-self: end; } .c-journal .jy.tiles div.on b { color: #fff3dc; }
+.c-journal .jy.tiles small { font-size: calc(.52 * var(--u)); color: #b9ab93; align-self: start; letter-spacing: .02em; }
+.c-journal .jq.gold .jl h6 { font-size: calc(.5 * var(--u)); margin: calc(.6 * var(--u)) 0 calc(.15 * var(--u)); }
+.c-journal .jq.gold .jg .jk, .c-journal .jq.gold .jg .jo { font-size: calc(.5 * var(--u)); }
+.c-journal .jq.gold .jg > b { font-size: calc(1.2 * var(--u)); }
+.stage .m-new .mdet { display: flex; flex-direction: column; }
+.stage .m-new .mdet .mmodel.big { margin-top: auto; align-self: flex-end; width: 78%; min-height: calc(19 * var(--u)); }
+.stage .m-new .mdet .mmodel.big img { height: calc(24 * var(--u)); }
