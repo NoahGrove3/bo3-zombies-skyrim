@@ -1222,14 +1222,21 @@ namespace coa::Tablet
 				}
 				heal(0.005f * n);
 			}
-		} else if (id == "wyrmspine") {   // thrusts pierce through 2 more in a line; a heavy thrust drives a spike of bone up ahead
+		} else if (id == "wyrmspine") {   // (Noah's pick, Nov 29: Spine Sweep) the pike swept wide at full length: every one of the dead
+			// in front of you within its reach struck and staggered; a heavy blow still sends the shockwave
 			if (p) {
 				RE::NiPoint3 d = Gun::SwingDir(); d.z = 0;
 				if (d.Length() > 1e-3f) d = d * (1.0f / d.Length());
-				int n = 0;
-				for (auto* o : Gun::LineHurt(tp + RE::NiPoint3{ 0, 0, 50.0f }, tp + d * 300.0f + RE::NiPoint3{ 0, 0, 50.0f }, 70.0f, 0.0f)) {
-					if (o == a_target || n >= 2) continue;
-					Gun::HitShare(o, S * 0.7f), ++n;
+				const RE::NiPoint3 me = p->GetPosition();
+				if (!a_power) {
+					for (auto* o : Gun::FoesNear(me, 330.0f)) {
+						if (o == a_target) continue;
+						RE::NiPoint3 to = o->GetPosition() - me; to.z = 0;
+						const float L = to.Length();
+						if (L < 1.0f || (to.x * d.x + to.y * d.y) / L < 0.34f) continue;   // (about 140 degrees in front)
+						Gun::HitShare(o, S * 0.6f), Gun::Knock(o, 0.5f);
+					}
+					Gun::Knock(a_target, 0.5f);
 				}
 				if (a_power && g_splitCool <= 0) {
 					g_splitCool = 1.5f;
@@ -1257,8 +1264,10 @@ namespace coa::Tablet
 				Gun::FxBlast("shockmass", p->GetPosition());
 				for (auto* o : Gun::FoesNear(p->GetPosition(), 400.0f)) { Gun::HitShare(o, S * 1.2f); Gun::Knock(o, 1.0f); }
 			}
-		} else if (id == "gravebell") {   // every fifth blow tolls it: the dead within 5 m stunned
-			if (g_count % 5 == 0) {
+		} else if (id == "gravebell") {   // every fifth blow tolls it: the dead within 5 m stunned; (Noah's pick, Nov 29: Grave Toll) a
+			// heavy slam rings it at once
+			if (g_count % 5 == 0 || (a_power && g_slamCool <= 0)) {
+				if (a_power) g_slamCool = 1.5f;
 				Gun::Ring("gold", tp, 30.0f, 360.0f, 0.7f);
 				Gun::FxBlast("turnundead", tp + RE::NiPoint3{ 0, 0, 40.0f });
 				if (p) Forms::PlayAt(gen::Sound::shout_toll, p);
@@ -1331,21 +1340,21 @@ namespace coa::Tablet
 				Gun::ElemBurst(1, Mid(a_target), 0.6f, 0.0f, 0.6f);
 				Gun::BlastSound("frost", tp, 0.4f);
 			}
+			// (Noah's pick, Nov 29: Twilight Beam) a heavy attack burns a line through the dead ahead with a beam half frost, half
+			// sun: frozen first, then burned
 			if (a_power && g_eclipseCool <= 0 && p) {
 				g_eclipseCool = 3.0f;
-				const RE::NiPoint3 at = tp;
-				Gun::Ring("frost", at, 40.0f, 700.0f, 0.7f);
-				Gun::ElemBurst(1, at + RE::NiPoint3{ 0, 0, 40.0f }, 2.4f, 0.0f, 0.9f);
-				Gun::BlastSound("frost", at, 0.9f);
-				Gun::AreaHurt(at, 700.0f, S * 0.9f, "");
-				for (auto* o : Gun::FoesNear(at, 700.0f)) Gun::Freeze(o, 1.0f);
-				Tasks::Later(0.45f, [at, S]() {
-					Gun::Ring("gold", at, 40.0f, 700.0f, 0.7f);
-					Gun::ElemBurst(4, at + RE::NiPoint3{ 0, 0, 40.0f }, 2.6f, 0.0f, 0.9f);
-					Gun::BlastSound("lightmassive", at, 0.9f);
-					Gun::AreaHurt(at, 700.0f, S * 0.9f, "");
-					for (auto* o : Gun::FoesNear(at, 700.0f)) Gun::Knock(o, 0.8f);
-				});
+				RE::NiPoint3 from = p->GetPosition() + RE::NiPoint3{ 0, 0, 100.0f }, to;
+				if (Gun::StaffBeam(1, 1.2f, from, to)) {
+					Gun::BlastSound("frost", to, 0.8f);
+					for (auto* o : Gun::LineHurt(from, to, 90.0f, S * 0.6f)) Gun::Freeze(o, 1.2f);
+					Tasks::Later(0.6f, [from, to, S]() {
+						RE::NiPoint3 t2 = to;
+						Gun::StaffBeam(4, 1.2f, from, t2);
+						Gun::BlastSound("lightmassive", to, 0.8f);
+						for (auto* o : Gun::LineHurt(from, to, 90.0f, S * 0.6f)) Gun::Burn(o, Director::RoundHealth() * S * 0.2f, 3.0f, 0);
+					});
+				}
 			}
 		} else if (id == "whisperwood") {   // arrows root the dead; each held heals you a little
 			Gun::Freeze(a_target, 3.0f);
