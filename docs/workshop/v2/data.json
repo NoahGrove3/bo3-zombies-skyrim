@@ -2092,7 +2092,7 @@
    "how": "The scythe at Tier II, III and Legendary.",
    "look": "One violet flame along the whole blade; at Legendary, bigger and brighter.",
    "note": "",
-   "since": "NB9SHA"
+   "since": "d331bd6"
   },
   {
    "id": "cw_fumes",
@@ -2103,7 +2103,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "NB9SHA"
+   "since": "d331bd6"
   },
   {
    "id": "cw_sselements",
@@ -2114,7 +2114,7 @@
    "how": "The rapier with a fire, a frost and a shock spell in your other hand, at each tier.",
    "look": "Each element plainly its own; each tier plainly more than the last.",
    "note": "",
-   "since": "NB9SHA"
+   "since": "d331bd6"
   },
   {
    "id": "cw_trinity2",
@@ -2125,7 +2125,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": "NB9SHA"
+   "since": "d331bd6"
   },
   {
    "id": "ui_bars_a",
@@ -2136,7 +2136,7 @@
    "how": "Take a hit, cast, sprint and shout.",
    "look": "The numbers on magicka and stamina appear only while they're down; the keystone lights when the shout comes back.",
    "note": "",
-   "since": "NB9SHA"
+   "since": "d331bd6"
   },
   {
    "id": "ui_compass5",
@@ -2147,7 +2147,7 @@
    "how": "Start a new game and look at the compass before and after finding a city.",
    "look": "No altar or Tablet on the compass until its city is found.",
    "note": "",
-   "since": "NB9SHA"
+   "since": "d331bd6"
   }
  ],
  "decisions": [
@@ -2864,7 +2864,7 @@
   }
  ],
  "latest": {
-  "build": "NB9SHA",
+  "build": "d331bd6",
   "when": "Nov 29, afternoon",
   "title": "Your doc notes and items 1-7: one living flame, the Spellsword by element, Tempered bars, the city puzzles",
   "changes": [
@@ -2900,6 +2900,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "d331bd6",
+   "when": "2026-11-29 15:24",
+   "what": "Fix the build: the puzzles in the mod's own namespace"
+  },
+  {
+   "sha": "2958c97",
+   "when": "2026-11-29 15:20",
+   "what": "The puzzles' task in the tracker (no pop-ups), Falkreath's graves lit in turn; the workshop for this round"
+  },
   {
    "sha": "08f07a7",
    "when": "2026-11-29 15:17",
@@ -7207,6 +7217,47 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your doc, Nov 29 afternoon (built in d331bd6)",
+   "date": "2026-11-29",
+   "notes": [
+    {
+     "when": "2026-11-29 19:12",
+     "where": "doc: Weapons > Class weapons, tier looks (alchemist)",
+     "note": "The flame look should be one living flame on the blade and tier 2-legendary look the same. Legendary should look the most expressive ",
+     "choice": "",
+     "done": "Shadowflame is one living flame along the blade - its tongues packed into one sheet, moving as one - the same from Tier II to Legendary; Legendary burns it twice over, brighter (alch_L)."
+    },
+    {
+     "when": "2026-11-29 19:15",
+     "where": "doc: Weapons > Class weapons, tier looks (destruction)",
+     "note": "I don’t see the fire, frost, and lightning look on the charisma wand. ",
+     "choice": "",
+     "done": "The ladder showed only three looks; the Elemental Trinity now has its own row (second), and is wound tighter. Pick it to wear it in the game."
+    },
+    {
+     "when": "2026-11-29 19:16",
+     "where": "doc: Weapons > Class weapons, tier looks (spellsword)",
+     "note": "The look from base-legendary look to similar and the spells sword should have a different look depending on what element the spell on the other hand is. ",
+     "choice": "",
+     "done": "The rapier's look in each element shown with its own buttons; every element rebuilt as a clear ladder (skin, edge line, the element, its second look at Legendary); picks kept per element."
+    },
+    {
+     "when": "2026-11-29 19:08",
+     "where": "doc: Now > Decisions (the puzzles' reward)",
+     "note": "Make it like 10k cursed essence ",
+     "choice": "",
+     "done": "10,000 Cursed Essence for each puzzle, once a game - built with all ten puzzles."
+    },
+    {
+     "when": "2026-11-29 19:19",
+     "where": "doc: In-game UI > Every screen (stat bars)",
+     "note": "(picked A, Tempered)",
+     "choice": "sb_a",
+     "done": "Built in the game: Tempered."
+    }
+   ]
+  },
   {
    "build": "Your doc, Nov 29 03:30 (built in 515a4b2)",
    "date": "2026-11-29",
