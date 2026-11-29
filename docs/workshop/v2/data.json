@@ -1196,7 +1196,7 @@
    "sys": "hud",
    "t": "Pictures and clips on your tests",
    "st": "done",
-   "what": "Each test in the Now tab has Add a picture or clip: pick screenshots or short clips (up to 20 MB each); they stay with that test and I see them with your notes.",
+   "what": "Each test in the To-Do tab has Add a picture or clip: pick screenshots or short clips (up to 20 MB each); they stay with that test and I see them with your notes.",
    "how": "",
    "look": "",
    "note": "Your note (Nov 27): \"I wasnt able to add images or clips to the test tabs in the doc\".",
@@ -1777,7 +1777,7 @@
    "q": "You failed the Nov 27 small fixes with no note: which part?",
    "pick": "\"I can't remember which test this was for so just put it back in the test list for me to confirm it\"",
    "where": "doc",
-   "done": "Back in Now > Test (Gold class cards, menu music, Slay the Undead)."
+   "done": "Back in To-Do > Test (Gold class cards, menu music, Slay the Undead)."
   },
   {
    "when": "2026-11-28",
@@ -2893,7 +2893,7 @@
    ],
    [
     "Ready to test",
-    "Installed on your PC; it appears in Now under its category with how to test it and what you should see."
+    "Installed on your PC; it appears in To-Do under its category with how to test it and what you should see."
    ],
    [
     "Passed / Failed",
@@ -8998,6 +8998,156 @@
          "r": "poison"
         }
        ]
+      ],
+      [
+       "venomreap",
+       "Venom Reap",
+       "New: Each swing splashes a green venom off the blade: the dead it touches rot and slow, and a kill splashes the next one.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.32,
+         "role": "impact",
+         "opt": "drain",
+         "at": "t0",
+         "size": 0.8,
+         "el": "poison"
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "poison"
+        },
+        {
+         "k": "fx",
+         "t": 0.55,
+         "role": "ground",
+         "opt": "mist",
+         "at": "t0",
+         "size": 0.6,
+         "el": "poison"
+        },
+        {
+         "k": "react",
+         "t": 1.0,
+         "who": "near:220@t0",
+         "r": "poison"
+        }
+       ]
+      ],
+      [
+       "frostreap",
+       "Rime Reap",
+       "New: A cold sweep: the dead it cuts frost over, and the third swing shatters every frozen one in front of you.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.32,
+         "role": "impact",
+         "opt": "spark",
+         "at": "t0",
+         "size": 0.8,
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "freeze"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.8
+        },
+        {
+         "k": "fx",
+         "t": 0.92,
+         "role": "impact",
+         "opt": "spark",
+         "at": "t4",
+         "size": 0.8,
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 0.94,
+         "who": "t4",
+         "r": "freeze"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.4
+        },
+        {
+         "k": "fx",
+         "t": 1.5,
+         "role": "burst",
+         "opt": "spikes",
+         "at": "t0",
+         "size": 0.7,
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 1.55,
+         "who": "t0",
+         "r": "shatter"
+        },
+        {
+         "k": "react",
+         "t": 1.6,
+         "who": "t4",
+         "r": "shatter"
+        }
+       ]
+      ],
+      [
+       "bloodreap",
+       "Blood Price",
+       "New: Every hit draws the dead's blood into the scythe and back into you, healing you a little.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.32,
+         "role": "impact",
+         "opt": "drain",
+         "at": "t0",
+         "size": 0.8,
+         "el": "blood"
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "elem"
+        },
+        {
+         "k": "motes",
+         "t": 0.45,
+         "from": "t0",
+         "to": "me",
+         "d": 0.6,
+         "el": "blood"
+        }
+       ]
       ]
      ]
     ],
@@ -9103,6 +9253,153 @@
          "t": 1.6,
          "who": "near:300@t0",
          "r": "shatter"
+        }
+       ]
+      ],
+      [
+       "plaguecloud",
+       "Plague Cloud",
+       "New: The slam bursts a choking green cloud that lingers 6 s: the dead in it rot and stagger.",
+       [
+        {
+         "k": "act",
+         "a": "slam",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.42,
+         "role": "burst",
+         "opt": "nova",
+         "at": "me",
+         "size": 0.9,
+         "el": "poison"
+        },
+        {
+         "k": "fx",
+         "t": 0.6,
+         "role": "ground",
+         "opt": "mist",
+         "at": "me",
+         "size": 1.2,
+         "el": "poison"
+        },
+        {
+         "k": "react",
+         "t": 0.8,
+         "who": "near:360@me",
+         "r": "poison"
+        },
+        {
+         "k": "react",
+         "t": 1.6,
+         "who": "near:360@me",
+         "r": "stagger"
+        }
+       ]
+      ],
+      [
+       "stormreap",
+       "Storm Harvest",
+       "New: A spinning reap that throws lightning off the blade to every one of the dead around you.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.15
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.45
+        },
+        {
+         "k": "fx",
+         "t": 0.5,
+         "role": "burst",
+         "opt": "nova",
+         "at": "me",
+         "size": 0.8,
+         "el": "shock"
+        },
+        {
+         "k": "arc",
+         "t": 0.55,
+         "from": "me",
+         "to": "t0",
+         "d": 0.3
+        },
+        {
+         "k": "arc",
+         "t": 0.6,
+         "from": "me",
+         "to": "t4",
+         "d": 0.3
+        },
+        {
+         "k": "arc",
+         "t": 0.65,
+         "from": "me",
+         "to": "t2",
+         "d": 0.3
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t0",
+         "r": "shock"
+        },
+        {
+         "k": "react",
+         "t": 0.65,
+         "who": "t4",
+         "r": "shock"
+        },
+        {
+         "k": "react",
+         "t": 0.7,
+         "who": "t2",
+         "r": "shock"
+        }
+       ]
+      ],
+      [
+       "cauldron",
+       "Witch's Cauldron",
+       "New: The blade drawn round in a circle: a bubbling pool of shadowfire opens under the dead and drags them down.",
+       [
+        {
+         "k": "act",
+         "a": "slam",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.42,
+         "role": "ground",
+         "opt": "rune",
+         "at": "t0",
+         "size": 1.1
+        },
+        {
+         "k": "fx",
+         "t": 0.7,
+         "role": "ground",
+         "opt": "wave",
+         "at": "t0",
+         "size": 0.9
+        },
+        {
+         "k": "react",
+         "t": 0.8,
+         "who": "near:300@t0",
+         "r": "pull"
+        },
+        {
+         "k": "react",
+         "t": 1.7,
+         "who": "near:300@t0",
+         "r": "die"
         }
        ]
       ]
@@ -9245,6 +9542,193 @@
          "r": "die"
         }
        ]
+      ],
+      [
+       "elixir",
+       "Philosopher's Elixir",
+       "New: Every 12th kill a golden elixir rises from the body: walk through it and every hit you deal burns gold for 8 s.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "die"
+        },
+        {
+         "k": "fx",
+         "t": 0.45,
+         "role": "above",
+         "opt": "pillar",
+         "at": "t0",
+         "size": 0.6,
+         "el": "holy"
+        },
+        {
+         "k": "motes",
+         "t": 0.8,
+         "from": "t0",
+         "to": "me",
+         "d": 0.7,
+         "el": "holy"
+        },
+        {
+         "k": "fx",
+         "t": 1.5,
+         "role": "impact",
+         "opt": "core",
+         "at": "t4",
+         "size": 0.9,
+         "el": "holy"
+        },
+        {
+         "k": "react",
+         "t": 1.52,
+         "who": "t4",
+         "r": "burn"
+        }
+       ]
+      ],
+      [
+       "mutagen",
+       "Mutagen Surge",
+       "New: Every 6th hit mutates the one struck: it swells and bursts in acid on the dead beside it.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.32,
+         "role": "impact",
+         "opt": "drain",
+         "at": "t0",
+         "size": 0.7,
+         "el": "poison"
+        },
+        {
+         "k": "mark",
+         "t": 0.4,
+         "at": "t0",
+         "d": 1.0
+        },
+        {
+         "k": "react",
+         "t": 1.3,
+         "who": "t0",
+         "r": "die"
+        },
+        {
+         "k": "fx",
+         "t": 1.35,
+         "role": "burst",
+         "opt": "big",
+         "at": "t0",
+         "size": 0.9,
+         "el": "poison"
+        },
+        {
+         "k": "react",
+         "t": 1.4,
+         "who": "near:260@t0",
+         "r": "poison"
+        }
+       ]
+      ],
+      [
+       "soulstill",
+       "Soul Still",
+       "New: Kills feed a ghostly still at your side; full, it pours out three spirits that hunt the dead for you.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "die"
+        },
+        {
+         "k": "motes",
+         "t": 0.45,
+         "from": "t0",
+         "to": "me",
+         "d": 0.5,
+         "el": "spirit"
+        },
+        {
+         "k": "bolt",
+         "t": 1.0,
+         "to": "t1",
+         "d": 0.6,
+         "curve": true,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "me",
+         "size": 0.6,
+         "el": "spirit"
+        },
+        {
+         "k": "bolt",
+         "t": 1.1,
+         "to": "t4",
+         "d": 0.6,
+         "curve": true,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "me",
+         "size": 0.6,
+         "el": "spirit"
+        },
+        {
+         "k": "bolt",
+         "t": 1.2,
+         "to": "t2",
+         "d": 0.6,
+         "curve": true,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "me",
+         "size": 0.6,
+         "el": "spirit"
+        },
+        {
+         "k": "react",
+         "t": 1.6,
+         "who": "t1",
+         "r": "die"
+        },
+        {
+         "k": "react",
+         "t": 1.7,
+         "who": "t4",
+         "r": "elem"
+        },
+        {
+         "k": "react",
+         "t": 1.8,
+         "who": "t2",
+         "r": "elem"
+        }
+       ]
       ]
      ]
     ]
@@ -9382,6 +9866,141 @@
          "r": "die"
         }
        ]
+      ],
+      [
+       "stormstaff",
+       "Thunder Staff",
+       "New: Each strike calls a thin bolt of lightning down onto the one you hit, and it leaps to one more.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "bolt",
+         "t": 0.3,
+         "to": "t0",
+         "d": 0.12,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.8
+         },
+         "from": "sky",
+         "size": 0.8,
+         "el": "shock"
+        },
+        {
+         "k": "react",
+         "t": 0.42,
+         "who": "t0",
+         "r": "shock"
+        },
+        {
+         "k": "arc",
+         "t": 0.5,
+         "from": "t0",
+         "to": "t4",
+         "d": 0.3
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t4",
+         "r": "shock"
+        }
+       ]
+      ],
+      [
+       "frostward",
+       "Frost Ward",
+       "New: Each strike leaves a frost glyph on the dead: struck again, it shatters in a ring of ice.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.32,
+         "role": "impact",
+         "opt": "core",
+         "at": "t0",
+         "size": 0.6,
+         "el": "frost"
+        },
+        {
+         "k": "mark",
+         "t": 0.35,
+         "at": "t0",
+         "d": 0.9
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.1
+        },
+        {
+         "k": "fx",
+         "t": 1.25,
+         "role": "burst",
+         "opt": "spikes",
+         "at": "t0",
+         "size": 0.8,
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 1.3,
+         "who": "near:240@t0",
+         "r": "freeze"
+        }
+       ]
+      ],
+      [
+       "windstaff",
+       "Gale Staff",
+       "New: Every strike throws a gust: the dead you hit are knocked back and the ones behind them stagger.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.32,
+         "role": "impact",
+         "opt": "spark",
+         "at": "t0",
+         "size": 0.8,
+         "el": "wind"
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "stagger"
+        },
+        {
+         "k": "fx",
+         "t": 0.45,
+         "role": "ground",
+         "opt": "wave",
+         "at": "t0",
+         "size": 0.7,
+         "el": "wind"
+        },
+        {
+         "k": "react",
+         "t": 0.55,
+         "who": "t1",
+         "r": "stagger"
+        }
+       ]
       ]
      ]
     ],
@@ -9506,6 +10125,150 @@
          "t": 0.7,
          "who": "near:330@front",
          "r": "burn"
+        }
+       ]
+      ],
+      [
+       "sunburst",
+       "Sunburst",
+       "New: Both heads slammed down: a dome of sunlight blooms round you, burning the dead and lifting your summons.",
+       [
+        {
+         "k": "act",
+         "a": "slam",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.42,
+         "role": "burst",
+         "opt": "nova",
+         "at": "me",
+         "size": 1.2
+        },
+        {
+         "k": "fx",
+         "t": 0.5,
+         "role": "above",
+         "opt": "sky",
+         "at": "me",
+         "size": 0.8
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "near:380@me",
+         "r": "burn"
+        },
+        {
+         "k": "react",
+         "t": 1.5,
+         "who": "near:380@me",
+         "r": "lost"
+        }
+       ]
+      ],
+      [
+       "spiritgate",
+       "Spirit Gate",
+       "New: The slam opens a gate of pale light; three spirits pour out of it to hunt the dead for 6 s.",
+       [
+        {
+         "k": "act",
+         "a": "slam",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.42,
+         "role": "ground",
+         "opt": "rune",
+         "at": "front",
+         "size": 1,
+         "el": "spirit"
+        },
+        {
+         "k": "ghost",
+         "t": 0.6,
+         "d": 1.8,
+         "at": [
+          60,
+          80
+         ],
+         "face": "t0",
+         "swings": [
+          0.6,
+          1.1,
+          1.6
+         ],
+         "el": "spirit"
+        },
+        {
+         "k": "bolt",
+         "t": 0.7,
+         "to": "t4",
+         "d": 0.5,
+         "curve": true,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "front",
+         "size": 0.6,
+         "el": "spirit"
+        },
+        {
+         "k": "react",
+         "t": 1.2,
+         "who": "t4",
+         "r": "elem"
+        },
+        {
+         "k": "react",
+         "t": 1.5,
+         "who": "t0",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "earthwake",
+       "Stonecall",
+       "New: The staff driven into the earth: stone spikes burst up in a line ahead, throwing the dead.",
+       [
+        {
+         "k": "act",
+         "a": "slam",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.4,
+         "role": "burst",
+         "opt": "spikes",
+         "at": "t0",
+         "size": 1
+        },
+        {
+         "k": "fx",
+         "t": 0.55,
+         "role": "burst",
+         "opt": "spikes",
+         "at": "t1",
+         "size": 0.9
+        },
+        {
+         "k": "react",
+         "t": 0.45,
+         "who": "t0",
+         "r": "stagger"
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t1",
+         "r": "stagger"
         }
        ]
       ]
@@ -9664,6 +10427,234 @@
          "t": 1.85,
          "who": "t0",
          "r": "burn"
+        }
+       ]
+      ],
+      [
+       "stormcall",
+       "Storm Call",
+       "New: Every 15 kills a storm gathers over you for 8 s, striking the dead your summons fight.",
+       [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.35,
+         "role": "above",
+         "opt": "sky",
+         "at": "me",
+         "size": 0.7,
+         "el": "shock"
+        },
+        {
+         "k": "bolt",
+         "t": 0.6,
+         "to": "t0",
+         "d": 0.12,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.8
+         },
+         "from": "sky",
+         "size": 0.8,
+         "el": "shock"
+        },
+        {
+         "k": "bolt",
+         "t": 1.0,
+         "to": "t4",
+         "d": 0.12,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.8
+         },
+         "from": "sky",
+         "size": 0.8,
+         "el": "shock"
+        },
+        {
+         "k": "bolt",
+         "t": 1.4,
+         "to": "t2",
+         "d": 0.12,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.8
+         },
+         "from": "sky",
+         "size": 0.8,
+         "el": "shock"
+        },
+        {
+         "k": "react",
+         "t": 0.75,
+         "who": "t0",
+         "r": "die"
+        },
+        {
+         "k": "react",
+         "t": 1.15,
+         "who": "t4",
+         "r": "shock"
+        },
+        {
+         "k": "react",
+         "t": 1.55,
+         "who": "t2",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "guardian",
+       "Frost Guardian",
+       "New: Every 20 kills an ice warden rises at your side for 12 s, freezing the dead it strikes.",
+       [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.3,
+         "role": "burst",
+         "opt": "spikes",
+         "at": [
+          -60,
+          70
+         ],
+         "size": 0.8,
+         "el": "frost"
+        },
+        {
+         "k": "ghost",
+         "t": 0.6,
+         "d": 2.2,
+         "at": [
+          -60,
+          70
+         ],
+         "face": "t0",
+         "swings": [
+          0.9,
+          1.5
+         ],
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 1.0,
+         "who": "t0",
+         "r": "freeze"
+        },
+        {
+         "k": "react",
+         "t": 1.6,
+         "who": "t0",
+         "r": "shatter"
+        }
+       ]
+      ],
+      [
+       "halo",
+       "Halo of Wings",
+       "New: Kills grow a ring of light feathers round you; at twelve they fly out and pierce every one of the dead near you.",
+       [
+        {
+         "k": "orbit",
+         "t": 0.1,
+         "d": 1.4,
+         "n": 6
+        },
+        {
+         "k": "bolt",
+         "t": 1.5,
+         "to": "t0",
+         "d": 0.3,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "me",
+         "size": 0.5
+        },
+        {
+         "k": "bolt",
+         "t": 1.5,
+         "to": "t4",
+         "d": 0.3,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "me",
+         "size": 0.5
+        },
+        {
+         "k": "bolt",
+         "t": 1.5,
+         "to": "t2",
+         "d": 0.3,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "me",
+         "size": 0.5
+        },
+        {
+         "k": "bolt",
+         "t": 1.5,
+         "to": "t1",
+         "d": 0.3,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "me",
+         "size": 0.5
+        },
+        {
+         "k": "react",
+         "t": 1.8,
+         "who": "t0",
+         "r": "die"
+        },
+        {
+         "k": "react",
+         "t": 1.8,
+         "who": "t4",
+         "r": "burn"
+        },
+        {
+         "k": "react",
+         "t": 1.8,
+         "who": "t2",
+         "r": "burn"
+        },
+        {
+         "k": "react",
+         "t": 1.8,
+         "who": "t1",
+         "r": "die"
         }
        ]
       ]
@@ -9884,6 +10875,184 @@
          "r": "elem"
         }
        ]
+      ],
+      [
+       "frostbolt",
+       "Frost Needle",
+       "New: A tap fires a needle of ice; three in the same one of the dead freeze it solid.",
+       [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "bolt",
+         "t": 0.25,
+         "to": "t0",
+         "d": 0.3,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.5
+         },
+         "from": "hand",
+         "size": 0.5,
+         "el": "frost"
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.6
+        },
+        {
+         "k": "bolt",
+         "t": 0.65,
+         "to": "t0",
+         "d": 0.3,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.5
+         },
+         "from": "hand",
+         "size": 0.5,
+         "el": "frost"
+        },
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 1.0
+        },
+        {
+         "k": "bolt",
+         "t": 1.05,
+         "to": "t0",
+         "d": 0.3,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.6
+         },
+         "from": "hand",
+         "size": 0.5,
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 1.4,
+         "who": "t0",
+         "r": "freeze"
+        }
+       ]
+      ],
+      [
+       "embershot",
+       "Ember Shot",
+       "New: A tap fires a burning ember that sets the one it hits alight; the fire spreads to the next one it touches.",
+       [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "bolt",
+         "t": 0.25,
+         "to": "t0",
+         "d": 0.4,
+         "curve": true,
+         "hit": {
+          "role": "impact",
+          "opt": "core",
+          "size": 0.6
+         },
+         "from": "hand",
+         "size": 0.6,
+         "el": "fire"
+        },
+        {
+         "k": "react",
+         "t": 0.66,
+         "who": "t0",
+         "r": "burn"
+        },
+        {
+         "k": "arc",
+         "t": 0.9,
+         "from": "t0",
+         "to": "t4",
+         "d": 0.4
+        },
+        {
+         "k": "react",
+         "t": 1.0,
+         "who": "t4",
+         "r": "burn"
+        }
+       ]
+      ],
+      [
+       "voltbolt",
+       "Volt Bolt",
+       "New: A tap fires a crackling bolt that chains to two more of the dead.",
+       [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "bolt",
+         "t": 0.25,
+         "to": "t0",
+         "d": 0.3,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.6
+         },
+         "from": "hand",
+         "size": 0.6,
+         "el": "shock"
+        },
+        {
+         "k": "react",
+         "t": 0.55,
+         "who": "t0",
+         "r": "shock"
+        },
+        {
+         "k": "arc",
+         "t": 0.6,
+         "from": "t0",
+         "to": "t4",
+         "d": 0.25
+        },
+        {
+         "k": "arc",
+         "t": 0.75,
+         "from": "t4",
+         "to": "t2",
+         "d": 0.25
+        },
+        {
+         "k": "react",
+         "t": 0.7,
+         "who": "t4",
+         "r": "shock"
+        },
+        {
+         "k": "react",
+         "t": 0.85,
+         "who": "t2",
+         "r": "shock"
+        }
+       ]
       ]
      ]
     ],
@@ -10030,6 +11199,136 @@
          "opt": "big",
          "at": "t1",
          "size": 0.6
+        }
+       ]
+      ],
+      [
+       "frostbeam",
+       "Winter's Breath",
+       "New: Hold: a freezing beam that slows the dead more the longer it holds, then freezes them solid (it costs magicka).",
+       [
+        {
+         "k": "act",
+         "a": "hold",
+         "t": 0.2,
+         "d": 2.2
+        },
+        {
+         "k": "beam",
+         "mana": 1,
+         "t": 0.3,
+         "d": 2.1,
+         "to": "t0",
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t0",
+         "r": "freeze"
+        },
+        {
+         "k": "react",
+         "t": 2.25,
+         "who": "t0",
+         "r": "shatter"
+        }
+       ]
+      ],
+      [
+       "flamejet",
+       "Dragon's Breath",
+       "New: Hold: a cone of fire that sets every one of the dead in front of you burning (it costs magicka).",
+       [
+        {
+         "k": "act",
+         "a": "hold",
+         "t": 0.2,
+         "d": 2.0
+        },
+        {
+         "k": "beam",
+         "mana": 1,
+         "t": 0.3,
+         "d": 1.9,
+         "to": "t0",
+         "fork": [
+          "t1",
+          "t4"
+         ],
+         "el": "fire"
+        },
+        {
+         "k": "react",
+         "t": 0.5,
+         "who": "t0",
+         "r": "burn"
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t1",
+         "r": "burn"
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t4",
+         "r": "burn"
+        },
+        {
+         "k": "react",
+         "t": 2.1,
+         "who": "t0",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "voidbeam",
+       "Void Rend",
+       "New: Hold: a beam that tears a rift where it holds; let go and the rift pulls the dead in and bursts (it costs magicka).",
+       [
+        {
+         "k": "act",
+         "a": "hold",
+         "t": 0.2,
+         "d": 1.6
+        },
+        {
+         "k": "beam",
+         "mana": 1,
+         "t": 0.3,
+         "d": 1.5,
+         "to": "t0"
+        },
+        {
+         "k": "fx",
+         "t": 1.8,
+         "role": "ground",
+         "opt": "rune",
+         "at": "t0",
+         "size": 0.9
+        },
+        {
+         "k": "react",
+         "t": 1.9,
+         "who": "near:300@t0",
+         "r": "pull"
+        },
+        {
+         "k": "fx",
+         "t": 2.4,
+         "role": "burst",
+         "opt": "nova",
+         "at": "t0",
+         "size": 1
+        },
+        {
+         "k": "react",
+         "t": 2.45,
+         "who": "near:300@t0",
+         "r": "die"
         }
        ]
       ]
@@ -10202,6 +11501,145 @@
          "size": 1
         }
        ]
+      ],
+      [
+       "meteor",
+       "Meteor",
+       "New: Every 30th bolt, a burning star falls on the one you aim at and bursts in fire.",
+       [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "bolt",
+         "t": 0.4,
+         "to": "t0",
+         "d": 0.6,
+         "curve": false,
+         "hit": {
+          "role": "burst",
+          "opt": "big",
+          "size": 1.2
+         },
+         "from": "sky",
+         "size": 1.6,
+         "el": "fire"
+        },
+        {
+         "k": "react",
+         "t": 1.05,
+         "who": "near:320@t0",
+         "r": "burn"
+        },
+        {
+         "k": "react",
+         "t": 1.6,
+         "who": "near:320@t0",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "blizzard",
+       "Blizzard",
+       "New: Every 25th bolt, ice rains for 4 s in front of you, freezing what it hits.",
+       [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "rain",
+         "t": 0.4,
+         "n": 16,
+         "d": 1.6,
+         "at": "t0",
+         "R": 240,
+         "size": 0.6,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.6
+         },
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 1.0,
+         "who": "near:260@t0",
+         "r": "freeze"
+        },
+        {
+         "k": "react",
+         "t": 2.0,
+         "who": "near:260@t0",
+         "r": "shatter"
+        }
+       ]
+      ],
+      [
+       "tempest",
+       "Tempest",
+       "New: Beam kills leave a ball of lightning that drifts and strikes the dead near it for 5 s.",
+       [
+        {
+         "k": "act",
+         "a": "hold",
+         "t": 0.2,
+         "d": 1.0
+        },
+        {
+         "k": "beam",
+         "mana": 1,
+         "t": 0.3,
+         "d": 0.9,
+         "to": "t0"
+        },
+        {
+         "k": "react",
+         "t": 1.1,
+         "who": "t0",
+         "r": "die"
+        },
+        {
+         "k": "fx",
+         "t": 1.2,
+         "role": "impact",
+         "opt": "core",
+         "at": "t0",
+         "size": 0.8,
+         "el": "shock"
+        },
+        {
+         "k": "arc",
+         "t": 1.4,
+         "from": "t0",
+         "to": "t4",
+         "d": 0.3
+        },
+        {
+         "k": "arc",
+         "t": 1.8,
+         "from": "t0",
+         "to": "t2",
+         "d": 0.3
+        },
+        {
+         "k": "react",
+         "t": 1.5,
+         "who": "t4",
+         "r": "shock"
+        },
+        {
+         "k": "react",
+         "t": 1.9,
+         "who": "t2",
+         "r": "shock"
+        }
+       ]
       ]
      ]
     ]
@@ -10342,6 +11780,167 @@
          "r": "die"
         }
        ]
+      ],
+      [
+       "bladedance",
+       "Blade Dance",
+       "New: Three quick thrusts in a row, each a different element - fire, frost, then shock.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.32,
+         "role": "impact",
+         "opt": "core",
+         "at": "t0",
+         "size": 0.6,
+         "el": "fire"
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "burn"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.55
+        },
+        {
+         "k": "fx",
+         "t": 0.66,
+         "role": "impact",
+         "opt": "spark",
+         "at": "t0",
+         "size": 0.6,
+         "el": "frost"
+        },
+        {
+         "k": "react",
+         "t": 0.68,
+         "who": "t0",
+         "r": "freeze"
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.9
+        },
+        {
+         "k": "fx",
+         "t": 1.0,
+         "role": "impact",
+         "opt": "spark",
+         "at": "t0",
+         "size": 0.7,
+         "el": "shock"
+        },
+        {
+         "k": "react",
+         "t": 1.02,
+         "who": "t0",
+         "r": "shock"
+        }
+       ]
+      ],
+      [
+       "ghostblade",
+       "Phantom Edge",
+       "New: Each thrust is followed by a spectral blade that strikes the same one a moment later.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.32,
+         "role": "impact",
+         "opt": "core",
+         "at": "t0",
+         "size": 0.6
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "elem"
+        },
+        {
+         "k": "ghost",
+         "t": 0.4,
+         "d": 0.8,
+         "at": [
+          40,
+          -40
+         ],
+         "face": "t0",
+         "swings": [
+          0.5
+         ],
+         "el": "spirit"
+        },
+        {
+         "k": "fx",
+         "t": 0.62,
+         "role": "impact",
+         "opt": "spark",
+         "at": "t0",
+         "size": 0.6,
+         "el": "spirit"
+        },
+        {
+         "k": "react",
+         "t": 0.64,
+         "who": "t0",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "windcut",
+       "Wind Cut",
+       "New: Every thrust sends a thin blade of wind 8 m ahead, cutting the dead in its path.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "bolt",
+         "t": 0.3,
+         "to": "t1",
+         "d": 0.35,
+         "curve": false,
+         "hit": {
+          "role": "impact",
+          "opt": "spark",
+          "size": 0.5
+         },
+         "from": "hand",
+         "size": 0.6,
+         "el": "wind"
+        },
+        {
+         "k": "react",
+         "t": 0.4,
+         "who": "t0",
+         "r": "elem"
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t1",
+         "r": "elem"
+        }
+       ]
       ]
      ]
     ],
@@ -10442,6 +12041,132 @@
          "k": "react",
          "t": 0.5,
          "who": "line",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "crescent",
+       "Crescent Wave",
+       "New: A wide sweep that sends a crescent of your element rolling through the dead ahead.",
+       [
+        {
+         "k": "act",
+         "a": "slam",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.4,
+         "role": "ground",
+         "opt": "wave",
+         "at": "t0",
+         "size": 1
+        },
+        {
+         "k": "react",
+         "t": 0.5,
+         "who": "t0",
+         "r": "stagger"
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t1",
+         "r": "stagger"
+        },
+        {
+         "k": "react",
+         "t": 0.7,
+         "who": "t4",
+         "r": "elem"
+        }
+       ]
+      ],
+      [
+       "starfall2",
+       "Falling Star",
+       "New: You leap and come down blade first: your element bursts from where you land.",
+       [
+        {
+         "k": "dash",
+         "t": 0.1,
+         "d": 0.4,
+         "to": [
+          100,
+          -40
+         ]
+        },
+        {
+         "k": "act",
+         "a": "slam",
+         "t": 0.4
+        },
+        {
+         "k": "fx",
+         "t": 0.55,
+         "role": "burst",
+         "opt": "big",
+         "at": "t0",
+         "size": 1.1
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "near:320@t0",
+         "r": "stagger"
+        },
+        {
+         "k": "react",
+         "t": 1.2,
+         "who": "t0",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "mirror",
+       "Mirror Strike",
+       "New: Your heavy is struck twice: once by you, once by a mirror image of you in your element on the far side.",
+       [
+        {
+         "k": "act",
+         "a": "slam",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.42,
+         "role": "impact",
+         "opt": "core",
+         "at": "t0",
+         "size": 0.9
+        },
+        {
+         "k": "ghost",
+         "t": 0.3,
+         "d": 1.0,
+         "at": [
+          160,
+          40
+         ],
+         "face": "t0",
+         "swings": [
+          0.45
+         ]
+        },
+        {
+         "k": "fx",
+         "t": 0.55,
+         "role": "impact",
+         "opt": "spark",
+         "at": "t0",
+         "size": 0.9
+        },
+        {
+         "k": "react",
+         "t": 0.6,
+         "who": "t0",
          "r": "die"
         }
        ]
@@ -10553,6 +12278,147 @@
          "k": "react",
          "t": 1.05,
          "who": "t0",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "overload",
+       "Overload",
+       "New: Every 8th spell cast with your other hand overloads the blade: the next thrust explodes in all three elements.",
+       [
+        {
+         "k": "act",
+         "a": "cast",
+         "t": 0.2
+        },
+        {
+         "k": "fx",
+         "t": 0.35,
+         "role": "impact",
+         "opt": "drain",
+         "at": "me",
+         "size": 0.6
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.9
+        },
+        {
+         "k": "fx",
+         "t": 1.0,
+         "role": "burst",
+         "opt": "big",
+         "at": "t0",
+         "size": 0.8,
+         "el": "fire"
+        },
+        {
+         "k": "fx",
+         "t": 1.05,
+         "role": "burst",
+         "opt": "spikes",
+         "at": "t0",
+         "size": 0.7,
+         "el": "frost"
+        },
+        {
+         "k": "arc",
+         "t": 1.1,
+         "from": "t0",
+         "to": "t4",
+         "d": 0.3
+        },
+        {
+         "k": "react",
+         "t": 1.15,
+         "who": "near:300@t0",
+         "r": "die"
+        }
+       ]
+      ],
+      [
+       "aegis",
+       "Spell Aegis",
+       "New: Block with the rapier and your element forms a shield that bursts outward when it breaks.",
+       [
+        {
+         "k": "react",
+         "t": 0.1,
+         "who": "t0",
+         "r": "flinch"
+        },
+        {
+         "k": "fx",
+         "t": 0.2,
+         "role": "burst",
+         "opt": "nova",
+         "at": "me",
+         "size": 0.6
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.9
+        },
+        {
+         "k": "fx",
+         "t": 1.0,
+         "role": "burst",
+         "opt": "nova",
+         "at": "me",
+         "size": 1.0
+        },
+        {
+         "k": "react",
+         "t": 1.05,
+         "who": "near:300@me",
+         "r": "stagger"
+        }
+       ]
+      ],
+      [
+       "sigil",
+       "Duelist's Sigil",
+       "New: Kills leave a sigil on the ground; step in it and your next three thrusts carry double your element.",
+       [
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 0.2
+        },
+        {
+         "k": "react",
+         "t": 0.34,
+         "who": "t0",
+         "r": "die"
+        },
+        {
+         "k": "fx",
+         "t": 0.5,
+         "role": "ground",
+         "opt": "rune",
+         "at": "t0",
+         "size": 0.7
+        },
+        {
+         "k": "act",
+         "a": "swing",
+         "t": 1.2
+        },
+        {
+         "k": "fx",
+         "t": 1.3,
+         "role": "impact",
+         "opt": "spark",
+         "at": "t4",
+         "size": 1.2
+        },
+        {
+         "k": "react",
+         "t": 1.32,
+         "who": "t4",
          "r": "die"
         }
        ]

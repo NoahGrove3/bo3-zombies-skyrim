@@ -271,7 +271,7 @@ F('mn_switch', 'menu', 'Keyboard and mouse stay in charge', 'done', 'The log of 
 F('ld_menuparty', 'menu', 'The co-op party page, cleaner', 'ready', 'Your note: the party is its own page now - the menu\'s title and words give way to it - laid out as the preview: the heading and line, your party\'s words in the middle, the night\'s table in even columns under a thin rule, last night and your records; no box. Right-click, Esc or B closes it.',
   how='CO-OP PARTY on the main menu; then P in the Esc journal.', look='Nothing of the menu behind it; the columns lined up under their headings.', note='Your note (Nov 28): "I want the stats part to look better and cleaner to match the UI in the Party Menu".', since=B)
 F('edge_out', 'hud', 'Replacing Edge UI, then removing it', 'building', 'Your pick (Nov 28): Edge UI still draws these, and each becomes ours first (previewed in the UI tab, approved, built): 1. HUD leftovers - compass, shout meter, subtitles, quest / location / level-up notices, Activate prompts (all approved Nov 28; the subtitles in Philosopher - being built). 2. The Esc pause menu and journal - System, Quests, Stats (skills, level up). 3. Message boxes and dialogue. 4. Everyday menus - the Inventory remade (your pick: the item\'s 3D model in the right box), Favorites (Q), sleep / wait, containers and trading, the map. 5. The rest - crafting (smithing, alchemy, enchanting), lockpicking, books, training, tutorials, naming, the console. Then Edge UI comes out: its files moved aside (not deleted) and the SkyUI / Untarnished UI files it had replaced put back.', note='Your question (Nov 28): "Can we remove edges UI mod now since we have our own?"')
-F('ws_media', 'hud', 'Pictures and clips on your tests', 'done', 'Each test in the Now tab has Add a picture or clip: pick screenshots or short clips (up to 20 MB each); they stay with that test and I see them with your notes.', note='Your note (Nov 27): "I wasnt able to add images or clips to the test tabs in the doc".')
+F('ws_media', 'hud', 'Pictures and clips on your tests', 'done', 'Each test in the To-Do tab has Add a picture or clip: pick screenshots or short clips (up to 20 MB each); they stay with that test and I see them with your notes.', note='Your note (Nov 27): "I wasnt able to add images or clips to the test tabs in the doc".')
 F('ui_font', 'hud', 'One font for the whole UI: Philosopher', 'ready', 'Your note on the subtitles ("make the font nordic like how Edge UI\'s subtitles looked ... make sure the text font is consistent among the entire UI") and your picks: Philosopher - free to ship, the nearest to Edge UI\'s Berserker - for everything we draw: titles, the menu\'s words, numbers, subtitles and every line of text. (Skyrim\'s own menus that Edge UI still draws keep its font until each is replaced.)',
   how='Look over the main menu, Settings, the HUD on a night, the altar menu and a subtitle.', look='One Nordic face everywhere; nothing cut off or overlapping (it is wider than the old one - tell me where it is tight).', note='Your notes (Nov 28): Berserker first, then "give me more options this is not the look im going for" - Philosopher from the 19 free ones.', since='168adac')
 F('ui_essence', 'hud', 'Cursed Essence: the old blue look', 'ready', 'Your note on the preview: the blue soul burning in its turning dragon-script, the number beside it and each kill\'s essence flying into it - bottom right now (the brews keep the left) - with the kill pops still rising where each of the dead fell.',
@@ -575,7 +575,7 @@ DECIDED = [
     dict(when='2026-11-29', sys='classes', q='Four-hit combos need MCO. Use MCO, or Skyrim\'s own chains?', pick='Skyrim\'s own chains only', where='doc', done='Our movesets are planned on Skyrim\'s own two- and three-swing chains; MCO is not required.'),
     dict(when='2026-11-29', sys='movement', q='The dodge is gone, so Left Ctrl is free. Where should Sneak go?', pick='Keep it on C', where='doc', done='Nothing changed: Sneak on C, Left Ctrl free.'),
     dict(when='2026-11-29', sys='menu', q='You failed "Button prompts gone" with no note: where do you still see prompts?', pick='"This was a mistake on my part they\'re gone so it should be a pass"', where='doc', done='Marked passed.'),
-    dict(when='2026-11-29', sys='menu', q='You failed the Nov 27 small fixes with no note: which part?', pick='"I can\'t remember which test this was for so just put it back in the test list for me to confirm it"', where='doc', done='Back in Now > Test (Gold class cards, menu music, Slay the Undead).'),
+    dict(when='2026-11-29', sys='menu', q='You failed the Nov 27 small fixes with no note: which part?', pick='"I can\'t remember which test this was for so just put it back in the test list for me to confirm it"', where='doc', done='Back in To-Do > Test (Gold class cards, menu music, Slay the Undead).'),
     dict(when='2026-11-28', sys='classes', q='Our own movesets: how, and for which weapons?', pick='"Let\'s do the animation keyed by code for all the new weapon types and polish the base Skyrim ones"', where='chat', done='Step one built: our own reader and writer for Skyrim\'s animation files, and a first in-game test (the bow\'s jump, slowed). The plan and every set\'s progress: Weapons > Movesets. The scythe first.'),
     dict(when='2026-11-28', sys='movement', q='Remove the slide strike, close call and dodge?', pick='"Remove the slide attack and dodge freeze ... remove the dodge as well so it\'s just Omni movement and the slide carrying momentum"', where='chat', done='All three taken out; sprinting any way and the slide stay.'),
     dict(when='2026-11-28', sys='hud', q='The quest list\'s backing: B (an ember rule) or C (a straight fade)?', pick='B: ember rule', where='chat', done='A slim gold rule down the left of each quest, no dark area.'),
@@ -713,6 +713,107 @@ CLASS_MOVES = {
             ('focus', 'Duelist\'s Focus', 'Go 5 s without being hit and your next thrust is a sure critical.', [FX(.1, 'impact', 'drain', 'me', .5), A('swing', .9), FX(1.02, 'impact', 'spark', 't0', 1.4), R(1.05, 't0', 'die')])]),
     ]),
 }
+# (Noah, Nov 29: "can you also add 3 more awesome elemental & moves for all weapons abilities to choose from?") three more designs for
+# every class's Light, Heavy and Special - each bringing another element into the class's own - shown in action like the first three;
+# the one you pick gets built into the game
+NEW_MOVES = {
+    'alchemist': {
+        'light': [
+            ('venomreap', 'Venom Reap', 'Each swing splashes a green venom off the blade: the dead it touches rot and slow, and a kill splashes the next one.',
+             [A('swing', .2), FX(.32, 'impact', 'drain', 't0', .8, 'poison'), R(.34, 't0', 'poison'), FX(.55, 'ground', 'mist', 't0', .6, 'poison'), R(1.0, 'near:220@t0', 'poison')]),
+            ('frostreap', 'Rime Reap', 'A cold sweep: the dead it cuts frost over, and the third swing shatters every frozen one in front of you.',
+             [A('swing', .2), FX(.32, 'impact', 'spark', 't0', .8, 'frost'), R(.34, 't0', 'freeze'), A('swing', .8), FX(.92, 'impact', 'spark', 't4', .8, 'frost'), R(.94, 't4', 'freeze'), A('swing', 1.4), FX(1.5, 'burst', 'spikes', 't0', .7, 'frost'), R(1.55, 't0', 'shatter'), R(1.6, 't4', 'shatter')]),
+            ('bloodreap', 'Blood Price', 'Every hit draws the dead\'s blood into the scythe and back into you, healing you a little.',
+             [A('swing', .2), FX(.32, 'impact', 'drain', 't0', .8, 'blood'), R(.34, 't0'), dict(k='motes', t=.45, **{'from': 't0'}, to='me', d=.6, el='blood')])],
+        'heavy': [
+            ('plaguecloud', 'Plague Cloud', 'The slam bursts a choking green cloud that lingers 6 s: the dead in it rot and stagger.',
+             [A('slam', .2), FX(.42, 'burst', 'nova', 'me', .9, 'poison'), FX(.6, 'ground', 'mist', 'me', 1.2, 'poison'), R(.8, 'near:360@me', 'poison'), R(1.6, 'near:360@me', 'stagger')]),
+            ('stormreap', 'Storm Harvest', 'A spinning reap that throws lightning off the blade to every one of the dead around you.',
+             [A('swing', .15), A('swing', .45), FX(.5, 'burst', 'nova', 'me', .8, 'shock'), ARC(.55, 'me', 't0', .3), ARC(.6, 'me', 't4', .3), ARC(.65, 'me', 't2', .3), R(.6, 't0', 'shock'), R(.65, 't4', 'shock'), R(.7, 't2', 'shock')]),
+            ('cauldron', 'Witch\'s Cauldron', 'The blade drawn round in a circle: a bubbling pool of shadowfire opens under the dead and drags them down.',
+             [A('slam', .2), FX(.42, 'ground', 'rune', 't0', 1.1), FX(.7, 'ground', 'wave', 't0', .9), R(.8, 'near:300@t0', 'pull'), R(1.7, 'near:300@t0', 'die')])],
+        'special': [
+            ('elixir', 'Philosopher\'s Elixir', 'Every 12th kill a golden elixir rises from the body: walk through it and every hit you deal burns gold for 8 s.',
+             [A('swing', .2), R(.34, 't0', 'die'), FX(.45, 'above', 'pillar', 't0', .6, 'holy'), dict(k='motes', t=.8, **{'from': 't0'}, to='me', d=.7, el='holy'), FX(1.5, 'impact', 'core', 't4', .9, 'holy'), R(1.52, 't4', 'burn')]),
+            ('mutagen', 'Mutagen Surge', 'Every 6th hit mutates the one struck: it swells and bursts in acid on the dead beside it.',
+             [A('swing', .2), FX(.32, 'impact', 'drain', 't0', .7, 'poison'), dict(k='mark', t=.4, at='t0', d=1.0), R(1.3, 't0', 'die'), FX(1.35, 'burst', 'big', 't0', .9, 'poison'), R(1.4, 'near:260@t0', 'poison')]),
+            ('soulstill', 'Soul Still', 'Kills feed a ghostly still at your side; full, it pours out three spirits that hunt the dead for you.',
+             [A('swing', .2), R(.34, 't0', 'die'), dict(k='motes', t=.45, **{'from': 't0'}, to='me', d=.5, el='spirit'), BOLT(1.0, 't1', .6, True, SMALL(), 'me', .6, 'spirit'), BOLT(1.1, 't4', .6, True, SMALL(), 'me', .6, 'spirit'), BOLT(1.2, 't2', .6, True, SMALL(), 'me', .6, 'spirit'), R(1.6, 't1', 'die'), R(1.7, 't4'), R(1.8, 't2')])],
+    },
+    'summoner': {
+        'light': [
+            ('stormstaff', 'Thunder Staff', 'Each strike calls a thin bolt of lightning down onto the one you hit, and it leaps to one more.',
+             [A('swing', .2), BOLT(.3, 't0', .12, False, SMALL('impact', 'spark', .8), 'sky', .8, 'shock'), R(.42, 't0', 'shock'), ARC(.5, 't0', 't4', .3), R(.6, 't4', 'shock')]),
+            ('frostward', 'Frost Ward', 'Each strike leaves a frost glyph on the dead: struck again, it shatters in a ring of ice.',
+             [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6, 'frost'), dict(k='mark', t=.35, at='t0', d=.9), A('swing', 1.1), FX(1.25, 'burst', 'spikes', 't0', .8, 'frost'), R(1.3, 'near:240@t0', 'freeze')]),
+            ('windstaff', 'Gale Staff', 'Every strike throws a gust: the dead you hit are knocked back and the ones behind them stagger.',
+             [A('swing', .2), FX(.32, 'impact', 'spark', 't0', .8, 'wind'), R(.34, 't0', 'stagger'), FX(.45, 'ground', 'wave', 't0', .7, 'wind'), R(.55, 't1', 'stagger')])],
+        'heavy': [
+            ('sunburst', 'Sunburst', 'Both heads slammed down: a dome of sunlight blooms round you, burning the dead and lifting your summons.',
+             [A('slam', .2), FX(.42, 'burst', 'nova', 'me', 1.2), FX(.5, 'above', 'sky', 'me', .8), R(.6, 'near:380@me', 'burn'), R(1.5, 'near:380@me', 'lost')]),
+            ('spiritgate', 'Spirit Gate', 'The slam opens a gate of pale light; three spirits pour out of it to hunt the dead for 6 s.',
+             [A('slam', .2), FX(.42, 'ground', 'rune', 'front', 1, 'spirit'), dict(k='ghost', t=.6, d=1.8, at=[60, 80], face='t0', swings=[.6, 1.1, 1.6], el='spirit'), BOLT(.7, 't4', .5, True, SMALL(), 'front', .6, 'spirit'), R(1.2, 't4'), R(1.5, 't0', 'die')]),
+            ('earthwake', 'Stonecall', 'The staff driven into the earth: stone spikes burst up in a line ahead, throwing the dead.',
+             [A('slam', .2), FX(.4, 'burst', 'spikes', 't0', 1), FX(.55, 'burst', 'spikes', 't1', .9), R(.45, 't0', 'stagger'), R(.6, 't1', 'stagger')])],
+        'special': [
+            ('stormcall', 'Storm Call', 'Every 15 kills a storm gathers over you for 8 s, striking the dead your summons fight.',
+             [A('cast', .2), FX(.35, 'above', 'sky', 'me', .7, 'shock'), BOLT(.6, 't0', .12, False, SMALL('impact', 'spark', .8), 'sky', .8, 'shock'), BOLT(1.0, 't4', .12, False, SMALL('impact', 'spark', .8), 'sky', .8, 'shock'), BOLT(1.4, 't2', .12, False, SMALL('impact', 'spark', .8), 'sky', .8, 'shock'), R(.75, 't0', 'die'), R(1.15, 't4', 'shock'), R(1.55, 't2', 'die')]),
+            ('guardian', 'Frost Guardian', 'Every 20 kills an ice warden rises at your side for 12 s, freezing the dead it strikes.',
+             [A('cast', .2), FX(.3, 'burst', 'spikes', [-60, 70], .8, 'frost'), dict(k='ghost', t=.6, d=2.2, at=[-60, 70], face='t0', swings=[.9, 1.5], el='frost'), R(1.0, 't0', 'freeze'), R(1.6, 't0', 'shatter')]),
+            ('halo', 'Halo of Wings', 'Kills grow a ring of light feathers round you; at twelve they fly out and pierce every one of the dead near you.',
+             [dict(k='orbit', t=.1, d=1.4, n=6), BOLT(1.5, 't0', .3, False, SMALL(), 'me', .5), BOLT(1.5, 't4', .3, False, SMALL(), 'me', .5), BOLT(1.5, 't2', .3, False, SMALL(), 'me', .5), BOLT(1.5, 't1', .3, False, SMALL(), 'me', .5), R(1.8, 't0', 'die'), R(1.8, 't4', 'burn'), R(1.8, 't2', 'burn'), R(1.8, 't1', 'die')])],
+    },
+    'destruction': {
+        'light': [
+            ('frostbolt', 'Frost Needle', 'A tap fires a needle of ice; three in the same one of the dead freeze it solid.',
+             [A('cast', .2), BOLT(.25, 't0', .3, False, SMALL('impact', 'spark', .5), size=.5, el='frost'), A('cast', .6), BOLT(.65, 't0', .3, False, SMALL('impact', 'spark', .5), size=.5, el='frost'), A('cast', 1.0), BOLT(1.05, 't0', .3, False, SMALL('impact', 'spark', .6), size=.5, el='frost'), R(1.4, 't0', 'freeze')]),
+            ('embershot', 'Ember Shot', 'A tap fires a burning ember that sets the one it hits alight; the fire spreads to the next one it touches.',
+             [A('cast', .2), BOLT(.25, 't0', .4, True, SMALL('impact', 'core', .6), size=.6, el='fire'), R(.66, 't0', 'burn'), ARC(.9, 't0', 't4', .4), R(1.0, 't4', 'burn')]),
+            ('voltbolt', 'Volt Bolt', 'A tap fires a crackling bolt that chains to two more of the dead.',
+             [A('cast', .2), BOLT(.25, 't0', .3, False, SMALL('impact', 'spark', .6), size=.6, el='shock'), R(.55, 't0', 'shock'), ARC(.6, 't0', 't4', .25), ARC(.75, 't4', 't2', .25), R(.7, 't4', 'shock'), R(.85, 't2', 'shock')])],
+        'heavy': [
+            ('frostbeam', 'Winter\'s Breath', 'Hold: a freezing beam that slows the dead more the longer it holds, then freezes them solid (it costs magicka).',
+             [A('hold', .2, 2.2), dict(k='beam', mana=1, t=.3, d=2.1, to='t0', el='frost'), R(.6, 't0', 'freeze'), R(2.25, 't0', 'shatter')]),
+            ('flamejet', 'Dragon\'s Breath', 'Hold: a cone of fire that sets every one of the dead in front of you burning (it costs magicka).',
+             [A('hold', .2, 2.0), dict(k='beam', mana=1, t=.3, d=1.9, to='t0', fork=['t1', 't4'], el='fire'), R(.5, 't0', 'burn'), R(.6, 't1', 'burn'), R(.6, 't4', 'burn'), R(2.1, 't0', 'die')]),
+            ('voidbeam', 'Void Rend', 'Hold: a beam that tears a rift where it holds; let go and the rift pulls the dead in and bursts (it costs magicka).',
+             [A('hold', .2, 1.6), dict(k='beam', mana=1, t=.3, d=1.5, to='t0'), FX(1.8, 'ground', 'rune', 't0', .9), R(1.9, 'near:300@t0', 'pull'), FX(2.4, 'burst', 'nova', 't0', 1), R(2.45, 'near:300@t0', 'die')])],
+        'special': [
+            ('meteor', 'Meteor', 'Every 30th bolt, a burning star falls on the one you aim at and bursts in fire.',
+             [A('cast', .2), BOLT(.4, 't0', .6, False, SMALL('burst', 'big', 1.2), 'sky', 1.6, 'fire'), R(1.05, 'near:320@t0', 'burn'), R(1.6, 'near:320@t0', 'die')]),
+            ('blizzard', 'Blizzard', 'Every 25th bolt, ice rains for 4 s in front of you, freezing what it hits.',
+             [A('cast', .2), dict(k='rain', t=.4, n=16, d=1.6, at='t0', R=240, size=.6, hit=SMALL('impact', 'spark', .6), el='frost'), R(1.0, 'near:260@t0', 'freeze'), R(2.0, 'near:260@t0', 'shatter')]),
+            ('tempest', 'Tempest', 'Beam kills leave a ball of lightning that drifts and strikes the dead near it for 5 s.',
+             [A('hold', .2, 1.0), dict(k='beam', mana=1, t=.3, d=.9, to='t0'), R(1.1, 't0', 'die'), FX(1.2, 'impact', 'core', 't0', .8, 'shock'), ARC(1.4, 't0', 't4', .3), ARC(1.8, 't0', 't2', .3), R(1.5, 't4', 'shock'), R(1.9, 't2', 'shock')])],
+    },
+    'spellsword': {
+        'light': [
+            ('bladedance', 'Blade Dance', 'Three quick thrusts in a row, each a different element - fire, frost, then shock.',
+             [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6, 'fire'), R(.34, 't0', 'burn'), A('swing', .55), FX(.66, 'impact', 'spark', 't0', .6, 'frost'), R(.68, 't0', 'freeze'), A('swing', .9), FX(1.0, 'impact', 'spark', 't0', .7, 'shock'), R(1.02, 't0', 'shock')]),
+            ('ghostblade', 'Phantom Edge', 'Each thrust is followed by a spectral blade that strikes the same one a moment later.',
+             [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6), R(.34, 't0'), dict(k='ghost', t=.4, d=.8, at=[40, -40], face='t0', swings=[.5], el='spirit'), FX(.62, 'impact', 'spark', 't0', .6, 'spirit'), R(.64, 't0', 'die')]),
+            ('windcut', 'Wind Cut', 'Every thrust sends a thin blade of wind 8 m ahead, cutting the dead in its path.',
+             [A('swing', .2), BOLT(.3, 't1', .35, False, SMALL('impact', 'spark', .5), 'hand', .6, 'wind'), R(.4, 't0'), R(.6, 't1')])],
+        'heavy': [
+            ('crescent', 'Crescent Wave', 'A wide sweep that sends a crescent of your element rolling through the dead ahead.',
+             [A('slam', .2), FX(.4, 'ground', 'wave', 't0', 1), R(.5, 't0', 'stagger'), R(.6, 't1', 'stagger'), R(.7, 't4')]),
+            ('starfall2', 'Falling Star', 'You leap and come down blade first: your element bursts from where you land.',
+             [dict(k='dash', t=.1, d=.4, to=[100, -40]), A('slam', .4), FX(.55, 'burst', 'big', 't0', 1.1), R(.6, 'near:320@t0', 'stagger'), R(1.2, 't0', 'die')]),
+            ('mirror', 'Mirror Strike', 'Your heavy is struck twice: once by you, once by a mirror image of you in your element on the far side.',
+             [A('slam', .2), FX(.42, 'impact', 'core', 't0', .9), dict(k='ghost', t=.3, d=1.0, at=[160, 40], face='t0', swings=[.45]), FX(.55, 'impact', 'spark', 't0', .9), R(.6, 't0', 'die')])],
+        'special': [
+            ('overload', 'Overload', 'Every 8th spell cast with your other hand overloads the blade: the next thrust explodes in all three elements.',
+             [A('cast', .2), FX(.35, 'impact', 'drain', 'me', .6), A('swing', .9), FX(1.0, 'burst', 'big', 't0', .8, 'fire'), FX(1.05, 'burst', 'spikes', 't0', .7, 'frost'), ARC(1.1, 't0', 't4', .3), R(1.15, 'near:300@t0', 'die')]),
+            ('aegis', 'Spell Aegis', 'Block with the rapier and your element forms a shield that bursts outward when it breaks.',
+             [R(.1, 't0', 'flinch'), FX(.2, 'burst', 'nova', 'me', .6), A('swing', .9), FX(1.0, 'burst', 'nova', 'me', 1.0), R(1.05, 'near:300@me', 'stagger')]),
+            ('sigil', 'Duelist\'s Sigil', 'Kills leave a sigil on the ground; step in it and your next three thrusts carry double your element.',
+             [A('swing', .2), R(.34, 't0', 'die'), FX(.5, 'ground', 'rune', 't0', .7), A('swing', 1.2), FX(1.3, 'impact', 'spark', 't4', 1.2), R(1.32, 't4', 'die')])],
+    },
+}
+for _c, _slots in NEW_MOVES.items():
+    for _slot in CLASS_MOVES[_c]['moves']:
+        for _m in _slots.get(_slot[0], []):
+            _slot[2].append((_m[0], _m[1], 'New: ' + _m[2], _m[3]))
 # the wonders (Nov 27: "the wonders aren't in the weapon & effects"): each its model, its look, and what its description says it does
 def JAV(t, to, d, curve, frm, size=1.0): return dict(BOLT(t, to, d, curve, None, frm, size), model='javelin', len=150)
 # the wonders (Nov 27: "the wonders aren't in the weapon & effects"; "it needs to look and have the more customizable options like the
@@ -863,7 +964,7 @@ BIBLE = dict(
         ('Idea', 'A change you ask for, or one I propose and you approve, written as a feature in its system.'),
         ('Building', 'I build it; previews go in the workshop where they help you decide.'),
         ('Test Range', 'Each new effect is played in the Test Range on dummies; you record it with NVIDIA, and the clip comes into the workshop.'),
-        ('Ready to test', 'Installed on your PC; it appears in Now under its category with how to test it and what you should see.'),
+        ('Ready to test', 'Installed on your PC; it appears in To-Do under its category with how to test it and what you should see.'),
         ('Passed / Failed', 'You mark it (or pass a whole category at once). A fail goes straight back to Building with your note.'),
         ('Done', 'Passed and unchanged since; it stays in its system so it never comes back as a suggestion.'),
     ],

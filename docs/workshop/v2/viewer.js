@@ -208,10 +208,24 @@ function weaponFx(d, look) {
     const mesh = fxLayer(new THREE.Mesh(geo, m));
     if (s.bb) { const h = new THREE.Group(); h.position.set(...s.at); h.add(mesh); g.add(h); bbs.push(h); pts.push(s.at); }
     else { g.add(mesh); for (let i = 0; i < pos.length; i += 30) pts.push([pos[i], pos[i + 1], pos[i + 2]]); }
-    list.push({ s, u: m.uniforms });
+    list.push({ s, u: m.uniforms, mesh });
   }
   return { g, list, bbs, pts };
 }
+// (Noah, Nov 29: a larger difference between Base, I, II, III and Legendary, less busy) each tier shows more of the look's own parts, by
+// their names - the same rule the game follows (src/WeaponFx.cpp TierShows): I the faces' skin alone, II and one clean line along the
+// edges, III the whole look, Legendary the whole look with its second laid over it
+function tierShows(nm, t) {
+  let n = nm || '', layer = 0, m;
+  while ((m = /^([pl])(\d)_/.exec(n))) { if (m[1] === 'l') layer = +m[2]; n = n.slice(3); }
+  if (t >= 4) return true;
+  if (layer > 0) return false;
+  if (t >= 3) return true;
+  const face = n.startsWith('shell') || n.startsWith('fill');
+  if (t <= 1) return face;
+  return face || (/^e\d/.test(n) && n.includes('_0_out'));
+}
+function tierParts(fx, t) { if (fx) for (const it of fx.list) it.mesh.visible = t == null || (t > 0 && tierShows(it.s.nm, t)); }
 function pca(pts) {
   const n = pts.length, C = [0, 0, 0];
   for (const p of pts) { C[0] += p[0]; C[1] += p[1]; C[2] += p[2]; }

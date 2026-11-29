@@ -3930,7 +3930,7 @@ namespace coa::Classes
 		const int key = LookKey(cls);
 		// (Noah's final tier picks, Nov 27: tools/weaponfx.py BV_KEYS 10-17) Destruction's wand wears Sorcery at Tier I; at Legendary
 		// the Summoner's quarterstaff and the Spellsword's rapier wear their look with a second laid over it
-		if (cls == 1 && t <= 1) return 10;
+		// (Nov 29: one look through every tier - Tier I shows its faces alone, WeaponFx TierShows - so Sorcery at Tier I is retired)
 		if (t >= 4 && key == 2) return 11;
 		if (t >= 4 && key >= 3 && key <= 8) return key + 9;
 		return key;

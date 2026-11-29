@@ -447,3 +447,24 @@ a.wlink { display: block; color: inherit; text-decoration: none; } a.wlink:hover
 .stage .m-new .mdet { display: flex; flex-direction: column; }
 .stage .m-new .mdet .mmodel.big { margin-top: auto; align-self: flex-end; width: 78%; min-height: calc(19 * var(--u)); }
 .stage .m-new .mdet .mmodel.big img { height: calc(24 * var(--u)); }
+/* (Nov 29) the tier ladder: Base, I, II, III, Legendary side by side */
+.ladder { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 12px 14px; margin: 10px 0 14px; }
+.ladder[data-picked="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.ladrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.ladcell { margin: 0; display: grid; gap: 4px; }
+.ladcell canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #0c0a09; display: block; }
+.ladcell figcaption { display: grid; text-align: center; } .ladcell figcaption b { font-size: 13px; } .ladcell figcaption span { font-size: 11.5px; color: var(--muted); }
+@media (max-width: 700px) { .ladrow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* (Nov 29) five lights to carry */
+.lgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.lstage { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 10px 10px 0 0; background: #050404; }
+.lstage .bg { position: absolute; inset: 0; background-size: cover; background-position: center 60%; filter: brightness(.22) saturate(.6); }
+.lstage .lpool { position: absolute; inset: 0; background: radial-gradient(circle at var(--lx) var(--ly), color-mix(in srgb, var(--lc) 70%, transparent) 0, color-mix(in srgb, var(--lc) 22%, transparent) calc(var(--lr) * .5), transparent var(--lr)); mix-blend-mode: screen; animation: lflick 2.4s ease-in-out infinite; }
+.lstage .lsvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lstage .fig { fill: #0c0a0a; stroke: color-mix(in srgb, var(--lc) 40%, transparent); stroke-width: .35; }
+.lstage .sway { animation: lsway 1.6s ease-in-out infinite alternate; } .lstage .sway2 { animation: lsway 2.2s ease-in-out infinite alternate; }
+.lstage .orbit { animation: lorbit 6s linear infinite; } .lstage .flick { animation: lfl .25s steps(2) infinite alternate; }
+.lstage .breathe { animation: lbr 3s ease-in-out infinite; filter: drop-shadow(0 0 1.5px #bfe4ff); } .lstage .pulse { animation: lbr 1.1s ease-in-out infinite; filter: drop-shadow(0 0 1.2px #ffd36e); }
+.lstage .smoke { animation: lsm 3s ease-in-out infinite; }
+@keyframes lsway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } } @keyframes lorbit { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-12px, 5px); } 50% { transform: translate(-24px, 0); } 75% { transform: translate(-12px, -5px); } }
+@keyframes lfl { to { opacity: .75; } } @keyframes lbr { 50% { opacity: .55; } } @keyframes lflick { 50% { opacity: .85; } } @keyframes lsm { 50% { transform: translate(.6px, -1px); opacity: .5; } }

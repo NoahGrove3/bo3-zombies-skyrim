@@ -77,7 +77,7 @@ def parse_rows(rows):
         if l.startswith('shape '):
             parts = l.split(); kv = dict(p.split('=', 1) for p in parts[2:] if '=' in p)
             stem = kv.get('palette', 'x_white.dds').split('\\')[-1][:-4]
-            cur = {'tex': kv['tex'].split('\\')[-1][:-4], 'pal': stem.split('_', 1)[1], 'scale': float(kv.get('scale', 1)), 'v': [], 't': []}
+            cur = {'nm': parts[1], 'tex': kv['tex'].split('\\')[-1][:-4], 'pal': stem.split('_', 1)[1], 'scale': float(kv.get('scale', 1)), 'v': [], 't': []}
             if stem.startswith('pald_'): cur['dark'] = 1
             if kv.get('blend') == 'alpha': cur['alpha'] = 1
             if 'flip' in kv: cur['flip'] = [int(x) for x in kv['flip'].split('x')]; cur['fps'] = float(kv['fps']); cur['phase'] = float(kv.get('phase', 0))
@@ -146,7 +146,7 @@ def export(key):
         lh = []
         for sh in shapes:
             A = np.array(sh['v']); T = np.array(sh['t'])
-            d = {k: sh[k] for k in ('tex', 'pal', 'scale', 'flip', 'fps', 'phase', 'vscroll', 'pulse', 'clamp', 'bb', 'at', 'dark', 'alpha') if k in sh}
+            d = {k: sh[k] for k in ('nm', 'tex', 'pal', 'scale', 'flip', 'fps', 'phase', 'vscroll', 'pulse', 'clamp', 'bb', 'at', 'dark', 'alpha') if k in sh}
             d.update(n=len(A), nt=len(T), i32=len(A) >= 65536)
             lh.append(d)
             buf.write(pos(A[:, :3] if not sh.get('bb') else A[:, :3] * 0 + (np.array(sh['at']) if sh.get('bb') else 0)).tobytes())

@@ -12,6 +12,7 @@ page = page.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('<'
 page = page.replace('__VIEWER__', (HERE / 'viewer.js').read_text()).replace('__VFX__', (HERE / 'vfx.js').read_text()).replace('__ZOMBIES__', (HERE / 'zombies.js').read_text()).replace('__ACTION__', (HERE / 'action.js').read_text() + '\n' + (HERE / 'tablet.js').read_text() + '\n' + (HERE / 'armour.js').read_text() + '\n' + (HERE / 'flasks.js').read_text()).replace('__UISCREENS__', (HERE / 'uiscreens.js').read_text()).replace('__APP__', (HERE / 'app.js').read_text())
 (out / 'index.html').write_text(page)
 keys = [m['key'] for c in data['classes'] for m in c['cands']] + [w['key'] for w in data['tablet'] if w['key']] + [w['key'] for w in data['wonders']] + ['flask_' + e for e in ('fire', 'frost', 'shock', 'poison', 'sun', 'blood')] + ['tablet']
+keys += ['cls_staff_radiant', 'cls_wand_carian', 'cls_rapier_ss_none']   # (Nov 29: our own models' own art, for the tier ladders - app.js ART_OF)
 FRESH = HERE.parent.parent.parent / 'build' / 'preview' / 'live'   # (re-exported from the game's models now: tools/preview/export_live.py)
 (out / 'live').mkdir(exist_ok=True)
 texs = set()

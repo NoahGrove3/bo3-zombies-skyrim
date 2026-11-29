@@ -116,7 +116,7 @@ document.addEventListener('click', e => {
 function drawNow() {
   const el = $('section[data-s="now"]');
   const L = D.latest || {};
-  el.innerHTML = `<h2 class="sec">Now</h2>
+  el.innerHTML = `<h2 class="sec">To-Do</h2>
 <p class="lead">Only three things here: what the latest update changed, the choices waiting for you, and what to test. Everything you've decided is in History; every feature and the mod stack are in Systems.</p>
 <div class="latest"><span class="lbl">Latest update &middot; build ${esc(L.build || BUILD)} &middot; ${esc(L.when || '')}</span><h3>${esc(L.title || '')}</h3><ul>${(L.changes || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
 <div class="stats" id="nowstats"></div>
@@ -330,7 +330,7 @@ function drawWeapons() {
   const el = $('section[data-s="weapons"]');
   el.innerHTML = `<h2 class="sec">Weapons &amp; effects</h2>
 <p class="lead">The foundation for every weapon and effect. <b>Element kits</b> set how each element looks and sounds, once; each <b>class weapon</b> then gets its four tier looks on the model you picked; the <b>Tablet</b> gets its new lineup. Abilities are built per weapon from its element's kit next.</p>
-<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
+<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
 <div class="finalbar"><span id="finaltxt"></span><button class="btn neutral" id="finalbtn" aria-pressed="false"></button></div>
 <div id="wbody"></div>`;
   $('#wtabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; wTab = b.dataset.w; $$('#wtabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); paintWeapons(true); });
@@ -392,6 +392,8 @@ function paintWeapons(full) {
     if (full) drawWonders(); else paintWonders();
   } else if (wTab === 'kits') {
     if (full) drawKits(); else paintKits();
+  } else if (wTab === 'light') {
+    drawLight();
   } else if (wTab === 'movesets') {
     // (Noah, Nov 28: "let's do the animation keyed by code for all the new weapon types and polish the base Skyrim ones")
     const M = D.movesets, st = { todo: 'To make', doing: 'Being made', review: 'Yours to review', done: 'In the game' };
@@ -405,6 +407,43 @@ ${M.groups.map(([g, rows]) => `<h3 class="sub">${esc(g)}</h3><div class="mvtab">
     box.innerHTML = `<p class="hint">The Test Range: a place in the game where each new effect plays on dummies, one labelled step at a time, so you can record it with NVIDIA. Your clips come from your Videos folder into this page, next to what they show. It comes once the element kits are picked.</p>
 ${(D.clips || []).length ? `<div class="wgrid">${D.clips.map(c => `<div class="clip"><video src="${esc(c.file)}" controls preload="metadata" playsinline></video><div class="wb"><b>${esc(c.title)}</b><p class="muted">${esc(c.when)}</p></div></div>`).join('')}</div>` : '<p class="empty">No clips yet.</p>'}`;
   }
+}
+// ---- (Noah, Nov 29: "I also want to change the Light orb can you give me like 5 previews to choose from for players light source? could
+// be a hip lantern or something else") five lights you carry through the night, each on you from behind at night, lighting the ground
+const LIGHTS = [
+  { id: 'lantern', name: 'Hip Lantern', about: 'An iron lantern hooked to your belt at the left hip: a warm candle flame behind smoked glass that sways with your steps and throws a pool of firelight round your feet. Most like Skyrim.', light: '#ffb45a', at: [43, 67], r: 34 },
+  { id: 'wisp', name: 'Ember Wisp', about: 'A small spirit of embers that floats at your shoulder and slowly circles you, trailing sparks; its light moves with it, so the shadows turn as it goes round.', light: '#ff8a3c', at: [62, 40], r: 34 },
+  { id: 'soul', name: 'Soul Cage', about: 'A little caged soul hung from your right shoulder plate: a cold blue-white light that breathes slowly, ghostly, like the Echo Altar\'s.', light: '#9fd0ff', at: [57, 45], r: 32 },
+  { id: 'rune', name: 'Rune Brand', about: 'A rune burned into the back of your left glove, glowing gold and pulsing faintly with your heartbeat; it lights what\'s in front of your hand.', light: '#ffd36e', at: [36, 63], r: 28 },
+  { id: 'censer', name: 'Shrine Censer', about: 'A small brass censer on a chain at your hip, swinging gently: embers glow through its holes and a thin incense smoke curls up from it.', light: '#ffa24a', at: [56, 66], r: 30 },
+];
+function lightSvg(id) {
+  // (you from behind: hood, cloak over the shoulders, arms, the belt, legs apart)
+  const fig = `<path class="fig" d="M50 27c-3.6 0-6 2.8-6 6.4 0 2.6 1.2 4.6 3 5.6l-6.6 2.6c-3 1.2-4.6 3.6-5.2 7l-2.6 13.4c-.3 1.6.6 2.6 1.8 2.6s1.8-.8 2.1-2.2l2.4-10.6.4 12.4-1.2 4h1.8l-.6 23.8h5.4l2.2-20.6h2l2.2 20.6h5.4l-.6-23.8h1.8l-1.2-4 .4-12.4 2.4 10.6c.3 1.4.9 2.2 2.1 2.2s2.1-1 1.8-2.6l-2.6-13.4c-.6-3.4-2.2-5.8-5.2-7l-6.6-2.6c1.8-1 3-3 3-5.6 0-3.6-2.4-6.4-6-6.4z"/><path d="M41.6 62.4h16.8" stroke="#3a2c20" stroke-width="1.2"/>`;
+  const L = {
+    lantern: `<g class="sway" style="transform-origin:44px 62px" transform="translate(-1,1)"><line x1="44" y1="58" x2="44" y2="62" stroke="#3a2c20" stroke-width=".8"/><rect x="41.6" y="62" width="4.8" height="6.4" rx=".8" fill="#2a2018" stroke="#6a5030" stroke-width=".5"/><rect x="42.4" y="62.8" width="3.2" height="4.8" fill="#ffcf7a" class="flick"/><path d="M41.2 62 h5.6 l-1-1.4 h-3.6z" fill="#3a2c20"/></g>`,
+    wisp: `<g class="orbit" style="transform-origin:50px 46px"><circle cx="62" cy="40" r="1.6" fill="#fff1c8" class="flick"/><circle cx="62" cy="40" r="3.6" fill="#ff8a3c" opacity=".55"/><circle cx="59" cy="42" r=".7" fill="#ffb060"/><circle cx="57" cy="43.4" r=".5" fill="#ff8a3c"/><circle cx="55.4" cy="44.2" r=".35" fill="#c8401c"/></g>`,
+    soul: `<g><line x1="57" y1="41" x2="57" y2="43" stroke="#555" stroke-width=".5"/><path d="M54.8 43h4.4v5.4h-4.4z" fill="none" stroke="#8a8f99" stroke-width=".45"/><path d="M56.3 43v5.4M57.7 43v5.4" stroke="#8a8f99" stroke-width=".3"/><circle cx="57" cy="45.8" r="1.5" fill="#e6f4ff" class="breathe"/></g>`,
+    rune: `<g class="pulse" transform="translate(-5,3)"><circle cx="41" cy="60" r="2.2" fill="none" stroke="#ffd36e" stroke-width=".5"/><path d="M41 58.4v3.2M39.8 59.6l2.4 1.2" stroke="#fff0c0" stroke-width=".45"/></g>`,
+    censer: `<g class="sway2" style="transform-origin:56px 62px" transform="translate(0,1)"><line x1="56" y1="58" x2="56" y2="62.5" stroke="#6a5030" stroke-width=".4"/><circle cx="56" cy="64" r="2" fill="#8a6a30" stroke="#c9a04a" stroke-width=".3"/><circle cx="55.3" cy="63.6" r=".35" fill="#ffb24a" class="flick"/><circle cx="56.7" cy="64.3" r=".35" fill="#ffb24a" class="flick"/><path class="smoke" d="M56 61c-1-2 1-3 0-5s1-3 0-5" fill="none" stroke="rgba(220,210,200,.35)" stroke-width=".6"/></g>`,
+  };
+  return `<svg class="lsvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${fig}${L[id]}</svg>`;
+}
+function drawLight() {
+  clearViews();
+  const box = $('#wbody');
+  box.innerHTML = `<p class="hint">Your light through the night. Today it's the Light Orb over your head; your note asks for something else. Five to choose from, each shown on you from behind on a night in Riverwood, lighting the ground round you as it would in the game. Pick one and it replaces the orb in the next build (it keeps the orb's reach: about 15 m).</p>
+<div class="lgrid">${LIGHTS.map(l => `<article class="wcard lcard" data-lsrc="${l.id}"><div class="lstage" style="--lc:${l.light};--lx:${l.at[0]}%;--ly:${l.at[1]}%;--lr:${l.r}%"><div class="bg" style="background-image:url('frames/night.jpg')"></div><div class="lpool"></div>${lightSvg(l.id)}</div><div class="wb"><h4>${esc(l.name)}</h4><p>${esc(l.about)}</p><div class="row"><button class="btn pass" data-lpick="${l.id}" aria-pressed="false">Pick this light</button></div></div></article>`).join('')}</div>
+<textarea rows="2" id="lnote" placeholder="Anything about your light (optional)" aria-label="Note on your light" style="margin-top:12px"></textarea><span class="saved" id="lsaved"></span>`;
+  box.onclick = async e => { const b = e.target.closest('button[data-lpick]'); if (!b) return; const prev = DB.get('lightsrc', 'pick') || {}; await saveTo('lightsrc', 'pick', { pick: prev.pick === b.dataset.lpick ? '' : b.dataset.lpick, note: $('#lnote').value.slice(0, 2000) }, $('#lsaved')); paintLight(); };
+  box.onchange = async e => { if (e.target.id !== 'lnote') return; const prev = DB.get('lightsrc', 'pick') || {}; await saveTo('lightsrc', 'pick', { pick: prev.pick || '', note: e.target.value.slice(0, 2000) }, $('#lsaved')); };
+  paintLight();
+}
+function paintLight() {
+  const box = $('#wbody'); if (!box || wTab !== 'light') return;
+  const p = DB.get('lightsrc', 'pick') || {};
+  $$('[data-lsrc]', box).forEach(a => { const on = p.pick === a.dataset.lsrc; a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this light'; });
+  const n = $('#lnote'); if (n && document.activeElement !== n) n.value = p.note || '';
 }
 let curCls = null;
 function drawClass(id) {
@@ -431,6 +470,21 @@ function drawClass(id) {
   };
   paintClass(true);
 }
+// (Nov 29) the tier ladder: Base, I, II, III, Legendary - [id, name, what shows, the tier the game counts it as]
+const LADDER = [['b', 'Base', 'The bare model', 0], ['t1', 'Tier I', 'Light in the faces', 1], ['t2', 'Tier II', '+ a line along the edges', 2], ['t3', 'Tier III', 'The whole look', 3], ['t4', 'Legendary', '+ a second look, brighter', 4]];
+// (the art each picked model wears: our own models' own art)
+const ART_OF = { cw_staff: 'cls_staff_radiant', cw_wand: 'cls_wand_carian', cw_rapier: 'cls_rapier_ss_none' };
+// what each class's Legendary lays over its look today (the game's _L arts); none: the look alone, brighter
+const LEG_LAYER = { summoner: 'o3', spellsword: 'o2', alchemist: '', destruction: '' };
+const CUR_LOOK = { summoner: 'o1', spellsword: 'o1', alchemist: 'o3', destruction: 'o1' };
+function ladders(c, picks) {
+  const ids = c.looks.map(l => l.id), cur = picks.ladder || CUR_LOOK[c.id] || ids[0];
+  const lay = look => { const l = picks.ladder === look && picks.layer != null ? picks.layer : LEG_LAYER[c.id]; return l === look ? ids.find(x => x !== look) : l; };
+  const order = [cur].concat(ids.filter(x => x !== cur)).slice(0, 3);
+  return order.map((look, i) => ({ look, layer: lay(look) || '', cur: i === 0 && !picks.ladder }));
+}
+const ladName = (c, L) => (c.looks.find(l => l.id === L.look) || {}).name || L.look;
+function ladAbout(c, L) { const n = id => (c.looks.find(l => l.id === id) || {}).name || id; return L.layer ? `Legendary lays ${n(L.layer)} over it.` : 'Legendary: the whole look, brighter.'; }
 let tierSig = '';
 function paintClass(rebuildTiers) {
   if (!curCls) return;
@@ -439,24 +493,30 @@ function paintClass(rebuildTiers) {
   $$('.wcard[data-key]', box).forEach(a => { const on = p.model === a.dataset.key; a.dataset.picked = String(on); if (a.dataset.ours) a.dataset.oursOn = String(p.model === a.dataset.ours); const b = $('button[data-pick]', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this model'; });
   const ta = $('[data-note="model"]', box); if (document.activeElement !== ta) ta.value = p.note || '';
   const picks = DB.get('tierlook', c.id) || {}, key = p.model;
-  const opts = tierOptions(c, picks), sig = key + '|' + JSON.stringify(opts);
   const tiers = $('#tiers', box);
   if (!key) { tiers.innerHTML = `<h3 class="sub">2. Its look at each tier</h3><p class="empty">Pick the model first: its tier looks show here, on it.</p>`; tierSig = ''; return; }
+  const art = ART_OF[key] || key, lads = ladders(c, picks), sig = art + '|' + JSON.stringify(lads);
   if (sig !== tierSig) {
     tierSig = sig;
     VIEWS.filter(v => v.cv.closest('#tiers')).forEach(v => { GL.remove(v); VIEWS.splice(VIEWS.indexOf(v), 1); });
-    tiers.innerHTML = `<h3 class="sub">2. Its look at each tier</h3><p class="hint">On the ${esc((c.cands.find(m => m.key === key) || {}).name || 'model')}. Each tier's options build on your pick for the tier before it.</p>`
-      + TIERS.map(([t, tn, g]) => `<div class="tierrow" data-t="${t}"><div class="classhead"><h4 style="font-size:18px">${tn}</h4><span>${t === 't1' ? 'Faint: the look just waking' : t === 't2' ? 'A glowing edge' : t === 't3' ? 'Full: the whole look' : 'All of it, plus a second look'}</span></div>
-<div class="wgrid">${opts[t].map(o => `<article class="wcard" data-opt="${optKey(o)}"><canvas aria-label="${esc(lookName(c, o))} at ${tn}, turning model"></canvas><div class="wb"><h4>${esc(lookName(c, o))}</h4>
-<p>${esc(o.layer ? 'Your Tier III look with this one layered over it.' : o.blaze ? 'Your Tier III look at its brightest.' : (c.looks.find(l => l.id === o.look) || {}).desc || '')}</p>
-<div class="row"><button class="btn pass" data-tier="${t}" data-opt="${optKey(o)}" data-o='${esc(JSON.stringify(o))}' aria-pressed="false">Pick for ${tn}</button></div></div></article>`).join('')}</div></div>`).join('')
+    tiers.innerHTML = `<h3 class="sub">2. Its look at each tier</h3><p class="hint">(Your note, Nov 29: less busy, and a bigger difference from one tier to the next.) Each tier now shows more of one look's own parts, so you can tell them apart at a glance: <b>Base</b> the bare model; <b>Tier I</b> only a soft light in the steel's faces; <b>Tier II</b> and one clean line of light along the edges; <b>Tier III</b> the whole look; <b>Legendary</b> the whole look with a second laid over it, brighter. Pick the row you want - the game shows exactly these parts at each tier.</p>`
+      + lads.map((L, i) => `<div class="ladder" data-lad="${i}"><div class="classhead"><h4 style="font-size:18px">${esc(ladName(c, L))}</h4><span>${esc(ladAbout(c, L))}</span></div>
+<div class="ladrow">${LADDER.map(([t, tn, tsub]) => `<figure class="ladcell"><canvas aria-label="${esc(ladName(c, L))} at ${tn}, turning"></canvas><figcaption><b>${tn}</b><span>${tsub}</span></figcaption></figure>`).join('')}</div>
+<div class="row"><button class="btn pass" data-ladder="${i}" aria-pressed="false">Use this look</button>${L.cur ? '<span class="lbl">&nbsp;Your look today, redesigned</span>' : ''}</div></div>`).join('')
       + `<textarea rows="2" data-note="tiers" placeholder="Anything about the tier looks (optional)" aria-label="Note on the tier looks" style="margin-top:12px"></textarea><span class="saved" data-sv="tiers"></span><div id="abil"></div>`;
-    for (const [t, , g] of TIERS) $$(`.tierrow[data-t="${t}"] .wcard`, tiers).forEach((a, i) => { const o = opts[t][i];
-      view3d($('canvas', a), key, { look: o.look, gain: o.blaze ? 1.6 : g, layer: o.layer || null, layerGain: 0.75, spin: true }); });
-    drawAbil(c, key, (picks.t3 && picks.t3.look) || 'o1');
+    lads.forEach((L, i) => $$(`.ladder[data-lad="${i}"] canvas`, tiers).forEach((cv, k) => {
+      const t = LADDER[k][3], v = view3d(cv, art, { look: L.look, gain: t === 4 && !L.layer ? 1.6 : t === 4 ? 1.35 : 1, vol: false, spin: true });
+      if (!v) return;
+      const apply = () => { tierParts(v.fx, t); if (t === 4 && L.layer) { v.layer(L.layer, 0.8); tierParts(v.fx2, 4); } };
+      const wait = setInterval(() => { if (v.fx) { clearInterval(wait); apply(); } }, 120);
+    }));
+    tiers.onclick = async e => { const b = e.target.closest('button[data-ladder]'); if (!b) return; const L = lads[+b.dataset.ladder], prev = DB.get('tierlook', c.id) || {};
+      const on = prev.ladder === L.look && (prev.layer || '') === (L.layer || '');
+      await saveTo('tierlook', c.id, { ladder: on ? '' : L.look, layer: on ? '' : (L.layer || ''), note: prev.note || '' }, $('[data-sv="tiers"]', tiers)); paintClass(); };
+    drawAbil(c, key, picks.ladder || lads[0].look);
   }
   paintAbil(c);
-  for (const [t] of TIERS) $$(`.tierrow[data-t="${t}"] .wcard`, tiers).forEach(a => { const on = !!(picks[t] && optKey(picks[t]) === a.dataset.opt); a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); });
+  $$('.ladder', tiers).forEach(a => { const L = lads[+a.dataset.lad], on = picks.ladder === L.look && (picks.layer || '') === (L.layer || ''); a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Use this look'; });
   const tn = $('[data-note="tiers"]', tiers); if (tn && document.activeElement !== tn) tn.value = picks.note || '';
 }
 
@@ -992,7 +1052,7 @@ function drawHistory() {
   const sysName = id => SYS[id] ? SYS[id].name : id;
   const dropped = D.modstack.groups.flatMap(([g, rows]) => rows.filter(r => r[4] === 'drop').map(r => ({ g, r })));
   el.innerHTML = `<h2 class="sec">History</h2>
-<p class="lead">The record of the whole mod: every decision, every pick and note and what was done with it, every feature that was remade or taken out, every mod taken out, and every build. Nothing here is current; Now and Systems are.</p>
+<p class="lead">The record of the whole mod: every decision, every pick and note and what was done with it, every feature that was remade or taken out, every mod taken out, and every build. Nothing here is current; To-Do and Systems are.</p>
 <div class="stats" id="hstats"></div>
 <nav class="jumpnav">${parts.map(([id, n, k]) => `<a href="#history" data-j="${id}">${esc(n)} <span class="lbl">${k}</span></a>`).join('')}</nav>
 <h3 class="sub" id="h-dec">Decisions you've made</h3><p class="hint">Every answer you've given - in the doc or in chat - and what was done with it, newest first.</p>
@@ -1059,6 +1119,7 @@ DB.watch('tablet', () => { if (drawn.weapons && wTab === 'tablet') paintTablet()
 DB.watch('tabrar', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
 DB.watch('tabroll', () => { if (drawn.weapons && wTab === 'tablet') paintTablet(); });
 DB.watch('lore', () => paintLore());
+DB.watch('lightsrc', () => { if (drawn.weapons && wTab === 'light') paintLight(); });
 DB.watch('flasks', () => { if (drawn.weapons && wTab === 'flasks') paintFlasks(); });
 DB.watch('armourlook', () => { if (drawn.weapons && wTab === 'armour') paintArmour(); });
 DB.watch('wonders', () => { if (drawn.weapons && wTab === 'wonders') paintWonders(); });

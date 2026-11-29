@@ -30,7 +30,7 @@ GS = 'weapons/daedric/daedricgreatsword.nif'
 AXE = 'weapons/ebony/ebonybattleaxe.nif'
 
 TITLES = {'rapier': ("The Spellsword's Daedric Rapier", 'WeaponSword', "Built from Skyrim's Daedric Greatsword: a one-hand grip, its guard drawn in, the blade narrowed and drawn out (ours)"),
-          'wand': ("The Battle-mage's Daedric Wand", 'WeaponStaff', "Built from Skyrim's Daedric Greatsword: its grip, its guard as the crown, the blade's point (ours)"),
+          'wand': ("The Battle-mage's Elder Wand", 'WeaponStaff', "Your note (Nov 29): like the Elder Wand - dark knotted wood from Skyrim's Dragon Priest staff, a run of knots up its length, a carved bulb for a pommel, a fine point (ours)"),
           'staff': ("The Summoner's Ebony Quarterstaff", 'WeaponBack', "Built from Skyrim's Ebony Battleaxe: its haft drawn out, its pommel capping both ends (ours)"),
           'frostmourn': ("Frostmourn Rapier", 'WeaponSword', "The Tablet's: built from Skyrim's Silver Greatsword - a one-hand grip, the blade narrowed and drawn out (ours)"),
           'wyrmspine': ("Wyrmspine", 'WeaponBack', "The Tablet's pike: the Dragonbone Battleaxe's haft drawn out, the Dragonbone Greatsword's guard as its collar and its point as the spearhead (ours)"),
@@ -163,6 +163,33 @@ def wand():
     return parts
 
 
+def elderwand():
+    """(Noah, Nov 29: "Give me a new more improved wand model ... OURS just looks like a cool dagger not a magical wand. Can you make it
+    look like the Elder Wand") a long wand of dark knotted wood: the Dragon Priest staff's own wooden shaft (its foot the wand's pommel,
+    its head left off), drawn in to a wand's length and thickness, tapering to a fine point, with the Elder Wand's run of knots - a
+    swelling every few inches up its length, larger near the grip - and a carved bulb for a pommel"""
+    out = []
+    Y0, Y1, W0, W1 = -69.6, 8.0, -16.0, 40.0          # (the staff's shaft, and where it lies on the wand)
+    KNOTS = [(-11.0, 1.7, 1.0), (-5.5, 1.5, 0.9), (1.0, 1.6, 1.0), (8.0, 1.5, 0.9), (15.0, 1.45, 0.85), (22.0, 1.4, 0.8), (29.0, 1.35, 0.75), (35.0, 1.3, 0.7)]   # (y, swelling, width)
+    for sh in load('weapons/dragonpriest/dragonprieststaff.nif'):
+        k = SC.keep(sh, sh['V'][:, 1] <= Y1)
+        if k is None: continue
+        k = SC.subdivide(k, 1.2)
+        P = k['V'].copy()
+        y = W0 + (P[:, 1] - Y0) * (W1 - W0) / (Y1 - Y0)
+        u = (y - W0) / (W1 - W0)
+        R = 1.0 - 0.7 * u ** 1.2                            # (the radius it should have: thick at the grip, a fine point at the tip)
+        for ky, sw, wd in KNOTS: R = R * (1.0 + (sw - 1.0) * np.exp(-((y - ky) / wd) ** 2))
+        R *= 1.0 + 0.8 * np.exp(-((y - (W0 + 1.2)) / 1.5) ** 2)   # (the pommel's bulb)
+        # the shaft's own thickness evened out (its flare under the head taken away), its bark's bumps kept
+        ro = np.hypot(P[:, 0], P[:, 2]); bins = np.round(P[:, 1] / 3.0)
+        ref = np.array([ro[bins == b_].max() for b_ in bins]) + 1e-6
+        k_ = R / ref
+        P[:, 0] *= k_; P[:, 2] *= k_; P[:, 1] = y
+        out.append(dict(k, V=P, role='Wand'))
+    return out
+
+
 def staff():
     """the axe's haft as it stands (its head taken off): a pommel spike, a plain shaft, bound rings, an ornate collar and a
     spike at the top. The collar and its spike are each end's head (the top one as it is, the foot's turned end over end),
@@ -204,7 +231,7 @@ def staff():
     return out
 
 
-BUILD = {'rapier': rapier, 'wand': wand, 'staff': staff, 'frostmourn': frostmourn, 'wyrmspine': pike, 'soulcaller': soulcaller,
+BUILD = {'rapier': rapier, 'wand': elderwand, 'staff': staff, 'frostmourn': frostmourn, 'wyrmspine': pike, 'soulcaller': soulcaller,
          'hip_silver': lambda: hipblade('weapons/silver/silvergreatsword.nif', 12.0), 'hip_daedric': lambda: hipblade(GS, 16.0),
          'hip_nordic': lambda: hipblade('weapons/draugr/draugrgreatsword.nif', 14.0), 'hip_stahlrim': lambda: hipblade('dlc01/weapons/dragonbone/greatsword.nif', 14.0)}
 
