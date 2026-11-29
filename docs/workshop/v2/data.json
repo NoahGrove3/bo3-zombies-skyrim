@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "d027ec3",
+  "sha": "f33bb91",
   "date": "2026-11-29",
-  "label": "A hand on the Echo Altar frees the city; the Storm dimmer, its colour climbing to the rarity rolled; the Dragonborn Cloak; the class weapons' cards; your tier looks with every edge glow round",
-  "extra": "On top of 75c6d96 (the UI, co-op, the Storm, the Elder Wand)"
+  "label": "Your new class moves; Shadowflame and Sunfire as real fire; solid, less shiny models; the cork flame on every flask; the Spellsword dark blue; Press Any Key To Continue; map icons once discovered; your Tablet picks for the Gravebell, Wyrmspine and Eclipse",
+  "extra": "On top of d027ec3 (the altar's hand, the Storm, the Dragonborn Cloak)"
  },
  "systems": [
   {
@@ -2817,7 +2817,7 @@
  ],
  "latest": {
   "build": "f33bb91",
-  "when": "Nov 29, early morning",
+  "when": "Nov 29, installed on your PC",
   "title": "Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword",
   "changes": [
    "Your move picks built: Black Pyre and Essence Distillation (Alchemist), Seeker Motes every 0.75 s with two bolts, Forking Beam and the Arcane Familiar (Destruction), Spell Aegis (Spellsword), Radiant Orbit (Summoner).",
@@ -3365,6 +3365,7 @@
   }
  ],
  "installs": {
+  "f33bb91": "2026-11-29 04:32",
   "d027ec3": "2026-11-29 02:25",
   "75c6d96": "2026-11-29 00:05",
   "06f33da": "2026-11-28 23:30",

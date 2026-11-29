@@ -14,8 +14,8 @@ import json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 
-INSTALLED = {'sha': 'd027ec3', 'date': '2026-11-29', 'label': 'A hand on the Echo Altar frees the city; the Storm dimmer, its colour climbing to the rarity rolled; the Dragonborn Cloak; the class weapons\' cards; your tier looks with every edge glow round',
-            'extra': 'On top of 75c6d96 (the UI, co-op, the Storm, the Elder Wand)'}
+INSTALLED = {'sha': 'f33bb91', 'date': '2026-11-29', 'label': 'Your new class moves; Shadowflame and Sunfire as real fire; solid, less shiny models; the cork flame on every flask; the Spellsword dark blue; Press Any Key To Continue; map icons once discovered; your Tablet picks for the Gravebell, Wyrmspine and Eclipse',
+            'extra': 'On top of d027ec3 (the altar\'s hand, the Storm, the Dragonborn Cloak)'}
 
 # ------------------------------------------------------------------------------------------------ the systems (categories)
 SYSTEMS = [   # (Noah, Nov 28: "organize the testing by category so the tests at the top are as close to the start of the game like the menu tests
@@ -509,7 +509,7 @@ WAITING = [
     dict(tab='weapons', sub='classes', where='Weapons > Class weapons, tier looks', what='The new real fire, and a sixth Destruction look', about='Shadowflame and Sunfire are real fire now; the Elemental Trinity is there to pick for the wand.'),
     dict(tab='ui', sub='screens', where='In-game UI > Every screen', what='The stat bars: three designs', about='Health, magicka and stamina with the shout in the same box. Pick one.'),
 ]
-LATEST = dict(build=NB8, when='Nov 29, early morning', title='Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword', changes=[
+LATEST = dict(build=NB8, when='Nov 29, installed on your PC', title='Your doc notes: the new class moves, real fire, solid models, dark blue Spellsword', changes=[
     'Your move picks built: Black Pyre and Essence Distillation (Alchemist), Seeker Motes every 0.75 s with two bolts, Forking Beam and the Arcane Familiar (Destruction), Spell Aegis (Spellsword), Radiant Orbit (Summoner).',
     'Shadowflame and Sunfire are real fire now - Skyrim\'s filmed flames, violet and gold - in the game and the doc; the Carian Wand has a sixth look to pick, fire, frost and lightning together.',
     'Every model of ours closed solid and less shiny; every flask with the cork flame.',
@@ -1513,7 +1513,7 @@ def builds():
     return out
 
 INSTALLS = {   # (each build installed on Noah's PC, and when)
-    'd027ec3': '2026-11-29 02:25', '75c6d96': '2026-11-29 00:05', '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
+    'f33bb91': '2026-11-29 04:32', 'd027ec3': '2026-11-29 02:25', '75c6d96': '2026-11-29 00:05', '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
     '3edd0b7': '2026-11-27 03:20',
     '3938d82': '2026-11-27 01:10',
     'f696bbb': '2026-11-26 20:00', '15cfd57': '2026-11-26 17:20', 'a4584e6': '2026-11-26 15:01', '5865977': '2026-11-26 01:30',
