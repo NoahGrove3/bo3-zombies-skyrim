@@ -1,9 +1,11 @@
 // ================================================================ each class's own moves (Noah, Nov 27 workshop: "Own moves, like the Tablet" -
 // a Light, a Heavy and a Special that class alone has, the tiers making them stronger; his picks, Nov 27 final):
-//   Summoner     Radiant Strike / Pillar of Dawn / Ancestor's Guard          (holy)
-//   Destruction  Glintstone Bolt (tap) / Arcane Ray (hold, costs magicka) / Starfall   (arcane)
-//   Alchemist    Reaping Arc / Shadowfire Eruption / Philosopher's Edge       (shadowfire)
-//   Spellsword   Spellthrust / Spell Pillar / Elemental Wake                  (the spell in the other hand)
+//   Summoner     Radiant Strike / Pillar of Dawn / Radiant Orbit             (holy)
+//   Destruction  Seeker Motes (tap) / Forking Beam (hold, costs magicka) / Arcane Familiar   (arcane)
+//   Alchemist    Reaping Arc / Black Pyre / Essence Distillation              (shadowfire)
+//   Spellsword   Spellthrust / Spell Pillar / Spell Aegis                     (the spell in the other hand)
+// (his picks of Nov 29, from six designs per tier, each in the weapon's own element; Seeker Motes "cast time .75" - one tap every
+// 0.75 s, two homing bolts)
 // (included in Classes.cpp's unnamed namespace, after the Soulcaller's: it uses its spectral look)
 // (Noah, Nov 27 test of 3edd0b7: "it all works from base tier when it should be unlocked as it's fully upgraded" - his pick, "Light I,
 // Heavy II, Special III") each move waits for its tier: the base weapon is plain, Tier I adds the Light, Tier II the Heavy, Tier III the
@@ -23,8 +25,10 @@ RE::NiPoint3 MoveFwd(RE::PlayerCharacter* a_p)
 	return { std::sin(z), std::cos(z), 0.0f };
 }
 int g_moveKills[4]{};          // kills toward each class's Special
-bool g_philArmed = false;       // (Philosopher's Edge) the next kill transmutes
-int g_glintBolts = 0;           // (Starfall) glintstone bolts loosed
+bool g_distillArmed = false;    // (Essence Distillation) 25 kills drawn in: the next heavy is the great eruption
+float g_familiarT = 0.0f;       // (Arcane Familiar) seconds left with the wisp beside you
+struct AegisState { int took = 0; float cool = 0; };
+AegisState g_aegis;             // (Spell Aegis) blows the shield has taken, and its rest after it bursts
 std::unordered_map<RE::FormID, int> g_reapStacks;   // (Reaping Arc) how many sweeps have caught each one (its burn stacks)
 
 // ---- the Spellsword's element: the spell in its other hand (0 fire 1 frost 2 shock 3 sun 4 arcane/blood), its burst and its pillar
@@ -105,59 +109,26 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 	const float pw = MovePw(a_src);
 	const RE::NiPoint3 at = a_dying->GetPosition();
 	if (cls == 2) {
-		// Philosopher's Edge: every 10th kill transmutes - the next of the dead you kill bursts into Cursed Essence and shadowfire
-		if (g_philArmed) {
-			g_philArmed = false;
-			Gun::BakedAt("spikes_shadowfire", at, Gun::kBakedScale * 0.8f);
-			Gun::BlastSound("fireball", at, 0.8f);
-			Gun::AreaHurt(at, 280.0f, 0.5f * pw, "");
-			for (auto* f : NearFoes(at, 280.0f, 16)) Shadowburn(f, std::clamp(Kit::TierOfWeapon(a_src), 0, 3));
-			const int bonus = static_cast<int>(150.0f * Director::KillEssenceScale());
-			Points::Add(bonus);
-			Hud::Essence(at + RE::NiPoint3{ 0, 0, 140.0f });
-			logger::info("moves: Philosopher's Edge - a kill transmuted (+{} essence)", bonus);
-		} else if (++g_moveKills[2] >= 10) {
-			g_moveKills[2] = 0, g_philArmed = true;
-			Hud::Hint("Philosopher's Edge: your next kill transmutes", 2.0f);
-		}
-	} else if (cls == 3) {
-		// Elemental Wake: a kill leaves a patch of your element on the ground that burns, freezes or shocks the dead that cross it
-		const int el = SsEl();
-		static constexpr int kPool[5] = { 0, 1, 2, 4, 5 };   // (Gun::Puddle: fire frost shock acid sun blood)
-		Gun::Puddle(kPool[el], at, 0.8f, 4.0f);
-		for (int i = 1; i <= 4; ++i) {
-			Tasks::Later(static_cast<float>(i), [at, el, pw] {
-				Gun::AreaHurt(at, 170.0f, 0.06f * pw, "");
-				for (auto* f : NearFoes(at, 170.0f, 8)) SsTouch(f, el, pw * 0.5f, false);
-			});
-		}
-	} else if (cls == 0) {
-		// Ancestor's Guard: every 20 kills a spectral warrior rises out of a pillar of light where the 20th fell and fights
-		// beside you for 12 s (the fallen one's own body, a ghost of light)
-		if (++g_moveKills[0] >= 20) {
-			g_moveKills[0] = 0;
-			auto* base = a_dying->GetActorBase();
-			if (base && base->IsDynamicForm()) {
-				base = nullptr;
-				if (auto* lc = a_dying->extraList.GetByType<RE::ExtraLeveledCreature>()) {
-					for (auto* b : { lc->originalBase, lc->templateBase }) if (auto* n = b ? b->As<RE::TESNPC>() : nullptr; n && !n->IsDynamicForm()) { base = n; break; }
-				}
+		// Essence Distillation (his pick, Nov 29): each kill drips Cursed Essence into the blade; at 25, your next heavy is a giant
+		// shadowfire eruption
+		if (!g_distillArmed) {
+			Gun::Motes(9, at + RE::NiPoint3{ 0, 0, 60.0f }, 0.25f, 0.8f);
+			if (++g_moveKills[2] >= 25) {
+				g_moveKills[2] = 0, g_distillArmed = true;
+				Hud::Hint("Essence Distillation: your next heavy erupts", 2.5f);
+				logger::info("moves: Essence Distillation - 25 kills drawn in, the next heavy erupts");
 			}
-			if (!base) return;
-			Gun::SkyBeam(at, 1.4f, true);
-			const float hp = MoveWhole() * 2.5f * pw;
-			Tasks::Later(0.55f, [base, at, hp, h = a_dying->GetHandle()] {
-				auto* pc = RE::PlayerCharacter::GetSingleton();
-				if (!pc || pc->IsDead()) return;
-				if (auto* a = RaiseAlly(pc, base, at, 12.0f, hp, 2)) {
-					SoulLook(a, 12.0f);
-					a->SetAlpha(0.55f);
-					if (auto d = h.get()) d->Disable();   // (the body it rose from is gone)
-					logger::info("moves: Ancestor's Guard - a spectral warrior rises for 12 s");
-				}
-			});
+		}
+	} else if (cls == 1) {
+		// Arcane Familiar (his pick, Nov 29): every 25 kills an arcane wisp joins you for 15 s and looses a mote with every tap of yours
+		if (g_familiarT <= 0.0f && ++g_moveKills[1] >= 25) {
+			g_moveKills[1] = 0, g_familiarT = 15.0f;
+			Hud::Hint("Arcane Familiar", 1.5f);
+			Gun::BakedAt("impact_arcane", p->GetPosition() + RE::NiPoint3{ 0, 0, 90.0f });
+			logger::info("moves: Arcane Familiar - a wisp joins you for 15 s");
 		}
 	}
+	(void)pw;
 }
 
 // ---- a swing (hit or miss): the Alchemist's sweep, and each class's Heavy
@@ -201,15 +172,36 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	if (!a_power) return;
 	if (t < kHeavyTier) return;
 	if (a_cls == 2) {
-		// Shadowfire Eruption: the blade driven into the ground - geysers of shadowfire burst up in a ring round you
-		const float r = 230.0f * AscSize(AscOf(a_w));
-		Gun::BlastSound("fireball", me, 0.9f);
-		// (his pick, the preview's burst: spikes) the eruption as the workshop plays it, its ring of geysers the reach of the blow
-		Gun::BakedAt("spikes_shadowfire", me, (r + 60.0f) / 135.0f);
-		Tasks::Later(0.25f, [me, r, pw, t] {
-			Gun::AreaHurt(me, r + 120.0f, 0.45f * pw, "");
-			for (auto* f : NearFoes(me, r + 120.0f, 20)) { Shadowburn(f, t); Gun::Knock(f, 0.6f); }
-		});
+		if (g_distillArmed) {
+			// (Essence Distillation, drawn in) the great eruption: geysers of shadowfire round you, twice the reach of a heavy
+			g_distillArmed = false;
+			const float r = 420.0f * AscSize(AscOf(a_w));
+			Gun::BlastSound("fireball", me, 1.0f);
+			Gun::BakedAt("spikes_shadowfire", me, (r + 60.0f) / 135.0f);
+			Tasks::Later(0.25f, [me, r, pw, t] {
+				Gun::AreaHurt(me, r, 0.9f * pw, "");
+				for (auto* f : NearFoes(me, r, 30)) { Shadowburn(f, t); Gun::Knock(f, 0.9f); }
+			});
+			logger::info("moves: Essence Distillation - the great eruption");
+			return;
+		}
+		// Black Pyre (his pick, Nov 29): the scythe dragged across the ground - a wall of shadowfire rises in front of you for 5 s,
+		// and the dead burn walking through it (the preview's spikes along it, then its fire held on the ground)
+		const RE::NiPoint3 c = me + fwd * 220.0f, side{ fwd.y, -fwd.x, 0.0f };
+		const float half = 230.0f * AscSize(AscOf(a_w));
+		Gun::BlastSound("fireball", c, 0.8f);
+		for (int i = -2; i <= 2; ++i) Gun::BakedAt("spikes_shadowfire", c + side * (half * 0.45f * static_cast<float>(i)), 0.55f, 0.05f * static_cast<float>(i + 2));
+		for (int k = 0; k < 5; ++k) {
+			Tasks::Later(0.3f + static_cast<float>(k), [c, side, half, pw, t] {
+				for (int i = -2; i <= 2; ++i) Gun::BakedAt("mist_shadowfire", c + side * (half * 0.45f * static_cast<float>(i)), 0.55f);
+				for (auto* f : NearFoes(c, half + 60.0f, 24)) {
+					const RE::NiPoint3 d = f->GetPosition() - c;
+					if (std::abs(d.x * side.x + d.y * side.y) > half || std::abs(d.x * side.y - d.y * side.x) > 90.0f) continue;   // (on the wall)
+					Shadowburn(f, t);
+					Gun::AreaHurt(f->GetPosition(), 1.0f, 0.08f * pw, "");
+				}
+			});
+		}
 		return;
 	}
 	if (a_cls == 3) {
@@ -253,9 +245,9 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	}
 }
 
-// ---- Destruction's wand: a tap looses a glintstone bolt (0.5 s between), a hold channels the Arcane Ray (it costs magicka),
-// and every 25th bolt Starfall rains twelve great bolts in front of you
-void Starfall(RE::PlayerCharacter* a_p, float a_pw)
+// ---- Destruction's wand: a tap looses its Seeker Motes (0.75 s between), a hold channels the Forking Beam (it costs magicka)
+// (Starfall: no longer picked)
+[[maybe_unused]] void Starfall(RE::PlayerCharacter* a_p, float a_pw)
 {
 	const RE::NiPoint3 c = a_p->GetPosition() + MoveFwd(a_p) * 650.0f;
 	static std::mt19937 rng{ std::random_device{}() };
@@ -274,34 +266,45 @@ void Starfall(RE::PlayerCharacter* a_p, float a_pw)
 		});
 	}
 }
+// (Seeker Motes, his pick, Nov 29) a tap looses two small motes of magicka that loop out and each seek a different one of the dead
+// (one tap every 0.75 s); the Arcane Familiar, beside you, looses a third
+void SeekerMote(const RE::NiPoint3& a_from, RE::Actor* a_to, const RE::NiPoint3& a_dir, float a_side, float a_share)
+{
+	RE::NiPoint3 side{ a_dir.y, -a_dir.x, 0.0f };
+	if (side.Length() > 1e-3f) side.Unitize();
+	const RE::NiPoint3 vel = a_dir * 950.0f + side * (a_side * 520.0f) + RE::NiPoint3{ 0, 0, 160.0f };
+	Gun::Lob(ArcModel(1), a_from, vel, 0.55f, [a_share](const RE::NiPoint3& hit) {
+		Gun::BakedAt("impact_arcane", hit, Gun::kBakedScale * 0.7f);
+		Gun::AreaHurt(hit, 70.0f, a_share, "");
+	}, 0.0f, 0.0f);
+	if (a_to) Gun::LobChaseLast(a_to);
+}
 void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
-	const float pw = MovePw(a_w);
 	const RE::NiPoint3 from = WandTip(a_p);
-	RE::NiPoint3 dir = Gun::SwingDir();
-	// it bends a little toward the nearest of the dead near your aim (within about 20 degrees)
-	{
-		float best = 0.94f;
-		for (auto* f : NearFoes(from + dir * 900.0f, 900.0f, 16)) {
-			RE::NiPoint3 to = f->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f } - from;
-			const float len = to.Length();
-			if (len < 1.0f || len > 2200.0f) continue;
-			to /= len;
-			const float d = to.Dot(dir);
-			if (d > best) best = d, dir = to;
-		}
+	const RE::NiPoint3 dir = Gun::SwingDir();
+	// the dead nearest your aim, two different ones (the second the next nearest)
+	std::vector<std::pair<float, RE::Actor*>> near;
+	for (auto* f : NearFoes(from + dir * 900.0f, 1100.0f, 24)) {
+		RE::NiPoint3 to = f->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f } - from;
+		const float len = to.Length();
+		if (len < 1.0f || len > 2400.0f) continue;
+		const float d = to.Dot(dir) / len;
+		if (d < 0.5f) continue;   // (in front, within about 60 degrees)
+		near.push_back({ len * (2.0f - d), f });
 	}
-	Gun::SlashSpec sl;
-	sl.model = ArcModel(1);
-	sl.from = from, sl.dir = dir, sl.roll = Gun::SwingRoll(dir);
-	sl.range = 1800.0f, sl.bolt = true, sl.speed = 1500.0f, sl.keepFrom = true, sl.stopOnHit = true;
-	sl.scale = 1.1f + 0.12f * std::clamp(Kit::TierOfWeapon(a_w), 0, 3);
-	sl.share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 1.2f;
-	sl.flingKill = 14.0f, sl.shatter = 0.5f;
-	Gun::Slash(sl);
+	std::sort(near.begin(), near.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.75f;
+	RE::Actor* a0 = near.size() > 0 ? near[0].second : nullptr;
+	RE::Actor* a1 = near.size() > 1 ? near[1].second : a0;
+	SeekerMote(from, a0, dir, -1.0f, share);
+	if (MoveTier(a_w) >= kLightTier) SeekerMote(from, a1, dir, 1.0f, share);   // (the base wand looses one; Tier I, the pair)
+	if (g_familiarT > 0.0f) {
+		RE::Actor* a2 = near.size() > 2 ? near[2].second : a0;
+		SeekerMote(a_p->GetPosition() + RE::NiPoint3{ 0, 0, 150.0f }, a2, dir, 0.0f, share);
+	}
 	WandKick(0);
 	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.8f);
-	if (MoveTier(a_w) >= kSpecialTier && ++g_glintBolts >= 25) { g_glintBolts = 0; Starfall(a_p, pw); }
 }
 struct RayState { bool on = false; float t = 0, hurt = 0; };
 RayState g_ray;
@@ -337,8 +340,18 @@ void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt)
 	if ((g_ray.hurt -= a_dt) <= 0.0f) {
 		g_ray.hurt = 0.2f;
 		const float pw = MovePw(a_w);
-		for (auto* f : Gun::LineHurt(from, to, 50.0f + 40.0f * grow, (0.05f + 0.06f * grow) * pw)) Gun::Knock(f, 0.15f);
+		auto struck = Gun::LineHurt(from, to, 50.0f + 40.0f * grow, (0.05f + 0.06f * grow) * pw);
+		for (auto* f : struck) Gun::Knock(f, 0.15f);
 		Gun::ElemBurst(6, to, 0.25f + 0.25f * grow, 0.0f, 0.3f);
+		// (Forking Beam, his pick, Nov 29) where it holds, it forks to two more of the dead near that one
+		const RE::NiPoint3 hub = struck.empty() ? to : struck.front()->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f };
+		int forks = 0;
+		for (auto* f : NearFoes(hub, 420.0f, 8)) {
+			if (std::find(struck.begin(), struck.end(), f) != struck.end()) continue;
+			Gun::LightningArc(hub, f->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 0.0f);
+			Gun::AreaHurt(f->GetPosition(), 40.0f, (0.035f + 0.04f * grow) * pw, "");
+			if (++forks >= 2) break;
+		}
 	}
 }
 
@@ -358,4 +371,53 @@ void MutagenStrike(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		const float share = 0.35f * UpgradeMult(kWonderUps) * (0.7f + 0.3f * Arcana::Power());
 		FlaskBlast(el, kWonderUps, at, 0.8f, share, 200.0f);   // (its burst, ring, sound and blow)
 	});
+}
+
+// ---- (Spell Aegis, his pick, Nov 29) block with the rapier and your element forms a shield: it takes the blows from the front, and
+// at the 4th it breaks, bursting outward - your element on every one of the dead round you - then rests 6 s. Returns how much of the
+// blow gets through (-1: not the aegis's)
+float AegisBlock(RE::Actor* a_by)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	auto* w = p ? p->GetEquippedObject(false) : nullptr;
+	if (!p || !w || SwordClass(w) != 3 || MoveTier(w) < kSpecialTier || g_aegis.cool > 0.0f) return -1.0f;
+	const int el = SsEl();
+	static constexpr const char* kImp[5] = { "impact_fire", "impact_frost", "impact_shock", "impact_holy", "impact_arcane" };
+	const RE::NiPoint3 me = p->GetPosition();
+	Gun::BakedAt(kImp[el], me + MoveFwd(p) * 50.0f + RE::NiPoint3{ 0, 0, 30.0f }, Gun::kBakedScale * 0.8f);
+	if (++g_aegis.took >= 4) {
+		g_aegis = {}, g_aegis.cool = 6.0f;
+		static constexpr const char* kNova[5] = { "nova_fire", "nova_frost", "nova_shock", "nova_holy", "nova_arcane" };
+		Gun::BakedAt(kNova[el], me);
+		static constexpr const char* kSnd[5] = { "fireball", "frost", "runeshock", "lightmassive", "shockmass" };
+		Gun::BlastSound(kSnd[el], me, 0.9f);
+		const float pw = MovePw(w);
+		Gun::AreaHurt(me, 320.0f, 0.35f * pw, "");
+		for (auto* f : NearFoes(me, 320.0f, 16)) { SsTouch(f, el, pw, false); Gun::Knock(f, 0.7f); }
+		logger::info("moves: Spell Aegis - broke, burst");
+	}
+	(void)a_by;
+	return 0.0f;
+}
+// each frame: the Aegis's rest, the Familiar's time and wisp, and the Summoner's Radiant Orbit (his pick, Nov 29: three orbs of light
+// circle you and strike the dead that come close - the staff drawn, from Tier III)
+void MovesTick(float a_dt)
+{
+	g_aegis.cool = std::max(0.0f, g_aegis.cool - a_dt);
+	if (g_familiarT > 0.0f) g_familiarT = std::max(0.0f, g_familiarT - a_dt);
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	auto* w = p ? p->GetEquippedObject(false) : nullptr;
+	const bool drawn = p && p->AsActorState()->IsWeaponDrawn();
+	const int cls = w ? SwordClass(w) : -1;
+	if (drawn && cls == 0 && MoveTier(w) >= kSpecialTier) {
+		const float pw = MovePw(w);
+		Gun::Halo(3, "CurseOfAlduin\\fx\\lightorb.nif", 0.32f, 2.4f, [pw](RE::Actor* a) {
+			if (!a || a->IsDead()) return;
+			Gun::BakedAt("impact_holy", a->GetPosition() + RE::NiPoint3{ 0, 0, -10.0f }, Gun::kBakedScale * 0.8f);
+			Gun::Burn(a, MoveWhole() * 0.03f * pw, 3.0f, -1);
+			Gun::Knock(a, 0.2f);
+		});
+	} else if (drawn && cls == 1 && g_familiarT > 0.0f) {
+		Gun::Halo(1, ArcModel(1), 0.7f, 99.0f, nullptr);   // (the wisp circles you; its motes go with your taps)
+	} else Gun::Halo(0, "", 1.0f, 1.0f, nullptr);
 }

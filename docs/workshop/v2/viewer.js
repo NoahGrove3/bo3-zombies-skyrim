@@ -189,8 +189,8 @@ function weaponModel(d) {
     if (s.map) {
       let t = MAPS[s.map]; if (!t) { t = MAPS[s.map] = new THREE.TextureLoader().load(s.map); t.encoding = THREE.sRGBEncoding; t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; }
       let nm = null; if (s.nmap) { nm = MAPS[s.nmap]; if (!nm) { nm = MAPS[s.nmap] = new THREE.TextureLoader().load(s.nmap); nm.flipY = false; nm.wrapS = nm.wrapT = THREE.RepeatWrapping; } }
-      m = new THREE.MeshStandardMaterial({ map: t, normalMap: nm, normalScale: new THREE.Vector2(1, -1), metalness: 0.6, roughness: 0.4, side: THREE.DoubleSide });
-    } else m = new THREE.MeshStandardMaterial({ color: new THREE.Color(s.color).convertSRGBToLinear(), metalness: 0.65, roughness: 0.4, side: THREE.DoubleSide });
+      m = new THREE.MeshStandardMaterial({ map: t, normalMap: nm, normalScale: new THREE.Vector2(1, -1), metalness: 0.35, roughness: 0.62, side: THREE.DoubleSide });   // (Noah, Nov 29: "too shiny")
+    } else m = new THREE.MeshStandardMaterial({ color: new THREE.Color(s.color).convertSRGBToLinear(), metalness: 0.4, roughness: 0.6, side: THREE.DoubleSide });
     if (s.glow) {   // (the model's own glow - a ghostly blade, a gem's light: drawn added, as the game's effect shader does)
       m = new THREE.MeshBasicMaterial({ map: m.map || null, color: m.map ? 0xffffff : new THREE.Color(s.color || '#ffffff'), transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
       const gm = new THREE.Mesh(geo, m); gm.layers.enable(1); gm.renderOrder = 2; g.add(gm);
@@ -202,6 +202,10 @@ function weaponModel(d) {
 function weaponFx(d, look) {
   const g = new THREE.Group(), list = [], bbs = [], pts = [];
   for (const { s, pos, uv, a, idx } of d.fx[look]) {
+    if (s.tex === 'fxfireanim04loop' && typeof Flames === 'function') {   // (real fire: Skyrim's filmed flames in game, a tongue of flame here)
+      const cy = s.corner ? s.corner.filter((_, i) => i % 2) : [0, 9], mesh = Flames([{ at: s.at, pal: s.pal, h: Math.max(...cy) - Math.min(...cy) }]);
+      g.add(mesh); pts.push(s.at); list.push({ s, u: mesh.u, mesh, flame: true }); continue;
+    }
     const m = fxMat(s.tex, s.pal, s.scale, { flip: s.flip, clamp: s.clamp, game: true, dark: s.dark, alpha: s.alpha, fo: s.fo });
     const geo = new THREE.BufferGeometry();
     if (s.bb) {
@@ -279,7 +283,9 @@ function weaponView(cv, onInfo) {
     if (v.spin && !drag) { v.yaw += 0.008; placeCam(); }
     for (const [fx, gm] of [[v.fx, v.gain == null ? 1 : v.gain], [v.fx2, v.gain2 == null ? 1 : v.gain2]]) {
       if (!fx) continue;
-      for (const { s, u } of fx.list) {
+      const fq = new THREE.Quaternion();
+      for (const { s, u, flame } of fx.list) {
+        if (flame) { u.time.value = t; u.gain.value = 0.75 * Math.min(1.4, s.scale || 1) * gm; fx.g.getWorldQuaternion(fq); u.up.value.set(0, 1, 0).applyQuaternion(fq.invert()); continue; }
         if (s.vscroll && !s.flip) u.off.value.set(0, -(t / s.vscroll) % 1);
         if (s.flip) setCell(u, s.flip, s.fps, t, s.phase, true);
         let g = s.scale; if (s.pulse) { const [per, lo, hi] = s.pulse; g *= lo + (hi - lo) * (0.5 - 0.5 * Math.cos(2 * Math.PI * ((t + (s.phase || 0)) / per))); }
@@ -328,7 +334,7 @@ function weaponView(cv, onInfo) {
       }
     }
     if (v.col !== col) {
-      for (const { s, u } of v.fx.list) u.pal.value = (s.dark ? palD : pal)(col && col !== 'own' && s.pal === d.c1 ? col : s.pal);   // (your colour on the look's own colour; its second stays)
+      for (const { s, u } of v.fx.list) if (u.pal) u.pal.value = (s.dark ? palD : pal)(col && col !== 'own' && s.pal === d.c1 ? col : s.pal);   // (your colour on the look's own colour; its second stays)
       v.col = col;
     }
     v.ready = true;
@@ -360,6 +366,12 @@ function elemStyle(el) { const E = el && typeof ELEM !== 'undefined' && ELEM[el]
 function lookStyle(d, look) {
   const shapes = (d.fx && d.fx[look]) || [], pals = [], st = { pn: .5, mem: .8, vol: .3, rise: null, pk: null, dark: false };
   for (const { s } of shapes) {
+    if (s.tex === 'fxfireanim04loop') {   // (real fire: drawn as flames where the game stands them, not as a look's colour)
+      const cy = s.corner ? s.corner.filter((_, i) => i % 2) : [0, 9];
+      (st.flames = st.flames || []).push({ at: s.at, pal: s.pal, h: Math.max(...cy) - Math.min(...cy), k: Math.min(1.4, s.scale || 1), nm: s.nm });
+      continue;
+    }
+    if (s.tex === 'bolt_edge') st.boltEdge = true;
     if (!pals.includes(s.pal)) pals.push(s.pal);
     const t = TEXSTYLE[s.tex] || {};
     for (const k of ['pn', 'mem', 'vol']) if (t[k] != null) st[k] = Math.max(st[k], t[k]);

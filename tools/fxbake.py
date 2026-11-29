@@ -62,6 +62,10 @@ JOBS = {
     'drain_fire': ('fire', 'impact', 'drain', 1, 2048),
     'mist_fire': ('fire', 'ground', 'mist', 1, 2048),
     'pillar_wind': ('wind', 'above', 'pillar', 1.2, 4096),
+    # (Noah's picks, Nov 29) the Alchemist's Black Pyre - its wall's fire held on the ground (ground: mist, in shadowfire) - and the
+    # Spellsword's Spell Aegis bursting outward (burst: nova) in each of its elements
+    'mist_shadowfire': ('shadowfire', 'ground', 'mist', 1, 2048),
+    **{f'nova_{el}': (el, 'burst', 'nova', .8, 4096) for el in ['fire', 'frost', 'shock', 'holy', 'arcane']},
 }
 
 

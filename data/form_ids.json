@@ -2246,6 +2246,8 @@
   "STAT:1st_tab_frostmourn": "0x41b",
   "STAT:1st_cw_soulcaller": "0x41c",
   "SNDR:death_toll_soul": "0x41d",
-  "SNDR:death_toll": "0x41e"
+  "SNDR:death_toll": "0x41e",
+  "EFSH:sheen_iceblue": "0x41f",
+  "EFSH:sheen_navy": "0x420"
  }
 }

@@ -555,7 +555,8 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 					const auto& sec = quests[-1 - r.q].section;
 					TText(dl, HF(), 0.72f * u, { L + 0.4f * u, y + 0.55f * u }, Fade(kTGold, openA), sec, 0.35f);
 					const float sx = L + 0.4f * u + TMeasure(HF(), 0.72f * u, sec, 0.35f).x + 0.8f * u;
-					dl->AddRectFilledMultiColor({ sx, y + 1.0f * u }, { L + lw, y + 1.06f * u }, IM_COL32(241, 200, 110, static_cast<int>(90 * openA)), IM_COL32(241, 200, 110, 0), IM_COL32(241, 200, 110, 0), IM_COL32(241, 200, 110, static_cast<int>(90 * openA)));
+					// (Noah, Nov 29: "make the lines in between the quests white")
+					dl->AddRectFilledMultiColor({ sx, y + 1.0f * u }, { L + lw, y + 1.06f * u }, IM_COL32(255, 255, 255, static_cast<int>(140 * openA)), IM_COL32(255, 255, 255, 0), IM_COL32(255, 255, 255, 0), IM_COL32(255, 255, 255, static_cast<int>(140 * openA)));
 					continue;
 				}
 				const int i = r.q;

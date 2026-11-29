@@ -662,8 +662,8 @@ namespace coa::Party
 		if ((dev == RE::INPUT_DEVICE::kKeyboard && id == 18) || (dev == RE::INPUT_DEVICE::kGamepad && id == 0x1000)) {
 			g_activateHeld = a_b->IsPressed();
 		}
-		// (Nov 29: "X/A or Left click to Respawn") the pad's A (X on a PlayStation pad), the left mouse button, or E
-		if (g_soloT >= 0.0f && a_b->IsDown() && ((dev == RE::INPUT_DEVICE::kKeyboard && id == 18) || (dev == RE::INPUT_DEVICE::kGamepad && id == 0x1000) || (dev == RE::INPUT_DEVICE::kMouse && id == 0))) g_soloPressed = true;
+		// (Noah, Nov 29 later: "Make it say "Press Any Key To Continue"") any key, any mouse button, any pad button
+		if (g_soloT >= 0.0f && a_b->IsDown() && (dev == RE::INPUT_DEVICE::kKeyboard || dev == RE::INPUT_DEVICE::kGamepad || dev == RE::INPUT_DEVICE::kMouse)) g_soloPressed = true;
 		if (g_soloT >= 0.0f) return true;  // (fallen: nothing else answers)
 		std::scoped_lock l(g_lock);
 		if (g_life != Life::Dead || !a_b->IsDown()) {

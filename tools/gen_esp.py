@@ -986,7 +986,9 @@ for key, fill, edge in (('tabletgreen', (40, 110, 255), (150, 200, 255)), ('tabl
 # (Noah, Nov 27 final - the armour sets' looks: "Sheen: the set itself glows from inside ... brightest at its edges") a rim of
 # light round you in your class's colour: the membrane's edge lit, its fill all but clear (src/Classes.cpp TickArmour)
 for key, fill, edge in (('sun', (255, 190, 70), (255, 230, 150)), ('violet', (130, 60, 255), (200, 160, 255)), ('purple', (150, 40, 220), (220, 130, 255)),
-                        ('fire', (255, 110, 30), (255, 190, 110)), ('frost', (80, 170, 255), (190, 230, 255)), ('shock', (120, 120, 255), (200, 210, 255))):
+                        ('fire', (255, 110, 30), (255, 190, 110)), ('frost', (80, 170, 255), (190, 230, 255)), ('shock', (120, 120, 255), (200, 210, 255)),
+                        # (Noah, Nov 29: Destruction's look "a light blue", the Spellsword's armour and look "dark blue")
+                        ('iceblue', (110, 200, 255), (200, 240, 255)), ('navy', (20, 45, 170), (70, 110, 240))):
     # (Noah, Nov 27 test of 3edd0b7: the Sheen "looks poor" next to the preview's - light flowing slowly over the cloth and steel, brightest
     # at its edges) its fill our own flowing noise (tools/weaponfx.py aura), drifting up and across, stronger, breathing a little; its
     # edge brighter
@@ -1890,7 +1892,7 @@ recs['CONT'] = [record('CONT', fid('CONT', 'classchest'), [
 # turning them on changes how those things look today
 # (the armour sets' glows were written for a night - Noah: "the marks on the armor are actually on my players skin" - "Remove it,
 # aura only": the aura is the Flame Cloak's art now)
-_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold')} | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock')}
+_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold')} | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
 out += group('EFSH', [r for r in recs['EFSH'] if struct.unpack_from('<I', r, 12)[0] in _efsh_on])
 for k in ['KYWD', 'GLOB', 'FACT', 'VTYP', 'FSTS', 'LSCR', 'MUSC', 'MUST', 'ARTO', 'MGEF', 'BOOK', 'ENCH', 'SPEL', 'WOOP', 'SHOU', 'ACTI', 'ARMO', 'LIGH', 'STAT', 'WEAP', 'AMMO', 'NPC_', 'ALCH', 'PROJ', 'PERK', 'ARMA', 'SNDR', 'QUST', 'CONT']: out += group(k, recs[k])  # (PERK: the Summoner's command - it was never written before)  # Bethesda's group order: effects load before the spells that use them
 (ROOT / 'data').mkdir(exist_ok=True)

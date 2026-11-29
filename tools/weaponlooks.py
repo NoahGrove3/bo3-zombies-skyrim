@@ -198,8 +198,11 @@ W['fang'] = (('orange', 'shadow'), [
     L('Black Dragon', 'Dark smoke pouring off the blade, orange burning only at its rim.',
       [E('shade_strip', 6.5, 3.6, 3.2, 0.9, 1.0, along='axis', blend='alpha', dark=True), E('stream_strip', 1.6, 1.0, 1.4, 1.0, 0.8)], [Fc('sk_swirls', 'all', 26.0, 0.55, scroll=6.0, blend='alpha', dark=True)])])
 W['alch'] = (('shadow', 'purple'), [
-    L('Shadowflame', 'Violet-black fire rising up the scythe\'s blade.',
-      [E('fire_rise0', 7.0, 3.8, 0.9, 1.1, 0.8, along='axis'), E('fire_rise1', 5.0, 2.8, 0.55, 1.8, 0.55, along='axis', col='c2')], [Fc('sk_enchfill', 'all', 34.0, 0.32, scroll=3.0)]),
+    # (Noah, Nov 29: "should look like real purple fire not pulses or waves of flames going down the blade") real flames standing up
+    # all along the blade (tools/weaponfx.py REALFIRE: Skyrim's own fire, filmed with Ultimate HD Fire Effects, in violet), the
+    # enchantment's skin kept faint under them
+    L('Shadowflame', 'Real violet fire licking up all along the scythe\'s blade.',
+      [E('REALFIRE', 28.0, 0, 0, 8.5, 0.8), E('REALFIRE', 14.0, 0, 0, 5.5, 0.5, col='c2')], [Fc('sk_enchfill', 'all', 34.0, 0.18, scroll=3.0)]),
     L('Alchemist\'s Smoke', 'Dark violet smoke boiling off the blade like a spilled flask.',
       [E('shade_strip', 6.0, 3.4, 2.6, 0.9, 0.9, along='axis', blend='alpha', dark=True), E('sig_embers', 3.0, 1.6, 1.0, 0.8, 0.8, along='axis', col='c2')], [Fc('sk_swirls', 'all', 26.0, 0.5, scroll=5.0, blend='alpha', dark=True)]),
     L('Transmuted Edge', 'A violet line of heat along the blade, the steel glowing as if being changed.',
@@ -215,7 +218,9 @@ W['radiant'] = (('gold', 'white'), [
     L('Radiant Heads', 'Gold light glowing in both heads\' cracks, bright at their edges.',
       [E('molten_strip', 2.0, 1.2, 3.0, 1.0, 1.0)], [Fc('cracks', 'all', 14.0, 1.4, pulse=(3.0, 0.6, 1.2))]),
     L('Sunfire', 'Golden flames rising off both heads.',
-      [E('fire_rise0', 4.6, 2.6, 0.9, 1.1, 0.7, along='axis'), E('fire_rise1', 3.4, 2.0, 0.55, 1.8, 0.5, along='axis', col='c2')], [Fc('sk_enchfill', 'all', 20.0, 0.3, scroll=3.0)]),
+      # (Noah, Nov 29: "The weapon looks are too shapey It just looks like a bunch of circles when It should be more high quality 4k
+      # particles with lighting effects") real fire, Skyrim's own filmed flames in gold, standing off both heads
+      [E('REALFIRE', 11.0, 0, 0, 4.4, 0.8), E('REALFIRE', 6.5, 0, 0, 3.2, 0.45, col='c2')], [Fc('sk_enchfill', 'all', 20.0, 0.22, scroll=3.0)]),
     L('Dawn Halo', 'A halo of sunlight round each head, rays standing off it.',
       [E('ray_strip', 8.0, 0, 7.0, 0.6, 0.45), E('stream_strip', 1.2, 0.8, 1.6, 1.0, 0.8, col='c2')], [Fc('halo_shell', 'all', 18.0, 0.35, pulse=(4.0, 0.7, 1.1))])])
 W['ss_none'] = (('white', 'blue'), [
@@ -477,7 +482,14 @@ MORE = {
       [E('molten_strip', 1.4, 0.8, 4.0, 1.0, 0.7, col='c2')], [Fc('halo_shell', 'all', 24.0, 0.5, pulse=(5.0, 0.7, 1.1)), Fc('sk_enchfill', 'band', 26.0, 0.25, scroll=5.0)])],
 }
 for _k, _v in MORE.items(): W[_k][1].extend(_v)
-assert all(len(v[1]) == 5 for v in W.values()), [k for k, v in W.items() if len(v[1]) != 5]
+# (Noah, Nov 29: "can you make a triple elemental verion like frost fire and lightning intertwined?") a choice of its own: real fire,
+# frost mist and crawling lightning wound round each other along the wand, each its own element's colour
+# (the sixth, after the five, so the looks already picked keep their numbers)
+W['carian'][1].append(
+    L('Elemental Trinity', 'Fire, frost and lightning wound round each other along the wand.',
+      [E('REALFIRE', 8.0, 0, 0, 4.0, 0.75, col='orange'), E('mist_strip0', 3.4, 2.0, 3.0, 1.0, 0.45, along='axis', col='iceblue'),
+       E('bolt_edge', 2.8, 1.6, 0, 1, 1.1, col='blue', **BOLT)], [Fc('sk_frost', 'band', 16.0, 0.3, scroll=2.0, col='iceblue')]))
+assert all(len(v[1]) == (6 if k == 'carian' else 5) for k, v in W.items()), [k for k, v in W.items() if len(v[1]) != (6 if k == 'carian' else 5)]   # (the Carian Wand: a sixth, the Elemental Trinity, Noah's Nov 29 ask)
 
 LOOKS3 = {k: v[1] for k, v in W.items()}
 COLS2 = {k: v[0] for k, v in W.items()}

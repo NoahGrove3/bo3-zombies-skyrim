@@ -694,14 +694,7 @@ void TallyDeath(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_alpha)
 		const float p = EaseOut(std::clamp((now - popAt) / 0.45f, 0.0f, 1.0f)) * a_alpha;
 		const float py = by + 1.4f * u + (1.0f - p) * 0.4f * u;
 		if (s.deathLoading) TTextC(dl, HF(), 0.7f * u, cx, py, Fade(kTLab, p), "RESPAWNING", 0.4f);
-		else if (g_padLast) {
-			const std::string w = "  /  X   to Respawn";
-			const float tw = TMeasure(HF(), 0.75f * u, w, 0.1f).x, gx = cx - (tw + 1.2f * u) * 0.5f;
-			PadGlyph(dl, { gx + 0.5f * u, py + 0.45f * u }, 0.5f * u, "A", p);
-			TText(dl, HF(), 0.75f * u, { gx + 1.2f * u, py }, Fade(kTInk, p), w, 0.1f);
-		} else {
-			TTextC(dl, HF(), 0.75f * u, cx, py, Fade(kTInk, p), "LEFT CLICK  to Respawn", 0.1f);
-		}
+		else TTextC(dl, HF(), 0.75f * u, cx, py, Fade(kTInk, p), "Press Any Key To Continue", 0.1f);   // (Noah, Nov 29)
 	} else popAt = -1.0f;
 }
 

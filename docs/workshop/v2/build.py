@@ -22,7 +22,8 @@ for k in keys:
     shutil.copy(srcj, out / 'live' / f'{k}.json')
     d = json.loads(srcj.read_text())
     for look in d['looks'].values():
-        for s in look: texs.add(s['tex'])
+        for s in look:
+            if s['tex'] != 'fxfireanim04loop': texs.add(s['tex'])   # (Skyrim's own fire: drawn as flames by vfx.js Flames, no texture)
     for s in d['shapes']:
         if s.get('map') and not s['map'].startswith('data:'): texs.add('MAP:' + s['map'])
 (out / 'live' / 'tex').mkdir(exist_ok=True)

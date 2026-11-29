@@ -101,6 +101,8 @@ def export(key):
     FITS[key] = W.fit(key)
     model = read_model(path)
     looks = {lk: parse_rows(art_rows(key, lk)) for lk in ('o1', 'o2', 'o3', 'o4', 'o5')}   # (Noah, 2026-11-25: each weapon's own five looks)
+    try: looks['o6'] = parse_rows(art_rows(key, 'o6'))   # (the Carian Wand's sixth, the Elemental Trinity: Noah, Nov 29)
+    except (IndexError, KeyError): pass
     allp = np.concatenate([np.array(s['v']) for s in model] + [np.array([v[:3] for v in sh['v']]) for lk in looks.values() for sh in lk if sh['v']])
     lo, hi = allp.min(0) - 1, allp.max(0) + 1
     span = np.maximum(hi - lo, 1e-3)

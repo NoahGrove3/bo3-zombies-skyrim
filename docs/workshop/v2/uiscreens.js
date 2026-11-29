@@ -30,8 +30,8 @@ const UIP = {
   center: (small, big, sub) => `<div class="c-center"><small>${small}</small><b>${big}</b>${sub ? `<span>${sub}</span>` : ''}</div>`,
   card: (small, big, sub) => `<div class="c-card"><small>${small}</small><b>${big}</b><span>${sub}</span></div>`,
   subs: (who, text) => `<div class="c-subs"><small>${who}</small>${text}</div>`,
-  // (Noah, Nov 29) YOU DIED and the night; the bar fills, then the prompt comes up: A / X or Left click to Respawn (your last save)
-  death: (night, kills, v) => `<div class="c-death died"><b>YOU DIED</b><span>Night ${night}</span><i style="--v:${v * 100}%"></i>${v >= 1 ? '<small class="resp"><kbd>A</kbd> / <kbd>X</kbd> &nbsp;or&nbsp; <kbd>LEFT CLICK</kbd> &nbsp;to Respawn</small>' : '<small class="resp wait">&nbsp;</small>'}</div>`,
+  // (Noah, Nov 29) YOU DIED and the night; the bar fills, then the prompt comes up: Press Any Key To Continue (your last save)
+  death: (night, kills, v) => `<div class="c-death died"><b>YOU DIED</b><span>Night ${night}</span><i style="--v:${v * 100}%"></i>${v >= 1 ? '<small class="resp">Press Any Key To Continue</small>' : '<small class="resp wait">&nbsp;</small>'}</div>`,
   msg: (title, btns) => `<div class="c-msg"><b>${title}</b>${btns.map((x, i) => `<span class="${i === 0 ? 'on' : ''}">${x}</span>`).join('')}</div>`,
   panel: (title, rows, cls) => `<div class="c-panel ${cls || ''}"><div class="ph">${title}</div>${rows.map(([a, b, on]) => `<div class="row${on ? ' on' : ''}"><span>${a}</span><em>${b || ''}</em></div>`).join('')}</div>`,
   text: (title, body, cls) => `<div class="c-panel ${cls || ''}"><div class="ph">${title}</div><p>${body}</p></div>`,
@@ -152,7 +152,7 @@ const UI_SCREENS = [
   ['pop', 'Pop-ups and words', [
     ['slain', 'Dragon Priest slain', 'The relic card: the priest\'s name and the relic you received.', 'boss', () => UIP.card('DRAGON PRIEST SLAIN', 'Vahlok the Jailor', 'Jailor\'s Keyhammer received')],
     ['subs', 'Subtitles', 'Felldir\'s words at his altar, centred low, his name small above.', 'altar', () => UIP.subs('FELLDIR THE OLD', 'The city is yours again. Ask, and I will answer.')],
-    ['death', 'Falling', 'Your note (Nov 29): YOU DIED and the night under it, fading in slowly and growing a little the whole time, with an eerie toll as it comes up; the bar fills, then A / X or Left click to Respawn comes up - a press loads your most recent save (nothing happens on its own).', 'night', () => UIP.death(12, 431, 1), 'grey'],
+    ['death', 'Falling', 'Your note (Nov 29): YOU DIED and the night under it, fading in slowly and growing a little the whole time, with an eerie toll as it comes up; the bar fills, then "Press Any Key To Continue" comes up (your note, Nov 29) - any key loads your most recent save (nothing happens on its own).', 'night', () => UIP.death(12, 431, 1), 'grey'],
     ['msg', 'Message boxes', 'Choices from the mod (the Tester\'s Kit): a short list of buttons.', 'altar2', () => UIP.dim() + UIP.msg('Tester\'s Kit', ['Weapons', 'The night', 'Stay alive', 'The dead', 'Close'])],
   ]],
   ['altar', 'The Echo Altar', [

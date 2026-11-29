@@ -28,7 +28,7 @@ PAL = {
     'summoner':    ((0.42, 0.17, 0.66), (1.30, 1.15, 1.60), (0.68, 0.38, 1.00)),
     'destruction': ((0.62, 0.14, 0.06), (1.70, 1.25, 0.55), (1.00, 0.45, 0.12)),
     'alchemist':   ((0.17, 0.48, 0.15), (1.55, 1.35, 0.62), (0.42, 1.00, 0.35)),
-    'spellsword':  ((0.12, 0.25, 0.64), (1.35, 1.42, 1.60), (0.38, 0.68, 1.00)),
+    'spellsword':  ((0.05, 0.10, 0.36), (1.10, 1.20, 1.55), (0.16, 0.32, 0.95)),   # (Noah, Nov 29: "change the color of the armor and look to dark blue")
 }
 GAMEDIR = 'CurseOfAlduin\\armour\\'
 MT = 'textures\\dlc02\\armor\\chitinlight\\chitin_armor_light_{}mt.dds'

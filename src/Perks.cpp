@@ -292,6 +292,7 @@ namespace coa
 					auto*       lh = player->GetEquippedObject(true);
 					const bool  shield = lh && lh->Is(RE::FormType::Armor);
 					guard = shield ? 0.2f : 0.5f;
+					if (!shield) if (const float ag = Classes::WeaponBlock(a_zombie); ag >= 0.0f) guard = ag;   // (the Spellsword's Spell Aegis)
 					if (shield && Tablet::IsTablet(lh)) guard = 0.0f, Tablet::OnWardBlock();   // (the Dragonguard Ward-Shield: nothing gets through from the front; each blow a use)
 					if (!Live(gen::kPerk_spellguard)) av->DamageActorValue(RE::ActorValue::kStamina, shield ? 12.0f : 18.0f);  // (Spellguard Ale: blocking costs none)
 					static int told = 0;

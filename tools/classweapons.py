@@ -22,6 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools' / 'preview'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import scythes as SC   # (its mesh helpers: subdivide, keep, on_pole, normals)
+import meshcap   # (Noah, Nov 29: "solid objects not hollow half made designs" - every cut closed)
 
 SRC = [pathlib.Path('/mnt/user-data/uploads/un_tmp/scy/meshes'), ROOT / 'build' / 'van27' / 'meshes', ROOT / 'build' / 'vanilla' / 'meshes']
 OUT = ROOT / 'build' / 'classweap'
@@ -243,7 +244,7 @@ def preview():
     LIVE = ROOT / 'build' / 'preview' / 'live'; LIVE.mkdir(parents=True, exist_ok=True)
     info = []
     for k, f in BUILD.items():
-        parts = f()
+        parts = [meshcap.cap(p)[0] for p in f()]
         merged = {}
         for p in parts:
             m = merged.get(p['tex'])
@@ -294,14 +295,14 @@ def game():
     WORK = OUT / 'game'; WORK.mkdir(parents=True, exist_ok=True)
     throwdagger.WORK.mkdir(parents=True, exist_ok=True)
     for k, f in BUILD.items():
-        parts = f()
+        parts = [meshcap.cap(p)[0] for p in f()]
         groups = {}
         mats = {}
         for p in parts:
             t = p['tex'].replace('/', '\\')
             t = t[9:] if t.lower().startswith('textures\\') else t
             m = p['role'].lower() + '_' + pathlib.Path(t).stem.lower().replace(' ', '')
-            mats[m] = f'diffuse={t} normal={t[:-4]}_n.dds spec=0.7 gloss=40 alpha=0 doublesided=0'
+            mats[m] = f'diffuse={t} normal={t[:-4]}_n.dds spec=0.3 gloss=20 alpha=0 doublesided=0'   # (Noah, Nov 29: "the textures are too shiny")
             e = groups.setdefault((p['role'], m), [[], [], [], [], 0])
             N = SC.normals(p['V'], p['T'])
             e[0].append(p['V']); e[1].append(N); e[2].append(p['UV']); e[3].append(np.asarray(p['T']) + e[4]); e[4] += len(p['V'])

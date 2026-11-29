@@ -949,6 +949,28 @@ def art_part(F, rows, rng, pre):
         pal0 = pal
         for li, st in enumerate(L['strips']):
             pal = colour(st.get('col'), pal0)
+            if st['tex'] == 'REALFIRE':
+                # (Noah, Nov 29: "The shadow flame effect should look like real purple fire not pulses or waves of flames going down the
+                # blade") real flames standing up off the edge: Skyrim's own fire flipbook (with Ultimate HD Fire Effects, filmed fire),
+                # coloured by our ramp, each a card that turns to face you (so never flat, never edge-on), every few units along the
+                # edge, each at its own moment of the burn - fire licking up, not a pattern sliding down
+                step = max(2.5, st['rep']) * wsc
+                ramp = {'shadow': 'violet', 'purple': 'violet', 'gold': 'gold', 'orange': 'fire', 'red': 'red', 'iceblue': 'frost', 'blue': 'blue', 'white': 'white'}.get(pal, 'violet')
+                for k_, sk in enumerate(np.arange(step * 0.5, s[-1], step)):
+                    i = int(np.searchsorted(s, sk)); i = min(max(i, 1), n - 1)
+                    f = (sk - s[i - 1]) / max(1e-6, s[i] - s[i - 1])
+                    p2 = pts[i - 1] + (pts[i] - pts[i - 1]) * f; nn = nor[i - 1] + (nor[i] - nor[i - 1]) * f
+                    fa = fade[i - 1] + (fade[i] - fade[i - 1]) * f
+                    if fa < 0.15: continue
+                    at = to3(F, p2 + nn * (0.4 * wsc), 0.0)[0]
+                    h = st['w'] * wsc * (0.8 + 0.4 * rng.random()); w = h * 0.62
+                    rows.append(f'shape {pre}e{ei}_{li}_out_fl{k_} tex=effects\\fxfireanim04loop.dds color=1,1,1,1 scale={st["gain"] * G * fa:.2f} blend=add '
+                                f'palette=CurseOfAlduin\\fx\\grad_{ramp}.dds billboard=2 flip=8x4 fps={26 + 8 * rng.random():.1f} phase={rng.random() * 2:.2f} '
+                                f'at={at[0]:.3f},{at[1]:.3f},{at[2]:.3f}')
+                    for X, Y, u, v in ((-w / 2, h, 0, 0), (w / 2, h, 1 / 8, 0), (w / 2, 0, 1 / 8, 1 / 4), (-w / 2, 0, 0, 1 / 4)):
+                        rows.append(f'v {X:.2f} {Y - h * 0.12:.2f} 0 {u} {v} 1 1 1 1')
+                    rows += ['t 0 1 2', 't 0 2 3']
+                continue
             flipbook = bool(st['flip'])
             P_, N_, F_ = (cpts, cnor, cfade) if flipbook else (pts, nor, fade)
             m_ = len(P_)

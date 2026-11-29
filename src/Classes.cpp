@@ -36,6 +36,8 @@ namespace coa::Classes
 		void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt);
 		void RayStop();
+		float AegisBlock(RE::Actor* a_by);
+		void MovesTick(float a_dt);
 		void MutagenStrike(RE::Actor* a_target, RE::TESForm* a_src, bool a_power);
 
 		RE::TESForm* Lookup(std::uint32_t a_id, std::string_view a_plugin)
@@ -624,7 +626,12 @@ namespace coa::Classes
 	void OnKill(bool a_bySummon, RE::Actor* a_dying, RE::Actor* a_killer)
 	{
 		Picks::FireAsh(a_dying);   // (his fire death: to ash)
-		if (a_dying && !a_bySummon) if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) MovesKill(a_dying, RE::TESForm::LookupByID(it->second));   // (the class Specials that count kills)
+		if (a_dying && !a_bySummon) {
+			if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) MovesKill(a_dying, RE::TESForm::LookupByID(it->second));
+			else if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && a_killer == pc) {   // (the wand's motes and beam strike by no blow of their own)
+				if (auto* eq = pc->GetEquippedObject(false); eq && SwordClass(eq) == 1) MovesKill(a_dying, eq);
+			}
+		}   // (the class Specials that count kills)
 		// (the class guide: the Summoner alone lent the party nothing) a Summoner in your party: each of your kills heals you 2%
 		if (g_class.load() != coffer::kSummoner && Kit::PartyHas(coffer::kSummoner)) {
 			if (auto* p = RE::PlayerCharacter::GetSingleton(); p && !p->IsDead()) {
@@ -2774,7 +2781,7 @@ namespace coa::Classes
 			if (heldFor >= 0.3f && Kit::TierOfWeapon(w) >= 2) RayTick(p, w, a_delta);   // the hold: the beam
 		} else {
 			if (wasHeld && heldFor < 0.3f && g_wandNext <= 0.0f && inHand) {   // a tap: a bolt
-				g_wandNext = 0.5f;
+				g_wandNext = 0.75f;   // (Noah, Nov 29: Seeker Motes, "cast time .75")
 				GlintBolt(p, w);
 			}
 			if (wasHeld) RayStop();
@@ -2875,7 +2882,7 @@ namespace coa::Classes
 	int AuraColour(int a_cls);
 	void PaintAuraModel(int a_i, RE::NiAVObject* a_o, int a_cls, int a_tier)
 	{
-		static constexpr const char* kPal[6] = { "sun", "violet", "shadow", "fire", "frost", "shock" };
+		static constexpr const char* kPal[8] = { "sun", "violet", "shadow", "fire", "frost", "shock", "iceblue", "blue" };
 		const int col = AuraColour(a_cls);
 		// (Noah: "make it a lot smaller ... just on the outside of the armor set ... very subtle") the Mantle a faint glow close to
 		// the body; the Embers brighter, each tier more
@@ -3900,20 +3907,14 @@ namespace coa::Classes
 			logger::info("swords: the tier looks are our own fitted arts (no enchantment shader or art)");
 		}
 	}
-	int AuraColour(int a_cls)   // (the armour's looks) 0 sun, 1 violet, 2 shadowfire, 3 fire, 4 frost, 5 shock
+	int AuraColour(int a_cls)   // (the armour's looks) 0 sun, 1 violet, 2 shadowfire, 3 fire, 4 frost, 5 shock, 6 light blue, 7 dark blue
 	{
+		// (Noah, Nov 29: Destruction's look "a light blue"; the Spellsword's armour and look "dark blue", whatever its element)
 		switch (a_cls) {
 		case coffer::kSummoner: return 0;
-		case coffer::kDestruction: return 1;
+		case coffer::kDestruction: return 6;
 		case coffer::kAlchemist: return 2;
-		default:
-			switch (SpellswordElement()) {
-			case coffer::kFrost: return 4;
-			case coffer::kShock: return 5;
-			case coffer::kSun: return 0;
-			case coffer::kFire: return 3;
-			default: return 1;
-			}
+		default: return 7;
 		}
 	}
 	int HandLookKey()
@@ -4002,18 +4003,18 @@ namespace coa::Classes
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
 			{ "Radiant Quarterstaff", "The Summoner's own Ebony quarterstaff. Its moves wake as it is upgraded.",
 				{ "Tier I - Radiant Strike: each strike flares with sunlight that sears the dead and blinds them for a moment.", "Tier II - Pillar of Dawn: your heavy attack calls a pillar of sunlight down on the one ahead.",
-				  "Tier III - Ancestor's Guard: every 20 kills, a warrior of light rises where the 20th fell and fights beside you for 12 s." } },
-			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a glintstone bolt that bends toward the nearest of the dead (one every 0.5 s).",
-				{ "Tier I - Glintstone Bolt: the bolts strike harder.", "Tier II - Arcane Ray: hold attack for a beam from the tip, wider and hotter the longer you hold; it drains magicka.",
-				  "Tier III - Starfall: every 25th bolt, twelve great bolts rain down in front of you." } },
+				  "Tier III - Radiant Orbit: three orbs of light circle you while the staff is drawn and strike the dead that come close." } },
+			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
+				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
+				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
 			{ "Shadowflame Scythe", "The Alchemist's Dragon Priest scythe. Sheathe it to bring your flasks to hand.",
 				{ "Tier I - Reaping Arc: each sweep cuts every one of the dead in front of you and sets them smouldering in shadowfire (it stacks three deep).",
-				  "Tier II - Shadowfire Eruption: your heavy attack drives the blade down and geysers of shadowfire burst up round you.",
-				  "Tier III - Philosopher's Edge: every 10th kill, your next kill bursts into Cursed Essence (+150) and shadowfire." } },
+				  "Tier II - Black Pyre: your heavy attack drags the scythe across the ground - a wall of shadowfire stands in front of you for 5 s and burns the dead that walk through it.",
+				  "Tier III - Essence Distillation: each kill drips Cursed Essence into the blade; at 25, your next heavy attack is a great shadowfire eruption." } },
 			{ "Spellbound Rapier", "The Spellsword's own Daedric rapier. Its moves follow the spell in your other hand.",
 				{ "Tier I - Spellthrust: each thrust that lands carries the spell - fire burns, frost slows, shock arcs to one more.",
 				  "Tier II - Spell Pillar: your heavy attack pours a pillar of your element down on the one ahead.",
-				  "Tier III - Elemental Wake: your kills leave a patch of your element for 4 s that hurts the dead crossing it." } },
+				  "Tier III - Spell Aegis: block, and your element shields you from blows in front; at the 4th it bursts outward over the dead round you (6 s to form again)." } },
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
 			{ "Wyrmspine Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
 		};
@@ -4510,8 +4511,8 @@ namespace coa::Classes
 		}
 		g_shadowChain = false;   // (Noah: the Tier III cyclone replaces the burning dead's explosions)
 		g_shadowTier = std::max(1, t);
-		// (Noah: the Tier III cyclone replaces the Summoner's circling blades of light)
-		Gun::Halo(0, "", 1.0f, 1.0f, nullptr);
+		// (Noah, Nov 29: the Summoner's Special is Radiant Orbit again - three orbs of light circling you; the Battle-mage's Familiar)
+		MovesTick(a_delta);
 		// the Dragon Slayer, a wonder above every tier: its gold dragonfire look always
 		if (static float sl = 0; (sl -= a_delta) <= 0) {
 			sl = 2.0f;
@@ -4541,6 +4542,7 @@ namespace coa::Classes
 	}
 	void TickShadowflame(float a_delta) { TickShadow(a_delta); }
 
+	float WeaponBlock(RE::Actor* a_by) { return AegisBlock(a_by); }   // (the Spellsword's Spell Aegis: how much of a blocked blow gets through, -1 none of its)
 	bool FlaskSwingBlocked(bool a_left)
 	{
 		const int el = FlaskHeld(a_left);

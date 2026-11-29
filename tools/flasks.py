@@ -415,6 +415,11 @@ def fx_cards(el, anchors):
     cards = [('halo', TEXREL + 'halo.dds', halo, 0.9 if phil else 0.6, anchors['belly_r'] * 1.9, anchors['belly'], False, 0.0)]
     fz = anchors['fizz']
     size = 6.5 if phil else (4.4 if el == 'fire' else 3.6)    # (the sprite fills about a third of its cell)
+    if not phil:
+        # (Noah, Nov 29, all six: the cork "Element flame" - "a small living flame of its element burning on the cork, like a lit
+        # fuse") the fire's own living flame on every cork, in the flask's element colour (the Philosopher's keeps its wisp)
+        fxtex = f'CurseOfAlduin\\fx\\alch_{ALCHFX["emberstring"]}.dds'
+        size = 4.4
     cards.append(('fizz0', fxtex, '1,1,1' if el == 'fire' else tint, sc, size, fz, True, 0.0))
     cards.append(('fizz1', fxtex, tint, sc * 0.8, size * 1.3, (fz[0], fz[1] + 0.4, fz[2]), True, 1.3))
     return cards

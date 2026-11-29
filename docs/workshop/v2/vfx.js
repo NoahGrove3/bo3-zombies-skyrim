@@ -561,6 +561,42 @@ function membraneGeo(tris) {
   g.computeVertexNormals(); return g;
 }
 // a look: el (how it moves), cols (its two colours), strength 0..1.4, the model's span (for sizes)
+// (Noah, Nov 29: "The shadow flame effect should look like real purple fire not pulses or waves of flames going down the blade" and
+// the Summoner's "too shapey ... should be more high quality 4k particles with lighting effects") real fire: a tongue of flame at every
+// point the game stands one of Skyrim's filmed fire cards (tools/weaponfx.py REALFIRE), each turned to you, rising in the world's up
+// however the weapon is held, licking and breaking up at its tip at its own moment, and the light it gives off on the steel
+const FLAME_RAMP = { violet: ['#12001c', '#7a22f0', '#d9a8ff'], fire: ['#3a0700', '#ff5a10', '#fff1b8'], gold: ['#4a2600', '#ffa424', '#ffe9b0'],
+  frost: ['#06213a', '#6cc0ff', '#ffffff'], blue: ['#0a1450', '#4f7bff', '#e8f0ff'], white: ['#30343f', '#dfe8ff', '#ffffff'], red: ['#200000', '#e0262b', '#ffc0a0'],
+  flame: ['#3a0700', '#ff5a10', '#fff1b8'], sun: ['#4a2600', '#ffb52e', '#fffbe6'], blood: ['#140000', '#9a0010', '#ff5a48'] };
+const FLAMEVS = `attribute vec3 aC, aC0, aC1, aC2; attribute float aH, aSeed, aK; uniform vec3 up; varying vec2 vUv; varying float vSeed, vK; varying vec3 vC0, vC1, vC2;
+void main(){ vec4 cv = modelViewMatrix * vec4(aC, 1.); vec3 u = normalize(mat3(modelViewMatrix) * up); vec3 r = normalize(cross(u, vec3(0., 0., 1.)));
+  vec3 p = cv.xyz + r * position.x * aH * .62 + u * (position.y - .12) * aH; vUv = position.xy; vSeed = aSeed; vK = aK; vC0 = aC0; vC1 = aC1; vC2 = aC2;
+  gl_Position = projectionMatrix * vec4(p, 1.); }`;
+const FLAMEFS = NOISE + `uniform float time, gain; varying vec2 vUv; varying float vSeed, vK; varying vec3 vC0, vC1, vC2;
+void main(){ float x = vUv.x, y = vUv.y, t = time + vSeed * 10.;
+  vec3 q = vec3(x * 2.2, y * 1.6 - t * 1.9, vSeed * 7. + t * .35);
+  float n1 = fbm(q * 1.6), n2 = fbm(q * 3.4 + vec3(0., -t * 1.2, 3.));
+  float xs = x + (n1 * .22 + sin(t * 2.3 + vSeed * 6.) * .04) * y;
+  float w = .34 * pow(max(1. - y, 0.), .55) * smoothstep(0., .18, y) + .015;
+  float body = 1. - smoothstep(.3, 1., abs(xs) / w + n2 * .35 * y);
+  float f = clamp(body * smoothstep(1., .42, y + n1 * .35 + n2 * .15), 0., 1.);
+  float core = smoothstep(.55, .95, f) * (1. - y * .6);
+  vec3 col = mix(mix(vC0, vC1, smoothstep(0., .5, f)), vC2, core);
+  gl_FragColor = vec4(col * f * vK * gain, 0.); }`;
+function Flames(list) {
+  const base = new THREE.PlaneGeometry(1, 1).translate(0, .5, 0), geo = new THREE.InstancedBufferGeometry();
+  geo.index = base.index; geo.setAttribute('position', base.attributes.position); geo.instanceCount = list.length;
+  const C = new Float32Array(list.length * 3), K0 = new Float32Array(list.length * 3), K1 = new Float32Array(list.length * 3), K2 = new Float32Array(list.length * 3), H = new Float32Array(list.length), S = new Float32Array(list.length), K = new Float32Array(list.length);
+  list.forEach((f, i) => {
+    C.set(f.at, i * 3); H[i] = f.h; S[i] = Math.random(); K[i] = f.k == null ? 1 : f.k;
+    const R = FLAME_RAMP[f.pal] || FLAME_RAMP.fire; v3c(R[0]).toArray(K0, i * 3); v3c(R[1]).toArray(K1, i * 3); v3c(R[2]).toArray(K2, i * 3);
+  });
+  for (const [n, a, w] of [['aC', C, 3], ['aC0', K0, 3], ['aC1', K1, 3], ['aC2', K2, 3], ['aH', H, 1], ['aSeed', S, 1], ['aK', K, 1]]) geo.setAttribute(n, new THREE.InstancedBufferAttribute(a, w));
+  const u = { time: { value: 0 }, gain: { value: 1.7 }, up: { value: new THREE.Vector3(0, 1, 0) } };
+  const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms: u, vertexShader: FLAMEVS, fragmentShader: FLAMEFS, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...ADD() }));
+  m.frustumCulled = false; m.layers.enable(1); m.renderOrder = 7; m.u = u;
+  return m;
+}
 function weaponAura(d, regionPts, o) {
   const E = ELEM[o.el] || ELEM.fire, g = new THREE.Group(), span = o.span || 100, k = o.k == null ? 1 : o.k;
   const rise = o.rise != null ? o.rise : E.rise, pk = o.pk || E.spark, pn = o.pn == null ? 1 : o.pn, memK = o.mem == null ? 1 : o.mem, volK = o.vol == null ? 1 : o.vol;
@@ -568,11 +604,12 @@ function weaponAura(d, regionPts, o) {
   const c1 = o.c1 || E.c[1], c2 = o.c2 || E.c[2], c0 = o.c0 || E.c[0];
   if (!pts.length) { g.tick = () => {}; return g; }
   // the steel's own glow: a skin of light on its own triangles, flowing through it (never a card: it IS the blade)
-  const mu = { thick: { value: span * .0022 }, c1: { value: v3c(c1) }, c2: { value: v3c(c2) }, time: { value: 0 }, k: { value: .5 * k * memK }, flow: { value: rise > .5 ? 1.4 : .5 }, nsc: { value: (o.runes ? 22 : 12) / span } };
+  const fl = o.flames && o.flames.length ? o.flames : null;   // (real fire: the skin under it faint and still, no waves)
+  const mu = { thick: { value: span * .0022 }, c1: { value: v3c(c1) }, c2: { value: v3c(c2) }, time: { value: 0 }, k: { value: .5 * k * memK * (fl ? .35 : 1) }, flow: { value: fl ? .25 : rise > .5 ? 1.4 : .5 }, nsc: { value: (o.runes ? 22 : 12) / span } };
   const mem = new THREE.Mesh(membraneGeo(tris), new THREE.ShaderMaterial({ uniforms: mu, vertexShader: MEMVS, fragmentShader: MEMFS, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...ADD() }));
   mem.layers.enable(1); mem.renderOrder = 3; g.add(mem);
   // what leaves it: particles born on the surface all round it, rising or drifting in the world (not the blade's) up
-  const n = Math.round((160 + 900 * Math.min(1.4, k)) * pn), wisp = pk === 'wisp' || pk === 'smoke';
+  const n = fl ? Math.round(fl.length * 2.5 * Math.min(1.4, k)) : Math.round((160 + 900 * Math.min(1.4, k)) * pn), wisp = pk === 'wisp' || pk === 'smoke';
   const P = Particles({ el: o.el, cap: n + 10, loop: true, c: [c0, c1, c2], gain: o.dark ? 1.6 : 2.2, turb: span * (wisp ? .1 : .035) });
   const sz = span * (pk === 'mote' ? .011 : wisp ? .02 : .015) * (.7 + .5 * Math.min(1, k));
   for (let i = 0; i < n; i++) {
@@ -585,7 +622,7 @@ function weaponAura(d, regionPts, o) {
   // the volume of its light (or its smoke), round each part of the look on its own - both heads of a quarterstaff, never the
   // handle between them - the same from every side
   const vols = [];
-  if (k * volK > .55) {
+  if (!fl && k * volK > .55) {
     let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of pts) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p.p[a]); hi[a] = Math.max(hi[a], p.p[a]); }
     const ax = [0, 1, 2].sort((x, y) => (hi[y] - lo[y]) - (hi[x] - lo[x]))[0], ext = hi[ax] - lo[ax];
     const sorted = pts.slice().sort((x, y) => x.p[ax] - y.p[ax]), groups = [[]];
@@ -601,14 +638,22 @@ function weaponAura(d, regionPts, o) {
       g.add(v); vols.push(v);
     }
   }
+  let flm = null, lamp = null;
+  if (fl) {
+    flm = Flames(fl.map(f => Object.assign({}, f, { k: (f.k == null ? 1 : f.k) * Math.min(1.5, k) }))); g.add(flm);
+    const R = FLAME_RAMP[fl[0].pal] || FLAME_RAMP.fire, c = fl.reduce((a, f) => [a[0] + f.at[0], a[1] + f.at[1], a[2] + f.at[2]], [0, 0, 0]).map(x => x / fl.length);
+    lamp = new THREE.PointLight(new THREE.Color(R[1]), 1.6 * Math.min(1.4, k), span * 1.4, 1.6); lamp.position.set(...c); g.add(lamp);   // (the fire's own light on the steel)
+  }
   let bolts = null;
-  if (E.bolts && pts.length > 20) { bolts = Bolts({ el: o.el, width: span * .006, gain: 2.4 * k }); g.add(bolts); }
+  if ((E.bolts || (o.boltEdge && fl)) && pts.length > 20) { bolts = Bolts({ el: o.el, width: span * .006, gain: 2.4 * k }); g.add(bolts); }
   const worldUp = new THREE.Vector3(), q = new THREE.Quaternion();
   g.tick = (t, holder) => {
     mu.time.value = t; P.u.time.value = t;
     if (o.sweep) mu.k.value = .5 * k * memK * (.6 + .8 * Math.max(0, Math.sin(t * 1.4)));
     if (holder) { holder.getWorldQuaternion(q); worldUp.set(0, 1, 0).applyQuaternion(q.invert()); P.u.grav.value.copy(worldUp).multiplyScalar(span * (rise > .5 ? .9 * rise : pk === 'snow' || pk === 'drip' ? -.5 : .08 + rise * .3)); }
     for (const vol of vols) { vol.u.time.value = t; vol.u.life.value = .8 + .2 * Math.sin(t * 2.3); }
+    if (flm) { flm.u.time.value = t; g.getWorldQuaternion(q); flm.u.up.value.set(0, 1, 0).applyQuaternion(q.invert()); }
+    if (lamp) lamp.intensity = 1.6 * Math.min(1.4, k) * (.82 + .12 * Math.sin(t * 11.3) + .08 * Math.sin(t * 23.7 + 1.3));
     if (bolts) { const r = mulberry(Math.floor(t * 9)); const a = pts[Math.floor(r() * pts.length)].p, b = pts[Math.floor(r() * pts.length)].p; bolts.at(t, [[a, b, .4]], .8); }
   };
   g.mem = mem; g.P = P;
