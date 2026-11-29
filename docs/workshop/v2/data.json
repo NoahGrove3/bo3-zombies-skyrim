@@ -1708,6 +1708,17 @@
    "look": "No roll anywhere; the sprint and slide as before.",
    "note": "",
    "since": "06f33da"
+  },
+  {
+   "id": "an_pipe",
+   "sys": "classes",
+   "t": "Our animation files: the first test",
+   "st": "ready",
+   "what": "Your pick: our own movesets with real animation files. Step one built tonight: our own reader and writer for Skyrim's animation files. To prove the game reads ours, the bow's first-person jumps (already in your game) are written again by us 1.6x slower, as an Open Animation Replacer folder of our own just above them.",
+   "how": "Draw a bow, first person, and jump - standing, running, and land.",
+   "look": "The jump and landing play slow and smooth (about 1.6x slower). A stiff, frozen or broken pose means the game didn't take our file - send a clip.",
+   "note": "",
+   "since": "06f33da"
   }
  ],
  "decisions": [
@@ -1725,33 +1736,6 @@
      "id": "c",
      "name": "Keep it on C",
      "about": "As it is now; Left Ctrl does nothing."
-    }
-   ]
-  },
-  {
-   "id": "moveset",
-   "sys": "classes",
-   "q": "Our own movesets with real animation files: where do we start?",
-   "opts": [
-    {
-     "id": "proof",
-     "name": "One first: the scythe",
-     "about": "Set up the tools on your PC and make one whole moveset, so you can judge the quality before the rest."
-    },
-    {
-     "id": "ours",
-     "name": "Our four class weapons",
-     "about": "Scythe, quarterstaff, rapier and wand, one after another."
-    },
-    {
-     "id": "all",
-     "name": "Every type, ours and Skyrim's",
-     "about": "Our seven types, then Skyrim's ten."
-    },
-    {
-     "id": "later",
-     "name": "Not now",
-     "about": "Keep Skyrim's and Animated Armoury's swings for now."
     }
    ]
   },
@@ -1805,6 +1789,23 @@
    ]
   },
   {
+   "id": "combos",
+   "sys": "classes",
+   "q": "Our movesets: four-hit combos need MCO (in your game, now optional). Without it Skyrim chains only two or three swings. Which?",
+   "opts": [
+    {
+     "id": "mco",
+     "name": "Use MCO for longer combos",
+     "about": "Four-hit combos and more; MCO stays required."
+    },
+    {
+     "id": "vanilla",
+     "name": "Skyrim's own chains only",
+     "about": "Fewer mods required; shorter combos."
+    }
+   ]
+  },
+  {
    "id": "nov27",
    "sys": "menu",
    "q": "You failed the Nov 27 small fixes with no note: which part?",
@@ -1833,6 +1834,22 @@
   }
  ],
  "decided": [
+  {
+   "when": "2026-11-28",
+   "sys": "classes",
+   "q": "Our own movesets: how, and for which weapons?",
+   "pick": "\"Let's do the animation keyed by code for all the new weapon types and polish the base Skyrim ones\"",
+   "where": "chat",
+   "done": "Step one built: our own reader and writer for Skyrim's animation files, and a first in-game test (the bow's jump, slowed). The plan and every set's progress: Weapons > Movesets. The scythe first."
+  },
+  {
+   "when": "2026-11-28",
+   "sys": "movement",
+   "q": "Remove the slide strike, close call and dodge?",
+   "pick": "\"Remove the slide attack and dodge freeze ... remove the dodge as well so it's just Omni movement and the slide carrying momentum\"",
+   "where": "chat",
+   "done": "All three taken out; sprinting any way and the slide stay."
+  },
   {
    "when": "2026-11-28",
    "sys": "hud",
@@ -2323,6 +2340,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "62706c0",
+   "when": "2026-11-28 21:08",
+   "what": "Our own animations, step one: tools/hkx reads Skyrim SE's animation files (packfile, spline-compressed tracks, decoded to the byte on 35 of Skyrim-format files) and writes them as Skyrim's own (THREECOMP40 rotations, the events as annotations); a first in-game test built from the bow's jump"
+  },
   {
    "sha": "06f33da",
    "when": "2026-11-28 20:18",
@@ -7569,6 +7591,26 @@
      "done": "Answered in chat with the estimate."
     }
    ]
+  },
+  {
+   "build": "Your notes of Nov 28, 20:30 and 21:03",
+   "date": "2026-11-28",
+   "notes": [
+    {
+     "when": "2026-11-28 20:30",
+     "where": "chat",
+     "note": "Make sure in the doc all the pages and tabs are updated after every build so it's easy for me to find what choices I need to make",
+     "choice": "",
+     "done": "Every open choice in Now > Decisions waiting; a gold bar on every page with how many wait; every tab brought up to date with each build."
+    },
+    {
+     "when": "2026-11-28 21:03",
+     "where": "chat",
+     "note": "Sounds good let's do the animation keyed by code for all the new weapon types and polish the base Skyrim ones",
+     "choice": "",
+     "done": "Step one: tools/hkx reads and writes Skyrim's animation files; a first in-game test in tonight's install; Weapons > Movesets shows the plan and progress."
+    }
+   ]
   }
  ],
  "picklog": [
@@ -12221,6 +12263,168 @@
    ]
   }
  ],
+ "movesets": {
+  "about": "Your pick (Nov 28): real animation files, keyed by code, for every new weapon type - then Skyrim's own types polished. Each set is made here, shown to you, and fixed from your clips until it is right; then the next.",
+  "steps": [
+   "Keyed by code on Skyrim's own skeleton: each swing laid out as key poses - wind-up, strike, follow-through, recovery - with the weight moving through the hips, and the timing tuned frame by frame.",
+   "Written as Skyrim's own animation files (tools/hkx: our own writer - no other tools) with the events the game needs in them: when the blade is live, when it swings, when the next attack can be chained.",
+   "Played on our weapons by Open Animation Replacer by our own weapon keywords, in third and first person.",
+   "You test it and send clips; I fix what looks off; then the next set."
+  ],
+  "clipsAbout": "About 30 per set: these, in third person and again in first (first person matters most for the BO3 feel).",
+  "clips": [
+   [
+    "Draw",
+    "Taking it in hand"
+   ],
+   [
+    "Sheathe",
+    "Putting it away"
+   ],
+   [
+    "Idle",
+    "Standing with it drawn"
+   ],
+   [
+    "Light 1-4",
+    "A four-hit combo"
+   ],
+   [
+    "Power: standing",
+    ""
+   ],
+   [
+    "Power: forward",
+    ""
+   ],
+   [
+    "Power: left / right",
+    ""
+   ],
+   [
+    "Power: back",
+    ""
+   ],
+   [
+    "Sprint attack",
+    ""
+   ],
+   [
+    "Block",
+    "Holding it up"
+   ],
+   [
+    "Block hit",
+    "Taking a blow on it"
+   ],
+   [
+    "Bash",
+    ""
+   ],
+   [
+    "Walk / run held",
+    "How it is carried"
+   ]
+  ],
+  "groups": [
+   [
+    "Our weapon types (first)",
+    [
+     {
+      "name": "Scythe",
+      "st": "todo",
+      "note": "First: the tools proved on it, then you judge the quality before the rest."
+     },
+     {
+      "name": "Quarterstaff",
+      "st": "todo",
+      "note": "Both heads used; spins."
+     },
+     {
+      "name": "Rapier",
+      "st": "todo",
+      "note": "Thrusts and quick cuts, the spell hand free."
+     },
+     {
+      "name": "Wand",
+      "st": "todo",
+      "note": "Casting from the wand: flicks and held casts."
+     },
+     {
+      "name": "Claws",
+      "st": "todo",
+      "note": "Then the Tablet's claws can be ours."
+     },
+     {
+      "name": "Pike",
+      "st": "todo",
+      "note": "Reach: thrusts and sweeps."
+     },
+     {
+      "name": "Javelin",
+      "st": "todo",
+      "note": "Jabs and the throw."
+     }
+    ]
+   ],
+   [
+    "Skyrim's own types (polished after)",
+    [
+     {
+      "name": "One-handed sword",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "Dagger",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "War axe",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "Mace",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "Greatsword",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "Battleaxe and warhammer",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "Bow",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "Crossbow",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "Magic staff",
+      "st": "todo",
+      "note": ""
+     },
+     {
+      "name": "Unarmed",
+      "st": "todo",
+      "note": ""
+     }
+    ]
+   ]
+  ],
+  "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
+ },
  "mods": [
   {
    "id": "coa",
@@ -13268,8 +13472,8 @@
      [
       "movesets",
       "Our own movesets (dropping Animated Armoury)",
-      "todo",
-      "Your wish (Nov 28): real animation files for every weapon type - a decision in Now: where to start."
+      "doing",
+      "Your pick (Nov 28): keyed by code, every new type, then Skyrim's polished. Step one done: our own animation file writer; the first in-game test in tonight's install."
      ],
      [
       "trails",

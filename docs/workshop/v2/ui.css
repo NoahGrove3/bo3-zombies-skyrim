@@ -377,3 +377,9 @@
 /* (Nov 28) the choices waiting, on every page */
 .choicebar{display:block;margin:10px 0 0;padding:10px 14px;border:1px solid rgba(241,200,110,.55);border-left:4px solid #f1c86e;border-radius:6px;background:rgba(241,200,110,.10);color:#f1c86e;font-weight:600;text-decoration:none}
 .choicebar:hover{background:rgba(241,200,110,.18)}
+
+/* (Nov 28) the movesets */
+.mvtab{display:grid;gap:6px}
+.mvrow{display:grid;grid-template-columns:minmax(120px,200px) auto 1fr;gap:12px;align-items:baseline;padding:8px 10px;border:1px solid rgba(220,207,185,.18);border-radius:6px}
+@media (max-width:640px){.mvrow{grid-template-columns:1fr}}
+ol.steps{padding-left:20px;line-height:1.6}

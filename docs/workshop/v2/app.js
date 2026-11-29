@@ -312,7 +312,7 @@ function drawWeapons() {
   const el = $('section[data-s="weapons"]');
   el.innerHTML = `<h2 class="sec">Weapons &amp; effects</h2>
 <p class="lead">The foundation for every weapon and effect. <b>Element kits</b> set how each element looks and sounds, once; each <b>class weapon</b> then gets its four tier looks on the model you picked; the <b>Tablet</b> gets its new lineup. Abilities are built per weapon from its element's kit next.</p>
-<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
+<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
 <div class="finalbar"><span id="finaltxt"></span><button class="btn neutral" id="finalbtn" aria-pressed="false"></button></div>
 <div id="wbody"></div>`;
   $('#wtabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; wTab = b.dataset.w; $$('#wtabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); paintWeapons(true); });
@@ -374,7 +374,14 @@ function paintWeapons(full) {
     if (full) drawWonders(); else paintWonders();
   } else if (wTab === 'kits') {
     if (full) drawKits(); else paintKits();
-  } else if (wTab === 'tablet') {
+  } else if (wTab === 'movesets') {
+    // (Noah, Nov 28: "let's do the animation keyed by code for all the new weapon types and polish the base Skyrim ones")
+    const M = D.movesets, st = { todo: 'To make', doing: 'Being made', review: 'Yours to review', done: 'In the game' };
+    box.innerHTML = `<p class="hint">${esc(M.about)}</p>
+<h3 class="sub">How each set is made</h3><ol class="steps">${M.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+<h3 class="sub">Every set's animations</h3><p class="hint">${esc(M.clipsAbout)}</p><div class="chips">${M.clips.map(c => `<span class="chip" aria-pressed="false" title="${esc(c[1])}">${esc(c[0])}</span>`).join('')}</div>
+${M.groups.map(([g, rows]) => `<h3 class="sub">${esc(g)}</h3><div class="mvtab">${rows.map(r => `<div class="mvrow"><b>${esc(r.name)}</b><span class="pill st-${r.st === 'done' ? 'done' : r.st === 'todo' ? 'idea' : 'ready'}">${esc(st[r.st] || r.st)}</span><span class="muted">${esc(r.note)}</span></div>`).join('')}</div>`).join('')}
+<h3 class="sub">Where it stands</h3><p>${esc(M.now)}</p>`;
     if (full) drawTablet(); else paintTablet();
   } else {
     box.innerHTML = `<p class="hint">The Test Range: a place in the game where each new effect plays on dummies, one labelled step at a time, so you can record it with NVIDIA. Your clips come from your Videos folder into this page, next to what they show. It comes once the element kits are picked.</p>

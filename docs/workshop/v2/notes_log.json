@@ -1178,5 +1178,25 @@
     "done": "Answered in chat with the estimate."
    }
   ]
+ },
+ {
+  "build": "Your notes of Nov 28, 20:30 and 21:03",
+  "date": "2026-11-28",
+  "notes": [
+   {
+    "when": "2026-11-28 20:30",
+    "where": "chat",
+    "note": "Make sure in the doc all the pages and tabs are updated after every build so it's easy for me to find what choices I need to make",
+    "choice": "",
+    "done": "Every open choice in Now > Decisions waiting; a gold bar on every page with how many wait; every tab brought up to date with each build."
+   },
+   {
+    "when": "2026-11-28 21:03",
+    "where": "chat",
+    "note": "Sounds good let's do the animation keyed by code for all the new weapon types and polish the base Skyrim ones",
+    "choice": "",
+    "done": "Step one: tools/hkx reads and writes Skyrim's animation files; a first in-game test in tonight's install; Weapons > Movesets shows the plan and progress."
+   }
+  ]
  }
 ]

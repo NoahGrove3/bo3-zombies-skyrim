@@ -409,6 +409,8 @@ for i in ('mv_dodge2', 'cb_slide', 'cb_close'):
     U(i, st='done', t=next(f['t'] for f in FEATURES if f['id'] == i) + ' (taken out)', what='Taken out (your note, Nov 28): "I didn\'t ask for those ... so it\'s just Omni movement (sprinting in any direction) and the slide carrying momentum".', how='', look='', since=NB4)
 F('mv_nododge', 'movement', 'No dodge: sprint any way and the slide', 'ready', 'Your note: no dodge, no slide strike, no close call - just sprinting in any direction (hold sprint while moving any way, casting or with a bow drawn too) and the slide carrying your momentum (from the sprint, landing into it, slide - jump - slide). Left Ctrl and a quick tap of sprint on the pad do nothing of ours now.',
   how='Sprint backwards and sideways; slide, jump, land sliding; tap Left Ctrl and the pad\'s sprint.', look='No roll anywhere; the sprint and slide as before.', since=NB4)
+F('an_pipe', 'classes', 'Our animation files: the first test', 'ready', 'Your pick: our own movesets with real animation files. Step one built tonight: our own reader and writer for Skyrim\'s animation files. To prove the game reads ours, the bow\'s first-person jumps (already in your game) are written again by us 1.6x slower, as an Open Animation Replacer folder of our own just above them.',
+  how='Draw a bow, first person, and jump - standing, running, and land.', look='The jump and landing play slow and smooth (about 1.6x slower). A stiff, frozen or broken pose means the game didn\'t take our file - send a clip.', since=NB4)
 
 # ------------------------------------------------------------------------------------------------ the class weapons: one model each (his pick)
 CLASSES = [
@@ -538,16 +540,13 @@ ROLLS = [
 DECISIONS = [   # (Nov 28 night: every choice open for you, in one place - each moves to Decisions you've made at the next build)
     dict(id='sneakkey', sys='movement', q='The dodge is gone, so Left Ctrl is free. Where should Sneak go?',
          opts=[('ctrl', 'Back to Left Ctrl', 'Skyrim\'s own key for it; Auto-move back on C.'), ('c', 'Keep it on C', 'As it is now; Left Ctrl does nothing.')]),
-    dict(id='moveset', sys='classes', q='Our own movesets with real animation files: where do we start?',
-         opts=[('proof', 'One first: the scythe', 'Set up the tools on your PC and make one whole moveset, so you can judge the quality before the rest.'),
-               ('ours', 'Our four class weapons', 'Scythe, quarterstaff, rapier and wand, one after another.'),
-               ('all', 'Every type, ours and Skyrim\'s', 'Our seven types, then Skyrim\'s ten.'),
-               ('later', 'Not now', 'Keep Skyrim\'s and Animated Armoury\'s swings for now.')]),
     dict(id='claws', sys='tablet', q='The Tablet\'s claws (Stormtalons, Cinderclaws) swing only with Animated Armoury. Until our own moveset has claws:',
          opts=[('keep', 'Keep them as they are', 'Animated Armoury\'s claws while it is installed.'), ('cut', 'Take them out of the Tablet', 'No claws until ours exist.'),
                ('daggers', 'Make them daggers of ours', 'Our own models, swung as Skyrim\'s daggers.')]),
     dict(id='prompts', sys='menu', q='You failed "Button prompts gone" with no note: where do you still see prompts?',
          opts=[('menu', 'The main menu', ''), ('creator', 'The character creator', ''), ('hud', 'In play (the HUD)', ''), ('other', 'Somewhere else (say in the note)', '')]),
+    dict(id='combos', sys='classes', q='Our movesets: four-hit combos need MCO (in your game, now optional). Without it Skyrim chains only two or three swings. Which?',
+         opts=[('mco', 'Use MCO for longer combos', 'Four-hit combos and more; MCO stays required.'), ('vanilla', 'Skyrim\'s own chains only', 'Fewer mods required; shorter combos.')]),
     dict(id='nov27', sys='menu', q='You failed the Nov 27 small fixes with no note: which part?',
          opts=[('cards', 'The gold class cards', ''), ('music', 'The menu music', ''), ('slay', 'Slay the Undead first', ''), ('all', 'All of them', '')]),
 ]
@@ -558,6 +557,8 @@ DECISIONS = [   # (Nov 28 night: every choice open for you, in one place - each 
 # the question, your answer, where you gave it, and what was done with it - kept here for good, newest first. A pick you make in the
 # workshop moves here at the next build.
 DECIDED = [
+    dict(when='2026-11-28', sys='classes', q='Our own movesets: how, and for which weapons?', pick='"Let\'s do the animation keyed by code for all the new weapon types and polish the base Skyrim ones"', where='chat', done='Step one built: our own reader and writer for Skyrim\'s animation files, and a first in-game test (the bow\'s jump, slowed). The plan and every set\'s progress: Weapons > Movesets. The scythe first.'),
+    dict(when='2026-11-28', sys='movement', q='Remove the slide strike, close call and dodge?', pick='"Remove the slide attack and dodge freeze ... remove the dodge as well so it\'s just Omni movement and the slide carrying momentum"', where='chat', done='All three taken out; sprinting any way and the slide stay.'),
     dict(when='2026-11-28', sys='hud', q='The quest list\'s backing: B (an ember rule) or C (a straight fade)?', pick='B: ember rule', where='chat', done='A slim gold rule down the left of each quest, no dark area.'),
     dict(when='2026-11-28', sys='world', q='Which other mods stay required?', pick='Paragliding, the creature mods, the spell mods - and "Can we make our own moveset mod for our weapons instead of using animated armory?"', where='chat', done='Those required with Mihail\'s zombies; Animated Armoury optional; our own moveset written up as the next question.'),
     dict(when='2026-11-28', sys='classes', q='Which weapon models next?', pick='All of them: the Tablet\'s claws, pike and rapier, the Soulcaller\'s Staff, the class swords at the hip - "make them look even better ... more unique weapons"', where='chat', done='Frostmourn, Wyrmspine, the Soulcaller\'s Staff and the four hip swords ours; the claws wait on our own moveset.'),
@@ -973,6 +974,29 @@ EXTRA_ELEMENTS = [
     ('wind', 'Wind and Thu\'um', '#8fcbe8', 'The Voice: swirling sky-blue gusts, racing streaks, dust and leaves torn up - shockwaves that throw the dead. (Remade: your note.)'),
 ]
 
+# ------------------------------------------------------------------------------------------------ our own movesets (Nov 28)
+MOVESETS = dict(
+    about='Your pick (Nov 28): real animation files, keyed by code, for every new weapon type - then Skyrim\'s own types polished. Each set is made here, shown to you, and fixed from your clips until it is right; then the next.',
+    steps=['Keyed by code on Skyrim\'s own skeleton: each swing laid out as key poses - wind-up, strike, follow-through, recovery - with the weight moving through the hips, and the timing tuned frame by frame.',
+           'Written as Skyrim\'s own animation files (tools/hkx: our own writer - no other tools) with the events the game needs in them: when the blade is live, when it swings, when the next attack can be chained.',
+           'Played on our weapons by Open Animation Replacer by our own weapon keywords, in third and first person.',
+           'You test it and send clips; I fix what looks off; then the next set.'],
+    clipsAbout='About 30 per set: these, in third person and again in first (first person matters most for the BO3 feel).',
+    clips=[('Draw', 'Taking it in hand'), ('Sheathe', 'Putting it away'), ('Idle', 'Standing with it drawn'), ('Light 1-4', 'A four-hit combo'),
+           ('Power: standing', ''), ('Power: forward', ''), ('Power: left / right', ''), ('Power: back', ''), ('Sprint attack', ''),
+           ('Block', 'Holding it up'), ('Block hit', 'Taking a blow on it'), ('Bash', ''), ('Walk / run held', 'How it is carried')],
+    groups=[('Our weapon types (first)', [
+                dict(name='Scythe', st='todo', note='First: the tools proved on it, then you judge the quality before the rest.'),
+                dict(name='Quarterstaff', st='todo', note='Both heads used; spins.'),
+                dict(name='Rapier', st='todo', note='Thrusts and quick cuts, the spell hand free.'),
+                dict(name='Wand', st='todo', note='Casting from the wand: flicks and held casts.'),
+                dict(name='Claws', st='todo', note='Then the Tablet\'s claws can be ours.'),
+                dict(name='Pike', st='todo', note='Reach: thrusts and sweeps.'),
+                dict(name='Javelin', st='todo', note='Jabs and the throw.')]),
+            ('Skyrim\'s own types (polished after)', [
+                dict(name=n, st='todo', note='') for n in ('One-handed sword', 'Dagger', 'War axe', 'Mace', 'Greatsword', 'Battleaxe and warhammer', 'Bow', 'Crossbow', 'Magic staff', 'Unarmed')])],
+    now='Step one is done (Nov 28 night): our own reader and writer for Skyrim\'s animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight\'s install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim\'s skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe.')
+
 # ------------------------------------------------------------------------------------------------ the builds (history)
 def builds():
     out = []
@@ -1026,6 +1050,7 @@ def main():
                 builds=builds(), installs=INSTALLS, bible=BIBLE,
                 elements=[dict(id=a, name=b, col=c, about=d) for a, b, c, d in ELEMENTS], kit=[dict(name=a, about=b) for a, b in KIT_PARTS],
                 classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, wonders=WONDERS)
+    data['movesets'] = MOVESETS
     data['mods'] = json.loads((HERE / 'mods.json').read_text())   # (Nov 28: every mod, used or not, for his ticks)
     for k in ('modstack', 'nexus', 'modnow'):
         data[k] = json.loads((ROOT / 'docs' / 'workshop' / f'{k}.json').read_text())
