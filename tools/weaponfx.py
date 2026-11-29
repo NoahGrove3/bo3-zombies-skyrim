@@ -75,7 +75,7 @@ WEAPONS = {
     'flaskweap_philosopher': ('CurseOfAlduin\\alchemist\\mutagen_staff_qs.nif', ['Brass:1', 'Orbglass:4'], (70, 99), 'o4+o1', 'poison'),   # (Nov 27 final: Transmutation Runes + Living Mutagen)
     # (Noah, Nov 27: "the effect change on the mutagen staff where its on the head needs to also be done on the other staffs like the
     # soulcallers staff") the very top of its glass head only
-    'soulcaller':        ('CurseOfAlduin\\classweap\\soulcaller.nif', ['Gem', 'Staff'], (30, 99), 'o3+o5', 'white'),   # (Nov 28: ours - a Dragon Priest's staff, a soul gem in its claws)   # (Nov 27 final: Spectral Mist + Soul Fire)   # (doc WSKjuLEJ: o2 white)
+    'soulcaller':        ('CurseOfAlduin\\classweap\\soulcaller.nif', ['Gem', 'Staff'], (30, 99), 'o4+o1', 'white'),   # (Noah, Nov 29 evening: the doc's pick - Conjurer's Runes + Soul Wisps)   # (Nov 28: ours - a Dragon Priest's staff, a soul gem in its claws)   # (Nov 27 final: Spectral Mist + Soul Fire)   # (doc WSKjuLEJ: o2 white)
     'javelin':           ('CurseOfAlduin\\wyrmspine\\wyrmspine.nif', ['Dbone:1', 'Runes:0'], None, 'o4+o1', 'orange'),   # (Nov 27 final: Elemental Edge + Dragonfire)
     # (Noah, Nov 27: "I want the javelins look effect to change depending on which element is being held in the other hand like the
     # spellsword") its look in each element of the spell in your other hand (src/WeaponFx.cpp picks by it)
@@ -107,6 +107,7 @@ BV_PICK.update({k + '_L': (BV_PICK[k][0] + '+o2', BV_PICK[k][1]) for k in ['ss_n
 BV_PICK['ss_fire_L'] = ('o2+o1', BV_PICK['ss_fire'][1])
 BV_PICK['alch_L'] = ('o1+o1', 'shadow')
 # (Noah's per-element picks, Nov 29 evening: Arcane - Mana Edge with Arcane-Bound over it at Legendary; the rest as they were)
+BV_PICK['slayer'] = ('o3+o5', 'gold')   # (Noah, Nov 29 evening: the doc's pick - Golden Mist + Sovngarde Light)
 BV_PICK['ss_blood'] = ('o2', 'blue'); BV_PICK['ss_blood_L'] = ('o2+o1', 'blue')   # (Noah: "tier 2-legendary look the same. Legendary should look the most expressive")   # (its own look is already Spellbound's: the bare blade's laid over it)
 CLASS_MODELS = {   # the look key(s), each model: its steel shapes and band
     # (Noah, 2026-11-25: "the weapon effects are at the ends of each side of the staff ... the weapon heads, not the handles") each

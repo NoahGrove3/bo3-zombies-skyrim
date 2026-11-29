@@ -1051,7 +1051,7 @@ namespace coa::Tablet
 	{
 		std::unordered_map<RE::FormID, float> g_poison;   // (the Chaurus Fang: poisoned - they burst into acid when they die)
 		std::unordered_map<RE::FormID, float> g_brand;    // (the Mace of the Bound: branded - they burst into shadowfire)
-		std::unordered_map<RE::FormID, float> g_webbed;   // (the Egg Sac: webbed - they take double)
+		std::unordered_map<RE::FormID, float> g_webbed;   // (the Egg Sac: webbed - those that die in it are cocooned, OnDeath)
 		int   g_fusKills = 0;        // (Voice of the Mountain: kills toward FUS RO DAH)
 		bool  g_fusArmed = false;
 		std::vector<RE::TESNPC*> g_souls;   // (Soulrender: the souls in its gem - who they were)
@@ -1088,6 +1088,24 @@ namespace coa::Tablet
 			const float z = a->GetAngleZ();
 			return { std::sin(z), std::cos(z), 0.0f };
 		}
+		// drawn toward a point for a while (the Mace of the Bound's gate), stopping just short of it
+		void Pull(RE::Actor* a_a, RE::NiPoint3 a_to, float a_secs)
+		{
+			if (!a_a) return;
+			const int n = static_cast<int>(a_secs / 0.1f);
+			for (int k = 1; k <= n; ++k) {
+				Tasks::Later(0.1f * static_cast<float>(k), [h = a_a->GetHandle(), a_to]() {
+					auto x = h.get();
+					if (!x || x->IsDead()) return;
+					RE::NiPoint3 at = x->GetPosition(), d = a_to - at;
+					d.z = 0;
+					const float L = d.Length();
+					if (L < 90.0f) return;
+					x->SetPosition(at + d * (std::min(L - 80.0f, 45.0f) / L), true);
+				});
+			}
+		}
+		std::unordered_map<RE::FormID, int> g_bites;   // (the Chaurus Fang's Paralytic Bite: bites on each one of the dead)
 		// the Tablet weapon in your hands now (-1: none, or it is put away in the pack)
 		int InHand()
 		{
@@ -1107,7 +1125,8 @@ namespace coa::Tablet
 		if (!a_actor) return 1.0f;
 		const auto it = g_salt.find(a_actor->GetFormID());
 		float m = it != g_salt.end() && it->second > g_pclock ? 1.3f : 1.0f;
-		if (Marked(g_webbed, a_actor)) m *= 2.0f;   // (Noah: "Webbed ones take double damage")
+		// (Noah's pick, Nov 29: Cocoon in place of Double Damage - the webbed no longer take double; those that die webbed are
+		// wrapped up and burst into more spiderlings: OnDeath)
 		return m;
 	}
 	// a blow or an arrow of yours landed with the donated weapon in hand: its power
@@ -1365,15 +1384,36 @@ namespace coa::Tablet
 				av->RestoreActorValue(RE::ActorValue::kHealth, mx * 0.02f);
 			}
 		// ---- (Nov 27, build 3: the eleven Noah added) each one's light; their heavies go off on the swing itself (OnSwing)
-		} else if (id == "fushammer") {   // (Voice of the Mountain) every hit staggers the dead back a step
+		} else if (id == "fushammer") {   // (Voice of the Mountain; Noah's pick, Nov 29: Gale Hammer) each hit throws a gust through the
+			// one struck that pushes the dead behind it back too
 			Gun::Knock(a_target, 0.6f);
 			Gun::ElemBurst(3, Mid(a_target), 0.4f, 0.0f, 0.5f);
+			if (p) {
+				RE::NiPoint3 d = tp - p->GetPosition();
+				d.z = 0;
+				if (const float L = d.Length(); L > 1.0f) {
+					d = d * (1.0f / L);
+					Gun::FxBlast("shoutarea", tp + d * 150.0f + RE::NiPoint3{ 0, 0, 60.0f });
+					for (auto* o : Cone(tp, d, 450.0f, 0.75f)) {
+						if (o == a_target) continue;
+						Gun::HitShare(o, S * 0.3f);
+						Tasks::Add([h = o->GetHandle(), tp] { if (auto t = h.get(); t && !t->IsDead()) Gun::Fling(t.get(), tp, 8.0f); });
+					}
+				}
+			}
 		} else if (id == "soulrender") {   // (its kills fill the gem: OnDeath) a wisp of the soul it tears at
 			Gun::ElemBurst(6, Mid(a_target), 0.35f, 0.0f, 0.5f);
-		} else if (id == "chaurus") {   // (Chaurus Fang) hits poison the dead
-			Gun::Burn(a_target, S * 0.06f, 5.0f, 3);
-			Mark(g_poison, a_target, 6.0f);
-			Gun::Puddle(3, tp, 0.25f, 1.5f);
+		} else if (id == "chaurus") {   // (Chaurus Fang; Noah's pick, Nov 29: Paralytic Bite) three hits on the same one of the dead
+			// paralyse it for 2 s
+			if (g_bites.size() > 200) g_bites.clear();
+			if (++g_bites[a_target->GetFormID()] >= 3) {
+				g_bites.erase(a_target->GetFormID());
+				Director::Web(tp, 45.0f, 2.0f, 97.0f, false);
+				Gun::FxBlast("spiderspit", Mid(a_target));
+				Gun::Puddle(3, tp, 0.35f, 2.0f);
+			} else {
+				Gun::Puddle(3, tp, 0.15f, 1.0f);
+			}
 		} else if (id == "bound") {   // (Mace of the Bound) hits brand the dead with a violet mark
 			Mark(g_brand, a_target, 8.0f);
 			if (auto* sh = Forms::Ours(gen::kSoulPurple) ? Forms::Ours(gen::kSoulPurple)->As<RE::TESEffectShader>() : nullptr) a_target->ApplyEffectShader(sh, 8.0f);
@@ -1415,15 +1455,18 @@ namespace coa::Tablet
 		} else if (id == "apocrypha") {   // (Nov 27, Noah: "Every cast, every 5th ring") a tentacle lashes up at the one you aim at;
 			// every fifth cast a ring of them bursts round you and drags the dead within 6 m under for 5 s
 			auto* p = RE::PlayerCharacter::GetSingleton();
-			if (g_count % 5 == 0 && p) {
-				const RE::NiPoint3 me = p->GetPosition();
-				for (int k = 0; k < 8; ++k) {
-					const float a = 2.0f * RE::NI_PI * k / 8.0f;
-					Gun::FxBlast("tentacle", me + RE::NiPoint3{ std::cos(a) * 330.0f, std::sin(a) * 330.0f, 0.0f }, 0.06f * k);
+			if (g_count % 5 == 0 && p) {   // (Noah's pick, Nov 29: Lurker's Arm) one giant tentacle rises and sweeps a wide arc in
+				// front of you, knocking every one of the dead in it down
+				const RE::NiPoint3 me = p->GetPosition(), fwd = Fwd(p), side{ -fwd.y, fwd.x, 0.0f };
+				for (int k = 0; k < 9; ++k) {
+					const float a = -1.2f + 0.3f * static_cast<float>(k);
+					Gun::FxBlast("tentacle", me + (fwd * std::cos(a) + side * std::sin(a)) * 420.0f, 0.05f * k);
 				}
-				Director::Web(me, 600.0f, 5.0f, 97.0f, false);
-				for (auto* o : Gun::FoesNear(me, 600.0f)) Gun::Burn(o, S * 0.3f, 5.0f, 3);
-				Hud::Banner("Hermaeus Mora drags them under", 1.5f);
+				for (auto* o : Cone(me, fwd, 800.0f, 0.2f)) {
+					Gun::HitShare(o, S * 1.2f);
+					const float d = o->GetPosition().GetDistance(me);
+					Tasks::Later(0.1f + d / 4000.0f, [h = o->GetHandle(), me] { if (auto t = h.get(); t && !t->IsDead()) Gun::Fling(t.get(), me, 16.0f); });
+				}
 			} else {
 				RE::Actor* t = nullptr;
 				RE::NiPoint3 at = AimPoint(&t);
@@ -1491,36 +1534,66 @@ namespace coa::Tablet
 			}
 			g_souls.clear();
 			Hud::Banner("The souls in Soulrender rise", 1.5f);
-		} else if (id == "chaurus") {   // a spray of venom in a cone
-			g_heavyCool = 0.6f;
-			Gun::FxBlast("spiderspit", me + fwd * 140.0f + RE::NiPoint3{ 0, 0, 70.0f });
-			Gun::FxBlast("poisongas", me + fwd * 260.0f);
-			for (auto* o : Cone(me, fwd, 450.0f, 0.6f)) {
-				Gun::Burn(o, S * 0.08f, 5.0f, 3);
-				Mark(g_poison, o, 6.0f);
-			}
-		} else if (id == "bound") {   // a slam that brands every one of the dead within 6 m
-			g_heavyCool = 0.8f;
+		} else if (id == "chaurus") {   // (Noah's pick, Nov 29: Hunter's Spit) a glob of venom flung 10 m that bursts into a pool the dead
+			// rot in (6 s; what dies poisoned in it bursts into acid as before)
+			g_heavyCool = 1.0f;
+			Gun::FxBlast("spiderspit", me + fwd * 120.0f + RE::NiPoint3{ 0, 0, 80.0f });
+			const RE::NiPoint3 at = me + fwd * 1000.0f;
+			Tasks::Later(0.45f, [at, S] {
+				Gun::FxScope fxs2("tab_chaurus_heavy");
+				Gun::FxBlast("poisongas", at);
+				Gun::Puddle(3, at, 1.1f, 6.0f);
+				for (int k = 0; k < 6; ++k) {
+					Tasks::Later(static_cast<float>(k), [at, S] {
+						for (auto* o : Gun::FoesNear(at, 320.0f)) {
+							Gun::Burn(o, S * 0.08f, 2.0f, 3);
+							Mark(g_poison, o, 6.0f);
+						}
+					});
+				}
+			});
+		} else if (id == "bound") {   // (Noah's pick, Nov 29: Oblivion Gate) the slam tears a small gate open ahead that pulls the dead
+			// in for 2 s, then snaps shut in fire (branding what it burns)
+			g_heavyCool = 2.5f;
 			Gun::FxBlast("giantslam", me);
-			Gun::Ring("purple", me, 40.0f, 600.0f, 0.6f);
-			Gun::PurpleFire(me, 0.6f, 0.0f, 0.8f);
-			auto* sh = Forms::Ours(gen::kSoulPurple) ? Forms::Ours(gen::kSoulPurple)->As<RE::TESEffectShader>() : nullptr;
-			for (auto* o : Gun::FoesNear(me, 600.0f)) {
-				Mark(g_brand, o, 8.0f);
-				if (sh) o->ApplyEffectShader(sh, 8.0f);
-			}
+			const RE::NiPoint3 gate = me + fwd * 400.0f;
+			Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", gate + RE::NiPoint3{ 0, 0, 90.0f }, 1.4f, 0.0f, 2.2f, true);
+			Gun::PurpleFire(gate, 0.7f, 0.0f, 2.0f);
+			Gun::Ring("purple", gate, 600.0f, 60.0f, 2.0f);
+			for (auto* o : Gun::FoesNear(gate, 600.0f)) Pull(o, gate, 2.0f);
+			Tasks::Later(2.0f, [gate, S] {
+				Gun::FxScope fxs2("tab_bound_heavy");
+				Gun::ElemBurst(0, gate + RE::NiPoint3{ 0, 0, 60.0f }, 1.3f, 0.0f, 0.8f);
+				Gun::PurpleFire(gate, 1.1f, 0.0f, 0.8f);
+				Gun::AreaHurt(gate + RE::NiPoint3{ 0, 0, 40.0f }, 350.0f, S * 1.4f, "");
+				auto* sh = Forms::Ours(gen::kSoulPurple) ? Forms::Ours(gen::kSoulPurple)->As<RE::TESEffectShader>() : nullptr;
+				for (auto* o : Gun::FoesNear(gate, 350.0f)) {
+					Mark(g_brand, o, 8.0f);
+					if (sh) o->ApplyEffectShader(sh, 8.0f);
+					Gun::Knock(o, 1.0f);
+				}
+			});
 		} else if (id == "giantclub") {   // a ground stomp that knocks down every one of the dead within 8 m
 			g_heavyCool = 0.8f;
 			Gun::FxBlast("giantslam", me);
 			Gun::Ring("white", me, 40.0f, 800.0f, 0.7f);
 			Gun::AreaHurt(me, 800.0f, S * 0.9f, "");
 			for (auto* o : Gun::FoesNear(me, 800.0f)) Gun::Knock(o, 1.0f);
-		} else if (id == "spriggan") {   // roots burst from the ground and hold every one of the dead within 6 m for 4 s
-			g_heavyCool = 0.8f;
-			Director::Web(me, 600.0f, 4.0f, 97.0f, false);
-			int n = 0;
-			for (auto* o : Gun::FoesNear(me, 600.0f)) if (n++ < 10) Gun::Puddle(3, o->GetPosition(), 0.45f, 4.0f);
-			Gun::Puddle(3, me, 1.2f, 4.0f);
+		} else if (id == "spriggan") {   // (Noah's pick, Nov 29: Spriggan's Grove) a ring of glowing growth spreads round you for 6 s:
+			// you heal in it (3% a second) and the dead in it slow
+			g_heavyCool = 6.0f;
+			Gun::Ring("sun", me, 60.0f, 600.0f, 6.0f);
+			Gun::Puddle(3, me, 1.6f, 6.0f);
+			Director::Web(me, 600.0f, 6.0f, 60.0f, false);
+			for (int k = 0; k < 6; ++k) {
+				Tasks::Later(static_cast<float>(k) + 0.5f, [me] {
+					auto* pl = RE::PlayerCharacter::GetSingleton();
+					if (!pl || pl->IsDead() || pl->GetPosition().GetDistance(me) > 600.0f) return;
+					auto* av = pl->AsActorValueOwner();
+					av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.03f);
+					Gun::ElemBurst(4, pl->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f }, 0.3f, 0.0f, 0.4f);
+				});
+			}
 		}
 	}
 	// one of the dead fell: what the new ones leave on them goes off; your kills with one in hand counted
@@ -1544,6 +1617,20 @@ namespace coa::Tablet
 			Gun::FxScope fxs("tab_bound_hit");
 			Gun::PurpleFire(at, 0.9f, 0.0f, 1.2f);
 			Gun::AreaHurt(at + RE::NiPoint3{ 0, 0, 40.0f }, 280.0f, S * 0.6f, "");
+		}
+		if (Marked(g_webbed, a_dying)) {   // (Noah's pick, Nov 29: Cocoon) the dead that die in the web are wrapped up, and burst into
+			// more spiderlings that web and bite the dead beside them
+			Gun::FxScope fxs("tab_eggsac_hit");
+			Gun::FxBlast("spiderspit", at + RE::NiPoint3{ 0, 0, 30.0f });
+			Gun::Puddle(3, at, 0.4f, 1.2f);
+			Tasks::Later(1.0f, [at, S] {
+				Gun::FxBlast("spiderspit", at + RE::NiPoint3{ 0, 0, 40.0f });
+				for (auto* o : Gun::FoesNear(at, 300.0f)) {
+					Mark(g_webbed, o, 3.0f);
+					Gun::Burn(o, S * 0.1f, 3.0f, 3);
+				}
+				Director::Web(at, 300.0f, 3.0f, 97.0f, false);
+			});
 		}
 		g_webbed.erase(a_dying->GetFormID());
 		if (!a_mine) return;
@@ -1658,7 +1745,13 @@ namespace coa::Tablet
 					Gun::FxScope fxs("tab_atronach_hit");
 					Gun::ElemBurst(0, at + RE::NiPoint3{ 0, 0, 40.0f }, 0.6f, 0.0f, 0.5f);
 					Gun::AreaHurt(at + RE::NiPoint3{ 0, 0, 40.0f }, 300.0f, S * 0.5f, "");
-					if (k == 10) Gun::FxBlast("atrofire", at + RE::NiPoint3{ 0, 0, 30.0f });   // (it dances when it's done)
+					if (k == 10) {   // (Noah's pick, Nov 29: Last Blast) when it's done it bursts in fire, burning every one of the dead round it
+						Gun::FxBlast("atrofire", at + RE::NiPoint3{ 0, 0, 30.0f });
+						Gun::ElemBurst(0, at + RE::NiPoint3{ 0, 0, 50.0f }, 1.4f, 0.0f, 0.8f);
+						Gun::Ring("fire", at, 40.0f, 450.0f, 0.7f);
+						for (auto* o : Gun::FoesNear(at, 450.0f)) Gun::Burn(o, S * 0.25f, 4.0f, 0);
+						Gun::AreaHurt(at + RE::NiPoint3{ 0, 0, 40.0f }, 450.0f, S * 1.2f, "");
+					}
 				});
 			}
 		}
