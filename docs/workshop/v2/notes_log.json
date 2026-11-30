@@ -1,5 +1,18 @@
 [
  {
+  "build": "Your message, Nov 29 evening (built in 243679a and 74f52ce)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-29 17:33",
+    "where": "chat",
+    "note": "Alright the doc is looking great just make sure everything confirmed in the doc is actually what's seen in the game. I also don't see the dragon priest weapons on here and make sure in the systems tab is all up to date after each build so it's accurate information especially the being built as well as the ideas I want done.",
+    "choice": "Soulcaller, Dragon Slayer, Mutagen: the doc's picks",
+    "done": "Every pick checked against the game. Four didn't match (the Soulcaller's and the Dragon Slayer's looks, the Mutagen Staff's strike) - your answers put the doc's in the game; eight Tablet move picks built; every move marked (in the game). Weapons > Dragon Priest relics added. Systems: every status checked, \"Built - not on your PC yet\", \"Being built now\" and \"Your ideas still to do\"; the build now stops if Systems isn't checked against the newest game build."
+   }
+  ]
+ },
+ {
   "build": "Your doc, Nov 29 evening (built in bb017e8)",
   "date": "2026-11-29",
   "notes": [
@@ -215,7 +228,7 @@
     "where": "doc: In-game UI (compass)",
     "note": "make sure all the skyrim map icons show on the compass as well. It should show my mods structures and skyrims base.",
     "choice": "",
-    "done": "Your clarification taken: every map icon (Skyrim's and ours) shows on the compass once that place is discovered. Not built yet: next build (in Now > Waiting on me, with what it needs)."
+    "done": "Built in f33bb91 (on your PC): every map icon on the compass once discovered; the Echo Altars and the Tablet once their city is found (d331bd6)."
    },
    {
     "when": "2026-11-29 08:15",
@@ -229,7 +242,7 @@
     "where": "doc: In-game UI (inv_new)",
     "note": "the model needs to be centered and if the weapon has animations it should show the animations. ",
     "choice": "",
-    "done": "Not built yet: next build (in Now > Waiting on me, with what it needs). A question on the animations is in Now > Decisions."
+    "done": "Built in d331bd6: the model centred, turning about its middle, a weapon of ours wearing its look (your answer: its look, no animations)."
    },
    {
     "when": "2026-11-29 08:17",
@@ -243,14 +256,14 @@
     "where": "doc: In-game UI (mag_new)",
     "note": "the magic model previews needs to look like the base skyrim element inventory models. ",
     "choice": "",
-    "done": "Not built yet: next build (in Now > Waiting on me, with what it needs)."
+    "done": "Built in 515a4b2 (on your PC): the spell's model is Skyrim's own, shown large; the doc's preview drawn to look like it."
    },
    {
     "when": "2026-11-29 08:18",
     "where": "doc: In-game UI (tab_new)",
     "note": "make the icons for each category animated that makes sense for the menu like the magic tab should have a magical high quality animatio. ",
     "choice": "",
-    "done": "Not built yet: next build (in Now > Waiting on me, with what it needs)."
+    "done": "Built in d331bd6: Skills' bars rising, Magic's arcane circle round a living flame, Items' pack and coin, Map's route and needle."
    },
    {
     "when": "2026-11-29 07:37",

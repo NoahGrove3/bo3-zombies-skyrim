@@ -229,8 +229,8 @@
    "id": "cw_onemodel",
    "sys": "classes",
    "t": "One model per class weapon",
-   "st": "ready",
-   "what": "Your picks - the Dragon Priest scythe, our own quarterstaff, wand and rapier - in the game, our own models made solid.",
+   "st": "done",
+   "what": "The same as \"One model per class weapon, in game\" (kept there).",
    "how": "Pick each class and climb its tiers.",
    "look": "One model through every tier.",
    "note": "",
@@ -377,8 +377,8 @@
    "id": "cw_ownmodels",
    "sys": "classes",
    "t": "Our own models from Skyrim's meshes",
-   "st": "idea",
-   "what": "Each class weapon (and later the Tablet's) built from Skyrim, Dawnguard and Dragonborn parts: no mod needed for it.",
+   "st": "done",
+   "what": "Done: our own Daedric rapier, Elder Wand and Ebony quarterstaff from Skyrim's own meshes, and the scythes (see \"Our own class weapon models\"); the Tablet's Frostmourn, Wyrmspine and the Soulcaller's Staff too (\"More of our own models\").",
    "how": "",
    "look": "",
    "note": "",
@@ -499,8 +499,8 @@
    "id": "cw_sheath",
    "sys": "classes",
    "t": "Sheathing the Mutagen Staff",
-   "st": "building",
-   "what": "It must stay the Mutagen Staff when drawn and sheathed.",
+   "st": "idea",
+   "what": "Your note: it must stay the Mutagen Staff when drawn and sheathed. Not started yet.",
    "how": "",
    "look": "",
    "note": "Failed last test (no note).",
@@ -515,7 +515,7 @@
    "how": "A shock spell in your other hand, the rapier at each tier.",
    "look": "Lightning crawling along the blade from Tier III.",
    "note": "\"The shock effect on the spellbound rapier still looks wrong\".",
-   "since": ""
+   "since": "515a4b2"
   },
   {
    "id": "cw_radiant",
@@ -526,7 +526,7 @@
    "how": "A heavy attack with the quarterstaff.",
    "look": "A pillar of dawn light where you strike.",
    "note": "\"looks like a poorly done white line standing vertically\".",
-   "since": ""
+   "since": "515a4b2"
   },
   {
    "id": "sp_own",
@@ -581,14 +581,14 @@
    "how": "Throw each flask.",
    "look": "The nova where it lands.",
    "note": "",
-   "since": ""
+   "since": "515a4b2"
   },
   {
    "id": "rl_abilities",
    "sys": "relics",
    "t": "Relic abilities rebuilt",
    "st": "building",
-   "what": "Your answer: keep the relics' moves as they are, their effects redone on the element kits. Next.",
+   "what": "Your answer: keep the relics' moves as they are, their effects redone on the element kits. Next build.",
    "how": "",
    "look": "",
    "note": "Vahlok's chains and the real-parts effects failed your last test.",
@@ -599,7 +599,7 @@
    "sys": "relics",
    "t": "The ten relics and what they do",
    "st": "done",
-   "what": "Keyhammer, Mistblade, Windcutter, Glacier Greatsword, Storm Blade, Sacrifice Knife, Grief Blade, Sealbreaker, Nightcaller's Scythe, Arcane Maul.",
+   "what": "All ten in the game, each dropped to every player when its city's Dragon Priest falls, each our own model with its own look: see them in Weapons > Dragon Priest relics.",
    "how": "",
    "look": "",
    "note": "",
@@ -734,7 +734,7 @@
    "sys": "wonders",
    "t": "The wonders' looks, each with its second",
    "st": "ready",
-   "what": "Your picks: the Soulcaller Spectral Mist + Soul Fire; the Mutagen Staff Transmutation Runes + Living Mutagen (on its orb); the Dragon Slayer Dragonfire Runes + Slayer's Runes; Alduin's Bane Words of Power + World-Eater's Fire.",
+   "what": "Your picks: the Soulcaller Conjurer's Runes + Soul Wisps; the Mutagen Staff Transmutation Runes + Living Mutagen (on its orb); the Dragon Slayer Golden Mist + Sovngarde Light; Alduin's Bane Words of Power + World-Eater's Fire; the Javelin Elemental Edge + Wyrm Ember. (The Soulcaller's and the Slayer's changed in the doc on Nov 29 morning; the game wears them from 243679a, your answer.)",
    "how": "Draw each wonder and look at it.",
    "look": "Each in your picked look with the second laid over it.",
    "note": "Last test (3edd0b7): Soulcaller flat from some angles; the Mutagen Staff's look below its orb. Now the aura on each, and the Mutagen look on the orb in first person.",
@@ -745,7 +745,7 @@
    "sys": "classes",
    "t": "Tier looks: Destruction's Tier I, the Legendary layers",
    "st": "ready",
-   "what": "Your tier picks: the Destruction wand in Sorcery at Tier I, then Glintstone Mist; at Legendary (Ascend) the Summoner's quarterstaff adds Dawn Halo and the Spellsword's rapier adds Spellbound over its look; the Alchemist and Destruction at their brightest.",
+   "what": "Your tier looks as the game has them now: one look through every tier, more of it and brighter each tier (Sorcery at Tier I was retired on Nov 29). At Legendary: the Alchemist's Shadowflame burns twice over; the Destruction wand's Glintstone Mist at its brightest; the Summoner's Sunfire with Dawn Halo over it; the Spellsword's rapier its element's second look (no spell: Bare Blade + Spellbound; fire: Searing Edge + Fire-Bound; frost: Frost-Bound + Cold Steel; shock: Storm-Bound + Live Wire; sun: Sun-Bound + Dawnguard; arcane: Mana Edge + Arcane-Bound).",
    "how": "Tester's Kit: the wand at Tier I then II; the quarterstaff and rapier at Tier III then Ascend.",
    "look": "The wand's look changes from Tier I to II; the quarterstaff and rapier gain a second look at Ascend.",
    "note": "Last test (3edd0b7): \"it's the old preview selections ... the low quality 2D effects\". The aura the preview draws is now in the game on every look.",
@@ -789,8 +789,8 @@
    "id": "sm_portal",
    "sys": "summons",
    "t": "Summons come out of the portal",
-   "st": "building",
-   "what": "Conjurations and the Soulcaller's pride should step out of Skyrim's conjuring portal.",
+   "st": "idea",
+   "what": "Your note: the Summoner's conjurations should step out of Skyrim's conjuring portal (the Soulcaller's cats already do). Not started yet.",
    "how": "",
    "look": "",
    "note": "\"Doesn't come out of the Skyrim summon portal they just pop up\".",
@@ -911,7 +911,7 @@
    "sys": "altars",
    "t": "Trials redesigned",
    "st": "idea",
-   "what": "All four trials redone with their sounds and visuals: the rings you couldn't see, the souls, the seals that were only magic visuals.",
+   "what": "Your note: all four trials redone with their sounds and visuals - the rings you couldn't see, the souls, the seals that were only magic visuals. Not started yet.",
    "how": "",
    "look": "",
    "note": "\"We are going to have to redesign these with their sounds and visuals\".",
@@ -921,8 +921,8 @@
    "id": "al_rings",
    "sys": "altars",
    "t": "Trial rings visible",
-   "st": "building",
-   "what": "Part of the trials redesign.",
+   "st": "idea",
+   "what": "Part of the trials redesign (not started yet).",
    "how": "",
    "look": "",
    "note": "\"The ring is still invisible for all the quests\".",
@@ -932,8 +932,8 @@
    "id": "al_souls",
    "sys": "altars",
    "t": "Lay the Restless to Rest",
-   "st": "building",
-   "what": "Part of the trials redesign.",
+   "st": "idea",
+   "what": "Part of the trials redesign (not started yet).",
    "how": "",
    "look": "",
    "note": "\"Very visually wrong, the circle is invisible ... the audio effects are overwhelming\".",
@@ -943,8 +943,8 @@
    "id": "al_seals",
    "sys": "altars",
    "t": "Break the Priest's Seals",
-   "st": "building",
-   "what": "Part of the trials redesign.",
+   "st": "idea",
+   "what": "Part of the trials redesign (not started yet).",
    "how": "",
    "look": "",
    "note": "\"the seals for the last trial are just magic ability visuals\".",
@@ -1054,8 +1054,8 @@
    "id": "wo_grass",
    "sys": "world",
    "t": "Floating grass at Riverwood's water",
-   "st": "building",
-   "what": "One grass piece floating over the water at Riverwood.",
+   "st": "idea",
+   "what": "Your note: one grass piece floating over the water at Riverwood. Not started yet.",
    "how": "",
    "look": "",
    "note": "\"one grass piece that was floating over the water at riverwood other than that it's good\".",
@@ -1355,7 +1355,7 @@
    "sys": "combat",
    "t": "The dead jumping when struck",
    "st": "building",
-   "what": "A probe: any of the dead that moves more than 45 units right after your hit is written to the log, with why (ragdoll, stagger).",
+   "what": "In the game since f88dc6b as a probe: any of the dead that moves more than 45 units right after your hit is written to the log, with why. Waiting on a log from a night where you see it.",
    "how": "",
    "look": "",
    "note": "\"when hitting enemies with the frostmourn rapier they twitch or teleport for a split second ... this needs to be fixed for all weapons\".",
@@ -1455,7 +1455,7 @@
    "sys": "menu",
    "t": "Keyboard dead with the controller connected",
    "st": "building",
-   "what": "Your answers: nothing responds at all, and the PS5 controller was connected. The log shows the keys reaching the game; this build writes the first 40 keys you press in play to the log with what could have stopped them (paused, controls off, menus up, the movement it saw) to find where they are lost.",
+   "what": "In the game as a probe: the first 40 keys you press in play are written to the log. Waiting on a log from a game where the keyboard stops with the controller connected.",
    "how": "",
    "look": "",
    "note": "Your note (Nov 28): \"it doesn't work when I use my laptop's keyboard and trackpad\".",
@@ -1901,7 +1901,7 @@
    "sys": "classes",
    "t": "Movesets from the game's own animations",
    "st": "building",
-   "what": "Your answer: all at once, our own animations. Most of your picks are Skyrim's own swings (the one- and two-handed sets, the bow, the fists) - the game already plays those, nothing needed. The staffs and wands cast pointing where they fire, and the Javelin throws, as now. Our own quarterstaff and pike sets come next with our animation writer; one question first in Now > Decisions.",
+   "what": "Your answer: our own animations for the movesets. Skyrim's own swings already play; our own quarterstaff and pike sets come next, after your animation test (Now > Decisions).",
    "how": "",
    "look": "",
    "note": "",
@@ -1943,24 +1943,24 @@
   {
    "id": "ui_statbars",
    "sys": "hud",
-   "t": "The stat bars: remade on yours",
-   "st": "idea",
-   "what": "Your note (Nov 29 morning): \"The current health bar still looks better than those ones.\" The three remade on yours: the same plate, sizes and places, the shout still in the rim - A Tempered (finer iron, glowing bar edges, numbers on magicka and stamina, a shout keystone), B Dragonbone (bone horns at the points, spines along the top, a claw-mark medallion for the shout), C Word Wall (dragon script cut in the plate, the shout's three words lighting as it comes back). Yours is shown beside them, drawn as the game draws it, to keep if you like it best.",
+   "t": "The stat bars: remade on yours (you picked Tempered)",
+   "st": "done",
+   "what": "Three designs remade on your bars; you picked A, Tempered - see \"The stat bars: A, Tempered\".",
    "how": "",
    "look": "",
    "note": "",
-   "since": "d027ec3"
+   "since": ""
   },
   {
    "id": "pz_bo3",
    "sys": "altars",
    "t": "A BO3-style puzzle for each city",
-   "st": "ready",
+   "st": "built",
    "what": "Your picks and answers: ten optional puzzles, 10,000 Cursed Essence each, once a game. Each wakes when you come near a found city's Echo Altar, its task in the tracker (no pop-ups): Riverwood's soul chests (15 kills each), Whiterun's sap (three carries), Solitude's seven ravens, Windhelm's flame (carry it, hold the altar 60 s), Markarth's pylons and lifts, Riften's five skulls (seen only under your aim), Falkreath's graves (they light in turn - your answer), Morthal's lily pads, Dawnstar's six candles, Winterhold's crystals. Their pieces stand round each altar - their places are a first guess and may want moving once you've walked them.",
    "how": "Walk to a city you've found and go near its Echo Altar; follow the tracker's line.",
    "look": "The pieces round the altar; 10,000 essence when it's solved.",
    "note": "",
-   "since": "d027ec3"
+   "since": "d331bd6"
   },
   {
    "id": "cw_realfire",
@@ -1977,8 +1977,8 @@
    "id": "cw_trinity",
    "sys": "classes",
    "t": "A sixth Destruction look: the Elemental Trinity",
-   "st": "idea",
-   "what": "Your note: \"a triple elemental version like frost fire and lightning intertwined\". Added as a choice (your answer): fire, frost mist and crawling lightning together along the wand. Pick it in Weapons > Class weapons to put it in the game; your look stays o1 until then.",
+   "st": "done",
+   "what": "A choice in Weapons > Class weapons (the wand's sixth look). Not worn in the game: your Destruction look is Glintstone Mist.",
    "how": "",
    "look": "",
    "note": "",
@@ -2054,12 +2054,12 @@
    "id": "ui_inv3",
    "sys": "hud",
    "t": "The inventory's model centred and moving",
-   "st": "ready",
+   "st": "built",
    "what": "Your note and answer: the model centred, and its look moving on it. The item's own model now turns about its middle, not its grip, and a weapon of ours wears its look on it (a class weapon as you hold it, at its tier).",
    "how": "Open the inventory on a weapon of ours, a Tablet weapon and one of Skyrim's.",
    "look": "The model centred in its space; ours glowing with their look.",
    "note": "",
-   "since": "515a4b2"
+   "since": "d331bd6"
   },
   {
    "id": "ui_mag3",
@@ -2076,18 +2076,18 @@
    "id": "ui_tab3",
    "sys": "hud",
    "t": "Animated category icons",
-   "st": "ready",
+   "st": "built",
    "what": "Your note: the Tab menu's signs are alive - Skills' bars rising in turn, the Items pack swaying with a coin flashing out, the Map's route drawing itself under a swinging needle, and Magic an arcane circle turning round a living flame with sparks orbiting it. (The workshop's mock now shows the game's four: Skills, Items, Map, Magic.)",
    "how": "Press Tab and look at each medallion; hover each.",
    "look": "Each sign moving; Magic the richest.",
    "note": "",
-   "since": "515a4b2"
+   "since": "d331bd6"
   },
   {
    "id": "cw_livingflame",
    "sys": "classes",
    "t": "The Alchemist: one living flame, Tier II to Legendary",
-   "st": "ready",
+   "st": "built",
    "what": "Your note: \"The flame look should be one living flame on the blade and tier 2-legendary look the same. Legendary should look the most expressive.\" Shadowflame is now one row of Skyrim's filmed flames packed so close along the blade they burn as one sheet; Tier II, III and Legendary show that same flame, and Legendary burns it twice over, brighter. In the doc the flames share one field of fire, so they move as one.",
    "how": "The scythe at Tier II, III and Legendary.",
    "look": "One violet flame along the whole blade; at Legendary, bigger and brighter.",
@@ -2098,8 +2098,8 @@
    "id": "cw_fumes",
    "sys": "classes",
    "t": "Alchemist's Fumes (the Smoke made its own)",
-   "st": "idea",
-   "what": "Your answer: toxic fumes. The Alchemist's second look is now a green-violet poison vapour curling off the blade, spores drifting from it - nothing like the Shadowflame. Pick it in Weapons > Class weapons to wear it.",
+   "st": "done",
+   "what": "A choice in Weapons > Class weapons (the scythe's second look). Not worn in the game: your Alchemist look is Shadowflame, twice over at Legendary.",
    "how": "",
    "look": "",
    "note": "",
@@ -2109,7 +2109,7 @@
    "id": "cw_sselements",
    "sys": "classes",
    "t": "The Spellsword: its look in each element, a clear ladder",
-   "st": "ready",
+   "st": "built",
    "what": "Your note: \"The look from base-legendary [too] similar and the spellsword should have a different look depending on what element the spell on the other hand is.\" The rapier already changes its look by the spell in your other hand - the workshop now shows each (No spell, Fire, Frost, Shock, Sun, Arcane) with its own buttons. Every element is a ladder: Tier I its skin, Tier II a bright line along the edge, Tier III the element itself (one living flame for fire, ice needles and frost for frost, crawling lightning for shock, sunfire and rays for sun, wisps for arcane), Legendary its second look laid over. Your picks are now kept per element.",
    "how": "The rapier with a fire, a frost and a shock spell in your other hand, at each tier.",
    "look": "Each element plainly its own; each tier plainly more than the last.",
@@ -2120,8 +2120,8 @@
    "id": "cw_trinity2",
    "sys": "classes",
    "t": "The Elemental Trinity: now in the ladder",
-   "st": "idea",
-   "what": "Your note: \"I don't see the fire, frost, and lightning look on the [Carian] wand.\" The ladder only showed three looks, so the sixth never appeared - it now has its own row, second. It is also wound tighter: a denser flame, stronger frost and lightning. Pick it to put it in the game.",
+   "st": "done",
+   "what": "Its row shows in the wand's ladder. Not worn in the game: your Destruction look is Glintstone Mist.",
    "how": "",
    "look": "",
    "note": "",
@@ -2131,7 +2131,7 @@
    "id": "ui_bars_a",
    "sys": "hud",
    "t": "The stat bars: A, Tempered",
-   "st": "ready",
+   "st": "built",
    "what": "Your pick. Your bars finished more finely: the iron shaded with a fine inner rim; a glow, a bevel and a bright leading edge on each bar; magicka and stamina show their numbers while they're down; bronze diamonds where the bars meet; a keystone at the top of the rim, frost-bright when your shout is ready.",
    "how": "Take a hit, cast, sprint and shout.",
    "look": "The numbers on magicka and stamina appear only while they're down; the keystone lights when the shout comes back.",
@@ -2142,7 +2142,7 @@
    "id": "ui_compass5",
    "sys": "hud",
    "t": "The Echo Altars and the Tablet on the compass once found",
-   "st": "ready",
+   "st": "built",
    "what": "Your answer: they show only once their city is discovered, like every other map icon.",
    "how": "Start a new game and look at the compass before and after finding a city.",
    "look": "No altar or Tablet on the compass until its city is found.",
@@ -2153,7 +2153,7 @@
    "id": "cw_oneflame",
    "sys": "classes",
    "t": "One flame over the whole blade, flowing to the tip",
-   "st": "ready",
+   "st": "built",
    "what": "Your note on the Alchemist, the Summoner and the Spellsword's fire: \"one flame covering the whole blade moving towards the blades tip. It should not be a bunch of different fire pieces.\" Each is now one sheet of fire standing out of the whole edge - fanned round it so it's a flame from every side - its tongues flowing tipward end to end, the steel burning faintly under it. The scythe's Legendary burns it twice over.",
    "how": "The scythe, the quarterstaff (Legendary) and the rapier with a fire spell, at each tier.",
    "look": "One flame along the whole edge, flowing toward the tip - no separate pieces.",
@@ -2164,7 +2164,7 @@
    "id": "cw_wandtip",
    "sys": "classes",
    "t": "The Carian Wand: one mist, brighter each tier, a glowing tip",
-   "st": "ready",
+   "st": "built",
    "what": "Your note: \"one flame covering the whole blade moving towards the blades tip and gets brighter through the tiers remember to add the glowing tip on this new wand model that pulses lightly each cast with the cast sound effect.\" Glintstone Mist now wraps the whole wand, flowing to its tip; the wand wears all of it from Tier I and grows brighter each tier; a glowing star sits on the tip and swells with each cast, as the cast sounds.",
    "how": "Cast with the wand at each tier.",
    "look": "A purple mist wrapping the wand, brighter each tier; the tip's star pulsing with each cast.",
@@ -2175,7 +2175,7 @@
    "id": "cw_ssbolt",
    "sys": "classes",
    "t": "The Spellsword: one bolt hilt to tip, a holy glow that grows",
-   "st": "ready",
+   "st": "built",
    "what": "Your notes: shock \"real lightning moving from the hilt to the blade tip as one piece\"; sun \"a holy glow that grows through the tiers\". Storm-Bound is now one bolt the length of the blade, crackling; Sun-Bound is a holy golden glow - no flames - growing each tier. Your per-element picks are in: Arcane wears Mana Edge with Arcane-Bound over it at Legendary.",
    "how": "The rapier with a shock, a sun and an arcane spell in your other hand, at each tier.",
    "look": "One bolt down the blade; a golden glow growing; arcane beads along the edge.",
@@ -2186,12 +2186,89 @@
    "id": "cw_wandthin",
    "sys": "classes",
    "t": "The Carian Wand's mist thinner",
-   "st": "ready",
+   "st": "built",
    "what": "Your note: \"Looks fantastic but make the effect thinner so it aligns with the wand shape better.\" The mist now hugs the wand, half as wide.",
    "how": "Draw the wand at each tier.",
    "look": "The mist close round the wand, following its shape.",
    "note": "",
    "since": "bb017e8"
+  },
+  {
+   "id": "wd_docpicks",
+   "sys": "wonders",
+   "t": "The Soulcaller, the Dragon Slayer and the Mutagen Staff as the doc has them",
+   "st": "built",
+   "what": "Your answers (Nov 29 evening): the doc had saved new picks for three wonders that never reached the game. Now the game matches: the Soulcaller's Staff in Conjurer's Runes with Soul Wisps; the Dragon Slayer in Golden Mist with Sovngarde Light; the Mutagen Staff's strike is Acid Splash - each strike splashes acid off its head over the dead in front of you (it was Mutating Strike).",
+   "how": "Draw the Soulcaller and the Dragon Slayer (the Tester's Kit); strike the dead with the Mutagen Staff.",
+   "look": "Runes and wisps on the Soulcaller's head; a golden mist and light on the Slayer; an acid burst and pool in front of you with each Mutagen strike.",
+   "note": "",
+   "since": "74f52ce"
+  },
+  {
+   "id": "tb_moves4",
+   "sys": "tablet",
+   "t": "Your move picks for eight more Tablet weapons",
+   "st": "built",
+   "what": "The doc showed these as your picks but the game still did the old ones; now built: Voice of the Mountain - Gale Hammer (each hit's gust pushes the dead behind back too); Chaurus Fang - Paralytic Bite (three bites on one paralyse it 2 s) and Hunter's Spit (a glob 10 m ahead bursts into a venom pool for 6 s); Mace of the Bound - Oblivion Gate (a gate tears open ahead, pulls the dead in for 2 s, snaps shut in fire); Grasp of Apocrypha - Lurker's Arm (every fifth cast one giant tentacle sweeps the front, knocking all down); Spriggan's Heartroot - Spriggan's Grove (6 s of growth round you: you heal, the dead slow); Lil' Atronach - Last Blast (it bursts in fire when done); the Egg Sac - Cocoon (the dead that die webbed burst into more spiderlings; no more double damage). Every Tablet weapon now does what the doc marks (in the game).",
+   "how": "The Tester's Kit: each of the eight, its light and heavy (the Atronach and the Egg Sac thrown).",
+   "look": "Each as its card in Weapons > Tablet lineup describes.",
+   "note": "",
+   "since": "74f52ce"
+  },
+  {
+   "id": "tb_models",
+   "sys": "tablet",
+   "t": "Models for the new Tablet weapons",
+   "st": "idea",
+   "what": "Your note: our own models for the weapons you added to the Tablet (they show without their model in the doc until each is made).",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "cw_unique",
+   "sys": "classes",
+   "t": "More unique weapons of our own",
+   "st": "idea",
+   "what": "Your note: \"make them look even better when we remake all the weapon models as well as more unique weapons since we won't rely on weapon mods anymore\".",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "tb_ourclaws",
+   "sys": "tablet",
+   "t": "Our own claws",
+   "st": "idea",
+   "what": "The Tablet's claws are still Animated Armoury's models; ours come with the claws' own moveset.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "kt_2k",
+   "sys": "world",
+   "t": "A 2K option for the effects",
+   "st": "idea",
+   "what": "Your pick: the effects ship in 4K with a 2K option in the MCM for weaker PCs. The 4K effects are in; the MCM option isn't built yet.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "pz_place",
+   "sys": "altars",
+   "t": "The puzzle pieces where you want them",
+   "st": "idea",
+   "what": "The ten puzzles' pieces stand where I guessed round each altar. Once you've walked them, tell me where any should go.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
   }
  ],
  "decisions": [
@@ -2882,18 +2959,42 @@
    "pick": "Fire Storm - then corrected: Immolate stays, Fire Storm replaces Inferno",
    "where": "workshop and your test",
    "done": "Immolate is back; Fire Storm takes Inferno's place in Walls (this build)."
+  },
+  {
+   "when": "2026-11-29",
+   "sys": "wonders",
+   "q": "The Soulcaller's look: the game had Spectral Mist + Soul Fire, the doc Conjurer's Runes + Soul Wisps.",
+   "pick": "Conjurer's Runes + Soul Wisps (the doc)",
+   "where": "chat",
+   "done": "The game wears it from 243679a."
+  },
+  {
+   "when": "2026-11-29",
+   "sys": "wonders",
+   "q": "The Dragon Slayer's look: the game had Dragonfire Runes + Slayer's Runes, the doc Golden Mist + Sovngarde Light.",
+   "pick": "Golden Mist + Sovngarde Light (the doc)",
+   "where": "chat",
+   "done": "The game wears it from 243679a."
+  },
+  {
+   "when": "2026-11-29",
+   "sys": "wonders",
+   "q": "The Mutagen Staff's strike: the game had Mutating Strike, the doc Acid Splash.",
+   "pick": "Acid Splash (the doc)",
+   "where": "chat",
+   "done": "Built in 74f52ce."
   }
  ],
  "latest": {
-  "build": "bb017e8",
+  "build": "74f52ce",
   "when": "Nov 29, evening",
-  "title": "Your doc notes: one flame over the whole blade, one bolt, the wand's glowing tip",
+  "title": "The doc and the game agree; the Dragon Priest relics; the Systems tab made accurate",
   "changes": [
-   "The Alchemist's, the Summoner's and the Spellsword's fire: one flame over the whole blade, flowing toward the tip - no separate pieces.",
-   "The Spellsword's shock: one bolt hilt to tip. Its sun: a holy glow that grows each tier. Your per-element picks in.",
-   "The Carian Wand: one mist wrapping it, brighter each tier, a glowing tip that pulses with each cast.",
-   "The Carian Wand's mist thinner, hugging the wand; the javelin with Wyrm Ember over Elemental Edge in every element.",
-   "Earlier today (d331bd6): the city puzzles, the Tempered bars, the Tab menu's signs, the inventory's model."
+   "Checked every pick the doc shows as yours against the game. Four didn't match; your answers put the doc's picks in the game: the Soulcaller (Conjurer's Runes + Soul Wisps), the Dragon Slayer (Golden Mist + Sovngarde Light), the Mutagen Staff's Acid Splash.",
+   "Eight Tablet move picks were only in the doc; now built: Gale Hammer, Paralytic Bite, Hunter's Spit, Oblivion Gate, Lurker's Arm, Spriggan's Grove, Last Blast, Cocoon. Each move in the doc is marked (in the game) where the game does it.",
+   "Weapons > Dragon Priest relics: the ten priests' weapons on their own models in the look they wear in the game, with what each does.",
+   "Systems: every status checked. \"Built - not on your PC yet\" for what's built but not installed; \"Being built now\" only what is under way; \"Your ideas still to do\" for every ask not started.",
+   "The Element kits page no longer says the 2K option is in the MCM - it isn't yet (it's in your ideas)."
   ]
  },
  "waiting": [
@@ -2906,10 +3007,10 @@
   },
   {
    "tab": "weapons",
-   "sub": "classes",
-   "where": "Weapons > Class weapons, tier looks",
-   "what": "One flame, one bolt, the wand's tip",
-   "about": "The fire looks are one flame flowing to the tip; the wand brighter each tier with its glowing tip."
+   "sub": "relics",
+   "where": "Weapons > Dragon Priest relics",
+   "what": "The ten relics, as they are in the game",
+   "about": "Each relic on its own model in its look, with what its hits and heavy do. Notes on any go in its box."
   },
   {
    "tab": "lore",
@@ -2920,6 +3021,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "74f52ce",
+   "when": "2026-11-29 19:12",
+   "what": "The Mutagen Staff's strike: Acid Splash (Noah's doc pick, confirmed Nov 29 evening)"
+  },
+  {
+   "sha": "243679a",
+   "when": "2026-11-29 17:57",
+   "what": "The doc's confirmed picks made true in the game: the Soulcaller and the Dragon Slayer in their doc looks, eight Tablet moves"
+  },
   {
    "sha": "bb017e8",
    "when": "2026-11-29 16:30",
@@ -7248,6 +7359,19 @@
  ],
  "notelog": [
   {
+   "build": "Your message, Nov 29 evening (built in 243679a and 74f52ce)",
+   "date": "2026-11-29",
+   "notes": [
+    {
+     "when": "2026-11-29 17:33",
+     "where": "chat",
+     "note": "Alright the doc is looking great just make sure everything confirmed in the doc is actually what's seen in the game. I also don't see the dragon priest weapons on here and make sure in the systems tab is all up to date after each build so it's accurate information especially the being built as well as the ideas I want done.",
+     "choice": "Soulcaller, Dragon Slayer, Mutagen: the doc's picks",
+     "done": "Every pick checked against the game. Four didn't match (the Soulcaller's and the Dragon Slayer's looks, the Mutagen Staff's strike) - your answers put the doc's in the game; eight Tablet move picks built; every move marked (in the game). Weapons > Dragon Priest relics added. Systems: every status checked, \"Built - not on your PC yet\", \"Being built now\" and \"Your ideas still to do\"; the build now stops if Systems isn't checked against the newest game build."
+    }
+   ]
+  },
+  {
    "build": "Your doc, Nov 29 evening (built in bb017e8)",
    "date": "2026-11-29",
    "notes": [
@@ -7463,7 +7587,7 @@
      "where": "doc: In-game UI (compass)",
      "note": "make sure all the skyrim map icons show on the compass as well. It should show my mods structures and skyrims base.",
      "choice": "",
-     "done": "Your clarification taken: every map icon (Skyrim's and ours) shows on the compass once that place is discovered. Not built yet: next build (in Now > Waiting on me, with what it needs)."
+     "done": "Built in f33bb91 (on your PC): every map icon on the compass once discovered; the Echo Altars and the Tablet once their city is found (d331bd6)."
     },
     {
      "when": "2026-11-29 08:15",
@@ -7477,7 +7601,7 @@
      "where": "doc: In-game UI (inv_new)",
      "note": "the model needs to be centered and if the weapon has animations it should show the animations. ",
      "choice": "",
-     "done": "Not built yet: next build (in Now > Waiting on me, with what it needs). A question on the animations is in Now > Decisions."
+     "done": "Built in d331bd6: the model centred, turning about its middle, a weapon of ours wearing its look (your answer: its look, no animations)."
     },
     {
      "when": "2026-11-29 08:17",
@@ -7491,14 +7615,14 @@
      "where": "doc: In-game UI (mag_new)",
      "note": "the magic model previews needs to look like the base skyrim element inventory models. ",
      "choice": "",
-     "done": "Not built yet: next build (in Now > Waiting on me, with what it needs)."
+     "done": "Built in 515a4b2 (on your PC): the spell's model is Skyrim's own, shown large; the doc's preview drawn to look like it."
     },
     {
      "when": "2026-11-29 08:18",
      "where": "doc: In-game UI (tab_new)",
      "note": "make the icons for each category animated that makes sense for the menu like the magic tab should have a magical high quality animatio. ",
      "choice": "",
-     "done": "Not built yet: next build (in Now > Waiting on me, with what it needs)."
+     "done": "Built in d331bd6: Skills' bars rising, Magic's arcane circle round a living flame, Items' pack and coin, Map's route and needle."
     },
     {
      "when": "2026-11-29 07:37",
@@ -13675,7 +13799,7 @@
      [
       [
        "chill",
-       "Chilling Thrust (today)",
+       "Chilling Thrust (in the game)",
        "Thrusts slow the dead.",
        [
         {
@@ -13821,7 +13945,7 @@
      [
       [
        "frostring",
-       "Frost Ring (today)",
+       "Frost Ring (in the game)",
        "Freezes a ring of the dead round you.",
        [
         {
@@ -13926,7 +14050,7 @@
      [
       [
        "toll",
-       "The Toll (today)",
+       "The Toll (in the game)",
        "Every 5th hit tolls the bell, stunning the dead within 5 m.",
        [
         {
@@ -14049,7 +14173,7 @@
      [
       [
        "gravetoll",
-       "Grave Toll (new)",
+       "Grave Toll (in the game)",
        "The slam rings the bell at once: the dead within 5 m are stunned.",
        [
         {
@@ -14166,7 +14290,7 @@
      [
       [
        "freeze3",
-       "Freezing Strike (today)",
+       "Freezing Strike (in the game)",
        "Hits freeze the dead for 3 s.",
        [
         {
@@ -14289,7 +14413,7 @@
      [
       [
        "blizzard",
-       "Blizzard (today)",
+       "Blizzard (in the game)",
        "A 10 m blizzard for 6 s.",
        [
         {
@@ -14412,7 +14536,7 @@
      [
       [
        "pierce",
-       "Piercing Thrust (today)",
+       "Piercing Thrust",
        "Thrusts pierce 2 more of the dead in a line.",
        [
         {
@@ -14499,7 +14623,7 @@
       ],
       [
        "sweep",
-       "Spine Sweep",
+       "Spine Sweep (in the game)",
        "The pike swept wide at full length, hitting every one of the dead in front of you.",
        [
         {
@@ -14535,7 +14659,7 @@
      [
       [
        "quake",
-       "Shockwave (today)",
+       "Shockwave (in the game)",
        "A shockwave that staggers the dead within 8 m.",
        [
         {
@@ -14635,7 +14759,7 @@
      [
       [
        "alternate",
-       "Frost and Sun (today)",
+       "Frost and Sun (in the game)",
        "Hits alternate frost and sun.",
        [
         {
@@ -14816,7 +14940,7 @@
      [
       [
        "twinwave",
-       "Twin Shockwave (today)",
+       "Twin Shockwave",
        "An ice shockwave, then a sun shockwave.",
        [
         {
@@ -14898,7 +15022,7 @@
       ],
       [
        "twilight",
-       "Twilight Beam",
+       "Twilight Beam (in the game)",
        "A beam half frost, half sun burns a line through the dead ahead, freezing then burning them.",
        [
         {
@@ -14948,7 +15072,7 @@
      [
       [
        "stagger",
-       "Weight of the Mountain (today)",
+       "Weight of the Mountain",
        "Every hit staggers the dead back a step.",
        [
         {
@@ -15022,7 +15146,7 @@
       ],
       [
        "galehammer",
-       "Gale Hammer",
+       "Gale Hammer (in the game)",
        "Each hit throws a gust through the one struck that pushes the dead behind it back too.",
        [
         {
@@ -15068,7 +15192,7 @@
      [
       [
        "fus",
-       "FUS (today)",
+       "FUS (in the game)",
        "A short roaring cone (5 m) that knocks down the dead in front of you.",
        [
         {
@@ -15189,7 +15313,7 @@
      [
       [
        "launch",
-       "Giant Launch (today)",
+       "Giant Launch (in the game)",
        "Every hit sends one of the dead flying into the sky.",
        [
         {
@@ -15293,7 +15417,7 @@
      [
       [
        "stomp",
-       "Giant Stomp (today)",
+       "Giant Stomp (in the game)",
        "A ground stomp that knocks down every one of the dead within 8 m.",
        [
         {
@@ -15397,7 +15521,7 @@
      [
       [
        "trap",
-       "Soul Trap (today)",
+       "Soul Trap (in the game)",
        "Every kill traps a soul: the gem fills and glows brighter.",
        [
         {
@@ -15493,7 +15617,7 @@
      [
       [
        "storm",
-       "Soul Storm (today)",
+       "Soul Storm (in the game)",
        "With a full gem: the trapped souls rise as spectral warriors and fight beside you for 12 s.",
        [
         {
@@ -15646,7 +15770,7 @@
      [
       [
        "venom",
-       "Venom (today)",
+       "Venom",
        "Hits poison the dead.",
        [
         {
@@ -15672,7 +15796,7 @@
       ],
       [
        "paralytic",
-       "Paralytic Bite",
+       "Paralytic Bite (in the game)",
        "Three hits on the same one of the dead paralyse it for 2 s.",
        [
         {
@@ -15754,7 +15878,7 @@
      [
       [
        "spray",
-       "Venom Spray (today)",
+       "Venom Spray",
        "A spray of venom in a cone.",
        [
         {
@@ -15874,7 +15998,7 @@
       ],
       [
        "spit",
-       "Hunter's Spit",
+       "Hunter's Spit (in the game)",
        "A glob of venom flung 10 m that bursts into a pool the dead rot in.",
        [
         {
@@ -15927,7 +16051,7 @@
      [
       [
        "brand",
-       "Brand (today)",
+       "Brand (in the game)",
        "Hits brand the dead with a violet mark.",
        [
         {
@@ -16051,7 +16175,7 @@
      [
       [
        "brandslam",
-       "Branding Slam (today)",
+       "Branding Slam",
        "A slam that brands every one of the dead within 6 m.",
        [
         {
@@ -16103,7 +16227,7 @@
       ],
       [
        "gate",
-       "Oblivion Gate",
+       "Oblivion Gate (in the game)",
        "The slam tears a small gate open ahead that pulls the dead in for 2 s, then snaps shut in fire.",
        [
         {
@@ -16156,7 +16280,7 @@
      [
       [
        "lash",
-       "Tentacle Lash (today)",
+       "Tentacle Lash (in the game)",
        "A tentacle lashes up from the ground at the one you aim at.",
        [
         {
@@ -16287,7 +16411,7 @@
      [
       [
        "ring",
-       "Drowning Ring (today)",
+       "Drowning Ring",
        "A ring of tentacles bursts round you and drags the dead within 6 m under for 5 s.",
        [
         {
@@ -16399,7 +16523,7 @@
       ],
       [
        "lurker",
-       "Lurker's Arm",
+       "Lurker's Arm (in the game)",
        "One giant tentacle rises and sweeps a wide arc in front of you, knocking every one of the dead down.",
        [
         {
@@ -16458,7 +16582,7 @@
      [
       [
        "heartsap",
-       "Heartsap (today)",
+       "Heartsap (in the game)",
        "Hits heal you a little.",
        [
         {
@@ -16569,7 +16693,7 @@
      [
       [
        "roots",
-       "Roots (today)",
+       "Roots",
        "Roots burst from the ground and hold every one of the dead within 6 m for 4 s.",
        [
         {
@@ -16596,7 +16720,7 @@
       ],
       [
        "grove",
-       "Spriggan's Grove",
+       "Spriggan's Grove (in the game)",
        "A ring of glowing growth spreads round you for 6 s: the party in it heals and the dead in it slow.",
        [
         {
@@ -16673,7 +16797,7 @@
      [
       [
        "ward",
-       "Ward (today)",
+       "Ward (in the game)",
        "Hold it up: the dead can't hit you from the front.",
        [
         {
@@ -16786,7 +16910,7 @@
      [
       [
        "charge",
-       "Shield Charge (today)",
+       "Shield Charge (in the game)",
        "A shield charge that flings the dead in your path.",
        [
         {
@@ -16896,7 +17020,7 @@
      [
       [
        "sing",
-       "Singing Roll (today)",
+       "Singing Roll (in the game)",
        "Throw it: it sings a little Nord tune, and every one of the dead nearby runs to it.",
        [
         {
@@ -17036,7 +17160,7 @@
      [
       [
        "fireball",
-       "Fireball (today)",
+       "Fireball (in the game)",
        "After 6 s it explodes in a fireball. (Someone always steals it first.)",
        [
         {
@@ -17160,7 +17284,7 @@
      [
       [
        "flame",
-       "Flame Atronach (today)",
+       "Flame Atronach (in the game)",
        "Throw it: a knee-high Flame Atronach pops out and spins, blasting the dead round it with fire for 10 s.",
        [
         {
@@ -17336,7 +17460,7 @@
      [
       [
        "dance",
-       "The Dance (today)",
+       "The Dance",
        "It dances when it's done, then fades.",
        [
         {
@@ -17368,7 +17492,7 @@
       ],
       [
        "lastblast",
-       "Last Blast",
+       "Last Blast (in the game)",
        "When it's done it bursts in fire, burning every one of the dead round it.",
        [
         {
@@ -17447,7 +17571,7 @@
      [
       [
        "web",
-       "Webs (today)",
+       "Webs (in the game)",
        "Throw it: it bursts into webs that stick the dead in place for 6 s while spiderlings bite them.",
        [
         {
@@ -17587,7 +17711,7 @@
      [
       [
        "double",
-       "Double Damage (today)",
+       "Double Damage",
        "The webbed dead take double damage.",
        [
         {
@@ -17662,7 +17786,7 @@
       ],
       [
        "cocoon",
-       "Cocoon",
+       "Cocoon (in the game)",
        "The dead that die in the web are wrapped up, and burst into more spiderlings.",
        [
         {
@@ -17749,7 +17873,7 @@
      [
       [
        "soulbeam",
-       "Soul Beam (today)",
+       "Soul Beam (in the game)",
        "A beam of soul-light from the staff's head; each of the dead it kills gives you a soul.",
        [
         {
@@ -17898,7 +18022,7 @@
      [
       [
        "cat",
-       "Spectral sabre cat (today)",
+       "Spectral sabre cat (in the game)",
        "A spectral sabre cat leaps out of the light and hunts for 45 s (up to 3).",
        [
         {
@@ -18126,7 +18250,7 @@
      [
       [
        "bounce",
-       "Bursting throw (today)",
+       "Bursting throw (in the game)",
        "It bursts in your other hand's element where it lands; a kill sends it on to the next of the dead.",
        [
         {
@@ -18326,7 +18450,7 @@
      [
       [
        "fly",
-       "Flies back (today)",
+       "Flies back (in the game)",
        "It flies back to your hand.",
        [
         {
@@ -18487,7 +18611,7 @@
      [
       [
        "six",
-       "Six elements (today)",
+       "Six elements (in the game)",
        "A flask every 0.5 s, each the next of the six elements.",
        [
         {
@@ -18786,7 +18910,7 @@
      [
       [
        "strike",
-       "Staff strike (today)",
+       "Staff strike",
        "The staff's normal strike: the dead stagger.",
        [
         {
@@ -18852,7 +18976,7 @@
       ],
       [
        "splash",
-       "Acid splash",
+       "Acid splash (in the game)",
        "Each strike splashes acid off the staff's head over the dead in front of you.",
        [
         {
@@ -18923,7 +19047,7 @@
      [
       [
        "fireball",
-       "Golden fireball (today)",
+       "Golden fireball (in the game)",
        "Each swing looses a golden fireball; twice the damage to dragons.",
        [
         {
@@ -19051,7 +19175,7 @@
      [
       [
        "rain",
-       "Golden rain (today)",
+       "Golden rain (in the game)",
        "5 s of golden fireballs falling on the dead within 20 m.",
        [
         {
@@ -19266,7 +19390,7 @@
       ],
       [
        "ash",
-       "Ash of Helgen (today)",
+       "Ash of Helgen (in the game)",
        "Hits burn the dead to ash that falls and smoulders, spreading to those next to them.",
        [
         {
@@ -19318,7 +19442,7 @@
      [
       [
        "tornado",
-       "White tornado (today)",
+       "White tornado (in the game)",
        "A pillar of white wind pours down before you and hurls the dead near it away; the rest stagger.",
        [
         {
@@ -19452,6 +19576,198 @@
      "desc": "Ash and embers falling off the blade, the world burning behind it."
     }
    ]
+  }
+ ],
+ "relics": [
+  {
+   "id": "vahlok",
+   "key": "priest_vahlok",
+   "name": "Jailor's Keyhammer",
+   "priest": "Vahlok the Jailor",
+   "city": "Riverwood",
+   "kind": "warhammer",
+   "dmg": 42,
+   "hit": "Hits shackle the dead in place.",
+   "heavy": "Chains yank the nearby dead together.",
+   "look": "o1",
+   "looks": [
+    {
+     "name": "Jailor's Iron",
+     "desc": "Cold white light locked in the steel's cracks, a slow green pulse running through them like a heartbeat in a cell."
+    }
+   ],
+   "col": "green"
+  },
+  {
+   "id": "nahkriin",
+   "key": "priest_nahkriin",
+   "name": "Mistblade",
+   "priest": "Nahkriin, Warden of Skuldafn",
+   "city": "Whiterun",
+   "kind": "sword",
+   "dmg": 26,
+   "hit": "Hits blind the dead: they slow and hit weaker.",
+   "heavy": "A fog where they wander lost.",
+   "look": "o1",
+   "looks": [
+    {
+     "name": "Blinding Mist",
+     "desc": "White mist pouring off both edges, with a slow blinding sheen sweeping up the steel every few seconds."
+    }
+   ],
+   "col": "white"
+  },
+  {
+   "id": "volsung",
+   "key": "priest_volsung",
+   "name": "Windcutter",
+   "priest": "Volsung of Volskygge",
+   "city": "Solitude",
+   "kind": "sword",
+   "dmg": 26,
+   "hit": "A gust that staggers the dead 8 m ahead.",
+   "heavy": "A 12 m cone that knocks them down.",
+   "look": "o1",
+   "looks": [
+    {
+     "name": "Gale Smoke",
+     "desc": "Pale smoke torn back off the edge in long streaks, as if the blade were always moving fast."
+    }
+   ],
+   "col": "white"
+  },
+  {
+   "id": "zahkriisos",
+   "key": "priest_zahkriisos",
+   "name": "Glacier Greatsword",
+   "priest": "Zahkriisos the Frost-Priest",
+   "city": "Windhelm",
+   "kind": "greatsword",
+   "dmg": 38,
+   "hit": "Hits freeze the dead until they die.",
+   "heavy": "Shatters every frozen one around you.",
+   "look": "o3",
+   "looks": [
+    {
+     "name": "Sea of Ghosts",
+     "desc": "Freezing vapour pouring off the blade and sinking, the cold of the ice it crossed."
+    }
+   ],
+   "col": "iceblue"
+  },
+  {
+   "id": "otar",
+   "key": "priest_otar",
+   "name": "Storm Blade",
+   "priest": "Otar the Mad",
+   "city": "Markarth",
+   "kind": "sword",
+   "dmg": 26,
+   "hit": "Hits chain lightning to 2 more of the dead.",
+   "heavy": "Lightning arcs to all around you.",
+   "look": "o3",
+   "looks": [
+    {
+     "name": "Ragnvald's Seal",
+     "desc": "Bolts held down to thin flickering threads along the edge, a storm kept in."
+    }
+   ],
+   "col": "blue"
+  },
+  {
+   "id": "rahgot",
+   "key": "priest_rahgot",
+   "name": "Sacrifice Knife",
+   "priest": "Rahgot of Forelhost",
+   "city": "Riften",
+   "kind": "dagger",
+   "dmg": 20,
+   "hit": "Hits poison, spreading to the next of the dead.",
+   "heavy": "Every poisoned one bursts.",
+   "look": "o3",
+   "looks": [
+    {
+     "name": "Forelhost Rot",
+     "desc": "A thick green rot-smoke curling off the blade and hanging round it."
+    }
+   ],
+   "col": "poison"
+  },
+  {
+   "id": "krosis",
+   "key": "priest_krosis",
+   "name": "Grief Blade",
+   "priest": "Krosis of Shearpoint",
+   "city": "Falkreath",
+   "kind": "sword",
+   "dmg": 26,
+   "hit": "Hits heal you 1%.",
+   "heavy": "A wail that weakens the dead around you.",
+   "look": "o2",
+   "looks": [
+    {
+     "name": "Mourning Blade",
+     "desc": "A deep red glow in the steel that swells and fades slowly, grief breathing."
+    }
+   ],
+   "col": "red"
+  },
+  {
+   "id": "hevnoraak",
+   "key": "priest_hevnoraak",
+   "name": "Sealbreaker",
+   "priest": "Hevnoraak of Valthume",
+   "city": "Morthal",
+   "kind": "battleaxe",
+   "dmg": 40,
+   "hit": "Hits shatter armour.",
+   "heavy": "A shockwave that staggers all around you.",
+   "look": "o1",
+   "looks": [
+    {
+     "name": "Broken Seal",
+     "desc": "Green light bursting out through cracks across the stone, pulsing outward like a seal giving way."
+    }
+   ],
+   "col": "green"
+  },
+  {
+   "id": "vokun",
+   "key": "priest_vokun",
+   "name": "Nightcaller's Scythe",
+   "priest": "Vokun of High Gate",
+   "city": "Dawnstar",
+   "kind": "scythe",
+   "dmg": 40,
+   "hit": "Hits put the dead to sleep.",
+   "heavy": "A nightmare fog that slows them.",
+   "look": "o3",
+   "looks": [
+    {
+     "name": "Dreamer's Veil",
+     "desc": "Slow sleepy wisps curling round the blade and fading."
+    }
+   ],
+   "col": "purple"
+  },
+  {
+   "id": "morokei",
+   "key": "priest_morokei",
+   "name": "Arcane Maul",
+   "priest": "Morokei of Labyrinthian",
+   "city": "Winterhold",
+   "kind": "warhammer",
+   "dmg": 42,
+   "hit": "Hits burst with magic.",
+   "heavy": "A magicka shockwave that refills your magicka.",
+   "look": "o1",
+   "looks": [
+    {
+     "name": "Arcane Radiance",
+     "desc": "A halo round the maul's head and rays of magicka standing off it."
+    }
+   ],
+   "col": "drain"
   }
  ],
  "altarfree": [
@@ -21216,6 +21532,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
+ "checked": "74f52ce",
  "mods": [
   {
    "id": "coa",

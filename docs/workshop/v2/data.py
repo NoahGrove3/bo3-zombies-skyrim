@@ -1712,9 +1712,103 @@ for _g, _items in MOVESTYLES:
                               what=f"{len(_AS[_sid]['light'])} light attacks in a row as the game chains them, then the power attack. From {_AS[_sid]['src']}.") for _i, _sid in enumerate(MOVESET_OF[_it['id']])]
         _it['real'] = True
 
+# ================================================================================================ (Noah, Nov 29, 17:33: "make sure everything
+# confirmed in the doc is actually what's seen in the game. I also don't see the dragon priest weapons on here and make sure in the systems
+# tab is all up to date after each build so it's accurate information especially the being built as well as the ideas I want done")
+NB12 = '74f52ce'   # (with 243679a: the game made to match the doc's picks)
+SYSTEMS_CHECKED = NB12   # every feature's status checked against the game at this build (main() stops the build when a newer game commit isn't checked)
+U('wd_looks', what='Your picks: the Soulcaller Conjurer\'s Runes + Soul Wisps; the Mutagen Staff Transmutation Runes + Living Mutagen (on its orb); the Dragon Slayer Golden Mist + Sovngarde Light; Alduin\'s Bane Words of Power + World-Eater\'s Fire; the Javelin Elemental Edge + Wyrm Ember. (The Soulcaller\'s and the Slayer\'s changed in the doc on Nov 29 morning; the game wears them from 243679a, your answer.)')
+F('wd_docpicks', 'wonders', 'The Soulcaller, the Dragon Slayer and the Mutagen Staff as the doc has them', 'ready', 'Your answers (Nov 29 evening): the doc had saved new picks for three wonders that never reached the game. Now the game matches: the Soulcaller\'s Staff in Conjurer\'s Runes with Soul Wisps; the Dragon Slayer in Golden Mist with Sovngarde Light; the Mutagen Staff\'s strike is Acid Splash - each strike splashes acid off its head over the dead in front of you (it was Mutating Strike).',
+  how='Draw the Soulcaller and the Dragon Slayer (the Tester\'s Kit); strike the dead with the Mutagen Staff.', look='Runes and wisps on the Soulcaller\'s head; a golden mist and light on the Slayer; an acid burst and pool in front of you with each Mutagen strike.', since=NB12)
+F('tb_moves4', 'tablet', 'Your move picks for eight more Tablet weapons', 'ready', 'The doc showed these as your picks but the game still did the old ones; now built: Voice of the Mountain - Gale Hammer (each hit\'s gust pushes the dead behind back too); Chaurus Fang - Paralytic Bite (three bites on one paralyse it 2 s) and Hunter\'s Spit (a glob 10 m ahead bursts into a venom pool for 6 s); Mace of the Bound - Oblivion Gate (a gate tears open ahead, pulls the dead in for 2 s, snaps shut in fire); Grasp of Apocrypha - Lurker\'s Arm (every fifth cast one giant tentacle sweeps the front, knocking all down); Spriggan\'s Heartroot - Spriggan\'s Grove (6 s of growth round you: you heal, the dead slow); Lil\' Atronach - Last Blast (it bursts in fire when done); the Egg Sac - Cocoon (the dead that die webbed burst into more spiderlings; no more double damage). Every Tablet weapon now does what the doc marks (in the game).',
+  how='The Tester\'s Kit: each of the eight, its light and heavy (the Atronach and the Egg Sac thrown).', look='Each as its card in Weapons > Tablet lineup describes.', since=NB12)
+# ---- every status made true (his ask): what's done is done, what isn't started is an idea, and only what is actually under way is building
+U('ui_statbars', st='done', t='The stat bars: remade on yours (you picked Tempered)', what='Three designs remade on your bars; you picked A, Tempered - see "The stat bars: A, Tempered".', since='')
+U('cw_ownmodels', st='done', what='Done: our own Daedric rapier, Elder Wand and Ebony quarterstaff from Skyrim\'s own meshes, and the scythes (see "Our own class weapon models"); the Tablet\'s Frostmourn, Wyrmspine and the Soulcaller\'s Staff too ("More of our own models").')
+U('cw_onemodel', st='done', what='The same as "One model per class weapon, in game" (kept there).')
+U('cw_trinity', st='done', what='A choice in Weapons > Class weapons (the wand\'s sixth look). Not worn in the game: your Destruction look is Glintstone Mist.')
+U('cw_trinity2', st='done', what='Its row shows in the wand\'s ladder. Not worn in the game: your Destruction look is Glintstone Mist.')
+U('cw_fumes', st='done', what='A choice in Weapons > Class weapons (the scythe\'s second look). Not worn in the game: your Alchemist look is Shadowflame, twice over at Legendary.')
+U('cw_layers', what='Your tier looks as the game has them now: one look through every tier, more of it and brighter each tier (Sorcery at Tier I was retired on Nov 29). At Legendary: the Alchemist\'s Shadowflame burns twice over; the Destruction wand\'s Glintstone Mist at its brightest; the Summoner\'s Sunfire with Dawn Halo over it; the Spellsword\'s rapier its element\'s second look (no spell: Bare Blade + Spellbound; fire: Searing Edge + Fire-Bound; frost: Frost-Bound + Cold Steel; shock: Storm-Bound + Live Wire; sun: Sun-Bound + Dawnguard; arcane: Mana Edge + Arcane-Bound).')
+for _i in ('al_rings', 'al_souls', 'al_seals'): U(_i, st='idea', what='Part of the trials redesign (not started yet).')
+U('al_redesign', what='Your note: all four trials redone with their sounds and visuals - the rings you couldn\'t see, the souls, the seals that were only magic visuals. Not started yet.')
+U('sm_portal', st='idea', what='Your note: the Summoner\'s conjurations should step out of Skyrim\'s conjuring portal (the Soulcaller\'s cats already do). Not started yet.')
+U('cw_sheath', st='idea', what='Your note: it must stay the Mutagen Staff when drawn and sheathed. Not started yet.')
+U('wo_grass', st='idea', what='Your note: one grass piece floating over the water at Riverwood. Not started yet.')
+U('cb_jump', what='In the game since f88dc6b as a probe: any of the dead that moves more than 45 units right after your hit is written to the log, with why. Waiting on a log from a night where you see it.')
+U('kb_dead', what='In the game as a probe: the first 40 keys you press in play are written to the log. Waiting on a log from a game where the keyboard stops with the controller connected.')
+U('rl_abilities', what='Your answer: keep the relics\' moves as they are, their effects redone on the element kits. Next build.')
+U('mv_real', what='Your answer: our own animations for the movesets. Skyrim\'s own swings already play; our own quarterstaff and pike sets come next, after your animation test (Now > Decisions).')
+U('rl_list', what='All ten in the game, each dropped to every player when its city\'s Dragon Priest falls, each our own model with its own look: see them in Weapons > Dragon Priest relics.')
+for _i in ('pz_bo3', 'ui_inv3', 'ui_tab3'): U(_i, since='d331bd6')   # (built in 08f07a7, d331bd6's line)
+for _i in ('fl_rest', 'cw_radiant', 'cw_rapiershock'): U(_i, since='515a4b2')
+# ---- your asks not started yet, so they show in "Your ideas still to do"
+F('tb_models', 'tablet', 'Models for the new Tablet weapons', 'idea', 'Your note: our own models for the weapons you added to the Tablet (they show without their model in the doc until each is made).')
+F('cw_unique', 'classes', 'More unique weapons of our own', 'idea', 'Your note: "make them look even better when we remake all the weapon models as well as more unique weapons since we won\'t rely on weapon mods anymore".')
+F('tb_ourclaws', 'tablet', 'Our own claws', 'idea', 'The Tablet\'s claws are still Animated Armoury\'s models; ours come with the claws\' own moveset.')
+F('kt_2k', 'world', 'A 2K option for the effects', 'idea', 'Your pick: the effects ship in 4K with a 2K option in the MCM for weaker PCs. The 4K effects are in; the MCM option isn\'t built yet.')
+F('pz_place', 'altars', 'The puzzle pieces where you want them', 'idea', 'The ten puzzles\' pieces stand where I guessed round each altar. Once you\'ve walked them, tell me where any should go.')
+DECIDED += [
+    dict(when='2026-11-29', sys='wonders', q='The Soulcaller\'s look: the game had Spectral Mist + Soul Fire, the doc Conjurer\'s Runes + Soul Wisps.', pick='Conjurer\'s Runes + Soul Wisps (the doc)', where='chat', done='The game wears it from 243679a.'),
+    dict(when='2026-11-29', sys='wonders', q='The Dragon Slayer\'s look: the game had Dragonfire Runes + Slayer\'s Runes, the doc Golden Mist + Sovngarde Light.', pick='Golden Mist + Sovngarde Light (the doc)', where='chat', done='The game wears it from 243679a.'),
+    dict(when='2026-11-29', sys='wonders', q='The Mutagen Staff\'s strike: the game had Mutating Strike, the doc Acid Splash.', pick='Acid Splash (the doc)', where='chat', done='Built in 74f52ce.'),
+]
+WAITING = [
+    dict(tab='now', sub='decisions', where='Now > Decisions', what='The animation test', about='When you\'re home: draw a bow in first person and jump - tell me if the jump is slow and smooth.'),
+    dict(tab='weapons', sub='relics', where='Weapons > Dragon Priest relics', what='The ten relics, as they are in the game', about='Each relic on its own model in its look, with what its hits and heavy do. Notes on any go in its box.'),
+    dict(tab='lore', sub='puzzles', where='Lore > Puzzles', what='The puzzles are in', about='Each optional, 10,000 Cursed Essence. Walk them and tell me where a piece should stand instead.'),
+]
+LATEST = dict(build=NB12, when='Nov 29, evening', title='The doc and the game agree; the Dragon Priest relics; the Systems tab made accurate', changes=[
+    'Checked every pick the doc shows as yours against the game. Four didn\'t match; your answers put the doc\'s picks in the game: the Soulcaller (Conjurer\'s Runes + Soul Wisps), the Dragon Slayer (Golden Mist + Sovngarde Light), the Mutagen Staff\'s Acid Splash.',
+    'Eight Tablet move picks were only in the doc; now built: Gale Hammer, Paralytic Bite, Hunter\'s Spit, Oblivion Gate, Lurker\'s Arm, Spriggan\'s Grove, Last Blast, Cocoon. Each move in the doc is marked (in the game) where the game does it.',
+    'Weapons > Dragon Priest relics: the ten priests\' weapons on their own models in the look they wear in the game, with what each does.',
+    'Systems: every status checked. "Built - not on your PC yet" for what\'s built but not installed; "Being built now" only what is under way; "Your ideas still to do" for every ask not started.',
+    'The Element kits page no longer says the 2K option is in the MCM - it isn\'t yet (it\'s in your ideas).',
+])
+
+# ---- (Noah: "I don't see the dragon priest weapons on here") the ten relics as the game has them: its own data (tools/esp_ids.py
+# PRIEST_WEAPONS - name, kind, damage, its line), the look it wears (tools/weaponfx.py ALL), the priest who drops it (sheets/curse.json)
+def relics():
+    import sys
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import esp_ids, weaponfx, weaponlooks
+    boss = json.loads((ROOT / 'sheets' / 'curse.json').read_text())['bosses']
+    out = []
+    for city, (who, name, model, kind, dmg, line) in esp_ids.PRIEST_WEAPONS.items():
+        k = 'priest_' + who
+        look, col = weaponfx.ALL[k][3], weaponfx.ALL[k][4]
+        names = [weaponlooks.W[k][1][int(x[1:]) - 1] for x in look.split('+')]
+        hit, _, heavy = line.partition(' Heavy: ')
+        hit = hit.split('. ', 1)[-1].removeprefix('Light: ')
+        out.append(dict(id=who, key=k, name=name, priest=boss[city]['name'], city=city, kind=kind, dmg=dmg, hit=hit[:1].upper() + hit[1:], heavy=heavy[:1].upper() + heavy[1:],
+                        look=look.split('+')[0], looks=[dict(name=n['name'], desc=n['desc']) for n in names], col=col))
+    return out
+RELICS = relics()
+# ---- each move's design marked where the game does it (his picks, all built by 74f52ce), "(today)" no longer meaning anything
+IN_GAME_TAB = {'frostmourn': ('chill', 'frostring'), 'gravebell': ('toll', 'gravetoll'), 'lanternwick': ('freeze3', 'blizzard'), 'wyrmspine': ('sweep', 'quake'),
+               'eclipse': ('alternate', 'twilight'), 'fushammer': ('galehammer', 'fus'), 'giantclub': ('launch', 'stomp'), 'soulrender': ('trap', 'storm'),
+               'chaurus': ('paralytic', 'spit'), 'bound': ('brand', 'gate'), 'apocrypha': ('lash', 'lurker'), 'spriggan': ('heartsap', 'grove'),
+               'wardshield': ('ward', 'charge'), 'sweetroll': ('sing', 'fireball'), 'atronach': ('flame', 'lastblast'), 'eggsac': ('web', 'cocoon')}
+IN_GAME_WD = {'soulcaller': ('soulbeam', 'cat'), 'javelin': ('bounce', 'fly'), 'mutagen': ('six', 'splash'), 'slayer': ('fireball', 'rain'), 'bane': ('ash', 'tornado')}
+def mark_in_game():
+    import re
+    for rows, game in ((TABLET_MOVES, IN_GAME_TAB), (WONDERS, IN_GAME_WD)):
+        for w in rows:
+            g = game.get(w['id'], ())
+            slots = []
+            for i, (sl, sn, opts) in enumerate(w['slots']):
+                new = []
+                for o in opts:
+                    o = list(o); o[1] = re.sub(r' \((today|new)\)$', '', o[1])
+                    if i < len(g) and o[0] == g[i]: o[1] += ' (in the game)'
+                    new.append(o)
+                slots.append((sl, sn, new))
+            w['slots'] = slots
+
 def main():
     class_looks()
     wonder_looks()
+    mark_in_game()
     ids = [f['id'] for f in FEATURES]
     assert len(ids) == len(set(ids)), 'duplicate feature ids'
     sys_ids = {s[0] for s in SYSTEMS}
@@ -1722,13 +1816,23 @@ def main():
         assert f['sys'] in sys_ids, f['id']
         if f['st'] == 'ready':
             assert f['how'] and f['look'], 'a ready feature needs how and look: ' + f['id']
+    # (Noah: "make sure in the systems tab is all up to date after each build") a build of the game this file hasn't been checked
+    # against stops here, so every feature's status is gone over before the workshop is published again
+    game = subprocess.run(['git', 'log', '-1', '--format=%h', '--', 'src', 'sheets', 'assets', 'tools/weaponfx.py', 'tools/weaponlooks.py', 'tools/esp_ids.py'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if game and not subprocess.run(['git', 'merge-base', '--is-ancestor', game, SYSTEMS_CHECKED], cwd=ROOT, capture_output=True).returncode == 0:
+        raise SystemExit(f'data.py: the game is at {game} but Systems was last checked at {SYSTEMS_CHECKED} - go over every feature status, then set SYSTEMS_CHECKED')
+    # built but not on his PC yet: shown as such, not as ready to test
+    for f in FEATURES:
+        if f['st'] == 'ready' and f['since'] and subprocess.run(['git', 'merge-base', '--is-ancestor', f['since'], INSTALLED['sha']], cwd=ROOT, capture_output=True).returncode == 1:
+            f['st'] = 'built'
     data = dict(installed=INSTALLED, systems=[dict(id=a, name=b, about=c) for a, b, c in SYSTEMS], features=FEATURES,
                 decisions=[dict(d, opts=[dict(id=a, name=b, about=c) for a, b, c in d['opts']]) for d in DECISIONS],
                 decided=DECIDED, latest=LATEST, waiting=WAITING,
                 builds=builds(), installs=INSTALLS, bible=BIBLE,
                 elements=[dict(id=a, name=b, col=c, about=d) for a, b, c, d in ELEMENTS], kit=[dict(name=a, about=b) for a, b in KIT_PARTS],
-                classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, tabmoves=TABLET_MOVES, wonders=WONDERS, altarfree=ALTAR_FREE, movestyles=[dict(group=g, items=it) for g, it in MOVESTYLES], animsets=[dict(id=a['id'], clips=[dict(id=f"{a['id']}_l{j}", src=x) for j, x in enumerate(a['light'])] + [dict(id=f"{a['id']}_h{j}", src=x) for j, x in enumerate(a['heavy'])]) for a in ANIMSETS if any(a['id'] in v for v in MOVESET_OF.values())], puzzles=[dict(city=c, opts=[dict(id=i, name=n, how=h) for i, n, h in o]) for c, o in PUZZLES])
+                classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, tabmoves=TABLET_MOVES, wonders=WONDERS, relics=RELICS, altarfree=ALTAR_FREE, movestyles=[dict(group=g, items=it) for g, it in MOVESTYLES], animsets=[dict(id=a['id'], clips=[dict(id=f"{a['id']}_l{j}", src=x) for j, x in enumerate(a['light'])] + [dict(id=f"{a['id']}_h{j}", src=x) for j, x in enumerate(a['heavy'])]) for a in ANIMSETS if any(a['id'] in v for v in MOVESET_OF.values())], puzzles=[dict(city=c, opts=[dict(id=i, name=n, how=h) for i, n, h in o]) for c, o in PUZZLES])
     data['movesets'] = MOVESETS
+    data['checked'] = SYSTEMS_CHECKED
     data['mods'] = json.loads((HERE / 'mods.json').read_text())   # (Nov 28: every mod, used or not, for his ticks)
     for k in ('modstack', 'nexus', 'modnow'):
         data[k] = json.loads((ROOT / 'docs' / 'workshop' / f'{k}.json').read_text())

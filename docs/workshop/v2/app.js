@@ -15,8 +15,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const BUILD = D.installed.sha;
 // (Nov 28: "anything old or remade should go into the history tab") old or remade features only in History
 D.oldFeatures = D.features.filter(f => f.old); D.features = D.features.filter(f => !f.old);
-const ST_NAME = { idea: 'Idea', building: 'Building', ready: 'Ready to test', passed: 'Passed', failed: 'Failed', done: 'Done' };
-const ST_ORDER = ['ready', 'failed', 'building', 'idea', 'passed', 'done'];
+const ST_NAME = { idea: 'Your idea, to do', building: 'Being built', built: 'Built - not on your PC yet', ready: 'Ready to test', passed: 'Passed', failed: 'Failed', done: 'Done' };
+const ST_ORDER = ['ready', 'failed', 'built', 'building', 'idea', 'passed', 'done'];
 const SYS = Object.fromEntries(D.systems.map(s => [s.id, s]));
 const pill = st => `<span class="pill st-${st}">${ST_NAME[st]}</span>`;
 
@@ -281,9 +281,14 @@ function paintNow() {
   });
 }
 
+// (Noah, Nov 29: "make sure in the systems tab is all up to date after each build ... especially the being built as well as the ideas I
+// want done") two lists: what is under way now, and every ask of his not started yet - both from Systems' own statuses, checked each build
 function drawNext() {
-  const nx = D.features.filter(f => f.st === 'building' || f.st === 'idea');
-  $('#next').innerHTML = `<div class="flist">${nx.sort((a, b) => ST_ORDER.indexOf(a.st) - ST_ORDER.indexOf(b.st)).map(f => `<div class="frow"><div class="ttl"><b>${esc(f.t)}</b><span>${pill(f.st)} <span class="lbl">&nbsp;${esc(SYS[f.sys].name)}</span></span></div><p>${esc(f.what)}</p>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}</div>`).join('')}</div>`;
+  const row = f => `<div class="frow"><div class="ttl"><b>${esc(f.t)}</b><span>${pill(f.st)} <span class="lbl">&nbsp;${esc(SYS[f.sys].name)}</span></span></div><p>${esc(f.what)}</p>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}</div>`;
+  const now = D.features.filter(f => f.st === 'building'), ideas = D.features.filter(f => f.st === 'idea'), built = D.features.filter(f => f.st === 'built');
+  $('#next').innerHTML = `<p class="hint">Checked against the game at build ${esc(D.checked || '')}. Built and waiting for the install: ${built.length} (in Every feature, "Built - not on your PC yet").</p>
+<h4 class="nexth">Being built now (${now.length})</h4><div class="flist">${now.map(row).join('') || '<p class="empty">Nothing under way.</p>'}</div>
+<h4 class="nexth" id="ideashead">Your ideas still to do (${ideas.length})</h4><div class="flist">${ideas.map(row).join('') || '<p class="empty">None.</p>'}</div>`;
 }
 // ================================================================ SYSTEMS: every part of the mod and where it stands
 let selSys = '', selSt = '';
@@ -291,12 +296,12 @@ function drawSystems() {
   const el = $('section[data-s="systems"]');
   el.innerHTML = `<h2 class="sec">Systems</h2>
 <p class="lead">The mod as it is now: every part by category, every feature at its newest, the mods it runs with, and what's being built next. Anything old, remade or taken out is in History.</p>
-<nav class="jumpnav"><a href="#systems" data-j="sgrid">Categories</a><a href="#systems" data-j="fhead">Every feature</a><a href="#systems" data-j="modshead">Mods: keep or take out</a><a href="#systems" data-j="nexthead">Being built next</a></nav>
+<nav class="jumpnav"><a href="#systems" data-j="sgrid">Categories</a><a href="#systems" data-j="fhead">Every feature</a><a href="#systems" data-j="modshead">Mods: keep or take out</a><a href="#systems" data-j="nexthead">Being built now</a><a href="#systems" data-j="ideashead">Your ideas to do</a></nav>
 <div class="legend">${ST_ORDER.map(s => pill(s)).join('')}</div>
 <div class="sgrid" id="sgrid"></div>
 <h3 class="sub" id="fhead">Every feature</h3><div class="chips" id="stchips"></div><div class="flist" id="flist"></div>
 <h3 class="sub" id="modshead">Mods: keep or take out</h3><p class="hint">This is your mod stack now: every mod in your game, in three groups. Mark any to take out; at the next build they're switched off and moved to Data\\_to_delete (never deleted), and listed in History &gt; Mods taken out.</p><div id="mods"></div>
-<h3 class="sub" id="nexthead">Being built next</h3><div id="next"></div>`;
+<h3 class="sub" id="nexthead">Being built now, and your ideas still to do</h3><div id="next"></div>`;
   el.querySelector('.jumpnav').addEventListener('click', e => { const a = e.target.closest('[data-j]'); if (!a) return; e.preventDefault(); $('#' + a.dataset.j).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   paintMods(); drawNext();
   $('#sgrid').addEventListener('click', e => { const b = e.target.closest('.scard'); if (!b) return; selSys = selSys === b.dataset.sys ? '' : b.dataset.sys; paintSystems(); $('#fhead').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -330,7 +335,7 @@ function drawWeapons() {
   const el = $('section[data-s="weapons"]');
   el.innerHTML = `<h2 class="sec">Weapons &amp; effects</h2>
 <p class="lead">The foundation for every weapon and effect. <b>Element kits</b> set how each element looks and sounds, once; each <b>class weapon</b> then gets its four tier looks on the model you picked; the <b>Tablet</b> gets its new lineup. Abilities are built per weapon from its element's kit next.</p>
-<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
+<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['relics', 'Dragon Priest relics'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
 <div class="finalbar"><span id="finaltxt"></span><button class="btn neutral" id="finalbtn" aria-pressed="false"></button></div>
 <div id="wbody"></div>`;
   $('#wtabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; wTab = b.dataset.w; $$('#wtabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); paintWeapons(true); });
@@ -392,6 +397,8 @@ function paintWeapons(full) {
     if (full) drawWonders(); else paintWonders();
   } else if (wTab === 'kits') {
     if (full) drawKits(); else paintKits();
+  } else if (wTab === 'relics') {
+    if (full) drawRelics(); else paintRelics();
   } else if (wTab === 'light') {
     drawLight();
   } else if (wTab === 'movesets') {
@@ -663,7 +670,7 @@ const wdLook = w => (DB.get('wonders', w.id) || {})[wdLookKey(w)] || '';
 const wdLookEl = w => w.els ? wdEl(w) : null;
 function drawWonders() {
   const box = $('#wbody');
-  box.innerHTML = `<p class="hint">Each class's wonder, and Alduin's Bane. Like the class weapons: pick its look on its own model, how strong the look is (or a second look over it), and a design for each of its moves, each played in action as its description says. The first design of each move is what it does today. (Summoned spirits are drawn here as a figure of light; in the game each is the creature it names.) Drag to turn, scroll to zoom.</p>
+  box.innerHTML = `<p class="hint">Each class's wonder, and Alduin's Bane. Like the class weapons: pick its look on its own model, how strong the look is (or a second look over it), and a design for each of its moves, each played in action as its description says. The design marked (in the game) is what the game does now. (Summoned spirits are drawn here as a figure of light; in the game each is the creature it names.) Drag to turn, scroll to zoom.</p>
 <div class="chips" id="wdch">${D.wonders.map(w => `<button class="chip" data-wdc="${w.id}" aria-pressed="${w.id === curWd}">${esc(w.name)}</button>`).join('')}</div><div id="wdbody"></div>`;
   $('#wdch').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; curWd = b.dataset.wdc; $$('#wdch .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawWonder(); };
   drawWonder();
@@ -692,12 +699,44 @@ ${(w.els || []).length > 1 ? `<div class="chips" style="margin-top:12px">${w.els
   box.onchange = async e => { if (e.target.dataset.note === 'wd') await save({ note: e.target.value.slice(0, 2000) }); };
   paintWonders();
 }
+// ---- (Noah, Nov 29: "I also don't see the dragon priest weapons on here") the ten Dragon Priests' relics as the game has them: each on
+// its own model in the look it wears, who drops it, what its hits and heavy do; Looks right / Change it and a note, like the wonders
+function drawRelics() {
+  const box = $('#wbody');
+  box.innerHTML = `<p class="hint">Each city's Dragon Priest drops his relic to every player the first time he falls; any class can wield it, it's kept for the run, stronger than the Echo Altar's weapons and below the wonders. All ten are in the game as shown: our own models, each in its own look. Next build (your answer): their moves stay as they are and their hit and heavy effects are redone on the element kits. Drag to turn, scroll to zoom.</p>
+<div class="wgrid">${D.relics.map(r => `<article class="wcard" data-rl="${r.id}"><canvas aria-label="${esc(r.name)}, turning"></canvas><div class="wb">
+<h4>${esc(r.name)}</h4><p class="lbl">${esc(r.priest)} &middot; ${esc(r.city)} &middot; ${esc(r.kind)}, ${r.dmg} damage</p>
+<p><b>Every hit:</b> ${esc(r.hit)}</p><p><b>Heavy attack:</b> ${esc(r.heavy)}</p>
+<p><b>Its look:</b> ${r.looks.map(l => `${esc(l.name)} - ${esc(l.desc)}`).join(' ')}</p>
+<div class="row"><button class="btn pass" data-rc="ok" aria-pressed="false">Looks right</button><button class="btn skip" data-rc="change" aria-pressed="false">Change it</button><span class="saved" data-sv="rl_${r.id}"></span></div>
+<textarea rows="2" data-rln="${r.id}" placeholder="Anything about the ${esc(r.name)} (optional)" aria-label="Note on the ${esc(r.name)}"></textarea></div></article>`).join('')}</div>`;
+  $$('.wcard[data-rl]', box).forEach(a => { const r = D.relics.find(x => x.id === a.dataset.rl); view3d($('canvas', a), r.key, { look: r.look, spin: true }); });
+  box.onclick = async e => {
+    const b = e.target.closest('button[data-rc]'); if (!b) return;
+    const id = b.closest('[data-rl]').dataset.rl, prev = DB.get('relics', id) || {};
+    await saveTo('relics', id, Object.assign({}, prev, { choice: prev.choice === b.dataset.rc ? '' : b.dataset.rc }), $(`[data-sv="rl_${id}"]`, box)); paintRelics();
+  };
+  box.onchange = async e => {
+    const t = e.target.closest('textarea[data-rln]'); if (!t) return;
+    const id = t.dataset.rln, prev = DB.get('relics', id) || {};
+    await saveTo('relics', id, Object.assign({}, prev, { note: t.value.slice(0, 2000) }), $(`[data-sv="rl_${id}"]`, box));
+  };
+  paintRelics();
+}
+function paintRelics() {
+  const box = $('#wbody'); if (!box) return;
+  $$('.wcard[data-rl]', box).forEach(a => {
+    const p = DB.get('relics', a.dataset.rl) || {};
+    $$('button[data-rc]', a).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.rc)));
+    const ta = $('textarea', a); if (document.activeElement !== ta) ta.value = p.note || '';
+  });
+}
 const WDVIEWS = {};
 function drawWdMoves(w) {
   const box = $('#wdmoves'); if (!box) return;
   VIEWS.filter(v => v.cv.closest('#wdmoves')).forEach(v => { GL.remove(v); VIEWS.splice(VIEWS.indexOf(v), 1); });
   const el = wdEl(w), p = DB.get('wonders', w.id) || {};
-  box.innerHTML = `<h3 class="sub">3. Its moves</h3><p class="hint">Click a design to watch it, then Use it. The first is what it does today.</p>
+  box.innerHTML = `<h3 class="sub">3. Its moves</h3><p class="hint">Click a design to watch it, then Use it. The one marked (in the game) is what the game does now.</p>
 <div class="abgrid">${w.slots.map(([sl, sn, opts]) => `<div class="abcol" data-ab="${sl}"><div class="classhead"><h4 style="font-size:18px">${esc(sn)}</h4></div>
 <div class="cvw"><canvas aria-label="${esc(sn)}, playing"></canvas></div>
 <div class="mvopts">${opts.map(([id, n, what]) => `<button class="mvopt" data-wmv="${id}"><b>${esc(n)}</b><span>${esc(what)}</span></button>`).join('')}</div>
@@ -854,7 +893,7 @@ function playSound(mp3) { stopSound(); AUD = new Audio('snd/' + mp3); AUD.volume
 const prettySnd = n => n.replace(/^coa:/, 'Curse: ').replace(/^WB_/, '').replace(/_Sound_|_Sound$|Sound_/g, ' ').replace(/SFX$|SD$|LPM?S?D?$|2D/g, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
 function drawKits() {
   const box = $('#wbody');
-  box.innerHTML = `<p class="hint">Each element has one kit, and everything of that element (weapon abilities, tier looks, spells, flasks) is built from it. These are the Curse's own effects, made fully in 3D: fire, smoke, mist and light are real volumes you can see into from any side, sparks and embers are thousands of particles, lightning is a branching bolt struck again every few frames, ice and stone are real 3D crystals and rocks. In the game they play from 4K textures baked from these same shaders, with a 2K option in the MCM for weaker PCs (your pick). Drag to turn round each one, scroll to zoom. Pick one design for each part, and the sounds.</p>
+  box.innerHTML = `<p class="hint">Each element has one kit, and everything of that element (weapon abilities, tier looks, spells, flasks) is built from it. These are the Curse's own effects, made fully in 3D: fire, smoke, mist and light are real volumes you can see into from any side, sparks and embers are thousands of particles, lightning is a branching bolt struck again every few frames, ice and stone are real 3D crystals and rocks. In the game now: the class moves' impacts, pillars, novas and mists and the flasks' bursts are baked from these, in 4K; the relics' effects are next. The 2K option in the MCM for weaker PCs (your pick) isn't built yet - it's in Systems, your ideas to do. Drag to turn round each one, scroll to zoom. Pick one design for each part, and the sounds.</p>
 <div class="chips" id="kitch">${D.kits.map(k => `<button class="chip" data-k="${k.id}" aria-pressed="${k.id === kitEl}" style="--kc:${k.col}"><span class="dot" style="background:${k.col}"></span>${esc(k.name)}<span class="kn" data-kn="${k.id}"></span></button>`).join('')}</div><div id="kitbody"></div>`;
   $('#kitch').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; kitEl = b.dataset.k; $$('#kitch .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawKit(); };
   drawKit();
@@ -977,7 +1016,7 @@ function drawTabMoves() {
   if (!list.length) { host.innerHTML = ''; return; }
   if (!list.some(t => t.id === curTm)) curTm = list[0].id;
   const nm = id => { const w = D.tablet.concat(D.tabnew, D.tabnew2).find(x => x.id === id); return w ? w.name : id; };
-  host.innerHTML = `<h3 class="sub">Each weapon's moves</h3><p class="hint">Three designs for each of its two moves (light and heavy, or however the weapon works), all its own. The first is what it does today. Click a design to watch it, then Use it. The new weapons show without their model until it's made.</p>
+  host.innerHTML = `<h3 class="sub">Each weapon's moves</h3><p class="hint">Three designs for each of its two moves (light and heavy, or however the weapon works), all its own. The one marked (in the game) is what the game does now. Click a design to watch it, then Use it. The new weapons show without their model until it's made.</p>
 <div class="chips" id="tmch">${list.map(t => { const k = D.kits.find(x => x.id === t.el), p = DB.get('tabmove', t.id) || {}, done = t.slots.every(([sl]) => p['mv_' + sl]); return `<button class="chip" data-tmc="${t.id}" aria-pressed="${t.id === curTm}"><span class="dot" style="background:${k ? k.col : '#888'}"></span>${esc(nm(t.id))}${done ? ' &#10003;' : ''}</button>`; }).join('')}</div><div id="tmbody"></div>`;
   $('#tmch').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; curTm = b.dataset.tmc; $$('#tmch .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawTabMove(); };
   drawTabMove();
@@ -1272,6 +1311,7 @@ DB.watch('lightsrc', () => { if (drawn.weapons && wTab === 'light') paintLight()
 DB.watch('flasks', () => { if (drawn.weapons && wTab === 'flasks') paintFlasks(); });
 DB.watch('armourlook', () => { if (drawn.weapons && wTab === 'armour') paintArmour(); });
 DB.watch('wonders', () => { if (drawn.weapons && wTab === 'wonders') paintWonders(); });
+DB.watch('relics', () => { if (drawn.weapons && wTab === 'relics') paintRelics(); });
 DB.watch('abil', () => { if (drawn.weapons && wTab === 'classes' && curCls) paintAbil(D.classes.find(c => c.id === curCls)); });
 DB.watch('uicursor', () => { if (drawn.ui && uTab === 'cursor') paintCursor(); });
 DB.watch('uidir', () => { if (drawn.ui) paintUI(false); });
