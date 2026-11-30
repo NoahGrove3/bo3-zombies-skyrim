@@ -180,9 +180,10 @@ async function loadWeapon(key) {
   return WDATA[key];
 }
 const MAPS = {};
-function weaponModel(d) {
+function weaponModel(d, hide) {
   const g = new THREE.Group(), pts = [];
   for (const { s, pos, uv, idx } of d.mesh) {
+    if (hide && hide.includes(s.name)) continue;   // (a part this view leaves out - the Apocrypha's spell circle in its Magic menu model)
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.computeVertexNormals();
@@ -307,7 +308,7 @@ function weaponView(cv, onInfo) {
     if (v.key !== keyName) return;
     if (!sameKey || !v.model) {
       while (root.children.length) root.remove(root.children[0]);
-      v.model = weaponModel(d); root.add(v.model.g); v.d = d; v.fx = null; v.look = null;
+      v.model = weaponModel(d, v.hide); root.add(v.model.g); v.d = d; v.fx = null; v.look = null;
       // (a model's own moving parts the preview can't read from it - the Sweetroll's fuse spitting sparks, as its model does in the game)
       v.sparks = null;
       if (MODEL_SPARKS[keyName] && typeof Particles === 'function') {

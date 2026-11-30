@@ -2384,23 +2384,34 @@
    "id": "tb_apolook",
    "sys": "tablet",
    "t": "The Grasp of Apocrypha: its model and its mist on your hand",
-   "st": "ready",
-   "what": "Your answer \"Both\": in the Magic menu the black book in Green Mist (your look pick); and while it's readied, the same Green Mist curling round your casting hand.",
+   "st": "built",
+   "what": "Your notes: in the Magic menu the book alone - the white circle (its turning spell ring) and the green outline gone - with Mora's tentacles rising out of its pages and writhing. While it's readied, the Green Mist curls round your casting hand (your answer \"Both\"). The book in your hand keeps its turning rune circle unless you say so.",
    "how": "Roll the Grasp of Apocrypha; open the Magic menu on it; ready it.",
    "look": "The book in mist in the menu; green mist round your hand.",
    "note": "",
-   "since": "4d3424a"
+   "since": "7728786"
   },
   {
    "id": "sp_models",
    "sys": "classes",
    "t": "Every spell its own animated model in the Magic menu",
-   "st": "ready",
-   "what": "Your note and picks: as Skyrim's Fire Bolt shows its flaming ball, every spell the Echo Altar gives - Skyrim's, Mysticism's, Apocalypse's and ours - shows its own animated model in the Magic menu, one per ladder (your pick), each rung bigger and fiercer: a fireball with flames rushing off a boiling core, a frost orb in drifting mist, a plasma orb crackling with arcs, a sun with a turning corona, an arcane spiral; a ring of the element for the Walls, a turning storm for the Storms; a blade of the element for the Spellsword's spells; a soul orb in its family's colour for every conjuration (your pick); the Tester's Kit a gold orb.",
+   "st": "built",
+   "what": "Your note and picks: as Skyrim's Fire Bolt shows its flaming ball, every spell the Echo Altar gives - Skyrim's, Mysticism's, Apocalypse's and ours - shows its own animated model in the Magic menu, one per ladder (your pick), each rung bigger and fiercer. Your note (Nov 30): now at 60 fps - 120 frames to each 2-second loop, so they move smoothly. A fireball with flames rushing off a boiling core, a frost orb in drifting mist, a plasma orb crackling with arcs, a sun with a turning corona, an arcane spiral; a ring of the element for the Walls, a turning storm for the Storms; a blade of the element for the Spellsword's spells, its foot now rounded round the orb and fading into it (your note: no hard cut line); a soul orb in its family's colour for every conjuration; the Tester's Kit a gold orb.",
    "how": "Open the Magic menu and pick a spell of each class; turn it; look at a rung 1 and a Legendary one.",
    "look": "Each spell's model playing as Weapons > Spell models shows it.",
    "note": "",
-   "since": "4d3424a"
+   "since": "7728786"
+  },
+  {
+   "id": "tk_page",
+   "sys": "hud",
+   "t": "The Tester's Kit: its own page, every build's newest in it",
+   "st": "built",
+   "what": "Your note: cast the Tester's Kit as now (the shout button) and its own page opens over the paused game, in our menus' style. Its lists are read from the game each time, so every build's newest weapons, armour, potions, spells, enemies and bosses are in it without anyone adding them. ITEMS: each class's kit at every tier, the wonders, relics and Tablet weapons, then every weapon, armour, potion, book and arrow of ours. MAGIC: every Echo Altar spell by class and ladder, learn or forget (Skyrim's and the other mods' too), our own spells and powers, the two shouts. THE NIGHT: now, as night N, the next night, dawn, the event nights, the mini-boss, the dead held back or cleared, the hour, the sky. THE DEAD: every one of the dead, 1, 5 or 10 before you. BOSSES: each city's Dragon Priest (and his relic), the night bosses, the mini-bosses. ECHO ALTARS: each city freed, its Dragon Priest next, cursed again, or you there; every city at once; a trial here. YOU: god mode, endless magicka and stamina, Cursed Essence, healed, your class.",
+   "how": "Cast the Tester's Kit. Click through each section; or up / down, left / right, A / Enter, LB / RB, B / Esc.",
+   "look": "Our page over the paused game; what you press done, said at its foot.",
+   "note": "",
+   "since": "369fbd7"
   }
  ],
  "decisions": [
@@ -3166,18 +3177,25 @@
   }
  ],
  "latest": {
-  "build": "5dc5afa",
-  "when": "Nov 30, after midnight",
-  "title": "Every spell its own animated model; Skyrim's own materials on your PC; the rest photo-real",
+  "build": "7728786",
+  "when": "Nov 30, night",
+  "title": "The Tester's Kit: its own page, always up to date",
   "changes": [
-   "Every spell the Echo Altar gives shows its own animated model in the Magic menu, as the Fire Bolt does: one per ladder, each rung bigger - see Weapons > Spell models.",
-   "The Grasp of Apocrypha: the black book in Green Mist in the menu, and the mist round your casting hand while it's readied.",
-   "Skyrim's own materials at 4K on the Voice of the Mountain, the Soulrender, the Mace of the Bound and the Chaurus Fang; the Giant's Toe Club is Skyrim's own club - both from your install, on your PC only.",
-   "The Gravebell, Lanternwick, Eclipse, Heartroot and Egg Sac remade photo-real.",
-   "The doc showed the Lanternwick and the Eclipse on the old mod staffs; now on our own models, as the game has them."
+   "Cast the Tester's Kit as before: its own page opens over the paused game - ITEMS, MAGIC, THE NIGHT, THE DEAD, BOSSES, ECHO ALTARS, YOU.",
+   "Its lists come from the game itself, so each build's newest items, spells, enemies and bosses are in it automatically.",
+   "Spawn any of the dead (1, 5 or 10), raise any boss or city's Dragon Priest, free or curse any city or all of them, go to any city, start the night as any night, end it, hold the dead back.",
+   "Learn or forget every Echo Altar spell, our own spells and powers, and the two shouts; god mode, endless magicka and stamina, Cursed Essence.",
+   "From your notes on the spell models: 60 fps; the Spellsword's blades rounded into their orb; the Apocrypha's book with Mora's tentacles writhing out of it, the circle and outline gone."
   ]
  },
  "waiting": [
+  {
+   "tab": "now",
+   "sub": "",
+   "where": "Now > To test",
+   "what": "The Tester's Kit's new page",
+   "about": "Cast it in game: every section, a few buttons in each."
+  },
   {
    "tab": "weapons",
    "sub": "spells",
@@ -3201,6 +3219,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "7728786",
+   "when": "2026-11-30 01:44",
+   "what": "Spell models at 60 fps (120 frames, the same 2 s loop); the Spellsword's blades rounded into their orb and fading; the Grasp of Apocrypha's model the book alone with Mora's tentacles rising out of it and writhing (no circle, no outline)"
+  },
+  {
+   "sha": "369fbd7",
+   "when": "2026-11-30 01:36",
+   "what": "The Tester's Kit: its own page, every build's newest items, spells, enemies and bosses read from the game"
+  },
   {
    "sha": "5dc5afa",
    "when": "2026-11-30 00:33",
@@ -7579,6 +7607,26 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your message and doc note, Nov 30 (built in 369fbd7 and 7728786)",
+   "date": "2026-11-30",
+   "notes": [
+    {
+     "when": "2026-11-30 01:28",
+     "where": "chat",
+     "note": "I want the test kit to automatically update and contain all of the items, weapons, & magic of the most current version of every build. The test kit should also have its own UI and can be opened from equipping the spell and using the shout button as it does now. It should also let me control spawning enemies, freeing echo alters, spawning the bosses and everything I need to have access to in order to efficiently test my mod. Build this while I review the current workshop",
+     "choice": "",
+     "done": "The kit's own page (369fbd7): seven sections read from the game itself, so every build's newest is in it."
+    },
+    {
+     "when": "2026-11-30 06:36",
+     "where": "doc: Weapons > Spell models",
+     "note": "These look amazing but can you make them 60fps so the animation is smoother? For the Grasp Of Apocrypha model remove the white circle above the book and instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an animation effect. For the touch magic models can you round the bottom of the flame along the element orb so it’s not a hard cut line? ",
+     "choice": "",
+     "done": "60 fps (120 frames a loop); the Apocrypha's book alone with Mora's tentacles writhing out of it, no circle or outline; the touch spells' blades rounded into their orb and fading. Built in 7728786."
+    }
+   ]
+  },
   {
    "build": "Your message, Nov 29 late night (built in 4d3424a and 5dc5afa)",
    "date": "2026-11-29",
@@ -21937,7 +21985,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "5dc5afa",
+ "checked": "7728786",
  "tablooks": {
   "fushammer": [
    {
@@ -22262,7 +22310,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22281,7 +22330,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -22309,7 +22359,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22328,7 +22379,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22347,7 +22399,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -22375,7 +22428,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22394,7 +22448,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22413,7 +22468,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -22461,7 +22517,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22480,7 +22537,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22499,7 +22557,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -22538,7 +22597,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -22566,7 +22626,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22585,7 +22646,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -22613,7 +22675,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22632,7 +22695,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22651,7 +22715,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -22679,7 +22744,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22698,7 +22764,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22717,7 +22784,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -22765,7 +22833,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22784,7 +22853,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22803,7 +22873,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -22842,7 +22913,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -22870,7 +22942,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22889,7 +22962,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -22917,7 +22991,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22936,7 +23011,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -22955,7 +23031,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -22983,7 +23060,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23002,7 +23080,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23021,7 +23100,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -23069,7 +23149,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23088,7 +23169,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23107,7 +23189,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -23146,7 +23229,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -23174,7 +23258,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23193,7 +23278,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -23221,7 +23307,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23240,7 +23327,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23259,7 +23347,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -23287,7 +23376,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23306,7 +23396,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23325,7 +23416,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -23373,7 +23465,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23392,7 +23485,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23411,7 +23505,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -23450,7 +23545,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -23478,7 +23574,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23497,7 +23594,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -23525,7 +23623,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23544,7 +23643,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23563,7 +23663,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -23591,7 +23692,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23610,7 +23712,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23629,7 +23732,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -23677,7 +23781,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23696,7 +23801,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23715,7 +23821,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -23754,7 +23861,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -23782,7 +23890,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23801,7 +23910,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -23829,7 +23939,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23848,7 +23959,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23867,7 +23979,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -23895,7 +24008,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23914,7 +24028,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -23933,7 +24048,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -23981,7 +24097,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24000,7 +24117,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24019,7 +24137,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -24058,7 +24177,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -24086,7 +24206,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24105,7 +24226,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -24133,7 +24255,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24152,7 +24275,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24171,7 +24295,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -24199,7 +24324,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24218,7 +24344,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24237,7 +24364,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -24285,7 +24413,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24304,7 +24433,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24323,7 +24453,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -24362,7 +24493,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -24390,7 +24522,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24409,7 +24542,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -24437,7 +24571,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24456,7 +24591,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24475,7 +24611,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -24503,7 +24640,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24522,7 +24660,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24541,7 +24680,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -24589,7 +24729,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24608,7 +24749,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24627,7 +24769,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -24666,7 +24809,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -24694,7 +24838,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24713,7 +24858,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -24741,7 +24887,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24760,7 +24907,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24779,7 +24927,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -24807,7 +24956,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24826,7 +24976,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24845,7 +24996,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -24893,7 +25045,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24912,7 +25065,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -24931,7 +25085,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -24970,7 +25125,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -24998,7 +25154,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -25017,7 +25174,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -25045,7 +25203,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -25064,7 +25223,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -25083,7 +25243,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -25111,7 +25272,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -25130,7 +25292,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -25149,7 +25312,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -25197,7 +25361,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -25216,7 +25381,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -25235,7 +25401,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -25274,7 +25441,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -25302,7 +25470,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -25353,7 +25522,8 @@
       0,
       -11.687500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -25381,7 +25551,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -25432,7 +25603,8 @@
       0,
       -13.557500000000001
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -25480,7 +25652,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -25531,7 +25704,8 @@
       0,
       -15.427500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -25579,7 +25753,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -25630,7 +25805,8 @@
       0,
       -11.687500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -25658,7 +25834,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -25709,7 +25886,8 @@
       0,
       -13.557500000000001
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -25757,7 +25935,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -25808,7 +25987,8 @@
       0,
       -15.427500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -25856,7 +26036,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -25907,7 +26088,8 @@
       0,
       -11.687500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -25935,7 +26117,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -25986,7 +26169,8 @@
       0,
       -13.557500000000001
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -26034,7 +26218,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -26085,7 +26270,8 @@
       0,
       -15.427500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -26133,7 +26319,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -26184,7 +26371,8 @@
       0,
       -11.687500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -26212,7 +26400,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -26263,7 +26452,8 @@
       0,
       -13.557500000000001
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -26311,7 +26501,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -26362,7 +26553,8 @@
       0,
       -15.427500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -26410,7 +26602,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -26461,7 +26654,8 @@
       0,
       -11.687500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -26489,7 +26683,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -26540,7 +26735,8 @@
       0,
       -13.557500000000001
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -26588,7 +26784,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "blade",
@@ -26639,7 +26836,8 @@
       0,
       -15.427500000000002
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -26687,7 +26885,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -26706,7 +26905,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -26734,7 +26934,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -26753,7 +26954,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -26772,7 +26974,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -26800,7 +27003,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -26819,7 +27023,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -26838,7 +27043,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -26886,7 +27092,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -26905,7 +27112,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -26924,7 +27132,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -26963,7 +27172,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -26991,7 +27201,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27010,7 +27221,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -27038,7 +27250,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27057,7 +27270,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27076,7 +27290,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -27104,7 +27319,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27123,7 +27339,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27142,7 +27359,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -27190,7 +27408,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27209,7 +27428,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27228,7 +27448,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -27267,7 +27488,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -27295,7 +27517,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27314,7 +27537,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -27342,7 +27566,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27361,7 +27586,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27380,7 +27606,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -27408,7 +27635,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27427,7 +27655,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27446,7 +27675,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -27494,7 +27724,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27513,7 +27744,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27532,7 +27764,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -27571,7 +27804,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -27599,7 +27833,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27618,7 +27853,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -27646,7 +27882,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27665,7 +27902,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27684,7 +27922,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     }
    ]
   },
@@ -27712,7 +27951,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27731,7 +27971,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27750,7 +27991,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -27798,7 +28040,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27817,7 +28060,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -27836,7 +28080,8 @@
       0,
       0
      ],
-     "mirror": true
+     "mirror": true,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -27875,7 +28120,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -27903,7 +28149,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "ring",
@@ -27938,7 +28185,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -27966,7 +28214,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "ring",
@@ -28001,7 +28250,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -28029,7 +28279,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "ring",
@@ -28064,7 +28315,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -28112,7 +28364,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "ring",
@@ -28147,7 +28400,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -28195,7 +28449,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28214,7 +28469,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28233,7 +28489,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -28281,7 +28538,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28300,7 +28558,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28319,7 +28578,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -28367,7 +28627,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28386,7 +28647,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28405,7 +28667,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -28473,7 +28736,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28492,7 +28756,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28511,7 +28776,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "sleeve",
@@ -28568,82 +28834,23 @@
     },
     {
      "k": "card",
-     "tex": "gauntlet_fx_glow",
-     "hs": 30,
+     "tex": "tentacles",
+     "hs": 15,
      "col": [
-      0.45,
-      1.0,
-      0.45
+      1,
+      1,
+      1
      ],
-     "sc": 0.35,
-     "flip": false,
+     "sc": 1.0,
+     "flip": true,
      "phase": 0.0,
      "at": [
-      0,
-      0,
-      0
-     ],
-     "mirror": false
-    },
-    {
-     "k": "sleeve",
-     "tex": "gauntlet_fx_swirl",
-     "col": [
-      0.45,
-      1.0,
-      0.45
-     ],
-     "sc": 0.7,
-     "z": [
-      -14,
-      16
-     ],
-     "r": [
-      9,
-      14
-     ],
-     "us": 3,
-     "vs": -6
-    },
-    {
-     "k": "sleeve",
-     "tex": "gauntlet_fx_swirl",
-     "col": [
       0.3,
-      0.8,
-      0.35
+      -9.5,
+      14.799999999999999
      ],
-     "sc": 0.45,
-     "z": [
-      -10,
-      20
-     ],
-     "r": [
-      12,
-      7
-     ],
-     "us": -4,
-     "vs": -9
-    },
-    {
-     "k": "sleeve",
-     "tex": "gauntlet_fx_motes",
-     "col": [
-      0.45,
-      1.0,
-      0.45
-     ],
-     "sc": 0.7,
-     "z": [
-      -12,
-      18
-     ],
-     "r": [
-      8,
-      11
-     ],
-     "us": 5,
-     "vs": -12
+     "mirror": false,
+     "alpha": true
     }
    ]
   },
@@ -28671,7 +28878,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     },
     {
      "k": "card",
@@ -28690,7 +28898,8 @@
       0,
       0
      ],
-     "mirror": false
+     "mirror": false,
+     "alpha": false
     }
    ]
   },
@@ -28698,93 +28907,98 @@
    "orb_fire": [
     0,
     0,
-    1280,
-    640
+    1152,
+    960
    ],
    "orb_frost": [
     0,
-    640,
-    1280,
-    640
+    960,
+    1152,
+    960
    ],
    "orb_shock": [
     0,
-    1280,
-    1280,
-    640
+    1920,
+    1152,
+    960
    ],
    "orb_sun": [
     0,
-    1920,
-    1280,
-    640
+    2880,
+    1152,
+    960
    ],
    "orb_arcane": [
     0,
-    2560,
-    1280,
-    640
+    3840,
+    1152,
+    960
    ],
    "orb_soul": [
     0,
-    3200,
-    1280,
-    640
+    4800,
+    1152,
+    960
    ],
    "rise_fire": [
     0,
-    3840,
-    1280,
-    640
+    5760,
+    1152,
+    960
    ],
    "rise_frost": [
     0,
-    4480,
-    1280,
-    640
+    6720,
+    1152,
+    960
    ],
    "rise_shock": [
     0,
-    5120,
-    1280,
-    640
+    7680,
+    1152,
+    960
    ],
    "rise_sun": [
     0,
-    5760,
-    1280,
-    640
+    8640,
+    1152,
+    960
    ],
    "rise_arcane": [
     0,
-    6400,
-    1280,
-    640
+    9600,
+    1152,
+    960
    ],
    "vortex": [
     0,
-    7040,
-    1280,
-    640
+    10560,
+    1152,
+    960
    ],
    "gauntlet_fx_glow": [
     0,
-    7680,
+    11520,
     256,
     256
    ],
    "gauntlet_fx_motes": [
     256,
-    7680,
+    11520,
     256,
     256
    ],
    "gauntlet_fx_swirl": [
     512,
-    7680,
+    11520,
     256,
     256
    ]
+  },
+  "_flip": {
+   "cols": 12,
+   "rows": 10,
+   "fps": 60
   }
  },
  "mods": [

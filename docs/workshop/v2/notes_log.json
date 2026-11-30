@@ -1,5 +1,25 @@
 [
  {
+  "build": "Your message and doc note, Nov 30 (built in 369fbd7 and 7728786)",
+  "date": "2026-11-30",
+  "notes": [
+   {
+    "when": "2026-11-30 01:28",
+    "where": "chat",
+    "note": "I want the test kit to automatically update and contain all of the items, weapons, & magic of the most current version of every build. The test kit should also have its own UI and can be opened from equipping the spell and using the shout button as it does now. It should also let me control spawning enemies, freeing echo alters, spawning the bosses and everything I need to have access to in order to efficiently test my mod. Build this while I review the current workshop",
+    "choice": "",
+    "done": "The kit's own page (369fbd7): seven sections read from the game itself, so every build's newest is in it."
+   },
+   {
+    "when": "2026-11-30 06:36",
+    "where": "doc: Weapons > Spell models",
+    "note": "These look amazing but can you make them 60fps so the animation is smoother? For the Grasp Of Apocrypha model remove the white circle above the book and instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an animation effect. For the touch magic models can you round the bottom of the flame along the element orb so it’s not a hard cut line? ",
+    "choice": "",
+    "done": "60 fps (120 frames a loop); the Apocrypha's book alone with Mora's tentacles writhing out of it, no circle or outline; the touch spells' blades rounded into their orb and fading. Built in 7728786."
+   }
+  ]
+ },
+ {
   "build": "Your message, Nov 29 late night (built in 4d3424a and 5dc5afa)",
   "date": "2026-11-29",
   "notes": [

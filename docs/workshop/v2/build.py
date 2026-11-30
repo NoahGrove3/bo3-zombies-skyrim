@@ -30,7 +30,8 @@ for k in keys:
         if s.get('map') and not s['map'].startswith('data:'): texs.add('MAP:' + s['map'])
 (out / 'live' / 'tex').mkdir(exist_ok=True)
 # (Nov 29: the spells' Magic menu models - their flipbooks small, tools/spellmenu.py doc)
-shutil.copy(FRESH / 'spellmenu.jpg', out / 'live' / 'spellmenu.jpg')   # (one sheet: the artifact holds at most 512 files)
+shutil.copy(FRESH / 'spellmenu.jpg', out / 'live' / 'spellmenu.jpg')
+shutil.copy(FRESH / 'spellmenu_tentacles.png', out / 'live' / 'spellmenu_tentacles.png')   # (the Apocrypha's tentacles: alpha)   # (one sheet: the artifact holds at most 512 files)
 # the game's own attack animations for the Movesets (tools/hkx/anim_export.py, from Noah's install - never committed)
 (out / 'live' / 'anim').mkdir(exist_ok=True)
 for a in data.get('animsets', []):
