@@ -9,7 +9,7 @@ writes goes to build/skymat (git-ignored) - installed on his PC only, kept there
 doc's previews so the doc shows what his game does.
 
     python3 tools/skyrimmat.py [names...]"""
-import io, pathlib, struct, subprocess, sys
+import io, math, pathlib, struct, subprocess, sys
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -209,6 +209,40 @@ def detailed(d, n, size, seed, tone, bump):
     return D, N
 
 
+def egg_detail(d, n, size, seed):
+    """(Noah, Nov 30: "Make the textures 4k on the spider egg") Skyrim's spider egg sheet is 128 px - taken to 4K it would only be
+    a blur, so its 4K is grown: a cluster of glossy egg-beads (worley domes, dark creases between), fine webbing strands over them and
+    a mottle, all in the colours of Skyrim's own sheet (its colours kept, laid under the new detail); the normal map from that relief,
+    its gloss on the beads' tops"""
+    from scipy.spatial import cKDTree
+    W, H = size
+    base = np.asarray(Image.fromarray((d[..., :3] * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+    base = np.asarray(Image.fromarray((base * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18)), np.float32) / 255
+    rng = np.random.default_rng(seed)
+    pts = rng.random((7000, 2)) * [H, W]
+    Tr = cKDTree(pts, boxsize=[H, W])
+    yy, xx = np.mgrid[0:H, 0:W]
+    dd, ii = Tr.query(np.stack([yy.ravel() + 0.5, xx.ravel() + 0.5], 1) % [H, W], k=2, workers=-1)
+    F1 = dd[:, 0].reshape(H, W).astype(np.float32); F2 = dd[:, 1].reshape(H, W).astype(np.float32)
+    cid = ii[:, 0].reshape(H, W)
+    edge = (F2 - F1) / (F2 + F1 + 1e-6)                             # (0 on a crease, toward 1 at a bead's middle)
+    dome = np.sqrt(np.clip(edge * 2.2, 0, 1))
+    shade = rng.random(len(pts)).astype(np.float32)[cid]             # (each bead its own shade)
+    gr = grain(H, W, seed + 1, ((2, 1.0), (6, 0.6)))
+    webs = grain(H, W, seed + 2, ((14, 1.0), (40, 0.6)))
+    strand = np.exp(-(webs / 0.04) ** 2) * 0.45                       # (pale webbing: where a slow field crosses zero)
+    col = base * (0.5 + 0.6 * dome[..., None]) * (0.8 + 0.4 * shade[..., None]) * (1 + 0.06 * gr[..., None])
+    hl = np.clip(dome - 0.9, 0, 1) / 0.1                              # (each bead's wet glint, small)
+    col = col + hl[..., None] ** 3 * np.array([0.12, 0.13, 0.09], np.float32)
+    col = col * (1 - strand[..., None]) + strand[..., None] * np.array([0.72, 0.74, 0.66], np.float32)
+    D = np.dstack([np.clip(col, 0, 1), np.ones((H, W), np.float32)])
+    hgt = dome * 1.0 + strand * 0.35 + gr * 0.03
+    gy, gx = np.gradient(hgt)
+    v = np.dstack([-gx * 9, -gy * 9, np.ones_like(hgt)]); v /= np.linalg.norm(v, axis=-1, keepdims=True)
+    N = np.dstack([v * 0.5 + 0.5, np.clip(0.25 + 0.6 * dome + 0.4 * hl, 0, 1)])
+    return D.astype(np.float32), N.astype(np.float32)
+
+
 CLUTTER = pathlib.Path('/mnt/user-data/uploads/un_tmp/sr')
 T = pathlib.Path('/home/claude/tools')
 
@@ -237,7 +271,7 @@ def held(name, nif, seat, sheets):
     for src_path, ours, d_lz, n_lz, size, seed, tone, bump in sheets:
         d = np.asarray(Image.open(vanilla(d_lz)).convert('RGBA'), np.float32) / 255.0
         n = np.asarray(Image.open(vanilla(n_lz)).convert('RGBA'), np.float32) / 255.0
-        D, N = detailed(d, n, size, seed, tone, bump)
+        D, N = (tone(d, n, size, seed) if callable(tone) else detailed(d, n, size, seed, tone, bump))
         write_dds(D, TEX_OUT / f'{ours}_d.dds', 'DXT1')
         write_dds(N, TEX_OUT / f'{ours}_n.dds', 'DXT5')
         swaps += [src_path + '.dds', f'CurseOfAlduin\\tablet\\{ours}_d.dds', src_path + '_n.dds', f'CurseOfAlduin\\tablet\\{ours}_n.dds']
@@ -252,12 +286,49 @@ def sweetroll():
     held('sweetroll', 'meshes__clutter__ingredients__sweetroll01.nif.lz', {'lift': 1.5, 'scale': 0.5, 'ty': 3.83, 'drop': ['Bun:0', 'Glaze:1']},
          [('textures\\clutter\\ingredients\\SweetRoll01', 'sk_sweetroll', ING + 'sweetroll01.dds.lz', ING + 'sweetroll01_n.dds.lz',
            (4096, 2048), 11, 0.07, 3.0)])
+    icing_dollop(MESH_OUT / 'sweetroll.nif')
+
+
+def icing_dollop(nif, cx=0.0, cz=-0.15):
+    """(Noah, Nov 30: "Can you cover the hole in the middle of the cake under the fuse?" - his pick: an icing dollop) a swirl of the
+    roll's own icing (its texture's icing, top of the sheet) filling the hole round the fuse: hugging the fuse at its top, spilling
+    over the hole's lip, its foot tucked down inside; a soft spiral ridge round it as piped icing has"""
+    prof = [(0.40, 12.15), (0.75, 12.06), (1.08, 11.80), (1.36, 11.46), (1.47, 11.18), (1.30, 10.80), (1.05, 10.45)]
+    P = np.array(prof)
+    tt = np.linspace(0, 1, len(P)); ts = np.linspace(0, 1, 28)
+    R = np.interp(ts, tt, P[:, 0]); Yp = np.interp(ts, tt, P[:, 1])
+    R = np.convolve(np.pad(R, 2, mode='edge'), np.ones(5) / 5, 'valid'); Yp = np.convolve(np.pad(Yp, 2, mode='edge'), np.ones(5) / 5, 'valid')
+    nu = 72
+    pts = np.zeros((len(ts), nu + 1, 3)); uv = np.zeros((len(ts), nu + 1, 2))
+    for i, a in enumerate(ts):
+        env = math.sin(math.pi * min(1.0, a / 0.75)) if a < 0.75 else 0.0
+        for j in range(nu + 1):
+            ph = 2 * math.pi * j / nu
+            ridge = 0.11 * env * math.sin(3 * ph + 11.0 * R[i])            # (the piped spiral)
+            r = R[i] + 0.05 * env * math.sin(5 * ph + 2.0)
+            pts[i, j] = (cx + r * math.cos(ph), Yp[i] + ridge, cz + r * math.sin(ph))
+            uv[i, j] = (j / nu * 2.0, 0.04 + 0.2 * a)
+    # normals from the surface (its rows and its round), pointing out and up
+    du = np.gradient(pts, axis=1); dv = np.gradient(pts, axis=0)
+    n = np.cross(du, dv); n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9
+    if n[2, nu // 4, 1] < 0: n = -n
+    lines = []
+    for i in range(len(ts)):
+        for j in range(nu + 1):
+            x, y, z = pts[i, j]; nx, ny, nz = n[i, j]; u, v = uv[i, j]
+            lines.append(f'v {x:.4f} {y:.4f} {z:.4f} {nx:.4f} {ny:.4f} {nz:.4f} {u:.4f} {v:.4f}')
+    for i in range(len(ts) - 1):
+        for j in range(nu):
+            a = i * (nu + 1) + j; b = a + 1; c = a + nu + 1; d = c + 1
+            lines += [f't {a} {b} {c}', f't {b} {d} {c}']
+    job = pathlib.Path('/tmp/sr/dollop.txt'); job.write_text('\n'.join(lines) + '\n')
+    subprocess.run([str(T / 'nifaddmesh'), str(nif), str(nif), 'Skyrim_SweetRoll01:4', 'Skyrim_IcingDollop', str(job)], check=True)
 
 
 def eggsac():
     held('eggsac', 'meshes__clutter__ingredients__spideregg01.nif.lz', {'scale': 0.55, 'ty': 3.7, 'drop': ['Egg:0', 'Web:1']},
          [('textures\\clutter\\ingredients\\SpiderEgg01', 'sk_spideregg', ING + 'spideregg01.dds.lz', ING + 'spideregg01_n.dds.lz',
-           (4096, 2048), 12, 0.05, 2.0)])
+           (4096, 2048), 12, egg_detail, 0)])
 
 
 if __name__ == '__main__':

@@ -202,12 +202,13 @@ int main(int argc, char** argv)
 		// texture scrolling: a float controller on the shader's U or V offset, 0 -> 1 over the period, looping
 		uint32_t prevCtrl = 0xFFFFFFFF;
 		for (int axis = 0; axis < 2; ++axis) {
-			const float period = axis == 0 ? s.vscroll : s.uscroll;
-			if (period <= 0.0f) continue;
+			const float signedPeriod = axis == 0 ? s.vscroll : s.uscroll;
+			if (std::fabs(signedPeriod) < 0.01f) continue;   // (Nov 30: a negative period slides it the other way - it used to be skipped)
+			const float period = std::fabs(signedPeriod), dir = signedPeriod < 0.0f ? -1.0f : 1.0f;
 			auto data = std::make_unique<NiFloatData>();
 			data->data.SetInterpolationType(LINEAR_KEY);
 			NiAnimationKey<float> k0; k0.type = LINEAR_KEY; k0.time = 0.0f; k0.value = 0.0f;
-			NiAnimationKey<float> k1; k1.type = LINEAR_KEY; k1.time = period; k1.value = axis == 0 ? -1.0f : 1.0f;  // (V runs up: the flames rise)
+			NiAnimationKey<float> k1; k1.type = LINEAR_KEY; k1.time = period; k1.value = (axis == 0 ? -1.0f : 1.0f) * dir;  // (V runs up: the flames rise)
 			data->data.AddKey(k0);
 			data->data.AddKey(k1);
 			const auto dataRef = nif.GetHeader().AddBlock(std::move(data));
@@ -319,7 +320,7 @@ int main(int argc, char** argv)
 	}
 	// controllers only run in a NIF flagged as animated (BSXFlags bit 0) - add it, or set the bit on the one there
 	bool scrolls = false;
-	for (auto& s : shapes) scrolls |= s.vscroll > 0.0f || s.uscroll > 0.0f;
+	for (auto& s : shapes) scrolls |= std::fabs(s.vscroll) > 0.0f || std::fabs(s.uscroll) > 0.0f;
 	if (scrolls) {
 		auto* root = nif.GetRootNode();
 		BSXFlags* have = nullptr;

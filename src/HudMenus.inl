@@ -430,10 +430,12 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 			if (auto* tex = sheet[md.icon]) {
 				clock[md.icon] = std::fmod(clock[md.icon] + tabDt * sp, 2.0);
 				const int f = static_cast<int>(clock[md.icon] * 60.0) % 120, fc = f % 12, fr = f / 12;
-				const float h = 2.0f * u * (md.icon == 1 ? 1.25f : 1.1f);
+				// (Noah, Nov 30: "make sure the icons are centered with the gold background circles") each sign's frame centred on its
+				// medallion's centre - every sign is drawn round the middle of its frame
+				const float h = 2.0f * u * (md.icon == 1 ? 1.25f : 1.15f);
 				const ImVec2 uv0{ fc / 12.0f, fr / 10.0f }, uv1{ (fc + 1) / 12.0f, (fr + 1) / 10.0f };
 				const int lit = static_cast<int>(255 * std::clamp(br, 0.0f, 1.0f));
-				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { o.x - h, o.y - h - 0.15f * u }, { o.x + h, o.y + h - 0.15f * u }, uv0, uv1, IM_COL32(lit, lit, lit, 255));
+				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { o.x - h, o.y - h }, { o.x + h, o.y + h }, uv0, uv1, IM_COL32(lit, lit, lit, 255));
 				TTextC(dl, HFB(), 0.9f * u, md.at.x, md.at.y + mr + 0.5f * u, Fade(hover ? kTInk : kTTxt, br), md.name, 0.3f);
 				continue;
 			}

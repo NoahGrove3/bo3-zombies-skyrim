@@ -264,6 +264,101 @@ def tentacles(n=320):
         return np.asarray(Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), 'RGBA').resize((n, n), Image.LANCZOS), np.float32) / 255
     return frame
 
+# ================================================================== (Nov 30) the 4K surfaces the 3D models wear
+# (Noah, Nov 30: "The models textures needs to be 4k 3D 360 degrees" - his pick: real 3D shapes) one sheet per element, 4096 x 2048,
+# tiling both ways (so it wraps a sphere's round and slides forever): what the element's matter looks like up close - a fire's
+# turbulent lava-light, frost's crazed crystal, lightning's plasma filaments, the sun's granules, arcane flow, a soul's wisps
+SW, SH = 4096, 2048
+
+
+def wfbm(h, w, seed, scales, gains=None):
+    """fbm that wraps: white noise filtered (FFT) at each size in px, summed, 0..1"""
+    rng = np.random.default_rng(seed)
+    fy = np.fft.fftfreq(h)[:, None].astype(np.float32); fx = np.fft.rfftfreq(w)[None, :].astype(np.float32)
+    acc = np.zeros((h, w), np.float32)
+    for i, px in enumerate(scales):
+        a = (gains or [0.5 ** i for i in range(len(scales))])[i]
+        f = np.fft.rfft2(rng.standard_normal((h, w)).astype(np.float32))
+        acc += a * np.fft.irfft2(f * np.exp(-2 * (np.pi * px) ** 2 * (fx ** 2 + fy ** 2)), s=(h, w)).astype(np.float32) * px
+    acc -= acc.min(); return acc / max(acc.max(), 1e-6)
+
+
+def warp(F, dx, dy):
+    h, w = F.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    return map_coordinates(F, [yy + dy, xx + dx], order=1, mode='grid-wrap').astype(np.float32)
+
+
+def cells(h, w, n, seed):
+    """worley that wraps: (F1, F2) distances in px to n scattered points (periodic)"""
+    from scipy.spatial import cKDTree
+    rng = np.random.default_rng(seed)
+    pts = rng.random((n, 2)) * [h, w]
+    T = cKDTree(pts, boxsize=[h, w])
+    yy, xx = np.mgrid[0:h, 0:w]
+    d, _ = T.query(np.stack([yy.ravel() + 0.5, xx.ravel() + 0.5], 1) % [h, w], k=2, workers=-1)
+    return d[:, 0].reshape(h, w).astype(np.float32), d[:, 1].reshape(h, w).astype(np.float32)
+
+
+def surface(kind, h=SH, w=SW):
+    if kind == 'fire':
+        a = wfbm(h, w, 1, [220, 110, 55, 27, 13, 6]); b = wfbm(h, w, 2, [180, 90, 45, 22])
+        f = warp(a, (b - 0.5) * 260, (wfbm(h, w, 3, [160, 80, 40]) - 0.5) * 260)
+        t = np.abs(wfbm(h, w, 4, [70, 35, 17, 8]) - 0.5) * 2          # (turbulence: the dark veins between flames)
+        fine = wfbm(h, w, 5, [9, 4.5, 2.2])                            # (the flicker within each flame, sharp at 4K)
+        hgt = np.clip(f * 1.3 - 0.08 - 0.32 * (1 - t) ** 3, 0, None) * (0.72 + 0.56 * fine)
+        return ramp(sstep(0.04, 0.92, hgt) * 1.05, RAMPS['fire'])
+    if kind == 'frost':
+        F1, F2 = cells(h, w, 900, 5)
+        crack = np.exp(-((F2 - F1) / 3.2) ** 2)                        # (the crazing: thin bright edges between ice cells)
+        F1b, F2b = cells(h, w, 5200, 6)
+        fine = np.exp(-((F2b - F1b) / 1.6) ** 2) * 0.55
+        mist = wfbm(h, w, 7, [260, 130, 65, 32, 16])
+        hgt = 0.18 + mist * 0.45 + crack * 0.55 + fine * 0.35
+        return ramp(np.clip(hgt, 0, 1.15), RAMPS['frost'])
+    if kind == 'shock':
+        acc = np.zeros((h, w), np.float32)
+        for i, (sz, k) in enumerate(((240, 1.0), (120, 0.8), (60, 0.55), (30, 0.4))):
+            n = wfbm(h, w, 10 + i, [sz, sz / 2, sz / 4])
+            n = warp(n, (wfbm(h, w, 20 + i, [sz * 1.5]) - 0.5) * sz * 1.4, 0)
+            acc += k * np.exp(-((n - 0.5) / (0.012 + 0.006 * i)) ** 2)   # (a filament where the field crosses its middle)
+        base = wfbm(h, w, 30, [300, 150, 75]) * 0.3
+        return ramp(np.clip(base + acc * 0.85, 0, 1.15), RAMPS['shock'])
+    if kind == 'sun':
+        F1, F2 = cells(h, w, 9000, 40)
+        lane = np.exp(-((F2 - F1) / 5.0) ** 2)                         # (granules: bright cells, dark lanes between)
+        dome = np.clip(1 - F1 / (F2 + 1e-3), 0, 1) ** 0.6
+        big = wfbm(h, w, 41, [300, 150, 75, 37]); fine = wfbm(h, w, 42, [6, 3])
+        hgt = 0.22 + dome * 0.38 * (1 - 0.75 * lane) + big * 0.42 + fine * 0.12
+        return ramp(np.clip(hgt, 0, 1.15), RAMPS['sun'])
+    if kind == 'arcane':
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        wv = wfbm(h, w, 50, [250, 125, 62]); wv2 = wfbm(h, w, 51, [200, 100])
+        ph = (xx / w * 16 + yy / h * 8) * 2 * np.pi + (wv - 0.5) * 48 + (wv2 - 0.5) * 20
+        ph2 = (xx / w * -10 + yy / h * 14) * 2 * np.pi + (wfbm(h, w, 53, [220, 110]) - 0.5) * 40
+        bands = (0.5 + 0.5 * np.cos(ph)) ** 8 + 0.6 * (0.5 + 0.5 * np.cos(ph2)) ** 14   # (streams of light, crossing and curling)
+        hgt = 0.12 + bands * 0.7 + wfbm(h, w, 52, [80, 40, 20, 10, 5]) * 0.32
+        return ramp(np.clip(hgt, 0, 1.15), RAMPS['arcane'])
+    # soul (grey: each family colours it)
+    a = wfbm(h, w, 60, [160, 80, 40, 20, 10, 5])
+    f = warp(a, (wfbm(h, w, 61, [200, 100, 50]) - 0.5) * 420, (wfbm(h, w, 62, [200, 100, 50]) - 0.5) * 420)
+    g = warp(wfbm(h, w, 63, [60, 30, 15, 7]), (f - 0.5) * 160, (f - 0.5) * 60)
+    wisp = sstep(0.35, 0.8, f) ** 1.2 * (0.55 + 0.6 * g) + 0.2 * f
+    return ramp(np.clip(wisp, 0, 1.15), RAMPS['grey'])
+
+
+SURFACES = ('fire', 'frost', 'shock', 'sun', 'arcane', 'soul')
+
+
+def surfaces(names=None):
+    for k in (names or SURFACES):
+        img = surface(k)
+        write_dds(img, TEX / f'surf_{k}.dds')
+        WORK.mkdir(parents=True, exist_ok=True)
+        Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).resize((1024, 512), Image.LANCZOS).save(WORK / f'surf_{k}.png')
+        print('surf', k)
+
+
 ATLASES = {f'orb_{k}': (lambda k=k: orb(k), 320) for k in ('fire', 'frost', 'shock', 'sun', 'arcane', 'soul')}   # (120 frames each: 320 px a frame)
 ATLASES.update({f'rise_{k}': (lambda k=k: curtain(k), 160) for k in ('fire', 'frost', 'shock', 'sun', 'arcane')})
 ATLASES['vortex'] = (vortex, 160)
@@ -333,13 +428,52 @@ class Job:
             self.L.append(f'v {X:.3f} {Y:.3f} 0 {uu:.5f} {vv:.5f} 1 1 1 1')
         self.L += ['t 0 1 2', 't 0 2 3']
         self.spec.append(dict(k='card', tex=t.split('\\')[-1][:-4], hs=hs, col=col, sc=sc, flip=flip, phase=phase, at=at, mirror=mirror, alpha=alpha))
-    def mesh(self, name, opts, V, UV, F, A=None, spec=None):
+    def mesh(self, name, opts, V, UV, F, A=None, spec=None, N=None):
         self.L.append(f'shape {name} {opts}')
         for i in range(len(V)):
             a = 1.0 if A is None else A[i]
             self.L.append(f'v {V[i][0]:.3f} {V[i][1]:.3f} {V[i][2]:.3f} {UV[i][0]:.5f} {UV[i][1]:.5f} 1 1 1 {a:.3f}')
+            if N is not None: self.L.append(f'n {N[i][0]:.4f} {N[i][1]:.4f} {N[i][2]:.4f}')
         self.L += [f't {a} {b} {c}' for a, b, c in F]
         if spec: self.spec.append(spec)
+    def sphere(self, name, el, col, sc, R, at=(0, 0, 0), mode='falloff', us=0.0, vs=0.0, ru=1, rv=1.0, tip=0.0, nu=40, nv=24, single=False):
+        """(Nov 30, his pick: real 3D shapes) a ball of the element's matter: a sphere wearing its 4K surface, the surface sliding
+        round it (us / vs: one whole turn in that many seconds), soft at its edge (falloff) or bright only at its edge (rim: the
+        glow round it); tip > 0 draws its top up into a flame's point that much past the round"""
+        V, UV, F, N = [], [], [], []
+        for i in range(nv + 1):
+            th = math.pi * i / nv                       # (0 at the top)
+            for j in range(nu + 1):
+                ph = 2 * math.pi * j / nu
+                nx, ny, nz = math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)
+                k = 1.0 + tip * max(0.0, nz) ** 3
+                sq = 1.0 - 0.35 * tip * max(0.0, nz) ** 2   # (a flame narrows as it rises)
+                V.append((at[0] + R * nx * sq, at[1] + R * ny * sq, at[2] + R * nz * k)); N.append((nx, ny, nz)); UV.append((j / nu * ru, i / nv * rv))
+        for i in range(nv):
+            for j in range(nu):
+                a = i * (nu + 1) + j; b = a + 1; c = a + nu + 1; d = c + 1
+                F += [(a, c, b), (b, c, d)]
+        opt = f'tex={tex("surf_" + el)} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add'
+        if mode: opt += f' {mode}=1'
+        if single: opt += ' single=1'   # (its front alone: the far side of a ball of light doesn't add again through it)
+        if us: opt += f' uscroll={us}'
+        if vs: opt += f' vscroll={vs}'
+        self.mesh(name, opt, V, UV, F, None, dict(k='sphere', el=el, col=col, sc=sc, R=R, at=at, mode=mode, us=us, vs=vs, ru=ru, rv=rv, tip=tip, single=single), N)
+    def band(self, name, el, col, sc, rad, w, tilt, at=(0, 0, 0), us=6.0, nu=64):
+        """a band of the element's matter circling it, tilted: a flat ring, bright in its middle, fading to both edges"""
+        V, UV, F, A = [], [], [], []
+        ct, st = math.cos(tilt), math.sin(tilt)
+        for j in range(nu + 1):
+            ph = 2 * math.pi * j / nu
+            for q, (rr, al) in enumerate(((rad - w, 0.0), (rad, 1.0), (rad + w, 0.0))):
+                x, y = rr * math.cos(ph), rr * math.sin(ph)
+                V.append((at[0] + x, at[1] + y * ct, at[2] + y * st)); UV.append((j / nu * 6, q * 0.08)); A.append(al)
+        for j in range(nu):
+            for q in range(2):
+                a = j * 3 + q; b = a + 3
+                F += [(a, b, a + 1), (a + 1, b, b + 1)]
+        self.mesh(name, f'tex={tex("surf_" + el)} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add uscroll={us}', V, UV, F, A,
+                  dict(k='band', el=el, col=col, sc=sc, rad=rad, w=w, tilt=tilt, at=at, us=us))
     def sleeve(self, name, t, col, sc, z0, z1, r0, r1, us, vs, nu=24, nv=10):
         """motes drifting round it: an open sleeve along Z, faded at both ends, its texture sliding"""
         V, UV, A, F = [], [], [], []
@@ -354,24 +488,28 @@ class Job:
                 F += [(a, c, b), (b, c, d)]
         self.mesh(name, f'tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add uscroll={us} vscroll={vs}', V, UV, F, A,
                   dict(k='sleeve', tex=t.split('\\')[-1][:-4], col=col, sc=sc, z=(z0, z1), r=(r0, r1), us=us, vs=vs))
-    def ring(self, name, t, col, sc, rad, z0, z1, segs=4):
-        """a wall of the element all the way round: segments of a cylinder, each one cell of the rising flipbook"""
+    def ring(self, name, t, col, sc, rad, z0, z1, segs=4, rad2=None, rows=None, mode=''):
+        """a wall of the element all the way round: segments of a cylinder (or a cone, narrowing to rad2), each one cell of the
+        rising flipbook"""
         V, UV, F, A = [], [], [], []
         per = 6
-        rows = ((0.0, 0.0), (0.12, 0.55), (0.3, 1.0), (1.0, 1.0))   # (up the wall, and how much shows: its foot fading out, no hard line)
+        rad2 = rad if rad2 is None else rad2
+        rows = rows or ((0.0, 0.0), (0.12, 0.55), (0.3, 1.0), (1.0, 1.0))   # (up the wall, and how much shows: its foot fading out, no hard line)
         for sgm in range(segs):
             base = len(V)
             for j in range(per + 1):
                 a = 2 * math.pi * (sgm + j / per) / segs
                 for q, al in rows:
-                    V.append((rad * math.cos(a), rad * math.sin(a), z0 + (z1 - z0) * q)); UV.append((j / per / COLS, (1 - q) / ROWS)); A.append(al)
+                    rr = rad + (rad2 - rad) * q
+                    V.append((rr * math.cos(a), rr * math.sin(a), z0 + (z1 - z0) * q)); UV.append((j / per / COLS, (1 - q) / ROWS)); A.append(al)
             nr = len(rows)
             for j in range(per):
                 for k in range(nr - 1):
                     a = base + j * nr + k; b = a + nr
                     F += [(a, b, a + 1), (a + 1, b, b + 1)]
-        self.mesh(name, f'tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add single=0 flip={COLS}x{ROWS} fps={FPS} phase=0', V, UV, F, A,
-                  dict(k='ring', tex=t.split('\\')[-1][:-4], col=col, sc=sc, rad=rad, z=(z0, z1), segs=segs))
+        self.mesh(name, f'tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add single=0 flip={COLS}x{ROWS} fps={FPS} phase=0' + (f' {mode}=1' if mode else ''), V, UV, F, A,
+                  dict(k='ring', tex=t.split('\\')[-1][:-4], col=col, sc=sc, rad=rad, rad2=rad2, rows=rows, mode=mode, z=(z0, z1), segs=segs),
+                  [(math.cos(2 * math.pi * (i // (len(rows) * (per + 1)) + (i // len(rows)) % (per + 1) / per) / segs), math.sin(2 * math.pi * (i // (len(rows) * (per + 1)) + (i // len(rows)) % (per + 1) / per) / segs), 0.0) for i in range(len(V))] if mode else None)
     def blade(self, name, t, col, sc, z0, z1, w, phase=0.0):
         """the element in a blade's shape: two crossed sheets, the rising flipbook climbing from hilt to point"""
         V, UV, F, A = [], [], [], []
@@ -401,8 +539,23 @@ def ladders():
     return {k: sorted(v, key=lambda r: r['rung']) for k, v in out.items()}
 
 
+def orb3d(J, el, col, k, R, at=(0, 0, 0), name='', flames=None):
+    """(Nov 30, his pick: real 3D shapes) the element's ball, solid from every side as the menu turns it: its core (its matter
+    boiling - two layers of the 4K surface sliding different ways through each other), a corona shell bright at its edge, and
+    for fire and the sun flames licking up off it; each rung brighter, with more round it"""
+    w = (1, 1, 1)
+    J.sphere(name + 'Core', el, col if el == 'soul' else w, 0.62 + 0.07 * (k - 1), R, at, 'falloff', us=9, vs=13, single=True)
+    J.sphere(name + 'Boil', el, col if el == 'soul' else w, 0.32, R * 1.03, at, 'falloff', us=-6.5, vs=-17, ru=2, rv=1.3, single=True)
+    J.sphere(name + 'Corona', el, col, 0.5 + 0.06 * k, R * 1.24, at, 'rim', us=-11, vs=7)
+    if (flames if flames is not None else el in ('fire', 'sun')):
+        # (flames licking up off it all the way round: a cone of the rising flipbook narrowing above the ball, its foot inside it,
+        # faded at both ends and at its sides so it reads as fire from every side, not a shape)
+        J.ring(name + 'Flames', tex('rise_' + el), w, 0.55 + 0.1 * k, R * 0.95, at[2] - R * 0.3, at[2] + R * (2.1 + 0.15 * k), 5,
+               rad2=R * 0.2, rows=((0.0, 0.0), (0.18, 1.0), (0.6, 0.75), (1.0, 0.0)), mode='falloff')
+
+
 def design(ladder, r):
-    """the model for one rung of one ladder: (its layers, as a Job)"""
+    """the model for one rung of one ladder: (its layers, as a Job) - (Nov 30, his pick) real 3D shapes, turning whole with the menu"""
     cls, fam = ladder.split('_', 1)
     k = r['rung']; g = 1 + 0.16 * (k - 1)         # (each rung a sixth bigger, and brighter)
     hs = 17.0 * g
@@ -410,39 +563,42 @@ def design(ladder, r):
     J = Job()
     if cls == 'summoner':
         c = FAMILY[fam]
-        J.card('Glow', GLOW, hs * 1.7, c, 0.35 + 0.08 * k, flip=False)
-        J.card('Soul', tex('orb_soul'), hs, c, 1.0 + 0.12 * (k - 1))
-        if k >= 2: J.card('Soul2', tex('orb_soul'), hs * 0.92, c, 0.45, phase=1.0, mirror=True)
+        J.card('Glow', GLOW, hs * 1.6, c, 0.3 + 0.07 * k, flip=False)
+        orb3d(J, 'soul', c, k, hs * 0.42)
         if k >= 3: J.sleeve('Wisps', MOTES, c, 0.6 + 0.15 * (k - 3), -hs * 0.7, hs * 0.8, hs * 0.55, hs * 0.75, 6, -9)
-        if k >= 4: J.card('Halo', tex('orb_soul'), hs * 1.35, c, 0.3, phase=0.6)
+        if k >= 2: J.band('Halo', 'soul', c, 0.7, hs * 0.72, hs * 0.07, 1.1, us=7)
+        if k >= 4: J.band('Halo2', 'soul', c, 0.55, hs * 0.8, hs * 0.06, -0.6, us=-9)
     elif fam == 'walls':
         c = TINT[el]
         J.card('Glow', GLOW, hs * 1.6, c, 0.3 + 0.08 * k, flip=False)
         J.ring('Wall', tex('rise_' + el), (1, 1, 1), 1.0 + 0.1 * (k - 1), hs * 0.7, -hs * 0.7, hs * 0.9, 4 + (k >= 3) * 2)
-        J.card('Core', tex('orb_' + el), hs * 0.45, (1, 1, 1), 0.7)
+        orb3d(J, el, c, k, hs * 0.22, (0, 0, -hs * 0.2))
         if k >= 3: J.sleeve('Embers', MOTES, c, 0.7, -hs * 0.6, hs * 1.1, hs * 0.55, hs * 0.8, 4, -12)
     elif fam == 'storms':
         c = TINT[el]
         J.card('Glow', GLOW, hs * 1.7, c, 0.3 + 0.08 * k, flip=False)
-        J.card('Vortex', tex('vortex'), hs * 1.15, c, 0.9 + 0.1 * k)
-        J.card('Eye', tex('orb_' + el), hs * 0.6, (1, 1, 1), 0.9)
+        J.band('Spiral', el, c, 0.9 + 0.1 * k, hs * 0.75, hs * 0.22, 0.25, (0, 0, -hs * 0.35), us=3)
+        J.band('Spiral2', el, c, 0.7, hs * 0.55, hs * 0.16, -0.2, (0, 0, hs * 0.2), us=-2.5)
+        orb3d(J, el, c, k, hs * 0.26, flames=False)
         J.sleeve('Funnel', SWIRL, c, 0.55 + 0.1 * k, -hs * 0.8, hs * 0.9, hs * 0.2, hs * 0.95, 9, -3)
         if k >= 3: J.sleeve('Debris', MOTES, c, 0.6, -hs * 0.7, hs * 1.0, hs * 0.5, hs * 1.05, 12, -6)
     elif cls == 'spellsword':
+        # (Noah, Nov 30: "For the touch spells move the flame part lower so it's aligned with the orb") the blade of the element
+        # now rises straight out of the orb at its foot - its first flames start inside the ball, not above it
         c = TINT[el]
-        L = hs * 1.25
+        L = hs * 1.25; hz = -L * 0.55; Rh = hs * 0.2
         J.card('Glow', GLOW, hs * 1.3, c, 0.3 + 0.07 * k, flip=False)
-        J.blade('Blade', tex('rise_' + el), (1, 1, 1), 1.0 + 0.12 * (k - 1), -L * 0.55, L * 1.05, hs * 0.22)
-        J.blade('Edge', tex('rise_' + el), (1, 1, 1), 0.6, -L * 0.5, L * 1.0, hs * 0.09, phase=0.9)
-        J.card('Hilt', tex('orb_' + el), hs * 0.35, (1, 1, 1), 0.8, at=(0, 0, -L * 0.55))
-        if k >= 2: J.sleeve('Motes', MOTES, c, 0.55 + 0.15 * (k - 2), -L * 0.5, L * 1.0, hs * 0.2, hs * 0.3, 3, -10)
+        J.blade('Blade', tex('rise_' + el), (1, 1, 1), 1.0 + 0.12 * (k - 1), hz - Rh * 0.9, L * 1.05, hs * 0.22)
+        J.blade('Edge', tex('rise_' + el), (1, 1, 1), 0.6, hz - Rh * 0.8, L * 1.0, hs * 0.09, phase=0.9)
+        orb3d(J, el, c, k, Rh, (0, 0, hz), flames=False)
+        if k >= 2: J.sleeve('Motes', MOTES, c, 0.55 + 0.15 * (k - 2), hz, L * 1.0, hs * 0.2, hs * 0.3, 3, -10)
     else:   # destruction orbs
         c = TINT[el]
         J.card('Glow', GLOW, hs * 1.75, c, 0.32 + 0.08 * k, flip=False)
-        J.card('Core', tex('orb_' + el), hs, (1, 1, 1), 1.0 + 0.1 * (k - 1))
-        if k >= 2: J.card('Core2', tex('orb_' + el), hs * 0.9, (1, 1, 1), 0.4, phase=1.0, mirror=True)
+        orb3d(J, el, c, k, hs * 0.42)
         if k >= 3: J.sleeve('Embers', MOTES, c, 0.65 + 0.15 * (k - 3), -hs * 0.7, hs * 0.9, hs * 0.5, hs * 0.7, 5, -14)
-        if k >= 4: J.card('Flare', tex('orb_' + el), hs * 1.35, (1, 1, 1), 0.32, phase=0.5)
+        if k >= 2: J.band('Band', el, c, 0.75, hs * 0.66, hs * 0.06, 1.2, us=6)
+        if k >= 4: J.band('Band2', el, c, 0.6, hs * 0.74, hs * 0.05, -0.5, us=-8)
     return J
 
 
@@ -487,7 +643,8 @@ def models():
     # (the Tester's Kit: a gold arcane orb)
     J = Job()
     J.card('Glow', GLOW, 30, (1.0, 0.8, 0.35), 0.35, flip=False)
-    J.card('Core', tex('orb_arcane'), 17, (1.0, 0.85, 0.45), 1.0)
+    orb3d(J, 'sun', (1.0, 0.85, 0.45), 2, 7.0, flames=False)
+    J.band('Band', 'arcane', (1.0, 0.8, 0.4), 0.7, 11, 1.0, 1.1, us=6)
     build('testerkit', J)
     specs['testerkit'] = dict(spell="Tester's Kit", ladder='Test', cls='test', rung=1, rungs=1, layers=J.spec)
     (WORK / 'specs.json').write_text(json.dumps(specs, indent=1))
@@ -512,7 +669,10 @@ def doc():
         a = np.asarray(Image.open(ROOT / 'assets' / 'fx' / 'Textures' / path.replace('\\', '/')).convert('RGBA'), np.float32) / 255
         pm = a[..., :3] * a[..., 3:4]   # (the game adds colour times alpha: the doc's copy carries that)
         small.append((k, Image.fromarray((pm * 255).astype(np.uint8)).resize((256, 256), Image.LANCZOS)))
-    W = COLS * 96; H = len(parts) * ROWS * 96 + 256
+    # (Nov 30: the 3D models' 4K surfaces, at 1024 x 512 here)
+    for k in SURFACES:
+        parts.append(('surf_' + k, Image.open(TEX / f'surf_{k}.dds').convert('RGB').resize((1024, 512), Image.LANCZOS)))
+    W = COLS * 96; H = sum(im.size[1] for _, im in parts) + 256
     sheet = Image.new('RGB', (W, H)); rects = {}
     y = 0
     for nm, im in parts:

@@ -201,7 +201,17 @@ def magic(t):
 
 
 def items(t):
-    """the pack swaying on its strap, a gold coin flipping up out of it and back in, a glint running over the buckle"""
+    """the pack swaying on its strap, a gold coin flipping up out of it and back in, a glint running over the buckle (Nov 30: the
+    pack drawn a little higher, so the whole sign sits on its medallion's centre)"""
+    global Y
+    Y0 = Y; Y = Y0 + 0.16
+    try:
+        return _items(t)
+    finally:
+        Y = Y0
+
+
+def _items(t):
     cv = Canvas(); back_glow(cv, t, rgb('#ffcd5a'), 0.2)
     sw = 0.07 * math.sin(TAU * t)
     piv = (0.0, -0.55)
@@ -212,7 +222,7 @@ def items(t):
     u = (t * 1.0) % 1.0
     up = u < 0.55
     cu = u / 0.55
-    cy = -0.1 - math.sin(math.pi * cu) * 0.78
+    cy = -0.1 - math.sin(math.pi * cu) * 0.66
     cx = 0.18 + 0.15 * cu
     spin = abs(math.cos(TAU * 2 * cu))
 
