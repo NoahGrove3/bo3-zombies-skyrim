@@ -66,19 +66,20 @@ WEAPONS = {
     'tab_bonereaper':    ('CurseOfAlduin\\reapers\\Skeleton.nif', ['Blade'], None, 'o1', 'green'),
     'tab_wyrmtooth':     ('CurseOfAlduin\\reapers\\dragonTeeth.nif', ['Blade'], None, 'o1', 'green'),
     'tab_bloodmoon':     ('CurseOfAlduin\\reapers\\vampire.nif', ['Blade'], None, 'o2', 'red'),
-    # (Noah, Nov 29 evening: the new Tablet weapons on our own models, tools/tabletweapons2.py - their first look until he picks)
-    'tab_fushammer':     ('CurseOfAlduin\\tablet\\fushammer.nif', ['Stone', 'Iron'], (48, 999), 'o1', 'white'),
-    'tab_soulrender':    ('CurseOfAlduin\\tablet\\soulrender.nif', ['Gem'], None, 'o1', 'purple'),
-    'tab_chaurus':       ('CurseOfAlduin\\tablet\\chaurus.nif', ['Blade'], None, 'o1', 'poison'),
+    # (Noah, Nov 29 evening: the new Tablet weapons on our own models, tools/tabletweapons2.py; his picks of Nov 29 night - only the
+    # Legendary ones wear theirs in the game, gen.py)
+    'tab_fushammer':     ('CurseOfAlduin\\tablet\\fushammer.nif', ['Stone', 'Iron'], (48, 999), 'o2', 'white'),
+    'tab_soulrender':    ('CurseOfAlduin\\tablet\\soulrender.nif', ['Gem'], None, 'o2', 'purple'),
+    'tab_chaurus':       ('CurseOfAlduin\\tablet\\chaurus.nif', ['Blade'], None, 'o5', 'poison'),
     'tab_bound':         ('CurseOfAlduin\\tablet\\bound.nif', ['Head', 'Ebony'], (28, 999), 'o1', 'shadow'),
-    'tab_giantclub':     ('CurseOfAlduin\\tablet\\giantclub.nif', ['Wood', 'Bone', 'Rope'], (40, 999), 'o1', 'white'),
+    'tab_giantclub':     ('CurseOfAlduin\\tablet\\giantclub.nif', ['Wood', 'Bone', 'Rope'], (40, 999), 'o3', 'white'),
     'tab_spriggan':      ('CurseOfAlduin\\tablet\\spriggan.nif', ['Knot', 'Wood'], (31, 999), 'o1', 'green'),
     'tab_sweetroll':     ('CurseOfAlduin\\tablet\\sweetroll.nif', ['Bun', 'Glaze'], None, 'o1', 'orange'),
     'tab_atronach':      ('CurseOfAlduin\\tablet\\atronach.nif', ['Gem'], None, 'o1', 'orange'),
     'tab_eggsac':        ('CurseOfAlduin\\tablet\\eggsac.nif', ['Egg', 'Web'], None, 'o1', 'iceblue'),
     # (the doc's previews only: the shield is armour and the book a spell - neither wears an art in the game yet)
     'tab_wardshield':    ('CurseOfAlduin\\tablet\\wardshield.nif', ['Steel', 'Ward', 'Brass'], None, 'o1', 'sun'),
-    'tab_apocrypha':     ('CurseOfAlduin\\tablet\\apocrypha_r.nif', ['Vellum', 'Leaf'], None, 'o1', 'poison'),
+    'tab_apocrypha':     ('CurseOfAlduin\\tablet\\apocrypha_r.nif', ['Vellum', 'Leaf'], None, 'o3', 'poison'),
     'fang':              ('Light Greatswords\\dragonbone\\LightGreatsword.nif', ['DragonboneGreatsword:0'], None, 'o4+o1', 'orange'),   # (Nov 27 final: Words of Power + World-Eater's Fire)
     # (Noah, 2026-11-24: "both left and right claws ... carry the same effect") the claws' left-hand twins
     'tab_stormtalons_l': ('weapons\\NewArmoury\\Fists\\GlassClawLft.nif', ['GlassClawGlass1'], None, 'o1', 'blue'),

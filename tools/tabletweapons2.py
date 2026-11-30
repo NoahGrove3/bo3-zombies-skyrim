@@ -202,16 +202,14 @@ def spriggan():
 
 # ================================================================== the sword
 def chaurus():
-    """(Chaurus Fang) a Falmer sword: a curved blade of pale chitin-yellow steel, its edge set with chaurus fang teeth, its
-    spine a ridge of dark chitin plates; a guard of two curling chitin claws, the grip bound in leather"""
+    """(Chaurus Fang) a Falmer sword: a curved blade of pale chitin-yellow steel, its edge set with chaurus fang teeth (its
+    spine bare); a guard of two curling chitin claws, the grip bound in leather"""
     bD, bN, _g = blade_tex('w_chaurus_blade', (150, 132, 92), edge_rgb=(200, 190, 150), script=False, pattern='plain', seed=951)
     cD, cN = metal_tex('w_chaurus_chitin', (70, 56, 34), dark=0.6, seed=952)
     lD, lN = leather_tex('w_chaurus_leather', (52, 40, 30), seed=953)
     M = Mesh()
     blade(M, 'blade', 2.2, 38.0, 3.3, 0.7, tip=0.28, jag=0.35, seed=954, curve=0.06, single=0.6)
-    for k in range(7):   # (the chitin plates down its spine)
-        z = 5.0 + 4.4 * k
-        M.add('Chitin', 'chitin', *superbox(np.array([-2.5 + 0.06 * ((z - 2.2) / 38.0) ** 2 * 38.0, 0, z]), 0.7, 0.55, 2.0, 2.4, 12, 10))
+    # (the chitin plates down its spine taken off - Noah, Nov 29: "Remove those ovals along the side of the blade model")
     for s in (-1, 1):
         talon(M, 'chitin', np.array([0, 0, 1.8]), np.array([s, 0, 0.5]), np.array([0, 0, 1.0]), 4.2, 0.55)
     grip_wrap(M, 'leather', -8.5, 1.5, 0.75, 0.9)
