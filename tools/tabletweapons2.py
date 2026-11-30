@@ -256,26 +256,47 @@ def wardshield():
 
 # ================================================================== the throwables
 def sweetroll():
-    """(Sweetroll of the Damned) a sweetroll, its glaze cracked, a fuse of twisted twine stuck in its top, lit"""
+    """(Sweetroll of the Damned) a sweetroll, its crust baked golden-brown and darker where it rose, its sticky white glaze
+    cracked and running down its sides, a fuse of twisted twine stuck in its top - lit, spitting sparks
+    (Noah, Nov 29 night: "for the cake bomb make that look have sparks on its fuse" - the sparks are the fuse's own, part of the
+    model: it is Epic, and only the Legendary wear an animated look)"""
     u, v = uvgrid()
-    crumb = tileable(S, S, 0.4, 971); sw = 0.5 + 0.5 * np.sin(u * 2 * math.pi * 3 + v * 2 * math.pi * 2)
-    bD = save(np.array([176, 112, 56], np.float32) * (0.75 + 0.35 * crumb[..., None]) * (0.85 + 0.2 * sw[..., None]), 'w_sweetroll_bun_d.dds')
-    bN = save(np.dstack([height_to_normal(gaussian_filter(crumb + 0.4 * sw, 2 * KQ), 4 * KQ), np.full((S, S), 40.0)]), 'w_sweetroll_bun_n.dds', True)
-    gl = tileable(S, S, 1.0, 972)
-    gD = save(np.array([244, 238, 226], np.float32) * (0.9 + 0.1 * gl[..., None]), 'w_sweetroll_glaze_d.dds')
+    # (the bun: v runs from its base up over its top; a baked crust, golden low and browned high, pores and flour dust)
+    crumb = tileable(S, S, 0.35, 971); pores = np.clip((tileable(S, S, 0.12, 974) - 0.6) * 5, 0, 1); blot = tileable(S, S, 1.6, 975)
+    sw = 0.5 + 0.5 * np.sin(u * 2 * math.pi * 3 + v * 2 * math.pi * 2.2 + 2.0 * (blot - 0.5))
+    brown = np.clip(0.25 + 0.9 * v + 0.35 * (blot - 0.5) + 0.25 * sw, 0, 1)[..., None]
+    gold, crust = np.array([214, 156, 82], np.float32), np.array([128, 70, 32], np.float32)
+    col = gold * (1 - brown) + crust * brown
+    col = col * (0.82 + 0.3 * (crumb[..., None] - 0.5)) * (1 - 0.35 * pores[..., None])
+    col = col + np.array([40, 36, 30]) * np.clip((tileable(S, S, 0.5, 976) - 0.7) * 3, 0, 1)[..., None] * (1 - brown)   # (a little flour)
+    bD = save(col, 'w_sweetroll_bun_d.dds')
+    h = 0.5 * crumb + 0.4 * sw - 0.8 * pores
+    bN = save(np.dstack([height_to_normal(gaussian_filter(h, 1.2 * KQ), 5 * KQ), np.clip(30 + 40 * brown[..., 0] - 20 * pores, 0, 255)]), 'w_sweetroll_bun_n.dds', True)
+    # (the glaze: thick sugar icing, glossy, cracked where it set, a little of the bun showing through at its thin edges)
+    gl = tileable(S, S, 1.0, 972); cr = crack_mask(977, n=6, length=0.35)
+    gcol = np.array([246, 240, 228], np.float32) * (0.92 + 0.1 * gl[..., None]) * (1 - 0.18 * cr[..., None])
+    gD = save(gcol, 'w_sweetroll_glaze_d.dds')
+    gN = save(np.dstack([height_to_normal(gaussian_filter(0.6 * gl - 0.8 * cr, 1.5 * KQ), 3 * KQ), np.clip(200 - 120 * cr, 0, 255)]), 'w_sweetroll_glaze_n.dds', True)
     rD, rN = rope_tex('w_sweetroll_fuse', (140, 120, 90), seed=973)
     M = Mesh()
-    M.add('Bun', 'bun', *lathe([(0.0, 0.0), (0.0, 2.3), (0.3, 2.9), (1.1, 3.1), (2.0, 2.8), (2.7, 2.0), (3.1, 1.0), (3.2, 0.0)], 40))
-    M.add('Glaze', 'glaze', *lathe([(2.55, 2.45), (2.85, 2.0), (3.2, 1.0), (3.33, 0.0)], 40))
-    for k in range(5):   # (drips of glaze down its sides)
-        a = 2 * math.pi * k / 5 + 0.3
-        M.add('Glaze', 'glaze', *superbox(np.array([2.6 * math.cos(a), 2.6 * math.sin(a), 2.2]), 0.4, 0.4, 0.8, 2.0, 8, 8))
-    fuse = np.array([(0.1 * math.sin(s * 6), 0.15 * s, 3.1 + 2.4 * s) for s in np.linspace(0, 1, 10)])
-    M.add('Fuse', 'fuse', *rod(fuse, 0.16, 6))
+    M.add('Bun', 'bun', *lathe([(0.0, 0.0), (0.0, 2.3), (0.3, 2.9), (1.1, 3.1), (2.0, 2.8), (2.7, 2.0), (3.1, 1.0), (3.2, 0.0)], 48))
+    M.add('Glaze', 'glaze', *lathe([(2.55, 2.45), (2.85, 2.0), (3.2, 1.0), (3.33, 0.0)], 48))
+    for k in range(6):   # (drips of glaze down its sides)
+        a = 2 * math.pi * k / 6 + 0.3
+        M.add('Glaze', 'glaze', *superbox(np.array([2.6 * math.cos(a), 2.6 * math.sin(a), 2.0 + 0.2 * (k % 2)]), 0.38, 0.38, 0.7 + 0.3 * (k % 3) / 2, 2.0, 10, 10))
+    fuse = np.array([(0.1 * math.sin(s * 6), 0.15 * s, 3.1 + 2.4 * s) for s in np.linspace(0, 1, 12)])
+    M.add('Fuse', 'fuse', *rod(fuse, 0.16, 8))
+    tip = fuse[-1]
+    M.add('Ember', 'ember', *superbox(tip + [0, 0, 0.05], 0.2, 0.2, 0.22, 2.0, 8, 6))   # (its burning end, glowing)
+    eD = save(np.full((256, 256, 3), (255, 150, 60), np.float32) * (0.7 + 0.5 * tileable(256, 256, 0.3, 978)[..., None]), 'w_sweetroll_ember_d.dds')
     fx = Fx()
-    fx.card('Spark', FX['core'], tuple(fuse[-1] + [0, 0, 0.2]), 0.5, '1,0.75,0.35,1', 2.0, (4, 4, 16, 0))
-    fx.card('SparkGlow', FX['glow'], tuple(fuse[-1]), 2.2, '1,0.6,0.25,0.6', 1.0)
-    mats = {'bun': mat(bD, bN, 0.15, 10), 'glaze': mat(gD, bN, 0.6, 40), 'fuse': mat(rD, rN, 0.1, 6)}
+    fx.card('Spark', FX['core'], tuple(tip + [0, 0, 0.25]), 0.55, '1,0.8,0.4,1', 2.4, (4, 4, 18, 0))
+    fx.card('Spark2', FX['core'], tuple(tip + [0.15, 0.1, 0.45]), 0.4, '1,0.7,0.3,1', 2.2, (4, 4, 23, 7))   # (a second, out of step)
+    fx.card('SparkGlow', FX['glow'], tuple(tip), 1.6, '1,0.55,0.2,0.55', 1.0)
+    # (the sparks: bright motes thrown up and out off the fuse's end, fast)
+    fx.sheath('FuseSparks', f'tex={FX["motes"]} color=1,0.78,0.38,1 scale=2.4 blend=add uscroll=9 vscroll=-26', tip[2] - 0.1, tip[2] + 2.6, 0.15, 1.6, 10, 6, 1.4)
+    mats = {'bun': mat(bD, bN, 0.2, 12), 'glaze': mat(gD, gN, 0.9, 60), 'fuse': mat(rD, rN, 0.1, 6),
+            'ember': mat(eD, rN, 0.1, 6, eD, '1,0.6,0.25', 2.2)}
     return pw.finish(M, 'sweetroll', mats, fx.L, 'WeaponDagger')
 
 
