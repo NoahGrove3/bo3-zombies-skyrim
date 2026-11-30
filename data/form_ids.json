@@ -2248,6 +2248,12 @@
   "SNDR:death_toll_soul": "0x41d",
   "SNDR:death_toll": "0x41e",
   "EFSH:sheen_iceblue": "0x41f",
-  "EFSH:sheen_navy": "0x420"
+  "EFSH:sheen_navy": "0x420",
+  "STAT:1st_tab_fushammer": "0x421",
+  "STAT:1st_tab_soulrender": "0x422",
+  "STAT:1st_tab_chaurus": "0x423",
+  "STAT:1st_tab_bound": "0x424",
+  "STAT:1st_tab_giantclub": "0x425",
+  "STAT:1st_tab_spriggan": "0x426"
  }
 }

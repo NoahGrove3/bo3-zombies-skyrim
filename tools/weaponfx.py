@@ -51,8 +51,8 @@ WEAPONS = {
     'priest_rahgot':     ('CurseOfAlduin\\priests\\rahgot_dagger.nif', ['Obsidian:1'], None, 'o3', 'poison'),
     'priest_krosis':     ('CurseOfAlduin\\priests\\krosis_griefblade.nif', ['Blade:0'], None, 'o2', 'red'),   # (Noah's pick, workshop 2b2b079)
     'priest_hevnoraak':  ('CurseOfAlduin\\priests\\hevnoraak_sealbreaker.nif', ['Stone:3'], None, 'o1', 'green'),
-    'priest_vokun':      ('CurseOfAlduin\\reapers\\daedric.nif', ['Blade'], None, 'o3', 'purple'),
-    'priest_morokei':    ('CurseOfAlduin\\priests\\morokei_maul.nif', ['Steel:0', 'Crystal:2'], (40, 99), 'o1', 'drain'),
+    'priest_vokun':      ('CurseOfAlduin\\reapers\\daedric.nif', ['Blade'], None, 'o3', 'moon'),   # (Noah, Nov 29 evening: "light blue and grey ... a sleep effect")
+    'priest_morokei':    ('CurseOfAlduin\\priests\\morokei_maul.nif', ['Steel:0', 'Crystal:2'], (40, 99), 'o1', 'arcane'),   # (Noah, Nov 29 evening: "subtle blue arcane aura")
     'tab_stormtalons':   ('weapons\\NewArmoury\\Fists\\glassClaw.nif', ['GlassClawGlass1'], None, 'o1', 'blue'),
     'tab_gravebell':     ('CurseOfAlduin\\tablet\\gravebell.nif', ['Bronze:3'], None, 'o1', 'white'),
     'tab_talons':        ('weapons\\NewArmoury\\Fists\\DBClaw.nif', ['DBClaw_MTL_B'], None, 'o1', 'red'),
@@ -66,6 +66,16 @@ WEAPONS = {
     'tab_bonereaper':    ('CurseOfAlduin\\reapers\\Skeleton.nif', ['Blade'], None, 'o1', 'green'),
     'tab_wyrmtooth':     ('CurseOfAlduin\\reapers\\dragonTeeth.nif', ['Blade'], None, 'o1', 'green'),
     'tab_bloodmoon':     ('CurseOfAlduin\\reapers\\vampire.nif', ['Blade'], None, 'o2', 'red'),
+    # (Noah, Nov 29 evening: the new Tablet weapons on our own models, tools/tabletweapons2.py - their first look until he picks)
+    'tab_fushammer':     ('CurseOfAlduin\\tablet\\fushammer.nif', ['Stone', 'Iron'], (48, 999), 'o1', 'white'),
+    'tab_soulrender':    ('CurseOfAlduin\\tablet\\soulrender.nif', ['Gem'], None, 'o1', 'purple'),
+    'tab_chaurus':       ('CurseOfAlduin\\tablet\\chaurus.nif', ['Blade'], None, 'o1', 'poison'),
+    'tab_bound':         ('CurseOfAlduin\\tablet\\bound.nif', ['Head', 'Ebony'], (28, 999), 'o1', 'shadow'),
+    'tab_giantclub':     ('CurseOfAlduin\\tablet\\giantclub.nif', ['Wood', 'Bone', 'Rope'], (40, 999), 'o1', 'white'),
+    'tab_spriggan':      ('CurseOfAlduin\\tablet\\spriggan.nif', ['Knot', 'Wood'], (31, 999), 'o1', 'green'),
+    'tab_sweetroll':     ('CurseOfAlduin\\tablet\\sweetroll.nif', ['Bun', 'Glaze'], None, 'o1', 'orange'),
+    'tab_atronach':      ('CurseOfAlduin\\tablet\\atronach.nif', ['Gem'], None, 'o1', 'orange'),
+    'tab_eggsac':        ('CurseOfAlduin\\tablet\\eggsac.nif', ['Egg', 'Web'], None, 'o1', 'iceblue'),
     'fang':              ('Light Greatswords\\dragonbone\\LightGreatsword.nif', ['DragonboneGreatsword:0'], None, 'o4+o1', 'orange'),   # (Nov 27 final: Words of Power + World-Eater's Fire)
     # (Noah, 2026-11-24: "both left and right claws ... carry the same effect") the claws' left-hand twins
     'tab_stormtalons_l': ('weapons\\NewArmoury\\Fists\\GlassClawLft.nif', ['GlassClawGlass1'], None, 'o1', 'blue'),

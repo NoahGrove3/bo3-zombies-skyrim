@@ -271,15 +271,11 @@
    "grade": "battered",
    "type": "warhammer",
    "uses": 30,
-   "model": "DLC02\\Weapons\\Nordic\\NordicWarhammer.nif",
+   "model": "CurseOfAlduin\\tablet\\fushammer.nif",
    "power": "A Nordic warhammer. Every hit staggers the dead. Heavy: FUS - a roaring cone that knocks down the dead before you. Every 20 kills it charges FUS RO DAH: the next heavy hurls every one of the dead 12 m ahead off their feet.",
    "owner": "Carved with a Word Wall's dragon-script by a Greybeard who came down the mountain once.",
-   "look": {
-    "plugin": "Dragonborn.esm",
-    "id": "0x01CDB3"
-   },
    "verify": [],
-   "show": "DLC02\\Weapons\\Nordic\\NordicWarhammer.nif",
+   "show": "CurseOfAlduin\\tablet\\fushammer.nif",
    "gloves": [],
    "rarity": "legendary",
    "pool": true
@@ -290,15 +286,11 @@
    "grade": "battered",
    "type": "mace",
    "uses": 30,
-   "model": "Weapons\\Daedric\\DaedricMace.nif",
+   "model": "CurseOfAlduin\\tablet\\soulrender.nif",
    "power": "A Daedric mace with a cracked soul gem for a head. Every kill traps a soul (10 fill it). Heavy with a full gem: 3 spectral warriors rise and fight beside you for 12 s.",
    "owner": "Its gem was cracked by the last soul it could not hold.",
-   "look": {
-    "plugin": "Skyrim.esm",
-    "id": "0x0139B8"
-   },
    "verify": [],
-   "show": "Weapons\\Daedric\\DaedricMace.nif",
+   "show": "CurseOfAlduin\\tablet\\soulrender.nif",
    "gloves": [],
    "rarity": "legendary",
    "pool": true
@@ -309,15 +301,11 @@
    "grade": "worn",
    "type": "sword",
    "uses": 100,
-   "model": "Weapons\\Falmer\\FalmerLongSword.nif",
+   "model": "CurseOfAlduin\\tablet\\chaurus.nif",
    "power": "A Falmer sword dripping chaurus venom. Hits poison the dead. Heavy: a spray of venom in a cone. The poisoned burst into acid when they die, poisoning the ones beside them.",
    "owner": "Taken from a Falmer warlord deep under Blackreach.",
-   "look": {
-    "plugin": "Skyrim.esm",
-    "id": "0x02E6D1"
-   },
    "verify": [],
-   "show": "Weapons\\Falmer\\FalmerLongSword.nif",
+   "show": "CurseOfAlduin\\tablet\\chaurus.nif",
    "gloves": [],
    "rarity": "rare",
    "pool": true
@@ -328,15 +316,11 @@
    "grade": "worn",
    "type": "mace",
    "uses": 60,
-   "model": "Weapons\\MaceOfMolagBal\\TestMaceOfMolagBal.nif",
+   "model": "CurseOfAlduin\\tablet\\bound.nif",
    "power": "Molag Bal's spiked mace. Hits brand the dead violet. Heavy: a slam that brands every one of the dead within 6 m. A branded one that dies bursts into shadowfire.",
    "owner": "Molag Bal lends it to anyone who will chain the dead for him.",
-   "look": {
-    "plugin": "Skyrim.esm",
-    "id": "0x0233E3"
-   },
    "verify": [],
-   "show": "Weapons\\MaceOfMolagBal\\TestMaceOfMolagBal.nif",
+   "show": "CurseOfAlduin\\tablet\\bound.nif",
    "gloves": [],
    "rarity": "epic",
    "pool": true
@@ -347,15 +331,11 @@
    "grade": "worn",
    "type": "warhammer",
    "uses": 100,
-   "model": "Weapons\\Giant\\GiantClub.nif",
+   "model": "CurseOfAlduin\\tablet\\giantclub.nif",
    "power": "A giant's club. Every hit sends one of the dead flying into the sky. Heavy: a ground stomp that knocks down every one of the dead within 8 m.",
    "owner": "A giant left it by his mammoths and never came back for it.",
-   "look": {
-    "plugin": "Skyrim.esm",
-    "id": "0x0CDEC9"
-   },
    "verify": [],
-   "show": "Weapons\\Giant\\GiantClub.nif",
+   "show": "CurseOfAlduin\\tablet\\giantclub.nif",
    "gloves": [],
    "rarity": "rare",
    "pool": true
@@ -366,15 +346,11 @@
    "grade": "worn",
    "type": "mace",
    "uses": 100,
-   "model": "Weapons\\Elven\\ElvenMace.nif",
+   "model": "CurseOfAlduin\\tablet\\spriggan.nif",
    "power": "A mace of spriggan heartwood. Hits heal you a little. Heavy: roots burst from the ground and hold every one of the dead within 6 m for 4 s.",
    "owner": "Cut from the heart of a spriggan matron in the Reach.",
-   "look": {
-    "plugin": "Skyrim.esm",
-    "id": "0x0139A0"
-   },
    "verify": [],
-   "show": "Weapons\\Elven\\ElvenMace.nif",
+   "show": "CurseOfAlduin\\tablet\\spriggan.nif",
    "gloves": [],
    "rarity": "rare",
    "pool": true
@@ -400,11 +376,11 @@
    "grade": "worn",
    "type": "throw",
    "uses": 5,
-   "model": "Clutter\\Ingredients\\SweetRoll01.nif",
+   "model": "CurseOfAlduin\\tablet\\sweetroll.nif",
    "power": "Thrown: it sings a little Nord tune and every one of the dead nearby runs to it. After 6 s it explodes in a fireball. 5 throws.",
    "owner": "Someone always steals it first.",
    "verify": [],
-   "show": "Clutter\\Ingredients\\SweetRoll01.nif",
+   "show": "CurseOfAlduin\\tablet\\sweetroll.nif",
    "gloves": [],
    "rarity": "epic",
    "pool": true
@@ -415,11 +391,11 @@
    "grade": "worn",
    "type": "throw",
    "uses": 3,
-   "model": "Clutter\\SoulGem\\SoulGemPetty01.nif",
+   "model": "CurseOfAlduin\\tablet\\atronach.nif",
    "power": "Thrown: a knee-high Flame Atronach pops out and spins, blasting the dead around it with fire for 10 s. 3 throws.",
    "owner": "A conjurer's pet, still warm.",
    "verify": [],
-   "show": "Clutter\\SoulGem\\SoulGemPetty01.nif",
+   "show": "CurseOfAlduin\\tablet\\atronach.nif",
    "gloves": [],
    "rarity": "epic",
    "pool": true
@@ -430,11 +406,11 @@
    "grade": "worn",
    "type": "throw",
    "uses": 4,
-   "model": "Clutter\\Ingredients\\SpiderEgg01.nif",
+   "model": "CurseOfAlduin\\tablet\\eggsac.nif",
    "power": "Thrown: it bursts into webs that hold the dead for 6 s while spiderlings bite them. Webbed ones take double damage. 4 throws.",
    "owner": "From a frostbite spider's nest under Riverwood.",
    "verify": [],
-   "show": "Clutter\\Ingredients\\SpiderEgg01.nif",
+   "show": "CurseOfAlduin\\tablet\\eggsac.nif",
    "gloves": [],
    "rarity": "rare",
    "pool": true

@@ -15,7 +15,7 @@ namespace coa::Settings
 		float g_melee = 1.3f, g_draw = 1.0f, g_fovFirst = 130.0f, g_fovThird = 120.0f, g_corpse = 10.0f, g_hp = 1.0f, g_dmg = 1.0f, g_bright = 1.5f;  // (Noah's own: 130 / 120 / 1.5)
 		bool  g_shelter = true, g_follow = true, g_padPS = false, g_bankRev = false, g_diveInv = false;
 		bool  g_landSlide = true, g_trails = true;
-		bool  g_blood = true, g_shake = true, g_softFlash = false, g_scout = false;
+		bool  g_blood = true, g_shake = true, g_softFlash = false, g_scout = false, g_fx2k = false;
 		bool  g_subs = true;      // (Noah, 2026-11-23) subtitles for the Echo Altar's voice and your character's lines
 		float g_subSize = 1.0f;   // their size, against Edge UI's own
 		float g_altarVoVol = 1.0f;  // the Echo Altar's voice's volume (0..1)
@@ -214,6 +214,7 @@ namespace coa::Settings
 			g_fog = std::clamp(Read(L"Effects", L"fFogStrength", 1.0f), 0.0f, 1.5f);
 			g_shake = Read(L"Effects", L"bScreenShake", 1.0f) != 0.0f;
 			g_softFlash = Read(L"Effects", L"bReduceFlashes", 0.0f) != 0.0f;
+			g_fx2k = Read(L"Effects", L"bEffects2K", 0.0f) != 0.0f;   // (Noah's pick: the effects in 4K, 2K for weaker PCs)
 			g_subs = Read(L"Subtitles", L"bSubtitles", 1.0f) != 0.0f;
 			g_subSize = std::clamp(Read(L"Subtitles", L"fSubtitleSize", 1.0f), 0.5f, 2.0f);
 			g_altarVoVol = std::clamp(Read(L"Voices", L"fAltarVoiceVolume", 100.0f), 0.0f, 100.0f) / 100.0f;
@@ -306,6 +307,7 @@ namespace coa::Settings
 	float FogStrength() { Ensure(); return g_fog; }
 	bool  ScreenShake() { Ensure(); return g_shake; }
 	bool  ReduceFlashes() { Ensure(); return g_softFlash; }
+	bool  Effects2K() { Ensure(); return g_fx2k; }
 	bool  Subtitles() { Ensure(); return g_subs; }
 	float SubtitleSize() { Ensure(); return g_subSize; }
 	float AltarVoiceVolume() { Ensure(); return g_altarVoVol; }

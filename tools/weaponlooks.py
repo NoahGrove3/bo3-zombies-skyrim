@@ -511,6 +511,134 @@ W['carian'][1].append(
     L('Elemental Trinity', 'Fire, frost and lightning wound round each other along the wand.',
       [E('REALFIRE', 8.0, 0, 0, 2.6, 0.5, col='orange'), E('mist_strip0', 4.2, 2.4, 3.0, 1.0, 0.85, along='axis', col='iceblue'),
        E('bolt_edge', 3.4, 2.0, 0, 1, 1.7, col='blue', **BOLT)], [Fc('sk_frost', 'band', 16.0, 0.5, scroll=2.0, col='iceblue')]))
+
+# (Noah, Nov 29 evening: "make the rest of the models for the new tablet weapons so I can see them with their look effects") the
+# ten he added on Nov 27, on our own models now (tools/tabletweapons2.py): five looks each, the first the default until he picks
+W['tab_fushammer'] = (('white', 'moon'), [
+    L('Voice in the Stone', 'The dragon-script on the stone head glowing pale, as if the Word Wall still spoke.',
+      [E('molten_strip', 1.4, 0.8, 4.0, 1.0, 0.6)], [Fc('cracks', 'all', 12.0, 0.9, pulse=(4.0, 0.6, 1.1))]),
+    L('Mountain Wind', 'A grey wind whirling round the head, streaming off its faces.',
+      [E('mist_strip1', 5.0, 3.0, 2.0, 1.0, 0.45, along='axis'), E('stream_strip', 1.0, 0.6, 1.4, 1.0, 0.5, col='c2')], [Fc('sk_vapour', 'all', 18.0, 0.3, scroll=8.0)]),
+    L('Throat of the World', 'Snow blowing off the head as from a mountain peak.',
+      [E('sig_snow', 4.0, 2.2, 2.0, 0.8, 0.9, along='axis', col='c2')], [Fc('sk_frost', 'all', 18.0, 0.25, scroll=6.0)]),
+    L('Thu\'um Rings', 'Rings of shout-light pulsing out from the head, slow and heavy.',
+      [E('ray_strip', 5.0, 0, 6.0, 0.6, 0.35)], [Fc('halo_shell', 'all', 16.0, 0.4, pulse=(2.0, 0.4, 1.3))]),
+    L('Greybeard\'s Calm', 'A faint white haze over the stone, barely moving.',
+      [E('stream_strip', 0.8, 0.5, 2.4, 1.0, 0.4)], [Fc('haze', 'all', 16.0, 0.3, scroll=2.0)])])
+W['tab_soulrender'] = (('purple', 'violet'), [
+    L('Trapped Souls', 'Violet light seeping out of the black gem\'s cracks, wisps of souls circling it.',
+      [E('wisp_strip', 3.0, 1.8, 2.0, 0.8, 0.6, along='axis', col='c2')], [Fc('cracks', 'all', 10.0, 1.2, pulse=(3.0, 0.5, 1.2))]),
+    L('Soul Mist', 'A purple mist curling off the gem and sinking.',
+      [E('mist_strip1', 3.6, 2.2, 3.0, 1.0, 0.5, along='axisdown')], [Fc('sk_vapour', 'all', 14.0, 0.3, scroll=6.0)]),
+    L('Black Star', 'The gem dark at its heart with a ring of violet light round it.',
+      [E('molten_strip', 1.2, 0.8, 3.0, 1.0, 0.7)], [Fc('halo_shell', 'all', 14.0, 0.45, pulse=(4.0, 0.6, 1.1))]),
+    L('Soul Fire', 'Violet flames licking up off the gem.',
+      [E('fire_rise0', 3.6, 2.0, 1.0, 1.0, 0.6, along='axis')], [Fc('sk_enchfill', 'all', 14.0, 0.3, scroll=3.0)]),
+    L('Hungering Dark', 'Dark smoke drawn into the gem from all round it.',
+      [E('shade_strip', 4.0, 2.2, 2.0, 0.9, 0.8, along='axisdown', blend='alpha', dark=True)], [Fc('sk_swirls', 'all', 14.0, 0.4, scroll=-4.0, blend='alpha', dark=True)])])
+W['tab_chaurus'] = (('poison', 'green'), [
+    L('Dripping Venom', 'Green venom running down the toothed edge and dripping off it.',
+      [E('sig_drops', 1.6, 0.9, 2.4, 0.7, 0.9, along='axisdown'), E('molten_strip', 1.0, 0.6, 3.0, 1.0, 0.5, col='c2')], [Fc('haze', 'edge', 14.0, 0.25, scroll=4.0)]),
+    L('Chaurus Haze', 'A faint green haze along the blade, like the air of a Falmer hive.',
+      [E('mist_strip0', 3.0, 1.8, 2.4, 1.0, 0.5, along='axis')], [Fc('sk_vapour', 'band', 14.0, 0.3, scroll=5.0)]),
+    L('Glow of the Deep', 'The blade glowing dim green from within, like Blackreach\'s mushrooms.',
+      [E('stream_strip', 0.9, 0.6, 2.0, 1.0, 0.6)], [Fc('halo_shell', 'all', 12.0, 0.35, pulse=(5.0, 0.6, 1.1))]),
+    L('Acid Bite', 'Bubbling acid along the teeth of the edge.',
+      [E('sig_embers', 1.8, 1.0, 1.0, 0.8, 0.8, along='axis'), E('molten_strip', 1.2, 0.7, 3.0, 1.0, 0.6)], [Fc('sk_wisps', 'edge', 14.0, 0.3, flip=(2, 2), fps=3)]),
+    L('Falmer Runes', 'Falmer markings down the blade, glowing pale green.',
+      [E('sig_runes', 1.6, 1.0, 8.0, 0.6, 0.9)], [Fc('haze', 'edge', 14.0, 0.2, scroll=3.0)])])
+W['tab_bound'] = (('shadow', 'red'), [
+    L('Molag\'s Heat', 'Red heat glowing in the head\'s seams, smoke curling off its spikes.',
+      [E('shade_strip', 3.6, 2.0, 2.0, 0.9, 0.7, along='axis', blend='alpha', dark=True), E('molten_strip', 1.2, 0.8, 3.0, 1.0, 0.8, col='c2')], [Fc('cracks', 'all', 10.0, 1.2, pulse=(2.6, 0.5, 1.2), col='c2')]),
+    L('Shadowfire', 'Purple-black fire rising off the head.',
+      [E('fire_rise0', 4.0, 2.2, 1.0, 1.0, 0.6, along='axis')], [Fc('sk_enchfill', 'all', 14.0, 0.3, scroll=3.0)]),
+    L('Chains of Coldharbour', 'Dark smoke wound round the head in slow coils.',
+      [E('shade_strip', 4.0, 2.2, 1.6, 0.9, 0.8, along='axis', blend='alpha', dark=True)], [Fc('sk_swirls', 'all', 14.0, 0.45, scroll=3.0, blend='alpha', dark=True)]),
+    L('Daedric Script', 'Daedric letters burning red on the haft and head.',
+      [E('sig_runes', 1.8, 1.0, 8.0, 0.6, 1.0, col='c2')], [Fc('haze', 'edge', 14.0, 0.25, scroll=4.0)]),
+    L('Embers of Oblivion', 'Red embers lifting off the spikes.',
+      [E('sig_embers', 2.2, 1.2, 1.0, 0.8, 1.0, along='axis', col='c2')], [Fc('cracks', 'all', 10.0, 0.8)])])
+W['tab_giantclub'] = (('white', 'moon'), [
+    L('Tundra Wind', 'Grass-scented wind streaming off the club\'s head as it swings.',
+      [E('mist_strip1', 5.0, 3.0, 2.0, 1.0, 0.4, along='axis')], [Fc('sk_vapour', 'all', 22.0, 0.25, scroll=8.0)]),
+    L('Mammoth\'s Breath', 'Frosty breath puffing off the toe bone.',
+      [E('sig_snow', 3.4, 2.0, 2.0, 0.8, 0.7, along='axis', col='c2')], [Fc('sk_frost', 'all', 20.0, 0.2, scroll=5.0)]),
+    L('Giant\'s Dust', 'Dust and grit kicked up round the head.',
+      [E('stream_strip', 1.2, 0.8, 1.6, 1.0, 0.4)], [Fc('haze', 'all', 22.0, 0.3, scroll=3.0)]),
+    L('Old Bones', 'The toe bone glowing pale in its cracks.',
+      [E('molten_strip', 1.2, 0.8, 4.0, 1.0, 0.5)], [Fc('cracks', 'all', 14.0, 0.8, pulse=(5.0, 0.6, 1.1))]),
+    L('Thunder Step', 'Faint rings of force pulsing off the head.',
+      [E('ray_strip', 5.0, 0, 6.0, 0.6, 0.3)], [Fc('halo_shell', 'all', 20.0, 0.35, pulse=(1.6, 0.4, 1.3))])])
+W['tab_spriggan'] = (('green', 'poison'), [
+    L('Heartroot Glow', 'Green life-light pulsing in the knot like a heartbeat.',
+      [E('wisp_strip', 3.0, 1.8, 2.0, 0.7, 0.5, along='axis')], [Fc('cracks', 'all', 10.0, 1.1, pulse=(1.2, 0.5, 1.3))]),
+    L('Spriggan Swarm', 'Little green motes swarming round the head like a spriggan\'s insects.',
+      [E('sig_embers', 2.4, 1.4, 1.2, 0.8, 0.9, along='axis', col='c2')], [Fc('sk_wisps', 'all', 14.0, 0.3, flip=(2, 2), fps=2)]),
+    L('Forest Mist', 'A soft green mist round the roots.',
+      [E('mist_strip0', 3.4, 2.0, 2.4, 1.0, 0.45, along='axis')], [Fc('sk_vapour', 'all', 14.0, 0.25, scroll=5.0)]),
+    L('Sap Light', 'Golden-green sap glowing in the grain.',
+      [E('molten_strip', 1.2, 0.8, 4.0, 1.0, 0.6, col='c2')], [Fc('halo_shell', 'all', 12.0, 0.3, pulse=(4.0, 0.6, 1.1))]),
+    L('Wild Growth', 'Green light creeping up the roots in vines.',
+      [E('stream_strip', 1.0, 0.6, 1.2, 1.4, 0.7)], [Fc('sk_enchfill', 'band', 14.0, 0.3, scroll=2.0)])])
+W['tab_sweetroll'] = (('orange', 'red'), [
+    L('Lit Fuse', 'The fuse\'s spark fizzing, a warm glow over the glaze.',
+      [E('sig_embers', 1.4, 0.8, 0.8, 0.8, 1.0, along='axis')], [Fc('halo_shell', 'all', 6.0, 0.3, pulse=(0.6, 0.5, 1.3))]),
+    L('Fresh From the Oven', 'Warm steam rising off the roll.',
+      [E('mist_strip1', 2.0, 1.2, 2.0, 1.0, 0.35, along='axis')], [Fc('sk_vapour', 'all', 6.0, 0.25, scroll=5.0)]),
+    L('Burning Glaze', 'Little flames running over the glaze.',
+      [E('fire_rise0', 1.6, 1.0, 1.0, 1.0, 0.6, along='axis')], [Fc('sk_enchfill', 'all', 6.0, 0.3, scroll=3.0)]),
+    L('About to Blow', 'The roll glowing hot red in its cracks.',
+      [E('molten_strip', 0.8, 0.5, 2.0, 1.0, 0.7, col='c2')], [Fc('cracks', 'all', 6.0, 1.1, pulse=(0.8, 0.5, 1.4))]),
+    L('Plain Sweetroll', 'Only the fuse\'s spark - it looks innocent.',
+      [E('sig_embers', 1.0, 0.6, 1.0, 0.8, 0.8, along='axis')], [])])
+W['tab_atronach'] = (('orange', 'red'), [
+    L('Flame Within', 'The little atronach\'s fire glowing through the gem.',
+      [E('molten_strip', 1.0, 0.6, 2.0, 1.0, 0.7)], [Fc('halo_shell', 'all', 6.0, 0.45, pulse=(1.4, 0.6, 1.2))]),
+    L('Restless Spirit', 'Flames licking out of the gem\'s top.',
+      [E('fire_rise0', 1.8, 1.0, 1.0, 1.0, 0.6, along='axis')], [Fc('sk_enchfill', 'all', 6.0, 0.3, scroll=3.0)]),
+    L('Embers', 'Embers drifting off the gem.',
+      [E('sig_embers', 1.6, 0.9, 0.8, 0.8, 1.0, along='axis', col='c2')], [Fc('cracks', 'all', 6.0, 0.7)]),
+    L('Cracked Gem', 'Fire glowing through cracks in the gem.',
+      [E('molten_strip', 0.8, 0.5, 2.0, 1.0, 0.6, col='c2')], [Fc('cracks', 'all', 6.0, 1.2, pulse=(2.0, 0.5, 1.2))]),
+    L('Heat Shimmer', 'A faint heat haze round the gem.',
+      [E('stream_strip', 0.8, 0.5, 1.6, 1.0, 0.4)], [Fc('haze', 'all', 6.0, 0.3, scroll=3.0)])])
+W['tab_eggsac'] = (('iceblue', 'poison'), [
+    L('Frostbite Chill', 'Cold mist creeping off the eggs, frost on the webbing.',
+      [E('mist_strip0', 2.4, 1.4, 2.0, 1.0, 0.45, along='axisdown')], [Fc('sk_frost', 'all', 6.0, 0.3, scroll=4.0)]),
+    L('Something Inside', 'The eggs glowing faint from within, now and then.',
+      [E('molten_strip', 0.8, 0.5, 2.0, 1.0, 0.5)], [Fc('halo_shell', 'all', 6.0, 0.35, pulse=(3.0, 0.3, 1.2))]),
+    L('Venom Drip', 'Green venom dripping off the threads.',
+      [E('sig_drops', 1.2, 0.7, 2.0, 0.7, 0.8, along='axisdown', col='c2')], [Fc('haze', 'all', 6.0, 0.2, scroll=3.0, col='c2')]),
+    L('Frost Web', 'Frost crystals glinting along the webbing.',
+      [E('sig_snow', 1.6, 1.0, 1.6, 0.8, 0.7, along='axis')], [Fc('frost_shell', 'all', 6.0, 0.8)]),
+    L('Plain Egg Sac', 'Only a faint chill round it.',
+      [E('stream_strip', 0.6, 0.4, 2.0, 1.0, 0.3)], [])])
+
+# (Noah, Nov 29 evening, Weapons > Dragon Priest relics: "way too much going on" - each relic's look redone subtle, as his notes say;
+# put in the place of the look it wore, so the game's pick stays the same)
+RELIC_NOV29 = {
+    'priest_nahkriin': (0, L('Blinding Mist', 'Only a white mist pouring off the blade - no sparks at the hilt, no light circling it.',
+                             [E('mist_strip0', 5.0, 2.8, 6.0, 0.8, 0.3)], [Fc('sk_vapour', 'band', 28.0, 0.18, scroll=7.0)])),
+    'priest_volsung': (0, L('Edge Wind', 'Just wind on the blade: fine pale streaks racing along it.',
+                            [E('sig_streak', 3.6, 1.6, 0.8, 0.6, 0.7, along='axis')], [Fc('haze', 'edge', 20.0, 0.18, scroll=4.0)])),
+    'priest_zahkriisos': (2, L('Calm Ice', 'A still, calm ice over the blade: frost along its edges, a slow cold in the steel.',
+                               [E('rime_strip', 2.0, 1.0, 30.0, 1.4, 0.6)], [Fc('frost_shell', 'edge', 18.0, 0.9), Fc('sk_frost', 'all', 24.0, 0.18, scroll=14.0)])),
+    'priest_otar': (2, L('Storm-Bound', 'The Spellsword\'s lightning: a charged blue edge and one bolt running the blade from hilt to tip.',
+                         [E('molten_strip', 3.0, 1.6, 1.0, 1.4, 2.0, col='c2'), E('bolt_edge', 5.0, 5.0, 0, 1, 1.5, along='axis', fan=2, **BOLT), E('stream_strip', 1.0, 0.6, 0.7, 2.0, 0.5, along='axis', col='c2')], [Fc('bolt_shell', 'all', 14.0, 1.0, flip=(8, 4), fps=22)])),
+    'priest_rahgot': (2, L('Poison Flow', 'A green mist flowing down the blade like poison.',
+                           [E('mist_strip0', 3.6, 2.0, 4.0, 1.0, 0.4, along='axis')], [Fc('sk_vapour', 'all', 22.0, 0.25, scroll=6.0)])),
+    'priest_krosis': (1, L('Grief Aura', 'A subtle red aura round the blade, nothing more.',
+                           [E('stream_strip', 1.0, 0.6, 3.0, 1.0, 0.35)], [Fc('haze', 'all', 22.0, 0.3, scroll=3.0)])),
+    'priest_hevnoraak': (0, L('Seal Runes', 'Green runic symbols on the blade, glowing slightly.',
+                              [E('sig_runes', 2.0, 1.2, 12.0, 0.6, 0.6)], [Fc('haze', 'edge', 20.0, 0.12, scroll=4.0)])),
+    'priest_vokun': (2, L('Sleep', 'Light blue and grey, a few particles drifting slowly off the blade like sleep.',
+                          [E('sig_embers', 2.4, 1.4, 4.0, 0.6, 0.5, along='axis'), E('mist_strip1', 3.0, 1.8, 8.0, 1.0, 0.18, col='c2')], [Fc('haze', 'all', 26.0, 0.2, scroll=12.0)])),
+    'priest_morokei': (0, L('Arcane Aura', 'A subtle blue arcane aura round the maul\'s head.',
+                            [E('stream_strip', 1.2, 0.8, 3.0, 1.0, 0.4)], [Fc('halo_shell', 'all', 30.0, 0.25, pulse=(5.0, 0.8, 1.05))])),
+}
+for _k, (_i, _l) in RELIC_NOV29.items(): W[_k][1][_i] = _l
+W['priest_vokun'] = (('moon', 'iceblue'), W['priest_vokun'][1])
+W['priest_morokei'] = (('arcane', 'blue'), W['priest_morokei'][1])
 assert all(len(v[1]) == (6 if k == 'carian' else 5) for k, v in W.items()), [k for k, v in W.items() if len(v[1]) != (6 if k == 'carian' else 5)]   # (the Carian Wand: a sixth, the Elemental Trinity, Noah's Nov 29 ask)
 
 LOOKS3 = {k: v[1] for k, v in W.items()}

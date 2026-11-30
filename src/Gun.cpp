@@ -4008,7 +4008,16 @@ namespace coa
 			struct HitLook { int elem; float scale; const char* sound; };
 			static constexpr HitLook kLook[10] = { { 6, 1.0f, "lightmassive" }, { 3, 1.1f, "light" }, { 3, 1.0f, "light" }, { 1, 1.1f, "frost" }, { 2, 1.0f, "runeshock" },
 				{ 5, 1.0f, "poisongas" }, { 6, 0.9f, "light" }, { 4, 1.1f, "runeshock" }, { 6, 1.0f, "light" }, { 6, 1.2f, "lightmassive" } };
-			ElemBurst(kLook[w].elem, Chest(a_t), kLook[w].scale * (heavy ? 1.6f : 1.0f), 0.0f, 0.6f);
+			// (Noah's answer, Nov 29: "keep the relics' moves, only new effects" - their effects redone on the element kits) each
+			// hit lands as its element kit's own baked impact where the kit has one; each heavy as the kit's nova, pillar or burst
+			static constexpr const char* kImp[10] = { "impact_spirit", "impact_holy", nullptr, "impact_frost", "impact_shock", nullptr, nullptr, "impact_spirit", "impact_spirit", "impact_arcane" };
+			static constexpr const char* kBig[10] = { "pillar_spirit", "nova_holy", "pillar_wind", "nova_frost", "nova_shock", "flask_poison", "flask_blood", "nova_holy", "pillar_spirit", "nova_arcane" };
+			if (kImp[w]) BakedAt(kImp[w], tp + RE::NiPoint3{ 0, 0, -10.0f }, kBakedScale * (heavy ? 1.1f : 0.75f));
+			else ElemBurst(kLook[w].elem, Chest(a_t), kLook[w].scale * (heavy ? 1.6f : 1.0f), 0.0f, 0.6f);
+			if (heavy) {
+				const RE::NiPoint3 at = (w == 0 || w == 1) ? tp : w == 2 ? pp + fwd * 400.0f : w == 8 ? pp + fwd * 200.0f : pp;
+				BakedAt(kBig[w], at, kBakedScale * (w == 2 ? 1.3f : 1.0f), 0.05f);
+			}
 			BlastSound(kLook[w].sound, tp, heavy ? 0.9f : 0.45f);
 			if (w == 0 || w == 6) LightningArc(pp + RE::NiPoint3{ 0, 0, 80.0f }, Chest(a_t), 0.0f);   // (the Jailor's chain; the Grief Blade drinking your foe)
 			if (static int told = 0; told++ < 40) logger::info("priest weapon: {} struck {}{}", gen::kCityBosses[w].weaponName, a_t->GetName(), heavy ? " (heavy)" : "");
@@ -4170,13 +4179,10 @@ namespace coa
 				// (Noah: "the arcane maul doesn't have any effect for light attack") a burst of arcane light you can see, and its
 				// sound, where it lands - the dead round it hurt and staggered
 				AreaHurt(tp, 200.0f, 0.35f, "");
-				QueueFx("CurseOfAlduin\\fx\\arcane_ring.nif", tp, 0.45f, 0.0f, 1.0f, true);
-				ElemBurst(6, Chest(a_t), 1.0f, 0.0f, 0.6f);
 				BlastSound("runeshock", tp, 0.5f);
 				for (auto* f : Foes(tp, 200.0f)) Stagger(f, 0.4f);
 				if (heavy) {
 					AreaHurt(pp, 600.0f, 1.5f, "");
-					QueueFx("CurseOfAlduin\\fx\\arcane_ring.nif", pp, 1.2f, 0.0f, 2.0f, true);
 					p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, 40.0f);
 				}
 				break;

@@ -1978,6 +1978,21 @@ namespace coa::Classes
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!p) return;
 			TickThralls(p, a_delta);
+			// (Noah: "the Summoner's conjurations should step out of Skyrim's conjuring portal" - as the Soulcaller's cats do) each
+			// summon of yours, the moment it is first seen, has Skyrim's conjuring portal opened under it for 2 s
+			if (static float portT = 0; (portT += a_delta) > 0.1f) {
+				portT = 0;
+				static std::unordered_set<RE::FormID> seen;
+				if (seen.size() > 400) seen.clear();
+				auto open = [](RE::Actor* a) {
+					if (!a || a->IsDead() || a->IsDisabled() || !a->Is3DLoaded() || !seen.insert(a->GetFormID()).second) return;
+					Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", a->GetPosition(), 1.1f, 0.0f, 2.0f, true);
+				};
+				for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
+					if (auto a = h.get(); a && a.get() != p && a->IsCommandedActor() && a->GetCommandingActor().get() == p) open(a.get());
+				}
+				for (auto& [h, t] : g_ownSummons) if (auto a = h.get()) open(a.get());
+			}
 			// (the staff is gone: its bolt is no longer dressed each frame)
 			for (auto& [h, t] : g_ownSummons) {
 				auto a = h.get();
@@ -2237,7 +2252,6 @@ namespace coa::Classes
 				actor->SetPosition(at, true);
 				static auto* playerFaction = RE::TESForm::LookupByID<RE::TESFaction>(0x00000DB1);
 				if (playerFaction) actor->AddToFaction(playerFaction, 0);
-				Gun::FxBlast("dark", at + RE::NiPoint3{ 0, 0, 40.0f });
 				g_ownSummons.push_back({ actor->GetHandle(), std::min(ps.seconds, 90.0f) });  // (a called-up stand-in lasts as a summon spell does, never an hour)
 				Console(actor, "SetPlayerTeammate 1");
 				logger::info("classes: {} did not come - called up here for {:.0f} s", ps.name, std::min(ps.seconds, 90.0f));

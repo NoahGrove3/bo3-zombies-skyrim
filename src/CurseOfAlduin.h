@@ -605,6 +605,7 @@ namespace coa
 		bool        LandSlide();     // crouch held (or pressed) in the air lands you into a slide
 		bool        WeaponTrails();  // a streak of light behind every swing
 		bool        ReduceFlashes();              // softer lightning, fewer white flashes
+		bool        Effects2K();                  // the baked effects from their 2K atlases (CurseOfAlduin\\baked2k) - for weaker PCs
 		bool        Subtitles();                  // (MCM: View & Effects) the Echo Altar's voice and your character's lines subtitled
 		float       SubtitleSize();               // their size, 0.5 .. 2 (1 = Edge UI's own)
 		float       AltarVoiceVolume();           // the Echo Altar's voice's volume, 0 .. 1

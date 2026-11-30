@@ -41,7 +41,8 @@ void TickBaked(float a_delta)
 		if (b.t < b.delay) continue;
 		const float age = b.t - b.delay;
 		if (!b.fx.obj) {
-			b.fx = Spellcraft::Fx{ Spellcraft::LoadPath(std::string("CurseOfAlduin\\baked\\") + std::string(b.d->name) + ".nif") };
+			// (Noah's pick: 4K, with a 2K option in the MCM for weaker PCs - the same cards on 2K atlases)
+			b.fx = Spellcraft::Fx{ Spellcraft::LoadPath(std::string(Settings::Effects2K() ? "CurseOfAlduin\\baked2k\\" : "CurseOfAlduin\\baked\\") + std::string(b.d->name) + ".nif") };
 			if (!b.fx.obj) { b.done = true; continue; }
 			b.fx.Attach(Spellcraft::WorldRoot());
 			// its own material (the model's is shared by every copy in the game)
