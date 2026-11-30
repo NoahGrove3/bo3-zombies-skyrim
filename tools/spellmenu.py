@@ -179,13 +179,13 @@ def curtain(kind, n=160):
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
     x = (xx + 0.5) / n; y = 1 - (yy + 0.5) / n
     F1, F2 = tfbm(256, 4, 21), tfbm(256, 3, 22)
-    side = np.sin(math.pi * x) ** 0.5
+    side = np.sin(math.pi * x) ** 1.1   # (Noah, Nov 30: "make the edges fade from the center so it's not a hard cut box")
 
     def frame(i):
         t = i / FRAMES
         warp = samp(F2, x, y * 0.7 - t) - 0.5
         nz = 0.65 * samp(F1, x * 2 + warp * 0.3, y * 1.1 - t * 2) + 0.35 * samp(F1, x * 4 + 0.3, y * 2.2 - t * 3)
-        h = np.clip((nz - y * 0.8) * 2.6 + 0.3 * (1 - y), 0, 1.2) * side * sstep(0.0, 0.06, y)
+        h = np.clip((nz - y * 0.8) * 2.6 + 0.3 * (1 - y), 0, 1.2) * side * sstep(0.0, 0.2, y)
         if kind == 'shock':
             h = h * 0.75 + np.clip((samp(F2, x * 6 + t * 2, y * 0.4) - 0.75) * 6, 0, 1) * side * (1 - y) * 0.8
         return np.clip(ramp(h, RAMPS[kind]), 0, 1)
@@ -356,17 +356,21 @@ class Job:
                   dict(k='sleeve', tex=t.split('\\')[-1][:-4], col=col, sc=sc, z=(z0, z1), r=(r0, r1), us=us, vs=vs))
     def ring(self, name, t, col, sc, rad, z0, z1, segs=4):
         """a wall of the element all the way round: segments of a cylinder, each one cell of the rising flipbook"""
-        V, UV, F = [], [], []
+        V, UV, F, A = [], [], [], []
         per = 6
+        rows = ((0.0, 0.0), (0.12, 0.55), (0.3, 1.0), (1.0, 1.0))   # (up the wall, and how much shows: its foot fading out, no hard line)
         for sgm in range(segs):
             base = len(V)
             for j in range(per + 1):
                 a = 2 * math.pi * (sgm + j / per) / segs
-                for zz, vv in ((z0, 1 / ROWS), (z1, 0.0)):
-                    V.append((rad * math.cos(a), rad * math.sin(a), zz)); UV.append((j / per / COLS, vv))
+                for q, al in rows:
+                    V.append((rad * math.cos(a), rad * math.sin(a), z0 + (z1 - z0) * q)); UV.append((j / per / COLS, (1 - q) / ROWS)); A.append(al)
+            nr = len(rows)
             for j in range(per):
-                a = base + 2 * j; F += [(a, a + 2, a + 1), (a + 1, a + 2, a + 3)]
-        self.mesh(name, f'tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add single=0 flip={COLS}x{ROWS} fps={FPS} phase=0', V, UV, F, None,
+                for k in range(nr - 1):
+                    a = base + j * nr + k; b = a + nr
+                    F += [(a, b, a + 1), (a + 1, b, b + 1)]
+        self.mesh(name, f'tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add single=0 flip={COLS}x{ROWS} fps={FPS} phase=0', V, UV, F, A,
                   dict(k='ring', tex=t.split('\\')[-1][:-4], col=col, sc=sc, rad=rad, z=(z0, z1), segs=segs))
     def blade(self, name, t, col, sc, z0, z1, w, phase=0.0):
         """the element in a blade's shape: two crossed sheets, the rising flipbook climbing from hilt to point"""
