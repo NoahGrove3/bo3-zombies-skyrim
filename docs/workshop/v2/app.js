@@ -1103,7 +1103,7 @@ let uRes = '2560x1600', uPlay = true;
 function drawUI() {
   const el = $('section[data-s="ui"]');
   el.innerHTML = `<h2 class="sec">In-game UI</h2>
-<p class="lead">Every screen of the mod, aiming for the perfect blend of Skyrim and Black Ops 3 Zombies, drawn over real stills from your own game. The direction you pick restyles every screen at once. Every box fades in and out with a soft gradient (playing here on a loop), and the whole UI fits any screen: pick a resolution to see it.</p>
+<p class="lead">Every screen of the mod, aiming for the perfect blend of Skyrim and Black Ops 3 Zombies, drawn over real stills from your own game. The direction you pick restyles every screen at once. Boxes fade in with a soft gradient (playing here on a loop; in the game they fade in now, fading out is next). Pick a resolution to see how each screen sits on it (fitting every screen shape in the game is still to do).</p>
 <div class="uctl"><div class="chips" id="ures">${RES.map(([k, , n]) => `<button class="chip" data-res="${k}" aria-pressed="${k === uRes}">${n}</button>`).join('')}</div><label class="cmp"><input type="checkbox" id="uplay" checked> Play the fades</label></div>
 <div class="chips" id="utabs">${[['direction', 'The direction'], ['screens', 'Every screen'], ['cursor', 'Cursor']].map(([k, n]) => `<button class="chip" data-u="${k}" aria-pressed="${k === uTab}">${n}</button>`).join('')}</div>
 <div id="ubody"></div><div class="zoom" id="uzoom" hidden><div class="zin"></div><button class="btn" id="uzclose">Close</button></div>`;
