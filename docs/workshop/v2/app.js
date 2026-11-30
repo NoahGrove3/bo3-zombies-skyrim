@@ -785,9 +785,17 @@ function spDraw(cv, spec, t, a_clear) {
       const [fx, fy, cw, ch] = cell(img, frame(L.phase || 0));
       const z0 = L.z[0] * px, z1 = L.z[1] * px;
       if (L.k === 'ring') {
-        const r = L.rad * px;
-        g.globalAlpha = Math.min(1, L.sc) * 0.55; g.drawImage(img, fx, fy, cw, ch, cx - r * 0.8, cy - z1 - 4, r * 1.6, z1 - z0);
-        g.globalAlpha = Math.min(1, L.sc); g.drawImage(img, fx, fy, cw, ch, cx - r, cy - z1, r * 2, z1 - z0);
+        // (Noah, Nov 30: "make the edges fade from the center so it's not a hard cut box") drawn apart, then faded out from its middle
+        const r = L.rad * px, hgt = z1 - z0;
+        const o = spDraw.off || (spDraw.off = document.createElement('canvas')); o.width = W; o.height = H;
+        const og = o.getContext('2d'); og.globalCompositeOperation = 'lighter';
+        og.globalAlpha = Math.min(1, L.sc) * 0.55; og.drawImage(img, fx, fy, cw, ch, cx - r * 0.8, cy - z1 - 4, r * 1.6, hgt);
+        og.globalAlpha = Math.min(1, L.sc); og.drawImage(img, fx, fy, cw, ch, cx - r, cy - z1, r * 2, hgt);
+        og.globalAlpha = 1; og.globalCompositeOperation = 'destination-in';
+        og.save(); og.translate(cx, cy - (z0 + z1) / 2); og.scale(1, hgt / (2 * r));
+        const rg = og.createRadialGradient(0, 0, r * 0.35, 0, 0, r * 1.02); rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        og.fillStyle = rg; og.fillRect(-r * 1.2, -r * 1.2, r * 2.4, r * 2.4); og.restore();
+        g.globalAlpha = 1; g.drawImage(o, 0, 0);
       } else {
         // (Noah, Nov 30: "round the bottom of the flame along the element orb so it's not a hard cut line") its foot rounded and fading
         const w = L.w * px, foot = (z1 - z0) * 0.18;

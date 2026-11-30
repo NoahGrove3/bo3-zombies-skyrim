@@ -2396,7 +2396,7 @@
    "sys": "classes",
    "t": "Every spell its own animated model in the Magic menu",
    "st": "built",
-   "what": "Your note and picks: as Skyrim's Fire Bolt shows its flaming ball, every spell the Echo Altar gives - Skyrim's, Mysticism's, Apocalypse's and ours - shows its own animated model in the Magic menu, one per ladder (your pick), each rung bigger and fiercer. Your note (Nov 30): now at 60 fps - 120 frames to each 2-second loop, so they move smoothly. A fireball with flames rushing off a boiling core, a frost orb in drifting mist, a plasma orb crackling with arcs, a sun with a turning corona, an arcane spiral; a ring of the element for the Walls, a turning storm for the Storms; a blade of the element for the Spellsword's spells, its foot now rounded round the orb and fading into it (your note: no hard cut line); a soul orb in its family's colour for every conjuration; the Tester's Kit a gold orb.",
+   "what": "Your note and picks: as Skyrim's Fire Bolt shows its flaming ball, every spell the Echo Altar gives - Skyrim's, Mysticism's, Apocalypse's and ours - shows its own animated model in the Magic menu, one per ladder (your pick), each rung bigger and fiercer. Your note (Nov 30): now at 60 fps - 120 frames to each 2-second loop, so they move smoothly. A fireball with flames rushing off a boiling core, a frost orb in drifting mist, a plasma orb crackling with arcs, a sun with a turning corona, an arcane spiral; a ring of the element for the Walls, a turning storm for the Storms; a blade of the element for the Spellsword's spells, its foot now rounded round the orb and fading into it (your note: no hard cut line); the Walls fading out from their middle (your note: no hard cut box); a soul orb in its family's colour for every conjuration; the Tester's Kit a gold orb.",
    "how": "Open the Magic menu and pick a spell of each class; turn it; look at a rung 1 and a Legendary one.",
    "look": "Each spell's model playing as Weapons > Spell models shows it.",
    "note": "",
@@ -3177,7 +3177,7 @@
   }
  ],
  "latest": {
-  "build": "7728786",
+  "build": "d6c88f7",
   "when": "Nov 30, night",
   "title": "The Tester's Kit: its own page, always up to date",
   "changes": [
@@ -3185,7 +3185,7 @@
    "Its lists come from the game itself, so each build's newest items, spells, enemies and bosses are in it automatically.",
    "Spawn any of the dead (1, 5 or 10), raise any boss or city's Dragon Priest, free or curse any city or all of them, go to any city, start the night as any night, end it, hold the dead back.",
    "Learn or forget every Echo Altar spell, our own spells and powers, and the two shouts; god mode, endless magicka and stamina, Cursed Essence.",
-   "From your notes on the spell models: 60 fps; the Spellsword's blades rounded into their orb; the Apocrypha's book with Mora's tentacles writhing out of it, the circle and outline gone."
+   "From your notes on the spell models: 60 fps; the Spellsword's blades rounded into their orb; the Apocrypha's book with Mora's tentacles writhing out of it, the circle and outline gone; the Walls fading out from their middle."
   ]
  },
  "waiting": [
@@ -3219,6 +3219,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "d6c88f7",
+   "when": "2026-11-30 01:46",
+   "what": "The walls' spell models fade out from their middle: softer flame sides, their foot fading, no hard box"
+  },
   {
    "sha": "7728786",
    "when": "2026-11-30 01:44",
@@ -7621,9 +7626,9 @@
     {
      "when": "2026-11-30 06:36",
      "where": "doc: Weapons > Spell models",
-     "note": "These look amazing but can you make them 60fps so the animation is smoother? For the Grasp Of Apocrypha model remove the white circle above the book and instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an animation effect. For the touch magic models can you round the bottom of the flame along the element orb so it’s not a hard cut line? ",
+     "note": "These look amazing but can you make them 60fps so the animation is smoother? For the Grasp Of Apocrypha model remove the white circle above the book and instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an animation effect. For the touch magic models can you round the bottom of the flame along the element orb so it’s not a hard cut line? For the walls spells models can you make the edges fade from the center so it’s not a hard cut box? ",
      "choice": "",
-     "done": "60 fps (120 frames a loop); the Apocrypha's book alone with Mora's tentacles writhing out of it, no circle or outline; the touch spells' blades rounded into their orb and fading. Built in 7728786."
+     "done": "60 fps (120 frames a loop); the Apocrypha's book alone with Mora's tentacles writhing out of it, no circle or outline; the touch spells' blades rounded into their orb and fading. Built in 7728786; the Walls fading out from their middle, no hard box, in d6c88f7."
     }
    ]
   },
@@ -21985,7 +21990,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "7728786",
+ "checked": "d6c88f7",
  "tablooks": {
   "fushammer": [
    {
