@@ -13,7 +13,10 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import weaponfx as W
 OUT = ROOT / 'build' / 'preview' / 'live'; OUT.mkdir(parents=True, exist_ok=True)
-TEXROOTS = [ROOT / 'assets' / 'fx' / 'Textures', ROOT / 'assets' / 'Textures']
+# (Noah, Nov 29: Skyrim's own materials and giant club, built from his install for his PC only - tools/skyrimmat.py: the doc shows
+# what his game does, so they come first when they're here; never committed)
+SKYMAT = ROOT / 'build' / 'skymat'
+TEXROOTS = [SKYMAT / 'Textures', ROOT / 'assets' / 'fx' / 'Textures', ROOT / 'assets' / 'Textures']
 GUESS = [('glass', '#5f8f62'), ('ebony', '#2a2630'), ('daedric', '#2b1a1c'), ('dragonbone', '#d8ccb0'), ('dbone', '#d8ccb0'), ('bone', '#cfc2a6'),
          ('stalhrim', '#8fb8d0'), ('stahlrim', '#8fb8d0'), ('silver', '#c8ccd4'), ('dwarven', '#a8804a'), ('falmer', '#7a6a4a'),
          ('forsworn', '#6a5a48'), ('nordic', '#9a9aa2'), ('vampire', '#5a3238'), ('gold', '#c9a04a'), ('leather', '#4a3426'),
@@ -97,7 +100,8 @@ FITS = {}
 
 def export(key):
     rel = (W.ALL.get(key) or W.CLASS[key])[0]
-    path = W.model_path(rel)
+    path = SKYMAT / 'Meshes' / rel.replace('\\', '/')
+    if not path.exists(): path = W.model_path(rel)
     FITS[key] = W.fit(key)
     model = read_model(path)
     looks = {lk: parse_rows(art_rows(key, lk)) for lk in ('o1', 'o2', 'o3', 'o4', 'o5')}   # (Noah, 2026-11-25: each weapon's own five looks)
