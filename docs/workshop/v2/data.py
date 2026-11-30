@@ -14,8 +14,8 @@ import json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 
-INSTALLED = {'sha': 'f33bb91', 'date': '2026-11-29', 'label': 'Your new class moves; Shadowflame and Sunfire as real fire; solid, less shiny models; the cork flame on every flask; the Spellsword dark blue; Press Any Key To Continue; map icons once discovered; your Tablet picks for the Gravebell, Wyrmspine and Eclipse',
-            'extra': 'On top of d027ec3 (the altar\'s hand, the Storm, the Dragonborn Cloak)'}
+INSTALLED = {'sha': '5dc5afa', 'date': '2026-11-30', 'label': 'Every spell its own animated model in the Magic menu; the Grasp of Apocrypha in Green Mist; only the Legendary Tablet weapons wear a look; Skyrim\'s own materials and giant club; the Tablet remade photo-real; the relics\' looks and effects; summons out of the portal; the 2K effects option',
+            'extra': 'With Skyrim\'s own 4K materials and the giant\'s club built from your install (kept by the installer)'}
 
 # ------------------------------------------------------------------------------------------------ the systems (categories)
 SYSTEMS = [   # (Noah, Nov 28: "organize the testing by category so the tests at the top are as close to the start of the game like the menu tests
@@ -1539,7 +1539,7 @@ def builds():
     return out
 
 INSTALLS = {   # (each build installed on Noah's PC, and when)
-    'f33bb91': '2026-11-29 04:32', 'd027ec3': '2026-11-29 02:25', '75c6d96': '2026-11-29 00:05', '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
+    '5dc5afa': '2026-11-30 01:15', 'f33bb91': '2026-11-29 04:32', 'd027ec3': '2026-11-29 02:25', '75c6d96': '2026-11-29 00:05', '06f33da': '2026-11-28 23:30', '10b1084': '2026-11-28 19:35', 'f922230': '2026-11-28 03:40', '168adac': '2026-11-28 02:00', 'f88dc6b': '2026-11-28 00:30',
     '3edd0b7': '2026-11-27 03:20',
     '3938d82': '2026-11-27 01:10',
     'f696bbb': '2026-11-26 20:00', '15cfd57': '2026-11-26 17:20', 'a4584e6': '2026-11-26 15:01', '5865977': '2026-11-26 01:30',

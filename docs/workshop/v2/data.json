@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "f33bb91",
-  "date": "2026-11-29",
-  "label": "Your new class moves; Shadowflame and Sunfire as real fire; solid, less shiny models; the cork flame on every flask; the Spellsword dark blue; Press Any Key To Continue; map icons once discovered; your Tablet picks for the Gravebell, Wyrmspine and Eclipse",
-  "extra": "On top of d027ec3 (the altar's hand, the Storm, the Dragonborn Cloak)"
+  "sha": "5dc5afa",
+  "date": "2026-11-30",
+  "label": "Every spell its own animated model in the Magic menu; the Grasp of Apocrypha in Green Mist; only the Legendary Tablet weapons wear a look; Skyrim's own materials and giant club; the Tablet remade photo-real; the relics' looks and effects; summons out of the portal; the 2K effects option",
+  "extra": "With Skyrim's own 4K materials and the giant's club built from your install (kept by the installer)"
  },
  "systems": [
   {
@@ -320,7 +320,7 @@
    "id": "ui_fades",
    "sys": "hud",
    "t": "Every box fades in and out",
-   "st": "built",
+   "st": "ready",
    "what": "Boxes fade in as they appear: the Tablet's hold, the countdown between nights, the altar's words, the weapon's uses, the weapon card - and the banners, cards and lore, which already faded in and out.",
    "how": "Hold E on the Tablet, wait for the countdown, draw a weapon.",
    "look": "Each box comes up softly over a third of a second.",
@@ -587,7 +587,7 @@
    "id": "rl_abilities",
    "sys": "relics",
    "t": "Relic effects on the element kits",
-   "st": "built",
+   "st": "ready",
    "what": "Your answer: the moves as they were; their effects now the element kits' own - each hit the kit's baked impact (spirit, holy, frost, shock, arcane), each heavy the kit's nova, pillar or burst (the Windcutter a pillar of wind, the knife the poison burst, the Grief Blade the blood burst).",
    "how": "Hit the dead with each relic, light and heavy.",
    "look": "The element kits' impacts on each hit and their novas or pillars on each heavy.",
@@ -789,7 +789,7 @@
    "id": "sm_portal",
    "sys": "summons",
    "t": "Summons come out of the portal",
-   "st": "built",
+   "st": "ready",
    "what": "Every summon of yours steps out of Skyrim's conjuring portal: the portal opens under it the moment it appears, for 2 s.",
    "how": "Cast your summons (and at the cap, the one called up in its place).",
    "look": "The purple conjuring portal under each summon as it comes.",
@@ -1955,7 +1955,7 @@
    "id": "pz_bo3",
    "sys": "altars",
    "t": "A BO3-style puzzle for each city",
-   "st": "built",
+   "st": "ready",
    "what": "Your picks and answers: ten optional puzzles, 10,000 Cursed Essence each, once a game. Each wakes when you come near a found city's Echo Altar, its task in the tracker (no pop-ups): Riverwood's soul chests (15 kills each), Whiterun's sap (three carries), Solitude's seven ravens, Windhelm's flame (carry it, hold the altar 60 s), Markarth's pylons and lifts, Riften's five skulls (seen only under your aim), Falkreath's graves (they light in turn - your answer), Morthal's lily pads, Dawnstar's six candles, Winterhold's crystals. Their pieces stand round each altar - their places are a first guess and may want moving once you've walked them.",
    "how": "Walk to a city you've found and go near its Echo Altar; follow the tracker's line.",
    "look": "The pieces round the altar; 10,000 essence when it's solved.",
@@ -2054,7 +2054,7 @@
    "id": "ui_inv3",
    "sys": "hud",
    "t": "The inventory's model centred and moving",
-   "st": "built",
+   "st": "ready",
    "what": "Your note and answer: the model centred, and its look moving on it. The item's own model now turns about its middle, not its grip, and a weapon of ours wears its look on it (a class weapon as you hold it, at its tier).",
    "how": "Open the inventory on a weapon of ours, a Tablet weapon and one of Skyrim's.",
    "look": "The model centred in its space; ours glowing with their look.",
@@ -2076,7 +2076,7 @@
    "id": "ui_tab3",
    "sys": "hud",
    "t": "Animated category icons",
-   "st": "built",
+   "st": "ready",
    "what": "Your note: the Tab menu's signs are alive - Skills' bars rising in turn, the Items pack swaying with a coin flashing out, the Map's route drawing itself under a swinging needle, and Magic an arcane circle turning round a living flame with sparks orbiting it. (The workshop's mock now shows the game's four: Skills, Items, Map, Magic.)",
    "how": "Press Tab and look at each medallion; hover each.",
    "look": "Each sign moving; Magic the richest.",
@@ -2087,7 +2087,7 @@
    "id": "cw_livingflame",
    "sys": "classes",
    "t": "The Alchemist: one living flame, Tier II to Legendary",
-   "st": "built",
+   "st": "ready",
    "what": "Your note: \"The flame look should be one living flame on the blade and tier 2-legendary look the same. Legendary should look the most expressive.\" Shadowflame is now one row of Skyrim's filmed flames packed so close along the blade they burn as one sheet; Tier II, III and Legendary show that same flame, and Legendary burns it twice over, brighter. In the doc the flames share one field of fire, so they move as one.",
    "how": "The scythe at Tier II, III and Legendary.",
    "look": "One violet flame along the whole blade; at Legendary, bigger and brighter.",
@@ -2109,7 +2109,7 @@
    "id": "cw_sselements",
    "sys": "classes",
    "t": "The Spellsword: its look in each element, a clear ladder",
-   "st": "built",
+   "st": "ready",
    "what": "Your note: \"The look from base-legendary [too] similar and the spellsword should have a different look depending on what element the spell on the other hand is.\" The rapier already changes its look by the spell in your other hand - the workshop now shows each (No spell, Fire, Frost, Shock, Sun, Arcane) with its own buttons. Every element is a ladder: Tier I its skin, Tier II a bright line along the edge, Tier III the element itself (one living flame for fire, ice needles and frost for frost, crawling lightning for shock, sunfire and rays for sun, wisps for arcane), Legendary its second look laid over. Your picks are now kept per element.",
    "how": "The rapier with a fire, a frost and a shock spell in your other hand, at each tier.",
    "look": "Each element plainly its own; each tier plainly more than the last.",
@@ -2131,7 +2131,7 @@
    "id": "ui_bars_a",
    "sys": "hud",
    "t": "The stat bars: A, Tempered",
-   "st": "built",
+   "st": "ready",
    "what": "Your pick. Your bars finished more finely: the iron shaded with a fine inner rim; a glow, a bevel and a bright leading edge on each bar; magicka and stamina show their numbers while they're down; bronze diamonds where the bars meet; a keystone at the top of the rim, frost-bright when your shout is ready.",
    "how": "Take a hit, cast, sprint and shout.",
    "look": "The numbers on magicka and stamina appear only while they're down; the keystone lights when the shout comes back.",
@@ -2142,7 +2142,7 @@
    "id": "ui_compass5",
    "sys": "hud",
    "t": "The Echo Altars and the Tablet on the compass once found",
-   "st": "built",
+   "st": "ready",
    "what": "Your answer: they show only once their city is discovered, like every other map icon.",
    "how": "Start a new game and look at the compass before and after finding a city.",
    "look": "No altar or Tablet on the compass until its city is found.",
@@ -2153,7 +2153,7 @@
    "id": "cw_oneflame",
    "sys": "classes",
    "t": "One flame over the whole blade, flowing to the tip",
-   "st": "built",
+   "st": "ready",
    "what": "Your note on the Alchemist, the Summoner and the Spellsword's fire: \"one flame covering the whole blade moving towards the blades tip. It should not be a bunch of different fire pieces.\" Each is now one sheet of fire standing out of the whole edge - fanned round it so it's a flame from every side - its tongues flowing tipward end to end, the steel burning faintly under it. The scythe's Legendary burns it twice over.",
    "how": "The scythe, the quarterstaff (Legendary) and the rapier with a fire spell, at each tier.",
    "look": "One flame along the whole edge, flowing toward the tip - no separate pieces.",
@@ -2164,7 +2164,7 @@
    "id": "cw_wandtip",
    "sys": "classes",
    "t": "The Carian Wand: one mist, brighter each tier, a glowing tip",
-   "st": "built",
+   "st": "ready",
    "what": "Your note: \"one flame covering the whole blade moving towards the blades tip and gets brighter through the tiers remember to add the glowing tip on this new wand model that pulses lightly each cast with the cast sound effect.\" Glintstone Mist now wraps the whole wand, flowing to its tip; the wand wears all of it from Tier I and grows brighter each tier; a glowing star sits on the tip and swells with each cast, as the cast sounds.",
    "how": "Cast with the wand at each tier.",
    "look": "A purple mist wrapping the wand, brighter each tier; the tip's star pulsing with each cast.",
@@ -2175,7 +2175,7 @@
    "id": "cw_ssbolt",
    "sys": "classes",
    "t": "The Spellsword: one bolt hilt to tip, a holy glow that grows",
-   "st": "built",
+   "st": "ready",
    "what": "Your notes: shock \"real lightning moving from the hilt to the blade tip as one piece\"; sun \"a holy glow that grows through the tiers\". Storm-Bound is now one bolt the length of the blade, crackling; Sun-Bound is a holy golden glow - no flames - growing each tier. Your per-element picks are in: Arcane wears Mana Edge with Arcane-Bound over it at Legendary.",
    "how": "The rapier with a shock, a sun and an arcane spell in your other hand, at each tier.",
    "look": "One bolt down the blade; a golden glow growing; arcane beads along the edge.",
@@ -2186,7 +2186,7 @@
    "id": "cw_wandthin",
    "sys": "classes",
    "t": "The Carian Wand's mist thinner",
-   "st": "built",
+   "st": "ready",
    "what": "Your note: \"Looks fantastic but make the effect thinner so it aligns with the wand shape better.\" The mist now hugs the wand, half as wide.",
    "how": "Draw the wand at each tier.",
    "look": "The mist close round the wand, following its shape.",
@@ -2197,7 +2197,7 @@
    "id": "wd_docpicks",
    "sys": "wonders",
    "t": "The Soulcaller, the Dragon Slayer and the Mutagen Staff as the doc has them",
-   "st": "built",
+   "st": "ready",
    "what": "Your answers (Nov 29 evening): the doc had saved new picks for three wonders that never reached the game. Now the game matches: the Soulcaller's Staff in Conjurer's Runes with Soul Wisps; the Dragon Slayer in Golden Mist with Sovngarde Light; the Mutagen Staff's strike is Acid Splash - each strike splashes acid off its head over the dead in front of you (it was Mutating Strike).",
    "how": "Draw the Soulcaller and the Dragon Slayer (the Tester's Kit); strike the dead with the Mutagen Staff.",
    "look": "Runes and wisps on the Soulcaller's head; a golden mist and light on the Slayer; an acid burst and pool in front of you with each Mutagen strike.",
@@ -2208,7 +2208,7 @@
    "id": "tb_moves4",
    "sys": "tablet",
    "t": "Your move picks for eight more Tablet weapons",
-   "st": "built",
+   "st": "ready",
    "what": "The doc showed these as your picks but the game still did the old ones; now built: Voice of the Mountain - Gale Hammer (each hit's gust pushes the dead behind back too); Chaurus Fang - Paralytic Bite (three bites on one paralyse it 2 s) and Hunter's Spit (a glob 10 m ahead bursts into a venom pool for 6 s); Mace of the Bound - Oblivion Gate (a gate tears open ahead, pulls the dead in for 2 s, snaps shut in fire); Grasp of Apocrypha - Lurker's Arm (every fifth cast one giant tentacle sweeps the front, knocking all down); Spriggan's Heartroot - Spriggan's Grove (6 s of growth round you: you heal, the dead slow); Lil' Atronach - Last Blast (it bursts in fire when done); the Egg Sac - Cocoon (the dead that die webbed burst into more spiderlings; no more double damage). Every Tablet weapon now does what the doc marks (in the game).",
    "how": "The Tester's Kit: each of the eight, its light and heavy (the Atronach and the Egg Sac thrown).",
    "look": "Each as its card in Weapons > Tablet lineup describes.",
@@ -2219,7 +2219,7 @@
    "id": "tb_models",
    "sys": "tablet",
    "t": "Our own models for the new Tablet weapons",
-   "st": "built",
+   "st": "ready",
    "what": "All ten added weapons on our own models with 4K textures: Voice of the Mountain (a Word Wall stone head), Soulrender (a cracked black soul gem in Daedric prongs), Chaurus Fang (a Falmer blade with fang teeth), Mace of the Bound (a spiked Daedric cage and horns), Giant's Toe Club (a trunk with a mammoth toe lashed on), Spriggan's Heartroot (three twisted roots and a knot), the Sweetroll (with a lit, sparking fuse), Lil' Atronach (a petty soul gem with a flame in it), the Egg Sac (frostbite eggs in webbing). Only the Legendary ones wear a look. The Ward-Shield is in the doc; the game keeps Skyrim's Blades shield until I check how ours sits on your arm.",
    "how": "Roll the Tablet (or the Tester's Kit) for each; draw it, look at it in first and third person and in the inventory.",
    "look": "Our models in the hand, each wearing its look.",
@@ -2252,7 +2252,7 @@
    "id": "kt_2k",
    "sys": "world",
    "t": "A 2K option for the effects",
-   "st": "built",
+   "st": "ready",
    "what": "The MCM's Effects page: \"2K effects\" - the baked spell and ability effects from 2K textures instead of 4K, lighter on weaker PCs.",
    "how": "MCM > Effects > 2K effects on, then use a move with a nova or pillar.",
    "look": "The same effects, a little softer.",
@@ -2274,7 +2274,7 @@
    "id": "rl_looks2",
    "sys": "relics",
    "t": "The relics' looks, subtle",
-   "st": "built",
+   "st": "ready",
    "what": "Your notes: the Mistblade only mist (no hilt sparks, no circling light); the Windcutter only wind; the Glacier Greatsword a calm ice; the Storm Blade the Spellsword's lightning; Rahgot's knife a green poison mist; the Grief Blade a subtle red aura; the Sealbreaker green runes glowing slightly; the Nightcaller's Scythe light blue and grey with slow drifting particles; the Arcane Maul a subtle blue arcane aura. The Keyhammer as it was (you said it looks right).",
    "how": "The Tester's Kit: draw each relic.",
    "look": "Each as its card in Weapons > Dragon Priest relics shows.",
@@ -2296,7 +2296,7 @@
    "id": "tb_legendlook",
    "sys": "tablet",
    "t": "Only the Legendary Tablet weapons wear a look",
-   "st": "built",
+   "st": "ready",
    "what": "Your note: the Voice of the Mountain and the Soulrender (the Legendary two) wear their animated look; every Rare and Epic weapon, new and old, is just its model - the Gravebell's dust, the Eclipse's sun and moon glow, the Lanternwick's halo, the Mace of the Bound's heat and the Heartroot's glowing heart taken off too. (The Lanternwick's candle and the Sweetroll's fuse stay: they are the thing itself.)",
    "how": "Roll the Tablet (or the Tester's Kit) and draw a Rare, an Epic and a Legendary weapon.",
    "look": "Only the Legendary one moves; the others are still models.",
@@ -2307,7 +2307,7 @@
    "id": "tb_lookpicks",
    "sys": "tablet",
    "t": "Your looks for the Legendary two",
-   "st": "built",
+   "st": "ready",
    "what": "Your picks in the doc: the Voice of the Mountain in Mountain Wind, the Soulrender in Soul Mist. Your other picks (Chaurus Fang, Giant's Toe Club, Mace of the Bound, the Sweetroll) are kept: they would be worn if one became Legendary.",
    "how": "Draw the Voice of the Mountain and the Soulrender.",
    "look": "Wind round the hammer's head; a soul mist on the Soulrender's gem.",
@@ -2318,7 +2318,7 @@
    "id": "tb_sparks",
    "sys": "tablet",
    "t": "The Sweetroll's fuse throws sparks",
-   "st": "built",
+   "st": "ready",
    "what": "Your note: the Sweetroll remade - a baked bun with a glossy cracked glaze - and its fuse tip glowing and throwing sparks.",
    "how": "Roll the Sweetroll and draw it.",
    "look": "Sparks spitting off the lit fuse, a glow at its tip.",
@@ -2329,7 +2329,7 @@
    "id": "tb_metal",
    "sys": "tablet",
    "t": "The Tablet's metal shines like Skyrim's",
-   "st": "built",
+   "st": "ready",
    "what": "Step one of \"4K realistic\": every metal on our Tablet models (the Gravebell, Lanternwick, Eclipse, Voice of the Mountain, Soulrender, Mace of the Bound, Chaurus Fang) now reflects through Skyrim's own steel shine, polished edges bright, grime and rust dull, bronze warm and steel cold.",
    "how": "Draw them in daylight and turn them.",
    "look": "Metal that catches the light as Skyrim's own weapons do.",
@@ -2340,7 +2340,7 @@
    "id": "tb_chaurus2",
    "sys": "tablet",
    "t": "Chaurus Fang without the ovals",
-   "st": "built",
+   "st": "ready",
    "what": "Your note: the chitin ovals down the side of the blade taken off.",
    "how": "Draw the Chaurus Fang.",
    "look": "A plain curved blade with its fang teeth.",
@@ -2362,7 +2362,7 @@
    "id": "tb_photoreal",
    "sys": "tablet",
    "t": "Our own textures remade photo-real",
-   "st": "built",
+   "st": "ready",
    "what": "Your answer \"Both\": the models with no Skyrim original remade photo-real - the Gravebell's bronze greening in its recesses, the Lanternwick's and Heartroot's real wood grain, the Eclipse's worked gold and dark steel, iron with rust in its pits, woven cloth, grained leather, the Egg Sac's veined eggs; their metals' shine rebuilt to match. (The Sweetroll was remade first.) Lil' Atronach is a soul gem and stays one.",
    "how": "Draw the Gravebell, Lanternwick, Eclipse, Heartroot and the Egg Sac.",
    "look": "Worn, real surfaces instead of flat colour.",
@@ -2384,7 +2384,7 @@
    "id": "tb_apolook",
    "sys": "tablet",
    "t": "The Grasp of Apocrypha: its model and its mist on your hand",
-   "st": "built",
+   "st": "ready",
    "what": "Your answer \"Both\": in the Magic menu the black book in Green Mist (your look pick); and while it's readied, the same Green Mist curling round your casting hand.",
    "how": "Roll the Grasp of Apocrypha; open the Magic menu on it; ready it.",
    "look": "The book in mist in the menu; green mist round your hand.",
@@ -2395,7 +2395,7 @@
    "id": "sp_models",
    "sys": "classes",
    "t": "Every spell its own animated model in the Magic menu",
-   "st": "built",
+   "st": "ready",
    "what": "Your note and picks: as Skyrim's Fire Bolt shows its flaming ball, every spell the Echo Altar gives - Skyrim's, Mysticism's, Apocalypse's and ours - shows its own animated model in the Magic menu, one per ladder (your pick), each rung bigger and fiercer: a fireball with flames rushing off a boiling core, a frost orb in drifting mist, a plasma orb crackling with arcs, a sun with a turning corona, an arcane spiral; a ring of the element for the Walls, a turning storm for the Storms; a blade of the element for the Spellsword's spells; a soul orb in its family's colour for every conjuration (your pick); the Tester's Kit a gold orb.",
    "how": "Open the Magic menu and pick a spell of each class; turn it; look at a rung 1 and a Legendary one.",
    "look": "Each spell's model playing as Weapons > Spell models shows it.",
@@ -3793,6 +3793,7 @@
   }
  ],
  "installs": {
+  "5dc5afa": "2026-11-30 01:15",
   "f33bb91": "2026-11-29 04:32",
   "d027ec3": "2026-11-29 02:25",
   "75c6d96": "2026-11-29 00:05",
@@ -28691,6 +28692,98 @@
      ],
      "mirror": false
     }
+   ]
+  },
+  "_atlas": {
+   "orb_fire": [
+    0,
+    0,
+    1280,
+    640
+   ],
+   "orb_frost": [
+    0,
+    640,
+    1280,
+    640
+   ],
+   "orb_shock": [
+    0,
+    1280,
+    1280,
+    640
+   ],
+   "orb_sun": [
+    0,
+    1920,
+    1280,
+    640
+   ],
+   "orb_arcane": [
+    0,
+    2560,
+    1280,
+    640
+   ],
+   "orb_soul": [
+    0,
+    3200,
+    1280,
+    640
+   ],
+   "rise_fire": [
+    0,
+    3840,
+    1280,
+    640
+   ],
+   "rise_frost": [
+    0,
+    4480,
+    1280,
+    640
+   ],
+   "rise_shock": [
+    0,
+    5120,
+    1280,
+    640
+   ],
+   "rise_sun": [
+    0,
+    5760,
+    1280,
+    640
+   ],
+   "rise_arcane": [
+    0,
+    6400,
+    1280,
+    640
+   ],
+   "vortex": [
+    0,
+    7040,
+    1280,
+    640
+   ],
+   "gauntlet_fx_glow": [
+    0,
+    7680,
+    256,
+    256
+   ],
+   "gauntlet_fx_motes": [
+    256,
+    7680,
+    256,
+    256
+   ],
+   "gauntlet_fx_swirl": [
+    512,
+    7680,
+    256,
+    256
    ]
   }
  },

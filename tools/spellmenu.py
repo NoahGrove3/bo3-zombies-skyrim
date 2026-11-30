@@ -422,21 +422,31 @@ def models():
 
 
 def doc():
-    """the doc's copies: each flipbook small (jpg) and the shared glow, motes and swirl, with every model's layers (specs.json) -
-    build/preview/live/spellmenu, which the workshop's build copies (docs/workshop/v2/app.js draws them)"""
-    out = ROOT / 'build' / 'preview' / 'live' / 'spellmenu'
+    """the doc's copy: every flipbook small and the shared glow, motes and swirl on one sheet (the artifact holds few files),
+    with where each sits, and every model's layers - build/preview/live/spellmenu.jpg and docs/workshop/v2/spellmodels.json
+    (docs/workshop/v2/app.js draws them)"""
+    out = ROOT / 'build' / 'preview' / 'live'
     out.mkdir(parents=True, exist_ok=True)
-    for nm, (_, cell) in ATLASES.items():
-        im = Image.open(TEX / f'{nm}.dds').convert('RGB')
-        im.resize((COLS * 160, ROWS * 160), Image.LANCZOS).save(out / f'{nm}.jpg', quality=86)
+    parts = []
+    for nm in ATLASES:
+        parts.append((nm, Image.open(TEX / f'{nm}.dds').convert('RGB').resize((COLS * 160, ROWS * 160), Image.LANCZOS)))
+    small = []
     for k, path in (('glow', GLOW), ('motes', MOTES), ('swirl', SWIRL)):
         a = np.asarray(Image.open(ROOT / 'assets' / 'fx' / 'Textures' / path.replace('\\', '/')).convert('RGBA'), np.float32) / 255
         pm = a[..., :3] * a[..., 3:4]   # (the game adds colour times alpha: the doc's copy carries that)
-        Image.fromarray((pm * 255).astype(np.uint8)).resize((256, 256), Image.LANCZOS).save(out / f'{k}.jpg', quality=88)
+        small.append((k, Image.fromarray((pm * 255).astype(np.uint8)).resize((256, 256), Image.LANCZOS)))
+    W = COLS * 160; H = len(parts) * ROWS * 160 + 256
+    sheet = Image.new('RGB', (W, H)); rects = {}
+    y = 0
+    for nm, im in parts:
+        sheet.paste(im, (0, y)); rects[nm] = [0, y, im.size[0], im.size[1]]; y += im.size[1]
+    for i, (k, im) in enumerate(small):
+        sheet.paste(im, (i * 256, y)); rects['gauntlet_fx_' + k] = [i * 256, y, 256, 256]
+    sheet.save(out / 'spellmenu.jpg', quality=86)
     specs = json.loads((WORK / 'specs.json').read_text())
-    (out / 'specs.json').write_text(json.dumps(specs))
+    specs['_atlas'] = rects
     (ROOT / 'docs' / 'workshop' / 'v2' / 'spellmodels.json').write_text(json.dumps(specs, indent=0))   # (the doc's data: data.py reads it)
-    print('doc copies ->', out)
+    print('doc copy ->', out / 'spellmenu.jpg', sheet.size)
 
 
 if __name__ == '__main__':

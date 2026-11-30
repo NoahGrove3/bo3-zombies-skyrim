@@ -737,18 +737,15 @@ function paintRelics() {
 // ================================================================ (Noah, Nov 29) every spell's own animated model in the Magic menu
 // (tools/spellmenu.py): the same layers the game draws - flipbook cards, motes drifting round, a wall of the element, a blade of
 // it - put together here face-on (the game's turn in the menu, the doc's still), each rung bigger than the last
-const SPIMG = {}, SPTINT = {};
-function spImg(t) {
-  const n = t.replace(/^gauntlet_fx_/, '');
-  if (!SPIMG[n]) { const im = new Image(); im.src = `live/spellmenu/${n}.jpg`; SPIMG[n] = im; }
-  return SPIMG[n];
-}
+let SPSHEET = null; const SPTINT = {};
 function spTinted(t, col) {
-  const key = t + '|' + col.join(','), im = spImg(t);
-  if (!im.complete || !im.naturalWidth) return null;
+  const key = t + '|' + col.join(','), R = ((D.spellmodels || {})._atlas || {})[t];
+  if (!R) return null;
+  if (!SPSHEET) { SPSHEET = new Image(); SPSHEET.src = 'live/spellmenu.jpg'; }
+  if (!SPSHEET.complete || !SPSHEET.naturalWidth) return null;
   if (SPTINT[key]) return SPTINT[key];
-  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
-  const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  const c = document.createElement('canvas'); c.width = R[2]; c.height = R[3];
+  const g = c.getContext('2d'); g.drawImage(SPSHEET, R[0], R[1], R[2], R[3], 0, 0, R[2], R[3]);
   if (col.some(v => v !== 1)) { g.globalCompositeOperation = 'multiply'; g.fillStyle = `rgb(${col.map(v => Math.round(Math.min(1, v) * 255)).join(',')})`; g.fillRect(0, 0, c.width, c.height); }
   return (SPTINT[key] = c);
 }
