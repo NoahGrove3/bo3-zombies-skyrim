@@ -1851,6 +1851,40 @@ RELIC_FX = {'vahlok': ('the spirit kit\'s impact', 'a pillar of spirit'), 'nahkr
             'morokei': ('the arcane kit\'s impact', 'an arcane nova')}
 for _r in RELICS: _r['fx'] = RELIC_FX.get(_r['id'], ('', ''))
 
+# ================================================================================================ (Noah, Nov 29, 22:39: "For the new and existing
+# tablet weapons I want only the legendary weapons to have an animated look the other rarity weapons should just be the model. The models
+# need to be 4k hyper realistic textures so they look like real Skyrim weapons. And for the cake bomb make that look have sparks on its
+# fuse." - textures: "Both"; and his doc notes and look picks of 22:34-22:37)
+NB14 = '2f4f0d4'   # (with 32081f1)
+SYSTEMS_CHECKED = NB14
+F('tb_legendlook', 'tablet', 'Only the Legendary Tablet weapons wear a look', 'ready', 'Your note: the Voice of the Mountain and the Soulrender (the Legendary two) wear their animated look; every Rare and Epic weapon, new and old, is just its model - the Gravebell\'s dust, the Eclipse\'s sun and moon glow, the Lanternwick\'s halo, the Mace of the Bound\'s heat and the Heartroot\'s glowing heart taken off too. (The Lanternwick\'s candle and the Sweetroll\'s fuse stay: they are the thing itself.)',
+  how='Roll the Tablet (or the Tester\'s Kit) and draw a Rare, an Epic and a Legendary weapon.', look='Only the Legendary one moves; the others are still models.', since='32081f1')
+F('tb_lookpicks', 'tablet', 'Your looks for the Legendary two', 'ready', 'Your picks in the doc: the Voice of the Mountain in Mountain Wind, the Soulrender in Soul Mist. Your other picks (Chaurus Fang, Giant\'s Toe Club, Mace of the Bound, the Sweetroll) are kept: they would be worn if one became Legendary.',
+  how='Draw the Voice of the Mountain and the Soulrender.', look='Wind round the hammer\'s head; a soul mist on the Soulrender\'s gem.', since=NB14)
+F('tb_sparks', 'tablet', 'The Sweetroll\'s fuse throws sparks', 'ready', 'Your note: the Sweetroll remade - a baked bun with a glossy cracked glaze - and its fuse tip glowing and throwing sparks.',
+  how='Roll the Sweetroll and draw it.', look='Sparks spitting off the lit fuse, a glow at its tip.', since='32081f1')
+F('tb_metal', 'tablet', 'The Tablet\'s metal shines like Skyrim\'s', 'ready', 'Step one of "4K realistic": every metal on our Tablet models (the Gravebell, Lanternwick, Eclipse, Voice of the Mountain, Soulrender, Mace of the Bound, Chaurus Fang) now reflects through Skyrim\'s own steel shine, polished edges bright, grime and rust dull, bronze warm and steel cold.',
+  how='Draw them in daylight and turn them.', look='Metal that catches the light as Skyrim\'s own weapons do.', since='32081f1')
+F('tb_chaurus2', 'tablet', 'Chaurus Fang without the ovals', 'ready', 'Your note: the chitin ovals down the side of the blade taken off.', how='Draw the Chaurus Fang.', look='A plain curved blade with its fang teeth.', since=NB14)
+F('tb_skyrimtex', 'tablet', 'Skyrim\'s own textures, 4K, on the weapons made from Skyrim\'s', 'building', 'Your answer "Both": the Voice of the Mountain (Nordic), the Soulrender and the Mace of the Bound (Daedric), the Chaurus Fang (Falmer) and the Ward-Shield (Blades) in Skyrim\'s own materials from your install, sharpened to 4K - built on your PC only (Skyrim\'s files never go in the repo). Needs your PC linked: it wasn\'t tonight.')
+F('tb_photoreal', 'tablet', 'Our own textures remade photo-real', 'building', 'Your answer "Both": the models with no Skyrim original remade photo-real. Done: the Sweetroll. Next: the Lanternwick, the Eclipse, the Heartroot, the Egg Sac, Lil\' Atronach, the Gravebell.')
+F('tb_giantclub', 'tablet', 'The Giant\'s Toe Club as Skyrim\'s own giant club', 'building', 'Your note: "This model should be the actual giants club from the Skyrim game". It will point at Skyrim\'s own club in your install (nothing of it copied); I need your PC linked to find its exact file. Until then it is our club.')
+F('tb_apolook', 'tablet', 'The Grasp of Apocrypha\'s look in your hand', 'idea', 'It is Legendary and you picked Green Mist, but the book is a spell in the game, and spells don\'t wear weapon looks: it needs the look built as the spell\'s hand effect.')
+U('tb_models', what='All ten added weapons on our own models with 4K textures: Voice of the Mountain (a Word Wall stone head), Soulrender (a cracked black soul gem in Daedric prongs), Chaurus Fang (a Falmer blade with fang teeth), Mace of the Bound (a spiked Daedric cage and horns), Giant\'s Toe Club (a trunk with a mammoth toe lashed on), Spriggan\'s Heartroot (three twisted roots and a knot), the Sweetroll (with a lit, sparking fuse), Lil\' Atronach (a petty soul gem with a flame in it), the Egg Sac (frostbite eggs in webbing). Only the Legendary ones wear a look. The Ward-Shield is in the doc; the game keeps Skyrim\'s Blades shield until I check how ours sits on your arm.')
+WAITING = [
+    dict(tab='now', sub='decisions', where='Now > Decisions', what='The animation test', about='When you\'re home: draw a bow in first person and jump - tell me if the jump is slow and smooth.'),
+    dict(tab='weapons', sub='tablet', where='Weapons > Tablet lineup', what='The Tablet weapons as they are now', about='Only the Legendary wear a look; the Chaurus Fang without its ovals; the Sweetroll\'s sparking fuse. Notes go in each box.'),
+    dict(tab='systems', sub='', where='Systems > Being built', what='Link your PC when you\'re home', about='Skyrim\'s own 4K textures and the giant\'s club come from your install, so they need your PC linked (open this chat in the Claude desktop app).'),
+]
+DECIDED += [dict(when='2026-11-29', sys='tablet', q='The 4K realistic textures: Skyrim\'s own materials, our own remade photo-real, or both?', pick='Both - Skyrim\'s own (from your install, never committed) for the weapons made from Skyrim\'s; ours photo-real for the rest', where='chat', done='Started in 32081f1 (the Sweetroll, the metal shine); Skyrim\'s own need your PC linked.')]
+LATEST = dict(build=NB14, when='Nov 29, late night', title='Only the Legendary Tablet weapons wear a look; the Sweetroll\'s sparking fuse', changes=[
+    'Every Rare and Epic Tablet weapon, new and old, is just its model now; the Voice of the Mountain and the Soulrender (Legendary) wear your picks, Mountain Wind and Soul Mist.',
+    'The Sweetroll remade: a baked bun, a glossy cracked glaze, a fuse that glows and throws sparks (in the game and in the doc).',
+    'The metal on our Tablet models now shines through Skyrim\'s own reflections - step one of the 4K realistic look.',
+    'The Chaurus Fang without the ovals down its blade.',
+    'Skyrim\'s own 4K textures and the giant\'s own club need your PC linked - they come from your install.',
+])
+
 def main():
     class_looks()
     wonder_looks()

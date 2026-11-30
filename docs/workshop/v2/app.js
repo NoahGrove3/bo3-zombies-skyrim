@@ -951,11 +951,12 @@ const rarOf = id => ((DB.get('tabrar', 'all') || {})[id]) || D.rarity[id] || 'ra
 function drawTablet() {
   clearViews();
   const box = $('#wbody');
-  const tl = id => (D.tablooks || {})[id];
-  const newCard = w => { const k = D.kits.find(x => x.id === w.el), r = D.rarity[w.id] || 'rare'; return `<article class="wcard tnew" data-tn="${w.id}" style="--c:${k ? k.col : '#888'}">${tl(w.id) ? `<canvas aria-label="${esc(w.name)}, our own model, turning"></canvas>` : ''}<div class="tnhead"><span class="dot" style="background:${k ? k.col : '#888'}"></span><span class="lbl">${esc(k ? k.name : w.el)} &middot; ${esc(w.kind)}</span><span class="rar" style="--r:${RCOL[r]}">${RNAME[r]}</span></div><div class="wb"><h4>${esc(w.name)}</h4>
+  // (Noah, Nov 29 night: "only the legendary weapons to have an animated look the other rarity weapons should just be the model")
+  const tl = id => rarOf(id) === 'legendary' ? (D.tablooks || {})[id] : null;
+  const newCard = w => { const k = D.kits.find(x => x.id === w.el), r = D.rarity[w.id] || 'rare'; return `<article class="wcard tnew" data-tn="${w.id}" style="--c:${k ? k.col : '#888'}">${(D.tablooks || {})[w.id] ? `<canvas aria-label="${esc(w.name)}, our own model, turning"></canvas>` : ''}<div class="tnhead"><span class="dot" style="background:${k ? k.col : '#888'}"></span><span class="lbl">${esc(k ? k.name : w.el)} &middot; ${esc(w.kind)}</span><span class="rar" style="--r:${RCOL[r]}">${RNAME[r]}</span></div><div class="wb"><h4>${esc(w.name)}</h4>
 <p><b>Light:</b> ${esc(w.light)}</p>${w.heavy && w.heavy !== '-' ? `<p><b>Heavy:</b> ${esc(w.heavy)}</p>` : ''}<p><b>Special:</b> ${esc(w.special)}</p>
 <p class="muted" style="font-size:12.5px">Made from: ${esc(w.base)}. BO3: ${esc(w.bo3)}.</p>
-${tl(w.id) ? `<div class="chips tlk" aria-label="Its look">${tl(w.id).map(l => `<button class="chip" data-tlk="${l.id}" title="${esc(l.desc)}" aria-pressed="false">${esc(l.name)}</button>`).join('')}</div><p class="muted tlkd" style="font-size:12.5px"></p>` : ''}
+${!tl(w.id) && (D.tablooks || {})[w.id] ? `<p class="muted" style="font-size:12.5px">${RNAME[rarOf(w.id)]}: just the model, no animated look (only the Legendary wear one).</p>` : ''}${tl(w.id) ? `<div class="chips tlk" aria-label="Its look">${tl(w.id).map(l => `<button class="chip" data-tlk="${l.id}" title="${esc(l.desc)}" aria-pressed="false">${esc(l.name)}</button>`).join('')}</div><p class="muted tlkd" style="font-size:12.5px"></p>${w.id === 'apocrypha' ? '<p class="muted" style="font-size:12.5px">The book is a spell in the game: its look shows here but isn\'t worn in your hand yet (in your ideas).</p>' : ''}` : ''}
 <div class="row"><button class="btn pass" data-tnc="add" aria-pressed="false">Add it</button><button class="btn skip" data-tnc="maybe" aria-pressed="false">Maybe</button><button class="btn fail" data-tnc="no" aria-pressed="false">No</button></div>
 <textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(w.name)}"></textarea><span class="saved"></span></div></article>`; };
   const allNew = [...D.tabnew, ...D.tabnew2.filter(w => !D.tabnew.some(x => x.id === w.id))], chNew = w => (DB.get('tabnew', w.id) || {}).choice;
@@ -973,7 +974,7 @@ ${tl(w.id) ? `<div class="chips tlk" aria-label="Its look">${tl(w.id).map(l => `
 ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div class="wgrid">${openNew.map(newCard).join('')}</div>` : ''}
 <div class="status-line" id="tnsum"></div>
 <h3 class="sub">${openNew.length ? 4 : 3}. The new weapons you added (${addedNew.length})</h3>
-<p class="hint">Each in the game now, on our own model. Pick its look under it (the first is what it wears until you pick); drag to turn. The ones you said no to are gone from the doc.</p>
+<p class="hint">Each in the game now, on our own model. Only the Legendary ones wear an animated look - pick it under them (the first is worn until you pick); the Rare and Epic are just the model. Drag to turn. The ones you said no to are gone from the doc.</p>
 <div class="wgrid">${addedNew.map(newCard).join('')}</div>
 <h3 class="sub">${openNew.length ? 5 : 4}. Today's weapons you kept (${keptOld.length})</h3>
 <p class="hint">The ${D.tablet.length - keptOld.length} you cut are gone from the doc and leave the Tablet in the next build.</p>
@@ -982,8 +983,8 @@ ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div clas
 <textarea rows="1" placeholder="Why, or what to change (optional)" aria-label="Note on ${esc(w.name)}"></textarea><span class="saved"></span></div></article>`).join('')}</div>
 <div id="tabmv"></div>
 <h3 class="sub">Your own ideas</h3><div data-tb="_ideas"><textarea rows="3" placeholder="Any weapon you'd like in the Tablet: what it is and what it does" aria-label="Ideas for new Tablet weapons"></textarea><span class="saved"></span></div>`;
-  $$('.wcard[data-tb]', box).forEach(a => { const w = D.tablet.find(x => x.id === a.dataset.tb); if (w.key) view3d($('canvas', a), w.key, { gain: 0.8 }); });
-  $$('.wcard[data-tn]', box).forEach(a => { const c = $('canvas', a); if (c) a.__v = view3d(c, 'tab_' + a.dataset.tn, { look: (DB.get('tabnew', a.dataset.tn) || {}).look || 'o1', spin: true }); });
+  $$('.wcard[data-tb]', box).forEach(a => { const w = D.tablet.find(x => x.id === a.dataset.tb); if (w.key) view3d($('canvas', a), w.key, rarOf(w.id) === 'legendary' ? { gain: 0.8 } : { bare: true, vol: false }); });
+  $$('.wcard[data-tn]', box).forEach(a => { const c = $('canvas', a); if (c) a.__v = view3d(c, 'tab_' + a.dataset.tn, rarOf(a.dataset.tn) === 'legendary' ? { look: (DB.get('tabnew', a.dataset.tn) || {}).look || 'o1', spin: true } : { bare: true, vol: false, spin: true }); });
   drawTabMoves();
   if (GL.ok) $$('.wcard[data-roll]', box).forEach(a => { const v = rollView($('canvas', a), a.dataset.roll, tabLineup().map(w => ({ key: 'tab_' + w.id, rar: rarOf(w.id) }))); v.setRarity(rollRar); VIEWS.push(v); a.__v = v; });
   box.onclick = async e => {

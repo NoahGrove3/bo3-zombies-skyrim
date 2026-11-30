@@ -4,6 +4,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 function hexrgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255); }
 const COLS = {"white": "#eaf1ff", "blue": "#4f8bff", "iceblue": "#8fd8ff", "orange": "#ff7a1f", "red": "#e0262b", "green": "#48d058", "poison": "#9be03a", "drain": "#6e5bff", "purple": "#a54bff", "moon": "#c9d4e8", "fear": "#c0182a", "gold": "#ffc54a", "ss_none": "#ff4a32", "arcane": "#a8c4ff", "shockv": "#9f8cff", "shadow": "#9a3bff", "carian": "#4682ff"};
 const SCYTHES = ['priest_vokun', 'tab_silverscythe', 'tab_bonereaper', 'tab_wyrmtooth', 'tab_bloodmoon', 'cls_forsworn_alch', 'cls_falmer_alch', 'cls_dwarven_alch', 'cls_dragonpriest_alch'];
+const MODEL_SPARKS = { tab_sweetroll: [-0.05, 13.0, -0.24] };   // (Nov 29 night: the Sweetroll's lit fuse - its tip, in the model's own space)
 // ================================================================ the renderer: one WebGL context drawing every live view in turn
 const GL = (function () {
   const W = 720, H = 360;
@@ -282,6 +283,7 @@ function weaponView(cv, onInfo) {
   v.tick = t => {
     if (!v.fx) return;
     if (v.aura) v.aura.tick(t, root); if (v.aura2) v.aura2.tick(t, root);
+    if (v.sparks) v.sparks.u.time.value = t;
     // (Noah, Nov 26 night: "make sure the look animations are 360") a slow turntable, whole turns, unless you're turning it
     if (v.spin && !drag) { v.yaw += 0.008; placeCam(); }
     for (const [fx, gm] of [[v.fx, v.gain == null ? 1 : v.gain], [v.fx2, v.gain2 == null ? 1 : v.gain2]]) {
@@ -306,6 +308,13 @@ function weaponView(cv, onInfo) {
     if (!sameKey || !v.model) {
       while (root.children.length) root.remove(root.children[0]);
       v.model = weaponModel(d); root.add(v.model.g); v.d = d; v.fx = null; v.look = null;
+      // (a model's own moving parts the preview can't read from it - the Sweetroll's fuse spitting sparks, as its model does in the game)
+      v.sparks = null;
+      if (MODEL_SPARKS[keyName] && typeof Particles === 'function') {
+        const P = Particles({ cap: 90, el: 'fire', loop: true, grav: [0, -38, 0], gain: 2.6, c: ['#ffd27a', '#ff9a3a', '#ff5a1a'] });
+        burstInto(P, 90, MODEL_SPARKS[keyName], { dir: [0, 1, 0], spread: 0.65, speed: [6, 16], life: [0.25, 0.6], size: [0.35, 0.08], tw: 0.6 });
+        root.add(P); v.sparks = P;
+      }
       // frame it: the long axis across, the flat of the blade to you, the effect's end to the right
       const art = weaponFx(d, 'o1');
       const { C, ev } = pca(v.model.pts);
