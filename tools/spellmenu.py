@@ -22,9 +22,10 @@ TEX = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'spellmenu'
 MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'spellmenu'
 WORK = ROOT / 'build' / 'spellmenu'
 TOOLS = pathlib.Path('/home/claude/tools')
-COLS, ROWS = 8, 4          # (32 frames, a 2 s loop at 16 fps)
+# (Noah, Nov 30: "can you make them 60fps so the animation is smoother?") 120 frames, the same 2 s loop at 60 fps
+COLS, ROWS = 12, 10
 FRAMES = COLS * ROWS
-FPS = 16
+FPS = 60
 
 
 # ================================================================== noise that tiles (and so loops)
@@ -83,7 +84,7 @@ def grid(n):
 
 
 # ================================================================== the flipbooks: one frame at t in [0, 1)
-def orb(kind, n=512):
+def orb(kind, n=320):
     """a ball of the element: a boiling core and what comes off it - every motion whole tiles per loop, so it loops"""
     u, v, r, th = grid(n)
     F1, F2, F3 = tfbm(512, 6, 11), tfbm(256, 4, 12), tfbm(512, 8, 13)
@@ -122,7 +123,7 @@ def orb(kind, n=512):
             plasma = 0.5 * samp(F3, su * 1.4 + t, sv * 1.4) + 0.5 * samp(F3, th * 3 - t, r * 1.5 + 0.4)
             hc = core * (0.32 + 0.25 * z + 0.55 * (plasma - 0.5))
             im = Image.new('L', (n, n), 0); dr = ImageDraw.Draw(im)
-            ar = np.random.default_rng(arcs_seed[i])
+            ar = np.random.default_rng(arcs_seed[i // 4])
             for _ in range(int(ar.integers(5, 9))):     # (arcs leap from the heart to the air round it - new ones each frame)
                 a = ar.random() * 2 * math.pi; L = 0.55 + 0.4 * ar.random()
                 pts = [(0.0, 0.0)]
@@ -173,7 +174,7 @@ def orb(kind, n=512):
     return frame
 
 
-def curtain(kind, n=256):
+def curtain(kind, n=160):
     """the element rising (a wall of it, or it on a blade): flames climbing, licking up into nothing"""
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
     x = (xx + 0.5) / n; y = 1 - (yy + 0.5) / n
@@ -191,7 +192,7 @@ def curtain(kind, n=256):
     return frame
 
 
-def vortex(n=256):
+def vortex(n=160):
     """a storm turning: spiral arms wound tight in the middle (grey: tinted per element)"""
     u, v, r, th = grid(n)
     F1 = tfbm(256, 4, 31)
@@ -204,14 +205,75 @@ def vortex(n=256):
     return frame
 
 
-ATLASES = {f'orb_{k}': (lambda k=k: orb(k), 512) for k in ('fire', 'frost', 'shock', 'sun', 'arcane', 'soul')}
-ATLASES.update({f'rise_{k}': (lambda k=k: curtain(k), 256) for k in ('fire', 'frost', 'shock', 'sun', 'arcane')})
-ATLASES['vortex'] = (vortex, 256)
+def tentacles(n=320):
+    """(Noah, Nov 30: "instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an
+    animation effect") Hermaeus Mora's tentacles rising out of the open book and writhing: five of them, dark green-black and wet, a
+    sickly green light sliding along one flank, a hard wet glint, small pale suckers up their inner side - each outline drawn whole at
+    twice the size (no seams), lit by its own blurred masks, brought down for clean edges; every sway whole turns per loop, so it loops"""
+    from PIL import ImageDraw
+    S = n * 2
+    rng = np.random.default_rng(91)
+    T = [dict(bx=0.5 + (k - 2) * 0.05 + rng.normal(0, 0.01), ang=(k - 2) * 0.2 + rng.normal(0, 0.04), L=0.56 + 0.14 * rng.random(),
+              w0=0.05 + 0.018 * rng.random(), cyc=1 + int(rng.integers(0, 2)), ph=rng.random(), amp=0.07 + 0.04 * rng.random(), fr=1.1 + 0.5 * rng.random())
+         for k in range(5)]
+    T.sort(key=lambda t: -abs(t['ang']))   # (the outer ones behind)
+
+    def frame(i):
+        t = i / FRAMES
+        col = np.zeros((S, S, 3), np.float32); alpha = np.zeros((S, S), np.float32)
+        for tt in T:
+            pts, ws = [], []
+            m = 60
+            for j in range(m + 1):
+                q = j / m
+                sway = tt['amp'] * q ** 1.3 * math.sin(2 * math.pi * (tt['fr'] * q - tt['cyc'] * t + tt['ph']))
+                curl = 0.22 * q ** 2.5 * math.sin(2 * math.pi * (tt['cyc'] * t + tt['ph']))   # (the tip curling over and back)
+                a = tt['ang'] + curl
+                x = tt['bx'] + math.sin(a) * tt['L'] * q + sway * math.cos(a)
+                y = 0.9 - math.cos(a) * tt['L'] * q + sway * math.sin(a) * 0.3
+                pts.append((x * S, y * S)); ws.append(tt['w0'] * S * (1 - q) ** 0.9 + 0.003 * S)
+            nrm = []
+            for j in range(m + 1):
+                (x0, y0), (x1, y1) = pts[max(0, j - 1)], pts[min(m, j + 1)]
+                dx, dy = x1 - x0, y1 - y0; ln = math.hypot(dx, dy) or 1
+                nrm.append((-dy / ln, dx / ln))
+            left = [(x + nx * w, y + ny * w) for (x, y), (nx, ny), w in zip(pts, nrm, ws)]
+            right = [(x - nx * w, y - ny * w) for (x, y), (nx, ny), w in zip(pts, nrm, ws)]
+            flank = [(x + nx * w * 0.2, y + ny * w * 0.2) for (x, y), (nx, ny), w in zip(pts, nrm, ws)]
+            glint = [(x + nx * w * 0.62, y + ny * w * 0.62) for (x, y), (nx, ny), w in zip(pts, nrm, ws)]
+            mb = Image.new('L', (S, S), 0); ImageDraw.Draw(mb).polygon(left + right[::-1], fill=255)
+            ms = Image.new('L', (S, S), 0); ImageDraw.Draw(ms).polygon(left + flank[::-1], fill=255)
+            mg = Image.new('L', (S, S), 0); ImageDraw.Draw(mg).line(glint, fill=255, width=max(1, S // 300))
+            mk = Image.new('L', (S, S), 0); dk = ImageDraw.Draw(mk)
+            for j in range(2, int(m * 0.85), 4):   # (suckers on the inner side, smaller toward the tip)
+                (x, y), (nx, ny), w = pts[j], nrm[j], ws[j]
+                r = max(1.0, w * 0.26); cx, cy = x - nx * w * 0.5, y - ny * w * 0.5
+                dk.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+            body = gaussian_filter(np.asarray(mb, np.float32) / 255, 0.8)
+            sheen = gaussian_filter(np.asarray(ms, np.float32) / 255, S / 160) * body
+            gl = gaussian_filter(np.asarray(mg, np.float32) / 255, 1.2) * body
+            suck = gaussian_filter(np.asarray(mk, np.float32) / 255, 1.0) * body
+            shade = np.clip(1.0 - 0.55 * (1 - sheen), 0, 1)   # (the far flank in shadow)
+            c = np.array([0.05, 0.09, 0.06]) * shade[..., None] + np.array([0.16, 0.42, 0.2]) * sheen[..., None] * 0.9
+            c = c * (1 - suck[..., None] * 0.7) + np.array([0.42, 0.48, 0.36]) * suck[..., None] * 0.7
+            c = c + np.array([0.55, 0.9, 0.6]) * gl[..., None] * 0.7
+            col = col * (1 - body[..., None]) + c * body[..., None]
+            alpha = np.maximum(alpha, body)
+        col = col + np.array([0.05, 0.09, 0.06]) * (1 - alpha[..., None])   # (no pale fringe: the clear parts carry the tentacles' dark)
+        out = np.dstack([col, alpha])
+        return np.asarray(Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), 'RGBA').resize((n, n), Image.LANCZOS), np.float32) / 255
+    return frame
+
+ATLASES = {f'orb_{k}': (lambda k=k: orb(k), 320) for k in ('fire', 'frost', 'shock', 'sun', 'arcane', 'soul')}   # (120 frames each: 320 px a frame)
+ATLASES.update({f'rise_{k}': (lambda k=k: curtain(k), 160) for k in ('fire', 'frost', 'shock', 'sun', 'arcane')})
+ATLASES['vortex'] = (vortex, 160)
+ATLASES['tentacles'] = (lambda: tentacles(), 320)   # (the Grasp of Apocrypha's: alpha, not added light)
 
 
 def write_dds(arr, path):
-    """DXT1 with its full mip chain (as tools/assets.py)"""
-    im = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), 'RGB').convert('RGBA')
+    """DXT1 (DXT5 with alpha) with its full mip chain (as tools/assets.py)"""
+    fmt = 'DXT5' if arr.shape[-1] == 4 else 'DXT1'
+    im = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), 'RGBA' if fmt == 'DXT5' else 'RGB').convert('RGBA')
     levels, cur = [], im
     while True:
         levels.append(cur)
@@ -219,8 +281,8 @@ def write_dds(arr, path):
         cur = cur.resize((max(4, cur.size[0] // 2), max(4, cur.size[1] // 2)), Image.BOX)
     payload = b''
     for lv in levels:
-        b = io.BytesIO(); lv.save(b, format='DDS', pixel_format='DXT1'); payload += b.getvalue()[128:]
-    b = io.BytesIO(); levels[0].save(b, format='DDS', pixel_format='DXT1'); head = bytearray(b.getvalue()[:128])
+        b = io.BytesIO(); lv.save(b, format='DDS', pixel_format=fmt); payload += b.getvalue()[128:]
+    b = io.BytesIO(); levels[0].save(b, format='DDS', pixel_format=fmt); head = bytearray(b.getvalue()[:128])
     struct.pack_into('<I', head, 8, struct.unpack_from('<I', head, 8)[0] | 0x20000)
     struct.pack_into('<I', head, 28, len(levels))
     struct.pack_into('<I', head, 108, struct.unpack_from('<I', head, 108)[0] | 0x400008)
@@ -231,13 +293,15 @@ def write_dds(arr, path):
 def atlas(name):
     make, cell = ATLASES[name]
     f = make()
-    A = np.zeros((ROWS * cell, COLS * cell, 3), np.float32)
+    A = None
     for i in range(FRAMES):
+        fr = f(i)
+        if A is None: A = np.zeros((ROWS * cell, COLS * cell, fr.shape[-1]), np.float32)
         r, c = divmod(i, COLS)
-        A[r * cell:(r + 1) * cell, c * cell:(c + 1) * cell] = f(i)
+        A[r * cell:(r + 1) * cell, c * cell:(c + 1) * cell] = fr
     write_dds(A, TEX / f'{name}.dds')
     WORK.mkdir(parents=True, exist_ok=True)
-    Image.fromarray((A * 255).astype(np.uint8)).resize((COLS * 128, ROWS * 128), Image.LANCZOS).save(WORK / f'{name}.png')
+    Image.fromarray((A * 255).astype(np.uint8)).resize((COLS * 64, ROWS * 64), Image.LANCZOS).save(WORK / f'{name}.png')
     print(name, A.shape[1], 'x', A.shape[0])
 
 
@@ -259,16 +323,16 @@ def tex(name): return f'CurseOfAlduin\\spellmenu\\{name}.dds'
 class Job:
     """an fxwrite job and the same layers for the doc's viewer"""
     def __init__(self): self.L, self.spec = [], []
-    def card(self, name, t, hs, col, sc, flip=True, phase=0.0, at=(0, 0, 0), mirror=False):
+    def card(self, name, t, hs, col, sc, flip=True, phase=0.0, at=(0, 0, 0), mirror=False, alpha=False):
         extra = f' flip={COLS}x{ROWS} fps={FPS} phase={phase:.3f}' if flip else ''
-        self.L.append(f'shape {name} tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add billboard=1 at={at[0]:.3f},{at[1]:.3f},{at[2]:.3f}{extra}')
+        self.L.append(f'shape {name} tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend={"alpha" if alpha else "add"} billboard=1 at={at[0]:.3f},{at[1]:.3f},{at[2]:.3f}{extra}')
         cu, cv = (1 / COLS, 1 / ROWS) if flip else (1, 1)
         quad = ((-hs, hs, 0, 0), (hs, hs, cu, 0), (hs, -hs, cu, cv), (-hs, -hs, 0, cv))
         for X, Y, uu, vv in quad:
             if mirror: uu, vv = cu - uu, cv - vv
             self.L.append(f'v {X:.3f} {Y:.3f} 0 {uu:.5f} {vv:.5f} 1 1 1 1')
         self.L += ['t 0 1 2', 't 0 2 3']
-        self.spec.append(dict(k='card', tex=t.split('\\')[-1][:-4], hs=hs, col=col, sc=sc, flip=flip, phase=phase, at=at, mirror=mirror))
+        self.spec.append(dict(k='card', tex=t.split('\\')[-1][:-4], hs=hs, col=col, sc=sc, flip=flip, phase=phase, at=at, mirror=mirror, alpha=alpha))
     def mesh(self, name, opts, V, UV, F, A=None, spec=None):
         self.L.append(f'shape {name} {opts}')
         for i in range(len(V)):
@@ -306,19 +370,22 @@ class Job:
                   dict(k='ring', tex=t.split('\\')[-1][:-4], col=col, sc=sc, rad=rad, z=(z0, z1), segs=segs))
     def blade(self, name, t, col, sc, z0, z1, w, phase=0.0):
         """the element in a blade's shape: two crossed sheets, the rising flipbook climbing from hilt to point"""
-        V, UV, F = [], [], []
-        n = 12
+        V, UV, F, A = [], [], [], []
+        n = 16
         for plane in (0, 1):
             base = len(V)
             for i in range(n + 1):
                 q = i / n; z = z0 + (z1 - z0) * q
-                hw = w * (1.0 if q < 0.7 else (1 - q) / 0.3) ** 0.8
+                # (Noah, Nov 30: "round the bottom of the flame along the element orb so it's not a hard cut line") its foot rounded
+                # round the hilt's orb and fading into it
+                foot = math.sqrt(max(0.0, 1 - (1 - min(q, 0.18) / 0.18) ** 2))
+                hw = w * (1.0 if q < 0.7 else (1 - q) / 0.3) ** 0.8 * (0.35 + 0.65 * foot)
                 for side, uu in ((-1, 0.0), (1, 1 / COLS)):
                     x = side * hw
-                    V.append((x, 0, z) if plane == 0 else (0, x, z)); UV.append((uu, (1 - q) / ROWS))
+                    V.append((x, 0, z) if plane == 0 else (0, x, z)); UV.append((uu, (1 - q) / ROWS)); A.append(min(1.0, q / 0.2) ** 1.5)
             for i in range(n):
                 a = base + 2 * i; F += [(a, a + 2, a + 1), (a + 1, a + 2, a + 3)]
-        self.mesh(name, f'tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add flip={COLS}x{ROWS} fps={FPS} phase={phase}', V, UV, F, None,
+        self.mesh(name, f'tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add flip={COLS}x{ROWS} fps={FPS} phase={phase}', V, UV, F, A,
                   dict(k='blade', tex=t.split('\\')[-1][:-4], col=col, sc=sc, z=(z0, z1), w=w, phase=phase))
 
 
@@ -393,15 +460,18 @@ def models():
             J = design(ladder, r)
             build(name, J)
             specs[name] = dict(spell=r['name'], ladder=r['ladderLabel'], cls=ladder.split('_')[0], rung=r['rung'], rungs=r['rungs'], layers=J.spec)
-    # (the Grasp of Apocrypha: its black book in Green Mist - his pick - mist curling up round it, motes, a sickly glow)
-    J = Job()
+    # (the Grasp of Apocrypha - Noah, Nov 30: "remove the white circle above the book and instead of having the green outline make the
+    # tentacles it spans come out of the book with the tentacles having an animation effect") the book alone (its own glow card taken
+    # off), Mora's tentacles rising out of its pages and writhing
     green = (0.45, 1.0, 0.45)
-    J.card('Glow', GLOW, 30, green, 0.35, flip=False)
-    J.sleeve('Mist', SWIRL, green, 0.7, -14, 16, 9, 14, 3, -6)
-    J.sleeve('Mist2', SWIRL, (0.3, 0.8, 0.35), 0.45, -10, 20, 12, 7, -4, -9)
-    J.sleeve('Motes', MOTES, green, 0.7, -12, 18, 8, 11, 5, -12)
-    build('apocrypha', J, base=ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'tablet' / 'apocrypha_r.nif')
+    WORK.mkdir(parents=True, exist_ok=True)
+    book = WORK / 'apocrypha_book.nif'
+    subprocess.run([str(TOOLS / 'nifdrop'), str(ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'tablet' / 'apocrypha_r.nif'), str(book), 'BookGlow', 'SpellCircle0', 'SpellCircle1'], check=True, capture_output=True)
+    J = Job()
+    J.card('Tentacles', tex('tentacles'), 15, (1, 1, 1), 1.0, at=(0.3, -9.5, 4.0 + 15 * 0.72), alpha=True)
+    build('apocrypha', J, base=book)
     specs['apocrypha'] = dict(spell='Grasp of Apocrypha', ladder='Tablet', cls='tablet', rung=1, rungs=1, layers=[dict(k='base', key='tab_apocrypha')] + J.spec)
+    green = (0.45, 1.0, 0.45)
     # (his pick "Both": the same Green Mist curling round the casting hand while the book is readied - a casting art, its root at the
     # hand's magic node)
     J = Job()
@@ -429,13 +499,16 @@ def doc():
     out.mkdir(parents=True, exist_ok=True)
     parts = []
     for nm in ATLASES:
-        parts.append((nm, Image.open(TEX / f'{nm}.dds').convert('RGB').resize((COLS * 160, ROWS * 160), Image.LANCZOS)))
+        if nm == 'tentacles':   # (alpha: its own png)
+            Image.open(TEX / f'{nm}.dds').convert('RGBA').resize((COLS * 96, ROWS * 96), Image.LANCZOS).save(out / 'spellmenu_tentacles.png', optimize=True)
+            continue
+        parts.append((nm, Image.open(TEX / f'{nm}.dds').convert('RGB').resize((COLS * 96, ROWS * 96), Image.LANCZOS)))
     small = []
     for k, path in (('glow', GLOW), ('motes', MOTES), ('swirl', SWIRL)):
         a = np.asarray(Image.open(ROOT / 'assets' / 'fx' / 'Textures' / path.replace('\\', '/')).convert('RGBA'), np.float32) / 255
         pm = a[..., :3] * a[..., 3:4]   # (the game adds colour times alpha: the doc's copy carries that)
         small.append((k, Image.fromarray((pm * 255).astype(np.uint8)).resize((256, 256), Image.LANCZOS)))
-    W = COLS * 160; H = len(parts) * ROWS * 160 + 256
+    W = COLS * 96; H = len(parts) * ROWS * 96 + 256
     sheet = Image.new('RGB', (W, H)); rects = {}
     y = 0
     for nm, im in parts:
@@ -445,6 +518,7 @@ def doc():
     sheet.save(out / 'spellmenu.jpg', quality=86)
     specs = json.loads((WORK / 'specs.json').read_text())
     specs['_atlas'] = rects
+    specs['_flip'] = dict(cols=COLS, rows=ROWS, fps=FPS)
     (ROOT / 'docs' / 'workshop' / 'v2' / 'spellmodels.json').write_text(json.dumps(specs, indent=0))   # (the doc's data: data.py reads it)
     print('doc copy ->', out / 'spellmenu.jpg', sheet.size)
 

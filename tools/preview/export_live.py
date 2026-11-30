@@ -145,6 +145,7 @@ def export(key):
                 except Exception: texcache[tp] = None
             if texcache[tp]: m['map'] = texcache[tp]
         if 'map' not in m: m['color'] = guess(s['tex'] + ' ' + s['name'])
+        m['name'] = s['name']   # (Nov 30: a view may leave a part out by its name)
         head.append(m)
         buf.write(pos(V).tobytes()); buf.write(uvq(U).tobytes()); buf.write(idx(T, len(V)).tobytes())
     lookhead = {}
