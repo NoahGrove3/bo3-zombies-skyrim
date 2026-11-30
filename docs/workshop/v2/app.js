@@ -817,14 +817,16 @@ function drawSpells() {
   const order = ['destruction', 'spellsword', 'summoner'], cname = { destruction: 'Destruction', spellsword: 'Spellsword', summoner: 'Summoner' };
   const lad = {};
   for (const [k, m] of Object.entries(M)) if (order.includes(m.cls)) (lad[m.cls + '|' + m.ladder] = lad[m.cls + '|' + m.ladder] || []).push([k, m]);
-  box.innerHTML = `<p class="hint">In the game: every spell the Echo Altar gives, the other mods' and Skyrim's included, shows its own animated model in the Magic menu, as Skyrim's Fire Bolt does - one model per ladder (your pick), each rung bigger and fiercer than the last; the conjurations a soul orb in their family's colour. Here they play face-on; in the game you can turn them.</p>
+  box.innerHTML = `<p class="hint">In the game: every spell the Echo Altar gives, the other mods' and Skyrim's included, shows its own animated model in the Magic menu, as Skyrim's Fire Bolt does - one model per ladder (your pick), each rung bigger and fiercer than the last; the conjurations a soul orb in their family's colour. Each is real 3D now - spheres of the element's own matter, its 4K surface sliding round them, with a corona, bands and flames - turning here as it can in the game (drag one to turn it yourself).</p>
 ${order.map(c => `<h3 class="sub">${cname[c]}</h3>` + Object.keys(lad).filter(k => k.startsWith(c + '|')).map(k => `<div class="spl"><h4>${esc(k.split('|')[1])}</h4><div class="sprow">${lad[k].sort((a, b) => a[1].rung - b[1].rung).map(([id, m]) => `<figure class="spfig"><canvas width="200" height="200" data-sp="${id}" aria-label="${esc(m.spell)}, its Magic menu model, playing"></canvas><figcaption>${esc(m.spell)}<span>Rung ${m.rung}${m.rung === m.rungs ? ' - Legendary' : ''}</span></figcaption></figure>`).join('')}</div></div>`).join('')).join('')}
 <h3 class="sub">The Tablet and the Tester's Kit</h3><div class="sprow">
 <figure class="spfig"><div class="spstack"><canvas width="200" height="200" data-apo="1" aria-label="The Grasp of Apocrypha's book"></canvas><canvas width="200" height="200" data-sp="apocrypha" data-over="1" aria-label="Mora's tentacles rising out of it, writhing"></canvas></div><figcaption>Grasp of Apocrypha<span>Mora's tentacles rising out of the book and writhing; the Green Mist curls round your casting hand while it's readied</span></figcaption></figure>
 <figure class="spfig"><canvas width="200" height="200" data-sp="testerkit" aria-label="The Tester's Kit model, playing"></canvas><figcaption>Tester's Kit<span>A gold arcane orb</span></figcaption></figure></div>
 <p class="hint">Notes on any of them go in the box below.</p><textarea rows="3" id="spnote" placeholder="Anything about the spell models (optional)" aria-label="Note on the spell models"></textarea><span class="saved" id="spsv"></span>`;
   const apo = $('canvas[data-apo]', box); if (apo) view3d(apo, 'tab_apocrypha', { bare: true, vol: false, hide: ['SpellCircle0', 'SpellCircle1', 'BookGlow'] });   // (Noah, Nov 30: "remove the white circle above the book")
-  const cvs = $$('canvas[data-sp]', box), seen = new Set();
+  // (Nov 30, his pick: real 3D shapes) each model in 3D, turning (drag one to turn it yourself); the Apocrypha's tentacles still a sheet
+  if (GL.ok) $$('canvas[data-sp]:not([data-over])', box).forEach(c => { const m = M[c.dataset.sp]; if (m) VIEWS.push(spellView(c, m)); });
+  const cvs = $$('canvas[data-sp][data-over]', box), seen = new Set();
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
   cvs.forEach(c => io.observe(c));
   cancelAnimationFrame(SPRAF);

@@ -27,24 +27,109 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 17.0,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.65,
+"rad": 6.7829999999999995,
+"rad2": 1.428,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-2.142,
+16.064999999999998
+],
+"segs": 5
 }
 ]
 },
@@ -76,44 +161,128 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 19.72,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.1,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 17.748,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.75,
+"rad": 7.868279999999999,
+"rad2": 1.65648,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-2.48472,
+19.87776
+],
+"segs": 5
+},
+{
+"k": "band",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.75,
+"rad": 13.0152,
+"w": 1.1831999999999998,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -145,44 +314,109 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 22.44,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.2,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 20.196,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8500000000000001,
+"rad": 8.95356,
+"rad2": 1.88496,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-2.8274399999999997,
+24.033239999999996
+],
+"segs": 5
 },
 {
 "k": "sleeve",
@@ -203,6 +437,25 @@
 ],
 "us": 5,
 "vs": -14
+},
+{
+"k": "band",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.75,
+"rad": 14.810400000000001,
+"w": 1.3464,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -234,44 +487,109 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 25.16,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.3,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 22.644000000000002,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.9500000000000001,
+"rad": 10.038839999999999,
+"rad2": 2.11344,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-3.1701599999999996,
+28.53144
+],
+"segs": 5
 },
 {
 "k": "sleeve",
@@ -294,24 +612,42 @@
 "vs": -14
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 33.966,
+"k": "band",
+"el": "fire",
 "col": [
-1,
-1,
-1
+1.0,
+0.45,
+0.1
 ],
-"sc": 0.32,
-"flip": true,
-"phase": 0.5,
+"sc": 0.75,
+"rad": 16.605600000000003,
+"w": 1.5096,
+"tilt": 1.2,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 6
+},
+{
+"k": "band",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.6,
+"rad": 18.6184,
+"w": 1.258,
+"tilt": -0.5,
+"at": [
+0,
+0,
+0
+],
+"us": -8
 }
 ]
 },
@@ -343,24 +679,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 17.0,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -392,44 +777,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 19.72,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.1,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 17.748,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.75,
+"rad": 13.0152,
+"w": 1.1831999999999998,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -461,44 +894,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 22.44,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.2,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 20.196,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -519,6 +981,25 @@
 ],
 "us": 5,
 "vs": -14
+},
+{
+"k": "band",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.75,
+"rad": 14.810400000000001,
+"w": 1.3464,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -550,44 +1031,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 25.16,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.3,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 22.644000000000002,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -610,24 +1120,42 @@
 "vs": -14
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 33.966,
+"k": "band",
+"el": "frost",
 "col": [
-1,
-1,
-1
+0.45,
+0.75,
+1.0
 ],
-"sc": 0.32,
-"flip": true,
-"phase": 0.5,
+"sc": 0.75,
+"rad": 16.605600000000003,
+"w": 1.5096,
+"tilt": 1.2,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 6
+},
+{
+"k": "band",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.6,
+"rad": 18.6184,
+"w": 1.258,
+"tilt": -0.5,
+"at": [
+0,
+0,
+0
+],
+"us": -8
 }
 ]
 },
@@ -659,24 +1187,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 17.0,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -708,44 +1285,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 19.72,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.1,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 17.748,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.75,
+"rad": 13.0152,
+"w": 1.1831999999999998,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -777,44 +1402,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 22.44,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.2,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 20.196,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -835,6 +1489,25 @@
 ],
 "us": 5,
 "vs": -14
+},
+{
+"k": "band",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.75,
+"rad": 14.810400000000001,
+"w": 1.3464,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -866,44 +1539,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 25.16,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.3,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 22.644000000000002,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -926,24 +1628,42 @@
 "vs": -14
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 33.966,
+"k": "band",
+"el": "shock",
 "col": [
-1,
-1,
-1
+0.62,
+0.55,
+1.0
 ],
-"sc": 0.32,
-"flip": true,
-"phase": 0.5,
+"sc": 0.75,
+"rad": 16.605600000000003,
+"w": 1.5096,
+"tilt": 1.2,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 6
+},
+{
+"k": "band",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.6,
+"rad": 18.6184,
+"w": 1.258,
+"tilt": -0.5,
+"at": [
+0,
+0,
+0
+],
+"us": -8
 }
 ]
 },
@@ -975,24 +1695,109 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 17.0,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.65,
+"rad": 6.7829999999999995,
+"rad2": 1.428,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-2.142,
+16.064999999999998
+],
+"segs": 5
 }
 ]
 },
@@ -1024,44 +1829,128 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 19.72,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.1,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 17.748,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.75,
+"rad": 7.868279999999999,
+"rad2": 1.65648,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-2.48472,
+19.87776
+],
+"segs": 5
+},
+{
+"k": "band",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.75,
+"rad": 13.0152,
+"w": 1.1831999999999998,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -1093,44 +1982,109 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 22.44,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.2,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 20.196,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8500000000000001,
+"rad": 8.95356,
+"rad2": 1.88496,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-2.8274399999999997,
+24.033239999999996
+],
+"segs": 5
 },
 {
 "k": "sleeve",
@@ -1151,6 +2105,25 @@
 ],
 "us": 5,
 "vs": -14
+},
+{
+"k": "band",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.75,
+"rad": 14.810400000000001,
+"w": 1.3464,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -1182,44 +2155,109 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 25.16,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.3,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 22.644000000000002,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.9500000000000001,
+"rad": 10.038839999999999,
+"rad2": 2.11344,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-3.1701599999999996,
+28.53144
+],
+"segs": 5
 },
 {
 "k": "sleeve",
@@ -1242,24 +2280,42 @@
 "vs": -14
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 33.966,
+"k": "band",
+"el": "sun",
 "col": [
-1,
-1,
-1
+1.0,
+0.8,
+0.4
 ],
-"sc": 0.32,
-"flip": true,
-"phase": 0.5,
+"sc": 0.75,
+"rad": 16.605600000000003,
+"w": 1.5096,
+"tilt": 1.2,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 6
+},
+{
+"k": "band",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.6,
+"rad": 18.6184,
+"w": 1.258,
+"tilt": -0.5,
+"at": [
+0,
+0,
+0
+],
+"us": -8
 }
 ]
 },
@@ -1291,24 +2347,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 17.0,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -1340,44 +2445,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 19.72,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.1,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 17.748,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.75,
+"rad": 13.0152,
+"w": 1.1831999999999998,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -1409,44 +2562,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 22.44,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.2,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 20.196,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -1467,6 +2649,25 @@
 ],
 "us": 5,
 "vs": -14
+},
+{
+"k": "band",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.75,
+"rad": 14.810400000000001,
+"w": 1.3464,
+"tilt": 1.2,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -1498,44 +2699,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 25.16,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 1.3,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 22.644000000000002,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.4,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -1558,24 +2788,42 @@
 "vs": -14
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 33.966,
+"k": "band",
+"el": "arcane",
 "col": [
-1,
-1,
-1
+0.4,
+0.62,
+1.0
 ],
-"sc": 0.32,
-"flip": true,
-"phase": 0.5,
+"sc": 0.75,
+"rad": 16.605600000000003,
+"w": 1.5096,
+"tilt": 1.2,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 6
+},
+{
+"k": "band",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.6,
+"rad": 18.6184,
+"w": 1.258,
+"tilt": -0.5,
+"at": [
+0,
+0,
+0
+],
+"us": -8
 }
 ]
 },
@@ -1589,13 +2837,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -1607,24 +2855,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -1638,13 +2935,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 0.51,
+"sc": 0.44,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -1656,44 +2953,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -1707,13 +3052,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 38.148,
+"hs": 35.904,
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 0.59,
+"sc": 0.51,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -1725,44 +3070,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -1783,6 +3157,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -1796,13 +3189,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -1814,44 +3207,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -1874,24 +3296,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 1.0,
 0.62,
 0.28
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -1905,13 +3345,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -1923,24 +3363,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -1954,13 +3443,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 0.51,
+"sc": 0.44,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -1972,44 +3461,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -2023,13 +3560,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 38.148,
+"hs": 35.904,
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 0.59,
+"sc": 0.51,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2041,44 +3578,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -2099,6 +3665,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -2112,13 +3697,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2130,44 +3715,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -2190,24 +3804,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 0.55,
 1.0,
 0.72
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -2221,13 +3853,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2239,24 +3871,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -2270,13 +3951,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 0.51,
+"sc": 0.44,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2288,44 +3969,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -2339,13 +4068,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 38.148,
+"hs": 35.904,
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 0.59,
+"sc": 0.51,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2357,44 +4086,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -2415,6 +4173,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -2428,13 +4205,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2446,44 +4223,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -2506,24 +4312,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 1.0,
 0.28,
 0.22
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -2537,13 +4361,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2555,24 +4379,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -2586,13 +4459,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 0.51,
+"sc": 0.44,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2604,44 +4477,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -2655,13 +4576,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 38.148,
+"hs": 35.904,
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 0.59,
+"sc": 0.51,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2673,44 +4594,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -2731,6 +4681,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -2744,13 +4713,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2762,44 +4731,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -2822,24 +4820,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 1.0,
 0.8,
 0.42
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -2853,13 +4869,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -2871,24 +4887,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -2902,7 +4967,124 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.44,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false,
+"alpha": false
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.69,
+"R": 8.282399999999999,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.32,
+"R": 8.530871999999999,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
+}
+]
+},
+"summoner_wild_3": {
+"spell": "Conjure Burnt Spriggan",
+"ladder": "The Wild",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 35.904,
 "col": [
 0.52,
 1.0,
@@ -2920,113 +5102,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
-}
-]
-},
-"summoner_wild_3": {
-"spell": "Conjure Burnt Spriggan",
-"ladder": "The Wild",
-"cls": "summoner",
-"rung": 3,
-"rungs": 4,
-"layers": [
-{
-"k": "card",
-"tex": "gauntlet_fx_glow",
-"hs": 38.148,
-"col": [
-0.52,
-1.0,
-0.36
-],
-"sc": 0.59,
-"flip": false,
-"phase": 0.0,
-"at": [
-0,
-0,
-0
-],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
-},
-{
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
-"col": [
-0.52,
-1.0,
-0.36
-],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
-"at": [
-0,
-0,
-0
-],
-"mirror": true,
-"alpha": false
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -3047,6 +5189,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -3060,13 +5221,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -3078,44 +5239,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -3138,24 +5328,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 0.52,
 1.0,
 0.36
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -3196,7 +5404,7 @@
 ],
 "sc": 1.0,
 "z": [
--11.687500000000002,
+-14.747500000000002,
 22.3125
 ],
 "w": 3.74,
@@ -3212,31 +5420,80 @@
 ],
 "sc": 0.6,
 "z": [
--10.625,
+-14.407500000000002,
 21.25
 ],
 "w": 1.53,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 5.949999999999999,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 3.4000000000000004,
 "at": [
 0,
 0,
 -11.687500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 3.5020000000000007,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.56,
+"R": 4.216,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -3277,7 +5534,7 @@
 ],
 "sc": 1.12,
 "z": [
--13.557500000000001,
+-17.107100000000003,
 25.8825
 ],
 "w": 4.3384,
@@ -3293,31 +5550,80 @@
 ],
 "sc": 0.6,
 "z": [
--12.325,
+-16.7127,
 24.65
 ],
 "w": 1.7748,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 6.901999999999999,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 3.944,
 "at": [
 0,
 0,
 -13.557500000000001
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.06232,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.62,
+"R": 4.89056,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -3329,7 +5635,7 @@
 ],
 "sc": 0.55,
 "z": [
--12.325,
+-13.557500000000001,
 24.65
 ],
 "r": [
@@ -3378,7 +5684,7 @@
 ],
 "sc": 1.24,
 "z": [
--15.427500000000002,
+-19.466700000000003,
 29.4525
 ],
 "w": 4.936800000000001,
@@ -3394,31 +5700,80 @@
 ],
 "sc": 0.6,
 "z": [
--14.025,
+-19.017900000000004,
 28.05
 ],
 "w": 2.0196,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 7.854,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 4.488,
 "at": [
 0,
 0,
 -15.427500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.6226400000000005,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.6799999999999999,
+"R": 5.56512,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -3430,7 +5785,7 @@
 ],
 "sc": 0.7000000000000001,
 "z": [
--14.025,
+-15.427500000000002,
 28.05
 ],
 "r": [
@@ -3479,7 +5834,7 @@
 ],
 "sc": 1.0,
 "z": [
--11.687500000000002,
+-14.747500000000002,
 22.3125
 ],
 "w": 3.74,
@@ -3495,31 +5850,80 @@
 ],
 "sc": 0.6,
 "z": [
--10.625,
+-14.407500000000002,
 21.25
 ],
 "w": 1.53,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 5.949999999999999,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 3.4000000000000004,
 "at": [
 0,
 0,
 -11.687500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 3.5020000000000007,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.56,
+"R": 4.216,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -3560,7 +5964,7 @@
 ],
 "sc": 1.12,
 "z": [
--13.557500000000001,
+-17.107100000000003,
 25.8825
 ],
 "w": 4.3384,
@@ -3576,31 +5980,80 @@
 ],
 "sc": 0.6,
 "z": [
--12.325,
+-16.7127,
 24.65
 ],
 "w": 1.7748,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 6.901999999999999,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 3.944,
 "at": [
 0,
 0,
 -13.557500000000001
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.06232,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.62,
+"R": 4.89056,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -3612,7 +6065,7 @@
 ],
 "sc": 0.55,
 "z": [
--12.325,
+-13.557500000000001,
 24.65
 ],
 "r": [
@@ -3661,7 +6114,7 @@
 ],
 "sc": 1.24,
 "z": [
--15.427500000000002,
+-19.466700000000003,
 29.4525
 ],
 "w": 4.936800000000001,
@@ -3677,31 +6130,80 @@
 ],
 "sc": 0.6,
 "z": [
--14.025,
+-19.017900000000004,
 28.05
 ],
 "w": 2.0196,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 7.854,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 4.488,
 "at": [
 0,
 0,
 -15.427500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.6226400000000005,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 5.56512,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -3713,7 +6215,7 @@
 ],
 "sc": 0.7000000000000001,
 "z": [
--14.025,
+-15.427500000000002,
 28.05
 ],
 "r": [
@@ -3762,7 +6264,7 @@
 ],
 "sc": 1.0,
 "z": [
--11.687500000000002,
+-14.747500000000002,
 22.3125
 ],
 "w": 3.74,
@@ -3778,31 +6280,80 @@
 ],
 "sc": 0.6,
 "z": [
--10.625,
+-14.407500000000002,
 21.25
 ],
 "w": 1.53,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 5.949999999999999,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 3.4000000000000004,
 "at": [
 0,
 0,
 -11.687500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 3.5020000000000007,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.56,
+"R": 4.216,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -3843,7 +6394,7 @@
 ],
 "sc": 1.12,
 "z": [
--13.557500000000001,
+-17.107100000000003,
 25.8825
 ],
 "w": 4.3384,
@@ -3859,31 +6410,80 @@
 ],
 "sc": 0.6,
 "z": [
--12.325,
+-16.7127,
 24.65
 ],
 "w": 1.7748,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 6.901999999999999,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 3.944,
 "at": [
 0,
 0,
 -13.557500000000001
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.06232,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.62,
+"R": 4.89056,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -3895,7 +6495,7 @@
 ],
 "sc": 0.55,
 "z": [
--12.325,
+-13.557500000000001,
 24.65
 ],
 "r": [
@@ -3944,7 +6544,7 @@
 ],
 "sc": 1.24,
 "z": [
--15.427500000000002,
+-19.466700000000003,
 29.4525
 ],
 "w": 4.936800000000001,
@@ -3960,31 +6560,80 @@
 ],
 "sc": 0.6,
 "z": [
--14.025,
+-19.017900000000004,
 28.05
 ],
 "w": 2.0196,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 7.854,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 4.488,
 "at": [
 0,
 0,
 -15.427500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.6226400000000005,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 5.56512,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -3996,7 +6645,7 @@
 ],
 "sc": 0.7000000000000001,
 "z": [
--14.025,
+-15.427500000000002,
 28.05
 ],
 "r": [
@@ -4045,7 +6694,7 @@
 ],
 "sc": 1.0,
 "z": [
--11.687500000000002,
+-14.747500000000002,
 22.3125
 ],
 "w": 3.74,
@@ -4061,31 +6710,80 @@
 ],
 "sc": 0.6,
 "z": [
--10.625,
+-14.407500000000002,
 21.25
 ],
 "w": 1.53,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 5.949999999999999,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 3.4000000000000004,
 "at": [
 0,
 0,
 -11.687500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 3.5020000000000007,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.56,
+"R": 4.216,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -4126,7 +6824,7 @@
 ],
 "sc": 1.12,
 "z": [
--13.557500000000001,
+-17.107100000000003,
 25.8825
 ],
 "w": 4.3384,
@@ -4142,31 +6840,80 @@
 ],
 "sc": 0.6,
 "z": [
--12.325,
+-16.7127,
 24.65
 ],
 "w": 1.7748,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 6.901999999999999,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 3.944,
 "at": [
 0,
 0,
 -13.557500000000001
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.06232,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.62,
+"R": 4.89056,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -4178,7 +6925,7 @@
 ],
 "sc": 0.55,
 "z": [
--12.325,
+-13.557500000000001,
 24.65
 ],
 "r": [
@@ -4227,7 +6974,7 @@
 ],
 "sc": 1.24,
 "z": [
--15.427500000000002,
+-19.466700000000003,
 29.4525
 ],
 "w": 4.936800000000001,
@@ -4243,31 +6990,80 @@
 ],
 "sc": 0.6,
 "z": [
--14.025,
+-19.017900000000004,
 28.05
 ],
 "w": 2.0196,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_sun",
-"hs": 7.854,
+"k": "sphere",
+"el": "sun",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 4.488,
 "at": [
 0,
 0,
 -15.427500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.6226400000000005,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.6799999999999999,
+"R": 5.56512,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -4279,7 +7075,7 @@
 ],
 "sc": 0.7000000000000001,
 "z": [
--14.025,
+-15.427500000000002,
 28.05
 ],
 "r": [
@@ -4328,7 +7124,7 @@
 ],
 "sc": 1.0,
 "z": [
--11.687500000000002,
+-14.747500000000002,
 22.3125
 ],
 "w": 3.74,
@@ -4344,31 +7140,80 @@
 ],
 "sc": 0.6,
 "z": [
--10.625,
+-14.407500000000002,
 21.25
 ],
 "w": 1.53,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 5.949999999999999,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 3.4000000000000004,
 "at": [
 0,
 0,
 -11.687500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 3.5020000000000007,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.56,
+"R": 4.216,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -4409,7 +7254,7 @@
 ],
 "sc": 1.12,
 "z": [
--13.557500000000001,
+-17.107100000000003,
 25.8825
 ],
 "w": 4.3384,
@@ -4425,31 +7270,80 @@
 ],
 "sc": 0.6,
 "z": [
--12.325,
+-16.7127,
 24.65
 ],
 "w": 1.7748,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 6.901999999999999,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 3.944,
 "at": [
 0,
 0,
 -13.557500000000001
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.06232,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.62,
+"R": 4.89056,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -4461,7 +7355,7 @@
 ],
 "sc": 0.55,
 "z": [
--12.325,
+-13.557500000000001,
 24.65
 ],
 "r": [
@@ -4510,7 +7404,7 @@
 ],
 "sc": 1.24,
 "z": [
--15.427500000000002,
+-19.466700000000003,
 29.4525
 ],
 "w": 4.936800000000001,
@@ -4526,31 +7420,80 @@
 ],
 "sc": 0.6,
 "z": [
--14.025,
+-19.017900000000004,
 28.05
 ],
 "w": 2.0196,
 "phase": 0.9
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 7.854,
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.8,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 4.488,
 "at": [
 0,
 0,
 -15.427500000000002
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.6226400000000005,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 5.56512,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -4562,7 +7505,7 @@
 ],
 "sc": 0.7000000000000001,
 "z": [
--14.025,
+-15.427500000000002,
 28.05
 ],
 "r": [
@@ -4584,13 +7527,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -4602,24 +7545,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -4633,13 +7625,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 0.51,
+"sc": 0.44,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -4651,44 +7643,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -4702,13 +7742,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 38.148,
+"hs": 35.904,
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 0.59,
+"sc": 0.51,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -4720,44 +7760,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -4778,6 +7847,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -4791,13 +7879,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -4809,44 +7897,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -4869,24 +7986,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 0.85,
 0.52,
 1.0
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -4900,13 +8035,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -4918,24 +8053,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -4949,13 +8133,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 0.51,
+"sc": 0.44,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -4967,44 +8151,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -5018,13 +8250,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 38.148,
+"hs": 35.904,
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 0.59,
+"sc": 0.51,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -5036,44 +8268,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -5094,6 +8355,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -5107,13 +8387,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -5125,44 +8405,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -5185,24 +8494,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 0.95,
 0.5,
 0.36
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -5216,13 +8543,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -5234,24 +8561,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -5265,13 +8641,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 0.51,
+"sc": 0.44,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -5283,44 +8659,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 8.282399999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 8.530871999999999,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -5334,13 +8758,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 38.148,
+"hs": 35.904,
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 0.59,
+"sc": 0.51,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -5352,44 +8776,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -5410,6 +8863,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -5423,13 +8895,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -5441,44 +8913,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -5501,24 +9002,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 0.62,
 0.36,
 1.0
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -5532,13 +9051,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 28.9,
+"hs": 27.200000000000003,
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 0.43,
+"sc": 0.37,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -5550,24 +9069,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 17.0,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 7.14,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.32,
+"R": 7.3542,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.56,
+"R": 8.8536,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -5581,7 +9149,124 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 33.523999999999994,
+"hs": 31.552,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.44,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false,
+"alpha": false
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.69,
+"R": 8.282399999999999,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.32,
+"R": 8.530871999999999,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.62,
+"R": 10.270176,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.7,
+"rad": 14.1984,
+"w": 1.3804,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
+}
+]
+},
+"summoner_wrath_3": {
+"spell": "Conjure Wrathman Marksman",
+"ladder": "The Wrath",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 35.904,
 "col": [
 0.45,
 0.92,
@@ -5599,113 +9284,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 19.72,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 1.12,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 9.4248,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 18.1424,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 9.707544,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
-}
-]
-},
-"summoner_wrath_3": {
-"spell": "Conjure Wrathman Marksman",
-"ladder": "The Wrath",
-"cls": "summoner",
-"rung": 3,
-"rungs": 4,
-"layers": [
-{
-"k": "card",
-"tex": "gauntlet_fx_glow",
-"hs": 38.148,
-"col": [
-0.45,
-0.92,
-1.0
-],
-"sc": 0.59,
-"flip": false,
-"phase": 0.0,
-"at": [
-0,
-0,
-0
-],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 22.44,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 1.24,
-"flip": true,
-"phase": 0.0,
+"sc": 0.6799999999999999,
+"R": 11.686751999999998,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
-},
-{
-"k": "card",
-"tex": "orb_soul",
-"hs": 20.644800000000004,
-"col": [
-0.45,
-0.92,
-1.0
-],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
-"at": [
-0,
-0,
-0
-],
-"mirror": true,
-"alpha": false
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -5726,6 +9371,25 @@
 ],
 "us": 6,
 "vs": -9
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.7,
+"rad": 16.1568,
+"w": 1.5708000000000002,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 7
 }
 ]
 },
@@ -5739,13 +9403,13 @@
 {
 "k": "card",
 "tex": "gauntlet_fx_glow",
-"hs": 42.772,
+"hs": 40.256,
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 0.6699999999999999,
+"sc": 0.5800000000000001,
 "flip": false,
 "phase": 0.0,
 "at": [
@@ -5757,44 +9421,73 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 25.16,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 1.3599999999999999,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 10.5672,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 23.1472,
+"k": "sphere",
+"el": "soul",
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 0.45,
-"flip": true,
-"phase": 1.0,
+"sc": 0.32,
+"R": 10.884216,
 "at": [
 0,
 0,
 0
 ],
-"mirror": true,
-"alpha": false
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.74,
+"R": 13.103328,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -5817,24 +9510,42 @@
 "vs": -9
 },
 {
-"k": "card",
-"tex": "orb_soul",
-"hs": 33.966,
+"k": "band",
+"el": "soul",
 "col": [
 0.45,
 0.92,
 1.0
 ],
-"sc": 0.3,
-"flip": true,
-"phase": 0.6,
+"sc": 0.7,
+"rad": 18.115199999999998,
+"w": 1.7612,
+"tilt": 1.1,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"us": 7
+},
+{
+"k": "band",
+"el": "soul",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.55,
+"rad": 20.128,
+"w": 1.5096,
+"tilt": -0.6,
+"at": [
+0,
+0,
+0
+],
+"us": -9
 }
 ]
 },
@@ -5875,6 +9586,26 @@
 ],
 "sc": 1.0,
 "rad": 11.899999999999999,
+"rad2": 11.899999999999999,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.12,
+0.55
+],
+[
+0.3,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"mode": "",
 "z": [
 -11.899999999999999,
 15.3
@@ -5882,24 +9613,109 @@
 "segs": 4
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 7.65,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.7,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 3.74,
 "at": [
 0,
 0,
-0
+-3.4000000000000004
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 3.8522000000000003,
+"at": [
+0,
+0,
+-3.4000000000000004
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.56,
+"R": 4.6376,
+"at": [
+0,
+0,
+-3.4000000000000004
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.65,
+"rad": 3.553,
+"rad2": 0.7480000000000001,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-4.522,
+5.015000000000001
+],
+"segs": 5
 }
 ]
 },
@@ -5940,6 +9756,26 @@
 ],
 "sc": 1.1,
 "rad": 13.803999999999998,
+"rad2": 13.803999999999998,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.12,
+0.55
+],
+[
+0.3,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"mode": "",
 "z": [
 -13.803999999999998,
 17.748
@@ -5947,24 +9783,73 @@
 "segs": 4
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 8.874,
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.7,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 4.3384,
 "at": [
 0,
 0,
-0
+-3.944
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.468552,
+"at": [
+0,
+0,
+-3.944
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.62,
+"R": 5.379616,
+"at": [
+0,
+0,
+-3.944
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 }
 ]
 },
@@ -6005,6 +9890,26 @@
 ],
 "sc": 1.2,
 "rad": 15.708,
+"rad2": 15.708,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.12,
+0.55
+],
+[
+0.3,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"mode": "",
 "z": [
 -15.708,
 20.196
@@ -6012,24 +9917,73 @@
 "segs": 6
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 10.098,
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.7,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 4.936800000000001,
 "at": [
 0,
 0,
-0
+-4.488
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 5.084904000000001,
+"at": [
+0,
+0,
+-4.488
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 6.121632000000001,
+"at": [
+0,
+0,
+-4.488
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -6090,6 +10044,26 @@
 ],
 "sc": 1.3,
 "rad": 17.612,
+"rad2": 17.612,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.12,
+0.55
+],
+[
+0.3,
+1.0
+],
+[
+1.0,
+1.0
+]
+],
+"mode": "",
 "z": [
 -17.612,
 22.644000000000002
@@ -6097,24 +10071,109 @@
 "segs": 6
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 11.322000000000001,
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.7,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 5.5352,
 "at": [
 0,
 0,
-0
+-5.032
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 5.701256,
+"at": [
+0,
+0,
+-5.032
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.74,
+"R": 6.8636479999999995,
+"at": [
+0,
+0,
+-5.032
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "ring",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.9500000000000001,
+"rad": 5.258439999999999,
+"rad2": 1.10704,
+"rows": [
+[
+0.0,
+0.0
+],
+[
+0.18,
+1.0
+],
+[
+0.6,
+0.75
+],
+[
+1.0,
+0.0
+]
+],
+"mode": "falloff",
+"z": [
+-6.69256,
+9.91304
+],
+"segs": 5
 },
 {
 "k": "sleeve",
@@ -6166,44 +10225,111 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "vortex",
-"hs": 19.549999999999997,
+"k": "band",
+"el": "frost",
 "col": [
 0.45,
 0.75,
 1.0
 ],
 "sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"rad": 12.75,
+"w": 3.74,
+"tilt": 0.25,
 "at": [
 0,
 0,
-0
+-5.949999999999999
 ],
-"mirror": false,
-"alpha": false
+"us": 3
 },
 {
-"k": "card",
-"tex": "orb_frost",
-"hs": 10.2,
+"k": "band",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.7,
+"rad": 9.350000000000001,
+"w": 2.72,
+"tilt": -0.2,
+"at": [
+0,
+0,
+3.4000000000000004
+],
+"us": -2.5
+},
+{
+"k": "sphere",
+"el": "frost",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.9,
-"flip": true,
-"phase": 0.0,
+"sc": 0.62,
+"R": 4.42,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 4.5526,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "frost",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.56,
+"R": 5.4807999999999995,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -6255,44 +10381,111 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "vortex",
-"hs": 22.677999999999997,
+"k": "band",
+"el": "shock",
 "col": [
 0.62,
 0.55,
 1.0
 ],
 "sc": 1.1,
-"flip": true,
-"phase": 0.0,
+"rad": 14.79,
+"w": 4.3384,
+"tilt": 0.25,
 "at": [
 0,
 0,
-0
+-6.901999999999999
 ],
-"mirror": false,
-"alpha": false
+"us": 3
 },
 {
-"k": "card",
-"tex": "orb_shock",
-"hs": 11.831999999999999,
+"k": "band",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.7,
+"rad": 10.846,
+"w": 3.1552,
+"tilt": -0.2,
+"at": [
+0,
+0,
+3.944
+],
+"us": -2.5
+},
+{
+"k": "sphere",
+"el": "shock",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.9,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 5.1272,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 5.281016,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "shock",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.62,
+"R": 6.357728,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -6344,44 +10537,111 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "vortex",
-"hs": 25.806,
+"k": "band",
+"el": "arcane",
 "col": [
 0.4,
 0.62,
 1.0
 ],
 "sc": 1.2000000000000002,
-"flip": true,
-"phase": 0.0,
+"rad": 16.830000000000002,
+"w": 4.936800000000001,
+"tilt": 0.25,
 "at": [
 0,
 0,
-0
+-7.854
 ],
-"mirror": false,
-"alpha": false
+"us": 3
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 13.464,
+"k": "band",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.7,
+"rad": 12.342000000000002,
+"w": 3.5904000000000003,
+"tilt": -0.2,
+"at": [
+0,
+0,
+4.488
+],
+"us": -2.5
+},
+{
+"k": "sphere",
+"el": "arcane",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.9,
-"flip": true,
-"phase": 0.0,
+"sc": 0.76,
+"R": 5.8344000000000005,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 6.009432,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "arcane",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.6799999999999999,
+"R": 7.234656,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -6453,44 +10713,111 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "vortex",
-"hs": 28.933999999999997,
+"k": "band",
+"el": "fire",
 "col": [
 1.0,
 0.45,
 0.1
 ],
 "sc": 1.3,
-"flip": true,
-"phase": 0.0,
+"rad": 18.87,
+"w": 5.5352,
+"tilt": 0.25,
 "at": [
 0,
 0,
-0
+-8.806
 ],
-"mirror": false,
-"alpha": false
+"us": 3
 },
 {
-"k": "card",
-"tex": "orb_fire",
-"hs": 15.096,
+"k": "band",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.7,
+"rad": 13.838000000000001,
+"w": 4.0256,
+"tilt": -0.2,
+"at": [
+0,
+0,
+5.032
+],
+"us": -2.5
+},
+{
+"k": "sphere",
+"el": "fire",
 "col": [
 1,
 1,
 1
 ],
-"sc": 0.9,
-"flip": true,
-"phase": 0.0,
+"sc": 0.8300000000000001,
+"R": 6.5416,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 6.737848,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "fire",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.74,
+"R": 8.111584,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
 },
 {
 "k": "sleeve",
@@ -6595,24 +10922,92 @@
 "alpha": false
 },
 {
-"k": "card",
-"tex": "orb_arcane",
-"hs": 17,
+"k": "sphere",
+"el": "sun",
 "col": [
-1.0,
-0.85,
-0.45
+1,
+1,
+1
 ],
-"sc": 1.0,
-"flip": true,
-"phase": 0.0,
+"sc": 0.69,
+"R": 7.0,
 "at": [
 0,
 0,
 0
 ],
-"mirror": false,
-"alpha": false
+"mode": "falloff",
+"us": 9,
+"vs": 13,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"R": 7.21,
+"at": [
+0,
+0,
+0
+],
+"mode": "falloff",
+"us": -6.5,
+"vs": -17,
+"ru": 2,
+"rv": 1.3,
+"tip": 0.0,
+"single": true
+},
+{
+"k": "sphere",
+"el": "sun",
+"col": [
+1.0,
+0.85,
+0.45
+],
+"sc": 0.62,
+"R": 8.68,
+"at": [
+0,
+0,
+0
+],
+"mode": "rim",
+"us": -11,
+"vs": 7,
+"ru": 1,
+"rv": 1.0,
+"tip": 0.0,
+"single": false
+},
+{
+"k": "band",
+"el": "arcane",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.7,
+"rad": 11,
+"w": 1.0,
+"tilt": 1.1,
+"at": [
+0,
+0,
+0
+],
+"us": 6
 }
 ]
 },
@@ -6689,21 +11084,57 @@
 1152,
 960
 ],
-"gauntlet_fx_glow": [
+"surf_fire": [
 0,
 11520,
+1024,
+512
+],
+"surf_frost": [
+0,
+12032,
+1024,
+512
+],
+"surf_shock": [
+0,
+12544,
+1024,
+512
+],
+"surf_sun": [
+0,
+13056,
+1024,
+512
+],
+"surf_arcane": [
+0,
+13568,
+1024,
+512
+],
+"surf_soul": [
+0,
+14080,
+1024,
+512
+],
+"gauntlet_fx_glow": [
+0,
+14592,
 256,
 256
 ],
 "gauntlet_fx_motes": [
 256,
-11520,
+14592,
 256,
 256
 ],
 "gauntlet_fx_swirl": [
 512,
-11520,
+14592,
 256,
 256
 ]

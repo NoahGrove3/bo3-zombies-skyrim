@@ -57,15 +57,17 @@ const GL = (function () {
     ctx.drawImage(glc, (W - sw) / 2, (H - sh) / 2, sw, sh, 0, 0, v.cv.width, v.cv.height);
   }
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const v = e.target.__view; if (v) v.visible = e.isIntersecting; }), { rootMargin: '80px' }) : null;
-  let last = 0; const t0 = performance.now();
+  let last = 0, rot = 0; const t0 = performance.now();
   function loop(now) {
     requestAnimationFrame(loop);
     if (now - last < 1000 / 30 - 2) return;   // (30 frames a second)
     last = now;
     const t = (now - t0) / 1000;
     let n = 0;
-    for (const v of views) {
-      if (!v.visible || !v.ready || document.hidden) continue;
+    // (Nov 30: with more than ten in sight, each frame starts where the last stopped - every view gets its turn, none starves)
+    const arr = [...views].filter(v => v.visible && v.ready && !document.hidden), k0 = arr.length > 10 ? (rot = (rot + 10) % arr.length) : 0;
+    for (let i = 0; i < arr.length; i++) {
+      const v = arr[(k0 + i) % arr.length];
       if (++n > 10) break;
       fit(v);
       try { v.tick(t); draw(v); } catch (e) { console.error(e); v.ready = false; }
@@ -398,4 +400,119 @@ function lookStyle(d, look) {
   const el = LOOK_ELEM[p1] || LOOK_ELEM[d.c1] || 'arcane';
   const h1 = COLS[p1] || p1, h2 = COLS[p2] || p2, c1 = new THREE.Color(h1), c2 = new THREE.Color(h2).lerp(new THREE.Color('#ffffff'), .55), c0 = new THREE.Color(h1).multiplyScalar(.18);
   return Object.assign(st, { el, c0: '#' + c0.getHexString(), c1: '#' + c1.getHexString(), c2: '#' + c2.getHexString() });
+}
+
+// ================================================================ (Nov 30) the spell models in 3D
+// (Noah, Nov 30: "The models textures needs to be 4k 3D 360 degrees" - his pick: real 3D shapes) each spell's Magic-menu model built
+// here from the same layers tools/spellmenu.py gives the game (spellmodels.json): its spheres of the element's matter wearing the
+// element's surface sliding round them, soft at the edge (falloff) or bright only there (rim), its bands, sleeves of motes, walls
+// and blades of rising flame, the soft glow cards facing you - added light, as the game's effect shaders draw them - turning whole on
+// a turntable (drag to turn it yourself)
+const SPVS = `attribute float va; varying vec2 vUv; varying float vA, vF; void main(){ vUv = uv; vA = va; vec4 mv = modelViewMatrix * vec4(position, 1.);
+  vec3 n = normalize(normalMatrix * normal); vF = abs(dot(n, normalize(-mv.xyz))); gl_Position = projectionMatrix * mv; }`;
+const SPFS = `uniform sampler2D map; uniform vec2 off; uniform vec3 col; uniform float gain, mode; varying vec2 vUv; varying float vA, vF;
+void main(){ vec3 t = texture2D(map, vUv + off).rgb; float f = mode > 1.5 ? pow(1.0 - vF, 1.4) : mode > 0.5 ? vF : 1.0;
+  gl_FragColor = vec4(t * col * gain * vA * f, 1.0); }`;
+const SPTEX = {};
+function spTex(name) {
+  if (SPTEX[name]) return SPTEX[name];
+  const c = typeof spTinted === 'function' ? spTinted(name, [1, 1, 1]) : null; if (!c) return null;
+  const T = new THREE.CanvasTexture(c); T.flipY = false; T.wrapS = T.wrapT = THREE.RepeatWrapping; T.encoding = THREE.sRGBEncoding; T.anisotropy = 4;
+  return (SPTEX[name] = T);
+}
+function spGeom(L) {
+  // the same shapes, vertex for vertex, as tools/spellmenu.py writes them (in the game's space: z up)
+  const V = [], N = [], UV = [], A = [], F = [];
+  const quad = (a, b, c, d) => F.push(a, c, b, b, c, d);
+  if (L.k === 'sphere') {
+    const nu = 40, nv = 24, R = L.R, at = L.at || [0, 0, 0], tip = L.tip || 0;
+    for (let i = 0; i <= nv; i++) { const th = Math.PI * i / nv; for (let j = 0; j <= nu; j++) {
+      const ph = 2 * Math.PI * j / nu, nx = Math.sin(th) * Math.cos(ph), ny = Math.sin(th) * Math.sin(ph), nz = Math.cos(th);
+      const k = 1 + tip * Math.max(0, nz) ** 3, sq = 1 - 0.35 * tip * Math.max(0, nz) ** 2;
+      V.push(at[0] + R * nx * sq, at[1] + R * ny * sq, at[2] + R * nz * k); N.push(nx, ny, nz); UV.push(j / nu * L.ru, i / nv * L.rv); A.push(1); } }
+    for (let i = 0; i < nv; i++) for (let j = 0; j < nu; j++) { const a = i * (nu + 1) + j; quad(a, a + 1, a + nu + 1, a + nu + 2); }
+  } else if (L.k === 'band') {
+    const nu = 64, at = L.at || [0, 0, 0], ct = Math.cos(L.tilt), st = Math.sin(L.tilt);
+    for (let j = 0; j <= nu; j++) { const ph = 2 * Math.PI * j / nu;
+      [[L.rad - L.w, 0], [L.rad, 1], [L.rad + L.w, 0]].forEach(([rr, al], q) => { const x = rr * Math.cos(ph), y = rr * Math.sin(ph);
+        V.push(at[0] + x, at[1] + y * ct, at[2] + y * st); N.push(0, -st, ct); UV.push(j / nu * 6, q * 0.08); A.push(al); }); }
+    for (let j = 0; j < nu; j++) for (let q = 0; q < 2; q++) { const a = j * 3 + q, b = a + 3; F.push(a, b, a + 1, a + 1, b, b + 1); }
+  } else if (L.k === 'sleeve') {
+    const nu = L.nu || 24, nv = L.nv || 10;
+    for (let i = 0; i <= nv; i++) { const q = i / nv, z = L.z[0] + (L.z[1] - L.z[0]) * q, r = L.r[0] + (L.r[1] - L.r[0]) * q;
+      for (let j = 0; j <= nu; j++) { const a = 2 * Math.PI * j / nu; V.push(r * Math.cos(a), r * Math.sin(a), z); N.push(Math.cos(a), Math.sin(a), 0); UV.push(j / nu * 2, q); A.push(Math.sin(Math.PI * q) ** 1.2); } }
+    for (let i = 0; i < nv; i++) for (let j = 0; j < nu; j++) { const a = i * (nu + 1) + j, b = a + 1, c = a + nu + 1, d = c + 1; F.push(a, c, b, b, c, d); }
+  } else if (L.k === 'ring') {
+    const per = 6, rows = L.rows || [[0, 0], [0.12, 0.55], [0.3, 1], [1, 1]], C = SPFLIP.cols, Rw = SPFLIP.rows, r2 = L.rad2 == null ? L.rad : L.rad2;
+    for (let s = 0; s < L.segs; s++) { const base = V.length / 3;
+      for (let j = 0; j <= per; j++) { const a = 2 * Math.PI * (s + j / per) / L.segs;
+        for (const [q, al] of rows) { const rr = L.rad + (r2 - L.rad) * q; V.push(rr * Math.cos(a), rr * Math.sin(a), L.z[0] + (L.z[1] - L.z[0]) * q); N.push(Math.cos(a), Math.sin(a), 0); UV.push(j / per / C, (1 - q) / Rw); A.push(al); } }
+      const nr = rows.length; for (let j = 0; j < per; j++) for (let k = 0; k < nr - 1; k++) { const a = base + j * nr + k, b = a + nr; F.push(a, b, a + 1, a + 1, b, b + 1); } }
+  } else if (L.k === 'blade') {
+    const n = 16, C = SPFLIP.cols, Rw = SPFLIP.rows;
+    for (const plane of [0, 1]) { const base = V.length / 3;
+      for (let i = 0; i <= n; i++) { const q = i / n, z = L.z[0] + (L.z[1] - L.z[0]) * q;
+        const foot = Math.sqrt(Math.max(0, 1 - (1 - Math.min(q, 0.18) / 0.18) ** 2));
+        const hw = L.w * (q < 0.7 ? 1 : (1 - q) / 0.3) ** 0.8 * (0.35 + 0.65 * foot);
+        for (const [side, uu] of [[-1, 0], [1, 1 / C]]) { const x = side * hw; if (plane === 0) V.push(x, 0, z); else V.push(0, x, z); N.push(plane ? 1 : 0, plane ? 0 : 1, 0); UV.push(uu, (1 - q) / Rw); A.push(Math.min(1, q / 0.2) ** 1.5); } }
+      for (let i = 0; i < n; i++) { const a = base + 2 * i; F.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
+  } else if (L.k === 'card') {
+    const hs = L.hs, cu = L.flip ? 1 / SPFLIP.cols : 1, cv = L.flip ? 1 / SPFLIP.rows : 1;
+    for (const [X, Y, uu, vv] of [[-hs, hs, 0, 0], [hs, hs, cu, 0], [hs, -hs, cu, cv], [-hs, -hs, 0, cv]]) { V.push(X, Y, 0); N.push(0, 0, 1); UV.push(L.mirror ? cu - uu : uu, L.mirror ? cv - vv : vv); A.push(1); }
+    F.push(0, 1, 2, 0, 2, 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); g.setAttribute('va', new THREE.Float32BufferAttribute(A, 1)); g.setIndex(F);
+  return g;
+}
+let SPFLIP = { cols: 12, rows: 10, fps: 60 };
+function spellView(cv, spec, o = {}) {
+  SPFLIP = ((typeof D !== 'undefined' && D.spellmodels) || {})._flip || SPFLIP;
+  const scene = new THREE.Scene(); scene.background = o.clear ? null : new THREE.Color(0x05070a);
+  const cam = new THREE.PerspectiveCamera(24, 1, 1, 4000);
+  const turn = new THREE.Group(), tilt = new THREE.Group(), game = new THREE.Group(); game.rotation.x = -Math.PI / 2;   // (the game's z up)
+  tilt.add(game); turn.add(tilt); scene.add(turn); tilt.rotation.x = 0.18;
+  const v = { cv, scene, cam, ready: false, visible: false, bloom: 0.8, yaw: 0, list: [], cards: [] };
+  let drag = null;
+  cv.style.cursor = 'grab'; cv.style.touchAction = 'pan-y';
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, yaw: v.yaw }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', e => { if (drag) v.yaw = drag.yaw + (e.clientX - drag.x) * 0.012; });
+  const up = () => { drag = null; cv.style.cursor = 'grab'; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const build = () => {
+    let rb = 1;
+    for (const L of spec.layers) {
+      if (!L.k || L.k === 'base' || L.alpha) continue;
+      const T = spTex(L.k === 'sphere' || L.k === 'band' ? 'surf_' + L.el : L.tex); if (!T) return false;
+      const u = { map: { value: T }, off: { value: new THREE.Vector2() }, col: { value: new THREE.Color(L.col[0], L.col[1], L.col[2]) }, gain: { value: L.sc }, mode: { value: L.mode === 'rim' ? 2 : L.mode === 'falloff' ? 1 : 0 } };
+      const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: SPVS, fragmentShader: SPFS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: L.single ? THREE.FrontSide : THREE.DoubleSide });
+      const mesh = new THREE.Mesh(spGeom(L), m); mesh.layers.enable(1); mesh.frustumCulled = false;
+      if (L.k === 'card') { const h = new THREE.Group(); const at = L.at || [0, 0, 0]; h.position.set(at[0], at[1], at[2]); h.add(mesh); game.add(h); v.cards.push(h); }
+      else { game.add(mesh); mesh.geometry.computeBoundingSphere(); const bs = mesh.geometry.boundingSphere; rb = Math.max(rb, bs.center.length() + bs.radius); }
+      v.list.push({ L, u });
+    }
+    // framed: in a menu's box, filling it (o.fill); in the Spell models tab all at one scale, so each rung shows bigger than the last
+    v.dist = o.fill ? rb * 1.12 / Math.tan(THREE.MathUtils.degToRad(12)) / o.fill : 26 / Math.tan(THREE.MathUtils.degToRad(12));
+    return true;
+  };
+  let built = false;
+  v.tick = t => {
+    if (!built && !(built = build())) return;
+    if (!drag && o.spin !== false) v.yaw += 0.006;
+    turn.rotation.y = v.yaw;
+    cam.aspect = GL.W / GL.H; cam.updateProjectionMatrix();   // (the whole picture's shape: the canvas shows its middle)
+    cam.position.set(0, 0, v.dist); cam.lookAt(0, 0, 0);
+    const FL = SPFLIP, NF = FL.cols * FL.rows;
+    for (const { L, u } of v.list) {
+      if (L.k === 'sphere' || L.k === 'band' || L.k === 'sleeve') {
+        const ox = L.us ? (t / L.us) % 1 : 0, oy = L.vs ? -(t / L.vs) % 1 : 0; u.off.value.set(ox, oy);
+      } else if (L.flip || L.k === 'ring' || L.k === 'blade') {
+        const f = Math.floor((t + (L.phase || 0)) * FL.fps) % NF; u.off.value.set((f % FL.cols) / FL.cols, Math.floor(f / FL.cols) / FL.rows);
+      }
+    }
+    const q = new THREE.Quaternion();
+    for (const h of v.cards) { h.parent.getWorldQuaternion(q); h.quaternion.copy(q.invert().multiply(cam.quaternion)); }
+  };
+  v.ready = true;
+  return GL.add(v);
 }

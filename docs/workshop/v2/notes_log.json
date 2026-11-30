@@ -1,5 +1,60 @@
 [
  {
+  "build": "Your doc notes, Nov 30 morning (built in 5c40f43)",
+  "date": "2026-11-30",
+  "notes": [
+   {
+    "when": "2026-11-30 02:50",
+    "where": "doc: UI > Screens (Inventory, new)",
+    "note": "The model needs to be centered with the bottom right box and show the actual model for the weapon with its finalized look animations even the preview needs to be updated. ",
+    "choice": "change",
+    "done": "The workshop's Inventory shows a real model turning in the middle of the box - Soulrender, Legendary, in your picked look; in the game the model already turns about its middle and wears its look."
+   },
+   {
+    "when": "2026-11-30 02:53",
+    "where": "doc: UI > Screens (Tab menu, new)",
+    "note": "This is perfect but make sure the icons are centered with the gold background circles ",
+    "choice": "change",
+    "done": "Each sign centred on its medallion in the game and the doc (the Items pack drawn a little higher); the names under the circles."
+   },
+   {
+    "when": "2026-11-30 02:58",
+    "where": "doc: Weapons > Spell models",
+    "note": "For the touch spells move the flame part lower so it’s aligned with the orb. For the Grasp Of Apocrypha model make the tentacles 4k 3D 360 Degrees and hyper realistic they need to look magical. ",
+    "choice": "",
+    "done": "The touch spells' flame rises out of the orb (5c40f43); the tentacles: your pick, Hermaeus Mora's own from Dragonborn - next, once your PC is linked."
+   },
+   {
+    "when": "2026-11-30 09:42",
+    "where": "doc: Weapons > Tablet lineup (Sweetroll of the Damned)",
+    "note": "Can you cover the hole in the middle of the cake under the fuse?",
+    "choice": "add",
+    "done": "Your pick: a swirl of the roll's own icing piped round the fuse (your PC)."
+   },
+   {
+    "when": "2026-11-30 09:42",
+    "where": "doc: Weapons > Tablet lineup (Frostbite Egg Sac)",
+    "note": "Make the textures 4k on the spider egg ",
+    "choice": "add",
+    "done": "Its 4K sheet grown from Skyrim's 128 px one: glossy egg-beads, webbing, its own colours - sharp up close (your PC)."
+   },
+   {
+    "when": "2026-11-30 09:44",
+    "where": "doc: UI > Screens (Magic menu, new)",
+    "note": "The models textures needs to be 4k 3D 360 degrees and large enough to fill the bottom right box open area. Also remove the black square background behind the model ",
+    "choice": "change",
+    "done": "Your pick: every spell model real 3D with 4K surfaces (5c40f43); in the workshop the model fills the box, turning, no square behind it."
+   },
+   {
+    "when": "2026-11-30 09:50",
+    "where": "chat",
+    "note": "(answers) Real 3D shapes; Skyrim's own (Dragonborn) tentacles; an icing dollop",
+    "choice": "",
+    "done": "Logged in Decisions."
+   }
+  ]
+ },
+ {
   "build": "Your doc notes, Nov 30 early morning (built in f12f3cc)",
   "date": "2026-11-30",
   "notes": [

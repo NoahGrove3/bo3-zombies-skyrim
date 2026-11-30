@@ -1973,6 +1973,31 @@ LATEST = dict(build=NB17, when='Nov 30, early morning', title='Your notes: the T
     'The workshop\'s Magic menu shows our own spell models, in the list and beside the chosen spell.',
 ])
 
+# ================================================================================================ (Noah, Nov 30 morning, his notes on the
+# workshop and his answers: real 3D spell models; Skyrim's own tentacles for the Apocrypha; an icing dollop on the sweet roll)
+NB18 = '5c40f43'
+SYSTEMS_CHECKED = NB18
+U('sp_models', what='Your notes and picks: as Skyrim\'s Fire Bolt shows its flaming ball, every spell the Echo Altar gives - the other mods\' and Skyrim\'s too - shows its own model in the Magic menu, one per ladder, each rung bigger and fiercer. (Nov 30, your pick: real 3D shapes) each is real 3D now and turns whole with the menu: a ball of the element\'s own matter - its 4K surface (fire\'s turbulent lava-light, frost\'s crazed crystal, lightning\'s plasma filaments, the sun\'s granules, arcane flowing streams, a soul\'s wisps in its family\'s colour) sliding round it in two layers that boil through each other - inside a corona bright at its edge; fire and the sun with flames licking up off it all the way round; bands circling the higher rungs; the walls, storms and touch spells built round the same balls. The touch spells\' flame now rises straight out of the orb at its foot (your note).',
+  how='Open the Magic menu on a few spells of each ladder and turn the model with the mouse.', look='A solid-looking ball of the element from every side, its surface moving; the touch spells\' flame rising out of the orb.', since=NB18)
+U('ui_tab3', st='ready', what='Your notes: the Tab menu\'s four signs drawn ahead at 4K quality and played at 60 fps - 2-second loops that never jump - each now centred on its gold medallion (your note, Nov 30), its name under the circle.', since=NB18)
+U('ui_mag3', st='ready', what='Your notes: the spell\'s model in the Magic menu is our own - real 3D now (your pick), filling the box under the spell\'s details. (The workshop\'s Magic menu shows the same models in 3D, turning, filling that box with no square behind them.)', since=NB18)
+U('ui_inv3', st='ready', what='Your notes: the item\'s model turned about its own middle, so it stays centred in the box under its card, and one of our weapons wearing its look at the tier it\'s at. (Nov 30: the workshop\'s Inventory shows it so - Soulrender, Legendary, in the look you picked, turning in the middle of the box.)',
+  how='Open the Inventory on one of our weapons with a look.', look='The weapon turning in the middle of the box, its look moving on it.', since=NB18)
+U('tb_skyclutter', what='Your notes: the Sweetroll of the Damned is Skyrim\'s own sweet roll with our lit fuse set in its middle, its sparks still spitting - and (Nov 30, your pick) a swirl of the roll\'s own icing piped round the fuse, covering the hole; the Frostbite Egg Sac is Skyrim\'s own frostbite spider egg sac, the size of a baseball in your palm, its 4K sheet grown from Skyrim\'s small one (a cluster of glossy egg-beads with webbing over them, in its own colours) so it\'s sharp up close. Both from your install, on your PC only.', since=NB18)
+F('tb_apotent', 'tablet', 'The Grasp of Apocrypha\'s tentacles: Hermaeus Mora\'s own', 'building', 'Your note and pick: the tentacles rising out of the book real 3D and seen from every side - Hermaeus Mora\'s own tentacles from Dragonborn in your install, with a magical glow. Needs your PC linked to this chat to take them from your Skyrim (your PC only).', since=NB18)
+DECIDED += [
+    dict(when='2026-11-30', sys='spells', q='The spell models in 3D, turning 360: how?', pick='Real 3D shapes', where='chat', done='Built in 5c40f43.'),
+    dict(when='2026-11-30', sys='tablet', q='The Grasp of Apocrypha\'s tentacles in 3D: whose?', pick='Skyrim\'s own (Dragonborn)', where='chat', done='Next, once your PC is linked.'),
+    dict(when='2026-11-30', sys='tablet', q='What covers the hole in the sweet roll under the fuse?', pick='An icing dollop', where='chat', done='Built in 5c40f43 (your PC).'),
+]
+LATEST = dict(build=NB18, when='Nov 30, morning', title='Your notes: every spell model real 3D; icing round the fuse; a sharp spider egg', changes=[
+    'Every spell model real 3D, turning with the menu: balls of the element\'s own matter in 4K surfaces, coronas, flames and bands.',
+    'The touch spells\' flame rises straight out of the orb.',
+    'The Tab signs centred on their gold medallions.',
+    'The sweet roll\'s hole covered with a dollop of its own icing round the fuse; the spider egg sac sharp at 4K (on your PC).',
+    'The workshop\'s Magic and Inventory menus: the real models, turning, filling the box with no square behind them.',
+])
+
 def main():
     class_looks()
     wonder_looks()

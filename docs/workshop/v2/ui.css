@@ -524,7 +524,9 @@ a.wlink { display: block; color: inherit; text-decoration: none; } a.wlink:hover
 .stage .c-bars { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
 /* (Nov 29 afternoon: the Tab menu's animated signs - their own colours kept, the medal's stroke for the plain lines) */
 .stage .m-tabnew .medal svg.anim { width: calc(3.2 * var(--u)); height: calc(3.2 * var(--u)); overflow: visible; }
-.stage .m-tabnew .medal .tsign { display: block; width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); margin: calc(-.6 * var(--u)) 0 calc(-.4 * var(--u)); background: url(live/tabicons.webp) 0 0 / 1200% 4000% no-repeat; opacity: .88; } .stage .m-tabnew .medal.on .tsign { opacity: 1; filter: brightness(1.12); }
+.stage .m-tabnew .medal:has(.tsign) { display: block; }   /* (Nov 30: "make sure the icons are centered with the gold background circles" - the sign on the circle's centre, its name under the circle as the game has it) */
+.stage .m-tabnew .medal .tsign { position: absolute; left: 50%; top: 50%; width: calc(4.6 * var(--u)); height: calc(4.6 * var(--u)); transform: translate(-50%, -50%); background: url(live/tabicons.webp) 0 0 / 1200% 4000% no-repeat; opacity: .88; }
+.stage .m-tabnew .medal:has(.tsign) b { position: absolute; left: 50%; top: calc(100% + .5 * var(--u)); transform: translateX(-50%); white-space: nowrap; } .stage .m-tabnew .medal.on .tsign { opacity: 1; filter: brightness(1.12); }
 .stage .m-tabnew .medal svg.anim.magic { width: calc(3.8 * var(--u)); height: calc(3.8 * var(--u)); filter: drop-shadow(0 0 calc(.4 * var(--u)) rgba(150,170,255,.8)); }
 /* (Nov 29 afternoon: the spell's own Skyrim model, live) */
 .stage .m-new .mmodel.spell canvas.sk-spell { width: calc(15 * var(--u)); height: calc(15 * var(--u)); display: block; margin: 0 auto; }
@@ -535,3 +537,11 @@ a.wlink { display: block; color: inherit; text-decoration: none; } a.wlink:hover
 .spfig{margin:0;width:200px;max-width:calc(50% - 6px)}.spfig canvas{width:100%;height:auto;aspect-ratio:1;border-radius:10px;display:block;background:#05070c}
 .spfig figcaption{font-size:13px;margin-top:4px;line-height:1.3}.spfig figcaption span{display:block;color:var(--muted,#888);font-size:12px}
 .spstack{position:relative}.spstack canvas+canvas{position:absolute;inset:0;background:transparent!important;pointer-events:none}
+
+/* (Noah, Nov 30: the new Inventory's and Magic menu's models - "centered with the bottom right box", "large enough to fill the bottom
+   right box open area", "remove the black square background behind the model") the box's whole open space, the model centred in it;
+   the picture screened over the card, so its dark ground drops away and only the light and the model show */
+.stage .m-new .mdet .mmodel.model3d { width: 100%; align-self: stretch; flex: 1 1 auto; min-height: calc(18 * var(--u)); margin-top: auto; display: block; position: relative; }
+.stage .m-new .mdet .mmodel.model3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); }
+.stage .m-new .mdet .mmodel.model3d canvas[data-inv3d] { mix-blend-mode: normal; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }   /* (the weapon's own lit model: its dark ground faded out round it, no square) */
+.stage .m-new .mrow canvas.sk3d.mini { width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); margin: calc(-.3 * var(--u)) 0; mix-blend-mode: screen; flex: none; }
