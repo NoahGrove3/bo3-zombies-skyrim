@@ -1,5 +1,60 @@
 [
  {
+  "build": "Your doc notes, Nov 30 early morning (built in f12f3cc)",
+  "date": "2026-11-30",
+  "notes": [
+   {
+    "when": "2026-11-30 06:45",
+    "where": "doc: Weapons > Tablet lineup (Sweetroll of the Damned)",
+    "note": "Can you make the model for this the Actual Skyrim sweet roll with our fuse built into it? ",
+    "choice": "add",
+    "done": "Skyrim's own sweet roll, our lit fuse set into the hole in its middle, its textures at 4K - from your install, on your PC only."
+   },
+   {
+    "when": "2026-11-30 06:47",
+    "where": "doc: Weapons > Tablet lineup (Frostbite Egg Sac)",
+    "note": "Make this model the actual Skyrim frost spider sac in the size of a baseball in the players palm ",
+    "choice": "add",
+    "done": "Skyrim's own frostbite spider egg sac, baseball-sized in your palm, its textures at 4K - on your PC only."
+   },
+   {
+    "when": "2026-11-30 06:48",
+    "where": "doc: Weapons > Tablet moves (Gravebell Mace)",
+    "note": "This moves color needs to be gold not white ",
+    "choice": "toll / gravetoll",
+    "done": "The toll and the Grave Toll all gold in the game (the white Sun Fire flash in it coloured gold) and in the doc."
+   },
+   {
+    "when": "2026-11-30 06:51",
+    "where": "doc: Weapons > Tablet moves (Frostbite Egg Sac)",
+    "note": "This should be an ice color ",
+    "choice": "web / cocoon",
+    "done": "Its burst, ground mist and the deaths in its web are frost now, in the game and the doc."
+   },
+   {
+    "when": "2026-11-30 06:55",
+    "where": "doc: UI > Screens (Magic menu, new)",
+    "note": "This needs to be updated to the new inventory models ",
+    "choice": "change",
+    "done": "The doc's Magic menu shows our own spell models, in the list and big beside the chosen spell - as the game has them."
+   },
+   {
+    "when": "2026-11-30 06:57",
+    "where": "doc: UI > Screens (Tab menu, new)",
+    "note": "This is a good start but the animations for the icons should be very high quality with 4k effects and 60fps so it’s smooth and has a clean loop of the animation. ",
+    "choice": "change",
+    "done": "Each sign drawn ahead at 4K quality: 120 frames, a 2 s loop at 60 fps, every motion turning whole times so it never jumps (f12f3cc)."
+   },
+   {
+    "when": "2026-11-30 06:40",
+    "where": "doc: Weapons (relics, wonders, Tablet lineup, UI)",
+    "note": "(picks) the nine relics ok; the Wyrmspine Javelin and the Soulcaller ok; Lil' Atronach, Spriggan's Heartroot and the Ward-Shield no; the Tablet screen ok; the Apocrypha's look: keep Green Mist",
+    "choice": "",
+    "done": "Logged in Decisions; the three cut from the Tablet in f12f3cc."
+   }
+  ]
+ },
+ {
   "build": "Your message and doc note, Nov 30 (built in 369fbd7 and 7728786)",
   "date": "2026-11-30",
   "notes": [

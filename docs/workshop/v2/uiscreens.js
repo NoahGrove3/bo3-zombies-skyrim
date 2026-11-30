@@ -335,22 +335,23 @@ const ALTAR_BODY = {
 };
 const CLASSPICK = () => `<div class="c-classart">${[['cls_magicconjurer.jpg', 'Summoner', 'Radiant Quarterstaff'], ['cls_magicschooldestruction.jpg', 'Destruction', 'Carian Wand'], ['cls_skillalchemyalchemist.jpg', 'Alchemist', 'Shadowflame Scythe'], ['cls_magicbattlemage.jpg', 'Spellsword', 'Spellbound Rapier']].map(([p, n, w], i) => `<div class="${i === 2 ? 'on' : ''}" style="background-image:url('${ART(p)}')"><b>${n}</b><span>${w}</span></div>`).join('')}</div><div class="c-classhead"><b>CHOOSE YOUR PATH</b><small>Each player picks their own path.</small></div>`;
 // ---- Skyrim's menus: recoloured (Untarnished UI's layout) or remade (ours)
-const SPELLS = [['el_fire', 'Fireball', 'Adept', '45'], ['el_frost', 'Ice Spike', 'Apprentice', '27'], ['el_shock', 'Chain Lightning', 'Adept', '52'], ['el_arcane', 'Arcane Cascade', 'Apprentice', '20'], ['el_sun', 'Searing Grasp', 'Expert', '45/s'], ['el_poison', 'Acid Spray', 'Adept', '38']];
+const SPELLS = [['el_fire', 'Fireball', 'Adept', '45'], ['el_frost', 'Ice Spike', 'Apprentice', '27'], ['el_shock', 'Chain Lightning', 'Adept', '52'], ['el_arcane', 'Arcane Cascade', 'Apprentice', '20'], ['el_sun', 'Searing Grasp', 'Expert', '45/s'], ['el_fire', 'Wall of Flames', 'Adept', '38']];
+// (Noah, Nov 30, the new Magic menu: "This needs to be updated to the new inventory models") each spell's own model, as the game shows it
+// (tools/spellmenu.py, the Spell models tab): the list's small ones and the big one turning beside the chosen spell
+const SPELL_MODEL = { 'Fireball': 'destruction_fire_2', 'Ice Spike': 'destruction_frost_1', 'Chain Lightning': 'destruction_shock_1', 'Arcane Cascade': 'spellsword_blood_3', 'Searing Grasp': 'spellsword_sun_3', 'Wall of Flames': 'destruction_walls_1' };
 const ITEMS = [['Carian Wand', 'Wand', '24', 'Epic'], ['Destruction Set: Robes', 'Robes', '', ''], ['Frostmourn', 'Tablet &middot; 66 uses', '31', 'Epic'], ['Fire Flask', 'Flask', '3', ''], ['Sweetroll', 'Food', '', ''], ['Troll\'s Hide Mead', 'Brew', '', '']];
-// (Noah, Nov 29: "make the icons for each category animated that makes sense for the menu like the magic tab should have a magical
-// high quality animation") the Tab menu's four medallions as the game has them (src/HudMenus.inl: Skills above, Items right, Map below,
-// Magic left), each sign alive as the game draws it: the skills' bars rising in turn, an arcane circle turning round a living flame
-// with sparks orbiting, the pack swaying with a coin flashing out, the map's route drawing itself under a swinging needle
-const TAB_ICONS = [
-  ['SKILLS', `<svg viewBox="-12 -12 24 24" class="anim">${[0, 1, 2].map(q => `<g><line x1="${-7 + q * 7}" y1="7" x2="${-7 + q * 7}" y2="${-1 - q * 2}" stroke-width="2.2" stroke-linecap="round"><animate attributeName="y2" values="${-1 - q * 2};${-6 - q * 2};${-1 - q * 2}" dur="1.1s" begin="${q * .36}s" repeatCount="indefinite"/></line><circle cx="${-7 + q * 7}" r="1" fill="#ff7a3c" stroke="none"><animate attributeName="cy" values="${-3.5 - q * 2};${-8.5 - q * 2};${-3.5 - q * 2}" dur="1.1s" begin="${q * .36}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".2;1;.2" dur="1.1s" begin="${q * .36}s" repeatCount="indefinite"/></circle></g>`).join('')}</svg>`],
-  ['ITEMS', `<svg viewBox="-12 -12 24 24" class="anim"><g><path d="M-8 -3 H8 L6 9 H-6 Z M-4.5 -3 A4.5 4.5 0 0 1 4.5 -3" stroke-width="1.6"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.4s" repeatCount="indefinite"/></g><circle cx="2" r="2" fill="#ffcd5a" stroke="none"><animate attributeName="cy" values="-3;-12;-3;-3" keyTimes="0;.22;.45;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.22;.45;1" dur="1.7s" repeatCount="indefinite"/></circle></svg>`],
-  ['MAP', `<svg viewBox="-12 -12 24 24" class="anim"><path d="M-10 -6 L-3.3 -9 L3.3 -6 L10 -9 V6 L3.3 9 L-3.3 6 L-10 9 Z" stroke-width="1.6"/><path d="M-7 4.5 Q-0.5 -9 6 2" stroke="#ff7a3c" stroke-width="1.3" stroke-dasharray="1.2 1.6" fill="none" pathLength="20"><animate attributeName="stroke-dashoffset" values="20;0" dur="2.2s" repeatCount="indefinite"/></path><g><line x1="0" y1="5" x2="0" y2="-5" stroke="#e65a3c" stroke-width="1"/><animateTransform attributeName="transform" type="rotate" values="-30;30;-30" dur="2.8s" repeatCount="indefinite"/></g></svg>`],
-  ['MAGIC', `<svg viewBox="-12 -12 24 24" class="anim magic"><defs><radialGradient id="tmf" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#f6f2ff"/><stop offset=".45" stop-color="#b9a6ff"/><stop offset="1" stop-color="#6a7dff" stop-opacity="0"/></radialGradient></defs>
-<g stroke="#96beff" stroke-width=".6" fill="none" opacity=".8"><circle r="10"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(q => `<path d="M${(Math.cos(q * .785) * 10).toFixed(2)} ${(Math.sin(q * .785) * 10).toFixed(2)} l${(Math.cos(q * .785 + 1.57) * 1.4).toFixed(2)} ${(Math.sin(q * .785 + 1.57) * 1.4).toFixed(2)}"/>`).join('')}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/></g>
-<g stroke="#be96ff" stroke-width=".55" fill="none" opacity=".75"><polygon points="0,-7.6 6.6,3.8 -6.6,3.8"/><polygon points="0,7.6 6.6,-3.8 -6.6,-3.8"/><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/></g>
-<path d="M0 -8 C3 -4 5 -1 4.2 2.4 A4.3 4.3 0 0 1 -4.2 2.4 C-5 -1 -3 -4 0 -8 Z" fill="url(#tmf)" stroke="none"><animateTransform attributeName="transform" type="scale" values="1 1;.94 1.08;1.04 .95;1 1" dur=".9s" repeatCount="indefinite" additive="sum"/></path>
-${[0, 1, 2, 3, 4].map(q => `<circle r=".7" fill="#e6ecff" stroke="none"><animateMotion dur="${2.4 + q * .45}s" repeatCount="indefinite" path="M${(11).toFixed(1)} 0 A11 10 0 1 1 ${(-11).toFixed(1)} 0 A11 10 0 1 1 11 0" begin="${-q * .6}s"/><animate attributeName="opacity" values=".2;1;.2" dur="${1.2 + q * .2}s" repeatCount="indefinite"/></circle>`).join('')}</svg>`],
-];
+// (Noah, Nov 29: "make the icons for each category animated that makes sense for the menu"; Nov 30: "the animations for the icons
+// should be very high quality with 4k effects and 60fps so it's smooth and has a clean loop of the animation") the Tab menu's four
+// medallions as the game draws them (src/HudMenus.inl: Skills above, Items right, Map below, Magic left): each sign a flipbook drawn
+// ahead (tools/tabicons.py) - 120 frames, a 2 s loop at 60 fps - the skills' bars rising in turn under drifting embers, the pack
+// swaying with a coin flipping out of it, the map's route drawing itself to its mark under a swinging needle, an arcane circle
+// turning round a living flame with sparks orbiting it (here at 128 px a frame; the game's at 256)
+const TAB_ICONS = ['SKILLS', 'ITEMS', 'MAP', 'MAGIC'].map((t, i) => [t, `<i class="tsign" data-k="${i}"></i>`]);
+(function tabSignLoop() {
+  const f = Math.floor(performance.now() / 1000 * 60) % 120, c = f % 12, r = Math.floor(f / 12);
+  document.querySelectorAll('.tsign').forEach(el => { if (el.offsetParent) el.style.backgroundPosition = `${c / 11 * 100}% ${(+el.dataset.k * 10 + r) / 39 * 100}%`; });
+  requestAnimationFrame(tabSignLoop);
+})();
 // (Noah, Nov 29: "the magic model previews needs to look like the base skyrim element inventory models") Skyrim's own magic menu
 // shows each spell's own model turning: a ball of its element - for lightning a white-hot core inside a sphere of arcs that crack
 // and jump every instant, for fire a churning ball of flame, for frost a cold mist round ice - drawn live here the way it looks
@@ -374,14 +375,22 @@ function skSpellFrame(cv, t) {
   x.fillStyle = core; x.beginPath(); x.arc(c, c, R * (.33 + .04 * Math.sin(t * 23)), 0, 7); x.fill();
   x.globalCompositeOperation = 'source-over';
 }
-(function skSpellLoop() { const t = performance.now() / 1000; document.querySelectorAll('canvas.sk-spell').forEach(cv => { if (cv.offsetParent) skSpellFrame(cv, t); }); requestAnimationFrame(skSpellLoop); })();
+(function skSpellLoop() {
+  const t = performance.now() / 1000, M = (typeof D !== 'undefined' && D.spellmodels) || {};
+  document.querySelectorAll('canvas.sk-spell').forEach(cv => {
+    if (!cv.offsetParent) return;
+    if (cv.dataset.sp && M[cv.dataset.sp] && typeof spDraw === 'function') spDraw(cv, M[cv.dataset.sp], t, true);   // (our own spell models)
+    else skSpellFrame(cv, t);
+  });
+  requestAnimationFrame(skSpellLoop);
+})();
 const INV = {
   items: m => m === 're'
     ? `<div class="m-re"><div class="mh"><b>ALL</b><span>FILTER</span><span>SETTINGS</span></div><div class="mcol"><span>NAME</span><span>TYPE</span><span>DMG</span><span>VALUE</span></div>${ITEMS.map((r, i) => `<div class="mrow${i === 2 ? ' on' : ''}"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span><span>${r[3]}</span></div>`).join('')}<div class="mcard"><b>FROSTMOURN</b><span>Every 3rd hit chains lightning to 2 more.</span></div></div>`
     : `<div class="m-new"><div class="mtabs">${['ALL', 'FAVORITES', 'WEAPONS', 'APPAREL', 'POTIONS', 'SCROLLS', 'FOOD', 'INGREDIENTS', 'BOOKS', 'KEYS', 'MISC'].map((t, i) => `<span class="${i === 1 ? 'on' : ''}">${t}</span>`).join('')}</div><div class="mlist">${ITEMS.slice(0, 4).map((r, i) => `<div class="mrow${i === 2 ? ' on' : ''}"><i class="${r[3] ? 'r-' + r[3].toLowerCase() : ''}"></i><span>${r[0]}<small>${r[1]}</small></span><em>${r[2]}</em></div>`).join('')}</div><div class="mdet"><small class="r-epic">EPIC &middot; TABLET OF MYSTERIES</small><b>Frostmourn</b><div class="mstats"><span>Damage<b>31</b></span><span>Uses<b>66</b></span><span>Element<b>Frost</b></span></div><p>Every hit chills; the third freezes the one struck solid.</p><div class="muse"><i style="--v:66%"></i></div><div class="mmodel big"><img src="${ART('mdl_item.png')}" alt=""></div></div></div>`,
   magic: m => m === 're'
     ? `<div class="m-re"><div class="mh"><b>DESTRUCTION</b><span>FILTER</span><span>SETTINGS</span></div><div class="mcol"><span>NAME</span><span>LEVEL</span><span>COST</span></div>${SPELLS.map((r, i) => `<div class="mrow${i === 2 ? ' on' : ''}"><span><img src="${ART(r[0] + '.png')}" alt="">${r[1]}</span><span>${r[2]}</span><span>${r[3]}</span></div>`).join('')}<div class="mcard"><b>CHAIN LIGHTNING</b><span>Lightning that leaps to 2 more of the dead.</span></div></div>`
-    : `<div class="m-new"><div class="mtabs">${['ALL', 'FAVORITES', 'ALTERATION', 'ILLUSION', 'DESTRUCTION', 'CONJURATION', 'RESTORATION', 'POWERS', 'SHOUTS', 'ACTIVE EFFECTS'].map((t, i) => `<span class="${i === 4 ? 'on' : ''}">${t}</span>`).join('')}</div><div class="mlist">${SPELLS.map((r, i) => `<div class="mrow${i === 2 ? ' on' : ''}"><img src="${ART(r[0] + '.png')}" alt=""><span>${r[1]}<small>${r[2]}</small></span><em>${r[3]}</em></div>`).join('')}</div><div class="mdet"><small>DESTRUCTION &middot; ADEPT</small><b>Chain Lightning</b><div class="mstats"><span>Magicka<b>52</b></span><span>Damage<b>40</b></span><span>Leaps<b>2</b></span></div><p>Lightning that strikes one of the dead and leaps to 2 more.</p><div class="mmodel big spell" aria-hidden="true"><canvas class="sk-spell" data-el="shock" width="320" height="320"></canvas></div></div></div>`,
+    : `<div class="m-new"><div class="mtabs">${['ALL', 'FAVORITES', 'ALTERATION', 'ILLUSION', 'DESTRUCTION', 'CONJURATION', 'RESTORATION', 'POWERS', 'SHOUTS', 'ACTIVE EFFECTS'].map((t, i) => `<span class="${i === 4 ? 'on' : ''}">${t}</span>`).join('')}</div><div class="mlist">${SPELLS.map((r, i) => `<div class="mrow${i === 2 ? ' on' : ''}"><canvas class="sk-spell mini" data-sp="${SPELL_MODEL[r[1]]}" width="96" height="96"></canvas><span>${r[1]}<small>${r[2]}</small></span><em>${r[3]}</em></div>`).join('')}</div><div class="mdet"><small>DESTRUCTION &middot; ADEPT</small><b>Chain Lightning</b><div class="mstats"><span>Magicka<b>52</b></span><span>Damage<b>40</b></span><span>Leaps<b>2</b></span></div><p>Lightning that strikes one of the dead and leaps to 2 more.</p><div class="mmodel big spell" aria-hidden="true"><canvas class="sk-spell" data-sp="destruction_shock_1" width="320" height="320"></canvas></div></div></div>`,
   tab: m => m === 're'
     ? `<div class="m-tabre"><div class="mlvl">LEVEL 24 <i style="--v:62%"></i><span>Night 12 &middot; Whiterun</span></div><div class="mitems">${['ITEMS', 'MAGIC', 'QUESTS', 'MAP', 'LEVEL UP'].map((t, i) => `<span class="${i === 0 ? 'on' : ''}">${t}</span>`).join('')}</div></div>`
     : `<div class="m-tabnew"><div class="mtop"><b>DESTRUCTION</b><span>LEVEL 24</span></div>${TAB_ICONS.map(([t, svg], i) => `<div class="medal m${i}${i === 3 ? ' on' : ''}">${svg}<b>${t}</b></div>`).join('')}<div class="mbot"><i style="--v:62%"></i></div></div>`,

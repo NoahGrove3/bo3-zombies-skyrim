@@ -31,6 +31,7 @@ for k in keys:
 (out / 'live' / 'tex').mkdir(exist_ok=True)
 # (Nov 29: the spells' Magic menu models - their flipbooks small, tools/spellmenu.py doc)
 shutil.copy(FRESH / 'spellmenu.jpg', out / 'live' / 'spellmenu.jpg')
+shutil.copy(FRESH / 'tabicons.webp', out / 'live' / 'tabicons.webp')   # (Nov 30: the Tab menu's four signs, tools/tabicons.py)
 shutil.copy(FRESH / 'spellmenu_tentacles.png', out / 'live' / 'spellmenu_tentacles.png')   # (the Apocrypha's tentacles: alpha)   # (one sheet: the artifact holds at most 512 files)
 # the game's own attack animations for the Movesets (tools/hkx/anim_export.py, from Noah's install - never committed)
 (out / 'live' / 'anim').mkdir(exist_ok=True)

@@ -2066,9 +2066,9 @@
    "sys": "hud",
    "t": "Magic previews like Skyrim's own",
    "st": "ready",
-   "what": "Your note: \"the magic model previews needs to look like the base skyrim element inventory models.\" In the game the spell's model is Skyrim's own (the 3D the magic menu turns), now large; the workshop's preview is drawn to look like it - a ball of crackling lightning for Chain Lightning.",
+   "what": "Your notes: the spell's model in the Magic menu is our own animated one (Weapons > Spell models) - for Chain Lightning a plasma orb crackling with arcs, large beside its details. (Nov 30: the workshop's Magic menu now shows those same models, in the list and beside the chosen spell.)",
    "how": "Open Magic on a spell of each element.",
-   "look": "Skyrim's own spell model, large, at the bottom right.",
+   "look": "The spell's own animated model, large, beside its details.",
    "note": "",
    "since": "515a4b2"
   },
@@ -2076,12 +2076,12 @@
    "id": "ui_tab3",
    "sys": "hud",
    "t": "Animated category icons",
-   "st": "ready",
-   "what": "Your note: the Tab menu's signs are alive - Skills' bars rising in turn, the Items pack swaying with a coin flashing out, the Map's route drawing itself under a swinging needle, and Magic an arcane circle turning round a living flame with sparks orbiting it. (The workshop's mock now shows the game's four: Skills, Items, Map, Magic.)",
-   "how": "Press Tab and look at each medallion; hover each.",
-   "look": "Each sign moving; Magic the richest.",
+   "st": "built",
+   "what": "Your notes: the Tab menu's four signs alive, now drawn ahead at 4K quality and played at 60 fps (your note, Nov 30) - 120 frames to a 2-second loop, every motion in them turning a whole number of times so the loop never jumps: Skills' three bars rising in turn under drifting embers, the Items pack swaying with a gold coin flipping out of it and a glint over its buckle, the Map's route drawing itself dash by dash to its mark under a swinging compass needle, Magic an arcane circle turning round a flickering flame with sparks trailing round it. Each plays faster while you point at it.",
+   "how": "Press Tab and watch each medallion for a few seconds; point at each.",
+   "look": "Smooth, sharp signs that loop without a jump.",
    "note": "",
-   "since": "d331bd6"
+   "since": "f12f3cc"
   },
   {
    "id": "cw_livingflame",
@@ -2412,6 +2412,39 @@
    "look": "Our page over the paused game; what you press done, said at its foot.",
    "note": "",
    "since": "369fbd7"
+  },
+  {
+   "id": "tb_cut3",
+   "sys": "tablet",
+   "t": "Lil' Atronach, Spriggan's Heartroot and the Ward-Shield cut",
+   "st": "built",
+   "what": "Your picks (no): the three are out of the Tablet's pool - it never rolls them - and out of the lineup and the move picks here.",
+   "how": "Roll the Tablet a dozen times.",
+   "look": "None of the three comes up.",
+   "note": "",
+   "since": "f12f3cc"
+  },
+  {
+   "id": "tb_skyclutter",
+   "sys": "tablet",
+   "t": "The Sweetroll and the Egg Sac: Skyrim's own",
+   "st": "built",
+   "what": "Your notes: the Sweetroll of the Damned is Skyrim's own sweet roll with our lit fuse set into the hole in its middle, its sparks still spitting; the Frostbite Egg Sac is Skyrim's own frostbite spider egg sac, the size of a baseball in your palm. Both from your install with their textures at 4K, on your PC only (Skyrim's files never go in the repo; the installer keeps them).",
+   "how": "Roll the Sweetroll and the Egg Sac; hold each, look at it on the Tablet before you take it, and throw it.",
+   "look": "Skyrim's sweet roll with the fuse burning in its top; a pale spider egg sac filling your palm.",
+   "note": "",
+   "since": "f12f3cc"
+  },
+  {
+   "id": "tb_mvcolour",
+   "sys": "tablet",
+   "t": "The Egg Sac's moves in ice, the Gravebell's in gold",
+   "st": "built",
+   "what": "Your notes: the Egg Sac's burst, the mist over the ground and the deaths in its web are frost now, not green acid (the webs and spiderlings as before); the Gravebell's toll - every 5th hit and the Grave Toll slam - all gold, the Sun Fire flash in it that was white coloured gold too.",
+   "how": "Throw the Egg Sac into a crowd; let one die webbed. Hit the dead five times with the Gravebell, then slam.",
+   "look": "Ice-blue bursts and frozen deaths; a gold shockwave and gold flash.",
+   "note": "",
+   "since": "f12f3cc"
   }
  ],
  "decisions": [
@@ -3174,18 +3207,58 @@
    "pick": "Both",
    "where": "chat",
    "done": "Built in 4d3424a."
+  },
+  {
+   "when": "2026-11-30",
+   "sys": "relics",
+   "q": "The nine Dragon Priest relics as the doc shows them",
+   "pick": "All ok",
+   "where": "doc: Weapons > Relics",
+   "done": "As built."
+  },
+  {
+   "when": "2026-11-30",
+   "sys": "wonders",
+   "q": "The Wyrmspine Javelin and the Soulcaller's Staff as the doc shows them",
+   "pick": "Both ok",
+   "where": "doc: Weapons > Wonders",
+   "done": "As built."
+  },
+  {
+   "when": "2026-11-30",
+   "sys": "tablet",
+   "q": "Keep Lil' Atronach, Spriggan's Heartroot and the Dragonguard Ward-Shield?",
+   "pick": "No - cut all three",
+   "where": "doc: Weapons > Tablet lineup",
+   "done": "Cut in f12f3cc."
+  },
+  {
+   "when": "2026-11-30",
+   "sys": "tablet",
+   "q": "The Grasp of Apocrypha's look (it showed o1)",
+   "pick": "Keep Green Mist",
+   "where": "chat",
+   "done": "Set back to Green Mist; the game had it already."
+  },
+  {
+   "when": "2026-11-30",
+   "sys": "hud",
+   "q": "The Tablet screen",
+   "pick": "Ok",
+   "where": "doc: UI > Screens",
+   "done": "As built."
   }
  ],
  "latest": {
-  "build": "d6c88f7",
-  "when": "Nov 30, night",
-  "title": "The Tester's Kit: its own page, always up to date",
+  "build": "f12f3cc",
+  "when": "Nov 30, early morning",
+  "title": "Your notes: the Tab signs at 4K and 60 fps; Skyrim's own sweet roll and egg sac; ice and gold moves",
   "changes": [
-   "Cast the Tester's Kit as before: its own page opens over the paused game - ITEMS, MAGIC, THE NIGHT, THE DEAD, BOSSES, ECHO ALTARS, YOU.",
-   "Its lists come from the game itself, so each build's newest items, spells, enemies and bosses are in it automatically.",
-   "Spawn any of the dead (1, 5 or 10), raise any boss or city's Dragon Priest, free or curse any city or all of them, go to any city, start the night as any night, end it, hold the dead back.",
-   "Learn or forget every Echo Altar spell, our own spells and powers, and the two shouts; god mode, endless magicka and stamina, Cursed Essence.",
-   "From your notes on the spell models: 60 fps; the Spellsword's blades rounded into their orb; the Apocrypha's book with Mora's tentacles writhing out of it, the circle and outline gone; the Walls fading out from their middle."
+   "The Tab menu's four signs drawn ahead at 4K quality, 60 fps, 2-second loops that never jump.",
+   "The Sweetroll is Skyrim's own sweet roll with our fuse burning in it; the Egg Sac is Skyrim's own frostbite spider egg sac, baseball-sized in your palm (on your PC).",
+   "The Egg Sac's moves in ice instead of acid green; the Gravebell's toll all gold.",
+   "Lil' Atronach, Spriggan's Heartroot and the Ward-Shield cut from the Tablet.",
+   "The workshop's Magic menu shows our own spell models, in the list and beside the chosen spell."
   ]
  },
  "waiting": [
@@ -3195,13 +3268,6 @@
    "where": "Now > To test",
    "what": "The Tester's Kit's new page",
    "about": "Cast it in game: every section, a few buttons in each."
-  },
-  {
-   "tab": "weapons",
-   "sub": "spells",
-   "where": "Weapons > Spell models",
-   "what": "Every spell's model",
-   "about": "One per ladder, each rung bigger. Notes go in the box under them."
   },
   {
    "tab": "weapons",
@@ -3219,6 +3285,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "f12f3cc",
+   "when": "2026-11-30 02:20",
+   "what": "Your Nov 30 notes: the Tab menu's signs as 4K 60 fps flipbooks with clean loops; the Egg Sac's moves in ice and the Gravebell's in gold; Skyrim's own sweet roll (with our fuse) and frost spider egg sac in the palm, on your PC; Lil' Atronach, Spriggan's Heartroot and the Ward-Shield cut from the Tablet"
+  },
   {
    "sha": "d6c88f7",
    "when": "2026-11-30 01:46",
@@ -4672,7 +4743,7 @@
    "name": "Sweetroll of the Damned",
    "kind": "Throwable (5 throws)",
    "el": "fire",
-   "base": "A sweetroll with a lit fuse in it",
+   "base": "Skyrim's own sweet roll with a lit fuse built into it",
    "light": "Throw it: it sings a little Nord tune, and every one of the dead nearby runs to it.",
    "heavy": "-",
    "special": "After 6 s it explodes in a fireball. Someone always steals it first.",
@@ -6504,7 +6575,7 @@
    "name": "Frostbite Egg Sac",
    "kind": "Throwable (4 throws)",
    "el": "poison",
-   "base": "A frostbite spider's egg sac, webbing trailing from it",
+   "base": "Skyrim's own frostbite spider egg sac, baseball-sized in the palm",
    "light": "Throw it: it bursts into webs that stick the dead in place for 6 s while spiderlings bite them.",
    "heavy": "-",
    "special": "Webbed ones take double damage.",
@@ -7612,6 +7683,61 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your doc notes, Nov 30 early morning (built in f12f3cc)",
+   "date": "2026-11-30",
+   "notes": [
+    {
+     "when": "2026-11-30 06:45",
+     "where": "doc: Weapons > Tablet lineup (Sweetroll of the Damned)",
+     "note": "Can you make the model for this the Actual Skyrim sweet roll with our fuse built into it? ",
+     "choice": "add",
+     "done": "Skyrim's own sweet roll, our lit fuse set into the hole in its middle, its textures at 4K - from your install, on your PC only."
+    },
+    {
+     "when": "2026-11-30 06:47",
+     "where": "doc: Weapons > Tablet lineup (Frostbite Egg Sac)",
+     "note": "Make this model the actual Skyrim frost spider sac in the size of a baseball in the players palm ",
+     "choice": "add",
+     "done": "Skyrim's own frostbite spider egg sac, baseball-sized in your palm, its textures at 4K - on your PC only."
+    },
+    {
+     "when": "2026-11-30 06:48",
+     "where": "doc: Weapons > Tablet moves (Gravebell Mace)",
+     "note": "This moves color needs to be gold not white ",
+     "choice": "toll / gravetoll",
+     "done": "The toll and the Grave Toll all gold in the game (the white Sun Fire flash in it coloured gold) and in the doc."
+    },
+    {
+     "when": "2026-11-30 06:51",
+     "where": "doc: Weapons > Tablet moves (Frostbite Egg Sac)",
+     "note": "This should be an ice color ",
+     "choice": "web / cocoon",
+     "done": "Its burst, ground mist and the deaths in its web are frost now, in the game and the doc."
+    },
+    {
+     "when": "2026-11-30 06:55",
+     "where": "doc: UI > Screens (Magic menu, new)",
+     "note": "This needs to be updated to the new inventory models ",
+     "choice": "change",
+     "done": "The doc's Magic menu shows our own spell models, in the list and big beside the chosen spell - as the game has them."
+    },
+    {
+     "when": "2026-11-30 06:57",
+     "where": "doc: UI > Screens (Tab menu, new)",
+     "note": "This is a good start but the animations for the icons should be very high quality with 4k effects and 60fps so it’s smooth and has a clean loop of the animation. ",
+     "choice": "change",
+     "done": "Each sign drawn ahead at 4K quality: 120 frames, a 2 s loop at 60 fps, every motion turning whole times so it never jumps (f12f3cc)."
+    },
+    {
+     "when": "2026-11-30 06:40",
+     "where": "doc: Weapons (relics, wonders, Tablet lineup, UI)",
+     "note": "(picks) the nine relics ok; the Wyrmspine Javelin and the Soulcaller ok; Lil' Atronach, Spriggan's Heartroot and the Ward-Shield no; the Tablet screen ok; the Apocrypha's look: keep Green Mist",
+     "choice": "",
+     "done": "Logged in Decisions; the three cut from the Tablet in f12f3cc."
+    }
+   ]
+  },
   {
    "build": "Your message and doc note, Nov 30 (built in 369fbd7 and 7728786)",
    "date": "2026-11-30",
@@ -14460,7 +14586,7 @@
   {
    "id": "gravebell",
    "cls": "summoner",
-   "el": "spirit",
+   "el": "holy",
    "slots": [
     [
      "light",
@@ -17981,7 +18107,7 @@
   {
    "id": "eggsac",
    "cls": "summoner",
-   "el": "poison",
+   "el": "frost",
    "slots": [
     [
      "throw",
@@ -21990,7 +22116,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "d6c88f7",
+ "checked": "f12f3cc",
  "tablooks": {
   "fushammer": [
    {

@@ -667,7 +667,7 @@ TABLET_NEW = [
          light='Kills make you unseen for 2 s: the dead lose you.', heavy='Shadow step: you blink 8 m forward through the dead, cutting every one you pass.', special='The blade whispers when it kills.', bo3='Who\'s Who and the Apothicon Sword\'s lunge'),
     dict(id='giantclub', name='Giant\'s Toe Club', kind='Giant\'s club', el='wind', base='A giant\'s club, a mammoth toe bound to its head',
          light='Every hit sends one of the dead flying into the sky.', heavy='A ground stomp that knocks down every one of the dead within 8 m.', special='Yes - the famous giant launch.', bo3='The Ragnarok DG-4\'s slam'),
-    dict(id='sweetroll', name='Sweetroll of the Damned', kind='Throwable (5 throws)', el='fire', base='A sweetroll with a lit fuse in it',
+    dict(id='sweetroll', name='Sweetroll of the Damned', kind='Throwable (5 throws)', el='fire', base='Skyrim\'s own sweet roll with a lit fuse built into it',
          light='Throw it: it sings a little Nord tune, and every one of the dead nearby runs to it.', heavy='-', special='After 6 s it explodes in a fireball. Someone always steals it first.', bo3='The Monkey Bomb'),
     dict(id='atronach', name='Lil\' Atronach', kind='Throwable (3 throws)', el='fire', base='A soul gem holding a tiny Flame Atronach',
          light='Throw it: a knee-high Flame Atronach pops out and spins, blasting the dead around it with fire for 10 s.', heavy='-', special='It dances when it\'s done.', bo3='Li\'l Arnie'),
@@ -685,7 +685,7 @@ TABLET_NEW2 = [
          light='Hits arc to 2 more of the dead.', heavy='Calls lightning down on up to 5 of the dead around you.', special='Thunder rolls over the city when it strikes.', bo3='The Storm Bow (Kimat\'s Bite)'),
     dict(id='spriggan', name='Spriggan\'s Heartroot', kind='Living wood mace', el='poison', base='A gnarled mace of spriggan heartwood, its knot glowing green',
          light='Hits heal you a little.', heavy='Roots burst from the ground and hold every one of the dead within 6 m for 4 s.', special='Swarms of glowing insects circle it.', bo3='Zetsubou\'s KT-4 and its plants'),
-    dict(id='eggsac', name='Frostbite Egg Sac', kind='Throwable (4 throws)', el='poison', base='A frostbite spider\'s egg sac, webbing trailing from it',
+    dict(id='eggsac', name='Frostbite Egg Sac', kind='Throwable (4 throws)', el='poison', base='Skyrim\'s own frostbite spider egg sac, baseball-sized in the palm',
          light='Throw it: it bursts into webs that stick the dead in place for 6 s while spiderlings bite them.', heavy='-', special='Webbed ones take double damage.', bo3='Widow\'s Wine'),
     dict(id='tusk', name='Tusk of the Herd', kind='Mammoth-tusk spear', el='wind', base='A spear with a mammoth\'s tusk for a head, bound in hide',
          light='Thrusts knock the dead down.', heavy='A stampede of ghostly mammoths tramples the street ahead.', special='The ground shakes as they pass.', bo3='The Thundergun\'s sweep, made Skyrim'),
@@ -1088,7 +1088,7 @@ TABLET_MOVES = [
             ('frostring', 'Frost Ring (today)', 'Freezes a ring of the dead round you.', [A('slam', .2), TS(.42, 'me', 1), R(.5, 'near:340@me', 'freeze')]),
             ('glacier', 'Glacier Lance', 'A thrust that drives a line of ice spikes 8 m ahead, freezing every one of the dead in it.', [A('thrust', .2), TS(.35, 't0', .8), TS(.5, 't1', .8), R(.4, 't0', 'freeze'), R(.55, 't1', 'freeze')]),
             ('shatterpoint', 'Shatter Point', 'The heavy shatters every frozen one within 6 m, and the shards cut the rest.', [A('slam', .2), FX(.42, 'burst', 'nova', 'me', 1), R(.48, 'near:360@me', 'shatter')])])]),
-    dict(id='gravebell', cls='summoner', el='spirit', slots=[
+    dict(id='gravebell', cls='summoner', el='holy', slots=[   # (Noah, Nov 30: "This moves color needs to be gold not white")
         ('light', 'Light attack', [
             ('toll', 'The Toll (today)', 'Every 5th hit tolls the bell, stunning the dead within 5 m.', [A('swing', .2), R(.34, 't0'), A('swing', .7), FX(.82, 'burst', 'nova', 'me', .8), R(.85, 'near:360@me', 'stun')]),
             ('dirge', 'Dirge', 'Every 5th hit tolls a dirge: the dead within 5 m cower away from you for 3 s.', [A('swing', .2), R(.34, 't0'), A('swing', .7), FX(.82, 'burst', 'nova', 'me', .8), R(.85, 'near:360@me', 'cower')]),
@@ -1214,7 +1214,7 @@ TABLET_MOVES = [
             ('dance', 'The Dance (today)', 'It dances when it\'s done, then fades.', [dict(k='ghost', t=.1, d=1.6, at=[0, 160], face='me', swings=[.3, .6, .9, 1.2], el='fire'), FX(1.7, 'impact', 'core', 'front', .5)]),
             ('lastblast', 'Last Blast', 'When it\'s done it bursts in fire, burning every one of the dead round it.', [dict(k='ghost', t=.1, d=1.0, at=[0, 160], face='t0', swings=[.4], el='fire'), FX(1.1, 'burst', 'big', 'front', 1.1), R(1.15, 'near:300@front', 'burn')]),
             ('hopback', 'Hop Back', 'When it\'s done it hops back into your hand: one more throw.', [dict(k='ghost', t=.1, d=1.0, at=[0, 160], face='me', swings=[.4], el='fire'), BOLT(1.0, 'me', .5, True, None, 'front', .4)])])]),
-    dict(id='eggsac', cls='summoner', el='poison', slots=[
+    dict(id='eggsac', cls='summoner', el='frost', slots=[   # (Noah, Nov 30: "This should be an ice color")
         ('throw', 'The throw', [
             ('web', 'Webs (today)', 'Throw it: it bursts into webs that stick the dead in place for 6 s while spiderlings bite them.', [A('throw', .2), BOLT(.3, 't0', .5, True, SMALL('burst', 'big', .5), 'hand', .4), FX(.85, 'ground', 'rune', 't0', .9), R(.9, 'near:300@t0', 'shackle')]),
             ('broodmother', 'Brood Mother', 'One big frostbite spider bursts out instead and fights for you for 10 s.', [A('throw', .2), BOLT(.3, 't0', .5, True, SMALL('burst', 'big', .5), 'hand', .4), dict(k='ghost', t=.85, d=1.6, at=[40, 200], face='t0', swings=[.5, 1.0]), R(1.4, 't0', 'die'), R(1.9, 't4', 'poison')]),
@@ -1939,6 +1939,37 @@ LATEST = dict(build=NB16, when='Nov 30, night', title='The Tester\'s Kit: its ow
     'Spawn any of the dead (1, 5 or 10), raise any boss or city\'s Dragon Priest, free or curse any city or all of them, go to any city, start the night as any night, end it, hold the dead back.',
     'Learn or forget every Echo Altar spell, our own spells and powers, and the two shouts; god mode, endless magicka and stamina, Cursed Essence.',
     'From your notes on the spell models: 60 fps; the Spellsword\'s blades rounded into their orb; the Apocrypha\'s book with Mora\'s tentacles writhing out of it, the circle and outline gone; the Walls fading out from their middle.',
+])
+
+# ================================================================================================ (Noah, Nov 30, his notes on the workshop:
+# the relics, the javelin and the Soulcaller ok; Lil' Atronach, Spriggan's Heartroot and the Ward-Shield cut; the Sweetroll and the Egg Sac
+# Skyrim's own; the Egg Sac's moves ice, the Gravebell's gold; the Magic menu's models; the Tab signs 4K 60 fps)
+NB17 = 'f12f3cc'
+SYSTEMS_CHECKED = NB17
+F('tb_cut3', 'tablet', 'Lil\' Atronach, Spriggan\'s Heartroot and the Ward-Shield cut', 'ready', 'Your picks (no): the three are out of the Tablet\'s pool - it never rolls them - and out of the lineup and the move picks here.',
+  how='Roll the Tablet a dozen times.', look='None of the three comes up.', since=NB17)
+F('tb_skyclutter', 'tablet', 'The Sweetroll and the Egg Sac: Skyrim\'s own', 'ready', 'Your notes: the Sweetroll of the Damned is Skyrim\'s own sweet roll with our lit fuse set into the hole in its middle, its sparks still spitting; the Frostbite Egg Sac is Skyrim\'s own frostbite spider egg sac, the size of a baseball in your palm. Both from your install with their textures at 4K, on your PC only (Skyrim\'s files never go in the repo; the installer keeps them).',
+  how='Roll the Sweetroll and the Egg Sac; hold each, look at it on the Tablet before you take it, and throw it.', look='Skyrim\'s sweet roll with the fuse burning in its top; a pale spider egg sac filling your palm.', since=NB17)
+F('tb_mvcolour', 'tablet', 'The Egg Sac\'s moves in ice, the Gravebell\'s in gold', 'ready', 'Your notes: the Egg Sac\'s burst, the mist over the ground and the deaths in its web are frost now, not green acid (the webs and spiderlings as before); the Gravebell\'s toll - every 5th hit and the Grave Toll slam - all gold, the Sun Fire flash in it that was white coloured gold too.',
+  how='Throw the Egg Sac into a crowd; let one die webbed. Hit the dead five times with the Gravebell, then slam.', look='Ice-blue bursts and frozen deaths; a gold shockwave and gold flash.', since=NB17)
+U('ui_tab3', what='Your notes: the Tab menu\'s four signs alive, now drawn ahead at 4K quality and played at 60 fps (your note, Nov 30) - 120 frames to a 2-second loop, every motion in them turning a whole number of times so the loop never jumps: Skills\' three bars rising in turn under drifting embers, the Items pack swaying with a gold coin flipping out of it and a glint over its buckle, the Map\'s route drawing itself dash by dash to its mark under a swinging compass needle, Magic an arcane circle turning round a flickering flame with sparks trailing round it. Each plays faster while you point at it.',
+  how='Press Tab and watch each medallion for a few seconds; point at each.', look='Smooth, sharp signs that loop without a jump.', since=NB17)
+U('ui_mag3', what='Your notes: the spell\'s model in the Magic menu is our own animated one (Weapons > Spell models) - for Chain Lightning a plasma orb crackling with arcs, large beside its details. (Nov 30: the workshop\'s Magic menu now shows those same models, in the list and beside the chosen spell.)',
+  look='The spell\'s own animated model, large, beside its details.')
+WAITING = [w for w in WAITING if w['what'] != 'Every spell\'s model']
+DECIDED += [
+    dict(when='2026-11-30', sys='relics', q='The nine Dragon Priest relics as the doc shows them', pick='All ok', where='doc: Weapons > Relics', done='As built.'),
+    dict(when='2026-11-30', sys='wonders', q='The Wyrmspine Javelin and the Soulcaller\'s Staff as the doc shows them', pick='Both ok', where='doc: Weapons > Wonders', done='As built.'),
+    dict(when='2026-11-30', sys='tablet', q='Keep Lil\' Atronach, Spriggan\'s Heartroot and the Dragonguard Ward-Shield?', pick='No - cut all three', where='doc: Weapons > Tablet lineup', done='Cut in f12f3cc.'),
+    dict(when='2026-11-30', sys='tablet', q='The Grasp of Apocrypha\'s look (it showed o1)', pick='Keep Green Mist', where='chat', done='Set back to Green Mist; the game had it already.'),
+    dict(when='2026-11-30', sys='hud', q='The Tablet screen', pick='Ok', where='doc: UI > Screens', done='As built.'),
+]
+LATEST = dict(build=NB17, when='Nov 30, early morning', title='Your notes: the Tab signs at 4K and 60 fps; Skyrim\'s own sweet roll and egg sac; ice and gold moves', changes=[
+    'The Tab menu\'s four signs drawn ahead at 4K quality, 60 fps, 2-second loops that never jump.',
+    'The Sweetroll is Skyrim\'s own sweet roll with our fuse burning in it; the Egg Sac is Skyrim\'s own frostbite spider egg sac, baseball-sized in your palm (on your PC).',
+    'The Egg Sac\'s moves in ice instead of acid green; the Gravebell\'s toll all gold.',
+    'Lil\' Atronach, Spriggan\'s Heartroot and the Ward-Shield cut from the Tablet.',
+    'The workshop\'s Magic menu shows our own spell models, in the list and beside the chosen spell.',
 ])
 
 def main():

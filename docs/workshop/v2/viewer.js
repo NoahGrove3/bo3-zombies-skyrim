@@ -4,7 +4,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 function hexrgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255); }
 const COLS = {"white": "#eaf1ff", "blue": "#4f8bff", "iceblue": "#8fd8ff", "orange": "#ff7a1f", "red": "#e0262b", "green": "#48d058", "poison": "#9be03a", "drain": "#6e5bff", "purple": "#a54bff", "moon": "#c9d4e8", "fear": "#c0182a", "gold": "#ffc54a", "ss_none": "#ff4a32", "arcane": "#a8c4ff", "shockv": "#9f8cff", "shadow": "#9a3bff", "carian": "#4682ff"};
 const SCYTHES = ['priest_vokun', 'tab_silverscythe', 'tab_bonereaper', 'tab_wyrmtooth', 'tab_bloodmoon', 'cls_forsworn_alch', 'cls_falmer_alch', 'cls_dwarven_alch', 'cls_dragonpriest_alch'];
-const MODEL_SPARKS = { tab_sweetroll: [-0.05, 13.0, -0.24] };   // (Nov 29 night: the Sweetroll's lit fuse - its tip, in the model's own space)
+const MODEL_SPARKS = { tab_sweetroll: [-0.05, 14.5, -0.24] };   // (Nov 29 night: the Sweetroll's lit fuse - its tip, in the model's own space; Nov 30: up 1.5 with Skyrim's own sweet roll under it)
 // ================================================================ the renderer: one WebGL context drawing every live view in turn
 const GL = (function () {
   const W = 720, H = 360;
