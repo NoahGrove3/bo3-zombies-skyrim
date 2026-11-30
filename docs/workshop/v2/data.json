@@ -2385,7 +2385,7 @@
    "sys": "tablet",
    "t": "The Grasp of Apocrypha: its model and its mist on your hand",
    "st": "built",
-   "what": "Your notes: in the Magic menu the book alone - the white circle (its turning spell ring) and the green outline gone - with Mora's tentacles rising out of its pages and writhing. While it's readied, the Green Mist curls round your casting hand (your answer \"Both\"). The book in your hand keeps its turning rune circle unless you say so.",
+   "what": "Your notes: in the Magic menu the book alone - the white circle (its turning spell ring) and the green outline gone - with Mora's tentacles rising out of its pages and writhing. While it's readied, the Green Mist curls round your casting hand (your answer \"Both\"). The book in your hand keeps its turning rune circle (your answer: only the Magic menu model loses it).",
    "how": "Roll the Grasp of Apocrypha; open the Magic menu on it; ready it.",
    "look": "The book in mist in the menu; green mist round your hand.",
    "note": "",
@@ -3247,6 +3247,14 @@
    "pick": "Ok",
    "where": "doc: UI > Screens",
    "done": "As built."
+  },
+  {
+   "when": "2026-11-30",
+   "sys": "tablet",
+   "q": "The Grasp of Apocrypha: should the book in your hand lose its rune circle too?",
+   "pick": "Only the Magic menu model",
+   "where": "chat",
+   "done": "As built: the menu's book has none, the one in your hand keeps it."
   }
  ],
  "latest": {
@@ -7735,6 +7743,13 @@
      "note": "(picks) the nine relics ok; the Wyrmspine Javelin and the Soulcaller ok; Lil' Atronach, Spriggan's Heartroot and the Ward-Shield no; the Tablet screen ok; the Apocrypha's look: keep Green Mist",
      "choice": "",
      "done": "Logged in Decisions; the three cut from the Tablet in f12f3cc."
+    },
+    {
+     "when": "2026-11-30 02:29",
+     "where": "chat",
+     "note": "Only the magic menu model",
+     "choice": "",
+     "done": "As built: the Magic menu's book has no rune circle; the book in your hand keeps it."
     }
    ]
   },
