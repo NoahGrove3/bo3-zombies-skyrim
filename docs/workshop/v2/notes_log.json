@@ -1,5 +1,25 @@
 [
  {
+  "build": "Your message, Nov 29 late night (built in 4d3424a and 5dc5afa)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-29 23:43",
+    "where": "chat",
+    "note": "Finish the still to do and for the grasp of apocrypha's since it will be a spell give it a skyrim magic model like when viewing the fire bolt spell in the base Skyrim UI it shows a 3D viewable model of the spell and the model looks like a very realistic flaming ball with animated flames. This model animation should apply to ALL spells I have in my mod like how the weapons get an inventory model that's 3D viable and animated.",
+    "choice": "One per ladder, growing each rung; ours on every spell; conjurations a soul orb; the Apocrypha both",
+    "done": "Every Echo Altar spell its own animated Magic menu model (4d3424a); the Apocrypha's book in Green Mist and the mist on your hand; Skyrim's own 4K materials and the giant's club on your PC; the rest remade photo-real (5dc5afa)."
+   },
+   {
+    "when": "2026-11-29 23:49",
+    "where": "chat",
+    "note": "My pc is linked now",
+    "choice": "",
+    "done": "Used to build Skyrim's own materials and the giant's club from your install, and to install the build."
+   }
+  ]
+ },
+ {
   "build": "Your notes, Nov 29 late night (built in 32081f1 and 2f4f0d4)",
   "date": "2026-11-29",
   "notes": [

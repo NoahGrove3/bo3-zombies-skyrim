@@ -527,3 +527,9 @@ a.wlink { display: block; color: inherit; text-decoration: none; } a.wlink:hover
 .stage .m-tabnew .medal svg.anim.magic { width: calc(3.8 * var(--u)); height: calc(3.8 * var(--u)); filter: drop-shadow(0 0 calc(.4 * var(--u)) rgba(150,170,255,.8)); }
 /* (Nov 29 afternoon: the spell's own Skyrim model, live) */
 .stage .m-new .mmodel.spell canvas.sk-spell { width: calc(15 * var(--u)); height: calc(15 * var(--u)); display: block; margin: 0 auto; }
+
+/* (Nov 29) the spells' Magic menu models */
+.spl{margin:10px 0 18px}.spl h4{margin:0 0 6px;font-size:15px}
+.sprow{display:flex;flex-wrap:wrap;gap:12px}
+.spfig{margin:0;width:200px;max-width:calc(50% - 6px)}.spfig canvas{width:100%;height:auto;aspect-ratio:1;border-radius:10px;display:block;background:#05070c}
+.spfig figcaption{font-size:13px;margin-top:4px;line-height:1.3}.spfig figcaption span{display:block;color:var(--muted,#888);font-size:12px}

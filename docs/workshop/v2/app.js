@@ -335,7 +335,7 @@ function drawWeapons() {
   const el = $('section[data-s="weapons"]');
   el.innerHTML = `<h2 class="sec">Weapons &amp; effects</h2>
 <p class="lead">The foundation for every weapon and effect. <b>Element kits</b> set how each element looks and sounds, once; each <b>class weapon</b> then gets its four tier looks on the model you picked; the <b>Tablet</b> gets its new lineup. Abilities are built per weapon from its element's kit next.</p>
-<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['relics', 'Dragon Priest relics'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
+<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['relics', 'Dragon Priest relics'], ['spells', 'Spell models'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
 <div class="finalbar"><span id="finaltxt"></span><button class="btn neutral" id="finalbtn" aria-pressed="false"></button></div>
 <div id="wbody"></div>`;
   $('#wtabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; wTab = b.dataset.w; $$('#wtabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); paintWeapons(true); });
@@ -399,6 +399,8 @@ function paintWeapons(full) {
     if (full) drawKits(); else paintKits();
   } else if (wTab === 'relics') {
     if (full) drawRelics(); else paintRelics();
+  } else if (wTab === 'spells') {
+    if (full) drawSpells();
   } else if (wTab === 'light') {
     drawLight();
   } else if (wTab === 'movesets') {
@@ -730,6 +732,88 @@ function paintRelics() {
     $$('button[data-rc]', a).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.rc)));
     const ta = $('textarea', a); if (document.activeElement !== ta) ta.value = p.note || '';
   });
+}
+
+// ================================================================ (Noah, Nov 29) every spell's own animated model in the Magic menu
+// (tools/spellmenu.py): the same layers the game draws - flipbook cards, motes drifting round, a wall of the element, a blade of
+// it - put together here face-on (the game's turn in the menu, the doc's still), each rung bigger than the last
+const SPIMG = {}, SPTINT = {};
+function spImg(t) {
+  const n = t.replace(/^gauntlet_fx_/, '');
+  if (!SPIMG[n]) { const im = new Image(); im.src = `live/spellmenu/${n}.jpg`; SPIMG[n] = im; }
+  return SPIMG[n];
+}
+function spTinted(t, col) {
+  const key = t + '|' + col.join(','), im = spImg(t);
+  if (!im.complete || !im.naturalWidth) return null;
+  if (SPTINT[key]) return SPTINT[key];
+  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  if (col.some(v => v !== 1)) { g.globalCompositeOperation = 'multiply'; g.fillStyle = `rgb(${col.map(v => Math.round(Math.min(1, v) * 255)).join(',')})`; g.fillRect(0, 0, c.width, c.height); }
+  return (SPTINT[key] = c);
+}
+function spDraw(cv, spec, t) {
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.globalCompositeOperation = 'source-over'; g.fillStyle = '#05070c'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'lighter';
+  const px = W / 80, cx = W / 2, cy = H / 2;   // (80 game units across the picture)
+  const frame = (ph) => Math.floor(((t * 16) + ph * 16) % 32);
+  for (const L of spec.layers) {
+    const img = spTinted(L.tex, L.col); if (!img) continue;
+    g.globalAlpha = Math.min(1, L.sc);
+    if (L.k === 'card') {
+      const s = L.hs * px * 2, x = cx + (L.at ? L.at[0] : 0) * px - s / 2, y = cy - (L.at ? L.at[2] : 0) * px - s / 2;
+      if (L.flip) {
+        const f = frame(L.phase), cw = img.width / 8, ch = img.height / 4, fx = (f % 8) * cw, fy = Math.floor(f / 8) * ch;
+        if (L.mirror) { g.save(); g.translate(cx * 2, cy * 2); g.rotate(Math.PI); g.drawImage(img, fx, fy, cw, ch, cx * 2 - x - s, cy * 2 - y - s, s, s); g.restore(); }
+        else g.drawImage(img, fx, fy, cw, ch, x, y, s, s);
+      } else g.drawImage(img, x, y, s, s);
+    } else if (L.k === 'sleeve') {
+      const r = Math.max(L.r[0], L.r[1]) * px, z0 = L.z[0] * px, z1 = L.z[1] * px, h = z1 - z0;
+      const off = ((t / Math.abs(L.vs || 1)) % 1) * img.height;
+      g.save(); g.beginPath(); g.ellipse(cx, cy - (z0 + z1) / 2, r, h / 2, 0, 0, Math.PI * 2); g.clip();
+      g.globalAlpha = Math.min(1, L.sc) * 0.7;
+      for (let k = -1; k <= 1; k++) g.drawImage(img, cx - r, cy - z1 + k * h + (L.vs < 0 ? off : -off) * h / img.height, r * 2, h);
+      g.restore();
+    } else if (L.k === 'ring' || L.k === 'blade') {
+      const f = frame(L.phase || 0), cw = img.width / 8, ch = img.height / 4, fx = (f % 8) * cw, fy = Math.floor(f / 8) * ch;
+      const z0 = L.z[0] * px, z1 = L.z[1] * px;
+      if (L.k === 'ring') {
+        const r = L.rad * px;
+        g.globalAlpha = Math.min(1, L.sc) * 0.55; g.drawImage(img, fx, fy, cw, ch, cx - r * 0.8, cy - z1 - 4, r * 1.6, z1 - z0);
+        g.globalAlpha = Math.min(1, L.sc); g.drawImage(img, fx, fy, cw, ch, cx - r, cy - z1, r * 2, z1 - z0);
+      } else {
+        const w = L.w * px;
+        g.save(); g.beginPath(); g.moveTo(cx - w, cy - z0); g.lineTo(cx - w, cy - (z0 + (z1 - z0) * 0.7)); g.lineTo(cx, cy - z1); g.lineTo(cx + w, cy - (z0 + (z1 - z0) * 0.7)); g.lineTo(cx + w, cy - z0); g.closePath(); g.clip();
+        g.drawImage(img, fx, fy, cw, ch, cx - w, cy - z1, w * 2, z1 - z0); g.restore();
+      }
+    }
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+}
+let SPRAF = 0;
+function drawSpells() {
+  const box = $('#wbody'), M = D.spellmodels || {};
+  const order = ['destruction', 'spellsword', 'summoner'], cname = { destruction: 'Destruction', spellsword: 'Spellsword', summoner: 'Summoner' };
+  const lad = {};
+  for (const [k, m] of Object.entries(M)) if (order.includes(m.cls)) (lad[m.cls + '|' + m.ladder] = lad[m.cls + '|' + m.ladder] || []).push([k, m]);
+  box.innerHTML = `<p class="hint">In the game: every spell the Echo Altar gives, the other mods' and Skyrim's included, shows its own animated model in the Magic menu, as Skyrim's Fire Bolt does - one model per ladder (your pick), each rung bigger and fiercer than the last; the conjurations a soul orb in their family's colour. Here they play face-on; in the game you can turn them.</p>
+${order.map(c => `<h3 class="sub">${cname[c]}</h3>` + Object.keys(lad).filter(k => k.startsWith(c + '|')).map(k => `<div class="spl"><h4>${esc(k.split('|')[1])}</h4><div class="sprow">${lad[k].sort((a, b) => a[1].rung - b[1].rung).map(([id, m]) => `<figure class="spfig"><canvas width="200" height="200" data-sp="${id}" aria-label="${esc(m.spell)}, its Magic menu model, playing"></canvas><figcaption>${esc(m.spell)}<span>Rung ${m.rung}${m.rung === m.rungs ? ' - Legendary' : ''}</span></figcaption></figure>`).join('')}</div></div>`).join('')).join('')}
+<h3 class="sub">The Tablet and the Tester's Kit</h3><div class="sprow">
+<figure class="spfig"><canvas width="200" height="200" data-apo="1" aria-label="The Grasp of Apocrypha in Green Mist, turning"></canvas><figcaption>Grasp of Apocrypha<span>The black book in your Green Mist; the same mist curls round your casting hand while it's readied</span></figcaption></figure>
+<figure class="spfig"><canvas width="200" height="200" data-sp="testerkit" aria-label="The Tester's Kit model, playing"></canvas><figcaption>Tester's Kit<span>A gold arcane orb</span></figcaption></figure></div>
+<p class="hint">Notes on any of them go in the box below.</p><textarea rows="3" id="spnote" placeholder="Anything about the spell models (optional)" aria-label="Note on the spell models"></textarea><span class="saved" id="spsv"></span>`;
+  const apo = $('canvas[data-apo]', box); if (apo) view3d(apo, 'tab_apocrypha', { look: 'o3', spin: true });
+  const cvs = $$('canvas[data-sp]', box), seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+  cvs.forEach(c => io.observe(c));
+  cancelAnimationFrame(SPRAF);
+  const t0 = performance.now();
+  const loop = () => { if (wTab !== 'spells' || !document.body.contains(box)) return; const t = (performance.now() - t0) / 1000; seen.forEach(c => { const m = M[c.dataset.sp]; if (m) spDraw(c, m, t); }); SPRAF = requestAnimationFrame(loop); };
+  loop();
+  { const n0 = DB.get('spellnote', 'all') || {}; $('#spnote').value = n0.note || ''; }
+  DB.watch('spellnote', () => { const n = DB.get('spellnote', 'all') || {}; const ta = $('#spnote'); if (ta && document.activeElement !== ta) ta.value = n.note || ''; });
+  $('#spnote').onchange = async e => saveTo('spellnote', 'all', Object.assign({}, DB.get('spellnote', 'all') || {}, { note: e.target.value.slice(0, 2000) }), $('#spsv'));
 }
 const WDVIEWS = {};
 function drawWdMoves(w) {

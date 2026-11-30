@@ -1885,6 +1885,41 @@ LATEST = dict(build=NB14, when='Nov 29, late night', title='Only the Legendary T
     'Skyrim\'s own 4K textures and the giant\'s own club need your PC linked - they come from your install.',
 ])
 
+# ================================================================================================ (Noah, Nov 29, 23:43: "Finish the still to do
+# and for the grasp of apocrypha's since it will be a spell give it a skyrim magic model like when viewing the fire bolt spell in the base
+# Skyrim UI it shows a 3D viewable model of the spell ... This model animation should apply to ALL spells I have in my mod like how the
+# weapons get an inventory model that's 3D viable and animated." - his answers: one per ladder, growing each rung; ours on every spell;
+# conjurations a soul orb; the Apocrypha both)
+NB15 = '5dc5afa'   # (with 4d3424a; Skyrim's own materials and the giant's club straight onto his PC, 32f6fe6's tools)
+SYSTEMS_CHECKED = NB15
+F('sp_models', 'classes', 'Every spell its own animated model in the Magic menu', 'ready', 'Your note and picks: as Skyrim\'s Fire Bolt shows its flaming ball, every spell the Echo Altar gives - Skyrim\'s, Mysticism\'s, Apocalypse\'s and ours - shows its own animated model in the Magic menu, one per ladder (your pick), each rung bigger and fiercer: a fireball with flames rushing off a boiling core, a frost orb in drifting mist, a plasma orb crackling with arcs, a sun with a turning corona, an arcane spiral; a ring of the element for the Walls, a turning storm for the Storms; a blade of the element for the Spellsword\'s spells; a soul orb in its family\'s colour for every conjuration (your pick); the Tester\'s Kit a gold orb.',
+  how='Open the Magic menu and pick a spell of each class; turn it; look at a rung 1 and a Legendary one.', look='Each spell\'s model playing as Weapons > Spell models shows it.', since='4d3424a')
+U('tb_apolook', st='ready', t='The Grasp of Apocrypha: its model and its mist on your hand', what='Your answer "Both": in the Magic menu the black book in Green Mist (your look pick); and while it\'s readied, the same Green Mist curling round your casting hand.',
+  how='Roll the Grasp of Apocrypha; open the Magic menu on it; ready it.', look='The book in mist in the menu; green mist round your hand.', since='4d3424a')
+U('tb_skyrimtex', st='ready', what='Your answer "Both": the Voice of the Mountain\'s iron from the Nordic hammer, the Soulrender\'s and the Mace of the Bound\'s ebony from the Daedric mace, the Chaurus Fang\'s blade from the Falmer sword - your install\'s own textures, made seamless and sharpened to 4K over ours. On your PC only (Skyrim\'s files never go in the repo; the installer keeps them). The Ward-Shield is Skyrim\'s own Blades shield in the game already.',
+  how='Draw the Voice of the Mountain, the Soulrender, the Mace of the Bound and the Chaurus Fang in daylight.', look='Their metal as Skyrim\'s own weapons\' metal.', since='')
+U('tb_giantclub', st='ready', what='Your note: the Giant\'s Toe Club is now Skyrim\'s own giant club, brought down to your hands (60%), its textures at 4K. On your PC only, from your install.', how='Roll the Giant\'s Toe Club and draw it.', look='The giants\' own club in your hands.', since='')
+U('tb_photoreal', st='ready', what='Your answer "Both": the models with no Skyrim original remade photo-real - the Gravebell\'s bronze greening in its recesses, the Lanternwick\'s and Heartroot\'s real wood grain, the Eclipse\'s worked gold and dark steel, iron with rust in its pits, woven cloth, grained leather, the Egg Sac\'s veined eggs; their metals\' shine rebuilt to match. (The Sweetroll was remade first.) Lil\' Atronach is a soul gem and stays one.',
+  how='Draw the Gravebell, Lanternwick, Eclipse, Heartroot and the Egg Sac.', look='Worn, real surfaces instead of flat colour.', since=NB15)
+WAITING = [
+    dict(tab='weapons', sub='spells', where='Weapons > Spell models', what='Every spell\'s model', about='One per ladder, each rung bigger. Notes go in the box under them.'),
+    dict(tab='weapons', sub='tablet', where='Weapons > Tablet lineup', what='The Tablet weapons as they are now', about='Skyrim\'s own materials and the giant\'s own club on your PC; the rest remade photo-real.'),
+    dict(tab='now', sub='decisions', where='Now > Decisions', what='The animation test', about='Draw a bow in first person and jump - tell me if the jump is slow and smooth.'),
+]
+DECIDED += [
+    dict(when='2026-11-29', sys='classes', q='How unique should each spell\'s Magic menu model be?', pick='One per ladder, growing each rung', where='chat', done='Built in 4d3424a.'),
+    dict(when='2026-11-29', sys='classes', q='The other mods\' and Skyrim\'s spells: ours, or keep theirs?', pick='Ours on every spell', where='chat', done='Built in 4d3424a.'),
+    dict(when='2026-11-29', sys='classes', q='What a Conjure spell\'s model shows', pick='A soul orb in its family\'s colour', where='chat', done='Built in 4d3424a.'),
+    dict(when='2026-11-29', sys='tablet', q='The Grasp of Apocrypha: its menu model only, or the Green Mist on your hand too?', pick='Both', where='chat', done='Built in 4d3424a.'),
+]
+LATEST = dict(build=NB15, when='Nov 30, after midnight', title='Every spell its own animated model; Skyrim\'s own materials on your PC; the rest photo-real', changes=[
+    'Every spell the Echo Altar gives shows its own animated model in the Magic menu, as the Fire Bolt does: one per ladder, each rung bigger - see Weapons > Spell models.',
+    'The Grasp of Apocrypha: the black book in Green Mist in the menu, and the mist round your casting hand while it\'s readied.',
+    'Skyrim\'s own materials at 4K on the Voice of the Mountain, the Soulrender, the Mace of the Bound and the Chaurus Fang; the Giant\'s Toe Club is Skyrim\'s own club - both from your install, on your PC only.',
+    'The Gravebell, Lanternwick, Eclipse, Heartroot and Egg Sac remade photo-real.',
+    'The doc showed the Lanternwick and the Eclipse on the old mod staffs; now on our own models, as the game has them.',
+])
+
 def main():
     class_looks()
     wonder_looks()
@@ -1914,6 +1949,7 @@ def main():
     data['movesets'] = MOVESETS
     data['checked'] = SYSTEMS_CHECKED
     data['tablooks'] = TAB_LOOKS
+    data['spellmodels'] = json.loads((HERE / 'spellmodels.json').read_text())   # (Nov 29: every spell's Magic menu model - tools/spellmenu.py)
     data['mods'] = json.loads((HERE / 'mods.json').read_text())   # (Nov 28: every mod, used or not, for his ticks)
     for k in ('modstack', 'nexus', 'modnow'):
         data[k] = json.loads((ROOT / 'docs' / 'workshop' / f'{k}.json').read_text())

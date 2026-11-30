@@ -1,0 +1,6458 @@
+{
+"destruction_fire_1": {
+"spell": "Firebolt",
+"ladder": "Fire",
+"cls": "destruction",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.75,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.4,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 17.0,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_fire_2": {
+"spell": "Fireball",
+"ladder": "Fire",
+"cls": "destruction",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 34.51,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.48,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 19.72,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.1,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 17.748,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"destruction_fire_3": {
+"spell": "Incinerate",
+"ladder": "Fire",
+"cls": "destruction",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 39.27,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.56,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 22.44,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.2,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 20.196,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.65,
+"z": [
+-15.708,
+20.196
+],
+"r": [
+11.22,
+15.708
+],
+"us": 5,
+"vs": -14
+}
+]
+},
+"destruction_fire_4": {
+"spell": "Immolate",
+"ladder": "Fire",
+"cls": "destruction",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 44.03,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.64,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 25.16,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.3,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 22.644000000000002,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.8,
+"z": [
+-17.612,
+22.644000000000002
+],
+"r": [
+12.58,
+17.612
+],
+"us": 5,
+"vs": -14
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 33.966,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"flip": true,
+"phase": 0.5,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_frost_1": {
+"spell": "Ice Spike",
+"ladder": "Frost",
+"cls": "destruction",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.75,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.4,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 17.0,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_frost_2": {
+"spell": "Ice Storm",
+"ladder": "Frost",
+"cls": "destruction",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 34.51,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.48,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 19.72,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.1,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 17.748,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"destruction_frost_3": {
+"spell": "Icy Spear",
+"ladder": "Frost",
+"cls": "destruction",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 39.27,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.56,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 22.44,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.2,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 20.196,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.65,
+"z": [
+-15.708,
+20.196
+],
+"r": [
+11.22,
+15.708
+],
+"us": 5,
+"vs": -14
+}
+]
+},
+"destruction_frost_4": {
+"spell": "Throat of the World",
+"ladder": "Frost",
+"cls": "destruction",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 44.03,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.64,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 25.16,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.3,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 22.644000000000002,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.8,
+"z": [
+-17.612,
+22.644000000000002
+],
+"r": [
+12.58,
+17.612
+],
+"us": 5,
+"vs": -14
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 33.966,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"flip": true,
+"phase": 0.5,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_shock_1": {
+"spell": "Chain Lightning",
+"ladder": "Shock",
+"cls": "destruction",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.75,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.4,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 17.0,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_shock_2": {
+"spell": "Shock Nova",
+"ladder": "Shock",
+"cls": "destruction",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 34.51,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.48,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 19.72,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.1,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 17.748,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"destruction_shock_3": {
+"spell": "Finger of the Mountain",
+"ladder": "Shock",
+"cls": "destruction",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 39.27,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.56,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 22.44,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.2,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 20.196,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.65,
+"z": [
+-15.708,
+20.196
+],
+"r": [
+11.22,
+15.708
+],
+"us": 5,
+"vs": -14
+}
+]
+},
+"destruction_shock_4": {
+"spell": "Lightning Strike",
+"ladder": "Shock",
+"cls": "destruction",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 44.03,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.64,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 25.16,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.3,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 22.644000000000002,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.8,
+"z": [
+-17.612,
+22.644000000000002
+],
+"r": [
+12.58,
+17.612
+],
+"us": 5,
+"vs": -14
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 33.966,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"flip": true,
+"phase": 0.5,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_sun_1": {
+"spell": "Solar Flare",
+"ladder": "Sun",
+"cls": "destruction",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.75,
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.4,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 17.0,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_sun_2": {
+"spell": "Sunbeam",
+"ladder": "Sun",
+"cls": "destruction",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 34.51,
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.48,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 19.72,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.1,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 17.748,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"destruction_sun_3": {
+"spell": "Forbidden Sun",
+"ladder": "Sun",
+"cls": "destruction",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 39.27,
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.56,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 22.44,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.2,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 20.196,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.65,
+"z": [
+-15.708,
+20.196
+],
+"r": [
+11.22,
+15.708
+],
+"us": 5,
+"vs": -14
+}
+]
+},
+"destruction_sun_4": {
+"spell": "Daybreak",
+"ladder": "Sun",
+"cls": "destruction",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 44.03,
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.64,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 25.16,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.3,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 22.644000000000002,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.8,
+"z": [
+-17.612,
+22.644000000000002
+],
+"r": [
+12.58,
+17.612
+],
+"us": 5,
+"vs": -14
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 33.966,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"flip": true,
+"phase": 0.5,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_blood_1": {
+"spell": "Arcane Bolt",
+"ladder": "Arcane",
+"cls": "destruction",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.75,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.4,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 17.0,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_blood_2": {
+"spell": "Mana Void",
+"ladder": "Arcane",
+"cls": "destruction",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 34.51,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.48,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 19.72,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.1,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 17.748,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"destruction_blood_3": {
+"spell": "Lunar Tide",
+"ladder": "Arcane",
+"cls": "destruction",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 39.27,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.56,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 22.44,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.2,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 20.196,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.65,
+"z": [
+-15.708,
+20.196
+],
+"r": [
+11.22,
+15.708
+],
+"us": 5,
+"vs": -14
+}
+]
+},
+"destruction_blood_4": {
+"spell": "Apocalypse",
+"ladder": "Arcane",
+"cls": "destruction",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 44.03,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.64,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 25.16,
+"col": [
+1,
+1,
+1
+],
+"sc": 1.3,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 22.644000000000002,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.4,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.8,
+"z": [
+-17.612,
+22.644000000000002
+],
+"r": [
+12.58,
+17.612
+],
+"us": 5,
+"vs": -14
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 33.966,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.32,
+"flip": true,
+"phase": 0.5,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_beasts_1": {
+"spell": "Conjure Wolf",
+"ladder": "Beasts",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_beasts_2": {
+"spell": "Conjure Ice Wolf",
+"ladder": "Beasts",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_beasts_3": {
+"spell": "Conjure Alpha Wolf",
+"ladder": "Beasts",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_beasts_4": {
+"spell": "Conjure Werebear",
+"ladder": "Beasts",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+1.0,
+0.62,
+0.28
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_dead_1": {
+"spell": "Conjure Skeleton",
+"ladder": "The Dead",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_dead_2": {
+"spell": "Conjure Draugr Wight",
+"ladder": "The Dead",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_dead_3": {
+"spell": "Conjure Draugr Deathlord Warrior",
+"ladder": "The Dead",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_dead_4": {
+"spell": "Conjure Draugr Death Overlord",
+"ladder": "The Dead",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+0.55,
+1.0,
+0.72
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_daedra_1": {
+"spell": "Conjure Dremora",
+"ladder": "Daedra",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_daedra_2": {
+"spell": "Conjure Dremora Archer",
+"ladder": "Daedra",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_daedra_3": {
+"spell": "Conjure Dremora Mage",
+"ladder": "Daedra",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_daedra_4": {
+"spell": "Conjure Dremora Warlock",
+"ladder": "Daedra",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+1.0,
+0.28,
+0.22
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_dwemer_1": {
+"spell": "Conjure Dwarven Spider",
+"ladder": "Dwemer",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_dwemer_2": {
+"spell": "Conjure Dwarven Sphere",
+"ladder": "Dwemer",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_dwemer_3": {
+"spell": "Conjure Dwarven Centurion",
+"ladder": "Dwemer",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_dwemer_4": {
+"spell": "Conjure Dwarven Ballista Master",
+"ladder": "Dwemer",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+1.0,
+0.8,
+0.42
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_wild_1": {
+"spell": "Conjure Spriggan",
+"ladder": "The Wild",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_wild_2": {
+"spell": "Conjure Spriggan Matron",
+"ladder": "The Wild",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_wild_3": {
+"spell": "Conjure Burnt Spriggan",
+"ladder": "The Wild",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_wild_4": {
+"spell": "Conjure Spriggan Earth Mother",
+"ladder": "The Wild",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+0.52,
+1.0,
+0.36
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"spellsword_fire_1": {
+"spell": "Burning Touch",
+"ladder": "Fire",
+"cls": "spellsword",
+"rung": 1,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 22.1,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.37,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"z": [
+-11.687500000000002,
+22.3125
+],
+"w": 3.74,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-10.625,
+21.25
+],
+"w": 1.53,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 5.949999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mirror": false
+}
+]
+},
+"spellsword_fire_2": {
+"spell": "Flame Touch",
+"ladder": "Fire",
+"cls": "spellsword",
+"rung": 2,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 25.636,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.44,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.12,
+"z": [
+-13.557500000000001,
+25.8825
+],
+"w": 4.3384,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-12.325,
+24.65
+],
+"w": 1.7748,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 6.901999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.55,
+"z": [
+-12.325,
+24.65
+],
+"r": [
+3.944,
+5.9159999999999995
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_fire_3": {
+"spell": "Fiery Grasp",
+"ladder": "Fire",
+"cls": "spellsword",
+"rung": 3,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.172000000000004,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.24,
+"z": [
+-15.427500000000002,
+29.4525
+],
+"w": 4.936800000000001,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-14.025,
+28.05
+],
+"w": 2.0196,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 7.854,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.7000000000000001,
+"z": [
+-14.025,
+28.05
+],
+"r": [
+4.488,
+6.732
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_frost_1": {
+"spell": "Chilling Touch",
+"ladder": "Frost",
+"cls": "spellsword",
+"rung": 1,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 22.1,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.37,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"z": [
+-11.687500000000002,
+22.3125
+],
+"w": 3.74,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-10.625,
+21.25
+],
+"w": 1.53,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 5.949999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mirror": false
+}
+]
+},
+"spellsword_frost_2": {
+"spell": "Icy Touch",
+"ladder": "Frost",
+"cls": "spellsword",
+"rung": 2,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 25.636,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.44,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.12,
+"z": [
+-13.557500000000001,
+25.8825
+],
+"w": 4.3384,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-12.325,
+24.65
+],
+"w": 1.7748,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 6.901999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.55,
+"z": [
+-12.325,
+24.65
+],
+"r": [
+3.944,
+5.9159999999999995
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_frost_3": {
+"spell": "Freezing Grasp",
+"ladder": "Frost",
+"cls": "spellsword",
+"rung": 3,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.172000000000004,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.24,
+"z": [
+-15.427500000000002,
+29.4525
+],
+"w": 4.936800000000001,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-14.025,
+28.05
+],
+"w": 2.0196,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 7.854,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.7000000000000001,
+"z": [
+-14.025,
+28.05
+],
+"r": [
+4.488,
+6.732
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_shock_1": {
+"spell": "Shocking Touch",
+"ladder": "Shock",
+"cls": "spellsword",
+"rung": 1,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 22.1,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.37,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"z": [
+-11.687500000000002,
+22.3125
+],
+"w": 3.74,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-10.625,
+21.25
+],
+"w": 1.53,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 5.949999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mirror": false
+}
+]
+},
+"spellsword_shock_2": {
+"spell": "Static Touch",
+"ladder": "Shock",
+"cls": "spellsword",
+"rung": 2,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 25.636,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.44,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.12,
+"z": [
+-13.557500000000001,
+25.8825
+],
+"w": 4.3384,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-12.325,
+24.65
+],
+"w": 1.7748,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 6.901999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.55,
+"z": [
+-12.325,
+24.65
+],
+"r": [
+3.944,
+5.9159999999999995
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_shock_3": {
+"spell": "Thundering Grasp",
+"ladder": "Shock",
+"cls": "spellsword",
+"rung": 3,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.172000000000004,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.24,
+"z": [
+-15.427500000000002,
+29.4525
+],
+"w": 4.936800000000001,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-14.025,
+28.05
+],
+"w": 2.0196,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 7.854,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.7000000000000001,
+"z": [
+-14.025,
+28.05
+],
+"r": [
+4.488,
+6.732
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_sun_1": {
+"spell": "Sunlight Touch",
+"ladder": "Sun",
+"cls": "spellsword",
+"rung": 1,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 22.1,
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.37,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"z": [
+-11.687500000000002,
+22.3125
+],
+"w": 3.74,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-10.625,
+21.25
+],
+"w": 1.53,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 5.949999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mirror": false
+}
+]
+},
+"spellsword_sun_2": {
+"spell": "Radiant Touch",
+"ladder": "Sun",
+"cls": "spellsword",
+"rung": 2,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 25.636,
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.44,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.12,
+"z": [
+-13.557500000000001,
+25.8825
+],
+"w": 4.3384,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-12.325,
+24.65
+],
+"w": 1.7748,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 6.901999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.55,
+"z": [
+-12.325,
+24.65
+],
+"r": [
+3.944,
+5.9159999999999995
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_sun_3": {
+"spell": "Searing Grasp",
+"ladder": "Sun",
+"cls": "spellsword",
+"rung": 3,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.172000000000004,
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.24,
+"z": [
+-15.427500000000002,
+29.4525
+],
+"w": 4.936800000000001,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_sun",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-14.025,
+28.05
+],
+"w": 2.0196,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_sun",
+"hs": 7.854,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.8,
+0.4
+],
+"sc": 0.7000000000000001,
+"z": [
+-14.025,
+28.05
+],
+"r": [
+4.488,
+6.732
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_blood_1": {
+"spell": "Arcane Edge",
+"ladder": "Arcane",
+"cls": "spellsword",
+"rung": 1,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 22.1,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.37,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"z": [
+-11.687500000000002,
+22.3125
+],
+"w": 3.74,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-10.625,
+21.25
+],
+"w": 1.53,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 5.949999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-11.687500000000002
+],
+"mirror": false
+}
+]
+},
+"spellsword_blood_2": {
+"spell": "Arcane Brand",
+"ladder": "Arcane",
+"cls": "spellsword",
+"rung": 2,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 25.636,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.44,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.12,
+"z": [
+-13.557500000000001,
+25.8825
+],
+"w": 4.3384,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-12.325,
+24.65
+],
+"w": 1.7748,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 6.901999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-13.557500000000001
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.55,
+"z": [
+-12.325,
+24.65
+],
+"r": [
+3.944,
+5.9159999999999995
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"spellsword_blood_3": {
+"spell": "Arcane Cascade",
+"ladder": "Arcane",
+"cls": "spellsword",
+"rung": 3,
+"rungs": 3,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 29.172000000000004,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "blade",
+"tex": "rise_arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.24,
+"z": [
+-15.427500000000002,
+29.4525
+],
+"w": 4.936800000000001,
+"phase": 0.0
+},
+{
+"k": "blade",
+"tex": "rise_arcane",
+"col": [
+1,
+1,
+1
+],
+"sc": 0.6,
+"z": [
+-14.025,
+28.05
+],
+"w": 2.0196,
+"phase": 0.9
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 7.854,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.8,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+-15.427500000000002
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.7000000000000001,
+"z": [
+-14.025,
+28.05
+],
+"r": [
+4.488,
+6.732
+],
+"us": 3,
+"vs": -10
+}
+]
+},
+"summoner_atronachs_1": {
+"spell": "Conjure Flame Atronach",
+"ladder": "Atronachs",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_atronachs_2": {
+"spell": "Conjure Frost Atronach",
+"ladder": "Atronachs",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_atronachs_3": {
+"spell": "Conjure Storm Atronach",
+"ladder": "Atronachs",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_atronachs_4": {
+"spell": "Conjure Storm Monarch",
+"ladder": "Atronachs",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+0.85,
+0.52,
+1.0
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_ash_1": {
+"spell": "Conjure Ash Spawn",
+"ladder": "Ash",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_ash_2": {
+"spell": "Conjure Ash Husk",
+"ladder": "Ash",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_ash_3": {
+"spell": "Conjure Ash Spawn Immolator",
+"ladder": "Ash",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_ash_4": {
+"spell": "Conjure Ash Guardian",
+"ladder": "Ash",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+0.95,
+0.5,
+0.36
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_night_1": {
+"spell": "Conjure Death Hound",
+"ladder": "The Night",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_night_2": {
+"spell": "Conjure Volkihar Hound",
+"ladder": "The Night",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_night_3": {
+"spell": "Conjure Gargoyle",
+"ladder": "The Night",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_night_4": {
+"spell": "Conjure Gargoyle Brute",
+"ladder": "The Night",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+0.62,
+0.36,
+1.0
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_wrath_1": {
+"spell": "Conjure Mistman",
+"ladder": "The Wrath",
+"cls": "summoner",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.43,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 17.0,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"summoner_wrath_2": {
+"spell": "Conjure Wrathman",
+"ladder": "The Wrath",
+"cls": "summoner",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.51,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 19.72,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 1.12,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 18.1424,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+}
+]
+},
+"summoner_wrath_3": {
+"spell": "Conjure Wrathman Marksman",
+"ladder": "The Wrath",
+"cls": "summoner",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.59,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 22.44,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 1.24,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 20.644800000000004,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.6,
+"z": [
+-15.708,
+17.952
+],
+"r": [
+12.342000000000002,
+16.830000000000002
+],
+"us": 6,
+"vs": -9
+}
+]
+},
+"summoner_wrath_4": {
+"spell": "Conjure Wrathman Warlock",
+"ladder": "The Wrath",
+"cls": "summoner",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.6699999999999999,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 25.16,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 1.3599999999999999,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 23.1472,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.45,
+"flip": true,
+"phase": 1.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": true
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.75,
+"z": [
+-17.612,
+20.128
+],
+"r": [
+13.838000000000001,
+18.87
+],
+"us": 6,
+"vs": -9
+},
+{
+"k": "card",
+"tex": "orb_soul",
+"hs": 33.966,
+"col": [
+0.45,
+0.92,
+1.0
+],
+"sc": 0.3,
+"flip": true,
+"phase": 0.6,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_walls_1": {
+"spell": "Wall of Flames",
+"ladder": "Walls",
+"cls": "destruction",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 27.200000000000003,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.38,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "ring",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.0,
+"rad": 11.899999999999999,
+"z": [
+-11.899999999999999,
+15.3
+],
+"segs": 4
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 7.65,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.7,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_walls_2": {
+"spell": "Wall of Frost",
+"ladder": "Walls",
+"cls": "destruction",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 31.552,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.45999999999999996,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "ring",
+"tex": "rise_frost",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.1,
+"rad": 13.803999999999998,
+"z": [
+-13.803999999999998,
+17.748
+],
+"segs": 4
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 8.874,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.7,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+},
+"destruction_walls_3": {
+"spell": "Wall of Storms",
+"ladder": "Walls",
+"cls": "destruction",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 35.904,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.54,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "ring",
+"tex": "rise_shock",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.2,
+"rad": 15.708,
+"z": [
+-15.708,
+20.196
+],
+"segs": 6
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 10.098,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.7,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.7,
+"z": [
+-13.464,
+24.684000000000005
+],
+"r": [
+12.342000000000002,
+17.952
+],
+"us": 4,
+"vs": -12
+}
+]
+},
+"destruction_walls_4": {
+"spell": "Fire Storm",
+"ladder": "Walls",
+"cls": "destruction",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 40.256,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.62,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "ring",
+"tex": "rise_fire",
+"col": [
+1,
+1,
+1
+],
+"sc": 1.3,
+"rad": 17.612,
+"z": [
+-17.612,
+22.644000000000002
+],
+"segs": 6
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 11.322000000000001,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.7,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.7,
+"z": [
+-15.096,
+27.676000000000002
+],
+"r": [
+13.838000000000001,
+20.128
+],
+"us": 4,
+"vs": -12
+}
+]
+},
+"destruction_storms_1": {
+"spell": "Frost Nova",
+"ladder": "Storms",
+"cls": "destruction",
+"rung": 1,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 28.9,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.38,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "vortex",
+"hs": 19.549999999999997,
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_frost",
+"hs": 10.2,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.9,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_swirl",
+"col": [
+0.45,
+0.75,
+1.0
+],
+"sc": 0.65,
+"z": [
+-13.600000000000001,
+15.3
+],
+"r": [
+3.4000000000000004,
+16.15
+],
+"us": 9,
+"vs": -3
+}
+]
+},
+"destruction_storms_2": {
+"spell": "Lightning Storm",
+"ladder": "Storms",
+"cls": "destruction",
+"rung": 2,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 33.523999999999994,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.45999999999999996,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "vortex",
+"hs": 22.677999999999997,
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 1.1,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_shock",
+"hs": 11.831999999999999,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.9,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_swirl",
+"col": [
+0.62,
+0.55,
+1.0
+],
+"sc": 0.75,
+"z": [
+-15.776,
+17.748
+],
+"r": [
+3.944,
+18.733999999999998
+],
+"us": 9,
+"vs": -3
+}
+]
+},
+"destruction_storms_3": {
+"spell": "Multivortex",
+"ladder": "Storms",
+"cls": "destruction",
+"rung": 3,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 38.148,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.54,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "vortex",
+"hs": 25.806,
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 1.2000000000000002,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 13.464,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.9,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_swirl",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.8500000000000001,
+"z": [
+-17.952,
+20.196
+],
+"r": [
+4.488,
+21.318
+],
+"us": 9,
+"vs": -3
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.4,
+0.62,
+1.0
+],
+"sc": 0.6,
+"z": [
+-15.708,
+22.44
+],
+"r": [
+11.22,
+23.562
+],
+"us": 12,
+"vs": -6
+}
+]
+},
+"destruction_storms_4": {
+"spell": "Cinder Storm",
+"ladder": "Storms",
+"cls": "destruction",
+"rung": 4,
+"rungs": 4,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 42.772,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.62,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "vortex",
+"hs": 28.933999999999997,
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 1.3,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_fire",
+"hs": 15.096,
+"col": [
+1,
+1,
+1
+],
+"sc": 0.9,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_swirl",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.9500000000000001,
+"z": [
+-20.128,
+22.644000000000002
+],
+"r": [
+5.032,
+23.901999999999997
+],
+"us": 9,
+"vs": -3
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+1.0,
+0.45,
+0.1
+],
+"sc": 0.6,
+"z": [
+-17.612,
+25.16
+],
+"r": [
+12.58,
+26.418000000000003
+],
+"us": 12,
+"vs": -6
+}
+]
+},
+"apocrypha": {
+"spell": "Grasp of Apocrypha",
+"ladder": "Tablet",
+"cls": "tablet",
+"rung": 1,
+"rungs": 1,
+"layers": [
+{
+"k": "base",
+"key": "tab_apocrypha"
+},
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 30,
+"col": [
+0.45,
+1.0,
+0.45
+],
+"sc": 0.35,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_swirl",
+"col": [
+0.45,
+1.0,
+0.45
+],
+"sc": 0.7,
+"z": [
+-14,
+16
+],
+"r": [
+9,
+14
+],
+"us": 3,
+"vs": -6
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_swirl",
+"col": [
+0.3,
+0.8,
+0.35
+],
+"sc": 0.45,
+"z": [
+-10,
+20
+],
+"r": [
+12,
+7
+],
+"us": -4,
+"vs": -9
+},
+{
+"k": "sleeve",
+"tex": "gauntlet_fx_motes",
+"col": [
+0.45,
+1.0,
+0.45
+],
+"sc": 0.7,
+"z": [
+-12,
+18
+],
+"r": [
+8,
+11
+],
+"us": 5,
+"vs": -12
+}
+]
+},
+"testerkit": {
+"spell": "Tester's Kit",
+"ladder": "Test",
+"cls": "test",
+"rung": 1,
+"rungs": 1,
+"layers": [
+{
+"k": "card",
+"tex": "gauntlet_fx_glow",
+"hs": 30,
+"col": [
+1.0,
+0.8,
+0.35
+],
+"sc": 0.35,
+"flip": false,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+},
+{
+"k": "card",
+"tex": "orb_arcane",
+"hs": 17,
+"col": [
+1.0,
+0.85,
+0.45
+],
+"sc": 1.0,
+"flip": true,
+"phase": 0.0,
+"at": [
+0,
+0,
+0
+],
+"mirror": false
+}
+]
+}
+}
