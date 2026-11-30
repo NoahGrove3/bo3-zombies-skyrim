@@ -163,6 +163,7 @@ namespace coa
 		std::string_view ItemArt(const RE::TESForm* a_w);                 // the look an item wears (the inventory's model)
 		void             Pulse();   // a cast: the wand's glowing tip swells and settles
 		void             CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w);   // its parts for the tier it's at
+		void             SpellModels();   // (Nov 29) every spell of ours its own animated model in the Magic menu (data loaded)
 	}
 
 	namespace Director

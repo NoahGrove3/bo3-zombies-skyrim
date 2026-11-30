@@ -136,6 +136,12 @@ o.append('\tstruct VaeLook { std::uint32_t fx, ench, src; };  // a Visual Animat
 o.append(f'\tinline constexpr std::array<VaeLook, {len(_VC)}> kVaeLooks{{ {{ ' + ', '.join(f'VaeLook{{ 0x{IDS[("MGEF", "vae_" + c)]:03X}, 0x{IDS[("ENCH", "vae_" + c)]:03X}, 0x{v:06X} }}' for c, v in _VC.items()) + ' } };')
 _vcl = list(_VC)
 o.append(f'\tinline constexpr std::array<std::pair<std::uint32_t, std::uint32_t>, {len(_VW)}> kVaeWeapons{{ {{ ' + ', '.join(f'{{ 0x{IDS[("WEAP", k)]:03X}, 0x{IDS[("ENCH", "vae_" + c.replace("+", "_"))]:03X} }}' for k, c in _VW.items()) + ' } };  // each melee weapon of ours: its look\'s enchantment')
+# (Noah, Nov 29: every spell its own animated model in the Magic menu - tools/spellmenu.py; src/SpellMenu.cpp hangs each on its spell
+# and the spell's effects, the other mods' spells too)
+_SM = [(r['plugin'], int(r['formId'], 16), IDS[('STAT', f"sm_{r['ladder']}_{r['rung']}")]) for r in S['coffer_spells']['rows']]
+_SM += [('CurseOfAlduin.esp', IDS[('SPEL', 'tab_apocrypha')], IDS[('STAT', 'sm_apocrypha')]), ('CurseOfAlduin.esp', IDS[('SPEL', 'testerkit')], IDS[('STAT', 'sm_testerkit')])]
+o.append('\tstruct SpellMenuModel { std::string_view plugin; std::uint32_t spell; std::uint32_t model; };   // (Nov 29) each spell and its Magic menu model (ours)')
+o.append(f'\tinline constexpr std::array<SpellMenuModel, {len(_SM)}> kSpellMenu{{ {{ ' + ', '.join(f'SpellMenuModel{{ "{a}", 0x{b:06X}, 0x{c:03X} }}' for a, b, c in _SM) + ' } };')
 o.append(f'\tstruct WeaponFxArt {{ std::uint32_t weap; std::string_view model; }};  // (Noah, 2026-11-24) each weapon of ours and its own effect art (tools/weaponfx.py)')
 _VWX = list(_VW) + ['flaskweap_philosopher', 'soulcaller', 'javelin']
 _VWX += [k for k in ('tab_fushammer', 'tab_soulrender', 'tab_chaurus', 'tab_bound', 'tab_giantclub', 'tab_spriggan', 'tab_sweetroll', 'tab_atronach', 'tab_eggsac') if k not in _VWX]   # (Nov 29 evening: the new Tablet weapons' own looks)

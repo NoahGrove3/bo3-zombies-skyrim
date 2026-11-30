@@ -119,6 +119,26 @@ namespace coa::WeaponFx
 	// moving on it) the look an item wears, for the inventory's turning model: ours by the weapon, a class weapon's as you hold it
 	std::string_view ItemArt(const RE::TESForm* a_w) { return ArtFor(a_w, false); }
 	void Pulse() { g_pulseAt = std::chrono::steady_clock::now(); }
+	// (Noah, Nov 29: "give it a skyrim magic model like when viewing the fire bolt spell in the base Skyrim UI ... This model animation
+	// should apply to ALL spells I have in my mod" - his picks: one per ladder, growing each rung; ours on the other mods' spells too)
+	// each spell's Magic menu model, and its effects' (the menu shows whichever it reads), set to ours (tools/spellmenu.py)
+	void SpellModels()
+	{
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		if (!dh) return;
+		int n = 0, missing = 0;
+		for (const auto& e : gen::kSpellMenu) {
+			auto* sp = dh->LookupForm<RE::SpellItem>(e.spell, e.plugin);
+			auto* model = dh->LookupForm<RE::TESBoundObject>(e.model, gen::kPlugin);
+			if (!sp || !model) { ++missing; continue; }
+			sp->menuDispObject = model;
+			for (auto* eff : sp->effects) {
+				if (eff && eff->baseEffect) eff->baseEffect->menuDispObject = model;
+			}
+			++n;
+		}
+		logger::info("spell models: {} spells show their own model in the Magic menu ({} not here)", n, missing);
+	}
 	void CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();

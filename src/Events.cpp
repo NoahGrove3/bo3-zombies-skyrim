@@ -1567,6 +1567,7 @@ namespace coa
 		void OnDataLoaded()
 		{
 			Picks::OnDataLoaded();   // (Noah's workshop picks: Skyrim's weapon sounds at 20%)
+			WeaponFx::SpellModels();   // (Nov 29: every spell its own model in the Magic menu)
 			// (Noah, Nov 28: "only the very difficult to replace or larger mods stay a requirement everything else is optional") which
 			// of the mods the Curse can use are here, and what is missing without each - for the log, so a test shows at once
 			if (auto* dh = RE::TESDataHandler::GetSingleton()) {

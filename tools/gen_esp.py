@@ -360,15 +360,18 @@ for w in S['tablet']['rows']:
     # (its chapters are ours, src/Tablet.cpp: no firebolt) cast on yourself, fire and forget, no projectile, no burst, no
     # fire in the hand or on the struck
     for off, val in ((72, 0), (76, 0), (80, 1), (84, 0), (92, 0), (96, 0), (100, 0)): struct.pack_into('<I', md, off, val)
+    if w['id'] == 'apocrypha':   # (Noah, Nov 29: its Green Mist curling round the casting hand while it's readied - tools/spellmenu.py)
+        struct.pack_into('<I', md, 92, fid('ARTO', 'apoc_hand'))
+    _mdob = struct.pack('<I', fid('STAT', 'sm_' + w['id'])) if ('STAT', 'sm_' + w['id']) in IDS else tsub('mgef_firebolt', 'MDOB')   # (Nov 29: its own model in the Magic menu)
     recs['MGEF'].append(record('MGEF', fid('MGEF', 'tab_' + w['id']), [
-        sub('EDID', z('COA_TabletMgef_' + w['id'])), sub('FULL', z(w['label'])), sub('MDOB', tsub('mgef_firebolt', 'MDOB')), sub('DATA', bytes(md)),
+        sub('EDID', z('COA_TabletMgef_' + w['id'])), sub('FULL', z(w['label'])), sub('MDOB', _mdob), sub('DATA', bytes(md)),
         sub('DNAM', z(''))]))
     sp = bytearray(tsub('spel_firebolt', 'SPIT'))
     struct.pack_into('<I', sp, 0, 0)   # (no magicka: its pages are its cost)
     struct.pack_into('<II', sp, 16, 1, 0)   # (fire and forget, on yourself: the chapter goes where you aim, src/Tablet.cpp)
     recs['SPEL'].append(record('SPEL', fid('SPEL', 'tab_' + w['id']), [
         sub('EDID', z('COA_Tablet_' + w['id'])), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(w['label'])),
-        sub('MDOB', tsub('spel_firebolt', 'MDOB')), sub('ETYP', tsub('spel_firebolt', 'ETYP')),
+        sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')),
         sub('DESC', z(w['power'] + ' Wears with use; lost if you fall.')),   # (Noah, 2026-11-12: "short and to the point")
         sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'tab_' + w['id']))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
 # (Noah: the Summoner's new wonder, "Horn of the Violet Wyrm: an undead bone dragon that lands and fights beside you") a hand spell
@@ -411,7 +414,7 @@ recs['SPEL'].append(record('SPEL', fid('SPEL', 'altarbeam'), [
 cast_mgef('testerkit', "Tester's Kit", 1)
 recs['SPEL'].append(record('SPEL', fid('SPEL', 'testerkit'), [
     sub('EDID', z('COA_TesterKit')), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z("Tester's Kit")),
-    sub('MDOB', tsub('spel_firebolt', 'MDOB')), sub('ETYP', struct.pack('<I', 0x025BEE)),
+    sub('MDOB', struct.pack('<I', fid('STAT', 'sm_testerkit'))), sub('ETYP', struct.pack('<I', 0x025BEE)),
     sub('DESC', z('Any class at any tier, the night at any round, god mode and points, the dead on call and any trial.')),
     sub('SPIT', struct.pack('<IIIfIIffI', 0, 0x1, 3, 0.0, 1, 0, 0.0, 0.0, 0)),   # free, a lesser power, fire-and-forget, self
     sub('EFID', struct.pack('<I', fid('MGEF', 'testerkit'))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
@@ -475,6 +478,12 @@ def arto(key, model, kind):
         sub('MODL', z(model)), sub('DNAM', struct.pack('<I', kind))]))
 # (Noah: "The Aura needs to look like a super Saiyan around the player but not blinding thats fully animated" - "Flame Cloak")
 # Skyrim's Flame Cloak hung on you as a hit effect's art (src/Classes.cpp TickArmour paints it in the class's colour)
+# (Noah, Nov 29: every spell its own animated model in the Magic menu, as Skyrim's Fire Bolt has - tools/spellmenu.py, one per
+# ladder and rung; src/SpellMenu.cpp hangs them on the Echo Altar's spells, the other mods' too)
+for _sm in sorted(k for (kind, k) in IDS if kind == 'STAT' and k.startswith('sm_')):
+    recs['STAT'].append(record('STAT', fid('STAT', _sm), [sub('EDID', z('COA_SpellMenu_' + _sm[3:])), sub('OBND', struct.pack('<6h', -30, -30, -30, 30, 30, 30)),
+        sub('MODL', z('CurseOfAlduin\\spellmenu\\' + _sm[3:] + '.nif')), sub('DNAM', struct.pack('<fI', 90.0, 0))]))
+arto('apoc_hand', 'CurseOfAlduin\\spellmenu\\apocrypha_hand.nif', 0)   # (the Grasp of Apocrypha's Green Mist on the casting hand)
 arto('armaura', 'dlc01\\magic\\dlc01_sunaurabodyfx.nif', 1)   # (then: "too overwhelming" - "Dawnguard Sun Aura")
 arto('armembers', 'CurseOfAlduin\\fx\\aura_embers.nif', 1)   # (Nov 27 final: the armour look "Embers" - tools/auraembers.py, painted in the class's colour)
 for r in SCRAFT.values():
