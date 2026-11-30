@@ -14,7 +14,7 @@ import json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 
-INSTALLED = {'sha': '5dc5afa', 'date': '2026-11-30', 'label': 'Every spell its own animated model in the Magic menu; the Grasp of Apocrypha in Green Mist; only the Legendary Tablet weapons wear a look; Skyrim\'s own materials and giant club; the Tablet remade photo-real; the relics\' looks and effects; summons out of the portal; the 2K effects option',
+INSTALLED = {'sha': 'f12f3cc', 'date': '2026-11-30', 'label': 'The Tab menu\'s signs at 4K and 60 fps; Skyrim\'s own sweet roll and spider egg sac; the Egg Sac\'s moves in ice and the Gravebell\'s in gold; three cut from the Tablet; the Tester\'s Kit\'s own page; every spell its own animated model at 60 fps',
             'extra': 'With Skyrim\'s own 4K materials and the giant\'s club built from your install (kept by the installer)'}
 
 # ------------------------------------------------------------------------------------------------ the systems (categories)
