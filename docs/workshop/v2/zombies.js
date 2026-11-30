@@ -5,7 +5,7 @@
 // far, frozen, burning, shackled, asleep, stunned, falling dead. Every pose is worked out from the time alone, so the loop and the
 // page's time slider both just ask "where is it at t".
 const ZOM = { skel: null, bodies: {}, maps: {} };
-const ZOM_KEYS = ['mangled', 'foul', 'putrid', 'malignant', 'relentless', 'dread_putrid'];
+const ZOM_KEYS = ['mangled', 'foul', 'putrid'];   // (Nov 29 night: three kinds of the dead in the previews - room in the artifact for the new weapons)
 async function zomData(key, pre) {   // (pre: 'zom' the dead, 'plr' you)
   pre = pre || 'zom';
   const sk = pre + '_skel';

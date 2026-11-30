@@ -703,11 +703,11 @@ ${(w.els || []).length > 1 ? `<div class="chips" style="margin-top:12px">${w.els
 // its own model in the look it wears, who drops it, what its hits and heavy do; Looks right / Change it and a note, like the wonders
 function drawRelics() {
   const box = $('#wbody');
-  box.innerHTML = `<p class="hint">Each city's Dragon Priest drops his relic to every player the first time he falls; any class can wield it, it's kept for the run, stronger than the Echo Altar's weapons and below the wonders. All ten are in the game as shown: our own models, each in its own look. Next build (your answer): their moves stay as they are and their hit and heavy effects are redone on the element kits. Drag to turn, scroll to zoom.</p>
+  box.innerHTML = `<p class="hint">Each city's Dragon Priest drops his relic to every player the first time he falls; any class can wield it, it's kept for the run, stronger than the Echo Altar's weapons and below the wonders. All ten are in the game as shown: our own models, each in its own look (redone from your notes). Their moves are as they were; their hits and heavies play the element kits' own effects. Drag to turn, scroll to zoom.</p>
 <div class="wgrid">${D.relics.map(r => `<article class="wcard" data-rl="${r.id}"><canvas aria-label="${esc(r.name)}, turning"></canvas><div class="wb">
 <h4>${esc(r.name)}</h4><p class="lbl">${esc(r.priest)} &middot; ${esc(r.city)} &middot; ${esc(r.kind)}, ${r.dmg} damage</p>
 <p><b>Every hit:</b> ${esc(r.hit)}</p><p><b>Heavy attack:</b> ${esc(r.heavy)}</p>
-<p><b>Its look:</b> ${r.looks.map(l => `${esc(l.name)} - ${esc(l.desc)}`).join(' ')}</p>
+${r.fx && r.fx[0] ? `<p><b>Its effects:</b> each hit ${esc(r.fx[0])}; each heavy ${esc(r.fx[1])}.</p>` : ''}<p><b>Its look:</b> ${r.looks.map(l => `${esc(l.name)} - ${esc(l.desc)}`).join(' ')}</p>
 <div class="row"><button class="btn pass" data-rc="ok" aria-pressed="false">Looks right</button><button class="btn skip" data-rc="change" aria-pressed="false">Change it</button><span class="saved" data-sv="rl_${r.id}"></span></div>
 <textarea rows="2" data-rln="${r.id}" placeholder="Anything about the ${esc(r.name)} (optional)" aria-label="Note on the ${esc(r.name)}"></textarea></div></article>`).join('')}</div>`;
   $$('.wcard[data-rl]', box).forEach(a => { const r = D.relics.find(x => x.id === a.dataset.rl); view3d($('canvas', a), r.key, { look: r.look, spin: true }); });
@@ -951,9 +951,11 @@ const rarOf = id => ((DB.get('tabrar', 'all') || {})[id]) || D.rarity[id] || 'ra
 function drawTablet() {
   clearViews();
   const box = $('#wbody');
-  const newCard = w => { const k = D.kits.find(x => x.id === w.el), r = D.rarity[w.id] || 'rare'; return `<article class="wcard tnew" data-tn="${w.id}" style="--c:${k ? k.col : '#888'}"><div class="tnhead"><span class="dot" style="background:${k ? k.col : '#888'}"></span><span class="lbl">${esc(k ? k.name : w.el)} &middot; ${esc(w.kind)}</span><span class="rar" style="--r:${RCOL[r]}">${RNAME[r]}</span></div><div class="wb"><h4>${esc(w.name)}</h4>
+  const tl = id => (D.tablooks || {})[id];
+  const newCard = w => { const k = D.kits.find(x => x.id === w.el), r = D.rarity[w.id] || 'rare'; return `<article class="wcard tnew" data-tn="${w.id}" style="--c:${k ? k.col : '#888'}">${tl(w.id) ? `<canvas aria-label="${esc(w.name)}, our own model, turning"></canvas>` : ''}<div class="tnhead"><span class="dot" style="background:${k ? k.col : '#888'}"></span><span class="lbl">${esc(k ? k.name : w.el)} &middot; ${esc(w.kind)}</span><span class="rar" style="--r:${RCOL[r]}">${RNAME[r]}</span></div><div class="wb"><h4>${esc(w.name)}</h4>
 <p><b>Light:</b> ${esc(w.light)}</p>${w.heavy && w.heavy !== '-' ? `<p><b>Heavy:</b> ${esc(w.heavy)}</p>` : ''}<p><b>Special:</b> ${esc(w.special)}</p>
 <p class="muted" style="font-size:12.5px">Made from: ${esc(w.base)}. BO3: ${esc(w.bo3)}.</p>
+${tl(w.id) ? `<div class="chips tlk" aria-label="Its look">${tl(w.id).map(l => `<button class="chip" data-tlk="${l.id}" title="${esc(l.desc)}" aria-pressed="false">${esc(l.name)}</button>`).join('')}</div><p class="muted tlkd" style="font-size:12.5px"></p>` : ''}
 <div class="row"><button class="btn pass" data-tnc="add" aria-pressed="false">Add it</button><button class="btn skip" data-tnc="maybe" aria-pressed="false">Maybe</button><button class="btn fail" data-tnc="no" aria-pressed="false">No</button></div>
 <textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(w.name)}"></textarea><span class="saved"></span></div></article>`; };
   const allNew = [...D.tabnew, ...D.tabnew2.filter(w => !D.tabnew.some(x => x.id === w.id))], chNew = w => (DB.get('tabnew', w.id) || {}).choice;
@@ -971,7 +973,7 @@ function drawTablet() {
 ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div class="wgrid">${openNew.map(newCard).join('')}</div>` : ''}
 <div class="status-line" id="tnsum"></div>
 <h3 class="sub">${openNew.length ? 4 : 3}. The new weapons you added (${addedNew.length})</h3>
-<p class="hint">What each does in the game; they get built in the next build. The ones you said no to are gone from the doc.</p>
+<p class="hint">Each in the game now, on our own model. Pick its look under it (the first is what it wears until you pick); drag to turn. The ones you said no to are gone from the doc.</p>
 <div class="wgrid">${addedNew.map(newCard).join('')}</div>
 <h3 class="sub">${openNew.length ? 5 : 4}. Today's weapons you kept (${keptOld.length})</h3>
 <p class="hint">The ${D.tablet.length - keptOld.length} you cut are gone from the doc and leave the Tablet in the next build.</p>
@@ -981,13 +983,16 @@ ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div clas
 <div id="tabmv"></div>
 <h3 class="sub">Your own ideas</h3><div data-tb="_ideas"><textarea rows="3" placeholder="Any weapon you'd like in the Tablet: what it is and what it does" aria-label="Ideas for new Tablet weapons"></textarea><span class="saved"></span></div>`;
   $$('.wcard[data-tb]', box).forEach(a => { const w = D.tablet.find(x => x.id === a.dataset.tb); if (w.key) view3d($('canvas', a), w.key, { gain: 0.8 }); });
+  $$('.wcard[data-tn]', box).forEach(a => { const c = $('canvas', a); if (c) a.__v = view3d(c, 'tab_' + a.dataset.tn, { look: (DB.get('tabnew', a.dataset.tn) || {}).look || 'o1', spin: true }); });
   drawTabMoves();
   if (GL.ok) $$('.wcard[data-roll]', box).forEach(a => { const v = rollView($('canvas', a), a.dataset.roll, tabLineup().map(w => ({ key: 'tab_' + w.id, rar: rarOf(w.id) }))); v.setRarity(rollRar); VIEWS.push(v); a.__v = v; });
   box.onclick = async e => {
     const b = e.target.closest('button[data-tc]');
     if (b) { const card = b.closest('[data-tb]'), prev = DB.get('tablet', card.dataset.tb) || {}; await saveTo('tablet', card.dataset.tb, { choice: prev.choice === b.dataset.tc ? '' : b.dataset.tc, note: $('textarea', card).value.slice(0, 2000) }, $('.saved', card)); paintTablet(); return; }
     const n = e.target.closest('button[data-tnc]');
-    if (n) { const card = n.closest('[data-tn]'), prev = DB.get('tabnew', card.dataset.tn) || {}; await saveTo('tabnew', card.dataset.tn, { choice: prev.choice === n.dataset.tnc ? '' : n.dataset.tnc, note: $('textarea', card).value.slice(0, 2000) }, $('.saved', card)); paintTablet(); return; }
+    if (n) { const card = n.closest('[data-tn]'), prev = DB.get('tabnew', card.dataset.tn) || {}; await saveTo('tabnew', card.dataset.tn, Object.assign({}, prev, { choice: prev.choice === n.dataset.tnc ? '' : n.dataset.tnc, note: $('textarea', card).value.slice(0, 2000) }), $('.saved', card)); paintTablet(); return; }
+    const lk = e.target.closest('button[data-tlk]');
+    if (lk) { const card = lk.closest('[data-tn]'), prev = DB.get('tabnew', card.dataset.tn) || {}; if (card.__v) card.__v.show('tab_' + card.dataset.tn, lk.dataset.tlk, 'own'); await saveTo('tabnew', card.dataset.tn, Object.assign({}, prev, { look: lk.dataset.tlk }), $('.saved', card)); paintTablet(); return; }
     const rr = e.target.closest('button[data-rr]');
     if (rr) { rollRar = rr.dataset.rr; $$('#rollrar .chip').forEach(c => c.setAttribute('aria-pressed', String(c === rr))); $$('.wcard[data-roll]', box).forEach(a => a.__v && a.__v.setRarity(rollRar)); return; }
     const rp = e.target.closest('button[data-rpick]');
@@ -1003,7 +1008,7 @@ ${openNew.length ? `<h3 class="sub">3. New weapons still to decide</h3><div clas
     if (e.target.tagName !== 'TEXTAREA') return;
     const tb = e.target.closest('[data-tb]'), tn = e.target.closest('[data-tn]');
     if (tb) { const prev = DB.get('tablet', tb.dataset.tb) || {}; await saveTo('tablet', tb.dataset.tb, { choice: prev.choice || '', note: e.target.value.slice(0, 2000) }, $('.saved', tb)); }
-    if (tn) { const prev = DB.get('tabnew', tn.dataset.tn) || {}; await saveTo('tabnew', tn.dataset.tn, { choice: prev.choice || '', note: e.target.value.slice(0, 2000) }, $('.saved', tn)); }
+    if (tn) { const prev = DB.get('tabnew', tn.dataset.tn) || {}; await saveTo('tabnew', tn.dataset.tn, Object.assign({}, prev, { choice: prev.choice || '', note: e.target.value.slice(0, 2000) }), $('.saved', tn)); }
   };
   paintTablet();
 }
@@ -1016,7 +1021,7 @@ function drawTabMoves() {
   if (!list.length) { host.innerHTML = ''; return; }
   if (!list.some(t => t.id === curTm)) curTm = list[0].id;
   const nm = id => { const w = D.tablet.concat(D.tabnew, D.tabnew2).find(x => x.id === id); return w ? w.name : id; };
-  host.innerHTML = `<h3 class="sub">Each weapon's moves</h3><p class="hint">Three designs for each of its two moves (light and heavy, or however the weapon works), all its own. The one marked (in the game) is what the game does now. Click a design to watch it, then Use it. The new weapons show without their model until it's made.</p>
+  host.innerHTML = `<h3 class="sub">Each weapon's moves</h3><p class="hint">Three designs for each of its two moves (light and heavy, or however the weapon works), all its own. The one marked (in the game) is what the game does now. Click a design to watch it, then Use it.</p>
 <div class="chips" id="tmch">${list.map(t => { const k = D.kits.find(x => x.id === t.el), p = DB.get('tabmove', t.id) || {}, done = t.slots.every(([sl]) => p['mv_' + sl]); return `<button class="chip" data-tmc="${t.id}" aria-pressed="${t.id === curTm}"><span class="dot" style="background:${k ? k.col : '#888'}"></span>${esc(nm(t.id))}${done ? ' &#10003;' : ''}</button>`; }).join('')}</div><div id="tmbody"></div>`;
   $('#tmch').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; curTm = b.dataset.tmc; $$('#tmch .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawTabMove(); };
   drawTabMove();
@@ -1067,7 +1072,8 @@ function paintTablet() {
   const box = $('#wbody'); if (!box || wTab !== 'tablet') return;
   $$('[data-tb]', box).forEach(card => { const p = DB.get('tablet', card.dataset.tb) || {}; card.dataset.choice = p.choice || ''; $$('button[data-tc]', card).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.tc))); const ta = $('textarea', card); if (document.activeElement !== ta) ta.value = p.note || ''; });
   let add = 0, maybe = 0;
-  $$('[data-tn]', box).forEach(card => { const p = DB.get('tabnew', card.dataset.tn) || {}; $$('button[data-tnc]', card).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.tnc))); card.dataset.picked = String(p.choice === 'add'); const ta = $('textarea', card); if (document.activeElement !== ta) ta.value = p.note || ''; });
+  $$('[data-tn]', box).forEach(card => { const p = DB.get('tabnew', card.dataset.tn) || {}; $$('button[data-tnc]', card).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.tnc)));
+    const ls = (D.tablooks || {})[card.dataset.tn]; if (ls) { const cur = p.look || 'o1'; $$('button[data-tlk]', card).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tlk === cur))); const d = ls.find(l => l.id === cur); const dd = $('.tlkd', card); if (dd && d) dd.textContent = d.desc + (p.look ? ' (your pick)' : ' (wears this until you pick)'); } card.dataset.picked = String(p.choice === 'add'); const ta = $('textarea', card); if (document.activeElement !== ta) ta.value = p.note || ''; });
   const line = tabLineup();
   const s = $('#tnsum'); if (s) s.textContent = `The Tablet holds ${line.length} weapons now.`;
   const rg = $('#rargrid');

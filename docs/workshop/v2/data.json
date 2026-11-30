@@ -320,12 +320,12 @@
    "id": "ui_fades",
    "sys": "hud",
    "t": "Every box fades in and out",
-   "st": "idea",
-   "what": "A soft gradient fade in and out on every pop-up box (your note); drawn by our HUD, so it goes in with the new direction.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Boxes fade in as they appear: the Tablet's hold, the countdown between nights, the altar's words, the weapon's uses, the weapon card - and the banners, cards and lore, which already faded in and out.",
+   "how": "Hold E on the Tablet, wait for the countdown, draw a weapon.",
+   "look": "Each box comes up softly over a third of a second.",
    "note": "",
-   "since": ""
+   "since": "0267db8"
   },
   {
    "id": "ui_scale",
@@ -586,13 +586,13 @@
   {
    "id": "rl_abilities",
    "sys": "relics",
-   "t": "Relic abilities rebuilt",
-   "st": "building",
-   "what": "Your answer: keep the relics' moves as they are, their effects redone on the element kits. Next build.",
-   "how": "",
-   "look": "",
-   "note": "Vahlok's chains and the real-parts effects failed your last test.",
-   "since": ""
+   "t": "Relic effects on the element kits",
+   "st": "built",
+   "what": "Your answer: the moves as they were; their effects now the element kits' own - each hit the kit's baked impact (spirit, holy, frost, shock, arcane), each heavy the kit's nova, pillar or burst (the Windcutter a pillar of wind, the knife the poison burst, the Grief Blade the blood burst).",
+   "how": "Hit the dead with each relic, light and heavy.",
+   "look": "The element kits' impacts on each hit and their novas or pillars on each heavy.",
+   "note": "",
+   "since": "dcd0b03"
   },
   {
    "id": "rl_list",
@@ -789,12 +789,12 @@
    "id": "sm_portal",
    "sys": "summons",
    "t": "Summons come out of the portal",
-   "st": "idea",
-   "what": "Your note: the Summoner's conjurations should step out of Skyrim's conjuring portal (the Soulcaller's cats already do). Not started yet.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Every summon of yours steps out of Skyrim's conjuring portal: the portal opens under it the moment it appears, for 2 s.",
+   "how": "Cast your summons (and at the cap, the one called up in its place).",
+   "look": "The purple conjuring portal under each summon as it comes.",
    "note": "\"Doesn't come out of the Skyrim summon portal they just pop up\".",
-   "since": ""
+   "since": "dcd0b03"
   },
   {
    "id": "sm_thrall",
@@ -2218,13 +2218,13 @@
   {
    "id": "tb_models",
    "sys": "tablet",
-   "t": "Models for the new Tablet weapons",
-   "st": "idea",
-   "what": "Your note: our own models for the weapons you added to the Tablet (they show without their model in the doc until each is made).",
-   "how": "",
-   "look": "",
+   "t": "Our own models for the new Tablet weapons",
+   "st": "built",
+   "what": "All ten added weapons on our own models, 4K textures, each with five looks to pick from in Weapons > Tablet lineup (the first is worn until you pick): Voice of the Mountain (a Word Wall stone head), Soulrender (a cracked black soul gem in Daedric prongs), Chaurus Fang (a Falmer blade with fang teeth and chitin), Mace of the Bound (a spiked Daedric cage and horns), Giant's Toe Club (a trunk with a mammoth toe lashed on), Spriggan's Heartroot (three twisted roots and a glowing knot), the Sweetroll (with a lit fuse), Lil' Atronach (a petty soul gem with a flame in it), the Egg Sac (frostbite eggs in webbing). The Ward-Shield is in the doc; the game keeps Skyrim's Blades shield until I check how ours sits on your arm.",
+   "how": "Roll the Tablet (or the Tester's Kit) for each; draw it, look at it in first and third person and in the inventory.",
+   "look": "Our models in the hand, each wearing its look.",
    "note": "",
-   "since": ""
+   "since": "dcd0b03"
   },
   {
    "id": "cw_unique",
@@ -2252,12 +2252,12 @@
    "id": "kt_2k",
    "sys": "world",
    "t": "A 2K option for the effects",
-   "st": "idea",
-   "what": "Your pick: the effects ship in 4K with a 2K option in the MCM for weaker PCs. The 4K effects are in; the MCM option isn't built yet.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "The MCM's Effects page: \"2K effects\" - the baked spell and ability effects from 2K textures instead of 4K, lighter on weaker PCs.",
+   "how": "MCM > Effects > 2K effects on, then use a move with a nova or pillar.",
+   "look": "The same effects, a little softer.",
    "note": "",
-   "since": ""
+   "since": "dcd0b03"
   },
   {
    "id": "pz_place",
@@ -2265,6 +2265,28 @@
    "t": "The puzzle pieces where you want them",
    "st": "idea",
    "what": "The ten puzzles' pieces stand where I guessed round each altar. Once you've walked them, tell me where any should go.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "rl_looks2",
+   "sys": "relics",
+   "t": "The relics' looks, subtle",
+   "st": "built",
+   "what": "Your notes: the Mistblade only mist (no hilt sparks, no circling light); the Windcutter only wind; the Glacier Greatsword a calm ice; the Storm Blade the Spellsword's lightning; Rahgot's knife a green poison mist; the Grief Blade a subtle red aura; the Sealbreaker green runes glowing slightly; the Nightcaller's Scythe light blue and grey with slow drifting particles; the Arcane Maul a subtle blue arcane aura. The Keyhammer as it was (you said it looks right).",
+   "how": "The Tester's Kit: draw each relic.",
+   "look": "Each as its card in Weapons > Dragon Priest relics shows.",
+   "note": "",
+   "since": "dcd0b03"
+  },
+  {
+   "id": "ui_fadesout",
+   "sys": "hud",
+   "t": "Every box fades out too",
+   "st": "idea",
+   "what": "The boxes above fade in; fading out needs each box kept on screen a moment after it ends - next, box by box.",
    "how": "",
    "look": "",
    "note": "",
@@ -2983,44 +3005,69 @@
    "pick": "Acid Splash (the doc)",
    "where": "chat",
    "done": "Built in 74f52ce."
+  },
+  {
+   "when": "2026-11-29",
+   "sys": "hud",
+   "q": "What else to do in the 2 hours before you're home?",
+   "pick": "All four: the relics' effects on the kits, the summon portal, the 2K effects option, box fades and the UI fitting any screen",
+   "where": "chat",
+   "done": "Built in dcd0b03 and 0267db8 (fade-out and screen fitting still to do)."
   }
  ],
  "latest": {
-  "build": "74f52ce",
-  "when": "Nov 29, evening",
-  "title": "The doc and the game agree; the Dragon Priest relics; the Systems tab made accurate",
+  "build": "887f8ae",
+  "when": "Nov 29, night",
+  "title": "Our own models for the new Tablet weapons; the relics redone from your notes",
   "changes": [
-   "Checked every pick the doc shows as yours against the game. Four didn't match; your answers put the doc's picks in the game: the Soulcaller (Conjurer's Runes + Soul Wisps), the Dragon Slayer (Golden Mist + Sovngarde Light), the Mutagen Staff's Acid Splash.",
-   "Eight Tablet move picks were only in the doc; now built: Gale Hammer, Paralytic Bite, Hunter's Spit, Oblivion Gate, Lurker's Arm, Spriggan's Grove, Last Blast, Cocoon. Each move in the doc is marked (in the game) where the game does it.",
-   "Weapons > Dragon Priest relics: the ten priests' weapons on their own models in the look they wear in the game, with what each does.",
-   "Systems: every status checked. \"Built - not on your PC yet\" for what's built but not installed; \"Being built now\" only what is under way; \"Your ideas still to do\" for every ask not started.",
-   "The Element kits page no longer says the 2K option is in the MCM - it isn't yet (it's in your ideas)."
+   "The ten weapons you added to the Tablet on our own models (4K), five looks each to pick from under each one in Weapons > Tablet lineup.",
+   "The relics' looks redone subtle from your notes: mist only, wind only, calm ice, the Spellsword's lightning, green poison mist, a red aura, green runes, a slow blue-grey sleep, a blue arcane aura.",
+   "The doc's 3D looks were drawn far stronger than the game wears them; now each is drawn only as strong as its art in the game, so a subtle look reads subtle here too.",
+   "The relics' hits and heavies play the element kits' own effects; their moves are the same.",
+   "Your summons step out of Skyrim's conjuring portal.",
+   "MCM > Effects > \"2K effects\" for weaker PCs.",
+   "Boxes fade in as they appear (fading out is next)."
   ]
  },
  "waiting": [
   {
-   "tab": "now",
-   "sub": "decisions",
-   "where": "Now > Decisions",
-   "what": "The animation test",
-   "about": "When you're home: draw a bow in first person and jump - tell me if the jump is slow and smooth."
+   "tab": "weapons",
+   "sub": "tablet",
+   "where": "Weapons > Tablet lineup",
+   "what": "Pick a look for each new Tablet weapon",
+   "about": "Each of the ten added weapons on our own model now, with five looks under it. The first is what the game wears until you pick."
   },
   {
    "tab": "weapons",
    "sub": "relics",
    "where": "Weapons > Dragon Priest relics",
-   "what": "The ten relics, as they are in the game",
-   "about": "Each relic on its own model in its look, with what its hits and heavy do. Notes on any go in its box."
+   "what": "The relics' new looks",
+   "about": "Each redone from your notes. Looks right / Change it again, as before."
   },
   {
-   "tab": "lore",
-   "sub": "puzzles",
-   "where": "Lore > Puzzles",
-   "what": "The puzzles are in",
-   "about": "Each optional, 10,000 Cursed Essence. Walk them and tell me where a piece should stand instead."
+   "tab": "now",
+   "sub": "decisions",
+   "where": "Now > Decisions",
+   "what": "The animation test",
+   "about": "When you're home: draw a bow in first person and jump."
   }
  ],
  "builds": [
+  {
+   "sha": "887f8ae",
+   "when": "2026-11-29 22:05",
+   "what": "Subtler looks: the relics' edges alone (no skin over the whole blade), the Mistblade's hilt sparks and circling light gone; the new Tablet weapons' looks softer so the models show"
+  },
+  {
+   "sha": "0267db8",
+   "when": "2026-11-29 21:49",
+   "what": "Boxes fade in as they appear (the Tablet's hold, the countdown, the altar words, the uses, the weapon card); the Ward-Shield's and the Grasp's looks for the doc"
+  },
+  {
+   "sha": "dcd0b03",
+   "when": "2026-11-29 21:46",
+   "what": "The new Tablet weapons on our own models with their looks; the relics' looks redone subtle and their effects on the element kits; summons out of the portal; the 2K effects option"
+  },
   {
    "sha": "74f52ce",
    "when": "2026-11-29 19:12",
@@ -7358,6 +7405,89 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your notes, Nov 29 night (built in dcd0b03 and 0267db8)",
+   "date": "2026-11-29",
+   "notes": [
+    {
+     "when": "2026-11-30 02:03",
+     "where": "doc: Dragon Priest relics (hevnoraak)",
+     "note": "This weapons effect should look like green runic symbols on the blade that glow slightly",
+     "choice": "Change it",
+     "done": "Seal Runes: green runes on the blade, glowing slightly. Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 02:02",
+     "where": "doc: Dragon Priest relics (krosis)",
+     "note": "Way too much going on in this effect it should be a subtle red weapon aura.",
+     "choice": "Change it",
+     "done": "Grief Aura: a subtle red aura, nothing more. Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 02:05",
+     "where": "doc: Dragon Priest relics (morokei)",
+     "note": "Again way to much going on this weapon looks should be subtle blue arcane aura",
+     "choice": "Change it",
+     "done": "Arcane Aura: a subtle blue arcane aura round the head (its colour now arcane blue). Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 02:00",
+     "where": "doc: Dragon Priest relics (nahkriin)",
+     "note": "Remove the spark effects on the hilt so the effect is only on the blade and remove the orbiting white light that rotates the blade so it's just a mist effect.",
+     "choice": "Change it",
+     "done": "Blinding Mist: only the mist on the blade - the circling light and the sparks gone. Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 02:01",
+     "where": "doc: Dragon Priest relics (otar)",
+     "note": "This effect should look like the spellsword lightning effect",
+     "choice": "Change it",
+     "done": "Storm-Bound: the Spellsword's lightning - a charged edge and one bolt hilt to tip. Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 02:02",
+     "where": "doc: Dragon Priest relics (rahgot)",
+     "note": "There is way to Much going on in this effect too it should be a green mist to look like poison flowing on the blade",
+     "choice": "Change it",
+     "done": "Poison Flow: a green mist flowing down the blade. Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 02:04",
+     "where": "doc: Dragon Priest relics (vokun)",
+     "note": "This should be a light blue and grey color with subtle particles moving slowly so it looks like a sleep effect",
+     "choice": "Change it",
+     "done": "Sleep: light blue and grey, a few particles drifting slowly (its colour now moon grey-blue). Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 02:00",
+     "where": "doc: Dragon Priest relics (volsung)",
+     "note": "There is way to much going on here it should just be a wind effect on the blade",
+     "choice": "Change it",
+     "done": "Edge Wind: just fine wind streaks along the blade. Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 02:01",
+     "where": "doc: Dragon Priest relics (zahkriisos)",
+     "note": "Way too much effects on this one too it should be a calm Ice effect in the blade",
+     "choice": "Change it",
+     "done": "Calm Ice: frost along the edges and a slow cold in the steel, nothing moving fast. Built in dcd0b03."
+    },
+    {
+     "when": "2026-11-30 01:59",
+     "where": "doc: Dragon Priest relics (vahlok)",
+     "note": "",
+     "choice": "Looks right",
+     "done": "Kept as it is."
+    },
+    {
+     "when": "2026-11-29 21:08",
+     "where": "chat",
+     "note": "I made my changes on the doc and I want you to make the rest of the models for the new tablet weapons so I can see them with their look effects. Other than that what else can we do for the next 2hr until I'm back home?",
+     "choice": "All four extras",
+     "done": "The ten Tablet weapons on our own models with five looks each (dcd0b03); the relics redone; their effects on the element kits; the summon portal; the 2K effects option; boxes fade in (0267db8)."
+    }
+   ]
+  },
   {
    "build": "Your message, Nov 29 evening (built in 243679a and 74f52ce)",
    "date": "2026-11-29",
@@ -19596,7 +19726,11 @@
      "desc": "Cold white light locked in the steel's cracks, a slow green pulse running through them like a heartbeat in a cell."
     }
    ],
-   "col": "green"
+   "col": "green",
+   "fx": [
+    "the spirit kit's impact",
+    "a pillar of spirit"
+   ]
   },
   {
    "id": "nahkriin",
@@ -19612,10 +19746,14 @@
    "looks": [
     {
      "name": "Blinding Mist",
-     "desc": "White mist pouring off both edges, with a slow blinding sheen sweeping up the steel every few seconds."
+     "desc": "Only a white mist pouring off the blade - no sparks at the hilt, no light circling it."
     }
    ],
-   "col": "white"
+   "col": "white",
+   "fx": [
+    "the holy kit's impact",
+    "a holy nova"
+   ]
   },
   {
    "id": "volsung",
@@ -19630,11 +19768,15 @@
    "look": "o1",
    "looks": [
     {
-     "name": "Gale Smoke",
-     "desc": "Pale smoke torn back off the edge in long streaks, as if the blade were always moving fast."
+     "name": "Edge Wind",
+     "desc": "Just wind on the blade: fine pale streaks racing along it."
     }
    ],
-   "col": "white"
+   "col": "white",
+   "fx": [
+    "a light gust",
+    "a pillar of wind"
+   ]
   },
   {
    "id": "zahkriisos",
@@ -19649,11 +19791,15 @@
    "look": "o3",
    "looks": [
     {
-     "name": "Sea of Ghosts",
-     "desc": "Freezing vapour pouring off the blade and sinking, the cold of the ice it crossed."
+     "name": "Calm Ice",
+     "desc": "A still, calm ice over the blade: frost along its edges, a slow cold in the steel."
     }
    ],
-   "col": "iceblue"
+   "col": "iceblue",
+   "fx": [
+    "the frost kit's impact",
+    "a frost nova"
+   ]
   },
   {
    "id": "otar",
@@ -19668,11 +19814,15 @@
    "look": "o3",
    "looks": [
     {
-     "name": "Ragnvald's Seal",
-     "desc": "Bolts held down to thin flickering threads along the edge, a storm kept in."
+     "name": "Storm-Bound",
+     "desc": "The Spellsword's lightning: a charged blue edge and one bolt running the blade from hilt to tip."
     }
    ],
-   "col": "blue"
+   "col": "blue",
+   "fx": [
+    "the shock kit's impact",
+    "a shock nova"
+   ]
   },
   {
    "id": "rahgot",
@@ -19687,11 +19837,15 @@
    "look": "o3",
    "looks": [
     {
-     "name": "Forelhost Rot",
-     "desc": "A thick green rot-smoke curling off the blade and hanging round it."
+     "name": "Poison Flow",
+     "desc": "A green mist flowing down the blade like poison."
     }
    ],
-   "col": "poison"
+   "col": "poison",
+   "fx": [
+    "a burst of poison",
+    "the poison flask's burst"
+   ]
   },
   {
    "id": "krosis",
@@ -19706,11 +19860,15 @@
    "look": "o2",
    "looks": [
     {
-     "name": "Mourning Blade",
-     "desc": "A deep red glow in the steel that swells and fades slowly, grief breathing."
+     "name": "Grief Aura",
+     "desc": "A subtle red aura round the blade, nothing more."
     }
    ],
-   "col": "red"
+   "col": "red",
+   "fx": [
+    "a burst of spirit",
+    "the blood flask's burst"
+   ]
   },
   {
    "id": "hevnoraak",
@@ -19725,11 +19883,15 @@
    "look": "o1",
    "looks": [
     {
-     "name": "Broken Seal",
-     "desc": "Green light bursting out through cracks across the stone, pulsing outward like a seal giving way."
+     "name": "Seal Runes",
+     "desc": "Green runic symbols on the blade, glowing slightly."
     }
    ],
-   "col": "green"
+   "col": "green",
+   "fx": [
+    "the spirit kit's impact",
+    "a holy nova"
+   ]
   },
   {
    "id": "vokun",
@@ -19744,11 +19906,15 @@
    "look": "o3",
    "looks": [
     {
-     "name": "Dreamer's Veil",
-     "desc": "Slow sleepy wisps curling round the blade and fading."
+     "name": "Sleep",
+     "desc": "Light blue and grey, a few particles drifting slowly off the blade like sleep."
     }
    ],
-   "col": "purple"
+   "col": "moon",
+   "fx": [
+    "the spirit kit's impact",
+    "a pillar of spirit"
+   ]
   },
   {
    "id": "morokei",
@@ -19763,11 +19929,15 @@
    "look": "o1",
    "looks": [
     {
-     "name": "Arcane Radiance",
-     "desc": "A halo round the maul's head and rays of magicka standing off it."
+     "name": "Arcane Aura",
+     "desc": "A subtle blue arcane aura round the maul's head."
     }
    ],
-   "col": "drain"
+   "col": "arcane",
+   "fx": [
+    "the arcane kit's impact",
+    "an arcane nova"
+   ]
   }
  ],
  "altarfree": [
@@ -21532,7 +21702,306 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "74f52ce",
+ "checked": "887f8ae",
+ "tablooks": {
+  "fushammer": [
+   {
+    "id": "o1",
+    "name": "Voice in the Stone",
+    "desc": "The dragon-script on the stone head glowing pale, as if the Word Wall still spoke."
+   },
+   {
+    "id": "o2",
+    "name": "Mountain Wind",
+    "desc": "A grey wind whirling round the head, streaming off its faces."
+   },
+   {
+    "id": "o3",
+    "name": "Throat of the World",
+    "desc": "Snow blowing off the head as from a mountain peak."
+   },
+   {
+    "id": "o4",
+    "name": "Thu'um Rings",
+    "desc": "Rings of shout-light pulsing out from the head, slow and heavy."
+   },
+   {
+    "id": "o5",
+    "name": "Greybeard's Calm",
+    "desc": "A faint white haze over the stone, barely moving."
+   }
+  ],
+  "soulrender": [
+   {
+    "id": "o1",
+    "name": "Trapped Souls",
+    "desc": "Violet light seeping out of the black gem's cracks, wisps of souls circling it."
+   },
+   {
+    "id": "o2",
+    "name": "Soul Mist",
+    "desc": "A purple mist curling off the gem and sinking."
+   },
+   {
+    "id": "o3",
+    "name": "Black Star",
+    "desc": "The gem dark at its heart with a ring of violet light round it."
+   },
+   {
+    "id": "o4",
+    "name": "Soul Fire",
+    "desc": "Violet flames licking up off the gem."
+   },
+   {
+    "id": "o5",
+    "name": "Hungering Dark",
+    "desc": "Dark smoke drawn into the gem from all round it."
+   }
+  ],
+  "chaurus": [
+   {
+    "id": "o1",
+    "name": "Dripping Venom",
+    "desc": "Green venom running down the toothed edge and dripping off it."
+   },
+   {
+    "id": "o2",
+    "name": "Chaurus Haze",
+    "desc": "A faint green haze along the blade, like the air of a Falmer hive."
+   },
+   {
+    "id": "o3",
+    "name": "Glow of the Deep",
+    "desc": "The blade glowing dim green from within, like Blackreach's mushrooms."
+   },
+   {
+    "id": "o4",
+    "name": "Acid Bite",
+    "desc": "Bubbling acid along the teeth of the edge."
+   },
+   {
+    "id": "o5",
+    "name": "Falmer Runes",
+    "desc": "Falmer markings down the blade, glowing pale green."
+   }
+  ],
+  "bound": [
+   {
+    "id": "o1",
+    "name": "Molag's Heat",
+    "desc": "Red heat glowing in the head's seams, smoke curling off its spikes."
+   },
+   {
+    "id": "o2",
+    "name": "Shadowfire",
+    "desc": "Purple-black fire rising off the head."
+   },
+   {
+    "id": "o3",
+    "name": "Chains of Coldharbour",
+    "desc": "Dark smoke wound round the head in slow coils."
+   },
+   {
+    "id": "o4",
+    "name": "Daedric Script",
+    "desc": "Daedric letters burning red on the haft and head."
+   },
+   {
+    "id": "o5",
+    "name": "Embers of Oblivion",
+    "desc": "Red embers lifting off the spikes."
+   }
+  ],
+  "giantclub": [
+   {
+    "id": "o1",
+    "name": "Tundra Wind",
+    "desc": "Grass-scented wind streaming off the club's head as it swings."
+   },
+   {
+    "id": "o2",
+    "name": "Mammoth's Breath",
+    "desc": "Frosty breath puffing off the toe bone."
+   },
+   {
+    "id": "o3",
+    "name": "Giant's Dust",
+    "desc": "Dust and grit kicked up round the head."
+   },
+   {
+    "id": "o4",
+    "name": "Old Bones",
+    "desc": "The toe bone glowing pale in its cracks."
+   },
+   {
+    "id": "o5",
+    "name": "Thunder Step",
+    "desc": "Faint rings of force pulsing off the head."
+   }
+  ],
+  "spriggan": [
+   {
+    "id": "o1",
+    "name": "Heartroot Glow",
+    "desc": "Green life-light pulsing in the knot like a heartbeat."
+   },
+   {
+    "id": "o2",
+    "name": "Spriggan Swarm",
+    "desc": "Little green motes swarming round the head like a spriggan's insects."
+   },
+   {
+    "id": "o3",
+    "name": "Forest Mist",
+    "desc": "A soft green mist round the roots."
+   },
+   {
+    "id": "o4",
+    "name": "Sap Light",
+    "desc": "Golden-green sap glowing in the grain."
+   },
+   {
+    "id": "o5",
+    "name": "Wild Growth",
+    "desc": "Green light creeping up the roots in vines."
+   }
+  ],
+  "wardshield": [
+   {
+    "id": "o1",
+    "name": "Ward Light",
+    "desc": "The ward circle in the shield's face glowing holy gold, steady."
+   },
+   {
+    "id": "o2",
+    "name": "Dawnguard Rays",
+    "desc": "Thin rays of sunlight fanning off the rim."
+   },
+   {
+    "id": "o3",
+    "name": "Blessed Runes",
+    "desc": "Runes round the rim lit gold, light running slowly round them."
+   },
+   {
+    "id": "o4",
+    "name": "Aegis",
+    "desc": "A faint golden dome of light over the shield's face."
+   },
+   {
+    "id": "o5",
+    "name": "Plain Steel",
+    "desc": "Only a faint gold glint at the rim."
+   }
+  ],
+  "sweetroll": [
+   {
+    "id": "o1",
+    "name": "Lit Fuse",
+    "desc": "The fuse's spark fizzing, a warm glow over the glaze."
+   },
+   {
+    "id": "o2",
+    "name": "Fresh From the Oven",
+    "desc": "Warm steam rising off the roll."
+   },
+   {
+    "id": "o3",
+    "name": "Burning Glaze",
+    "desc": "Little flames running over the glaze."
+   },
+   {
+    "id": "o4",
+    "name": "About to Blow",
+    "desc": "The roll glowing hot red in its cracks."
+   },
+   {
+    "id": "o5",
+    "name": "Plain Sweetroll",
+    "desc": "Only the fuse's spark - it looks innocent."
+   }
+  ],
+  "atronach": [
+   {
+    "id": "o1",
+    "name": "Flame Within",
+    "desc": "The little atronach's fire glowing through the gem."
+   },
+   {
+    "id": "o2",
+    "name": "Restless Spirit",
+    "desc": "Flames licking out of the gem's top."
+   },
+   {
+    "id": "o3",
+    "name": "Embers",
+    "desc": "Embers drifting off the gem."
+   },
+   {
+    "id": "o4",
+    "name": "Cracked Gem",
+    "desc": "Fire glowing through cracks in the gem."
+   },
+   {
+    "id": "o5",
+    "name": "Heat Shimmer",
+    "desc": "A faint heat haze round the gem."
+   }
+  ],
+  "eggsac": [
+   {
+    "id": "o1",
+    "name": "Frostbite Chill",
+    "desc": "Cold mist creeping off the eggs, frost on the webbing."
+   },
+   {
+    "id": "o2",
+    "name": "Something Inside",
+    "desc": "The eggs glowing faint from within, now and then."
+   },
+   {
+    "id": "o3",
+    "name": "Venom Drip",
+    "desc": "Green venom dripping off the threads."
+   },
+   {
+    "id": "o4",
+    "name": "Frost Web",
+    "desc": "Frost crystals glinting along the webbing."
+   },
+   {
+    "id": "o5",
+    "name": "Plain Egg Sac",
+    "desc": "Only a faint chill round it."
+   }
+  ],
+  "apocrypha": [
+   {
+    "id": "o1",
+    "name": "Mora's Ink",
+    "desc": "The book's glyphs glowing Apocrypha green, the ink crawling slowly."
+   },
+   {
+    "id": "o2",
+    "name": "Tendrils",
+    "desc": "Thin dark tendrils curling off the pages."
+   },
+   {
+    "id": "o3",
+    "name": "Green Mist",
+    "desc": "A sickly green mist rising off the open book."
+   },
+   {
+    "id": "o4",
+    "name": "Watching Eyes",
+    "desc": "Little green lights opening and closing over the pages."
+   },
+   {
+    "id": "o5",
+    "name": "Closed Knowledge",
+    "desc": "Only a faint green glow in the page edges."
+   }
+  ]
+ },
  "mods": [
   {
    "id": "coa",

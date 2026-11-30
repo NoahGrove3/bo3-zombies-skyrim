@@ -1805,6 +1805,52 @@ def mark_in_game():
                 slots.append((sl, sn, new))
             w['slots'] = slots
 
+# ---- (Noah, Nov 29 evening: "make the rest of the models for the new tablet weapons so I can see them with their look effects") each
+# added weapon's five looks (tools/weaponlooks.py), its own model in the doc (live/tab_<id>.json)
+def tab_looks():
+    import sys
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import weaponlooks
+    return {i: [dict(id=f'o{k + 1}', name=l['name'], desc=l['desc']) for k, l in enumerate(weaponlooks.W['tab_' + i][1])]
+            for i in ('fushammer', 'soulrender', 'chaurus', 'bound', 'giantclub', 'spriggan', 'wardshield', 'sweetroll', 'atronach', 'eggsac', 'apocrypha')}
+TAB_LOOKS = tab_looks()
+
+# ================================================================================================ (Noah, Nov 29, 21:08: "I made my changes on the
+# doc and I want you to make the rest of the models for the new tablet weapons so I can see them with their look effects. Other than that
+# what else can we do for the next 2hr until I'm back home?" - his answer: all four I offered)
+NB13 = '887f8ae'   # (with dcd0b03 and 0267db8)
+SYSTEMS_CHECKED = NB13
+U('tb_models', st='ready', t='Our own models for the new Tablet weapons', what='All ten added weapons on our own models, 4K textures, each with five looks to pick from in Weapons > Tablet lineup (the first is worn until you pick): Voice of the Mountain (a Word Wall stone head), Soulrender (a cracked black soul gem in Daedric prongs), Chaurus Fang (a Falmer blade with fang teeth and chitin), Mace of the Bound (a spiked Daedric cage and horns), Giant\'s Toe Club (a trunk with a mammoth toe lashed on), Spriggan\'s Heartroot (three twisted roots and a glowing knot), the Sweetroll (with a lit fuse), Lil\' Atronach (a petty soul gem with a flame in it), the Egg Sac (frostbite eggs in webbing). The Ward-Shield is in the doc; the game keeps Skyrim\'s Blades shield until I check how ours sits on your arm.',
+  how='Roll the Tablet (or the Tester\'s Kit) for each; draw it, look at it in first and third person and in the inventory.', look='Our models in the hand, each wearing its look.', since='dcd0b03')
+F('rl_looks2', 'relics', 'The relics\' looks, subtle', 'ready', 'Your notes: the Mistblade only mist (no hilt sparks, no circling light); the Windcutter only wind; the Glacier Greatsword a calm ice; the Storm Blade the Spellsword\'s lightning; Rahgot\'s knife a green poison mist; the Grief Blade a subtle red aura; the Sealbreaker green runes glowing slightly; the Nightcaller\'s Scythe light blue and grey with slow drifting particles; the Arcane Maul a subtle blue arcane aura. The Keyhammer as it was (you said it looks right).',
+  how='The Tester\'s Kit: draw each relic.', look='Each as its card in Weapons > Dragon Priest relics shows.', since='dcd0b03')
+U('rl_abilities', st='ready', t='Relic effects on the element kits', what='Your answer: the moves as they were; their effects now the element kits\' own - each hit the kit\'s baked impact (spirit, holy, frost, shock, arcane), each heavy the kit\'s nova, pillar or burst (the Windcutter a pillar of wind, the knife the poison burst, the Grief Blade the blood burst).',
+  how='Hit the dead with each relic, light and heavy.', look='The element kits\' impacts on each hit and their novas or pillars on each heavy.', since='dcd0b03', note='')
+U('sm_portal', st='ready', what='Every summon of yours steps out of Skyrim\'s conjuring portal: the portal opens under it the moment it appears, for 2 s.', how='Cast your summons (and at the cap, the one called up in its place).', look='The purple conjuring portal under each summon as it comes.', since='dcd0b03')
+U('kt_2k', st='ready', what='The MCM\'s Effects page: "2K effects" - the baked spell and ability effects from 2K textures instead of 4K, lighter on weaker PCs.', how='MCM > Effects > 2K effects on, then use a move with a nova or pillar.', look='The same effects, a little softer.', since='dcd0b03')
+U('ui_fades', st='ready', what='Boxes fade in as they appear: the Tablet\'s hold, the countdown between nights, the altar\'s words, the weapon\'s uses, the weapon card - and the banners, cards and lore, which already faded in and out.', how='Hold E on the Tablet, wait for the countdown, draw a weapon.', look='Each box comes up softly over a third of a second.', since='0267db8')
+F('ui_fadesout', 'hud', 'Every box fades out too', 'idea', 'The boxes above fade in; fading out needs each box kept on screen a moment after it ends - next, box by box.')
+WAITING = [
+    dict(tab='weapons', sub='tablet', where='Weapons > Tablet lineup', what='Pick a look for each new Tablet weapon', about='Each of the ten added weapons on our own model now, with five looks under it. The first is what the game wears until you pick.'),
+    dict(tab='weapons', sub='relics', where='Weapons > Dragon Priest relics', what='The relics\' new looks', about='Each redone from your notes. Looks right / Change it again, as before.'),
+    dict(tab='now', sub='decisions', where='Now > Decisions', what='The animation test', about='When you\'re home: draw a bow in first person and jump.'),
+]
+DECIDED += [dict(when='2026-11-29', sys='hud', q='What else to do in the 2 hours before you\'re home?', pick='All four: the relics\' effects on the kits, the summon portal, the 2K effects option, box fades and the UI fitting any screen', where='chat', done='Built in dcd0b03 and 0267db8 (fade-out and screen fitting still to do).')]
+LATEST = dict(build=NB13, when='Nov 29, night', title='Our own models for the new Tablet weapons; the relics redone from your notes', changes=[
+    'The ten weapons you added to the Tablet on our own models (4K), five looks each to pick from under each one in Weapons > Tablet lineup.',
+    'The relics\' looks redone subtle from your notes: mist only, wind only, calm ice, the Spellsword\'s lightning, green poison mist, a red aura, green runes, a slow blue-grey sleep, a blue arcane aura.',
+    'The doc\'s 3D looks were drawn far stronger than the game wears them; now each is drawn only as strong as its art in the game, so a subtle look reads subtle here too.',
+    'The relics\' hits and heavies play the element kits\' own effects; their moves are the same.',
+    'Your summons step out of Skyrim\'s conjuring portal.',
+    'MCM > Effects > "2K effects" for weaker PCs.',
+    'Boxes fade in as they appear (fading out is next).',
+])
+RELIC_FX = {'vahlok': ('the spirit kit\'s impact', 'a pillar of spirit'), 'nahkriin': ('the holy kit\'s impact', 'a holy nova'), 'volsung': ('a light gust', 'a pillar of wind'),
+            'zahkriisos': ('the frost kit\'s impact', 'a frost nova'), 'otar': ('the shock kit\'s impact', 'a shock nova'), 'rahgot': ('a burst of poison', 'the poison flask\'s burst'),
+            'krosis': ('a burst of spirit', 'the blood flask\'s burst'), 'hevnoraak': ('the spirit kit\'s impact', 'a holy nova'), 'vokun': ('the spirit kit\'s impact', 'a pillar of spirit'),
+            'morokei': ('the arcane kit\'s impact', 'an arcane nova')}
+for _r in RELICS: _r['fx'] = RELIC_FX.get(_r['id'], ('', ''))
+
 def main():
     class_looks()
     wonder_looks()
@@ -1833,6 +1879,7 @@ def main():
                 classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, tabmoves=TABLET_MOVES, wonders=WONDERS, relics=RELICS, altarfree=ALTAR_FREE, movestyles=[dict(group=g, items=it) for g, it in MOVESTYLES], animsets=[dict(id=a['id'], clips=[dict(id=f"{a['id']}_l{j}", src=x) for j, x in enumerate(a['light'])] + [dict(id=f"{a['id']}_h{j}", src=x) for j, x in enumerate(a['heavy'])]) for a in ANIMSETS if any(a['id'] in v for v in MOVESET_OF.values())], puzzles=[dict(city=c, opts=[dict(id=i, name=n, how=h) for i, n, h in o]) for c, o in PUZZLES])
     data['movesets'] = MOVESETS
     data['checked'] = SYSTEMS_CHECKED
+    data['tablooks'] = TAB_LOOKS
     data['mods'] = json.loads((HERE / 'mods.json').read_text())   # (Nov 28: every mod, used or not, for his ticks)
     for k in ('modstack', 'nexus', 'modnow'):
         data[k] = json.loads((ROOT / 'docs' / 'workshop' / f'{k}.json').read_text())

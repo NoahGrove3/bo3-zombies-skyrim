@@ -1,5 +1,88 @@
 [
  {
+  "build": "Your notes, Nov 29 night (built in dcd0b03 and 0267db8)",
+  "date": "2026-11-29",
+  "notes": [
+   {
+    "when": "2026-11-30 02:03",
+    "where": "doc: Dragon Priest relics (hevnoraak)",
+    "note": "This weapons effect should look like green runic symbols on the blade that glow slightly",
+    "choice": "Change it",
+    "done": "Seal Runes: green runes on the blade, glowing slightly. Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 02:02",
+    "where": "doc: Dragon Priest relics (krosis)",
+    "note": "Way too much going on in this effect it should be a subtle red weapon aura.",
+    "choice": "Change it",
+    "done": "Grief Aura: a subtle red aura, nothing more. Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 02:05",
+    "where": "doc: Dragon Priest relics (morokei)",
+    "note": "Again way to much going on this weapon looks should be subtle blue arcane aura",
+    "choice": "Change it",
+    "done": "Arcane Aura: a subtle blue arcane aura round the head (its colour now arcane blue). Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 02:00",
+    "where": "doc: Dragon Priest relics (nahkriin)",
+    "note": "Remove the spark effects on the hilt so the effect is only on the blade and remove the orbiting white light that rotates the blade so it's just a mist effect.",
+    "choice": "Change it",
+    "done": "Blinding Mist: only the mist on the blade - the circling light and the sparks gone. Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 02:01",
+    "where": "doc: Dragon Priest relics (otar)",
+    "note": "This effect should look like the spellsword lightning effect",
+    "choice": "Change it",
+    "done": "Storm-Bound: the Spellsword's lightning - a charged edge and one bolt hilt to tip. Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 02:02",
+    "where": "doc: Dragon Priest relics (rahgot)",
+    "note": "There is way to Much going on in this effect too it should be a green mist to look like poison flowing on the blade",
+    "choice": "Change it",
+    "done": "Poison Flow: a green mist flowing down the blade. Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 02:04",
+    "where": "doc: Dragon Priest relics (vokun)",
+    "note": "This should be a light blue and grey color with subtle particles moving slowly so it looks like a sleep effect",
+    "choice": "Change it",
+    "done": "Sleep: light blue and grey, a few particles drifting slowly (its colour now moon grey-blue). Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 02:00",
+    "where": "doc: Dragon Priest relics (volsung)",
+    "note": "There is way to much going on here it should just be a wind effect on the blade",
+    "choice": "Change it",
+    "done": "Edge Wind: just fine wind streaks along the blade. Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 02:01",
+    "where": "doc: Dragon Priest relics (zahkriisos)",
+    "note": "Way too much effects on this one too it should be a calm Ice effect in the blade",
+    "choice": "Change it",
+    "done": "Calm Ice: frost along the edges and a slow cold in the steel, nothing moving fast. Built in dcd0b03."
+   },
+   {
+    "when": "2026-11-30 01:59",
+    "where": "doc: Dragon Priest relics (vahlok)",
+    "note": "",
+    "choice": "Looks right",
+    "done": "Kept as it is."
+   },
+   {
+    "when": "2026-11-29 21:08",
+    "where": "chat",
+    "note": "I made my changes on the doc and I want you to make the rest of the models for the new tablet weapons so I can see them with their look effects. Other than that what else can we do for the next 2hr until I'm back home?",
+    "choice": "All four extras",
+    "done": "The ten Tablet weapons on our own models with five looks each (dcd0b03); the relics redone; their effects on the element kits; the summon portal; the 2K effects option; boxes fade in (0267db8)."
+   }
+  ]
+ },
+ {
   "build": "Your message, Nov 29 evening (built in 243679a and 74f52ce)",
   "date": "2026-11-29",
   "notes": [

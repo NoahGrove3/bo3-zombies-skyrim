@@ -332,7 +332,7 @@ function weaponView(cv, onInfo) {
       v.fx = weaponFx(d, look); root.add(v.fx.g); v.look = look; v.col = null;
       if (v.aura) { root.remove(v.aura); v.aura = null; }
       if (v.vol && typeof weaponAura === 'function') {   // (the 3D look on the model itself; the game's old flat art hidden unless compared)
-        v.aura = weaponAura(d, v.fx.pts, Object.assign(lookStyle(d, look), elemStyle(v.elem), { k: v.gain == null ? 1 : v.gain, span: v.span }));
+        { const ls = lookStyle(d, look); v.aura = weaponAura(d, v.fx.pts, Object.assign(ls, elemStyle(v.elem), { k: (v.gain == null ? 1 : v.gain) * ls.kf, span: v.span })); }
         root.add(v.aura); v.fx.g.visible = !!v.compare;
       }
     }
@@ -349,7 +349,7 @@ function weaponView(cv, onInfo) {
     if (v.aura2) { root.remove(v.aura2); v.aura2 = null; }
     if (!look2 || !v.d) return;
     v.fx2 = weaponFx(v.d, look2); root.add(v.fx2.g); v.gain2 = gain2;
-    if (v.vol && typeof weaponAura === 'function') { v.aura2 = weaponAura(v.d, v.fx2.pts, Object.assign(lookStyle(v.d, look2), elemStyle(v.elem), { k: gain2, span: v.span })); root.add(v.aura2); v.fx2.g.visible = !!v.compare; }
+    if (v.vol && typeof weaponAura === 'function') { const ls2 = lookStyle(v.d, look2); v.aura2 = weaponAura(v.d, v.fx2.pts, Object.assign(ls2, elemStyle(v.elem), { k: gain2 * ls2.kf, span: v.span })); root.add(v.aura2); v.fx2.g.visible = !!v.compare; }
   };
   v.setCompare = on => { v.compare = on; if (v.fx) v.fx.g.visible = on || !v.aura; if (v.fx2) v.fx2.g.visible = on || !v.aura2; if (v.aura) v.aura.visible = !on; if (v.aura2) v.aura2.visible = !on; };
   return GL.add(v);
@@ -380,6 +380,10 @@ function lookStyle(d, look) {
     for (const k of ['pn', 'mem', 'vol']) if (t[k] != null) st[k] = Math.max(st[k], t[k]);
     if (t.rise != null) st.rise = Math.max(st.rise || 0, t.rise); if (t.pk && !st.pk) st.pk = t.pk; if (t.dark) st.dark = true; if (t.runes) st.runes = true; if (t.sweep) st.sweep = true;
   }
+  // (Noah, Nov 29 night: the doc must show what the game shows) the aura only as strong as the look's own art is in the game: the sum of
+  // its parts' gains (each part once - the shells come in pairs), a full look (about 3.5, the Keyhammer's) at full strength
+  { const seen = new Set(); let sum = 0; for (const { s } of shapes) { const id = s.tex + '|' + s.scale; if (seen.has(id) || s.tex === 'fxfireanim04loop') continue; seen.add(id); sum += +s.scale || 0; }
+    st.kf = shapes.length ? Math.min(1, Math.max(0.12, sum / 3.5)) : 1; }
   const p1 = pals[0] || d.c1 || 'white', p2 = pals[1] || p1;
   const el = LOOK_ELEM[p1] || LOOK_ELEM[d.c1] || 'arcane';
   const h1 = COLS[p1] || p1, h2 = COLS[p2] || p2, c1 = new THREE.Color(h1), c2 = new THREE.Color(h2).lerp(new THREE.Color('#ffffff'), .55), c0 = new THREE.Color(h1).multiplyScalar(.18);
