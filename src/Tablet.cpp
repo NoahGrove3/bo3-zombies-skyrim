@@ -411,9 +411,11 @@ namespace coa::Tablet
 			{ "giantclub", { 0, 1, 0, -1, 0, 0, 0, 0, 1 }, { -0.19f, 46.42f, 0.69f }, 132.2f, 35.3f },
 			{ "spriggan", { 0, 1, 0, 0, 0, 1, 1, 0, 0 }, { 0.00f, 11.22f, 0.00f }, 56.8f, 16.8f },
 			{ "apocrypha", { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, { 0.05f, -6.05f, 2.45f }, 20.7f, 18.1f },
-			{ "sweetroll", { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, { -0.30f, 0.03f, 7.68f }, 16.5f, 14.7f },
+			// (Nov 30: Noah's "Actual Skyrim sweet roll with our fuse" and "the actual Skyrim frost spider sac" - Skyrim's own
+			// grafted into ours upright on his PC, tools/skyrimmat.py: measured from those)
+			{ "sweetroll", { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, { -0.07f, 11.25f, -0.17f }, 7.1f, 14.4f },
 			{ "atronach", { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, { 1.37f, 0.03f, 0.38f }, 5.5f, 17.3f },
-			{ "eggsac", { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, { -0.05f, 0.07f, 0.07f }, 8.7f, 11.0f },
+			{ "eggsac", { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, { -0.03f, 3.74f, -0.06f }, 4.8f, 6.1f },
 			{ "wardshield", { 1, 0, 0, 0, 0, 1, 0, -1, 0 }, { -0.15f, -0.15f, -4.70f }, 48.7f, 48.7f },
 		};
 		const Display* DisplayOf(int a_w)
@@ -1621,13 +1623,13 @@ namespace coa::Tablet
 		if (Marked(g_webbed, a_dying)) {   // (Noah's pick, Nov 29: Cocoon) the dead that die in the web are wrapped up, and burst into
 			// more spiderlings that web and bite the dead beside them
 			Gun::FxScope fxs("tab_eggsac_hit");
-			Gun::FxBlast("spiderspit", at + RE::NiPoint3{ 0, 0, 30.0f });
-			Gun::Puddle(3, at, 0.4f, 1.2f);
+			Gun::FxBlast("frost", at + RE::NiPoint3{ 0, 0, 30.0f });   // (Nov 30: ice, as the throw's)
+			Gun::Puddle(1, at, 0.4f, 1.2f);
 			Tasks::Later(1.0f, [at, S] {
-				Gun::FxBlast("spiderspit", at + RE::NiPoint3{ 0, 0, 40.0f });
+				Gun::FxBlast("frost", at + RE::NiPoint3{ 0, 0, 40.0f });
 				for (auto* o : Gun::FoesNear(at, 300.0f)) {
 					Mark(g_webbed, o, 3.0f);
-					Gun::Burn(o, S * 0.1f, 3.0f, 3);
+					Gun::Burn(o, S * 0.1f, 3.0f, 1);
 				}
 				Director::Web(at, 300.0f, 3.0f, 97.0f, false);
 			});
@@ -1756,14 +1758,16 @@ namespace coa::Tablet
 			}
 		}
 		// (the Egg Sac) it bursts into webs that hold the dead for 6 s while spiderlings bite them; the webbed take double
+		// (Noah, Nov 30: the Egg Sac's moves "should be an ice color") a frostbite spider's: its burst, the mist over the ground
+		// and the deaths in it all frost, not acid
 		void EggSac(const RE::NiPoint3& a_at, float S)
 		{
-			Gun::FxBlast("spiderspit", a_at + RE::NiPoint3{ 0, 0, 30.0f });
-			Gun::Puddle(3, a_at, 0.9f, 6.0f);
+			Gun::FxBlast("frost", a_at + RE::NiPoint3{ 0, 0, 30.0f });
+			Gun::Puddle(1, a_at, 0.9f, 6.0f);
 			Director::Web(a_at, 350.0f, 6.0f, 97.0f, false);
 			for (auto* o : Gun::FoesNear(a_at, 350.0f)) {
 				Mark(g_webbed, o, 6.0f);
-				Gun::Burn(o, S * 0.08f, 6.0f, 3);
+				Gun::Burn(o, S * 0.08f, 6.0f, 1);
 			}
 		}
 		void ThrowRelease(bool a_left)

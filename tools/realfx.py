@@ -346,6 +346,11 @@ FINAL_NOTES = {
 }
 
 
+# (Noah, Nov 30, the Gravebell's moves: "This moves color needs to be gold not white") its toll all gold - the Sun Fire flash
+# in it, white of its own, coloured too
+ALL_GOLD = {'tab_gravebell_hit', 'tab_gravebell_heavy'}
+
+
 def _plays():
     """which models need their own animation set going (the effects map's play flag): from the parts and the map as it is"""
     plays = {p['model'].lower(): p['play'] for th in PARTS.values() for r, p in th.items() if r != 'native'}
@@ -388,6 +393,7 @@ def final_parts(ab, pk, opts, plays):
         m = p['model'].lower()
         opt = []
         if p.get('pal'): opt.append(f'pal={p["pal"]}')
+        elif ab['owner'] in ALL_GOLD: opt.append(f'pal={ramp}')   # (every part in its colour, the Sun Fire's own white too)
         elif not ((p.get('nat') or native) and 'labyrinthianshockwave' not in m): opt.append(f'pal={ramp}')
         s = p['s'] * (1.0 if p.get('fixed') else k * (area if p.get('ground') else 1.0))
         opt.append(f's={s:.2f}')

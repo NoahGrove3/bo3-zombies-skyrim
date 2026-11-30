@@ -64,10 +64,10 @@ def seamless(p):
 
 
 def up(p, size, normal=False):
-    """sharpened up: Lanczos, then an unsharp pass for the fine grain Skyrim's 2K can't hold"""
+    """sharpened up: Lanczos, then an unsharp pass for the fine grain Skyrim's 2K can't hold (size: a side, or (w, h))"""
     ch = p.shape[2]
     im = Image.fromarray((np.clip(p, 0, 1) * 255).astype(np.uint8), 'RGBA' if ch == 4 else 'RGB')
-    im = im.resize((size, size), Image.LANCZOS)
+    im = im.resize(size if isinstance(size, tuple) else (size, size), Image.LANCZOS)
     if not normal:
         im = im.filter(ImageFilter.UnsharpMask(radius=2.0, percent=70, threshold=1))
     return np.asarray(im, np.float32) / 255.0
@@ -184,7 +184,83 @@ def giantclub():
     print('giantclub ->', out)
 
 
+def grain(h, w, seed, scales=((3, 1.0), (9, 0.6), (28, 0.35))):
+    """wrap-around detail: gaussian-filtered noise (FFT) at a few sizes, summed, unit spread"""
+    rng = np.random.default_rng(seed)
+    fy = np.fft.fftfreq(h)[:, None]; fx = np.fft.fftfreq(w)[None, :]
+    acc = np.zeros((h, w), np.float32)
+    for px, a in scales:
+        f = np.fft.fft2(rng.standard_normal((h, w)).astype(np.float32))
+        acc += a * np.real(np.fft.ifft2(f * np.exp(-2 * (np.pi * px) ** 2 * (fx ** 2 + fy ** 2)))).astype(np.float32)
+    return (acc - acc.mean()) / (acc.std() + 1e-6)
+
+
+def detailed(d, n, size, seed, tone, bump):
+    """Skyrim's small clutter sheet taken to 4K: Lanczos up, then the fine grain its 256 px can't hold laid in - the colour
+    lightened and darkened by it, its slopes added to the normal map"""
+    D = up(d, size); N = up(n, size, True)
+    g = grain(size[1], size[0], seed)
+    D[..., :3] = np.clip(D[..., :3] * (1 + tone * g[..., None]), 0, 1)
+    gy, gx = np.gradient(g)
+    v = N[..., :3] * 2 - 1
+    v[..., 0] -= gx * bump; v[..., 1] -= gy * bump
+    v /= np.linalg.norm(v, axis=-1, keepdims=True) + 1e-6
+    N[..., :3] = v * 0.5 + 0.5
+    return D, N
+
+
+CLUTTER = pathlib.Path('/mnt/user-data/uploads/un_tmp/sr')
+T = pathlib.Path('/home/claude/tools')
+
+
+def vanilla(rel):
+    """a file of Skyrim's (staged LZ4-framed from his archives) unpacked to /tmp/sr"""
+    out = pathlib.Path('/tmp/sr') / rel.split('__')[-1].replace('.lz', '')
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([sys.executable, str(ROOT / 'tools' / 'bsalz4.py'), str(CLUTTER / rel), str(out)], check=True)
+    return out
+
+
+def held(name, nif, seat, sheets):
+    """(Noah, Nov 30: "the Actual Skyrim sweet roll with our fuse built into it" / "the actual Skyrim frost spider sac in the size of
+    a baseball in the players palm") Skyrim's own clutter model grafted into ours (tools/modelconv/nifgraft): turned upright, sized
+    for the palm, our own parts named in seat['drop'] taken out; its sheets at 4K under our own names"""
+    base = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'tablet' / f'{name}.nif'
+    MESH_OUT.mkdir(parents=True, exist_ok=True)
+    out = MESH_OUT / f'{name}.nif'
+    if seat.get('lift'):   # (our own parts lifted first, so Skyrim's model keeps our palm line)
+        subprocess.run([str(T / 'nifmove'), '1', '0', str(seat['lift']), '0', str(base), str(out)], check=True); base = out
+    subprocess.run([str(T / 'nifgraft'), str(base), str(vanilla(nif)), str(out), str(seat['scale']), '-90', '0', str(seat['ty']), '0',
+                    *seat['drop']], check=True)
+    swaps = []
+    for src_path, ours, d_lz, n_lz, size, seed, tone, bump in sheets:
+        d = np.asarray(Image.open(vanilla(d_lz)).convert('RGBA'), np.float32) / 255.0
+        n = np.asarray(Image.open(vanilla(n_lz)).convert('RGBA'), np.float32) / 255.0
+        D, N = detailed(d, n, size, seed, tone, bump)
+        write_dds(D, TEX_OUT / f'{ours}_d.dds', 'DXT1')
+        write_dds(N, TEX_OUT / f'{ours}_n.dds', 'DXT5')
+        swaps += [src_path + '.dds', f'CurseOfAlduin\\tablet\\{ours}_d.dds', src_path + '_n.dds', f'CurseOfAlduin\\tablet\\{ours}_n.dds']
+    subprocess.run([str(T / 'texswap'), str(out), str(out), *swaps], check=True)
+    print(name, '->', out)
+
+
+ING = 'textures__clutter__ingredients__'
+
+
+def sweetroll():
+    held('sweetroll', 'meshes__clutter__ingredients__sweetroll01.nif.lz', {'lift': 1.5, 'scale': 0.5, 'ty': 3.83, 'drop': ['Bun:0', 'Glaze:1']},
+         [('textures\\clutter\\ingredients\\SweetRoll01', 'sk_sweetroll', ING + 'sweetroll01.dds.lz', ING + 'sweetroll01_n.dds.lz',
+           (4096, 2048), 11, 0.07, 3.0)])
+
+
+def eggsac():
+    held('eggsac', 'meshes__clutter__ingredients__spideregg01.nif.lz', {'scale': 0.55, 'ty': 3.7, 'drop': ['Egg:0', 'Web:1']},
+         [('textures\\clutter\\ingredients\\SpiderEgg01', 'sk_spideregg', ING + 'spideregg01.dds.lz', ING + 'spideregg01_n.dds.lz',
+           (4096, 2048), 12, 0.05, 2.0)])
+
+
 if __name__ == '__main__':
-    names = sys.argv[1:] or list(MATS) + ['giantclub']
+    names = sys.argv[1:] or list(MATS) + ['giantclub', 'sweetroll', 'eggsac']
     for nm in names:
-        giantclub() if nm == 'giantclub' else material(nm)
+        {'giantclub': giantclub, 'sweetroll': sweetroll, 'eggsac': eggsac}.get(nm, lambda: material(nm))()

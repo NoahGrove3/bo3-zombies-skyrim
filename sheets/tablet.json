@@ -353,7 +353,8 @@
    "show": "CurseOfAlduin\\tablet\\spriggan.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": true
+   "pool": false,
+   "cut": "Noah, Nov 30: cut from the Tablet (his doc: no)"
   },
   {
    "id": "apocrypha",
@@ -398,7 +399,8 @@
    "show": "CurseOfAlduin\\tablet\\atronach.nif",
    "gloves": [],
    "rarity": "epic",
-   "pool": true
+   "pool": false,
+   "cut": "Noah, Nov 30: cut from the Tablet (his doc: no)"
   },
   {
    "id": "eggsac",
@@ -428,7 +430,8 @@
    "show": "Weapons\\Blades\\BladesShield.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": true
+   "pool": false,
+   "cut": "Noah, Nov 30: cut from the Tablet (his doc: no)"
   }
  ]
 }

@@ -393,6 +393,9 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 	} else if ((in.accepts > 0 && sel >= 0) || (a_clicks > 0 && sel >= 0 && std::hypot(m.x - meds[sel].at.x, m.y - meds[sel].at.y) < mr * 1.25f)) {
 		TweenOpen(sel);
 	}
+	static double tabLast = -1.0;   // (the signs' clocks: the time since the last frame drawn, none after a gap)
+	const double tabDt = tabLast < 0 || ImGui::GetTime() - tabLast > 0.25 ? 0.0 : ImGui::GetTime() - tabLast;
+	tabLast = ImGui::GetTime();
 	for (const auto& md : meds) {
 		const bool hover = md.icon == sel;
 		const float br = hover ? 1.0f : 0.75f + 0.1f * std::sin(now * 1.5f + md.icon);
@@ -408,6 +411,33 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 		// itself to its mark under a swinging needle
 		const ImVec2 o = md.at;
 		const float sp = hover ? 1.6f : 1.0f;
+		// (Noah, Nov 30: "the animations for the icons should be very high quality with 4k effects and 60fps so it's smooth and has
+		// a clean loop of the animation") each sign drawn ahead (tools/tabicons.py): 120 frames a 2 s loop at 60 fps, 256 px each,
+		// shown frame by frame - its own clock sped up while you point at it; the signs below stay as the stand-in if a sheet is missing
+		{
+			static constexpr const wchar_t* kSheet[4] = { L"Data\Textures\CurseOfAlduin\ui\tabicon_skills.dds", L"Data\Textures\CurseOfAlduin\ui\tabicon_magic.dds",
+				L"Data\Textures\CurseOfAlduin\ui\tabicon_items.dds", L"Data\Textures\CurseOfAlduin\ui\tabicon_map.dds" };
+			static ID3D11ShaderResourceView* sheet[4]{};
+			static bool tried = false;
+			static double clock[4]{};
+			if (!tried && g_device) {
+				tried = true;
+				for (int i = 0; i < 4; ++i) {
+					if (FAILED(DirectX::CreateDDSTextureFromFile(g_device, kSheet[i], nullptr, &sheet[i]))) sheet[i] = nullptr;
+					logger::info("hud: Tab sign {} {}", i, sheet[i] ? "loaded" : "missing - drawn plain");
+				}
+			}
+			if (auto* tex = sheet[md.icon]) {
+				clock[md.icon] = std::fmod(clock[md.icon] + tabDt * sp, 2.0);
+				const int f = static_cast<int>(clock[md.icon] * 60.0) % 120, fc = f % 12, fr = f / 12;
+				const float h = 2.0f * u * (md.icon == 1 ? 1.25f : 1.1f);
+				const ImVec2 uv0{ fc / 12.0f, fr / 10.0f }, uv1{ (fc + 1) / 12.0f, (fr + 1) / 10.0f };
+				const int lit = static_cast<int>(255 * std::clamp(br, 0.0f, 1.0f));
+				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { o.x - h, o.y - h - 0.15f * u }, { o.x + h, o.y + h - 0.15f * u }, uv0, uv1, IM_COL32(lit, lit, lit, 255));
+				TTextC(dl, HFB(), 0.9f * u, md.at.x, md.at.y + mr + 0.5f * u, Fade(hover ? kTInk : kTTxt, br), md.name, 0.3f);
+				continue;
+			}
+		}
 		switch (md.icon) {
 		case 0: {   // skills: three bars rising in turn, each topped with a spark as it peaks
 			for (int q = 0; q < 3; ++q) {

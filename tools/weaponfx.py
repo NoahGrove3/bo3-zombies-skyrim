@@ -20,7 +20,7 @@ model is copied: only its outline is read (models from Noah's install are read t
     python3 tools/weaponfx.py textures            the strips, flipbooks and palettes (assets/fx/Textures/CurseOfAlduin/wfx)
     python3 tools/weaponfx.py arts [keys]         the art models (assets/fx/Meshes/CurseOfAlduin/wfx/<key>.nif)
     python3 tools/weaponfx.py preview <key>       a still of the fitted edges and shell over the outline, for checking"""
-import json, math, pathlib, subprocess, sys
+import os, json, math, pathlib, subprocess, sys
 import numpy as np
 from PIL import Image
 
@@ -28,6 +28,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEX = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'wfx'
 MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'wfx'
 WORK = ROOT / 'build' / 'wfx'
+# (SKYMAT=1: fitted to the models Skyrim's own files made for Noah's PC alone - tools/skyrimmat.py - and written beside them in the
+# git-ignored build/skymat, installed on his PC only)
+SKYMAT = ROOT / 'build' / 'skymat' / 'Meshes'
+if os.environ.get('SKYMAT'): MESH = SKYMAT / 'CurseOfAlduin' / 'wfx'
 GT = 'CurseOfAlduin\\wfx\\'          # (texture paths as the game reads them, under Textures)
 LOCAL = ROOT / 'assets' / 'fx' / 'Meshes'
 INSTALL = pathlib.Path('/mnt/user-data/uploads/common--Skyrim Special Edition/Data/Meshes')   # (Noah's own install, staged to read)
@@ -74,9 +78,9 @@ WEAPONS = {
     'tab_bound':         ('CurseOfAlduin\\tablet\\bound.nif', ['Head', 'Ebony'], (28, 999), 'o1', 'shadow'),
     'tab_giantclub':     ('CurseOfAlduin\\tablet\\giantclub.nif', ['Wood', 'Bone', 'Rope'], (40, 999), 'o3', 'white'),
     'tab_spriggan':      ('CurseOfAlduin\\tablet\\spriggan.nif', ['Knot', 'Wood'], (31, 999), 'o1', 'green'),
-    'tab_sweetroll':     ('CurseOfAlduin\\tablet\\sweetroll.nif', ['Bun', 'Glaze'], None, 'o1', 'orange'),
+    'tab_sweetroll':     ('CurseOfAlduin\\tablet\\sweetroll.nif', ['Bun', 'Glaze', 'Skyrim_SweetRoll01'], None, 'o1', 'orange'),
     'tab_atronach':      ('CurseOfAlduin\\tablet\\atronach.nif', ['Gem'], None, 'o1', 'orange'),
-    'tab_eggsac':        ('CurseOfAlduin\\tablet\\eggsac.nif', ['Egg', 'Web'], None, 'o1', 'iceblue'),
+    'tab_eggsac':        ('CurseOfAlduin\\tablet\\eggsac.nif', ['Egg', 'Web', 'Skyrim_SpiderEgg01'], None, 'o1', 'iceblue'),
     # (the doc's previews only: the shield is armour and the book a spell - neither wears an art in the game yet)
     'tab_wardshield':    ('CurseOfAlduin\\tablet\\wardshield.nif', ['Steel', 'Ward', 'Brass'], None, 'o1', 'sun'),
     'tab_apocrypha':     ('CurseOfAlduin\\tablet\\apocrypha_r.nif', ['Vellum', 'Leaf'], None, 'o3', 'poison'),
@@ -550,7 +554,7 @@ def palettes():
 
 # ---------------------------------------------------------------- fitting a weapon
 def model_path(rel):
-    for base in (LOCAL, INSTALL, SSS):
+    for base in ((SKYMAT,) if os.environ.get('SKYMAT') else ()) + (LOCAL, INSTALL, SSS):
         p = base / rel.replace('\\', '/')
         if p.exists(): return p
         # (case on Noah's install differs from the records')

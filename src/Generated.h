@@ -1690,12 +1690,12 @@ namespace coa::gen
 		TabletWeapon{ "chaurus", "Chaurus Fang", false, 12, 100, 0, true, 0x40D, 0x402, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "bound", "Mace of the Bound", false, 1, 60, 1, true, 0x40E, 0x403, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "giantclub", "Giant's Toe Club", false, 11, 100, 0, true, 0x40F, 0x404, 0x000, "", 0x0, 0x0 },
-		TabletWeapon{ "spriggan", "Spriggan's Heartroot", false, 1, 100, 0, true, 0x410, 0x405, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "spriggan", "Spriggan's Heartroot", false, 1, 100, 0, false, 0x410, 0x405, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "apocrypha", "Grasp of Apocrypha", true, 7, 30, 2, true, 0x414, 0x406, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "sweetroll", "Sweetroll of the Damned", false, 9, 5, 1, true, 0x411, 0x407, 0x000, "", 0x0, 0x0 },
-		TabletWeapon{ "atronach", "Lil' Atronach", false, 9, 3, 1, true, 0x412, 0x408, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "atronach", "Lil' Atronach", false, 9, 3, 1, false, 0x412, 0x408, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "eggsac", "Frostbite Egg Sac", false, 9, 4, 0, true, 0x413, 0x409, 0x000, "", 0x0, 0x0 },
-		TabletWeapon{ "wardshield", "Dragonguard Ward-Shield", false, 10, 100, 0, true, 0x416, 0x40A, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "wardshield", "Dragonguard Ward-Shield", false, 10, 100, 0, false, 0x416, 0x40A, 0x000, "", 0x0, 0x0 },
 	} };
 	inline constexpr std::uint32_t kTabletArrow = 0xEC9;
 	inline constexpr std::array<std::pair<std::string_view, std::uint32_t>, 10> kScytheFirst{ { { "CurseOfAlduin\\reapers\\forsworn.nif", 0xF1C }, { "CurseOfAlduin\\reapers\\falmer.nif", 0xF1D }, { "CurseOfAlduin\\reapers\\dwarven.nif", 0xF1E }, { "CurseOfAlduin\\scythes\\glass.nif", 0xF1F }, { "CurseOfAlduin\\reapers\\dragonpriest.nif", 0xF20 }, { "CurseOfAlduin\\reapers\\silver.nif", 0xF21 }, { "CurseOfAlduin\\reapers\\Skeleton.nif", 0xF22 }, { "CurseOfAlduin\\reapers\\dragonTeeth.nif", 0xF23 }, { "CurseOfAlduin\\reapers\\vampire.nif", 0xF24 }, { "CurseOfAlduin\\reapers\\daedric.nif", 0xF25 } } };  // (each scythe model: its first-person STAT, the item menu's view)
