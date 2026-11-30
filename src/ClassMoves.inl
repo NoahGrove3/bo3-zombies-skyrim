@@ -355,22 +355,22 @@ void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt)
 	}
 }
 
-// ---- the Mutagen Staff's strike (Noah, Nov 27 final: "Mutating strike" - "make it cycle through the flask effects like the
-// block does"): each strike marks the one struck with a mutation that bursts a second later as the next flask's element in turn
-// (fire, frost, shock, acid, holy water, voidglass)
+// ---- the Mutagen Staff's strike (Noah's pick, Nov 29: "Acid splash", in place of Nov 27's Mutating Strike): each strike splashes
+// acid off the staff's head over the dead in front of you - the Acid Flask's burst there, and its burning on each one it catches
 void MutagenStrike(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 {
 	if (a_power || !a_target || a_target->IsDead() || !a_src || a_src != FlaskItem(6)) return;
-	static int turn = 0;
-	const int el = turn++ % 6;
-	Gun::Motes(el == 3 ? 7 : el == 4 ? 4 : el, a_target->GetPosition(), 0.3f, 1.0f);
-	Tasks::Later(1.0f, [h = a_target->GetHandle(), el] {
-		auto a = h.get();
-		if (!a) return;
-		const RE::NiPoint3 at = a->GetPosition();
-		const float share = 0.35f * UpgradeMult(kWonderUps) * (0.7f + 0.3f * Arcana::Power());
-		FlaskBlast(el, kWonderUps, at, 0.8f, share, 200.0f);   // (its burst, ring, sound and blow)
-	});
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return;
+	static float last = -10.0f;
+	const float now = static_cast<float>(RE::GetDurationOfApplicationRunTime()) / 1000.0f;
+	if (now - last < 0.4f) return;   // (one splash a swing, however many it strikes)
+	last = now;
+	const RE::NiPoint3 me = p->GetPosition(), at = me + MoveFwd(p) * 170.0f;
+	const float share = 0.25f * UpgradeMult(kWonderUps) * (0.7f + 0.3f * Arcana::Power());
+	FlaskBlast(3, kWonderUps, at, 0.6f, share, 260.0f);   // (the acid burst, its ring, sound and blow)
+	Gun::Puddle(3, at, 0.6f, 3.0f);
+	for (auto* f : NearFoes(at, 260.0f, 10)) Gun::Burn(f, share * 0.12f, 3.0f, 3);
 }
 
 // ---- (Spell Aegis, his pick, Nov 29) block with the rapier and your element forms a shield: it takes the blows from the front, and
