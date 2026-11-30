@@ -188,6 +188,8 @@ namespace coa
 		void             SlowTime(float a_realSeconds, float a_mult);  // the world slowed for a beat (solo only)
 		std::optional<float> GroundAt(const RE::NiPoint3& a_at, float a_above);   // the top of what one walks on there (a ray down)
 		void             DevNight(int a_round);  // (the Tester's Kit) the night begins now, as night a_round (0: the next)
+		void             DevDawn();               // (the Tester's Kit) the night ends now: dawn
+		bool             DevNightUp();            // (the Tester's Kit) a night under way
 		void             NormalTime();
 		float            TakenMult(RE::Actor* a_actor);  // how much harder one of ours is hurt (a dazed Barrow Champion 2, a berserk Skeleton Mutant 1.25)
 		void             OnDying(RE::Actor* a_actor);    // any death: a champion or mini-boss pays out at once  // how hard this one of the night's dead hits you, its spells too (1 = as made)
@@ -1506,5 +1508,24 @@ namespace coa
 	{
 		bool  OnCast(RE::FormID a_spell);
 		void  Tick(float a_delta);
+		// (Noah, Nov 30: "I want the test kit to automatically update and contain all of the items, weapons, & magic of the most current
+		// version of every build. The test kit should also have its own UI ... let me control spawning enemies, freeing echo alters,
+		// spawning the bosses and everything I need") its own page (src/HudTester.inl draws it over the paused game): sections, each
+		// with its lists, each row with its buttons - built from the plugin itself and the generated tables, so every build's newest
+		// items, spells, enemies and bosses are there without anyone adding them
+		struct Row
+		{
+			std::string              name, sub, state;   // state: a short word lit at the right (KNOWN, FREED, ON...)
+			std::vector<std::string> acts;               // its buttons
+			std::function<void(int)> run;                // a button pressed (on the main thread)
+			bool                     head = false;       // a heading between rows (no buttons)
+		};
+		bool                     UiOpen();     // the page is wanted (the Journal menu opened for it)
+		void                     UiClose();
+		std::vector<std::string> Sections();
+		std::vector<std::string> Subs(int a_section);
+		std::vector<Row>         Rows(int a_section, int a_sub);
+		std::string              Status();     // the last thing done, for the page's foot
+		std::string              Toggles();    // god mode, endless, calm: what's on
 	}
 }

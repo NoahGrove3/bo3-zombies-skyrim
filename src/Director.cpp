@@ -4577,6 +4577,14 @@ namespace coa
 			KeepTheDark();
 			logger::info("tester: the night now - night {}", a_round > 0 ? a_round : static_cast<int>(Save::Get(gen::kAV_round)) + 1);
 		}
+		// (Noah, Nov 30: the Tester's Kit's page - "everything I need to have access to in order to efficiently test my mod")
+		void DevDawn()
+		{
+			if (Coop::Client()) { Hud::Banner("Only the host's night can be moved", 3.0f); return; }
+			if (g_phase != Phase::Day) Dawn();
+			logger::info("tester: dawn now");
+		}
+		bool DevNightUp() { return g_phase != Phase::Day; }
 		void NormalTime() { g_slowUntil = std::chrono::steady_clock::now(); TickSlow(); }
 		float TakenMult(RE::Actor* a_actor)
 		{

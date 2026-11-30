@@ -6121,6 +6121,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		}
 
 #include "HudMenus.inl"
+#include "HudTester.inl"
 		void DrawCodex(ImVec2 size, float now, int clicks)
 		{
 			auto*       dl = ImGui::GetForegroundDrawList();
@@ -6980,6 +6981,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					if (!TmSettings(dl, io.DisplaySize, static_cast<float>(ImGui::GetTime()), ga, g_cursor, clicks > 0, tin, dtt)) {
 						g_tmGame = false, g_tmSettings = false, ga = 0;
 					}
+				} else if (escJournal && Hud::kTally && Tester::UiOpen()) {   // (Noah, Nov 30) the Tester's Kit's own page, the journal held under it
+					if (!TesterPage(uiM, io.DisplaySize, clicks, io.DeltaTime > 0 ? io.DeltaTime : 1.0f / 60.0f)) {
+						Tester::UiClose();
+						CloseJournal();
+					}
 				} else if (escJournal && Hud::kTally) {   // (Noah, Nov 28: "Build ours now") the Esc journal ours: QUESTS, STATS, SYSTEM
 					TallyStart(uiM, io.DisplaySize, s, clicks, io.DeltaTime > 0 ? io.DeltaTime : 1.0f / 60.0f);
 				} else if (escJournal) {
@@ -7003,6 +7009,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					g_sys = {};  // (the journal closed: its list is gone)
 					if (g_tmGame) g_tmGame = false, g_tmSettings = false, g_bindWait = -1;
 					g_journalRaw = false, g_startTab = -1;   // (the journal closed: ours again next time, on its own tab)
+					Tester::UiClose();   // (the journal closed: the kit's page with it)
 				}
 			} else if (InGame() && (!DevTools::HudOff() || keepUi)) {
 				Draw(s, io.DisplaySize);
