@@ -3016,7 +3016,7 @@
   }
  ],
  "latest": {
-  "build": "887f8ae",
+  "build": "085e490",
   "when": "Nov 29, night",
   "title": "Our own models for the new Tablet weapons; the relics redone from your notes",
   "changes": [
@@ -3053,6 +3053,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "085e490",
+   "when": "2026-11-29 22:07",
+   "what": "Release: the Tablet weapons' textures in a zip of their own (the textures zip passed GitHub's 2 GB)"
+  },
   {
    "sha": "887f8ae",
    "when": "2026-11-29 22:05",
@@ -21702,7 +21707,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "887f8ae",
+ "checked": "085e490",
  "tablooks": {
   "fushammer": [
    {

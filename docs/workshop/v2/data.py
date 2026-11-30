@@ -1818,7 +1818,7 @@ TAB_LOOKS = tab_looks()
 # ================================================================================================ (Noah, Nov 29, 21:08: "I made my changes on the
 # doc and I want you to make the rest of the models for the new tablet weapons so I can see them with their look effects. Other than that
 # what else can we do for the next 2hr until I'm back home?" - his answer: all four I offered)
-NB13 = '887f8ae'   # (with dcd0b03 and 0267db8)
+NB13 = '085e490'   # (with dcd0b03, 0267db8 and 887f8ae; its release passed)
 SYSTEMS_CHECKED = NB13
 U('tb_models', st='ready', t='Our own models for the new Tablet weapons', what='All ten added weapons on our own models, 4K textures, each with five looks to pick from in Weapons > Tablet lineup (the first is worn until you pick): Voice of the Mountain (a Word Wall stone head), Soulrender (a cracked black soul gem in Daedric prongs), Chaurus Fang (a Falmer blade with fang teeth and chitin), Mace of the Bound (a spiked Daedric cage and horns), Giant\'s Toe Club (a trunk with a mammoth toe lashed on), Spriggan\'s Heartroot (three twisted roots and a glowing knot), the Sweetroll (with a lit fuse), Lil\' Atronach (a petty soul gem with a flame in it), the Egg Sac (frostbite eggs in webbing). The Ward-Shield is in the doc; the game keeps Skyrim\'s Blades shield until I check how ours sits on your arm.',
   how='Roll the Tablet (or the Tester\'s Kit) for each; draw it, look at it in first and third person and in the inventory.', look='Our models in the hand, each wearing its look.', since='dcd0b03')
