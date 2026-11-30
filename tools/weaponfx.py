@@ -76,6 +76,9 @@ WEAPONS = {
     'tab_sweetroll':     ('CurseOfAlduin\\tablet\\sweetroll.nif', ['Bun', 'Glaze'], None, 'o1', 'orange'),
     'tab_atronach':      ('CurseOfAlduin\\tablet\\atronach.nif', ['Gem'], None, 'o1', 'orange'),
     'tab_eggsac':        ('CurseOfAlduin\\tablet\\eggsac.nif', ['Egg', 'Web'], None, 'o1', 'iceblue'),
+    # (the doc's previews only: the shield is armour and the book a spell - neither wears an art in the game yet)
+    'tab_wardshield':    ('CurseOfAlduin\\tablet\\wardshield.nif', ['Steel', 'Ward', 'Brass'], None, 'o1', 'sun'),
+    'tab_apocrypha':     ('CurseOfAlduin\\tablet\\apocrypha_r.nif', ['Vellum', 'Leaf'], None, 'o1', 'poison'),
     'fang':              ('Light Greatswords\\dragonbone\\LightGreatsword.nif', ['DragonboneGreatsword:0'], None, 'o4+o1', 'orange'),   # (Nov 27 final: Words of Power + World-Eater's Fire)
     # (Noah, 2026-11-24: "both left and right claws ... carry the same effect") the claws' left-hand twins
     'tab_stormtalons_l': ('weapons\\NewArmoury\\Fists\\GlassClawLft.nif', ['GlassClawGlass1'], None, 'o1', 'blue'),

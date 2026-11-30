@@ -98,6 +98,32 @@ float TFade(float a_left, float a_total, float a_in = 0.35f, float a_out = 0.6f)
 	const float shown = a_total - a_left;
 	return std::clamp(std::min(shown / a_in, a_left / a_out), 0.0f, 1.0f);
 }
+// (Noah: "a soft gradient fade in and out on every pop-up box") any box drawn inside one of these fades in when it first appears:
+// whatever it put in the draw list this frame is dimmed by its own alpha, which rises over 0.3 s from the frame it starts showing
+// (a box gone for a moment starts again from clear). Keyed by name, so each box keeps its own.
+struct BoxFade
+{
+	ImDrawList* dl;
+	int         v0;
+	const char* id;
+	BoxFade(ImDrawList* a_dl, const char* a_id) : dl(a_dl), v0(a_dl ? a_dl->VtxBuffer.Size : 0), id(a_id) {}
+	~BoxFade()
+	{
+		if (!dl) return;
+		static std::unordered_map<std::string_view, float> alpha;
+		float& a = alpha[id];
+		const bool shown = dl->VtxBuffer.Size > v0;
+		const float dt = std::clamp(ImGui::GetIO().DeltaTime, 0.0f, 0.1f);
+		a = shown ? std::min(1.0f, a + dt / 0.3f) : 0.0f;
+		if (!shown || a >= 0.999f) return;
+		const float e = a * a * (3.0f - 2.0f * a);
+		for (int i = v0; i < dl->VtxBuffer.Size; ++i) {
+			ImU32& c = dl->VtxBuffer[i].col;
+			const ImU32 A = (c >> IM_COL32_A_SHIFT) & 0xFF;
+			c = (c & ~IM_COL32_A_MASK) | (static_cast<ImU32>(static_cast<float>(A) * e) << IM_COL32_A_SHIFT);
+		}
+	}
+};
 // a smoked shadow fading out on every side behind a block of words (no box)
 void TShade(ImDrawList* dl, ImVec2 a, ImVec2 b, float a_pad, float a_alpha)
 {

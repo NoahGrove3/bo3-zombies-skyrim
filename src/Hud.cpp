@@ -1425,7 +1425,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		{
 			DrawBody(s, size);
 			if (!Classes::Open() && !Intro::SetupOpen()) DrawMessages(s, size);
-			if (!Classes::Open() && !Intro::SetupOpen() && !s.perkMenu && s.deathT < 0.0f) Hud::DrawWeaponCard(ImGui::GetForegroundDrawList(), size, size.y / 1080.0f);
+			if (!Classes::Open() && !Intro::SetupOpen() && !s.perkMenu && s.deathT < 0.0f) { BoxFade bf(ImGui::GetForegroundDrawList(), "weaponcard"); Hud::DrawWeaponCard(ImGui::GetForegroundDrawList(), size, size.y / 1080.0f); }
 		}
 		void DrawBody(const Hud::State& s, ImVec2 size)
 		{
@@ -2590,7 +2590,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			// (Noah: "displayed as item durability like in Minecraft") the Tablet's donated weapon: its uses left as a bar
 			// under the hand cards - green, yellow as it wears, red near the end - blinking in its last tenth
-			if (Hud::kTally && !s.perkMenu) TallyUses(dl, s, size);   // (Noah: "beside the stamina and stat bar box on the right side")
+			if (Hud::kTally && !s.perkMenu) { BoxFade bf(dl, "uses"); TallyUses(dl, s, size); }   // (Noah: "beside the stamina and stat bar box on the right side")
 			if (!Hud::kEdgeHud && s.tabletWear >= 0.0f) {
 				const float  f = std::clamp(s.tabletWear, 0.0f, 1.0f);
 				const ImVec2 a{ size.x - 400 * k, size.y - 98 * k }, b{ size.x - 40 * k, size.y - 88 * k };
@@ -2607,7 +2607,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			// (Noah: "Holding the action key on the tablet should start the roll") the Tablet's hold: a gold ring filling under
 			// the crosshair, "Hold [E] to roll"
-			if (Hud::kTally) TallyHold(dl, s, size, g_padLast);
+			if (Hud::kTally) { BoxFade bf(dl, "hold"); TallyHold(dl, s, size, g_padLast); }
 			if (!Hud::kTally && s.holdFrac >= 0.0f && !s.holdText.empty()) {
 				const ImVec2 c{ size.x / 2, size.y * 0.6f };
 				dl->AddCircle(c, 26 * k, IM_COL32(20, 16, 10, 200), 48, 6 * k);
@@ -2710,7 +2710,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// Countdown between nights: the Blood Moon rising. A ring of the Curse's runes round it, one going dark for
 			// each second spent; the moon's face fills with blood as the night comes on; cold-blue fire licks round the
 			// ring, turning red and climbing higher in the last seconds, when the numeral beats like a heart.
-			if (Hud::kTally) TallyCountdown(dl, s, size);
+			if (Hud::kTally) { BoxFade bf(dl, "countdown"); TallyCountdown(dl, s, size); }
 			if (!Hud::kTally && s.countdown > 0.05f) {
 				const ImVec2 c{ size.x * 0.5f, size.y * 0.21f };
 				const float  R = 52 * k, total = std::max(1.0f, gen::kRounds.breakSeconds);
@@ -3115,7 +3115,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 
 			// The ritual circle's words over the altar (the ring itself and the souls are in the world: src/Curse.cpp RingWorld,
 			// tools/trialfx.py - the screen-drawn ring, runes and wisps cut 2026-11-24)
-			if (Hud::kTally && !s.perkMenu) TallyAltarQuest(dl, s, size);
+			if (Hud::kTally && !s.perkMenu) { BoxFade bf(dl, "altarquest"); TallyAltarQuest(dl, s, size); }
 			if (!Hud::kTally && s.ringOn && !s.perkMenu) {
 				const float fl = std::clamp(s.ringFlash, 0.0f, 1.0f);
 				const ImU32 cold = IM_COL32(120, 170, 255, 255);

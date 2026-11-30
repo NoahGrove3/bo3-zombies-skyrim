@@ -614,6 +614,29 @@ W['tab_eggsac'] = (('iceblue', 'poison'), [
     L('Plain Egg Sac', 'Only a faint chill round it.',
       [E('stream_strip', 0.6, 0.4, 2.0, 1.0, 0.3)], [])])
 
+W['tab_wardshield'] = (('sun', 'gold'), [
+    L('Ward Light', 'The ward circle in the shield\'s face glowing holy gold, steady.',
+      [E('molten_strip', 1.6, 1.0, 4.0, 1.0, 0.7)], [Fc('halo_shell', 'all', 16.0, 0.4, pulse=(4.0, 0.7, 1.1))]),
+    L('Dawnguard Rays', 'Thin rays of sunlight fanning off the rim.',
+      [E('ray_strip', 5.0, 0, 6.0, 0.6, 0.35)], [Fc('halo_shell', 'edge', 16.0, 0.3)]),
+    L('Blessed Runes', 'Runes round the rim lit gold, light running slowly round them.',
+      [E('sig_runes', 1.8, 1.0, 10.0, 0.6, 0.9)], [Fc('haze', 'edge', 16.0, 0.2, scroll=4.0)]),
+    L('Aegis', 'A faint golden dome of light over the shield\'s face.',
+      [E('stream_strip', 1.0, 0.6, 2.0, 1.0, 0.5)], [Fc('sk_enchfill', 'all', 18.0, 0.3, scroll=3.0)]),
+    L('Plain Steel', 'Only a faint gold glint at the rim.',
+      [E('stream_strip', 0.6, 0.4, 3.0, 1.0, 0.3)], [])])
+W['tab_apocrypha'] = (('poison', 'green'), [
+    L('Mora\'s Ink', 'The book\'s glyphs glowing Apocrypha green, the ink crawling slowly.',
+      [E('sig_runes', 1.6, 1.0, 10.0, 0.6, 0.8)], [Fc('haze', 'all', 10.0, 0.25, scroll=3.0)]),
+    L('Tendrils', 'Thin dark tendrils curling off the pages.',
+      [E('shade_strip', 3.0, 1.8, 2.0, 0.9, 0.7, along='axis', blend='alpha', dark=True)], [Fc('sk_swirls', 'all', 10.0, 0.35, scroll=3.0, blend='alpha', dark=True)]),
+    L('Green Mist', 'A sickly green mist rising off the open book.',
+      [E('mist_strip0', 3.0, 1.8, 2.4, 1.0, 0.45, along='axis')], [Fc('sk_vapour', 'all', 10.0, 0.25, scroll=5.0)]),
+    L('Watching Eyes', 'Little green lights opening and closing over the pages.',
+      [E('sig_embers', 1.6, 1.0, 3.0, 0.6, 0.6, along='axis')], [Fc('sk_wisps', 'all', 10.0, 0.3, flip=(2, 2), fps=2)]),
+    L('Closed Knowledge', 'Only a faint green glow in the page edges.',
+      [E('stream_strip', 0.8, 0.5, 2.0, 1.0, 0.4)], [])])
+
 # (Noah, Nov 29 evening, Weapons > Dragon Priest relics: "way too much going on" - each relic's look redone subtle, as his notes say;
 # put in the place of the look it wore, so the game's pick stays the same)
 RELIC_NOV29 = {
