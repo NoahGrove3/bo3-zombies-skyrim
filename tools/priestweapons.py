@@ -514,7 +514,8 @@ def fit_lines(L, top, sc, root):
 
 
 DROP_FX = {'MarshFog', 'Tears', 'Grieflight', 'RuneBand0', 'RuneBand1', 'Magicka', 'EdgeBolt0', 'EdgeHaze0', 'EdgeBolt1', 'EdgeHaze1', 'RidgeBolt',
-           'Sparks', 'PoisonHaze', 'Gust', 'GustStreaks', 'FrostMist', 'FrostMotes'}
+           'Sparks', 'PoisonHaze', 'Gust', 'GustStreaks', 'FrostMist', 'FrostMotes',
+           'MistA', 'MistB', 'RootGlow', 'RootCore'}   # (Noah, Nov 29 night: the Mistblade - "remove the spark effects on the hilt ... and the orbiting white light ... so it's just a mist effect")
 
 
 def finish(M, name, mats, fx_lines=None, prn='WeaponSword', root=None):

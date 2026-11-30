@@ -659,7 +659,18 @@ RELIC_NOV29 = {
     'priest_morokei': (0, L('Arcane Aura', 'A subtle blue arcane aura round the maul\'s head.',
                             [E('stream_strip', 1.2, 0.8, 3.0, 1.0, 0.4)], [Fc('halo_shell', 'all', 30.0, 0.25, pulse=(5.0, 0.8, 1.05))])),
 }
-for _k, (_i, _l) in RELIC_NOV29.items(): W[_k][1][_i] = _l
+# (subtle, as he asked: these are drawn at about half the strength the earlier looks were - the Storm Blade's lightning stays the Spellsword's own)
+for _k, (_i, _l) in RELIC_NOV29.items():
+    if _k != 'priest_otar':
+        for _e in _l['edges']: _e['gain'] = round(_e['gain'] * 0.5, 3)
+        # (no skin over the whole blade, which read as a glow over all of it: the edge alone carries it - the Glacier keeps its frost)
+        _l['faces'] = [_f for _f in _l['faces'] if _k == 'priest_zahkriisos']
+    W[_k][1][_i] = _l
+# (the new Tablet weapons' looks: kept soft enough that the model shows through)
+for _k in ('tab_fushammer', 'tab_soulrender', 'tab_chaurus', 'tab_bound', 'tab_giantclub', 'tab_spriggan', 'tab_sweetroll', 'tab_atronach', 'tab_eggsac', 'tab_wardshield', 'tab_apocrypha'):
+    for _l in W[_k][1]:
+        for _e in _l['edges']: _e['gain'] = round(_e['gain'] * 0.6, 3)
+        _l['faces'] = [dict(_f, gain=round(_f['gain'] * 0.25, 3)) for _f in _l['faces'] if _f['how'] != 'all']   # (no skin over the whole head: it hid the model)
 W['priest_vokun'] = (('moon', 'iceblue'), W['priest_vokun'][1])
 W['priest_morokei'] = (('arcane', 'blue'), W['priest_morokei'][1])
 assert all(len(v[1]) == (6 if k == 'carian' else 5) for k, v in W.items()), [k for k, v in W.items() if len(v[1]) != (6 if k == 'carian' else 5)]   # (the Carian Wand: a sixth, the Elemental Trinity, Noah's Nov 29 ask)
