@@ -58,9 +58,9 @@ WEAPONS = {
     'tab_talons':        ('weapons\\NewArmoury\\Fists\\DBClaw.nif', ['DBClaw_MTL_B'], None, 'o1', 'red'),
     'tab_riverstone':    ('weapons\\NewArmoury\\Halberds\\NordicHalberd.nif', ['NordicPikeShaft', 'NordicPikeTip'], (70, 999), 'o1', 'green'),
     'tab_wyrmspine':     ('CurseOfAlduin\\classweap\\wyrmspine.nif', ['Blade'], None, 'o1', 'fear'),   # (Nov 28: ours - tools/classweapons.py)
-    'tab_lanternwick':   ('weapons\\NewArmoury\\QuarterStaffs\\StalhrimStaff.nif', ['StahlrimStaffBlade'], [(42, 999), (-999, -30)], 'o3', 'iceblue'),
+    'tab_lanternwick':   ('CurseOfAlduin\\tablet\\lanternwick.nif', ['Iron', 'Carved'], None, 'o3', 'iceblue'),   # (Nov 29: our own model, as the game has it)
     'tab_cinderclaws':   ('weapons\\NewArmoury\\Fists\\DaedricClaw.nif', ['DaedricClaws_MTL_B'], None, 'o3', 'orange'),   # (Noah's pick, workshop 2b2b079)
-    'tab_eclipse':       ('weapons\\NewArmoury\\Pikes\\GlassPike.nif', ['GlassPikeTip'], None, 'o1', 'moon'),
+    'tab_eclipse':       ('CurseOfAlduin\\tablet\\eclipse.nif', ['Blade', 'Gold'], None, 'o1', 'moon'),   # (Nov 29: our own model, as the game has it)
     'tab_frostmourn':    ('CurseOfAlduin\\classweap\\frostmourn.nif', ['Blade'], None, 'o2', 'iceblue'),   # (Nov 28: ours)
     'tab_silverscythe':  ('CurseOfAlduin\\reapers\\silver.nif', ['Blade'], None, 'o2', 'moon'),   # (Noah's pick, workshop 2b2b079)
     'tab_bonereaper':    ('CurseOfAlduin\\reapers\\Skeleton.nif', ['Blade'], None, 'o1', 'green'),
