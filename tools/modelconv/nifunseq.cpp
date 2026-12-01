@@ -10,6 +10,18 @@
 #include <cstring>
 #include <cctype>
 using namespace nifly;
+// (Nov 30) slerp from a to b by k (k 0: a; 1: b)
+static Quaternion Slerp(Quaternion a, Quaternion b, float k)
+{
+	float d = a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z;
+	if (d < 0) { b.w = -b.w; b.x = -b.x; b.y = -b.y; b.z = -b.z; d = -d; }
+	float wa, wb;
+	if (d > 0.9995f) { wa = 1 - k; wb = k; }
+	else { const float th = std::acos(d), sn = std::sin(th); wa = std::sin((1 - k) * th) / sn; wb = std::sin(k * th) / sn; }
+	Quaternion q; q.w = wa * a.w + wb * b.w; q.x = wa * a.x + wb * b.x; q.y = wa * a.y + wb * b.y; q.z = wa * a.z + wb * b.z;
+	const float n = std::sqrt(q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z); q.w /= n; q.x /= n; q.y /= n; q.z /= n;
+	return q;
+}
 int main(int argc, char** argv)
 {
 	if (argc < 4) { fprintf(stderr, "usage: nifunseq in out sequence [node s tx ty tz rx] [emissive r g b mult]\n"); return 1; }
@@ -119,6 +131,36 @@ int main(int argc, char** argv)
 					sh->UpdateBounds();
 				}
 			}
+		}
+	// straighten <k>: the tentacles standing up - every bend along them (each bone's turn on the one below it) eased toward none by k
+	// (0 straight, 1 as Skyrim has it), their roots' leans the same toward their rest; the loop's motion kept, smaller
+	for (int i = 4; i + 1 < argc; ++i)
+		if (!strcmp(argv[i], "straighten")) {
+			const float k = std::atof(argv[i + 1]);
+			Quaternion I; I.w = 1; I.x = I.y = I.z = 0;
+			int eased = 0;
+			for (uint32_t bi = 0; bi < hdr.GetNumBlocks(); ++bi) {
+				auto* tc = hdr.GetBlock<NiTransformController>(bi);
+				if (!tc) continue;
+				auto* node = hdr.GetBlock<NiNode>(tc->targetRef.index);
+				auto* ip = hdr.GetBlock<NiTransformInterpolator>(tc->interpolatorRef.index);
+				if (!node || !ip) continue;
+				auto* par = nif.GetParentNode(node);
+				const bool child = par && par->name.get().rfind("bone", 0) == 0;
+				const Quaternion ref = child ? I : ip->rotation;
+				ip->rotation = Slerp(ref, ip->rotation, k);
+				if (auto* d = hdr.GetBlock<NiTransformData>(ip->dataRef.index)) {
+					for (auto& key : d->quaternionKeys) key.value = Slerp(ref, key.value, k);
+					if (d->rotationType == XYZ_ROTATION_KEY) printf("note: %s has XYZ rotation keys (left as they are)\n", node->name.get().c_str());
+				}
+				if (child) {
+					auto t = node->GetTransformToParent();
+					t.rotation = Matrix3();   // (its rest straight too: the menu shows it before the loop's first key)
+					node->SetTransformToParent(t);
+				}
+				++eased;
+			}
+			printf("straightened %d bones by %.2f\n", eased, k);
 		}
 	if (nif.Save(argv[2])) { fprintf(stderr, "save failed\n"); return 1; }
 	printf("%s: %d transform controllers made, %d property controllers looping\n", argv[3], made, reused);

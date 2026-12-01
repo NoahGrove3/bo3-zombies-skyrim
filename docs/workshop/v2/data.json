@@ -2451,7 +2451,7 @@
    "sys": "tablet",
    "t": "The Grasp of Apocrypha's tentacles: Hermaeus Mora's own",
    "st": "ready",
-   "what": "Your note and pick: in the Magic menu the book has Hermaeus Mora's own tentacles from Dragonborn (the Black Books' - three real, skinned 3D tentacles) rising out of its pages, seen from every side as it turns, writhing in their own loop (made to play by itself, as nothing starts a menu model's animation), their skin grown to a 1024 x 4096 sheet with wet fibres and a violet sheen, green veins glowing in them, a green glow round the book and at their tips. From your install, on your PC only.",
+   "what": "Your note and pick: in the Magic menu the book has Hermaeus Mora's own tentacles from Dragonborn (the Black Books' - three real, skinned 3D tentacles) rising out of its pages, seen from every side as it turns - (your note, Nov 30 night) the book standing up, the tentacles half as big, standing straight up out of it, their bends eased so they rise upright while still writhing in their own loop (made to play by itself, as nothing starts a menu model's animation), their skin grown to a 1024 x 4096 sheet with wet fibres and a violet sheen, green veins glowing in them, a green glow round the book and at their tips. From your install, on your PC only.",
    "how": "Open the Magic menu on the Grasp of Apocrypha; turn it, and watch the tentacles for a few seconds.",
    "look": "Three dark tentacles rising out of the open book, moving, green veins lit in them. If they stand still, tell me - their loop is the one thing I can't check from here.",
    "note": "",
@@ -3282,6 +3282,14 @@
    "pick": "Skyrim's own (Dragonborn)",
    "where": "chat",
    "done": "Built from your install, on your PC (Nov 30 night)."
+  },
+  {
+   "when": "2026-11-30",
+   "sys": "tablet",
+   "q": "The Grasp of Apocrypha's model: what's half as big, and what stands up?",
+   "pick": "Just the tentacles half as big; both the book and the tentacles standing up",
+   "where": "chat",
+   "done": "On your PC (Nov 30 night)."
   },
   {
    "when": "2026-11-30",
@@ -7784,6 +7792,13 @@
      "note": "(answers) Real 3D shapes; Skyrim's own (Dragonborn) tentacles; an icing dollop",
      "choice": "",
      "done": "Logged in Decisions."
+    },
+    {
+     "when": "2026-11-30 23:53",
+     "where": "chat",
+     "note": "Make the Grasp of Apocrypha model to have the tenticles coming from the book standing up and 50% smaller with the tenticles animation.",
+     "choice": "(answers) just the tentacles 50% smaller; both standing up",
+     "done": "The tentacles half as big and standing straight up out of the standing book, still writhing (your PC)."
     }
    ]
   },

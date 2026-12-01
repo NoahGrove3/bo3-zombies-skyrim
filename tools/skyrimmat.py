@@ -376,9 +376,9 @@ def apocrypha_tentacles():
     out = OUT / 'Meshes' / 'CurseOfAlduin' / 'spellmenu' / 'apocrypha.nif'
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path('/tmp/tent/t_loop.nif')
-    s = 0.06
-    subprocess.run([str(T / 'nifunseq'), str(raw), str(tmp), 'AutoLoop', 'TenticleBookAttach', str(s), str(0.3 + 25 * s), str(-6.0 + 4 * s), str(4.0 - 3 * s), '0',
-                    'emissive', '0.3', '1.0', '0.4', '1.4', 'fatten', '3.2', 'glowmap', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_g.dds'], check=True)
+    s = 0.03   # (Noah, Nov 30 night: the tentacles half as big - his pick: just the tentacles)
+    subprocess.run([str(T / 'nifunseq'), str(raw), str(tmp), 'AutoLoop', 'TenticleBookAttach', str(s), str(0.3 + 25 * s), str(-6.0 + 4 * s), str(6.0 - 3 * s), '0',
+                    'emissive', '0.3', '1.0', '0.4', '1.4', 'fatten', '4.5', 'straighten', '0.5', 'glowmap', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_g.dds'], check=True)
     subprocess.run([str(T / 'nifdrop'), str(tmp), str(tmp), 'Box01', 'Plane05:0', 'Plane06:0', 'Plane07:0', 'Plane08:0', 'Plane09:0'], check=True)
     subprocess.run([str(T / 'texswap'), str(tmp), str(tmp), 'textures\\dlc02\\effects\\GrowTenticle.dds', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_d.dds'], check=True)
     sys.path.insert(0, str(ROOT / 'tools'))
@@ -389,7 +389,7 @@ def apocrypha_tentacles():
     green = (0.45, 1.0, 0.45)
     J = SM.Job()
     J.card('Glow', SM.GLOW, 16, green, 0.3, flip=False, at=(0.0, -6, 10))
-    J.card('TipGlow', SM.GLOW, 11, green, 0.22, flip=False, at=(0.0, -6, 24))
+    J.card('TipGlow', SM.GLOW, 9, green, 0.22, flip=False, at=(0.0, -6, 18))
     job = [f'out {out}', f'base {tmp}'] + J.L
     (SM.WORK / 'apocrypha_sky.job').write_text('\n'.join(job) + '\n')
     subprocess.run([str(T / 'fxwrite'), str(SM.WORK / 'apocrypha_sky.job')], check=True)

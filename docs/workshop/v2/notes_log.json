@@ -51,6 +51,13 @@
     "note": "(answers) Real 3D shapes; Skyrim's own (Dragonborn) tentacles; an icing dollop",
     "choice": "",
     "done": "Logged in Decisions."
+   },
+   {
+    "when": "2026-11-30 23:53",
+    "where": "chat",
+    "note": "Make the Grasp of Apocrypha model to have the tenticles coming from the book standing up and 50% smaller with the tenticles animation.",
+    "choice": "(answers) just the tentacles 50% smaller; both standing up",
+    "done": "The tentacles half as big and standing straight up out of the standing book, still writhing (your PC)."
    }
   ]
  },
