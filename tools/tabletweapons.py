@@ -956,6 +956,53 @@ def paper_tex(name, seed=0):
     return D, N, G
 
 
+def book_spine(sp, zc, hz, a, R=1.05, nphi=28, nz=72):
+    """a real book's back: the leather bending round behind the gutter from one board to the other in a smooth round, its head and
+    tail turned over in caps, four raised bands across it as an old binding has (each a soft swell, not a ring), the leather a little
+    thick - an outer face and its inner face, joined at the edges"""
+    c = np.array([sp[0], sp[1] + 0.2])                # (the round's centre: just behind the gutter)
+    ph0 = math.pi / 2 + a                             # (it runs into each board as it opens)
+    z0, z1 = zc - hz - 0.35, zc + hz + 0.35
+    bands = [zc - hz * 0.62, zc - hz * 0.21, zc + hz * 0.21, zc + hz * 0.62]
+    V, N, UV = [], [], []
+    def r_at(z):
+        b = sum(0.13 * math.exp(-((z - zb) / 0.22) ** 2) for zb in bands)
+        cap = 0.12 * (math.exp(-((z - z0) / 0.25) ** 2) + math.exp(-((z - z1) / 0.25) ** 2))
+        return R + b + cap
+    for side, rr0 in (('out', 0.0), ('in', -0.22)):
+        for i in range(nz + 1):
+            z = z0 + (z1 - z0) * i / nz
+            rz = r_at(z) + rr0 if side == 'out' else R + rr0
+            for j in range(nphi + 1):
+                ph = -ph0 + 2 * ph0 * j / nphi
+                dx, dy = math.sin(ph), math.cos(ph)       # (+y: the back)
+                V.append((c[0] + rz * dx, c[1] + rz * dy, z))
+                nn = np.array([dx, dy, 0.0]) * (1 if side == 'out' else -1)
+                if side == 'out':   # (the bands' and caps' slope tilts the normal up or down)
+                    dz = (r_at(z + 0.01) - r_at(z - 0.01)) / 0.02
+                    nn = unit(np.array([dx, dy, -dz]))
+                N.append(tuple(nn)); UV.append((0.42 + 0.16 * j / nphi, i / nz))
+    V = np.array(V, float); N = np.array(N, float); UV = np.array(UV, float)
+    per = (nz + 1) * (nphi + 1)
+    F = []
+    for k, flip in ((0, False), (per, True)):
+        for i in range(nz):
+            for j in range(nphi):
+                a0 = k + i * (nphi + 1) + j; b0 = a0 + 1; c0 = a0 + nphi + 1; d0 = c0 + 1
+                F += [(a0, b0, c0), (b0, d0, c0)] if not flip else [(a0, c0, b0), (b0, c0, d0)]
+    # the head and tail: the leather's edge, outer face to inner, closed
+    for i in (0, nz):
+        for j in range(nphi):
+            o0 = i * (nphi + 1) + j; o1 = o0 + 1; n0 = per + o0; n1 = n0 + 1
+            F += [(o0, n0, o1), (o1, n0, n1)] if i == 0 else [(o0, o1, n0), (o1, n1, n0)]
+    F = np.array(F)
+    # each face turned to its own outside: its winding matched to its corners' normals
+    fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    bad = (fn * N[F].mean(1)).sum(-1) < 0
+    F[bad] = F[bad][:, [0, 2, 1]]
+    return V, N, UV, F
+
+
 def grimoire(name, cover, brass, ribbon, ink, seed):
     """(The Unwritten Codex - Noah: "an actual spell book in hand", "one handed", "it needs to look and feel strong") a
     great old grimoire held open on the palm: boards of black-red leather worn through to the wood at the corners, brass
@@ -1000,7 +1047,7 @@ def grimoire(name, cover, brass, ribbon, ink, seed):
             strap = np.array([hang + d * 0.4 * t_ + np.array([0, 0, -3.2 * t_ * t_]) - n * 0.3 * t_ for t_ in np.linspace(0, 1, 12)])
             M.add('Cover', 'cover', *rod(strap, 0.28, 8))
             M.add('Brass', 'brass', *superbox(strap[-1] + [0, 0, -0.4], 0.45, 0.2, 0.55, 3.0, 10, 6))
-    M.add('Cover', 'cover', *lathe([(zc - hz - 0.3, 0.0), (zc - hz - 0.3, 0.75), (zc + hz + 0.3, 0.75), (zc + hz + 0.3, 0.0)], 18, cx=sp[0], cy=sp[1] + 0.35))   # (the spine)
+    M.add('Cover', 'cover', *book_spine(sp, zc, hz, a))   # (the spine: Noah, Dec 1 - "make the spine of the book smoother so it looks like a real spell book backing instead of the black cylinder")
     rib = np.array([sp + np.array([0.15 * t_, -1.2 - 0.3 * t_, -hz + zc - 0.4 - 5.0 * t_ - zc]) + [0, 0, zc] for t_ in np.linspace(0, 1, 14)])
     rib[:, 2] = zc - hz + 0.2 - np.linspace(0, 5.0, 14)
     M.add('Ribbon', 'ribbon', *rod(rib, 0.16, 6))

@@ -2451,9 +2451,9 @@
    "sys": "tablet",
    "t": "The Grasp of Apocrypha's tentacles: Hermaeus Mora's own",
    "st": "ready",
-   "what": "Your note and pick: in the Magic menu the book has Hermaeus Mora's own tentacles from Dragonborn (the Black Books' - three real, skinned 3D tentacles) rising out of its pages, seen from every side as it turns - (your note, Nov 30 night) the book standing up, the tentacles half as big, and (Dec 1) coming out of the centre of its open pages, pointing the way the pages face - out toward you - their bends eased so they rise upright while still writhing in their own loop (made to play by itself, as nothing starts a menu model's animation), their skin grown to a 1024 x 4096 sheet with wet fibres and a violet sheen, green veins glowing in them, a green glow round the book and at their tips. From your install, on your PC only.",
+   "what": "Your notes and picks: in the Magic menu the book stands open toward you with Hermaeus Mora's own tentacles from Dragonborn (the Black Books' - real, skinned 3D tentacles) coming out of the centre of its pages the way the pages face. (Dec 1) Short and thick like a green octopus's arms, parted at their roots and curled; they squirm like Li'l Arnie's from Black Ops 3 Zombies - a slow wave running down each arm from root to tip, the tip circling, each arm in its own time, 3 s a loop (made to play by itself); their skin octopus green, mottled, and a skin of green light flowing along each, bright at its edges, green veins glowing within. From your install, on your PC only.",
    "how": "Open the Magic menu on the Grasp of Apocrypha; turn it, and watch the tentacles for a few seconds.",
-   "look": "Three dark tentacles reaching out of the open pages toward you, moving, green veins lit in them. If they stand still, tell me - their loop is the one thing I can't check from here.",
+   "look": "Three short green octopus arms curling out of the open pages, squirming slowly, glowing green. If they stand still, tell me - their loop is the one thing I can't check from here.",
    "note": "",
    "since": "5c40f43"
   }
@@ -3282,6 +3282,14 @@
    "pick": "Skyrim's own (Dragonborn)",
    "where": "chat",
    "done": "Built from your install, on your PC (Nov 30 night)."
+  },
+  {
+   "when": "2026-12-01",
+   "sys": "tablet",
+   "q": "The book's spine",
+   "pick": "A real spell book's back, not the black cylinder",
+   "where": "chat",
+   "done": "A smooth rounded leather back with four raised bands and capped ends (the Grasp of Apocrypha's book, in your hand and in the menu)."
   },
   {
    "when": "2026-11-30",
@@ -7806,6 +7814,27 @@
      "note": "the tenticles should be facing the direction the pages are not pointing up above the book. they should be coming out of the center of the pages facing the same direction",
      "choice": "",
      "done": "Turned to come out of the centre of the open pages, pointing the way the pages face (toward you), still writhing (your PC)."
+    },
+    {
+     "when": "2026-12-01 00:03",
+     "where": "chat",
+     "note": "make them shorter and thicker like a green octopus tenticles that wiggle slowly and green magical effect on the actual tenticles",
+     "choice": "",
+     "done": "Shorter (about 9 units out of the pages) and thicker, parted at the roots, curled, octopus-green mottled skin, a flowing skin of green light on each with green veins (your PC)."
+    },
+    {
+     "when": "2026-12-01 00:04",
+     "where": "chat",
+     "note": "also can you make the spine of the book smoother so it looks like a real spell book backing instead of the black cylinder?",
+     "choice": "",
+     "done": "The book's spine remade: a smooth rounded leather back joining the boards, four raised bands, capped head and tail (in the hand and in the Magic menu)."
+    },
+    {
+     "when": "2026-12-01 00:21",
+     "where": "chat",
+     "note": "make the tenticle animation like little arnies from black ops 3 zombies",
+     "choice": "",
+     "done": "Their animation our own: a slow squirming wave down each arm, the tips circling, each arm in its own time, 3 s a loop (your PC)."
     }
    ]
   },

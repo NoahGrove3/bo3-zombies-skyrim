@@ -65,6 +65,27 @@
     "note": "the tenticles should be facing the direction the pages are not pointing up above the book. they should be coming out of the center of the pages facing the same direction",
     "choice": "",
     "done": "Turned to come out of the centre of the open pages, pointing the way the pages face (toward you), still writhing (your PC)."
+   },
+   {
+    "when": "2026-12-01 00:03",
+    "where": "chat",
+    "note": "make them shorter and thicker like a green octopus tenticles that wiggle slowly and green magical effect on the actual tenticles",
+    "choice": "",
+    "done": "Shorter (about 9 units out of the pages) and thicker, parted at the roots, curled, octopus-green mottled skin, a flowing skin of green light on each with green veins (your PC)."
+   },
+   {
+    "when": "2026-12-01 00:04",
+    "where": "chat",
+    "note": "also can you make the spine of the book smoother so it looks like a real spell book backing instead of the black cylinder?",
+    "choice": "",
+    "done": "The book's spine remade: a smooth rounded leather back joining the boards, four raised bands, capped head and tail (in the hand and in the Magic menu)."
+   },
+   {
+    "when": "2026-12-01 00:21",
+    "where": "chat",
+    "note": "make the tenticle animation like little arnies from black ops 3 zombies",
+    "choice": "",
+    "done": "Their animation our own: a slow squirming wave down each arm, the tips circling, each arm in its own time, 3 s a loop (your PC)."
    }
   ]
  },

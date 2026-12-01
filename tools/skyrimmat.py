@@ -348,8 +348,20 @@ def tentacle_sheets():
     fib = grain(H, W, 31, ((1.5, 1.0), (4, 0.6)))
     fib = np.asarray(Image.fromarray(((fib - fib.min()) / (np.ptp(fib) + 1e-6) * 255).astype(np.uint8)).resize((W, H // 6)).resize((W, H), Image.BICUBIC), np.float32) / 255
     crease = grain(H, W, 32, ((6, 1.0), (16, 0.6)))
-    col = up_[..., :3] * (0.78 + 0.45 * fib[..., None]) * (1 + 0.08 * crease[..., None])
-    col += np.array([0.035, 0.01, 0.05], np.float32) * (0.5 + 0.5 * fib[..., None])   # (a violet wet sheen)
+    # (Noah, Dec 1: "like a green octopus tenticles") its folds' light and shade kept, the skin coloured an octopus green - mottled
+    # darker in patches, paler flecks, a wet sheen
+    lum = up_[..., :3].mean(-1, keepdims=True); lum = lum / (lum.mean() + 1e-6)
+    from scipy.spatial import cKDTree
+    rng = np.random.default_rng(35)
+    pts = rng.random((2600, 2)) * [H, W]
+    yy, xx = np.mgrid[0:H, 0:W]
+    dd, _ = cKDTree(pts, boxsize=[H, W]).query(np.stack([yy.ravel() + 0.5, xx.ravel() + 0.5], 1) % [H, W], k=2, workers=-1)
+    F1 = dd[:, 0].reshape(H, W).astype(np.float32); F2 = dd[:, 1].reshape(H, W).astype(np.float32)
+    spot = np.clip(1 - F1 / 26.0, 0, 1) ** 1.5                        # (dark mottles)
+    base = np.array([0.20, 0.46, 0.18], np.float32)
+    col = base * (0.55 + 0.6 * lum) * (0.8 + 0.4 * fib[..., None]) * (1 + 0.08 * crease[..., None])
+    col = col * (1 - 0.45 * spot[..., None]) + np.array([0.55, 0.75, 0.45], np.float32) * 0.18 * np.exp(-(F1 / 5.0) ** 2)[..., None]
+    col += np.array([0.02, 0.05, 0.03], np.float32) * (0.5 + 0.5 * fib[..., None])   # (a wet sheen)
     D = np.dstack([np.clip(col, 0, 1), up_[..., 3]])
     write_dds(D, TEX_OUT.parent / 'spellmenu' / 'sk_tentacle_d.dds', 'DXT5')
     # the glow map: veins - a slow field's zero lines, stretched along the length, branching; brightest toward the tip
@@ -376,10 +388,12 @@ def apocrypha_tentacles():
     out = OUT / 'Meshes' / 'CurseOfAlduin' / 'spellmenu' / 'apocrypha.nif'
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path('/tmp/tent/t_loop.nif')
-    s = 0.03   # (Noah, Nov 30 night: the tentacles half as big - his pick: just the tentacles)
+    s = 0.018   # (Noah, Nov 30 night: the tentacles half as big - his pick: just the tentacles; Dec 1: "shorter and thicker")
     subprocess.run([str(T / 'nifunseq'), str(raw), str(tmp), 'AutoLoop', 'TenticleBookAttach', str(s), str(25 * s), str(-7.0 + 3 * s), str(4.5 + 4 * s), '90',   # (Noah, Dec 1: "coming out of the center of the pages facing the same direction" - turned to point out of the open pages, toward you)
                    
-                    'emissive', '0.3', '1.0', '0.4', '1.4', 'fatten', '4.5', 'straighten', '0.5', 'glowmap', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_g.dds'], check=True)
+                    'emissive', '0.25', '0.9', '0.35', '0.6', 'fatten', '10', 'spread', '8', 'wiggle', '3.0', '28', '18',   # (Dec 1: "like little arnies from black ops 3 zombies" - a slow squirming octopus wave down each arm, 3 s a loop)
+                   
+                    'aura', 'textures\\CurseOfAlduin\\spellmenu\\surf_soul.dds', '0.35', '1.0', '0.45', '1.6', '1.18', '-2.5', 'glowmap', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_g.dds'], check=True)
     subprocess.run([str(T / 'nifdrop'), str(tmp), str(tmp), 'Box01', 'Plane05:0', 'Plane06:0', 'Plane07:0', 'Plane08:0', 'Plane09:0'], check=True)
     subprocess.run([str(T / 'texswap'), str(tmp), str(tmp), 'textures\\dlc02\\effects\\GrowTenticle.dds', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_d.dds'], check=True)
     sys.path.insert(0, str(ROOT / 'tools'))
@@ -390,7 +404,7 @@ def apocrypha_tentacles():
     green = (0.45, 1.0, 0.45)
     J = SM.Job()
     J.card('Glow', SM.GLOW, 16, green, 0.3, flip=False, at=(0.0, -9, 4.5))
-    J.card('TipGlow', SM.GLOW, 9, green, 0.22, flip=False, at=(0.0, -19, 4.5))
+    J.card('TipGlow', SM.GLOW, 9, green, 0.25, flip=False, at=(0.0, -14, 4.5))
     job = [f'out {out}', f'base {tmp}'] + J.L
     (SM.WORK / 'apocrypha_sky.job').write_text('\n'.join(job) + '\n')
     subprocess.run([str(T / 'fxwrite'), str(SM.WORK / 'apocrypha_sky.job')], check=True)
