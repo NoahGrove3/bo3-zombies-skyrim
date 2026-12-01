@@ -205,7 +205,7 @@ function weaponModel(d, hide) {
 }
 function weaponFx(d, look) {
   const g = new THREE.Group(), list = [], bbs = [], pts = [];
-  for (const { s, pos, uv, a, idx } of d.fx[look]) {
+  for (const { s, pos, uv, a, idx } of (d.fx && d.fx[look]) || []) {   // (a model with no looks of ours - the Apocrypha spell model - shows bare)
     if (s.tex === 'fxfireanim04loop' && typeof Flames === 'function') {   // (real fire: Skyrim's filmed flames in game, a tongue of flame here)
       const cy = s.corner ? s.corner.filter((_, i) => i % 2) : [0, 9], hh = Math.max(...cy) - Math.min(...cy), kk = +((s.nm || '').match(/_fl(\d+)$/) || [0, 0])[1];
       const mesh = Flames([{ at: s.at, pal: s.pal, h: hh, u: kk * .38 + (/^l1_/.test(s.nm || '') ? 7.3 : 0) }]);
@@ -321,13 +321,13 @@ function weaponView(cv, onInfo) {
       // frame it: the long axis across, the flat of the blade to you, the effect's end to the right
       const art = weaponFx(d, 'o1');
       const { C, ev } = pca(v.model.pts);
-      let [ax, ay] = ev;
+      let [ax, ay] = v.upright ? [[1, 0, 0], [0, 0, 1]] : ev;   // (a spell's model stands as the Magic menu shows it: its z up)
       const fc = art.pts.length ? art.pts.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0]).map(x => x / art.pts.length) : C;
-      if ((fc[0] - C[0]) * ax[0] + (fc[1] - C[1]) * ax[1] + (fc[2] - C[2]) * ax[2] < 0) ax = ax.map(x => -x);
+      if (!v.upright && (fc[0] - C[0]) * ax[0] + (fc[1] - C[1]) * ax[1] + (fc[2] - C[2]) * ax[2] < 0) ax = ax.map(x => -x);
       const az = [ax[1] * ay[2] - ax[2] * ay[1], ax[2] * ay[0] - ax[0] * ay[2], ax[0] * ay[1] - ax[1] * ay[0]];
       root.matrixAutoUpdate = false;
       root.matrix.multiplyMatrices(new THREE.Matrix4().set(ax[0], ax[1], ax[2], 0, ay[0], ay[1], ay[2], 0, az[0], az[1], az[2], 0, 0, 0, 0, 1), new THREE.Matrix4().makeTranslation(-C[0], -C[1], -C[2]));
-      pivot.rotation.set(0, 0, 0); tilt.rotation.set(0.32, -0.22, 0.18); pivot.updateMatrixWorld(true);
+      pivot.rotation.set(0, 0, 0); if (v.upright) tilt.rotation.set(0.15, 0, 0); else tilt.rotation.set(0.32, -0.22, 0.18); pivot.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(v.model.g), sz = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
       const tn = Math.tan(THREE.MathUtils.degToRad(11));
       const A = v.aspect || GL.W / GL.H, vk = Math.min(1, (GL.W / GL.H) / A);   // (fitted to what the canvas shows of the picture)

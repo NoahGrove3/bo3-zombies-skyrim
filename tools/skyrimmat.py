@@ -331,7 +331,71 @@ def eggsac():
            (4096, 2048), 12, egg_detail, 0)])
 
 
+
+TENT = pathlib.Path('/mnt/user-data/uploads/un_tmp/tent')
+
+
+def tentacle_sheets():
+    """(Noah, Nov 30: "make the tentacles 4k ... hyper realistic they need to look magical") Hermaeus Mora's tentacle skin (Skyrim's
+    GrowTenticle, 128 x 512) grown to 1024 x 4096: its dark folds kept, fine wet fibres and creases laid along its length; and a glow
+    map for it - veins of green light branching up the tentacle, as the Black Books' magic burns in them"""
+    src = TENT / 'textures__dlc02__effects__growtenticle.dds.lz'
+    out = pathlib.Path('/tmp/tent/growtenticle.dds')
+    if not out.exists(): subprocess.run([sys.executable, str(ROOT / 'tools' / 'bsalz4.py'), str(src), str(out)], check=True)
+    d = np.asarray(Image.open(out).convert('RGBA'), np.float32) / 255
+    W, H = 1024, 4096
+    up_ = np.asarray(Image.fromarray((d * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+    fib = grain(H, W, 31, ((1.5, 1.0), (4, 0.6)))
+    fib = np.asarray(Image.fromarray(((fib - fib.min()) / (np.ptp(fib) + 1e-6) * 255).astype(np.uint8)).resize((W, H // 6)).resize((W, H), Image.BICUBIC), np.float32) / 255
+    crease = grain(H, W, 32, ((6, 1.0), (16, 0.6)))
+    col = up_[..., :3] * (0.78 + 0.45 * fib[..., None]) * (1 + 0.08 * crease[..., None])
+    col += np.array([0.035, 0.01, 0.05], np.float32) * (0.5 + 0.5 * fib[..., None])   # (a violet wet sheen)
+    D = np.dstack([np.clip(col, 0, 1), up_[..., 3]])
+    write_dds(D, TEX_OUT.parent / 'spellmenu' / 'sk_tentacle_d.dds', 'DXT5')
+    # the glow map: veins - a slow field's zero lines, stretched along the length, branching; brightest toward the tip
+    v1 = grain(H // 4, W, 33, ((10, 1.0), (24, 0.5)))
+    v2 = grain(H // 4, W, 34, ((5, 1.0), (12, 0.5)))
+    vein = np.exp(-(v1 / 0.06) ** 2) + 0.6 * np.exp(-(v2 / 0.05) ** 2)
+    vein = np.asarray(Image.fromarray(np.clip(vein * 255, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
+    along = np.linspace(1.0, 0.45, H)[:, None]                        # (V 0 at the tip: brighter there)
+    g = np.clip(vein * along * 1.2, 0, 1)
+    G = np.dstack([g * 0.35, g * 1.0, g * 0.45, np.ones_like(g)])
+    write_dds(G, TEX_OUT.parent / 'spellmenu' / 'sk_tentacle_g.dds', 'DXT1')
+    print('tentacle sheets ->', TEX_OUT.parent / 'spellmenu')
+
+
+def apocrypha_tentacles():
+    """(his pick: Hermaeus Mora's own, from Dragonborn) the Grasp of Apocrypha's Magic-menu model on his PC: Skyrim's
+    TentacleBookAttach (the Black Books' tentacles: three real, skinned 3D tentacles) - its loop made to play by itself (nifunseq), its
+    flat sprite tentacles and placeholder box taken off, sized and set rising out of our open book's pages, their skin our 4K sheet with
+    green veins glowing; then our book grafted in and the game's model's green mist and glow laid over (tools/spellmenu.py's own layers)"""
+    tentacle_sheets()
+    src = TENT / 'meshes__dlc02__effects__tentaclebookattach.nif.lz'
+    raw = pathlib.Path('/tmp/tent/tentaclebookattach.nif')
+    if not raw.exists(): subprocess.run([sys.executable, str(ROOT / 'tools' / 'bsalz4.py'), str(src), str(raw)], check=True)
+    out = OUT / 'Meshes' / 'CurseOfAlduin' / 'spellmenu' / 'apocrypha.nif'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = pathlib.Path('/tmp/tent/t_loop.nif')
+    s = 0.06
+    subprocess.run([str(T / 'nifunseq'), str(raw), str(tmp), 'AutoLoop', 'TenticleBookAttach', str(s), str(0.3 + 25 * s), str(-6.0 + 4 * s), str(4.0 - 3 * s), '0',
+                    'emissive', '0.3', '1.0', '0.4', '1.4', 'fatten', '3.2', 'glowmap', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_g.dds'], check=True)
+    subprocess.run([str(T / 'nifdrop'), str(tmp), str(tmp), 'Box01', 'Plane05:0', 'Plane06:0', 'Plane07:0', 'Plane08:0', 'Plane09:0'], check=True)
+    subprocess.run([str(T / 'texswap'), str(tmp), str(tmp), 'textures\\dlc02\\effects\\GrowTenticle.dds', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_d.dds'], check=True)
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import spellmenu as SM
+    book = SM.WORK / 'apocrypha_book.nif'
+    subprocess.run([str(T / 'nifdrop'), str(ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'tablet' / 'apocrypha_r.nif'), str(book), 'BookGlow', 'SpellCircle0', 'SpellCircle1'], check=True, capture_output=True)
+    subprocess.run([str(T / 'nifgraft'), str(tmp), str(book), str(tmp), '1', '0', '0', '0', '0'], check=True)
+    green = (0.45, 1.0, 0.45)
+    J = SM.Job()
+    J.card('Glow', SM.GLOW, 16, green, 0.3, flip=False, at=(0.0, -6, 10))
+    J.card('TipGlow', SM.GLOW, 11, green, 0.22, flip=False, at=(0.0, -6, 24))
+    job = [f'out {out}', f'base {tmp}'] + J.L
+    (SM.WORK / 'apocrypha_sky.job').write_text('\n'.join(job) + '\n')
+    subprocess.run([str(T / 'fxwrite'), str(SM.WORK / 'apocrypha_sky.job')], check=True)
+    print('apocrypha ->', out)
+
 if __name__ == '__main__':
     names = sys.argv[1:] or list(MATS) + ['giantclub', 'sweetroll', 'eggsac']
     for nm in names:
-        {'giantclub': giantclub, 'sweetroll': sweetroll, 'eggsac': eggsac}.get(nm, lambda: material(nm))()
+        {'giantclub': giantclub, 'sweetroll': sweetroll, 'eggsac': eggsac, 'apocrypha': apocrypha_tentacles}.get(nm, lambda: material(nm))()

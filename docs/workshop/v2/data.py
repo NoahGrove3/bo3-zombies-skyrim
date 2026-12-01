@@ -14,7 +14,7 @@ import json, pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 
-INSTALLED = {'sha': 'f12f3cc', 'date': '2026-11-30', 'label': 'The Tab menu\'s signs at 4K and 60 fps; Skyrim\'s own sweet roll and spider egg sac; the Egg Sac\'s moves in ice and the Gravebell\'s in gold; three cut from the Tablet; the Tester\'s Kit\'s own page; every spell its own animated model at 60 fps',
+INSTALLED = {'sha': '5c40f43', 'date': '2026-11-30', 'label': 'Every spell model real 3D; the touch spells\' flame out of the orb; the Tab signs centred; the sweet roll\'s icing dollop; the spider egg sharp at 4K; Hermaeus Mora\'s own tentacles out of the Grasp of Apocrypha',
             'extra': 'With Skyrim\'s own 4K materials and the giant\'s club built from your install (kept by the installer)'}
 
 # ------------------------------------------------------------------------------------------------ the systems (categories)
@@ -1984,10 +1984,10 @@ U('ui_mag3', st='ready', what='Your notes: the spell\'s model in the Magic menu 
 U('ui_inv3', st='ready', what='Your notes: the item\'s model turned about its own middle, so it stays centred in the box under its card, and one of our weapons wearing its look at the tier it\'s at. (Nov 30: the workshop\'s Inventory shows it so - Soulrender, Legendary, in the look you picked, turning in the middle of the box.)',
   how='Open the Inventory on one of our weapons with a look.', look='The weapon turning in the middle of the box, its look moving on it.', since=NB18)
 U('tb_skyclutter', what='Your notes: the Sweetroll of the Damned is Skyrim\'s own sweet roll with our lit fuse set in its middle, its sparks still spitting - and (Nov 30, your pick) a swirl of the roll\'s own icing piped round the fuse, covering the hole; the Frostbite Egg Sac is Skyrim\'s own frostbite spider egg sac, the size of a baseball in your palm, its 4K sheet grown from Skyrim\'s small one (a cluster of glossy egg-beads with webbing over them, in its own colours) so it\'s sharp up close. Both from your install, on your PC only.', since=NB18)
-F('tb_apotent', 'tablet', 'The Grasp of Apocrypha\'s tentacles: Hermaeus Mora\'s own', 'building', 'Your note and pick: the tentacles rising out of the book real 3D and seen from every side - Hermaeus Mora\'s own tentacles from Dragonborn in your install, with a magical glow. Needs your PC linked to this chat to take them from your Skyrim (your PC only).', since=NB18)
+F('tb_apotent', 'tablet', 'The Grasp of Apocrypha\'s tentacles: Hermaeus Mora\'s own', 'ready', 'Your note and pick: in the Magic menu the book has Hermaeus Mora\'s own tentacles from Dragonborn (the Black Books\' - three real, skinned 3D tentacles) rising out of its pages, seen from every side as it turns, writhing in their own loop (made to play by itself, as nothing starts a menu model\'s animation), their skin grown to a 1024 x 4096 sheet with wet fibres and a violet sheen, green veins glowing in them, a green glow round the book and at their tips. From your install, on your PC only.', how='Open the Magic menu on the Grasp of Apocrypha; turn it, and watch the tentacles for a few seconds.', look='Three dark tentacles rising out of the open book, moving, green veins lit in them. If they stand still, tell me - their loop is the one thing I can\'t check from here.', since=NB18)
 DECIDED += [
     dict(when='2026-11-30', sys='spells', q='The spell models in 3D, turning 360: how?', pick='Real 3D shapes', where='chat', done='Built in 5c40f43.'),
-    dict(when='2026-11-30', sys='tablet', q='The Grasp of Apocrypha\'s tentacles in 3D: whose?', pick='Skyrim\'s own (Dragonborn)', where='chat', done='Next, once your PC is linked.'),
+    dict(when='2026-11-30', sys='tablet', q='The Grasp of Apocrypha\'s tentacles in 3D: whose?', pick='Skyrim\'s own (Dragonborn)', where='chat', done='Built from your install, on your PC (Nov 30 night).'),
     dict(when='2026-11-30', sys='tablet', q='What covers the hole in the sweet roll under the fuse?', pick='An icing dollop', where='chat', done='Built in 5c40f43 (your PC).'),
 ]
 LATEST = dict(build=NB18, when='Nov 30, morning', title='Your notes: every spell model real 3D; icing round the fuse; a sharp spider egg', changes=[
@@ -1996,6 +1996,7 @@ LATEST = dict(build=NB18, when='Nov 30, morning', title='Your notes: every spell
     'The Tab signs centred on their gold medallions.',
     'The sweet roll\'s hole covered with a dollop of its own icing round the fuse; the spider egg sac sharp at 4K (on your PC).',
     'The workshop\'s Magic and Inventory menus: the real models, turning, filling the box with no square behind them.',
+    'The Grasp of Apocrypha: Hermaeus Mora\'s own tentacles rising out of the book in 3D, writhing, green veins glowing (your PC).',
 ])
 
 def main():

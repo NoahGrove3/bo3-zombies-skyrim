@@ -184,7 +184,8 @@ def shared():
 
 def export_model(key, rel):
     """a model alone, no art of ours on it (the Wyrmspine Javelin in flight, for its bounce's preview)"""
-    path = ROOT / 'assets' / 'fx' / 'Meshes' / rel.replace('\\', '/')
+    path = SKYMAT / 'Meshes' / rel.replace('\\', '/')   # (his PC's own version first, as the game has it)
+    if not path.exists(): path = ROOT / 'assets' / 'fx' / 'Meshes' / rel.replace('\\', '/')
     model = read_model(path)
     allp = np.concatenate([np.array(s['v']) for s in model])
     lo, hi = allp.min(0) - 1, allp.max(0) + 1
