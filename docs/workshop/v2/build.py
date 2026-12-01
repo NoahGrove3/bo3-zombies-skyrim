@@ -3,7 +3,15 @@ index.html + its CSS and scripts in one page, data.json inlined; the 3D models i
 (live/ - built from Noah's own install by tools/preview/export_live.py, never committed)."""
 import json, pathlib, shutil, sys
 HERE = pathlib.Path(__file__).resolve().parent
-LIVE = pathlib.Path('/tmp/claude-0/-home-claude/0ec68033-d637-57d9-8f95-48d7c09e98c8/scratchpad/build12/site/live')
+_SP = pathlib.Path('/tmp/claude-0/-home-claude/0ec68033-d637-57d9-8f95-48d7c09e98c8/scratchpad')
+LIVE = next((p for p in (_SP / 'build12/site/live', _SP / 'build15/site/live') if (p / 'zom_skel.json').exists()), _SP / 'build12/site/live')   # (Dec 1: build12 was cleared for disk; build15 holds the same files)
+
+
+def cp(a, b):
+    """copy, unless it's the very file already there (building into the site LIVE is read from)"""
+    b = pathlib.Path(b); b = b / pathlib.Path(a).name if b.is_dir() else b
+    if pathlib.Path(a).resolve() != b.resolve(): shutil.copy(a, b)
+
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 data = json.loads((HERE / 'data.json').read_text())
 page = (HERE / 'index.html').read_text()
@@ -21,7 +29,7 @@ FRESH = HERE.parent.parent.parent / 'build' / 'preview' / 'live'   # (re-exporte
 texs = set()
 for k in keys:
     srcj = FRESH / f'{k}.json' if (FRESH / f'{k}.json').exists() else LIVE / f'{k}.json'
-    shutil.copy(srcj, out / 'live' / f'{k}.json')
+    cp(srcj, out / 'live' / f'{k}.json')
     d = json.loads(srcj.read_text())
     for look in d['looks'].values():
         for s in look:
@@ -30,46 +38,48 @@ for k in keys:
         if s.get('map') and not s['map'].startswith('data:'): texs.add('MAP:' + s['map'])
 (out / 'live' / 'tex').mkdir(exist_ok=True)
 # (Nov 29: the spells' Magic menu models - their flipbooks small, tools/spellmenu.py doc)
-shutil.copy(FRESH / 'spellmenu.jpg', out / 'live' / 'spellmenu.jpg')
-shutil.copy(FRESH / 'tabicons.webp', out / 'live' / 'tabicons.webp')   # (Nov 30: the Tab menu's four signs, tools/tabicons.py)
-shutil.copy(FRESH / 'spell_apocrypha.json', out / 'live' / 'spell_apocrypha.json')   # (Nov 30: the Grasp of Apocrypha's model with Hermaeus Mora's own tentacles, as his PC has it; its old tentacle sheet gone - the artifact holds at most 512 files)
+cp(FRESH / 'spellmenu.jpg', out / 'live' / 'spellmenu.jpg')
+cp(FRESH / 'tabicons.webp', out / 'live' / 'tabicons.webp')   # (Nov 30: the Tab menu's four signs, tools/tabicons.py)
+cp(FRESH / 'spell_apocrypha.json', out / 'live' / 'spell_apocrypha.json')   # (Nov 30: the Grasp of Apocrypha's model with Hermaeus Mora's own tentacles, as his PC has it; its old tentacle sheet gone - the artifact holds at most 512 files)
 # the game's own attack animations for the Movesets (tools/hkx/anim_export.py, from Noah's install - never committed)
 (out / 'live' / 'anim').mkdir(exist_ok=True)
 for a in data.get('animsets', []):
-    for c in a['clips']: shutil.copy(FRESH / 'anim' / f"{c['id']}.json", out / 'live' / 'anim' / f"{c['id']}.json")
+    for c in a['clips']: cp(FRESH / 'anim' / f"{c['id']}.json", out / 'live' / 'anim' / f"{c['id']}.json")
 # the night's dead and you (Mihail's zombies, the Nord in each class set - tools/zombiepreview.py, playerpreview.py): bodies, skeletons, their textures
 for k in ['zom_skel', 'plr_skel'] + ['zom_' + z for z in ('mangled', 'foul', 'putrid')] + ['plr_' + c for c in ('alchemist', 'summoner', 'destruction', 'spellsword')]:
-    shutil.copy(LIVE / f'{k}.json', out / 'live' / f'{k}.json')
+    cp(LIVE / f'{k}.json', out / 'live' / f'{k}.json')
     d = json.loads((LIVE / f'{k}.json').read_text())
     for sh in d.get('shapes', []):
         for f in ('map', 'nrm'):
             if sh.get(f):
                 ext = sh.get('ext', 'jpg') if f == 'map' else 'jpg'
                 src = LIVE / 'tex' / f"{sh[f]}.{ext}"
-                if src.exists(): shutil.copy(src, out / 'live' / 'tex' / src.name)
+                if src.exists(): cp(src, out / 'live' / 'tex' / src.name)
                 else: print('missing body tex', src.name)
 maps = []
 for t in texs:
     if t.startswith('MAP:'): maps.append(t[4:]); continue
     srct = FRESH / 'tex' / f'{t}.png' if (FRESH / 'tex' / f'{t}.png').exists() else LIVE / 'tex' / f'{t}.png'
-    shutil.copy(srct, out / 'live' / 'tex' / f'{t}.png')
+    cp(srct, out / 'live' / 'tex' / f'{t}.png')
 for m in maps:   # (a model's own texture, at the path its json names, relative to the page)
     src = LIVE.parent / m; dst = out / m; dst.parent.mkdir(parents=True, exist_ok=True)
-    if src.exists(): shutil.copy(src, dst)
+    if src.exists(): cp(src, dst)
     else: print('missing map', m)
 # (the element kits are the Curse's own 3D effects now - vfx.js - drawn live; no effect files to copy)
 # the sounds the kits offer
 (out / 'snd').mkdir(exist_ok=True)
 for k in data['kits']:
     for s in k['sounds']:
-        for o in s['opts']: shutil.copy(LIVE.parent / 'snd' / o['mp3'], out / 'snd' / o['mp3'])
+        for o in s['opts']: cp(LIVE.parent / 'snd' / o['mp3'], out / 'snd' / o['mp3'])
+# (every take of every sound, one preview per folder - tools/sfx_process.py, build/sfx/prev, never committed: uploaded as the artifact's
+# assets, sfxblobs.json, so they aren't among its 512 files)
 (out / 'art').mkdir(exist_ok=True)
-for f in (pathlib.Path(LIVE.parent.parent.parent) / 'uiart').glob('*'): shutil.copy(f, out / 'art' / f.name)
+for f in (pathlib.Path(LIVE.parent.parent.parent) / 'uiart').glob('*'): cp(f, out / 'art' / f.name)
 # the real stills behind the in-game UI previews (Noah's own clips, our old HUD painted out - never committed)
 (out / 'frames').mkdir(exist_ok=True)
-for f in (pathlib.Path(LIVE.parent.parent.parent) / 'uiframes').glob('*.jpg'): shutil.copy(f, out / 'frames' / f.name)
+for f in (pathlib.Path(LIVE.parent.parent.parent) / 'uiframes').glob('*.jpg'): cp(f, out / 'frames' / f.name)
 for c in data.get('clips', []):
     src = HERE / 'clips' / pathlib.Path(c['file']).name
-    (out / 'clips').mkdir(exist_ok=True); shutil.copy(src, out / 'clips' / src.name)
+    (out / 'clips').mkdir(exist_ok=True); cp(src, out / 'clips' / src.name)
 n = sum(1 for _ in out.rglob('*') if _.is_file())
 print('site:', out, n, 'files', round(sum(f.stat().st_size for f in out.rglob('*') if f.is_file()) / 1e6, 1), 'MB; page', round((out / 'index.html').stat().st_size / 1e3), 'KB')

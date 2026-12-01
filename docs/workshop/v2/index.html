@@ -257,6 +257,19 @@ textarea:focus { outline: 2px solid var(--ember); outline-offset: 1px; }
 .snd .play { cursor: pointer; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); background: var(--panel2); color: var(--ember); font-size: 12px; }
 .snd .play:hover { border-color: var(--ember); }
 .snd .btn { padding: 6px 10px; font-size: 12px; }
+/* the Sounds tab: each take, play and Use / Redo */
+.btn.sm { padding: 5px 9px; font-size: 12px; }
+.sfxtakes { display: grid; gap: 6px; }
+.sfxtake { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); min-width: 0; }
+.sfxtake.use { border-color: var(--green); } .sfxtake.redo { border-color: var(--red); }
+.sfxtake .tk { min-width: 0; font-size: 14px; } .sfxtake .tk small { margin-left: 8px; color: var(--faint); font-size: 12px; }
+.sfxtake .btn { padding: 6px 10px; font-size: 12px; }
+.sfxtake textarea, .sfxtake .saved { grid-column: 1 / -1; } .sfxtake .saved:empty { display: none; }
+.sfxtake .play { cursor: pointer; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); background: var(--panel); color: var(--ember); font-size: 12px; }
+.sfxtake .play:hover, .sfxtake .play.on { border-color: var(--ember); }
+.item.sfx details.pr summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.item.sfx .sfxp { margin: 6px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }
+@media (max-width: 520px) { .sfxtake { grid-template-columns: auto 1fr; } .sfxtake .marks { grid-column: 1 / -1; } }
 .tnew { border-top: 3px solid var(--c); }
 .tnhead { padding: 10px 14px 0; display: flex; align-items: center; }
 .tnew p b { color: var(--fg); font-weight: 600; }

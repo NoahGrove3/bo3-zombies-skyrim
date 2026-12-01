@@ -1,5 +1,25 @@
 [
  {
+  "build": "Your messages, Dec 1 - the sounds (built in the Sounds tab's previews)",
+  "date": "2026-12-01",
+  "notes": [
+   {
+    "when": "2026-12-01",
+    "where": "chat",
+    "note": "Are you able to do the rest for me? ... for other base skyrim sound effects not relating to our mod keep them the way they are. Give me previews to approve for each one before you put it in game.",
+    "choice": "",
+    "done": "Every sound you hadn't made yet made in ElevenLabs (all their takes, 746 in all), and your own 38 put with them: 784 takes of 480 sounds. Skyrim's own sounds that aren't the mod's are left as they are."
+   },
+   {
+    "when": "2026-12-01",
+    "where": "chat",
+    "note": "Trim and loop the sounds (the 03_Nights_and_Rounds ones went into 02_Main_Menu by mistake - their titles show where each goes).",
+    "choice": "",
+    "done": "Each take trimmed, the loops crossfaded end into start, all levelled; yours matched to their sounds by title (the Nights and Rounds ones included). Sounds tab: play each take, mark Use or Redo; none goes in the game until you've marked it Use."
+   }
+  ]
+ },
+ {
   "build": "Your doc notes, Nov 30 morning (built in 5c40f43)",
   "date": "2026-11-30",
   "notes": [

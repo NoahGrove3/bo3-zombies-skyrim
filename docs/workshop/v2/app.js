@@ -1404,45 +1404,120 @@ function paintHistory() {
 }
 
 // ================================================================ SOUNDS: (Noah, Dec 1: "write me a well engineered Eleven prompt for anything
-// that would need a sound effect in my entire mod and I will get them for you in their own folders") every sound as an ElevenLabs
-// prompt (tools/elevenlabs_sfx.py), in the folders he saves them into, each with its settings, a copy button and a tick when it's got
+// that would need a sound effect in my entire mod"; then "Give me previews to approve for each one before you put it in game") every
+// sound (tools/elevenlabs_sfx.py), each take of it - his own and the ElevenLabs ones - trimmed, looped and levelled
+// (tools/sfx_process.py), to play here and mark Use or Redo. Nothing goes in the game until he has.
+const SFX = { ctx: null, bufs: {}, marks: {}, cur: null, btn: null };
+async function sfxBuf(fid) {
+  const P = D.sfxprev[fid];
+  if (!SFX.bufs[fid]) SFX.bufs[fid] = (async () => {
+    let r = null; try { r = await fetch(P.sprite); } catch (e) { r = null; }
+    if (!r || !r.ok) r = await fetch(P.local);   // (opened from the files, not the artifact)
+    const ab = await r.arrayBuffer();
+    const b = await SFX.ctx.decodeAudioData(ab);
+    // (the sprite starts with one click: every take is counted from it, so the mp3's own delay can't shift them)
+    const d = b.getChannelData(0), n = Math.min(d.length, Math.round(b.sampleRate * 0.6)); let k = 0, m = 0;
+    for (let i = 0; i < n; i++) { const v = Math.abs(d[i]); if (v > m) { m = v; k = i; } }
+    SFX.marks[fid] = k / b.sampleRate; return b;
+  })();
+  return SFX.bufs[fid];
+}
+function sfxStop() {
+  if (SFX.cur) { try { SFX.cur.stop(); } catch (e) { } SFX.cur = null; }
+  if (SFX.btn) { SFX.btn.classList.remove('on'); SFX.btn.innerHTML = '&#9654;'; SFX.btn.setAttribute('aria-label', SFX.btn.dataset.lbl); SFX.btn = null; }
+}
+async function sfxPlay(btn, fid, t) {
+  const same = SFX.btn === btn; sfxStop(); if (same) return;
+  try { SFX.ctx = SFX.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (SFX.ctx.state === 'suspended') await SFX.ctx.resume(); } catch (e) { return; }
+  btn.classList.add('on'); btn.innerHTML = '&#8230;'; SFX.btn = btn;
+  let b; try { b = await sfxBuf(fid); } catch (e) { if (SFX.btn === btn) { sfxStop(); btn.title = 'That sound didn\'t load.'; } return; }
+  if (SFX.btn !== btn) return;
+  const at = SFX.marks[fid] + t.t, src = SFX.ctx.createBufferSource(), g = SFX.ctx.createGain(); g.gain.value = 0.9;
+  src.buffer = b; src.connect(g).connect(SFX.ctx.destination);
+  btn.innerHTML = '&#9632;'; btn.setAttribute('aria-label', 'Stop');
+  if (t.loop) { src.loop = true; src.loopStart = at; src.loopEnd = at + t.len; src.start(0, at); }
+  else { src.start(0, at, t.len); src.onended = () => { if (SFX.cur === src) sfxStop(); }; }
+  SFX.cur = src;
+}
 function drawSounds() {
-  const el = $('section[data-s="sounds"]'), S = D.sfx || { folders: [] };
+  const el = $('section[data-s="sounds"]'), S = D.sfx || { folders: [] }, P = D.sfxprev || {};
   const sid = (f, i) => (f.id + '__' + i.file).replace(/\//g, '__');
-  const got = (f, i) => !!(DB.get('sfxgot', sid(f, i)) || {}).got;
-  el.innerHTML = `<h2 class="sec">Sounds to get</h2>
-<p class="lead">Every sound the mod needs, as an ElevenLabs prompt: ${S.count} sounds, ${S.files} files with the extra takes. Get them in any order; tick each when it's in its folder and I'll build them in.</p>
-<p class="hint">Every prompt is <b>Skyrim's body with BO3's punch</b> (your picks, Dec 1): Skyrim's materials and magic, the Thu'um and Nordic war drums, the crypts' dusty air - mixed hard like Black Ops 3 Zombies, with its round-change bell stingers, the wonder weapons' whine, an Element 115-style occult crackle under the magic and ghoulish gore on the kills. Each prompt describes its own sound first, then up to three of those layers.</p>
-<div class="latest"><span class="lbl">How to get each one</span><ul>
-<li>In ElevenLabs, open <b>Sound Effects</b> and paste the prompt (<b>Copy</b> copies it).</li>
-<li>Set <b>Duration</b> to the seconds shown, <b>Loop</b> on where it says Loop, and <b>Prompt influence</b> to the number shown.</li>
-<li>Download as <b>WAV</b> if it offers it (MP3 is fine too). Where it says <b>3 takes</b>, keep 3 different versions (generate again if you need more): the game picks one at random each time, so it never sounds repeated.</li>
-<li>Save each into its folder with the file name shown, inside one folder named <code>CoA ElevenLabs SFX</code> in your <b>Downloads</b>, so I can reach it. Several takes: <code>name_1.wav</code>, <code>name_2.wav</code>, ... Subfolders (like <code>fire/</code>) are folders inside the folder.</li>
-<li>Your picks shape them: the hit bursts and the element kill effects are in <b>12_Elements</b>; every weapon's calm living idle hum is its <code>idle_loop</code>.</li></ul></div>
-<div class="stats" id="sfxstats"></div><div id="sfxlist"></div>`;
-  const paint = () => {
-    let all = 0, have = 0;
-    $('#sfxlist').innerHTML = S.folders.map(f => {
-      const n = f.items.length, g = f.items.filter(i => got(f, i)).length; all += n; have += g;
-      return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="meta">${esc(f.name)} - ${g} of ${n} got. ${esc(f.about)}</span></summary><div class="body">${f.items.map(i => `<div class="item sfx${got(f, i) ? ' got' : ''}">
-<div class="ttl"><code>${esc(f.id)}/${esc(i.file)}${i.takes > 1 ? '_1..' + i.takes : ''}.wav</code><span class="pill st-idea">${i.secs} s</span>${i.loop ? '<span class="pill st-ready">Loop</span>' : ''}<span class="pill">influence ${i.infl}</span>${i.takes > 1 ? `<span class="pill">${i.takes} takes</span>` : ''}</div>
-<p class="muted" style="margin:4px 0">${esc(i.what)}</p>
-<p class="sfxp" style="margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);user-select:all">${esc(i.prompt)}</p>
-<div class="marks"><button class="btn neutral" data-sfxcopy="${esc(sid(f, i))}">Copy</button><button class="btn ${got(f, i) ? 'pass' : 'neutral'}" data-sfxgot="${esc(sid(f, i))}" aria-pressed="${got(f, i)}">${got(f, i) ? 'Got it' : 'Mark got'}</button><span class="saved"></span></div></div>`).join('')}</div></details>`;
-    }).join('');
-    $('#sfxstats').innerHTML = `<div class="stat green"><b>${have}</b><span>Got</span></div><div class="stat ember"><b>${all - have}</b><span>To get</span></div><div class="stat gold"><b>${S.folders.length}</b><span>Folders</span></div>`;
+  const tid = (f, i, t) => sid(f, i) + '#' + t.id;
+  const mark = (f, i, t) => DB.get('sfxok', tid(f, i, t)) || {};
+  const takesOf = (f, i) => ((P[f.id] || {}).takes || []).filter(t => t.file === i.file);
+  let show = 'all';
+  try { show = localStorage.getItem('sfxshow') || 'all'; } catch (e) { }
+  const state = (f, i) => { const ts = takesOf(f, i), v = ts.map(t => mark(f, i, t).v); return v.includes('redo') ? 'redo' : v.every(x => x) ? 'done' : 'open'; };
+  el.innerHTML = `<h2 class="sec">Sounds</h2>
+<p class="lead">Every sound the mod needs, each take ready to hear: ${S.count} sounds, ${Object.values(P).reduce((a, x) => a + x.takes.length, 0)} takes - yours and the ElevenLabs ones made for the rest. Mark each take <b>Use</b> or <b>Redo</b>. None of them goes in the game until you've marked it Use.</p>
+<div class="latest"><span class="lbl">What's been done to each take</span><ul>
+<li><b>Trimmed</b>: the silence before it cut and its tail ended where it fades out, with a short fade so nothing clicks.</li>
+<li><b>Looped</b> (the ones marked Loop): its end crossfaded into its start so it plays round with no seam. Play keeps it going until you press stop.</li>
+<li><b>Levelled</b>: menus and the HUD quieter, ambience and loops quieter still, everything else at one punchy level, so no take is louder than it should be.</li>
+<li>Where a sound has several takes, the game picks one at random each time: mark Use on every take you're happy with.</li>
+<li>Skyrim's own sounds that aren't part of the mod stay as they are.</li></ul></div>
+<div class="stats" id="sfxstats"></div>
+<div class="chips" id="sfxshow" role="group" aria-label="Show">${[['all', 'All'], ['open', 'Not decided'], ['redo', 'Redo'], ['done', 'Decided']].map(([k, n]) => `<button class="chip" data-show="${k}" aria-pressed="${k === show}">${n}</button>`).join('')}</div>
+<div id="sfxlist"></div>`;
+  const takeRow = (f, i, t) => {
+    const m = mark(f, i, t), lbl = `Play ${i.file} take ${t.n}`;
+    return `<div class="sfxtake${m.v ? ' ' + m.v : ''}"><button class="play" data-play="${esc(f.id)}" data-tf="${esc(i.file)}" data-tid="${esc(t.id)}" data-lbl="${esc(lbl)}" aria-label="${esc(lbl)}">&#9654;</button>
+<span class="tk">Take ${t.n}${t.who === 'his' ? ' <span class="pill st-ready">yours</span>' : ''}${t.loop ? ' <span class="pill">loop</span>' : ''}${t.quiet ? ' <span class="pill st-failed">nearly silent</span>' : ''}<small>${t.len.toFixed(2)} s</small></span>
+<span class="marks"><button class="btn pass" data-ok="use" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'use'}">Use</button><button class="btn fail" data-ok="redo" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'redo'}">Redo</button></span>
+${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placeholder="What should be different? (optional)" aria-label="What to change in take ${t.n}">${esc(m.note || '')}</textarea>` : ''}<span class="saved"></span></div>`;
   };
-  const find = id => { for (const f of S.folders) for (const i of f.items) if (sid(f, i) === id) return i; return null; };
-  const open = new Set();
-  el.addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('details[data-sf]'); if (d) d.open ? open.add(d.dataset.sf) : open.delete(d.dataset.sf); }, true);
-  const repaint = () => { paint(); open.forEach(id => { const d = $(`details[data-sf="${id}"]`); if (d) d.open = true; }); };
+  const paint = () => {
+    let n = 0, use = 0, redo = 0, open = 0;
+    const html = S.folders.map(f => {
+      const its = f.items.filter(i => { const s = state(f, i); n++; if (s === 'open') open++; return show === 'all' || s === show; });
+      let fu = 0, ft = 0;
+      f.items.forEach(i => takesOf(f, i).forEach(t => { ft++; const v = mark(f, i, t).v; if (v === 'use') { fu++; use++; } if (v === 'redo') redo++; }));
+      if (!its.length) return '';
+      return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="meta">${esc(f.name)} - ${fu} of ${ft} takes marked Use. ${esc(f.about)}</span></summary><div class="body">${its.map(i => `<div class="item sfx ${state(f, i)}">
+<div class="ttl"><code>${esc(i.file)}</code>${i.loop ? '<span class="pill st-ready">Loop</span>' : ''}${takesOf(f, i).length > 1 ? `<button class="btn sm" data-allk="${esc(sid(f, i))}">Use all takes</button>` : ''}</div>
+<p class="muted" style="margin:4px 0">${esc(i.what)}</p>
+<div class="sfxtakes">${takesOf(f, i).map(t => takeRow(f, i, t)).join('')}</div>
+<details class="pr"><summary>Prompt</summary><p class="sfxp">${esc(i.prompt)}</p></details></div>`).join('')}</div></details>`;
+    }).join('');
+    $('#sfxlist').innerHTML = html || '<p class="muted">Nothing here.</p>';
+    $('#sfxstats').innerHTML = `<div class="stat green"><b>${use}</b><span>Takes to use</span></div><div class="stat ember"><b>${redo}</b><span>Takes to redo</span></div><div class="stat gold"><b>${open}</b><span>Sounds not decided</span></div><div class="stat"><b>${n}</b><span>Sounds</span></div>`;
+  };
+  const find = id => { for (const f of S.folders) for (const i of f.items) if (sid(f, i) === id) return [f, i]; return []; };
+  const opened = new Set();
+  el.addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('details[data-sf]'); if (d && e.target === d) d.open ? opened.add(d.dataset.sf) : opened.delete(d.dataset.sf); }, true);
+  const repaint = () => {
+    const a = document.activeElement, ta = a && a.dataset && a.dataset.redo; if (ta) return;   // (not while he's typing a note)
+    const was = SFX.btn && [SFX.btn.dataset.play, SFX.btn.dataset.tf, SFX.btn.dataset.tid]; paint();
+    opened.forEach(id => { const d = $(`details[data-sf="${id}"]`); if (d) d.open = true; });
+    if (was) {   // (a take still playing keeps playing: its new button shows it)
+      const b = $$('button[data-play]', el).find(x => x.dataset.play === was[0] && x.dataset.tf === was[1] && x.dataset.tid === was[2]);
+      if (b && SFX.cur) { SFX.btn = b; b.classList.add('on'); b.innerHTML = '&#9632;'; b.setAttribute('aria-label', 'Stop'); } else sfxStop();
+    }
+  };
   el.addEventListener('click', async e => {
-    const c = e.target.closest('button[data-sfxcopy]');
-    if (c) { const i = find(c.dataset.sfxcopy); try { await navigator.clipboard.writeText(i.prompt); c.textContent = 'Copied'; } catch (er) { const p = c.closest('.item').querySelector('.sfxp'); const r = document.createRange(); r.selectNodeContents(p); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); c.textContent = 'Selected - copy it'; } setTimeout(() => c.textContent = 'Copy', 1500); return; }
-    const g = e.target.closest('button[data-sfxgot]');
-    if (g) { const id = g.dataset.sfxgot, now = !(DB.get('sfxgot', id) || {}).got, msg = g.parentElement.querySelector('.saved'); try { await DB.set('sfxgot', id, { got: now }); } catch (er) { savedMsg(msg, er); } repaint(); }
+    const sh = e.target.closest('button[data-show]');
+    if (sh) { show = sh.dataset.show; try { localStorage.setItem('sfxshow', show); } catch (er) { } $$('#sfxshow .chip').forEach(x => x.setAttribute('aria-pressed', String(x === sh))); repaint(); return; }
+    const pl = e.target.closest('button[data-play]');
+    if (pl) { const t = (P[pl.dataset.play].takes || []).find(x => x.file === pl.dataset.tf && x.id === pl.dataset.tid); if (t) sfxPlay(pl, pl.dataset.play, t); return; }
+    const ok = e.target.closest('button[data-ok]');
+    if (ok) {
+      const k = ok.dataset.k, cur = DB.get('sfxok', k) || {}, v = cur.v === ok.dataset.ok ? null : ok.dataset.ok, msg = ok.closest('.sfxtake').querySelector('.saved');
+      try { await DB.set('sfxok', k, { v, note: v === 'redo' ? (cur.note || '') : '' }); } catch (er) { savedMsg(msg, er); }
+      repaint(); return;
+    }
+    const all = e.target.closest('button[data-allk]');
+    if (all) {
+      const [f, i] = find(all.dataset.allk); if (!f) return;
+      for (const t of takesOf(f, i)) { try { await DB.set('sfxok', tid(f, i, t), { v: 'use', note: '' }); } catch (er) { savedMsg(all.parentElement.querySelector('.saved'), er); break; } }
+      repaint();
+    }
   });
-  DB.watch('sfxgot', repaint);
+  el.addEventListener('change', async e => {
+    const ta = e.target.closest('textarea[data-redo]'); if (!ta) return;
+    const msg = ta.parentElement.querySelector('.saved');
+    try { await DB.set('sfxok', ta.dataset.redo, { v: 'redo', note: ta.value.trim() }); savedMsg(msg); } catch (er) { savedMsg(msg, er); }
+  });
+  DB.watch('sfxok', repaint);
   paint();
 }
 const DRAW = { now: drawNow, systems: drawSystems, weapons: drawWeapons, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory };

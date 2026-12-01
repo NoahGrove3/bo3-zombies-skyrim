@@ -54,6 +54,9 @@ def s(file, what, prompt, secs, tail=DRY, loop=False, infl=0.5, takes=1, lay=Non
     L = (list(add) + [a for a in base if a not in add])[:3]      # (its own picks first; three layers at most, so the sound stays clear)
     prompt = prompt.strip(); prompt = prompt[0].upper() + prompt[1:]
     p = ' '.join([prompt] + L + ([tail] if tail else []))
+    if len(p) > 450 and tail == DRY:                              # (ElevenLabs refuses prompts over 450 characters: the short tail)
+        p = ' '.join([prompt] + L + ['Dry, no music, no voices.'])
+    assert len(p) <= 450, (file, len(p))
     cur['items'].append({'file': file, 'what': what, 'prompt': p, 'secs': secs, 'loop': loop, 'infl': infl, 'takes': takes})
 
 

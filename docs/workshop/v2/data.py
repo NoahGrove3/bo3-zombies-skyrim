@@ -1906,6 +1906,8 @@ WAITING = [
     dict(tab='weapons', sub='tablet', where='Weapons > Tablet lineup', what='The Tablet weapons as they are now', about='Skyrim\'s own materials and the giant\'s own club on your PC; the rest remade photo-real.'),
     dict(tab='now', sub='decisions', where='Now > Decisions', what='The animation test', about='Draw a bow in first person and jump - tell me if the jump is slow and smooth.'),
 ]
+# (Dec 1: "Give me previews to approve for each one before you put it in game")
+WAITING.insert(0, dict(tab='sounds', where='Sounds', what='Every sound, take by take', about='784 takes of 480 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have.'))
 DECIDED += [
     dict(when='2026-11-29', sys='classes', q='How unique should each spell\'s Magic menu model be?', pick='One per ladder, growing each rung', where='chat', done='Built in 4d3424a.'),
     dict(when='2026-11-29', sys='classes', q='The other mods\' and Skyrim\'s spells: ours, or keep theirs?', pick='Ours on every spell', where='chat', done='Built in 4d3424a.'),
@@ -2045,6 +2047,9 @@ def main():
     data['tablooks'] = TAB_LOOKS
     data['spellmodels'] = json.loads((HERE / 'spellmodels.json').read_text())   # (Nov 29: every spell's Magic menu model - tools/spellmenu.py)
     data['sfx'] = json.loads((HERE / 'sfx.json').read_text())   # (Dec 1: every sound as an ElevenLabs prompt - tools/elevenlabs_sfx.py)
+    data['sfxprev'] = json.loads((HERE / 'sfxprev.json').read_text())   # (Dec 1: each take, trimmed, looped and levelled, where it sits in its folder's preview - tools/sfx_process.py)
+    _blobs = json.loads((HERE / 'sfxblobs.json').read_text())   # (the previews are the artifact's stored assets, outside its 512 files: their urls)
+    for fid, p in data['sfxprev'].items(): p['local'] = p['sprite']; p['sprite'] = _blobs[fid[:2]]
     data['mods'] = json.loads((HERE / 'mods.json').read_text())   # (Nov 28: every mod, used or not, for his ticks)
     for k in ('modstack', 'nexus', 'modnow'):
         data[k] = json.loads((ROOT / 'docs' / 'workshop' / f'{k}.json').read_text())
