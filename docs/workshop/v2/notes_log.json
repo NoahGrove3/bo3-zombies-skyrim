@@ -16,6 +16,27 @@
     "note": "Trim and loop the sounds (the 03_Nights_and_Rounds ones went into 02_Main_Menu by mistake - their titles show where each goes).",
     "choice": "",
     "done": "Each take trimmed, the loops crossfaded end into start, all levelled; yours matched to their sounds by title (the Nights and Rounds ones included). Sounds tab: play each take, mark Use or Redo; none goes in the game until you've marked it Use."
+   },
+   {
+    "when": "2026-12-01 12:24",
+    "where": "chat",
+    "note": "I can't hear the audio on my phone for some reason",
+    "choice": "",
+    "done": "The page asks the phone for playback (an iPhone's silent switch had muted it) and starts the sound in the tap itself."
+   },
+   {
+    "when": "2026-12-01 13:17",
+    "where": "chat",
+    "note": "When I click play on a sound it starts playing a bunch of different ones instead of the sound for that specific action. But I can hear them now",
+    "choice": "",
+    "done": "Each play is only its own take: the phone's fallback stays silent until it's at the take and stops when it ends."
+   },
+   {
+    "when": "2026-12-01 15:15",
+    "where": "chat",
+    "note": "The workshop is not saving my selections or notes in the sound tab. I also can only listen to one sound at a time and have to close the workshop and open to hear another one this is when I use my phone.",
+    "choice": "",
+    "done": "Use, Redo and notes save now (each take's id had a character the database refuses), each take says whether it saved; sounds play one after another on the iPhone without reopening."
    }
   ]
  },
