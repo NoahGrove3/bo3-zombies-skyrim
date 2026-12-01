@@ -2,6 +2,8 @@
 get them for you in their own folders") every sound the mod needs, as an ElevenLabs Sound Effects prompt, grouped in the folders he
 saves them into - written to docs/workshop/v2/sfx.json for the workshop's Sounds tab.
 
+(Dec 1, his picks: Skyrim body, BO3 punch, with every signature of both - see PUNCH ... CRYPT below.)
+
 How each prompt is built (what ElevenLabs' sound model answers best):
   - one sound event per prompt, named the way a sound designer would (source, action, material), then its shape in time (attack,
     body, tail) and its tone (pitch, weight, texture), then the perspective: world sounds dry and close (the game places them in
@@ -17,25 +19,41 @@ import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs' / 'workshop' / 'v2' / 'sfx.json'
 
-DRY = 'Dry, close-miked, no reverb, no music, no voices.'
+DRY = 'Dry and close, no reverb, no music, no voices.'
 CLEAN = 'Clean and centred, no music, no voices.'
 STING = 'Cinematic, short natural tail, no melody, no voices.'
-LOOPN = 'Steady and even, seamless loop, no music, no voices.'
+LOOPN = 'Seamless even loop, no music, no voices.'
 
-F = []          # folders: {'id', 'name', 'about', 'items': [...]}
+# (Noah, Dec 1: "The sounds need to sound like bo3 and skyrim combined in the best way possible"; his picks: Skyrim body, BO3 punch -
+# and every signature of both) the layers each prompt is given after its own description: Skyrim's materials, magic, Thu'um and
+# crypts in the body; Black Ops 3 Zombies' mix, round-change stingers, wonder-weapon whine, Element 115 crackle and ghoulish gore on top
+PUNCH = 'Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail.'
+NORDIC = 'Nordic forged steel, leather and bone.'
+MAGIC = 'Skyrim-style magic with a faint eerie occult electric crackle beneath.'
+STINGER = 'A deep ominous bell toll over a heavy Nordic war drum.'
+WONDER = 'An otherworldly rising whine and buzzing hum into a heavy discharge.'
+GHOUL = 'Gnarly ghoulish flesh and gore.'
+EPIC = 'Nordic war drums, an ancient horn, dragon-shout force.'
+CRYPT = 'Dusty, hollow ancient-crypt air.'
+
+F = []          # folders: {'id', 'name', 'about', 'lay', 'items': [...]}
 cur = None
 
 
-def folder(fid, name, about):
+def folder(fid, name, about, lay=()):
+    """a folder, and the layers every sound in it gets (Skyrim body, BO3 punch - in the proportions that folder wants)"""
     global cur
-    cur = {'id': fid, 'name': name, 'about': about, 'items': []}
+    cur = {'id': fid, 'name': name, 'about': about, 'lay': list(lay), 'items': []}
     F.append(cur)
 
 
-def s(file, what, prompt, secs, tail=DRY, loop=False, infl=0.5, takes=1):
-    """one sound: its file name (saved as <file>.wav, or <file>_1.wav, _2... for several takes), what it is for, the prompt"""
-    p = prompt.strip()
-    if tail: p = p + ' ' + tail
+def s(file, what, prompt, secs, tail=DRY, loop=False, infl=0.5, takes=1, lay=None, add=()):
+    """one sound: its file name (saved as <file>.wav, or <file>_1.wav, _2... for several takes), what it is for, the prompt - its
+    own description first (what ElevenLabs weighs most), then its layers, then its perspective"""
+    base = list(cur['lay'] if lay is None else lay)
+    L = (list(add) + [a for a in base if a not in add])[:3]      # (its own picks first; three layers at most, so the sound stays clear)
+    prompt = prompt.strip(); prompt = prompt[0].upper() + prompt[1:]
+    p = ' '.join([prompt] + L + ([tail] if tail else []))
     cur['items'].append({'file': file, 'what': what, 'prompt': p, 'secs': secs, 'loop': loop, 'infl': infl, 'takes': takes})
 
 
@@ -135,9 +153,9 @@ EL = {
 
 folder('12_Elements', 'The elements', 'The ten elements\' own sounds, used by every spell, weapon, flask and ability of that element: the cast, charge, '
        'flight, impact, explosion, burning ground, and (your picks) the hit burst on an enemy at each weapon hit and the element kill effect. '
-       'Save each element in its own folder inside this one (12_Elements/fire/...).')
+       'Save each element in its own folder inside this one (12_Elements/fire/...).', lay=(MAGIC, PUNCH))
 for el, e in EL.items():
-    pre = f'Dark fantasy game magic, {e["pal"]}. '
+    pre = f'Fantasy game magic, {e["pal"]}. '
     s(f'{el}/cast', f'{e["name"]}: a spell cast', pre + e['cast'] + '. Fast attack, about 0.8 seconds.', 0.8, takes=3)
     s(f'{el}/charge_loop', f'{e["name"]}: charging (loops while held)', pre + e['charge'] + '.', 3, tail=LOOPN, loop=True, infl=0.4)
     s(f'{el}/charge_full', f'{e["name"]}: full charge reached', pre + 'Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short.', 1.0)
@@ -146,12 +164,12 @@ for el, e in EL.items():
     s(f'{el}/impact', f'{e["name"]}: a bolt lands', pre + e['impact'] + '. About 1 second.', 1.0, takes=3)
     s(f'{el}/burst', f'{e["name"]}: a big explosion / area burst', pre + e['burst'] + '.', 2.5, takes=2)
     s(f'{el}/linger_loop', f'{e["name"]}: its ground effect (loops while it lasts)', pre + e['linger'] + '.', 4, tail=LOOPN, loop=True, infl=0.35)
-    s(f'{el}/hit_burst', f'{e["name"]}: the burst on an enemy at each weapon hit (your pick)', pre + e['hit'] + '. Very punchy, under half a second of body.', 0.6, takes=3)
-    s(f'{el}/kill', f'{e["name"]}: the kill effect - how an enemy dies to this element (your pick)', pre + e['kill'] + '.', 1.8, takes=2)
+    s(f'{el}/hit_burst', f'{e["name"]}: the burst on an enemy at each weapon hit (your pick)', pre + e['hit'] + '. Under half a second of body.', 0.6, takes=3, add=(GHOUL,))
+    s(f'{el}/kill', f'{e["name"]}: the kill effect - how an enemy dies to this element (your pick)', pre + e['kill'] + '.', 1.8, takes=2, add=(GHOUL,))
 
 # ======================================================================================== UI and the HUD
 folder('01_UI_and_HUD', 'UI and the HUD', 'The menus we draw in game (Tab ring, journal, inventory, Echo Altar menu) and the HUD\'s callouts.')
-UIP = 'Dark fantasy game interface sound, carved stone and ember-lit metal. '
+UIP = 'Fantasy game interface sound in carved stone and forged iron, crisp and rewarding like a zombies-shooter HUD. '
 s('ui_move', 'Moving between menu choices', UIP + 'A soft short stone tick with a faint ember crackle. Very short and subtle.', 0.3, tail=CLEAN, takes=3)
 s('ui_select', 'Choosing something', UIP + 'A firm stone clack with a warm metallic ring and a small ember flare. Short.', 0.5, tail=CLEAN)
 s('ui_back', 'Backing out / closing', UIP + 'A soft low stone slide and a muffled thud. Short.', 0.4, tail=CLEAN)
@@ -167,49 +185,49 @@ s('hitmarker', 'The hit marker (a hit on one of the dead)', 'Game hit-marker sou
 s('headshot', 'A head hit', 'Game headshot confirm: a sharp bony crack with a bright metallic ping, very satisfying and short.', 0.4, tail=CLEAN, takes=2)
 s('kill_confirm', 'A kill (under the body\'s own sound)', 'Game kill-confirm: a deep punchy thump with a short low ring, felt more than heard.', 0.4, tail=CLEAN)
 s('style_tag', 'A style callout pops (multi-kill and the like)', UIP + 'A punchy ember-flare whoosh and a bright stone clang. Short and rewarding.', 0.7, tail=CLEAN)
-s('ultimate_ready', 'The ultimate\'s meter is full', 'Dark fantasy power-up ready: a deep surging swell into a bright resonant chime and a heavy heartbeat thump.', 1.5, tail=STING)
-s('tier_up', 'A weapon climbs a tier (Tier I, II, III, Ascended)', 'Dark fantasy upgrade: a heavy anvil strike, a magical rising shimmer and a deep resonant boom.', 2.0, tail=STING)
-s('level_up', 'Your level rises', 'Dark fantasy level up: a warm rising magical swell with a bright ringing finish.', 2.0, tail=STING)
+s('ultimate_ready', 'The ultimate\'s meter is full', 'Power ready: a deep surging swell into a bright resonant chime and a heavy heartbeat thump.', 1.5, tail=STING, add=(WONDER,))
+s('tier_up', 'A weapon climbs a tier (Tier I, II, III, Ascended)', 'Weapon upgrade: a heavy forge anvil strike, a magical rising shimmer and a deep resonant boom.', 2.0, tail=STING, add=(MAGIC, PUNCH))
+s('level_up', 'Your level rises', 'Level up: a warm rising magical swell with a bright ringing finish.', 2.0, tail=STING, add=(MAGIC, EPIC))
 s('perk_used', 'A perk used (its key)', UIP + 'A sharp magical activation: quick rising whoosh into a firm resonant pulse.', 0.8, tail=CLEAN)
 s('quest_update', 'A quest step done (the quest list on the HUD)', UIP + 'A quill scratch and a soft warm chime.', 1.0, tail=CLEAN)
-s('quest_new', 'A new quest begins', 'Dark fantasy quest start: a low horn-like drone swell with a deep drum hit, ominous.', 2.5, tail=STING)
-s('night_tally', 'The night\'s tally mark carved in stone with sparks (the round counter)', 'A chisel striking stone hard: sharp stone crack, sparks spitting, grit falling. Heavy and satisfying.', 1.2, tail=STING, takes=2)
+s('quest_new', 'A new quest begins', 'Quest start: a low ominous swell.', 2.5, tail=STING, add=(EPIC,))
+s('night_tally', 'The night\'s tally mark carved in stone with sparks (the round counter)', 'A tally mark chiselled into stone: a sharp stone crack, sparks spitting, grit falling, like a zombies round-change hit.', 2.0, tail=STING, takes=2, add=(STINGER,))
 s('countdown_tick', 'The 10-second countdown before a night', 'A deep heavy clock-like stone tick with a low thud, ominous.', 0.6, tail=CLEAN)
 s('countdown_last', 'The countdown\'s last second', 'A deep heavy stone tick with a reverse swell building into a sudden cut.', 1.0, tail=CLEAN)
 
-folder('02_Main_Menu', 'Main menu and loading', 'Our own main menu, Load, Settings and the character creator.')
+folder('02_Main_Menu', 'Main menu and loading', 'Our own main menu, Load, Settings and the character creator.', lay=(NORDIC,))
 s('menu_ambience_loop', 'Behind the main menu (under the menu music)', 'Rising embers and sparks from a great fire: soft constant crackle and a distant low wind.', 10, tail=LOOPN, loop=True, infl=0.3)
-s('menu_start', 'NEW / CONTINUE chosen', 'Dark fantasy: a deep cinematic boom with a dragon-like distant rumble and embers bursting.', 3, tail=STING)
+s('menu_start', 'NEW / CONTINUE chosen', 'Game start: a deep cinematic boom, a distant dragon-like rumble and embers bursting.', 3, tail=STING, add=(EPIC, STINGER))
 s('menu_slider', 'A settings slider dragged (each step)', 'A tiny stone click, very short and subtle.', 0.15, tail=CLEAN, takes=2)
 s('menu_save_load', 'A save loading', 'A heavy stone door sliding open with a magical whoosh.', 2, tail=STING)
 s('menu_save_delete', 'A save deleted', 'A page torn and burned: a quick paper rip and a flare of fire dying out.', 1.2, tail=CLEAN)
 s('menu_keybind', 'A key rebound', 'A metal latch snapping into place with a faint magical ping.', 0.4, tail=CLEAN)
 
 # ======================================================================================== nights
-folder('03_Nights_and_Rounds', 'Nights and rounds', 'The night cycle: dusk, the night beginning and ending, the rounds within it, the dead arriving.')
-s('night_falls', 'Dusk: a night is coming (warning)', 'Dark fantasy horror: a distant mournful horn-like drone, wind rising, a slow ominous low swell. Black Ops Zombies round warning feel.', 5, tail=STING, infl=0.4)
-s('night_start', 'The night begins: the dead rise', 'Dark fantasy horror stinger: a huge deep impact, a cracking thunderclap and a rising dissonant drone. Black Ops Zombies round start feel.', 5, tail=STING)
-s('round_start', 'A new round within the night', 'Horror stinger: a heavy low drum hit and a scraping metallic shriek swell, short and ominous.', 3, tail=STING)
-s('round_end', 'A round survived', 'Horror stinger release: a deep resonant boom fading into a hollow wind.', 3, tail=STING)
-s('night_end', 'Dawn: the night survived', 'A warm triumphant swell: a deep resonant gong and rising airy light, relief, the dark lifting.', 5, tail=STING)
-s('last_kill_slowmo', 'The night\'s last kill (two seconds at a fifth, the view drawn in)', 'Slow-motion effect: a deep pitched-down whoosh, a muffled heartbeat thump and a long reverse swell.', 2.5, tail=STING)
-s('beam_descend', 'The dead come down a red beam of light from the sky', 'A beam of red light slamming down from the sky: a descending electric whine into a heavy thud and a crackling hum.', 2, takes=3)
-s('rise_ground', 'One of the dead climbing out of the earth', 'Dirt and soil churning, a corpse clawing its way out of the ground, roots tearing, stones shifting.', 2.5, takes=3)
+folder('03_Nights_and_Rounds', 'Nights and rounds', 'The night cycle: dusk, the night beginning and ending, the rounds within it, the dead arriving.', lay=(CRYPT,))
+s('night_falls', 'Dusk: a night is coming (warning)', 'Dusk warning: a distant mournful Nordic horn, cold wind rising, a slow ominous swell.', 5, tail=STING, infl=0.4, add=(STINGER,))
+s('night_start', 'The night begins: the dead rise', 'The night begins: a huge deep impact, a cracking thunderclap and a rising dissonant drone, like a zombies round-change stinger.', 5, tail=STING, add=(STINGER, PUNCH))
+s('round_start', 'A new round within the night', 'Round change: a short scraping metallic shriek swell, ominous.', 3, tail=STING, add=(STINGER,))
+s('round_end', 'A round survived', 'Round survived: a deep resonant release fading into hollow wind.', 3, tail=STING, add=(STINGER,))
+s('night_end', 'Dawn: the night survived', 'Dawn, the night survived: a warm triumphant swell, a deep resonant bell and rising airy light, the dark lifting.', 5, tail=STING, add=(EPIC,))
+s('last_kill_slowmo', 'The night\'s last kill (two seconds at a fifth, the view drawn in)', 'Slow-motion last kill: a deep pitched-down whoosh, a muffled heartbeat thump and a long reverse swell.', 2.5, tail=STING, add=(PUNCH,))
+s('beam_descend', 'The dead come down a red beam of light from the sky', 'A beam of red light slamming down from the sky: a descending occult electric whine into a heavy thud and a crackling hum.', 2, takes=3, add=(PUNCH,))
+s('rise_ground', 'One of the dead climbing out of the earth', 'A corpse clawing its way out of the ground: dirt churning, roots tearing, stones shifting.', 2.5, takes=3, add=(GHOUL,))
 s('night_thunder', 'Distant thunder in the night', 'Distant rolling thunder far away over mountains, low and long.', 6, tail='No music, no voices.', infl=0.35, takes=3)
 s('night_wind_loop', 'The night air between fights', 'A cold eerie night wind over an empty town, faint distant creaks.', 15, tail=LOOPN, loop=True, infl=0.3)
 
-folder('04_Special_Nights', 'Special nights', 'The four special nights: each a start stinger and its own ambience under the whole night.')
+folder('04_Special_Nights', 'Special nights', 'The four special nights: each a start stinger and its own ambience under the whole night.', lay=(CRYPT,))
 for nid, nm, st, amb in [
         ('pack', 'The Pack', 'A pack of beasts arriving: overlapping feral howls in the distance and a heavy drum hit', 'Distant feral howls and snarls echoing through the night, wind'),
         ('incursion', 'Daedric Incursion', 'A daedric portal tearing open: a deep demonic rumble, a ripping roar and screeching wings', 'An oppressive daedric hum, distant screeches and flapping wings'),
         ('champions', 'Armored Champions', 'Heavy armour marching: a massive iron gate slamming and a deep war drum', 'A cold iron hum with distant clanking armour'),
         ('bloodfog', 'Blood Fog', 'A thick fog rolling in: a deep heartbeat thump and a rising wet whisper of air', 'A low droning fog with slow distant heartbeats and drifting ghostly airy roars')]:
-    s(f'{nid}_start', f'{nm} begins', f'Dark fantasy horror stinger: {st}.', 4, tail=STING)
+    s(f'{nid}_start', f'{nm} begins', f'Special night begins: {st}.', 4, tail=STING, add=(STINGER,))
     s(f'{nid}_ambience_loop', f'{nm}: under the whole night', f'{amb}.', 15, tail=LOOPN, loop=True, infl=0.3)
 
 # ======================================================================================== the dead
-folder('05_The_Dead', 'The dead', 'The sounds the mod adds to the dead (their own models keep their voices): steps, swings, hits, deaths.')
-Z = 'Horror game zombie sound. '
+folder('05_The_Dead', 'The dead', 'The sounds the mod adds to the dead (their own models keep their voices): steps, swings, hits, deaths.', lay=(GHOUL, PUNCH))
+Z = 'Undead horror game sound. '
 for k, nm, step in [('walker', 'Walkers and shamblers', 'slow dragging footsteps of a rotting zombie on stone, one foot scraping'),
                     ('runner', 'Deranged runners', 'fast frantic bare footsteps of a running zombie on stone'),
                     ('skeleton', 'Skeletons', 'bony clattering footsteps of a skeleton on stone, rattling joints'),
@@ -218,19 +236,19 @@ for k, nm, step in [('walker', 'Walkers and shamblers', 'slow dragging footsteps
                     ('brute', 'Hulking Draugr, Frost Brute, Ogrim', 'massive heavy stomping footsteps of a huge brute, ground thudding'),
                     ('ashspawn', 'Ash Spawn and Immolators', 'crunching footsteps of a creature made of ash and cinder, embers crackling'),
                     ('hunger', 'The Hunger', 'quick sinewy wet footsteps with claws clicking on stone')]:
-    s(f'step_{k}', f'{nm}: a footstep', Z + step + '. One single footstep.', 0.5, takes=3)
+    s(f'step_{k}', f'{nm}: a footstep', Z + step[0].upper() + step[1:] + '. One single footstep.', 0.5, takes=3, lay=(CRYPT, PUNCH))
 s('swing_claw', 'One of the dead swings at you', Z + 'A fast claw swipe through the air, a sharp ragged whoosh.', 0.5, takes=3)
 s('hit_player', 'The dead hit you', Z + 'A brutal claw hit on a person: a meaty slash and a heavy thud.', 0.6, takes=3)
 s('flesh_hit', 'One of the dead takes a hit (under the weapon\'s own)', Z + 'A heavy wet hit into rotting flesh, a meaty thwack.', 0.4, takes=3)
 s('flesh_death', 'One of the dead falls (the body gives way)', Z + 'A rotting body collapsing to the ground: bones cracking, a heavy limp thud.', 1.2, takes=3)
 s('body_thrown', 'A heavy throws a body', Z + 'A body flung through the air: a whoosh and a heavy tumbling impact on stone.', 1.2, takes=2)
-s('soul_torn', 'A kill by shadow, spirit or arcane tears the soul out (the white beam)', 'A soul ripped out of a body into a white beam: a sharp rising ethereal shriek of air (not a voice), a glassy ring and a hollow boom.', 2, takes=2)
+s('soul_torn', 'A kill by shadow, spirit or arcane tears the soul out (the white beam)', 'A soul ripped out of a body into a white beam: a sharp rising ethereal shriek of air (not a voice), a glassy ring and a hollow boom.', 2, takes=2, add=(MAGIC,))
 s('ash_pile', 'A fire kill burns to a pile of ash', 'A burning body crumbling into ash: crackling embers, dry ash collapsing and hissing out.', 2, takes=2)
 s('headless', 'A head knocked off', Z + 'A head torn off: a wet crunch and a bony pop, a thud as it lands.', 1.0, takes=2)
 s('wailer_scream', 'A screamer calls the horde faster', 'A horrific inhuman shriek of an undead creature, distorted and piercing, echoing.', 2, tail='No music.')
 s('bloater_burst', 'A bloated corpse bursts', 'A swollen corpse exploding: a wet gassy burst, splattering gore and a hissing cloud.', 1.5)
 
-folder('06_Bosses_and_Champions', 'Bosses and champions', 'Arrival stingers and the big attacks.')
+folder('06_Bosses_and_Champions', 'Bosses and champions', 'Arrival stingers and the big attacks.', lay=(PUNCH,))
 for b, nm, st in [('grimmvar', 'Grimmvar (Vile dragon, every 10th night)', 'a vile dragon rising: a huge rotten roar, wet wings tearing the air and a massive impact'),
                   ('huntingking', 'The Hunting Ground King', 'a monstrous king arriving: a deep guttural bellow, heavy chains and a ground-shaking stomp'),
                   ('gehenoth', 'Gehenoth', 'a colossal daedric beast arriving: a cavernous roar, grinding stone and a deep sub boom'),
@@ -240,7 +258,7 @@ for b, nm, st in [('grimmvar', 'Grimmvar (Vile dragon, every 10th night)', 'a vi
                   ('ogrimlord', 'Ogrim Lord', 'a huge ogrim arriving: a deep wet bellow and heavy belly-slapping stomps'),
                   ('plaguedragon', 'Plague Dragon', 'a plague dragon arriving: a choking gurgling roar and a cloud of hissing gas'),
                   ('echoalduin', 'The Echo of Alduin', 'the world-eater\'s echo arriving: an apocalyptic deep roar, the sky cracking with thunder and fire')]:
-    s(f'{b}_arrive', f'{nm}: arrives', f'Dark fantasy boss arrival stinger: {st}. Epic and terrifying.', 5, tail=STING)
+    s(f'{b}_arrive', f'{nm}: arrives', f'Boss arrival: {st}. Epic and terrifying.', 5, tail=STING, add=(EPIC, GHOUL))
 s('boss_breath_in', 'A dragon boss breathes in (telegraph)', 'A huge dragon inhaling: a deep rushing suck of air rising in pitch, building menace.', 1.5)
 s('boss_breath', 'A dragon boss\'s breath lands near you', 'A dragon fire breath blast hitting the ground: a massive roaring torrent of flame and crackling.', 3)
 s('boss_claw_raise', 'A boss raises its claws (telegraph)', 'A giant creature rearing up: a heavy leathery stretch, a low growl rising and scraping claws.', 1.2)
@@ -249,53 +267,53 @@ s('boss_leap', 'A boss crouches to leap (telegraph)', 'A huge beast crouching: h
 s('boss_land', 'A boss lands from its leap', 'A massive creature landing: a thunderous ground-shaking impact and falling rubble.', 2)
 s('boss_quake_warn', 'The ground rumbles before an eruption', 'A deep earthquake rumble building under the ground, stones rattling.', 2)
 s('boss_quake', 'The ground bursts (eruption)', 'The ground exploding upward: a violent rock eruption, stone shattering and debris raining.', 2.5)
-s('boss_death', 'A boss falls', 'A giant monster dying: a long agonized roar fading into a massive body crash and rubble.', 5, tail=STING)
-s('champ_arrive', 'A champion takes the field', 'Dark fantasy elite enemy stinger: a heavy armoured slam, a war horn blast and a rising drone.', 3, tail=STING)
+s('boss_death', 'A boss falls', 'A giant monster dying: a long agonized roar fading into a massive body crash and rubble.', 5, tail=STING, add=(STINGER,))
+s('champ_arrive', 'A champion takes the field', 'Elite enemy arrival: a heavy armoured slam, a war horn blast and a rising drone.', 3, tail=STING, add=(NORDIC, STINGER))
 s('champ_windup', 'A champion\'s ability wind-up', 'An ominous magical wind-up: a rising dark hum with clanking armour.', 1.2)
 s('champ_chain', 'The Reaper\'s chain bites', 'A heavy spectral chain whipping and snapping tight with a metallic clang.', 1)
-s('champ_summon', 'A champion raises the dead', 'Dark necromancy: the ground cracking open with a deep hollow whoosh and bones rattling.', 2)
+s('champ_summon', 'A champion raises the dead', 'Necromancy: the ground cracking open with a deep hollow whoosh and bones rattling.', 2, add=(GHOUL, MAGIC))
 s('champ_enrage', 'A champion is enraged', 'An armoured brute enraged: a furious roar with a red-hot fire flare.', 2)
 
-folder('07_Dragons', 'Dragons', 'Skyrim\'s dragons keep their own voices; these are the mod\'s word-dragons\' arrivals.')
+folder('07_Dragons', 'Dragons', 'Skyrim\'s dragons keep their own voices; these are the mod\'s word-dragons\' arrivals.', lay=(EPIC, PUNCH))
 for d, nm, st in [('sanguine', 'Sanguine (flesh)', 'a dragon of flesh: wet tearing sinew, a deep throaty roar and a pounding heartbeat'),
                   ('aether', 'Aether (time)', 'a dragon of time: a reversed roar, a ticking warping drone and shimmering glass'),
                   ('otherworld', 'Otherworld (undoing)', 'a dragon of undoing: a roar that tears like ripping reality, a hollow void whoosh and static')]:
-    s(f'{d}_arrive', f'{nm}: arrives', f'Dark fantasy dragon arrival stinger: {st}. Epic.', 5, tail=STING)
+    s(f'{d}_arrive', f'{nm}: arrives', f'Dragon arrival: {st}. Epic.', 5, tail=STING, add=(WONDER,))
 s('dragon_word', 'A word-dragon\'s word lands on you', 'A dragon shout\'s force wave hitting: a deep concussive air blast with a reverberant rumble (no words, no voice).', 2)
 
 # ======================================================================================== the Echo Altar
-folder('08_Echo_Altar_and_Trials', 'The Echo Altar and its trials', 'Each city\'s altar, its four trials and freeing the city.')
+folder('08_Echo_Altar_and_Trials', 'The Echo Altar and its trials', 'Each city\'s altar, its four trials and freeing the city.', lay=(MAGIC, CRYPT))
 s('altar_hum_loop', 'The altar hums when you stand near it', 'An ancient stone altar humming with magic: a low warm resonant drone with faint glassy overtones.', 8, tail=LOOPN, loop=True, infl=0.35)
 s('altar_open', 'The altar menu opens', 'Ancient stone grinding open with a magical blue flare and a deep resonant tone.', 1.2, tail=CLEAN)
-s('class_chosen', 'Your class chosen (its kit goes into your pack)', 'A solemn dark fantasy vow: a deep gong-like boom, a magical surge and armour clanking into place.', 3, tail=STING)
+s('class_chosen', 'Your class chosen (its kit goes into your pack)', 'A solemn vow: a deep bell-like boom, a magical surge and armour clanking into place.', 3, tail=STING, add=(EPIC, NORDIC))
 s('kit_claim', 'Claiming your weapon, armour and spells', 'Weapons and armour gathered: metal and leather settling, a magical shimmer.', 1.5, tail=CLEAN)
 s('armory_buy', 'Buying in the Armory', 'A heavy weapon taken off a rack: metal scrape and a firm clank.', 1, tail=CLEAN)
 s('soul_fly', 'Lay the Restless to Rest: a soul flies to the stone as a white fireball', 'A white soul fireball flying: an airy ethereal whoosh with a glassy shimmer passing by.', 1.5, takes=3)
 s('soul_taken', 'A soul taken by the altar stone', 'A soul absorbed into a stone: a soft whispered breath of air (not words) and a deep stone thunk with a glassy ring.', 1.2, takes=3)
 s('ring_fill_loop', 'The altar\'s ring of light filling', 'A ring of magical light filling: a slowly rising warm hum with sparkles.', 4, tail=LOOPN, loop=True, infl=0.4)
-s('trial_done', 'A trial completed', 'Dark fantasy success: a deep resonant boom and a rising bright magical swell.', 3, tail=STING)
+s('trial_done', 'A trial completed', 'Trial complete: a deep resonant boom and a rising bright magical swell.', 3, tail=STING, add=(STINGER,))
 s('hold_hum_loop', 'Hold the Light: the circle hums while you hold it', 'A protective circle of light: a steady bright humming drone with a pulsing warmth.', 6, tail=LOOPN, loop=True, infl=0.35)
 s('hold_reset', 'Hold the Light: the dead broke the circle', 'A magical circle broken: a sharp glassy crack and a falling deflating whoosh.', 1.2, tail=CLEAN)
-s('trial_fail', 'A trial failed', 'Dark fantasy failure: a low dissonant drone falling and a dull stone thud.', 2, tail=STING)
+s('trial_fail', 'A trial failed', 'Trial failed: a low dissonant drone falling and a dull stone thud.', 2, tail=STING, add=(STINGER,))
 s('seal_break', 'Break the Priest\'s Seals: a seal breaks', 'An ancient magical seal shattering: stone cracking, a burst of energy and glassy fragments.', 2, takes=2)
-s('priest_called', 'The last seal calls the Dragon Priest', 'A dragon priest summoned: a deep reversed boom, ancient wind howling and a sinister dark swell.', 4, tail=STING)
-s('priest_slain', 'The Dragon Priest falls (his card)', 'A dragon priest destroyed: a ghostly dying wail of wind, a mask clattering on stone and a huge release boom.', 4, tail=STING)
+s('priest_called', 'The last seal calls the Dragon Priest', 'A dragon priest summoned: a deep reversed boom, ancient wind howling and a sinister dark swell.', 4, tail=STING, add=(EPIC, WONDER))
+s('priest_slain', 'The Dragon Priest falls (his card)', 'A dragon priest destroyed: a ghostly dying wail of wind, a mask clattering on stone and a huge release boom.', 4, tail=STING, add=(PUNCH, STINGER))
 s('relic_drop', 'His relic drops to every player', 'A legendary item dropping: a bright magical shimmer, a heavy metallic clang on stone.', 2)
-s('city_freed', 'A city freed', 'A city freed from a curse: a huge warm swell, a deep gong and the dark lifting into bright air.', 6, tail=STING)
-s('shout_learned', 'A Thu\'um learned at the altar', 'A dragon word learned: a deep rushing wind into a powerful resonant boom and shimmering stone (no voice).', 4, tail=STING)
+s('city_freed', 'A city freed', 'A city freed from a curse: a huge warm swell, a deep bell and the dark lifting into bright air.', 6, tail=STING, add=(EPIC,))
+s('shout_learned', 'A Thu\'um learned at the altar', 'A dragon word learned: a deep rushing wind into a powerful resonant boom and shimmering stone (no voice).', 4, tail=STING, add=(EPIC,))
 s('felldir_appear', 'Felldir speaks from the centre stone (under his voice)', 'An ancient stone awakening: a low stone grind and a soft resonant ethereal hum.', 2, tail=CLEAN)
 s('wisp_rise', 'A soul rises from the altar\'s light', 'A wisp of soul light rising: a soft ascending airy shimmer.', 2)
 
-folder('09_Tablet_of_Mysteries', 'The Tablet of Mysteries', 'The gamble: the slab rolling a donated weapon, and the weapon wearing out.')
+folder('09_Tablet_of_Mysteries', 'The Tablet of Mysteries', 'The gamble: the slab rolling a donated weapon, and the weapon wearing out.', lay=(MAGIC, NORDIC))
 s('tablet_open', 'The Tablet opens', 'An ancient stone slab awakening: a deep grind and a mysterious magical shimmer.', 1.5, tail=CLEAN)
 s('tablet_roll_loop', 'The Tablet rolling through the weapons', 'Mystical rolling: a rhythmic spinning magical whir with stone clicks, building tension.', 4, tail=LOOPN, loop=True, infl=0.4)
 s('tablet_tick', 'A weapon passing on the Tablet (each tick)', 'A short stone tick with a faint shimmer.', 0.2, tail=CLEAN, takes=2)
-s('tablet_land', 'The Tablet lands on a weapon', 'A mystery reveal: a heavy stone slam and a bright magical burst. Satisfying.', 1.5, tail=STING)
+s('tablet_land', 'The Tablet lands on a weapon', 'A mystery box reveal: a heavy stone slam and a bright magical burst. Satisfying.', 1.5, tail=STING, add=(PUNCH,))
 s('tablet_take', 'You take the weapon', 'A weapon pulled from glowing stone: metal scraping free with a magical whoosh.', 1, tail=CLEAN)
 s('tablet_lowuses', 'The weapon is nearly worn out', 'A weapon cracking under strain: a creaking metal stress sound and a faint crack.', 1)
 s('tablet_break', 'The weapon breaks (its uses run out)', 'A weapon shattering apart: metal snapping, magical energy fizzling out, pieces falling.', 1.5)
 
-folder('10_Brews', 'Brews', 'The Nordic brews: buying, drinking, and each one\'s effect kicking in.')
+folder('10_Brews', 'Brews', 'The Nordic brews: buying, drinking, and each one\'s effect kicking in.', lay=(NORDIC,))
 s('brew_buy', 'A brew bought', 'A heavy clay bottle set down on wood with a coin clink.', 0.8, tail=CLEAN)
 s('brew_drink', 'A brew drunk', 'Uncorking a bottle and gulping a drink: cork pop, three big swallows, a satisfied exhale (no words).', 2.5, tail=CLEAN)
 s('brew_refund', 'A brew refunded', 'Coins poured back onto wood.', 1, tail=CLEAN)
@@ -319,32 +337,32 @@ for b, nm, fx in [('trollshide', "Troll's Hide Mead", 'thick tough skin hardenin
                   ('spellbinder', "Spellbinder's Draught", 'spells binding: a magical lock clicking with a resonant hum'),
                   ('spellguard', 'Spellguard Ale', 'a ward forming: a glassy barrier shimmer and a soft thump'),
                   ('quickrevive', 'Quick Revive Draught', 'life returning: a gasp of air (no voice), a heartbeat restarting and a warm swell')]:
-    s(f'brew_{b}', f'{nm}: its effect kicks in', f'Dark fantasy potion effect, {fx}. Short and distinct.', 1.5, tail=CLEAN)
+    s(f'brew_{b}', f'{nm}: its effect kicks in', f'A perk potion\'s effect kicking in, {fx}. Short and distinct.', 1.5, tail=CLEAN, lay=(MAGIC, PUNCH))
 
-folder('11_Movement', 'Movement', 'Our BO3 movement: sprint, slide, landing.')
+folder('11_Movement', 'Movement', 'Our BO3 movement: sprint, slide, landing.', lay=(NORDIC, PUNCH))
 s('sprint_start', 'The sprint winds up', 'A quick burst into a sprint: armour rustling, a sharp air whoosh past the ears.', 0.6, takes=2)
 s('slide_start', 'A slide begins (sprint + crouch)', 'A person dropping into a slide on dirt and stone: a scuffing thump.', 0.5, takes=2)
 s('slide_loop', 'Sliding', 'Sliding along stone and dirt: a steady scraping rush of armour and gravel.', 1.5, tail=LOOPN, loop=True, infl=0.4)
 s('land_heavy', 'Landing from a jump', 'Landing on stone in armour: a heavy thud with a metal rattle.', 0.5, takes=3)
-s('swing_trail', 'A swing\'s trail of light (under the weapon\'s own swing)', 'A soft magical whoosh with a bright shimmering tail.', 0.5, takes=3)
+s('swing_trail', 'A swing\'s trail of light (under the weapon\'s own swing)', 'A soft magical whoosh with a bright shimmering tail.', 0.5, takes=3, lay=(MAGIC,))
 
 # ======================================================================================== the classes
-folder('13_Class_Weapons', 'Class weapons', 'The four class weapons: each in its own folder. Living motion (your pick): a calm idle hum that flares in a fight.')
+folder('13_Class_Weapons', 'Class weapons', 'The four class weapons: each in its own folder. Living motion (your pick): a calm idle hum that flares in a fight.', lay=(NORDIC, MAGIC))
 for w, nm, mat, el, ult, ultp in [
         ('radiant_quarterstaff', 'Radiant Quarterstaff (Summoner)', 'a heavy ebony quarterstaff', 'holy', 'Aetherial Host', 'a host of radiant spirits descending: a vast airy rush, a brilliant swelling tone and a holy boom'),
         ('carian_wand', 'Carian Wand (Battle-mage)', 'a daedric wand', 'arcane', 'Starfall', 'stars falling from the sky: rising whistling streaks then a barrage of heavy magical impacts'),
         ('shadowflame_scythe', 'Shadowflame Scythe (Alchemist)', 'a huge curved scythe', 'shadowfire', 'Soul Harvest', 'souls ripped from every enemy around: many ethereal whooshes streaming inward and a deep dark boom'),
         ('spellbound_rapier', 'Spellbound Rapier (Spellsword)', 'a thin daedric rapier', 'arcane', 'Spell Lance', 'a lance of pure magic: a charging hum into a piercing beam blast that tears through')]:
     pal = EL[el]['pal']
-    s(f'{w}/draw', f'{nm}: drawn', f'Drawing {mat} in a dark fantasy game: a metallic ring and leather, with a short magical flare of {pal}.', 1.0)
+    s(f'{w}/draw', f'{nm}: drawn', f'Drawing {mat}: a metallic ring and leather, with a short magical flare of {pal}.', 1.0)
     s(f'{w}/sheathe', f'{nm}: put away', f'Sheathing {mat}: a smooth leather slide and a soft click, the magic dimming.', 0.8)
     s(f'{w}/idle_loop', f'{nm}: its calm living hum while held', f'{mat} alive with magic, idle: a very quiet slow breathing pulse of {pal}. Subtle.', 6, tail=LOOPN, loop=True, infl=0.35)
     s(f'{w}/swing', f'{nm}: a light swing', f'A fast swing of {mat}: a sharp whoosh with a faint trail of {pal}.', 0.5, takes=3)
-    s(f'{w}/heavy', f'{nm}: a heavy swing', f'A heavy two-handed swing of {mat}: a deep powerful whoosh and a surge of {pal}.', 0.9, takes=2)
-    s(f'{w}/hit', f'{nm}: it hits one of the dead', f'{mat} striking rotting flesh: a solid meaty impact with a punchy flare of {pal}.', 0.6, takes=3)
-    s(f'{w}/ultimate', f'{nm}: its Tier III ultimate, {ult}', f'Dark fantasy ultimate ability, {ultp}. Huge and satisfying.', 4, tail=STING)
+    s(f'{w}/heavy', f'{nm}: a heavy swing', f'A heavy two-handed swing of {mat}: a deep powerful whoosh and a surge of {pal}.', 0.9, takes=2, add=(PUNCH,))
+    s(f'{w}/hit', f'{nm}: it hits one of the dead', f'{mat} striking rotting flesh: a solid meaty impact with a punchy flare of {pal}.', 0.6, takes=3, add=(PUNCH, GHOUL))
+    s(f'{w}/ultimate', f'{nm}: its Tier III ultimate, {ult}', f'Ultimate ability, {ultp}. Huge and satisfying.', 4, tail=STING, add=(WONDER, EPIC))
 
-folder('14_Class_Spells', 'Class spells', 'Each spell line\'s own cast and landing (the element sounds play under them).')
+folder('14_Class_Spells', 'Class spells', 'Each spell line\'s own cast and landing (the element sounds play under them).', lay=(MAGIC, PUNCH))
 for sp, nm, c, h in [
         ('fire_line', 'Fire: Firebolt to Immolate', 'a fire spell growing from a bolt to an inferno: a roaring fire cast', 'a fiery explosion'),
         ('frost_line', 'Frost: Ice Spike to Throat of the World', 'a frost spell: a crystalline ice cast with freezing wind', 'ice shattering and freezing'),
@@ -354,10 +372,10 @@ for sp, nm, c, h in [
         ('walls_line', 'Walls: Wall of Flames to Inferno', 'a wall of elemental energy rising from the ground: a long rushing eruption', 'the wall burning on with a roar'),
         ('storms_line', 'Storms: Frost Nova to Cinder Storm', 'a magical storm forming around the caster: swirling wind and elements', 'a storm raging with debris'),
         ('touch_spells', 'Spellsword touch spells', 'an elemental touch spell crackling on a blade: a close sizzling surge', 'a blade strike unleashing the element')]:
-    s(f'{sp}/cast', f'{nm}: cast', f'Dark fantasy game magic: {c}. Punchy.', 1.2, takes=2)
-    s(f'{sp}/land', f'{nm}: lands', f'Dark fantasy game magic: {h}. Big and satisfying.', 1.8, takes=2)
+    s(f'{sp}/cast', f'{nm}: cast', f'Spell cast: {c}.', 1.2, takes=2)
+    s(f'{sp}/land', f'{nm}: lands', f'Spell landing: {h}. Big and satisfying.', 1.8, takes=2)
 
-folder('15_Summons', 'Summons', 'The Summoner\'s conjurations and the Soulcaller\'s beasts (Skyrim\'s portal stays; these play as each arrives).')
+folder('15_Summons', 'Summons', 'The Summoner\'s conjurations and the Soulcaller\'s beasts (Skyrim\'s portal stays; these play as each arrives).', lay=(MAGIC, CRYPT))
 for su, nm, d in [('beasts', 'Wolves to Werebear', 'a spectral wolf leaping out of a portal: a ghostly snarl and paws landing'),
                   ('dead', 'Skeleton to Draugr Death Overlord', 'an undead warrior rising: bones assembling, old armour clanking'),
                   ('daedra', 'Dremora', 'a dremora stepping out of fire: a demonic whoosh and heavy armour'),
@@ -366,57 +384,57 @@ for su, nm, d in [('beasts', 'Wolves to Werebear', 'a spectral wolf leaping out 
                   ('atronachs', 'Atronachs', 'an elemental atronach forming: elemental energy coalescing with a heavy landing'),
                   ('ash', 'Ash Spawn and Husks', 'a creature rising from ash: crackling cinders and crumbling ash'),
                   ('sabrecat', 'The Soulcaller\'s spectral sabre cat', 'a huge spectral sabre cat appearing: a ghostly roar and a soul-glass shimmer')]:
-    s(f'summon_{su}', f'{nm}: arrives', f'Dark fantasy summon: {d}.', 2)
+    s(f'summon_{su}', f'{nm}: arrives', f'A conjured creature arriving: {d}.', 2)
 s('summon_vanish', 'A summon\'s time runs out', 'A summoned creature fading: a soft reversed whoosh and a magical dissipating shimmer.', 1.2)
 
-folder('16_Flasks', 'Flasks (Alchemist)', 'Drawing and throwing the flasks, each flask\'s break, and the tier powers.')
+folder('16_Flasks', 'Flasks (Alchemist)', 'Drawing and throwing the flasks, each flask\'s break, and the tier powers.', lay=(NORDIC,))
 s('flask_draw', 'A flask drawn', 'A glass flask pulled from a belt: glass clink and liquid sloshing.', 0.6, takes=2)
 s('flask_uncork', 'The cork popped before a throw', 'A cork popped from a glass flask and a short fizzing hiss.', 0.5, takes=2)
 s('flask_throw', 'A flask thrown', 'A glass flask thrown: a quick whoosh with liquid sloshing inside.', 0.5, takes=2)
 for fl, nm, el in [('fire', 'Fire Flask', 'fire'), ('frost', 'Frost Flask', 'frost'), ('shock', 'Shock Flask', 'shock'), ('acid', 'Acid Flask', 'poison'),
                    ('holy', 'Holy Water', 'holy'), ('voidglass', 'Voidglass Flask', 'arcane')]:
-    s(f'{fl}_break', f'{nm}: breaks where it lands', f'A glass flask shattering on stone and releasing {EL[el]["pal"]}: glass breaking then the element bursting out.', 1.5, takes=3)
+    s(f'{fl}_break', f'{nm}: breaks where it lands', f'A glass flask shattering on stone and releasing {EL[el]["pal"]}: glass breaking then the element bursting out.', 1.5, takes=3, lay=(MAGIC, PUNCH))
 for p, nm, d in [('firestorm', 'Firestorm', 'a storm of fire raining down: repeated fiery impacts and a roaring blaze'),
                  ('frostnova', 'Frost Nova', 'a ring of frost exploding outward: a freezing boom and ice cracking'),
                  ('lightningstrike', 'Lightning Strike', 'a massive lightning bolt from the sky: a blinding crack of thunder'),
                  ('manavoid', 'Mana Void', 'a void of magic opening: a deep sucking implosion and a hollow hum'),
                  ('lunartide', 'Lunar Tide', 'a tide of moonlight washing outward: a vast shimmering wave and a deep resonant boom')]:
-    s(f'tier_{p}', f'The flasks\' tier power: {nm}', f'Dark fantasy alchemy power: {d}. Big.', 3)
+    s(f'tier_{p}', f'The flasks\' tier power: {nm}', f'Alchemy power: {d}. Big.', 3, lay=(MAGIC, WONDER, PUNCH))
 
 # ======================================================================================== the wonders
-folder('17_Wonder_Weapons', 'Wonder weapons', 'The five wonders - the stars. Each in its own folder; living motion (your pick) as a calm idle that flares in a fight.')
+folder('17_Wonder_Weapons', 'Wonder weapons', 'The five wonders - the stars. Each in its own folder; living motion (your pick) as a calm idle that flares in a fight.', lay=(NORDIC, MAGIC, WONDER, PUNCH))
 s('soulcaller/draw', "Soulcaller's Staff: drawn", 'A dragon priest staff with a glowing soul gem drawn: wood and metal, a glassy soul-gem chime and a ghostly breath of air.', 1.2)
-s('soulcaller/idle_loop', "Soulcaller's Staff: its soul gem's living hum", 'A soul gem alive with trapped souls: a quiet glassy hum with faint ghostly airy swirls, slowly breathing.', 6, tail=LOOPN, loop=True, infl=0.35)
+s('soulcaller/idle_loop', "Soulcaller's Staff: its soul gem's living hum", 'A soul gem alive with trapped souls: a quiet glassy hum with faint ghostly airy swirls, slowly breathing.', 6, tail=LOOPN, loop=True, infl=0.35, lay=(MAGIC,))
 s('soulcaller/beam_start', "Soulcaller's Staff: the soul beam starts", 'A beam of soul light igniting: a rising ethereal whoosh snapping into a glassy humming beam.', 1.0)
-s('soulcaller/beam_loop', "Soulcaller's Staff: the soul beam held", 'A continuous beam of soul light draining life: a steady ethereal humming drone with ghostly airy swirls and crackles.', 3, tail=LOOPN, loop=True, infl=0.4)
+s('soulcaller/beam_loop', "Soulcaller's Staff: the soul beam held", 'A continuous beam of soul light draining life: a steady ethereal humming drone with ghostly airy swirls and crackles.', 3, tail=LOOPN, loop=True, infl=0.4, lay=(MAGIC, 'An otherworldly buzzing hum with a faint rising whine.'))
 s('soulcaller/beam_end', "Soulcaller's Staff: the beam let go", 'A soul beam cutting off: a falling ethereal whoosh and a glassy click.', 0.8)
 s('soulcaller/soul_gain', "Soulcaller's Staff: a soul gained", 'A soul flying into a gem: a short airy whoosh into a bright glassy chime.', 0.8, takes=2)
 s('soulcaller/chain', "Soulcaller's Staff: the beam leaps to two more", 'A beam of soul light forking: two quick ethereal zaps with a glassy shimmer.', 0.8)
 s('soulcaller/sabrecat', "Soulcaller's Staff: 20 souls - the spectral sabre cat", 'A spectral sabre cat bursting out of a soul gem: a ghostly roar, a rush of ethereal wind and heavy paws landing. Epic.', 3, tail=STING)
 s('javelin/draw', 'Wyrmspine Javelin: drawn', 'A bone javelin drawn: bone creaking, dragon fire flaring along it.', 1.0)
-s('javelin/idle_loop', 'Wyrmspine Javelin: its living hum', 'A bone javelin alive with dragon fire: a low slow breathing ember crackle with a faint pulse.', 6, tail=LOOPN, loop=True, infl=0.35)
-s('javelin/charge_loop', 'Wyrmspine Javelin: held to charge', 'A spear charging with elemental power: a rising roaring hum, building tension.', 2, tail=LOOPN, loop=True, infl=0.4)
+s('javelin/idle_loop', 'Wyrmspine Javelin: its living hum', 'A bone javelin alive with dragon fire: a low slow breathing ember crackle with a faint pulse.', 6, tail=LOOPN, loop=True, infl=0.35, lay=(MAGIC,))
+s('javelin/charge_loop', 'Wyrmspine Javelin: held to charge', 'A spear charging with elemental power: a rising roaring hum, building tension.', 2, tail=LOOPN, loop=True, infl=0.4, lay=(MAGIC, 'An otherworldly buzzing hum with a faint rising whine.'))
 s('javelin/throw', 'Wyrmspine Javelin: thrown', 'A heavy javelin thrown hard: a powerful grunt-less whoosh with a fiery trail.', 0.8, takes=2)
-s('javelin/flight_loop', 'Wyrmspine Javelin: in flight', 'A javelin streaking through the air: a fast spinning whistling whoosh with fire roaring.', 1.5, tail=LOOPN, loop=True, infl=0.4)
+s('javelin/flight_loop', 'Wyrmspine Javelin: in flight', 'A javelin streaking through the air: a fast spinning whistling whoosh with fire roaring.', 1.5, tail=LOOPN, loop=True, infl=0.4, lay=(NORDIC, MAGIC))
 s('javelin/bounce', 'Wyrmspine Javelin: a kill sends it on', 'A javelin ricocheting off a body: a meaty hit and a sharp whip-like whoosh redirecting.', 0.8, takes=2)
 s('javelin/return', 'Wyrmspine Javelin: flies back to your hand', 'A javelin flying back and caught: a rising whoosh and a firm slap into a gauntlet.', 1.0)
 s('mutagen/draw', 'Mutagen Staff: drawn', 'An alchemist staff drawn: wood and glass vials clinking, a bubbling living mutagen.', 1.0)
-s('mutagen/idle_loop', 'Mutagen Staff: its living mutagen bubbling', 'A living mutagen in a glass staff head: slow wet bubbling and gurgling, alive.', 6, tail=LOOPN, loop=True, infl=0.35)
+s('mutagen/idle_loop', 'Mutagen Staff: its living mutagen bubbling', 'A living mutagen in a glass staff head: slow wet bubbling and gurgling, alive.', 6, tail=LOOPN, loop=True, infl=0.35, lay=(MAGIC,))
 s('mutagen/flask_throw', 'Mutagen Staff: a flask lobbed (every 0.5 s while blocking)', 'A small potion flask lobbed out of a staff: a quick pop and a short sloshing whoosh.', 0.4, takes=3)
 s('mutagen/cycle', 'Mutagen Staff: the element changes to the next of six', 'An alchemical element switching: a quick bubbling swirl and a glassy click.', 0.4)
 s('slayer/draw', 'Dragon Slayer: drawn', 'A great dragonslaying blade drawn: a long ringing steel scrape and a golden fire flare.', 1.2)
-s('slayer/idle_loop', 'Dragon Slayer: its golden fire breathing', 'A blade burning with golden holy fire, idle: a soft slow roaring flicker with a warm hum.', 6, tail=LOOPN, loop=True, infl=0.35)
+s('slayer/idle_loop', 'Dragon Slayer: its golden fire breathing', 'A blade burning with golden holy fire, idle: a soft slow roaring flicker with a warm hum.', 6, tail=LOOPN, loop=True, infl=0.35, lay=(MAGIC,))
 s('slayer/fireball', 'Dragon Slayer: a golden fireball each swing', 'A golden fireball launched from a sword swing: a sharp blade whoosh into a bright roaring fire launch.', 1.0, takes=2)
-s('slayer/heavy_loop', 'Dragon Slayer: 5 s of golden fireballs on the dead around you', 'A barrage of golden fireballs raining down: rapid repeated fiery whooshes and impacts.', 5, tail=LOOPN, loop=True, infl=0.4)
+s('slayer/heavy_loop', 'Dragon Slayer: 5 s of golden fireballs on the dead around you', 'A barrage of golden fireballs raining down: rapid repeated fiery whooshes and impacts.', 5, tail=LOOPN, loop=True, infl=0.4, lay=(NORDIC, MAGIC))
 s('slayer/dragon_hit', 'Dragon Slayer: a hit on a dragon (2x)', 'A massive blade hit on dragon scales: a huge metallic crunch and a golden fire blast.', 1.2)
 s('bane/draw', "Alduin's Bane: drawn", 'A legendary dragon fang blade drawn: a deep ringing scrape, black fire and a distant dragon growl.', 1.5)
-s('bane/idle_loop', "Alduin's Bane: its living fire", 'An ancient blade with Alduin\'s fire living in it: a low slow smouldering roar and a deep pulse.', 6, tail=LOOPN, loop=True, infl=0.35)
+s('bane/idle_loop', "Alduin's Bane: its living fire", 'An ancient blade with Alduin\'s fire living in it: a low slow smouldering roar and a deep pulse.', 6, tail=LOOPN, loop=True, infl=0.35, lay=(MAGIC,))
 s('bane/ash_pull', "Alduin's Bane: the fire pulled into the one struck", 'Fire being sucked into a body: a rising reversed roar of flame, tightening.', 1.0, takes=2)
 s('bane/ash_pop', "Alduin's Bane: it pops, embers on the ground", 'A body bursting from fire within: a sharp fiery pop and embers scattering on stone.', 1.2, takes=2)
 s('bane/pillar', "Alduin's Bane: the heavy's pillar of white wind", 'A towering tornado of white wind forming: a roaring vortex rising, debris and bodies thrown away.', 3, tail=STING)
 
 # ======================================================================================== relics
-folder('18_Dragon_Priest_Relics', 'Dragon Priest relics', 'The ten relics: a hit, a heavy and a calm idle each, in its own folder.')
+folder('18_Dragon_Priest_Relics', 'Dragon Priest relics', 'The ten relics: a hit, a heavy and a calm idle each, in its own folder.', lay=(NORDIC, MAGIC))
 for r, nm, mat, hit, heavy in [
         ('keyhammer', "Jailor's Keyhammer", 'a heavy iron warhammer', 'spectral chains snapping tight around the dead, shackles locking', 'chains whipping out and yanking bodies together with clanking iron'),
         ('mistblade', 'Mistblade', 'a sword wrapped in mist', 'a hiss of blinding mist and a disorienting warble', 'a thick fog rolling out with a hollow eerie swirl'),
@@ -428,12 +446,13 @@ for r, nm, mat, hit, heavy in [
         ('sealbreaker', 'Sealbreaker', 'a massive battleaxe', 'armour shattering with metallic crunches', 'a ground shockwave that staggers everything'),
         ('nightcaller', "Nightcaller's Scythe", 'a dark scythe', 'a soft sleepy hum as the target drops asleep', 'a nightmare fog spreading with a deep slow drone'),
         ('arcanemaul', 'Arcane Maul', 'a heavy arcane maul', 'a burst of magic on impact', 'a magicka shockwave and a refilling magical swell')]:
-    s(f'{r}/idle_loop', f'{nm}: its calm living hum while held', f'{mat} in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle.', 6, tail=LOOPN, loop=True, infl=0.35)
-    s(f'{r}/hit', f'{nm}: its hit', f'{mat} hitting rotting flesh in a dark fantasy game: a heavy meaty impact with {hit}.', 1.0, takes=3)
-    s(f'{r}/heavy', f'{nm}: its heavy', f'Dark fantasy relic power: {heavy}. Big.', 2.5, takes=2)
+    s(f'{r}/idle_loop', f'{nm}: its calm living hum while held', f'{mat}, an ancient dragon priest relic alive with power, idle: a quiet slow pulsing hum. Subtle.', 6, tail=LOOPN, loop=True, infl=0.35)
+    s(f'{r}/hit', f'{nm}: its hit', f'{mat} hitting rotting flesh: a heavy meaty impact with {hit}.', 1.0, takes=3, add=(PUNCH, GHOUL))
+    s(f'{r}/heavy', f'{nm}: its heavy', f'Relic power: {heavy}. Big.', 2.5, takes=2, add=(WONDER, PUNCH))
 
 # ======================================================================================== the Tablet's weapons
-folder('19_Tablet_Weapons', 'Tablet weapons', 'Every weapon the Tablet gives: its special sound(s), in its own folder.')
+BIG = {'fusrodah', 'strike', 'stampede', 'ring', 'rift', 'storm', 'fire', 'magma', 'boom'}   # (their big moments: the wonder-weapon whine)
+folder('19_Tablet_Weapons', 'Tablet weapons', 'Every weapon the Tablet gives: its special sound(s), in its own folder.', lay=(NORDIC, MAGIC, PUNCH))
 for t, nm, lst in [
         ('stormtalons', 'Stormtalons', [('proc', 'every 3rd hit chains lightning', 'glass claws slashing then lightning chaining to two more with sharp zaps'), ('heavy', 'heavy stuns', 'a heavy claw strike with a stunning electric crack')]),
         ('gravebell', 'Gravebell Mace', [('toll', 'every 5th hit tolls the bell', 'a huge cursed bronze bell tolling once, deep and ominous, a shockwave stunning all near')]),
@@ -478,10 +497,10 @@ for t, nm, lst in [
         tl = LOOPN if lp else DRY
         if f == 'song_loop': tl = 'Seamless loop, a tiny tune only, no singing voice.'    # (this one IS a little tune)
         if f == 'laugh': tl = 'A laugh only, no words, no music.'                         # (and this one a voice)
-        s(f'{t}/{f}', f'{nm}: {what}', f'Dark fantasy game weapon sound: {d}.', 4 if lp else 1.5, tail=tl, loop=lp, infl=0.4 if lp else 0.5, takes=1 if lp else 2)
+        s(f'{t}/{f}', f'{nm}: {what}', f'Weapon sound: {d}.', 4 if lp else 1.5, tail=tl, loop=lp, infl=0.4 if lp else 0.5, takes=1 if lp else 2, lay=((NORDIC, MAGIC) if lp else None), add=((WONDER,) if f in BIG else ()))
 
 # ======================================================================================== shouts
-folder('20_Shouts', 'Thu\'um (shouts)', 'Each altar\'s shout: its force (the words themselves are voice, not here).')
+folder('20_Shouts', 'Thu\'um (shouts)', 'Each altar\'s shout: its force (the words themselves are voice, not here).', lay=(EPIC, MAGIC, PUNCH))
 for sh, nm, d in [('skyforge_volley', 'Skyforge Volley', 'a fan of spectral blades flying out and pinning: many metallic whooshes and thuds'),
                   ('thunder_lash', 'Thunder Lash', 'lightning striking several targets in sequence with thunder'),
                   ('raise_fallen', 'Raise the Fallen', 'the dead rising to fight: bones cracking and a dark surge'),
@@ -494,9 +513,9 @@ for sh, nm, d in [('skyforge_volley', 'Skyforge Volley', 'a fan of spectral blad
                   ('arcane_singularity', 'Arcane Singularity', 'a vortex pulling everything in then detonating'),
                   ('tiny_terrors', 'Tiny Terrors', 'the dead shrinking to knee height: a comical descending warble and a pop'),
                   ('dragons_updraft', "Dragon's Updraft", 'a powerful updraft launching the shouter into the air: a rushing upward wind')]:
-    s(sh, f'{nm}', f'Dark fantasy dragon shout power (no voice): a concussive force blast, then {d}. Big.', 3)
+    s(sh, f'{nm}', f'Dragon shout power (no voice): a concussive force blast, then {d}. Big.', 3)
 
-folder('21_World', 'The world', 'Other sounds in the world.')
+folder('21_World', 'The world', 'Other sounds in the world.', lay=(NORDIC,))
 s('glider_open', 'The glider opens (from Whiterun\'s altar)', 'A cloth glider snapping open: fabric unfurling and catching air.', 0.8)
 s('glider_loop', 'Gliding', 'Gliding through the air: steady rushing wind and fluttering fabric.', 4, tail=LOOPN, loop=True, infl=0.4)
 s('glider_close', 'The glider folds', 'A cloth glider folding: fabric collapsing and a clip.', 0.6)

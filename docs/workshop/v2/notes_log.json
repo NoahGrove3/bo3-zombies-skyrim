@@ -107,6 +107,13 @@
     "note": "write me a well engineered Eleven prompt for anything that would need a sound effect in my entire mod and I will get them for you in their own folders",
     "choice": "Also (the weapons' restyle): living motion and 4K creature detail on every weapon; calm idle, flares in fights; wonder weapons first; hit bursts, element kill effects and sound layers - ElevenLabs sounds for every weapon and the magic, which you'll download",
     "done": "The workshop's new Sounds tab: 480 sounds in 21 folders, each an ElevenLabs prompt with its length, loop, prompt influence and takes, a Copy button and a Got-it tick (tools/elevenlabs_sfx.py)."
+   },
+   {
+    "when": "2026-12-01 01:39",
+    "where": "chat",
+    "note": "The sounds need to sound like bo3 and skyrim combined in the best way possible",
+    "choice": "Skyrim body, BO3 punch; BO3: round-change stingers, wonder-weapon whine, Element 115 crackle, ghoulish horror textures; Skyrim: its magic, Thu'um and Nordic drums, Draugr crypt air, Nordic materials",
+    "done": "All 480 prompts rewritten: each its own sound first, then up to three of those layers by what it is (stingers on the nights, the whine on the wonders and big abilities, the crackle under the magic, gore on the kills, crypt air on the dead and the night, Nordic steel on the weapons, drums and horns on the big moments)."
    }
   ]
  },

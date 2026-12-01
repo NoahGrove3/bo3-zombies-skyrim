@@ -1412,6 +1412,7 @@ function drawSounds() {
   const got = (f, i) => !!(DB.get('sfxgot', sid(f, i)) || {}).got;
   el.innerHTML = `<h2 class="sec">Sounds to get</h2>
 <p class="lead">Every sound the mod needs, as an ElevenLabs prompt: ${S.count} sounds, ${S.files} files with the extra takes. Get them in any order; tick each when it's in its folder and I'll build them in.</p>
+<p class="hint">Every prompt is <b>Skyrim's body with BO3's punch</b> (your picks, Dec 1): Skyrim's materials and magic, the Thu'um and Nordic war drums, the crypts' dusty air - mixed hard like Black Ops 3 Zombies, with its round-change bell stingers, the wonder weapons' whine, an Element 115-style occult crackle under the magic and ghoulish gore on the kills. Each prompt describes its own sound first, then up to three of those layers.</p>
 <div class="latest"><span class="lbl">How to get each one</span><ul>
 <li>In ElevenLabs, open <b>Sound Effects</b> and paste the prompt (<b>Copy</b> copies it).</li>
 <li>Set <b>Duration</b> to the seconds shown, <b>Loop</b> on where it says Loop, and <b>Prompt influence</b> to the number shown.</li>
