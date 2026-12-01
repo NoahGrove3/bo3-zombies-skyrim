@@ -2451,9 +2451,9 @@
    "sys": "tablet",
    "t": "The Grasp of Apocrypha's tentacles: Hermaeus Mora's own",
    "st": "ready",
-   "what": "Your notes and picks: in the Magic menu the book stands open toward you with Hermaeus Mora's own tentacles from Dragonborn (the Black Books' - real, skinned 3D tentacles) coming out of the centre of its pages the way the pages face, their roots flush with the pages (Dec 1). Short and thick like a green octopus's arms, parted at their roots and curled; they squirm like Li'l Arnie's from Black Ops 3 Zombies - a slow wave running down each arm from root to tip, the tip circling, each arm in its own time, 3 s a loop (made to play by itself); their skin octopus green, mottled, and a skin of green light flowing along each, bright at its edges, green veins glowing within. (Dec 1) Green mist and motes of green light rise off the pages and stream out along the tentacles. The workshop's Spells tab plays the same squirm (the game's own loop, frame by frame) and the mist flowing. From your install, on your PC only.",
+   "what": "Your notes and picks: in the Magic menu the book stands open toward you with Hermaeus Mora's own tentacles from Dragonborn (the Black Books' - real, skinned 3D tentacles) coming out of the centre of its pages the way the pages face, their roots flush with the pages. Short and thick like a green octopus's arms, parted at their roots and curled; they squirm like Li'l Arnie's from Black Ops 3 Zombies - a slow wave running down each arm from root to tip, the tip circling, each arm in its own time, 3 s a loop (made to play by itself); their skin octopus green, mottled, a skin of green light bright at its edges, green veins glowing within. (Dec 1, your picks) Two staggered rows of octopus suckers down the inside of each arm's curl - each a raised fleshy lip round a ribbed funnel and a dark central pit, dark purple, big at the root and shrinking to pinheads at the tip - on a 2048 x 8192 sheet (4K-class) with its own relief map so the lips and hollows catch the light. Green mist and motes of green light rise off the pages and stream out along the tentacles. The workshop's Spells tab plays the same squirm (the game's own loop, frame by frame), the suckers, and the mist and motes flowing. From your install, on your PC only.",
    "how": "Open the Magic menu on the Grasp of Apocrypha; turn it, and watch the tentacles for a few seconds.",
-   "look": "Three short green octopus arms curling out of the open pages from flush with them, squirming slowly, glowing green, green mist and motes streaming from the pages along them. If they stand still, tell me - their loop is the one thing I can't check from here.",
+   "look": "Three short green octopus arms curling out of the open pages, two rows of dark purple suckers along the inside of each, squirming slowly, green mist and motes streaming from the pages along them. If they stand still, tell me - their loop is the one thing I can't check from here.",
    "note": "",
    "since": "5c40f43"
   }
@@ -3306,6 +3306,30 @@
    "pick": "An icing dollop",
    "where": "chat",
    "done": "Built in 5c40f43 (your PC)."
+  },
+  {
+   "when": "2026-12-01",
+   "sys": "tablet",
+   "q": "The Grasp of Apocrypha's suckers: how laid out?",
+   "pick": "Two rows, inner side",
+   "where": "chat",
+   "done": "Two staggered rows down the inside of each arm's curl (your PC)."
+  },
+  {
+   "when": "2026-12-01",
+   "sys": "tablet",
+   "q": "The suckers: real 3D cups or 4K painted relief?",
+   "pick": "4K painted relief",
+   "where": "chat",
+   "done": "Colour and relief maps at 2048 x 8192; the squirm untouched (your PC)."
+  },
+  {
+   "when": "2026-12-01",
+   "sys": "combat",
+   "q": "This look (living, glowing, particles streaming - Black Ops 3 Zombies) as the art direction for every weapon: what now?",
+   "pick": "Start restyling now - but ask me for everything you would change to enhance the gameplay feel; after this build, playtest and the test list",
+   "where": "chat",
+   "done": "The tentacles first; every weapon's restyle put to you, one by one, before it is built."
   }
  ],
  "latest": {
@@ -7847,6 +7871,13 @@
      "note": "show me the animation in the preview in the workshop and make the tenticles flush with the pages and green particles and mist coming from the pages into the tenticles",
      "choice": "",
      "done": "The tentacles' roots flush with the pages; green mist (two layers) and green motes streaming off the pages out along the tentacles (your PC); the workshop's Spells tab plays the squirm frame by frame from the game's own loop, the mist flowing."
+    },
+    {
+     "when": "2026-12-01 01:05",
+     "where": "chat",
+     "note": "YES this is the direction I want to go with all the art design in my mod for my weapons in game and on the preview this feels like Bo3 Zombies. Give the tenticles octopus circles so they look more like octopus or squid tenticles. they need to have suction cups. and make the suction cups dark purple with 4k textures hyper realistic",
+     "choice": "Two rows, inner side; 4K painted relief; start restyling now - ask me for every change",
+     "done": "Two staggered rows of dark purple octopus suckers down the inside of each arm (lip, ribbed funnel, dark pit), a 2048 x 8192 colour and relief sheet (your PC); in the workshop too. The weapons' restyle: each change put to you before it's built."
     }
    ]
   },

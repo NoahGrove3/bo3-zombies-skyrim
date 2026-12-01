@@ -362,15 +362,99 @@ def tentacle_sheets():
     col = base * (0.55 + 0.6 * lum) * (0.8 + 0.4 * fib[..., None]) * (1 + 0.08 * crease[..., None])
     col = col * (1 - 0.45 * spot[..., None]) + np.array([0.55, 0.75, 0.45], np.float32) * 0.18 * np.exp(-(F1 / 5.0) ** 2)[..., None]
     col += np.array([0.02, 0.05, 0.03], np.float32) * (0.5 + 0.5 * fib[..., None])   # (a wet sheen)
-    D = np.dstack([np.clip(col, 0, 1), up_[..., 3]])
+    # (Noah, Dec 1: "octopus circles ... they need to have suction cups ... dark purple with 4k textures hyper realistic"; his picks:
+    # two rows on the inner side, 4K painted relief) the sheet taken to 4K-class (2048 round x 8192 along) and two staggered rows of
+    # suckers laid down the inside of each arm's curl (u 0.58 - found from the arms' own bend), each a real octopus sucker in relief:
+    # a raised fleshy lip, a dished funnel ribbed with radial grooves, a small raised ring round a dark central pit; big at the root,
+    # shrinking to pinheads at the tip, round on the arm's surface (the sheet's stretch round and along the arm undone)
+    W2, H2 = 2048, 8192
+    big = lambda a: np.asarray(Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8)).resize((W2, H2), Image.BICUBIC), np.float32) / 255
+    col2 = np.dstack([big(np.clip(col[..., i], 0, 1)) for i in range(3)])
+    alpha2 = big(up_[..., 3])
+    lum2 = big(np.clip(lum[..., 0] / 2, 0, 1)) * 2
+    fine = grain(2048, 2048, 36, ((1.0, 1.0), (2.5, 0.5)))
+    fine = np.tile(fine, (H2 // 2048, 1))
+    # the arm as measured (tools: its rings' centres and radii, v 0 = the tip, v 1 = the root)
+    TV = np.array([0, .056, .111, .167, .222, .278, .333, .389, .444, .5, .556, .611, .667, .722, .778, .833, .889, .944, 1])
+    TR = np.array([.09, .15, .31, .27, .4, .37, .41, .43, .46, .48, .51, .53, .56, .59, .63, .68, .75, .87, 1.01])
+    TR = np.maximum.accumulate(np.convolve(np.pad(TR, 1, mode='edge'), [1 / 3] * 3, 'valid'))   # (smoothed, never thinner toward the root)
+    TS = np.array([0, .48, 1.18, 1.87, 2.57, 3.27, 3.75, 4.24, 4.83, 5.31, 5.78, 6.26, 6.74, 7.22, 7.8, 8.25, 8.74, 9.29, 9.87])
+    rad = lambda v: np.interp(v, TV, TR); arc = lambda v: np.interp(v, TV, TS); arc_v = lambda sv: np.interp(sv, TS, TV)
+    UC, ROW = 0.58, 0.0875
+    hgt = (lum2 - 1) * 0.05 + fine * 0.0035           # (the skin's own folds, a fine grain)
+    cup = np.zeros((H2, W2), np.float32); hc = np.zeros((H2, W2), np.float32); spec = np.full((H2, W2), 0.4, np.float32)
+    ccol = np.zeros((H2, W2, 3), np.float32)
+    rng = np.random.default_rng(37)
+    sv, side = 9.45, 1
+    while True:
+        v = arc_v(sv); r = rad(v)
+        if v < 0.07: break
+        R = 0.30 * r
+        uc = UC + side * ROW + rng.normal(0, 0.006); vs = sv + rng.normal(0, 0.03 * R)
+        R *= 1 + rng.normal(0, 0.05)
+        # its patch on the sheet
+        vlo, vhi = arc_v(vs - 1.35 * R), arc_v(vs + 1.35 * R)
+        y0, y1 = int(vlo * H2) - 2, int(vhi * H2) + 3
+        du = 1.35 * R / (2 * np.pi * rad(vlo))
+        x0, x1 = int((uc - du) * W2) - 2, int((uc + du) * W2) + 3
+        yy, xx = np.mgrid[max(y0, 0):min(y1, H2), x0:x1]
+        vv = (yy + 0.5) / H2; uu = (xx + 0.5) / W2
+        dy = arc(vv) - vs; dx = (uu - uc) * 2 * np.pi * rad(vv)
+        rho = np.hypot(dx, dy) / R; th = np.arctan2(dy, dx)
+        xs = xx % W2
+        sm = lambda e0, e1, t: np.clip((t - e0) / (e1 - e0), 0, 1) ** 2 * (3 - 2 * np.clip((t - e0) / (e1 - e0), 0, 1))
+        wob = 1 + 0.025 * np.sin(5 * th + rng.random() * 6.3)               # (a living lip: not a perfect circle)
+        q = rho * wob
+        lip = np.exp(-((q - 0.84) / 0.1) ** 2)
+        skirt = 0.28 * sm(1.3, 0.95, q)
+        dish = -0.42 * sm(0.78, 0.3, q)
+        ribs = 0.07 * np.cos(24 * th) * sm(0.3, 0.42, q) * sm(0.8, 0.66, q)
+        ring = 0.3 * np.exp(-((q - 0.22) / 0.06) ** 2)
+        pit = -0.75 * sm(0.16, 0.07, q)
+        dent = 0.025 * np.cos(q * 70) * lip
+        h = skirt + lip * 0.9 + dish + ribs + ring + pit + dent
+        m = sm(1.3, 1.0, q)                                                  # (how much of this pixel is sucker)
+        # its colours: dark purple flesh - a paler violet on the lip's crest, deep plum in the funnel, near black in the pit
+        cr = np.array([0.25, 0.085, 0.29], np.float32) * (1 + rng.normal(0, 0.07))   # (each its own shade of plum)
+        c = cr * (0.85 + 0.3 * lip[..., None]) + np.array([0.07, 0.035, 0.075], np.float32) * lip[..., None] ** 3   # (the lip thin and paler at its crest)
+        c = c * (1 - 0.5 * sm(0.8, 0.32, q))[..., None]                                   # (the funnel deeper)
+        c = c * (1 + 0.22 * np.cos(24 * th) * sm(0.3, 0.42, q) * sm(0.8, 0.66, q))[..., None]   # (its ribs)
+        c = c + np.array([0.09, 0.03, 0.1], np.float32) * (ring / 0.3)[..., None] * 0.6     # (the inner ring round the pit)
+        c = c * (1 - 0.88 * sm(0.17, 0.08, q))[..., None]
+        ok = yy >= 0
+        sl = (yy, xs)
+        old = cup[sl]
+        take = m > old
+        cup[sl] = np.where(take, m, old)
+        hc[sl] = np.where(old > 0, np.maximum(hc[sl], h), h)          # (where two suckers' skirts meet: the higher - no seam)
+        ccol[sl] = np.where(take[..., None], c, ccol[sl])
+        spec[sl] = np.where(take, 0.4 + 0.5 * m * (0.6 + 0.4 * lip), spec[sl])
+        sv -= 1.1 * R * 1.0; side = -side
+    hgt = hgt * (1 - cup) + hc
+    grit = fine * 0.08
+    cupc = np.clip(ccol * (1 + grit[..., None]), 0, 1)
+    # the skin right round each sucker darkened a touch (where it meets the arm) and tinted toward the cups' plum
+    edge = np.clip(cup * 4, 0, 1) * (1 - cup)
+    col2 = col2 * (1 - 0.25 * edge[..., None]) + np.array([0.06, 0.0, 0.07], np.float32) * edge[..., None]
+    col2 = col2 * (1 - cup[..., None]) + cupc * cup[..., None]
+    D = np.dstack([np.clip(col2, 0, 1), np.maximum(alpha2, cup)])
     write_dds(D, TEX_OUT.parent / 'spellmenu' / 'sk_tentacle_d.dds', 'DXT5')
-    # the glow map: veins - a slow field's zero lines, stretched along the length, branching; brightest toward the tip
+    # its normal map from the relief (the lip's light and shade, the funnels' hollows), its alpha the wet shine - glossier on the cups
+    gy, gx = np.gradient(hgt)
+    k = 60.0
+    nv = np.dstack([-gx * k, -gy * k, np.ones_like(hgt)]); nv /= np.linalg.norm(nv, axis=-1, keepdims=True)
+    write_dds(np.dstack([nv * 0.5 + 0.5, spec]), TEX_OUT.parent / 'spellmenu' / 'sk_tentacle_n.dds', 'DXT5')
+    del nv, gx, gy
+    np.save('/tmp/tent/cupmask.npy', cup[::2, ::2].astype(np.float16))
+    # the glow map: veins - a slow field's zero lines, stretched along the length, branching; brightest toward the tip; none on the
+    # suckers (they stay dark purple)
+    cupm = cup[::2, ::2]
     v1 = grain(H // 4, W, 33, ((10, 1.0), (24, 0.5)))
     v2 = grain(H // 4, W, 34, ((5, 1.0), (12, 0.5)))
     vein = np.exp(-(v1 / 0.06) ** 2) + 0.6 * np.exp(-(v2 / 0.05) ** 2)
     vein = np.asarray(Image.fromarray(np.clip(vein * 255, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
     along = np.linspace(1.0, 0.45, H)[:, None]                        # (V 0 at the tip: brighter there)
-    g = np.clip(vein * along * 1.2, 0, 1)
+    g = np.clip(vein * along * 1.2, 0, 1) * (1 - np.clip(cupm * 1.2, 0, 1))
     G = np.dstack([g * 0.35, g * 1.0, g * 0.45, np.ones_like(g)])
     write_dds(G, TEX_OUT.parent / 'spellmenu' / 'sk_tentacle_g.dds', 'DXT1')
     print('tentacle sheets ->', TEX_OUT.parent / 'spellmenu')
@@ -398,6 +482,7 @@ def apocrypha_tentacles():
     subprocess.run(UNSEQ, check=True)
     subprocess.run([str(T / 'nifdrop'), str(tmp), str(tmp), 'Box01', 'Plane05:0', 'Plane06:0', 'Plane07:0', 'Plane08:0', 'Plane09:0'], check=True)
     subprocess.run([str(T / 'texswap'), str(tmp), str(tmp), 'textures\\dlc02\\effects\\GrowTenticle.dds', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_d.dds'], check=True)
+    subprocess.run([str(T / 'texswap'), str(tmp), str(tmp), 'textures\\dlc02\\dungeons\\apocrypha\\DarkTentacle01_n.dds', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_n.dds'], check=True)   # (Dec 1: the suckers' relief)
     sys.path.insert(0, str(ROOT / 'tools'))
     import spellmenu as SM
     book = SM.WORK / 'apocrypha_book.nif'

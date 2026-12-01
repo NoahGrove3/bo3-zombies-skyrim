@@ -198,10 +198,17 @@ def export_model(key, rel):
         if s['kind'] == 'effect': m['glow'] = 1
         if s['kind'] == 'effect' and key == 'spell_apocrypha': m['tint'] = '#4dff6a'   # (its glows are the game's grey art lit green by the shader)
         tp = find_tex(s['tex']) if s['tex'] else None
+        big = 'sk_tentacle' in (s['tex'] or '')   # (Dec 1: the Apocrypha's tentacles - their suckers want the sheet sharp, not a thumbnail)
         if tp and tp not in cache:
-            im = Image.open(tp).convert('RGB'); im.thumbnail((384, 384)); b = io.BytesIO(); im.save(b, 'JPEG', quality=78)
+            im = Image.open(tp).convert('RGB'); im.thumbnail((512, 2048) if big else (384, 384)); b = io.BytesIO(); im.save(b, 'JPEG', quality=84 if big else 78)
             cache[tp] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
         if tp: m['map'] = cache[tp]
+        if big and s['kind'] != 'effect':   # (and their relief: the suckers' lips and hollows catching the light)
+            npth = find_tex(s['tex'].replace('_d.dds', '_n.dds'))
+            if npth and npth not in cache:
+                im = Image.open(npth).convert('RGB'); im.thumbnail((512, 2048)); b = io.BytesIO(); im.save(b, 'JPEG', quality=88)
+                cache[npth] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
+            if npth: m['nmap'] = cache[npth]
         else: m['color'] = guess(s['tex'] + ' ' + s['name'])
         head.append(m)
         buf.write(np.round((V - lo) / span * 65535 - 32768).clip(-32768, 32767).astype('<i2').tobytes())

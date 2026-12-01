@@ -198,6 +198,14 @@ function weaponModel(d, hide) {
     if (s.glow) {   // (the model's own glow - a ghostly blade, a gem's light: drawn added, as the game's effect shader does)
       m = new THREE.MeshBasicMaterial({ map: m.map || null, color: s.tint ? new THREE.Color(s.tint) : m.map ? 0xffffff : new THREE.Color(s.color || '#ffffff'), transparent: true, opacity: s.tint ? (/Mist|Motes/.test(s.name) ? 1 : 0.6) : 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
       if (d.anim && d.anim.scroll && d.anim.scroll[s.name] && m.map) { m.map = m.map.clone(); m.map.needsUpdate = true; }   // (its own copy: it flows by itself)
+      if (/_Aura$/.test(s.name) && m.map) {   // (a tentacle's skin of light: bright at its edges only, as the game's effect shader's falloff - so the suckers' purple shows through face-on)
+        const mp = m.map.clone(); mp.needsUpdate = true;
+        m = new THREE.ShaderMaterial({ uniforms: { map: { value: mp }, tint: { value: new THREE.Color(s.tint || '#4dff6a') }, off: { value: new THREE.Vector2() } },
+          vertexShader: 'varying vec2 vU; varying vec3 vN, vV; void main(){ vU = uv; vec4 mv = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+          fragmentShader: 'uniform sampler2D map; uniform vec3 tint; uniform vec2 off; varying vec2 vU; varying vec3 vN, vV; void main(){ float f = 1. - abs(dot(normalize(vN), vV)); f = pow(f, 2.2); vec3 t = texture2D(map, vU + off).rgb; gl_FragColor = vec4(tint * (0.25 + 1.4 * t) * f * 0.9, 1.); }',
+          transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+        m.aura = true;
+      }
       const gm = new THREE.Mesh(geo, m); if (!d.anim) gm.layers.enable(1); gm.renderOrder = 2;   // (no bloom on a moving model's glows: its bloom pass would show them through the book's cover)
       gm.userData.nm = s.name; g.add(gm);
     } else { const mm = new THREE.Mesh(geo, m); mm.userData.nm = s.name; g.add(mm); }
@@ -563,6 +571,7 @@ function animTick(v, t) {
       pos.needsUpdate = true;
       if ((v.__nf = (v.__nf || 0) + 1) % 2 === 0) m.geometry.computeVertexNormals();
     }
+    if (m.material.aura) m.material.uniforms.off.value.set(0, -(t / 2.5) % 1);   // (its light flowing along the arm)
     const sc = A.scroll && A.scroll[nm];
     if (sc && m.material.map) m.material.map.offset.set(sc[0] ? (t / sc[0]) % 1 : 0, sc[1] ? (t / sc[1]) % 1 : 0);
   }
