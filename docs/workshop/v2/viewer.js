@@ -196,9 +196,11 @@ function weaponModel(d, hide) {
       m = new THREE.MeshStandardMaterial({ map: t, normalMap: nm, normalScale: new THREE.Vector2(1, -1), metalness: 0.35, roughness: 0.62, side: THREE.DoubleSide });   // (Noah, Nov 29: "too shiny")
     } else m = new THREE.MeshStandardMaterial({ color: new THREE.Color(s.color).convertSRGBToLinear(), metalness: 0.4, roughness: 0.6, side: THREE.DoubleSide });
     if (s.glow) {   // (the model's own glow - a ghostly blade, a gem's light: drawn added, as the game's effect shader does)
-      m = new THREE.MeshBasicMaterial({ map: m.map || null, color: m.map ? 0xffffff : new THREE.Color(s.color || '#ffffff'), transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-      const gm = new THREE.Mesh(geo, m); gm.layers.enable(1); gm.renderOrder = 2; g.add(gm);
-    } else g.add(new THREE.Mesh(geo, m));
+      m = new THREE.MeshBasicMaterial({ map: m.map || null, color: s.tint ? new THREE.Color(s.tint) : m.map ? 0xffffff : new THREE.Color(s.color || '#ffffff'), transparent: true, opacity: s.tint ? (/Mist|Motes/.test(s.name) ? 1 : 0.6) : 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+      if (d.anim && d.anim.scroll && d.anim.scroll[s.name] && m.map) { m.map = m.map.clone(); m.map.needsUpdate = true; }   // (its own copy: it flows by itself)
+      const gm = new THREE.Mesh(geo, m); if (!d.anim) gm.layers.enable(1); gm.renderOrder = 2;   // (no bloom on a moving model's glows: its bloom pass would show them through the book's cover)
+      gm.userData.nm = s.name; g.add(gm);
+    } else { const mm = new THREE.Mesh(geo, m); mm.userData.nm = s.name; g.add(mm); }
     for (let i = 0; i < pos.length; i += 9) pts.push([pos[i], pos[i + 1], pos[i + 2]]);
   }
   return { g, pts };
@@ -284,9 +286,10 @@ function weaponView(cv, onInfo) {
   cv.addEventListener('wheel', e => { e.preventDefault(); v.zoom = Math.max(0.25, Math.min(2.5, v.zoom * Math.exp(e.deltaY * 0.0012))); placeCam(); }, { passive: false });
   cv.addEventListener('dblclick', () => { v.yaw = 0; v.pitch = 0; v.zoom = 1; placeCam(); });
   v.tick = t => {
+    if (v.model && v.d && v.d.anim) animTick(v, t);   // (a model's own moving parts: the Apocrypha's tentacles squirming)
     if (!v.fx) return;
     if (v.aura) v.aura.tick(t, root); if (v.aura2) v.aura2.tick(t, root);
-    if (v.sparks) v.sparks.u.time.value = t;
+    if (v.sparks) v.sparks.u.time.value = t; if (v.sparks2) v.sparks2.u.time.value = t;
     // (Noah, Nov 26 night: "make sure the look animations are 360") a slow turntable, whole turns, unless you're turning it
     if (v.spin && !drag) { v.yaw += 0.008; placeCam(); }
     for (const [fx, gm] of [[v.fx, v.gain == null ? 1 : v.gain], [v.fx2, v.gain2 == null ? 1 : v.gain2]]) {
@@ -312,11 +315,25 @@ function weaponView(cv, onInfo) {
       while (root.children.length) root.remove(root.children[0]);
       v.model = weaponModel(d, v.hide); root.add(v.model.g); v.d = d; v.fx = null; v.look = null;
       // (a model's own moving parts the preview can't read from it - the Sweetroll's fuse spitting sparks, as its model does in the game)
-      v.sparks = null;
+      v.sparks = null; v.sparks2 = null;
       if (MODEL_SPARKS[keyName] && typeof Particles === 'function') {
         const P = Particles({ cap: 90, el: 'fire', loop: true, grav: [0, -38, 0], gain: 2.6, c: ['#ffd27a', '#ff9a3a', '#ff5a1a'] });
         burstInto(P, 90, MODEL_SPARKS[keyName], { dir: [0, 1, 0], spread: 0.65, speed: [6, 16], life: [0.25, 0.6], size: [0.35, 0.08], tw: 0.6 });
         root.add(P); v.sparks = P;
+      }
+      // (Noah, Dec 1: "green particles and mist coming from the pages into the tenticles") the Grasp of Apocrypha's motes and mist
+      // rising off its open pages and drifting out along the tentacles, as its model's mist and motes scroll in the game (no
+      // bloom on them: it would show them through the book's cover)
+      if (keyName === 'spell_apocrypha' && typeof Particles === 'function') {
+        const M = Particles({ cap: 260, el: 'arcane', loop: true, turb: 0.7, gain: 2.4, c: ['#1d7a32', '#4dff6a', '#d2ffc0'] });
+        const F = Particles({ cap: 70, el: 'arcane', loop: true, turb: 0.4, gain: 0.55, c: ['#0f4a1c', '#2fae48', '#7dff95'] });
+        for (const x of [-3, -1.5, 0, 1.5, 3]) for (const z of [2.5, 4.5, 6.5]) {
+          const at = [x, -6.3 - Math.abs(x) / 4, z];
+          burstInto(M, 16, at, { dir: [-x * 0.05, -1, (z - 4.5) * 0.05], spread: 0.3, speed: [3, 6.5], drag: 0.25, jit: 1.4, life: [1.6, 2.8], size: [0.42, 0.1], tw: 3 });
+          burstInto(F, 4, at, { dir: [0, -1, 0], spread: 0.25, speed: [2, 4], drag: 0.2, jit: 1.2, life: [2, 3], size: [1.4, 3.4], tw: 3 });
+        }
+        for (const P of [M, F]) { P.layers.disable(1); root.add(P); }
+        v.sparks = M; v.sparks2 = F;
       }
       // frame it: the long axis across, the flat of the blade to you, the effect's end to the right
       const art = weaponFx(d, 'o1');
@@ -515,4 +532,38 @@ function spellView(cv, spec, o = {}) {
   };
   v.ready = true;
   return GL.add(v);
+}
+
+// (Noah, Dec 1: "show me the animation in the preview in the workshop") a model that brings its own frames (tools/skyrimmat.py
+// apocrypha_frames: the Grasp of Apocrypha's tentacles posed through their loop) moved through them, each moment blended from the
+// two frames round it - the same squirm the game plays - and its mist and motes flowing as their scroll in the game
+async function animPrep(d) {
+  if (d.anim.ready) return d.anim.ready;
+  d.anim.ready = (async () => {
+    const F = {};
+    for (const [nm, b64] of Object.entries(d.anim.shapes)) {
+      const bin = Uint8Array.from(atob(b64), ch => ch.charCodeAt(0));
+      F[nm] = new Float32Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    }
+    d.anim.F = F; return F;
+  })();
+  return d.anim.ready;
+}
+function animTick(v, t) {
+  const A = v.d.anim;
+  if (!A.F) { animPrep(v.d); return; }
+  const n = A.n, f = ((t / A.period) % 1) * n, f0 = Math.floor(f) % n, f1 = (f0 + 1) % n, w = f - Math.floor(f);
+  for (const m of v.model.g.children) {
+    const nm = m.userData.nm;
+    const fr = A.F[nm];
+    if (fr) {
+      const pos = m.geometry.attributes.position, per = pos.count * 3, a = pos.array;
+      if (fr.length < per * n) continue;
+      for (let i = 0; i < per; i++) a[i] = fr[f0 * per + i] * (1 - w) + fr[f1 * per + i] * w;
+      pos.needsUpdate = true;
+      if ((v.__nf = (v.__nf || 0) + 1) % 2 === 0) m.geometry.computeVertexNormals();
+    }
+    const sc = A.scroll && A.scroll[nm];
+    if (sc && m.material.map) m.material.map.offset.set(sc[0] ? (t / sc[0]) % 1 : 0, sc[1] ? (t / sc[1]) % 1 : 0);
+  }
 }

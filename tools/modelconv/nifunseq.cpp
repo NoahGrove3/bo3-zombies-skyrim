@@ -203,6 +203,8 @@ int main(int argc, char** argv)
 	for (int i = 4; i + 3 < argc; ++i)
 		if (!strcmp(argv[i], "wiggle")) {
 			const float P = std::atof(argv[i + 1]), amp = std::atof(argv[i + 2]) * 3.14159265f / 180.0f, curl = std::atof(argv[i + 3]) * 3.14159265f / 180.0f;
+			float t0w = 0.0f;   // (wigglephase <t>: its rest the loop's moment t - the workshop's frames)
+			for (int j = 4; j + 1 < argc; ++j) if (!strcmp(argv[j], "wigglephase")) t0w = std::atof(argv[j + 1]);
 			std::map<std::string, int> arm;   // (which tentacle a bone is on: its root's order)
 			int arms = 0, done = 0;
 			for (uint32_t bi = 0; bi < hdr.GetNumBlocks(); ++bi) {
@@ -239,7 +241,7 @@ int main(int argc, char** argv)
 				ip->translation = rest.translation; ip->scale = 1.0f; ip->rotation = at(0.0f);
 				tc->startTime = 0.0f; tc->stopTime = P; tc->frequency = 1.0f;
 				// (its rest the loop's first moment, so a still picture of it - the workshop's - shows it so)
-				auto t0 = rest; const auto q = at(0.0f);
+				auto t0 = rest; const auto q = at(t0w);
 				const float w = q.w, x = q.x, y = q.y, z = q.z;
 				t0.rotation = Matrix3(1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w),
 				                      2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w),

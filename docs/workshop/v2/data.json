@@ -2451,9 +2451,9 @@
    "sys": "tablet",
    "t": "The Grasp of Apocrypha's tentacles: Hermaeus Mora's own",
    "st": "ready",
-   "what": "Your notes and picks: in the Magic menu the book stands open toward you with Hermaeus Mora's own tentacles from Dragonborn (the Black Books' - real, skinned 3D tentacles) coming out of the centre of its pages the way the pages face. (Dec 1) Short and thick like a green octopus's arms, parted at their roots and curled; they squirm like Li'l Arnie's from Black Ops 3 Zombies - a slow wave running down each arm from root to tip, the tip circling, each arm in its own time, 3 s a loop (made to play by itself); their skin octopus green, mottled, and a skin of green light flowing along each, bright at its edges, green veins glowing within. From your install, on your PC only.",
+   "what": "Your notes and picks: in the Magic menu the book stands open toward you with Hermaeus Mora's own tentacles from Dragonborn (the Black Books' - real, skinned 3D tentacles) coming out of the centre of its pages the way the pages face, their roots flush with the pages (Dec 1). Short and thick like a green octopus's arms, parted at their roots and curled; they squirm like Li'l Arnie's from Black Ops 3 Zombies - a slow wave running down each arm from root to tip, the tip circling, each arm in its own time, 3 s a loop (made to play by itself); their skin octopus green, mottled, and a skin of green light flowing along each, bright at its edges, green veins glowing within. (Dec 1) Green mist and motes of green light rise off the pages and stream out along the tentacles. The workshop's Spells tab plays the same squirm (the game's own loop, frame by frame) and the mist flowing. From your install, on your PC only.",
    "how": "Open the Magic menu on the Grasp of Apocrypha; turn it, and watch the tentacles for a few seconds.",
-   "look": "Three short green octopus arms curling out of the open pages, squirming slowly, glowing green. If they stand still, tell me - their loop is the one thing I can't check from here.",
+   "look": "Three short green octopus arms curling out of the open pages from flush with them, squirming slowly, glowing green, green mist and motes streaming from the pages along them. If they stand still, tell me - their loop is the one thing I can't check from here.",
    "note": "",
    "since": "5c40f43"
   }
@@ -3345,6 +3345,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "c62b791",
+   "when": "2026-12-01 00:26",
+   "what": "The Grasp of Apocrypha: its book's spine a real rounded leather back with raised bands (not a cylinder); in the Magic menu (his PC) the tentacles short, thick green octopus arms parted and curled, a glowing green skin on them, squirming like Li'l Arnie's (our own wave loop, nifunseq wiggle)"
+  },
   {
    "sha": "5c40f43",
    "when": "2026-11-30 10:19",
@@ -7835,6 +7840,13 @@
      "note": "make the tenticle animation like little arnies from black ops 3 zombies",
      "choice": "",
      "done": "Their animation our own: a slow squirming wave down each arm, the tips circling, each arm in its own time, 3 s a loop (your PC)."
+    },
+    {
+     "when": "2026-12-01 00:28",
+     "where": "chat",
+     "note": "show me the animation in the preview in the workshop and make the tenticles flush with the pages and green particles and mist coming from the pages into the tenticles",
+     "choice": "",
+     "done": "The tentacles' roots flush with the pages; green mist (two layers) and green motes streaming off the pages out along the tentacles (your PC); the workshop's Spells tab plays the squirm frame by frame from the game's own loop, the mist flowing."
     }
    ]
   },
@@ -22278,7 +22290,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "5c40f43",
+ "checked": "c62b791",
  "tablooks": {
   "fushammer": [
    {

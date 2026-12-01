@@ -389,11 +389,13 @@ def apocrypha_tentacles():
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path('/tmp/tent/t_loop.nif')
     s = 0.018   # (Noah, Nov 30 night: the tentacles half as big - his pick: just the tentacles; Dec 1: "shorter and thicker")
-    subprocess.run([str(T / 'nifunseq'), str(raw), str(tmp), 'AutoLoop', 'TenticleBookAttach', str(s), str(25 * s), str(-7.0 + 3 * s), str(4.5 + 4 * s), '90',   # (Noah, Dec 1: "coming out of the center of the pages facing the same direction" - turned to point out of the open pages, toward you)
+    UNSEQ = [str(T / 'nifunseq'), str(raw), str(tmp), 'AutoLoop', 'TenticleBookAttach', str(s), str(25 * s), str(-6.2 + 3 * s), str(4.5 + 4 * s), '90',   # (Dec 1: their roots in the pages - flush, no gap)
+                      # (Noah, Dec 1: "coming out of the center of the pages facing the same direction" - turned to point out of the open pages, toward you)
                    
                     'emissive', '0.25', '0.9', '0.35', '0.6', 'fatten', '10', 'spread', '8', 'wiggle', '3.0', '28', '18',   # (Dec 1: "like little arnies from black ops 3 zombies" - a slow squirming octopus wave down each arm, 3 s a loop)
                    
-                    'aura', 'textures\\CurseOfAlduin\\spellmenu\\surf_soul.dds', '0.35', '1.0', '0.45', '1.6', '1.18', '-2.5', 'glowmap', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_g.dds'], check=True)
+                    'aura', 'textures\\CurseOfAlduin\\spellmenu\\surf_soul.dds', '0.35', '1.0', '0.45', '1.6', '1.18', '-2.5', 'glowmap', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_g.dds']
+    subprocess.run(UNSEQ, check=True)
     subprocess.run([str(T / 'nifdrop'), str(tmp), str(tmp), 'Box01', 'Plane05:0', 'Plane06:0', 'Plane07:0', 'Plane08:0', 'Plane09:0'], check=True)
     subprocess.run([str(T / 'texswap'), str(tmp), str(tmp), 'textures\\dlc02\\effects\\GrowTenticle.dds', 'textures\\CurseOfAlduin\\spellmenu\\sk_tentacle_d.dds'], check=True)
     sys.path.insert(0, str(ROOT / 'tools'))
@@ -405,12 +407,61 @@ def apocrypha_tentacles():
     J = SM.Job()
     J.card('Glow', SM.GLOW, 16, green, 0.3, flip=False, at=(0.0, -9, 4.5))
     J.card('TipGlow', SM.GLOW, 9, green, 0.25, flip=False, at=(0.0, -14, 4.5))
+    # (Noah, Dec 1: "green particles and mist coming from the pages into the tenticles") a green mist and motes drawn up off the
+    # pages and along the arms: open funnels from the page face out along the tentacles, wide at the pages, their textures flowing
+    # outward, faded at both ends
+    def tube(name, t, col, sc, y0, y1, r0, r1, us, vs, nu=20, nv=10):
+        V, UV, A, F = [], [], [], []
+        for i in range(nv + 1):
+            q = i / nv; y = y0 + (y1 - y0) * q; r = r0 + (r1 - r0) * q
+            for j in range(nu + 1):
+                a = 2 * math.pi * j / nu
+                V.append((r * math.cos(a), y, 4.5 + r * math.sin(a))); UV.append((j / nu * 2, 1 - q)); A.append(math.sin(math.pi * q) ** 1.1)
+        for i in range(nv):
+            for j in range(nu):
+                a = i * (nu + 1) + j; b = a + 1; c = a + nu + 1; d = c + 1
+                F += [(a, c, b), (b, c, d)]
+        J.mesh(name, f'tex={t} color={col[0]:.3f},{col[1]:.3f},{col[2]:.3f},1 scale={sc:.3f} blend=add uscroll={us} vscroll={vs}', V, UV, F, A)
+    # (each starts at the open pages' face where its ring meets them - the pages slant back from the spine, y = -6 - |x|/4 -
+    # so no ring pokes out through the cover behind)
+    tube('PageMist', SM.SWIRL, green, 0.55, -7.6, -14.5, 6.0, 2.2, 7, 3.2)
+    tube('PageMist2', SM.SWIRL, (0.3, 0.8, 0.35), 0.4, -7.2, -12.5, 4.5, 3.0, -9, 4.4)
+    tube('PageMotes', SM.MOTES, (0.6, 1.0, 0.6), 0.75, -7.35, -15.5, 5.0, 1.8, 5, 2.4)
     job = [f'out {out}', f'base {tmp}'] + J.L
     (SM.WORK / 'apocrypha_sky.job').write_text('\n'.join(job) + '\n')
     subprocess.run([str(T / 'fxwrite'), str(SM.WORK / 'apocrypha_sky.job')], check=True)
     print('apocrypha ->', out)
+    return UNSEQ
+
+
+def apocrypha_frames(n=30, period=3.0):
+    """(Noah, Dec 1: "show me the animation in the preview in the workshop") the tentacles' squirm for the workshop: the loop
+    posed at n moments (nifunseq wigglephase), each pose's points for every tentacle shape, laid into the Magic-menu model's
+    workshop copy (live/spell_apocrypha.json) as its frames - and the mist and motes' scrolling, so they flow there as in the game"""
+    import base64, gzip, json
+    UNSEQ = apocrypha_tentacles()
+    frames = {}
+    for k in range(n):
+        tmp = pathlib.Path(f'/tmp/tent/frame.nif')
+        args = list(UNSEQ); args[2] = str(tmp); args += ['wigglephase', f'{period * k / n:.4f}']
+        subprocess.run(args, check=True, capture_output=True)
+        raw = subprocess.run([str(T / 'nifworld'), str(tmp)], capture_output=True, text=True).stdout
+        cur = None
+        for l in raw.splitlines():
+            if l.startswith('shape'): cur = l.split('\t')[0][6:]; frames.setdefault(cur, []).append([]) if cur.startswith('Object') else None
+            elif l.startswith('v ') and cur and cur.startswith('Object'): frames[cur][-1].append([float(x) for x in l.split()[1:4]])
+    live = ROOT / 'build' / 'preview' / 'live' / 'spell_apocrypha.json'
+    d = json.loads(live.read_text())
+    anim = {'period': period, 'n': n, 'shapes': {}}
+    for nm, fr in frames.items():
+        a = np.asarray(fr, np.float32)   # (n, verts, 3)
+        anim['shapes'][nm] = base64.b64encode(gzip.compress(a.tobytes(), 9)).decode()
+    anim['scroll'] = {'PageMist': [7, 3.2], 'PageMist2': [-9, 4.4], 'PageMotes': [5, 2.4]}
+    d['anim'] = anim
+    live.write_text(json.dumps(d, separators=(',', ':')))
+    print('frames', n, 'for', list(frames), '->', live, live.stat().st_size // 1024, 'KB')
 
 if __name__ == '__main__':
     names = sys.argv[1:] or list(MATS) + ['giantclub', 'sweetroll', 'eggsac']
     for nm in names:
-        {'giantclub': giantclub, 'sweetroll': sweetroll, 'eggsac': eggsac, 'apocrypha': apocrypha_tentacles}.get(nm, lambda: material(nm))()
+        {'giantclub': giantclub, 'sweetroll': sweetroll, 'eggsac': eggsac, 'apocrypha': apocrypha_tentacles, 'apocrypha_frames': apocrypha_frames}.get(nm, lambda: material(nm))()

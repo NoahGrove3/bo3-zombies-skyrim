@@ -50,7 +50,7 @@ def root_scale(path):
     except Exception: return 1.0
 
 
-def read_model(path):
+def read_model(path, fx=False):
     raw = subprocess.run([str(W.TOOLS / 'nifworld'), str(path)], capture_output=True, text=True, check=True).stdout
     shapes, cur = [], None
     for l in raw.splitlines():
@@ -60,7 +60,7 @@ def read_model(path):
             q = l.split(); cur['v'].append([float(x) for x in q[1:4]]); cur['uv'].append([float(q[4]), float(q[5])] if len(q) >= 6 else [0, 0])
         elif l.startswith('t '): cur['t'].append([int(x) for x in l.split()[1:4]])
     import re
-    return [s for s in shapes if s['t'] and (s['kind'] == 'lit' or not re.search(r'haze|glow|bead|aura|mote|spark|mist(?!blade)', s['name'], re.I))]   # (the steel, and a ghostly blade - not the soft glows, which the game softens itself)
+    return [s for s in shapes if s['t'] and (fx or s['kind'] == 'lit' or not re.search(r'haze|glow|bead|aura|mote|spark|mist(?!blade)', s['name'], re.I))]   # (the steel, and a ghostly blade - not the soft glows, which the game softens itself)
 
 
 def art_rows(key, look):
@@ -186,7 +186,8 @@ def export_model(key, rel):
     """a model alone, no art of ours on it (the Wyrmspine Javelin in flight, for its bounce's preview)"""
     path = SKYMAT / 'Meshes' / rel.replace('\\', '/')   # (his PC's own version first, as the game has it)
     if not path.exists(): path = ROOT / 'assets' / 'fx' / 'Meshes' / rel.replace('\\', '/')
-    model = read_model(path)
+    model = read_model(path, fx=key.startswith('spell_'))   # (a spell model shows its own glows: the Apocrypha's mist and motes, its tentacles' aura)
+    model = [s for s in model if s['name'] not in ('Glow', 'TipGlow')]   # (not its flat glow cards: the game turns them to face you, here they'd stand as discs)
     allp = np.concatenate([np.array(s['v']) for s in model])
     lo, hi = allp.min(0) - 1, allp.max(0) + 1
     span = np.maximum(hi - lo, 1e-3)
@@ -195,6 +196,7 @@ def export_model(key, rel):
         V = np.array(s['v']); U = np.array(s['uv']); T = np.array(s['t'])
         m = {'k': 'm', 'n': len(V), 'nt': len(T), 'i32': len(V) >= 65536, 'name': s['name'], 'tex': (s['tex'] or '').split('\\')[-1]}
         if s['kind'] == 'effect': m['glow'] = 1
+        if s['kind'] == 'effect' and key == 'spell_apocrypha': m['tint'] = '#4dff6a'   # (its glows are the game's grey art lit green by the shader)
         tp = find_tex(s['tex']) if s['tex'] else None
         if tp and tp not in cache:
             im = Image.open(tp).convert('RGB'); im.thumbnail((384, 384)); b = io.BytesIO(); im.save(b, 'JPEG', quality=78)

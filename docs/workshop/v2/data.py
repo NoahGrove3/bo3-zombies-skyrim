@@ -2001,6 +2001,11 @@ LATEST = dict(build=NB18, when='Nov 30, morning', title='Your notes: every spell
     'The Grasp of Apocrypha: Hermaeus Mora\'s own tentacles rising out of the book in 3D, writhing, green veins glowing (your PC).',
 ])
 
+NB19 = 'c62b791'   # (Dec 1: the book's spine and the tentacles' look - gone over: only tb_apotent and the spine changed)
+SYSTEMS_CHECKED = NB19
+U('tb_apotent', what='Your notes and picks: in the Magic menu the book stands open toward you with Hermaeus Mora\'s own tentacles from Dragonborn (the Black Books\' - real, skinned 3D tentacles) coming out of the centre of its pages the way the pages face, their roots flush with the pages (Dec 1). Short and thick like a green octopus\'s arms, parted at their roots and curled; they squirm like Li\'l Arnie\'s from Black Ops 3 Zombies - a slow wave running down each arm from root to tip, the tip circling, each arm in its own time, 3 s a loop (made to play by itself); their skin octopus green, mottled, and a skin of green light flowing along each, bright at its edges, green veins glowing within. (Dec 1) Green mist and motes of green light rise off the pages and stream out along the tentacles. The workshop\'s Spells tab plays the same squirm (the game\'s own loop, frame by frame) and the mist flowing. From your install, on your PC only.',
+  look='Three short green octopus arms curling out of the open pages from flush with them, squirming slowly, glowing green, green mist and motes streaming from the pages along them. If they stand still, tell me - their loop is the one thing I can\'t check from here.')
+
 def main():
     class_looks()
     wonder_looks()

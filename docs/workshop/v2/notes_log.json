@@ -86,6 +86,13 @@
     "note": "make the tenticle animation like little arnies from black ops 3 zombies",
     "choice": "",
     "done": "Their animation our own: a slow squirming wave down each arm, the tips circling, each arm in its own time, 3 s a loop (your PC)."
+   },
+   {
+    "when": "2026-12-01 00:28",
+    "where": "chat",
+    "note": "show me the animation in the preview in the workshop and make the tenticles flush with the pages and green particles and mist coming from the pages into the tenticles",
+    "choice": "",
+    "done": "The tentacles' roots flush with the pages; green mist (two layers) and green motes streaming off the pages out along the tentacles (your PC); the workshop's Spells tab plays the squirm frame by frame from the game's own loop, the mist flowing."
    }
   ]
  },
