@@ -1437,30 +1437,56 @@ function sfxUnlock() {
     if (SFX.ctx.state !== 'running') SFX.ctx.resume().catch(() => { });
   } catch (e) { SFX.ctx = null; }
 }
-function sfxElPlay(btn, fid, t) {   // (the fallback: the folder's preview in an <audio> element, from the take's start)
+function sfxDiag(path, why) {   // (Dec 1: which way his phone plays them, kept so I can see why without asking him)
+  if (SFX.diag === path + why) return; SFX.diag = path + why;
+  DB.set('sfxdiag', 'last', { path, why: String(why || '').slice(0, 300), ua: navigator.userAgent.slice(0, 300), ctx: SFX.ctx ? SFX.ctx.state : 'none' }).catch(() => { });
+}
+function sfxElPlay(btn, fid, t, why) {   // (the fallback: the folder's preview in an <audio> element, from the take's start)
+  sfxDiag('element', why);
   const P = D.sfxprev[fid], a = SFX.el = SFX.el || new Audio();
   a.preload = 'auto'; a.playsInline = true;
   const want = SFX.elSrc === fid ? null : P.sprite; if (want) { a.src = want; SFX.elSrc = fid; }
   const from = P.mark + t.t, to = from + t.len;
-  const tick = () => { if (SFX.cur !== ctl) return; if (a.currentTime >= to) { if (t.loop) a.currentTime = from; else { sfxStop(); return; } } requestAnimationFrame(tick); };
-  const ctl = { el: true, stop() { a.pause(); } };
+  const ctl = { el: true, stop() { a.pause(); a.muted = false; } };
   SFX.cur = ctl;
-  const go = () => { try { a.currentTime = from; } catch (e) { } a.play().then(() => { btn.innerHTML = '&#9632;'; btn.setAttribute('aria-label', 'Stop'); tick(); }).catch(() => { if (SFX.btn === btn) { sfxStop(); btn.title = 'This device didn\'t play it.'; } }); };
-  if (a.readyState >= 1 && !want) go(); else { a.addEventListener('loadedmetadata', go, { once: true }); a.load(); }
+  // (Dec 1: "it starts playing a bunch of different ones" - a phone can ignore a jump made before it's ready and play the folder from
+  // its start; so it plays muted, jumps, and is heard only once it's really at the take, and stops the moment it leaves it)
+  let tries = 0, live = false;
+  const tick = () => {
+    if (SFX.cur !== ctl) return;
+    const c = a.currentTime;
+    if (live && (c < from - 0.25 || c >= to)) { if (t.loop && c >= to) { a.muted = true; live = false; seek(); return; } sfxStop(); return; }
+    requestAnimationFrame(tick);
+  };
+  const seek = () => {
+    if (SFX.cur !== ctl) return;
+    a.addEventListener('seeked', () => {
+      if (SFX.cur !== ctl) return;
+      if (Math.abs(a.currentTime - from) > 0.25 && ++tries < 4) { seek(); return; }
+      if (Math.abs(a.currentTime - from) > 0.25) { sfxStop(); btn.title = 'This device couldn\'t find the take.'; sfxDiag('element-noseek', a.currentTime + ' vs ' + from); return; }
+      a.muted = false; live = true; btn.innerHTML = '&#9632;'; btn.setAttribute('aria-label', 'Stop');
+    }, { once: true });
+    try { a.currentTime = from; } catch (e) { setTimeout(seek, 100); }
+  };
+  a.muted = true;
+  a.play().then(() => { seek(); tick(); }).catch(er => { if (SFX.btn === btn) { sfxStop(); btn.title = 'This device didn\'t play it.'; sfxDiag('element-failed', er && er.name); } });
 }
 async function sfxPlay(btn, fid, t) {
   const same = SFX.btn === btn; sfxStop(); if (same) return;
   sfxUnlock();   // (in the tap itself, before anything is awaited)
-  if (!SFX.el) {   // (and the <audio> fallback unlocked in the same tap: its preview starts with silence, paused at once)
+  if (!SFX.el) {   // (and the <audio> fallback unlocked in the same tap: started and paused at once, so nothing is heard)
     const a = SFX.el = new Audio(D.sfxprev[fid].sprite); SFX.elSrc = fid; a.playsInline = true;
-    try { const p = a.play(); if (p) p.then(() => { if (SFX.cur && SFX.cur.el) return; a.pause(); }).catch(() => { }); } catch (e) { }
+    try { const p = a.play(); a.pause(); if (p) p.catch(() => { }); } catch (e) { }
   }
+
   btn.classList.add('on'); btn.innerHTML = '&#8230;'; SFX.btn = btn;
-  if (!SFX.ctx || SFX.noDecode) { sfxElPlay(btn, fid, t); return; }
-  let b; try { b = await sfxBuf(fid); } catch (e) { delete SFX.bufs[fid]; SFX.noDecode = true; if (SFX.btn === btn) sfxElPlay(btn, fid, t); return; }
+  SFX.noDecode = SFX.noDecode || {};
+  if (!SFX.ctx || SFX.noDecode[fid]) { sfxElPlay(btn, fid, t, !SFX.ctx ? 'no audio context' : 'decode failed before'); return; }
+  let b; try { b = await sfxBuf(fid); } catch (e) { delete SFX.bufs[fid]; SFX.noDecode[fid] = 1; if (SFX.btn === btn) sfxElPlay(btn, fid, t, 'decode: ' + (e && (e.name || e.message) || e)); return; }
   if (SFX.btn !== btn) return;
   if (SFX.ctx.state !== 'running') { try { await SFX.ctx.resume(); } catch (e) { } }
-  if (SFX.ctx.state !== 'running') { if (SFX.btn === btn) sfxElPlay(btn, fid, t); return; }
+  if (SFX.ctx.state !== 'running') { if (SFX.btn === btn) sfxElPlay(btn, fid, t, 'context ' + SFX.ctx.state); return; }
+  sfxDiag('webaudio', '');
   const at = SFX.marks[fid] + t.t, src = SFX.ctx.createBufferSource(), g = SFX.ctx.createGain(); g.gain.value = 0.9;
   src.buffer = b; src.connect(g).connect(SFX.ctx.destination);
   btn.innerHTML = '&#9632;'; btn.setAttribute('aria-label', 'Stop');
