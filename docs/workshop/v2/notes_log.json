@@ -58,6 +58,13 @@
     "note": "Make the Grasp of Apocrypha model to have the tenticles coming from the book standing up and 50% smaller with the tenticles animation.",
     "choice": "(answers) just the tentacles 50% smaller; both standing up",
     "done": "The tentacles half as big and standing straight up out of the standing book, still writhing (your PC)."
+   },
+   {
+    "when": "2026-12-01 00:00",
+    "where": "chat",
+    "note": "the tenticles should be facing the direction the pages are not pointing up above the book. they should be coming out of the center of the pages facing the same direction",
+    "choice": "",
+    "done": "Turned to come out of the centre of the open pages, pointing the way the pages face (toward you), still writhing (your PC)."
    }
   ]
  },
