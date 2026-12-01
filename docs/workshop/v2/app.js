@@ -1426,12 +1426,41 @@ function sfxStop() {
   if (SFX.cur) { try { SFX.cur.stop(); } catch (e) { } SFX.cur = null; }
   if (SFX.btn) { SFX.btn.classList.remove('on'); SFX.btn.innerHTML = '&#9654;'; SFX.btn.setAttribute('aria-label', SFX.btn.dataset.lbl); SFX.btn = null; }
 }
+// (Noah, Dec 1: "I can't hear the audio on my phone") phones: Web Audio is muted by an iPhone's silent switch unless the page asks for
+// playback, it only unlocks from a sound started in the tap itself, and a long folder's preview can be too big to decode there - so the
+// page asks for playback, starts a silent blip in the tap, and if decoding fails plays the take from an <audio> element instead
+function sfxUnlock() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+  try {
+    SFX.ctx = SFX.ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const s = SFX.ctx.createBufferSource(); s.buffer = SFX.ctx.createBuffer(1, 1, 22050); s.connect(SFX.ctx.destination); s.start(0);
+    if (SFX.ctx.state !== 'running') SFX.ctx.resume().catch(() => { });
+  } catch (e) { SFX.ctx = null; }
+}
+function sfxElPlay(btn, fid, t) {   // (the fallback: the folder's preview in an <audio> element, from the take's start)
+  const P = D.sfxprev[fid], a = SFX.el = SFX.el || new Audio();
+  a.preload = 'auto'; a.playsInline = true;
+  const want = SFX.elSrc === fid ? null : P.sprite; if (want) { a.src = want; SFX.elSrc = fid; }
+  const from = P.mark + t.t, to = from + t.len;
+  const tick = () => { if (SFX.cur !== ctl) return; if (a.currentTime >= to) { if (t.loop) a.currentTime = from; else { sfxStop(); return; } } requestAnimationFrame(tick); };
+  const ctl = { el: true, stop() { a.pause(); } };
+  SFX.cur = ctl;
+  const go = () => { try { a.currentTime = from; } catch (e) { } a.play().then(() => { btn.innerHTML = '&#9632;'; btn.setAttribute('aria-label', 'Stop'); tick(); }).catch(() => { if (SFX.btn === btn) { sfxStop(); btn.title = 'This device didn\'t play it.'; } }); };
+  if (a.readyState >= 1 && !want) go(); else { a.addEventListener('loadedmetadata', go, { once: true }); a.load(); }
+}
 async function sfxPlay(btn, fid, t) {
   const same = SFX.btn === btn; sfxStop(); if (same) return;
-  try { SFX.ctx = SFX.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (SFX.ctx.state === 'suspended') await SFX.ctx.resume(); } catch (e) { return; }
+  sfxUnlock();   // (in the tap itself, before anything is awaited)
+  if (!SFX.el) {   // (and the <audio> fallback unlocked in the same tap: its preview starts with silence, paused at once)
+    const a = SFX.el = new Audio(D.sfxprev[fid].sprite); SFX.elSrc = fid; a.playsInline = true;
+    try { const p = a.play(); if (p) p.then(() => { if (SFX.cur && SFX.cur.el) return; a.pause(); }).catch(() => { }); } catch (e) { }
+  }
   btn.classList.add('on'); btn.innerHTML = '&#8230;'; SFX.btn = btn;
-  let b; try { b = await sfxBuf(fid); } catch (e) { if (SFX.btn === btn) { sfxStop(); btn.title = 'That sound didn\'t load.'; } return; }
+  if (!SFX.ctx || SFX.noDecode) { sfxElPlay(btn, fid, t); return; }
+  let b; try { b = await sfxBuf(fid); } catch (e) { delete SFX.bufs[fid]; SFX.noDecode = true; if (SFX.btn === btn) sfxElPlay(btn, fid, t); return; }
   if (SFX.btn !== btn) return;
+  if (SFX.ctx.state !== 'running') { try { await SFX.ctx.resume(); } catch (e) { } }
+  if (SFX.ctx.state !== 'running') { if (SFX.btn === btn) sfxElPlay(btn, fid, t); return; }
   const at = SFX.marks[fid] + t.t, src = SFX.ctx.createBufferSource(), g = SFX.ctx.createGain(); g.gain.value = 0.9;
   src.buffer = b; src.connect(g).connect(SFX.ctx.destination);
   btn.innerHTML = '&#9632;'; btn.setAttribute('aria-label', 'Stop');
