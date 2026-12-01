@@ -1407,7 +1407,8 @@ function paintHistory() {
 // that would need a sound effect in my entire mod"; then "Give me previews to approve for each one before you put it in game") every
 // sound (tools/elevenlabs_sfx.py), each take of it - his own and the ElevenLabs ones - trimmed, looped and levelled
 // (tools/sfx_process.py), to play here and mark Use or Redo. Nothing goes in the game until he has.
-const SFX = { ctx: null, bufs: {}, marks: {}, cur: null, btn: null };
+const SFX = { ctx: null, bufs: {}, marks: {}, cur: null, btn: null, st: {} };
+const sfxSaved = (k, er) => { const x = document.createElement('span'); savedMsg(x, er); SFX.st[k] = x.textContent; };   // (what each take's last save did, shown under it)
 async function sfxBuf(fid) {
   const P = D.sfxprev[fid];
   if (!SFX.bufs[fid]) SFX.bufs[fid] = (async () => {
@@ -1430,16 +1431,24 @@ function sfxStop() {
 // playback, it only unlocks from a sound started in the tap itself, and a long folder's preview can be too big to decode there - so the
 // page asks for playback, starts a silent blip in the tap, and if decoding fails plays the take from an <audio> element instead
 function sfxUnlock() {
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+  if (!SFX.asked) { SFX.asked = 1; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { } }
   try {
+    if (SFX.ctx && (SFX.ctx.state === 'closed' || SFX.ctx.state === 'interrupted')) { try { SFX.ctx.close(); } catch (e) { } SFX.ctx = null; SFX.bufs = {}; }
     SFX.ctx = SFX.ctx || new (window.AudioContext || window.webkitAudioContext)();
-    const s = SFX.ctx.createBufferSource(); s.buffer = SFX.ctx.createBuffer(1, 1, 22050); s.connect(SFX.ctx.destination); s.start(0);
     if (SFX.ctx.state !== 'running') SFX.ctx.resume().catch(() => { });
+    const s = SFX.ctx.createBufferSource(); s.buffer = SFX.ctx.createBuffer(1, 1, 22050); s.connect(SFX.ctx.destination); s.start(0);
   } catch (e) { SFX.ctx = null; }
 }
 function sfxDiag(path, why) {   // (Dec 1: which way his phone plays them, kept so I can see why without asking him)
   if (SFX.diag === path + why) return; SFX.diag = path + why;
   DB.set('sfxdiag', 'last', { path, why: String(why || '').slice(0, 300), ua: navigator.userAgent.slice(0, 300), ctx: SFX.ctx ? SFX.ctx.state : 'none' }).catch(() => { });
+}
+function sfxLog(fid, t) {   // (each Web Audio play: its state as it starts and whether its clock moved 0.4 s later)
+  const c0 = SFX.ctx.currentTime, st = SFX.ctx.state;
+  setTimeout(() => {
+    SFX.log = (SFX.log || []).slice(-11); SFX.log.push({ at: new Date().toISOString().slice(11, 19), take: fid + '/' + t.file + '/' + t.n, st, now: SFX.ctx ? SFX.ctx.state : 'none', ran: SFX.ctx ? +(SFX.ctx.currentTime - c0).toFixed(2) : 0 });
+    DB.set('sfxdiag', 'plays', { log: SFX.log, ua: navigator.userAgent.slice(0, 200) }).catch(() => { });
+  }, 400);
 }
 function sfxElPlay(btn, fid, t, why) {   // (the fallback: the folder's preview in an <audio> element, from the take's start)
   sfxDiag('element', why);
@@ -1474,10 +1483,7 @@ function sfxElPlay(btn, fid, t, why) {   // (the fallback: the folder's preview 
 async function sfxPlay(btn, fid, t) {
   const same = SFX.btn === btn; sfxStop(); if (same) return;
   sfxUnlock();   // (in the tap itself, before anything is awaited)
-  if (!SFX.el) {   // (and the <audio> fallback unlocked in the same tap: started and paused at once, so nothing is heard)
-    const a = SFX.el = new Audio(D.sfxprev[fid].sprite); SFX.elSrc = fid; a.playsInline = true;
-    try { const p = a.play(); a.pause(); if (p) p.catch(() => { }); } catch (e) { }
-  }
+
 
   btn.classList.add('on'); btn.innerHTML = '&#8230;'; SFX.btn = btn;
   SFX.noDecode = SFX.noDecode || {};
@@ -1486,7 +1492,7 @@ async function sfxPlay(btn, fid, t) {
   if (SFX.btn !== btn) return;
   if (SFX.ctx.state !== 'running') { try { await SFX.ctx.resume(); } catch (e) { } }
   if (SFX.ctx.state !== 'running') { if (SFX.btn === btn) sfxElPlay(btn, fid, t, 'context ' + SFX.ctx.state); return; }
-  sfxDiag('webaudio', '');
+  sfxLog(fid, t);
   const at = SFX.marks[fid] + t.t, src = SFX.ctx.createBufferSource(), g = SFX.ctx.createGain(); g.gain.value = 0.9;
   src.buffer = b; src.connect(g).connect(SFX.ctx.destination);
   btn.innerHTML = '&#9632;'; btn.setAttribute('aria-label', 'Stop');
@@ -1497,7 +1503,7 @@ async function sfxPlay(btn, fid, t) {
 function drawSounds() {
   const el = $('section[data-s="sounds"]'), S = D.sfx || { folders: [] }, P = D.sfxprev || {};
   const sid = (f, i) => (f.id + '__' + i.file).replace(/\//g, '__');
-  const tid = (f, i, t) => sid(f, i) + '#' + t.id;
+  const tid = (f, i, t) => sid(f, i) + '~' + t.id;   // (Dec 1: was '#', which the database refuses in an id - nothing he marked saved)
   const mark = (f, i, t) => DB.get('sfxok', tid(f, i, t)) || {};
   const takesOf = (f, i) => ((P[f.id] || {}).takes || []).filter(t => t.file === i.file);
   let show = 'all';
@@ -1519,7 +1525,7 @@ function drawSounds() {
     return `<div class="sfxtake${m.v ? ' ' + m.v : ''}"><button class="play" data-play="${esc(f.id)}" data-tf="${esc(i.file)}" data-tid="${esc(t.id)}" data-lbl="${esc(lbl)}" aria-label="${esc(lbl)}">&#9654;</button>
 <span class="tk">Take ${t.n}${t.who === 'his' ? ' <span class="pill st-ready">yours</span>' : ''}${t.loop ? ' <span class="pill">loop</span>' : ''}${t.quiet ? ' <span class="pill st-failed">nearly silent</span>' : ''}<small>${t.len.toFixed(2)} s</small></span>
 <span class="marks"><button class="btn pass" data-ok="use" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'use'}">Use</button><button class="btn fail" data-ok="redo" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'redo'}">Redo</button></span>
-${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placeholder="What should be different? (optional)" aria-label="What to change in take ${t.n}">${esc(m.note || '')}</textarea>` : ''}<span class="saved"></span></div>`;
+${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placeholder="What should be different? (optional)" aria-label="What to change in take ${t.n}">${esc(m.note || '')}</textarea>` : ''}<span class="saved">${esc(SFX.st[tid(f, i, t)] || '')}</span></div>`;
   };
   const paint = () => {
     let n = 0, use = 0, redo = 0, open = 0;
@@ -1557,20 +1563,21 @@ ${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placehol
     const ok = e.target.closest('button[data-ok]');
     if (ok) {
       const k = ok.dataset.k, cur = DB.get('sfxok', k) || {}, v = cur.v === ok.dataset.ok ? null : ok.dataset.ok, msg = ok.closest('.sfxtake').querySelector('.saved');
-      try { await DB.set('sfxok', k, { v, note: v === 'redo' ? (cur.note || '') : '' }); } catch (er) { savedMsg(msg, er); }
+      try { await DB.set('sfxok', k, { v, note: v === 'redo' ? (cur.note || '') : '' }); sfxSaved(k); } catch (er) { sfxSaved(k, er); }
       repaint(); return;
     }
     const all = e.target.closest('button[data-allk]');
     if (all) {
       const [f, i] = find(all.dataset.allk); if (!f) return;
-      for (const t of takesOf(f, i)) { try { await DB.set('sfxok', tid(f, i, t), { v: 'use', note: '' }); } catch (er) { savedMsg(all.parentElement.querySelector('.saved'), er); break; } }
+      for (const t of takesOf(f, i)) { const k = tid(f, i, t); try { await DB.set('sfxok', k, { v: 'use', note: '' }); sfxSaved(k); } catch (er) { sfxSaved(k, er); break; } }
       repaint();
     }
   });
   el.addEventListener('change', async e => {
     const ta = e.target.closest('textarea[data-redo]'); if (!ta) return;
-    const msg = ta.parentElement.querySelector('.saved');
-    try { await DB.set('sfxok', ta.dataset.redo, { v: 'redo', note: ta.value.trim() }); savedMsg(msg); } catch (er) { savedMsg(msg, er); }
+    const msg = ta.parentElement.querySelector('.saved'), k = ta.dataset.redo;
+    try { await DB.set('sfxok', k, { v: 'redo', note: ta.value.trim() }); sfxSaved(k); } catch (er) { sfxSaved(k, er); }
+    msg.textContent = SFX.st[k];
   });
   DB.watch('sfxok', repaint);
   paint();
