@@ -2044,6 +2044,7 @@ def main():
     data['checked'] = SYSTEMS_CHECKED
     data['tablooks'] = TAB_LOOKS
     data['spellmodels'] = json.loads((HERE / 'spellmodels.json').read_text())   # (Nov 29: every spell's Magic menu model - tools/spellmenu.py)
+    data['sfx'] = json.loads((HERE / 'sfx.json').read_text())   # (Dec 1: every sound as an ElevenLabs prompt - tools/elevenlabs_sfx.py)
     data['mods'] = json.loads((HERE / 'mods.json').read_text())   # (Nov 28: every mod, used or not, for his ticks)
     for k in ('modstack', 'nexus', 'modnow'):
         data[k] = json.loads((ROOT / 'docs' / 'workshop' / f'{k}.json').read_text())

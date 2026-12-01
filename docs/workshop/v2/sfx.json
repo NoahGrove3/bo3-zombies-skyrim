@@ -1,0 +1,4474 @@
+{
+ "about": "(Noah, Dec 1: \"write me a well engineered Eleven prompt for anything that would need a sound effect in my entire mod and I will\nget them for you in their own folders\") every sound the mod needs, as an ElevenLabs Sound Effects prompt, grouped in the folders he\nsaves them into - written to docs/workshop/v2/sfx.json for the workshop's Sounds tab.",
+ "folders": [
+  {
+   "id": "01_UI_and_HUD",
+   "name": "UI and the HUD",
+   "about": "The menus we draw in game (Tab ring, journal, inventory, Echo Altar menu) and the HUD's callouts.",
+   "items": [
+    {
+     "file": "ui_move",
+     "what": "Moving between menu choices",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A soft short stone tick with a faint ember crackle. Very short and subtle. Clean and centred, no music, no voices.",
+     "secs": 0.3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "ui_select",
+     "what": "Choosing something",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A firm stone clack with a warm metallic ring and a small ember flare. Short. Clean and centred, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "ui_back",
+     "what": "Backing out / closing",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A soft low stone slide and a muffled thud. Short. Clean and centred, no music, no voices.",
+     "secs": 0.4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "ui_tab_open",
+     "what": "The Tab ring opens",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A heavy stone ring turning into place with a deep grinding whoosh and an ember flare. About 0.8 seconds. Clean and centred, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "ui_tab_close",
+     "what": "The Tab ring closes",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A stone ring sliding shut with a short grind and a low thud. Clean and centred, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "ui_tab_switch",
+     "what": "Switching the Tab ring's four signs",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A quick stone rotation click with a gold shimmer. Clean and centred, no music, no voices.",
+     "secs": 0.4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "ui_page",
+     "what": "Turning a journal page",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. An old thick parchment page turning, a crisp leathery flip. Clean and centred, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "ui_equip",
+     "what": "Equipping an item",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A weapon grip settling into a gauntleted hand: leather creak and a metallic clink. Clean and centred, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "ui_error",
+     "what": "Not allowed / not enough essence",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A dull low stone knock twice with a muted buzz, clearly negative. Short. Clean and centred, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "essence_gain",
+     "what": "Cursed Essence earned on a kill (the blue +10s flying in)",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A small bright magical blip with a glassy blue shimmer, like a soul gem being touched. Very short. Clean and centred, no music, no voices.",
+     "secs": 0.3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "essence_spend",
+     "what": "Essence spent at the altar",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. Magical blue essence draining away in a quick swirling whoosh ending in a coin-like stone clink. Clean and centred, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "hitmarker",
+     "what": "The hit marker (a hit on one of the dead)",
+     "prompt": "Game hit-marker sound: a crisp tight tick with a meaty undertone, satisfying and very short. Clean and centred, no music, no voices.",
+     "secs": 0.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "headshot",
+     "what": "A head hit",
+     "prompt": "Game headshot confirm: a sharp bony crack with a bright metallic ping, very satisfying and short. Clean and centred, no music, no voices.",
+     "secs": 0.4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "kill_confirm",
+     "what": "A kill (under the body's own sound)",
+     "prompt": "Game kill-confirm: a deep punchy thump with a short low ring, felt more than heard. Clean and centred, no music, no voices.",
+     "secs": 0.4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "style_tag",
+     "what": "A style callout pops (multi-kill and the like)",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A punchy ember-flare whoosh and a bright stone clang. Short and rewarding. Clean and centred, no music, no voices.",
+     "secs": 0.7,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "ultimate_ready",
+     "what": "The ultimate's meter is full",
+     "prompt": "Dark fantasy power-up ready: a deep surging swell into a bright resonant chime and a heavy heartbeat thump. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tier_up",
+     "what": "A weapon climbs a tier (Tier I, II, III, Ascended)",
+     "prompt": "Dark fantasy upgrade: a heavy anvil strike, a magical rising shimmer and a deep resonant boom. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 2.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "level_up",
+     "what": "Your level rises",
+     "prompt": "Dark fantasy level up: a warm rising magical swell with a bright ringing finish. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 2.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "perk_used",
+     "what": "A perk used (its key)",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A sharp magical activation: quick rising whoosh into a firm resonant pulse. Clean and centred, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "quest_update",
+     "what": "A quest step done (the quest list on the HUD)",
+     "prompt": "Dark fantasy game interface sound, carved stone and ember-lit metal. A quill scratch and a soft warm chime. Clean and centred, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "quest_new",
+     "what": "A new quest begins",
+     "prompt": "Dark fantasy quest start: a low horn-like drone swell with a deep drum hit, ominous. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "night_tally",
+     "what": "The night's tally mark carved in stone with sparks (the round counter)",
+     "prompt": "A chisel striking stone hard: sharp stone crack, sparks spitting, grit falling. Heavy and satisfying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "countdown_tick",
+     "what": "The 10-second countdown before a night",
+     "prompt": "A deep heavy clock-like stone tick with a low thud, ominous. Clean and centred, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "countdown_last",
+     "what": "The countdown's last second",
+     "prompt": "A deep heavy stone tick with a reverse swell building into a sudden cut. Clean and centred, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "02_Main_Menu",
+   "name": "Main menu and loading",
+   "about": "Our own main menu, Load, Settings and the character creator.",
+   "items": [
+    {
+     "file": "menu_ambience_loop",
+     "what": "Behind the main menu (under the menu music)",
+     "prompt": "Rising embers and sparks from a great fire: soft constant crackle and a distant low wind. Steady and even, seamless loop, no music, no voices.",
+     "secs": 10,
+     "loop": true,
+     "infl": 0.3,
+     "takes": 1
+    },
+    {
+     "file": "menu_start",
+     "what": "NEW / CONTINUE chosen",
+     "prompt": "Dark fantasy: a deep cinematic boom with a dragon-like distant rumble and embers bursting. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "menu_slider",
+     "what": "A settings slider dragged (each step)",
+     "prompt": "A tiny stone click, very short and subtle. Clean and centred, no music, no voices.",
+     "secs": 0.15,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "menu_save_load",
+     "what": "A save loading",
+     "prompt": "A heavy stone door sliding open with a magical whoosh. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "menu_save_delete",
+     "what": "A save deleted",
+     "prompt": "A page torn and burned: a quick paper rip and a flare of fire dying out. Clean and centred, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "menu_keybind",
+     "what": "A key rebound",
+     "prompt": "A metal latch snapping into place with a faint magical ping. Clean and centred, no music, no voices.",
+     "secs": 0.4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "03_Nights_and_Rounds",
+   "name": "Nights and rounds",
+   "about": "The night cycle: dusk, the night beginning and ending, the rounds within it, the dead arriving.",
+   "items": [
+    {
+     "file": "night_falls",
+     "what": "Dusk: a night is coming (warning)",
+     "prompt": "Dark fantasy horror: a distant mournful horn-like drone, wind rising, a slow ominous low swell. Black Ops Zombies round warning feel. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "night_start",
+     "what": "The night begins: the dead rise",
+     "prompt": "Dark fantasy horror stinger: a huge deep impact, a cracking thunderclap and a rising dissonant drone. Black Ops Zombies round start feel. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "round_start",
+     "what": "A new round within the night",
+     "prompt": "Horror stinger: a heavy low drum hit and a scraping metallic shriek swell, short and ominous. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "round_end",
+     "what": "A round survived",
+     "prompt": "Horror stinger release: a deep resonant boom fading into a hollow wind. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "night_end",
+     "what": "Dawn: the night survived",
+     "prompt": "A warm triumphant swell: a deep resonant gong and rising airy light, relief, the dark lifting. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "last_kill_slowmo",
+     "what": "The night's last kill (two seconds at a fifth, the view drawn in)",
+     "prompt": "Slow-motion effect: a deep pitched-down whoosh, a muffled heartbeat thump and a long reverse swell. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "beam_descend",
+     "what": "The dead come down a red beam of light from the sky",
+     "prompt": "A beam of red light slamming down from the sky: a descending electric whine into a heavy thud and a crackling hum. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "rise_ground",
+     "what": "One of the dead climbing out of the earth",
+     "prompt": "Dirt and soil churning, a corpse clawing its way out of the ground, roots tearing, stones shifting. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "night_thunder",
+     "what": "Distant thunder in the night",
+     "prompt": "Distant rolling thunder far away over mountains, low and long. No music, no voices.",
+     "secs": 6,
+     "loop": false,
+     "infl": 0.35,
+     "takes": 3
+    },
+    {
+     "file": "night_wind_loop",
+     "what": "The night air between fights",
+     "prompt": "A cold eerie night wind over an empty town, faint distant creaks. Steady and even, seamless loop, no music, no voices.",
+     "secs": 15,
+     "loop": true,
+     "infl": 0.3,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "04_Special_Nights",
+   "name": "Special nights",
+   "about": "The four special nights: each a start stinger and its own ambience under the whole night.",
+   "items": [
+    {
+     "file": "pack_start",
+     "what": "The Pack begins",
+     "prompt": "Dark fantasy horror stinger: A pack of beasts arriving: overlapping feral howls in the distance and a heavy drum hit. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "pack_ambience_loop",
+     "what": "The Pack: under the whole night",
+     "prompt": "Distant feral howls and snarls echoing through the night, wind. Steady and even, seamless loop, no music, no voices.",
+     "secs": 15,
+     "loop": true,
+     "infl": 0.3,
+     "takes": 1
+    },
+    {
+     "file": "incursion_start",
+     "what": "Daedric Incursion begins",
+     "prompt": "Dark fantasy horror stinger: A daedric portal tearing open: a deep demonic rumble, a ripping roar and screeching wings. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "incursion_ambience_loop",
+     "what": "Daedric Incursion: under the whole night",
+     "prompt": "An oppressive daedric hum, distant screeches and flapping wings. Steady and even, seamless loop, no music, no voices.",
+     "secs": 15,
+     "loop": true,
+     "infl": 0.3,
+     "takes": 1
+    },
+    {
+     "file": "champions_start",
+     "what": "Armored Champions begins",
+     "prompt": "Dark fantasy horror stinger: Heavy armour marching: a massive iron gate slamming and a deep war drum. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "champions_ambience_loop",
+     "what": "Armored Champions: under the whole night",
+     "prompt": "A cold iron hum with distant clanking armour. Steady and even, seamless loop, no music, no voices.",
+     "secs": 15,
+     "loop": true,
+     "infl": 0.3,
+     "takes": 1
+    },
+    {
+     "file": "bloodfog_start",
+     "what": "Blood Fog begins",
+     "prompt": "Dark fantasy horror stinger: A thick fog rolling in: a deep heartbeat thump and a rising wet whisper of air. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "bloodfog_ambience_loop",
+     "what": "Blood Fog: under the whole night",
+     "prompt": "A low droning fog with slow distant heartbeats and drifting ghostly airy roars. Steady and even, seamless loop, no music, no voices.",
+     "secs": 15,
+     "loop": true,
+     "infl": 0.3,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "05_The_Dead",
+   "name": "The dead",
+   "about": "The sounds the mod adds to the dead (their own models keep their voices): steps, swings, hits, deaths.",
+   "items": [
+    {
+     "file": "step_walker",
+     "what": "Walkers and shamblers: a footstep",
+     "prompt": "Horror game zombie sound. slow dragging footsteps of a rotting zombie on stone, one foot scraping. One single footstep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "step_runner",
+     "what": "Deranged runners: a footstep",
+     "prompt": "Horror game zombie sound. fast frantic bare footsteps of a running zombie on stone. One single footstep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "step_skeleton",
+     "what": "Skeletons: a footstep",
+     "prompt": "Horror game zombie sound. bony clattering footsteps of a skeleton on stone, rattling joints. One single footstep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "step_draugr",
+     "what": "Rag Draugr: a footstep",
+     "prompt": "Horror game zombie sound. heavy shuffling footsteps of an ancient armoured corpse, old metal and cloth. One single footstep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "step_hound",
+     "what": "The Feral Death Hound: a footstep",
+     "prompt": "Horror game zombie sound. heavy clawed paws of a large undead hound running on stone. One single footstep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "step_brute",
+     "what": "Hulking Draugr, Frost Brute, Ogrim: a footstep",
+     "prompt": "Horror game zombie sound. massive heavy stomping footsteps of a huge brute, ground thudding. One single footstep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "step_ashspawn",
+     "what": "Ash Spawn and Immolators: a footstep",
+     "prompt": "Horror game zombie sound. crunching footsteps of a creature made of ash and cinder, embers crackling. One single footstep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "step_hunger",
+     "what": "The Hunger: a footstep",
+     "prompt": "Horror game zombie sound. quick sinewy wet footsteps with claws clicking on stone. One single footstep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "swing_claw",
+     "what": "One of the dead swings at you",
+     "prompt": "Horror game zombie sound. A fast claw swipe through the air, a sharp ragged whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "hit_player",
+     "what": "The dead hit you",
+     "prompt": "Horror game zombie sound. A brutal claw hit on a person: a meaty slash and a heavy thud. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "flesh_hit",
+     "what": "One of the dead takes a hit (under the weapon's own)",
+     "prompt": "Horror game zombie sound. A heavy wet hit into rotting flesh, a meaty thwack. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "flesh_death",
+     "what": "One of the dead falls (the body gives way)",
+     "prompt": "Horror game zombie sound. A rotting body collapsing to the ground: bones cracking, a heavy limp thud. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "body_thrown",
+     "what": "A heavy throws a body",
+     "prompt": "Horror game zombie sound. A body flung through the air: a whoosh and a heavy tumbling impact on stone. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "soul_torn",
+     "what": "A kill by shadow, spirit or arcane tears the soul out (the white beam)",
+     "prompt": "A soul ripped out of a body into a white beam: a sharp rising ethereal shriek of air (not a voice), a glassy ring and a hollow boom. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "ash_pile",
+     "what": "A fire kill burns to a pile of ash",
+     "prompt": "A burning body crumbling into ash: crackling embers, dry ash collapsing and hissing out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "headless",
+     "what": "A head knocked off",
+     "prompt": "Horror game zombie sound. A head torn off: a wet crunch and a bony pop, a thud as it lands. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wailer_scream",
+     "what": "A screamer calls the horde faster",
+     "prompt": "A horrific inhuman shriek of an undead creature, distorted and piercing, echoing. No music.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "bloater_burst",
+     "what": "A bloated corpse bursts",
+     "prompt": "A swollen corpse exploding: a wet gassy burst, splattering gore and a hissing cloud. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "06_Bosses_and_Champions",
+   "name": "Bosses and champions",
+   "about": "Arrival stingers and the big attacks.",
+   "items": [
+    {
+     "file": "grimmvar_arrive",
+     "what": "Grimmvar (Vile dragon, every 10th night): arrives",
+     "prompt": "Dark fantasy boss arrival stinger: a vile dragon rising: a huge rotten roar, wet wings tearing the air and a massive impact. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "huntingking_arrive",
+     "what": "The Hunting Ground King: arrives",
+     "prompt": "Dark fantasy boss arrival stinger: a monstrous king arriving: a deep guttural bellow, heavy chains and a ground-shaking stomp. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "gehenoth_arrive",
+     "what": "Gehenoth: arrives",
+     "prompt": "Dark fantasy boss arrival stinger: a colossal daedric beast arriving: a cavernous roar, grinding stone and a deep sub boom. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "grahzah_arrive",
+     "what": "Grahzah (Necro dragon): arrives",
+     "prompt": "Dark fantasy boss arrival stinger: a necromantic dragon arriving: a skeletal rattling roar, ghostly wind and a dark boom. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "minotaur_arrive",
+     "what": "Minotaur Lord: arrives",
+     "prompt": "Dark fantasy boss arrival stinger: a minotaur charging in: a furious bull snort-roar and hooves pounding. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "giantbrute_arrive",
+     "what": "Giant Brute Berserker: arrives",
+     "prompt": "Dark fantasy boss arrival stinger: a giant berserker arriving: a primal roar and massive footsteps shaking the ground. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "ogrimlord_arrive",
+     "what": "Ogrim Lord: arrives",
+     "prompt": "Dark fantasy boss arrival stinger: a huge ogrim arriving: a deep wet bellow and heavy belly-slapping stomps. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "plaguedragon_arrive",
+     "what": "Plague Dragon: arrives",
+     "prompt": "Dark fantasy boss arrival stinger: a plague dragon arriving: a choking gurgling roar and a cloud of hissing gas. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "echoalduin_arrive",
+     "what": "The Echo of Alduin: arrives",
+     "prompt": "Dark fantasy boss arrival stinger: the world-eater's echo arriving: an apocalyptic deep roar, the sky cracking with thunder and fire. Epic and terrifying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_breath_in",
+     "what": "A dragon boss breathes in (telegraph)",
+     "prompt": "A huge dragon inhaling: a deep rushing suck of air rising in pitch, building menace. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_breath",
+     "what": "A dragon boss's breath lands near you",
+     "prompt": "A dragon fire breath blast hitting the ground: a massive roaring torrent of flame and crackling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_claw_raise",
+     "what": "A boss raises its claws (telegraph)",
+     "prompt": "A giant creature rearing up: a heavy leathery stretch, a low growl rising and scraping claws. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_claw",
+     "what": "A boss claw strike lands",
+     "prompt": "A gigantic claw slamming into stone: crushing impact, rocks cracking, debris. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_leap",
+     "what": "A boss crouches to leap (telegraph)",
+     "prompt": "A huge beast crouching: heavy muscles tensing, ground crunching, a building growl. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_land",
+     "what": "A boss lands from its leap",
+     "prompt": "A massive creature landing: a thunderous ground-shaking impact and falling rubble. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_quake_warn",
+     "what": "The ground rumbles before an eruption",
+     "prompt": "A deep earthquake rumble building under the ground, stones rattling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_quake",
+     "what": "The ground bursts (eruption)",
+     "prompt": "The ground exploding upward: a violent rock eruption, stone shattering and debris raining. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "boss_death",
+     "what": "A boss falls",
+     "prompt": "A giant monster dying: a long agonized roar fading into a massive body crash and rubble. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "champ_arrive",
+     "what": "A champion takes the field",
+     "prompt": "Dark fantasy elite enemy stinger: a heavy armoured slam, a war horn blast and a rising drone. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "champ_windup",
+     "what": "A champion's ability wind-up",
+     "prompt": "An ominous magical wind-up: a rising dark hum with clanking armour. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "champ_chain",
+     "what": "The Reaper's chain bites",
+     "prompt": "A heavy spectral chain whipping and snapping tight with a metallic clang. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "champ_summon",
+     "what": "A champion raises the dead",
+     "prompt": "Dark necromancy: the ground cracking open with a deep hollow whoosh and bones rattling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "champ_enrage",
+     "what": "A champion is enraged",
+     "prompt": "An armoured brute enraged: a furious roar with a red-hot fire flare. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "07_Dragons",
+   "name": "Dragons",
+   "about": "Skyrim's dragons keep their own voices; these are the mod's word-dragons' arrivals.",
+   "items": [
+    {
+     "file": "sanguine_arrive",
+     "what": "Sanguine (flesh): arrives",
+     "prompt": "Dark fantasy dragon arrival stinger: a dragon of flesh: wet tearing sinew, a deep throaty roar and a pounding heartbeat. Epic. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "aether_arrive",
+     "what": "Aether (time): arrives",
+     "prompt": "Dark fantasy dragon arrival stinger: a dragon of time: a reversed roar, a ticking warping drone and shimmering glass. Epic. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "otherworld_arrive",
+     "what": "Otherworld (undoing): arrives",
+     "prompt": "Dark fantasy dragon arrival stinger: a dragon of undoing: a roar that tears like ripping reality, a hollow void whoosh and static. Epic. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "dragon_word",
+     "what": "A word-dragon's word lands on you",
+     "prompt": "A dragon shout's force wave hitting: a deep concussive air blast with a reverberant rumble (no words, no voice). Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "08_Echo_Altar_and_Trials",
+   "name": "The Echo Altar and its trials",
+   "about": "Each city's altar, its four trials and freeing the city.",
+   "items": [
+    {
+     "file": "altar_hum_loop",
+     "what": "The altar hums when you stand near it",
+     "prompt": "An ancient stone altar humming with magic: a low warm resonant drone with faint glassy overtones. Steady and even, seamless loop, no music, no voices.",
+     "secs": 8,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "altar_open",
+     "what": "The altar menu opens",
+     "prompt": "Ancient stone grinding open with a magical blue flare and a deep resonant tone. Clean and centred, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "class_chosen",
+     "what": "Your class chosen (its kit goes into your pack)",
+     "prompt": "A solemn dark fantasy vow: a deep gong-like boom, a magical surge and armour clanking into place. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "kit_claim",
+     "what": "Claiming your weapon, armour and spells",
+     "prompt": "Weapons and armour gathered: metal and leather settling, a magical shimmer. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "armory_buy",
+     "what": "Buying in the Armory",
+     "prompt": "A heavy weapon taken off a rack: metal scrape and a firm clank. Clean and centred, no music, no voices.",
+     "secs": 1,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "soul_fly",
+     "what": "Lay the Restless to Rest: a soul flies to the stone as a white fireball",
+     "prompt": "A white soul fireball flying: an airy ethereal whoosh with a glassy shimmer passing by. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "soul_taken",
+     "what": "A soul taken by the altar stone",
+     "prompt": "A soul absorbed into a stone: a soft whispered breath of air (not words) and a deep stone thunk with a glassy ring. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "ring_fill_loop",
+     "what": "The altar's ring of light filling",
+     "prompt": "A ring of magical light filling: a slowly rising warm hum with sparkles. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "trial_done",
+     "what": "A trial completed",
+     "prompt": "Dark fantasy success: a deep resonant boom and a rising bright magical swell. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "hold_hum_loop",
+     "what": "Hold the Light: the circle hums while you hold it",
+     "prompt": "A protective circle of light: a steady bright humming drone with a pulsing warmth. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "hold_reset",
+     "what": "Hold the Light: the dead broke the circle",
+     "prompt": "A magical circle broken: a sharp glassy crack and a falling deflating whoosh. Clean and centred, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "trial_fail",
+     "what": "A trial failed",
+     "prompt": "Dark fantasy failure: a low dissonant drone falling and a dull stone thud. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "seal_break",
+     "what": "Break the Priest's Seals: a seal breaks",
+     "prompt": "An ancient magical seal shattering: stone cracking, a burst of energy and glassy fragments. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "priest_called",
+     "what": "The last seal calls the Dragon Priest",
+     "prompt": "A dragon priest summoned: a deep reversed boom, ancient wind howling and a sinister dark swell. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "priest_slain",
+     "what": "The Dragon Priest falls (his card)",
+     "prompt": "A dragon priest destroyed: a ghostly dying wail of wind, a mask clattering on stone and a huge release boom. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "relic_drop",
+     "what": "His relic drops to every player",
+     "prompt": "A legendary item dropping: a bright magical shimmer, a heavy metallic clang on stone. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "city_freed",
+     "what": "A city freed",
+     "prompt": "A city freed from a curse: a huge warm swell, a deep gong and the dark lifting into bright air. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shout_learned",
+     "what": "A Thu'um learned at the altar",
+     "prompt": "A dragon word learned: a deep rushing wind into a powerful resonant boom and shimmering stone (no voice). Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "felldir_appear",
+     "what": "Felldir speaks from the centre stone (under his voice)",
+     "prompt": "An ancient stone awakening: a low stone grind and a soft resonant ethereal hum. Clean and centred, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "wisp_rise",
+     "what": "A soul rises from the altar's light",
+     "prompt": "A wisp of soul light rising: a soft ascending airy shimmer. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "09_Tablet_of_Mysteries",
+   "name": "The Tablet of Mysteries",
+   "about": "The gamble: the slab rolling a donated weapon, and the weapon wearing out.",
+   "items": [
+    {
+     "file": "tablet_open",
+     "what": "The Tablet opens",
+     "prompt": "An ancient stone slab awakening: a deep grind and a mysterious magical shimmer. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tablet_roll_loop",
+     "what": "The Tablet rolling through the weapons",
+     "prompt": "Mystical rolling: a rhythmic spinning magical whir with stone clicks, building tension. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "tablet_tick",
+     "what": "A weapon passing on the Tablet (each tick)",
+     "prompt": "A short stone tick with a faint shimmer. Clean and centred, no music, no voices.",
+     "secs": 0.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "tablet_land",
+     "what": "The Tablet lands on a weapon",
+     "prompt": "A mystery reveal: a heavy stone slam and a bright magical burst. Satisfying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tablet_take",
+     "what": "You take the weapon",
+     "prompt": "A weapon pulled from glowing stone: metal scraping free with a magical whoosh. Clean and centred, no music, no voices.",
+     "secs": 1,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tablet_lowuses",
+     "what": "The weapon is nearly worn out",
+     "prompt": "A weapon cracking under strain: a creaking metal stress sound and a faint crack. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tablet_break",
+     "what": "The weapon breaks (its uses run out)",
+     "prompt": "A weapon shattering apart: metal snapping, magical energy fizzling out, pieces falling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "10_Brews",
+   "name": "Brews",
+   "about": "The Nordic brews: buying, drinking, and each one's effect kicking in.",
+   "items": [
+    {
+     "file": "brew_buy",
+     "what": "A brew bought",
+     "prompt": "A heavy clay bottle set down on wood with a coin clink. Clean and centred, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_drink",
+     "what": "A brew drunk",
+     "prompt": "Uncorking a bottle and gulping a drink: cork pop, three big swallows, a satisfied exhale (no words). Clean and centred, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_refund",
+     "what": "A brew refunded",
+     "prompt": "Coins poured back onto wood. Clean and centred, no music, no voices.",
+     "secs": 1,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_trollshide",
+     "what": "Troll's Hide Mead: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, thick tough skin hardening: a deep creaking leathery stretch and a low thud. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_wellspring",
+     "what": "Wellspring Draught: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, a spring of energy welling up: bubbling water rising and a bright swell. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_stormrunner",
+     "what": "Stormrunner Brew: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, speed surging: an electric crackle into a fast rushing whoosh. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_bountyhunter",
+     "what": "Bounty Hunter's Ale: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, coins and blades: a jingling coin purse and a blade sliding. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_laststand",
+     "what": "Last Stand Ale: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, a heart steeling itself: a heavy heartbeat and a war-drum hit. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_gildedtongue",
+     "what": "Gilded Tongue Tonic: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, gold shimmering: a bright golden chime cascade. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_dragonsblood",
+     "what": "Dragonsblood Cider: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, dragon blood burning in the veins: a deep fiery whoomp and a distant roar. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_packleader",
+     "what": "Pack Leader Mead: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, a wolf pack rallying: distant wolf howls and a deep thump. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_gravefury",
+     "what": "Grave Fury Wine: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, rage rising: a deep growling swell and a dark pulse. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_boneburst",
+     "what": "Bone Burst Brew: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, bones cracking with power: a bony crack-burst and rattle. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_overflow",
+     "what": "Overflow Tea: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, magic overflowing: bubbling liquid and a shimmering magical overflow. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_emberecho",
+     "what": "Ember Echo Ale: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, embers echoing: crackling embers that echo and flare. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_manafont",
+     "what": "Mana Font Draught: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, a font of magicka: a deep resonant magical well and a rising hum. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_volatile",
+     "what": "Volatile Tincture: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, unstable power: a fizzing sputtering hiss and a small pop. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_quickhand",
+     "what": "Quickhand Elixir: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, hands moving fast: quick leather and metal flicks. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_catalyst",
+     "what": "Catalyst Philter: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, a chemical reaction: glass clinks and a quick hissing reaction. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_bladesong",
+     "what": "Bladesong Mead: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, blades singing: a long ringing blade shimmer. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_spellbinder",
+     "what": "Spellbinder's Draught: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, spells binding: a magical lock clicking with a resonant hum. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_spellguard",
+     "what": "Spellguard Ale: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, a ward forming: a glassy barrier shimmer and a soft thump. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "brew_quickrevive",
+     "what": "Quick Revive Draught: its effect kicks in",
+     "prompt": "Dark fantasy potion effect, life returning: a gasp of air (no voice), a heartbeat restarting and a warm swell. Short and distinct. Clean and centred, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "11_Movement",
+   "name": "Movement",
+   "about": "Our BO3 movement: sprint, slide, landing.",
+   "items": [
+    {
+     "file": "sprint_start",
+     "what": "The sprint winds up",
+     "prompt": "A quick burst into a sprint: armour rustling, a sharp air whoosh past the ears. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "slide_start",
+     "what": "A slide begins (sprint + crouch)",
+     "prompt": "A person dropping into a slide on dirt and stone: a scuffing thump. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "slide_loop",
+     "what": "Sliding",
+     "prompt": "Sliding along stone and dirt: a steady scraping rush of armour and gravel. Steady and even, seamless loop, no music, no voices.",
+     "secs": 1.5,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "land_heavy",
+     "what": "Landing from a jump",
+     "prompt": "Landing on stone in armour: a heavy thud with a metal rattle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "swing_trail",
+     "what": "A swing's trail of light (under the weapon's own swing)",
+     "prompt": "A soft magical whoosh with a bright shimmering tail. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    }
+   ]
+  },
+  {
+   "id": "12_Elements",
+   "name": "The elements",
+   "about": "The ten elements' own sounds, used by every spell, weapon, flask and ability of that element: the cast, charge, flight, impact, explosion, burning ground, and (your picks) the hit burst on an enemy at each weapon hit and the element kill effect. Save each element in its own folder inside this one (12_Elements/fire/...).",
+   "items": [
+    {
+     "file": "fire/cast",
+     "what": "Fire: a spell cast",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. A fireball leaving the hand: sharp gas-ignition whoomp into a short roaring flame rush. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "fire/charge_loop",
+     "what": "Fire: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. Flames gathering and swirling in a cupped hand: low rolling fire roar with soft crackles, slowly building pressure. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "fire/charge_full",
+     "what": "Fire: full charge reached",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "fire/fizzle",
+     "what": "Fire: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "fire/travel_loop",
+     "what": "Fire: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. A fireball flying past: dense rushing flame roar with fluttering fire and spitting embers. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "fire/impact",
+     "what": "Fire: a bolt lands",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. A fireball hitting a body: punchy fiery thump, flame burst and a spray of crackling embers. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "fire/burst",
+     "what": "Fire: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. A large fire explosion: deep concussive boom, rolling fireball roar, embers raining and crackling as it fades. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "fire/linger_loop",
+     "what": "Fire: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. A patch of ground burning: steady crackling fire with small pops and a low roar. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "fire/hit_burst",
+     "what": "Fire: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. A melee hit that bursts into flame on the target: quick flesh thud with a sharp fire flare and ember crackle. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "fire/kill",
+     "what": "Fire: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. A zombie bursting into flames and collapsing into a pile of ash: fierce flame flare, crackling burn, dry ash crumbling and settling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "frost/cast",
+     "what": "Frost: a spell cast",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. An ice spike fired from the hand: sharp crystalline crack and a cold whistling whoosh. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "frost/charge_loop",
+     "what": "Frost: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. Frost gathering in a hand: icy hissing wind, faint crystalline tinkles, ice slowly crackling as it forms. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "frost/charge_full",
+     "what": "Frost: full charge reached",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "frost/fizzle",
+     "what": "Frost: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "frost/travel_loop",
+     "what": "Frost: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. An ice shard flying past: cold whistling whoosh with glassy shimmering tinkles. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "frost/impact",
+     "what": "Frost: a bolt lands",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. An ice shard hitting a body: hard glassy crack, crunchy frost burst and small ice fragments scattering. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "frost/burst",
+     "what": "Frost: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. A frost explosion: deep frozen boom, a ring of ice cracking outward, shards tinkling down. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "frost/linger_loop",
+     "what": "Frost: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. A patch of ground frozen over: faint cold wind hiss with occasional ice creaks and tiny cracks. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "frost/hit_burst",
+     "what": "Frost: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. A melee hit that freezes the target: dull flesh thud with a sharp ice crackle spreading over it. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "frost/kill",
+     "what": "Frost: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, crystalline ice cracking like glass, a cold hissing wind and frost crunch. A frozen zombie shattering into ice: loud crystalline shatter, heavy ice chunks crashing and sliding on stone, tinkling shards settling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "shock/cast",
+     "what": "Shock: a spell cast",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. A lightning bolt fired from the hand: sharp electric snap into a crackling zap. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shock/charge_loop",
+     "what": "Shock: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. Electricity building in a hand: rising buzzing hum with skittering arcs and small static snaps. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "shock/charge_full",
+     "what": "Shock: full charge reached",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shock/fizzle",
+     "what": "Shock: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shock/travel_loop",
+     "what": "Shock: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. A ball of lightning flying past: fizzing high-voltage crackle with a buzzing doppler whoosh. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "shock/impact",
+     "what": "Shock: a bolt lands",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. A lightning bolt hitting a body: loud electric crack, sizzling zap and a short buzz. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shock/burst",
+     "what": "Shock: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. A lightning explosion: thunderous electric crack, branching arcs spitting outward, a rumbling thunder tail. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "shock/linger_loop",
+     "what": "Shock: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. A charged patch of ground: crackling arcs jumping and a low electrical buzz. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "shock/hit_burst",
+     "what": "Shock: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. A melee hit that arcs lightning: flesh thud with a sharp electric zap that jumps away. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shock/kill",
+     "what": "Shock: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, high-voltage electric crackle, sharp arc zaps and a buzzing hum. A zombie electrocuted until it drops: violent sputtering electric crackle, sizzling flesh, a charred pop and the body falling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "shadowfire/cast",
+     "what": "Shadowfire: a spell cast",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Dark violet fire thrown from the hand: reversed swell into a hollow demonic whoosh. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shadowfire/charge_loop",
+     "what": "Shadowfire: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Dark fire gathering in a hand: low distorted rumble, hollow breathy swirl, a sinister rising tone. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "shadowfire/charge_full",
+     "what": "Shadowfire: full charge reached",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shadowfire/fizzle",
+     "what": "Shadowfire: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shadowfire/travel_loop",
+     "what": "Shadowfire: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. A bolt of dark fire flying past: hollow roaring whoosh with an eerie warbling undertone. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "shadowfire/impact",
+     "what": "Shadowfire: a bolt lands",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Dark fire hitting a body: heavy muffled thump, a hiss of corrupted flame and a sub drop. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shadowfire/burst",
+     "what": "Shadowfire: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. A dark fire explosion: deep distorted boom, a sucking implosion then outward rush of hollow flame. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "shadowfire/linger_loop",
+     "what": "Shadowfire: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Ground burning with dark violet fire: low ominous crackle and a deep pulsing drone. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "shadowfire/hit_burst",
+     "what": "Shadowfire: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. A melee hit branding the target with dark fire: thud with a sinister hiss and a short reversed swell. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shadowfire/kill",
+     "what": "Shadowfire: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. A zombie consumed by violet shadowfire, its soul torn out: hollow flame roar, a reversed sucking whoosh and a deep sub thump. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "holy/cast",
+     "what": "Holy and sun: a spell cast",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. A bolt of sunlight released from the hand: bright shimmering chime into a warm whoosh. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "holy/charge_loop",
+     "what": "Holy and sun: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. Sunlight gathering in a hand: rising warm tonal hum with sparkling shimmer, growing brighter. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "holy/charge_full",
+     "what": "Holy and sun: full charge reached",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "holy/fizzle",
+     "what": "Holy and sun: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "holy/travel_loop",
+     "what": "Holy and sun: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. A ball of radiant light flying past: airy bright whoosh with a sparkling shimmer trail. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "holy/impact",
+     "what": "Holy and sun: a bolt lands",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. Holy light hitting a body: bright tonal ping, searing sizzle and a soft radiant burst. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "holy/burst",
+     "what": "Holy and sun: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. A burst of sunfire: brilliant swelling tone into a bright concussive flash boom and a shimmering fade. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "holy/linger_loop",
+     "what": "Holy and sun: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. A pool of holy light on the ground: soft sustained shimmering tone with gentle sparkles. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "holy/hit_burst",
+     "what": "Holy and sun: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. A melee hit that sears with light: thud with a bright ringing ping and a short sizzle. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "holy/kill",
+     "what": "Holy and sun: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. A zombie disintegrating into light: searing sizzle, a rising bright tone and the body crumbling into drifting sparkles. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "poison/cast",
+     "what": "Poison and acid: a spell cast",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. A glob of acid flung from the hand: wet viscous splat-whoosh with a fizzing hiss. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "poison/charge_loop",
+     "what": "Poison and acid: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. Poison gathering in a hand: thick bubbling and gurgling with a faint acidic fizz. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "poison/charge_full",
+     "what": "Poison and acid: full charge reached",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "poison/fizzle",
+     "what": "Poison and acid: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "poison/travel_loop",
+     "what": "Poison and acid: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. A glob of venom flying past: wet wobbling whoosh with dripping sizzle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "poison/impact",
+     "what": "Poison and acid: a bolt lands",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. Acid hitting a body: wet splatter and an aggressive acidic sizzle. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "poison/burst",
+     "what": "Poison and acid: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. A poison explosion: wet bursting splat, a cloud of hissing gas spreading and dripping fizz. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "poison/linger_loop",
+     "what": "Poison and acid: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. A pool of acid on the ground: constant bubbling, popping and sizzling. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "poison/hit_burst",
+     "what": "Poison and acid: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. A melee hit that poisons: flesh thud with a wet squelch and a short acid hiss. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "poison/kill",
+     "what": "Poison and acid: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, wet bubbling, an acidic sizzle, viscous splatter and hissing gas. A zombie melting into bubbling acid: heavy wet sizzle, flesh dissolving and collapsing, gurgling bubbles. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "arcane/cast",
+     "what": "Arcane: a spell cast",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. An arcane bolt fired from the hand: deep resonant thrum with a glassy harmonic ring. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "arcane/charge_loop",
+     "what": "Arcane: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Arcane power gathering in a hand: pulsing sub thrum with shimmering glassy harmonics rising. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "arcane/charge_full",
+     "what": "Arcane: full charge reached",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "arcane/fizzle",
+     "what": "Arcane: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "arcane/travel_loop",
+     "what": "Arcane: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. An arcane orb flying past: humming resonant whoosh with a crystalline sparkle trail. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "arcane/impact",
+     "what": "Arcane: a bolt lands",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. An arcane bolt hitting a body: punchy magical thud with a ringing glass-harmonic burst. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "arcane/burst",
+     "what": "Arcane: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. An arcane explosion: sucking implosion then a huge resonant boom with glassy shards of sound ringing out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "arcane/linger_loop",
+     "what": "Arcane: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. A field of arcane energy on the ground: low pulsing hum with shimmering glassy overtones. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "arcane/hit_burst",
+     "what": "Arcane: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. A melee hit that bursts with magic: thud with a bright resonant magical ping. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "arcane/kill",
+     "what": "Arcane: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. A zombie dissolving into arcane particles: resonant implosion, crystalline sparkle and a soft magical pop. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "blood/cast",
+     "what": "Blood: a spell cast",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. A spray of blood magic thrown from the hand: wet visceral whoosh with a thick splash. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "blood/charge_loop",
+     "what": "Blood: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. Blood magic gathering in a hand: slow heavy heartbeat-like pulses under wet swirling liquid. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "blood/charge_full",
+     "what": "Blood: full charge reached",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "blood/fizzle",
+     "what": "Blood: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "blood/travel_loop",
+     "what": "Blood: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. A bolt of blood flying past: wet fluttering whoosh with dripping. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "blood/impact",
+     "what": "Blood: a bolt lands",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. A blood bolt hitting a body: thick wet splatter and a meaty thud. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "blood/burst",
+     "what": "Blood: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. A blood explosion: violent wet burst, heavy splatter raining down and a deep thump. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "blood/linger_loop",
+     "what": "Blood: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. A pool of blood magic on the ground: slow thick bubbling and a faint heartbeat pulse. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "blood/hit_burst",
+     "what": "Blood: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. A melee hit that drains blood: flesh thud with a wet squelch and a short sucking slurp. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "blood/kill",
+     "what": "Blood: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, thick wet blood splatter, a visceral squelch, a heartbeat-like pulse and a draining slurp. A zombie bursting into a cloud of blood mist: wet explosive pop, heavy splatter and dripping. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "spirit/cast",
+     "what": "Spirit: a spell cast",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. A spirit bolt released from the hand: airy ghostly whoosh with a glassy soul-gem chime. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "spirit/charge_loop",
+     "what": "Spirit: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. Spirit energy gathering in a hand: breathy ethereal swirl and a rising glassy hum. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "spirit/charge_full",
+     "what": "Spirit: full charge reached",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "spirit/fizzle",
+     "what": "Spirit: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "spirit/travel_loop",
+     "what": "Spirit: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. A wisp of soul light flying past: soft ghostly whoosh with a faint glassy shimmer. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "spirit/impact",
+     "what": "Spirit: a bolt lands",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. A spirit bolt hitting a body: hollow ethereal thump with a ghostly airy burst. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "spirit/burst",
+     "what": "Spirit: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. A spirit explosion: rushing ghostly wind outward, a hollow boom and fading ethereal moans of air. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "spirit/linger_loop",
+     "what": "Spirit: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. A haunted patch of ground: low airy ghostly drone with faint ethereal swirls. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "spirit/hit_burst",
+     "what": "Spirit: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. A melee hit that pulls at the soul: thud with a short ghostly whoosh and glassy shimmer. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "spirit/kill",
+     "what": "Spirit: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, an ethereal ghostly whoosh, an airy breath-like moan (not a human voice) and a glassy soul-gem hum. A zombie's soul ripped out of its body: a sharp rising ethereal whoosh drawn upward, a glassy ring and the body slumping. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wind/cast",
+     "what": "Wind and Thu'um: a spell cast",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. A blast of wind thrown from the hand: sharp air-pressure punch into a rushing gust. Fast attack, about 0.8 seconds. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "wind/charge_loop",
+     "what": "Wind and Thu'um: charging (loops while held)",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. Wind gathering around a hand: swirling rising air, pressure building, a low whistle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "wind/charge_full",
+     "what": "Wind and Thu'um: full charge reached",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. Full charge reached: a bright rising swell that peaks with a satisfying click-like flare. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "wind/fizzle",
+     "what": "Wind and Thu'um: let go too early - the power gutters out",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. The gathered power sputtering out: a falling deflating whoosh with a weak fizzle. Short. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "wind/travel_loop",
+     "what": "Wind and Thu'um: a bolt in flight (loops on the projectile)",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. A blade of wind flying past: fast rushing whoosh with a whistling edge. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "wind/impact",
+     "what": "Wind and Thu'um: a bolt lands",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. A wind blast hitting a body: hard air punch and a flapping gust. About 1 second. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "wind/burst",
+     "what": "Wind and Thu'um: a big explosion / area burst",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. A shockwave of force: deep concussive air blast, debris and dust thrown outward, a rushing wind tail. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wind/linger_loop",
+     "what": "Wind and Thu'um: its ground effect (loops while it lasts)",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. A swirling vortex on the ground: steady whirling wind with dust and debris. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "wind/hit_burst",
+     "what": "Wind and Thu'um: the burst on an enemy at each weapon hit (your pick)",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. A melee hit with a burst of wind: thud with a sharp air punch that knocks back. Very punchy, under half a second of body. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "wind/kill",
+     "what": "Wind and Thu'um: the kill effect - how an enemy dies to this element (your pick)",
+     "prompt": "Dark fantasy game magic, a powerful gust blast, an air-pressure shockwave and rushing wind. A zombie blown apart by a force blast: concussive air punch, the body thrown and tumbling, dust scattering. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    }
+   ]
+  },
+  {
+   "id": "13_Class_Weapons",
+   "name": "Class weapons",
+   "about": "The four class weapons: each in its own folder. Living motion (your pick): a calm idle hum that flares in a fight.",
+   "items": [
+    {
+     "file": "radiant_quarterstaff/draw",
+     "what": "Radiant Quarterstaff (Summoner): drawn",
+     "prompt": "Drawing a heavy ebony quarterstaff in a dark fantasy game: a metallic ring and leather, with a short magical flare of bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "radiant_quarterstaff/sheathe",
+     "what": "Radiant Quarterstaff (Summoner): put away",
+     "prompt": "Sheathing a heavy ebony quarterstaff: a smooth leather slide and a soft click, the magic dimming. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "radiant_quarterstaff/idle_loop",
+     "what": "Radiant Quarterstaff (Summoner): its calm living hum while held",
+     "prompt": "a heavy ebony quarterstaff alive with magic, idle: a very quiet slow breathing pulse of bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "radiant_quarterstaff/swing",
+     "what": "Radiant Quarterstaff (Summoner): a light swing",
+     "prompt": "A fast swing of a heavy ebony quarterstaff: a sharp whoosh with a faint trail of bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "radiant_quarterstaff/heavy",
+     "what": "Radiant Quarterstaff (Summoner): a heavy swing",
+     "prompt": "A heavy two-handed swing of a heavy ebony quarterstaff: a deep powerful whoosh and a surge of bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.9,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "radiant_quarterstaff/hit",
+     "what": "Radiant Quarterstaff (Summoner): it hits one of the dead",
+     "prompt": "a heavy ebony quarterstaff striking rotting flesh: a solid meaty impact with a punchy flare of bright radiant shimmer, a warm tonal swell and a solar-flare whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "radiant_quarterstaff/ultimate",
+     "what": "Radiant Quarterstaff (Summoner): its Tier III ultimate, Aetherial Host",
+     "prompt": "Dark fantasy ultimate ability, a host of radiant spirits descending: a vast airy rush, a brilliant swelling tone and a holy boom. Huge and satisfying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "carian_wand/draw",
+     "what": "Carian Wand (Battle-mage): drawn",
+     "prompt": "Drawing a daedric wand in a dark fantasy game: a metallic ring and leather, with a short magical flare of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "carian_wand/sheathe",
+     "what": "Carian Wand (Battle-mage): put away",
+     "prompt": "Sheathing a daedric wand: a smooth leather slide and a soft click, the magic dimming. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "carian_wand/idle_loop",
+     "what": "Carian Wand (Battle-mage): its calm living hum while held",
+     "prompt": "a daedric wand alive with magic, idle: a very quiet slow breathing pulse of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "carian_wand/swing",
+     "what": "Carian Wand (Battle-mage): a light swing",
+     "prompt": "A fast swing of a daedric wand: a sharp whoosh with a faint trail of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "carian_wand/heavy",
+     "what": "Carian Wand (Battle-mage): a heavy swing",
+     "prompt": "A heavy two-handed swing of a daedric wand: a deep powerful whoosh and a surge of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.9,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "carian_wand/hit",
+     "what": "Carian Wand (Battle-mage): it hits one of the dead",
+     "prompt": "a daedric wand striking rotting flesh: a solid meaty impact with a punchy flare of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "carian_wand/ultimate",
+     "what": "Carian Wand (Battle-mage): its Tier III ultimate, Starfall",
+     "prompt": "Dark fantasy ultimate ability, stars falling from the sky: rising whistling streaks then a barrage of heavy magical impacts. Huge and satisfying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shadowflame_scythe/draw",
+     "what": "Shadowflame Scythe (Alchemist): drawn",
+     "prompt": "Drawing a huge curved scythe in a dark fantasy game: a metallic ring and leather, with a short magical flare of violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shadowflame_scythe/sheathe",
+     "what": "Shadowflame Scythe (Alchemist): put away",
+     "prompt": "Sheathing a huge curved scythe: a smooth leather slide and a soft click, the magic dimming. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shadowflame_scythe/idle_loop",
+     "what": "Shadowflame Scythe (Alchemist): its calm living hum while held",
+     "prompt": "a huge curved scythe alive with magic, idle: a very quiet slow breathing pulse of violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "shadowflame_scythe/swing",
+     "what": "Shadowflame Scythe (Alchemist): a light swing",
+     "prompt": "A fast swing of a huge curved scythe: a sharp whoosh with a faint trail of violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shadowflame_scythe/heavy",
+     "what": "Shadowflame Scythe (Alchemist): a heavy swing",
+     "prompt": "A heavy two-handed swing of a huge curved scythe: a deep powerful whoosh and a surge of violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.9,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "shadowflame_scythe/hit",
+     "what": "Shadowflame Scythe (Alchemist): it hits one of the dead",
+     "prompt": "a huge curved scythe striking rotting flesh: a solid meaty impact with a punchy flare of violet dark fire, a low demonic whoosh, reversed swells and a distorted sub rumble. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shadowflame_scythe/ultimate",
+     "what": "Shadowflame Scythe (Alchemist): its Tier III ultimate, Soul Harvest",
+     "prompt": "Dark fantasy ultimate ability, souls ripped from every enemy around: many ethereal whooshes streaming inward and a deep dark boom. Huge and satisfying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "spellbound_rapier/draw",
+     "what": "Spellbound Rapier (Spellsword): drawn",
+     "prompt": "Drawing a thin daedric rapier in a dark fantasy game: a metallic ring and leather, with a short magical flare of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "spellbound_rapier/sheathe",
+     "what": "Spellbound Rapier (Spellsword): put away",
+     "prompt": "Sheathing a thin daedric rapier: a smooth leather slide and a soft click, the magic dimming. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "spellbound_rapier/idle_loop",
+     "what": "Spellbound Rapier (Spellsword): its calm living hum while held",
+     "prompt": "a thin daedric rapier alive with magic, idle: a very quiet slow breathing pulse of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "spellbound_rapier/swing",
+     "what": "Spellbound Rapier (Spellsword): a light swing",
+     "prompt": "A fast swing of a thin daedric rapier: a sharp whoosh with a faint trail of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "spellbound_rapier/heavy",
+     "what": "Spellbound Rapier (Spellsword): a heavy swing",
+     "prompt": "A heavy two-handed swing of a thin daedric rapier: a deep powerful whoosh and a surge of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.9,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "spellbound_rapier/hit",
+     "what": "Spellbound Rapier (Spellsword): it hits one of the dead",
+     "prompt": "a thin daedric rapier striking rotting flesh: a solid meaty impact with a punchy flare of a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "spellbound_rapier/ultimate",
+     "what": "Spellbound Rapier (Spellsword): its Tier III ultimate, Spell Lance",
+     "prompt": "Dark fantasy ultimate ability, a lance of pure magic: a charging hum into a piercing beam blast that tears through. Huge and satisfying. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "14_Class_Spells",
+   "name": "Class spells",
+   "about": "Each spell line's own cast and landing (the element sounds play under them).",
+   "items": [
+    {
+     "file": "fire_line/cast",
+     "what": "Fire: Firebolt to Immolate: cast",
+     "prompt": "Dark fantasy game magic: a fire spell growing from a bolt to an inferno: a roaring fire cast. Punchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "fire_line/land",
+     "what": "Fire: Firebolt to Immolate: lands",
+     "prompt": "Dark fantasy game magic: a fiery explosion. Big and satisfying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "frost_line/cast",
+     "what": "Frost: Ice Spike to Throat of the World: cast",
+     "prompt": "Dark fantasy game magic: a frost spell: a crystalline ice cast with freezing wind. Punchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "frost_line/land",
+     "what": "Frost: Ice Spike to Throat of the World: lands",
+     "prompt": "Dark fantasy game magic: ice shattering and freezing. Big and satisfying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "shock_line/cast",
+     "what": "Shock: Chain Lightning to Lightning Strike: cast",
+     "prompt": "Dark fantasy game magic: a lightning spell: a crackling electric cast. Punchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "shock_line/land",
+     "what": "Shock: Chain Lightning to Lightning Strike: lands",
+     "prompt": "Dark fantasy game magic: lightning striking with a thunderclap. Big and satisfying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "sun_line/cast",
+     "what": "Sun: Solar Flare to Daybreak: cast",
+     "prompt": "Dark fantasy game magic: a sun spell: a blinding radiant cast with a solar whoosh. Punchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "sun_line/land",
+     "what": "Sun: Solar Flare to Daybreak: lands",
+     "prompt": "Dark fantasy game magic: a burst of searing sunlight. Big and satisfying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "arcane_line/cast",
+     "what": "Arcane: Arcane Bolt to Apocalypse: cast",
+     "prompt": "Dark fantasy game magic: an arcane spell: a deep resonant magical cast. Punchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "arcane_line/land",
+     "what": "Arcane: Arcane Bolt to Apocalypse: lands",
+     "prompt": "Dark fantasy game magic: an arcane implosion and blast. Big and satisfying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "walls_line/cast",
+     "what": "Walls: Wall of Flames to Inferno: cast",
+     "prompt": "Dark fantasy game magic: a wall of elemental energy rising from the ground: a long rushing eruption. Punchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "walls_line/land",
+     "what": "Walls: Wall of Flames to Inferno: lands",
+     "prompt": "Dark fantasy game magic: the wall burning on with a roar. Big and satisfying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "storms_line/cast",
+     "what": "Storms: Frost Nova to Cinder Storm: cast",
+     "prompt": "Dark fantasy game magic: a magical storm forming around the caster: swirling wind and elements. Punchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "storms_line/land",
+     "what": "Storms: Frost Nova to Cinder Storm: lands",
+     "prompt": "Dark fantasy game magic: a storm raging with debris. Big and satisfying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "touch_spells/cast",
+     "what": "Spellsword touch spells: cast",
+     "prompt": "Dark fantasy game magic: an elemental touch spell crackling on a blade: a close sizzling surge. Punchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "touch_spells/land",
+     "what": "Spellsword touch spells: lands",
+     "prompt": "Dark fantasy game magic: a blade strike unleashing the element. Big and satisfying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    }
+   ]
+  },
+  {
+   "id": "15_Summons",
+   "name": "Summons",
+   "about": "The Summoner's conjurations and the Soulcaller's beasts (Skyrim's portal stays; these play as each arrives).",
+   "items": [
+    {
+     "file": "summon_beasts",
+     "what": "Wolves to Werebear: arrives",
+     "prompt": "Dark fantasy summon: a spectral wolf leaping out of a portal: a ghostly snarl and paws landing. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "summon_dead",
+     "what": "Skeleton to Draugr Death Overlord: arrives",
+     "prompt": "Dark fantasy summon: an undead warrior rising: bones assembling, old armour clanking. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "summon_daedra",
+     "what": "Dremora: arrives",
+     "prompt": "Dark fantasy summon: a dremora stepping out of fire: a demonic whoosh and heavy armour. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "summon_dwemer",
+     "what": "Dwarven Spider to Ballista Master: arrives",
+     "prompt": "Dark fantasy summon: a dwemer machine activating: steam hiss, gears whirring and metal clanking. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "summon_wild",
+     "what": "Spriggans: arrives",
+     "prompt": "Dark fantasy summon: a spriggan forming from roots: creaking wood, rustling leaves and buzzing insects. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "summon_atronachs",
+     "what": "Atronachs: arrives",
+     "prompt": "Dark fantasy summon: an elemental atronach forming: elemental energy coalescing with a heavy landing. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "summon_ash",
+     "what": "Ash Spawn and Husks: arrives",
+     "prompt": "Dark fantasy summon: a creature rising from ash: crackling cinders and crumbling ash. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "summon_sabrecat",
+     "what": "The Soulcaller's spectral sabre cat: arrives",
+     "prompt": "Dark fantasy summon: a huge spectral sabre cat appearing: a ghostly roar and a soul-glass shimmer. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "summon_vanish",
+     "what": "A summon's time runs out",
+     "prompt": "A summoned creature fading: a soft reversed whoosh and a magical dissipating shimmer. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "16_Flasks",
+   "name": "Flasks (Alchemist)",
+   "about": "Drawing and throwing the flasks, each flask's break, and the tier powers.",
+   "items": [
+    {
+     "file": "flask_draw",
+     "what": "A flask drawn",
+     "prompt": "A glass flask pulled from a belt: glass clink and liquid sloshing. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "flask_uncork",
+     "what": "The cork popped before a throw",
+     "prompt": "A cork popped from a glass flask and a short fizzing hiss. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "flask_throw",
+     "what": "A flask thrown",
+     "prompt": "A glass flask thrown: a quick whoosh with liquid sloshing inside. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "fire_break",
+     "what": "Fire Flask: breaks where it lands",
+     "prompt": "A glass flask shattering on stone and releasing roaring flame, crackling embers and a gas-ignition whoomp: glass breaking then the element bursting out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "frost_break",
+     "what": "Frost Flask: breaks where it lands",
+     "prompt": "A glass flask shattering on stone and releasing crystalline ice cracking like glass, a cold hissing wind and frost crunch: glass breaking then the element bursting out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "shock_break",
+     "what": "Shock Flask: breaks where it lands",
+     "prompt": "A glass flask shattering on stone and releasing high-voltage electric crackle, sharp arc zaps and a buzzing hum: glass breaking then the element bursting out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "acid_break",
+     "what": "Acid Flask: breaks where it lands",
+     "prompt": "A glass flask shattering on stone and releasing wet bubbling, an acidic sizzle, viscous splatter and hissing gas: glass breaking then the element bursting out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "holy_break",
+     "what": "Holy Water: breaks where it lands",
+     "prompt": "A glass flask shattering on stone and releasing bright radiant shimmer, a warm tonal swell and a solar-flare whoosh: glass breaking then the element bursting out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "voidglass_break",
+     "what": "Voidglass Flask: breaks where it lands",
+     "prompt": "A glass flask shattering on stone and releasing a deep resonant magical thrum, a glassy harmonic ring and crystalline sparkle: glass breaking then the element bursting out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "tier_firestorm",
+     "what": "The flasks' tier power: Firestorm",
+     "prompt": "Dark fantasy alchemy power: a storm of fire raining down: repeated fiery impacts and a roaring blaze. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tier_frostnova",
+     "what": "The flasks' tier power: Frost Nova",
+     "prompt": "Dark fantasy alchemy power: a ring of frost exploding outward: a freezing boom and ice cracking. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tier_lightningstrike",
+     "what": "The flasks' tier power: Lightning Strike",
+     "prompt": "Dark fantasy alchemy power: a massive lightning bolt from the sky: a blinding crack of thunder. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tier_manavoid",
+     "what": "The flasks' tier power: Mana Void",
+     "prompt": "Dark fantasy alchemy power: a void of magic opening: a deep sucking implosion and a hollow hum. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tier_lunartide",
+     "what": "The flasks' tier power: Lunar Tide",
+     "prompt": "Dark fantasy alchemy power: a tide of moonlight washing outward: a vast shimmering wave and a deep resonant boom. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "17_Wonder_Weapons",
+   "name": "Wonder weapons",
+   "about": "The five wonders - the stars. Each in its own folder; living motion (your pick) as a calm idle that flares in a fight.",
+   "items": [
+    {
+     "file": "soulcaller/draw",
+     "what": "Soulcaller's Staff: drawn",
+     "prompt": "A dragon priest staff with a glowing soul gem drawn: wood and metal, a glassy soul-gem chime and a ghostly breath of air. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "soulcaller/idle_loop",
+     "what": "Soulcaller's Staff: its soul gem's living hum",
+     "prompt": "A soul gem alive with trapped souls: a quiet glassy hum with faint ghostly airy swirls, slowly breathing. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "soulcaller/beam_start",
+     "what": "Soulcaller's Staff: the soul beam starts",
+     "prompt": "A beam of soul light igniting: a rising ethereal whoosh snapping into a glassy humming beam. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "soulcaller/beam_loop",
+     "what": "Soulcaller's Staff: the soul beam held",
+     "prompt": "A continuous beam of soul light draining life: a steady ethereal humming drone with ghostly airy swirls and crackles. Steady and even, seamless loop, no music, no voices.",
+     "secs": 3,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "soulcaller/beam_end",
+     "what": "Soulcaller's Staff: the beam let go",
+     "prompt": "A soul beam cutting off: a falling ethereal whoosh and a glassy click. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "soulcaller/soul_gain",
+     "what": "Soulcaller's Staff: a soul gained",
+     "prompt": "A soul flying into a gem: a short airy whoosh into a bright glassy chime. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "soulcaller/chain",
+     "what": "Soulcaller's Staff: the beam leaps to two more",
+     "prompt": "A beam of soul light forking: two quick ethereal zaps with a glassy shimmer. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "soulcaller/sabrecat",
+     "what": "Soulcaller's Staff: 20 souls - the spectral sabre cat",
+     "prompt": "A spectral sabre cat bursting out of a soul gem: a ghostly roar, a rush of ethereal wind and heavy paws landing. Epic. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "javelin/draw",
+     "what": "Wyrmspine Javelin: drawn",
+     "prompt": "A bone javelin drawn: bone creaking, dragon fire flaring along it. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "javelin/idle_loop",
+     "what": "Wyrmspine Javelin: its living hum",
+     "prompt": "A bone javelin alive with dragon fire: a low slow breathing ember crackle with a faint pulse. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "javelin/charge_loop",
+     "what": "Wyrmspine Javelin: held to charge",
+     "prompt": "A spear charging with elemental power: a rising roaring hum, building tension. Steady and even, seamless loop, no music, no voices.",
+     "secs": 2,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "javelin/throw",
+     "what": "Wyrmspine Javelin: thrown",
+     "prompt": "A heavy javelin thrown hard: a powerful grunt-less whoosh with a fiery trail. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "javelin/flight_loop",
+     "what": "Wyrmspine Javelin: in flight",
+     "prompt": "A javelin streaking through the air: a fast spinning whistling whoosh with fire roaring. Steady and even, seamless loop, no music, no voices.",
+     "secs": 1.5,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "javelin/bounce",
+     "what": "Wyrmspine Javelin: a kill sends it on",
+     "prompt": "A javelin ricocheting off a body: a meaty hit and a sharp whip-like whoosh redirecting. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "javelin/return",
+     "what": "Wyrmspine Javelin: flies back to your hand",
+     "prompt": "A javelin flying back and caught: a rising whoosh and a firm slap into a gauntlet. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "mutagen/draw",
+     "what": "Mutagen Staff: drawn",
+     "prompt": "An alchemist staff drawn: wood and glass vials clinking, a bubbling living mutagen. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "mutagen/idle_loop",
+     "what": "Mutagen Staff: its living mutagen bubbling",
+     "prompt": "A living mutagen in a glass staff head: slow wet bubbling and gurgling, alive. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "mutagen/flask_throw",
+     "what": "Mutagen Staff: a flask lobbed (every 0.5 s while blocking)",
+     "prompt": "A small potion flask lobbed out of a staff: a quick pop and a short sloshing whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "mutagen/cycle",
+     "what": "Mutagen Staff: the element changes to the next of six",
+     "prompt": "An alchemical element switching: a quick bubbling swirl and a glassy click. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.4,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "slayer/draw",
+     "what": "Dragon Slayer: drawn",
+     "prompt": "A great dragonslaying blade drawn: a long ringing steel scrape and a golden fire flare. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "slayer/idle_loop",
+     "what": "Dragon Slayer: its golden fire breathing",
+     "prompt": "A blade burning with golden holy fire, idle: a soft slow roaring flicker with a warm hum. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "slayer/fireball",
+     "what": "Dragon Slayer: a golden fireball each swing",
+     "prompt": "A golden fireball launched from a sword swing: a sharp blade whoosh into a bright roaring fire launch. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "slayer/heavy_loop",
+     "what": "Dragon Slayer: 5 s of golden fireballs on the dead around you",
+     "prompt": "A barrage of golden fireballs raining down: rapid repeated fiery whooshes and impacts. Steady and even, seamless loop, no music, no voices.",
+     "secs": 5,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "slayer/dragon_hit",
+     "what": "Dragon Slayer: a hit on a dragon (2x)",
+     "prompt": "A massive blade hit on dragon scales: a huge metallic crunch and a golden fire blast. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "bane/draw",
+     "what": "Alduin's Bane: drawn",
+     "prompt": "A legendary dragon fang blade drawn: a deep ringing scrape, black fire and a distant dragon growl. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "bane/idle_loop",
+     "what": "Alduin's Bane: its living fire",
+     "prompt": "An ancient blade with Alduin's fire living in it: a low slow smouldering roar and a deep pulse. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "bane/ash_pull",
+     "what": "Alduin's Bane: the fire pulled into the one struck",
+     "prompt": "Fire being sucked into a body: a rising reversed roar of flame, tightening. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "bane/ash_pop",
+     "what": "Alduin's Bane: it pops, embers on the ground",
+     "prompt": "A body bursting from fire within: a sharp fiery pop and embers scattering on stone. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "bane/pillar",
+     "what": "Alduin's Bane: the heavy's pillar of white wind",
+     "prompt": "A towering tornado of white wind forming: a roaring vortex rising, debris and bodies thrown away. Cinematic, short natural tail, no melody, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "18_Dragon_Priest_Relics",
+   "name": "Dragon Priest relics",
+   "about": "The ten relics: a hit, a heavy and a calm idle each, in its own folder.",
+   "items": [
+    {
+     "file": "keyhammer/idle_loop",
+     "what": "Jailor's Keyhammer: its calm living hum while held",
+     "prompt": "a heavy iron warhammer in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "keyhammer/hit",
+     "what": "Jailor's Keyhammer: its hit",
+     "prompt": "a heavy iron warhammer hitting rotting flesh in a dark fantasy game: a heavy meaty impact with spectral chains snapping tight around the dead, shackles locking. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "keyhammer/heavy",
+     "what": "Jailor's Keyhammer: its heavy",
+     "prompt": "Dark fantasy relic power: chains whipping out and yanking bodies together with clanking iron. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "mistblade/idle_loop",
+     "what": "Mistblade: its calm living hum while held",
+     "prompt": "a sword wrapped in mist in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "mistblade/hit",
+     "what": "Mistblade: its hit",
+     "prompt": "a sword wrapped in mist hitting rotting flesh in a dark fantasy game: a heavy meaty impact with a hiss of blinding mist and a disorienting warble. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "mistblade/heavy",
+     "what": "Mistblade: its heavy",
+     "prompt": "Dark fantasy relic power: a thick fog rolling out with a hollow eerie swirl. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "windcutter/idle_loop",
+     "what": "Windcutter: its calm living hum while held",
+     "prompt": "a wind-forged sword in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "windcutter/hit",
+     "what": "Windcutter: its hit",
+     "prompt": "a wind-forged sword hitting rotting flesh in a dark fantasy game: a heavy meaty impact with a gust blasting forward that staggers. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "windcutter/heavy",
+     "what": "Windcutter: its heavy",
+     "prompt": "Dark fantasy relic power: a huge cone of wind knocking bodies down. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "glacier/idle_loop",
+     "what": "Glacier Greatsword: its calm living hum while held",
+     "prompt": "a huge ice greatsword in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "glacier/hit",
+     "what": "Glacier Greatsword: its hit",
+     "prompt": "a huge ice greatsword hitting rotting flesh in a dark fantasy game: a heavy meaty impact with a body freezing solid with crackling ice. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "glacier/heavy",
+     "what": "Glacier Greatsword: its heavy",
+     "prompt": "Dark fantasy relic power: every frozen body around shattering at once. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "stormblade/idle_loop",
+     "what": "Storm Blade: its calm living hum while held",
+     "prompt": "a lightning sword in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "stormblade/hit",
+     "what": "Storm Blade: its hit",
+     "prompt": "a lightning sword hitting rotting flesh in a dark fantasy game: a heavy meaty impact with lightning chaining to two more targets with sharp zaps. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "stormblade/heavy",
+     "what": "Storm Blade: its heavy",
+     "prompt": "Dark fantasy relic power: lightning arcing everywhere around with a thunderclap. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "sacrifice/idle_loop",
+     "what": "Sacrifice Knife: its calm living hum while held",
+     "prompt": "a ritual dagger in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "sacrifice/hit",
+     "what": "Sacrifice Knife: its hit",
+     "prompt": "a ritual dagger hitting rotting flesh in a dark fantasy game: a heavy meaty impact with poison spreading with a wet hiss. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "sacrifice/heavy",
+     "what": "Sacrifice Knife: its heavy",
+     "prompt": "Dark fantasy relic power: every poisoned body bursting in wet gassy pops. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "griefblade/idle_loop",
+     "what": "Grief Blade: its calm living hum while held",
+     "prompt": "a mournful sword in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "griefblade/hit",
+     "what": "Grief Blade: its hit",
+     "prompt": "a mournful sword hitting rotting flesh in a dark fantasy game: a heavy meaty impact with a thin draining whisper of air as life is stolen. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "griefblade/heavy",
+     "what": "Grief Blade: its heavy",
+     "prompt": "Dark fantasy relic power: a haunting wail-like wind (not a voice) that weakens all around. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "sealbreaker/idle_loop",
+     "what": "Sealbreaker: its calm living hum while held",
+     "prompt": "a massive battleaxe in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "sealbreaker/hit",
+     "what": "Sealbreaker: its hit",
+     "prompt": "a massive battleaxe hitting rotting flesh in a dark fantasy game: a heavy meaty impact with armour shattering with metallic crunches. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "sealbreaker/heavy",
+     "what": "Sealbreaker: its heavy",
+     "prompt": "Dark fantasy relic power: a ground shockwave that staggers everything. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "nightcaller/idle_loop",
+     "what": "Nightcaller's Scythe: its calm living hum while held",
+     "prompt": "a dark scythe in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "nightcaller/hit",
+     "what": "Nightcaller's Scythe: its hit",
+     "prompt": "a dark scythe hitting rotting flesh in a dark fantasy game: a heavy meaty impact with a soft sleepy hum as the target drops asleep. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "nightcaller/heavy",
+     "what": "Nightcaller's Scythe: its heavy",
+     "prompt": "Dark fantasy relic power: a nightmare fog spreading with a deep slow drone. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "arcanemaul/idle_loop",
+     "what": "Arcane Maul: its calm living hum while held",
+     "prompt": "a heavy arcane maul in a dark fantasy game, alive with power, idle: a quiet slow pulsing hum. Subtle. Steady and even, seamless loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 1
+    },
+    {
+     "file": "arcanemaul/hit",
+     "what": "Arcane Maul: its hit",
+     "prompt": "a heavy arcane maul hitting rotting flesh in a dark fantasy game: a heavy meaty impact with a burst of magic on impact. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.0,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "arcanemaul/heavy",
+     "what": "Arcane Maul: its heavy",
+     "prompt": "Dark fantasy relic power: a magicka shockwave and a refilling magical swell. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 2.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    }
+   ]
+  },
+  {
+   "id": "19_Tablet_Weapons",
+   "name": "Tablet weapons",
+   "about": "Every weapon the Tablet gives: its special sound(s), in its own folder.",
+   "items": [
+    {
+     "file": "stormtalons/proc",
+     "what": "Stormtalons: every 3rd hit chains lightning",
+     "prompt": "Dark fantasy game weapon sound: glass claws slashing then lightning chaining to two more with sharp zaps. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "stormtalons/heavy",
+     "what": "Stormtalons: heavy stuns",
+     "prompt": "Dark fantasy game weapon sound: a heavy claw strike with a stunning electric crack. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "gravebell/toll",
+     "what": "Gravebell Mace: every 5th hit tolls the bell",
+     "prompt": "Dark fantasy game weapon sound: a huge cursed bronze bell tolling once, deep and ominous, a shockwave stunning all near. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "talons/bleed",
+     "what": "Talons of Woe: deep bleeding hits",
+     "prompt": "Dark fantasy game weapon sound: dragonbone claws tearing flesh: a wet ripping slash and blood spray. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "riverstone/knock",
+     "what": "Riverstone Halberd: hits knock back",
+     "prompt": "Dark fantasy game weapon sound: a halberd blow knocking a body back with a heavy thud. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "riverstone/heavy",
+     "what": "Riverstone Halberd: heavy splits the ground",
+     "prompt": "Dark fantasy game weapon sound: the ground splitting in a line: rock tearing apart, rumbling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wyrmspine/pierce",
+     "what": "Wyrmspine Pike: thrusts pierce a line",
+     "prompt": "Dark fantasy game weapon sound: a pike thrust piercing through several bodies in a row: three quick wet stabs. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wyrmspine/heavy",
+     "what": "Wyrmspine Pike: heavy shockwave",
+     "prompt": "Dark fantasy game weapon sound: a shockwave from a pike slam that staggers. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "rimewick/freeze",
+     "what": "Rimewick Quarterstaff: light freezes",
+     "prompt": "Dark fantasy game weapon sound: a staff strike freezing a body solid with crackling ice. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "rimewick/blizzard_loop",
+     "what": "Rimewick Quarterstaff: heavy: a 10 m blizzard for 6 s",
+     "prompt": "Dark fantasy game weapon sound: a raging blizzard: howling wind and ice pellets. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "cinderclaws/burn",
+     "what": "Cinderclaws: every swipe sets them burning",
+     "prompt": "Dark fantasy game weapon sound: ember claws slashing and igniting flesh with a fiery flare. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "cinderclaws/heavy",
+     "what": "Cinderclaws: heavy fan of embers",
+     "prompt": "Dark fantasy game weapon sound: a fan of embers blasting out with crackling fire. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "eclipse/frost_sun",
+     "what": "Eclipse Edge: hits alternate frost and sun",
+     "prompt": "Dark fantasy game weapon sound: a greatsword hit with a dual ice crack and radiant sizzle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "eclipse/heavy",
+     "what": "Eclipse Edge: ice then sun shockwave",
+     "prompt": "Dark fantasy game weapon sound: an ice shockwave followed by a radiant sun blast. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wanderstar/star_cast",
+     "what": "The Wandering Star: a gold star every 0.5 s",
+     "prompt": "Dark fantasy game weapon sound: a small golden star cast from a wand with a bright chime. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wanderstar/star_bounce",
+     "what": "The Wandering Star: the star bounces between the dead",
+     "prompt": "Dark fantasy game weapon sound: a golden star pinging between targets: bright bouncing chimes. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "frostmourn/slow",
+     "what": "Frostmourn Rapier: thrusts slow the dead",
+     "prompt": "Dark fantasy game weapon sound: a rapier thrust with a chilling frost hiss. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "frostmourn/heavy",
+     "what": "Frostmourn Rapier: heavy freezes a ring",
+     "prompt": "Dark fantasy game weapon sound: a ring of ice freezing outward around the wielder. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "silverscythe/flash",
+     "what": "Silver Reaping Scythe: every 4th hit a silver flash",
+     "prompt": "Dark fantasy game weapon sound: a silver moonlight flash: a bright ringing shimmer. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "bonereaper/raise",
+     "what": "Bonereaper: 1 kill in 4 rises to fight for you",
+     "prompt": "Dark fantasy game weapon sound: a slain body rising again: bones cracking back into place with a dark magical whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wyrmtooth/bleed",
+     "what": "Wyrmtooth Scythe: hits bleed",
+     "prompt": "Dark fantasy game weapon sound: a scythe slicing flesh: a wet ripping cut and blood spray. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wyrmtooth/heavy",
+     "what": "Wyrmtooth Scythe: heavy shockwave",
+     "prompt": "Dark fantasy game weapon sound: a tail-stomp shockwave that staggers. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "bloodmoon/drain",
+     "what": "Bloodmoon Scythe: hits drain blood to heal",
+     "prompt": "Dark fantasy game weapon sound: a scythe draining blood: a wet slash and a thick sucking slurp. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "bloodmoon/heavy",
+     "what": "Bloodmoon Scythe: heavy drains everything",
+     "prompt": "Dark fantasy game weapon sound: a blood explosion draining all around with wet bursts. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "voiceofmountain/stagger",
+     "what": "Voice of the Mountain: every hit staggers",
+     "prompt": "Dark fantasy game weapon sound: a warhammer hit with a booming air punch. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "voiceofmountain/fus",
+     "what": "Voice of the Mountain: heavy: FUS",
+     "prompt": "Dark fantasy game weapon sound: a short roaring force cone (no voice): a concussive air blast. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "voiceofmountain/fusrodah",
+     "what": "Voice of the Mountain: every 20 kills: FUS RO DAH",
+     "prompt": "Dark fantasy game weapon sound: an enormous force blast hurling everything (no voice): a massive concussive boom and roaring wind. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "jestercane/fate",
+     "what": "The Jester's Cane: each bolt a random fate",
+     "prompt": "Dark fantasy game weapon sound: a whimsical chaotic magic bolt: a twisting boing-like warble and sparkles. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "jestercane/cheese",
+     "what": "The Jester's Cane: one of the dead turns into a cheese wheel",
+     "prompt": "Dark fantasy game weapon sound: a body turning into a cheese wheel with a comical pop and the wheel rolling away on stone. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "jestercane/laugh",
+     "what": "The Jester's Cane: Sheogorath laughs",
+     "prompt": "Dark fantasy game weapon sound: a short maniacal male laugh, distant and echoing. A laugh only, no words, no music.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "soulrender/trap",
+     "what": "Soulrender: a kill traps a soul",
+     "prompt": "Dark fantasy game weapon sound: a soul sucked into a gem: a ghostly whoosh into a glassy ring. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "soulrender/full_loop",
+     "what": "Soulrender: the gem hums when full",
+     "prompt": "Dark fantasy game weapon sound: a full soul gem humming with power. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "soulrender/storm",
+     "what": "Soulrender: heavy: soul storm",
+     "prompt": "Dark fantasy game weapon sound: spectral warriors rising: a rush of ghostly wind and spectral armour clanking. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "chaurusfang/spray",
+     "what": "Chaurus Fang: heavy: venom spray",
+     "prompt": "Dark fantasy game weapon sound: a cone of venom sprayed: a wet hissing spray. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "chaurusfang/acidburst",
+     "what": "Chaurus Fang: the poisoned burst into acid",
+     "prompt": "Dark fantasy game weapon sound: a body bursting into acid: a wet pop and sizzling. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "pistonlance/steam",
+     "what": "Dwemer Piston Lance: thrusts hiss steam",
+     "prompt": "Dark fantasy game weapon sound: a dwemer lance thrust with a sharp steam hiss and piston clank. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "pistonlance/fire",
+     "what": "Dwemer Piston Lance: heavy: the piston fires",
+     "prompt": "Dark fantasy game weapon sound: a steam piston firing a spike: a huge pneumatic bang, a metal spike punching through flesh and pinning into the ground. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "maceofbound/brand",
+     "what": "Mace of the Bound: hits brand a violet mark",
+     "prompt": "Dark fantasy game weapon sound: a dark mace hit searing a violet brand: a thud and a sinister hiss. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "maceofbound/burst",
+     "what": "Mace of the Bound: a branded one bursts",
+     "prompt": "Dark fantasy game weapon sound: a body bursting into violet shadowfire: a hollow fiery whoomp. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "discblade/spin",
+     "what": "Aetherium Disc Blade: a spinning slash",
+     "prompt": "Dark fantasy game weapon sound: a spinning dwemer disc blade: a whirring metallic whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "discblade/hover_loop",
+     "what": "Aetherium Disc Blade: heavy: it hovers and spins through the dead",
+     "prompt": "Dark fantasy game weapon sound: a hovering spinning disc blade: a constant high whirring hum with metal slicing. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "discblade/return",
+     "what": "Aetherium Disc Blade: it flies back",
+     "prompt": "Dark fantasy game weapon sound: a disc blade returning: a rising whir and a metallic catch. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "bloodbite/stab",
+     "what": "Harkon's Bloodbite: fast stabs that drain",
+     "prompt": "Dark fantasy game weapon sound: a quick dagger stab with a wet drain. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "bloodbite/bats",
+     "what": "Harkon's Bloodbite: heavy: a cloud of bats",
+     "prompt": "Dark fantasy game weapon sound: a swarm of bats bursting out: frantic flapping wings and squeaks. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "bloodbite/orb",
+     "what": "Harkon's Bloodbite: a blood orb picked up",
+     "prompt": "Dark fantasy game weapon sound: a blood orb absorbed: a wet pop and a warm swell. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "whisperedge/unseen",
+     "what": "Whisper Edge: kills make you unseen",
+     "prompt": "Dark fantasy game weapon sound: turning invisible: a soft hushing whoosh fading out. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "whisperedge/blink",
+     "what": "Whisper Edge: heavy: shadow step",
+     "prompt": "Dark fantasy game weapon sound: a shadow blink through enemies: a sharp reversed whoosh and rapid cutting slashes. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "whisperedge/whisper",
+     "what": "Whisper Edge: the blade whispers on a kill",
+     "prompt": "Dark fantasy game weapon sound: a faint eerie breathy whisper of air from a blade (no words). Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "gianttoe/launch",
+     "what": "Giant's Toe Club: every hit sends one flying into the sky",
+     "prompt": "Dark fantasy game weapon sound: a massive club hit launching a body high into the sky: a huge thwack and a whistling whoosh fading upward. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "gianttoe/stomp",
+     "what": "Giant's Toe Club: heavy: ground stomp",
+     "prompt": "Dark fantasy game weapon sound: a giant stomp: a ground-shaking thud and rubble. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "sweetroll/throw",
+     "what": "Sweetroll of the Damned: thrown",
+     "prompt": "Dark fantasy game weapon sound: a pastry thrown with a soft whoosh and a squishy landing. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "sweetroll/song_loop",
+     "what": "Sweetroll of the Damned: it sings a little Nord tune",
+     "prompt": "Dark fantasy game weapon sound: a tiny tinny music-box jingle of a cheerful Nordic folk tune, played from inside a pastry, muffled and cute. Seamless loop, a tiny tune only, no singing voice.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "sweetroll/fuse_loop",
+     "what": "Sweetroll of the Damned: its fuse burning",
+     "prompt": "Dark fantasy game weapon sound: a lit fuse sizzling and spitting sparks. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "sweetroll/boom",
+     "what": "Sweetroll of the Damned: it explodes",
+     "prompt": "Dark fantasy game weapon sound: a fireball explosion with pastry bits flying. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "lilatronach/pop",
+     "what": "Lil' Atronach: it pops out",
+     "prompt": "Dark fantasy game weapon sound: a small flame atronach popping out: a fiery whoosh and a cute crackle. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "lilatronach/spin_loop",
+     "what": "Lil' Atronach: spinning, blasting fire",
+     "prompt": "Dark fantasy game weapon sound: a small flame creature spinning: whirling fire roar and blasts. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "lilatronach/dance",
+     "what": "Lil' Atronach: it dances when done",
+     "prompt": "Dark fantasy game weapon sound: a small fire creature dancing: playful crackling flame flickers. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "razorofdagon/cut",
+     "what": "Razor of Dagon: quick cuts",
+     "prompt": "Dark fantasy game weapon sound: a fast daedric dagger cut. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "razorofdagon/slay",
+     "what": "Razor of Dagon: 1 in 8 hits slays outright",
+     "prompt": "Dark fantasy game weapon sound: a body split apart in violet fire: a vicious slice and a fiery whoomp. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "razorofdagon/rend",
+     "what": "Razor of Dagon: heavy: a rending slash in a line",
+     "prompt": "Dark fantasy game weapon sound: a long tearing slash through many bodies. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "apocrypha/lash",
+     "what": "Grasp of Apocrypha: a tentacle lashes up from the ground",
+     "prompt": "Dark fantasy game weapon sound: a slimy tentacle bursting from the ground and lashing: wet slithering crack and a squelch. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "apocrypha/ring",
+     "what": "Grasp of Apocrypha: heavy: a ring of tentacles drags the dead under",
+     "prompt": "Dark fantasy game weapon sound: many tentacles erupting in a ring and dragging bodies underground: wet slithering, stone cracking, sucking. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "apocrypha/squirm_loop",
+     "what": "Grasp of Apocrypha: the tentacles squirming on the book (Li'l Arnie)",
+     "prompt": "Dark fantasy game weapon sound: octopus tentacles squirming slowly: soft wet slithering and suction cups popping, quiet. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "apocrypha/whisper",
+     "what": "Grasp of Apocrypha: the book whispers",
+     "prompt": "Dark fantasy game weapon sound: eerie breathy whispers of air and pages rustling from an ancient book (no words). Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "fallenstar/hang_loop",
+     "what": "Azura's Fallen Star: it hangs in the air pulling the dead in",
+     "prompt": "Dark fantasy game weapon sound: a floating star pulling things in: a swirling vortex hum rising. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "fallenstar/burst",
+     "what": "Azura's Fallen Star: it bursts",
+     "prompt": "Dark fantasy game weapon sound: a star bursting: a bright radiant implosion then explosion. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "fallenstar/motes",
+     "what": "Azura's Fallen Star: souls drift to you",
+     "prompt": "Dark fantasy game weapon sound: soul motes drifting: soft airy shimmering chimes. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "skyforgemaul/arc",
+     "what": "Skyforge Thunder Maul: hits arc to 2 more",
+     "prompt": "Dark fantasy game weapon sound: a maul hit arcing lightning to two more. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "skyforgemaul/strike",
+     "what": "Skyforge Thunder Maul: heavy: lightning on 5 of the dead",
+     "prompt": "Dark fantasy game weapon sound: five lightning bolts striking the ground in quick succession. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "skyforgemaul/thunder",
+     "what": "Skyforge Thunder Maul: thunder rolls over the city",
+     "prompt": "Dark fantasy game weapon sound: thunder rolling across a city sky, long and heavy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "heartroot/heal",
+     "what": "Spriggan's Heartroot: hits heal you",
+     "prompt": "Dark fantasy game weapon sound: a wooden mace hit with a warm natural swell. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "heartroot/roots",
+     "what": "Spriggan's Heartroot: heavy: roots hold the dead",
+     "prompt": "Dark fantasy game weapon sound: roots bursting from the ground: cracking earth and creaking wood binding. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "heartroot/insects_loop",
+     "what": "Spriggan's Heartroot: glowing insects circle it",
+     "prompt": "Dark fantasy game weapon sound: a swarm of small glowing insects buzzing softly. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "eggsac/splat",
+     "what": "Frostbite Egg Sac: it bursts into webs",
+     "prompt": "Dark fantasy game weapon sound: an egg sac bursting: a wet splat and sticky webs stretching. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "eggsac/spiderlings",
+     "what": "Frostbite Egg Sac: spiderlings bite",
+     "prompt": "Dark fantasy game weapon sound: many small spiders skittering and biting. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "tusk/knock",
+     "what": "Tusk of the Herd: thrusts knock the dead down",
+     "prompt": "Dark fantasy game weapon sound: a heavy tusk-spear thrust knocking a body down. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "tusk/stampede",
+     "what": "Tusk of the Herd: heavy: a stampede of ghostly mammoths",
+     "prompt": "Dark fantasy game weapon sound: a stampede of ghostly mammoths: thundering heavy footsteps, trumpeting and the ground shaking. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "hagravenfetish/curse",
+     "what": "Hagraven's Fetish: it curses 3 of the dead",
+     "prompt": "Dark fantasy game weapon sound: a hagraven fetish cursing: a dark rattling bone charm and a sinister whoosh. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "hagravenfetish/screech",
+     "what": "Hagraven's Fetish: they screech while turned",
+     "prompt": "Dark fantasy game weapon sound: a hagraven-like bird screech, harsh and witchy. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "soulcairnlantern/thread",
+     "what": "Soul Cairn Lantern: hits draw a thread of soul light",
+     "prompt": "Dark fantasy game weapon sound: a thread of soul light drawn out: an airy ethereal pull. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "soulcairnlantern/rift",
+     "what": "Soul Cairn Lantern: heavy: a rift to the Soul Cairn",
+     "prompt": "Dark fantasy game weapon sound: a rift opening to the land of the dead: a deep ghostly rush and spirits dragging. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "stalhrim/freeze",
+     "what": "Stalhrim Shatter Axe: hits freeze",
+     "prompt": "Dark fantasy game weapon sound: an axe hit freezing a body with crackling ice. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "stalhrim/shatter",
+     "what": "Stalhrim Shatter Axe: a frozen one shatters",
+     "prompt": "Dark fantasy game weapon sound: a frozen body shattering into ice chunks. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "stalhrim/cleave",
+     "what": "Stalhrim Shatter Axe: heavy: a freezing cleave",
+     "prompt": "Dark fantasy game weapon sound: a freezing cleave: an ice wave cracking in a cone. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "daedraheart/beat_loop",
+     "what": "Daedra Heart Flail: the heart still beats",
+     "prompt": "Dark fantasy game weapon sound: a slow heavy wet heartbeat. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "daedraheart/magma",
+     "what": "Daedra Heart Flail: heavy: a crack of magma runs ahead",
+     "prompt": "Dark fantasy game weapon sound: the ground cracking open with flowing magma: rock splitting and lava hissing. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wardshield/block",
+     "what": "Dragonguard Ward-Shield: blocking",
+     "prompt": "Dark fantasy game weapon sound: a heavy shield blocking a hit with a holy ward shimmer. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wardshield/charge",
+     "what": "Dragonguard Ward-Shield: heavy: a shield charge",
+     "prompt": "Dark fantasy game weapon sound: a shield charge slamming through bodies: heavy thuds and a holy blast. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    },
+    {
+     "file": "wardshield/break",
+     "what": "Dragonguard Ward-Shield: it breaks",
+     "prompt": "Dark fantasy game weapon sound: a shield shattering: wood splintering and metal cracking. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 1.5,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 2
+    }
+   ]
+  },
+  {
+   "id": "20_Shouts",
+   "name": "Thu'um (shouts)",
+   "about": "Each altar's shout: its force (the words themselves are voice, not here).",
+   "items": [
+    {
+     "file": "skyforge_volley",
+     "what": "Skyforge Volley",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then a fan of spectral blades flying out and pinning: many metallic whooshes and thuds. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "thunder_lash",
+     "what": "Thunder Lash",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then lightning striking several targets in sequence with thunder. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "raise_fallen",
+     "what": "Raise the Fallen",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then the dead rising to fight: bones cracking and a dark surge. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "frost_nova",
+     "what": "Frost Nova",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then a ring of frost freezing everything solid: a freezing boom. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "dwemer_quake",
+     "what": "Dwemer Quake",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then the ground heaving: a deep earthquake boom and stones rising. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "shadow_step",
+     "what": "Shadow Step",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then blinking through a crowd: a reversed whoosh and a shadow left behind. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "deaths_harvest",
+     "what": "Death's Harvest",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then a draining cone: a deep sucking drain and ghostly whooshes. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "mire_grasp",
+     "what": "Mire Grasp",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then roots bursting from the ground: cracking earth and wet poison. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "nightmare_howl",
+     "what": "Nightmare Howl",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then a wave of terror: a deep distorted roar of wind and a dark boom. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "arcane_singularity",
+     "what": "Arcane Singularity",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then a vortex pulling everything in then detonating. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "tiny_terrors",
+     "what": "Tiny Terrors",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then the dead shrinking to knee height: a comical descending warble and a pop. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "dragons_updraft",
+     "what": "Dragon's Updraft",
+     "prompt": "Dark fantasy dragon shout power (no voice): a concussive force blast, then a powerful updraft launching the shouter into the air: a rushing upward wind. Big. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 3,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  },
+  {
+   "id": "21_World",
+   "name": "The world",
+   "about": "Other sounds in the world.",
+   "items": [
+    {
+     "file": "glider_open",
+     "what": "The glider opens (from Whiterun's altar)",
+     "prompt": "A cloth glider snapping open: fabric unfurling and catching air. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.8,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "glider_loop",
+     "what": "Gliding",
+     "prompt": "Gliding through the air: steady rushing wind and fluttering fabric. Steady and even, seamless loop, no music, no voices.",
+     "secs": 4,
+     "loop": true,
+     "infl": 0.4,
+     "takes": 1
+    },
+    {
+     "file": "glider_close",
+     "what": "The glider folds",
+     "prompt": "A cloth glider folding: fabric collapsing and a clip. Dry, close-miked, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "wait_clock",
+     "what": "Waiting to the hour you choose",
+     "prompt": "Time passing quickly: a soft rushing whoosh with faint clock ticks. Clean and centred, no music, no voices.",
+     "secs": 2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    },
+    {
+     "file": "save_game",
+     "what": "The game saves",
+     "prompt": "A soft magical seal: a stone thunk and a short warm shimmer. Clean and centred, no music, no voices.",
+     "secs": 1,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1
+    }
+   ]
+  }
+ ],
+ "count": 480,
+ "files": 784
+}

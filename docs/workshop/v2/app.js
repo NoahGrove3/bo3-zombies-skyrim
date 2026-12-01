@@ -94,7 +94,7 @@ function paintWait() {
   const dec = D.decisions.filter(d => !(DB.get('decisions', d.id) || {}).pick).length + (D.waiting || []).length;
   el.innerHTML = `<a href="#now"><b>${left}</b> to test</a><a href="#now"><b>${dec}</b> ${dec === 1 ? 'choice' : 'choices'} waiting</a>`;
 }
-const SECTIONS = ['now', 'systems', 'weapons', 'ui', 'lore', 'release', 'history'];
+const SECTIONS = ['now', 'systems', 'weapons', 'ui', 'sounds', 'lore', 'release', 'history'];
 const drawn = {};
 function route() {
   let s = (location.hash || '').replace('#', '');
@@ -1403,7 +1403,48 @@ function paintHistory() {
   $('#hstats').innerHTML = `<div class="stat"><b>${D.builds.length}</b><span>Builds</span></div><div class="stat"><b>${Object.keys(D.installs).length}</b><span>Installed</span></div><div class="stat green"><b>${marks.filter(m => m.r === 'pass').length}</b><span>Passed on ${esc(BUILD)}</span></div><div class="stat red"><b>${marks.filter(m => m.r === 'fail').length}</b><span>Failed on ${esc(BUILD)}</span></div>`;
 }
 
-const DRAW = { now: drawNow, systems: drawSystems, weapons: drawWeapons, ui: drawUI, lore: drawLore, release: drawRelease, history: drawHistory };
+// ================================================================ SOUNDS: (Noah, Dec 1: "write me a well engineered Eleven prompt for anything
+// that would need a sound effect in my entire mod and I will get them for you in their own folders") every sound as an ElevenLabs
+// prompt (tools/elevenlabs_sfx.py), in the folders he saves them into, each with its settings, a copy button and a tick when it's got
+function drawSounds() {
+  const el = $('section[data-s="sounds"]'), S = D.sfx || { folders: [] };
+  const sid = (f, i) => (f.id + '__' + i.file).replace(/\//g, '__');
+  const got = (f, i) => !!(DB.get('sfxgot', sid(f, i)) || {}).got;
+  el.innerHTML = `<h2 class="sec">Sounds to get</h2>
+<p class="lead">Every sound the mod needs, as an ElevenLabs prompt: ${S.count} sounds, ${S.files} files with the extra takes. Get them in any order; tick each when it's in its folder and I'll build them in.</p>
+<div class="latest"><span class="lbl">How to get each one</span><ul>
+<li>In ElevenLabs, open <b>Sound Effects</b> and paste the prompt (<b>Copy</b> copies it).</li>
+<li>Set <b>Duration</b> to the seconds shown, <b>Loop</b> on where it says Loop, and <b>Prompt influence</b> to the number shown.</li>
+<li>Download as <b>WAV</b> if it offers it (MP3 is fine too). Where it says <b>3 takes</b>, keep 3 different versions (generate again if you need more): the game picks one at random each time, so it never sounds repeated.</li>
+<li>Save each into its folder with the file name shown, inside one folder named <code>CoA ElevenLabs SFX</code> in your <b>Downloads</b>, so I can reach it. Several takes: <code>name_1.wav</code>, <code>name_2.wav</code>, ... Subfolders (like <code>fire/</code>) are folders inside the folder.</li>
+<li>Your picks shape them: the hit bursts and the element kill effects are in <b>12_Elements</b>; every weapon's calm living idle hum is its <code>idle_loop</code>.</li></ul></div>
+<div class="stats" id="sfxstats"></div><div id="sfxlist"></div>`;
+  const paint = () => {
+    let all = 0, have = 0;
+    $('#sfxlist').innerHTML = S.folders.map(f => {
+      const n = f.items.length, g = f.items.filter(i => got(f, i)).length; all += n; have += g;
+      return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="meta">${esc(f.name)} - ${g} of ${n} got. ${esc(f.about)}</span></summary><div class="body">${f.items.map(i => `<div class="item sfx${got(f, i) ? ' got' : ''}">
+<div class="ttl"><code>${esc(f.id)}/${esc(i.file)}${i.takes > 1 ? '_1..' + i.takes : ''}.wav</code><span class="pill st-idea">${i.secs} s</span>${i.loop ? '<span class="pill st-ready">Loop</span>' : ''}<span class="pill">influence ${i.infl}</span>${i.takes > 1 ? `<span class="pill">${i.takes} takes</span>` : ''}</div>
+<p class="muted" style="margin:4px 0">${esc(i.what)}</p>
+<p class="sfxp" style="margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);user-select:all">${esc(i.prompt)}</p>
+<div class="marks"><button class="btn neutral" data-sfxcopy="${esc(sid(f, i))}">Copy</button><button class="btn ${got(f, i) ? 'pass' : 'neutral'}" data-sfxgot="${esc(sid(f, i))}" aria-pressed="${got(f, i)}">${got(f, i) ? 'Got it' : 'Mark got'}</button><span class="saved"></span></div></div>`).join('')}</div></details>`;
+    }).join('');
+    $('#sfxstats').innerHTML = `<div class="stat green"><b>${have}</b><span>Got</span></div><div class="stat ember"><b>${all - have}</b><span>To get</span></div><div class="stat gold"><b>${S.folders.length}</b><span>Folders</span></div>`;
+  };
+  const find = id => { for (const f of S.folders) for (const i of f.items) if (sid(f, i) === id) return i; return null; };
+  const open = new Set();
+  el.addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('details[data-sf]'); if (d) d.open ? open.add(d.dataset.sf) : open.delete(d.dataset.sf); }, true);
+  const repaint = () => { paint(); open.forEach(id => { const d = $(`details[data-sf="${id}"]`); if (d) d.open = true; }); };
+  el.addEventListener('click', async e => {
+    const c = e.target.closest('button[data-sfxcopy]');
+    if (c) { const i = find(c.dataset.sfxcopy); try { await navigator.clipboard.writeText(i.prompt); c.textContent = 'Copied'; } catch (er) { const p = c.closest('.item').querySelector('.sfxp'); const r = document.createRange(); r.selectNodeContents(p); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); c.textContent = 'Selected - copy it'; } setTimeout(() => c.textContent = 'Copy', 1500); return; }
+    const g = e.target.closest('button[data-sfxgot]');
+    if (g) { const id = g.dataset.sfxgot, now = !(DB.get('sfxgot', id) || {}).got, msg = g.parentElement.querySelector('.saved'); try { await DB.set('sfxgot', id, { got: now }); } catch (er) { savedMsg(msg, er); } repaint(); }
+  });
+  DB.watch('sfxgot', repaint);
+  paint();
+}
+const DRAW = { now: drawNow, systems: drawSystems, weapons: drawWeapons, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory };
 // (everything marked anywhere repaints what shows it)
 DB.watch('marks', () => { paintBadge(); paintNow(); paintSystems(); paintHistory(); });
 DB.watch('groups', () => { paintBadge(); paintNow(); paintSystems(); });

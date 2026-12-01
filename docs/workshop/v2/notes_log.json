@@ -100,6 +100,13 @@
     "note": "YES this is the direction I want to go with all the art design in my mod for my weapons in game and on the preview this feels like Bo3 Zombies. Give the tenticles octopus circles so they look more like octopus or squid tenticles. they need to have suction cups. and make the suction cups dark purple with 4k textures hyper realistic",
     "choice": "Two rows, inner side; 4K painted relief; start restyling now - ask me for every change",
     "done": "Two staggered rows of dark purple octopus suckers down the inside of each arm (lip, ribbed funnel, dark pit), a 2048 x 8192 colour and relief sheet (your PC); in the workshop too. The weapons' restyle: each change put to you before it's built."
+   },
+   {
+    "when": "2026-12-01 01:23",
+    "where": "chat",
+    "note": "write me a well engineered Eleven prompt for anything that would need a sound effect in my entire mod and I will get them for you in their own folders",
+    "choice": "Also (the weapons' restyle): living motion and 4K creature detail on every weapon; calm idle, flares in fights; wonder weapons first; hit bursts, element kill effects and sound layers - ElevenLabs sounds for every weapon and the magic, which you'll download",
+    "done": "The workshop's new Sounds tab: 480 sounds in 21 folders, each an ElevenLabs prompt with its length, loop, prompt influence and takes, a Copy button and a Got-it tick (tools/elevenlabs_sfx.py)."
    }
   ]
  },
