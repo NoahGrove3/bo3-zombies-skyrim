@@ -569,7 +569,7 @@ namespace coa::Classes
 		Swap(from, a_cls);
 		g_open = false;
 		g_closedAt = std::chrono::steady_clock::now();
-		Forms::Play(gen::Sound::quest_step);
+		Forms::Play(gen::Sound::sx_class_chosen);   // (his Sounds tab: your class chosen, its kit into your pack)
 		{ std::string u(coffer::kClassName[a_cls]); for (auto& ch : u) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch))); Hud::Banner(u, 4.0f); }
 		// (Noah: "since the curse of Alduin book contains everything for the classes and the lore remove the class path books so
 		// everyone just gets the curse of Alduin book") your class's pages are a tab in it
@@ -1984,9 +1984,26 @@ namespace coa::Classes
 				portT = 0;
 				static std::unordered_set<RE::FormID> seen;
 				if (seen.size() > 400) seen.clear();
+				// (his Sounds tab) each family of summons arrives with its own sound; one going (its time out, or slain) its vanish
+				static std::unordered_map<RE::FormID, std::pair<RE::ActorHandle, RE::NiPoint3>> out;
+				for (auto it = out.begin(); it != out.end();) {
+					auto a = it->second.first.get();
+					if (!a || a->IsDead() || a->IsDisabled() || !a->IsCommandedActor()) { Audio::AtPoint(gen::Sound::sx_summon_vanish, it->second.second, 0.0f, 0.7f); it = out.erase(it); }
+					else it->second.second = a->GetPosition(), ++it;
+				}
 				auto open = [](RE::Actor* a) {
 					if (!a || a->IsDead() || a->IsDisabled() || !a->Is3DLoaded() || !seen.insert(a->GetFormID()).second) return;
 					Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", a->GetPosition(), 1.1f, 0.0f, 2.0f, true);
+					std::string n = a->GetName() ? a->GetName() : "";
+					for (auto& ch : n) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+					auto has = [&](const char* w) { return n.find(w) != std::string::npos; };
+					using S = gen::Sound;
+					const S s = has("atronach") ? S::sx_summon_atronachs : has("dremora") || has("daedr") ? S::sx_summon_daedra :
+						has("dwarven") || has("dwemer") || has("spider") || has("sphere") || has("centurion") || has("ballista") ? S::sx_summon_dwemer :
+						has("spriggan") ? S::sx_summon_wild : has("ash ") || has("husk") || has("ash spawn") ? S::sx_summon_ash :
+						has("wolf") || has("bear") ? S::sx_summon_beasts : S::sx_summon_dead;
+					if (!has("sabre")) Audio::At(s, a, 0.85f);   // (the Soulcaller's cat has its own, as it steps out)
+					out[a->GetFormID()] = { a->GetHandle(), a->GetPosition() };
 				};
 				for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
 					if (auto a = h.get(); a && a.get() != p && a->IsCommandedActor() && a->GetCommandingActor().get() == p) open(a.get());
@@ -4968,6 +4985,7 @@ namespace coa::Classes
 			// (Noah, Nov 27 test: "no purple spawn portal for the cat" - set off as a burst with no lifetime, it was gone the frame it came)
 			// laid on the ground for 2.5 s with its own animation set going
 			Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", at, 1.3f, 0.0f, 2.5f, true);
+			Audio::AtPoint(gen::Sound::sx_summon_sabrecat, at, 0.3f, 0.9f);   // (his Sounds tab: the spectral sabre cat)
 			Tasks::Later(0.7f, [base, at, hp, dmg] {
 				g_soulPending = std::max(0, g_soulPending - 1);
 				auto* pc = RE::PlayerCharacter::GetSingleton();

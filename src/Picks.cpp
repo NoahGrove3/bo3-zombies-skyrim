@@ -1,6 +1,7 @@
 #include "CurseOfAlduin.h"
 #include <mutex>
 #include "WorkshopPicks.h"
+#include "CofferSpells.h"
 
 // (Noah, 2026-11-26: "make the volume on all of the weapon sound effects 20% ... I assigned all the sound effects I want to use
 // for the weapons. Can you finalize these?" - then "all my picks at once" for the in-game test) what he chose in the workshop doc,
@@ -112,6 +113,7 @@ namespace coa::Picks
 			++n;
 		}
 		logger::info("picks: {} of Skyrim's weapon sounds {:.1f} dB down (20%); {} ability sounds, {} trial sounds of Noah's", n, down / 100.0, std::size(kCardSnd), std::size(kTrialSnd));
+		SpellSound(0, false, nullptr);   // (the altar's spells' own releases muted now, before the first cast)
 	}
 
 	bool Card(std::string_view a_card, std::string_view a_slot, const RE::NiPoint3& a_at)
@@ -291,6 +293,47 @@ namespace coa::Picks
 	}
 
 	int Crowd() { return g_crowd; }
+	// (Noah, Dec 2: his Sounds tab's class spells) each ladder of the altar's spells its own cast and its own landing, in place of
+	// the spell's own release (muted once, as the data loads: tools never touch the other mods' files)
+	void SpellSound(RE::FormID a_spell, bool a_land, const RE::NiPoint3* a_at)
+	{
+		static std::unordered_map<RE::FormID, std::pair<gen::Sound, gen::Sound>> by;
+		static bool built = false;
+		if (!built) {
+			built = true;
+			using S = gen::Sound;
+			auto* dh = RE::TESDataHandler::GetSingleton();
+			for (const auto& sp : coffer::kSpells) {
+				const std::string_view lad = sp.ladderLabel ? sp.ladderLabel : "";
+				std::optional<std::pair<S, S>> s;
+				if (sp.cls == coffer::kSpellsword && (lad == "Fire" || lad == "Frost" || lad == "Shock" || lad == "Sun" || lad == "Arcane")) s = { S::sx_touch_spells_cast, S::sx_touch_spells_land };
+				else if (lad == "Fire") s = { S::sx_fire_line_cast, S::sx_fire_line_land };
+				else if (lad == "Frost") s = { S::sx_frost_line_cast, S::sx_frost_line_land };
+				else if (lad == "Shock") s = { S::sx_shock_line_cast, S::sx_shock_line_land };
+				else if (lad == "Sun") s = { S::sx_sun_line_cast, S::sx_sun_line_land };
+				else if (lad == "Arcane") s = { S::sx_arcane_line_cast, S::sx_arcane_line_land };
+				else if (lad == "Walls") s = { S::sx_walls_line_cast, S::sx_walls_line_land };
+				else if (lad == "Storms") s = { S::sx_storms_line_cast, S::sx_storms_line_land };
+				auto* f = dh ? dh->LookupForm<RE::SpellItem>(sp.id, sp.plugin) : nullptr;
+				if (!s || !f) continue;
+				by[f->GetFormID()] = *s;
+				for (auto* e : f->effects) {   // its own release and impact sounds silent: ours play instead
+					if (auto* m = e ? e->baseEffect : nullptr) {
+						for (auto& snd : m->effectSounds) {
+							if (snd.id == RE::MagicSystem::SoundID::kRelease) snd.sound = nullptr;
+						}
+					}
+				}
+			}
+			logger::info("picks: {} of the altar's spells cast and land with his Sounds tab's ladders", by.size());
+		}
+		const auto it = by.find(a_spell);
+		if (it == by.end()) return;
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (!p) return;
+		if (a_land) Audio::Mine(it->second.second, a_at ? *a_at : p->GetPosition(), 0.8f);
+		else Audio::Ui(it->second.first, 0.8f);
+	}
 	void WeaponSheathed()
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();

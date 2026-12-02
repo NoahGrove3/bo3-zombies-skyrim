@@ -90,6 +90,7 @@ namespace coa::Stats
 
 	void OnKill(RE::Actor* a_dying, bool a_gun, bool a_head, bool a_melee, bool a_bow, float a_dist)
 	{
+		Audio::Ui(gen::Sound::sx_kill_confirm, 0.55f);   // (his Sounds tab: a kill, under the body's own sound)
 		std::unique_lock l(g_lock);
 		Ensure();
 		++g_now.kills, ++g_rec.kills;

@@ -433,6 +433,11 @@ namespace coa::Eggs
 			StopTalk();
 			auto* am = RE::BSAudioManager::GetSingleton();
 			if (!am || a_vol <= 0.001f) return;
+			{   // (his Sounds tab: Felldir speaks from the centre stone - under his voice, as a talk begins)
+				static auto last = std::chrono::steady_clock::now() - std::chrono::minutes(5);
+				if (std::chrono::steady_clock::now() - last > std::chrono::seconds(20)) Audio::Ui(gen::Sound::sx_felldir_appear, 0.5f);
+				last = std::chrono::steady_clock::now();
+			}
 			RE::BSResource::ID id;
 			id.GenerateFromPath(("Sound\\" + a_rel).c_str());
 			am->GetSoundHandleByFile(g_talkH, id, 0x1A, 128);

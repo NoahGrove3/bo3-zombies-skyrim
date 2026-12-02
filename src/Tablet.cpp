@@ -138,6 +138,7 @@ namespace coa::Tablet
 		std::unordered_map<RE::FormID, RE::EnchantmentItem*> g_leftEnchWas;  // (Animated Armoury's left claws: their own names, put back when ours go)
 		void Rename(int a_w, int a_uses)
 		{
+			if (a_uses == 3) Forms::Play(gen::Sound::sx_tablet_lowuses);   // (his Sounds tab: nearly worn out - three uses left)
 			auto* f = FormOf(a_w);
 			if (!f) return;
 			const auto& d = gen::kTabletWeapons[a_w];
@@ -290,6 +291,7 @@ namespace coa::Tablet
 		void Break()
 		{
 			if (g_held < 0) return;
+			Forms::Play(gen::Sound::sx_tablet_break);   // (his Sounds tab: its uses run out)
 			const auto& d = gen::kTabletWeapons[g_held];
 			TakeAway(g_held);
 			if (auto* p = RE::PlayerCharacter::GetSingleton()) Forms::PlayAt(gen::Sound::boss_land, p);
@@ -795,6 +797,7 @@ namespace coa::Tablet
 						Gun::FxBlast("giantslam", ref->GetPosition());
 						Gun::QueueFx("CurseOfAlduin\\fx\\philosopher_burst.nif", ref->GetPosition() + RE::NiPoint3{ 0, 0, 90.0f }, 1.2f, 0.0f, 1.0f, false);
 						Forms::PlayAt(gen::Sound::boss_land, ref);
+						Audio::LoopStop(7104, 300);
 						Forms::PlayAt(gen::Sound::coffer_land, ref);
 					}
 				}
@@ -919,7 +922,8 @@ namespace coa::Tablet
 		g_skull = g_rolls > g_moveAfter;
 		g_prize = g_skull ? -1 : Pick();
 		g_gold = !g_skull && gen::kTabletWeapons[g_prize].rarity == 2;   // (a Legendary win rings the bell)
-		Forms::PlayAt(gen::Sound::coffer_charge, a_ref);
+		Forms::PlayAt(gen::Sound::sx_tablet_open, a_ref);   // (his Sounds tab: the Tablet opens, and rolls under its ticks until it lands)
+		Audio::LoopStart(7104, gen::Sound::sx_tablet_roll_loop, a_ref);
 		Forms::PlayAt(gen::Sound::coffer_spin, a_ref);
 		logger::info("tablet: rolled in {} for {} - {}", g_town >= 0 ? gen::kTowns[g_town] : "?", price, g_skull ? "the skull" : gen::kTabletWeapons[g_prize].id);
 	}
@@ -2035,8 +2039,10 @@ namespace coa::Tablet
 				if (g_skull) {   // (Noah: "Yes, the mask rises") the Dragon Priest's mask rises out of the pool and laughs
 					if (r) Forms::PlayAt(gen::Sound::shout_quake, r.get());
 					g_phase = Phase::Mask;
+					Audio::LoopStop(7104, 300);
 				} else {
 					g_phase = Phase::Offering;
+					Audio::LoopStop(7104, 300);
 					if (r) {
 						Forms::PlayAt(gen::Sound::coffer_land, r.get());
 						if (g_gold) Forms::PlayAt(gen::Sound::shout_toll, r.get());   // (a battered win: the tablet rings like a bell)

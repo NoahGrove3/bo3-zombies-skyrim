@@ -396,7 +396,7 @@ bool TmLoad(ImDrawList* fg, ImVec2 size, float now, float dt, float a, ImVec2 cu
 		if (ans >= 0) {
 			asking = false;
 			logger::info("menu: delete '{}' - {}", r.file, ans == 1 ? "yes" : "no");
-			if (ans == 1 && DeleteSave(r.file)) RequestSaves(), chosen = -1;
+			if (ans == 1 && DeleteSave(r.file)) RequestSaves(), chosen = -1, Audio::Ui(gen::Sound::sx_menu_save_delete);
 		}
 		return true;
 	}
@@ -732,6 +732,7 @@ void TmStep(TOpt& o, int a_dir)
 		const int n = std::max<int>(1, static_cast<int>(o.names.size()));
 		o.set(static_cast<float>((static_cast<int>(v) + a_dir + n) % n));
 	} else o.set(std::clamp(std::round((v + o.step * static_cast<float>(a_dir)) / o.step) * o.step, o.mn, o.mx));
+	Audio::Ui(o.kind == 2 ? gen::Sound::sx_menu_slider : gen::Sound::ui_move, 0.8f);   // (his Sounds tab: a slider step)
 }
 void TmSettingsLeave()
 {
@@ -816,7 +817,7 @@ bool TmSettings(ImDrawList* fg, ImVec2 size, float now, float a, ImVec2 cur, boo
 				sel = i;
 				const float nv = o.mn + (o.mx - o.mn) * std::clamp((cur.x - bx0) / (bx1 - bx0), 0.0f, 1.0f);
 				const float sv = std::clamp(std::round(nv / o.step) * o.step, o.mn, o.mx);
-				if (std::abs(sv - v) > o.step * 0.25f) o.set(sv);
+				if (std::abs(sv - v) > o.step * 0.25f) o.set(sv), Audio::Ui(gen::Sound::sx_menu_slider, 0.7f);
 			}
 		} else {
 			const std::string sv = o.kind == 0 ? std::string(v != 0.0f ? "ON" : "OFF") : (o.names.empty() ? std::string() : o.names[std::clamp(static_cast<std::size_t>(std::max(0.0f, v)), std::size_t{ 0 }, o.names.size() - 1)]);
@@ -1089,6 +1090,7 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 		if (live && ((click && hovered >= 0) || in.accepts > 0) && !rows[sel].disabled && !Net::OverlayBusy()) {
 			const auto& r = rows[sel];
 			logger::info("menu: '{}' pressed (ours)", r.text);
+			{ const std::string_view tx(r.text); Audio::Ui(tx.rfind("NEW", 0) == 0 || tx.rfind("CONTINUE", 0) == 0 ? gen::Sound::sx_menu_start : gen::Sound::ui_select); }   // (his Sounds tab: NEW / CONTINUE chosen)
 			if (r.kind == 1) page = 1, RequestSaves(), g_menuNewAt = g_menuNewPressed = {};
 			else if (r.kind == 3) page = 2;
 			else if (r.kind == 2) g_partyOpen = true, g_partyFocus = 0;

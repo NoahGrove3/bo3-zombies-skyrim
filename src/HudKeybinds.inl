@@ -145,6 +145,7 @@ void KbSet(const KRow& r, bool a_pad, int a_code)
 {
 	if (r.ours >= 0) {
 		Settings::SetKey(r.ours, a_pad, a_code);
+		Audio::Ui(gen::Sound::sx_menu_keybind);   // (his Sounds tab: a key rebound)
 		logger::info("keybinds: '{}' on {} -> {}", r.label, a_pad ? "the controller" : "keyboard & mouse", Settings::CodeName(a_code, a_pad ? 2 : 0));
 	} else if (r.sky && !(a_pad && r.sky->stick)) {
 		KbSkySet(r.sky->event, a_pad, a_code);

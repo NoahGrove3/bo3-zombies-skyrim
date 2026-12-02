@@ -103,7 +103,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_error_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/essence_gain": {
 "sound": "sx_essence_gain",
@@ -114,7 +114,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\essence_gain_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/essence_spend": {
 "sound": "sx_essence_spend",
@@ -125,7 +125,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\essence_spend_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/hitmarker": {
 "sound": "hitmarker",
@@ -158,7 +158,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\kill_confirm_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/style_tag": {
 "sound": "sx_style_tag",
@@ -191,7 +191,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\tier_up_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/level_up": {
 "sound": "sx_level_up",
@@ -216,7 +216,7 @@
 "hooked": false
 },
 "01_UI_and_HUD/quest_update": {
-"sound": "sx_quest_update",
+"sound": "quest_step",
 "takes": 1,
 "ids": [
 "his"
@@ -224,10 +224,10 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_update_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/quest_new": {
-"sound": "sx_quest_new",
+"sound": "quest_start",
 "takes": 1,
 "ids": [
 "his"
@@ -235,7 +235,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_new_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/night_tally": {
 "sound": "sx_night_tally",
@@ -279,7 +279,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_ambience_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "02_Main_Menu/menu_start": {
 "sound": "sx_menu_start",
@@ -290,7 +290,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_start_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "02_Main_Menu/menu_slider": {
 "sound": "sx_menu_slider",
@@ -301,7 +301,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_slider_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "02_Main_Menu/menu_save_load": {
 "sound": "sx_menu_save_load",
@@ -312,7 +312,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_save_load_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "02_Main_Menu/menu_save_delete": {
 "sound": "sx_menu_save_delete",
@@ -323,7 +323,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_save_delete_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "02_Main_Menu/menu_keybind": {
 "sound": "sx_menu_keybind",
@@ -334,7 +334,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_keybind_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "03_Nights_and_Rounds/night_falls": {
 "sound": "night_falls",
@@ -400,7 +400,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\last_kill_slowmo_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "03_Nights_and_Rounds/beam_descend": {
 "sound": "sx_beam_descend",
@@ -433,7 +433,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\night_wind_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "04_Special_Nights/pack_start": {
 "sound": "sx_pack_start",
@@ -1097,7 +1097,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\class_chosen_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "08_Echo_Altar_and_Trials/kit_claim": {
 "sound": "sx_kit_claim",
@@ -1108,7 +1108,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\kit_claim_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "08_Echo_Altar_and_Trials/armory_buy": {
 "sound": "sx_armory_buy",
@@ -1119,7 +1119,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\armory_buy_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "08_Echo_Altar_and_Trials/soul_fly": {
 "sound": "sx_soul_fly",
@@ -1134,7 +1134,7 @@
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\soul_fly_2.wav",
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\soul_fly_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "08_Echo_Altar_and_Trials/soul_taken": {
 "sound": "echo_tone_0",
@@ -1224,7 +1224,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\priest_called_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "08_Echo_Altar_and_Trials/priest_slain": {
 "sound": "sx_priest_slain",
@@ -1235,7 +1235,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\priest_slain_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "08_Echo_Altar_and_Trials/relic_drop": {
 "sound": "sx_relic_drop",
@@ -1246,7 +1246,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\relic_drop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "08_Echo_Altar_and_Trials/city_freed": {
 "sound": "curse_lifted",
@@ -1279,7 +1279,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\felldir_appear_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "08_Echo_Altar_and_Trials/wisp_rise": {
 "sound": "wisp_rise",
@@ -1301,7 +1301,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_open_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "09_Tablet_of_Mysteries/tablet_roll_loop": {
 "sound": "sx_tablet_roll_loop",
@@ -1312,7 +1312,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_roll_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "09_Tablet_of_Mysteries/tablet_tick": {
 "sound": "coffer_spin",
@@ -1358,7 +1358,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_lowuses_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "09_Tablet_of_Mysteries/tablet_break": {
 "sound": "sx_tablet_break",
@@ -1369,7 +1369,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_break_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_buy": {
 "sound": "sx_brew_buy",
@@ -3293,7 +3293,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\fire_line_cast_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/fire_line/land": {
 "sound": "sx_fire_line_land",
@@ -3304,7 +3304,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\fire_line_land_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/frost_line/cast": {
 "sound": "sx_frost_line_cast",
@@ -3315,7 +3315,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\frost_line_cast_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/frost_line/land": {
 "sound": "sx_frost_line_land",
@@ -3326,7 +3326,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\frost_line_land_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/shock_line/cast": {
 "sound": "sx_shock_line_cast",
@@ -3337,7 +3337,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\shock_line_cast_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/shock_line/land": {
 "sound": "sx_shock_line_land",
@@ -3348,7 +3348,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\shock_line_land_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/sun_line/cast": {
 "sound": "sx_sun_line_cast",
@@ -3359,7 +3359,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\sun_line_cast_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/sun_line/land": {
 "sound": "sx_sun_line_land",
@@ -3370,7 +3370,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\sun_line_land_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/arcane_line/cast": {
 "sound": "sx_arcane_line_cast",
@@ -3381,7 +3381,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\arcane_line_cast_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/arcane_line/land": {
 "sound": "sx_arcane_line_land",
@@ -3392,7 +3392,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\arcane_line_land_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/walls_line/cast": {
 "sound": "sx_walls_line_cast",
@@ -3403,7 +3403,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\walls_line_cast_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/walls_line/land": {
 "sound": "sx_walls_line_land",
@@ -3414,7 +3414,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\walls_line_land_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/storms_line/cast": {
 "sound": "sx_storms_line_cast",
@@ -3425,7 +3425,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\storms_line_cast_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/storms_line/land": {
 "sound": "sx_storms_line_land",
@@ -3436,7 +3436,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\storms_line_land_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/touch_spells/cast": {
 "sound": "sx_touch_spells_cast",
@@ -3447,7 +3447,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\touch_spells_cast_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/touch_spells/land": {
 "sound": "sx_touch_spells_land",
@@ -3458,7 +3458,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\touch_spells_land_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_beasts": {
 "sound": "sx_summon_beasts",
@@ -3469,7 +3469,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_beasts_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_dead": {
 "sound": "sx_summon_dead",
@@ -3480,7 +3480,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_dead_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_daedra": {
 "sound": "sx_summon_daedra",
@@ -3491,7 +3491,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_daedra_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_dwemer": {
 "sound": "sx_summon_dwemer",
@@ -3502,7 +3502,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_dwemer_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_wild": {
 "sound": "sx_summon_wild",
@@ -3513,7 +3513,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_wild_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_atronachs": {
 "sound": "sx_summon_atronachs",
@@ -3524,7 +3524,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_atronachs_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_ash": {
 "sound": "sx_summon_ash",
@@ -3535,7 +3535,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_ash_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_sabrecat": {
 "sound": "sx_summon_sabrecat",
@@ -3546,7 +3546,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_sabrecat_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "15_Summons/summon_vanish": {
 "sound": "sx_summon_vanish",
@@ -3557,7 +3557,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_vanish_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "16_Flasks/flask_draw": {
 "sound": "alch_draw",
@@ -4752,7 +4752,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\20_Shouts\\tiny_terrors_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "20_Shouts/dragons_updraft": {
 "sound": "sx_dragons_updraft",
@@ -4763,7 +4763,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\20_Shouts\\dragons_updraft_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "21_World/glider_open": {
 "sound": "sx_glider_open",
@@ -4774,7 +4774,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\glider_open_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "21_World/glider_loop": {
 "sound": "sx_glider_loop",
@@ -4785,7 +4785,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\glider_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "21_World/glider_close": {
 "sound": "sx_glider_close",
@@ -4796,7 +4796,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\glider_close_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "21_World/wait_clock": {
 "sound": "sx_wait_clock",
@@ -4807,7 +4807,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\wait_clock_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "21_World/save_game": {
 "sound": "sx_save_game",
@@ -4818,7 +4818,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\save_game_1.wav"
 ],
-"hooked": false
+"hooked": true
 }
 },
 "unhooked": [
@@ -4827,25 +4827,10 @@
 "01_UI_and_HUD/ui_tab_switch",
 "01_UI_and_HUD/ui_page",
 "01_UI_and_HUD/ui_equip",
-"01_UI_and_HUD/ui_error",
-"01_UI_and_HUD/essence_gain",
-"01_UI_and_HUD/essence_spend",
-"01_UI_and_HUD/kill_confirm",
 "01_UI_and_HUD/shout_ready",
-"01_UI_and_HUD/tier_up",
 "01_UI_and_HUD/level_up",
 "01_UI_and_HUD/perk_used",
-"01_UI_and_HUD/quest_update",
-"01_UI_and_HUD/quest_new",
 "01_UI_and_HUD/night_tally",
-"02_Main_Menu/menu_ambience_loop",
-"02_Main_Menu/menu_start",
-"02_Main_Menu/menu_slider",
-"02_Main_Menu/menu_save_load",
-"02_Main_Menu/menu_save_delete",
-"02_Main_Menu/menu_keybind",
-"03_Nights_and_Rounds/last_kill_slowmo",
-"03_Nights_and_Rounds/night_wind_loop",
 "05_The_Dead/body_thrown",
 "05_The_Dead/soul_torn",
 "05_The_Dead/ash_pile",
@@ -4860,18 +4845,6 @@
 "05_The_Dead/legless_fall",
 "05_The_Dead/crawl_bite",
 "07_Dragons/dragon_word",
-"08_Echo_Altar_and_Trials/class_chosen",
-"08_Echo_Altar_and_Trials/kit_claim",
-"08_Echo_Altar_and_Trials/armory_buy",
-"08_Echo_Altar_and_Trials/soul_fly",
-"08_Echo_Altar_and_Trials/priest_called",
-"08_Echo_Altar_and_Trials/priest_slain",
-"08_Echo_Altar_and_Trials/relic_drop",
-"08_Echo_Altar_and_Trials/felldir_appear",
-"09_Tablet_of_Mysteries/tablet_open",
-"09_Tablet_of_Mysteries/tablet_roll_loop",
-"09_Tablet_of_Mysteries/tablet_lowuses",
-"09_Tablet_of_Mysteries/tablet_break",
 "10_Brews/brew_buy",
 "10_Brews/brew_drink",
 "10_Brews/brew_refund",
@@ -5000,31 +4973,6 @@
 "13_Class_Weapons/carian_wand/ultimate",
 "13_Class_Weapons/shadowflame_scythe/ultimate",
 "13_Class_Weapons/spellbound_rapier/ultimate",
-"14_Class_Spells/fire_line/cast",
-"14_Class_Spells/fire_line/land",
-"14_Class_Spells/frost_line/cast",
-"14_Class_Spells/frost_line/land",
-"14_Class_Spells/shock_line/cast",
-"14_Class_Spells/shock_line/land",
-"14_Class_Spells/sun_line/cast",
-"14_Class_Spells/sun_line/land",
-"14_Class_Spells/arcane_line/cast",
-"14_Class_Spells/arcane_line/land",
-"14_Class_Spells/walls_line/cast",
-"14_Class_Spells/walls_line/land",
-"14_Class_Spells/storms_line/cast",
-"14_Class_Spells/storms_line/land",
-"14_Class_Spells/touch_spells/cast",
-"14_Class_Spells/touch_spells/land",
-"15_Summons/summon_beasts",
-"15_Summons/summon_dead",
-"15_Summons/summon_daedra",
-"15_Summons/summon_dwemer",
-"15_Summons/summon_wild",
-"15_Summons/summon_atronachs",
-"15_Summons/summon_ash",
-"15_Summons/summon_sabrecat",
-"15_Summons/summon_vanish",
 "16_Flasks/tier_lunartide",
 "17_Wonder_Weapons/soulcaller/beam_start",
 "17_Wonder_Weapons/soulcaller/beam_loop",
@@ -5062,14 +5010,7 @@
 "19_Tablet_Weapons/apocrypha/squirm_loop",
 "19_Tablet_Weapons/apocrypha/whisper",
 "19_Tablet_Weapons/eggsac/splat",
-"19_Tablet_Weapons/eggsac/spiderlings",
-"20_Shouts/tiny_terrors",
-"20_Shouts/dragons_updraft",
-"21_World/glider_open",
-"21_World/glider_loop",
-"21_World/glider_close",
-"21_World/wait_clock",
-"21_World/save_game"
+"19_Tablet_Weapons/eggsac/spiderlings"
 ],
 "silent": [
 "05_The_Dead/crawl_drag_loop",

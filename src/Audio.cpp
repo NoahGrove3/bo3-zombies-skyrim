@@ -763,6 +763,9 @@ namespace coa::Audio
 	// each time it ends while it's wanted, faded out over three seconds when a game starts (and again from the main menu later)
 	void MenuMusic(bool a_want)
 	{
+		// (his Sounds tab) the main menu's own bed under its music, faded out with it as a game starts
+		if (a_want && !Looping(kLoopMenu)) LoopStart(kLoopMenu, gen::Sound::sx_menu_ambience_loop, nullptr), LoopVolume(kLoopMenu, 0.6f);
+		else if (!a_want && Looping(kLoopMenu)) LoopStop(kLoopMenu, 3000);
 		static RE::BSSoundHandle h;
 		static auto startedAt = std::chrono::steady_clock::now() - std::chrono::hours(1), triedAt = startedAt;
 		const auto now = std::chrono::steady_clock::now();

@@ -1086,6 +1086,10 @@ namespace coa
 						Gun::FangHit(t, a_event->flags.any(RE::TESHitEvent::Flag::kPowerAttack) || Gun::PlayerPowerAttack());
 					}
 				}
+				if (a_event && player && a_event->cause.get() == player && a_event->target && a_event->target.get() != player) {
+					const auto at = a_event->target->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f };
+					Picks::SpellSound(a_event->source, true, &at);   // (his Sounds tab: the class spells landing)
+				}
 				// (Tiny Terrors) a shrunk one falls to a single blow of yours, your summons' or your party's
 				if (a_event && a_event->target && a_event->cause) {
 					if (auto* t = a_event->target->As<RE::Actor>(); t && t != player) {
@@ -1306,6 +1310,7 @@ namespace coa
 						auto* sp = RE::TESForm::LookupByID<RE::SpellItem>(a_event->spell);
 						const bool shout = sp && sp->GetSpellType() == RE::MagicSystem::SpellType::kVoicePower;
 						Director::Noise(shout ? 35.0f : 5.0f);
+						Picks::SpellSound(a_event->spell, false, nullptr);   // (his Sounds tab: the class spells' casts)
 					}
 					Compass::OnCast(a_event->spell);
 					Classes::NoteCast(a_event->spell);
@@ -1316,7 +1321,7 @@ namespace coa
 					} else if (Classes::OnCast(a_event->spell)) {
 						// (the Tome of the Six Fires)
 					} else if (Director::TinyTerrors(a_event->spell)) {
-						// (Tiny Terrors)
+						Audio::Ui(gen::Sound::sx_tiny_terrors);   // (his Sounds tab)
 					} else if (Movement::OnSpellCast(a_event->spell)) {
 						// (Bond II's Updraft)
 					} else if (const int sh = Gun::ShoutOfSpell(a_event->spell, level); sh >= 0) {

@@ -6805,36 +6805,42 @@
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
    "editorId": "COA_quest_start",
-   "file": "fx\\dlc02\\qst\\blackbookrewards\\qst_black_book_open_01.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_new_1.wav",
    "space": "2d",
    "verify": [],
    "files": [
-    "fx\\dlc02\\qst\\blackbookrewards\\qst_black_book_open_01.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_new_1.wav"
    ],
-   "shift": -15,
+   "shift": 0,
    "layer": "none",
    "atten": 0,
    "cat": "sfx",
    "loop": false,
-   "use": "a rite begins"
+   "use": "(his Sounds tab) a rite begins",
+   "was": [
+    "qst_black_book_open_01"
+   ]
   },
   {
    "id": "quest_step",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
    "editorId": "COA_quest_step",
-   "file": "fx\\dlc02\\mag\\mag_standingstoneblessing_01.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_update_1.wav",
    "space": "2d",
    "verify": [],
    "files": [
-    "fx\\dlc02\\mag\\mag_standingstoneblessing_01.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_update_1.wav"
    ],
-   "shift": -12,
+   "shift": 0,
    "layer": "none",
    "atten": 0,
    "cat": "sfx",
    "loop": false,
-   "use": "a rite step done"
+   "use": "(his Sounds tab) a rite step done",
+   "was": [
+    "mag_standingstoneblessing_01"
+   ]
   },
   {
    "id": "rite_hum",
@@ -9516,42 +9522,6 @@
    "atten": 0,
    "loop": false,
    "use": "(his Sounds tab) A perk used (its key)"
-  },
-  {
-   "id": "sx_quest_update",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_sx_quest_update",
-   "verify": [],
-   "space": "2d",
-   "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_update_1.wav",
-   "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_update_1.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "loop": false,
-   "use": "(his Sounds tab) A quest step done (the quest list on the HUD)"
-  },
-  {
-   "id": "sx_quest_new",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_sx_quest_new",
-   "verify": [],
-   "space": "2d",
-   "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_new_1.wav",
-   "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_new_1.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "loop": false,
-   "use": "(his Sounds tab) A new quest begins"
   },
   {
    "id": "sx_night_tally",

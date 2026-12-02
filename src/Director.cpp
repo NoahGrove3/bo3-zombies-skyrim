@@ -2811,7 +2811,7 @@ namespace coa
 			Stats::Note(Stats::kWave);
 			// (the last of the wave falls in slow time; Noah's workshop pick: the night's very last kill holds longer, slower)
 			// (Noah, Nov 28: "slow-mo last kill" - longer and slower again, the view drawn in on it)
-			if (const bool last = Picks::kLastKillSlow && g_wave >= g_waves && !Echo::SiegeActive(); last) SlowBeat(2.0f, 0.22f), Movement::FovPunch(-9.0f, 2.0f);
+			if (const bool last = Picks::kLastKillSlow && g_wave >= g_waves && !Echo::SiegeActive(); last) SlowBeat(2.0f, 0.22f), Movement::FovPunch(-9.0f, 2.0f), Audio::Ui(gen::Sound::sx_last_kill_slowmo);   // (his Sounds tab)
 			else SlowBeat(0.55f, 0.3f);
 			Audio::Duck(3.0f);
 			if (auto* pav = a_player->AsActorValueOwner(); pav && !a_player->IsDead() &&
@@ -4935,6 +4935,7 @@ namespace coa
 					g_rest.total = std::min<float>(static_cast<float>(g_rest.hours), toDusk), g_rest.done = 0, g_rest.stall = 0;
 					g_rest.from = cal ? cal->GetHour() : 0.0f;
 					g_rest.waiting = g_rest.total > 0.01f;
+					if (g_rest.waiting) Audio::Ui(gen::Sound::sx_wait_clock);   // (his Sounds tab: waiting to the hour you chose)
 				} else if (skip) {
 					Hud::Banner("Skip the Night opens once the dead have risen", 2.5f);
 				}

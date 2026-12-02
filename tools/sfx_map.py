@@ -21,7 +21,7 @@ CLASSW = {'radiant_quarterstaff': 'staff', 'carian_wand': 'wand', 'shadowflame_s
 M = {
     # ---- the HUD
     '01_UI_and_HUD/ui_move': ['id:ui_move'], '01_UI_and_HUD/ui_select': ['id:ui_select'], '01_UI_and_HUD/ui_back': ['id:ui_close'],
-    '01_UI_and_HUD/hitmarker': ['id:hitmarker'], '01_UI_and_HUD/headshot': ['id:headshot'],
+    '01_UI_and_HUD/hitmarker': ['id:hitmarker'], '01_UI_and_HUD/quest_new': ['id:quest_start'], '01_UI_and_HUD/quest_update': ['id:quest_step'], '01_UI_and_HUD/headshot': ['id:headshot'],
     # ---- nights
     '03_Nights_and_Rounds/night_falls': ['id:night_falls'], '03_Nights_and_Rounds/night_start': ['id:night_start'],
     '03_Nights_and_Rounds/round_start': ['id:round_start'], '03_Nights_and_Rounds/round_end': ['id:round_end'],
@@ -94,3 +94,11 @@ CODE |= {'11_Movement/slide_start', '11_Movement/slide_loop', '11_Movement/land_
 # (Noah, Dec 2: "Keep their own footsteps just delete mine for them" - then "Delete all eight") every kind of the dead walks on a
 # requirement mod's body with that mod's own footsteps: his eight footstep sounds are left out of the game
 SKIP = {f'05_The_Dead/step_{k}' for k in ('walker', 'runner', 'skeleton', 'draugr', 'hound', 'brute', 'ashspawn', 'hunger')}
+CODE |= {'02_Main_Menu/menu_start', '02_Main_Menu/menu_slider', '02_Main_Menu/menu_save_load', '02_Main_Menu/menu_save_delete', '02_Main_Menu/menu_keybind'}   # (src/HudTallyMenu.inl, HudKeybinds.inl, Hud.cpp LoadSave)
+CODE |= {'02_Main_Menu/menu_ambience_loop', '03_Nights_and_Rounds/last_kill_slowmo', '03_Nights_and_Rounds/night_wind_loop'}
+CODE |= {f'08_Echo_Altar_and_Trials/{k}' for k in ('class_chosen', 'kit_claim', 'armory_buy', 'priest_called', 'priest_slain', 'relic_drop', 'soul_fly', 'felldir_appear')}
+CODE |= {'09_Tablet_of_Mysteries/tablet_open', '09_Tablet_of_Mysteries/tablet_roll_loop', '09_Tablet_of_Mysteries/tablet_lowuses', '09_Tablet_of_Mysteries/tablet_break'}
+CODE |= {'21_World/glider_open', '21_World/glider_loop', '21_World/glider_close', '20_Shouts/dragons_updraft', '20_Shouts/tiny_terrors', '01_UI_and_HUD/essence_gain', '01_UI_and_HUD/essence_spend', '01_UI_and_HUD/ui_error', '01_UI_and_HUD/kill_confirm', '01_UI_and_HUD/tier_up'}
+CODE |= {'21_World/wait_clock', '21_World/save_game'}
+CODE |= {f'15_Summons/summon_{k}' for k in ('beasts', 'dead', 'daedra', 'dwemer', 'wild', 'atronachs', 'ash', 'sabrecat', 'vanish')}
+CODE |= {f'14_Class_Spells/{l}/{s}' for l in ('fire_line', 'frost_line', 'shock_line', 'sun_line', 'arcane_line', 'walls_line', 'storms_line', 'touch_spells') for s in ('cast', 'land')}   # (src/Picks.cpp SpellSound)

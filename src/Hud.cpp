@@ -4619,6 +4619,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		}
 		void LoadSave(const std::string& a_file)
 		{
+			Audio::Ui(gen::Sound::sx_menu_save_load);   // (his Sounds tab: a save loading)
 			logger::info("menu: loading '{}'", a_file);
 			Tasks::Add([a_file] {
 				if (auto* sl = RE::BGSSaveLoadManager::GetSingleton()) sl->Load(a_file.c_str(), false);   // (no missing-content box: it would sit under our menu)

@@ -1334,6 +1334,7 @@ namespace coa
 				logger::info("glider: Updraft not taken (dragon {}, lifting {})", g_hadDragon, g_liftOff);
 				return;
 			}
+			Audio::Ui(gen::Sound::sx_dragons_updraft);   // (his Sounds tab: Dragon's Updraft)
 			if (OnGround(a_player)) {
 				a_player->SetPosition(a_player->GetPosition() + RE::NiPoint3{ 0, 0, 20.0f }, true);  // off the ground
 			}
@@ -1789,6 +1790,11 @@ namespace coa
 				const bool known = ParaGliding(a_player, pg);
 				if (known && pg) {
 					sawGliding = true;
+				}
+				{   // (his Sounds tab) the glider opening, its wind while you glide, and folding
+					static bool was = false;
+					if (known && pg && !was) Audio::Ui(gen::Sound::sx_glider_open, 0.8f), Audio::LoopStart(7105, gen::Sound::sx_glider_loop, nullptr), Audio::LoopVolume(7105, 0.55f), was = true;
+					else if (known && !pg && was) Audio::LoopStop(7105, 500), Audio::Ui(gen::Sound::sx_glider_close, 0.8f), was = false;
 				}
 				// (Noah: never the glider's own put-away - its copy of the dragon lying at your feet): landed, or the glide
 				// over without the paraglider ever saying it began, the copy goes too

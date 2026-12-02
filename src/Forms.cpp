@@ -344,6 +344,7 @@ namespace coa
 			}
 			void OnSave(SKSE::SerializationInterface* a_s)
 			{
+				Tasks::Add([] { Audio::Ui(gen::Sound::sx_save_game, 0.7f); });   // (his Sounds tab: the game saves)
 				if (a_s->OpenRecord(kRecord, kRecordVersion)) {
 					a_s->WriteRecordData(g_val.data(), static_cast<std::uint32_t>(sizeof(int) * g_val.size()));
 				}
@@ -623,6 +624,7 @@ namespace coa
 			}
 			Save::Set(gen::kAV_points, Get() + a_points);
 			Stats::OnEarned(a_points);
+			Audio::Ui(gen::Sound::sx_essence_gain, 0.45f);   // (his Sounds tab: the blue +10s flying in)
 			std::scoped_lock l(Hud::Lock());
 			auto& h = Hud::Edit();
 			h.lastGain = a_points;
@@ -642,9 +644,11 @@ namespace coa
 		{
 			if (Get() < a_points) {
 				Hud::Banner("Not enough Cursed Essence (" + Num(a_points) + " needed)", 2.0f);
+				Audio::Ui(gen::Sound::sx_ui_error);   // (his Sounds tab: not enough essence)
 				return false;
 			}
 			Save::Set(gen::kAV_points, Get() - a_points);
+			if (a_points > 0) Audio::Ui(gen::Sound::sx_essence_spend, 0.35f);   // (his Sounds tab: essence spent)
 			std::scoped_lock l(Hud::Lock());
 			auto& h = Hud::Edit();
 			h.lastGain = -a_points;

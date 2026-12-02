@@ -563,6 +563,7 @@ namespace coa
 		void SendSoul(const RE::NiPoint3& a_from, const RE::NiPoint3& a_stone)
 		{
 			if (g_souls.size() >= 24) return;
+			Audio::AtPoint(gen::Sound::sx_soul_fly, a_from, 0.0f, 0.6f);   // (his Sounds tab: the soul flies to the stone)
 			Soul so;
 			so.a = a_from + RE::NiPoint3{ 0, 0, 70.0f };
 			so.b = a_stone;
@@ -1042,6 +1043,7 @@ namespace coa
 						logger::info("curse: {} - the seal at {} is broken ({} of 3)", gen::kTowns[a_z], pl.place, std::popcount(static_cast<unsigned>(a_s.prog & 7)));
 						if ((a_s.prog & 7) == 7) {
 							g_priestAt = at, g_priestCall = true;  // (Noah: "the last one calls the Dragon Priest out" - at once, here)
+							Tasks::Later(1.5f, [] { Forms::Play(gen::Sound::sx_priest_called); });   // (his Sounds tab, after the seal's break)
 							Put(a_z, a_s);
 							CompleteTrial(a_z);
 							return;
@@ -1227,6 +1229,7 @@ namespace coa
 			if (a_town >= 0 && Get(a_town).Boss()) {
 				Forms::Play(gen::Sound::quest_step);
 				g_pendingLift = a_town;
+				Forms::Play(gen::Sound::sx_priest_slain);   // (his Sounds tab: the Dragon Priest falls)
 				Kit::OnPriestSlain();  // (Noah: the Dragon Priest's relic)
 				Kit::PriestDrop(a_town);  // (Noah: his weapon - to you, and to everyone in the party)
 				Net::PriestSlain(a_town);
@@ -1573,6 +1576,10 @@ namespace coa
 					}
 				}
 				was = fighting;
+				// (his Sounds tab) the night air between the fights: under a night with no event's own bed, faded in and out
+				const bool air = fighting && Director::EventNow() < 0;
+				if (air && !Audio::Looping(7103)) Audio::LoopStart(7103, gen::Sound::sx_night_wind_loop, nullptr), Audio::LoopVolume(7103, 0.5f);
+				else if (!air && Audio::Looping(7103)) Audio::LoopStop(7103, 4000);
 			}
 			Publish(g_zone, fighting);
 			PublishObjective(player);

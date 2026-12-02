@@ -423,6 +423,7 @@ namespace coa::Kit
 			Grant(a_cls, i, n == 0 || defs[i].kind == Kind::Armour);
 			++n;
 		}
+		if (n > 0) Forms::Play(gen::Sound::sx_kit_claim);   // (his Sounds tab)
 		return n;
 	}
 
@@ -443,7 +444,7 @@ namespace coa::Kit
 			if (ItemMenusOpen() || !Points::Spend(ArmoryCost(defs[i].at))) return false;
 			st.owned |= 1u << i;
 			// (Noah, 2026-11-21: "Moves to Your Kit as Claim") bought: it waits in Your Kit until it's claimed
-			if (a_altar) Forms::PlayAt(gen::Sound::forge_upgrade, a_altar);
+			Forms::Play(gen::Sound::sx_armory_buy);   // (his Sounds tab: buying in the Armory)
 			Hud::Banner(ItemName(c, i) + "  -  yours: claim it in Your Kit", 4.0f);
 			logger::info("kit: {} bought ({})", ItemName(c, i), Classes::Name(c));
 			return true;
@@ -460,6 +461,7 @@ namespace coa::Kit
 		if (!Carried(c, item)) {  // out of the chest, into your hands (free)
 			if (ItemMenusOpen()) return false;
 			Grant(c, item, true);
+			Forms::Play(gen::Sound::sx_kit_claim);   // (his Sounds tab)
 			Hud::Banner(ItemName(c, item) + "  -  claimed", 2.5f);
 			return true;
 		}
@@ -477,7 +479,7 @@ namespace coa::Kit
 		const std::string was = ItemName(c, item);
 		if (!Step(c, item)) { Points::Refund(UpgradeCost(t + 1)); return false; }
 		st.upgrades = static_cast<std::uint8_t>(std::min(255, st.upgrades + 1));
-		if (a_altar) Forms::PlayAt(gen::Sound::forge_upgrade, a_altar);
+		Forms::Play(gen::Sound::sx_tier_up);   // (his Sounds tab: a weapon climbs a tier)
 		SyncWeapons(true);
 		const std::string now = ItemName(c, item);
 		Hud::Banner((now != was ? was + "  ->  " + now : now) + "  -  " + (t + 1 <= 3 ? std::string(TierLabel(t + 1)) : "Ascend " + std::to_string(t + 1 - 3)) +
@@ -538,6 +540,7 @@ namespace coa::Kit
 	void PriestDrop(int a_town)
 	{
 		if (a_town < 0 || a_town >= static_cast<int>(gen::kCityBosses.size())) return;
+		Tasks::Later(1.2f, [] { Forms::Play(gen::Sound::sx_relic_drop); });   // (his Sounds tab: his relic drops - after the fall's own sound)
 		const auto& b = gen::kCityBosses[a_town];
 		auto* dh = RE::TESDataHandler::GetSingleton();
 		auto* w = dh ? dh->LookupForm<RE::TESObjectWEAP>(b.weapon, gen::kPlugin) : nullptr;
