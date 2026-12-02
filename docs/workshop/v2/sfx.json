@@ -146,11 +146,12 @@
     {
      "file": "shout_ready",
      "what": "A shout fully charged (ready to use again)",
-     "prompt": "Thu'um ready: a low rising draconic rumble swelling into a short resonant ancient horn note and a soft breath of wind. Nordic war drums, an ancient horn, dragon-shout force. Cinematic, short natural tail, no melody, no voices.",
+     "prompt": "A faint, distant ethereal dragon shout: a soft breathy echo of the Thu'um rising and fading, ghostly and quiet, no words. Clean and centred, no music, no voices.",
      "secs": 1.5,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "tier_up",
@@ -547,11 +548,12 @@
     {
      "file": "swing_claw",
      "what": "One of the dead swings at you",
-     "prompt": "Undead horror game sound. A fast claw swipe through the air, a sharp ragged whoosh. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 0.5,
+     "prompt": "A rotting zombie swiping its arm at you: a soft, quick whoosh of air with a faint flutter of torn cloth. Soft, not sharp. Dry and close, no reverb, no music, no voices.",
+     "secs": 0.7,
      "loop": false,
      "infl": 0.5,
-     "takes": 3
+     "takes": 3,
+     "redone": true
     },
     {
      "file": "hit_player",
@@ -566,11 +568,12 @@
     {
      "file": "flesh_hit",
      "what": "One of the dead takes a hit (under the weapon's own)",
-     "prompt": "Undead horror game sound. A heavy wet hit into rotting flesh, a meaty thwack. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 0.4,
+     "prompt": "Undead horror game sound. A heavy wet hit into rotting flesh: a meaty thwack and a squelch of soft rotten tissue. Fleshy, not bony - no bones cracking. Gnarly ghoulish flesh and gore. Dry and close, no reverb, no music, no voices.",
+     "secs": 0.7,
      "loop": false,
      "infl": 0.5,
-     "takes": 3
+     "takes": 3,
+     "redone": true
     },
     {
      "file": "flesh_death",
@@ -1035,8 +1038,8 @@
     {
      "file": "kit_claim",
      "what": "Claiming your weapon, armour and spells",
-     "prompt": "Gear packed away: weapons, armour and spell tomes slid into a leather backpack - leather rustling, a buckle clinking, the soft thump of the full pack, a faint magical shimmer. Clean and centred, no music, no voices.",
-     "secs": 1.6,
+     "prompt": "Picking up an item: a very soft, quick equip sound - light leather and cloth rustle with a faint clink. Clean and centred, no music, no voices.",
+     "secs": 0.8,
      "loop": false,
      "infl": 0.5,
      "takes": 1,
@@ -1045,11 +1048,12 @@
     {
      "file": "armory_buy",
      "what": "Buying in the Armory",
-     "prompt": "A heavy weapon taken off a rack: metal scrape and a firm clank. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Clean and centred, no music, no voices.",
-     "secs": 1,
+     "prompt": "A purchase at an ancient magical altar: a soft low warm ping, a gentle chime over a warm hum swelling and settling - the same theme as the altar's menu opening. Clean and centred, no music, no voices.",
+     "secs": 1.0,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "soul_fly",
@@ -1072,7 +1076,7 @@
     {
      "file": "ring_fill_loop",
      "what": "The altar's ring of light filling",
-     "prompt": "A ring of magical light slowly filling: a low, deep, warm hum gently rising, soft and full, with a faint shimmer. Low in tone. Seamless even loop, no music, no voices.",
+     "prompt": "A low warm ethereal hum slowly swelling, deeper and fuller than an ancient altar's idle hum, with a faint rising shimmer. Smooth and clean. Seamless even loop, no music, no voices.",
      "secs": 4,
      "loop": true,
      "infl": 0.4,
@@ -1091,29 +1095,32 @@
     {
      "file": "hold_hum_loop",
      "what": "Hold the Light: the circle hums while you hold it",
-     "prompt": "A protective circle of light: a steady bright humming drone with a pulsing warmth. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Seamless even loop, no music, no voices.",
+     "prompt": "A low warm ethereal hum, a little brighter than an ancient altar's idle hum, pulsing slowly - a protective circle of light. Smooth and clean, no scratching. Seamless even loop, no music, no voices.",
      "secs": 6,
      "loop": true,
      "infl": 0.35,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "hold_reset",
      "what": "Hold the Light: the dead broke the circle",
-     "prompt": "A magical circle broken: a sharp glassy crack and a falling deflating whoosh. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Clean and centred, no music, no voices.",
+     "prompt": "A low ethereal hum dropping away with a soft low error ping - a dull falling chime as the protective light breaks. Clean and centred, no music, no voices.",
      "secs": 1.2,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "trial_fail",
      "what": "A trial failed",
-     "prompt": "Trial failed: a low dissonant drone falling and a dull stone thud. A deep ominous bell toll over a heavy Nordic war drum. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Cinematic, short natural tail, no melody, no voices.",
+     "prompt": "A trial failed: a low dissonant tone sinking down, a muffled dark thud and a hollow rumble fading out - sombre and defeated, nothing triumphant, no bell, no rising swell. Clean and centred, no music, no voices.",
      "secs": 2,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "seal_break",
@@ -1276,7 +1283,7 @@
     {
      "file": "brew_buy",
      "what": "A brew bought",
-     "prompt": "Buying at an ancient magical altar: a soft resonant chime as cursed essence is spent, a warm glow swelling, a clay bottle set down on stone. Dark fantasy. Clean and centred, no music, no voices.",
+     "prompt": "A purchase at an ancient magical altar: a low warm ethereal hum with a soft low ping, and a potion's liquid gently sloshing in a glass bottle behind it. Clean and centred, no music, no voices.",
      "secs": 1.2,
      "loop": false,
      "infl": 0.5,
@@ -2586,11 +2593,12 @@
     {
      "file": "carian_wand/ultimate",
      "what": "Carian Wand (Battle-mage): its Tier III ultimate, Starfall",
-     "prompt": "Ultimate ability, stars falling from the sky: rising whistling streaks then a barrage of heavy magical impacts. Huge and satisfying. An otherworldly rising whine and buzzing hum into a heavy discharge. Nordic war drums, an ancient horn, dragon-shout force. Nordic forged steel, leather and bone. Cinematic, short natural tail, no melody, no voices.",
+     "prompt": "A powerful magic wand's ultimate: deep arcane power gathering, then a resonant surge of crystalline blue sorcery - shimmering glassy overtones, a swirling magical whoosh and a heavy low pulse. Mystical, not an explosion or fireworks. Skyrim-style magic. Clean and centred, no music, no voices.",
      "secs": 4,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "shadowflame_scythe/draw",

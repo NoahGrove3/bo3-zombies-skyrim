@@ -93,6 +93,13 @@
     "note": "can you also add a do not use or cut button for the sounds I dont like? and make the redo button say replace",
     "choice": "",
     "done": "Each take: Use, Replace (made again from your note) or Don't use (left out, nothing made); the folders count all three."
+   },
+   {
+    "when": "2026-12-01 23:57",
+    "where": "Sounds tab",
+    "note": "I went through all of the sounds please review the workshop.",
+    "choice": "618 Use, 18 Replace, 55 Don't use",
+    "done": "Every take decided. The 16 takes you marked Replace (11 sounds) remade from your notes (about 90 credits): the shout-ready an ethereal faint shout, the flesh hits fleshy not bony, the claw swings soft whooshes, the armory and brew buys pings in the altar's theme (the brew with sloshing liquid), the Hold the Light hums low and apart from the altar's, its break an error ping, the kit claim a soft pick-up, the trial failure unlike its success, the Carian Wand's ultimate magical not fireworks. Don't use: those takes stay out; 12 sounds have every take Don't use - the ten relics' idle hums, the crawl drag and the sprint wind-up - so they'll play nothing of ours."
    }
   ]
  },

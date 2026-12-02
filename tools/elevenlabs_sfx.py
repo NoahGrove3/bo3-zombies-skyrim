@@ -587,6 +587,18 @@ REDO = {
     '19_Tablet_Weapons/eggsac/spiderlings': ('Small frost spiders biting: quick sharp fang bites, tiny snapping jaws and a wet nip, a skitter of little legs. Fang bites, not stone scraping. Gnarly ghoulish flesh. ' + _DRY, 1.2, False, 0.5),
     '19_Tablet_Weapons/sweetroll/fuse_loop': ('A lit fuse burning: a steady sizzling, spitting crackle of a burning fuse. ' + _LP, 4, True, 0.4),
     '21_World/glider_close': ('Putting a cloth glider away: fabric folding and rustling, wooden struts clicking together, strapped onto the back with a soft leather buckle. Nordic forged steel, leather and bone. ' + _DRY, 1.4, False, 0.5),
+    # (his second round of notes, Dec 1 midnight)
+    '01_UI_and_HUD/shout_ready': ('A faint, distant ethereal dragon shout: a soft breathy echo of the Thu\'um rising and fading, ghostly and quiet, no words. ' + _CL, 1.5, False, 0.5),
+    '05_The_Dead/flesh_hit': ('Undead horror game sound. A heavy wet hit into rotting flesh: a meaty thwack and a squelch of soft rotten tissue. Fleshy, not bony - no bones cracking. Gnarly ghoulish flesh and gore. ' + _DRY, 0.7, False, 0.5),
+    '05_The_Dead/swing_claw': ('A rotting zombie swiping its arm at you: a soft, quick whoosh of air with a faint flutter of torn cloth. Soft, not sharp. ' + _DRY, 0.7, False, 0.5),
+    '08_Echo_Altar_and_Trials/armory_buy': ('A purchase at an ancient magical altar: a soft low warm ping, a gentle chime over a warm hum swelling and settling - the same theme as the altar\'s menu opening. ' + _CL, 1.0, False, 0.5),
+    '08_Echo_Altar_and_Trials/hold_hum_loop': ('A low warm ethereal hum, a little brighter than an ancient altar\'s idle hum, pulsing slowly - a protective circle of light. Smooth and clean, no scratching. ' + _LP, 6, True, 0.35),
+    '08_Echo_Altar_and_Trials/hold_reset': ('A low ethereal hum dropping away with a soft low error ping - a dull falling chime as the protective light breaks. ' + _CL, 1.2, False, 0.5),
+    '08_Echo_Altar_and_Trials/kit_claim': ('Picking up an item: a very soft, quick equip sound - light leather and cloth rustle with a faint clink. ' + _CL, 0.8, False, 0.5),
+    '08_Echo_Altar_and_Trials/ring_fill_loop': ('A low warm ethereal hum slowly swelling, deeper and fuller than an ancient altar\'s idle hum, with a faint rising shimmer. Smooth and clean. ' + _LP, 4, True, 0.4),
+    '08_Echo_Altar_and_Trials/trial_fail': ('A trial failed: a low dissonant tone sinking down, a muffled dark thud and a hollow rumble fading out - sombre and defeated, nothing triumphant, no bell, no rising swell. ' + _CL, 2, False, 0.5),
+    '10_Brews/brew_buy': ('A purchase at an ancient magical altar: a low warm ethereal hum with a soft low ping, and a potion\'s liquid gently sloshing in a glass bottle behind it. ' + _CL, 1.2, False, 0.5),
+    '13_Class_Weapons/carian_wand/ultimate': ('A powerful magic wand\'s ultimate: deep arcane power gathering, then a resonant surge of crystalline blue sorcery - shimmering glassy overtones, a swirling magical whoosh and a heavy low pulse. Mystical, not an explosion or fireworks. Skyrim-style magic. ' + _CL, 4, False, 0.5),
 }
 # (his notes that aren't a new prompt: the sound is Skyrim's own)
 OWN = {'05_The_Dead/hit_player': 'Skyrim\'s own: your character\'s pain grunt (male or female, by your character) - your note: "The player pain grunting should be the sound for this."'}

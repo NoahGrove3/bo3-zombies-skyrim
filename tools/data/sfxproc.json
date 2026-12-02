@@ -35,6 +35,18 @@
 "src": "01_UI_and_HUD__ui_move__PeBALj71PMwsOOWvaQmo.mp3",
 "loop": false
 },
+"01_UI_and_HUD/ui_move#DkJwSSNihkoUZqayWxxS": {
+"cut_start": 0.0052,
+"cut_end": 0.6212,
+"orig": 0.6803,
+"lufs_in": -17.22,
+"target": -20.0,
+"gain_db": -2.78,
+"len": 0.616,
+"quiet": false,
+"src": "01_UI_and_HUD__ui_move__DkJwSSNihkoUZqayWxxS.mp3",
+"loop": false
+},
 "01_UI_and_HUD/ui_select#his": {
 "cut_start": 0.0,
 "cut_end": 1.1887,
@@ -275,18 +287,6 @@
 "src": "A style callout pops (multi-kill and the like).wav",
 "loop": false
 },
-"01_UI_and_HUD/shout_ready#ZWDzfWJzy33a0NPBRywx": {
-"cut_start": 0.0285,
-"cut_end": 1.4506,
-"orig": 1.48,
-"lufs_in": -19.03,
-"target": -20.0,
-"gain_db": -0.97,
-"len": 1.4221,
-"quiet": false,
-"src": "01_UI_and_HUD__shout_ready__ZWDzfWJzy33a0NPBRywx.mp3",
-"loop": false
-},
 "01_UI_and_HUD/shout_ready#mLWfVMRDCoAM75JYEiuG": {
 "cut_start": 0.0168,
 "cut_end": 1.3226,
@@ -297,6 +297,18 @@
 "len": 1.3058,
 "quiet": false,
 "src": "01_UI_and_HUD__shout_ready__mLWfVMRDCoAM75JYEiuG.mp3",
+"loop": false
+},
+"01_UI_and_HUD/shout_ready#51q6GL5dPCHVzkyW3Dw6": {
+"cut_start": 0.076,
+"cut_end": 1.4434,
+"orig": 1.48,
+"lufs_in": -24.6,
+"target": -20.0,
+"gain_db": 4.6,
+"len": 1.3674,
+"quiet": false,
+"src": "01_UI_and_HUD__shout_ready__51q6GL5dPCHVzkyW3Dw6.mp3",
 "loop": false
 },
 "01_UI_and_HUD/tier_up#his": {
@@ -598,42 +610,6 @@
 "len": 1.7632,
 "quiet": false,
 "src": "03_Nights_and_Rounds__beam_descend__HMvsvje8ej1cfIYftF14.mp3",
-"loop": false
-},
-"03_Nights_and_Rounds/rise_ground#BSnRoeptjNPvwn4g1cnT": {
-"cut_start": 0.0275,
-"cut_end": 2.4574,
-"orig": 2.48,
-"lufs_in": -28.21,
-"target": -14.0,
-"gain_db": 12.4,
-"len": 2.4299,
-"quiet": false,
-"src": "03_Nights_and_Rounds__rise_ground__BSnRoeptjNPvwn4g1cnT.mp3",
-"loop": false
-},
-"03_Nights_and_Rounds/rise_ground#6XK8uihfYjjLuzvQwLuA": {
-"cut_start": 0.0386,
-"cut_end": 2.3915,
-"orig": 2.48,
-"lufs_in": -13.38,
-"target": -14.0,
-"gain_db": -0.62,
-"len": 2.3529,
-"quiet": false,
-"src": "03_Nights_and_Rounds__rise_ground__6XK8uihfYjjLuzvQwLuA.mp3",
-"loop": false
-},
-"03_Nights_and_Rounds/rise_ground#43JoG50pxRHzrkztBmqj": {
-"cut_start": 0.0761,
-"cut_end": 2.4493,
-"orig": 2.48,
-"lufs_in": -20.51,
-"target": -14.0,
-"gain_db": 4.33,
-"len": 2.3732,
-"quiet": false,
-"src": "03_Nights_and_Rounds__rise_ground__43JoG50pxRHzrkztBmqj.mp3",
 "loop": false
 },
 "03_Nights_and_Rounds/night_thunder#his": {
@@ -1073,40 +1049,40 @@
 "src": "05_The_Dead__step_hunger__Or5iIQpJ4cyA54J2jPFv.mp3",
 "loop": false
 },
-"05_The_Dead/swing_claw#x6gevhqGEoLH28SvHzvV": {
-"cut_start": 0.0,
-"cut_end": 0.4271,
-"orig": 0.48,
-"lufs_in": -17.5,
+"05_The_Dead/swing_claw#Bm7GFzFzOpUHTGOrI5rr": {
+"cut_start": 0.0104,
+"cut_end": 0.6803,
+"orig": 0.6803,
+"lufs_in": -16.71,
 "target": -14.0,
-"gain_db": 3.15,
-"len": 0.4271,
+"gain_db": 2.25,
+"len": 0.6699,
 "quiet": false,
-"src": "05_The_Dead__swing_claw__x6gevhqGEoLH28SvHzvV.mp3",
+"src": "05_The_Dead__swing_claw__Bm7GFzFzOpUHTGOrI5rr.mp3",
 "loop": false
 },
-"05_The_Dead/swing_claw#xwt50ZrdCymbf4QW051t": {
+"05_The_Dead/swing_claw#NiUvabyBFnvVULI95fG9": {
 "cut_start": 0.0,
-"cut_end": 0.48,
-"orig": 0.48,
-"lufs_in": -16.8,
+"cut_end": 0.6596,
+"orig": 0.6803,
+"lufs_in": -17.84,
 "target": -14.0,
-"gain_db": 0.34,
-"len": 0.48,
+"gain_db": 3.84,
+"len": 0.6596,
 "quiet": false,
-"src": "05_The_Dead__swing_claw__xwt50ZrdCymbf4QW051t.mp3",
+"src": "05_The_Dead__swing_claw__NiUvabyBFnvVULI95fG9.mp3",
 "loop": false
 },
-"05_The_Dead/swing_claw#yHh8Fq9bfbY4mkziI6gT": {
-"cut_start": 0.0,
-"cut_end": 0.3658,
-"orig": 0.48,
-"lufs_in": -17.68,
+"05_The_Dead/swing_claw#PxFcGhNK3FBW0PFy2Vpd": {
+"cut_start": 0.0174,
+"cut_end": 0.6098,
+"orig": 0.6803,
+"lufs_in": -22.05,
 "target": -14.0,
-"gain_db": 2.06,
-"len": 0.3658,
+"gain_db": 4.93,
+"len": 0.5924,
 "quiet": false,
-"src": "05_The_Dead__swing_claw__yHh8Fq9bfbY4mkziI6gT.mp3",
+"src": "05_The_Dead__swing_claw__PxFcGhNK3FBW0PFy2Vpd.mp3",
 "loop": false
 },
 "05_The_Dead/hit_player#lwbLVsnmvaTkG17v9A3F": {
@@ -1145,40 +1121,40 @@
 "src": "05_The_Dead__hit_player__MsAB4rWO6AaakUoFma1L.mp3",
 "loop": false
 },
-"05_The_Dead/flesh_hit#Nd9ujNugxUQYzDPHNTHg": {
-"cut_start": 0.0,
-"cut_end": 0.48,
-"orig": 0.48,
-"lufs_in": -34.0,
+"05_The_Dead/flesh_hit#Ur4nVMGaK3sQvH145IzV": {
+"cut_start": 0.0122,
+"cut_end": 0.6449,
+"orig": 0.6803,
+"lufs_in": -21.94,
 "target": -14.0,
-"gain_db": 14.68,
-"len": 0.48,
+"gain_db": 1.25,
+"len": 0.6328,
 "quiet": false,
-"src": "05_The_Dead__flesh_hit__Nd9ujNugxUQYzDPHNTHg.mp3",
+"src": "05_The_Dead__flesh_hit__Ur4nVMGaK3sQvH145IzV.mp3",
 "loop": false
 },
-"05_The_Dead/flesh_hit#5PCQVCgDk3XpXNmm94IO": {
-"cut_start": 0.0,
-"cut_end": 0.48,
-"orig": 0.48,
-"lufs_in": -29.22,
+"05_The_Dead/flesh_hit#fukgtMQXGJAFoVGUqQLL": {
+"cut_start": 0.0424,
+"cut_end": 0.6558,
+"orig": 0.6803,
+"lufs_in": -24.11,
 "target": -14.0,
-"gain_db": 9.11,
-"len": 0.48,
+"gain_db": 0.4,
+"len": 0.6133,
 "quiet": false,
-"src": "05_The_Dead__flesh_hit__5PCQVCgDk3XpXNmm94IO.mp3",
+"src": "05_The_Dead__flesh_hit__fukgtMQXGJAFoVGUqQLL.mp3",
 "loop": false
 },
-"05_The_Dead/flesh_hit#zrbNnpI1CgCr19zPXszZ": {
-"cut_start": 0.0,
-"cut_end": 0.48,
-"orig": 0.48,
-"lufs_in": -32.94,
+"05_The_Dead/flesh_hit#GeDz4AzMkFZFi8BhYT5C": {
+"cut_start": 0.0311,
+"cut_end": 0.6599,
+"orig": 0.6803,
+"lufs_in": -26.71,
 "target": -14.0,
-"gain_db": 16.24,
-"len": 0.48,
+"gain_db": 7.05,
+"len": 0.6288,
 "quiet": false,
-"src": "05_The_Dead__flesh_hit__zrbNnpI1CgCr19zPXszZ.mp3",
+"src": "05_The_Dead__flesh_hit__GeDz4AzMkFZFi8BhYT5C.mp3",
 "loop": false
 },
 "05_The_Dead/flesh_death#nTU72L38D9pr0YNLUoWU": {
@@ -2061,28 +2037,28 @@
 "src": "08_Echo_Altar_and_Trials__class_chosen__0YeBep4Hzv5hR9rYQJxJ.mp3",
 "loop": false
 },
-"08_Echo_Altar_and_Trials/kit_claim#GOgJA7tlDf3NsifehJGG": {
-"cut_start": 0.022,
-"cut_end": 1.5915,
-"orig": 1.6,
-"lufs_in": -15.61,
+"08_Echo_Altar_and_Trials/kit_claim#Y8ozCE5V4D2FXnFjBD3H": {
+"cut_start": 0.067,
+"cut_end": 0.8,
+"orig": 0.8,
+"lufs_in": -42.47,
 "target": -14.0,
-"gain_db": 1.61,
-"len": 1.5695,
+"gain_db": 24.0,
+"len": 0.733,
 "quiet": false,
-"src": "08_Echo_Altar_and_Trials__kit_claim__GOgJA7tlDf3NsifehJGG.mp3",
+"src": "08_Echo_Altar_and_Trials__kit_claim__Y8ozCE5V4D2FXnFjBD3H.mp3",
 "loop": false
 },
-"08_Echo_Altar_and_Trials/armory_buy#ZleSLuRlp5kVo4HyQadp": {
-"cut_start": 0.0097,
-"cut_end": 0.917,
+"08_Echo_Altar_and_Trials/armory_buy#5JrHOZbqEXz93uK775WK": {
+"cut_start": 0.0,
+"cut_end": 0.8142,
 "orig": 1.0,
-"lufs_in": -16.49,
+"lufs_in": -13.3,
 "target": -14.0,
-"gain_db": 2.49,
-"len": 0.9073,
+"gain_db": -0.7,
+"len": 0.8142,
 "quiet": false,
-"src": "08_Echo_Altar_and_Trials__armory_buy__ZleSLuRlp5kVo4HyQadp.mp3",
+"src": "08_Echo_Altar_and_Trials__armory_buy__5JrHOZbqEXz93uK775WK.mp3",
 "loop": false
 },
 "08_Echo_Altar_and_Trials/soul_fly#v1qCiQcLTWyxipM7snrY": {
@@ -2157,17 +2133,17 @@
 "src": "08_Echo_Altar_and_Trials__soul_taken__d4bXPrn4qxxnUI24eqkI.mp3",
 "loop": false
 },
-"08_Echo_Altar_and_Trials/ring_fill_loop#EfvKyrvtGjDjKj52mP65": {
+"08_Echo_Altar_and_Trials/ring_fill_loop#5Zvl3KQ0wjz7hgGyarXF": {
 "cut_start": 0.0,
 "cut_end": 4.0,
 "orig": 4.0,
 "xfade": 0.6,
-"lufs_in": -35.85,
+"lufs_in": -24.77,
 "target": -24.0,
-"gain_db": 11.85,
+"gain_db": 0.77,
 "len": 3.4,
 "quiet": false,
-"src": "08_Echo_Altar_and_Trials__ring_fill_loop__EfvKyrvtGjDjKj52mP65.mp3",
+"src": "08_Echo_Altar_and_Trials__ring_fill_loop__5Zvl3KQ0wjz7hgGyarXF.mp3",
 "loop": true
 },
 "08_Echo_Altar_and_Trials/trial_done#K2XtPQZpi1m8Ls4c1BTr": {
@@ -2182,41 +2158,41 @@
 "src": "08_Echo_Altar_and_Trials__trial_done__K2XtPQZpi1m8Ls4c1BTr.mp3",
 "loop": false
 },
-"08_Echo_Altar_and_Trials/hold_hum_loop#ogLrTxU7LPSGkIB4LAHD": {
+"08_Echo_Altar_and_Trials/hold_hum_loop#RsvJQGUrVYOIoNsidpdJ": {
 "cut_start": 0.0,
 "cut_end": 6.0,
 "orig": 6.0,
 "xfade": 0.6,
-"lufs_in": -37.69,
+"lufs_in": -23.91,
 "target": -24.0,
-"gain_db": 13.69,
+"gain_db": -0.09,
 "len": 5.4,
 "quiet": false,
-"src": "08_Echo_Altar_and_Trials__hold_hum_loop__ogLrTxU7LPSGkIB4LAHD.mp3",
+"src": "08_Echo_Altar_and_Trials__hold_hum_loop__RsvJQGUrVYOIoNsidpdJ.mp3",
 "loop": true
 },
-"08_Echo_Altar_and_Trials/hold_reset#6XrImPVtO5oD3SxNaVAe": {
-"cut_start": 0.0,
-"cut_end": 0.9659,
+"08_Echo_Altar_and_Trials/hold_reset#5XPkW1WAt4rAroF5DTok": {
+"cut_start": 0.0061,
+"cut_end": 1.1061,
 "orig": 1.2,
-"lufs_in": -13.66,
+"lufs_in": -10.14,
 "target": -14.0,
-"gain_db": -0.61,
-"len": 0.9659,
+"gain_db": -3.86,
+"len": 1.1001,
 "quiet": false,
-"src": "08_Echo_Altar_and_Trials__hold_reset__6XrImPVtO5oD3SxNaVAe.mp3",
+"src": "08_Echo_Altar_and_Trials__hold_reset__5XPkW1WAt4rAroF5DTok.mp3",
 "loop": false
 },
-"08_Echo_Altar_and_Trials/trial_fail#mcnl4FmWcrU9g4HYqZnG": {
-"cut_start": 0.0089,
-"cut_end": 1.6829,
+"08_Echo_Altar_and_Trials/trial_fail#A1NdNxcza8bRWGogXDoh": {
+"cut_start": 0.0252,
+"cut_end": 1.7916,
 "orig": 2.0,
-"lufs_in": -12.97,
+"lufs_in": -9.44,
 "target": -14.0,
-"gain_db": -1.03,
-"len": 1.6741,
+"gain_db": -4.56,
+"len": 1.7664,
 "quiet": false,
-"src": "08_Echo_Altar_and_Trials__trial_fail__mcnl4FmWcrU9g4HYqZnG.mp3",
+"src": "08_Echo_Altar_and_Trials__trial_fail__A1NdNxcza8bRWGogXDoh.mp3",
 "loop": false
 },
 "08_Echo_Altar_and_Trials/seal_break#FHC9a6JXpTIGPMiQGbA3": {
@@ -2424,16 +2400,16 @@
 "src": "09_Tablet_of_Mysteries__tablet_break__pPv61zCWmW5hnM8qj75y.mp3",
 "loop": false
 },
-"10_Brews/brew_buy#1cMPp7YcLboYGHm1MPhU": {
-"cut_start": 0.0,
-"cut_end": 1.1317,
+"10_Brews/brew_buy#vgDCOUi6OgWRJLOtn4DM": {
+"cut_start": 0.0887,
+"cut_end": 1.0187,
 "orig": 1.2,
-"lufs_in": -20.82,
+"lufs_in": -22.84,
 "target": -14.0,
-"gain_db": 6.82,
-"len": 1.1317,
+"gain_db": 6.88,
+"len": 0.93,
 "quiet": false,
-"src": "10_Brews__brew_buy__1cMPp7YcLboYGHm1MPhU.mp3",
+"src": "10_Brews__brew_buy__vgDCOUi6OgWRJLOtn4DM.mp3",
 "loop": false
 },
 "10_Brews/brew_drink#d4W3YihSt3Qi5yL19wRj": {
@@ -5301,16 +5277,16 @@
 "src": "13_Class_Weapons__carian_wand__hit__H3lRlt5CkMnCpViRUIoU.mp3",
 "loop": false
 },
-"13_Class_Weapons/carian_wand/ultimate#hpC5Q90KOBd2unNq3fOO": {
-"cut_start": 0.0288,
-"cut_end": 3.5453,
+"13_Class_Weapons/carian_wand/ultimate#JZpQvtJSwcLymlCgRjs6": {
+"cut_start": 0.0244,
+"cut_end": 2.9881,
 "orig": 4.0,
-"lufs_in": -12.04,
+"lufs_in": -11.64,
 "target": -14.0,
-"gain_db": -1.96,
-"len": 3.5166,
+"gain_db": -2.36,
+"len": 2.9638,
 "quiet": false,
-"src": "13_Class_Weapons__carian_wand__ultimate__hpC5Q90KOBd2unNq3fOO.mp3",
+"src": "13_Class_Weapons__carian_wand__ultimate__JZpQvtJSwcLymlCgRjs6.mp3",
 "loop": false
 },
 "13_Class_Weapons/shadowflame_scythe/draw#jdNOPOBOew5ydRDahFva": {
