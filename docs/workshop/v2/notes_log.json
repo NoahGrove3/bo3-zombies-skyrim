@@ -30,6 +30,20 @@
     "note": "yes whats the best way I can make the trials more challenging so failing the trial is possible?",
     "choice": "Each trial its own rule; reset and retry next night; your Trial failed sound, the light snuffed out and a HUD line.",
     "done": "Built in 70edae1 - Systems > Trials can be failed."
+   },
+   {
+    "when": "2026-12-02",
+    "where": "chat",
+    "note": "Yes when the full set is done and installed testing will be next",
+    "choice": "",
+    "done": "Kept building: 332 of the 400 sounds at their moments (5d405e8); the rest wait for their features (limbs, the brew drink, hit bursts and kill effects, Blood/Spirit/Wind)."
+   },
+   {
+    "when": "2026-12-02",
+    "where": "chat",
+    "note": "Keep their own footsteps just delete mine for them / Delete all eight",
+    "choice": "Delete all eight",
+    "done": "Left out of the game (d505a98)."
    }
   ]
  },
