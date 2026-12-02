@@ -55,15 +55,19 @@ namespace coa::Audio
 			if (!tried[i]) {
 				// (Dec 2, his crash at launch: the main menu's bed asked for its sound on the launch's loading screen, before the game's
 				// forms exist - the data handler not there yet) nothing until the forms are loaded, and asked again then
+				// (Dec 2, his playtest: the menu's embers never played - asked for before our plugin was read, the miss was kept for
+				// good) a miss is not kept: asked again next time, so it is found once the plugin is in
 				auto* dh = RE::TESDataHandler::GetSingleton();
-				if (!dh || !RE::TESForm::LookupByID(0x7)) {
+				if (!dh || !Hud::DataReady()) {   // (never while the game is still reading its plugins)
 					return nullptr;
 				}
-				tried[i] = true;
 				auto* f = dh->LookupForm(gen::kSounds[i].localId, gen::kSounds[i].plugin);
 				cache[i] = f ? f->As<RE::BGSSoundDescriptorForm>() : nullptr;
-				if (!cache[i]) {
-					logger::warn("audio: {} missing", gen::kSounds[i].editorId);
+				if (cache[i]) {
+					tried[i] = true;
+				} else {
+					static std::array<bool, gen::kSounds.size()> told{};
+					if (!told[i] && dh->LookupLoadedModByName(gen::kSounds[i].plugin)) told[i] = true, logger::warn("audio: {} missing", gen::kSounds[i].editorId);
 				}
 			}
 			return cache[i];

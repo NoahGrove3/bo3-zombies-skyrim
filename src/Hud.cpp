@@ -4094,7 +4094,15 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				static int told = 0;
 				if (told++ < 3) logger::info("party: CO-OP PARTY put in the main menu's list (entry {} of {}; slots {}, shown {}): {}", ours, n + 1, clips, shown, texts);
 			}
-			const int pressed = g_mainAccept.exchange(0) + a_clicks;
+			// (Noah, Dec 2: "every button I press at the main menu ... they all open the co-op party UI") a mouse click was read here in
+			// the same frame it happened - before the list had moved its selection to what was clicked - so after CO-OP PARTY had
+			// once been the selected one, every click anywhere took it. Clicks now wait two frames for the list to take them, and
+			// only then is the selection read
+			static int clickWait = 0, clicksHeld = 0;
+			if (a_clicks > 0) clicksHeld += a_clicks, clickWait = 2;
+			int clicksNow = 0;
+			if (clicksHeld > 0 && --clickWait <= 0) clicksNow = clicksHeld, clicksHeld = 0;
+			const int pressed = g_mainAccept.exchange(0) + clicksNow;
 			RE::GFxValue sel;
 			// (Noah, 2026-11-23: the new game's loading screen still never came up - Edge UI's own list was pressed, by pad or keys,
 			// and our drawn list never saw it) the entry under the press: NEW starts the cover
@@ -4111,7 +4119,21 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					logger::info("menu: '{}' pressed (Skyrim's list)", t.GetString());
 				}
 			}
-			if (pressed > 0 && !g_partyOpen && list.GetMember("selectedIndex", &sel) && sel.IsNumber() && static_cast<int>(sel.GetNumber()) == ours) {
+			// (a click opens the party only when it landed on CO-OP PARTY's own line - not anywhere while it is the one selected)
+			bool clickOnOurs = false, slotsKnown = false;
+			if (clicksNow > 0) {
+				RE::GFxValue mx, my;
+				mv->GetVariable(&mx, "_root._xmouse"), mv->GetVariable(&my, "_root._ymouse");
+				for (int c = 0; mx.IsNumber() && my.IsNumber(); ++c) {
+					RE::GFxValue slot, idx, hit;
+					if (!list.GetMember(("Entry" + std::to_string(c)).c_str(), &slot) || !slot.IsDisplayObject()) break;
+					if (!slot.GetMember("itemIndex", &idx) || !idx.IsNumber() || static_cast<int>(idx.GetNumber()) != ours) continue;
+					RE::GFxValue args[3]{ mx, my, RE::GFxValue(true) };
+					if (slot.Invoke("hitTest", &hit, args, 3) && hit.IsBool()) slotsKnown = true, clickOnOurs = clickOnOurs || hit.GetBool();
+				}
+			}
+			const bool keyed = pressed > clicksNow;
+			if (pressed > 0 && !g_partyOpen && (clickOnOurs || ((keyed || (clicksNow > 0 && !slotsKnown)) && list.GetMember("selectedIndex", &sel) && sel.IsNumber() && static_cast<int>(sel.GetNumber()) == ours))) {
 				g_partyOpen = true;
 				g_partyFocus = 0;
 			}
@@ -7258,9 +7280,28 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				netLast = netNow;
 			} catch (...) {
 			}
+			const auto ourT0 = std::chrono::steady_clock::now();
 			try {
 				Frame(a_swap);
 			} catch (...) {
+			}
+			{   // (Dec 2: "My game was also running at 60 FPS, and before it was running at 140") every 10 s the log says the frame rate,
+				// what our own drawing cost per frame, the cap in force and the screen's refresh - so a slow-down shows its cause
+				static auto winT0 = std::chrono::steady_clock::now();
+				static int frames = 0;
+				static double ourMs = 0.0, worst = 0.0;
+				const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - ourT0).count();
+				++frames, ourMs += ms, worst = std::max(worst, ms);
+				const double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - winT0).count();
+				if (secs >= 10.0) {
+					DEVMODEW dm{};
+					dm.dmSize = sizeof(dm);
+					const DWORD hz = ::EnumDisplaySettingsW(nullptr, ENUM_CURRENT_SETTINGS, &dm) ? dm.dmDisplayFrequency : 0;
+					auto* ui = RE::UI::GetSingleton();
+					logger::info("perf: {:.0f} fps | our HUD {:.2f} ms a frame (worst {:.1f}) | cap {} | vsync {} | paused {} | screen {}x{} {} Hz", frames / secs, ourMs / std::max(1, frames), worst,
+						Settings::FpsCap(), Settings::VSync(), ui && ui->GameIsPaused(), dm.dmPelsWidth, dm.dmPelsHeight, hz);
+					winT0 = std::chrono::steady_clock::now(), frames = 0, ourMs = 0.0, worst = 0.0;
+				}
 			}
 			// Frame cap (sheet: movement.fps_cap): sleep most of the gap, spin the last bit for an even pace.
 			// (Noah: "make the fps cap in the menu 60fps so i dont overwork my pc with unlimited") the menus - the main menu, the
@@ -7946,6 +7987,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			g_state.loreTime = g_state.loreTotal = a_seconds;
 		}
 
+		bool DataReady() { return g_dataReady.load(); }
 		void Install(bool a_dataLoaded)
 		{
 			if (a_dataLoaded) g_dataReady = true;

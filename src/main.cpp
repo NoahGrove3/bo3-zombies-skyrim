@@ -27,7 +27,7 @@ namespace
 			std::error_code ec;
 			if (std::filesystem::exists(path, ec)) {
 				const auto age = std::filesystem::file_time_type::clock::now() - std::filesystem::last_write_time(path, ec);
-				if (!ec && age > std::chrono::seconds(30)) {
+				if (!ec && age > std::chrono::seconds(2)) {   // (Dec 2: 30 s lost his playtest's log when he relaunched right after quitting)
 					bool crashed = false;
 					if (std::ifstream in(path); in) {
 						std::string line;
