@@ -1355,7 +1355,7 @@
    "sys": "world",
    "t": "The mod's own sounds in the game",
    "st": "idea",
-   "what": "Your notes (Dec 1): the takes you mark Use in the Sounds tab go in the game - and only those; Skyrim's own sounds that aren't the mod's stay. Each timed to its action (on the swing, the hit, the release, the landing), faded in and out with no hard cuts, loops crossfading, no pile-ups of the same sound, and each at the volume for what it's doing, fading with distance and under the mod's volume settings. Waiting on your Use marks and the redos.",
+   "what": "Your notes (Dec 1): the takes you mark Use in the Sounds tab go in the game - and only those; Skyrim's own sounds that aren't the mod's stay. Each timed to its action (on the swing, the hit, the release, the landing); several takes of one sound played in turn; faded in and out with no hard cuts, loops crossfading, no pile-ups of the same sound, and each at the volume for what it's doing, fading with distance and under the mod's volume settings. Waiting on your Use marks and the redos.",
    "how": "",
    "look": "",
    "note": "\"make sure when you install the final sound changes that they are timed to line up properly ... no hard cuts or intense overlapping ... fade in and out and have the correct volume\"",
@@ -3411,7 +3411,7 @@
    "tab": "sounds",
    "where": "Sounds",
    "what": "Every sound, take by take",
-   "about": "694 takes of 422 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have."
+   "about": "691 takes of 421 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have."
   },
   {
    "tab": "weapons",
@@ -7917,6 +7917,13 @@
      "note": "Your Redo marks and notes so far: 40 sounds, 59 takes.",
      "choice": "Now, then again later",
      "done": "Remade 52 takes for 35 of them in ElevenLabs from your notes (about 400 credits): longer and softer where too short, the altar hum without the scratching, the drink without the exhale, fang bites, life drain, a seal breaking, the javelin's one whoosh, looped whispers, a burning fuse and the rest. 'The dead hit you' is Skyrim's own player pain grunt now (your note). Not remade yet: the fire cast, full charge and fizzle - they were cut off by the player bug; listen again first."
+    },
+    {
+     "when": "2026-12-01 23:11",
+     "where": "chat",
+     "note": "if i want to use multiple takes for a single action make the sounds alternate with the takes used in that section. I also noticed the Rise_ground sound but the enemies dont come from the ground anymore. on the right side of each drop down category can you make it show Total choices, Use, Redo like x/(total).",
+     "choice": "",
+     "done": "Several takes marked Use play in turn in the game (written in the Sounds tab and Systems > The world); 'One of the dead climbing out of the earth' taken out (they come down the red beam); each folder shows Left, Use and Redo as x/total on its right."
     }
    ]
   },
@@ -34289,15 +34296,6 @@
       "takes": 3
      },
      {
-      "file": "rise_ground",
-      "what": "One of the dead climbing out of the earth",
-      "prompt": "A corpse clawing its way out of the ground: dirt churning, roots tearing, stones shifting. Gnarly ghoulish flesh and gore. Dusty, hollow ancient-crypt air. Dry and close, no reverb, no music, no voices.",
-      "secs": 2.5,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 3
-     },
-     {
       "file": "night_thunder",
       "what": "Distant thunder in the night",
       "prompt": "Distant rolling thunder far away over mountains, low and long. Dusty, hollow ancient-crypt air. No music, no voices.",
@@ -37983,8 +37981,8 @@
     ]
    }
   ],
-  "count": 422,
-  "files": 693
+  "count": 421,
+  "files": 690
  },
  "sfxprev": {
   "01_UI_and_HUD": {

@@ -260,6 +260,10 @@ textarea:focus { outline: 2px solid var(--ember); outline-offset: 1px; }
 /* the Sounds tab: each take, play and Use / Redo */
 .btn.sm { padding: 5px 9px; font-size: 12px; }
 .sfxtakes { display: grid; gap: 6px; }
+.sfxcount { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; font: 600 12px/1 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sfxcount > span { border: 1px solid var(--line2); border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+@media (max-width: 640px) { .sfxcount { grid-column: 1 / -1; justify-content: flex-start; } }
+.sfxcount b { color: var(--fg, inherit); font-weight: 700; } .sfxcount .u { border-color: var(--green); } .sfxcount .u b { color: var(--green); } .sfxcount .r { border-color: var(--red); } .sfxcount .r b { color: var(--red); }
 .sfxtake { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); min-width: 0; }
 .sfxtake.use { border-color: var(--green); } .sfxtake.redo { border-color: var(--red); }
 .sfxtake .tk { min-width: 0; font-size: 14px; } .sfxtake .tk small { margin-left: 8px; color: var(--faint); font-size: 12px; }

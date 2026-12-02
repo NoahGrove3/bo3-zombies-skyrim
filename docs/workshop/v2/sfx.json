@@ -362,15 +362,6 @@
      "takes": 3
     },
     {
-     "file": "rise_ground",
-     "what": "One of the dead climbing out of the earth",
-     "prompt": "A corpse clawing its way out of the ground: dirt churning, roots tearing, stones shifting. Gnarly ghoulish flesh and gore. Dusty, hollow ancient-crypt air. Dry and close, no reverb, no music, no voices.",
-     "secs": 2.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 3
-    },
-    {
      "file": "night_thunder",
      "what": "Distant thunder in the night",
      "prompt": "Distant rolling thunder far away over mountains, low and long. Dusty, hollow ancient-crypt air. No music, no voices.",
@@ -4056,6 +4047,6 @@
    ]
   }
  ],
- "count": 422,
- "files": 693
+ "count": 421,
+ "files": 690
 }

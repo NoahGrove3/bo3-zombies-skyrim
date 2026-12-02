@@ -1515,11 +1515,12 @@ function drawSounds() {
 <li><b>Trimmed</b>: the silence before it cut and its tail ended where it fades out, with a short fade so nothing clicks.</li>
 <li><b>Looped</b> (the ones marked Loop): its end crossfaded into its start so it plays round with no seam. Play keeps it going until you press stop.</li>
 <li><b>Levelled</b>: menus and the HUD quieter, ambience and loops quieter still, everything else at one punchy level, so no take is louder than it should be.</li>
-<li>Where a sound has several takes, the game picks one at random each time: mark Use on every take you're happy with.</li>
+<li>Where you mark Use on several takes of one sound, the game takes turns with them - each time it plays, the next one - so it never sounds repeated.</li>
 <li>Skyrim's own sounds that aren't part of the mod stay as they are.</li></ul></div>
 <div class="latest"><span class="lbl">How they'll go in the game (your note)</span><ul>
 <li><b>On time</b>: each sound starts on the moment its action happens - a swing on the swing, a hit on the hit, a cast on the release, a landing as the feet touch - not when the button is pressed.</li>
 <li><b>No hard cuts</b>: every sound fades in and out; a loop fades up when it starts and down when it stops, and one loop crossfades into the next.</li>
+<li><b>Takes in turn</b>: a sound with several takes marked Use plays them one after another, never the same one twice in a row.</li>
 <li><b>No pile-ups</b>: many hits in the same moment play one sound, the same sound never stacks more than a few at once, and the quiet ones duck a little under the big ones.</li>
 <li><b>The right volume</b>: each by what it's doing - the menus and HUD soft, the ambience under everything, the big moments loudest - fading with distance in the world, and under the mod's volume settings.</li></ul></div>
 <div class="stats" id="sfxstats"></div>
@@ -1536,10 +1537,10 @@ ${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placehol
     let n = 0, use = 0, redo = 0, open = 0;
     const html = S.folders.map(f => {
       const its = f.items.filter(i => { const s = state(f, i); n++; if (s === 'open') open++; return show === 'all' || s === show; });
-      let fu = 0, ft = 0;
-      f.items.forEach(i => takesOf(f, i).forEach(t => { ft++; const v = mark(f, i, t).v; if (v === 'use') { fu++; use++; } if (v === 'redo') redo++; }));
+      let fu = 0, ft = 0, fr = 0;
+      f.items.forEach(i => takesOf(f, i).forEach(t => { ft++; const v = mark(f, i, t).v; if (v === 'use') { fu++; use++; } if (v === 'redo') { fr++; redo++; } }));
       if (!its.length) return '';
-      return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="meta">${esc(f.name)} - ${fu} of ${ft} takes marked Use. ${esc(f.about)}</span></summary><div class="body">${its.map(i => `<div class="item sfx ${state(f, i)}">
+      return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="sfxcount" title="Takes in this folder"><span>Left <b>${ft - fu - fr}/${ft}</b></span><span class="u">Use <b>${fu}/${ft}</b></span><span class="r">Redo <b>${fr}/${ft}</b></span></span><span class="meta">${esc(f.name)}. ${esc(f.about)}</span></summary><div class="body">${its.map(i => `<div class="item sfx ${state(f, i)}">
 <div class="ttl"><code>${esc(i.file)}</code>${i.loop ? '<span class="pill st-ready">Loop</span>' : ''}${takesOf(f, i).length > 1 ? `<button class="btn sm" data-allk="${esc(sid(f, i))}">Use all takes</button>` : ''}</div>
 <p class="muted" style="margin:4px 0">${esc(i.what)}</p>
 <div class="sfxtakes">${i.own ? `<p class="muted" style="margin:0">${esc(i.own)}</p>` : takesOf(f, i).map(t => takeRow(f, i, t)).join('') || '<p class="muted" style="margin:0">New takes being made - they\'ll be here to hear.</p>'}</div>

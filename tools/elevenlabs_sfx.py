@@ -216,7 +216,7 @@ s('round_end', 'A round survived', 'Round survived: a deep resonant release fadi
 s('night_end', 'Dawn: the night survived', 'Dawn, the night survived: a warm triumphant swell, a deep resonant bell and rising airy light, the dark lifting.', 5, tail=STING, add=(EPIC,))
 s('last_kill_slowmo', 'The night\'s last kill (two seconds at a fifth, the view drawn in)', 'Slow-motion last kill: a deep pitched-down whoosh, a muffled heartbeat thump and a long reverse swell.', 2.5, tail=STING, add=(PUNCH,))
 s('beam_descend', 'The dead come down a red beam of light from the sky', 'A beam of red light slamming down from the sky: a descending occult electric whine into a heavy thud and a crackling hum.', 2, takes=3, add=(PUNCH,))
-s('rise_ground', 'One of the dead climbing out of the earth', 'A corpse clawing its way out of the ground: dirt churning, roots tearing, stones shifting.', 2.5, takes=3, add=(GHOUL,))
+# (Dec 1 night: "the enemies dont come from the ground anymore" - they come down a red beam: beam_descend) no rise_ground
 s('night_thunder', 'Distant thunder in the night', 'Distant rolling thunder far away over mountains, low and long.', 6, tail='No music, no voices.', infl=0.35, takes=3)
 s('night_wind_loop', 'The night air between fights', 'A cold eerie night wind over an empty town, faint distant creaks.', 15, tail=LOOPN, loop=True, infl=0.3)
 
