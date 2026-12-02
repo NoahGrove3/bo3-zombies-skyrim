@@ -1,5 +1,46 @@
 [
  {
+  "build": "Your messages, Dec 2 afternoon - the brew drink, the menu theme, the workshop's unused options, the test kit (built in 616b930 and 1a84a08)",
+  "date": "2026-12-02",
+  "notes": [
+   {
+    "when": "2026-12-02 16:09",
+    "where": "chat",
+    "note": "Are you able to make a custom theme song for my mod that plays in the main menu that sounds like Black Ops 3 zombies and Skyrim combined?",
+    "choice": "Even mix, chanting choir, about 2 min, 2 versions",
+    "done": "Made in ElevenLabs (two choir versions)."
+   },
+   {
+    "when": "2026-12-02 16:22",
+    "where": "chat",
+    "note": "Regenerate another one that sounds catchy with the piano less words like the bo1 zombies menu music / the pace is way to slow on this one / remove the click sound then its good / I can still hear the click sound ... regenerate a new one so it's clean",
+    "choice": "100 BPM",
+    "done": "Three piano versions made; the last one clean."
+   },
+   {
+    "when": "2026-12-02 16:39",
+    "where": "chat",
+    "note": "Can you write me the prompt? ... it sounds like a lullaby instead of a eerie horror rhythm from the piano (Black Ops 2 zombies theme attached)",
+    "choice": "",
+    "done": "Wrote the prompt from your reference; you made Broken Clock Menu."
+   },
+   {
+    "when": "2026-12-02 16:52",
+    "where": "chat",
+    "note": "this is the one. Use this as the intro music and make it fade in and fade out ... reduce the volume ... start at 18 seconds ... fade out at 1 minute and 30, and then it loops",
+    "choice": "",
+    "done": "In the game (616b930): 0:18-1:30, 3 s in, 5 s out, its peak evened down, looping."
+   },
+   {
+    "when": "2026-12-02 16:29",
+    "where": "chat",
+    "note": "In the workshop, for all of the unused, like looks, abilities, all of the unused options, can you remove them out of the workshop and keep all of my selected stuff? ... I approved the preview for the drink. Also, make sure my test kit is correct and has everything that I need in the correct order with all of these new changes",
+    "choice": "",
+    "done": "Only your picks show on every tab; the brew drink in the game (616b930); the test list starts with Before you start and follows the game; the Tester's Kit's pages in that order with Brews and Fail the trial (1a84a08)."
+   }
+  ]
+ },
+ {
   "build": "Your second note on the brew drink preview, Dec 2 (workshop only)",
   "date": "2026-12-02",
   "notes": [

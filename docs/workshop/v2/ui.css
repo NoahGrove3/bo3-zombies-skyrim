@@ -367,6 +367,11 @@
 #wbody.final [data-tb][data-choice="cut"]{display:none}
 #wbody.final [data-tn][data-pick="no"]{display:none}
 #wbody.final .wcard[data-ours-on="true"]{outline:2px solid var(--acc,#ff7a3c)}
+/* (Dec 2: his picks only - every unpicked option gone) */
+#wbody.final .lgrid:has(.lcard[data-picked="true"]) .lcard[data-picked="false"]{display:none}
+#wbody.final :has(> .ladder[data-picked="true"]) > .ladder[data-picked="false"]{display:none}
+#wbody.final .sndcol:has(.btn[aria-pressed="true"]) .snd:not(:has(.btn[aria-pressed="true"])){display:none}
+#wbody.final .wgrid:has(.wcard[data-picked="true"]) .wcard:not([data-picked="true"]):not([data-ours-on="true"]){display:none}
 
 /* (Nov 28 night) the journal's sections and page rule */
 .c-journal .jl h6{margin:8px 0 2px;font:600 9px/1.2 var(--uifont,serif);letter-spacing:.3em;color:#ff7a3c;border-bottom:1px solid rgba(255,122,60,.35);padding-bottom:2px}
@@ -545,3 +550,8 @@ a.wlink { display: block; color: inherit; text-decoration: none; } a.wlink:hover
 .stage .m-new .mdet .mmodel.model3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); }
 .stage .m-new .mdet .mmodel.model3d canvas[data-inv3d] { mix-blend-mode: normal; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }   /* (the weapon's own lit model: its dark ground faded out round it, no square) */
 .stage .m-new .mrow canvas.sk3d.mini { width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); margin: calc(-.3 * var(--u)) 0; mix-blend-mode: screen; flex: none; }
+
+/* (Dec 2: his picks only) the UI direction, the cursor: the ones he didn't pick gone */
+section[data-s="ui"] .dgrid:has(.dcard[data-picked="true"]) .dcard[data-picked="false"]{display:none}
+section[data-s="ui"] .curgrid:has(.curcard[data-picked="true"]) .curcard[data-picked="false"]{display:none}
+#wbody.final .rb[aria-pressed="false"],#wbody.final button[data-tlk][aria-pressed="false"]{display:none}

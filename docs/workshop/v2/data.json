@@ -7,6 +7,11 @@
  },
  "systems": [
   {
+   "id": "start",
+   "name": "Before you start",
+   "about": "Set up for a full test: the right build on your PC, the Tester's Kit, the settings that switch new things on."
+  },
+  {
    "id": "menu",
    "name": "Main menu, settings and controls",
    "about": "The first screen: the menu, Load, Settings and Keybinds, the party page; the keyboard, mouse and controller."
@@ -299,7 +304,7 @@
    "sys": "hud",
    "t": "Gold class cards, menu music, Slay the Undead",
    "st": "ready",
-   "what": "The class cards' words in Ember Tally gold (the screen as it was); the main menu plays Skyrim's main theme; the first trial is Slay the Undead.",
+   "what": "The class cards' words in Ember Tally gold (the screen as it was); the first trial is Slay the Undead. (The menu music is now your own theme - see \"Your own main menu theme\".)",
    "how": "Start the game; open the class choice at an altar; look at a city's trials.",
    "look": "Dragonborn at the menu; gold names and words on the class cards; \"Slay the Undead\" first.",
    "note": "Your answer (Nov 29): \"I can't remember which test this was for\" - back in the test list for you to confirm. It is the three small fixes from Nov 27 below.",
@@ -1354,12 +1359,12 @@
    "id": "br_drink",
    "sys": "altars",
    "t": "Drinking a brew, BO3-style",
-   "st": "building",
-   "what": "Your picks (Dec 2): buy a brew and the altar menu closes; its bottle is in your hand - your note: a hyper-real BO3-style perk bottle (moulded glass, crimped crown cap, the brew glowing inside) with our own label in the brew's colour and its sign in a gold medallion - you thumb the cap off and drink it (about 2.5 s, walking slowly, no attacks or casting), flick it away and it shatters with the glass-break sound; made in code (Mixamo has no drink). Its preview is at the top of the Sounds tab with its sounds on their beats - your OK there, then it goes in the game. Its sounds already play when you buy one (bought, drunk, the brew kicking in).",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Your picks and notes (Dec 2), your OK on the 3D preview: buy a brew and its bottle is in your hand - our own BO3-style perk bottle (moulded glass, a crimped crown cap with the brew's sign on top, our label round it in the brew's colour with its sign in a gold medallion and its name either side, the brew glowing inside), held before your eyes in a gloved hand in first person, in your right hand in third. You thumb the cap off and tip it up to your mouth; the brew lies level in the glass and runs down the neck in three gulps (your note), about 2.5 s, walking slowly with no attacks, blocks or casting; then you flick it away ahead and to the right and it smashes where it lands with your bottle toss and glass break sounds; the brew's own kick-in sound after.",
+   "how": "Buy a brew at an Echo Altar (or the Tester's Kit > Brews > DRINK, any of the 20); once in first person, once in third. Try to swing or cast while drinking.",
+   "look": "The bottle in your hand, its label and colour the brew's; the cap flying off, the brew running down the neck as you gulp; the bottle flicked away and smashing; slow walking and no attacks until it's gone.",
    "note": "\"are we able to add a perk drink aniamtion like bo3 zombies?\"",
-   "since": ""
+   "since": "616b930"
   },
   {
    "id": "cl_elements",
@@ -1376,12 +1381,12 @@
    "id": "snd_ingame",
    "sys": "world",
    "t": "The mod's own sounds in the game",
-   "st": "building",
-   "what": "Your Sounds tab, finalized Dec 2: only the takes you marked Use (610 takes of 400 sounds), each cut, looped and levelled exactly as you heard it in its preview; several takes of one sound play in turn; mono in the world (they move with what makes them, fading with distance), stereo for the menus and the HUD; loops crossfade round with no seam and fade in and out; nothing of the same sound piles up. 332 play at their moments now: the menus, the HUD (essence, kills, callouts, the countdown, level, shout ready, the Tab ring, the Codex pages, equipping), the nights, rounds and special nights, the dead and every boss's arrival and moves, the altar and its trials (yours and the ones that fail), the Tablet, the brews (bought, drunk, each one's kick-in), the summons by family, the flasks and their Legendary bursts, movement and the glider, the shouts, every weapon's draw, swings, hits, held hum and ultimate, the wonder and Tablet weapons' powers, and the altar's spells (each ladder's cast and landing, their element's charge, full charge, fizzle, flight and burst). Waiting for their features (68): the limbs and the crawl (with Limbs), the bottle toss and shatter (with the brew drink), the element hit bursts and kill effects, the ground effects, Blood, Spirit and Wind magic (with that build), the Soulcaller's chain, a word-dragon's word and a perk used. Your eight footsteps are left out (your pick): every kind of the dead walks with its own mod's footsteps. Skyrim's own sounds that aren't the mod's are untouched.",
-   "how": "Play a night: the menus, a buy at the altar, a brew, a trial, the Tablet, each weapon drawn, swung and landing, a spell charged and cast, a boss.",
-   "look": "Every sound at its moment, in turn where it has several takes, no hard cuts, nothing piling up.",
+   "st": "built",
+   "what": "Your Sounds tab, finalized Dec 2: only the takes you marked Use (613 takes of 402 sounds), each cut, looped and levelled exactly as you heard it in its preview; several takes of one sound play in turn; mono in the world (they move with what makes them, fading with distance), stereo for the menus and the HUD; loops crossfade round with no seam. 343 play at their moments now: the menus, the HUD, the nights, rounds and special nights, the dead and every boss, the altar and its trials (including the failed one), the Tablet, the brews (bought, drunk, the bottle tossed and smashing, each one's kick-in), the summons, the flasks, movement and the glider, the shouts, every weapon's draw, swings, hits, held hum and ultimate, the wonders' and Tablet weapons' powers, the altar's spells by ladder and element, the limbs and the crawl. 59 wait for their features (the element hit bursts and kill effects, ground effects, Blood, Spirit and Wind magic, the Soulcaller's chain, a word-dragon's word, a perk used). Your eight footsteps are left out (your pick).",
+   "how": "Play a whole night start to finish with the sound up: the menus, an altar, a few weapons and spells, a brew, a boss.",
+   "look": "Your marked takes at their moments, nothing silent where it shouldn't be, nothing too loud or stacking.",
    "note": "\"I also finalized the sound workshop tab so build that\"",
-   "since": "70edae1"
+   "since": "616b930"
   },
   {
    "id": "cb_limbs",
@@ -2511,6 +2516,50 @@
    "look": "The FAILED line with its reason, the dark burst at the altar, the Trial failed sound; the trial waits for the next night.",
    "note": "\"whats the best way I can make the trials more challenging so failing the trial is possible?\"",
    "since": "70edae1"
+  },
+  {
+   "id": "mn_theme",
+   "sys": "menu",
+   "t": "Your own main menu theme",
+   "st": "built",
+   "what": "Your track (Dec 2, \"Broken Clock Menu\", made by you in ElevenLabs from the prompt we wrote off your Black Ops 2 reference): from the launch's loading screen and in the main menu, 0:18 to 1:30 of it, faded in over 3 s and out over 5 s, its peak evened down so it's never loud, then round again; it fades away as a game starts. In place of Skyrim's main theme (your November pick).",
+   "how": "Launch the game and sit in the main menu past 1:15 so it loops; start a game.",
+   "look": "The eerie broken-clock piano from the loading screen on, never loud, fading and starting over; gone as you load in.",
+   "note": "\"Use this as the intro music and make it fade in and fade out ... reduce the volume of it ... trim the intro to start at 18 seconds and trim the end to fade out at 1 minute and 30, and then it loops after that\"",
+   "since": "616b930"
+  },
+  {
+   "id": "tk_order",
+   "sys": "start",
+   "t": "The Tester's Kit for this test: in play order, with Brews",
+   "st": "built",
+   "what": "Your ask (Dec 2): its pages now go in the order a test does - YOU (god mode, essence, your class), ITEMS, MAGIC, BREWS (new: every brew drunk as if bought - its bottle in your hand - or given back), ECHO ALTARS (free them, take up a trial, and new: fail the trial taken up here), THE NIGHT, THE DEAD, BOSSES. Everything else reads itself from the game as before, so this build's newest is in it.",
+   "how": "Cast the Tester's Kit; go through the pages left to right as you test.",
+   "look": "The eight pages in that order; Brews drinking each one; Fail it snuffing out a trial.",
+   "note": "\"make sure my test kit is correct and has everything that I need in the correct order with all of these new changes\"",
+   "since": "1a84a08"
+  },
+  {
+   "id": "st_build",
+   "sys": "start",
+   "t": "This build is the one on your PC",
+   "st": "built",
+   "what": "The top right of this page names the build on your PC; it should be this one (the brew drink, your menu theme) before you start. The Tester's Kit needs Data\\SKSE\\Plugins\\CurseOfAlduin_Test.ini (the installer keeps it).",
+   "how": "Launch the game: your menu theme plays from the loading screen; in game the Tester's Kit power is yours.",
+   "look": "Your theme at the menu; the Tester's Kit in your powers.",
+   "note": "",
+   "since": "1a84a08"
+  },
+  {
+   "id": "st_mcm",
+   "sys": "start",
+   "t": "The settings that switch the new things on",
+   "st": "built",
+   "what": "Mod Configuration > The Curse of Alduin: Effects > Limbs on Full (the default) so arms and legs come off and the legless crawl; Blood on. Nothing else to change.",
+   "how": "Open the Mod Configuration menu once at the start.",
+   "look": "Limbs: Full; Blood: on.",
+   "note": "",
+   "since": "1a84a08"
   }
  ],
  "decisions": [
@@ -3553,19 +3602,49 @@
    "pick": "Yes",
    "where": "chat",
    "done": "Made (3 takes each, 18 credits) - in the Sounds tab under Brews for your marks."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
+   "q": "The brew drink preview (third look)",
+   "pick": "Approved - \"I approved the preview for the drink\"",
+   "where": "chat",
+   "done": "In the game in 616b930."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "menu",
+   "q": "A theme song for the main menu",
+   "pick": "Your own \"Broken Clock Menu\" (ElevenLabs), 0:18 to 1:30, faded, quieter, looping",
+   "where": "chat",
+   "done": "In the game in 616b930."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "world",
+   "q": "The workshop's unused options",
+   "pick": "\"remove them out of the workshop and keep all of my selected stuff\"",
+   "where": "chat",
+   "done": "Only your picks show now: the options you didn't pick are gone from every tab (looks, tier ladders, kit parts and sounds, lights, cursors, UI directions and menu versions, Tablet looks, the sound takes you didn't use)."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
+   "q": "The bottle toss and glass break takes",
+   "pick": "Marked (one toss, two breaks)",
+   "where": "Sounds tab",
+   "done": "In the game in 616b930."
   }
  ],
  "latest": {
-  "build": "2046392",
-  "when": "Dec 2, early morning",
-  "title": "Your Sounds tab in the game; trials can be failed",
+  "build": "1a84a08",
+  "when": "Dec 2, afternoon",
+  "title": "The brew drink and your menu theme in the game; the workshop down to your picks; ready for your big test",
   "changes": [
-   "Your finalized Sounds tab: 610 Use takes of 400 sounds in the game files, levelled as previewed, several takes played in turn; 332 at their moments - the menus and HUD, the brews, the summons, the spells by ladder and element, every weapon's power, the glider and the shouts too (the rest wait for their features) - (the nights and the countdown, the special nights, the dead, every boss's arrival and moves, the altar and trials, the Tablet, the flasks, the slide and landings, the weapons and their held hums). The rest get their moments next.",
-   "Your new takes replace the Skyrim sounds you picked for the weapons and abilities in November.",
-   "Trials can be failed, each its own way; a failure resets it and the altar stays dark until the next night.",
-   "Limbs, the fast version: arms and legs come off the night's dead every weapon its own way, legless ones crawl (your Zombie Crawl) - MCM > Effects > Limbs.",
-   "The brew drink's preview is at the top of the Sounds tab for your OK - remade from your note as a real 3D BO3-style perk bottle with our own label and each brew's sign.",
-   "New in the Sounds tab (Brews): the bottle toss and the glass break - 3 takes each to mark."
+   "The brew drink, from your approved preview: our perk bottle in your hand, the cap off, the brew running down the neck in three gulps, flicked away to smash (your toss and break sounds).",
+   "Your own menu theme, Broken Clock, 0:18 to 1:30, faded in and out, quieter, looping from the launch.",
+   "The workshop shows only your picks now: every option you didn't pick is gone, on every tab.",
+   "The test list starts with \"Before you start\" and follows the game from the menu on; the Tester's Kit's pages go in that order too, with a new Brews page and Fail the trial."
   ]
  },
  "waiting": [
@@ -3575,12 +3654,6 @@
    "where": "Now > To test",
    "what": "The Tester's Kit's new page",
    "about": "Cast it in game: every section, a few buttons in each."
-  },
-  {
-   "tab": "sounds",
-   "where": "Sounds (top) and Sounds > Brews",
-   "what": "The brew drink preview, and two new sounds",
-   "about": "Play the brew drink at the top of the Sounds tab and mark Looks right or Change it; mark the bottle toss and glass break takes under Brews."
   },
   {
    "tab": "weapons",
@@ -3598,6 +3671,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "1a84a08",
+   "when": "2026-12-02 17:03",
+   "what": "Tester's Kit for his big test: its pages in the order a test goes (You, Items, Magic, Brews, Echo Altars, The Night, The Dead, Bosses); a new Brews page - every brew drunk as bought (its bottle in your hand, its kick-in) or given back; Echo Altars gets 'Fail the trial taken up here'"
+  },
+  {
+   "sha": "616b930",
+   "when": "2026-12-02 16:55",
+   "what": "The brew drink in the game (his OK on the 3D preview) and his menu theme: buying a brew puts its bottle in your hand - our own BO3-style perk bottle (tools/perkbottles.py: moulded glass, crimped crown cap with the brew's sign, our label in its colour with its sign in a gold medallion and its name either side) in a gloved hand before your eyes in first person, in your right hand in third - the cap "
+  },
   {
    "sha": "2046392",
    "when": "2026-12-02 08:19",
@@ -8051,6 +8134,47 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your messages, Dec 2 afternoon - the brew drink, the menu theme, the workshop's unused options, the test kit (built in 616b930 and 1a84a08)",
+   "date": "2026-12-02",
+   "notes": [
+    {
+     "when": "2026-12-02 16:09",
+     "where": "chat",
+     "note": "Are you able to make a custom theme song for my mod that plays in the main menu that sounds like Black Ops 3 zombies and Skyrim combined?",
+     "choice": "Even mix, chanting choir, about 2 min, 2 versions",
+     "done": "Made in ElevenLabs (two choir versions)."
+    },
+    {
+     "when": "2026-12-02 16:22",
+     "where": "chat",
+     "note": "Regenerate another one that sounds catchy with the piano less words like the bo1 zombies menu music / the pace is way to slow on this one / remove the click sound then its good / I can still hear the click sound ... regenerate a new one so it's clean",
+     "choice": "100 BPM",
+     "done": "Three piano versions made; the last one clean."
+    },
+    {
+     "when": "2026-12-02 16:39",
+     "where": "chat",
+     "note": "Can you write me the prompt? ... it sounds like a lullaby instead of a eerie horror rhythm from the piano (Black Ops 2 zombies theme attached)",
+     "choice": "",
+     "done": "Wrote the prompt from your reference; you made Broken Clock Menu."
+    },
+    {
+     "when": "2026-12-02 16:52",
+     "where": "chat",
+     "note": "this is the one. Use this as the intro music and make it fade in and fade out ... reduce the volume ... start at 18 seconds ... fade out at 1 minute and 30, and then it loops",
+     "choice": "",
+     "done": "In the game (616b930): 0:18-1:30, 3 s in, 5 s out, its peak evened down, looping."
+    },
+    {
+     "when": "2026-12-02 16:29",
+     "where": "chat",
+     "note": "In the workshop, for all of the unused, like looks, abilities, all of the unused options, can you remove them out of the workshop and keep all of my selected stuff? ... I approved the preview for the drink. Also, make sure my test kit is correct and has everything that I need in the correct order with all of these new changes",
+     "choice": "",
+     "done": "Only your picks show on every tab; the brew drink in the game (616b930); the test list starts with Before you start and follows the game; the Tester's Kit's pages in that order with Brews and Fail the trial (1a84a08)."
+    }
+   ]
+  },
   {
    "build": "Your second note on the brew drink preview, Dec 2 (workshop only)",
    "date": "2026-12-02",
@@ -22808,7 +22932,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "2046392",
+ "checked": "1a84a08",
  "tablooks": {
   "fushammer": [
    {
@@ -38456,6 +38580,8 @@
   "10_Brews/brew_buy": true,
   "10_Brews/brew_drink": true,
   "10_Brews/brew_refund": true,
+  "10_Brews/brew_bottle_toss": true,
+  "10_Brews/brew_bottle_break": true,
   "10_Brews/brew_trollshide": true,
   "10_Brews/brew_wellspring": true,
   "10_Brews/brew_stormrunner": true,

@@ -20,6 +20,7 @@ INSTALLED = {'sha': '5c40f43', 'date': '2026-11-30', 'label': 'Every spell model
 # ------------------------------------------------------------------------------------------------ the systems (categories)
 SYSTEMS = [   # (Noah, Nov 28: "organize the testing by category so the tests at the top are as close to the start of the game like the menu tests
     # would be first then following the other tests") in the order you meet them: the menu, the load, the HUD, then a night
+    ('start', 'Before you start', 'Set up for a full test: the right build on your PC, the Tester\'s Kit, the settings that switch new things on.'),
     ('menu', 'Main menu, settings and controls', 'The first screen: the menu, Load, Settings and Keybinds, the party page; the keyboard, mouse and controller.'),
     ('loading', 'Loading and new game', 'Loading screens, the new-character flow.'),
     ('hud', 'HUD and menus', 'Everything drawn on screen in play and every menu of ours.'),
@@ -2057,6 +2058,36 @@ LATEST = dict(build=NB22, when='Dec 2, early morning', title='Your Sounds tab in
     'Limbs, the fast version: arms and legs come off the night\'s dead every weapon its own way, legless ones crawl (your Zombie Crawl) - MCM > Effects > Limbs.',
     'The brew drink\'s preview is at the top of the Sounds tab for your OK - remade from your note as a real 3D BO3-style perk bottle with our own label and each brew\'s sign.',
     'New in the Sounds tab (Brews): the bottle toss and the glass break - 3 takes each to mark.',
+])
+
+# ---- Dec 2, afternoon: the brew drink in the game (his OK), his menu theme, the workshop down to his picks, the test list and kit in play order
+NB23 = '1a84a08'   # (the brew drink, his menu theme, the Tester's Kit in play order)
+SYSTEMS_CHECKED = NB23
+U('br_drink', st='ready', since='616b930', what='Your picks and notes (Dec 2), your OK on the 3D preview: buy a brew and its bottle is in your hand - our own BO3-style perk bottle (moulded glass, a crimped crown cap with the brew\'s sign on top, our label round it in the brew\'s colour with its sign in a gold medallion and its name either side, the brew glowing inside), held before your eyes in a gloved hand in first person, in your right hand in third. You thumb the cap off and tip it up to your mouth; the brew lies level in the glass and runs down the neck in three gulps (your note), about 2.5 s, walking slowly with no attacks, blocks or casting; then you flick it away ahead and to the right and it smashes where it lands with your bottle toss and glass break sounds; the brew\'s own kick-in sound after.',
+  how='Buy a brew at an Echo Altar (or the Tester\'s Kit > Brews > DRINK, any of the 20); once in first person, once in third. Try to swing or cast while drinking.', look='The bottle in your hand, its label and colour the brew\'s; the cap flying off, the brew running down the neck as you gulp; the bottle flicked away and smashing; slow walking and no attacks until it\'s gone.')
+U('snd_ingame', st='ready', since='616b930', what='Your Sounds tab, finalized Dec 2: only the takes you marked Use (613 takes of 402 sounds), each cut, looped and levelled exactly as you heard it in its preview; several takes of one sound play in turn; mono in the world (they move with what makes them, fading with distance), stereo for the menus and the HUD; loops crossfade round with no seam. 343 play at their moments now: the menus, the HUD, the nights, rounds and special nights, the dead and every boss, the altar and its trials (including the failed one), the Tablet, the brews (bought, drunk, the bottle tossed and smashing, each one\'s kick-in), the summons, the flasks, movement and the glider, the shouts, every weapon\'s draw, swings, hits, held hum and ultimate, the wonders\' and Tablet weapons\' powers, the altar\'s spells by ladder and element, the limbs and the crawl. 59 wait for their features (the element hit bursts and kill effects, ground effects, Blood, Spirit and Wind magic, the Soulcaller\'s chain, a word-dragon\'s word, a perk used). Your eight footsteps are left out (your pick).',
+  how='Play a whole night start to finish with the sound up: the menus, an altar, a few weapons and spells, a brew, a boss.', look='Your marked takes at their moments, nothing silent where it shouldn\'t be, nothing too loud or stacking.')
+F('mn_theme', 'menu', 'Your own main menu theme', 'ready', 'Your track (Dec 2, "Broken Clock Menu", made by you in ElevenLabs from the prompt we wrote off your Black Ops 2 reference): from the launch\'s loading screen and in the main menu, 0:18 to 1:30 of it, faded in over 3 s and out over 5 s, its peak evened down so it\'s never loud, then round again; it fades away as a game starts. In place of Skyrim\'s main theme (your November pick).',
+  how='Launch the game and sit in the main menu past 1:15 so it loops; start a game.', look='The eerie broken-clock piano from the loading screen on, never loud, fading and starting over; gone as you load in.', note='"Use this as the intro music and make it fade in and fade out ... reduce the volume of it ... trim the intro to start at 18 seconds and trim the end to fade out at 1 minute and 30, and then it loops after that"', since='616b930')
+U('nov27_small', what='The class cards\' words in Ember Tally gold (the screen as it was); the first trial is Slay the Undead. (The menu music is now your own theme - see "Your own main menu theme".)')
+F('tk_order', 'start', 'The Tester\'s Kit for this test: in play order, with Brews', 'ready', 'Your ask (Dec 2): its pages now go in the order a test does - YOU (god mode, essence, your class), ITEMS, MAGIC, BREWS (new: every brew drunk as if bought - its bottle in your hand - or given back), ECHO ALTARS (free them, take up a trial, and new: fail the trial taken up here), THE NIGHT, THE DEAD, BOSSES. Everything else reads itself from the game as before, so this build\'s newest is in it.',
+  how='Cast the Tester\'s Kit; go through the pages left to right as you test.', look='The eight pages in that order; Brews drinking each one; Fail it snuffing out a trial.', note='"make sure my test kit is correct and has everything that I need in the correct order with all of these new changes"', since=NB23)
+F('st_build', 'start', 'This build is the one on your PC', 'ready', 'The top right of this page names the build on your PC; it should be this one (the brew drink, your menu theme) before you start. The Tester\'s Kit needs Data\\SKSE\\Plugins\\CurseOfAlduin_Test.ini (the installer keeps it).',
+  how='Launch the game: your menu theme plays from the loading screen; in game the Tester\'s Kit power is yours.', look='Your theme at the menu; the Tester\'s Kit in your powers.', since=NB23)
+F('st_mcm', 'start', 'The settings that switch the new things on', 'ready', 'Mod Configuration > The Curse of Alduin: Effects > Limbs on Full (the default) so arms and legs come off and the legless crawl; Blood on. Nothing else to change.',
+  how='Open the Mod Configuration menu once at the start.', look='Limbs: Full; Blood: on.', since=NB23)
+DECIDED += [
+    dict(when='2026-12-02', sys='altars', q='The brew drink preview (third look)', pick='Approved - "I approved the preview for the drink"', where='chat', done=f'In the game in 616b930.'),
+    dict(when='2026-12-02', sys='menu', q='A theme song for the main menu', pick='Your own "Broken Clock Menu" (ElevenLabs), 0:18 to 1:30, faded, quieter, looping', where='chat', done='In the game in 616b930.'),
+    dict(when='2026-12-02', sys='world', q='The workshop\'s unused options', pick='"remove them out of the workshop and keep all of my selected stuff"', where='chat', done='Only your picks show now: the options you didn\'t pick are gone from every tab (looks, tier ladders, kit parts and sounds, lights, cursors, UI directions and menu versions, Tablet looks, the sound takes you didn\'t use).'),
+    dict(when='2026-12-02', sys='altars', q='The bottle toss and glass break takes', pick='Marked (one toss, two breaks)', where='Sounds tab', done='In the game in 616b930.'),
+]
+WAITING = [w for w in WAITING if w.get('tab') != 'sounds']
+LATEST = dict(build=NB23, when='Dec 2, afternoon', title='The brew drink and your menu theme in the game; the workshop down to your picks; ready for your big test', changes=[
+    'The brew drink, from your approved preview: our perk bottle in your hand, the cap off, the brew running down the neck in three gulps, flicked away to smash (your toss and break sounds).',
+    'Your own menu theme, Broken Clock, 0:18 to 1:30, faded in and out, quieter, looping from the launch.',
+    'The workshop shows only your picks now: every option you didn\'t pick is gone, on every tab.',
+    'The test list starts with "Before you start" and follows the game from the menu on; the Tester\'s Kit\'s pages go in that order too, with a new Brews page and Fail the trial.',
 ])
 
 def main():

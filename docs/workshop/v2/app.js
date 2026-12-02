@@ -336,12 +336,12 @@ function drawWeapons() {
   el.innerHTML = `<h2 class="sec">Weapons &amp; effects</h2>
 <p class="lead">The foundation for every weapon and effect. <b>Element kits</b> set how each element looks and sounds, once; each <b>class weapon</b> then gets its four tier looks on the model you picked; the <b>Tablet</b> gets its new lineup. Abilities are built per weapon from its element's kit next.</p>
 <div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['relics', 'Dragon Priest relics'], ['spells', 'Spell models'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
-<div class="finalbar"><span id="finaltxt"></span><button class="btn neutral" id="finalbtn" aria-pressed="false"></button></div>
+<div class="finalbar"><span id="finaltxt"></span></div>
 <div id="wbody"></div>`;
   $('#wtabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; wTab = b.dataset.w; $$('#wtabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); paintWeapons(true); });
-  const fin = () => { $('#wbody').classList.toggle('final', FINAL); $('#finaltxt').textContent = FINAL ? 'Your final picks only - the options you didn\'t pick are put away.' : 'Every option, to change a pick.'; const fb = $('#finalbtn'); fb.textContent = FINAL ? 'Show every option' : 'Back to my final picks'; fb.setAttribute('aria-pressed', String(!FINAL)); };
-  $('#finalbtn').onclick = () => { FINAL = !FINAL; fin(); };
-  fin();
+  // (Noah, Dec 2: "for all of the unused, like looks, abilities, all of the unused options, can you remove them out of the workshop and
+  // keep all of my selected stuff") only his picks, always: the options he didn't pick are gone from the page
+  $('#wbody').classList.add('final'); $('#finaltxt').textContent = 'Your picks only - the options you didn\'t pick are taken out.';
   paintWeapons(true);
 }
 const VIEWS = [];
@@ -1263,7 +1263,9 @@ ${UI_STATE[x.id] === 'own' ? '' : ['menu', 'pick3'].includes(UI_STATE[x.id]) ? `
     }
     let ok = 0, ch = 0;
     $$('.ucard', box).forEach(card => { const p = DB.get('uiscreens', card.dataset.id) || {};
-      card.hidden = uFilter !== 'all' && card.dataset.g !== uFilter;
+      // (Dec 2: his picks only) of a menu's two or three versions, only the one he picked
+      const grp = MENU_PAIRS[card.dataset.id], lost = grp && p.choice !== 'pick' && Object.keys(MENU_PAIRS).some(k => k !== card.dataset.id && MENU_PAIRS[k] === grp && (DB.get('uiscreens', k) || {}).choice === 'pick');
+      card.hidden = lost || (uFilter !== 'all' && card.dataset.g !== uFilter);
       $$('button[data-c]', card).forEach(b => b.setAttribute('aria-pressed', String(p.choice === b.dataset.c)));
       if (p.choice === 'ok' || p.choice === 'pick') ok++; if (p.choice === 'change') ch++; card.dataset.picked = String(p.choice === 'pick');
       const ta = $('textarea', card); if (ta && document.activeElement !== ta) ta.value = p.note || ''; });
@@ -1884,7 +1886,7 @@ ${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placehol
       return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="sfxcount" title="Takes in this folder"><span>Left <b>${ft - fu - fr - fc}/${ft}</b></span><span class="u">Use <b>${fu}/${ft}</b></span><span class="r">Replace <b>${fr}/${ft}</b></span><span class="c">Don't use <b>${fc}/${ft}</b></span></span><span class="meta">${esc(f.name)}. ${esc(f.about)}</span></summary><div class="body">${its.map(i => `<div class="item sfx ${state(f, i)}">
 <div class="ttl"><code>${esc(i.file)}</code>${i.loop ? '<span class="pill st-ready">Loop</span>' : ''}${(() => { const g = (D.sfxgame || {})[f.id + '/' + i.file]; return g === undefined ? '' : g === 'skip' ? '<span class="pill" title="Left out (your pick, Dec 2): the dead walk with their own mod\'s footsteps">Not in the game - their own footsteps</span>' : g ? '<span class="pill st-done" title="Its Use takes play at its moment in the game">In the game</span>' : '<span class="pill st-building" title="Its Use takes are in the game files; its moment comes in a next build">In the files - moment next</span>'; })()}${takesOf(f, i).length > 1 ? `<button class="btn sm" data-allk="${esc(sid(f, i))}">Use all takes</button>` : ''}</div>
 <p class="muted" style="margin:4px 0">${esc(i.what)}</p>
-<div class="sfxtakes">${i.own ? `<p class="muted" style="margin:0">${esc(i.own)}</p>` : takesOf(f, i).map(t => takeRow(f, i, t)).join('') || '<p class="muted" style="margin:0">New takes being made - they\'ll be here to hear.</p>'}</div>
+<div class="sfxtakes">${i.own ? `<p class="muted" style="margin:0">${esc(i.own)}</p>` : (() => { const ts = takesOf(f, i), use = ts.some(x => mark(f, i, x).v === 'use'); return ts.filter(x => { const v = mark(f, i, x).v; return v !== 'cut' && (!use || v === 'use' || v === 'redo'); }); })().map(t => takeRow(f, i, t)).join('') || '<p class="muted" style="margin:0">New takes being made - they\'ll be here to hear.</p>'}</div>
 ${i.own ? '' : `<details class="pr"><summary>Prompt${i.redone ? ' (remade from your note)' : ''}</summary><p class="sfxp">${esc(i.prompt)}</p></details>`}</div>`).join('')}</div></details>`;
     }).join('');
     $('#sfxlist').innerHTML = html || '<p class="muted">Nothing here.</p>';
