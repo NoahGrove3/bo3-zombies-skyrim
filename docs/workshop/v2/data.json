@@ -1,8 +1,8 @@
 {
  "installed": {
-  "sha": "1a84a08",
+  "sha": "e1e8cdd",
   "date": "2026-12-02",
-  "label": "The brew drink, your menu theme, your Sounds tab in the game, limbs and the crawl, trials that can fail, the Tester's Kit in play order",
+  "label": "The crash at launch fixed; with the brew drink, your menu theme, your Sounds tab in the game, limbs and the crawl, trials that can fail, the Tester's Kit in play order",
   "extra": "The Grasp of Apocrypha's tentacles and the Tablet's textures from your own install kept as they were"
  },
  "systems": [
@@ -2560,6 +2560,17 @@
    "look": "Limbs: Full; Blood: on.",
    "note": "",
    "since": "1a84a08"
+  },
+  {
+   "id": "fx_launchcrash",
+   "sys": "stability",
+   "t": "The crash at launch (Dec 2) fixed",
+   "st": "ready",
+   "what": "Your crash right after installing 1a84a08: the main menu's background sound asked for its record on the launch's loading screen, before Skyrim had read its data (the crash log, read against this build's symbols: the menu music, the sound loop, a form lookup on an empty data handler). Sounds now wait until the game's data is loaded.",
+   "how": "Launch the game.",
+   "look": "The loading screen and the main menu with your theme, no crash.",
+   "note": "",
+   "since": "e1e8cdd"
   }
  ],
  "decisions": [
@@ -3672,6 +3683,11 @@
  ],
  "builds": [
   {
+   "sha": "e1e8cdd",
+   "when": "2026-12-02 17:35",
+   "what": "Fix his crash at launch: the main menu's ambience bed asked for its sound on the launch's loading screen before Skyrim's data handler exists (a null read at +0xD68); sounds are now looked up only once the forms are loaded, and asked again then"
+  },
+  {
    "sha": "1a84a08",
    "when": "2026-12-02 17:03",
    "what": "Tester's Kit for his big test: its pages in the order a test goes (You, Items, Magic, Brews, Echo Altars, The Night, The Dead, Bosses); a new Brews page - every brew drunk as bought (its bottle in your hand, its kick-in) or given back; Echo Altars gets 'Fail the trial taken up here'"
@@ -4363,7 +4379,8 @@
   "15cfd57": "2026-11-26 17:20",
   "a4584e6": "2026-11-26 15:01",
   "5865977": "2026-11-26 01:30",
-  "1a84a08": "2026-12-02 17:30"
+  "1a84a08": "2026-12-02 17:30",
+  "e1e8cdd": "2026-12-02 18:00"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -22933,7 +22950,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "1a84a08",
+ "checked": "e1e8cdd",
  "tablooks": {
   "fushammer": [
    {
