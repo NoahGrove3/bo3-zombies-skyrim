@@ -51,6 +51,13 @@
     "note": "Are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons.",
     "choice": "Kills and while alive; every weapon its own way; all of the dead; MCM off / kills / full; Mixamo crawl; make the new sounds",
     "done": "Planned in Systems > Combat. Its 10 new sounds made (limbs cut, smashed, torn, burnt to ash, shattered, blasted apart, landing; the legless fall; the crawl and the crawler's bite), in The Dead for you to approve."
+   },
+   {
+    "when": "2026-12-01 21:25",
+    "where": "chat",
+    "note": "Remember that the zombie limb dismembering should apply to all the enemies in my mod from my enemies sourced from some of my requirement mods",
+    "choice": "",
+    "done": "Kept: the limbs plan (Systems > Combat) covers every enemy, the requirement mods' ones too."
    }
   ]
  },

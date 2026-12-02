@@ -1355,7 +1355,7 @@
    "sys": "combat",
    "t": "Limbs coming off the dead",
    "st": "idea",
-   "what": "Your picks: an arm, a leg or the head can come off during the fight and on the killing blow, for all of the dead (bosses and champions only on their death). Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear off where they hit, fire burns the limb to ash, frost shatters it, shock blasts it apart. Legless ones crawl at you; one-armed ones keep coming. A new setting in the Mod Configuration menu: off, kills only, or full. Not built yet: the plan and what I need from you are in chat.",
+   "what": "Your picks: an arm, a leg or the head can come off during the fight and on the killing blow, for every enemy in the mod - the zombies and every one from the requirement mods (Skyrim Immersive Creatures, Rogues 'n Raiders, Dawnguard's hounds and the rest); bosses and champions only on their death. The other mods' bodies are cut into limbs on your PC only, never shipped in the repo. Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear off where they hit, fire burns the limb to ash, frost shatters it, shock blasts it apart. Legless ones crawl at you; one-armed ones keep coming. A new setting in the Mod Configuration menu: off, kills only, or full. Not built yet: the plan and what I need from you are in chat.",
    "how": "",
    "look": "",
    "note": "\"are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons\"",
@@ -3354,7 +3354,7 @@
    "when": "2026-12-01",
    "sys": "combat",
    "q": "Which of the dead lose limbs?",
-   "pick": "All of the dead; bosses and champions only on their death",
+   "pick": "All of the dead - every enemy in the mod, the requirement mods' ones too; bosses and champions only on their death",
    "where": "chat",
    "done": "Planned."
   },
@@ -7878,6 +7878,13 @@
      "note": "Are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons.",
      "choice": "Kills and while alive; every weapon its own way; all of the dead; MCM off / kills / full; Mixamo crawl; make the new sounds",
      "done": "Planned in Systems > Combat. Its 10 new sounds made (limbs cut, smashed, torn, burnt to ash, shattered, blasted apart, landing; the legless fall; the crawl and the crawler's bite), in The Dead for you to approve."
+    },
+    {
+     "when": "2026-12-01 21:25",
+     "where": "chat",
+     "note": "Remember that the zombie limb dismembering should apply to all the enemies in my mod from my enemies sourced from some of my requirement mods",
+     "choice": "",
+     "done": "Kept: the limbs plan (Systems > Combat) covers every enemy, the requirement mods' ones too."
     }
    ]
   },
