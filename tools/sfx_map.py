@@ -87,7 +87,10 @@ def places(label):
 # the sounds the code plays by their own name (gen::Sound::sx_<file>) - each where its moment is in src/
 CODE = {'03_Nights_and_Rounds/beam_descend', '08_Echo_Altar_and_Trials/trial_done'}
 CODE |= {f'04_Special_Nights/{k}_{s}' for k in ('pack', 'incursion', 'champions', 'bloodfog') for s in ('start', 'ambience_loop')}   # (sheets/events.json)
-CODE |= {f'05_The_Dead/step_{k}' for k in ('walker', 'runner', 'skeleton', 'draugr', 'hound', 'brute', 'ashspawn', 'hunger')}   # (src/Audio.cpp StepOf)
-CODE |= {'01_UI_and_HUD/countdown_tick', '01_UI_and_HUD/countdown_last', '01_UI_and_HUD/style_tag', '05_The_Dead/step_walker'}
+CODE |= {'01_UI_and_HUD/countdown_tick', '01_UI_and_HUD/countdown_last', '01_UI_and_HUD/style_tag'}
 CODE |= {f'06_Bosses_and_Champions/{b}_arrive' for b in ('huntingking', 'gehenoth', 'grahzah', 'minotaur', 'giantbrute', 'ogrimlord', 'plaguedragon', 'echoalduin')} | {f'07_Dragons/{d}_arrive' for d in ('sanguine', 'aether', 'otherworld')}   # (src/Director.cpp ArriveOf)
 CODE |= {'11_Movement/slide_start', '11_Movement/slide_loop', '11_Movement/land_heavy'}   # (src/Movement.cpp)
+
+# (Noah, Dec 2: "Keep their own footsteps just delete mine for them" - then "Delete all eight") every kind of the dead walks on a
+# requirement mod's body with that mod's own footsteps: his eight footstep sounds are left out of the game
+SKIP = {f'05_The_Dead/step_{k}' for k in ('walker', 'runner', 'skeleton', 'draugr', 'hound', 'brute', 'ashspawn', 'hunger')}

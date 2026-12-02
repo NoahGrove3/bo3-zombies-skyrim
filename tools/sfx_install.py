@@ -55,9 +55,13 @@ def main():
     sheet = json.loads((ROOT / 'sheets/sounds.json').read_text())
     rows = [r for r in sheet['rows'] if not r['id'].startswith('sx_')]
     byid = {r['id']: r for r in rows}
-    cards, trials, done, unhooked, silent = {}, {}, {}, [], []
+    cards, trials, done, unhooked, silent, skipped = {}, {}, {}, [], [], []
     for k, it in items.items():
         use = [(tid, p) for tid, p in takes.get(k, []) if D.get(f"{k.replace('/', '__')}~{tid}", {}).get('v') == 'use']
+        if k in sfx_map.SKIP:   # (his pick: left out of the game)
+            for f in (OUT / k.split('/', 1)[0]).glob(f'{slug(k)}_*.wav'): f.unlink()
+            skipped.append(k)
+            continue
         if not use:
             if not it.get('own'): silent.append(k)
             continue
@@ -107,7 +111,7 @@ def main():
     sheet['rows'] = rows
     (ROOT / 'sheets/sounds.json').write_text(json.dumps(sheet, indent=1) + '\n')
     (ROOT / 'tools/data/sfx_cards.json').write_text(json.dumps({'cards': cards, 'trials': trials}, indent=1))
-    (ROOT / 'tools/data/sfx_installed.json').write_text(json.dumps({'sounds': done, 'unhooked': unhooked, 'silent': silent}, indent=0))
+    (ROOT / 'tools/data/sfx_installed.json').write_text(json.dumps({'sounds': done, 'unhooked': unhooked, 'silent': silent, 'skipped': skipped}, indent=0))
     mb = sum(f.stat().st_size for f in OUT.rglob('*.wav')) / 1e6
     print(f'{len(done)} sounds in the game ({sum(d["takes"] for d in done.values())} takes, {mb:.0f} MB); '
           f'{len(done) - len(unhooked)} with their moment, {len(unhooked)} waiting for one; {len(silent)} with no take to use')

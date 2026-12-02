@@ -523,126 +523,6 @@
 ],
 "hooked": true
 },
-"05_The_Dead/step_walker": {
-"sound": "sx_step_walker",
-"takes": 3,
-"ids": [
-"rp9ij9NBzHFbPesPxbFC",
-"aCn193D37WbPvwjWDUpL",
-"Ewa88AW8m4IaU1CMHw1d"
-],
-"files": [
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_walker_1.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_walker_2.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_walker_3.wav"
-],
-"hooked": true
-},
-"05_The_Dead/step_runner": {
-"sound": "sx_step_runner",
-"takes": 3,
-"ids": [
-"FbHVsT8QJUe3NYskdqIi",
-"JIZtvKqiyz4VGyT8oSCd",
-"YqPPjaokNn1SY5TCh1kh"
-],
-"files": [
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_runner_1.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_runner_2.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_runner_3.wav"
-],
-"hooked": true
-},
-"05_The_Dead/step_skeleton": {
-"sound": "sx_step_skeleton",
-"takes": 3,
-"ids": [
-"VVyohzLnlLmv8UTxC0KG",
-"9K4uyITmFelRge3Fqygd",
-"7zW2l8pODr1cq6XiwTsL"
-],
-"files": [
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_skeleton_1.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_skeleton_2.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_skeleton_3.wav"
-],
-"hooked": true
-},
-"05_The_Dead/step_draugr": {
-"sound": "sx_step_draugr",
-"takes": 3,
-"ids": [
-"c6YEuS7jRP7EVRP1iLbi",
-"yUMjLOgITXcvGl9MNz5R",
-"O6zV8aXQHAGuTinZgJMX"
-],
-"files": [
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_draugr_1.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_draugr_2.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_draugr_3.wav"
-],
-"hooked": true
-},
-"05_The_Dead/step_hound": {
-"sound": "sx_step_hound",
-"takes": 3,
-"ids": [
-"TBPb1tNlYPfIUJnyqtHk",
-"2cR86dkd01vhH1mgwNlh",
-"vEWfju9GkHX2uWY8E58c"
-],
-"files": [
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hound_1.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hound_2.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hound_3.wav"
-],
-"hooked": true
-},
-"05_The_Dead/step_brute": {
-"sound": "sx_step_brute",
-"takes": 3,
-"ids": [
-"j8yS6XoDfd9vUCurnCjB",
-"xwxWwMJNO8niPRfS1rMr",
-"Qt49tAN0RFXJDLLFPHt0"
-],
-"files": [
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_brute_1.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_brute_2.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_brute_3.wav"
-],
-"hooked": true
-},
-"05_The_Dead/step_ashspawn": {
-"sound": "sx_step_ashspawn",
-"takes": 3,
-"ids": [
-"2cufi9KyaF6qWptL9Fx9",
-"9VDzvuDv0AIaj7sWsXa2",
-"IYS7ehDnhAVO5RQW7cDC"
-],
-"files": [
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_ashspawn_1.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_ashspawn_2.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_ashspawn_3.wav"
-],
-"hooked": true
-},
-"05_The_Dead/step_hunger": {
-"sound": "sx_step_hunger",
-"takes": 3,
-"ids": [
-"DzmHmolzDarbTzaHRsRv",
-"6LlKXxENnC1zjKUY6nY7",
-"Or5iIQpJ4cyA54J2jPFv"
-],
-"files": [
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hunger_1.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hunger_2.wav",
-"fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hunger_3.wav"
-],
-"hooked": true
-},
 "05_The_Dead/swing_claw": {
 "sound": "claw_swing",
 "takes": 3,
@@ -5206,5 +5086,15 @@
 "18_Dragon_Priest_Relics/sealbreaker/idle_loop",
 "18_Dragon_Priest_Relics/nightcaller/idle_loop",
 "18_Dragon_Priest_Relics/arcanemaul/idle_loop"
+],
+"skipped": [
+"05_The_Dead/step_walker",
+"05_The_Dead/step_runner",
+"05_The_Dead/step_skeleton",
+"05_The_Dead/step_draugr",
+"05_The_Dead/step_hound",
+"05_The_Dead/step_brute",
+"05_The_Dead/step_ashspawn",
+"05_The_Dead/step_hunger"
 ]
 }
