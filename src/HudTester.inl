@@ -16,7 +16,7 @@ bool TesterPage(RE::UI* a_ui, ImVec2 size, int a_clicks, float dt)
 	static double lastSeen = -10.0;
 	static float  openA = 0.0f, scroll = 0.0f;
 	static int    sec = 0, sub = 0, sel = 0, act = 0;   // sel: -1 the lists' row, else a row of the list
-	static std::array<int, 7> subOf{};
+	static std::array<int, 8> subOf{};   // (one per page: eight since the Brews page, Dec 2)
 	const bool fresh = ImGui::GetTime() - lastSeen > 0.3;
 	lastSeen = ImGui::GetTime();
 	if (fresh) openA = 0.0f, sel = 0, act = 0, scroll = 0.0f;

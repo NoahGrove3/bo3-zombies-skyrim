@@ -19,6 +19,8 @@
 //   BOSSES       each city's Dragon Priest, the night bosses, the mini-bosses
 //   ECHO ALTARS  each city freed, its Dragon Priest next, back under the curse, or you there; a trial taken up here
 //   YOU          god mode, endless magicka and stamina, Cursed Essence, your class, healed, the glider
+//   BREWS        (Dec 2) every brew drunk as bought - its bottle in your hand - or given back
+// (Dec 2) shown in the order a test goes: YOU, ITEMS, MAGIC, BREWS, ECHO ALTARS (a trial taken up or failed), THE NIGHT, THE DEAD, BOSSES
 namespace coa::Tester
 {
 	namespace
@@ -494,10 +496,47 @@ namespace coa::Tester
 			for (int t = 0; t < 4; ++t) tr.acts.push_back(Curse::TrialTitle(t));
 			tr.run = [](int a) { Curse::DevTrial(a); Said(fmt::format("the trial: {}", Curse::TrialTitle(a))); };
 			v.push_back(std::move(tr));
+			Row fail;   // (Dec 2: trials can be failed)
+			fail.name = "Fail the trial taken up here", fail.sub = "Its progress lost, the altar dark until the next night, the Trial failed sound", fail.acts = { "FAIL IT" };
+			fail.run = [](int) { Curse::DevFailTrial(); Said("the trial failed"); };
+			v.push_back(std::move(fail));
 			Row hide;
 			hide.name = "The altars not yet freed sink again", hide.sub = "To rise when you find them", hide.acts = { "SINK THEM" };
 			hide.run = [](int) { Shops::DevAltarHide(); Said("the altars sink"); };
 			v.push_back(std::move(hide));
+			return v;
+		}
+
+		// ---- BREWS (Dec 2: the brew drink) each one bought as at the altar - free - so its bottle is drunk in your hand, its kick-in
+		// sound and its effect; given back for nothing
+		std::vector<Row> Brews()
+		{
+			std::vector<Row> v;
+			Row all;
+			all.name = "Every brew you hold", all.sub = "Given back, half their price back, as at the altar", all.acts = { "GIVE ALL BACK" };
+			all.run = [](int) {
+				for (int i = 0; i < static_cast<int>(gen::kPerks.size()); ++i) if (Save::PerkStacks(i) > 0) Perks::Refund(i);
+				Said("every brew given back");
+			};
+			v.push_back(std::move(all));
+			for (int i = 0; i < static_cast<int>(gen::kPerks.size()); ++i) {
+				Row r;
+				r.name = std::string(gen::kPerks[i].label);
+				r.sub = gen::kPerkClass[i] >= 0 ? fmt::format("{}'s brew", coffer::kClassName[gen::kPerkClass[i]]) : std::string("Every class");
+				r.state = Save::PerkStacks(i) > 0 ? "YOURS" : "";
+				r.acts = { "DRINK", "GIVE BACK" };
+				r.run = [i](int a) {
+					if (a == 0) {
+						if (Save::PerkStacks(i) > 0) Perks::Refund(i);   // (drunk again: given back first, so it plays)
+						Perks::Grant(i);
+						Said(fmt::format("drinking {}", gen::kPerks[i].label));
+					} else if (Save::PerkStacks(i) > 0) {
+						Perks::Refund(i);
+						Said(fmt::format("{} given back", gen::kPerks[i].label));
+					}
+				};
+				v.push_back(std::move(r));
+			}
 			return v;
 		}
 
@@ -540,10 +579,18 @@ namespace coa::Tester
 
 	bool UiOpen() { return g_ui.load(); }
 	void UiClose() { g_ui = false; }
-	std::vector<std::string> Sections() { return { "ITEMS", "MAGIC", "THE NIGHT", "THE DEAD", "BOSSES", "ECHO ALTARS", "YOU" }; }
-	std::vector<std::string> Subs(int a_section)
+	// (Noah, Dec 2: "make sure my test kit is correct and has everything that I need in the correct order with all of these new changes")
+	// its pages in the order a test goes: set yourself up, take your gear and spells, drink brews, free altars and take up trials, then
+	// the night, its dead and its bosses
+	namespace
 	{
-		switch (a_section) {
+		constexpr std::array<int, 8> kOrder{ 6, 0, 1, 7, 5, 2, 3, 4 };   // (each page's own number below: YOU, ITEMS, MAGIC, BREWS, ECHO ALTARS, THE NIGHT, THE DEAD, BOSSES)
+		int Page(int a_shown) { return a_shown >= 0 && a_shown < static_cast<int>(kOrder.size()) ? kOrder[a_shown] : -1; }
+	}
+	std::vector<std::string> Sections() { return { "YOU", "ITEMS", "MAGIC", "BREWS", "ECHO ALTARS", "THE NIGHT", "THE DEAD", "BOSSES" }; }
+	std::vector<std::string> Subs(int a_shown)
+	{
+		switch (Page(a_shown)) {
 		case 0: return { "CLASS KITS", "WEAPONS", "ARMOUR", "POTIONS & FLASKS", "BOOKS & MORE" };
 		case 1: return { "DESTRUCTION", "SPELLSWORD", "SUMMONER", "OURS & SHOUTS" };
 		case 3: return { "COMMON", "HEAVIES", "CASTERS & ARCHERS", "OTHERS" };
@@ -551,9 +598,9 @@ namespace coa::Tester
 		default: return {};
 		}
 	}
-	std::vector<Row> Rows(int a_section, int a_sub)
+	std::vector<Row> Rows(int a_shown, int a_sub)
 	{
-		switch (a_section) {
+		switch (Page(a_shown)) {
 		case 0: return Items(a_sub);
 		case 1: return Magic(a_sub);
 		case 2: return Night();
@@ -561,6 +608,7 @@ namespace coa::Tester
 		case 4: return Bosses(a_sub);
 		case 5: return Altars();
 		case 6: return You();
+		case 7: return Brews();
 		default: return {};
 		}
 	}

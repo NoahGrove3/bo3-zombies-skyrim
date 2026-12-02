@@ -1086,6 +1086,14 @@ namespace coa
 			g_testerForce = false;
 			logger::info("tester: {} - trial {} taken up", gen::kTowns[z], gen::kTrials[a_trial].id);
 		}
+		// (the Tester's Kit, Dec 2) the trial taken up in the city you're in failed now, as its own rule would fail it
+		void DevFailTrial()
+		{
+			const int z = ZoneTown();
+			if (z < 0) { Hud::Banner("Stand in one of the ten cities with a trial taken up", 3.0f); return; }
+			FailTrial(z, "failed from the Tester's Kit");
+			logger::info("tester: {} - its trial failed", gen::kTowns[z]);
+		}
 		void StartTrial(int a_town, int a_trial)
 		{
 			if (a_town < 0 || a_town >= static_cast<int>(gen::kCurseCities.size()) || a_trial < 0 || a_trial >= kTrialCount) {
