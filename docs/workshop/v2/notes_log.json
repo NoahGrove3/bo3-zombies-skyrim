@@ -37,6 +37,13 @@
     "note": "The workshop is not saving my selections or notes in the sound tab. I also can only listen to one sound at a time and have to close the workshop and open to hear another one this is when I use my phone.",
     "choice": "",
     "done": "Use, Redo and notes save now (each take's id had a character the database refuses), each take says whether it saved; sounds play one after another on the iPhone without reopening."
+   },
+   {
+    "when": "2026-12-01 20:38",
+    "where": "chat",
+    "note": "I also noticed there are sound effects for old build stuff that arent in the game anymore or they just never got made like the head falling off",
+    "choice": "",
+    "done": "The 20 Tablet weapons the game doesn't have (the 7 taken out and the 13 suggested you didn't pick) taken out of the Sounds tab: 46 sounds, 89 takes. The head coming off is in the game: a headshot kill bursts the head off."
    }
   ]
  },

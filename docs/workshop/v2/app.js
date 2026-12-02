@@ -1510,7 +1510,7 @@ function drawSounds() {
   try { show = localStorage.getItem('sfxshow') || 'all'; } catch (e) { }
   const state = (f, i) => { const ts = takesOf(f, i), v = ts.map(t => mark(f, i, t).v); return v.includes('redo') ? 'redo' : v.every(x => x) ? 'done' : 'open'; };
   el.innerHTML = `<h2 class="sec">Sounds</h2>
-<p class="lead">Every sound the mod needs, each take ready to hear: ${S.count} sounds, ${Object.values(P).reduce((a, x) => a + x.takes.length, 0)} takes - yours and the ElevenLabs ones made for the rest. Mark each take <b>Use</b> or <b>Redo</b>. None of them goes in the game until you've marked it Use.</p>
+<p class="lead">Every sound the mod needs, each take ready to hear: ${S.count} sounds, ${S.folders.reduce((a, f) => a + f.items.reduce((b, i) => b + takesOf(f, i).length, 0), 0)} takes - yours and the ElevenLabs ones made for the rest. Mark each take <b>Use</b> or <b>Redo</b>. None of them goes in the game until you've marked it Use.</p>
 <div class="latest"><span class="lbl">What's been done to each take</span><ul>
 <li><b>Trimmed</b>: the silence before it cut and its tail ended where it fades out, with a short fade so nothing clicks.</li>
 <li><b>Looped</b> (the ones marked Loop): its end crossfaded into its start so it plays round with no seam. Play keeps it going until you press stop.</li>

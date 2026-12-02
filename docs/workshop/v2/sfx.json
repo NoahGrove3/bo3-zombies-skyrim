@@ -3569,54 +3569,9 @@
    ],
    "items": [
     {
-     "file": "stormtalons/proc",
-     "what": "Stormtalons: every 3rd hit chains lightning",
-     "prompt": "Weapon sound: glass claws slashing then lightning chaining to two more with sharp zaps. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "stormtalons/heavy",
-     "what": "Stormtalons: heavy stuns",
-     "prompt": "Weapon sound: a heavy claw strike with a stunning electric crack. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
      "file": "gravebell/toll",
      "what": "Gravebell Mace: every 5th hit tolls the bell",
      "prompt": "Weapon sound: a huge cursed bronze bell tolling once, deep and ominous, a shockwave stunning all near. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "talons/bleed",
-     "what": "Talons of Woe: deep bleeding hits",
-     "prompt": "Weapon sound: dragonbone claws tearing flesh: a wet ripping slash and blood spray. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "riverstone/knock",
-     "what": "Riverstone Halberd: hits knock back",
-     "prompt": "Weapon sound: a halberd blow knocking a body back with a heavy thud. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "riverstone/heavy",
-     "what": "Riverstone Halberd: heavy splits the ground",
-     "prompt": "Weapon sound: the ground splitting in a line: rock tearing apart, rumbling. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
      "secs": 1.5,
      "loop": false,
      "infl": 0.5,
@@ -3657,24 +3612,6 @@
      "loop": true,
      "infl": 0.4,
      "takes": 1
-    },
-    {
-     "file": "cinderclaws/burn",
-     "what": "Cinderclaws: every swipe sets them burning",
-     "prompt": "Weapon sound: ember claws slashing and igniting flesh with a fiery flare. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "cinderclaws/heavy",
-     "what": "Cinderclaws: heavy fan of embers",
-     "prompt": "Weapon sound: a fan of embers blasting out with crackling fire. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
     },
     {
      "file": "eclipse/frost_sun",
@@ -3740,51 +3677,6 @@
      "takes": 2
     },
     {
-     "file": "bonereaper/raise",
-     "what": "Bonereaper: 1 kill in 4 rises to fight for you",
-     "prompt": "Weapon sound: a slain body rising again: bones cracking back into place with a dark magical whoosh. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "wyrmtooth/bleed",
-     "what": "Wyrmtooth Scythe: hits bleed",
-     "prompt": "Weapon sound: a scythe slicing flesh: a wet ripping cut and blood spray. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "wyrmtooth/heavy",
-     "what": "Wyrmtooth Scythe: heavy shockwave",
-     "prompt": "Weapon sound: a tail-stomp shockwave that staggers. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "bloodmoon/drain",
-     "what": "Bloodmoon Scythe: hits drain blood to heal",
-     "prompt": "Weapon sound: a scythe draining blood: a wet slash and a thick sucking slurp. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "bloodmoon/heavy",
-     "what": "Bloodmoon Scythe: heavy drains everything",
-     "prompt": "Weapon sound: a blood explosion draining all around with wet bursts. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
      "file": "voiceofmountain/stagger",
      "what": "Voice of the Mountain: every hit staggers",
      "prompt": "Weapon sound: a warhammer hit with a booming air punch. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
@@ -3806,33 +3698,6 @@
      "file": "voiceofmountain/fusrodah",
      "what": "Voice of the Mountain: every 20 kills: FUS RO DAH",
      "prompt": "Weapon sound: an enormous force blast hurling everything (no voice): a massive concussive boom and roaring wind. An otherworldly rising whine and buzzing hum into a heavy discharge. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "jestercane/fate",
-     "what": "The Jester's Cane: each bolt a random fate",
-     "prompt": "Weapon sound: a whimsical chaotic magic bolt: a twisting boing-like warble and sparkles. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "jestercane/cheese",
-     "what": "The Jester's Cane: one of the dead turns into a cheese wheel",
-     "prompt": "Weapon sound: a body turning into a cheese wheel with a comical pop and the wheel rolling away on stone. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "jestercane/laugh",
-     "what": "The Jester's Cane: Sheogorath laughs",
-     "prompt": "Weapon sound: a short maniacal male laugh, distant and echoing. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. A laugh only, no words, no music.",
      "secs": 1.5,
      "loop": false,
      "infl": 0.5,
@@ -3884,24 +3749,6 @@
      "takes": 2
     },
     {
-     "file": "pistonlance/steam",
-     "what": "Dwemer Piston Lance: thrusts hiss steam",
-     "prompt": "Weapon sound: a dwemer lance thrust with a sharp steam hiss and piston clank. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "pistonlance/fire",
-     "what": "Dwemer Piston Lance: heavy: the piston fires",
-     "prompt": "Weapon sound: a steam piston firing a spike: a huge pneumatic bang, a metal spike punching through flesh and pinning into the ground. An otherworldly rising whine and buzzing hum into a heavy discharge. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
      "file": "maceofbound/brand",
      "what": "Mace of the Bound: hits brand a violet mark",
      "prompt": "Weapon sound: a dark mace hit searing a violet brand: a thud and a sinister hiss. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
@@ -3914,87 +3761,6 @@
      "file": "maceofbound/burst",
      "what": "Mace of the Bound: a branded one bursts",
      "prompt": "Weapon sound: a body bursting into violet shadowfire: a hollow fiery whoomp. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "discblade/spin",
-     "what": "Aetherium Disc Blade: a spinning slash",
-     "prompt": "Weapon sound: a spinning dwemer disc blade: a whirring metallic whoosh. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "discblade/hover_loop",
-     "what": "Aetherium Disc Blade: heavy: it hovers and spins through the dead",
-     "prompt": "Weapon sound: a hovering spinning disc blade: a constant high whirring hum with metal slicing. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
-     "secs": 4,
-     "loop": true,
-     "infl": 0.4,
-     "takes": 1
-    },
-    {
-     "file": "discblade/return",
-     "what": "Aetherium Disc Blade: it flies back",
-     "prompt": "Weapon sound: a disc blade returning: a rising whir and a metallic catch. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "bloodbite/stab",
-     "what": "Harkon's Bloodbite: fast stabs that drain",
-     "prompt": "Weapon sound: a quick dagger stab with a wet drain. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "bloodbite/bats",
-     "what": "Harkon's Bloodbite: heavy: a cloud of bats",
-     "prompt": "Weapon sound: a swarm of bats bursting out: frantic flapping wings and squeaks. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "bloodbite/orb",
-     "what": "Harkon's Bloodbite: a blood orb picked up",
-     "prompt": "Weapon sound: a blood orb absorbed: a wet pop and a warm swell. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "whisperedge/unseen",
-     "what": "Whisper Edge: kills make you unseen",
-     "prompt": "Weapon sound: turning invisible: a soft hushing whoosh fading out. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "whisperedge/blink",
-     "what": "Whisper Edge: heavy: shadow step",
-     "prompt": "Weapon sound: a shadow blink through enemies: a sharp reversed whoosh and rapid cutting slashes. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "whisperedge/whisper",
-     "what": "Whisper Edge: the blade whispers on a kill",
-     "prompt": "Weapon sound: a faint eerie breathy whisper of air from a blade (no words). Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
      "secs": 1.5,
      "loop": false,
      "infl": 0.5,
@@ -4082,33 +3848,6 @@
      "takes": 2
     },
     {
-     "file": "razorofdagon/cut",
-     "what": "Razor of Dagon: quick cuts",
-     "prompt": "Weapon sound: a fast daedric dagger cut. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "razorofdagon/slay",
-     "what": "Razor of Dagon: 1 in 8 hits slays outright",
-     "prompt": "Weapon sound: a body split apart in violet fire: a vicious slice and a fiery whoomp. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "razorofdagon/rend",
-     "what": "Razor of Dagon: heavy: a rending slash in a line",
-     "prompt": "Weapon sound: a long tearing slash through many bodies. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
      "file": "apocrypha/lash",
      "what": "Grasp of Apocrypha: a tentacle lashes up from the ground",
      "prompt": "Weapon sound: a slimy tentacle bursting from the ground and lashing: wet slithering crack and a squelch. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
@@ -4139,60 +3878,6 @@
      "file": "apocrypha/whisper",
      "what": "Grasp of Apocrypha: the book whispers",
      "prompt": "Weapon sound: eerie breathy whispers of air and pages rustling from an ancient book (no words). Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "fallenstar/hang_loop",
-     "what": "Azura's Fallen Star: it hangs in the air pulling the dead in",
-     "prompt": "Weapon sound: a floating star pulling things in: a swirling vortex hum rising. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
-     "secs": 4,
-     "loop": true,
-     "infl": 0.4,
-     "takes": 1
-    },
-    {
-     "file": "fallenstar/burst",
-     "what": "Azura's Fallen Star: it bursts",
-     "prompt": "Weapon sound: a star bursting: a bright radiant implosion then explosion. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "fallenstar/motes",
-     "what": "Azura's Fallen Star: souls drift to you",
-     "prompt": "Weapon sound: soul motes drifting: soft airy shimmering chimes. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "skyforgemaul/arc",
-     "what": "Skyforge Thunder Maul: hits arc to 2 more",
-     "prompt": "Weapon sound: a maul hit arcing lightning to two more. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "skyforgemaul/strike",
-     "what": "Skyforge Thunder Maul: heavy: lightning on 5 of the dead",
-     "prompt": "Weapon sound: five lightning bolts striking the ground in quick succession. An otherworldly rising whine and buzzing hum into a heavy discharge. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "skyforgemaul/thunder",
-     "what": "Skyforge Thunder Maul: thunder rolls over the city",
-     "prompt": "Weapon sound: thunder rolling across a city sky, long and heavy. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
      "secs": 1.5,
      "loop": false,
      "infl": 0.5,
@@ -4238,105 +3923,6 @@
      "file": "eggsac/spiderlings",
      "what": "Frostbite Egg Sac: spiderlings bite",
      "prompt": "Weapon sound: many small spiders skittering and biting. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "tusk/knock",
-     "what": "Tusk of the Herd: thrusts knock the dead down",
-     "prompt": "Weapon sound: a heavy tusk-spear thrust knocking a body down. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "tusk/stampede",
-     "what": "Tusk of the Herd: heavy: a stampede of ghostly mammoths",
-     "prompt": "Weapon sound: a stampede of ghostly mammoths: thundering heavy footsteps, trumpeting and the ground shaking. An otherworldly rising whine and buzzing hum into a heavy discharge. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "hagravenfetish/curse",
-     "what": "Hagraven's Fetish: it curses 3 of the dead",
-     "prompt": "Weapon sound: a hagraven fetish cursing: a dark rattling bone charm and a sinister whoosh. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "hagravenfetish/screech",
-     "what": "Hagraven's Fetish: they screech while turned",
-     "prompt": "Weapon sound: a hagraven-like bird screech, harsh and witchy. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "soulcairnlantern/thread",
-     "what": "Soul Cairn Lantern: hits draw a thread of soul light",
-     "prompt": "Weapon sound: a thread of soul light drawn out: an airy ethereal pull. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "soulcairnlantern/rift",
-     "what": "Soul Cairn Lantern: heavy: a rift to the Soul Cairn",
-     "prompt": "Weapon sound: a rift opening to the land of the dead: a deep ghostly rush and spirits dragging. An otherworldly rising whine and buzzing hum into a heavy discharge. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "stalhrim/freeze",
-     "what": "Stalhrim Shatter Axe: hits freeze",
-     "prompt": "Weapon sound: an axe hit freezing a body with crackling ice. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "stalhrim/shatter",
-     "what": "Stalhrim Shatter Axe: a frozen one shatters",
-     "prompt": "Weapon sound: a frozen body shattering into ice chunks. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "stalhrim/cleave",
-     "what": "Stalhrim Shatter Axe: heavy: a freezing cleave",
-     "prompt": "Weapon sound: a freezing cleave: an ice wave cracking in a cone. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "daedraheart/beat_loop",
-     "what": "Daedra Heart Flail: the heart still beats",
-     "prompt": "Weapon sound: a slow heavy wet heartbeat. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
-     "secs": 4,
-     "loop": true,
-     "infl": 0.4,
-     "takes": 1
-    },
-    {
-     "file": "daedraheart/magma",
-     "what": "Daedra Heart Flail: heavy: a crack of magma runs ahead",
-     "prompt": "Weapon sound: the ground cracking open with flowing magma: rock splitting and lava hissing. An otherworldly rising whine and buzzing hum into a heavy discharge. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dry and close, no reverb, no music, no voices.",
      "secs": 1.5,
      "loop": false,
      "infl": 0.5,
@@ -4547,6 +4133,6 @@
    ]
   }
  ],
- "count": 480,
- "files": 784
+ "count": 434,
+ "files": 695
 }

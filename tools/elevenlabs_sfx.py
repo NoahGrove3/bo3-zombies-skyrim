@@ -455,6 +455,12 @@ for r, nm, mat, hit, heavy in [
 
 # ======================================================================================== the Tablet's weapons
 BIG = {'fusrodah', 'strike', 'stampede', 'ring', 'rift', 'storm', 'fire', 'magma', 'boom'}   # (their big moments: the wonder-weapon whine)
+# (Noah, Dec 1: "there are sound effects for old build stuff that aren't in the game anymore or they just never got made") the Tablet
+# weapons the game doesn't have: the seven taken out (the two claws until our claws moveset, and the five he cut) and the thirteen
+# suggested that he didn't pick - kept below for if they come back, left out of the list
+NOT_IN_GAME = {'stormtalons', 'cinderclaws', 'talons', 'riverstone', 'bonereaper', 'wyrmtooth', 'bloodmoon',
+               'jestercane', 'pistonlance', 'discblade', 'bloodbite', 'whisperedge', 'razorofdagon', 'fallenstar', 'skyforgemaul', 'tusk',
+               'hagravenfetish', 'soulcairnlantern', 'stalhrim', 'daedraheart'}
 folder('19_Tablet_Weapons', 'Tablet weapons', 'Every weapon the Tablet gives: its special sound(s), in its own folder.', lay=(NORDIC, MAGIC, PUNCH))
 for t, nm, lst in [
         ('stormtalons', 'Stormtalons', [('proc', 'every 3rd hit chains lightning', 'glass claws slashing then lightning chaining to two more with sharp zaps'), ('heavy', 'heavy stuns', 'a heavy claw strike with a stunning electric crack')]),
@@ -495,6 +501,7 @@ for t, nm, lst in [
         ('stalhrim', 'Stalhrim Shatter Axe', [('freeze', 'hits freeze', 'an axe hit freezing a body with crackling ice'), ('shatter', 'a frozen one shatters', 'a frozen body shattering into ice chunks'), ('cleave', 'heavy: a freezing cleave', 'a freezing cleave: an ice wave cracking in a cone')]),
         ('daedraheart', 'Daedra Heart Flail', [('beat_loop', 'the heart still beats', 'a slow heavy wet heartbeat'), ('magma', 'heavy: a crack of magma runs ahead', 'the ground cracking open with flowing magma: rock splitting and lava hissing')]),
         ('wardshield', 'Dragonguard Ward-Shield', [('block', 'blocking', 'a heavy shield blocking a hit with a holy ward shimmer'), ('charge', 'heavy: a shield charge', 'a shield charge slamming through bodies: heavy thuds and a holy blast'), ('break', 'it breaks', 'a shield shattering: wood splintering and metal cracking')])]:
+    if t in NOT_IN_GAME: continue
     for f, what, d in lst:
         lp = f.endswith('_loop')
         tl = LOOPN if lp else DRY
