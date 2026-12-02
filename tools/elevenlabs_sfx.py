@@ -249,6 +249,18 @@ s('soul_torn', 'A kill by shadow, spirit or arcane tears the soul out (the white
 s('ash_pile', 'A fire kill burns to a pile of ash', 'A burning body crumbling into ash: crackling embers, dry ash collapsing and hissing out.', 2, takes=2)
 s('headless', 'A head knocked off', Z + 'A head torn off: a wet crunch and a bony pop, a thud as it lands.', 1.0, takes=2)
 s('wailer_scream', 'A screamer calls the horde faster', 'A horrific inhuman shriek of an undead creature, distorted and piercing, echoing.', 2, tail='No music.')
+# (Noah, Dec 1 night: "make it so all enemy limbs are able to fall off ... from spells bows or melee weapons" - every weapon its own
+# way, during the fight and on the kill, legless ones crawling; and "Yes, make them" for their sounds)
+s('limb_cut', 'A limb cut off by a blade', Z + 'A blade chopping clean through a rotting arm: a sharp wet slice, a bone snapping through and a spurt.', 0.8, takes=3)
+s('limb_smash', 'A limb smashed off by a blunt weapon', Z + 'A heavy blunt blow smashing a rotten limb clean off: a deep bone crunch, splintering and a wet splatter.', 0.9, takes=3)
+s('limb_tear', 'A limb torn off by an arrow or bolt', Z + 'An arrow thwacking into a rotting limb and ripping it away: a hard thunk, tearing sinew and a wet rip.', 0.8, takes=3)
+s('limb_ash', 'A limb burnt to ash by fire', Z + 'A burning arm collapsing into ash: a sharp flare of flame, fast crackling and dry ash crumbling away.', 1.2, takes=3)
+s('limb_shatter', 'A frozen limb shattering', Z + 'A frozen rotten arm shattering: a crisp ice crack, the limb bursting into icy chunks that clatter on stone.', 1.0, takes=3)
+s('limb_blast', 'A limb blasted apart by shock', Z + 'Lightning blasting a rotten arm apart: a violent electric crack, a wet burst of flesh and a sizzle.', 0.9, takes=3)
+s('limb_land', 'A severed limb hits the ground', Z + 'A severed rotting arm landing on stone: a heavy meaty slap, a small bounce and a wet roll.', 0.6, takes=3)
+s('legless_fall', 'One of the dead falls as its legs go', Z + 'A body collapsing to the ground as its legs give way: a heavy fall, a meaty slam on stone and a scrape.', 1.0, takes=3)
+s('crawl_drag_loop', 'A legless one dragging itself at you', Z + 'A rotting body dragging itself across stone by its hands: slow wet scrapes, fingers clawing, cloth and flesh sliding.', 4, tail=LOOPN, loop=True, infl=0.4, takes=3)
+s('crawl_bite', 'A crawler bites at your ankles', Z + 'A crawling corpse lunging up to bite: a quick scrape forward and a hard snap of rotten teeth.', 0.7, takes=3)
 s('bloater_burst', 'A bloated corpse bursts', 'A swollen corpse exploding: a wet gassy burst, splattering gore and a hissing cloud.', 1.5)
 
 folder('06_Bosses_and_Champions', 'Bosses and champions', 'Arrival stingers and the big attacks.', lay=(PUNCH,))

@@ -44,6 +44,13 @@
     "note": "I also noticed there are sound effects for old build stuff that arent in the game anymore or they just never got made like the head falling off",
     "choice": "",
     "done": "The 20 Tablet weapons the game doesn't have (the 7 taken out and the 13 suggested you didn't pick) taken out of the Sounds tab: 46 sounds, 89 takes. The head coming off is in the game: a headshot kill bursts the head off."
+   },
+   {
+    "when": "2026-12-01 20:36",
+    "where": "chat",
+    "note": "Are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons.",
+    "choice": "Kills and while alive; every weapon its own way; all of the dead; MCM off / kills / full; Mixamo crawl; make the new sounds",
+    "done": "Planned in Systems > Combat. Its 10 new sounds made (limbs cut, smashed, torn, burnt to ash, shattered, blasted apart, landing; the legless fall; the crawl and the crawler's bite), in The Dead for you to approve."
    }
   ]
  },

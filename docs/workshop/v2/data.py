@@ -316,6 +316,7 @@ F('mv_tiers', 'classes', 'Moves unlock by tier', 'ready', 'Your pick: Light at T
   how='Each class weapon at base, I, II, III.', look='Base plain; one more move each tier.', since='f88dc6b')
 F('sm_ignore', 'summons', 'Your summons ignore your hits', 'ready', 'Your pick: your blows and spells pass without hurting them, and they never turn on you.', how='Hit your own summon a few times.', look='It keeps fighting the dead.', note='"my summons will fight me back if I hit them and I can\'t kill them".', since='f88dc6b')
 F('tb_mend', 'tablet', 'The Tablet says when it mends', 'ready', 'Holding a worn Tablet weapon, the hold mends it: the prompt says "Hold to mend the <weapon>", and a hint shows it.', how='Hold a used Tablet weapon at the Tablet.', look='The mend prompt; to roll, put the weapon away.', note='"sometimes when I roll the tablet it takes my essence then doesn\'t roll".', since='f88dc6b')
+F('cb_limbs', 'combat', 'Limbs coming off the dead', 'idea', 'Your picks: an arm, a leg or the head can come off during the fight and on the killing blow, for all of the dead (bosses and champions only on their death). Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear off where they hit, fire burns the limb to ash, frost shatters it, shock blasts it apart. Legless ones crawl at you; one-armed ones keep coming. A new setting in the Mod Configuration menu: off, kills only, or full. Not built yet: the plan and what I need from you are in chat.', note='"are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons"')
 F('cb_jump', 'combat', 'The dead jumping when struck', 'building', 'A probe: any of the dead that moves more than 45 units right after your hit is written to the log, with why (ragdoll, stagger).', note='"when hitting enemies with the frostmourn rapier they twitch or teleport for a split second ... this needs to be fixed for all weapons".')
 
 # ---- (Nov 28 evening) your test of f922230 folded in, and the build after it
@@ -1907,7 +1908,7 @@ WAITING = [
     dict(tab='now', sub='decisions', where='Now > Decisions', what='The animation test', about='Draw a bow in first person and jump - tell me if the jump is slow and smooth.'),
 ]
 # (Dec 1: "Give me previews to approve for each one before you put it in game")
-WAITING.insert(0, dict(tab='sounds', where='Sounds', what='Every sound, take by take', about='695 takes of 434 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have.'))
+WAITING.insert(0, dict(tab='sounds', where='Sounds', what='Every sound, take by take', about='725 takes of 444 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have.'))
 DECIDED += [
     dict(when='2026-11-29', sys='classes', q='How unique should each spell\'s Magic menu model be?', pick='One per ladder, growing each rung', where='chat', done='Built in 4d3424a.'),
     dict(when='2026-11-29', sys='classes', q='The other mods\' and Skyrim\'s spells: ours, or keep theirs?', pick='Ours on every spell', where='chat', done='Built in 4d3424a.'),
@@ -2013,6 +2014,10 @@ U('tb_apotent', what='Your notes and picks: in the Magic menu the book stands op
 DECIDED += [
     dict(when='2026-12-01', sys='tablet', q='The Grasp of Apocrypha\'s suckers: how laid out?', pick='Two rows, inner side', where='chat', done='Two staggered rows down the inside of each arm\'s curl (your PC).'),
     dict(when='2026-12-01', sys='tablet', q='The suckers: real 3D cups or 4K painted relief?', pick='4K painted relief', where='chat', done='Colour and relief maps at 2048 x 8192; the squirm untouched (your PC).'),
+    dict(when='2026-12-01', sys='combat', q='Limbs coming off the dead: when?', pick='Kills and while alive (legless ones crawl, one-armed ones keep coming)', where='chat', done='Planned (Systems > Combat).'),
+    dict(when='2026-12-01', sys='combat', q='What can take a limb off?', pick='Every weapon its own way (blades cut, blunt smashes, arrows tear, fire to ash, frost shatters, shock blasts apart)', where='chat', done='Planned.'),
+    dict(when='2026-12-01', sys='combat', q='Which of the dead lose limbs?', pick='All of the dead; bosses and champions only on their death', where='chat', done='Planned.'),
+    dict(when='2026-12-01', sys='combat', q='Controlling the gore', pick='A Mod Configuration menu setting: off / kills only / full', where='chat', done='Planned.'),
     dict(when='2026-12-01', sys='combat', q='This look (living, glowing, particles streaming - Black Ops 3 Zombies) as the art direction for every weapon: what now?', pick='Start restyling now - but ask me for everything you would change to enhance the gameplay feel; after this build, playtest and the test list', where='chat', done='The tentacles first; every weapon\'s restyle put to you, one by one, before it is built.'),
 ]
 

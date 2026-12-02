@@ -1351,6 +1351,17 @@
    "since": "f88dc6b"
   },
   {
+   "id": "cb_limbs",
+   "sys": "combat",
+   "t": "Limbs coming off the dead",
+   "st": "idea",
+   "what": "Your picks: an arm, a leg or the head can come off during the fight and on the killing blow, for all of the dead (bosses and champions only on their death). Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear off where they hit, fire burns the limb to ash, frost shatters it, shock blasts it apart. Legless ones crawl at you; one-armed ones keep coming. A new setting in the Mod Configuration menu: off, kills only, or full. Not built yet: the plan and what I need from you are in chat.",
+   "how": "",
+   "look": "",
+   "note": "\"are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons\"",
+   "since": ""
+  },
+  {
    "id": "cb_jump",
    "sys": "combat",
    "t": "The dead jumping when struck",
@@ -3326,6 +3337,38 @@
   {
    "when": "2026-12-01",
    "sys": "combat",
+   "q": "Limbs coming off the dead: when?",
+   "pick": "Kills and while alive (legless ones crawl, one-armed ones keep coming)",
+   "where": "chat",
+   "done": "Planned (Systems > Combat)."
+  },
+  {
+   "when": "2026-12-01",
+   "sys": "combat",
+   "q": "What can take a limb off?",
+   "pick": "Every weapon its own way (blades cut, blunt smashes, arrows tear, fire to ash, frost shatters, shock blasts apart)",
+   "where": "chat",
+   "done": "Planned."
+  },
+  {
+   "when": "2026-12-01",
+   "sys": "combat",
+   "q": "Which of the dead lose limbs?",
+   "pick": "All of the dead; bosses and champions only on their death",
+   "where": "chat",
+   "done": "Planned."
+  },
+  {
+   "when": "2026-12-01",
+   "sys": "combat",
+   "q": "Controlling the gore",
+   "pick": "A Mod Configuration menu setting: off / kills only / full",
+   "where": "chat",
+   "done": "Planned."
+  },
+  {
+   "when": "2026-12-01",
+   "sys": "combat",
    "q": "This look (living, glowing, particles streaming - Black Ops 3 Zombies) as the art direction for every weapon: what now?",
    "pick": "Start restyling now - but ask me for everything you would change to enhance the gameplay feel; after this build, playtest and the test list",
    "where": "chat",
@@ -3357,7 +3400,7 @@
    "tab": "sounds",
    "where": "Sounds",
    "what": "Every sound, take by take",
-   "about": "695 takes of 434 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have."
+   "about": "725 takes of 444 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have."
   },
   {
    "tab": "weapons",
@@ -7828,6 +7871,13 @@
      "note": "I also noticed there are sound effects for old build stuff that arent in the game anymore or they just never got made like the head falling off",
      "choice": "",
      "done": "The 20 Tablet weapons the game doesn't have (the 7 taken out and the 13 suggested you didn't pick) taken out of the Sounds tab: 46 sounds, 89 takes. The head coming off is in the game: a headshot kill bursts the head off."
+    },
+    {
+     "when": "2026-12-01 20:36",
+     "where": "chat",
+     "note": "Are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons.",
+     "choice": "Kills and while alive; every weapon its own way; all of the dead; MCM off / kills / full; Mixamo crawl; make the new sounds",
+     "done": "Planned in Systems > Combat. Its 10 new sounds made (limbs cut, smashed, torn, burnt to ash, shattered, blasted apart, landing; the legless fall; the crawl and the crawler's bite), in The Dead for you to approve."
     }
    ]
   },
@@ -34472,6 +34522,96 @@
       "takes": 1
      },
      {
+      "file": "limb_cut",
+      "what": "A limb cut off by a blade",
+      "prompt": "Undead horror game sound. A blade chopping clean through a rotting arm: a sharp wet slice, a bone snapping through and a spurt. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 0.8,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
+      "file": "limb_smash",
+      "what": "A limb smashed off by a blunt weapon",
+      "prompt": "Undead horror game sound. A heavy blunt blow smashing a rotten limb clean off: a deep bone crunch, splintering and a wet splatter. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 0.9,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
+      "file": "limb_tear",
+      "what": "A limb torn off by an arrow or bolt",
+      "prompt": "Undead horror game sound. An arrow thwacking into a rotting limb and ripping it away: a hard thunk, tearing sinew and a wet rip. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 0.8,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
+      "file": "limb_ash",
+      "what": "A limb burnt to ash by fire",
+      "prompt": "Undead horror game sound. A burning arm collapsing into ash: a sharp flare of flame, fast crackling and dry ash crumbling away. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.2,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
+      "file": "limb_shatter",
+      "what": "A frozen limb shattering",
+      "prompt": "Undead horror game sound. A frozen rotten arm shattering: a crisp ice crack, the limb bursting into icy chunks that clatter on stone. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.0,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
+      "file": "limb_blast",
+      "what": "A limb blasted apart by shock",
+      "prompt": "Undead horror game sound. Lightning blasting a rotten arm apart: a violent electric crack, a wet burst of flesh and a sizzle. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 0.9,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
+      "file": "limb_land",
+      "what": "A severed limb hits the ground",
+      "prompt": "Undead horror game sound. A severed rotting arm landing on stone: a heavy meaty slap, a small bounce and a wet roll. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 0.6,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
+      "file": "legless_fall",
+      "what": "One of the dead falls as its legs go",
+      "prompt": "Undead horror game sound. A body collapsing to the ground as its legs give way: a heavy fall, a meaty slam on stone and a scrape. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.0,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
+      "file": "crawl_drag_loop",
+      "what": "A legless one dragging itself at you",
+      "prompt": "Undead horror game sound. A rotting body dragging itself across stone by its hands: slow wet scrapes, fingers clawing, cloth and flesh sliding. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Seamless even loop, no music, no voices.",
+      "secs": 4,
+      "loop": true,
+      "infl": 0.4,
+      "takes": 3
+     },
+     {
+      "file": "crawl_bite",
+      "what": "A crawler bites at your ankles",
+      "prompt": "Undead horror game sound. A crawling corpse lunging up to bite: a quick scrape forward and a hard snap of rotten teeth. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 0.7,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 3
+     },
+     {
       "file": "bloater_burst",
       "what": "A bloated corpse bursts",
       "prompt": "A swollen corpse exploding: a wet gassy burst, splattering gore and a hissing cloud. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
@@ -37971,8 +38111,8 @@
     ]
    }
   ],
-  "count": 434,
-  "files": 695
+  "count": 444,
+  "files": 725
  },
  "sfxprev": {
   "01_UI_and_HUD": {
@@ -38581,7 +38721,7 @@
    "local": "snd/sfx_04.mp4"
   },
   "05_The_Dead": {
-   "sprite": "/_blob/4aa1479d2cbb9cc74e58fb283c64ce43",
+   "sprite": "/_blob/091773c4f44ad27d695902465d56d4b0",
    "mark": 0.1,
    "takes": [
     {
@@ -38990,11 +39130,281 @@
      "loop": false
     },
     {
+     "file": "limb_cut",
+     "id": "1U5ovndjAYPOjSF7wcQT",
+     "who": "eleven",
+     "n": 1,
+     "t": 45.76569,
+     "len": 0.6975,
+     "loop": false
+    },
+    {
+     "file": "limb_cut",
+     "id": "Ny9B73Fo6kUUlhZWa3YM",
+     "who": "eleven",
+     "n": 2,
+     "t": 46.81317,
+     "len": 0.6358,
+     "loop": false
+    },
+    {
+     "file": "limb_cut",
+     "id": "rejFUtf6Jyya4yfJocfH",
+     "who": "eleven",
+     "n": 3,
+     "t": 47.79894,
+     "len": 0.7025,
+     "loop": false
+    },
+    {
+     "file": "limb_smash",
+     "id": "2PxpLjoSMQdiIacHwhOh",
+     "who": "eleven",
+     "n": 1,
+     "t": 48.85148,
+     "len": 0.8239,
+     "loop": false
+    },
+    {
+     "file": "limb_smash",
+     "id": "nQ3l5uoVmKSJ325oamRA",
+     "who": "eleven",
+     "n": 2,
+     "t": 50.02533,
+     "len": 0.8009,
+     "loop": false
+    },
+    {
+     "file": "limb_smash",
+     "id": "YxCMgMoxcZvTsCEWKIDG",
+     "who": "eleven",
+     "n": 3,
+     "t": 51.17625,
+     "len": 0.8558,
+     "loop": false
+    },
+    {
+     "file": "limb_tear",
+     "id": "k7101CV4oMTgsDW7gR8k",
+     "who": "eleven",
+     "n": 1,
+     "t": 52.38202,
+     "len": 0.5621,
+     "loop": false
+    },
+    {
+     "file": "limb_tear",
+     "id": "DIQSTCQ4KyVSCwhRBhgg",
+     "who": "eleven",
+     "n": 2,
+     "t": 53.29415,
+     "len": 0.6484,
+     "loop": false
+    },
+    {
+     "file": "limb_tear",
+     "id": "kdcBQb3NV7wpXUxhXDIi",
+     "who": "eleven",
+     "n": 3,
+     "t": 54.2925,
+     "len": 0.6463,
+     "loop": false
+    },
+    {
+     "file": "limb_ash",
+     "id": "ipQREI6IkOiw29BOMNWT",
+     "who": "eleven",
+     "n": 1,
+     "t": 55.28883,
+     "len": 1.1705,
+     "loop": false
+    },
+    {
+     "file": "limb_ash",
+     "id": "HSZzchjhGGCUHprbXaxb",
+     "who": "eleven",
+     "n": 2,
+     "t": 56.80931,
+     "len": 1.0755,
+     "loop": false
+    },
+    {
+     "file": "limb_ash",
+     "id": "ySyOijhXwfGf1pn7mIjr",
+     "who": "eleven",
+     "n": 3,
+     "t": 58.23485,
+     "len": 1.1294,
+     "loop": false
+    },
+    {
+     "file": "limb_shatter",
+     "id": "W0EnwvIWzOqs7AUZFcXL",
+     "who": "eleven",
+     "n": 1,
+     "t": 59.71425,
+     "len": 0.9104,
+     "loop": false
+    },
+    {
+     "file": "limb_shatter",
+     "id": "RwNbUox1UHkaG7RcDXHG",
+     "who": "eleven",
+     "n": 2,
+     "t": 60.97467,
+     "len": 0.8681,
+     "loop": false
+    },
+    {
+     "file": "limb_shatter",
+     "id": "oY1cwxYW2PCqwVGHxREc",
+     "who": "eleven",
+     "n": 3,
+     "t": 62.19279,
+     "len": 0.8631,
+     "loop": false
+    },
+    {
+     "file": "limb_blast",
+     "id": "oRH8rn7Ib67U7m4C4wUe",
+     "who": "eleven",
+     "n": 1,
+     "t": 63.4059,
+     "len": 0.8386,
+     "loop": false
+    },
+    {
+     "file": "limb_blast",
+     "id": "AaYN16S12pt9VIoZl7qa",
+     "who": "eleven",
+     "n": 2,
+     "t": 64.59452,
+     "len": 0.819,
+     "loop": false
+    },
+    {
+     "file": "limb_blast",
+     "id": "Kcza2HmpUdqEV8BmIQmO",
+     "who": "eleven",
+     "n": 3,
+     "t": 65.7635,
+     "len": 0.8724,
+     "loop": false
+    },
+    {
+     "file": "limb_land",
+     "id": "qk6cliuNvSJIJDvYOu7v",
+     "who": "eleven",
+     "n": 1,
+     "t": 66.98585,
+     "len": 0.4731,
+     "loop": false
+    },
+    {
+     "file": "limb_land",
+     "id": "Gdmz2kDxHdXGGmqZTMnB",
+     "who": "eleven",
+     "n": 2,
+     "t": 67.809,
+     "len": 0.4994,
+     "loop": false
+    },
+    {
+     "file": "limb_land",
+     "id": "BxfJK2jxBGrOpBUPZTxO",
+     "who": "eleven",
+     "n": 3,
+     "t": 68.65844,
+     "len": 0.4876,
+     "loop": false
+    },
+    {
+     "file": "legless_fall",
+     "id": "PxW8YjpieF3eBlzcgGYA",
+     "who": "eleven",
+     "n": 1,
+     "t": 69.49604,
+     "len": 0.6896,
+     "loop": false
+    },
+    {
+     "file": "legless_fall",
+     "id": "gvd3qiJR2slcTSGs9UWt",
+     "who": "eleven",
+     "n": 2,
+     "t": 70.53569,
+     "len": 0.7443,
+     "loop": false
+    },
+    {
+     "file": "legless_fall",
+     "id": "5Mkqdsc9SiaYmUfeKaPV",
+     "who": "eleven",
+     "n": 3,
+     "t": 71.63,
+     "len": 0.7129,
+     "loop": false
+    },
+    {
+     "file": "crawl_drag_loop",
+     "id": "0XMu97aVpJR16GYst8SG",
+     "who": "eleven",
+     "n": 1,
+     "t": 72.69288,
+     "len": 3.3367,
+     "loop": true
+    },
+    {
+     "file": "crawl_drag_loop",
+     "id": "Md6M3V4ZwpV276bsQg9A",
+     "who": "eleven",
+     "n": 2,
+     "t": 76.37963,
+     "len": 3.4,
+     "loop": true
+    },
+    {
+     "file": "crawl_drag_loop",
+     "id": "rnDWymQQvNNqeXSiGk2c",
+     "who": "eleven",
+     "n": 3,
+     "t": 80.12963,
+     "len": 3.4,
+     "loop": true
+    },
+    {
+     "file": "crawl_bite",
+     "id": "WsyFlqY47DkpniOrOVSX",
+     "who": "eleven",
+     "n": 1,
+     "t": 83.87963,
+     "len": 0.6713,
+     "loop": false
+    },
+    {
+     "file": "crawl_bite",
+     "id": "vyH0mOfJpLDQ1uRyiL38",
+     "who": "eleven",
+     "n": 2,
+     "t": 84.90094,
+     "len": 0.6172,
+     "loop": false
+    },
+    {
+     "file": "crawl_bite",
+     "id": "ljNmN0xiPJyr2uYpMCdd",
+     "who": "eleven",
+     "n": 3,
+     "t": 85.8681,
+     "len": 0.6579,
+     "loop": false
+    },
+    {
      "file": "bloater_burst",
      "id": "Qkrbtzdtv7vKmIyFuRcE",
      "who": "eleven",
      "n": 1,
-     "t": 45.76569,
+     "t": 86.87602,
      "len": 1.2584,
      "loop": false
     }
@@ -43495,51 +43905,15 @@
    "local": "snd/sfx_18.mp4"
   },
   "19_Tablet_Weapons": {
-   "sprite": "/_blob/3637e55f066fc43f11723e32398267a1",
+   "sprite": "/_blob/66c996596ee3eeabe1e0d36bc2dd1709",
    "mark": 0.1,
    "takes": [
-    {
-     "file": "stormtalons/proc",
-     "id": "39lg9pX08KtmFu5WPkID",
-     "who": "eleven",
-     "n": 1,
-     "t": 0.35002,
-     "len": 1.387,
-     "loop": false
-    },
-    {
-     "file": "stormtalons/proc",
-     "id": "9pHxqYXXuEa4BTEAQcm2",
-     "who": "eleven",
-     "n": 2,
-     "t": 2.08706,
-     "len": 1.3998,
-     "loop": false
-    },
-    {
-     "file": "stormtalons/heavy",
-     "id": "Z5SeLNo7crxh9EdFe8nm",
-     "who": "eleven",
-     "n": 1,
-     "t": 3.8369,
-     "len": 1.1995,
-     "loop": false
-    },
-    {
-     "file": "stormtalons/heavy",
-     "id": "zXThsZSD05eKHQksLuXV",
-     "who": "eleven",
-     "n": 2,
-     "t": 5.38644,
-     "len": 1.2822,
-     "loop": false
-    },
     {
      "file": "gravebell/toll",
      "id": "EOWIo9Lw7BQEEqV5x8XI",
      "who": "eleven",
      "n": 1,
-     "t": 7.01863,
+     "t": 0.35002,
      "len": 1.3764,
      "loop": false
     },
@@ -43548,62 +43922,8 @@
      "id": "7ZbUeQxsaaBbzWRdp9AY",
      "who": "eleven",
      "n": 2,
-     "t": 8.74504,
+     "t": 2.07644,
      "len": 1.4344,
-     "loop": false
-    },
-    {
-     "file": "talons/bleed",
-     "id": "uiKTxzawFSYG6jIMNtLM",
-     "who": "eleven",
-     "n": 1,
-     "t": 10.5294,
-     "len": 1.1087,
-     "loop": false
-    },
-    {
-     "file": "talons/bleed",
-     "id": "j7jKjtWZ6QHa2rAMs6cJ",
-     "who": "eleven",
-     "n": 2,
-     "t": 11.98815,
-     "len": 1.217,
-     "loop": false
-    },
-    {
-     "file": "riverstone/knock",
-     "id": "W09IFbLDAWKS3lYERw7A",
-     "who": "eleven",
-     "n": 1,
-     "t": 13.5551,
-     "len": 0.9094,
-     "loop": false
-    },
-    {
-     "file": "riverstone/knock",
-     "id": "ahFnOzXKUvCMvsmDjGAY",
-     "who": "eleven",
-     "n": 2,
-     "t": 14.8145,
-     "len": 1.0536,
-     "loop": false
-    },
-    {
-     "file": "riverstone/heavy",
-     "id": "KAsoRvEiD6Yx7nnbBQfK",
-     "who": "eleven",
-     "n": 1,
-     "t": 16.21806,
-     "len": 1.4166,
-     "loop": false
-    },
-    {
-     "file": "riverstone/heavy",
-     "id": "OlR4OQeQ2t1vhZ7HjF09",
-     "who": "eleven",
-     "n": 2,
-     "t": 17.98471,
-     "len": 1.3671,
      "loop": false
     },
     {
@@ -43611,7 +43931,7 @@
      "id": "VdfzkHf9r66KURlyR4z9",
      "who": "eleven",
      "n": 1,
-     "t": 19.70177,
+     "t": 3.86079,
      "len": 0.9738,
      "loop": false
     },
@@ -43620,7 +43940,7 @@
      "id": "WND7OdTsNrwmSTks93UD",
      "who": "eleven",
      "n": 2,
-     "t": 21.0256,
+     "t": 5.18463,
      "len": 1.0468,
      "loop": false
     },
@@ -43629,7 +43949,7 @@
      "id": "srQtkX07DFdi73UoX9Ka",
      "who": "eleven",
      "n": 1,
-     "t": 22.42237,
+     "t": 6.5814,
      "len": 1.3139,
      "loop": false
     },
@@ -43638,7 +43958,7 @@
      "id": "MgWLhDiv6iO9jOGP63Ap",
      "who": "eleven",
      "n": 2,
-     "t": 24.08623,
+     "t": 8.24525,
      "len": 1.3016,
      "loop": false
     },
@@ -43647,7 +43967,7 @@
      "id": "kUeajXiVlzCDcMtFugFL",
      "who": "eleven",
      "n": 1,
-     "t": 25.73783,
+     "t": 9.89685,
      "len": 1.3587,
      "loop": false
     },
@@ -43656,7 +43976,7 @@
      "id": "UjLi0UFaAkFpOeXPcB0G",
      "who": "eleven",
      "n": 2,
-     "t": 27.44658,
+     "t": 11.6056,
      "len": 1.3897,
      "loop": false
     },
@@ -43665,52 +43985,16 @@
      "id": "pL4UJionnG8XwegxCmjU",
      "who": "eleven",
      "n": 1,
-     "t": 29.18629,
+     "t": 13.34531,
      "len": 3.4,
      "loop": true
-    },
-    {
-     "file": "cinderclaws/burn",
-     "id": "XuZJunrVnklnMQgLZXyc",
-     "who": "eleven",
-     "n": 1,
-     "t": 32.93629,
-     "len": 1.1327,
-     "loop": false
-    },
-    {
-     "file": "cinderclaws/burn",
-     "id": "rPqlCwdFZY3WHPzf02m9",
-     "who": "eleven",
-     "n": 2,
-     "t": 34.41896,
-     "len": 0.9811,
-     "loop": false
-    },
-    {
-     "file": "cinderclaws/heavy",
-     "id": "hyOO5lKzefZwthlf0YXk",
-     "who": "eleven",
-     "n": 1,
-     "t": 35.75004,
-     "len": 1.4492,
-     "loop": false
-    },
-    {
-     "file": "cinderclaws/heavy",
-     "id": "obolNOUq9HimyGRF6ou5",
-     "who": "eleven",
-     "n": 2,
-     "t": 37.54925,
-     "len": 1.323,
-     "loop": false
     },
     {
      "file": "eclipse/frost_sun",
      "id": "IuqJTrb2Bd3y6odFOY4L",
      "who": "eleven",
      "n": 1,
-     "t": 39.22227,
+     "t": 17.09531,
      "len": 1.0381,
      "loop": false
     },
@@ -43719,7 +44003,7 @@
      "id": "HjKj3bXi1UJEqwDE4KOX",
      "who": "eleven",
      "n": 2,
-     "t": 40.61035,
+     "t": 18.4834,
      "len": 1.1598,
      "loop": false
     },
@@ -43728,7 +44012,7 @@
      "id": "OVfrk8TIztwOiWDIJuFS",
      "who": "eleven",
      "n": 1,
-     "t": 42.12012,
+     "t": 19.99317,
      "len": 1.1659,
      "loop": false
     },
@@ -43737,7 +44021,7 @@
      "id": "ae5GSnF8AzhvgLRb1fIl",
      "who": "eleven",
      "n": 2,
-     "t": 43.63598,
+     "t": 21.50902,
      "len": 1.2734,
      "loop": false
     },
@@ -43746,7 +44030,7 @@
      "id": "gmM5eHMWfHZ1wz8Be3iN",
      "who": "eleven",
      "n": 1,
-     "t": 45.25942,
+     "t": 23.13246,
      "len": 1.3235,
      "loop": false
     },
@@ -43755,7 +44039,7 @@
      "id": "zSvbBI02e2deUGsFVP3m",
      "who": "eleven",
      "n": 2,
-     "t": 46.93294,
+     "t": 24.80598,
      "len": 1.2993,
      "loop": false
     },
@@ -43764,7 +44048,7 @@
      "id": "sqfmqoq4EZuWLrrieO37",
      "who": "eleven",
      "n": 1,
-     "t": 48.58221,
+     "t": 26.45525,
      "len": 1.367,
      "loop": false
     },
@@ -43773,7 +44057,7 @@
      "id": "4jfP2BaEEP1lEgCC2j6J",
      "who": "eleven",
      "n": 2,
-     "t": 50.29919,
+     "t": 28.17223,
      "len": 1.341,
      "loop": false
     },
@@ -43782,7 +44066,7 @@
      "id": "V4D0zJAz8NlWIUtvfuiy",
      "who": "eleven",
      "n": 1,
-     "t": 51.99015,
+     "t": 29.86319,
      "len": 1.3719,
      "loop": false
     },
@@ -43791,7 +44075,7 @@
      "id": "fUF5oCwX5QbDQ5sV5LMK",
      "who": "eleven",
      "n": 2,
-     "t": 53.712,
+     "t": 31.58504,
      "len": 1.3954,
      "loop": false
     },
@@ -43800,7 +44084,7 @@
      "id": "X6XcJ1gN8n9zuAtrtfuV",
      "who": "eleven",
      "n": 1,
-     "t": 55.45735,
+     "t": 33.3304,
      "len": 1.4563,
      "loop": false
     },
@@ -43809,7 +44093,7 @@
      "id": "jqw0HE28vnEDeUmyub2g",
      "who": "eleven",
      "n": 2,
-     "t": 57.26365,
+     "t": 35.13669,
      "len": 1.3901,
      "loop": false
     },
@@ -43818,7 +44102,7 @@
      "id": "Wkf57SYEJJAeQHh1NN9o",
      "who": "eleven",
      "n": 1,
-     "t": 59.00379,
+     "t": 36.87683,
      "len": 1.2796,
      "loop": false
     },
@@ -43827,98 +44111,8 @@
      "id": "egFZb74iCsIXP0DGq8JH",
      "who": "eleven",
      "n": 2,
-     "t": 60.63338,
+     "t": 38.50642,
      "len": 1.386,
-     "loop": false
-    },
-    {
-     "file": "bonereaper/raise",
-     "id": "ywB3ZAlnZJjrsI3Y0rAZ",
-     "who": "eleven",
-     "n": 1,
-     "t": 62.36935,
-     "len": 1.2245,
-     "loop": false
-    },
-    {
-     "file": "bonereaper/raise",
-     "id": "Wuxr2kVJyImvvfoaplh4",
-     "who": "eleven",
-     "n": 2,
-     "t": 63.9439,
-     "len": 1.2864,
-     "loop": false
-    },
-    {
-     "file": "wyrmtooth/bleed",
-     "id": "gjFn4x1gAu1NDJajVdw7",
-     "who": "eleven",
-     "n": 1,
-     "t": 65.58029,
-     "len": 1.3853,
-     "loop": false
-    },
-    {
-     "file": "wyrmtooth/bleed",
-     "id": "0T2IWtTp0xkAg2TLEmwJ",
-     "who": "eleven",
-     "n": 2,
-     "t": 67.3156,
-     "len": 1.282,
-     "loop": false
-    },
-    {
-     "file": "wyrmtooth/heavy",
-     "id": "zpEg5VnVYvKpVIBPLeuV",
-     "who": "eleven",
-     "n": 1,
-     "t": 68.94763,
-     "len": 1.2498,
-     "loop": false
-    },
-    {
-     "file": "wyrmtooth/heavy",
-     "id": "SToUgckeDxWNu0LVmlyt",
-     "who": "eleven",
-     "n": 2,
-     "t": 70.54744,
-     "len": 1.1774,
-     "loop": false
-    },
-    {
-     "file": "bloodmoon/drain",
-     "id": "A4P6YwdVHGDTCnue4r6m",
-     "who": "eleven",
-     "n": 1,
-     "t": 72.07488,
-     "len": 1.2183,
-     "loop": false
-    },
-    {
-     "file": "bloodmoon/drain",
-     "id": "RneSuCvEuqqcV0Q1KXoe",
-     "who": "eleven",
-     "n": 2,
-     "t": 73.64321,
-     "len": 1.0776,
-     "loop": false
-    },
-    {
-     "file": "bloodmoon/heavy",
-     "id": "bJa36SyYiygaLd8DPz38",
-     "who": "eleven",
-     "n": 1,
-     "t": 75.07085,
-     "len": 1.357,
-     "loop": false
-    },
-    {
-     "file": "bloodmoon/heavy",
-     "id": "TDLKL0QfERJfmdV8nkn7",
-     "who": "eleven",
-     "n": 2,
-     "t": 76.7779,
-     "len": 1.4669,
      "loop": false
     },
     {
@@ -43926,7 +44120,7 @@
      "id": "rJVM7mqDhD2IPdgxVjSH",
      "who": "eleven",
      "n": 1,
-     "t": 78.59475,
+     "t": 40.2424,
      "len": 1.1901,
      "loop": false
     },
@@ -43935,7 +44129,7 @@
      "id": "tDK8Abwj6oYCrKQq1uGw",
      "who": "eleven",
      "n": 2,
-     "t": 80.13481,
+     "t": 41.78246,
      "len": 1.1853,
      "loop": false
     },
@@ -43944,7 +44138,7 @@
      "id": "jyRFXbWJJtDiQoJlNKit",
      "who": "eleven",
      "n": 1,
-     "t": 81.6701,
+     "t": 43.31775,
      "len": 1.215,
      "loop": false
     },
@@ -43953,7 +44147,7 @@
      "id": "YNr7O7GYotXxapuvJ2EU",
      "who": "eleven",
      "n": 2,
-     "t": 83.23508,
+     "t": 44.88273,
      "len": 1.4136,
      "loop": false
     },
@@ -43962,7 +44156,7 @@
      "id": "FLXjzgaqgbNXbkGaRelM",
      "who": "eleven",
      "n": 1,
-     "t": 84.99865,
+     "t": 46.64629,
      "len": 1.276,
      "loop": false
     },
@@ -43971,62 +44165,8 @@
      "id": "xgxn7DTP0Z6qtXyQZlCC",
      "who": "eleven",
      "n": 2,
-     "t": 86.62465,
+     "t": 48.27229,
      "len": 1.3354,
-     "loop": false
-    },
-    {
-     "file": "jestercane/fate",
-     "id": "fLqlybIIDuPrhrYjwCCB",
-     "who": "eleven",
-     "n": 1,
-     "t": 88.31004,
-     "len": 1.3229,
-     "loop": false
-    },
-    {
-     "file": "jestercane/fate",
-     "id": "K2sqcQamV7pRip8Wxg2r",
-     "who": "eleven",
-     "n": 2,
-     "t": 89.98298,
-     "len": 1.2414,
-     "loop": false
-    },
-    {
-     "file": "jestercane/cheese",
-     "id": "4YYyiFuNudGBpIbxgCB2",
-     "who": "eleven",
-     "n": 1,
-     "t": 91.57435,
-     "len": 1.3561,
-     "loop": false
-    },
-    {
-     "file": "jestercane/cheese",
-     "id": "PqjJYulrYnivr2Os2gmP",
-     "who": "eleven",
-     "n": 2,
-     "t": 93.28048,
-     "len": 1.315,
-     "loop": false
-    },
-    {
-     "file": "jestercane/laugh",
-     "id": "aWUiOo7hIONT6ObXCt8G",
-     "who": "eleven",
-     "n": 1,
-     "t": 94.94544,
-     "len": 1.3685,
-     "loop": false
-    },
-    {
-     "file": "jestercane/laugh",
-     "id": "snqixDfVTdmW2A7aUPwa",
-     "who": "eleven",
-     "n": 2,
-     "t": 96.6639,
-     "len": 1.347,
      "loop": false
     },
     {
@@ -44034,7 +44174,7 @@
      "id": "3suSGiyWQe5xOynGG7ZC",
      "who": "eleven",
      "n": 1,
-     "t": 98.36092,
+     "t": 49.95769,
      "len": 1.2656,
      "loop": false
     },
@@ -44043,7 +44183,7 @@
      "id": "Kk3taqSYpVgVbsCfgyjk",
      "who": "eleven",
      "n": 2,
-     "t": 99.97656,
+     "t": 51.57333,
      "len": 1.0925,
      "loop": false
     },
@@ -44052,7 +44192,7 @@
      "id": "L1YEHyoexmUsniGKBU2z",
      "who": "eleven",
      "n": 1,
-     "t": 101.4191,
+     "t": 53.01587,
      "len": 3.4,
      "loop": true
     },
@@ -44061,7 +44201,7 @@
      "id": "Cus5xBd6TGusRaqLvvbi",
      "who": "eleven",
      "n": 1,
-     "t": 105.1691,
+     "t": 56.76587,
      "len": 1.4232,
      "loop": false
     },
@@ -44070,7 +44210,7 @@
      "id": "BRBaIeW8U6Wx4b0z6mpU",
      "who": "eleven",
      "n": 2,
-     "t": 106.94227,
+     "t": 58.53904,
      "len": 1.4061,
      "loop": false
     },
@@ -44079,7 +44219,7 @@
      "id": "TnIskXB6rWv5PdFWinGx",
      "who": "eleven",
      "n": 1,
-     "t": 108.69833,
+     "t": 60.2951,
      "len": 1.4122,
      "loop": false
     },
@@ -44088,7 +44228,7 @@
      "id": "y0GIqmKXInhncMOblOjD",
      "who": "eleven",
      "n": 2,
-     "t": 110.46052,
+     "t": 62.05729,
      "len": 1.4357,
      "loop": false
     },
@@ -44097,7 +44237,7 @@
      "id": "dJXOk9RZVakPdtUh0XDC",
      "who": "eleven",
      "n": 1,
-     "t": 112.24619,
+     "t": 63.84296,
      "len": 1.34,
      "loop": false
     },
@@ -44106,44 +44246,8 @@
      "id": "6XjidF9d0l4LJNmFjK1Y",
      "who": "eleven",
      "n": 2,
-     "t": 113.93617,
+     "t": 65.53294,
      "len": 1.3269,
-     "loop": false
-    },
-    {
-     "file": "pistonlance/steam",
-     "id": "kgAoNcLG6Svh9zYpmSyB",
-     "who": "eleven",
-     "n": 1,
-     "t": 115.61308,
-     "len": 1.2737,
-     "loop": false
-    },
-    {
-     "file": "pistonlance/steam",
-     "id": "EOjP6dcLmyipVaWo9gYD",
-     "who": "eleven",
-     "n": 2,
-     "t": 117.23683,
-     "len": 1.2468,
-     "loop": false
-    },
-    {
-     "file": "pistonlance/fire",
-     "id": "Yu4EQYwPPel7IYPPUpcW",
-     "who": "eleven",
-     "n": 1,
-     "t": 118.83367,
-     "len": 1.2376,
-     "loop": false
-    },
-    {
-     "file": "pistonlance/fire",
-     "id": "2btkcHWL7sa3LcqjDN21",
-     "who": "eleven",
-     "n": 2,
-     "t": 120.42129,
-     "len": 1.3094,
      "loop": false
     },
     {
@@ -44151,7 +44255,7 @@
      "id": "AJ9BNzNAqLg6Kd5o5E75",
      "who": "eleven",
      "n": 1,
-     "t": 122.08065,
+     "t": 67.20985,
      "len": 1.1378,
      "loop": false
     },
@@ -44160,7 +44264,7 @@
      "id": "wggNydLZmIF6DjYNbcKq",
      "who": "eleven",
      "n": 2,
-     "t": 123.56842,
+     "t": 68.69763,
      "len": 1.0737,
      "loop": false
     },
@@ -44169,7 +44273,7 @@
      "id": "3D3ZgRViZ19SpYEAy1vA",
      "who": "eleven",
      "n": 1,
-     "t": 124.99213,
+     "t": 70.12133,
      "len": 1.1912,
      "loop": false
     },
@@ -44178,161 +44282,8 @@
      "id": "0I1mTnrPBJwVQXv1MhM2",
      "who": "eleven",
      "n": 2,
-     "t": 126.53331,
+     "t": 71.66252,
      "len": 1.2818,
-     "loop": false
-    },
-    {
-     "file": "discblade/spin",
-     "id": "JXlsU9XjUB8te0uSrkJ9",
-     "who": "eleven",
-     "n": 1,
-     "t": 128.16513,
-     "len": 1.1481,
-     "loop": false
-    },
-    {
-     "file": "discblade/spin",
-     "id": "CCmfENrMFKcmxyVP457n",
-     "who": "eleven",
-     "n": 2,
-     "t": 129.66319,
-     "len": 1.3405,
-     "loop": false
-    },
-    {
-     "file": "discblade/hover_loop",
-     "id": "pZJci1ybbvWHnPweg0yB",
-     "who": "eleven",
-     "n": 1,
-     "t": 131.35373,
-     "len": 3.4,
-     "loop": true
-    },
-    {
-     "file": "discblade/return",
-     "id": "gCIP6n1cS1Cj9s39R74z",
-     "who": "eleven",
-     "n": 1,
-     "t": 135.10373,
-     "len": 1.1511,
-     "loop": false
-    },
-    {
-     "file": "discblade/return",
-     "id": "XEtqAxkc9O72wpK4LzTF",
-     "who": "eleven",
-     "n": 2,
-     "t": 136.60485,
-     "len": 1.2422,
-     "loop": false
-    },
-    {
-     "file": "bloodbite/stab",
-     "id": "zriPLPRuqgnkivtJegXd",
-     "who": "eleven",
-     "n": 1,
-     "t": 138.19702,
-     "len": 1.0495,
-     "loop": false
-    },
-    {
-     "file": "bloodbite/stab",
-     "id": "oAVj7YrNCWoW0efmqTsb",
-     "who": "eleven",
-     "n": 2,
-     "t": 139.59656,
-     "len": 0.8633,
-     "loop": false
-    },
-    {
-     "file": "bloodbite/bats",
-     "id": "b4txUQFcTz7WW5Z858Lw",
-     "who": "eleven",
-     "n": 1,
-     "t": 140.80985,
-     "len": 1.324,
-     "loop": false
-    },
-    {
-     "file": "bloodbite/bats",
-     "id": "z85mJhq63FKOPuCHnZ5f",
-     "who": "eleven",
-     "n": 2,
-     "t": 142.48381,
-     "len": 1.3577,
-     "loop": false
-    },
-    {
-     "file": "bloodbite/orb",
-     "id": "FAwbeoJ2m99si7mOaCre",
-     "who": "eleven",
-     "n": 1,
-     "t": 144.19148,
-     "len": 1.2467,
-     "loop": false
-    },
-    {
-     "file": "bloodbite/orb",
-     "id": "uqVaXXDyrlaDBVV61GtU",
-     "who": "eleven",
-     "n": 2,
-     "t": 145.78817,
-     "len": 1.2529,
-     "loop": false
-    },
-    {
-     "file": "whisperedge/unseen",
-     "id": "s7Mj1KSobkj8PUOfAgoU",
-     "who": "eleven",
-     "n": 1,
-     "t": 147.3911,
-     "len": 1.1728,
-     "loop": false
-    },
-    {
-     "file": "whisperedge/unseen",
-     "id": "E7iO0KcNvTxBSTJ5s3Cs",
-     "who": "eleven",
-     "n": 2,
-     "t": 148.91392,
-     "len": 1.253,
-     "loop": false
-    },
-    {
-     "file": "whisperedge/blink",
-     "id": "XxFZ8W9ifBufJmKRO3cW",
-     "who": "eleven",
-     "n": 1,
-     "t": 150.5169,
-     "len": 1.1111,
-     "loop": false
-    },
-    {
-     "file": "whisperedge/blink",
-     "id": "dLlkMKlWcjNsbbfWehYt",
-     "who": "eleven",
-     "n": 2,
-     "t": 151.97796,
-     "len": 1.0516,
-     "loop": false
-    },
-    {
-     "file": "whisperedge/whisper",
-     "id": "LAearAfkjxbJvfixPR1P",
-     "who": "eleven",
-     "n": 1,
-     "t": 153.3796,
-     "len": 1.3409,
-     "loop": false
-    },
-    {
-     "file": "whisperedge/whisper",
-     "id": "9PDlvLs3Clw43A3iI6jU",
-     "who": "eleven",
-     "n": 2,
-     "t": 155.07054,
-     "len": 1.4164,
      "loop": false
     },
     {
@@ -44340,7 +44291,7 @@
      "id": "ZdhwDgG73CuyTrHIjZIK",
      "who": "eleven",
      "n": 1,
-     "t": 156.83694,
+     "t": 73.29433,
      "len": 0.9394,
      "loop": false
     },
@@ -44349,7 +44300,7 @@
      "id": "TIJCgYn61tggrpqv9sJK",
      "who": "eleven",
      "n": 2,
-     "t": 158.12631,
+     "t": 74.58371,
      "len": 0.8546,
      "loop": false
     },
@@ -44358,7 +44309,7 @@
      "id": "E9sZ2azuYjdo9Vygpdyb",
      "who": "eleven",
      "n": 1,
-     "t": 159.33096,
+     "t": 75.78835,
      "len": 1.0484,
      "loop": false
     },
@@ -44367,7 +44318,7 @@
      "id": "9nCZ0TalzHe4k1rQYyRc",
      "who": "eleven",
      "n": 2,
-     "t": 160.72935,
+     "t": 77.18675,
      "len": 1.1207,
      "loop": false
     },
@@ -44376,7 +44327,7 @@
      "id": "aPwa1vefy3zPiZ2JbbRV",
      "who": "eleven",
      "n": 1,
-     "t": 162.2001,
+     "t": 78.6575,
      "len": 0.7862,
      "loop": false
     },
@@ -44385,7 +44336,7 @@
      "id": "N4ymAsZENXO7cu7iJuPB",
      "who": "eleven",
      "n": 2,
-     "t": 163.33631,
+     "t": 79.79371,
      "len": 1.1919,
      "loop": false
     },
@@ -44394,7 +44345,7 @@
      "id": "XqOxF8e5Zia3EwAne7Rr",
      "who": "eleven",
      "n": 1,
-     "t": 164.87823,
+     "t": 81.33563,
      "len": 3.4,
      "loop": true
     },
@@ -44403,7 +44354,7 @@
      "id": "fSC08QVf28Nd8kpbuFIv",
      "who": "eleven",
      "n": 1,
-     "t": 168.62823,
+     "t": 85.08563,
      "len": 3.4,
      "loop": true
     },
@@ -44412,7 +44363,7 @@
      "id": "nJgKHRm3g7RNIGljADDX",
      "who": "eleven",
      "n": 1,
-     "t": 172.37823,
+     "t": 88.83563,
      "len": 1.3186,
      "loop": false
     },
@@ -44421,7 +44372,7 @@
      "id": "fj6Fms52nzMaevKTxFxW",
      "who": "eleven",
      "n": 2,
-     "t": 174.04681,
+     "t": 90.50421,
      "len": 1.3276,
      "loop": false
     },
@@ -44430,7 +44381,7 @@
      "id": "EdcCmsZSJPBf6Uh0Shn8",
      "who": "eleven",
      "n": 1,
-     "t": 175.7244,
+     "t": 92.18179,
      "len": 1.2689,
      "loop": false
     },
@@ -44439,7 +44390,7 @@
      "id": "nvPq4ZnOdTjU785JF26n",
      "who": "eleven",
      "n": 2,
-     "t": 177.34327,
+     "t": 93.80067,
      "len": 1.3451,
      "loop": false
     },
@@ -44448,7 +44399,7 @@
      "id": "6kRAlXcNKFG1JCDwwPP3",
      "who": "eleven",
      "n": 1,
-     "t": 179.03835,
+     "t": 95.49575,
      "len": 3.4,
      "loop": true
     },
@@ -44457,7 +44408,7 @@
      "id": "0r3VNMsNfwQKkaHiW7k7",
      "who": "eleven",
      "n": 1,
-     "t": 182.78835,
+     "t": 99.24575,
      "len": 1.2792,
      "loop": false
     },
@@ -44466,62 +44417,8 @@
      "id": "LnoGc9YiIVgFZf18FvCc",
      "who": "eleven",
      "n": 2,
-     "t": 184.4176,
+     "t": 100.875,
      "len": 1.3571,
-     "loop": false
-    },
-    {
-     "file": "razorofdagon/cut",
-     "id": "esqv9c84TubXfbPUt1NX",
-     "who": "eleven",
-     "n": 1,
-     "t": 186.12469,
-     "len": 0.8146,
-     "loop": false
-    },
-    {
-     "file": "razorofdagon/cut",
-     "id": "fqI3ueZiVDbxP4m4Xr3P",
-     "who": "eleven",
-     "n": 2,
-     "t": 187.28933,
-     "len": 1.0354,
-     "loop": false
-    },
-    {
-     "file": "razorofdagon/slay",
-     "id": "gXU9uSjlVgJzI5Z8cfbU",
-     "who": "eleven",
-     "n": 1,
-     "t": 188.67469,
-     "len": 1.1356,
-     "loop": false
-    },
-    {
-     "file": "razorofdagon/slay",
-     "id": "idQ2ThByjMIKsy8jl0pe",
-     "who": "eleven",
-     "n": 2,
-     "t": 190.16031,
-     "len": 1.2181,
-     "loop": false
-    },
-    {
-     "file": "razorofdagon/rend",
-     "id": "puIxDXQeldI93QBgNwZ7",
-     "who": "eleven",
-     "n": 1,
-     "t": 191.72842,
-     "len": 1.2101,
-     "loop": false
-    },
-    {
-     "file": "razorofdagon/rend",
-     "id": "NcIb6cJ2TIaYQWHa8ICR",
-     "who": "eleven",
-     "n": 2,
-     "t": 193.2885,
-     "len": 1.2014,
      "loop": false
     },
     {
@@ -44529,7 +44426,7 @@
      "id": "DPYeJzFDq3gRTCBaPhrQ",
      "who": "eleven",
      "n": 1,
-     "t": 194.83985,
+     "t": 102.58208,
      "len": 1.4251,
      "loop": false
     },
@@ -44538,7 +44435,7 @@
      "id": "z8v2tylaMlSlDmZGF8qQ",
      "who": "eleven",
      "n": 2,
-     "t": 196.61492,
+     "t": 104.35715,
      "len": 1.4006,
      "loop": false
     },
@@ -44547,7 +44444,7 @@
      "id": "Fu27SCBUJ55anqZQ7915",
      "who": "eleven",
      "n": 1,
-     "t": 198.36556,
+     "t": 106.10779,
      "len": 1.3486,
      "loop": false
     },
@@ -44556,7 +44453,7 @@
      "id": "jSrEYO5cLVL8RVa01Xs8",
      "who": "eleven",
      "n": 2,
-     "t": 200.06417,
+     "t": 107.8064,
      "len": 1.3398,
      "loop": false
     },
@@ -44565,7 +44462,7 @@
      "id": "IIPolkTx5lXH4rFyjAMa",
      "who": "eleven",
      "n": 1,
-     "t": 201.754,
+     "t": 109.49623,
      "len": 3.4,
      "loop": true,
      "quiet": 1
@@ -44575,7 +44472,7 @@
      "id": "TxmhR7UK9m8kGVZnm34i",
      "who": "eleven",
      "n": 1,
-     "t": 205.504,
+     "t": 113.24623,
      "len": 1.418,
      "loop": false
     },
@@ -44584,107 +44481,8 @@
      "id": "mq3BtWkikm7fRjcIsNaj",
      "who": "eleven",
      "n": 2,
-     "t": 207.272,
+     "t": 115.01423,
      "len": 1.2673,
-     "loop": false
-    },
-    {
-     "file": "fallenstar/hang_loop",
-     "id": "si955VQ6Kmp6ypd2pOiQ",
-     "who": "eleven",
-     "n": 1,
-     "t": 208.88933,
-     "len": 3.4,
-     "loop": true
-    },
-    {
-     "file": "fallenstar/burst",
-     "id": "hfTZhCgh7eJkDiwHbULL",
-     "who": "eleven",
-     "n": 1,
-     "t": 212.63933,
-     "len": 1.3277,
-     "loop": false
-    },
-    {
-     "file": "fallenstar/burst",
-     "id": "pMC5oI5Crp2FhVfnEQaE",
-     "who": "eleven",
-     "n": 2,
-     "t": 214.31704,
-     "len": 1.3353,
-     "loop": false
-    },
-    {
-     "file": "fallenstar/motes",
-     "id": "4XdHK0B04jwS9z3SQ3yA",
-     "who": "eleven",
-     "n": 1,
-     "t": 216.00231,
-     "len": 1.4387,
-     "loop": false
-    },
-    {
-     "file": "fallenstar/motes",
-     "id": "ZH9mF1Lmebp3hjvzIgBa",
-     "who": "eleven",
-     "n": 2,
-     "t": 217.79104,
-     "len": 1.3805,
-     "loop": false
-    },
-    {
-     "file": "skyforgemaul/arc",
-     "id": "idOSlhrLMg6FmB4A8atQ",
-     "who": "eleven",
-     "n": 1,
-     "t": 219.52154,
-     "len": 1.4739,
-     "loop": false
-    },
-    {
-     "file": "skyforgemaul/arc",
-     "id": "y8eHJOTni0w5e5k6FuRV",
-     "who": "eleven",
-     "n": 2,
-     "t": 221.34542,
-     "len": 1.2773,
-     "loop": false
-    },
-    {
-     "file": "skyforgemaul/strike",
-     "id": "vyt13anPlZtYvsvB5WSW",
-     "who": "eleven",
-     "n": 1,
-     "t": 222.97269,
-     "len": 1.4583,
-     "loop": false
-    },
-    {
-     "file": "skyforgemaul/strike",
-     "id": "P7h76CyJ1tBNxhP2usnY",
-     "who": "eleven",
-     "n": 2,
-     "t": 224.78098,
-     "len": 1.4497,
-     "loop": false
-    },
-    {
-     "file": "skyforgemaul/thunder",
-     "id": "8fTyH39LFzTPgbHkqhGX",
-     "who": "eleven",
-     "n": 1,
-     "t": 226.58067,
-     "len": 1.2036,
-     "loop": false
-    },
-    {
-     "file": "skyforgemaul/thunder",
-     "id": "XflhKrZNOEsOAhsNCAWV",
-     "who": "eleven",
-     "n": 2,
-     "t": 228.13431,
-     "len": 1.3004,
      "loop": false
     },
     {
@@ -44692,7 +44490,7 @@
      "id": "hlMbKEYM3Cu1QUdZNmaX",
      "who": "eleven",
      "n": 1,
-     "t": 229.78469,
+     "t": 116.63156,
      "len": 1.0303,
      "loop": false
     },
@@ -44701,7 +44499,7 @@
      "id": "p6PKHHDN9kv2b5RPHal2",
      "who": "eleven",
      "n": 2,
-     "t": 231.16502,
+     "t": 118.0119,
      "len": 1.1332,
      "loop": false
     },
@@ -44710,7 +44508,7 @@
      "id": "Gbdk0IsiPSg8g3hjsp0O",
      "who": "eleven",
      "n": 1,
-     "t": 232.64825,
+     "t": 119.49513,
      "len": 1.2358,
      "loop": false
     },
@@ -44719,7 +44517,7 @@
      "id": "q0ZBkQEWsrfgZmed2B2r",
      "who": "eleven",
      "n": 2,
-     "t": 234.23402,
+     "t": 121.0809,
      "len": 1.1848,
      "loop": false
     },
@@ -44728,7 +44526,7 @@
      "id": "rmzChpwnbnbbsJqz4etL",
      "who": "eleven",
      "n": 1,
-     "t": 235.76879,
+     "t": 122.61567,
      "len": 3.4,
      "loop": true
     },
@@ -44737,7 +44535,7 @@
      "id": "2pzK7hO6kVO8TJKHoQxo",
      "who": "eleven",
      "n": 1,
-     "t": 239.51879,
+     "t": 126.36567,
      "len": 1.3552,
      "loop": false
     },
@@ -44746,7 +44544,7 @@
      "id": "eu885qnSl8ziq3pHBuEu",
      "who": "eleven",
      "n": 2,
-     "t": 241.224,
+     "t": 128.07088,
      "len": 1.3356,
      "loop": false
     },
@@ -44755,7 +44553,7 @@
      "id": "lv73GqbtzEKwqT1wn9xn",
      "who": "eleven",
      "n": 1,
-     "t": 242.90958,
+     "t": 129.75646,
      "len": 1.392,
      "loop": false
     },
@@ -44764,197 +44562,8 @@
      "id": "rnez4cl2nWeGo1cif1VB",
      "who": "eleven",
      "n": 2,
-     "t": 244.65158,
+     "t": 131.49846,
      "len": 1.389,
-     "loop": false
-    },
-    {
-     "file": "tusk/knock",
-     "id": "KaF94vzYaI6cQeNhtVTs",
-     "who": "eleven",
-     "n": 1,
-     "t": 246.39058,
-     "len": 0.8945,
-     "loop": false
-    },
-    {
-     "file": "tusk/knock",
-     "id": "MYd4ZMGiv7uUoZ4Uw5NZ",
-     "who": "eleven",
-     "n": 2,
-     "t": 247.63512,
-     "len": 0.8177,
-     "loop": false
-    },
-    {
-     "file": "tusk/stampede",
-     "id": "iFzOewQnpLWfmmAkkswM",
-     "who": "eleven",
-     "n": 1,
-     "t": 248.80283,
-     "len": 1.1431,
-     "loop": false
-    },
-    {
-     "file": "tusk/stampede",
-     "id": "73FnS6tHz48vhVfecYtR",
-     "who": "eleven",
-     "n": 2,
-     "t": 250.29594,
-     "len": 1.2427,
-     "loop": false
-    },
-    {
-     "file": "hagravenfetish/curse",
-     "id": "6Wbj7d3MJuEjN16b8cZ1",
-     "who": "eleven",
-     "n": 1,
-     "t": 251.88862,
-     "len": 1.0243,
-     "loop": false
-    },
-    {
-     "file": "hagravenfetish/curse",
-     "id": "6y2KWFf0Xq3p1X3D3EKY",
-     "who": "eleven",
-     "n": 2,
-     "t": 253.2629,
-     "len": 1.2237,
-     "loop": false
-    },
-    {
-     "file": "hagravenfetish/screech",
-     "id": "1NyYfGcGsV6KDZf1ourA",
-     "who": "eleven",
-     "n": 1,
-     "t": 254.83662,
-     "len": 1.4128,
-     "loop": false
-    },
-    {
-     "file": "hagravenfetish/screech",
-     "id": "2jmda0FQKtzhDd9knBTt",
-     "who": "eleven",
-     "n": 2,
-     "t": 256.59942,
-     "len": 1.3564,
-     "loop": false
-    },
-    {
-     "file": "soulcairnlantern/thread",
-     "id": "lsom9Ecp3BXlhPchIbmU",
-     "who": "eleven",
-     "n": 1,
-     "t": 258.30583,
-     "len": 1.2786,
-     "loop": false
-    },
-    {
-     "file": "soulcairnlantern/thread",
-     "id": "5KQSsBWTP4Aktry4ni0P",
-     "who": "eleven",
-     "n": 2,
-     "t": 259.93444,
-     "len": 1.3021,
-     "loop": false
-    },
-    {
-     "file": "soulcairnlantern/rift",
-     "id": "4QeRWIV3q5eqDScVPgp2",
-     "who": "eleven",
-     "n": 1,
-     "t": 261.58656,
-     "len": 1.2812,
-     "loop": false
-    },
-    {
-     "file": "soulcairnlantern/rift",
-     "id": "eSX8tLcnltvZhimDb4cM",
-     "who": "eleven",
-     "n": 2,
-     "t": 263.21781,
-     "len": 1.3639,
-     "loop": false
-    },
-    {
-     "file": "stalhrim/freeze",
-     "id": "D3xEefuYZLiP0AQUa3EP",
-     "who": "eleven",
-     "n": 1,
-     "t": 264.93167,
-     "len": 0.8274,
-     "loop": false
-    },
-    {
-     "file": "stalhrim/freeze",
-     "id": "7y20vfV4Rxh19MX88xyJ",
-     "who": "eleven",
-     "n": 2,
-     "t": 266.10908,
-     "len": 1.0923,
-     "loop": false
-    },
-    {
-     "file": "stalhrim/shatter",
-     "id": "OIsBzaRrIbpcVmNNQklo",
-     "who": "eleven",
-     "n": 1,
-     "t": 267.55142,
-     "len": 1.0568,
-     "loop": false
-    },
-    {
-     "file": "stalhrim/shatter",
-     "id": "o75gaYK12INEgrOwRHe4",
-     "who": "eleven",
-     "n": 2,
-     "t": 268.95819,
-     "len": 1.3632,
-     "loop": false
-    },
-    {
-     "file": "stalhrim/cleave",
-     "id": "qFUWhxWjHilwcTIxmkzn",
-     "who": "eleven",
-     "n": 1,
-     "t": 270.6714,
-     "len": 1.4203,
-     "loop": false
-    },
-    {
-     "file": "stalhrim/cleave",
-     "id": "Ksr2zL4uYd82oHW2Vpu5",
-     "who": "eleven",
-     "n": 2,
-     "t": 272.44169,
-     "len": 1.3882,
-     "loop": false
-    },
-    {
-     "file": "daedraheart/beat_loop",
-     "id": "ep0uXC8SqCzDDiJ3zBxJ",
-     "who": "eleven",
-     "n": 1,
-     "t": 274.17987,
-     "len": 3.4,
-     "loop": true
-    },
-    {
-     "file": "daedraheart/magma",
-     "id": "wHOq89tzee7aa18Hq7kT",
-     "who": "eleven",
-     "n": 1,
-     "t": 277.92987,
-     "len": 1.4186,
-     "loop": false
-    },
-    {
-     "file": "daedraheart/magma",
-     "id": "fj8Z3CRG2vzS7ucq5mZC",
-     "who": "eleven",
-     "n": 2,
-     "t": 279.69848,
-     "len": 1.2511,
      "loop": false
     },
     {
@@ -44962,7 +44571,7 @@
      "id": "gwpDf5Ib2Di5c5mDx3OE",
      "who": "eleven",
      "n": 1,
-     "t": 281.29958,
+     "t": 133.23746,
      "len": 1.1986,
      "loop": false
     },
@@ -44971,7 +44580,7 @@
      "id": "zHRWv6gT7nccX0WOrkSe",
      "who": "eleven",
      "n": 2,
-     "t": 282.84817,
+     "t": 134.78604,
      "len": 0.9823,
      "loop": false
     },
@@ -44980,7 +44589,7 @@
      "id": "ziwGHrHSJ0wphxhNnTbd",
      "who": "eleven",
      "n": 1,
-     "t": 284.18044,
+     "t": 136.11831,
      "len": 1.1849,
      "loop": false
     },
@@ -44989,7 +44598,7 @@
      "id": "jLk4q3JHgcP2PAduGKBe",
      "who": "eleven",
      "n": 2,
-     "t": 285.71529,
+     "t": 137.65317,
      "len": 1.2728,
      "loop": false
     },
@@ -44998,7 +44607,7 @@
      "id": "R0kWYOSxnaIeiDmpeBqA",
      "who": "eleven",
      "n": 1,
-     "t": 287.3381,
+     "t": 139.27598,
      "len": 1.0023,
      "loop": false
     },
@@ -45007,7 +44616,7 @@
      "id": "V0EH8oYFFiGIYKSMbKoa",
      "who": "eleven",
      "n": 2,
-     "t": 288.69037,
+     "t": 140.62825,
      "len": 1.1106,
      "loop": false
     }
