@@ -1377,7 +1377,7 @@
    "sys": "world",
    "t": "The mod's own sounds in the game",
    "st": "building",
-   "what": "Your Sounds tab, finalized Dec 2, is in the game files: only the takes you marked Use (634 takes of 408 sounds), each cut, looped and levelled exactly as you heard it in its preview; several takes of one sound play in turn; mono in the world (they move with what makes them, fading with distance), stereo for the menus and the HUD; loops crossfade round with no seam. 160 already play at their moments: the night and round sounds, the 10-second countdown and its last second, a style callout, the four special nights' openings and beds, each boss's, mini-boss's and word-dragon's arrival, the footsteps by kind of the dead (walkers, runners, skeletons, rag draugr, the hound, the brutes, the ash spawn, the Hunger - on our own bodies), the slide and a hard landing, the weapons' held hums and the class weapons put away, the dead's hits, deaths, swings, screams and bursts, every boss and champion move, the altar and its trials (the red beam the dead come down, a trial done, failed, the souls, Hold the Light's hum and slip, the seals), the Tablet's roll, the flasks, and the weapons' draws, swings, heavies and hits (the class weapons, the relics, the wonders and the Tablet weapons whose powers already had a moment) - your new takes replace the Skyrim sounds you picked there in November (your pick). Still to be given their moments (248 - next builds): the HUD's other cues, the menu, the elements and the class spells, the summons, the brews (with the drink), the limbs and the crawl (with the limbs), the class weapons' ultimates, the rest of the wonder and Tablet weapons' powers, the shouts and the world. Skyrim's own sounds that aren't the mod's are untouched.",
+   "what": "Your Sounds tab, finalized Dec 2, is in the game files: only the takes you marked Use (610 takes of 400 sounds), each cut, looped and levelled exactly as you heard it in its preview; several takes of one sound play in turn; mono in the world (they move with what makes them, fading with distance), stereo for the menus and the HUD; loops crossfade round with no seam. 152 already play at their moments: the night and round sounds, the 10-second countdown and its last second, a style callout, the four special nights' openings and beds, each boss's, mini-boss's and word-dragon's arrival, the slide and a hard landing, the weapons' held hums and the class weapons put away, the dead's hits, deaths, swings, screams and bursts, every boss and champion move, the altar and its trials (the red beam the dead come down, a trial done, failed, the souls, Hold the Light's hum and slip, the seals), the Tablet's roll, the flasks, and the weapons' draws, swings, heavies and hits (the class weapons, the relics, the wonders and the Tablet weapons whose powers already had a moment) - your new takes replace the Skyrim sounds you picked there in November (your pick). Still to be given their moments (248 - next builds): the HUD's other cues, the menu, the elements and the class spells, the summons, the brews (with the drink), the limbs and the crawl (with the limbs), the class weapons' ultimates, the rest of the wonder and Tablet weapons' powers, the shouts and the world. Your eight footstep sounds are left out (your pick, Dec 2): every kind of the dead is a requirement mod's body and walks with that mod's own footsteps. Skyrim's own sounds that aren't the mod's are untouched.",
    "how": "Play a night: listen for the dead's hits and deaths, the beam, a trial done or failed, a boss's moves, a weapon drawn, swung and landing.",
    "look": "Every sound at its moment, in turn where it has several takes, no hard cuts, nothing piling up.",
    "note": "\"I also finalized the sound workshop tab so build that\"",
@@ -3508,6 +3508,14 @@
   },
   {
    "when": "2026-12-02",
+   "sys": "world",
+   "q": "Your footsteps for the dead from the requirement mods: layer, replace theirs everywhere, or keep theirs?",
+   "pick": "Keep their own footsteps - delete all eight of mine (every kind is a requirement mod's body)",
+   "where": "chat",
+   "done": "Left out of the game."
+  },
+  {
+   "when": "2026-12-02",
    "sys": "altars",
    "q": "Bottle toss and glass break sounds: spend about 10 credits?",
    "pick": "Yes",
@@ -3516,11 +3524,11 @@
   }
  ],
  "latest": {
-  "build": "38f084b",
+  "build": "d505a98",
   "when": "Dec 2, early morning",
   "title": "Your Sounds tab in the game; trials can be failed",
   "changes": [
-   "Your finalized Sounds tab: 634 Use takes of 408 sounds in the game files, levelled as previewed, several takes played in turn; 160 already at their moments (the nights and the countdown, the special nights, the dead and their footsteps by kind, every boss's arrival and moves, the altar and trials, the Tablet, the flasks, the slide and landings, the weapons and their held hums). The rest get their moments next.",
+   "Your finalized Sounds tab: 610 Use takes of 400 sounds in the game files, levelled as previewed, several takes played in turn; 152 already at their moments (the nights and the countdown, the special nights, the dead, every boss's arrival and moves, the altar and trials, the Tablet, the flasks, the slide and landings, the weapons and their held hums). The rest get their moments next.",
    "Your new takes replace the Skyrim sounds you picked for the weapons and abilities in November.",
    "Trials can be failed, each its own way; a failure resets it and the altar stays dark until the next night.",
    "New in the Sounds tab (Brews): the bottle toss and the glass break - 3 takes each to mark."
@@ -3556,6 +3564,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "d505a98",
+   "when": "2026-12-02 01:21",
+   "what": "Sounds: his eight footstep sounds left out - every kind of the dead walks on a requirement mod's body with its own footsteps (his pick); 152 of 400 sounds at their moments"
+  },
   {
    "sha": "38f084b",
    "when": "2026-12-02 01:04",
@@ -22684,7 +22697,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "38f084b",
+ "checked": "d505a98",
  "tablooks": {
   "fushammer": [
    {
@@ -38257,14 +38270,6 @@
   "04_Special_Nights/champions_ambience_loop": true,
   "04_Special_Nights/bloodfog_start": true,
   "04_Special_Nights/bloodfog_ambience_loop": true,
-  "05_The_Dead/step_walker": true,
-  "05_The_Dead/step_runner": true,
-  "05_The_Dead/step_skeleton": true,
-  "05_The_Dead/step_draugr": true,
-  "05_The_Dead/step_hound": true,
-  "05_The_Dead/step_brute": true,
-  "05_The_Dead/step_ashspawn": true,
-  "05_The_Dead/step_hunger": true,
   "05_The_Dead/swing_claw": true,
   "05_The_Dead/flesh_hit": true,
   "05_The_Dead/flesh_death": true,
@@ -38617,7 +38622,15 @@
   "21_World/glider_loop": false,
   "21_World/glider_close": false,
   "21_World/wait_clock": false,
-  "21_World/save_game": false
+  "21_World/save_game": false,
+  "05_The_Dead/step_walker": "skip",
+  "05_The_Dead/step_runner": "skip",
+  "05_The_Dead/step_skeleton": "skip",
+  "05_The_Dead/step_draugr": "skip",
+  "05_The_Dead/step_hound": "skip",
+  "05_The_Dead/step_brute": "skip",
+  "05_The_Dead/step_ashspawn": "skip",
+  "05_The_Dead/step_hunger": "skip"
  },
  "sfxprev": {
   "01_UI_and_HUD": {
