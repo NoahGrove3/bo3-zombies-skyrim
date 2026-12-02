@@ -65,6 +65,13 @@
     "note": "is there is supposed to be a nw testers kit page on the workshop I cant see it.",
     "choice": "",
     "done": "The Tester's Kit page is in the game (cast the kit), not the workshop; it's on your PC since the Nov 30 install. Also: Lil' Atronach, Spriggan's Heartroot and the Ward-Shield (cut Nov 30) taken out of the Sounds tab too."
+   },
+   {
+    "when": "2026-12-01 22:43",
+    "where": "chat",
+    "note": "12, 13 & 16 audio clips are cut off and VERY short ... when you install the final sound changes ... timed to line up ... no hard cuts or intense overlapping ... fade in and out and have the correct volume ... only the 2 shouts ... weapons that arent in the game anymore like the wandering star wand.",
+    "choice": "",
+    "done": "Found it: in Elements, Class Weapons and Flasks the player lined the takes up by the wrong mark and played each late, cutting its start and end - fixed. Shouts: only Tiny Terrors and Dragon's Updraft. The Tablet weapons listed are now exactly the 13 the game rolls (the Wandering Star and the Silver Reaping Scythe out). The ultimate-meter sound is now the shout-charged sound. How sounds go in the game (on time, faded, no pile-ups, right volume) is written in the Sounds tab and Systems > The world."
    }
   ]
  },

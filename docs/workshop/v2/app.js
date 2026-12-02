@@ -1417,7 +1417,7 @@ async function sfxBuf(fid) {
     const ab = await r.arrayBuffer();
     const b = await SFX.ctx.decodeAudioData(ab);
     // (the sprite starts with one click: every take is counted from it, so the mp3's own delay can't shift them)
-    const d = b.getChannelData(0), n = Math.min(d.length, Math.round(b.sampleRate * 0.6)); let k = 0, m = 0;
+    const d = b.getChannelData(0), n = Math.min(d.length, Math.round(b.sampleRate * 0.3)); let k = 0, m = 0;   // (Dec 1: was 0.6 s - where a folder's first take begins loud at 0.45 s it was taken for the click, and every take in it played late and cut off: Elements, Class Weapons, Flasks)
     for (let i = 0; i < n; i++) { const v = Math.abs(d[i]); if (v > m) { m = v; k = i; } }
     SFX.marks[fid] = k / b.sampleRate; return b;
   })();
@@ -1508,7 +1508,7 @@ function drawSounds() {
   const takesOf = (f, i) => ((P[f.id] || {}).takes || []).filter(t => t.file === i.file);
   let show = 'all';
   try { show = localStorage.getItem('sfxshow') || 'all'; } catch (e) { }
-  const state = (f, i) => { const ts = takesOf(f, i), v = ts.map(t => mark(f, i, t).v); return v.includes('redo') ? 'redo' : v.every(x => x) ? 'done' : 'open'; };
+  const state = (f, i) => { const ts = takesOf(f, i), v = ts.map(t => mark(f, i, t).v); return !ts.length ? 'open' : v.includes('redo') ? 'redo' : v.every(x => x) ? 'done' : 'open'; };
   el.innerHTML = `<h2 class="sec">Sounds</h2>
 <p class="lead">Every sound the mod needs, each take ready to hear: ${S.count} sounds, ${S.folders.reduce((a, f) => a + f.items.reduce((b, i) => b + takesOf(f, i).length, 0), 0)} takes - yours and the ElevenLabs ones made for the rest. Mark each take <b>Use</b> or <b>Redo</b>. None of them goes in the game until you've marked it Use.</p>
 <div class="latest"><span class="lbl">What's been done to each take</span><ul>
@@ -1517,6 +1517,11 @@ function drawSounds() {
 <li><b>Levelled</b>: menus and the HUD quieter, ambience and loops quieter still, everything else at one punchy level, so no take is louder than it should be.</li>
 <li>Where a sound has several takes, the game picks one at random each time: mark Use on every take you're happy with.</li>
 <li>Skyrim's own sounds that aren't part of the mod stay as they are.</li></ul></div>
+<div class="latest"><span class="lbl">How they'll go in the game (your note)</span><ul>
+<li><b>On time</b>: each sound starts on the moment its action happens - a swing on the swing, a hit on the hit, a cast on the release, a landing as the feet touch - not when the button is pressed.</li>
+<li><b>No hard cuts</b>: every sound fades in and out; a loop fades up when it starts and down when it stops, and one loop crossfades into the next.</li>
+<li><b>No pile-ups</b>: many hits in the same moment play one sound, the same sound never stacks more than a few at once, and the quiet ones duck a little under the big ones.</li>
+<li><b>The right volume</b>: each by what it's doing - the menus and HUD soft, the ambience under everything, the big moments loudest - fading with distance in the world, and under the mod's volume settings.</li></ul></div>
 <div class="stats" id="sfxstats"></div>
 <div class="chips" id="sfxshow" role="group" aria-label="Show">${[['all', 'All'], ['open', 'Not decided'], ['redo', 'Redo'], ['done', 'Decided']].map(([k, n]) => `<button class="chip" data-show="${k}" aria-pressed="${k === show}">${n}</button>`).join('')}</div>
 <div id="sfxlist"></div>`;
@@ -1537,7 +1542,7 @@ ${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placehol
       return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="meta">${esc(f.name)} - ${fu} of ${ft} takes marked Use. ${esc(f.about)}</span></summary><div class="body">${its.map(i => `<div class="item sfx ${state(f, i)}">
 <div class="ttl"><code>${esc(i.file)}</code>${i.loop ? '<span class="pill st-ready">Loop</span>' : ''}${takesOf(f, i).length > 1 ? `<button class="btn sm" data-allk="${esc(sid(f, i))}">Use all takes</button>` : ''}</div>
 <p class="muted" style="margin:4px 0">${esc(i.what)}</p>
-<div class="sfxtakes">${takesOf(f, i).map(t => takeRow(f, i, t)).join('')}</div>
+<div class="sfxtakes">${takesOf(f, i).map(t => takeRow(f, i, t)).join('') || '<p class="muted" style="margin:0">New takes being made - they\'ll be here to hear.</p>'}</div>
 <details class="pr"><summary>Prompt</summary><p class="sfxp">${esc(i.prompt)}</p></details></div>`).join('')}</div></details>`;
     }).join('');
     $('#sfxlist').innerHTML = html || '<p class="muted">Nothing here.</p>';

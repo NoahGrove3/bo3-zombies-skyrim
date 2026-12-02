@@ -188,7 +188,8 @@ s('hitmarker', 'The hit marker (a hit on one of the dead)', 'Game hit-marker sou
 s('headshot', 'A head hit', 'Game headshot confirm: a sharp bony crack with a bright metallic ping, very satisfying and short.', 0.4, tail=CLEAN, takes=2)
 s('kill_confirm', 'A kill (under the body\'s own sound)', 'Game kill-confirm: a deep punchy thump with a short low ring, felt more than heard.', 0.4, tail=CLEAN)
 s('style_tag', 'A style callout pops (multi-kill and the like)', UIP + 'A punchy ember-flare whoosh and a bright stone clang. Short and rewarding.', 0.7, tail=CLEAN)
-s('ultimate_ready', 'The ultimate\'s meter is full', 'Power ready: a deep surging swell into a bright resonant chime and a heavy heartbeat thump.', 1.5, tail=STING, add=(WONDER,))
+# (Dec 1 night: "This should be the shout fully charge sound not the ultimate meter since we don't have ultimate bars anymore")
+s('shout_ready', 'A shout fully charged (ready to use again)', 'Thu\'um ready: a low rising draconic rumble swelling into a short resonant ancient horn note and a soft breath of wind.', 1.5, tail=STING, add=(EPIC,))
 s('tier_up', 'A weapon climbs a tier (Tier I, II, III, Ascended)', 'Weapon upgrade: a heavy forge anvil strike, a magical rising shimmer and a deep resonant boom.', 2.0, tail=STING, add=(MAGIC, PUNCH))
 s('level_up', 'Your level rises', 'Level up: a warm rising magical swell with a bright ringing finish.', 2.0, tail=STING, add=(MAGIC, EPIC))
 s('perk_used', 'A perk used (its key)', UIP + 'A sharp magical activation: quick rising whoosh into a firm resonant pulse.', 0.8, tail=CLEAN)
@@ -470,10 +471,14 @@ BIG = {'fusrodah', 'strike', 'stampede', 'ring', 'rift', 'storm', 'fire', 'magma
 # (Noah, Dec 1: "there are sound effects for old build stuff that aren't in the game anymore or they just never got made") the Tablet
 # weapons the game doesn't have: the seven taken out (the two claws until our claws moveset, and the five he cut) and the thirteen
 # suggested that he didn't pick - kept below for if they come back, left out of the list
-NOT_IN_GAME = {'stormtalons', 'cinderclaws', 'talons', 'riverstone', 'bonereaper', 'wyrmtooth', 'bloodmoon',
-               'jestercane', 'pistonlance', 'discblade', 'bloodbite', 'whisperedge', 'razorofdagon', 'fallenstar', 'skyforgemaul', 'tusk',
-               'hagravenfetish', 'soulcairnlantern', 'stalhrim', 'daedraheart',
-               'lilatronach', 'heartroot', 'wardshield'}   # (and the three he cut on Nov 30: Lil' Atronach, Spriggan's Heartroot, the Ward-Shield)
+# (Dec 1 night: "there are also weapons that arent in the game anymore like the wandering star wand") so the list never drifts from the
+# game again: the Tablet weapons in it are exactly the ones the game rolls - the pool flag in src/Generated.h's kTabletWeapons (by its
+# own id; the left side here is this list's name for it); every other one is kept below for if it comes back, but left out
+import re as _re
+_GAME_ID = {'voiceofmountain': 'fushammer', 'rimewick': 'lanternwick', 'chaurusfang': 'chaurus', 'maceofbound': 'bound', 'gianttoe': 'giantclub',
+            'lilatronach': 'atronach', 'heartroot': 'spriggan'}
+_POOL = {m.group(1) for m in _re.finditer(r'TabletWeapon\{ "([a-z_]+)", "[^"]*", [a-z]+, \d+, \d+, \d+, true', (ROOT / 'src' / 'Generated.h').read_text())}
+def NOT_IN_GAME_(t): return _GAME_ID.get(t, t) not in _POOL
 folder('19_Tablet_Weapons', 'Tablet weapons', 'Every weapon the Tablet gives: its special sound(s), in its own folder.', lay=(NORDIC, MAGIC, PUNCH))
 for t, nm, lst in [
         ('stormtalons', 'Stormtalons', [('proc', 'every 3rd hit chains lightning', 'glass claws slashing then lightning chaining to two more with sharp zaps'), ('heavy', 'heavy stuns', 'a heavy claw strike with a stunning electric crack')]),
@@ -514,7 +519,7 @@ for t, nm, lst in [
         ('stalhrim', 'Stalhrim Shatter Axe', [('freeze', 'hits freeze', 'an axe hit freezing a body with crackling ice'), ('shatter', 'a frozen one shatters', 'a frozen body shattering into ice chunks'), ('cleave', 'heavy: a freezing cleave', 'a freezing cleave: an ice wave cracking in a cone')]),
         ('daedraheart', 'Daedra Heart Flail', [('beat_loop', 'the heart still beats', 'a slow heavy wet heartbeat'), ('magma', 'heavy: a crack of magma runs ahead', 'the ground cracking open with flowing magma: rock splitting and lava hissing')]),
         ('wardshield', 'Dragonguard Ward-Shield', [('block', 'blocking', 'a heavy shield blocking a hit with a holy ward shimmer'), ('charge', 'heavy: a shield charge', 'a shield charge slamming through bodies: heavy thuds and a holy blast'), ('break', 'it breaks', 'a shield shattering: wood splintering and metal cracking')])]:
-    if t in NOT_IN_GAME: continue
+    if NOT_IN_GAME_(t): continue
     for f, what, d in lst:
         lp = f.endswith('_loop')
         tl = LOOPN if lp else DRY
@@ -523,7 +528,7 @@ for t, nm, lst in [
         s(f'{t}/{f}', f'{nm}: {what}', f'Weapon sound: {d}.', 4 if lp else 1.5, tail=tl, loop=lp, infl=0.4 if lp else 0.5, takes=1 if lp else 2, lay=((NORDIC, MAGIC) if lp else None), add=((WONDER,) if f in BIG else ()))
 
 # ======================================================================================== shouts
-folder('20_Shouts', 'Thu\'um (shouts)', 'Each altar\'s shout: its force (the words themselves are voice, not here).', lay=(EPIC, MAGIC, PUNCH))
+folder('20_Shouts', 'Thu\'um (shouts)', 'The two shouts in the game - Tiny Terrors (Solitude) and Dragon\'s Updraft (Whiterun): their force (the words themselves are voice, not here).', lay=(EPIC, MAGIC, PUNCH))
 for sh, nm, d in [('skyforge_volley', 'Skyforge Volley', 'a fan of spectral blades flying out and pinning: many metallic whooshes and thuds'),
                   ('thunder_lash', 'Thunder Lash', 'lightning striking several targets in sequence with thunder'),
                   ('raise_fallen', 'Raise the Fallen', 'the dead rising to fight: bones cracking and a dark surge'),
@@ -536,6 +541,7 @@ for sh, nm, d in [('skyforge_volley', 'Skyforge Volley', 'a fan of spectral blad
                   ('arcane_singularity', 'Arcane Singularity', 'a vortex pulling everything in then detonating'),
                   ('tiny_terrors', 'Tiny Terrors', 'the dead shrinking to knee height: a comical descending warble and a pop'),
                   ('dragons_updraft', "Dragon's Updraft", 'a powerful updraft launching the shouter into the air: a rushing upward wind')]:
+    if sh not in ('tiny_terrors', 'dragons_updraft'): continue   # (Dec 1 night: "we only have the 2 shouts right now" - the rest kept here for later)
     s(sh, f'{nm}', f'Dragon shout power (no voice): a concussive force blast, then {d}. Big.', 3)
 
 folder('21_World', 'The world', 'Other sounds in the world.', lay=(NORDIC,))

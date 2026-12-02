@@ -1351,6 +1351,17 @@
    "since": "f88dc6b"
   },
   {
+   "id": "snd_ingame",
+   "sys": "world",
+   "t": "The mod's own sounds in the game",
+   "st": "idea",
+   "what": "Your notes (Dec 1): the takes you mark Use in the Sounds tab go in the game - and only those; Skyrim's own sounds that aren't the mod's stay. Each timed to its action (on the swing, the hit, the release, the landing), faded in and out with no hard cuts, loops crossfading, no pile-ups of the same sound, and each at the volume for what it's doing, fading with distance and under the mod's volume settings. Waiting on your Use marks and the redos.",
+   "how": "",
+   "look": "",
+   "note": "\"make sure when you install the final sound changes that they are timed to line up properly ... no hard cuts or intense overlapping ... fade in and out and have the correct volume\"",
+   "since": ""
+  },
+  {
    "id": "cb_limbs",
    "sys": "combat",
    "t": "Limbs coming off the dead",
@@ -3400,7 +3411,7 @@
    "tab": "sounds",
    "where": "Sounds",
    "what": "Every sound, take by take",
-   "about": "709 takes of 435 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have."
+   "about": "692 takes of 422 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have."
   },
   {
    "tab": "weapons",
@@ -7892,6 +7903,13 @@
      "note": "is there is supposed to be a nw testers kit page on the workshop I cant see it.",
      "choice": "",
      "done": "The Tester's Kit page is in the game (cast the kit), not the workshop; it's on your PC since the Nov 30 install. Also: Lil' Atronach, Spriggan's Heartroot and the Ward-Shield (cut Nov 30) taken out of the Sounds tab too."
+    },
+    {
+     "when": "2026-12-01 22:43",
+     "where": "chat",
+     "note": "12, 13 & 16 audio clips are cut off and VERY short ... when you install the final sound changes ... timed to line up ... no hard cuts or intense overlapping ... fade in and out and have the correct volume ... only the 2 shouts ... weapons that arent in the game anymore like the wandering star wand.",
+     "choice": "",
+     "done": "Found it: in Elements, Class Weapons and Flasks the player lined the takes up by the wrong mark and played each late, cutting its start and end - fixed. Shouts: only Tiny Terrors and Dragon's Updraft. The Tablet weapons listed are now exactly the 13 the game rolls (the Wandering Star and the Silver Reaping Scythe out). The ultimate-meter sound is now the shout-charged sound. How sounds go in the game (on time, faded, no pile-ups, right volume) is written in the Sounds tab and Systems > The world."
     }
    ]
   },
@@ -34045,9 +34063,9 @@
       "takes": 1
      },
      {
-      "file": "ultimate_ready",
-      "what": "The ultimate's meter is full",
-      "prompt": "Power ready: a deep surging swell into a bright resonant chime and a heavy heartbeat thump. An otherworldly rising whine and buzzing hum into a heavy discharge. Cinematic, short natural tail, no melody, no voices.",
+      "file": "shout_ready",
+      "what": "A shout fully charged (ready to use again)",
+      "prompt": "Thu'um ready: a low rising draconic rumble swelling into a short resonant ancient horn note and a soft breath of wind. Nordic war drums, an ancient horn, dragon-shout force. Cinematic, short natural tail, no melody, no voices.",
       "secs": 1.5,
       "loop": false,
       "infl": 0.5,
@@ -37624,24 +37642,6 @@
       "takes": 2
      },
      {
-      "file": "wanderstar/star_cast",
-      "what": "The Wandering Star: a gold star every 0.5 s",
-      "prompt": "Weapon sound: a small golden star cast from a wand with a bright chime. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 1.5,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 2
-     },
-     {
-      "file": "wanderstar/star_bounce",
-      "what": "The Wandering Star: the star bounces between the dead",
-      "prompt": "Weapon sound: a golden star pinging between targets: bright bouncing chimes. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 1.5,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 2
-     },
-     {
       "file": "frostmourn/slow",
       "what": "Frostmourn Rapier: thrusts slow the dead",
       "prompt": "Weapon sound: a rapier thrust with a chilling frost hiss. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
@@ -37654,15 +37654,6 @@
       "file": "frostmourn/heavy",
       "what": "Frostmourn Rapier: heavy freezes a ring",
       "prompt": "Weapon sound: a ring of ice freezing outward around the wielder. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 1.5,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 2
-     },
-     {
-      "file": "silverscythe/flash",
-      "what": "Silver Reaping Scythe: every 4th hit a silver flash",
-      "prompt": "Weapon sound: a silver moonlight flash: a bright ringing shimmer. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
       "secs": 1.5,
       "loop": false,
       "infl": 0.5,
@@ -37871,103 +37862,13 @@
    {
     "id": "20_Shouts",
     "name": "Thu'um (shouts)",
-    "about": "Each altar's shout: its force (the words themselves are voice, not here).",
+    "about": "The two shouts in the game - Tiny Terrors (Solitude) and Dragon's Updraft (Whiterun): their force (the words themselves are voice, not here).",
     "lay": [
      "Nordic war drums, an ancient horn, dragon-shout force.",
      "Skyrim-style magic with a faint eerie occult electric crackle beneath.",
      "Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail."
     ],
     "items": [
-     {
-      "file": "skyforge_volley",
-      "what": "Skyforge Volley",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then a fan of spectral blades flying out and pinning: many metallic whooshes and thuds. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "thunder_lash",
-      "what": "Thunder Lash",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then lightning striking several targets in sequence with thunder. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "raise_fallen",
-      "what": "Raise the Fallen",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then the dead rising to fight: bones cracking and a dark surge. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "frost_nova",
-      "what": "Frost Nova",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then a ring of frost freezing everything solid: a freezing boom. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "dwemer_quake",
-      "what": "Dwemer Quake",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then the ground heaving: a deep earthquake boom and stones rising. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "shadow_step",
-      "what": "Shadow Step",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then blinking through a crowd: a reversed whoosh and a shadow left behind. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "deaths_harvest",
-      "what": "Death's Harvest",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then a draining cone: a deep sucking drain and ghostly whooshes. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "mire_grasp",
-      "what": "Mire Grasp",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then roots bursting from the ground: cracking earth and wet poison. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "nightmare_howl",
-      "what": "Nightmare Howl",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then a wave of terror: a deep distorted roar of wind and a dark boom. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
-     {
-      "file": "arcane_singularity",
-      "what": "Arcane Singularity",
-      "prompt": "Dragon shout power (no voice): a concussive force blast, then a vortex pulling everything in then detonating. Big. Nordic war drums, an ancient horn, dragon-shout force. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 3,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 1
-     },
      {
       "file": "tiny_terrors",
       "what": "Tiny Terrors",
@@ -38044,8 +37945,8 @@
     ]
    }
   ],
-  "count": 435,
-  "files": 709
+  "count": 422,
+  "files": 693
  },
  "sfxprev": {
   "01_UI_and_HUD": {
