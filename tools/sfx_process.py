@@ -4,7 +4,7 @@ every sound in docs/workshop/v2/sfx.json - his own (the 38 he saved into Downloa
 for the rest - trimmed, looped and levelled the same way, then laid end to end per folder into one preview (AAC, .mp4) for the workshop's
 Sounds tab (the artifact holds at most 512 files), with where each take starts.
 
-    python3 tools/sfx_process.py <raw dir> <his dir> <gens.txt> <out dir>
+    python3 tools/sfx_process.py <raw dir> <his dir> <gens.txt> <out dir> [replaced.txt]
 
   raw dir   ElevenLabs takes, <folder>__<file>__<generation>.mp3
   his dir   his own files, <folder>/<what>.wav (03_Nights_and_Rounds's were saved inside 02_Main_Menu: matched by their title)
@@ -83,6 +83,8 @@ def process(x, label, loop):
 
 def main():
     raw, his, gens, out = map(pathlib.Path, sys.argv[1:5]); out.mkdir(parents=True, exist_ok=True)
+    # (his redos: the takes he marked Redo that have been made again - generation ids, or <folder>/<file>#his - are left out)
+    gone = set(pathlib.Path(sys.argv[5]).read_text().split()) if len(sys.argv) > 5 else set()
     S = json.loads((pathlib.Path(__file__).resolve().parents[1] / 'docs/workshop/v2/sfx.json').read_text())
     items = {f"{f['id']}/{i['file']}": i for f in S['folders'] for i in f['items']}
     by_what = {re.sub(r'[\\/:*?"<>|]', '', i['what']).strip(): k for k, i in items.items()}   # (Windows drops these from a name)
@@ -90,14 +92,15 @@ def main():
     for p in sorted(his.rglob('*.wav')):
         k = by_what.get(p.stem)
         if not k: sys.exit(f'his file not matched to a sound: {p}')
-        takes.setdefault(k, []).append(('his', 'his', p))
+        if f'{k}#his' not in gone: takes.setdefault(k, []).append(('his', 'his', p))
     order = [l.split()[2] for l in open(gens)]            # (the order they were made: take 1, 2, 3)
     files = {p.stem.rsplit('__', 1)[1]: p for p in raw.glob('*.mp3')}
     for g in order:
+        if g in gone: continue
         p = files[g]; k = p.stem.rsplit('__', 1)[0].replace('__', '/')
         takes.setdefault(k, []).append((g, 'eleven', p))
-    miss = [k for k in items if k not in takes]
-    if miss: sys.exit(f'no takes for {miss}')
+    miss = [k for k in items if k not in takes and not items[k].get('own')]
+    if miss: print('no takes yet (being made):', miss)
     prev, proc = {}, {}
     for f in S['folders']:
         fid = f['id']; parts = [np.zeros((int(MARK * SR), 2))]
@@ -105,7 +108,7 @@ def main():
         pos = MARK + 1 / SR + GAP; rows = []
         for i in f['items']:
             k = f"{fid}/{i['file']}"
-            for n, (tid, who, p) in enumerate(takes[k], 1):
+            for n, (tid, who, p) in enumerate(takes.get(k, []), 1):
                 y, info = process(load(p), k, i['loop'])
                 rows.append({'file': i['file'], 'id': tid, 'who': who, 'n': n, 't': round(pos - MARK, 5), 'len': info['len'], 'loop': i['loop']} | ({'quiet': 1} if info['quiet'] else {}))
                 proc[f'{k}#{tid}'] = dict(info, src=p.name, loop=i['loop'])

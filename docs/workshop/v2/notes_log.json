@@ -72,6 +72,13 @@
     "note": "12, 13 & 16 audio clips are cut off and VERY short ... when you install the final sound changes ... timed to line up ... no hard cuts or intense overlapping ... fade in and out and have the correct volume ... only the 2 shouts ... weapons that arent in the game anymore like the wandering star wand.",
     "choice": "",
     "done": "Found it: in Elements, Class Weapons and Flasks the player lined the takes up by the wrong mark and played each late, cutting its start and end - fixed. Shouts: only Tiny Terrors and Dragon's Updraft. The Tablet weapons listed are now exactly the 13 the game rolls (the Wandering Star and the Silver Reaping Scythe out). The ultimate-meter sound is now the shout-charged sound. How sounds go in the game (on time, faded, no pile-ups, right volume) is written in the Sounds tab and Systems > The world."
+   },
+   {
+    "when": "2026-12-01 23:30",
+    "where": "Sounds tab",
+    "note": "Your Redo marks and notes so far: 40 sounds, 59 takes.",
+    "choice": "Now, then again later",
+    "done": "Remade 52 takes for 35 of them in ElevenLabs from your notes (about 400 credits): longer and softer where too short, the altar hum without the scratching, the drink without the exhale, fang bites, life drain, a seal breaking, the javelin's one whoosh, looped whispers, a burning fuse and the rest. 'The dead hit you' is Skyrim's own player pain grunt now (your note). Not remade yet: the fire cast, full charge and fizzle - they were cut off by the player bug; listen again first."
    }
   ]
  },

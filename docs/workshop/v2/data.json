@@ -3411,7 +3411,7 @@
    "tab": "sounds",
    "where": "Sounds",
    "what": "Every sound, take by take",
-   "about": "692 takes of 422 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have."
+   "about": "694 takes of 422 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have."
   },
   {
    "tab": "weapons",
@@ -7910,6 +7910,13 @@
      "note": "12, 13 & 16 audio clips are cut off and VERY short ... when you install the final sound changes ... timed to line up ... no hard cuts or intense overlapping ... fade in and out and have the correct volume ... only the 2 shouts ... weapons that arent in the game anymore like the wandering star wand.",
      "choice": "",
      "done": "Found it: in Elements, Class Weapons and Flasks the player lined the takes up by the wrong mark and played each late, cutting its start and end - fixed. Shouts: only Tiny Terrors and Dragon's Updraft. The Tablet weapons listed are now exactly the 13 the game rolls (the Wandering Star and the Silver Reaping Scythe out). The ultimate-meter sound is now the shout-charged sound. How sounds go in the game (on time, faded, no pile-ups, right volume) is written in the Sounds tab and Systems > The world."
+    },
+    {
+     "when": "2026-12-01 23:30",
+     "where": "Sounds tab",
+     "note": "Your Redo marks and notes so far: 40 sounds, 59 takes.",
+     "choice": "Now, then again later",
+     "done": "Remade 52 takes for 35 of them in ElevenLabs from your notes (about 400 credits): longer and softer where too short, the altar hum without the scratching, the drink without the exhale, fang bites, life drain, a seal breaking, the javelin's one whoosh, looped whispers, a burning fuse and the rest. 'The dead hit you' is Skyrim's own player pain grunt now (your note). Not remade yet: the fire cast, full charge and fizzle - they were cut off by the player bug; listen again first."
     }
    ]
   },
@@ -33930,11 +33937,12 @@
      {
       "file": "ui_move",
       "what": "Moving between menu choices",
-      "prompt": "Fantasy game interface sound in carved stone and forged iron, crisp and rewarding like a zombies-shooter HUD. A soft short stone tick with a faint ember crackle. Very short and subtle. Clean and centred, no music, no voices.",
-      "secs": 0.3,
+      "prompt": "Dark fantasy interface sound with a modern touch: a soft low warm hum with a gentle muted chime, like a rune lighting under a fingertip. Very soft and subtle, a smooth fade in and out. Clean and centred, no music, no voices.",
+      "secs": 0.7,
       "loop": false,
       "infl": 0.5,
-      "takes": 3
+      "takes": 3,
+      "redone": true
      },
      {
       "file": "ui_select",
@@ -34488,7 +34496,8 @@
       "secs": 0.6,
       "loop": false,
       "infl": 0.5,
-      "takes": 3
+      "takes": 3,
+      "own": "Skyrim's own: your character's pain grunt (male or female, by your character) - your note: \"The player pain grunting should be the sound for this.\""
      },
      {
       "file": "flesh_hit",
@@ -34502,11 +34511,12 @@
      {
       "file": "flesh_death",
       "what": "One of the dead falls (the body gives way)",
-      "prompt": "Undead horror game sound. A rotting body collapsing to the ground: bones cracking, a heavy limp thud. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 1.2,
+      "prompt": "Undead horror game sound. A rotting zombie body collapsing: wet heavy flesh slumping onto stone, a soft squelch of rotten meat and a dull meaty thud. Fleshy and wet, not bony - no bones cracking. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.4,
       "loop": false,
       "infl": 0.5,
-      "takes": 3
+      "takes": 3,
+      "redone": true
      },
      {
       "file": "body_thrown",
@@ -34628,11 +34638,12 @@
      {
       "file": "crawl_drag_loop",
       "what": "A legless one dragging itself at you",
-      "prompt": "Undead horror game sound. A rotting body dragging itself across stone by its hands: slow wet scrapes, fingers clawing, cloth and flesh sliding. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Seamless even loop, no music, no voices.",
+      "prompt": "Undead horror game sound. A rotting body dragging itself over dirt and stone by its hands: soft wet fleshy drags, rotten fingers digging into dirt, torn cloth sliding, a faint wet slap as a hand reaches forward. Organic and fleshy, never metal scraping stone. Gnarly ghoulish flesh. Seamless even loop, no music, no voices.",
       "secs": 4,
       "loop": true,
       "infl": 0.4,
-      "takes": 3
+      "takes": 3,
+      "redone": true
      },
      {
       "file": "crawl_bite",
@@ -34764,11 +34775,12 @@
      {
       "file": "boss_claw_raise",
       "what": "A boss raises its claws (telegraph)",
-      "prompt": "A giant creature rearing up: a heavy leathery stretch, a low growl rising and scraping claws. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 1.2,
+      "prompt": "A giant creature raising its huge claws to strike: one heavy deep whoosh of air as the arm sweeps up high, a low rising growl under it. Big and menacing. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.4,
       "loop": false,
       "infl": 0.5,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "boss_claw",
@@ -34930,20 +34942,22 @@
      {
       "file": "altar_hum_loop",
       "what": "The altar hums when you stand near it",
-      "prompt": "An ancient stone altar humming with magic: a low warm resonant drone with faint glassy overtones. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Seamless even loop, no music, no voices.",
+      "prompt": "An ancient stone altar humming with magic: a low warm ethereal hum with soft glassy overtones, smooth and clean - no scratching, no grinding, no crackle in the background. Dusty, hollow ancient-crypt air. Seamless even loop, no music, no voices.",
       "secs": 8,
       "loop": true,
       "infl": 0.35,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "altar_open",
       "what": "The altar menu opens",
-      "prompt": "Ancient stone grinding open with a magical blue flare and a deep resonant tone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Clean and centred, no music, no voices.",
-      "secs": 1.2,
+      "prompt": "Opening an ancient altar's menu: a soft low warm magical hum swelling gently and settling. Quiet, smooth and calm. Clean and centred, no music, no voices.",
+      "secs": 1.4,
       "loop": false,
       "infl": 0.5,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "class_chosen",
@@ -34957,11 +34971,12 @@
      {
       "file": "kit_claim",
       "what": "Claiming your weapon, armour and spells",
-      "prompt": "Weapons and armour gathered: metal and leather settling, a magical shimmer. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Clean and centred, no music, no voices.",
-      "secs": 1.5,
+      "prompt": "Gear packed away: weapons, armour and spell tomes slid into a leather backpack - leather rustling, a buckle clinking, the soft thump of the full pack, a faint magical shimmer. Clean and centred, no music, no voices.",
+      "secs": 1.6,
       "loop": false,
       "infl": 0.5,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "armory_buy",
@@ -34993,11 +35008,12 @@
      {
       "file": "ring_fill_loop",
       "what": "The altar's ring of light filling",
-      "prompt": "A ring of magical light filling: a slowly rising warm hum with sparkles. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Seamless even loop, no music, no voices.",
+      "prompt": "A ring of magical light slowly filling: a low, deep, warm hum gently rising, soft and full, with a faint shimmer. Low in tone. Seamless even loop, no music, no voices.",
       "secs": 4,
       "loop": true,
       "infl": 0.4,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "trial_done",
@@ -35130,20 +35146,22 @@
      {
       "file": "tablet_roll_loop",
       "what": "The Tablet rolling through the weapons",
-      "prompt": "Mystical rolling: a rhythmic spinning magical whir with stone clicks, building tension. Skyrim-style magic with a faint eerie occult electric crackle beneath. Nordic forged steel, leather and bone. Seamless even loop, no music, no voices.",
+      "prompt": "A mystical stone tablet spinning through glowing weapons: a rhythmic magical whir of turning runes, soft glassy chimes on each pass, an arcane shimmer rising with tension. Magical, not mechanical. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
       "secs": 4,
       "loop": true,
       "infl": 0.4,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "tablet_tick",
       "what": "A weapon passing on the Tablet (each tick)",
-      "prompt": "A short stone tick with a faint shimmer. Skyrim-style magic with a faint eerie occult electric crackle beneath. Nordic forged steel, leather and bone. Clean and centred, no music, no voices.",
-      "secs": 0.2,
+      "prompt": "One glowing weapon passing on a mystical tablet: a short soft magical chime with a glassy shimmer, like a rune flickering past. Clean and centred, no music, no voices.",
+      "secs": 0.5,
       "loop": false,
       "infl": 0.5,
-      "takes": 2
+      "takes": 2,
+      "redone": true
      },
      {
       "file": "tablet_land",
@@ -35194,20 +35212,22 @@
      {
       "file": "brew_buy",
       "what": "A brew bought",
-      "prompt": "A heavy clay bottle set down on wood with a coin clink. Nordic forged steel, leather and bone. Clean and centred, no music, no voices.",
-      "secs": 0.8,
+      "prompt": "Buying at an ancient magical altar: a soft resonant chime as cursed essence is spent, a warm glow swelling, a clay bottle set down on stone. Dark fantasy. Clean and centred, no music, no voices.",
+      "secs": 1.2,
       "loop": false,
       "infl": 0.5,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "brew_drink",
       "what": "A brew drunk",
-      "prompt": "Uncorking a bottle and gulping a drink: cork pop, three big swallows, a satisfied exhale (no words). Nordic forged steel, leather and bone. Clean and centred, no music, no voices.",
-      "secs": 2.5,
+      "prompt": "Opening a clay bottle and drinking: a cork pop, then three gulps of liquid. No breath, no exhale and no voice at the end. Clean and centred, no music, no voices.",
+      "secs": 2.2,
       "loop": false,
       "infl": 0.5,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "brew_refund",
@@ -35412,47 +35432,52 @@
      {
       "file": "sprint_start",
       "what": "The sprint winds up",
-      "prompt": "A quick burst into a sprint: armour rustling, a sharp air whoosh past the ears. Nordic forged steel, leather and bone. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 0.6,
+      "prompt": "Breaking into a sprint: a soft quick whoosh of air and a gentle rustle of cloth and leather. Very soft and subtle, a smooth fade in and out. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.0,
       "loop": false,
       "infl": 0.5,
-      "takes": 2
+      "takes": 2,
+      "redone": true
      },
      {
       "file": "slide_start",
       "what": "A slide begins (sprint + crouch)",
-      "prompt": "A person dropping into a slide on dirt and stone: a scuffing thump. Nordic forged steel, leather and bone. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 0.5,
+      "prompt": "Dropping into a slide: a soft gentle scuff of boots and cloth meeting dirt. Very soft and subtle, a smooth fade in and out. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.0,
       "loop": false,
       "infl": 0.5,
-      "takes": 2
+      "takes": 2,
+      "redone": true
      },
      {
       "file": "slide_loop",
       "what": "Sliding",
-      "prompt": "Sliding along stone and dirt: a steady scraping rush of armour and gravel. Nordic forged steel, leather and bone. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Seamless even loop, no music, no voices.",
-      "secs": 1.5,
+      "prompt": "Sliding along the ground: a very soft, gentle, steady scrape of cloth and leather over dirt and small stones. Quiet and subtle. Seamless even loop, no music, no voices.",
+      "secs": 3,
       "loop": true,
       "infl": 0.4,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "land_heavy",
       "what": "Landing from a jump",
-      "prompt": "Landing on stone in armour: a heavy thud with a metal rattle. Nordic forged steel, leather and bone. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 0.5,
+      "prompt": "Landing softly on the ground after a jump: a gentle soft thud of boots on dirt and stone with a light rustle of cloth. Very soft and subtle, a smooth fade in and out. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.0,
       "loop": false,
       "infl": 0.5,
-      "takes": 3
+      "takes": 3,
+      "redone": true
      },
      {
       "file": "swing_trail",
       "what": "A swing's trail of light (under the weapon's own swing)",
-      "prompt": "A soft magical whoosh with a bright shimmering tail. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dry and close, no reverb, no music, no voices.",
-      "secs": 0.5,
+      "prompt": "A weapon's glowing trail of light: a very soft, gentle magical whoosh with a faint shimmering tail fading out. Skyrim-style magic. Very soft and subtle, a smooth fade in and out. Dry and close, no reverb, no music, no voices.",
+      "secs": 0.9,
       "loop": false,
       "infl": 0.5,
-      "takes": 3
+      "takes": 3,
+      "redone": true
      }
     ]
    },
@@ -35477,11 +35502,12 @@
      {
       "file": "fire/charge_loop",
       "what": "Fire: charging (loops while held)",
-      "prompt": "Fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. Flames gathering and swirling in a cupped hand: low rolling fire roar with soft crackles, slowly building pressure. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Seamless even loop, no music, no voices.",
+      "prompt": "Fantasy game magic, roaring flame and crackling embers. Fire gathering in a cupped hand and growing stronger: flames swirling and churning, a pulsing roar that keeps surging and building in power. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
       "secs": 3,
       "loop": true,
       "infl": 0.4,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "fire/charge_full",
@@ -37036,11 +37062,12 @@
      {
       "file": "soulcaller/idle_loop",
       "what": "Soulcaller's Staff: its soul gem's living hum",
-      "prompt": "A soul gem alive with trapped souls: a quiet glassy hum with faint ghostly airy swirls, slowly breathing. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+      "prompt": "A soul gem's very soft, quiet hum with faint distant ghostly whispering (no words), slow and calm. Very quiet. Seamless even loop, no music, no voices.",
       "secs": 6,
       "loop": true,
       "infl": 0.35,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "soulcaller/beam_start",
@@ -37099,11 +37126,12 @@
      {
       "file": "javelin/draw",
       "what": "Wyrmspine Javelin: drawn",
-      "prompt": "A bone javelin drawn: bone creaking, dragon fire flaring along it. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. An otherworldly rising whine and buzzing hum into a heavy discharge. Dry and close, no reverb, no music, no voices.",
-      "secs": 1.0,
+      "prompt": "Drawing a heavy spear from the back: a firm leather slide and the wooden shaft rattling, a bone spearhead scraping its holder, a faint flare of dragon fire. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.2,
       "loop": false,
       "infl": 0.5,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "javelin/idle_loop",
@@ -37135,11 +37163,12 @@
      {
       "file": "javelin/flight_loop",
       "what": "Wyrmspine Javelin: in flight",
-      "prompt": "A javelin streaking through the air: a fast spinning whistling whoosh with fire roaring. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
-      "secs": 1.5,
-      "loop": true,
-      "infl": 0.4,
-      "takes": 1
+      "prompt": "A heavy javelin released from the hand: one powerful fast whoosh with a fiery trail, fading away. A single throw, not repeating. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.2,
+      "loop": false,
+      "infl": 0.5,
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "javelin/bounce",
@@ -37326,11 +37355,12 @@
      {
       "file": "mistblade/idle_loop",
       "what": "Mistblade: its calm living hum while held",
-      "prompt": "A sword wrapped in mist, an ancient dragon priest relic alive with power, idle: a quiet slow pulsing hum. Subtle. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+      "prompt": "A faint, soft hiss of cold mist curling off a blade, very quiet and steady. Seamless even loop, no music, no voices.",
       "secs": 6,
       "loop": true,
       "infl": 0.35,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "mistblade/hit",
@@ -37407,11 +37437,12 @@
      {
       "file": "stormblade/idle_loop",
       "what": "Storm Blade: its calm living hum while held",
-      "prompt": "A lightning sword, an ancient dragon priest relic alive with power, idle: a quiet slow pulsing hum. Subtle. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+      "prompt": "Small lightning crackling softly along a sword blade: a steady faint electric crackle and buzz. No loud bang, no whoosh. Seamless even loop, no music, no voices.",
       "secs": 6,
       "loop": true,
       "infl": 0.35,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "stormblade/hit",
@@ -37434,11 +37465,12 @@
      {
       "file": "sacrifice/idle_loop",
       "what": "Sacrifice Knife: its calm living hum while held",
-      "prompt": "A ritual dagger, an ancient dragon priest relic alive with power, idle: a quiet slow pulsing hum. Subtle. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+      "prompt": "A faint, soft hiss of mist drifting off a ritual dagger, very quiet and steady. Seamless even loop, no music, no voices.",
       "secs": 6,
       "loop": true,
       "infl": 0.35,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "sacrifice/hit",
@@ -37479,11 +37511,12 @@
      {
       "file": "griefblade/heavy",
       "what": "Grief Blade: its heavy",
-      "prompt": "Relic power: a haunting wail-like wind (not a voice) that weakens all around. Big. An otherworldly rising whine and buzzing hum into a heavy discharge. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+      "prompt": "A sword draining life from everyone around it: a deep sucking pull of breath-like air, ghostly wisps streaming inward, a low hollow thrum as life is stolen. Big. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
       "secs": 2.5,
       "loop": false,
       "infl": 0.5,
-      "takes": 2
+      "takes": 2,
+      "redone": true
      },
      {
       "file": "sealbreaker/idle_loop",
@@ -37506,11 +37539,12 @@
      {
       "file": "sealbreaker/heavy",
       "what": "Sealbreaker: its heavy",
-      "prompt": "Relic power: a ground shockwave that staggers everything. Big. An otherworldly rising whine and buzzing hum into a heavy discharge. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+      "prompt": "A magic seal breaking: an ancient glowing rune seal cracking like glass, a resonant magical shatter and a deep pulse of released power. Big. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
       "secs": 2.5,
       "loop": false,
       "infl": 0.5,
-      "takes": 2
+      "takes": 2,
+      "redone": true
      },
      {
       "file": "nightcaller/idle_loop",
@@ -37788,11 +37822,12 @@
      {
       "file": "sweetroll/fuse_loop",
       "what": "Sweetroll of the Damned: its fuse burning",
-      "prompt": "Weapon sound: a lit fuse sizzling and spitting sparks. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+      "prompt": "A lit fuse burning: a steady sizzling, spitting crackle of a burning fuse. Seamless even loop, no music, no voices.",
       "secs": 4,
       "loop": true,
       "infl": 0.4,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "sweetroll/boom",
@@ -37833,11 +37868,12 @@
      {
       "file": "apocrypha/whisper",
       "what": "Grasp of Apocrypha: the book whispers",
-      "prompt": "Weapon sound: eerie breathy whispers of air and pages rustling from an ancient book (no words). Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 1.5,
-      "loop": false,
-      "infl": 0.5,
-      "takes": 2
+      "prompt": "Ethereal ghostly whispering from an ancient forbidden book: many soft breathy overlapping whispers with no clear words, drifting and eerie. Seamless even loop, no music, no voices.",
+      "secs": 6,
+      "loop": true,
+      "infl": 0.35,
+      "takes": 2,
+      "redone": true
      },
      {
       "file": "eggsac/splat",
@@ -37851,11 +37887,12 @@
      {
       "file": "eggsac/spiderlings",
       "what": "Frostbite Egg Sac: spiderlings bite",
-      "prompt": "Weapon sound: many small spiders skittering and biting. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-      "secs": 1.5,
+      "prompt": "Small frost spiders biting: quick sharp fang bites, tiny snapping jaws and a wet nip, a skitter of little legs. Fang bites, not stone scraping. Gnarly ghoulish flesh. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.2,
       "loop": false,
       "infl": 0.5,
-      "takes": 2
+      "takes": 2,
+      "redone": true
      }
     ]
    },
@@ -37918,11 +37955,12 @@
      {
       "file": "glider_close",
       "what": "The glider folds",
-      "prompt": "A cloth glider folding: fabric collapsing and a clip. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
-      "secs": 0.6,
+      "prompt": "Putting a cloth glider away: fabric folding and rustling, wooden struts clicking together, strapped onto the back with a soft leather buckle. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+      "secs": 1.4,
       "loop": false,
       "infl": 0.5,
-      "takes": 1
+      "takes": 1,
+      "redone": true
      },
      {
       "file": "wait_clock",
@@ -37950,34 +37988,34 @@
  },
  "sfxprev": {
   "01_UI_and_HUD": {
-   "sprite": "/_blob/c8cae2d93a75642685eb3a58b5659e01",
+   "sprite": "/_blob/092cf96895967f1caba7f0bb2766684b",
    "mark": 0.1,
    "takes": [
     {
      "file": "ui_move",
-     "id": "his",
-     "who": "his",
+     "id": "AcgFok2lwxRjUVTSqRO4",
+     "who": "eleven",
      "n": 1,
      "t": 0.35002,
-     "len": 1.08,
+     "len": 0.5569,
      "loop": false
     },
     {
      "file": "ui_move",
-     "id": "ZCSGaELNaN2P3xIO7a6q",
+     "id": "sZ7coYQ4Gh9AZRzJ2qzo",
      "who": "eleven",
      "n": 2,
-     "t": 1.78,
-     "len": 0.48,
+     "t": 1.25687,
+     "len": 0.6084,
      "loop": false
     },
     {
      "file": "ui_move",
-     "id": "RO7ZQ9f8x78500RjgWV9",
+     "id": "PeBALj71PMwsOOWvaQmo",
      "who": "eleven",
      "n": 3,
-     "t": 2.61,
-     "len": 0.4602,
+     "t": 2.21529,
+     "len": 0.6107,
      "loop": false
     },
     {
@@ -37985,7 +38023,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 3.42019,
+     "t": 3.17598,
      "len": 1.1887,
      "loop": false
     },
@@ -37994,7 +38032,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 4.95885,
+     "t": 4.71465,
      "len": 1.295,
      "loop": false
     },
@@ -38003,7 +38041,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 6.6039,
+     "t": 6.35969,
      "len": 1.5453,
      "loop": false
     },
@@ -38012,7 +38050,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 8.49917,
+     "t": 8.25496,
      "len": 1.3523,
      "loop": false
     },
@@ -38021,7 +38059,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 10.20146,
+     "t": 9.95725,
      "len": 1.248,
      "loop": false
     },
@@ -38030,7 +38068,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 11.79946,
+     "t": 11.55525,
      "len": 1.4014,
      "loop": false
     },
@@ -38039,7 +38077,7 @@
      "id": "huUy5HcsNM33ER28ZWVz",
      "who": "eleven",
      "n": 2,
-     "t": 13.55083,
+     "t": 13.30662,
      "len": 0.4394,
      "loop": false
     },
@@ -38048,7 +38086,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 14.34027,
+     "t": 14.09606,
      "len": 1.3388,
      "loop": false
     },
@@ -38057,7 +38095,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 16.02908,
+     "t": 15.78487,
      "len": 1.0657,
      "loop": false
     },
@@ -38066,7 +38104,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 17.44479,
+     "t": 17.20058,
      "len": 1.2991,
      "loop": false
     },
@@ -38075,7 +38113,7 @@
      "id": "UJOgzhK0kLSLhS9anWCB",
      "who": "eleven",
      "n": 2,
-     "t": 19.09394,
+     "t": 18.84973,
      "len": 0.48,
      "loop": false
     },
@@ -38084,7 +38122,7 @@
      "id": "bgYXaeZUiWhNIy9WxXaf",
      "who": "eleven",
      "n": 3,
-     "t": 19.92394,
+     "t": 19.67973,
      "len": 0.4653,
      "loop": false
     },
@@ -38093,7 +38131,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 20.73927,
+     "t": 20.49506,
      "len": 1.3926,
      "loop": false
     },
@@ -38102,7 +38140,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 22.4819,
+     "t": 22.23769,
      "len": 1.0476,
      "loop": false
     },
@@ -38111,7 +38149,7 @@
      "id": "M4PHSak5qHC0fJ0yF5UQ",
      "who": "eleven",
      "n": 2,
-     "t": 23.87948,
+     "t": 23.63527,
      "len": 0.48,
      "loop": false,
      "quiet": 1
@@ -38121,7 +38159,7 @@
      "id": "LVmsR8YLpxGEB5k2KN3W",
      "who": "eleven",
      "n": 3,
-     "t": 24.70948,
+     "t": 24.46527,
      "len": 0.1423,
      "loop": false
     },
@@ -38130,7 +38168,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 25.20177,
+     "t": 24.95756,
      "len": 1.6686,
      "loop": false
     },
@@ -38139,7 +38177,7 @@
      "id": "UbpiJrvv4gVNl2WnbMGH",
      "who": "eleven",
      "n": 2,
-     "t": 27.2204,
+     "t": 26.97619,
      "len": 0.3892,
      "loop": false
     },
@@ -38148,7 +38186,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 27.95965,
+     "t": 27.71544,
      "len": 1.864,
      "loop": false
     },
@@ -38157,17 +38195,26 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 30.17369,
+     "t": 29.92948,
      "len": 1.2642,
      "loop": false
     },
     {
-     "file": "ultimate_ready",
-     "id": "YxpGL4N5r9ia4DGYFotr",
+     "file": "shout_ready",
+     "id": "ZWDzfWJzy33a0NPBRywx",
      "who": "eleven",
      "n": 1,
-     "t": 31.7879,
-     "len": 1.2313,
+     "t": 31.54369,
+     "len": 1.4221,
+     "loop": false
+    },
+    {
+     "file": "shout_ready",
+     "id": "mLWfVMRDCoAM75JYEiuG",
+     "who": "eleven",
+     "n": 2,
+     "t": 33.31575,
+     "len": 1.3058,
      "loop": false
     },
     {
@@ -38175,7 +38222,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 33.36921,
+     "t": 34.97152,
      "len": 1.7615,
      "loop": false
     },
@@ -38184,7 +38231,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 35.48069,
+     "t": 37.083,
      "len": 1.7791,
      "loop": false
     },
@@ -38193,7 +38240,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 37.60979,
+     "t": 39.2121,
      "len": 1.24,
      "loop": false
     },
@@ -38202,7 +38249,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 39.19979,
+     "t": 40.8021,
      "len": 1.4257,
      "loop": false
     },
@@ -38211,7 +38258,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 40.97548,
+     "t": 42.57779,
      "len": 1.88,
      "loop": false
     },
@@ -38220,7 +38267,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 43.20548,
+     "t": 44.80779,
      "len": 1.6879,
      "loop": false
     },
@@ -38229,7 +38276,7 @@
      "id": "kPXoaA5MGhSmMfmpZU2u",
      "who": "eleven",
      "n": 2,
-     "t": 45.24333,
+     "t": 46.84565,
      "len": 1.7183,
      "loop": false
     },
@@ -38238,7 +38285,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 47.31158,
+     "t": 48.9139,
      "len": 1.8009,
      "loop": false
     },
@@ -38247,7 +38294,7 @@
      "id": "his",
      "who": "his",
      "n": 1,
-     "t": 49.4625,
+     "t": 51.06481,
      "len": 3.9817,
      "loop": false
     }
@@ -38555,7 +38602,7 @@
    "local": "snd/sfx_04.mp4"
   },
   "05_The_Dead": {
-   "sprite": "/_blob/091773c4f44ad27d695902465d56d4b0",
+   "sprite": "/_blob/2b07a743affe466c33a6c6634cf5cdaf",
    "mark": 0.1,
    "takes": [
     {
@@ -38857,29 +38904,29 @@
     },
     {
      "file": "flesh_death",
-     "id": "uz8sVPhbAikUeYtHDd4M",
+     "id": "nTU72L38D9pr0YNLUoWU",
      "who": "eleven",
      "n": 1,
      "t": 26.80562,
-     "len": 1.0329,
+     "len": 1.2621,
      "loop": false
     },
     {
      "file": "flesh_death",
-     "id": "V4qCMb20JMwsVG2K8MVB",
+     "id": "UGZhb6a6LzJjKRlDmap1",
      "who": "eleven",
      "n": 2,
-     "t": 28.1885,
-     "len": 0.999,
+     "t": 28.41775,
+     "len": 1.1982,
      "loop": false
     },
     {
      "file": "flesh_death",
-     "id": "aR5vwRR1ndsiWoGROkDo",
+     "id": "tkt4WkYZc1M9Ly77ewAF",
      "who": "eleven",
      "n": 3,
-     "t": 29.5375,
-     "len": 0.9342,
+     "t": 29.96592,
+     "len": 1.342,
      "loop": false
     },
     {
@@ -38887,7 +38934,7 @@
      "id": "NW0qGUAHQVUY3WTnScHO",
      "who": "eleven",
      "n": 1,
-     "t": 30.82167,
+     "t": 31.6579,
      "len": 0.7154,
      "loop": false
     },
@@ -38896,7 +38943,7 @@
      "id": "JbyVl1xdI36RVDDdGgEp",
      "who": "eleven",
      "n": 2,
-     "t": 31.88702,
+     "t": 32.72325,
      "len": 0.6675,
      "loop": false
     },
@@ -38905,7 +38952,7 @@
      "id": "RGTJNVlJcgzSA0XeRXnY",
      "who": "eleven",
      "n": 1,
-     "t": 32.9045,
+     "t": 33.74073,
      "len": 1.6017,
      "loop": false
     },
@@ -38914,7 +38961,7 @@
      "id": "ioTyiD235gNMlCPKhejq",
      "who": "eleven",
      "n": 2,
-     "t": 34.85621,
+     "t": 35.69244,
      "len": 1.7891,
      "loop": false
     },
@@ -38923,7 +38970,7 @@
      "id": "uqdsakjDrFSoChwgYBKW",
      "who": "eleven",
      "n": 1,
-     "t": 36.99527,
+     "t": 37.8315,
      "len": 1.8456,
      "loop": false
     },
@@ -38932,7 +38979,7 @@
      "id": "kN6qZXnrrYrjvkqRaHG5",
      "who": "eleven",
      "n": 2,
-     "t": 39.19085,
+     "t": 40.02708,
      "len": 1.8469,
      "loop": false
     },
@@ -38941,7 +38988,7 @@
      "id": "hudSRhKief9SAcMQ8YNM",
      "who": "eleven",
      "n": 1,
-     "t": 41.38773,
+     "t": 42.22396,
      "len": 0.8603,
      "loop": false
     },
@@ -38950,7 +38997,7 @@
      "id": "zupPMgn1f3dhuKm6YD1y",
      "who": "eleven",
      "n": 2,
-     "t": 42.59804,
+     "t": 43.43427,
      "len": 0.7795,
      "loop": false
     },
@@ -38959,7 +39006,7 @@
      "id": "9IuZfB3Wb5JBnrCyMeq1",
      "who": "eleven",
      "n": 1,
-     "t": 43.72754,
+     "t": 44.56377,
      "len": 1.6881,
      "loop": false
     },
@@ -38968,7 +39015,7 @@
      "id": "1U5ovndjAYPOjSF7wcQT",
      "who": "eleven",
      "n": 1,
-     "t": 45.76569,
+     "t": 46.60192,
      "len": 0.6975,
      "loop": false
     },
@@ -38977,7 +39024,7 @@
      "id": "Ny9B73Fo6kUUlhZWa3YM",
      "who": "eleven",
      "n": 2,
-     "t": 46.81317,
+     "t": 47.6494,
      "len": 0.6358,
      "loop": false
     },
@@ -38986,7 +39033,7 @@
      "id": "rejFUtf6Jyya4yfJocfH",
      "who": "eleven",
      "n": 3,
-     "t": 47.79894,
+     "t": 48.63517,
      "len": 0.7025,
      "loop": false
     },
@@ -38995,7 +39042,7 @@
      "id": "2PxpLjoSMQdiIacHwhOh",
      "who": "eleven",
      "n": 1,
-     "t": 48.85148,
+     "t": 49.68771,
      "len": 0.8239,
      "loop": false
     },
@@ -39004,7 +39051,7 @@
      "id": "nQ3l5uoVmKSJ325oamRA",
      "who": "eleven",
      "n": 2,
-     "t": 50.02533,
+     "t": 50.86156,
      "len": 0.8009,
      "loop": false
     },
@@ -39013,7 +39060,7 @@
      "id": "YxCMgMoxcZvTsCEWKIDG",
      "who": "eleven",
      "n": 3,
-     "t": 51.17625,
+     "t": 52.01248,
      "len": 0.8558,
      "loop": false
     },
@@ -39022,7 +39069,7 @@
      "id": "k7101CV4oMTgsDW7gR8k",
      "who": "eleven",
      "n": 1,
-     "t": 52.38202,
+     "t": 53.21825,
      "len": 0.5621,
      "loop": false
     },
@@ -39031,7 +39078,7 @@
      "id": "DIQSTCQ4KyVSCwhRBhgg",
      "who": "eleven",
      "n": 2,
-     "t": 53.29415,
+     "t": 54.13037,
      "len": 0.6484,
      "loop": false
     },
@@ -39040,7 +39087,7 @@
      "id": "kdcBQb3NV7wpXUxhXDIi",
      "who": "eleven",
      "n": 3,
-     "t": 54.2925,
+     "t": 55.12873,
      "len": 0.6463,
      "loop": false
     },
@@ -39049,7 +39096,7 @@
      "id": "ipQREI6IkOiw29BOMNWT",
      "who": "eleven",
      "n": 1,
-     "t": 55.28883,
+     "t": 56.12506,
      "len": 1.1705,
      "loop": false
     },
@@ -39058,7 +39105,7 @@
      "id": "HSZzchjhGGCUHprbXaxb",
      "who": "eleven",
      "n": 2,
-     "t": 56.80931,
+     "t": 57.64554,
      "len": 1.0755,
      "loop": false
     },
@@ -39067,7 +39114,7 @@
      "id": "ySyOijhXwfGf1pn7mIjr",
      "who": "eleven",
      "n": 3,
-     "t": 58.23485,
+     "t": 59.07108,
      "len": 1.1294,
      "loop": false
     },
@@ -39076,7 +39123,7 @@
      "id": "W0EnwvIWzOqs7AUZFcXL",
      "who": "eleven",
      "n": 1,
-     "t": 59.71425,
+     "t": 60.55048,
      "len": 0.9104,
      "loop": false
     },
@@ -39085,7 +39132,7 @@
      "id": "RwNbUox1UHkaG7RcDXHG",
      "who": "eleven",
      "n": 2,
-     "t": 60.97467,
+     "t": 61.8109,
      "len": 0.8681,
      "loop": false
     },
@@ -39094,7 +39141,7 @@
      "id": "oY1cwxYW2PCqwVGHxREc",
      "who": "eleven",
      "n": 3,
-     "t": 62.19279,
+     "t": 63.02902,
      "len": 0.8631,
      "loop": false
     },
@@ -39103,7 +39150,7 @@
      "id": "oRH8rn7Ib67U7m4C4wUe",
      "who": "eleven",
      "n": 1,
-     "t": 63.4059,
+     "t": 64.24213,
      "len": 0.8386,
      "loop": false
     },
@@ -39112,7 +39159,7 @@
      "id": "AaYN16S12pt9VIoZl7qa",
      "who": "eleven",
      "n": 2,
-     "t": 64.59452,
+     "t": 65.43075,
      "len": 0.819,
      "loop": false
     },
@@ -39121,7 +39168,7 @@
      "id": "Kcza2HmpUdqEV8BmIQmO",
      "who": "eleven",
      "n": 3,
-     "t": 65.7635,
+     "t": 66.59973,
      "len": 0.8724,
      "loop": false
     },
@@ -39130,7 +39177,7 @@
      "id": "qk6cliuNvSJIJDvYOu7v",
      "who": "eleven",
      "n": 1,
-     "t": 66.98585,
+     "t": 67.82208,
      "len": 0.4731,
      "loop": false
     },
@@ -39139,7 +39186,7 @@
      "id": "Gdmz2kDxHdXGGmqZTMnB",
      "who": "eleven",
      "n": 2,
-     "t": 67.809,
+     "t": 68.64523,
      "len": 0.4994,
      "loop": false
     },
@@ -39148,7 +39195,7 @@
      "id": "BxfJK2jxBGrOpBUPZTxO",
      "who": "eleven",
      "n": 3,
-     "t": 68.65844,
+     "t": 69.49467,
      "len": 0.4876,
      "loop": false
     },
@@ -39157,7 +39204,7 @@
      "id": "PxW8YjpieF3eBlzcgGYA",
      "who": "eleven",
      "n": 1,
-     "t": 69.49604,
+     "t": 70.33227,
      "len": 0.6896,
      "loop": false
     },
@@ -39166,7 +39213,7 @@
      "id": "gvd3qiJR2slcTSGs9UWt",
      "who": "eleven",
      "n": 2,
-     "t": 70.53569,
+     "t": 71.37192,
      "len": 0.7443,
      "loop": false
     },
@@ -39175,25 +39222,16 @@
      "id": "5Mkqdsc9SiaYmUfeKaPV",
      "who": "eleven",
      "n": 3,
-     "t": 71.63,
+     "t": 72.46623,
      "len": 0.7129,
      "loop": false
     },
     {
      "file": "crawl_drag_loop",
-     "id": "0XMu97aVpJR16GYst8SG",
-     "who": "eleven",
-     "n": 1,
-     "t": 72.69288,
-     "len": 3.3367,
-     "loop": true
-    },
-    {
-     "file": "crawl_drag_loop",
      "id": "Md6M3V4ZwpV276bsQg9A",
      "who": "eleven",
-     "n": 2,
-     "t": 76.37963,
+     "n": 1,
+     "t": 73.5291,
      "len": 3.4,
      "loop": true
     },
@@ -39201,8 +39239,17 @@
      "file": "crawl_drag_loop",
      "id": "rnDWymQQvNNqeXSiGk2c",
      "who": "eleven",
+     "n": 2,
+     "t": 77.2791,
+     "len": 3.4,
+     "loop": true
+    },
+    {
+     "file": "crawl_drag_loop",
+     "id": "MZHDYhSLPKIGeSmGmE4D",
+     "who": "eleven",
      "n": 3,
-     "t": 80.12963,
+     "t": 81.0291,
      "len": 3.4,
      "loop": true
     },
@@ -39211,7 +39258,7 @@
      "id": "WsyFlqY47DkpniOrOVSX",
      "who": "eleven",
      "n": 1,
-     "t": 83.87963,
+     "t": 84.7791,
      "len": 0.6713,
      "loop": false
     },
@@ -39220,7 +39267,7 @@
      "id": "vyH0mOfJpLDQ1uRyiL38",
      "who": "eleven",
      "n": 2,
-     "t": 84.90094,
+     "t": 85.80042,
      "len": 0.6172,
      "loop": false
     },
@@ -39229,7 +39276,7 @@
      "id": "ljNmN0xiPJyr2uYpMCdd",
      "who": "eleven",
      "n": 3,
-     "t": 85.8681,
+     "t": 86.76758,
      "len": 0.6579,
      "loop": false
     },
@@ -39238,7 +39285,7 @@
      "id": "Qkrbtzdtv7vKmIyFuRcE",
      "who": "eleven",
      "n": 1,
-     "t": 86.87602,
+     "t": 87.7755,
      "len": 1.2584,
      "loop": false
     }
@@ -39246,7 +39293,7 @@
    "local": "snd/sfx_05.mp4"
   },
   "06_Bosses_and_Champions": {
-   "sprite": "/_blob/f663eaa3e1e42afd0a4be0cfa3bfb4d2",
+   "sprite": "/_blob/083d647985dde0a946e9ddd54962c2bc",
    "mark": 0.1,
    "takes": [
     {
@@ -39350,11 +39397,11 @@
     },
     {
      "file": "boss_claw_raise",
-     "id": "s1YkVvcfmKajZWbZfDec",
+     "id": "hmDskBS1Dar7Thw4GjUZ",
      "who": "eleven",
      "n": 1,
      "t": 46.36925,
-     "len": 1.1181,
+     "len": 0.9267,
      "loop": false
     },
     {
@@ -39362,7 +39409,7 @@
      "id": "waa19Bnc5SftSN6stEH1",
      "who": "eleven",
      "n": 1,
-     "t": 47.83735,
+     "t": 47.64594,
      "len": 1.1,
      "loop": false
     },
@@ -39371,7 +39418,7 @@
      "id": "XHrwl6kPL62HTdnD15SE",
      "who": "eleven",
      "n": 1,
-     "t": 49.28735,
+     "t": 49.09594,
      "len": 1.1733,
      "loop": false
     },
@@ -39380,7 +39427,7 @@
      "id": "zeAlbyvcT7et7g27FnoD",
      "who": "eleven",
      "n": 1,
-     "t": 50.81069,
+     "t": 50.61927,
      "len": 1.814,
      "loop": false
     },
@@ -39389,7 +39436,7 @@
      "id": "m5jBUbY5fFtjKzN7YzyW",
      "who": "eleven",
      "n": 1,
-     "t": 52.97469,
+     "t": 52.78327,
      "len": 1.7771,
      "loop": false
     },
@@ -39398,7 +39445,7 @@
      "id": "TvZ1AVWUlQsl3SiNKdVv",
      "who": "eleven",
      "n": 1,
-     "t": 55.10181,
+     "t": 54.9104,
      "len": 2.48,
      "loop": false
     },
@@ -39407,7 +39454,7 @@
      "id": "8vCIWSDqjkq7W6W9vFbS",
      "who": "eleven",
      "n": 1,
-     "t": 57.93181,
+     "t": 57.7404,
      "len": 4.1477,
      "loop": false
     },
@@ -39416,7 +39463,7 @@
      "id": "zFfu0dB9GNiHokVMIRKj",
      "who": "eleven",
      "n": 1,
-     "t": 62.4295,
+     "t": 62.23808,
      "len": 2.6042,
      "loop": false
     },
@@ -39425,7 +39472,7 @@
      "id": "EXwvhICmO1WkHPgdEl1l",
      "who": "eleven",
      "n": 1,
-     "t": 65.38373,
+     "t": 65.19231,
      "len": 1.0111,
      "loop": false
     },
@@ -39434,7 +39481,7 @@
      "id": "hmLc3qseZanb6uyT93qO",
      "who": "eleven",
      "n": 1,
-     "t": 66.74485,
+     "t": 66.55344,
      "len": 0.889,
      "loop": false
     },
@@ -39443,7 +39490,7 @@
      "id": "ioqmBGXcKBMl9YJUNIVK",
      "who": "eleven",
      "n": 1,
-     "t": 67.98381,
+     "t": 67.7924,
      "len": 1.7255,
      "loop": false
     },
@@ -39452,7 +39499,7 @@
      "id": "K7Fll5227qNRNqbicUBT",
      "who": "eleven",
      "n": 1,
-     "t": 70.05929,
+     "t": 69.86787,
      "len": 1.897,
      "loop": false
     }
@@ -39503,12 +39550,12 @@
    "local": "snd/sfx_07.mp4"
   },
   "08_Echo_Altar_and_Trials": {
-   "sprite": "/_blob/3bdf43f0500651472c7cf51bb63f7b64",
+   "sprite": "/_blob/335e32e86f7bb9397f85c752b04ed8b2",
    "mark": 0.1,
    "takes": [
     {
      "file": "altar_hum_loop",
-     "id": "3KXVDKw5KkNepo4mOnNK",
+     "id": "d0nMtsdT0gmXJZqkO7GA",
      "who": "eleven",
      "n": 1,
      "t": 0.35002,
@@ -39517,11 +39564,11 @@
     },
     {
      "file": "altar_open",
-     "id": "7ECvexQ0zihjQPodU8zC",
+     "id": "gresrf8TaLkUTTVlTmts",
      "who": "eleven",
      "n": 1,
      "t": 8.10002,
-     "len": 1.1542,
+     "len": 1.2265,
      "loop": false
     },
     {
@@ -39529,17 +39576,17 @@
      "id": "0YeBep4Hzv5hR9rYQJxJ",
      "who": "eleven",
      "n": 1,
-     "t": 9.60423,
+     "t": 9.6765,
      "len": 2.5571,
      "loop": false
     },
     {
      "file": "kit_claim",
-     "id": "Bm1Y3mYrxhCrbRk8RH8J",
+     "id": "GOgJA7tlDf3NsifehJGG",
      "who": "eleven",
      "n": 1,
-     "t": 12.51137,
-     "len": 1.383,
+     "t": 12.58365,
+     "len": 1.5695,
      "loop": false
     },
     {
@@ -39547,7 +39594,7 @@
      "id": "ZleSLuRlp5kVo4HyQadp",
      "who": "eleven",
      "n": 1,
-     "t": 14.24435,
+     "t": 14.50315,
      "len": 0.9073,
      "loop": false
     },
@@ -39556,7 +39603,7 @@
      "id": "v1qCiQcLTWyxipM7snrY",
      "who": "eleven",
      "n": 1,
-     "t": 15.50169,
+     "t": 15.76048,
      "len": 1.3611,
      "loop": false
     },
@@ -39565,7 +39612,7 @@
      "id": "gTi2pYq1FIOZrJDUnw7r",
      "who": "eleven",
      "n": 2,
-     "t": 17.21275,
+     "t": 17.47154,
      "len": 1.2739,
      "loop": false
     },
@@ -39574,7 +39621,7 @@
      "id": "rstavBsiOP25nhcVCvq0",
      "who": "eleven",
      "n": 3,
-     "t": 18.8366,
+     "t": 19.0954,
      "len": 1.2624,
      "loop": false
     },
@@ -39583,7 +39630,7 @@
      "id": "r6WvuVUeQegslxac9I9I",
      "who": "eleven",
      "n": 1,
-     "t": 20.44902,
+     "t": 20.70781,
      "len": 1.1483,
      "loop": false
     },
@@ -39592,7 +39639,7 @@
      "id": "YaIIPPFvtzu9gU82q4Rc",
      "who": "eleven",
      "n": 2,
-     "t": 21.94735,
+     "t": 22.20615,
      "len": 1.1523,
      "loop": false
     },
@@ -39601,16 +39648,16 @@
      "id": "d4bXPrn4qxxnUI24eqkI",
      "who": "eleven",
      "n": 3,
-     "t": 23.44969,
+     "t": 23.70848,
      "len": 1.1676,
      "loop": false
     },
     {
      "file": "ring_fill_loop",
-     "id": "lGcEBQUfk4fXNIhmcIbR",
+     "id": "EfvKyrvtGjDjKj52mP65",
      "who": "eleven",
      "n": 1,
-     "t": 24.96727,
+     "t": 25.22606,
      "len": 3.4,
      "loop": true
     },
@@ -39619,16 +39666,16 @@
      "id": "K2XtPQZpi1m8Ls4c1BTr",
      "who": "eleven",
      "n": 1,
-     "t": 28.71727,
+     "t": 28.97606,
      "len": 2.6289,
      "loop": false
     },
     {
      "file": "hold_hum_loop",
-     "id": "fgJ0aUCVOT6qt9bN7h4F",
+     "id": "ogLrTxU7LPSGkIB4LAHD",
      "who": "eleven",
      "n": 1,
-     "t": 31.69619,
+     "t": 31.95498,
      "len": 5.4,
      "loop": true
     },
@@ -39637,7 +39684,7 @@
      "id": "6XrImPVtO5oD3SxNaVAe",
      "who": "eleven",
      "n": 1,
-     "t": 37.44619,
+     "t": 37.70498,
      "len": 0.9659,
      "loop": false
     },
@@ -39646,7 +39693,7 @@
      "id": "mcnl4FmWcrU9g4HYqZnG",
      "who": "eleven",
      "n": 1,
-     "t": 38.76212,
+     "t": 39.02092,
      "len": 1.6741,
      "loop": false
     },
@@ -39655,7 +39702,7 @@
      "id": "FHC9a6JXpTIGPMiQGbA3",
      "who": "eleven",
      "n": 1,
-     "t": 40.78621,
+     "t": 41.045,
      "len": 1.7103,
      "loop": false
     },
@@ -39664,7 +39711,7 @@
      "id": "1EFb5ZuCviXoBJ7xVWrt",
      "who": "eleven",
      "n": 2,
-     "t": 42.84646,
+     "t": 43.10525,
      "len": 1.8304,
      "loop": false
     },
@@ -39673,7 +39720,7 @@
      "id": "6xCZHDaeSnSw6gdDfTe2",
      "who": "eleven",
      "n": 1,
-     "t": 45.02681,
+     "t": 45.2856,
      "len": 3.4696,
      "loop": false
     },
@@ -39682,7 +39729,7 @@
      "id": "4rPseq2PD8InZ29qSU22",
      "who": "eleven",
      "n": 1,
-     "t": 48.84644,
+     "t": 49.10523,
      "len": 3.2781,
      "loop": false
     },
@@ -39691,7 +39738,7 @@
      "id": "5fiW59whQDLRpP9rB18h",
      "who": "eleven",
      "n": 1,
-     "t": 52.47456,
+     "t": 52.73335,
      "len": 1.3313,
      "loop": false
     },
@@ -39700,7 +39747,7 @@
      "id": "2jpePd5uM63H1thN07RL",
      "who": "eleven",
      "n": 1,
-     "t": 54.15581,
+     "t": 54.4146,
      "len": 5.1958,
      "loop": false
     },
@@ -39709,7 +39756,7 @@
      "id": "O0UaqFYYhVNmXpLNVKpx",
      "who": "eleven",
      "n": 1,
-     "t": 59.70156,
+     "t": 59.96035,
      "len": 3.2164,
      "loop": false
     },
@@ -39718,7 +39765,7 @@
      "id": "usvnlGWbTuuIGnDq9JzP",
      "who": "eleven",
      "n": 1,
-     "t": 63.26794,
+     "t": 63.52673,
      "len": 1.9489,
      "loop": false
     },
@@ -39727,7 +39774,7 @@
      "id": "E286V4ZS0sTscHRteg9U",
      "who": "eleven",
      "n": 1,
-     "t": 65.56681,
+     "t": 65.8256,
      "len": 1.7507,
      "loop": false
     }
@@ -39735,7 +39782,7 @@
    "local": "snd/sfx_08.mp4"
   },
   "09_Tablet_of_Mysteries": {
-   "sprite": "/_blob/08ae79a214a3616b3642e77ed8203298",
+   "sprite": "/_blob/5d702b761328b9aa6356dd52bbdcf907",
    "mark": 0.1,
    "takes": [
     {
@@ -39749,7 +39796,7 @@
     },
     {
      "file": "tablet_roll_loop",
-     "id": "s4AujAhHolsXsGmk8Z0F",
+     "id": "bVBzbpIqenpjnuAFkiDK",
      "who": "eleven",
      "n": 1,
      "t": 2.09202,
@@ -39758,20 +39805,20 @@
     },
     {
      "file": "tablet_tick",
-     "id": "SxaCeDaYHoEia2n14CI3",
+     "id": "Z0Hi8ZtzDiUXgqD7nixX",
      "who": "eleven",
      "n": 1,
      "t": 5.84202,
-     "len": 0.4562,
+     "len": 0.48,
      "loop": false
     },
     {
      "file": "tablet_tick",
-     "id": "VRS31zmIiEQvwGE8WaYv",
+     "id": "7l2jdDYDDGfPeBPc04Vm",
      "who": "eleven",
      "n": 2,
-     "t": 6.64827,
-     "len": 0.4048,
+     "t": 6.67202,
+     "len": 0.48,
      "loop": false
     },
     {
@@ -39779,7 +39826,7 @@
      "id": "Hcz022DqoB151EAy5esY",
      "who": "eleven",
      "n": 1,
-     "t": 7.40306,
+     "t": 7.50202,
      "len": 0.9583,
      "loop": false
     },
@@ -39788,7 +39835,7 @@
      "id": "aICAkBQXlcBV7WJacfmd",
      "who": "eleven",
      "n": 1,
-     "t": 8.7114,
+     "t": 8.81035,
      "len": 0.981,
      "loop": false
     },
@@ -39797,7 +39844,7 @@
      "id": "NR1Gto1TMYWZSfD70rnv",
      "who": "eleven",
      "n": 1,
-     "t": 10.0424,
+     "t": 10.14135,
      "len": 0.832,
      "loop": false
     },
@@ -39806,7 +39853,7 @@
      "id": "pPv61zCWmW5hnM8qj75y",
      "who": "eleven",
      "n": 1,
-     "t": 11.2244,
+     "t": 11.32335,
      "len": 1.371,
      "loop": false
     }
@@ -39814,25 +39861,25 @@
    "local": "snd/sfx_09.mp4"
   },
   "10_Brews": {
-   "sprite": "/_blob/45d944b7d8fdf81528cd048baafa5025",
+   "sprite": "/_blob/f90264279116d00106e6dd2c638a468b",
    "mark": 0.1,
    "takes": [
     {
      "file": "brew_buy",
-     "id": "EGw37F7Kros9PoLFqjv8",
+     "id": "1cMPp7YcLboYGHm1MPhU",
      "who": "eleven",
      "n": 1,
      "t": 0.35002,
-     "len": 0.5463,
+     "len": 1.1317,
      "loop": false
     },
     {
      "file": "brew_drink",
-     "id": "pCQ1QcytDCHb0up7IaXk",
+     "id": "d4W3YihSt3Qi5yL19wRj",
      "who": "eleven",
      "n": 1,
-     "t": 1.24633,
-     "len": 2.4188,
+     "t": 1.83171,
+     "len": 2.2,
      "loop": false
     },
     {
@@ -39840,17 +39887,17 @@
      "id": "ERbtRtrM3roBqeNs0SCb",
      "who": "eleven",
      "n": 1,
-     "t": 4.01508,
+     "t": 4.38171,
      "len": 1.0,
      "loop": false
     },
     {
      "file": "brew_trollshide",
-     "id": "lSBu3q3u8pSkxbLwMUst",
+     "id": "4yxY9wG5D4Mugfz3pcz4",
      "who": "eleven",
      "n": 1,
-     "t": 5.36508,
-     "len": 1.48,
+     "t": 5.73171,
+     "len": 1.3095,
      "loop": false
     },
     {
@@ -39858,7 +39905,7 @@
      "id": "ifbuOYqlxvVcQRJjmsz1",
      "who": "eleven",
      "n": 1,
-     "t": 7.19508,
+     "t": 7.39121,
      "len": 1.4751,
      "loop": false
     },
@@ -39867,7 +39914,7 @@
      "id": "nirJF51Xtwdbxp3F8O62",
      "who": "eleven",
      "n": 1,
-     "t": 9.02023,
+     "t": 9.21635,
      "len": 1.3905,
      "loop": false
     },
@@ -39876,17 +39923,17 @@
      "id": "mDOJKf7TnhCHWydgfWvq",
      "who": "eleven",
      "n": 1,
-     "t": 10.76071,
+     "t": 10.95683,
      "len": 1.4101,
      "loop": false
     },
     {
      "file": "brew_laststand",
-     "id": "yYY5B8LSW9WnPPcVtaBr",
+     "id": "GSj3EPni3UFtgUaXF68s",
      "who": "eleven",
      "n": 1,
-     "t": 12.52079,
-     "len": 1.3529,
+     "t": 12.71692,
+     "len": 1.2049,
      "loop": false
     },
     {
@@ -39894,7 +39941,7 @@
      "id": "AfbBTWVZWE8iPzz6Cfk4",
      "who": "eleven",
      "n": 1,
-     "t": 14.22369,
+     "t": 14.27185,
      "len": 1.2916,
      "loop": false
     },
@@ -39903,7 +39950,7 @@
      "id": "l4UnAP7voyrtGxU8LZLc",
      "who": "eleven",
      "n": 1,
-     "t": 15.86531,
+     "t": 15.91348,
      "len": 1.3208,
      "loop": false
     },
@@ -39912,7 +39959,7 @@
      "id": "BV0ZakrDBnPppTys6t9N",
      "who": "eleven",
      "n": 1,
-     "t": 17.53608,
+     "t": 17.58425,
      "len": 1.3159,
      "loop": false
     },
@@ -39921,7 +39968,7 @@
      "id": "CWdrtod11HIQmPZoNOWa",
      "who": "eleven",
      "n": 1,
-     "t": 19.20196,
+     "t": 19.25012,
      "len": 1.3733,
      "loop": false
     },
@@ -39930,7 +39977,7 @@
      "id": "ICVAnpK1H5wKOFkUlFE8",
      "who": "eleven",
      "n": 1,
-     "t": 20.92521,
+     "t": 20.97337,
      "len": 1.2826,
      "loop": false
     },
@@ -39939,7 +39986,7 @@
      "id": "jCoKUxyoBDfzA6XySm67",
      "who": "eleven",
      "n": 1,
-     "t": 22.55781,
+     "t": 22.60598,
      "len": 1.1845,
      "loop": false
     },
@@ -39948,7 +39995,7 @@
      "id": "uAzWxmFr9mFoCICYk2wx",
      "who": "eleven",
      "n": 1,
-     "t": 24.09227,
+     "t": 24.14044,
      "len": 1.2152,
      "loop": false
     },
@@ -39957,7 +40004,7 @@
      "id": "JU4ebDDXnDfxYuPJMdbO",
      "who": "eleven",
      "n": 1,
-     "t": 25.65748,
+     "t": 25.70565,
      "len": 1.415,
      "loop": false
     },
@@ -39966,17 +40013,17 @@
      "id": "RNRUFNqjv5obPlcUIKPU",
      "who": "eleven",
      "n": 1,
-     "t": 27.4225,
+     "t": 27.47067,
      "len": 1.48,
      "loop": false
     },
     {
      "file": "brew_quickhand",
-     "id": "ZbsENg1rc3xiXBdtSKF4",
+     "id": "7fZ8Fg2U4H0elFV5Jt9y",
      "who": "eleven",
      "n": 1,
-     "t": 29.2525,
-     "len": 1.2188,
+     "t": 29.30067,
+     "len": 1.3237,
      "loop": false
     },
     {
@@ -39984,7 +40031,7 @@
      "id": "My7dgHBYmauw84qJ6WKU",
      "who": "eleven",
      "n": 1,
-     "t": 30.82125,
+     "t": 30.9744,
      "len": 1.1189,
      "loop": false
     },
@@ -39993,7 +40040,7 @@
      "id": "nxIvKiASFn92QnGZY7ao",
      "who": "eleven",
      "n": 1,
-     "t": 32.29013,
+     "t": 32.44327,
      "len": 1.2539,
      "loop": false
     },
@@ -40002,7 +40049,7 @@
      "id": "kvQtTVPOlFNEXmcUwZv5",
      "who": "eleven",
      "n": 1,
-     "t": 33.894,
+     "t": 34.04715,
      "len": 1.1977,
      "loop": false
     },
@@ -40011,130 +40058,130 @@
      "id": "5WEIl0AuiaYghzC3nMQj",
      "who": "eleven",
      "n": 1,
-     "t": 35.44169,
+     "t": 35.59483,
      "len": 1.3811,
      "loop": false
     },
     {
      "file": "brew_quickrevive",
-     "id": "9oHKr80ztfWilZEMnZLS",
+     "id": "1x3ZQ7klSCUjLzd7gxgq",
      "who": "eleven",
      "n": 1,
-     "t": 37.17279,
-     "len": 1.1178,
+     "t": 37.32594,
+     "len": 1.399,
      "loop": false
     }
    ],
    "local": "snd/sfx_10.mp4"
   },
   "11_Movement": {
-   "sprite": "/_blob/801cfe7d0ceb7b1d9f8922405312e510",
+   "sprite": "/_blob/f611873f5b1bc2266157cae9607d9acf",
    "mark": 0.1,
    "takes": [
     {
      "file": "sprint_start",
-     "id": "uOWdvDgVEN3eR4ZeEzFU",
+     "id": "eZsWPfAzwEjsFroaREJJ",
      "who": "eleven",
      "n": 1,
      "t": 0.35002,
-     "len": 0.5255,
+     "len": 0.7332,
      "loop": false
     },
     {
      "file": "sprint_start",
-     "id": "dMXdGD6Y74UNw7kpuh2v",
+     "id": "VBWSB58bI87UwGsoXcX1",
      "who": "eleven",
      "n": 2,
-     "t": 1.22554,
-     "len": 0.5254,
+     "t": 1.43319,
+     "len": 0.892,
      "loop": false
     },
     {
      "file": "slide_start",
-     "id": "QGXrTLMmqFE037d4ReXl",
+     "id": "tPIWpuE2xAMO7rx4i8FQ",
      "who": "eleven",
      "n": 1,
-     "t": 2.1009,
-     "len": 0.4233,
+     "t": 2.67519,
+     "len": 0.901,
      "loop": false
     },
     {
      "file": "slide_start",
-     "id": "CSwyqR7MwnzxmSa1CA7q",
+     "id": "3ts17fwsL2vks2jK99VD",
      "who": "eleven",
      "n": 2,
-     "t": 2.87419,
-     "len": 0.3815,
+     "t": 3.92619,
+     "len": 0.8948,
      "loop": false
     },
     {
      "file": "slide_loop",
-     "id": "wHLQNNg455oE7qXZiq0p",
+     "id": "rsOCVp4A2e3XDcbkqMyC",
      "who": "eleven",
      "n": 1,
-     "t": 3.60569,
-     "len": 1.184,
+     "t": 5.17098,
+     "len": 2.4,
      "loop": true
     },
     {
      "file": "land_heavy",
-     "id": "TfEJzzJbew0mOiGjCndk",
+     "id": "D5q6JulhA3QqldkBHbOu",
      "who": "eleven",
      "n": 1,
-     "t": 5.13969,
-     "len": 0.48,
+     "t": 7.92098,
+     "len": 0.8608,
      "loop": false
     },
     {
      "file": "land_heavy",
-     "id": "DmThJfAltTZFO4ZWMBKI",
+     "id": "ItxB7kKJw0xHVqF48cIN",
      "who": "eleven",
      "n": 2,
-     "t": 5.96969,
-     "len": 0.48,
+     "t": 9.13173,
+     "len": 0.816,
      "loop": false
     },
     {
      "file": "land_heavy",
-     "id": "7ndLIc86jJmYraLcRFeW",
+     "id": "ES55jFUbn2Qs0Y2BO91l",
      "who": "eleven",
      "n": 3,
-     "t": 6.79969,
-     "len": 0.48,
+     "t": 10.29775,
+     "len": 0.9344,
      "loop": false
     },
     {
      "file": "swing_trail",
-     "id": "3mHfe8D9zCvu7GHoUVhb",
+     "id": "OC85szCQjZEHDWDHNe5I",
      "who": "eleven",
      "n": 1,
-     "t": 7.62969,
-     "len": 0.4489,
+     "t": 11.5821,
+     "len": 0.8388,
      "loop": false
     },
     {
      "file": "swing_trail",
-     "id": "o2BzNjNJKZrNKF3y6HoB",
+     "id": "Yv8cUdlwlRsMq3W7rKyO",
      "who": "eleven",
      "n": 2,
-     "t": 8.42856,
-     "len": 0.443,
+     "t": 12.7709,
+     "len": 0.786,
      "loop": false
     },
     {
      "file": "swing_trail",
-     "id": "JOjNlJN8B46j58YIX5m1",
+     "id": "ncfh2ujQvOxHD8znOi08",
      "who": "eleven",
      "n": 3,
-     "t": 9.22152,
-     "len": 0.4629,
+     "t": 13.90688,
+     "len": 0.7577,
      "loop": false
     }
    ],
    "local": "snd/sfx_11.mp4"
   },
   "12_Elements": {
-   "sprite": "/_blob/8cb8be79f512f6ea993dbd953fab4f68",
+   "sprite": "/_blob/8f9cef46de78880bfc77f3f0846b395f",
    "mark": 0.1,
    "takes": [
     {
@@ -40166,7 +40213,7 @@
     },
     {
      "file": "fire/charge_loop",
-     "id": "Su20rO3sbYzOiDqrj44o",
+     "id": "66cm2a5x8BAeu5gPz8pl",
      "who": "eleven",
      "n": 1,
      "t": 3.69648,
@@ -42852,7 +42899,7 @@
    "local": "snd/sfx_16.mp4"
   },
   "17_Wonder_Weapons": {
-   "sprite": "/_blob/55796f3ac88f9cfa62faa3a6e287b10f",
+   "sprite": "/_blob/d70c0cf7fb47e10954c60386c8ca2f55",
    "mark": 0.1,
    "takes": [
     {
@@ -42866,7 +42913,7 @@
     },
     {
      "file": "soulcaller/idle_loop",
-     "id": "W4jEJxdHOPhjsxZLQXwf",
+     "id": "vZoHYkFVVAzTkkTsRoPZ",
      "who": "eleven",
      "n": 1,
      "t": 1.81298,
@@ -42938,11 +42985,11 @@
     },
     {
      "file": "javelin/draw",
-     "id": "YbSEc56vUKipEMmZUTRx",
+     "id": "dUSuzR9xQXS9Dc8bRybF",
      "who": "eleven",
      "n": 1,
      "t": 18.65758,
-     "len": 0.8519,
+     "len": 0.9566,
      "loop": false
     },
     {
@@ -42950,7 +42997,7 @@
      "id": "kTJ7NuALJ1NNORWCM6HK",
      "who": "eleven",
      "n": 1,
-     "t": 19.85952,
+     "t": 19.96421,
      "len": 5.4,
      "loop": true
     },
@@ -42959,7 +43006,7 @@
      "id": "Fq1PlPjLRZFgXbZokWiH",
      "who": "eleven",
      "n": 1,
-     "t": 25.60952,
+     "t": 25.71421,
      "len": 1.6,
      "loop": true
     },
@@ -42968,7 +43015,7 @@
      "id": "7kovp6zHoK3cXnrE3Oou",
      "who": "eleven",
      "n": 1,
-     "t": 27.55952,
+     "t": 27.66421,
      "len": 0.7032,
      "loop": false
     },
@@ -42977,25 +43024,25 @@
      "id": "ZN2SjQjEhYkof741IOwt",
      "who": "eleven",
      "n": 2,
-     "t": 28.61269,
+     "t": 28.71737,
      "len": 0.7381,
      "loop": false
     },
     {
      "file": "javelin/flight_loop",
-     "id": "uZIQDj168EUH0Q7qpGBF",
+     "id": "ipbf6oDE3BqlwZNZIAPx",
      "who": "eleven",
      "n": 1,
-     "t": 29.70075,
-     "len": 1.184,
-     "loop": true
+     "t": 29.80544,
+     "len": 0.8912,
+     "loop": false
     },
     {
      "file": "javelin/bounce",
      "id": "2LlACRNM7uCY3UuEIXob",
      "who": "eleven",
      "n": 1,
-     "t": 31.23475,
+     "t": 31.04665,
      "len": 0.7535,
      "loop": false
     },
@@ -43004,7 +43051,7 @@
      "id": "5tpYe7VK7lbeL4Lgbzv1",
      "who": "eleven",
      "n": 2,
-     "t": 32.33829,
+     "t": 32.15019,
      "len": 0.758,
      "loop": false
     },
@@ -43013,7 +43060,7 @@
      "id": "IrjuLAk4cJHNOSRiAOF1",
      "who": "eleven",
      "n": 1,
-     "t": 33.44627,
+     "t": 33.25817,
      "len": 0.8788,
      "loop": false
     },
@@ -43022,7 +43069,7 @@
      "id": "YrT2jhnsXaWjkZHCpIIw",
      "who": "eleven",
      "n": 1,
-     "t": 34.67506,
+     "t": 34.48696,
      "len": 0.9726,
      "loop": false
     },
@@ -43031,7 +43078,7 @@
      "id": "OTdlEbf5s6oRwA91ByiU",
      "who": "eleven",
      "n": 1,
-     "t": 35.99767,
+     "t": 35.80956,
      "len": 5.4,
      "loop": true
     },
@@ -43040,7 +43087,7 @@
      "id": "siTWRhgtjBzoJYD4oJhy",
      "who": "eleven",
      "n": 1,
-     "t": 41.74767,
+     "t": 41.55956,
      "len": 0.3931,
      "loop": false
     },
@@ -43049,7 +43096,7 @@
      "id": "mrW3GgWuVUF0pGV9nFgX",
      "who": "eleven",
      "n": 2,
-     "t": 42.49077,
+     "t": 42.30267,
      "len": 0.3278,
      "loop": false
     },
@@ -43058,7 +43105,7 @@
      "id": "SMPRNF4XTY0ONTRDRPWw",
      "who": "eleven",
      "n": 3,
-     "t": 43.16854,
+     "t": 42.98044,
      "len": 0.3793,
      "loop": false
     },
@@ -43067,7 +43114,7 @@
      "id": "Lf48JISdavwTyXeEzm5j",
      "who": "eleven",
      "n": 1,
-     "t": 43.89781,
+     "t": 43.70971,
      "len": 0.4768,
      "loop": false
     },
@@ -43076,7 +43123,7 @@
      "id": "yJmlSaXZceFwWdPCemjh",
      "who": "eleven",
      "n": 1,
-     "t": 44.7246,
+     "t": 44.5365,
      "len": 1.059,
      "loop": false
     },
@@ -43085,7 +43132,7 @@
      "id": "SHVn0XPJHHlIYbGTiyGS",
      "who": "eleven",
      "n": 1,
-     "t": 46.13365,
+     "t": 45.94554,
      "len": 5.4,
      "loop": true
     },
@@ -43094,7 +43141,7 @@
      "id": "uYz1G3HG0xKE8dx4kPKY",
      "who": "eleven",
      "n": 1,
-     "t": 51.88365,
+     "t": 51.69554,
      "len": 0.9232,
      "loop": false
     },
@@ -43103,7 +43150,7 @@
      "id": "fkttdc3RVRiHt8BMW5xo",
      "who": "eleven",
      "n": 2,
-     "t": 53.15683,
+     "t": 52.96873,
      "len": 0.9158,
      "loop": false
     },
@@ -43112,7 +43159,7 @@
      "id": "pMfcODWi3Fes9rbgHSSh",
      "who": "eleven",
      "n": 1,
-     "t": 54.42262,
+     "t": 54.23452,
      "len": 4.4,
      "loop": true
     },
@@ -43121,7 +43168,7 @@
      "id": "CFX5BF4g6y5bAFvjpkI5",
      "who": "eleven",
      "n": 1,
-     "t": 59.17262,
+     "t": 58.98452,
      "len": 1.079,
      "loop": false
     },
@@ -43130,7 +43177,7 @@
      "id": "9znRbKlH1jwSxyWelpC3",
      "who": "eleven",
      "n": 1,
-     "t": 60.60162,
+     "t": 60.41352,
      "len": 1.1965,
      "loop": false
     },
@@ -43139,7 +43186,7 @@
      "id": "MvstRZhtYakOLteKcgyO",
      "who": "eleven",
      "n": 1,
-     "t": 62.14817,
+     "t": 61.96006,
      "len": 5.4,
      "loop": true
     },
@@ -43148,7 +43195,7 @@
      "id": "V4J2jCmEgOpkJ0kDFvNS",
      "who": "eleven",
      "n": 1,
-     "t": 67.89817,
+     "t": 67.71006,
      "len": 0.7308,
      "loop": false
     },
@@ -43157,7 +43204,7 @@
      "id": "vLsWBNHbKI6Wx6gfzHT9",
      "who": "eleven",
      "n": 2,
-     "t": 68.979,
+     "t": 68.7909,
      "len": 0.7074,
      "loop": false
     },
@@ -43166,7 +43213,7 @@
      "id": "bqsty1Dz0cpMmTtrnm3G",
      "who": "eleven",
      "n": 1,
-     "t": 70.03644,
+     "t": 69.84833,
      "len": 1.0531,
      "loop": false
     },
@@ -43175,7 +43222,7 @@
      "id": "EcVrqyVe1kWcE4hw7i62",
      "who": "eleven",
      "n": 2,
-     "t": 71.43958,
+     "t": 71.25148,
      "len": 1.1427,
      "loop": false
     },
@@ -43184,7 +43231,7 @@
      "id": "ny4eXI0aGWhtiLi4JtXI",
      "who": "eleven",
      "n": 1,
-     "t": 72.93227,
+     "t": 72.74417,
      "len": 2.697,
      "loop": false
     }
@@ -43192,7 +43239,7 @@
    "local": "snd/sfx_17.mp4"
   },
   "18_Dragon_Priest_Relics": {
-   "sprite": "/_blob/f856f85de8a48606b24aedb84761a983",
+   "sprite": "/_blob/caaab7c8a7da777f85127a8bab68a387",
    "mark": 0.1,
    "takes": [
     {
@@ -43251,12 +43298,13 @@
     },
     {
      "file": "mistblade/idle_loop",
-     "id": "ACsSqVkIG5c8jrNXLS2a",
+     "id": "w72ptF7CfVucSP7Z8jBH",
      "who": "eleven",
      "n": 1,
      "t": 15.15446,
      "len": 5.4,
-     "loop": true
+     "loop": true,
+     "quiet": 1
     },
     {
      "file": "mistblade/hit",
@@ -43413,7 +43461,7 @@
     },
     {
      "file": "stormblade/idle_loop",
-     "id": "lCA0XmYTtNPLEZlialE4",
+     "id": "0Up9fRB7gZ5NjvBS9zGf",
      "who": "eleven",
      "n": 1,
      "t": 59.74502,
@@ -43467,7 +43515,7 @@
     },
     {
      "file": "sacrifice/idle_loop",
-     "id": "3UbT2BC03i7QWDIr88R1",
+     "id": "WJOkpyqDfACDY2YDsWQ8",
      "who": "eleven",
      "n": 1,
      "t": 75.01548,
@@ -43557,20 +43605,20 @@
     },
     {
      "file": "griefblade/heavy",
-     "id": "EpASeUPaYLfxBokWiwQV",
+     "id": "a0zXwizYPwUj9dncl2s0",
      "who": "eleven",
      "n": 1,
      "t": 99.01744,
-     "len": 2.4439,
+     "len": 1.9641,
      "loop": false
     },
     {
      "file": "griefblade/heavy",
-     "id": "yu2vZoAhQ2YlGnU0FShE",
+     "id": "Iwbo6DOXawKMLvQUXxQh",
      "who": "eleven",
      "n": 2,
-     "t": 101.81137,
-     "len": 2.4764,
+     "t": 101.33158,
+     "len": 1.9618,
      "loop": false
     },
     {
@@ -43578,7 +43626,7 @@
      "id": "NTES0Y4MBpVzmPLdKz4y",
      "who": "eleven",
      "n": 1,
-     "t": 104.63779,
+     "t": 103.6434,
      "len": 5.4,
      "loop": true
     },
@@ -43587,7 +43635,7 @@
      "id": "KZ9mPNhfcTCqu9Q4O2Cw",
      "who": "eleven",
      "n": 1,
-     "t": 110.38779,
+     "t": 109.3934,
      "len": 0.8754,
      "loop": false
     },
@@ -43596,7 +43644,7 @@
      "id": "oKBGDUmDo5OLIFa9DscG",
      "who": "eleven",
      "n": 2,
-     "t": 111.61315,
+     "t": 110.61875,
      "len": 0.8638,
      "loop": false
     },
@@ -43605,26 +43653,26 @@
      "id": "IwlRSo6GEgua2U27D1Nt",
      "who": "eleven",
      "n": 3,
-     "t": 112.82694,
+     "t": 111.83254,
      "len": 0.8478,
      "loop": false
     },
     {
      "file": "sealbreaker/heavy",
-     "id": "HtA64QioPuDyGoCSBkG2",
+     "id": "qYsYLPZh7ZzvA8SiF2nX",
      "who": "eleven",
      "n": 1,
-     "t": 114.02473,
-     "len": 2.428,
+     "t": 113.03033,
+     "len": 2.2048,
      "loop": false
     },
     {
      "file": "sealbreaker/heavy",
-     "id": "aayNyZTryTw8H5zprNv3",
+     "id": "ivPeQGrN0HNz5VSAc9wi",
      "who": "eleven",
      "n": 2,
-     "t": 116.80275,
-     "len": 2.48,
+     "t": 115.58512,
+     "len": 2.0486,
      "loop": false
     },
     {
@@ -43632,7 +43680,7 @@
      "id": "C5IjZeqvtxWbCfNb1zeX",
      "who": "eleven",
      "n": 1,
-     "t": 119.63275,
+     "t": 117.98371,
      "len": 5.4,
      "loop": true
     },
@@ -43641,7 +43689,7 @@
      "id": "kyXyRbE4Ndkz0KMZPYTT",
      "who": "eleven",
      "n": 1,
-     "t": 125.38275,
+     "t": 123.73371,
      "len": 0.9598,
      "loop": false
     },
@@ -43650,7 +43698,7 @@
      "id": "6LpPUfE6xeN0gUiUXYOy",
      "who": "eleven",
      "n": 2,
-     "t": 126.69254,
+     "t": 125.0435,
      "len": 0.9513,
      "loop": false
     },
@@ -43659,7 +43707,7 @@
      "id": "rL47az3LAtFM9KlZj3ni",
      "who": "eleven",
      "n": 3,
-     "t": 127.99387,
+     "t": 126.34483,
      "len": 0.8823,
      "loop": false
     },
@@ -43668,7 +43716,7 @@
      "id": "mkJDDZVq8NQc5zUMtDjk",
      "who": "eleven",
      "n": 1,
-     "t": 129.22619,
+     "t": 127.57715,
      "len": 2.1795,
      "loop": false
     },
@@ -43677,7 +43725,7 @@
      "id": "vNYPQu2j8TUmPxp01po7",
      "who": "eleven",
      "n": 2,
-     "t": 131.75569,
+     "t": 130.10665,
      "len": 2.4782,
      "loop": false
     },
@@ -43686,7 +43734,7 @@
      "id": "vWzdiAWaHuEliOfHuVnW",
      "who": "eleven",
      "n": 1,
-     "t": 134.58388,
+     "t": 132.93483,
      "len": 5.4,
      "loop": true
     },
@@ -43695,7 +43743,7 @@
      "id": "kRRyOs6QltjYisq5tpep",
      "who": "eleven",
      "n": 1,
-     "t": 140.33388,
+     "t": 138.68483,
      "len": 0.9224,
      "loop": false
     },
@@ -43704,7 +43752,7 @@
      "id": "0lt6iLty1vQ5qqcFcM0x",
      "who": "eleven",
      "n": 2,
-     "t": 141.60629,
+     "t": 139.95725,
      "len": 0.8982,
      "loop": false
     },
@@ -43713,7 +43761,7 @@
      "id": "pkDj4ihllsUmJZDomyZh",
      "who": "eleven",
      "n": 3,
-     "t": 142.8545,
+     "t": 141.20546,
      "len": 0.9483,
      "loop": false
     },
@@ -43722,7 +43770,7 @@
      "id": "6g9TXik2skqAM03YwoXj",
      "who": "eleven",
      "n": 1,
-     "t": 144.15281,
+     "t": 142.50377,
      "len": 2.069,
      "loop": false
     },
@@ -43731,7 +43779,7 @@
      "id": "tZbhedaUswzTBGaujjP6",
      "who": "eleven",
      "n": 2,
-     "t": 146.57179,
+     "t": 144.92275,
      "len": 2.0919,
      "loop": false
     }
@@ -43739,7 +43787,7 @@
    "local": "snd/sfx_18.mp4"
   },
   "19_Tablet_Weapons": {
-   "sprite": "/_blob/66c996596ee3eeabe1e0d36bc2dd1709",
+   "sprite": "/_blob/008333bb2647eb85380c0716b840dfa6",
    "mark": 0.1,
    "takes": [
     {
@@ -43860,47 +43908,11 @@
      "loop": false
     },
     {
-     "file": "wanderstar/star_cast",
-     "id": "gmM5eHMWfHZ1wz8Be3iN",
-     "who": "eleven",
-     "n": 1,
-     "t": 23.13246,
-     "len": 1.3235,
-     "loop": false
-    },
-    {
-     "file": "wanderstar/star_cast",
-     "id": "zSvbBI02e2deUGsFVP3m",
-     "who": "eleven",
-     "n": 2,
-     "t": 24.80598,
-     "len": 1.2993,
-     "loop": false
-    },
-    {
-     "file": "wanderstar/star_bounce",
-     "id": "sqfmqoq4EZuWLrrieO37",
-     "who": "eleven",
-     "n": 1,
-     "t": 26.45525,
-     "len": 1.367,
-     "loop": false
-    },
-    {
-     "file": "wanderstar/star_bounce",
-     "id": "4jfP2BaEEP1lEgCC2j6J",
-     "who": "eleven",
-     "n": 2,
-     "t": 28.17223,
-     "len": 1.341,
-     "loop": false
-    },
-    {
      "file": "frostmourn/slow",
      "id": "V4D0zJAz8NlWIUtvfuiy",
      "who": "eleven",
      "n": 1,
-     "t": 29.86319,
+     "t": 23.13246,
      "len": 1.3719,
      "loop": false
     },
@@ -43909,7 +43921,7 @@
      "id": "fUF5oCwX5QbDQ5sV5LMK",
      "who": "eleven",
      "n": 2,
-     "t": 31.58504,
+     "t": 24.85431,
      "len": 1.3954,
      "loop": false
     },
@@ -43918,7 +43930,7 @@
      "id": "X6XcJ1gN8n9zuAtrtfuV",
      "who": "eleven",
      "n": 1,
-     "t": 33.3304,
+     "t": 26.59967,
      "len": 1.4563,
      "loop": false
     },
@@ -43927,26 +43939,8 @@
      "id": "jqw0HE28vnEDeUmyub2g",
      "who": "eleven",
      "n": 2,
-     "t": 35.13669,
+     "t": 28.40596,
      "len": 1.3901,
-     "loop": false
-    },
-    {
-     "file": "silverscythe/flash",
-     "id": "Wkf57SYEJJAeQHh1NN9o",
-     "who": "eleven",
-     "n": 1,
-     "t": 36.87683,
-     "len": 1.2796,
-     "loop": false
-    },
-    {
-     "file": "silverscythe/flash",
-     "id": "egFZb74iCsIXP0DGq8JH",
-     "who": "eleven",
-     "n": 2,
-     "t": 38.50642,
-     "len": 1.386,
      "loop": false
     },
     {
@@ -43954,7 +43948,7 @@
      "id": "rJVM7mqDhD2IPdgxVjSH",
      "who": "eleven",
      "n": 1,
-     "t": 40.2424,
+     "t": 30.1461,
      "len": 1.1901,
      "loop": false
     },
@@ -43963,7 +43957,7 @@
      "id": "tDK8Abwj6oYCrKQq1uGw",
      "who": "eleven",
      "n": 2,
-     "t": 41.78246,
+     "t": 31.68617,
      "len": 1.1853,
      "loop": false
     },
@@ -43972,7 +43966,7 @@
      "id": "jyRFXbWJJtDiQoJlNKit",
      "who": "eleven",
      "n": 1,
-     "t": 43.31775,
+     "t": 33.22146,
      "len": 1.215,
      "loop": false
     },
@@ -43981,7 +43975,7 @@
      "id": "YNr7O7GYotXxapuvJ2EU",
      "who": "eleven",
      "n": 2,
-     "t": 44.88273,
+     "t": 34.78644,
      "len": 1.4136,
      "loop": false
     },
@@ -43990,7 +43984,7 @@
      "id": "FLXjzgaqgbNXbkGaRelM",
      "who": "eleven",
      "n": 1,
-     "t": 46.64629,
+     "t": 36.55,
      "len": 1.276,
      "loop": false
     },
@@ -43999,7 +43993,7 @@
      "id": "xgxn7DTP0Z6qtXyQZlCC",
      "who": "eleven",
      "n": 2,
-     "t": 48.27229,
+     "t": 38.176,
      "len": 1.3354,
      "loop": false
     },
@@ -44008,7 +44002,7 @@
      "id": "3suSGiyWQe5xOynGG7ZC",
      "who": "eleven",
      "n": 1,
-     "t": 49.95769,
+     "t": 39.8614,
      "len": 1.2656,
      "loop": false
     },
@@ -44017,7 +44011,7 @@
      "id": "Kk3taqSYpVgVbsCfgyjk",
      "who": "eleven",
      "n": 2,
-     "t": 51.57333,
+     "t": 41.47704,
      "len": 1.0925,
      "loop": false
     },
@@ -44026,7 +44020,7 @@
      "id": "L1YEHyoexmUsniGKBU2z",
      "who": "eleven",
      "n": 1,
-     "t": 53.01587,
+     "t": 42.91958,
      "len": 3.4,
      "loop": true
     },
@@ -44035,7 +44029,7 @@
      "id": "Cus5xBd6TGusRaqLvvbi",
      "who": "eleven",
      "n": 1,
-     "t": 56.76587,
+     "t": 46.66958,
      "len": 1.4232,
      "loop": false
     },
@@ -44044,7 +44038,7 @@
      "id": "BRBaIeW8U6Wx4b0z6mpU",
      "who": "eleven",
      "n": 2,
-     "t": 58.53904,
+     "t": 48.44275,
      "len": 1.4061,
      "loop": false
     },
@@ -44053,7 +44047,7 @@
      "id": "TnIskXB6rWv5PdFWinGx",
      "who": "eleven",
      "n": 1,
-     "t": 60.2951,
+     "t": 50.19881,
      "len": 1.4122,
      "loop": false
     },
@@ -44062,7 +44056,7 @@
      "id": "y0GIqmKXInhncMOblOjD",
      "who": "eleven",
      "n": 2,
-     "t": 62.05729,
+     "t": 51.961,
      "len": 1.4357,
      "loop": false
     },
@@ -44071,7 +44065,7 @@
      "id": "dJXOk9RZVakPdtUh0XDC",
      "who": "eleven",
      "n": 1,
-     "t": 63.84296,
+     "t": 53.74667,
      "len": 1.34,
      "loop": false
     },
@@ -44080,7 +44074,7 @@
      "id": "6XjidF9d0l4LJNmFjK1Y",
      "who": "eleven",
      "n": 2,
-     "t": 65.53294,
+     "t": 55.43665,
      "len": 1.3269,
      "loop": false
     },
@@ -44089,7 +44083,7 @@
      "id": "AJ9BNzNAqLg6Kd5o5E75",
      "who": "eleven",
      "n": 1,
-     "t": 67.20985,
+     "t": 57.11356,
      "len": 1.1378,
      "loop": false
     },
@@ -44098,7 +44092,7 @@
      "id": "wggNydLZmIF6DjYNbcKq",
      "who": "eleven",
      "n": 2,
-     "t": 68.69763,
+     "t": 58.60133,
      "len": 1.0737,
      "loop": false
     },
@@ -44107,7 +44101,7 @@
      "id": "3D3ZgRViZ19SpYEAy1vA",
      "who": "eleven",
      "n": 1,
-     "t": 70.12133,
+     "t": 60.02504,
      "len": 1.1912,
      "loop": false
     },
@@ -44116,7 +44110,7 @@
      "id": "0I1mTnrPBJwVQXv1MhM2",
      "who": "eleven",
      "n": 2,
-     "t": 71.66252,
+     "t": 61.56623,
      "len": 1.2818,
      "loop": false
     },
@@ -44125,7 +44119,7 @@
      "id": "ZdhwDgG73CuyTrHIjZIK",
      "who": "eleven",
      "n": 1,
-     "t": 73.29433,
+     "t": 63.19804,
      "len": 0.9394,
      "loop": false
     },
@@ -44134,7 +44128,7 @@
      "id": "TIJCgYn61tggrpqv9sJK",
      "who": "eleven",
      "n": 2,
-     "t": 74.58371,
+     "t": 64.48742,
      "len": 0.8546,
      "loop": false
     },
@@ -44143,7 +44137,7 @@
      "id": "E9sZ2azuYjdo9Vygpdyb",
      "who": "eleven",
      "n": 1,
-     "t": 75.78835,
+     "t": 65.69206,
      "len": 1.0484,
      "loop": false
     },
@@ -44152,7 +44146,7 @@
      "id": "9nCZ0TalzHe4k1rQYyRc",
      "who": "eleven",
      "n": 2,
-     "t": 77.18675,
+     "t": 67.09046,
      "len": 1.1207,
      "loop": false
     },
@@ -44161,7 +44155,7 @@
      "id": "aPwa1vefy3zPiZ2JbbRV",
      "who": "eleven",
      "n": 1,
-     "t": 78.6575,
+     "t": 68.56121,
      "len": 0.7862,
      "loop": false
     },
@@ -44170,7 +44164,7 @@
      "id": "N4ymAsZENXO7cu7iJuPB",
      "who": "eleven",
      "n": 2,
-     "t": 79.79371,
+     "t": 69.69742,
      "len": 1.1919,
      "loop": false
     },
@@ -44179,16 +44173,16 @@
      "id": "XqOxF8e5Zia3EwAne7Rr",
      "who": "eleven",
      "n": 1,
-     "t": 81.33563,
+     "t": 71.23933,
      "len": 3.4,
      "loop": true
     },
     {
      "file": "sweetroll/fuse_loop",
-     "id": "fSC08QVf28Nd8kpbuFIv",
+     "id": "Bj5Q24VDQFz0lmyXjPIM",
      "who": "eleven",
      "n": 1,
-     "t": 85.08563,
+     "t": 74.98933,
      "len": 3.4,
      "loop": true
     },
@@ -44197,7 +44191,7 @@
      "id": "nJgKHRm3g7RNIGljADDX",
      "who": "eleven",
      "n": 1,
-     "t": 88.83563,
+     "t": 78.73933,
      "len": 1.3186,
      "loop": false
     },
@@ -44206,53 +44200,8 @@
      "id": "fj6Fms52nzMaevKTxFxW",
      "who": "eleven",
      "n": 2,
-     "t": 90.50421,
+     "t": 80.40792,
      "len": 1.3276,
-     "loop": false
-    },
-    {
-     "file": "lilatronach/pop",
-     "id": "EdcCmsZSJPBf6Uh0Shn8",
-     "who": "eleven",
-     "n": 1,
-     "t": 92.18179,
-     "len": 1.2689,
-     "loop": false
-    },
-    {
-     "file": "lilatronach/pop",
-     "id": "nvPq4ZnOdTjU785JF26n",
-     "who": "eleven",
-     "n": 2,
-     "t": 93.80067,
-     "len": 1.3451,
-     "loop": false
-    },
-    {
-     "file": "lilatronach/spin_loop",
-     "id": "6kRAlXcNKFG1JCDwwPP3",
-     "who": "eleven",
-     "n": 1,
-     "t": 95.49575,
-     "len": 3.4,
-     "loop": true
-    },
-    {
-     "file": "lilatronach/dance",
-     "id": "0r3VNMsNfwQKkaHiW7k7",
-     "who": "eleven",
-     "n": 1,
-     "t": 99.24575,
-     "len": 1.2792,
-     "loop": false
-    },
-    {
-     "file": "lilatronach/dance",
-     "id": "LnoGc9YiIVgFZf18FvCc",
-     "who": "eleven",
-     "n": 2,
-     "t": 100.875,
-     "len": 1.3571,
      "loop": false
     },
     {
@@ -44260,7 +44209,7 @@
      "id": "DPYeJzFDq3gRTCBaPhrQ",
      "who": "eleven",
      "n": 1,
-     "t": 102.58208,
+     "t": 82.0855,
      "len": 1.4251,
      "loop": false
     },
@@ -44269,7 +44218,7 @@
      "id": "z8v2tylaMlSlDmZGF8qQ",
      "who": "eleven",
      "n": 2,
-     "t": 104.35715,
+     "t": 83.86056,
      "len": 1.4006,
      "loop": false
     },
@@ -44278,7 +44227,7 @@
      "id": "Fu27SCBUJ55anqZQ7915",
      "who": "eleven",
      "n": 1,
-     "t": 106.10779,
+     "t": 85.61121,
      "len": 1.3486,
      "loop": false
     },
@@ -44287,7 +44236,7 @@
      "id": "jSrEYO5cLVL8RVa01Xs8",
      "who": "eleven",
      "n": 2,
-     "t": 107.8064,
+     "t": 87.30981,
      "len": 1.3398,
      "loop": false
     },
@@ -44296,72 +44245,27 @@
      "id": "IIPolkTx5lXH4rFyjAMa",
      "who": "eleven",
      "n": 1,
-     "t": 109.49623,
+     "t": 88.99965,
      "len": 3.4,
      "loop": true,
      "quiet": 1
     },
     {
      "file": "apocrypha/whisper",
-     "id": "TxmhR7UK9m8kGVZnm34i",
+     "id": "ZIi2Mx9o4ybbh5PZdulM",
      "who": "eleven",
      "n": 1,
-     "t": 113.24623,
-     "len": 1.418,
-     "loop": false
+     "t": 92.74965,
+     "len": 5.4,
+     "loop": true
     },
     {
      "file": "apocrypha/whisper",
-     "id": "mq3BtWkikm7fRjcIsNaj",
+     "id": "9SfoRYG5VAtBs9wj3sOv",
      "who": "eleven",
      "n": 2,
-     "t": 115.01423,
-     "len": 1.2673,
-     "loop": false
-    },
-    {
-     "file": "heartroot/heal",
-     "id": "hlMbKEYM3Cu1QUdZNmaX",
-     "who": "eleven",
-     "n": 1,
-     "t": 116.63156,
-     "len": 1.0303,
-     "loop": false
-    },
-    {
-     "file": "heartroot/heal",
-     "id": "p6PKHHDN9kv2b5RPHal2",
-     "who": "eleven",
-     "n": 2,
-     "t": 118.0119,
-     "len": 1.1332,
-     "loop": false
-    },
-    {
-     "file": "heartroot/roots",
-     "id": "Gbdk0IsiPSg8g3hjsp0O",
-     "who": "eleven",
-     "n": 1,
-     "t": 119.49513,
-     "len": 1.2358,
-     "loop": false
-    },
-    {
-     "file": "heartroot/roots",
-     "id": "q0ZBkQEWsrfgZmed2B2r",
-     "who": "eleven",
-     "n": 2,
-     "t": 121.0809,
-     "len": 1.1848,
-     "loop": false
-    },
-    {
-     "file": "heartroot/insects_loop",
-     "id": "rmzChpwnbnbbsJqz4etL",
-     "who": "eleven",
-     "n": 1,
-     "t": 122.61567,
-     "len": 3.4,
+     "t": 98.49965,
+     "len": 5.4,
      "loop": true
     },
     {
@@ -44369,7 +44273,7 @@
      "id": "2pzK7hO6kVO8TJKHoQxo",
      "who": "eleven",
      "n": 1,
-     "t": 126.36567,
+     "t": 104.24965,
      "len": 1.3552,
      "loop": false
     },
@@ -44378,185 +44282,41 @@
      "id": "eu885qnSl8ziq3pHBuEu",
      "who": "eleven",
      "n": 2,
-     "t": 128.07088,
+     "t": 105.95485,
      "len": 1.3356,
      "loop": false
     },
     {
      "file": "eggsac/spiderlings",
-     "id": "lv73GqbtzEKwqT1wn9xn",
+     "id": "1dAagojpsXfmtivC1BVq",
      "who": "eleven",
      "n": 1,
-     "t": 129.75646,
-     "len": 1.392,
+     "t": 107.64044,
+     "len": 1.0548,
      "loop": false
     },
     {
      "file": "eggsac/spiderlings",
-     "id": "rnez4cl2nWeGo1cif1VB",
+     "id": "VA9cMLDI8VzvwLhMmI04",
      "who": "eleven",
      "n": 2,
-     "t": 131.49846,
-     "len": 1.389,
-     "loop": false
-    },
-    {
-     "file": "wardshield/block",
-     "id": "gwpDf5Ib2Di5c5mDx3OE",
-     "who": "eleven",
-     "n": 1,
-     "t": 133.23746,
-     "len": 1.1986,
-     "loop": false
-    },
-    {
-     "file": "wardshield/block",
-     "id": "zHRWv6gT7nccX0WOrkSe",
-     "who": "eleven",
-     "n": 2,
-     "t": 134.78604,
-     "len": 0.9823,
-     "loop": false
-    },
-    {
-     "file": "wardshield/charge",
-     "id": "ziwGHrHSJ0wphxhNnTbd",
-     "who": "eleven",
-     "n": 1,
-     "t": 136.11831,
-     "len": 1.1849,
-     "loop": false
-    },
-    {
-     "file": "wardshield/charge",
-     "id": "jLk4q3JHgcP2PAduGKBe",
-     "who": "eleven",
-     "n": 2,
-     "t": 137.65317,
-     "len": 1.2728,
-     "loop": false
-    },
-    {
-     "file": "wardshield/break",
-     "id": "R0kWYOSxnaIeiDmpeBqA",
-     "who": "eleven",
-     "n": 1,
-     "t": 139.27598,
-     "len": 1.0023,
-     "loop": false
-    },
-    {
-     "file": "wardshield/break",
-     "id": "V0EH8oYFFiGIYKSMbKoa",
-     "who": "eleven",
-     "n": 2,
-     "t": 140.62825,
-     "len": 1.1106,
+     "t": 109.04523,
+     "len": 1.1288,
      "loop": false
     }
    ],
    "local": "snd/sfx_19.mp4"
   },
   "20_Shouts": {
-   "sprite": "/_blob/fd2abd6d8ed8fb15b4fcbe98618d2167",
+   "sprite": "/_blob/7054d594483028040dddeca8f930c09d",
    "mark": 0.1,
    "takes": [
-    {
-     "file": "skyforge_volley",
-     "id": "M5AtY1ZzhBqN5OSHvEtY",
-     "who": "eleven",
-     "n": 1,
-     "t": 0.35002,
-     "len": 2.3966,
-     "loop": false
-    },
-    {
-     "file": "thunder_lash",
-     "id": "Enr0fPXBr6a0150upwpE",
-     "who": "eleven",
-     "n": 1,
-     "t": 3.09667,
-     "len": 2.4167,
-     "loop": false
-    },
-    {
-     "file": "raise_fallen",
-     "id": "3ZzOpZxryUlFfTK9ZqL8",
-     "who": "eleven",
-     "n": 1,
-     "t": 5.8634,
-     "len": 2.3957,
-     "loop": false
-    },
-    {
-     "file": "frost_nova",
-     "id": "TTOTx6lfp0TYDtVhSEsn",
-     "who": "eleven",
-     "n": 1,
-     "t": 8.6091,
-     "len": 2.7385,
-     "loop": false
-    },
-    {
-     "file": "dwemer_quake",
-     "id": "tBp9nKSs7jgwcHXQaZx6",
-     "who": "eleven",
-     "n": 1,
-     "t": 11.69758,
-     "len": 2.6861,
-     "loop": false
-    },
-    {
-     "file": "shadow_step",
-     "id": "rh7h1PHKf61tOGDH0no7",
-     "who": "eleven",
-     "n": 1,
-     "t": 14.73365,
-     "len": 2.496,
-     "loop": false
-    },
-    {
-     "file": "deaths_harvest",
-     "id": "eCMd6cw9JWT66JU5OueF",
-     "who": "eleven",
-     "n": 1,
-     "t": 17.5796,
-     "len": 2.5563,
-     "loop": false
-    },
-    {
-     "file": "mire_grasp",
-     "id": "8FUVHWXowg7YevhZA6fb",
-     "who": "eleven",
-     "n": 1,
-     "t": 20.4859,
-     "len": 2.5688,
-     "loop": false
-    },
-    {
-     "file": "nightmare_howl",
-     "id": "xqB5dhfmRNxsTKbWcvL3",
-     "who": "eleven",
-     "n": 1,
-     "t": 23.40465,
-     "len": 2.5498,
-     "loop": false
-    },
-    {
-     "file": "arcane_singularity",
-     "id": "HctIlPAIo5J9USi2LrhF",
-     "who": "eleven",
-     "n": 1,
-     "t": 26.30446,
-     "len": 2.6682,
-     "loop": false
-    },
     {
      "file": "tiny_terrors",
      "id": "zX9YhZVOLqQCj3LjglFp",
      "who": "eleven",
      "n": 1,
-     "t": 29.32262,
+     "t": 0.35002,
      "len": 2.5924,
      "loop": false
     },
@@ -44565,7 +44325,7 @@
      "id": "aQrqPnYFrokUL9eiEb4q",
      "who": "eleven",
      "n": 1,
-     "t": 32.26502,
+     "t": 3.29242,
      "len": 2.72,
      "loop": false
     }
@@ -44573,7 +44333,7 @@
    "local": "snd/sfx_20.mp4"
   },
   "21_World": {
-   "sprite": "/_blob/a91698ab54150833083eeaffab663c2b",
+   "sprite": "/_blob/97e2b1be5750cc0457d63d47f04abae0",
    "mark": 0.1,
    "takes": [
     {
@@ -44596,11 +44356,11 @@
     },
     {
      "file": "glider_close",
-     "id": "jEg81CvsMSiC8P4DCXuG",
+     "id": "GE59ZQU56FRloE8ds1mx",
      "who": "eleven",
      "n": 1,
      "t": 5.19027,
-     "len": 0.3911,
+     "len": 1.0895,
      "loop": false
     },
     {
@@ -44608,7 +44368,7 @@
      "id": "vCkCyT1EHyuE87SxSTns",
      "who": "eleven",
      "n": 1,
-     "t": 5.93133,
+     "t": 6.62975,
      "len": 1.7562,
      "loop": false
     },
@@ -44617,7 +44377,7 @@
      "id": "S4MBUPXb85csg9i0Xkvh",
      "who": "eleven",
      "n": 1,
-     "t": 8.03752,
+     "t": 8.73594,
      "len": 0.9621,
      "loop": false
     }

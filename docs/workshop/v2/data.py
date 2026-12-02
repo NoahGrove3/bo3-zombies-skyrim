@@ -1909,7 +1909,7 @@ WAITING = [
     dict(tab='now', sub='decisions', where='Now > Decisions', what='The animation test', about='Draw a bow in first person and jump - tell me if the jump is slow and smooth.'),
 ]
 # (Dec 1: "Give me previews to approve for each one before you put it in game")
-WAITING.insert(0, dict(tab='sounds', where='Sounds', what='Every sound, take by take', about='692 takes of 422 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have.'))
+WAITING.insert(0, dict(tab='sounds', where='Sounds', what='Every sound, take by take', about='694 takes of 422 sounds, yours and the ElevenLabs ones, trimmed, looped and levelled: play each and mark Use or Redo. None goes in the game until you have.'))
 DECIDED += [
     dict(when='2026-11-29', sys='classes', q='How unique should each spell\'s Magic menu model be?', pick='One per ladder, growing each rung', where='chat', done='Built in 4d3424a.'),
     dict(when='2026-11-29', sys='classes', q='The other mods\' and Skyrim\'s spells: ours, or keep theirs?', pick='Ours on every spell', where='chat', done='Built in 4d3424a.'),

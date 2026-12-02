@@ -1508,7 +1508,7 @@ function drawSounds() {
   const takesOf = (f, i) => ((P[f.id] || {}).takes || []).filter(t => t.file === i.file);
   let show = 'all';
   try { show = localStorage.getItem('sfxshow') || 'all'; } catch (e) { }
-  const state = (f, i) => { const ts = takesOf(f, i), v = ts.map(t => mark(f, i, t).v); return !ts.length ? 'open' : v.includes('redo') ? 'redo' : v.every(x => x) ? 'done' : 'open'; };
+  const state = (f, i) => { const ts = takesOf(f, i), v = ts.map(t => mark(f, i, t).v); return i.own ? 'done' : !ts.length ? 'open' : v.includes('redo') ? 'redo' : v.every(x => x) ? 'done' : 'open'; };
   el.innerHTML = `<h2 class="sec">Sounds</h2>
 <p class="lead">Every sound the mod needs, each take ready to hear: ${S.count} sounds, ${S.folders.reduce((a, f) => a + f.items.reduce((b, i) => b + takesOf(f, i).length, 0), 0)} takes - yours and the ElevenLabs ones made for the rest. Mark each take <b>Use</b> or <b>Redo</b>. None of them goes in the game until you've marked it Use.</p>
 <div class="latest"><span class="lbl">What's been done to each take</span><ul>
@@ -1542,8 +1542,8 @@ ${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placehol
       return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="meta">${esc(f.name)} - ${fu} of ${ft} takes marked Use. ${esc(f.about)}</span></summary><div class="body">${its.map(i => `<div class="item sfx ${state(f, i)}">
 <div class="ttl"><code>${esc(i.file)}</code>${i.loop ? '<span class="pill st-ready">Loop</span>' : ''}${takesOf(f, i).length > 1 ? `<button class="btn sm" data-allk="${esc(sid(f, i))}">Use all takes</button>` : ''}</div>
 <p class="muted" style="margin:4px 0">${esc(i.what)}</p>
-<div class="sfxtakes">${takesOf(f, i).map(t => takeRow(f, i, t)).join('') || '<p class="muted" style="margin:0">New takes being made - they\'ll be here to hear.</p>'}</div>
-<details class="pr"><summary>Prompt</summary><p class="sfxp">${esc(i.prompt)}</p></details></div>`).join('')}</div></details>`;
+<div class="sfxtakes">${i.own ? `<p class="muted" style="margin:0">${esc(i.own)}</p>` : takesOf(f, i).map(t => takeRow(f, i, t)).join('') || '<p class="muted" style="margin:0">New takes being made - they\'ll be here to hear.</p>'}</div>
+${i.own ? '' : `<details class="pr"><summary>Prompt${i.redone ? ' (remade from your note)' : ''}</summary><p class="sfxp">${esc(i.prompt)}</p></details>`}</div>`).join('')}</div></details>`;
     }).join('');
     $('#sfxlist').innerHTML = html || '<p class="muted">Nothing here.</p>';
     $('#sfxstats').innerHTML = `<div class="stat green"><b>${use}</b><span>Takes to use</span></div><div class="stat ember"><b>${redo}</b><span>Takes to redo</span></div><div class="stat gold"><b>${open}</b><span>Sounds not decided</span></div><div class="stat"><b>${n}</b><span>Sounds</span></div>`;

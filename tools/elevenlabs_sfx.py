@@ -551,6 +551,54 @@ s('glider_close', 'The glider folds', 'A cloth glider folding: fabric collapsing
 s('wait_clock', 'Waiting to the hour you choose', 'Time passing quickly: a soft rushing whoosh with faint clock ticks.', 2, tail=CLEAN)
 s('save_game', 'The game saves', 'A soft magical seal: a stone thunk and a short warm shimmer.', 1, tail=CLEAN)
 
+
+# ======================================================================================== his redos (Dec 1 night, his notes in the Sounds tab)
+# each: the new prompt (his note in it), its length, loop, influence - replacing what was above; the takes he marked Redo are made again
+_CL, _DRY, _LP = 'Clean and centred, no music, no voices.', 'Dry and close, no reverb, no music, no voices.', 'Seamless even loop, no music, no voices.'
+_SOFT = 'Very soft and subtle, a smooth fade in and out.'
+REDO = {
+    '01_UI_and_HUD/ui_move': ('Dark fantasy interface sound with a modern touch: a soft low warm hum with a gentle muted chime, like a rune lighting under a fingertip. ' + _SOFT + ' ' + _CL, 0.7, False, 0.5),
+    '05_The_Dead/crawl_drag_loop': ('Undead horror game sound. A rotting body dragging itself over dirt and stone by its hands: soft wet fleshy drags, rotten fingers digging into dirt, torn cloth sliding, a faint wet slap as a hand reaches forward. Organic and fleshy, never metal scraping stone. Gnarly ghoulish flesh. ' + _LP, 4, True, 0.4),
+    '05_The_Dead/flesh_death': ('Undead horror game sound. A rotting zombie body collapsing: wet heavy flesh slumping onto stone, a soft squelch of rotten meat and a dull meaty thud. Fleshy and wet, not bony - no bones cracking. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. ' + _DRY, 1.4, False, 0.5),
+    '06_Bosses_and_Champions/boss_claw_raise': ('A giant creature raising its huge claws to strike: one heavy deep whoosh of air as the arm sweeps up high, a low rising growl under it. Big and menacing. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. ' + _DRY, 1.4, False, 0.5),
+    '08_Echo_Altar_and_Trials/altar_hum_loop': ('An ancient stone altar humming with magic: a low warm ethereal hum with soft glassy overtones, smooth and clean - no scratching, no grinding, no crackle in the background. Dusty, hollow ancient-crypt air. ' + _LP, 8, True, 0.35),
+    '08_Echo_Altar_and_Trials/altar_open': ('Opening an ancient altar\'s menu: a soft low warm magical hum swelling gently and settling. Quiet, smooth and calm. ' + _CL, 1.4, False, 0.5),
+    '08_Echo_Altar_and_Trials/kit_claim': ('Gear packed away: weapons, armour and spell tomes slid into a leather backpack - leather rustling, a buckle clinking, the soft thump of the full pack, a faint magical shimmer. ' + _CL, 1.6, False, 0.5),
+    '08_Echo_Altar_and_Trials/ring_fill_loop': ('A ring of magical light slowly filling: a low, deep, warm hum gently rising, soft and full, with a faint shimmer. Low in tone. ' + _LP, 4, True, 0.4),
+    '09_Tablet_of_Mysteries/tablet_roll_loop': ('A mystical stone tablet spinning through glowing weapons: a rhythmic magical whir of turning runes, soft glassy chimes on each pass, an arcane shimmer rising with tension. Magical, not mechanical. Skyrim-style magic with a faint eerie occult electric crackle beneath. ' + _LP, 4, True, 0.4),
+    '09_Tablet_of_Mysteries/tablet_tick': ('One glowing weapon passing on a mystical tablet: a short soft magical chime with a glassy shimmer, like a rune flickering past. ' + _CL, 0.5, False, 0.5),
+    '10_Brews/brew_buy': ('Buying at an ancient magical altar: a soft resonant chime as cursed essence is spent, a warm glow swelling, a clay bottle set down on stone. Dark fantasy. ' + _CL, 1.2, False, 0.5),
+    '10_Brews/brew_drink': ('Opening a clay bottle and drinking: a cork pop, then three gulps of liquid. No breath, no exhale and no voice at the end. ' + _CL, 2.2, False, 0.5),
+    '11_Movement/land_heavy': ('Landing softly on the ground after a jump: a gentle soft thud of boots on dirt and stone with a light rustle of cloth. ' + _SOFT + ' ' + _DRY, 1.0, False, 0.5),
+    '11_Movement/slide_loop': ('Sliding along the ground: a very soft, gentle, steady scrape of cloth and leather over dirt and small stones. Quiet and subtle. ' + _LP, 3, True, 0.4),
+    '11_Movement/slide_start': ('Dropping into a slide: a soft gentle scuff of boots and cloth meeting dirt. ' + _SOFT + ' ' + _DRY, 1.0, False, 0.5),
+    '11_Movement/sprint_start': ('Breaking into a sprint: a soft quick whoosh of air and a gentle rustle of cloth and leather. ' + _SOFT + ' ' + _DRY, 1.0, False, 0.5),
+    '11_Movement/swing_trail': ('A weapon\'s glowing trail of light: a very soft, gentle magical whoosh with a faint shimmering tail fading out. Skyrim-style magic. ' + _SOFT + ' ' + _DRY, 0.9, False, 0.5),
+    '12_Elements/fire/charge_loop': ('Fantasy game magic, roaring flame and crackling embers. Fire gathering in a cupped hand and growing stronger: flames swirling and churning, a pulsing roar that keeps surging and building in power. Skyrim-style magic with a faint eerie occult electric crackle beneath. ' + _LP, 3, True, 0.4),
+    '17_Wonder_Weapons/javelin/draw': ('Drawing a heavy spear from the back: a firm leather slide and the wooden shaft rattling, a bone spearhead scraping its holder, a faint flare of dragon fire. Nordic forged steel, leather and bone. ' + _DRY, 1.2, False, 0.5),
+    '17_Wonder_Weapons/javelin/flight_loop': ('A heavy javelin released from the hand: one powerful fast whoosh with a fiery trail, fading away. A single throw, not repeating. Nordic forged steel, leather and bone. ' + _DRY, 1.2, False, 0.5),
+    '17_Wonder_Weapons/soulcaller/idle_loop': ('A soul gem\'s very soft, quiet hum with faint distant ghostly whispering (no words), slow and calm. Very quiet. ' + _LP, 6, True, 0.35),
+    '18_Dragon_Priest_Relics/griefblade/heavy': ('A sword draining life from everyone around it: a deep sucking pull of breath-like air, ghostly wisps streaming inward, a low hollow thrum as life is stolen. Big. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. ' + _DRY, 2.5, False, 0.5),
+    '18_Dragon_Priest_Relics/mistblade/idle_loop': ('A faint, soft hiss of cold mist curling off a blade, very quiet and steady. ' + _LP, 6, True, 0.35),
+    '18_Dragon_Priest_Relics/sacrifice/idle_loop': ('A faint, soft hiss of mist drifting off a ritual dagger, very quiet and steady. ' + _LP, 6, True, 0.35),
+    '18_Dragon_Priest_Relics/sealbreaker/heavy': ('A magic seal breaking: an ancient glowing rune seal cracking like glass, a resonant magical shatter and a deep pulse of released power. Big. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. ' + _DRY, 2.5, False, 0.5),
+    '18_Dragon_Priest_Relics/stormblade/idle_loop': ('Small lightning crackling softly along a sword blade: a steady faint electric crackle and buzz. No loud bang, no whoosh. ' + _LP, 6, True, 0.35),
+    '19_Tablet_Weapons/apocrypha/whisper': ('Ethereal ghostly whispering from an ancient forbidden book: many soft breathy overlapping whispers with no clear words, drifting and eerie. ' + _LP, 6, True, 0.35),
+    '19_Tablet_Weapons/eggsac/spiderlings': ('Small frost spiders biting: quick sharp fang bites, tiny snapping jaws and a wet nip, a skitter of little legs. Fang bites, not stone scraping. Gnarly ghoulish flesh. ' + _DRY, 1.2, False, 0.5),
+    '19_Tablet_Weapons/sweetroll/fuse_loop': ('A lit fuse burning: a steady sizzling, spitting crackle of a burning fuse. ' + _LP, 4, True, 0.4),
+    '21_World/glider_close': ('Putting a cloth glider away: fabric folding and rustling, wooden struts clicking together, strapped onto the back with a soft leather buckle. Nordic forged steel, leather and bone. ' + _DRY, 1.4, False, 0.5),
+}
+# (his notes that aren't a new prompt: the sound is Skyrim's own)
+OWN = {'05_The_Dead/hit_player': 'Skyrim\'s own: your character\'s pain grunt (male or female, by your character) - your note: "The player pain grunting should be the sound for this."'}
+for f in F:
+    for i in f['items']:
+        k = f"{f['id']}/{i['file']}"
+        if k in REDO:
+            pr, sec, lp, inf = REDO[k]
+            assert len(pr) <= 450, (k, len(pr))
+            i.update(prompt=pr, secs=sec, loop=lp, infl=inf, redone=True)
+        if k in OWN: i['own'] = OWN[k]
+
 if __name__ == '__main__':
     n = sum(len(f['items']) for f in F)
     files = sum(i['takes'] for f in F for i in f['items'])

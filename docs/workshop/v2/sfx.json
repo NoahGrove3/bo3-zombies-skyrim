@@ -10,11 +10,12 @@
     {
      "file": "ui_move",
      "what": "Moving between menu choices",
-     "prompt": "Fantasy game interface sound in carved stone and forged iron, crisp and rewarding like a zombies-shooter HUD. A soft short stone tick with a faint ember crackle. Very short and subtle. Clean and centred, no music, no voices.",
-     "secs": 0.3,
+     "prompt": "Dark fantasy interface sound with a modern touch: a soft low warm hum with a gentle muted chime, like a rune lighting under a fingertip. Very soft and subtle, a smooth fade in and out. Clean and centred, no music, no voices.",
+     "secs": 0.7,
      "loop": false,
      "infl": 0.5,
-     "takes": 3
+     "takes": 3,
+     "redone": true
     },
     {
      "file": "ui_select",
@@ -568,7 +569,8 @@
      "secs": 0.6,
      "loop": false,
      "infl": 0.5,
-     "takes": 3
+     "takes": 3,
+     "own": "Skyrim's own: your character's pain grunt (male or female, by your character) - your note: \"The player pain grunting should be the sound for this.\""
     },
     {
      "file": "flesh_hit",
@@ -582,11 +584,12 @@
     {
      "file": "flesh_death",
      "what": "One of the dead falls (the body gives way)",
-     "prompt": "Undead horror game sound. A rotting body collapsing to the ground: bones cracking, a heavy limp thud. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.2,
+     "prompt": "Undead horror game sound. A rotting zombie body collapsing: wet heavy flesh slumping onto stone, a soft squelch of rotten meat and a dull meaty thud. Fleshy and wet, not bony - no bones cracking. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.4,
      "loop": false,
      "infl": 0.5,
-     "takes": 3
+     "takes": 3,
+     "redone": true
     },
     {
      "file": "body_thrown",
@@ -708,11 +711,12 @@
     {
      "file": "crawl_drag_loop",
      "what": "A legless one dragging itself at you",
-     "prompt": "Undead horror game sound. A rotting body dragging itself across stone by its hands: slow wet scrapes, fingers clawing, cloth and flesh sliding. Gnarly ghoulish flesh and gore. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Seamless even loop, no music, no voices.",
+     "prompt": "Undead horror game sound. A rotting body dragging itself over dirt and stone by its hands: soft wet fleshy drags, rotten fingers digging into dirt, torn cloth sliding, a faint wet slap as a hand reaches forward. Organic and fleshy, never metal scraping stone. Gnarly ghoulish flesh. Seamless even loop, no music, no voices.",
      "secs": 4,
      "loop": true,
      "infl": 0.4,
-     "takes": 3
+     "takes": 3,
+     "redone": true
     },
     {
      "file": "crawl_bite",
@@ -844,11 +848,12 @@
     {
      "file": "boss_claw_raise",
      "what": "A boss raises its claws (telegraph)",
-     "prompt": "A giant creature rearing up: a heavy leathery stretch, a low growl rising and scraping claws. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.2,
+     "prompt": "A giant creature raising its huge claws to strike: one heavy deep whoosh of air as the arm sweeps up high, a low rising growl under it. Big and menacing. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.4,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "boss_claw",
@@ -1010,20 +1015,22 @@
     {
      "file": "altar_hum_loop",
      "what": "The altar hums when you stand near it",
-     "prompt": "An ancient stone altar humming with magic: a low warm resonant drone with faint glassy overtones. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Seamless even loop, no music, no voices.",
+     "prompt": "An ancient stone altar humming with magic: a low warm ethereal hum with soft glassy overtones, smooth and clean - no scratching, no grinding, no crackle in the background. Dusty, hollow ancient-crypt air. Seamless even loop, no music, no voices.",
      "secs": 8,
      "loop": true,
      "infl": 0.35,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "altar_open",
      "what": "The altar menu opens",
-     "prompt": "Ancient stone grinding open with a magical blue flare and a deep resonant tone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Clean and centred, no music, no voices.",
-     "secs": 1.2,
+     "prompt": "Opening an ancient altar's menu: a soft low warm magical hum swelling gently and settling. Quiet, smooth and calm. Clean and centred, no music, no voices.",
+     "secs": 1.4,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "class_chosen",
@@ -1037,11 +1044,12 @@
     {
      "file": "kit_claim",
      "what": "Claiming your weapon, armour and spells",
-     "prompt": "Weapons and armour gathered: metal and leather settling, a magical shimmer. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Clean and centred, no music, no voices.",
-     "secs": 1.5,
+     "prompt": "Gear packed away: weapons, armour and spell tomes slid into a leather backpack - leather rustling, a buckle clinking, the soft thump of the full pack, a faint magical shimmer. Clean and centred, no music, no voices.",
+     "secs": 1.6,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "armory_buy",
@@ -1073,11 +1081,12 @@
     {
      "file": "ring_fill_loop",
      "what": "The altar's ring of light filling",
-     "prompt": "A ring of magical light filling: a slowly rising warm hum with sparkles. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dusty, hollow ancient-crypt air. Seamless even loop, no music, no voices.",
+     "prompt": "A ring of magical light slowly filling: a low, deep, warm hum gently rising, soft and full, with a faint shimmer. Low in tone. Seamless even loop, no music, no voices.",
      "secs": 4,
      "loop": true,
      "infl": 0.4,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "trial_done",
@@ -1210,20 +1219,22 @@
     {
      "file": "tablet_roll_loop",
      "what": "The Tablet rolling through the weapons",
-     "prompt": "Mystical rolling: a rhythmic spinning magical whir with stone clicks, building tension. Skyrim-style magic with a faint eerie occult electric crackle beneath. Nordic forged steel, leather and bone. Seamless even loop, no music, no voices.",
+     "prompt": "A mystical stone tablet spinning through glowing weapons: a rhythmic magical whir of turning runes, soft glassy chimes on each pass, an arcane shimmer rising with tension. Magical, not mechanical. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
      "secs": 4,
      "loop": true,
      "infl": 0.4,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "tablet_tick",
      "what": "A weapon passing on the Tablet (each tick)",
-     "prompt": "A short stone tick with a faint shimmer. Skyrim-style magic with a faint eerie occult electric crackle beneath. Nordic forged steel, leather and bone. Clean and centred, no music, no voices.",
-     "secs": 0.2,
+     "prompt": "One glowing weapon passing on a mystical tablet: a short soft magical chime with a glassy shimmer, like a rune flickering past. Clean and centred, no music, no voices.",
+     "secs": 0.5,
      "loop": false,
      "infl": 0.5,
-     "takes": 2
+     "takes": 2,
+     "redone": true
     },
     {
      "file": "tablet_land",
@@ -1274,20 +1285,22 @@
     {
      "file": "brew_buy",
      "what": "A brew bought",
-     "prompt": "A heavy clay bottle set down on wood with a coin clink. Nordic forged steel, leather and bone. Clean and centred, no music, no voices.",
-     "secs": 0.8,
+     "prompt": "Buying at an ancient magical altar: a soft resonant chime as cursed essence is spent, a warm glow swelling, a clay bottle set down on stone. Dark fantasy. Clean and centred, no music, no voices.",
+     "secs": 1.2,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "brew_drink",
      "what": "A brew drunk",
-     "prompt": "Uncorking a bottle and gulping a drink: cork pop, three big swallows, a satisfied exhale (no words). Nordic forged steel, leather and bone. Clean and centred, no music, no voices.",
-     "secs": 2.5,
+     "prompt": "Opening a clay bottle and drinking: a cork pop, then three gulps of liquid. No breath, no exhale and no voice at the end. Clean and centred, no music, no voices.",
+     "secs": 2.2,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "brew_refund",
@@ -1492,47 +1505,52 @@
     {
      "file": "sprint_start",
      "what": "The sprint winds up",
-     "prompt": "A quick burst into a sprint: armour rustling, a sharp air whoosh past the ears. Nordic forged steel, leather and bone. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 0.6,
+     "prompt": "Breaking into a sprint: a soft quick whoosh of air and a gentle rustle of cloth and leather. Very soft and subtle, a smooth fade in and out. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.0,
      "loop": false,
      "infl": 0.5,
-     "takes": 2
+     "takes": 2,
+     "redone": true
     },
     {
      "file": "slide_start",
      "what": "A slide begins (sprint + crouch)",
-     "prompt": "A person dropping into a slide on dirt and stone: a scuffing thump. Nordic forged steel, leather and bone. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 0.5,
+     "prompt": "Dropping into a slide: a soft gentle scuff of boots and cloth meeting dirt. Very soft and subtle, a smooth fade in and out. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.0,
      "loop": false,
      "infl": 0.5,
-     "takes": 2
+     "takes": 2,
+     "redone": true
     },
     {
      "file": "slide_loop",
      "what": "Sliding",
-     "prompt": "Sliding along stone and dirt: a steady scraping rush of armour and gravel. Nordic forged steel, leather and bone. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Seamless even loop, no music, no voices.",
-     "secs": 1.5,
+     "prompt": "Sliding along the ground: a very soft, gentle, steady scrape of cloth and leather over dirt and small stones. Quiet and subtle. Seamless even loop, no music, no voices.",
+     "secs": 3,
      "loop": true,
      "infl": 0.4,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "land_heavy",
      "what": "Landing from a jump",
-     "prompt": "Landing on stone in armour: a heavy thud with a metal rattle. Nordic forged steel, leather and bone. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 0.5,
+     "prompt": "Landing softly on the ground after a jump: a gentle soft thud of boots on dirt and stone with a light rustle of cloth. Very soft and subtle, a smooth fade in and out. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.0,
      "loop": false,
      "infl": 0.5,
-     "takes": 3
+     "takes": 3,
+     "redone": true
     },
     {
      "file": "swing_trail",
      "what": "A swing's trail of light (under the weapon's own swing)",
-     "prompt": "A soft magical whoosh with a bright shimmering tail. Skyrim-style magic with a faint eerie occult electric crackle beneath. Dry and close, no reverb, no music, no voices.",
-     "secs": 0.5,
+     "prompt": "A weapon's glowing trail of light: a very soft, gentle magical whoosh with a faint shimmering tail fading out. Skyrim-style magic. Very soft and subtle, a smooth fade in and out. Dry and close, no reverb, no music, no voices.",
+     "secs": 0.9,
      "loop": false,
      "infl": 0.5,
-     "takes": 3
+     "takes": 3,
+     "redone": true
     }
    ]
   },
@@ -1557,11 +1575,12 @@
     {
      "file": "fire/charge_loop",
      "what": "Fire: charging (loops while held)",
-     "prompt": "Fantasy game magic, roaring flame, crackling embers and a gas-ignition whoomp. Flames gathering and swirling in a cupped hand: low rolling fire roar with soft crackles, slowly building pressure. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Seamless even loop, no music, no voices.",
+     "prompt": "Fantasy game magic, roaring flame and crackling embers. Fire gathering in a cupped hand and growing stronger: flames swirling and churning, a pulsing roar that keeps surging and building in power. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
      "secs": 3,
      "loop": true,
      "infl": 0.4,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "fire/charge_full",
@@ -3116,11 +3135,12 @@
     {
      "file": "soulcaller/idle_loop",
      "what": "Soulcaller's Staff: its soul gem's living hum",
-     "prompt": "A soul gem alive with trapped souls: a quiet glassy hum with faint ghostly airy swirls, slowly breathing. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+     "prompt": "A soul gem's very soft, quiet hum with faint distant ghostly whispering (no words), slow and calm. Very quiet. Seamless even loop, no music, no voices.",
      "secs": 6,
      "loop": true,
      "infl": 0.35,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "soulcaller/beam_start",
@@ -3179,11 +3199,12 @@
     {
      "file": "javelin/draw",
      "what": "Wyrmspine Javelin: drawn",
-     "prompt": "A bone javelin drawn: bone creaking, dragon fire flaring along it. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. An otherworldly rising whine and buzzing hum into a heavy discharge. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.0,
+     "prompt": "Drawing a heavy spear from the back: a firm leather slide and the wooden shaft rattling, a bone spearhead scraping its holder, a faint flare of dragon fire. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.2,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "javelin/idle_loop",
@@ -3215,11 +3236,12 @@
     {
      "file": "javelin/flight_loop",
      "what": "Wyrmspine Javelin: in flight",
-     "prompt": "A javelin streaking through the air: a fast spinning whistling whoosh with fire roaring. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
-     "secs": 1.5,
-     "loop": true,
-     "infl": 0.4,
-     "takes": 1
+     "prompt": "A heavy javelin released from the hand: one powerful fast whoosh with a fiery trail, fading away. A single throw, not repeating. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "javelin/bounce",
@@ -3406,11 +3428,12 @@
     {
      "file": "mistblade/idle_loop",
      "what": "Mistblade: its calm living hum while held",
-     "prompt": "A sword wrapped in mist, an ancient dragon priest relic alive with power, idle: a quiet slow pulsing hum. Subtle. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+     "prompt": "A faint, soft hiss of cold mist curling off a blade, very quiet and steady. Seamless even loop, no music, no voices.",
      "secs": 6,
      "loop": true,
      "infl": 0.35,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "mistblade/hit",
@@ -3487,11 +3510,12 @@
     {
      "file": "stormblade/idle_loop",
      "what": "Storm Blade: its calm living hum while held",
-     "prompt": "A lightning sword, an ancient dragon priest relic alive with power, idle: a quiet slow pulsing hum. Subtle. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+     "prompt": "Small lightning crackling softly along a sword blade: a steady faint electric crackle and buzz. No loud bang, no whoosh. Seamless even loop, no music, no voices.",
      "secs": 6,
      "loop": true,
      "infl": 0.35,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "stormblade/hit",
@@ -3514,11 +3538,12 @@
     {
      "file": "sacrifice/idle_loop",
      "what": "Sacrifice Knife: its calm living hum while held",
-     "prompt": "A ritual dagger, an ancient dragon priest relic alive with power, idle: a quiet slow pulsing hum. Subtle. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+     "prompt": "A faint, soft hiss of mist drifting off a ritual dagger, very quiet and steady. Seamless even loop, no music, no voices.",
      "secs": 6,
      "loop": true,
      "infl": 0.35,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "sacrifice/hit",
@@ -3559,11 +3584,12 @@
     {
      "file": "griefblade/heavy",
      "what": "Grief Blade: its heavy",
-     "prompt": "Relic power: a haunting wail-like wind (not a voice) that weakens all around. Big. An otherworldly rising whine and buzzing hum into a heavy discharge. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+     "prompt": "A sword draining life from everyone around it: a deep sucking pull of breath-like air, ghostly wisps streaming inward, a low hollow thrum as life is stolen. Big. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
      "secs": 2.5,
      "loop": false,
      "infl": 0.5,
-     "takes": 2
+     "takes": 2,
+     "redone": true
     },
     {
      "file": "sealbreaker/idle_loop",
@@ -3586,11 +3612,12 @@
     {
      "file": "sealbreaker/heavy",
      "what": "Sealbreaker: its heavy",
-     "prompt": "Relic power: a ground shockwave that staggers everything. Big. An otherworldly rising whine and buzzing hum into a heavy discharge. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+     "prompt": "A magic seal breaking: an ancient glowing rune seal cracking like glass, a resonant magical shatter and a deep pulse of released power. Big. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
      "secs": 2.5,
      "loop": false,
      "infl": 0.5,
-     "takes": 2
+     "takes": 2,
+     "redone": true
     },
     {
      "file": "nightcaller/idle_loop",
@@ -3868,11 +3895,12 @@
     {
      "file": "sweetroll/fuse_loop",
      "what": "Sweetroll of the Damned: its fuse burning",
-     "prompt": "Weapon sound: a lit fuse sizzling and spitting sparks. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
+     "prompt": "A lit fuse burning: a steady sizzling, spitting crackle of a burning fuse. Seamless even loop, no music, no voices.",
      "secs": 4,
      "loop": true,
      "infl": 0.4,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "sweetroll/boom",
@@ -3913,11 +3941,12 @@
     {
      "file": "apocrypha/whisper",
      "what": "Grasp of Apocrypha: the book whispers",
-     "prompt": "Weapon sound: eerie breathy whispers of air and pages rustling from an ancient book (no words). Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
+     "prompt": "Ethereal ghostly whispering from an ancient forbidden book: many soft breathy overlapping whispers with no clear words, drifting and eerie. Seamless even loop, no music, no voices.",
+     "secs": 6,
+     "loop": true,
+     "infl": 0.35,
+     "takes": 2,
+     "redone": true
     },
     {
      "file": "eggsac/splat",
@@ -3931,11 +3960,12 @@
     {
      "file": "eggsac/spiderlings",
      "what": "Frostbite Egg Sac: spiderlings bite",
-     "prompt": "Weapon sound: many small spiders skittering and biting. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
+     "prompt": "Small frost spiders biting: quick sharp fang bites, tiny snapping jaws and a wet nip, a skitter of little legs. Fang bites, not stone scraping. Gnarly ghoulish flesh. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.2,
      "loop": false,
      "infl": 0.5,
-     "takes": 2
+     "takes": 2,
+     "redone": true
     }
    ]
   },
@@ -3998,11 +4028,12 @@
     {
      "file": "glider_close",
      "what": "The glider folds",
-     "prompt": "A cloth glider folding: fabric collapsing and a clip. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
-     "secs": 0.6,
+     "prompt": "Putting a cloth glider away: fabric folding and rustling, wooden struts clicking together, strapped onto the back with a soft leather buckle. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.4,
      "loop": false,
      "infl": 0.5,
-     "takes": 1
+     "takes": 1,
+     "redone": true
     },
     {
      "file": "wait_clock",
