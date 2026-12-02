@@ -2558,6 +2558,7 @@ namespace coa
 				/* (Noah, Nov 26 doc: no night or wave banners - the night counter says it) */ ;
 			} else {
 				Forms::Play(g_special ? gen::Sound::event_bloodmoon : gen::Sound::night_start);
+				Tasks::Later(2.5f, [] { Forms::Play(gen::Sound::sx_night_tally); });   // (his Sounds tab: the night's tally carved, after the night's own sound)
 				if (g_special && !Coop::Client()) TwilightNight();
 				/* (Noah, Nov 26 doc: no night or wave banners - the night counter says it) */ ;
 			}

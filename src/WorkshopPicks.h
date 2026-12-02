@@ -237,7 +237,6 @@ namespace coa::Picks
 		{ "tab_bound_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_maceofbound_brand) } }, 1 },   // his Sounds tab
 		{ "tab_giantclub_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_gianttoe_launch) } }, 1 },   // his Sounds tab
 		{ "tab_giantclub_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_gianttoe_stomp) } }, 1 },   // his Sounds tab
-		{ "tab_sweetroll_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_sweetroll_boom) } }, 1 },   // his Sounds tab
 		{ "tab_apocrypha_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_apocrypha_lash) } }, 1 },   // his Sounds tab
 		{ "tab_apocrypha_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_apocrypha_ring) } }, 1 },   // his Sounds tab
 		{ "tab_eggsac_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_eggsac_splat) } }, 1 },   // his Sounds tab
@@ -371,7 +370,6 @@ namespace coa::Picks
 		{ "tab_bound_hit", "tab_bound_hit" },
 		{ "tab_giantclub_hit", "tab_giantclub_hit" },
 		{ "tab_giantclub_heavy", "tab_giantclub_heavy" },
-		{ "tab_sweetroll_hit", "tab_sweetroll_hit" },
 		{ "tab_apocrypha_hit", "tab_apocrypha_hit" },
 		{ "tab_apocrypha_heavy", "tab_apocrypha_heavy" },
 		{ "tab_eggsac_hit", "tab_eggsac_hit" },

@@ -1088,6 +1088,11 @@ namespace coa
 				}
 				if (a_event && player && a_event->cause.get() == player && a_event->target && a_event->target.get() != player) {
 					const auto at = a_event->target->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f };
+					// (his Sounds tab) the Dragon Slayer biting a dragon (it hits them twice as hard)
+					static const RE::FormID slayer = RE::TESDataHandler::GetSingleton()->LookupFormID(gen::kSlayerWeap, gen::kPlugin);
+					if (slayer && a_event->source == slayer) {
+						if (auto* t = a_event->target->As<RE::Actor>(); t && t->HasKeywordString("ActorTypeDragon")) Audio::Mine(gen::Sound::sx_slayer_dragon_hit, at, 0.9f);
+					}
 					Picks::SpellSound(a_event->source, true, &at);   // (his Sounds tab: the class spells landing)
 				}
 				// (Tiny Terrors) a shrunk one falls to a single blow of yours, your summons' or your party's

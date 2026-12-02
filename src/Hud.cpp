@@ -6155,6 +6155,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				g_cxCh = chs[at], g_cxY = g_cxYGoal = 0;
 			}
 			if (g_cxFull.exchange(0) % 2) g_cxShowAll = !g_cxShowAll;
+			{   // (his Sounds tab) a page turned: another book or chapter opened in the Codex
+				static int lastBook = -2, lastCh = -2;
+				if ((g_cxOpenBook != lastBook || g_cxCh != lastCh) && lastBook != -2 && g_cxOpenBook >= 0) Audio::Ui(gen::Sound::sx_ui_page, 0.7f);
+				lastBook = g_cxOpenBook, lastCh = g_cxCh;
+			}
 			g_cxYGoal += g_cxScroll.exchange(0) * 70.0f * k;
 
 			// the room

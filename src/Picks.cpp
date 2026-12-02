@@ -382,9 +382,20 @@ namespace coa::Picks
 			Audio::LoopVolume(kLoopHeld, c->s[0].gain);
 		}
 	}
+	// (his Sounds tab) your shout fully recovered: ready to use again
+	void TickShoutReady()
+	{
+		static float prev = 0;
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		auto* proc = p ? p->GetActorRuntimeData().currentProcess : nullptr;
+		const float cur = proc && proc->high ? proc->high->voiceRecoveryTime : 0.0f;
+		if (prev > 0.5f && cur <= 0.0f && !p->IsDead()) Audio::Ui(gen::Sound::sx_shout_ready, 0.7f);
+		prev = cur;
+	}
 	void Tick(float a_delta)
 	{
 		TickHeld();
+		TickShoutReady();
 		if ((g_crowdT -= a_delta) > 0) return;
 		g_crowdT = 0.5f;
 		auto* p = RE::PlayerCharacter::GetSingleton();

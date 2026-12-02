@@ -1715,6 +1715,16 @@ namespace coa::Classes
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!p) return;
 			JavHang(p);
+			{   // (his Sounds tab) held to charge: its hum; thrown: its flight; back in your hand: its return
+				static bool wasAway = false, wasFly = false;
+				const bool ch = g_jav.charging && !g_jav.away;
+				if (ch && !Audio::Looping(7107)) Audio::LoopStart(7107, gen::Sound::sx_javelin_charge_loop, p), Audio::LoopVolume(7107, 0.6f);
+				else if (!ch && Audio::Looping(7107)) Audio::LoopStop(7107, 200);
+				const bool fl = g_jav.away && g_jav.flying;
+				if (fl && !wasFly) Audio::Ui(gen::Sound::sx_javelin_flight_loop, 0.6f);
+				if (!g_jav.away && wasAway && g_jav.away_t <= 12.0f) Audio::Ui(gen::Sound::sx_javelin_return, 0.7f);
+				wasFly = fl, wasAway = g_jav.away;
+			}
 			if (g_jav.away) {
 				g_jav.away_t += a_delta;
 				if (g_jav.flying) JavHide(p, true);   // (out of the hand as it's let go - not while the arm still throws)
@@ -4396,6 +4406,8 @@ namespace coa::Classes
 		if (now - last < std::chrono::milliseconds(200)) return;   // (one swing heard from both bodies)
 		last = now;
 		if (a_power) {
+			Audio::LoopStart(7106, gen::Sound::sx_slayer_heavy_loop, p), Audio::LoopVolume(7106, 0.6f);   // (his Sounds tab: the five seconds of golden fire)
+			Tasks::Later(5.0f, [] { Audio::LoopStop(7106, 700); });
 			// (Noah: "the heavy attack ... should spawn meteors from the sky that look like the smaller fireballs for 5 seconds on enemies
 			// within 20 meters of the player" - "About 8 per swing") five seconds of small golden fireballs out of the sky, one every 0.6 s,
 			// each chasing one of the dead near you (TickGoldRain); a swing during it starts the five seconds over
@@ -4667,6 +4679,7 @@ namespace coa::Classes
 		last = now;
 		const int el = g_mq.throwEl;
 		g_mq.throwEl = (g_mq.throwEl + 1) % 6;
+		Audio::Ui(gen::Sound::sx_mutagen_cycle, 0.7f);   // (his Sounds tab: the element changes to the next)
 		ThrowFlaskEl(el, false);   // fire, frost, storm, acid, holy water, void in turn
 	}
 	void TickMutagen(float a_delta)
@@ -4684,6 +4697,7 @@ namespace coa::Classes
 			g_mq.cool = 0.5f;
 			const int el = g_mq.el;
 			g_mq.el = (g_mq.el + 1) % 6;
+			Audio::Ui(gen::Sound::sx_mutagen_flask_throw, 0.6f);   // (his Sounds tab: a flask lobbed)
 			ThrowFlaskEl(el, false);
 		}
 	}
@@ -5029,6 +5043,7 @@ namespace coa::Classes
 				static bool toldFull = false;
 				if (static_cast<int>(g_soulWolves.size()) + g_soulPending < kPack) {
 					g_souls -= kSoulsPerCat;
+					Audio::Ui(gen::Sound::sx_soulcaller_sabrecat, 0.8f);   // (his Sounds tab: twenty souls - the cat comes)
 					toldFull = false;
 					CallCat(p);
 				} else if (!std::exchange(toldFull, true)) {
@@ -5050,6 +5065,12 @@ namespace coa::Classes
 				h.souls = inHand && (casting || g_souls > 0) ? g_souls : -1, h.soulsMax = kSoulsPerCat;
 			}
 			static float tick = 0;
+			{   // (his Sounds tab) the soul beam: its start, its hum while held, its let-go
+				static bool wasCast = false;
+				if (casting && !wasCast) Audio::Ui(gen::Sound::sx_soulcaller_beam_start, 0.8f), Audio::LoopStart(7109, gen::Sound::sx_soulcaller_beam_loop, p), Audio::LoopVolume(7109, 0.6f);
+				else if (!casting && wasCast) Audio::LoopStop(7109, 250), Audio::Ui(gen::Sound::sx_soulcaller_beam_end, 0.7f);
+				wasCast = casting;
+			}
 			if (casting) {
 				// (Noah, Nov 27 final: "the beam should cost mana") the beam drains magicka while it runs, and stops when there's none
 				if (auto* av = p->AsActorValueOwner(); av) {
@@ -5071,7 +5092,7 @@ namespace coa::Classes
 							++g_souls;
 							Gun::Motes(6, f->GetPosition(), 0.5f, 1.0f);
 							Gun::LightningArc(f->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, Gun::SwingFrom(), 0.0f);
-							Gun::BlastSound("light", f->GetPosition(), 0.4f);
+							Audio::Mine(gen::Sound::sx_soulcaller_soul_gain, f->GetPosition(), 0.7f);   // (his Sounds tab: a soul gained)
 						}
 						it = g_soulTaken.erase(it);
 						continue;
@@ -5470,6 +5491,11 @@ namespace coa::Classes
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!p) return;
+			{   // (his Sounds tab) each class weapon's Tier III ultimate its own sound
+				using S = gen::Sound;
+				static constexpr S kUlt[4] = { S::sx_radiant_quarterstaff_ultimate, S::sx_carian_wand_ultimate, S::sx_shadowflame_scythe_ultimate, S::sx_spellbound_rapier_ultimate };
+				if (a_cls >= 0 && a_cls < 4) Audio::Ui(kUlt[a_cls], 0.9f);
+			}
 			const int   asc = AscOf(a_w);
 			const float dm = UpgradeMult(3) * (0.7f + 0.3f * Arcana::Power()) * AscDmg(asc), sz = AscSize(asc);
 			const RE::NiPoint3 me = p->GetPosition(), dir = Gun::SwingDir();

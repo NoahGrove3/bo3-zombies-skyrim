@@ -3900,7 +3900,12 @@ namespace coa
 
 
 
-		void FangHit(RE::Actor* a_target, bool a_power) { FxScope fxs(a_power ? "bane_heavy" : "bane_light"); Props::FangHit(a_target, a_power); }
+		void FangHit(RE::Actor* a_target, bool a_power)
+		{
+			FxScope fxs(a_power ? "bane_heavy" : "bane_light");
+			if (!a_power && a_target) Audio::Mine(gen::Sound::sx_bane_ash_pull, a_target->GetPosition(), 0.6f);   // (his Sounds tab: the fire pulled into the one struck)
+			Props::FangHit(a_target, a_power);
+		}
 		// ---- (Noah: "all 10 of the weapons from the priests act as normal weapons please make sure they actually have their
 		// abilities") the Dragon Priests' weapons (docs/DRAGON_PRIEST_WEAPONS.md): every hit carries the priest's theme, and a
 		// power attack (for the two bows: every sixth arrow that strikes) looses his signature. Their strength sits between the

@@ -107,9 +107,20 @@ CODE |= {'05_The_Dead/body_thrown', '05_The_Dead/ash_pile', '05_The_Dead/soul_to
 # (the Tablet weapons' powers by their effects' owners, src/Tablet.cpp FxScope "tab_<id>_hit" / "_heavy": a card of the owner's own name)
 for k, v in {'voiceofmountain/stagger': 'tab_fushammer_hit', 'voiceofmountain/fus': 'tab_fushammer_heavy', 'soulrender/storm': 'tab_soulrender_heavy',
              'chaurusfang/spray': 'tab_chaurus_heavy', 'chaurusfang/acidburst': 'tab_chaurus_hit', 'maceofbound/brand': 'tab_bound_hit',
-             'gianttoe/launch': 'tab_giantclub_hit', 'gianttoe/stomp': 'tab_giantclub_heavy', 'sweetroll/boom': 'tab_sweetroll_hit',
+             'gianttoe/launch': 'tab_giantclub_hit', 'gianttoe/stomp': 'tab_giantclub_heavy',
              'apocrypha/lash': 'tab_apocrypha_hit', 'apocrypha/ring': 'tab_apocrypha_heavy', 'eggsac/splat': 'tab_eggsac_hit',
              'eggsac/spiderlings': 'tab_eggsac_heavy'}.items():
     M[f'19_Tablet_Weapons/{k}'] = ['new', f'card:{v}:impact']
 CODE |= {f'12_Elements/{e}/{s}' for e in ('fire', 'frost', 'shock', 'poison', 'holy', 'blood', 'arcane') for s in ('charge_loop', 'travel_loop', 'burst')}   # (src/Picks.cpp SpellSound: on the altar's spells themselves)
 CODE |= {f'10_Brews/brew_{k}' for k in ('buy', 'drink', 'refund', 'trollshide', 'wellspring', 'stormrunner', 'bountyhunter', 'laststand', 'gildedtongue', 'dragonsblood', 'packleader', 'gravefury', 'boneburst', 'overflow', 'emberecho', 'manafont', 'volatile', 'quickhand', 'catalyst', 'bladesong', 'spellbinder', 'spellguard', 'quickrevive')}   # (src/Perks.cpp Grant)
+CODE |= {f'13_Class_Weapons/{w}/ultimate' for w in ('radiant_quarterstaff', 'carian_wand', 'shadowflame_scythe', 'spellbound_rapier')} | {'17_Wonder_Weapons/slayer/heavy_loop'}
+CODE |= {'17_Wonder_Weapons/mutagen/cycle', '17_Wonder_Weapons/mutagen/flask_throw'}
+CODE |= {'17_Wonder_Weapons/javelin/charge_loop', '17_Wonder_Weapons/javelin/flight_loop', '17_Wonder_Weapons/javelin/return'}
+CODE |= {f'17_Wonder_Weapons/soulcaller/{k}' for k in ('beam_start', 'beam_loop', 'beam_end', 'soul_gain', 'sabrecat')}
+CODE |= {f'19_Tablet_Weapons/{k}' for k in ('sweetroll/boom', 'sweetroll/throw', 'sweetroll/song_loop', 'sweetroll/fuse_loop', 'rimewick/blizzard_loop', 'soulrender/trap', 'voiceofmountain/fusrodah', 'maceofbound/burst')}
+CODE |= {'19_Tablet_Weapons/apocrypha/squirm_loop', '19_Tablet_Weapons/apocrypha/whisper', '19_Tablet_Weapons/soulrender/full_loop'}
+CODE |= {'17_Wonder_Weapons/bane/ash_pull', '17_Wonder_Weapons/slayer/dragon_hit'}
+CODE |= {'01_UI_and_HUD/level_up', '01_UI_and_HUD/shout_ready'}
+CODE |= {'01_UI_and_HUD/night_tally'}
+CODE |= {'01_UI_and_HUD/ui_tab_open', '01_UI_and_HUD/ui_tab_switch', '01_UI_and_HUD/ui_tab_close'}
+CODE |= {'01_UI_and_HUD/ui_page'}

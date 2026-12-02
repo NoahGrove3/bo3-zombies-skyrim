@@ -48,7 +48,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_open_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/ui_tab_close": {
 "sound": "sx_ui_tab_close",
@@ -59,7 +59,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_close_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/ui_tab_switch": {
 "sound": "sx_ui_tab_switch",
@@ -70,7 +70,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_switch_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/ui_page": {
 "sound": "sx_ui_page",
@@ -81,7 +81,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_page_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/ui_equip": {
 "sound": "sx_ui_equip",
@@ -180,7 +180,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\shout_ready_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/tier_up": {
 "sound": "sx_tier_up",
@@ -202,7 +202,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\level_up_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/perk_used": {
 "sound": "sx_perk_used",
@@ -246,7 +246,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\night_tally_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/countdown_tick": {
 "sound": "sx_countdown_tick",
@@ -3021,7 +3021,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_ultimate_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/carian_wand/draw": {
 "sound": "sx_carian_wand_draw",
@@ -3108,7 +3108,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_ultimate_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/shadowflame_scythe/draw": {
 "sound": "sx_shadowflame_scythe_draw",
@@ -3195,7 +3195,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_ultimate_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/spellbound_rapier/draw": {
 "sound": "sx_spellbound_rapier_draw",
@@ -3282,7 +3282,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_ultimate_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "14_Class_Spells/fire_line/cast": {
 "sound": "sx_fire_line_cast",
@@ -3774,7 +3774,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_beam_start_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/soulcaller/beam_loop": {
 "sound": "sx_soulcaller_beam_loop",
@@ -3785,7 +3785,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_beam_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/soulcaller/beam_end": {
 "sound": "sx_soulcaller_beam_end",
@@ -3796,7 +3796,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_beam_end_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/soulcaller/soul_gain": {
 "sound": "sx_soulcaller_soul_gain",
@@ -3809,7 +3809,7 @@
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_soul_gain_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_soul_gain_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/soulcaller/chain": {
 "sound": "sx_soulcaller_chain",
@@ -3831,7 +3831,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_sabrecat_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/javelin/draw": {
 "sound": "sx_javelin_draw",
@@ -3864,7 +3864,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_charge_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/javelin/throw": {
 "sound": "sx_javelin_throw",
@@ -3888,7 +3888,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_flight_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/javelin/bounce": {
 "sound": "sx_javelin_bounce",
@@ -3912,7 +3912,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_return_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/mutagen/draw": {
 "sound": "sx_mutagen_draw",
@@ -3949,7 +3949,7 @@
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\mutagen_flask_throw_2.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\mutagen_flask_throw_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/mutagen/cycle": {
 "sound": "sx_mutagen_cycle",
@@ -3960,7 +3960,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\mutagen_cycle_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/slayer/draw": {
 "sound": "sx_slayer_draw",
@@ -4006,7 +4006,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\slayer_heavy_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/slayer/dragon_hit": {
 "sound": "sx_slayer_dragon_hit",
@@ -4017,7 +4017,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\slayer_dragon_hit_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/bane/draw": {
 "sound": "sx_bane_draw",
@@ -4052,7 +4052,7 @@
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_ash_pull_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_ash_pull_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/bane/ash_pop": {
 "sound": "sx_bane_ash_pop",
@@ -4415,7 +4415,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\rimewick_blizzard_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/eclipse/frost_sun": {
 "sound": "sx_eclipse_frost_sun",
@@ -4504,7 +4504,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_fusrodah_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_fusrodah_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/soulrender/trap": {
 "sound": "sx_soulrender_trap",
@@ -4517,7 +4517,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_trap_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_trap_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/soulrender/full_loop": {
 "sound": "sx_soulrender_full_loop",
@@ -4528,7 +4528,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_full_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/soulrender/storm": {
 "sound": "sx_soulrender_storm",
@@ -4593,7 +4593,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\maceofbound_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\maceofbound_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/gianttoe/launch": {
 "sound": "sx_gianttoe_launch",
@@ -4632,7 +4632,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_throw_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_throw_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/sweetroll/song_loop": {
 "sound": "sx_sweetroll_song_loop",
@@ -4643,7 +4643,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_song_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/sweetroll/fuse_loop": {
 "sound": "sx_sweetroll_fuse_loop",
@@ -4654,7 +4654,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_fuse_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/sweetroll/boom": {
 "sound": "sx_sweetroll_boom",
@@ -4704,7 +4704,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_squirm_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/apocrypha/whisper": {
 "sound": "sx_apocrypha_whisper",
@@ -4715,7 +4715,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_whisper_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/eggsac/splat": {
 "sound": "sx_eggsac_splat",
@@ -4822,15 +4822,8 @@
 }
 },
 "unhooked": [
-"01_UI_and_HUD/ui_tab_open",
-"01_UI_and_HUD/ui_tab_close",
-"01_UI_and_HUD/ui_tab_switch",
-"01_UI_and_HUD/ui_page",
 "01_UI_and_HUD/ui_equip",
-"01_UI_and_HUD/shout_ready",
-"01_UI_and_HUD/level_up",
 "01_UI_and_HUD/perk_used",
-"01_UI_and_HUD/night_tally",
 "05_The_Dead/limb_cut",
 "05_The_Dead/limb_smash",
 "05_The_Dead/limb_tear",
@@ -4921,35 +4914,8 @@
 "12_Elements/wind/linger_loop",
 "12_Elements/wind/hit_burst",
 "12_Elements/wind/kill",
-"13_Class_Weapons/radiant_quarterstaff/ultimate",
-"13_Class_Weapons/carian_wand/ultimate",
-"13_Class_Weapons/shadowflame_scythe/ultimate",
-"13_Class_Weapons/spellbound_rapier/ultimate",
 "16_Flasks/tier_lunartide",
-"17_Wonder_Weapons/soulcaller/beam_start",
-"17_Wonder_Weapons/soulcaller/beam_loop",
-"17_Wonder_Weapons/soulcaller/beam_end",
-"17_Wonder_Weapons/soulcaller/soul_gain",
-"17_Wonder_Weapons/soulcaller/chain",
-"17_Wonder_Weapons/soulcaller/sabrecat",
-"17_Wonder_Weapons/javelin/charge_loop",
-"17_Wonder_Weapons/javelin/flight_loop",
-"17_Wonder_Weapons/javelin/return",
-"17_Wonder_Weapons/mutagen/flask_throw",
-"17_Wonder_Weapons/mutagen/cycle",
-"17_Wonder_Weapons/slayer/heavy_loop",
-"17_Wonder_Weapons/slayer/dragon_hit",
-"17_Wonder_Weapons/bane/ash_pull",
-"19_Tablet_Weapons/rimewick/blizzard_loop",
-"19_Tablet_Weapons/voiceofmountain/fusrodah",
-"19_Tablet_Weapons/soulrender/trap",
-"19_Tablet_Weapons/soulrender/full_loop",
-"19_Tablet_Weapons/maceofbound/burst",
-"19_Tablet_Weapons/sweetroll/throw",
-"19_Tablet_Weapons/sweetroll/song_loop",
-"19_Tablet_Weapons/sweetroll/fuse_loop",
-"19_Tablet_Weapons/apocrypha/squirm_loop",
-"19_Tablet_Weapons/apocrypha/whisper"
+"17_Wonder_Weapons/soulcaller/chain"
 ],
 "silent": [
 "05_The_Dead/crawl_drag_loop",

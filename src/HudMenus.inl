@@ -373,8 +373,9 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 	// the keys: a direction points at its medallion; accept opens it; back closes the ring
 	static int sel = -1;
 	static double lastSeen = -10.0;
-	if (ImGui::GetTime() - lastSeen > 0.3) sel = -1;   // (newly opened: none chosen until you point)
+	if (ImGui::GetTime() - lastSeen > 0.3) sel = -1, Audio::Ui(gen::Sound::sx_ui_tab_open, 0.8f);   // (newly opened: none chosen until you point; his Sounds tab's open)
 	lastSeen = ImGui::GetTime();
+	static int heard = -1;   // (his Sounds tab: moving between the four signs)
 	TmIn in{ g_padMove.exchange(0), g_padAccept.exchange(0), g_padBack.exchange(0), g_padSide.exchange(0), g_wheel.exchange(0), g_padTab.exchange(0), g_padDel.exchange(0) };
 	{
 		const float lx = g_lsX.load(), ly = g_lsY.load();   // (the stick, held: where it points)
@@ -388,7 +389,9 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 	static TmMouse mouse;
 	mouse.Note(m, in);
 	for (int i = 0; i < 4; ++i) if (mouse.on && std::hypot(m.x - meds[i].at.x, m.y - meds[i].at.y) < mr * 1.25f) sel = i;
+	if (sel != heard) { if (sel >= 0 && heard >= 0) Audio::Ui(gen::Sound::sx_ui_tab_switch, 0.7f); heard = sel; }
 	if (in.backs > 0) {
+		Audio::Ui(gen::Sound::sx_ui_tab_close, 0.8f);   // (his Sounds tab: the Tab ring closes)
 		Tasks::AddUI([] { if (auto* q = RE::UIMessageQueue::GetSingleton()) q->AddMessage(RE::TweenMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr); });
 	} else if ((in.accepts > 0 && sel >= 0) || (a_clicks > 0 && sel >= 0 && std::hypot(m.x - meds[sel].at.x, m.y - meds[sel].at.y) < mr * 1.25f)) {
 		TweenOpen(sel);

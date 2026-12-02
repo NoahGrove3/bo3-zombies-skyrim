@@ -364,8 +364,19 @@ namespace coa::Audio
 			g_statPlays.load(), g_statFails.load());
 	}
 
+	// (his Sounds tab) your level rising
+	struct LevelSink : public RE::BSTEventSink<RE::LevelIncrease::Event>
+	{
+		RE::BSEventNotifyControl ProcessEvent(const RE::LevelIncrease::Event* a_e, RE::BSTEventSource<RE::LevelIncrease::Event>*) override
+		{
+			if (a_e && a_e->player == RE::PlayerCharacter::GetSingleton()) Tasks::Add([] { Ui(gen::Sound::sx_level_up, 0.9f); });
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
 	void InstallSteps()
 	{
+		static LevelSink levels;
+		if (auto* src = RE::LevelIncrease::GetEventSource()) src->AddEventSink(&levels);
 		static StepSink sink;
 		if (auto* m = RE::BGSFootstepManager::GetSingleton()) {
 			m->AddEventSink(&sink);

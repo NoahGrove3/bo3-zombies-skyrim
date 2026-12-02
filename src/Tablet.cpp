@@ -1317,6 +1317,8 @@ namespace coa::Tablet
 			} else if (g_slamCool <= 0) {
 				g_slamCool = 6.5f;
 				const RE::NiPoint3 at = tp;
+				Audio::LoopAt(7110, gen::Sound::sx_rimewick_blizzard_loop, at, 0.7f);   // (his Sounds tab: the blizzard, its 6 s)
+				Tasks::Later(6.0f, [] { Audio::LoopStop(7110, 900); });
 				Gun::CycloneSpec cs;
 				cs.model = "CurseOfAlduin\\fx\\cyclone_frost.nif";
 				cs.from = at, cs.fwd = { 0, 1, 0 }, cs.dist = 0.0f, cs.life = 6.0f, cs.size = 3.2f, cs.fec = 1, cs.share = S * 0.12f, cs.noPull = true;
@@ -1513,6 +1515,7 @@ namespace coa::Tablet
 			g_heavyCool = 0.6f;
 			if (g_fusArmed) {   // FUS RO DAH: every one of the dead 12 m ahead hurled off their feet (always more than a heavy)
 				g_fusArmed = false, g_fusKills = 0;
+				Audio::Ui(gen::Sound::sx_voiceofmountain_fusrodah, 0.95f);   // (his Sounds tab)
 				for (int k = 0; k < 4; ++k) Gun::FxBlast("shoutarea", me + fwd * (150.0f + 260.0f * k) + RE::NiPoint3{ 0, 0, 60.0f }, 0.06f * k);
 				Forms::PlayAt(gen::Sound::shout_roar, p);
 				for (auto* o : Cone(me, fwd, 1200.0f, 0.5f)) {
@@ -1623,6 +1626,7 @@ namespace coa::Tablet
 		}
 		if (Marked(g_brand, a_dying)) {   // (the Mace of the Bound) a branded one that dies bursts into violet shadowfire
 			g_brand.erase(a_dying->GetFormID());
+			Audio::Mine(gen::Sound::sx_maceofbound_burst, a_dying->GetPosition(), 0.8f);   // (his Sounds tab)
 			Gun::FxScope fxs("tab_bound_hit");
 			Gun::PurpleFire(at, 0.9f, 0.0f, 1.2f);
 			Gun::AreaHurt(at + RE::NiPoint3{ 0, 0, 40.0f }, 280.0f, S * 0.6f, "");
@@ -1652,6 +1656,7 @@ namespace coa::Tablet
 		} else if (id == "soulrender" && static_cast<int>(g_souls.size()) < kSoulsFull) {
 			if (auto* base = Classes::RealBase(a_dying); base && !Director::IsBoss(a_dying)) {
 				g_souls.push_back(base);
+				Audio::Mine(gen::Sound::sx_soulrender_trap, at, 0.7f);   // (his Sounds tab: a kill traps a soul)
 				Gun::ElemBurst(6, at + RE::NiPoint3{ 0, 0, 70.0f }, 0.5f, 0.0f, 0.6f);
 				if (static_cast<int>(g_souls.size()) == kSoulsFull) {
 					if (auto* p = RE::PlayerCharacter::GetSingleton()) Forms::PlayAt(gen::Sound::charge_ready, p);
@@ -1728,6 +1733,9 @@ namespace coa::Tablet
 				}
 			}
 			Gun::Motes(4, a_at, 0.3f, 6.0f);
+			// (his Sounds tab) it sings its little Nord tune over its burning fuse, then goes off
+			Audio::LoopAt(7111, gen::Sound::sx_sweetroll_song_loop, a_at, 0.6f), Audio::LoopAt(7112, gen::Sound::sx_sweetroll_fuse_loop, a_at, 0.5f);
+			Tasks::Later(5.9f, [a_at] { Audio::LoopStop(7111, 150), Audio::LoopStop(7112, 100); Audio::AtPoint(gen::Sound::sx_sweetroll_boom, a_at, 0.0f, 1.0f); });
 			Tasks::Later(6.0f, [h, a_at, S]() mutable {
 				Gun::RemoveModel(h);
 				Gun::FxScope fxs("tab_sweetroll_hit");
@@ -1800,6 +1808,7 @@ namespace coa::Tablet
 			}
 			const float S = Share();
 			Gun::FxScope fxs("tab_" + id + "_hit");
+			if (id == "sweetroll") Audio::Ui(gen::Sound::sx_sweetroll_throw, 0.7f);   // (his Sounds tab: thrown)
 			Gun::Lob(ThrowModel(id), from, aim * 1500.0f + RE::NiPoint3{ 0.0f, 0.0f, 260.0f }, id == "eggsac" ? 1.6f : 1.3f, [id, S](const RE::NiPoint3& land) {
 				Picks::Owner("tab_" + std::string(id) + "_hit", "impact", land);   // (his Sounds tab: where it lands)
 				if (id == "sweetroll") Sweetroll(land, S);
@@ -2023,6 +2032,18 @@ namespace coa::Tablet
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (!p) return;
+		{   // (his Sounds tab) the held Tablet weapons' own loops: the Grasp of Apocrypha's tentacles squirming and its whispers, the
+			// Soulrender's full gem humming - only while it's out in your hand
+			const bool out = g_held >= 0 && p->AsActorState()->IsWeaponDrawn() && !p->IsDead();
+			const std::string_view id = g_held >= 0 ? gen::kTabletWeapons[g_held].id : std::string_view{};
+			auto keep = [&](std::uint64_t k, bool on, gen::Sound s, float v) {
+				if (on && !Audio::Looping(k)) Audio::LoopStart(k, s, p), Audio::LoopVolume(k, v);
+				else if (!on && Audio::Looping(k)) Audio::LoopStop(k, 500);
+			};
+			keep(7113, out && id == "apocrypha", gen::Sound::sx_apocrypha_squirm_loop, 0.35f);
+			keep(7114, out && id == "apocrypha", gen::Sound::sx_apocrypha_whisper, 0.3f);
+			keep(7115, out && id == "soulrender" && static_cast<int>(g_souls.size()) >= kSoulsFull, gen::Sound::sx_soulrender_full_loop, 0.4f);
+		}
 		TickStarWand(p, a_delta);
 		g_pclock += a_delta;
 		g_slamCool -= a_delta, g_eclipseCool -= a_delta, g_splitCool -= a_delta;
