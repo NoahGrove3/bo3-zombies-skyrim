@@ -1505,16 +1505,245 @@ async function sfxPlay(btn, fid, t) {
 // the altar menu gone, the brew's bottle (one shape of ours, glowing in its colour, its sign on it) up to your mouth, three gulps,
 // flicked away over your shoulder, shattering where it lands, and the brew kicking in - with his Sounds tab's takes on their beats
 const BREW_LIST = (D.perks || []);
+// (Noah, Dec 2, on the preview: "The Perk bottle model needs to look hyper realistic like a bo3 zombies perk bottle with our own custom
+// label with the perks logo on it") the bottle in 3D, real glass: a tall soda bottle (thick foot, straight body, round shoulders, long
+// neck, a crimped crown cap), the brew glowing inside it, and our own label round it - aged paper, the brew's colour, its sign (the
+// altar's own logo) and its name. The same profile the game's bottle is turned from (tools/perkbottles.py).
+const BOTTLE_PROFILE = [[0, 0], [0.02, 2.9], [0.25, 3.25], [0.8, 3.4], [9.6, 3.4], [11.4, 3.25], [13.2, 2.55], [14.8, 1.55], [15.8, 1.2], [19.4, 1.1], [19.7, 1.32], [20.3, 1.32], [20.55, 1.18], [20.9, 1.16]];
+function brewLabel(b, done) {   // the label: 1344 x 400 (the body's own proportions, once round), the brew's colour like a perk's
+  const W = 1344, H = 400, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const col = '#' + (b.color || 'c08030');
+  // the brew's colour, deepening to the edges, on printed paper
+  g.fillStyle = col; g.fillRect(0, 0, W, H);
+  const dk = g.createLinearGradient(0, 0, 0, H); dk.addColorStop(0, 'rgba(0,0,0,0.45)'); dk.addColorStop(0.5, 'rgba(0,0,0,0.05)'); dk.addColorStop(1, 'rgba(0,0,0,0.5)'); g.fillStyle = dk; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${Math.random() < 0.5 ? '255,240,210' : '20,10,0'},${Math.random() * 0.07})`; g.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+  // cream edges with a gold rule, as the old soda labels had
+  g.fillStyle = '#efe2c2'; g.fillRect(0, 0, W, 34); g.fillRect(0, H - 34, W, 34);
+  g.fillStyle = '#c9a14a'; g.fillRect(0, 34, W, 6); g.fillRect(0, H - 40, W, 6);
+  g.fillStyle = '#3a2410'; g.font = 'bold 20px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const x of [W * 0.25, W * 0.75]) { g.fillText('THE CURSE OF ALDUIN', x, 18); g.fillText('ECHO ALTAR BREW', x, H - 17); }
+  g.fillText('✦', W / 2, 18); g.fillText('✦', W / 2, H - 17);
+  // its name, both sides of the sign, fitted to its panel
+  const nm = (b.label || '').toUpperCase(), words = nm.split(' ');
+  const lines = words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [nm];
+  let fs = 64; g.font = `bold ${fs}px Georgia, serif`;
+  while (fs > 22 && Math.max(...lines.map(l => g.measureText(l).width)) > 380) { fs -= 2; g.font = `bold ${fs}px Georgia, serif`; }
+  for (const x of [W * 0.22, W * 0.78]) lines.forEach((l, i) => {
+    const y = H / 2 + (i - (lines.length - 1) / 2) * fs * 1.08;
+    g.lineWidth = 6; g.strokeStyle = 'rgba(20,8,2,0.85)'; g.strokeText(l, x, y); g.fillStyle = '#f6ead0'; g.fillText(l, x, y);
+  });
+  const medal = () => { g.save(); g.beginPath(); g.arc(W / 2, H / 2, 142, 0, 7); g.fillStyle = '#efe2c2'; g.fill(); g.beginPath(); g.arc(W / 2, H / 2, 132, 0, 7); g.fillStyle = '#c9a14a'; g.fill(); g.beginPath(); g.arc(W / 2, H / 2, 122, 0, 7); g.fillStyle = '#140d08'; g.fill(); g.restore(); };
+  medal();
+  const img = new Image(); img.onload = () => {   // the altar's own sign for it, in the medallion at the front
+    g.save(); g.beginPath(); g.arc(W / 2, H / 2, 120, 0, 7); g.clip(); g.drawImage(img, W / 2 - 112, H / 2 - 112, 224, 224); g.restore(); done(c); };
+  img.onerror = () => done(c);
+  img.src = 'art/' + (b.id || 'trollshide') + '.png';
+}
+function brew3D(cv) {
+  const T3 = window.THREE; if (!T3) return null;
+  let r; try { r = new T3.WebGLRenderer({ canvas: cv, antialias: true }); } catch (e) { return null; }
+  r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const size = () => { const w = cv.clientWidth || 640; r.setSize(w, w * 9 / 16, false); };
+  size();
+  r.outputEncoding = T3.sRGBEncoding; r.toneMapping = T3.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+  const scene = new T3.Scene(), cam = new T3.PerspectiveCamera(50, 16 / 9, 0.03, 120);
+  const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T3.CanvasTexture(c); return t; };
+  // what the glass reflects: a night street - warm lamps, a cold moon-lit sky, a dark ground (bright panels round a gradient)
+  const envS = new T3.Scene();
+  envS.add(new T3.Mesh(new T3.SphereGeometry(50, 32, 16), new T3.ShaderMaterial({ side: T3.BackSide,
+    vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: 'varying vec3 p; void main(){ float h = normalize(p).y; vec3 c = mix(vec3(0.06,0.045,0.035), vec3(0.22,0.24,0.32), smoothstep(-0.05,0.7,h)); c += vec3(0.9,0.45,0.15) * smoothstep(0.1,0.0,abs(h-0.03)) * 0.6; gl_FragColor = vec4(c,1.); }' })));
+  for (const [x, y, z, w, h, c] of [[14, 8, -6, 5, 14, 0xffd2a0], [-16, 10, 3, 3, 16, 0xa8c4ff], [3, 22, 12, 22, 3, 0xffffff], [-6, 4, -18, 8, 3, 0xffb070]]) {
+    const m = new T3.Mesh(new T3.PlaneGeometry(w, h), new T3.MeshBasicMaterial({ color: c, side: T3.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); envS.add(m);
+  }
+  // (a cube render of it, 8-bit, used straight as the shiny materials' reflection - works on every GPU, no float targets)
+  const cubeRT = new T3.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: T3.LinearMipmapLinearFilter });
+  const cubeCam = new T3.CubeCamera(0.1, 100, cubeRT); envS.add(cubeCam); cubeCam.update(r, envS);
+  const ENV = cubeRT.texture;
+  scene.background = new T3.Color(0x0b0908); scene.fog = new T3.Fog(0x0b0908, 3, 16);
+  scene.add(new T3.HemisphereLight(0x8a94b8, 0x2a1a10, 0.55));
+  const key = new T3.DirectionalLight(0xffdcb0, 1.6); key.position.set(3, 5, 2); scene.add(key);
+  const rim = new T3.DirectionalLight(0xa8c0ff, 1.1); rim.position.set(-4, 2, -3); scene.add(rim);
+  // the ground: worn flagstones under the lamps
+  const flag = tex(512, 512, (g, w, h) => { g.fillStyle = '#2a241e'; g.fillRect(0, 0, w, h); g.filter = 'blur(6px)';
+    for (let i = 0; i < 500; i++) { const s = 30 + Math.random() * 22; g.fillStyle = `rgba(${s + 8},${s + 5},${s},0.6)`; g.fillRect(Math.random() * w, Math.random() * h, 10 + Math.random() * 40, 10 + Math.random() * 40); }
+    g.filter = 'none'; g.strokeStyle = 'rgba(8,6,4,0.75)'; g.lineWidth = 3; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) g.strokeRect(x * 128 + (y % 2) * 64, y * 128, 128, 128);
+    g.fillStyle = 'rgba(0,0,0,0.25)'; for (let i = 0; i < 1600; i++) g.fillRect(Math.random() * w, Math.random() * h, 2, 2); });
+  flag.wrapS = flag.wrapT = T3.RepeatWrapping; flag.repeat.set(26, 26); flag.encoding = T3.sRGBEncoding;
+  const ground = new T3.Mesh(new T3.PlaneGeometry(40, 40), new T3.MeshStandardMaterial({ map: flag, roughness: 0.7 })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  // street lamps far off in the dark
+  const lampTex = tex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,230,190,1)'); gr.addColorStop(0.2, 'rgba(255,170,90,0.5)'); gr.addColorStop(1, 'rgba(255,140,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+  for (const [x, y, z, s] of [[-4, 3.2, -9, 1.6], [5, 3.0, -12, 1.4], [-1, 2.8, -15, 1.1]]) { const l = new T3.Sprite(new T3.SpriteMaterial({ map: lampTex, blending: T3.AdditiveBlending, depthWrite: false, fog: false })); l.position.set(x, y, z); l.scale.set(s, s, 1); scene.add(l); const pl = new T3.PointLight(0xffb070, 0.8, 9, 2); pl.position.set(x, y - 0.3, z); scene.add(pl); const post = new T3.Mesh(new T3.CylinderGeometry(0.05, 0.07, y, 8), new T3.MeshStandardMaterial({ color: 0x15110e, roughness: 0.6 })); post.position.set(x, y / 2 - 0.15, z); scene.add(post); }
+  // the bottle, turned from the game bottle's own profile (cm; the group scaled to metres)
+  const bottle = new T3.Group(), body = new T3.Group(); bottle.add(body);
+  // fine condensation and mould seams on the glass: a normal map of droplets
+  const drops = tex(256, 256, (g, w, h) => { g.fillStyle = 'rgb(128,128,255)'; g.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { const x = Math.random() * w, y = Math.random() * h, rr = 1 + Math.random() * 3.5; const gr = g.createRadialGradient(x - rr * 0.4, y - rr * 0.4, 0, x, y, rr); gr.addColorStop(0, 'rgb(90,90,255)'); gr.addColorStop(0.7, 'rgb(160,160,240)'); gr.addColorStop(1, 'rgb(128,128,255)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); } });
+  drops.wrapS = drops.wrapT = T3.RepeatWrapping; drops.repeat.set(3, 2);
+  const prof = BOTTLE_PROFILE.map(([y, rr]) => new T3.Vector2(rr, y));
+  const glassMat = new T3.MeshPhysicalMaterial({ color: 0xeef8f2, metalness: 0, roughness: 0.03, transmission: 0.975, transparent: true, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.7, normalMap: drops, normalScale: new T3.Vector2(0.35, 0.35), side: T3.FrontSide, depthWrite: false, envMap: ENV });
+  const glass = new T3.Mesh(new T3.LatheGeometry(prof, 96), glassMat); glass.renderOrder = 3;
+  // (the glass is thick: an inner wall, seen from inside, gives the edges their dark refracted rim)
+  const inner = new T3.Mesh(new T3.LatheGeometry(BOTTLE_PROFILE.map(([y, rr]) => new T3.Vector2(Math.max(0.01, rr - 0.22), y + (y < 0.5 ? 0.6 : 0))), 96), new T3.MeshPhysicalMaterial({ color: 0x9fc4b4, roughness: 0.05, transmission: 0.97, transparent: true, envMapIntensity: 0.7, side: T3.BackSide, depthWrite: false, envMap: ENV }));
+  inner.renderOrder = 1;
+  // a raised ring at the shoulder and the heel's ribs, as moulded soda glass has
+  const ring = new T3.Mesh(new T3.TorusGeometry(2.95, 0.12, 10, 96), glassMat); ring.rotation.x = Math.PI / 2; ring.position.y = 12.2; ring.renderOrder = 3;
+  const heel = new T3.Group();
+  for (let i = 0; i < 24; i++) { const rib = new T3.Mesh(new T3.CylinderGeometry(0.11, 0.11, 0.9, 6), glassMat); const a = i / 24 * Math.PI * 2; rib.position.set(Math.sin(a) * 3.38, 0.75, Math.cos(a) * 3.38); rib.renderOrder = 3; heel.add(rib); }
+  const liqProf = BOTTLE_PROFILE.filter(([y]) => y < 15.2).map(([y, rr]) => new T3.Vector2(Math.max(0.01, rr - 0.3), Math.max(0.65, y)));
+  liqProf.push(new T3.Vector2(0.01, 15.2));
+  // the brew: lit from within - a bright core, deepening to its colour's dark at the edges where you look through more of it
+  const liquidMat = new T3.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new T3.Color(1, 1, 1) }, lift: { value: 1 } },
+    vertexShader: 'varying vec3 n; varying vec3 v; varying float h; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); h = position.y / 15.2; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 c; uniform float lift; varying vec3 n; varying vec3 v; varying float h; void main(){ float f = pow(clamp(abs(dot(normalize(n), normalize(v))), 0., 1.), 1.4); vec3 col = mix(c * 0.18, c * 1.35, f) * lift * (1.05 - 0.3 * h); gl_FragColor = vec4(col, 0.94);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' });
+  const liquid = new T3.Mesh(new T3.LatheGeometry(liqProf, 64), liquidMat); liquid.renderOrder = 2;
+  const glow = new T3.PointLight(0xffffff, 1.2, 1.2, 2); glow.position.set(0, 6, 0);
+  // the soft halo the brew gives off (the game's own bloom)
+  const haloTex = tex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.28)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+  const halo = new T3.Sprite(new T3.SpriteMaterial({ map: haloTex, blending: T3.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.55 })); halo.scale.set(22, 26, 1); halo.position.y = 7.5; halo.renderOrder = 4;
+  // the crown cap: crimped, steel, the brew's colour on top with its sign
+  const capGeo = new T3.CylinderGeometry(1.36, 1.5, 0.8, 84, 2, false);
+  { const pos = capGeo.attributes.position; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), y = pos.getY(i); const a = Math.atan2(x, z); const k = 1 + 0.045 * Math.cos(a * 21) * (y < 0.2 ? 1 : 0.3); pos.setX(i, x * k); pos.setZ(i, z * k); } capGeo.computeVertexNormals(); }
+  const capMat = new T3.MeshStandardMaterial({ color: 0xd6c08a, metalness: 1, roughness: 0.25, envMapIntensity: 1.6, envMap: ENV });
+  const cap = new T3.Mesh(capGeo, capMat);
+  const topMat = new T3.MeshStandardMaterial({ color: 0xffffff, metalness: 0.5, roughness: 0.35, envMap: ENV, envMapIntensity: 0.8 });
+  const top = new T3.Mesh(new T3.CircleGeometry(1.34, 48), topMat); top.rotation.x = -Math.PI / 2; top.position.y = 0.41;
+  // the label: once round the body, our own - the brew's sign in a medallion at the front
+  const labelMat = new T3.MeshStandardMaterial({ roughness: 0.72, metalness: 0, color: 0xffffff, envMapIntensity: 0.35, envMap: ENV });
+  const label = new T3.Mesh(new T3.CylinderGeometry(3.425, 3.425, 6.4, 128, 1, true), labelMat); label.position.y = 6.0; label.rotation.y = Math.PI;
+  // the hand round it: four fingers wrapped round the far side, the thumb on the near side, a worn leather glove
+  const glove = new T3.MeshStandardMaterial({ color: 0x5a3d2a, roughness: 0.55, metalness: 0, envMapIntensity: 0.12, envMap: ENV });
+  const hand = new T3.Group();
+  // (the palm round the right of the body, the fingers round its back, the thumb across the front edge, below the label's sign)
+  const palm = new T3.Mesh(new T3.CylinderGeometry(4.25, 4.35, 7.5, 24, 1, true, Math.PI * 0.18, Math.PI * 0.62), glove); palm.position.y = 5.6; hand.add(palm);
+  const palmIn = new T3.Mesh(new T3.CylinderGeometry(3.5, 3.5, 7.5, 24, 1, true, Math.PI * 0.18, Math.PI * 0.62), glove); palmIn.material = glove; palmIn.position.y = 5.6; hand.add(palmIn);
+  for (let i = 0; i < 4; i++) {   // (each finger round the far side, its rounded tip just showing at the left edge)
+    const tube = 0.78 - i * 0.07, R = 3.4 + tube;
+    const f = new T3.Mesh(new T3.TorusGeometry(R, tube, 12, 28, Math.PI * 0.78), glove); f.rotation.x = Math.PI / 2; f.rotation.z = Math.PI * 0.95; f.position.y = 8.7 - i * 1.5; hand.add(f);
+    const tip = new T3.Mesh(new T3.SphereGeometry(tube, 14, 10), glove); tip.position.set(-0.988 * R, 8.7 - i * 1.5, 0.156 * R); hand.add(tip);
+  }
+  // the thumb lying across the near face, below the sign: from the hand's side, round toward the front
+  const thumb = new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3([new T3.Vector3(3.9, 3.0, -0.6), new T3.Vector3(3.6, 3.4, 1.6), new T3.Vector3(2.4, 3.9, 3.0), new T3.Vector3(0.9, 4.3, 3.55)]), 20, 0.78, 12), glove); hand.add(thumb);
+  const thumbTip = new T3.Mesh(new T3.SphereGeometry(0.78, 14, 10), glove); thumbTip.position.set(0.9, 4.3, 3.55); hand.add(thumbTip);
+  hand.rotation.y = 0.15;
+  const capG = new T3.Group(); capG.add(cap, top);
+  // fine bubbles rising through it while it stands
+  const NB = 36, bubG = new T3.BufferGeometry(), bubP = new Float32Array(NB * 3), bubS = [];
+  for (let i = 0; i < NB; i++) { const a = Math.random() * 6.283, rr = Math.random() * 2.6; bubS.push([Math.sin(a) * rr, Math.cos(a) * rr, Math.random() * 14, 2 + Math.random() * 4]); }
+  bubG.setAttribute('position', new T3.BufferAttribute(bubP, 3));
+  const bubbles = new T3.Points(bubG, new T3.PointsMaterial({ color: 0xffffff, size: 0.0025, transparent: true, opacity: 0.55, depthWrite: false, blending: T3.AdditiveBlending })); bubbles.renderOrder = 2;
+  body.add(bubbles);
+  body.add(inner, liquid, glass, ring, heel, label, capG, glow, halo, hand);
+  body.scale.setScalar(0.01);
+  scene.add(bottle);
+  const sleeve = new T3.Mesh(new T3.CylinderGeometry(0.038, 0.05, 1, 18), new T3.MeshStandardMaterial({ color: 0x3a3029, roughness: 0.95 }));
+  scene.add(sleeve);
+  // when it breaks: the shards, the splash, a flash of its colour
+  const shards = [], shardMat = new T3.MeshPhysicalMaterial({ color: 0xdcefe6, roughness: 0.05, transmission: 0.8, transparent: true, clearcoat: 1, envMapIntensity: 2.5, side: T3.DoubleSide, envMap: ENV });
+  for (let i = 0; i < 46; i++) { const g = new T3.BufferGeometry(), s = 0.025 + Math.random() * 0.05; g.setAttribute('position', new T3.Float32BufferAttribute([0, 0, 0, s, Math.random() * s * 0.6, 0, Math.random() * s, s, s * 0.25], 3)); g.computeVertexNormals(); const m = new T3.Mesh(g, shardMat); m.visible = false; scene.add(m); shards.push({ m, v: new T3.Vector3(), w: new T3.Vector3() }); }
+  const N = 120, dropG = new T3.BufferGeometry(); dropG.setAttribute('position', new T3.Float32BufferAttribute(new Float32Array(N * 3), 3));
+  const dropMat = new T3.PointsMaterial({ size: 0.06, transparent: true, opacity: 0.9, color: 0xffffff, blending: T3.AdditiveBlending, depthWrite: false }); const splash = new T3.Points(dropG, dropMat); splash.visible = false; scene.add(splash);
+  const dropV = Array.from({ length: N }, () => new T3.Vector3());
+  const flash = new T3.PointLight(0xffffff, 0, 4, 2); scene.add(flash);
+  const puddle = new T3.Mesh(new T3.CircleGeometry(0.3, 32), new T3.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.5, transparent: true, opacity: 0, roughness: 0.05, depthWrite: false })); puddle.rotation.x = -Math.PI / 2; puddle.visible = false; scene.add(puddle);
+  // (every colour above was written as it looks on screen: into linear light, once, as the renderer works in)
+  const lin = new Set();
+  scene.traverse(o => { for (const m of [].concat(o.material || [])) { if (lin.has(m)) continue; lin.add(m); m.color && m.color.convertSRGBToLinear(); m.emissive && m.emissive.convertSRGBToLinear(); } if (o.isLight) { o.color.convertSRGBToLinear(); o.groundColor && o.groundColor.convertSRGBToLinear(); } });
+  scene.background.convertSRGBToLinear(); scene.fog.color.convertSRGBToLinear();
+  let broke = false, idle = null;
+  function setBrew(b) {
+    const c = new T3.Color('#' + (b.color || 'c08030')).convertSRGBToLinear();
+    liquidMat.uniforms.c.value.copy(c); glow.color.copy(c); halo.material.color.copy(c); dropMat.color.copy(c); flash.color.copy(c);
+    puddle.material.color.copy(c); puddle.material.emissive.copy(c);
+    brewLabel(b, canvas => {
+      const tx = new T3.CanvasTexture(canvas); tx.encoding = T3.sRGBEncoding; tx.anisotropy = 8; labelMat.map = tx; labelMat.needsUpdate = true;
+      // (the cap's top: the brew's colour with its sign - the label's own medallion)
+      const ct = tex(256, 256, (g) => { g.fillStyle = '#' + (b.color || 'c08030'); g.fillRect(0, 0, 256, 256); g.drawImage(canvas, 672 - 142, 200 - 142, 284, 284, 14, 14, 228, 228); });
+      ct.encoding = T3.sRGBEncoding; topMat.map = ct; topMat.needsUpdate = true;
+      if (idle != null) render(idle);   // (the still view, now with its label)
+    });
+  }
+  const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x), mix = (a, b, k) => a + (b - a) * k;
+  const LAND = new T3.Vector3(1.05, 0.02, -3.3);   // (where it lands: ahead and to the right, on the street)
+  // the bottle in front of you through the drink: its base's place in camera space (m), its tilt, how much is left
+  function pose(T) {
+    const q = { p: new T3.Vector3(), rx: 0.1, rz: 0.12, ry: -0.35, show: true, left: 1, hand: true, world: false };
+    const held = [0.1, -0.15, -0.37], mouth = [0.02, 0.06, -0.24];
+    if (T < 0.3) q.show = false;
+    else if (T < 0.9) { const k = ease((T - 0.3) / 0.6); q.p.set(mix(0.24, held[0], k), mix(-0.62, held[1], k), mix(-0.5, held[2], k)); q.rx = mix(-0.5, -0.12, k); }
+    else if (T < 2.6) {
+      const k = ease((T - 0.9) / 0.4), gulp = T > 1.25 && T < 2.45 ? Math.max(0, Math.sin((T - 1.25) * Math.PI / 0.4)) : 0;
+      q.p.set(mix(held[0], mouth[0], k), mix(held[1], mouth[1], k) + 0.006 * gulp, mix(held[2], mouth[2], k));
+      q.rx = mix(-0.12, 2.2, k) + 0.05 * gulp; q.rz = mix(0.12, 0.0, k); q.ry = mix(-0.35, -0.1, k);
+      q.left = 1 - Math.min(1, Math.max(0, (T - 1.2) / 1.3));
+    } else if (T < 3.25) {   // flicked away over your right shoulder... no: out ahead and right, spinning, to smash on the street
+      const k = (T - 2.6) / 0.65, at = LAND.clone().applyMatrix4(new T3.Matrix4().copy(cam.matrixWorld).invert());
+      q.p.set(mix(mouth[0] + 0.1, at.x, k), mix(mouth[1], at.y, k) + 0.55 * Math.sin(Math.min(1, k * 1.1) * Math.PI), mix(mouth[2], at.z, k));
+      q.rx = 2.2 + 9 * k; q.rz = -2.5 * k; q.left = 0; q.hand = k < 0.12;
+    } else q.show = false;
+    return q;
+  }
+  const tmp = new T3.Vector3();
+  function render(T) {
+    if (cv.width !== Math.round((cv.clientWidth || 640) * r.getPixelRatio())) size();
+    // your head: a slight sway, tipped back as you drink
+    const back = T > 0.9 && T < 2.7 ? ease((T - 0.9) / 0.4) * (1 - ease((T - 2.45) / 0.25)) : 0;
+    cam.position.set(Math.sin(T * 1.3) * 0.01, 1.62 + Math.sin(T * 2.6) * 0.006, 0); cam.rotation.set(-0.1 + 0.22 * back, -0.05, 0); cam.updateMatrixWorld();
+    const q = pose(T);
+    bottle.visible = q.show;
+    if (q.show) {
+      bottle.position.copy(q.p).applyMatrix4(cam.matrixWorld);
+      bottle.quaternion.copy(cam.quaternion); bottle.rotateX(q.rx); bottle.rotateZ(q.rz); bottle.rotateY(q.ry);
+      // what's left settles to the low end: at the mouth, the neck end
+      const s = Math.max(0.001, q.left); liquid.scale.y = s; liquid.position.y = T > 1.3 && T < 2.7 ? 15.2 * (1 - s) : 0;
+      liquid.visible = q.left > 0.01; glow.intensity = 0.25 + 1.1 * q.left; halo.material.opacity = 0.12 + 0.45 * q.left;
+      hand.visible = q.hand;
+      bubbles.visible = q.left > 0.9 && T < 1.0;
+      if (bubbles.visible) { for (let i = 0; i < NB; i++) { const s = bubS[i]; bubP[i * 3] = s[0]; bubP[i * 3 + 1] = 0.8 + (s[2] + T * s[3]) % 14; bubP[i * 3 + 2] = s[1]; } bubG.attributes.position.needsUpdate = true; }
+      // the cap thumbed off just before the drink: it spins away up and to the left
+      const pop = T < 0.82 ? 0 : Math.min(1.2, T - 0.82);
+      capG.visible = pop < 0.7; capG.position.set(-pop * 10, 21.15 + pop * 60 - pop * pop * 30, pop * 6); capG.rotation.set(pop * 9, 0, pop * 6);
+    }
+    sleeve.visible = q.show && q.hand;
+    if (sleeve.visible) {   // the forearm, from the glove back out of view at the lower right
+      const wrist = new T3.Vector3(0.04, 0.035, -0.012).applyMatrix4(bottle.matrixWorld.clone().compose(bottle.position, bottle.quaternion, new T3.Vector3(1, 1, 1)));
+      const elbow = new T3.Vector3(0.32, -0.42, 0.02).applyMatrix4(cam.matrixWorld);
+      sleeve.position.copy(wrist).lerp(elbow, 0.5); sleeve.scale.set(1, wrist.distanceTo(elbow), 1);
+      sleeve.quaternion.setFromUnitVectors(new T3.Vector3(0, 1, 0), tmp.copy(wrist).sub(elbow).normalize());
+    }
+    if (T >= 3.25 && !broke) {   // it smashes where it lands
+      broke = true;
+      shards.forEach(s => { s.m.visible = true; s.m.position.copy(LAND); s.v.set((Math.random() - 0.5) * 2.2, 0.4 + Math.random() * 1.6, (Math.random() - 0.5) * 2.2); s.w.set(Math.random() * 12, Math.random() * 12, Math.random() * 12); });
+      const pos = splash.geometry.attributes.position; for (let i = 0; i < N; i++) { pos.setXYZ(i, LAND.x, LAND.y + 0.03, LAND.z); dropV[i].set((Math.random() - 0.5) * 1.8, 0.3 + Math.random() * 1.7, (Math.random() - 0.5) * 1.8); } pos.needsUpdate = true;
+      splash.visible = true; puddle.visible = true; puddle.position.set(LAND.x, 0.004, LAND.z); flash.position.set(LAND.x, 0.25, LAND.z);
+    }
+    if (broke) { const k = T - 3.25; flash.intensity = Math.max(0, 3 * (1 - k / 0.6)); dropMat.opacity = Math.max(0, 0.9 - k * 0.6); puddle.material.opacity = Math.min(0.7, k * 3) * Math.max(0.35, 1 - k * 0.4); puddle.scale.setScalar(Math.min(1, 0.2 + k * 2.5)); }
+    r.render(scene, cam);
+  }
+  let last = 0;
+  function physics(T, dt) {
+    if (!broke) return;
+    shards.forEach(s => { s.v.y -= 9.8 * dt; s.m.position.addScaledVector(s.v, dt); if (s.m.position.y < 0.004) { s.m.position.y = 0.004; s.v.multiplyScalar(0.3); s.v.y = Math.abs(s.v.y) * 0.25; s.w.multiplyScalar(0.5); } s.m.rotation.x += s.w.x * dt; s.m.rotation.y += s.w.y * dt; });
+    const pos = splash.geometry.attributes.position; for (let i = 0; i < N; i++) { dropV[i].y -= 9.8 * dt; let y = pos.getY(i) + dropV[i].y * dt; if (y < 0.005) { y = 0.005; dropV[i].set(0, 0, 0); } pos.setXYZ(i, pos.getX(i) + dropV[i].x * dt, y, pos.getZ(i) + dropV[i].z * dt); } pos.needsUpdate = true;
+  }
+  function reset() { broke = false; last = 0; shards.forEach(s => s.m.visible = false); splash.visible = false; puddle.visible = false; flash.intensity = 0; }
+  return { dbg: { glass, inner, liquid, liquidMat, label, labelMat, halo, hand, glow }, setBrew, frame(T) { idle = null; const dt = Math.min(0.05, Math.max(0, T - last)); last = T; physics(T, dt); render(T); }, reset,
+    still(T) { reset(); idle = T; render(T); } };
+}
 function brewPreview(box) {
   const opts = BREW_LIST.map((b, i) => `<option value="${i}">${esc(b.label)}</option>`).join('');
   const m = DB.get('picks', 'brew_drink') || {};
   box.innerHTML = `<details class="cat" open><summary><h4>The brew drink - preview for your OK</h4></summary>
-<p class="hint">Your picks: buy a brew and the altar menu closes; its bottle is in your hand - one bottle shape of ours, glowing in the brew's colour with its sign - you drink it (walking slowly, no attacks or casting, about 2.5 s), flick the bottle away and it shatters. Pick a brew and play it with its sounds.</p>
+<p class="hint">Your picks: buy a brew and the altar menu closes; its bottle is in your hand, you thumb the cap off and drink it (walking slowly, no attacks or casting, about 2.5 s), flick the bottle away and it shatters. Your note (Dec 2) made: the bottle now a real glass soda bottle like a BO3 perk bottle - thick moulded glass, a crimped crown cap, the brew glowing inside it - with our own label round it in the brew's colour, its sign in the gold medallion at the front and its name either side (the cap's top carries the sign too). Pick a brew and play it with its sounds; the game's bottle is made from this same shape.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0"><select id="bdBrew">${opts}</select><button class="btn" id="bdPlay">&#9654; Play</button></div>
 <canvas id="bdCv" width="640" height="360" style="width:100%;max-width:640px;border-radius:10px;background:#0b0907;display:block"></canvas>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="bdOk">Looks right - build it</button><button class="btn sm" id="bdNo">Change it</button><span class="muted" id="bdSt">${m.v === 'ok' ? 'Marked: build it' : m.v === 'change' ? 'Marked: change it' : ''}</span></div>
 <textarea id="bdNote" placeholder="What to change (optional)" style="width:100%;margin-top:6px;min-height:52px">${esc(m.note || '')}</textarea></details>`;
-  const cv = box.querySelector('#bdCv'), g = cv.getContext('2d');
+  let cv = box.querySelector('#bdCv'), B3 = null;
+  // the real 3D bottle (one for the page: the Sounds tab redraws, its canvas moves into the new box), the flat sketch only where there's no WebGL
+  if (window.__brewGL) { cv.replaceWith(window.__brewGL.cv); cv = window.__brewGL.cv; B3 = window.__brewGL.B3; }
+  else { B3 = brew3D(cv); if (B3) window.__brewGL = { cv, B3 }; }
+  box.brew3D = B3;
+  const g = B3 ? null : cv.getContext('2d');
   const save = v => { const note = box.querySelector('#bdNote').value; DB.set('picks', 'brew_drink', { v, note, savedAt: new Date().toISOString() }); box.querySelector('#bdSt').textContent = v === 'ok' ? 'Marked: build it' : 'Marked: change it'; };
   box.querySelector('#bdOk').onclick = () => save('ok');
   box.querySelector('#bdNo').onclick = () => save('change');
@@ -1576,11 +1805,22 @@ function brewPreview(box) {
     if (SFX.ctx && SFX.ctx.state !== 'running') SFX.ctx.resume().catch(() => { });
     sound('brew_buy', 0); sound('brew_drink', 0.6); sound('brew_bottle_toss', 2.6); sound('brew_bottle_break', 3.25); sound('brew_' + (b.id === 'giltongue' ? 'gildedtongue' : b.id), 3.6);
     const t0 = performance.now();
-    const step = () => { const T = (performance.now() - t0) / 1000; frame(T, b); if (T < 4.8) raf = requestAnimationFrame(step); };
+    if (B3) { B3.setBrew(b); B3.reset(); }
+    const step = () => { const T = (performance.now() - t0) / 1000; if (B3) { B3.frame(T); kick(T, b); } else frame(T, b); if (T < 4.8) raf = requestAnimationFrame(step); };
     step();
   }
+  // (the 3D view: the brew kicking in shown as its colour round the edge, over the canvas)
+  const wrap = document.createElement('div'); wrap.style.cssText = 'position:relative;max-width:640px'; cv.parentNode.insertBefore(wrap, cv); wrap.appendChild(cv);
+  const veil = document.createElement('div'); veil.style.cssText = 'position:absolute;inset:0;border-radius:10px;pointer-events:none;opacity:0;transition:none'; wrap.appendChild(veil);
+  const cap = document.createElement('div'); cap.style.cssText = 'position:absolute;left:12px;top:8px;color:#e8d8b8;font:13px sans-serif;text-shadow:0 1px 2px #000;pointer-events:none'; wrap.appendChild(cap);
+  function kick(T, b) {
+    const col = '#' + (b.color || 'c08030');
+    veil.style.boxShadow = `inset 0 0 120px 40px ${col}`; veil.style.opacity = T >= 3.6 && T < 4.6 ? String(1 - (T - 3.6)) : '0';
+    cap.textContent = T < 0.3 ? 'Bought - the altar menu closes' : T < 0.9 ? 'In your hand - the cap thumbed off' : T < 2.75 ? 'Drinking - walking slowly, no attacks or casting' : T < 3.6 ? 'The bottle flicked away - it shatters' : 'The brew kicks in';
+  }
   box.querySelector('#bdPlay').onclick = play;
-  frame(0.95, BREW_LIST[0] || {});
+  box.querySelector('#bdBrew').onchange = () => { const b = BREW_LIST[+box.querySelector('#bdBrew').value] || {}; if (B3) { cancelAnimationFrame(raf); B3.setBrew(b); B3.still(0.8); kick(0.8, b); } else frame(0.95, b); };
+  if (B3) { B3.setBrew(BREW_LIST[0] || {}); B3.still(0.8); kick(0.8, BREW_LIST[0] || {}); } else frame(0.95, BREW_LIST[0] || {});
 }
 setInterval(() => { const b = document.getElementById('brewPrev'); if (b && !b.firstChild) { try { brewPreview(b); } catch (e) { console.error(e); } } }, 400);   // (the brew drink's preview, kept at the top of Sounds through its redraws)
 function drawSounds() {

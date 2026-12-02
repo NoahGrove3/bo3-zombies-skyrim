@@ -1355,7 +1355,7 @@
    "sys": "altars",
    "t": "Drinking a brew, BO3-style",
    "st": "building",
-   "what": "Your picks (Dec 2): buy a brew and the altar menu closes; its bottle is in your hand - one bottle shape of ours, glowing in the brew's colour with its sign - you drink it (about 2.5 s, walking slowly, no attacks or casting), flick it away and it shatters with the glass-break sound; made in code (Mixamo has no drink). Its preview is at the top of the Sounds tab with its sounds on their beats - your OK there, then it goes in the game. Its sounds already play when you buy one (bought, drunk, the brew kicking in).",
+   "what": "Your picks (Dec 2): buy a brew and the altar menu closes; its bottle is in your hand - your note: a hyper-real BO3-style perk bottle (moulded glass, crimped crown cap, the brew glowing inside) with our own label in the brew's colour and its sign in a gold medallion - you thumb the cap off and drink it (about 2.5 s, walking slowly, no attacks or casting), flick it away and it shatters with the glass-break sound; made in code (Mixamo has no drink). Its preview is at the top of the Sounds tab with its sounds on their beats - your OK there, then it goes in the game. Its sounds already play when you buy one (bought, drunk, the brew kicking in).",
    "how": "",
    "look": "",
    "note": "\"are we able to add a perk drink aniamtion like bo3 zombies?\"",
@@ -3533,6 +3533,14 @@
   {
    "when": "2026-12-02",
    "sys": "altars",
+   "q": "The brew drink preview",
+   "pick": "Change it: \"hyper realistic like a bo3 zombies perk bottle with our own custom label with the perks logo on it\"",
+   "where": "Sounds tab",
+   "done": "The new 3D bottle at the top of the Sounds tab for your OK."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
    "q": "Bottle toss and glass break sounds: spend about 10 credits?",
    "pick": "Yes",
    "where": "chat",
@@ -3548,7 +3556,7 @@
    "Your new takes replace the Skyrim sounds you picked for the weapons and abilities in November.",
    "Trials can be failed, each its own way; a failure resets it and the altar stays dark until the next night.",
    "Limbs, the fast version: arms and legs come off the night's dead every weapon its own way, legless ones crawl (your Zombie Crawl) - MCM > Effects > Limbs.",
-   "The brew drink's preview is at the top of the Sounds tab for your OK.",
+   "The brew drink's preview is at the top of the Sounds tab for your OK - remade from your note as a real 3D BO3-style perk bottle with our own label and each brew's sign.",
    "New in the Sounds tab (Brews): the bottle toss and the glass break - 3 takes each to mark."
   ]
  },
@@ -8035,6 +8043,26 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your note on the brew drink preview, Dec 2 (a new preview, workshop only)",
+   "date": "2026-12-02",
+   "notes": [
+    {
+     "when": "2026-12-02",
+     "where": "Sounds tab > The brew drink (Change it)",
+     "note": "The Perk bottle model needs to look hyper realistic like a bo3 zombies perk bottle with our own custom label with the perks logo on it",
+     "choice": "Change it",
+     "done": "The preview is now a real 3D glass bottle: a tall moulded soda bottle (thick glass with drops on it, a ring at the shoulder, a ribbed heel, a crimped steel crown cap), the brew glowing inside it, and our own label round it in the brew's colour with its sign in a gold medallion at the front and its name either side; the cap's top carries the sign too. You thumb the cap off, drink, flick it away and it smashes on the street in its colour. Top of the Sounds tab for your OK; the game's bottle is made from the same shape."
+    },
+    {
+     "when": "2026-12-02",
+     "where": "chat",
+     "note": "I made my notes on the brew drink preview everything else you're good to build of it's not already built",
+     "choice": "",
+     "done": "The new bottle preview above; the rest of the unbuilt features being built."
+    }
+   ]
+  },
   {
    "build": "Your messages, Dec 2 - the Sounds tab in the game, trials that can fail (built in 70edae1)",
    "date": "2026-12-02",
