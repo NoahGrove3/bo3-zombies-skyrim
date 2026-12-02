@@ -4368,6 +4368,7 @@ namespace coa
 		void Tick(float a_delta)
 		{
 			Picks::Tick(a_delta);
+			Limbs::Tick();   // (the folded joints kept folded, the crawlers' bites)
 			Tester::Tick(a_delta);
 			KitOnLoad();
 			KitMagicka(a_delta);

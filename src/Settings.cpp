@@ -15,6 +15,7 @@ namespace coa::Settings
 		float g_melee = 1.3f, g_draw = 1.0f, g_fovFirst = 130.0f, g_fovThird = 120.0f, g_corpse = 10.0f, g_hp = 1.0f, g_dmg = 1.0f, g_bright = 1.5f;  // (Noah's own: 130 / 120 / 1.5)
 		bool  g_shelter = true, g_follow = true, g_padPS = false, g_bankRev = false, g_diveInv = false;
 		bool  g_landSlide = true, g_trails = true;
+		int   g_limbs = 2;   // (Noah, Dec 1: limbs off / kills only / full - his MCM pick)
 		bool  g_blood = true, g_shake = true, g_softFlash = false, g_scout = false, g_fx2k = false;
 		bool  g_subs = true;      // (Noah, 2026-11-23) subtitles for the Echo Altar's voice and your character's lines
 		float g_subSize = 1.0f;   // their size, against Edge UI's own
@@ -210,6 +211,7 @@ namespace coa::Settings
 			g_vsync = Read(L"Display", L"bVSync", 0.0f) != 0.0f;
 			g_shelter = Read(L"General", L"bShelter", 1.0f) != 0.0f;
 			g_blood = Read(L"Effects", L"bBlood", 1.0f) != 0.0f;
+			g_limbs = std::clamp(static_cast<int>(std::lround(Read(L"Effects", L"iLimbs", 2.0f))), 0, 2);
 			g_scout = Read(L"Scout", L"bScout", 0.0f) != 0.0f;
 			g_fog = std::clamp(Read(L"Effects", L"fFogStrength", 1.0f), 0.0f, 1.5f);
 			g_shake = Read(L"Effects", L"bScreenShake", 1.0f) != 0.0f;
@@ -297,6 +299,7 @@ namespace coa::Settings
 	}
 	bool  Shelter() { Ensure(); return g_shelter; }
 	bool  Blood() { Ensure(); return g_blood; }
+	int   Limbs() { Ensure(); return g_limbs; }
 	bool  Scout() { Ensure(); return g_scout; }
 	void  SetScout(bool a_on)
 	{

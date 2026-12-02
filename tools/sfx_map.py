@@ -133,3 +133,4 @@ for el, arc, cyc in (('fire', 'fire', 'fire'), ('frost', 'frost', 'frost'), ('sh
     if cyc: M[f'12_Elements/{el}/burst'] = ['new', f'card:cyclone_{cyc}:impact']
 CODE |= {'16_Flasks/tier_lunartide', '11_Movement/swing_trail'}
 CODE |= {'01_UI_and_HUD/ui_equip'}
+CODE |= {f'05_The_Dead/{k}' for k in ('limb_cut', 'limb_smash', 'limb_tear', 'limb_ash', 'limb_shatter', 'limb_blast', 'limb_land', 'legless_fall', 'crawl_bite')}   # (src/Limbs.cpp)

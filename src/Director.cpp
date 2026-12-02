@@ -4076,6 +4076,7 @@ namespace coa
 			EndEvent();
 			Undead::Reset();
 			Curse::Reset();
+			Limbs::Reset();
 			Echo::Reset();
 			std::scoped_lock l(Hud::Lock());
 			Hud::Edit().bossName.clear();

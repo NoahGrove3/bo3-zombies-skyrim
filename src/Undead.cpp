@@ -123,6 +123,7 @@ namespace coa
 			std::atomic<bool>         turned{ false };       // (the Risen Dead, wounded: frenzied, its claws faster)
 			std::atomic<int>          wantSet{ -1 };         // (its row's own clips: SetEyes)
 			std::atomic<float>        danceT{ 0 };           // (the Dance Of Death: seconds of dancing left)
+			std::atomic<bool>         crawling{ false }, biteNow{ false };     // (Noah, Dec 2: its legs gone - Mixamo's Zombie Crawl from here on)
 			std::atomic<std::int64_t> noSwingUntil{ 0 };     // (a swing begun out of reach, stopped: none shown until then)
 			int                       danceK = 0;
 			float                     lateral = 0;           // its sideways share of its pace (-1 left .. 1 right)
@@ -720,6 +721,10 @@ namespace coa
 				r.danceT.store(dl - dt);
 				want = kDance0 + r.danceK % kDances;
 			}
+			else if (r.crawling.load(std::memory_order_relaxed) && S.Has(kCrawl)) {   // legless: it crawls at you, and bites as it reaches
+				want = kCrawl;
+				if (attacking && !r.wasAttacking) r.biteNow.store(true, std::memory_order_relaxed);
+			}
 			else if (cue == Undead::kCueStandUp) want = kStandUp;
 			else if (cue == Undead::kCueCast) want = kCast;
 			else if (cue == Undead::kCueLeap) want = kLeap;
@@ -1127,6 +1132,34 @@ namespace coa
 			}
 			std::erase_if(g_minds, [&](const Mind& m) { return m.handle.get().get() == a_actor; });
 			g_minds.push_back({ a_actor->GetHandle(), a_type, Rand(1.5f, 4.0f) });
+		}
+
+		// (Noah, Dec 2: limbs - "legless crawl with Mixamo's Zombie Crawl") its legs gone: it drops and crawls the rest of its life.
+		// Only a body whose skeleton has the crawl baked for it can (the human set) - the others lose their legs only as they die
+		bool CanCrawl(RE::Actor* a_actor)
+		{
+			if (!a_actor) return false;
+			LoadClips();
+			const int k = SkeletonOf(a_actor);
+			return k >= 0 && g_clipSets[k].ok && g_clipSets[k].Has(zclip::kCrawl);
+		}
+		bool Crawl(RE::Actor* a_actor)
+		{
+			if (!CanCrawl(a_actor)) return false;
+			{
+				std::shared_lock l(g_lock);
+				if (auto it = g_rigs.find(a_actor->GetFormID()); it != g_rigs.end()) { it->second->crawling.store(true); return true; }
+			}
+			Assign(a_actor, Type::Crawler);
+			std::shared_lock l(g_lock);
+			if (auto it = g_rigs.find(a_actor->GetFormID()); it != g_rigs.end()) it->second->crawling.store(true);
+			return true;
+		}
+		bool TakeBite(RE::Actor* a_actor)
+		{
+			std::shared_lock l(g_lock);
+			auto it = a_actor ? g_rigs.find(a_actor->GetFormID()) : g_rigs.end();
+			return it != g_rigs.end() && it->second->biteNow.exchange(false);
 		}
 
 		void Forget(RE::Actor* a_actor)

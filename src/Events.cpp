@@ -1094,6 +1094,10 @@ namespace coa
 						if (auto* t = a_event->target->As<RE::Actor>(); t && t->HasKeywordString("ActorTypeDragon")) Audio::Mine(gen::Sound::sx_slayer_dragon_hit, at, 0.9f);
 					}
 					Picks::SpellSound(a_event->source, true, &at);   // (his Sounds tab: the class spells landing)
+					if (auto* t = a_event->target->As<RE::Actor>()) {   // (Noah, Dec 1-2: limbs - the blow's own way)
+						Limbs::OnHit(t, RE::TESForm::LookupByID(a_event->source), a_event->flags.any(RE::TESHitEvent::Flag::kPowerAttack) || Gun::PlayerPowerAttack(),
+							a_event->projectile != 0, player->GetPosition());
+					}
 				}
 				// (Tiny Terrors) a shrunk one falls to a single blow of yours, your summons' or your party's
 				if (a_event && a_event->target && a_event->cause) {

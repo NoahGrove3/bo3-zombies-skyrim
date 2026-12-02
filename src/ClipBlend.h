@@ -33,12 +33,12 @@
 namespace zclip
 {
 	enum ClipId { kRun, kAttack, kPunch, kScream, kHit, kHit2, kStandUp, kAttackL,  // (kAttackL: the swing mirrored, for a left-handed blade)
-		kWalk, kSprint, kIdle, kCast, kSummon, kLeap, kAttack2, kAttack3, kStrafeL, kStrafeR, kStart, kDance0, kDance1, kDance2, kDance3, kClips };
+		kWalk, kSprint, kIdle, kCast, kSummon, kLeap, kAttack2, kAttack3, kStrafeL, kStrafeR, kStart, kDance0, kDance1, kDance2, kDance3, kCrawl, kClips };   // (kCrawl: Mixamo's Zombie Crawl - Noah, Dec 2: the legless)
 	inline constexpr const char* kClipFile[kClips] = { "run", "attack", "punch", "scream", "hit", "hit2", "standup", "attack_l",
-		"walk", "sprint", "idle", "cast", "summon", "leap", "attack2", "attack3", "strafe_l", "strafe_r", "start", "dance0", "dance1", "dance2", "dance3" };
+		"walk", "sprint", "idle", "cast", "summon", "leap", "attack2", "attack3", "strafe_l", "strafe_r", "start", "dance0", "dance1", "dance2", "dance3", "crawl" };
 	inline constexpr int kDances = 4;
-	inline bool Loops(int a_clip) { return a_clip == kRun || a_clip == kWalk || a_clip == kSprint || a_clip == kIdle || a_clip == kStrafeL || a_clip == kStrafeR || (a_clip >= kDance0 && a_clip <= kDance3); }
-	inline bool Locomotion(int a_clip) { return a_clip == kRun || a_clip == kWalk || a_clip == kSprint || a_clip == kIdle || a_clip == kStrafeL || a_clip == kStrafeR; }
+	inline bool Loops(int a_clip) { return a_clip == kRun || a_clip == kWalk || a_clip == kSprint || a_clip == kIdle || a_clip == kStrafeL || a_clip == kStrafeR || a_clip == kCrawl || (a_clip >= kDance0 && a_clip <= kDance3); }
+	inline bool Locomotion(int a_clip) { return a_clip == kRun || a_clip == kWalk || a_clip == kSprint || a_clip == kIdle || a_clip == kStrafeL || a_clip == kStrafeR || a_clip == kCrawl; }
 	using Q4 = std::array<float, 4>;  // w x y z
 	struct V3f { float x = 0, y = 0, z = 0; };
 

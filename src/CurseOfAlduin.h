@@ -306,6 +306,14 @@ namespace coa
 		inline constexpr std::uint64_t kLoopCharge = 1, kLoopRite = 2, kLoopNight = 3, kLoopMenu = 4, kLoopShrine = 5, kLoopSpell = 6;  // (kLoopSpell: Spellcraft's own hum - the gun pose stopped kLoopCharge every frame under it)
 	}
 
+	// (Noah, Dec 1-2) limbs coming off the dead, every weapon its own way (src/Limbs.cpp)
+	namespace Limbs
+	{
+		void OnHit(RE::Actor* a_target, RE::TESForm* a_source, bool a_power, bool a_projectile, const RE::NiPoint3& a_from);
+		void Tick();
+		void Reset();
+	}
+
 	namespace Undead
 	{
 		void InstallHooks();  // the animation graph's update, hooked where it begins (once, at the main menu)
@@ -318,6 +326,9 @@ namespace coa
 		void  SetVolatile(RE::Actor* a_actor); // the Volatile: its own fast claws, and it pounces
 		void  Assign(RE::Actor* a_actor, Type a_type);
 		void  Forget(RE::Actor* a_actor);
+		bool  CanCrawl(RE::Actor* a_actor);   // its skeleton has the Zombie Crawl baked (Limbs)
+		bool  Crawl(RE::Actor* a_actor);      // legless from now on: it crawls at you (false: it can't)
+		bool  TakeBite(RE::Actor* a_actor);   // a crawler's bite begun since last asked
 		void  CueFor(RE::Actor* a_actor, int a_cue, float a_seconds);
 		void  SetEyes(RE::Actor* a_actor, std::string_view a_id);  // its glowing eyes (meshes/CurseOfAlduin/eyes/<id>_glow.nif), and its row's own trick (the Risen Dead turn, the Bride leaps, the Volatile is armoured)
 		bool  IsBrute(RE::Actor* a_actor);    // the Volatile's armoured hide
@@ -601,6 +612,7 @@ namespace coa
 		void        SetNumber(const wchar_t* a_section, const wchar_t* a_key, float a_v, bool a_int);   // ... written and in use at once
 		bool        Shelter();                    // townsfolk go indoors at night
 		bool        Blood();                      // headshot blood bursts (MCM: Effects)
+		int         Limbs();                      // limbs coming off: 0 off, 1 kills only, 2 full (MCM: Effects)
 		bool        Scout();                      // (Noah) scout mode, for laying out each city's spawn points (MCM: 6. Scout, or F10)
 		void        SetScout(bool a_on);
 		float       FogStrength();                // the night's fog, 0 .. 1.5

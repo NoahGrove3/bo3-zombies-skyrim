@@ -640,7 +640,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_cut_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_cut_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/limb_smash": {
 "sound": "sx_limb_smash",
@@ -655,7 +655,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_smash_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_smash_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/limb_tear": {
 "sound": "sx_limb_tear",
@@ -670,7 +670,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_tear_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_tear_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/limb_ash": {
 "sound": "sx_limb_ash",
@@ -681,7 +681,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_ash_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/limb_shatter": {
 "sound": "sx_limb_shatter",
@@ -696,7 +696,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_shatter_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_shatter_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/limb_blast": {
 "sound": "sx_limb_blast",
@@ -711,7 +711,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_blast_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_blast_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/limb_land": {
 "sound": "sx_limb_land",
@@ -726,7 +726,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_land_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_land_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/legless_fall": {
 "sound": "sx_legless_fall",
@@ -741,7 +741,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\legless_fall_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\legless_fall_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/crawl_bite": {
 "sound": "sx_crawl_bite",
@@ -756,7 +756,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\crawl_bite_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\crawl_bite_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/bloater_burst": {
 "sound": "bloater_burst",
@@ -4823,15 +4823,6 @@
 },
 "unhooked": [
 "01_UI_and_HUD/perk_used",
-"05_The_Dead/limb_cut",
-"05_The_Dead/limb_smash",
-"05_The_Dead/limb_tear",
-"05_The_Dead/limb_ash",
-"05_The_Dead/limb_shatter",
-"05_The_Dead/limb_blast",
-"05_The_Dead/limb_land",
-"05_The_Dead/legless_fall",
-"05_The_Dead/crawl_bite",
 "07_Dragons/dragon_word",
 "12_Elements/fire/cast",
 "12_Elements/fire/linger_loop",
