@@ -102,3 +102,12 @@ CODE |= {'21_World/glider_open', '21_World/glider_loop', '21_World/glider_close'
 CODE |= {'21_World/wait_clock', '21_World/save_game'}
 CODE |= {f'15_Summons/summon_{k}' for k in ('beasts', 'dead', 'daedra', 'dwemer', 'wild', 'atronachs', 'ash', 'sabrecat', 'vanish')}
 CODE |= {f'14_Class_Spells/{l}/{s}' for l in ('fire_line', 'frost_line', 'shock_line', 'sun_line', 'arcane_line', 'walls_line', 'storms_line', 'touch_spells') for s in ('cast', 'land')}   # (src/Picks.cpp SpellSound)
+CODE |= {'05_The_Dead/body_thrown', '05_The_Dead/ash_pile', '05_The_Dead/soul_torn', '05_The_Dead/headless'}
+
+# (the Tablet weapons' powers by their effects' owners, src/Tablet.cpp FxScope "tab_<id>_hit" / "_heavy": a card of the owner's own name)
+for k, v in {'voiceofmountain/stagger': 'tab_fushammer_hit', 'voiceofmountain/fus': 'tab_fushammer_heavy', 'soulrender/storm': 'tab_soulrender_heavy',
+             'chaurusfang/spray': 'tab_chaurus_heavy', 'chaurusfang/acidburst': 'tab_chaurus_hit', 'maceofbound/brand': 'tab_bound_hit',
+             'gianttoe/launch': 'tab_giantclub_hit', 'gianttoe/stomp': 'tab_giantclub_heavy', 'sweetroll/boom': 'tab_sweetroll_hit',
+             'apocrypha/lash': 'tab_apocrypha_hit', 'apocrypha/ring': 'tab_apocrypha_heavy', 'eggsac/splat': 'tab_eggsac_hit',
+             'eggsac/spiderlings': 'tab_eggsac_heavy'}.items():
+    M[f'19_Tablet_Weapons/{k}'] = ['new', f'card:{v}:impact']

@@ -180,6 +180,45 @@
   },
   "frostmourn_heavy": {
    "impact": "sx_frostmourn_heavy"
+  },
+  "tab_fushammer_hit": {
+   "impact": "sx_voiceofmountain_stagger"
+  },
+  "tab_fushammer_heavy": {
+   "impact": "sx_voiceofmountain_fus"
+  },
+  "tab_soulrender_heavy": {
+   "impact": "sx_soulrender_storm"
+  },
+  "tab_chaurus_heavy": {
+   "impact": "sx_chaurusfang_spray"
+  },
+  "tab_chaurus_hit": {
+   "impact": "sx_chaurusfang_acidburst"
+  },
+  "tab_bound_hit": {
+   "impact": "sx_maceofbound_brand"
+  },
+  "tab_giantclub_hit": {
+   "impact": "sx_gianttoe_launch"
+  },
+  "tab_giantclub_heavy": {
+   "impact": "sx_gianttoe_stomp"
+  },
+  "tab_sweetroll_hit": {
+   "impact": "sx_sweetroll_boom"
+  },
+  "tab_apocrypha_hit": {
+   "impact": "sx_apocrypha_lash"
+  },
+  "tab_apocrypha_heavy": {
+   "impact": "sx_apocrypha_ring"
+  },
+  "tab_eggsac_hit": {
+   "impact": "sx_eggsac_splat"
+  },
+  "tab_eggsac_heavy": {
+   "impact": "sx_eggsac_spiderlings"
   }
  },
  "trials": {

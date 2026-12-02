@@ -1184,6 +1184,8 @@ namespace coa::Tablet
 		const RE::NiPoint3 tp = a_target->GetPosition();
 		const std::string_view id = gen::kTabletWeapons[held].id;
 		Gun::FxScope fxs("tab_" + std::string(id) + (a_power ? "_heavy" : "_hit"));   // (Noah, 2026-11-25: each weapon's effects its own)
+		// (his Sounds tab) the powers that go off with every blow: their own sound on it
+		if (id == "fushammer" || id == "giantclub" || id == "bound" || id == "apocrypha" || id == "chaurus") Picks::Owner("tab_" + std::string(id) + (a_power ? "_heavy" : "_hit"), "impact", tp);
 		if (g_countFor != held) g_countFor = held, g_count = 0;   // (a new weapon counts afresh)
 		++g_count;
 		if (id == "stormtalons") {   // every 3rd hit jumps lightning to 2 more; a heavy hit stuns the one struck
@@ -1506,6 +1508,7 @@ namespace coa::Tablet
 		const float S = Share();
 		const RE::NiPoint3 me = p->GetPosition(), fwd = Fwd(p);
 		Gun::FxScope fxs("tab_" + std::string(id) + "_heavy");
+		Picks::Owner("tab_" + std::string(id) + "_heavy", "impact", me);   // (his Sounds tab: its heavy's own sound, where it has one)
 		if (id == "fushammer") {
 			g_heavyCool = 0.6f;
 			if (g_fusArmed) {   // FUS RO DAH: every one of the dead 12 m ahead hurled off their feet (always more than a heavy)
@@ -1798,6 +1801,7 @@ namespace coa::Tablet
 			const float S = Share();
 			Gun::FxScope fxs("tab_" + id + "_hit");
 			Gun::Lob(ThrowModel(id), from, aim * 1500.0f + RE::NiPoint3{ 0.0f, 0.0f, 260.0f }, id == "eggsac" ? 1.6f : 1.3f, [id, S](const RE::NiPoint3& land) {
+				Picks::Owner("tab_" + std::string(id) + "_hit", "impact", land);   // (his Sounds tab: where it lands)
 				if (id == "sweetroll") Sweetroll(land, S);
 				else if (id == "atronach") Atronach(land, S);
 				else EggSac(land, S);

@@ -229,6 +229,19 @@ namespace coa::Picks
 		{ "eclipse_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_eclipse_heavy) } }, 1 },   // his Sounds tab
 		{ "frostmourn_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_frostmourn_slow) } }, 1 },   // his Sounds tab
 		{ "frostmourn_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_frostmourn_heavy) } }, 1 },   // his Sounds tab
+		{ "tab_fushammer_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_voiceofmountain_stagger) } }, 1 },   // his Sounds tab
+		{ "tab_fushammer_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_voiceofmountain_fus) } }, 1 },   // his Sounds tab
+		{ "tab_soulrender_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_soulrender_storm) } }, 1 },   // his Sounds tab
+		{ "tab_chaurus_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_chaurusfang_spray) } }, 1 },   // his Sounds tab
+		{ "tab_chaurus_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_chaurusfang_acidburst) } }, 1 },   // his Sounds tab
+		{ "tab_bound_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_maceofbound_brand) } }, 1 },   // his Sounds tab
+		{ "tab_giantclub_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_gianttoe_launch) } }, 1 },   // his Sounds tab
+		{ "tab_giantclub_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_gianttoe_stomp) } }, 1 },   // his Sounds tab
+		{ "tab_sweetroll_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_sweetroll_boom) } }, 1 },   // his Sounds tab
+		{ "tab_apocrypha_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_apocrypha_lash) } }, 1 },   // his Sounds tab
+		{ "tab_apocrypha_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_apocrypha_ring) } }, 1 },   // his Sounds tab
+		{ "tab_eggsac_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_eggsac_splat) } }, 1 },   // his Sounds tab
+		{ "tab_eggsac_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_eggsac_spiderlings) } }, 1 },   // his Sounds tab
 	};
 	inline constexpr std::pair<const char*, const char*> kWeaponKey[] = {
 		{ "Jailor's Keyhammer", "w:vahlok" },
@@ -350,6 +363,19 @@ namespace coa::Picks
 		{ "flask_sun", "fholy_land" },
 		{ "flask_blood", "fvoid_land" },
 		{ "flask_philosopher", "mutagen_elixir" },
+		{ "tab_fushammer_hit", "tab_fushammer_hit" },
+		{ "tab_fushammer_heavy", "tab_fushammer_heavy" },
+		{ "tab_soulrender_heavy", "tab_soulrender_heavy" },
+		{ "tab_chaurus_heavy", "tab_chaurus_heavy" },
+		{ "tab_chaurus_hit", "tab_chaurus_hit" },
+		{ "tab_bound_hit", "tab_bound_hit" },
+		{ "tab_giantclub_hit", "tab_giantclub_hit" },
+		{ "tab_giantclub_heavy", "tab_giantclub_heavy" },
+		{ "tab_sweetroll_hit", "tab_sweetroll_hit" },
+		{ "tab_apocrypha_hit", "tab_apocrypha_hit" },
+		{ "tab_apocrypha_heavy", "tab_apocrypha_heavy" },
+		{ "tab_eggsac_hit", "tab_eggsac_hit" },
+		{ "tab_eggsac_heavy", "tab_eggsac_heavy" },
 	};
 	// Skyrim's own weapon sounds (84: every WPN draw, sheathe, swing and impact), 20% for every weapon
 	inline constexpr std::pair<const char*, std::uint32_t> kQuietSndr[] = {

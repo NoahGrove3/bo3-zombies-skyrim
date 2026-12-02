@@ -306,6 +306,7 @@ namespace coa
 			if (!a || !Settings::Blood()) {
 				return;
 			}
+			Audio::At(gen::Sound::sx_headless, a, 0.85f);   // (his Sounds tab: a head knocked off)
 			const RE::NiPoint3 hp = HeadPos(a);
 			const std::string  node(Director::HeadNodeFor(a));
 			bool cut = false;

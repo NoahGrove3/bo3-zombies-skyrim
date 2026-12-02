@@ -577,7 +577,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\body_thrown_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/soul_torn": {
 "sound": "sx_soul_torn",
@@ -590,7 +590,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\soul_torn_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\soul_torn_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/ash_pile": {
 "sound": "sx_ash_pile",
@@ -601,7 +601,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\ash_pile_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/headless": {
 "sound": "sx_headless",
@@ -614,7 +614,7 @@
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\headless_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\headless_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/wailer_scream": {
 "sound": "wailer_scream",
@@ -4478,7 +4478,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_stagger_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_stagger_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/voiceofmountain/fus": {
 "sound": "sx_voiceofmountain_fus",
@@ -4491,7 +4491,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_fus_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_fus_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/voiceofmountain/fusrodah": {
 "sound": "sx_voiceofmountain_fusrodah",
@@ -4541,7 +4541,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_storm_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_storm_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/chaurusfang/spray": {
 "sound": "sx_chaurusfang_spray",
@@ -4554,7 +4554,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\chaurusfang_spray_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\chaurusfang_spray_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/chaurusfang/acidburst": {
 "sound": "sx_chaurusfang_acidburst",
@@ -4567,7 +4567,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\chaurusfang_acidburst_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\chaurusfang_acidburst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/maceofbound/brand": {
 "sound": "sx_maceofbound_brand",
@@ -4580,7 +4580,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\maceofbound_brand_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\maceofbound_brand_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/maceofbound/burst": {
 "sound": "sx_maceofbound_burst",
@@ -4606,7 +4606,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gianttoe_launch_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gianttoe_launch_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/gianttoe/stomp": {
 "sound": "sx_gianttoe_stomp",
@@ -4619,7 +4619,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gianttoe_stomp_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gianttoe_stomp_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/sweetroll/throw": {
 "sound": "sx_sweetroll_throw",
@@ -4667,7 +4667,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_boom_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_boom_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/apocrypha/lash": {
 "sound": "sx_apocrypha_lash",
@@ -4680,7 +4680,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_lash_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_lash_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/apocrypha/ring": {
 "sound": "sx_apocrypha_ring",
@@ -4693,7 +4693,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_ring_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_ring_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/apocrypha/squirm_loop": {
 "sound": "sx_apocrypha_squirm_loop",
@@ -4728,7 +4728,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eggsac_splat_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eggsac_splat_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "19_Tablet_Weapons/eggsac/spiderlings": {
 "sound": "sx_eggsac_spiderlings",
@@ -4741,7 +4741,7 @@
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eggsac_spiderlings_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eggsac_spiderlings_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "20_Shouts/tiny_terrors": {
 "sound": "sx_tiny_terrors",
@@ -4831,10 +4831,6 @@
 "01_UI_and_HUD/level_up",
 "01_UI_and_HUD/perk_used",
 "01_UI_and_HUD/night_tally",
-"05_The_Dead/body_thrown",
-"05_The_Dead/soul_torn",
-"05_The_Dead/ash_pile",
-"05_The_Dead/headless",
 "05_The_Dead/limb_cut",
 "05_The_Dead/limb_smash",
 "05_The_Dead/limb_tear",
@@ -4989,28 +4985,15 @@
 "17_Wonder_Weapons/slayer/dragon_hit",
 "17_Wonder_Weapons/bane/ash_pull",
 "19_Tablet_Weapons/rimewick/blizzard_loop",
-"19_Tablet_Weapons/voiceofmountain/stagger",
-"19_Tablet_Weapons/voiceofmountain/fus",
 "19_Tablet_Weapons/voiceofmountain/fusrodah",
 "19_Tablet_Weapons/soulrender/trap",
 "19_Tablet_Weapons/soulrender/full_loop",
-"19_Tablet_Weapons/soulrender/storm",
-"19_Tablet_Weapons/chaurusfang/spray",
-"19_Tablet_Weapons/chaurusfang/acidburst",
-"19_Tablet_Weapons/maceofbound/brand",
 "19_Tablet_Weapons/maceofbound/burst",
-"19_Tablet_Weapons/gianttoe/launch",
-"19_Tablet_Weapons/gianttoe/stomp",
 "19_Tablet_Weapons/sweetroll/throw",
 "19_Tablet_Weapons/sweetroll/song_loop",
 "19_Tablet_Weapons/sweetroll/fuse_loop",
-"19_Tablet_Weapons/sweetroll/boom",
-"19_Tablet_Weapons/apocrypha/lash",
-"19_Tablet_Weapons/apocrypha/ring",
 "19_Tablet_Weapons/apocrypha/squirm_loop",
-"19_Tablet_Weapons/apocrypha/whisper",
-"19_Tablet_Weapons/eggsac/splat",
-"19_Tablet_Weapons/eggsac/spiderlings"
+"19_Tablet_Weapons/apocrypha/whisper"
 ],
 "silent": [
 "05_The_Dead/crawl_drag_loop",

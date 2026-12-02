@@ -182,7 +182,7 @@ namespace coa::Picks
 			if (auto ash = a->PlaceObjectAtMe(ashBase, false)) {
 				a->extraList.Add(new RE::ExtraAshPileRef(ash->CreateRefHandle()));
 				if (auto* r3 = a->Get3D()) r3->SetAppCulled(true);
-				if (kFireAshSnd.id) PlayOne(kFireAshSnd, a->GetPosition(), 0.6f);
+				Audio::AtPoint(gen::Sound::sx_ash_pile, a->GetPosition(), 0.0f, 0.75f);   // (his Sounds tab: burnt to a pile of ash - in place of his old pick)
 				// (Nov 26 night: "The ash piles need to disappear after 5s on the floor") the pile and the body under it, 5 s on
 				Tasks::Later(5.0f, [hp = ash->CreateRefHandle(), hb = a->GetHandle()] {
 					if (auto r = hp.get()) r->Disable(), r->SetDelete(true);
@@ -197,7 +197,7 @@ namespace coa::Picks
 		auto at = a_dying->GetPosition();
 		at.z += 70.0f;
 		Gun::QueueFx("CurseOfAlduin\\fx\\death_soul.nif", at, 1.0f, 0.15f, 0.0f, false);
-		if (kSoulTornSnd.id) PlayOne(kSoulTornSnd, at, 0.6f);
+		Audio::AtPoint(gen::Sound::sx_soul_torn, at, 0.0f, 0.75f);   // (his Sounds tab: the soul torn out)
 	}
 	bool OwnerHasSound(std::string_view a_owner)
 	{
@@ -286,7 +286,8 @@ namespace coa::Picks
 					away.z = 0;
 					if (away.Length() < 1.0f) away = { 0, 1, 0 };
 					away.Unitize();
-					proc->KnockExplosion(a.get(), a->GetPosition() - away * 60.0f + RE::NiPoint3{ 0, 0, 55.0f }, 5.0f * Gun::kRagdoll);   // (from waist height behind, as every kill's fall - Director - but three times as hard; halved with all the rest)
+					proc->KnockExplosion(a.get(), a->GetPosition() - away * 60.0f + RE::NiPoint3{ 0, 0, 55.0f }, 5.0f * Gun::kRagdoll);
+					Audio::At(gen::Sound::sx_body_thrown, a.get(), 0.8f);   // (his Sounds tab: a heavy throws a body)   // (from waist height behind, as every kill's fall - Director - but three times as hard; halved with all the rest)
 				}
 			});
 		}
