@@ -3533,6 +3533,14 @@
   {
    "when": "2026-12-02",
    "sys": "altars",
+   "q": "The brew drink preview (second look)",
+   "pick": "Change it: \"the liquid should hold the shape of the glass when its being drunk so it flows down the snout of the bottle\"",
+   "where": "Sounds tab",
+   "done": "The brew fills the glass and stays level, running down the neck as you drink - for your OK."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
    "q": "The brew drink preview",
    "pick": "Change it: \"hyper realistic like a bo3 zombies perk bottle with our own custom label with the perks logo on it\"",
    "where": "Sounds tab",
@@ -8043,6 +8051,19 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your second note on the brew drink preview, Dec 2 (workshop only)",
+   "date": "2026-12-02",
+   "notes": [
+    {
+     "when": "2026-12-02 16:07",
+     "where": "Sounds tab > The brew drink (Change it)",
+     "note": "the liquid should hold the shape of the glass when its being drunk so it flows down the snout of the bottle.",
+     "choice": "Change it",
+     "done": "The brew now fills the bottle's whole inside - body, shoulder and neck (filled to just up the neck, as a soda bottle is) - and its surface stays level with the world, sloshing a little as it moves: tipped up to drink, what's left runs down into the neck to your mouth, going in three gulps until the glass is empty. Same place, for your OK."
+    }
+   ]
+  },
   {
    "build": "Your note on the brew drink preview, Dec 2 (a new preview, workshop only)",
    "date": "2026-12-02",

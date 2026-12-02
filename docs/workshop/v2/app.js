@@ -1589,12 +1589,22 @@ function brew3D(cv) {
   const ring = new T3.Mesh(new T3.TorusGeometry(2.95, 0.12, 10, 96), glassMat); ring.rotation.x = Math.PI / 2; ring.position.y = 12.2; ring.renderOrder = 3;
   const heel = new T3.Group();
   for (let i = 0; i < 24; i++) { const rib = new T3.Mesh(new T3.CylinderGeometry(0.11, 0.11, 0.9, 6), glassMat); const a = i / 24 * Math.PI * 2; rib.position.set(Math.sin(a) * 3.38, 0.75, Math.cos(a) * 3.38); rib.renderOrder = 3; heel.add(rib); }
-  const liqProf = BOTTLE_PROFILE.filter(([y]) => y < 15.2).map(([y, rr]) => new T3.Vector2(Math.max(0.01, rr - 0.3), Math.max(0.65, y)));
-  liqProf.push(new T3.Vector2(0.01, 15.2));
+  // (Noah, Dec 2: "the liquid should hold the shape of the glass when its being drunk so it flows down the snout of the bottle") the brew
+  // fills the bottle's whole inside - body, shoulder and neck - and its surface stays level with the world: what's left lies in the
+  // lowest part of the glass wherever the bottle points, so tipped up to drink it runs down into the neck to your mouth
+  const LIQ_TOP = 20.6, FULL = 17.6;   // (inside the neck, under the cap; filled to just up the neck, as a soda bottle is)
+  const innerR = y => { for (let i = 1; i < BOTTLE_PROFILE.length; i++) { const [y0, r0] = BOTTLE_PROFILE[i - 1], [y1, r1] = BOTTLE_PROFILE[i]; if (y <= y1) return Math.max(0, r0 + (r1 - r0) * (y - y0) / Math.max(1e-6, y1 - y0) - 0.28); } return 0; };
+  const liqProf = [new T3.Vector2(0.01, 0.65)];
+  for (let y = 0.65; y < LIQ_TOP; y += 0.25) liqProf.push(new T3.Vector2(Math.max(0.01, innerR(y)), y));
+  liqProf.push(new T3.Vector2(Math.max(0.01, innerR(LIQ_TOP)), LIQ_TOP), new T3.Vector2(0.01, LIQ_TOP));
+  // points spread evenly through the inside, to find where the surface sits for what's left (the lowest that many, in the world)
+  const VOL = []; { let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; while (VOL.length < 1800) { const x = (rnd() * 2 - 1) * 3.2, z = (rnd() * 2 - 1) * 3.2, y = 0.65 + rnd() * (LIQ_TOP - 0.65); if (Math.hypot(x, z) < innerR(y)) VOL.push(new T3.Vector3(x, y, z)); } }
+  const FULL_N = VOL.filter(v => v.y < FULL).length, ys = new Float32Array(VOL.length), wv = new T3.Vector3();
   // the brew: lit from within - a bright core, deepening to its colour's dark at the edges where you look through more of it
-  const liquidMat = new T3.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new T3.Color(1, 1, 1) }, lift: { value: 1 } },
-    vertexShader: 'varying vec3 n; varying vec3 v; varying float h; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); h = position.y / 15.2; gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform vec3 c; uniform float lift; varying vec3 n; varying vec3 v; varying float h; void main(){ float f = pow(clamp(abs(dot(normalize(n), normalize(v))), 0., 1.), 1.4); vec3 col = mix(c * 0.18, c * 1.35, f) * lift * (1.05 - 0.3 * h); gl_FragColor = vec4(col, 0.94);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' });
+  // (the surface: everything above the level is cut away; the inside seen through the cut is drawn as the brew's top, so it reads solid)
+  const liquidMat = new T3.ShaderMaterial({ transparent: true, depthWrite: false, side: T3.DoubleSide, uniforms: { c: { value: new T3.Color(1, 1, 1) }, lift: { value: 1 }, pn: { value: new T3.Vector3(0, 1, 0) }, pd: { value: 1e9 } },
+    vertexShader: 'varying vec3 n; varying vec3 v; varying float h; varying vec3 wp; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); wp = (modelMatrix * vec4(position,1.)).xyz; n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); h = position.y / 20.6; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 c; uniform float lift; uniform vec3 pn; uniform float pd; varying vec3 n; varying vec3 v; varying float h; varying vec3 wp; void main(){ if (dot(wp, pn) > pd) discard; vec3 col; if (gl_FrontFacing) { float f = pow(clamp(abs(dot(normalize(n), normalize(v))), 0., 1.), 1.4); col = mix(c * 0.18, c * 1.35, f) * (1.05 - 0.3 * h); } else { col = c * 1.15; } gl_FragColor = vec4(col * lift, 0.94);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}' });
   const liquid = new T3.Mesh(new T3.LatheGeometry(liqProf, 64), liquidMat); liquid.renderOrder = 2;
   const glow = new T3.PointLight(0xffffff, 1.2, 1.2, 2); glow.position.set(0, 6, 0);
   // the soft halo the brew gives off (the game's own bloom)
@@ -1674,7 +1684,7 @@ function brew3D(cv) {
       const k = ease((T - 0.9) / 0.4), gulp = T > 1.25 && T < 2.45 ? Math.max(0, Math.sin((T - 1.25) * Math.PI / 0.4)) : 0;
       q.p.set(mix(held[0], mouth[0], k), mix(held[1], mouth[1], k) + 0.006 * gulp, mix(held[2], mouth[2], k));
       q.rx = mix(-0.12, 2.2, k) + 0.05 * gulp; q.rz = mix(0.12, 0.0, k); q.ry = mix(-0.35, -0.1, k);
-      q.left = 1 - Math.min(1, Math.max(0, (T - 1.2) / 1.3));
+      { const u = Math.min(1, Math.max(0, (T - 1.25) / 1.2)) * 3, i = Math.min(3, Math.floor(u)), f = u - i; q.left = 1 - (i + ease(Math.min(1, f * 1.6))) / 3; }   // (it goes in three gulps)
     } else if (T < 3.25) {   // flicked away over your right shoulder... no: out ahead and right, spinning, to smash on the street
       const k = (T - 2.6) / 0.65, at = LAND.clone().applyMatrix4(new T3.Matrix4().copy(cam.matrixWorld).invert());
       q.p.set(mix(mouth[0] + 0.1, at.x, k), mix(mouth[1], at.y, k) + 0.55 * Math.sin(Math.min(1, k * 1.1) * Math.PI), mix(mouth[2], at.z, k));
@@ -1693,9 +1703,17 @@ function brew3D(cv) {
     if (q.show) {
       bottle.position.copy(q.p).applyMatrix4(cam.matrixWorld);
       bottle.quaternion.copy(cam.quaternion); bottle.rotateX(q.rx); bottle.rotateZ(q.rz); bottle.rotateY(q.ry);
-      // what's left settles to the low end: at the mouth, the neck end
-      const s = Math.max(0.001, q.left); liquid.scale.y = s; liquid.position.y = T > 1.3 && T < 2.7 ? 15.2 * (1 - s) : 0;
-      liquid.visible = q.left > 0.01; glow.intensity = 0.25 + 1.1 * q.left; halo.material.opacity = 0.12 + 0.45 * q.left;
+      // what's left lies level in the lowest part of the glass: tipped to your mouth, down the neck (a little slosh as it moves)
+      bottle.updateMatrixWorld(true);
+      const n = Math.round(FULL_N * q.left);
+      liquid.visible = n > 2;
+      if (liquid.visible) {
+        const slosh = 0.07 * Math.sin(T * 8.5) * Math.exp(-Math.abs(T - (T < 1.3 ? 0.9 : 1.25 + 0.4 * Math.floor(Math.max(0, T - 1.25) / 0.4))) * 3);
+        const pn = liquidMat.uniforms.pn.value.set(slosh, 1, slosh * 0.5).normalize();
+        for (let i = 0; i < VOL.length; i++) ys[i] = wv.copy(VOL[i]).applyMatrix4(body.matrixWorld).dot(pn);
+        const sorted = Array.from(ys).sort((a, b) => a - b);
+        liquidMat.uniforms.pd.value = sorted[Math.min(sorted.length - 1, n - 1)];
+      } glow.intensity = 0.25 + 1.1 * q.left; halo.material.opacity = 0.12 + 0.45 * q.left;
       hand.visible = q.hand;
       bubbles.visible = q.left > 0.9 && T < 1.0;
       if (bubbles.visible) { for (let i = 0; i < NB; i++) { const s = bubS[i]; bubP[i * 3] = s[0]; bubP[i * 3 + 1] = 0.8 + (s[2] + T * s[3]) % 14; bubP[i * 3 + 2] = s[1]; } bubG.attributes.position.needsUpdate = true; }
@@ -1733,7 +1751,7 @@ function brewPreview(box) {
   const opts = BREW_LIST.map((b, i) => `<option value="${i}">${esc(b.label)}</option>`).join('');
   const m = DB.get('picks', 'brew_drink') || {};
   box.innerHTML = `<details class="cat" open><summary><h4>The brew drink - preview for your OK</h4></summary>
-<p class="hint">Your picks: buy a brew and the altar menu closes; its bottle is in your hand, you thumb the cap off and drink it (walking slowly, no attacks or casting, about 2.5 s), flick the bottle away and it shatters. Your note (Dec 2) made: the bottle now a real glass soda bottle like a BO3 perk bottle - thick moulded glass, a crimped crown cap, the brew glowing inside it - with our own label round it in the brew's colour, its sign in the gold medallion at the front and its name either side (the cap's top carries the sign too). Pick a brew and play it with its sounds; the game's bottle is made from this same shape.</p>
+<p class="hint">Your picks: buy a brew and the altar menu closes; its bottle is in your hand, you thumb the cap off and drink it (walking slowly, no attacks or casting, about 2.5 s), flick the bottle away and it shatters. Your note (Dec 2) made: the bottle now a real glass soda bottle like a BO3 perk bottle - thick moulded glass, a crimped crown cap, the brew glowing inside it - with our own label round it in the brew's colour, its sign in the gold medallion at the front and its name either side (the cap's top carries the sign too). Your second note: the brew holds the shape of the glass and stays level - tipped up to drink, it runs down the neck to your mouth in three gulps. Pick a brew and play it with its sounds; the game's bottle is made from this same shape.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0"><select id="bdBrew">${opts}</select><button class="btn" id="bdPlay">&#9654; Play</button></div>
 <canvas id="bdCv" width="640" height="360" style="width:100%;max-width:640px;border-radius:10px;background:#0b0907;display:block"></canvas>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="bdOk">Looks right - build it</button><button class="btn sm" id="bdNo">Change it</button><span class="muted" id="bdSt">${m.v === 'ok' ? 'Marked: build it' : m.v === 'change' ? 'Marked: change it' : ''}</span></div>

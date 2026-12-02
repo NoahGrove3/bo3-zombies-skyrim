@@ -2046,6 +2046,7 @@ DECIDED += [
     dict(when='2026-12-02', sys='combat', q='The fall into the crawl when one loses its legs', pick='Made in code - pitching forward to the ground, then your Zombie Crawl', where='chat', done='Being built.'),
     dict(when='2026-12-02', sys='world', q='The 6 Echo Altar remakes with no mark saved', pick='You marked them (all Use)', where='chat', done=f'In the game in {NB20}.'),
     dict(when='2026-12-02', sys='world', q='Your footsteps for the dead from the requirement mods: layer, replace theirs everywhere, or keep theirs?', pick='Keep their own footsteps - delete all eight of mine (every kind is a requirement mod\'s body)', where='chat', done='Left out of the game.'),
+    dict(when='2026-12-02', sys='altars', q='The brew drink preview (second look)', pick='Change it: "the liquid should hold the shape of the glass when its being drunk so it flows down the snout of the bottle"', where='Sounds tab', done='The brew fills the glass and stays level, running down the neck as you drink - for your OK.'),
     dict(when='2026-12-02', sys='altars', q='The brew drink preview', pick='Change it: "hyper realistic like a bo3 zombies perk bottle with our own custom label with the perks logo on it"', where='Sounds tab', done='The new 3D bottle at the top of the Sounds tab for your OK.'),
     dict(when='2026-12-02', sys='altars', q='Bottle toss and glass break sounds: spend about 10 credits?', pick='Yes', where='chat', done='Made (3 takes each, 18 credits) - in the Sounds tab under Brews for your marks.'),
 ]
