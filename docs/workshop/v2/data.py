@@ -2090,6 +2090,10 @@ LATEST = dict(build=NB23, when='Dec 2, afternoon', title='The brew drink and you
     'The test list starts with "Before you start" and follows the game from the menu on; the Tester\'s Kit\'s pages go in that order too, with a new Brews page and Fail the trial.',
 ])
 
+INSTALLED = {'sha': '1a84a08', 'date': '2026-12-02', 'label': 'The brew drink, your menu theme, your Sounds tab in the game, limbs and the crawl, trials that can fail, the Tester\'s Kit in play order',
+             'extra': 'The Grasp of Apocrypha\'s tentacles and the Tablet\'s textures from your own install kept as they were'}
+INSTALLS['1a84a08'] = '2026-12-02 17:30'
+
 def main():
     class_looks()
     wonder_looks()

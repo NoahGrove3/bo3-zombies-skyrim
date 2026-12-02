@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "5c40f43",
-  "date": "2026-11-30",
-  "label": "Every spell model real 3D; the touch spells' flame out of the orb; the Tab signs centred; the sweet roll's icing dollop; the spider egg sharp at 4K; Hermaeus Mora's own tentacles out of the Grasp of Apocrypha",
-  "extra": "With Skyrim's own 4K materials and the giant's club built from your install (kept by the installer)"
+  "sha": "1a84a08",
+  "date": "2026-12-02",
+  "label": "The brew drink, your menu theme, your Sounds tab in the game, limbs and the crawl, trials that can fail, the Tester's Kit in play order",
+  "extra": "The Grasp of Apocrypha's tentacles and the Tablet's textures from your own install kept as they were"
  },
  "systems": [
   {
@@ -1359,7 +1359,7 @@
    "id": "br_drink",
    "sys": "altars",
    "t": "Drinking a brew, BO3-style",
-   "st": "built",
+   "st": "ready",
    "what": "Your picks and notes (Dec 2), your OK on the 3D preview: buy a brew and its bottle is in your hand - our own BO3-style perk bottle (moulded glass, a crimped crown cap with the brew's sign on top, our label round it in the brew's colour with its sign in a gold medallion and its name either side, the brew glowing inside), held before your eyes in a gloved hand in first person, in your right hand in third. You thumb the cap off and tip it up to your mouth; the brew lies level in the glass and runs down the neck in three gulps (your note), about 2.5 s, walking slowly with no attacks, blocks or casting; then you flick it away ahead and to the right and it smashes where it lands with your bottle toss and glass break sounds; the brew's own kick-in sound after.",
    "how": "Buy a brew at an Echo Altar (or the Tester's Kit > Brews > DRINK, any of the 20); once in first person, once in third. Try to swing or cast while drinking.",
    "look": "The bottle in your hand, its label and colour the brew's; the cap flying off, the brew running down the neck as you gulp; the bottle flicked away and smashing; slow walking and no attacks until it's gone.",
@@ -1381,7 +1381,7 @@
    "id": "snd_ingame",
    "sys": "world",
    "t": "The mod's own sounds in the game",
-   "st": "built",
+   "st": "ready",
    "what": "Your Sounds tab, finalized Dec 2: only the takes you marked Use (613 takes of 402 sounds), each cut, looped and levelled exactly as you heard it in its preview; several takes of one sound play in turn; mono in the world (they move with what makes them, fading with distance), stereo for the menus and the HUD; loops crossfade round with no seam. 343 play at their moments now: the menus, the HUD, the nights, rounds and special nights, the dead and every boss, the altar and its trials (including the failed one), the Tablet, the brews (bought, drunk, the bottle tossed and smashing, each one's kick-in), the summons, the flasks, movement and the glider, the shouts, every weapon's draw, swings, hits, held hum and ultimate, the wonders' and Tablet weapons' powers, the altar's spells by ladder and element, the limbs and the crawl. 59 wait for their features (the element hit bursts and kill effects, ground effects, Blood, Spirit and Wind magic, the Soulcaller's chain, a word-dragon's word, a perk used). Your eight footsteps are left out (your pick).",
    "how": "Play a whole night start to finish with the sound up: the menus, an altar, a few weapons and spells, a brew, a boss.",
    "look": "Your marked takes at their moments, nothing silent where it shouldn't be, nothing too loud or stacking.",
@@ -1392,7 +1392,7 @@
    "id": "cb_limbs",
    "sys": "combat",
    "t": "Limbs coming off the dead",
-   "st": "built",
+   "st": "ready",
    "what": "Your picks (the fast version first, Dec 2): an arm or a leg comes off the night's dead where your blow lands - every enemy, the requirement mods' too, folded away at its joint (no cut meshes yet), during the fight and on the killing blow; bosses and champions only as they die. Mod Configuration > Effects > Limbs: off / kills only / full (full by default). Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear, fire burns it to ash, frost shatters it, shock blasts it apart - each with your Sounds-tab sound and its look (blood, or the element's burst); cut, smashed and torn limbs fall as Skyrim's bloody arm or leg (a bare bone off a skeleton), tumbling and thudding as they land. A body on the human skeleton that loses a leg while alive drops and crawls at you with your Mixamo Zombie Crawl, biting at your ankles; the others lose their legs only as they die. One-armed ones keep coming. The full version (each body's own mesh cut into real limbs on your PC) comes after.",
    "how": "Fight a night with a sword, then a mace, a bow and the fire, frost and shock spells; kill some with a power attack. Try MCM > Effects > Limbs on kills only and off.",
    "look": "Arms and legs folding away at the joint with blood or the element's burst, the limb falling and thudding; legless ones crawling and biting; nothing coming off a boss until it dies.",
@@ -2510,7 +2510,7 @@
    "id": "tr_fail",
    "sys": "altars",
    "t": "Trials can be failed",
-   "st": "built",
+   "st": "ready",
    "what": "Your picks (Dec 2): each trial its own way to fail - The Restless: the souls must be laid to rest before the night ends; The Stone's Whisper: out of the found place for 10 s while the night is fought (the ring counts it down); Hold the Light: once begun, the held time running all the way back to nothing; The Seals: all three broken in one night, and a seal left standing 30 s after its guard falls raises him again (the quest line counts it down). A failure loses the trial's progress (the Whisper's place stays found - only its count starts over), the altar's light goes out until the next night begins (nothing counts there till then), with your Trial failed sound and a HUD line saying why.",
    "how": "Take up The Restless, kill a few in the light, then let dawn come; or step out of Hold the Light until it drains; or leave a seal open 30 s.",
    "look": "The FAILED line with its reason, the dark burst at the altar, the Trial failed sound; the trial waits for the next night.",
@@ -2521,7 +2521,7 @@
    "id": "mn_theme",
    "sys": "menu",
    "t": "Your own main menu theme",
-   "st": "built",
+   "st": "ready",
    "what": "Your track (Dec 2, \"Broken Clock Menu\", made by you in ElevenLabs from the prompt we wrote off your Black Ops 2 reference): from the launch's loading screen and in the main menu, 0:18 to 1:30 of it, faded in over 3 s and out over 5 s, its peak evened down so it's never loud, then round again; it fades away as a game starts. In place of Skyrim's main theme (your November pick).",
    "how": "Launch the game and sit in the main menu past 1:15 so it loops; start a game.",
    "look": "The eerie broken-clock piano from the loading screen on, never loud, fading and starting over; gone as you load in.",
@@ -2532,7 +2532,7 @@
    "id": "tk_order",
    "sys": "start",
    "t": "The Tester's Kit for this test: in play order, with Brews",
-   "st": "built",
+   "st": "ready",
    "what": "Your ask (Dec 2): its pages now go in the order a test does - YOU (god mode, essence, your class), ITEMS, MAGIC, BREWS (new: every brew drunk as if bought - its bottle in your hand - or given back), ECHO ALTARS (free them, take up a trial, and new: fail the trial taken up here), THE NIGHT, THE DEAD, BOSSES. Everything else reads itself from the game as before, so this build's newest is in it.",
    "how": "Cast the Tester's Kit; go through the pages left to right as you test.",
    "look": "The eight pages in that order; Brews drinking each one; Fail it snuffing out a trial.",
@@ -2543,7 +2543,7 @@
    "id": "st_build",
    "sys": "start",
    "t": "This build is the one on your PC",
-   "st": "built",
+   "st": "ready",
    "what": "The top right of this page names the build on your PC; it should be this one (the brew drink, your menu theme) before you start. The Tester's Kit needs Data\\SKSE\\Plugins\\CurseOfAlduin_Test.ini (the installer keeps it).",
    "how": "Launch the game: your menu theme plays from the loading screen; in game the Tester's Kit power is yours.",
    "look": "Your theme at the menu; the Tester's Kit in your powers.",
@@ -2554,7 +2554,7 @@
    "id": "st_mcm",
    "sys": "start",
    "t": "The settings that switch the new things on",
-   "st": "built",
+   "st": "ready",
    "what": "Mod Configuration > The Curse of Alduin: Effects > Limbs on Full (the default) so arms and legs come off and the legless crawl; Blood on. Nothing else to change.",
    "how": "Open the Mod Configuration menu once at the start.",
    "look": "Limbs: Full; Blood: on.",
@@ -4362,7 +4362,8 @@
   "f696bbb": "2026-11-26 20:00",
   "15cfd57": "2026-11-26 17:20",
   "a4584e6": "2026-11-26 15:01",
-  "5865977": "2026-11-26 01:30"
+  "5865977": "2026-11-26 01:30",
+  "1a84a08": "2026-12-02 17:30"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
