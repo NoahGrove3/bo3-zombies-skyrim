@@ -107,6 +107,13 @@
     "note": "are we able to add a perk drink animation like bo3 zombies? ... I also want to add if its not already in the game more elements for classes ... blood, Spirit, and wind magic.",
     "choice": "Mixamo clips; one bottle in each brew's colour; walk slowly, no attacks; elements each class where it fits",
     "done": "Both planned in Systems (Echo Altars, Classes)."
+   },
+   {
+    "when": "2026-12-02 00:07",
+    "where": "chat",
+    "note": "here is the zombie crawl animation but maximo doesnt have one for the perks what should we do for that what are my options?",
+    "choice": "Made in code",
+    "done": "The Zombie Crawl kept for the crawlers; the brew drink and toss to be animated in code, previewed in the workshop first."
    }
   ]
  },

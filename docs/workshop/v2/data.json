@@ -1355,7 +1355,7 @@
    "sys": "altars",
    "t": "Drinking a brew, BO3-style",
    "st": "idea",
-   "what": "Your picks (Dec 2): buy a brew and the altar menu closes; the brew's bottle is in your hand - one bottle shape of our own, glowing in each brew's colour with its sign on the label - you drink it (Mixamo's Drinking clip, first and third person), then toss the bottle (Mixamo's throw) and it shatters where it lands with a glass-break sound. About 2.5 s; you can walk slowly but not attack or cast until the bottle's thrown. Waiting on the two Mixamo clips from you.",
+   "what": "Your picks (Dec 2): buy a brew and the altar menu closes; the brew's bottle is in your hand - one bottle shape of our own, glowing in each brew's colour with its sign on the label - you drink it, then flick the bottle away and it shatters where it lands with a glass-break sound - animated in code (Mixamo has no perk drink; your pick): bottle up, head tipped back, a few gulps, the toss, first and third person, previewed in the workshop first. About 2.5 s; you can walk slowly but not attack or cast until the bottle's thrown.",
    "how": "",
    "look": "",
    "note": "\"when someone buys a perk it leaves the alter UI and the custom perk bottle model is in hand and the player drinks it then throws the bottle with a glass break sound effect\"",
@@ -1388,7 +1388,7 @@
    "sys": "combat",
    "t": "Limbs coming off the dead",
    "st": "idea",
-   "what": "Your picks: an arm, a leg or the head can come off during the fight and on the killing blow, for every enemy in the mod - the zombies and every one from the requirement mods (Skyrim Immersive Creatures, Rogues 'n Raiders, Dawnguard's hounds and the rest); bosses and champions only on their death. The other mods' bodies are cut into limbs on your PC only, never shipped in the repo. Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear off where they hit, fire burns the limb to ash, frost shatters it, shock blasts it apart. Legless ones crawl at you; one-armed ones keep coming. A new setting in the Mod Configuration menu: off, kills only, or full. Not built yet: the plan and what I need from you are in chat.",
+   "what": "Your picks: an arm, a leg or the head can come off during the fight and on the killing blow, for every enemy in the mod - the zombies and every one from the requirement mods (Skyrim Immersive Creatures, Rogues 'n Raiders, Dawnguard's hounds and the rest); bosses and champions only on their death. The other mods' bodies are cut into limbs on your PC only, never shipped in the repo. Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear off where they hit, fire burns the limb to ash, frost shatters it, shock blasts it apart. Legless ones crawl at you (Mixamo's Zombie Crawl - you sent it Dec 2; the fall into it still to choose); one-armed ones keep coming. A new setting in the Mod Configuration menu: off, kills only, or full. Not built yet: the plan and what I need from you are in chat.",
    "how": "",
    "look": "",
    "note": "\"are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons\"",
@@ -3371,7 +3371,7 @@
    "when": "2026-12-02",
    "sys": "altars",
    "q": "The brew drink: how is it animated?",
-   "pick": "Mixamo clips (Drinking and a throw), played on your character",
+   "pick": "Made in code (Mixamo has none) - previewed in the workshop first",
    "where": "chat",
    "done": "Planned (Systems > Echo Altars)."
   },
@@ -7999,6 +7999,13 @@
      "note": "are we able to add a perk drink animation like bo3 zombies? ... I also want to add if its not already in the game more elements for classes ... blood, Spirit, and wind magic.",
      "choice": "Mixamo clips; one bottle in each brew's colour; walk slowly, no attacks; elements each class where it fits",
      "done": "Both planned in Systems (Echo Altars, Classes)."
+    },
+    {
+     "when": "2026-12-02 00:07",
+     "where": "chat",
+     "note": "here is the zombie crawl animation but maximo doesnt have one for the perks what should we do for that what are my options?",
+     "choice": "Made in code",
+     "done": "The Zombie Crawl kept for the crawlers; the brew drink and toss to be animated in code, previewed in the workshop first."
     }
    ]
   },
