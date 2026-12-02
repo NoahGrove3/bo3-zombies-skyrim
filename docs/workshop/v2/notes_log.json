@@ -1,5 +1,39 @@
 [
  {
+  "build": "Your messages, Dec 2 - the Sounds tab in the game, trials that can fail (built in 70edae1)",
+  "date": "2026-12-02",
+  "notes": [
+   {
+    "when": "2026-12-02",
+    "where": "chat",
+    "note": "yes glass break and bottle toss sounds are good go ahead.",
+    "choice": "",
+    "done": "Made in ElevenLabs, 3 takes each (18 credits): in the Sounds tab under Brews for your marks."
+   },
+   {
+    "when": "2026-12-02",
+    "where": "chat",
+    "note": "I also finalized the sound workshop tab so build that then after these are in I will playtest the long list.",
+    "choice": "The 6 Echo Altar remakes with no mark: you marked them (all Use). Your November Skyrim picks where a new take covers the moment: new takes replace them. Limbs, the crawl and the brew drink: build them now too.",
+    "done": "634 Use takes of 408 sounds in the game files, levelled as previewed, several takes played in turn; 114 at their moments now, the other 294 next. Limbs, the crawl (the fall made in code, your pick) and the brew drink being built."
+   },
+   {
+    "when": "2026-12-02",
+    "where": "chat",
+    "note": "currently is it possible for players to fail a trial?",
+    "choice": "",
+    "done": "Answered: no - nothing failed a trial (Hold the Light only went dark until you stepped back in)."
+   },
+   {
+    "when": "2026-12-02",
+    "where": "chat",
+    "note": "yes whats the best way I can make the trials more challenging so failing the trial is possible?",
+    "choice": "Each trial its own rule; reset and retry next night; your Trial failed sound, the light snuffed out and a HUD line.",
+    "done": "Built in 70edae1 - Systems > Trials can be failed."
+   }
+  ]
+ },
+ {
   "build": "Your messages, Dec 1 - the sounds (built in the Sounds tab's previews)",
   "date": "2026-12-01",
   "notes": [
@@ -138,7 +172,7 @@
    {
     "when": "2026-11-30 02:58",
     "where": "doc: Weapons > Spell models",
-    "note": "For the touch spells move the flame part lower so it’s aligned with the orb. For the Grasp Of Apocrypha model make the tentacles 4k 3D 360 Degrees and hyper realistic they need to look magical. ",
+    "note": "For the touch spells move the flame part lower so it\u2019s aligned with the orb. For the Grasp Of Apocrypha model make the tentacles 4k 3D 360 Degrees and hyper realistic they need to look magical. ",
     "choice": "",
     "done": "The touch spells' flame rises out of the orb (5c40f43); the tentacles: your pick, Hermaeus Mora's own from Dragonborn - three real 3D tentacles rising out of the book, writhing in their own loop, their skin at 1024 x 4096 with green veins glowing (your PC, Nov 30 night)."
    },
@@ -277,7 +311,7 @@
    {
     "when": "2026-11-30 06:57",
     "where": "doc: UI > Screens (Tab menu, new)",
-    "note": "This is a good start but the animations for the icons should be very high quality with 4k effects and 60fps so it’s smooth and has a clean loop of the animation. ",
+    "note": "This is a good start but the animations for the icons should be very high quality with 4k effects and 60fps so it\u2019s smooth and has a clean loop of the animation. ",
     "choice": "change",
     "done": "Each sign drawn ahead at 4K quality: 120 frames, a 2 s loop at 60 fps, every motion turning whole times so it never jumps (f12f3cc)."
    },
@@ -311,7 +345,7 @@
    {
     "when": "2026-11-30 06:36",
     "where": "doc: Weapons > Spell models",
-    "note": "These look amazing but can you make them 60fps so the animation is smoother? For the Grasp Of Apocrypha model remove the white circle above the book and instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an animation effect. For the touch magic models can you round the bottom of the flame along the element orb so it’s not a hard cut line? For the walls spells models can you make the edges fade from the center so it’s not a hard cut box? ",
+    "note": "These look amazing but can you make them 60fps so the animation is smoother? For the Grasp Of Apocrypha model remove the white circle above the book and instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an animation effect. For the touch magic models can you round the bottom of the flame along the element orb so it\u2019s not a hard cut line? For the walls spells models can you make the edges fade from the center so it\u2019s not a hard cut box? ",
     "choice": "",
     "done": "60 fps (120 frames a loop); the Apocrypha's book alone with Mora's tentacles writhing out of it, no circle or outline; the touch spells' blades rounded into their orb and fading. Built in 7728786; the Walls fading out from their middle, no hard box, in d6c88f7."
    }
@@ -542,7 +576,7 @@
    {
     "when": "2026-11-29 19:15",
     "where": "doc: Weapons > Class weapons, tier looks (destruction)",
-    "note": "I don’t see the fire, frost, and lightning look on the charisma wand. ",
+    "note": "I don\u2019t see the fire, frost, and lightning look on the charisma wand. ",
     "choice": "",
     "done": "The ladder showed only three looks; the Elemental Trinity now has its own row (second), and is wound tighter. Pick it to wear it in the game."
    },
