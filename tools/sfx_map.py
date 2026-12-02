@@ -124,3 +124,12 @@ CODE |= {'01_UI_and_HUD/level_up', '01_UI_and_HUD/shout_ready'}
 CODE |= {'01_UI_and_HUD/night_tally'}
 CODE |= {'01_UI_and_HUD/ui_tab_open', '01_UI_and_HUD/ui_tab_switch', '01_UI_and_HUD/ui_tab_close'}
 CODE |= {'01_UI_and_HUD/ui_page'}
+CODE |= {f'12_Elements/{e}/{s}' for e in ('fire', 'frost', 'shock', 'poison', 'holy', 'blood', 'arcane') for s in ('charge_full', 'fizzle')}   # (src/Picks.cpp TickCharge)
+
+# (his Sounds tab's elements on the weapons' element arcs and cyclones - src/Gun.cpp FxScope owners arc_<el> / cyclone_<el>)
+for el, arc, cyc in (('fire', 'fire', 'fire'), ('frost', 'frost', 'frost'), ('shock', 'shock', 'shock'), ('holy', 'sun', 'white'), ('blood', 'blood', 'blood'),
+                     ('arcane', 'arcane', None), ('shadowfire', 'purple', 'violet'), ('wind', None, 'storm')):
+    if arc: M[f'12_Elements/{el}/impact'] = ['new', f'card:arc_{arc}:impact']
+    if cyc: M[f'12_Elements/{el}/burst'] = ['new', f'card:cyclone_{cyc}:impact']
+CODE |= {'16_Flasks/tier_lunartide', '11_Movement/swing_trail'}
+CODE |= {'01_UI_and_HUD/ui_equip'}

@@ -92,7 +92,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_equip_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/ui_error": {
 "sound": "sx_ui_error",
@@ -1674,7 +1674,7 @@
 "fx\\CurseOfAlduin\\v2\\11_Movement\\swing_trail_2.wav",
 "fx\\CurseOfAlduin\\v2\\11_Movement\\swing_trail_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/fire/cast": {
 "sound": "sx_fire_cast",
@@ -1711,7 +1711,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_charge_full_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/fire/fizzle": {
 "sound": "sx_fire_fizzle",
@@ -1722,7 +1722,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_fizzle_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/fire/travel_loop": {
 "sound": "sx_fire_travel_loop",
@@ -1748,7 +1748,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_impact_2.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_impact_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/fire/burst": {
 "sound": "sx_fire_burst",
@@ -1837,7 +1837,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_charge_full_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/frost/fizzle": {
 "sound": "sx_frost_fizzle",
@@ -1848,7 +1848,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_fizzle_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/frost/travel_loop": {
 "sound": "sx_frost_travel_loop",
@@ -1874,7 +1874,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_impact_2.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_impact_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/frost/burst": {
 "sound": "sx_frost_burst",
@@ -1963,7 +1963,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_charge_full_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/shock/fizzle": {
 "sound": "sx_shock_fizzle",
@@ -1974,7 +1974,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_fizzle_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/shock/travel_loop": {
 "sound": "sx_shock_travel_loop",
@@ -2000,7 +2000,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_impact_2.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_impact_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/shock/burst": {
 "sound": "sx_shock_burst",
@@ -2126,7 +2126,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_impact_2.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_impact_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/shadowfire/burst": {
 "sound": "sx_shadowfire_burst",
@@ -2139,7 +2139,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/shadowfire/linger_loop": {
 "sound": "sx_shadowfire_linger_loop",
@@ -2215,7 +2215,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_charge_full_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/holy/fizzle": {
 "sound": "sx_holy_fizzle",
@@ -2226,7 +2226,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_fizzle_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/holy/travel_loop": {
 "sound": "sx_holy_travel_loop",
@@ -2252,7 +2252,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_impact_2.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_impact_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/holy/burst": {
 "sound": "sx_holy_burst",
@@ -2341,7 +2341,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_charge_full_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/poison/fizzle": {
 "sound": "sx_poison_fizzle",
@@ -2352,7 +2352,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_fizzle_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/poison/travel_loop": {
 "sound": "sx_poison_travel_loop",
@@ -2467,7 +2467,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_charge_full_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/arcane/fizzle": {
 "sound": "sx_arcane_fizzle",
@@ -2478,7 +2478,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_fizzle_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/arcane/travel_loop": {
 "sound": "sx_arcane_travel_loop",
@@ -2504,7 +2504,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_impact_2.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_impact_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/arcane/burst": {
 "sound": "sx_arcane_burst",
@@ -2593,7 +2593,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_charge_full_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/blood/fizzle": {
 "sound": "sx_blood_fizzle",
@@ -2604,7 +2604,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_fizzle_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/blood/travel_loop": {
 "sound": "sx_blood_travel_loop",
@@ -2630,7 +2630,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_impact_2.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_impact_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/blood/burst": {
 "sound": "sx_blood_burst",
@@ -2895,7 +2895,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/wind/linger_loop": {
 "sound": "sx_wind_linger_loop",
@@ -3741,7 +3741,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\tier_lunartide_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/soulcaller/draw": {
 "sound": "sx_soulcaller_draw",
@@ -4822,7 +4822,6 @@
 }
 },
 "unhooked": [
-"01_UI_and_HUD/ui_equip",
 "01_UI_and_HUD/perk_used",
 "05_The_Dead/limb_cut",
 "05_The_Dead/limb_smash",
@@ -4834,25 +4833,15 @@
 "05_The_Dead/legless_fall",
 "05_The_Dead/crawl_bite",
 "07_Dragons/dragon_word",
-"11_Movement/swing_trail",
 "12_Elements/fire/cast",
-"12_Elements/fire/charge_full",
-"12_Elements/fire/fizzle",
-"12_Elements/fire/impact",
 "12_Elements/fire/linger_loop",
 "12_Elements/fire/hit_burst",
 "12_Elements/fire/kill",
 "12_Elements/frost/cast",
-"12_Elements/frost/charge_full",
-"12_Elements/frost/fizzle",
-"12_Elements/frost/impact",
 "12_Elements/frost/linger_loop",
 "12_Elements/frost/hit_burst",
 "12_Elements/frost/kill",
 "12_Elements/shock/cast",
-"12_Elements/shock/charge_full",
-"12_Elements/shock/fizzle",
-"12_Elements/shock/impact",
 "12_Elements/shock/linger_loop",
 "12_Elements/shock/hit_burst",
 "12_Elements/shock/kill",
@@ -4861,36 +4850,23 @@
 "12_Elements/shadowfire/charge_full",
 "12_Elements/shadowfire/fizzle",
 "12_Elements/shadowfire/travel_loop",
-"12_Elements/shadowfire/impact",
-"12_Elements/shadowfire/burst",
 "12_Elements/shadowfire/linger_loop",
 "12_Elements/shadowfire/hit_burst",
 "12_Elements/shadowfire/kill",
 "12_Elements/holy/cast",
-"12_Elements/holy/charge_full",
-"12_Elements/holy/fizzle",
-"12_Elements/holy/impact",
 "12_Elements/holy/linger_loop",
 "12_Elements/holy/hit_burst",
 "12_Elements/holy/kill",
 "12_Elements/poison/cast",
-"12_Elements/poison/charge_full",
-"12_Elements/poison/fizzle",
 "12_Elements/poison/impact",
 "12_Elements/poison/linger_loop",
 "12_Elements/poison/hit_burst",
 "12_Elements/poison/kill",
 "12_Elements/arcane/cast",
-"12_Elements/arcane/charge_full",
-"12_Elements/arcane/fizzle",
-"12_Elements/arcane/impact",
 "12_Elements/arcane/linger_loop",
 "12_Elements/arcane/hit_burst",
 "12_Elements/arcane/kill",
 "12_Elements/blood/cast",
-"12_Elements/blood/charge_full",
-"12_Elements/blood/fizzle",
-"12_Elements/blood/impact",
 "12_Elements/blood/linger_loop",
 "12_Elements/blood/hit_burst",
 "12_Elements/blood/kill",
@@ -4910,11 +4886,9 @@
 "12_Elements/wind/fizzle",
 "12_Elements/wind/travel_loop",
 "12_Elements/wind/impact",
-"12_Elements/wind/burst",
 "12_Elements/wind/linger_loop",
 "12_Elements/wind/hit_burst",
 "12_Elements/wind/kill",
-"16_Flasks/tier_lunartide",
 "17_Wonder_Weapons/soulcaller/chain"
 ],
 "silent": [

@@ -1,5 +1,47 @@
 {
  "cards": {
+  "arc_fire": {
+   "impact": "sx_fire_impact"
+  },
+  "cyclone_fire": {
+   "impact": "sx_fire_burst"
+  },
+  "arc_frost": {
+   "impact": "sx_frost_impact"
+  },
+  "cyclone_frost": {
+   "impact": "sx_frost_burst"
+  },
+  "arc_shock": {
+   "impact": "sx_shock_impact"
+  },
+  "cyclone_shock": {
+   "impact": "sx_shock_burst"
+  },
+  "arc_purple": {
+   "impact": "sx_shadowfire_impact"
+  },
+  "cyclone_violet": {
+   "impact": "sx_shadowfire_burst"
+  },
+  "arc_sun": {
+   "impact": "sx_holy_impact"
+  },
+  "cyclone_white": {
+   "impact": "sx_holy_burst"
+  },
+  "arc_arcane": {
+   "impact": "sx_arcane_impact"
+  },
+  "arc_blood": {
+   "impact": "sx_blood_impact"
+  },
+  "cyclone_blood": {
+   "impact": "sx_blood_burst"
+  },
+  "cyclone_storm": {
+   "impact": "sx_wind_burst"
+  },
   "w:staff": {
    "draw": "sx_radiant_quarterstaff_draw",
    "sheathe": "sx_radiant_quarterstaff_sheathe",

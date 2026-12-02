@@ -152,6 +152,20 @@ namespace coa::Picks
 		{ "w:bane", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
 		{ "w:bane", "heavy", { { "Skyrim.esm", 0x03F3D7, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:bane", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
+		{ "arc_fire", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_fire_impact) } }, 1 },   // his Sounds tab
+		{ "cyclone_fire", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_fire_burst) } }, 1 },   // his Sounds tab
+		{ "arc_frost", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_frost_impact) } }, 1 },   // his Sounds tab
+		{ "cyclone_frost", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_frost_burst) } }, 1 },   // his Sounds tab
+		{ "arc_shock", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_shock_impact) } }, 1 },   // his Sounds tab
+		{ "cyclone_shock", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_shock_burst) } }, 1 },   // his Sounds tab
+		{ "arc_purple", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_shadowfire_impact) } }, 1 },   // his Sounds tab
+		{ "cyclone_violet", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_shadowfire_burst) } }, 1 },   // his Sounds tab
+		{ "arc_sun", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_holy_impact) } }, 1 },   // his Sounds tab
+		{ "cyclone_white", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_holy_burst) } }, 1 },   // his Sounds tab
+		{ "arc_arcane", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_arcane_impact) } }, 1 },   // his Sounds tab
+		{ "arc_blood", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_blood_impact) } }, 1 },   // his Sounds tab
+		{ "cyclone_blood", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_blood_burst) } }, 1 },   // his Sounds tab
+		{ "cyclone_storm", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_wind_burst) } }, 1 },   // his Sounds tab
 		{ "w:staff", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_draw) } }, 1 },   // his Sounds tab
 		{ "w:staff", "sheathe", { { nullptr, 0, 0.400f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_sheathe) } }, 1 },   // his Sounds tab
 		{ "w:staff", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_idle_loop) } }, 1 },   // his Sounds tab
@@ -328,25 +342,25 @@ namespace coa::Picks
 		{ "tab_bloodmoon_heavy", "bloodmoon_heavy" },
 		{ "bane_light", "bane_light" },
 		{ "bane_heavy", "bane_heavy" },
-		{ "arc_purple", "scythe_light" },
+		{ "arc_purple", "arc_purple" },
 		{ "firecyclone", "scythe_heavy" },
 		{ "arc_white", "staff_light" },
 		{ "arc_carian", "wand_hit" },
-		{ "arc_fire", "rapier_light" },
-		{ "arc_frost", "rapier_light" },
-		{ "arc_shock", "rapier_light" },
-		{ "arc_sun", "rapier_light" },
-		{ "arc_blood", "rapier_light" },
-		{ "arc_arcane", "rapier_light" },
+		{ "arc_fire", "arc_fire" },
+		{ "arc_frost", "arc_frost" },
+		{ "arc_shock", "arc_shock" },
+		{ "arc_sun", "arc_sun" },
+		{ "arc_blood", "arc_blood" },
+		{ "arc_arcane", "arc_arcane" },
 		{ "arc_gold", "slayer_light" },
 		{ "arc_bane", "bane_light" },
-		{ "cyclone_fire", "rapier_heavy" },
-		{ "cyclone_frost", "rapier_heavy" },
-		{ "cyclone_shock", "rapier_heavy" },
-		{ "cyclone_white", "rapier_heavy" },
-		{ "cyclone_blood", "rapier_heavy" },
-		{ "cyclone_storm", "rapier_heavy" },
-		{ "cyclone_violet", "scythe_heavy" },
+		{ "cyclone_fire", "cyclone_fire" },
+		{ "cyclone_frost", "cyclone_frost" },
+		{ "cyclone_shock", "cyclone_shock" },
+		{ "cyclone_white", "cyclone_white" },
+		{ "cyclone_blood", "cyclone_blood" },
+		{ "cyclone_storm", "cyclone_storm" },
+		{ "cyclone_violet", "cyclone_violet" },
 		{ "fly_fire", "javelin_land" },
 		{ "fly_frost", "javelin_land" },
 		{ "fly_shock", "javelin_land" },

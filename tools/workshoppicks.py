@@ -76,7 +76,7 @@ def main():
              ('Shadowflame Scythe', 'scythe'), ('Carian Wand', 'wand'), ('Radiant Quarterstaff', 'staff'), ('Spellbound Rapier', 'rapier')]
     L += ['\tinline constexpr std::pair<const char*, const char*> kWeaponKey[] = {'] + [f'\t\t{{ "{n}", "w:{k}" }},' for n, k in NAMES] + ['\t};']
     # the owners (src/Gun.cpp FxScope) and the card each speaks for
-    own = [(a['owner'], a['card']) for a in realfx.ABIL]
+    own = [(a['owner'], a['owner'] if a['owner'] in SX['cards'] else a['card']) for a in realfx.ABIL]   # (an owner with his Sounds tab's own card speaks for itself)
     own += [(c, c) for c in SX['cards'] if c.startswith('tab_') and c not in {o for o, _ in own}]   # (his Sounds tab: the Tablet weapons' powers by their owners)
     L += ['\tinline constexpr std::pair<const char*, const char*> kOwnerCard[] = {'] + [f'\t\t{{ "{o}", "{c}" }},' for o, c in own] + ['\t};']
     # Skyrim's own weapon sounds (draw, sheathe, swing, impact) at 20% for every weapon in the game

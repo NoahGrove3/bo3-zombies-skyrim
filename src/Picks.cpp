@@ -145,7 +145,10 @@ namespace coa::Picks
 	void WeaponSwing(bool a_power)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
-		if (const char* k = HeldWeaponKey(); k && p) Card(k, a_power ? "heavy" : "swing", p->GetPosition());
+		if (const char* k = HeldWeaponKey(); k && p) {
+			Card(k, a_power ? "heavy" : "swing", p->GetPosition());
+			Audio::Ui(gen::Sound::sx_swing_trail, 0.3f);   // (his Sounds tab: the swing's trail of light, under the weapon's own)
+		}
 	}
 	void WeaponHit(const RE::NiPoint3& a_at)
 	{
@@ -392,9 +395,43 @@ namespace coa::Picks
 		if (prev > 0.5f && cur <= 0.0f && !p->IsDead()) Audio::Ui(gen::Sound::sx_shout_ready, 0.7f);
 		prev = cur;
 	}
+	// (his Sounds tab's elements) one of the altar's spells charging in your hand: its element's full charge as it's ready, and its
+	// fizzle if you let go before it is
+	void TickCharge()
+	{
+		using S = gen::Sound;
+		static std::unordered_map<RE::FormID, int> el;
+		static bool built = false;
+		if (!built) {
+			built = true;
+			auto* dh = RE::TESDataHandler::GetSingleton();
+			for (const auto& sp : coffer::kSpells) {
+				if (sp.cls == coffer::kSummoner) continue;
+				if (auto* f = dh ? dh->LookupForm<RE::SpellItem>(sp.id, sp.plugin) : nullptr) el[f->GetFormID()] = sp.element;
+			}
+		}
+		static constexpr S kFull[coffer::kElements] = { S::sx_fire_charge_full, S::sx_frost_charge_full, S::sx_shock_charge_full, S::sx_poison_charge_full,
+			S::sx_poison_charge_full, S::sx_holy_charge_full, S::sx_blood_charge_full, S::sx_arcane_charge_full };
+		static constexpr S kFizzle[coffer::kElements] = { S::sx_fire_fizzle, S::sx_frost_fizzle, S::sx_shock_fizzle, S::sx_poison_fizzle,
+			S::sx_poison_fizzle, S::sx_holy_fizzle, S::sx_blood_fizzle, S::sx_arcane_fizzle };
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (!p) return;
+		static RE::MagicCaster::State was[2]{};
+		static int wasEl[2]{ -1, -1 };
+		for (int h = 0; h < 2; ++h) {
+			auto* mc = p->GetMagicCaster(h ? RE::MagicSystem::CastingSource::kRightHand : RE::MagicSystem::CastingSource::kLeftHand);
+			const auto st = mc ? mc->state.get() : RE::MagicCaster::State::kNone;
+			const auto it = mc && mc->currentSpell ? el.find(mc->currentSpell->GetFormID()) : el.end();
+			const int e = it != el.end() ? it->second : -1;
+			if (was[h] == RE::MagicCaster::State::kCharging && st == RE::MagicCaster::State::kReady && e >= 0) Audio::Ui(kFull[e], 0.6f);
+			if (was[h] == RE::MagicCaster::State::kCharging && (st == RE::MagicCaster::State::kNone || st == RE::MagicCaster::State::kUnk08 || st == RE::MagicCaster::State::kUnk09) && wasEl[h] >= 0) Audio::Ui(kFizzle[wasEl[h]], 0.6f);
+			was[h] = st, wasEl[h] = e;
+		}
+	}
 	void Tick(float a_delta)
 	{
 		TickHeld();
+		TickCharge();
 		TickShoutReady();
 		if ((g_crowdT -= a_delta) > 0) return;
 		g_crowdT = 0.5f;

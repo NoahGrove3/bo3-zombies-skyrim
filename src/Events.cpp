@@ -1538,6 +1538,11 @@ namespace coa
 				// exiting the inventory my character is naked until it puts the underwear on") the moment the body's armour comes off -
 				// in the inventory too - the underwear goes on, the very next frame
 				// (Phase 2: and off the moment one goes on - ours is in its own slot)
+				if (a_event && a_event->actor && a_event->actor->IsPlayerRef() && a_event->equipped && !s_mine.load()) {
+					// (his Sounds tab) an item you equip yourself, in the inventory or favourites - not the mod's own changes
+					if (auto* ui = RE::UI::GetSingleton(); ui && (ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || ui->IsMenuOpen(RE::FavoritesMenu::MENU_NAME)))
+						Tasks::Add([] { Audio::Ui(gen::Sound::sx_ui_equip, 0.6f); });
+				}
 				if (a_event && a_event->actor && a_event->actor->IsPlayerRef()) {
 					if (auto* ar = RE::TESForm::LookupByID<RE::TESObjectARMO>(a_event->baseObject); ar && ar != Classes::Underwear() && ar->HasPartOf(RE::BGSBipedObjectForm::BipedObjectSlot::kBody)) {
 						SKSE::GetTaskInterface()->AddTask([] { Classes::DressUnder(); });

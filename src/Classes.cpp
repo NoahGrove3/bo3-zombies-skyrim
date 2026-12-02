@@ -3702,6 +3702,13 @@ namespace coa::Classes
 			if (t >= 3) {
 				const float whole = Director::RoundHealth() * gen::kRounds.hpScale;
 				const int   el = f.el;
+				{   // (his Sounds tab) each flask's Legendary burst its own sound; the Voidglass's Lunar Tide as its pull lets go
+					using S = gen::Sound;
+					if (el == 0) Audio::Ui(S::sx_tier_firestorm, 0.85f);
+					else if (el == 1) Audio::Ui(S::sx_tier_frostnova, 0.85f);
+					else if (el == 2) Audio::Ui(S::sx_tier_lightningstrike, 0.85f);
+					else if (el == 5) Audio::Ui(S::sx_tier_manavoid, 0.85f), Tasks::Later(1.6f, [] { Audio::Ui(gen::Sound::sx_tier_lunartide, 0.85f); });
+				}
 				switch (el) {
 				case 0: {  // Fire: "Firestorm burst" - "Ring of fire outward": Skyrim's Fire Storm ring spreading out once (fxmap.ini flask_firestorm)
 					// (Noah, Nov 27: "The fire flask blast size is massive ... like an expanding dome") its ring the preview's, baked, out to
