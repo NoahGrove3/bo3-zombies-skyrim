@@ -1406,7 +1406,8 @@ function paintHistory() {
 // ================================================================ SOUNDS: (Noah, Dec 1: "write me a well engineered Eleven prompt for anything
 // that would need a sound effect in my entire mod"; then "Give me previews to approve for each one before you put it in game") every
 // sound (tools/elevenlabs_sfx.py), each take of it - his own and the ElevenLabs ones - trimmed, looped and levelled
-// (tools/sfx_process.py), to play here and mark Use or Redo. Nothing goes in the game until he has.
+// (tools/sfx_process.py), to play here and mark Use, Replace (the 'redo' mark: made again from his note) or Don't use ('cut': left
+// out, nothing made). Nothing goes in the game until he has.
 const SFX = { ctx: null, bufs: {}, marks: {}, cur: null, btn: null, st: {} };
 const sfxSaved = (k, er) => { const x = document.createElement('span'); savedMsg(x, er); SFX.st[k] = x.textContent; };   // (what each take's last save did, shown under it)
 async function sfxBuf(fid) {
@@ -1510,7 +1511,7 @@ function drawSounds() {
   try { show = localStorage.getItem('sfxshow') || 'all'; } catch (e) { }
   const state = (f, i) => { const ts = takesOf(f, i), v = ts.map(t => mark(f, i, t).v); return i.own ? 'done' : !ts.length ? 'open' : v.includes('redo') ? 'redo' : v.every(x => x) ? 'done' : 'open'; };
   el.innerHTML = `<h2 class="sec">Sounds</h2>
-<p class="lead">Every sound the mod needs, each take ready to hear: ${S.count} sounds, ${S.folders.reduce((a, f) => a + f.items.reduce((b, i) => b + takesOf(f, i).length, 0), 0)} takes - yours and the ElevenLabs ones made for the rest. Mark each take <b>Use</b> or <b>Redo</b>. None of them goes in the game until you've marked it Use.</p>
+<p class="lead">Every sound the mod needs, each take ready to hear: ${S.count} sounds, ${S.folders.reduce((a, f) => a + f.items.reduce((b, i) => b + takesOf(f, i).length, 0), 0)} takes - yours and the ElevenLabs ones made for the rest. Mark each take <b>Use</b>, <b>Replace</b> (I make a new one from your note) or <b>Don't use</b> (left out, nothing made). None of them goes in the game until you've marked it Use.</p>
 <div class="latest"><span class="lbl">What's been done to each take</span><ul>
 <li><b>Trimmed</b>: the silence before it cut and its tail ended where it fades out, with a short fade so nothing clicks.</li>
 <li><b>Looped</b> (the ones marked Loop): its end crossfaded into its start so it plays round with no seam. Play keeps it going until you press stop.</li>
@@ -1524,30 +1525,30 @@ function drawSounds() {
 <li><b>No pile-ups</b>: many hits in the same moment play one sound, the same sound never stacks more than a few at once, and the quiet ones duck a little under the big ones.</li>
 <li><b>The right volume</b>: each by what it's doing - the menus and HUD soft, the ambience under everything, the big moments loudest - fading with distance in the world, and under the mod's volume settings.</li></ul></div>
 <div class="stats" id="sfxstats"></div>
-<div class="chips" id="sfxshow" role="group" aria-label="Show">${[['all', 'All'], ['open', 'Not decided'], ['redo', 'Redo'], ['done', 'Decided']].map(([k, n]) => `<button class="chip" data-show="${k}" aria-pressed="${k === show}">${n}</button>`).join('')}</div>
+<div class="chips" id="sfxshow" role="group" aria-label="Show">${[['all', 'All'], ['open', 'Not decided'], ['redo', 'Replace'], ['done', 'Decided']].map(([k, n]) => `<button class="chip" data-show="${k}" aria-pressed="${k === show}">${n}</button>`).join('')}</div>
 <div id="sfxlist"></div>`;
   const takeRow = (f, i, t) => {
     const m = mark(f, i, t), lbl = `Play ${i.file} take ${t.n}`;
     return `<div class="sfxtake${m.v ? ' ' + m.v : ''}"><button class="play" data-play="${esc(f.id)}" data-tf="${esc(i.file)}" data-tid="${esc(t.id)}" data-lbl="${esc(lbl)}" aria-label="${esc(lbl)}">&#9654;</button>
 <span class="tk">Take ${t.n}${t.who === 'his' ? ' <span class="pill st-ready">yours</span>' : ''}${t.loop ? ' <span class="pill">loop</span>' : ''}${t.quiet ? ' <span class="pill st-failed">nearly silent</span>' : ''}<small>${t.len.toFixed(2)} s</small></span>
-<span class="marks"><button class="btn pass" data-ok="use" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'use'}">Use</button><button class="btn fail" data-ok="redo" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'redo'}">Redo</button></span>
+<span class="marks"><button class="btn pass" data-ok="use" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'use'}">Use</button><button class="btn fail" data-ok="redo" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'redo'}">Replace</button><button class="btn skip" data-ok="cut" data-k="${esc(tid(f, i, t))}" aria-pressed="${m.v === 'cut'}">Don't use</button></span>
 ${m.v === 'redo' ? `<textarea rows="1" data-redo="${esc(tid(f, i, t))}" placeholder="What should be different? (optional)" aria-label="What to change in take ${t.n}">${esc(m.note || '')}</textarea>` : ''}<span class="saved">${esc(SFX.st[tid(f, i, t)] || '')}</span></div>`;
   };
   const paint = () => {
-    let n = 0, use = 0, redo = 0, open = 0;
+    let n = 0, use = 0, redo = 0, cut = 0, open = 0;
     const html = S.folders.map(f => {
       const its = f.items.filter(i => { const s = state(f, i); n++; if (s === 'open') open++; return show === 'all' || s === show; });
-      let fu = 0, ft = 0, fr = 0;
-      f.items.forEach(i => takesOf(f, i).forEach(t => { ft++; const v = mark(f, i, t).v; if (v === 'use') { fu++; use++; } if (v === 'redo') { fr++; redo++; } }));
+      let fu = 0, ft = 0, fr = 0, fc = 0;
+      f.items.forEach(i => takesOf(f, i).forEach(t => { ft++; const v = mark(f, i, t).v; if (v === 'use') { fu++; use++; } if (v === 'redo') { fr++; redo++; } if (v === 'cut') { fc++; cut++; } }));
       if (!its.length) return '';
-      return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="sfxcount" title="Takes in this folder"><span>Left <b>${ft - fu - fr}/${ft}</b></span><span class="u">Use <b>${fu}/${ft}</b></span><span class="r">Redo <b>${fr}/${ft}</b></span></span><span class="meta">${esc(f.name)}. ${esc(f.about)}</span></summary><div class="body">${its.map(i => `<div class="item sfx ${state(f, i)}">
+      return `<details class="cat" data-sf="${esc(f.id)}"><summary><h4>${esc(f.id)}</h4><span class="sfxcount" title="Takes in this folder"><span>Left <b>${ft - fu - fr - fc}/${ft}</b></span><span class="u">Use <b>${fu}/${ft}</b></span><span class="r">Replace <b>${fr}/${ft}</b></span><span class="c">Don't use <b>${fc}/${ft}</b></span></span><span class="meta">${esc(f.name)}. ${esc(f.about)}</span></summary><div class="body">${its.map(i => `<div class="item sfx ${state(f, i)}">
 <div class="ttl"><code>${esc(i.file)}</code>${i.loop ? '<span class="pill st-ready">Loop</span>' : ''}${takesOf(f, i).length > 1 ? `<button class="btn sm" data-allk="${esc(sid(f, i))}">Use all takes</button>` : ''}</div>
 <p class="muted" style="margin:4px 0">${esc(i.what)}</p>
 <div class="sfxtakes">${i.own ? `<p class="muted" style="margin:0">${esc(i.own)}</p>` : takesOf(f, i).map(t => takeRow(f, i, t)).join('') || '<p class="muted" style="margin:0">New takes being made - they\'ll be here to hear.</p>'}</div>
 ${i.own ? '' : `<details class="pr"><summary>Prompt${i.redone ? ' (remade from your note)' : ''}</summary><p class="sfxp">${esc(i.prompt)}</p></details>`}</div>`).join('')}</div></details>`;
     }).join('');
     $('#sfxlist').innerHTML = html || '<p class="muted">Nothing here.</p>';
-    $('#sfxstats').innerHTML = `<div class="stat green"><b>${use}</b><span>Takes to use</span></div><div class="stat ember"><b>${redo}</b><span>Takes to redo</span></div><div class="stat gold"><b>${open}</b><span>Sounds not decided</span></div><div class="stat"><b>${n}</b><span>Sounds</span></div>`;
+    $('#sfxstats').innerHTML = `<div class="stat green"><b>${use}</b><span>Takes to use</span></div><div class="stat ember"><b>${redo}</b><span>Takes to replace</span></div><div class="stat"><b>${cut}</b><span>Takes not used</span></div><div class="stat gold"><b>${open}</b><span>Sounds not decided</span></div><div class="stat"><b>${n}</b><span>Sounds</span></div>`;
   };
   const find = id => { for (const f of S.folders) for (const i of f.items) if (sid(f, i) === id) return [f, i]; return []; };
   const opened = new Set();

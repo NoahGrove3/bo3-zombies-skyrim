@@ -86,6 +86,13 @@
     "note": "if i want to use multiple takes for a single action make the sounds alternate with the takes used in that section. I also noticed the Rise_ground sound but the enemies dont come from the ground anymore. on the right side of each drop down category can you make it show Total choices, Use, Redo like x/(total).",
     "choice": "",
     "done": "Several takes marked Use play in turn in the game (written in the Sounds tab and Systems > The world); 'One of the dead climbing out of the earth' taken out (they come down the red beam); each folder shows Left, Use and Redo as x/total on its right."
+   },
+   {
+    "when": "2026-12-01 23:17",
+    "where": "chat",
+    "note": "can you also add a do not use or cut button for the sounds I dont like? and make the redo button say replace",
+    "choice": "",
+    "done": "Each take: Use, Replace (made again from your note) or Don't use (left out, nothing made); the folders count all three."
    }
   ]
  },
