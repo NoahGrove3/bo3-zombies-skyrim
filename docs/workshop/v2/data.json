@@ -1355,10 +1355,10 @@
    "sys": "altars",
    "t": "Drinking a brew, BO3-style",
    "st": "building",
-   "what": "Your picks (Dec 2): buy a brew and the altar menu closes; the brew's bottle is in your hand - one bottle shape of our own, glowing in each brew's colour with its sign on the label - you drink it, then flick the bottle away and it shatters where it lands with a glass-break sound - animated in code (Mixamo has no perk drink; your pick): bottle up, head tipped back, a few gulps, the toss, first and third person, previewed in the workshop first. About 2.5 s; you can walk slowly but not attack or cast until the bottle's thrown.",
+   "what": "Your picks (Dec 2): buy a brew and the altar menu closes; its bottle is in your hand - one bottle shape of ours, glowing in the brew's colour with its sign - you drink it (about 2.5 s, walking slowly, no attacks or casting), flick it away and it shatters with the glass-break sound; made in code (Mixamo has no drink). Its preview is at the top of the Sounds tab with its sounds on their beats - your OK there, then it goes in the game. Its sounds already play when you buy one (bought, drunk, the brew kicking in).",
    "how": "",
    "look": "",
-   "note": "\"when someone buys a perk it leaves the alter UI and the custom perk bottle model is in hand and the player drinks it then throws the bottle with a glass break sound effect\"",
+   "note": "\"are we able to add a perk drink aniamtion like bo3 zombies?\"",
    "since": ""
   },
   {
@@ -1387,12 +1387,12 @@
    "id": "cb_limbs",
    "sys": "combat",
    "t": "Limbs coming off the dead",
-   "st": "building",
-   "what": "Your picks: an arm, a leg or the head can come off during the fight and on the killing blow, for every enemy in the mod - the zombies and every one from the requirement mods (Skyrim Immersive Creatures, Rogues 'n Raiders, Dawnguard's hounds and the rest); bosses and champions only on their death. The other mods' bodies are cut into limbs on your PC only, never shipped in the repo. Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear off where they hit, fire burns the limb to ash, frost shatters it, shock blasts it apart. Legless ones crawl at you (Mixamo's Zombie Crawl - you sent it Dec 2; the fall into it made in code, your pick Dec 2); one-armed ones keep coming. A new setting in the Mod Configuration menu: off, kills only, or full. Being built now (your pick Dec 2: build it with the sounds); its sounds are made and waiting in the game files.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Your picks (the fast version first, Dec 2): an arm or a leg comes off the night's dead where your blow lands - every enemy, the requirement mods' too, folded away at its joint (no cut meshes yet), during the fight and on the killing blow; bosses and champions only as they die. Mod Configuration > Effects > Limbs: off / kills only / full (full by default). Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear, fire burns it to ash, frost shatters it, shock blasts it apart - each with your Sounds-tab sound and its look (blood, or the element's burst); cut, smashed and torn limbs fall as Skyrim's bloody arm or leg (a bare bone off a skeleton), tumbling and thudding as they land. A body on the human skeleton that loses a leg while alive drops and crawls at you with your Mixamo Zombie Crawl, biting at your ankles; the others lose their legs only as they die. One-armed ones keep coming. The full version (each body's own mesh cut into real limbs on your PC) comes after.",
+   "how": "Fight a night with a sword, then a mace, a bow and the fire, frost and shock spells; kill some with a power attack. Try MCM > Effects > Limbs on kills only and off.",
+   "look": "Arms and legs folding away at the joint with blood or the element's burst, the limb falling and thudding; legless ones crawling and biting; nothing coming off a boss until it dies.",
    "note": "\"are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons\"",
-   "since": ""
+   "since": "2046392"
   },
   {
    "id": "cb_jump",
@@ -3493,6 +3493,22 @@
   {
    "when": "2026-12-02",
    "sys": "combat",
+   "q": "Limbs: the fast version first, or cut each mod's body into real limbs?",
+   "pick": "Fast version first",
+   "where": "chat",
+   "done": "Built in 2046392."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
+   "q": "The brew drink: a workshop preview first, or straight into the game?",
+   "pick": "Preview first",
+   "where": "chat",
+   "done": "At the top of the Sounds tab."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "combat",
    "q": "The fall into the crawl when one loses its legs",
    "pick": "Made in code - pitching forward to the ground, then your Zombie Crawl",
    "where": "chat",
@@ -3524,13 +3540,15 @@
   }
  ],
  "latest": {
-  "build": "5d405e8",
+  "build": "2046392",
   "when": "Dec 2, early morning",
   "title": "Your Sounds tab in the game; trials can be failed",
   "changes": [
    "Your finalized Sounds tab: 610 Use takes of 400 sounds in the game files, levelled as previewed, several takes played in turn; 332 at their moments - the menus and HUD, the brews, the summons, the spells by ladder and element, every weapon's power, the glider and the shouts too (the rest wait for their features) - (the nights and the countdown, the special nights, the dead, every boss's arrival and moves, the altar and trials, the Tablet, the flasks, the slide and landings, the weapons and their held hums). The rest get their moments next.",
    "Your new takes replace the Skyrim sounds you picked for the weapons and abilities in November.",
    "Trials can be failed, each its own way; a failure resets it and the altar stays dark until the next night.",
+   "Limbs, the fast version: arms and legs come off the night's dead every weapon its own way, legless ones crawl (your Zombie Crawl) - MCM > Effects > Limbs.",
+   "The brew drink's preview is at the top of the Sounds tab for your OK.",
    "New in the Sounds tab (Brews): the bottle toss and the glass break - 3 takes each to mark."
   ]
  },
@@ -3544,9 +3562,9 @@
   },
   {
    "tab": "sounds",
-   "where": "Sounds > Brews",
-   "what": "Two new sounds to mark",
-   "about": "The bottle tossed away after drinking and its glass shattering: 3 takes each. Everything else is decided and in the game files."
+   "where": "Sounds (top) and Sounds > Brews",
+   "what": "The brew drink preview, and two new sounds",
+   "about": "Play the brew drink at the top of the Sounds tab and mark Looks right or Change it; mark the bottle toss and glass break takes under Brews."
   },
   {
    "tab": "weapons",
@@ -3564,6 +3582,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "2046392",
+   "when": "2026-12-02 08:19",
+   "what": "Limbs (his picks, the fast version first): an arm or a leg comes off the night's dead where the blow lands - during the fight and on the killing blow (MCM Effects > Limbs: off / kills only / full; bosses and champions only as they die) - folded away at the joint on any body, ours or the requirement mods', every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear, fire burns "
+  },
   {
    "sha": "5d405e8",
    "when": "2026-12-02 01:58",
@@ -22736,7 +22759,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "5d405e8",
+ "checked": "2046392",
  "tablooks": {
   "fushammer": [
    {
@@ -38317,15 +38340,15 @@
   "05_The_Dead/ash_pile": true,
   "05_The_Dead/headless": true,
   "05_The_Dead/wailer_scream": true,
-  "05_The_Dead/limb_cut": false,
-  "05_The_Dead/limb_smash": false,
-  "05_The_Dead/limb_tear": false,
-  "05_The_Dead/limb_ash": false,
-  "05_The_Dead/limb_shatter": false,
-  "05_The_Dead/limb_blast": false,
-  "05_The_Dead/limb_land": false,
-  "05_The_Dead/legless_fall": false,
-  "05_The_Dead/crawl_bite": false,
+  "05_The_Dead/limb_cut": true,
+  "05_The_Dead/limb_smash": true,
+  "05_The_Dead/limb_tear": true,
+  "05_The_Dead/limb_ash": true,
+  "05_The_Dead/limb_shatter": true,
+  "05_The_Dead/limb_blast": true,
+  "05_The_Dead/limb_land": true,
+  "05_The_Dead/legless_fall": true,
+  "05_The_Dead/crawl_bite": true,
   "05_The_Dead/bloater_burst": true,
   "06_Bosses_and_Champions/grimmvar_arrive": true,
   "06_Bosses_and_Champions/huntingking_arrive": true,
@@ -38671,6 +38694,108 @@
   "05_The_Dead/step_ashspawn": "skip",
   "05_The_Dead/step_hunger": "skip"
  },
+ "perks": [
+  {
+   "id": "trollshide",
+   "label": "Troll's Hide Mead",
+   "color": "D02020"
+  },
+  {
+   "id": "wellspring",
+   "label": "Wellspring Draught",
+   "color": "3A6BFF"
+  },
+  {
+   "id": "stormrunner",
+   "label": "Stormrunner Brew",
+   "color": "8FE0FF"
+  },
+  {
+   "id": "bountyhunter",
+   "label": "Bounty Hunter's Ale",
+   "color": "E0B040"
+  },
+  {
+   "id": "laststand",
+   "label": "Last Stand Ale",
+   "color": "A01818"
+  },
+  {
+   "id": "giltongue",
+   "label": "Gilded Tongue Tonic",
+   "color": "FFD24A"
+  },
+  {
+   "id": "dragonsblood",
+   "label": "Dragonsblood Cider",
+   "color": "C04020"
+  },
+  {
+   "id": "packleader",
+   "label": "Pack Leader Mead",
+   "color": "9A6BFF"
+  },
+  {
+   "id": "gravefury",
+   "label": "Grave Fury Wine",
+   "color": "7A4BDF"
+  },
+  {
+   "id": "boneburst",
+   "label": "Bone Burst Brew",
+   "color": "D8D0C0"
+  },
+  {
+   "id": "overflow",
+   "label": "Overflow Tea",
+   "color": "FF8A30"
+  },
+  {
+   "id": "emberecho",
+   "label": "Ember Echo Ale",
+   "color": "FF5A20"
+  },
+  {
+   "id": "manafont",
+   "label": "Mana Font Draught",
+   "color": "4A8BFF"
+  },
+  {
+   "id": "volatile",
+   "label": "Volatile Tincture",
+   "color": "7CFF3C"
+  },
+  {
+   "id": "quickhand",
+   "label": "Quickhand Elixir",
+   "color": "B0FF70"
+  },
+  {
+   "id": "catalyst",
+   "label": "Catalyst Philter",
+   "color": "50D0A0"
+  },
+  {
+   "id": "bladesong",
+   "label": "Bladesong Mead",
+   "color": "B4C8FF"
+  },
+  {
+   "id": "spellbinder",
+   "label": "Spellbinder's Draught",
+   "color": "6080FF"
+  },
+  {
+   "id": "spellguard",
+   "label": "Spellguard Ale",
+   "color": "C0C8D8"
+  },
+  {
+   "id": "quickrevive",
+   "label": "Quick Revive Draught",
+   "color": "6EC8FF"
+  }
+ ],
  "sfxprev": {
   "01_UI_and_HUD": {
    "sprite": "/_blob/ec1fbd0f1e21aff8647812fe6211e5af",

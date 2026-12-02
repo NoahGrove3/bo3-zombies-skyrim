@@ -1501,6 +1501,88 @@ async function sfxPlay(btn, fid, t) {
   else { src.start(0, at, t.len); src.onended = () => { if (SFX.cur === src) sfxStop(); }; }
   SFX.cur = src;
 }
+// (Noah, Dec 2: the brew drink - "Preview first") the BO3-style drink, made in code, shown here for his OK before it goes in the game:
+// the altar menu gone, the brew's bottle (one shape of ours, glowing in its colour, its sign on it) up to your mouth, three gulps,
+// flicked away over your shoulder, shattering where it lands, and the brew kicking in - with his Sounds tab's takes on their beats
+const BREW_LIST = (D.perks || []);
+function brewPreview(box) {
+  const opts = BREW_LIST.map((b, i) => `<option value="${i}">${esc(b.label)}</option>`).join('');
+  const m = DB.get('picks', 'brew_drink') || {};
+  box.innerHTML = `<details class="cat" open><summary><h4>The brew drink - preview for your OK</h4></summary>
+<p class="hint">Your picks: buy a brew and the altar menu closes; its bottle is in your hand - one bottle shape of ours, glowing in the brew's colour with its sign - you drink it (walking slowly, no attacks or casting, about 2.5 s), flick the bottle away and it shatters. Pick a brew and play it with its sounds.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0"><select id="bdBrew">${opts}</select><button class="btn" id="bdPlay">&#9654; Play</button></div>
+<canvas id="bdCv" width="640" height="360" style="width:100%;max-width:640px;border-radius:10px;background:#0b0907;display:block"></canvas>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="bdOk">Looks right - build it</button><button class="btn sm" id="bdNo">Change it</button><span class="muted" id="bdSt">${m.v === 'ok' ? 'Marked: build it' : m.v === 'change' ? 'Marked: change it' : ''}</span></div>
+<textarea id="bdNote" placeholder="What to change (optional)" style="width:100%;margin-top:6px;min-height:52px">${esc(m.note || '')}</textarea></details>`;
+  const cv = box.querySelector('#bdCv'), g = cv.getContext('2d');
+  const save = v => { const note = box.querySelector('#bdNote').value; DB.set('picks', 'brew_drink', { v, note, savedAt: new Date().toISOString() }); box.querySelector('#bdSt').textContent = v === 'ok' ? 'Marked: build it' : 'Marked: change it'; };
+  box.querySelector('#bdOk').onclick = () => save('ok');
+  box.querySelector('#bdNo').onclick = () => save('change');
+  const P = D.sfxprev || {}, F = '10_Brews';
+  const take = file => ((P[F] || {}).takes || []).find(t => t.file === file);
+  async function sound(file, at) {   // (its first Use take; the sprite already decoded for the Sounds tab)
+    const t = take(file); if (!t || !SFX.ctx) return;
+    try { const b = await sfxBuf(F); const s = SFX.ctx.createBufferSource(), v = SFX.ctx.createGain(); v.gain.value = 0.9; s.buffer = b; s.connect(v).connect(SFX.ctx.destination); s.start(SFX.ctx.currentTime + at, SFX.marks[F] + t.t, t.len); } catch (e) { }
+  }
+  let raf = 0;
+  function frame(T, b) {   // T: seconds into it
+    const W = cv.width, H = cv.height, col = '#' + (b.color || 'c08030');
+    g.fillStyle = '#0b0907'; g.fillRect(0, 0, W, H);
+    // the world: a dusky street and the ground
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#1a1622'); sky.addColorStop(0.62, '#2a2018'); sky.addColorStop(1, '#14100c'); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#1c1611'; g.fillRect(0, H * 0.62, W, H * 0.38);
+    // the altar menu closing (its first 0.3 s)
+    if (T < 0.3) { g.fillStyle = `rgba(20,12,6,${0.85 * (1 - T / 0.3)})`; g.fillRect(W * 0.2, H * 0.12, W * 0.6, H * 0.7); }
+    // the bottle's path: up from low right (0.3-0.9), at the mouth tilted (0.9-2.6), down and flicked away (2.6-3.2)
+    const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+    let x = W * 0.78, y = H * 1.15, rot = 0.25, sc = 1, show = true;
+    if (T >= 0.3 && T < 0.9) { const k = ease((T - 0.3) / 0.6); x = W * (0.78 - 0.24 * k); y = H * (1.15 - 0.6 * k); rot = 0.25 - 0.25 * k; }
+    else if (T >= 0.9 && T < 2.6) { const k = ease((T - 0.9) / 0.35), gulp = Math.max(0, Math.sin((T - 1.1) * Math.PI / 0.5)) * (T > 1.1 && T < 2.6 ? 1 : 0); x = W * 0.52; y = H * (0.55 - 0.4 * k) - 6 * gulp; rot = -0.35 * k; sc = 1 + 0.45 * k; }   // (up to your mouth, its neck past the top of the view; three gulps)
+    else if (T >= 2.6 && T < 3.2) { const k = (T - 2.6) / 0.6; x = W * (0.52 + 0.52 * k); y = H * (0.15 + 0.2 * k - 0.25 * Math.sin(k * Math.PI)); rot = -0.35 + 9 * k; sc = 1.45 - 0.95 * k; }
+    else if (T >= 3.2) show = false;
+    // the hand under it (first person: the forearm in from the right)
+    if (show && T >= 0.3 && T < 2.8) { g.strokeStyle = '#6b4a34'; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.moveTo(W * 1.02, H * 1.05); g.lineTo(x + 14, y + 26); g.stroke(); }
+    if (show) {
+      g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc);
+      // the glow
+      const gl = g.createRadialGradient(0, 0, 4, 0, 0, 70); gl.addColorStop(0, col + 'aa'); gl.addColorStop(1, col + '00'); g.fillStyle = gl; g.beginPath(); g.arc(0, 0, 70, 0, 7); g.fill();
+      // the bottle: round belly, long neck, a cork
+      g.fillStyle = '#20261f'; g.strokeStyle = '#d8c8a0'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(-8, -58); g.lineTo(8, -58); g.lineTo(8, -30); g.bezierCurveTo(30, -22, 34, 30, 0, 36); g.bezierCurveTo(-34, 30, -30, -22, -8, -30); g.closePath(); g.fill(); g.stroke();
+      // what's left in it (it drains as you drink)
+      const left = T < 0.9 ? 1 : T < 2.6 ? 1 - (T - 0.9) / 1.7 : 0;
+      if (left > 0) { g.save(); g.clip(); g.fillStyle = col; g.globalAlpha = 0.85; g.fillRect(-36, 36 - 64 * left, 72, 64 * left); g.restore(); }
+      g.fillStyle = '#7a5a3a'; g.fillRect(-7, -66, 14, 9);
+      // its sign
+      g.fillStyle = '#fff6d8'; g.font = 'bold 18px serif'; g.textAlign = 'center'; g.fillText((b.label || '?')[0], 0, 12);
+      g.restore();
+    }
+    // the gulps: the view dips with each (three)
+    // the shatter where it lands (3.25 s): shards and a splash of the brew
+    if (T >= 3.25 && T < 4.2) {
+      const k = (T - 3.25) / 0.95, cx = W * 0.92, cy = H * 0.72;
+      for (let i = 0; i < 16; i++) { const a = i * 0.39 + 0.2, r = 8 + 70 * k; g.fillStyle = i % 3 ? '#cfe6e0' : col; g.globalAlpha = 1 - k; g.fillRect(cx + Math.cos(a) * r, cy - Math.abs(Math.sin(a)) * r * 0.6 + 40 * k * k, 4, 4); }
+      g.globalAlpha = 1;
+    }
+    // the brew kicking in (3.6 s): its colour round the edge of your view
+    if (T >= 3.6 && T < 4.6) { const k = 1 - (T - 3.6); const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.6); v.addColorStop(0, col + '00'); v.addColorStop(1, col + Math.round(160 * k).toString(16).padStart(2, '0')); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+    // the walk while drinking: slowed (shown as the note)
+    g.fillStyle = '#e8d8b8'; g.font = '13px sans-serif'; g.textAlign = 'left';
+    g.fillText(T < 0.3 ? 'Bought - the altar menu closes' : T < 2.8 ? 'Drinking - walking slowly, no attacks or casting' : T < 3.6 ? 'The bottle flicked away - it shatters' : 'The brew kicks in', 12, 22);
+  }
+  function play() {
+    cancelAnimationFrame(raf); sfxStop(); sfxUnlock();
+    const b = BREW_LIST[+box.querySelector('#bdBrew').value] || {};
+    if (SFX.ctx && SFX.ctx.state !== 'running') SFX.ctx.resume().catch(() => { });
+    sound('brew_buy', 0); sound('brew_drink', 0.6); sound('brew_bottle_toss', 2.6); sound('brew_bottle_break', 3.25); sound('brew_' + (b.id === 'giltongue' ? 'gildedtongue' : b.id), 3.6);
+    const t0 = performance.now();
+    const step = () => { const T = (performance.now() - t0) / 1000; frame(T, b); if (T < 4.8) raf = requestAnimationFrame(step); };
+    step();
+  }
+  box.querySelector('#bdPlay').onclick = play;
+  frame(0.95, BREW_LIST[0] || {});
+}
+setInterval(() => { const b = document.getElementById('brewPrev'); if (b && !b.firstChild) { try { brewPreview(b); } catch (e) { console.error(e); } } }, 400);   // (the brew drink's preview, kept at the top of Sounds through its redraws)
 function drawSounds() {
   const el = $('section[data-s="sounds"]'), S = D.sfx || { folders: [] }, P = D.sfxprev || {};
   const sid = (f, i) => (f.id + '__' + i.file).replace(/\//g, '__');
@@ -1510,7 +1592,7 @@ function drawSounds() {
   let show = 'all';
   try { show = localStorage.getItem('sfxshow') || 'all'; } catch (e) { }
   const state = (f, i) => { const ts = takesOf(f, i), v = ts.map(t => mark(f, i, t).v); return i.own ? 'done' : !ts.length ? 'open' : v.includes('redo') ? 'redo' : v.every(x => x) ? 'done' : 'open'; };
-  el.innerHTML = `<h2 class="sec">Sounds</h2>
+  el.innerHTML = `<h2 class="sec">Sounds</h2><div id="brewPrev"></div>
 <p class="lead">Every sound the mod needs, each take ready to hear: ${S.count} sounds, ${S.folders.reduce((a, f) => a + f.items.reduce((b, i) => b + takesOf(f, i).length, 0), 0)} takes - yours and the ElevenLabs ones made for the rest. Mark each take <b>Use</b>, <b>Replace</b> (I make a new one from your note) or <b>Don't use</b> (left out, nothing made). None of them goes in the game until you've marked it Use.</p>
 <div class="latest"><span class="lbl">What's been done to each take</span><ul>
 <li><b>Trimmed</b>: the silence before it cut and its tail ended where it fades out, with a short fade so nothing clicks.</li>
