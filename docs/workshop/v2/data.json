@@ -1351,6 +1351,28 @@
    "since": "f88dc6b"
   },
   {
+   "id": "br_drink",
+   "sys": "altars",
+   "t": "Drinking a brew, BO3-style",
+   "st": "idea",
+   "what": "Your picks (Dec 2): buy a brew and the altar menu closes; the brew's bottle is in your hand - one bottle shape of our own, glowing in each brew's colour with its sign on the label - you drink it (Mixamo's Drinking clip, first and third person), then toss the bottle (Mixamo's throw) and it shatters where it lands with a glass-break sound. About 2.5 s; you can walk slowly but not attack or cast until the bottle's thrown. Waiting on the two Mixamo clips from you.",
+   "how": "",
+   "look": "",
+   "note": "\"when someone buys a perk it leaves the alter UI and the custom perk bottle model is in hand and the player drinks it then throws the bottle with a glass break sound effect\"",
+   "since": ""
+  },
+  {
+   "id": "cl_elements",
+   "sys": "classes",
+   "t": "Blood, Spirit and Wind magic for the classes",
+   "st": "idea",
+   "what": "Your pick (Dec 2): each where it fits its class - for example Blood for the Alchemist, Spirit for the Summoner, Wind for the Spellsword - and all three as Destruction spell ladders at the Echo Altar. The spells and their looks go in the workshop for your OK before they're built.",
+   "how": "",
+   "look": "",
+   "note": "\"add if its not already in the game more elements for classes ... blood, Spirit, and wind magic\"",
+   "since": ""
+  },
+  {
    "id": "snd_ingame",
    "sys": "world",
    "t": "The mod's own sounds in the game",
@@ -3344,6 +3366,38 @@
    "pick": "4K painted relief",
    "where": "chat",
    "done": "Colour and relief maps at 2048 x 8192; the squirm untouched (your PC)."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
+   "q": "The brew drink: how is it animated?",
+   "pick": "Mixamo clips (Drinking and a throw), played on your character",
+   "where": "chat",
+   "done": "Planned (Systems > Echo Altars)."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
+   "q": "The brew bottle in your hand",
+   "pick": "One bottle of our own, glowing in each brew's colour with its sign",
+   "where": "chat",
+   "done": "Planned."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
+   "q": "While you drink",
+   "pick": "Walk slowly, no attacks or casting",
+   "where": "chat",
+   "done": "Planned."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "classes",
+   "q": "Blood, Spirit and Wind magic: where?",
+   "pick": "Each class where it fits, and all three as Destruction ladders",
+   "where": "chat",
+   "done": "Planned (Systems > Classes); the spells shown for your OK first."
   },
   {
    "when": "2026-12-01",
@@ -7938,6 +7992,13 @@
      "note": "I went through all of the sounds please review the workshop.",
      "choice": "618 Use, 18 Replace, 55 Don't use",
      "done": "Every take decided. The 16 takes you marked Replace (11 sounds) remade from your notes (about 90 credits): the shout-ready an ethereal faint shout, the flesh hits fleshy not bony, the claw swings soft whooshes, the armory and brew buys pings in the altar's theme (the brew with sloshing liquid), the Hold the Light hums low and apart from the altar's, its break an error ping, the kit claim a soft pick-up, the trial failure unlike its success, the Carian Wand's ultimate magical not fireworks. Don't use: those takes stay out; 12 sounds have every take Don't use - the ten relics' idle hums, the crawl drag and the sprint wind-up - so they'll play nothing of ours."
+    },
+    {
+     "when": "2026-12-01 23:57",
+     "where": "chat",
+     "note": "are we able to add a perk drink animation like bo3 zombies? ... I also want to add if its not already in the game more elements for classes ... blood, Spirit, and wind magic.",
+     "choice": "Mixamo clips; one bottle in each brew's colour; walk slowly, no attacks; elements each class where it fits",
+     "done": "Both planned in Systems (Echo Altars, Classes)."
     }
    ]
   },
