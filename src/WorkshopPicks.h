@@ -153,18 +153,26 @@ namespace coa::Picks
 		{ "w:bane", "heavy", { { "Skyrim.esm", 0x03F3D7, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:bane", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:staff", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_draw) } }, 1 },   // his Sounds tab
+		{ "w:staff", "sheathe", { { nullptr, 0, 0.400f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_sheathe) } }, 1 },   // his Sounds tab
+		{ "w:staff", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_idle_loop) } }, 1 },   // his Sounds tab
 		{ "w:staff", "swing", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_swing) } }, 1 },   // his Sounds tab
 		{ "w:staff", "heavy", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_heavy) } }, 1 },   // his Sounds tab
 		{ "w:staff", "hit", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_hit) } }, 1 },   // his Sounds tab
 		{ "w:wand", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_draw) } }, 1 },   // his Sounds tab
+		{ "w:wand", "sheathe", { { nullptr, 0, 0.400f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_sheathe) } }, 1 },   // his Sounds tab
+		{ "w:wand", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_idle_loop) } }, 1 },   // his Sounds tab
 		{ "w:wand", "swing", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_swing) } }, 1 },   // his Sounds tab
 		{ "w:wand", "heavy", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_heavy) } }, 1 },   // his Sounds tab
 		{ "w:wand", "hit", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_hit) } }, 1 },   // his Sounds tab
 		{ "w:scythe", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_draw) } }, 1 },   // his Sounds tab
+		{ "w:scythe", "sheathe", { { nullptr, 0, 0.400f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_sheathe) } }, 1 },   // his Sounds tab
+		{ "w:scythe", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_idle_loop) } }, 1 },   // his Sounds tab
 		{ "w:scythe", "swing", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_swing) } }, 1 },   // his Sounds tab
 		{ "w:scythe", "heavy", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_heavy) } }, 1 },   // his Sounds tab
 		{ "w:scythe", "hit", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_hit) } }, 1 },   // his Sounds tab
 		{ "w:rapier", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_draw) } }, 1 },   // his Sounds tab
+		{ "w:rapier", "sheathe", { { nullptr, 0, 0.400f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_sheathe) } }, 1 },   // his Sounds tab
+		{ "w:rapier", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_idle_loop) } }, 1 },   // his Sounds tab
 		{ "w:rapier", "swing", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_swing) } }, 1 },   // his Sounds tab
 		{ "w:rapier", "heavy", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_heavy) } }, 1 },   // his Sounds tab
 		{ "w:rapier", "hit", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_hit) } }, 1 },   // his Sounds tab
@@ -179,13 +187,18 @@ namespace coa::Picks
 		{ "fshock_power", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_tier_lightningstrike) } }, 1 },   // his Sounds tab
 		{ "fvoid_power", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_tier_manavoid) } }, 1 },   // his Sounds tab
 		{ "w:soulcaller", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_soulcaller_draw) } }, 1 },   // his Sounds tab
+		{ "w:soulcaller", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_soulcaller_idle_loop) } }, 1 },   // his Sounds tab
 		{ "w:javelin", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_javelin_draw) } }, 1 },   // his Sounds tab
+		{ "w:javelin", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_javelin_idle_loop) } }, 1 },   // his Sounds tab
 		{ "javelin_throw", "cast", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_javelin_throw) } }, 1 },   // his Sounds tab
 		{ "javelin_bounce", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_javelin_bounce) } }, 1 },   // his Sounds tab
 		{ "w:mutagen", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_mutagen_draw) } }, 1 },   // his Sounds tab
+		{ "w:mutagen", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_mutagen_idle_loop) } }, 1 },   // his Sounds tab
 		{ "w:slayer", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_slayer_draw) } }, 1 },   // his Sounds tab
+		{ "w:slayer", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_slayer_idle_loop) } }, 1 },   // his Sounds tab
 		{ "slayer_light", "cast", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_slayer_fireball) } }, 1 },   // his Sounds tab
 		{ "w:bane", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_bane_draw) } }, 1 },   // his Sounds tab
+		{ "w:bane", "idle", { { nullptr, 0, 0.300f, 0.00f, static_cast<int>(gen::Sound::sx_bane_idle_loop) } }, 1 },   // his Sounds tab
 		{ "bane_light", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_bane_ash_pop) } }, 1 },   // his Sounds tab
 		{ "bane_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_bane_pillar) } }, 1 },   // his Sounds tab
 		{ "vahlok_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_keyhammer_hit) } }, 1 },   // his Sounds tab

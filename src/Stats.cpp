@@ -84,6 +84,7 @@ namespace coa::Stats
 		}
 		Points::Add(a_points);
 		Tag(a_tag, static_cast<int>(a_points * 0.8f));
+		Forms::Play(gen::Sound::sx_style_tag);   // (his Sounds tab: a style callout pops)
 		logger::info("style: {} +{}", a_tag, a_points);
 	}
 

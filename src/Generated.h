@@ -2327,10 +2327,10 @@ namespace coa::gen
 	inline constexpr float kEventChance = 0.125f, kWaveThemeChance = 0.1667f;
 	inline constexpr int kEventMinNight = 8;
 	inline constexpr std::array<EventDef, 4> kEvents{ {
-		EventDef{ "goblinraid", "THE PACK", "THE PACK - DOUBLE CURSED ESSENCE", "Dawnguard.esm", 0x006AEC, 2.0f, 1.1f, 2, 1.0f, 1.5f, false, 0x6E2A0A22, Sound::event_bloodmoon, Sound::amb_iron, { 14, 15, 40, 41, -1, -1, -1, -1 }, 74, 1.3f, 0.7f, 1.15f, 1.0f, 0xFF8A3C },
-		EventDef{ "harpyswarm", "DAEDRIC INCURSION", "DAEDRIC INCURSION - DOUBLE CURSED ESSENCE", "Skyrim.esm", 0x0C8220, 2.0f, 1.0f, 2, 1.0f, 1.5f, false, 0x3A4A5A26, Sound::event_ash, Sound::amb_ash, { 53, 55, 56, 54, -1, -1, -1, -1 }, 77, 0.8f, 0.8f, 1.0f, 1.0f, 0xC8A0FF },
-		EventDef{ "champions", "ARMORED CHAMPIONS", "ARMORED CHAMPIONS - DOUBLE CURSED ESSENCE", "Skyrim.esm", 0x0C8220, 2.0f, 1.0f, 2, 2.0f, 2.0f, false, 0x40506030, Sound::event_champions, Sound::amb_iron, { 47, 36, 29, 37, 50, 48, 69, -1 }, -1, 0.4f, 1.0f, 0.95f, 2.0f, 0xB8C4D0 },
-		EventDef{ "bloodfog", "BLOOD FOG", "BLOOD FOG - DOUBLE CURSED ESSENCE", "Skyrim.esm", 0x0C821E, 2.0f, 1.2f, 2, 1.0f, 1.5f, false, 0x8A0A1030, Sound::event_fog, Sound::amb_fog, { -1, -1, -1, -1, -1, -1, -1, -1 }, -1, 1.0f, 1.0f, 1.2f, 1.5f, 0xFF3A3A },
+		EventDef{ "goblinraid", "THE PACK", "THE PACK - DOUBLE CURSED ESSENCE", "Dawnguard.esm", 0x006AEC, 2.0f, 1.1f, 2, 1.0f, 1.5f, false, 0x6E2A0A22, Sound::sx_pack_start, Sound::sx_pack_ambience_loop, { 14, 15, 40, 41, -1, -1, -1, -1 }, 74, 1.3f, 0.7f, 1.15f, 1.0f, 0xFF8A3C },
+		EventDef{ "harpyswarm", "DAEDRIC INCURSION", "DAEDRIC INCURSION - DOUBLE CURSED ESSENCE", "Skyrim.esm", 0x0C8220, 2.0f, 1.0f, 2, 1.0f, 1.5f, false, 0x3A4A5A26, Sound::sx_incursion_start, Sound::sx_incursion_ambience_loop, { 53, 55, 56, 54, -1, -1, -1, -1 }, 77, 0.8f, 0.8f, 1.0f, 1.0f, 0xC8A0FF },
+		EventDef{ "champions", "ARMORED CHAMPIONS", "ARMORED CHAMPIONS - DOUBLE CURSED ESSENCE", "Skyrim.esm", 0x0C8220, 2.0f, 1.0f, 2, 2.0f, 2.0f, false, 0x40506030, Sound::sx_champions_start, Sound::sx_champions_ambience_loop, { 47, 36, 29, 37, 50, 48, 69, -1 }, -1, 0.4f, 1.0f, 0.95f, 2.0f, 0xB8C4D0 },
+		EventDef{ "bloodfog", "BLOOD FOG", "BLOOD FOG - DOUBLE CURSED ESSENCE", "Skyrim.esm", 0x0C821E, 2.0f, 1.2f, 2, 1.0f, 1.5f, false, 0x8A0A1030, Sound::sx_bloodfog_start, Sound::sx_bloodfog_ambience_loop, { -1, -1, -1, -1, -1, -1, -1, -1 }, -1, 1.0f, 1.0f, 1.2f, 1.5f, 0xFF3A3A },
 	} };
 	enum EventId : int { kEvent_goblinraid = 0, kEvent_harpyswarm = 1, kEvent_champions = 2, kEvent_bloodfog = 3 };
 	struct CursePlace { std::string_view place; float x, y, z; };  // a spot in the city's worldspace (just outside a building's door)

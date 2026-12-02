@@ -3,6 +3,12 @@
 "01_UI_and_HUD/ui_move": {
 "sound": "ui_move",
 "takes": 4,
+"ids": [
+"AcgFok2lwxRjUVTSqRO4",
+"sZ7coYQ4Gh9AZRzJ2qzo",
+"PeBALj71PMwsOOWvaQmo",
+"DkJwSSNihkoUZqayWxxS"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_move_1.wav",
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_move_2.wav",
@@ -14,6 +20,9 @@
 "01_UI_and_HUD/ui_select": {
 "sound": "ui_select",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_select_1.wav"
 ],
@@ -22,6 +31,9 @@
 "01_UI_and_HUD/ui_back": {
 "sound": "ui_close",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_back_1.wav"
 ],
@@ -30,6 +42,9 @@
 "01_UI_and_HUD/ui_tab_open": {
 "sound": "sx_ui_tab_open",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_open_1.wav"
 ],
@@ -38,6 +53,9 @@
 "01_UI_and_HUD/ui_tab_close": {
 "sound": "sx_ui_tab_close",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_close_1.wav"
 ],
@@ -46,6 +64,9 @@
 "01_UI_and_HUD/ui_tab_switch": {
 "sound": "sx_ui_tab_switch",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_switch_1.wav"
 ],
@@ -54,6 +75,9 @@
 "01_UI_and_HUD/ui_page": {
 "sound": "sx_ui_page",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_page_1.wav"
 ],
@@ -62,6 +86,9 @@
 "01_UI_and_HUD/ui_equip": {
 "sound": "sx_ui_equip",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_equip_1.wav"
 ],
@@ -70,6 +97,9 @@
 "01_UI_and_HUD/ui_error": {
 "sound": "sx_ui_error",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_error_1.wav"
 ],
@@ -78,6 +108,9 @@
 "01_UI_and_HUD/essence_gain": {
 "sound": "sx_essence_gain",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\essence_gain_1.wav"
 ],
@@ -86,6 +119,9 @@
 "01_UI_and_HUD/essence_spend": {
 "sound": "sx_essence_spend",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\essence_spend_1.wav"
 ],
@@ -94,6 +130,9 @@
 "01_UI_and_HUD/hitmarker": {
 "sound": "hitmarker",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\hitmarker_1.wav"
 ],
@@ -102,6 +141,9 @@
 "01_UI_and_HUD/headshot": {
 "sound": "headshot",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\headshot_1.wav"
 ],
@@ -110,6 +152,9 @@
 "01_UI_and_HUD/kill_confirm": {
 "sound": "sx_kill_confirm",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\kill_confirm_1.wav"
 ],
@@ -118,14 +163,20 @@
 "01_UI_and_HUD/style_tag": {
 "sound": "sx_style_tag",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\style_tag_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/shout_ready": {
 "sound": "sx_shout_ready",
 "takes": 1,
+"ids": [
+"51q6GL5dPCHVzkyW3Dw6"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\shout_ready_1.wav"
 ],
@@ -134,6 +185,9 @@
 "01_UI_and_HUD/tier_up": {
 "sound": "sx_tier_up",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\tier_up_1.wav"
 ],
@@ -142,6 +196,9 @@
 "01_UI_and_HUD/level_up": {
 "sound": "sx_level_up",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\level_up_1.wav"
 ],
@@ -150,6 +207,9 @@
 "01_UI_and_HUD/perk_used": {
 "sound": "sx_perk_used",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\perk_used_1.wav"
 ],
@@ -158,6 +218,9 @@
 "01_UI_and_HUD/quest_update": {
 "sound": "sx_quest_update",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_update_1.wav"
 ],
@@ -166,6 +229,9 @@
 "01_UI_and_HUD/quest_new": {
 "sound": "sx_quest_new",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\quest_new_1.wav"
 ],
@@ -174,6 +240,9 @@
 "01_UI_and_HUD/night_tally": {
 "sound": "sx_night_tally",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\night_tally_1.wav"
 ],
@@ -182,22 +251,31 @@
 "01_UI_and_HUD/countdown_tick": {
 "sound": "sx_countdown_tick",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\countdown_tick_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "01_UI_and_HUD/countdown_last": {
 "sound": "sx_countdown_last",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\countdown_last_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "02_Main_Menu/menu_ambience_loop": {
 "sound": "sx_menu_ambience_loop",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_ambience_loop_1.wav"
 ],
@@ -206,6 +284,9 @@
 "02_Main_Menu/menu_start": {
 "sound": "sx_menu_start",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_start_1.wav"
 ],
@@ -214,6 +295,9 @@
 "02_Main_Menu/menu_slider": {
 "sound": "sx_menu_slider",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_slider_1.wav"
 ],
@@ -222,6 +306,9 @@
 "02_Main_Menu/menu_save_load": {
 "sound": "sx_menu_save_load",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_save_load_1.wav"
 ],
@@ -230,6 +317,9 @@
 "02_Main_Menu/menu_save_delete": {
 "sound": "sx_menu_save_delete",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_save_delete_1.wav"
 ],
@@ -238,6 +328,9 @@
 "02_Main_Menu/menu_keybind": {
 "sound": "sx_menu_keybind",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_keybind_1.wav"
 ],
@@ -246,6 +339,9 @@
 "03_Nights_and_Rounds/night_falls": {
 "sound": "night_falls",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\night_falls_1.wav"
 ],
@@ -254,6 +350,9 @@
 "03_Nights_and_Rounds/night_start": {
 "sound": "night_start",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\night_start_1.wav"
 ],
@@ -262,6 +361,9 @@
 "03_Nights_and_Rounds/round_start": {
 "sound": "round_start",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\round_start_1.wav"
 ],
@@ -270,6 +372,9 @@
 "03_Nights_and_Rounds/round_end": {
 "sound": "round_end",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\round_end_1.wav"
 ],
@@ -278,6 +383,9 @@
 "03_Nights_and_Rounds/night_end": {
 "sound": "night_end",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\night_end_1.wav"
 ],
@@ -286,6 +394,9 @@
 "03_Nights_and_Rounds/last_kill_slowmo": {
 "sound": "sx_last_kill_slowmo",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\last_kill_slowmo_1.wav"
 ],
@@ -294,6 +405,9 @@
 "03_Nights_and_Rounds/beam_descend": {
 "sound": "sx_beam_descend",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\beam_descend_1.wav"
 ],
@@ -302,6 +416,9 @@
 "03_Nights_and_Rounds/night_thunder": {
 "sound": "night_thunder",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\night_thunder_1.wav"
 ],
@@ -310,6 +427,9 @@
 "03_Nights_and_Rounds/night_wind_loop": {
 "sound": "sx_night_wind_loop",
 "takes": 1,
+"ids": [
+"his"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\03_Nights_and_Rounds\\night_wind_loop_1.wav"
 ],
@@ -318,150 +438,219 @@
 "04_Special_Nights/pack_start": {
 "sound": "sx_pack_start",
 "takes": 1,
+"ids": [
+"qMcPLkhNmSlPCzhKqwrP"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\04_Special_Nights\\pack_start_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "04_Special_Nights/pack_ambience_loop": {
 "sound": "sx_pack_ambience_loop",
 "takes": 1,
+"ids": [
+"JHMUA3Ql0LuNMlDO0qVh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\04_Special_Nights\\pack_ambience_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "04_Special_Nights/incursion_start": {
 "sound": "sx_incursion_start",
 "takes": 1,
+"ids": [
+"bCGE2F6Sldy2j9pYXYQB"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\04_Special_Nights\\incursion_start_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "04_Special_Nights/incursion_ambience_loop": {
 "sound": "sx_incursion_ambience_loop",
 "takes": 1,
+"ids": [
+"gTtmaZAVVDcScsXsQMlc"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\04_Special_Nights\\incursion_ambience_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "04_Special_Nights/champions_start": {
 "sound": "sx_champions_start",
 "takes": 1,
+"ids": [
+"rsKsWdhwO6vjieRg5sf2"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\04_Special_Nights\\champions_start_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "04_Special_Nights/champions_ambience_loop": {
 "sound": "sx_champions_ambience_loop",
 "takes": 1,
+"ids": [
+"UIIUtjf2C2L6QIPkrP7v"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\04_Special_Nights\\champions_ambience_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "04_Special_Nights/bloodfog_start": {
 "sound": "sx_bloodfog_start",
 "takes": 1,
+"ids": [
+"KCp6VEu8VRgD1sTcEXUW"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\04_Special_Nights\\bloodfog_start_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "04_Special_Nights/bloodfog_ambience_loop": {
 "sound": "sx_bloodfog_ambience_loop",
 "takes": 1,
+"ids": [
+"lCaO7FRHoFRmSkgFjlSs"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\04_Special_Nights\\bloodfog_ambience_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/step_walker": {
 "sound": "sx_step_walker",
 "takes": 3,
+"ids": [
+"rp9ij9NBzHFbPesPxbFC",
+"aCn193D37WbPvwjWDUpL",
+"Ewa88AW8m4IaU1CMHw1d"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_walker_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_walker_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_walker_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/step_runner": {
 "sound": "sx_step_runner",
 "takes": 3,
+"ids": [
+"FbHVsT8QJUe3NYskdqIi",
+"JIZtvKqiyz4VGyT8oSCd",
+"YqPPjaokNn1SY5TCh1kh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_runner_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_runner_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_runner_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/step_skeleton": {
 "sound": "sx_step_skeleton",
 "takes": 3,
+"ids": [
+"VVyohzLnlLmv8UTxC0KG",
+"9K4uyITmFelRge3Fqygd",
+"7zW2l8pODr1cq6XiwTsL"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_skeleton_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_skeleton_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_skeleton_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/step_draugr": {
 "sound": "sx_step_draugr",
 "takes": 3,
+"ids": [
+"c6YEuS7jRP7EVRP1iLbi",
+"yUMjLOgITXcvGl9MNz5R",
+"O6zV8aXQHAGuTinZgJMX"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_draugr_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_draugr_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_draugr_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/step_hound": {
 "sound": "sx_step_hound",
 "takes": 3,
+"ids": [
+"TBPb1tNlYPfIUJnyqtHk",
+"2cR86dkd01vhH1mgwNlh",
+"vEWfju9GkHX2uWY8E58c"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hound_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hound_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hound_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/step_brute": {
 "sound": "sx_step_brute",
 "takes": 3,
+"ids": [
+"j8yS6XoDfd9vUCurnCjB",
+"xwxWwMJNO8niPRfS1rMr",
+"Qt49tAN0RFXJDLLFPHt0"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_brute_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_brute_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_brute_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/step_ashspawn": {
 "sound": "sx_step_ashspawn",
 "takes": 3,
+"ids": [
+"2cufi9KyaF6qWptL9Fx9",
+"9VDzvuDv0AIaj7sWsXa2",
+"IYS7ehDnhAVO5RQW7cDC"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_ashspawn_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_ashspawn_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_ashspawn_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/step_hunger": {
 "sound": "sx_step_hunger",
 "takes": 3,
+"ids": [
+"DzmHmolzDarbTzaHRsRv",
+"6LlKXxENnC1zjKUY6nY7",
+"Or5iIQpJ4cyA54J2jPFv"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hunger_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hunger_2.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\step_hunger_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "05_The_Dead/swing_claw": {
 "sound": "claw_swing",
 "takes": 3,
+"ids": [
+"Bm7GFzFzOpUHTGOrI5rr",
+"NiUvabyBFnvVULI95fG9",
+"PxFcGhNK3FBW0PFy2Vpd"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\swing_claw_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\swing_claw_2.wav",
@@ -472,6 +661,11 @@
 "05_The_Dead/flesh_hit": {
 "sound": "flesh_hit",
 "takes": 3,
+"ids": [
+"Ur4nVMGaK3sQvH145IzV",
+"fukgtMQXGJAFoVGUqQLL",
+"GeDz4AzMkFZFi8BhYT5C"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\flesh_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\flesh_hit_2.wav",
@@ -482,6 +676,11 @@
 "05_The_Dead/flesh_death": {
 "sound": "flesh_death",
 "takes": 3,
+"ids": [
+"nTU72L38D9pr0YNLUoWU",
+"UGZhb6a6LzJjKRlDmap1",
+"tkt4WkYZc1M9Ly77ewAF"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\flesh_death_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\flesh_death_2.wav",
@@ -492,6 +691,9 @@
 "05_The_Dead/body_thrown": {
 "sound": "sx_body_thrown",
 "takes": 1,
+"ids": [
+"NW0qGUAHQVUY3WTnScHO"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\body_thrown_1.wav"
 ],
@@ -500,6 +702,10 @@
 "05_The_Dead/soul_torn": {
 "sound": "sx_soul_torn",
 "takes": 2,
+"ids": [
+"RGTJNVlJcgzSA0XeRXnY",
+"ioTyiD235gNMlCPKhejq"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\soul_torn_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\soul_torn_2.wav"
@@ -509,6 +715,9 @@
 "05_The_Dead/ash_pile": {
 "sound": "sx_ash_pile",
 "takes": 1,
+"ids": [
+"kN6qZXnrrYrjvkqRaHG5"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\ash_pile_1.wav"
 ],
@@ -517,6 +726,10 @@
 "05_The_Dead/headless": {
 "sound": "sx_headless",
 "takes": 2,
+"ids": [
+"hudSRhKief9SAcMQ8YNM",
+"zupPMgn1f3dhuKm6YD1y"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\headless_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\headless_2.wav"
@@ -526,6 +739,9 @@
 "05_The_Dead/wailer_scream": {
 "sound": "wailer_scream",
 "takes": 1,
+"ids": [
+"9IuZfB3Wb5JBnrCyMeq1"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\wailer_scream_1.wav"
 ],
@@ -534,6 +750,11 @@
 "05_The_Dead/limb_cut": {
 "sound": "sx_limb_cut",
 "takes": 3,
+"ids": [
+"1U5ovndjAYPOjSF7wcQT",
+"Ny9B73Fo6kUUlhZWa3YM",
+"rejFUtf6Jyya4yfJocfH"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_cut_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_cut_2.wav",
@@ -544,6 +765,11 @@
 "05_The_Dead/limb_smash": {
 "sound": "sx_limb_smash",
 "takes": 3,
+"ids": [
+"2PxpLjoSMQdiIacHwhOh",
+"nQ3l5uoVmKSJ325oamRA",
+"YxCMgMoxcZvTsCEWKIDG"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_smash_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_smash_2.wav",
@@ -554,6 +780,11 @@
 "05_The_Dead/limb_tear": {
 "sound": "sx_limb_tear",
 "takes": 3,
+"ids": [
+"k7101CV4oMTgsDW7gR8k",
+"DIQSTCQ4KyVSCwhRBhgg",
+"kdcBQb3NV7wpXUxhXDIi"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_tear_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_tear_2.wav",
@@ -564,6 +795,9 @@
 "05_The_Dead/limb_ash": {
 "sound": "sx_limb_ash",
 "takes": 1,
+"ids": [
+"HSZzchjhGGCUHprbXaxb"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_ash_1.wav"
 ],
@@ -572,6 +806,11 @@
 "05_The_Dead/limb_shatter": {
 "sound": "sx_limb_shatter",
 "takes": 3,
+"ids": [
+"W0EnwvIWzOqs7AUZFcXL",
+"RwNbUox1UHkaG7RcDXHG",
+"oY1cwxYW2PCqwVGHxREc"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_shatter_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_shatter_2.wav",
@@ -582,6 +821,11 @@
 "05_The_Dead/limb_blast": {
 "sound": "sx_limb_blast",
 "takes": 3,
+"ids": [
+"oRH8rn7Ib67U7m4C4wUe",
+"AaYN16S12pt9VIoZl7qa",
+"Kcza2HmpUdqEV8BmIQmO"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_blast_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_blast_2.wav",
@@ -592,6 +836,11 @@
 "05_The_Dead/limb_land": {
 "sound": "sx_limb_land",
 "takes": 3,
+"ids": [
+"qk6cliuNvSJIJDvYOu7v",
+"Gdmz2kDxHdXGGmqZTMnB",
+"BxfJK2jxBGrOpBUPZTxO"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_land_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\limb_land_2.wav",
@@ -602,6 +851,11 @@
 "05_The_Dead/legless_fall": {
 "sound": "sx_legless_fall",
 "takes": 3,
+"ids": [
+"PxW8YjpieF3eBlzcgGYA",
+"gvd3qiJR2slcTSGs9UWt",
+"5Mkqdsc9SiaYmUfeKaPV"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\legless_fall_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\legless_fall_2.wav",
@@ -612,6 +866,11 @@
 "05_The_Dead/crawl_bite": {
 "sound": "sx_crawl_bite",
 "takes": 3,
+"ids": [
+"WsyFlqY47DkpniOrOVSX",
+"vyH0mOfJpLDQ1uRyiL38",
+"ljNmN0xiPJyr2uYpMCdd"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\crawl_bite_1.wav",
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\crawl_bite_2.wav",
@@ -622,6 +881,9 @@
 "05_The_Dead/bloater_burst": {
 "sound": "bloater_burst",
 "takes": 1,
+"ids": [
+"Qkrbtzdtv7vKmIyFuRcE"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\05_The_Dead\\bloater_burst_1.wav"
 ],
@@ -630,6 +892,9 @@
 "06_Bosses_and_Champions/grimmvar_arrive": {
 "sound": "boss_arrive",
 "takes": 1,
+"ids": [
+"rrIq2rogvs7m2upr2PKn"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\grimmvar_arrive_1.wav"
 ],
@@ -638,70 +903,97 @@
 "06_Bosses_and_Champions/huntingking_arrive": {
 "sound": "sx_huntingking_arrive",
 "takes": 1,
+"ids": [
+"AKSOkuowYxiEKZHv9aFl"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\huntingking_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "06_Bosses_and_Champions/gehenoth_arrive": {
 "sound": "sx_gehenoth_arrive",
 "takes": 1,
+"ids": [
+"f1ozqYjujVOWNQV9h1qA"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\gehenoth_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "06_Bosses_and_Champions/grahzah_arrive": {
 "sound": "sx_grahzah_arrive",
 "takes": 1,
+"ids": [
+"zzq2dlp0YfXjju0VNyEM"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\grahzah_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "06_Bosses_and_Champions/minotaur_arrive": {
 "sound": "sx_minotaur_arrive",
 "takes": 1,
+"ids": [
+"QgnriPFkjBt9wxWHcDRn"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\minotaur_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "06_Bosses_and_Champions/giantbrute_arrive": {
 "sound": "sx_giantbrute_arrive",
 "takes": 1,
+"ids": [
+"seNAGzo4aPm7tFnrOaXp"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\giantbrute_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "06_Bosses_and_Champions/ogrimlord_arrive": {
 "sound": "sx_ogrimlord_arrive",
 "takes": 1,
+"ids": [
+"5Amr39CU5pr5ZKXuFL9K"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\ogrimlord_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "06_Bosses_and_Champions/plaguedragon_arrive": {
 "sound": "sx_plaguedragon_arrive",
 "takes": 1,
+"ids": [
+"7X45jSbR43A2IntvTQLo"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\plaguedragon_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "06_Bosses_and_Champions/echoalduin_arrive": {
 "sound": "sx_echoalduin_arrive",
 "takes": 1,
+"ids": [
+"BUNBuT0bAeEbdxifdkUj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\echoalduin_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "06_Bosses_and_Champions/boss_breath_in": {
 "sound": "boss_breath_wind",
 "takes": 1,
+"ids": [
+"NUUO5tSfnVF41samsgzE"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_breath_in_1.wav"
 ],
@@ -710,6 +1002,9 @@
 "06_Bosses_and_Champions/boss_breath": {
 "sound": "boss_breath",
 "takes": 1,
+"ids": [
+"8LmNRNFDTWJlSKZ0VtrC"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_breath_1.wav"
 ],
@@ -718,6 +1013,9 @@
 "06_Bosses_and_Champions/boss_claw_raise": {
 "sound": "boss_claw_wind",
 "takes": 1,
+"ids": [
+"hmDskBS1Dar7Thw4GjUZ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_claw_raise_1.wav"
 ],
@@ -726,6 +1024,9 @@
 "06_Bosses_and_Champions/boss_claw": {
 "sound": "boss_claw",
 "takes": 1,
+"ids": [
+"waa19Bnc5SftSN6stEH1"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_claw_1.wav"
 ],
@@ -734,6 +1035,9 @@
 "06_Bosses_and_Champions/boss_leap": {
 "sound": "boss_leap_wind",
 "takes": 1,
+"ids": [
+"XHrwl6kPL62HTdnD15SE"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_leap_1.wav"
 ],
@@ -742,6 +1046,9 @@
 "06_Bosses_and_Champions/boss_land": {
 "sound": "boss_land",
 "takes": 1,
+"ids": [
+"zeAlbyvcT7et7g27FnoD"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_land_1.wav"
 ],
@@ -750,6 +1057,9 @@
 "06_Bosses_and_Champions/boss_quake_warn": {
 "sound": "boss_quake_wind",
 "takes": 1,
+"ids": [
+"m5jBUbY5fFtjKzN7YzyW"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_quake_warn_1.wav"
 ],
@@ -758,6 +1068,9 @@
 "06_Bosses_and_Champions/boss_quake": {
 "sound": "boss_quake",
 "takes": 1,
+"ids": [
+"TvZ1AVWUlQsl3SiNKdVv"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_quake_1.wav"
 ],
@@ -766,6 +1079,9 @@
 "06_Bosses_and_Champions/boss_death": {
 "sound": "boss_death",
 "takes": 1,
+"ids": [
+"8vCIWSDqjkq7W6W9vFbS"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\boss_death_1.wav"
 ],
@@ -774,6 +1090,9 @@
 "06_Bosses_and_Champions/champ_arrive": {
 "sound": "champ_arrive",
 "takes": 1,
+"ids": [
+"zFfu0dB9GNiHokVMIRKj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\champ_arrive_1.wav"
 ],
@@ -782,6 +1101,9 @@
 "06_Bosses_and_Champions/champ_windup": {
 "sound": "champ_telegraph",
 "takes": 1,
+"ids": [
+"EXwvhICmO1WkHPgdEl1l"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\champ_windup_1.wav"
 ],
@@ -790,6 +1112,9 @@
 "06_Bosses_and_Champions/champ_chain": {
 "sound": "champ_chain",
 "takes": 1,
+"ids": [
+"hmLc3qseZanb6uyT93qO"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\champ_chain_1.wav"
 ],
@@ -798,6 +1123,9 @@
 "06_Bosses_and_Champions/champ_summon": {
 "sound": "champ_summon",
 "takes": 1,
+"ids": [
+"ioqmBGXcKBMl9YJUNIVK"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\champ_summon_1.wav"
 ],
@@ -806,6 +1134,9 @@
 "06_Bosses_and_Champions/champ_enrage": {
 "sound": "champ_enrage",
 "takes": 1,
+"ids": [
+"K7Fll5227qNRNqbicUBT"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\06_Bosses_and_Champions\\champ_enrage_1.wav"
 ],
@@ -814,30 +1145,42 @@
 "07_Dragons/sanguine_arrive": {
 "sound": "sx_sanguine_arrive",
 "takes": 1,
+"ids": [
+"6H9MSiukAo4FaigB7Pke"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\07_Dragons\\sanguine_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "07_Dragons/aether_arrive": {
 "sound": "sx_aether_arrive",
 "takes": 1,
+"ids": [
+"zXdcU3JTpC8aJ39GcY0H"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\07_Dragons\\aether_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "07_Dragons/otherworld_arrive": {
 "sound": "sx_otherworld_arrive",
 "takes": 1,
+"ids": [
+"vgCdR2voFzVPk0ERYAqk"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\07_Dragons\\otherworld_arrive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "07_Dragons/dragon_word": {
 "sound": "sx_dragon_word",
 "takes": 1,
+"ids": [
+"H2C0uRNFWhI8e4i0CiG9"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\07_Dragons\\dragon_word_1.wav"
 ],
@@ -846,6 +1189,9 @@
 "08_Echo_Altar_and_Trials/altar_hum_loop": {
 "sound": "shrine_hum",
 "takes": 1,
+"ids": [
+"d0nMtsdT0gmXJZqkO7GA"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\altar_hum_loop_1.wav"
 ],
@@ -854,6 +1200,9 @@
 "08_Echo_Altar_and_Trials/altar_open": {
 "sound": "coffer_open",
 "takes": 1,
+"ids": [
+"gresrf8TaLkUTTVlTmts"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\altar_open_1.wav"
 ],
@@ -862,6 +1211,9 @@
 "08_Echo_Altar_and_Trials/class_chosen": {
 "sound": "sx_class_chosen",
 "takes": 1,
+"ids": [
+"0YeBep4Hzv5hR9rYQJxJ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\class_chosen_1.wav"
 ],
@@ -870,6 +1222,9 @@
 "08_Echo_Altar_and_Trials/kit_claim": {
 "sound": "sx_kit_claim",
 "takes": 1,
+"ids": [
+"Y8ozCE5V4D2FXnFjBD3H"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\kit_claim_1.wav"
 ],
@@ -878,6 +1233,9 @@
 "08_Echo_Altar_and_Trials/armory_buy": {
 "sound": "sx_armory_buy",
 "takes": 1,
+"ids": [
+"5JrHOZbqEXz93uK775WK"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\armory_buy_1.wav"
 ],
@@ -886,6 +1244,11 @@
 "08_Echo_Altar_and_Trials/soul_fly": {
 "sound": "sx_soul_fly",
 "takes": 3,
+"ids": [
+"v1qCiQcLTWyxipM7snrY",
+"gTi2pYq1FIOZrJDUnw7r",
+"rstavBsiOP25nhcVCvq0"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\soul_fly_1.wav",
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\soul_fly_2.wav",
@@ -896,6 +1259,9 @@
 "08_Echo_Altar_and_Trials/soul_taken": {
 "sound": "echo_tone_0",
 "takes": 1,
+"ids": [
+"YaIIPPFvtzu9gU82q4Rc"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\soul_taken_1.wav"
 ],
@@ -904,6 +1270,9 @@
 "08_Echo_Altar_and_Trials/ring_fill_loop": {
 "sound": "rite_hum",
 "takes": 1,
+"ids": [
+"5Zvl3KQ0wjz7hgGyarXF"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\ring_fill_loop_1.wav"
 ],
@@ -912,6 +1281,9 @@
 "08_Echo_Altar_and_Trials/trial_done": {
 "sound": "sx_trial_done",
 "takes": 1,
+"ids": [
+"K2XtPQZpi1m8Ls4c1BTr"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\trial_done_1.wav"
 ],
@@ -920,6 +1292,9 @@
 "08_Echo_Altar_and_Trials/hold_hum_loop": {
 "sound": "sx_hold_hum_loop",
 "takes": 1,
+"ids": [
+"RsvJQGUrVYOIoNsidpdJ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\hold_hum_loop_1.wav"
 ],
@@ -928,6 +1303,9 @@
 "08_Echo_Altar_and_Trials/hold_reset": {
 "sound": "sx_hold_reset",
 "takes": 1,
+"ids": [
+"5XPkW1WAt4rAroF5DTok"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\hold_reset_1.wav"
 ],
@@ -936,6 +1314,9 @@
 "08_Echo_Altar_and_Trials/trial_fail": {
 "sound": "rite_fail",
 "takes": 1,
+"ids": [
+"A1NdNxcza8bRWGogXDoh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\trial_fail_1.wav"
 ],
@@ -944,6 +1325,10 @@
 "08_Echo_Altar_and_Trials/seal_break": {
 "sound": "sx_seal_break",
 "takes": 2,
+"ids": [
+"FHC9a6JXpTIGPMiQGbA3",
+"1EFb5ZuCviXoBJ7xVWrt"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\seal_break_1.wav",
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\seal_break_2.wav"
@@ -953,6 +1338,9 @@
 "08_Echo_Altar_and_Trials/priest_called": {
 "sound": "sx_priest_called",
 "takes": 1,
+"ids": [
+"6xCZHDaeSnSw6gdDfTe2"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\priest_called_1.wav"
 ],
@@ -961,6 +1349,9 @@
 "08_Echo_Altar_and_Trials/priest_slain": {
 "sound": "sx_priest_slain",
 "takes": 1,
+"ids": [
+"4rPseq2PD8InZ29qSU22"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\priest_slain_1.wav"
 ],
@@ -969,6 +1360,9 @@
 "08_Echo_Altar_and_Trials/relic_drop": {
 "sound": "sx_relic_drop",
 "takes": 1,
+"ids": [
+"5fiW59whQDLRpP9rB18h"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\relic_drop_1.wav"
 ],
@@ -977,6 +1371,9 @@
 "08_Echo_Altar_and_Trials/city_freed": {
 "sound": "curse_lifted",
 "takes": 1,
+"ids": [
+"2jpePd5uM63H1thN07RL"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\city_freed_1.wav"
 ],
@@ -985,6 +1382,9 @@
 "08_Echo_Altar_and_Trials/shout_learned": {
 "sound": "shout_learned",
 "takes": 1,
+"ids": [
+"O0UaqFYYhVNmXpLNVKpx"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\shout_learned_1.wav"
 ],
@@ -993,6 +1393,9 @@
 "08_Echo_Altar_and_Trials/felldir_appear": {
 "sound": "sx_felldir_appear",
 "takes": 1,
+"ids": [
+"usvnlGWbTuuIGnDq9JzP"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\felldir_appear_1.wav"
 ],
@@ -1001,6 +1404,9 @@
 "08_Echo_Altar_and_Trials/wisp_rise": {
 "sound": "wisp_rise",
 "takes": 1,
+"ids": [
+"E286V4ZS0sTscHRteg9U"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\08_Echo_Altar_and_Trials\\wisp_rise_1.wav"
 ],
@@ -1009,6 +1415,9 @@
 "09_Tablet_of_Mysteries/tablet_open": {
 "sound": "sx_tablet_open",
 "takes": 1,
+"ids": [
+"8kwPAU3EOo0EVkeYDLud"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_open_1.wav"
 ],
@@ -1017,6 +1426,9 @@
 "09_Tablet_of_Mysteries/tablet_roll_loop": {
 "sound": "sx_tablet_roll_loop",
 "takes": 1,
+"ids": [
+"bVBzbpIqenpjnuAFkiDK"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_roll_loop_1.wav"
 ],
@@ -1025,6 +1437,10 @@
 "09_Tablet_of_Mysteries/tablet_tick": {
 "sound": "coffer_spin",
 "takes": 2,
+"ids": [
+"Z0Hi8ZtzDiUXgqD7nixX",
+"7l2jdDYDDGfPeBPc04Vm"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_tick_1.wav",
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_tick_2.wav"
@@ -1034,6 +1450,9 @@
 "09_Tablet_of_Mysteries/tablet_land": {
 "sound": "coffer_land",
 "takes": 1,
+"ids": [
+"Hcz022DqoB151EAy5esY"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_land_1.wav"
 ],
@@ -1042,6 +1461,9 @@
 "09_Tablet_of_Mysteries/tablet_take": {
 "sound": "coffer_take",
 "takes": 1,
+"ids": [
+"aICAkBQXlcBV7WJacfmd"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_take_1.wav"
 ],
@@ -1050,6 +1472,9 @@
 "09_Tablet_of_Mysteries/tablet_lowuses": {
 "sound": "sx_tablet_lowuses",
 "takes": 1,
+"ids": [
+"NR1Gto1TMYWZSfD70rnv"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_lowuses_1.wav"
 ],
@@ -1058,6 +1483,9 @@
 "09_Tablet_of_Mysteries/tablet_break": {
 "sound": "sx_tablet_break",
 "takes": 1,
+"ids": [
+"pPv61zCWmW5hnM8qj75y"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\09_Tablet_of_Mysteries\\tablet_break_1.wav"
 ],
@@ -1066,6 +1494,9 @@
 "10_Brews/brew_buy": {
 "sound": "sx_brew_buy",
 "takes": 1,
+"ids": [
+"vgDCOUi6OgWRJLOtn4DM"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_buy_1.wav"
 ],
@@ -1074,6 +1505,9 @@
 "10_Brews/brew_drink": {
 "sound": "sx_brew_drink",
 "takes": 1,
+"ids": [
+"d4W3YihSt3Qi5yL19wRj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_drink_1.wav"
 ],
@@ -1082,6 +1516,9 @@
 "10_Brews/brew_refund": {
 "sound": "sx_brew_refund",
 "takes": 1,
+"ids": [
+"ERbtRtrM3roBqeNs0SCb"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_refund_1.wav"
 ],
@@ -1090,6 +1527,9 @@
 "10_Brews/brew_trollshide": {
 "sound": "sx_brew_trollshide",
 "takes": 1,
+"ids": [
+"4yxY9wG5D4Mugfz3pcz4"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_trollshide_1.wav"
 ],
@@ -1098,6 +1538,9 @@
 "10_Brews/brew_wellspring": {
 "sound": "sx_brew_wellspring",
 "takes": 1,
+"ids": [
+"ifbuOYqlxvVcQRJjmsz1"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_wellspring_1.wav"
 ],
@@ -1106,6 +1549,9 @@
 "10_Brews/brew_stormrunner": {
 "sound": "sx_brew_stormrunner",
 "takes": 1,
+"ids": [
+"nirJF51Xtwdbxp3F8O62"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_stormrunner_1.wav"
 ],
@@ -1114,6 +1560,9 @@
 "10_Brews/brew_bountyhunter": {
 "sound": "sx_brew_bountyhunter",
 "takes": 1,
+"ids": [
+"mDOJKf7TnhCHWydgfWvq"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bountyhunter_1.wav"
 ],
@@ -1122,6 +1571,9 @@
 "10_Brews/brew_laststand": {
 "sound": "sx_brew_laststand",
 "takes": 1,
+"ids": [
+"GSj3EPni3UFtgUaXF68s"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_laststand_1.wav"
 ],
@@ -1130,6 +1582,9 @@
 "10_Brews/brew_gildedtongue": {
 "sound": "sx_brew_gildedtongue",
 "takes": 1,
+"ids": [
+"AfbBTWVZWE8iPzz6Cfk4"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_gildedtongue_1.wav"
 ],
@@ -1138,6 +1593,9 @@
 "10_Brews/brew_dragonsblood": {
 "sound": "sx_brew_dragonsblood",
 "takes": 1,
+"ids": [
+"l4UnAP7voyrtGxU8LZLc"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_dragonsblood_1.wav"
 ],
@@ -1146,6 +1604,9 @@
 "10_Brews/brew_packleader": {
 "sound": "sx_brew_packleader",
 "takes": 1,
+"ids": [
+"BV0ZakrDBnPppTys6t9N"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_packleader_1.wav"
 ],
@@ -1154,6 +1615,9 @@
 "10_Brews/brew_gravefury": {
 "sound": "sx_brew_gravefury",
 "takes": 1,
+"ids": [
+"CWdrtod11HIQmPZoNOWa"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_gravefury_1.wav"
 ],
@@ -1162,6 +1626,9 @@
 "10_Brews/brew_boneburst": {
 "sound": "sx_brew_boneburst",
 "takes": 1,
+"ids": [
+"ICVAnpK1H5wKOFkUlFE8"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_boneburst_1.wav"
 ],
@@ -1170,6 +1637,9 @@
 "10_Brews/brew_overflow": {
 "sound": "sx_brew_overflow",
 "takes": 1,
+"ids": [
+"jCoKUxyoBDfzA6XySm67"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_overflow_1.wav"
 ],
@@ -1178,6 +1648,9 @@
 "10_Brews/brew_emberecho": {
 "sound": "sx_brew_emberecho",
 "takes": 1,
+"ids": [
+"uAzWxmFr9mFoCICYk2wx"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_emberecho_1.wav"
 ],
@@ -1186,6 +1659,9 @@
 "10_Brews/brew_manafont": {
 "sound": "sx_brew_manafont",
 "takes": 1,
+"ids": [
+"JU4ebDDXnDfxYuPJMdbO"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_manafont_1.wav"
 ],
@@ -1194,6 +1670,9 @@
 "10_Brews/brew_volatile": {
 "sound": "sx_brew_volatile",
 "takes": 1,
+"ids": [
+"RNRUFNqjv5obPlcUIKPU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_volatile_1.wav"
 ],
@@ -1202,6 +1681,9 @@
 "10_Brews/brew_quickhand": {
 "sound": "sx_brew_quickhand",
 "takes": 1,
+"ids": [
+"7fZ8Fg2U4H0elFV5Jt9y"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_quickhand_1.wav"
 ],
@@ -1210,6 +1692,9 @@
 "10_Brews/brew_catalyst": {
 "sound": "sx_brew_catalyst",
 "takes": 1,
+"ids": [
+"My7dgHBYmauw84qJ6WKU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_catalyst_1.wav"
 ],
@@ -1218,6 +1703,9 @@
 "10_Brews/brew_bladesong": {
 "sound": "sx_brew_bladesong",
 "takes": 1,
+"ids": [
+"nxIvKiASFn92QnGZY7ao"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bladesong_1.wav"
 ],
@@ -1226,6 +1714,9 @@
 "10_Brews/brew_spellbinder": {
 "sound": "sx_brew_spellbinder",
 "takes": 1,
+"ids": [
+"kvQtTVPOlFNEXmcUwZv5"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_spellbinder_1.wav"
 ],
@@ -1234,6 +1725,9 @@
 "10_Brews/brew_spellguard": {
 "sound": "sx_brew_spellguard",
 "takes": 1,
+"ids": [
+"5WEIl0AuiaYghzC3nMQj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_spellguard_1.wav"
 ],
@@ -1242,6 +1736,9 @@
 "10_Brews/brew_quickrevive": {
 "sound": "sx_brew_quickrevive",
 "takes": 1,
+"ids": [
+"1x3ZQ7klSCUjLzd7gxgq"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_quickrevive_1.wav"
 ],
@@ -1250,32 +1747,48 @@
 "11_Movement/slide_start": {
 "sound": "sx_slide_start",
 "takes": 1,
+"ids": [
+"3ts17fwsL2vks2jK99VD"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\11_Movement\\slide_start_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "11_Movement/slide_loop": {
 "sound": "sx_slide_loop",
 "takes": 1,
+"ids": [
+"rsOCVp4A2e3XDcbkqMyC"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\11_Movement\\slide_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "11_Movement/land_heavy": {
 "sound": "sx_land_heavy",
 "takes": 3,
+"ids": [
+"D5q6JulhA3QqldkBHbOu",
+"ItxB7kKJw0xHVqF48cIN",
+"ES55jFUbn2Qs0Y2BO91l"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\11_Movement\\land_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\11_Movement\\land_heavy_2.wav",
 "fx\\CurseOfAlduin\\v2\\11_Movement\\land_heavy_3.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "11_Movement/swing_trail": {
 "sound": "sx_swing_trail",
 "takes": 3,
+"ids": [
+"OC85szCQjZEHDWDHNe5I",
+"Yv8cUdlwlRsMq3W7rKyO",
+"ncfh2ujQvOxHD8znOi08"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\11_Movement\\swing_trail_1.wav",
 "fx\\CurseOfAlduin\\v2\\11_Movement\\swing_trail_2.wav",
@@ -1286,6 +1799,11 @@
 "12_Elements/fire/cast": {
 "sound": "sx_fire_cast",
 "takes": 3,
+"ids": [
+"vFfM2ssTUJs0MjQU9suc",
+"Gg89cGjCGrme7CviN51X",
+"73Ah7v7JcdfJk0OwszT9"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_cast_2.wav",
@@ -1296,6 +1814,9 @@
 "12_Elements/fire/charge_loop": {
 "sound": "sx_fire_charge_loop",
 "takes": 1,
+"ids": [
+"66cm2a5x8BAeu5gPz8pl"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_charge_loop_1.wav"
 ],
@@ -1304,6 +1825,9 @@
 "12_Elements/fire/charge_full": {
 "sound": "sx_fire_charge_full",
 "takes": 1,
+"ids": [
+"Eg27YQKBVjxeVQPn37jn"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_charge_full_1.wav"
 ],
@@ -1312,6 +1836,9 @@
 "12_Elements/fire/fizzle": {
 "sound": "sx_fire_fizzle",
 "takes": 1,
+"ids": [
+"AkrUVYKa2txCf10NfAFM"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_fizzle_1.wav"
 ],
@@ -1320,6 +1847,9 @@
 "12_Elements/fire/travel_loop": {
 "sound": "sx_fire_travel_loop",
 "takes": 1,
+"ids": [
+"tA7sjs9AANKuzmk3YBol"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_travel_loop_1.wav"
 ],
@@ -1328,6 +1858,11 @@
 "12_Elements/fire/impact": {
 "sound": "sx_fire_impact",
 "takes": 3,
+"ids": [
+"tR7OG039bDiYkJlt7F9G",
+"EAZaLkRnqmjflf0urCyV",
+"1i4SuxmjdTmKb35s2OGb"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_impact_2.wav",
@@ -1338,6 +1873,10 @@
 "12_Elements/fire/burst": {
 "sound": "sx_fire_burst",
 "takes": 2,
+"ids": [
+"smaTIlQZfVkX9aW56GMW",
+"0Vxn2GgxOkTjquglxunA"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_burst_2.wav"
@@ -1347,6 +1886,9 @@
 "12_Elements/fire/linger_loop": {
 "sound": "sx_fire_linger_loop",
 "takes": 1,
+"ids": [
+"Du1TE51pJEB4Q6SBYfO7"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_linger_loop_1.wav"
 ],
@@ -1355,6 +1897,11 @@
 "12_Elements/fire/hit_burst": {
 "sound": "sx_fire_hit_burst",
 "takes": 3,
+"ids": [
+"wuWT6sTRQqRBwjgN1Hul",
+"H37FFkSxi8puOqpKmzLE",
+"nLBw4UGRPv1oeB3x39cW"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_hit_burst_2.wav",
@@ -1365,6 +1912,10 @@
 "12_Elements/fire/kill": {
 "sound": "sx_fire_kill",
 "takes": 2,
+"ids": [
+"uZLZIn8OjPt6fZ3ZnHNg",
+"adf6IjP8b4nxzykqkioY"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_kill_2.wav"
@@ -1374,6 +1925,11 @@
 "12_Elements/frost/cast": {
 "sound": "sx_frost_cast",
 "takes": 3,
+"ids": [
+"xafRFoxafKrUvNvBtLDB",
+"iLKqJxwPnK1COCooGFZv",
+"1lfiif5mXnIWr3ZjOnKF"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_cast_2.wav",
@@ -1384,6 +1940,9 @@
 "12_Elements/frost/charge_loop": {
 "sound": "sx_frost_charge_loop",
 "takes": 1,
+"ids": [
+"HypHCnoinqXSaE7SHNom"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_charge_loop_1.wav"
 ],
@@ -1392,6 +1951,9 @@
 "12_Elements/frost/charge_full": {
 "sound": "sx_frost_charge_full",
 "takes": 1,
+"ids": [
+"djQ0edyU3zeWvJMsvNEP"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_charge_full_1.wav"
 ],
@@ -1400,6 +1962,9 @@
 "12_Elements/frost/fizzle": {
 "sound": "sx_frost_fizzle",
 "takes": 1,
+"ids": [
+"xRU4fx3DIV9tPjTuqoEa"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_fizzle_1.wav"
 ],
@@ -1408,6 +1973,9 @@
 "12_Elements/frost/travel_loop": {
 "sound": "sx_frost_travel_loop",
 "takes": 1,
+"ids": [
+"eIFcmoElVs01cFNu37wh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_travel_loop_1.wav"
 ],
@@ -1416,6 +1984,11 @@
 "12_Elements/frost/impact": {
 "sound": "sx_frost_impact",
 "takes": 3,
+"ids": [
+"dVAzvieyCba5XppNHDuN",
+"MXgQYeWu9LMQ5JaO8mZu",
+"p9ekxE67Oxx0SrLF1Rty"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_impact_2.wav",
@@ -1426,6 +1999,10 @@
 "12_Elements/frost/burst": {
 "sound": "sx_frost_burst",
 "takes": 2,
+"ids": [
+"TGvRWvzku8jDCEGeSjuM",
+"qyI6vejiJAu1imivjSlq"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_burst_2.wav"
@@ -1435,6 +2012,9 @@
 "12_Elements/frost/linger_loop": {
 "sound": "sx_frost_linger_loop",
 "takes": 1,
+"ids": [
+"QXJT6QUhIBxFG0NfmIs9"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_linger_loop_1.wav"
 ],
@@ -1443,6 +2023,11 @@
 "12_Elements/frost/hit_burst": {
 "sound": "sx_frost_hit_burst",
 "takes": 3,
+"ids": [
+"g7VvgZESoflkSgiXG7NT",
+"BGhW8nKtqdqJXYAZBLw8",
+"YKrolNtOK5wQTM3DUXTr"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_hit_burst_2.wav",
@@ -1453,6 +2038,10 @@
 "12_Elements/frost/kill": {
 "sound": "sx_frost_kill",
 "takes": 2,
+"ids": [
+"fegQ2I6tkCxusZPyUOmh",
+"VdMZjIEtk0cPB25gxLHe"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_kill_2.wav"
@@ -1462,6 +2051,11 @@
 "12_Elements/shock/cast": {
 "sound": "sx_shock_cast",
 "takes": 3,
+"ids": [
+"gjBfLgBgZiNR9qYp2k8E",
+"blTH8mpWvci4yO39G8Rm",
+"5efUQR7gPbEOhkyF9CTH"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_cast_2.wav",
@@ -1472,6 +2066,9 @@
 "12_Elements/shock/charge_loop": {
 "sound": "sx_shock_charge_loop",
 "takes": 1,
+"ids": [
+"Lab1VtRZrHAqo5YSvlxt"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_charge_loop_1.wav"
 ],
@@ -1480,6 +2077,9 @@
 "12_Elements/shock/charge_full": {
 "sound": "sx_shock_charge_full",
 "takes": 1,
+"ids": [
+"j6mzXcph3PG7icL6vRCH"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_charge_full_1.wav"
 ],
@@ -1488,6 +2088,9 @@
 "12_Elements/shock/fizzle": {
 "sound": "sx_shock_fizzle",
 "takes": 1,
+"ids": [
+"HEH98vv2pGuHMUCMB3FZ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_fizzle_1.wav"
 ],
@@ -1496,6 +2099,9 @@
 "12_Elements/shock/travel_loop": {
 "sound": "sx_shock_travel_loop",
 "takes": 1,
+"ids": [
+"0DjmLEuorqR8wGuiMndg"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_travel_loop_1.wav"
 ],
@@ -1504,6 +2110,11 @@
 "12_Elements/shock/impact": {
 "sound": "sx_shock_impact",
 "takes": 3,
+"ids": [
+"41gquTAlkVxa6xiwF24p",
+"t7CVjYO2pwOYWJ5tQHPt",
+"z2oOvoBWHYVN2a3l4VTH"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_impact_2.wav",
@@ -1514,6 +2125,10 @@
 "12_Elements/shock/burst": {
 "sound": "sx_shock_burst",
 "takes": 2,
+"ids": [
+"21tDLj0H5VMMdmcVqi83",
+"9s4xRHHKKFxi2wRPlgUg"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_burst_2.wav"
@@ -1523,6 +2138,9 @@
 "12_Elements/shock/linger_loop": {
 "sound": "sx_shock_linger_loop",
 "takes": 1,
+"ids": [
+"Y6qtlB3V6D4CCvPXwOAo"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_linger_loop_1.wav"
 ],
@@ -1531,6 +2149,11 @@
 "12_Elements/shock/hit_burst": {
 "sound": "sx_shock_hit_burst",
 "takes": 3,
+"ids": [
+"1tKWAzwXAcGJAMqhAnl6",
+"lPUOtAPBkxW6JvM2GvwX",
+"sUXNdFOKD2SaCNDPexvz"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_hit_burst_2.wav",
@@ -1541,6 +2164,10 @@
 "12_Elements/shock/kill": {
 "sound": "sx_shock_kill",
 "takes": 2,
+"ids": [
+"noszLcJePPbzxkx55B2g",
+"ncGN6mkfLMEyIdTMuoQS"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_kill_2.wav"
@@ -1550,6 +2177,11 @@
 "12_Elements/shadowfire/cast": {
 "sound": "sx_shadowfire_cast",
 "takes": 3,
+"ids": [
+"hHXIyaraQFhagTa50Jvf",
+"Ny00wHDnDONOW54KOtve",
+"emg1WCZsUfhzAJnSCiNy"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_cast_2.wav",
@@ -1560,6 +2192,9 @@
 "12_Elements/shadowfire/charge_loop": {
 "sound": "sx_shadowfire_charge_loop",
 "takes": 1,
+"ids": [
+"VQCBGQIKn5fblUwXsWTG"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_charge_loop_1.wav"
 ],
@@ -1568,6 +2203,9 @@
 "12_Elements/shadowfire/charge_full": {
 "sound": "sx_shadowfire_charge_full",
 "takes": 1,
+"ids": [
+"tbgnQbvgNjJziYwU0Jb3"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_charge_full_1.wav"
 ],
@@ -1576,6 +2214,9 @@
 "12_Elements/shadowfire/fizzle": {
 "sound": "sx_shadowfire_fizzle",
 "takes": 1,
+"ids": [
+"Gc2Fen2EzCu6StXiZ6Uj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_fizzle_1.wav"
 ],
@@ -1584,6 +2225,9 @@
 "12_Elements/shadowfire/travel_loop": {
 "sound": "sx_shadowfire_travel_loop",
 "takes": 1,
+"ids": [
+"slMh8HL77uznmeKDfi2r"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_travel_loop_1.wav"
 ],
@@ -1592,6 +2236,11 @@
 "12_Elements/shadowfire/impact": {
 "sound": "sx_shadowfire_impact",
 "takes": 3,
+"ids": [
+"Kjd6Zux4tMPCpxdFUCyY",
+"WLAaHmZwrm1VISQNGumF",
+"nDzfurty0qfSPQz9cuJM"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_impact_2.wav",
@@ -1602,6 +2251,10 @@
 "12_Elements/shadowfire/burst": {
 "sound": "sx_shadowfire_burst",
 "takes": 2,
+"ids": [
+"FibA2uqcSxTQiMqFU3we",
+"Xt2V5LZVCoAuHkK5CwwM"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_burst_2.wav"
@@ -1611,6 +2264,9 @@
 "12_Elements/shadowfire/linger_loop": {
 "sound": "sx_shadowfire_linger_loop",
 "takes": 1,
+"ids": [
+"W7gVisTiGnijHXWyUF94"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_linger_loop_1.wav"
 ],
@@ -1619,6 +2275,11 @@
 "12_Elements/shadowfire/hit_burst": {
 "sound": "sx_shadowfire_hit_burst",
 "takes": 3,
+"ids": [
+"KlVInuRZz4K1hSj3SEVo",
+"jWarADaHY2zWycuE5IRc",
+"YPCm9nSA5zbJMTxFePzZ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_hit_burst_2.wav",
@@ -1629,6 +2290,10 @@
 "12_Elements/shadowfire/kill": {
 "sound": "sx_shadowfire_kill",
 "takes": 2,
+"ids": [
+"DJdYGP8lG9i5gfAC5DAl",
+"SUV6pcTczatad7FyHtWV"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shadowfire_kill_2.wav"
@@ -1638,6 +2303,11 @@
 "12_Elements/holy/cast": {
 "sound": "sx_holy_cast",
 "takes": 3,
+"ids": [
+"aZ2LIDFcMig3Oqin0haN",
+"kwQWiZWpTWaczPzYG7BC",
+"cqwyNbFsPfCTvADVIgco"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_cast_2.wav",
@@ -1648,6 +2318,9 @@
 "12_Elements/holy/charge_loop": {
 "sound": "sx_holy_charge_loop",
 "takes": 1,
+"ids": [
+"asjpNjn7ZbbMpREBih0s"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_charge_loop_1.wav"
 ],
@@ -1656,6 +2329,9 @@
 "12_Elements/holy/charge_full": {
 "sound": "sx_holy_charge_full",
 "takes": 1,
+"ids": [
+"zGu92yGRKTcMB4zcdQcq"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_charge_full_1.wav"
 ],
@@ -1664,6 +2340,9 @@
 "12_Elements/holy/fizzle": {
 "sound": "sx_holy_fizzle",
 "takes": 1,
+"ids": [
+"7I6tcq3YMXBQLBBbiMcv"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_fizzle_1.wav"
 ],
@@ -1672,6 +2351,9 @@
 "12_Elements/holy/travel_loop": {
 "sound": "sx_holy_travel_loop",
 "takes": 1,
+"ids": [
+"NGvQikXPY75brP7EXjdL"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_travel_loop_1.wav"
 ],
@@ -1680,6 +2362,11 @@
 "12_Elements/holy/impact": {
 "sound": "sx_holy_impact",
 "takes": 3,
+"ids": [
+"h1obLzTOFYWrCWAcSBBC",
+"UyfUxuP5k0ytN3JcWeTH",
+"1dI2PuzAuDp72gIG9KVH"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_impact_2.wav",
@@ -1690,6 +2377,10 @@
 "12_Elements/holy/burst": {
 "sound": "sx_holy_burst",
 "takes": 2,
+"ids": [
+"6rJs2ejchr8Fi2fHcZ9y",
+"RYaQap2EolQpYs8puYdo"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_burst_2.wav"
@@ -1699,6 +2390,9 @@
 "12_Elements/holy/linger_loop": {
 "sound": "sx_holy_linger_loop",
 "takes": 1,
+"ids": [
+"VstK2MUiyMh2MfJltEyD"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_linger_loop_1.wav"
 ],
@@ -1707,6 +2401,11 @@
 "12_Elements/holy/hit_burst": {
 "sound": "sx_holy_hit_burst",
 "takes": 3,
+"ids": [
+"W4P9JNZbiINQjHWj4S7j",
+"MAcHTLFt96Utalg9D7Pa",
+"VzGxbaOlge0sqqbp3qIV"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_hit_burst_2.wav",
@@ -1717,6 +2416,10 @@
 "12_Elements/holy/kill": {
 "sound": "sx_holy_kill",
 "takes": 2,
+"ids": [
+"azjqkWvi4IFMkSOqH8tS",
+"5jcKnZJWX1jQGIpnVuEn"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_kill_2.wav"
@@ -1726,6 +2429,11 @@
 "12_Elements/poison/cast": {
 "sound": "sx_poison_cast",
 "takes": 3,
+"ids": [
+"v7RlllcPc5b9Gp2lNbAR",
+"KLidep3GefDACvnYjdbQ",
+"DQ6KFd55oynNPQ6MMvGw"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_cast_2.wav",
@@ -1736,6 +2444,9 @@
 "12_Elements/poison/charge_loop": {
 "sound": "sx_poison_charge_loop",
 "takes": 1,
+"ids": [
+"FruIKqG6EsyBSarUjrPl"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_charge_loop_1.wav"
 ],
@@ -1744,6 +2455,9 @@
 "12_Elements/poison/charge_full": {
 "sound": "sx_poison_charge_full",
 "takes": 1,
+"ids": [
+"YJOTtoX83ZV75q3mpTjP"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_charge_full_1.wav"
 ],
@@ -1752,6 +2466,9 @@
 "12_Elements/poison/fizzle": {
 "sound": "sx_poison_fizzle",
 "takes": 1,
+"ids": [
+"VDq5zansBL23LxjH4e9F"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_fizzle_1.wav"
 ],
@@ -1760,6 +2477,9 @@
 "12_Elements/poison/travel_loop": {
 "sound": "sx_poison_travel_loop",
 "takes": 1,
+"ids": [
+"zM8FvHQRvVydkRsWhi4Y"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_travel_loop_1.wav"
 ],
@@ -1768,6 +2488,11 @@
 "12_Elements/poison/impact": {
 "sound": "sx_poison_impact",
 "takes": 3,
+"ids": [
+"7E8WcAB1iIVPYtjkt4JQ",
+"0cyzZttknDhZ7nn7WkZZ",
+"6oc5SFjuXysrQWa9WBkM"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_impact_2.wav",
@@ -1778,6 +2503,10 @@
 "12_Elements/poison/burst": {
 "sound": "sx_poison_burst",
 "takes": 2,
+"ids": [
+"TbiUc8bl5SGd6hU1qpz3",
+"iQrUZqwSJZAH7yiUiFOs"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_burst_2.wav"
@@ -1787,6 +2516,9 @@
 "12_Elements/poison/linger_loop": {
 "sound": "sx_poison_linger_loop",
 "takes": 1,
+"ids": [
+"9LAS5eFPLfHgPbI4Ggwu"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_linger_loop_1.wav"
 ],
@@ -1795,6 +2527,11 @@
 "12_Elements/poison/hit_burst": {
 "sound": "sx_poison_hit_burst",
 "takes": 3,
+"ids": [
+"2SQv18fIKmo8kMeN2KLf",
+"vxR1z0btdstoohlaA0gP",
+"CETtm4QxQWJLGADslrOu"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_hit_burst_2.wav",
@@ -1805,6 +2542,10 @@
 "12_Elements/poison/kill": {
 "sound": "sx_poison_kill",
 "takes": 2,
+"ids": [
+"fEd7cJFGxspHiylQ84u4",
+"rDO6gppfQygDT5EcGeSG"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_kill_2.wav"
@@ -1814,6 +2555,11 @@
 "12_Elements/arcane/cast": {
 "sound": "sx_arcane_cast",
 "takes": 3,
+"ids": [
+"LZbQn4i4IeEHn2WgjyKR",
+"ZcSBj2HLmCtieW2LlIOf",
+"nQd9gT7wLJaXzl2v5bK3"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_cast_2.wav",
@@ -1824,6 +2570,9 @@
 "12_Elements/arcane/charge_loop": {
 "sound": "sx_arcane_charge_loop",
 "takes": 1,
+"ids": [
+"CntmpCiBNtqUKf4f7uZa"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_charge_loop_1.wav"
 ],
@@ -1832,6 +2581,9 @@
 "12_Elements/arcane/charge_full": {
 "sound": "sx_arcane_charge_full",
 "takes": 1,
+"ids": [
+"pInsy4OmES2Ldbolgoii"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_charge_full_1.wav"
 ],
@@ -1840,6 +2592,9 @@
 "12_Elements/arcane/fizzle": {
 "sound": "sx_arcane_fizzle",
 "takes": 1,
+"ids": [
+"eB4hOIb6fZo3SCHi7z4h"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_fizzle_1.wav"
 ],
@@ -1848,6 +2603,9 @@
 "12_Elements/arcane/travel_loop": {
 "sound": "sx_arcane_travel_loop",
 "takes": 1,
+"ids": [
+"N6xXFOFrOpuO5cEaUpzc"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_travel_loop_1.wav"
 ],
@@ -1856,6 +2614,11 @@
 "12_Elements/arcane/impact": {
 "sound": "sx_arcane_impact",
 "takes": 3,
+"ids": [
+"lZIoUEpGc718T5Yw9qPd",
+"nTRYulF002TnWdcpjzX7",
+"22PaUvuvOwUObz0LAh4m"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_impact_2.wav",
@@ -1866,6 +2629,10 @@
 "12_Elements/arcane/burst": {
 "sound": "sx_arcane_burst",
 "takes": 2,
+"ids": [
+"sMTepTrTrH0IsGSVyLLu",
+"g0Wejri6dhFRS27lUdhx"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_burst_2.wav"
@@ -1875,6 +2642,9 @@
 "12_Elements/arcane/linger_loop": {
 "sound": "sx_arcane_linger_loop",
 "takes": 1,
+"ids": [
+"IXocvF2UHfH8YHpv03W2"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_linger_loop_1.wav"
 ],
@@ -1883,6 +2653,11 @@
 "12_Elements/arcane/hit_burst": {
 "sound": "sx_arcane_hit_burst",
 "takes": 3,
+"ids": [
+"Yl3hRPWn3AQH8lk6iuNJ",
+"rfxvQD186J230TCmqDeY",
+"ldwApPFjKgBTOyEpuMzX"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_hit_burst_2.wav",
@@ -1893,6 +2668,10 @@
 "12_Elements/arcane/kill": {
 "sound": "sx_arcane_kill",
 "takes": 2,
+"ids": [
+"GT9gf1j0IxyAeIkIyr7z",
+"rLdarxVJAR9khgfBRTvF"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_kill_2.wav"
@@ -1902,6 +2681,11 @@
 "12_Elements/blood/cast": {
 "sound": "sx_blood_cast",
 "takes": 3,
+"ids": [
+"vQ7V39zrpWTENyz4usow",
+"XvHfT5wKyLYHYJTbOo1r",
+"49NF5EI9tBlfcDMzXk95"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_cast_2.wav",
@@ -1912,6 +2696,9 @@
 "12_Elements/blood/charge_loop": {
 "sound": "sx_blood_charge_loop",
 "takes": 1,
+"ids": [
+"3jDTT5pUIPlkFA5ORgM2"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_charge_loop_1.wav"
 ],
@@ -1920,6 +2707,9 @@
 "12_Elements/blood/charge_full": {
 "sound": "sx_blood_charge_full",
 "takes": 1,
+"ids": [
+"7PZAAqjeBZGrZzE6QJRq"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_charge_full_1.wav"
 ],
@@ -1928,6 +2718,9 @@
 "12_Elements/blood/fizzle": {
 "sound": "sx_blood_fizzle",
 "takes": 1,
+"ids": [
+"cPAjONTmEf1f5xigvWHY"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_fizzle_1.wav"
 ],
@@ -1936,6 +2729,9 @@
 "12_Elements/blood/travel_loop": {
 "sound": "sx_blood_travel_loop",
 "takes": 1,
+"ids": [
+"iKcTQXF1CVbUBfF2xguV"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_travel_loop_1.wav"
 ],
@@ -1944,6 +2740,11 @@
 "12_Elements/blood/impact": {
 "sound": "sx_blood_impact",
 "takes": 3,
+"ids": [
+"qS68uOcq85P4KbmKcTex",
+"Q8tTIQu37RyC0PEasOJ3",
+"qfEcSR3c8CEryEDHY3vz"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_impact_2.wav",
@@ -1954,6 +2755,10 @@
 "12_Elements/blood/burst": {
 "sound": "sx_blood_burst",
 "takes": 2,
+"ids": [
+"6JK9INGHRrkthibseIkT",
+"p6zO16nrB1sOKhP67NiA"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_burst_2.wav"
@@ -1963,6 +2768,9 @@
 "12_Elements/blood/linger_loop": {
 "sound": "sx_blood_linger_loop",
 "takes": 1,
+"ids": [
+"cCvcIIfBwEseA1QiCFuZ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_linger_loop_1.wav"
 ],
@@ -1971,6 +2779,11 @@
 "12_Elements/blood/hit_burst": {
 "sound": "sx_blood_hit_burst",
 "takes": 3,
+"ids": [
+"J1C46d2uzlDIftvstfXG",
+"7mdpbuXRBfB6rGAL4fjB",
+"tQtPoSbbahGtyWOXHCbE"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_hit_burst_2.wav",
@@ -1981,6 +2794,10 @@
 "12_Elements/blood/kill": {
 "sound": "sx_blood_kill",
 "takes": 2,
+"ids": [
+"vIxNTVSuViamQOU1PcF4",
+"RHHTQrRcfFZk95DjPy82"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_kill_2.wav"
@@ -1990,6 +2807,11 @@
 "12_Elements/spirit/cast": {
 "sound": "sx_spirit_cast",
 "takes": 3,
+"ids": [
+"2i6IlmMw7XcE8ohJ2y2d",
+"AkIHbkQj01uoMme9n51r",
+"J79p36hh70QPVfanH5X7"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_cast_2.wav",
@@ -2000,6 +2822,9 @@
 "12_Elements/spirit/charge_loop": {
 "sound": "sx_spirit_charge_loop",
 "takes": 1,
+"ids": [
+"sDzlKGAAqtrKUfx5MJ6q"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_charge_loop_1.wav"
 ],
@@ -2008,6 +2833,9 @@
 "12_Elements/spirit/charge_full": {
 "sound": "sx_spirit_charge_full",
 "takes": 1,
+"ids": [
+"o3L0OzRY8kmsEFiXGodw"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_charge_full_1.wav"
 ],
@@ -2016,6 +2844,9 @@
 "12_Elements/spirit/fizzle": {
 "sound": "sx_spirit_fizzle",
 "takes": 1,
+"ids": [
+"FznW2mBUt99e2wbVjMfB"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_fizzle_1.wav"
 ],
@@ -2024,6 +2855,9 @@
 "12_Elements/spirit/travel_loop": {
 "sound": "sx_spirit_travel_loop",
 "takes": 1,
+"ids": [
+"Q0t0fRx4a5a9WFXMUGvI"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_travel_loop_1.wav"
 ],
@@ -2032,6 +2866,11 @@
 "12_Elements/spirit/impact": {
 "sound": "sx_spirit_impact",
 "takes": 3,
+"ids": [
+"UCDcKmigDqxyya46Nmat",
+"USrm47xd2kSrFxhV4QIl",
+"cuCP7YGq3dOErsjD1n5z"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_impact_2.wav",
@@ -2042,6 +2881,10 @@
 "12_Elements/spirit/burst": {
 "sound": "sx_spirit_burst",
 "takes": 2,
+"ids": [
+"rbSinjgKi4vyPpKlKhRc",
+"0VjaI5A6XSoav5AOVWox"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_burst_2.wav"
@@ -2051,6 +2894,9 @@
 "12_Elements/spirit/linger_loop": {
 "sound": "sx_spirit_linger_loop",
 "takes": 1,
+"ids": [
+"aYqIFyGzLHP05bt2G669"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_linger_loop_1.wav"
 ],
@@ -2059,6 +2905,11 @@
 "12_Elements/spirit/hit_burst": {
 "sound": "sx_spirit_hit_burst",
 "takes": 3,
+"ids": [
+"z3Y44gLAhsNsbVPzBXcx",
+"ioJdtBh4l8SVg0e0dUOS",
+"fWkW7Ywh7YwjqMM2PmEp"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_hit_burst_2.wav",
@@ -2069,6 +2920,10 @@
 "12_Elements/spirit/kill": {
 "sound": "sx_spirit_kill",
 "takes": 2,
+"ids": [
+"VKLGr3H3gSlifHozQsj3",
+"CdQsjnRK2AZUUuNeAyxs"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\spirit_kill_2.wav"
@@ -2078,6 +2933,11 @@
 "12_Elements/wind/cast": {
 "sound": "sx_wind_cast",
 "takes": 3,
+"ids": [
+"9JfeRtkNYRcxgZrwpoeu",
+"B2r1ZUsny4ZwEPMCPpO4",
+"3VOC2PY3NvFEJaXQtFjQ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_cast_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_cast_2.wav",
@@ -2088,6 +2948,9 @@
 "12_Elements/wind/charge_loop": {
 "sound": "sx_wind_charge_loop",
 "takes": 1,
+"ids": [
+"aC5CEMKgFyBVPB4TRoY0"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_charge_loop_1.wav"
 ],
@@ -2096,6 +2959,9 @@
 "12_Elements/wind/charge_full": {
 "sound": "sx_wind_charge_full",
 "takes": 1,
+"ids": [
+"5fMU42oJEqhNUpPLq7iN"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_charge_full_1.wav"
 ],
@@ -2104,6 +2970,9 @@
 "12_Elements/wind/fizzle": {
 "sound": "sx_wind_fizzle",
 "takes": 1,
+"ids": [
+"O3hxmbxzunMO18aZuDIn"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_fizzle_1.wav"
 ],
@@ -2112,6 +2981,9 @@
 "12_Elements/wind/travel_loop": {
 "sound": "sx_wind_travel_loop",
 "takes": 1,
+"ids": [
+"nuWeuiWOq8Ntdy6N3gKu"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_travel_loop_1.wav"
 ],
@@ -2120,6 +2992,11 @@
 "12_Elements/wind/impact": {
 "sound": "sx_wind_impact",
 "takes": 3,
+"ids": [
+"Y1rsIhEbbnATe2w0wRiV",
+"1rnoYNZBTExmVTBhJfw0",
+"grZ7fvPjpwZyLA7VOJgG"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_impact_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_impact_2.wav",
@@ -2130,6 +3007,10 @@
 "12_Elements/wind/burst": {
 "sound": "sx_wind_burst",
 "takes": 2,
+"ids": [
+"1QG7EJWqnSCvLtZVmBY5",
+"Nd7VezMTnfLGdMRiizva"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_burst_2.wav"
@@ -2139,6 +3020,9 @@
 "12_Elements/wind/linger_loop": {
 "sound": "sx_wind_linger_loop",
 "takes": 1,
+"ids": [
+"ul4UwyISJIWtr0zftx4R"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_linger_loop_1.wav"
 ],
@@ -2147,6 +3031,11 @@
 "12_Elements/wind/hit_burst": {
 "sound": "sx_wind_hit_burst",
 "takes": 3,
+"ids": [
+"4ZlDolQMGn8Co9k8Cx7a",
+"maxMd98xeuGaYF0lG2xl",
+"54351CSUoESD4b8ceVzO"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_hit_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_hit_burst_2.wav",
@@ -2157,6 +3046,10 @@
 "12_Elements/wind/kill": {
 "sound": "sx_wind_kill",
 "takes": 2,
+"ids": [
+"nKycYCoBIxtAOZFqC494",
+"dU8slfvZHUt1MUWfEphN"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_kill_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\wind_kill_2.wav"
@@ -2166,6 +3059,9 @@
 "13_Class_Weapons/radiant_quarterstaff/draw": {
 "sound": "sx_radiant_quarterstaff_draw",
 "takes": 1,
+"ids": [
+"tmJORb0cWOxp70gxRyeE"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_draw_1.wav"
 ],
@@ -2174,22 +3070,33 @@
 "13_Class_Weapons/radiant_quarterstaff/sheathe": {
 "sound": "sx_radiant_quarterstaff_sheathe",
 "takes": 1,
+"ids": [
+"xSyk8RTv78CtgdGwDuOj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_sheathe_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/radiant_quarterstaff/idle_loop": {
 "sound": "sx_radiant_quarterstaff_idle_loop",
 "takes": 1,
+"ids": [
+"VPOtx0ytdBrqAo8uBY7n"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/radiant_quarterstaff/swing": {
 "sound": "sx_radiant_quarterstaff_swing",
 "takes": 3,
+"ids": [
+"J4KzL0gAqSkRPp6kKN4V",
+"inImp6fZ1YtERifmqTZa",
+"KLNi1a2Gbms5yNdOWL93"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_swing_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_swing_2.wav",
@@ -2200,6 +3107,10 @@
 "13_Class_Weapons/radiant_quarterstaff/heavy": {
 "sound": "sx_radiant_quarterstaff_heavy",
 "takes": 2,
+"ids": [
+"ZuoemekrDFJrdwemIZrX",
+"CCEmereSh3IVGFNn6YxQ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_heavy_2.wav"
@@ -2209,6 +3120,11 @@
 "13_Class_Weapons/radiant_quarterstaff/hit": {
 "sound": "sx_radiant_quarterstaff_hit",
 "takes": 3,
+"ids": [
+"lopUeBveVYuCwDjffFPq",
+"jZu7gUxPBHMTQP8SfGDE",
+"ohh5gNy7gDxxrW6CZ0Nz"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_hit_2.wav",
@@ -2219,6 +3135,9 @@
 "13_Class_Weapons/radiant_quarterstaff/ultimate": {
 "sound": "sx_radiant_quarterstaff_ultimate",
 "takes": 1,
+"ids": [
+"U0QpH6ayMbYzRhGIbFcs"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_ultimate_1.wav"
 ],
@@ -2227,6 +3146,9 @@
 "13_Class_Weapons/carian_wand/draw": {
 "sound": "sx_carian_wand_draw",
 "takes": 1,
+"ids": [
+"BlKXNYbi5GWaCDtYWQra"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_draw_1.wav"
 ],
@@ -2235,22 +3157,33 @@
 "13_Class_Weapons/carian_wand/sheathe": {
 "sound": "sx_carian_wand_sheathe",
 "takes": 1,
+"ids": [
+"l03RQn2ZoZplH99ue4Xv"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_sheathe_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/carian_wand/idle_loop": {
 "sound": "sx_carian_wand_idle_loop",
 "takes": 1,
+"ids": [
+"mHdpO3tu49KM4NkmgWBt"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/carian_wand/swing": {
 "sound": "sx_carian_wand_swing",
 "takes": 3,
+"ids": [
+"C6wPz9c2YVLdVK5QAz7D",
+"a8UfFmXDHU3AJQYTCZvA",
+"49czbFsMvLI9WPRm9lnB"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_swing_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_swing_2.wav",
@@ -2261,6 +3194,10 @@
 "13_Class_Weapons/carian_wand/heavy": {
 "sound": "sx_carian_wand_heavy",
 "takes": 2,
+"ids": [
+"93bwoBzJWbfMKIRStJbz",
+"uELztcbZVjoHs6JvMaqe"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_heavy_2.wav"
@@ -2270,6 +3207,11 @@
 "13_Class_Weapons/carian_wand/hit": {
 "sound": "sx_carian_wand_hit",
 "takes": 3,
+"ids": [
+"NQ1Xo6qhA5qkKCTZpHkH",
+"2NmmF0aQDe4cFmxPvk83",
+"H3lRlt5CkMnCpViRUIoU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_hit_2.wav",
@@ -2280,6 +3222,9 @@
 "13_Class_Weapons/carian_wand/ultimate": {
 "sound": "sx_carian_wand_ultimate",
 "takes": 1,
+"ids": [
+"JZpQvtJSwcLymlCgRjs6"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_ultimate_1.wav"
 ],
@@ -2288,6 +3233,9 @@
 "13_Class_Weapons/shadowflame_scythe/draw": {
 "sound": "sx_shadowflame_scythe_draw",
 "takes": 1,
+"ids": [
+"jdNOPOBOew5ydRDahFva"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_draw_1.wav"
 ],
@@ -2296,22 +3244,33 @@
 "13_Class_Weapons/shadowflame_scythe/sheathe": {
 "sound": "sx_shadowflame_scythe_sheathe",
 "takes": 1,
+"ids": [
+"GU7l2PRDkND1gzAvIbtE"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_sheathe_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/shadowflame_scythe/idle_loop": {
 "sound": "sx_shadowflame_scythe_idle_loop",
 "takes": 1,
+"ids": [
+"Bu2BTdsQIhfC0jQHLNxH"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/shadowflame_scythe/swing": {
 "sound": "sx_shadowflame_scythe_swing",
 "takes": 3,
+"ids": [
+"daWQyfhcF7fZPEX5Z0zg",
+"3CBUKFMkwGEN5s2NPc4w",
+"v7e9EfBJAlANy4LpcOcf"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_swing_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_swing_2.wav",
@@ -2322,6 +3281,10 @@
 "13_Class_Weapons/shadowflame_scythe/heavy": {
 "sound": "sx_shadowflame_scythe_heavy",
 "takes": 2,
+"ids": [
+"bMFOvK3J7c0g8YMod0jb",
+"VOskdtqStvTpAs5MhDnm"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_heavy_2.wav"
@@ -2331,6 +3294,11 @@
 "13_Class_Weapons/shadowflame_scythe/hit": {
 "sound": "sx_shadowflame_scythe_hit",
 "takes": 3,
+"ids": [
+"BE46KsLgpj6kyYhetYsb",
+"k3AjGzzaaJG3Bd39nvZG",
+"JZJlKkbbxUDdpp4FFBVc"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_hit_2.wav",
@@ -2341,6 +3309,9 @@
 "13_Class_Weapons/shadowflame_scythe/ultimate": {
 "sound": "sx_shadowflame_scythe_ultimate",
 "takes": 1,
+"ids": [
+"SNsOWeYxbEZEHGhDazuU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_ultimate_1.wav"
 ],
@@ -2349,6 +3320,9 @@
 "13_Class_Weapons/spellbound_rapier/draw": {
 "sound": "sx_spellbound_rapier_draw",
 "takes": 1,
+"ids": [
+"hnHJ63VUZoL4ANl5QdFD"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_draw_1.wav"
 ],
@@ -2357,22 +3331,33 @@
 "13_Class_Weapons/spellbound_rapier/sheathe": {
 "sound": "sx_spellbound_rapier_sheathe",
 "takes": 1,
+"ids": [
+"VuBN2OHGke3ThEDZn9yf"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_sheathe_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/spellbound_rapier/idle_loop": {
 "sound": "sx_spellbound_rapier_idle_loop",
 "takes": 1,
+"ids": [
+"JduH4jJJiDAs42vGQnJk"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "13_Class_Weapons/spellbound_rapier/swing": {
 "sound": "sx_spellbound_rapier_swing",
 "takes": 3,
+"ids": [
+"mrCOcCJ76Jjw1m4dyc8n",
+"5Uh25d1YtPlcgYzSeho6",
+"0VVOnzhOxwRG8zW6QE9w"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_swing_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_swing_2.wav",
@@ -2383,6 +3368,10 @@
 "13_Class_Weapons/spellbound_rapier/heavy": {
 "sound": "sx_spellbound_rapier_heavy",
 "takes": 2,
+"ids": [
+"Vm8oM3pQtnE4XyVqdOUi",
+"bs88SJnUWjsqSvyOaZKQ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_heavy_2.wav"
@@ -2392,6 +3381,11 @@
 "13_Class_Weapons/spellbound_rapier/hit": {
 "sound": "sx_spellbound_rapier_hit",
 "takes": 3,
+"ids": [
+"l7YlFsyPuoyrmwMA482t",
+"UtNPizSGC1LeAjtf0LIJ",
+"GPha82FkgRnoIiEJdDjl"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_hit_2.wav",
@@ -2402,6 +3396,9 @@
 "13_Class_Weapons/spellbound_rapier/ultimate": {
 "sound": "sx_spellbound_rapier_ultimate",
 "takes": 1,
+"ids": [
+"Z7ZNYIMeACRyKfSznUZD"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_ultimate_1.wav"
 ],
@@ -2410,6 +3407,9 @@
 "14_Class_Spells/fire_line/cast": {
 "sound": "sx_fire_line_cast",
 "takes": 1,
+"ids": [
+"uUTrLRzio97hK6AAaPEA"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\fire_line_cast_1.wav"
 ],
@@ -2418,6 +3418,9 @@
 "14_Class_Spells/fire_line/land": {
 "sound": "sx_fire_line_land",
 "takes": 1,
+"ids": [
+"k6eZgiHpIbXISIrzDcq2"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\fire_line_land_1.wav"
 ],
@@ -2426,6 +3429,9 @@
 "14_Class_Spells/frost_line/cast": {
 "sound": "sx_frost_line_cast",
 "takes": 1,
+"ids": [
+"hNIPRyi1KtTjA8tGkwYU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\frost_line_cast_1.wav"
 ],
@@ -2434,6 +3440,9 @@
 "14_Class_Spells/frost_line/land": {
 "sound": "sx_frost_line_land",
 "takes": 1,
+"ids": [
+"qO0cyo0iKKJZ4li3Heyd"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\frost_line_land_1.wav"
 ],
@@ -2442,6 +3451,9 @@
 "14_Class_Spells/shock_line/cast": {
 "sound": "sx_shock_line_cast",
 "takes": 1,
+"ids": [
+"gPqTXZxCG6QPOWq8PwMi"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\shock_line_cast_1.wav"
 ],
@@ -2450,6 +3462,9 @@
 "14_Class_Spells/shock_line/land": {
 "sound": "sx_shock_line_land",
 "takes": 1,
+"ids": [
+"gDvQbOH5qpnOyWZQiihj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\shock_line_land_1.wav"
 ],
@@ -2458,6 +3473,9 @@
 "14_Class_Spells/sun_line/cast": {
 "sound": "sx_sun_line_cast",
 "takes": 1,
+"ids": [
+"ftJsw0Ez6c2RdcXYAZ14"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\sun_line_cast_1.wav"
 ],
@@ -2466,6 +3484,9 @@
 "14_Class_Spells/sun_line/land": {
 "sound": "sx_sun_line_land",
 "takes": 1,
+"ids": [
+"7oTl9rEQ7hDNy1ogob9J"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\sun_line_land_1.wav"
 ],
@@ -2474,6 +3495,9 @@
 "14_Class_Spells/arcane_line/cast": {
 "sound": "sx_arcane_line_cast",
 "takes": 1,
+"ids": [
+"7Spf3HeTz1XsUepkgx5n"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\arcane_line_cast_1.wav"
 ],
@@ -2482,6 +3506,9 @@
 "14_Class_Spells/arcane_line/land": {
 "sound": "sx_arcane_line_land",
 "takes": 1,
+"ids": [
+"OKbCCks4QDRc2ewwGW2H"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\arcane_line_land_1.wav"
 ],
@@ -2490,6 +3517,9 @@
 "14_Class_Spells/walls_line/cast": {
 "sound": "sx_walls_line_cast",
 "takes": 1,
+"ids": [
+"5uf6BWybeK4rfwIUDt0S"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\walls_line_cast_1.wav"
 ],
@@ -2498,6 +3528,9 @@
 "14_Class_Spells/walls_line/land": {
 "sound": "sx_walls_line_land",
 "takes": 1,
+"ids": [
+"0xtJ5BKpuQZiQWNKQScM"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\walls_line_land_1.wav"
 ],
@@ -2506,6 +3539,9 @@
 "14_Class_Spells/storms_line/cast": {
 "sound": "sx_storms_line_cast",
 "takes": 1,
+"ids": [
+"G723kstw7zP6aqEJUPTj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\storms_line_cast_1.wav"
 ],
@@ -2514,6 +3550,9 @@
 "14_Class_Spells/storms_line/land": {
 "sound": "sx_storms_line_land",
 "takes": 1,
+"ids": [
+"F0lOuQBCIRVnsJ138zYn"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\storms_line_land_1.wav"
 ],
@@ -2522,6 +3561,9 @@
 "14_Class_Spells/touch_spells/cast": {
 "sound": "sx_touch_spells_cast",
 "takes": 1,
+"ids": [
+"EGiKKyuTAWbhDL2f19JI"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\touch_spells_cast_1.wav"
 ],
@@ -2530,6 +3572,9 @@
 "14_Class_Spells/touch_spells/land": {
 "sound": "sx_touch_spells_land",
 "takes": 1,
+"ids": [
+"oP6rfCqQBxhKjmQjQsQs"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\14_Class_Spells\\touch_spells_land_1.wav"
 ],
@@ -2538,6 +3583,9 @@
 "15_Summons/summon_beasts": {
 "sound": "sx_summon_beasts",
 "takes": 1,
+"ids": [
+"aWGNnpt6gHj3rpdNxL7Q"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_beasts_1.wav"
 ],
@@ -2546,6 +3594,9 @@
 "15_Summons/summon_dead": {
 "sound": "sx_summon_dead",
 "takes": 1,
+"ids": [
+"aN4rGyFtBQRigHrOGKVL"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_dead_1.wav"
 ],
@@ -2554,6 +3605,9 @@
 "15_Summons/summon_daedra": {
 "sound": "sx_summon_daedra",
 "takes": 1,
+"ids": [
+"WcS1Doxa9cQiTK1O90Ya"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_daedra_1.wav"
 ],
@@ -2562,6 +3616,9 @@
 "15_Summons/summon_dwemer": {
 "sound": "sx_summon_dwemer",
 "takes": 1,
+"ids": [
+"qXShnWPJLMJSmIHWGcOj"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_dwemer_1.wav"
 ],
@@ -2570,6 +3627,9 @@
 "15_Summons/summon_wild": {
 "sound": "sx_summon_wild",
 "takes": 1,
+"ids": [
+"3xAikHYRL9pajJrH0gX1"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_wild_1.wav"
 ],
@@ -2578,6 +3638,9 @@
 "15_Summons/summon_atronachs": {
 "sound": "sx_summon_atronachs",
 "takes": 1,
+"ids": [
+"5Zbi7KVTq6DvwvCCGrm1"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_atronachs_1.wav"
 ],
@@ -2586,6 +3649,9 @@
 "15_Summons/summon_ash": {
 "sound": "sx_summon_ash",
 "takes": 1,
+"ids": [
+"pAhEdrKgnvbkSEiyc2Ez"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_ash_1.wav"
 ],
@@ -2594,6 +3660,9 @@
 "15_Summons/summon_sabrecat": {
 "sound": "sx_summon_sabrecat",
 "takes": 1,
+"ids": [
+"AyTpI4e05E9iweBgTwUV"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_sabrecat_1.wav"
 ],
@@ -2602,6 +3671,9 @@
 "15_Summons/summon_vanish": {
 "sound": "sx_summon_vanish",
 "takes": 1,
+"ids": [
+"FWx3k17xiigBybFok3jE"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\15_Summons\\summon_vanish_1.wav"
 ],
@@ -2610,6 +3682,10 @@
 "16_Flasks/flask_draw": {
 "sound": "alch_draw",
 "takes": 2,
+"ids": [
+"iFZ0EZmgna7ZhosY9aZd",
+"3nd7LXDfIFhbrkZ1lzb3"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\flask_draw_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\flask_draw_2.wav"
@@ -2619,6 +3695,10 @@
 "16_Flasks/flask_uncork": {
 "sound": "alch_uncork",
 "takes": 2,
+"ids": [
+"Akf7cCnuKumPMBm8ZCLV",
+"lUEdgIIoGXgj5nUHqYLZ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\flask_uncork_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\flask_uncork_2.wav"
@@ -2628,6 +3708,10 @@
 "16_Flasks/flask_throw": {
 "sound": "alch_throw",
 "takes": 2,
+"ids": [
+"B0sdu3JVjRRnrtuufNGr",
+"7jOXNSBICJAIM1kyPibd"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\flask_throw_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\flask_throw_2.wav"
@@ -2637,6 +3721,11 @@
 "16_Flasks/fire_break": {
 "sound": "sx_fire_break",
 "takes": 3,
+"ids": [
+"jujqq0W6Vd8QAbQBl2Dc",
+"iX6wBN7ADxw1iMPIc5sp",
+"JucNoTenYP3z6Jm5WGp7"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\fire_break_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\fire_break_2.wav",
@@ -2647,6 +3736,11 @@
 "16_Flasks/frost_break": {
 "sound": "sx_frost_break",
 "takes": 3,
+"ids": [
+"RepSBYR44Y1101L71Z1g",
+"UYrfRlXQ677nLI0GKuJf",
+"b2riqVL2gXtk0fPhlRuu"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\frost_break_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\frost_break_2.wav",
@@ -2657,6 +3751,11 @@
 "16_Flasks/shock_break": {
 "sound": "sx_shock_break",
 "takes": 3,
+"ids": [
+"yTSKyNXT9hyGBGGRRiie",
+"NgTAMahm02kTkMfHSocw",
+"5jyi1VRCANfuCpRnBZKQ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\shock_break_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\shock_break_2.wav",
@@ -2667,6 +3766,11 @@
 "16_Flasks/acid_break": {
 "sound": "sx_acid_break",
 "takes": 3,
+"ids": [
+"wrnLGnnUm4zUtdovCKBX",
+"sk1QRT4r0wCyUcIDyiGk",
+"W6YgVoASdWP5EiccV3yb"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\acid_break_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\acid_break_2.wav",
@@ -2677,6 +3781,11 @@
 "16_Flasks/holy_break": {
 "sound": "sx_holy_break",
 "takes": 3,
+"ids": [
+"sBk5LvC0yHQwPnsJU2qr",
+"fveGJ00m6RxssdB7WSc5",
+"gQNS87iRlDYSfKhJpxK8"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\holy_break_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\holy_break_2.wav",
@@ -2687,6 +3796,11 @@
 "16_Flasks/voidglass_break": {
 "sound": "sx_voidglass_break",
 "takes": 3,
+"ids": [
+"kHmSWYyJ6t4oGv2wULWR",
+"R1s9hghmaSjpeEw6tFAs",
+"sqxXrk2LAmHhFSpQTb9k"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\voidglass_break_1.wav",
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\voidglass_break_2.wav",
@@ -2697,6 +3811,9 @@
 "16_Flasks/tier_firestorm": {
 "sound": "sx_tier_firestorm",
 "takes": 1,
+"ids": [
+"RBCFwk07FvHHL8TKyT4X"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\tier_firestorm_1.wav"
 ],
@@ -2705,6 +3822,9 @@
 "16_Flasks/tier_frostnova": {
 "sound": "sx_tier_frostnova",
 "takes": 1,
+"ids": [
+"0RlzAglIJeSpFCrjAOLc"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\tier_frostnova_1.wav"
 ],
@@ -2713,6 +3833,9 @@
 "16_Flasks/tier_lightningstrike": {
 "sound": "sx_tier_lightningstrike",
 "takes": 1,
+"ids": [
+"OXvQTvaY97hr9PANGiGn"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\tier_lightningstrike_1.wav"
 ],
@@ -2721,6 +3844,9 @@
 "16_Flasks/tier_manavoid": {
 "sound": "sx_tier_manavoid",
 "takes": 1,
+"ids": [
+"tkDSL9rpb3dhC8YsjMmP"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\tier_manavoid_1.wav"
 ],
@@ -2729,6 +3855,9 @@
 "16_Flasks/tier_lunartide": {
 "sound": "sx_tier_lunartide",
 "takes": 1,
+"ids": [
+"t1OrHyXXl0Azy1sN6PYA"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\16_Flasks\\tier_lunartide_1.wav"
 ],
@@ -2737,6 +3866,9 @@
 "17_Wonder_Weapons/soulcaller/draw": {
 "sound": "sx_soulcaller_draw",
 "takes": 1,
+"ids": [
+"omxdlDjWNBxsAp5bfbm1"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_draw_1.wav"
 ],
@@ -2745,14 +3877,20 @@
 "17_Wonder_Weapons/soulcaller/idle_loop": {
 "sound": "sx_soulcaller_idle_loop",
 "takes": 1,
+"ids": [
+"vZoHYkFVVAzTkkTsRoPZ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/soulcaller/beam_start": {
 "sound": "sx_soulcaller_beam_start",
 "takes": 1,
+"ids": [
+"WR14xalW4z3H6KtEizxR"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_beam_start_1.wav"
 ],
@@ -2761,6 +3899,9 @@
 "17_Wonder_Weapons/soulcaller/beam_loop": {
 "sound": "sx_soulcaller_beam_loop",
 "takes": 1,
+"ids": [
+"8cTGcoJqcKAI02B1uwI9"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_beam_loop_1.wav"
 ],
@@ -2769,6 +3910,9 @@
 "17_Wonder_Weapons/soulcaller/beam_end": {
 "sound": "sx_soulcaller_beam_end",
 "takes": 1,
+"ids": [
+"Odld4we5jbb9nYXnkLxx"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_beam_end_1.wav"
 ],
@@ -2777,6 +3921,10 @@
 "17_Wonder_Weapons/soulcaller/soul_gain": {
 "sound": "sx_soulcaller_soul_gain",
 "takes": 2,
+"ids": [
+"trdsvjq568KsKrb1dPNR",
+"YxC5gBElEzlPRC8fpZee"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_soul_gain_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_soul_gain_2.wav"
@@ -2786,6 +3934,9 @@
 "17_Wonder_Weapons/soulcaller/chain": {
 "sound": "sx_soulcaller_chain",
 "takes": 1,
+"ids": [
+"zXs71cZDmQZBHRei0fRP"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_chain_1.wav"
 ],
@@ -2794,6 +3945,9 @@
 "17_Wonder_Weapons/soulcaller/sabrecat": {
 "sound": "sx_soulcaller_sabrecat",
 "takes": 1,
+"ids": [
+"qVyFDQrckhaPuBP4vfMX"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\soulcaller_sabrecat_1.wav"
 ],
@@ -2802,6 +3956,9 @@
 "17_Wonder_Weapons/javelin/draw": {
 "sound": "sx_javelin_draw",
 "takes": 1,
+"ids": [
+"dUSuzR9xQXS9Dc8bRybF"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_draw_1.wav"
 ],
@@ -2810,14 +3967,20 @@
 "17_Wonder_Weapons/javelin/idle_loop": {
 "sound": "sx_javelin_idle_loop",
 "takes": 1,
+"ids": [
+"kTJ7NuALJ1NNORWCM6HK"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/javelin/charge_loop": {
 "sound": "sx_javelin_charge_loop",
 "takes": 1,
+"ids": [
+"Fq1PlPjLRZFgXbZokWiH"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_charge_loop_1.wav"
 ],
@@ -2826,6 +3989,10 @@
 "17_Wonder_Weapons/javelin/throw": {
 "sound": "sx_javelin_throw",
 "takes": 2,
+"ids": [
+"7kovp6zHoK3cXnrE3Oou",
+"ZN2SjQjEhYkof741IOwt"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_throw_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_throw_2.wav"
@@ -2835,6 +4002,9 @@
 "17_Wonder_Weapons/javelin/flight_loop": {
 "sound": "sx_javelin_flight_loop",
 "takes": 1,
+"ids": [
+"ipbf6oDE3BqlwZNZIAPx"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_flight_loop_1.wav"
 ],
@@ -2843,6 +4013,10 @@
 "17_Wonder_Weapons/javelin/bounce": {
 "sound": "sx_javelin_bounce",
 "takes": 2,
+"ids": [
+"2LlACRNM7uCY3UuEIXob",
+"5tpYe7VK7lbeL4Lgbzv1"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_bounce_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_bounce_2.wav"
@@ -2852,6 +4026,9 @@
 "17_Wonder_Weapons/javelin/return": {
 "sound": "sx_javelin_return",
 "takes": 1,
+"ids": [
+"IrjuLAk4cJHNOSRiAOF1"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\javelin_return_1.wav"
 ],
@@ -2860,6 +4037,9 @@
 "17_Wonder_Weapons/mutagen/draw": {
 "sound": "sx_mutagen_draw",
 "takes": 1,
+"ids": [
+"YrT2jhnsXaWjkZHCpIIw"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\mutagen_draw_1.wav"
 ],
@@ -2868,14 +4048,22 @@
 "17_Wonder_Weapons/mutagen/idle_loop": {
 "sound": "sx_mutagen_idle_loop",
 "takes": 1,
+"ids": [
+"OTdlEbf5s6oRwA91ByiU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\mutagen_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/mutagen/flask_throw": {
 "sound": "sx_mutagen_flask_throw",
 "takes": 3,
+"ids": [
+"siTWRhgtjBzoJYD4oJhy",
+"mrW3GgWuVUF0pGV9nFgX",
+"SMPRNF4XTY0ONTRDRPWw"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\mutagen_flask_throw_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\mutagen_flask_throw_2.wav",
@@ -2886,6 +4074,9 @@
 "17_Wonder_Weapons/mutagen/cycle": {
 "sound": "sx_mutagen_cycle",
 "takes": 1,
+"ids": [
+"Lf48JISdavwTyXeEzm5j"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\mutagen_cycle_1.wav"
 ],
@@ -2894,6 +4085,9 @@
 "17_Wonder_Weapons/slayer/draw": {
 "sound": "sx_slayer_draw",
 "takes": 1,
+"ids": [
+"yJmlSaXZceFwWdPCemjh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\slayer_draw_1.wav"
 ],
@@ -2902,14 +4096,21 @@
 "17_Wonder_Weapons/slayer/idle_loop": {
 "sound": "sx_slayer_idle_loop",
 "takes": 1,
+"ids": [
+"SHVn0XPJHHlIYbGTiyGS"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\slayer_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/slayer/fireball": {
 "sound": "sx_slayer_fireball",
 "takes": 2,
+"ids": [
+"uYz1G3HG0xKE8dx4kPKY",
+"fkttdc3RVRiHt8BMW5xo"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\slayer_fireball_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\slayer_fireball_2.wav"
@@ -2919,6 +4120,9 @@
 "17_Wonder_Weapons/slayer/heavy_loop": {
 "sound": "sx_slayer_heavy_loop",
 "takes": 1,
+"ids": [
+"pMfcODWi3Fes9rbgHSSh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\slayer_heavy_loop_1.wav"
 ],
@@ -2927,6 +4131,9 @@
 "17_Wonder_Weapons/slayer/dragon_hit": {
 "sound": "sx_slayer_dragon_hit",
 "takes": 1,
+"ids": [
+"CFX5BF4g6y5bAFvjpkI5"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\slayer_dragon_hit_1.wav"
 ],
@@ -2935,6 +4142,9 @@
 "17_Wonder_Weapons/bane/draw": {
 "sound": "sx_bane_draw",
 "takes": 1,
+"ids": [
+"9znRbKlH1jwSxyWelpC3"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_draw_1.wav"
 ],
@@ -2943,14 +4153,21 @@
 "17_Wonder_Weapons/bane/idle_loop": {
 "sound": "sx_bane_idle_loop",
 "takes": 1,
+"ids": [
+"MvstRZhtYakOLteKcgyO"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_idle_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "17_Wonder_Weapons/bane/ash_pull": {
 "sound": "sx_bane_ash_pull",
 "takes": 2,
+"ids": [
+"V4J2jCmEgOpkJ0kDFvNS",
+"vLsWBNHbKI6Wx6gfzHT9"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_ash_pull_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_ash_pull_2.wav"
@@ -2960,6 +4177,10 @@
 "17_Wonder_Weapons/bane/ash_pop": {
 "sound": "sx_bane_ash_pop",
 "takes": 2,
+"ids": [
+"bqsty1Dz0cpMmTtrnm3G",
+"EcVrqyVe1kWcE4hw7i62"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_ash_pop_1.wav",
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_ash_pop_2.wav"
@@ -2969,6 +4190,9 @@
 "17_Wonder_Weapons/bane/pillar": {
 "sound": "sx_bane_pillar",
 "takes": 1,
+"ids": [
+"ny4eXI0aGWhtiLi4JtXI"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\17_Wonder_Weapons\\bane_pillar_1.wav"
 ],
@@ -2977,6 +4201,11 @@
 "18_Dragon_Priest_Relics/keyhammer/hit": {
 "sound": "sx_keyhammer_hit",
 "takes": 3,
+"ids": [
+"q4OpRhpn3Lyc1ELWAUPw",
+"92JkpQNuQV1MtzeTTybX",
+"0MaDE91q8G4xZAATTOXw"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\keyhammer_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\keyhammer_hit_2.wav",
@@ -2987,6 +4216,10 @@
 "18_Dragon_Priest_Relics/keyhammer/heavy": {
 "sound": "sx_keyhammer_heavy",
 "takes": 2,
+"ids": [
+"gPeTBcacLcvAMmTCnomt",
+"WPSZ5dmcurn7Jfn7NAJT"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\keyhammer_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\keyhammer_heavy_2.wav"
@@ -2996,6 +4229,11 @@
 "18_Dragon_Priest_Relics/mistblade/hit": {
 "sound": "sx_mistblade_hit",
 "takes": 3,
+"ids": [
+"PnNAJ3ctDVGajXZyREFY",
+"FGXlMsYmaA0KoRPlLTVd",
+"krxguBzS6XYFvCiBtj8m"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\mistblade_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\mistblade_hit_2.wav",
@@ -3006,6 +4244,10 @@
 "18_Dragon_Priest_Relics/mistblade/heavy": {
 "sound": "sx_mistblade_heavy",
 "takes": 2,
+"ids": [
+"iHR2mqRilYwORuKtzH3r",
+"QEViifrblK2dXylI4Eli"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\mistblade_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\mistblade_heavy_2.wav"
@@ -3015,6 +4257,11 @@
 "18_Dragon_Priest_Relics/windcutter/hit": {
 "sound": "sx_windcutter_hit",
 "takes": 3,
+"ids": [
+"S3i9tEnZxmpEwK99cEgA",
+"ISj16hVtsXeg9U66DDom",
+"JY1sARmcCNLdCOBHj1DU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\windcutter_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\windcutter_hit_2.wav",
@@ -3025,6 +4272,9 @@
 "18_Dragon_Priest_Relics/windcutter/heavy": {
 "sound": "sx_windcutter_heavy",
 "takes": 1,
+"ids": [
+"az3Mi0l4UjYveAmcVWQW"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\windcutter_heavy_1.wav"
 ],
@@ -3033,6 +4283,11 @@
 "18_Dragon_Priest_Relics/glacier/hit": {
 "sound": "sx_glacier_hit",
 "takes": 3,
+"ids": [
+"JwUSV3e34MS77KxCevWT",
+"lbr7k6grYeAR7sFaoHA2",
+"AYDH3uZg23jyf5bp4rVB"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\glacier_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\glacier_hit_2.wav",
@@ -3043,6 +4298,10 @@
 "18_Dragon_Priest_Relics/glacier/heavy": {
 "sound": "sx_glacier_heavy",
 "takes": 2,
+"ids": [
+"GHOaueTz6zSoZ6C6nQo2",
+"kRpTQRYpNGppGLKC6iNd"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\glacier_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\glacier_heavy_2.wav"
@@ -3052,6 +4311,11 @@
 "18_Dragon_Priest_Relics/stormblade/hit": {
 "sound": "sx_stormblade_hit",
 "takes": 3,
+"ids": [
+"QVavkNNdaAi2kxLgtMDJ",
+"nNubAT6OXm0DOQGRitmi",
+"hV5EJQhLFFxY2BlnzzQT"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\stormblade_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\stormblade_hit_2.wav",
@@ -3062,6 +4326,10 @@
 "18_Dragon_Priest_Relics/stormblade/heavy": {
 "sound": "sx_stormblade_heavy",
 "takes": 2,
+"ids": [
+"AOSXShmiMFKEEWvu3pTh",
+"y6pukmEj4cY1WaTqNQAx"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\stormblade_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\stormblade_heavy_2.wav"
@@ -3071,6 +4339,11 @@
 "18_Dragon_Priest_Relics/sacrifice/hit": {
 "sound": "sx_sacrifice_hit",
 "takes": 3,
+"ids": [
+"UlEsJ0zbGere4a6YtwBd",
+"h0PljD1n8HDx98wlL35R",
+"KXT0XqvDannd9sByECSS"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\sacrifice_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\sacrifice_hit_2.wav",
@@ -3081,6 +4354,10 @@
 "18_Dragon_Priest_Relics/sacrifice/heavy": {
 "sound": "sx_sacrifice_heavy",
 "takes": 2,
+"ids": [
+"uI9YIEIpW6cCGjKmvT3U",
+"SMOxCwbPXM2sZZndO18v"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\sacrifice_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\sacrifice_heavy_2.wav"
@@ -3090,6 +4367,11 @@
 "18_Dragon_Priest_Relics/griefblade/hit": {
 "sound": "sx_griefblade_hit",
 "takes": 3,
+"ids": [
+"KZ8vAMolQOM9hH412LxZ",
+"9HNlbPERuQteNzRBFxeE",
+"iyRvc4bHeEWIEgNWm5bh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\griefblade_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\griefblade_hit_2.wav",
@@ -3100,6 +4382,10 @@
 "18_Dragon_Priest_Relics/griefblade/heavy": {
 "sound": "sx_griefblade_heavy",
 "takes": 2,
+"ids": [
+"a0zXwizYPwUj9dncl2s0",
+"Iwbo6DOXawKMLvQUXxQh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\griefblade_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\griefblade_heavy_2.wav"
@@ -3109,6 +4395,11 @@
 "18_Dragon_Priest_Relics/sealbreaker/hit": {
 "sound": "sx_sealbreaker_hit",
 "takes": 3,
+"ids": [
+"KZ9mPNhfcTCqu9Q4O2Cw",
+"oKBGDUmDo5OLIFa9DscG",
+"IwlRSo6GEgua2U27D1Nt"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\sealbreaker_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\sealbreaker_hit_2.wav",
@@ -3119,6 +4410,10 @@
 "18_Dragon_Priest_Relics/sealbreaker/heavy": {
 "sound": "sx_sealbreaker_heavy",
 "takes": 2,
+"ids": [
+"qYsYLPZh7ZzvA8SiF2nX",
+"ivPeQGrN0HNz5VSAc9wi"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\sealbreaker_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\sealbreaker_heavy_2.wav"
@@ -3128,6 +4423,11 @@
 "18_Dragon_Priest_Relics/nightcaller/hit": {
 "sound": "sx_nightcaller_hit",
 "takes": 3,
+"ids": [
+"kyXyRbE4Ndkz0KMZPYTT",
+"6LpPUfE6xeN0gUiUXYOy",
+"rL47az3LAtFM9KlZj3ni"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\nightcaller_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\nightcaller_hit_2.wav",
@@ -3138,6 +4438,10 @@
 "18_Dragon_Priest_Relics/nightcaller/heavy": {
 "sound": "sx_nightcaller_heavy",
 "takes": 2,
+"ids": [
+"mkJDDZVq8NQc5zUMtDjk",
+"vNYPQu2j8TUmPxp01po7"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\nightcaller_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\nightcaller_heavy_2.wav"
@@ -3147,6 +4451,11 @@
 "18_Dragon_Priest_Relics/arcanemaul/hit": {
 "sound": "sx_arcanemaul_hit",
 "takes": 3,
+"ids": [
+"kRRyOs6QltjYisq5tpep",
+"0lt6iLty1vQ5qqcFcM0x",
+"pkDj4ihllsUmJZDomyZh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\arcanemaul_hit_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\arcanemaul_hit_2.wav",
@@ -3157,6 +4466,10 @@
 "18_Dragon_Priest_Relics/arcanemaul/heavy": {
 "sound": "sx_arcanemaul_heavy",
 "takes": 2,
+"ids": [
+"6g9TXik2skqAM03YwoXj",
+"tZbhedaUswzTBGaujjP6"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\arcanemaul_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\18_Dragon_Priest_Relics\\arcanemaul_heavy_2.wav"
@@ -3166,6 +4479,9 @@
 "19_Tablet_Weapons/gravebell/toll": {
 "sound": "sx_gravebell_toll",
 "takes": 1,
+"ids": [
+"EOWIo9Lw7BQEEqV5x8XI"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gravebell_toll_1.wav"
 ],
@@ -3174,6 +4490,10 @@
 "19_Tablet_Weapons/wyrmspine/pierce": {
 "sound": "sx_wyrmspine_pierce",
 "takes": 2,
+"ids": [
+"VdfzkHf9r66KURlyR4z9",
+"WND7OdTsNrwmSTks93UD"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\wyrmspine_pierce_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\wyrmspine_pierce_2.wav"
@@ -3183,6 +4503,10 @@
 "19_Tablet_Weapons/wyrmspine/heavy": {
 "sound": "sx_wyrmspine_heavy",
 "takes": 2,
+"ids": [
+"srQtkX07DFdi73UoX9Ka",
+"MgWLhDiv6iO9jOGP63Ap"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\wyrmspine_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\wyrmspine_heavy_2.wav"
@@ -3192,6 +4516,10 @@
 "19_Tablet_Weapons/rimewick/freeze": {
 "sound": "sx_rimewick_freeze",
 "takes": 2,
+"ids": [
+"kUeajXiVlzCDcMtFugFL",
+"UjLi0UFaAkFpOeXPcB0G"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\rimewick_freeze_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\rimewick_freeze_2.wav"
@@ -3201,6 +4529,9 @@
 "19_Tablet_Weapons/rimewick/blizzard_loop": {
 "sound": "sx_rimewick_blizzard_loop",
 "takes": 1,
+"ids": [
+"pL4UJionnG8XwegxCmjU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\rimewick_blizzard_loop_1.wav"
 ],
@@ -3209,6 +4540,10 @@
 "19_Tablet_Weapons/eclipse/frost_sun": {
 "sound": "sx_eclipse_frost_sun",
 "takes": 2,
+"ids": [
+"IuqJTrb2Bd3y6odFOY4L",
+"HjKj3bXi1UJEqwDE4KOX"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eclipse_frost_sun_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eclipse_frost_sun_2.wav"
@@ -3218,6 +4553,10 @@
 "19_Tablet_Weapons/eclipse/heavy": {
 "sound": "sx_eclipse_heavy",
 "takes": 2,
+"ids": [
+"OVfrk8TIztwOiWDIJuFS",
+"ae5GSnF8AzhvgLRb1fIl"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eclipse_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eclipse_heavy_2.wav"
@@ -3227,6 +4566,9 @@
 "19_Tablet_Weapons/frostmourn/slow": {
 "sound": "sx_frostmourn_slow",
 "takes": 1,
+"ids": [
+"fUF5oCwX5QbDQ5sV5LMK"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\frostmourn_slow_1.wav"
 ],
@@ -3235,6 +4577,10 @@
 "19_Tablet_Weapons/frostmourn/heavy": {
 "sound": "sx_frostmourn_heavy",
 "takes": 2,
+"ids": [
+"X6XcJ1gN8n9zuAtrtfuV",
+"jqw0HE28vnEDeUmyub2g"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\frostmourn_heavy_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\frostmourn_heavy_2.wav"
@@ -3244,6 +4590,10 @@
 "19_Tablet_Weapons/voiceofmountain/stagger": {
 "sound": "sx_voiceofmountain_stagger",
 "takes": 2,
+"ids": [
+"rJVM7mqDhD2IPdgxVjSH",
+"tDK8Abwj6oYCrKQq1uGw"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_stagger_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_stagger_2.wav"
@@ -3253,6 +4603,10 @@
 "19_Tablet_Weapons/voiceofmountain/fus": {
 "sound": "sx_voiceofmountain_fus",
 "takes": 2,
+"ids": [
+"jyRFXbWJJtDiQoJlNKit",
+"YNr7O7GYotXxapuvJ2EU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_fus_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_fus_2.wav"
@@ -3262,6 +4616,10 @@
 "19_Tablet_Weapons/voiceofmountain/fusrodah": {
 "sound": "sx_voiceofmountain_fusrodah",
 "takes": 2,
+"ids": [
+"FLXjzgaqgbNXbkGaRelM",
+"xgxn7DTP0Z6qtXyQZlCC"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_fusrodah_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\voiceofmountain_fusrodah_2.wav"
@@ -3271,6 +4629,10 @@
 "19_Tablet_Weapons/soulrender/trap": {
 "sound": "sx_soulrender_trap",
 "takes": 2,
+"ids": [
+"3suSGiyWQe5xOynGG7ZC",
+"Kk3taqSYpVgVbsCfgyjk"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_trap_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_trap_2.wav"
@@ -3280,6 +4642,9 @@
 "19_Tablet_Weapons/soulrender/full_loop": {
 "sound": "sx_soulrender_full_loop",
 "takes": 1,
+"ids": [
+"L1YEHyoexmUsniGKBU2z"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_full_loop_1.wav"
 ],
@@ -3288,6 +4653,10 @@
 "19_Tablet_Weapons/soulrender/storm": {
 "sound": "sx_soulrender_storm",
 "takes": 2,
+"ids": [
+"Cus5xBd6TGusRaqLvvbi",
+"BRBaIeW8U6Wx4b0z6mpU"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_storm_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\soulrender_storm_2.wav"
@@ -3297,6 +4666,10 @@
 "19_Tablet_Weapons/chaurusfang/spray": {
 "sound": "sx_chaurusfang_spray",
 "takes": 2,
+"ids": [
+"TnIskXB6rWv5PdFWinGx",
+"y0GIqmKXInhncMOblOjD"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\chaurusfang_spray_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\chaurusfang_spray_2.wav"
@@ -3306,6 +4679,10 @@
 "19_Tablet_Weapons/chaurusfang/acidburst": {
 "sound": "sx_chaurusfang_acidburst",
 "takes": 2,
+"ids": [
+"dJXOk9RZVakPdtUh0XDC",
+"6XjidF9d0l4LJNmFjK1Y"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\chaurusfang_acidburst_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\chaurusfang_acidburst_2.wav"
@@ -3315,6 +4692,10 @@
 "19_Tablet_Weapons/maceofbound/brand": {
 "sound": "sx_maceofbound_brand",
 "takes": 2,
+"ids": [
+"AJ9BNzNAqLg6Kd5o5E75",
+"wggNydLZmIF6DjYNbcKq"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\maceofbound_brand_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\maceofbound_brand_2.wav"
@@ -3324,6 +4705,10 @@
 "19_Tablet_Weapons/maceofbound/burst": {
 "sound": "sx_maceofbound_burst",
 "takes": 2,
+"ids": [
+"3D3ZgRViZ19SpYEAy1vA",
+"0I1mTnrPBJwVQXv1MhM2"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\maceofbound_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\maceofbound_burst_2.wav"
@@ -3333,6 +4718,10 @@
 "19_Tablet_Weapons/gianttoe/launch": {
 "sound": "sx_gianttoe_launch",
 "takes": 2,
+"ids": [
+"ZdhwDgG73CuyTrHIjZIK",
+"TIJCgYn61tggrpqv9sJK"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gianttoe_launch_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gianttoe_launch_2.wav"
@@ -3342,6 +4731,10 @@
 "19_Tablet_Weapons/gianttoe/stomp": {
 "sound": "sx_gianttoe_stomp",
 "takes": 2,
+"ids": [
+"E9sZ2azuYjdo9Vygpdyb",
+"9nCZ0TalzHe4k1rQYyRc"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gianttoe_stomp_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\gianttoe_stomp_2.wav"
@@ -3351,6 +4744,10 @@
 "19_Tablet_Weapons/sweetroll/throw": {
 "sound": "sx_sweetroll_throw",
 "takes": 2,
+"ids": [
+"aPwa1vefy3zPiZ2JbbRV",
+"N4ymAsZENXO7cu7iJuPB"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_throw_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_throw_2.wav"
@@ -3360,6 +4757,9 @@
 "19_Tablet_Weapons/sweetroll/song_loop": {
 "sound": "sx_sweetroll_song_loop",
 "takes": 1,
+"ids": [
+"XqOxF8e5Zia3EwAne7Rr"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_song_loop_1.wav"
 ],
@@ -3368,6 +4768,9 @@
 "19_Tablet_Weapons/sweetroll/fuse_loop": {
 "sound": "sx_sweetroll_fuse_loop",
 "takes": 1,
+"ids": [
+"Bj5Q24VDQFz0lmyXjPIM"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_fuse_loop_1.wav"
 ],
@@ -3376,6 +4779,10 @@
 "19_Tablet_Weapons/sweetroll/boom": {
 "sound": "sx_sweetroll_boom",
 "takes": 2,
+"ids": [
+"nJgKHRm3g7RNIGljADDX",
+"fj6Fms52nzMaevKTxFxW"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_boom_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\sweetroll_boom_2.wav"
@@ -3385,6 +4792,10 @@
 "19_Tablet_Weapons/apocrypha/lash": {
 "sound": "sx_apocrypha_lash",
 "takes": 2,
+"ids": [
+"DPYeJzFDq3gRTCBaPhrQ",
+"z8v2tylaMlSlDmZGF8qQ"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_lash_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_lash_2.wav"
@@ -3394,6 +4805,10 @@
 "19_Tablet_Weapons/apocrypha/ring": {
 "sound": "sx_apocrypha_ring",
 "takes": 2,
+"ids": [
+"Fu27SCBUJ55anqZQ7915",
+"jSrEYO5cLVL8RVa01Xs8"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_ring_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_ring_2.wav"
@@ -3403,6 +4818,9 @@
 "19_Tablet_Weapons/apocrypha/squirm_loop": {
 "sound": "sx_apocrypha_squirm_loop",
 "takes": 1,
+"ids": [
+"IIPolkTx5lXH4rFyjAMa"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_squirm_loop_1.wav"
 ],
@@ -3411,6 +4829,9 @@
 "19_Tablet_Weapons/apocrypha/whisper": {
 "sound": "sx_apocrypha_whisper",
 "takes": 1,
+"ids": [
+"9SfoRYG5VAtBs9wj3sOv"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\apocrypha_whisper_1.wav"
 ],
@@ -3419,6 +4840,10 @@
 "19_Tablet_Weapons/eggsac/splat": {
 "sound": "sx_eggsac_splat",
 "takes": 2,
+"ids": [
+"2pzK7hO6kVO8TJKHoQxo",
+"eu885qnSl8ziq3pHBuEu"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eggsac_splat_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eggsac_splat_2.wav"
@@ -3428,6 +4853,10 @@
 "19_Tablet_Weapons/eggsac/spiderlings": {
 "sound": "sx_eggsac_spiderlings",
 "takes": 2,
+"ids": [
+"1dAagojpsXfmtivC1BVq",
+"VA9cMLDI8VzvwLhMmI04"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eggsac_spiderlings_1.wav",
 "fx\\CurseOfAlduin\\v2\\19_Tablet_Weapons\\eggsac_spiderlings_2.wav"
@@ -3437,6 +4866,9 @@
 "20_Shouts/tiny_terrors": {
 "sound": "sx_tiny_terrors",
 "takes": 1,
+"ids": [
+"zX9YhZVOLqQCj3LjglFp"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\20_Shouts\\tiny_terrors_1.wav"
 ],
@@ -3445,6 +4877,9 @@
 "20_Shouts/dragons_updraft": {
 "sound": "sx_dragons_updraft",
 "takes": 1,
+"ids": [
+"aQrqPnYFrokUL9eiEb4q"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\20_Shouts\\dragons_updraft_1.wav"
 ],
@@ -3453,6 +4888,9 @@
 "21_World/glider_open": {
 "sound": "sx_glider_open",
 "takes": 1,
+"ids": [
+"9L8eVUUg2zdsthem4dVY"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\glider_open_1.wav"
 ],
@@ -3461,6 +4899,9 @@
 "21_World/glider_loop": {
 "sound": "sx_glider_loop",
 "takes": 1,
+"ids": [
+"QwWIjnDyRNlG2CRVhUc6"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\glider_loop_1.wav"
 ],
@@ -3469,6 +4910,9 @@
 "21_World/glider_close": {
 "sound": "sx_glider_close",
 "takes": 1,
+"ids": [
+"GE59ZQU56FRloE8ds1mx"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\glider_close_1.wav"
 ],
@@ -3477,6 +4921,9 @@
 "21_World/wait_clock": {
 "sound": "sx_wait_clock",
 "takes": 1,
+"ids": [
+"vCkCyT1EHyuE87SxSTns"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\wait_clock_1.wav"
 ],
@@ -3485,6 +4932,9 @@
 "21_World/save_game": {
 "sound": "sx_save_game",
 "takes": 1,
+"ids": [
+"S4MBUPXb85csg9i0Xkvh"
+],
 "files": [
 "fx\\CurseOfAlduin\\v2\\21_World\\save_game_1.wav"
 ],
@@ -3501,7 +4951,6 @@
 "01_UI_and_HUD/essence_gain",
 "01_UI_and_HUD/essence_spend",
 "01_UI_and_HUD/kill_confirm",
-"01_UI_and_HUD/style_tag",
 "01_UI_and_HUD/shout_ready",
 "01_UI_and_HUD/tier_up",
 "01_UI_and_HUD/level_up",
@@ -3509,8 +4958,6 @@
 "01_UI_and_HUD/quest_update",
 "01_UI_and_HUD/quest_new",
 "01_UI_and_HUD/night_tally",
-"01_UI_and_HUD/countdown_tick",
-"01_UI_and_HUD/countdown_last",
 "02_Main_Menu/menu_ambience_loop",
 "02_Main_Menu/menu_start",
 "02_Main_Menu/menu_slider",
@@ -3519,22 +4966,6 @@
 "02_Main_Menu/menu_keybind",
 "03_Nights_and_Rounds/last_kill_slowmo",
 "03_Nights_and_Rounds/night_wind_loop",
-"04_Special_Nights/pack_start",
-"04_Special_Nights/pack_ambience_loop",
-"04_Special_Nights/incursion_start",
-"04_Special_Nights/incursion_ambience_loop",
-"04_Special_Nights/champions_start",
-"04_Special_Nights/champions_ambience_loop",
-"04_Special_Nights/bloodfog_start",
-"04_Special_Nights/bloodfog_ambience_loop",
-"05_The_Dead/step_walker",
-"05_The_Dead/step_runner",
-"05_The_Dead/step_skeleton",
-"05_The_Dead/step_draugr",
-"05_The_Dead/step_hound",
-"05_The_Dead/step_brute",
-"05_The_Dead/step_ashspawn",
-"05_The_Dead/step_hunger",
 "05_The_Dead/body_thrown",
 "05_The_Dead/soul_torn",
 "05_The_Dead/ash_pile",
@@ -3548,17 +4979,6 @@
 "05_The_Dead/limb_land",
 "05_The_Dead/legless_fall",
 "05_The_Dead/crawl_bite",
-"06_Bosses_and_Champions/huntingking_arrive",
-"06_Bosses_and_Champions/gehenoth_arrive",
-"06_Bosses_and_Champions/grahzah_arrive",
-"06_Bosses_and_Champions/minotaur_arrive",
-"06_Bosses_and_Champions/giantbrute_arrive",
-"06_Bosses_and_Champions/ogrimlord_arrive",
-"06_Bosses_and_Champions/plaguedragon_arrive",
-"06_Bosses_and_Champions/echoalduin_arrive",
-"07_Dragons/sanguine_arrive",
-"07_Dragons/aether_arrive",
-"07_Dragons/otherworld_arrive",
 "07_Dragons/dragon_word",
 "08_Echo_Altar_and_Trials/class_chosen",
 "08_Echo_Altar_and_Trials/kit_claim",
@@ -3595,9 +5015,6 @@
 "10_Brews/brew_spellbinder",
 "10_Brews/brew_spellguard",
 "10_Brews/brew_quickrevive",
-"11_Movement/slide_start",
-"11_Movement/slide_loop",
-"11_Movement/land_heavy",
 "11_Movement/swing_trail",
 "12_Elements/fire/cast",
 "12_Elements/fire/charge_loop",
@@ -3699,17 +5116,9 @@
 "12_Elements/wind/linger_loop",
 "12_Elements/wind/hit_burst",
 "12_Elements/wind/kill",
-"13_Class_Weapons/radiant_quarterstaff/sheathe",
-"13_Class_Weapons/radiant_quarterstaff/idle_loop",
 "13_Class_Weapons/radiant_quarterstaff/ultimate",
-"13_Class_Weapons/carian_wand/sheathe",
-"13_Class_Weapons/carian_wand/idle_loop",
 "13_Class_Weapons/carian_wand/ultimate",
-"13_Class_Weapons/shadowflame_scythe/sheathe",
-"13_Class_Weapons/shadowflame_scythe/idle_loop",
 "13_Class_Weapons/shadowflame_scythe/ultimate",
-"13_Class_Weapons/spellbound_rapier/sheathe",
-"13_Class_Weapons/spellbound_rapier/idle_loop",
 "13_Class_Weapons/spellbound_rapier/ultimate",
 "14_Class_Spells/fire_line/cast",
 "14_Class_Spells/fire_line/land",
@@ -3737,24 +5146,19 @@
 "15_Summons/summon_sabrecat",
 "15_Summons/summon_vanish",
 "16_Flasks/tier_lunartide",
-"17_Wonder_Weapons/soulcaller/idle_loop",
 "17_Wonder_Weapons/soulcaller/beam_start",
 "17_Wonder_Weapons/soulcaller/beam_loop",
 "17_Wonder_Weapons/soulcaller/beam_end",
 "17_Wonder_Weapons/soulcaller/soul_gain",
 "17_Wonder_Weapons/soulcaller/chain",
 "17_Wonder_Weapons/soulcaller/sabrecat",
-"17_Wonder_Weapons/javelin/idle_loop",
 "17_Wonder_Weapons/javelin/charge_loop",
 "17_Wonder_Weapons/javelin/flight_loop",
 "17_Wonder_Weapons/javelin/return",
-"17_Wonder_Weapons/mutagen/idle_loop",
 "17_Wonder_Weapons/mutagen/flask_throw",
 "17_Wonder_Weapons/mutagen/cycle",
-"17_Wonder_Weapons/slayer/idle_loop",
 "17_Wonder_Weapons/slayer/heavy_loop",
 "17_Wonder_Weapons/slayer/dragon_hit",
-"17_Wonder_Weapons/bane/idle_loop",
 "17_Wonder_Weapons/bane/ash_pull",
 "19_Tablet_Weapons/rimewick/blizzard_loop",
 "19_Tablet_Weapons/voiceofmountain/stagger",

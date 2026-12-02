@@ -84,6 +84,8 @@ namespace coa
 						MeleeSwing(true);
 					} else if (t == "weapondraw") {
 						Picks::WeaponDrawn();
+					} else if (t == "weaponsheathe") {
+						Picks::WeaponSheathed();   // (his Sounds tab: the class weapons put away)
 					}
 				}
 				return RE::BSEventNotifyControl::kContinue;

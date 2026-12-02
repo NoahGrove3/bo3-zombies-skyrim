@@ -10,6 +10,7 @@ namespace coa::Picks
 {
 	namespace
 	{
+		constexpr std::uint64_t kLoopHeld = 7101;   // (a held weapon's hum)
 		RE::BGSSoundDescriptorForm* Form(const Snd& a_s)
 		{
 			auto* dh = RE::TESDataHandler::GetSingleton();
@@ -290,8 +291,30 @@ namespace coa::Picks
 	}
 
 	int Crowd() { return g_crowd; }
+	void WeaponSheathed()
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (const char* k = HeldWeaponKey(); k && p) Card(k, "sheathe", p->GetPosition());
+	}
+	// (Noah, Dec 2: his Sounds tab) a weapon's calm living hum while it's out in your hand - its own loop, faded in and out
+	void TickHeld()
+	{
+		static std::string on;
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		const char* k = p && p->AsActorState()->IsWeaponDrawn() && !p->IsDead() ? HeldWeaponKey() : nullptr;
+		const CardSnd* c = k ? Find(k, "idle") : nullptr;
+		const std::string want = c && c->s[0].ours >= 0 ? std::string(k) : std::string();
+		if (want == on) return;
+		if (!on.empty()) Audio::LoopStop(kLoopHeld, 600);
+		on = want;
+		if (!on.empty()) {
+			Audio::LoopStart(kLoopHeld, static_cast<gen::Sound>(c->s[0].ours), p);
+			Audio::LoopVolume(kLoopHeld, c->s[0].gain);
+		}
+	}
 	void Tick(float a_delta)
 	{
+		TickHeld();
 		if ((g_crowdT -= a_delta) > 0) return;
 		g_crowdT = 0.5f;
 		auto* p = RE::PlayerCharacter::GetSingleton();

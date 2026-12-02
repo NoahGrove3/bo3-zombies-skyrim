@@ -66,7 +66,11 @@ def main():
         ids = [x[3:] for x in pl if x.startswith('id:')]
         space = byid[ids[0]]['space'] if ids else ('2d' if fid in FLAT else '3d')
         paths = []
+        made = json.loads((ROOT / 'tools/data/sfx_installed.json').read_text()).get('sounds', {}).get(k, {}) if (ROOT / 'tools/data/sfx_installed.json').exists() else {}
+        same = made.get('ids') == [tid for tid, _ in use] and all((OUT / k.split('/', 1)[0] / f'{slug(k)}_{n}.wav').exists() for n in range(1, len(use) + 1))
         for n, (tid, p) in enumerate(use, 1):
+            if same:   # (the same takes as last time: already made)
+                paths.append(f'{GAME_DIR}\\{k.split("/", 1)[0]}\\{slug(k)}_{n}.wav'); continue
             y, info = P.process(P.load(p), k, it['loop'])
             if space == '3d': y = y.mean(axis=1, keepdims=True)
             dst = OUT / k.split('/', 1)[0] / f'{slug(k)}_{n}.wav'
@@ -97,7 +101,7 @@ def main():
             elif x.startswith('trial:'):
                 trials[x[6:]] = sid
         hooked = bool(ids) or any(x.startswith(('card:', 'trial:')) for x in pl) or k in sfx_map.CODE
-        done[k] = {'sound': sid, 'takes': len(use), 'files': paths, 'hooked': hooked}
+        done[k] = {'sound': sid, 'takes': len(use), 'ids': [tid for tid, _ in use], 'files': paths, 'hooked': hooked}
         if not hooked: unhooked.append(k)
         print(f'{k}: {len(use)} take(s) -> {sid}{"" if hooked else "  (no moment yet)"}')
     sheet['rows'] = rows

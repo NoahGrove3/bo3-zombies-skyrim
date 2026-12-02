@@ -63,6 +63,7 @@ M = {
     '17_Wonder_Weapons/slayer/draw': ['new', 'card:w:slayer:draw'], '17_Wonder_Weapons/slayer/fireball': ['new', 'card:slayer_light:cast'],
     '17_Wonder_Weapons/bane/draw': ['new', 'card:w:bane:draw'], '17_Wonder_Weapons/bane/pillar': ['new', 'card:bane_heavy:impact'],
     '17_Wonder_Weapons/bane/ash_pop': ['new', 'card:bane_light:impact'],
+    **{f'17_Wonder_Weapons/{w}/idle_loop': ['new', f'card:w:{w}:idle'] for w in ('soulcaller', 'javelin', 'mutagen', 'slayer', 'bane')},
     # ---- the Tablet's weapons (by their own powers' cards)
     '19_Tablet_Weapons/gravebell/toll': ['new', 'card:gravebell_fifth:impact'],
     '19_Tablet_Weapons/wyrmspine/pierce': ['new', 'card:wyrmspine_pike_hit:impact'], '19_Tablet_Weapons/wyrmspine/heavy': ['new', 'card:wyrmspine_pike_heavy:impact'],
@@ -74,7 +75,8 @@ for w, p in RELIC.items():
     M[f'18_Dragon_Priest_Relics/{w}/hit'] = ['new', f'card:{RELIC_HIT.get(p, p + "_hit")}:impact']
     M[f'18_Dragon_Priest_Relics/{w}/heavy'] = ['new', f'card:{p}_heavy:impact']
 for w, k in CLASSW.items():
-    for slot in ('draw', 'swing', 'heavy', 'hit'):
+    M[f'13_Class_Weapons/{w}/idle_loop'] = ['new', f'card:w:{k}:idle']
+    for slot in ('draw', 'sheathe', 'swing', 'heavy', 'hit'):
         M[f'13_Class_Weapons/{w}/{slot}'] = ['new', f'card:w:{k}:{slot}']
 
 
@@ -84,3 +86,8 @@ def places(label):
 
 # the sounds the code plays by their own name (gen::Sound::sx_<file>) - each where its moment is in src/
 CODE = {'03_Nights_and_Rounds/beam_descend', '08_Echo_Altar_and_Trials/trial_done'}
+CODE |= {f'04_Special_Nights/{k}_{s}' for k in ('pack', 'incursion', 'champions', 'bloodfog') for s in ('start', 'ambience_loop')}   # (sheets/events.json)
+CODE |= {f'05_The_Dead/step_{k}' for k in ('walker', 'runner', 'skeleton', 'draugr', 'hound', 'brute', 'ashspawn', 'hunger')}   # (src/Audio.cpp StepOf)
+CODE |= {'01_UI_and_HUD/countdown_tick', '01_UI_and_HUD/countdown_last', '01_UI_and_HUD/style_tag', '05_The_Dead/step_walker'}
+CODE |= {f'06_Bosses_and_Champions/{b}_arrive' for b in ('huntingking', 'gehenoth', 'grahzah', 'minotaur', 'giantbrute', 'ogrimlord', 'plaguedragon', 'echoalduin')} | {f'07_Dragons/{d}_arrive' for d in ('sanguine', 'aether', 'otherworld')}   # (src/Director.cpp ArriveOf)
+CODE |= {'11_Movement/slide_start', '11_Movement/slide_loop', '11_Movement/land_heavy'}   # (src/Movement.cpp)

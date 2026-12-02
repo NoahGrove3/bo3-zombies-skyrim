@@ -59,7 +59,7 @@ def main():
             rows.append(f'\t\t{{ "w:{wkey}", "{sid}", {{ {", ".join(ss)} }}, {len(ss)} }},')
     # (Noah, Dec 2: "New takes replace them") where a sound of his Sounds tab covers the moment, his takes play there instead
     SX = json.loads((ROOT / 'tools' / 'data' / 'sfx_cards.json').read_text()) if (ROOT / 'tools' / 'data' / 'sfx_cards.json').exists() else {'cards': {}, 'trials': {}}
-    def sxgain(slot): return 0.45 if slot in ('draw', 'swing', 'heavy') else 0.6   # (his takes are levelled: a swing under the hit)
+    def sxgain(slot): return {'idle': 0.3, 'sheathe': 0.4}.get(slot, 0.45 if slot in ('draw', 'swing', 'heavy') else 0.6)   # (his takes are levelled: a swing under the hit, a held hum low)
     over = {(c, s) for c, ss in SX['cards'].items() for s in ss}
     rows = [r for r in rows if tuple(re.match(r'\t\t\{ "([^"]+)", "([^"]+)"', r).groups()) not in over]
     for c, ss in SX['cards'].items():

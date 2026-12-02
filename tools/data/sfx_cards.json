@@ -2,24 +2,32 @@
  "cards": {
   "w:staff": {
    "draw": "sx_radiant_quarterstaff_draw",
+   "sheathe": "sx_radiant_quarterstaff_sheathe",
+   "idle": "sx_radiant_quarterstaff_idle_loop",
    "swing": "sx_radiant_quarterstaff_swing",
    "heavy": "sx_radiant_quarterstaff_heavy",
    "hit": "sx_radiant_quarterstaff_hit"
   },
   "w:wand": {
    "draw": "sx_carian_wand_draw",
+   "sheathe": "sx_carian_wand_sheathe",
+   "idle": "sx_carian_wand_idle_loop",
    "swing": "sx_carian_wand_swing",
    "heavy": "sx_carian_wand_heavy",
    "hit": "sx_carian_wand_hit"
   },
   "w:scythe": {
    "draw": "sx_shadowflame_scythe_draw",
+   "sheathe": "sx_shadowflame_scythe_sheathe",
+   "idle": "sx_shadowflame_scythe_idle_loop",
    "swing": "sx_shadowflame_scythe_swing",
    "heavy": "sx_shadowflame_scythe_heavy",
    "hit": "sx_shadowflame_scythe_hit"
   },
   "w:rapier": {
    "draw": "sx_spellbound_rapier_draw",
+   "sheathe": "sx_spellbound_rapier_sheathe",
+   "idle": "sx_spellbound_rapier_idle_loop",
    "swing": "sx_spellbound_rapier_swing",
    "heavy": "sx_spellbound_rapier_heavy",
    "hit": "sx_spellbound_rapier_hit"
@@ -55,10 +63,12 @@
    "impact": "sx_tier_manavoid"
   },
   "w:soulcaller": {
-   "draw": "sx_soulcaller_draw"
+   "draw": "sx_soulcaller_draw",
+   "idle": "sx_soulcaller_idle_loop"
   },
   "w:javelin": {
-   "draw": "sx_javelin_draw"
+   "draw": "sx_javelin_draw",
+   "idle": "sx_javelin_idle_loop"
   },
   "javelin_throw": {
    "cast": "sx_javelin_throw"
@@ -67,16 +77,19 @@
    "impact": "sx_javelin_bounce"
   },
   "w:mutagen": {
-   "draw": "sx_mutagen_draw"
+   "draw": "sx_mutagen_draw",
+   "idle": "sx_mutagen_idle_loop"
   },
   "w:slayer": {
-   "draw": "sx_slayer_draw"
+   "draw": "sx_slayer_draw",
+   "idle": "sx_slayer_idle_loop"
   },
   "slayer_light": {
    "cast": "sx_slayer_fireball"
   },
   "w:bane": {
-   "draw": "sx_bane_draw"
+   "draw": "sx_bane_draw",
+   "idle": "sx_bane_idle_loop"
   },
   "bane_light": {
    "impact": "sx_bane_ash_pop"

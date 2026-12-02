@@ -314,6 +314,24 @@ namespace coa::Audio
 			{ S::step_lich, S::step_lich_run }, { S::step_boss, S::step_boss_run },
 		};
 		std::deque<Clock::time_point> g_steps;  // footfalls heard in the last moment (a horde must not drum)
+		// (Noah, Dec 2: his Sounds tab's footsteps, by kind of the dead) walkers, runners, skeletons, rag draugr, the hound, the brutes,
+		// the ash spawn and the Hunger - each its own set, its takes in turn; -1 when it has none (the old sets stay)
+		int StepOf(RE::Actor* a_actor)
+		{
+			const int row = Director::EnemyRow(a_actor);
+			if (row < 0) return -1;
+			const std::string_view id = gen::kEnemies[row].id;
+			auto has = [&](std::string_view p) { return id.rfind(p, 0) == 0; };
+			if (has("runner") || has("z_deranged")) return static_cast<int>(S::sx_step_runner);
+			if (has("sk_")) return static_cast<int>(S::sx_step_skeleton);
+			if (has("rag_")) return static_cast<int>(S::sx_step_draugr);
+			if (has("death_hound")) return static_cast<int>(S::sx_step_hound);
+			if (has("frost_brute") || has("ogrim") || has("mb_ogrim") || has("mb_giant") || has("mb_minotaur") || has("hulking")) return static_cast<int>(S::sx_step_brute);
+			if (has("ash_")) return static_cast<int>(S::sx_step_ashspawn);
+			if (has("hunger")) return static_cast<int>(S::sx_step_hunger);
+			if (has("zombie") || has("z_") || has("tb_")) return static_cast<int>(S::sx_step_walker);
+			return -1;
+		}
 
 		// Skyrim tells every footfall of every animated body (the foot hitting the ground in the animation):
 		// our undead step with the mod's own sounds (their skins carry a silent footstep set, so the race's are gone)
@@ -349,7 +367,8 @@ namespace coa::Audio
 				const bool run = tag.find("Sprint") != std::string_view::npos || tag.find("Run") != std::string_view::npos || a->AsActorState()->IsSprinting() ||
 				                 a->IsRunning();
 				RE::BSSoundHandle h;
-				Start(h, run ? kSteps[v].run : kSteps[v].walk, a, nullptr, d < 400.0f ? 1.0f : 0.8f);
+				const int own = StepOf(a);
+				Start(h, own >= 0 ? static_cast<gen::Sound>(own) : run ? kSteps[v].run : kSteps[v].walk, a, nullptr, (d < 400.0f ? 1.0f : 0.8f) * (own >= 0 ? (run ? 0.8f : 0.6f) : 1.0f));
 				++g_statSteps;
 				return RE::BSEventNotifyControl::kContinue;
 			}

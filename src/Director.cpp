@@ -1142,6 +1142,18 @@ namespace coa
 		// of the dead rise
 		bool g_devCalm = false;
 		void Vanish(RE::Actor* a);   // (below)
+		// (Noah, Dec 2: his Sounds tab) each boss, mini-boss and word-dragon arrives with its own sound
+		std::optional<gen::Sound> ArriveOf(int a_row)
+		{
+			using S = gen::Sound;
+			static constexpr std::pair<std::string_view, S> kArrive[] = { { "boss2", S::sx_huntingking_arrive }, { "boss3", S::sx_gehenoth_arrive },
+				{ "boss4", S::sx_grahzah_arrive }, { "mb_minotaur_lord", S::sx_minotaur_arrive }, { "mb_giant_brute", S::sx_giantbrute_arrive },
+				{ "mb_ogrim_lord", S::sx_ogrimlord_arrive }, { "mb_dragon", S::sx_plaguedragon_arrive }, { "echo_alduin", S::sx_echoalduin_arrive },
+				{ "wyrm_slen", S::sx_sanguine_arrive }, { "wyrm_tiid", S::sx_aether_arrive }, { "wyrm_vo", S::sx_otherworld_arrive } };
+			if (a_row < 0 || a_row >= static_cast<int>(gen::kEnemies.size())) return std::nullopt;
+			for (const auto& [id, s] : kArrive) if (gen::kEnemies[a_row].id == id) return s;
+			return std::nullopt;
+		}
 		bool SpawnOne(RE::PlayerCharacter* a_player, int a_force = -1, const RE::NiPoint3* a_at = nullptr)
 		{
 			if (g_devCalm) return false;
@@ -1358,6 +1370,7 @@ namespace coa
 				av->SetBaseActorValue(RE::ActorValue::kAttackDamageMult, hm);
 			}
 			g_alive.push_back({ actor->GetHandle(), *pick });
+			if (const auto arr = ArriveOf(static_cast<int>(*pick))) Forms::Play(*arr);   // (his Sounds tab: its arrival)
 			g_alive.back().fid = actor->GetFormID();
 			g_alive.back().mute = mute;
 			if (kindRow.kind == 2) g_alive.back().hook = Uniform(2.0f, 7.0f);  // (the audit: casters raised together hexed in step)
@@ -1821,7 +1834,7 @@ namespace coa
 			g_boss.enraged = false;
 			g_boss.breath = 4, g_boss.roar = 7, g_boss.summon = 10, g_boss.step = gen::boss::stepEvery, g_boss.slam = 2, g_boss.eruption = 6, g_boss.meteors = 8, g_boss.slamWindup = -1;
 			g_boss.combo = 3, g_boss.comboLeft = 0, g_boss.leapT = -1, g_boss.breathWind = -1;
-			Forms::Play(gen::Sound::boss_arrive);
+			if (!ArriveOf(row)) Forms::Play(gen::Sound::boss_arrive);   // (Grimmvar's own; the others' play as they rise)
 			Forms::PlayAt(gen::Sound::boss_growl, boss.get());
 			Audio::BossMusic(true);
 			Hud::Banner(std::string(gen::kEnemies[row].label).append(" rises!"), 5.0f);
@@ -6386,6 +6399,10 @@ namespace coa
 				{
 					std::scoped_lock l(Hud::Lock());
 					Hud::Edit().countdown = std::max(0.0f, g_breakTimer - a_delta);
+				}
+				{   // (his Sounds tab: the 10-second countdown ticks, its last second its own)
+					const int before = static_cast<int>(std::ceil(g_breakTimer)), after = static_cast<int>(std::ceil(g_breakTimer - a_delta));
+					if (after != before && after >= 1 && after <= 10) Forms::Play(after == 1 ? gen::Sound::sx_countdown_last : gen::Sound::sx_countdown_tick);
 				}
 				if ((g_breakTimer -= a_delta) <= 0) {
 					StartRound(Save::Get(gen::kAV_round) + 1);

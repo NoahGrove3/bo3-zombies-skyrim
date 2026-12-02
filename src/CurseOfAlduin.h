@@ -1492,6 +1492,7 @@ namespace coa
 		bool  Trial(std::string_view a_event, const RE::NiPoint3* a_at = nullptr);   // a trial moment's picked sound
 		void  TrialLoop(bool a_on);                                  // Hold the Light: standing inside
 		void  WeaponDrawn();
+		void  WeaponSheathed();                                      // its picked sheathe sound
 		void  WeaponSwing(bool a_power);                             // its picked swing or heavy sound
 		void  WeaponHit(const RE::NiPoint3& a_at);                   // its picked hit sound                                         // the weapon in hand's picked draw sound (the Wyrmspine Javelin's fire)
 		void  FireAsh(RE::Actor* a_dying);                           // (Noah's death pick) a kill by fire: burned to a pile of ash

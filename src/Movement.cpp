@@ -3219,11 +3219,17 @@ namespace coa
 				player->NotifyAnimationGraph("SneakStart");
 				g_forcedSneak = true;
 				if (thirdP) TurnKeepView(player, std::atan2(a_dir.x, a_dir.y));
-				Forms::Play(gen::Sound::knife);  // whoosh
+				Forms::Play(gen::Sound::sx_slide_start);   // (his Sounds tab; the slide's own loop runs under it while it lasts)
 				if (static int said = 0; said++ < 30) logger::info("slide: {} at {:.0f}", a_why, a_speed);
 			};
 			// (Noah, Nov 28: "the ability to land sliding and jump to keep momentum") crouch pressed on the way down - or held as you
 			// land - and you land sliding at the speed you came down with (a jump out of it carries that on: slide, jump, slide)
+			{   // (his Sounds tab) sliding: its loop, faded in and out with the slide
+				static bool slid = false;
+				if (g_slide > 0 && !slid) Audio::LoopStart(7102, gen::Sound::sx_slide_loop, player), Audio::LoopVolume(7102, 0.6f), slid = true;
+				else if (g_slide <= 0 && slid) Audio::LoopStop(7102, 250), slid = false;
+			}
+			if (!air && g_wasAir && g_airLast > 0.45f && !g_hadDragon) Audio::Ui(gen::Sound::sx_land_heavy, 0.7f);   // (his Sounds tab: a landing from a real jump or fall)
 			if (!air && g_wasAir) {
 				const float ls = std::sqrt(g_airVel.x * g_airVel.x + g_airVel.y * g_airVel.y);
 				const bool  want = Settings::LandSlide() && (g_airCrouch || g_crouchHeld) && g_airLast > 0.12f && ls > 260.0f;
