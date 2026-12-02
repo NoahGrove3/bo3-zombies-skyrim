@@ -1380,7 +1380,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_buy_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_drink": {
 "sound": "sx_brew_drink",
@@ -1391,7 +1391,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_drink_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_refund": {
 "sound": "sx_brew_refund",
@@ -1402,7 +1402,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_refund_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_trollshide": {
 "sound": "sx_brew_trollshide",
@@ -1413,7 +1413,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_trollshide_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_wellspring": {
 "sound": "sx_brew_wellspring",
@@ -1424,7 +1424,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_wellspring_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_stormrunner": {
 "sound": "sx_brew_stormrunner",
@@ -1435,7 +1435,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_stormrunner_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_bountyhunter": {
 "sound": "sx_brew_bountyhunter",
@@ -1446,7 +1446,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bountyhunter_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_laststand": {
 "sound": "sx_brew_laststand",
@@ -1457,7 +1457,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_laststand_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_gildedtongue": {
 "sound": "sx_brew_gildedtongue",
@@ -1468,7 +1468,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_gildedtongue_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_dragonsblood": {
 "sound": "sx_brew_dragonsblood",
@@ -1479,7 +1479,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_dragonsblood_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_packleader": {
 "sound": "sx_brew_packleader",
@@ -1490,7 +1490,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_packleader_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_gravefury": {
 "sound": "sx_brew_gravefury",
@@ -1501,7 +1501,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_gravefury_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_boneburst": {
 "sound": "sx_brew_boneburst",
@@ -1512,7 +1512,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_boneburst_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_overflow": {
 "sound": "sx_brew_overflow",
@@ -1523,7 +1523,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_overflow_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_emberecho": {
 "sound": "sx_brew_emberecho",
@@ -1534,7 +1534,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_emberecho_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_manafont": {
 "sound": "sx_brew_manafont",
@@ -1545,7 +1545,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_manafont_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_volatile": {
 "sound": "sx_brew_volatile",
@@ -1556,7 +1556,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_volatile_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_quickhand": {
 "sound": "sx_brew_quickhand",
@@ -1567,7 +1567,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_quickhand_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_catalyst": {
 "sound": "sx_brew_catalyst",
@@ -1578,7 +1578,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_catalyst_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_bladesong": {
 "sound": "sx_brew_bladesong",
@@ -1589,7 +1589,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bladesong_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_spellbinder": {
 "sound": "sx_brew_spellbinder",
@@ -1600,7 +1600,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_spellbinder_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_spellguard": {
 "sound": "sx_brew_spellguard",
@@ -1611,7 +1611,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_spellguard_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "10_Brews/brew_quickrevive": {
 "sound": "sx_brew_quickrevive",
@@ -1622,7 +1622,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_quickrevive_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "11_Movement/slide_start": {
 "sound": "sx_slide_start",
@@ -1700,7 +1700,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_charge_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/fire/charge_full": {
 "sound": "sx_fire_charge_full",
@@ -1733,7 +1733,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_travel_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/fire/impact": {
 "sound": "sx_fire_impact",
@@ -1761,7 +1761,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\fire_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/fire/linger_loop": {
 "sound": "sx_fire_linger_loop",
@@ -1826,7 +1826,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_charge_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/frost/charge_full": {
 "sound": "sx_frost_charge_full",
@@ -1859,7 +1859,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_travel_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/frost/impact": {
 "sound": "sx_frost_impact",
@@ -1887,7 +1887,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\frost_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/frost/linger_loop": {
 "sound": "sx_frost_linger_loop",
@@ -1952,7 +1952,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_charge_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/shock/charge_full": {
 "sound": "sx_shock_charge_full",
@@ -1985,7 +1985,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_travel_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/shock/impact": {
 "sound": "sx_shock_impact",
@@ -2013,7 +2013,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\shock_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/shock/linger_loop": {
 "sound": "sx_shock_linger_loop",
@@ -2204,7 +2204,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_charge_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/holy/charge_full": {
 "sound": "sx_holy_charge_full",
@@ -2237,7 +2237,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_travel_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/holy/impact": {
 "sound": "sx_holy_impact",
@@ -2265,7 +2265,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\holy_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/holy/linger_loop": {
 "sound": "sx_holy_linger_loop",
@@ -2330,7 +2330,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_charge_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/poison/charge_full": {
 "sound": "sx_poison_charge_full",
@@ -2363,7 +2363,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_travel_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/poison/impact": {
 "sound": "sx_poison_impact",
@@ -2391,7 +2391,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\poison_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/poison/linger_loop": {
 "sound": "sx_poison_linger_loop",
@@ -2456,7 +2456,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_charge_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/arcane/charge_full": {
 "sound": "sx_arcane_charge_full",
@@ -2489,7 +2489,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_travel_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/arcane/impact": {
 "sound": "sx_arcane_impact",
@@ -2517,7 +2517,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\arcane_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/arcane/linger_loop": {
 "sound": "sx_arcane_linger_loop",
@@ -2582,7 +2582,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_charge_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/blood/charge_full": {
 "sound": "sx_blood_charge_full",
@@ -2615,7 +2615,7 @@
 "files": [
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_travel_loop_1.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/blood/impact": {
 "sound": "sx_blood_impact",
@@ -2643,7 +2643,7 @@
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_burst_1.wav",
 "fx\\CurseOfAlduin\\v2\\12_Elements\\blood_burst_2.wav"
 ],
-"hooked": false
+"hooked": true
 },
 "12_Elements/blood/linger_loop": {
 "sound": "sx_blood_linger_loop",
@@ -4841,57 +4841,25 @@
 "05_The_Dead/legless_fall",
 "05_The_Dead/crawl_bite",
 "07_Dragons/dragon_word",
-"10_Brews/brew_buy",
-"10_Brews/brew_drink",
-"10_Brews/brew_refund",
-"10_Brews/brew_trollshide",
-"10_Brews/brew_wellspring",
-"10_Brews/brew_stormrunner",
-"10_Brews/brew_bountyhunter",
-"10_Brews/brew_laststand",
-"10_Brews/brew_gildedtongue",
-"10_Brews/brew_dragonsblood",
-"10_Brews/brew_packleader",
-"10_Brews/brew_gravefury",
-"10_Brews/brew_boneburst",
-"10_Brews/brew_overflow",
-"10_Brews/brew_emberecho",
-"10_Brews/brew_manafont",
-"10_Brews/brew_volatile",
-"10_Brews/brew_quickhand",
-"10_Brews/brew_catalyst",
-"10_Brews/brew_bladesong",
-"10_Brews/brew_spellbinder",
-"10_Brews/brew_spellguard",
-"10_Brews/brew_quickrevive",
 "11_Movement/swing_trail",
 "12_Elements/fire/cast",
-"12_Elements/fire/charge_loop",
 "12_Elements/fire/charge_full",
 "12_Elements/fire/fizzle",
-"12_Elements/fire/travel_loop",
 "12_Elements/fire/impact",
-"12_Elements/fire/burst",
 "12_Elements/fire/linger_loop",
 "12_Elements/fire/hit_burst",
 "12_Elements/fire/kill",
 "12_Elements/frost/cast",
-"12_Elements/frost/charge_loop",
 "12_Elements/frost/charge_full",
 "12_Elements/frost/fizzle",
-"12_Elements/frost/travel_loop",
 "12_Elements/frost/impact",
-"12_Elements/frost/burst",
 "12_Elements/frost/linger_loop",
 "12_Elements/frost/hit_burst",
 "12_Elements/frost/kill",
 "12_Elements/shock/cast",
-"12_Elements/shock/charge_loop",
 "12_Elements/shock/charge_full",
 "12_Elements/shock/fizzle",
-"12_Elements/shock/travel_loop",
 "12_Elements/shock/impact",
-"12_Elements/shock/burst",
 "12_Elements/shock/linger_loop",
 "12_Elements/shock/hit_burst",
 "12_Elements/shock/kill",
@@ -4906,42 +4874,30 @@
 "12_Elements/shadowfire/hit_burst",
 "12_Elements/shadowfire/kill",
 "12_Elements/holy/cast",
-"12_Elements/holy/charge_loop",
 "12_Elements/holy/charge_full",
 "12_Elements/holy/fizzle",
-"12_Elements/holy/travel_loop",
 "12_Elements/holy/impact",
-"12_Elements/holy/burst",
 "12_Elements/holy/linger_loop",
 "12_Elements/holy/hit_burst",
 "12_Elements/holy/kill",
 "12_Elements/poison/cast",
-"12_Elements/poison/charge_loop",
 "12_Elements/poison/charge_full",
 "12_Elements/poison/fizzle",
-"12_Elements/poison/travel_loop",
 "12_Elements/poison/impact",
-"12_Elements/poison/burst",
 "12_Elements/poison/linger_loop",
 "12_Elements/poison/hit_burst",
 "12_Elements/poison/kill",
 "12_Elements/arcane/cast",
-"12_Elements/arcane/charge_loop",
 "12_Elements/arcane/charge_full",
 "12_Elements/arcane/fizzle",
-"12_Elements/arcane/travel_loop",
 "12_Elements/arcane/impact",
-"12_Elements/arcane/burst",
 "12_Elements/arcane/linger_loop",
 "12_Elements/arcane/hit_burst",
 "12_Elements/arcane/kill",
 "12_Elements/blood/cast",
-"12_Elements/blood/charge_loop",
 "12_Elements/blood/charge_full",
 "12_Elements/blood/fizzle",
-"12_Elements/blood/travel_loop",
 "12_Elements/blood/impact",
-"12_Elements/blood/burst",
 "12_Elements/blood/linger_loop",
 "12_Elements/blood/hit_burst",
 "12_Elements/blood/kill",

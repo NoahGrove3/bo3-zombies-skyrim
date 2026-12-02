@@ -111,3 +111,5 @@ for k, v in {'voiceofmountain/stagger': 'tab_fushammer_hit', 'voiceofmountain/fu
              'apocrypha/lash': 'tab_apocrypha_hit', 'apocrypha/ring': 'tab_apocrypha_heavy', 'eggsac/splat': 'tab_eggsac_hit',
              'eggsac/spiderlings': 'tab_eggsac_heavy'}.items():
     M[f'19_Tablet_Weapons/{k}'] = ['new', f'card:{v}:impact']
+CODE |= {f'12_Elements/{e}/{s}' for e in ('fire', 'frost', 'shock', 'poison', 'holy', 'blood', 'arcane') for s in ('charge_loop', 'travel_loop', 'burst')}   # (src/Picks.cpp SpellSound: on the altar's spells themselves)
+CODE |= {f'10_Brews/brew_{k}' for k in ('buy', 'drink', 'refund', 'trollshide', 'wellspring', 'stormrunner', 'bountyhunter', 'laststand', 'gildedtongue', 'dragonsblood', 'packleader', 'gravefury', 'boneburst', 'overflow', 'emberecho', 'manafont', 'volatile', 'quickhand', 'catalyst', 'bladesong', 'spellbinder', 'spellguard', 'quickrevive')}   # (src/Perks.cpp Grant)

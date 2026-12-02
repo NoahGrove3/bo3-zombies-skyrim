@@ -131,7 +131,18 @@ namespace coa
 			const auto& p = gen::kPerks[a_perk];
 			Save::SetPerkStacks(a_perk, 1);
 			Apply(a_perk, 1);
-			Forms::Play(gen::Sound::drink);
+			{   // (his Sounds tab) bought at the altar, drunk, and its own effect kicking in - in turn, none over another
+				using S = gen::Sound;
+				static constexpr S kKick[] = { S::sx_brew_trollshide, S::sx_brew_wellspring, S::sx_brew_stormrunner, S::sx_brew_bountyhunter,
+					S::sx_brew_laststand, S::sx_brew_gildedtongue, S::sx_brew_dragonsblood, S::sx_brew_packleader, S::sx_brew_gravefury,
+					S::sx_brew_boneburst, S::sx_brew_overflow, S::sx_brew_emberecho, S::sx_brew_manafont, S::sx_brew_volatile,
+					S::sx_brew_quickhand, S::sx_brew_catalyst, S::sx_brew_bladesong, S::sx_brew_spellbinder, S::sx_brew_spellguard,
+					S::sx_brew_quickrevive };
+				static_assert(std::size(kKick) == gen::kPerks.size(), "a kick-in sound for every brew, in the sheet's order");
+				Forms::Play(S::sx_brew_buy);
+				Tasks::Later(0.6f, [] { Forms::Play(S::sx_brew_drink); });
+				Tasks::Later(3.0f, [s = kKick[a_perk]] { Forms::Play(s); });
+			}
 			Hud::Banner(std::string(p.label), 3.0f);
 			logger::info("perk: {} granted", p.id);
 			return true;
@@ -145,7 +156,7 @@ namespace coa
 			Save::SetPerkStacks(a_perk, 0);
 			const int back = p.cost / 2;
 			Points::Refund(back);
-			Forms::Play(gen::Sound::ui_close);
+			Forms::Play(gen::Sound::sx_brew_refund);   // (his Sounds tab: a brew refunded)
 			Hud::Banner(fmt::format("{} refunded  (+{})", p.label, Num(back)), 3.0f);
 			logger::info("perk: {} refunded ({})", p.id, back);
 			return true;
@@ -183,6 +194,7 @@ namespace coa
 			}
 			if (n > 0) {
 				Points::Refund(back);
+				Forms::Play(gen::Sound::sx_brew_refund);
 				Hud::Banner(fmt::format("{} class perk{} refunded  (+{})", n, n == 1 ? "" : "s", Num(back)), 4.0f);
 			}
 			return n;

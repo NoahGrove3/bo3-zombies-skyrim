@@ -316,6 +316,32 @@ namespace coa::Picks
 				else if (lad == "Walls") s = { S::sx_walls_line_cast, S::sx_walls_line_land };
 				else if (lad == "Storms") s = { S::sx_storms_line_cast, S::sx_storms_line_land };
 				auto* f = dh ? dh->LookupForm<RE::SpellItem>(sp.id, sp.plugin) : nullptr;
+				// (his Sounds tab's elements) its element's own charge, full charge, bolt in flight and burst, on the spell itself
+				if (f && sp.cls != coffer::kSummoner) {
+					static constexpr S kEl[coffer::kElements][4] = {   // charge loop, full charge (unused: Skyrim has no moment for it), in flight, burst - by coffer::Element
+						{ S::sx_fire_charge_loop, S::sx_fire_charge_full, S::sx_fire_travel_loop, S::sx_fire_burst },
+						{ S::sx_frost_charge_loop, S::sx_frost_charge_full, S::sx_frost_travel_loop, S::sx_frost_burst },
+						{ S::sx_shock_charge_loop, S::sx_shock_charge_full, S::sx_shock_travel_loop, S::sx_shock_burst },
+						{ S::sx_poison_charge_loop, S::sx_poison_charge_full, S::sx_poison_travel_loop, S::sx_poison_burst },
+						{ S::sx_poison_charge_loop, S::sx_poison_charge_full, S::sx_poison_travel_loop, S::sx_poison_burst },
+						{ S::sx_holy_charge_loop, S::sx_holy_charge_full, S::sx_holy_travel_loop, S::sx_holy_burst },
+						{ S::sx_blood_charge_loop, S::sx_blood_charge_full, S::sx_blood_travel_loop, S::sx_blood_burst },
+						{ S::sx_arcane_charge_loop, S::sx_arcane_charge_full, S::sx_arcane_travel_loop, S::sx_arcane_burst } };
+					const auto& el = kEl[sp.element < coffer::kElements ? sp.element : coffer::kArcane];
+					for (auto* e : f->effects) {
+						auto* m = e ? e->baseEffect : nullptr;
+						if (!m) continue;
+						for (auto& snd : m->effectSounds) {
+							if (snd.id == RE::MagicSystem::SoundID::kCastLoop || snd.id == RE::MagicSystem::SoundID::kReadyLoop) snd.sound = Audio::Descriptor(el[0]);   // (held, charged)
+							else if (snd.id == RE::MagicSystem::SoundID::kHit) snd.sound = nullptr;   // (its landing is the ladder's own)
+						}
+						if (auto* pr = m->data.projectileBase) {
+							pr->data.activeSoundLoop = Audio::Descriptor(el[2]);
+							if (auto* ex = pr->data.explosionType) ex->data.sound1 = Audio::Descriptor(el[3]), ex->data.sound2 = nullptr;
+						}
+						if (auto* ex = m->data.explosion) ex->data.sound1 = Audio::Descriptor(el[3]), ex->data.sound2 = nullptr;
+					}
+				}
 				if (!s || !f) continue;
 				by[f->GetFormID()] = *s;
 				for (auto* e : f->effects) {   // its own release and impact sounds silent: ours play instead
