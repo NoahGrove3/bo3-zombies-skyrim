@@ -1,0 +1,3058 @@
+{
+"01_UI_and_HUD__countdown_last~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__countdown_tick~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__essence_gain~UJOgzhK0kLSLhS9anWCB": {
+"v": "cut",
+"note": ""
+},
+"01_UI_and_HUD__essence_gain~bgYXaeZUiWhNIy9WxXaf": {
+"v": "cut",
+"note": ""
+},
+"01_UI_and_HUD__essence_gain~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__essence_spend~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__headshot~UbpiJrvv4gVNl2WnbMGH": {
+"v": "cut",
+"note": ""
+},
+"01_UI_and_HUD__headshot~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__hitmarker~LVmsR8YLpxGEB5k2KN3W": {
+"v": "cut",
+"note": ""
+},
+"01_UI_and_HUD__hitmarker~M4PHSak5qHC0fJ0yF5UQ": {
+"v": "cut",
+"note": ""
+},
+"01_UI_and_HUD__hitmarker~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__kill_confirm~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__level_up~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__night_tally~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__night_tally~kPXoaA5MGhSmMfmpZU2u": {
+"v": "cut",
+"note": ""
+},
+"01_UI_and_HUD__perk_used~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__quest_new~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__quest_update~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__shout_ready~51q6GL5dPCHVzkyW3Dw6": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__shout_ready~ZWDzfWJzy33a0NPBRywx": {
+"v": "redo",
+"note": "this should be an ethereal shout but faint"
+},
+"01_UI_and_HUD__shout_ready~mLWfVMRDCoAM75JYEiuG": {
+"v": "cut",
+"note": ""
+},
+"01_UI_and_HUD__style_tag~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__tier_up~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_back~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_equip~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_error~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_move~AcgFok2lwxRjUVTSqRO4": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_move~DkJwSSNihkoUZqayWxxS": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_move~PeBALj71PMwsOOWvaQmo": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_move~RO7ZQ9f8x78500RjgWV9": {
+"v": "redo",
+"note": ""
+},
+"01_UI_and_HUD__ui_move~ZCSGaELNaN2P3xIO7a6q": {
+"v": "redo",
+"note": ""
+},
+"01_UI_and_HUD__ui_move~his": {
+"v": "redo",
+"note": "Make this sound like a low hum or dark fantasy modern chime"
+},
+"01_UI_and_HUD__ui_move~sZ7coYQ4Gh9AZRzJ2qzo": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_page~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_page~huUy5HcsNM33ER28ZWVz": {
+"v": "cut",
+"note": ""
+},
+"01_UI_and_HUD__ui_select~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_tab_close~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_tab_open~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ui_tab_switch~his": {
+"v": "use",
+"note": ""
+},
+"01_UI_and_HUD__ultimate_ready~YxpGL4N5r9ia4DGYFotr": {
+"v": "redo",
+"note": "This should be the shout fully charge sound not the ultimate meter since we don\u2019t have ultimate bars anymore"
+},
+"02_Main_Menu__menu_ambience_loop~his": {
+"v": "use",
+"note": ""
+},
+"02_Main_Menu__menu_keybind~his": {
+"v": "use",
+"note": ""
+},
+"02_Main_Menu__menu_save_delete~his": {
+"v": "use",
+"note": ""
+},
+"02_Main_Menu__menu_save_load~his": {
+"v": "use",
+"note": ""
+},
+"02_Main_Menu__menu_slider~9AoRk4J9cblfleOFRw6Z": {
+"v": "cut",
+"note": ""
+},
+"02_Main_Menu__menu_slider~his": {
+"v": "use",
+"note": ""
+},
+"02_Main_Menu__menu_start~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__beam_descend~HMvsvje8ej1cfIYftF14": {
+"v": "cut",
+"note": ""
+},
+"03_Nights_and_Rounds__beam_descend~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__beam_descend~q1jP3IWB5iA7OG6psDcG": {
+"v": "cut",
+"note": ""
+},
+"03_Nights_and_Rounds__last_kill_slowmo~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__night_end~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__night_falls~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__night_start~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__night_thunder~5EZz41UcLD4mKLAJMHQ0": {
+"v": "cut",
+"note": ""
+},
+"03_Nights_and_Rounds__night_thunder~Fqh0VOLaN75sQE3SVzLC": {
+"v": "cut",
+"note": ""
+},
+"03_Nights_and_Rounds__night_thunder~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__night_wind_loop~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__round_end~his": {
+"v": "use",
+"note": ""
+},
+"03_Nights_and_Rounds__round_start~his": {
+"v": "use",
+"note": ""
+},
+"04_Special_Nights__bloodfog_ambience_loop~lCaO7FRHoFRmSkgFjlSs": {
+"v": "use",
+"note": ""
+},
+"04_Special_Nights__bloodfog_start~KCp6VEu8VRgD1sTcEXUW": {
+"v": "use",
+"note": ""
+},
+"04_Special_Nights__champions_ambience_loop~UIIUtjf2C2L6QIPkrP7v": {
+"v": "use",
+"note": ""
+},
+"04_Special_Nights__champions_start~rsKsWdhwO6vjieRg5sf2": {
+"v": "use",
+"note": ""
+},
+"04_Special_Nights__incursion_ambience_loop~gTtmaZAVVDcScsXsQMlc": {
+"v": "use",
+"note": ""
+},
+"04_Special_Nights__incursion_start~bCGE2F6Sldy2j9pYXYQB": {
+"v": "use",
+"note": ""
+},
+"04_Special_Nights__pack_ambience_loop~JHMUA3Ql0LuNMlDO0qVh": {
+"v": "use",
+"note": ""
+},
+"04_Special_Nights__pack_start~qMcPLkhNmSlPCzhKqwrP": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__ash_pile~kN6qZXnrrYrjvkqRaHG5": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__ash_pile~uqdsakjDrFSoChwgYBKW": {
+"v": "cut",
+"note": ""
+},
+"05_The_Dead__bloater_burst~Qkrbtzdtv7vKmIyFuRcE": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__body_thrown~JbyVl1xdI36RVDDdGgEp": {
+"v": "cut",
+"note": ""
+},
+"05_The_Dead__body_thrown~NW0qGUAHQVUY3WTnScHO": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__crawl_bite~WsyFlqY47DkpniOrOVSX": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__crawl_bite~ljNmN0xiPJyr2uYpMCdd": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__crawl_bite~vyH0mOfJpLDQ1uRyiL38": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__crawl_drag_loop~0XMu97aVpJR16GYst8SG": {
+"v": "redo",
+"note": "this needs to not sound like metal scraping stone"
+},
+"05_The_Dead__crawl_drag_loop~MZHDYhSLPKIGeSmGmE4D": {
+"v": "cut",
+"note": ""
+},
+"05_The_Dead__crawl_drag_loop~Md6M3V4ZwpV276bsQg9A": {
+"v": "cut",
+"note": ""
+},
+"05_The_Dead__crawl_drag_loop~rnDWymQQvNNqeXSiGk2c": {
+"v": "cut",
+"note": ""
+},
+"05_The_Dead__flesh_death~UGZhb6a6LzJjKRlDmap1": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__flesh_death~V4qCMb20JMwsVG2K8MVB": {
+"v": "redo",
+"note": ""
+},
+"05_The_Dead__flesh_death~aR5vwRR1ndsiWoGROkDo": {
+"v": "redo",
+"note": ""
+},
+"05_The_Dead__flesh_death~nTU72L38D9pr0YNLUoWU": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__flesh_death~tkt4WkYZc1M9Ly77ewAF": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__flesh_death~uz8sVPhbAikUeYtHDd4M": {
+"v": "redo",
+"note": "This does not sound fleshy it sounds like skeleton bones."
+},
+"05_The_Dead__flesh_hit~5PCQVCgDk3XpXNmm94IO": {
+"v": "redo",
+"note": "this sound effect needs to sound more fleshy and less boney"
+},
+"05_The_Dead__flesh_hit~GeDz4AzMkFZFi8BhYT5C": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__flesh_hit~Nd9ujNugxUQYzDPHNTHg": {
+"v": "redo",
+"note": "this sound effect needs to sound more fleshy and less boney"
+},
+"05_The_Dead__flesh_hit~Ur4nVMGaK3sQvH145IzV": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__flesh_hit~fukgtMQXGJAFoVGUqQLL": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__flesh_hit~zrbNnpI1CgCr19zPXszZ": {
+"v": "redo",
+"note": "this sound effect needs to sound more fleshy and less boney"
+},
+"05_The_Dead__headless~hudSRhKief9SAcMQ8YNM": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__headless~zupPMgn1f3dhuKm6YD1y": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__hit_player~LchNgO41RvJZSw9Dl0Kd": {
+"v": "redo",
+"note": ""
+},
+"05_The_Dead__hit_player~MsAB4rWO6AaakUoFma1L": {
+"v": "redo",
+"note": ""
+},
+"05_The_Dead__hit_player~lwbLVsnmvaTkG17v9A3F": {
+"v": "redo",
+"note": "The player pain grunting should be the sound for this."
+},
+"05_The_Dead__legless_fall~5Mkqdsc9SiaYmUfeKaPV": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__legless_fall~PxW8YjpieF3eBlzcgGYA": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__legless_fall~gvd3qiJR2slcTSGs9UWt": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_ash~HSZzchjhGGCUHprbXaxb": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_ash~ipQREI6IkOiw29BOMNWT": {
+"v": "cut",
+"note": ""
+},
+"05_The_Dead__limb_ash~ySyOijhXwfGf1pn7mIjr": {
+"v": "cut",
+"note": ""
+},
+"05_The_Dead__limb_blast~AaYN16S12pt9VIoZl7qa": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_blast~Kcza2HmpUdqEV8BmIQmO": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_blast~oRH8rn7Ib67U7m4C4wUe": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_cut~1U5ovndjAYPOjSF7wcQT": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_cut~Ny9B73Fo6kUUlhZWa3YM": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_cut~rejFUtf6Jyya4yfJocfH": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_land~BxfJK2jxBGrOpBUPZTxO": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_land~Gdmz2kDxHdXGGmqZTMnB": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_land~qk6cliuNvSJIJDvYOu7v": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_shatter~RwNbUox1UHkaG7RcDXHG": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_shatter~W0EnwvIWzOqs7AUZFcXL": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_shatter~oY1cwxYW2PCqwVGHxREc": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_smash~2PxpLjoSMQdiIacHwhOh": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_smash~YxCMgMoxcZvTsCEWKIDG": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_smash~nQ3l5uoVmKSJ325oamRA": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_tear~DIQSTCQ4KyVSCwhRBhgg": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_tear~k7101CV4oMTgsDW7gR8k": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__limb_tear~kdcBQb3NV7wpXUxhXDIi": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__soul_torn~RGTJNVlJcgzSA0XeRXnY": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__soul_torn~ioTyiD235gNMlCPKhejq": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_ashspawn~2cufi9KyaF6qWptL9Fx9": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_ashspawn~9VDzvuDv0AIaj7sWsXa2": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_ashspawn~IYS7ehDnhAVO5RQW7cDC": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_brute~Qt49tAN0RFXJDLLFPHt0": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_brute~j8yS6XoDfd9vUCurnCjB": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_brute~xwxWwMJNO8niPRfS1rMr": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_draugr~O6zV8aXQHAGuTinZgJMX": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_draugr~c6YEuS7jRP7EVRP1iLbi": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_draugr~yUMjLOgITXcvGl9MNz5R": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_hound~2cR86dkd01vhH1mgwNlh": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_hound~TBPb1tNlYPfIUJnyqtHk": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_hound~vEWfju9GkHX2uWY8E58c": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_hunger~6LlKXxENnC1zjKUY6nY7": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_hunger~DzmHmolzDarbTzaHRsRv": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_hunger~Or5iIQpJ4cyA54J2jPFv": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_runner~FbHVsT8QJUe3NYskdqIi": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_runner~JIZtvKqiyz4VGyT8oSCd": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_runner~YqPPjaokNn1SY5TCh1kh": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_skeleton~7zW2l8pODr1cq6XiwTsL": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_skeleton~9K4uyITmFelRge3Fqygd": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_skeleton~VVyohzLnlLmv8UTxC0KG": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_walker~Ewa88AW8m4IaU1CMHw1d": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_walker~aCn193D37WbPvwjWDUpL": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__step_walker~rp9ij9NBzHFbPesPxbFC": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__swing_claw~Bm7GFzFzOpUHTGOrI5rr": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__swing_claw~NiUvabyBFnvVULI95fG9": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__swing_claw~PxFcGhNK3FBW0PFy2Vpd": {
+"v": "use",
+"note": ""
+},
+"05_The_Dead__swing_claw~x6gevhqGEoLH28SvHzvV": {
+"v": "redo",
+"note": "these should be softer and more of a whoosh swing sound"
+},
+"05_The_Dead__swing_claw~xwt50ZrdCymbf4QW051t": {
+"v": "redo",
+"note": "these should be softer and more of a whoosh swing sound"
+},
+"05_The_Dead__swing_claw~yHh8Fq9bfbY4mkziI6gT": {
+"v": "redo",
+"note": "these should be softer and more of a whoosh swing sound"
+},
+"05_The_Dead__wailer_scream~9IuZfB3Wb5JBnrCyMeq1": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_breath_in~NUUO5tSfnVF41samsgzE": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_breath~8LmNRNFDTWJlSKZ0VtrC": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_claw_raise~hmDskBS1Dar7Thw4GjUZ": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_claw_raise~s1YkVvcfmKajZWbZfDec": {
+"v": "redo",
+"note": "this should be a whoosh sound"
+},
+"06_Bosses_and_Champions__boss_claw~waa19Bnc5SftSN6stEH1": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_death~8vCIWSDqjkq7W6W9vFbS": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_land~zeAlbyvcT7et7g27FnoD": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_leap~XHrwl6kPL62HTdnD15SE": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_quake_warn~m5jBUbY5fFtjKzN7YzyW": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__boss_quake~TvZ1AVWUlQsl3SiNKdVv": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__champ_arrive~zFfu0dB9GNiHokVMIRKj": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__champ_chain~hmLc3qseZanb6uyT93qO": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__champ_enrage~K7Fll5227qNRNqbicUBT": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__champ_summon~ioqmBGXcKBMl9YJUNIVK": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__champ_windup~EXwvhICmO1WkHPgdEl1l": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__echoalduin_arrive~BUNBuT0bAeEbdxifdkUj": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__gehenoth_arrive~f1ozqYjujVOWNQV9h1qA": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__giantbrute_arrive~seNAGzo4aPm7tFnrOaXp": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__grahzah_arrive~zzq2dlp0YfXjju0VNyEM": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__grimmvar_arrive~rrIq2rogvs7m2upr2PKn": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__huntingking_arrive~AKSOkuowYxiEKZHv9aFl": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__minotaur_arrive~QgnriPFkjBt9wxWHcDRn": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__ogrimlord_arrive~5Amr39CU5pr5ZKXuFL9K": {
+"v": "use",
+"note": ""
+},
+"06_Bosses_and_Champions__plaguedragon_arrive~7X45jSbR43A2IntvTQLo": {
+"v": "use",
+"note": ""
+},
+"07_Dragons__aether_arrive~zXdcU3JTpC8aJ39GcY0H": {
+"v": "use",
+"note": ""
+},
+"07_Dragons__dragon_word~H2C0uRNFWhI8e4i0CiG9": {
+"v": "use",
+"note": ""
+},
+"07_Dragons__otherworld_arrive~vgCdR2voFzVPk0ERYAqk": {
+"v": "use",
+"note": ""
+},
+"07_Dragons__sanguine_arrive~6H9MSiukAo4FaigB7Pke": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__altar_hum_loop~3KXVDKw5KkNepo4mOnNK": {
+"v": "redo",
+"note": "I like the ethereal hum but remove the scratching sound in the background"
+},
+"08_Echo_Altar_and_Trials__altar_hum_loop~d0nMtsdT0gmXJZqkO7GA": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__altar_open~7ECvexQ0zihjQPodU8zC": {
+"v": "redo",
+"note": "this should be a soft low hum"
+},
+"08_Echo_Altar_and_Trials__altar_open~gresrf8TaLkUTTVlTmts": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__armory_buy~5JrHOZbqEXz93uK775WK": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__armory_buy~ZleSLuRlp5kVo4HyQadp": {
+"v": "redo",
+"note": "this should sound like a ping matching the alter menu opens sound theme"
+},
+"08_Echo_Altar_and_Trials__city_freed~2jpePd5uM63H1thN07RL": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__class_chosen~0YeBep4Hzv5hR9rYQJxJ": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__felldir_appear~usvnlGWbTuuIGnDq9JzP": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__hold_hum_loop~RsvJQGUrVYOIoNsidpdJ": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__hold_hum_loop~fgJ0aUCVOT6qt9bN7h4F": {
+"v": "redo",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__hold_hum_loop~ogLrTxU7LPSGkIB4LAHD": {
+"v": "redo",
+"note": "this sound effect should be a low but slightly different hum from the echo alter loop sound."
+},
+"08_Echo_Altar_and_Trials__hold_reset~5XPkW1WAt4rAroF5DTok": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__hold_reset~6XrImPVtO5oD3SxNaVAe": {
+"v": "redo",
+"note": "this sound effect should be a low but slightly different hum from the echo alter loop sound but an error ping sound effect"
+},
+"08_Echo_Altar_and_Trials__kit_claim~Bm1Y3mYrxhCrbRk8RH8J": {
+"v": "redo",
+"note": "this should sound like putting something in a backpack"
+},
+"08_Echo_Altar_and_Trials__kit_claim~GOgJA7tlDf3NsifehJGG": {
+"v": "redo",
+"note": "this sound effect should sound like picking up an item very soft equip sound"
+},
+"08_Echo_Altar_and_Trials__kit_claim~Y8ozCE5V4D2FXnFjBD3H": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__priest_called~6xCZHDaeSnSw6gdDfTe2": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__priest_slain~4rPseq2PD8InZ29qSU22": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__relic_drop~5fiW59whQDLRpP9rB18h": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__ring_fill_loop~5Zvl3KQ0wjz7hgGyarXF": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__ring_fill_loop~EfvKyrvtGjDjKj52mP65": {
+"v": "redo",
+"note": "this sound effect should be a low but slightly different hum from the echo alter loop sound."
+},
+"08_Echo_Altar_and_Trials__ring_fill_loop~lGcEBQUfk4fXNIhmcIbR": {
+"v": "redo",
+"note": "make this a lower tone"
+},
+"08_Echo_Altar_and_Trials__seal_break~1EFb5ZuCviXoBJ7xVWrt": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__seal_break~FHC9a6JXpTIGPMiQGbA3": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__shout_learned~O0UaqFYYhVNmXpLNVKpx": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__soul_fly~gTi2pYq1FIOZrJDUnw7r": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__soul_fly~rstavBsiOP25nhcVCvq0": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__soul_fly~v1qCiQcLTWyxipM7snrY": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__soul_taken~YaIIPPFvtzu9gU82q4Rc": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__soul_taken~d4bXPrn4qxxnUI24eqkI": {
+"v": "cut",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__soul_taken~r6WvuVUeQegslxac9I9I": {
+"v": "cut",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__trial_done~K2XtPQZpi1m8Ls4c1BTr": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__trial_fail~A1NdNxcza8bRWGogXDoh": {
+"v": "use",
+"note": ""
+},
+"08_Echo_Altar_and_Trials__trial_fail~mcnl4FmWcrU9g4HYqZnG": {
+"v": "redo",
+"note": "this sounds too similar to the trial completed sound."
+},
+"08_Echo_Altar_and_Trials__wisp_rise~E286V4ZS0sTscHRteg9U": {
+"v": "use",
+"note": ""
+},
+"09_Tablet_of_Mysteries__tablet_break~pPv61zCWmW5hnM8qj75y": {
+"v": "use",
+"note": ""
+},
+"09_Tablet_of_Mysteries__tablet_land~Hcz022DqoB151EAy5esY": {
+"v": "use",
+"note": ""
+},
+"09_Tablet_of_Mysteries__tablet_lowuses~NR1Gto1TMYWZSfD70rnv": {
+"v": "use",
+"note": ""
+},
+"09_Tablet_of_Mysteries__tablet_open~8kwPAU3EOo0EVkeYDLud": {
+"v": "use",
+"note": ""
+},
+"09_Tablet_of_Mysteries__tablet_roll_loop~bVBzbpIqenpjnuAFkiDK": {
+"v": "use",
+"note": ""
+},
+"09_Tablet_of_Mysteries__tablet_roll_loop~s4AujAhHolsXsGmk8Z0F": {
+"v": "redo",
+"note": "this needs to sound magical to match the roll animation"
+},
+"09_Tablet_of_Mysteries__tablet_take~aICAkBQXlcBV7WJacfmd": {
+"v": "use",
+"note": ""
+},
+"09_Tablet_of_Mysteries__tablet_tick~7l2jdDYDDGfPeBPc04Vm": {
+"v": "use",
+"note": ""
+},
+"09_Tablet_of_Mysteries__tablet_tick~SxaCeDaYHoEia2n14CI3": {
+"v": "redo",
+"note": "this needs to sound magical to match the roll animation"
+},
+"09_Tablet_of_Mysteries__tablet_tick~VRS31zmIiEQvwGE8WaYv": {
+"v": "redo",
+"note": "this needs to sound magical to match the roll animation"
+},
+"09_Tablet_of_Mysteries__tablet_tick~Z0Hi8ZtzDiUXgqD7nixX": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_bladesong~nxIvKiASFn92QnGZY7ao": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_boneburst~ICVAnpK1H5wKOFkUlFE8": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_bountyhunter~mDOJKf7TnhCHWydgfWvq": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_buy~1cMPp7YcLboYGHm1MPhU": {
+"v": "redo",
+"note": "this sound effect should be a low but slightly different hum from the echo alter loop sound but a low ping sound with a potion liquid sloshing sound in the background"
+},
+"10_Brews__brew_buy~EGw37F7Kros9PoLFqjv8": {
+"v": "redo",
+"note": "this needs to sound like a purchase but fits the echo alter feel"
+},
+"10_Brews__brew_buy~vgDCOUi6OgWRJLOtn4DM": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_catalyst~My7dgHBYmauw84qJ6WKU": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_dragonsblood~l4UnAP7voyrtGxU8LZLc": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_drink~d4W3YihSt3Qi5yL19wRj": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_drink~pCQ1QcytDCHb0up7IaXk": {
+"v": "redo",
+"note": "the exhale at the end sounds like a man I need the audio to be universal so make it just the bottle open and a few gulps"
+},
+"10_Brews__brew_emberecho~uAzWxmFr9mFoCICYk2wx": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_gildedtongue~AfbBTWVZWE8iPzz6Cfk4": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_gravefury~CWdrtod11HIQmPZoNOWa": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_laststand~GSj3EPni3UFtgUaXF68s": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_laststand~yYY5B8LSW9WnPPcVtaBr": {
+"v": "redo",
+"note": ""
+},
+"10_Brews__brew_manafont~JU4ebDDXnDfxYuPJMdbO": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_overflow~jCoKUxyoBDfzA6XySm67": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_packleader~BV0ZakrDBnPppTys6t9N": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_quickhand~7fZ8Fg2U4H0elFV5Jt9y": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_quickhand~ZbsENg1rc3xiXBdtSKF4": {
+"v": "redo",
+"note": ""
+},
+"10_Brews__brew_quickrevive~1x3ZQ7klSCUjLzd7gxgq": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_quickrevive~9oHKr80ztfWilZEMnZLS": {
+"v": "redo",
+"note": ""
+},
+"10_Brews__brew_refund~ERbtRtrM3roBqeNs0SCb": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_spellbinder~kvQtTVPOlFNEXmcUwZv5": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_spellguard~5WEIl0AuiaYghzC3nMQj": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_stormrunner~nirJF51Xtwdbxp3F8O62": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_trollshide~4yxY9wG5D4Mugfz3pcz4": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_trollshide~lSBu3q3u8pSkxbLwMUst": {
+"v": "redo",
+"note": ""
+},
+"10_Brews__brew_volatile~RNRUFNqjv5obPlcUIKPU": {
+"v": "use",
+"note": ""
+},
+"10_Brews__brew_wellspring~ifbuOYqlxvVcQRJjmsz1": {
+"v": "use",
+"note": ""
+},
+"11_Movement__land_heavy~7ndLIc86jJmYraLcRFeW": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle landing on the ground"
+},
+"11_Movement__land_heavy~D5q6JulhA3QqldkBHbOu": {
+"v": "use",
+"note": ""
+},
+"11_Movement__land_heavy~DmThJfAltTZFO4ZWMBKI": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle landing on the ground"
+},
+"11_Movement__land_heavy~ES55jFUbn2Qs0Y2BO91l": {
+"v": "use",
+"note": ""
+},
+"11_Movement__land_heavy~ItxB7kKJw0xHVqF48cIN": {
+"v": "use",
+"note": ""
+},
+"11_Movement__land_heavy~TfEJzzJbew0mOiGjCndk": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle landing on the ground"
+},
+"11_Movement__slide_loop~rsOCVp4A2e3XDcbkqMyC": {
+"v": "use",
+"note": ""
+},
+"11_Movement__slide_loop~wHLQNNg455oE7qXZiq0p": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle sliding on the ground"
+},
+"11_Movement__slide_start~3ts17fwsL2vks2jK99VD": {
+"v": "use",
+"note": ""
+},
+"11_Movement__slide_start~CSwyqR7MwnzxmSa1CA7q": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle"
+},
+"11_Movement__slide_start~QGXrTLMmqFE037d4ReXl": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle"
+},
+"11_Movement__slide_start~tPIWpuE2xAMO7rx4i8FQ": {
+"v": "cut",
+"note": ""
+},
+"11_Movement__sprint_start~VBWSB58bI87UwGsoXcX1": {
+"v": "cut",
+"note": ""
+},
+"11_Movement__sprint_start~dMXdGD6Y74UNw7kpuh2v": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle"
+},
+"11_Movement__sprint_start~eZsWPfAzwEjsFroaREJJ": {
+"v": "cut",
+"note": ""
+},
+"11_Movement__sprint_start~uOWdvDgVEN3eR4ZeEzFU": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle"
+},
+"11_Movement__swing_trail~3mHfe8D9zCvu7GHoUVhb": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle landing on the ground"
+},
+"11_Movement__swing_trail~JOjNlJN8B46j58YIX5m1": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle landing on the ground"
+},
+"11_Movement__swing_trail~OC85szCQjZEHDWDHNe5I": {
+"v": "use",
+"note": ""
+},
+"11_Movement__swing_trail~Yv8cUdlwlRsMq3W7rKyO": {
+"v": "use",
+"note": ""
+},
+"11_Movement__swing_trail~ncfh2ujQvOxHD8znOi08": {
+"v": "use",
+"note": ""
+},
+"11_Movement__swing_trail~o2BzNjNJKZrNKF3y6HoB": {
+"v": "redo",
+"note": "these are way to short and need to be very soft and subtle landing on the ground"
+},
+"12_Elements__arcane__burst~g0Wejri6dhFRS27lUdhx": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__burst~sMTepTrTrH0IsGSVyLLu": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__cast~LZbQn4i4IeEHn2WgjyKR": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__cast~ZcSBj2HLmCtieW2LlIOf": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__cast~nQd9gT7wLJaXzl2v5bK3": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__charge_full~pInsy4OmES2Ldbolgoii": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__charge_loop~CntmpCiBNtqUKf4f7uZa": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__fizzle~eB4hOIb6fZo3SCHi7z4h": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__hit_burst~Yl3hRPWn3AQH8lk6iuNJ": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__hit_burst~ldwApPFjKgBTOyEpuMzX": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__hit_burst~rfxvQD186J230TCmqDeY": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__impact~22PaUvuvOwUObz0LAh4m": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__impact~lZIoUEpGc718T5Yw9qPd": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__impact~nTRYulF002TnWdcpjzX7": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__kill~GT9gf1j0IxyAeIkIyr7z": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__kill~rLdarxVJAR9khgfBRTvF": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__linger_loop~IXocvF2UHfH8YHpv03W2": {
+"v": "use",
+"note": ""
+},
+"12_Elements__arcane__travel_loop~N6xXFOFrOpuO5cEaUpzc": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__burst~6JK9INGHRrkthibseIkT": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__burst~p6zO16nrB1sOKhP67NiA": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__cast~49NF5EI9tBlfcDMzXk95": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__cast~XvHfT5wKyLYHYJTbOo1r": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__cast~vQ7V39zrpWTENyz4usow": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__charge_full~7PZAAqjeBZGrZzE6QJRq": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__charge_loop~3jDTT5pUIPlkFA5ORgM2": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__fizzle~cPAjONTmEf1f5xigvWHY": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__hit_burst~7mdpbuXRBfB6rGAL4fjB": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__hit_burst~J1C46d2uzlDIftvstfXG": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__hit_burst~tQtPoSbbahGtyWOXHCbE": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__impact~Q8tTIQu37RyC0PEasOJ3": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__impact~qS68uOcq85P4KbmKcTex": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__impact~qfEcSR3c8CEryEDHY3vz": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__kill~RHHTQrRcfFZk95DjPy82": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__kill~vIxNTVSuViamQOU1PcF4": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__linger_loop~cCvcIIfBwEseA1QiCFuZ": {
+"v": "use",
+"note": ""
+},
+"12_Elements__blood__travel_loop~iKcTQXF1CVbUBfF2xguV": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__burst~0Vxn2GgxOkTjquglxunA": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__burst~smaTIlQZfVkX9aW56GMW": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__cast~73Ah7v7JcdfJk0OwszT9": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__cast~Gg89cGjCGrme7CviN51X": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__cast~vFfM2ssTUJs0MjQU9suc": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__charge_full~Eg27YQKBVjxeVQPn37jn": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__charge_loop~66cm2a5x8BAeu5gPz8pl": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__charge_loop~Su20rO3sbYzOiDqrj44o": {
+"v": "redo",
+"note": "this needs to sound like fire charging up getting stronger"
+},
+"12_Elements__fire__fizzle~AkrUVYKa2txCf10NfAFM": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__hit_burst~H37FFkSxi8puOqpKmzLE": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__hit_burst~nLBw4UGRPv1oeB3x39cW": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__hit_burst~wuWT6sTRQqRBwjgN1Hul": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__impact~1i4SuxmjdTmKb35s2OGb": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__impact~EAZaLkRnqmjflf0urCyV": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__impact~tR7OG039bDiYkJlt7F9G": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__kill~adf6IjP8b4nxzykqkioY": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__kill~uZLZIn8OjPt6fZ3ZnHNg": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__linger_loop~Du1TE51pJEB4Q6SBYfO7": {
+"v": "use",
+"note": ""
+},
+"12_Elements__fire__travel_loop~tA7sjs9AANKuzmk3YBol": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__burst~TGvRWvzku8jDCEGeSjuM": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__burst~qyI6vejiJAu1imivjSlq": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__cast~1lfiif5mXnIWr3ZjOnKF": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__cast~iLKqJxwPnK1COCooGFZv": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__cast~xafRFoxafKrUvNvBtLDB": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__charge_full~djQ0edyU3zeWvJMsvNEP": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__charge_loop~HypHCnoinqXSaE7SHNom": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__fizzle~xRU4fx3DIV9tPjTuqoEa": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__hit_burst~BGhW8nKtqdqJXYAZBLw8": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__hit_burst~YKrolNtOK5wQTM3DUXTr": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__hit_burst~g7VvgZESoflkSgiXG7NT": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__impact~MXgQYeWu9LMQ5JaO8mZu": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__impact~dVAzvieyCba5XppNHDuN": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__impact~p9ekxE67Oxx0SrLF1Rty": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__kill~VdMZjIEtk0cPB25gxLHe": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__kill~fegQ2I6tkCxusZPyUOmh": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__linger_loop~QXJT6QUhIBxFG0NfmIs9": {
+"v": "use",
+"note": ""
+},
+"12_Elements__frost__travel_loop~eIFcmoElVs01cFNu37wh": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__burst~6rJs2ejchr8Fi2fHcZ9y": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__burst~RYaQap2EolQpYs8puYdo": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__cast~aZ2LIDFcMig3Oqin0haN": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__cast~cqwyNbFsPfCTvADVIgco": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__cast~kwQWiZWpTWaczPzYG7BC": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__charge_full~zGu92yGRKTcMB4zcdQcq": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__charge_loop~asjpNjn7ZbbMpREBih0s": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__fizzle~7I6tcq3YMXBQLBBbiMcv": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__hit_burst~MAcHTLFt96Utalg9D7Pa": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__hit_burst~VzGxbaOlge0sqqbp3qIV": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__hit_burst~W4P9JNZbiINQjHWj4S7j": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__impact~1dI2PuzAuDp72gIG9KVH": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__impact~UyfUxuP5k0ytN3JcWeTH": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__impact~h1obLzTOFYWrCWAcSBBC": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__kill~5jcKnZJWX1jQGIpnVuEn": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__kill~azjqkWvi4IFMkSOqH8tS": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__linger_loop~VstK2MUiyMh2MfJltEyD": {
+"v": "use",
+"note": ""
+},
+"12_Elements__holy__travel_loop~NGvQikXPY75brP7EXjdL": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__burst~TbiUc8bl5SGd6hU1qpz3": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__burst~iQrUZqwSJZAH7yiUiFOs": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__cast~DQ6KFd55oynNPQ6MMvGw": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__cast~KLidep3GefDACvnYjdbQ": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__cast~v7RlllcPc5b9Gp2lNbAR": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__charge_full~YJOTtoX83ZV75q3mpTjP": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__charge_loop~FruIKqG6EsyBSarUjrPl": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__fizzle~VDq5zansBL23LxjH4e9F": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__hit_burst~2SQv18fIKmo8kMeN2KLf": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__hit_burst~CETtm4QxQWJLGADslrOu": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__hit_burst~vxR1z0btdstoohlaA0gP": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__impact~0cyzZttknDhZ7nn7WkZZ": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__impact~6oc5SFjuXysrQWa9WBkM": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__impact~7E8WcAB1iIVPYtjkt4JQ": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__kill~fEd7cJFGxspHiylQ84u4": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__kill~rDO6gppfQygDT5EcGeSG": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__linger_loop~9LAS5eFPLfHgPbI4Ggwu": {
+"v": "use",
+"note": ""
+},
+"12_Elements__poison__travel_loop~zM8FvHQRvVydkRsWhi4Y": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__burst~FibA2uqcSxTQiMqFU3we": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__burst~Xt2V5LZVCoAuHkK5CwwM": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__cast~Ny00wHDnDONOW54KOtve": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__cast~emg1WCZsUfhzAJnSCiNy": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__cast~hHXIyaraQFhagTa50Jvf": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__charge_full~tbgnQbvgNjJziYwU0Jb3": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__charge_loop~VQCBGQIKn5fblUwXsWTG": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__fizzle~Gc2Fen2EzCu6StXiZ6Uj": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__hit_burst~KlVInuRZz4K1hSj3SEVo": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__hit_burst~YPCm9nSA5zbJMTxFePzZ": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__hit_burst~jWarADaHY2zWycuE5IRc": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__impact~Kjd6Zux4tMPCpxdFUCyY": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__impact~WLAaHmZwrm1VISQNGumF": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__impact~nDzfurty0qfSPQz9cuJM": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__kill~DJdYGP8lG9i5gfAC5DAl": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__kill~SUV6pcTczatad7FyHtWV": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__linger_loop~W7gVisTiGnijHXWyUF94": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shadowfire__travel_loop~slMh8HL77uznmeKDfi2r": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__burst~21tDLj0H5VMMdmcVqi83": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__burst~9s4xRHHKKFxi2wRPlgUg": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__cast~5efUQR7gPbEOhkyF9CTH": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__cast~blTH8mpWvci4yO39G8Rm": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__cast~gjBfLgBgZiNR9qYp2k8E": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__charge_full~j6mzXcph3PG7icL6vRCH": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__charge_loop~Lab1VtRZrHAqo5YSvlxt": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__fizzle~HEH98vv2pGuHMUCMB3FZ": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__hit_burst~1tKWAzwXAcGJAMqhAnl6": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__hit_burst~lPUOtAPBkxW6JvM2GvwX": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__hit_burst~sUXNdFOKD2SaCNDPexvz": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__impact~41gquTAlkVxa6xiwF24p": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__impact~t7CVjYO2pwOYWJ5tQHPt": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__impact~z2oOvoBWHYVN2a3l4VTH": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__kill~ncGN6mkfLMEyIdTMuoQS": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__kill~noszLcJePPbzxkx55B2g": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__linger_loop~Y6qtlB3V6D4CCvPXwOAo": {
+"v": "use",
+"note": ""
+},
+"12_Elements__shock__travel_loop~0DjmLEuorqR8wGuiMndg": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__burst~0VjaI5A6XSoav5AOVWox": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__burst~rbSinjgKi4vyPpKlKhRc": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__cast~2i6IlmMw7XcE8ohJ2y2d": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__cast~AkIHbkQj01uoMme9n51r": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__cast~J79p36hh70QPVfanH5X7": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__charge_full~o3L0OzRY8kmsEFiXGodw": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__charge_loop~sDzlKGAAqtrKUfx5MJ6q": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__fizzle~FznW2mBUt99e2wbVjMfB": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__hit_burst~fWkW7Ywh7YwjqMM2PmEp": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__hit_burst~ioJdtBh4l8SVg0e0dUOS": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__hit_burst~z3Y44gLAhsNsbVPzBXcx": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__impact~UCDcKmigDqxyya46Nmat": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__impact~USrm47xd2kSrFxhV4QIl": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__impact~cuCP7YGq3dOErsjD1n5z": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__kill~CdQsjnRK2AZUUuNeAyxs": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__kill~VKLGr3H3gSlifHozQsj3": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__linger_loop~aYqIFyGzLHP05bt2G669": {
+"v": "use",
+"note": ""
+},
+"12_Elements__spirit__travel_loop~Q0t0fRx4a5a9WFXMUGvI": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__burst~1QG7EJWqnSCvLtZVmBY5": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__burst~Nd7VezMTnfLGdMRiizva": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__cast~3VOC2PY3NvFEJaXQtFjQ": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__cast~9JfeRtkNYRcxgZrwpoeu": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__cast~B2r1ZUsny4ZwEPMCPpO4": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__charge_full~5fMU42oJEqhNUpPLq7iN": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__charge_loop~aC5CEMKgFyBVPB4TRoY0": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__fizzle~O3hxmbxzunMO18aZuDIn": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__hit_burst~4ZlDolQMGn8Co9k8Cx7a": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__hit_burst~54351CSUoESD4b8ceVzO": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__hit_burst~maxMd98xeuGaYF0lG2xl": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__impact~1rnoYNZBTExmVTBhJfw0": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__impact~Y1rsIhEbbnATe2w0wRiV": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__impact~grZ7fvPjpwZyLA7VOJgG": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__kill~dU8slfvZHUt1MUWfEphN": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__kill~nKycYCoBIxtAOZFqC494": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__linger_loop~ul4UwyISJIWtr0zftx4R": {
+"v": "use",
+"note": ""
+},
+"12_Elements__wind__travel_loop~nuWeuiWOq8Ntdy6N3gKu": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__draw~BlKXNYbi5GWaCDtYWQra": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__heavy~93bwoBzJWbfMKIRStJbz": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__heavy~uELztcbZVjoHs6JvMaqe": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__hit~2NmmF0aQDe4cFmxPvk83": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__hit~H3lRlt5CkMnCpViRUIoU": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__hit~NQ1Xo6qhA5qkKCTZpHkH": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__idle_loop~mHdpO3tu49KM4NkmgWBt": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__sheathe~l03RQn2ZoZplH99ue4Xv": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__swing~49czbFsMvLI9WPRm9lnB": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__swing~C6wPz9c2YVLdVK5QAz7D": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__swing~a8UfFmXDHU3AJQYTCZvA": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__ultimate~JZpQvtJSwcLymlCgRjs6": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__carian_wand__ultimate~hpC5Q90KOBd2unNq3fOO": {
+"v": "redo",
+"note": "this just sounds like a firework it needs to actually sound like a magical wand \"ultimate\""
+},
+"13_Class_Weapons__radiant_quarterstaff__draw~tmJORb0cWOxp70gxRyeE": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__heavy~CCEmereSh3IVGFNn6YxQ": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__heavy~ZuoemekrDFJrdwemIZrX": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__hit~jZu7gUxPBHMTQP8SfGDE": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__hit~lopUeBveVYuCwDjffFPq": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__hit~ohh5gNy7gDxxrW6CZ0Nz": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__idle_loop~VPOtx0ytdBrqAo8uBY7n": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__sheathe~xSyk8RTv78CtgdGwDuOj": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__swing~J4KzL0gAqSkRPp6kKN4V": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__swing~KLNi1a2Gbms5yNdOWL93": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__swing~inImp6fZ1YtERifmqTZa": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__radiant_quarterstaff__ultimate~U0QpH6ayMbYzRhGIbFcs": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__draw~jdNOPOBOew5ydRDahFva": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__heavy~VOskdtqStvTpAs5MhDnm": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__heavy~bMFOvK3J7c0g8YMod0jb": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__hit~BE46KsLgpj6kyYhetYsb": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__hit~JZJlKkbbxUDdpp4FFBVc": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__hit~k3AjGzzaaJG3Bd39nvZG": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__idle_loop~Bu2BTdsQIhfC0jQHLNxH": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__sheathe~GU7l2PRDkND1gzAvIbtE": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__swing~3CBUKFMkwGEN5s2NPc4w": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__swing~daWQyfhcF7fZPEX5Z0zg": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__swing~v7e9EfBJAlANy4LpcOcf": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__shadowflame_scythe__ultimate~SNsOWeYxbEZEHGhDazuU": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__draw~hnHJ63VUZoL4ANl5QdFD": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__heavy~Vm8oM3pQtnE4XyVqdOUi": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__heavy~bs88SJnUWjsqSvyOaZKQ": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__hit~GPha82FkgRnoIiEJdDjl": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__hit~UtNPizSGC1LeAjtf0LIJ": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__hit~l7YlFsyPuoyrmwMA482t": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__idle_loop~JduH4jJJiDAs42vGQnJk": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__sheathe~VuBN2OHGke3ThEDZn9yf": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__swing~0VVOnzhOxwRG8zW6QE9w": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__swing~5Uh25d1YtPlcgYzSeho6": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__swing~mrCOcCJ76Jjw1m4dyc8n": {
+"v": "use",
+"note": ""
+},
+"13_Class_Weapons__spellbound_rapier__ultimate~Z7ZNYIMeACRyKfSznUZD": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__arcane_line__cast~0U0ycXHaZowGx8dOPWnm": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__arcane_line__cast~7Spf3HeTz1XsUepkgx5n": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__arcane_line__land~OKbCCks4QDRc2ewwGW2H": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__arcane_line__land~wkcaTAWVyHDy7DeCgZMJ": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__fire_line__cast~gVff0C9vpxqayU5yipdn": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__fire_line__cast~uUTrLRzio97hK6AAaPEA": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__fire_line__land~ReCq1R5iqGCxUpyaS06f": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__fire_line__land~k6eZgiHpIbXISIrzDcq2": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__frost_line__cast~VmU7xpDx8lKTosw3qqBB": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__frost_line__cast~hNIPRyi1KtTjA8tGkwYU": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__frost_line__land~Y9iVj1bhpQJWSlb4ekpD": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__frost_line__land~qO0cyo0iKKJZ4li3Heyd": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__shock_line__cast~QtgNSwMUz3Ml3PZKSNp2": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__shock_line__cast~gPqTXZxCG6QPOWq8PwMi": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__shock_line__land~gDvQbOH5qpnOyWZQiihj": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__shock_line__land~x9PaYqBWehNnXWIDFKVe": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__storms_line__cast~G723kstw7zP6aqEJUPTj": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__storms_line__cast~sZ9m2VyiUN4O7eOOuljy": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__storms_line__land~F0lOuQBCIRVnsJ138zYn": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__storms_line__land~RdIij6hEMd0eWrnN7iRQ": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__sun_line__cast~bIPjQyfPcJ9TRhqtC26P": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__sun_line__cast~ftJsw0Ez6c2RdcXYAZ14": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__sun_line__land~7oTl9rEQ7hDNy1ogob9J": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__sun_line__land~RUB9am1lV5Roh15AlmTu": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__touch_spells__cast~DAsIOdeor23DfJL3jVrQ": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__touch_spells__cast~EGiKKyuTAWbhDL2f19JI": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__touch_spells__land~OZv7A6DYM1q848k9bLFx": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__touch_spells__land~oP6rfCqQBxhKjmQjQsQs": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__walls_line__cast~5uf6BWybeK4rfwIUDt0S": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__walls_line__cast~lfCO2bXFWlmlQpPcJYsA": {
+"v": "cut",
+"note": ""
+},
+"14_Class_Spells__walls_line__land~0xtJ5BKpuQZiQWNKQScM": {
+"v": "use",
+"note": ""
+},
+"14_Class_Spells__walls_line__land~Ku4m2WVWbqFjSAYHRK16": {
+"v": "cut",
+"note": ""
+},
+"15_Summons__summon_ash~pAhEdrKgnvbkSEiyc2Ez": {
+"v": "use",
+"note": ""
+},
+"15_Summons__summon_atronachs~5Zbi7KVTq6DvwvCCGrm1": {
+"v": "use",
+"note": ""
+},
+"15_Summons__summon_beasts~aWGNnpt6gHj3rpdNxL7Q": {
+"v": "use",
+"note": ""
+},
+"15_Summons__summon_daedra~WcS1Doxa9cQiTK1O90Ya": {
+"v": "use",
+"note": ""
+},
+"15_Summons__summon_dead~aN4rGyFtBQRigHrOGKVL": {
+"v": "use",
+"note": ""
+},
+"15_Summons__summon_dwemer~qXShnWPJLMJSmIHWGcOj": {
+"v": "use",
+"note": ""
+},
+"15_Summons__summon_sabrecat~AyTpI4e05E9iweBgTwUV": {
+"v": "use",
+"note": ""
+},
+"15_Summons__summon_vanish~FWx3k17xiigBybFok3jE": {
+"v": "use",
+"note": ""
+},
+"15_Summons__summon_wild~3xAikHYRL9pajJrH0gX1": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__acid_break~W6YgVoASdWP5EiccV3yb": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__acid_break~sk1QRT4r0wCyUcIDyiGk": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__acid_break~wrnLGnnUm4zUtdovCKBX": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__fire_break~JucNoTenYP3z6Jm5WGp7": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__fire_break~iX6wBN7ADxw1iMPIc5sp": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__fire_break~jujqq0W6Vd8QAbQBl2Dc": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__flask_draw~3nd7LXDfIFhbrkZ1lzb3": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__flask_draw~iFZ0EZmgna7ZhosY9aZd": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__flask_throw~7jOXNSBICJAIM1kyPibd": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__flask_throw~B0sdu3JVjRRnrtuufNGr": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__flask_uncork~Akf7cCnuKumPMBm8ZCLV": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__flask_uncork~lUEdgIIoGXgj5nUHqYLZ": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__frost_break~RepSBYR44Y1101L71Z1g": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__frost_break~UYrfRlXQ677nLI0GKuJf": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__frost_break~b2riqVL2gXtk0fPhlRuu": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__holy_break~fveGJ00m6RxssdB7WSc5": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__holy_break~gQNS87iRlDYSfKhJpxK8": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__holy_break~sBk5LvC0yHQwPnsJU2qr": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__shock_break~5jyi1VRCANfuCpRnBZKQ": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__shock_break~NgTAMahm02kTkMfHSocw": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__shock_break~yTSKyNXT9hyGBGGRRiie": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__tier_firestorm~RBCFwk07FvHHL8TKyT4X": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__tier_frostnova~0RlzAglIJeSpFCrjAOLc": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__tier_lightningstrike~OXvQTvaY97hr9PANGiGn": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__tier_lunartide~t1OrHyXXl0Azy1sN6PYA": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__tier_manavoid~tkDSL9rpb3dhC8YsjMmP": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__voidglass_break~R1s9hghmaSjpeEw6tFAs": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__voidglass_break~kHmSWYyJ6t4oGv2wULWR": {
+"v": "use",
+"note": ""
+},
+"16_Flasks__voidglass_break~sqxXrk2LAmHhFSpQTb9k": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__bane__ash_pop~EcVrqyVe1kWcE4hw7i62": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__bane__ash_pop~bqsty1Dz0cpMmTtrnm3G": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__bane__ash_pull~V4J2jCmEgOpkJ0kDFvNS": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__bane__ash_pull~vLsWBNHbKI6Wx6gfzHT9": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__bane__draw~9znRbKlH1jwSxyWelpC3": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__bane__idle_loop~MvstRZhtYakOLteKcgyO": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__bane__pillar~ny4eXI0aGWhtiLi4JtXI": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__bounce~2LlACRNM7uCY3UuEIXob": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__bounce~5tpYe7VK7lbeL4Lgbzv1": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__charge_loop~Fq1PlPjLRZFgXbZokWiH": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__draw~YbSEc56vUKipEMmZUTRx": {
+"v": "redo",
+"note": "this should sound like drawing a spear weapon"
+},
+"17_Wonder_Weapons__javelin__draw~dUSuzR9xQXS9Dc8bRybF": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__flight_loop~ipbf6oDE3BqlwZNZIAPx": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__flight_loop~uZIQDj168EUH0Q7qpGBF": {
+"v": "redo",
+"note": "this should be one whoosh sound on release of throwing not looped"
+},
+"17_Wonder_Weapons__javelin__idle_loop~kTJ7NuALJ1NNORWCM6HK": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__return~IrjuLAk4cJHNOSRiAOF1": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__throw~7kovp6zHoK3cXnrE3Oou": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__javelin__throw~ZN2SjQjEhYkof741IOwt": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__mutagen__cycle~Lf48JISdavwTyXeEzm5j": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__mutagen__draw~YrT2jhnsXaWjkZHCpIIw": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__mutagen__flask_throw~SMPRNF4XTY0ONTRDRPWw": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__mutagen__flask_throw~mrW3GgWuVUF0pGV9nFgX": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__mutagen__flask_throw~siTWRhgtjBzoJYD4oJhy": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__mutagen__idle_loop~OTdlEbf5s6oRwA91ByiU": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__slayer__dragon_hit~CFX5BF4g6y5bAFvjpkI5": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__slayer__draw~yJmlSaXZceFwWdPCemjh": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__slayer__fireball~fkttdc3RVRiHt8BMW5xo": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__slayer__fireball~uYz1G3HG0xKE8dx4kPKY": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__slayer__heavy_loop~pMfcODWi3Fes9rbgHSSh": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__slayer__idle_loop~SHVn0XPJHHlIYbGTiyGS": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__beam_end~Odld4we5jbb9nYXnkLxx": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__beam_loop~8cTGcoJqcKAI02B1uwI9": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__beam_start~WR14xalW4z3H6KtEizxR": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__chain~zXs71cZDmQZBHRei0fRP": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__draw~omxdlDjWNBxsAp5bfbm1": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__idle_loop~W4jEJxdHOPhjsxZLQXwf": {
+"v": "redo",
+"note": "this should be a very soft and quiet hum with faint whispering"
+},
+"17_Wonder_Weapons__soulcaller__idle_loop~vZoHYkFVVAzTkkTsRoPZ": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__sabrecat~qVyFDQrckhaPuBP4vfMX": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__soul_gain~YxC5gBElEzlPRC8fpZee": {
+"v": "use",
+"note": ""
+},
+"17_Wonder_Weapons__soulcaller__soul_gain~trdsvjq568KsKrb1dPNR": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__arcanemaul__heavy~6g9TXik2skqAM03YwoXj": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__arcanemaul__heavy~tZbhedaUswzTBGaujjP6": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__arcanemaul__hit~0lt6iLty1vQ5qqcFcM0x": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__arcanemaul__hit~kRRyOs6QltjYisq5tpep": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__arcanemaul__hit~pkDj4ihllsUmJZDomyZh": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__arcanemaul__idle_loop~vWzdiAWaHuEliOfHuVnW": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__glacier__heavy~GHOaueTz6zSoZ6C6nQo2": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__glacier__heavy~kRpTQRYpNGppGLKC6iNd": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__glacier__hit~AYDH3uZg23jyf5bp4rVB": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__glacier__hit~JwUSV3e34MS77KxCevWT": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__glacier__hit~lbr7k6grYeAR7sFaoHA2": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__glacier__idle_loop~Fza9oHK2NGmIeUXuItHw": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__griefblade__heavy~EpASeUPaYLfxBokWiwQV": {
+"v": "redo",
+"note": "these should sound like life drain since that what the sword does."
+},
+"18_Dragon_Priest_Relics__griefblade__heavy~Iwbo6DOXawKMLvQUXxQh": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__griefblade__heavy~a0zXwizYPwUj9dncl2s0": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__griefblade__heavy~yu2vZoAhQ2YlGnU0FShE": {
+"v": "redo",
+"note": "these should sound like life drain since that what the sword does."
+},
+"18_Dragon_Priest_Relics__griefblade__hit~9HNlbPERuQteNzRBFxeE": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__griefblade__hit~KZ8vAMolQOM9hH412LxZ": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__griefblade__hit~iyRvc4bHeEWIEgNWm5bh": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__griefblade__idle_loop~l78uJj7k9eZ9ggt3AxNM": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__keyhammer__heavy~WPSZ5dmcurn7Jfn7NAJT": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__keyhammer__heavy~gPeTBcacLcvAMmTCnomt": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__keyhammer__hit~0MaDE91q8G4xZAATTOXw": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__keyhammer__hit~92JkpQNuQV1MtzeTTybX": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__keyhammer__hit~q4OpRhpn3Lyc1ELWAUPw": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__keyhammer__idle_loop~0BRLBdduT8sqydJnJCiS": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__mistblade__heavy~QEViifrblK2dXylI4Eli": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__mistblade__heavy~iHR2mqRilYwORuKtzH3r": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__mistblade__hit~FGXlMsYmaA0KoRPlLTVd": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__mistblade__hit~PnNAJ3ctDVGajXZyREFY": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__mistblade__hit~krxguBzS6XYFvCiBtj8m": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__mistblade__idle_loop~ACsSqVkIG5c8jrNXLS2a": {
+"v": "redo",
+"note": "this should sound like a faint hissing"
+},
+"18_Dragon_Priest_Relics__mistblade__idle_loop~w72ptF7CfVucSP7Z8jBH": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__nightcaller__heavy~mkJDDZVq8NQc5zUMtDjk": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__nightcaller__heavy~vNYPQu2j8TUmPxp01po7": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__nightcaller__hit~6LpPUfE6xeN0gUiUXYOy": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__nightcaller__hit~kyXyRbE4Ndkz0KMZPYTT": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__nightcaller__hit~rL47az3LAtFM9KlZj3ni": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__nightcaller__idle_loop~C5IjZeqvtxWbCfNb1zeX": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sacrifice__heavy~SMOxCwbPXM2sZZndO18v": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sacrifice__heavy~uI9YIEIpW6cCGjKmvT3U": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sacrifice__hit~KXT0XqvDannd9sByECSS": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sacrifice__hit~UlEsJ0zbGere4a6YtwBd": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sacrifice__hit~h0PljD1n8HDx98wlL35R": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sacrifice__idle_loop~3UbT2BC03i7QWDIr88R1": {
+"v": "redo",
+"note": "this should sound like a faint mist hissing sound"
+},
+"18_Dragon_Priest_Relics__sacrifice__idle_loop~WJOkpyqDfACDY2YDsWQ8": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sealbreaker__heavy~HtA64QioPuDyGoCSBkG2": {
+"v": "redo",
+"note": "these should sound like a magic seal breaking"
+},
+"18_Dragon_Priest_Relics__sealbreaker__heavy~aayNyZTryTw8H5zprNv3": {
+"v": "redo",
+"note": "these should sound like a magic seal breaking"
+},
+"18_Dragon_Priest_Relics__sealbreaker__heavy~ivPeQGrN0HNz5VSAc9wi": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sealbreaker__heavy~qYsYLPZh7ZzvA8SiF2nX": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sealbreaker__hit~IwlRSo6GEgua2U27D1Nt": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sealbreaker__hit~KZ9mPNhfcTCqu9Q4O2Cw": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sealbreaker__hit~oKBGDUmDo5OLIFa9DscG": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__sealbreaker__idle_loop~NTES0Y4MBpVzmPLdKz4y": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__stormblade__heavy~AOSXShmiMFKEEWvu3pTh": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__stormblade__heavy~y6pukmEj4cY1WaTqNQAx": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__stormblade__hit~QVavkNNdaAi2kxLgtMDJ": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__stormblade__hit~hV5EJQhLFFxY2BlnzzQT": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__stormblade__hit~nNubAT6OXm0DOQGRitmi": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__stormblade__idle_loop~0Up9fRB7gZ5NjvBS9zGf": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__stormblade__idle_loop~lCA0XmYTtNPLEZlialE4": {
+"v": "redo",
+"note": "this should sound like lightning crackling looped with no loud bang or whooshing"
+},
+"18_Dragon_Priest_Relics__windcutter__heavy~PtGKv9YhSF6K0ayA9bLB": {
+"v": "cut",
+"note": ""
+},
+"18_Dragon_Priest_Relics__windcutter__heavy~az3Mi0l4UjYveAmcVWQW": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__windcutter__hit~ISj16hVtsXeg9U66DDom": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__windcutter__hit~JY1sARmcCNLdCOBHj1DU": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__windcutter__hit~S3i9tEnZxmpEwK99cEgA": {
+"v": "use",
+"note": ""
+},
+"18_Dragon_Priest_Relics__windcutter__idle_loop~y5yXVAui9iubFTrWeqfd": {
+"v": "cut",
+"note": ""
+},
+"19_Tablet_Weapons__apocrypha__lash~DPYeJzFDq3gRTCBaPhrQ": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__apocrypha__lash~z8v2tylaMlSlDmZGF8qQ": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__apocrypha__ring~Fu27SCBUJ55anqZQ7915": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__apocrypha__ring~jSrEYO5cLVL8RVa01Xs8": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__apocrypha__squirm_loop~IIPolkTx5lXH4rFyjAMa": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__apocrypha__whisper~9SfoRYG5VAtBs9wj3sOv": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__apocrypha__whisper~TxmhR7UK9m8kGVZnm34i": {
+"v": "redo",
+"note": "this should sound like looped ethereal whispering"
+},
+"19_Tablet_Weapons__apocrypha__whisper~ZIi2Mx9o4ybbh5PZdulM": {
+"v": "cut",
+"note": ""
+},
+"19_Tablet_Weapons__apocrypha__whisper~mq3BtWkikm7fRjcIsNaj": {
+"v": "redo",
+"note": "this should sound like looped ethereal whispering"
+},
+"19_Tablet_Weapons__chaurusfang__acidburst~6XjidF9d0l4LJNmFjK1Y": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__chaurusfang__acidburst~dJXOk9RZVakPdtUh0XDC": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__chaurusfang__spray~TnIskXB6rWv5PdFWinGx": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__chaurusfang__spray~y0GIqmKXInhncMOblOjD": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__eclipse__frost_sun~HjKj3bXi1UJEqwDE4KOX": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__eclipse__frost_sun~IuqJTrb2Bd3y6odFOY4L": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__eclipse__heavy~OVfrk8TIztwOiWDIJuFS": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__eclipse__heavy~ae5GSnF8AzhvgLRb1fIl": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__eggsac__spiderlings~1dAagojpsXfmtivC1BVq": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__eggsac__spiderlings~VA9cMLDI8VzvwLhMmI04": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__eggsac__spiderlings~lv73GqbtzEKwqT1wn9xn": {
+"v": "redo",
+"note": "this just sounds like stone scraping it should sound like a fang bite."
+},
+"19_Tablet_Weapons__eggsac__spiderlings~rnez4cl2nWeGo1cif1VB": {
+"v": "redo",
+"note": "this just sounds like stone scraping it should sound like a fang bite."
+},
+"19_Tablet_Weapons__eggsac__splat~2pzK7hO6kVO8TJKHoQxo": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__eggsac__splat~eu885qnSl8ziq3pHBuEu": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__frostmourn__heavy~X6XcJ1gN8n9zuAtrtfuV": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__frostmourn__heavy~jqw0HE28vnEDeUmyub2g": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__frostmourn__slow~V4D0zJAz8NlWIUtvfuiy": {
+"v": "cut",
+"note": ""
+},
+"19_Tablet_Weapons__frostmourn__slow~fUF5oCwX5QbDQ5sV5LMK": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__gianttoe__launch~TIJCgYn61tggrpqv9sJK": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__gianttoe__launch~ZdhwDgG73CuyTrHIjZIK": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__gianttoe__stomp~9nCZ0TalzHe4k1rQYyRc": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__gianttoe__stomp~E9sZ2azuYjdo9Vygpdyb": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__gravebell__toll~7ZbUeQxsaaBbzWRdp9AY": {
+"v": "cut",
+"note": ""
+},
+"19_Tablet_Weapons__gravebell__toll~EOWIo9Lw7BQEEqV5x8XI": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__maceofbound__brand~AJ9BNzNAqLg6Kd5o5E75": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__maceofbound__brand~wggNydLZmIF6DjYNbcKq": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__maceofbound__burst~0I1mTnrPBJwVQXv1MhM2": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__maceofbound__burst~3D3ZgRViZ19SpYEAy1vA": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__rimewick__blizzard_loop~pL4UJionnG8XwegxCmjU": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__rimewick__freeze~UjLi0UFaAkFpOeXPcB0G": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__rimewick__freeze~kUeajXiVlzCDcMtFugFL": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__silverscythe__flash~egFZb74iCsIXP0DGq8JH": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__soulrender__full_loop~L1YEHyoexmUsniGKBU2z": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__soulrender__storm~BRBaIeW8U6Wx4b0z6mpU": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__soulrender__storm~Cus5xBd6TGusRaqLvvbi": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__soulrender__trap~3suSGiyWQe5xOynGG7ZC": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__soulrender__trap~Kk3taqSYpVgVbsCfgyjk": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__sweetroll__boom~fj6Fms52nzMaevKTxFxW": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__sweetroll__boom~nJgKHRm3g7RNIGljADDX": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__sweetroll__fuse_loop~Bj5Q24VDQFz0lmyXjPIM": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__sweetroll__fuse_loop~fSC08QVf28Nd8kpbuFIv": {
+"v": "redo",
+"note": "this should sound like a fuse being burned"
+},
+"19_Tablet_Weapons__sweetroll__song_loop~XqOxF8e5Zia3EwAne7Rr": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__sweetroll__throw~N4ymAsZENXO7cu7iJuPB": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__sweetroll__throw~aPwa1vefy3zPiZ2JbbRV": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__voiceofmountain__fusrodah~FLXjzgaqgbNXbkGaRelM": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__voiceofmountain__fusrodah~xgxn7DTP0Z6qtXyQZlCC": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__voiceofmountain__fus~YNr7O7GYotXxapuvJ2EU": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__voiceofmountain__fus~jyRFXbWJJtDiQoJlNKit": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__voiceofmountain__stagger~rJVM7mqDhD2IPdgxVjSH": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__voiceofmountain__stagger~tDK8Abwj6oYCrKQq1uGw": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__wyrmspine__heavy~MgWLhDiv6iO9jOGP63Ap": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__wyrmspine__heavy~srQtkX07DFdi73UoX9Ka": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__wyrmspine__pierce~VdfzkHf9r66KURlyR4z9": {
+"v": "use",
+"note": ""
+},
+"19_Tablet_Weapons__wyrmspine__pierce~WND7OdTsNrwmSTks93UD": {
+"v": "use",
+"note": ""
+},
+"20_Shouts__dragons_updraft~aQrqPnYFrokUL9eiEb4q": {
+"v": "use",
+"note": ""
+},
+"20_Shouts__dwemer_quake~tBp9nKSs7jgwcHXQaZx6": {
+"v": null,
+"note": ""
+},
+"20_Shouts__frost_nova~TTOTx6lfp0TYDtVhSEsn": {
+"v": null,
+"note": ""
+},
+"20_Shouts__raise_fallen~3ZzOpZxryUlFfTK9ZqL8": {
+"v": null,
+"note": ""
+},
+"20_Shouts__skyforge_volley~M5AtY1ZzhBqN5OSHvEtY": {
+"v": null,
+"note": ""
+},
+"20_Shouts__thunder_lash~Enr0fPXBr6a0150upwpE": {
+"v": null,
+"note": ""
+},
+"20_Shouts__tiny_terrors~zX9YhZVOLqQCj3LjglFp": {
+"v": "use",
+"note": ""
+},
+"21_World__glider_close~GE59ZQU56FRloE8ds1mx": {
+"v": "use",
+"note": ""
+},
+"21_World__glider_close~jEg81CvsMSiC8P4DCXuG": {
+"v": "redo",
+"note": "this should sound like putting the glider away"
+},
+"21_World__glider_loop~QwWIjnDyRNlG2CRVhUc6": {
+"v": "use",
+"note": ""
+},
+"21_World__glider_open~9L8eVUUg2zdsthem4dVY": {
+"v": "use",
+"note": ""
+},
+"21_World__save_game~S4MBUPXb85csg9i0Xkvh": {
+"v": "use",
+"note": ""
+},
+"21_World__wait_clock~vCkCyT1EHyuE87SxSTns": {
+"v": "use",
+"note": ""
+}
+}

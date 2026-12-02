@@ -333,6 +333,8 @@ folder('10_Brews', 'Brews', 'The Nordic brews: buying, drinking, and each one\'s
 s('brew_buy', 'A brew bought', 'A heavy clay bottle set down on wood with a coin clink.', 0.8, tail=CLEAN)
 s('brew_drink', 'A brew drunk', 'Uncorking a bottle and gulping a drink: cork pop, three big swallows, a satisfied exhale (no words).', 2.5, tail=CLEAN)
 s('brew_refund', 'A brew refunded', 'Coins poured back onto wood.', 1, tail=CLEAN)
+s('brew_bottle_toss', 'The empty bottle tossed away (after drinking)', 'An empty glass bottle flicked away over the shoulder: a quick light whoosh of it spinning through the air, faint glass rattle.', 0.6, tail=DRY, takes=3, lay=())
+s('brew_bottle_break', 'The tossed bottle shatters where it lands', 'An empty glass potion bottle hitting stone and shattering: a bright sharp glass smash, shards scattering and tinkling to rest.', 1.2, tail=DRY, takes=3, lay=())
 for b, nm, fx in [('trollshide', "Troll's Hide Mead", 'thick tough skin hardening: a deep creaking leathery stretch and a low thud'),
                   ('wellspring', 'Wellspring Draught', 'a spring of energy welling up: bubbling water rising and a bright swell'),
                   ('stormrunner', 'Stormrunner Brew', 'speed surging: an electric crackle into a fast rushing whoosh'),

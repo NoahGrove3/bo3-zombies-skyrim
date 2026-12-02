@@ -9,60 +9,30 @@ namespace coa::Picks
 	inline constexpr float kWeaponVol = 0.20f;   // every weapon and ability sound, the flasks too ("kind of a background noise")
 
 	inline constexpr CardSnd kCardSnd[] = {
-		{ "vahlok_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x11FD2F, 0.200f, 0.00f, -1 } }, 1 },
-		{ "nahkriin_hit", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x11FD2D, 0.200f, 0.00f, -1 } }, 1 },
-		{ "nahkriin_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x11FD2D, 0.200f, 0.00f, -1 } }, 1 },
 		{ "nahkriin_heavy", "linger", { { "Dawnguard.esm", 0x010FA0, 0.200f, 0.00f, -1 } }, 1 },
-		{ "volsung_light", "impact", { { "Skyrim.esm", 0x03F320, 0.200f, 0.00f, -1 } }, 1 },
-		{ "volsung_heavy", "impact", { { "Skyrim.esm", 0x03F320, 0.200f, 0.00f, -1 } }, 1 },
-		{ "zahkriisos_hit", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x00185F, 0.200f, 0.00f, -1 } }, 1 },
-		{ "zahkriisos_heavy", "impact", { { "Skyrim.esm", 0x023992, 0.200f, 0.00f, -1 } }, 1 },
-		{ "otar_hit", "impact", { { "Skyrim.esm", 0x03F20D, 0.200f, 0.00f, -1 } }, 1 },
-		{ "otar_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x100BAD, 0.200f, 0.00f, -1 } }, 1 },
-		{ "rahgot_hit", "impact", { { "MysticismMagic.esp", 0x9C5AF1, 0.200f, 0.00f, -1 } }, 1 },
 		{ "rahgot_hit", "linger", { { "MysticismMagic.esp", 0x9C5AF2, 0.200f, 0.00f, -1 } }, 1 },
-		{ "rahgot_heavy", "impact", { { "MysticismMagic.esp", 0x9C5AF4, 0.200f, 0.00f, -1 } }, 1 },
-		{ "krosis_hit", "impact", { { "Dawnguard.esm", 0x010E06, 0.200f, 0.00f, -1 } }, 1 },
-		{ "krosis_heavy", "impact", { { "Dawnguard.esm", 0x010E06, 0.200f, 0.00f, -1 } }, 1 },
-		{ "hevnoraak_hit", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x00A07E, 0.200f, 0.00f, -1 } }, 1 },
-		{ "hevnoraak_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x0059B5, 0.200f, 0.00f, -1 } }, 1 },
-		{ "vokun_hit", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x020D2C, 0.200f, 0.00f, -1 } }, 1 },
-		{ "vokun_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x127A41, 0.200f, 0.00f, -1 } }, 1 },
 		{ "vokun_heavy", "linger", { { "Skyrim.esm", 0x0AC037, 0.200f, 0.00f, -1 } }, 1 },
-		{ "morokei_hit", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x003E8B, 0.200f, 0.00f, -1 } }, 1 },
-		{ "morokei_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x02E0CD, 0.200f, 0.00f, -1 } }, 1 },
 		{ "stormtalons_third", "impact", { { "Skyrim.esm", 0x03F20D, 0.200f, 0.00f, -1 } }, 1 },
 		{ "stormtalons_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x00185C, 0.200f, 0.00f, -1 } }, 1 },
-		{ "gravebell_fifth", "impact", { { "Skyrim.esm", 0x057C65, 0.200f, 0.00f, -1 } }, 1 },
 		{ "riverstone_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x0059B5, 0.200f, 0.00f, -1 } }, 1 },
-		{ "wyrmspine_pike_hit", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x000D67, 0.200f, 0.00f, -1 } }, 1 },
-		{ "wyrmspine_pike_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x02A504, 0.200f, 0.00f, -1 } }, 1 },
-		{ "lanternwick_light", "impact", { { "Skyrim.esm", 0x03E5CC, 0.200f, 0.00f, -1 } }, 1 },
 		{ "lanternwick_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x02592D, 0.200f, 0.00f, -1 } }, 1 },
 		{ "lanternwick_heavy", "linger", { { "Skyrim.esm", 0x01995C, 0.200f, 0.00f, -1 } }, 1 },
 		{ "cinderclaws_heavy", "impact", { { "Skyrim.esm", 0x03C8FC, 0.200f, 0.00f, -1 } }, 1 },
 		{ "cinderclaws_heavy", "linger", { { "Skyrim.esm", 0x03EDC5, 0.200f, 0.00f, -1 } }, 1 },
-		{ "eclipse_hit", "impact", { { "Dawnguard.esm", 0x0132FC, 0.200f, 0.00f, -1 } }, 1 },
 		{ "wanderstar_cast", "cast", { { "Skyrim.esm", 0x03F37C, 0.200f, 0.00f, -1 } }, 1 },
 		{ "wanderstar_cast", "impact", { { "Skyrim.esm", 0x057C65, 0.200f, 0.00f, -1 } }, 1 },
 		{ "wanderstar_fifth", "impact", { { "Dawnguard.esm", 0x0132FC, 0.200f, 0.00f, -1 } }, 1 },
-		{ "frostmourn_hit", "impact", { { "Skyrim.esm", 0x03E5CC, 0.200f, 0.00f, -1 } }, 1 },
-		{ "frostmourn_heavy", "impact", { { "Skyrim.esm", 0x023992, 0.200f, 0.00f, -1 } }, 1 },
 		{ "silverscythe_fourth", "impact", { { "Skyrim.esm", 0x03F26A, 0.200f, 0.00f, -1 } }, 1 },
 		{ "bonereaper_kill", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x11F241, 0.200f, 0.00f, -1 } }, 1 },
 		{ "wyrmtooth_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x0059B5, 0.200f, 0.00f, -1 } }, 1 },
 		{ "bloodmoon_heavy", "impact", { { nullptr, 0, 0.200f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) }, { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.120f, 0.05f, -1 } }, 2 },
 		{ "bloodmoon_heavy", "linger", { { "Dawnguard.esm", 0x01377D, 0.200f, 0.00f, -1 } }, 1 },
-		{ "javelin_throw", "cast", { { "Apocalypse - Magic of Skyrim.esp", 0x023DF7, 0.200f, 0.00f, -1 } }, 1 },
 		{ "javelin_throw", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x000D67, 0.200f, 0.00f, -1 } }, 1 },
 		{ "javelin_land", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x000D67, 0.200f, 0.00f, -1 } }, 1 },
-		{ "javelin_bounce", "impact", { { "Skyrim.esm", 0x03C8FC, 0.200f, 0.00f, -1 } }, 1 },
 		{ "soulcaller_beam", "impact", { { "Dawnguard.esm", 0x011CDD, 0.200f, 0.00f, -1 } }, 1 },
 		{ "mutagen_elixir", "linger", { { "Dawnguard.esm", 0x00D62E, 0.200f, 0.00f, -1 } }, 1 },
-		{ "slayer_light", "cast", { { "Apocalypse - Magic of Skyrim.esp", 0x023DF7, 0.200f, 0.00f, -1 } }, 1 },
 		{ "slayer_light", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x000D67, 0.200f, 0.00f, -1 } }, 1 },
 		{ "slayer_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x02A504, 0.200f, 0.00f, -1 } }, 1 },
-		{ "bane_heavy", "impact", { { "Skyrim.esm", 0x05A6FA, 0.200f, 0.00f, -1 } }, 1 },
 		{ "scythe_light", "cast", { { "Skyrim.esm", 0x03F2EA, 0.200f, 0.00f, -1 } }, 1 },
 		{ "scythe_light", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x000D67, 0.200f, 0.00f, -1 } }, 1 },
 		{ "scythe_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x000D67, 0.200f, 0.00f, -1 } }, 1 },
@@ -79,136 +49,173 @@ namespace coa::Picks
 		{ "rapier_heavy", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x000D6D, 0.200f, 0.00f, -1 } }, 1 },
 		{ "rapier_heavy", "linger", { { "Skyrim.esm", 0x0DDE3B, 0.200f, 0.00f, -1 } }, 1 },
 		{ "rapier_line", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x001862, 0.200f, 0.00f, -1 } }, 1 },
-		{ "ffire_land", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x000D67, 0.200f, 0.00f, -1 } }, 1 },
 		{ "ffire_land", "linger", { { "Skyrim.esm", 0x0DDE3B, 0.200f, 0.00f, -1 } }, 1 },
-		{ "ffire_power", "impact", { { "Skyrim.esm", 0x0B5D85, 0.200f, 0.00f, -1 } }, 1 },
-		{ "ffrost_land", "impact", { { "Skyrim.esm", 0x023992, 0.200f, 0.00f, -1 } }, 1 },
 		{ "ffrost_land", "linger", { { "Skyrim.esm", 0x01995C, 0.200f, 0.00f, -1 } }, 1 },
-		{ "ffrost_power", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x02592D, 0.200f, 0.00f, -1 } }, 1 },
-		{ "fshock_land", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x00185C, 0.200f, 0.00f, -1 } }, 1 },
 		{ "fshock_land", "linger", { { "Skyrim.esm", 0x03F205, 0.200f, 0.00f, -1 } }, 1 },
-		{ "fshock_power", "impact", { { "Skyrim.esm", 0x044F5C, 0.200f, 0.00f, -1 } }, 1 },
-		{ "facid_land", "impact", { { "MysticismMagic.esp", 0x9C5AF4, 0.200f, 0.00f, -1 } }, 1 },
 		{ "facid_land", "linger", { { "MysticismMagic.esp", 0x9C5AF2, 0.200f, 0.00f, -1 } }, 1 },
-		{ "fholy_land", "impact", { { "Dawnguard.esm", 0x0132FC, 0.200f, 0.00f, -1 } }, 1 },
 		{ "fholy_land", "linger", { { "Dawnguard.esm", 0x00D62E, 0.200f, 0.00f, -1 } }, 1 },
-		{ "fvoid_land", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x01DC30, 0.200f, 0.00f, -1 } }, 1 },
-		{ "fvoid_power", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x003E8B, 0.200f, 0.00f, -1 } }, 1 },
 		{ "summon_arrive", "impact", { { "Apocalypse - Magic of Skyrim.esp", 0x00E747, 0.200f, 0.00f, -1 } }, 1 },
-		{ "w:nahkriin", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:nahkriin", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:nahkriin", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:nahkriin", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:nahkriin", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:volsung", "draw", { { "Skyrim.esm", 0x03F3D7, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:volsung", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:volsung", "heavy", { { "Skyrim.esm", 0x03F3D7, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:volsung", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:volsung", "heavy", { { "Skyrim.esm", 0x03F3D7, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:volsung", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:zahkriisos", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:zahkriisos", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:zahkriisos", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:zahkriisos", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:zahkriisos", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:zahkriisos", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:otar", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x078174, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:otar", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:otar", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x078174, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:otar", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:otar", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x078174, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:otar", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:rahgot", "draw", { { "MysticismMagic.esp", 0x9C5AF0, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:rahgot", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:rahgot", "heavy", { { "MysticismMagic.esp", 0x9C5AF0, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:rahgot", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:rahgot", "heavy", { { "MysticismMagic.esp", 0x9C5AF0, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:rahgot", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:krosis", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:krosis", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:krosis", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:krosis", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:krosis", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:krosis", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:hevnoraak", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x00A07D, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:hevnoraak", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:hevnoraak", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x00A07D, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:hevnoraak", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:hevnoraak", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x00A07D, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:hevnoraak", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:vokun", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x115E12, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:vokun", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:vokun", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E12, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:vokun", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:vokun", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E12, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:vokun", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:morokei", "draw", { { "Skyrim.esm", 0x07D014, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:morokei", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:morokei", "heavy", { { "Skyrim.esm", 0x07D014, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:morokei", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:morokei", "heavy", { { "Skyrim.esm", 0x07D014, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:morokei", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:stormtalons", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x078174, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:stormtalons", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:stormtalons", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x078174, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:stormtalons", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:stormtalons", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x078174, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:stormtalons", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:gravebell", "draw", { { "Skyrim.esm", 0x03F37C, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:gravebell", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:gravebell", "heavy", { { "Skyrim.esm", 0x03F37C, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:gravebell", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:gravebell", "heavy", { { "Skyrim.esm", 0x03F37C, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:gravebell", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:talons", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:talons", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:talons", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:talons", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:talons", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:talons", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:riverstone", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x00A07D, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:riverstone", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:riverstone", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x00A07D, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:riverstone", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:riverstone", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x00A07D, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:riverstone", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:wyrmspine_pike", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:wyrmspine_pike", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:wyrmspine_pike", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:wyrmspine_pike", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:wyrmspine_pike", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:wyrmspine_pike", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:lanternwick", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:lanternwick", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:lanternwick", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:lanternwick", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:lanternwick", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:lanternwick", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:cinderclaws", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:cinderclaws", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:cinderclaws", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:cinderclaws", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:cinderclaws", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:cinderclaws", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:eclipse", "draw", { { "Skyrim.esm", 0x03F37C, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:eclipse", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:eclipse", "heavy", { { "Skyrim.esm", 0x03F37C, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:eclipse", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:eclipse", "heavy", { { "Skyrim.esm", 0x03F37C, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:eclipse", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:wanderstar", "draw", { { "Skyrim.esm", 0x03F37C, 0.090f, 0.08f, -1 } }, 1 },
 		{ "w:frostmourn", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:frostmourn", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:frostmourn", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:frostmourn", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:frostmourn", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x001864, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:frostmourn", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:silverscythe", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x115E18, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:silverscythe", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:silverscythe", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:silverscythe", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:silverscythe", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:silverscythe", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:bonereaper", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x115E18, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:bonereaper", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:bonereaper", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:bonereaper", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:bonereaper", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:bonereaper", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:wyrmtooth", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:wyrmtooth", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:wyrmtooth", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:wyrmtooth", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:wyrmtooth", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:wyrmtooth", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
 		{ "w:bloodmoon", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:bloodmoon", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:bloodmoon", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:bloodmoon", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:bloodmoon", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x13DA18, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:bloodmoon", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
-		{ "w:javelin", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:javelin", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:javelin", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:javelin", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:javelin", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:javelin", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
-		{ "w:soulcaller", "draw", { { "Skyrim.esm", 0x07D014, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:mutagen", "draw", { { "Skyrim.esm", 0x03F37C, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:slayer", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:slayer", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:slayer", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:slayer", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:slayer", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
-		{ "w:bane", "draw", { { "Skyrim.esm", 0x03F3D7, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:bane", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:bane", "heavy", { { "Skyrim.esm", 0x03F3D7, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
+		{ "w:bane", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::full_embermortar) } }, 1 },
+		{ "w:bane", "heavy", { { "Skyrim.esm", 0x03F3D7, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::full_embermortar) } }, 2 },
 		{ "w:bane", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
-		{ "w:scythe", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x115E12, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:scythe", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:scythe", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x115E12, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
-		{ "w:scythe", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
-		{ "w:wand", "draw", { { "Skyrim.esm", 0x07D014, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:staff", "draw", { { "Skyrim.esm", 0x03F37C, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:staff", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:staff", "heavy", { { "Skyrim.esm", 0x03F37C, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
-		{ "w:staff", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
-		{ "w:rapier", "draw", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.090f, 0.08f, -1 } }, 1 },
-		{ "w:rapier", "swing", { { nullptr, 0, 0.070f, 0.02f, static_cast<int>(gen::Sound::claw_swing) } }, 1 },
-		{ "w:rapier", "heavy", { { "Apocalypse - Magic of Skyrim.esp", 0x000D65, 0.140f, 0.04f, -1 }, { nullptr, 0, 0.060f, 0.00f, static_cast<int>(gen::Sound::claw_swing) } }, 2 },
-		{ "w:rapier", "hit", { { nullptr, 0, 0.110f, 0.00f, static_cast<int>(gen::Sound::flesh_hit) } }, 1 },
+		{ "w:staff", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_draw) } }, 1 },   // his Sounds tab
+		{ "w:staff", "swing", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_swing) } }, 1 },   // his Sounds tab
+		{ "w:staff", "heavy", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_heavy) } }, 1 },   // his Sounds tab
+		{ "w:staff", "hit", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_radiant_quarterstaff_hit) } }, 1 },   // his Sounds tab
+		{ "w:wand", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_draw) } }, 1 },   // his Sounds tab
+		{ "w:wand", "swing", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_swing) } }, 1 },   // his Sounds tab
+		{ "w:wand", "heavy", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_heavy) } }, 1 },   // his Sounds tab
+		{ "w:wand", "hit", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_carian_wand_hit) } }, 1 },   // his Sounds tab
+		{ "w:scythe", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_draw) } }, 1 },   // his Sounds tab
+		{ "w:scythe", "swing", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_swing) } }, 1 },   // his Sounds tab
+		{ "w:scythe", "heavy", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_heavy) } }, 1 },   // his Sounds tab
+		{ "w:scythe", "hit", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_shadowflame_scythe_hit) } }, 1 },   // his Sounds tab
+		{ "w:rapier", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_draw) } }, 1 },   // his Sounds tab
+		{ "w:rapier", "swing", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_swing) } }, 1 },   // his Sounds tab
+		{ "w:rapier", "heavy", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_heavy) } }, 1 },   // his Sounds tab
+		{ "w:rapier", "hit", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_spellbound_rapier_hit) } }, 1 },   // his Sounds tab
+		{ "ffire_land", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_fire_break) } }, 1 },   // his Sounds tab
+		{ "ffrost_land", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_frost_break) } }, 1 },   // his Sounds tab
+		{ "fshock_land", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_shock_break) } }, 1 },   // his Sounds tab
+		{ "facid_land", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_acid_break) } }, 1 },   // his Sounds tab
+		{ "fholy_land", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_holy_break) } }, 1 },   // his Sounds tab
+		{ "fvoid_land", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_voidglass_break) } }, 1 },   // his Sounds tab
+		{ "ffire_power", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_tier_firestorm) } }, 1 },   // his Sounds tab
+		{ "ffrost_power", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_tier_frostnova) } }, 1 },   // his Sounds tab
+		{ "fshock_power", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_tier_lightningstrike) } }, 1 },   // his Sounds tab
+		{ "fvoid_power", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_tier_manavoid) } }, 1 },   // his Sounds tab
+		{ "w:soulcaller", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_soulcaller_draw) } }, 1 },   // his Sounds tab
+		{ "w:javelin", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_javelin_draw) } }, 1 },   // his Sounds tab
+		{ "javelin_throw", "cast", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_javelin_throw) } }, 1 },   // his Sounds tab
+		{ "javelin_bounce", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_javelin_bounce) } }, 1 },   // his Sounds tab
+		{ "w:mutagen", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_mutagen_draw) } }, 1 },   // his Sounds tab
+		{ "w:slayer", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_slayer_draw) } }, 1 },   // his Sounds tab
+		{ "slayer_light", "cast", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_slayer_fireball) } }, 1 },   // his Sounds tab
+		{ "w:bane", "draw", { { nullptr, 0, 0.450f, 0.00f, static_cast<int>(gen::Sound::sx_bane_draw) } }, 1 },   // his Sounds tab
+		{ "bane_light", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_bane_ash_pop) } }, 1 },   // his Sounds tab
+		{ "bane_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_bane_pillar) } }, 1 },   // his Sounds tab
+		{ "vahlok_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_keyhammer_hit) } }, 1 },   // his Sounds tab
+		{ "vahlok_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_keyhammer_heavy) } }, 1 },   // his Sounds tab
+		{ "nahkriin_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_mistblade_hit) } }, 1 },   // his Sounds tab
+		{ "nahkriin_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_mistblade_heavy) } }, 1 },   // his Sounds tab
+		{ "volsung_light", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_windcutter_hit) } }, 1 },   // his Sounds tab
+		{ "volsung_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_windcutter_heavy) } }, 1 },   // his Sounds tab
+		{ "zahkriisos_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_glacier_hit) } }, 1 },   // his Sounds tab
+		{ "zahkriisos_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_glacier_heavy) } }, 1 },   // his Sounds tab
+		{ "otar_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_stormblade_hit) } }, 1 },   // his Sounds tab
+		{ "otar_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_stormblade_heavy) } }, 1 },   // his Sounds tab
+		{ "rahgot_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_sacrifice_hit) } }, 1 },   // his Sounds tab
+		{ "rahgot_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_sacrifice_heavy) } }, 1 },   // his Sounds tab
+		{ "krosis_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_griefblade_hit) } }, 1 },   // his Sounds tab
+		{ "krosis_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_griefblade_heavy) } }, 1 },   // his Sounds tab
+		{ "hevnoraak_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_sealbreaker_hit) } }, 1 },   // his Sounds tab
+		{ "hevnoraak_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_sealbreaker_heavy) } }, 1 },   // his Sounds tab
+		{ "vokun_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_nightcaller_hit) } }, 1 },   // his Sounds tab
+		{ "vokun_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_nightcaller_heavy) } }, 1 },   // his Sounds tab
+		{ "morokei_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_arcanemaul_hit) } }, 1 },   // his Sounds tab
+		{ "morokei_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_arcanemaul_heavy) } }, 1 },   // his Sounds tab
+		{ "gravebell_fifth", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_gravebell_toll) } }, 1 },   // his Sounds tab
+		{ "wyrmspine_pike_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_wyrmspine_pierce) } }, 1 },   // his Sounds tab
+		{ "wyrmspine_pike_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_wyrmspine_heavy) } }, 1 },   // his Sounds tab
+		{ "lanternwick_light", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_rimewick_freeze) } }, 1 },   // his Sounds tab
+		{ "eclipse_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_eclipse_frost_sun) } }, 1 },   // his Sounds tab
+		{ "eclipse_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_eclipse_heavy) } }, 1 },   // his Sounds tab
+		{ "frostmourn_hit", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_frostmourn_slow) } }, 1 },   // his Sounds tab
+		{ "frostmourn_heavy", "impact", { { nullptr, 0, 0.600f, 0.00f, static_cast<int>(gen::Sound::sx_frostmourn_heavy) } }, 1 },   // his Sounds tab
 	};
 	inline constexpr std::pair<const char*, const char*> kWeaponKey[] = {
 		{ "Jailor's Keyhammer", "w:vahlok" },
@@ -432,13 +439,13 @@ namespace coa::Picks
 	inline constexpr Snd kFireAshSnd = { "Apocalypse - Magic of Skyrim.esp", 0x000D6D, 1.000f, 0.00f, -1 };
 	inline constexpr CardSnd kTrialSnd[] = {
 		{ "start", "trial", { { "Apocalypse - Magic of Skyrim.esp", 0x11F241, 1.000f, 0.00f, -1 } }, 1 },   // Ethereal call
-		{ "freed", "trial", { { "Skyrim.esm", 0x10E0D6, 1.000f, 0.00f, -1 } }, 1 },   // Souls set free
-		{ "soul", "trial", { { "Apocalypse - Magic of Skyrim.esp", 0x11FD2D, 1.000f, 0.00f, -1 } }, 1 },   // Ghost wail
-		{ "rise", "trial", { { "Apocalypse - Magic of Skyrim.esp", 0x11F241, 1.000f, 0.00f, -1 } }, 1 },   // Ethereal call
 		{ "found", "trial", { { "Apocalypse - Magic of Skyrim.esp", 0x11F241, 1.000f, 0.00f, -1 } }, 1 },   // Ethereal call
-		{ "inside", "trial", { { "Skyrim.esm", 0x056623, 1.000f, 0.00f, -1 } }, 1 },   // Circle of Protection
-		{ "slip", "trial", { { "Apocalypse - Magic of Skyrim.esp", 0x020D2C, 1.000f, 0.00f, -1 } }, 1 },   // Subsonic
-		{ "break", "trial", { { "Apocalypse - Magic of Skyrim.esp", 0x003E8B, 1.000f, 0.00f, -1 } }, 1 },   // Glass jaw
+		{ "soul", "trial", { { nullptr, 0, 0.800f, 0.00f, static_cast<int>(gen::Sound::echo_tone_0) } }, 1 },   // his Sounds tab
+		{ "inside", "trial", { { nullptr, 0, 0.800f, 0.00f, static_cast<int>(gen::Sound::sx_hold_hum_loop) } }, 1 },   // his Sounds tab
+		{ "slip", "trial", { { nullptr, 0, 0.800f, 0.00f, static_cast<int>(gen::Sound::sx_hold_reset) } }, 1 },   // his Sounds tab
+		{ "break", "trial", { { nullptr, 0, 0.800f, 0.00f, static_cast<int>(gen::Sound::sx_seal_break) } }, 1 },   // his Sounds tab
+		{ "freed", "trial", { { nullptr, 0, 0.800f, 0.00f, static_cast<int>(gen::Sound::curse_lifted) } }, 1 },   // his Sounds tab
+		{ "rise", "trial", { { nullptr, 0, 0.800f, 0.00f, static_cast<int>(gen::Sound::wisp_rise) } }, 1 },   // his Sounds tab
 	};
 	inline constexpr float kHoldFrom = 1410.0f;   // Hold the Light: the ring's start
 	inline constexpr const char* kHoldPal = "blue";   // its ring's colour (one of our ramps; empty: as built)

@@ -4254,6 +4254,7 @@ namespace coa
 			RedColumn c{ WorldFx("CurseOfAlduin\\fx\\red_beam.nif"), a_at };
 			if (!c.fx.ok) { if (static int n = 0; n++ < 4) logger::warn("redbeam: red_beam.nif has no look"); return; }
 			g_redCols.push_back(std::move(c));
+			Audio::AtPoint(gen::Sound::sx_beam_descend, a_at, 0.0f, 0.8f);   // (his Sounds tab: the dead come down a red beam)
 			if (static int n = 0; n++ < 12) logger::info("redbeam: the red light comes down at ({:.0f},{:.0f},{:.0f})", a_at.x, a_at.y, a_at.z);
 		}
 		void TickRedColumns(float a_delta)

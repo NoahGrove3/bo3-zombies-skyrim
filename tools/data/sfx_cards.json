@@ -1,0 +1,180 @@
+{
+ "cards": {
+  "w:staff": {
+   "draw": "sx_radiant_quarterstaff_draw",
+   "swing": "sx_radiant_quarterstaff_swing",
+   "heavy": "sx_radiant_quarterstaff_heavy",
+   "hit": "sx_radiant_quarterstaff_hit"
+  },
+  "w:wand": {
+   "draw": "sx_carian_wand_draw",
+   "swing": "sx_carian_wand_swing",
+   "heavy": "sx_carian_wand_heavy",
+   "hit": "sx_carian_wand_hit"
+  },
+  "w:scythe": {
+   "draw": "sx_shadowflame_scythe_draw",
+   "swing": "sx_shadowflame_scythe_swing",
+   "heavy": "sx_shadowflame_scythe_heavy",
+   "hit": "sx_shadowflame_scythe_hit"
+  },
+  "w:rapier": {
+   "draw": "sx_spellbound_rapier_draw",
+   "swing": "sx_spellbound_rapier_swing",
+   "heavy": "sx_spellbound_rapier_heavy",
+   "hit": "sx_spellbound_rapier_hit"
+  },
+  "ffire_land": {
+   "impact": "sx_fire_break"
+  },
+  "ffrost_land": {
+   "impact": "sx_frost_break"
+  },
+  "fshock_land": {
+   "impact": "sx_shock_break"
+  },
+  "facid_land": {
+   "impact": "sx_acid_break"
+  },
+  "fholy_land": {
+   "impact": "sx_holy_break"
+  },
+  "fvoid_land": {
+   "impact": "sx_voidglass_break"
+  },
+  "ffire_power": {
+   "impact": "sx_tier_firestorm"
+  },
+  "ffrost_power": {
+   "impact": "sx_tier_frostnova"
+  },
+  "fshock_power": {
+   "impact": "sx_tier_lightningstrike"
+  },
+  "fvoid_power": {
+   "impact": "sx_tier_manavoid"
+  },
+  "w:soulcaller": {
+   "draw": "sx_soulcaller_draw"
+  },
+  "w:javelin": {
+   "draw": "sx_javelin_draw"
+  },
+  "javelin_throw": {
+   "cast": "sx_javelin_throw"
+  },
+  "javelin_bounce": {
+   "impact": "sx_javelin_bounce"
+  },
+  "w:mutagen": {
+   "draw": "sx_mutagen_draw"
+  },
+  "w:slayer": {
+   "draw": "sx_slayer_draw"
+  },
+  "slayer_light": {
+   "cast": "sx_slayer_fireball"
+  },
+  "w:bane": {
+   "draw": "sx_bane_draw"
+  },
+  "bane_light": {
+   "impact": "sx_bane_ash_pop"
+  },
+  "bane_heavy": {
+   "impact": "sx_bane_pillar"
+  },
+  "vahlok_hit": {
+   "impact": "sx_keyhammer_hit"
+  },
+  "vahlok_heavy": {
+   "impact": "sx_keyhammer_heavy"
+  },
+  "nahkriin_hit": {
+   "impact": "sx_mistblade_hit"
+  },
+  "nahkriin_heavy": {
+   "impact": "sx_mistblade_heavy"
+  },
+  "volsung_light": {
+   "impact": "sx_windcutter_hit"
+  },
+  "volsung_heavy": {
+   "impact": "sx_windcutter_heavy"
+  },
+  "zahkriisos_hit": {
+   "impact": "sx_glacier_hit"
+  },
+  "zahkriisos_heavy": {
+   "impact": "sx_glacier_heavy"
+  },
+  "otar_hit": {
+   "impact": "sx_stormblade_hit"
+  },
+  "otar_heavy": {
+   "impact": "sx_stormblade_heavy"
+  },
+  "rahgot_hit": {
+   "impact": "sx_sacrifice_hit"
+  },
+  "rahgot_heavy": {
+   "impact": "sx_sacrifice_heavy"
+  },
+  "krosis_hit": {
+   "impact": "sx_griefblade_hit"
+  },
+  "krosis_heavy": {
+   "impact": "sx_griefblade_heavy"
+  },
+  "hevnoraak_hit": {
+   "impact": "sx_sealbreaker_hit"
+  },
+  "hevnoraak_heavy": {
+   "impact": "sx_sealbreaker_heavy"
+  },
+  "vokun_hit": {
+   "impact": "sx_nightcaller_hit"
+  },
+  "vokun_heavy": {
+   "impact": "sx_nightcaller_heavy"
+  },
+  "morokei_hit": {
+   "impact": "sx_arcanemaul_hit"
+  },
+  "morokei_heavy": {
+   "impact": "sx_arcanemaul_heavy"
+  },
+  "gravebell_fifth": {
+   "impact": "sx_gravebell_toll"
+  },
+  "wyrmspine_pike_hit": {
+   "impact": "sx_wyrmspine_pierce"
+  },
+  "wyrmspine_pike_heavy": {
+   "impact": "sx_wyrmspine_heavy"
+  },
+  "lanternwick_light": {
+   "impact": "sx_rimewick_freeze"
+  },
+  "eclipse_hit": {
+   "impact": "sx_eclipse_frost_sun"
+  },
+  "eclipse_heavy": {
+   "impact": "sx_eclipse_heavy"
+  },
+  "frostmourn_hit": {
+   "impact": "sx_frostmourn_slow"
+  },
+  "frostmourn_heavy": {
+   "impact": "sx_frostmourn_heavy"
+  }
+ },
+ "trials": {
+  "soul": "echo_tone_0",
+  "inside": "sx_hold_hum_loop",
+  "slip": "sx_hold_reset",
+  "break": "sx_seal_break",
+  "freed": "curse_lifted",
+  "rise": "wisp_rise"
+ }
+}

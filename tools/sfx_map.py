@@ -1,0 +1,86 @@
+"""(Noah, Dec 2: "I also finalized the sound workshop tab so build that") where each sound of the workshop's Sounds tab plays in the
+game. Read by tools/sfx_install.py.
+
+Each sound (folder/file, as in docs/workshop/v2/sfx.json) lists its places:
+  'id:<sound>'               one of the game's sounds (sheets/sounds.json) that already plays at that moment: its files become his
+                             Use takes (played in turn)
+  'card:<card>:<slot>'       a weapon's or ability's moment (src/WorkshopPicks.h kCardSnd: "w:<weapon>" draw/swing/heavy/hit, or an
+                             ability's impact/cast/linger) - his takes replace the Skyrim sound he picked there in November (his pick,
+                             Dec 2: "New takes replace them")
+  'trial:<event>'            a trial's moment (kTrialSnd: start, freed, soul, rise, found, inside, slip, break) - the same
+  'new'                      a sound of its own (sx_<folder>_<file>); the code plays it by that name (gen::Sound::sx_...)
+A sound with nothing here is made into the game's files but has no moment yet (tools/sfx_install.py lists them).
+"""
+
+# the Dragon Priests' relics, by the workshop's name: the priest whose relic it is (the cards' names)
+RELIC = {'keyhammer': 'vahlok', 'mistblade': 'nahkriin', 'windcutter': 'volsung', 'glacier': 'zahkriisos', 'stormblade': 'otar',
+         'sacrifice': 'rahgot', 'griefblade': 'krosis', 'sealbreaker': 'hevnoraak', 'nightcaller': 'vokun', 'arcanemaul': 'morokei'}
+RELIC_HIT = {'volsung': 'volsung_light'}   # (a card named for its light swing)
+CLASSW = {'radiant_quarterstaff': 'staff', 'carian_wand': 'wand', 'shadowflame_scythe': 'scythe', 'spellbound_rapier': 'rapier'}
+
+M = {
+    # ---- the HUD
+    '01_UI_and_HUD/ui_move': ['id:ui_move'], '01_UI_and_HUD/ui_select': ['id:ui_select'], '01_UI_and_HUD/ui_back': ['id:ui_close'],
+    '01_UI_and_HUD/hitmarker': ['id:hitmarker'], '01_UI_and_HUD/headshot': ['id:headshot'],
+    # ---- nights
+    '03_Nights_and_Rounds/night_falls': ['id:night_falls'], '03_Nights_and_Rounds/night_start': ['id:night_start'],
+    '03_Nights_and_Rounds/round_start': ['id:round_start'], '03_Nights_and_Rounds/round_end': ['id:round_end'],
+    '03_Nights_and_Rounds/night_end': ['id:night_end'], '03_Nights_and_Rounds/night_thunder': ['id:night_thunder'],
+    '03_Nights_and_Rounds/beam_descend': ['new'],
+    # ---- the dead
+    '05_The_Dead/flesh_hit': ['id:flesh_hit'], '05_The_Dead/flesh_death': ['id:flesh_death'], '05_The_Dead/swing_claw': ['id:claw_swing'],
+    '05_The_Dead/wailer_scream': ['id:wailer_scream'], '05_The_Dead/bloater_burst': ['id:bloater_burst'],
+    # ---- bosses and champions
+    '06_Bosses_and_Champions/grimmvar_arrive': ['id:boss_arrive'],
+    '06_Bosses_and_Champions/boss_breath_in': ['id:boss_breath_wind'], '06_Bosses_and_Champions/boss_breath': ['id:boss_breath'],
+    '06_Bosses_and_Champions/boss_claw_raise': ['id:boss_claw_wind'], '06_Bosses_and_Champions/boss_claw': ['id:boss_claw'],
+    '06_Bosses_and_Champions/boss_leap': ['id:boss_leap_wind'], '06_Bosses_and_Champions/boss_land': ['id:boss_land'],
+    '06_Bosses_and_Champions/boss_quake_warn': ['id:boss_quake_wind'], '06_Bosses_and_Champions/boss_quake': ['id:boss_quake'],
+    '06_Bosses_and_Champions/boss_death': ['id:boss_death'], '06_Bosses_and_Champions/champ_arrive': ['id:champ_arrive'],
+    '06_Bosses_and_Champions/champ_windup': ['id:champ_telegraph'], '06_Bosses_and_Champions/champ_chain': ['id:champ_chain'],
+    '06_Bosses_and_Champions/champ_summon': ['id:champ_summon'], '06_Bosses_and_Champions/champ_enrage': ['id:champ_enrage'],
+    # ---- the Echo Altar and its trials
+    '08_Echo_Altar_and_Trials/altar_hum_loop': ['id:shrine_hum'], '08_Echo_Altar_and_Trials/altar_open': ['id:coffer_open'],
+    '08_Echo_Altar_and_Trials/ring_fill_loop': ['id:rite_hum'], '08_Echo_Altar_and_Trials/trial_fail': ['id:rite_fail'],
+    '08_Echo_Altar_and_Trials/trial_done': ['new'], '08_Echo_Altar_and_Trials/soul_taken': ['id:echo_tone_0', 'trial:soul'],
+    '08_Echo_Altar_and_Trials/wisp_rise': ['id:wisp_rise', 'trial:rise'], '08_Echo_Altar_and_Trials/hold_reset': ['new', 'trial:slip'],
+    '08_Echo_Altar_and_Trials/hold_hum_loop': ['new', 'trial:inside'], '08_Echo_Altar_and_Trials/seal_break': ['new', 'trial:break'],
+    '08_Echo_Altar_and_Trials/city_freed': ['id:curse_lifted', 'trial:freed'], '08_Echo_Altar_and_Trials/shout_learned': ['id:shout_learned'],
+    # ---- the Tablet of Mysteries
+    '09_Tablet_of_Mysteries/tablet_tick': ['id:coffer_spin'], '09_Tablet_of_Mysteries/tablet_land': ['id:coffer_land'],
+    '09_Tablet_of_Mysteries/tablet_take': ['id:coffer_take'],
+    # ---- flasks
+    '16_Flasks/flask_draw': ['id:alch_draw'], '16_Flasks/flask_uncork': ['id:alch_uncork'], '16_Flasks/flask_throw': ['id:alch_throw'],
+    '16_Flasks/fire_break': ['new', 'card:ffire_land:impact'], '16_Flasks/frost_break': ['new', 'card:ffrost_land:impact'],
+    '16_Flasks/shock_break': ['new', 'card:fshock_land:impact'], '16_Flasks/acid_break': ['new', 'card:facid_land:impact'],
+    '16_Flasks/holy_break': ['new', 'card:fholy_land:impact'], '16_Flasks/voidglass_break': ['new', 'card:fvoid_land:impact'],
+    '16_Flasks/tier_firestorm': ['new', 'card:ffire_power:impact'], '16_Flasks/tier_frostnova': ['new', 'card:ffrost_power:impact'],
+    '16_Flasks/tier_lightningstrike': ['new', 'card:fshock_power:impact'], '16_Flasks/tier_manavoid': ['new', 'card:fvoid_power:impact'],
+    # ---- the wonder weapons
+    '17_Wonder_Weapons/javelin/draw': ['new', 'card:w:javelin:draw'], '17_Wonder_Weapons/javelin/throw': ['new', 'card:javelin_throw:cast'],
+    '17_Wonder_Weapons/javelin/bounce': ['new', 'card:javelin_bounce:impact'],
+    '17_Wonder_Weapons/soulcaller/draw': ['new', 'card:w:soulcaller:draw'], '17_Wonder_Weapons/mutagen/draw': ['new', 'card:w:mutagen:draw'],
+    '17_Wonder_Weapons/slayer/draw': ['new', 'card:w:slayer:draw'], '17_Wonder_Weapons/slayer/fireball': ['new', 'card:slayer_light:cast'],
+    '17_Wonder_Weapons/bane/draw': ['new', 'card:w:bane:draw'], '17_Wonder_Weapons/bane/pillar': ['new', 'card:bane_heavy:impact'],
+    '17_Wonder_Weapons/bane/ash_pop': ['new', 'card:bane_light:impact'],
+    # ---- the Tablet's weapons (by their own powers' cards)
+    '19_Tablet_Weapons/gravebell/toll': ['new', 'card:gravebell_fifth:impact'],
+    '19_Tablet_Weapons/wyrmspine/pierce': ['new', 'card:wyrmspine_pike_hit:impact'], '19_Tablet_Weapons/wyrmspine/heavy': ['new', 'card:wyrmspine_pike_heavy:impact'],
+    '19_Tablet_Weapons/rimewick/freeze': ['new', 'card:lanternwick_light:impact'],
+    '19_Tablet_Weapons/eclipse/frost_sun': ['new', 'card:eclipse_hit:impact'], '19_Tablet_Weapons/eclipse/heavy': ['new', 'card:eclipse_heavy:impact'],
+    '19_Tablet_Weapons/frostmourn/slow': ['new', 'card:frostmourn_hit:impact'], '19_Tablet_Weapons/frostmourn/heavy': ['new', 'card:frostmourn_heavy:impact'],
+}
+for w, p in RELIC.items():
+    M[f'18_Dragon_Priest_Relics/{w}/hit'] = ['new', f'card:{RELIC_HIT.get(p, p + "_hit")}:impact']
+    M[f'18_Dragon_Priest_Relics/{w}/heavy'] = ['new', f'card:{p}_heavy:impact']
+for w, k in CLASSW.items():
+    for slot in ('draw', 'swing', 'heavy', 'hit'):
+        M[f'13_Class_Weapons/{w}/{slot}'] = ['new', f'card:w:{k}:{slot}']
+
+
+def places(label):
+    """its places (see above); every sound with Use takes gets a record of its own unless it plays as one of the game's"""
+    return M.get(label, ['new'])
+
+# the sounds the code plays by their own name (gen::Sound::sx_<file>) - each where its moment is in src/
+CODE = {'03_Nights_and_Rounds/beam_descend', '08_Echo_Altar_and_Trials/trial_done'}

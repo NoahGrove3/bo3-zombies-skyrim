@@ -4,7 +4,7 @@ ability (each at 20% - "the weapon sound effects should be kind of a background 
 
     python tools/workshoppicks.py     -> src/WorkshopPicks.h  (reads docs/workshop/final_picks.json, sound_picks.json, build/sound/sndr.json)
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import realfx
@@ -17,6 +17,9 @@ BY = {s['ed']: s for s in SN['sndr']}
 TRIALS = json.loads((W / 'trials.json').read_text())
 SHEET = json.loads((ROOT / 'sheets' / 'sounds.json').read_text())
 COA = {f.split('\\')[-1][:-4]: r['id'] for r in SHEET['rows'] for f in r['files']}
+# (Dec 2: his Sounds-tab takes went into some of these records) a pick made by an old clip's name still finds its record
+for _r in SHEET['rows']:
+    for _o in _r.get('was', []): COA.setdefault(_o, _r['id'])
 VOL = SP['vol'] / 100.0
 
 
@@ -54,6 +57,14 @@ def main():
             if not lay: continue
             ss = [snd(r, g * VOL, d) for r, g, d in lay]
             rows.append(f'\t\t{{ "w:{wkey}", "{sid}", {{ {", ".join(ss)} }}, {len(ss)} }},')
+    # (Noah, Dec 2: "New takes replace them") where a sound of his Sounds tab covers the moment, his takes play there instead
+    SX = json.loads((ROOT / 'tools' / 'data' / 'sfx_cards.json').read_text()) if (ROOT / 'tools' / 'data' / 'sfx_cards.json').exists() else {'cards': {}, 'trials': {}}
+    def sxgain(slot): return 0.45 if slot in ('draw', 'swing', 'heavy') else 0.6   # (his takes are levelled: a swing under the hit)
+    over = {(c, s) for c, ss in SX['cards'].items() for s in ss}
+    rows = [r for r in rows if tuple(re.match(r'\t\t\{ "([^"]+)", "([^"]+)"', r).groups()) not in over]
+    for c, ss in SX['cards'].items():
+        for s, sid in ss.items():
+            rows.append(f'\t\t{{ "{c}", "{s}", {{ {{ nullptr, 0, {sxgain(s):.3f}f, 0.00f, static_cast<int>(gen::Sound::{sid}) }} }}, 1 }},   // his Sounds tab')
     L += ['\tinline constexpr CardSnd kCardSnd[] = {'] + rows + ['\t};']
     # each weapon by the start of its name in game (its tiers' I, II, III after it): the key its picks are under
     NAMES = [("Jailor's Keyhammer", 'vahlok'), ('Mistblade', 'nahkriin'), ('Windcutter', 'volsung'), ('Glacier Greatsword', 'zahkriisos'), ('Storm Blade', 'otar'),
@@ -107,6 +118,8 @@ def main():
         o = next(x for x in ev['opts'] if x['id'] == pick)
         ss = [snd(r) for r in o['snd']][:3]
         evs.append(f'\t\t{{ "{ev["id"]}", "trial", {{ {", ".join(ss)} }}, {len(ss)} }},   // {o["name"]}')
+    evs = [e for e in evs if re.match(r'\t\t\{ "([^"]+)"', e).group(1) not in SX['trials']]
+    evs += [f'\t\t{{ "{ev}", "trial", {{ {{ nullptr, 0, 0.800f, 0.00f, static_cast<int>(gen::Sound::{sid}) }} }}, 1 }},   // his Sounds tab' for ev, sid in SX['trials'].items()]
     L += ['\tinline constexpr CardSnd kTrialSnd[] = {'] + evs + ['\t};']
     ec = tr.get('echo', {})
     L += [f'\tinline constexpr float kHoldFrom = {float(ec.get("radius", 1100)):.1f}f;   // Hold the Light: the ring\'s start',

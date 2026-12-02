@@ -1310,6 +1310,24 @@
      "takes": 1
     },
     {
+     "file": "brew_bottle_toss",
+     "what": "The empty bottle tossed away (after drinking)",
+     "prompt": "An empty glass bottle flicked away over the shoulder: a quick light whoosh of it spinning through the air, faint glass rattle. Dry and close, no reverb, no music, no voices.",
+     "secs": 0.6,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
+     "file": "brew_bottle_break",
+     "what": "The tossed bottle shatters where it lands",
+     "prompt": "An empty glass potion bottle hitting stone and shattering: a bright sharp glass smash, shards scattering and tinkling to rest. Dry and close, no reverb, no music, no voices.",
+     "secs": 1.2,
+     "loop": false,
+     "infl": 0.5,
+     "takes": 3
+    },
+    {
      "file": "brew_trollshide",
      "what": "Troll's Hide Mead: its effect kicks in",
      "prompt": "A perk potion's effect kicking in, thick tough skin hardening: a deep creaking leathery stretch and a low thud. Short and distinct. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Clean and centred, no music, no voices.",
@@ -4055,6 +4073,6 @@
    ]
   }
  ],
- "count": 421,
- "files": 690
+ "count": 423,
+ "files": 696
 }

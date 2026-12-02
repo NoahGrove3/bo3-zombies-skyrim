@@ -83,9 +83,30 @@ namespace coa::Audio
 			return true;
 		}
 
+		// (Noah, Dec 1: "if i want to use multiple takes for a single action make the sounds alternate with the takes used") a sound
+		// with several takes plays them in turn: its record keeps all of them, and just before each play only the next one is left
+		// in it (Skyrim picks among a record's files at random as the sound is built)
+		void NextTake(RE::BGSSoundDescriptorForm* a_d)
+		{
+			auto* sd = a_d ? skyrim_cast<RE::BGSStandardSoundDef*>(a_d->soundDescriptor) : nullptr;
+			if (!sd) return;
+			static std::unordered_map<RE::BGSStandardSoundDef*, std::pair<std::vector<RE::BSResource::ID>, std::size_t>> takes;
+			auto it = takes.find(sd);
+			if (it == takes.end()) {
+				std::vector<RE::BSResource::ID> all;
+				for (const auto& id : sd->soundFiles) all.push_back(id);
+				it = takes.emplace(sd, std::make_pair(std::move(all), std::size_t{ 0 })).first;
+			}
+			auto& [all, n] = it->second;
+			if (all.size() < 2) return;
+			sd->soundFiles.resize(1);
+			sd->soundFiles[0] = all[n++ % all.size()];
+		}
+
 		bool Start(RE::BSSoundHandle& a_h, gen::Sound a_s, RE::TESObjectREFR* a_follow, const RE::NiPoint3* a_at, float a_vol)
 		{
 			auto* d = Desc(a_s);
+			NextTake(d);
 			if (!d || !RE::BSAudioManager::GetSingleton()->GetSoundHandle(a_h, static_cast<RE::BSISoundDescriptor*>(d))) {
 				++g_statFails;
 				return false;

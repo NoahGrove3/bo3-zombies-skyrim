@@ -225,6 +225,11 @@ namespace coa::Picks
 		const CardSnd* c = nullptr;
 		for (const auto& t : kTrialSnd) if (std::string_view("inside") == t.card) c = &t;
 		if (!c) return;
+		if (c->s[0].ours >= 0) {   // (his Sounds tab: Hold the Light's own hum, crossfading round)
+			if (a_on && !on) Audio::LoopStart(Audio::kLoopRite + 100, static_cast<gen::Sound>(c->s[0].ours), RE::PlayerCharacter::GetSingleton()), on = true;
+			else if (!a_on && on) Audio::LoopStop(Audio::kLoopRite + 100, 800), on = false;
+			return;
+		}
 		if (a_on && !on) {
 			auto* f = Form(c->s[0]);
 			auto* am = RE::BSAudioManager::GetSingleton();
