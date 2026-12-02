@@ -4369,6 +4369,7 @@ namespace coa
 		{
 			Picks::Tick(a_delta);
 			Limbs::Tick();   // (the folded joints kept folded, the crawlers' bites)
+			Brew::Tick(a_delta);   // (a brew being drunk: its bottle in your hand)
 			Tester::Tick(a_delta);
 			KitOnLoad();
 			KitMagicka(a_delta);

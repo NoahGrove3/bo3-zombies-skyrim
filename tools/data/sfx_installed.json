@@ -1404,6 +1404,30 @@
 ],
 "hooked": true
 },
+"10_Brews/brew_bottle_toss": {
+"sound": "sx_brew_bottle_toss",
+"takes": 1,
+"ids": [
+"0xyN2QtivES2A21IcOMs"
+],
+"files": [
+"fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bottle_toss_1.wav"
+],
+"hooked": true
+},
+"10_Brews/brew_bottle_break": {
+"sound": "sx_brew_bottle_break",
+"takes": 2,
+"ids": [
+"UY7ELZWncRsNtiTc2rO5",
+"h0pRu9YfuePDxa7HB5nk"
+],
+"files": [
+"fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bottle_break_1.wav",
+"fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bottle_break_2.wav"
+],
+"hooked": true
+},
 "10_Brews/brew_trollshide": {
 "sound": "sx_brew_trollshide",
 "takes": 1,
@@ -4884,8 +4908,6 @@
 ],
 "silent": [
 "05_The_Dead/crawl_drag_loop",
-"10_Brews/brew_bottle_toss",
-"10_Brews/brew_bottle_break",
 "11_Movement/sprint_start",
 "18_Dragon_Priest_Relics/keyhammer/idle_loop",
 "18_Dragon_Priest_Relics/mistblade/idle_loop",

@@ -2699,6 +2699,8 @@
   "SNDR:sx_glider_loop": "0x5e0",
   "SNDR:sx_glider_close": "0x5e1",
   "SNDR:sx_wait_clock": "0x5e2",
-  "SNDR:sx_save_game": "0x5e3"
+  "SNDR:sx_save_game": "0x5e3",
+  "SNDR:sx_brew_bottle_toss": "0x5e4",
+  "SNDR:sx_brew_bottle_break": "0x5e5"
  }
 }

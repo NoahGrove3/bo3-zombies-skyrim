@@ -10697,6 +10697,43 @@
    "use": "(his Sounds tab) A brew refunded"
   },
   {
+   "id": "sx_brew_bottle_toss",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_brew_bottle_toss",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bottle_toss_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bottle_toss_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(his Sounds tab) The empty bottle tossed away (after drinking)"
+  },
+  {
+   "id": "sx_brew_bottle_break",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_brew_bottle_break",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bottle_break_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bottle_break_1.wav",
+    "fx\\CurseOfAlduin\\v2\\10_Brews\\brew_bottle_break_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(his Sounds tab) The tossed bottle shatters where it lands"
+  },
+  {
    "id": "sx_brew_trollshide",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",

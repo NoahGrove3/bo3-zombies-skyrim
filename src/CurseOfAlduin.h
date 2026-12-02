@@ -314,6 +314,15 @@ namespace coa
 		void Reset();
 	}
 
+	// (Noah, Dec 2) a brew drunk BO3-style: its bottle in your hand, drunk, flicked away (src/Brew.cpp)
+	namespace Brew
+	{
+		void Start(int a_perk);
+		void Tick(float a_delta);
+		void Reset();
+		bool Drinking();
+	}
+
 	namespace Undead
 	{
 		void InstallHooks();  // the animation graph's update, hooked where it begins (once, at the main menu)
