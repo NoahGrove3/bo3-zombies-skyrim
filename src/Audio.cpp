@@ -53,8 +53,14 @@ namespace coa::Audio
 				return nullptr;
 			}
 			if (!tried[i]) {
+				// (Dec 2, his crash at launch: the main menu's bed asked for its sound on the launch's loading screen, before the game's
+				// forms exist - the data handler not there yet) nothing until the forms are loaded, and asked again then
+				auto* dh = RE::TESDataHandler::GetSingleton();
+				if (!dh || !RE::TESForm::LookupByID(0x7)) {
+					return nullptr;
+				}
 				tried[i] = true;
-				auto* f = RE::TESDataHandler::GetSingleton()->LookupForm(gen::kSounds[i].localId, gen::kSounds[i].plugin);
+				auto* f = dh->LookupForm(gen::kSounds[i].localId, gen::kSounds[i].plugin);
 				cache[i] = f ? f->As<RE::BGSSoundDescriptorForm>() : nullptr;
 				if (!cache[i]) {
 					logger::warn("audio: {} missing", gen::kSounds[i].editorId);
