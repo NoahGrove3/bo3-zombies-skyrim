@@ -58,6 +58,13 @@
     "note": "Remember that the zombie limb dismembering should apply to all the enemies in my mod from my enemies sourced from some of my requirement mods",
     "choice": "",
     "done": "Kept: the limbs plan (Systems > Combat) covers every enemy, the requirement mods' ones too."
+   },
+   {
+    "when": "2026-12-01 21:57",
+    "where": "chat",
+    "note": "is there is supposed to be a nw testers kit page on the workshop I cant see it.",
+    "choice": "",
+    "done": "The Tester's Kit page is in the game (cast the kit), not the workshop; it's on your PC since the Nov 30 install. Also: Lil' Atronach, Spriggan's Heartroot and the Ward-Shield (cut Nov 30) taken out of the Sounds tab too."
    }
   ]
  },

@@ -3911,33 +3911,6 @@
      "takes": 2
     },
     {
-     "file": "lilatronach/pop",
-     "what": "Lil' Atronach: it pops out",
-     "prompt": "Weapon sound: a small flame atronach popping out: a fiery whoosh and a cute crackle. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "lilatronach/spin_loop",
-     "what": "Lil' Atronach: spinning, blasting fire",
-     "prompt": "Weapon sound: a small flame creature spinning: whirling fire roar and blasts. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
-     "secs": 4,
-     "loop": true,
-     "infl": 0.4,
-     "takes": 1
-    },
-    {
-     "file": "lilatronach/dance",
-     "what": "Lil' Atronach: it dances when done",
-     "prompt": "Weapon sound: a small fire creature dancing: playful crackling flame flickers. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
      "file": "apocrypha/lash",
      "what": "Grasp of Apocrypha: a tentacle lashes up from the ground",
      "prompt": "Weapon sound: a slimy tentacle bursting from the ground and lashing: wet slithering crack and a squelch. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
@@ -3974,33 +3947,6 @@
      "takes": 2
     },
     {
-     "file": "heartroot/heal",
-     "what": "Spriggan's Heartroot: hits heal you",
-     "prompt": "Weapon sound: a wooden mace hit with a warm natural swell. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "heartroot/roots",
-     "what": "Spriggan's Heartroot: heavy: roots hold the dead",
-     "prompt": "Weapon sound: roots bursting from the ground: cracking earth and creaking wood binding. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "heartroot/insects_loop",
-     "what": "Spriggan's Heartroot: glowing insects circle it",
-     "prompt": "Weapon sound: a swarm of small glowing insects buzzing softly. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
-     "secs": 4,
-     "loop": true,
-     "infl": 0.4,
-     "takes": 1
-    },
-    {
      "file": "eggsac/splat",
      "what": "Frostbite Egg Sac: it bursts into webs",
      "prompt": "Weapon sound: an egg sac bursting: a wet splat and sticky webs stretching. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
@@ -4013,33 +3959,6 @@
      "file": "eggsac/spiderlings",
      "what": "Frostbite Egg Sac: spiderlings bite",
      "prompt": "Weapon sound: many small spiders skittering and biting. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "wardshield/block",
-     "what": "Dragonguard Ward-Shield: blocking",
-     "prompt": "Weapon sound: a heavy shield blocking a hit with a holy ward shimmer. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "wardshield/charge",
-     "what": "Dragonguard Ward-Shield: heavy: a shield charge",
-     "prompt": "Weapon sound: a shield charge slamming through bodies: heavy thuds and a holy blast. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
-     "secs": 1.5,
-     "loop": false,
-     "infl": 0.5,
-     "takes": 2
-    },
-    {
-     "file": "wardshield/break",
-     "what": "Dragonguard Ward-Shield: it breaks",
-     "prompt": "Weapon sound: a shield shattering: wood splintering and metal cracking. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. Punchy AAA zombies-game mix: hard transient, deep sub-bass, crisp detail. Dry and close, no reverb, no music, no voices.",
      "secs": 1.5,
      "loop": false,
      "infl": 0.5,
@@ -4223,6 +4142,6 @@
    ]
   }
  ],
- "count": 444,
- "files": 725
+ "count": 435,
+ "files": 709
 }

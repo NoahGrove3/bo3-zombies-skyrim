@@ -472,7 +472,8 @@ BIG = {'fusrodah', 'strike', 'stampede', 'ring', 'rift', 'storm', 'fire', 'magma
 # suggested that he didn't pick - kept below for if they come back, left out of the list
 NOT_IN_GAME = {'stormtalons', 'cinderclaws', 'talons', 'riverstone', 'bonereaper', 'wyrmtooth', 'bloodmoon',
                'jestercane', 'pistonlance', 'discblade', 'bloodbite', 'whisperedge', 'razorofdagon', 'fallenstar', 'skyforgemaul', 'tusk',
-               'hagravenfetish', 'soulcairnlantern', 'stalhrim', 'daedraheart'}
+               'hagravenfetish', 'soulcairnlantern', 'stalhrim', 'daedraheart',
+               'lilatronach', 'heartroot', 'wardshield'}   # (and the three he cut on Nov 30: Lil' Atronach, Spriggan's Heartroot, the Ward-Shield)
 folder('19_Tablet_Weapons', 'Tablet weapons', 'Every weapon the Tablet gives: its special sound(s), in its own folder.', lay=(NORDIC, MAGIC, PUNCH))
 for t, nm, lst in [
         ('stormtalons', 'Stormtalons', [('proc', 'every 3rd hit chains lightning', 'glass claws slashing then lightning chaining to two more with sharp zaps'), ('heavy', 'heavy stuns', 'a heavy claw strike with a stunning electric crack')]),
