@@ -1546,11 +1546,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// The crosshair: a small white dot (Skyrim's own is hidden), and while you sneak a small clean eye just over
 			// it - a thin almond that opens as the most watchful one grows suspicious, white while hidden, amber when
 			// they wonder, red when you are seen
-			constexpr bool kCrosshairDot = false;  // (Noah: "remove the crosshair from the UI it looks cleaner without it")
-			if (kCrosshairDot && !Hud::kEdgeHud && !s.perkMenu && !s.lootOn) {
-				const ImVec2 cc{ size.x * 0.5f, size.y * 0.5f };
-				dl->AddCircleFilled(cc, 3.2f * k, IM_COL32(0, 0, 0, 90), 16);
-				dl->AddCircleFilled(cc, 2.2f * k, IM_COL32(255, 255, 255, 235), 16);
+			// (Noah, Dec 3 - his pick of the workshop's eight: "Ember dot") a single small dot in the Curse's ember gold with a thin dark
+			// edge, so it reads on snow and on night sky (before: none - "it looks cleaner without it")
+			constexpr bool kCrosshairDot = true;
+			if (kCrosshairDot && !s.perkMenu && !s.lootOn) {
+				const ImVec2 cc{ std::floor(size.x * 0.5f) + 0.5f, std::floor(size.y * 0.5f) + 0.5f };
+				dl->AddCircleFilled(cc, 3.0f * k, IM_COL32(10, 6, 3, 200), 20);
+				dl->AddCircleFilled(cc, 2.1f * k, IM_COL32(246, 223, 168, 245), 20);
 			}
 			constexpr bool kOwnSneakEye = false;  // (Noah: back to Skyrim's own sneak symbol)
 			if (kOwnSneakEye && s.sneaking && !s.perkMenu) {
