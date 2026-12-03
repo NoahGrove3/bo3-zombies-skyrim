@@ -21,7 +21,7 @@
 "sound": "ui_select",
 "takes": 1,
 "ids": [
-"his"
+"reuse:ui_move_4"
 ],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_select_1.wav"
@@ -43,7 +43,7 @@
 "sound": "sx_ui_tab_open",
 "takes": 1,
 "ids": [
-"his"
+"reuse:ui_move_1"
 ],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_open_1.wav"
@@ -65,7 +65,7 @@
 "sound": "sx_ui_tab_switch",
 "takes": 1,
 "ids": [
-"his"
+"reuse:ui_move_2"
 ],
 "files": [
 "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_switch_1.wav"

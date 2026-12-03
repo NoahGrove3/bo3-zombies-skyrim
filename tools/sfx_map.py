@@ -137,3 +137,5 @@ CODE |= {f'05_The_Dead/{k}' for k in ('limb_cut', 'limb_smash', 'limb_tear', 'li
 # (Noah, Dec 2: the bottle drink taken out - his pick, the altar's blessing with Skyrim's blessing sound) the bottle's and the drink's
 # sounds no longer have a moment
 SKIP |= {'10_Brews/brew_bottle_toss', '10_Brews/brew_bottle_break', '10_Brews/brew_drink', '10_Brews/brew_buy'}
+# (Noah, Dec 3: "Reuse the menu-move takes") made from his menu-move takes by tools/sfx_reuse.py - sfx_install.py keeps them as they are
+REUSE = {'01_UI_and_HUD/ui_select', '01_UI_and_HUD/ui_tab_open', '01_UI_and_HUD/ui_tab_switch'}

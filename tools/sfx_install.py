@@ -58,6 +58,11 @@ def main():
     cards, trials, done, unhooked, silent, skipped = {}, {}, {}, [], [], []
     for k, it in items.items():
         use = [(tid, p) for tid, p in takes.get(k, []) if D.get(f"{k.replace('/', '__')}~{tid}", {}).get('v') == 'use']
+        if k in sfx_map.REUSE:   # (made from other takes of his: tools/sfx_reuse.py - kept as they were)
+            prev = json.loads((ROOT / 'tools/data/sfx_installed.json').read_text())['sounds'].get(k)
+            if prev:
+                done[k] = prev
+                continue
         if k in sfx_map.SKIP:   # (his pick: left out of the game)
             for f in (OUT / k.split('/', 1)[0]).glob(f'{slug(k)}_*.wav'): f.unlink()
             skipped.append(k)
