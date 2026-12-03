@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "824e1ba",
+  "sha": "80a0099",
   "date": "2026-12-03",
-  "label": "Select, Tab open and Tab switch as low hums from your menu-move takes; with your picks of 69e6fdd (the crosshair, the Elven set, the trials' looks, Skills A, Map B)",
-  "extra": "Only the three sound files changed (the old ones in Data\\_to_delete\\before_824e1ba)."
+  "label": "The main menu crash fixed and the painting slowly zooming in and out; with the menu hums (824e1ba) and your picks of 69e6fdd",
+  "extra": "Only the game's DLL changed (the old one in Data\\_to_delete\\before_80a0099)."
  },
  "systems": [
   {
@@ -2945,6 +2945,28 @@
    "look": "Low hums in the same family as moving through a menu: a deeper pulse on select, a rising swell on opening, a lighter hum on switching.",
    "note": "\"This should be a low hum pulse\" / \"a low hum opening something\" / \"a low hum for switching\"",
    "since": "824e1ba"
+  },
+  {
+   "id": "pt_menucrash",
+   "sys": "menu",
+   "t": "The crash as the main menu came up",
+   "st": "ready",
+   "what": "From your crash log (Dec 3, 13:43): it crashed inside Skyrim's menu code, under our main menu telling Skyrim's own list which word was chosen - on the menu's very first frame, while Skyrim was still filling the list. Now it is told only when your choice changes, and never in the menu's first second and a half. In 80a0099.",
+   "how": "Launch the game a few times and let the main menu come up.",
+   "look": "The menu comes up every time; choosing words works as before.",
+   "note": "\"My game just crashed when loading in\"",
+   "since": "80a0099"
+  },
+  {
+   "id": "ui_paintmove",
+   "sys": "menu",
+   "t": "The painting zooms slowly in and out",
+   "st": "ready",
+   "what": "Your ask (Dec 3): the Alduin painting moves slowly on the launch's loading screen, the main menu, a new game's loading and a save's loading - it breathes in and out (about 4% to 13% in, once every 36 seconds) and drifts gently across and up and down. One clock for all of them, so it carries on unbroken from one screen to the next. In 80a0099.",
+   "how": "Launch the game, wait on the main menu, start a new game, load a save.",
+   "look": "The painting slowly zooming in and out and drifting a little, never jumping between screens.",
+   "note": "\"add a zoom in and zoom out effect that moves slowly ... I just want a little bit more movement in the background\"",
+   "since": "80a0099"
   }
  ],
  "decisions": [],
@@ -4159,10 +4181,12 @@
   }
  ],
  "latest": {
-  "build": "824e1ba",
+  "build": "80a0099",
   "when": "Dec 3, early afternoon",
-  "title": "Three menu sounds as low hums",
+  "title": "The main menu crash fixed; the painting moves",
   "changes": [
+   "The crash as the main menu came up: fixed (our menu told Skyrim's list its choice on the first frame, while Skyrim was still filling it).",
+   "The Alduin painting slowly zooms in and out and drifts on the launch, the main menu, and a new game's and a save's loading.",
    "Select, Tab open and Tab switch remade from your menu-move low hums (your Sounds tab notes).",
    "The crosshair: your ember dot.",
    "The Spellsword wears Skyrim's Elven armour, fitted to you, in its dark blue tiers.",
@@ -4182,6 +4206,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "80a0099",
+   "when": "2026-12-03 13:48",
+   "what": "The crash at the main menu fixed; the Alduin painting slowly zooms in and out on the launch, the main menu and the loading screens"
+  },
   {
    "sha": "824e1ba",
    "when": "2026-12-03 12:59",
@@ -4972,7 +5001,8 @@
   "dacdfff": "2026-12-03 01:10",
   "8ae51ed": "2026-12-03 09:35",
   "69e6fdd": "2026-12-03 12:15",
-  "824e1ba": "2026-12-03 13:20"
+  "824e1ba": "2026-12-03 13:20",
+  "80a0099": "2026-12-03 14:15"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -11099,6 +11129,19 @@
      "note": "This should be a low hum for switching",
      "choice": "redo",
      "done": "Remade from your menu-move take 2 (the brighter of the four), as it is."
+    }
+   ]
+  },
+  {
+   "build": "Your note of Dec 3, 13:44 - built as 80a0099",
+   "date": "2026-12-03",
+   "notes": [
+    {
+     "when": "2026-12-03 13:44",
+     "where": "chat",
+     "note": "My game just crashed when loading in. Are you able to add a zoom in and zoom out effect that moves slowly on the loading screen when first launching the game and on the menu screen, as well as when loading into a new game or loading a save, since it's the same drag and loading screen? I just want a little bit more movement in the background.",
+     "choice": "",
+     "done": "The crash found in your log (our menu writing Skyrim's list selection on its first frame) and fixed; the painting breathes in and out and drifts on all four screens, on one clock."
     }
    ]
   }
@@ -22939,7 +22982,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "824e1ba",
+ "checked": "80a0099",
  "tablooks": {
   "fushammer": [
    {

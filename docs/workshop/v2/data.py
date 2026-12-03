@@ -2439,6 +2439,24 @@ INSTALLED['extra'] = 'Only the three sound files changed (the old ones in Data\\
 INSTALLS[NB32] = '2026-12-03 13:20'
 U('sfx_uihum', st='ready')
 
+# (Dec 3, 13:44) his word: "My game just crashed when loading in" and his ask for slow zoom in and out on the painting
+NB33 = '80a0099'
+SYSTEMS_CHECKED = NB33
+F('pt_menucrash', 'menu', 'The crash as the main menu came up', 'built', 'From your crash log (Dec 3, 13:43): it crashed inside Skyrim\'s menu code, under our main menu telling Skyrim\'s own list which word was chosen - on the menu\'s very first frame, while Skyrim was still filling the list. Now it is told only when your choice changes, and never in the menu\'s first second and a half. In 80a0099.',
+  how='Launch the game a few times and let the main menu come up.', look='The menu comes up every time; choosing words works as before.', note='"My game just crashed when loading in"', since=NB33)
+F('ui_paintmove', 'menu', 'The painting zooms slowly in and out', 'built', 'Your ask (Dec 3): the Alduin painting moves slowly on the launch\'s loading screen, the main menu, a new game\'s loading and a save\'s loading - it breathes in and out (about 4% to 13% in, once every 36 seconds) and drifts gently across and up and down. One clock for all of them, so it carries on unbroken from one screen to the next. In 80a0099.',
+  how='Launch the game, wait on the main menu, start a new game, load a save.', look='The painting slowly zooming in and out and drifting a little, never jumping between screens.', note='"add a zoom in and zoom out effect that moves slowly ... I just want a little bit more movement in the background"', since=NB33)
+LATEST = dict(build=NB33, when='Dec 3, early afternoon', title='The main menu crash fixed; the painting moves', changes=[
+    'The crash as the main menu came up: fixed (our menu told Skyrim\'s list its choice on the first frame, while Skyrim was still filling it).',
+    'The Alduin painting slowly zooms in and out and drifts on the launch, the main menu, and a new game\'s and a save\'s loading.',
+] + LATEST['changes'])
+
+INSTALLED['sha'] = NB33
+INSTALLED['label'] = 'The main menu crash fixed and the painting slowly zooming in and out; with the menu hums (824e1ba) and your picks of 69e6fdd'
+INSTALLED['extra'] = 'Only the game\'s DLL changed (the old one in Data\\_to_delete\\before_80a0099).'
+INSTALLS[NB33] = '2026-12-03 14:15'
+for _i in ('pt_menucrash', 'ui_paintmove'): U(_i, st='ready')
+
 def main():
     class_looks()
     wonder_looks()
