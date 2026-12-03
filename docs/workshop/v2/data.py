@@ -2296,6 +2296,14 @@ LATEST = dict(build=NB26, when='Dec 3, after midnight', title='Everything being 
     'Still building: the particle trails, and the rest of the full review.',
 ])
 
+# (Dec 3, 00:30) his word: "start with the items still not finished" - the trails begun
+NB27 = '1f944f7'
+SYSTEMS_CHECKED = NB27
+F('wfx_trails', 'classes', 'Weapon trails: particles left behind the swing', 'built', 'The first part of your trails ask: the Summoner\'s quarterstaff and the Alchemist\'s scythe (Tier I up) now shed small particles born on the weapon itself, in the world - they stay where they were born as the weapon moves on, so a swing leaves a sharp streak behind it, bright fading to nothing in a third of a second, denser each tier. Its look on the weapon is unchanged. In the game in 1f944f7.',
+  how='Summoner or Alchemist, class weapon at Tier I or higher: swing fast, in first and third person.', look='A crisp streak of the look\'s colour trailing each swing, gone a moment after - no glow over the blade itself.', since=NB27)
+U('pt_trails', what='Begun (Dec 3): the Summoner\'s quarterstaff and the Alchemist\'s scythe leave particle trails ("Weapon trails", built). Next: the Spellbound Rapier, the wand, the Dragon Slayer and the Tablet\'s Legendary weapons, then the armour auras - motes shed off the set that lag behind you as you move.', since=NB27)
+LATEST['changes'].insert(-1, 'Trails begun: the Summoner\'s quarterstaff and the Alchemist\'s scythe leave a sharp streak of particles behind each swing (1f944f7).')
+
 def main():
     class_looks()
     wonder_looks()
