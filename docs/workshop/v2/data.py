@@ -2098,6 +2098,52 @@ INSTALLED['sha'] = 'e1e8cdd'
 INSTALLED['label'] = 'The crash at launch fixed; with the brew drink, your menu theme, your Sounds tab in the game, limbs and the crawl, trials that can fail, the Tester\'s Kit in play order'
 INSTALLS['e1e8cdd'] = '2026-12-02 18:00'
 
+# ---- Dec 2, evening: his big playtest of e1e8cdd - what's fixed in 418fdf7, and everything else he found, on the list as being built
+NB24 = '418fdf7'   # (the saves that crashed as they loaded, the altar's blessing, one QUIT, the old Tablet map icon gone; with 9526eb9's menu clicks and embers)
+SYSTEMS_CHECKED = NB24
+U('br_drink', t='A brew is the altar\'s blessing', st='ready', since=NB24, what='Your pick (Dec 2, after your test: "completely remove the perk drinking a bottle animation and model and come up with a better idea ... that can be integrated in Skyrim easier" - you chose the Altar blessing): no bottle and no drink - buy a brew and you are blessed as Skyrim\'s shrines bless you: the altar\'s blessing sound (Skyrim\'s own), a burst of light at your feet in the brew\'s colour and motes climbing you for a few seconds, then the brew\'s own kick-in sound; its sign joins your row of brews. Nothing in your hands, nothing to wait for, your controls never slowed. The bottle models are gone from the mod.',
+  how='Buy a brew at an Echo Altar (or the Tester\'s Kit > Brews > BLESS, a few of the 20).', look='The blessing sound, the light in that brew\'s colour round you, the kick-in sound a moment later, its sign in your brew row - and no bottle anywhere.', note='"completely remove the perk drinking a bottle animation and model"')
+F('fx_savecrash', 'stability', 'Saves that crashed as they loaded', 'ready', 'Your test: "Pr - Checkpoint" and "Pr - Dawn" crashed loading, "Pr - Night Begins" loaded. Read from the saves themselves: each held a few references (in Riverwood) to effect forms we make while the game runs - forms no save keeps - so the loader met a reference to nothing and fell over. Now, as a save is written, each such reference is saved as a bare invisible marker instead, and taken away when the save loads; nothing of ours a save can\'t hold goes into one. Your three broken saves are repaired as copies beside them in your Saves folder: "Pr - Checkpoint (repaired)" (two: the BE5BAFC5 one and tonight\'s), "Pr - Dawn (repaired)"; the originals are untouched.',
+  how='Load "Pr - Dawn (repaired)" and "Pr - Checkpoint (repaired)". Then play a little, save during a night with effects on screen, quit to the main menu and load that save.', look='Every one loads; your own save from mid-night loads too.', note='"my first save with the character name PR works, but the second two saves, so the checkpoint and the dawn, won\'t load"', since=NB24)
+F('hud_quitone', 'hud', 'One QUIT in the pause menu', 'ready', 'Your screenshot: the two quit tiles\' names ran past their edges. Now six tiles in two columns and one QUIT centred under them; pressing it asks QUIT - MAIN MENU or DESKTOP (B / Esc backs out). Every tile\'s name now shrinks to fit inside it if it ever had to.',
+  how='Esc (or Start) > SYSTEM: move down to QUIT with the keys / pad and with the mouse; press it, try both answers on separate runs, and back out once.', look='QUIT centred at the bottom, nothing running past an edge; its question with MAIN MENU and DESKTOP.', note='"make it one centered quit button on the bottom there ... when they press it, it brings up the option to either quit to main menu or quit to desktop"', since=NB24)
+F('hud_tabletmap', 'tablet', 'One Tablet icon on the map', 'ready', 'Your screenshot: two icons for the Tablet of Mysteries on the world map. The old drawn one (an amber ring with a little tablet) is gone; Skyrim\'s own marker (the standing-stone slab, named when you hover it) stays.',
+  how='Open the map on a night the Tablet has come down.', look='Only the slab icon by its city.', note='"remove the old Tablet of Mysteries icon"', since=NB24)
+F('mn_mainclicks', 'menu', 'Main menu buttons open what they say', 'ready', 'Your test: every main menu button opened the CO-OP PARTY page. A click was read before the menu had moved its choice to the clicked line, so the party page took it. Now only a click on the CO-OP PARTY line itself (or choosing it with the keys or pad) opens it.',
+  how='Main menu: click each line - Continue, New, Load, Creations, Credits - and CO-OP PARTY last.', look='Each does its own thing; only CO-OP PARTY opens the party page.', note='"every button opened the co-op party UI"', since='9526eb9')
+F('snd_embers', 'menu', 'The main menu\'s embers sound', 'ready', 'Your test: the menu\'s embers were silent. The sound was asked for before the game had read our plugin and was then never looked up again; now it\'s looked up until it\'s found.',
+  how='Sit in the main menu with the sound up.', look='The soft crackle of the embers under your theme.', note='"I don\'t hear the sound effects ... the embers in the menu"', since='9526eb9')
+# what he found that is being built now (his test of e1e8cdd)
+for _i, _s, _t, _w, _n in [
+    ('pt_movesets', 'movement', 'Movesets from the best mods', 'Your pick: Elden Ring style - BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR as requirements, in place of moves of our own.', '"I don\'t want us to create our own moves"'),
+    ('pt_movemods', 'movement', 'The movement mods back', 'Your pick: all the movement ones back - True Directional Movement (with lock-on on the right stick), Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting, SmoothCam - and Skyrim Souls RE and Tween Menu Overhaul for the menus. Put back from where they were set aside (Data\\_to_delete) with the game closed.', '"I lost the ability to lock on to enemies with clicking my right stick"'),
+    ('pt_fps', 'world', 'Frame rate unlimited in play, 120 in the menus', 'Your test: 60 fps (140 before) on your 165 Hz monitor. A line every 10 s in the log now shows the frame rate, what our HUD costs and the cap, to find what holds it; the aim is no cap in play and 120 at the main menu.', '"It was running at 60 FPS"'),
+    ('pt_sounds', 'combat', 'Sounds that miss or land off their moment', 'Your test: some sounds never played and some came before or after what made them. Every sound\'s moment is being checked against its action.', '"some sounds don\'t line up with actions"'),
+    ('pt_uiflash', 'hud', 'Our menus every time, no Skyrim flash first', 'Your test: Skyrim\'s own menu sometimes shows, or flashes before ours.', '"our UI often not showing ... flickers Skyrim UI before ours"'),
+    ('pt_wand', 'classes', 'The Carian wand: textures and tip at base; a bolt every half second', 'Your test: at base the wand is solid blue and its light isn\'t at its tip. And your ask: hold attack fires a spell every 0.5 s again, with a different spell each tier - eight options to choose from on the Weapons tab.', '"revert the wand back to the original casting when holding it fires a spell every half a second"'),
+    ('pt_trails', 'classes', 'Weapon looks and armour auras as real particles', 'Your ask: every weapon look and armour aura made of real 3D particles in the world, leaving sharp trails behind the motion; the auras loosely attached, lagging smoothly behind you (a jump, a turn).', '"3D individual physical particles leaving high-quality non-blurry trails"'),
+    ('pt_waitnight', 'nights', 'Waiting for the night', 'Your test: the countdown ran, no dead came and its sound kept starting over.', '"no enemies spawned, audio kept replaying"'),
+    ('pt_inventory', 'hud', 'Inventory and the Tween menu: no zoom, no blur, no pause', 'Your test: the inventory zoomed and blurred and paused the game. With Skyrim Souls RE and Tween Menu Overhaul back, it keeps your view and the world running.', '"must match FOV, not zoom/blur, not pause"'),
+    ('pt_trialsfx', 'altars', 'The trials\' visuals remade', 'Your ask: the trials\' look made again - a section on the Altars tab to build it with you there first.', '"Trials visuals completely remade"'),
+    ('pt_light', 'armour', 'The light source: three more ideas', 'Your ask: three more fitting ideas beside the Dragonborn Cloak, each shown on a real in-game player model.', '"3 more genius fitting ideas"'),
+    ('pt_review', 'stability', 'The full review of the mod', 'Your ask: every system, model, weapon effect and trial read through against the logs, the release history and the Systems tab - what\'s broken, out of date or doesn\'t agree - written up.', '"Full professional deep-dive analysis of everything"'),
+]:
+    F(_i, _s, _t, 'building', _w, note=_n, since=NB24)
+DECIDED += [
+    dict(when='2026-12-02', sys='altars', q='How a brew is given (after your test)', pick='The altar\'s blessing - no bottle', where='chat', done='In the game in 418fdf7.'),
+    dict(when='2026-12-02', sys='movement', q='Movesets', pick='Elden Ring style: BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe, SCAR', where='chat', done='Being added as requirements.'),
+    dict(when='2026-12-02', sys='movement', q='Which movement mods come back', pick='All the movement ones; Skyrim Souls RE and Tween Menu Overhaul too', where='chat', done='Being put back (with the game closed).'),
+    dict(when='2026-12-02', sys='loading', q='Loading screens', pick='Ours for the main menu and loading saves; the Load Screen Compendium for loading in game', where='chat', done='Already how it works (in game ones show on fast travel and doors).'),
+]
+LATEST = dict(build=NB24, when='Dec 2, evening', title='Your playtest: the broken saves fixed and repaired, the brew is a blessing, one QUIT', changes=[
+    'Saves no longer crash as they load: nothing of ours a save can\'t keep goes into one. Your Checkpoint and Dawn saves repaired as copies ("(repaired)") in your Saves folder.',
+    'A brew is now the altar\'s blessing - no bottle, no drink.',
+    'The pause menu\'s SYSTEM: one centred QUIT, asking main menu or desktop.',
+    'The world map shows only Skyrim\'s slab icon for the Tablet.',
+    'From 9526eb9 (not on your PC before): the main menu buttons open what they say, and the menu\'s embers are heard.',
+    'Everything else from your test is on the test list as being built (movesets and movement mods, frame rate, sounds, our menus, the wand, real particle trails, waiting for the night, the inventory, the trials\' look, light-source ideas, the full review).',
+])
+
 def main():
     class_looks()
     wonder_looks()

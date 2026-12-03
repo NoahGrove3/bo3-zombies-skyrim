@@ -1,5 +1,39 @@
 [
  {
+  "build": "Your playtest of e1e8cdd, Dec 2 evening (first fixes in 9526eb9 and 418fdf7)",
+  "date": "2026-12-02",
+  "notes": [
+   {
+    "when": "2026-12-02 18:05",
+    "where": "chat",
+    "note": "My game crashed at launch. Can you review the crash log?",
+    "choice": "",
+    "done": "Fixed in e1e8cdd (sounds wait for the game's data)."
+   },
+   {
+    "when": "2026-12-02 18:35",
+    "where": "chat",
+    "note": "The big playtest: our own moves out for the best moveset mods; the movement mods back; 60 fps; sounds missing or off their moment; the brew bottle out for a better idea; our UI not showing or flickering; every main menu button opening the co-op party; the Carian wand at base; real particle trails for weapon looks and armour auras; waiting for the night spawned nothing and its sound repeated; the save crash; a full review; the inventory zoom, blur and pause; the trials' look remade; three more light-source ideas; the test list and every tab updated.",
+    "choice": "Elden Ring style movesets; all the movement mods; Altar blessing; Souls RE and Tween Menu Overhaul; 165 Hz; ours for menu and save loading, the Compendium in game",
+    "done": "Menu buttons and embers (9526eb9), the blessing (418fdf7); the rest on the test list as being built."
+   },
+   {
+    "when": "2026-12-02 18:45",
+    "where": "chat",
+    "note": "I want the target lock mod back (right stick). Revert the wand: holding it fires a spell every half a second; change what it fires each tier (8 options).",
+    "choice": "",
+    "done": "On the test list as being built; the options come to the Weapons tab."
+   },
+   {
+    "when": "2026-12-02 19:02",
+    "where": "chat",
+    "note": "The first PR save works, Checkpoint and Dawn won't load. Remove the old Tablet of Mysteries map icon. One centred quit button that asks main menu or desktop.",
+    "choice": "",
+    "done": "In 418fdf7: the save guard, the two saves repaired as copies, the old icon gone, one QUIT."
+   }
+  ]
+ },
+ {
   "build": "Your messages, Dec 2 afternoon - the brew drink, the menu theme, the workshop's unused options, the test kit (built in 616b930 and 1a84a08)",
   "date": "2026-12-02",
   "notes": [

@@ -1358,13 +1358,13 @@
   {
    "id": "br_drink",
    "sys": "altars",
-   "t": "Drinking a brew, BO3-style",
-   "st": "ready",
-   "what": "Your picks and notes (Dec 2), your OK on the 3D preview: buy a brew and its bottle is in your hand - our own BO3-style perk bottle (moulded glass, a crimped crown cap with the brew's sign on top, our label round it in the brew's colour with its sign in a gold medallion and its name either side, the brew glowing inside), held before your eyes in a gloved hand in first person, in your right hand in third. You thumb the cap off and tip it up to your mouth; the brew lies level in the glass and runs down the neck in three gulps (your note), about 2.5 s, walking slowly with no attacks, blocks or casting; then you flick it away ahead and to the right and it smashes where it lands with your bottle toss and glass break sounds; the brew's own kick-in sound after.",
-   "how": "Buy a brew at an Echo Altar (or the Tester's Kit > Brews > DRINK, any of the 20); once in first person, once in third. Try to swing or cast while drinking.",
-   "look": "The bottle in your hand, its label and colour the brew's; the cap flying off, the brew running down the neck as you gulp; the bottle flicked away and smashing; slow walking and no attacks until it's gone.",
-   "note": "\"are we able to add a perk drink aniamtion like bo3 zombies?\"",
-   "since": "616b930"
+   "t": "A brew is the altar's blessing",
+   "st": "built",
+   "what": "Your pick (Dec 2, after your test: \"completely remove the perk drinking a bottle animation and model and come up with a better idea ... that can be integrated in Skyrim easier\" - you chose the Altar blessing): no bottle and no drink - buy a brew and you are blessed as Skyrim's shrines bless you: the altar's blessing sound (Skyrim's own), a burst of light at your feet in the brew's colour and motes climbing you for a few seconds, then the brew's own kick-in sound; its sign joins your row of brews. Nothing in your hands, nothing to wait for, your controls never slowed. The bottle models are gone from the mod.",
+   "how": "Buy a brew at an Echo Altar (or the Tester's Kit > Brews > BLESS, a few of the 20).",
+   "look": "The blessing sound, the light in that brew's colour round you, the kick-in sound a moment later, its sign in your brew row - and no bottle anywhere.",
+   "note": "\"completely remove the perk drinking a bottle animation and model\"",
+   "since": "418fdf7"
   },
   {
    "id": "cl_elements",
@@ -2571,6 +2571,193 @@
    "look": "The loading screen and the main menu with your theme, no crash.",
    "note": "",
    "since": "e1e8cdd"
+  },
+  {
+   "id": "fx_savecrash",
+   "sys": "stability",
+   "t": "Saves that crashed as they loaded",
+   "st": "built",
+   "what": "Your test: \"Pr - Checkpoint\" and \"Pr - Dawn\" crashed loading, \"Pr - Night Begins\" loaded. Read from the saves themselves: each held a few references (in Riverwood) to effect forms we make while the game runs - forms no save keeps - so the loader met a reference to nothing and fell over. Now, as a save is written, each such reference is saved as a bare invisible marker instead, and taken away when the save loads; nothing of ours a save can't hold goes into one. Your three broken saves are repaired as copies beside them in your Saves folder: \"Pr - Checkpoint (repaired)\" (two: the BE5BAFC5 one and tonight's), \"Pr - Dawn (repaired)\"; the originals are untouched.",
+   "how": "Load \"Pr - Dawn (repaired)\" and \"Pr - Checkpoint (repaired)\". Then play a little, save during a night with effects on screen, quit to the main menu and load that save.",
+   "look": "Every one loads; your own save from mid-night loads too.",
+   "note": "\"my first save with the character name PR works, but the second two saves, so the checkpoint and the dawn, won't load\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "hud_quitone",
+   "sys": "hud",
+   "t": "One QUIT in the pause menu",
+   "st": "built",
+   "what": "Your screenshot: the two quit tiles' names ran past their edges. Now six tiles in two columns and one QUIT centred under them; pressing it asks QUIT - MAIN MENU or DESKTOP (B / Esc backs out). Every tile's name now shrinks to fit inside it if it ever had to.",
+   "how": "Esc (or Start) > SYSTEM: move down to QUIT with the keys / pad and with the mouse; press it, try both answers on separate runs, and back out once.",
+   "look": "QUIT centred at the bottom, nothing running past an edge; its question with MAIN MENU and DESKTOP.",
+   "note": "\"make it one centered quit button on the bottom there ... when they press it, it brings up the option to either quit to main menu or quit to desktop\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "hud_tabletmap",
+   "sys": "tablet",
+   "t": "One Tablet icon on the map",
+   "st": "built",
+   "what": "Your screenshot: two icons for the Tablet of Mysteries on the world map. The old drawn one (an amber ring with a little tablet) is gone; Skyrim's own marker (the standing-stone slab, named when you hover it) stays.",
+   "how": "Open the map on a night the Tablet has come down.",
+   "look": "Only the slab icon by its city.",
+   "note": "\"remove the old Tablet of Mysteries icon\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "mn_mainclicks",
+   "sys": "menu",
+   "t": "Main menu buttons open what they say",
+   "st": "built",
+   "what": "Your test: every main menu button opened the CO-OP PARTY page. A click was read before the menu had moved its choice to the clicked line, so the party page took it. Now only a click on the CO-OP PARTY line itself (or choosing it with the keys or pad) opens it.",
+   "how": "Main menu: click each line - Continue, New, Load, Creations, Credits - and CO-OP PARTY last.",
+   "look": "Each does its own thing; only CO-OP PARTY opens the party page.",
+   "note": "\"every button opened the co-op party UI\"",
+   "since": "9526eb9"
+  },
+  {
+   "id": "snd_embers",
+   "sys": "menu",
+   "t": "The main menu's embers sound",
+   "st": "built",
+   "what": "Your test: the menu's embers were silent. The sound was asked for before the game had read our plugin and was then never looked up again; now it's looked up until it's found.",
+   "how": "Sit in the main menu with the sound up.",
+   "look": "The soft crackle of the embers under your theme.",
+   "note": "\"I don't hear the sound effects ... the embers in the menu\"",
+   "since": "9526eb9"
+  },
+  {
+   "id": "pt_movesets",
+   "sys": "movement",
+   "t": "Movesets from the best mods",
+   "st": "building",
+   "what": "Your pick: Elden Ring style - BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR as requirements, in place of moves of our own.",
+   "how": "",
+   "look": "",
+   "note": "\"I don't want us to create our own moves\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_movemods",
+   "sys": "movement",
+   "t": "The movement mods back",
+   "st": "building",
+   "what": "Your pick: all the movement ones back - True Directional Movement (with lock-on on the right stick), Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting, SmoothCam - and Skyrim Souls RE and Tween Menu Overhaul for the menus. Put back from where they were set aside (Data\\_to_delete) with the game closed.",
+   "how": "",
+   "look": "",
+   "note": "\"I lost the ability to lock on to enemies with clicking my right stick\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_fps",
+   "sys": "world",
+   "t": "Frame rate unlimited in play, 120 in the menus",
+   "st": "building",
+   "what": "Your test: 60 fps (140 before) on your 165 Hz monitor. A line every 10 s in the log now shows the frame rate, what our HUD costs and the cap, to find what holds it; the aim is no cap in play and 120 at the main menu.",
+   "how": "",
+   "look": "",
+   "note": "\"It was running at 60 FPS\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_sounds",
+   "sys": "combat",
+   "t": "Sounds that miss or land off their moment",
+   "st": "building",
+   "what": "Your test: some sounds never played and some came before or after what made them. Every sound's moment is being checked against its action.",
+   "how": "",
+   "look": "",
+   "note": "\"some sounds don't line up with actions\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_uiflash",
+   "sys": "hud",
+   "t": "Our menus every time, no Skyrim flash first",
+   "st": "building",
+   "what": "Your test: Skyrim's own menu sometimes shows, or flashes before ours.",
+   "how": "",
+   "look": "",
+   "note": "\"our UI often not showing ... flickers Skyrim UI before ours\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_wand",
+   "sys": "classes",
+   "t": "The Carian wand: textures and tip at base; a bolt every half second",
+   "st": "building",
+   "what": "Your test: at base the wand is solid blue and its light isn't at its tip. And your ask: hold attack fires a spell every 0.5 s again, with a different spell each tier - eight options to choose from on the Weapons tab.",
+   "how": "",
+   "look": "",
+   "note": "\"revert the wand back to the original casting when holding it fires a spell every half a second\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_trails",
+   "sys": "classes",
+   "t": "Weapon looks and armour auras as real particles",
+   "st": "building",
+   "what": "Your ask: every weapon look and armour aura made of real 3D particles in the world, leaving sharp trails behind the motion; the auras loosely attached, lagging smoothly behind you (a jump, a turn).",
+   "how": "",
+   "look": "",
+   "note": "\"3D individual physical particles leaving high-quality non-blurry trails\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_waitnight",
+   "sys": "nights",
+   "t": "Waiting for the night",
+   "st": "building",
+   "what": "Your test: the countdown ran, no dead came and its sound kept starting over.",
+   "how": "",
+   "look": "",
+   "note": "\"no enemies spawned, audio kept replaying\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_inventory",
+   "sys": "hud",
+   "t": "Inventory and the Tween menu: no zoom, no blur, no pause",
+   "st": "building",
+   "what": "Your test: the inventory zoomed and blurred and paused the game. With Skyrim Souls RE and Tween Menu Overhaul back, it keeps your view and the world running.",
+   "how": "",
+   "look": "",
+   "note": "\"must match FOV, not zoom/blur, not pause\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_trialsfx",
+   "sys": "altars",
+   "t": "The trials' visuals remade",
+   "st": "building",
+   "what": "Your ask: the trials' look made again - a section on the Altars tab to build it with you there first.",
+   "how": "",
+   "look": "",
+   "note": "\"Trials visuals completely remade\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_light",
+   "sys": "armour",
+   "t": "The light source: three more ideas",
+   "st": "building",
+   "what": "Your ask: three more fitting ideas beside the Dragonborn Cloak, each shown on a real in-game player model.",
+   "how": "",
+   "look": "",
+   "note": "\"3 more genius fitting ideas\"",
+   "since": "418fdf7"
+  },
+  {
+   "id": "pt_review",
+   "sys": "stability",
+   "t": "The full review of the mod",
+   "st": "building",
+   "what": "Your ask: every system, model, weapon effect and trial read through against the logs, the release history and the Systems tab - what's broken, out of date or doesn't agree - written up.",
+   "how": "",
+   "look": "",
+   "note": "\"Full professional deep-dive analysis of everything\"",
+   "since": "418fdf7"
   }
  ],
  "decisions": [
@@ -3645,17 +3832,51 @@
    "pick": "Marked (one toss, two breaks)",
    "where": "Sounds tab",
    "done": "In the game in 616b930."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "altars",
+   "q": "How a brew is given (after your test)",
+   "pick": "The altar's blessing - no bottle",
+   "where": "chat",
+   "done": "In the game in 418fdf7."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "movement",
+   "q": "Movesets",
+   "pick": "Elden Ring style: BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe, SCAR",
+   "where": "chat",
+   "done": "Being added as requirements."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "movement",
+   "q": "Which movement mods come back",
+   "pick": "All the movement ones; Skyrim Souls RE and Tween Menu Overhaul too",
+   "where": "chat",
+   "done": "Being put back (with the game closed)."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "loading",
+   "q": "Loading screens",
+   "pick": "Ours for the main menu and loading saves; the Load Screen Compendium for loading in game",
+   "where": "chat",
+   "done": "Already how it works (in game ones show on fast travel and doors)."
   }
  ],
  "latest": {
-  "build": "1a84a08",
-  "when": "Dec 2, afternoon",
-  "title": "The brew drink and your menu theme in the game; the workshop down to your picks; ready for your big test",
+  "build": "418fdf7",
+  "when": "Dec 2, evening",
+  "title": "Your playtest: the broken saves fixed and repaired, the brew is a blessing, one QUIT",
   "changes": [
-   "The brew drink, from your approved preview: our perk bottle in your hand, the cap off, the brew running down the neck in three gulps, flicked away to smash (your toss and break sounds).",
-   "Your own menu theme, Broken Clock, 0:18 to 1:30, faded in and out, quieter, looping from the launch.",
-   "The workshop shows only your picks now: every option you didn't pick is gone, on every tab.",
-   "The test list starts with \"Before you start\" and follows the game from the menu on; the Tester's Kit's pages go in that order too, with a new Brews page and Fail the trial."
+   "Saves no longer crash as they load: nothing of ours a save can't keep goes into one. Your Checkpoint and Dawn saves repaired as copies (\"(repaired)\") in your Saves folder.",
+   "A brew is now the altar's blessing - no bottle, no drink.",
+   "The pause menu's SYSTEM: one centred QUIT, asking main menu or desktop.",
+   "The world map shows only Skyrim's slab icon for the Tablet.",
+   "From 9526eb9 (not on your PC before): the main menu buttons open what they say, and the menu's embers are heard.",
+   "Everything else from your test is on the test list as being built (movesets and movement mods, frame rate, sounds, our menus, the wand, real particle trails, waiting for the night, the inventory, the trials' look, light-source ideas, the full review)."
   ]
  },
  "waiting": [
@@ -3682,6 +3903,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "418fdf7",
+   "when": "2026-12-02 19:19",
+   "what": "Saves that crashed as they loaded fixed; the brew is the altar's blessing; one QUIT; the old Tablet map icon gone"
+  },
+  {
+   "sha": "9526eb9",
+   "when": "2026-12-02 18:58",
+   "what": "Playtest fixes, first: main menu clicks no longer all open CO-OP PARTY (a click was read before the list moved its selection - now only a click on its own line, two frames on); sounds asked for before our plugin is read are looked up again until found (the menu's embers never played); every session's log kept (a relaunch within 30 s lost the playtest's); a perf line every 10 s (fps, our cost a fra"
+  },
   {
    "sha": "e1e8cdd",
    "when": "2026-12-02 17:35",
@@ -8152,6 +8383,40 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Your playtest of e1e8cdd, Dec 2 evening (first fixes in 9526eb9 and 418fdf7)",
+   "date": "2026-12-02",
+   "notes": [
+    {
+     "when": "2026-12-02 18:05",
+     "where": "chat",
+     "note": "My game crashed at launch. Can you review the crash log?",
+     "choice": "",
+     "done": "Fixed in e1e8cdd (sounds wait for the game's data)."
+    },
+    {
+     "when": "2026-12-02 18:35",
+     "where": "chat",
+     "note": "The big playtest: our own moves out for the best moveset mods; the movement mods back; 60 fps; sounds missing or off their moment; the brew bottle out for a better idea; our UI not showing or flickering; every main menu button opening the co-op party; the Carian wand at base; real particle trails for weapon looks and armour auras; waiting for the night spawned nothing and its sound repeated; the save crash; a full review; the inventory zoom, blur and pause; the trials' look remade; three more light-source ideas; the test list and every tab updated.",
+     "choice": "Elden Ring style movesets; all the movement mods; Altar blessing; Souls RE and Tween Menu Overhaul; 165 Hz; ours for menu and save loading, the Compendium in game",
+     "done": "Menu buttons and embers (9526eb9), the blessing (418fdf7); the rest on the test list as being built."
+    },
+    {
+     "when": "2026-12-02 18:45",
+     "where": "chat",
+     "note": "I want the target lock mod back (right stick). Revert the wand: holding it fires a spell every half a second; change what it fires each tier (8 options).",
+     "choice": "",
+     "done": "On the test list as being built; the options come to the Weapons tab."
+    },
+    {
+     "when": "2026-12-02 19:02",
+     "where": "chat",
+     "note": "The first PR save works, Checkpoint and Dawn won't load. Remove the old Tablet of Mysteries map icon. One centred quit button that asks main menu or desktop.",
+     "choice": "",
+     "done": "In 418fdf7: the save guard, the two saves repaired as copies, the old icon gone, one QUIT."
+    }
+   ]
+  },
   {
    "build": "Your messages, Dec 2 afternoon - the brew drink, the menu theme, the workshop's unused options, the test kit (built in 616b930 and 1a84a08)",
    "date": "2026-12-02",
@@ -22950,7 +23215,7 @@
   ],
   "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
  },
- "checked": "e1e8cdd",
+ "checked": "418fdf7",
  "tablooks": {
   "fushammer": [
    {
