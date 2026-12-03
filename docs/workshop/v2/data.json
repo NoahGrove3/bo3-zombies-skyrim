@@ -1930,7 +1930,7 @@
    "st": "ready",
    "what": "Your note: more abilities for each weapon, unique to it and in its own element - the shadowflame scythe all shadowflame. Every class weapon now has 6 designs for each of Light, Heavy and Special (its 3 and 3 new), all its own. The ones you picked are what the game does, with each tier's card saying so.",
    "how": "Play each class; read the weapon's card in the inventory at each tier.",
-   "look": "The card names the move the game plays at that tier (Summoner: Radiant Strike, Pillar of Dawn, Ancestor's Guard; Battle-mage: Glintstone Bolt, Arcane Ray, Starfall; Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher's Edge; Spellsword: Spellthrust, Spell Pillar, Elemental Wake). The Battle-mage's card names the Elder Wand.",
+   "look": "The card names the move the game plays at that tier (Summoner: Radiant Strike, Pillar of Dawn, Ancestor's Guard; Battle-mage: Glintstone Bolt, then holding fires a bolt every half second - the Arcane Ray is retired at your Dec 2 ask; Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher's Edge; Spellsword: Spellthrust, Spell Pillar, Elemental Wake). The Battle-mage's card names the Elder Wand.",
    "note": "",
    "since": "d027ec3"
   },
@@ -2752,12 +2752,12 @@
    "id": "pt_review",
    "sys": "stability",
    "t": "The full review of the mod",
-   "st": "building",
-   "what": "Second pass (Dec 3): six old models nothing uses any more (the old Frostbinder, Wolf Crown, Barrowhorn, Fang and Gravecaller wonders) moved to Data\\_to_delete\\coa_old_wonder_models on your PC - the only models with textures missing. Your logs' warnings read: when you closed the game at 23:08 its main thread had been frozen 12 s inside HDT-SMP (the physics for hair and capes), and the night's bodies had stopped loading 2 minutes before - the same loader; HDT-SMP is the first suspect for the stuck night, watched by the new stall log. Earlier: the first pass (three effect shaders that never showed, fixed; the trousers' textures; all 948 sounds there; Minemiz Archery out of the repository). Still to go: every system against the Systems tab.",
+   "st": "done",
+   "what": "Done (Dec 3), in three passes. 1) Your stuck night's log read line by line: bodies stopped loading for everything at 23:06 - guarded now. 2) Every one of the mod's models checked for textures your game lacks (the Spellsword trousers' two, put back; six old unused models, moved aside); all 948 sound files there; every lookup of our own records checked for the wrong kind (three effect shaders that never showed, fixed); Minemiz Archery's files out of the repository. 3) Every setting in Mod Configuration checked against the game's code (all read; the old slide switch is still read but does nothing), and every entry here that names something since taken out checked against what the game does now (the Battle-mage's card text, the wand, the slide - corrected). The one lead left open: when you closed the game at 23:08 it had been frozen 12 s inside HDT-SMP (hair and cape physics) - the first suspect for the bodies that stopped loading; the new stall log names it if it happens again.",
    "how": "",
    "look": "",
    "note": "\"Full professional deep-dive analysis of everything\"",
-   "since": "dacdfff"
+   "since": "8ae51ed"
   },
   {
    "id": "al_stick",
@@ -2917,12 +2917,12 @@
    "id": "wfx_trails",
    "sys": "classes",
    "t": "Trails: the weapons' and the armour aura's",
-   "st": "ready",
-   "what": "Your trails ask: the Summoner's quarterstaff and the Alchemist's scythe (Tier I up) shed particles born on the weapon in the world, so a swing leaves a sharp streak behind it (1f944f7); the Carian Wand does the same from Tier I (dacdfff); and with any class's armour aura from Tier I, small motes shed off you stay where they were born and drift up, so they stream behind you as you move, jump or turn - in third person only, so they never cloud your first-person view (dacdfff). The looks on the weapons and the aura's art are unchanged.",
-   "how": "Each class at Tier I or higher, third person: swing, run, jump, turn quickly.",
-   "look": "A crisp streak behind each swing; motes trailing behind you as you move and settling round you when you stop.",
+   "st": "built",
+   "what": "Your trails ask, every weapon now: the Summoner's quarterstaff, the Alchemist's scythe, the Spellbound Rapier with an element in your other hand and the Carian Wand (Tier I up) shed particles born on the weapon in the world, so a swing leaves a sharp streak behind it; the Dragon Slayer's saber (Tier I up) and the Tablet's weapons leave a gold one (8ae51ed); and with any class's armour aura from Tier I, small motes shed off you stream behind as you move, jump or turn - third person only. The looks themselves are unchanged (the bare Spellbound Rapier still wears nothing, as you asked).",
+   "how": "Each class at Tier I or higher, and a Tablet weapon: swing fast in first and third person; run, jump and turn in third person.",
+   "look": "A crisp streak behind each swing (gold on the Slayer's saber and the Tablet's weapons); motes trailing behind you as you move.",
    "note": "",
-   "since": "dacdfff"
+   "since": "8ae51ed"
   }
  ],
  "decisions": [],
@@ -4133,6 +4133,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "8ae51ed",
+   "when": "2026-12-03 09:08",
+   "what": "Trails: the Dragon Slayer's saber (from Tier I) and the Tablet's weapons leave a gold trail - a particle-only shader laid on the weapon in hand alone"
+  },
   {
    "sha": "dacdfff",
    "when": "2026-12-03 00:40",
@@ -23505,7 +23510,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "dacdfff",
+ "checked": "8ae51ed",
  "tablooks": {
   "fushammer": [
    {

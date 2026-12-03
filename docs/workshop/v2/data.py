@@ -2325,6 +2325,14 @@ for _i in ('pt_nobody', 'pt_waitnight', 'cc_stance', 'pt_uiflash', 'pt_wand', 't
 U('pt_trails', st='done')   # (its test is "Trails: the weapons\' and the armour aura\'s")
 LATEST['changes'] = [c.replace(' (1f944f7)', '') for c in LATEST['changes']] + ['On your PC now (installed 01:10).']
 
+# (Dec 3, 09:10) "Finish the still open builds"
+NB29 = '8ae51ed'
+SYSTEMS_CHECKED = NB29
+U('wfx_trails', what='Your trails ask, every weapon now: the Summoner\'s quarterstaff, the Alchemist\'s scythe, the Spellbound Rapier with an element in your other hand and the Carian Wand (Tier I up) shed particles born on the weapon in the world, so a swing leaves a sharp streak behind it; the Dragon Slayer\'s saber (Tier I up) and the Tablet\'s weapons leave a gold one (8ae51ed); and with any class\'s armour aura from Tier I, small motes shed off you stream behind as you move, jump or turn - third person only. The looks themselves are unchanged (the bare Spellbound Rapier still wears nothing, as you asked).',
+  how='Each class at Tier I or higher, and a Tablet weapon: swing fast in first and third person; run, jump and turn in third person.', look='A crisp streak behind each swing (gold on the Slayer\'s saber and the Tablet\'s weapons); motes trailing behind you as you move.', since=NB29, st='built')
+U('cw_moves6', look='The card names the move the game plays at that tier (Summoner: Radiant Strike, Pillar of Dawn, Ancestor\'s Guard; Battle-mage: Glintstone Bolt, then holding fires a bolt every half second - the Arcane Ray is retired at your Dec 2 ask; Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher\'s Edge; Spellsword: Spellthrust, Spell Pillar, Elemental Wake). The Battle-mage\'s card names the Elder Wand.')
+U('pt_review', st='done', what='Done (Dec 3), in three passes. 1) Your stuck night\'s log read line by line: bodies stopped loading for everything at 23:06 - guarded now. 2) Every one of the mod\'s models checked for textures your game lacks (the Spellsword trousers\' two, put back; six old unused models, moved aside); all 948 sound files there; every lookup of our own records checked for the wrong kind (three effect shaders that never showed, fixed); Minemiz Archery\'s files out of the repository. 3) Every setting in Mod Configuration checked against the game\'s code (all read; the old slide switch is still read but does nothing), and every entry here that names something since taken out checked against what the game does now (the Battle-mage\'s card text, the wand, the slide - corrected). The one lead left open: when you closed the game at 23:08 it had been frozen 12 s inside HDT-SMP (hair and cape physics) - the first suspect for the bodies that stopped loading; the new stall log names it if it happens again.', since=NB29)
+
 def main():
     class_looks()
     wonder_looks()
