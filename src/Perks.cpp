@@ -122,7 +122,7 @@ namespace coa
 			av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * gen::kPerks[gen::kPerk_bladesong].value);
 		}
 
-		// Buying a brew applies it at once (its bottle drunk as it does: src/Brew.cpp); one of each
+		// Buying a brew applies it at once, as the altar's blessing (src/Brew.cpp); one of each
 		bool Grant(int a_perk)
 		{
 			if (a_perk < 0 || a_perk >= static_cast<int>(gen::kPerks.size()) || N(a_perk) > 0) {
@@ -139,11 +139,11 @@ namespace coa
 					S::sx_brew_quickhand, S::sx_brew_catalyst, S::sx_brew_bladesong, S::sx_brew_spellbinder, S::sx_brew_spellguard,
 					S::sx_brew_quickrevive };
 				static_assert(std::size(kKick) == gen::kPerks.size(), "a kick-in sound for every brew, in the sheet's order");
-				Forms::Play(S::sx_brew_buy);
-				Tasks::Later(0.6f, [] { Forms::Play(S::sx_brew_drink); });
-				Tasks::Later(3.6f, [s = kKick[a_perk]] { Forms::Play(s); });   // (after the bottle smashes - src/Brew.cpp, the workshop preview's beats)
+				// (Noah, Dec 2: the bottle drink taken out - his pick, the altar's blessing: Skyrim's blessing sound now, the brew's own
+				// kick-in a moment after; his bought and drunk sounds no longer play)
+				Tasks::Later(0.9f, [s = kKick[a_perk]] { Forms::Play(s); });
 			}
-			Brew::Start(a_perk);   // (Noah, Dec 2: the bottle in your hand, drunk and flicked away, BO3-style)
+			Brew::Start(a_perk);   // (the altar's blessing: its sound and a rising light in the brew's colour - src/Brew.cpp)
 			Hud::Banner(std::string(p.label), 3.0f);
 			logger::info("perk: {} granted", p.id);
 			return true;

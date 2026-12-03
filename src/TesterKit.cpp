@@ -19,7 +19,7 @@
 //   BOSSES       each city's Dragon Priest, the night bosses, the mini-bosses
 //   ECHO ALTARS  each city freed, its Dragon Priest next, back under the curse, or you there; a trial taken up here
 //   YOU          god mode, endless magicka and stamina, Cursed Essence, your class, healed, the glider
-//   BREWS        (Dec 2) every brew drunk as bought - its bottle in your hand - or given back
+//   BREWS        (Dec 2) every brew taken as bought - the altar's blessing - or given back
 // (Dec 2) shown in the order a test goes: YOU, ITEMS, MAGIC, BREWS, ECHO ALTARS (a trial taken up or failed), THE NIGHT, THE DEAD, BOSSES
 namespace coa::Tester
 {
@@ -507,8 +507,7 @@ namespace coa::Tester
 			return v;
 		}
 
-		// ---- BREWS (Dec 2: the brew drink) each one bought as at the altar - free - so its bottle is drunk in your hand, its kick-in
-		// sound and its effect; given back for nothing
+		// ---- BREWS (Dec 2) each one bought as at the altar - free - its blessing, its kick-in sound and its effect; or given back
 		std::vector<Row> Brews()
 		{
 			std::vector<Row> v;
@@ -524,12 +523,12 @@ namespace coa::Tester
 				r.name = std::string(gen::kPerks[i].label);
 				r.sub = gen::kPerkClass[i] >= 0 ? fmt::format("{}'s brew", coffer::kClassName[gen::kPerkClass[i]]) : std::string("Every class");
 				r.state = Save::PerkStacks(i) > 0 ? "YOURS" : "";
-				r.acts = { "DRINK", "GIVE BACK" };
+				r.acts = { "BLESS", "GIVE BACK" };
 				r.run = [i](int a) {
 					if (a == 0) {
 						if (Save::PerkStacks(i) > 0) Perks::Refund(i);   // (drunk again: given back first, so it plays)
 						Perks::Grant(i);
-						Said(fmt::format("drinking {}", gen::kPerks[i].label));
+						Said(fmt::format("blessed: {}", gen::kPerks[i].label));
 					} else if (Save::PerkStacks(i) > 0) {
 						Perks::Refund(i);
 						Said(fmt::format("{} given back", gen::kPerks[i].label));

@@ -562,7 +562,7 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 	static double lastSeen = -10.0;
 	static float openA = 0.0f;
 	static int page = 0;       // 0 the tabs, 1 Load
-	static int focus = 0, ask = 0, askFocus = 0;   // ask: 0 none, 1 quit to the main menu, 2 quit to the desktop
+	static int focus = 0, ask = 0, askFocus = 0;   // ask: the QUIT question open (its answers: the main menu, the desktop)
 	static std::vector<Compass::JournalQuest> quests;
 	static int qsel = 0;
 	static float qscroll = 0;
@@ -626,9 +626,10 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 		return true;
 	}
 	if (ask) {
-		const int r = TmAsk(dl, size, openA, ask == 1 ? "QUIT TO THE MAIN MENU?" : "QUIT TO THE DESKTOP?", "Anything since your last save is lost.", cur, click, in, askFocus);
-		if (r == 1) {
-			const bool desk = ask == 2;
+		// (Noah, Dec 2) the one QUIT: to the main menu or to the desktop
+		const int r = TmChoose(dl, size, openA, "QUIT", "Anything since your last save is lost.", "MAIN MENU", "DESKTOP", cur, click, in, askFocus);
+		if (r > 0) {
+			const bool desk = r == 2;
 			logger::info("journal: quit to the {}", desk ? "desktop" : "main menu");
 			CloseJournal();
 			Tasks::Add([desk] { if (auto* mn = RE::Main::GetSingleton()) { if (desk) mn->GetRuntimeData().quitGame = true; else mn->GetRuntimeData().resetGame = true; } });
@@ -848,16 +849,21 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 		std::string why;
 		const bool maySave = Director::MayRest(why);
 		struct Row { const char* text; int what; bool dim; };
-		const Row rows[8] = { { "RESUME", 0, false }, { "SAVE", 1, !maySave }, { "LOAD", 2, false }, { "SETTINGS", 3, false }, { "MOD CONFIGURATION", 4, false },
-			{ "CO-OP PARTY", 5, !Net::Available() }, { "QUIT TO THE MAIN MENU", 6, false }, { "QUIT TO THE DESKTOP", 7, false } };
+		// (Noah, Dec 2: "fix the text alignment on the quit buttons ... just make it one centered quit button on the bottom") six tiles in
+		// two columns, then one QUIT centred under them - it asks: the main menu or the desktop
+		const Row rows[7] = { { "RESUME", 0, false }, { "SAVE", 1, !maySave }, { "LOAD", 2, false }, { "SETTINGS", 3, false }, { "MOD CONFIGURATION", 4, false },
+			{ "CO-OP PARTY", 5, !Net::Available() }, { "QUIT", 6, false } };
 		// (Noah, Nov 29: "This window could look better instead of a bunch of words stacked on eachother") eight tiles in two columns,
 		// each with its carved glyph, its name and a line on what it does; up / down a row, left / right a column
-		if (in.moves) focus = std::clamp(focus + in.moves * 2, 0, 7);
-		if (in.sides) focus = std::clamp(focus + (in.sides > 0 ? 1 : -1), 0, 7);
+		for (int m = in.moves; m != 0; m += m > 0 ? -1 : 1) {   // (a row at a time: from the bottom row down to QUIT, from QUIT up to the left tile)
+			if (m > 0) focus = focus >= 4 ? 6 : focus + 2;
+			else focus = focus == 6 ? 4 : std::max(focus - 2, focus % 2);
+		}
+		if (in.sides && focus < 6) focus = std::clamp(focus + (in.sides > 0 ? 1 : -1), 0, 5);
 		static TmMouse mouse;
 		mouse.Note(cur, in);
-		static constexpr const char* kSub[8] = { "Back to Skyrim", "Write a new save", "Your saves", "Display, sound and controls", "Every mod's own pages",
-			"Play the nights with friends", "Leave this game", "Close Skyrim" };
+		static constexpr const char* kSub[7] = { "Back to Skyrim", "Write a new save", "Your saves", "Display, sound and controls", "Every mod's own pages",
+			"Play the nights with friends", "To the main menu or the desktop" };
 		const float tw = 19.0f * u, th = 4.2f * u, tg = 1.2f * u;
 		const float gx = W * 0.5f - tw - tg * 0.5f, gy = H * 0.24f;
 		auto glyph = [&](int a_i, ImVec2 c, float r, ImU32 col) {
@@ -869,12 +875,11 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			case 3: dl->AddCircle(c, r * 0.42f, col, 20, w); for (int k2 = 0; k2 < 8; ++k2) { const float an = k2 * 0.785f; dl->AddLine({ c.x + std::cos(an) * r * 0.5f, c.y + std::sin(an) * r * 0.5f }, { c.x + std::cos(an) * r * 0.72f, c.y + std::sin(an) * r * 0.72f }, col, w * 1.6f); } break;   // settings
 			case 4: for (int k2 = 0; k2 < 3; ++k2) { const float yy = c.y - r * 0.45f + k2 * r * 0.45f; dl->AddLine({ c.x - r * 0.6f, yy }, { c.x + r * 0.6f, yy }, col, w); dl->AddCircleFilled({ c.x + (k2 == 1 ? r * 0.3f : -r * 0.25f), yy }, r * 0.14f, col, 10); } break;   // mod configuration
 			case 5: dl->AddCircleFilled({ c.x - r * 0.3f, c.y - r * 0.25f }, r * 0.2f, col, 12); dl->AddCircleFilled({ c.x + r * 0.3f, c.y - r * 0.25f }, r * 0.2f, col, 12); dl->PathArcTo({ c.x - r * 0.3f, c.y + r * 0.45f }, r * 0.32f, 3.1416f, 6.2832f, 10); dl->PathFillConvex(col); dl->PathArcTo({ c.x + r * 0.3f, c.y + r * 0.45f }, r * 0.32f, 3.1416f, 6.2832f, 10); dl->PathFillConvex(col); break;   // party
-			case 6: dl->AddRect({ c.x - r * 0.6f, c.y - r * 0.6f }, { c.x + r * 0.15f, c.y + r * 0.6f }, col, 0, 0, w); dl->AddLine({ c.x - r * 0.1f, c.y }, { c.x + r * 0.65f, c.y }, col, w); dl->AddTriangleFilled({ c.x + r * 0.7f, c.y }, { c.x + r * 0.4f, c.y - r * 0.25f }, { c.x + r * 0.4f, c.y + r * 0.25f }, col); break;   // quit to the menu
-			default: dl->AddLine({ c.x - r * 0.5f, c.y - r * 0.5f }, { c.x + r * 0.5f, c.y + r * 0.5f }, col, w * 1.4f); dl->AddLine({ c.x + r * 0.5f, c.y - r * 0.5f }, { c.x - r * 0.5f, c.y + r * 0.5f }, col, w * 1.4f); break;   // quit to the desktop
+			default: dl->AddRect({ c.x - r * 0.6f, c.y - r * 0.6f }, { c.x + r * 0.15f, c.y + r * 0.6f }, col, 0, 0, w); dl->AddLine({ c.x - r * 0.1f, c.y }, { c.x + r * 0.65f, c.y }, col, w); dl->AddTriangleFilled({ c.x + r * 0.7f, c.y }, { c.x + r * 0.4f, c.y - r * 0.25f }, { c.x + r * 0.4f, c.y + r * 0.25f }, col); break;   // quit (a door)
 			}
 		};
-		for (int i = 0; i < 8; ++i) {
-			const ImVec2 a{ gx + (i % 2) * (tw + tg), gy + (i / 2) * (th + tg) }, b{ a.x + tw, a.y + th };
+		for (int i = 0; i < 7; ++i) {
+			const ImVec2 a = i < 6 ? ImVec2{ gx + (i % 2) * (tw + tg), gy + (i / 2) * (th + tg) } : ImVec2{ W * 0.5f - tw * 0.5f, gy + 3 * (th + tg) }, b{ a.x + tw, a.y + th };
 			const bool hv = mouse.on && cur.x >= a.x && cur.x <= b.x && cur.y >= a.y && cur.y <= b.y;
 			if (hv) focus = i;
 			const bool on = i == focus, dim = rows[i].dim;
@@ -885,7 +890,11 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			const ImVec2 gc{ a.x + 2.4f * u, (a.y + b.y) * 0.5f };
 			dl->AddCircle(gc, 1.35f * u, Fade(kTGold, (on ? 0.7f : 0.35f) * al), 32, 0.05f * u);
 			glyph(i, gc, 0.85f * u, Fade(on ? kTInk : kTGold, al));
-			TText(dl, HF(), 1.05f * u, { a.x + 4.6f * u, a.y + 0.75f * u }, Fade(on ? kTInk : kTTxt, al), rows[i].text, 0.25f);
+			{   // its name, shrunk to fit inside the tile if it is ever too long for it (never past its edge)
+				float px = 1.05f * u;
+				while (px > 0.6f * u && TMeasure(HF(), px, rows[i].text, 0.25f).x > tw - 5.6f * u) px *= 0.95f;
+				TText(dl, HF(), px, { a.x + 4.6f * u, a.y + 0.75f * u + (1.05f * u - px) * 0.5f }, Fade(on ? kTInk : kTTxt, al), rows[i].text, 0.25f);
+			}
 			const std::string sub = i == 1 && dim && !why.empty() ? why : i == 5 && dim ? std::string("Not available here") : std::string(kSub[i]);
 			TText(dl, Inter(), 0.62f * u, { a.x + 4.6f * u, a.y + 2.35f * u }, Fade(kTLab, al), sub);
 			const bool hit = hv && click;
@@ -915,8 +924,7 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 				case 3: g_tmGame = true; break;
 				case 4: g_journalRaw = true, logger::info("journal: Skyrim's own journal shown for Mod Configuration"); break;
 				case 5: if (Net::Available()) g_partyOpen = true, g_partyFocus = 0; break;
-				case 6: ask = 1, askFocus = 1; break;
-				default: ask = 2, askFocus = 1; break;
+				default: ask = 1, askFocus = 0; break;   // (QUIT: the question)
 				}
 			}
 		}

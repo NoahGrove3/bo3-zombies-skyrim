@@ -61,6 +61,12 @@ namespace coa
 		void OnWorldReady();
 		float SinceWorldReady();  // seconds since the save came up (huge before the first)
 		void InstallCoSave();  // SKSE serialization: the values live in the co-save
+		// (Noah, Dec 2: two of his saves crashed as they loaded) the models we stand in the world are worn by forms made while the game
+		// runs - forms no save keeps. A save made while one stood held a reference to a form the next session never has, and the
+		// loader fell over it. NoteMade marks each such form; as a save is written each reference wearing one is saved as a bare
+		// X-marker instead (its own form back the next frame), and after that save is loaded again those markers are taken away
+		void NoteMade(RE::TESForm* a_form);
+		void InstallSaveGuard();   // (SKSE's messages: as a save is written, after one is loaded)
 		int  PerkStacks(int a_perk);
 		int  StaminaBonus();  // extra stamina already given to this character
 		void SetStaminaBonus(int a_n);  // blessings stack: how many of this one

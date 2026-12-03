@@ -1757,7 +1757,7 @@ namespace coa
 				return;
 			}
 			Forms::PlayAt(Forms::Brew(perk), a_ref);
-			Perks::Grant(perk);  // at once (its bottle drunk in your hand: src/Brew.cpp)
+			Perks::Grant(perk);  // at once, the altar's blessing (src/Brew.cpp)
 		}
 	}
 

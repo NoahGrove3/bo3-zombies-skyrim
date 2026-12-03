@@ -139,6 +139,32 @@ int TmAsk(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, const
 	return -1;
 }
 
+// (Noah, Dec 2: one QUIT button, and "when they press it, it brings up the option to either quit to main menu or quit to desktop") a
+// question with two named answers: 1 the first, 2 the second, 0 backed out (B / Esc), -1 not yet
+int TmChoose(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, const std::string& a_sub, const char* a_one, const char* a_two, ImVec2 cur, bool click, const TmIn& in, int& a_focus)
+{
+	const float W = size.x, H = size.y, u = TU(size);
+	fg->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 2, 1, static_cast<int>(170 * a)));
+	const float w1 = TMeasure(HFB(), 1.6f * u, a_one, 0.35f).x, w2 = TMeasure(HFB(), 1.6f * u, a_two, 0.35f).x;
+	const float gap = 5.0f * u, span = w1 + gap + w2;
+	const float tw = std::max({ TMeasure(HFB(), 2.0f * u, a_text, 0.12f).x, TMeasure(Inter(), 1.05f * u, a_sub).x, span });
+	TShade(fg, { W * 0.5f - tw * 0.5f - 3.0f * u, H * 0.40f - 1.5f * u }, { W * 0.5f + tw * 0.5f + 3.0f * u, H * 0.58f }, 4.0f * u, a);
+	TTextC(fg, HFB(), 2.0f * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(232, 90, 40, static_cast<int>(90 * a)), 0.06f * u);
+	if (!a_sub.empty()) TTextC(fg, Inter(), 1.05f * u, W * 0.5f, H * 0.40f + 3.0f * u, Fade(kTTxt, 0.85f * a), a_sub);
+	a_focus = std::clamp(a_focus + in.sides + in.moves, 0, 1);
+	bool h1 = false, h2 = false;
+	const float y = H * 0.50f, x0 = W * 0.5f - span * 0.5f;
+	const bool  c1 = TmWord(fg, HFB(), 1.6f * u, x0 + w1 * 0.5f, y, a_one, a_focus == 0, cur, click, 0.35f, a, &h1);
+	const bool  c2 = TmWord(fg, HFB(), 1.6f * u, x0 + w1 + gap + w2 * 0.5f, y, a_two, a_focus == 1, cur, click, 0.35f, a, &h2);
+	if (h1) a_focus = 0;
+	if (h2) a_focus = 1;
+	const int  h = TmHints(fg, size, { { g_padLast ? Hud::PadWord("A") : std::string("ENTER"), "CHOOSE" }, { g_padLast ? Hud::PadWord("B") : std::string("ESC"), "BACK" } }, cur, click, a);
+	if (c1 || ((in.accepts > 0 || h == 0) && a_focus == 0)) return 1;
+	if (c2 || ((in.accepts > 0 || h == 0) && a_focus == 1)) return 2;
+	if (in.backs > 0 || h == 1) return 0;
+	return -1;
+}
+
 // ---------------------------------------------------------------- Skyrim's own question (Start a new game? Quit?), in our words
 std::string MenuQuestionText(RE::GFxMovieView* a_mv)
 {

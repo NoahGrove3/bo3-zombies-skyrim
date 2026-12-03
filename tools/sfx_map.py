@@ -134,4 +134,6 @@ for el, arc, cyc in (('fire', 'fire', 'fire'), ('frost', 'frost', 'frost'), ('sh
 CODE |= {'16_Flasks/tier_lunartide', '11_Movement/swing_trail'}
 CODE |= {'01_UI_and_HUD/ui_equip'}
 CODE |= {f'05_The_Dead/{k}' for k in ('limb_cut', 'limb_smash', 'limb_tear', 'limb_ash', 'limb_shatter', 'limb_blast', 'limb_land', 'legless_fall', 'crawl_bite')}   # (src/Limbs.cpp)
-CODE |= {'10_Brews/brew_bottle_toss', '10_Brews/brew_bottle_break'}   # (src/Brew.cpp: the empty bottle flicked away, and smashing)
+# (Noah, Dec 2: the bottle drink taken out - his pick, the altar's blessing with Skyrim's blessing sound) the bottle's and the drink's
+# sounds no longer have a moment
+SKIP |= {'10_Brews/brew_bottle_toss', '10_Brews/brew_bottle_break', '10_Brews/brew_drink', '10_Brews/brew_buy'}

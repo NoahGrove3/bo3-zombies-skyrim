@@ -844,6 +844,7 @@ namespace coa
 				auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::BGSExplosion>();
 				if (src && factory) {
 					if (auto* ex = factory->Create()) {
+						Save::NoteMade(ex);   // (the save guard)
 						ex->boundData = src->boundData;
 						ex->SetModel(src->GetModel());
 						ex->data = src->data;
@@ -882,6 +883,7 @@ namespace coa
 			if (auto it = made.find(a_src); it != made.end()) return it->second;
 			RE::BGSExplosion* ex = nullptr;
 			if (auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::BGSExplosion>(); factory && (ex = factory->Create())) {
+				Save::NoteMade(ex);
 				ex->boundData = a_src->boundData;
 				ex->SetModel(a_src->GetModel());
 				ex->data = a_src->data;
@@ -908,6 +910,7 @@ namespace coa
 			RE::BGSExplosion* ex = nullptr;
 			auto* tpl = BlastForm(BlastIndex("fireball"));
 			if (auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::BGSExplosion>(); tpl && factory && (ex = factory->Create())) {
+				Save::NoteMade(ex);
 				ex->boundData = tpl->boundData;
 				ex->SetModel(a_path.c_str());
 				ex->data = tpl->data;
@@ -928,6 +931,7 @@ namespace coa
 			if (auto it = made.find(key); it != made.end()) return it->second;
 			RE::BGSHazard* hz = nullptr;
 			if (auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::BGSHazard>(); factory && (hz = factory->Create())) {
+				Save::NoteMade(hz);   // (the save guard)
 				hz->SetModel(a_path.c_str());
 				// (Noah: the game crashed a second after a flask landed - and twice in Dragonsreach: the pool's hazard went to cast
 				// its spell on whoever stood in it, and it had none) it carries the flasks' own do-nothing spell, and never
@@ -988,6 +992,7 @@ namespace coa
 			auto* src = BlastForm(a_expl);
 			RE::BGSExplosion* ex = nullptr;
 			if (auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::BGSExplosion>(); src && factory && (ex = factory->Create())) {
+				Save::NoteMade(ex);
 				ex->boundData = src->boundData;
 				ex->SetModel(src->GetModel());
 				ex->data = src->data;
@@ -1339,7 +1344,7 @@ namespace coa
 			static std::unordered_map<std::string, RE::TESObjectACTI*> forms;
 			auto& f = forms[a_model];
 			if (!f) {
-				if (auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::TESObjectACTI>(); factory && (f = factory->Create())) f->SetModel(a_model.c_str());
+				if (auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::TESObjectACTI>(); factory && (f = factory->Create())) f->SetModel(a_model.c_str()), Save::NoteMade(f);
 			}
 			return f;
 		}
@@ -2939,7 +2944,7 @@ namespace coa
 			static std::unordered_map<std::string, RE::TESObjectACTI*> forms;
 			auto& f = forms[a_model];
 			if (!f) {
-				if (auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::TESObjectACTI>(); factory && (f = factory->Create())) f->SetModel(a_model.c_str());
+				if (auto* factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::TESObjectACTI>(); factory && (f = factory->Create())) f->SetModel(a_model.c_str()), Save::NoteMade(f);
 			}
 			(void)Spellcraft::LoadPath(a_model);  // (its model in memory before it's placed: drawn the first frame, not a beat later)
 			if (auto r = f ? PlaceAtPoint(f, a_from) : RE::NiPointer<RE::TESObjectREFR>{}) l.ref = r->GetHandle(), WatchTint(r.get(), fp, true);
@@ -4369,7 +4374,6 @@ namespace coa
 		{
 			Picks::Tick(a_delta);
 			Limbs::Tick();   // (the folded joints kept folded, the crawlers' bites)
-			Brew::Tick(a_delta);   // (a brew being drunk: its bottle in your hand)
 			Tester::Tick(a_delta);
 			KitOnLoad();
 			KitMagicka(a_delta);

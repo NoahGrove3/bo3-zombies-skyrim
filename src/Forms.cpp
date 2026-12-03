@@ -342,6 +342,59 @@ namespace coa
 				}
 				logger::info("save: moved the mod's values from actor values into the co-save (flags {:06X}, {} points)", g_val[3], g_val[6]);
 			}
+			// (the save guard: see NoteMade in the header)
+			std::mutex                                                          g_madeLock;
+			std::unordered_set<RE::TESForm*>                                    g_made;
+			std::vector<RE::FormID>                                             g_carried;    // this save's references worn as markers
+			std::vector<RE::FormID>                                             g_toClear;    // the loaded save's, to take away
+			constexpr RE::FormID                                                kXMarker = 0x00003B;
+			void BeforeSave()
+			{
+				g_carried.clear();
+				auto* marker = RE::TESForm::LookupByID<RE::TESBoundObject>(kXMarker);
+				if (!marker) return;
+				std::vector<RE::TESObjectREFR*> hits;
+				{
+					std::scoped_lock ml{ g_madeLock };
+					if (g_made.empty()) return;
+					const auto [map, lock] = RE::TESForm::GetAllForms();
+					RE::BSReadLockGuard rl{ lock };
+					if (!map) return;
+					for (auto& [id, f] : *map) {
+						if (!f || (id >> 24) != 0xFF) continue;
+						auto* r = f->AsReference();
+						auto* b = r ? r->data.objectReference : nullptr;
+						if (b && g_made.contains(b)) hits.push_back(r);
+					}
+				}
+				std::vector<std::pair<RE::ObjectRefHandle, RE::TESBoundObject*>> back;
+				for (auto* r : hits) {
+					back.emplace_back(r->GetHandle(), r->data.objectReference);
+					r->data.objectReference = marker;
+					g_carried.push_back(r->GetFormID());
+				}
+				if (!hits.empty()) {
+					logger::info("save: {} of our effects' references saved as bare markers (their forms aren't kept by saves)", hits.size());
+					Tasks::Add([back = std::move(back), marker] {
+						for (const auto& [h, b] : back) {
+							if (auto r = h.get(); r && r->data.objectReference == marker) r->data.objectReference = b;
+						}
+					});
+				}
+			}
+			void AfterLoad()
+			{
+				int n = 0;
+				for (const auto id : g_toClear) {
+					auto* r = RE::TESForm::LookupByID<RE::TESObjectREFR>(id);
+					if (!r || (id >> 24) != 0xFF || !r->data.objectReference || r->data.objectReference->GetFormID() != kXMarker) continue;
+					r->Disable();
+					r->SetDelete(true);
+					++n;
+				}
+				if (!g_toClear.empty()) logger::info("load: {} of {} leftover effect markers from the save taken away", n, g_toClear.size());
+				g_toClear.clear();
+			}
 			void OnSave(SKSE::SerializationInterface* a_s)
 			{
 				Tasks::Add([] { Audio::Ui(gen::Sound::sx_save_game, 0.7f); });   // (his Sounds tab: the game saves)
@@ -383,6 +436,9 @@ namespace coa
 				if (const std::uint32_t pz = Puzzles::Bits(); a_s->OpenRecord('PUZL', 1)) {   // (the cities' puzzles solved)
 					a_s->WriteRecordData(&pz, sizeof(pz));
 				}
+				if (!g_carried.empty() && a_s->OpenRecord('CARY', 1)) {   // (the save guard: the markers to take away when it's loaded)
+					a_s->WriteRecordData(g_carried.data(), static_cast<std::uint32_t>(sizeof(RE::FormID) * g_carried.size()));
+				}
 				const auto sh = Director::Sheltered();
 				if (a_s->OpenRecord('SHLT', 1)) {
 					a_s->WriteRecordData(sh.data(), static_cast<std::uint32_t>(sizeof(RE::FormID) * sh.size()));
@@ -414,6 +470,13 @@ namespace coa
 						std::uint32_t one = 0;
 						a_s->ReadRecordData(&one, sizeof(one));
 						crs2 = true;
+					} else if (type == 'CARY') {
+						std::vector<RE::FormID> ids(length / sizeof(RE::FormID));
+						a_s->ReadRecordData(ids.data(), static_cast<std::uint32_t>(ids.size() * sizeof(RE::FormID)));
+						for (auto id : ids) {
+							RE::FormID n = 0;
+							if (a_s->ResolveFormID(id, n)) g_toClear.push_back(n);
+						}
 					} else if (type == 'SHLT') {
 						std::vector<RE::FormID> ids(length / sizeof(RE::FormID));
 						a_s->ReadRecordData(ids.data(), static_cast<std::uint32_t>(ids.size() * sizeof(RE::FormID)));
@@ -463,9 +526,26 @@ namespace coa
 					Migrate();
 				}
 			}
-			void OnRevert(SKSE::SerializationInterface*) { g_val.fill(0), g_stacks.fill(0), g_stacksLoaded = false, g_stamBonus = 0, g_bond = 0, g_setup = 0, Arcana::SetLevels({}), Shops::SetRollState({}), Curse::SetMineState({}), Classes::Revert(), Kit::Revert(), Party::OnLoad(); }
+			void OnRevert(SKSE::SerializationInterface*) { g_toClear.clear(), g_val.fill(0), g_stacks.fill(0), g_stacksLoaded = false, g_stamBonus = 0, g_bond = 0, g_setup = 0, Arcana::SetLevels({}), Shops::SetRollState({}), Curse::SetMineState({}), Classes::Revert(), Kit::Revert(), Party::OnLoad(); }
 		}
 
+		void NoteMade(RE::TESForm* a_form)
+		{
+			if (!a_form) return;
+			std::scoped_lock ml{ g_madeLock };
+			g_made.insert(a_form);
+		}
+		void InstallSaveGuard()
+		{
+			auto* m = SKSE::GetMessagingInterface();
+			if (!m) return;
+			const bool ok = m->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
+				if (!a_msg) return;
+				if (a_msg->type == SKSE::MessagingInterface::kSaveGame) BeforeSave();
+				else if (a_msg->type == SKSE::MessagingInterface::kPostLoadGame) Tasks::Add([] { AfterLoad(); });
+			});
+			logger::info("save: the save guard {}", ok ? "listening" : "NOT listening");
+		}
 		void InstallCoSave()
 		{
 			if (auto* s = SKSE::GetSerializationInterface()) {
