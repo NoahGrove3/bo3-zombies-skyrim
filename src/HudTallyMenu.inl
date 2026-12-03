@@ -1101,6 +1101,18 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 			auto mix = [&](int sh) { const float x0 = static_cast<float>((base >> sh) & 0xFF), x1 = static_cast<float>((kTAcc >> sh) & 0xFF); return static_cast<ImU32>(x0 + (x1 - x0) * glow[i]) << sh; };
 			const ImU32 col = Fade(mix(IM_COL32_R_SHIFT) | mix(IM_COL32_G_SHIFT) | mix(IM_COL32_B_SHIFT) | mix(IM_COL32_A_SHIFT), in0 * wordsA * (question ? 0.35f : 1.0f));
 			const float br = 0.8f + 0.2f * std::sin(now * 3.0f);
+			// (Noah, Dec 3: "give the menu buttons a black background, a gradient, when hovering over the selected menu button") a band of
+			// black behind the chosen word, fading out to both sides and softly above and below - no hard edge anywhere
+			if (glow[i] > 0.01f) {
+				const float a = glow[i] * in0 * wordsA * (question ? 0.35f : 1.0f);
+				const float cx = W * 0.5f, cy = y + (1.0f - ease) * 0.6f * u + fs * 0.5f, half = tw * 0.5f + 4.5f * u;
+				for (int L = 0; L < 4; ++L) {   // (four layers, each a little shorter and stronger: the soft top and bottom)
+					const float hh = rowH * (0.62f - 0.11f * static_cast<float>(L)) * 0.5f;
+					const ImU32 blk = IM_COL32(0, 0, 0, static_cast<int>(62.0f * a)), none = IM_COL32(0, 0, 0, 0);
+					fg->AddRectFilledMultiColor({ cx - half, cy - hh }, { cx, cy + hh }, none, blk, blk, none);
+					fg->AddRectFilledMultiColor({ cx, cy - hh }, { cx + half, cy + hh }, blk, none, none, blk);
+				}
+			}
 			TTextC(fg, HF(), fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, r.text, track, glow[i] > 0.02f ? IM_COL32(232, 90, 40, static_cast<int>(170 * glow[i] * br * in0 * wordsA)) : 0, 0.07f * fs * glow[i]);
 		}
 		// (Noah, Nov 28: "The menu UI isnt working when I try to navigate") the word under a still mouse no longer takes the choice
@@ -1110,10 +1122,10 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 		// (Noah, Dec 3: the game crashed as the main menu came up - in Scaleform, under this write of the list's selectedIndex, on
 		// the menu's first frame while Skyrim was still filling its list) told only when our choice changes, and never in the menu's
 		// first second and a half
-		static int toldSel = -1;
-		if (openT < 1.5f) toldSel = -1;
-		if (lmv && rows[sel].index >= 0 && openT >= 1.5f && rows[sel].index != toldSel) {
-			toldSel = rows[sel].index;
+		// (Noah, Dec 3 clip: after the Load page a word took two clicks, and after the party every word opened the party) Skyrim's hidden
+		// list moves its own choice under the mouse, so it is set back to ours on every frame that differs (as before), past that
+		// first second and a half
+		if (lmv && rows[sel].index >= 0 && openT >= 1.5f) {
 			RE::GFxValue list, cv;
 			if (lmv->GetVariable(&list, "_root.MenuHolder.Menu_mc.MainList") && list.IsDisplayObject() && list.GetMember("selectedIndex", &cv) && (!cv.IsNumber() || static_cast<int>(cv.GetNumber()) != rows[sel].index)) {
 				list.SetMember("selectedIndex", RE::GFxValue(static_cast<double>(rows[sel].index)));

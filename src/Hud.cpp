@@ -6966,7 +6966,15 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// PARTY entry - is retired: Edge UI draws the main menu and the load list; the party lives in the Esc journal's tab
 			constexpr bool kOwnMainMenu = true;  // (our painting stays; with kEdgeMenu, Edge UI's own words are laid over it)
 			const bool onMainMenu = uiM && uiM->IsMenuOpen(RE::MainMenu::MENU_NAME);
-			const bool mainMenu = kOwnMainMenu && onMainMenu && (kEdgeMenu || !popup || steamOver);  // (Edge: its pop-ups come through the key)
+			// (Noah, Dec 3: "the creations and credits tabs in the main menu don't do anything when I click them") they opened - Skyrim's
+			// credits, and Bethesda's sign-in and Creations store - under our painting: while one is up, our menu steps aside for it
+			static const std::array<const char*, 6> kSkyrimPages{ "Credits Menu", "Login Menu", "Marketplace Menu", "Creations Menu", "Mod Manager Menu", "Bethesda Net Login Menu" };
+			const bool skyrimPage = uiM && std::any_of(kSkyrimPages.begin(), kSkyrimPages.end(), [&](const char* m) { return uiM->IsMenuOpen(m); });
+			{
+				static bool was = false;
+				if (skyrimPage != was) was = skyrimPage, logger::info("menu: Skyrim's own page {} (credits, sign-in or Creations)", skyrimPage ? "up - our menu steps aside" : "closed");
+			}
+			const bool mainMenu = kOwnMainMenu && onMainMenu && !skyrimPage && (kEdgeMenu || !popup || steamOver);  // (Edge: its pop-ups come through the key)
 			const bool codex = !mainMenu && CodexWanted(uiM);
 			// Skyrim's cursor never shows: ours (DrawPingCursor) is drawn in its place, on the main menu and in game
 			// (the world map moves Skyrim's cursor without its cursor menu: ours is drawn there too)
