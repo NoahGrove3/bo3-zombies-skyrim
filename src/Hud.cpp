@@ -4981,6 +4981,21 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		// over the whole screen, breathing in slowly; embers rising off the bottom on the night's wind - glowing, flickering, cooling as they
 		// climb; the title in spaced capitals with its ember glow and the thin orange line under it. Skyrim's own words (Edge UI's) stand
 		// over it as before.
+		// (Noah, Dec 3: "add a zoom in and zoom out effect that moves slowly on the loading screen when first launching the game and on
+		// the menu screen, as well as when loading into a new game or loading a save ... I just want a little bit more movement in the
+		// background") the Alduin painting's one slow movement, shared by the launch's screen, the main menu and the loading screens,
+		// on one clock so it carries on unbroken from one to the next: it breathes in and out (about 4% to 13% in, once every 36 s)
+		// and drifts a little across and up and down on slower, different beats, never showing past its edges
+		void PaintingWindow(float& a_u0, float& a_u1, float& a_v0, float& a_v1)
+		{
+			static const auto t0 = std::chrono::steady_clock::now();
+			const float t = std::chrono::duration<float>(std::chrono::steady_clock::now() - t0).count();
+			constexpr float kTau = 6.2831853f;
+			const float z = 0.085f + 0.045f * std::sin(t * kTau / 36.0f - 1.5708f);   // (starts at its widest, then in)
+			const float w = a_u1 - a_u0, h = a_v1 - a_v0, du = w * z * 0.5f, dv = h * z * 0.5f;
+			const float px = du * 0.7f * std::sin(t * kTau / 53.0f), py = dv * 0.6f * std::sin(t * kTau / 67.0f + 1.1f);
+			a_u0 += du + px, a_u1 -= du - px, a_v0 += dv + py, a_v1 -= dv - py;
+		}
 		float g_tmPageA = 0.0f;   // a page over the menu's words (Load, Settings): the title gives way to it
 		constexpr float kTallyTitleGap = 3.45f;   // (the title's orange line, in u under its top: clear of the letters)
 		void TallyMenuScene(ImDrawList* fg, ImVec2 size, float now, float dt, float fade, float openT)
@@ -5009,8 +5024,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				float u0 = 0, u1 = 1, a0 = v0, a1 = v1;
 				if (asp > picAsp) { const float keep = (v1 - v0) * picAsp / asp; a0 = (v0 + v1 - keep) * 0.5f, a1 = a0 + keep; }
 				else { const float keep = asp / picAsp; u0 = (1 - keep) * 0.5f, u1 = u0 + keep; }
-				const float z = 0.012f + 0.012f * std::sin(now * 0.06f), du = (u1 - u0) * z * 0.5f, dv = (a1 - a0) * z * 0.5f;
-				fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { 0, 0 }, size, { u0 + du, a0 + dv }, { u1 - du, a1 - dv }, IM_COL32(255, 255, 255, static_cast<int>(255 * fade)));
+				PaintingWindow(u0, u1, a0, a1);
+				fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { 0, 0 }, size, { u0, a0 }, { u1, a1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * fade)));
 			}
 			// the warm dark at the foot the embers rise out of, and the vignette
 			const ImU32 clear = IM_COL32(6, 3, 2, 0), dark = IM_COL32(6, 3, 2, 160), deep = IM_COL32(10, 4, 2, 215);
@@ -6767,8 +6782,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				float u0 = 0, u1 = 1, a0 = v0, a1 = v1;
 				if (asp > picAsp) { const float keep = (v1 - v0) * picAsp / asp; a0 = (v0 + v1 - keep) * 0.5f, a1 = a0 + keep; }
 				else { const float keep = asp / picAsp; u0 = (1 - keep) * 0.5f, u1 = u0 + keep; }
-				const float z = 0.02f * std::clamp(static_cast<float>(LaunchSeconds()) / 60.0f, 0.0f, 1.0f), du = (u1 - u0) * z * 0.5f, dv = (a1 - a0) * z * 0.5f;
-				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { 0, 0 }, a_size, { u0 + du, a0 + dv }, { u1 - du, a1 - dv }, Fade(IM_COL32(255, 255, 255, 255), al));
+				PaintingWindow(u0, u1, a0, a1);
+				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { 0, 0 }, a_size, { u0, a0 }, { u1, a1 }, Fade(IM_COL32(255, 255, 255, 255), al));
 			}
 			// the vignette, and the foot darkened into a band for the words
 			const ImU32 clear = IM_COL32(4, 4, 6, 0), dark = Fade(IM_COL32(4, 4, 6, 150), al), deep = Fade(IM_COL32(4, 4, 6, 235), al);

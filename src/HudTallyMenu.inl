@@ -1107,7 +1107,13 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 		// back from the keys every frame: it is the choice when the mouse moves onto it, or is clicked
 		if (hovered >= 0 && (mouse.on || click)) sel = hovered;
 		// Skyrim's own choice follows ours (the party's own press looks at it)
-		if (lmv && rows[sel].index >= 0) {
+		// (Noah, Dec 3: the game crashed as the main menu came up - in Scaleform, under this write of the list's selectedIndex, on
+		// the menu's first frame while Skyrim was still filling its list) told only when our choice changes, and never in the menu's
+		// first second and a half
+		static int toldSel = -1;
+		if (openT < 1.5f) toldSel = -1;
+		if (lmv && rows[sel].index >= 0 && openT >= 1.5f && rows[sel].index != toldSel) {
+			toldSel = rows[sel].index;
 			RE::GFxValue list, cv;
 			if (lmv->GetVariable(&list, "_root.MenuHolder.Menu_mc.MainList") && list.IsDisplayObject() && list.GetMember("selectedIndex", &cv) && (!cv.IsNumber() || static_cast<int>(cv.GetNumber()) != rows[sel].index)) {
 				list.SetMember("selectedIndex", RE::GFxValue(static_cast<double>(rows[sel].index)));
