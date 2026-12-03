@@ -2433,6 +2433,12 @@ LATEST = dict(build=NB32, when='Dec 3, early afternoon', title='Three menu sound
     'Select, Tab open and Tab switch remade from your menu-move low hums (your Sounds tab notes).',
 ] + LATEST['changes'])
 
+INSTALLED['sha'] = NB32
+INSTALLED['label'] = 'Select, Tab open and Tab switch as low hums from your menu-move takes; with your picks of 69e6fdd (the crosshair, the Elven set, the trials\' looks, Skills A, Map B)'
+INSTALLED['extra'] = 'Only the three sound files changed (the old ones in Data\\_to_delete\\before_824e1ba).'
+INSTALLS[NB32] = '2026-12-03 13:20'
+U('sfx_uihum', st='ready')
+
 def main():
     class_looks()
     wonder_looks()

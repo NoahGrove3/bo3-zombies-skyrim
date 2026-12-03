@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "69e6fdd",
+  "sha": "824e1ba",
   "date": "2026-12-03",
-  "label": "Your picks: the ember-dot crosshair, the Spellsword in Skyrim's Elven armour, the carved rune ring and the floating rune seal, Skills A and Map B; with the wand's spells, the trials' 1,000 pay and the bonus puzzles off (9e17257)",
-  "extra": "105 files changed: the game's DLL, the plugin, the Spellsword set's models and textures, the trial ring and seal (the old ones in Data\\_to_delete\\before_69e6fdd). The old set's Draugr and Black Mage textures moved to Data\\_to_delete\\coa_old_spellsword_textures."
+  "label": "Select, Tab open and Tab switch as low hums from your menu-move takes; with your picks of 69e6fdd (the crosshair, the Elven set, the trials' looks, Skills A, Map B)",
+  "extra": "Only the three sound files changed (the old ones in Data\\_to_delete\\before_824e1ba)."
  },
  "systems": [
   {
@@ -2939,7 +2939,7 @@
    "id": "sfx_uihum",
    "sys": "hud",
    "t": "Select, Tab open and Tab switch: low hums",
-   "st": "built",
+   "st": "ready",
    "what": "Your notes (Sounds tab, Dec 3): Select \"a low hum pulse\", Tab open \"a low hum opening something\", Tab switch \"a low hum for switching\". Your answer: reuse the menu-move takes - Select is take 4 two semitones deeper, Tab open is take 1 gliding up as it swells in, Tab switch is take 2. In 824e1ba.",
    "how": "Open the Tab ring, switch between its pages, select something in a menu.",
    "look": "Low hums in the same family as moving through a menu: a deeper pulse on select, a rising swell on opening, a lighter hum on switching.",
@@ -4971,7 +4971,8 @@
   "78d4d78": "2026-12-02 23:55",
   "dacdfff": "2026-12-03 01:10",
   "8ae51ed": "2026-12-03 09:35",
-  "69e6fdd": "2026-12-03 12:15"
+  "69e6fdd": "2026-12-03 12:15",
+  "824e1ba": "2026-12-03 13:20"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
