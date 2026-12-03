@@ -2522,14 +2522,14 @@ namespace coa
 						RE::DebugMessageBox("You cannot travel while the dead walk. Wait for dawn.");
 					} else if (pl && [&] {
 						           if (pl->IsInCombat()) return true;
-						           bool near = false;   // (Skyrim's own rule: anything out to hurt you close by)
+						           bool foeClose = false;   // (Skyrim's own rule: anything out to hurt you close by)
 						           if (auto* pr = RE::ProcessLists::GetSingleton()) {
 							           for (auto& hh : pr->highActorHandles) {
 								           auto a = hh.get();
-								           if (a && !a->IsDead() && Director::IsFoe(a.get()) && a->GetPosition().GetDistance(pl->GetPosition()) < 2500.0f) near = true;
+								           if (a && !a->IsDead() && Director::IsFoe(a.get()) && a->GetPosition().GetDistance(pl->GetPosition()) < 2500.0f) foeClose = true;
 							           }
 						           }
-						           return near;
+						           return foeClose;
 					           }()) {
 						RE::DebugMessageBox("You cannot fast travel when enemies are nearby.");
 					} else if (auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton()) {

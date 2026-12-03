@@ -1058,15 +1058,15 @@ namespace coa
 				}
 				const bool blow = swing && !g.swung[i];
 				g.swung[i] = swing;
-				const bool near = d < 260.0f && std::abs(pp.z - at.z) < 400.0f;
-				if (!g.down[i] && near && blow && g.cool[i] <= 0.0f) {
+				const bool inReach = d < 260.0f && std::abs(pp.z - at.z) < 400.0f;
+				if (!g.down[i] && inReach && blow && g.cool[i] <= 0.0f) {
 					g.cool[i] = 1.2f;
 					Audio::Mine(gen::Sound::sx_gravebell_toll, at + RE::NiPoint3{ 0, 0, 140.0f }, 0.6f);
 					Gun::FxBlastSized("dark", at + RE::NiPoint3{ 0, 0, 140.0f }, 0.6f);
 					Gun::Knock(a_p, 0.35f);
 					Hud::Banner("Its guard still lives - the seal will not break", 2.5f);
 				}
-				if (g.down[i] && near && blow && g.cool[i] <= 0.0f && ++g.hits[i] < 3) {
+				if (g.down[i] && inReach && blow && g.cool[i] <= 0.0f && ++g.hits[i] < 3) {
 					g.cool[i] = 0.35f;
 					Audio::Mine(gen::Sound::sx_sealbreaker_hit, at + RE::NiPoint3{ 0, 0, 140.0f }, 0.8f);
 					Gun::FxBlastSized("light", at + RE::NiPoint3{ 0, 0, 140.0f }, 0.5f);
