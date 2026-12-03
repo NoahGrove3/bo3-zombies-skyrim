@@ -368,7 +368,7 @@ namespace coa
 			Put(a_town, s);
 			ClearRun();
 			Forms::Play(gen::Sound::sx_trial_done);   // (his Sounds tab: a trial completed)
-			Points::Add(500 * s.Count());
+			Points::Add(1000);   // (Noah, Dec 3: "make the echo alter trials give 1k cursed essence when completed")
 			if (next < kTrialCount) {
 				Hud::QuestBanner(Upper(std::string(Title(tr))) + " - COMPLETE   next: " + Upper(std::string(Title(next))), 6.0f);
 				if (next == gen::kTrial_whisper && Get(a_town).Trial() == gen::kTrial_whisper) SayRiddle(a_town);

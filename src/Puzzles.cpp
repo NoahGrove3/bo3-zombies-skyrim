@@ -21,6 +21,9 @@ namespace coa::Puzzles
 	namespace
 	{
 		constexpr int   kReward = 10000;   // (Noah: "Make it like 10k cursed essence")
+		// (Noah, Dec 3: "I think I want to remove the bonus quests for now") the ten optional puzzles are off: nothing wakes, nothing
+		// stands round the altars, nothing in the tracker - kept whole here, to be turned back on
+		constexpr bool  kPuzzlesOn = false;
 		constexpr float kWake = 6000.0f;   // (how near the altar the puzzle wakes)
 		std::uint32_t   g_solved = 0;      // a bit a city
 
@@ -407,7 +410,7 @@ namespace coa::Puzzles
 
 	void OnKill(RE::Actor* a_dying)
 	{
-		if (!a_dying) return;
+		if (!kPuzzlesOn || !a_dying) return;
 		auto& c = g_city[0];   // (Riverwood's soul chests eat the souls of the dead killed within 600 of them)
 		if (!c.laid) return;
 		const auto at = a_dying->GetPosition();
@@ -422,6 +425,11 @@ namespace coa::Puzzles
 
 	void Tick(float a_delta)
 	{
+		if (!kPuzzlesOn) {   // (off: any pieces an older build laid in this save are taken away)
+			for (auto& c : g_city) if (c.laid || c.carry) Clear(c);
+			g_trackTown = -1;
+			return;
+		}
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (!p || !p->Is3DLoaded()) return;
 		if (auto* ui = RE::UI::GetSingleton(); ui && ui->GameIsPaused()) return;

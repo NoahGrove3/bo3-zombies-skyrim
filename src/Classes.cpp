@@ -34,6 +34,7 @@ namespace coa::Classes
 		void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src);
 		void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w);
 		void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
+		void WandSpell(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt);
 		void RayStop();
 		float AegisBlock(RE::Actor* a_by);
@@ -2906,7 +2907,7 @@ namespace coa::Classes
 			// is retired; which spell each tier fires is his pick on the Weapons tab - until then, the glintstone bolt)
 			if (g_wandNext <= 0.0f && inHand) {
 				g_wandNext = 0.5f;
-				GlintBolt(p, w);
+				WandSpell(p, w);   // (his picks, Dec 3: each tier's own spell - src/ClassMoves.inl)
 			}
 		} else {
 			(void)&RayTick;   // (the retired hold's beam: kept, unused)

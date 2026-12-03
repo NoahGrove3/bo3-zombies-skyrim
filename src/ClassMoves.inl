@@ -306,6 +306,73 @@ void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 	WandKick(0);
 	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.8f);
 }
+// (Noah, Dec 3 - his picks on the workshop's Carian Wand spells: Base, the Glintstone Bolt; Tier I, the Frost Lance; Tier II, the
+// Comet; Tier III, Azur's Comet; Legendary, the Carian Greatsword) what a held wand looses every half second at each tier
+void FrostLance(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
+{
+	const RE::NiPoint3 from = WandTip(a_p), dir = Gun::SwingDir();
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.8f;
+	// a lance of ice, flown straight: it strikes the first and goes on through to the next
+	Gun::Lob(ArcModel(5), from, dir * 2800.0f, 0.75f, [share, dir](const RE::NiPoint3& hit) {
+		Gun::AreaHurt(hit, 70.0f, share, "");
+		Gun::BlastSound("frost", hit, 0.45f);
+		Gun::Lob(ArcModel(5), hit + dir * 70.0f, dir * 2800.0f, 0.6f, [share](const RE::NiPoint3& h2) {
+			Gun::AreaHurt(h2, 70.0f, share * 0.7f, "");
+		}, 0.0f, 0.0f);
+	}, 0.0f, 0.0f);
+	WandKick(0);
+	if (auto* snd = ReleaseSound(0x0002B96C)) Audio::Game(snd->GetFormID(), a_p, 0.8f);   // (Ice Spike leaving the hand)
+}
+void WandComet(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, bool a_azur)
+{
+	const RE::NiPoint3 from = WandTip(a_p), dir = Gun::SwingDir();
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * (a_azur ? 1.5f : 1.7f);
+	// the Comet: a slow, heavy star of magicka that bursts on the first it meets; Azur's: brighter and faster, and it pierces on
+	auto burst = [share, a_azur](const RE::NiPoint3& hit) {
+		Gun::BakedAt("nova_arcane", hit, Gun::kBakedScale * (a_azur ? 0.9f : 1.15f));
+		Gun::BlastSound("shockmass", hit, 0.5f);
+		Gun::AreaHurt(hit, a_azur ? 150.0f : 210.0f, share, "");
+		for (auto* f : NearFoes(hit, a_azur ? 150.0f : 210.0f, 8)) Gun::Knock(f, 0.35f);
+	};
+	Gun::Lob(ArcModel(1), from, dir * (a_azur ? 2000.0f : 1150.0f), a_azur ? 1.7f : 2.3f, [burst, a_azur, dir](const RE::NiPoint3& hit) {
+		burst(hit);
+		if (a_azur) Gun::Lob(ArcModel(1), hit + dir * 90.0f, dir * 2000.0f, 1.4f, burst, 0.0f, 0.0f);
+	}, 0.0f, 0.0f);
+	WandKick(1);
+	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.9f);
+}
+void CarianGreatsword(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
+{
+	// a great sword of blue light swung where you aim: a sweep across the front, everything in it cut and thrown back
+	const RE::NiPoint3 at = a_p->GetPosition(), dir = Gun::SwingDir();
+	RE::NiPoint3 side{ dir.y, -dir.x, 0.0f };
+	if (side.Length() > 1e-3f) side.Unitize();
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 2.2f;
+	for (int i = 0; i < 5; ++i) {
+		const float k = -1.0f + 0.5f * static_cast<float>(i);
+		const RE::NiPoint3 p = at + dir * (260.0f + 60.0f * (1.0f - std::abs(k))) + side * (k * 240.0f) + RE::NiPoint3{ 0, 0, 90.0f };
+		Tasks::Later(0.04f * static_cast<float>(i), [p] { Gun::BakedAt("impact_arcane", p, Gun::kBakedScale * 1.1f); });
+	}
+	for (auto* f : NearFoes(at + dir * 260.0f, 380.0f, 12)) {
+		RE::NiPoint3 to = f->GetPosition() - at;
+		to.z = 0;
+		const float len = to.Length();
+		if (len < 1.0f || to.Dot(dir) / len < 0.25f) continue;   // (in front, a wide arc)
+		Gun::AreaHurt(f->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f }, 40.0f, share, "");
+		Gun::Knock(f, 0.6f);
+	}
+	Gun::BlastSound("shockmass", at + dir * 260.0f, 0.6f);
+	WandKick(1);
+}
+void WandSpell(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
+{
+	const int t = Kit::TierOfWeapon(a_w);
+	if (t >= 4) CarianGreatsword(a_p, a_w);
+	else if (t == 3) WandComet(a_p, a_w, true);
+	else if (t == 2) WandComet(a_p, a_w, false);
+	else if (t == 1) FrostLance(a_p, a_w);
+	else GlintBolt(a_p, a_w);
+}
 struct RayState { bool on = false; float t = 0, hurt = 0; };
 RayState g_ray;
 void RayStop()
