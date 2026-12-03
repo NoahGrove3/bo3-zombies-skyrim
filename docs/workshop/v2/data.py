@@ -2156,6 +2156,17 @@ SYSTEMS_CHECKED = 'bf13ab1'
 F('al_stick', 'altars', 'The Echo Altar with the left stick', 'building', "Your ask (Dec 2): the altar's menu moved with the left stick as well as the D-pad - a push moves one row (left / right across, as the D-pad), held it repeats; while the menu is open the stick moves the menu and no longer walks you off the altar (B leaves). Built in bf13ab1 - it goes on your PC with the next install.",
   how='At an Echo Altar on a controller: push the left stick up and down through the rows, hold it, push left / right on a brew; B to leave.', look='The focus following the stick one row a push, repeating when held; you stay on the altar.', note='"I should be able to navigate the UI for the echo alter using my left stick on my controller"', since='bf13ab1')
 
+# (Dec 2, his ask: "update the systems tab ... so it's up to date") statuses gone over at bf13ab1
+U('al_stick', st='built')
+U('mv_real', st='done', t='Movesets: the moveset mods instead of our own', what='Your pick (Dec 2): "I don\'t want us to create our own moves" - the movesets come from BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR (see "Movesets from the best mods"). Our own animation work stops here.', how='', look='')
+U('pt_inventory', what='Your test: the inventory zoomed and blurred and paused the game. Skyrim Souls RE and Tween Menu Overhaul are back on your PC (Dec 2): the menus no longer pause; what\'s left of the zoom and blur is next.')
+
+U('mv_nododge', st='done', t='Our own dodge stays out; TK Dodge\'s is back', what='Our own dodge, slide strike and close call stay out (Nov 28). Since Dec 2 TK Dodge is back with the movement mods (your pick), so the dodge is TK Dodge\'s; sprinting any way and the slide are ours.', how='', look='')
+U('mv_bo3', what='Your note: "our own combat and movement ... bo3 movement. Fluid smooth sliding with the ability to land sliding and jump to keep momentum". Ours, on top of the movement mods (back Dec 2): the slide from a sprint, landing into it, the slide-jump keeping the speed.')
+U('kb_dodge', st='done', what='Our own dodge is out (Nov 28); TK Dodge\'s key is its own (back Dec 2). Sneak stays on C.', how='', look='')
+U('tk_order', what='Your ask (Dec 2): its pages go in the order a test does - YOU (god mode, essence, your class), ITEMS, MAGIC, BREWS (every brew given as if bought - BLESS - or given back), ECHO ALTARS (free them, take up a trial, fail the trial taken up here), THE NIGHT, THE DEAD, BOSSES. Everything else reads itself from the game, so each build\'s newest is in it.', look='The eight pages in that order; Brews blessing you with each; Fail it snuffing out a trial.')
+U('st_build', what='The top right of this page names the build on your PC; it should be the newest before you start (418fdf7 now: the saves fixed, the blessing, one QUIT). The Tester\'s Kit needs Data\\SKSE\\Plugins\\CurseOfAlduin_Test.ini (the installer keeps it).', how='Launch the game: your menu theme plays from the loading screen; in game the Tester\'s Kit power is yours.')
+
 def main():
     class_looks()
     wonder_looks()

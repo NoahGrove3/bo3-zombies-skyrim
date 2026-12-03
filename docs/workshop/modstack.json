@@ -1,5 +1,5 @@
 {
- "about": "Every mod The Curse of Alduin plays with in your game. Updated Nov 28 night: required - Mihail's zombies, Paragliding, the creature mods (Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons) and the spell mods (Apocalypse, Mysticism, Spellsword), with SKSE, Address Library and the bodies; everything else optional. Your 21 \"take out\" ticks (Now > Mods) are moved aside, never deleted, at your next install.",
+ "about": "Every mod The Curse of Alduin plays with in your game. Updated Dec 2: required - Mihail's zombies, Paragliding, the creature mods (Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons) and the spell mods (Apocalypse, Mysticism, Spellsword), with SKSE, Address Library and the bodies. Back from Data\\_to_delete (your pick, Dec 2): True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul. To come: BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR (the movesets), SmoothCam.",
  "groups": [
   [
    "Rendering and light",
@@ -293,18 +293,18 @@
      "Combat moves, hit detection, enemy AI.",
      "need",
      "keep",
-     "The same base Nolvus uses. Keep.",
+     "Precision and TrueHUD stay. The movesets change (Dec 2, your pick: Elden Ring style) to BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR - to download from Nexus.",
      [
       "Keep"
      ]
     ],
     [
      "tdm",
-     "True Directional Movement, TK Dodge, Better Jumping",
+     "True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting",
      "Movement and dodges.",
      "rec",
-     "own",
-     "Your BO3 movement is in the game (sprint wind-up and view kick, slide tilt, quicker light swings); True Directional Movement stays under it.",
+     "keep",
+     "Back Dec 2 (your pick: all the movement ones): lock-on on the right stick, the dodge, the jumps, root motion and casting while moving. Our sprint any way (first person), slide and slide-jump sit on top.",
      [
       "Our own BO3 movement",
       "Keep as is"
@@ -442,7 +442,7 @@
      "Menus and HUD.",
      "rec",
      "own",
-     "Your notes on every screen are in the UI tab, each marked in the game now, kept as it was, or next.",
+     "Ours for every screen we drew (UI tab). Skyrim Souls RE and Tween Menu Overhaul back Dec 2: the menus don't pause, the Tween menu doesn't zoom.",
      [
       "Make our own CoA theme",
       "Keep"

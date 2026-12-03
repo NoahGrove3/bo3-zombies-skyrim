@@ -1,5 +1,5 @@
 {
- "updated": "Nov 29, 2026",
+ "updated": "Dec 2, 2026",
  "groups": [
   [
    "Gameplay",
@@ -19,8 +19,8 @@
     [
      "trials",
      "Echo Altar trials and freeing",
-     "testing",
-     "Hold the Light and the white souls are new."
+     "doing",
+     "Trials can fail (Dec 2). Their visuals to be remade - a section on the Altars tab first."
     ],
     [
      "relics",
@@ -72,9 +72,9 @@
     ],
     [
      "movement",
-     "BO3 movement (no other mod)",
+     "BO3 movement on the movement mods",
      "testing",
-     "Ours alone (Nov 28): sprint any way, the slide, landing into it, the slide-jump chain; no dodge."
+     "Dec 2: True Directional Movement, TK Dodge, Better Jumping, AMR and DAC back; ours on top (sprint any way in first person, the slide, the slide-jump)."
     ]
    ]
   ],
@@ -133,13 +133,13 @@
      "launch",
      "Launch screen and menu music",
      "done",
-     ""
+     "Your own theme, Broken Clock (Dec 2)."
     ],
     [
      "sounds",
      "Every weapon and ability its own sounds",
-     "doing",
-     "Sounds tab: five options each, waiting on your picks."
+     "testing",
+     "Your Sounds tab in the game (Dec 2): only your Use takes. Being checked: sounds that miss or land off their moment."
     ],
     [
      "feel",
@@ -161,9 +161,9 @@
     ],
     [
      "movesets",
-     "Our own movesets (dropping Animated Armoury)",
+     "Movesets from the best mods (BFCO, Elden Rim, Edgemaster, Mixed Scythe, SCAR)",
      "doing",
-     "Your pick (Nov 28): keyed by code, every new type, then Skyrim's polished. Step one done: our own animation file writer; the first in-game test in tonight's install."
+     "Dec 2, your pick: in place of our own animations. To download from Nexus, then set up."
     ],
     [
      "trails",
@@ -210,13 +210,19 @@
      "perf",
      "Performance pass",
      "doing",
-     "Big nights tab: your own numbers and the knobs."
+     "Your Dec 2 test: 60 fps on your 165 Hz screen; a perf line in the log every 10 s finds what holds it. Aim: no cap in play, 120 at the menu."
     ],
     [
      "hitches",
      "The 40-85 ms stutters (Classes, Gun, Director, Shops)",
      "todo",
      "Measured on your Nov 24 night; Big nights tab."
+    ],
+    [
+     "saves",
+     "Saves that load every time",
+     "testing",
+     "Dec 2: the save guard - nothing of ours a save can't keep goes into one."
     ]
    ]
   ],
@@ -227,7 +233,7 @@
      "reqs",
      "Final requirements list and permissions audit",
      "doing",
-     "Decided Nov 28: required - Mihail's zombies, Paragliding, the creature mods, the spell mods (with SKSE, Address Library and the bodies). Everything else optional; the log says at load what's missing. 21 more mods ticked out, moved aside at your next install."
+     "Dec 2: the movement mods and Skyrim Souls RE / Tween Menu Overhaul back in the stack; the moveset mods to add."
     ],
     [
      "page",
