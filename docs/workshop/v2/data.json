@@ -1,8 +1,8 @@
 {
  "installed": {
-  "sha": "418fdf7",
+  "sha": "bf13ab1",
   "date": "2026-12-02",
-  "label": "Saves that crashed as they loaded fixed (your Checkpoint and Dawn repaired as copies), a brew is the altar's blessing, one QUIT, one Tablet map icon, the main menu buttons and its embers; the movement mods and Skyrim Souls RE / Tween Menu Overhaul back",
+  "label": "The Echo Altar with the left stick; with 418fdf7 (saves fixed, the blessing, one QUIT, one Tablet map icon); the movement mods, BFCO with Elden Rim and Mixed Scythe, and SmoothCam",
   "extra": "Only the game's DLL changed; the brew bottle models and textures moved to Data\\_to_delete\\coa_418_brews. Put back from Data\\_to_delete and switched on: True Directional Movement, Animation Motion Revolution, Better Jumping, TK Dodge (and its sound), Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul."
  },
  "systems": [
@@ -2631,10 +2631,10 @@
    "id": "pt_movesets",
    "sys": "movement",
    "t": "Movesets from the best mods",
-   "st": "building",
-   "what": "Your pick: Elden Ring style - BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR as requirements, in place of moves of our own.",
-   "how": "",
-   "look": "",
+   "st": "ready",
+   "what": "Your picks (Dec 2): BFCO (the attack framework, its 1.6.1170 support, the shield bash; the next attack queued from the hit; Skyrim's weapon speed x BFCO's), the Elden Rim moveset collection for every weapon type, Mixed Scythe for scythes - our class scythe included (its keyword added to Mixed Scythe's conditions) - all with SCAR; Edgemaster left out (your pick: it is in MCO's old format). MCO's attack behaviour is switched off in Nemesis in BFCO's place. Needs one Nemesis run before the game (see the chat).",
+   "how": "After the Nemesis run: a sword, a greatsword, a dagger, a mace, a battleaxe and the class scythe in third person - light combos, power attacks, a sprint attack, a jump attack, a shield bash.",
+   "look": "Elden Ring-style combos on each, the scythe swinging as Mixed Scythe; no T-pose or frozen swings.",
    "note": "\"I don't want us to create our own moves\"",
    "since": "418fdf7"
   },
@@ -2763,11 +2763,22 @@
    "id": "al_stick",
    "sys": "altars",
    "t": "The Echo Altar with the left stick",
-   "st": "built",
+   "st": "ready",
    "what": "Your ask (Dec 2): the altar's menu moved with the left stick as well as the D-pad - a push moves one row (left / right across, as the D-pad), held it repeats; while the menu is open the stick moves the menu and no longer walks you off the altar (B leaves). Built in bf13ab1 - it goes on your PC with the next install.",
    "how": "At an Echo Altar on a controller: push the left stick up and down through the rows, hold it, push left / right on a brew; B to leave.",
    "look": "The focus following the stick one row a push, repeating when held; you stay on the altar.",
    "note": "\"I should be able to navigate the UI for the echo alter using my left stick on my controller\"",
+   "since": "bf13ab1"
+  },
+  {
+   "id": "pt_smoothcam",
+   "sys": "movement",
+   "t": "SmoothCam",
+   "st": "ready",
+   "what": "Your pick (Dec 2): SmoothCam 1.8.1 for your game version (1.6.1170), its ESL in your load order - the third-person camera eases after you instead of being bolted on.",
+   "how": "Third person: run, turn hard, jump, lock on with the right stick; then a slide and the glider.",
+   "look": "The camera easing smoothly; nothing fighting our slide tilt or the glider's camera.",
+   "note": "\"SmoothCam\"",
    "since": "bf13ab1"
   }
  ],
@@ -4628,7 +4639,8 @@
   "5865977": "2026-11-26 01:30",
   "1a84a08": "2026-12-02 17:30",
   "e1e8cdd": "2026-12-02 18:00",
-  "418fdf7": "2026-12-02 19:45"
+  "418fdf7": "2026-12-02 19:45",
+  "bf13ab1": "2026-12-02 20:10"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -46129,7 +46141,7 @@
   }
  ],
  "modstack": {
-  "about": "Every mod The Curse of Alduin plays with in your game. Updated Dec 2: required - Mihail's zombies, Paragliding, the creature mods (Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons) and the spell mods (Apocalypse, Mysticism, Spellsword), with SKSE, Address Library and the bodies. Back from Data\\_to_delete (your pick, Dec 2): True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul. To come: BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR (the movesets), SmoothCam.",
+  "about": "Every mod The Curse of Alduin plays with in your game. Updated Dec 2: required - Mihail's zombies, Paragliding, the creature mods (Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons) and the spell mods (Apocalypse, Mysticism, Spellsword), with SKSE, Address Library and the bodies. Back from Data\\_to_delete (your pick, Dec 2): True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul. Installed Dec 2 from your downloads: BFCO (with Universal Support and its shield bash), the Elden Rim moveset collection, Mixed Scythe and SmoothCam; SCAR kept; Edgemaster left out (MCO’s format).",
   "groups": [
    [
     "Rendering and light",
@@ -46419,18 +46431,18 @@
     [
      [
       "mco",
-      "MCO / ADXP, Precision, TrueHUD, SCAR, Modern Combat AI",
+      "BFCO (+ Elden Rim, Mixed Scythe), Precision, TrueHUD, SCAR",
       "Combat moves, hit detection, enemy AI.",
       "need",
       "keep",
-      "Precision and TrueHUD stay. The movesets change (Dec 2, your pick: Elden Ring style) to BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR - to download from Nexus.",
+      "Dec 2, your pick (Elden Ring style): BFCO in MCO’s place, the Elden Rim collection for every weapon, Mixed Scythe for the scythes (our class scythe too), SCAR. Precision and TrueHUD stay. Edgemaster left out.",
       [
        "Keep"
       ]
      ],
      [
       "tdm",
-      "True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting",
+      "True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, SmoothCam",
       "Movement and dodges.",
       "rec",
       "keep",
@@ -46802,8 +46814,8 @@
      [
       "movesets",
       "Movesets from the best mods (BFCO, Elden Rim, Edgemaster, Mixed Scythe, SCAR)",
-      "doing",
-      "Dec 2, your pick: in place of our own animations. To download from Nexus, then set up."
+      "testing",
+      "Dec 2: BFCO, Elden Rim, Mixed Scythe (our scythe too) and SCAR installed; Edgemaster left out. One Nemesis run, then test."
      ],
      [
       "trails",
@@ -46910,7 +46922,7 @@
   ]
  },
  "modnow": {
-  "updated": "Dec 2 2026 (418fdf7 on your PC; bf13ab1 built: the altar with the left stick)",
+  "updated": "Dec 2 2026 (bf13ab1 on your PC: the altar with the left stick; BFCO movesets and SmoothCam installed)",
   "about": "Everything the mod is, as built - kept in the repo (docs/workshop/modnow.json) and updated with every build. The workshop's \"The mod now\" tab is drawn from it.",
   "sections": [
    [
@@ -46921,7 +46933,7 @@
      "<b>The dead</b> (Nov 26, your keep/remove marks): Mihail's zombies (walkers, headless, dread, deranged runners), our six Thriceborn, Rag Draugr and Restless Rag Draugr, Rotten and Bloody Skeletons, the Feral Death Hound, the Hulking Draugr, Ash Spawn and Immolators, the Frost Brute, the Hunger, the Ogrim and the Winged Twilight. Bosses: Grimmvar (a Vile dragon, every 10th night), the Hunting Ground King (from 10), Gehenoth (from 15), Grahzah (a level-4 Necro dragon, from 20). Mini-bosses: the Giant Brute Berserker, Minotaur Lord, Ogrim Lord and a Plague Dragon. 99 others taken out.",
      "<b>Dragons</b> are half size and fly as Skyrim flies them; a dragon boss's breath and the dead it calls land on the ground near you. The three word-dragons: Sanguine (flesh), Aether (time), Otherworld (undoing); the Echo of Alduin a level-7 Dark dragon.",
      "<b>Bosses</b>: night 5 one of your kept mini-bosses at random (Giant Brute, Minotaur Lord, Ogrim Lord, Plague Dragon), the Hunting Ground King from 10, Gehenoth from 15, Grahzah from 20. No noise hunter (off since Nov 17).",
-     "<b>Movement</b> (Dec 2, your pick after your test: the movement mods are back - True Directional Movement with lock-on on the right stick, Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting; the movesets to come from BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR in place of our own). Ours on top: sprint in any direction in first person (casting or with a bow drawn too); the sprint winds up (180 ms) and widens the view 7 degrees; the slide (sprint + crouch) tilts the view 3 degrees; crouch on the way down and you land sliding; jump out of a slide and the speed carries. Every swing leaves a short trail of light in your weapon's colour; the night's last kill plays two seconds at a fifth, the view drawn in.",
+     "<b>Movement</b> (Dec 2, your pick after your test: the movement mods are back - True Directional Movement with lock-on on the right stick, Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting; the movesets from BFCO with the Elden Rim collection and Mixed Scythe (our class scythe too), with SCAR, in place of our own; SmoothCam on the camera). Ours on top: sprint in any direction in first person (casting or with a bow drawn too); the sprint winds up (180 ms) and widens the view 7 degrees; the slide (sprint + crouch) tilts the view 3 degrees; crouch on the way down and you land sliding; jump out of a slide and the speed carries. Every swing leaves a short trail of light in your weapon's colour; the night's last kill plays two seconds at a fifth, the view drawn in.",
      "<b>The ability ladder</b>: the class weapons' Tier I light ability, Tier II heavy, Tier III ultimate from a 25-kill meter (Aetherial Host, Starfall, Soul Harvest, Spell Lance); each Ascend +15% damage, +10% size.",
      "<b>On screen</b>: the night counter a plain number top left with the quests under it; the essence bottom left; the held weapon's card bottom right; the ultimate's meter above the perks; no banners or hints; a 10 s countdown before a night only.",
      "<b>Loading screens</b>: 123 of the Load Screen Compendium's that fit the Curse, at random; our own Curse of Alduin screen when a saved game loads from the main menu. <b>Sounds</b>: your Sounds tab (Dec 2): only the takes you marked Use, cut, looped and levelled as you heard them; your own main menu theme (Broken Clock, 0:18 to 1:30, looping).",

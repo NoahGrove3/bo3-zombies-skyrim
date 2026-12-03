@@ -2167,6 +2167,15 @@ U('kb_dodge', st='done', what='Our own dodge is out (Nov 28); TK Dodge\'s key is
 U('tk_order', what='Your ask (Dec 2): its pages go in the order a test does - YOU (god mode, essence, your class), ITEMS, MAGIC, BREWS (every brew given as if bought - BLESS - or given back), ECHO ALTARS (free them, take up a trial, fail the trial taken up here), THE NIGHT, THE DEAD, BOSSES. Everything else reads itself from the game, so each build\'s newest is in it.', look='The eight pages in that order; Brews blessing you with each; Fail it snuffing out a trial.')
 U('st_build', what='The top right of this page names the build on your PC; it should be the newest before you start (418fdf7 now: the saves fixed, the blessing, one QUIT). The Tester\'s Kit needs Data\\SKSE\\Plugins\\CurseOfAlduin_Test.ini (the installer keeps it).', how='Launch the game: your menu theme plays from the loading screen; in game the Tester\'s Kit power is yours.')
 
+# (Dec 2, 20:00-20:30) bf13ab1 installed; the moveset mods and SmoothCam installed from his downloads
+INSTALLED['sha'] = 'bf13ab1'
+INSTALLED['label'] = 'The Echo Altar with the left stick; with 418fdf7 (saves fixed, the blessing, one QUIT, one Tablet map icon); the movement mods, BFCO with Elden Rim and Mixed Scythe, and SmoothCam'
+INSTALLS['bf13ab1'] = '2026-12-02 20:10'
+U('al_stick', st='ready')
+U('pt_movesets', st='ready', what='Your picks (Dec 2): BFCO (the attack framework, its 1.6.1170 support, the shield bash; the next attack queued from the hit; Skyrim\'s weapon speed x BFCO\'s), the Elden Rim moveset collection for every weapon type, Mixed Scythe for scythes - our class scythe included (its keyword added to Mixed Scythe\'s conditions) - all with SCAR; Edgemaster left out (your pick: it is in MCO\'s old format). MCO\'s attack behaviour is switched off in Nemesis in BFCO\'s place. Needs one Nemesis run before the game (see the chat).',
+  how='After the Nemesis run: a sword, a greatsword, a dagger, a mace, a battleaxe and the class scythe in third person - light combos, power attacks, a sprint attack, a jump attack, a shield bash.', look='Elden Ring-style combos on each, the scythe swinging as Mixed Scythe; no T-pose or frozen swings.')
+F('pt_smoothcam', 'movement', 'SmoothCam', 'ready', 'Your pick (Dec 2): SmoothCam 1.8.1 for your game version (1.6.1170), its ESL in your load order - the third-person camera eases after you instead of being bolted on.', how='Third person: run, turn hard, jump, lock on with the right stick; then a slide and the glider.', look='The camera easing smoothly; nothing fighting our slide tilt or the glider\'s camera.', note='"SmoothCam"', since='bf13ab1')
+
 def main():
     class_looks()
     wonder_looks()

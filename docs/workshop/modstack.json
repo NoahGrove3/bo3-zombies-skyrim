@@ -1,5 +1,5 @@
 {
- "about": "Every mod The Curse of Alduin plays with in your game. Updated Dec 2: required - Mihail's zombies, Paragliding, the creature mods (Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons) and the spell mods (Apocalypse, Mysticism, Spellsword), with SKSE, Address Library and the bodies. Back from Data\\_to_delete (your pick, Dec 2): True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul. To come: BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR (the movesets), SmoothCam.",
+ "about": "Every mod The Curse of Alduin plays with in your game. Updated Dec 2: required - Mihail's zombies, Paragliding, the creature mods (Skyrim Immersive Creatures, Mihail's High Fantasy, Diverse Dragons) and the spell mods (Apocalypse, Mysticism, Spellsword), with SKSE, Address Library and the bodies. Back from Data\\_to_delete (your pick, Dec 2): True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul. Installed Dec 2 from your downloads: BFCO (with Universal Support and its shield bash), the Elden Rim moveset collection, Mixed Scythe and SmoothCam; SCAR kept; Edgemaster left out (MCO’s format).",
  "groups": [
   [
    "Rendering and light",
@@ -289,18 +289,18 @@
    [
     [
      "mco",
-     "MCO / ADXP, Precision, TrueHUD, SCAR, Modern Combat AI",
+     "BFCO (+ Elden Rim, Mixed Scythe), Precision, TrueHUD, SCAR",
      "Combat moves, hit detection, enemy AI.",
      "need",
      "keep",
-     "Precision and TrueHUD stay. The movesets change (Dec 2, your pick: Elden Ring style) to BFCO, Elden Rim Moveset Collection, Edgemaster, Mixed Scythe and SCAR - to download from Nexus.",
+     "Dec 2, your pick (Elden Ring style): BFCO in MCO’s place, the Elden Rim collection for every weapon, Mixed Scythe for the scythes (our class scythe too), SCAR. Precision and TrueHUD stay. Edgemaster left out.",
      [
       "Keep"
      ]
     ],
     [
      "tdm",
-     "True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting",
+     "True Directional Movement, TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, SmoothCam",
      "Movement and dodges.",
      "rec",
      "keep",
