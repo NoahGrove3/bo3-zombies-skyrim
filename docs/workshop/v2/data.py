@@ -2196,6 +2196,14 @@ LATEST = dict(build='bf13ab1', when='Dec 2, night', title='Ready for your playte
     'Still being built from your last test: the frame rate, sounds off their moment, our menus showing late, the Carian wand, real particle trails, waiting for the night, the trials\' look, light-source ideas, the full review.',
 ])
 
+# (Dec 2, 22:47, his ask: "update the tablet lineup with my finalized workshop selections and mark the to-do decision for that as completed")
+WAITING = [w for w in WAITING if w['what'] != 'The Tablet weapons as they are now']
+DECIDED += [dict(when='2026-12-02', sys='tablet', q='The Tablet weapons as they are now - your final lineup', pick='Eleven roll: Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine, Eclipse (kept); Voice of the Mountain, Soulrender, Grasp of Apocrypha (Legendary, in your picked looks), Chaurus Fang, Mace of the Bound, Giant\'s Toe Club (added). The Sweetroll of the Damned and the Frostbite Egg Sac: No. Odds 60 / 30 / 10, the Storm roll.', where='doc', done='In the game in aef0c22: the Sweetroll and the Egg Sac out of the pool (kept as forms so old saves load). Completed.')]
+F('tb_final', 'tablet', 'The Tablet lineup: your final picks', 'built', 'Your final workshop lineup (Dec 2): eleven weapons roll - Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine and Eclipse (kept), Voice of the Mountain, Soulrender and Grasp of Apocrypha (Legendary, in Mountain Wind, Soul Mist and your third look), Chaurus Fang, Mace of the Bound and Giant\'s Toe Club. The Sweetroll of the Damned and the Frostbite Egg Sac are out of the roll (your No). Rare 60%, Epic 30%, Legendary 10%, rolled as the Storm. Built in aef0c22 - on your PC with the next install.',
+  how='Roll the Tablet ten or more times (the Tester\'s Kit can give essence).', look='Only those eleven ever come up, Legendary rarely; never the Sweetroll or the Egg Sac.', note='"update the tablet lineup with my finalized workshop selections"', since='aef0c22')
+SYSTEMS_CHECKED = 'aef0c22'   # (the only change since bf13ab1: the Tablet's pool)
+U('tb_lineup', st='done', what='Done: your final lineup is "The Tablet lineup: your final picks" (Dec 2).', how='', look='')
+
 def main():
     class_looks()
     wonder_looks()

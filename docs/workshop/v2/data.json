@@ -659,10 +659,10 @@
    "id": "tb_lineup",
    "sys": "tablet",
    "t": "The Tablet lineup redone",
-   "st": "ready",
-   "what": "Your lineup: the seven you kept and the 11 you added (Voice of the Mountain, Soulrender, Chaurus Fang, Mace of the Bound, Giant's Toe Club, Sweetroll of the Damned, Lil' Atronach, Grasp of Apocrypha, Frostbite Egg Sac, Spriggan's Heartroot, Dragonguard Ward-Shield), by rarity, rolled with the Wheel.",
-   "how": "Roll the Tablet many times; Tester's Kit: the Tablet weapons.",
-   "look": "The 11 new weapons and your seven, by rarity; each with its uses ring.",
+   "st": "done",
+   "what": "Done: your final lineup is \"The Tablet lineup: your final picks\" (Dec 2).",
+   "how": "",
+   "look": "",
    "note": "",
    "since": "f88dc6b"
   },
@@ -2780,6 +2780,17 @@
    "look": "The camera easing smoothly; nothing fighting our slide tilt or the glider's camera.",
    "note": "\"SmoothCam\"",
    "since": "bf13ab1"
+  },
+  {
+   "id": "tb_final",
+   "sys": "tablet",
+   "t": "The Tablet lineup: your final picks",
+   "st": "built",
+   "what": "Your final workshop lineup (Dec 2): eleven weapons roll - Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine and Eclipse (kept), Voice of the Mountain, Soulrender and Grasp of Apocrypha (Legendary, in Mountain Wind, Soul Mist and your third look), Chaurus Fang, Mace of the Bound and Giant's Toe Club. The Sweetroll of the Damned and the Frostbite Egg Sac are out of the roll (your No). Rare 60%, Epic 30%, Legendary 10%, rolled as the Storm. Built in aef0c22 - on your PC with the next install.",
+   "how": "Roll the Tablet ten or more times (the Tester's Kit can give essence).",
+   "look": "Only those eleven ever come up, Legendary rarely; never the Sweetroll or the Egg Sac.",
+   "note": "\"update the tablet lineup with my finalized workshop selections\"",
+   "since": "aef0c22"
   }
  ],
  "decisions": [],
@@ -3871,6 +3882,14 @@
    "pick": "No longer needed - the movesets come from BFCO and its moveset mods (your pick)",
    "where": "chat",
    "done": "The test (the first-person bow jump, slowed) taken out of your game (moved to Data\\_to_delete\\coa_bowjump_test)."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "tablet",
+   "q": "The Tablet weapons as they are now - your final lineup",
+   "pick": "Eleven roll: Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine, Eclipse (kept); Voice of the Mountain, Soulrender, Grasp of Apocrypha (Legendary, in your picked looks), Chaurus Fang, Mace of the Bound, Giant's Toe Club (added). The Sweetroll of the Damned and the Frostbite Egg Sac: No. Odds 60 / 30 / 10, the Storm roll.",
+   "where": "doc",
+   "done": "In the game in aef0c22: the Sweetroll and the Egg Sac out of the pool (kept as forms so old saves load). Completed."
   }
  ],
  "latest": {
@@ -3896,16 +3915,14 @@
    "where": "Now > To test",
    "what": "The Tester's Kit's new page",
    "about": "Cast it in game: every section, a few buttons in each."
-  },
-  {
-   "tab": "weapons",
-   "sub": "tablet",
-   "where": "Weapons > Tablet lineup",
-   "what": "The Tablet weapons as they are now",
-   "about": "Skyrim's own materials and the giant's own club on your PC; the rest remade photo-real."
   }
  ],
  "builds": [
+  {
+   "sha": "aef0c22",
+   "when": "2026-12-02 22:48",
+   "what": "The Tablet's lineup to his final workshop picks: the Sweetroll of the Damned and the Frostbite Egg Sac out of the pool (his Dec 2 'No'; kept as forms so old saves load) - eleven roll: Gravebell, Frostmourn, Lanternwick, Wyrmspine, Eclipse, Voice of the Mountain, Soulrender, Chaurus Fang, Mace of the Bound, Giant's Toe Club, Grasp of Apocrypha (60/30/10, the Storm)"
+  },
   {
    "sha": "bf13ab1",
    "when": "2026-12-02 19:45",
@@ -23232,7 +23249,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "bf13ab1",
+ "checked": "aef0c22",
  "tablooks": {
   "fushammer": [
    {
