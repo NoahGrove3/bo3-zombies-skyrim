@@ -1,6 +1,6 @@
 {
  "sheet": "tablet",
- "about": "(Noah) the Tablet of Mysteries' donated weapons (docs/TABLET_OF_MYSTERIES.md): worn = one tier above your class sword, battered = two; uses = hits / arrows / casts before it breaks; lost if you fall. model: the weapon's own (tools/tabletweapons.py; the fists have none - they are gloves, tools/tabletgloves.py); show: the model that rises out of the tablet's pool; gloves: the fists' gloves (first-person and third-person models). (Nov 27: Noah's lineup - seven cut from the pool (kept as forms so old saves load), rarity Rare/Epic/Legendary, rarer rolls less often: 60/30/10.) (Nov 27, build 3: eleven more of his picks - Rare 100 uses, Epic 60, Legendary 30; the throwables by their throws; the Ward-Shield in the left hand, its blocked blows its uses.)",
+ "about": "(Noah) the Tablet of Mysteries' donated weapons (docs/TABLET_OF_MYSTERIES.md): worn = one tier above your class sword, battered = two; uses = hits / arrows / casts before it breaks; lost if you fall. model: the weapon's own (tools/tabletweapons.py; the fists have none - they are gloves, tools/tabletgloves.py); show: the model that rises out of the tablet's pool; gloves: the fists' gloves (first-person and third-person models). (Nov 27: Noah's lineup - seven cut from the pool (kept as forms so old saves load), rarity Rare/Epic/Legendary, rarer rolls less often: 60/30/10.) (Nov 27, build 3: eleven more of his picks - Rare 100 uses, Epic 60, Legendary 30; the throwables by their throws; the Ward-Shield in the left hand, its blocked blows its uses.) (Dec 2: his final workshop lineup - the Sweetroll of the Damned and the Frostbite Egg Sac cut from the pool (kept as forms so old saves load); eleven roll: Gravebell, Frostmourn, Lanternwick, Wyrmspine, Eclipse, Voice of the Mountain, Soulrender, Chaurus Fang, Mace of the Bound, Giant's Toe Club, Grasp of Apocrypha.)",
  "columns": [
   "id",
   "label",
@@ -384,7 +384,7 @@
    "show": "CurseOfAlduin\\tablet\\sweetroll.nif",
    "gloves": [],
    "rarity": "epic",
-   "pool": true
+   "pool": false
   },
   {
    "id": "atronach",
@@ -415,7 +415,7 @@
    "show": "CurseOfAlduin\\tablet\\eggsac.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": true
+   "pool": false
   },
   {
    "id": "wardshield",

@@ -2402,9 +2402,9 @@ namespace coa::gen
 		TabletWeapon{ "giantclub", "Giant's Toe Club", false, 11, 100, 0, true, 0x40F, 0x404, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "spriggan", "Spriggan's Heartroot", false, 1, 100, 0, false, 0x410, 0x405, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "apocrypha", "Grasp of Apocrypha", true, 7, 30, 2, true, 0x414, 0x406, 0x000, "", 0x0, 0x0 },
-		TabletWeapon{ "sweetroll", "Sweetroll of the Damned", false, 9, 5, 1, true, 0x411, 0x407, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "sweetroll", "Sweetroll of the Damned", false, 9, 5, 1, false, 0x411, 0x407, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "atronach", "Lil' Atronach", false, 9, 3, 1, false, 0x412, 0x408, 0x000, "", 0x0, 0x0 },
-		TabletWeapon{ "eggsac", "Frostbite Egg Sac", false, 9, 4, 0, true, 0x413, 0x409, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "eggsac", "Frostbite Egg Sac", false, 9, 4, 0, false, 0x413, 0x409, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "wardshield", "Dragonguard Ward-Shield", false, 10, 100, 0, false, 0x416, 0x40A, 0x000, "", 0x0, 0x0 },
 	} };
 	inline constexpr std::uint32_t kTabletArrow = 0xEC9;
