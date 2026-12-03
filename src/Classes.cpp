@@ -2801,6 +2801,49 @@ namespace coa::Classes
 		}
 		return std::find(kit.begin(), kit.end(), a_sp->GetFormID()) != kit.end();
 	}
+	// (Dec 3, his trails ask: "finish the still open builds") the weapons that wear no look of their own - the Dragon Slayer's
+	// saber (its glow taken off at his note: "only the engravings on the blade") and the Tablet's weapons - still leave a trail:
+	// a particle-only shader laid on the weapon in your hand alone (its node), gold, denser each tier (the Tablet's: Tier II's)
+	void TickWeaponTrail(float a_delta)
+	{
+		static float tick = 0;
+		if ((tick -= a_delta) > 0) return;
+		tick = 0.4f;
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (!p || !p->Is3DLoaded()) return;
+		auto* dh = RE::TESDataHandler::GetSingleton();
+		auto shaderOf = [&](int a_n) -> RE::TESEffectShader* {
+			auto* m = dh->LookupForm<RE::EffectSetting>(gen::kBladeVizFx[9][std::clamp(a_n, 1, 3) - 1], gen::kPlugin);
+			return m ? m->data.enchantShader : nullptr;
+		};
+		auto* obj = p->GetEquippedObject(false);
+		auto* w = obj ? obj->As<RE::TESObjectWEAP>() : nullptr;
+		RE::TESEffectShader* want = nullptr;
+		if (w && p->AsActorState()->IsWeaponDrawn()) {
+			if (w == Slayer() && Kit::TierOfWeapon(w) >= 1) want = shaderOf(Kit::TierOfWeapon(w));
+			else if (Tablet::IsTablet(w)) want = shaderOf(2);
+		}
+		RE::NiAVObject* n3 = nullptr; RE::NiAVObject* n1 = nullptr;
+		if (want) {
+			if (auto* r = p->Get3D(false)) n3 = r->GetObjectByName("WEAPON");
+			if (auto* r = p->Get3D(true)) n1 = r->GetObjectByName("WEAPON");
+		}
+		static RE::TESEffectShader* had = nullptr;
+		static RE::NiAVObject* had3 = nullptr; static RE::NiAVObject* had1 = nullptr;
+		if (want == had && n3 == had3 && n1 == had1) return;
+		// take ours off (only the gold trail's three shaders: no look's own enchantment wears them)
+		RE::TESEffectShader* gold[3] = { shaderOf(1), shaderOf(2), shaderOf(3) };
+		if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
+			if (e && !e->finished && e->target.get().get() == p && e->effectData && (e->effectData == gold[0] || e->effectData == gold[1] || e->effectData == gold[2]))
+				e->finished = true, e->lifetime = 0.0f;
+			return RE::BSContainer::ForEachResult::kContinue;
+		});
+		had = want, had3 = n3, had1 = n1;
+		if (!want) return;
+		if (n3) p->ApplyEffectShader(want, -1.0f, nullptr, false, false, n3, false);
+		if (n1) p->ApplyEffectShader(want, -1.0f, nullptr, false, false, n1, false);
+		if (static int told = 0; told++ < 8) logger::info("classes: {}'s trail laid on the weapon in hand (third {} first {})", w ? w->GetName() : "?", n3 != nullptr, n1 != nullptr);
+	}
 	void TickWand(float a_delta)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -3064,6 +3107,7 @@ namespace coa::Classes
 		TickSummons(a_delta);
 		TickAlchemy(a_delta);
 		TickWand(a_delta);
+		TickWeaponTrail(a_delta);
 		TickMagnus(a_delta);
 		TickJavelin(a_delta);
 		g_tomeCool = std::max(0.0f, g_tomeCool - a_delta);
