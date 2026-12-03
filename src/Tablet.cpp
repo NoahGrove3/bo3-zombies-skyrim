@@ -380,8 +380,10 @@ namespace coa::Tablet
 		{
 			if (a_done || !a_r || a_w < 0 || !a_r->Is3DLoaded()) return;
 			const int r = gen::kTabletWeapons[a_w].rarity;
-			auto* sh = Forms::Ours(r == 2 ? gen::kTabletGold : r == 1 ? gen::kSoulPurple : gen::kTabletGreen);   // (kTabletGreen is the Rare blue now)
-			if (auto* e = sh ? sh->As<RE::TESEffectShader>() : nullptr) a_r->ApplyEffectShader(e, -1.0f);
+			// (Dec 3, the log: "record F28 missing" - an effect shader is no bound object, so Forms::Ours never found it and
+			// the reel's weapons never glowed) looked up as the shader it is
+			auto* e = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(r == 2 ? gen::kTabletGold : r == 1 ? gen::kSoulPurple : gen::kTabletGreen, gen::kPlugin);   // (kTabletGreen is the Rare blue now)
+			if (e) a_r->ApplyEffectShader(e, -1.0f);
 			a_done = true;
 		}
 		// (Noah: "Box-style, measured" - "Flat, side-on, still") how each Tablet weapon's model is held on display, measured

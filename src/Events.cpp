@@ -516,6 +516,17 @@ namespace coa
 				// pause menu) their pictures are made for 16:9; on a 16:10 screen Skyrim shows them whole with bands above and below,
 				// so the creator's panel runs past its bottom bar. On a screen of another shape they are stretched to fill it
 				// (16:10 is 11% taller - hardly seen); on 16:9 nothing changes
+				// (Dec 2, his clips: "our UI often not showing ... flickers Skyrim UI before ours") the menus we draw over - the Tab
+				// ring, the Inventory, the Magic, the Esc journal - are hidden whole the moment Skyrim opens them, before their first
+				// frame is drawn; ours shows each again only once its own parts are out of sight (HudMenus.inl)
+				if (a_event->opening && Hud::kTally) {
+					const auto& n = a_event->menuName;
+					auto*       ui = RE::UI::GetSingleton();
+					if (ui && !ui->IsMenuOpen(RE::MainMenu::MENU_NAME) &&
+						(n == RE::InventoryMenu::MENU_NAME || n == RE::MagicMenu::MENU_NAME || n == RE::TweenMenu::MENU_NAME || n == RE::JournalMenu::MENU_NAME)) {
+						if (auto m = ui->GetMenu(n); m && m->uiMovie) m->uiMovie->SetVisible(false);
+					}
+				}
 				if (a_event->opening && (a_event->menuName == RE::RaceSexMenu::MENU_NAME || a_event->menuName == RE::TweenMenu::MENU_NAME)) {
 					const std::string name{ a_event->menuName.c_str() };
 					Tasks::AddUI([name] {
@@ -550,6 +561,19 @@ namespace coa
 							em->UnequipObject(pl, o, nullptr, 1, nullptr, false, false, false, true);
 						}
 						Classes::DressUnder(true);  // (Noah: her bra and underwear on while you shape her, not bare)
+						// (Noah's creator test, Dec 2: "as the creator first opens you stand with your fists up until you change race")
+						// hands lowered and the body set back to standing as the menu opens, and again a moment later (the menu's own
+						// camera puts the graph back once it is up)
+						const auto calm = [] {
+							auto* p = RE::PlayerCharacter::GetSingleton();
+							if (!p) return;
+							if (p->AsActorState()->IsWeaponDrawn()) p->DrawWeaponMagicHands(false);
+							p->AsActorState()->actorState2.weaponState = RE::WEAPON_STATE::kSheathed;
+							p->NotifyAnimationGraph("IdleForceDefaultState");
+						};
+						calm();
+						Tasks::Later(0.3f, calm);
+						Tasks::Later(1.0f, calm);
 						// (Noah, 2026-11-23: "my female character is naked in the race menu") a change of sex or race inside the
 						// creator rebuilds you and drops what you wear, and nothing dressed you again while it was up: every half
 						// second the menu is open, the underwear goes back on if it isn't

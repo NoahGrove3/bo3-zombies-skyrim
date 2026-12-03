@@ -992,6 +992,17 @@ for key, fill, edge in (('tabletgreen', (40, 110, 255), (150, 200, 255)), ('tabl
         subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
     recs['EFSH'].append(record('EFSH', fid('EFSH', key), subs))
 
+# (Dec 2, his test: "at base the wand is solid blue") an enchanted weapon whose effect has no shader of its own wears Skyrim's
+# default enchantment glow - the Carian Wand's carried cast did, a solid blue over the whole wand at its base tier. This shader
+# draws nothing (no membrane, no particles): the wand's effect wears it instead (src/Classes.cpp TickWand)
+d = bytearray(tsub('efsh_enchpurple', 'DATA'))
+d[0:4] = struct.pack('<I', 0x09)
+subs = [sub('EDID', z('COA_NoGlow'))]
+for name, hx in T['efsh_enchpurple']['subs']:
+    if name == 'EDID': continue
+    subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
+recs['EFSH'].append(record('EFSH', fid('EFSH', 'noglow'), subs))
+
 # (Noah, Nov 27 final - the armour sets' looks: "Sheen: the set itself glows from inside ... brightest at its edges") a rim of
 # light round you in your class's colour: the membrane's edge lit, its fill all but clear (src/Classes.cpp TickArmour)
 for key, fill, edge in (('sun', (255, 190, 70), (255, 230, 150)), ('violet', (130, 60, 255), (200, 160, 255)), ('purple', (150, 40, 220), (220, 130, 255)),
@@ -1901,7 +1912,7 @@ recs['CONT'] = [record('CONT', fid('CONT', 'classchest'), [
 # turning them on changes how those things look today
 # (the armour sets' glows were written for a night - Noah: "the marks on the armor are actually on my players skin" - "Remove it,
 # aura only": the aura is the Flame Cloak's art now)
-_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold')} | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
+_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow')} | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
 out += group('EFSH', [r for r in recs['EFSH'] if struct.unpack_from('<I', r, 12)[0] in _efsh_on])
 for k in ['KYWD', 'GLOB', 'FACT', 'VTYP', 'FSTS', 'LSCR', 'MUSC', 'MUST', 'ARTO', 'MGEF', 'BOOK', 'ENCH', 'SPEL', 'WOOP', 'SHOU', 'ACTI', 'ARMO', 'LIGH', 'STAT', 'WEAP', 'AMMO', 'NPC_', 'ALCH', 'PROJ', 'PERK', 'ARMA', 'SNDR', 'QUST', 'CONT']: out += group(k, recs[k])  # (PERK: the Summoner's command - it was never written before)  # Bethesda's group order: effects load before the spells that use them
 (ROOT / 'data').mkdir(exist_ok=True)

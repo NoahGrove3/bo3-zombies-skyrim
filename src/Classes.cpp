@@ -2547,6 +2547,7 @@ namespace coa::Classes
 	bool ThrowFlask(RE::FormID a_spell);  // (below: the Alchemist's flasks)
 	void TickAlchemy(float a_delta);
 	namespace { const char* ArcModel(int a_key); }
+	namespace { float g_wandTipMeasured = -1.0f; }   // (the Carian Wand's tip along its +Y, read off the model you hold - WandOrb)
 	// (Noah: "Destruction - Carian Wands ... Each cast fires a Carian bolt. Tier II: every 3rd cast is a great bolt that pierces")
 	// (Noah: "one wand at a time"; "point like a staff, and holding the wand's attack should cast automatically every 2s
 	// alternating fire, lightning and ice") held, Skyrim's staff cast keeps the wand pointed; a bolt leaves its tip at once and
@@ -2574,7 +2575,8 @@ namespace coa::Classes
 			// (Noah, Nov 27: "the base level of the carian wand's glowing tip is ... in the wand's handle" - the wand is the Daedric one at
 			// every tier now, his pick, but the base tier still read the steel wand's shorter tip) the Daedric wand's tip at every tier
 			(void)a_w;
-			return 36.0f;
+			// (Dec 2, his test: "its light isn't at its tip") measured off the wand in your hand (WandOrb): the far end of its model
+			return g_wandTipMeasured > 0.0f ? g_wandTipMeasured : 36.0f;
 		}
 		RE::NiPoint3 WandTipAtY(RE::PlayerCharacter* a_p, float a_tipY);
 		RE::NiPoint3 WandTip(RE::PlayerCharacter* a_p) { return WandTipAtY(a_p, WandTipY(CarianBlade())); }
@@ -2642,7 +2644,26 @@ namespace coa::Classes
 				if (F.tip[v]->parent) F.tip[v]->parent->DetachChild2(F.tip[v].get());
 				node->AttachChild(F.tip[v].get(), true);
 			}
-			F.tip[v]->local.translate = RE::NiPoint3{ 0.0f, a_tipY, 0.0f };
+			// (Dec 2, his test: the light not at the tip) the tip read off the model itself: the far end of its bounds along the wand
+			float tipY = a_tipY;
+			if (a_slot == 0) {
+				for (auto& ch : node->GetChildren()) {
+					if (!ch || ch.get() == F.tip[v].get() || ch->worldBound.radius < 5.0f || ch->worldBound.radius > 200.0f) continue;
+					const auto& W = node->world;
+					const RE::NiPoint3 local = (W.rotate.Transpose() * (ch->worldBound.center - W.translate)) / std::max(0.01f, W.scale);
+					const float r = ch->worldBound.radius / std::max(0.01f, W.scale);
+					const float y = local.y + r * 0.9f;
+					if (y > 10.0f && y < 120.0f) {
+						tipY = y;
+						if (std::abs(g_wandTipMeasured - y) > 1.0f) {
+							g_wandTipMeasured = y;
+							if (static int told = 0; told++ < 6) logger::info("classes: the wand's tip measured at {:.1f} along it (was {:.1f})", y, a_tipY);
+						}
+					}
+					break;
+				}
+			}
+			F.tip[v]->local.translate = RE::NiPoint3{ 0.0f, tipY, 0.0f };
 			F.tip[v]->local.rotate = RE::NiMatrix3{};
 			F.tip[v]->local.scale = glow + 1.1f * F.pulse;
 			RE::NiUpdateData ud;
@@ -2790,7 +2811,10 @@ namespace coa::Classes
 		if (static bool bare = false; !bare && w->formEnchanting && !w->formEnchanting->effects.empty() && w->formEnchanting->effects[0]) {
 			bare = true;
 			if (auto* me = w->formEnchanting->effects[0]->baseEffect) {
-				me->data.castingArt = nullptr, me->data.light = nullptr, me->data.enchantShader = nullptr, me->data.enchantEffectArt = nullptr;
+				me->data.castingArt = nullptr, me->data.light = nullptr, me->data.enchantEffectArt = nullptr;
+				// (Dec 2, his test: "at base the wand is solid blue") with no shader of its own, Skyrim dressed the enchanted wand
+				// in its default enchantment glow: ours that draws nothing is its shader now
+				me->data.enchantShader = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kNoGlowShader, gen::kPlugin);
 				logger::info("classes: the Carian Wand's cast shows nothing on the hand - its tip's orb only");
 			}
 		}
@@ -2819,13 +2843,15 @@ namespace coa::Classes
 		g_wandNext = std::max(0.0f, g_wandNext - a_delta);
 		if (held) {
 			heldFor += a_delta;
-			// (Noah, Nov 27: "Heavy II") the hold's Arcane Ray from Tier II
-			if (heldFor >= 0.3f && Kit::TierOfWeapon(w) >= 2) RayTick(p, w, a_delta);   // the hold: the beam
-		} else {
-			if (wasHeld && heldFor < 0.3f && g_wandNext <= 0.0f && inHand) {   // a tap: a bolt
-				g_wandNext = 0.75f;   // (Noah, Nov 29: Seeker Motes, "cast time .75")
+			// (Dec 2, his ask: "revert the wand back to the original casting when holding it fires a spell every half a second")
+			// held, a bolt leaves its tip at once and every 0.5 s after, at every tier (the Arcane Ray it channelled from Tier II
+			// is retired; which spell each tier fires is his pick on the Weapons tab - until then, the glintstone bolt)
+			if (g_wandNext <= 0.0f && inHand) {
+				g_wandNext = 0.5f;
 				GlintBolt(p, w);
 			}
+		} else {
+			(void)&RayTick;   // (the retired hold's beam: kept, unused)
 			if (wasHeld) RayStop();
 			heldFor = 0.0f;
 		}

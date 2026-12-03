@@ -2412,6 +2412,7 @@ namespace coa::gen
 	inline constexpr std::uint32_t kCwFirstRapier = 0x417, kCwFirstWand = 0x418, kCwFirstStaff = 0x419, kCwFirstSoul = 0x41C;  // (our class weapons: their first-person STATs)
 	inline constexpr std::uint32_t kSpectralShader = 0x20A6;  // (the Soulcaller's wolves)
 	inline constexpr std::uint32_t kSoulPurple = 0xF2B;  // (the Soulcaller's violet ghost glow: its wolves and the dead its beam holds)
+	inline constexpr std::uint32_t kNoGlowShader = 0x5E6;  // draws nothing: the Carian Wand's carried cast wears it (no default enchantment glow)
 	inline constexpr std::uint32_t kTabletGreen = 0xF28, kTabletGold = 0xF29;  // the Tablet reel's rarity glows
 	inline constexpr std::uint32_t kArmAura = 0xF2E;  // (the class armour's aura: the Flame Cloak in the class's colour)
 	inline constexpr std::uint32_t kArmEmbers = 0xDFF;  // (Nov 27 final: the armour look "Embers")

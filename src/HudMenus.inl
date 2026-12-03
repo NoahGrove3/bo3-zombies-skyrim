@@ -201,7 +201,11 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 	}
 	SKSE::GetTaskInterface()->AddUITask([] { InvModelTouch(); });   // (the item's model: centred, wearing its look)
 	auto& L = a_magic ? g_magLists : g_invLists;
-	if (!mv || !ResolveLists(mv, L, a_magic ? "Magic" : "Inventory")) return;
+	if (!mv) return;
+	if (!ResolveLists(mv, L, a_magic ? "Magic" : "Inventory")) {
+		if (!mv->GetVisible()) mv->SetVisible(true);   // (its lists not found: Skyrim's own menu shown rather than nothing)
+		return;
+	}
 	// (Noah, Nov 29: "make the model much larger so it almost fills that bottom right space on the card. this should apply to all of
 	// skyrims and my mods items" - and the magic's the same) the game turns every item's and spell's own 3D model: its size is
 	// Skyrim's interface settings, which SkyUI sets again as a menu opens - ours are set over them every frame the menu is up, the
@@ -226,6 +230,9 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 	for (const char* v : { "_root.Menu_mc.itemCard._alpha", "_root.Menu_mc.bottomBar._alpha", "_root.Menu_mc.itemCardFadeHolder._alpha", "_root.Menu_mc.ItemCardFadeHolder_mc._alpha", "_root.Menu_mc.BottomBar_mc._alpha" }) {
 		mv->SetVariable(v, RE::GFxValue(0.0));
 	}
+	// (Dec 2, his clips: "flickers Skyrim UI before ours") the menu was hidden whole as it opened (Hud::HideOnOpen): shown again
+	// only now its own list, card and bar are out of sight
+	if (!mv->GetVisible()) mv->SetVisible(true);
 	auto* dl = ImGui::GetForegroundDrawList();
 	const float u = TU(size);
 	const ImVec2 A{ size.x * 0.03f, size.y * 0.1f };

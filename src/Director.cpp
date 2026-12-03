@@ -39,6 +39,7 @@ namespace coa
 			float           frenzy{ 0 };       // Mindbreaker: seconds left fighting its own kind
 			float           tear{ 0 };
 			float           loaded{ 0 };       // seconds it has had its body (nothing is taken off a body still being built)
+			float           noBody{ 0 };       // (Dec 3) seconds without a body while its cell is loaded (WatchBodies)
 			RE::FormID      fid{ 0 };          // (kept: once its handle is gone, its ID still leaves our books)
 			// (Noah: "each brute its own unique ability" - the chain hook and the shared scythe gone) the brutes' moves
 			float           dash{ -1.0f };     // a charge / a leap in flight: seconds left
@@ -142,6 +143,8 @@ namespace coa
 		int          g_miniPick = -1;
 		bool                    g_weatherForced = false;
 		float                   g_pause = 0;      // Nuke: seconds before the dead rise again
+		bool                    g_bodyStall = false;  // (Dec 3) Skyrim has stopped giving the night's dead their bodies (WatchBodies)
+		int                     g_bodyStalls = 0;     // (how many times tonight)
 		float                   g_sanctuarySaid = 0;
 
 		float Uniform(float a, float b) { return std::uniform_real_distribution<float>(a, b)(g_rng); }
@@ -563,7 +566,10 @@ namespace coa
 						const float face = d > 1.0f ? ((q->x - pp.x) * fwd.x + (q->y - pp.y) * fwd.y) / d : 0.0f;
 						const bool  inView = face > 0.25f && !RayBlocked(pcell, eye, *q + RE::NiPoint3{ 0, 0, 100.0f });
 						const float seen = inView ? (d < 2400.0f ? 0.08f : 0.4f) : (d < 2400.0f ? 1.6f : 1.0f);
-						wts.push_back(seen * (d < 3200.0f ? 1.0f : 0.25f) / (1.0f + 1.5f * static_cast<float>(crowd[bin(*q)])));  // (the near ones first)
+						// (Dec 2, his night: the dead raised 2,000-3,000 away stood still there "in combat" with you, never walking, and
+						// were set down again and again) the points within 1,800 strongly first; past 2,600 only when nothing nearer is free
+						const float nearW = d < 1800.0f ? 1.0f : d < 2600.0f ? 0.3f : d < 3200.0f ? 0.08f : 0.02f;
+						wts.push_back(seen * nearW / (1.0f + 1.5f * static_cast<float>(crowd[bin(*q)])));  // (the near ones first)
 					}
 					// (Noah: "they spawn on top of each other") a spot just used rests a few seconds, and each one is set
 					// where none of the dead already stands: tried round its point until it is clear by a body's width
@@ -2513,6 +2519,7 @@ namespace coa
 			g_special = a_round >= R.specialFirstRound && (a_round - R.specialFirstRound) % R.specialEveryRounds == 0;
 			// One round per night: the dead keep coming until dawn. How many walk at once grows night by night.
 			g_toSpawn = std::clamp(static_cast<int>(std::ceil(TotalFor(PaceRound(a_round)) * gen::kSpawnMultiplier / 3.0f)), AtOnceMin(a_round), PaceRound(a_round) < 4 ? AtOnceMin(a_round) : R.maxAlive);
+			g_bodyStall = false, g_bodyStalls = 0;
 			g_waves = WavesFor(a_round), g_wave = 1, g_waveSize = WaveSize(1), g_waveSpawned = 0, g_waveRest = 0, g_nightCleared = false, g_priestHold = false;
 			Curse::OnWave(false);
 			g_spawnTimer = 0;
@@ -2771,7 +2778,29 @@ namespace coa
 				// (Noah, filming night 10: "there's only like 4 zombies" - in the free camera your body isn't updated, and with its place
 				// written under the camera Skyrim took it for in mid-air: no one was raised) in the free camera the mid-air rule is off
 				const bool filmCam = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFreeCameraMode();
-				if (g_pause <= 0 && (g_spawnTimer -= a_delta) <= 0 && static_cast<int>(g_alive.size()) < want && !Movement::Gliding() && (filmCam || !a_player->IsInMidair())) {  // (none dropped in under you while you fly: the crash)
+				// (Dec 2, his wait-for-night test: no dead came at all) a body Skyrim keeps marking "in the air" after a wait or a
+				// rest - though you stand on the ground - held every spawn for good. A real fall or jump is over in a few
+				// seconds: "in the air" for more than four, with the ground under your feet, no longer holds the night
+				static float airborne = 0;
+				airborne = a_player->IsInMidair() ? airborne + a_delta : 0.0f;
+				bool inAir = a_player->IsInMidair();
+				if (inAir && airborne > 4.0f) {
+					const auto pp = a_player->GetPosition();
+					if (const auto top = WalkTop(a_player->GetParentCell(), pp, 120.0f); top && pp.z - *top < 60.0f) {
+						inAir = false;
+						if (static int told = 0; told++ < 5) logger::warn("night: you have stood on the ground {:.0f} s that Skyrim still calls mid-air - spawning goes on", airborne);
+					}
+				}
+				// (and why nothing rises, written once a wave if none has for 15 s)
+				static float none = 0;
+				static int   noneWave = -1;
+				if (g_waveSpawned == 0 && g_wave != noneWave && (none += a_delta) > 15.0f) {
+					noneWave = g_wave, none = 0;
+					logger::warn("night {}: wave {} - nothing has risen in 15 s | pause {:.1f} timer {:.1f} alive {} of {} | gliding {} mid-air {} ({:.0f} s) film {}", g_current, g_wave,
+						g_pause, g_spawnTimer, g_alive.size(), want, Movement::Gliding(), a_player->IsInMidair(), airborne, filmCam);
+				}
+				if (g_waveSpawned > 0) none = 0;
+				if (g_pause <= 0 && !g_bodyStall && (g_spawnTimer -= a_delta) <= 0 && static_cast<int>(g_alive.size()) < want && !Movement::Gliding() && (filmCam || !inAir)) {  // (none dropped in under you while you fly: the crash)
 					const int th = ThemeNowImpl();
 					const int fin = th >= 0 ? gen::kEvents[th].finale : -1;
 					const bool last = g_waveSpawned == g_waveSize - 1;
@@ -2929,6 +2958,7 @@ namespace coa
 		void Dawn()
 		{
 			int n = 0;
+			g_bodyStall = false;
 			g_boss.spawnIn = -1, g_wantHerald = false;  // (the audit: a boss still waiting to rise came the next night, with no reward)
 			// Anyone still fighting our undead lets go first.
 			for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
@@ -3664,8 +3694,66 @@ namespace coa
 			}
 			return best;
 		}
+		// (Dec 2, his night at 23:06: from one moment Skyrim stopped giving the night's dead their bodies - every new one stood
+		// bodiless 300 to 4,000 away, none reached him, and each was replaced by another that never loaded either, until he
+		// skipped the night) watched here: three or more of ours without a body for 6 s while their cells are loaded is
+		// Skyrim's loader stalled. Then nothing new is raised, replaced or set down (each would wait on the same loader and
+		// make it worse); what it was doing is written to the log; the night carries on as soon as bodies come. Held 45 s,
+		// the bodiless crumble and the wave counts as cleared; a second time in one night, dawn comes and the night counts.
+		void WatchBodies(RE::PlayerCharacter* a_player, float a_delta)
+		{
+			static float tick = 0, stalled = 0;
+			if ((tick -= a_delta) > 0) return;
+			const float step = 0.5f + std::max(0.0f, -tick);
+			tick = 0.5f;
+			int bodiless = 0, whole = 0, fresh = 0;
+			float nearest = 1e9f;
+			for (auto& s : g_alive) {
+				auto a = s.handle.get();
+				if (!a || a->IsDead() || a->IsDisabled()) continue;
+				auto* c = a->GetParentCell();
+				if (a->Is3DLoaded()) {
+					if (s.noBody > 0.0f) ++fresh;   // (one that was waiting got its body)
+					s.noBody = 0, ++whole;
+					continue;
+				}
+				if (!c || !c->IsAttached()) { s.noBody = 0; continue; }   // (its cell let go: the far are handled as ever)
+				if ((s.noBody += step) >= 6.0f) ++bodiless, nearest = std::min(nearest, a->GetPosition().GetDistance(a_player->GetPosition()));
+			}
+			const bool was = g_bodyStall;
+			if (!g_bodyStall && bodiless >= 3) {
+				g_bodyStall = true, stalled = 0;
+				++g_bodyStalls;
+				std::size_t mem = 0;
+				if (auto* ml = RE::ProcessLists::GetSingleton()) mem = ml->highActorHandles.size();
+				logger::warn("night {}: Skyrim has stopped giving bodies - {} of ours bodiless 6 s+ (nearest {:.0f} away), {} whole, {} actors in high process | raising, replacing and setting down held (time {} tonight)",
+					g_current, bodiless, nearest, whole, mem, g_bodyStalls);
+			} else if (g_bodyStall && (bodiless == 0 || fresh > 0)) {
+				g_bodyStall = false;
+				logger::info("night {}: bodies come again after {:.0f} s ({} arrived) - the night goes on", g_current, stalled, fresh);
+			}
+			if (!g_bodyStall) return;
+			stalled += step;
+			if (stalled < 45.0f) return;
+			// 45 s and still none: the bodiless crumble, the wave counts as cleared
+			int gone = 0;
+			for (auto& s : g_alive) {
+				auto a = s.handle.get();
+				if (a && !a->IsDead() && !a->Is3DLoaded()) Vanish(a.get()), ++gone;
+			}
+			std::erase_if(g_alive, [&](const Spawned& z) { auto a = z.handle.get(); return !a || a->IsDisabled(); });
+			g_waveSpawned = std::max(g_waveSpawned, g_waveSize);
+			g_bodyStall = false, stalled = 0;
+			logger::warn("night {}: no bodies for 45 s - {} bodiless crumbled, wave {} counted as cleared", g_current, gone, g_wave);
+			if (g_bodyStalls >= 2) {
+				logger::warn("night {}: the second stall tonight - dawn comes, and the night counts", g_current);
+				Director::SkipToDawn("THE DEAD CANNOT REACH YOU - DAWN COMES", false);
+			}
+			(void)was;
+		}
 		void KeepThemComing(RE::PlayerCharacter* a_player, float a_delta)
 		{
+			WatchBodies(a_player, a_delta);
 			SettleCorpses(a_player, a_delta);
 			TickFloaters(a_player, a_delta);
 			TickFading(a_delta);
@@ -3784,6 +3872,7 @@ namespace coa
 					}
 				}
 				if (!boss && !IsRising(a.get()) && (farOff || !a->Is3DLoaded())) {  // (one still in its portal is never "behind")
+					if (g_bodyStall && !a->Is3DLoaded()) continue;   // (Dec 3: while Skyrim gives no bodies, none is replaced - each new one waited too)
 					// (Noah: "on night two, halfway through, the enemies just stopped spawning" - the log: every new one stayed
 					// bodiless, replaced every few seconds by another that never loaded either) one near you still without a body
 					// after 4 s: why is logged, and whatever holds it back is undone (disabled, its AI off) and its body asked for
@@ -3856,7 +3945,7 @@ namespace coa
 				// (filming: in the free camera your body isn't updated and the dead can't always reach it - each one called stuck was
 				// reburied and came again, over and over, "less of them spawning") no reburials while the free camera is out
 				const bool filming = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFreeCameraMode();
-				if (filming) s.still = 0, s.stuck = 0;
+				if (filming || g_bodyStall) s.still = 0, s.stuck = 0;   // (Dec 3: nor while Skyrim gives no bodies - a set-down takes its body away)
 				if (!filming && pinned && !s.freed && FreeFromEmerge(a.get())) {
 					s.freed = true, s.still = 0, s.lastPos = a->GetPosition();   // (its legs given back first: reburied only if it still won't move)
 					continue;
@@ -6387,7 +6476,21 @@ namespace coa
 					return;
 				}
 			} else if (!IsNight()) {
+				// (Dec 2, his wait-for-night test: "the countdown ran, no enemies spawned, audio kept replaying") a clock nudged a
+				// hair back over dusk just after a wait - by the wait's own fast clock handing back, or another mod's - ended the
+				// countdown (a dawn) and the next frame began it again, its sound with it, over and over. Within half an hour
+				// before dusk the night that has begun stands: the clock is set back on dusk instead
+				if (g_phase == Phase::Break) {
+					auto* cal = RE::Calendar::GetSingleton();
+					const float before = cal ? std::fmod(DuskHour() - cal->GetHour() + 24.0f, 24.0f) : 99.0f;
+					if (before > 0.0f && before < 0.5f) {
+						ShiftClock(before + 0.01f);
+						if (static int told = 0; told++ < 10) logger::warn("night: the clock went {:.2f} h back over dusk during the countdown - set on dusk again", before);
+						return;
+					}
+				}
 				if (g_phase != Phase::Day) {
+					logger::info("night: dawn at {:.2f} (phase {})", RE::Calendar::GetSingleton() ? RE::Calendar::GetSingleton()->GetHour() : -1.0f, static_cast<int>(g_phase));
 					Dawn();
 				}
 				return;
