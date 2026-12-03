@@ -4367,7 +4367,12 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				}
 			}
 			const bool keyed = pressed > clicksNow;
-			if (pressed > 0 && !g_partyOpen && (clickOnOurs || ((keyed || (clicksNow > 0 && !slotsKnown)) && list.GetMember("selectedIndex", &sel) && sel.IsNumber() && static_cast<int>(sel.GetNumber()) == ours))) {
+			// (Noah, Dec 3, 18:57: "I opened the co-op party tab from the main menu and then tried the other tabs and it still opens the
+			// co-op party tab only" - the log: every press "CO-OP PARTY pressed (Skyrim's list)", never one of ours) a click also counts
+			// as Skyrim's accept, read here in the same frame - while Skyrim's hidden list still held CO-OP PARTY, before our menu had
+			// moved it to the word clicked - so this opened the party and our menu never saw the click. With our Ember Tally menu up it
+			// alone opens the party (from its own CO-OP PARTY word); this is for Skyrim's own menu only
+			if (pressed > 0 && !g_partyOpen && !(Hud::kTally && g_menuOwn) && (clickOnOurs || ((keyed || (clicksNow > 0 && !slotsKnown)) && list.GetMember("selectedIndex", &sel) && sel.IsNumber() && static_cast<int>(sel.GetNumber()) == ours))) {
 				g_partyOpen = true;
 				g_partyFocus = 0;
 			}
