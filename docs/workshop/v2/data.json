@@ -124,9 +124,9 @@
    "sys": "movement",
    "t": "Slide (superseded)",
    "st": "done",
-   "what": "Crouch while sprinting slides you; a jump out of it keeps the speed.",
-   "how": "Sprint for two or three seconds, then crouch. Then slide again and jump while sliding. Stand still and crouch once, then stand.",
-   "look": "A slide every time from a sprint; after it you stand up and the sneak eye goes away. Crouching from a stand still sneaks normally.",
+   "what": "Removed (Dec 2, your pick): see \"The slide removed\".",
+   "how": "",
+   "look": "",
    "note": "Rebuilt as our own below: \"Our own BO3 movement\".",
    "since": "f88dc6b",
    "old": "Remade as \"Our own BO3 movement\" (9296830)."
@@ -1582,7 +1582,7 @@
    "sys": "loading",
    "t": "Character creator: Sliders and Camera only",
    "st": "ready",
-   "what": "Your note: the triggers still opened the hidden Presets and Sculpt (face-morphing) modes. They are taken out of RaceMenu's list of modes, so LT / RT step only between the sliders and the camera.",
+   "what": "Your test: LT / RT step only between the sliders and the camera - that part passed; the fighting stance at first open is its own fix (\"The creator: no fighting stance\").",
    "how": "New character: press LT / RT a few times.",
    "look": "Only the sliders and the camera.",
    "note": "Your note (Nov 28): \"when I hit R2 or left 2 ... it still brings up the hidden tabs ... I only want to keep the camera position tab\".",
@@ -1624,11 +1624,11 @@
   {
    "id": "mv_bo3",
    "sys": "movement",
-   "t": "Our own BO3 movement: slide, land sliding, slide-jump-slide",
-   "st": "ready",
-   "what": "Your note: \"our own combat and movement ... bo3 movement. Fluid smooth sliding with the ability to land sliding and jump to keep momentum\". Ours, on top of the movement mods (back Dec 2): the slide from a sprint, landing into it, the slide-jump keeping the speed.",
-   "how": "Sprint, crouch (C / the stick); sprint-jump and press crouch in the air; slide, jump, crouch as you land, again. In both views.",
-   "look": "A slide from the sprint and from every landing; the speed kept through the chain; in third person the slide pose, not a sneak walk.",
+   "t": "Our own BO3 movement (the slide removed)",
+   "st": "done",
+   "what": "The slide, landing into it and the slide-jump are removed (Dec 2, your pick). Sprinting any way (first person) stays; the dodge, lock-on and camera are the movement mods'.",
+   "how": "",
+   "look": "",
    "note": "Your test of f922230 (clip 1): no slide - the crouch never reached us. With True Directional Movement and Better Jumping out, nothing else reads it first; SkyParkour (kept) still does, and the slide is also seen from the crouch itself.",
    "since": "9296830"
   },
@@ -2555,7 +2555,7 @@
    "sys": "start",
    "t": "The settings that switch the new things on",
    "st": "ready",
-   "what": "Mod Configuration > The Curse of Alduin: Effects > Limbs on Full (the default) so arms and legs come off and the legless crawl; Blood on. Nothing else to change.",
+   "what": "Your test: Mod Configuration showed Skyrim's journal (the clip) - now straight to our settings (\"Mod Configuration straight to our settings\", built in 78d4d78). Inside: The Curse of Alduin > Effects > Limbs Full; Blood on.",
    "how": "Open the Mod Configuration menu once at the start.",
    "look": "Limbs: Full; Blood: on.",
    "note": "",
@@ -2654,7 +2654,7 @@
    "sys": "world",
    "t": "Frame rate unlimited in play, 120 in the menus",
    "st": "building",
-   "what": "Your test: 60 fps (140 before) on your 165 Hz monitor. A line every 10 s in the log now shows the frame rate, what our HUD costs and the cap, to find what holds it; the aim is no cap in play and 120 at the main menu.",
+   "what": "Your test: a flat 58-59 the whole session, menus and play, on the laptop's own screen (2560x1600, 240 Hz, plugged in). Ours costs about 0.3 ms a frame; our cap is 165 and VSync is off, and Community Shaders' own limiter is off - a flat 59 that never moves is a 60 cap from outside the game. To check: the NVIDIA App > Graphics > Global settings > Max Frame Rate (off), the laptop maker's app (performance / turbo mode, not silent / eco), and Windows > Display > the laptop screen at 240 Hz.",
    "how": "",
    "look": "",
    "note": "\"It was running at 60 FPS\"",
@@ -2791,6 +2791,105 @@
    "look": "Only those eleven ever come up, Legendary rarely; never the Sweetroll or the Egg Sac.",
    "note": "\"update the tablet lineup with my finalized workshop selections\"",
    "since": "aef0c22"
+  },
+  {
+   "id": "ui_itemsctl",
+   "sys": "hud",
+   "t": "Our Inventory and Magic on a controller",
+   "st": "built",
+   "what": "Your clips: on a controller Skyrim's (SkyUI's) inventory and magic lists showed, ours only after the mouse moved - \"my UI is fighting Skyrim's UI\". With no cursor up, the frame was given up before ours were drawn. They are drawn on their own now, keys or pad. Built in 78d4d78.",
+   "how": "On the controller: Tab ring > ITEMS, then MAGIC; then the same with the keyboard.",
+   "look": "Our INVENTORY / MAGIC lists and card at once, Skyrim's never showing first.",
+   "note": "\"it still looks like my UI is fightning skyrims UI\"",
+   "since": "78d4d78"
+  },
+  {
+   "id": "ui_mcmdirect",
+   "sys": "hud",
+   "t": "Mod Configuration straight to our settings",
+   "st": "built",
+   "what": "Your pick: Mod Configuration used to hand you Skyrim's whole journal (Quests, General Stats, Settings, Controls, Help). Now its pages stay hidden, SkyUI's settings page opens straight away with ours on it, and backing out of it brings our menu back. Built in 78d4d78.",
+   "how": "Esc > SYSTEM > MOD CONFIGURATION; pick The Curse of Alduin, change something, back out with B / Esc twice.",
+   "look": "Only SkyUI's settings page, then our SYSTEM page again - never Skyrim's journal.",
+   "note": "your Mod Configuration test (failed: the clip)",
+   "since": "78d4d78"
+  },
+  {
+   "id": "ui_tabsigns",
+   "sys": "hud",
+   "t": "The Tab ring's animated signs",
+   "st": "built",
+   "what": "From your log: the four animated signs (Skills, Magic, Items, Map) never loaded - a mistake in their file paths - so the plain stand-ins were drawn. Fixed in 78d4d78.",
+   "how": "Open the Tab ring.",
+   "look": "Each medallion's sign moving: the bars rising, the arcane circle turning, the pack swaying, the map's route drawing.",
+   "note": "",
+   "since": "78d4d78"
+  },
+  {
+   "id": "mv_noslide",
+   "sys": "movement",
+   "t": "The slide removed",
+   "st": "built",
+   "what": "Your pick (Dec 2): \"remove our sliding animation, it looks broken\" - removed completely: crouching in a sprint just crouches, no slide pose or sounds, no landing into a slide, no slide-jump. Its Mod Configuration switch is gone. Built in 78d4d78.",
+   "how": "Sprint and crouch; jump and crouch as you land.",
+   "look": "Skyrim's own crouch; no slide.",
+   "note": "\"I need you to remove our sliding animation also it looks broken\"",
+   "since": "78d4d78"
+  },
+  {
+   "id": "pt_nobody",
+   "sys": "nights",
+   "t": "The night stuck: the dead without bodies",
+   "st": "building",
+   "what": "Your test (23:06): the night kept raising the dead 2,000-4,000 away, Skyrim never gave them bodies, so none reached you and they were replaced again and again until you skipped the night. Before it, some stood still far off, \"in combat\" with you but not walking. Being found (with the full review): what stops Skyrim loading their bodies mid-night, and the night never spinning on it.",
+   "how": "",
+   "look": "",
+   "note": "\"it got stuck and enemies werent spawning anymore mid night\"",
+   "since": "78d4d78"
+  },
+  {
+   "id": "cc_stance",
+   "sys": "loading",
+   "t": "The creator: no fighting stance",
+   "st": "building",
+   "what": "Your test: as the creator first opens you stand with your fists up until you change race.",
+   "how": "",
+   "look": "",
+   "note": "your Character creator test (failed)",
+   "since": "78d4d78"
+  },
+  {
+   "id": "ss_purple",
+   "sys": "armour",
+   "t": "The Spellsword set's purple patches",
+   "st": "building",
+   "what": "Your clips: in third person the Spellsword set wears heavy purple-black patches - not your pick (your answer). Being found and fixed.",
+   "how": "",
+   "look": "",
+   "note": "\"No, that's wrong\"",
+   "since": "78d4d78"
+  },
+  {
+   "id": "ss_newset",
+   "sys": "armour",
+   "t": "A new Spellsword armour set",
+   "st": "building",
+   "what": "Your ask: the trousers (another author's robe) cut through the body. Four full sets to choose from in the workshop, from light leather-and-steel to battlemage plate, built from Skyrim's own armour only (they fit every body and can go on Nexus), each shown on a real player model.",
+   "how": "",
+   "look": "",
+   "note": "\"the spellsword pants are cutting through the player model can we give spellsword a new armor set for me to choose from?\"",
+   "since": "78d4d78"
+  },
+  {
+   "id": "ui_ownscreens",
+   "sys": "hud",
+   "t": "Skills and Map in our style",
+   "st": "building",
+   "what": "Your pick: the Skills and the Map designed in the workshop's In-game UI tab first, then built. (The Inventory and Magic are ours already - see \"Our Inventory and Magic on a controller\".)",
+   "how": "",
+   "look": "",
+   "note": "\"Yes, design them in the workshop first\"",
+   "since": "78d4d78"
   }
  ],
  "decisions": [],
@@ -3890,22 +3989,51 @@
    "pick": "Eleven roll: Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine, Eclipse (kept); Voice of the Mountain, Soulrender, Grasp of Apocrypha (Legendary, in your picked looks), Chaurus Fang, Mace of the Bound, Giant's Toe Club (added). The Sweetroll of the Damned and the Frostbite Egg Sac: No. Odds 60 / 30 / 10, the Storm roll.",
    "where": "doc",
    "done": "In the game in aef0c22: the Sweetroll and the Egg Sac out of the pool (kept as forms so old saves load). Completed."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "movement",
+   "q": "The slide",
+   "pick": "Removed completely",
+   "where": "chat",
+   "done": "In 78d4d78."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "hud",
+   "q": "Mod Configuration",
+   "pick": "Straight to our settings; back returns to our menu",
+   "where": "chat",
+   "done": "In 78d4d78."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "hud",
+   "q": "Map, Inventory, Magic, Skills in our style",
+   "pick": "Design them in the workshop first",
+   "where": "chat",
+   "done": "Inventory and Magic were ours already (hidden on a controller - fixed); Skills and Map to the In-game UI tab."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "armour",
+   "q": "A new Spellsword set",
+   "pick": "Four styles, from Skyrim's own armour only",
+   "where": "chat",
+   "done": "Being made for the Weapons tab."
   }
  ],
  "latest": {
-  "build": "bf13ab1",
-  "when": "Dec 2, night",
-  "title": "Ready for your playtest: saves fixed, the blessing, one QUIT, the altar by left stick, and the movement and moveset mods",
+  "build": "78d4d78",
+  "when": "Dec 2, late night",
+  "title": "From your night test: our menus on a controller, Mod Configuration straight to ours, the slide out",
   "changes": [
-   "Saves no longer crash as they load; your Checkpoint and Dawn saves are repaired as copies (\"(repaired)\") in your Saves folder.",
-   "A brew is the altar's blessing - no bottle, no drink.",
-   "The pause menu's SYSTEM: one centred QUIT that asks main menu or desktop. The world map: only Skyrim's slab icon for the Tablet.",
-   "The Echo Altar's menu moves with the left stick.",
-   "The main menu buttons open what they say; the menu's embers are heard.",
-   "Back: True Directional Movement (lock-on on the right stick), TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul.",
-   "New: BFCO with the Elden Rim moveset collection and Mixed Scythe (our class scythe too), with SCAR, and SmoothCam. Nemesis run with BFCO in MCO's place.",
-   "Out: our own bow-jump animation test.",
-   "Still being built from your last test: the frame rate, sounds off their moment, our menus showing late, the Carian wand, real particle trails, waiting for the night, the trials' look, light-source ideas, the full review."
+   "Our Inventory and Magic now show on a controller at once (Skyrim's showed until you moved the mouse).",
+   "Mod Configuration opens straight to our settings; backing out returns to our menu.",
+   "The Tab ring's animated signs load (a path mistake kept them plain).",
+   "The slide is removed completely.",
+   "Built, not on your PC yet: these, and the Tablet lineup (aef0c22).",
+   "Being built: the night that got stuck (the dead without bodies), the creator's fighting stance, the Spellsword's purple patches, four new Spellsword sets, Skills and Map designs, and everything still open from earlier today."
   ]
  },
  "waiting": [
@@ -3918,6 +4046,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "78d4d78",
+   "when": "2026-12-02 23:31",
+   "what": "His Dec 2 night test: our Inventory and Magic on a controller, Mod Configuration straight to our settings, the Tab ring's signs, the slide removed"
+  },
   {
    "sha": "aef0c22",
    "when": "2026-12-02 22:48",
@@ -8448,6 +8581,20 @@
      "note": "I should be able to navigate the UI for the echo alter using my left stick on my controller.",
      "choice": "",
      "done": "Built in bf13ab1: the left stick moves the altar's focus like the D-pad; it no longer walks you off while the menu is open."
+    },
+    {
+     "when": "2026-12-02 23:16",
+     "where": "chat",
+     "note": "My game got stuck: enemies stopped spawning mid-night. Analyse my clips and ask questions. My UI still fights Skyrim's pop-ups and sometimes Skyrim's takes over. The Spellsword pants cut through the player model - a new armour set to choose from. What else did I ask for today (the full back-end audit, the trials remade in a workshop tab)? I filled in tests in the workshop.",
+     "choice": "The slide removed completely; Mod Configuration straight to ours; laptop screen, plugged in; Skills/Map designed in the workshop first; four Spellsword styles from Skyrim's own armour; the purple pattern is wrong",
+     "done": "In 78d4d78: our menus on a controller, Mod Configuration, the Tab signs, the slide out. Being built: the stuck night, the creator stance, the purple patches, the Spellsword sets, Skills and Map."
+    },
+    {
+     "when": "2026-12-02 23:17",
+     "where": "chat",
+     "note": "Remove our sliding animation, it looks broken. The clips: C:\\Users\\noahg\\Videos\\NVIDIA\\The Elder Scrolls V  Skyrim Special Edition",
+     "choice": "Removed completely",
+     "done": "In 78d4d78."
     }
    ]
   },
@@ -23249,7 +23396,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "aef0c22",
+ "checked": "78d4d78",
  "tablooks": {
   "fushammer": [
    {
@@ -46920,7 +47067,7 @@
   ]
  },
  "modnow": {
-  "updated": "Dec 2 2026 (bf13ab1 on your PC: the altar with the left stick; BFCO movesets and SmoothCam installed)",
+  "updated": "Dec 2 2026 (bf13ab1 on your PC; 78d4d78 built: our menus on a controller, Mod Configuration, the slide out)",
   "about": "Everything the mod is, as built - kept in the repo (docs/workshop/modnow.json) and updated with every build. The workshop's \"The mod now\" tab is drawn from it.",
   "sections": [
    [
@@ -46931,7 +47078,7 @@
      "<b>The dead</b> (Nov 26, your keep/remove marks): Mihail's zombies (walkers, headless, dread, deranged runners), our six Thriceborn, Rag Draugr and Restless Rag Draugr, Rotten and Bloody Skeletons, the Feral Death Hound, the Hulking Draugr, Ash Spawn and Immolators, the Frost Brute, the Hunger, the Ogrim and the Winged Twilight. Bosses: Grimmvar (a Vile dragon, every 10th night), the Hunting Ground King (from 10), Gehenoth (from 15), Grahzah (a level-4 Necro dragon, from 20). Mini-bosses: the Giant Brute Berserker, Minotaur Lord, Ogrim Lord and a Plague Dragon. 99 others taken out.",
      "<b>Dragons</b> are half size and fly as Skyrim flies them; a dragon boss's breath and the dead it calls land on the ground near you. The three word-dragons: Sanguine (flesh), Aether (time), Otherworld (undoing); the Echo of Alduin a level-7 Dark dragon.",
      "<b>Bosses</b>: night 5 one of your kept mini-bosses at random (Giant Brute, Minotaur Lord, Ogrim Lord, Plague Dragon), the Hunting Ground King from 10, Gehenoth from 15, Grahzah from 20. No noise hunter (off since Nov 17).",
-     "<b>Movement</b> (Dec 2, your pick after your test: the movement mods are back - True Directional Movement with lock-on on the right stick, Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting; the movesets from BFCO with the Elden Rim collection and Mixed Scythe (our class scythe too), with SCAR, in place of our own; SmoothCam on the camera). Ours on top: sprint in any direction in first person (casting or with a bow drawn too); the sprint winds up (180 ms) and widens the view 7 degrees; the slide (sprint + crouch) tilts the view 3 degrees; crouch on the way down and you land sliding; jump out of a slide and the speed carries. Every swing leaves a short trail of light in your weapon's colour; the night's last kill plays two seconds at a fifth, the view drawn in.",
+     "<b>Movement</b> (Dec 2, your pick after your test: the movement mods are back - True Directional Movement with lock-on on the right stick, Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting; the movesets from BFCO with the Elden Rim collection and Mixed Scythe (our class scythe too), with SCAR, in place of our own; SmoothCam on the camera). Ours on top: sprint in any direction in first person (casting or with a bow drawn too); the sprint winds up (180 ms) and widens the view 7 degrees. The slide is removed (Dec 2, your pick). Every swing leaves a short trail of light in your weapon's colour; the night's last kill plays two seconds at a fifth, the view drawn in.",
      "<b>The ability ladder</b>: the class weapons' Tier I light ability, Tier II heavy, Tier III ultimate from a 25-kill meter (Aetherial Host, Starfall, Soul Harvest, Spell Lance); each Ascend +15% damage, +10% size.",
      "<b>On screen</b>: the night counter a plain number top left with the quests under it; the essence bottom left; the held weapon's card bottom right; the ultimate's meter above the perks; no banners or hints; a 10 s countdown before a night only.",
      "<b>Loading screens</b>: 123 of the Load Screen Compendium's that fit the Curse, at random; our own Curse of Alduin screen when a saved game loads from the main menu. <b>Sounds</b>: your Sounds tab (Dec 2): only the takes you marked Use, cut, looped and levelled as you heard them; your own main menu theme (Broken Clock, 0:18 to 1:30, looping).",

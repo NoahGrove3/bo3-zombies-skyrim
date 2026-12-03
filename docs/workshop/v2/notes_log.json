@@ -37,6 +37,20 @@
     "note": "I should be able to navigate the UI for the echo alter using my left stick on my controller.",
     "choice": "",
     "done": "Built in bf13ab1: the left stick moves the altar's focus like the D-pad; it no longer walks you off while the menu is open."
+   },
+   {
+    "when": "2026-12-02 23:16",
+    "where": "chat",
+    "note": "My game got stuck: enemies stopped spawning mid-night. Analyse my clips and ask questions. My UI still fights Skyrim's pop-ups and sometimes Skyrim's takes over. The Spellsword pants cut through the player model - a new armour set to choose from. What else did I ask for today (the full back-end audit, the trials remade in a workshop tab)? I filled in tests in the workshop.",
+    "choice": "The slide removed completely; Mod Configuration straight to ours; laptop screen, plugged in; Skills/Map designed in the workshop first; four Spellsword styles from Skyrim's own armour; the purple pattern is wrong",
+    "done": "In 78d4d78: our menus on a controller, Mod Configuration, the Tab signs, the slide out. Being built: the stuck night, the creator stance, the purple patches, the Spellsword sets, Skills and Map."
+   },
+   {
+    "when": "2026-12-02 23:17",
+    "where": "chat",
+    "note": "Remove our sliding animation, it looks broken. The clips: C:\\Users\\noahg\\Videos\\NVIDIA\\The Elder Scrolls V  Skyrim Special Edition",
+    "choice": "Removed completely",
+    "done": "In 78d4d78."
    }
   ]
  },

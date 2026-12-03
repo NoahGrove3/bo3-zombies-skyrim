@@ -2204,6 +2204,42 @@ F('tb_final', 'tablet', 'The Tablet lineup: your final picks', 'built', 'Your fi
 SYSTEMS_CHECKED = 'aef0c22'   # (the only change since bf13ab1: the Tablet's pool)
 U('tb_lineup', st='done', what='Done: your final lineup is "The Tablet lineup: your final picks" (Dec 2).', how='', look='')
 
+# ---- Dec 2, night: his playtest of bf13ab1 (11 clips, the log, his marks) - fixed in 78d4d78; the rest asked about and being built
+NB25 = '78d4d78'
+SYSTEMS_CHECKED = NB25
+F('ui_itemsctl', 'hud', 'Our Inventory and Magic on a controller', 'built', 'Your clips: on a controller Skyrim\'s (SkyUI\'s) inventory and magic lists showed, ours only after the mouse moved - "my UI is fighting Skyrim\'s UI". With no cursor up, the frame was given up before ours were drawn. They are drawn on their own now, keys or pad. Built in 78d4d78.',
+  how='On the controller: Tab ring > ITEMS, then MAGIC; then the same with the keyboard.', look='Our INVENTORY / MAGIC lists and card at once, Skyrim\'s never showing first.', note='"it still looks like my UI is fightning skyrims UI"', since=NB25)
+F('ui_mcmdirect', 'hud', 'Mod Configuration straight to our settings', 'built', 'Your pick: Mod Configuration used to hand you Skyrim\'s whole journal (Quests, General Stats, Settings, Controls, Help). Now its pages stay hidden, SkyUI\'s settings page opens straight away with ours on it, and backing out of it brings our menu back. Built in 78d4d78.',
+  how='Esc > SYSTEM > MOD CONFIGURATION; pick The Curse of Alduin, change something, back out with B / Esc twice.', look='Only SkyUI\'s settings page, then our SYSTEM page again - never Skyrim\'s journal.', note='your Mod Configuration test (failed: the clip)', since=NB25)
+F('ui_tabsigns', 'hud', 'The Tab ring\'s animated signs', 'built', 'From your log: the four animated signs (Skills, Magic, Items, Map) never loaded - a mistake in their file paths - so the plain stand-ins were drawn. Fixed in 78d4d78.',
+  how='Open the Tab ring.', look='Each medallion\'s sign moving: the bars rising, the arcane circle turning, the pack swaying, the map\'s route drawing.', since=NB25)
+F('mv_noslide', 'movement', 'The slide removed', 'built', 'Your pick (Dec 2): "remove our sliding animation, it looks broken" - removed completely: crouching in a sprint just crouches, no slide pose or sounds, no landing into a slide, no slide-jump. Its Mod Configuration switch is gone. Built in 78d4d78.',
+  how='Sprint and crouch; jump and crouch as you land.', look='Skyrim\'s own crouch; no slide.', note='"I need you to remove our sliding animation also it looks broken"', since=NB25)
+F('pt_nobody', 'nights', 'The night stuck: the dead without bodies', 'building', 'Your test (23:06): the night kept raising the dead 2,000-4,000 away, Skyrim never gave them bodies, so none reached you and they were replaced again and again until you skipped the night. Before it, some stood still far off, "in combat" with you but not walking. Being found (with the full review): what stops Skyrim loading their bodies mid-night, and the night never spinning on it.', note='"it got stuck and enemies werent spawning anymore mid night"', since=NB25)
+F('cc_stance', 'loading', 'The creator: no fighting stance', 'building', 'Your test: as the creator first opens you stand with your fists up until you change race.', note='your Character creator test (failed)', since=NB25)
+F('ss_purple', 'armour', 'The Spellsword set\'s purple patches', 'building', 'Your clips: in third person the Spellsword set wears heavy purple-black patches - not your pick (your answer). Being found and fixed.', note='"No, that\'s wrong"', since=NB25)
+F('ss_newset', 'armour', 'A new Spellsword armour set', 'building', 'Your ask: the trousers (another author\'s robe) cut through the body. Four full sets to choose from in the workshop, from light leather-and-steel to battlemage plate, built from Skyrim\'s own armour only (they fit every body and can go on Nexus), each shown on a real player model.', note='"the spellsword pants are cutting through the player model can we give spellsword a new armor set for me to choose from?"', since=NB25)
+F('ui_ownscreens', 'hud', 'Skills and Map in our style', 'building', 'Your pick: the Skills and the Map designed in the workshop\'s In-game UI tab first, then built. (The Inventory and Magic are ours already - see "Our Inventory and Magic on a controller".)', note='"Yes, design them in the workshop first"', since=NB25)
+U('mv_slide', st='done', what='Removed (Dec 2, your pick): see "The slide removed".', how='', look='')
+U('mv_bo3', st='done', t='Our own BO3 movement (the slide removed)', what='The slide, landing into it and the slide-jump are removed (Dec 2, your pick). Sprinting any way (first person) stays; the dodge, lock-on and camera are the movement mods\'.', how='', look='')
+U('pt_fps', what='Your test: a flat 58-59 the whole session, menus and play, on the laptop\'s own screen (2560x1600, 240 Hz, plugged in). Ours costs about 0.3 ms a frame; our cap is 165 and VSync is off, and Community Shaders\' own limiter is off - a flat 59 that never moves is a 60 cap from outside the game. To check: the NVIDIA App > Graphics > Global settings > Max Frame Rate (off), the laptop maker\'s app (performance / turbo mode, not silent / eco), and Windows > Display > the laptop screen at 240 Hz.')
+U('cc_modes', what='Your test: LT / RT step only between the sliders and the camera - that part passed; the fighting stance at first open is its own fix ("The creator: no fighting stance").')
+U('st_mcm', what='Your test: Mod Configuration showed Skyrim\'s journal (the clip) - now straight to our settings ("Mod Configuration straight to our settings", built in 78d4d78). Inside: The Curse of Alduin > Effects > Limbs Full; Blood on.')
+DECIDED += [
+    dict(when='2026-12-02', sys='movement', q='The slide', pick='Removed completely', where='chat', done='In 78d4d78.'),
+    dict(when='2026-12-02', sys='hud', q='Mod Configuration', pick='Straight to our settings; back returns to our menu', where='chat', done='In 78d4d78.'),
+    dict(when='2026-12-02', sys='hud', q='Map, Inventory, Magic, Skills in our style', pick='Design them in the workshop first', where='chat', done='Inventory and Magic were ours already (hidden on a controller - fixed); Skills and Map to the In-game UI tab.'),
+    dict(when='2026-12-02', sys='armour', q='A new Spellsword set', pick='Four styles, from Skyrim\'s own armour only', where='chat', done='Being made for the Weapons tab.'),
+]
+LATEST = dict(build=NB25, when='Dec 2, late night', title='From your night test: our menus on a controller, Mod Configuration straight to ours, the slide out', changes=[
+    'Our Inventory and Magic now show on a controller at once (Skyrim\'s showed until you moved the mouse).',
+    'Mod Configuration opens straight to our settings; backing out returns to our menu.',
+    'The Tab ring\'s animated signs load (a path mistake kept them plain).',
+    'The slide is removed completely.',
+    'Built, not on your PC yet: these, and the Tablet lineup (aef0c22).',
+    'Being built: the night that got stuck (the dead without bodies), the creator\'s fighting stance, the Spellsword\'s purple patches, four new Spellsword sets, Skills and Map designs, and everything still open from earlier today.',
+])
+
 def main():
     class_looks()
     wonder_looks()
