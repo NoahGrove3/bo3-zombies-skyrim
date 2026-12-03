@@ -2304,6 +2304,16 @@ F('wfx_trails', 'classes', 'Weapon trails: particles left behind the swing', 'bu
 U('pt_trails', what='Begun (Dec 3): the Summoner\'s quarterstaff and the Alchemist\'s scythe leave particle trails ("Weapon trails", built). Next: the Spellbound Rapier, the wand, the Dragon Slayer and the Tablet\'s Legendary weapons, then the armour auras - motes shed off the set that lag behind you as you move.', since=NB27)
 LATEST['changes'].insert(-1, 'Trails begun: the Summoner\'s quarterstaff and the Alchemist\'s scythe leave a sharp streak of particles behind each swing (1f944f7).')
 
+# (Dec 3, 00:45) "keep going through everything else that needs to be built"
+NB28 = 'dacdfff'
+SYSTEMS_CHECKED = NB28
+U('wfx_trails', t='Trails: the weapons\' and the armour aura\'s', what='Your trails ask: the Summoner\'s quarterstaff and the Alchemist\'s scythe (Tier I up) shed particles born on the weapon in the world, so a swing leaves a sharp streak behind it (1f944f7); the Carian Wand does the same from Tier I (dacdfff); and with any class\'s armour aura from Tier I, small motes shed off you stay where they were born and drift up, so they stream behind you as you move, jump or turn - in third person only, so they never cloud your first-person view (dacdfff). The looks on the weapons and the aura\'s art are unchanged.',
+  how='Each class at Tier I or higher, third person: swing, run, jump, turn quickly.', look='A crisp streak behind each swing; motes trailing behind you as you move and settling round you when you stop.', since=NB28)
+U('pt_trails', st='built', what='Built as "Trails: the weapons\' and the armour aura\'s". Not on the Spellbound Rapier or the Dragon Slayer (their looks were taken off at your notes - "the static red effect", "only the engravings") nor the Tablet\'s weapons: say if you want trails on them too.', since=NB28)
+U('pt_review', what='Second pass (Dec 3): six old models nothing uses any more (the old Frostbinder, Wolf Crown, Barrowhorn, Fang and Gravecaller wonders) moved to Data\\_to_delete\\coa_old_wonder_models on your PC - the only models with textures missing. Your logs\' warnings read: when you closed the game at 23:08 its main thread had been frozen 12 s inside HDT-SMP (the physics for hair and capes), and the night\'s bodies had stopped loading 2 minutes before - the same loader; HDT-SMP is the first suspect for the stuck night, watched by the new stall log. Earlier: the first pass (three effect shaders that never showed, fixed; the trousers\' textures; all 948 sounds there; Minemiz Archery out of the repository). Still to go: every system against the Systems tab.', since=NB28)
+LATEST['changes'][-1] = 'Still to do: the last part of the full review (every system against the Systems tab), and your picks.'
+LATEST['changes'][-2] = 'Trails: the Summoner\'s quarterstaff, the Alchemist\'s scythe and the Carian Wand leave a sharp streak of particles behind each swing; with your armour\'s aura, motes trail behind you as you move (third person).'
+
 def main():
     class_looks()
     wonder_looks()
