@@ -1,6 +1,6 @@
 [
  {
-  "build": "Your playtest of e1e8cdd, Dec 2 evening (first fixes in 9526eb9 and 418fdf7)",
+  "build": "Your playtest of e1e8cdd, Dec 2 evening (first fixes in 9526eb9, 418fdf7 and bf13ab1)",
   "date": "2026-12-02",
   "notes": [
    {
@@ -30,6 +30,13 @@
     "note": "The first PR save works, Checkpoint and Dawn won't load. Remove the old Tablet of Mysteries map icon. One centred quit button that asks main menu or desktop.",
     "choice": "",
     "done": "In 418fdf7: the save guard, the two saves repaired as copies, the old icon gone, one QUIT."
+   },
+   {
+    "when": "2026-12-02 19:44",
+    "where": "chat",
+    "note": "I should be able to navigate the UI for the echo alter using my left stick on my controller.",
+    "choice": "",
+    "done": "Built in bf13ab1: the left stick moves the altar's focus like the D-pad; it no longer walks you off while the menu is open."
    }
   ]
  },

@@ -2152,6 +2152,10 @@ INSTALLS[NB24] = '2026-12-02 19:45'
 U('pt_movemods', st='ready', what='Your pick: all the movement ones back - True Directional Movement (lock-on on the right stick), Animation Motion Revolution, Better Jumping, TK Dodge (and its sound), Dynamic Animation Casting - and Skyrim Souls RE and Tween Menu Overhaul for the menus. Put back from Data\\_to_delete and switched on in your load order (Dec 2). SmoothCam was never in your game - it needs downloading, with the moveset mods.',
   how='In third person with a weapon out: click the right stick on one of the dead; dodge (TK Dodge\'s key); jump; cast while walking. Open the inventory and the Tween menu mid-night.', look='The lock-on marker and the camera holding on it; the dodge roll; the jump; the world still moving behind the menus.')
 
+SYSTEMS_CHECKED = 'bf13ab1'
+F('al_stick', 'altars', 'The Echo Altar with the left stick', 'building', "Your ask (Dec 2): the altar's menu moved with the left stick as well as the D-pad - a push moves one row (left / right across, as the D-pad), held it repeats; while the menu is open the stick moves the menu and no longer walks you off the altar (B leaves). Built in bf13ab1 - it goes on your PC with the next install.",
+  how='At an Echo Altar on a controller: push the left stick up and down through the rows, hold it, push left / right on a brew; B to leave.', look='The focus following the stick one row a push, repeating when held; you stay on the altar.', note='"I should be able to navigate the UI for the echo alter using my left stick on my controller"', since='bf13ab1')
+
 def main():
     class_looks()
     wonder_looks()
