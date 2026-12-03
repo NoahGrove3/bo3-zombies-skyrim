@@ -2416,6 +2416,13 @@ LATEST = dict(build=NB31, when='Dec 3, midday', title='Your picks built: the cro
     'Kept: the Dragonborn Cloak (your pick).',
 ])
 
+# (Dec 3, 12:00) installed on his PC (the game closed)
+INSTALLED['sha'] = NB31
+INSTALLED['date'] = '2026-12-03'
+INSTALLED['label'] = 'Your picks: the ember-dot crosshair, the Spellsword in Skyrim\'s Elven armour, the carved rune ring and the floating rune seal, Skills A and Map B; with the wand\'s spells, the trials\' 1,000 pay and the bonus puzzles off (9e17257)'
+INSTALLED['extra'] = '105 files changed: the game\'s DLL, the plugin, the Spellsword set\'s models and textures, the trial ring and seal (the old ones in Data\\_to_delete\\before_69e6fdd). The old set\'s Draugr and Black Mage textures moved to Data\\_to_delete\\coa_old_spellsword_textures.'
+INSTALLS[NB31] = '2026-12-03 12:15'
+
 def main():
     class_looks()
     wonder_looks()
