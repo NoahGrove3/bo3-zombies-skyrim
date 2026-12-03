@@ -2382,5 +2382,18 @@
     "done": "Skyrim's hidden list kept in step with our choice every frame again; Credits and Creations let through; the black band built."
    }
   ]
+ },
+ {
+  "build": "Your note of Dec 3, 18:58 - built as 4efe1a5",
+  "date": "2026-12-03",
+  "notes": [
+   {
+    "when": "2026-12-03 18:58",
+    "where": "chat",
+    "note": "I just went back in and I opened the co-op party tab from the main menu and then tried the other tabs and it still opens the co-op party tab only.",
+    "choice": "",
+    "done": "A click also counted as Skyrim's accept on its hidden list, still on CO-OP PARTY; with our menu up only its own CO-OP PARTY word opens the party now."
+   }
+  ]
  }
 ]

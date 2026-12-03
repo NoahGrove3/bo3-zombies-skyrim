@@ -2972,12 +2972,12 @@
    "id": "mm_clicks",
    "sys": "menu",
    "t": "Main menu: one click, the party only when picked",
-   "st": "ready",
-   "what": "From your clip and the log (Dec 3, 18:27): since the launch-crash fix our menu told Skyrim's hidden list its choice only when ours changed - but that list moves its own choice under the mouse. So after the Load page a word took two clicks, and after the party every click opened the party. It is set back to ours on every frame again (past the menu's first second and a half, where the crash was). In adccc8a.",
+   "st": "built",
+   "what": "From your clip and the log (Dec 3, 18:27): after the Load page a word took two clicks - Skyrim's hidden list moves its own choice under the mouse, and since the launch-crash fix ours no longer set it back every frame; now it does again (past the menu's first 1.5 s). Your test at 18:57: the party still opened from every word - the log showed every press as CO-OP PARTY on Skyrim's list, none of ours. A click is also Skyrim's accept, read before our menu moved Skyrim's list to the word clicked, so the party opened and our menu never got the click. Now, with our menu up, only its own CO-OP PARTY word opens the party. In adccc8a and 4efe1a5.",
    "how": "Open Load and back out, then click another word; open the party, back out, click other words.",
    "look": "Every word does what it says on one click; the party opens only from CO-OP PARTY.",
    "note": "\"if I back out and try to click another button, I have to click it twice ... every other menu button I clicked opened the co-op party tab\"",
-   "since": "adccc8a"
+   "since": "4efe1a5"
   },
   {
    "id": "mm_skyrimpages",
@@ -4242,6 +4242,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "4efe1a5",
+   "when": "2026-12-03 18:58",
+   "what": "Main menu: our menu alone opens the party - a click no longer opens it from Skyrim's hidden list"
+  },
   {
    "sha": "adccc8a",
    "when": "2026-12-03 18:32",
@@ -11197,6 +11202,19 @@
      "note": "When I'm navigating through the menu and I click on the load tab and I open that page, if I back out and try to click another button, I have to click it twice for some reason. And the creations and credits tabs in the main menu don't do anything when I click them. And when I opened the co-op party tab and backed out, every other menu button I clicked opened the co-op party tab. I also want to give the menu buttons a black background, a gradient, when hovering over the selected menu button.",
      "choice": "",
      "done": "Skyrim's hidden list kept in step with our choice every frame again; Credits and Creations let through; the black band built."
+    }
+   ]
+  },
+  {
+   "build": "Your note of Dec 3, 18:58 - built as 4efe1a5",
+   "date": "2026-12-03",
+   "notes": [
+    {
+     "when": "2026-12-03 18:58",
+     "where": "chat",
+     "note": "I just went back in and I opened the co-op party tab from the main menu and then tried the other tabs and it still opens the co-op party tab only.",
+     "choice": "",
+     "done": "A click also counted as Skyrim's accept on its hidden list, still on CO-OP PARTY; with our menu up only its own CO-OP PARTY word opens the party now."
     }
    ]
   }
@@ -23037,7 +23055,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "adccc8a",
+ "checked": "4efe1a5",
  "tablooks": {
   "fushammer": [
    {
