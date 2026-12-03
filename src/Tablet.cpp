@@ -1428,7 +1428,7 @@ namespace coa::Tablet
 			}
 		} else if (id == "bound") {   // (Mace of the Bound) hits brand the dead with a violet mark
 			Mark(g_brand, a_target, 8.0f);
-			if (auto* sh = Forms::Ours(gen::kSoulPurple) ? Forms::Ours(gen::kSoulPurple)->As<RE::TESEffectShader>() : nullptr) a_target->ApplyEffectShader(sh, 8.0f);
+			if (auto* sh = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin)   /* (Dec 3: no bound object - Forms::Ours never found it) */) a_target->ApplyEffectShader(sh, 8.0f);
 			Gun::ElemBurst(6, Mid(a_target), 0.35f, 0.0f, 0.5f);
 		} else if (id == "giantclub") {   // (Giant's Toe Club) every hit sends the one struck flying into the sky
 			if (p) {
@@ -1580,7 +1580,7 @@ namespace coa::Tablet
 				Gun::ElemBurst(0, gate + RE::NiPoint3{ 0, 0, 60.0f }, 1.3f, 0.0f, 0.8f);
 				Gun::PurpleFire(gate, 1.1f, 0.0f, 0.8f);
 				Gun::AreaHurt(gate + RE::NiPoint3{ 0, 0, 40.0f }, 350.0f, S * 1.4f, "");
-				auto* sh = Forms::Ours(gen::kSoulPurple) ? Forms::Ours(gen::kSoulPurple)->As<RE::TESEffectShader>() : nullptr;
+				auto* sh = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin)   /* (Dec 3: no bound object - Forms::Ours never found it) */;
 				for (auto* o : Gun::FoesNear(gate, 350.0f)) {
 					Mark(g_brand, o, 8.0f);
 					if (sh) o->ApplyEffectShader(sh, 8.0f);
