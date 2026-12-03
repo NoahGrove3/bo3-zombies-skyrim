@@ -2333,6 +2333,21 @@ U('wfx_trails', what='Your trails ask, every weapon now: the Summoner\'s quarter
 U('cw_moves6', look='The card names the move the game plays at that tier (Summoner: Radiant Strike, Pillar of Dawn, Ancestor\'s Guard; Battle-mage: Glintstone Bolt, then holding fires a bolt every half second - the Arcane Ray is retired at your Dec 2 ask; Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher\'s Edge; Spellsword: Spellthrust, Spell Pillar, Elemental Wake). The Battle-mage\'s card names the Elder Wand.')
 U('pt_review', st='done', what='Done (Dec 3), in three passes. 1) Your stuck night\'s log read line by line: bodies stopped loading for everything at 23:06 - guarded now. 2) Every one of the mod\'s models checked for textures your game lacks (the Spellsword trousers\' two, put back; six old unused models, moved aside); all 948 sound files there; every lookup of our own records checked for the wrong kind (three effect shaders that never showed, fixed); Minemiz Archery\'s files out of the repository. 3) Every setting in Mod Configuration checked against the game\'s code (all read; the old slide switch is still read but does nothing), and every entry here that names something since taken out checked against what the game does now (the Battle-mage\'s card text, the wand, the slide - corrected). The one lead left open: when you closed the game at 23:08 it had been frozen 12 s inside HDT-SMP (hair and cape physics) - the first suspect for the bodies that stopped loading; the new stall log names it if it happens again.', since=NB29)
 
+# (Dec 3, 09:35) 8ae51ed installed
+INSTALLED['sha'] = NB29
+INSTALLED['date'] = '2026-12-03'
+INSTALLED['label'] = 'Trails on every weapon (gold on the Dragon Slayer\'s saber and the Tablet\'s weapons) and the armour aura; the stuck night guarded, the wait-for-night loop, the creator standing, no flash of Skyrim\'s menus, the wand, the Tablet\'s glows'
+INSTALLED['extra'] = 'Only the game\'s DLL changed (the old one in Data\\_to_delete\\before_8ae51ed).'
+INSTALLS[NB29] = '2026-12-03 09:35'
+U('wfx_trails', st='ready')
+LATEST = dict(build=NB29, when='Dec 3, morning', title='Every build finished: trails on every weapon, the review done', changes=[
+    'Trails on every weapon: the Summoner\'s quarterstaff, the Alchemist\'s scythe, the Spellbound Rapier with an element, the Carian Wand - and, in gold, the Dragon Slayer\'s saber and the Tablet\'s weapons; motes trailing behind you with your armour\'s aura (third person).',
+    'The full review done: the last pass checked every Mod Configuration setting against the game and every entry here against what the game does now.',
+    'Still from last night, to test: the stuck night guarded, the wait-for-night loop, the creator standing, no flash of Skyrim\'s menus, the wand held to fire, the Tablet\'s glows.',
+    'Waiting for your picks: a crosshair, the Spellsword\'s set, Skills and Map, the trials, the wand\'s spells, three more lights.',
+    'On your PC now (installed 09:35).',
+])
+
 def main():
     class_looks()
     wonder_looks()

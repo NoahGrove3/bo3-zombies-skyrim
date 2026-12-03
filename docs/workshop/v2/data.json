@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "dacdfff",
+  "sha": "8ae51ed",
   "date": "2026-12-03",
-  "label": "The stuck night guarded, the wait-for-night loop, the creator standing, no flash of Skyrim's menus, the wand held to fire with no solid blue, the Tablet's glows, trails on the weapons and the armour aura",
-  "extra": "Only the game's DLL and the plugin changed (the old ones in Data\\_to_delete\\before_dacdfff). The Spellsword trousers' two textures put back in Data\\textures\\BlackMage; six unused old wonder models moved to Data\\_to_delete\\coa_old_wonder_models."
+  "label": "Trails on every weapon (gold on the Dragon Slayer's saber and the Tablet's weapons) and the armour aura; the stuck night guarded, the wait-for-night loop, the creator standing, no flash of Skyrim's menus, the wand, the Tablet's glows",
+  "extra": "Only the game's DLL changed (the old one in Data\\_to_delete\\before_8ae51ed)."
  },
  "systems": [
   {
@@ -2917,7 +2917,7 @@
    "id": "wfx_trails",
    "sys": "classes",
    "t": "Trails: the weapons' and the armour aura's",
-   "st": "built",
+   "st": "ready",
    "what": "Your trails ask, every weapon now: the Summoner's quarterstaff, the Alchemist's scythe, the Spellbound Rapier with an element in your other hand and the Carian Wand (Tier I up) shed particles born on the weapon in the world, so a swing leaves a sharp streak behind it; the Dragon Slayer's saber (Tier I up) and the Tablet's weapons leave a gold one (8ae51ed); and with any class's armour aura from Tier I, small motes shed off you stream behind as you move, jump or turn - third person only. The looks themselves are unchanged (the bare Spellbound Rapier still wears nothing, as you asked).",
    "how": "Each class at Tier I or higher, and a Tablet weapon: swing fast in first and third person; run, jump and turn in third person.",
    "look": "A crisp streak behind each swing (gold on the Slayer's saber and the Tablet's weapons); motes trailing behind you as you move.",
@@ -4065,20 +4065,15 @@
   }
  ],
  "latest": {
-  "build": "785f91f",
-  "when": "Dec 3, after midnight",
-  "title": "Everything being built: fixed, or ready for your pick - and a crosshair to choose",
+  "build": "8ae51ed",
+  "when": "Dec 3, morning",
+  "title": "Every build finished: trails on every weapon, the review done",
   "changes": [
-   "The stuck night: the dead rise near you first; if Skyrim stops giving bodies, nothing is replaced in a loop and the night carries on (or dawn comes and it counts).",
-   "Waiting for night: the countdown can't restart itself, and a body Skyrim wrongly calls mid-air no longer holds the dead.",
-   "The creator opens with you standing relaxed; Skyrim's menus never flash before ours.",
-   "The Carian Wand: hold fires every half second again; no solid blue at Base; the light at its tip.",
-   "The Spellsword's purple patches: two missing textures put back on your PC.",
-   "The Tablet reel's rarity glow and the Mace of the Bound's mark show (they never did).",
-   "To pick: a crosshair, the Spellsword's new set, Skills and Map, the trials' look, the wand's spells, three more lights.",
-   "Trails: the Summoner's quarterstaff, the Alchemist's scythe and the Carian Wand leave a sharp streak of particles behind each swing; with your armour's aura, motes trail behind you as you move (third person).",
-   "Still to do: the last part of the full review (every system against the Systems tab), and your picks.",
-   "On your PC now (installed 01:10)."
+   "Trails on every weapon: the Summoner's quarterstaff, the Alchemist's scythe, the Spellbound Rapier with an element, the Carian Wand - and, in gold, the Dragon Slayer's saber and the Tablet's weapons; motes trailing behind you with your armour's aura (third person).",
+   "The full review done: the last pass checked every Mod Configuration setting against the game and every entry here against what the game does now.",
+   "Still from last night, to test: the stuck night guarded, the wait-for-night loop, the creator standing, no flash of Skyrim's menus, the wand held to fire, the Tablet's glows.",
+   "Waiting for your picks: a crosshair, the Spellsword's set, Skills and Map, the trials, the wand's spells, three more lights.",
+   "On your PC now (installed 09:35)."
   ]
  },
  "waiting": [
@@ -4885,7 +4880,8 @@
   "418fdf7": "2026-12-02 19:45",
   "bf13ab1": "2026-12-02 20:10",
   "78d4d78": "2026-12-02 23:55",
-  "dacdfff": "2026-12-03 01:10"
+  "dacdfff": "2026-12-03 01:10",
+  "8ae51ed": "2026-12-03 09:35"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
