@@ -2314,6 +2314,17 @@ U('pt_review', what='Second pass (Dec 3): six old models nothing uses any more (
 LATEST['changes'][-1] = 'Still to do: the last part of the full review (every system against the Systems tab), and your picks.'
 LATEST['changes'][-2] = 'Trails: the Summoner\'s quarterstaff, the Alchemist\'s scythe and the Carian Wand leave a sharp streak of particles behind each swing; with your armour\'s aura, motes trail behind you as you move (third person).'
 
+# (Dec 3, 01:10) dacdfff installed - everything since 78d4d78
+INSTALLED['sha'] = NB28
+INSTALLED['date'] = '2026-12-03'
+INSTALLED['label'] = 'The stuck night guarded, the wait-for-night loop, the creator standing, no flash of Skyrim\'s menus, the wand held to fire with no solid blue, the Tablet\'s glows, trails on the weapons and the armour aura'
+INSTALLED['extra'] = 'Only the game\'s DLL and the plugin changed (the old ones in Data\\_to_delete\\before_dacdfff). The Spellsword trousers\' two textures put back in Data\\textures\\BlackMage; six unused old wonder models moved to Data\\_to_delete\\coa_old_wonder_models.'
+INSTALLS[NB28] = '2026-12-03 01:10'
+for _i in ('pt_nobody', 'pt_waitnight', 'cc_stance', 'pt_uiflash', 'pt_wand', 'tb_glow', 'wfx_trails'):
+    U(_i, st='ready')
+U('pt_trails', st='done')   # (its test is "Trails: the weapons\' and the armour aura\'s")
+LATEST['changes'] = [c.replace(' (1f944f7)', '') for c in LATEST['changes']] + ['On your PC now (installed 01:10).']
+
 def main():
     class_looks()
     wonder_looks()

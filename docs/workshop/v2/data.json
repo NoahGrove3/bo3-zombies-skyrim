@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "78d4d78",
-  "date": "2026-12-02",
-  "label": "Our Inventory and Magic on a controller, Mod Configuration straight to ours, the Tab ring's signs, the slide removed, the Tablet lineup to your final picks; with everything since 418fdf7",
-  "extra": "Only the game's DLL and the Mod Configuration page changed."
+  "sha": "dacdfff",
+  "date": "2026-12-03",
+  "label": "The stuck night guarded, the wait-for-night loop, the creator standing, no flash of Skyrim's menus, the wand held to fire with no solid blue, the Tablet's glows, trails on the weapons and the armour aura",
+  "extra": "Only the game's DLL and the plugin changed (the old ones in Data\\_to_delete\\before_dacdfff). The Spellsword trousers' two textures put back in Data\\textures\\BlackMage; six unused old wonder models moved to Data\\_to_delete\\coa_old_wonder_models."
  },
  "systems": [
   {
@@ -2675,7 +2675,7 @@
    "id": "pt_uiflash",
    "sys": "hud",
    "t": "Our menus every time, no Skyrim flash first",
-   "st": "built",
+   "st": "ready",
    "what": "Skyrim's Tab ring, Inventory, Magic and Esc journal are now hidden whole the moment Skyrim opens them, before their first frame is drawn; ours shows each again only once its own parts are out of sight (and if ours can't read the menu, Skyrim's is shown rather than nothing). In the game in 6220179.",
    "how": "Open the Tab ring, Inventory, Magic and Esc quickly, many times, on the pad and the keyboard.",
    "look": "Never a frame of Skyrim's menu before ours.",
@@ -2686,7 +2686,7 @@
    "id": "pt_wand",
    "sys": "classes",
    "t": "The Carian Wand: hold to fire, no solid blue, the tip's light",
-   "st": "built",
+   "st": "ready",
    "what": "Holding attack fires a bolt every 0.5 s again at every tier (a tap fires one; the Arcane Ray hold is retired). The solid blue at Base was Skyrim's default enchantment glow (the wand's cast had no shader of its own) - it wears one that draws nothing now. The tip's light is placed by measuring the wand you hold. In the game in 6220179. Which spell each tier fires is your pick: Weapons > Carian Wand spells.",
    "how": "Destruction, the wand at Base: hold attack, then tap.",
    "look": "No blue over the wand; the light at its very tip; a bolt every half second while held.",
@@ -2697,7 +2697,7 @@
    "id": "pt_trails",
    "sys": "classes",
    "t": "Weapon looks and armour auras as real particles",
-   "st": "built",
+   "st": "done",
    "what": "Built as \"Trails: the weapons' and the armour aura's\". Not on the Spellbound Rapier or the Dragon Slayer (their looks were taken off at your notes - \"the static red effect\", \"only the engravings\") nor the Tablet's weapons: say if you want trails on them too.",
    "how": "",
    "look": "",
@@ -2708,7 +2708,7 @@
    "id": "pt_waitnight",
    "sys": "nights",
    "t": "Waiting for the night",
-   "st": "built",
+   "st": "ready",
    "what": "The likely cause: right after a wait the clock could slip a moment back over dusk, which ended the countdown (a dawn) and began it again the next frame - its sound with it, over and over. And Skyrim can keep calling you \"in mid-air\" after a wait, which held every spawn. Now a slip back over dusk during the countdown is set on dusk again, and \"mid-air\" for more than four seconds with the ground under your feet no longer holds the night; if nothing rises for 15 s the log says why. In the game in 6220179.",
    "how": "Wait until night at the rest screen, then stand still.",
    "look": "The countdown runs once, its sound once, and the dead come.",
@@ -2840,7 +2840,7 @@
    "id": "pt_nobody",
    "sys": "nights",
    "t": "The night stuck: the dead without bodies",
-   "st": "built",
+   "st": "ready",
    "what": "From your log: at 23:06 Skyrim stopped giving new bodies to anyone (the dead, and the Wyrmspine Pike you had just taken), and the night kept replacing the bodiless with more that never loaded. Before it, the dead raised 2,000-3,000 away stood still in combat with you. Now: they rise at the spawn points nearest you first (within 1,800 when there are any); a stall like that is watched for - three of the dead bodiless for 6 s - and while it lasts nothing is raised, replaced or set down (each made it worse), the log says what Skyrim was doing, and the night goes on the moment bodies come. If none come for 45 s the bodiless crumble and the wave counts; a second stall in one night brings dawn, and the night counts. In the game in 6220179.",
    "how": "Play a full night in Riverwood with the Tester's Kit as you did.",
    "look": "The dead coming from the near spawn points and reaching you; no endless \"fell behind\" replacing. If it ever stalls, the night carries on or dawn comes - never stuck.",
@@ -2851,7 +2851,7 @@
    "id": "cc_stance",
    "sys": "loading",
    "t": "The creator: no fighting stance",
-   "st": "built",
+   "st": "ready",
    "what": "As the creator opens your hands are lowered and you are set back to standing - again a moment later, once the menu's camera is up. In the game in 6220179.",
    "how": "Start a new game and open the creator.",
    "look": "Standing relaxed from the first moment, before you change race.",
@@ -2862,7 +2862,7 @@
    "id": "ss_purple",
    "sys": "armour",
    "t": "The Spellsword set's purple patches",
-   "st": "built",
+   "st": "ready",
    "what": "Found: the purple-black was the trousers' missing normal maps - they came from the Black Mage Armor mod you took out. The two maps are back in your game (Data\\textures\\BlackMage, from the copy in un_tmp). Your new set (Weapons > Armour looks > Spellsword) replaces the trousers anyway.",
    "how": "Spellsword set, third person.",
    "look": "No purple-black patches.",
@@ -2895,7 +2895,7 @@
    "id": "tb_glow",
    "sys": "tablet",
    "t": "The Tablet reel's rarity glow; the Mace of the Bound's mark",
-   "st": "built",
+   "st": "ready",
    "what": "From your log (\"record F28 missing\"): the reel's rarity glow and two violet marks (the Mace of the Bound's brand, one other) looked their shaders up the wrong way and never showed. Fixed in 6220179 and 785f91f.",
    "how": "Roll the Tablet; hit the dead with the Mace of the Bound.",
    "look": "The reel's weapon glowing in its rarity colour; a violet mark on the struck.",
@@ -2917,7 +2917,7 @@
    "id": "wfx_trails",
    "sys": "classes",
    "t": "Trails: the weapons' and the armour aura's",
-   "st": "built",
+   "st": "ready",
    "what": "Your trails ask: the Summoner's quarterstaff and the Alchemist's scythe (Tier I up) shed particles born on the weapon in the world, so a swing leaves a sharp streak behind it (1f944f7); the Carian Wand does the same from Tier I (dacdfff); and with any class's armour aura from Tier I, small motes shed off you stay where they were born and drift up, so they stream behind you as you move, jump or turn - in third person only, so they never cloud your first-person view (dacdfff). The looks on the weapons and the aura's art are unchanged.",
    "how": "Each class at Tier I or higher, third person: swing, run, jump, turn quickly.",
    "look": "A crisp streak behind each swing; motes trailing behind you as you move and settling round you when you stop.",
@@ -4077,7 +4077,8 @@
    "The Tablet reel's rarity glow and the Mace of the Bound's mark show (they never did).",
    "To pick: a crosshair, the Spellsword's new set, Skills and Map, the trials' look, the wand's spells, three more lights.",
    "Trails: the Summoner's quarterstaff, the Alchemist's scythe and the Carian Wand leave a sharp streak of particles behind each swing; with your armour's aura, motes trail behind you as you move (third person).",
-   "Still to do: the last part of the full review (every system against the Systems tab), and your picks."
+   "Still to do: the last part of the full review (every system against the Systems tab), and your picks.",
+   "On your PC now (installed 01:10)."
   ]
  },
  "waiting": [
@@ -4878,7 +4879,8 @@
   "e1e8cdd": "2026-12-02 18:00",
   "418fdf7": "2026-12-02 19:45",
   "bf13ab1": "2026-12-02 20:10",
-  "78d4d78": "2026-12-02 23:55"
+  "78d4d78": "2026-12-02 23:55",
+  "dacdfff": "2026-12-03 01:10"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
