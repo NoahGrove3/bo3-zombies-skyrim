@@ -2423,6 +2423,16 @@ INSTALLED['label'] = 'Your picks: the ember-dot crosshair, the Spellsword in Sky
 INSTALLED['extra'] = '105 files changed: the game\'s DLL, the plugin, the Spellsword set\'s models and textures, the trial ring and seal (the old ones in Data\\_to_delete\\before_69e6fdd). The old set\'s Draugr and Black Mage textures moved to Data\\_to_delete\\coa_old_spellsword_textures.'
 INSTALLS[NB31] = '2026-12-03 12:15'
 
+# (Dec 3, 12:51) his Sounds tab notes: Select, Tab open and Tab switch "a low hum"; his answer: reuse the menu-move takes
+NB32 = '824e1ba'
+SYSTEMS_CHECKED = NB32
+F('sfx_uihum', 'hud', 'Select, Tab open and Tab switch: low hums', 'built', 'Your notes (Sounds tab, Dec 3): Select "a low hum pulse", Tab open "a low hum opening something", Tab switch "a low hum for switching". Your answer: reuse the menu-move takes - Select is take 4 two semitones deeper, Tab open is take 1 gliding up as it swells in, Tab switch is take 2. In 824e1ba.',
+  how='Open the Tab ring, switch between its pages, select something in a menu.', look='Low hums in the same family as moving through a menu: a deeper pulse on select, a rising swell on opening, a lighter hum on switching.', note='"This should be a low hum pulse" / "a low hum opening something" / "a low hum for switching"', since=NB32)
+DECIDED += [dict(when='2026-12-03', sys='hud', q='New takes for Select, Tab open and Tab switch', pick='Reuse the menu-move takes', where='chat', done='Built in 824e1ba.')]
+LATEST = dict(build=NB32, when='Dec 3, early afternoon', title='Three menu sounds as low hums', changes=[
+    'Select, Tab open and Tab switch remade from your menu-move low hums (your Sounds tab notes).',
+] + LATEST['changes'])
+
 def main():
     class_looks()
     wonder_looks()

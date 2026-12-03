@@ -2934,6 +2934,17 @@
    "look": "Your Cursed Essence goes up by 1,000 with the COMPLETE banner.",
    "note": "\"make the echo alter trials give 1k cursed essence when completed\"",
    "since": "9e17257"
+  },
+  {
+   "id": "sfx_uihum",
+   "sys": "hud",
+   "t": "Select, Tab open and Tab switch: low hums",
+   "st": "built",
+   "what": "Your notes (Sounds tab, Dec 3): Select \"a low hum pulse\", Tab open \"a low hum opening something\", Tab switch \"a low hum for switching\". Your answer: reuse the menu-move takes - Select is take 4 two semitones deeper, Tab open is take 1 gliding up as it swells in, Tab switch is take 2. In 824e1ba.",
+   "how": "Open the Tab ring, switch between its pages, select something in a menu.",
+   "look": "Low hums in the same family as moving through a menu: a deeper pulse on select, a rising swell on opening, a lighter hum on switching.",
+   "note": "\"This should be a low hum pulse\" / \"a low hum opening something\" / \"a low hum for switching\"",
+   "since": "824e1ba"
   }
  ],
  "decisions": [],
@@ -4137,13 +4148,22 @@
    "pick": "Keep the Dragonborn Cloak",
    "where": "doc",
    "done": "Nothing to change."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "hud",
+   "q": "New takes for Select, Tab open and Tab switch",
+   "pick": "Reuse the menu-move takes",
+   "where": "chat",
+   "done": "Built in 824e1ba."
   }
  ],
  "latest": {
-  "build": "69e6fdd",
-  "when": "Dec 3, midday",
-  "title": "Your picks built: the crosshair, the Elven set, the trials' looks, Skills and Map",
+  "build": "824e1ba",
+  "when": "Dec 3, early afternoon",
+  "title": "Three menu sounds as low hums",
   "changes": [
+   "Select, Tab open and Tab switch remade from your menu-move low hums (your Sounds tab notes).",
    "The crosshair: your ember dot.",
    "The Spellsword wears Skyrim's Elven armour, fitted to you, in its dark blue tiers.",
    "The three ring trials carry the carved rune ring across the whole circle, turning; the Priest's Seals are floating rune seals, chained, three blows to shatter.",
@@ -4162,6 +4182,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "824e1ba",
+   "when": "2026-12-03 12:59",
+   "what": "Sounds: Select, Tab open and Tab switch remade from his menu-move low hums (his Sounds tab notes; his answer: reuse those takes)"
+  },
   {
    "sha": "69e6fdd",
    "when": "2026-12-03 11:31",
@@ -11046,6 +11071,33 @@
      "note": "Sounds good let's do the animation keyed by code for all the new weapon types and polish the base Skyrim ones",
      "choice": "",
      "done": "Step one: tools/hkx reads and writes Skyrim's animation files; a first in-game test in tonight's install; Weapons > Movesets shows the plan and progress."
+    }
+   ]
+  },
+  {
+   "build": "Your Sounds tab notes of Dec 3, 12:49 - built as 824e1ba",
+   "date": "2026-12-03",
+   "notes": [
+    {
+     "when": "2026-12-03 12:49",
+     "where": "Sounds > UI and HUD > ui_select",
+     "note": "This should be a low hum pulse",
+     "choice": "redo",
+     "done": "Remade from your menu-move take 4, two semitones deeper: a heavier pulse (your answer: reuse the menu-move takes)."
+    },
+    {
+     "when": "2026-12-03 12:49",
+     "where": "Sounds > UI and HUD > ui_tab_open",
+     "note": "This should be a low hum opening something",
+     "choice": "redo",
+     "done": "Remade from your menu-move take 1, gliding up three semitones as it swells in."
+    },
+    {
+     "when": "2026-12-03 12:50",
+     "where": "Sounds > UI and HUD > ui_tab_switch",
+     "note": "This should be a low hum for switching",
+     "choice": "redo",
+     "done": "Remade from your menu-move take 2 (the brighter of the four), as it is."
     }
    ]
   }
@@ -22886,7 +22938,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "69e6fdd",
+ "checked": "824e1ba",
  "tablooks": {
   "fushammer": [
    {

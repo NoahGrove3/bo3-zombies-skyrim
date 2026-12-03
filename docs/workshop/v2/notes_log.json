@@ -2329,5 +2329,32 @@
     "done": "Step one: tools/hkx reads and writes Skyrim's animation files; a first in-game test in tonight's install; Weapons > Movesets shows the plan and progress."
    }
   ]
+ },
+ {
+  "build": "Your Sounds tab notes of Dec 3, 12:49 - built as 824e1ba",
+  "date": "2026-12-03",
+  "notes": [
+   {
+    "when": "2026-12-03 12:49",
+    "where": "Sounds > UI and HUD > ui_select",
+    "note": "This should be a low hum pulse",
+    "choice": "redo",
+    "done": "Remade from your menu-move take 4, two semitones deeper: a heavier pulse (your answer: reuse the menu-move takes)."
+   },
+   {
+    "when": "2026-12-03 12:49",
+    "where": "Sounds > UI and HUD > ui_tab_open",
+    "note": "This should be a low hum opening something",
+    "choice": "redo",
+    "done": "Remade from your menu-move take 1, gliding up three semitones as it swells in."
+   },
+   {
+    "when": "2026-12-03 12:50",
+    "where": "Sounds > UI and HUD > ui_tab_switch",
+    "note": "This should be a low hum for switching",
+    "choice": "redo",
+    "done": "Remade from your menu-move take 2 (the brighter of the four), as it is."
+   }
+  ]
  }
 ]
