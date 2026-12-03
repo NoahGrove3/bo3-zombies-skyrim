@@ -852,18 +852,28 @@ BV_COL = {   # fill, edge, spark keys (bright, mid, dark)
 for bkey, (fill, edge, keys) in BV_COL.items():
     for n in (1, 2, 3):
         d = bytearray(tsub('efsh_enchpurple', 'DATA'))
-        sparks = n >= 2
-        d[0] = d[0] & ~0x08 if sparks else d[0] | 0x08
+        # (Dec 3, his ask: "3D individual physical particles leaving high-quality non-blurry trails") the look's own trail: no
+        # membrane on the blade any more (its look is the fitted art), only particles born on the weapon's own surface in the world,
+        # so a swing leaves a sharp streak of them behind - short-lived, shrinking, bright to dark; denser each tier
+        trail = True
+        sparks = True
+        d[0:4] = struct.pack('<I', (struct.unpack_from('<I', d, 0)[0] & ~0x08) | 0x01)
         struct.pack_into('<f', d, 0x20, (0.55, 0.85, 1.15)[n - 1])     # its glow, fuller each tier
         struct.pack_into('<f', d, 0x24, (0.6, 0.45, 0.3)[n - 1])       # its breathing, steadier
         d[0x10:0x13] = bytes(int(c * (0.22, 0.32, 0.42)[n - 1]) for c in fill)
         d[0x38:0x3B] = bytes(edge)
         if sparks:
-            struct.pack_into('<f', d, 0x7C, (0, 70.0, 120.0)[n - 1])
-            struct.pack_into('<fff', d, 0xC8, *((0, (0.06, 0.4, 0.06), (0.12, 0.65, 0.12))[n - 1]))
-            struct.pack_into('<f', d, 0xB0, (0, 8.0, 11.0)[n - 1])
-            struct.pack_into('<f', d, 0x84, 0.8)
+            struct.pack_into('<f', d, 0x70, 0.0); struct.pack_into('<f', d, 0x74, 0.0); struct.pack_into('<f', d, 0x78, 0.0)
+            struct.pack_into('<f', d, 0x7C, (45.0, 90.0, 150.0)[n - 1])                 # births a second, denser each tier
+            struct.pack_into('<f', d, 0x80, 0.0)
+            struct.pack_into('<ff', d, 0x84, 0.32, 0.08)                                # short lives: a sharp streak, not a cloud
+            struct.pack_into('<ff', d, 0x8C, 0.0, 0.0)                                  # (no push off the blade: they stay where born)
+            struct.pack_into('<fff', d, 0x94, 0.0, 0.0, 0.0); struct.pack_into('<fff', d, 0xA0, 0.0, 0.0, 0.0)
+            struct.pack_into('<ffff', d, 0xAC, (2.2, 2.6, 3.0)[n - 1], 0.4, 0.0, 1.0)   # (each shrinks to a point as it dies)
             for k, rgb in enumerate(keys): d[0xBC + 4 * k:0xBC + 4 * k + 3] = bytes(rgb)
+            struct.pack_into('<fff', d, 0xC8, 0.95, 0.55, 0.0)                          # bright, fading to nothing
+            struct.pack_into('<fff', d, 0xD4, 0.0, 0.45, 1.0)
+            struct.pack_into('<f', d, 0xE0, 0.0)
         subs = [sub('EDID', z(f'COA_BladeLook_{bkey}{n}'))]
         for name, hx in T['efsh_enchpurple']['subs']:
             if name == 'EDID': continue
@@ -1912,7 +1922,8 @@ recs['CONT'] = [record('CONT', fid('CONT', 'classchest'), [
 # turning them on changes how those things look today
 # (the armour sets' glows were written for a night - Noah: "the marks on the armor are actually on my players skin" - "Remove it,
 # aura only": the aura is the Flame Cloak's art now)
-_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow')} | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
+_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)}   # (Dec 3: the looks' trails - particles only, no membrane)
+_efsh_on = _efsh_on | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
 out += group('EFSH', [r for r in recs['EFSH'] if struct.unpack_from('<I', r, 12)[0] in _efsh_on])
 for k in ['KYWD', 'GLOB', 'FACT', 'VTYP', 'FSTS', 'LSCR', 'MUSC', 'MUST', 'ARTO', 'MGEF', 'BOOK', 'ENCH', 'SPEL', 'WOOP', 'SHOU', 'ACTI', 'ARMO', 'LIGH', 'STAT', 'WEAP', 'AMMO', 'NPC_', 'ALCH', 'PROJ', 'PERK', 'ARMA', 'SNDR', 'QUST', 'CONT']: out += group(k, recs[k])  # (PERK: the Summoner's command - it was never written before)  # Bethesda's group order: effects load before the spells that use them
 (ROOT / 'data').mkdir(exist_ok=True)
