@@ -2348,6 +2348,11 @@ LATEST = dict(build=NB29, when='Dec 3, morning', title='Every build finished: tr
     'On your PC now (installed 09:35).',
 ])
 
+# (Dec 3, 10:25) his note: "you also forgot to add the optional echo alter trials for more cursed essence ... I need to see previews of
+# the optional trials so I can make sure they look right"
+U('pz_bo3', what='Your picks and answers: ten optional puzzles, 10,000 Cursed Essence each, once a game, each waking near a found city\'s Echo Altar with its steps in the tracker. Now previewed (Dec 3) at the bottom of Weapons > Trials remade: each drawn round the real Echo Altar playing through its steps - the soul chests, the Gildergreen\'s sap, the ravens, Ysgramor\'s flame, the pylons and lifts, the skulls, the graves, the lily pads, the candles and the crystals. Mark each right or say what to change.')
+WAITING.insert(0, dict(tab='weapons', sub='trials', where='Weapons > Trials remade (bottom)', what='Check the ten optional trials', about='Your Nov 29 picks, 10,000 Cursed Essence each, drawn round the Echo Altar playing through: mark each right or say what to change.'))
+
 def main():
     class_looks()
     wonder_looks()

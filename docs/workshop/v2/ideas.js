@@ -266,8 +266,9 @@ function drawTrials() {
 ${TRIALS.map(tr => `<section class="trial" data-tr="${tr.id}"><div class="classhead"><h4>${esc(tr.name)}</h4><span>${esc(tr.now)}</span></div>${tr.note ? `<p class="muted">Your test: "${esc(tr.note)}"</p>` : ''}
 <ol class="tsteps">${tr.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
 <div class="wgrid">${tr.opts.map(([id, n, w]) => `<article class="wcard" data-to="${id}"><canvas aria-label="${esc(n)}, ${esc(tr.name)}"></canvas><div class="wb"><h4>${esc(n)}</h4><p>${esc(w)}</p><div class="row"><button class="btn pass" data-tpick="${id}" aria-pressed="false">Pick this look</button></div></div></article>`).join('')}</div>
-<textarea rows="2" data-tnote="${tr.id}" placeholder="What to change in ${esc(tr.name)}'s steps or look (optional)" aria-label="Note on ${esc(tr.name)}"></textarea><span class="saved"></span></section>`).join('')}`;
+<textarea rows="2" data-tnote="${tr.id}" placeholder="What to change in ${esc(tr.name)}'s steps or look (optional)" aria-label="Note on ${esc(tr.name)}"></textarea><span class="saved"></span></section>`).join('')}${pzBlock()}`;
   $$('section.trial', box).forEach(s => $$('.wcard[data-to]', s).forEach(a => { if (!GL.ok) return; const v = trialView($('canvas', a), s.dataset.tr, a.dataset.to); VIEWS.push(v); }));
+  pzWire(box);
   box.onclick = async e => { const b = e.target.closest('button[data-tpick]'); if (!b) return; const s = b.closest('section.trial'), p = DB.get('trialfx', s.dataset.tr) || {};
     await saveTo('trialfx', s.dataset.tr, Object.assign({}, p, { look: p.look === b.dataset.tpick ? '' : b.dataset.tpick }), $('.saved', s)); paintTrials(); };
   box.onchange = async e => { const id = e.target.dataset.tnote; if (!id) return; const s = e.target.closest('section.trial'), p = DB.get('trialfx', id) || {};
@@ -279,4 +280,116 @@ function paintTrials() {
   $$('section.trial', box).forEach(s => { const p = DB.get('trialfx', s.dataset.tr) || {};
     $$('.wcard[data-to]', s).forEach(a => { const on = p.look === a.dataset.to; a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this look'; });
     const ta = $('textarea', s); if (ta && document.activeElement !== ta) ta.value = p.note || ''; });
+  pzPaint(box);
+}
+
+// ---------------------------------------------------------------- 5. the optional trials (his note, Dec 3: "you also forgot to add the
+// optional echo altar trials for more cursed essence ... I need to see previews of the optional trials so I can make sure they look right")
+// the ten city puzzles he picked (Nov 29), 10,000 Cursed Essence each, once a game: each drawn round the real Echo Altar, playing through
+const PZ = [
+  ['Riverwood', 'soulchests', 'The Soul Chests', ['Near the altar at night, three carved chests open round the village, hungry - a blue light in each.', 'Kill the dead close to a chest: each soul streams into it.', 'At 15 souls a chest snaps shut, its rune lit.', 'All three shut: their runes light the altar - 10,000 Cursed Essence.']],
+  ['Whiterun', 'sap', 'The Gildergreen\'s Sap', ['The Gildergreen\'s roots glow, a path from the tree to the altar.', 'Take a light of sap from the tree and walk it along the roots.', 'Step off the roots and the light dims and goes back to the tree.', 'Three lights carried to the altar: 10,000 Cursed Essence.']],
+  ['Solitude', 'ravens', 'The Hidden Ravens', ['Seven glowing ravens perch in hard-to-see places across the city.', 'Shoot each with an arrow or a spell: it bursts into a falling feather.', 'The tracker counts the feathers.', 'All seven: 10,000 Cursed Essence.']],
+  ['Windhelm', 'defend', 'Hold Ysgramor\'s Flame', ['Light the old brazier in the Palace of Kings.', 'Carry its flame to the altar.', 'Hold the altar 60 s while a horde pours in; let the dead touch the flame and it goes out.', 'Held: 10,000 Cursed Essence.']],
+  ['Markarth', 'pylons', 'The Dwemer Pylons', ['Shock three Dwemer pylons with lightning, a spell or a weapon.', 'Each powers its lift for a short while.', 'Ride the three lifts in order before they power down.', 'The third at the top: 10,000 Cursed Essence.']],
+  ['Riften', 'skulls', 'The Skeever Skulls', ['Five skeever skulls hide round the canals and rooftops.', 'They glow only while you aim at them.', 'Shoot all five within one night.', 'The fifth: 10,000 Cursed Essence.']],
+  ['Falkreath', 'graves', 'The Graveyard\'s Names', ['The altar carries a word.', 'Four graves in the Hall of the Dead\'s yard light in turn, each beginning with one of its letters.', 'Lay a candle on each in the word\'s order.', 'The word spelled: 10,000 Cursed Essence.']],
+  ['Morthal', 'lilypads', 'The Swamp Lights', ['Wisps blink over the swamp in a pattern.', 'Step on the lily-pads under them in the same order.', 'Miss one and you sink to your knees and start again.', 'The pattern walked: 10,000 Cursed Essence.']],
+  ['Dawnstar', 'candles', 'The Nightmare\'s Candles', ['Sleep near the altar: a dream shows the order six candles go out.', 'Six candles burn round the altar.', 'Snuff them in that order - a wrong one and they all light again.', 'The last snuffed: 10,000 Cursed Essence.']],
+  ['Winterhold', 'lens', 'The College\'s Lens', ['Three focusing crystals stand on the cliff.', 'Turn each one (activate it).', 'When a beam of magicka passes through all three, it strikes the altar.', 'Struck: 10,000 Cursed Essence.']],
+];
+function pzView(cv, id) {
+  const v = fxStage(cv, { az: .7, el: .34, r: 1200, ty: 70 }), scene = v.scene, g = new THREE.Group(), ticks = [];
+  scene.add(new THREE.HemisphereLight('#8a9bb8', '#1a1612', .55));   // (a night's moonlight, so the pieces read)
+  const inner = new THREE.Group(); inner.rotation.x = -Math.PI / 2; scene.add(inner);
+  loadWeapon('altar').then(d => { const m = weaponModel(d).g; m.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) { o.material.metalness = .05; o.material.roughness = .9; } }); inner.add(m); }).catch(() => {});
+  const std = (c, e = '#000', ei = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, emissive: e, emissiveIntensity: ei });
+  const glow = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false });
+  const mesh = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
+  const ground = mesh(new THREE.CircleGeometry(900, 48), std('#1a1c1f'), 0, -1, 0); ground.rotation.x = -Math.PI / 2;
+  const stream = (el, n) => { const p = Particles({ el, cap: n, loop: true, gain: 2, psz: 2.4, turb: 8 }); g.add(p); ticks.push(t => p.u.time.value = t); return p; };
+  const flame = (x, y, z, s, el = 'fire') => { const f = Volume({ el, shape: 1, sp: [.35, .95, 0, 0], dens: 2.4, cut: .3, rise: 1.6, gain: .8 }); f.position.set(x, y + s, z); f.scale.set(s * .45, s, s * .45); g.add(f); ticks.push(t => { f.u.time.value = t; f.u.life.value = f.visible ? 1 : 0; }); return f; };
+  const ring = (n, r, f) => { for (let i = 0; i < n; i++) { const a = i / n * 6.283 + .3; f(i, Math.cos(a) * r, Math.sin(a) * r, a); } };
+  let col = '#8fb4ff';
+  if (id === 'soulchests') {
+    ring(3, 520, (i, x, z, a) => { const c = mesh(new THREE.BoxGeometry(80, 50, 54), std('#4a3424'), x, 25, z); c.rotation.y = -a;
+      const lid = mesh(new THREE.BoxGeometry(82, 10, 56), std('#3a2a1c'), x, 55, z); lid.rotation.y = -a;
+      const seam = mesh(new THREE.BoxGeometry(84, 3, 58), glow('#6ab8ff'), x, 51, z); seam.rotation.y = -a;
+      const s = stream('spirit', 60); for (let k = 0; k < 60; k++) { const b = Math.random() * 6.283, r = 160 + Math.random() * 120; s.add1([x + Math.cos(b) * r, 20, z + Math.sin(b) * r], [-Math.cos(b) * r / 1.6, 30, -Math.sin(b) * r / 1.6], Math.random() * 6, 1.6, 4, 1.2, .1, 0); }
+      ticks.push(t => { const shut = ((t / 3) % 3) > i; lid.rotation.z = shut ? 0 : -.9; lid.position.y = shut ? 55 : 68; seam.material.color.set(shut ? '#ffd98a' : '#6ab8ff'); s.visible = !shut; }); });
+  } else if (id === 'sap') {
+    col = '#ffe08a'; mesh(new THREE.CylinderGeometry(26, 40, 260, 10), std('#3b2c20'), -620, 130, 0); mesh(new THREE.SphereGeometry(190, 16, 12), std('#2f4a26', '#3a7a2a', .25), -620, 330, 0);
+    const pts = []; for (let i = 0; i <= 20; i++) { const u = i / 20; pts.push(new THREE.Vector3(-600 + u * 560, 3, Math.sin(u * 7) * 70)); }
+    const curve = new THREE.CatmullRomCurve3(pts); g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 6, 6), glow('#ffd27a')));
+    const orb = mesh(new THREE.SphereGeometry(14, 16, 12), glow('#fff2b0'), 0, 0, 0);
+    ticks.push(t => { const u = (t / 6) % 1, p = curve.getPoint(u); orb.position.set(p.x, 40, p.z); orb.scale.setScalar(1 + .15 * Math.sin(t * 8)); });
+  } else if (id === 'ravens') {
+    col = '#9adfff';
+    for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283, r = 380 + (i % 3) * 140, h = 60 + (i * 97 % 260);
+      mesh(new THREE.CylinderGeometry(5, 7, h, 6), std('#2a2522'), Math.cos(a) * r, h / 2, Math.sin(a) * r);
+      const b = mesh(new THREE.ConeGeometry(10, 34, 6), std('#0d0d10', '#4ac8ff', .9), Math.cos(a) * r, h + 14, Math.sin(a) * r); b.rotation.z = Math.PI / 2; b.rotation.y = a;
+      ticks.push(t => { const gone = ((t / 1.4) % 9) > i + 1; b.visible = !gone; }); }
+  } else if (id === 'defend') {
+    col = '#ff9a4a'; mesh(new THREE.CylinderGeometry(40, 28, 50, 12), std('#2e2a26'), 180, 25, 0); const f = flame(180, 50, 0, 50);
+    const zone = mesh(new THREE.RingGeometry(330, 340, 96), glow('#ff9a4a'), 0, 2, 0); zone.rotation.x = -Math.PI / 2;
+    const fill = mesh(new THREE.RingGeometry(300, 330, 96, 1, 0, .01), glow('#ffd27a'), 0, 2.5, 0); fill.rotation.x = -Math.PI / 2;
+    ticks.push(t => { const u = (t % 12) / 12; fill.geometry.dispose(); fill.geometry = new THREE.RingGeometry(300, 330, 96, 1, Math.PI / 2, Math.max(.01, u * 6.283)); });
+  } else if (id === 'pylons') {
+    col = '#8fd0ff';
+    ring(3, 480, (i, x, z) => { mesh(new THREE.CylinderGeometry(18, 30, 300, 8), std('#7a5a34', '#000', 0), x, 150, z);
+      const top = mesh(new THREE.SphereGeometry(22, 12, 10), glow('#8fd0ff'), x, 310, z);
+      const lift = mesh(new THREE.CylinderGeometry(70, 70, 10, 16), std('#8a6a40'), x + 90, 10, z);
+      const sp = stream('shock', 40); for (let k = 0; k < 40; k++) sp.add1([x, 310, z], [(Math.random() - .5) * 220, (Math.random() - .5) * 220, (Math.random() - .5) * 220], Math.random() * 3, .3, 3, 1, .1, 0);
+      ticks.push(t => { const on = ((t / 3) % 3.6) > i; top.visible = sp.visible = on; lift.position.y = on ? 10 + 160 * (.5 - .5 * Math.cos(t * 1.2 + i)) : 10; }); });
+  } else if (id === 'skulls') {
+    col = '#d8ffb0';
+    for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283 + .6, r = 360 + i * 70, h = i % 2 ? 140 : 20;
+      if (h > 50) mesh(new THREE.BoxGeometry(120, h, 120), std('#3a3430'), Math.cos(a) * r, h / 2 - 10, Math.sin(a) * r);
+      const s = mesh(new THREE.SphereGeometry(9, 10, 8), std('#cfc3a8', '#c8ff8a', 0), Math.cos(a) * r, h + 6, Math.sin(a) * r);
+      ticks.push(t => { const aim = Math.floor(t / 1.6) % 5 === i; s.material.emissiveIntensity = aim ? 1.6 : 0; s.scale.setScalar(aim ? 1.3 : 1); }); }
+  } else if (id === 'graves') {
+    col = '#ffcf8a';
+    for (let i = 0; i < 4; i++) { const x = -300 + i * 200, z = 380; mesh(new THREE.BoxGeometry(70, 110, 16), std('#5a5650'), x, 55, z);
+      mesh(new THREE.BoxGeometry(80, 6, 150), std('#2b2620'), x, 3, z - 80);
+      const c = mesh(new THREE.CylinderGeometry(4, 4, 18, 8), std('#e8dcc0'), x, 12, z - 40); const f = flame(x, 21, z - 40, 9);
+      const letter = mesh(new THREE.PlaneGeometry(40, 40), glow('#ffcf8a'), x, 70, z - 9); letter.rotation.y = Math.PI;
+      ticks.push(t => { const k = Math.floor(t / 1.5) % 5; letter.visible = k === i; f.visible = c.visible = k > i; }); }
+  } else if (id === 'lilypads') {
+    col = '#b8ffcf'; const water = mesh(new THREE.CircleGeometry(700, 48), new THREE.MeshStandardMaterial({ color: '#16302a', roughness: .2, metalness: .3 }), 0, 0, 0); water.rotation.x = -Math.PI / 2;
+    const pads = []; for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283, r = 300 + (i % 2) * 140; const p = mesh(new THREE.CylinderGeometry(42, 42, 4, 16), std('#2e5a2a'), Math.cos(a) * r, 2, Math.sin(a) * r);
+      const w = mesh(new THREE.SphereGeometry(10, 10, 8), glow('#b8ffcf'), Math.cos(a) * r, 90, Math.sin(a) * r); pads.push([p, w]); }
+    const order = [2, 5, 0, 3, 6, 1, 4];
+    ticks.push(t => { const k = Math.floor(t / .9) % 10; pads.forEach(([p, w], i) => { const on = order[k] === i; w.visible = on; p.material.emissive.set(on ? '#5aff8a' : '#000'); p.material.emissiveIntensity = on ? .6 : 0; }); });
+  } else if (id === 'candles') {
+    col = '#ffb46a'; const fl = []; ring(6, 230, (i, x, z) => { mesh(new THREE.CylinderGeometry(7, 8, 46, 10), std('#e9dfc8'), x, 23, z); fl.push(flame(x, 46, z, 12)); });
+    const order = [3, 0, 4, 1, 5, 2];
+    ticks.push(t => { const k = Math.floor(t / 1.2) % 8; fl.forEach((f, i) => f.visible = order.indexOf(i) >= k); });
+  } else if (id === 'lens') {
+    col = '#b49cff'; const cr = [[-620, 160, -200], [-360, 220, 120], [-160, 140, -60]], m = [];
+    cr.forEach(([x, y, z]) => { mesh(new THREE.CylinderGeometry(14, 24, y - 30, 6), std('#4a4a52'), x, (y - 30) / 2, z); const c = mesh(new THREE.OctahedronGeometry(30), std('#cfc0ff', '#7a5aff', .7), x, y, z); m.push(c); });
+    const pts = [new THREE.Vector3(-900, 200, -260), ...cr.map(p => new THREE.Vector3(...p)), new THREE.Vector3(0, 120, 0)], beams = [];
+    for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], len = a.distanceTo(b); const bm = mesh(new THREE.CylinderGeometry(3, 3, len, 6), glow('#c8b8ff'), (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2);
+      bm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); beams.push(bm); }
+    ticks.push(t => { const k = Math.floor(t / 1.6) % 6; m.forEach((c, i) => c.rotation.y = t * (k > i ? 0 : 1.5)); beams.forEach((b, i) => b.visible = i <= Math.min(k, 3)); });
+  }
+  scene.add(g);
+  v.play({ g: new THREE.Group(), dur: 60, lightAt: new THREE.Vector3(0, 220, 0), col, f: () => {}, light: () => .75 });
+  const base = v.tick; v.tick = t => { base(t); ticks.forEach(f => f(t)); };
+  return v;
+}
+function pzBlock() {
+  return `<h3 class="sub" style="margin-top:30px">The optional trials: 10,000 Cursed Essence each</h3><p class="hint">Your note (Dec 3): the optional Echo Altar trials, to check they look right. Your ten picks from Nov 29, one per city - each optional, once a game, waking when you come near a found city's Echo Altar, its steps in the tracker. Each drawn round the real Echo Altar and playing through its steps (drag to turn). Mark each one right, or say what to change.</p>
+<div class="wgrid">${PZ.map(([city, id, n, steps]) => `<article class="wcard" data-pz="${city}"><canvas aria-label="${esc(n)}, ${city}, playing through"></canvas><div class="wb"><h4>${esc(n)} <small class="muted">${city}</small></h4><ol class="tsteps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><div class="row"><button class="btn pass" data-pzv="ok" aria-pressed="false">Looks right</button><button class="btn" data-pzv="change" aria-pressed="false">Change it</button></div><textarea rows="2" placeholder="What to change (optional)" aria-label="Note on ${esc(n)}"></textarea><span class="saved"></span></div></article>`).join('')}</div>`;
+}
+function pzWire(box) {
+  $$('.wcard[data-pz]', box).forEach(a => { if (!GL.ok) return; const p = PZ.find(x => x[0] === a.dataset.pz); const v = pzView($('canvas', a), p[1]); VIEWS.push(v); });
+  box.addEventListener('click', async e => { const b = e.target.closest('button[data-pzv]'); if (!b) return; const a = b.closest('[data-pz]'), id = 'pz_' + a.dataset.pz, p = DB.get('trialfx', id) || {};
+    await saveTo('trialfx', id, Object.assign({}, p, { verdict: p.verdict === b.dataset.pzv ? '' : b.dataset.pzv }), $('.saved', a)); paintTrials(); });
+  box.addEventListener('change', async e => { const a = e.target.closest('[data-pz]'); if (!a || e.target.tagName !== 'TEXTAREA') return; const id = 'pz_' + a.dataset.pz, p = DB.get('trialfx', id) || {};
+    await saveTo('trialfx', id, Object.assign({}, p, { note: e.target.value.slice(0, 2000) }), $('.saved', a)); });
+}
+function pzPaint(box) {
+  $$('.wcard[data-pz]', box).forEach(a => { const p = DB.get('trialfx', 'pz_' + a.dataset.pz) || {};
+    $$('button[data-pzv]', a).forEach(b => b.setAttribute('aria-pressed', String(p.verdict === b.dataset.pzv)));
+    const ta = $('textarea', a); if (ta && document.activeElement !== ta) ta.value = p.note || ''; });
 }
