@@ -17,7 +17,7 @@ data = json.loads((HERE / 'data.json').read_text())
 page = (HERE / 'index.html').read_text()
 page = page.replace('__UICSS__', (HERE / 'ui.css').read_text()).replace('__REAL__', (HERE / 'real.js').read_text())
 page = page.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('<', '\\u003c'))
-page = page.replace('__VIEWER__', (HERE / 'viewer.js').read_text()).replace('__VFX__', (HERE / 'vfx.js').read_text()).replace('__ZOMBIES__', (HERE / 'zombies.js').read_text()).replace('__ACTION__', (HERE / 'action.js').read_text() + '\n' + (HERE / 'tablet.js').read_text() + '\n' + (HERE / 'armour.js').read_text() + '\n' + (HERE / 'flasks.js').read_text()).replace('__UISCREENS__', (HERE / 'uiscreens.js').read_text()).replace('__APP__', (HERE / 'app.js').read_text())
+page = page.replace('__VIEWER__', (HERE / 'viewer.js').read_text()).replace('__VFX__', (HERE / 'vfx.js').read_text()).replace('__ZOMBIES__', (HERE / 'zombies.js').read_text()).replace('__ACTION__', (HERE / 'action.js').read_text() + '\n' + (HERE / 'tablet.js').read_text() + '\n' + (HERE / 'armour.js').read_text() + '\n' + (HERE / 'flasks.js').read_text() + '\n' + (HERE / 'ideas.js').read_text()).replace('__UISCREENS__', (HERE / 'uiscreens.js').read_text()).replace('__APP__', (HERE / 'app.js').read_text())
 (out / 'index.html').write_text(page)
 keys = [m['key'] for c in data['classes'] for m in c['cands']] + [w['key'] for w in data['tablet'] if w['key'] and not w.get('cut') and w['id'] not in ('talons', 'riverstone', 'bonereaper', 'wyrmtooth', 'bloodmoon')]   # (the ones he cut show nowhere in the doc - room for the new ones in the artifact's 512 files)
 keys += [w['key'] for w in data['wonders']] + ['flask_' + e for e in ('fire', 'frost', 'shock', 'poison', 'sun', 'blood')] + ['tablet']   # (Nov 29: these had slipped into the comment above)
@@ -56,6 +56,16 @@ for k in ['zom_skel', 'plr_skel'] + ['zom_' + z for z in ('mangled', 'foul', 'pu
                 src = LIVE / 'tex' / f"{sh[f]}.{ext}"
                 if src.exists(): cp(src, out / 'live' / 'tex' / src.name)
                 else: print('missing body tex', src.name)
+# (Dec 3: the Spellsword's four new sets to choose from, Skyrim's own armour on the same Nord - tools/spellswordsets.py)
+for k in [] and ['plr_ss_' + x for x in ('elven', 'glass', 'stalhrim', 'nordic')]:   # (Dec 3: uploaded as the artifact's assets instead - ideas.js LIVE_ASSET)
+    if not (FRESH / f'{k}.json').exists(): print('missing set', k); continue
+    cp(FRESH / f'{k}.json', out / 'live' / f'{k}.json')
+    for sh in json.loads((FRESH / f'{k}.json').read_text()).get('shapes', []):
+        if sh.get('map'):
+            src = FRESH / 'tex' / f"{sh['map']}.{sh.get('ext', 'jpg')}"
+            if not src.exists(): src = LIVE / 'tex' / src.name
+            if src.exists(): cp(src, out / 'live' / 'tex' / src.name)
+            else: print('missing set tex', src.name)
 maps = []
 for t in texs:
     if t.startswith('MAP:'): maps.append(t[4:]); continue

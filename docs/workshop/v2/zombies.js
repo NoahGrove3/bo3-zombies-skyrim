@@ -12,7 +12,7 @@ async function zomData(key, pre) {   // (pre: 'zom' the dead, 'plr' you)
   if (!ZOM[sk]) ZOM[sk] = fetch('live/' + sk + '.json').then(r => r.json());
   key = pre + '_' + key;
   if (!ZOM.bodies[key]) ZOM.bodies[key] = (async () => {
-    const d = await (await fetch('live/' + key + '.json')).json();
+    const d = await (await fetch((typeof LIVE_ASSET !== 'undefined' && LIVE_ASSET[key]) || 'live/' + key + '.json')).json();   // (Dec 3: some live models are the artifact's uploads - its 512 files are full)
     const bin = Uint8Array.from(atob(d.gz), ch => ch.charCodeAt(0));
     const buf = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
     let off = 0; const take = (C, n) => { const b = C.BYTES_PER_ELEMENT * n; const a = new C(buf.slice(off, off + b)); off += b; return a; };
@@ -30,7 +30,7 @@ async function zomData(key, pre) {   // (pre: 'zom' the dead, 'plr' you)
 }
 function zomMap(name, color, ext) {
   if (!name) return null;
-  if (!ZOM.maps[name]) { const t = new THREE.TextureLoader().load('live/tex/' + name + '.' + (ext || 'jpg')); if (color) t.encoding = THREE.sRGBEncoding; t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; ZOM.maps[name] = t; }
+  if (!ZOM.maps[name]) { const t = new THREE.TextureLoader().load(name.startsWith('/_blob/') ? name : 'live/tex/' + name + '.' + (ext || 'jpg')); if (color) t.encoding = THREE.sRGBEncoding; t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; ZOM.maps[name] = t; }
   return ZOM.maps[name];
 }
 const xfMat = x => new THREE.Matrix4().set(x.r[0] * x.s, x.r[1] * x.s, x.r[2] * x.s, x.t[0], x.r[3] * x.s, x.r[4] * x.s, x.r[5] * x.s, x.t[1], x.r[6] * x.s, x.r[7] * x.s, x.r[8] * x.s, x.t[2], 0, 0, 0, 1);

@@ -335,7 +335,7 @@ function drawWeapons() {
   const el = $('section[data-s="weapons"]');
   el.innerHTML = `<h2 class="sec">Weapons &amp; effects</h2>
 <p class="lead">The foundation for every weapon and effect. <b>Element kits</b> set how each element looks and sounds, once; each <b>class weapon</b> then gets its four tier looks on the model you picked; the <b>Tablet</b> gets its new lineup. Abilities are built per weapon from its element's kit next.</p>
-<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['relics', 'Dragon Priest relics'], ['spells', 'Spell models'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
+<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['relics', 'Dragon Priest relics'], ['spells', 'Spell models'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['wand', 'Carian Wand spells'], ['trials', 'Trials remade'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
 <div class="finalbar"><span id="finaltxt"></span></div>
 <div id="wbody"></div>`;
   $('#wtabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; wTab = b.dataset.w; $$('#wtabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); paintWeapons(true); });
@@ -403,6 +403,10 @@ function paintWeapons(full) {
     if (full) drawSpells();
   } else if (wTab === 'light') {
     drawLight();
+  } else if (wTab === 'wand') {
+    drawWand();
+  } else if (wTab === 'trials') {
+    drawTrials();
   } else if (wTab === 'movesets') {
     if (full) drawMovesets(); else paintMovesets();
   } else if (wTab === 'tablet') {
@@ -442,7 +446,8 @@ function drawLight() {
   const box = $('#wbody');
   box.innerHTML = `<p class="hint">Your light through the night. Your pick, the Dragonborn Cloak, is in the game now in place of the Light Orb. Five to choose from, each shown on you from behind on a night in Riverwood, lighting the ground round you as it would in the game. Pick one and it replaces the orb in the next build (it keeps the orb's reach: about 15 m).</p>
 <div class="lgrid">${LIGHTS.map(l => `<article class="wcard lcard" data-lsrc="${l.id}"><div class="lstage" style="--lc:${l.light};--lx:${l.at[0]}%;--ly:${l.at[1]}%;--lr:${l.r}%"><div class="bg" style="background-image:url('frames/night.jpg')"></div><div class="lpool"></div>${lightSvg(l.id)}</div><div class="wb"><h4>${esc(l.name)}</h4><p>${esc(l.about)}</p><div class="row"><button class="btn pass" data-lpick="${l.id}" aria-pressed="false">Pick this light</button></div></div></article>`).join('')}</div>
-<textarea rows="2" id="lnote" placeholder="Anything about your light (optional)" aria-label="Note on your light" style="margin-top:12px"></textarea><span class="saved" id="lsaved"></span>`;
+<textarea rows="2" id="lnote" placeholder="Anything about your light (optional)" aria-label="Note on your light" style="margin-top:12px"></textarea><span class="saved" id="lsaved"></span>${lights3dBlock()}`;
+  lights3dWire(box);
   box.onclick = async e => { const b = e.target.closest('button[data-lpick]'); if (!b) return; const prev = DB.get('lightsrc', 'pick') || {}; await saveTo('lightsrc', 'pick', { pick: prev.pick === b.dataset.lpick ? '' : b.dataset.lpick, note: $('#lnote').value.slice(0, 2000) }, $('#lsaved')); paintLight(); };
   box.onchange = async e => { if (e.target.id !== 'lnote') return; const prev = DB.get('lightsrc', 'pick') || {}; await saveTo('lightsrc', 'pick', { pick: prev.pick || '', note: e.target.value.slice(0, 2000) }, $('#lsaved')); };
   paintLight();
@@ -450,6 +455,7 @@ function drawLight() {
 function paintLight() {
   const box = $('#wbody'); if (!box || wTab !== 'light') return;
   const p = DB.get('lightsrc', 'pick') || {};
+  $$('[data-l3]', box).forEach(a => { const on = p.pick === a.dataset.l3, b = $('button', a); a.dataset.picked = String(on); if (b) { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this light'; } });
   $$('[data-lsrc]', box).forEach(a => { const on = p.pick === a.dataset.lsrc; a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this light'; });
   const n = $('#lnote'); if (n && document.activeElement !== n) n.value = p.note || '';
 }
@@ -954,11 +960,12 @@ function drawArmourCls() {
   clearViews(); armSig = '';
   const c = D.classes.find(x => x.id === curArm), el = armEl(c.id), k = D.kits.find(x => x.id === el) || {}, box = $('#armbody');
   box.innerHTML = `<div class="classhead"><h4>${esc(c.name)} set</h4><span><span class="dot" style="background:${k.col}"></span> ${esc(k.name || el)}, the ${esc(c.name)}'s element${c.id === 'spellsword' ? ' (your pick for its moves)' : ''}</span></div>
-<h3 class="sub">1. Its look</h3><p class="hint">Each shown at Tier III, its full strength.</p>
+${c.id === 'spellsword' ? ssSetsBlock() : ''}<h3 class="sub">1. Its look</h3><p class="hint">Each shown at Tier III, its full strength.</p>
 <div class="wgrid">${ARMOUR_LOOKS.map(l => `<article class="wcard" data-al="${l.id}"><canvas aria-label="${esc(l.name)} on the ${esc(c.name)} set, turning"></canvas><div class="wb"><h4>${esc(l.name)}</h4><p>${esc(l.desc)}</p><div class="row"><button class="btn pass" data-alpick="${l.id}" aria-pressed="false">Pick this look</button></div></div></article>`).join('')}</div>
 <div id="armtiers"></div>
 <textarea rows="2" data-note="armour" placeholder="Anything about the ${esc(c.name)} set's look (optional)" aria-label="Note on the ${esc(c.name)} set's look" style="margin-top:12px"></textarea><span class="saved" data-sv="armour"></span>`;
   $$('.wcard[data-al]', box).forEach(a => { if (!GL.ok) return; const v = armourView($('canvas', a), c.id, el); VIEWS.push(v); v.show(a.dataset.al, 1); });
+  if (c.id === 'spellsword') ssSetsWire(box);
   box.onclick = async e => {
     const b = e.target.closest('button[data-alpick]'), t = e.target.closest('button[data-alt4]');
     const prev = DB.get('armourlook', c.id) || {};
@@ -1204,7 +1211,7 @@ const DIRS = [
     pts: ['Every panel is dark frosted glass that blurs the world behind it, a thin line of soul-light round its edge.', 'The night\'s tally drawn in cold blue-white light; clean modern type (Jost, the mod\'s own font).', 'Pale blue and violet - the colours of the altar crystal and BO3\'s Apothicon - with soft glows, nothing heavy.', 'The most modern and the cleanest; the most like a new game\'s HUD.'] },
 ];
 const dirNow = () => DIRS.find(d => d.id === ((DB.get('uidir', 'pick') || {}).pick || 'tally')) || DIRS[0];
-const UI_STATE_T = { in: 'In the game now (old look)', next: 'To be built in your direction', own: 'Skyrim\'s own: stays', removed: 'Removed', keep: 'Kept as it is in your game (your note)', menu: 'Pick one of the two for this menu', pick3: 'Pick one of the three (your note)', edge: 'Edge UI draws it now: ours to replace it (approve or note)' };
+const UI_STATE_T = { in: 'In the game now (old look)', next: 'To be built in your direction', own: 'Skyrim\'s own: stays', removed: 'Removed', keep: 'Kept as it is in your game (your note)', menu: 'Pick one of the two for this menu', pick3: 'Pick one of the three (your note)', pickx: 'Pick one of the crosshairs (your ask, Dec 3)', edge: 'Edge UI draws it now: ours to replace it (approve or note)' };
 const RES = [['2560x1600', '16 / 10', '2560 x 1600 (16:10)'], ['1920x1080', '16 / 9', '1920 x 1080 (16:9)'], ['2560x1440', '16 / 9', '2560 x 1440 (16:9)'], ['3440x1440', '43 / 18', '3440 x 1440 (21:9)']];
 let uRes = '2560x1600', uPlay = true;
 function drawUI() {
@@ -1250,7 +1257,7 @@ function paintUI(full) {
       box.innerHTML = `<p class="hint">Every screen in <b>${esc(d.name)}</b> (change it in The direction), on real stills of your game. Click a still to see it full width; Approve what's right, Change with a note what isn't.</p>
 <div class="chips" id="ufil">${[['all', `Everything (${all.length})`]].concat(UI_SCREENS.map(([g, gl, l]) => [g, `${gl} (${l.length})`])).map(([g, n]) => `<button class="chip" data-g="${g}" aria-pressed="${g === uFilter}">${esc(n)}</button>`).join('')}</div>
 <div class="ugrid">${all.map(x => `<article class="ucard" data-id="${x.id}" data-g="${x.g}">${uiStage(x.frame, d.L, x.draw(), x.extra)}<div class="wb"><h4>${esc(x.name)}</h4>${UI_STATE[x.id] ? `<span class="lbl">${UI_STATE_T[UI_STATE[x.id]]}</span>` : ''}<p>${esc(x.d)}</p>
-${UI_STATE[x.id] === 'own' ? '' : ['menu', 'pick3'].includes(UI_STATE[x.id]) ? `<div class="row"><button class="btn pass" data-c="pick" aria-pressed="false">Use this one</button><button class="btn skip" data-c="change" aria-pressed="false">Change</button><span class="saved"></span></div>
+${UI_STATE[x.id] === 'own' ? '' : ['menu', 'pick3', 'pickx'].includes(UI_STATE[x.id]) ? `<div class="row"><button class="btn pass" data-c="pick" aria-pressed="false">Use this one</button><button class="btn skip" data-c="change" aria-pressed="false">Change</button><span class="saved"></span></div>
 <textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(x.name)}"></textarea>` : `<div class="row"><button class="btn pass" data-c="ok" aria-pressed="false">Approve</button><button class="btn skip" data-c="change" aria-pressed="false">Change</button><span class="saved"></span></div>
 <textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(x.name)}"></textarea>`}</div></article>`).join('')}</div><div class="status-line" id="usum"></div>`;
       box.onclick = async e => {
@@ -1613,6 +1620,9 @@ DB.watch('lore', () => paintLore());
 DB.watch('puzzle', () => paintLore());
 DB.watch('mvpick', () => { if (drawn.weapons && wTab === 'movesets') paintMovesets(); });
 DB.watch('lightsrc', () => { if (drawn.weapons && wTab === 'light') paintLight(); });
+DB.watch('ssset', () => { if (drawn.weapons && wTab === 'armour' && curArm === 'spellsword') ssSetsPaint($('#armbody')); });
+DB.watch('wandspell', () => { if (drawn.weapons && wTab === 'wand') paintWand(); });
+DB.watch('trialfx', () => { if (drawn.weapons && wTab === 'trials') paintTrials(); });
 DB.watch('flasks', () => { if (drawn.weapons && wTab === 'flasks') paintFlasks(); });
 DB.watch('armourlook', () => { if (drawn.weapons && wTab === 'armour') paintArmour(); });
 DB.watch('wonders', () => { if (drawn.weapons && wTab === 'wonders') paintWonders(); });

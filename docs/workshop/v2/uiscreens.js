@@ -407,3 +407,55 @@ const INV = {
     ? `<div class="m-tabre"><div class="mlvl">LEVEL 24 <i style="--v:62%"></i><span>Night 12 &middot; Whiterun</span></div><div class="mitems">${['ITEMS', 'MAGIC', 'QUESTS', 'MAP', 'LEVEL UP'].map((t, i) => `<span class="${i === 0 ? 'on' : ''}">${t}</span>`).join('')}</div></div>`
     : `<div class="m-tabnew"><div class="mtop"><b>DESTRUCTION</b><span>LEVEL 24</span></div>${TAB_ICONS.map(([t, svg], i) => `<div class="medal m${i}${i === 3 ? ' on' : ''}">${svg}<b>${t}</b></div>`).join('')}<div class="mbot"><i style="--v:62%"></i></div></div>`,
 };
+
+// ---- (Dec 3) his ask: "can you also give me previews for what the crosshair could look like?" - today there is none (his note:
+// "remove the crosshair from the UI it looks cleaner without it"); eight to choose from, drawn at true size over his own frames
+const XH_SVG = {
+  none: '',
+  dot: '<circle cx="50" cy="50" r="3.2" class="f"/>',
+  ticks: '<path d="M50 30v12M50 58v12M30 50h12M58 50h12" class="s"/>',
+  ring: '<path d="M50 34a16 16 0 0 1 16 16M66 50a16 16 0 0 1-16 16M50 66a16 16 0 0 1-16-16M34 50a16 16 0 0 1 16-16" class="s ring"/><circle cx="50" cy="50" r="1.8" class="f"/>',
+  eye: '<path d="M50 36 59 50 50 64 41 50z" class="s thin"/><path d="M50 43.5v13" class="s"/>',
+  chevron: '<path d="M41 57 50 47 59 57" class="s"/><circle cx="50" cy="40" r="1.6" class="f"/>',
+  dynamic: '<g class="dyn"><path d="M50 28v12" class="s t"/><path d="M50 60v12" class="s b"/><path d="M28 50h12" class="s l"/><path d="M60 50h12" class="s r"/></g><circle cx="50" cy="50" r="1.5" class="f"/>',
+  sigil: '<circle cx="50" cy="50" r="13" class="s thin dash"/><path d="M50 41v18M45 46l10 8M55 46l-10 8" class="s thin"/>',
+};
+UIP.cross = id => `<div class="c-xh x-${id}"><svg viewBox="0 0 100 100" aria-hidden="true">${XH_SVG[id]}</svg></div>`;
+const XH_LIST = [
+  ['none', 'None (today)', 'As it is now: no crosshair (your note, Nov 24: "it looks cleaner without it"). The wands, the bow and the Javelin still aim at the centre of the screen.'],
+  ['dot', 'Ember dot', 'A single small dot in the Curse\'s ember gold with a thin dark edge, so it reads on snow and on night sky. The least you can have.'],
+  ['ticks', 'Four ticks', 'Four short strokes round an empty centre - the classic, kept thin and small so nothing under it is covered.'],
+  ['ring', 'Broken ring', 'A thin ring in four arcs with a dot in the middle, like the altar\'s rune ring in small.'],
+  ['eye', 'Dragon\'s eye', 'A narrow diamond with a slit through it, a dragon\'s eye: the Curse\'s own shape.'],
+  ['chevron', 'Chevron', 'BO3\'s chevron: a small point-up V with a dot over it.'],
+  ['dynamic', 'Opening ticks', 'Four ticks that spread apart as you move, swing or cast and close again when you stand still - it shows when your aim is steady.'],
+  ['sigil', 'Rune sigil', 'A faint dashed circle with a dragon-script mark in it, barely there until you look for it.'],
+];
+UI_SCREENS[0][2].push(...XH_LIST.map(([id, n, w], i) => ['xh_' + id, 'Crosshair: ' + n, w, i % 2 ? 'night2' : 'firstperson', () => UIP.cross(id)]));
+XH_LIST.forEach(([id]) => { UI_STATE['xh_' + id] = 'pickx'; MENU_PAIRS['xh_' + id] = 'xh'; });
+
+// ---- (Dec 3) the Skills and the Map in our look (his pick, Dec 2: "Yes, design them in the workshop first") - two ways each
+const SKILLS = [['Destruction', 62, .4, 1], ['Conjuration', 34, .7], ['Alteration', 28, .2], ['Restoration', 31, .5], ['Illusion', 19, .1], ['Enchanting', 22, .3],
+  ['One-handed', 45, .6], ['Two-handed', 18, .1], ['Archery', 26, .8], ['Block', 21, .2], ['Heavy Armor', 15, 0], ['Smithing', 24, .4],
+  ['Light Armor', 38, .3], ['Sneak', 29, .5], ['Lockpicking', 17, .1], ['Pickpocket', 15, 0], ['Speech', 23, .6], ['Alchemy', 27, .2]];
+const PERKS = [['Novice Destruction', 1, 50, 55], ['Apprentice Destruction', 1, 50, 38], ['Adept Destruction', 1, 50, 21], ['Expert Destruction', 0, 50, 6],
+  ['Augmented Flames', 1, 28, 44], ['Augmented Frost', 1, 72, 44], ['Augmented Shock', 0, 50, 70], ['Intense Flames', 0, 22, 26], ['Deep Freeze', 0, 78, 26], ['Impact', 0, 64, 62]];
+const PERK_LINKS = [[0, 1], [1, 2], [2, 3], [0, 4], [0, 5], [0, 6], [4, 7], [5, 8], [6, 9]];
+const perkSky = () => `<svg class="pk" viewBox="0 0 100 80" aria-hidden="true">${PERK_LINKS.map(([a, b]) => `<line x1="${PERKS[a][2]}" y1="${PERKS[a][3]}" x2="${PERKS[b][2]}" y2="${PERKS[b][3]}" class="${PERKS[a][1] && PERKS[b][1] ? 'on' : ''}"/>`).join('')}${PERKS.map(([n, on, x, y], i) => `<g class="${on ? 'on' : ''}${i === 2 ? ' sel' : ''}"><circle cx="${x}" cy="${y}" r="${i === 2 ? 2.6 : 1.8}"/><text x="${x}" y="${y + 5.5}">${n}</text></g>`).join('')}</svg>`;
+UIP.skills = m => m === 'a'
+  ? `<div class="m-skA"><div class="top"><b>DESTRUCTION</b><span>LEVEL 24 &middot; 2 PERKS TO SPEND</span><i style="--v:62%"></i></div>${perkSky()}<div class="row">${SKILLS.slice(0, 7).map(([n, l, v], i) => `<div class="sk${i === 0 ? ' on' : ''}"><b>${l}</b><span>${n}</span><i style="--v:${v * 100}%"></i></div>`).join('')}</div><div class="card"><small>ADEPT DESTRUCTION &middot; NEEDS 50</small><b>Adept Destruction</b><p>Cast Adept level Destruction spells for half magicka.</p></div></div>`
+  : `<div class="m-skB"><div class="top"><b>SKILLS</b><span>LEVEL 24 &middot; 2 PERKS TO SPEND</span><i style="--v:62%"></i></div><div class="cols">${[['MAGE', 0], ['WARRIOR', 6], ['THIEF', 12]].map(([h, o]) => `<div class="col"><small>${h}</small>${SKILLS.slice(o, o + 6).map(([n, l, v, on]) => `<div class="sk${on ? ' on' : ''}"><span>${n}</span><b>${l}</b><i style="--v:${v * 100}%"></i></div>`).join('')}</div>`).join('')}</div><div class="tree"><small>DESTRUCTION &middot; 62</small>${perkSky()}<p><b>Adept Destruction</b> - cast Adept level Destruction spells for half magicka.</p></div></div>`;
+const MAP_PINS = [['Whiterun', 47, 52, 'free'], ['Riverwood', 44, 63, 'free'], ['Solitude', 30, 18, 'curse'], ['Windhelm', 72, 33, 'curse'], ['Markarth', 9, 50, 'curse'], ['Riften', 78, 74, 'curse'], ['Falkreath', 33, 78, 'curse'], ['Morthal', 37, 30, 'curse'], ['Dawnstar', 50, 18, 'curse'], ['Winterhold', 75, 16, 'curse']];
+const mapBg = () => `<div class="mapbg" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2 14 C14 8 30 12 42 9 S70 6 86 9 98 16 98 16 L98 92 L2 92Z" class="land"/><path d="M8 40c10 4 20-2 30 4s22 2 30 8 18 0 28 6" class="ridge"/><path d="M4 66c12-3 18 5 30 1s20 6 32 2 18 4 30 0" class="ridge"/><path d="M40 52c6 6 2 14 8 22" class="river"/></svg><span class="note">Skyrim's own 3D map shows here</span></div>`;
+const mapPins = () => MAP_PINS.map(([n, x, y, k]) => `<div class="pin ${k}" style="left:${x}%;top:${y}%"><i></i><span>${n}</span></div>`).join('') + `<div class="pin tab" style="left:51%;top:58%"><i></i><span>Tablet of Mysteries</span></div><div class="pin you" style="left:45%;top:61%"><i></i></div>`;
+UIP.mapui = m => m === 'a'
+  ? `<div class="m-mapA">${mapBg()}${mapPins()}<div class="top"><b>WHITEBRIDGE &middot; WHITERUN HOLD</b><span>NIGHT 12 IN 2 HOURS</span></div><div class="rose">N</div><div class="legend"><span class="free"><i></i>Echo Altar, freed</span><span class="curse"><i></i>Echo Altar, cursed</span><span class="tab"><i></i>Tablet of Mysteries</span><span class="q"><i></i>Your quest</span></div></div>`
+  : `<div class="m-mapB">${mapBg()}${mapPins()}<div class="side"><small>THE CITIES</small>${MAP_PINS.map(([n, , , k], i) => `<div class="city ${k}${i === 2 ? ' on' : ''}"><b>${n}</b><span>${k === 'free' ? 'Freed' : i === 2 ? 'Cursed &middot; 2 of 4 trials' : 'Cursed'}</span></div>`).join('')}<p>Select a freed city to travel to its Echo Altar.</p></div></div>`;
+UI_SCREENS.find(g => g[0] === 'skyrim')[2].push(
+  ['sk_a', 'Skills: A, the stars kept', 'Skyrim\'s own constellations stay (its 3D sky behind), in our look: each skill a carved tablet along the bottom with its level and a thin ember bar, the chosen skill\'s perks as gold stars and lines above, the perk you point at in a card at the right; your level and perks to spend at the top.', 'night2', () => UIP.dim() + UIP.skills('a')],
+  ['sk_b', 'Skills: B, our own page', 'All ours, like the journal: the eighteen skills in three columns (Mage, Warrior, Thief) with their levels and bars; the chosen skill\'s perk tree opens on the right as a constellation in ember, the perk you point at described under it. Up / down a skill, left / right a column, or the mouse.', 'village', () => UIP.dim() + UIP.skills('b')],
+  ['map_a', 'Map: A, its frame ours', 'Skyrim\'s 3D map stays, with our parts over it: the place and hold at the top with when the next night falls, a carved compass rose, the Curse\'s markers (every Echo Altar, freed in blue or cursed in red, the Tablet, your quest in ember) and a legend at the bottom. Our cursor, not Skyrim\'s.', 'night2', () => UIP.mapui('a')],
+  ['map_b', 'Map: B, with the cities', 'As A, plus a panel at the left listing the ten cities: freed or cursed and how many trials are left. Select a freed city to travel straight to its Echo Altar.', 'night2', () => UIP.mapui('b')],
+);
+['sk_a', 'sk_b'].forEach(k => { UI_STATE[k] = 'menu'; MENU_PAIRS[k] = 'sk'; });
+['map_a', 'map_b'].forEach(k => { UI_STATE[k] = 'menu'; MENU_PAIRS[k] = 'map'; });

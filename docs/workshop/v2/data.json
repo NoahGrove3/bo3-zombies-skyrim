@@ -1403,10 +1403,10 @@
    "id": "cb_jump",
    "sys": "combat",
    "t": "The dead jumping when struck",
-   "st": "building",
-   "what": "In the game since f88dc6b as a probe: any of the dead that moves more than 45 units right after your hit is written to the log, with why. Waiting on a log from a night where you see it.",
-   "how": "",
-   "look": "",
+   "st": "ready",
+   "what": "The probe is in your game: any of the dead that moves more than 45 units right after your hit is written to the log, with why.",
+   "how": "When you see one twitch or jump, carry on playing and tell me roughly when.",
+   "look": "Nothing to see: the log does the work.",
    "note": "\"when hitting enemies with the frostmourn rapier they twitch or teleport for a split second ... this needs to be fixed for all weapons\".",
    "since": ""
   },
@@ -1503,10 +1503,10 @@
    "id": "kb_dead",
    "sys": "menu",
    "t": "Keyboard dead with the controller connected",
-   "st": "building",
-   "what": "In the game as a probe: the first 40 keys you press in play are written to the log. Waiting on a log from a game where the keyboard stops with the controller connected.",
-   "how": "",
-   "look": "",
+   "st": "ready",
+   "what": "The probe is in your game: the first 40 keys you press in play are written to the log.",
+   "how": "Next time the keyboard stops with the controller connected, press a few keys and tell me roughly when.",
+   "look": "Nothing to see: the log does the work.",
    "note": "Your note (Nov 28): \"it doesn't work when I use my laptop's keyboard and trackpad\".",
    "since": ""
   },
@@ -2653,10 +2653,10 @@
    "id": "pt_fps",
    "sys": "world",
    "t": "Frame rate unlimited in play, 120 in the menus",
-   "st": "building",
+   "st": "ready",
    "what": "Your test: a flat 58-59 the whole session, menus and play, on the laptop's own screen (2560x1600, 240 Hz, plugged in). Ours costs about 0.3 ms a frame; our cap is 165 and VSync is off, and Community Shaders' own limiter is off - a flat 59 that never moves is a 60 cap from outside the game. To check: the NVIDIA App > Graphics > Global settings > Max Frame Rate (off), the laptop maker's app (performance / turbo mode, not silent / eco), and Windows > Display > the laptop screen at 240 Hz.",
-   "how": "",
-   "look": "",
+   "how": "Check the NVIDIA App (Graphics > Global settings > Max Frame Rate off), your laptop maker's app (performance mode) and Windows (Display > Advanced display at 240 Hz), then play.",
+   "look": "Over 60 in play; 120 in menus.",
    "note": "\"It was running at 60 FPS\"",
    "since": "418fdf7"
   },
@@ -2664,34 +2664,34 @@
    "id": "pt_sounds",
    "sys": "combat",
    "t": "Sounds that miss or land off their moment",
-   "st": "building",
-   "what": "Your test: some sounds never played and some came before or after what made them. Every sound's moment is being checked against its action.",
+   "st": "idea",
+   "what": "Checked: all 948 of the mod's sound files are in your game, so none is missing outright. Which ones were silent or early/late is the part I need from you: name the moment (or the clip and its time) and each is fixed on its own.",
    "how": "",
    "look": "",
    "note": "\"some sounds don't line up with actions\"",
-   "since": "418fdf7"
+   "since": "785f91f"
   },
   {
    "id": "pt_uiflash",
    "sys": "hud",
    "t": "Our menus every time, no Skyrim flash first",
-   "st": "building",
-   "what": "Your test: Skyrim's own menu sometimes shows, or flashes before ours.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Skyrim's Tab ring, Inventory, Magic and Esc journal are now hidden whole the moment Skyrim opens them, before their first frame is drawn; ours shows each again only once its own parts are out of sight (and if ours can't read the menu, Skyrim's is shown rather than nothing). In the game in 6220179.",
+   "how": "Open the Tab ring, Inventory, Magic and Esc quickly, many times, on the pad and the keyboard.",
+   "look": "Never a frame of Skyrim's menu before ours.",
    "note": "\"our UI often not showing ... flickers Skyrim UI before ours\"",
-   "since": "418fdf7"
+   "since": "785f91f"
   },
   {
    "id": "pt_wand",
    "sys": "classes",
-   "t": "The Carian wand: textures and tip at base; a bolt every half second",
-   "st": "building",
-   "what": "Your test: at base the wand is solid blue and its light isn't at its tip. And your ask: hold attack fires a spell every 0.5 s again, with a different spell each tier - eight options to choose from on the Weapons tab.",
-   "how": "",
-   "look": "",
+   "t": "The Carian Wand: hold to fire, no solid blue, the tip's light",
+   "st": "built",
+   "what": "Holding attack fires a bolt every 0.5 s again at every tier (a tap fires one; the Arcane Ray hold is retired). The solid blue at Base was Skyrim's default enchantment glow (the wand's cast had no shader of its own) - it wears one that draws nothing now. The tip's light is placed by measuring the wand you hold. In the game in 6220179. Which spell each tier fires is your pick: Weapons > Carian Wand spells.",
+   "how": "Destruction, the wand at Base: hold attack, then tap.",
+   "look": "No blue over the wand; the light at its very tip; a bolt every half second while held.",
    "note": "\"revert the wand back to the original casting when holding it fires a spell every half a second\"",
-   "since": "418fdf7"
+   "since": "785f91f"
   },
   {
    "id": "pt_trails",
@@ -2708,12 +2708,12 @@
    "id": "pt_waitnight",
    "sys": "nights",
    "t": "Waiting for the night",
-   "st": "building",
-   "what": "Your test: the countdown ran, no dead came and its sound kept starting over.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "The likely cause: right after a wait the clock could slip a moment back over dusk, which ended the countdown (a dawn) and began it again the next frame - its sound with it, over and over. And Skyrim can keep calling you \"in mid-air\" after a wait, which held every spawn. Now a slip back over dusk during the countdown is set on dusk again, and \"mid-air\" for more than four seconds with the ground under your feet no longer holds the night; if nothing rises for 15 s the log says why. In the game in 6220179.",
+   "how": "Wait until night at the rest screen, then stand still.",
+   "look": "The countdown runs once, its sound once, and the dead come.",
    "note": "\"no enemies spawned, audio kept replaying\"",
-   "since": "418fdf7"
+   "since": "785f91f"
   },
   {
    "id": "pt_inventory",
@@ -2730,34 +2730,34 @@
    "id": "pt_trialsfx",
    "sys": "altars",
    "t": "The trials' visuals remade",
-   "st": "building",
-   "what": "Your ask: the trials' look made again - a section on the Altars tab to build it with you there first.",
+   "st": "idea",
+   "what": "Designed: Weapons > Trials remade - each of the four trials' steps as they'd play, and three looks for each on the real Echo Altar. Pick a look for each (and change any step); built after you pick.",
    "how": "",
    "look": "",
    "note": "\"Trials visuals completely remade\"",
-   "since": "418fdf7"
+   "since": "785f91f"
   },
   {
    "id": "pt_light",
    "sys": "armour",
    "t": "The light source: three more ideas",
-   "st": "building",
-   "what": "Your ask: three more fitting ideas beside the Dragonborn Cloak, each shown on a real in-game player model.",
+   "st": "idea",
+   "what": "Three more on you in 3D (Weapons > Light source, at the bottom): Ember Halo, Kynareth's Motes and Ashen Wake, beside the Dragonborn Cloak as it is. Pick one or keep the Cloak.",
    "how": "",
    "look": "",
    "note": "\"3 more genius fitting ideas\"",
-   "since": "418fdf7"
+   "since": "785f91f"
   },
   {
    "id": "pt_review",
    "sys": "stability",
    "t": "The full review of the mod",
    "st": "building",
-   "what": "Your ask: every system, model, weapon effect and trial read through against the logs, the release history and the Systems tab - what's broken, out of date or doesn't agree - written up.",
+   "what": "First pass done (Dec 3): the stuck night's log read line by line (above); every one of the mod's models checked for textures your game lacks - only the Spellsword trousers' normal maps (fixed) and four old wonder models nothing shows any more (Frostbinder, Wolf Crown, Barrowhorn, Fang: to be removed); every sound file checked (all 948 there); every lookup of our own records checked for the wrong kind - three effect shaders that never showed (fixed). Still to go: every system against the Systems tab, (Minemiz Archery's files, another author's, are out of the repository now; they stay in your game from his own mod).",
    "how": "",
    "look": "",
    "note": "\"Full professional deep-dive analysis of everything\"",
-   "since": "418fdf7"
+   "since": "785f91f"
   },
   {
    "id": "al_stick",
@@ -2840,56 +2840,78 @@
    "id": "pt_nobody",
    "sys": "nights",
    "t": "The night stuck: the dead without bodies",
-   "st": "building",
-   "what": "Your test (23:06): the night kept raising the dead 2,000-4,000 away, Skyrim never gave them bodies, so none reached you and they were replaced again and again until you skipped the night. Before it, some stood still far off, \"in combat\" with you but not walking. Being found (with the full review): what stops Skyrim loading their bodies mid-night, and the night never spinning on it.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "From your log: at 23:06 Skyrim stopped giving new bodies to anyone (the dead, and the Wyrmspine Pike you had just taken), and the night kept replacing the bodiless with more that never loaded. Before it, the dead raised 2,000-3,000 away stood still in combat with you. Now: they rise at the spawn points nearest you first (within 1,800 when there are any); a stall like that is watched for - three of the dead bodiless for 6 s - and while it lasts nothing is raised, replaced or set down (each made it worse), the log says what Skyrim was doing, and the night goes on the moment bodies come. If none come for 45 s the bodiless crumble and the wave counts; a second stall in one night brings dawn, and the night counts. In the game in 6220179.",
+   "how": "Play a full night in Riverwood with the Tester's Kit as you did.",
+   "look": "The dead coming from the near spawn points and reaching you; no endless \"fell behind\" replacing. If it ever stalls, the night carries on or dawn comes - never stuck.",
    "note": "\"it got stuck and enemies werent spawning anymore mid night\"",
-   "since": "78d4d78"
+   "since": "785f91f"
   },
   {
    "id": "cc_stance",
    "sys": "loading",
    "t": "The creator: no fighting stance",
-   "st": "building",
-   "what": "Your test: as the creator first opens you stand with your fists up until you change race.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "As the creator opens your hands are lowered and you are set back to standing - again a moment later, once the menu's camera is up. In the game in 6220179.",
+   "how": "Start a new game and open the creator.",
+   "look": "Standing relaxed from the first moment, before you change race.",
    "note": "your Character creator test (failed)",
-   "since": "78d4d78"
+   "since": "785f91f"
   },
   {
    "id": "ss_purple",
    "sys": "armour",
    "t": "The Spellsword set's purple patches",
-   "st": "building",
-   "what": "Your clips: in third person the Spellsword set wears heavy purple-black patches - not your pick (your answer). Being found and fixed.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Found: the purple-black was the trousers' missing normal maps - they came from the Black Mage Armor mod you took out. The two maps are back in your game (Data\\textures\\BlackMage, from the copy in un_tmp). Your new set (Weapons > Armour looks > Spellsword) replaces the trousers anyway.",
+   "how": "Spellsword set, third person.",
+   "look": "No purple-black patches.",
    "note": "\"No, that's wrong\"",
-   "since": "78d4d78"
+   "since": "785f91f"
   },
   {
    "id": "ss_newset",
    "sys": "armour",
    "t": "A new Spellsword armour set",
-   "st": "building",
-   "what": "Your ask: the trousers (another author's robe) cut through the body. Four full sets to choose from in the workshop, from light leather-and-steel to battlemage plate, built from Skyrim's own armour only (they fit every body and can go on Nexus), each shown on a real player model.",
+   "st": "idea",
+   "what": "Four of Skyrim's own sets on you, read from your game: Elven, Glass, Stalhrim (light) and Nordic Carved. Pick one in Weapons > Armour looks > Spellsword; it's built after you pick.",
    "how": "",
    "look": "",
    "note": "\"the spellsword pants are cutting through the player model can we give spellsword a new armor set for me to choose from?\"",
-   "since": "78d4d78"
+   "since": "785f91f"
   },
   {
    "id": "ui_ownscreens",
    "sys": "hud",
    "t": "Skills and Map in our style",
-   "st": "building",
-   "what": "Your pick: the Skills and the Map designed in the workshop's In-game UI tab first, then built. (The Inventory and Magic are ours already - see \"Our Inventory and Magic on a controller\".)",
+   "st": "idea",
+   "what": "Designed: In-game UI > Skyrim's menus - Skills A (the stars kept) / B (our own page) and Map A (its frame ours) / B (with the cities). Pick one of each; built after you pick.",
    "how": "",
    "look": "",
    "note": "\"Yes, design them in the workshop first\"",
-   "since": "78d4d78"
+   "since": "785f91f"
+  },
+  {
+   "id": "tb_glow",
+   "sys": "tablet",
+   "t": "The Tablet reel's rarity glow; the Mace of the Bound's mark",
+   "st": "built",
+   "what": "From your log (\"record F28 missing\"): the reel's rarity glow and two violet marks (the Mace of the Bound's brand, one other) looked their shaders up the wrong way and never showed. Fixed in 6220179 and 785f91f.",
+   "how": "Roll the Tablet; hit the dead with the Mace of the Bound.",
+   "look": "The reel's weapon glowing in its rarity colour; a violet mark on the struck.",
+   "note": "",
+   "since": "785f91f"
+  },
+  {
+   "id": "ui_crosshair",
+   "sys": "hud",
+   "t": "A crosshair to choose",
+   "st": "idea",
+   "what": "Your ask (Dec 3): previews of what a crosshair could look like. Eight at true size over your own frames in In-game UI > During a night (the last eight): none (today), ember dot, four ticks, broken ring, dragon's eye, chevron, opening ticks, rune sigil. Built after you pick.",
+   "how": "",
+   "look": "",
+   "note": "\"can you also give me previews for what the crosshair could look like?\"",
+   "since": "785f91f"
   }
  ],
  "decisions": [],
@@ -4021,22 +4043,74 @@
    "pick": "Four styles, from Skyrim's own armour only",
    "where": "chat",
    "done": "Being made for the Weapons tab."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "hud",
+   "q": "Finish everything being built",
+   "pick": "Fixed what could be fixed; the rest made ready for your picks",
+   "where": "chat",
+   "done": "The stuck night, the wait-for-night loop, the creator, the menus' flash, the wand, the purple patches and the Tablet's glows fixed (6220179, 785f91f); the Spellsword sets, Skills and Map, the trials, three more lights, the wand's spells and a crosshair to pick in the workshop. Still building: the particle trails and the rest of the review."
   }
  ],
  "latest": {
-  "build": "78d4d78",
-  "when": "Dec 2, late night",
-  "title": "From your night test: our menus on a controller, Mod Configuration straight to ours, the slide out",
+  "build": "785f91f",
+  "when": "Dec 3, after midnight",
+  "title": "Everything being built: fixed, or ready for your pick - and a crosshair to choose",
   "changes": [
-   "Our Inventory and Magic now show on a controller at once (Skyrim's showed until you moved the mouse).",
-   "Mod Configuration opens straight to our settings; backing out returns to our menu.",
-   "The Tab ring's animated signs load (a path mistake kept them plain).",
-   "The slide is removed completely.",
-   "On your PC now (installed 23:55), with the Tablet lineup to your final picks (the Sweetroll and the Egg Sac out of the roll).",
-   "Being built: the night that got stuck (the dead without bodies), the creator's fighting stance, the Spellsword's purple patches, four new Spellsword sets, Skills and Map designs, and everything still open from earlier today."
+   "The stuck night: the dead rise near you first; if Skyrim stops giving bodies, nothing is replaced in a loop and the night carries on (or dawn comes and it counts).",
+   "Waiting for night: the countdown can't restart itself, and a body Skyrim wrongly calls mid-air no longer holds the dead.",
+   "The creator opens with you standing relaxed; Skyrim's menus never flash before ours.",
+   "The Carian Wand: hold fires every half second again; no solid blue at Base; the light at its tip.",
+   "The Spellsword's purple patches: two missing textures put back on your PC.",
+   "The Tablet reel's rarity glow and the Mace of the Bound's mark show (they never did).",
+   "To pick: a crosshair, the Spellsword's new set, Skills and Map, the trials' look, the wand's spells, three more lights.",
+   "Still building: the particle trails, and the rest of the full review."
   ]
  },
  "waiting": [
+  {
+   "tab": "ui",
+   "sub": "screens",
+   "where": "In-game UI > Every screen > During a night (the last eight)",
+   "what": "Pick a crosshair",
+   "about": "Eight at true size over your own frames: none (today), ember dot, four ticks, broken ring, dragon's eye, chevron, opening ticks, rune sigil."
+  },
+  {
+   "tab": "weapons",
+   "sub": "armour",
+   "where": "Weapons > Armour looks > Spellsword",
+   "what": "Pick the Spellsword's new set",
+   "about": "Elven, Glass, Stalhrim (light) or Nordic Carved - Skyrim's own, on you, read from your game."
+  },
+  {
+   "tab": "ui",
+   "sub": "screens",
+   "where": "In-game UI > Every screen > Skyrim's menus (the last four)",
+   "what": "Pick the Skills and the Map",
+   "about": "Skills: the stars kept, or our own page. Map: its frame ours, or with the cities."
+  },
+  {
+   "tab": "weapons",
+   "sub": "trials",
+   "where": "Weapons > Trials remade",
+   "what": "Pick a look for each trial",
+   "about": "The four trials' steps, and three looks each on the real Echo Altar."
+  },
+  {
+   "tab": "weapons",
+   "sub": "wand",
+   "where": "Weapons > Carian Wand spells",
+   "what": "Pick the wand's spell at each tier",
+   "about": "Eight at Base, I, II, III and Legendary."
+  },
+  {
+   "tab": "weapons",
+   "sub": "light",
+   "where": "Weapons > Light source (bottom)",
+   "what": "Three more lights on you",
+   "about": "Ember Halo, Kynareth's Motes, Ashen Wake - or keep the Cloak."
+  },
   {
    "tab": "now",
    "sub": "",
@@ -4046,6 +4120,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "785f91f",
+   "when": "2026-12-03 00:23",
+   "what": "The Mace of the Bound's violet mark and the other purple soul shader looked up as effect shaders (Forms::Ours never found them); the Spellsword's four candidate sets packed for the workshop"
+  },
+  {
+   "sha": "6220179",
+   "when": "2026-12-03 00:12",
+   "what": "The stuck night guarded, the wait-for-night loop, the creator's stance, the flash of Skyrim's menus, the wand's base glow and hold-fire, the Tablet reel's glow"
+  },
   {
    "sha": "78d4d78",
    "when": "2026-12-02 23:31",
@@ -23397,7 +23481,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "78d4d78",
+ "checked": "785f91f",
  "tablooks": {
   "fushammer": [
    {
