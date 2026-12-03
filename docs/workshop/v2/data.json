@@ -2004,12 +2004,12 @@
    "id": "pz_bo3",
    "sys": "altars",
    "t": "A BO3-style puzzle for each city",
-   "st": "ready",
-   "what": "Your picks and answers: ten optional puzzles, 10,000 Cursed Essence each, once a game, each waking near a found city's Echo Altar with its steps in the tracker. Now previewed (Dec 3) at the bottom of Weapons > Trials remade: each drawn round the real Echo Altar playing through its steps - the soul chests, the Gildergreen's sap, the ravens, Ysgramor's flame, the pylons and lifts, the skulls, the graves, the lily pads, the candles and the crystals. Mark each right or say what to change.",
+   "st": "idea",
+   "what": "Off for now (your note, Dec 3: \"remove the bonus quests for now\"): nothing wakes, nothing stands round the altars, nothing in the tracker; any pieces an older build laid are taken away. All ten are kept whole in the code, with their previews at the bottom of Weapons > Trials remade, to turn back on. In the game in 9e17257.",
    "how": "Walk to a city you've found and go near its Echo Altar; follow the tracker's line.",
    "look": "The pieces round the altar; 10,000 essence when it's solved.",
    "note": "",
-   "since": "d331bd6"
+   "since": "9e17257"
   },
   {
    "id": "cw_realfire",
@@ -2686,12 +2686,12 @@
    "id": "pt_wand",
    "sys": "classes",
    "t": "The Carian Wand: hold to fire, no solid blue, the tip's light",
-   "st": "ready",
-   "what": "Holding attack fires a bolt every 0.5 s again at every tier (a tap fires one; the Arcane Ray hold is retired). The solid blue at Base was Skyrim's default enchantment glow (the wand's cast had no shader of its own) - it wears one that draws nothing now. The tip's light is placed by measuring the wand you hold. In the game in 6220179. Which spell each tier fires is your pick: Weapons > Carian Wand spells.",
-   "how": "Destruction, the wand at Base: hold attack, then tap.",
-   "look": "No blue over the wand; the light at its very tip; a bolt every half second while held.",
+   "st": "built",
+   "what": "Holding attack looses your picked spell every half second (a tap, one): Base the Glintstone Bolt, Tier I the Frost Lance (through the first to the next), Tier II the Comet (slow, bursts and throws back), Tier III Azur's Comet (faster, bursts and pierces on), Legendary the Carian Greatsword (a sweep of blue light in front). No solid blue at Base; the tip's light at the tip; the look's trail from Tier I. In the game in 9e17257.",
+   "how": "Destruction: hold attack with the wand at each tier (the Tester's Kit sets the tier).",
+   "look": "Each tier its own spell, one every half second while held.",
    "note": "\"revert the wand back to the original casting when holding it fires a spell every half a second\"",
-   "since": "785f91f"
+   "since": "9e17257"
   },
   {
    "id": "pt_trails",
@@ -2923,6 +2923,17 @@
    "look": "A crisp streak behind each swing (gold on the Slayer's saber and the Tablet's weapons); motes trailing behind you as you move.",
    "note": "",
    "since": "8ae51ed"
+  },
+  {
+   "id": "al_trialpay",
+   "sys": "altars",
+   "t": "Each Echo Altar trial pays 1,000 Cursed Essence",
+   "st": "built",
+   "what": "Your note (Dec 3): \"make the echo alter trials give 1k cursed essence when completed\" - each of a city's four trials pays 1,000 Cursed Essence as it's completed (before: 500, 1,000, 1,500, 2,000 as they went). In the game in 9e17257.",
+   "how": "Complete a trial at an Echo Altar.",
+   "look": "Your Cursed Essence goes up by 1,000 with the COMPLETE banner.",
+   "note": "\"make the echo alter trials give 1k cursed essence when completed\"",
+   "since": "9e17257"
   }
  ],
  "decisions": [],
@@ -4062,28 +4073,44 @@
    "pick": "Fixed what could be fixed; the rest made ready for your picks",
    "where": "chat",
    "done": "The stuck night, the wait-for-night loop, the creator, the menus' flash, the wand, the purple patches and the Tablet's glows fixed (6220179, 785f91f); the Spellsword sets, Skills and Map, the trials, three more lights, the wand's spells and a crosshair to pick in the workshop. Still building: the particle trails and the rest of the review."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "altars",
+   "q": "The ten optional city puzzles",
+   "pick": "Off for now",
+   "where": "chat",
+   "done": "Turned off in 9e17257, kept whole to turn back on."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "altars",
+   "q": "What an Echo Altar trial pays",
+   "pick": "1,000 Cursed Essence each",
+   "where": "chat",
+   "done": "Built in 9e17257."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "classes",
+   "q": "The Carian Wand's spell at each tier",
+   "pick": "Glintstone Bolt, Frost Lance, Comet, Azur's Comet, Carian Greatsword",
+   "where": "doc",
+   "done": "Built in 9e17257; the Battle-mage's moves in the workshop show them."
   }
  ],
  "latest": {
-  "build": "8ae51ed",
-  "when": "Dec 3, morning",
-  "title": "Every build finished: trails on every weapon, the review done",
+  "build": "9e17257",
+  "when": "Dec 3, late morning",
+  "title": "The wand's spells, the trials' pay, the bonus puzzles off",
   "changes": [
-   "Trails on every weapon: the Summoner's quarterstaff, the Alchemist's scythe, the Spellbound Rapier with an element, the Carian Wand - and, in gold, the Dragon Slayer's saber and the Tablet's weapons; motes trailing behind you with your armour's aura (third person).",
-   "The full review done: the last pass checked every Mod Configuration setting against the game and every entry here against what the game does now.",
-   "Still from last night, to test: the stuck night guarded, the wait-for-night loop, the creator standing, no flash of Skyrim's menus, the wand held to fire, the Tablet's glows.",
-   "Waiting for your picks: a crosshair, the Spellsword's set, Skills and Map, the trials, the wand's spells, three more lights.",
-   "On your PC now (installed 09:35)."
+   "The Carian Wand: held, each tier looses your pick every half second - Glintstone Bolt, Frost Lance, Comet, Azur's Comet, Carian Greatsword.",
+   "Each Echo Altar trial pays 1,000 Cursed Essence when completed.",
+   "The ten optional city puzzles are off for now (kept whole, to turn back on).",
+   "The Battle-mage's moves in the workshop show the wand's new spells."
   ]
  },
  "waiting": [
-  {
-   "tab": "weapons",
-   "sub": "trials",
-   "where": "Weapons > Trials remade (bottom)",
-   "what": "Check the ten optional trials",
-   "about": "Your Nov 29 picks, 10,000 Cursed Essence each, drawn round the Echo Altar playing through: mark each right or say what to change."
-  },
   {
    "tab": "ui",
    "sub": "screens",
@@ -4114,13 +4141,6 @@
   },
   {
    "tab": "weapons",
-   "sub": "wand",
-   "where": "Weapons > Carian Wand spells",
-   "what": "Pick the wand's spell at each tier",
-   "about": "Eight at Base, I, II, III and Legendary."
-  },
-  {
-   "tab": "weapons",
    "sub": "light",
    "where": "Weapons > Light source (bottom)",
    "what": "Three more lights on you",
@@ -4135,6 +4155,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "9e17257",
+   "when": "2026-12-03 10:57",
+   "what": "The Carian Wand fires his picked spell each tier while held (Base Glintstone Bolt, I Frost Lance, II Comet, III Azur's Comet, Legendary Carian Greatsword); the ten optional puzzles off for now; each Echo Altar trial pays 1,000 Cursed Essence"
+  },
   {
    "sha": "8ae51ed",
    "when": "2026-12-03 09:08",
@@ -13894,16 +13919,16 @@
   },
   "destruction": {
    "el": "arcane",
-   "why": "The Battle-mage is the caster: a tap fires (0.5 s between shots), a hold channels a beam that costs magicka, and power builds the longer you keep it up.",
+   "why": "The Battle-mage is the caster: hold attack and the Carian Wand looses a spell every half second - each tier its own, your picks (Dec 3). A tap fires one.",
    "moves": [
     [
-     "light",
-     "Tap: the bolt (0.5 s between shots)",
+     "t0",
+     "Base: Glintstone Bolt",
      [
       [
        "glint",
        "Glintstone Bolt",
-       "A tap fires a glintstone bolt that bends a little toward the nearest of the dead.",
+       "A small glintstone bolt that bends a little toward the nearest of the dead - one at Base, a pair from Tier I.",
        [
         {
          "k": "act",
@@ -13981,11 +14006,17 @@
          "r": "die"
         }
        ]
-      ],
+      ]
+     ]
+    ],
+    [
+     "t1",
+     "Tier I: Frost Lance",
+     [
       [
-       "spread",
-       "Arcane Spread",
-       "A tap fires three smaller bolts in a fan.",
+       "lance",
+       "Frost Lance",
+       "A lance of ice flown straight from the tip: it strikes the first of the dead and goes on through to the next.",
        [
         {
          "k": "act",
@@ -13996,7 +14027,7 @@
          "k": "bolt",
          "t": 0.25,
          "to": "t0",
-         "d": 0.4,
+         "d": 0.22,
          "curve": false,
          "hit": {
           "role": "impact",
@@ -14004,85 +14035,20 @@
           "size": 0.5
          },
          "from": "hand",
-         "size": 0.6
-        },
-        {
-         "k": "bolt",
-         "t": 0.25,
-         "to": "t4",
-         "d": 0.4,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.5
-         },
-         "from": "hand",
-         "size": 0.6
-        },
-        {
-         "k": "bolt",
-         "t": 0.25,
-         "to": "t2",
-         "d": 0.45,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.5
-         },
-         "from": "hand",
-         "size": 0.6
+         "size": 0.7,
+         "el": "frost"
         },
         {
          "k": "react",
-         "t": 0.66,
+         "t": 0.47,
          "who": "t0",
          "r": "elem"
-        },
-        {
-         "k": "react",
-         "t": 0.66,
-         "who": "t4",
-         "r": "elem"
-        },
-        {
-         "k": "react",
-         "t": 0.7,
-         "who": "t2",
-         "r": "elem"
-        }
-       ]
-      ],
-      [
-       "pierce",
-       "Piercing Ray",
-       "A tap fires a narrow ray that passes through the first of the dead into the next.",
-       [
-        {
-         "k": "act",
-         "a": "cast",
-         "t": 0.2
-        },
-        {
-         "k": "bolt",
-         "t": 0.25,
-         "to": "t0",
-         "d": 0.25,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.5
-         },
-         "from": "hand",
-         "size": 0.6
         },
         {
          "k": "bolt",
          "t": 0.5,
          "to": "t1",
-         "d": 0.25,
+         "d": 0.22,
          "curve": false,
          "hit": {
           "role": "impact",
@@ -14090,78 +14056,53 @@
           "size": 0.5
          },
          "from": "t0",
-         "size": 0.6
+         "size": 0.6,
+         "el": "frost"
         },
         {
          "k": "react",
-         "t": 0.5,
-         "who": "t0",
-         "r": "elem"
-        },
-        {
-         "k": "react",
-         "t": 0.75,
+         "t": 0.72,
          "who": "t1",
          "r": "elem"
-        }
-       ]
-      ],
-      [
-       "seeker",
-       "Seeker Motes",
-       "New: A tap fires two small motes of magicka that loop out and each seek a different one of the dead.",
-       [
+        },
         {
          "k": "act",
          "a": "cast",
-         "t": 0.2
+         "t": 0.75
         },
         {
          "k": "bolt",
-         "t": 0.25,
+         "t": 0.8,
          "to": "t4",
-         "d": 0.6,
-         "curve": true,
+         "d": 0.22,
+         "curve": false,
          "hit": {
           "role": "impact",
           "opt": "core",
-          "size": 0.4
+          "size": 0.5
          },
          "from": "hand",
-         "size": 0.45
-        },
-        {
-         "k": "bolt",
-         "t": 0.3,
-         "to": "t2",
-         "d": 0.65,
-         "curve": true,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.4
-         },
-         "from": "hand",
-         "size": 0.45
+         "size": 0.7,
+         "el": "frost"
         },
         {
          "k": "react",
-         "t": 0.85,
+         "t": 1.02,
          "who": "t4",
-         "r": "elem"
-        },
-        {
-         "k": "react",
-         "t": 0.95,
-         "who": "t2",
-         "r": "elem"
+         "r": "die"
         }
        ]
-      ],
+      ]
+     ]
+    ],
+    [
+     "t2",
+     "Tier II: Comet",
+     [
       [
-       "runebolt",
-       "Rune Bolt",
-       "New: Each bolt writes a rune on the one it hits; the 3rd rune on the same one bursts on the dead around it.",
+       "comet",
+       "Comet",
+       "A slow, heavy star of magicka that bursts on the first of the dead it meets, throwing back all near it.",
        [
         {
          "k": "act",
@@ -14172,40 +14113,27 @@
          "k": "bolt",
          "t": 0.25,
          "to": "t0",
-         "d": 0.35,
+         "d": 0.75,
          "curve": false,
          "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
+          "role": "burst",
+          "opt": "big",
+          "size": 1.0
          },
          "from": "hand",
-         "size": 1
+         "size": 1.6
         },
         {
-         "k": "act",
-         "a": "cast",
-         "t": 0.7
+         "k": "react",
+         "t": 1.0,
+         "who": "near:220@t0",
+         "r": "stagger"
         },
         {
-         "k": "bolt",
-         "t": 0.75,
-         "to": "t0",
-         "d": 0.35,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
-         },
-         "from": "hand",
-         "size": 1
-        },
-        {
-         "k": "mark",
-         "t": 1.1,
-         "at": "t0",
-         "d": 0.6
+         "k": "react",
+         "t": 1.05,
+         "who": "t0",
+         "r": "die"
         },
         {
          "k": "act",
@@ -14215,43 +14143,35 @@
         {
          "k": "bolt",
          "t": 1.25,
-         "to": "t0",
-         "d": 0.35,
+         "to": "t4",
+         "d": 0.75,
          "curve": false,
          "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
+          "role": "burst",
+          "opt": "big",
+          "size": 1.0
          },
          "from": "hand",
-         "size": 1
-        },
-        {
-         "k": "fx",
-         "t": 1.62,
-         "role": "burst",
-         "opt": "nova",
-         "at": "t0",
-         "size": 0.8
+         "size": 1.6
         },
         {
          "k": "react",
-         "t": 1.65,
-         "who": "near:260@t0",
-         "r": "stagger"
-        },
-        {
-         "k": "react",
-         "t": 1.7,
-         "who": "t0",
+         "t": 2.0,
+         "who": "t4",
          "r": "die"
         }
        ]
-      ],
+      ]
+     ]
+    ],
+    [
+     "t3",
+     "Tier III: Azur's Comet",
+     [
       [
-       "shard",
-       "Crystal Shard",
-       "New: A tap fires a slow, heavy crystal of magicka that shatters on the one it hits, cutting the dead beside it.",
+       "azur",
+       "Azur's Comet",
+       "A brighter, faster comet that bursts on the first of the dead and pierces on to burst again beyond it.",
        [
         {
          "k": "act",
@@ -14262,322 +14182,46 @@
          "k": "bolt",
          "t": 0.25,
          "to": "t0",
-         "d": 0.6,
-         "curve": false,
-         "hit": {
-          "role": "burst",
-          "opt": "spikes",
-          "size": 0.6
-         },
-         "from": "hand",
-         "size": 0.9
-        },
-        {
-         "k": "react",
-         "t": 0.86,
-         "who": "t0",
-         "r": "stagger"
-        },
-        {
-         "k": "react",
-         "t": 0.9,
-         "who": "near:220@t0",
-         "r": "elem"
-        }
-       ]
-      ]
-     ]
-    ],
-    [
-     "heavy",
-     "Hold: the beam (costs magicka)",
-     [
-      [
-       "ray",
-       "Arcane Ray",
-       "Hold: a beam of raw magicka from the wand's tip that grows wider and hotter the longer you hold it, draining your magicka while it runs.",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 2.2
-        },
-        {
-         "k": "beam",
-         "mana": 1,
-         "t": 0.3,
-         "d": 2.1,
-         "to": "t0"
-        },
-        {
-         "k": "react",
-         "t": 0.4,
-         "who": "t0",
-         "r": "shock"
-        },
-        {
-         "k": "react",
-         "t": 2.2,
-         "who": "t0",
-         "r": "die"
-        },
-        {
-         "k": "fx",
-         "t": 2.25,
-         "role": "impact",
-         "opt": "core",
-         "at": "t0",
-         "size": 0.8
-        }
-       ]
-      ],
-      [
-       "fork",
-       "Forking Beam",
-       "Hold: a beam that forks to two more of the dead near the one it holds (it costs magicka while it runs).",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 2.2
-        },
-        {
-         "k": "beam",
-         "mana": 1,
-         "t": 0.3,
-         "d": 2.1,
-         "to": "t0",
-         "fork": [
-          "t1",
-          "t4"
-         ]
-        },
-        {
-         "k": "react",
-         "t": 0.4,
-         "who": "t0",
-         "r": "shock"
-        },
-        {
-         "k": "react",
-         "t": 0.5,
-         "who": "t1",
-         "r": "shock"
-        },
-        {
-         "k": "react",
-         "t": 0.5,
-         "who": "t4",
-         "r": "shock"
-        },
-        {
-         "k": "react",
-         "t": 2.2,
-         "who": "t0",
-         "r": "die"
-        }
-       ]
-      ],
-      [
-       "disintegrate",
-       "Disintegrate",
-       "Hold: a beam that burns a line through the dead; what it kills bursts in magicka (it costs magicka while it runs).",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 2.2
-        },
-        {
-         "k": "beam",
-         "mana": 1,
-         "t": 0.3,
-         "d": 2.1,
-         "to": "t1"
-        },
-        {
-         "k": "react",
-         "t": 0.5,
-         "who": "line",
-         "r": "burn"
-        },
-        {
-         "k": "react",
-         "t": 1.4,
-         "who": "t0",
-         "r": "die"
-        },
-        {
-         "k": "fx",
-         "t": 1.45,
-         "role": "burst",
-         "opt": "big",
-         "at": "t0",
-         "size": 0.6
-        },
-        {
-         "k": "react",
-         "t": 2.2,
-         "who": "t1",
-         "r": "die"
-        },
-        {
-         "k": "fx",
-         "t": 2.25,
-         "role": "burst",
-         "opt": "big",
-         "at": "t1",
-         "size": 0.6
-        }
-       ]
-      ],
-      [
-       "orb",
-       "Arcane Orb",
-       "New: Hold to grow a crackling orb on the wand's tip (it costs magicka); let go and it flies out and bursts.",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 1.4
-        },
-        {
-         "k": "fx",
-         "t": 0.3,
-         "role": "impact",
-         "opt": "drain",
-         "at": "me",
-         "size": 0.5
-        },
-        {
-         "k": "fx",
-         "t": 0.9,
-         "role": "impact",
-         "opt": "core",
-         "at": "me",
-         "size": 0.7
-        },
-        {
-         "k": "act",
-         "a": "cast",
-         "t": 1.6
-        },
-        {
-         "k": "bolt",
-         "t": 1.65,
-         "to": "t0",
-         "d": 0.5,
+         "d": 0.4,
          "curve": false,
          "hit": {
           "role": "burst",
           "opt": "big",
-          "size": 1.1
+          "size": 0.9
          },
          "from": "hand",
-         "size": 1.3
+         "size": 1.4
         },
         {
          "k": "react",
-         "t": 2.2,
-         "who": "near:320@t0",
-         "r": "die"
-        }
-       ]
-      ],
-      [
-       "tether",
-       "Mana Tether",
-       "New: Hold: the beam lifts the one it holds off the ground; let go and it slams down, staggering the dead round it (it costs magicka).",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 1.8
-        },
-        {
-         "k": "beam",
-         "mana": 1,
-         "t": 0.3,
-         "d": 1.7,
-         "to": "t0"
-        },
-        {
-         "k": "react",
-         "t": 0.4,
-         "who": "t0",
-         "r": "lift"
-        },
-        {
-         "k": "fx",
-         "t": 2.05,
-         "role": "burst",
-         "opt": "nova",
-         "at": "t0",
-         "size": 0.8
-        },
-        {
-         "k": "react",
-         "t": 2.1,
-         "who": "near:280@t0",
+         "t": 0.65,
+         "who": "near:160@t0",
          "r": "stagger"
         },
         {
          "k": "react",
-         "t": 2.1,
+         "t": 0.68,
          "who": "t0",
          "r": "die"
-        }
-       ]
-      ],
-      [
-       "voidbeam",
-       "Void Rend",
-       "New: Hold: a beam that tears a rift where it holds; let go and the rift pulls the dead in and bursts (it costs magicka).",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 1.6
         },
         {
-         "k": "beam",
-         "mana": 1,
-         "t": 0.3,
-         "d": 1.5,
-         "to": "t0"
-        },
-        {
-         "k": "fx",
-         "t": 1.8,
-         "role": "ground",
-         "opt": "rune",
-         "at": "t0",
-         "size": 0.9
+         "k": "bolt",
+         "t": 0.7,
+         "to": "t1",
+         "d": 0.35,
+         "curve": false,
+         "hit": {
+          "role": "burst",
+          "opt": "big",
+          "size": 0.9
+         },
+         "from": "t0",
+         "size": 1.4
         },
         {
          "k": "react",
-         "t": 1.9,
-         "who": "near:300@t0",
-         "r": "pull"
-        },
-        {
-         "k": "fx",
-         "t": 2.4,
-         "role": "burst",
-         "opt": "nova",
-         "at": "t0",
-         "size": 1
-        },
-        {
-         "k": "react",
-         "t": 2.45,
-         "who": "near:300@t0",
+         "t": 1.05,
+         "who": "t1",
          "r": "die"
         }
        ]
@@ -14585,366 +14229,62 @@
      ]
     ],
     [
-     "special",
-     "Special",
+     "t4",
+     "Legendary: Carian Greatsword",
      [
       [
-       "starfall",
-       "Starfall",
-       "Every 25th bolt, twelve great bolts rain down in front of you.",
+       "greatsword",
+       "Carian Greatsword",
+       "A great sword of blue light swung where you aim: everything in a wide arc in front is cut and thrown back.",
        [
         {
          "k": "act",
-         "a": "cast",
-         "t": 0.2
-        },
-        {
-         "k": "rain",
-         "t": 0.4,
-         "n": 12,
-         "d": 1.4,
-         "at": "t0",
-         "R": 230,
-         "size": 0.9,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.7
-         }
-        },
-        {
-         "k": "react",
-         "t": 0.9,
-         "who": "near:260@t0",
-         "r": "stagger"
-        },
-        {
-         "k": "react",
-         "t": 1.6,
-         "who": "near:260@t0",
-         "r": "die"
-        }
-       ]
-      ],
-      [
-       "echo",
-       "Arcane Echo",
-       "Beam kills leave a rune that bursts a second later.",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 1.2
-        },
-        {
-         "k": "beam",
-         "mana": 1,
-         "t": 0.3,
-         "d": 1.1,
-         "to": "t0"
-        },
-        {
-         "k": "react",
-         "t": 1.3,
-         "who": "t0",
-         "r": "die"
-        },
-        {
-         "k": "mark",
-         "t": 1.35,
-         "at": "t0",
-         "d": 1.0
-        },
-        {
-         "k": "fx",
-         "t": 2.3,
-         "role": "burst",
-         "opt": "nova",
-         "at": "t0",
-         "size": 0.7
-        },
-        {
-         "k": "react",
-         "t": 2.35,
-         "who": "near:280@t0",
-         "r": "stagger"
-        }
-       ]
-      ],
-      [
-       "surge",
-       "Mana Surge",
-       "Beam kills refill your magicka, and your next tap fires three bolts.",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 1.0
-        },
-        {
-         "k": "beam",
-         "mana": 1,
-         "t": 0.3,
-         "d": 0.9,
-         "to": "t0"
-        },
-        {
-         "k": "react",
-         "t": 1.1,
-         "who": "t0",
-         "r": "die"
-        },
-        {
-         "k": "motes",
-         "t": 1.15,
-         "from": "t0",
-         "to": "me",
-         "d": 0.6
-        },
-        {
-         "k": "act",
-         "a": "cast",
-         "t": 1.9
-        },
-        {
-         "k": "bolt",
-         "t": 1.95,
-         "to": "t4",
-         "d": 0.35,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
-         },
-         "from": "hand",
-         "size": 1
-        },
-        {
-         "k": "bolt",
-         "t": 1.95,
-         "to": "t2",
-         "d": 0.4,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
-         },
-         "from": "hand",
-         "size": 1
-        },
-        {
-         "k": "bolt",
-         "t": 1.95,
-         "to": "t1",
-         "d": 0.45,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
-         },
-         "from": "hand",
-         "size": 1
-        }
-       ]
-      ],
-      [
-       "blink",
-       "Blink",
-       "New: Every 20th bolt charges a blink: your next dodge teleports you 6 m and leaves an arcane burst where you stood.",
-       [
-        {
-         "k": "act",
-         "a": "cast",
+         "a": "swing",
          "t": 0.2
         },
         {
          "k": "fx",
-         "t": 0.3,
-         "role": "burst",
-         "opt": "nova",
-         "at": "me",
-         "size": 0.7
-        },
-        {
-         "k": "dash",
          "t": 0.32,
-         "d": 0.12,
-         "to": [
-          -120,
-          80
-         ]
+         "role": "ground",
+         "opt": "wave",
+         "at": "front",
+         "size": 1.3
         },
         {
          "k": "react",
          "t": 0.4,
-         "who": "near:280@me",
+         "who": "near:380@front",
          "r": "stagger"
         },
         {
+         "k": "react",
+         "t": 0.45,
+         "who": "t0",
+         "r": "die"
+        },
+        {
+         "k": "react",
+         "t": 0.5,
+         "who": "t4",
+         "r": "die"
+        },
+        {
          "k": "act",
-         "a": "cast",
+         "a": "swing",
          "t": 1.0
         },
         {
-         "k": "bolt",
-         "t": 1.05,
-         "to": "t0",
-         "d": 0.35,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
-         },
-         "from": "hand",
-         "size": 1
-        },
-        {
-         "k": "react",
-         "t": 1.4,
-         "who": "t0",
-         "r": "die"
-        }
-       ]
-      ],
-      [
-       "familiar",
-       "Arcane Familiar",
-       "New: Every 25 kills an arcane wisp joins you for 15 s and fires a bolt with every one of yours.",
-       [
-        {
-         "k": "orbit",
-         "t": 0.1,
-         "d": 2.0,
-         "n": 1
-        },
-        {
-         "k": "act",
-         "a": "cast",
-         "t": 0.5
-        },
-        {
-         "k": "bolt",
-         "t": 0.55,
-         "to": "t0",
-         "d": 0.35,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
-         },
-         "from": "hand",
-         "size": 1
-        },
-        {
-         "k": "bolt",
-         "t": 0.6,
-         "to": "t4",
-         "d": 0.4,
-         "curve": true,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.4
-         },
-         "from": "me",
-         "size": 0.5
-        },
-        {
-         "k": "react",
-         "t": 0.9,
-         "who": "t0",
-         "r": "elem"
-        },
-        {
-         "k": "react",
-         "t": 1.0,
-         "who": "t4",
-         "r": "elem"
-        },
-        {
-         "k": "act",
-         "a": "cast",
-         "t": 1.3
-        },
-        {
-         "k": "bolt",
-         "t": 1.35,
-         "to": "t2",
-         "d": 0.35,
-         "curve": false,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.6
-         },
-         "from": "hand",
-         "size": 1
-        },
-        {
-         "k": "bolt",
-         "t": 1.4,
-         "to": "t2",
-         "d": 0.4,
-         "curve": true,
-         "hit": {
-          "role": "impact",
-          "opt": "core",
-          "size": 0.4
-         },
-         "from": "me",
-         "size": 0.5
-        },
-        {
-         "k": "react",
-         "t": 1.75,
-         "who": "t2",
-         "r": "die"
-        }
-       ]
-      ],
-      [
-       "overcharge",
-       "Overcharge",
-       "New: Hold the beam 3 s on the same one and it overcharges, erupting in a nova round the one it holds.",
-       [
-        {
-         "k": "act",
-         "a": "hold",
-         "t": 0.2,
-         "d": 2.3
-        },
-        {
-         "k": "beam",
-         "mana": 1,
-         "t": 0.3,
-         "d": 2.2,
-         "to": "t0"
-        },
-        {
-         "k": "react",
-         "t": 0.4,
-         "who": "t0",
-         "r": "shock"
-        },
-        {
          "k": "fx",
-         "t": 2.3,
-         "role": "burst",
-         "opt": "nova",
-         "at": "t0",
-         "size": 1.2
+         "t": 1.12,
+         "role": "ground",
+         "opt": "wave",
+         "at": "front",
+         "size": 1.3
         },
         {
          "k": "react",
-         "t": 2.35,
-         "who": "near:340@t0",
+         "t": 1.2,
+         "who": "t2",
          "r": "die"
         }
        ]
@@ -23513,7 +22853,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "8ae51ed",
+ "checked": "9e17257",
  "tablooks": {
   "fushammer": [
    {

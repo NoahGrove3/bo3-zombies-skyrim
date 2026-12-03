@@ -174,7 +174,7 @@ const WAND_TIERS = [
   ]],
 ];
 function wandBlock() {
-  return `<p class="hint">Your ask (Dec 2): holding attack fires a spell every half a second again, at every tier - built, the next build has it (today it fires the Glintstone Bolt at every tier) - and each tier fires its own spell, eight to choose from at each. Pick one per tier; the element dot is its colour.</p>
+  return `<p class="hint">Your picks (Dec 3), built in 9e17257: holding attack looses the tier's spell every half second (a tap, one) - Base the Glintstone Bolt, Tier I the Frost Lance, Tier II the Comet, Tier III Azur's Comet, Legendary the Carian Greatsword. Change a pick here and it's built next; the element dot is its colour.</p>
 ${WAND_TIERS.map(([t, tn, opts]) => `<div class="wtier" data-wt="${t}"><h4 style="margin:16px 0 8px">${tn}</h4><div class="mvopts wandopts">${opts.map(([id, el, n, w]) => `<button class="mvopt" data-wo="${id}"><b><span class="dot" style="background:${ELEM[el].light}"></span> ${esc(n)}</b><span>${esc(w)}</span></button>`).join('')}</div></div>`).join('')}
 <textarea rows="2" id="wandnote" placeholder="Anything about the wand's spells (optional)" aria-label="Note on the wand's spells" style="margin-top:12px"></textarea><span class="saved" id="wandsv"></span>`;
 }
@@ -378,7 +378,7 @@ function pzView(cv, id) {
   return v;
 }
 function pzBlock() {
-  return `<h3 class="sub" style="margin-top:30px">The optional trials: 10,000 Cursed Essence each</h3><p class="hint">Your note (Dec 3): the optional Echo Altar trials, to check they look right. Your ten picks from Nov 29, one per city - each optional, once a game, waking when you come near a found city's Echo Altar, its steps in the tracker. Each drawn round the real Echo Altar and playing through its steps (drag to turn). Mark each one right, or say what to change.</p>
+  return `<h3 class="sub" style="margin-top:30px">The optional trials (off for now)</h3><p class="hint">Off for now, your note (Dec 3): "remove the bonus quests for now" - kept whole in the game's code and here, to turn back on (they paid 10,000 Cursed Essence each). Your ten picks from Nov 29, one per city - each optional, once a game, waking when you come near a found city's Echo Altar, its steps in the tracker. Each drawn round the real Echo Altar and playing through its steps (drag to turn). Mark each one right, or say what to change.</p>
 <div class="wgrid">${PZ.map(([city, id, n, steps]) => `<article class="wcard" data-pz="${city}"><canvas aria-label="${esc(n)}, ${city}, playing through"></canvas><div class="wb"><h4>${esc(n)} <small class="muted">${city}</small></h4><ol class="tsteps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><div class="row"><button class="btn pass" data-pzv="ok" aria-pressed="false">Looks right</button><button class="btn" data-pzv="change" aria-pressed="false">Change it</button></div><textarea rows="2" placeholder="What to change (optional)" aria-label="Note on ${esc(n)}"></textarea><span class="saved"></span></div></article>`).join('')}</div>`;
 }
 function pzWire(box) {

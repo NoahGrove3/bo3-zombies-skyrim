@@ -2353,6 +2353,34 @@ LATEST = dict(build=NB29, when='Dec 3, morning', title='Every build finished: tr
 U('pz_bo3', what='Your picks and answers: ten optional puzzles, 10,000 Cursed Essence each, once a game, each waking near a found city\'s Echo Altar with its steps in the tracker. Now previewed (Dec 3) at the bottom of Weapons > Trials remade: each drawn round the real Echo Altar playing through its steps - the soul chests, the Gildergreen\'s sap, the ravens, Ysgramor\'s flame, the pylons and lifts, the skulls, the graves, the lily pads, the candles and the crystals. Mark each right or say what to change.')
 WAITING.insert(0, dict(tab='weapons', sub='trials', where='Weapons > Trials remade (bottom)', what='Check the ten optional trials', about='Your Nov 29 picks, 10,000 Cursed Essence each, drawn round the Echo Altar playing through: mark each right or say what to change.'))
 
+# (Dec 3, 10:55) his note: "update the carian wand previews and spells to what I've selected on the carian wand spells tab"; "remove the
+# bonus quests for now but make the echo alter trials give 1k cursed essence when completed"
+NB30 = '9e17257'
+SYSTEMS_CHECKED = NB30
+CLASS_MOVES['destruction'] = dict(el='arcane', why='The Battle-mage is the caster: hold attack and the Carian Wand looses a spell every half second - each tier its own, your picks (Dec 3). A tap fires one.', moves=[
+    ('t0', 'Base: Glintstone Bolt', [('glint', 'Glintstone Bolt', 'A small glintstone bolt that bends a little toward the nearest of the dead - one at Base, a pair from Tier I.', [A('cast', .2), BOLT(.25, 't0', .4, True, SMALL()), R(.66, 't0'), A('cast', .75), BOLT(.8, 't4', .4, True, SMALL()), R(1.2, 't4'), A('cast', 1.3), BOLT(1.35, 't2', .45, True, SMALL()), R(1.8, 't2', 'die')])]),
+    ('t1', 'Tier I: Frost Lance', [('lance', 'Frost Lance', 'A lance of ice flown straight from the tip: it strikes the first of the dead and goes on through to the next.', [A('cast', .2), BOLT(.25, 't0', .22, False, SMALL(size=.5), size=.7, el='frost'), R(.47, 't0', 'elem'), BOLT(.5, 't1', .22, False, SMALL(size=.5), 't0', .6, el='frost'), R(.72, 't1', 'elem'), A('cast', .75), BOLT(.8, 't4', .22, False, SMALL(size=.5), size=.7, el='frost'), R(1.02, 't4', 'die')])]),
+    ('t2', 'Tier II: Comet', [('comet', 'Comet', 'A slow, heavy star of magicka that bursts on the first of the dead it meets, throwing back all near it.', [A('cast', .2), BOLT(.25, 't0', .75, False, SMALL('burst', 'big', 1.0), size=1.6), R(1.0, 'near:220@t0', 'stagger'), R(1.05, 't0', 'die'), A('cast', 1.2), BOLT(1.25, 't4', .75, False, SMALL('burst', 'big', 1.0), size=1.6), R(2.0, 't4', 'die')])]),
+    ('t3', 'Tier III: Azur\'s Comet', [('azur', 'Azur\'s Comet', 'A brighter, faster comet that bursts on the first of the dead and pierces on to burst again beyond it.', [A('cast', .2), BOLT(.25, 't0', .4, False, SMALL('burst', 'big', .9), size=1.4), R(.65, 'near:160@t0', 'stagger'), R(.68, 't0', 'die'), BOLT(.7, 't1', .35, False, SMALL('burst', 'big', .9), 't0', 1.4), R(1.05, 't1', 'die')])]),
+    ('t4', 'Legendary: Carian Greatsword', [('greatsword', 'Carian Greatsword', 'A great sword of blue light swung where you aim: everything in a wide arc in front is cut and thrown back.', [A('swing', .2), FX(.32, 'ground', 'wave', 'front', 1.3), R(.4, 'near:380@front', 'stagger'), R(.45, 't0', 'die'), R(.5, 't4', 'die'), A('swing', 1.0), FX(1.12, 'ground', 'wave', 'front', 1.3), R(1.2, 't2', 'die')])]),
+])
+U('pt_wand', st='built', what='Holding attack looses your picked spell every half second (a tap, one): Base the Glintstone Bolt, Tier I the Frost Lance (through the first to the next), Tier II the Comet (slow, bursts and throws back), Tier III Azur\'s Comet (faster, bursts and pierces on), Legendary the Carian Greatsword (a sweep of blue light in front). No solid blue at Base; the tip\'s light at the tip; the look\'s trail from Tier I. In the game in 9e17257.',
+  how='Destruction: hold attack with the wand at each tier (the Tester\'s Kit sets the tier).', look='Each tier its own spell, one every half second while held.', since=NB30)
+U('pz_bo3', st='idea', what='Off for now (your note, Dec 3: "remove the bonus quests for now"): nothing wakes, nothing stands round the altars, nothing in the tracker; any pieces an older build laid are taken away. All ten are kept whole in the code, with their previews at the bottom of Weapons > Trials remade, to turn back on. In the game in 9e17257.', since=NB30)
+F('al_trialpay', 'altars', 'Each Echo Altar trial pays 1,000 Cursed Essence', 'built', 'Your note (Dec 3): "make the echo alter trials give 1k cursed essence when completed" - each of a city\'s four trials pays 1,000 Cursed Essence as it\'s completed (before: 500, 1,000, 1,500, 2,000 as they went). In the game in 9e17257.', how='Complete a trial at an Echo Altar.', look='Your Cursed Essence goes up by 1,000 with the COMPLETE banner.', note='"make the echo alter trials give 1k cursed essence when completed"', since=NB30)
+WAITING = [w for w in WAITING if w.get('what') not in ('Check the ten optional trials', 'Pick the wand\'s spell at each tier')]
+DECIDED += [
+    dict(when='2026-12-03', sys='altars', q='The ten optional city puzzles', pick='Off for now', where='chat', done='Turned off in 9e17257, kept whole to turn back on.'),
+    dict(when='2026-12-03', sys='altars', q='What an Echo Altar trial pays', pick='1,000 Cursed Essence each', where='chat', done='Built in 9e17257.'),
+    dict(when='2026-12-03', sys='classes', q='The Carian Wand\'s spell at each tier', pick='Glintstone Bolt, Frost Lance, Comet, Azur\'s Comet, Carian Greatsword', where='doc', done='Built in 9e17257; the Battle-mage\'s moves in the workshop show them.'),
+]
+LATEST = dict(build=NB30, when='Dec 3, late morning', title='The wand\'s spells, the trials\' pay, the bonus puzzles off', changes=[
+    'The Carian Wand: held, each tier looses your pick every half second - Glintstone Bolt, Frost Lance, Comet, Azur\'s Comet, Carian Greatsword.',
+    'Each Echo Altar trial pays 1,000 Cursed Essence when completed.',
+    'The ten optional city puzzles are off for now (kept whole, to turn back on).',
+    'The Battle-mage\'s moves in the workshop show the wand\'s new spells.',
+])
+
 def main():
     class_looks()
     wonder_looks()
