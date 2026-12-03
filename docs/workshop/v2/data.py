@@ -2457,6 +2457,21 @@ INSTALLED['extra'] = 'Only the game\'s DLL changed (the old one in Data\\_to_del
 INSTALLS[NB33] = '2026-12-03 14:15'
 for _i in ('pt_menucrash', 'ui_paintmove'): U(_i, st='ready')
 
+# (Dec 3, 18:30) his clip of the main menu and his ask for a black band behind the chosen word
+NB34 = 'adccc8a'
+SYSTEMS_CHECKED = NB34
+F('mm_clicks', 'menu', 'Main menu: one click, the party only when picked', 'built', 'From your clip and the log (Dec 3, 18:27): since the launch-crash fix our menu told Skyrim\'s hidden list its choice only when ours changed - but that list moves its own choice under the mouse. So after the Load page a word took two clicks, and after the party every click opened the party. It is set back to ours on every frame again (past the menu\'s first second and a half, where the crash was). In adccc8a.',
+  how='Open Load and back out, then click another word; open the party, back out, click other words.', look='Every word does what it says on one click; the party opens only from CO-OP PARTY.', note='"if I back out and try to click another button, I have to click it twice ... every other menu button I clicked opened the co-op party tab"', since=NB34)
+F('mm_skyrimpages', 'menu', 'Credits and Creations open', 'built', 'They did open - Skyrim\'s credits, and Bethesda\'s sign-in and Creations store - but under our painting. While one of them is up our menu steps aside, and comes back when it closes. In adccc8a.',
+  how='Click CREDITS, back out; click CREATIONS, back out.', look='Skyrim\'s credits roll; the sign-in or Creations store shows; our menu returns after.', note='"the creations and credits tabs in the main menu don\'t do anything when I click them"', since=NB34)
+F('mm_hoverband', 'menu', 'A black band behind the chosen word', 'built', 'Your ask: a black gradient behind the chosen menu word, fading out to both sides and softly above and below, so no hard edge. In adccc8a.',
+  how='Move through the main menu with the mouse and with the keys.', look='The chosen word sits on a soft black band that follows it.', note='"give the menu buttons a black background, a gradient, when hovering over the selected menu button"', since=NB34)
+LATEST = dict(build=NB34, when='Dec 3, evening', title='The main menu\'s clicks, Credits and Creations, a band behind the chosen word', changes=[
+    'One click per word again; the party only from CO-OP PARTY.',
+    'Credits and Creations show (they were opening under our painting).',
+    'A soft black band behind the chosen word.',
+] + LATEST['changes'])
+
 def main():
     class_looks()
     wonder_looks()

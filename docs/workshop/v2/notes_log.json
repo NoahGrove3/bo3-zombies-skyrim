@@ -2369,5 +2369,18 @@
     "done": "The crash found in your log (our menu writing Skyrim's list selection on its first frame) and fixed; the painting breathes in and out and drifts on all four screens, on one clock."
    }
   ]
+ },
+ {
+  "build": "Your note and clip of Dec 3, 18:30 - built as adccc8a",
+  "date": "2026-12-03",
+  "notes": [
+   {
+    "when": "2026-12-03 18:30",
+    "where": "chat + clip",
+    "note": "When I'm navigating through the menu and I click on the load tab and I open that page, if I back out and try to click another button, I have to click it twice for some reason. And the creations and credits tabs in the main menu don't do anything when I click them. And when I opened the co-op party tab and backed out, every other menu button I clicked opened the co-op party tab. I also want to give the menu buttons a black background, a gradient, when hovering over the selected menu button.",
+    "choice": "",
+    "done": "Skyrim's hidden list kept in step with our choice every frame again; Credits and Creations let through; the black band built."
+   }
+  ]
  }
 ]
