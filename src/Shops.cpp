@@ -2477,6 +2477,67 @@ namespace coa
 					const auto p = tb->GetPosition();
 					h.tabletOn = true, h.tabletAt = { p.x, p.y, p.z };
 				}
+				// (Noah, Dec 3: "Map B, with the cities") the ten cities for the map's panel and markers, where you are, when night falls
+				h.mapCities.clear();
+				for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) {
+					Hud::State::MapCity mc;
+					mc.name = std::string(gen::kTowns[t]);
+					mc.freed = Curse::Freed(t), mc.steps = Curse::Steps(t), mc.found = TownDiscovered(t);
+					if (auto r = g_markers[t].get(); r && mc.found) {
+						const auto p = r->GetPosition();
+						mc.placed = true, mc.at = { p.x, p.y, p.z };
+					}
+					h.mapCities.push_back(std::move(mc));
+				}
+				if (auto* ui = RE::UI::GetSingleton(); ui && ui->IsMenuOpen(RE::MapMenu::MENU_NAME)) {
+					static float mapT = 0;
+					if ((mapT -= 0.016f) <= 0) {   // (a few times a second: the place you stand and the clock)
+						mapT = 0.5f;
+						h.mapPlace.clear(), h.mapHold.clear();
+						if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+							for (auto* loc = pl->GetCurrentLocation(); loc; loc = loc->parentLoc) {
+								const char* n = loc->GetFullName();
+								if (!n || !*n) continue;
+								if (loc->HasKeywordString("LocTypeHold")) { h.mapHold = n; break; }
+								if (h.mapPlace.empty()) h.mapPlace = n;
+							}
+							if (h.mapPlace.empty()) if (auto* ws = pl->GetWorldspace(); ws && ws->GetFullName()) h.mapPlace = ws->GetFullName();
+						}
+						const auto rv = Director::RestNow();
+						if (Director::NightNow()) h.mapNight = fmt::format("NIGHT {} - THE DEAD WALK", rv.nightNo);
+						else {
+							const float hrs = std::fmod(rv.dusk - rv.now + 24.0f, 24.0f);
+							const int   hr = static_cast<int>(std::ceil(hrs));
+							h.mapNight = hr <= 1 ? fmt::format("NIGHT {} WITHIN THE HOUR", rv.nightNo) : fmt::format("NIGHT {} IN {} HOURS", rv.nightNo, hr);
+						}
+					}
+				}
+				// (Map B) a freed city picked in the map's panel: travel there as Skyrim's fast travel would (his pick: blocked at night,
+				// in a fight or with enemies near; the hours pass as they do on the road)
+				if (const int tt = Hud::TakeMapTravel(); tt >= 0 && tt < static_cast<int>(gen::kTowns.size())) {
+					auto* pl = RE::PlayerCharacter::GetSingleton();
+					auto  mk = g_markers[tt].get();
+					if (!Curse::Freed(tt) || !mk) {
+					} else if (Director::NightNow()) {
+						RE::DebugMessageBox("You cannot travel while the dead walk. Wait for dawn.");
+					} else if (pl && [&] {
+						           if (pl->IsInCombat()) return true;
+						           bool near = false;   // (Skyrim's own rule: anything out to hurt you close by)
+						           if (auto* pr = RE::ProcessLists::GetSingleton()) {
+							           for (auto& hh : pr->highActorHandles) {
+								           auto a = hh.get();
+								           if (a && !a->IsDead() && Director::IsFoe(a.get()) && a->GetPosition().GetDistance(pl->GetPosition()) < 2500.0f) near = true;
+							           }
+						           }
+						           return near;
+					           }()) {
+						RE::DebugMessageBox("You cannot fast travel when enemies are nearby.");
+					} else if (auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton()) {
+						RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
+						vm->DispatchStaticCall("Game", "FastTravel", RE::MakeFunctionArguments(static_cast<RE::TESObjectREFR*>(mk.get())), none);
+						logger::info("map: travel to {}'s Echo Altar", gen::kTowns[tt]);
+					}
+				}
 				for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) {  // (Noah: "make the map Echo Altar icons gold when freed")
 					if (!Curse::Freed(t)) continue;
 					if (auto r = g_markers[t].get()) {

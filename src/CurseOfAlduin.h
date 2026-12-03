@@ -1317,6 +1317,13 @@ namespace coa
 			std::vector<std::array<float, 3>> freedAltars;  // the freed cities' Echo Altar map icons (world x, y, z): gold on the world map
 			bool                  tabletOn{ false };   // the Tablet of Mysteries: where it stands (its map icon)
 			std::array<float, 3>  tabletAt{};
+			// (Noah, Dec 3 pick: "Map B, with the cities" - Skyrim's paper map kept as it is, our parts over it) the ten cities for the
+			// map's side panel and its markers, where you are, and when the next night falls
+			struct MapCity { std::string name; bool freed{ false }, found{ false }, placed{ false }; int steps{ 0 }; std::array<float, 3> at{}; };
+			std::vector<MapCity>  mapCities;
+			std::string           mapPlace, mapHold, mapNight;
+			bool                  objWorldOn{ false };
+			std::array<float, 3>  objWorld{};          // the objective's world point (its ember mark on the map)
 			float                 tabletWear{ -1.0f }; // the donated weapon's uses left 0..1 (-1: none) - its durability bar
 			int                   souls{ -1 };         // (the Soulcaller's Staff) souls gathered, of soulsMax (-1: not drawn)
 			int                   soulsMax{ 8 };
@@ -1414,6 +1421,7 @@ namespace coa
 		State&      Edit();
 		std::mutex& Lock();
 		void        Banner(std::string a_text, float a_seconds = 4.0f);
+		int         TakeMapTravel();   // (Map B) a freed city picked in the map's panel to travel to (-1: none) - the game thread takes it
 		void        QuestBanner(std::string a_text, float a_seconds);  // (log only, 2026-11-23: no quest lines across the screen)
 		void        Subtitle(std::string a_text, float a_seconds);     // a spoken line in the HUD's own subtitle line (Edge UI), if the MCM's subtitles are on
 		void        SetUltimate(float a_fill);   // (the ladder) the held class weapon's kill meter 0..1, -1 hidden

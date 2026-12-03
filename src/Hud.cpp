@@ -3861,9 +3861,15 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		// in gold, a soft gold glow round it. Its place on screen: the map's own camera (under MapMenu's camera root),
 		// the icon at the height Flat Map Markers lifts every map icon to on the flat paper map (180000; the true height
 		// without that plugin)
-		void DrawFreedOnMap(ImDrawList* a_dl, const Hud::State& a_s, ImVec2 a_size, float k, float a_now)
+		// (Noah, Dec 3 pick: "Map B, with the cities" - and "keep the 3D map as it looks now ... I like the paper map high quality
+		// look") Skyrim's paper map stays exactly as it is; over it, in our look: where you are and when the next night falls at the
+		// top, a carved compass rose, every found city's Echo Altar marked (freed in gold - his earlier ask - cursed in red), your
+		// quest's mark in ember, a legend along the bottom, and at the left the ten cities, each freed or cursed with its trials
+		// done: a freed one picked there is travelled to as Skyrim's fast travel would (his pick: not at night, in a fight or with
+		// enemies near - Shops.cpp)
+		std::atomic<int> g_mapTravel{ -1 };
+		void DrawMapChrome(ImDrawList* a_dl, const Hud::State& a_s, ImVec2 a_size, float k, float a_now, ImVec2 a_cur, bool a_click)
 		{
-			if (a_s.freedAltars.empty()) return;
 			auto* ui = RE::UI::GetSingleton();
 			// (Noah, 2026-11-21: "the tablet icon on the map overlaps some UI") never drawn over a box or menu opened on top of the map
 			// (the "You have not discovered this location yet" question, the journal, the console)
@@ -3879,28 +3885,279 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			if (!cam) cam = RE::Main::WorldRootCamera();
 			if (!cam) return;
+			// (the icon at the height Flat Map Markers lifts every map icon to on the flat paper map (180000; the true height without it)
 			static const bool flat = ::GetModuleHandleW(L"FlatMapMarkersSSE.dll") != nullptr;
-			const float pulse = 0.85f + 0.15f * std::sin(a_now * 2.4f);
-			for (const auto& p : a_s.freedAltars) {
+			auto proj = [&](const std::array<float, 3>& p, ImVec2& out) {
 				float x = 0, y = 0, z = 0;
-				if (!cam->WorldPtToScreenPt3(RE::NiPoint3{ p[0], p[1], flat ? 180000.0f : p[2] }, x, y, z, 1e-5f) || z < 0) continue;
-				if (x < -0.05f || x > 1.05f || y < -0.05f || y > 1.05f) continue;
-				const ImVec2 c{ x * a_size.x, (1.0f - y) * a_size.y };
+				if (!cam->WorldPtToScreenPt3(RE::NiPoint3{ p[0], p[1], flat ? 180000.0f : p[2] }, x, y, z, 1e-5f) || z < 0) return false;
+				if (x < -0.05f || x > 1.05f || y < -0.05f || y > 1.05f) return false;
+				out = { x * a_size.x, (1.0f - y) * a_size.y };
+				return true;
+			};
+			const float pulse = 0.85f + 0.15f * std::sin(a_now * 2.4f);
+			constexpr ImU32 kFreedC = IM_COL32(255, 206, 96, 255), kCursedC = IM_COL32(216, 64, 44, 255), kEmber = IM_COL32(232, 112, 63, 255);
+			constexpr ImU32 kInkC = IM_COL32(245, 226, 184, 255), kMutedC = IM_COL32(201, 180, 138, 255);
+			const float panelW = a_size.x * 0.22f;
+			// ---- the cities' Echo Altars on the map (freed: gold, a soft glow; cursed: a red ring)
+			for (const auto& c : a_s.mapCities) {
+				ImVec2 at;
+				if (!c.placed || !proj(c.at, at) || at.x < panelW) continue;
 				const float  r = 17.0f * k;
-				for (int i = 4; i >= 1; --i) {  // the glow: rings of gold, fainter outward
-					a_dl->AddCircleFilled(c, r * (1.0f + 0.32f * i), IM_COL32(255, 196, 70, static_cast<int>(22 * pulse)), 32);
-				}
-				a_dl->AddCircleFilled(c, r * 1.05f, IM_COL32(40, 26, 6, 200), 32);
-				a_dl->AddCircle(c, r * 1.12f, IM_COL32(255, 214, 120, static_cast<int>(230 * pulse)), 32, 1.8f * k);
+				const ImU32  col = c.freed ? kFreedC : kCursedC;
+				for (int i = 4; i >= 1; --i) a_dl->AddCircleFilled(at, r * (1.0f + 0.32f * i), Fade(col, (c.freed ? 0.09f : 0.06f) * pulse), 32);
+				a_dl->AddCircleFilled(at, r * 1.05f, IM_COL32(40, 26, 6, 200), 32);
+				a_dl->AddCircle(at, r * 1.12f, Fade(col, 0.9f * pulse), 32, 1.8f * k);
 				if (g_mapIcons) {
 					constexpr int kShrine = 34;  // (RE::MARKER_TYPE::kShrine: the Echo Altars' icon)
 					const ImVec2 uv0{ (kShrine % 8) / 8.0f, (kShrine / 8) / 8.0f }, uv1{ uv0.x + 0.125f, uv0.y + 0.125f };
 					const float  ir = r * 0.82f;
-					a_dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_mapIcons)), { c.x - ir, c.y - ir }, { c.x + ir, c.y + ir }, uv0, uv1, IM_COL32(255, 206, 96, 255));
+					a_dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_mapIcons)), { at.x - ir, at.y - ir }, { at.x + ir, at.y + ir }, uv0, uv1, c.freed ? kFreedC : IM_COL32(236, 110, 90, 255));
 				}
 			}
-			// (Noah, Dec 2: "remove the old Tablet of Mysteries icon") the Tablet's own drawn icon is gone from here: its map icon is
-			// Skyrim's own marker now (Shops.cpp EnsureTabletMarker, the standing-stone slab, named on hover by the map itself)
+			// ---- your quest's mark: an ember diamond
+			if (a_s.objWorldOn) {
+				ImVec2 at;
+				if (proj(a_s.objWorld, at) && at.x > panelW) {
+					const float r = 9.0f * k * (0.9f + 0.1f * pulse);
+					const ImVec2 q[4] = { { at.x, at.y - r * 1.4f }, { at.x + r, at.y }, { at.x, at.y + r * 1.4f }, { at.x - r, at.y } };
+					for (int i = 3; i >= 1; --i) a_dl->AddCircleFilled(at, r * (1.0f + 0.5f * i), Fade(kEmber, 0.07f * pulse), 24);
+					a_dl->AddConvexPolyFilled(q, 4, IM_COL32(30, 14, 8, 230));
+					a_dl->AddPolyline(q, 4, kEmber, ImDrawFlags_Closed, 1.8f * k);
+				}
+			}
+			// ---- at the top: where you are, and when the next night falls
+			{
+				std::string place = a_s.mapPlace;
+				if (!a_s.mapHold.empty() && a_s.mapHold != place) place += "  \xC2\xB7  " + a_s.mapHold;
+				std::transform(place.begin(), place.end(), place.begin(), [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); });
+				const float cx = panelW + (a_size.x - panelW) * 0.5f, y0 = a_size.y * 0.05f;
+				const auto  t1 = Measure(g_title, 26 * k, place), t2 = Measure(g_title, 16 * k, a_s.mapNight);
+				const float w = std::max(t1.x, t2.x) + 90 * k;
+				a_dl->AddRectFilledMultiColor({ cx - w / 2, y0 - 10 * k }, { cx, y0 + 56 * k }, IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 190), IM_COL32(8, 6, 4, 190), IM_COL32(8, 6, 4, 0));
+				a_dl->AddRectFilledMultiColor({ cx, y0 - 10 * k }, { cx + w / 2, y0 + 56 * k }, IM_COL32(8, 6, 4, 190), IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 190));
+				if (!place.empty()) Txt(a_dl, g_title, 26 * k, { cx - t1.x / 2, y0 }, kInkC, place);
+				if (!a_s.mapNight.empty()) Txt(a_dl, g_title, 16 * k, { cx - t2.x / 2, y0 + 32 * k }, IM_COL32(232, 162, 74, 255), a_s.mapNight);
+			}
+			// ---- the compass rose, carved, its north found from the map's own camera
+			{
+				const ImVec2 c{ panelW + 70 * k, a_size.y * 0.86f };
+				const float  R = 46 * k;
+				float        ang = 0.0f;   // (north up unless the map is turned)
+				if (const auto* pl = RE::PlayerCharacter::GetSingleton()) {
+					const auto p = pl->GetPosition();
+					ImVec2     a0, a1;
+					if (proj({ p.x, p.y, p.z }, a0) && proj({ p.x, p.y + 20000.0f, p.z }, a1)) ang = std::atan2(a1.x - a0.x, a0.y - a1.y);
+				}
+				a_dl->AddCircleFilled(c, R, IM_COL32(12, 9, 6, 200), 48);
+				a_dl->AddCircle(c, R, Fade(kMutedC, 0.55f), 48, 1.4f * k);
+				a_dl->AddCircle(c, R * 0.72f, Fade(kMutedC, 0.25f), 48, 1.0f * k);
+				for (int i = 0; i < 8; ++i) {   // the points: four long, four short
+					const float a = ang + i * RE::NI_PI / 4.0f, L = (i % 2 ? 0.5f : 0.86f) * R, w = (i % 2 ? 0.09f : 0.13f) * R;
+					const ImVec2 tip{ c.x + std::sin(a) * L, c.y - std::cos(a) * L }, l{ c.x + std::cos(a) * w, c.y + std::sin(a) * w }, r{ c.x - std::cos(a) * w, c.y - std::sin(a) * w };
+					a_dl->AddTriangleFilled(tip, l, r, i == 0 ? kEmber : Fade(kMutedC, i % 2 ? 0.45f : 0.75f));
+				}
+				const ImVec2 n{ c.x + std::sin(ang) * (R + 14 * k), c.y - std::cos(ang) * (R + 14 * k) };
+				const auto   ns = Measure(g_title, 18 * k, "N");
+				Txt(a_dl, g_title, 18 * k, { n.x - ns.x / 2, n.y - ns.y / 2 }, kInkC, "N");
+			}
+			// ---- the legend along the bottom
+			{
+				struct L { ImU32 c; const char* t; int shape; };
+				const L items[] = { { kFreedC, "Echo Altar, freed", 0 }, { kCursedC, "Echo Altar, cursed", 0 }, { IM_COL32(232, 162, 74, 255), "Tablet of Mysteries", 1 }, { kEmber, "Your quest", 0 } };
+				float total = 0;
+				for (const auto& it : items) total += Measure(g_body, 16 * k, it.t).x + 44 * k;
+				float x = panelW + (a_size.x - panelW - total) * 0.5f;
+				const float y = a_size.y * 0.93f;
+				a_dl->AddRectFilledMultiColor({ x - 30 * k, y - 10 * k }, { x + total / 2, y + 28 * k }, IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 0));
+				a_dl->AddRectFilledMultiColor({ x + total / 2, y - 10 * k }, { x + total + 10 * k, y + 28 * k }, IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 180));
+				for (const auto& it : items) {
+					const ImVec2 c{ x + 8 * k, y + 9 * k };
+					if (it.shape) a_dl->AddCircleFilled(c, 6 * k, it.c, 16);
+					else {
+						const float r = 6.5f * k;
+						a_dl->AddQuadFilled({ c.x, c.y - r }, { c.x + r, c.y }, { c.x, c.y + r }, { c.x - r, c.y }, it.c);
+					}
+					Txt(a_dl, g_body, 16 * k, { x + 22 * k, y }, IM_COL32(220, 207, 185, 255), it.t);
+					x += Measure(g_body, 16 * k, it.t).x + 44 * k;
+				}
+			}
+			// ---- the ten cities, at the left
+			{
+				const ImVec2 a{ 0, 0 }, b{ panelW, a_size.y };
+				a_dl->AddRectFilledMultiColor(a, b, IM_COL32(8, 6, 4, 235), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 235));
+				a_dl->AddLine({ b.x, 0 }, { b.x, a_size.y }, Fade(kMutedC, 0.25f), 1.0f * k);
+				float y = a_size.y * 0.06f;
+				const float x = panelW * 0.08f, rw = panelW * 0.86f;
+				Txt(a_dl, g_title, 17 * k, { x, y }, kMutedC, "THE CITIES");
+				y += 40 * k;
+				for (int i = 0; i < static_cast<int>(a_s.mapCities.size()); ++i) {
+					const auto& c = a_s.mapCities[i];
+					const ImVec2 ra{ x - 10 * k, y - 6 * k }, rb{ x - 10 * k + rw, y + 52 * k };
+					const bool   hover = a_cur.x >= ra.x && a_cur.x <= rb.x && a_cur.y >= ra.y && a_cur.y <= rb.y;
+					const bool   can = c.freed && c.found;
+					if (hover) {
+						a_dl->AddRectFilled(ra, rb, can ? IM_COL32(232, 112, 63, 36) : IM_COL32(255, 255, 255, 10));
+						a_dl->AddRectFilled(ra, { ra.x + 3 * k, rb.y }, can ? kEmber : Fade(kMutedC, 0.4f));
+					}
+					Txt(a_dl, g_title, 22 * k, { x, y }, c.found ? kInkC : Fade(kInkC, 0.45f), c.name);
+					std::string st;
+					ImU32       sc = kCursedC;
+					if (!c.found) st = "Not yet found", sc = Fade(kMutedC, 0.6f);
+					else if (c.freed) st = hover ? "Freed  \xC2\xB7  travel to its Echo Altar" : "Freed", sc = kFreedC;
+					else if (c.steps >= 4) st = "Cursed  \xC2\xB7  its Dragon Priest waits";
+					else if (c.steps > 0) st = fmt::format("Cursed  \xC2\xB7  {} of 4 trials", c.steps);
+					else st = "Cursed";
+					Txt(a_dl, g_body, 15 * k, { x, y + 27 * k }, sc, st);
+					if (hover && can && a_click) {
+						g_mapTravel = i;
+						logger::info("map: {} picked in the cities panel", c.name);
+					}
+					y += 62 * k;
+				}
+				Txt(a_dl, g_body, 14 * k, { x, y + 8 * k }, kMutedC, "Select a freed city to travel to its Echo Altar.");
+			}
+		}
+		// (Noah, Dec 3 pick: "Skills: A, the stars kept" - and Skyrim's own perk stars and lines, his answer) Skyrim's skills sky
+		// and constellations stay exactly as they are; its own words over them (the ring of skill names, the perk card, the bottom
+		// bar) are hidden and ours drawn in their place: the skill and your level with the perks to spend at the top, each skill a
+		// carved tablet along the bottom (the chosen one in the middle, its level and a thin ember bar), the perk you point at in a
+		// card at the right. The card's words are Skyrim's own (read from its card before it is hidden); a level-up's choice keeps
+		// Skyrim's bottom bar. The first time it opens, the menu's tree is written to SKSE/CurseOfAlduin-statstree.txt
+		std::string GfxText(RE::GFxMovieView* a_mv, const std::string& a_path)
+		{
+			RE::GFxValue v;
+			if (!a_mv || !a_mv->GetVariable(&v, (a_path + ".text").c_str()) || !v.IsString()) return {};
+			std::string t = v.GetString();
+			std::string out;
+			bool tag = false;
+			for (char ch : t) {   // (any markup out, line breaks to spaces)
+				if (ch == '<') tag = true;
+				else if (ch == '>') tag = false;
+				else if (!tag) out += (ch == '\r' || ch == '\n') ? ' ' : ch;
+			}
+			while (!out.empty() && out.back() == ' ') out.pop_back();
+			return out;
+		}
+		void DrawSkillsChrome(ImDrawList* a_dl, ImVec2 a_size, float k, float a_now)
+		{
+			auto* ui = RE::UI::GetSingleton();
+			auto  menu = ui ? ui->GetMenu<RE::StatsMenu>() : RE::GPtr<RE::StatsMenu>{};
+			auto* mv = menu ? menu->uiMovie.get() : nullptr;
+			auto* pl = RE::PlayerCharacter::GetSingleton();
+			if (!menu || !mv || !pl) return;
+			if (ui->IsMenuOpen(RE::MessageBoxMenu::MENU_NAME) || ui->IsMenuOpen(RE::Console::MENU_NAME)) return;
+			static const char* const kBase[] = { "_root.StatsMenuBaseInstance.", "_root." };
+			auto findClip = [&](const char* a_name) -> std::string {
+				for (auto* b : kBase) {
+					RE::GFxValue v;
+					const std::string path = std::string(b) + a_name;
+					if (mv->GetVariable(&v, path.c_str()) && v.IsDisplayObject()) return path;
+				}
+				return {};
+			};
+			static bool dumped = false;
+			if (!dumped) {   // (once: the menu's clips, so what is hidden can be checked against Skyrim's own)
+				dumped = true;
+				RE::GFxValue root;
+				if (mv->GetVariable(&root, "_root")) {
+					auto dir = SKSE::log::log_directory();
+					std::ofstream out(dir ? *dir / "CurseOfAlduin-statstree.txt" : std::filesystem::path("CurseOfAlduin-statstree.txt"), std::ios::trunc);
+					int lines = 0;
+					std::function<void(const RE::GFxValue&, const std::string&, int)> walk = [&](const RE::GFxValue& v, const std::string& path, int d) {
+						if (lines > 4000 || d > 5) return;
+						v.VisitMembers([&](const char* name, const RE::GFxValue& c) {
+							if (!name || lines > 4000) return;
+							if (c.IsDisplayObject()) out << std::string(d * 2, ' ') << path << "." << name << "\n", ++lines, walk(c, path + "." + name, d + 1);
+						});
+					};
+					walk(root, "_root", 0);
+					logger::info("skills: the menu's tree written ({} clips)", lines);
+				}
+			}
+			const bool levelUp = [&] { auto* sk = pl->GetInfoRuntimeData().skills; return sk && sk->data && sk->data->levelThreshold > 0 && sk->data->xp >= sk->data->levelThreshold; }();
+			// Skyrim's own words hidden (the card's words read first)
+			const std::string card = findClip("DescriptionCardInstance");
+			std::string cName, cDesc, cReq;
+			if (!card.empty()) {
+				cName = GfxText(mv, card + ".CardNameTextInstance");
+				cDesc = GfxText(mv, card + ".CardDescriptionTextInstance");
+				cReq = GfxText(mv, card + ".SkillRequirementText");
+			}
+			for (const char* n : { "AnimatingSkillTextInstance", "DescriptionCardInstance" }) {
+				if (auto path = findClip(n); !path.empty()) mv->SetVariable((path + "._visible").c_str(), RE::GFxValue(false));
+			}
+			if (auto path = findClip("BottomBarInstance"); !path.empty()) mv->SetVariable((path + "._visible").c_str(), RE::GFxValue(levelUp));
+			auto& rd = menu->GetRuntimeData();
+			const bool zoomed = rd.menuState.get() == RE::StatsMenu::MenuState::kZoomed;
+			constexpr ImU32 kInkC = IM_COL32(245, 226, 184, 255), kMutedC = IM_COL32(201, 180, 138, 255), kEmber = IM_COL32(232, 112, 63, 255), kBar = IM_COL32(232, 162, 74, 255);
+			auto* sk = pl->GetInfoRuntimeData().skills;
+			auto  skillOf = [&](RE::ActorValue av, float& a_level, float& a_frac) {
+				a_level = pl->AsActorValueOwner()->GetBaseActorValue(av), a_frac = 0;
+				const int i = static_cast<int>(av) - static_cast<int>(RE::ActorValue::kOneHanded);
+				if (sk && sk->data && i >= 0 && i < 18 && sk->data->skills[i].levelThreshold > 0) a_frac = std::clamp(sk->data->skills[i].xp / sk->data->skills[i].levelThreshold, 0.0f, 1.0f);
+			};
+			auto avName = [](RE::ActorValue av) -> std::string {   // (its name as the game shows it: One-Handed, Light Armor)
+				if (auto* inf = RE::ActorValueList::GetActorValueInfo(av); inf && inf->GetFullName() && *inf->GetFullName()) return inf->GetFullName();
+				const char* n = RE::ActorValueList::GetActorValueName(av);
+				return n ? n : "";
+			};
+			auto upper = [](std::string t) { std::transform(t.begin(), t.end(), t.begin(), [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); }); return t; };
+			const int n = static_cast<int>(rd.skillTrees.size());
+			const int sel = n > 0 ? static_cast<int>(rd.selectedTree % static_cast<std::uint32_t>(n)) : -1;
+			// ---- the top: the skill, your level and the perks to spend, the level's bar
+			{
+				const std::string nm = sel >= 0 ? avName(rd.skillTrees[sel]) : std::string{};
+				const std::string head = upper(nm.empty() ? "Skills" : nm);
+				const int perks = pl->GetGameStatsData().perkCount;
+				const std::string sub = fmt::format("LEVEL {}  \xC2\xB7  {} PERK{} TO SPEND", pl->GetLevel(), perks, perks == 1 ? "" : "S");
+				const float cx = a_size.x * 0.5f, y0 = a_size.y * 0.06f;
+				const auto  t1 = Measure(g_title, 38 * k, head), t2 = Measure(g_title, 16 * k, sub);
+				TxtGoldC(a_dl, g_title, 38 * k, cx, y0, head);
+				TxtC(a_dl, g_title, 16 * k, cx, y0 + 48 * k, kMutedC, sub);
+				float lf = 0;
+				if (sk && sk->data && sk->data->levelThreshold > 0) lf = std::clamp(sk->data->xp / sk->data->levelThreshold, 0.0f, 1.0f);
+				const float bw = 300 * k, by = y0 + 76 * k;
+				a_dl->AddRectFilled({ cx - bw / 2, by }, { cx + bw / 2, by + 2 * k }, IM_COL32(220, 207, 185, 38));
+				a_dl->AddRectFilled({ cx - bw / 2, by }, { cx - bw / 2 + bw * lf, by + 2 * k }, kBar);
+				(void)t1, (void)t2;
+			}
+			// ---- the skills along the bottom: seven carved tablets, the chosen one in the middle
+			if (n > 0 && !levelUp) {
+				const int   show = std::min(7, n);
+				const float gap = 14 * k, w = std::min(190 * k, (a_size.x * 0.88f - gap * (show - 1)) / show), h = 92 * k;
+				const float x0 = a_size.x * 0.5f - (w * show + gap * (show - 1)) / 2, y = a_size.y * 0.93f - h;
+				for (int j = 0; j < show; ++j) {
+					const int  t = ((sel - show / 2 + j) % n + n) % n;
+					const bool on = t == sel;
+					const ImVec2 a{ x0 + j * (w + gap), y }, b{ a.x + w, y + h };
+					const float  c = 10 * k;   // (the tablet's cut corners)
+					const ImVec2 poly[6] = { { a.x + c, a.y }, { b.x - c, a.y }, { b.x, a.y + c }, { b.x, b.y }, { a.x, b.y }, { a.x, a.y + c } };
+					a_dl->AddConvexPolyFilled(poly, 6, IM_COL32(14, 10, 7, on ? 225 : 175));
+					a_dl->AddPolyline(poly, 6, on ? kBar : IM_COL32(220, 207, 185, 36), ImDrawFlags_Closed, (on ? 1.6f : 1.0f) * k);
+					if (on) for (int g = 3; g >= 1; --g) a_dl->AddRect({ a.x - g * 3 * k, a.y - g * 3 * k }, { b.x + g * 3 * k, b.y + g * 3 * k }, Fade(kEmber, 0.08f * (0.8f + 0.2f * std::sin(a_now * 2.0f))), 6 * k, 0, 2 * k);
+					float lv = 0, fr = 0;
+					skillOf(rd.skillTrees[t], lv, fr);
+					const std::string nm = avName(rd.skillTrees[t]);
+					TxtC(a_dl, g_title, 30 * k, (a.x + b.x) / 2, a.y + 10 * k, on ? kInkC : Fade(kInkC, 0.75f), std::to_string(static_cast<int>(lv)));
+					TxtC(a_dl, g_body, 14 * k, (a.x + b.x) / 2, a.y + 48 * k, on ? kInkC : kMutedC, upper(nm));
+					const float bw = w * 0.8f, bx = (a.x + b.x) / 2 - bw / 2, bby = a.y + 72 * k;
+					a_dl->AddRectFilled({ bx, bby }, { bx + bw, bby + 2 * k }, IM_COL32(220, 207, 185, 38));
+					a_dl->AddRectFilled({ bx, bby }, { bx + bw * fr, bby + 2 * k }, kBar);
+				}
+			}
+			// ---- the card at the right: the perk you point at (in a skill), or the skill itself
+			if (!cName.empty() && (zoomed || !cDesc.empty())) {
+				const float w = a_size.x * 0.2f, x = a_size.x * 0.95f - w, y = a_size.y * 0.3f;
+				const float wrap = w - 36 * k;
+				const ImVec2 ds = g_body ? g_body->CalcTextSizeA(17 * k, FLT_MAX, wrap, cDesc.c_str()) : ImVec2{ wrap, 60 * k };
+				const float h = 30 * k + (cReq.empty() ? 0 : 24 * k) + 34 * k + ds.y + 24 * k;
+				a_dl->AddRectFilled({ x, y }, { x + w, y + h }, IM_COL32(12, 8, 6, 210));
+				a_dl->AddRectFilled({ x, y }, { x + w, y + 2 * k }, kEmber);
+				float cy = y + 16 * k;
+				if (!cReq.empty()) Txt(a_dl, g_body, 13 * k, { x + 18 * k, cy }, kMutedC, upper(cReq)), cy += 24 * k;
+				Txt(a_dl, g_title, 24 * k, { x + 18 * k, cy }, kInkC, cName), cy += 34 * k;
+				if (g_body && !cDesc.empty()) a_dl->AddText(g_body, 17 * k, { x + 18 * k, cy }, IM_COL32(220, 207, 185, 255), cDesc.c_str(), nullptr, wrap);
+			}
 		}
 		void DrawPingCursor(ImDrawList* a_dl, ImVec2 a_tip, float k, float a_now, bool a_always = false)
 		{
@@ -7152,7 +7409,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					written = { -1, -1 };
 				}
 			}
-			if (onMap && !g_filmOn) DrawFreedOnMap(ImGui::GetForegroundDrawList(), s, io.DisplaySize, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()));
+			if (uiM && uiM->IsMenuOpen(RE::StatsMenu::MENU_NAME) && !mainMenu && !g_filmOn) DrawSkillsChrome(ImGui::GetForegroundDrawList(), io.DisplaySize, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()));
+			if (onMap && !g_filmOn) DrawMapChrome(ImGui::GetForegroundDrawList(), s, io.DisplaySize, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()), g_skCursor.x < 0 ? ImVec2{ io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f } : g_skCursor, clicks > 0);
 			if (cursorUp && !mainMenu && !codex && !g_filmOn && (g_skCursor.x >= 0 || onMap)) {  // in Skyrim's own menus: ours, right where its cursor is
 				const ImVec2 at = g_skCursor.x < 0 ? ImVec2{ io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f } : g_skCursor;  // (the map moves Skyrim's cursor by the left stick: ours follows it)
 				DrawPingCursor(ImGui::GetForegroundDrawList(), at, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()), onMap);
@@ -7563,6 +7821,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		// log only; what you're given shows in the HUD's item feed (Forms::Give), what you're after on the compass and at the altar
 		bool g_banners = false;  // (kept for a dev who wants them back)
 		void ShowBanner(std::string a_text, float a_seconds);
+		int TakeMapTravel() { return g_mapTravel.exchange(-1); }
 		void Banner(std::string a_text, float a_seconds)
 		{
 			if (!g_banners) {
