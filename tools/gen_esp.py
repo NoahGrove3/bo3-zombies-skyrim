@@ -1794,11 +1794,11 @@ NAKED_TORSO = 0x000D67
 CS_AA_SLOT = {'robes': 0x114, 'cuirass': 0x114, 'hood': 0x2802, 'gauntlets': 0x18, 'boots': 0x180}
 # (Noah, 2026-11-26: the Spellsword's set made the body under it vanish - its addon and NakedTorso both on the body slot, and
 # Skyrim draws one) the Spellsword's cuirass is worn on slot 58 (tools/armoursets.py OWN_SLOT), the body left to NakedTorso
-CS_OWN_SLOT = {('spellsword', 'cuirass'): 58}
+CS_OWN_SLOT = {}   # (Dec 3: the Elven set is worn on the body slot)
 # (Noah, Nov 27 decision: the Spellsword's legs - the Black Mage trousers and greaves, tools/sslegs.py) its 'boots' are worn on the
 # leg's slot (53) as well as the feet: the mesh is all slot 53 (tools/armoursets.py OWN_SLOT), its addon claims 53 with the feet
 # and calves, so the body's own feet aren't drawn through the greaves
-CS_EXTRA_SLOT = {('spellsword', 'boots'): 1 << (53 - 30)}
+CS_EXTRA_SLOT = {}
 # (Noah, 2026-11-26: "the class sets when viewing them in the inventory, they don't have a model") each piece's look on the
 # ground and in the inventory: Skyrim's own for the armour it was made from (the Necromancer's and Arch-Mage's robes and boots,
 # a mage's hood for the hoods, which Skyrim only has on its hooded robes; the Morag Tong's chitin; the Draugr's)
@@ -1812,9 +1812,9 @@ CS_GND = {
     ('alchemist', 'cuirass'): ('DLC02\\Armor\\ChitinLight\\CuirassGND.nif', 'DLC02\\Armor\\ChitinLight\\CuirassGND.nif'),
     ('alchemist', 'gauntlets'): ('DLC02\\Armor\\ChitinLight\\GauntletsGND.nif', 'DLC02\\Armor\\ChitinLight\\GauntletsGND.nif'),
     ('alchemist', 'boots'): ('DLC02\\Armor\\ChitinLight\\BootsGND.nif', 'DLC02\\Armor\\ChitinLight\\BootsGND.nif'),
-    ('spellsword', 'cuirass'): ('Armor\\Draugr\\DraugrArmorMale_GO.nif', 'Armor\\Draugr\\DraugrArmorMale_GO.nif'),
-    ('spellsword', 'gauntlets'): ('Armor\\Draugr\\DraugrGauntletsMale_GO.nif', 'Armor\\Draugr\\DraugrGauntletsMale_GO.nif'),
-    ('spellsword', 'boots'): ('Armor\\Draugr\\DraugrBootsMale_GO.nif', 'Armor\\Draugr\\DraugrBootsFemale_GO.nif'),
+    ('spellsword', 'cuirass'): ('Armor\\Elven\\M\\CuirassGND.nif', 'Armor\\Elven\\M\\CuirassGND.nif'),
+    ('spellsword', 'gauntlets'): ('Armor\\Elven\\M\\GauntletsGND.nif', 'Armor\\Elven\\M\\GauntletsGND.nif'),
+    ('spellsword', 'boots'): ('Armor\\Elven\\M\\BootsGND.nif', 'Armor\\Elven\\M\\BootsGND.nif'),
 }
 for _c, _ps in CLASS_SET.items():
     for _p in _ps:

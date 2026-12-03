@@ -53,13 +53,12 @@ SETS = {
         'boots': ('piece', 'dlc02/armor/chitinlight/f/boots_1.nif', 'dlc02/armor/chitinlight/m/boots_1.nif',
                   {'f': {'Boots_1': {0: MT.format('male_boots')}}, 'm': {'ChitinBoots_1': {0: MT.format('male_boots')}}}),
     },
+    # (Noah, Dec 3 pick on the workshop's Spellsword sets tab: "Elven") Skyrim's Elven armour, in the Spellsword's blue - the cuirass
+    # covers the body and legs itself, so the Draugr armour, the Black Mage trousers and greaves and their own slots are gone
     'spellsword': {
-        'cuirass': ('body', 'armor/draugr/draugrarmorfemale_1.nif', 'armor/draugr/draugrarmormale_1.nif', {}),
-        'gauntlets': ('piece', 'armor/draugr/draugrgauntletsfemale_1.nif', 'armor/draugr/draugrgauntletsmale_1.nif', {}),
-        # (Noah, Nov 27 decision: "Black Mage legs" - "B: Trousers + greaves") the Black Mage robe's trousers and greaves in the
-        # Draugr boots' place (tools/sslegs.py lifts them out of the robe in his install: another author's model, built on his PC's
-        # files, never committed - .gitignore)
-        'boots': ('piece', 'blackmage_cut/legsf_1.nif', 'blackmage_cut/legsm_1.nif', {}),
+        'cuirass': ('body', 'armor/elven/f/cuirass_1.nif', 'armor/elven/m/cuirass_1.nif', {}),
+        'gauntlets': ('piece', 'armor/elven/f/gauntlets_1.nif', 'armor/elven/m/gauntlets_1.nif', {}),
+        'boots': ('piece', 'armor/elven/f/boots_1.nif', 'armor/elven/m/boots_1.nif', {}),
     },
 }
 
@@ -87,6 +86,7 @@ def noise(h, w, s, seed):
     return np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((w, h), Image.BILINEAR), np.float32) / 255
 
 
+DESAT = {'spellsword': 0.85}
 MODE = {'summoner': 'bright', 'destruction': 'bright', 'alchemist': 'engrave', 'spellsword': 'engrave'}
 
 
@@ -128,6 +128,12 @@ def tier_tex(src, nrm_src, cls, t):
     a = np.asarray(im, np.float32) / 255
     rgb, al = a[..., :3], a[..., 3:]
     h, w = rgb.shape[:2]
+    # (Dec 3: the Elven set - its colour map is dark, its gold coming from Skyrim's reflections; a dark map is lifted to the
+    # brightness of the other sets' maps before it is tinted, so its tiers are a dark blue, not black, and its plates are found)
+    paint = rgb.sum(-1) > 0.06
+    if paint.mean() > 0.05:
+        ml = float((rgb[paint] @ np.array([0.3, 0.59, 0.11])).mean())
+        if ml < 0.2: rgb = np.clip(rgb * (0.3 / max(ml, 0.02)), 0, 1)
     nrm = None
     if nrm_src and nrm_src.exists():
         n = Image.open(nrm_src); n.load(); nrm = np.asarray(n.convert('RGB').resize((w, h), Image.BILINEAR), np.float32) / 255
@@ -143,7 +149,10 @@ def tier_tex(src, nrm_src, cls, t):
         out = out * (1 - 0.35 * trim[..., None]) + np.array([0.33, 0.3, 0.26]) * 0.35 * trim[..., None] * (0.6 + 0.4 * dirt)
     else:
         k = {1: 0.5, 2: 0.62, 3: 0.7}[t]
-        out = rgb * (1 - k * cloth[..., None]) + (np.clip(lum[..., None] * 1.25, 0, 1) * cloth_c * 1.9) * k * cloth[..., None]
+        # (Dec 3: the Elven coat's red leather showed through the blue as purple) the Spellsword's own colours greyed first, so
+        # what is left of them under the class's blue is its shading, not its hue
+        base = rgb * (1 - DESAT.get(cls, 0)) + lum[..., None] * DESAT.get(cls, 0)
+        out = base * (1 - k * cloth[..., None]) + (np.clip(lum[..., None] * 1.25, 0, 1) * cloth_c * 1.9) * k * cloth[..., None]
         if t >= 2:   # the trims re-stitched (or inlaid) in the class's metal, brighter
             metal = np.clip(np.maximum(lum, 0.32)[..., None] * trim_c * 1.2, 0, 1)
             out = out * (1 - trim[..., None]) + metal * trim[..., None]
@@ -215,7 +224,7 @@ def tiers(cls, made):
 FIRST = {'summoner': ('clothes/necromancer/1stpersonnecromancerrobes_f_1.nif', 'clothes/necromancer/1stpersonnecromancerrobes_1.nif'),
          'destruction': ('clothes/archmage/f/1stpersonarchmagerobesf_1.nif', 'clothes/archmage/m/1stpersonarchmagerobesm_1.nif'),
          'alchemist': ('dlc02/armor/chitinlight/f/1stpersoncuirass_1.nif', 'dlc02/armor/chitinlight/m/1stpersoncuirass_1.nif'),
-         'spellsword': ('armor/draugr/1stpersondraugrarmorfemale_1.nif', 'armor/draugr/1stpersondraugrarmormale_1.nif')}
+         'spellsword': ('armor/elven/f/1stpersoncuirass_1.nif', 'armor/elven/m/1stpersoncuirass_1.nif')}
 
 
 def first_person(cls):
@@ -253,10 +262,8 @@ def first_person(cls):
 # player's body never came. A cuirass that doesn't cover the arms and legs itself (the Spellsword's, Skyrim's Draugr armour,
 # whose arms and legs were its own skin, dropped for the player's body) wears its armour on a slot of its own (58), the body
 # keeping slot 32 for NakedTorso - src/../tools/gen_esp.py gives that addon slot 58
-OWN_SLOT = {('spellsword', 'cuirass'): 58,
-            # (the Spellsword's legs: trousers and greaves on a slot of their own, the leg's (53) - the body under them stays the
-            # player's, and its addon also claims the feet and calves so they are not drawn through the greaves - gen_esp.py)
-            ('spellsword', 'boots'): 53}
+# (Dec 3: the Elven set covers the body itself and is worn on the body slot like the other classes' - nothing on a slot of its own)
+OWN_SLOT = {}
 
 
 def own_slot():
@@ -285,10 +292,6 @@ if __name__ == '__main__':
         zero_bounds()
         raise SystemExit
     # (Noah, Nov 27: the Spellsword cuirass's back "clipping through my legs" - "Cut it off") cut at the belt behind, before its tiers
-    if 'spellsword' in classes:
-        import sslegs
-        for sx in 'fm':
-            for wt in '01': sslegs.back(BASE / 'spellsword' / f'cuirass_{sx}_{wt}.nif')
     made = {}
     for cls in classes: tiers(cls, made)
     for cls in classes: first_person(cls)
