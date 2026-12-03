@@ -6906,7 +6906,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			} else if (was) {   // (Skyrim shows its HUD again on a load or a menu closing: kept hidden)
 				if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie && hud->uiMovie->GetVisible()) hud->uiMovie->SetVisible(false);
 			}
-			if (((!InGame() && !mainMenu && !journal && !escJournal && !cursorUp && !codex) || (DevTools::HudOff() && !keepUi && !mainMenu && !codex)) && !g_filmOn && g_veil <= 0 && !bootScreen && !coverOn && g_loadCover <= 0.0f) {   // (Noah, Nov 28: "the curse of alduin loading screen only shows at the end of loading an existing save" - a save's own cover was skipped here, behind Skyrim's loading, until the world was in)
+			// (Noah, Dec 2: "it still looks like my UI is fighting Skyrim's UI ... sometimes the Skyrim UI takes over" - his clips: Skyrim's
+			// inventory and magic lists on a controller, ours only once the mouse moved) the Inventory and Magic are ours; on a controller
+			// no cursor menu opens with them, so this frame was given up as "hidden" before they were drawn - they count on their own now
+			const bool itemMenus = Hud::kTally && uiM && !onMainMenu && (uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME));
+			if (((!InGame() && !mainMenu && !journal && !escJournal && !cursorUp && !codex && !itemMenus) || (DevTools::HudOff() && !keepUi && !mainMenu && !codex)) && !g_filmOn && g_veil <= 0 && !bootScreen && !coverOn && g_loadCover <= 0.0f) {   // (Noah, Nov 28: "the curse of alduin loading screen only shows at the end of loading an existing save" - a save's own cover was skipped here, behind Skyrim's loading, until the world was in)
 				if (static int m = 0; m++ % 1200 == 0) {
 					auto* ui = RE::UI::GetSingleton();
 					auto* pl = RE::PlayerCharacter::GetSingleton();

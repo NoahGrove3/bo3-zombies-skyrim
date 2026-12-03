@@ -418,8 +418,10 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 		// a clean loop of the animation") each sign drawn ahead (tools/tabicons.py): 120 frames a 2 s loop at 60 fps, 256 px each,
 		// shown frame by frame - its own clock sped up while you point at it; the signs below stay as the stand-in if a sheet is missing
 		{
-			static constexpr const wchar_t* kSheet[4] = { L"Data\Textures\CurseOfAlduin\ui\tabicon_skills.dds", L"Data\Textures\CurseOfAlduin\ui\tabicon_magic.dds",
-				L"Data\Textures\CurseOfAlduin\ui\tabicon_items.dds", L"Data\Textures\CurseOfAlduin\ui\tabicon_map.dds" };
+			// (Dec 2: these paths were written with single back-slashes - "\\T", "\\u", "\\t" read as escapes - so every sheet was "missing" and
+			// the plain stand-ins drawn instead; forward slashes now)
+			static constexpr const wchar_t* kSheet[4] = { L"Data/Textures/CurseOfAlduin/ui/tabicon_skills.dds", L"Data/Textures/CurseOfAlduin/ui/tabicon_magic.dds",
+				L"Data/Textures/CurseOfAlduin/ui/tabicon_items.dds", L"Data/Textures/CurseOfAlduin/ui/tabicon_map.dds" };
 			static ID3D11ShaderResourceView* sheet[4]{};
 			static bool tried = false;
 			static double clock[4]{};
@@ -536,7 +538,8 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 // under it and never sent a key (MenuControlsGate). SYSTEM holds Resume, Save, Load, Settings, Mod Configuration (Skyrim's journal shown
 // again for SkyUI's pages), Co-op Party and Quit. QUESTS lists what is under way with its goals; a quest chosen and accepted goes on
 // (or off) the compass. STATS: you, the Curse and your records.
-std::atomic<bool> g_journalRaw{ false };   // (Mod Configuration) Skyrim's journal shown as it is, its keys its own, until it closes
+std::atomic<bool> g_journalRaw{ false };   // (Mod Configuration) Skyrim's journal under SkyUI's settings page, its keys its own, until that page closes
+std::atomic<bool> g_rawFresh{ false };     // (Mod Configuration just pressed: its steps start again)
 std::atomic<int>  g_startTab{ -1 };        // -1: chosen as the journal opens (Esc: SYSTEM; the journal key: QUESTS)
 std::atomic<bool> g_startViaEsc{ true };
 bool StartOwn(RE::UI* a_ui)
@@ -553,7 +556,61 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 	auto jm = a_ui->GetMenu(RE::JournalMenu::MENU_NAME);
 	auto* mv = jm ? jm->uiMovie.get() : nullptr;
 	if (g_journalRaw) {
-		if (mv) mv->SetVisible(true);
+		// (Noah, Dec 2: Mod Configuration handed him Skyrim's whole journal - "sometimes the Skyrim UI takes over" - his pick: straight
+		// to our settings, back returns to our menu) the journal's own pages stay hidden; its System page's MOD CONFIGURATION is chosen
+		// for you (SkyUI's settings live there), so all you see is SkyUI's settings page with ours on it. When that page closes, our
+		// journal is back. If the settings page never comes up, Skyrim's journal is shown as before rather than nothing at all
+		static int    step = 0;
+		static double t0 = 0;
+		const double  now = ImGui::GetTime();
+		if (g_rawFresh.exchange(false)) step = 0, t0 = now;
+		if (!mv) return false;
+		mv->SetVisible(true);
+		RE::GFxValue vis, alpha, fvis;
+		const bool panelUp = mv->GetVariable(&vis, "_root.ConfigPanelFader.configPanel._visible") && vis.IsBool() && vis.GetBool() &&
+		                     mv->GetVariable(&alpha, "_root.ConfigPanelFader._alpha") && alpha.IsNumber() && alpha.GetNumber() > 1.0 &&
+		                     !(mv->GetVariable(&fvis, "_root.ConfigPanelFader._visible") && fvis.IsBool() && !fvis.GetBool());
+		if (step < 9) mv->SetVariable("_root.QuestJournalFader._visible", RE::GFxValue(false));
+		if (step == 0) {
+			RE::GFxValue menu, list, entries;
+			if (mv->GetVariable(&menu, "_root.QuestJournalFader.Menu_mc") && menu.IsObject() && menu.HasMember("SwitchPageToFront")) {
+				RE::GFxValue args[2] = { RE::GFxValue(2), RE::GFxValue(true) };   // (the System page)
+				menu.Invoke("SwitchPageToFront", nullptr, args, 2);
+			}
+			int idx = -1;
+			if (mv->GetVariable(&list, "_root.QuestJournalFader.Menu_mc.SystemFader.Page_mc.CategoryList") && list.IsObject() && list.GetMember("entryList", &entries) && entries.IsArray()) {
+				for (std::uint32_t i = 0; i < entries.GetArraySize(); ++i) {
+					RE::GFxValue e, t;
+					if (!entries.GetElement(i, &e) || !e.IsObject() || !e.GetMember("text", &t) || !t.IsString()) continue;
+					std::string up = t.GetString();
+					std::transform(up.begin(), up.end(), up.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+					if (up.find("MOD") != std::string::npos && up.find("CONFIG") != std::string::npos) { idx = static_cast<int>(i); break; }
+				}
+			}
+			if (idx >= 0) {
+				if (list.HasMember("doSetSelectedIndex")) {
+					RE::GFxValue args[2] = { RE::GFxValue(idx), RE::GFxValue(0) };
+					list.Invoke("doSetSelectedIndex", nullptr, args, 2);
+				} else {
+					list.SetMember("selectedIndex", RE::GFxValue(idx));
+				}
+				DevTools::PressKey(RE::INPUT_DEVICE::kKeyboard, 0x1C, 0.05f);   // (Enter: the entry taken, as if you had)
+				logger::info("journal: Mod Configuration - SkyUI's settings asked for (entry {})", idx);
+				step = 1, t0 = now;
+			} else if (now - t0 > 0.6) {
+				logger::info("journal: Mod Configuration - the entry wasn't found: Skyrim's journal shown instead");
+				step = 9;
+			}
+		} else if (step == 1) {
+			if (panelUp) step = 2;
+			else if (now - t0 > 2.0) logger::info("journal: Mod Configuration - SkyUI's page didn't come up: Skyrim's journal shown instead"), step = 9;
+		} else if (step == 2 && !panelUp) {
+			logger::info("journal: Mod Configuration closed - ours again");
+			mv->SetVariable("_root.QuestJournalFader._visible", RE::GFxValue(true));
+			g_journalRaw = false, step = 0;
+			return false;
+		}
+		if (step == 9) mv->SetVariable("_root.QuestJournalFader._visible", RE::GFxValue(true));
 		return false;
 	}
 	if (mv) mv->SetVisible(false);
@@ -922,7 +979,7 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 					break;
 				case 2: page = 1, RequestSaves(); break;
 				case 3: g_tmGame = true; break;
-				case 4: g_journalRaw = true, logger::info("journal: Skyrim's own journal shown for Mod Configuration"); break;
+				case 4: g_journalRaw = true, g_rawFresh = true, logger::info("journal: Mod Configuration pressed - straight to our settings"); break;
 				case 5: if (Net::Available()) g_partyOpen = true, g_partyFocus = 0; break;
 				default: ask = 1, askFocus = 0; break;   // (QUIT: the question)
 				}

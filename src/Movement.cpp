@@ -15,6 +15,7 @@ namespace coa
 		constexpr float kHavok = 0.0142875f;  // Skyrim units -> Havok units
 
 		float        g_applied = 0;
+		constexpr bool kSlideOn = false;   // (Noah, Dec 2: the slide removed completely, his pick)
 		float        g_slide = 0;
 		bool         g_wasSneaking = false;
 		float        g_sinceSprint = 99;    // seconds since you were last sprinting (the crouch may land a frame after the sprint ends)
@@ -2481,7 +2482,7 @@ namespace coa
 			if (ev == ue->sneak && g_slide <= 0 && !Riding()) {
 				auto* st0 = player->AsActorState();
 				const bool sprinting = (st0 && st0->IsSprinting()) || g_omni > 0.5f || g_sinceSprint < 0.3f;
-				if (sprinting && st0 && !g_sneakBefore) g_wantSlide = true;
+				if (kSlideOn && sprinting && st0 && !g_sneakBefore) g_wantSlide = true;
 				if (static int said = 0; said++ < 20) logger::info("slide: crouch pressed - sprinting {} (state {}, omni {:.2f}, {:.2f} s since) sneaking before {}", sprinting, st0 && st0->IsSprinting(), g_omni, g_sinceSprint, g_sneakBefore);
 			}
 			if (ev == ue->jump && g_slide > 0) {
@@ -3217,6 +3218,13 @@ namespace coa
 			// a slide begins: along a_dir at a_speed, Skyrim's crouch owned by it (stood back up after); in third person you turn
 			// to face along it (the camera stays where it is)
 			auto startSlide = [&](RE::NiPoint3 a_dir, float a_speed, const char* a_why) {
+				// (Noah, Dec 2, after his playtest: "remove our sliding animation, it looks broken" - his pick: the slide removed
+				// completely) no slide ever starts: crouching while sprinting just crouches (Skyrim's own), no pose, no slide sounds, no
+				// landing into a slide and no slide-jump carry. The code stays below, switched off here, in case it is ever wanted
+				if constexpr (!kSlideOn) {
+					(void)a_dir, (void)a_speed, (void)a_why;
+					return;
+				}
 				g_slide = gen::kSlideSeconds;
 				g_slideDir = a_dir;
 				g_slideSpeed = a_speed;
@@ -3248,7 +3256,7 @@ namespace coa
 			// ---- slide: sprint + crouch. You keep (and boost) your speed, can steer a little, and it eases off.
 			// (Noah, test of 3edd0b7: still "Nothing changed" - the crouch key's event may never reach us, another mod taking it) the
 			// crouch is seen by what it does too: you were sprinting a moment ago and this frame you are sneaking - that is the slide
-			if (!g_wantSlide && g_slide <= 0 && !g_forcedSneak && !Riding() && st && st->IsSneaking() && !g_sneakBefore && g_sinceSprint < 0.35f) {
+			if (kSlideOn && !g_wantSlide && g_slide <= 0 && !g_forcedSneak && !Riding() && st && st->IsSneaking() && !g_sneakBefore && g_sinceSprint < 0.35f) {
 				g_wantSlide = true;
 				if (static int said = 0; said++ < 20) logger::info("slide: the crouch seen in the sprint ({:.2f} s after it)", g_sinceSprint);
 			}
