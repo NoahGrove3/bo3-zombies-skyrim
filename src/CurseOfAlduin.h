@@ -1436,6 +1436,7 @@ namespace coa
 		void        OnMenuButton(const RE::ButtonEvent* a_b);
 		void        InstallInputGate();
 		void        OnLeftStick(float a_x, float a_y);  // the world map: the left stick moves the cursor  // main menu: pad / arrow keys over our words
+		std::pair<float, float> LeftStick();   // (the left stick now: the altar's menu steps through it)
 		void        DevMenuPick(const std::string& a_text);  // dev: press a main-menu word
 		void        IntroStart();             // the Curse of Alduin intro film (once, for a new character)
 		bool        IntroActive();

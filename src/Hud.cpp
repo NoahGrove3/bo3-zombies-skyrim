@@ -7407,6 +7407,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			static inline REL::Relocation<decltype(thunk)> func;
 		};
 		void OnLeftStick(float a_x, float a_y) { g_lsX = a_x, g_lsY = a_y; }
+		std::pair<float, float> LeftStick() { return { g_lsX.load(), g_lsY.load() }; }
 		void InstallInputGate()
 		{
 			REL::Relocation<std::uintptr_t> vt{ RE::VTABLE_MenuControls[0] };

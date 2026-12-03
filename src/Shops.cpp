@@ -1853,6 +1853,11 @@ namespace coa
 		std::chrono::steady_clock::time_point g_closedAt{};
 		bool MenuEats(RE::InputEvent* a_event)
 		{
+			// (Noah, Dec 2: "I should be able to navigate the UI for the echo alter using my left stick") while the altar's menu is
+			// open the left stick is the menu's (it moves the focus, in Tick) - it no longer walks you off the altar
+			if (g_menu && a_event && a_event->GetEventType() == RE::INPUT_EVENT_TYPE::kThumbstick) {
+				if (auto* ts = static_cast<RE::ThumbstickEvent*>(a_event); ts && ts->IsLeft()) return true;
+			}
 			auto* b = a_event ? a_event->AsButtonEvent() : nullptr;
 			if (!b || !IsMenuKey(b)) {
 				return false;
@@ -2220,9 +2225,32 @@ namespace coa
 			RE::free(ev);
 		}
 
+		// (Noah, Dec 2) the left stick through the altar's menu, as the D-pad: a push moves one, held it repeats
+		void TickStick(float a_delta)
+		{
+			static float ty = -1.0f, tx = -1.0f;
+			if (!g_menu) { ty = tx = -1.0f; return; }
+			const auto [x, y] = Hud::LeftStick();
+			auto press = [](std::uint32_t a_code) {
+				if (auto* ev = RE::ButtonEvent::Create(RE::INPUT_DEVICE::kGamepad, "", a_code, 1.0f, 0.0f)) {
+					OnButton(ev);
+					RE::free(ev);
+				}
+			};
+			auto step = [&](float v, float& t, std::uint32_t a_neg, std::uint32_t a_pos) {
+				if (std::abs(v) < 0.55f) { t = -1.0f; return; }
+				const std::uint32_t code = v > 0 ? a_pos : a_neg;
+				if (t < 0.0f) { t = 0.0f; press(code); return; }
+				t += a_delta;
+				if (t > 0.38f) { t -= 0.12f; press(code); }
+			};
+			if (std::abs(y) >= std::abs(x)) step(y, ty, 0x0002, 0x0001), tx = -1.0f;   // (stick up: D-pad up)
+			else step(x, tx, 0x0004, 0x0008), ty = -1.0f;
+		}
 		void Tick(float a_delta)
 		{
 			TickRise(RE::PlayerCharacter::GetSingleton(), a_delta);
+			TickStick(a_delta);
 			if (g_menu) {
 				auto r = g_menuRef.get();
 				auto* player = RE::PlayerCharacter::GetSingleton();
