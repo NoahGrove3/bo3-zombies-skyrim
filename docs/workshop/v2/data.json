@@ -926,34 +926,34 @@
    "id": "al_rings",
    "sys": "altars",
    "t": "Trial rings visible",
-   "st": "idea",
-   "what": "Part of the trials redesign (not started yet).",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "The ring was a thin band and read as invisible; it now carries the full carved rune disc across the circle (08bdbb7).",
+   "how": "Any ring trial at night.",
+   "look": "The ring of runes plain on the ground.",
    "note": "\"The ring is still invisible for all the quests\".",
-   "since": ""
+   "since": "08bdbb7"
   },
   {
    "id": "al_souls",
    "sys": "altars",
    "t": "Lay the Restless to Rest",
-   "st": "idea",
-   "what": "Part of the trials redesign (not started yet).",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Its ring is the carved rune disc now (08bdbb7); the souls still fly to the stone as white fire, one chime at a time.",
+   "how": "Lay the Restless to Rest at night.",
+   "look": "The ring seen from far off; souls streaming into the stone.",
    "note": "\"Very visually wrong, the circle is invisible ... the audio effects are overwhelming\".",
-   "since": ""
+   "since": "08bdbb7"
   },
   {
    "id": "al_seals",
    "sys": "altars",
    "t": "Break the Priest's Seals",
-   "st": "idea",
-   "what": "Part of the trials redesign (not started yet).",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Each seal is the floating rune seal (08bdbb7). While its guard lives a blow rings it and throws you back a step; once he falls, three blows - a crack at the first two - and the third shatters it (before: one blow).",
+   "how": "Break the Priest's Seals at night.",
+   "look": "The seal upright, turning, chained; it rings and rebuffs you while guarded, cracks twice and shatters.",
    "note": "\"the seals for the last trial are just magic ability visuals\".",
-   "since": ""
+   "since": "08bdbb7"
   },
   {
    "id": "fd_finish",
@@ -2005,7 +2005,7 @@
    "sys": "altars",
    "t": "A BO3-style puzzle for each city",
    "st": "idea",
-   "what": "Off for now (your note, Dec 3: \"remove the bonus quests for now\"): nothing wakes, nothing stands round the altars, nothing in the tracker; any pieces an older build laid are taken away. All ten are kept whole in the code, with their previews at the bottom of Weapons > Trials remade, to turn back on. In the game in 9e17257.",
+   "what": "Off for now (your note, Dec 3: \"remove the bonus quests for now\"): nothing wakes, nothing stands round the altars, nothing in the tracker. All ten are kept whole in the code, with their previews at the bottom of Weapons > Trials remade, to turn back on. Your notes on them are kept for then: new quests for Markarth, Riften, Windhelm, Morthal, Dawnstar and Winterhold; Riverwood's chests translucent, opening as they fill and bursting when full; Whiterun from the Gildergreen along a glowing green line on the ground to the altar, which pulses as the line fades; Solitude's pillars and raven hyper-real; Falkreath right as it is.",
    "how": "Walk to a city you've found and go near its Echo Altar; follow the tracker's line.",
    "look": "The pieces round the altar; 10,000 essence when it's solved.",
    "note": "",
@@ -2729,20 +2729,20 @@
   {
    "id": "pt_trialsfx",
    "sys": "altars",
-   "t": "The trials' visuals remade",
-   "st": "idea",
-   "what": "Designed: Weapons > Trials remade - each of the four trials' steps as they'd play, and three looks for each on the real Echo Altar. Pick a look for each (and change any step); built after you pick.",
-   "how": "",
-   "look": "",
+   "t": "The trials' looks: your picks",
+   "st": "built",
+   "what": "Slay the Undead, the Whisper and Hold the Light (your picks: Ember ring, The same ring, Closing ring): the altar's ring now carries the carved runes across the whole circle as the preview shows them - a bright rim, a band of turning segments, a ring of dragon script, six spokes round the stone and the light pooled inside - turning slowly (faster as Hold the Light closes), over the 48 arcs that still light round as the trial fills. The Priest's Seals (your pick: Floating rune seal): a disc of dragon script standing upright and turning over cracked violet-lit ground, chained to it at three points. In the game in 08bdbb7.",
+   "how": "Take each trial at an Echo Altar at night (the Tester's Kit can start each).",
+   "look": "The carved ring plainly on the ground round the altar (or the Whisper's place), turning; the seals upright, chained, violet.",
    "note": "\"Trials visuals completely remade\"",
-   "since": "785f91f"
+   "since": "08bdbb7"
   },
   {
    "id": "pt_light",
    "sys": "armour",
    "t": "The light source: three more ideas",
-   "st": "idea",
-   "what": "Three more on you in 3D (Weapons > Light source, at the bottom): Ember Halo, Kynareth's Motes and Ashen Wake, beside the Dragonborn Cloak as it is. Pick one or keep the Cloak.",
+   "st": "done",
+   "what": "Your pick (Dec 3): keep the Dragonborn Cloak as it is.",
    "how": "",
    "look": "",
    "note": "\"3 more genius fitting ideas\"",
@@ -2862,8 +2862,8 @@
    "id": "ss_purple",
    "sys": "armour",
    "t": "The Spellsword set's purple patches",
-   "st": "ready",
-   "what": "Found: the purple-black was the trousers' missing normal maps - they came from the Black Mage Armor mod you took out. The two maps are back in your game (Data\\textures\\BlackMage, from the copy in un_tmp). Your new set (Weapons > Armour looks > Spellsword) replaces the trousers anyway.",
+   "st": "done",
+   "what": "The trousers whose textures went missing are gone with the Elven set (7a11940).",
    "how": "Spellsword set, third person.",
    "look": "No purple-black patches.",
    "note": "\"No, that's wrong\"",
@@ -2872,24 +2872,24 @@
   {
    "id": "ss_newset",
    "sys": "armour",
-   "t": "A new Spellsword armour set",
-   "st": "idea",
-   "what": "Four of Skyrim's own sets on you, read from your game: Elven, Glass, Stalhrim (light) and Nordic Carved. Pick one in Weapons > Armour looks > Spellsword; it's built after you pick.",
-   "how": "",
-   "look": "",
+   "t": "The Spellsword's set: Skyrim's Elven armour",
+   "st": "built",
+   "what": "Your pick: Skyrim's Elven cuirass, gauntlets and boots, fitted to your body (3BA, HIMBO) with its weights, in the Spellsword's dark blue at each tier (worn at Base, deepening blue from Tier I, its trims in the class's metal from Tier II, glowing at Tier III). The cuirass covers the body and legs, so the Draugr armour, the Black Mage trousers and greaves and their own slots are gone; in first person through Skyrim's own Elven sleeves; Skyrim's Elven models on the ground. In the game in 7a11940.",
+   "how": "Spellsword: put the set on at each tier (the Tester's Kit sets the tier); look in first and third person, as a man and a woman.",
+   "look": "The Elven set in dark blue, your body whole under it, nothing cutting through.",
    "note": "\"the spellsword pants are cutting through the player model can we give spellsword a new armor set for me to choose from?\"",
-   "since": "785f91f"
+   "since": "7a11940"
   },
   {
    "id": "ui_ownscreens",
    "sys": "hud",
-   "t": "Skills and Map in our style",
-   "st": "idea",
-   "what": "Designed: In-game UI > Skyrim's menus - Skills A (the stars kept) / B (our own page) and Map A (its frame ours) / B (with the cities). Pick one of each; built after you pick.",
-   "how": "",
-   "look": "",
+   "t": "Skills A and Map B",
+   "st": "built",
+   "what": "Skills (your pick A, Skyrim's own stars kept - your answer): Skyrim's sky and constellations as they are; its ring of skill names, perk card and bottom bar hidden (a level-up keeps its bar); ours instead - the skill with your level and perks to spend at the top, seven carved skill tablets along the bottom (the chosen one in the middle) with their levels and ember bars, and the perk you point at in a card at the right in Skyrim's own words. Map (your pick B; your note: the paper map stays exactly as it looks): over it, where you are and when the next night falls, a carved compass rose, every found Echo Altar marked (freed gold - your answer - cursed red), your quest's ember mark, a legend, and the ten cities at the left - pick a freed one to fast travel to its Echo Altar (your answer: as Skyrim's fast travel, not at night, in a fight or with enemies near). In the game in d32f9ab.",
+   "how": "Open Skills, go into a few skills and point at perks; open the Map, read the cities, pick a freed one by day.",
+   "look": "Skills: Skyrim's stars with our top, tablets and card, nothing of Skyrim's words over them. Map: the paper map, our parts round it, the cities at the left; travel by day only.",
    "note": "\"Yes, design them in the workshop first\"",
-   "since": "785f91f"
+   "since": "d32f9ab"
   },
   {
    "id": "tb_glow",
@@ -2906,12 +2906,12 @@
    "id": "ui_crosshair",
    "sys": "hud",
    "t": "A crosshair to choose",
-   "st": "idea",
-   "what": "Your ask (Dec 3): previews of what a crosshair could look like. Eight at true size over your own frames in In-game UI > During a night (the last eight): none (today), ember dot, four ticks, broken ring, dragon's eye, chevron, opening ticks, rune sigil. Built after you pick.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Your pick, the ember dot: a small dot of ember gold with a dark edge in the middle of the screen, hidden in menus and while looting. In the game in d35d5af.",
+   "how": "Play with a weapon or spell out.",
+   "look": "A small ember-gold dot, dark-edged, dead centre.",
    "note": "\"can you also give me previews for what the crosshair could look like?\"",
-   "since": "785f91f"
+   "since": "d35d5af"
   },
   {
    "id": "wfx_trails",
@@ -4097,55 +4097,62 @@
    "pick": "Glintstone Bolt, Frost Lance, Comet, Azur's Comet, Carian Greatsword",
    "where": "doc",
    "done": "Built in 9e17257; the Battle-mage's moves in the workshop show them."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "hud",
+   "q": "The crosshair",
+   "pick": "Ember dot",
+   "where": "doc",
+   "done": "Built in d35d5af."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "classes",
+   "q": "The Spellsword's new set",
+   "pick": "Elven",
+   "where": "doc",
+   "done": "Built in 7a11940, in the class's dark blue tiers."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "altars",
+   "q": "The trials' looks",
+   "pick": "The carved ring for the three ring trials; the floating rune seal",
+   "where": "doc",
+   "done": "Built in 08bdbb7."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "hud",
+   "q": "Skills and Map",
+   "pick": "Skills A (Skyrim's own stars), Map B (the paper map kept, freed altars gold, travel as Skyrim's fast travel)",
+   "where": "doc + chat",
+   "done": "Built in d32f9ab."
+  },
+  {
+   "when": "2026-12-03",
+   "sys": "hud",
+   "q": "A light on you",
+   "pick": "Keep the Dragonborn Cloak",
+   "where": "doc",
+   "done": "Nothing to change."
   }
  ],
  "latest": {
-  "build": "9e17257",
-  "when": "Dec 3, late morning",
-  "title": "The wand's spells, the trials' pay, the bonus puzzles off",
+  "build": "69e6fdd",
+  "when": "Dec 3, midday",
+  "title": "Your picks built: the crosshair, the Elven set, the trials' looks, Skills and Map",
   "changes": [
-   "The Carian Wand: held, each tier looses your pick every half second - Glintstone Bolt, Frost Lance, Comet, Azur's Comet, Carian Greatsword.",
-   "Each Echo Altar trial pays 1,000 Cursed Essence when completed.",
-   "The ten optional city puzzles are off for now (kept whole, to turn back on).",
-   "The Battle-mage's moves in the workshop show the wand's new spells."
+   "The crosshair: your ember dot.",
+   "The Spellsword wears Skyrim's Elven armour, fitted to you, in its dark blue tiers.",
+   "The three ring trials carry the carved rune ring across the whole circle, turning; the Priest's Seals are floating rune seals, chained, three blows to shatter.",
+   "Skills: Skyrim's stars with our top, skill tablets and perk card.",
+   "Map: the paper map as it is, with our top, compass rose, altar marks, legend and the ten cities - a freed one travelled to by day.",
+   "Kept: the Dragonborn Cloak (your pick)."
   ]
  },
  "waiting": [
-  {
-   "tab": "ui",
-   "sub": "screens",
-   "where": "In-game UI > Every screen > During a night (the last eight)",
-   "what": "Pick a crosshair",
-   "about": "Eight at true size over your own frames: none (today), ember dot, four ticks, broken ring, dragon's eye, chevron, opening ticks, rune sigil."
-  },
-  {
-   "tab": "weapons",
-   "sub": "armour",
-   "where": "Weapons > Armour looks > Spellsword",
-   "what": "Pick the Spellsword's new set",
-   "about": "Elven, Glass, Stalhrim (light) or Nordic Carved - Skyrim's own, on you, read from your game."
-  },
-  {
-   "tab": "ui",
-   "sub": "screens",
-   "where": "In-game UI > Every screen > Skyrim's menus (the last four)",
-   "what": "Pick the Skills and the Map",
-   "about": "Skills: the stars kept, or our own page. Map: its frame ours, or with the cities."
-  },
-  {
-   "tab": "weapons",
-   "sub": "trials",
-   "where": "Weapons > Trials remade",
-   "what": "Pick a look for each trial",
-   "about": "The four trials' steps, and three looks each on the real Echo Altar."
-  },
-  {
-   "tab": "weapons",
-   "sub": "light",
-   "where": "Weapons > Light source (bottom)",
-   "what": "Three more lights on you",
-   "about": "Ember Halo, Kynareth's Motes, Ashen Wake - or keep the Cloak."
-  },
   {
    "tab": "now",
    "sub": "",
@@ -4155,6 +4162,31 @@
   }
  ],
  "builds": [
+  {
+   "sha": "69e6fdd",
+   "when": "2026-12-03 11:31",
+   "what": "Build fix: 'near' is a Windows macro - the seal's reach and the map's foe check renamed"
+  },
+  {
+   "sha": "d32f9ab",
+   "when": "2026-12-03 11:31",
+   "what": "Map B and Skills A: his picks, our parts over Skyrim's own map and sky"
+  },
+  {
+   "sha": "08bdbb7",
+   "when": "2026-12-03 11:15",
+   "what": "Trials: his picked looks - the carved rune ring for Slay the Undead, the Whisper and Hold the Light; the floating rune seal"
+  },
+  {
+   "sha": "7a11940",
+   "when": "2026-12-03 11:10",
+   "what": "The Spellsword's set: his pick, Skyrim's Elven armour (cuirass, gauntlets, boots) in the class's dark blue tiers"
+  },
+  {
+   "sha": "d35d5af",
+   "when": "2026-12-03 11:01",
+   "what": "The crosshair: his pick, the ember dot - small, ember gold with a dark edge"
+  },
   {
    "sha": "9e17257",
    "when": "2026-12-03 10:57",
@@ -22853,7 +22885,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "9e17257",
+ "checked": "69e6fdd",
  "tablooks": {
   "fushammer": [
    {

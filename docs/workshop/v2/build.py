@@ -47,13 +47,15 @@ for a in data.get('animsets', []):
     for c in a['clips']: cp(FRESH / 'anim' / f"{c['id']}.json", out / 'live' / 'anim' / f"{c['id']}.json")
 # the night's dead and you (Mihail's zombies, the Nord in each class set - tools/zombiepreview.py, playerpreview.py): bodies, skeletons, their textures
 for k in ['zom_skel', 'plr_skel'] + ['zom_' + z for z in ('mangled', 'foul', 'putrid')] + ['plr_' + c for c in ('alchemist', 'summoner', 'destruction', 'spellsword')]:
-    cp(LIVE / f'{k}.json', out / 'live' / f'{k}.json')
-    d = json.loads((LIVE / f'{k}.json').read_text())
+    jsrc = FRESH / f'{k}.json' if k.startswith('plr_') and (FRESH / f'{k}.json').exists() else LIVE / f'{k}.json'   # (Dec 3: a class set rebuilt - the Spellsword's Elven - comes fresh)
+    cp(jsrc, out / 'live' / f'{k}.json')
+    d = json.loads(jsrc.read_text())
     for sh in d.get('shapes', []):
         for f in ('map', 'nrm'):
             if sh.get(f):
                 ext = sh.get('ext', 'jpg') if f == 'map' else 'jpg'
-                src = LIVE / 'tex' / f"{sh[f]}.{ext}"
+                src = FRESH / 'tex' / f"{sh[f]}.{ext}"
+                if not src.exists(): src = LIVE / 'tex' / f"{sh[f]}.{ext}"
                 if src.exists(): cp(src, out / 'live' / 'tex' / src.name)
                 else: print('missing body tex', src.name)
 # (Dec 3: the Spellsword's four new sets to choose from, Skyrim's own armour on the same Nord - tools/spellswordsets.py)

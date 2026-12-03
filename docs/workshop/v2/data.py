@@ -2381,6 +2381,41 @@ LATEST = dict(build=NB30, when='Dec 3, late morning', title='The wand\'s spells,
     'The Battle-mage\'s moves in the workshop show the wand\'s new spells.',
 ])
 
+# (Dec 3, 11:00) his answer: "Yes, build them all" - the crosshair, the Elven set, the trial looks, Skills A and Map B; his note (11:22):
+# "Keep the 3D map as it looks now ... I like the paper map high quality look"
+NB31 = '69e6fdd'
+SYSTEMS_CHECKED = NB31
+U('ui_crosshair', st='ready', what='Your pick, the ember dot: a small dot of ember gold with a dark edge in the middle of the screen, hidden in menus and while looting. In the game in d35d5af.',
+  how='Play with a weapon or spell out.', look='A small ember-gold dot, dark-edged, dead centre.', since='d35d5af')
+U('ss_newset', st='ready', t='The Spellsword\'s set: Skyrim\'s Elven armour', what='Your pick: Skyrim\'s Elven cuirass, gauntlets and boots, fitted to your body (3BA, HIMBO) with its weights, in the Spellsword\'s dark blue at each tier (worn at Base, deepening blue from Tier I, its trims in the class\'s metal from Tier II, glowing at Tier III). The cuirass covers the body and legs, so the Draugr armour, the Black Mage trousers and greaves and their own slots are gone; in first person through Skyrim\'s own Elven sleeves; Skyrim\'s Elven models on the ground. In the game in 7a11940.',
+  how='Spellsword: put the set on at each tier (the Tester\'s Kit sets the tier); look in first and third person, as a man and a woman.', look='The Elven set in dark blue, your body whole under it, nothing cutting through.', since='7a11940')
+U('ss_purple', st='done', what='The trousers whose textures went missing are gone with the Elven set (7a11940).')
+U('pt_trialsfx', st='ready', t='The trials\' looks: your picks', what='Slay the Undead, the Whisper and Hold the Light (your picks: Ember ring, The same ring, Closing ring): the altar\'s ring now carries the carved runes across the whole circle as the preview shows them - a bright rim, a band of turning segments, a ring of dragon script, six spokes round the stone and the light pooled inside - turning slowly (faster as Hold the Light closes), over the 48 arcs that still light round as the trial fills. The Priest\'s Seals (your pick: Floating rune seal): a disc of dragon script standing upright and turning over cracked violet-lit ground, chained to it at three points. In the game in 08bdbb7.',
+  how='Take each trial at an Echo Altar at night (the Tester\'s Kit can start each).', look='The carved ring plainly on the ground round the altar (or the Whisper\'s place), turning; the seals upright, chained, violet.', since='08bdbb7')
+U('al_rings', st='ready', what='The ring was a thin band and read as invisible; it now carries the full carved rune disc across the circle (08bdbb7).', how='Any ring trial at night.', look='The ring of runes plain on the ground.', since='08bdbb7')
+U('al_souls', st='ready', what='Its ring is the carved rune disc now (08bdbb7); the souls still fly to the stone as white fire, one chime at a time.', how='Lay the Restless to Rest at night.', look='The ring seen from far off; souls streaming into the stone.', since='08bdbb7')
+U('al_seals', st='ready', what='Each seal is the floating rune seal (08bdbb7). While its guard lives a blow rings it and throws you back a step; once he falls, three blows - a crack at the first two - and the third shatters it (before: one blow).', how='Break the Priest\'s Seals at night.', look='The seal upright, turning, chained; it rings and rebuffs you while guarded, cracks twice and shatters.', since='08bdbb7')
+U('ui_ownscreens', st='ready', t='Skills A and Map B', what='Skills (your pick A, Skyrim\'s own stars kept - your answer): Skyrim\'s sky and constellations as they are; its ring of skill names, perk card and bottom bar hidden (a level-up keeps its bar); ours instead - the skill with your level and perks to spend at the top, seven carved skill tablets along the bottom (the chosen one in the middle) with their levels and ember bars, and the perk you point at in a card at the right in Skyrim\'s own words. Map (your pick B; your note: the paper map stays exactly as it looks): over it, where you are and when the next night falls, a carved compass rose, every found Echo Altar marked (freed gold - your answer - cursed red), your quest\'s ember mark, a legend, and the ten cities at the left - pick a freed one to fast travel to its Echo Altar (your answer: as Skyrim\'s fast travel, not at night, in a fight or with enemies near). In the game in d32f9ab.',
+  how='Open Skills, go into a few skills and point at perks; open the Map, read the cities, pick a freed one by day.', look='Skills: Skyrim\'s stars with our top, tablets and card, nothing of Skyrim\'s words over them. Map: the paper map, our parts round it, the cities at the left; travel by day only.', since='d32f9ab')
+U('pt_light', st='done', what='Your pick (Dec 3): keep the Dragonborn Cloak as it is.')
+U('pz_bo3', what='Off for now (your note, Dec 3: "remove the bonus quests for now"): nothing wakes, nothing stands round the altars, nothing in the tracker. All ten are kept whole in the code, with their previews at the bottom of Weapons > Trials remade, to turn back on. Your notes on them are kept for then: new quests for Markarth, Riften, Windhelm, Morthal, Dawnstar and Winterhold; Riverwood\'s chests translucent, opening as they fill and bursting when full; Whiterun from the Gildergreen along a glowing green line on the ground to the altar, which pulses as the line fades; Solitude\'s pillars and raven hyper-real; Falkreath right as it is.', since=NB30)
+WAITING = [w for w in WAITING if w.get('what') not in ('Pick a crosshair', 'Pick the Spellsword\'s new set', 'Pick the Skills and the Map', 'Pick a look for each trial', 'Three more lights on you')]
+DECIDED += [
+    dict(when='2026-12-03', sys='hud', q='The crosshair', pick='Ember dot', where='doc', done='Built in d35d5af.'),
+    dict(when='2026-12-03', sys='classes', q='The Spellsword\'s new set', pick='Elven', where='doc', done='Built in 7a11940, in the class\'s dark blue tiers.'),
+    dict(when='2026-12-03', sys='altars', q='The trials\' looks', pick='The carved ring for the three ring trials; the floating rune seal', where='doc', done='Built in 08bdbb7.'),
+    dict(when='2026-12-03', sys='hud', q='Skills and Map', pick='Skills A (Skyrim\'s own stars), Map B (the paper map kept, freed altars gold, travel as Skyrim\'s fast travel)', where='doc + chat', done='Built in d32f9ab.'),
+    dict(when='2026-12-03', sys='hud', q='A light on you', pick='Keep the Dragonborn Cloak', where='doc', done='Nothing to change.'),
+]
+LATEST = dict(build=NB31, when='Dec 3, midday', title='Your picks built: the crosshair, the Elven set, the trials\' looks, Skills and Map', changes=[
+    'The crosshair: your ember dot.',
+    'The Spellsword wears Skyrim\'s Elven armour, fitted to you, in its dark blue tiers.',
+    'The three ring trials carry the carved rune ring across the whole circle, turning; the Priest\'s Seals are floating rune seals, chained, three blows to shatter.',
+    'Skills: Skyrim\'s stars with our top, skill tablets and perk card.',
+    'Map: the paper map as it is, with our top, compass rose, altar marks, legend and the ten cities - a freed one travelled to by day.',
+    'Kept: the Dragonborn Cloak (your pick).',
+])
+
 def main():
     class_looks()
     wonder_looks()

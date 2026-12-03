@@ -422,8 +422,8 @@ const XH_SVG = {
 };
 UIP.cross = id => `<div class="c-xh x-${id}"><svg viewBox="0 0 100 100" aria-hidden="true">${XH_SVG[id]}</svg></div>`;
 const XH_LIST = [
-  ['none', 'None (today)', 'As it is now: no crosshair (your note, Nov 24: "it looks cleaner without it"). The wands, the bow and the Javelin still aim at the centre of the screen.'],
-  ['dot', 'Ember dot', 'A single small dot in the Curse\'s ember gold with a thin dark edge, so it reads on snow and on night sky. The least you can have.'],
+  ['none', 'None', 'Before your pick: no crosshair (your note, Nov 24: "it looks cleaner without it"). The wands, the bow and the Javelin still aim at the centre of the screen.'],
+  ['dot', 'Ember dot (your pick, in the game)', 'Your pick, built in d35d5af. A single small dot in the Curse\'s ember gold with a thin dark edge, so it reads on snow and on night sky. The least you can have.'],
   ['ticks', 'Four ticks', 'Four short strokes round an empty centre - the classic, kept thin and small so nothing under it is covered.'],
   ['ring', 'Broken ring', 'A thin ring in four arcs with a dot in the middle, like the altar\'s rune ring in small.'],
   ['eye', 'Dragon\'s eye', 'A narrow diamond with a slit through it, a dragon\'s eye: the Curse\'s own shape.'],
@@ -452,10 +452,10 @@ UIP.mapui = m => m === 'a'
   ? `<div class="m-mapA">${mapBg()}${mapPins()}<div class="top"><b>WHITEBRIDGE &middot; WHITERUN HOLD</b><span>NIGHT 12 IN 2 HOURS</span></div><div class="rose">N</div><div class="legend"><span class="free"><i></i>Echo Altar, freed</span><span class="curse"><i></i>Echo Altar, cursed</span><span class="tab"><i></i>Tablet of Mysteries</span><span class="q"><i></i>Your quest</span></div></div>`
   : `<div class="m-mapB">${mapBg()}${mapPins()}<div class="side"><small>THE CITIES</small>${MAP_PINS.map(([n, , , k], i) => `<div class="city ${k}${i === 2 ? ' on' : ''}"><b>${n}</b><span>${k === 'free' ? 'Freed' : i === 2 ? 'Cursed &middot; 2 of 4 trials' : 'Cursed'}</span></div>`).join('')}<p>Select a freed city to travel to its Echo Altar.</p></div></div>`;
 UI_SCREENS.find(g => g[0] === 'skyrim')[2].push(
-  ['sk_a', 'Skills: A, the stars kept', 'Skyrim\'s own constellations stay (its 3D sky behind), in our look: each skill a carved tablet along the bottom with its level and a thin ember bar, the chosen skill\'s perks as gold stars and lines above, the perk you point at in a card at the right; your level and perks to spend at the top.', 'night2', () => UIP.dim() + UIP.skills('a')],
+  ['sk_a', 'Skills: A, the stars kept', 'Your pick, in the game (d32f9ab), with Skyrim\'s own perk stars and lines (your answer). Skyrim\'s own constellations stay (its 3D sky behind), in our look: each skill a carved tablet along the bottom with its level and a thin ember bar, the chosen skill\'s perks as gold stars and lines above, the perk you point at in a card at the right; your level and perks to spend at the top.', 'night2', () => UIP.dim() + UIP.skills('a')],
   ['sk_b', 'Skills: B, our own page', 'All ours, like the journal: the eighteen skills in three columns (Mage, Warrior, Thief) with their levels and bars; the chosen skill\'s perk tree opens on the right as a constellation in ember, the perk you point at described under it. Up / down a skill, left / right a column, or the mouse.', 'village', () => UIP.dim() + UIP.skills('b')],
   ['map_a', 'Map: A, its frame ours', 'Skyrim\'s 3D map stays, with our parts over it: the place and hold at the top with when the next night falls, a carved compass rose, the Curse\'s markers (every Echo Altar, freed in blue or cursed in red, the Tablet, your quest in ember) and a legend at the bottom. Our cursor, not Skyrim\'s.', 'night2', () => UIP.mapui('a')],
-  ['map_b', 'Map: B, with the cities', 'As A, plus a panel at the left listing the ten cities: freed or cursed and how many trials are left. Select a freed city to travel straight to its Echo Altar.', 'night2', () => UIP.mapui('b')],
+  ['map_b', 'Map: B, with the cities', 'Your pick, in the game (d32f9ab): Skyrim\'s paper map kept exactly as it looks (your note), freed altars gold, travel as Skyrim\'s fast travel (your answers). As A, plus a panel at the left listing the ten cities: freed or cursed and how many trials are left. Select a freed city to travel straight to its Echo Altar.', 'night2', () => UIP.mapui('b')],
 );
 ['sk_a', 'sk_b'].forEach(k => { UI_STATE[k] = 'menu'; MENU_PAIRS[k] = 'sk'; });
 ['map_a', 'map_b'].forEach(k => { UI_STATE[k] = 'menu'; MENU_PAIRS[k] = 'map'; });
