@@ -2199,7 +2199,7 @@ LATEST = dict(build='bf13ab1', when='Dec 2, night', title='Ready for your playte
 # (Dec 2, 22:47, his ask: "update the tablet lineup with my finalized workshop selections and mark the to-do decision for that as completed")
 WAITING = [w for w in WAITING if w['what'] != 'The Tablet weapons as they are now']
 DECIDED += [dict(when='2026-12-02', sys='tablet', q='The Tablet weapons as they are now - your final lineup', pick='Eleven roll: Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine, Eclipse (kept); Voice of the Mountain, Soulrender, Grasp of Apocrypha (Legendary, in your picked looks), Chaurus Fang, Mace of the Bound, Giant\'s Toe Club (added). The Sweetroll of the Damned and the Frostbite Egg Sac: No. Odds 60 / 30 / 10, the Storm roll.', where='doc', done='In the game in aef0c22: the Sweetroll and the Egg Sac out of the pool (kept as forms so old saves load). Completed.')]
-F('tb_final', 'tablet', 'The Tablet lineup: your final picks', 'built', 'Your final workshop lineup (Dec 2): eleven weapons roll - Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine and Eclipse (kept), Voice of the Mountain, Soulrender and Grasp of Apocrypha (Legendary, in Mountain Wind, Soul Mist and your third look), Chaurus Fang, Mace of the Bound and Giant\'s Toe Club. The Sweetroll of the Damned and the Frostbite Egg Sac are out of the roll (your No). Rare 60%, Epic 30%, Legendary 10%, rolled as the Storm. Built in aef0c22 - on your PC with the next install.',
+F('tb_final', 'tablet', 'The Tablet lineup: your final picks', 'built', 'Your final workshop lineup (Dec 2): eleven weapons roll - Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine and Eclipse (kept), Voice of the Mountain, Soulrender and Grasp of Apocrypha (Legendary, in Mountain Wind, Soul Mist and your third look), Chaurus Fang, Mace of the Bound and Giant\'s Toe Club. The Sweetroll of the Damned and the Frostbite Egg Sac are out of the roll (your No). Rare 60%, Epic 30%, Legendary 10%, rolled as the Storm. In the game since 78d4d78 (installed Dec 2, 23:55).',
   how='Roll the Tablet ten or more times (the Tester\'s Kit can give essence).', look='Only those eleven ever come up, Legendary rarely; never the Sweetroll or the Egg Sac.', note='"update the tablet lineup with my finalized workshop selections"', since='aef0c22')
 SYSTEMS_CHECKED = 'aef0c22'   # (the only change since bf13ab1: the Tablet's pool)
 U('tb_lineup', st='done', what='Done: your final lineup is "The Tablet lineup: your final picks" (Dec 2).', how='', look='')
@@ -2207,13 +2207,13 @@ U('tb_lineup', st='done', what='Done: your final lineup is "The Tablet lineup: y
 # ---- Dec 2, night: his playtest of bf13ab1 (11 clips, the log, his marks) - fixed in 78d4d78; the rest asked about and being built
 NB25 = '78d4d78'
 SYSTEMS_CHECKED = NB25
-F('ui_itemsctl', 'hud', 'Our Inventory and Magic on a controller', 'built', 'Your clips: on a controller Skyrim\'s (SkyUI\'s) inventory and magic lists showed, ours only after the mouse moved - "my UI is fighting Skyrim\'s UI". With no cursor up, the frame was given up before ours were drawn. They are drawn on their own now, keys or pad. Built in 78d4d78.',
+F('ui_itemsctl', 'hud', 'Our Inventory and Magic on a controller', 'built', 'Your clips: on a controller Skyrim\'s (SkyUI\'s) inventory and magic lists showed, ours only after the mouse moved - "my UI is fighting Skyrim\'s UI". With no cursor up, the frame was given up before ours were drawn. They are drawn on their own now, keys or pad. In the game in 78d4d78.',
   how='On the controller: Tab ring > ITEMS, then MAGIC; then the same with the keyboard.', look='Our INVENTORY / MAGIC lists and card at once, Skyrim\'s never showing first.', note='"it still looks like my UI is fightning skyrims UI"', since=NB25)
-F('ui_mcmdirect', 'hud', 'Mod Configuration straight to our settings', 'built', 'Your pick: Mod Configuration used to hand you Skyrim\'s whole journal (Quests, General Stats, Settings, Controls, Help). Now its pages stay hidden, SkyUI\'s settings page opens straight away with ours on it, and backing out of it brings our menu back. Built in 78d4d78.',
+F('ui_mcmdirect', 'hud', 'Mod Configuration straight to our settings', 'built', 'Your pick: Mod Configuration used to hand you Skyrim\'s whole journal (Quests, General Stats, Settings, Controls, Help). Now its pages stay hidden, SkyUI\'s settings page opens straight away with ours on it, and backing out of it brings our menu back. In the game in 78d4d78.',
   how='Esc > SYSTEM > MOD CONFIGURATION; pick The Curse of Alduin, change something, back out with B / Esc twice.', look='Only SkyUI\'s settings page, then our SYSTEM page again - never Skyrim\'s journal.', note='your Mod Configuration test (failed: the clip)', since=NB25)
 F('ui_tabsigns', 'hud', 'The Tab ring\'s animated signs', 'built', 'From your log: the four animated signs (Skills, Magic, Items, Map) never loaded - a mistake in their file paths - so the plain stand-ins were drawn. Fixed in 78d4d78.',
   how='Open the Tab ring.', look='Each medallion\'s sign moving: the bars rising, the arcane circle turning, the pack swaying, the map\'s route drawing.', since=NB25)
-F('mv_noslide', 'movement', 'The slide removed', 'built', 'Your pick (Dec 2): "remove our sliding animation, it looks broken" - removed completely: crouching in a sprint just crouches, no slide pose or sounds, no landing into a slide, no slide-jump. Its Mod Configuration switch is gone. Built in 78d4d78.',
+F('mv_noslide', 'movement', 'The slide removed', 'built', 'Your pick (Dec 2): "remove our sliding animation, it looks broken" - removed completely: crouching in a sprint just crouches, no slide pose or sounds, no landing into a slide, no slide-jump. Its Mod Configuration switch is gone. In the game in 78d4d78.',
   how='Sprint and crouch; jump and crouch as you land.', look='Skyrim\'s own crouch; no slide.', note='"I need you to remove our sliding animation also it looks broken"', since=NB25)
 F('pt_nobody', 'nights', 'The night stuck: the dead without bodies', 'building', 'Your test (23:06): the night kept raising the dead 2,000-4,000 away, Skyrim never gave them bodies, so none reached you and they were replaced again and again until you skipped the night. Before it, some stood still far off, "in combat" with you but not walking. Being found (with the full review): what stops Skyrim loading their bodies mid-night, and the night never spinning on it.', note='"it got stuck and enemies werent spawning anymore mid night"', since=NB25)
 F('cc_stance', 'loading', 'The creator: no fighting stance', 'building', 'Your test: as the creator first opens you stand with your fists up until you change race.', note='your Character creator test (failed)', since=NB25)
@@ -2236,9 +2236,18 @@ LATEST = dict(build=NB25, when='Dec 2, late night', title='From your night test:
     'Mod Configuration opens straight to our settings; backing out returns to our menu.',
     'The Tab ring\'s animated signs load (a path mistake kept them plain).',
     'The slide is removed completely.',
-    'Built, not on your PC yet: these, and the Tablet lineup (aef0c22).',
+    'On your PC now (installed 23:55), with the Tablet lineup to your final picks (the Sweetroll and the Egg Sac out of the roll).',
     'Being built: the night that got stuck (the dead without bodies), the creator\'s fighting stance, the Spellsword\'s purple patches, four new Spellsword sets, Skills and Map designs, and everything still open from earlier today.',
 ])
+
+# (Dec 2, 23:55) 78d4d78 installed (with aef0c22's Tablet lineup)
+INSTALLED['sha'] = NB25
+INSTALLED['date'] = '2026-12-02'
+INSTALLED['label'] = 'Our Inventory and Magic on a controller, Mod Configuration straight to ours, the Tab ring\'s signs, the slide removed, the Tablet lineup to your final picks; with everything since 418fdf7'
+INSTALLED['extra'] = 'Only the game\'s DLL and the Mod Configuration page changed.'
+INSTALLS[NB25] = '2026-12-02 23:55'
+for _i in ('ui_itemsctl', 'ui_mcmdirect', 'ui_tabsigns', 'mv_noslide', 'tb_final'):
+    U(_i, st='ready')
 
 def main():
     class_looks()

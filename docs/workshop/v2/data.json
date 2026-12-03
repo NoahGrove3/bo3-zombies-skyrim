@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "bf13ab1",
+  "sha": "78d4d78",
   "date": "2026-12-02",
-  "label": "The Echo Altar with the left stick; with 418fdf7 (saves fixed, the blessing, one QUIT, one Tablet map icon); the movement mods, BFCO with Elden Rim and Mixed Scythe, and SmoothCam",
-  "extra": "Only the game's DLL changed; the brew bottle models and textures moved to Data\\_to_delete\\coa_418_brews. Put back from Data\\_to_delete and switched on: True Directional Movement, Animation Motion Revolution, Better Jumping, TK Dodge (and its sound), Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul."
+  "label": "Our Inventory and Magic on a controller, Mod Configuration straight to ours, the Tab ring's signs, the slide removed, the Tablet lineup to your final picks; with everything since 418fdf7",
+  "extra": "Only the game's DLL and the Mod Configuration page changed."
  },
  "systems": [
   {
@@ -2785,8 +2785,8 @@
    "id": "tb_final",
    "sys": "tablet",
    "t": "The Tablet lineup: your final picks",
-   "st": "built",
-   "what": "Your final workshop lineup (Dec 2): eleven weapons roll - Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine and Eclipse (kept), Voice of the Mountain, Soulrender and Grasp of Apocrypha (Legendary, in Mountain Wind, Soul Mist and your third look), Chaurus Fang, Mace of the Bound and Giant's Toe Club. The Sweetroll of the Damned and the Frostbite Egg Sac are out of the roll (your No). Rare 60%, Epic 30%, Legendary 10%, rolled as the Storm. Built in aef0c22 - on your PC with the next install.",
+   "st": "ready",
+   "what": "Your final workshop lineup (Dec 2): eleven weapons roll - Gravebell, Frostmourn Rapier, Lanternwick, Wyrmspine and Eclipse (kept), Voice of the Mountain, Soulrender and Grasp of Apocrypha (Legendary, in Mountain Wind, Soul Mist and your third look), Chaurus Fang, Mace of the Bound and Giant's Toe Club. The Sweetroll of the Damned and the Frostbite Egg Sac are out of the roll (your No). Rare 60%, Epic 30%, Legendary 10%, rolled as the Storm. In the game since 78d4d78 (installed Dec 2, 23:55).",
    "how": "Roll the Tablet ten or more times (the Tester's Kit can give essence).",
    "look": "Only those eleven ever come up, Legendary rarely; never the Sweetroll or the Egg Sac.",
    "note": "\"update the tablet lineup with my finalized workshop selections\"",
@@ -2796,8 +2796,8 @@
    "id": "ui_itemsctl",
    "sys": "hud",
    "t": "Our Inventory and Magic on a controller",
-   "st": "built",
-   "what": "Your clips: on a controller Skyrim's (SkyUI's) inventory and magic lists showed, ours only after the mouse moved - \"my UI is fighting Skyrim's UI\". With no cursor up, the frame was given up before ours were drawn. They are drawn on their own now, keys or pad. Built in 78d4d78.",
+   "st": "ready",
+   "what": "Your clips: on a controller Skyrim's (SkyUI's) inventory and magic lists showed, ours only after the mouse moved - \"my UI is fighting Skyrim's UI\". With no cursor up, the frame was given up before ours were drawn. They are drawn on their own now, keys or pad. In the game in 78d4d78.",
    "how": "On the controller: Tab ring > ITEMS, then MAGIC; then the same with the keyboard.",
    "look": "Our INVENTORY / MAGIC lists and card at once, Skyrim's never showing first.",
    "note": "\"it still looks like my UI is fightning skyrims UI\"",
@@ -2807,8 +2807,8 @@
    "id": "ui_mcmdirect",
    "sys": "hud",
    "t": "Mod Configuration straight to our settings",
-   "st": "built",
-   "what": "Your pick: Mod Configuration used to hand you Skyrim's whole journal (Quests, General Stats, Settings, Controls, Help). Now its pages stay hidden, SkyUI's settings page opens straight away with ours on it, and backing out of it brings our menu back. Built in 78d4d78.",
+   "st": "ready",
+   "what": "Your pick: Mod Configuration used to hand you Skyrim's whole journal (Quests, General Stats, Settings, Controls, Help). Now its pages stay hidden, SkyUI's settings page opens straight away with ours on it, and backing out of it brings our menu back. In the game in 78d4d78.",
    "how": "Esc > SYSTEM > MOD CONFIGURATION; pick The Curse of Alduin, change something, back out with B / Esc twice.",
    "look": "Only SkyUI's settings page, then our SYSTEM page again - never Skyrim's journal.",
    "note": "your Mod Configuration test (failed: the clip)",
@@ -2818,7 +2818,7 @@
    "id": "ui_tabsigns",
    "sys": "hud",
    "t": "The Tab ring's animated signs",
-   "st": "built",
+   "st": "ready",
    "what": "From your log: the four animated signs (Skills, Magic, Items, Map) never loaded - a mistake in their file paths - so the plain stand-ins were drawn. Fixed in 78d4d78.",
    "how": "Open the Tab ring.",
    "look": "Each medallion's sign moving: the bars rising, the arcane circle turning, the pack swaying, the map's route drawing.",
@@ -2829,8 +2829,8 @@
    "id": "mv_noslide",
    "sys": "movement",
    "t": "The slide removed",
-   "st": "built",
-   "what": "Your pick (Dec 2): \"remove our sliding animation, it looks broken\" - removed completely: crouching in a sprint just crouches, no slide pose or sounds, no landing into a slide, no slide-jump. Its Mod Configuration switch is gone. Built in 78d4d78.",
+   "st": "ready",
+   "what": "Your pick (Dec 2): \"remove our sliding animation, it looks broken\" - removed completely: crouching in a sprint just crouches, no slide pose or sounds, no landing into a slide, no slide-jump. Its Mod Configuration switch is gone. In the game in 78d4d78.",
    "how": "Sprint and crouch; jump and crouch as you land.",
    "look": "Skyrim's own crouch; no slide.",
    "note": "\"I need you to remove our sliding animation also it looks broken\"",
@@ -4032,7 +4032,7 @@
    "Mod Configuration opens straight to our settings; backing out returns to our menu.",
    "The Tab ring's animated signs load (a path mistake kept them plain).",
    "The slide is removed completely.",
-   "Built, not on your PC yet: these, and the Tablet lineup (aef0c22).",
+   "On your PC now (installed 23:55), with the Tablet lineup to your final picks (the Sweetroll and the Egg Sac out of the roll).",
    "Being built: the night that got stuck (the dead without bodies), the creator's fighting stance, the Spellsword's purple patches, four new Spellsword sets, Skills and Map designs, and everything still open from earlier today."
   ]
  },
@@ -4771,7 +4771,8 @@
   "1a84a08": "2026-12-02 17:30",
   "e1e8cdd": "2026-12-02 18:00",
   "418fdf7": "2026-12-02 19:45",
-  "bf13ab1": "2026-12-02 20:10"
+  "bf13ab1": "2026-12-02 20:10",
+  "78d4d78": "2026-12-02 23:55"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
