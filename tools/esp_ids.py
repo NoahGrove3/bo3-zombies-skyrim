@@ -130,6 +130,7 @@ def echo_ids(S):
     ids += [('MGEF', 'wandhold')]   # (Noah: the Carian Wand pointed like a staff, its cast held - a bolt every 2 s)
     # (Noah, Nov 27 final - the armour sets' looks: Sheen, Embers, Mantle) the embers' art and a sheen in each class's colour
     ids += [('ARTO', 'armembers')] + [('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')]
+    ids += [('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')]   # (Dec 3: the aura's trail - motes shed off you that lag behind)
     return ids
 def blasts():
     """Spell blasts: no-damage copies of Skyrim's explosions (tools/templates/expl/<name>.json)."""

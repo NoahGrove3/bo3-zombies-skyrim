@@ -2702,6 +2702,14 @@
   "EFSH:bv_ss_blood_3": "0x601",
   "EFSH:bv_slayer_1": "0x602",
   "EFSH:bv_slayer_2": "0x603",
-  "EFSH:bv_slayer_3": "0x604"
+  "EFSH:bv_slayer_3": "0x604",
+  "EFSH:atrail_sun": "0x605",
+  "EFSH:atrail_violet": "0x606",
+  "EFSH:atrail_purple": "0x607",
+  "EFSH:atrail_fire": "0x608",
+  "EFSH:atrail_frost": "0x609",
+  "EFSH:atrail_shock": "0x60a",
+  "EFSH:atrail_iceblue": "0x60b",
+  "EFSH:atrail_navy": "0x60c"
  }
 }

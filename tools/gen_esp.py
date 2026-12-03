@@ -1037,6 +1037,24 @@ for key, fill, edge in (('sun', (255, 190, 70), (255, 230, 150)), ('violet', (13
         if name == 'EDID': continue
         subs.append(sub(name, bytes(d) if name == 'DATA' else z('CurseOfAlduin\\wfx\\aura_noise.dds') if name == 'ICON' else bytes.fromhex(hx)))
     recs['EFSH'].append(record('EFSH', fid('EFSH', 'sheen_' + key), subs))
+    # (Dec 3, his ask: the auras "loosely attached, lagging smoothly behind you (a jump, a turn)") the aura's trail: particles only, no
+    # membrane - small motes born on you that stay where they were born in the world and drift up, so they stream behind as you move
+    d = bytearray(tsub('efsh_enchpurple', 'DATA'))
+    d[0:4] = struct.pack('<I', (struct.unpack_from('<I', d, 0)[0] & ~0x08) | 0x01)
+    struct.pack_into('<fff', d, 0x70, 0.0, 0.0, 0.0)
+    struct.pack_into('<ff', d, 0x7C, 22.0, 0.0)               # births a second (sparse: never a cloud round you)
+    struct.pack_into('<ff', d, 0x84, 1.5, 0.5)                # each lives a second and a half
+    struct.pack_into('<ff', d, 0x8C, 3.0, 0.0)                # a nudge off you
+    struct.pack_into('<fff', d, 0x94, 0.0, 0.0, 0.0); struct.pack_into('<fff', d, 0xA0, 0.0, 0.0, 9.0)   # (and up, slowly)
+    struct.pack_into('<ffff', d, 0xAC, 1.6, 0.3, 0.0, 1.0)
+    d[0xBC:0xBF] = bytes(min(255, c + 60) for c in edge); d[0xC0:0xC3] = bytes(edge); d[0xC4:0xC7] = bytes(fill)
+    struct.pack_into('<fff', d, 0xC8, 0.0, 0.7, 0.0); struct.pack_into('<fff', d, 0xD4, 0.0, 0.25, 1.0)
+    struct.pack_into('<f', d, 0xE0, 2.0)
+    subs = [sub('EDID', z('COA_AuraTrail_' + key))]
+    for name, hx in T['efsh_enchpurple']['subs']:
+        if name == 'EDID': continue
+        subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
+    recs['EFSH'].append(record('EFSH', fid('EFSH', 'atrail_' + key), subs))
 
 # (Noah: "shadowflame ... should set enemies on fire with purple flames") Shadowflame on its victim: Skyrim's enchantment fire
 # wrapped round the whole body in violet - a burning membrane and a thick stream of violet flames rising off it - for as
@@ -1922,7 +1940,7 @@ recs['CONT'] = [record('CONT', fid('CONT', 'classchest'), [
 # turning them on changes how those things look today
 # (the armour sets' glows were written for a night - Noah: "the marks on the armor are actually on my players skin" - "Remove it,
 # aura only": the aura is the Flame Cloak's art now)
-_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)}   # (Dec 3: the looks' trails - particles only, no membrane)
+_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)} | {fid('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 3: the looks' trails - particles only, no membrane)
 _efsh_on = _efsh_on | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
 out += group('EFSH', [r for r in recs['EFSH'] if struct.unpack_from('<I', r, 12)[0] in _efsh_on])
 for k in ['KYWD', 'GLOB', 'FACT', 'VTYP', 'FSTS', 'LSCR', 'MUSC', 'MUST', 'ARTO', 'MGEF', 'BOOK', 'ENCH', 'SPEL', 'WOOP', 'SHOU', 'ACTI', 'ARMO', 'LIGH', 'STAT', 'WEAP', 'AMMO', 'NPC_', 'ALCH', 'PROJ', 'PERK', 'ARMA', 'SNDR', 'QUST', 'CONT']: out += group(k, recs[k])  # (PERK: the Summoner's command - it was never written before)  # Bethesda's group order: effects load before the spells that use them

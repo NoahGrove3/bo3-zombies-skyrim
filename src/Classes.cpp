@@ -2815,7 +2815,22 @@ namespace coa::Classes
 				// (Dec 2, his test: "at base the wand is solid blue") with no shader of its own, Skyrim dressed the enchanted wand
 				// in its default enchantment glow: ours that draws nothing is its shader now
 				me->data.enchantShader = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kNoGlowShader, gen::kPlugin);
-				logger::info("classes: the Carian Wand's cast shows nothing on the hand - its tip's orb only");
+			}
+		}
+		// (Dec 3, his trails ask) from Tier I the wand's cast wears its look's trail - particles born on the wand that stay in the
+		// world as it moves, nothing over the wand itself (the Carian look's own shader, tools/gen_esp.py bv_carian_*); at Base, none
+		if (w->formEnchanting && !w->formEnchanting->effects.empty() && w->formEnchanting->effects[0]) {
+			if (auto* me = w->formEnchanting->effects[0]->baseEffect) {
+				static int shownTier = -2;
+				const int t = Kit::TierOfWeapon(w);
+				if (t != shownTier) {
+					shownTier = t;
+					auto* dh = RE::TESDataHandler::GetSingleton();
+					RE::TESEffectShader* sh = nullptr;
+					if (t >= 1) if (auto* look = dh->LookupForm<RE::EffectSetting>(gen::kBladeVizFx[1][std::clamp(t, 1, 3) - 1], gen::kPlugin)) sh = look->data.enchantShader;
+					me->data.enchantShader = sh ? sh : dh->LookupForm<RE::TESEffectShader>(gen::kNoGlowShader, gen::kPlugin);
+					logger::info("classes: the Carian Wand at tier {} - {}", t, sh ? "its trail" : "no glow");
+				}
 			}
 		}
 		bool held = false;
@@ -5496,6 +5511,28 @@ namespace coa::Classes
 				if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
 					if (!e || e->finished || e->target.get().get() != p || !e->effectData) return RE::BSContainer::ForEachResult::kContinue;
 					for (auto id : gen::kArmSheen) {
+						auto* sh = dh->LookupForm<RE::TESEffectShader>(id, gen::kPlugin);
+						if (sh && e->effectData == sh) {
+							if (sh == want) have = true;
+							else e->finished = true, e->lifetime = 0.0f;
+						}
+					}
+					return RE::BSContainer::ForEachResult::kContinue;
+				});
+				if (want && !have) p->ApplyEffectShader(want, -1.0f);
+			}
+			// (Dec 3, his ask: the auras "loosely attached, lagging smoothly behind you (a jump, a turn)") the aura's trail: motes shed
+			// off you into the world that stay where they were born and drift up, so they stream behind as you move - with any class's
+			// aura from Tier I, in third person only (in first person they would be born round the camera and cloud your view)
+			{
+				auto* dh = RE::TESDataHandler::GetSingleton();
+				auto* cam = RE::PlayerCamera::GetSingleton();
+				const bool third = cam && !cam->IsInFirstPerson();
+				auto* want = on && third ? dh->LookupForm<RE::TESEffectShader>(gen::kArmTrail[AuraColour(c)], gen::kPlugin) : nullptr;
+				bool have = false;
+				if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
+					if (!e || e->finished || e->target.get().get() != p || !e->effectData) return RE::BSContainer::ForEachResult::kContinue;
+					for (auto id : gen::kArmTrail) {
 						auto* sh = dh->LookupForm<RE::TESEffectShader>(id, gen::kPlugin);
 						if (sh && e->effectData == sh) {
 							if (sh == want) have = true;
