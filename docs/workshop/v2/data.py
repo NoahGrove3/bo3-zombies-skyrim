@@ -2176,6 +2176,26 @@ U('pt_movesets', st='ready', what='Your picks (Dec 2): BFCO (the attack framewor
   how='After the Nemesis run: a sword, a greatsword, a dagger, a mace, a battleaxe and the class scythe in third person - light combos, power attacks, a sprint attack, a jump attack, a shield bash.', look='Elden Ring-style combos on each, the scythe swinging as Mixed Scythe; no T-pose or frozen swings.')
 F('pt_smoothcam', 'movement', 'SmoothCam', 'ready', 'Your pick (Dec 2): SmoothCam 1.8.1 for your game version (1.6.1170), its ESL in your load order - the third-person camera eases after you instead of being bolted on.', how='Third person: run, turn hard, jump, lock on with the right stick; then a slide and the glider.', look='The camera easing smoothly; nothing fighting our slide tilt or the glider\'s camera.', note='"SmoothCam"', since='bf13ab1')
 
+# (Dec 2, 22:41, his ask: "update the TO-DO and test list with the most recent changes")
+DECISIONS = [x for x in DECISIONS if x['id'] != 'animtest']
+WAITING = [w for w in WAITING if w['what'] != 'The animation test']
+DECIDED += [dict(when='2026-12-02', sys='classes', q='Our own animations: the bow-jump test', pick='No longer needed - the movesets come from BFCO and its moveset mods (your pick)', where='chat', done='The test (the first-person bow jump, slowed) taken out of your game (moved to Data\\_to_delete\\coa_bowjump_test).')]
+U('an_pipe', st='done', t='Our own animation files: the test, retired', what='The first test of our own animation files (the first-person bow jump, written by us 1.6x slower) is out of your game (Dec 2): the movesets come from BFCO and its moveset mods now, your pick. Our reader and writer stay in the tools in case they are ever wanted.', how='', look='')
+MOVESETS['about'] = 'Replaced (Dec 2, your pick: "I don\'t want us to create our own moves"): the movesets come from BFCO with the Elden Rim moveset collection and Mixed Scythe (our class scythe too), with SCAR. The plan below for our own keyed sets is kept only as the record of what was planned; nothing more is being made.'
+MOVESETS['now'] = 'Nothing being made here: see Movesets from the best mods on the To-Do test list.'
+U('pt_inventory', st='ready', since='bf13ab1', what='Your test: the inventory zoomed and blurred and paused the game. Skyrim Souls RE (menus don\'t pause the night) and Tween Menu Overhaul (the Tween menu without its camera move) are back on your PC. Whether the zoom and blur are gone with them is what this test tells; whatever is left, I fix next.', how='Mid-night with the dead coming: open the inventory, the Tween menu (the one with Skills, Magic, Map, Items), the magic menu and the map.', look='The dead still moving behind every menu; no zoom in and no blur - and if either is still there, which menu.')
+LATEST = dict(build='bf13ab1', when='Dec 2, night', title='Ready for your playtest: saves fixed, the blessing, one QUIT, the altar by left stick, and the movement and moveset mods', changes=[
+    'Saves no longer crash as they load; your Checkpoint and Dawn saves are repaired as copies ("(repaired)") in your Saves folder.',
+    'A brew is the altar\'s blessing - no bottle, no drink.',
+    'The pause menu\'s SYSTEM: one centred QUIT that asks main menu or desktop. The world map: only Skyrim\'s slab icon for the Tablet.',
+    'The Echo Altar\'s menu moves with the left stick.',
+    'The main menu buttons open what they say; the menu\'s embers are heard.',
+    'Back: True Directional Movement (lock-on on the right stick), TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul.',
+    'New: BFCO with the Elden Rim moveset collection and Mixed Scythe (our class scythe too), with SCAR, and SmoothCam. Nemesis run with BFCO in MCO\'s place.',
+    'Out: our own bow-jump animation test.',
+    'Still being built from your last test: the frame rate, sounds off their moment, our menus showing late, the Carian wand, real particle trails, waiting for the night, the trials\' look, light-source ideas, the full review.',
+])
+
 def main():
     class_looks()
     wonder_looks()

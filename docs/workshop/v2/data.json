@@ -1782,11 +1782,11 @@
   {
    "id": "an_pipe",
    "sys": "classes",
-   "t": "Our animation files: the first test",
-   "st": "ready",
-   "what": "Your pick: our own movesets with real animation files. Step one built tonight: our own reader and writer for Skyrim's animation files. To prove the game reads ours, the bow's first-person jumps (already in your game) are written again by us 1.6x slower, as an Open Animation Replacer folder of our own just above them.",
-   "how": "Draw a bow, first person, and jump - standing, running, and land.",
-   "look": "The jump and landing play slow and smooth (about 1.6x slower). A stiff, frozen or broken pose means the game didn't take our file - send a clip.",
+   "t": "Our own animation files: the test, retired",
+   "st": "done",
+   "what": "The first test of our own animation files (the first-person bow jump, written by us 1.6x slower) is out of your game (Dec 2): the movesets come from BFCO and its moveset mods now, your pick. Our reader and writer stay in the tools in case they are ever wanted.",
+   "how": "",
+   "look": "",
    "note": "",
    "since": "06f33da"
   },
@@ -2719,12 +2719,12 @@
    "id": "pt_inventory",
    "sys": "hud",
    "t": "Inventory and the Tween menu: no zoom, no blur, no pause",
-   "st": "building",
-   "what": "Your test: the inventory zoomed and blurred and paused the game. Skyrim Souls RE and Tween Menu Overhaul are back on your PC (Dec 2): the menus no longer pause; what's left of the zoom and blur is next.",
-   "how": "",
-   "look": "",
+   "st": "ready",
+   "what": "Your test: the inventory zoomed and blurred and paused the game. Skyrim Souls RE (menus don't pause the night) and Tween Menu Overhaul (the Tween menu without its camera move) are back on your PC. Whether the zoom and blur are gone with them is what this test tells; whatever is left, I fix next.",
+   "how": "Mid-night with the dead coming: open the inventory, the Tween menu (the one with Skills, Magic, Map, Items), the magic menu and the map.",
+   "look": "The dead still moving behind every menu; no zoom in and no blur - and if either is still there, which menu.",
    "note": "\"must match FOV, not zoom/blur, not pause\"",
-   "since": "418fdf7"
+   "since": "bf13ab1"
   },
   {
    "id": "pt_trialsfx",
@@ -2782,30 +2782,7 @@
    "since": "bf13ab1"
   }
  ],
- "decisions": [
-  {
-   "id": "animtest",
-   "sys": "classes",
-   "q": "Our own animations: on Nov 28 a test went in - the bow's jump, in first person, 1.6 times slower, written by our own writer. You haven't tried it yet (your answer) - when you're home: draw a bow in first person and jump. What do you see?",
-   "opts": [
-    {
-     "id": "slow",
-     "name": "The jump is slow and smooth",
-     "about": "The game reads our files: our own quarterstaff and pike sets can be made the same way."
-    },
-    {
-     "id": "broken",
-     "name": "It looks stiff or broken",
-     "about": "The writer needs fixing first."
-    },
-    {
-     "id": "normal",
-     "name": "The jump looks normal speed",
-     "about": "Our files aren't being read."
-    }
-   ]
-  }
- ],
+ "decisions": [],
  "decided": [
   {
    "when": "2026-11-29",
@@ -3886,19 +3863,30 @@
    "pick": "Ours for the main menu and loading saves; the Load Screen Compendium for loading in game",
    "where": "chat",
    "done": "Already how it works (in game ones show on fast travel and doors)."
+  },
+  {
+   "when": "2026-12-02",
+   "sys": "classes",
+   "q": "Our own animations: the bow-jump test",
+   "pick": "No longer needed - the movesets come from BFCO and its moveset mods (your pick)",
+   "where": "chat",
+   "done": "The test (the first-person bow jump, slowed) taken out of your game (moved to Data\\_to_delete\\coa_bowjump_test)."
   }
  ],
  "latest": {
-  "build": "418fdf7",
-  "when": "Dec 2, evening",
-  "title": "Your playtest: the broken saves fixed and repaired, the brew is a blessing, one QUIT",
+  "build": "bf13ab1",
+  "when": "Dec 2, night",
+  "title": "Ready for your playtest: saves fixed, the blessing, one QUIT, the altar by left stick, and the movement and moveset mods",
   "changes": [
-   "Saves no longer crash as they load: nothing of ours a save can't keep goes into one. Your Checkpoint and Dawn saves repaired as copies (\"(repaired)\") in your Saves folder.",
-   "A brew is now the altar's blessing - no bottle, no drink.",
-   "The pause menu's SYSTEM: one centred QUIT, asking main menu or desktop.",
-   "The world map shows only Skyrim's slab icon for the Tablet.",
-   "From 9526eb9 (not on your PC before): the main menu buttons open what they say, and the menu's embers are heard.",
-   "Everything else from your test is on the test list as being built (movesets and movement mods, frame rate, sounds, our menus, the wand, real particle trails, waiting for the night, the inventory, the trials' look, light-source ideas, the full review)."
+   "Saves no longer crash as they load; your Checkpoint and Dawn saves are repaired as copies (\"(repaired)\") in your Saves folder.",
+   "A brew is the altar's blessing - no bottle, no drink.",
+   "The pause menu's SYSTEM: one centred QUIT that asks main menu or desktop. The world map: only Skyrim's slab icon for the Tablet.",
+   "The Echo Altar's menu moves with the left stick.",
+   "The main menu buttons open what they say; the menu's embers are heard.",
+   "Back: True Directional Movement (lock-on on the right stick), TK Dodge, Better Jumping, Animation Motion Revolution, Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul.",
+   "New: BFCO with the Elden Rim moveset collection and Mixed Scythe (our class scythe too), with SCAR, and SmoothCam. Nemesis run with BFCO in MCO's place.",
+   "Out: our own bow-jump animation test.",
+   "Still being built from your last test: the frame rate, sounds off their moment, our menus showing late, the Carian wand, real particle trails, waiting for the night, the trials' look, light-source ideas, the full review."
   ]
  },
  "waiting": [
@@ -3915,13 +3903,6 @@
    "where": "Weapons > Tablet lineup",
    "what": "The Tablet weapons as they are now",
    "about": "Skyrim's own materials and the giant's own club on your PC; the rest remade photo-real."
-  },
-  {
-   "tab": "now",
-   "sub": "decisions",
-   "where": "Now > Decisions",
-   "what": "The animation test",
-   "about": "Draw a bow in first person and jump - tell me if the jump is slow and smooth."
   }
  ],
  "builds": [
@@ -23090,7 +23071,7 @@
   }
  ],
  "movesets": {
-  "about": "Your pick (Nov 28): real animation files, keyed by code, for every new weapon type - then Skyrim's own types polished. Each set is made here, shown to you, and fixed from your clips until it is right; then the next.",
+  "about": "Replaced (Dec 2, your pick: \"I don't want us to create our own moves\"): the movesets come from BFCO with the Elden Rim moveset collection and Mixed Scythe (our class scythe too), with SCAR. The plan below for our own keyed sets is kept only as the record of what was planned; nothing more is being made.",
   "steps": [
    "Keyed by code on Skyrim's own skeleton: each swing laid out as key poses - wind-up, strike, follow-through, recovery - with the weight moving through the hips, and the timing tuned frame by frame.",
    "Written as Skyrim's own animation files (tools/hkx: our own writer - no other tools) with the events the game needs in them: when the blade is live, when it swings, when the next attack can be chained.",
@@ -23249,7 +23230,7 @@
     ]
    ]
   ],
-  "now": "Step one is done (Nov 28 night): our own reader and writer for Skyrim's animation files (tools/hkx), checked byte for byte on Skyrim-format files. The first in-game test is in tonight's install: draw a bow in first person and jump - our rewritten jump plays 1.6x slower. Next: Skyrim's skeleton files and its own attack animations copied from your PC (for the bone order and the events), then the scythe."
+  "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
  "checked": "bf13ab1",
  "tablooks": {
