@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "80a0099",
+  "sha": "adccc8a",
   "date": "2026-12-03",
-  "label": "The main menu crash fixed and the painting slowly zooming in and out; with the menu hums (824e1ba) and your picks of 69e6fdd",
-  "extra": "Only the game's DLL changed (the old one in Data\\_to_delete\\before_80a0099)."
+  "label": "The main menu: one click per word, the party only from CO-OP PARTY, Credits and Creations show, a black band behind the chosen word; with the painting's movement and the menu hums",
+  "extra": "Only the game's DLL changed (the old one in Data\\_to_delete\\before_adccc8a)."
  },
  "systems": [
   {
@@ -2972,7 +2972,7 @@
    "id": "mm_clicks",
    "sys": "menu",
    "t": "Main menu: one click, the party only when picked",
-   "st": "built",
+   "st": "ready",
    "what": "From your clip and the log (Dec 3, 18:27): since the launch-crash fix our menu told Skyrim's hidden list its choice only when ours changed - but that list moves its own choice under the mouse. So after the Load page a word took two clicks, and after the party every click opened the party. It is set back to ours on every frame again (past the menu's first second and a half, where the crash was). In adccc8a.",
    "how": "Open Load and back out, then click another word; open the party, back out, click other words.",
    "look": "Every word does what it says on one click; the party opens only from CO-OP PARTY.",
@@ -2983,7 +2983,7 @@
    "id": "mm_skyrimpages",
    "sys": "menu",
    "t": "Credits and Creations open",
-   "st": "built",
+   "st": "ready",
    "what": "They did open - Skyrim's credits, and Bethesda's sign-in and Creations store - but under our painting. While one of them is up our menu steps aside, and comes back when it closes. In adccc8a.",
    "how": "Click CREDITS, back out; click CREATIONS, back out.",
    "look": "Skyrim's credits roll; the sign-in or Creations store shows; our menu returns after.",
@@ -2994,7 +2994,7 @@
    "id": "mm_hoverband",
    "sys": "menu",
    "t": "A black band behind the chosen word",
-   "st": "built",
+   "st": "ready",
    "what": "Your ask: a black gradient behind the chosen menu word, fading out to both sides and softly above and below, so no hard edge. In adccc8a.",
    "how": "Move through the main menu with the mouse and with the keys.",
    "look": "The chosen word sits on a soft black band that follows it.",
@@ -5043,7 +5043,8 @@
   "8ae51ed": "2026-12-03 09:35",
   "69e6fdd": "2026-12-03 12:15",
   "824e1ba": "2026-12-03 13:20",
-  "80a0099": "2026-12-03 14:15"
+  "80a0099": "2026-12-03 14:15",
+  "adccc8a": "2026-12-03 18:55"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",

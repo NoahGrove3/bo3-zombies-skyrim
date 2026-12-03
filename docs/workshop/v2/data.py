@@ -2472,6 +2472,12 @@ LATEST = dict(build=NB34, when='Dec 3, evening', title='The main menu\'s clicks,
     'A soft black band behind the chosen word.',
 ] + LATEST['changes'])
 
+INSTALLED['sha'] = NB34
+INSTALLED['label'] = 'The main menu: one click per word, the party only from CO-OP PARTY, Credits and Creations show, a black band behind the chosen word; with the painting\'s movement and the menu hums'
+INSTALLED['extra'] = 'Only the game\'s DLL changed (the old one in Data\\_to_delete\\before_adccc8a).'
+INSTALLS[NB34] = '2026-12-03 18:55'
+for _i in ('mm_clicks', 'mm_skyrimpages', 'mm_hoverband'): U(_i, st='ready')
+
 def main():
     class_looks()
     wonder_looks()
