@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "e1e8cdd",
+  "sha": "418fdf7",
   "date": "2026-12-02",
-  "label": "The crash at launch fixed; with the brew drink, your menu theme, your Sounds tab in the game, limbs and the crawl, trials that can fail, the Tester's Kit in play order",
-  "extra": "The Grasp of Apocrypha's tentacles and the Tablet's textures from your own install kept as they were"
+  "label": "Saves that crashed as they loaded fixed (your Checkpoint and Dawn repaired as copies), a brew is the altar's blessing, one QUIT, one Tablet map icon, the main menu buttons and its embers; the movement mods and Skyrim Souls RE / Tween Menu Overhaul back",
+  "extra": "Only the game's DLL changed; the brew bottle models and textures moved to Data\\_to_delete\\coa_418_brews. Put back from Data\\_to_delete and switched on: True Directional Movement, Animation Motion Revolution, Better Jumping, TK Dodge (and its sound), Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul."
  },
  "systems": [
   {
@@ -1359,7 +1359,7 @@
    "id": "br_drink",
    "sys": "altars",
    "t": "A brew is the altar's blessing",
-   "st": "built",
+   "st": "ready",
    "what": "Your pick (Dec 2, after your test: \"completely remove the perk drinking a bottle animation and model and come up with a better idea ... that can be integrated in Skyrim easier\" - you chose the Altar blessing): no bottle and no drink - buy a brew and you are blessed as Skyrim's shrines bless you: the altar's blessing sound (Skyrim's own), a burst of light at your feet in the brew's colour and motes climbing you for a few seconds, then the brew's own kick-in sound; its sign joins your row of brews. Nothing in your hands, nothing to wait for, your controls never slowed. The bottle models are gone from the mod.",
    "how": "Buy a brew at an Echo Altar (or the Tester's Kit > Brews > BLESS, a few of the 20).",
    "look": "The blessing sound, the light in that brew's colour round you, the kick-in sound a moment later, its sign in your brew row - and no bottle anywhere.",
@@ -2576,7 +2576,7 @@
    "id": "fx_savecrash",
    "sys": "stability",
    "t": "Saves that crashed as they loaded",
-   "st": "built",
+   "st": "ready",
    "what": "Your test: \"Pr - Checkpoint\" and \"Pr - Dawn\" crashed loading, \"Pr - Night Begins\" loaded. Read from the saves themselves: each held a few references (in Riverwood) to effect forms we make while the game runs - forms no save keeps - so the loader met a reference to nothing and fell over. Now, as a save is written, each such reference is saved as a bare invisible marker instead, and taken away when the save loads; nothing of ours a save can't hold goes into one. Your three broken saves are repaired as copies beside them in your Saves folder: \"Pr - Checkpoint (repaired)\" (two: the BE5BAFC5 one and tonight's), \"Pr - Dawn (repaired)\"; the originals are untouched.",
    "how": "Load \"Pr - Dawn (repaired)\" and \"Pr - Checkpoint (repaired)\". Then play a little, save during a night with effects on screen, quit to the main menu and load that save.",
    "look": "Every one loads; your own save from mid-night loads too.",
@@ -2587,7 +2587,7 @@
    "id": "hud_quitone",
    "sys": "hud",
    "t": "One QUIT in the pause menu",
-   "st": "built",
+   "st": "ready",
    "what": "Your screenshot: the two quit tiles' names ran past their edges. Now six tiles in two columns and one QUIT centred under them; pressing it asks QUIT - MAIN MENU or DESKTOP (B / Esc backs out). Every tile's name now shrinks to fit inside it if it ever had to.",
    "how": "Esc (or Start) > SYSTEM: move down to QUIT with the keys / pad and with the mouse; press it, try both answers on separate runs, and back out once.",
    "look": "QUIT centred at the bottom, nothing running past an edge; its question with MAIN MENU and DESKTOP.",
@@ -2598,7 +2598,7 @@
    "id": "hud_tabletmap",
    "sys": "tablet",
    "t": "One Tablet icon on the map",
-   "st": "built",
+   "st": "ready",
    "what": "Your screenshot: two icons for the Tablet of Mysteries on the world map. The old drawn one (an amber ring with a little tablet) is gone; Skyrim's own marker (the standing-stone slab, named when you hover it) stays.",
    "how": "Open the map on a night the Tablet has come down.",
    "look": "Only the slab icon by its city.",
@@ -2609,7 +2609,7 @@
    "id": "mn_mainclicks",
    "sys": "menu",
    "t": "Main menu buttons open what they say",
-   "st": "built",
+   "st": "ready",
    "what": "Your test: every main menu button opened the CO-OP PARTY page. A click was read before the menu had moved its choice to the clicked line, so the party page took it. Now only a click on the CO-OP PARTY line itself (or choosing it with the keys or pad) opens it.",
    "how": "Main menu: click each line - Continue, New, Load, Creations, Credits - and CO-OP PARTY last.",
    "look": "Each does its own thing; only CO-OP PARTY opens the party page.",
@@ -2620,7 +2620,7 @@
    "id": "snd_embers",
    "sys": "menu",
    "t": "The main menu's embers sound",
-   "st": "built",
+   "st": "ready",
    "what": "Your test: the menu's embers were silent. The sound was asked for before the game had read our plugin and was then never looked up again; now it's looked up until it's found.",
    "how": "Sit in the main menu with the sound up.",
    "look": "The soft crackle of the embers under your theme.",
@@ -2642,10 +2642,10 @@
    "id": "pt_movemods",
    "sys": "movement",
    "t": "The movement mods back",
-   "st": "building",
-   "what": "Your pick: all the movement ones back - True Directional Movement (with lock-on on the right stick), Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting, SmoothCam - and Skyrim Souls RE and Tween Menu Overhaul for the menus. Put back from where they were set aside (Data\\_to_delete) with the game closed.",
-   "how": "",
-   "look": "",
+   "st": "ready",
+   "what": "Your pick: all the movement ones back - True Directional Movement (lock-on on the right stick), Animation Motion Revolution, Better Jumping, TK Dodge (and its sound), Dynamic Animation Casting - and Skyrim Souls RE and Tween Menu Overhaul for the menus. Put back from Data\\_to_delete and switched on in your load order (Dec 2). SmoothCam was never in your game - it needs downloading, with the moveset mods.",
+   "how": "In third person with a weapon out: click the right stick on one of the dead; dodge (TK Dodge's key); jump; cast while walking. Open the inventory and the Tween menu mid-night.",
+   "look": "The lock-on marker and the camera holding on it; the dodge roll; the jump; the world still moving behind the menus.",
    "note": "\"I lost the ability to lock on to enemies with clicking my right stick\"",
    "since": "418fdf7"
   },
@@ -4611,7 +4611,8 @@
   "a4584e6": "2026-11-26 15:01",
   "5865977": "2026-11-26 01:30",
   "1a84a08": "2026-12-02 17:30",
-  "e1e8cdd": "2026-12-02 18:00"
+  "e1e8cdd": "2026-12-02 18:00",
+  "418fdf7": "2026-12-02 19:45"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",

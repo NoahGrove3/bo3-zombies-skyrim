@@ -2144,6 +2144,14 @@ LATEST = dict(build=NB24, when='Dec 2, evening', title='Your playtest: the broke
     'Everything else from your test is on the test list as being built (movesets and movement mods, frame rate, sounds, our menus, the wand, real particle trails, waiting for the night, the inventory, the trials\' look, light-source ideas, the full review).',
 ])
 
+INSTALLED['sha'] = NB24
+INSTALLED['date'] = '2026-12-02'
+INSTALLED['label'] = 'Saves that crashed as they loaded fixed (your Checkpoint and Dawn repaired as copies), a brew is the altar\'s blessing, one QUIT, one Tablet map icon, the main menu buttons and its embers; the movement mods and Skyrim Souls RE / Tween Menu Overhaul back'
+INSTALLED['extra'] = 'Only the game\'s DLL changed; the brew bottle models and textures moved to Data\\_to_delete\\coa_418_brews. Put back from Data\\_to_delete and switched on: True Directional Movement, Animation Motion Revolution, Better Jumping, TK Dodge (and its sound), Dynamic Animation Casting, Skyrim Souls RE, Tween Menu Overhaul.'
+INSTALLS[NB24] = '2026-12-02 19:45'
+U('pt_movemods', st='ready', what='Your pick: all the movement ones back - True Directional Movement (lock-on on the right stick), Animation Motion Revolution, Better Jumping, TK Dodge (and its sound), Dynamic Animation Casting - and Skyrim Souls RE and Tween Menu Overhaul for the menus. Put back from Data\\_to_delete and switched on in your load order (Dec 2). SmoothCam was never in your game - it needs downloading, with the moveset mods.',
+  how='In third person with a weapon out: click the right stick on one of the dead; dodge (TK Dodge\'s key); jump; cast while walking. Open the inventory and the Tween menu mid-night.', look='The lock-on marker and the camera holding on it; the dodge roll; the jump; the world still moving behind the menus.')
+
 def main():
     class_looks()
     wonder_looks()
