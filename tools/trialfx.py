@@ -9,6 +9,13 @@ world (no more circles drawn over the screen):
                  glowing, no disc behind them), and - lit - a low curtain of light rising off it and fading upward, its streaks
                  drifting up, with a mote or two lifting. Unlit, only a faint band and a ghost of the rune ("D" child); lit, the
                  whole of it ("L" child).
+                 (Noah, Dec 3 pick on the workshop's Trials tab: "Ember ring" / "The same ring" / "Closing ring" for all three)
+                 DISC: the ring's carved runes lying on the ground across the whole circle as the preview shows them - a bright
+                 rim, a band of turning segments, a ring of dragon script, six spokes round the stone and the light pooled
+                 inside it - turned slowly by src/Curse.cpp (faster as Hold the Light closes).
+  seal.nif       (his pick for the Priest's Seals: "Floating rune seal") a great disc of dragon script standing upright over a
+                 patch of cracked, glowing ground, chained to it at three points; SEAL (the disc) is turned by src/Curse.cpp, and
+                 K1, K2 (its cracks, hidden) are shown as it is struck.
   soul.nif       a soul on its way into the altar stone: a wavering blue spirit flame (a flipbook of a flame's tongues, white at
                  the heart, cyan, deep blue at its edges) with a soft halo, trailing a long smoky tail that streams behind it and
                  thins away, a few embers drifting off the tail. Its +Y is the way it flies.
@@ -65,6 +72,9 @@ def textures():
     # the spirit flame: deep blue at the edges, cyan through it, white at the heart
     # (Noah, 2026-11-24: "Make it like a fireball that's white") white fire: silver-blue only at its thinnest edges
     palette('whitefire', [(0.0, (0.05, 0.07, 0.12)), (0.3, (0.32, 0.40, 0.58)), (0.6, (0.74, 0.84, 0.98)), (0.84, (0.94, 0.97, 1.0)), (1.0, (1.0, 1.0, 1.0))])
+    # (Dec 3, the Priest's Seals: the preview's shadowfire - violet, white at its heart) and the chains' dark iron
+    palette('seal', [(0.0, (0.02, 0.0, 0.04)), (0.35, (0.30, 0.06, 0.70)), (0.62, (0.55, 0.20, 1.0)), (0.86, (0.90, 0.75, 1.0)), (1.0, (1.0, 1.0, 1.0))])
+    palette('iron', [(0.0, (0.03, 0.03, 0.035)), (0.5, (0.09, 0.09, 0.10)), (1.0, (0.30, 0.30, 0.33))])
     palette('spirit', [(0.0, (0.01, 0.03, 0.14)), (0.3, (0.05, 0.22, 0.70)), (0.58, (0.25, 0.70, 1.0)), (0.82, (0.70, 0.95, 1.0)), (1.0, (1.0, 1.0, 1.0))])
 
     # the band: across it (u) a thin bright thread in a wide soft falloff; along it (v, wraps) a slow shimmer
@@ -112,6 +122,7 @@ def textures():
         r_, c_ = divmod(g, 8)
         atlas[r_ * C:(r_ + 1) * C, c_ * C:(c_ + 1) * C] = cellv * fade
     save(grey(0.5 + 0.5 * np.clip(atlas * 1.2, 0, 1), atlas), 'runes')
+    rune_atlas = atlas.copy()
 
     # the curtain: streaks of light rising (v up, wraps; u along the ring, wraps), brightest at the ground, gone at the top
     H, Wd = 256, 256
@@ -163,6 +174,59 @@ def textures():
     a = smooth(0.05, 0.75, field) * smooth(1.0, 0.86, np.abs(u)) * 0.85
     heat = smooth(0.25, 1.6, field)
     save(grey(0.12 + 0.88 * heat, a * (0.6 + 0.4 * fn)), 'trailfire')
+
+    # (Dec 3) the rune disc: the workshop's preview (vfx.js RUNEFS) drawn into a texture - three rings, a band of 24 segments, a
+    # ring of 16 glyphs of the Tongues (the rune atlas above, bent round the circle), six spokes round the centre, the light
+    # pooled inside
+    N = 1024
+    yy, xx = np.mgrid[0:N, 0:N].astype(float)
+    qx = (xx + 0.5) / N * 2 - 1; qy = (yy + 0.5) / N * 2 - 1
+    r = np.hypot(qx, qy); a = np.arctan2(qy, qx)
+    line = lambda c, w: np.exp(-((r - c) / w) ** 2)
+    rings = line(0.92, 0.012) + line(0.78, 0.008) * 0.8 + line(0.42, 0.007) * 0.6
+    seg = ((np.mod(a / (2 * math.pi) * 24, 1) > 0.5) * smooth(0.795, 0.805, r) * smooth(0.905, 0.895, r)).astype(float)
+    gi = np.floor(np.mod(a / (2 * math.pi), 1) * 16).astype(int)
+    gu = np.mod(a / (2 * math.pi) * 16, 1)
+    gv = (r - 0.46) / 0.28
+    band = (gv >= 0) & (gv < 1)
+    gid = (gi * 7 + 3) % 32
+    gr_, gc_ = gid // 8, gid % 8
+    C = rune_atlas.shape[0] // 4
+    px = np.clip((gc_ + gu) * C, 0, 8 * C - 1).astype(int)
+    py = np.clip((gr_ + (1 - np.clip(gv, 0, 0.999))) * C, 0, 4 * C - 1).astype(int)
+    glyph = np.where(band, rune_atlas[py, px], 0.0)
+    spokes = np.exp(-(np.sin(a * 3.0) / 0.03) ** 2) * smooth(0.08, 0.1, r) * smooth(0.42, 0.40, r)
+    burn = (1 - smooth(0.0, 1.0, r)) * 0.25 * (0.6 + 0.4 * fbm(N, N, 6, 6, 391))
+    m = np.clip(rings + seg * 0.7 + glyph * 0.95 + spokes * 0.5, 0, 1.4) * (r < 0.97)
+    v = np.clip(0.3 + 0.55 * np.clip(m - 0.3, 0, 1) + 0.2 * rings, 0, 1)
+    save(grey(v, np.clip(m * 0.9 + burn, 0, 1) * smooth(1.0, 0.96, r)), 'disc')
+    # the seal's cracks: jagged lines out from near the centre (K1: three, K2: three more), hot at their middles
+    rng2 = np.random.default_rng(41)
+    for name, n_, seed0 in (('crack1', 3, 0), ('crack2', 4, 10)):
+        dmin = np.full((N // 2, N // 2), 1e9); yy2, xx2 = np.mgrid[0:N // 2, 0:N // 2].astype(float)
+        for c in range(n_):
+            ang = rng2.uniform(0, 2 * math.pi); x0, y0 = N / 4 + math.cos(ang) * 20, N / 4 + math.sin(ang) * 20
+            for st in range(9):
+                ang += rng2.uniform(-0.5, 0.5); L = rng2.uniform(16, 30)
+                x1, y1 = x0 + math.cos(ang) * L, y0 + math.sin(ang) * L
+                ba = np.array([x1 - x0, y1 - y0]); t = np.clip(((xx2 - x0) * ba[0] + (yy2 - y0) * ba[1]) / (ba @ ba), 0, 1)
+                dmin = np.minimum(dmin, np.hypot(xx2 - (x0 + ba[0] * t), yy2 - (y0 + ba[1] * t)))
+                x0, y0 = x1, y1
+        lv = np.exp(-(dmin / 1.8) ** 2) + np.exp(-(dmin / 7.0) ** 2) * 0.4
+        save(grey(0.55 + 0.45 * np.exp(-(dmin / 1.8) ** 2), np.clip(lv, 0, 1)), name)
+    # the ground under the seal: the stone cracked, its cracks lit from below (rough cells, their seams glowing, fading out)
+    M = 512; yy2, xx2 = np.mgrid[0:M, 0:M].astype(float); rr = np.hypot(xx2 - M / 2, yy2 - M / 2) / (M / 2)
+    pts = rng2.uniform(0, M, (40, 2)); d1 = np.full((M, M), 1e9); d2 = np.full((M, M), 1e9)
+    for (px_, py_) in pts:
+        d = np.hypot(xx2 - px_, yy2 - py_); d2 = np.minimum(np.maximum(d1, d), d2); d1 = np.minimum(d1, d)
+    seam = np.exp(-((d2 - d1) / 2.2) ** 2)
+    save(grey(0.45 + 0.55 * seam, np.clip(seam * 1.1 + np.exp(-(rr * 2.0) ** 2) * 0.3, 0, 1) * smooth(1.0, 0.75, rr)), 'cracks')
+    # a chain's links seen from the side (v along it, wraps): dark iron ovals, a dull sheen down their middles
+    H2, W2 = 256, 32; v_ = np.linspace(0, 1, H2, endpoint=False)[:, None].repeat(W2, 1); u_ = np.linspace(-1, 1, W2)[None, :].repeat(H2, 0)
+    ph = np.mod(v_ * 8, 1); odd = (np.floor(v_ * 8) % 2).astype(bool)
+    oval = np.hypot(u_ / 0.9, (ph - 0.5) / 0.62)
+    link = np.where(odd, np.exp(-((u_) / 0.28) ** 2) * smooth(0.0, 0.1, ph) * smooth(1.0, 0.9, ph), smooth(0.22, 0.12, np.abs(oval - 0.72)))
+    save(grey(0.22 + 0.5 * np.exp(-(u_ / 0.35) ** 2) * link, np.clip(link * 1.2, 0, 1)), 'chain')
 
     # a soft round glow (the halo, the heart, the embers)
     m = 128; yy, xx = np.mgrid[0:m, 0:m]; r = np.hypot(xx - m / 2 + 0.5, yy - m / 2 + 0.5) / (m / 2)
@@ -284,7 +348,44 @@ def ring(R):
         if i % 2 == 0:
             J.card(f'{S}_lm', 'glow', 'altar', 1.4, 3.0 + R * 0.002, (0.0, 0.0, Hc * rng.uniform(0.25, 0.8)), parent=S + 'L',
                    pulse=f'{1.2 + rng.random() * 1.6:.2f},0.0,1.0')
+    # (Dec 3) the carved runes across the whole circle, just over the ground: DISC turns (src/Curse.cpp)
+    J.node('DISC', 'FX', 0.0, 0.0, 0.0)
+    q = R * 1.0
+    J.shape('disc', 'disc', 'altar', 1.1, [(-q, -q, 2.5, 0, 1, 1), (q, -q, 2.5, 1, 1, 1), (q, q, 2.5, 1, 0, 1), (-q, q, 2.5, 0, 0, 1)],
+            [(0, 1, 2), (0, 2, 3)], parent='DISC', clamp=0)
     J.write(f'ring_{R}')
+
+
+def seal():
+    """(Noah, Dec 3: the Priest's Seals - "Floating rune seal") the disc of dragon script standing upright 140 over the ground, 90
+    across its middle, turning (SEAL, src/Curse.cpp); its cracks (K1, K2) shown as it is struck; the cracked ground under it lit
+    violet; three chains from the ground to the disc's rim"""
+    J = Job(MESH / 'seal.nif')
+    H, R = 140.0, 90.0
+    J.node('SEAL', 'FX', 0.0, 0.0, H)
+    disc = [(-R, 0, -R, 0, 1, 1), (R, 0, -R, 1, 1, 1), (R, 0, R, 1, 0, 1), (-R, 0, R, 0, 0, 1)]
+    J.shape('seal_disc', 'disc', 'seal', 1.6, disc, [(0, 1, 2), (0, 2, 3)], parent='SEAL', clamp=0)
+    J.shape('seal_glow', 'glow', 'seal', 0.5, [(x * 1.25, y, z * 1.25, u, v, a) for (x, y, z, u, v, a) in disc], [(0, 1, 2), (0, 2, 3)], parent='SEAL', clamp=0)
+    for k in (1, 2):
+        J.node(f'K{k}', 'SEAL')
+        J.shape(f'crack{k}', f'crack{k}', 'whitefire', 2.2, [(x * 0.95, -1.0 * k, z * 0.95, u, v, a) for (x, y, z, u, v, a) in disc], [(0, 1, 2), (0, 2, 3)], parent=f'K{k}', clamp=0)
+    G = 120.0
+    J.shape('ground', 'cracks', 'seal', 1.0, [(-G, -G, 2.0, 0, 1, 1), (G, -G, 2.0, 1, 1, 1), (G, G, 2.0, 1, 0, 1), (-G, G, 2.0, 0, 0, 1)], [(0, 1, 2), (0, 2, 3)], clamp=0,
+            pulse='3.0,0.6,1.1')
+    # the chains: from three anchors on the ground, 60 out, to the disc's rim (two crossed strips each, so seen from any side)
+    for i in range(3):
+        a = i / 3 * 2 * math.pi + math.pi / 6
+        A = (math.cos(a) * 75, math.sin(a) * 75, 0.0)
+        B = (math.cos(a) * R * 0.55, math.sin(a) * 0.0, H - R * 0.55)    # (the disc stands in XZ: its rim points there)
+        B = (math.cos(a) * R * 0.8 * (1 if abs(math.cos(a)) > 0.2 else 0.3), 0.0, H - R * 0.55)
+        L = math.dist(A, B); w = 3.2
+        dx, dy, dz = (B[0] - A[0]) / L, (B[1] - A[1]) / L, (B[2] - A[2]) / L
+        for j, side in enumerate(((-dy, dx, 0.0), (dz * dx, dz * dy, -(dx * dx + dy * dy)))):
+            n = math.sqrt(sum(c * c for c in side)) or 1.0; sx, sy, sz = (c / n * w for c in side)
+            V = [(A[0] - sx, A[1] - sy, A[2] - sz, 0, 0, 1), (A[0] + sx, A[1] + sy, A[2] + sz, 1, 0, 1),
+                 (B[0] + sx, B[1] + sy, B[2] + sz, 1, L / 40.0, 1), (B[0] - sx, B[1] - sy, B[2] - sz, 0, L / 40.0, 1)]
+            J.shape(f'chain{i}{j}', 'chain', 'iron', 1.0, V, [(0, 1, 2), (0, 2, 3)], blend='alpha', clamp=1)
+    J.write('seal')
 
 
 def soul():
@@ -334,3 +435,4 @@ if __name__ == '__main__':
     for R in RADII: ring(R)
     soul()
     take()
+    seal()

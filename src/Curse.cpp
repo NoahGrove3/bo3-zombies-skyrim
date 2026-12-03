@@ -180,7 +180,8 @@ namespace coa
 		float         g_whisperOut = 0;     // The Stone's Whisper: seconds out of the held place
 		bool Dark(int a_town) { return a_town >= 0 && a_town < 32 && ((g_dark >> a_town) & 1); }
 		constexpr float kHoldFrom = Picks::kHoldFrom, kHoldTo = 240.0f;   // (Noah's workshop pick: the ring starts 1410 out)
-		// Break the Priest's Seals: each seal (a violet heart-stone over a turning rune circle) and the elite who keeps it
+		// Break the Priest's Seals: each seal (Noah's Dec 3 pick, "Floating rune seal": tools/trialfx.py seal.nif - a disc of dragon
+		// script standing upright and turning over cracked, glowing ground, chained to it at three points) and the elite who keeps it
 		struct SealRun
 		{
 			int                                town = -1;
@@ -189,6 +190,9 @@ namespace coa
 			std::array<bool, 3>                down{}, raised{}, snapped{};
 			std::array<RE::NiPoint3, 3>        at{};
 			std::array<float, 3>               retry{}, pulse{}, ang{}, open{};   // (open: seconds since its guard fell - 30 and he rises again)
+			std::array<int, 3>                 hits{};                            // (Dec 3: three blows to shatter it, a crack each)
+			std::array<float, 3>               cool{};                            // (between blows, and between the rebuffs while guarded)
+			std::array<bool, 3>                swung{};                           // (a blow counts once: the attack begun, not held)
 		} g_seals;
 		RE::NiPoint3 g_priestAt{};           // where the last seal broke: the Dragon Priest steps out there
 		bool         g_priestCall = false;
@@ -210,7 +214,7 @@ namespace coa
 		}
 		void ClearSeals()
 		{
-			for (auto& h : g_seals.stone) Gone(h);
+			for (auto& h : g_seals.stone) Gun::RemoveModel(h);
 			for (auto& h : g_seals.runes) Gone(h);
 			g_seals = {};
 		}
@@ -516,7 +520,7 @@ namespace coa
 		// (Noah, 2026-11-24: "make sure the ring for the first quest around the altar is hyper realistic ... anything that is supposed
 		// to be glowing or illuminated should look like real light, not a circle in a color") the ring is light lying in the world now,
 		// not lines over the screen: tools/trialfx.py's ring, 48 arcs each set down on the ground under it, lit round as the trial fills
-		struct WorldRing { RE::ObjectRefHandle ref; int R = 0; RE::NiPoint3 c{}; int lit = -1; bool painted = false, told = false; float groundT = 0, shown = 0, lead = -1; std::unordered_map<RE::BSEffectShaderProperty*, float> base; } g_wring;
+		struct WorldRing { RE::ObjectRefHandle ref; int R = 0; RE::NiPoint3 c{}; int lit = -1; bool painted = false, told = false; float groundT = 0, shown = 0, lead = -1, spin = 0; std::unordered_map<RE::BSEffectShaderProperty*, float> base; } g_wring;
 		// (Noah, 2026-11-24: "make it fill in smooth, much smoother so it's not choppy") the arc being lit fades up by how far into
 		// it the trial is: each of its shapes given a material of its own once, and its brightness scaled
 		void FadeArc(RE::NiAVObject* a_arc, float a_k)
@@ -652,6 +656,14 @@ namespace coa
 				o->Update(ud);
 			}
 			if (lead >= 0) if (auto* L = o->GetObjectByName(fmt::format("S{:02d}L", lead))) FadeArc(L, k);
+			// (Noah, Dec 3 pick: the "Ember ring" for every trial - the workshop's preview) the carved runes across the circle turn
+			// slowly; Hold the Light's turn faster as it closes on the stone
+			if (auto* disc = o->GetObjectByName("DISC")) {
+				W.spin += a_delta * (0.25f + (R == 1400 ? 1.4f * std::clamp(g_ring.frac, 0.0f, 1.0f) : 0.0f));
+				disc->local.rotate.SetEulerAnglesXYZ(0.0f, 0.0f, W.spin);
+				RE::NiUpdateData ud;
+				disc->Update(ud);
+			}
 		}
 		void PublishRing(float a_delta)
 		{
@@ -978,13 +990,13 @@ namespace coa
 				g.town = a_z;
 			}
 			if (!a_fighting) {  // (by day the seals are hidden; their guards rise again the next night)
-				for (int i = 0; i < 3; ++i) Gone(g.stone[i]), Gone(g.runes[i]), g.guard[i] = {}, g.down[i] = false, g.raised[i] = false;
+				for (int i = 0; i < 3; ++i) Gun::RemoveModel(g.stone[i]), Gone(g.runes[i]), g.guard[i] = {}, g.down[i] = false, g.raised[i] = false, g.hits[i] = 0;
 				return;
 			}
 			const auto pp = a_p->GetPosition();
 			for (int i = 0; i < 3; ++i) {
 				if ((a_s.prog >> i) & 1) {
-					Gone(g.stone[i]), Gone(g.runes[i]);
+					Gun::RemoveModel(g.stone[i]), Gone(g.runes[i]);
 					continue;
 				}
 				const auto& pl = gen::kCurseCities[a_z].seals[i];
@@ -996,13 +1008,21 @@ namespace coa
 				}
 				const auto  at = g.at[i];
 				const float d = std::hypot(pp.x - at.x, pp.y - at.y);
-				if (!g.stone[i].get() && d < 9000.0f) {
-					g.runes[i] = PlaceStat(a_p, gen::kFreedRunes, at + RE::NiPoint3{ 0, 0, 40.0f }, 0.8f, 0.0f);
-					g.stone[i] = PlaceStat(a_p, gen::kHeartStone, at + RE::NiPoint3{ 0, 0, 170.0f }, 1.0f, 0.0f);
-				}
+				if (!g.stone[i].get() && d < 9000.0f) g.stone[i] = Gun::PlaceModel("CurseOfAlduin\\trial\\seal.nif", at), g.hits[i] = 0;
+				// the disc turns slowly while its guard lives, faster once it is open; its cracks show the blows it has taken
 				g.ang[i] += (g.down[i] ? 40.0f : 14.0f) * RE::NI_PI / 180.0f * a_dt;
-				TurnNode(g.runes[i], g.ang[i], 0.0f);
-				TurnNode(g.stone[i], -g.ang[i] * 1.5f, 10.0f);
+				Gun::PoseModel(g.stone[i], at, {}, 1.0f);
+				if (auto sr = g.stone[i].get(); sr && sr->Get3D()) {
+					auto* o = sr->Get3D();
+					if (auto* disc = o->GetObjectByName("SEAL")) {
+						disc->local.rotate.SetEulerAnglesXYZ(0.0f, 0.0f, g.ang[i]);
+						disc->local.translate.z = 140.0f + std::sin(g.ang[i] * 1.7f) * 6.0f;
+					}
+					for (int k = 1; k <= 2; ++k) if (auto* c = o->GetObjectByName(k == 1 ? "K1" : "K2")) c->SetAppCulled(g.hits[i] < k);
+					RE::NiUpdateData ud;
+					o->Update(ud);
+				}
+				g.cool[i] = std::max(0.0f, g.cool[i] - a_dt);
 				// its guard: one of the dead's elites, raised at the seal when you come near; the seal opens when he falls
 				if (!g.down[i]) {
 					auto gd = g.guard[i].get();
@@ -1029,17 +1049,33 @@ namespace coa
 					g.pulse[i] = g.down[i] ? 1.6f : 3.0f;
 					if (d < 6000.0f) Gun::FxBlast(g.down[i] ? "light" : "dark", at + RE::NiPoint3{ 0, 0, 170.0f });
 				}
-				// struck: a blow, a cast or a bow drawn within reach, or walked into
-				if (g.down[i] && d < 300.0f && std::abs(pp.z - at.z) < 400.0f) {
-					bool strike = d < 140.0f || a_p->AsActorState()->GetAttackState() != RE::ATTACK_STATE_ENUM::kNone;
-					for (auto src : { RE::MagicSystem::CastingSource::kLeftHand, RE::MagicSystem::CastingSource::kRightHand }) {
-						if (auto* mc = a_p->GetMagicCaster(src); mc && (mc->state.get() == RE::MagicCaster::State::kCasting || mc->state.get() == RE::MagicCaster::State::kCharging)) strike = true;
-					}
-					if (strike) {
+				// struck: a blow or a cast within reach - each one begun counts once (Dec 3: three to shatter it, a crack at each); while
+				// its guard lives it rings and throws you back a step
+				bool swing = a_p->AsActorState()->GetAttackState() != RE::ATTACK_STATE_ENUM::kNone;
+				for (auto src : { RE::MagicSystem::CastingSource::kLeftHand, RE::MagicSystem::CastingSource::kRightHand }) {
+					if (auto* mc = a_p->GetMagicCaster(src); mc && mc->state.get() == RE::MagicCaster::State::kCasting) swing = true;
+				}
+				const bool blow = swing && !g.swung[i];
+				g.swung[i] = swing;
+				const bool near = d < 260.0f && std::abs(pp.z - at.z) < 400.0f;
+				if (!g.down[i] && near && blow && g.cool[i] <= 0.0f) {
+					g.cool[i] = 1.2f;
+					Audio::Mine(gen::Sound::sx_gravebell_toll, at + RE::NiPoint3{ 0, 0, 140.0f }, 0.6f);
+					Gun::FxBlastSized("dark", at + RE::NiPoint3{ 0, 0, 140.0f }, 0.6f);
+					Gun::Knock(a_p, 0.35f);
+					Hud::Banner("Its guard still lives - the seal will not break", 2.5f);
+				}
+				if (g.down[i] && near && blow && g.cool[i] <= 0.0f && ++g.hits[i] < 3) {
+					g.cool[i] = 0.35f;
+					Audio::Mine(gen::Sound::sx_sealbreaker_hit, at + RE::NiPoint3{ 0, 0, 140.0f }, 0.8f);
+					Gun::FxBlastSized("light", at + RE::NiPoint3{ 0, 0, 140.0f }, 0.5f);
+					logger::info("curse: {} - the seal at {} cracks ({} of 3)", gen::kTowns[a_z], pl.place, g.hits[i]);
+				} else if (g.down[i] && g.hits[i] >= 3) {
+					{
 						a_s.prog |= 1 << i;
 						Gun::FxBlastSized("lightmassive", at + RE::NiPoint3{ 0, 0, 150.0f }, 0.8f);
 						if (!Picks::Trial("break", &at)) Forms::Play(gen::Sound::shout_shatter);
-						Gone(g.stone[i]), Gone(g.runes[i]);
+						Gun::RemoveModel(g.stone[i]), Gone(g.runes[i]), g.hits[i] = 0;
 						logger::info("curse: {} - the seal at {} is broken ({} of 3)", gen::kTowns[a_z], pl.place, std::popcount(static_cast<unsigned>(a_s.prog & 7)));
 						if ((a_s.prog & 7) == 7) {
 							g_priestAt = at, g_priestCall = true;  // (Noah: "the last one calls the Dragon Priest out" - at once, here)
