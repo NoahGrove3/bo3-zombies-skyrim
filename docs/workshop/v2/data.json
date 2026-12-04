@@ -2983,12 +2983,12 @@
    "id": "mm_skyrimpages",
    "sys": "menu",
    "t": "Credits and Creations open",
-   "st": "ready",
-   "what": "They did open - Skyrim's credits, and Bethesda's sign-in and Creations store - but under our painting. While one of them is up our menu steps aside, and comes back when it closes. In adccc8a.",
+   "st": "built",
+   "what": "They did open - Skyrim's credits, and Bethesda's sign-in and Creations store - but under our painting; while one is up our menu now steps aside (adccc8a). Your test (Dec 3, 19:55): the credits could not be backed out of - the log shows them closing and, in that same frame, CREDITS pressed again: our menu came back still on CREDITS and took the press that closed them. What is pressed while one of those pages is up, and for half a second after it closes, is let go now. In e9a0b1f.",
    "how": "Click CREDITS, back out; click CREATIONS, back out.",
    "look": "Skyrim's credits roll; the sign-in or Creations store shows; our menu returns after.",
    "note": "\"the creations and credits tabs in the main menu don't do anything when I click them\"",
-   "since": "adccc8a"
+   "since": "e9a0b1f"
   },
   {
    "id": "mm_hoverband",
@@ -4253,6 +4253,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "e9a0b1f",
+   "when": "2026-12-03 19:56",
+   "what": "Main menu: backing out of the credits no longer opens them again"
+  },
   {
    "sha": "da99c15",
    "when": "2026-12-03 19:27",
@@ -11246,6 +11251,19 @@
      "note": "My game just crashed. Please view the crash log and fix it.",
      "choice": "",
      "done": "The crash was in Skyrim's Creations store when our mouse/controller switch told it the input changed; Bethesda's pages and the credits are now left alone by it."
+    }
+   ]
+  },
+  {
+   "build": "Your note of Dec 3, 19:55 - built as e9a0b1f",
+   "date": "2026-12-03",
+   "notes": [
+    {
+     "when": "2026-12-03 19:55",
+     "where": "chat",
+     "note": "For some reason, when I open the credits tab on the main menu, it doesn't let me back out of the credits. So I had to close my game. I have that fix built, but I'm going to continue to test along the list.",
+     "choice": "",
+     "done": "The press that closed the credits reopened them; presses while Skyrim's page is up and half a second after are let go."
     }
    ]
   }
@@ -23086,7 +23104,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "da99c15",
+ "checked": "e9a0b1f",
  "tablooks": {
   "fushammer": [
    {

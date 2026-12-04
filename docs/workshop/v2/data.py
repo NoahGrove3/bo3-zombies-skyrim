@@ -2501,6 +2501,11 @@ INSTALLED['extra'] = 'Only the game\'s DLL changed (the old one in Data\\_to_del
 INSTALLS[NB36] = '2026-12-03 19:55'
 U('mm_creationscrash', st='ready')
 
+# (Dec 3, 19:55) "when I open the credits tab on the main menu, it doesn't let me back out of the credits"
+NB37 = 'e9a0b1f'
+SYSTEMS_CHECKED = NB37
+U('mm_skyrimpages', st='built', what='They did open - Skyrim\'s credits, and Bethesda\'s sign-in and Creations store - but under our painting; while one is up our menu now steps aside (adccc8a). Your test (Dec 3, 19:55): the credits could not be backed out of - the log shows them closing and, in that same frame, CREDITS pressed again: our menu came back still on CREDITS and took the press that closed them. What is pressed while one of those pages is up, and for half a second after it closes, is let go now. In e9a0b1f.', since=NB37)
+
 def main():
     class_looks()
     wonder_looks()
