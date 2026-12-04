@@ -65,6 +65,9 @@ def say(col, id, v):   # one row in words: (where, what)
         if id == 'odds': return 'Tablet odds', ', '.join(f'{k} {v[k]}%' for k in ('rare', 'epic', 'legendary') if k in v)
         return 'Tablet rarity changes', ', '.join(f'{NEW.get(a, TAB.get(a, {})).get("name", a)} {b}' for a, b in v.items()) or 'my defaults'
     if col == 'uicursor': return 'UI cursor', {'skyrim': 'Skyrim\'s own', 'talon': 'Ember Talon', 'rune': 'Rune Arrow', 'spark': 'Soul Spark', 'bone': 'Dragonbone Point', 'crystal': 'Echo Shard'}.get(v.get('pick'), v.get('pick') or 'none')
+    if col == 'dddm':
+        if id == '_all': return ('Dear Diary: note', v.get('note')) if v.get('note') else None
+        return f'Dear Diary: {id}', {'keep': 'keep as it is', '': 'mark cleared'}.get(v.get('pick') or '', v.get('pick'))
     if col == 'uidir': return 'UI direction', DIRS.get(v.get('pick'), v.get('pick'))
     if col == 'uiscreens': return f'UI: {UIS.get(id, id)}', WORD.get(v.get('choice'), v.get('choice') or 'mark cleared')
     if col == 'lore': return f'Lore: {LORE.get(id, id)}', WORD.get(v.get('choice'), v.get('choice') or 'mark cleared')

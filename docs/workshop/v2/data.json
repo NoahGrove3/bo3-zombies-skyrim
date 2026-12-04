@@ -1982,12 +1982,12 @@
    "id": "lt_cloak",
    "sys": "world",
    "t": "The Dragonborn Cloak, as its preview",
-   "st": "ready",
-   "what": "Your test (Dec 3): it did not look like its preview. Rebuilt to the preview: about 140 small warm embers born round you from your feet to your waist, rising steadily past your head and fading in and out as they go, a few flickering embers among them; its light the preview's orange (#ff9a4a) at your waist, flickering as the preview's does. In ee716fb.",
+   "st": "built",
+   "what": "Rebuilt to its preview in 297fa46: small warm embers on three thin rings round you, rising from your feet past your head and fading in and out. On the play-test in your game (Dec 3, 21:50) its sparks were too big and bright and a few flickering embers read as long streaks - your OK to tone it down: smaller, softer sparks (22 to a band, not 40), the streaks gone. In d2ed433, not on your PC yet.",
    "how": "Wear the cloak at night in third person, standing and walking.",
    "look": "Embers rising all round you from the ground to above your head, like the Lights tab's preview; warm flickering light on the ground.",
    "note": "\"the Dragonborn cloak does not look how it does in the preview on the workshop\"",
-   "since": "297fa46"
+   "since": "d2ed433"
   },
   {
    "id": "ui_statbars",
@@ -2653,12 +2653,12 @@
    "id": "pt_fps",
    "sys": "world",
    "t": "Frame rate unlimited in play, 120 in the menus",
-   "st": "building",
-   "what": "Still 55-60 on your test (Dec 3). Checked: the NVIDIA App's Max Frame Rate is off and VSync is left to the game; Battery Boost is on globally (it caps the frame rate on battery only); our cap is 165 and our VSync off. Your game window was on the Dell monitor (the log's \"screen\" read the laptop's). The game now writes, every minute, the screen it is really on and that screen's refresh rate, the graphics card it draws with and how its frames are handed over - the next session says what holds it at 60. In 451e345.",
-   "how": "Check the NVIDIA App (Graphics > Global settings > Max Frame Rate off), your laptop maker's app (performance mode) and Windows (Display > Advanced display at 240 Hz), then play.",
-   "look": "Over 60 in play; 120 in menus.",
+   "st": "built",
+   "what": "Still 58 on the play-test of 297fa46 (Dec 3), now on the laptop screen (2560x1600, 240 Hz, the RTX 5070 Laptop GPU), not in exclusive full screen. The NVIDIA App leaves VSync to the game, and its Max Frame Rate is off. What holds it at 60: Skyrim's own VSync line in SkyrimPrefs.ini (iVSyncPresentInterval=1), which our VSync setting being off did not undo. Your OK: at launch, while our VSync is off, the game sets that line to 0 itself (and the running game reads it). In d2ed433, not on your PC yet.",
+   "how": "Play for a few minutes with the frame counter on (or tell me and I read the log).",
+   "look": "Over 60 FPS (up to our cap of 165) where the game can run it.",
    "note": "\"It was running at 60 FPS\"",
-   "since": "297fa46"
+   "since": "d2ed433"
   },
   {
    "id": "pt_sounds",
@@ -3044,6 +3044,17 @@
    "look": "",
    "note": "\"I want to take a break from adding any new features and just really polish what we've already made.\"",
    "since": "297fa46"
+  },
+  {
+   "id": "ui_dddm",
+   "sys": "hud",
+   "t": "Dear Diary Dark Mode, screen by screen",
+   "st": "building",
+   "what": "Your call (Dec 3, 22:15): no Untarnished UI - Dear Diary Dark Mode (1.1.1, warm text, the file you downloaded) for the screens you choose. Its 29 choices, each with its own pictures of its version and the standard one, are in In-game UI > Dear Diary, with what in our mod meets each and what each needs. I install only what you pick, the old files moved aside first.",
+   "how": "",
+   "look": "",
+   "note": "\"skip Untarnished UI and just use Dear Diary Dark Mode but I want to choose which screens so add this to the workshop for me to choose which screens and UI are available for me to switch out my mods.\"",
+   "since": "d2ed433"
   }
  ],
  "decisions": [],
@@ -4258,10 +4269,13 @@
   }
  ],
  "latest": {
-  "build": "297fa46",
-  "when": "Dec 3, night",
-  "title": "Polish starts: the wand, the cloak, the Spellsword armour, keyboard and mouse, the map and journal",
+  "build": "d2ed433",
+  "when": "Dec 3, late",
+  "title": "The cloak toned down, 60 FPS lifted, Dear Diary to choose",
   "changes": [
+   "The Dragonborn Cloak's sparks smaller and softer, no streaks.",
+   "Skyrim's own VSync line set to 0 at launch while ours is off (the 60 FPS cap).",
+   "In-game UI > Dear Diary: pick Dear Diary Dark Mode screen by screen.",
    "Keyboard and mouse take over by themselves; the controller only when really pressed.",
    "The map: no compass or bars of ours over Skyrim's; the cities at the left.",
    "The journal: Echo Altar quests under The Curse of Alduin.",
@@ -4285,6 +4299,13 @@
  },
  "waiting": [
   {
+   "tab": "ui",
+   "sub": "diary",
+   "where": "In-game UI > Dear Diary",
+   "what": "Pick your Dear Diary screens",
+   "about": "Its 29 choices, each with Dear Diary's picture beside the standard one: pick a version or Keep as it is. Anything you leave stays as it is."
+  },
+  {
    "tab": "now",
    "sub": "",
    "where": "Now > To test",
@@ -4293,6 +4314,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "d2ed433",
+   "when": "2026-12-03 22:14",
+   "what": "60 FPS: Skyrim's own VSync line set to 0 at launch while our VSync setting is off (Noah's OK)"
+  },
+  {
+   "sha": "2c6ccfc",
+   "when": "2026-12-03 21:55",
+   "what": "Play-test: baked/face/move test commands; the cloak's sparks small and soft as the preview's"
+  },
   {
    "sha": "297fa46",
    "when": "2026-12-03 21:15",
@@ -23170,7 +23201,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "297fa46",
+ "checked": "d2ed433",
  "tablooks": {
   "fushammer": [
    {

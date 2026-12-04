@@ -290,6 +290,17 @@ textarea:focus { outline: 2px solid var(--ember); outline-offset: 1px; }
 .plog { display: grid; gap: 4px; padding: 8px 0; } .prow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; padding: 6px 10px; border-radius: 6px; background: var(--panel2); font-size: 13.5px; min-width: 0; } .prow .lbl { white-space: normal; }
 @media (max-width: 600px) { .prow { grid-template-columns: 1fr; gap: 2px; } }
 .curgrid { display: grid; gap: 16px; }
+.ddgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 12px; margin-top: 10px; }
+.ddpair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #000; }
+.ddpair figure { margin: 0; position: relative; min-width: 0; }
+.ddpair img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; cursor: zoom-in; background: #111; }
+.ddpair figcaption { position: absolute; left: 6px; bottom: 6px; font: 600 11px/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #f2e6cf; background: rgba(0,0,0,.66); padding: 4px 6px; border-radius: 4px; }
+.ddpair .noimg { display: grid; place-items: center; aspect-ratio: 16 / 9; color: #9b927f; font-size: 12px; grid-column: 1 / -1; }
+.ddcard[data-picked="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.ddnote { font-size: 12.5px !important; padding: 6px 8px; border-radius: 6px; background: var(--panel2); }
+.ddnote.need { border-left: 3px solid var(--ember); }
+.ddopts { flex-wrap: wrap; }
+.zoom img.ddbig { display: block; width: 100%; height: auto; max-height: 86vh; object-fit: contain; }
 .curhead { display: flex; gap: 14px; align-items: flex-start; } .curhead h4 { margin: 0 0 4px; } .curhead p { margin: 0; }
 .curbig { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 10px; background: #0b0d11; border: 1px solid var(--line); }
 .curstages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; margin: 12px 0; }

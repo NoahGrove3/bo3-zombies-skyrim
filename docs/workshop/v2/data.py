@@ -2542,6 +2542,22 @@ INSTALLED['extra'] = 'The game\'s DLL, the plugin, the wand, the Soulcaller\'s S
 INSTALLS[NB38] = '2026-12-03 21:40'
 for _i in ('mn_switch', 'hud_mapclean', 'ui_journalcurse', 'ui_crosshair', 'pt_wand', 'lt_cloak', 'ss_newset'): U(_i, st='ready')
 
+# (Dec 3, 21:40-22:30) after the first play-test of the polish: the cloak's sparks toned down (your OK), Skyrim's own VSync line off
+# (your OK), test commands for the class moves; and Dear Diary Dark Mode instead of Untarnished UI, screen by screen (your call)
+NB39 = 'd2ed433'
+SYSTEMS_CHECKED = NB39
+U('lt_cloak', st='built', since=NB39, what='Rebuilt to its preview in 297fa46: small warm embers on three thin rings round you, rising from your feet past your head and fading in and out. On the play-test in your game (Dec 3, 21:50) its sparks were too big and bright and a few flickering embers read as long streaks - your OK to tone it down: smaller, softer sparks (22 to a band, not 40), the streaks gone. In d2ed433, not on your PC yet.')
+U('pt_fps', st='built', since=NB39, what='Still 58 on the play-test of 297fa46 (Dec 3), now on the laptop screen (2560x1600, 240 Hz, the RTX 5070 Laptop GPU), not in exclusive full screen. The NVIDIA App leaves VSync to the game, and its Max Frame Rate is off. What holds it at 60: Skyrim\'s own VSync line in SkyrimPrefs.ini (iVSyncPresentInterval=1), which our VSync setting being off did not undo. Your OK: at launch, while our VSync is off, the game sets that line to 0 itself (and the running game reads it). In d2ed433, not on your PC yet.',
+  how='Play for a few minutes with the frame counter on (or tell me and I read the log).', look='Over 60 FPS (up to our cap of 165) where the game can run it.')
+F('ui_dddm', 'hud', 'Dear Diary Dark Mode, screen by screen', 'building', 'Your call (Dec 3, 22:15): no Untarnished UI - Dear Diary Dark Mode (1.1.1, warm text, the file you downloaded) for the screens you choose. Its 29 choices, each with its own pictures of its version and the standard one, are in In-game UI > Dear Diary, with what in our mod meets each and what each needs. I install only what you pick, the old files moved aside first.',
+  note='"skip Untarnished UI and just use Dear Diary Dark Mode but I want to choose which screens so add this to the workshop for me to choose which screens and UI are available for me to switch out my mods."', since=NB39)
+WAITING.insert(0, dict(tab='ui', sub='diary', where='In-game UI > Dear Diary', what='Pick your Dear Diary screens', about='Its 29 choices, each with Dear Diary\'s picture beside the standard one: pick a version or Keep as it is. Anything you leave stays as it is.'))
+LATEST = dict(build=NB39, when='Dec 3, late', title='The cloak toned down, 60 FPS lifted, Dear Diary to choose', changes=[
+    'The Dragonborn Cloak\'s sparks smaller and softer, no streaks.',
+    'Skyrim\'s own VSync line set to 0 at launch while ours is off (the 60 FPS cap).',
+    'In-game UI > Dear Diary: pick Dear Diary Dark Mode screen by screen.',
+] + LATEST['changes'])
+
 def main():
     class_looks()
     wonder_looks()

@@ -1219,7 +1219,7 @@ function drawUI() {
   el.innerHTML = `<h2 class="sec">In-game UI</h2>
 <p class="lead">Every screen of the mod, aiming for the perfect blend of Skyrim and Black Ops 3 Zombies, drawn over real stills from your own game. The direction you pick restyles every screen at once. Boxes fade in with a soft gradient (playing here on a loop; in the game they fade in now, fading out is next). Pick a resolution to see how each screen sits on it (fitting every screen shape in the game is still to do).</p>
 <div class="uctl"><div class="chips" id="ures">${RES.map(([k, , n]) => `<button class="chip" data-res="${k}" aria-pressed="${k === uRes}">${n}</button>`).join('')}</div><label class="cmp"><input type="checkbox" id="uplay" checked> Play the fades</label></div>
-<div class="chips" id="utabs">${[['direction', 'The direction'], ['screens', 'Every screen'], ['cursor', 'Cursor']].map(([k, n]) => `<button class="chip" data-u="${k}" aria-pressed="${k === uTab}">${n}</button>`).join('')}</div>
+<div class="chips" id="utabs">${[['direction', 'The direction'], ['screens', 'Every screen'], ['cursor', 'Cursor'], ['diary', 'Dear Diary']].map(([k, n]) => `<button class="chip" data-u="${k}" aria-pressed="${k === uTab}">${n}</button>`).join('')}</div>
 <div id="ubody"></div><div class="zoom" id="uzoom" hidden><div class="zin"></div><button class="btn" id="uzclose">Close</button></div>`;
   const applyRes = () => { const r = RES.find(x => x[0] === uRes); el.style.setProperty('--ar', r[1]); };
   applyRes();
@@ -1236,6 +1236,7 @@ function drawUI() {
 function paintUI(full) {
   const box = $('#ubody');
   if (uTab === 'cursor') { if (full) drawCursor(); paintCursor(); return; }
+  if (uTab === 'diary') { if (full || !$('.ddgrid', box)) drawDiary(); paintDiary(); return; }
   if (uTab === 'direction') {
     if (full) {
       box.innerHTML = `<p class="hint">The same moment of a night (night 12, a trial running, 12,480 essence) in each direction, on a real still of your game. Click a still to see it full width. Your pick restyles every screen in Every screen.</p>
@@ -1339,6 +1340,108 @@ function paintCursor() {
   const p = DB.get('uicursor', 'pick') || {};
   $$('[data-cur]', box).forEach(a => { const on = p.pick === a.dataset.cur; a.dataset.picked = String(on); const b = $('button', a); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Your pick' : 'Pick this cursor'; });
   const n = $('#curnote'); if (n && document.activeElement !== n) n.value = p.note || '';
+}
+
+// ---- Dear Diary Dark Mode, screen by screen (Dec 3: "skip Untarnished UI and just use Dear Diary Dark Mode but I want to choose which
+// screens so add this to the workshop for me to choose which screens and UI are available for me to switch out my mods"; the look: "the
+// dear diary dark for selected UI and screens"). Each of the mod's own install choices (its fomod, read from the .7z he downloaded, 1.1.1
+// warm text), with its own pictures of the Dear Diary screen and of the standard one it replaces. His picks: the 'dddm' collection.
+const DD_IMG = { bookmenu: '26841d72e3a663f175c9f5bbfffb1906', compass_beige: '588892fb122b858d131ed6e8c8a50581', compass_white: '022fa3f29f491bc105c379dd18d09546', compassmarkerart: '730a511bcf8a805c79501261b9763110', configpanel: '352429af4922acb8f15a7da4e938400d', console_mic: '703eb515a9502dafe4c5ab6c35a4c4f6', console_vanilla: 'ea9c1394d7d72197bc3bf8ca88b4453e', cursor: 'ef3c4edffea1b0bb08f3cb9d440552a2', dialoguemenu: 'f33a83102b527f3663adbf279eb6d5a9', favorites_extended: 'ead9822044f92b73c3ef68f6d83e6e31', favorites_normal: '1659f230b466ced6a1c8df5c5055667a', font_eng: '597c5cf6135947086ddf610104f37ef3', hudmenu: 'c7b1cc383200aeb3b9ca87d775c13137', inventory: '0974fb303c9c09705db38fca37c94b74', levelupmenu: '164bf3daf47b6deb0f15c9c71c855394', loadingmenu: '955cd228f7235dfe94fc6552c7ee66f4', loadingspinner: '7fd2dbe88ba6ff58aa2dc2148eb5ba02', lockpickingmenu: '0b85a6541899b647b5b458c8e37c1ddb', lootmenu_ee: '381df076e34f8aed1dda452cd56116a3', lootmenu_re: 'ec62edb70856ba8044db037986b5ee29', mapcompassmarkerart: 'c3db530e458fe11e06b2612781414e6d', mapmarkerart: 'a2b16404b1fb3f28a4aebfb47c62a258', mapmenu: '85058742284936191368688c0fed7970', messagebox: 'd581ef2cb48233f1ff61159add3b0d74', questjournal: '44304377336d9c995f60469cf81de8d3', showstats: 'ab30e2b4a07148a877a22f4bd6f7ef05', sleepwaitmenu: '8231ed67a48354677203b8c9f9ecc251', startmenu_cut: 'edc33e6795ad7966c56789af2658b775', startmenu_full: '475c7c2a2e67a58673ff6b2f98647b63', statsmenu: '1bb73b1b4115440076e669f3492adec7', statsmenu_extui: 'd5ee50ca79a7317a4b9af5b321a65bfa', trainingmenu: '8a6f7ee1a10a75ec0e5fc1b10328d608', tutorialmenu: '762d6047979fe01460ef9d43ef0bcfe5', tweenmenu: '34e68e81692cf3ceb87ce5dfcb68c127', wallpaper: '619f41d845653d35232a2a897feadcb3', wheelmenu: 'df08124c33c6d3b17911bc5c37268b8d',
+  no_bookmenu: '5c0c5301d182ce6c32bd9806364cd020', no_compass: 'a89cfc12968a1058178268d409f380b5', no_compassmarkerart: 'c2bb2cab41a4cd989ae47cdacdb659e3', no_configpanel: '2de909356dfc20320fb29a27710c30f1', no_cursor: '29a914c65e4ade4102e409958aa9d056', no_dialoguemenu: '697de32ed72eb0f636cb14301b88a779', no_favorites_normal: 'a99d29cfe70a8782f25c965513ff7bff', no_font_eng: '4222296b74d4cc37d683e84d26bb4892', no_hudmenu: '6b3075ec9ef0fbce355a7dad775c5460', no_inventory: '0188a69b0089ab5d734bf7b97c4db519', no_levelupmenu: '445e3f74ad5675cff8ce15016d9c1006', no_loadingmenu: 'fb9afc61a2df296090b76b3d509323a1', no_loadingspinner: '701abd8ca00a0ac55ce51f48c79e0e36', no_lockpickingmenu: '7d6160bba83b7d4a84dbf452ff14a366', no_lootmenu: '84879c25f63540afec9482c3155c3e06', no_mapmenu: 'e2c03ececa0983def64cb0d73070667c', no_messagebox: '8d0a15b7a6009f9d2e66486a456ad823', no_questjournal: '30b0676984eb019ebbff6cc663cfcfb2', no_showstats: '261e65d4aa4eef97c4e81f70300f8701', no_sleepwaitmenu: '4779017b887bbf911ba782592c247b74', no_startmenu: 'e912f51ef22f619fb5310ab90b5f11d3', no_statsmenu: '01da5f37f30d429cb717569169170918', no_trainingmenu: '312d51ae5926f14bfe4df0ebebe58780', no_tutorialmenu: '162801ea37019eef37bcd1b6f3dd2b2b', no_tweenmenu: '4bc76c8d708bb1a9417ebc2af1192338', no_wallpaper: 'e416d194235dc4c1be4a949a9506caab', no_wheelmenu: '36e3462ad134a7c1c5c717ddd56cf863' };
+const ddUrl = k => DD_IMG[k] ? '/_blob/' + DD_IMG[k] : '';
+// [id, group, name, what it does (Dear Diary's own words, shortened), [[option key, label, picture]], picture of the standard one,
+//  what in our mod meets it ('' none), what it needs that isn't Dear Diary ('' nothing)]
+const DD_SCREENS = [
+  ['journal', 'menus', 'Journal, stats and system pages', 'Skyrim\'s journal (quests, stats, the system page) in Dear Diary\'s dark paper. Fixes the flashing save list; the quicksave button is removed.', [['yes', 'Use Dear Diary', 'questjournal']], 'no_questjournal',
+    'Our mod draws in the journal too: the party window and the mod\'s settings open over it, and our quests list first. Dear Diary would be the page they sit on.', ''],
+  ['inventory', 'menus', 'Inventory, magic, crafting, trading and gifts', 'One look for all of Skyrim\'s item lists: inventory, magic, the forge and tables, shops, gifts. Works with Survival Mode (it\'s in your game). Dear Diary offers it for 16:9, 21:9 and 32:9; your laptop screen is 16:10, so the 16:9 one.', [['yes', 'Use Dear Diary (16:9)', 'inventory']], 'no_inventory',
+    'pick:inv', ''],
+  ['favorites', 'menus', 'Favourites', 'The favourites list, faster to scroll. Two sizes: the normal one, or full height.', [['normal', 'Dear Diary: normal size', 'favorites_normal'], ['extended', 'Dear Diary: full height', 'favorites_extended']], 'no_favorites_normal', '', ''],
+  ['map', 'menus', 'World map', 'The map\'s frame and buttons in dark paper; marker size and the player marker can be changed in its settings file.', [['yes', 'Use Dear Diary', 'mapmenu']], 'no_mapmenu',
+    'Our mod cleans up the map and draws its own panel on it (built Dec 3). Dear Diary would restyle the frame round them.', ''],
+  ['stats', 'menus', 'Skills', 'The skills screen (the constellations stay). The second version is for the Extended UI mod.', [['normal', 'Use Dear Diary', 'statsmenu'], ['extui', 'Dear Diary for Extended UI', 'statsmenu_extui']], 'no_statsmenu',
+    'Our mod draws its own frame round the skills screen. Dear Diary\'s would be under ours, so the two would need fitting together.', 'The Extended UI version needs the Extended UI mod, which I didn\'t find in your game.'],
+  ['levelup', 'menus', 'Level up', 'The level-up window (health, magicka, stamina), made to match Dear Diary\'s skills screen.', [['yes', 'Use Dear Diary', 'levelupmenu']], 'no_levelupmenu', '', ''],
+  ['tween', 'menus', 'Tab menu', 'The four-way menu you open with Tab.', [['yes', 'Use Dear Diary', 'tweenmenu']], 'no_tweenmenu', 'pick:tab', ''],
+  ['sleepwait', 'menus', 'Sleep and wait', 'The sleep/wait window; the longest you can sleep or wait can be changed.', [['yes', 'Use Dear Diary', 'sleepwaitmenu']], 'no_sleepwaitmenu',
+    'Our mod closes Skyrim\'s sleep/wait window at times for its own rest between nights, so Dear Diary\'s would show only when ours doesn\'t.', ''],
+  ['messagebox', 'menus', 'Message boxes', 'Every yes/no box, with better controller and keyboard control.', [['yes', 'Use Dear Diary', 'messagebox']], 'no_messagebox', 'pick:msg', ''],
+  ['dialogue', 'menus', 'Talking to people', 'The dialogue list, numbered topics (from Convenient Dialogue; that mod isn\'t needed).', [['yes', 'Use Dear Diary', 'dialoguemenu']], 'no_dialoguemenu', '', ''],
+  ['training', 'menus', 'Training', 'The trainer\'s window.', [['yes', 'Use Dear Diary', 'trainingmenu']], 'no_trainingmenu', '', ''],
+  ['book', 'menus', 'Books', 'The book frame; it can also hide the book\'s buttons entirely.', [['yes', 'Use Dear Diary', 'bookmenu']], 'no_bookmenu', 'The Codex is our own and closes Skyrim\'s book window, so it isn\'t affected.', ''],
+  ['lockpick', 'menus', 'Lockpicking', 'The lockpicking screen\'s text and buttons; can hide them entirely.', [['yes', 'Use Dear Diary', 'lockpickingmenu']], 'no_lockpickingmenu', '', ''],
+  ['tutorial', 'menus', 'Tutorial pop-ups', 'Skyrim\'s help windows.', [['yes', 'Use Dear Diary', 'tutorialmenu']], 'no_tutorialmenu', '', ''],
+  ['mcm', 'menus', 'Mod settings (MCM)', 'SkyUI\'s mod settings menu, wider, with more mods in its list.', [['yes', 'Use Dear Diary', 'configpanel']], 'no_configpanel', '', ''],
+  ['hud', 'hud', 'HUD (bars, compass, crosshair)', 'Skyrim\'s own HUD pieces restyled: the health/magicka/stamina bars, the compass and the rest of SkyHUD.', [['yes', 'Use Dear Diary', 'hudmenu']], 'no_hudmenu',
+    'Our night HUD draws on top of the game, and TrueHUD draws enemy bars; Dear Diary restyles Skyrim\'s own pieces under them. Your stat-bar pick in Every screen is also about these bars.', 'Needs SkyHUD. Your game has SkyHUD\'s settings file, but I couldn\'t find its menu file loose; I\'ll check before installing.'],
+  ['compassov', 'hud', 'Compass Navigation Overhaul\'s compass', 'Dear Diary\'s look for that mod\'s compass, with beige or white markers.', [['beige', 'Beige markers', 'compass_beige'], ['white', 'White markers', 'compass_white']], 'no_compass', '', 'Needs Compass Navigation Overhaul, which I didn\'t find in your game.'],
+  ['markers', 'hud', 'Map and compass markers', 'Beige markers for the map and the compass (and COMAP support).', [['both', 'Map and compass', 'mapcompassmarkerart'], ['map', 'Map only', 'mapmarkerart'], ['compass', 'Compass only', 'compassmarkerart']], 'no_compassmarkerart', '', ''],
+  ['loot', 'hud', 'Quick loot', 'The look-to-loot window.', [['ee', 'For QuickLoot EE', 'lootmenu_ee'], ['re', 'For QuickLoot RE', 'lootmenu_re']], 'no_lootmenu', '', 'Needs QuickLoot EE or RE. Your game has a loot window file but I didn\'t find either QuickLoot plugin.'],
+  ['sheet', 'hud', 'Character sheet', 'The Skyrim Character Sheet mod\'s window.', [['yes', 'Use Dear Diary', 'showstats']], 'no_showstats', '', 'Needs Skyrim Character Sheet. Its window file is in your game.'],
+  ['wheel', 'hud', 'Wheel menu', 'The wheel menu some mods use (UIExtensions).', [['yes', 'Use Dear Diary', 'wheelmenu']], 'no_wheelmenu', '', 'Needs UIExtensions, which I didn\'t find in your game.'],
+  ['start', 'start', 'Main menu frame', 'Skyrim\'s main menu with the logo, smoke and spare buttons removed; or a version that keeps Creation Club (your game is the Anniversary Edition, so the AE one).', [['clean', 'Clean', 'startmenu_cut'], ['cc', 'With Creation Club (AE)', 'startmenu_full']], 'no_startmenu',
+    'Our mod draws its own main menu over Skyrim\'s, so Dear Diary\'s would only show where Skyrim\'s comes through.', ''],
+  ['wallpaper', 'start', 'Main menu background', 'An old-map background for the main menu (from Immersive Old Map). Made for 16:9 screens; yours is 16:10.', [['yes', 'Use the old map', 'wallpaper']], 'no_wallpaper', 'Our own main menu draws over this too.', ''],
+  ['loading', 'start', 'Loading screens', 'The loading screen\'s frame; can show the time and hide the 3D model.', [['yes', 'Use Dear Diary', 'loadingmenu']], 'no_loadingmenu', 'Our mod draws its own loading screens over Skyrim\'s.', ''],
+  ['spinner', 'start', 'Remove the loading spinner', 'Removes the little spinner that sometimes stays in the bottom-right corner after the game starts.', [['yes', 'Remove it', 'loadingspinner']], 'no_loadingspinner', '', ''],
+  ['cursor', 'extra', 'Cursor', 'Dear Diary\'s own cursor, glowing (animated) or still.', [['animated', 'Animated glow', 'cursor'], ['static', 'Still', 'cursor']], 'no_cursor', 'pick:cursor', ''],
+  ['font', 'extra', 'Font', 'Friz Quadrata for the menus and Consolas for the console (English).', [['eng', 'Use the fonts', 'font_eng']], 'no_font_eng', 'Our own screens keep their own type.', ''],
+  ['sounds', 'extra', 'Menu sounds', 'New menu sounds, “dark fantasy style” (no picture in the mod).', [['yes', 'Use the sounds', '']], '', '', ''],
+  ['console', 'extra', 'Console', 'A cleaner console that runs at 60 FPS; the second is for More Informative Console.', [['vanilla', '60 FPS console', 'console_vanilla'], ['mic', 'For More Informative Console', 'console_mic']], '', '', 'The second needs More Informative Console, which I didn\'t find in your game.'],
+];
+const DD_GROUPS = [['all', 'Everything'], ['menus', 'Menus'], ['hud', 'HUD and markers'], ['start', 'Main menu and loading'], ['extra', 'Cursor, font, sounds, console']];
+let ddFilter = 'all';
+function ddClash(c) {   // what in our mod meets it; 'pick:' ones read his own picks
+  if (!c.startsWith('pick:')) return c;
+  const k = c.slice(5), pk = id => (DB.get('uiscreens', id) || {}).choice === 'pick';
+  if (k === 'inv') { const mine = pk('inv_new') ? 'our remade inventory' : pk('inv_re') ? 'our recoloured inventory' : '';
+    return `In Every screen you ${mine ? `picked ${mine}` : 'are choosing between our recoloured and remade inventory'}${pk('mag_new') ? ' and our remade magic menu' : pk('mag_re') ? ' and our recoloured magic menu' : ''}. Pick Dear Diary here and that's used instead.`; }
+  if (k === 'tab') { const mine = pk('tab_new') ? 'our remade Tab menu (the medallions)' : pk('tab_re') ? 'our recoloured Tab menu' : '';
+    return `In Every screen you ${mine ? `picked ${mine}` : 'are choosing between our recoloured and remade Tab menu'}. Pick Dear Diary here and it's used instead.`; }
+  if (k === 'msg') return 'Message boxes are on the list to be built in your direction (Every screen). Dear Diary\'s would be used in their place.';
+  if (k === 'cursor') { const p = (DB.get('uicursor', 'pick') || {}).pick, c2 = CURSORS.find(x => x.id === p);
+    return `Skyrim has one cursor: ${c2 ? `you picked ${c2.name} in the Cursor tab` : 'the Cursor tab has our own'}. Pick Dear Diary's and it's used instead.`; }
+  return '';
+}
+function drawDiary() {
+  const box = $('#ubody');
+  box.innerHTML = `<p class="hint">Dear Diary Dark Mode (1.1.1, warm text), the file you downloaded, screen by screen. Each card shows Dear Diary's own pictures: its version, then the standard Skyrim/SkyUI one it replaces. Pick a version or Keep as it is; anything you leave unpicked stays as it is. Click a picture to see it full width.</p>
+<div class="chips" id="ddfil">${DD_GROUPS.map(([g, n]) => `<button class="chip" data-g="${g}" aria-pressed="${g === ddFilter}">${esc(n)} (${g === 'all' ? DD_SCREENS.length : DD_SCREENS.filter(s => s[1] === g).length})</button>`).join('')}</div>
+<div class="ddgrid">${DD_SCREENS.map(([id, g, name, what, opts, std, clash, needs]) => `<article class="ucard ddcard" data-id="${id}" data-g="${g}">
+<div class="ddpair">${opts[0][2] ? `<figure><img class="ddimg" data-dimg alt="Dear Diary: ${esc(name)}" loading="lazy" src="${ddUrl(opts[0][2])}"><figcaption>Dear Diary</figcaption></figure>` : '<figure class="noimg"><span>No picture in the mod</span><figcaption>Dear Diary</figcaption></figure>'}${std ? `<figure><img class="ddimg" alt="Standard: ${esc(name)}" loading="lazy" src="${ddUrl(std)}"><figcaption>Standard</figcaption></figure>` : ''}</div>
+<div class="wb"><h4>${esc(name)}</h4><p>${esc(what)}</p>${clash ? `<p class="ddnote" data-clash="${esc(clash)}"><b>Our mod:</b> <span></span></p>` : ''}${needs ? `<p class="ddnote need"><b>Needs:</b> ${esc(needs)}</p>` : ''}
+<div class="row ddopts">${opts.map(([k, l, img]) => `<button class="btn pass" data-pick="${k}" data-img="${img}" aria-pressed="false">${esc(l)}</button>`).join('')}<button class="btn skip" data-pick="keep" aria-pressed="false">Keep as it is</button><span class="saved"></span></div>
+<textarea rows="1" placeholder="Anything about this one (optional)" aria-label="Note on ${esc(name)}"></textarea></div></article>`).join('')}</div>
+<div class="status-line" id="ddsum"></div>
+<textarea rows="2" id="ddnote" placeholder="Anything about Dear Diary as a whole (optional)" aria-label="Note on Dear Diary Dark Mode" style="margin-top:12px"></textarea><span class="saved" id="ddsaved"></span>`;
+  box.onclick = async e => {
+    const f = e.target.closest('#ddfil .chip'); if (f) { ddFilter = f.dataset.g; $$('#ddfil .chip').forEach(c => c.setAttribute('aria-pressed', String(c === f))); paintDiary(); return; }
+    const im = e.target.closest('img.ddimg'); if (im) { const z = $('#uzoom .zin'); z.innerHTML = ''; const big = document.createElement('img'); big.src = im.src; big.alt = im.alt; big.className = 'ddbig'; z.appendChild(big); $('#uzoom').hidden = false; return; }
+    const b = e.target.closest('button[data-pick]'); if (!b) return; const card = b.closest('.ddcard'), prev = DB.get('dddm', card.dataset.id) || {};
+    await saveTo('dddm', card.dataset.id, { pick: prev.pick === b.dataset.pick ? '' : b.dataset.pick, note: $('textarea', card).value.slice(0, 2000) }, $('.saved', card)); paintDiary();
+  };
+  box.onchange = async e => {
+    if (e.target.id === 'ddnote') { await saveTo('dddm', '_all', { pick: '', note: e.target.value.slice(0, 2000) }, $('#ddsaved')); return; }
+    if (e.target.tagName !== 'TEXTAREA') return; const card = e.target.closest('.ddcard'), prev = DB.get('dddm', card.dataset.id) || {};
+    await saveTo('dddm', card.dataset.id, { pick: prev.pick || '', note: e.target.value.slice(0, 2000) }, $('.saved', card));
+  };
+}
+function paintDiary() {
+  const box = $('#ubody'); if (!box || uTab !== 'diary') return;
+  let dd = 0, keep = 0;
+  $$('.ddcard', box).forEach(card => {
+    const p = DB.get('dddm', card.dataset.id) || {};
+    card.hidden = ddFilter !== 'all' && card.dataset.g !== ddFilter;
+    $$('button[data-pick]', card).forEach(b => b.setAttribute('aria-pressed', String(p.pick === b.dataset.pick)));
+    const on = $(`button[data-pick="${p.pick}"]`, card), img = on && on.dataset.img, first = $('img[data-dimg]', card);
+    if (first && img && ddUrl(img) && first.getAttribute('src') !== ddUrl(img)) first.src = ddUrl(img);   // (the picked version's own picture)
+    if (p.pick === 'keep') keep++; else if (p.pick) dd++;
+    card.dataset.picked = String(!!p.pick && p.pick !== 'keep');
+    const cl = $('[data-clash]', card); if (cl) $('span', cl).textContent = ddClash(cl.dataset.clash);
+    const ta = $('textarea', card); if (ta && document.activeElement !== ta) ta.value = p.note || '';
+  });
+  $('#ddsum').textContent = `${DD_SCREENS.length} choices: ${dd} Dear Diary, ${keep} kept as they are, ${DD_SCREENS.length - dd - keep} not picked yet (stay as they are).`;
+  const n = $('#ddnote'); if (n && document.activeElement !== n) n.value = (DB.get('dddm', '_all') || {}).note || '';
 }
 
 // ================================================================ HISTORY: every build, installed or not, and your marks on it
@@ -1628,8 +1731,9 @@ DB.watch('armourlook', () => { if (drawn.weapons && wTab === 'armour') paintArmo
 DB.watch('wonders', () => { if (drawn.weapons && wTab === 'wonders') paintWonders(); });
 DB.watch('relics', () => { if (drawn.weapons && wTab === 'relics') paintRelics(); });
 DB.watch('abil', () => { if (drawn.weapons && wTab === 'classes' && curCls) paintAbil(D.classes.find(c => c.id === curCls)); });
-DB.watch('uicursor', () => { if (drawn.ui && uTab === 'cursor') paintCursor(); });
+DB.watch('uicursor', () => { if (drawn.ui && uTab === 'cursor') paintCursor(); if (drawn.ui && uTab === 'diary') paintDiary(); });
+DB.watch('dddm', () => { if (drawn.ui && uTab === 'diary') paintDiary(); });
 DB.watch('uidir', () => { if (drawn.ui) paintUI(false); });
-DB.watch('uiscreens', () => { if (drawn.ui && uTab === 'screens') paintUI(false); });
+DB.watch('uiscreens', () => { if (drawn.ui && (uTab === 'screens' || uTab === 'diary')) paintUI(false); });
 paintBadge();
 route();
