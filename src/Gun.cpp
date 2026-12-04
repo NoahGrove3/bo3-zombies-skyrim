@@ -573,6 +573,19 @@ namespace coa
 		}
 
 
+		// (Dec 4, the play-test: the trial rings, seals and souls unseen - ringdiag: every shape loaded and lit, but the model's root
+		// hung from nothing) a placed model of ours whose 3D the game left out of the scene is hung under its cell's node (or the
+		// world's), where it's drawn
+		void EnsureAttached(RE::TESObjectREFR* a_ref, RE::NiAVObject* a_o)
+		{
+			if (!a_ref || !a_o || a_o->parent) return;
+			RE::NiNode* host = nullptr;
+			if (auto* c = a_ref->GetParentCell(); c && c->GetRuntimeData().loadedData && c->GetRuntimeData().loadedData->cell3D) host = c->GetRuntimeData().loadedData->cell3D.get();
+			if (!host) if (auto* tes = RE::TES::GetSingleton()) host = tes->objRoot;
+			if (!host) return;
+			host->AttachChild(a_o, true);
+			if (static int said = 0; said++ < 12) logger::info("worldfx: '{}' hung in the scene (the game had left it out)", a_o->name.c_str());
+		}
 		// ================================================================ the effects map
 		// (Noah: "I want the effects for all the weapons and their attacks/abilities to be compiled of Skyrim mods from nexus or
 		// base Skyrim stuff ... Don't make your stuff from scratch it's higher quality from the mods") every one of our effect
@@ -1402,6 +1415,7 @@ namespace coa
 					if (!r) continue;
 					r->SetPosition(at);
 					if (auto* o = r->Get3D()) {
+						EnsureAttached(r.get(), o);
 						if (!pc.drawn) {
 							pc.drawn = drawn = true;
 							TintTree(o, pc.part);
@@ -3361,6 +3375,7 @@ namespace coa
 			if (!r) return;
 			r->SetPosition(a_at);
 			if (auto* o = r->Get3D()) {
+				EnsureAttached(r.get(), o);
 				o->GetFlags().set(RE::NiAVObject::Flag::kAlwaysDraw, RE::NiAVObject::Flag::kIgnoreFade);
 				if (auto* fn = o->AsFadeNode()) fn->GetRuntimeData().currentFade = 1.0f;
 				o->local.translate = a_at;
@@ -3386,6 +3401,7 @@ namespace coa
 			const RE::NiPoint3 X = Y.Cross(Z);
 			r->SetPosition(a_at);
 			if (auto* o = r->Get3D()) {
+				EnsureAttached(r.get(), o);
 				o->GetFlags().set(RE::NiAVObject::Flag::kAlwaysDraw, RE::NiAVObject::Flag::kIgnoreFade);
 				if (auto* fn = o->AsFadeNode()) fn->GetRuntimeData().currentFade = 1.0f;
 				RE::NiMatrix3 M;
