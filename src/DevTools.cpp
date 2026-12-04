@@ -14,6 +14,7 @@
 //                 frames are made into a video outside the game (Noah: recordings of the tests to review)
 //   hour <h>      set Skyrim's clock to hour h (0-24)
 //   state         write round, points, gun and player position to the log
+//   kit <cls> <tier>   that class's whole kit at a tier, its weapon drawn (play-tests)
 namespace coa
 {
 	static std::vector<RE::SpellItem*>& DevAddedSpells() { static std::vector<RE::SpellItem*> v; return v; }   // (arequip: the spells it taught, for arclean)
@@ -750,6 +751,23 @@ namespace coa
 					logger::info("dev: camget {:.0f} {:.0f} {:.0f} yaw {:.1f} pitch {:.1f} | player {:.0f} {:.0f} {:.0f} | cell {}", t.x, t.y, t.z, yaw, pitch,
 						player ? player->GetPositionX() : 0.f, player ? player->GetPositionY() : 0.f, player ? player->GetPositionZ() : 0.f,
 						player && player->GetParentCell() ? player->GetParentCell()->GetFormEditorID() : "");
+				}
+			} else if (cmd == "kit" && player) {  // kit <class 0-3> <tier 0-13>: (the Dec 3 play-test) that class, its whole kit at that tier,
+				// its weapon in your right hand and drawn - as the Tester's Kit page does, from the test channel
+				int c = -1, t = 0;
+				in >> c >> t;
+				if (c >= 0 && c <= 3) {
+					if (Classes::Get() != c) Classes::Choose(c);
+					Kit::DevGiveClass(c, t);
+					const RE::FormID want = Classes::ClassWeapon(c) ? Classes::ClassWeapon(c)->GetFormID() : 0;
+					Tasks::Later(0.5f, [want] {
+						auto* p = RE::PlayerCharacter::GetSingleton();
+						auto* w = want ? RE::TESForm::LookupByID<RE::TESObjectWEAP>(want) : nullptr;
+						if (!p || !w) return;
+						if (auto* em = RE::ActorEquipManager::GetSingleton()) em->EquipObject(p, w, nullptr, 1, RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F42), false, true, false, true);
+						Tasks::Later(0.6f, [] { if (auto* p2 = RE::PlayerCharacter::GetSingleton(); p2 && !p2->AsActorState()->IsWeaponDrawn()) p2->DrawWeaponMagicHands(true); });
+					});
+					logger::info("dev: kit - class {} at tier {}", c, t);
 				}
 			} else if (cmd == "class") {  // class <0-3>: that class chosen now (no cost)
 				int c = -1;
