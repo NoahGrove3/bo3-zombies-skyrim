@@ -325,7 +325,7 @@ def build(el, models):
     v, f = tube(70, 96, 0, H * .7, 20, 10, 4.0, 520, lambda k: min(1.0, k / .04) * max(0.0, 1 - k) ** .8)
     shape(rows, models, f'mv_pillar_{el}', 'motes', t['motes'], v, f, 2.0, 'vscroll=-0.6 uscroll=3.5')
     ringa = lambda k: math.sin(math.pi * k) ** 1.6
-    v, f = annulus(30, 300, 4, 48, 8, 4.0, ringa, 1.0); shape(rows, models, f'mv_pillar_{el}', 'ring', t['churn'], v, f, 1.5, 'uscroll=3.2')
+    v, f = annulus(30, 220, 4, 48, 8, 4.0, ringa, 1.0); shape(rows, models, f'mv_pillar_{el}', 'ring', t['churn'], v, f, 0.9, 'uscroll=3.2')   # (Dec 4, in the game: the ring read as a sheet of streaks over the ground - smaller, softer)
     v, f = quad_billboard(320)
     v = [(x, y, z, u, w, a, nx, ny, nz) for x, y, z, u, w, a, nx, ny, nz in v]
     shape(rows, models, f'mv_pillar_{el}', 'foot', t['flare'], v, f, 1.6, 'billboard=1 at=0,0,70', meta=dict(at=[0, 0, 70]))

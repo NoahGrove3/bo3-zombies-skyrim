@@ -3068,7 +3068,17 @@ namespace coa
 		// (Noah: the heavy attacks redone) one of the heavy attacks' shapes of light set on the ground (tools/ringfx.py,
 		// tools/heavyfx.py): grown from s0 to s1 over its first `grow` seconds (fast, then settling), held, its light dying from
 		// `fadeFrom` to the end of its life - a shockwave ring is grown its whole life and fades as it goes
-		struct GrowFx { WorldFx fx; RE::NiPoint3 at; float yaw, s0, s1, grow, life, fadeFrom, t = 0; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; };
+		// (Dec 4, the play-test: the moves' 3D effects never showed - "most of them are invisible" - a model of ours made only of effect
+		// shapes, placed as a reference, the game never drew; hung on the cell's own scene it draws) our own models hang on the scene
+		// (own), each with its own copy of its materials so two of them fade apart; Skyrim's and the effects map's stand-ins stay placed
+		struct GrowFx { WorldFx fx; Spellcraft::Fx own; RE::NiPoint3 at; float yaw, s0, s1, grow, life, fadeFrom, t = 0; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; };
+		RE::NiNode* SceneFor(const RE::NiPoint3&)
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			auto* cell = p ? p->GetParentCell() : nullptr;
+			if (cell && cell->GetRuntimeData().loadedData && cell->GetRuntimeData().loadedData->cell3D) return cell->GetRuntimeData().loadedData->cell3D.get();
+			return Spellcraft::WorldRoot();
+		}
 		std::vector<GrowFx> g_grows;
 		void Grow(const std::string& a_model, const RE::NiPoint3& a_at, float a_yaw, float a_s0, float a_s1, float a_grow, float a_life, float a_fadeFrom)
 		{
@@ -3077,8 +3087,31 @@ namespace coa
 		void GrowEx(const std::string& a_model, const RE::NiPoint3& a_at, float a_yaw, float a_s0, float a_s1, float a_grow, float a_life, float a_fadeFrom, bool a_ground)
 		{
 			if (g_grows.size() > 160) return;   // (each ability's own effect is a few of these at once)
-			GrowFx r{ WorldFx(a_model), a_at, a_yaw, a_s0, a_s1, std::max(0.01f, a_grow), std::max(0.1f, a_life), std::clamp(a_fadeFrom, 0.0f, a_life) };
+			const auto parts = FxParts(a_model);
+			const bool ours = parts.size() == 1 && !parts.front().none && parts.front().blast < 0 && FxKey(parts.front().model) == FxKey(a_model);
+			GrowFx r{ ours ? WorldFx{} : WorldFx(a_model), {}, a_at, a_yaw, a_s0, a_s1, std::max(0.01f, a_grow), std::max(0.1f, a_life), std::clamp(a_fadeFrom, 0.0f, a_life) };
 			if (float land = 0; a_ground && RE::TES::GetSingleton()->GetLandHeight(r.at, land) && std::abs(land - r.at.z) < 200.0f) r.at.z = land + 2.0f;
+			if (ours) {
+				r.own = Spellcraft::Fx{ Spellcraft::LoadPath(a_model) };
+				if (!r.own.obj) return;
+				r.own.Attach(SceneFor(r.at));
+				if (!r.own.obj->parent) return;
+				RE::BSVisit::TraverseScenegraphGeometries(r.own.obj.get(), [&](RE::BSGeometry* g) {   // (its own materials)
+					auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+					auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
+					if (!m) return RE::BSVisit::BSVisitControl::kContinue;
+					if (auto* nm = static_cast<RE::BSEffectShaderMaterial*>(m->Create())) {
+						nm->CopyMembers(m);
+						ep->SetMaterial(nm, true);
+						nm->~BSEffectShaderMaterial();
+						RE::free(nm);
+					}
+					return RE::BSVisit::BSVisitControl::kContinue;
+				});
+				if (static int said = 0; said++ < 20) logger::info("grow: {} hung on the scene at ({:.0f},{:.0f},{:.0f})", a_model, r.at.x, r.at.y, r.at.z);
+				g_grows.push_back(std::move(r));
+				return;
+			}
 			if (r.fx.ok) g_grows.push_back(std::move(r));
 		}
 		void Ring(const char* a_colour, const RE::NiPoint3& a_at, float a_r0, float a_r1, float a_life)
@@ -3093,17 +3126,24 @@ namespace coa
 				const float light = r.t <= r.fadeFrom ? 1.0f : std::max(0.0f, 1.0f - (r.t - r.fadeFrom) / std::max(0.01f, r.life - r.fadeFrom));
 				RE::NiMatrix3 turn;
 				turn.SetEulerAnglesXYZ(0, 0, -r.yaw);
-				r.fx.Place(r.at, turn, r.s0 + (r.s1 - r.s0) * e);
-				r.fx.Each([&](RE::NiAVObject* o3) { RE::BSVisit::TraverseScenegraphGeometries(o3, [&](RE::BSGeometry* geo) {
+				auto fade = [&](RE::NiAVObject* o3) { RE::BSVisit::TraverseScenegraphGeometries(o3, [&](RE::BSGeometry* geo) {
 					if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(geo->GetGeometryRuntimeData().shaderProperty.get()))
 						if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
 							auto [it, fresh] = r.base.try_emplace(m, m->baseColorScale);
 							m->baseColorScale = it->second * light;
 						}
 					return RE::BSVisit::BSVisitControl::kContinue;
-				}); });
+				}); };
+				if (r.own.obj) {
+					if (!r.own.obj->parent) { r.t = r.life + 1.0f; continue; }   // (its cell let go of it)
+					r.own.Place(r.at, turn, r.s0 + (r.s1 - r.s0) * e);
+					fade(r.own.obj.get());
+					continue;
+				}
+				r.fx.Place(r.at, turn, r.s0 + (r.s1 - r.s0) * e);
+				r.fx.Each(fade);
 			}
-			for (auto& r : g_grows) if (r.t > r.life) r.fx.Detach();
+			for (auto& r : g_grows) if (r.t > r.life) r.fx.Detach(), r.own.Detach();
 			std::erase_if(g_grows, [](const GrowFx& r) { return r.t > r.life; });
 		}
 		// (Noah, 2026-11-25, the Jailor's Keyhammer's heavy: "Chains actually grabbing nearby enemies and grouping them closer
@@ -3740,7 +3780,7 @@ namespace coa
 			g_chains.clear();
 			g_arcs.clear(), g_dots.clear(), g_shrink.clear(), g_blasts.clear(), g_wells.clear(), g_vflash.clear(), g_pfire.clear(), (void)std::for_each(g_eb.begin(), g_eb.end(), [](EBurst& b) { b.fx.Detach(); }), g_eb.clear(), (void)std::for_each(g_lobs.begin(), g_lobs.end(), [](Lobbed& l) { l.fx.Detach(); }), g_lobs.clear();
 			for (auto& l : g_slashes) l.fx.Detach();
-			for (auto& r : g_grows) r.fx.Detach();
+			for (auto& r : g_grows) r.fx.Detach(), r.own.Detach();
 			for (auto& c : g_cyclones) c.fx.Detach();
 			g_slashes.clear(), g_grows.clear(), g_cyclones.clear();
 			g_zones.clear(), g_frozenUntil.clear();
