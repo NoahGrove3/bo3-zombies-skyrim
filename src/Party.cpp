@@ -456,8 +456,11 @@ namespace coa::Party
 			auto* pl = RE::PlayerCharacter::GetSingleton();
 			auto* sl = RE::BGSSaveLoadManager::GetSingleton();
 			auto* ui = RE::UI::GetSingleton();
-			if (!pl || !sl || pl->IsDead() || g_wipeLoading || (ui && ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME))) {
-				logger::info("party save: skipped ({})", a_what);
+			// (Dec 4, the play-test: a class switched at night - Skyrim's "You cannot save right now" on screen) none while the night holds
+			// saving shut: the next checkpoint (dawn) keeps it
+			std::string why;
+			if (!pl || !sl || pl->IsDead() || g_wipeLoading || (ui && ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME)) || (!Director::MayRest(why) && why.rfind("The dead", 0) == 0)) {
+				logger::info("party save: skipped ({}{})", a_what, why.empty() ? "" : " - " + why);
 				return;
 			}
 			const std::string name = fmt::format("CurseOfAlduin - {} - Checkpoint - {:08X}", pl->GetName(), sl->currentCharacterID);

@@ -7346,6 +7346,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					// foe - the night's undead, or anything out to hurt you - has nothing to do: Skyrim leaves its words empty there, and
 					// Dear Diary's button and line stood alone. No prompt on them either (a body, once dead, gets ours: quick loot)
 					if (auto* act = ref ? ref->As<RE::Actor>() : nullptr; act && !act->IsDead() && Director::IsFoe(act)) onNothing = true;
+					// (Dec 4, the play-test: "E Search - Ash Pile" over the ashes of one of the dead the fire killed) an ash or ice pile: ours
+					// shows (quick loot) when there is anything in it - an empty one, as all the night's dead are, gets no prompt
+					if (auto* base = ref ? ref->GetBaseObject() : nullptr; base && base->Is(RE::FormType::Activator) && nm && *nm) {
+						std::string n = nm;
+						std::transform(n.begin(), n.end(), n.begin(), ::tolower);
+						if (n.find("ash pile") != std::string::npos || n.find("ice pile") != std::string::npos || n.find("ectoplasm") != std::string::npos) onNothing = true;
+					}
 				}
 				const bool hideRoll = s.orbAim || s.ownAim || s.lootOn || onNothing;
 				if (static int lastAim = -1; true) {  // (every frame: Skyrim keeps fading its own back in)
