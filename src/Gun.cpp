@@ -4358,7 +4358,18 @@ namespace coa
 			RedColumn c{ WorldFx("CurseOfAlduin\\fx\\red_beam.nif"), a_at };
 			if (!c.fx.ok) { if (static int n = 0; n++ < 4) logger::warn("redbeam: red_beam.nif has no look"); return; }
 			g_redCols.push_back(std::move(c));
-			Audio::AtPoint(gen::Sound::sx_beam_descend, a_at, 0.0f, 0.8f);   // (his Sounds tab: the dead come down a red beam)
+			// (Noah, Dec 3: "I want to change the enemy spawn sound effect to something more subtle" - his pick: the same sound, subtle) it
+			// was heard at full in your ears from every beam, wherever it fell, stacking as a wave came down: now from where the beam lands
+			// - soft nearby, fading to nothing by 40 m - and never two at once (one a second and a half at most)
+			if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+				static auto lastBeam = std::chrono::steady_clock::now() - std::chrono::seconds(10);
+				const float d = pl->GetPosition().GetDistance(a_at);
+				const float v = 0.35f * std::clamp(1.0f - (d - 400.0f) / 2400.0f, 0.0f, 1.0f);
+				if (v > 0.04f && std::chrono::steady_clock::now() - lastBeam > std::chrono::milliseconds(1500)) {
+					lastBeam = std::chrono::steady_clock::now();
+					Audio::Mine(gen::Sound::sx_beam_descend, a_at, v / std::clamp(1.0f - (d - 350.0f) / 2400.0f, 0.25f, 1.0f));   // (Mine's own fall-off undone: ours instead)
+				}
+			}
 			if (static int n = 0; n++ < 12) logger::info("redbeam: the red light comes down at ({:.0f},{:.0f},{:.0f})", a_at.x, a_at.y, a_at.z);
 		}
 		void TickRedColumns(float a_delta)
