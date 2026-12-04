@@ -15,6 +15,7 @@
 //   hour <h>      set Skyrim's clock to hour h (0-24)
 //   state         write round, points, gun and player position to the log
 //   kit <cls> <tier>   that class's whole kit at a tier, its weapon drawn (play-tests)
+//   baked <name> [k] [ahead]   a baked effect before you; face: turn to the nearest of the dead; move <light|heavy|block>: the class move now
 namespace coa
 {
 	static std::vector<RE::SpellItem*>& DevAddedSpells() { static std::vector<RE::SpellItem*> v; return v; }   // (arequip: the spells it taught, for arclean)
@@ -769,6 +770,36 @@ namespace coa
 					});
 					logger::info("dev: kit - class {} at tier {}", c, t);
 				}
+			} else if (cmd == "baked" && player) {  // baked <name> [k] [ahead]: one of the workshop's baked effects played before you
+				std::string name;
+				float k = Gun::kBakedScale, ahead = 260.0f;
+				in >> name >> k >> ahead;
+				const float yaw = player->GetAngleZ();
+				const RE::NiPoint3 at = player->GetPosition() + RE::NiPoint3{ std::sin(yaw) * ahead, std::cos(yaw) * ahead, 0.0f };
+				const bool ok = Gun::BakedAt(name, at, k > 0.0f ? k : Gun::kBakedScale);
+				logger::info("dev: baked {} x{:.2f} at ({:.0f},{:.0f},{:.0f}) - {}", name, k, at.x, at.y, at.z, ok ? "queued" : "unknown");
+			} else if (cmd == "face" && player) {  // face: turn to the nearest of the dead (play-tests)
+				RE::Actor* best = nullptr;
+				float bd = 1e9f;
+				for (auto* f : Gun::FoesNearest(player->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 3000.0f, 1)) if (f->GetPosition().GetDistance(player->GetPosition()) < bd) bd = f->GetPosition().GetDistance(player->GetPosition()), best = f;
+				if (best) {
+					const RE::NiPoint3 d = best->GetPosition() - player->GetPosition();
+					player->SetAngle({ 0.0f, 0.0f, std::atan2(d.x, d.y) });
+					if (auto* cam = RE::PlayerCamera::GetSingleton(); cam && cam->currentState) {
+						if (auto* tps = cam->currentState.get(); tps && tps->id == RE::CameraState::kThirdPerson) static_cast<RE::ThirdPersonState*>(tps)->freeRotation.x = 0.0f;
+					}
+				}
+				logger::info("dev: face {} ({:.0f} away)", best ? best->GetName() : "nothing", best ? bd : 0.0f);
+			} else if (cmd == "move" && player) {  // move <light|heavy|block>: the class weapon's move fired now, as a hit on the nearest of the dead would
+				std::string which;
+				in >> which;
+				auto* w = player->GetEquippedObject(false);
+				auto  foesNear = Gun::FoesNearest(player->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 1200.0f, 1);
+				if (which == "light" && w && !foesNear.empty()) Classes::NoteHit(foesNear[0], w->GetFormID(), false);
+				else if (which == "heavy" && w && !foesNear.empty()) Classes::NoteHit(foesNear[0], w->GetFormID(), true);
+				if (which == "light" || which == "heavy") Classes::MaceSwing(which == "heavy");
+				else if (which == "block" && !foesNear.empty()) Classes::WeaponBlock(foesNear[0]);
+				logger::info("dev: move {} with {} on {}", which, w ? w->GetName() : "nothing", foesNear.empty() ? "nothing" : foesNear[0]->GetName());
 			} else if (cmd == "class") {  // class <0-3>: that class chosen now (no cost)
 				int c = -1;
 				in >> c;

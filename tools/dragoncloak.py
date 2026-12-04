@@ -23,13 +23,13 @@ TEX = 'CurseOfAlduin\\fx\\cloak_embers.dds'
 WORK = ROOT / 'build' / 'dragoncloak'
 TOOLS = pathlib.Path('/home/claude/tools')
 TW, TH = 256, 512          # one tile of the ember band (it repeats round each ring)
-DOTS = 26                  # embers in a tile
+DOTS = 22                  # embers in a tile
 SEG = 24                   # sides of each ring
 Z0, Z1 = 2.0, 168.0        # the band's foot and top (the head is at ~128)
 # (radius, tiles round, scroll seconds for one tile's height): three rings at their own speeds - the preview's embers rise
 # 38 of its units a second (about 34 of the game's), each ring a little faster or slower
 RINGS = ((30.0, 2, 5.5), (36.0, 2, 6.6), (42.0, 3, 5.2))
-FLICKER = 10               # the old flipbook embers kept among them
+FLICKER = 0                # (Dec 3 play-test: the flipbook embers read as long streaks beside the preview's round sparks - none)
 
 
 def ember_tile():
@@ -40,7 +40,7 @@ def ember_tile():
     hot, warm = np.array([1.0, 0.82, 0.48]), np.array([1.0, 0.54, 0.24])   # (#ffd27a, #ff8a3c: the preview's two)
     for _ in range(DOTS):
         cx, cy = rnd.uniform(0, TW), rnd.uniform(0, TH)
-        r = rnd.uniform(3.0, 5.5)
+        r = rnd.uniform(1.8, 3.2)
         col = hot if rnd.random() < 0.45 else warm
         k = rnd.uniform(0.7, 1.0)
         for ox in (-TW, 0, TW):          # (drawn across the edges too, so the tile wraps)
@@ -82,7 +82,7 @@ def main():
     rows = [f'out {OUT}']
     levels = [Z0, 22.0, 50.0, 85.0, 120.0, 148.0, Z1]
     for n, (R, tiles, period) in enumerate(RINGS):
-        rows.append(f'shape ring{n} tex={TEX} color=1,1,1,1 scale=1.6 blend=add vscroll={period:.2f}')
+        rows.append(f'shape ring{n} tex={TEX} color=1,1,1,1 scale=0.6 blend=add vscroll={period:.2f}')
         rnd = random.Random(31 + n)
         u0 = rnd.random()   # (each ring's sparks set off from their own place)
         for i in range(SEG + 1):
