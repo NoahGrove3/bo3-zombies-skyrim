@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "c202d2e",
+  "sha": "adbaca6",
   "date": "2026-12-03",
-  "label": "Dear Diary's cursor everywhere; its screens in proportion; the moves' 3D effects drawn; no lone E prompt",
-  "extra": "The game's DLL changed (old in Data\\_to_delete\\before_c202d2e) with the 7 pillar effects; cursor_diary.png made from your Dear Diary cursor; Widescreen Scale Removed copied back into SKSE\\Plugins (its originals still in _to_delete\\misc)."
+  "label": "The 60 FPS lock off; the no-spell rapier's smooth white glow; no \"incompatible\" box through SKSE",
+  "extra": "The game's DLL and .asi changed (old in Data\\_to_delete\\before_adbaca6) with the 10 no-spell rapier looks. Seen in game at 12:05: 118 FPS in the main menu, 77-79 at Riverwood by day; the rapier's white glow even, no clumps; the moves' 3D fire pillar drawn."
  },
  "systems": [
   {
@@ -4325,6 +4325,11 @@
  ],
  "builds": [
   {
+   "sha": "249c4f5",
+   "when": "2026-12-04 12:09",
+   "what": "The no-spell rapier's smooth glow brighter (it vanished by day with nothing else on the blade): the skin x2.2, its rim x3 - seen in game: an even white glow along the blade, no clumps"
+  },
+  {
    "sha": "02b81bd",
    "when": "2026-12-04 11:43",
    "what": "The white shards: the Spellsword's no-spell look (white, o1) - its strips, motes and glow volume made glitchy white clumps along the rapier. Noah's pick: a smooth white glow - the steel's own skin of light alone, slow, rim-lit; the workshop's preview the same"
@@ -5236,7 +5241,8 @@
   "da99c15": "2026-12-03 19:55",
   "297fa46": "2026-12-03 21:40",
   "d3e6cd4": "2026-12-03 23:17",
-  "c202d2e": "2026-12-04 01:15"
+  "c202d2e": "2026-12-04 01:15",
+  "adbaca6": "2026-12-04 12:01"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -23391,7 +23397,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "02b81bd",
+ "checked": "249c4f5",
  "tablooks": {
   "fushammer": [
    {

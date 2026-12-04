@@ -2626,6 +2626,13 @@ LATEST = dict(build=NB42, when='Dec 4, midday', title='The 60 FPS found; the whi
     'Widescreen Scale Removed kept (your answer).',
 ] + LATEST['changes'][:5])
 
+INSTALLED['sha'] = 'adbaca6'
+SYSTEMS_CHECKED = '249c4f5'
+INSTALLED['label'] = 'The 60 FPS lock off; the no-spell rapier\'s smooth white glow; no "incompatible" box through SKSE'
+INSTALLED['extra'] = 'The game\'s DLL and .asi changed (old in Data\\_to_delete\\before_adbaca6) with the 10 no-spell rapier looks. Seen in game at 12:05: 118 FPS in the main menu, 77-79 at Riverwood by day; the rapier\'s white glow even, no clumps; the moves\' 3D fire pillar drawn.'
+INSTALLS['adbaca6'] = '2026-12-04 12:01'
+for _i in ('pt_fps', 'cw_ssnone_smooth', 'st_asiboth'): U(_i, st='ready')
+
 def main():
     class_looks()
     wonder_looks()
