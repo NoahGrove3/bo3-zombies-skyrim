@@ -2570,6 +2570,13 @@ LATEST = dict(build=NB40, when='Dec 3, late night', title='Dear Diary on your sc
     'The class moves\' hits, pillars and novas as our own 3D effects, matched to the previews.',
 ] + LATEST['changes'])
 
+INSTALLED['sha'] = NB40
+INSTALLED['label'] = 'Dear Diary on your screens; the class moves\' hits, pillars and novas in 3D; the cloak toned down; Skyrim\'s VSync line off'
+INSTALLED['extra'] = 'The game\'s DLL changed (old in Data\\_to_delete\\before_d3e6cd4), the cloak (old in before_5587c75), 71 new 3D effects (Meshes and Textures\\CurseOfAlduin\\mv), Dear Diary\'s 336 files (yours they replaced in before_dddm).'
+INSTALLS[NB40] = '2026-12-03 23:17'
+for _i in ('ui_dddm', 'lt_cloak', 'pt_fps'): U(_i, st='ready')
+U('lt_cloak', how='Wear the cloak at night in third person, standing and walking.', look='Small soft warm sparks rising round you, no streaks; warm light on the ground.')
+
 def main():
     class_looks()
     wonder_looks()

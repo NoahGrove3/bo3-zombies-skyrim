@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "297fa46",
+  "sha": "d3e6cd4",
   "date": "2026-12-03",
-  "label": "Polish, part 1: the Elder Wand textured and aiming (homing), the Dragonborn Cloak as its preview, the Spellsword armour on men, keyboard and mouse, the map and journal, the crosshair",
-  "extra": "The game's DLL, the plugin, the wand, the Soulcaller's Staff, the cloak and the Spellsword armour changed (the old ones in Data\\_to_delete\\before_297fa46)."
+  "label": "Dear Diary on your screens; the class moves' hits, pillars and novas in 3D; the cloak toned down; Skyrim's VSync line off",
+  "extra": "The game's DLL changed (old in Data\\_to_delete\\before_d3e6cd4), the cloak (old in before_5587c75), 71 new 3D effects (Meshes and Textures\\CurseOfAlduin\\mv), Dear Diary's 336 files (yours they replaced in before_dddm)."
  },
  "systems": [
   {
@@ -1982,10 +1982,10 @@
    "id": "lt_cloak",
    "sys": "world",
    "t": "The Dragonborn Cloak, as its preview",
-   "st": "built",
+   "st": "ready",
    "what": "Rebuilt to its preview in 297fa46: small warm embers on three thin rings round you, rising from your feet past your head and fading in and out. On the play-test in your game (Dec 3, 21:50) its sparks were too big and bright and a few flickering embers read as long streaks - your OK to tone it down: smaller, softer sparks (22 to a band, not 40), the streaks gone. In d2ed433, not on your PC yet.",
    "how": "Wear the cloak at night in third person, standing and walking.",
-   "look": "Embers rising all round you from the ground to above your head, like the Lights tab's preview; warm flickering light on the ground.",
+   "look": "Small soft warm sparks rising round you, no streaks; warm light on the ground.",
    "note": "\"the Dragonborn cloak does not look how it does in the preview on the workshop\"",
    "since": "d2ed433"
   },
@@ -2653,7 +2653,7 @@
    "id": "pt_fps",
    "sys": "world",
    "t": "Frame rate unlimited in play, 120 in the menus",
-   "st": "built",
+   "st": "ready",
    "what": "Still 58 on the play-test of 297fa46 (Dec 3), now on the laptop screen (2560x1600, 240 Hz, the RTX 5070 Laptop GPU), not in exclusive full screen. The NVIDIA App leaves VSync to the game, and its Max Frame Rate is off. What holds it at 60: Skyrim's own VSync line in SkyrimPrefs.ini (iVSyncPresentInterval=1), which our VSync setting being off did not undo. Your OK: at launch, while our VSync is off, the game sets that line to 0 itself (and the running game reads it). In d2ed433, not on your PC yet.",
    "how": "Play for a few minutes with the frame counter on (or tell me and I read the log).",
    "look": "Over 60 FPS (up to our cap of 165) where the game can run it.",
@@ -3049,7 +3049,7 @@
    "id": "ui_dddm",
    "sys": "hud",
    "t": "Dear Diary Dark Mode, screen by screen",
-   "st": "built",
+   "st": "ready",
    "what": "Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map's frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim's menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD's look (its HUD carries SkyHUD's own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod's own. Kept of yours: your TrueHUD settings (Dear Diary's would have wiped your enemy bars' and could turn TrueHUD's own player bars on) and your SkyUI settings (Dear Diary's item card offsets added to them); SkyHUD's dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary's inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4).",
    "how": "Open each: the journal (Esc), the inventory, magic, Tab, skills, the map, favourites (Q), a book, a lock, a shop, a trainer, someone to talk to, a message box, the mod settings; look at a door, a body and the altar; sneak.",
    "look": "Dear Diary's dark paper on each, its glowing cursor; our HUD, quick loot, altar and main menu as before; nothing doubled.",
@@ -5174,7 +5174,8 @@
   "adccc8a": "2026-12-03 18:55",
   "4efe1a5": "2026-12-03 19:25",
   "da99c15": "2026-12-03 19:55",
-  "297fa46": "2026-12-03 21:40"
+  "297fa46": "2026-12-03 21:40",
+  "d3e6cd4": "2026-12-03 23:17"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
