@@ -1329,7 +1329,10 @@ namespace coa
 			}
 			// (a second Skyrim left running in the background read the same file and took half the commands) only the
 			// game in front answers
-			if (DWORD pid = 0; ::GetWindowThreadProcessId(::GetForegroundWindow(), &pid), pid != ::GetCurrentProcessId()) {
+			// (Dec 4, the play-test: overlays - the NVIDIA and Xbox ones, a Notepad window - took the front from the only Skyrim running and
+			// every command waited) the first Skyrim started answers in the background too; a second one only when in front
+			static const bool firstGame = [] { ::CreateMutexW(nullptr, FALSE, L"Local\\CurseOfAlduin.DevChannel"); return ::GetLastError() != ERROR_ALREADY_EXISTS; }();
+			if (DWORD pid = 0; !firstGame && (::GetWindowThreadProcessId(::GetForegroundWindow(), &pid), pid != ::GetCurrentProcessId())) {
 				if (static int told = 0; told++ % 200 == 0) logger::info("dev: a command waits - this game isn't the window in front (pid {})", ::GetCurrentProcessId());
 				return;
 			}
