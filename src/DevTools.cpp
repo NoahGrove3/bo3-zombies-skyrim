@@ -472,7 +472,15 @@ namespace coa
 						player->SetPosition(at, true);
 						player->SetAngle({ 0.0f, 0.0f, a + RE::NI_PI });
 					}
-					logger::info("dev: moved before the {} ({})", town, best ? fmt::format("{:08X}", best->GetFormID()) : "none");
+					// (not placed yet - an altar is set down once its town's cells are near: walked to its spot instead)
+					if (RE::NiPoint3 st; !best && town == "altar") {
+						int near = -1;
+						float nd = 1e12f;
+						for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t)
+							if (Shops::StationTarget(t, st) && st.GetDistance(player->GetPosition()) < nd) nd = st.GetDistance(player->GetPosition()), near = t;
+						if (near >= 0 && Shops::StationTarget(near, st)) player->SetPosition(st + RE::NiPoint3{ 0.0f, -220.0f, 40.0f }, true);
+					}
+					logger::info("dev: moved before the {} ({})", town, best ? fmt::format("{:08X}", best->GetFormID()) : "not placed yet - to its spot");
 				}
 				for (const auto& l : gen::kLocations) {
 					std::string t(gen::kTowns[l.town]);
@@ -1052,6 +1060,23 @@ namespace coa
 						return RE::BSVisit::BSVisitControl::kContinue;
 					});
 				}
+			} else if (cmd == "hideshape" && player) {
+				// hideshape <part of a shape's name> 0|1: that shape of yours hidden or drawn again, third person (what lies under it)
+				std::string part;
+				int hide = 1;
+				in >> part >> hide;
+				int n = 0;
+				if (auto* rt = player->Get3D(false)) {
+					RE::BSVisit::TraverseScenegraphGeometries(rt, [&](RE::BSGeometry* g) {
+						if (std::string(g->name.c_str()).find(part) != std::string::npos) {
+							if (hide) g->GetFlags().set(RE::NiAVObject::Flag::kHidden);
+							else g->GetFlags().reset(RE::NiAVObject::Flag::kHidden);
+							++n;
+						}
+						return RE::BSVisit::BSVisitControl::kContinue;
+					});
+				}
+				logger::info("dev: hideshape '{}' {} - {} shapes", part, hide ? "hidden" : "drawn", n);
 			} else if (cmd == "nodes") {
 				Gun::DevNodes();
 			} else if (cmd == "quit") {  // the game closed to the desktop (so a new build can go in)

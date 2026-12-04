@@ -950,7 +950,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				for (int i = 0; i < 2; ++i) ease[i] = i == Intro::SetupSel() ? 1.0f : 0.0f;
 			}
 			const float in = EaseOut(std::clamp((now - stepAt) / 0.45f, 0.0f, 1.0f));
-			dl->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 4, 8, static_cast<int>(225 * (step == 0 ? in : 1.0f))));
+			// (Skyrim's own quest line - "Talk to the Jarl of Whiterun" - showed through the veil: a little deeper)
+			dl->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 4, 8, static_cast<int>(244 * (step == 0 ? in : 1.0f))));
 			TxtC(dl, g_body, 15 * k, size.x * 0.5f, size.y * 0.12f - 34 * k, Fade(kGold, 0.8f * in), step == 0 ? "1  /  2" : "2  /  2");
 			TxtC(dl, g_title, 46 * k, size.x * 0.5f, size.y * 0.12f, Fade(kParch, in), step == 0 ? "WHO BROUGHT YOU OUT OF HELGEN?" : "SURVIVAL MODE", 3 * k, Fade(kGold, 0.6f * in));
 			TxtC(dl, g_body, 20 * k, size.x * 0.5f, size.y * 0.12f + 58 * k, Fade(IM_COL32(210, 200, 180, 230), in),
@@ -1002,7 +1003,15 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float cx = (a.x + b.x) * 0.5f;
 				TxtC(dl, g_body, 16 * k, cx, a.y + 18 * k, Fade(c.col, 0.9f * in), std::to_string(i + 1));
 				TxtC(dl, g_title, (32 + 4 * eo) * k, cx, a.y + 38 * k, Fade(e > 0.5f ? IM_COL32(255, 248, 232, 255) : kParch, in), c.name, 2.5f * k * eo, Fade(c.col, 0.8f * in));
-				TxtC(dl, g_title, 15 * k, cx, a.y + 84 * k, Fade(c.col, (0.6f + 0.35f * eo) * in), c.side);
+				// (the side's name read poorly over the painting - blue on Ralof's banner, red on the Legion's dusk: lifted toward
+				// white, a dark halo round it)
+				{
+					const auto lift = [](ImU32 a_c) {
+						const auto ch = [&](int s) { const int v = (a_c >> s) & 0xFF; return static_cast<ImU32>(v + (255 - v) * 45 / 100) << s; };
+						return ch(IM_COL32_R_SHIFT) | ch(IM_COL32_G_SHIFT) | ch(IM_COL32_B_SHIFT) | (0xFFu << IM_COL32_A_SHIFT);
+					};
+					TxtC(dl, g_title, 16 * k, cx, a.y + 84 * k, Fade(lift(c.col), (0.7f + 0.3f * eo) * in), c.side, 2.0f * k, Fade(IM_COL32(4, 3, 3, 255), 0.85f * in));
+				}
 				// the line, wrapped and centred on the card's foot
 				{
 					const float tw = w - 60 * k, px = 18 * k, lh = 24 * k;
