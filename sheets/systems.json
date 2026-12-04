@@ -79,19 +79,12 @@
       "id": "gun",
       "does": "The arsenal: each gun is a Skyrim weapon item; while one is drawn, hitscan fire (semi/auto/burst/pump, pellets, splash), ADS, reload, 2 slots (3 with Mule Kick), quick knife",
       "reads": [
-        "weapons:sidearm",
         "melee:knife",
         "input:fire",
         "input:ads",
         "input:reload",
         "input:swap",
-        "input:knife",
-        "perks:quicksilver",
-        "perks:twinstrike",
-        "perks:hawkeye",
-        "perks:mammoth",
-        "crew:halvard",
-        "crew:saffir"
+        "input:knife"
       ],
       "state": "out, clip, reserve, cooldown, reload timer",
       "step": 1,
@@ -135,11 +128,7 @@
         "input:crew2",
         "input:crew3",
         "input:crew4",
-        "input:confirm",
-        "crew:halvard",
-        "crew:gorza",
-        "crew:saffir",
-        "crew:eldrith"
+        "input:confirm"
       ],
       "state": "flags on the player",
       "step": 2,
@@ -151,8 +140,6 @@
       "reads": [
         "locations:riverwood_0",
         "objects:coffer",
-        "objects:perk_trollshide",
-        "objects:wall_spider",
         "perks:trollshide"
       ],
       "state": "placed refs this session, box town/spins on the player",
@@ -163,13 +150,7 @@
       "id": "perks",
       "does": "drinking a Perk-a-Cola potion grants its perk (max 4) and applies its effect",
       "reads": [
-        "perks:trollshide",
-        "perks:quicksilver",
-        "perks:twinstrike",
-        "perks:hearthfire",
-        "perks:windrunner",
-        "perks:hawkeye",
-        "perks:mammoth"
+        "perks:trollshide"
       ],
       "state": "perk bits on the player",
       "step": 2,
@@ -193,7 +174,6 @@
       "does": "CurseOfAlduin.esp holds the gun items, potions, perk effects and town objects; CurseOfAlduin.asi adds it to Plugins.txt",
       "reads": [
         "objects:coffer",
-        "weapons:sidearm",
         "perks:trollshide"
       ],
       "state": "none",
