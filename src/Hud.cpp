@@ -6966,9 +6966,20 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// Skyrim's cursor never shows: ours (DrawPingCursor) is drawn in its place, on the main menu and in game
 			// (the world map moves Skyrim's cursor without its cursor menu: ours is drawn there too)
 			const bool cursorUp = uiM && (uiM->IsMenuOpen(RE::CursorMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MapMenu::MENU_NAME));
-			if (cursorUp) {
-				if (auto cm = uiM->GetMenu(RE::CursorMenu::MENU_NAME); cm && cm->uiMovie && cm->uiMovie->GetVisible()) {
-					cm->uiMovie->SetVisible(false);
+			// (Noah, Dec 3: Dear Diary's cursor, his pick) in Skyrim's own menus its cursor menu - Dear Diary's glowing cursor - shows; ours
+			// stays on our own screens and on the world map where Skyrim's cursor moves without its cursor menu
+			// (only one of Skyrim's own menus under it, none of ours over it: our screens keep our cursor)
+			const bool ourScreen = mainMenu || codex || g_tmGame || g_partyOpen || s.perkMenu || s.hallMenu || Classes::Open() || Intro::SetupOpen() || Director::RestOpen();
+			bool skyMenu = false;
+			if (uiM) for (auto n : { RE::InventoryMenu::MENU_NAME, RE::MagicMenu::MENU_NAME, RE::ContainerMenu::MENU_NAME, RE::BarterMenu::MENU_NAME, RE::GiftMenu::MENU_NAME,
+				              RE::CraftingMenu::MENU_NAME, RE::JournalMenu::MENU_NAME, RE::StatsMenu::MENU_NAME, RE::TweenMenu::MENU_NAME, RE::FavoritesMenu::MENU_NAME,
+				              RE::BookMenu::MENU_NAME, RE::LockpickingMenu::MENU_NAME, RE::TrainingMenu::MENU_NAME, RE::LevelUpMenu::MENU_NAME, RE::MessageBoxMenu::MENU_NAME,
+				              RE::DialogueMenu::MENU_NAME }) skyMenu = skyMenu || uiM->IsMenuOpen(n);
+			const bool skCursorMenu = Hud::kDiaryCursor && uiM && uiM->IsMenuOpen(RE::CursorMenu::MENU_NAME) && skyMenu && !ourScreen;
+			if (uiM && uiM->IsMenuOpen(RE::CursorMenu::MENU_NAME)) {
+				if (auto cm = uiM->GetMenu(RE::CursorMenu::MENU_NAME); cm && cm->uiMovie) {
+					if (skCursorMenu && !cm->uiMovie->GetVisible()) cm->uiMovie->SetVisible(true);
+					else if (!skCursorMenu && cm->uiMovie->GetVisible()) cm->uiMovie->SetVisible(false);
 				}
 			}
 			if (cursorUp || mainMenu || codex) {  // (and Windows' own pointer stays hidden over the game: ours is the only one)
@@ -7178,7 +7189,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// (Noah, Dec 2: "it still looks like my UI is fighting Skyrim's UI ... sometimes the Skyrim UI takes over" - his clips: Skyrim's
 			// inventory and magic lists on a controller, ours only once the mouse moved) the Inventory and Magic are ours; on a controller
 			// no cursor menu opens with them, so this frame was given up as "hidden" before they were drawn - they count on their own now
-			const bool itemMenus = Hud::kTally && uiM && !onMainMenu && (uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME));
+			const bool itemMenus = Hud::kTally && !Hud::kDiaryItems && uiM && !onMainMenu && (uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME));
 			if (((!InGame() && !mainMenu && !journal && !escJournal && !cursorUp && !codex && !itemMenus) || (DevTools::HudOff() && !keepUi && !mainMenu && !codex)) && !g_filmOn && g_veil <= 0 && !bootScreen && !coverOn && g_loadCover <= 0.0f) {   // (Noah, Nov 28: "the curse of alduin loading screen only shows at the end of loading an existing save" - a save's own cover was skipped here, behind Skyrim's loading, until the world was in)
 				if (static int m = 0; m++ % 1200 == 0) {
 					auto* ui = RE::UI::GetSingleton();
@@ -7237,11 +7248,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				if (g_partyOpen && Net::Available() && !(Hud::kTally && kTallyWords)) {
 					PartyPanel(ImGui::GetForegroundDrawList(), io.DisplaySize, { -1, -1 }, kk, clicks > 0 && !over);
 				}
-			} else if (Hud::kTally && uiM && !uiM->IsMenuOpen(RE::MainMenu::MENU_NAME) && (uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME))) {
+			} else if (Hud::kTally && !Hud::kDiaryItems && uiM && !uiM->IsMenuOpen(RE::MainMenu::MENU_NAME) && (uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME))) {
 				// (Noah, Nov 27: the Inventory and Magic menus remade - its 3D model and item card kept)
 				TallyItemMenu(uiM, io.DisplaySize, clicks, uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME) && !uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME));
 			} else if (journal || escJournal) {
-				if (journal && Hud::kTally) TallyTween(uiM, io.DisplaySize, s, static_cast<float>(ImGui::GetTime()), clicks);   // (Noah, Nov 27: the Tab menu remade; Nov 28: its keys ours)
+				if (journal && Hud::kTally && !Hud::kDiaryTween) TallyTween(uiM, io.DisplaySize, s, static_cast<float>(ImGui::GetTime()), clicks);   // (Noah, Nov 27: the Tab menu remade; Nov 28: its keys ours)
 				if (!journal) g_tweenOwn = false;
 				// (Noah: the Party tab in Skyrim's system menu) in the Esc journal a PARTY tab at the top left (click it, or P /
 				// Triangle-Y): it opens the party window - the lobby, everyone's night, last night's score and your records
@@ -7318,7 +7329,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							     "_root.HUDMovieBaseInstance.RolloverButton._alpha", "_root.HUDMovieBaseInstance.RolloverButtonInstance._alpha",
 							     "_root.HUDMovieBaseInstance.RolloverGrayBar._alpha", "_root.HUDMovieBaseInstance.GrayBarInstance._alpha",
 							     "_root.HUDMovieBaseInstance.ActivateButton_tf._alpha", "_root.HUDMovieBaseInstance.ActivateButton._alpha" }) {
-							hud->uiMovie->SetVariable(v, off);
+							hud->uiMovie->SetVariable(v, Hud::kDiaryPrompt ? a : off);   // (Dear Diary's look: Skyrim's whole prompt, its button and line, when it is Skyrim's turn)
 						}
 					}
 				}
@@ -7423,9 +7434,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					written = { -1, -1 };
 				}
 			}
-			if (uiM && uiM->IsMenuOpen(RE::StatsMenu::MENU_NAME) && !mainMenu && !g_filmOn) DrawSkillsChrome(ImGui::GetForegroundDrawList(), io.DisplaySize, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()));
+			if (!Hud::kDiarySkills && uiM && uiM->IsMenuOpen(RE::StatsMenu::MENU_NAME) && !mainMenu && !g_filmOn) DrawSkillsChrome(ImGui::GetForegroundDrawList(), io.DisplaySize, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()));
 			if (onMap && !g_filmOn) DrawMapChrome(ImGui::GetForegroundDrawList(), s, io.DisplaySize, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()), g_skCursor.x < 0 ? ImVec2{ io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f } : g_skCursor, clicks > 0);
-			if (cursorUp && !mainMenu && !codex && !g_filmOn && (g_skCursor.x >= 0 || onMap)) {  // in Skyrim's own menus: ours, right where its cursor is
+			if (cursorUp && !mainMenu && !codex && !g_filmOn && (g_skCursor.x >= 0 || onMap) && !skCursorMenu) {  // in Skyrim's own menus: ours, right where its cursor is (Dear Diary's where its cursor menu is up)
 				const ImVec2 at = g_skCursor.x < 0 ? ImVec2{ io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f } : g_skCursor;  // (the map moves Skyrim's cursor by the left stick: ours follows it)
 				DrawPingCursor(ImGui::GetForegroundDrawList(), at, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()), onMap);
 			}

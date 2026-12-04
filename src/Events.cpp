@@ -523,7 +523,7 @@ namespace coa
 					const auto& n = a_event->menuName;
 					auto*       ui = RE::UI::GetSingleton();
 					if (ui && !ui->IsMenuOpen(RE::MainMenu::MENU_NAME) &&
-						(n == RE::InventoryMenu::MENU_NAME || n == RE::MagicMenu::MENU_NAME || n == RE::TweenMenu::MENU_NAME || n == RE::JournalMenu::MENU_NAME)) {
+						(((n == RE::InventoryMenu::MENU_NAME || n == RE::MagicMenu::MENU_NAME) && !Hud::kDiaryItems) || (n == RE::TweenMenu::MENU_NAME && !Hud::kDiaryTween) || n == RE::JournalMenu::MENU_NAME)) {   // (Dear Diary's, his picks: shown as they open)
 						if (auto m = ui->GetMenu(n); m && m->uiMovie) m->uiMovie->SetVisible(false);
 					}
 				}

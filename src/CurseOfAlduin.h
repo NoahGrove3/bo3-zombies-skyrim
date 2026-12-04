@@ -1239,6 +1239,12 @@ namespace coa
 		inline constexpr bool kEdgeHud = true;
 		inline constexpr bool kOwnBars = true;
 		inline constexpr bool kTally = true;    // (Noah, Nov 27: his In-game UI direction, Ember Tally - src/HudTally.inl)  // (Noah: our own health, stamina and magicka plate instead of Edge UI's bars - with the shout's cooldown round it)
+		// (Noah, Dec 3: "skip Untarnished UI and just use Dear Diary Dark Mode" for the screens he picks, "use my mods UI for the rest of
+		// them" - his picks in the workshop's In-game UI > Dear Diary) where he picked Dear Diary's, ours steps aside for Skyrim's own
+		// screen in Dear Diary's look: the Inventory and Magic, the Tab menu, the Skills screen's frame, the cursor in Skyrim's menus,
+		// and Skyrim's own Activate prompt (its button and line too). Ours stay: the main menu, loading, rest, the HUD's bars, compass,
+		// night and tally, shout meter and Cursed Essence, quick loot, the altar and every screen of the mod's own.
+		inline constexpr bool kDiaryItems = true, kDiaryTween = true, kDiarySkills = true, kDiaryCursor = true, kDiaryPrompt = true;
 		struct State
 		{
 			bool        inGame{ false };
