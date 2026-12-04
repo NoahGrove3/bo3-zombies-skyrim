@@ -2395,5 +2395,18 @@
     "done": "A click also counted as Skyrim's accept on its hidden list, still on CO-OP PARTY; with our menu up only its own CO-OP PARTY word opens the party now."
    }
   ]
+ },
+ {
+  "build": "Your note of Dec 3, 19:26 - built as da99c15",
+  "date": "2026-12-03",
+  "notes": [
+   {
+    "when": "2026-12-03 19:26",
+    "where": "chat",
+    "note": "My game just crashed. Please view the crash log and fix it.",
+    "choice": "",
+    "done": "The crash was in Skyrim's Creations store when our mouse/controller switch told it the input changed; Bethesda's pages and the credits are now left alone by it."
+   }
+  ]
  }
 ]

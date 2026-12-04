@@ -3000,6 +3000,17 @@
    "look": "The chosen word sits on a soft black band that follows it.",
    "note": "\"give the menu buttons a black background, a gradient, when hovering over the selected menu button\"",
    "since": "adccc8a"
+  },
+  {
+   "id": "mm_creationscrash",
+   "sys": "menu",
+   "t": "The crash in the Creations store",
+   "st": "built",
+   "what": "From your crash log (Dec 3, 19:26): the game crashed inside Skyrim's own Creations store (its search results page, before its results had loaded) the moment you moved the mouse - our mouse/controller switch told every open menu the input had changed, and the store could not take it. The Creations store, Bethesda's sign-in, the mod manager and the credits are now left to follow the mouse and controller themselves. In da99c15.",
+   "how": "Open CREATIONS from the main menu, move the mouse, use the controller, back out.",
+   "look": "No crash; the store and sign-in work with either.",
+   "note": "\"My game just crashed. Please view the crash log and fix it.\"",
+   "since": "da99c15"
   }
  ],
  "decisions": [],
@@ -4242,6 +4253,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "da99c15",
+   "when": "2026-12-03 19:27",
+   "what": "Crash in the Creations store fixed: the mouse/controller switch leaves Bethesda's online pages alone"
+  },
   {
    "sha": "4efe1a5",
    "when": "2026-12-03 18:58",
@@ -11216,6 +11232,19 @@
      "note": "I just went back in and I opened the co-op party tab from the main menu and then tried the other tabs and it still opens the co-op party tab only.",
      "choice": "",
      "done": "A click also counted as Skyrim's accept on its hidden list, still on CO-OP PARTY; with our menu up only its own CO-OP PARTY word opens the party now."
+    }
+   ]
+  },
+  {
+   "build": "Your note of Dec 3, 19:26 - built as da99c15",
+   "date": "2026-12-03",
+   "notes": [
+    {
+     "when": "2026-12-03 19:26",
+     "where": "chat",
+     "note": "My game just crashed. Please view the crash log and fix it.",
+     "choice": "",
+     "done": "The crash was in Skyrim's Creations store when our mouse/controller switch told it the input changed; Bethesda's pages and the credits are now left alone by it."
     }
    ]
   }
@@ -23056,7 +23085,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "4efe1a5",
+ "checked": "da99c15",
  "tablooks": {
   "fushammer": [
    {
