@@ -3774,6 +3774,14 @@ namespace coa
 					for (auto e : v) SpawnOne(p, static_cast<int>(e));
 				}
 			} refiller{ refill, a_player };
+			// (Dec 4, the play-test: five of the dead round you, the sixth waiting behind them 300-600 away was called "caught on
+			// something" every half minute and set down at a spawn point 2,500 away - it walked back, waited, and was taken again)
+			// how many already stand at you: one waiting its turn behind a crowd is not stuck
+			int atYou = 0;
+			for (auto& c : g_alive) {
+				auto ca = c.handle.get();
+				if (ca && !ca->IsDead() && !ca->IsDisabled() && ca->Is3DLoaded() && ca->GetPosition().GetDistance(a_player->GetPosition()) < 330.0f) ++atYou;
+			}
 			for (auto& s : g_alive) {
 				if (!gen::kEnemies[s.enemy].forceCombat || (s.combatRetry -= a_delta) > 0) {
 					continue;
@@ -3931,8 +3939,9 @@ namespace coa
 				}
 				// (Noah: "the spawn frequency and locations" - the log: one of the dead set back down every second or two) slower to
 				// call one stuck, and never where you are looking: only one out of your sight is taken back to a spawn point
-				const bool pinned = !boss && !caster && dist > 260.0f && s.still >= 5.0f;
-				if (!boss && dist > 400.0f && s.lastDist >= 0 && dist > s.lastDist - 30.0f) s.stuck += kStep;
+				const bool queued = atYou >= 3 && dist < 900.0f;   // (behind the crowd at you: waiting its turn, not caught)
+				const bool pinned = !boss && !caster && !queued && dist > 260.0f && s.still >= 5.0f;
+				if (!boss && !queued && dist > 400.0f && s.lastDist >= 0 && dist > s.lastDist - 30.0f) s.stuck += kStep;
 				else s.stuck = 0;
 				bool inView = false;
 				{
