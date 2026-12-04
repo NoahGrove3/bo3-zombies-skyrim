@@ -935,7 +935,7 @@ namespace coa::Kit
 				break;
 			case Kind::Armour:
 				st.tier[i] = static_cast<std::uint8_t>(std::min(kTop, 3));
-				Classes::GiveArmourSet(a_cls, std::min(kTop, 3), false);
+				Classes::GiveArmourSet(a_cls, std::min(kTop, 3), true);   // (the Tester's Kit: worn, so its tier's look can be seen)
 				++n;
 				break;
 			default: break;

@@ -581,6 +581,9 @@ namespace coa::Classes
 		// before the kit was claimed and the set put on; his pick: "Save after the gear") the starting kit and the set come straight
 		// into your pack, worn, and the save is made after them
 		const int got = Kit::ClaimAll(a_cls);
+		// (Dec 4, the play-test: back to a class you had before, its set was already in your pack - "claimed" skipped it, and the last
+		// class's set stayed on you: the Alchemist's green chitin over the Spellsword) the class's own set put on, whatever was worn
+		if (const int at = Kit::ArmourTier(a_cls); at >= 0) GiveArmourSet(a_cls, at, true);
 		logger::info("classes: {} - {} kit items into your pack before the save", Name(a_cls), got);
 		Hud::Lore("THE CURSE OF ALDUIN", "Your starting kit is in your pack and your set is on. Your class's path is a tab in The Curse of Alduin, in your pack under Books (F1).", 9.0f);
 		Party::CheckpointSave(std::string(coffer::kClassName[a_cls]) + " chosen");
