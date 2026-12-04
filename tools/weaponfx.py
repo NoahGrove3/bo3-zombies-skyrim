@@ -886,7 +886,7 @@ def aura(F, rows, rng, pre):
     flow = 4.0 if el in ('fire', 'shadowfire') else 8.0
     if F.get('smooth'): flow = 1.5   # (an even glow: the noise barely moving)
     for nm, off, extra, sc in (('mem', thick, f' vscroll={flow:.1f}', 1.15), ('rim', thick * 1.6, ' rim=1', 0.8)):
-        if F.get('smooth'): sc *= 0.75 if nm == 'mem' else 1.25   # (even: less of the flowing noise, more of the steady rim)
+        if F.get('smooth'): sc *= 2.2 if nm == 'mem' else 3.0   # (even, and bright enough to read by day with nothing else on the blade)
         rows.append(f'shape {pre}aura_{nm} tex={GT}aura_noise.dds color=1,1,1,1 scale={sc * G:.2f} blend=add palette={GT}pal_{col}.dds{extra}')
         Q = P + Nv[used] * off
         for q, nrm in zip(Q, Nv[used]):
