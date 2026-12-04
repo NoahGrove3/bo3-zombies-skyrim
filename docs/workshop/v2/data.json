@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "da99c15",
+  "sha": "297fa46",
   "date": "2026-12-03",
-  "label": "The Creations store crash fixed; the main menu fixes (only CO-OP PARTY opens the party, one click per word, Credits and Creations show, the black band)",
-  "extra": "Only the game's DLL changed (the old one in Data\\_to_delete\\before_da99c15)."
+  "label": "Polish, part 1: the Elder Wand textured and aiming (homing), the Dragonborn Cloak as its preview, the Spellsword armour on men, keyboard and mouse, the map and journal, the crosshair",
+  "extra": "The game's DLL, the plugin, the wand, the Soulcaller's Staff, the cloak and the Spellsword armour changed (the old ones in Data\\_to_delete\\before_297fa46)."
  },
  "systems": [
   {
@@ -1168,13 +1168,13 @@
   {
    "id": "mn_switch",
    "sys": "menu",
-   "t": "Keyboard and mouse stay in charge",
-   "st": "done",
-   "what": "The log of your test showed the game flipping to the controller 40 ms after every mouse move - a controller lying on the desk. Now the controller counts only when really used (a stick pushed well over and held, or a button pressed and held); for half a second after the mouse or a key only a button does. That flipping was what you saw in game: menus ignoring the mouse, controller prompts, keys not answering and the cursor in the wrong place.",
-   "how": "With the controller plugged in, play on keyboard and mouse: the inventory, the map, the Esc menu, the altar; then pick up the controller and press a button.",
-   "look": "The mouse works everywhere and the prompts stay keyboard ones until the controller is used.",
-   "note": "Passed your test of 168adac.",
-   "since": "168adac"
+   "t": "Keyboard and mouse take over by themselves",
+   "st": "ready",
+   "what": "Your test (Dec 3): the keyboard and mouse could not play, work the menus or the map, and clicks did nothing. The log: the mouse took over, then a fraction of a second later the controller took it back - a resting stick, a d-pad knock. Now for 3 s after you use the keys or mouse nothing from the controller counts; after that only a real press does (a face, shoulder, Start or Back button or a trigger held a moment, not the d-pad) or a stick pushed far and held, from one resting near its middle. PS5 (through DualSenseX) and Xbox pads alike. In 451e345.",
+   "how": "With the controller connected, play on keyboard and mouse: fight, the inventory, the map, the Esc menu; then pick up the controller and press a button; then back to the mouse.",
+   "look": "The mouse and keys work everywhere until you press something on the controller; the controller takes over at once when you do.",
+   "note": "\"I'm not able to use my keyboard and mouse to really play the game or navigate any menus or the map. My clicking isn't even working.\"",
+   "since": "297fa46"
   },
   {
    "id": "ld_menuparty",
@@ -1981,13 +1981,13 @@
   {
    "id": "lt_cloak",
    "sys": "world",
-   "t": "The Dragonborn Cloak",
+   "t": "The Dragonborn Cloak, as its preview",
    "st": "ready",
-   "what": "Your note: the Light Orb replaced by the Dragonborn Cloak - fire-embers drifting up round you from your feet to your shoulders, sparse, never in front of your eyes - an item you equip and unequip; worn it lights 15 m in ember-warm light.",
-   "how": "Open the inventory: equip and unequip the Dragonborn Cloak, in first and third person, at night.",
-   "look": "Embers round you in third person, a warm light round you; nothing over your eyes in first person; dark when taken off.",
-   "note": "",
-   "since": "d027ec3"
+   "what": "Your test (Dec 3): it did not look like its preview. Rebuilt to the preview: about 140 small warm embers born round you from your feet to your waist, rising steadily past your head and fading in and out as they go, a few flickering embers among them; its light the preview's orange (#ff9a4a) at your waist, flickering as the preview's does. In ee716fb.",
+   "how": "Wear the cloak at night in third person, standing and walking.",
+   "look": "Embers rising all round you from the ground to above your head, like the Lights tab's preview; warm flickering light on the ground.",
+   "note": "\"the Dragonborn cloak does not look how it does in the preview on the workshop\"",
+   "since": "297fa46"
   },
   {
    "id": "ui_statbars",
@@ -2653,12 +2653,12 @@
    "id": "pt_fps",
    "sys": "world",
    "t": "Frame rate unlimited in play, 120 in the menus",
-   "st": "ready",
-   "what": "Your test: a flat 58-59 the whole session, menus and play, on the laptop's own screen (2560x1600, 240 Hz, plugged in). Ours costs about 0.3 ms a frame; our cap is 165 and VSync is off, and Community Shaders' own limiter is off - a flat 59 that never moves is a 60 cap from outside the game. To check: the NVIDIA App > Graphics > Global settings > Max Frame Rate (off), the laptop maker's app (performance / turbo mode, not silent / eco), and Windows > Display > the laptop screen at 240 Hz.",
+   "st": "building",
+   "what": "Still 55-60 on your test (Dec 3). Checked: the NVIDIA App's Max Frame Rate is off and VSync is left to the game; Battery Boost is on globally (it caps the frame rate on battery only); our cap is 165 and our VSync off. Your game window was on the Dell monitor (the log's \"screen\" read the laptop's). The game now writes, every minute, the screen it is really on and that screen's refresh rate, the graphics card it draws with and how its frames are handed over - the next session says what holds it at 60. In 451e345.",
    "how": "Check the NVIDIA App (Graphics > Global settings > Max Frame Rate off), your laptop maker's app (performance mode) and Windows (Display > Advanced display at 240 Hz), then play.",
    "look": "Over 60 in play; 120 in menus.",
    "note": "\"It was running at 60 FPS\"",
-   "since": "418fdf7"
+   "since": "297fa46"
   },
   {
    "id": "pt_sounds",
@@ -2685,13 +2685,13 @@
   {
    "id": "pt_wand",
    "sys": "classes",
-   "t": "The Carian Wand: hold to fire, no solid blue, the tip's light",
-   "st": "built",
-   "what": "Holding attack looses your picked spell every half second (a tap, one): Base the Glintstone Bolt, Tier I the Frost Lance (through the first to the next), Tier II the Comet (slow, bursts and throws back), Tier III Azur's Comet (faster, bursts and pierces on), Legendary the Carian Greatsword (a sweep of blue light in front). No solid blue at Base; the tip's light at the tip; the look's trail from Tier I. In the game in 9e17257.",
-   "how": "Destruction: hold attack with the wand at each tier (the Tester's Kit sets the tier).",
-   "look": "Each tier its own spell, one every half second while held.",
-   "note": "\"revert the wand back to the original casting when holding it fires a spell every half a second\"",
-   "since": "9e17257"
+   "t": "The Carian Wand: aims where you look, homes, textured",
+   "st": "ready",
+   "what": "Your test (Dec 3): the bolts flew left of the crosshair, the wand was an untextured blue stick and its orb was not at its tip. Each cast now picks the nearest foe fighting you - the night's dead, anyone whose target you are, a dragon in the sky - in sight of the tip, and its bolt homes on the middle of its body; with none, it flies from the tip to the very point under the crosshair (it used to fly along your view from your chest, so over the shoulder it passed left). The wand's textures: the Dragon Priest staff's sit in a folder with a space in its name and the path was cut short - fixed (the Soulcaller's Staff had the same fault). The orb sits at the wand's real point (it had measured the longer glow round the wand). In 451e345 and e808d09.",
+   "how": "Hold attack with the wand at each tier, with the dead near and with none; look at it in third person.",
+   "look": "Bolts curve onto the nearest foe; with none they land on the crosshair; dark knotted wood; the orb on its point.",
+   "note": "\"the carian wand when casting is shooting to the left ... The orbs should be auto-tracking ... it's just a blue stick with no textures and the glowing orb is not at the tip of the wand.\"",
+   "since": "297fa46"
   },
   {
    "id": "pt_trails",
@@ -2874,11 +2874,11 @@
    "sys": "armour",
    "t": "The Spellsword's set: Skyrim's Elven armour",
    "st": "ready",
-   "what": "Your pick: Skyrim's Elven cuirass, gauntlets and boots, fitted to your body (3BA, HIMBO) with its weights, in the Spellsword's dark blue at each tier (worn at Base, deepening blue from Tier I, its trims in the class's metal from Tier II, glowing at Tier III). The cuirass covers the body and legs, so the Draugr armour, the Black Mage trousers and greaves and their own slots are gone; in first person through Skyrim's own Elven sleeves; Skyrim's Elven models on the ground. In the game in 7a11940.",
-   "how": "Spellsword: put the set on at each tier (the Tester's Kit sets the tier); look in first and third person, as a man and a woman.",
-   "look": "The Elven set in dark blue, your body whole under it, nothing cutting through.",
-   "note": "\"the spellsword pants are cutting through the player model can we give spellsword a new armor set for me to choose from?\"",
-   "since": "7a11940"
+   "what": "Your pick: Skyrim's Elven cuirass, gauntlets and boots in the Spellsword's dark blue at each tier. Your test (Dec 3): your body was invisible under it. The men's pieces had been fitted from old-format (LE) meshes that Skyrim SE does not draw, and the cuirass takes the body slot - so a man in the set showed nothing. They are converted and rebuilt (the women's gauntlets, boots and sleeves too). In 77e8740.",
+   "how": "Wear the Spellsword set at each tier, in first and third person.",
+   "look": "The Elven armour in blue on your body; nothing see-through.",
+   "note": "\"the spell sword class armor makes my character body model invisible under the armor\"",
+   "since": "297fa46"
   },
   {
    "id": "ui_ownscreens",
@@ -2905,13 +2905,13 @@
   {
    "id": "ui_crosshair",
    "sys": "hud",
-   "t": "A crosshair to choose",
+   "t": "The crosshair: SmoothCam's and Skyrim's",
    "st": "ready",
-   "what": "Your pick, the ember dot: a small dot of ember gold with a dark edge in the middle of the screen, hidden in menus and while looting. In the game in d35d5af.",
-   "how": "Play with a weapon or spell out.",
-   "look": "A small ember-gold dot, dark-edged, dead centre.",
-   "note": "\"can you also give me previews for what the crosshair could look like?\"",
-   "since": "d35d5af"
+   "what": "Your call (Dec 3): our ember dot is gone - the crosshair you saw in third person beside it is SmoothCam's world crosshair. In first person, where SmoothCam is off, Skyrim's own crosshair shows again (your pick); in third person it stays hidden so the two never show together. In 451e345.",
+   "how": "Draw a weapon in third person, then in first person.",
+   "look": "One crosshair at a time: SmoothCam's in third person, Skyrim's in first; no ember dot.",
+   "note": "\"remove the dot crosshair that we added because I think the combat mod has its own crosshair\"",
+   "since": "297fa46"
   },
   {
    "id": "wfx_trails",
@@ -3011,6 +3011,39 @@
    "look": "No crash; the store and sign-in work with either.",
    "note": "\"My game just crashed. Please view the crash log and fix it.\"",
    "since": "da99c15"
+  },
+  {
+   "id": "hud_mapclean",
+   "sys": "hud",
+   "t": "The map without our compass over it",
+   "st": "ready",
+   "what": "Your screenshot: our panel lay over Skyrim's map and its own compass, and ours doubled it. Our compass rose, the bar across the top and the legend along the bottom are gone; where you are, when the next night falls, the ten cities and the legend sit in the narrow panel at the left, in the dark beside the map's frame. In 451e345.",
+   "how": "Open the map by day and by night.",
+   "look": "Only Skyrim's compass; nothing of ours over the map or its buttons; the cities list at the left.",
+   "note": "\"my UI is overlapping the map UI. And remove the compass because the map already has a compass built into it.\"",
+   "since": "297fa46"
+  },
+  {
+   "id": "ui_journalcurse",
+   "sys": "hud",
+   "t": "Echo Altar quests under The Curse of Alduin",
+   "st": "ready",
+   "what": "Your screenshot: each city's Echo Altar quest sat under Factions (the journal sorted it by its Dawnguard type). Every quest of ours is under The Curse of Alduin now, after the Curse's own entries; finished ones go to Completed as Skyrim's do. In 451e345.",
+   "how": "Open the journal's Quests page with an Echo Altar trial taken up.",
+   "look": "The altar's quest under THE CURSE OF ALDUIN, none of ours under FACTIONS.",
+   "note": "\"the echo alter quests shouldn't be under the factions tab. It should be under the Curse of Alduin tab.\"",
+   "since": "297fa46"
+  },
+  {
+   "id": "pl_polish",
+   "sys": "stability",
+   "t": "Polish weeks: no new features",
+   "st": "building",
+   "what": "Your call (Dec 3): a couple of weeks of refining and polishing what is made, every line of the mod gone over. Your order: class moves that don't show (Spellsword, Destruction, Summoner, Alchemist), then the blurry effects (glows, trails, bolts, impacts, abilities), then the crashes, then the Spellsword armour. Found so far: the Elder Wand and Soulcaller's Staff untextured; the Spellsword set invisible on men; the build's sheet check had silently stopped running for weeks (fixed: it checks again and a failed step stops the build). A test command lets me play-test each class at each tier on your PC.",
+   "how": "",
+   "look": "",
+   "note": "\"I want to take a break from adding any new features and just really polish what we've already made.\"",
+   "since": "297fa46"
   }
  ],
  "decisions": [],
@@ -4225,10 +4258,17 @@
   }
  ],
  "latest": {
-  "build": "adccc8a",
-  "when": "Dec 3, evening",
-  "title": "The main menu's clicks, Credits and Creations, a band behind the chosen word",
+  "build": "297fa46",
+  "when": "Dec 3, night",
+  "title": "Polish starts: the wand, the cloak, the Spellsword armour, keyboard and mouse, the map and journal",
   "changes": [
+   "Keyboard and mouse take over by themselves; the controller only when really pressed.",
+   "The map: no compass or bars of ours over Skyrim's; the cities at the left.",
+   "The journal: Echo Altar quests under The Curse of Alduin.",
+   "The crosshair: our dot gone - SmoothCam's in third person, Skyrim's in first.",
+   "The Carian Wand: aims at the crosshair, homes on the nearest foe fighting you, textured, its orb at the point.",
+   "The Dragonborn Cloak rebuilt to its preview.",
+   "The Spellsword armour visible on men.",
    "One click per word again; the party only from CO-OP PARTY.",
    "Credits and Creations show (they were opening under our painting).",
    "A soft black band behind the chosen word.",
@@ -4253,6 +4293,31 @@
   }
  ],
  "builds": [
+  {
+   "sha": "297fa46",
+   "when": "2026-12-03 21:15",
+   "what": "Test channel: kit <class> <tier> - a class's kit at a tier with its weapon drawn, for play-testing every move"
+  },
+  {
+   "sha": "77e8740",
+   "when": "2026-12-03 20:47",
+   "what": "Spellsword armour visible on men: its meshes made Special Edition ones; the cloak light's colour in the plugin"
+  },
+  {
+   "sha": "ee716fb",
+   "when": "2026-12-03 20:40",
+   "what": "Dragonborn Cloak rebuilt to its workshop preview"
+  },
+  {
+   "sha": "e808d09",
+   "when": "2026-12-03 20:33",
+   "what": "Elder Wand and Soulcaller's Staff textured again; the wand's orb at its point"
+  },
+  {
+   "sha": "451e345",
+   "when": "2026-12-03 20:26",
+   "what": "Fixes from Noah's Dec 3 list: crosshair, journal, map panel, input switch, wand aim and homing, fps diagnosis"
+  },
   {
    "sha": "e9a0b1f",
    "when": "2026-12-03 19:56",
@@ -5072,7 +5137,8 @@
   "80a0099": "2026-12-03 14:15",
   "adccc8a": "2026-12-03 18:55",
   "4efe1a5": "2026-12-03 19:25",
-  "da99c15": "2026-12-03 19:55"
+  "da99c15": "2026-12-03 19:55",
+  "297fa46": "2026-12-03 21:40"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -23104,7 +23170,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "e9a0b1f",
+ "checked": "297fa46",
  "tablooks": {
   "fushammer": [
    {
