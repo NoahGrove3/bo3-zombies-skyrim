@@ -858,6 +858,10 @@ for bkey, (fill, edge, keys) in BV_COL.items():
         trail = True
         sparks = True
         d[0:4] = struct.pack('<I', (struct.unpack_from('<I', d, 0)[0] & ~0x08) | 0x01)
+        # (Dec 4, the play-test: from Tier I these particles drew as huge white shards fanning out of the blade and piling up over the
+        # screen - Noah: "white glitchy textures coming from the weapon") off until the trail is remade as our own 3D effect: no
+        # particles, no membrane - the look is its fitted art alone
+        d[0:4] = struct.pack('<I', struct.unpack_from('<I', d, 0)[0] | 0x08 | 0x01)
         struct.pack_into('<f', d, 0x20, (0.55, 0.85, 1.15)[n - 1])     # its glow, fuller each tier
         struct.pack_into('<f', d, 0x24, (0.6, 0.45, 0.3)[n - 1])       # its breathing, steadier
         d[0x10:0x13] = bytes(int(c * (0.22, 0.32, 0.42)[n - 1]) for c in fill)
@@ -1050,6 +1054,7 @@ for key, fill, edge in (('sun', (255, 190, 70), (255, 230, 150)), ('violet', (13
     d[0xBC:0xBF] = bytes(min(255, c + 60) for c in edge); d[0xC0:0xC3] = bytes(edge); d[0xC4:0xC7] = bytes(fill)
     struct.pack_into('<fff', d, 0xC8, 0.0, 0.7, 0.0); struct.pack_into('<fff', d, 0xD4, 0.0, 0.25, 1.0)
     struct.pack_into('<f', d, 0xE0, 2.0)
+    d[0:4] = struct.pack('<I', struct.unpack_from('<I', d, 0)[0] | 0x08 | 0x01)   # (Dec 4: the same particles as the blades' trails, the white shards - off until remade)
     subs = [sub('EDID', z('COA_AuraTrail_' + key))]
     for name, hx in T['efsh_enchpurple']['subs']:
         if name == 'EDID': continue
