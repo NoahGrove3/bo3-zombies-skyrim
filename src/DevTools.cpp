@@ -474,11 +474,11 @@ namespace coa
 					}
 					// (not placed yet - an altar is set down once its town's cells are near: walked to its spot instead)
 					if (RE::NiPoint3 st; !best && town == "altar") {
-						int near = -1;
+						int nearT = -1;
 						float nd = 1e12f;
 						for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t)
-							if (Shops::StationTarget(t, st) && st.GetDistance(player->GetPosition()) < nd) nd = st.GetDistance(player->GetPosition()), near = t;
-						if (near >= 0 && Shops::StationTarget(near, st)) player->SetPosition(st + RE::NiPoint3{ 0.0f, -220.0f, 40.0f }, true);
+							if (Shops::StationTarget(t, st) && st.GetDistance(player->GetPosition()) < nd) nd = st.GetDistance(player->GetPosition()), nearT = t;
+						if (nearT >= 0 && Shops::StationTarget(nearT, st)) player->SetPosition(st + RE::NiPoint3{ 0.0f, -220.0f, 40.0f }, true);
 					}
 					logger::info("dev: moved before the {} ({})", town, best ? fmt::format("{:08X}", best->GetFormID()) : "not placed yet - to its spot");
 				}
