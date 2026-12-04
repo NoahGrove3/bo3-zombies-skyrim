@@ -2483,6 +2483,12 @@ NB35 = '4efe1a5'
 SYSTEMS_CHECKED = NB35
 U('mm_clicks', st='built', what='From your clip and the log (Dec 3, 18:27): after the Load page a word took two clicks - Skyrim\'s hidden list moves its own choice under the mouse, and since the launch-crash fix ours no longer set it back every frame; now it does again (past the menu\'s first 1.5 s). Your test at 18:57: the party still opened from every word - the log showed every press as CO-OP PARTY on Skyrim\'s list, none of ours. A click is also Skyrim\'s accept, read before our menu moved Skyrim\'s list to the word clicked, so the party opened and our menu never got the click. Now, with our menu up, only its own CO-OP PARTY word opens the party. In adccc8a and 4efe1a5.', since=NB35)
 
+INSTALLED['sha'] = NB35
+INSTALLED['label'] = 'The main menu: only CO-OP PARTY opens the party, one click per word, Credits and Creations show, a black band behind the chosen word'
+INSTALLED['extra'] = 'Only the game\'s DLL changed (the old one in Data\\_to_delete\\before_4efe1a5).'
+INSTALLS[NB35] = '2026-12-03 19:25'
+U('mm_clicks', st='ready')
+
 def main():
     class_looks()
     wonder_looks()
