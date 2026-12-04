@@ -58,6 +58,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_fire = nullptr;     // the shrine orb's purple magic fire: 16x8 flipbook (tools/magicfire.py)
 		ID3D11ShaderResourceView* g_flame = nullptr;    // the aura round a spell emblem: 4x4 atlas of a looping white flame ring (tools/flameaura.py)
 		ID3D11ShaderResourceView* g_frame = nullptr;
+		double g_presentMs = 0.0, g_capMs = 0.0;   // (Dec 4) time spent in the real Present and in our cap's wait, these 10 s (the perf line)
 		ID3D11ShaderResourceView* g_ddCursorTex = nullptr;  // (Noah, Dec 4) Dear Diary's cursor: its arrow and its pulsing gem side by side, 58x65 each (cursor_diary.png, made on his PC by tools/diary_cursor.py)
 		ID3D11ShaderResourceView* g_cursorTex = nullptr;  // Noah's cursor: Moonlit Spirit, 8 frames of 128 px side by side (cursor_moonlit.png)    // nine-slice panel: black field, iron and bronze border (tools/uiart.py)
 		ID3D11ShaderResourceView* g_divider = nullptr;  // bronze line with a winged diamond
@@ -7585,6 +7586,25 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					auto* ui = RE::UI::GetSingleton();
 					logger::info("perf: {:.0f} fps | our HUD {:.2f} ms a frame (worst {:.1f}) | cap {} | vsync {} | paused {} | screen {}x{} {} Hz", frames / secs, ourMs / std::max(1, frames), worst,
 						Settings::FpsCap(), Settings::VSync(), ui && ui->GameIsPaused(), dm.dmPelsWidth, dm.dmPelsHeight, hz);
+					// (Dec 4: still ~59 plugged in, NVIDIA's limits off, 59 even on the main menu) where each frame's time goes: inside the
+					// real Present (a hold downstream - the driver, Windows or an overlay's limiter) or in our cap's wait
+					logger::info("perf: a frame {:.1f} ms - {:.1f} in Present, {:.1f} in our cap's wait", 1000.0 * secs / std::max(1, frames), g_presentMs / std::max(1, frames), g_capMs / std::max(1, frames));
+					g_presentMs = 0.0, g_capMs = 0.0;
+					// once: anything loaded into the game that holds frames (an overlay's limiter - RivaTuner, ReShade, Steam, Discord...)
+					static bool listed = false;
+					if (!listed) {
+						listed = true;
+						std::string hooks;
+						for (const wchar_t* m : { L"RTSSHooks64.dll", L"RTSSHooks.dll", L"reshade64.dll", L"dxgi.dll", L"d3d11.dll", L"GameOverlayRenderer64.dll", L"DiscordHook64.dll",
+							     L"NvCamera64.dll", L"nvspcap64.dll", L"MSIAfterburner.dll", L"SpecialK64.dll", L"sl.interposer.dll", L"igo64.dll", L"overlay64.dll" }) {
+							if (HMODULE h = ::GetModuleHandleW(m)) {
+								wchar_t path[MAX_PATH]{};
+								::GetModuleFileNameW(h, path, MAX_PATH);
+								hooks += " | " + std::filesystem::path(path).string();
+							}
+						}
+						logger::info("perf: loaded in the game{}", hooks.empty() ? " - none of the known frame holders" : hooks);
+					}
 					// (Dec 3, 20:12: "My game is also still kept at 60 FPS ... I really need you to fix that") the log above reads the
 					// MAIN screen, but the game's window sits at x 2560 - on the other screen. Every minute: the screen the window is
 					// really on and its refresh rate, the graphics card the game draws with, and how the frames are handed over (a
@@ -7649,6 +7669,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const auto frame = std::chrono::duration_cast<C::duration>(std::chrono::duration<double>(1.0 / std::max(1.0, static_cast<double>(cap))));
 				auto now = C::now();
 				if (next > now) {
+					g_capMs += std::chrono::duration<double, std::milli>(next - now).count();
 					if (next - now > 2ms) {
 						std::this_thread::sleep_for(next - now - 1500us);
 					}
@@ -7687,7 +7708,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					logger::info("hud: frame rate unlimited (VSync {} -> off, Havok step follows the frame){}", a_sync, maxTime ? "" : " [no fMaxTime setting found]");
 				}
 			}
-			return g_present(a_swap, Settings::VSync() ? 1u : (gen::kFpsCap > 0 ? a_sync : 0u), a_flags);   // (VSync: his choice in Settings)
+			const auto pT0 = std::chrono::steady_clock::now();
+			const HRESULT hr = g_present(a_swap, Settings::VSync() ? 1u : (gen::kFpsCap > 0 ? a_sync : 0u), a_flags);   // (VSync: his choice in Settings)
+			g_presentMs += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - pT0).count();
+			return hr;
 		}
 	}
 
