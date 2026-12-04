@@ -20,9 +20,68 @@ const baked::Def* BakedDef(std::string_view a_name)
 	for (const auto& d : baked::kDefs) if (d.name == a_name) return &d;
 	return nullptr;
 }
+// ---- (Noah, Dec 3: the moves' effects "low quality and blurry", "most of them are invisible"; his pick, "Our own 3D effects") the
+// class moves' impact, pillar and nova now real 3D models of the preview (tools/movefx.py), grown and faded by GrowEx, in place of
+// their baked cards: the pieces, sizes and times are tools/movefx_check.py's MV_SEQ, which draws each beside the workshop's preview.
+// The baked cards stay for what isn't remade yet (the flasks, the spikes, the mists, the drains, the wind's pillar).
+std::string MvModel(const char* a_part, std::string_view a_el) { return fmt::format("CurseOfAlduin\\mv\\mv_{}_{}.nif", a_part, a_el); }
+bool MvElement(std::string_view a_el)
+{
+	for (const char* e : { "fire", "frost", "shock", "holy", "arcane", "shadowfire", "spirit" }) if (a_el == e) return true;
+	return false;
+}
+void MvArcs(const RE::NiPoint3& a_c, float a_r, int a_n)   // (shock's bolts, as the preview's: short arcs thrown out from the heart)
+{
+	std::uniform_real_distribution<float> u(-1.0f, 1.0f);
+	for (int i = 0; i < a_n; ++i) {
+		RE::NiPoint3 d{ u(g_rng), u(g_rng), u(g_rng) * 0.6f };
+		if (d.Length() < 0.2f) d = { 1.0f, 0.0f, 0.0f };
+		d.Unitize();
+		LightningArc(a_c, a_c + d * a_r, 0.03f * static_cast<float>(i));
+	}
+}
+void MvImpact(std::string_view a_el, const RE::NiPoint3& a_c, float a_m)
+{
+	const float yaw = std::uniform_real_distribution<float>(0.0f, 6.2832f)(g_rng);
+	GrowEx(MvModel("core", a_el), a_c, yaw, 0.45f * a_m, 1.0f * a_m, 0.12f, 0.7f, 0.16f, false);
+	GrowEx(MvModel("sparks", a_el), a_c, yaw, 0.4f * a_m, 4.5f * a_m, 0.5f, 0.75f, 0.22f, false);
+	Tasks::Later(0.08f, [el = std::string(a_el), a_c, yaw, a_m] { GrowEx(MvModel("puff", el), a_c, yaw, 0.6f * a_m, 1.4f * a_m, 1.0f, 1.5f, 0.6f, false); });
+	if (a_el == "shock") MvArcs(a_c, 150.0f * a_m, 3);
+}
+void MvPillar(std::string_view a_el, const RE::NiPoint3& a_at, float a_m)
+{
+	const float yaw = std::uniform_real_distribution<float>(0.0f, 6.2832f)(g_rng);
+	GrowEx(MvModel("pillar", a_el), a_at, yaw, 0.55f * a_m, 1.0f * a_m, 0.3f, 2.4f, 1.6f, true);
+	if (a_el == "shock") for (int i = 0; i < 3; ++i) LightningArc(a_at + RE::NiPoint3{ 0, 0, 1400.0f * a_m }, a_at + RE::NiPoint3{ 0, 0, 10.0f }, 0.15f + 0.35f * static_cast<float>(i));
+}
+void MvNova(std::string_view a_el, const RE::NiPoint3& a_at, float a_m)
+{
+	GrowEx(MvModel("nova", a_el), a_at, 0.0f, 0.3f * a_m, 4.0f * a_m, 0.9f, 1.1f, 0.45f, true);
+	GrowEx(MvModel("core", a_el), a_at + RE::NiPoint3{ 0, 0, 60.0f * a_m }, 0.0f, 0.6f * a_m, 1.3f * a_m, 0.2f, 0.4f, 0.1f, false);
+	if (a_el == "shock") MvArcs(a_at + RE::NiPoint3{ 0, 0, 30.0f }, 380.0f * a_m, 6);
+}
+// a baked effect's name -> its 3D model, if it has one (a_k the card's size: kBakedScale its everyday one)
+bool MvFor(std::string_view a_name, const RE::NiPoint3& a_at, float a_k, float a_delay)
+{
+	const auto us = a_name.find('_');
+	if (us == std::string_view::npos) return false;
+	const std::string_view kind = a_name.substr(0, us), el = a_name.substr(us + 1);
+	if (!MvElement(el) || (kind != "impact" && kind != "pillar" && kind != "nova")) return false;
+	const float m = a_k / kBakedScale;
+	auto go = [kind = std::string(kind), el = std::string(el), a_at, m] {
+		if (kind == "impact") MvImpact(el, a_at + RE::NiPoint3{ 0, 0, 104.0f * m }, m);   // (the card's middle: its foot 10 below the feet it's set at)
+		else if (kind == "pillar") MvPillar(el, a_at, m);
+		else MvNova(el, a_at, m);
+	};
+	if (static int told = 0; told++ < 16) logger::info("movefx: {} as 3D ({} x{:.2f})", a_name, kind, m);
+	if (a_delay > 0.01f) Tasks::Later(a_delay, go); else go();
+	return true;
+}
+
 // a_k: the game's units for one of the workshop's (kBakedScale is its everyday size: the dead stand as tall as the preview's)
 bool BakedAt(std::string_view a_name, const RE::NiPoint3& a_at, float a_k, float a_delay)
 {
+	if (MvFor(a_name, a_at, a_k, a_delay)) return true;
 	const auto* d = BakedDef(a_name);
 	if (!d) { if (static int said = 0; said++ < 8) logger::warn("baked: no effect {}", a_name); return false; }
 	if (g_baked.size() > 40) return false;   // (never a screen of them)
