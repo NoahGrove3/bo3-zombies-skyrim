@@ -601,15 +601,24 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 				} else {
 					list.SetMember("selectedIndex", RE::GFxValue(idx));
 				}
-				DevTools::PressKey(RE::INPUT_DEVICE::kKeyboard, 0x1C, 0.05f);   // (Enter: the entry taken, as if you had)
-				logger::info("journal: Mod Configuration - SkyUI's settings asked for (entry {})", idx);
+				// (Dec 4, the play-test under Dear Diary's journal: the Enter sent here opened nothing - a blurred world and the cursor,
+				// SkyUI's settings never shown) the journal's own call that opens them, when it has one; the Enter otherwise
+				RE::GFxValue menu2;
+				const bool direct = mv->GetVariable(&menu2, "_root.QuestJournalFader.Menu_mc") && menu2.IsObject() && menu2.Invoke("ConfigPanelOpen", nullptr, nullptr, 0);
+				if (!direct) DevTools::PressKey(RE::INPUT_DEVICE::kKeyboard, 0x1C, 0.05f);   // (Enter: the entry taken, as if you had)
+				logger::info("journal: Mod Configuration - SkyUI's settings asked for (entry {}, {})", idx, direct ? "its own call" : "Enter");
 				step = 1, t0 = now;
 			} else if (now - t0 > 0.6) {
 				logger::info("journal: Mod Configuration - the entry wasn't found: Skyrim's journal shown instead");
 				step = 9;
 			}
 		} else if (step == 1) {
-			if (panelUp) step = 2;
+			if (static double said = -1; now - said > 0.5) {   // (Dec 4) what the settings page's holder says, while waiting for it
+				said = now;
+				logger::info("journal: Mod Configuration - waiting: panel visible {} fader alpha {:.0f} fader visible {}", vis.IsBool() ? (vis.GetBool() ? "yes" : "no") : "?",
+					alpha.IsNumber() ? alpha.GetNumber() : -1.0, fvis.IsBool() ? (fvis.GetBool() ? "yes" : "no") : "?");
+			}
+			if (panelUp && now - t0 > 0.35) step = 2;
 			else if (now - t0 > 2.0) logger::info("journal: Mod Configuration - SkyUI's page didn't come up: Skyrim's journal shown instead"), step = 9;
 		} else if (step == 2 && !panelUp) {
 			logger::info("journal: Mod Configuration closed - ours again");
