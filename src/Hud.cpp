@@ -6984,6 +6984,17 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// Skyrim's cursor never shows: ours (DrawPingCursor) is drawn in its place, on the main menu and in game
 			// (the world map moves Skyrim's cursor without its cursor menu: ours is drawn there too)
 			const bool cursorUp = uiM && (uiM->IsMenuOpen(RE::CursorMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MapMenu::MENU_NAME));
+			// (Noah: "must match FOV, not zoom/blur, not pause" - the play-test, Dec 4: the inventory still blurred the night behind it)
+			// Skyrim's menu blur stopped while the inventory, magic, Tab, map, a container or a shop is up: the dead stay plain behind it
+			if (uiM && !uiM->IsMenuOpen(RE::MainMenu::MENU_NAME)) {
+				const bool itemMenus = uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME) || uiM->IsMenuOpen(RE::TweenMenu::MENU_NAME) ||
+				                       uiM->IsMenuOpen(RE::MapMenu::MENU_NAME) || uiM->IsMenuOpen(RE::ContainerMenu::MENU_NAME) || uiM->IsMenuOpen(RE::BarterMenu::MENU_NAME) ||
+				                       uiM->IsMenuOpen(RE::GiftMenu::MENU_NAME);
+				if (auto* bm = RE::UIBlurManager::GetSingleton(); itemMenus && bm && bm->blurEffect && bm->blurCount > 0) {
+					RE::ImageSpaceModifierInstanceForm::Stop(bm->blurEffect);
+					if (static bool told = false; !told) told = true, logger::info("menus: Skyrim's menu blur stopped behind the item menus");
+				}
+			}
 			// (Noah, Dec 3: Dear Diary's cursor, his pick) in Skyrim's own menus its cursor menu - Dear Diary's glowing cursor - shows; ours
 			// stays on our own screens and on the world map where Skyrim's cursor moves without its cursor menu
 			// (only one of Skyrim's own menus under it, none of ours over it: our screens keep our cursor)
