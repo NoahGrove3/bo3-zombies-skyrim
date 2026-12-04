@@ -2245,7 +2245,10 @@ namespace coa
 				const RE::NiPoint3 c = FoeCentre(a);
 				const float d = c.GetDistance(a_from);
 				if (d > a_range) continue;
-				if (Spellcraft::WorldHit(a_from, c) <= 0.97f) continue;   // (a wall or the ground between: not seen)
+				// (a wall or the ground between: not seen) (Dec 4, the play-test: "nothing" with the dead two steps away - the ray to its
+				// centre met its own body first, which at arm's length is far short of 97% of the way: the near ones were never found, so
+				// the wand homed on far ones) blocked only if what it met lies short of the body itself
+				if (const float f = Spellcraft::WorldHit(a_from, c); f <= 1.0f && f * d < d - 75.0f) continue;
 				all.emplace_back(d, a);
 			}
 			std::sort(all.begin(), all.end(), [](const auto& x, const auto& y) { return x.first < y.first; });

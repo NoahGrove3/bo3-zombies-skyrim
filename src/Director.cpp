@@ -473,6 +473,29 @@ namespace coa
 			world->PickObject(pick);
 			return pick.rayOutput.HasHit();
 		}
+		// (Dec 4, the play-test: a ray from your chest to one of the dead met your own body or the one it was aimed at - every one was
+		// "out of sight", so one called stuck was set down elsewhere even as you watched it) your eyes to one of the dead: your own body
+		// not counted, and anything within its own reach of the far end taken for the body itself
+		bool SightBlocked(RE::PlayerCharacter* a_player, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to)
+		{
+			auto* world = a_player && a_player->GetParentCell() ? a_player->GetParentCell()->GetbhkWorld() : nullptr;
+			if (!world) return false;
+			const float s = RE::bhkWorld::GetWorldScale();
+			RE::CFilter self{};
+			a_player->GetCollisionFilterInfo(self);
+			RE::bhkPickData pick;
+			pick.rayInput.from = RE::hkVector4(a_from * s);
+			pick.rayInput.to = RE::hkVector4(a_to * s);
+			pick.rayInput.filterInfo.SetSystemGroup(self.GetSystemGroup());
+			pick.rayInput.filterInfo.SetCollisionLayer(RE::COL_LAYER::kLOS);
+			{
+				RE::BSReadLockGuard lock(world->worldLock);
+				world->PickObject(pick);
+			}
+			if (!pick.rayOutput.HasHit()) return false;
+			const float d = a_from.GetDistance(a_to);
+			return pick.rayOutput.hitFraction * d < d - 75.0f;
+		}
 		// (Noah: "in the wild or a dungeon the enemies should spawn randomly within 25 meters of the player on floor level
 		// and not in any objects - only clear spaces") a spot 7-25 m from you on the floor you stand on: open above it
 		// (no roof, table or shelf over it, room to stand), clear all round (no wall, rock or prop touching it), and not
@@ -3949,7 +3972,7 @@ namespace coa
 					const float yaw = a_player->GetAngleZ();
 					const float dx = zp.x - pp.x, dy = zp.y - pp.y, len = std::max(1.0f, std::hypot(dx, dy));
 					const float facing = (dx * std::sin(yaw) + dy * std::cos(yaw)) / len;  // 1 straight ahead
-					inView = facing > 0.45f && dist < 2500.0f && !RayBlocked(a_player->GetParentCell(), pp + RE::NiPoint3{ 0, 0, 110.0f }, zp + RE::NiPoint3{ 0, 0, 90.0f });
+					inView = facing > 0.45f && dist < 2500.0f && !SightBlocked(a_player, pp + RE::NiPoint3{ 0, 0, 110.0f }, zp + RE::NiPoint3{ 0, 0, 90.0f });
 				}
 				// (filming: in the free camera your body isn't updated and the dead can't always reach it - each one called stuck was
 				// reburied and came again, over and over, "less of them spawning") no reburials while the free camera is out
