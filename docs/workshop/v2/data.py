@@ -2608,6 +2608,24 @@ INSTALLED['extra'] = 'The game\'s DLL changed (old in Data\\_to_delete\\before_c
 INSTALLS[NB41] = '2026-12-04 01:15'
 U('ui_dddm', st='ready')
 
+# (Dec 4, 11:18-) his answers: keep Widescreen Scale Removed; the test launch without Skyrim Together; the shards are the no-spell rapier's look
+NB42 = '02b81bd'
+SYSTEMS_CHECKED = NB42
+WAITING = [w for w in WAITING if w.get('what') not in ('Keep Widescreen Scale Removed?', 'The 60 FPS: one test launch without Skyrim Together')]
+U('pt_fps', st='built', since=NB42, what='Found (Dec 4): Skyrim\'s own frame lock, bLockFramerate. It is on unless an INI turns it off - the "90fps" mod (one of the Small extras you took out Nov 28) turned it off, so the 60 came back with it gone. Not Skyrim Together: the test launch through SKSE alone was 59 too. Turned off live in the game, the main menu went 59 -> 120 (our menu cap) and play 79. The mod now turns it off itself whenever our VSync setting is off (adbaca6).',
+  how='Play a night with the FPS counter up; open a menu.', look='Over 60 in play (79 at Riverwood by day); 120 in menus.')
+F('st_asiboth', 'stability', 'No "incompatible" box starting through SKSE', 'built', 'Started through skse64_loader (the way Nexus players start), both copies of the mod loaded: the .asi came up first, the SKSE copy stepped aside, and SKSE held the game at "CurseOfAlduin.dll: reported as incompatible during load". Now the .asi stays quiet wherever SKSE is loaded, and if it came up first anyway the SKSE copy takes over (0d3847c). Through Skyrim Together only the SKSE copy ever loaded - why you never saw it.',
+  how='Start the game through skse64_loader.exe once.', look='No message box; the main menu as usual.', since=NB42)
+F('cw_ssnone_smooth', 'classes', 'The Spellsword\'s no-spell glow: smooth white', 'built', 'Your answer (Dec 4, shown the Spellbound Rapier III in the game): the white shards were the rapier\'s no-spell look (your Nov 25 white) - its strips, motes and glow cloud made glitchy white clumps along the blade. Your pick, "Smooth white glow": now the steel\'s own skin of light alone, slow and even, brightest at its edges - no sparkles, no clumps. All five rapiers, both hands; the workshop\'s preview the same (02b81bd).',
+  how='Tester\'s Kit: the Spellsword at each tier with no spell in your other hand; swing it.', look='A soft, even white glow along the blade; nothing flying off it.', since=NB42)
+U('ui_dddm', what=FEATURES[[f['id'] for f in FEATURES].index('ui_dddm')]['what'] + ' Your answer (Dec 4): keep Widescreen Scale Removed. Seen on the map: Dear Diary\'s legend strip (Shift: Toggle Legend) stands open across the bottom of the map.')
+LATEST = dict(build=NB42, when='Dec 4, midday', title='The 60 FPS found; the white shards gone; no "incompatible" box', changes=[
+    'The 60 FPS: Skyrim\'s own frame lock, which the "90fps" mod had turned off - our mod turns it off now (59 -> 120 in menus).',
+    'The white shards: the no-spell rapier\'s look, now a smooth white glow (your pick).',
+    'Starting through SKSE no longer stops at an "incompatible" box.',
+    'Widescreen Scale Removed kept (your answer).',
+] + LATEST['changes'][:5])
+
 def main():
     class_looks()
     wonder_looks()

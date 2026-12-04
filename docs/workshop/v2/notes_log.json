@@ -2510,5 +2510,39 @@
     "done": "The E: Dear Diary's prompt showing for our effects' nameless pieces in the world - no prompt on nameless things now. The white sheets: the move effects placed as world objects (7d173a3 hangs them on the scene) and the zombies' red beams - checked in game next."
    }
   ]
+ },
+ {
+  "build": "Your answers in chat, Dec 4 midday - built as 0d3847c, adbaca6, 02b81bd",
+  "date": "2026-12-04",
+  "notes": [
+   {
+    "when": "2026-12-04 11:20",
+    "where": "chat",
+    "note": "Keep Widescreen Scale Removed?",
+    "choice": "Keep that mod",
+    "done": "Kept in SKSE\\\\Plugins."
+   },
+   {
+    "when": "2026-12-04 11:20",
+    "where": "chat",
+    "note": "One test launch without Skyrim Together?",
+    "choice": "Yes, test it",
+    "done": "Through SKSE alone: 59 too (not Skyrim Together). It showed the 'incompatible' box (fixed, 0d3847c). The cause found: Skyrim's own bLockFramerate, the 90fps mod had turned off; ours turns it off now (adbaca6)."
+   },
+   {
+    "when": "2026-12-04 11:31",
+    "where": "chat",
+    "note": "(photo) SKSE Plugin Loader: CurseOfAlduin.dll reported as incompatible during load",
+    "choice": "",
+    "done": "The .asi and the SKSE copy both loaded; now the .asi stands aside where SKSE is (0d3847c)."
+   },
+   {
+    "when": "2026-12-04 11:41",
+    "where": "chat",
+    "note": "Is this the white shards? / the no-spell look",
+    "choice": "Yes, that's them / Smooth white glow",
+    "done": "The no-spell rapier look remade as the steel's skin of light alone (02b81bd)."
+   }
+  ]
  }
 ]

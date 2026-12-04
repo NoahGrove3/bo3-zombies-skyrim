@@ -2659,12 +2659,12 @@
    "id": "pt_fps",
    "sys": "world",
    "t": "Frame rate unlimited in play, 120 in the menus",
-   "st": "building",
-   "what": "Still 58 after the VSync line (Dec 4 play-test, plugged in): the NVIDIA App's Max Frame Rate, Whisper Mode and VSync override are off, Community Shaders' limiter is off, our cap is 165 - and the main menu, with almost nothing to draw, runs at 59 too. The log now shows where a frame goes: 17.2 ms a frame, only 0.3 ms of it handing the picture over (Present) and none in our cap. So something inside the game holds each frame to 1/60 s before it is drawn - not the card, not Windows, not ours. Loaded in the game: Steam's and NVIDIA's overlays (neither limits), and Skyrim Together's client with its Chromium overlay - the prime suspect. Next: one launch through SKSE alone (without Skyrim Together) to see if the 60 goes.",
-   "how": "Play for a few minutes with the frame counter on (or tell me and I read the log).",
-   "look": "Over 60 FPS (up to our cap of 165) where the game can run it.",
+   "st": "built",
+   "what": "Found (Dec 4): Skyrim's own frame lock, bLockFramerate. It is on unless an INI turns it off - the \"90fps\" mod (one of the Small extras you took out Nov 28) turned it off, so the 60 came back with it gone. Not Skyrim Together: the test launch through SKSE alone was 59 too. Turned off live in the game, the main menu went 59 -> 120 (our menu cap) and play 79. The mod now turns it off itself whenever our VSync setting is off (adbaca6).",
+   "how": "Play a night with the FPS counter up; open a menu.",
+   "look": "Over 60 in play (79 at Riverwood by day); 120 in menus.",
    "note": "\"It was running at 60 FPS\"",
-   "since": "c202d2e"
+   "since": "02b81bd"
   },
   {
    "id": "pt_sounds",
@@ -3058,11 +3058,33 @@
    "sys": "hud",
    "t": "Dear Diary Dark Mode, screen by screen",
    "st": "ready",
-   "what": "Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map's frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim's menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD's look (its HUD carries SkyHUD's own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod's own. Kept of yours: your TrueHUD settings (Dear Diary's would have wiped your enemy bars' and could turn TrueHUD's own player bars on) and your SkyUI settings (Dear Diary's item card offsets added to them); SkyHUD's dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary's inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4). Dec 4 (c202d2e): Dear Diary's cursor - the bronze arrow and its red gem fading up and down - is now the cursor on every screen, the main menu and the mod's own too (drawn by us at its own size; the picture made on your PC from your Dear Diary file). Its screens were stretched on your 16:10 laptop: Skyrim stretches every menu to fill a screen that isn't 16:9, which Widescreen Scale Removed undid until you took out \"Small extras\" on Nov 28 - it is back in (only it), so the Inventory and Magic panels are Dear Diary's width again and the Tab box its shape; ours no longer stretches the Tab menu. Dear Diary's Activate prompt no longer shows a lone E for our effects' nameless pieces.",
+   "what": "Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map's frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim's menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD's look (its HUD carries SkyHUD's own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod's own. Kept of yours: your TrueHUD settings (Dear Diary's would have wiped your enemy bars' and could turn TrueHUD's own player bars on) and your SkyUI settings (Dear Diary's item card offsets added to them); SkyHUD's dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary's inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4). Dec 4 (c202d2e): Dear Diary's cursor - the bronze arrow and its red gem fading up and down - is now the cursor on every screen, the main menu and the mod's own too (drawn by us at its own size; the picture made on your PC from your Dear Diary file). Its screens were stretched on your 16:10 laptop: Skyrim stretches every menu to fill a screen that isn't 16:9, which Widescreen Scale Removed undid until you took out \"Small extras\" on Nov 28 - it is back in (only it), so the Inventory and Magic panels are Dear Diary's width again and the Tab box its shape; ours no longer stretches the Tab menu. Dear Diary's Activate prompt no longer shows a lone E for our effects' nameless pieces. Your answer (Dec 4): keep Widescreen Scale Removed. Seen on the map: Dear Diary's legend strip (Shift: Toggle Legend) stands open across the bottom of the map.",
    "how": "Open the main menu, the Esc journal, the Tab menu, the Inventory, Magic and the Map; move the mouse on each.",
    "look": "Dear Diary's bronze arrow with the pulsing red gem everywhere; the Inventory panel about half the screen wide, letters not tall and thin; the Tab box square-ish, its icons round.",
    "note": "\"skip Untarnished UI and just use Dear Diary Dark Mode but I want to choose which screens so add this to the workshop for me to choose which screens and UI are available for me to switch out my mods.\"",
    "since": "d3e6cd4"
+  },
+  {
+   "id": "st_asiboth",
+   "sys": "stability",
+   "t": "No \"incompatible\" box starting through SKSE",
+   "st": "built",
+   "what": "Started through skse64_loader (the way Nexus players start), both copies of the mod loaded: the .asi came up first, the SKSE copy stepped aside, and SKSE held the game at \"CurseOfAlduin.dll: reported as incompatible during load\". Now the .asi stays quiet wherever SKSE is loaded, and if it came up first anyway the SKSE copy takes over (0d3847c). Through Skyrim Together only the SKSE copy ever loaded - why you never saw it.",
+   "how": "Start the game through skse64_loader.exe once.",
+   "look": "No message box; the main menu as usual.",
+   "note": "",
+   "since": "02b81bd"
+  },
+  {
+   "id": "cw_ssnone_smooth",
+   "sys": "classes",
+   "t": "The Spellsword's no-spell glow: smooth white",
+   "st": "built",
+   "what": "Your answer (Dec 4, shown the Spellbound Rapier III in the game): the white shards were the rapier's no-spell look (your Nov 25 white) - its strips, motes and glow cloud made glitchy white clumps along the blade. Your pick, \"Smooth white glow\": now the steel's own skin of light alone, slow and even, brightest at its edges - no sparkles, no clumps. All five rapiers, both hands; the workshop's preview the same (02b81bd).",
+   "how": "Tester's Kit: the Spellsword at each tier with no spell in your other hand; swing it.",
+   "look": "A soft, even white glow along the blade; nothing flying off it.",
+   "note": "",
+   "since": "02b81bd"
   }
  ],
  "decisions": [],
@@ -4277,39 +4299,19 @@
   }
  ],
  "latest": {
-  "build": "c202d2e",
-  "when": "Dec 4, 01:15",
-  "title": "Dear Diary's cursor everywhere, its screens in proportion, the 3D effects drawn",
+  "build": "02b81bd",
+  "when": "Dec 4, midday",
+  "title": "The 60 FPS found; the white shards gone; no \"incompatible\" box",
   "changes": [
+   "The 60 FPS: Skyrim's own frame lock, which the \"90fps\" mod had turned off - our mod turns it off now (59 -> 120 in menus).",
+   "The white shards: the no-spell rapier's look, now a smooth white glow (your pick).",
+   "Starting through SKSE no longer stops at an \"incompatible\" box.",
+   "Widescreen Scale Removed kept (your answer).",
    "Dear Diary's cursor (bronze arrow, pulsing red gem) on every screen, the main menu too.",
    "Dear Diary's screens in proportion on your 16:10 laptop (Widescreen Scale Removed back in; ours stops stretching the Tab menu).",
    "No lone E prompt on our effects' pieces.",
    "The moves' 3D effects drawn at last (hung on the scene).",
-   "FPS: the 60 is held inside the game, not by the card or Windows - the log now shows where each frame goes.",
-   "Dear Diary Dark Mode on the screens you picked; ours everywhere else.",
-   "The class moves' hits, pillars and novas as our own 3D effects, matched to the previews.",
-   "The Dragonborn Cloak's sparks smaller and softer, no streaks.",
-   "Skyrim's own VSync line set to 0 at launch while ours is off (the 60 FPS cap).",
-   "In-game UI > Dear Diary: pick Dear Diary Dark Mode screen by screen.",
-   "Keyboard and mouse take over by themselves; the controller only when really pressed.",
-   "The map: no compass or bars of ours over Skyrim's; the cities at the left.",
-   "The journal: Echo Altar quests under The Curse of Alduin.",
-   "The crosshair: our dot gone - SmoothCam's in third person, Skyrim's in first.",
-   "The Carian Wand: aims at the crosshair, homes on the nearest foe fighting you, textured, its orb at the point.",
-   "The Dragonborn Cloak rebuilt to its preview.",
-   "The Spellsword armour visible on men.",
-   "One click per word again; the party only from CO-OP PARTY.",
-   "Credits and Creations show (they were opening under our painting).",
-   "A soft black band behind the chosen word.",
-   "The crash as the main menu came up: fixed (our menu told Skyrim's list its choice on the first frame, while Skyrim was still filling it).",
-   "The Alduin painting slowly zooms in and out and drifts on the launch, the main menu, and a new game's and a save's loading.",
-   "Select, Tab open and Tab switch remade from your menu-move low hums (your Sounds tab notes).",
-   "The crosshair: your ember dot.",
-   "The Spellsword wears Skyrim's Elven armour, fitted to you, in its dark blue tiers.",
-   "The three ring trials carry the carved rune ring across the whole circle, turning; the Priest's Seals are floating rune seals, chained, three blows to shatter.",
-   "Skills: Skyrim's stars with our top, skill tablets and perk card.",
-   "Map: the paper map as it is, with our top, compass rose, altar marks, legend and the ten cities - a freed one travelled to by day.",
-   "Kept: the Dragonborn Cloak (your pick)."
+   "FPS: the 60 is held inside the game, not by the card or Windows - the log now shows where each frame goes."
   ]
  },
  "waiting": [
@@ -4319,23 +4321,24 @@
    "where": "Now > To test",
    "what": "The Tester's Kit's new page",
    "about": "Cast it in game: every section, a few buttons in each."
-  },
-  {
-   "tab": "now",
-   "sub": "decisions",
-   "where": "Now > Decisions",
-   "what": "Keep Widescreen Scale Removed?",
-   "about": "Dear Diary's screens were stretched on your laptop because Skyrim stretches every menu to a 16:10 screen. Widescreen Scale Removed (one of the \"Small extras\" you took out Nov 28) undoes that - I put it back in so they look right. Keep it, or I build the same fix into our mod and take it out again."
-  },
-  {
-   "tab": "now",
-   "sub": "decisions",
-   "where": "Now > Decisions",
-   "what": "The 60 FPS: one test launch without Skyrim Together",
-   "about": "Everything outside the game is ruled out. With your OK I launch once through SKSE alone (no co-op) to see whether Skyrim Together's client is what holds it at 60."
   }
  ],
  "builds": [
+  {
+   "sha": "02b81bd",
+   "when": "2026-12-04 11:43",
+   "what": "The white shards: the Spellsword's no-spell look (white, o1) - its strips, motes and glow volume made glitchy white clumps along the rapier. Noah's pick: a smooth white glow - the steel's own skin of light alone, slow, rim-lit; the workshop's preview the same"
+  },
+  {
+   "sha": "adbaca6",
+   "when": "2026-12-04 11:37",
+   "what": "The 60 FPS found: Skyrim's own frame lock (bLockFramerate), which the '90fps' mod had turned off until it went out with the small extras on Nov 28. Ours turns it off while our VSync setting is off (tested live: the main menu 59 -> 120, our menu cap)"
+  },
+  {
+   "sha": "0d3847c",
+   "when": "2026-12-04 11:33",
+   "what": "Started through skse64_loader (the way Nexus players start), the .asi came up first and the SKSE copy stepped aside: SKSE warned 'CurseOfAlduin.dll: reported as incompatible during load' and held the game at that box. Now the .asi stays quiet where SKSE is loaded, and if it came up first anyway the SKSE copy takes over and the .asi stands down"
+  },
   {
    "sha": "c202d2e",
    "when": "2026-12-04 00:50",
@@ -11514,6 +11517,40 @@
      "note": "There is also this floating like with E pop up and the visuals are definitely broken",
      "choice": "",
      "done": "The E: Dear Diary's prompt showing for our effects' nameless pieces in the world - no prompt on nameless things now. The white sheets: the move effects placed as world objects (7d173a3 hangs them on the scene) and the zombies' red beams - checked in game next."
+    }
+   ]
+  },
+  {
+   "build": "Your answers in chat, Dec 4 midday - built as 0d3847c, adbaca6, 02b81bd",
+   "date": "2026-12-04",
+   "notes": [
+    {
+     "when": "2026-12-04 11:20",
+     "where": "chat",
+     "note": "Keep Widescreen Scale Removed?",
+     "choice": "Keep that mod",
+     "done": "Kept in SKSE\\\\Plugins."
+    },
+    {
+     "when": "2026-12-04 11:20",
+     "where": "chat",
+     "note": "One test launch without Skyrim Together?",
+     "choice": "Yes, test it",
+     "done": "Through SKSE alone: 59 too (not Skyrim Together). It showed the 'incompatible' box (fixed, 0d3847c). The cause found: Skyrim's own bLockFramerate, the 90fps mod had turned off; ours turns it off now (adbaca6)."
+    },
+    {
+     "when": "2026-12-04 11:31",
+     "where": "chat",
+     "note": "(photo) SKSE Plugin Loader: CurseOfAlduin.dll reported as incompatible during load",
+     "choice": "",
+     "done": "The .asi and the SKSE copy both loaded; now the .asi stands aside where SKSE is (0d3847c)."
+    },
+    {
+     "when": "2026-12-04 11:41",
+     "where": "chat",
+     "note": "Is this the white shards? / the no-spell look",
+     "choice": "Yes, that's them / Smooth white glow",
+     "done": "The no-spell rapier look remade as the steel's skin of light alone (02b81bd)."
     }
    ]
   }
@@ -23354,7 +23391,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "c202d2e",
+ "checked": "02b81bd",
  "tablooks": {
   "fushammer": [
    {
