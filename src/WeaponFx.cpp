@@ -43,6 +43,8 @@ namespace coa::WeaponFx
 					n.remove_prefix(3), again = true;
 				}
 			}
+			// (Dec 4: every look is now one thin edge glint - tools/weaponfx.py GLINT) at every tier; the tiers in its strength
+			if (n.starts_with("aura_rim")) return true;
 			if (a_tier >= 4) return true;
 			if (layer > 0) return false;
 			if (a_tier >= 3) return true;
@@ -100,6 +102,189 @@ namespace coa::WeaponFx
 			return {};
 		}
 
+		// ---------------------------------------------------------------- the swing's trail
+		// (Noah, Dec 4: "really good weapon trail effects made for each weapon type" - his picks: the class, Tablet, relic and wonder
+		// weapons; a clean blade ribbon, a smooth arc the width of the blade following the edge's path and fading in about a quarter
+		// second; every swing, light short, heavy longer and brighter) a ribbon in the look's own colour (tools/weapontrail.py:
+		// wtrail_<colour>.nif, sixteen bones, newest first) hung in the scene; each frame of a swing the blade's edge - from its
+		// base to its tip, the two marks its look carries (WT_Base / WT_Tip) - is kept, and the bones are put where it was, so the
+		// ribbon is the surface the edge swept. How much of the blade sweeps it, and how long it lasts, by the weapon's kind.
+		constexpr int kTB = 16;
+		struct Smp { float t; RE::NiPoint3 a, b; bool on; };
+		struct Trail
+		{
+			RE::NiPointer<RE::NiAVObject> obj;
+			std::string col;
+			RE::NiAVObject* bone[kTB]{};
+			std::vector<RE::BSEffectShaderMaterial*> mats;
+			std::deque<Smp> h;
+			float bright = -1.0f;
+			void Detach()
+			{
+				if (obj && obj->parent) obj->parent->DetachChild2(obj.get());
+			}
+		};
+		Trail g_trail[2];
+		float g_clock = 0.0f;
+
+		std::string PaletteOf(RE::NiAVObject* a_art)
+		{
+			std::string col;
+			if (!a_art) return col;
+			RE::BSVisit::TraverseScenegraphGeometries(a_art, [&](RE::BSGeometry* g) {
+				auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+				auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
+				if (m && m->greyscaleTexturePath.c_str()) {
+					std::string p = m->greyscaleTexturePath.c_str();
+					for (auto& c : p) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+					if (const auto i = p.rfind("pal_"); i != std::string::npos) {
+						const auto j = p.find(".dds", i);
+						col = p.substr(i + 4, j == std::string::npos ? std::string::npos : j - i - 4);
+						return RE::BSVisit::BSVisitControl::kStop;
+					}
+				}
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+			return col;
+		}
+
+		// how much of the blade sweeps the ribbon (from its base 0 to its tip 1) and how long a light and a heavy swing's lasts
+		struct Kind { float from, to, light, heavy; };
+		Kind KindOf(const RE::TESObjectWEAP* a_w)
+		{
+			using T = RE::WEAPON_TYPE;
+			switch (a_w ? a_w->GetWeaponType() : T::kStaff) {
+			case T::kOneHandDagger: return { 0.30f, 1.0f, 0.10f, 0.20f };   // (short and quick)
+			case T::kOneHandSword: return { 0.25f, 1.0f, 0.14f, 0.26f };    // (the rapier: the length of the blade)
+			case T::kOneHandAxe:
+			case T::kOneHandMace: return { 0.62f, 1.0f, 0.12f, 0.24f };     // (the head alone)
+			case T::kTwoHandSword: return { 0.20f, 1.0f, 0.16f, 0.30f };    // (the quarterstaves and great blades: wide, long)
+			case T::kTwoHandAxe: return { 0.55f, 1.0f, 0.16f, 0.30f };      // (the scythes' and hammers' heads)
+			case T::kHandToHandMelee: return { 0.0f, 1.0f, 0.10f, 0.20f };  // (the claws)
+			default: return { 0.0f, 0.0f, 0.0f, 0.0f };                     // (bows, crossbows, casting staves: no swing)
+			}
+		}
+
+		void TrailTick(int a_hand, const RE::TESForm* a_held, RE::NiAVObject* a_art, float a_dt, int a_tier)
+		{
+			auto& T = g_trail[a_hand];
+			const auto* w = a_held ? a_held->As<RE::TESObjectWEAP>() : nullptr;
+			const Kind K = KindOf(w);
+			auto* wb = a_art ? a_art->GetObjectByName("WT_Base") : nullptr;
+			auto* wt = a_art ? a_art->GetObjectByName("WT_Tip") : nullptr;
+			if (!wb || !wt || K.to <= 0.0f) {
+				T.h.clear();
+				T.Detach();
+				return;
+			}
+			const std::string col = PaletteOf(a_art);
+			if (col.empty()) {
+				T.Detach();
+				return;
+			}
+			if (T.col != col || !T.obj) {
+				T.Detach();
+				T.obj = Gun::LoadModel("CurseOfAlduin\\wfx\\wtrail_" + col + ".nif");
+				T.col = col, T.mats.clear(), T.bright = -1.0f;
+				if (!T.obj) {
+					logger::warn("weaponfx: the {} trail could not be loaded", col);
+					return;
+				}
+				for (int k = 0; k < kTB; ++k) T.bone[k] = T.obj->GetObjectByName(fmt::format("WT{}", k).c_str());
+				RE::BSVisit::TraverseScenegraphGeometries(T.obj.get(), [&](RE::BSGeometry* g) {
+					auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+					if (auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr) T.mats.push_back(m);
+					return RE::BSVisit::BSVisitControl::kContinue;
+				});
+				logger::info("weaponfx: the {} swing trail on the {}-hand weapon", col, a_hand ? "left" : "right");
+			}
+			auto& st = RE::BSShaderManager::State::GetSingleton();
+			RE::NiNode* scene = st.shadowSceneNode[0];
+			if (!scene) return;
+			if (T.obj->parent != scene) {
+				T.Detach();
+				scene->AttachChild(T.obj.get(), true);
+			}
+			// (the root where the world is: its bones are then in world space)
+			{
+				const auto& pw = scene->world;
+				const RE::NiMatrix3 inv = pw.rotate.Transpose();
+				T.obj->local.rotate = inv;
+				T.obj->local.translate = (inv * (RE::NiPoint3{} - pw.translate)) / std::max(0.0001f, pw.scale);
+				T.obj->local.scale = 1.0f / std::max(0.0001f, pw.scale);
+			}
+			// the swing: an attack under way (wind-up to follow-through) - a heavy when the attack is a power attack
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			const auto as = p->AsActorState()->GetAttackState();
+			const bool swing = as == RE::ATTACK_STATE_ENUM::kSwing || as == RE::ATTACK_STATE_ENUM::kHit || as == RE::ATTACK_STATE_ENUM::kFollowThrough;
+			bool heavy = false;
+			if (auto* proc = p->GetActorRuntimeData().currentProcess; proc && proc->high && proc->high->attackData) {
+				heavy = proc->high->attackData->data.flags.any(RE::AttackData::AttackFlag::kPowerAttack);
+			}
+			const RE::NiPoint3 b0 = wb->world.translate, t0 = wt->world.translate;
+			const RE::NiPoint3 a = b0 + (t0 - b0) * K.from, b = b0 + (t0 - b0) * K.to;
+			g_clock += a_dt;
+			T.h.push_front({ g_clock, a, b, swing });
+			const float life = heavy ? K.heavy : K.light;
+			while (T.h.size() > 2 && g_clock - T.h.back().t > 0.5f) T.h.pop_back();
+			// each bone one moment back along the ribbon's life (life / 15 apart), the blade's edge where it was then
+			auto at = [&](float back, RE::NiPoint3& A, RE::NiPoint3& B, bool& on) {
+				const float want = g_clock - back;
+				for (size_t i = 0; i + 1 < T.h.size(); ++i) {
+					const auto& n = T.h[i];
+					const auto& o = T.h[i + 1];
+					if (o.t <= want) {
+						const float k = (want - o.t) / std::max(1e-5f, n.t - o.t);
+						A = o.a + (n.a - o.a) * k, B = o.b + (n.b - o.b) * k, on = n.on && o.on;
+						return true;
+					}
+				}
+				return false;
+			};
+			int lit = 0;
+			for (int k = 0; k < kTB; ++k) {
+				auto* bone = T.bone[k];
+				if (!bone) continue;
+				RE::NiPoint3 A = a, B = b;
+				bool on = false;
+				const bool have = at(life * k / float(kTB - 1), A, B, on);
+				RE::NiPoint3 X = B - A;
+				const float len = X.Length();
+				if (!have || !on || len < 1.0f) {
+					bone->local.scale = 0.0f;   // (no swing then: that stretch of the ribbon is nothing)
+				} else {
+					X.Unitize();
+					// Y: the way the edge was moving (the ribbon runs back along it); Z across both
+					RE::NiPoint3 A2, B2;
+					bool on2;
+					RE::NiPoint3 Y = { 0, 0, 1 };
+					if (at(life * (k + 0.5f) / float(kTB - 1), A2, B2, on2)) Y = (A + B) * 0.5f - (A2 + B2) * 0.5f;
+					Y = Y - X * Y.Dot(X);
+					if (Y.Length() < 1e-3f) Y = X.Cross({ 0, 0, 1 });
+					Y.Unitize();
+					const RE::NiPoint3 Z = X.Cross(Y);
+					RE::NiMatrix3 R;
+					R.entry[0][0] = X.x, R.entry[1][0] = X.y, R.entry[2][0] = X.z;
+					R.entry[0][1] = Y.x, R.entry[1][1] = Y.y, R.entry[2][1] = Y.z;
+					R.entry[0][2] = Z.x, R.entry[1][2] = Z.y, R.entry[2][2] = Z.z;
+					bone->local.rotate = R;
+					bone->local.translate = (A + B) * 0.5f;
+					bone->local.scale = len;
+					++lit;
+				}
+			}
+			// how bright: a heavy brighter; the tiers as the glint (a class weapon's), every other weapon of ours at full
+			static constexpr float kTierK[5] = { 0.55f, 0.55f, 0.75f, 1.0f, 1.3f };
+			const float bright = lit < 2 ? 0.0f : (heavy ? 1.5f : 1.0f) * (a_tier < 0 ? 1.0f : kTierK[std::clamp(a_tier, 0, 4)]);
+			if (std::abs(bright - T.bright) > 0.01f) {
+				T.bright = bright;
+				for (auto* m : T.mats) m->baseColorScale = bright;
+			}
+			RE::NiUpdateData ud;
+			ud.time = 0.0f;
+			T.obj->Update(ud);
+		}
+
 		RE::NiNode* Host(RE::NiAVObject* a_root, const RE::NiAVObject* a_ours, bool a_left)
 		{
 			auto* wn = a_root ? a_root->GetObjectByName(a_left ? "SHIELD" : "WEAPON") : nullptr;
@@ -155,6 +340,12 @@ namespace coa::WeaponFx
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		const bool ok = p && p->Is3DLoaded() && p->AsActorState()->IsWeaponDrawn();
+		static auto last = std::chrono::steady_clock::now();
+		const auto nowT = std::chrono::steady_clock::now();
+		const float dt = std::clamp(std::chrono::duration<float>(nowT - last).count(), 0.0f, 0.1f);
+		last = nowT;
+		const auto* cam = RE::PlayerCamera::GetSingleton();
+		const int view = cam && cam->IsInFirstPerson() ? 1 : 0;   // (the trail follows the blade you see)
 		for (int hand = 0; hand < 2; ++hand) {
 			auto* held = ok ? p->GetEquippedObject(hand == 1) : nullptr;
 			const auto art = held && held->IsWeapon() ? ArtFor(held, hand == 1) : std::string_view{};
@@ -190,7 +381,7 @@ namespace coa::WeaponFx
 					// (Noah, Nov 29 evening: the Carian Wand's look "gets brighter through the tiers") the wand wears its whole look
 					// from Tier I, brighter each tier; every other class weapon shows more of its look each tier
 					static constexpr float kRamp[5] = { 0.45f, 0.45f, 0.7f, 1.0f, 1.35f };
-					const bool ramp = lk == 1 || lk == 10;
+					const bool ramp = true;   // (Dec 4: one edge glint for every look - each tier brighter, as the wand's always was)
 					const float gain = t < 0 ? 1.0f : (ramp ? kRamp : kTierGain)[std::clamp(t, 0, 4)];
 					const int shownT = ramp && t >= 1 ? std::max(t, 3) : t;
 					if (gain != H.gain) {
@@ -229,6 +420,12 @@ namespace coa::WeaponFx
 					RE::NiUpdateData ud;
 					H.obj->Update(ud);
 				}
+			}
+			{
+				const int lk = hand == 0 ? Classes::HandLookKey() : -1;
+				const int t = lk >= 0 && held ? Kit::TierOfWeapon(held) : -1;
+				auto& Hv = g_hung[hand][view];
+				TrailTick(hand, held, ok && !art.empty() && Hv.obj && Hv.obj->parent ? Hv.obj.get() : nullptr, dt, t);
 			}
 		}
 	}

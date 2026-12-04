@@ -427,10 +427,12 @@ function lookStyle(d, look) {
   const h1 = COLS[p1] || p1, h2 = COLS[p2] || p2, c1 = new THREE.Color(h1), c2 = new THREE.Color(h2).lerp(new THREE.Color('#ffffff'), .55), c0 = new THREE.Color(h1).multiplyScalar(.18);
   // (Noah, Dec 4: the white shards were the no-spell rapier's look - his pick "Smooth white glow") the steel's own glow alone, as the game now
   // draws it: no particles, no volume, the look's strips not drawn (weaponFx)
-  if (SMOOTH_ART(d)) Object.assign(st, { pn: 0, vol: 0, smooth: true });
+  if (SMOOTH_ART(d)) Object.assign(st, { pn: 0, vol: 0, smooth: true, glint: true, flames: null, boltEdge: false });
   return Object.assign(st, { el, c0: '#' + c0.getHexString(), c1: '#' + c1.getHexString(), c2: '#' + c2.getHexString() });
 }
-function SMOOTH_ART(d) { return /_ss_none(_L)?$/.test((d && d.key) || ''); }
+// (Noah, Dec 4: "the weapon looks need to be more subtle so it's not hard to see the actual blade" - his pick: a thin edge glint at rest,
+// for the class, Tablet, relic and wonder weapons - every look of ours) the look's strips, particles and cloud not drawn; the steel's edge alone
+function SMOOTH_ART(d) { return !!(d && d.key); }
 
 // ================================================================ (Nov 30) the spell models in 3D
 // (Noah, Nov 30: "The models textures needs to be 4k 3D 360 degrees" - his pick: real 3D shapes) each spell's Magic-menu model built

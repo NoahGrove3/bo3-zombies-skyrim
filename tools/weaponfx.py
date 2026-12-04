@@ -770,6 +770,9 @@ for _k, _f in FILL.items(): LOOK[_k]['fill'] = _f
 LOOKS = list(LOOK)
 
 
+GLINT = True   # (Dec 4: every look a thin edge glint at rest)
+
+
 def SMOOTH_KEY(key): return key.endswith('_ss_none') or key.endswith('_ss_none_L')
 
 
@@ -785,6 +788,13 @@ def art(key):
     # own skin of light alone: no strips, no motes, no volume
     smooth = SMOOTH_KEY(key)
     for pi, F in enumerate(Fs):
+        # (Noah, Dec 4, in game: "the weapon looks need to be more subtle so it's not hard to see the actual blade. It should look super
+        # clean and simple animations with really good weapon trail effects" - his picks: at rest "a thin edge glint" - the blade fully
+        # visible, a fine line of its colour along the edge, slowly breathing; the swing's trail is its own model, tools/weapontrail.py)
+        if GLINT:
+            aura(dict(F, glint=True), rows, rng, f'p{pi}_')
+            stats.append((0, True, 0))
+            continue
         if smooth:
             aura(dict(F, smooth=True), rows, rng, f'p{pi}_')
             stats.append((0, True, 0))
@@ -794,6 +804,15 @@ def art(key):
             if li: F2['gain'] = F.get('gain', 1.0) * 0.75
             stats.append(art_part(F2, rows, rng, (f'p{pi}_' if len(Fs) > 1 else '') + (f'l{li}_' if li else '')))
         aura(F, rows, rng, f'p{pi}_')
+    # (Dec 4: the swing's trail - src/WeaponFx.cpp - runs from the blade's base to its tip) two marks in the look's own space: the
+    # ends of the steel along its length, the tip the end away from the grip (the model's origin)
+    pts = np.concatenate([F['V3'] for F in Fs if F.get('V3') is not None and len(F['V3'])]) if any(F.get('V3') is not None for F in Fs) else None
+    if pts is not None and len(pts) > 3:
+        c = pts.mean(0); _, _, vt = np.linalg.svd(pts - c, full_matrices=False); ax = vt[0]
+        pr = (pts - c) @ ax; e1, e2 = c + ax * pr.min(), c + ax * pr.max()
+        tip, base = (e1, e2) if np.linalg.norm(e1) > np.linalg.norm(e2) else (e2, e1)
+        rows.append(f'node WT_Base FX {base[0]:.2f} {base[1]:.2f} {base[2]:.2f}')
+        rows.append(f'node WT_Tip FX {tip[0]:.2f} {tip[1]:.2f} {tip[2]:.2f}')
     jf = WORK / f'{key}.job'
     jf.write_text('\n'.join(rows) + '\n')
     r = subprocess.run([str(TOOLS / 'fxwrite'), str(jf)], capture_output=True, text=True)
@@ -887,6 +906,14 @@ def aura(F, rows, rng, pre):
     TT = remap[T]
     thick = max(0.04, span * 0.004)
     flow = 4.0 if el in ('fire', 'shadowfire') else 8.0
+    if F.get('glint'):   # (Dec 4) the edge alone: the rim light round the steel's outline, a hair off it, breathing slowly
+        rows.append(f'shape {pre}aura_rim tex={GT}aura_flat.dds color=1,1,1,1 scale={1.5 * G:.2f} blend=add palette={GT}pal_{col}.dds rim=1 pulse=3.4,0.6,1.0')
+        Q = P + Nv[used] * thick * 1.2
+        for q, nrm in zip(Q, Nv[used]):
+            rows.append(f'v {q[0]:.3f} {q[1]:.3f} {q[2]:.3f} 0.5 0.5 1 1 1 0.9')
+            rows.append(f'n {nrm[0]:.4f} {nrm[1]:.4f} {nrm[2]:.4f}')
+        for t in TT: rows.append(f't {t[0]} {t[1]} {t[2]}')
+        return
     if F.get('smooth'): flow = 1.5   # (an even glow: the noise barely moving)
     for nm, off, extra, sc in (('mem', thick, f' vscroll={flow:.1f}', 1.15), ('rim', thick * 1.6, ' rim=1', 0.8)):
         if F.get('smooth'): sc *= 0.9 if nm == 'mem' else 2.4   # (even - a flat light, not the noise - and the rim bright enough to read by day)

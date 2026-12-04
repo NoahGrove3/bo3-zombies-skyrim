@@ -522,11 +522,12 @@ function fxStage(cv, o = {}) {
 // every side. Nothing is a card, so no angle shows an edge.
 const MEMVS = `uniform float thick; varying vec3 vN, vV, vP; void main(){ vec3 p = position + normal * thick; vP = position; vec4 w = modelMatrix * vec4(p, 1.);
   vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`;
-const MEMFS = NOISE + `uniform vec3 c1, c2; uniform float time, k, flow, nsc; varying vec3 vN, vV, vP;
+const MEMFS = NOISE + `uniform vec3 c1, c2; uniform float time, k, flow, nsc, glint; varying vec3 vN, vV, vP;
 void main(){ float f = pow(1. - abs(dot(normalize(vN), vV)), 1.6);
   float n = fbm(vP * nsc + vec3(0., -time * flow, time * .3)) * .5 + .5;
   float m = smoothstep(.35, .9, n);
   vec3 col = mix(c1, c2, m * m) * (m * 1.3 + f * .9);
+  if (glint > .5) col = c1 * pow(f, 2.6) * 2.2 * (.8 + .2 * sin(time * 1.85));   // (Dec 4: the thin edge glint, breathing - as the game)
   gl_FragColor = vec4(col * k, 0.); }`;
 function sampleSurface(d, region, rad, n) {   // n points on the model's own triangles, where the look sits (region: the look's own points)
   const tris = [];
@@ -607,7 +608,7 @@ function weaponAura(d, regionPts, o) {
   if (!pts.length) { g.tick = () => {}; return g; }
   // the steel's own glow: a skin of light on its own triangles, flowing through it (never a card: it IS the blade)
   const fl = o.flames && o.flames.length ? o.flames : null;   // (real fire: the skin under it faint and still, no waves)
-  const mu = { thick: { value: span * .0022 }, c1: { value: v3c(c1) }, c2: { value: v3c(c2) }, time: { value: 0 }, k: { value: .5 * k * memK * (fl ? .35 : 1) * (o.smooth ? 1.3 : 1) }, flow: { value: o.smooth ? .15 : fl ? .25 : rise > .5 ? 1.4 : .5 }, nsc: { value: o.smooth ? .02 / span : (o.runes ? 22 : 12) / span } };
+  const mu = { thick: { value: span * .0022 }, c1: { value: v3c(c1) }, c2: { value: v3c(c2) }, time: { value: 0 }, k: { value: .5 * k * memK * (fl ? .35 : 1) * (o.smooth ? 1.3 : 1) }, flow: { value: o.smooth ? .15 : fl ? .25 : rise > .5 ? 1.4 : .5 }, nsc: { value: o.smooth ? .02 / span : (o.runes ? 22 : 12) / span }, glint: { value: o.glint ? 1 : 0 } };
   const mem = new THREE.Mesh(membraneGeo(tris), new THREE.ShaderMaterial({ uniforms: mu, vertexShader: MEMVS, fragmentShader: MEMFS, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...ADD() }));
   mem.layers.enable(1); mem.renderOrder = 3; g.add(mem);
   // what leaves it: particles born on the surface all round it, rising or drifting in the world (not the blade's) up
@@ -647,7 +648,7 @@ function weaponAura(d, regionPts, o) {
     // (Noah's answer, Nov 29 afternoon: "Only the flames' own glow" - no light thrown on the steel, as in the game)
   }
   let bolts = null;
-  if ((E.bolts || (o.boltEdge && fl)) && pts.length > 20) { bolts = Bolts({ el: o.el, width: span * .006, gain: 2.4 * k }); g.add(bolts); }
+  if (!o.glint && (E.bolts || (o.boltEdge && fl)) && pts.length > 20) { bolts = Bolts({ el: o.el, width: span * .006, gain: 2.4 * k }); g.add(bolts); }
   const worldUp = new THREE.Vector3(), q = new THREE.Quaternion();
   g.tick = (t, holder) => {
     mu.time.value = t; P.u.time.value = t;
