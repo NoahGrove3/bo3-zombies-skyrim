@@ -58,6 +58,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_fire = nullptr;     // the shrine orb's purple magic fire: 16x8 flipbook (tools/magicfire.py)
 		ID3D11ShaderResourceView* g_flame = nullptr;    // the aura round a spell emblem: 4x4 atlas of a looping white flame ring (tools/flameaura.py)
 		ID3D11ShaderResourceView* g_frame = nullptr;
+		ID3D11ShaderResourceView* g_ddCursorTex = nullptr;  // (Noah, Dec 4) Dear Diary's cursor: its arrow and its pulsing gem side by side, 58x65 each (cursor_diary.png, made on his PC by tools/diary_cursor.py)
 		ID3D11ShaderResourceView* g_cursorTex = nullptr;  // Noah's cursor: Moonlit Spirit, 8 frames of 128 px side by side (cursor_moonlit.png)    // nine-slice panel: black field, iron and bronze border (tools/uiart.py)
 		ID3D11ShaderResourceView* g_divider = nullptr;  // bronze line with a winged diamond
 		std::atomic<int>          g_clicks{ 0 };        // left clicks since the last frame (menus)
@@ -4136,6 +4137,20 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		void DrawPingCursor(ImDrawList* a_dl, ImVec2 a_tip, float k, float a_now, bool a_always = false)
 		{
 			if (g_padLast && !a_always) return;  // (Noah: "hide the mouse cursor when I'm using a controller") it shows again with the mouse or keyboard
+			// (Noah, Dec 4: "the cursor used in the dear diary mod should be the cursor for every part of the game including the main
+			// menu") Dear Diary's own cursor, drawn as its cursor menu draws it: the bronze arrow, its point at the mouse, and the red gem
+			// over it fading up and down - 169 frames at 60 a second: up over 64, down over 63, then faint for 41 - at the size it has
+			// on a 640x480 stage shown whole (its picture x0.4578, then x0.619 wide and x0.634 tall: 37 x 42.5 at 1080 lines)
+			if (g_ddCursorTex) {
+				const float w = 58.0f * 0.4578f * 0.6190f * 2.25f * k, h = 65.0f * 0.4578f * 0.6342f * 2.25f * k;
+				const int   f = static_cast<int>(a_now * 60.0f) % 169;
+				const float gem = f <= 64 ? f / 64.0f : (f < 128 ? (128 - f) / 64.0f : 1.0f / 64.0f);
+				const auto  tex = ImTextureID(reinterpret_cast<std::uintptr_t>(g_ddCursorTex));
+				const ImVec2 b{ a_tip.x + w, a_tip.y + h };
+				a_dl->AddImage(tex, a_tip, b, { 0.0f, 0.0f }, { 0.5f, 1.0f });
+				a_dl->AddImage(tex, a_tip, b, { 0.5f, 0.0f }, { 1.0f, 1.0f }, IM_COL32(255, 255, 255, static_cast<int>(255.0f * gem)));
+				return;
+			}
 			// (Noah, Nov 27 workshop - the cursor: his pick, the Rune Arrow) a Nordic arrowhead in dark iron with a gold edge and one rune
 			// cut in it, glowing - in every menu (Skyrim's own cursor stays hidden: this is drawn in its place)
 			{
@@ -6196,6 +6211,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\frame.png", nullptr, &g_frame);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\cursor_moonlit.png", nullptr, &g_cursorTex);
+			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\cursor_diary.png", nullptr, &g_ddCursorTex);
+			logger::info("hud: cursor - {}", g_ddCursorTex ? "Dear Diary's (cursor_diary.png), on every screen" : "ours (no cursor_diary.png)");
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\flame_ring.png", nullptr, &g_flame);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\menu_fire.png", nullptr, &g_fire);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\essence.png", nullptr, &g_essence);
@@ -6975,7 +6992,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				              RE::CraftingMenu::MENU_NAME, RE::JournalMenu::MENU_NAME, RE::StatsMenu::MENU_NAME, RE::TweenMenu::MENU_NAME, RE::FavoritesMenu::MENU_NAME,
 				              RE::BookMenu::MENU_NAME, RE::LockpickingMenu::MENU_NAME, RE::TrainingMenu::MENU_NAME, RE::LevelUpMenu::MENU_NAME, RE::MessageBoxMenu::MENU_NAME,
 				              RE::DialogueMenu::MENU_NAME }) skyMenu = skyMenu || uiM->IsMenuOpen(n);
-			const bool skCursorMenu = Hud::kDiaryCursor && uiM && uiM->IsMenuOpen(RE::CursorMenu::MENU_NAME) && skyMenu && !ourScreen;
+			// (Dec 4) with Dear Diary's cursor picture here ours draws it on every screen, Skyrim's menus too: its cursor menu stays hidden
+			const bool skCursorMenu = Hud::kDiaryCursor && !g_ddCursorTex && uiM && uiM->IsMenuOpen(RE::CursorMenu::MENU_NAME) && skyMenu && !ourScreen;
 			if (uiM && uiM->IsMenuOpen(RE::CursorMenu::MENU_NAME)) {
 				if (auto cm = uiM->GetMenu(RE::CursorMenu::MENU_NAME); cm && cm->uiMovie) {
 					if (skCursorMenu && !cm->uiMovie->GetVisible()) cm->uiMovie->SetVisible(true);
@@ -7309,7 +7327,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// (Noah: looking away from the Echo Altar left Skyrim's A button and its line behind) hidden too while the
 				// crosshair is on nothing - it only comes back for something of Skyrim's own to use
 				bool onNothing = true;
-				if (auto* pick = RE::CrosshairPickData::GetSingleton(); pick && pick->target.get()) onNothing = false;
+				// (Noah, Dec 4, his photo: "this floating like with E pop up") Dear Diary's prompt shows its button and line for whatever the
+				// crosshair finds - our effects' own pieces in the world (the red beams, the move effects) have no name and nothing to do:
+				// on those, as on nothing, no prompt
+				if (auto* pick = RE::CrosshairPickData::GetSingleton(); pick && pick->target.get()) {
+					const auto  ref = pick->target.get();
+					const char* nm = ref ? ref->GetDisplayFullName() : nullptr;
+					onNothing = !nm || !*nm;
+				}
 				const bool hideRoll = s.orbAim || s.ownAim || s.lootOn || onNothing;
 				if (static int lastAim = -1; true) {  // (every frame: Skyrim keeps fading its own back in)
 					if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {

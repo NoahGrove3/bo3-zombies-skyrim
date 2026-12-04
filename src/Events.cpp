@@ -527,7 +527,8 @@ namespace coa
 						if (auto m = ui->GetMenu(n); m && m->uiMovie) m->uiMovie->SetVisible(false);
 					}
 				}
-				if (a_event->opening && (a_event->menuName == RE::RaceSexMenu::MENU_NAME || a_event->menuName == RE::TweenMenu::MENU_NAME)) {
+				// (Noah, Dec 4: "the dear diary UI windows are stretched") Dear Diary's Tab menu is made to be shown whole: no longer stretched
+				if (a_event->opening && (a_event->menuName == RE::RaceSexMenu::MENU_NAME || (a_event->menuName == RE::TweenMenu::MENU_NAME && !Hud::kDiaryTween))) {
 					const std::string name{ a_event->menuName.c_str() };
 					Tasks::AddUI([name] {
 						auto* ui = RE::UI::GetSingleton();

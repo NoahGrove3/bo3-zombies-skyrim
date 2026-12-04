@@ -526,6 +526,21 @@ namespace coa
 						logger::info("dev: console{}", rest);
 					}
 				}
+			} else if (cmd == "scale") {  // scale <MenuName> [0 noScale|1 showAll|2 exactFit|3 noBorder]: a menu's scale mode logged (and set)
+				std::string menu;
+				int         mode = -1;
+				in >> menu >> mode;
+				SKSE::GetTaskInterface()->AddUITask([menu, mode] {
+					auto* ui = RE::UI::GetSingleton();
+					auto  m = ui ? ui->GetMenu(menu) : nullptr;
+					if (!m || !m->uiMovie) { logger::info("dev: scale - {} not open", menu); return; }
+					const auto was = static_cast<int>(m->uiMovie->GetViewScaleMode());
+					if (mode >= 0 && mode <= 3) m->uiMovie->SetViewScaleMode(static_cast<RE::GFxMovieView::ScaleModeType>(mode));
+					const auto r = m->uiMovie->GetVisibleFrameRect();
+					const auto def = m->uiMovie->GetMovieDef();
+					logger::info("dev: scale {} was {} now {} | stage {:.0f}x{:.0f} | visible {:.0f},{:.0f} - {:.0f},{:.0f}", menu, was,
+						static_cast<int>(m->uiMovie->GetViewScaleMode()), def ? def->GetWidth() : 0.0f, def ? def->GetHeight() : 0.0f, r.left, r.top, r.right, r.bottom);
+				});
 			} else if (cmd == "close") {
 				std::string menu;
 				std::getline(in, menu);
