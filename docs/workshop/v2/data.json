@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "adbaca6",
+  "sha": "75af99d",
   "date": "2026-12-03",
-  "label": "The 60 FPS lock off; the no-spell rapier's smooth white glow; no \"incompatible\" box through SKSE",
-  "extra": "The game's DLL and .asi changed (old in Data\\_to_delete\\before_adbaca6) with the 10 no-spell rapier looks. Seen in game at 12:05: 118 FPS in the main menu, 77-79 at Riverwood by day; the rapier's white glow even, no clumps; the moves' 3D fire pillar drawn."
+  "label": "Fixes from the full test run: the Tablet crash, Mod Configuration, the near dead, the crowd",
+  "extra": "The DLL and .asi (old in Data\\_to_delete\\before_75af99d). Played on it 14:52-: Mod Configuration opens and Esc comes back to our journal; 9 Tablet rolls, no crash; the wand homing on the nearest."
  },
  "systems": [
   {
@@ -359,12 +359,12 @@
    "id": "tb_rarity",
    "sys": "tablet",
    "t": "Rarity: Rare, Epic, Legendary",
-   "st": "ready",
-   "what": "Rare 100 uses, Epic 60, Legendary 30 (your pick); blue, purple, gold.",
+   "st": "built",
+   "what": "Rare 100 uses, Epic 60, Legendary 30 (your pick); blue, purple, gold. Dec 4 (play-test): three didn't match - the Wyrmspine (Rare) had 30 uses, the Rimewick Quarterstaff and the Eclipse Edge (Epic) 30; now 100, 60 and 60 (184cf28).",
    "how": "Roll several Tablet weapons and look at their uses ring.",
    "look": "100 / 60 / 30 uses by rarity, in blue, purple or gold.",
    "note": "",
-   "since": "f88dc6b"
+   "since": "f06c7ed"
   },
   {
    "id": "tb_roll",
@@ -520,7 +520,8 @@
    "how": "A shock spell in your other hand, the rapier at each tier.",
    "look": "Lightning crawling along the blade from Tier III.",
    "note": "\"The shock effect on the spellbound rapier still looks wrong\".",
-   "since": "515a4b2"
+   "since": "515a4b2",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cw_radiant",
@@ -732,7 +733,8 @@
    "how": "Hold the javelin with a fire spell in your other hand, then frost, then shock.",
    "look": "Its look changes colour with the spell in your other hand.",
    "note": "Last test (3edd0b7): \"It stays the same looking like a white flaming effect\". The aura in the element's colour is new.",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "wd_looks",
@@ -743,7 +745,8 @@
    "how": "Draw each wonder and look at it.",
    "look": "Each in your picked look with the second laid over it.",
    "note": "Last test (3edd0b7): Soulcaller flat from some angles; the Mutagen Staff's look below its orb. Now the aura on each, and the Mutagen look on the orb in first person.",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cw_layers",
@@ -755,7 +758,7 @@
    "look": "The wand's look changes from Tier I to II; the quarterstaff and rapier gain a second look at Ascend.",
    "note": "Last test (3edd0b7): \"it's the old preview selections ... the low quality 2D effects\". The aura the preview draws is now in the game on every look.",
    "since": "f88dc6b",
-   "old": "Remade as \"Tiers told apart at a glance\" (Nov 29)."
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "wd_soulmana",
@@ -1438,7 +1441,7 @@
    "sys": "hud",
    "t": "Your journal: Quests, Stats, System",
    "st": "ready",
-   "what": "Your pick \"Build ours now\": Esc (Start) opens ours on SYSTEM, the journal key (Back) on QUESTS. QUESTS: what is under way, its goals (done ones struck through); accept or a click on the chosen one puts it on the compass or takes it off. STATS: you, the Curse (night, cities freed, essence, days) and your records. SYSTEM: Resume, Save (not at night), Load, Settings, Mod Configuration (SkyUI's pages), Co-op Party, Quit to the main menu or desktop (asked first). LB / RB or Q / E change the tab.",
+   "what": "Your pick \"Build ours now\": Esc (Start) opens ours on SYSTEM, the journal key (Back) on QUESTS. QUESTS: what is under way, its goals (done ones struck through); accept or a click on the chosen one puts it on the compass or takes it off. STATS: you, the Curse (night, cities freed, essence, days) and your records. SYSTEM: Resume, Save (not at night), Load, Settings, Mod Configuration (SkyUI's pages), Co-op Party, Quit to the main menu or desktop (asked first). LB / RB or Q / E change the tab. Dec 4 (play-test): Mod Configuration opened nothing under Dear Diary - it opens SkyUI's page now (5aa9f94); Esc from it left a blurred world and a cursor, and every later Esc too - it comes back to ours now (05afbef).",
    "how": "Esc, then each tab; save; load; Settings; Mod Configuration; the journal key; track a quest.",
    "look": "As the previews in the In-game UI tab (Your journal); Edge UI's journal never shows.",
    "note": "Your note (Nov 28): \"I also still see Edge's UI's quests, general stats, and system settings when I click start\".",
@@ -1747,7 +1750,8 @@
    "how": "Swing each class weapon, light and heavy, in both views.",
    "look": "A short coloured streak following the blade, gone a moment after.",
    "note": "",
-   "since": "81a961a"
+   "since": "81a961a",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cb_lastkill",
@@ -1913,7 +1917,8 @@
    "how": "Use a class weapon at Tier I, then upgrade it through Tier II, III and Legendary at the altar.",
    "look": "Each tier clearly more than the last, as the ladder in Weapons > Class weapons shows.",
    "note": "",
-   "since": "75c6d96"
+   "since": "75c6d96",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cw_elder",
@@ -2023,7 +2028,8 @@
    "how": "Look at the Alchemist scythe at Tier II and III, and the Summoner staff at Legendary, in first and third person.",
    "look": "Licking violet flames along the blade; gold flames off both heads of the staff.",
    "note": "",
-   "since": "515a4b2"
+   "since": "515a4b2",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cw_trinity",
@@ -2147,7 +2153,8 @@
    "how": "The scythe at Tier II, III and Legendary.",
    "look": "One violet flame along the whole blade; at Legendary, bigger and brighter.",
    "note": "",
-   "since": "d331bd6"
+   "since": "d331bd6",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cw_fumes",
@@ -2169,7 +2176,8 @@
    "how": "The rapier with a fire, a frost and a shock spell in your other hand, at each tier.",
    "look": "Each element plainly its own; each tier plainly more than the last.",
    "note": "",
-   "since": "d331bd6"
+   "since": "d331bd6",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cw_trinity2",
@@ -2213,7 +2221,8 @@
    "how": "The scythe, the quarterstaff (Legendary) and the rapier with a fire spell, at each tier.",
    "look": "One flame along the whole edge, flowing toward the tip - no separate pieces.",
    "note": "",
-   "since": "4c2537e"
+   "since": "4c2537e",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cw_wandtip",
@@ -2235,7 +2244,8 @@
    "how": "The rapier with a shock, a sun and an arcane spell in your other hand, at each tier.",
    "look": "One bolt down the blade; a golden glow growing; arcane beads along the edge.",
    "note": "",
-   "since": "4c2537e"
+   "since": "4c2537e",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "cw_wandthin",
@@ -2246,7 +2256,8 @@
    "how": "Draw the wand at each tier.",
    "look": "The mist close round the wand, following its shape.",
    "note": "",
-   "since": "bb017e8"
+   "since": "bb017e8",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "wd_docpicks",
@@ -2334,7 +2345,8 @@
    "how": "The Tester's Kit: draw each relic.",
    "look": "Each as its card in Weapons > Dragon Priest relics shows.",
    "note": "",
-   "since": "dcd0b03"
+   "since": "dcd0b03",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "ui_fadesout",
@@ -2356,7 +2368,8 @@
    "how": "Roll the Tablet (or the Tester's Kit) and draw a Rare, an Epic and a Legendary weapon.",
    "look": "Only the Legendary one moves; the others are still models.",
    "note": "",
-   "since": "32081f1"
+   "since": "32081f1",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "tb_lookpicks",
@@ -2367,7 +2380,8 @@
    "how": "Draw the Voice of the Mountain and the Soulrender.",
    "look": "Wind round the hammer's head; a soul mist on the Soulrender's gem.",
    "note": "",
-   "since": "2f4f0d4"
+   "since": "2f4f0d4",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "tb_sparks",
@@ -2659,7 +2673,7 @@
    "id": "pt_fps",
    "sys": "world",
    "t": "Frame rate unlimited in play, 120 in the menus",
-   "st": "built",
+   "st": "ready",
    "what": "Found (Dec 4): Skyrim's own frame lock, bLockFramerate. It is on unless an INI turns it off - the \"90fps\" mod (one of the Small extras you took out Nov 28) turned it off, so the 60 came back with it gone. Not Skyrim Together: the test launch through SKSE alone was 59 too. Turned off live in the game, the main menu went 59 -> 120 (our menu cap) and play 79. The mod now turns it off itself whenever our VSync setting is off (adbaca6).",
    "how": "Play a night with the FPS counter up; open a menu.",
    "look": "Over 60 in play (79 at Riverwood by day); 120 in menus.",
@@ -2725,12 +2739,12 @@
    "id": "pt_inventory",
    "sys": "hud",
    "t": "Inventory and the Tween menu: no zoom, no blur, no pause",
-   "st": "ready",
-   "what": "Your test: the inventory zoomed and blurred and paused the game. Skyrim Souls RE (menus don't pause the night) and Tween Menu Overhaul (the Tween menu without its camera move) are back on your PC. Whether the zoom and blur are gone with them is what this test tells; whatever is left, I fix next.",
+   "st": "built",
+   "what": "Your test: the inventory zoomed and blurred and paused the game. Skyrim Souls RE (menus don't pause the night) and Tween Menu Overhaul (the Tween menu without its camera move) are back on your PC. Whether the zoom and blur are gone with them is what this test tells; whatever is left, I fix next. Dec 4 (play-test): the dead kept moving behind the inventory, but it still blurred them - Skyrim's menu blur is now stopped behind the inventory, magic, Tab, map, containers and shops (f06c7ed).",
    "how": "Mid-night with the dead coming: open the inventory, the Tween menu (the one with Skills, Magic, Map, Items), the magic menu and the map.",
    "look": "The dead still moving behind every menu; no zoom in and no blur - and if either is still there, which menu.",
    "note": "\"must match FOV, not zoom/blur, not pause\"",
-   "since": "bf13ab1"
+   "since": "f06c7ed"
   },
   {
    "id": "pt_trialsfx",
@@ -2930,7 +2944,8 @@
    "how": "Each class at Tier I or higher, and a Tablet weapon: swing fast in first and third person; run, jump and turn in third person.",
    "look": "A crisp streak behind each swing (gold on the Slayer's saber and the Tablet's weapons); motes trailing behind you as you move.",
    "note": "",
-   "since": "8ae51ed"
+   "since": "8ae51ed",
+   "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
   {
    "id": "al_trialpay",
@@ -3058,7 +3073,7 @@
    "sys": "hud",
    "t": "Dear Diary Dark Mode, screen by screen",
    "st": "ready",
-   "what": "Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map's frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim's menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD's look (its HUD carries SkyHUD's own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod's own. Kept of yours: your TrueHUD settings (Dear Diary's would have wiped your enemy bars' and could turn TrueHUD's own player bars on) and your SkyUI settings (Dear Diary's item card offsets added to them); SkyHUD's dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary's inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4). Dec 4 (c202d2e): Dear Diary's cursor - the bronze arrow and its red gem fading up and down - is now the cursor on every screen, the main menu and the mod's own too (drawn by us at its own size; the picture made on your PC from your Dear Diary file). Its screens were stretched on your 16:10 laptop: Skyrim stretches every menu to fill a screen that isn't 16:9, which Widescreen Scale Removed undid until you took out \"Small extras\" on Nov 28 - it is back in (only it), so the Inventory and Magic panels are Dear Diary's width again and the Tab box its shape; ours no longer stretches the Tab menu. Dear Diary's Activate prompt no longer shows a lone E for our effects' nameless pieces. Your answer (Dec 4): keep Widescreen Scale Removed. Seen on the map: Dear Diary's legend strip (Shift: Toggle Legend) stands open across the bottom of the map.",
+   "what": "Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map's frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim's menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD's look (its HUD carries SkyHUD's own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod's own. Kept of yours: your TrueHUD settings (Dear Diary's would have wiped your enemy bars' and could turn TrueHUD's own player bars on) and your SkyUI settings (Dear Diary's item card offsets added to them); SkyHUD's dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary's inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4). Dec 4 (c202d2e): Dear Diary's cursor - the bronze arrow and its red gem fading up and down - is now the cursor on every screen, the main menu and the mod's own too (drawn by us at its own size; the picture made on your PC from your Dear Diary file). Its screens were stretched on your 16:10 laptop: Skyrim stretches every menu to fill a screen that isn't 16:9, which Widescreen Scale Removed undid until you took out \"Small extras\" on Nov 28 - it is back in (only it), so the Inventory and Magic panels are Dear Diary's width again and the Tab box its shape; ours no longer stretches the Tab menu. Dear Diary's Activate prompt no longer shows a lone E for our effects' nameless pieces. Your answer (Dec 4): keep Widescreen Scale Removed. Seen on the map: Dear Diary's legend strip (Shift: Toggle Legend) stands open across the bottom of the map. Dec 4 (5547969): no E and line on a living foe - your photo at night.",
    "how": "Open the main menu, the Esc journal, the Tab menu, the Inventory, Magic and the Map; move the mouse on each.",
    "look": "Dear Diary's bronze arrow with the pulsing red gem everywhere; the Inventory panel about half the screen wide, letters not tall and thin; the Tab box square-ish, its icons round.",
    "note": "\"skip Untarnished UI and just use Dear Diary Dark Mode but I want to choose which screens so add this to the workshop for me to choose which screens and UI are available for me to switch out my mods.\"",
@@ -3068,7 +3083,7 @@
    "id": "st_asiboth",
    "sys": "stability",
    "t": "No \"incompatible\" box starting through SKSE",
-   "st": "built",
+   "st": "ready",
    "what": "Started through skse64_loader (the way Nexus players start), both copies of the mod loaded: the .asi came up first, the SKSE copy stepped aside, and SKSE held the game at \"CurseOfAlduin.dll: reported as incompatible during load\". Now the .asi stays quiet wherever SKSE is loaded, and if it came up first anyway the SKSE copy takes over (0d3847c). Through Skyrim Together only the SKSE copy ever loaded - why you never saw it.",
    "how": "Start the game through skse64_loader.exe once.",
    "look": "No message box; the main menu as usual.",
@@ -3079,12 +3094,122 @@
    "id": "cw_ssnone_smooth",
    "sys": "classes",
    "t": "The Spellsword's no-spell glow: smooth white",
-   "st": "built",
+   "st": "ready",
    "what": "Your answer (Dec 4, shown the Spellbound Rapier III in the game): the white shards were the rapier's no-spell look (your Nov 25 white) - its strips, motes and glow cloud made glitchy white clumps along the blade. Your pick, \"Smooth white glow\": now the steel's own skin of light alone, slow and even, brightest at its edges - no sparkles, no clumps. All five rapiers, both hands; the workshop's preview the same (02b81bd).",
    "how": "Tester's Kit: the Spellsword at each tier with no spell in your other hand; swing it.",
    "look": "A soft, even white glow along the blade; nothing flying off it.",
    "note": "",
    "since": "02b81bd"
+  },
+  {
+   "id": "wfx_glint",
+   "sys": "classes",
+   "t": "Weapon looks: a thin edge glint, and a trail on every swing",
+   "st": "ready",
+   "what": "Your note (Dec 4, in game): \"the weapon looks need to be more subtle so it's not hard to see the actual blade. It should look super clean and simple animations with really good weapon trail effects made for each weapon type.\" Your picks: the class, Tablet, relic and wonder weapons; at rest a thin edge glint - the blade fully visible, a fine line of its colour round the steel's outline, slowly breathing, brighter each tier; on every swing a clean blade ribbon in that colour, the surface the edge swept, fading in about a quarter second - a heavy longer and brighter. By the weapon's kind: daggers short and quick, swords and the rapier the blade's length, axes, maces, scythes and hammers the head, quarterstaves and great blades wide and long, claws the whole claw. The old flames, mist, sparks and clouds are gone from them (5547969).",
+   "how": "Draw each class weapon at each tier, then a Tablet weapon and a relic; swing light and heavy in third and first person.",
+   "look": "The blade clear to see with a thin breathing line of colour round it; a smooth ribbon of that colour behind each swing, gone in a moment.",
+   "note": "",
+   "since": "5547969"
+  },
+  {
+   "id": "st_tabletcrash",
+   "sys": "stability",
+   "t": "No crash while the Tablet's won weapon waits",
+   "st": "ready",
+   "what": "Found in the play-test: the game crashed 3-5 s into an offering, twice (an Epic, then a Rare). Crash Logger showed Skyrim's memory holding the won weapon's exact rarity colour where the game had already freed it: our glow was written straight into the weapon model's shaders. Those shaders are never written into now - the lamp before the slab, the motes and the rarity's effect shader carry the colour. Nine rolls after the fix, no crash.",
+   "how": "Roll the Tablet ten times at night; wait out a few offerings.",
+   "look": "The storm and the won weapon as before; no crash.",
+   "note": "",
+   "since": "75af99d"
+  },
+  {
+   "id": "nt_queue",
+   "sys": "nights",
+   "t": "The dead waiting behind the crowd stay",
+   "st": "ready",
+   "what": "Found in the play-test: with five of the dead round you, the sixth waiting its turn 300-600 away was called \"caught on something\" and set down at a spawn point 2,500 away - about ten a minute, each walking back and being taken again. One waiting behind a crowd at you is no longer called stuck; and one you are looking at is now seen as in sight (the sight line used to stop at your own body or the target's), so none is set down in plain view.",
+   "how": "Stand still at night while the dead crowd round you.",
+   "look": "The back ones wait their turn; no one vanishing and reappearing far off.",
+   "note": "",
+   "since": "75af99d"
+  },
+  {
+   "id": "cw_sight",
+   "sys": "classes",
+   "t": "The wand and the moves find the nearest of the dead",
+   "st": "ready",
+   "what": "Found in the play-test: \"the nearest of the dead\" came back empty with one two steps away - the line to it met its own body, so only far ones counted. The wand's bolts homed on far ones (or the crosshair) instead of the one in front of you. Fixed.",
+   "how": "Hold attack with the wand with the dead close.",
+   "look": "The bolts curve into the nearest one.",
+   "note": "",
+   "since": "75af99d"
+  },
+  {
+   "id": "ui_altarhud",
+   "sys": "hud",
+   "t": "The HUD gone under the Echo Altar",
+   "st": "ready",
+   "what": "Found in the play-test: the HUD showed through the altar page - the night's marks over its title, a second essence count and the brew row under its own. It fades out as the altar opens.",
+   "how": "Open an Echo Altar.",
+   "look": "Only the altar page over the dimmed world.",
+   "note": "",
+   "since": "75af99d"
+  },
+  {
+   "id": "ui_ashprompt",
+   "sys": "hud",
+   "t": "No \"Search - Ash Pile\" over the ashes",
+   "st": "built",
+   "what": "Found in the play-test: the ashes of one of the dead the fire killed showed Skyrim's \"E Search - Ash Pile\" (the night's dead carry nothing). An empty ash or ice pile now gets no prompt; one with something in it still gets our quick loot.",
+   "how": "Kill some of the dead with fire at night; look at the ashes.",
+   "look": "No prompt over them.",
+   "note": "",
+   "since": "f06c7ed"
+  },
+  {
+   "id": "st_nightsave",
+   "sys": "stability",
+   "t": "No \"You cannot save right now\" on a class switch at night",
+   "st": "built",
+   "what": "Found in the play-test: switching class at night tried a checkpoint save, and Skyrim answered \"You cannot save right now\" on screen. No save is tried while the night holds saving shut; dawn's checkpoint keeps it.",
+   "how": "Switch class at an Echo Altar at night.",
+   "look": "No message about saving.",
+   "note": "",
+   "since": "f06c7ed"
+  },
+  {
+   "id": "ui_mapnight",
+   "sys": "hud",
+   "t": "The map: the right night, and Dear Diary's legend folded",
+   "st": "built",
+   "what": "Found in the play-test: the map's city list read \"NIGHT 1 - THE DEAD WALK\" on night 4 (it only knew the night while the rest screen was open) - it reads the night it is now. And Dear Diary's strip of every marker stood open across the bottom of the map each time; it is folded away as the map opens (Shift still brings it back).",
+   "how": "Open the map at night, and by day.",
+   "look": "The right night number; the bottom of the map clear.",
+   "note": "",
+   "since": "f06c7ed"
+  },
+  {
+   "id": "cl_setworn",
+   "sys": "classes",
+   "t": "Your class's set goes on when you switch back to it",
+   "st": "built",
+   "what": "Found in the play-test: switching to a class you had played before, its set was already in your pack, so it was skipped - and the last class's set stayed on you (the Alchemist's green chitin over the Spellsword). The class's own set now goes on at every switch; the Tester's Kit also wears the set it gives, so each tier's look can be seen.",
+   "how": "At an Echo Altar, switch class, then switch back.",
+   "look": "Each time, that class's own set on you.",
+   "note": "",
+   "since": "3364a68"
+  },
+  {
+   "id": "al_freedtitle",
+   "sys": "altars",
+   "t": "A freed altar keeps its city's name",
+   "st": "built",
+   "what": "Found in the play-test: once Riverwood was freed its altar's title read only \"THE ECHO ALTAR\" - it reads \"THE ECHO ALTAR · RIVERWOOD\" again.",
+   "how": "Open a freed city's Echo Altar.",
+   "look": "The city's name beside THE ECHO ALTAR.",
+   "note": "",
+   "since": "3364a68"
   }
  ],
  "decisions": [],
@@ -4299,19 +4424,19 @@
   }
  ],
  "latest": {
-  "build": "02b81bd",
-  "when": "Dec 4, midday",
-  "title": "The 60 FPS found; the white shards gone; no \"incompatible\" box",
+  "build": "75af99d",
+  "when": "Dec 4, afternoon",
+  "title": "Fixes from the full test run: Tablet crash, Mod Configuration, the near dead",
   "changes": [
+   "No more crash while the Tablet's won weapon waits (two in the play-test).",
+   "Mod Configuration opens SkyUI's page and Esc brings our journal back.",
+   "The wand and the moves find the nearest of the dead; none set down in plain view.",
+   "The dead waiting behind the crowd at you are no longer reburied far away.",
+   "The HUD fades out under the Echo Altar.",
+   "Every look of ours on the class, Tablet, relic and wonder weapons is now a thin edge glint; every swing leaves a clean ribbon, by the weapon's kind.",
+   "No E and line on the night's enemies.",
    "The 60 FPS: Skyrim's own frame lock, which the \"90fps\" mod had turned off - our mod turns it off now (59 -> 120 in menus).",
-   "The white shards: the no-spell rapier's look, now a smooth white glow (your pick).",
-   "Starting through SKSE no longer stops at an \"incompatible\" box.",
-   "Widescreen Scale Removed kept (your answer).",
-   "Dear Diary's cursor (bronze arrow, pulsing red gem) on every screen, the main menu too.",
-   "Dear Diary's screens in proportion on your 16:10 laptop (Widescreen Scale Removed back in; ours stops stretching the Tab menu).",
-   "No lone E prompt on our effects' pieces.",
-   "The moves' 3D effects drawn at last (hung on the scene).",
-   "FPS: the 60 is held inside the game, not by the card or Windows - the log now shows where each frame goes."
+   "The white shards: the no-spell rapier's look, now a smooth white glow (your pick)."
   ]
  },
  "waiting": [
@@ -4324,6 +4449,101 @@
   }
  ],
  "builds": [
+  {
+   "sha": "3364a68",
+   "when": "2026-12-04 15:59",
+   "what": "Dev channel: the first Skyrim started answers even when an overlay holds the front (a second one only in front)"
+  },
+  {
+   "sha": "02e8e37",
+   "when": "2026-12-04 15:37",
+   "what": "Dev: gfxs (a menu callback with text) and gfxinvoke on the test channel"
+  },
+  {
+   "sha": "3e28f1b",
+   "when": "2026-12-04 15:33",
+   "what": "Altar: a freed altar's title keeps its city's name"
+  },
+  {
+   "sha": "5e861ff",
+   "when": "2026-12-04 15:13",
+   "what": "Classes: switching to a class whose set is already in your pack puts that set on (the last class's set stayed worn); the Tester's Kit wears the set it gives"
+  },
+  {
+   "sha": "dec1d49",
+   "when": "2026-12-04 15:07",
+   "what": "Dev: tkpage (the Tester's Kit page) and trial <n> on the test channel"
+  },
+  {
+   "sha": "f06c7ed",
+   "when": "2026-12-04 15:06",
+   "what": "Menus: Skyrim's blur stopped behind the inventory, magic, Tab, map, containers and shops (Noah: no zoom, no blur)"
+  },
+  {
+   "sha": "9dc73ee",
+   "when": "2026-12-04 15:05",
+   "what": "Map: the night's number right in the city list (it read NIGHT 1 whenever the rest screen was shut); Dear Diary's marker legend folded away as the map opens"
+  },
+  {
+   "sha": "184cf28",
+   "when": "2026-12-04 15:03",
+   "what": "Tablet: uses by rarity as Noah picked (Rare 100, Epic 60, Legendary 30) - the Wyrmspine (Rare) had 30, the Rimewick and Eclipse (Epic) 30"
+  },
+  {
+   "sha": "e0e46ac",
+   "when": "2026-12-04 14:56",
+   "what": "No prompt over an empty ash or ice pile; no checkpoint save tried at night (Skyrim's 'You cannot save right now' on a class switch)"
+  },
+  {
+   "sha": "75af99d",
+   "when": "2026-12-04 14:30",
+   "what": "Sight to the dead: a ray meeting the target's own body (or yours) no longer counts as blocked - the wand never homed on the near dead, and stuck ones were reburied in plain view"
+  },
+  {
+   "sha": "719d9f8",
+   "when": "2026-12-04 13:56",
+   "what": "Tablet: never write a model's shader glow colour (two crashes 5 s into an offering: the won one's rarity colour found in freed heap memory); the cat's body likewise. Altar: the HUD fades out under it. Dev: tp altar finds the Echo Altar"
+  },
+  {
+   "sha": "05afbef",
+   "when": "2026-12-04 13:49",
+   "what": "Journal: back from Mod Configuration to ours (its panel's own fade read; written out as it changes), and closed while there, ours again next time - every later Esc was a blurred world and a cursor; dev gfxget"
+  },
+  {
+   "sha": "c09cb37",
+   "when": "2026-12-04 13:22",
+   "what": "Dev: tp tablet / tp altar - before the nearest one, facing it (play-tests)"
+  },
+  {
+   "sha": "c874c2e",
+   "when": "2026-12-04 13:21",
+   "what": "Tablet: a weapon's rarity light only lights a model the game has finished building and hung in the world (a crash: its colour written into freed memory during an Epic offering)"
+  },
+  {
+   "sha": "85c6ae0",
+   "when": "2026-12-04 13:13",
+   "what": "Nights: one of the dead waiting behind the crowd at you is no longer called stuck and set down 2,500 away"
+  },
+  {
+   "sha": "5aa9f94",
+   "when": "2026-12-04 13:09",
+   "what": "Journal: Mod Configuration under Dear Diary's journal opens SkyUI's settings through the journal's own call; logs while it waits"
+  },
+  {
+   "sha": "5547969",
+   "when": "2026-12-04 12:28",
+   "what": "Noah, Dec 4: 'the weapon looks need to be more subtle ... super clean and simple animations with really good weapon trail effects made for each weapon type' - his picks: the class, Tablet, relic and wonder weapons wear only a thin edge glint at rest (the rim of the steel in its look's colour, breathing slowly; brighter each tier), and leave a clean blade ribbon on every swing (wtrail_<colour>, 16 "
+  },
+  {
+   "sha": "9aaadde",
+   "when": "2026-12-04 12:18",
+   "what": "No Activate prompt on a living foe: Skyrim leaves its words empty on the night's undead (and anything out to hurt you), and Dear Diary's E and its line stood alone - Noah's photo, Dec 4"
+  },
+  {
+   "sha": "d57c53e",
+   "when": "2026-12-04 12:16",
+   "what": "The no-spell rapier's glow even at last: one flat light (aura_flat) in place of the flowing noise, which read as dark bands along the blade; the rim carries the edge - seen in game: a clean white blade of light. The workshop's preview the same (no noise in its skin)"
+  },
   {
    "sha": "249c4f5",
    "when": "2026-12-04 12:09",
@@ -5242,7 +5462,9 @@
   "297fa46": "2026-12-03 21:40",
   "d3e6cd4": "2026-12-03 23:17",
   "c202d2e": "2026-12-04 01:15",
-  "adbaca6": "2026-12-04 12:01"
+  "adbaca6": "2026-12-04 12:01",
+  "5547969": "2026-12-04 12:44",
+  "75af99d": "2026-12-04 14:52"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -11557,6 +11779,19 @@
      "note": "Is this the white shards? / the no-spell look",
      "choice": "Yes, that's them / Smooth white glow",
      "done": "The no-spell rapier look remade as the steel's skin of light alone (02b81bd)."
+    }
+   ]
+  },
+  {
+   "build": "Your note in chat, Dec 4 12:14 - built as 5547969",
+   "date": "2026-12-04",
+   "notes": [
+    {
+     "when": "2026-12-04 12:14",
+     "where": "chat",
+     "note": "In game I think the weapon looks need to be more subtle so it's not hard to see the actual blade. It should look super clean and simple animations with really good weapon trail effects made for each weapon type. I also still see the E with that line when looking at the night enemies",
+     "choice": "Class, Tablet, relic and wonder weapons; a thin edge glint; clean blade ribbon; every swing",
+     "done": "Every look a thin breathing edge glint; a blade ribbon trail per weapon kind on every swing (heavy longer, brighter); no prompt on a living foe (9aaadde, 5547969)."
     }
    ]
   }
@@ -23397,7 +23632,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "249c4f5",
+ "checked": "3364a68",
  "tablooks": {
   "fushammer": [
    {

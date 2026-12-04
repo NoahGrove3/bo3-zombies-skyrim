@@ -2633,6 +2633,78 @@ INSTALLED['extra'] = 'The game\'s DLL and .asi changed (old in Data\\_to_delete\
 INSTALLS['adbaca6'] = '2026-12-04 12:01'
 for _i in ('pt_fps', 'cw_ssnone_smooth', 'st_asiboth'): U(_i, st='ready')
 
+# (Dec 4, 12:14) his photo at night and note: the looks more subtle, clean, trails per weapon type; the E on the night's enemies
+NB43 = '5547969'
+SYSTEMS_CHECKED = NB43
+F('wfx_glint', 'classes', 'Weapon looks: a thin edge glint, and a trail on every swing', 'building', 'Your note (Dec 4, in game): "the weapon looks need to be more subtle so it\'s not hard to see the actual blade. It should look super clean and simple animations with really good weapon trail effects made for each weapon type." Your picks: the class, Tablet, relic and wonder weapons; at rest a thin edge glint - the blade fully visible, a fine line of its colour round the steel\'s outline, slowly breathing, brighter each tier; on every swing a clean blade ribbon in that colour, the surface the edge swept, fading in about a quarter second - a heavy longer and brighter. By the weapon\'s kind: daggers short and quick, swords and the rapier the blade\'s length, axes, maces, scythes and hammers the head, quarterstaves and great blades wide and long, claws the whole claw. The old flames, mist, sparks and clouds are gone from them (5547969).',
+  how='Draw each class weapon at each tier, then a Tablet weapon and a relic; swing light and heavy in third and first person.', look='The blade clear to see with a thin breathing line of colour round it; a smooth ribbon of that colour behind each swing, gone in a moment.', since=NB43)
+U('ui_dddm', what=FEATURES[[f['id'] for f in FEATURES].index('ui_dddm')]['what'] + ' Dec 4 (5547969): no E and line on a living foe - your photo at night.')
+LATEST = dict(build=NB43, when='Dec 4, 12:30', title='Clean weapons: an edge glint and a trail on every swing', changes=[
+    'Every look of ours on the class, Tablet, relic and wonder weapons is now a thin edge glint; every swing leaves a clean ribbon, by the weapon\'s kind.',
+    'No E and line on the night\'s enemies.',
+] + LATEST['changes'][:6])
+
+INSTALLED['sha'] = NB43
+INSTALLED['label'] = 'Clean weapons: a thin edge glint at rest, a ribbon trail on every swing; no E on the night\'s enemies'
+INSTALLED['extra'] = 'The DLL and .asi (old in Data\\_to_delete\\before_5547969) and 150 look files (every look remade as the glint; the 17 trail models). Seen in game 12:46: the white ribbon sweeping behind the rapier\'s light and heavy swings.'
+INSTALLS[NB43] = '2026-12-04 12:44'
+U('wfx_glint', st='ready')
+
+# (Dec 4) the look tests your new direction replaced: every look is the thin edge glint now, the swing's trail in its place
+_gl = 'Replaced by "Weapon looks: a thin edge glint, and a trail on every swing" (Dec 4, your note: more subtle, the blade clear to see).'
+OLD.update({k: _gl for k in ('cw_rapiershock', 'cw_layers', 'cw_realfire', 'cw_livingflame', 'cw_sselements', 'cw_oneflame', 'cw_ssbolt',
+                             'cw_wandthin', 'wd_javlook', 'wd_looks', 'rl_looks2', 'tb_legendlook', 'tb_lookpicks', 'cw_tiers2', 'wfx_trails', 'cb_trails')})
+for _i in ('cw_rapiershock', 'cw_layers', 'cw_realfire', 'cw_livingflame', 'cw_sselements', 'cw_oneflame', 'cw_ssbolt', 'cw_wandthin', 'wd_javlook',
+           'wd_looks', 'rl_looks2', 'tb_legendlook', 'tb_lookpicks', 'cw_tiers2', 'wfx_trails', 'cb_trails'):
+    U(_i, old=OLD[_i])
+
+# (Dec 4, afternoon) the whole test list, played by Claude while you were at work: what broke, fixed
+NB44 = '75af99d'
+SYSTEMS_CHECKED = NB44
+F('st_tabletcrash', 'stability', 'No crash while the Tablet\'s won weapon waits', 'built', 'Found in the play-test: the game crashed 3-5 s into an offering, twice (an Epic, then a Rare). Crash Logger showed Skyrim\'s memory holding the won weapon\'s exact rarity colour where the game had already freed it: our glow was written straight into the weapon model\'s shaders. Those shaders are never written into now - the lamp before the slab, the motes and the rarity\'s effect shader carry the colour. Nine rolls after the fix, no crash.',
+  how='Roll the Tablet ten times at night; wait out a few offerings.', look='The storm and the won weapon as before; no crash.', since=NB44)
+F('nt_queue', 'nights', 'The dead waiting behind the crowd stay', 'built', 'Found in the play-test: with five of the dead round you, the sixth waiting its turn 300-600 away was called "caught on something" and set down at a spawn point 2,500 away - about ten a minute, each walking back and being taken again. One waiting behind a crowd at you is no longer called stuck; and one you are looking at is now seen as in sight (the sight line used to stop at your own body or the target\'s), so none is set down in plain view.',
+  how='Stand still at night while the dead crowd round you.', look='The back ones wait their turn; no one vanishing and reappearing far off.', since=NB44)
+F('cw_sight', 'classes', 'The wand and the moves find the nearest of the dead', 'built', 'Found in the play-test: "the nearest of the dead" came back empty with one two steps away - the line to it met its own body, so only far ones counted. The wand\'s bolts homed on far ones (or the crosshair) instead of the one in front of you. Fixed.',
+  how='Hold attack with the wand with the dead close.', look='The bolts curve into the nearest one.', since=NB44)
+F('ui_altarhud', 'hud', 'The HUD gone under the Echo Altar', 'built', 'Found in the play-test: the HUD showed through the altar page - the night\'s marks over its title, a second essence count and the brew row under its own. It fades out as the altar opens.',
+  how='Open an Echo Altar.', look='Only the altar page over the dimmed world.', since=NB44)
+U('ui_journal', what=FEATURES[[f['id'] for f in FEATURES].index('ui_journal')]['what'] + ' Dec 4 (play-test): Mod Configuration opened nothing under Dear Diary - it opens SkyUI\'s page now (5aa9f94); Esc from it left a blurred world and a cursor, and every later Esc too - it comes back to ours now (05afbef).')
+LATEST = dict(build=NB44, when='Dec 4, afternoon', title='Fixes from the full test run: Tablet crash, Mod Configuration, the near dead', changes=[
+    'No more crash while the Tablet\'s won weapon waits (two in the play-test).',
+    'Mod Configuration opens SkyUI\'s page and Esc brings our journal back.',
+    'The wand and the moves find the nearest of the dead; none set down in plain view.',
+    'The dead waiting behind the crowd at you are no longer reburied far away.',
+    'The HUD fades out under the Echo Altar.',
+] + LATEST['changes'][:4])
+
+INSTALLED['sha'] = NB44
+INSTALLED['label'] = 'Fixes from the full test run: the Tablet crash, Mod Configuration, the near dead, the crowd'
+INSTALLED['extra'] = 'The DLL and .asi (old in Data\\_to_delete\\before_75af99d). Played on it 14:52-: Mod Configuration opens and Esc comes back to our journal; 9 Tablet rolls, no crash; the wand homing on the nearest.'
+INSTALLS[NB44] = '2026-12-04 14:52'
+for _i in ('st_tabletcrash', 'nt_queue', 'cw_sight'): U(_i, st='ready')
+
+U('ui_altarhud', st='ready')
+# (Dec 4, afternoon, built after 75af99d) more from the test run
+NB45 = 'f06c7ed'
+SYSTEMS_CHECKED = NB45
+F('ui_ashprompt', 'hud', 'No "Search - Ash Pile" over the ashes', 'built', 'Found in the play-test: the ashes of one of the dead the fire killed showed Skyrim\'s "E Search - Ash Pile" (the night\'s dead carry nothing). An empty ash or ice pile now gets no prompt; one with something in it still gets our quick loot.',
+  how='Kill some of the dead with fire at night; look at the ashes.', look='No prompt over them.', since=NB45)
+F('st_nightsave', 'stability', 'No "You cannot save right now" on a class switch at night', 'built', 'Found in the play-test: switching class at night tried a checkpoint save, and Skyrim answered "You cannot save right now" on screen. No save is tried while the night holds saving shut; dawn\'s checkpoint keeps it.',
+  how='Switch class at an Echo Altar at night.', look='No message about saving.', since=NB45)
+U('tb_rarity', what=FEATURES[[f['id'] for f in FEATURES].index('tb_rarity')]['what'] + ' Dec 4 (play-test): three didn\'t match - the Wyrmspine (Rare) had 30 uses, the Rimewick Quarterstaff and the Eclipse Edge (Epic) 30; now 100, 60 and 60 (184cf28).', st='built', since=NB45)
+F('ui_mapnight', 'hud', 'The map: the right night, and Dear Diary\'s legend folded', 'built', 'Found in the play-test: the map\'s city list read "NIGHT 1 - THE DEAD WALK" on night 4 (it only knew the night while the rest screen was open) - it reads the night it is now. And Dear Diary\'s strip of every marker stood open across the bottom of the map each time; it is folded away as the map opens (Shift still brings it back).',
+  how='Open the map at night, and by day.', look='The right night number; the bottom of the map clear.', since=NB45)
+U('pt_inventory', what=FEATURES[[f['id'] for f in FEATURES].index('pt_inventory')]['what'] + ' Dec 4 (play-test): the dead kept moving behind the inventory, but it still blurred them - Skyrim\'s menu blur is now stopped behind the inventory, magic, Tab, map, containers and shops (f06c7ed).', st='built', since=NB45)
+
+# (Dec 4, later afternoon) more from the test run
+NB46 = '3364a68'
+SYSTEMS_CHECKED = NB46
+F('cl_setworn', 'classes', 'Your class\'s set goes on when you switch back to it', 'built', 'Found in the play-test: switching to a class you had played before, its set was already in your pack, so it was skipped - and the last class\'s set stayed on you (the Alchemist\'s green chitin over the Spellsword). The class\'s own set now goes on at every switch; the Tester\'s Kit also wears the set it gives, so each tier\'s look can be seen.',
+  how='At an Echo Altar, switch class, then switch back.', look='Each time, that class\'s own set on you.', since=NB46)
+F('al_freedtitle', 'altars', 'A freed altar keeps its city\'s name', 'built', 'Found in the play-test: once Riverwood was freed its altar\'s title read only "THE ECHO ALTAR" - it reads "THE ECHO ALTAR · RIVERWOOD" again.',
+  how='Open a freed city\'s Echo Altar.', look='The city\'s name beside THE ECHO ALTAR.', since=NB46)
+
 def main():
     class_looks()
     wonder_looks()

@@ -2544,5 +2544,18 @@
     "done": "The no-spell rapier look remade as the steel's skin of light alone (02b81bd)."
    }
   ]
+ },
+ {
+  "build": "Your note in chat, Dec 4 12:14 - built as 5547969",
+  "date": "2026-12-04",
+  "notes": [
+   {
+    "when": "2026-12-04 12:14",
+    "where": "chat",
+    "note": "In game I think the weapon looks need to be more subtle so it's not hard to see the actual blade. It should look super clean and simple animations with really good weapon trail effects made for each weapon type. I also still see the E with that line when looking at the night enemies",
+    "choice": "Class, Tablet, relic and wonder weapons; a thin edge glint; clean blade ribbon; every swing",
+    "done": "Every look a thin breathing edge glint; a blade ribbon trail per weapon kind on every swing (heavy longer, brighter); no prompt on a living foe (9aaadde, 5547969)."
+   }
+  ]
  }
 ]
