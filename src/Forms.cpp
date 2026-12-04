@@ -226,6 +226,16 @@ namespace coa
 			for (const wchar_t* folder : { L"\\My Games\\Skyrim Special Edition", L"\\My Games\\Skyrim Special Edition GOG", L"\\My Games\\Skyrim Special Edition EPIC" }) {
 				const std::wstring ini = std::wstring(docs) + folder + L"\\SkyrimPrefs.ini";
 				if (::GetFileAttributesW(ini.c_str()) == INVALID_FILE_ATTRIBUTES) continue;
+				// (Noah, Dec 3: "still kept at 60 FPS" - NVIDIA's limits and our cap ruled out; his OK to set Skyrim's own VSync line to 0
+				// at launch while our VSync setting is off) with iVSyncPresentInterval=1 Skyrim paces its frames to 60 itself, whatever
+				// the present we hand on says; our VSync setting stays the switch (on: the line left as Skyrim's launcher wrote it)
+				if (!Settings::VSync() && ::GetPrivateProfileIntW(L"Display", L"iVSyncPresentInterval", 1, ini.c_str()) != 0) {
+					::WritePrivateProfileStringW(L"Display", L"iVSyncPresentInterval", L"0", ini.c_str());
+					if (auto* prefs = a_memory ? RE::INIPrefSettingCollection::GetSingleton() : nullptr) {
+						if (auto* vs = prefs->GetSetting("iVSyncPresentInterval:Display")) vs->data.i = 0;
+					}
+					logger::info("display: Skyrim's VSync line set to 0 (our VSync setting is off) - the frame rate unpaced");
+				}
 				const UINT w = ::GetPrivateProfileIntW(L"Display", L"iSize W", 0, ini.c_str());
 				const UINT h = ::GetPrivateProfileIntW(L"Display", L"iSize H", 0, ini.c_str());
 				const UINT full = ::GetPrivateProfileIntW(L"Display", L"bFull Screen", 0, ini.c_str());
