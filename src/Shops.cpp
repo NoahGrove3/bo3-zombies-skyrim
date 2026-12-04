@@ -2559,6 +2559,7 @@ namespace coa
 						h.talkRows = g_talkOpen > 0 ? Eggs::TalkRows(t, g_talkOpen) : std::vector<Eggs::TalkRow>{};
 						h.talkSaying = Eggs::TalkSaying();
 						h.altarFreed = Curse::Freed(t);
+						if (t >= 0) h.trialCity = std::string(gen::kTowns[t]);   // (Dec 4, the play-test: a freed altar's title lost its city's name)
 						if (const auto v = Curse::Altar(t); v.on) {  // the city still held: its trials
 							h.trialsOn = true;
 							h.trialDone = v.done, h.trialActive = v.active, h.trialSel = g_trialSel, h.trialNext = v.next;
