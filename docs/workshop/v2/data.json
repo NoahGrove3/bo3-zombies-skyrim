@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "4efe1a5",
+  "sha": "da99c15",
   "date": "2026-12-03",
-  "label": "The main menu: only CO-OP PARTY opens the party, one click per word, Credits and Creations show, a black band behind the chosen word",
-  "extra": "Only the game's DLL changed (the old one in Data\\_to_delete\\before_4efe1a5)."
+  "label": "The Creations store crash fixed; the main menu fixes (only CO-OP PARTY opens the party, one click per word, Credits and Creations show, the black band)",
+  "extra": "Only the game's DLL changed (the old one in Data\\_to_delete\\before_da99c15)."
  },
  "systems": [
   {
@@ -3005,7 +3005,7 @@
    "id": "mm_creationscrash",
    "sys": "menu",
    "t": "The crash in the Creations store",
-   "st": "built",
+   "st": "ready",
    "what": "From your crash log (Dec 3, 19:26): the game crashed inside Skyrim's own Creations store (its search results page, before its results had loaded) the moment you moved the mouse - our mouse/controller switch told every open menu the input had changed, and the store could not take it. The Creations store, Bethesda's sign-in, the mod manager and the credits are now left to follow the mouse and controller themselves. In da99c15.",
    "how": "Open CREATIONS from the main menu, move the mouse, use the controller, back out.",
    "look": "No crash; the store and sign-in work with either.",
@@ -5066,7 +5066,8 @@
   "824e1ba": "2026-12-03 13:20",
   "80a0099": "2026-12-03 14:15",
   "adccc8a": "2026-12-03 18:55",
-  "4efe1a5": "2026-12-03 19:25"
+  "4efe1a5": "2026-12-03 19:25",
+  "da99c15": "2026-12-03 19:55"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",

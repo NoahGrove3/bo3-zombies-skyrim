@@ -2495,6 +2495,12 @@ SYSTEMS_CHECKED = NB36
 F('mm_creationscrash', 'menu', 'The crash in the Creations store', 'built', 'From your crash log (Dec 3, 19:26): the game crashed inside Skyrim\'s own Creations store (its search results page, before its results had loaded) the moment you moved the mouse - our mouse/controller switch told every open menu the input had changed, and the store could not take it. The Creations store, Bethesda\'s sign-in, the mod manager and the credits are now left to follow the mouse and controller themselves. In da99c15.',
   how='Open CREATIONS from the main menu, move the mouse, use the controller, back out.', look='No crash; the store and sign-in work with either.', note='"My game just crashed. Please view the crash log and fix it."', since=NB36)
 
+INSTALLED['sha'] = NB36
+INSTALLED['label'] = 'The Creations store crash fixed; the main menu fixes (only CO-OP PARTY opens the party, one click per word, Credits and Creations show, the black band)'
+INSTALLED['extra'] = 'Only the game\'s DLL changed (the old one in Data\\_to_delete\\before_da99c15).'
+INSTALLS[NB36] = '2026-12-03 19:55'
+U('mm_creationscrash', st='ready')
+
 def main():
     class_looks()
     wonder_looks()
