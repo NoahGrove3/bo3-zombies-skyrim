@@ -2722,6 +2722,16 @@ F('tb_clawpair', 'tablet', 'A claw always brings its twin', 'built', 'Found in t
   how='Equip Stormtalons or Cinderclaws.', look='A claw in each hand.', since=NB47)
 U('ui_mapnight', what=FEATURES[[f['id'] for f in FEATURES].index('ui_mapnight')]['what'] + ' Dec 4 evening (play-test): still NIGHT 1 on night 3 - the night\'s number was only refreshed while the rest screen was open; now always. Dear Diary\'s legend is hidden whole (its "Shift - Toggle Legend" stood over our city list); ours names the altars, the Tablet and your quest.', st='built', since=NB47)
 
+# (Dec 4, night) the fixes from the evening run, installed and seen in the game
+NB48 = '78b31c9'
+SYSTEMS_CHECKED = NB48
+F('cl_hoodoff', 'classes', 'The last class\'s pieces come off as the new set goes on', 'ready', 'Found in the play-test: switching from Destruction to the Spellsword left the Destruction hood on over the Spellsword armour. Putting a class\'s set on now takes off any piece of another class\'s set you wear.',
+  how='At an Echo Altar (or the Tester\'s Kit), play Destruction, then switch to the Spellsword.', look='The Spellsword set alone - your own hair, no purple hood.', since='0b39d47')
+U('uw_drawn', st='ready', since=NB48, what='Found in the play-test: a female character with nothing on was bare - the fitted underwear was worn but never drawn. The real cause, found tonight: the tool that fits it to the body wrote each vertex\'s weights but left the skin\'s per-bone lists empty, so its skin partition held no bones and the game had nothing to move it with. The tool now fills both, and the underwear (and the Tablet\'s claw gloves, made the same way) are rebuilt. Seen in the game: the black knit bandeau and shorts, close to the body front and back.')
+U('ar_blue', st='ready', since='5df7d94', what=FEATURES[[f['id'] for f in FEATURES].index('ar_blue')]['what'] + ' Dec 4 night: every set\'s sheen had come out violet and pink - the sheens copy a purple template whose "membrane greyscale colour" flag lets its palette override the colour; the flag is off for the eight armour sheens, so the Spellsword\'s is now its own indigo blue.')
+INSTALLED = {'sha': NB48, 'date': '2026-12-04', 'label': 'The evening run\'s fixes: the underwear and claw gloves drawn, the trial rings drawn, the sheens in their own colours, the class switch taking the last set off, the riddle on the HUD, the map\'s night',
+             'extra': 'The DLL and .asi from build 0b39d47 (old in Data\\_to_delete\\before_0b39d47), the plugin from 5df7d94 (old there too), the underwear and claw-glove meshes rebuilt (old in before_0b39d47\\uw and before_repart). Seen in game 23:05-23:25 UTC: the underwear on, the Spellsword set without the hood, Stormtalons with its twin, the riddle in the quest list, NIGHT 5 on the map.'}
+
 def main():
     class_looks()
     wonder_looks()

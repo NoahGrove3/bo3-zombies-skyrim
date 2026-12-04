@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "75af99d",
-  "date": "2026-12-03",
-  "label": "Fixes from the full test run: the Tablet crash, Mod Configuration, the near dead, the crowd",
-  "extra": "The DLL and .asi (old in Data\\_to_delete\\before_75af99d). Played on it 14:52-: Mod Configuration opens and Esc comes back to our journal; 9 Tablet rolls, no crash; the wand homing on the nearest."
+  "sha": "78b31c9",
+  "date": "2026-12-04",
+  "label": "The evening run's fixes: the underwear and claw gloves drawn, the trial rings drawn, the sheens in their own colours, the class switch taking the last set off, the riddle on the HUD, the map's night",
+  "extra": "The DLL and .asi from build 0b39d47 (old in Data\\_to_delete\\before_0b39d47), the plugin from 5df7d94 (old there too), the underwear and claw-glove meshes rebuilt (old in before_0b39d47\\uw and before_repart). Seen in game 23:05-23:25 UTC: the underwear on, the Spellsword set without the hood, Stormtalons with its twin, the riddle in the quest list, NIGHT 5 on the map."
  },
  "systems": [
   {
@@ -2069,11 +2069,11 @@
    "sys": "armour",
    "t": "Spellsword dark blue, Destruction light blue",
    "st": "ready",
-   "what": "Your notes and answer: the Spellsword set dark blue, armour and sheen; the Destruction set's sheen light blue.",
+   "what": "Your notes and answer: the Spellsword set dark blue, armour and sheen; the Destruction set's sheen light blue. Dec 4 night: every set's sheen had come out violet and pink - the sheens copy a purple template whose \"membrane greyscale colour\" flag lets its palette override the colour; the flag is off for the eight armour sheens, so the Spellsword's is now its own indigo blue.",
    "how": "Wear each set at each tier.",
    "look": "A dark blue Spellsword set with a blue sheen; a light blue sheen on the Destruction set.",
    "note": "",
-   "since": "515a4b2"
+   "since": "5df7d94"
   },
   {
    "id": "ui_death3",
@@ -3226,12 +3226,12 @@
    "id": "uw_drawn",
    "sys": "armour",
    "t": "The underwear drawn at last",
-   "st": "built",
-   "what": "Found in the play-test: a female character with nothing on was bare - the fitted underwear was worn but never drawn, even with the body hidden. Its meshes were saved with a culling sphere round the bind pose, which got them culled (the same thing that once hid the forearms). Saved as Skyrim's own skinned armour is - so were the Tablet's claw gloves and the Bone-Wyrm dragon - and the tool that makes them now always does it.",
+   "st": "ready",
+   "what": "Found in the play-test: a female character with nothing on was bare - the fitted underwear was worn but never drawn. The real cause, found tonight: the tool that fits it to the body wrote each vertex's weights but left the skin's per-bone lists empty, so its skin partition held no bones and the game had nothing to move it with. The tool now fills both, and the underwear (and the Tablet's claw gloves, made the same way) are rebuilt. Seen in the game: the black knit bandeau and shorts, close to the body front and back.",
    "how": "A female character: take everything off; look in third person.",
    "look": "Her briefs and bandeau on.",
    "note": "",
-   "since": "d2f7bb5"
+   "since": "78b31c9"
   },
   {
    "id": "ui_riddle",
@@ -3276,6 +3276,17 @@
    "look": "A claw in each hand.",
    "note": "",
    "since": "d2f7bb5"
+  },
+  {
+   "id": "cl_hoodoff",
+   "sys": "classes",
+   "t": "The last class's pieces come off as the new set goes on",
+   "st": "ready",
+   "what": "Found in the play-test: switching from Destruction to the Spellsword left the Destruction hood on over the Spellsword armour. Putting a class's set on now takes off any piece of another class's set you wear.",
+   "how": "At an Echo Altar (or the Tester's Kit), play Destruction, then switch to the Spellsword.",
+   "look": "The Spellsword set alone - your own hair, no purple hood.",
+   "note": "",
+   "since": "0b39d47"
   }
  ],
  "decisions": [],
@@ -4515,6 +4526,21 @@
   }
  ],
  "builds": [
+  {
+   "sha": "78b31c9",
+   "when": "2026-12-04 18:15",
+   "what": "The fitted underwear and the claw gloves drawn: their skin partitions held no bones"
+  },
+  {
+   "sha": "5df7d94",
+   "when": "2026-12-04 17:53",
+   "what": "Armour sheens take their own colour, not the purple template's palette"
+  },
+  {
+   "sha": "0b39d47",
+   "when": "2026-12-04 17:41",
+   "what": "Class switch: the other classes' pieces you wear come off as your set goes on (the Destruction hood stayed over the Spellsword set); workshop: the evening run's fixes (NB47)"
+  },
   {
    "sha": "d2f7bb5",
    "when": "2026-12-04 17:24",
@@ -23733,7 +23759,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "d2f7bb5",
+ "checked": "78b31c9",
  "tablooks": {
   "fushammer": [
    {
