@@ -3039,7 +3039,7 @@
    "sys": "stability",
    "t": "Polish weeks: no new features",
    "st": "building",
-   "what": "Your call (Dec 3): a couple of weeks of refining and polishing what is made, every line of the mod gone over. Your order: class moves that don't show (Spellsword, Destruction, Summoner, Alchemist), then the blurry effects (glows, trails, bolts, impacts, abilities), then the crashes, then the Spellsword armour. Found so far: the Elder Wand and Soulcaller's Staff untextured; the Spellsword set invisible on men; the build's sheet check had silently stopped running for weeks (fixed: it checks again and a failed step stops the build). A test command lets me play-test each class at each tier on your PC.",
+   "what": "Your call (Dec 3): a couple of weeks of refining and polishing what is made, every line of the mod gone over. Your order: class moves that don't show (Spellsword, Destruction, Summoner, Alchemist), then the blurry effects (glows, trails, bolts, impacts, abilities), then the crashes, then the Spellsword armour. Found so far: the Elder Wand and Soulcaller's Staff untextured; the Spellsword set invisible on men; the build's sheet check had silently stopped running for weeks (fixed: it checks again and a failed step stops the build). A test command lets me play-test each class at each tier on your PC. The class moves' effects remade as our own 3D effects (5587c75): the hit's flare, the pillar and the nova, each drawn beside the workshop's preview to match it.",
    "how": "",
    "look": "",
    "note": "\"I want to take a break from adding any new features and just really polish what we've already made.\"",
@@ -3049,12 +3049,12 @@
    "id": "ui_dddm",
    "sys": "hud",
    "t": "Dear Diary Dark Mode, screen by screen",
-   "st": "building",
-   "what": "Your call (Dec 3, 22:15): no Untarnished UI - Dear Diary Dark Mode (1.1.1, warm text, the file you downloaded) for the screens you choose. Its 29 choices, each with its own pictures of its version and the standard one, are in In-game UI > Dear Diary, with what in our mod meets each and what each needs. I install only what you pick, the old files moved aside first.",
-   "how": "",
-   "look": "",
+   "st": "built",
+   "what": "Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map's frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim's menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD's look (its HUD carries SkyHUD's own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod's own. Kept of yours: your TrueHUD settings (Dear Diary's would have wiped your enemy bars' and could turn TrueHUD's own player bars on) and your SkyUI settings (Dear Diary's item card offsets added to them); SkyHUD's dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary's inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4).",
+   "how": "Open each: the journal (Esc), the inventory, magic, Tab, skills, the map, favourites (Q), a book, a lock, a shop, a trainer, someone to talk to, a message box, the mod settings; look at a door, a body and the altar; sneak.",
+   "look": "Dear Diary's dark paper on each, its glowing cursor; our HUD, quick loot, altar and main menu as before; nothing doubled.",
    "note": "\"skip Untarnished UI and just use Dear Diary Dark Mode but I want to choose which screens so add this to the workshop for me to choose which screens and UI are available for me to switch out my mods.\"",
-   "since": "d2ed433"
+   "since": "d3e6cd4"
   }
  ],
  "decisions": [],
@@ -4269,10 +4269,12 @@
   }
  ],
  "latest": {
-  "build": "d2ed433",
-  "when": "Dec 3, late",
-  "title": "The cloak toned down, 60 FPS lifted, Dear Diary to choose",
+  "build": "d3e6cd4",
+  "when": "Dec 3, late night",
+  "title": "Dear Diary on your screens, the moves' effects in 3D",
   "changes": [
+   "Dear Diary Dark Mode on the screens you picked; ours everywhere else.",
+   "The class moves' hits, pillars and novas as our own 3D effects, matched to the previews.",
    "The Dragonborn Cloak's sparks smaller and softer, no streaks.",
    "Skyrim's own VSync line set to 0 at launch while ours is off (the 60 FPS cap).",
    "In-game UI > Dear Diary: pick Dear Diary Dark Mode screen by screen.",
@@ -4299,13 +4301,6 @@
  },
  "waiting": [
   {
-   "tab": "ui",
-   "sub": "diary",
-   "where": "In-game UI > Dear Diary",
-   "what": "Pick your Dear Diary screens",
-   "about": "Its 29 choices, each with Dear Diary's picture beside the standard one: pick a version or Keep as it is. Anything you leave stays as it is."
-  },
-  {
    "tab": "now",
    "sub": "",
    "where": "Now > To test",
@@ -4314,6 +4309,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "d3e6cd4",
+   "when": "2026-12-03 23:00",
+   "what": "Dear Diary Dark Mode on the screens Noah picked: our Inventory/Magic, Tab ring and Skills frame step aside; Skyrim's cursor (Dear Diary's) in Skyrim's menus; Skyrim's whole Activate prompt"
+  },
+  {
+   "sha": "5587c75",
+   "when": "2026-12-03 22:40",
+   "what": "Class moves: impact, pillar and nova as our own 3D effects (tools/movefx.py) in place of the baked cards"
+  },
   {
    "sha": "d2ed433",
    "when": "2026-12-03 22:14",
@@ -11361,6 +11366,54 @@
      "note": "For some reason, when I open the credits tab on the main menu, it doesn't let me back out of the credits. So I had to close my game. I have that fix built, but I'm going to continue to test along the list.",
      "choice": "",
      "done": "The press that closed the credits reopened them; presses while Skyrim's page is up and half a second after are let go."
+    }
+   ]
+  },
+  {
+   "build": "Your Dear Diary picks of Dec 3, 22:34-22:52 - installed (Dear Diary's files) and built as d3e6cd4",
+   "date": "2026-12-03",
+   "notes": [
+    {
+     "when": "2026-12-03 22:45",
+     "where": "Dear Diary: HUD",
+     "note": "I downloaded SkyHUD and I want to keep my current Health bars, compass, night marker and tally marks and shout meter and cursed essence UI Use Dear Diary for the other items.",
+     "choice": "Use Dear Diary",
+     "done": "Dear Diary's HUD in (it carries SkyHUD's own); ours kept for the bars, compass, night, tally, shout meter and essence. Your answer (Dec 3): the Activate prompts, subtitles and notices and the sneak eye in Dear Diary's look; TrueHUD's enemy bars stay (no second bar)."
+    },
+    {
+     "when": "2026-12-03 22:46",
+     "where": "Dear Diary: Compass Navigation Overhaul",
+     "note": "keep my mods Compass that we made.",
+     "choice": "Keep as it is",
+     "done": "Ours kept; nothing of that compass installed."
+    },
+    {
+     "when": "2026-12-03 22:51",
+     "where": "Dear Diary: Loading screens",
+     "note": "keep our modded loading screens for in game loading",
+     "choice": "Keep as it is",
+     "done": "Ours kept."
+    },
+    {
+     "when": "2026-12-03 22:36",
+     "where": "Dear Diary: Sleep and wait",
+     "note": "use my mods wait ui as it is now",
+     "choice": "",
+     "done": "Ours kept."
+    },
+    {
+     "when": "2026-12-03 22:51",
+     "where": "Dear Diary: Main menu background",
+     "note": "use my mods menu screen and background with the dragon as it is currently.",
+     "choice": "Keep as it is",
+     "done": "Ours kept; your answer (Dec 3): Dear Diary's main menu frame not installed either."
+    },
+    {
+     "when": "2026-12-03 22:54",
+     "where": "chat",
+     "note": "alright I picked my Dear Diary screens use my mods UI for the rest of them if there isnt enough for all of the screens from Dear Diary like the echo alter UI",
+     "choice": "",
+     "done": "Every screen Dear Diary has no version of stays ours (the altar, the Codex, the class picker, the party, the HUD's own). Quick loot: your answer (Dec 3), ours kept - QuickLoot RE not installed."
     }
    ]
   }
@@ -23201,7 +23254,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "d2ed433",
+ "checked": "d3e6cd4",
  "tablooks": {
   "fushammer": [
    {

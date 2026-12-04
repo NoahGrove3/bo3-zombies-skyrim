@@ -1406,6 +1406,7 @@ function ddClash(c) {   // what in our mod meets it; 'pick:' ones read his own p
 function drawDiary() {
   const box = $('#ubody');
   box.innerHTML = `<p class="hint">Dear Diary Dark Mode (1.1.1, warm text), the file you downloaded, screen by screen. Each card shows Dear Diary's own pictures: its version, then the standard Skyrim/SkyUI one it replaces. Pick a version or Keep as it is; anything you leave unpicked stays as it is. Click a picture to see it full width.</p>
+<p class="hint"><b>Installed Dec 3, 23:00:</b> your picks as they stand here (quick loot and the main menu frame kept ours - your answers). Change a pick and the next build puts it in.</p>
 <div class="chips" id="ddfil">${DD_GROUPS.map(([g, n]) => `<button class="chip" data-g="${g}" aria-pressed="${g === ddFilter}">${esc(n)} (${g === 'all' ? DD_SCREENS.length : DD_SCREENS.filter(s => s[1] === g).length})</button>`).join('')}</div>
 <div class="ddgrid">${DD_SCREENS.map(([id, g, name, what, opts, std, clash, needs]) => `<article class="ucard ddcard" data-id="${id}" data-g="${g}">
 <div class="ddpair">${opts[0][2] ? `<figure><img class="ddimg" data-dimg alt="Dear Diary: ${esc(name)}" loading="lazy" src="${ddUrl(opts[0][2])}"><figcaption>Dear Diary</figcaption></figure>` : '<figure class="noimg"><span>No picture in the mod</span><figcaption>Dear Diary</figcaption></figure>'}${std ? `<figure><img class="ddimg" alt="Standard: ${esc(name)}" loading="lazy" src="${ddUrl(std)}"><figcaption>Standard</figcaption></figure>` : ''}</div>

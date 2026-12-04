@@ -2558,6 +2558,18 @@ LATEST = dict(build=NB39, when='Dec 3, late', title='The cloak toned down, 60 FP
     'In-game UI > Dear Diary: pick Dear Diary Dark Mode screen by screen.',
 ] + LATEST['changes'])
 
+# (Dec 3, 22:54) his Dear Diary picks: installed (its files), and ours stepping aside for them built as d3e6cd4
+NB40 = 'd3e6cd4'
+SYSTEMS_CHECKED = NB40
+U('ui_dddm', st='built', since=NB40, what='Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map\'s frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim\'s menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD\'s look (its HUD carries SkyHUD\'s own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod\'s own. Kept of yours: your TrueHUD settings (Dear Diary\'s would have wiped your enemy bars\' and could turn TrueHUD\'s own player bars on) and your SkyUI settings (Dear Diary\'s item card offsets added to them); SkyHUD\'s dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary\'s inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4).',
+  how='Open each: the journal (Esc), the inventory, magic, Tab, skills, the map, favourites (Q), a book, a lock, a shop, a trainer, someone to talk to, a message box, the mod settings; look at a door, a body and the altar; sneak.', look='Dear Diary\'s dark paper on each, its glowing cursor; our HUD, quick loot, altar and main menu as before; nothing doubled.')
+U('pl_polish', what=FEATURES[[f['id'] for f in FEATURES].index('pl_polish')]['what'] + ' The class moves\' effects remade as our own 3D effects (5587c75): the hit\'s flare, the pillar and the nova, each drawn beside the workshop\'s preview to match it.')
+WAITING = [w for w in WAITING if w.get('what') != 'Pick your Dear Diary screens']
+LATEST = dict(build=NB40, when='Dec 3, late night', title='Dear Diary on your screens, the moves\' effects in 3D', changes=[
+    'Dear Diary Dark Mode on the screens you picked; ours everywhere else.',
+    'The class moves\' hits, pillars and novas as our own 3D effects, matched to the previews.',
+] + LATEST['changes'])
+
 def main():
     class_looks()
     wonder_looks()

@@ -315,7 +315,7 @@
    {
     "when": "2026-11-30 02:58",
     "where": "doc: Weapons > Spell models",
-    "note": "For the touch spells move the flame part lower so it’s aligned with the orb. For the Grasp Of Apocrypha model make the tentacles 4k 3D 360 Degrees and hyper realistic they need to look magical. ",
+    "note": "For the touch spells move the flame part lower so it\u2019s aligned with the orb. For the Grasp Of Apocrypha model make the tentacles 4k 3D 360 Degrees and hyper realistic they need to look magical. ",
     "choice": "",
     "done": "The touch spells' flame rises out of the orb (5c40f43); the tentacles: your pick, Hermaeus Mora's own from Dragonborn - three real 3D tentacles rising out of the book, writhing in their own loop, their skin at 1024 x 4096 with green veins glowing (your PC, Nov 30 night)."
    },
@@ -454,7 +454,7 @@
    {
     "when": "2026-11-30 06:57",
     "where": "doc: UI > Screens (Tab menu, new)",
-    "note": "This is a good start but the animations for the icons should be very high quality with 4k effects and 60fps so it’s smooth and has a clean loop of the animation. ",
+    "note": "This is a good start but the animations for the icons should be very high quality with 4k effects and 60fps so it\u2019s smooth and has a clean loop of the animation. ",
     "choice": "change",
     "done": "Each sign drawn ahead at 4K quality: 120 frames, a 2 s loop at 60 fps, every motion turning whole times so it never jumps (f12f3cc)."
    },
@@ -488,7 +488,7 @@
    {
     "when": "2026-11-30 06:36",
     "where": "doc: Weapons > Spell models",
-    "note": "These look amazing but can you make them 60fps so the animation is smoother? For the Grasp Of Apocrypha model remove the white circle above the book and instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an animation effect. For the touch magic models can you round the bottom of the flame along the element orb so it’s not a hard cut line? For the walls spells models can you make the edges fade from the center so it’s not a hard cut box? ",
+    "note": "These look amazing but can you make them 60fps so the animation is smoother? For the Grasp Of Apocrypha model remove the white circle above the book and instead of having the green outline make the tentacles it spans come out of the book with the tentacles having an animation effect. For the touch magic models can you round the bottom of the flame along the element orb so it\u2019s not a hard cut line? For the walls spells models can you make the edges fade from the center so it\u2019s not a hard cut box? ",
     "choice": "",
     "done": "60 fps (120 frames a loop); the Apocrypha's book alone with Mora's tentacles writhing out of it, no circle or outline; the touch spells' blades rounded into their orb and fading. Built in 7728786; the Walls fading out from their middle, no hard box, in d6c88f7."
    }
@@ -719,7 +719,7 @@
    {
     "when": "2026-11-29 19:15",
     "where": "doc: Weapons > Class weapons, tier looks (destruction)",
-    "note": "I don’t see the fire, frost, and lightning look on the charisma wand. ",
+    "note": "I don\u2019t see the fire, frost, and lightning look on the charisma wand. ",
     "choice": "",
     "done": "The ladder showed only three looks; the Elemental Trinity now has its own row (second), and is wound tighter. Pick it to wear it in the game."
    },
@@ -2419,6 +2419,54 @@
     "note": "For some reason, when I open the credits tab on the main menu, it doesn't let me back out of the credits. So I had to close my game. I have that fix built, but I'm going to continue to test along the list.",
     "choice": "",
     "done": "The press that closed the credits reopened them; presses while Skyrim's page is up and half a second after are let go."
+   }
+  ]
+ },
+ {
+  "build": "Your Dear Diary picks of Dec 3, 22:34-22:52 - installed (Dear Diary's files) and built as d3e6cd4",
+  "date": "2026-12-03",
+  "notes": [
+   {
+    "when": "2026-12-03 22:45",
+    "where": "Dear Diary: HUD",
+    "note": "I downloaded SkyHUD and I want to keep my current Health bars, compass, night marker and tally marks and shout meter and cursed essence UI Use Dear Diary for the other items.",
+    "choice": "Use Dear Diary",
+    "done": "Dear Diary's HUD in (it carries SkyHUD's own); ours kept for the bars, compass, night, tally, shout meter and essence. Your answer (Dec 3): the Activate prompts, subtitles and notices and the sneak eye in Dear Diary's look; TrueHUD's enemy bars stay (no second bar)."
+   },
+   {
+    "when": "2026-12-03 22:46",
+    "where": "Dear Diary: Compass Navigation Overhaul",
+    "note": "keep my mods Compass that we made.",
+    "choice": "Keep as it is",
+    "done": "Ours kept; nothing of that compass installed."
+   },
+   {
+    "when": "2026-12-03 22:51",
+    "where": "Dear Diary: Loading screens",
+    "note": "keep our modded loading screens for in game loading",
+    "choice": "Keep as it is",
+    "done": "Ours kept."
+   },
+   {
+    "when": "2026-12-03 22:36",
+    "where": "Dear Diary: Sleep and wait",
+    "note": "use my mods wait ui as it is now",
+    "choice": "",
+    "done": "Ours kept."
+   },
+   {
+    "when": "2026-12-03 22:51",
+    "where": "Dear Diary: Main menu background",
+    "note": "use my mods menu screen and background with the dragon as it is currently.",
+    "choice": "Keep as it is",
+    "done": "Ours kept; your answer (Dec 3): Dear Diary's main menu frame not installed either."
+   },
+   {
+    "when": "2026-12-03 22:54",
+    "where": "chat",
+    "note": "alright I picked my Dear Diary screens use my mods UI for the rest of them if there isnt enough for all of the screens from Dear Diary like the echo alter UI",
+    "choice": "",
+    "done": "Every screen Dear Diary has no version of stays ours (the altar, the Codex, the class picker, the party, the HUD's own). Quick loot: your answer (Dec 3), ours kept - QuickLoot RE not installed."
    }
   ]
  }
