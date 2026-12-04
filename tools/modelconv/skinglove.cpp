@@ -117,6 +117,21 @@ int main(int argc, char** argv)
 			for (auto& x : wts) x /= (tot > 0 ? tot : 1);
 			nif.SetShapeVertWeights(s.name, v, bids, wts);
 		}
+		// (Dec 4: the fitted underwear still never drew - its skin partition held no bones) the partition is built from the skin
+		// data's own per-bone weights, which SetShapeVertWeights leaves empty on a BSTriShape: the same weights written there too
+		if (auto* si = nif.GetHeader().GetBlock<NiSkinInstance>(sh->SkinInstanceRef())) {
+			if (auto* sd = nif.GetHeader().GetBlock<NiSkinData>(si->dataRef)) {
+				for (auto& b : sd->bones) b.vertexWeights.clear();
+				for (uint32_t v = 0; v < s.w.size(); ++v) {
+					float tot = 0; int n = 0;
+					for (auto& [b, x] : s.w[v]) if (x > 0 && n < 4) tot += x, ++n;
+					n = 0;
+					for (auto& [b, x] : s.w[v])
+						if (x > 0 && n < 4 && b >= 0 && b < int(sd->bones.size())) sd->bones[b].vertexWeights.push_back(SkinWeight(uint16_t(v), x / (tot > 0 ? tot : 1))), ++n;
+				}
+				sd->hasVertWeights = true;
+			}
+		}
 		if (!parts.empty()) {
 			std::vector<int> tp(s.t.size(), 0);
 			nif.SetShapePartitions(sh, parts, tp, true);
