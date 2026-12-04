@@ -839,6 +839,9 @@ def aura_textures():
     yy, xx = np.mgrid[0:256, 0:256]; r = np.hypot(xx - 127.5, yy - 127.5) / 128
     g = np.clip(1 - r, 0, 1) ** 2.2
     save_tex(grey(g, g), 'aura_glow', long_side=256, detail=False)
+    # (Dec 4: the no-spell rapier's smooth glow - the noise read as black bands along the blade) one even light, no flow in it
+    f = np.full((64, 64), 0.85)
+    save_tex(grey(f, f), 'aura_flat', long_side=64, detail=False)
     C = 256; F = 64; cols = rows = 8
     for kind in ('rise', 'drift', 'fall', 'spark'):
         rng = np.random.default_rng(sum(map(ord, kind)))
@@ -886,8 +889,8 @@ def aura(F, rows, rng, pre):
     flow = 4.0 if el in ('fire', 'shadowfire') else 8.0
     if F.get('smooth'): flow = 1.5   # (an even glow: the noise barely moving)
     for nm, off, extra, sc in (('mem', thick, f' vscroll={flow:.1f}', 1.15), ('rim', thick * 1.6, ' rim=1', 0.8)):
-        if F.get('smooth'): sc *= 2.2 if nm == 'mem' else 3.0   # (even, and bright enough to read by day with nothing else on the blade)
-        rows.append(f'shape {pre}aura_{nm} tex={GT}aura_noise.dds color=1,1,1,1 scale={sc * G:.2f} blend=add palette={GT}pal_{col}.dds{extra}')
+        if F.get('smooth'): sc *= 0.9 if nm == 'mem' else 2.4   # (even - a flat light, not the noise - and the rim bright enough to read by day)
+        rows.append(f'shape {pre}aura_{nm} tex={GT}{"aura_flat" if F.get("smooth") else "aura_noise"}.dds color=1,1,1,1 scale={sc * G:.2f} blend=add palette={GT}pal_{col}.dds{extra if not F.get("smooth") or nm == "rim" else ""}')
         Q = P + Nv[used] * off
         for q, nrm in zip(Q, Nv[used]):
             u = (q[0] + q[2]) / span * 3.0; v = q[1] / span * 3.0

@@ -607,7 +607,7 @@ function weaponAura(d, regionPts, o) {
   if (!pts.length) { g.tick = () => {}; return g; }
   // the steel's own glow: a skin of light on its own triangles, flowing through it (never a card: it IS the blade)
   const fl = o.flames && o.flames.length ? o.flames : null;   // (real fire: the skin under it faint and still, no waves)
-  const mu = { thick: { value: span * .0022 }, c1: { value: v3c(c1) }, c2: { value: v3c(c2) }, time: { value: 0 }, k: { value: .5 * k * memK * (fl ? .35 : 1) * (o.smooth ? 1.3 : 1) }, flow: { value: o.smooth ? .15 : fl ? .25 : rise > .5 ? 1.4 : .5 }, nsc: { value: (o.runes ? 22 : 12) / span } };
+  const mu = { thick: { value: span * .0022 }, c1: { value: v3c(c1) }, c2: { value: v3c(c2) }, time: { value: 0 }, k: { value: .5 * k * memK * (fl ? .35 : 1) * (o.smooth ? 1.3 : 1) }, flow: { value: o.smooth ? .15 : fl ? .25 : rise > .5 ? 1.4 : .5 }, nsc: { value: o.smooth ? .02 / span : (o.runes ? 22 : 12) / span } };
   const mem = new THREE.Mesh(membraneGeo(tris), new THREE.ShaderMaterial({ uniforms: mu, vertexShader: MEMVS, fragmentShader: MEMFS, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...ADD() }));
   mem.layers.enable(1); mem.renderOrder = 3; g.add(mem);
   // what leaves it: particles born on the surface all round it, rising or drifting in the world (not the blade's) up
