@@ -245,6 +245,8 @@ float TallyNight(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_flash
 	const ImVec2 p{ size.x * 0.024f, size.y * 0.036f };
 	const bool waveOn = s.nightActive && s.waves > 0 && s.sanctuary.empty();
 	const bool ev = s.nightActive && s.nightEvent >= 0 && s.nightEvent < static_cast<int>(gen::kEvents.size());
+	// (Dec 4, the play-test: "THE PACK" twice - the night's kind and the wave's theme were the same words) said once
+	const bool theme = waveOn && !s.waveTheme.empty() && !(ev && Upper(s.waveTheme) == Upper(std::string(gen::kEvents[s.nightEvent].label)));
 	const std::string lab = s.nightActive ? "NIGHT" : "NIGHTS SURVIVED";
 	const std::string sub = waveOn && s.waveRest <= 0 ? fmt::format("WAVE {} \xC2\xB7 {} LEFT", s.wave, std::max(0, s.waveLeft)) : waveOn ? fmt::format("WAVE {} RISES", std::min(s.wave + 1, s.waves)) : std::string();
 	const float th = 4.6f * u;
@@ -252,7 +254,7 @@ float TallyNight(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_flash
 	float y = p.y;
 	const float wTally = s.round <= 20 ? std::min(TallyWidth(s.round, th), 22.0f * u) : TMeasure(HFB(), th * 1.05f, std::to_string(s.round)).x;
 	const float w = std::max({ wTally, TMeasure(HF(), 0.62f * u, lab, 0.45f).x, TMeasure(HF(), 0.72f * u, sub, 0.14f).x }) + 1.0f * u;
-	const float foot = p.y + 0.62f * u + 0.25f * u + th + (sub.empty() ? 0.0f : 0.25f * u + 0.9f * u) + (ev ? 0.9f * u : 0.0f) + (waveOn && !s.waveTheme.empty() ? 0.9f * u : 0.0f);
+	const float foot = p.y + 0.62f * u + 0.25f * u + th + (sub.empty() ? 0.0f : 0.25f * u + 0.9f * u) + (ev ? 0.9f * u : 0.0f) + (theme ? 0.9f * u : 0.0f);
 	dl->AddRectFilledMultiColor({ 0, 0 }, { p.x + w + 4 * u, foot + 1.2f * u }, IM_COL32(0, 0, 0, static_cast<int>(70 * shade)), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, static_cast<int>(40 * shade)));
 	TText(dl, HF(), 0.62f * u, { p.x, y }, kTLab, lab, 0.45f);
 	y += 0.62f * u + 0.25f * u;
@@ -276,7 +278,7 @@ float TallyNight(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_flash
 		TText(dl, HF(), 0.7f * u, { p.x, y }, c, Upper(std::string(gen::kEvents[s.nightEvent].label)), 0.18f);
 		y += 0.9f * u;
 	}
-	if (waveOn && !s.waveTheme.empty()) {
+	if (theme) {
 		TText(dl, HF(), 0.7f * u, { p.x, y }, s.waveThemeColor ? s.waveThemeColor : kTAcc, Upper(s.waveTheme), 0.18f);
 		y += 0.9f * u;
 	}
@@ -309,7 +311,9 @@ void TallyQuests(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_top)
 			const int t = std::max(0, static_cast<int>(std::ceil(s.questTimer)));
 			line += fmt::format("   {}:{:02d}", t / 60, t % 60);
 		}
-		list.push_back({ s.questTitle, { line } });
+		// (Dec 4, the play-test: the Whisper's riddle, "Carved on the altar: ...", never reached this HUD) under the goal
+		if (!s.questSub.empty()) list.push_back({ s.questTitle, { line, s.questSub } });
+		else list.push_back({ s.questTitle, { line } });
 	}
 	for (const auto& t : s.tracked) if (s.questTitle.empty() || t.title != s.questTitle) list.push_back(t);
 	for (const auto& t : list) {
@@ -745,6 +749,30 @@ void TallyAltarQuest(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 	TTextC(dl, Inter(), 0.66f * u, c.x, c.y - 0.1f * u, kTTxt, line);
 	const float frac = s.questFrac > 0 ? s.questFrac : s.ringFrac;
 	TBar(dl, { c.x - 6.0f * u, c.y + 0.85f * u }, 12.0f * u, 0.18f * u, frac, kTAcc, IM_COL32(255, 255, 255, 46), true);
+	// (Dec 4, the play-test) the riddle carved on the altar, two lines at most, under the bar
+	if (!s.questSub.empty()) {
+		const float px = 0.6f * u, maxW = 22.0f * u;
+		std::vector<std::string> rows(1);
+		for (std::size_t p0 = 0, p1; p0 < s.questSub.size(); p0 = p1 + 1) {
+			p1 = s.questSub.find(' ', p0);
+			if (p1 == std::string::npos) p1 = s.questSub.size();
+			if (p1 <= p0) continue;
+			const std::string wd = s.questSub.substr(p0, p1 - p0);
+			if (!rows.back().empty() && TMeasure(Inter(), px, rows.back() + " " + wd).x > maxW) {
+				if (rows.size() == 3) { rows.back() += "..."; break; }
+				rows.emplace_back();
+			}
+			rows.back() += (rows.back().empty() ? "" : " ") + wd;
+		}
+		float rw = 0;
+		for (const auto& r : rows) rw = std::max(rw, TMeasure(Inter(), px, r).x);
+		float ry = c.y + 1.45f * u;
+		TShade(dl, { c.x - rw * 0.5f - 1.4f * u, ry - 0.3f * u }, { c.x + rw * 0.5f + 1.4f * u, ry + 0.85f * u * rows.size() + 0.3f * u }, 2.0f * u, 0.45f);
+		for (const auto& r : rows) {
+			TTextC(dl, Inter(), px, c.x, ry, IM_COL32(190, 205, 235, 235), r);
+			ry += 0.85f * u;
+		}
+	}
 }
 
 // ---- the Echo Altar (Noah, Nov 27: the new altar menu - "the class painting, the tab icons along the top, every brew with its own
