@@ -7502,6 +7502,12 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							DevTools::PressKey(RE::INPUT_DEVICE::kKeyboard, 0x2A, 0.05f);
 							logger::info("map: Dear Diary's legend folded away");
 						}
+						// (Dec 4, the play-test: its "Shift - Toggle Legend" stood on top of our city list) the legend hidden whole - ours,
+						// bottom left, names the altars, the Tablet and your quest
+						if (!legend.empty()) {
+							RE::GFxValue no(false);
+							mm->uiMovie->SetVariable(("_root." + legend + "._visible").c_str(), no);
+						}
 					}
 				}
 			}

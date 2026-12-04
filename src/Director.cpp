@@ -2643,6 +2643,7 @@ namespace coa
 			if (auto* t = RE::BSTimer::GetSingleton()) t->SetGlobalTimeMultiplier(a_mult, true);
 			g_slowOn = true;
 			g_slowUntil = std::chrono::steady_clock::now() + std::chrono::milliseconds(static_cast<int>(a_realSeconds * 1000.0f));
+			logger::info("slow time: x{:.2f} for {:.2f} s", a_mult, a_realSeconds);
 		}
 		void TickSlow()
 		{
@@ -4900,16 +4901,14 @@ namespace coa
 				std::scoped_lock l(g_restLock);
 				r = g_rest;
 			}
-			if (!r.open) {
-				std::scoped_lock l(g_restLock);
-				g_restView.open = false;
-				return;
-			}
+			// (Dec 4, the play-test again: the map still read "NIGHT 1" on night 3 - the view, the night's number with it, was only
+			// built while the rest screen was open) built every tick, the screen open or shut
 			{
 				const auto v = BuildRestView();
 				std::scoped_lock l(g_restLock);
 				g_restView = v;
 			}
+			if (!r.open) return;
 			auto* ui = RE::UI::GetSingleton();
 			auto* pl = RE::PlayerCharacter::GetSingleton();
 			if (!pl || pl->IsDead() || Party::SoloFallen() || (ui && ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME))) {
