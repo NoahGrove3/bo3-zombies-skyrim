@@ -151,6 +151,9 @@ int main(int argc, char** argv)
 			nif.GetRootNode()->extraDataRefs.AddBlockRef(h.AddBlock(std::move(x)));
 		}
 	}
+	// (Dec 4, the play-test: the fitted underwear never drew in the game) every skinned shape's sphere left empty, as Skyrim's own
+	// skinned armour keeps it - a sphere round the bind pose gets the piece culled (as zerobounds does to a finished file)
+	for (auto* s : nif.GetShapes()) if (s->IsSkinned()) s->SetBounds(BoundingSphere());
 	if (nif.Save(out)) { fprintf(stderr, "save failed\n"); return 1; }
 	printf("wrote %s\n", out.c_str());
 }
