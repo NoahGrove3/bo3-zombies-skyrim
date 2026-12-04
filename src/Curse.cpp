@@ -1123,6 +1123,36 @@ namespace coa
 			g_testerForce = false;
 			logger::info("tester: {} - trial {} taken up", gen::kTowns[z], gen::kTrials[a_trial].id);
 		}
+		// (Dec 4: the trial ring still not seen in the game) what the game holds of the ring's model, shape by shape: drawn or culled,
+		// its shader's flags and material, its textures loaded, its alpha, where it is
+		void DevRingDiag()
+		{
+			auto r = g_wring.ref.get();
+			auto* o = r ? r->Get3D() : nullptr;
+			if (!o) { logger::info("ringdiag: no ring in the world (trial ring on {})", g_ring.on); return; }
+			const auto* rt = o->GetRTTI();
+			logger::info("ringdiag: root '{}' {} fade {} parent '{}' world ({:.0f},{:.0f},{:.0f}) scale {:.2f} disabled {} culled {} hidden {}", o->name.c_str(), rt ? rt->GetName() : "?",
+				o->AsFadeNode() ? o->AsFadeNode()->GetRuntimeData().currentFade : -1.0f, o->parent ? o->parent->name.c_str() : "-",
+				o->world.translate.x, o->world.translate.y, o->world.translate.z, o->world.scale, r->IsDisabled(), o->GetAppCulled(), o->GetFlags().any(RE::NiAVObject::Flag::kHidden));
+			int n = 0;
+			RE::BSVisit::TraverseScenegraphGeometries(o, [&](RE::BSGeometry* g) {
+				if (n++ > 14) return RE::BSVisit::BSVisitControl::kStop;
+				std::string chain;
+				for (auto* q = g->parent; q && q != o; q = q->parent) chain += std::string(q->name.c_str()) + (q->GetAppCulled() ? "(culled)" : "") + "<";
+				auto& rd = g->GetGeometryRuntimeData();
+				auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(rd.shaderProperty.get());
+				auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
+				const auto& b = g->worldBound;
+				logger::info("ringdiag: '{}' under {} culled {} | alpha {} flags {:04X} | shader {} flags {:016X} | base ({:.2f},{:.2f},{:.2f},{:.2f}) x{:.2f} tex {} '{}' pal {} '{}' falloff {:.2f}..{:.2f} soft {:.1f} | render {} | bound ({:.0f},{:.0f},{:.0f}) r {:.0f}",
+					g->name.c_str(), chain, g->GetAppCulled(), rd.alphaProperty ? "yes" : "no", rd.alphaProperty ? rd.alphaProperty->alphaFlags : 0,
+					ep ? "effect" : (rd.shaderProperty ? "other" : "none"), rd.shaderProperty ? rd.shaderProperty->flags.underlying() : 0,
+					m ? m->baseColor.red : 0.0f, m ? m->baseColor.green : 0.0f, m ? m->baseColor.blue : 0.0f, m ? m->baseColor.alpha : 0.0f, m ? m->baseColorScale : 0.0f,
+					m && m->sourceTexture ? "loaded" : "NONE", m && m->sourceTexture ? m->sourceTexture->name.c_str() : "", m && m->greyscaleTexture ? "loaded" : "NONE",
+					m && m->greyscaleTexture ? m->greyscaleTexture->name.c_str() : "", m ? m->falloffStartOpacity : 0.0f, m ? m->falloffStopOpacity : 0.0f, m ? m->softFalloffDepth : 0.0f,
+					rd.rendererData ? "yes" : "NO", b.center.x, b.center.y, b.center.z, b.radius);
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
 		// (the Tester's Kit, Dec 2) the trial taken up in the city you're in failed now, as its own rule would fail it
 		void DevFailTrial()
 		{
