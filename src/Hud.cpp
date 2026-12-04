@@ -64,6 +64,7 @@ namespace coa
 		std::atomic<bool>         g_mouseHeld{ false }; // (Noah, Nov 28: the sliders dragged) the left button held down now
 		std::atomic<int>          g_cxScroll{ 0 }, g_cxChapter{ 0 }, g_cxBook{ 0 };  // the Codex: wheel / keys since the last frame
 		std::atomic<bool>         g_padLast{ false };   // the last thing touched was a controller: show its buttons
+		std::chrono::steady_clock::time_point g_menuQuietUntil{};   // (until then the main menu lets presses go: Skyrim's page just closed)
 		std::atomic<int>          g_padMove{ 0 }, g_padAccept{ 0 }, g_padBack{ 0 }, g_padSide{ 0 }, g_wheel{ 0 };  // main menu: pad / arrow keys since the last frame
 		std::atomic<int>          g_padTab{ 0 }, g_padDel{ 0 };   // (Noah, Nov 27) the main menu's pages: LB / RB, Q / E a tab; X / Delete a save
 		std::atomic<bool>         g_menuOwn{ false };   // the Ember Tally main menu is ours entirely: Skyrim's (Edge UI's) menu under it takes no keys
@@ -5750,6 +5751,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_frameSrv)), { 0, 0 }, size, { 0, 0 }, { 1, 1 });
 				fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
 			}
+			if (std::chrono::steady_clock::now() < g_menuQuietUntil) click = false, g_padAccept = 0, g_padBack = 0, g_mainAccept = 0;   // (Skyrim's page just closed: its closing press is not ours)
 			if (Hud::kTally && kTallyWords && !DevTools::HudOff()) TallyMenu(fg, size, now, dt, openT, cur, click);
 			else g_menuOwn = false;
 			// the menu: Skyrim's own entries as words only, the way the base game shows them (no plates, no boxes): the
@@ -6977,7 +6979,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			const bool skyrimPage = uiM && std::any_of(kSkyrimPages.begin(), kSkyrimPages.end(), [&](const char* m) { return uiM->IsMenuOpen(m); });
 			{
 				static bool was = false;
-				if (skyrimPage != was) was = skyrimPage, logger::info("menu: Skyrim's own page {} (credits, sign-in or Creations)", skyrimPage ? "up - our menu steps aside" : "closed");
+				if (skyrimPage != was) {
+					was = skyrimPage, logger::info("menu: Skyrim's own page {} (credits, sign-in or Creations)", skyrimPage ? "up - our menu steps aside" : "closed");
+					// (Noah, Dec 3, 19:55: "when I open the credits tab on the main menu, it doesn't let me back out of the credits" - the
+					// log: the credits closed, and in that same frame CREDITS was pressed again) the press that closed it came back to
+					// our menu, still on CREDITS: what was pressed while Skyrim's page was up, and for half a second after, is let go
+					if (!skyrimPage) g_menuQuietUntil = std::chrono::steady_clock::now() + std::chrono::milliseconds(500);
+				}
+				if (skyrimPage) g_padAccept = 0, g_padBack = 0, g_mainAccept = 0;
 			}
 			const bool mainMenu = kOwnMainMenu && onMainMenu && !skyrimPage && (kEdgeMenu || !popup || steamOver);  // (Edge: its pop-ups come through the key)
 			const bool codex = !mainMenu && CodexWanted(uiM);
