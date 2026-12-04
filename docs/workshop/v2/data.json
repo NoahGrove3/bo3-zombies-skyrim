@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "d3e6cd4",
+  "sha": "c202d2e",
   "date": "2026-12-03",
-  "label": "Dear Diary on your screens; the class moves' hits, pillars and novas in 3D; the cloak toned down; Skyrim's VSync line off",
-  "extra": "The game's DLL changed (old in Data\\_to_delete\\before_d3e6cd4), the cloak (old in before_5587c75), 71 new 3D effects (Meshes and Textures\\CurseOfAlduin\\mv), Dear Diary's 336 files (yours they replaced in before_dddm)."
+  "label": "Dear Diary's cursor everywhere; its screens in proportion; the moves' 3D effects drawn; no lone E prompt",
+  "extra": "The game's DLL changed (old in Data\\_to_delete\\before_c202d2e) with the 7 pillar effects; cursor_diary.png made from your Dear Diary cursor; Widescreen Scale Removed copied back into SKSE\\Plugins (its originals still in _to_delete\\misc)."
  },
  "systems": [
   {
@@ -2659,12 +2659,12 @@
    "id": "pt_fps",
    "sys": "world",
    "t": "Frame rate unlimited in play, 120 in the menus",
-   "st": "ready",
-   "what": "Still 58 on the play-test of 297fa46 (Dec 3), now on the laptop screen (2560x1600, 240 Hz, the RTX 5070 Laptop GPU), not in exclusive full screen. The NVIDIA App leaves VSync to the game, and its Max Frame Rate is off. What holds it at 60: Skyrim's own VSync line in SkyrimPrefs.ini (iVSyncPresentInterval=1), which our VSync setting being off did not undo. Your OK: at launch, while our VSync is off, the game sets that line to 0 itself (and the running game reads it). In d2ed433, not on your PC yet.",
+   "st": "building",
+   "what": "Still 58 after the VSync line (Dec 4 play-test, plugged in): the NVIDIA App's Max Frame Rate, Whisper Mode and VSync override are off, Community Shaders' limiter is off, our cap is 165 - and the main menu, with almost nothing to draw, runs at 59 too. The log now shows where a frame goes: 17.2 ms a frame, only 0.3 ms of it handing the picture over (Present) and none in our cap. So something inside the game holds each frame to 1/60 s before it is drawn - not the card, not Windows, not ours. Loaded in the game: Steam's and NVIDIA's overlays (neither limits), and Skyrim Together's client with its Chromium overlay - the prime suspect. Next: one launch through SKSE alone (without Skyrim Together) to see if the 60 goes.",
    "how": "Play for a few minutes with the frame counter on (or tell me and I read the log).",
    "look": "Over 60 FPS (up to our cap of 165) where the game can run it.",
    "note": "\"It was running at 60 FPS\"",
-   "since": "d2ed433"
+   "since": "c202d2e"
   },
   {
    "id": "pt_sounds",
@@ -3047,7 +3047,7 @@
    "sys": "stability",
    "t": "Polish weeks: no new features",
    "st": "building",
-   "what": "Your call (Dec 3): a couple of weeks of refining and polishing what is made, every line of the mod gone over. Your order: class moves that don't show (Spellsword, Destruction, Summoner, Alchemist), then the blurry effects (glows, trails, bolts, impacts, abilities), then the crashes, then the Spellsword armour. Found so far: the Elder Wand and Soulcaller's Staff untextured; the Spellsword set invisible on men; the build's sheet check had silently stopped running for weeks (fixed: it checks again and a failed step stops the build). A test command lets me play-test each class at each tier on your PC. The class moves' effects remade as our own 3D effects (5587c75): the hit's flare, the pillar and the nova, each drawn beside the workshop's preview to match it.",
+   "what": "Your call (Dec 3): a couple of weeks of refining and polishing what is made, every line of the mod gone over. Your order: class moves that don't show (Spellsword, Destruction, Summoner, Alchemist), then the blurry effects (glows, trails, bolts, impacts, abilities), then the crashes, then the Spellsword armour. Found so far: the Elder Wand and Soulcaller's Staff untextured; the Spellsword set invisible on men; the build's sheet check had silently stopped running for weeks (fixed: it checks again and a failed step stops the build). A test command lets me play-test each class at each tier on your PC. The class moves' effects remade as our own 3D effects (5587c75): the hit's flare, the pillar and the nova, each drawn beside the workshop's preview to match it. Dec 4: the moves' 3D effects were never drawn (placed as world objects the game skipped) - now hung on the scene (7d173a3): the fire pillar seen in the game (01:23).",
    "how": "",
    "look": "",
    "note": "\"I want to take a break from adding any new features and just really polish what we've already made.\"",
@@ -3058,9 +3058,9 @@
    "sys": "hud",
    "t": "Dear Diary Dark Mode, screen by screen",
    "st": "ready",
-   "what": "Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map's frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim's menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD's look (its HUD carries SkyHUD's own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod's own. Kept of yours: your TrueHUD settings (Dear Diary's would have wiped your enemy bars' and could turn TrueHUD's own player bars on) and your SkyUI settings (Dear Diary's item card offsets added to them); SkyHUD's dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary's inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4).",
-   "how": "Open each: the journal (Esc), the inventory, magic, Tab, skills, the map, favourites (Q), a book, a lock, a shop, a trainer, someone to talk to, a message box, the mod settings; look at a door, a body and the altar; sneak.",
-   "look": "Dear Diary's dark paper on each, its glowing cursor; our HUD, quick loot, altar and main menu as before; nothing doubled.",
+   "what": "Your picks (Dec 3) in: Dear Diary Dark Mode on the journal, the mod settings, the map's frame, the inventory, magic, crafting, trading and gifts, favourites, books, lockpicking, the skills screen, level up, the Tab menu, message boxes, dialogue, training, tutorials, the character sheet and the wheel menu; its animated cursor in Skyrim's menus, its map and compass markers, its font, menu sounds and 60 FPS console, the loading spinner gone; on the HUD its Activate prompts, subtitles, notices, sneak eye and TrueHUD's look (its HUD carries SkyHUD's own). Ours stay: the main menu and its dragon, loading screens, rest, the bars, compass, night, tally, shout meter, Cursed Essence, quick loot (your answer: QuickLoot RE not installed), the altar and every screen of the mod's own. Kept of yours: your TrueHUD settings (Dear Diary's would have wiped your enemy bars' and could turn TrueHUD's own player bars on) and your SkyUI settings (Dear Diary's item card offsets added to them); SkyHUD's dot stays off. 336 files in; the 9 of yours they replaced are in Data\\_to_delete\\before_dddm. For Dear Diary's inventory, magic, Tab menu, skills screen, cursor and prompts to show, ours step aside (d3e6cd4). Dec 4 (c202d2e): Dear Diary's cursor - the bronze arrow and its red gem fading up and down - is now the cursor on every screen, the main menu and the mod's own too (drawn by us at its own size; the picture made on your PC from your Dear Diary file). Its screens were stretched on your 16:10 laptop: Skyrim stretches every menu to fill a screen that isn't 16:9, which Widescreen Scale Removed undid until you took out \"Small extras\" on Nov 28 - it is back in (only it), so the Inventory and Magic panels are Dear Diary's width again and the Tab box its shape; ours no longer stretches the Tab menu. Dear Diary's Activate prompt no longer shows a lone E for our effects' nameless pieces.",
+   "how": "Open the main menu, the Esc journal, the Tab menu, the Inventory, Magic and the Map; move the mouse on each.",
+   "look": "Dear Diary's bronze arrow with the pulsing red gem everywhere; the Inventory panel about half the screen wide, letters not tall and thin; the Tab box square-ish, its icons round.",
    "note": "\"skip Untarnished UI and just use Dear Diary Dark Mode but I want to choose which screens so add this to the workshop for me to choose which screens and UI are available for me to switch out my mods.\"",
    "since": "d3e6cd4"
   }
@@ -4277,10 +4277,15 @@
   }
  ],
  "latest": {
-  "build": "d3e6cd4",
-  "when": "Dec 3, late night",
-  "title": "Dear Diary on your screens, the moves' effects in 3D",
+  "build": "c202d2e",
+  "when": "Dec 4, 01:15",
+  "title": "Dear Diary's cursor everywhere, its screens in proportion, the 3D effects drawn",
   "changes": [
+   "Dear Diary's cursor (bronze arrow, pulsing red gem) on every screen, the main menu too.",
+   "Dear Diary's screens in proportion on your 16:10 laptop (Widescreen Scale Removed back in; ours stops stretching the Tab menu).",
+   "No lone E prompt on our effects' pieces.",
+   "The moves' 3D effects drawn at last (hung on the scene).",
+   "FPS: the 60 is held inside the game, not by the card or Windows - the log now shows where each frame goes.",
    "Dear Diary Dark Mode on the screens you picked; ours everywhere else.",
    "The class moves' hits, pillars and novas as our own 3D effects, matched to the previews.",
    "The Dragonborn Cloak's sparks smaller and softer, no streaks.",
@@ -4314,9 +4319,48 @@
    "where": "Now > To test",
    "what": "The Tester's Kit's new page",
    "about": "Cast it in game: every section, a few buttons in each."
+  },
+  {
+   "tab": "now",
+   "sub": "decisions",
+   "where": "Now > Decisions",
+   "what": "Keep Widescreen Scale Removed?",
+   "about": "Dear Diary's screens were stretched on your laptop because Skyrim stretches every menu to a 16:10 screen. Widescreen Scale Removed (one of the \"Small extras\" you took out Nov 28) undoes that - I put it back in so they look right. Keep it, or I build the same fix into our mod and take it out again."
+  },
+  {
+   "tab": "now",
+   "sub": "decisions",
+   "where": "Now > Decisions",
+   "what": "The 60 FPS: one test launch without Skyrim Together",
+   "about": "Everything outside the game is ruled out. With your OK I launch once through SKSE alone (no co-op) to see whether Skyrim Together's client is what holds it at 60."
   }
  ],
  "builds": [
+  {
+   "sha": "c202d2e",
+   "when": "2026-12-04 00:50",
+   "what": "FPS diagnosis: the perf line says where each frame's time goes (inside the real Present vs our cap's wait) and, once, any known frame holder loaded in the game (RivaTuner, ReShade, overlays) - Noah's ~59 plugged in, with NVIDIA's limits off and 59 even on the main menu"
+  },
+  {
+   "sha": "8675d14",
+   "when": "2026-12-04 00:47",
+   "what": "Dear Diary's cursor on every screen (main menu, ours, Skyrim's): its arrow and pulsing gem drawn by us at its own size, from a picture made on Noah's PC out of his Dear Diary file (tools/diary_cursor.py, never in the project). The Tab menu no longer stretched to a 16:10 screen under Dear Diary. No activate prompt on nameless things (our effects' pieces). Dev: scale <menu> [mode]"
+  },
+  {
+   "sha": "7d173a3",
+   "when": "2026-12-04 00:32",
+   "what": "Fix: the moves' 3D effects (and every grown model of ours) never drew - placed as references the game skipped them; now hung on the cell's scene, each with its own materials. The pillar's ground ring smaller and softer"
+  },
+  {
+   "sha": "3042b6d",
+   "when": "2026-12-04 00:22",
+   "what": "Fix: the white shards out of the class weapons from Tier I - the looks' particle trails (and the armour aura's) off until remade as our own 3D trail"
+  },
+  {
+   "sha": "00d002a",
+   "when": "2026-12-04 00:02",
+   "what": "The zombies' red beam sound subtle (Noah's pick): heard from where it lands, soft, gone by 40 m, one at a time"
+  },
   {
    "sha": "5547a25",
    "when": "2026-12-03 23:21",
@@ -5188,7 +5232,8 @@
   "4efe1a5": "2026-12-03 19:25",
   "da99c15": "2026-12-03 19:55",
   "297fa46": "2026-12-03 21:40",
-  "d3e6cd4": "2026-12-03 23:17"
+  "d3e6cd4": "2026-12-03 23:17",
+  "c202d2e": "2026-12-04 01:15"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -11428,6 +11473,47 @@
      "note": "alright I picked my Dear Diary screens use my mods UI for the rest of them if there isnt enough for all of the screens from Dear Diary like the echo alter UI",
      "choice": "",
      "done": "Every screen Dear Diary has no version of stays ours (the altar, the Codex, the class picker, the party, the HUD's own). Quick loot: your answer (Dec 3), ours kept - QuickLoot RE not installed."
+    }
+   ]
+  },
+  {
+   "build": "Your notes in chat, Dec 3-4 (23:00-00:45) - built as 8675d14 and c202d2e",
+   "date": "2026-12-04",
+   "notes": [
+    {
+     "when": "2026-12-04 00:20",
+     "where": "chat",
+     "note": "I also want the weapon charge meter to sit centered above the health bar not above the cursed essence",
+     "choice": "",
+     "done": "SkyHUD's charge meter moved over the health bar's middle in its settings (its alternate charge meter, its position in SkyHUD's own units)."
+    },
+    {
+     "when": "2026-12-04 00:35",
+     "where": "chat",
+     "note": "Also make sure the cursor used in the dear diary mod should be the cursor for every part of the game including the main menu",
+     "choice": "Yes, do that",
+     "done": "Dear Diary's own cursor - the bronze arrow and its red gem fading up and down - drawn by us on every screen: the main menu, the mod's own screens and Skyrim's menus, at the size Dear Diary draws it. The picture is made on your PC from your Dear Diary file (never in the project)."
+    },
+    {
+     "when": "2026-12-04 00:35",
+     "where": "chat",
+     "note": "Yes my laptop is plugged in",
+     "choice": "",
+     "done": "Not the battery: the NVIDIA App's Max Frame Rate, Whisper Mode and VSync override are off and Community Shaders' limiter is off, yet the main menu runs at 59 too - something holds the frames. The game now logs where each frame waits and any frame limiter loaded in it."
+    },
+    {
+     "when": "2026-12-04 00:40",
+     "where": "chat",
+     "note": "It also looks like the dear diary UI windows are stretched",
+     "choice": "Tab menu (4 icons), Inventory / Magic, Make sure every tab looks right for the display resolution of the game",
+     "done": "The Tab menu: ours was stretching it to fill a 16:10 screen - no longer under Dear Diary. Inventory and Magic: squeezed to half their width on your 2560x1600 (Dear Diary's panel is nearly half the screen wide, yours a quarter) - measured in game next."
+    },
+    {
+     "when": "2026-12-04 00:44",
+     "where": "chat",
+     "note": "There is also this floating like with E pop up and the visuals are definitely broken",
+     "choice": "",
+     "done": "The E: Dear Diary's prompt showing for our effects' nameless pieces in the world - no prompt on nameless things now. The white sheets: the move effects placed as world objects (7d173a3 hangs them on the scene) and the zombies' red beams - checked in game next."
     }
    ]
   }
@@ -23268,7 +23354,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "5547a25",
+ "checked": "c202d2e",
  "tablooks": {
   "fushammer": [
    {
@@ -46112,7 +46198,7 @@
    "group": "out",
    "why": "Each a small change of its own.",
    "was": "notused",
-   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\misc (your tick)"
+   "out": "Nov 28 night: switched off and moved to Data\\_to_delete\\misc (your tick). Dec 4: Widescreen Scale Removed copied back in (it keeps Dear Diary's screens in proportion on your 16:10 laptop) - your OK asked in Decisions"
   },
   {
    "id": "lux",

@@ -2585,6 +2585,29 @@ SYSTEMS_CHECKED = '5547a25'   # (the crash fix under Dear Diary's HUD: no featur
 U('ui_ownscreens', t='Map B (Skills: Dear Diary\'s now)', how='Open the Map, read the cities, pick a freed one by day.', look='The cities at the left of the map; a freed one\'s travel by day.')
 U('pt_uiflash', how='Open the Esc journal quickly, many times, on the pad and the keyboard.', look='Our journal pages every time; no flash of Skyrim\'s first.')
 
+# (Dec 4, 00:20-00:45) his chat notes: Dear Diary's cursor everywhere, its screens in proportion, the floating E, the FPS - built as
+# 8675d14 and c202d2e (with 7d173a3's 3D effects on the scene) and installed 01:15; play-tested by Claude 01:16-01:26
+NB41 = 'c202d2e'
+SYSTEMS_CHECKED = NB41
+U('ui_dddm', what=FEATURES[[f['id'] for f in FEATURES].index('ui_dddm')]['what'] + ' Dec 4 (c202d2e): Dear Diary\'s cursor - the bronze arrow and its red gem fading up and down - is now the cursor on every screen, the main menu and the mod\'s own too (drawn by us at its own size; the picture made on your PC from your Dear Diary file). Its screens were stretched on your 16:10 laptop: Skyrim stretches every menu to fill a screen that isn\'t 16:9, which Widescreen Scale Removed undid until you took out "Small extras" on Nov 28 - it is back in (only it), so the Inventory and Magic panels are Dear Diary\'s width again and the Tab box its shape; ours no longer stretches the Tab menu. Dear Diary\'s Activate prompt no longer shows a lone E for our effects\' nameless pieces.',
+  how='Open the main menu, the Esc journal, the Tab menu, the Inventory, Magic and the Map; move the mouse on each.', look='Dear Diary\'s bronze arrow with the pulsing red gem everywhere; the Inventory panel about half the screen wide, letters not tall and thin; the Tab box square-ish, its icons round.')
+U('pt_fps', st='building', since=NB41, what='Still 58 after the VSync line (Dec 4 play-test, plugged in): the NVIDIA App\'s Max Frame Rate, Whisper Mode and VSync override are off, Community Shaders\' limiter is off, our cap is 165 - and the main menu, with almost nothing to draw, runs at 59 too. The log now shows where a frame goes: 17.2 ms a frame, only 0.3 ms of it handing the picture over (Present) and none in our cap. So something inside the game holds each frame to 1/60 s before it is drawn - not the card, not Windows, not ours. Loaded in the game: Steam\'s and NVIDIA\'s overlays (neither limits), and Skyrim Together\'s client with its Chromium overlay - the prime suspect. Next: one launch through SKSE alone (without Skyrim Together) to see if the 60 goes.')
+U('pl_polish', what=FEATURES[[f['id'] for f in FEATURES].index('pl_polish')]['what'] + ' Dec 4: the moves\' 3D effects were never drawn (placed as world objects the game skipped) - now hung on the scene (7d173a3): the fire pillar seen in the game (01:23).')
+WAITING.append(dict(tab='now', sub='decisions', where='Now > Decisions', what='Keep Widescreen Scale Removed?', about='Dear Diary\'s screens were stretched on your laptop because Skyrim stretches every menu to a 16:10 screen. Widescreen Scale Removed (one of the "Small extras" you took out Nov 28) undoes that - I put it back in so they look right. Keep it, or I build the same fix into our mod and take it out again.'))
+WAITING.append(dict(tab='now', sub='decisions', where='Now > Decisions', what='The 60 FPS: one test launch without Skyrim Together', about='Everything outside the game is ruled out. With your OK I launch once through SKSE alone (no co-op) to see whether Skyrim Together\'s client is what holds it at 60.'))
+LATEST = dict(build=NB41, when='Dec 4, 01:15', title='Dear Diary\'s cursor everywhere, its screens in proportion, the 3D effects drawn', changes=[
+    'Dear Diary\'s cursor (bronze arrow, pulsing red gem) on every screen, the main menu too.',
+    'Dear Diary\'s screens in proportion on your 16:10 laptop (Widescreen Scale Removed back in; ours stops stretching the Tab menu).',
+    'No lone E prompt on our effects\' pieces.',
+    'The moves\' 3D effects drawn at last (hung on the scene).',
+    'FPS: the 60 is held inside the game, not by the card or Windows - the log now shows where each frame goes.',
+] + LATEST['changes'])
+INSTALLED['sha'] = NB41
+INSTALLED['label'] = 'Dear Diary\'s cursor everywhere; its screens in proportion; the moves\' 3D effects drawn; no lone E prompt'
+INSTALLED['extra'] = 'The game\'s DLL changed (old in Data\\_to_delete\\before_c202d2e) with the 7 pillar effects; cursor_diary.png made from your Dear Diary cursor; Widescreen Scale Removed copied back into SKSE\\Plugins (its originals still in _to_delete\\misc).'
+INSTALLS[NB41] = '2026-12-04 01:15'
+U('ui_dddm', st='ready')
+
 def main():
     class_looks()
     wonder_looks()
