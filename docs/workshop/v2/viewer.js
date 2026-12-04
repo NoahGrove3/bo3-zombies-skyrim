@@ -239,6 +239,7 @@ function weaponFx(d, look) {
     else { g.add(mesh); for (let i = 0; i < pos.length; i += 30) pts.push([pos[i], pos[i + 1], pos[i + 2]]); }
     list.push({ s, u: m.uniforms, mesh });
   }
+  if (SMOOTH_ART(d)) g.visible = false;   // (Dec 4: the no-spell rapier - its glow is the aura's skin alone)
   return { g, list, bbs, pts };
 }
 // (Noah, Nov 29: a larger difference between Base, I, II, III and Legendary, less busy) each tier shows more of the look's own parts, by
@@ -424,8 +425,12 @@ function lookStyle(d, look) {
   const p1 = pals[0] || d.c1 || 'white', p2 = pals[1] || p1;
   const el = LOOK_ELEM[p1] || LOOK_ELEM[d.c1] || 'arcane';
   const h1 = COLS[p1] || p1, h2 = COLS[p2] || p2, c1 = new THREE.Color(h1), c2 = new THREE.Color(h2).lerp(new THREE.Color('#ffffff'), .55), c0 = new THREE.Color(h1).multiplyScalar(.18);
+  // (Noah, Dec 4: the white shards were the no-spell rapier's look - his pick "Smooth white glow") the steel's own glow alone, as the game now
+  // draws it: no particles, no volume, the look's strips not drawn (weaponFx)
+  if (SMOOTH_ART(d)) Object.assign(st, { pn: 0, vol: 0, smooth: true });
   return Object.assign(st, { el, c0: '#' + c0.getHexString(), c1: '#' + c1.getHexString(), c2: '#' + c2.getHexString() });
 }
+function SMOOTH_ART(d) { return /_ss_none(_L)?$/.test((d && d.key) || ''); }
 
 // ================================================================ (Nov 30) the spell models in 3D
 // (Noah, Nov 30: "The models textures needs to be 4k 3D 360 degrees" - his pick: real 3D shapes) each spell's Magic-menu model built

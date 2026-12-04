@@ -607,11 +607,11 @@ function weaponAura(d, regionPts, o) {
   if (!pts.length) { g.tick = () => {}; return g; }
   // the steel's own glow: a skin of light on its own triangles, flowing through it (never a card: it IS the blade)
   const fl = o.flames && o.flames.length ? o.flames : null;   // (real fire: the skin under it faint and still, no waves)
-  const mu = { thick: { value: span * .0022 }, c1: { value: v3c(c1) }, c2: { value: v3c(c2) }, time: { value: 0 }, k: { value: .5 * k * memK * (fl ? .35 : 1) }, flow: { value: fl ? .25 : rise > .5 ? 1.4 : .5 }, nsc: { value: (o.runes ? 22 : 12) / span } };
+  const mu = { thick: { value: span * .0022 }, c1: { value: v3c(c1) }, c2: { value: v3c(c2) }, time: { value: 0 }, k: { value: .5 * k * memK * (fl ? .35 : 1) * (o.smooth ? 1.3 : 1) }, flow: { value: o.smooth ? .15 : fl ? .25 : rise > .5 ? 1.4 : .5 }, nsc: { value: (o.runes ? 22 : 12) / span } };
   const mem = new THREE.Mesh(membraneGeo(tris), new THREE.ShaderMaterial({ uniforms: mu, vertexShader: MEMVS, fragmentShader: MEMFS, transparent: true, depthWrite: false, side: THREE.DoubleSide, ...ADD() }));
   mem.layers.enable(1); mem.renderOrder = 3; g.add(mem);
   // what leaves it: particles born on the surface all round it, rising or drifting in the world (not the blade's) up
-  const n = fl ? Math.round(fl.length * 2.5 * Math.min(1.4, k)) : Math.round((160 + 900 * Math.min(1.4, k)) * pn), wisp = pk === 'wisp' || pk === 'smoke';
+  const n = o.smooth ? 0 : fl ? Math.round(fl.length * 2.5 * Math.min(1.4, k)) : Math.round((160 + 900 * Math.min(1.4, k)) * pn), wisp = pk === 'wisp' || pk === 'smoke';
   const P = Particles({ el: o.el, cap: n + 10, loop: true, c: [c0, c1, c2], gain: o.dark ? 1.6 : 2.2, turb: span * (wisp ? .1 : .035) });
   const sz = span * (pk === 'mote' ? .011 : wisp ? .02 : .015) * (.7 + .5 * Math.min(1, k));
   for (let i = 0; i < n; i++) {
@@ -624,7 +624,7 @@ function weaponAura(d, regionPts, o) {
   // the volume of its light (or its smoke), round each part of the look on its own - both heads of a quarterstaff, never the
   // handle between them - the same from every side
   const vols = [];
-  if (!fl && k * volK > .55) {
+  if (!fl && !o.smooth && k * volK > .55) {
     let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of pts) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p.p[a]); hi[a] = Math.max(hi[a], p.p[a]); }
     const ax = [0, 1, 2].sort((x, y) => (hi[y] - lo[y]) - (hi[x] - lo[x]))[0], ext = hi[ax] - lo[ax];
     const sorted = pts.slice().sort((x, y) => x.p[ax] - y.p[ax]), groups = [[]];

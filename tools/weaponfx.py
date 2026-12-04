@@ -770,6 +770,9 @@ for _k, _f in FILL.items(): LOOK[_k]['fill'] = _f
 LOOKS = list(LOOK)
 
 
+def SMOOTH_KEY(key): return key.endswith('_ss_none') or key.endswith('_ss_none_L')
+
+
 def art(key):
     Fs = fit(key)
     rows = []
@@ -777,7 +780,15 @@ def art(key):
     rows.append(f'out {MESH / (key + ".nif")}')
     rng = np.random.default_rng(abs(hash(key)) % 2 ** 31)
     stats = []
+    # (Noah, Dec 4, shown the Spellbound Rapier in game with no spell in his other hand: "Yes, that's them" - the white shards - and his
+    # pick, "Smooth white glow": a soft, even glow along the blade, no sparkles or clumps) the Spellsword's no-spell look is the steel's
+    # own skin of light alone: no strips, no motes, no volume
+    smooth = SMOOTH_KEY(key)
     for pi, F in enumerate(Fs):
+        if smooth:
+            aura(dict(F, smooth=True), rows, rng, f'p{pi}_')
+            stats.append((0, True, 0))
+            continue
         for li, lk in enumerate(F['look'].split('+')):   # (Nov 27 final: a second look laid over the first)
             F2 = dict(F, look=lk)
             if li: F2['gain'] = F.get('gain', 1.0) * 0.75
@@ -873,7 +884,9 @@ def aura(F, rows, rng, pre):
     TT = remap[T]
     thick = max(0.04, span * 0.004)
     flow = 4.0 if el in ('fire', 'shadowfire') else 8.0
+    if F.get('smooth'): flow = 1.5   # (an even glow: the noise barely moving)
     for nm, off, extra, sc in (('mem', thick, f' vscroll={flow:.1f}', 1.15), ('rim', thick * 1.6, ' rim=1', 0.8)):
+        if F.get('smooth'): sc *= 0.75 if nm == 'mem' else 1.25   # (even: less of the flowing noise, more of the steady rim)
         rows.append(f'shape {pre}aura_{nm} tex={GT}aura_noise.dds color=1,1,1,1 scale={sc * G:.2f} blend=add palette={GT}pal_{col}.dds{extra}')
         Q = P + Nv[used] * off
         for q, nrm in zip(Q, Nv[used]):
@@ -881,6 +894,7 @@ def aura(F, rows, rng, pre):
             rows.append(f'v {q[0]:.3f} {q[1]:.3f} {q[2]:.3f} {u:.4f} {v:.4f} 1 1 1 0.9')
             rows.append(f'n {nrm[0]:.4f} {nrm[1]:.4f} {nrm[2]:.4f}')
         for t in TT: rows.append(f't {t[0]} {t[1]} {t[2]}')
+    if F.get('smooth'): return   # (no motes, no volume: Dec 4)
     # each part of the look on its own - a quarterstaff's two heads, never the shaft between them (the workshop's groups: the triangles
     # along the look's longest line, split where a gap opens)
     cen = V[T].mean(1)
