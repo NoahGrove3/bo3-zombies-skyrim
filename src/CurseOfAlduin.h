@@ -1557,6 +1557,7 @@ namespace coa
 	namespace Tester
 	{
 		bool  OnCast(RE::FormID a_spell);
+		void  DevOpen();   // (play-tests) the kit's page opened as its cast would
 		void  Tick(float a_delta);
 		// (Noah, Nov 30: "I want the test kit to automatically update and contain all of the items, weapons, & magic of the most current
 		// version of every build. The test kit should also have its own UI ... let me control spawning enemies, freeing echo alters,

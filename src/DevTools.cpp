@@ -701,6 +701,13 @@ namespace coa
 						logger::warn("dev: gfx: menu '{}' not open or has no delegate", menu);
 					}
 				}
+			} else if (cmd == "tkpage") {   // tkpage: the Tester's Kit's page, as its cast opens it
+				Tester::DevOpen();
+			} else if (cmd == "trial") {    // trial <0-3>: that trial taken up now in the city you're in (as the Tester's Kit does)
+				int t = 0;
+				in >> t;
+				Curse::DevTrial(t);
+				logger::info("dev: trial {}", t);
 			} else if (cmd == "gfxget") {
 				// gfxget <menu, '_' for spaces> <path> [path...]: what a menu's Scaleform variables hold now (_visible, _alpha, ...)
 				std::string menu, path;

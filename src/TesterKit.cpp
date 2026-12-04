@@ -626,6 +626,13 @@ namespace coa::Tester
 		return s;
 	}
 
+	void DevOpen()
+	{
+		if (auto* sp = Power()) {
+			g_on = true;
+			OnCast(sp->GetFormID());
+		}
+	}
 	bool OnCast(RE::FormID a_spell)
 	{
 		auto* sp = Power();
