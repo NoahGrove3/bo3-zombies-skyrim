@@ -7702,6 +7702,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				if (maxComplex) {
 					maxComplex->data.f = std::max(step, 1.0f / 60.0f);
 				}
+				// (Dec 4: the 60 found) Skyrim's own frame lock, bLockFramerate - on unless an INI turns it off; "90fps" (one of the
+				// small extras Noah took out Nov 28) had turned it off, so the 60 came back with it gone. Off while our VSync is off.
+				static RE::Setting* lockFr = RE::INISettingCollection::GetSingleton() ? RE::INISettingCollection::GetSingleton()->GetSetting("bLockFramerate:Display") : nullptr;
+				if (lockFr && lockFr->data.b) {
+					lockFr->data.b = false;
+					logger::info("hud: Skyrim's 60 FPS lock (bLockFramerate) off");
+				}
 				static bool said = false;
 				if (!said) {
 					said = true;
