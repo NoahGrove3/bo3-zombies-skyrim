@@ -126,7 +126,12 @@ namespace coa::InputSwitch
 			if (!ui) return;
 			bool cursor = false;
 			const bool kbm = g_kbm.load();
+			// (Noah, Dec 3, 19:26: the game crashed in the Creations store - Skyrim's own SearchResultsPage, its results not loaded yet -
+			// the moment the mouse moved and this told every open menu the platform had changed) Bethesda's online pages and the
+			// credits follow the mouse and controller themselves: they are left alone
+			static constexpr std::array<std::string_view, 6> kLeave{ "Marketplace Menu", "Login Menu", "Creations Menu", "Mod Manager Menu", "Bethesda Net Login Menu", "Credits Menu" };
 			for (auto& [name, entry] : ui->menuMap) {
+				if (std::find(kLeave.begin(), kLeave.end(), std::string_view(name.c_str())) != kLeave.end()) continue;
 				if (entry.menu && ui->IsMenuOpen(name)) {
 					entry.menu->RefreshPlatform();
 					// (the main menu was opened in controller mode: no cursor flag, its lists on the controller's platform) a
