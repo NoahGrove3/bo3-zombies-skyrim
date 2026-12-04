@@ -2647,7 +2647,16 @@ namespace coa::Classes
 			}
 			// (Dec 2, his test: the light not at the tip) the tip read off the model itself: the far end of its bounds along the wand
 			float tipY = a_tipY;
-			if (a_slot == 0) {
+			// (Dec 3: "the glowing orb is not at the tip of the wand" - the measure below took the wand's glow, hung on the same node and
+			// longer than the wand, for the wand) our own Elder Wand (tools/classweapons.py: its point at 39.5 along +Y) by its shape's
+			// name: the orb just inside its point
+			if (a_slot == 0 && node->GetObjectByName("Wand:0")) {
+				tipY = 38.5f;
+				if (std::abs(g_wandTipMeasured - tipY) > 0.1f) {
+					g_wandTipMeasured = tipY;
+					if (static int told = 0; told++ < 6) logger::info("classes: the Elder Wand's tip at {:.1f} along it", tipY);
+				}
+			} else if (a_slot == 0) {
 				for (auto& ch : node->GetChildren()) {
 					if (!ch || ch.get() == F.tip[v].get() || ch->worldBound.radius < 5.0f || ch->worldBound.radius > 200.0f) continue;
 					const auto& W = node->world;

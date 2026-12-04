@@ -302,7 +302,10 @@ def game():
             t = p['tex'].replace('/', '\\')
             t = t[9:] if t.lower().startswith('textures\\') else t
             m = p['role'].lower() + '_' + pathlib.Path(t).stem.lower().replace(' ', '')
-            mats[m] = f'diffuse={t} normal={t[:-4]}_n.dds spec=0.3 gloss=20 alpha=0 doublesided=0'   # (Noah, Nov 29: "the textures are too shiny")
+            # (Dec 3: "the carian wand ... is just a blue stick with no textures" - the Dragon Priest staff's textures sit in
+            # "weapons\dragon priest\", and the space cut the path to "weapons\dragon": spaces go to modelconv as '|')
+            tq = t.replace(' ', '|')
+            mats[m] = f'diffuse={tq} normal={tq[:-4]}_n.dds spec=0.3 gloss=20 alpha=0 doublesided=0'   # (Noah, Nov 29: "the textures are too shiny")
             e = groups.setdefault((p['role'], m), [[], [], [], [], 0])
             N = SC.normals(p['V'], p['T'])
             e[0].append(p['V']); e[1].append(N); e[2].append(p['UV']); e[3].append(np.asarray(p['T']) + e[4]); e[4] += len(p['V'])

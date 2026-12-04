@@ -78,6 +78,7 @@ int main(int argc, char** argv)
 			while (ss >> kv) {
 				auto eq = kv.find('=');
 				auto key = kv.substr(0, eq), val = kv.substr(eq + 1);
+				std::replace(val.begin(), val.end(), '|', ' ');   // (a texture path with a space in it - "weapons\dragon priest\" - written with '|')
 				if (key == "diffuse") m.diffuse = val;
 				else if (key == "normal") m.normal = val;
 				else if (key == "glow") m.glow = val;
