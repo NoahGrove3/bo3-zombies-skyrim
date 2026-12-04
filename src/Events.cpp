@@ -1578,7 +1578,9 @@ namespace coa
 					}
 				}
 				if (a_event && a_event->equipped && a_event->actor && a_event->actor->IsPlayerRef()) {
-					if (auto* w = RE::TESForm::LookupByID<RE::TESObjectWEAP>(a_event->baseObject); w && w->IsHandToHandMelee()) {
+					// (Dec 4, the play-test: Stormtalons in the right hand, the left left empty - a claw isn't always typed hand-to-hand)
+					// every weapon equipped asks; PairClaw itself only acts for a Tablet weapon that has a left-hand twin
+					if (auto* w = RE::TESForm::LookupByID<RE::TESObjectWEAP>(a_event->baseObject); w) {
 						const RE::FormID wid = w->GetFormID();
 						Tasks::Later(0.25f, [wid] { Tablet::PairClaw(wid); });
 					}

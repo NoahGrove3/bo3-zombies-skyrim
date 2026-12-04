@@ -1858,6 +1858,7 @@ namespace coa::Tablet
 			if (!f || !l || f->GetFormID() != a_right) continue;
 			if (p->GetEquippedObject(false) != f || p->GetEquippedObject(true) == l) return;
 			GiveLeft(p, i);
+			logger::info("tablet: {} - its left-hand twin put in your other hand", gen::kTabletWeapons[i].label);
 			return;
 		}
 	}
