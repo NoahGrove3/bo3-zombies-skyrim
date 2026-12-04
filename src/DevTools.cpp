@@ -457,6 +457,23 @@ namespace coa
 			} else if (cmd == "tp" && player) {
 				std::string town;
 				in >> town;
+				// (Dec 4, the play-test) tp tablet | tp altar: before the nearest Tablet or Echo Altar, facing it
+				if (town == "tablet" || town == "altar") {
+					RE::TESObjectREFR* best = nullptr;
+					float bd = 1e12f;
+					for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) {
+						auto* r = Shops::Placed(t, town == "tablet" ? 7 : 4);
+						if (r && r->GetPosition().GetDistance(player->GetPosition()) < bd) bd = r->GetPosition().GetDistance(player->GetPosition()), best = r;
+					}
+					if (best) {
+						const float a = best->GetAngleZ();
+						player->MoveTo(best);
+						const RE::NiPoint3 at = best->GetPosition() - RE::NiPoint3{ 180.0f * std::sin(a), 180.0f * std::cos(a), -20.0f };
+						player->SetPosition(at, true);
+						player->SetAngle({ 0.0f, 0.0f, a + RE::NI_PI });
+					}
+					logger::info("dev: moved before the {} ({})", town, best ? fmt::format("{:08X}", best->GetFormID()) : "none");
+				}
 				for (const auto& l : gen::kLocations) {
 					std::string t(gen::kTowns[l.town]);
 					std::transform(t.begin(), t.end(), t.begin(), ::tolower);
