@@ -701,6 +701,21 @@ namespace coa
 						logger::warn("dev: gfx: menu '{}' not open or has no delegate", menu);
 					}
 				}
+			} else if (cmd == "gfxget") {
+				// gfxget <menu, '_' for spaces> <path> [path...]: what a menu's Scaleform variables hold now (_visible, _alpha, ...)
+				std::string menu, path;
+				in >> menu;
+				std::replace(menu.begin(), menu.end(), '_', ' ');
+				auto* ui = RE::UI::GetSingleton();
+				auto  m = ui ? ui->GetMenu(menu) : nullptr;
+				while (in >> path) {
+					RE::GFxValue v;
+					std::string  out = "-";
+					if (m && m->uiMovie && m->uiMovie->GetVariable(&v, path.c_str())) {
+						out = v.IsNumber() ? fmt::format("{}", v.GetNumber()) : v.IsBool() ? (v.GetBool() ? "true" : "false") : v.IsString() ? v.GetString() : v.IsObject() ? "[object]" : v.IsUndefined() ? "undefined" : "?";
+					}
+					logger::info("dev: gfxget {} {} = {}", menu, path, out);
+				}
 			} else if (cmd == "gfxtree") {
 				// gfxtree <menu, '_' for spaces> [depth]: a menu's Scaleform tree written out (clips, arrays and their entries'
 				// plain members) to SKSE/CurseOfAlduin-gfxtree.txt - (Noah: "organize all the tabs and all of the sliders in

@@ -620,7 +620,23 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			}
 			if (panelUp && now - t0 > 0.35) step = 2;
 			else if (now - t0 > 2.0) logger::info("journal: Mod Configuration - SkyUI's page didn't come up: Skyrim's journal shown instead"), step = 9;
-		} else if (step == 2 && !panelUp) {
+		} else if (step == 2) {
+			// (Dec 4, the play-test: Esc in SkyUI's page went back to the journal's own System page - which we keep hidden - and the
+			// fader's values above never changed, so it sat as a blurred world and a cursor until a second Esc) what the page's
+			// clips say, written out whenever it changes, and the panel's own fade taken as closed too
+			auto num = [&](const char* a_path) { RE::GFxValue v; return mv->GetVariable(&v, a_path) && v.IsNumber() ? v.GetNumber() : -1.0; };
+			auto flag = [&](const char* a_path) { RE::GFxValue v; return mv->GetVariable(&v, a_path) && v.IsBool() ? (v.GetBool() ? 1 : 0) : -1; };
+			const double pa = num("_root.ConfigPanelFader.configPanel._alpha"), ff = num("_root.ConfigPanelFader._currentframe"), qf = num("_root.QuestJournalFader._currentframe"),
+			             qa = num("_root.QuestJournalFader._alpha"), mf = num("_root.QuestJournalFader.Menu_mc._currentframe");
+			const int pv = flag("_root.ConfigPanelFader.configPanel._visible");
+			const std::string sig = fmt::format("panel alpha {:.0f} visible {} | its fader frame {:.0f} | journal fader frame {:.0f} alpha {:.0f} | journal frame {:.0f}", pa, pv, ff, qf, qa, mf);
+			static std::string lastSig;
+			static double sigT = 0;
+			if (sig != lastSig) lastSig = sig, sigT = now, logger::info("journal: Mod Configuration - {}", sig);
+			static double ff0 = -2;
+			if (now - t0 < 1.0) ff0 = ff;   // (its fader's frame once it has come up)
+			const bool faded = (pa >= 0 && pa <= 1.0) || pv == 0 || (now - t0 > 1.0 && ff0 >= 0 && ff >= 0 && ff != ff0 && now - sigT > 0.4);
+			if (panelUp && !faded) return false;
 			logger::info("journal: Mod Configuration closed - ours again");
 			mv->SetVariable("_root.QuestJournalFader._visible", RE::GFxValue(true));
 			g_journalRaw = false, step = 0;

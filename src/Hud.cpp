@@ -7010,6 +7010,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			                     !uiM->IsMenuOpen(RE::MapMenu::MENU_NAME) && !uiM->IsMenuOpen(RE::StatsMenu::MENU_NAME);
 
 			const bool escJournal = uiM && uiM->IsMenuOpen(RE::JournalMenu::MENU_NAME) && !uiM->IsMenuOpen(RE::MainMenu::MENU_NAME);  // Esc: Quests / Stats / System
+			// (Dec 4, the play-test: Mod Configuration, then Esc twice - every later Esc showed a blurred world and a cursor) the journal
+			// closed: ours again next time, whichever way it closed (the reset below runs only while the Tab menu is up)
+			if (static bool wasEsc = false; wasEsc != escJournal) {
+				if (!escJournal && g_journalRaw) g_journalRaw = false, logger::info("journal: closed while on Mod Configuration - ours again next time");
+				if (!escJournal) g_startTab = -1;
+				wasEsc = escJournal;
+			}
 			const int  clicks = g_clicks.exchange(0);
 			AnswerStartPrompts(uiM);
 			RaceTidy::Tick();
