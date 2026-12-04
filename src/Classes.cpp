@@ -4996,7 +4996,7 @@ namespace coa::Classes
 			a_c->SetAlpha(kCatAlpha);
 			// (Noah, Nov 27 test: "the cats blue holographic effect is only visible from certain angles other angles it looks like the
 			// normal cat textures" - the ghost glow is a rim, bright only edge-on) the body itself lit blue from within, from every side
-			if (auto* root = a_c->Get3D()) {
+			if (auto* root = a_c->Get3D(); root && root->parent && a_c->Is3DLoaded()) {   // (Dec 4: only a body built and in the world - see Tablet's RarityLight)
 				RE::BSVisit::TraverseScenegraphGeometries(root, [](RE::BSGeometry* g) {
 					auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
 					if (!lp || !lp->emissiveColor) return RE::BSVisit::BSVisitControl::kContinue;

@@ -364,7 +364,10 @@ namespace coa::Tablet
 		void RarityLight(RE::TESObjectREFR* a_r, int a_w, float a_k, const RE::NiColor* a_col = nullptr)
 		{
 			auto* root = a_r && a_w >= 0 ? a_r->Get3D() : nullptr;
-			if (!root) return;
+			// (Dec 4, the play-test's crash 5 s into an Epic offering: Skyrim's heap broken by this very colour, 0.66/0.30, written
+			// into memory already let go - a terrain loader then tripped on it) only a model the game has finished building and
+			// hung in the world is lit: one still being built on a loading thread is left until it is
+			if (!root || !root->parent || !a_r->Is3DLoaded() || a_r->IsDisabled() || a_r->IsMarkedForDeletion()) return;
 			const RE::NiColor c = a_col ? *a_col : RarityColour(a_w);
 			RE::BSVisit::TraverseScenegraphGeometries(root, [&](RE::BSGeometry* g) {
 				if (auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get())) {
