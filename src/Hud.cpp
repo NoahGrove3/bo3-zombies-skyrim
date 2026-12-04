@@ -7302,12 +7302,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				Draw(s, io.DisplaySize);
 				g_drewHud = !Classes::Open() && !Intro::SetupOpen();
 				// looking at the Echo Altar: Skyrim's own "Commune" prompt gives way to ours (s.orbAim), back for everything else
-				if (static bool dumped = false; !dumped) {
-					if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {
-						dumped = true;
-						DumpMembers(hud->uiMovie.get(), "_root.HUDMovieBaseInstance", false);
-					}
-				}
+				// (Dec 3, 23:20: the game crashed loading a save - listing the HUD's members once, for the log, walked into one of Dear Diary's
+				// SkyHUD HUD whose name Scaleform gives as nothing: the list is gone, nothing used it)
 				// (Noah: only our quick loot on everything - Skyrim's "Search" prompt never shows over a body, chest or ash pile)
 				// (set every frame while ours shows: Skyrim fades its prompt back in each time the crosshair finds something)
 				// (Noah: looking away from the Echo Altar left Skyrim's A button and its line behind) hidden too while the
