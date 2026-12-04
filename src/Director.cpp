@@ -5013,14 +5013,16 @@ namespace coa
 				r = g_rest;
 			}
 			v.open = r.open;
-			if (!r.open) return v;
+			// (Dec 4, the play-test: the map read "NIGHT 1 - THE DEAD WALK" on night 4) the clock and the night's number for everyone
+			// who asks (the map's city list too), the rest screen open or not
 			auto* cal = RE::Calendar::GetSingleton();
 			v.now = cal ? cal->GetHour() : 12.0f;
 			v.dusk = DuskHour(), v.dawn = DawnHour(), v.rise = RiseHour();
 			v.night = g_phase == Phase::Fighting && IsNight();
+			v.nightNo = g_phase == Phase::Fighting ? g_current : Save::Get(gen::kAV_round) + 1;
+			if (!r.open) return v;
 			v.canSkip = v.night && !Coop::Client();
 			v.armed = r.armed, v.waiting = r.waiting, v.hours = r.hours;
-			v.nightNo = g_phase == Phase::Fighting ? g_current : Save::Get(gen::kAV_round) + 1;
 			const float toDusk = std::fmod(v.dusk - v.now + 24.0f, 24.0f);
 			v.target = r.waiting ? std::fmod(v.now + (r.total - r.done), 24.0f) : std::fmod(v.now + std::min<float>(static_cast<float>(r.hours), toDusk), 24.0f);
 			v.stopsAtDusk = !v.night && static_cast<float>(r.hours) > toDusk;

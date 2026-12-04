@@ -7456,6 +7456,35 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// (Noah: "my map cursor is invisible") on the world map ours always shows - with a pad too (the map is steered by
 			// it: the cursor stands in the middle), and in the middle if Skyrim's cursor hasn't been placed yet
 			const bool onMap = uiM && uiM->IsMenuOpen(RE::MapMenu::MENU_NAME);
+			// (Dec 4, the play-test: Dear Diary's map legend - a strip of every marker - stood open across the bottom of the map each time,
+			// over Cyrodiil and the cities) folded away once as the map opens, by its own key (Shift), so its own state stays right
+			{
+				static double mapAt = -1.0;
+				static bool   folded = false;
+				if (!onMap) mapAt = -1.0, folded = false;
+				else if (mapAt < 0) mapAt = ImGui::GetTime();
+				if (onMap && !folded && ImGui::GetTime() - mapAt > 0.4) {
+					folded = true;
+					if (auto mm = uiM->GetMenu(RE::MapMenu::MENU_NAME); mm && mm->uiMovie) {
+						RE::GFxValue root;
+						std::string  legend;
+						if (mm->uiMovie->GetVariable(&root, "_root") && root.IsObject()) {
+							struct V : RE::GFxValue::ObjectVisitor
+							{
+								std::string* out;
+								void Visit(const char* a_name, const RE::GFxValue&) override { if (out->empty() && std::string_view(a_name).rfind("Legend_", 0) == 0) *out = a_name; }
+							} v;
+							v.out = &legend;
+							root.VisitMembers(&v);
+						}
+						RE::GFxValue shown;
+						if (!legend.empty() && mm->uiMovie->GetVariable(&shown, ("_root." + legend + ".Menu_mc.Animate_mc._visible").c_str()) && shown.IsBool() && shown.GetBool()) {
+							DevTools::PressKey(RE::INPUT_DEVICE::kKeyboard, 0x2A, 0.05f);
+							logger::info("map: Dear Diary's legend folded away");
+						}
+					}
+				}
+			}
 			// (Noah: "on controller in the map my left stick should move the cursor - it's stuck in place") the stick moves
 			// Skyrim's own cursor (the one the map picks markers with), unless Skyrim is already moving it
 			if (onMap && g_padLast) {
