@@ -7335,6 +7335,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					const auto  ref = pick->target.get();
 					const char* nm = ref ? ref->GetDisplayFullName() : nullptr;
 					onNothing = !nm || !*nm;
+					// (Noah, Dec 4, his photo at night: "I also still see the E with that line when looking at the night enemies") a living
+					// foe - the night's undead, or anything out to hurt you - has nothing to do: Skyrim leaves its words empty there, and
+					// Dear Diary's button and line stood alone. No prompt on them either (a body, once dead, gets ours: quick loot)
+					if (auto* act = ref ? ref->As<RE::Actor>() : nullptr; act && !act->IsDead() && Director::IsFoe(act)) onNothing = true;
 				}
 				const bool hideRoll = s.orbAim || s.ownAim || s.lootOn || onNothing;
 				if (static int lastAim = -1; true) {  // (every frame: Skyrim keeps fading its own back in)
