@@ -102,6 +102,12 @@ namespace
 			::Sleep(100);
 		}
 		coa::Audio::SetMenuMusic();
+		// (Dec 4) SKSE's copy loaded after all: it runs the mod, this one stands down
+		if (HANDLE e = ::OpenEventW(SYNCHRONIZE, FALSE, (L"Local\\CurseOfAlduin.Skse." + std::to_wstring(::GetCurrentProcessId())).c_str())) {
+			::CloseHandle(e);
+			logger::info("the SKSE copy runs the mod - the .asi stands down");
+			return 0;
+		}
 		if (!RE::UI::GetSingleton()) {
 			logger::error("game UI never came up; not starting");
 			return 0;
@@ -150,7 +156,11 @@ namespace
 
 BOOL APIENTRY DllMain(HMODULE a_module, DWORD a_reason, LPVOID)
 {
-	if (a_reason == DLL_PROCESS_ATTACH && IsAsi(a_module) && !g_booted.exchange(true) && FirstCopy(a_module)) {
+	// (Dec 4: started through skse64_loader, the .asi came up first and the SKSE copy stepped aside - SKSE then warned "CurseOfAlduin.dll:
+	// reported as incompatible during load" and held the game at that box) where SKSE is in the game, the SKSE copy is the one: the .asi
+	// stays quiet. It runs alone only where SKSE isn't loaded.
+	const bool skseHere = ::GetModuleHandleW(L"skse64_1_6_1170.dll") || ::GetModuleHandleW(L"skse64_1_6_640.dll") || ::GetModuleHandleW(L"skse64_1_5_97.dll") || ::GetModuleHandleW(L"skse64_steam_loader.dll");
+	if (a_reason == DLL_PROCESS_ATTACH && IsAsi(a_module) && !skseHere && !g_booted.exchange(true) && FirstCopy(a_module)) {
 		::DisableThreadLibraryCalls(a_module);
 		coa::PluginList::Ensure();  // before the game reads Plugins.txt
 		coa::Display::FitScreen(false);  // (and its screen size, before its window)
@@ -163,9 +173,15 @@ BOOL APIENTRY DllMain(HMODULE a_module, DWORD a_reason, LPVOID)
 
 SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
-	if (g_booted.exchange(true) || !FirstCopy(nullptr)) {
-		return false;  // another copy (the .asi, or a build under an older name) is already running
+	if (g_booted.exchange(true)) {
+		return false;
 	}
+	// (Dec 4) a build under an older name already running: it keeps the game. Our own .asi come up first: this copy takes over (the
+	// .asi waits for the game's UI before doing anything and stands down when it sees this) - never "incompatible" for SKSE to warn of
+	if (!FirstCopy(nullptr) && !::GetModuleHandleW(L"CurseOfAlduin.asi")) {
+		return false;
+	}
+	::CreateEventW(nullptr, TRUE, TRUE, (L"Local\\CurseOfAlduin.Skse." + std::to_wstring(::GetCurrentProcessId())).c_str());  // (kept for the life of the game)
 	SKSE::Init(a_skse, { .log = false });
 	coa::PluginList::Ensure();
 	SetupLog();
