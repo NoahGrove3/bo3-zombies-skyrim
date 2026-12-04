@@ -5461,6 +5461,18 @@ namespace coa::Classes
 			if (std::find(want.begin(), want.end(), a) != want.end() || std::find(keep.begin(), keep.end(), a) != keep.end()) continue;
 			if (const int n = p->GetItemCount(a); n > 0) p->RemoveItem(a, n, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
 		}
+		// (Dec 4, the play-test: from Destruction to the Spellsword, the Destruction hood stayed on over the Spellsword set) put on,
+		// the other classes' pieces you still wear come off first
+		if (a_wear) {
+			if (auto* em = RE::ActorEquipManager::GetSingleton()) {
+				for (int k = 0; k < 4; ++k) {
+					if (k == a_cls) continue;
+					for (auto* a : AllSetForms(k)) {
+						if (a && std::find(want.begin(), want.end(), a) == want.end() && p->GetWornArmor(a->GetFormID()) == a) em->UnequipObject(p, a, nullptr, 1, nullptr, false, false, false, true);
+					}
+				}
+			}
+		}
 		for (auto* a : want) GiveItem(p, a, p->GetItemCount(a) > 0 ? 0 : 1, a_wear);
 		logger::info("classes: {} - {} (tier {}) given{}", Name(a_cls), ArmourSetName(a_cls, a_tier), a_tier, a_wear ? ", worn" : "");
 	}

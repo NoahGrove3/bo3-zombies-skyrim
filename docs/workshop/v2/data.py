@@ -2705,6 +2705,23 @@ F('cl_setworn', 'classes', 'Your class\'s set goes on when you switch back to it
 F('al_freedtitle', 'altars', 'A freed altar keeps its city\'s name', 'built', 'Found in the play-test: once Riverwood was freed its altar\'s title read only "THE ECHO ALTAR" - it reads "THE ECHO ALTAR · RIVERWOOD" again.',
   how='Open a freed city\'s Echo Altar.', look='The city\'s name beside THE ECHO ALTAR.', since=NB46)
 
+# (Dec 4, evening) the new-character run and what it turned up
+NB47 = 'd2f7bb5'
+SYSTEMS_CHECKED = NB47
+F('al_ringdrawn', 'altars', 'The trial rings, seals and souls drawn', 'built', 'Found in the play-test: Slay the Undead\'s ring was laid down round Riverwood\'s altar but nothing showed, night or day, at 0 or 10 of 35 - the game had loaded the ring, lit it and left it out of the scene (its model hung from nothing). Now any placed model of ours the game leaves out is hung under its cell, where it is drawn: the rune rings, the Seals\' floating discs and the souls flying to the stone.',
+  how='Take up Slay the Undead (or any trial) at night; look round the altar.', look='The carved rune ring burning round the altar, filling as the dead fall in its light.', since=NB47)
+F('uw_drawn', 'armour', 'The underwear drawn at last', 'built', 'Found in the play-test: a female character with nothing on was bare - the fitted underwear was worn but never drawn, even with the body hidden. Its meshes were saved with a culling sphere round the bind pose, which got them culled (the same thing that once hid the forearms). Saved as Skyrim\'s own skinned armour is - so were the Tablet\'s claw gloves and the Bone-Wyrm dragon - and the tool that makes them now always does it.',
+  how='A female character: take everything off; look in third person.', look='Her briefs and bandeau on.', since=NB47)
+F('ui_riddle', 'hud', 'The Whisper\'s riddle on the HUD', 'built', 'Found in the play-test: the riddle carved on the altar showed nowhere - the quest only said "Find the place the altar\'s runes name". It is under the trial over the altar now, and in the quest list.',
+  how='Take up the Stone\'s Whisper.', look='"Carved on the altar: ..." under the trial.', since=NB47)
+F('ui_packonce', 'hud', 'The night\'s kind said once', 'built', 'Found in the play-test: "THE PACK" twice under the wave count (the night\'s kind and the wave\'s theme were the same words). Said once.',
+  how='A night of the Pack.', look='THE PACK once.', since=NB47)
+F('ui_setupnames', 'start', 'The new-game picker\'s names readable', 'built', 'Found in the play-test: "THE STORMCLOAKS" blue on Ralof\'s blue banner and "THE IMPERIAL LEGION" red on the dark were hard to read; both lifted toward white with a dark halo, and the veil behind the picker deeper (Skyrim\'s quest line showed through).',
+  how='Start a new game.', look='Both side names clear.', since=NB47)
+F('tb_clawpair', 'tablet', 'A claw always brings its twin', 'built', 'Found in the play-test: Stormtalons equipped came alone in the right hand. Equipping any Tablet claw now puts its left-hand twin in your other hand.',
+  how='Equip Stormtalons or Cinderclaws.', look='A claw in each hand.', since=NB47)
+U('ui_mapnight', what=FEATURES[[f['id'] for f in FEATURES].index('ui_mapnight')]['what'] + ' Dec 4 evening (play-test): still NIGHT 1 on night 3 - the night\'s number was only refreshed while the rest screen was open; now always. Dear Diary\'s legend is hidden whole (its "Shift - Toggle Legend" stood over our city list); ours names the altars, the Tablet and your quest.', st='built', since=NB47)
+
 def main():
     class_looks()
     wonder_looks()
