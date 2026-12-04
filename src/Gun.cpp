@@ -2163,7 +2163,7 @@ namespace coa
 		// 15 meters ... animated circulating and showing light beams, visually lighting up my surroundings") the Light Orb:
 		// its model (tools/lightorb.py) hung in the scene a little over your head, drifting round in a slow circle and bobbing,
 		// and the lantern's real light (shadow-casting, 15 m) carried inside it
-		struct LightOrb { Spellcraft::Fx fx; RE::NiPointer<RE::NiLight> light; bool want = false; float t = 0; RE::NiPoint3 at; bool placed = false; };
+		struct LightOrb { Spellcraft::Fx fx; RE::NiPointer<RE::NiLight> light; bool want = false; float t = 0; RE::NiPoint3 at; bool placed = false; float lightFade = 0; };
 		LightOrb g_orb;
 		void OrbDown()
 		{
@@ -2662,13 +2662,19 @@ namespace coa
 			if (!g_orb.light && body) {
 				auto* ligh = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESObjectLIGH>(gen::kLanternLight, gen::kPlugin);
 				if (auto* l = ligh ? ligh->GenDynamic(p, body, 1, 1, 0) : nullptr) {
-					l->local.translate = RE::NiPoint3{ 0.0f, 0.0f, 110.0f };   // (Nov 29: from inside the Dragonborn Cloak, chest-high)
+					// (Dec 3: the preview's own - its lamp at your waist, #ff9a4a, flickering as embers do) waist-high, so the ground
+					// round your feet catches it
+					l->local.translate = RE::NiPoint3{ 0.0f, 0.0f, 60.0f };
+					g_orb.lightFade = l->GetLightRuntimeData().fade;
 					g_orb.light.reset(l);
 					logger::info("light orb: lit (radius {})", ligh->data.radius);
 				}
 			}
+			// (the preview's flicker on its lamp: 0.85 + 0.15 sin(13t) sin(7.3t))
+			if (g_orb.light && g_orb.lightFade > 0.0f) g_orb.light->GetLightRuntimeData().fade = g_orb.lightFade * (0.85f + 0.15f * std::sin(t * 13.0f) * std::sin(t * 7.3f));
 		}
 		void  SetLightOrb(bool a_on) { g_orb.want = a_on; }
+
 		// (testing) a model hung still in front of you for 30 s, under the scene root (w), the cell (c) or the player (p)
 		struct DevFxItem { Spellcraft::Fx fx; float left = 30.0f; };
 		std::vector<DevFxItem> g_devFx;
