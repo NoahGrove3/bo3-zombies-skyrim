@@ -1430,7 +1430,8 @@
    "how": "Circle / Tab: point at each and open it, with the pad, the keys and the mouse.",
    "look": "Each medallion lights as you point; the right menu opens.",
    "note": "Your note (Nov 28): \"when I hit circle, I can't go into my magic menu, items, or skills, or the map\".",
-   "since": "10b1084"
+   "since": "10b1084",
+   "old": "Your pick (Dec 3): Dear Diary's in its place - tested as \"Dear Diary Dark Mode, screen by screen\"."
   },
   {
    "id": "ui_journal",
@@ -1452,7 +1453,8 @@
    "how": "Open the inventory; go through the categories; equip something.",
    "look": "Our list and card; the item's 3D model above the card.",
    "note": "Your pick (Nov 28): \"Remade - make sure this includes the item models on the right side too\".",
-   "since": "10b1084"
+   "since": "10b1084",
+   "old": "Your pick (Dec 3): Dear Diary's in its place - tested as \"Dear Diary Dark Mode, screen by screen\"."
   },
   {
    "id": "ui_wait",
@@ -1688,7 +1690,8 @@
    "how": "Tab / Circle.",
    "look": "Your class and level over the medallions.",
    "note": "",
-   "since": "9296830"
+   "since": "9296830",
+   "old": "Your pick (Dec 3): Dear Diary's in its place - tested as \"Dear Diary Dark Mode, screen by screen\"."
   },
   {
    "id": "ui_quests2",
@@ -2108,7 +2111,8 @@
    "how": "Open the Inventory on one of our weapons with a look.",
    "look": "The weapon turning in the middle of the box, its look moving on it.",
    "note": "",
-   "since": "5c40f43"
+   "since": "5c40f43",
+   "old": "Your pick (Dec 3): Dear Diary's in its place - tested as \"Dear Diary Dark Mode, screen by screen\"."
   },
   {
    "id": "ui_mag3",
@@ -2119,7 +2123,8 @@
    "how": "Open Magic on a spell of each element.",
    "look": "The spell's own animated model, large, beside its details.",
    "note": "",
-   "since": "5c40f43"
+   "since": "5c40f43",
+   "old": "Your pick (Dec 3): Dear Diary's in its place - tested as \"Dear Diary Dark Mode, screen by screen\"."
   },
   {
    "id": "ui_tab3",
@@ -2130,7 +2135,8 @@
    "how": "Press Tab and watch each medallion for a few seconds; point at each.",
    "look": "Smooth, sharp signs that loop without a jump.",
    "note": "",
-   "since": "5c40f43"
+   "since": "5c40f43",
+   "old": "Your pick (Dec 3): Dear Diary's in its place - tested as \"Dear Diary Dark Mode, screen by screen\"."
   },
   {
    "id": "cw_livingflame",
@@ -2677,8 +2683,8 @@
    "t": "Our menus every time, no Skyrim flash first",
    "st": "ready",
    "what": "Skyrim's Tab ring, Inventory, Magic and Esc journal are now hidden whole the moment Skyrim opens them, before their first frame is drawn; ours shows each again only once its own parts are out of sight (and if ours can't read the menu, Skyrim's is shown rather than nothing). In the game in 6220179.",
-   "how": "Open the Tab ring, Inventory, Magic and Esc quickly, many times, on the pad and the keyboard.",
-   "look": "Never a frame of Skyrim's menu before ours.",
+   "how": "Open the Esc journal quickly, many times, on the pad and the keyboard.",
+   "look": "Our journal pages every time; no flash of Skyrim's first.",
    "note": "\"our UI often not showing ... flickers Skyrim UI before ours\"",
    "since": "785f91f"
   },
@@ -2801,7 +2807,8 @@
    "how": "On the controller: Tab ring > ITEMS, then MAGIC; then the same with the keyboard.",
    "look": "Our INVENTORY / MAGIC lists and card at once, Skyrim's never showing first.",
    "note": "\"it still looks like my UI is fightning skyrims UI\"",
-   "since": "78d4d78"
+   "since": "78d4d78",
+   "old": "Your pick (Dec 3): Dear Diary's in its place - tested as \"Dear Diary Dark Mode, screen by screen\"."
   },
   {
    "id": "ui_mcmdirect",
@@ -2823,7 +2830,8 @@
    "how": "Open the Tab ring.",
    "look": "Each medallion's sign moving: the bars rising, the arcane circle turning, the pack swaying, the map's route drawing.",
    "note": "",
-   "since": "78d4d78"
+   "since": "78d4d78",
+   "old": "Your pick (Dec 3): Dear Diary's in its place - tested as \"Dear Diary Dark Mode, screen by screen\"."
   },
   {
    "id": "mv_noslide",
@@ -2883,11 +2891,11 @@
   {
    "id": "ui_ownscreens",
    "sys": "hud",
-   "t": "Skills A and Map B",
+   "t": "Map B (Skills: Dear Diary's now)",
    "st": "ready",
    "what": "Skills (your pick A, Skyrim's own stars kept - your answer): Skyrim's sky and constellations as they are; its ring of skill names, perk card and bottom bar hidden (a level-up keeps its bar); ours instead - the skill with your level and perks to spend at the top, seven carved skill tablets along the bottom (the chosen one in the middle) with their levels and ember bars, and the perk you point at in a card at the right in Skyrim's own words. Map (your pick B; your note: the paper map stays exactly as it looks): over it, where you are and when the next night falls, a carved compass rose, every found Echo Altar marked (freed gold - your answer - cursed red), your quest's ember mark, a legend, and the ten cities at the left - pick a freed one to fast travel to its Echo Altar (your answer: as Skyrim's fast travel, not at night, in a fight or with enemies near). In the game in d32f9ab.",
-   "how": "Open Skills, go into a few skills and point at perks; open the Map, read the cities, pick a freed one by day.",
-   "look": "Skills: Skyrim's stars with our top, tablets and card, nothing of Skyrim's words over them. Map: the paper map, our parts round it, the cities at the left; travel by day only.",
+   "how": "Open the Map, read the cities, pick a freed one by day.",
+   "look": "The cities at the left of the map; a freed one's travel by day.",
    "note": "\"Yes, design them in the workshop first\"",
    "since": "d32f9ab"
   },
@@ -4309,6 +4317,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "5547a25",
+   "when": "2026-12-03 23:21",
+   "what": "Fix: the crash loading a save under Dear Diary's HUD - the one-time listing of the HUD's clips for the log walked into one of its SkyHUD clips (removed; nothing used it)"
+  },
   {
    "sha": "d3e6cd4",
    "when": "2026-12-03 23:00",
@@ -23255,7 +23268,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "d3e6cd4",
+ "checked": "5547a25",
  "tablooks": {
   "fushammer": [
    {

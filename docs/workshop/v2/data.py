@@ -2577,6 +2577,14 @@ INSTALLS[NB40] = '2026-12-03 23:17'
 for _i in ('ui_dddm', 'lt_cloak', 'pt_fps'): U(_i, st='ready')
 U('lt_cloak', how='Wear the cloak at night in third person, standing and walking.', look='Small soft warm sparks rising round you, no streaks; warm light on the ground.')
 
+# (Dec 3, his Dear Diary picks) our own Tab ring, Inventory and Magic step aside for Dear Diary's: their tests go to History
+_dd = 'Your pick (Dec 3): Dear Diary\'s in its place - tested as "Dear Diary Dark Mode, screen by screen".'
+OLD.update({k: _dd for k in ('ui_ring', 'ui_ring3', 'ui_tab3', 'ui_tabsigns', 'ui_inv', 'ui_inv3', 'ui_mag3', 'ui_itemsctl')})
+for _i in ('ui_ring', 'ui_ring3', 'ui_tab3', 'ui_tabsigns', 'ui_inv', 'ui_inv3', 'ui_mag3', 'ui_itemsctl'): U(_i, old=_dd)
+SYSTEMS_CHECKED = '5547a25'   # (the crash fix under Dear Diary's HUD: no feature's status changes)
+U('ui_ownscreens', t='Map B (Skills: Dear Diary\'s now)', how='Open the Map, read the cities, pick a freed one by day.', look='The cities at the left of the map; a freed one\'s travel by day.')
+U('pt_uiflash', how='Open the Esc journal quickly, many times, on the pad and the keyboard.', look='Our journal pages every time; no flash of Skyrim\'s first.')
+
 def main():
     class_looks()
     wonder_looks()
