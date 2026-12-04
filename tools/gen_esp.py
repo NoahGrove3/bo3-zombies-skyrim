@@ -1036,6 +1036,9 @@ for key, fill, edge in (('sun', (255, 190, 70), (255, 230, 150)), ('violet', (13
     struct.pack_into('<f', d, 0x48, 2.4)     # (the edge's lasting strength)
     d[0x10:0x13] = bytes(fill)
     d[0x38:0x3B] = bytes(edge)
+    # (Dec 4, the play-test: every set's sheen came out violet and pink - the Spellsword's "dark blue", Destruction's "light blue" - the
+    # template's membrane takes its colour from its purple palette, "Membrane Grayscale Color") its own colour used instead
+    d[0x180] &= ~0x02 & 0xFF
     subs = [sub('EDID', z('COA_ArmourSheen_' + key))]
     for name, hx in T['efsh_enchpurple']['subs']:
         if name == 'EDID': continue
