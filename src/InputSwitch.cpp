@@ -89,23 +89,32 @@ namespace coa::InputSwitch
 			const float           dt = std::min(0.1f, std::chrono::duration<float>(tnow - lastTick).count());
 			lastTick = tnow;
 			const bool            kbm = g_kbm.load();
-			const bool            quiet = tnow - g_lastKbm.load() < std::chrono::milliseconds(500);
+			// (Noah, Dec 3, 20:09: "I'm not able to use my keyboard and mouse to really play the game or navigate any menus or the map
+			// ... make sure that it automatically switches when a mouse or keyboard input is detected" - the log: the mouse taking over,
+			// then 0.2-0.6 s later "controller mode" from a d-pad press or a stick he wasn't touching, a stick resting at half-way) the
+			// controller lying by the keyboard no longer takes the game back by itself: for three seconds after the mouse or keys
+			// were used nothing from it counts; after that only a real press does - a face, shoulder, Start or Back button or a
+			// trigger held a moment (not the d-pad, which a touchpad or a knock sends), or a stick pushed far and held, and only a
+			// stick that rests near its middle (one resting off-centre, drifting or driven by motion, is ignored)
+			const bool            quiet = tnow - g_lastKbm.load() < std::chrono::milliseconds(3000);
 			for (DWORD i = 0; i < 4; ++i) {
 				XINPUT_STATE st{};
 				if (g_getState(i, &st) != ERROR_SUCCESS) { have[i] = false; continue; }
 				const auto& g = st.Gamepad;
 				if (!kbm || !wasKbm || !have[i]) { rest[i] = g, have[i] = true, held[i] = 0, pressedFor[i] = 0; continue; }   // (the resting place, taken as the switch happens)
 				const auto& r = rest[i];
-				const auto pushed = [](SHORT a, SHORT b) { return std::abs(static_cast<int>(a)) > 19660 && std::abs(static_cast<int>(a) - static_cast<int>(b)) > 13000; };
-				const bool pressed = (g.wButtons & ~r.wButtons) != 0 || g.bLeftTrigger > r.bLeftTrigger + 120 || g.bRightTrigger > r.bRightTrigger + 120;
+				const auto pushed = [](SHORT a, SHORT b) { return std::abs(static_cast<int>(b)) < 8000 && std::abs(static_cast<int>(a)) > 23000 && std::abs(static_cast<int>(a) - static_cast<int>(b)) > 16000; };
+				constexpr WORD kDpad = XINPUT_GAMEPAD_DPAD_UP | XINPUT_GAMEPAD_DPAD_DOWN | XINPUT_GAMEPAD_DPAD_LEFT | XINPUT_GAMEPAD_DPAD_RIGHT;
+				const bool pressed = ((g.wButtons & ~r.wButtons) & ~kDpad) != 0 || g.bLeftTrigger > r.bLeftTrigger + 160 || g.bRightTrigger > r.bRightTrigger + 160;
 				const bool moved = pushed(g.sThumbLX, r.sThumbLX) || pushed(g.sThumbLY, r.sThumbLY) || pushed(g.sThumbRX, r.sThumbRX) || pushed(g.sThumbRY, r.sThumbRY);
 				pressedFor[i] = pressed ? pressedFor[i] + 1 : 0;
 				held[i] = moved ? held[i] + dt : 0.0f;
-				if (pressedFor[i] >= 2) {
+				if (quiet) { pressedFor[i] = 0, held[i] = 0.0f; continue; }
+				if (pressedFor[i] >= 3) {
 					Set(false, "a controller button");
 					static int told = 0;
 					if (told++ < 10) logger::info("input: pad {} buttons {:04X} (resting {:04X}) triggers {} {}", i, g.wButtons, r.wButtons, g.bLeftTrigger, g.bRightTrigger);
-				} else if (!quiet && held[i] > 0.2f) {
+				} else if (held[i] > 0.35f) {
 					Set(false, "a controller stick");
 					static int told = 0;
 					if (told++ < 10) logger::info("input: pad {} sticks L {},{} R {},{} (resting L {},{} R {},{})", i, g.sThumbLX, g.sThumbLY, g.sThumbRX, g.sThumbRY, r.sThumbLX, r.sThumbLY, r.sThumbRX, r.sThumbRY);

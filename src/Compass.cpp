@@ -454,13 +454,18 @@ namespace coa::Compass
 			j.kind = t == T::kMainQuest ? "Main quest" : t == T::kSideQuest ? "Side quest" : t == T::kMiscellaneous ? "Miscellaneous" : t == T::kDaedric ? "Daedric" :
 			         t == T::kCivilWar ? "Civil War" : t == T::kMagesGuild ? "College of Winterhold" : t == T::kThievesGuild ? "Thieves Guild" : t == T::kDarkBrotherhood ? "Dark Brotherhood" :
 			         t == T::kCompanionsQuest ? "Companions" : t == T::kDLC01_Vampire ? "Dawnguard" : t == T::kDLC02_Dragonborn ? "Dragonborn" : "Quest";
-			j.section = done ? "COMPLETED" : t == T::kMainQuest ? "MAIN QUEST" : t == T::kDaedric ? "DAEDRIC" : t == T::kSideQuest ? "SIDE QUESTS" :
+			// (Noah, Dec 3: "the echo altar quests shouldn't be under the factions tab. It should be under the Curse of Alduin tab")
+			// our own quests (CurseOfAlduin.esp: each city's Echo Altar) sit with the Curse's, not by their Dawnguard type
+			const auto* file = q->GetFile(0);
+			const bool  ours = file && file->GetFilename() == gen::kPlugin;
+			if (ours) j.kind = "Echo Altar";
+			j.section = done ? "COMPLETED" : ours ? "THE CURSE OF ALDUIN" : t == T::kMainQuest ? "MAIN QUEST" : t == T::kDaedric ? "DAEDRIC" : t == T::kSideQuest ? "SIDE QUESTS" :
 			            (t == T::kMiscellaneous || t == T::kNone) ? "MISCELLANEOUS" : "FACTIONS";
 			std::reverse(j.goals.begin(), j.goals.end());   // (the newest goal first, as Skyrim's journal lists them)
 			out.push_back(std::move(j));
 		}
-		static constexpr const char* kOrder[] = { "MAIN QUEST", "FACTIONS", "DAEDRIC", "SIDE QUESTS", "MISCELLANEOUS", "COMPLETED" };
-		auto rank = [](const std::string& a) { for (int i = 0; i < 6; ++i) if (a == kOrder[i]) return i; return 6; };
+		static constexpr const char* kOrder[] = { "THE CURSE OF ALDUIN", "MAIN QUEST", "FACTIONS", "DAEDRIC", "SIDE QUESTS", "MISCELLANEOUS", "COMPLETED" };
+		auto rank = [](const std::string& a) { for (int i = 0; i < 7; ++i) if (a == kOrder[i]) return i; return 7; };
 		std::stable_sort(out.begin(), out.end(), [&](const JournalQuest& a, const JournalQuest& b) {
 			const int ra = rank(a.section), rb = rank(b.section);
 			return ra != rb ? ra < rb : a.active != b.active ? a.active : a.title < b.title;

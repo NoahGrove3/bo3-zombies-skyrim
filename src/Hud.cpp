@@ -1549,7 +1549,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// they wonder, red when you are seen
 			// (Noah, Dec 3 - his pick of the workshop's eight: "Ember dot") a single small dot in the Curse's ember gold with a thin dark
 			// edge, so it reads on snow and on night sky (before: none - "it looks cleaner without it")
-			constexpr bool kCrosshairDot = true;
+			// (Noah, Dec 3 20:13: "remove the dot crosshair that we added ... the combat mod has its own crosshair, so we'll just use
+			// that instead") off: SmoothCam's world crosshair in third person, Skyrim's own in first person (his pick)
+			constexpr bool kCrosshairDot = false;
 			if (kCrosshairDot && !s.perkMenu && !s.lootOn) {
 				const ImVec2 cc{ std::floor(size.x * 0.5f) + 0.5f, std::floor(size.y * 0.5f) + 0.5f };
 				dl->AddCircleFilled(cc, 3.0f * k, IM_COL32(10, 6, 3, 200), 20);
@@ -3898,7 +3900,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			const float pulse = 0.85f + 0.15f * std::sin(a_now * 2.4f);
 			constexpr ImU32 kFreedC = IM_COL32(255, 206, 96, 255), kCursedC = IM_COL32(216, 64, 44, 255), kEmber = IM_COL32(232, 112, 63, 255);
 			constexpr ImU32 kInkC = IM_COL32(245, 226, 184, 255), kMutedC = IM_COL32(201, 180, 138, 255);
-			const float panelW = a_size.x * 0.22f;
+			const float panelW = std::min(a_size.x * 0.15f, a_size.y * 0.25f);   // (the dark beside the paper map's frame)
 			// ---- the cities' Echo Altars on the map (freed: gold, a soft glow; cursed: a red ring)
 			for (const auto& c : a_s.mapCities) {
 				ImVec2 at;
@@ -3926,96 +3928,67 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					a_dl->AddPolyline(q, 4, kEmber, ImDrawFlags_Closed, 1.8f * k);
 				}
 			}
-			// ---- at the top: where you are, and when the next night falls
-			{
-				std::string place = a_s.mapPlace;
-				if (!a_s.mapHold.empty() && a_s.mapHold != place) place += "  \xC2\xB7  " + a_s.mapHold;
-				std::transform(place.begin(), place.end(), place.begin(), [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); });
-				const float cx = panelW + (a_size.x - panelW) * 0.5f, y0 = a_size.y * 0.05f;
-				const auto  t1 = Measure(g_title, 26 * k, place), t2 = Measure(g_title, 16 * k, a_s.mapNight);
-				const float w = std::max(t1.x, t2.x) + 90 * k;
-				a_dl->AddRectFilledMultiColor({ cx - w / 2, y0 - 10 * k }, { cx, y0 + 56 * k }, IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 190), IM_COL32(8, 6, 4, 190), IM_COL32(8, 6, 4, 0));
-				a_dl->AddRectFilledMultiColor({ cx, y0 - 10 * k }, { cx + w / 2, y0 + 56 * k }, IM_COL32(8, 6, 4, 190), IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 190));
-				if (!place.empty()) Txt(a_dl, g_title, 26 * k, { cx - t1.x / 2, y0 }, kInkC, place);
-				if (!a_s.mapNight.empty()) Txt(a_dl, g_title, 16 * k, { cx - t2.x / 2, y0 + 32 * k }, IM_COL32(232, 162, 74, 255), a_s.mapNight);
-			}
-			// ---- the compass rose, carved, its north found from the map's own camera
-			{
-				const ImVec2 c{ panelW + 70 * k, a_size.y * 0.86f };
-				const float  R = 46 * k;
-				float        ang = 0.0f;   // (north up unless the map is turned)
-				if (const auto* pl = RE::PlayerCharacter::GetSingleton()) {
-					const auto p = pl->GetPosition();
-					ImVec2     a0, a1;
-					if (proj({ p.x, p.y, p.z }, a0) && proj({ p.x, p.y + 20000.0f, p.z }, a1)) ang = std::atan2(a1.x - a0.x, a0.y - a1.y);
-				}
-				a_dl->AddCircleFilled(c, R, IM_COL32(12, 9, 6, 200), 48);
-				a_dl->AddCircle(c, R, Fade(kMutedC, 0.55f), 48, 1.4f * k);
-				a_dl->AddCircle(c, R * 0.72f, Fade(kMutedC, 0.25f), 48, 1.0f * k);
-				for (int i = 0; i < 8; ++i) {   // the points: four long, four short
-					const float a = ang + i * RE::NI_PI / 4.0f, L = (i % 2 ? 0.5f : 0.86f) * R, w = (i % 2 ? 0.09f : 0.13f) * R;
-					const ImVec2 tip{ c.x + std::sin(a) * L, c.y - std::cos(a) * L }, l{ c.x + std::cos(a) * w, c.y + std::sin(a) * w }, r{ c.x - std::cos(a) * w, c.y - std::sin(a) * w };
-					a_dl->AddTriangleFilled(tip, l, r, i == 0 ? kEmber : Fade(kMutedC, i % 2 ? 0.45f : 0.75f));
-				}
-				const ImVec2 n{ c.x + std::sin(ang) * (R + 14 * k), c.y - std::cos(ang) * (R + 14 * k) };
-				const auto   ns = Measure(g_title, 18 * k, "N");
-				Txt(a_dl, g_title, 18 * k, { n.x - ns.x / 2, n.y - ns.y / 2 }, kInkC, "N");
-			}
-			// ---- the legend along the bottom
-			{
-				struct L { ImU32 c; const char* t; int shape; };
-				const L items[] = { { kFreedC, "Echo Altar, freed", 0 }, { kCursedC, "Echo Altar, cursed", 0 }, { IM_COL32(232, 162, 74, 255), "Tablet of Mysteries", 1 }, { kEmber, "Your quest", 0 } };
-				float total = 0;
-				for (const auto& it : items) total += Measure(g_body, 16 * k, it.t).x + 44 * k;
-				float x = panelW + (a_size.x - panelW - total) * 0.5f;
-				const float y = a_size.y * 0.93f;
-				a_dl->AddRectFilledMultiColor({ x - 30 * k, y - 10 * k }, { x + total / 2, y + 28 * k }, IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 0));
-				a_dl->AddRectFilledMultiColor({ x + total / 2, y - 10 * k }, { x + total + 10 * k, y + 28 * k }, IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 0), IM_COL32(8, 6, 4, 180));
-				for (const auto& it : items) {
-					const ImVec2 c{ x + 8 * k, y + 9 * k };
-					if (it.shape) a_dl->AddCircleFilled(c, 6 * k, it.c, 16);
-					else {
-						const float r = 6.5f * k;
-						a_dl->AddQuadFilled({ c.x, c.y - r }, { c.x + r, c.y }, { c.x, c.y + r }, { c.x - r, c.y }, it.c);
-					}
-					Txt(a_dl, g_body, 16 * k, { x + 22 * k, y }, IM_COL32(220, 207, 185, 255), it.t);
-					x += Measure(g_body, 16 * k, it.t).x + 44 * k;
-				}
-			}
+			// (Noah, Dec 3, 20:09: "my UI is overlapping the map UI. And remove the compass because the map already has a compass built
+			// into it") no compass rose, and nothing over the map or its bar of buttons: where you are, when the next night falls and
+			// the legend sit in the panel at the left with the cities, in the dark beside the map's frame
 			// ---- the ten cities, at the left
 			{
 				const ImVec2 a{ 0, 0 }, b{ panelW, a_size.y };
 				a_dl->AddRectFilledMultiColor(a, b, IM_COL32(8, 6, 4, 235), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 235));
 				a_dl->AddLine({ b.x, 0 }, { b.x, a_size.y }, Fade(kMutedC, 0.25f), 1.0f * k);
-				float y = a_size.y * 0.06f;
-				const float x = panelW * 0.08f, rw = panelW * 0.86f;
-				Txt(a_dl, g_title, 17 * k, { x, y }, kMutedC, "THE CITIES");
-				y += 40 * k;
+				float y = a_size.y * 0.05f;
+				const float x = panelW * 0.09f, rw = panelW * 0.86f;
+				{   // where you are, and when the next night falls
+					std::string place = a_s.mapPlace, hold = a_s.mapHold == a_s.mapPlace ? std::string() : a_s.mapHold;
+					std::transform(place.begin(), place.end(), place.begin(), [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); });
+					std::transform(hold.begin(), hold.end(), hold.begin(), [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); });
+					if (!place.empty()) Txt(a_dl, g_title, 20 * k, { x, y }, kInkC, place), y += 26 * k;
+					if (!hold.empty()) Txt(a_dl, g_body, 14 * k, { x, y }, kMutedC, hold), y += 22 * k;
+					if (!a_s.mapNight.empty()) Txt(a_dl, g_title, 14 * k, { x, y }, IM_COL32(232, 162, 74, 255), a_s.mapNight), y += 22 * k;
+					y += 14 * k;
+					a_dl->AddLine({ x, y }, { x + rw, y }, Fade(kMutedC, 0.25f), 1.0f * k);
+					y += 18 * k;
+				}
+				Txt(a_dl, g_title, 15 * k, { x, y }, kMutedC, "THE CITIES");
+				y += 32 * k;
 				for (int i = 0; i < static_cast<int>(a_s.mapCities.size()); ++i) {
 					const auto& c = a_s.mapCities[i];
-					const ImVec2 ra{ x - 10 * k, y - 6 * k }, rb{ x - 10 * k + rw, y + 52 * k };
+					const ImVec2 ra{ x - 10 * k, y - 6 * k }, rb{ x - 10 * k + rw, y + 44 * k };
 					const bool   hover = a_cur.x >= ra.x && a_cur.x <= rb.x && a_cur.y >= ra.y && a_cur.y <= rb.y;
 					const bool   can = c.freed && c.found;
 					if (hover) {
 						a_dl->AddRectFilled(ra, rb, can ? IM_COL32(232, 112, 63, 36) : IM_COL32(255, 255, 255, 10));
 						a_dl->AddRectFilled(ra, { ra.x + 3 * k, rb.y }, can ? kEmber : Fade(kMutedC, 0.4f));
 					}
-					Txt(a_dl, g_title, 22 * k, { x, y }, c.found ? kInkC : Fade(kInkC, 0.45f), c.name);
+					Txt(a_dl, g_title, 19 * k, { x, y }, c.found ? kInkC : Fade(kInkC, 0.45f), c.name);
 					std::string st;
 					ImU32       sc = kCursedC;
 					if (!c.found) st = "Not yet found", sc = Fade(kMutedC, 0.6f);
-					else if (c.freed) st = hover ? "Freed  \xC2\xB7  travel to its Echo Altar" : "Freed", sc = kFreedC;
-					else if (c.steps >= 4) st = "Cursed  \xC2\xB7  its Dragon Priest waits";
+					else if (c.freed) st = hover ? "Freed  \xC2\xB7  travel there" : "Freed", sc = kFreedC;
+					else if (c.steps >= 4) st = "Cursed  \xC2\xB7  its Priest waits";
 					else if (c.steps > 0) st = fmt::format("Cursed  \xC2\xB7  {} of 4 trials", c.steps);
 					else st = "Cursed";
-					Txt(a_dl, g_body, 15 * k, { x, y + 27 * k }, sc, st);
+					Txt(a_dl, g_body, 13 * k, { x, y + 23 * k }, sc, st);
 					if (hover && can && a_click) {
 						g_mapTravel = i;
 						logger::info("map: {} picked in the cities panel", c.name);
 					}
-					y += 62 * k;
+					y += 52 * k;
 				}
-				Txt(a_dl, g_body, 14 * k, { x, y + 8 * k }, kMutedC, "Select a freed city to travel to its Echo Altar.");
+				if (g_body) a_dl->AddText(g_body, 13 * k, { x, y + 6 * k }, kMutedC, "Select a freed city to travel to its Echo Altar.", nullptr, rw);
+				// the legend, at the panel's foot
+				{
+					struct L { ImU32 c; const char* t; int shape; };
+					const L items[] = { { kFreedC, "Echo Altar, freed", 0 }, { kCursedC, "Echo Altar, cursed", 0 }, { IM_COL32(232, 162, 74, 255), "Tablet of Mysteries", 1 }, { kEmber, "Your quest", 0 } };
+					float ly = a_size.y * 0.95f - 4 * 22 * k;
+					for (const auto& it : items) {
+						const ImVec2 c{ x + 7 * k, ly + 8 * k };
+						if (it.shape) a_dl->AddCircleFilled(c, 5 * k, it.c, 16);
+						else a_dl->AddQuadFilled({ c.x, c.y - 6 * k }, { c.x + 6 * k, c.y }, { c.x, c.y + 6 * k }, { c.x - 6 * k, c.y }, it.c);
+						Txt(a_dl, g_body, 13 * k, { x + 20 * k, ly }, IM_COL32(220, 207, 185, 255), it.t);
+						ly += 22 * k;
+					}
+				}
 			}
 		}
 		// (Noah, Dec 3 pick: "Skills: A, the stars kept" - and Skyrim's own perk stars and lines, his answer) Skyrim's skills sky
@@ -7400,10 +7373,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						// and its crosshair to our dot
 						// (Noah: "remove the crosshair dot from the gameplay UI" - then "I can see the base Skyrim crosshair icon") gone in
 						// the Edge UI too: SkyHUD's dot is off (skyhud.txt bDotCrosshair=0) and Skyrim's own reticle hidden here
-						for (const char* v : { "_root.HUDMovieBaseInstance.CrosshairInstance", "_root.HUDMovieBaseInstance.CrosshairAlert", "_root.HUDMovieBaseInstance.Crosshair" }) {
-							hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(0.0));
-							hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(false));
-						}
+						// (Dec 3: now set every frame below - Skyrim's in first person, hidden in third where SmoothCam's shows)
 					}
 				}
 			}
@@ -7417,11 +7387,18 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// part was done) the floating markers hidden every frame; the compass still shows where a quest points
 			if (InGame()) {
 				if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {
-					for (const char* v : { "_root.HUDMovieBaseInstance.CrosshairInstance", "_root.HUDMovieBaseInstance.CrosshairAlert", "_root.HUDMovieBaseInstance.Crosshair",
-						     "_root.HUDMovieBaseInstance.FloatingQuestMarkerInstance", "_root.HUDMovieBaseInstance.FloatingQuestMarker_mc",
+					for (const char* v : { "_root.HUDMovieBaseInstance.FloatingQuestMarkerInstance", "_root.HUDMovieBaseInstance.FloatingQuestMarker_mc",
 						     "_root.HUDMovieBaseInstance.Health", "_root.HUDMovieBaseInstance.Magica", "_root.HUDMovieBaseInstance.Stamina", "_root.HUDMovieBaseInstance.EnemyHealth_mc" }) {
 						hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(0.0));
 						hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(false));
+					}
+					// (Noah, Dec 3 20:13: our dot gone - "Skyrim's own" in first person, where SmoothCam is off; in third person
+					// SmoothCam's world crosshair stands in, so Skyrim's stays hidden there and the two never show together)
+					const auto* cam   = RE::PlayerCamera::GetSingleton();
+					const bool  first = cam && cam->IsInFirstPerson();
+					for (const char* v : { "_root.HUDMovieBaseInstance.CrosshairInstance", "_root.HUDMovieBaseInstance.CrosshairAlert", "_root.HUDMovieBaseInstance.Crosshair" }) {
+						hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(first ? 100.0 : 0.0));
+						hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(first));
 					}
 				}
 			}
@@ -7576,6 +7553,50 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					auto* ui = RE::UI::GetSingleton();
 					logger::info("perf: {:.0f} fps | our HUD {:.2f} ms a frame (worst {:.1f}) | cap {} | vsync {} | paused {} | screen {}x{} {} Hz", frames / secs, ourMs / std::max(1, frames), worst,
 						Settings::FpsCap(), Settings::VSync(), ui && ui->GameIsPaused(), dm.dmPelsWidth, dm.dmPelsHeight, hz);
+					// (Dec 3, 20:12: "My game is also still kept at 60 FPS ... I really need you to fix that") the log above reads the
+					// MAIN screen, but the game's window sits at x 2560 - on the other screen. Every minute: the screen the window is
+					// really on and its refresh rate, the graphics card the game draws with, and how the frames are handed over (a
+					// window that can't tear is held to its screen's refresh) - so the cap's cause shows
+					static int tick = 0;
+					if (tick++ % 6 == 0) {
+						DXGI_SWAP_CHAIN_DESC sd{};
+						if (a_swap && SUCCEEDED(a_swap->GetDesc(&sd))) {
+							std::string mon = "?", gpu = "?";
+							DWORD       mhz = 0, mw = 0, mh = 0;
+							if (HMONITOR hm = ::MonitorFromWindow(sd.OutputWindow, MONITOR_DEFAULTTONEAREST)) {
+								MONITORINFOEXW mi{};
+								mi.cbSize = sizeof(mi);
+								if (::GetMonitorInfoW(hm, &mi)) {
+									DEVMODEW md{};
+									md.dmSize = sizeof(md);
+									if (::EnumDisplaySettingsW(mi.szDevice, ENUM_CURRENT_SETTINGS, &md)) mhz = md.dmDisplayFrequency, mw = md.dmPelsWidth, mh = md.dmPelsHeight;
+									char nm[64]{};
+									::WideCharToMultiByte(CP_UTF8, 0, mi.szDevice, -1, nm, sizeof(nm) - 1, nullptr, nullptr);
+									mon = fmt::format("{}{}", nm, (mi.dwFlags & MONITORINFOF_PRIMARY) ? " (main)" : "");
+								}
+							}
+							IDXGIDevice* dev = nullptr;
+							if (SUCCEEDED(a_swap->GetDevice(__uuidof(IDXGIDevice), reinterpret_cast<void**>(&dev))) && dev) {
+								IDXGIAdapter* ad = nullptr;
+								if (SUCCEEDED(dev->GetAdapter(&ad)) && ad) {
+									DXGI_ADAPTER_DESC adesc{};
+									if (SUCCEEDED(ad->GetDesc(&adesc))) {
+										char nm[256]{};
+										::WideCharToMultiByte(CP_UTF8, 0, adesc.Description, -1, nm, sizeof(nm) - 1, nullptr, nullptr);
+										gpu = fmt::format("{} ({} MB)", nm, adesc.DedicatedVideoMemory >> 20);
+									}
+									ad->Release();
+								}
+								dev->Release();
+							}
+							BOOL fs = FALSE;
+							a_swap->GetFullscreenState(&fs, nullptr);
+							const char* fx = sd.SwapEffect == DXGI_SWAP_EFFECT_FLIP_DISCARD ? "flip-discard" : sd.SwapEffect == DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL ? "flip-sequential" :
+							                 sd.SwapEffect == DXGI_SWAP_EFFECT_DISCARD ? "discard (blt)" : "sequential (blt)";
+							logger::info("perf: window on {} {}x{} {} Hz | gpu {} | swap {} buffers {} tearing {} exclusive {} | buffer {}x{}", mon, mw, mh, mhz, gpu, fx, sd.BufferCount,
+								(sd.Flags & 0x800u) != 0 /* DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING */, fs != FALSE, sd.BufferDesc.Width, sd.BufferDesc.Height);
+						}
+					}
 					winT0 = std::chrono::steady_clock::now(), frames = 0, ourMs = 0.0, worst = 0.0;
 				}
 			}

@@ -268,39 +268,54 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 }
 // (Seeker Motes, his pick, Nov 29) a tap looses two small motes of magicka that loop out and each seek a different one of the dead
 // (one tap every 0.75 s); the Arcane Familiar, beside you, looses a third
+// (Noah, Dec 3: "the carian wand when casting is shooting to the left instead of where my cursor is pointing. The orbs should be
+// auto-tracking, so it should look for the nearest enemy every time it's casted, so that the magic bolts are homing. Only on
+// enemies that are in combat with you, though. So the night enemies and any enemies in the sky") each cast: the nearest of those
+// fighting you, in sight of the tip - the night's dead, anyone whose target you are, a dragon on the wing - nearest first; the
+// bolt sets off toward the first and homes on it. With none about, it flies from the tip to the very point under the crosshair
+// (before: along the view from your chest - over the shoulder that passed left of the crosshair)
+RE::NiPoint3 WandAim(const RE::NiPoint3& a_from, std::vector<RE::Actor*>& a_foes)
+{
+	a_foes = Gun::FoesNearest(a_from, 3000.0f, 3);
+	RE::NiPoint3 d = (a_foes.empty() ? Gun::CrosshairPoint(4000.0f) : Gun::FoeCentre(a_foes[0])) - a_from;
+	if (d.Length() < 1.0f) d = Gun::SwingDir();
+	d.Unitize();
+	if (static int told = 0; told++ < 12)
+		logger::info("classes: wand cast {}", a_foes.empty() ? std::string("at the crosshair") : fmt::format("homing on {} ({:.0f} away)", a_foes[0]->GetName(), Gun::FoeCentre(a_foes[0]).GetDistance(a_from)));
+	return d;
+}
+// (its quarry struck at its body - a dragon in the sky stands far from its feet - else the blow where it lands)
+void WandStrike(const RE::NiPoint3& a_hit, RE::ActorHandle a_q, float a_r, float a_share)
+{
+	auto q = a_q.get();
+	if (q && !q->IsDead() && Gun::FoeCentre(q.get()).GetDistance(a_hit) < a_r + 120.0f && q->GetPosition().GetDistance(a_hit) > a_r) Gun::HurtOne(q.get(), a_share);
+	Gun::AreaHurt(a_hit, a_r, a_share, "");
+}
 void SeekerMote(const RE::NiPoint3& a_from, RE::Actor* a_to, const RE::NiPoint3& a_dir, float a_side, float a_share)
 {
 	RE::NiPoint3 side{ a_dir.y, -a_dir.x, 0.0f };
 	if (side.Length() > 1e-3f) side.Unitize();
-	const RE::NiPoint3 vel = a_dir * 950.0f + side * (a_side * 520.0f) + RE::NiPoint3{ 0, 0, 160.0f };
-	Gun::Lob(ArcModel(1), a_from, vel, 0.55f, [a_share](const RE::NiPoint3& hit) {
+	// (a small loop out to its side, less than before, so it reads as flying where you aim)
+	const RE::NiPoint3 vel = a_dir * 1100.0f + side * (a_side * 300.0f) + RE::NiPoint3{ 0, 0, 90.0f };
+	const RE::ActorHandle q = a_to ? a_to->GetHandle() : RE::ActorHandle{};
+	Gun::Lob(ArcModel(1), a_from, a_to ? vel : a_dir * 1250.0f, 0.55f, [a_share, q](const RE::NiPoint3& hit) {
 		Gun::BakedAt("impact_arcane", hit, Gun::kBakedScale * 0.7f);
-		Gun::AreaHurt(hit, 70.0f, a_share, "");
+		WandStrike(hit, q, 70.0f, a_share);
 	}, 0.0f, 0.0f);
 	if (a_to) Gun::LobChaseLast(a_to);
 }
 void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
 	const RE::NiPoint3 from = WandTip(a_p);
-	const RE::NiPoint3 dir = Gun::SwingDir();
-	// (not 'near': Windows defines it) the dead nearest your aim, two different ones (the second the next nearest)
-	std::vector<std::pair<float, RE::Actor*>> cand;
-	for (auto* f : NearFoes(from + dir * 900.0f, 1100.0f, 24)) {
-		RE::NiPoint3 to = f->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f } - from;
-		const float len = to.Length();
-		if (len < 1.0f || len > 2400.0f) continue;
-		const float d = to.Dot(dir) / len;
-		if (d < 0.5f) continue;   // (in front, within about 60 degrees)
-		cand.push_back({ len * (2.0f - d), f });
-	}
-	std::sort(cand.begin(), cand.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
+	std::vector<RE::Actor*> foes;
+	const RE::NiPoint3 dir = WandAim(from, foes);
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.75f;
-	RE::Actor* a0 = cand.size() > 0 ? cand[0].second : nullptr;
-	RE::Actor* a1 = cand.size() > 1 ? cand[1].second : a0;
+	RE::Actor* a0 = foes.size() > 0 ? foes[0] : nullptr;
+	RE::Actor* a1 = foes.size() > 1 ? foes[1] : a0;
 	SeekerMote(from, a0, dir, -1.0f, share);
 	if (MoveTier(a_w) >= kLightTier) SeekerMote(from, a1, dir, 1.0f, share);   // (the base wand looses one; Tier I, the pair)
 	if (g_familiarT > 0.0f) {
-		RE::Actor* a2 = cand.size() > 2 ? cand[2].second : a0;
+		RE::Actor* a2 = foes.size() > 2 ? foes[2] : a0;
 		SeekerMote(a_p->GetPosition() + RE::NiPoint3{ 0, 0, 150.0f }, a2, dir, 0.0f, share);
 	}
 	WandKick(0);
@@ -310,34 +325,42 @@ void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 // Comet; Tier III, Azur's Comet; Legendary, the Carian Greatsword) what a held wand looses every half second at each tier
 void FrostLance(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
-	const RE::NiPoint3 from = WandTip(a_p), dir = Gun::SwingDir();
+	const RE::NiPoint3 from = WandTip(a_p);
+	std::vector<RE::Actor*> foes;
+	const RE::NiPoint3 dir = WandAim(from, foes);
+	const RE::ActorHandle q = foes.empty() ? RE::ActorHandle{} : foes[0]->GetHandle();
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.8f;
-	// a lance of ice, flown straight: it strikes the first and goes on through to the next
-	Gun::Lob(ArcModel(5), from, dir * 2800.0f, 0.75f, [share, dir](const RE::NiPoint3& hit) {
-		Gun::AreaHurt(hit, 70.0f, share, "");
+	// a lance of ice, homing on its quarry: it strikes the first and goes on through to the next
+	Gun::Lob(ArcModel(5), from, dir * 2800.0f, 0.75f, [share, dir, q](const RE::NiPoint3& hit) {
+		WandStrike(hit, q, 70.0f, share);
 		Gun::BlastSound("frost", hit, 0.45f);
 		Gun::Lob(ArcModel(5), hit + dir * 70.0f, dir * 2800.0f, 0.6f, [share](const RE::NiPoint3& h2) {
 			Gun::AreaHurt(h2, 70.0f, share * 0.7f, "");
 		}, 0.0f, 0.0f);
 	}, 0.0f, 0.0f);
+	if (!foes.empty()) Gun::LobChaseLast(foes[0]);
 	WandKick(0);
 	if (auto* snd = ReleaseSound(0x0002B96C)) Audio::Game(snd->GetFormID(), a_p, 0.8f);   // (Ice Spike leaving the hand)
 }
 void WandComet(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, bool a_azur)
 {
-	const RE::NiPoint3 from = WandTip(a_p), dir = Gun::SwingDir();
+	const RE::NiPoint3 from = WandTip(a_p);
+	std::vector<RE::Actor*> foes;
+	const RE::NiPoint3 dir = WandAim(from, foes);
+	const RE::ActorHandle q = foes.empty() ? RE::ActorHandle{} : foes[0]->GetHandle();
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * (a_azur ? 1.5f : 1.7f);
-	// the Comet: a slow, heavy star of magicka that bursts on the first it meets; Azur's: brighter and faster, and it pierces on
-	auto burst = [share, a_azur](const RE::NiPoint3& hit) {
+	// the Comet: a slow, heavy star of magicka that homes and bursts on the first it meets; Azur's: brighter and faster, and it pierces on
+	auto burst = [share, a_azur, q](const RE::NiPoint3& hit) {
 		Gun::BakedAt("nova_arcane", hit, Gun::kBakedScale * (a_azur ? 0.9f : 1.15f));
 		Gun::BlastSound("shockmass", hit, 0.5f);
-		Gun::AreaHurt(hit, a_azur ? 150.0f : 210.0f, share, "");
+		WandStrike(hit, q, a_azur ? 150.0f : 210.0f, share);
 		for (auto* f : NearFoes(hit, a_azur ? 150.0f : 210.0f, 8)) Gun::Knock(f, 0.35f);
 	};
 	Gun::Lob(ArcModel(1), from, dir * (a_azur ? 2000.0f : 1150.0f), a_azur ? 1.7f : 2.3f, [burst, a_azur, dir](const RE::NiPoint3& hit) {
 		burst(hit);
 		if (a_azur) Gun::Lob(ArcModel(1), hit + dir * 90.0f, dir * 2000.0f, 1.4f, burst, 0.0f, 0.0f);
 	}, 0.0f, 0.0f);
+	if (!foes.empty()) Gun::LobChaseLast(foes[0]);
 	WandKick(1);
 	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.9f);
 }

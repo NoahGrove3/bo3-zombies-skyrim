@@ -2063,6 +2063,11 @@ namespace coa
 			}
 			return out;
 		}
+		void HurtOne(RE::Actor* a_a, float a_share)
+		{
+			if (!a_a || a_a->IsDead()) return;
+			Damage(a_a, Director::RoundHealth() * gen::kRounds.hpScale * a_share, false, false, true);
+		}
 		void  AreaHurt(const RE::NiPoint3& a_at, float a_radius, float a_share, std::string_view a_blast)
 		{
 			const float whole = Director::RoundHealth() * gen::kRounds.hpScale;
@@ -2217,6 +2222,65 @@ namespace coa
 			auto t = a->GetActorRuntimeData().currentCombatTarget.get();
 			return t && t.get() == p;
 		}
+		RE::NiPoint3 FoeCentre(RE::Actor* a_a)
+		{
+			if (!a_a) return {};
+			if (auto* r = a_a->Get3D(); r && r->worldBound.radius > 1.0f && r->worldBound.radius < 3000.0f) return r->worldBound.center;
+			return a_a->GetPosition() + RE::NiPoint3{ 0, 0, a_a->GetHeight() * 0.55f };
+		}
+		std::vector<RE::Actor*> FoesNearest(const RE::NiPoint3& a_from, float a_range, int a_count)
+		{
+			std::vector<std::pair<float, RE::Actor*>> all;
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			auto* pl = RE::ProcessLists::GetSingleton();
+			if (!p || !pl) return {};
+			for (auto& h : pl->highActorHandles) {
+				auto ap = h.get();
+				auto* a = ap.get();
+				if (!a || a == p || a->IsDead() || !a->Is3DLoaded() || a->IsPlayerTeammate() || Party::IsFriend(a) || Classes::IsOwnSummon(a)) continue;
+				if (a->IsCommandedActor() && a->GetCommandingActor().get() == p) continue;
+				auto t = a->GetActorRuntimeData().currentCombatTarget.get();
+				const bool fighting = Director::IsFoe(a) || (t && t.get() == p) || (a->IsInCombat() && a->IsHostileToActor(p));
+				if (!fighting) continue;
+				const RE::NiPoint3 c = FoeCentre(a);
+				const float d = c.GetDistance(a_from);
+				if (d > a_range) continue;
+				if (Spellcraft::WorldHit(a_from, c) <= 0.97f) continue;   // (a wall or the ground between: not seen)
+				all.emplace_back(d, a);
+			}
+			std::sort(all.begin(), all.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
+			std::vector<RE::Actor*> out;
+			for (auto& [d, a] : all) { if (static_cast<int>(out.size()) >= a_count) break; out.push_back(a); }
+			return out;
+		}
+		RE::NiPoint3 CrosshairPoint(float a_range)
+		{
+			auto* cam = RE::PlayerCamera::GetSingleton();
+			if (!cam || !cam->cameraRoot) return {};
+			const auto& cw = cam->cameraRoot->world;
+			RE::NiPoint3 f{ cw.rotate.entry[0][1], cw.rotate.entry[1][1], cw.rotate.entry[2][1] };
+			f.Unitize();
+			// (from a step out from the eye - past your own body over the shoulder - to the first wall or ground)
+			const RE::NiPoint3 a = cw.translate + f * 60.0f, b = cw.translate + f * a_range;
+			const float hit = Spellcraft::WorldHit(a, b);
+			RE::NiPoint3 at = hit <= 1.0f ? a + (b - a) * hit : b;
+			// and the first body the line passes near before that (a foe you aim straight at)
+			if (auto* pl = RE::ProcessLists::GetSingleton()) {
+				auto* p = RE::PlayerCharacter::GetSingleton();
+				float best = (at - a).Length();
+				for (auto& h : pl->highActorHandles) {
+					auto ap = h.get();
+					auto* x = ap.get();
+					if (!x || x == p || x->IsDead() || !x->Is3DLoaded()) continue;
+					const RE::NiPoint3 c = FoeCentre(x);
+					const float along = (c - a).Dot(f);
+					if (along < 0.0f || along > best) continue;
+					if ((a + f * along).GetDistance(c) > 45.0f) continue;
+					best = along, at = a + f * along;
+				}
+			}
+			return at;
+		}
 		// (Noah: "the slash from the weapons looks strange when sending it at the ground and when moving around while sending the
 		// slash. It needs to feel like a real magic slash that breaks on impact with the ground or walls but goes through enemies
 		// and has infinite pierce damage through enemies or anyone trying to fight my character") each slash flies in the world
@@ -2245,6 +2309,19 @@ namespace coa
 				// (Noah: "a little faster ... stay the same shape the whole flight time then fades out") its size held the whole
 				// way, its light dying over the last quarter
 				const float step = l.s.speed * 1.35f * a_delta;
+				// (Noah, Dec 3: "The orbs should be auto-tracking ... the nearest enemy every time it's casted, so that the magic bolts
+				// are homing. Only on enemies that are in combat with you") a bolt with a quarry bends toward the middle of its body
+				// each frame, on the ground or in the sky; once its quarry falls it flies straight on
+				if (l.s.turn > 0.0f) {
+					if (auto qp = l.s.seek.get(); qp && !qp->IsDead() && qp->Is3DLoaded()) {
+						RE::NiPoint3 want = FoeCentre(qp.get()) - l.at;
+						if (want.Length() > 1.0f) {
+							want.Unitize();
+							RE::NiPoint3 d = l.s.dir + (want - l.s.dir) * std::min(1.0f, l.s.turn * a_delta);
+							if (d.Length() > 1e-3f) d.Unitize(), l.s.dir = d;
+						}
+					}
+				}
 				const RE::NiPoint3 from = l.at;
 				RE::NiPoint3 to = l.at + l.s.dir * step;
 				// the ground or a wall in the way: it breaks there (after the first few centimetres - never on the blade itself)
@@ -2844,7 +2921,8 @@ namespace coa
 					want = want * (3400.0f / std::max(d, 1.0f));
 					l.v = l.v + (want - l.v) * std::min(1.0f, 7.0f * dt);
 				} else if (auto ca = l.chase.get(); ca && !ca->IsDead()) {
-					l.target = ca->GetPosition() + RE::NiPoint3{ 0, 0, 40.0f };
+					// (Dec 3: the wand's bolts home on whoever fights you - a dragon in the sky too) onto the middle of its body
+					l.target = FoeCentre(ca.get());
 					RE::NiPoint3 want = l.target - l.p;
 					const float d = want.Length();
 					if (d > 1.0f) {
@@ -2870,6 +2948,13 @@ namespace coa
 						const RE::NiPoint3 c = f->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f };
 						if (c.GetDistance(l.p) > 400.0f) continue;
 						if (Spellcraft::PointSeg(c, l.p, next) < 62.0f) hit = c, down = true;
+					}
+					// the one it chases, wherever it is (not one of the night's dead - a bandit, a dragon on the wing): struck at its body
+					if (auto ca = l.chase.get(); !down && ca && !ca->IsDead()) {
+						const RE::NiPoint3 c = FoeCentre(ca.get());
+						const auto* r3 = ca->Get3D();
+						const float rr = std::clamp(r3 ? r3->worldBound.radius * 0.45f : 62.0f, 62.0f, 400.0f);
+						if (Spellcraft::PointSeg(c, l.p, next) < rr) hit = l.p + (next - l.p) * 0.5f, down = true;
 					}
 				}
 				// (Noah: "Make the beam slower and linger a little longer") one that lingers stands where it struck a moment -

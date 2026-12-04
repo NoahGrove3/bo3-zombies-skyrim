@@ -894,11 +894,15 @@ namespace coa
 		void                  FxFrom(RE::BGSExplosion* a_src, const RE::NiPoint3& a_at, float a_scale);  // any mod's burst, quieted (look only), at a_scale
 		RE::BGSExplosion*     Quiet(RE::BGSExplosion* a_src);  // that burst's quiet copy (no damage, no knockdown, no tint)
 		void                  AreaHurt(const RE::NiPoint3& a_at, float a_radius, float a_share, std::string_view a_blast);
+		void                  HurtOne(RE::Actor* a_a, float a_share);   // one struck (a share of one of the dead's health)
 		void                  Burn(RE::Actor* a_target, float a_perSecond, float a_seconds, int a_fec = 0);  // damage over time (a_fec: the element its kill dies in - 0 fire, 3 poison, -1 none)
 		// (the class swords) a crescent flying out from a swing, cutting through every one of the dead it passes (share: of one
 		// of the night's dead's health); its angle, where it flies; and the Summoner's circling blades of light
-		struct SlashSpec { std::string model; RE::NiPoint3 from, dir; float roll = 0, speed = 1700, range = 1500, radius = 110, share = 0.3f, scale = 1.0f, damage = 0; bool sideways = false, stopOnHit = false, bolt = false, keepFrom = false;  /* keepFrom: it sets out from .from (a wand's tip, a bounce), never from where you swing */  /* bolt: a spell bolt - its full size the whole way (no crescent's growing) */ float flingKill = 0; int fec = -1;  /* the element its kills die by (FEC) */ std::function<void(RE::Actor*, bool)> onHit; float shatter = 1.0f; std::string shatterFx;  /* its burst where it strikes: that much the size, or that model in place of its colour's */ };  // (flingKill: a blow that kills throws the body that hard)
+		struct SlashSpec { std::string model; RE::NiPoint3 from, dir; float roll = 0, speed = 1700, range = 1500, radius = 110, share = 0.3f, scale = 1.0f, damage = 0; bool sideways = false, stopOnHit = false, bolt = false, keepFrom = false;  /* keepFrom: it sets out from .from (a wand's tip, a bounce), never from where you swing */  /* bolt: a spell bolt - its full size the whole way (no crescent's growing) */ float flingKill = 0; int fec = -1;  /* the element its kills die by (FEC) */ std::function<void(RE::Actor*, bool)> onHit; float shatter = 1.0f; std::string shatterFx; RE::ActorHandle seek; float turn = 0.0f;  /* seek: it homes on that one (turn: how fast it bends, in turns of its heading a second) */  /* its burst where it strikes: that much the size, or that model in place of its colour's */ };  // (flingKill: a blow that kills throws the body that hard)
 		void                  Slash(const SlashSpec& a_s);
+		std::vector<RE::Actor*> FoesNearest(const RE::NiPoint3& a_from, float a_range, int a_count);   // the nearest fighting you (the night's dead, anyone whose target you are - in the sky too), in sight of a_from, nearest first
+		RE::NiPoint3          FoeCentre(RE::Actor* a_a);   // the middle of one's body (a dragon's too, wherever it flies)
+		RE::NiPoint3          CrosshairPoint(float a_range);   // where the crosshair lands: the first wall, ground or body along your view
 		RE::NiPoint3          SwingDir();
 		RE::NiPoint3          SwingFrom();  // where a swing's slash starts: ahead of your eyes (first person), your chest (third)
 		float                 SwingRoll(const RE::NiPoint3& a_dir);
