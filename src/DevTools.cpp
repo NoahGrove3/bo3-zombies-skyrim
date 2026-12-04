@@ -708,6 +708,27 @@ namespace coa
 				in >> t;
 				Curse::DevTrial(t);
 				logger::info("dev: trial {}", t);
+			} else if (cmd == "gfxs") {   // gfxs <menu, '_' for spaces> <callback> <text...>: a menu's own callback with a string (a name entered)
+				std::string menu, fn, text;
+				in >> menu >> fn;
+				std::getline(in, text);
+				if (!text.empty() && text[0] == ' ') text.erase(0, 1);
+				std::replace(menu.begin(), menu.end(), '_', ' ');
+				if (auto* ui = RE::UI::GetSingleton()) {
+					if (auto m = ui->GetMenu(menu); m && m->fxDelegate && m->uiMovie) {
+						RE::GFxValue arg(text.c_str());
+						m->fxDelegate->Callback(m->uiMovie.get(), fn.c_str(), &arg, 1);
+						logger::info("dev: gfxs {} {}('{}')", menu, fn, text);
+					} else logger::warn("dev: gfxs: menu '{}' not open or has no delegate", menu);
+				}
+			} else if (cmd == "gfxinvoke") {   // gfxinvoke <menu, '_' for spaces> <path.to.function>: an ActionScript function called with no arguments
+				std::string menu, path;
+				in >> menu >> path;
+				std::replace(menu.begin(), menu.end(), '_', ' ');
+				auto* ui = RE::UI::GetSingleton();
+				auto  m = ui ? ui->GetMenu(menu) : nullptr;
+				const bool ok = m && m->uiMovie && m->uiMovie->Invoke(path.c_str(), nullptr, nullptr, 0);
+				logger::info("dev: gfxinvoke {} {} -> {}", menu, path, ok);
 			} else if (cmd == "gfxget") {
 				// gfxget <menu, '_' for spaces> <path> [path...]: what a menu's Scaleform variables hold now (_visible, _alpha, ...)
 				std::string menu, path;
