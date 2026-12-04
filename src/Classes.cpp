@@ -4996,16 +4996,8 @@ namespace coa::Classes
 			a_c->SetAlpha(kCatAlpha);
 			// (Noah, Nov 27 test: "the cats blue holographic effect is only visible from certain angles other angles it looks like the
 			// normal cat textures" - the ghost glow is a rim, bright only edge-on) the body itself lit blue from within, from every side
-			if (auto* root = a_c->Get3D(); root && root->parent && a_c->Is3DLoaded()) {   // (Dec 4: only a body built and in the world - see Tablet's RarityLight)
-				RE::BSVisit::TraverseScenegraphGeometries(root, [](RE::BSGeometry* g) {
-					auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
-					if (!lp || !lp->emissiveColor) return RE::BSVisit::BSVisitControl::kContinue;
-					lp->flags.set(RE::BSShaderProperty::EShaderPropertyFlag::kOwnEmit);
-					*lp->emissiveColor = RE::NiColor{ 0.35f, 0.62f, 1.0f };
-					lp->emissiveMult = 1.3f;
-					return RE::BSVisit::BSVisitControl::kContinue;
-				});
-			}
+			// (Dec 4: writing a body's shader glow colour broke Skyrim's heap at the Tablet - see Tablet's RarityLight; the cat keeps its
+			// blue spectral shader and its fade, its shaders are no longer written into)
 		}
 		// the eyes: a small blue flame in each socket, hung on the head's bone so it turns with the head. Where the sockets are
 		// is said in the cat's own terms - ahead of the head bone, above it, to each side, at a sabre cat's size - and turned

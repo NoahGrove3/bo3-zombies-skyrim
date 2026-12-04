@@ -859,6 +859,13 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 	if (now - lastSeen > 0.5f) openT = 0.0f;
 	lastSeen = now, openT += dt;
 	const float fade = std::clamp(openT / 0.35f, 0.0f, 1.0f);
+	// (Dec 4, the play-test: the HUD showed through the altar - the night's marks over its title, a second essence count and the brew
+	// row under its own) the HUD drawn so far fades out as the altar comes up
+	for (int i = 0; i < dl->VtxBuffer.Size; ++i) {
+		auto& c = dl->VtxBuffer[i].col;
+		const auto al = static_cast<ImU32>(static_cast<float>((c >> IM_COL32_A_SHIFT) & 0xFF) * (1.0f - fade));
+		c = (c & ~IM_COL32_A_MASK) | (al << IM_COL32_A_SHIFT);
+	}
 	// the world dimmed behind it (radial: darker at the edges)
 	dl->AddRectFilled({ 0, 0 }, size, IM_COL32(6, 5, 4, static_cast<int>(140 * fade)));
 	const float e = size.y * 0.3f;

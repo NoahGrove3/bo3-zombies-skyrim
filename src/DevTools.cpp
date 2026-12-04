@@ -462,7 +462,7 @@ namespace coa
 					RE::TESObjectREFR* best = nullptr;
 					float bd = 1e12f;
 					for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) {
-						auto* r = Shops::Placed(t, town == "tablet" ? 7 : 4);
+						auto* r = Shops::Placed(t, town == "tablet" ? 7 : 0);   // (the Echo Altar is kind 0)
 						if (r && r->GetPosition().GetDistance(player->GetPosition()) < bd) bd = r->GetPosition().GetDistance(player->GetPosition()), best = r;
 					}
 					if (best) {

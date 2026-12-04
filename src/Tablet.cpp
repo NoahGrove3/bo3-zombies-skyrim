@@ -360,24 +360,11 @@ namespace coa::Tablet
 			const int r = a_k < 0.2f ? 0 : a_k < 0.55f ? 1 : a_k < 0.85f || g_prize < 0 ? 2 : gen::kTabletWeapons[g_prize].rarity;
 			return r == 2 ? 8 : r == 1 ? 9 : 1;
 		}
-		// its model lit from within in that colour (every lit shader of it given its own glow), breathing a little
-		void RarityLight(RE::TESObjectREFR* a_r, int a_w, float a_k, const RE::NiColor* a_col = nullptr)
-		{
-			auto* root = a_r && a_w >= 0 ? a_r->Get3D() : nullptr;
-			// (Dec 4, the play-test's crash 5 s into an Epic offering: Skyrim's heap broken by this very colour, 0.66/0.30, written
-			// into memory already let go - a terrain loader then tripped on it) only a model the game has finished building and
-			// hung in the world is lit: one still being built on a loading thread is left until it is
-			if (!root || !root->parent || !a_r->Is3DLoaded() || a_r->IsDisabled() || a_r->IsMarkedForDeletion()) return;
-			const RE::NiColor c = a_col ? *a_col : RarityColour(a_w);
-			RE::BSVisit::TraverseScenegraphGeometries(root, [&](RE::BSGeometry* g) {
-				if (auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get())) {
-					lp->SetFlags(RE::BSShaderProperty::EShaderPropertyFlag8::kOwnEmit, true);
-					if (lp->emissiveColor) *lp->emissiveColor = c;
-					lp->emissiveMult = a_k;
-				}
-				return RE::BSVisit::BSVisitControl::kContinue;
-			});
-		}
+		// (Dec 4, the play-test: two crashes, each 5 s into an offering - Skyrim's heap held the won one's rarity colour, Epic 0.66/0.30,
+		// then Rare 0.24/0.55, in memory already let go: the colour written through a lit shader's own glow colour landed where the game
+		// had freed it, even on a model finished and in the world) a model's shaders are never written into any more: the lamp before
+		// the slab, the motes and the rarity's effect shader carry the colour
+		void RarityLight(RE::TESObjectREFR*, int, float, const RE::NiColor* = nullptr) {}
 		// a weapon's rarity glow: worn green, battered gold
 		void Glow(RE::TESObjectREFR* a_r, int a_w, bool& a_done)
 		{
