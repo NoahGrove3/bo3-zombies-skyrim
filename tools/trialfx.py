@@ -275,7 +275,13 @@ class Job:
 
     def card(self, name, tex, pal, scale, size, at, **kw):
         sx, sy = size if isinstance(size, tuple) else (size, size)
-        self.shape(name, tex, pal, scale, [(-sx, -sy, 0, 0, 1, 1), (sx, -sy, 0, 1, 1, 1), (sx, sy, 0, 1, 0, 1), (-sx, sy, 0, 0, 0, 1)],
+        # (Dec 4 night, Noah: "weird blue circles in a square shape" over the altar during the trial - a flipbook card spanned its
+        # whole 4 x 4 sheet, so all sixteen frames showed at once) a flipbook card's UVs span one cell; fxwrite steps the cells
+        cu, cv = 1.0, 1.0
+        if 'flip' in kw:
+            c, r = (int(n) for n in kw['flip'].split('x'))
+            cu, cv = 1.0 / c, 1.0 / r
+        self.shape(name, tex, pal, scale, [(-sx, -sy, 0, 0, cv, 1), (sx, -sy, 0, cu, cv, 1), (sx, sy, 0, cu, 0, 1), (-sx, sy, 0, 0, 0, 1)],
                    [(0, 1, 2), (0, 2, 3)], billboard=1, at=f'{at[0]:.2f},{at[1]:.2f},{at[2]:.2f}', **kw)
 
     def write(self, name):
@@ -285,6 +291,9 @@ class Job:
         r = subprocess.run([str(TOOLS / 'fxwrite'), str(jf)], capture_output=True, text=True)
         if r.returncode: raise SystemExit(f'{name}: fxwrite failed: {r.stderr[-500:]}')
         print(name, 'written')
+
+
+RING_DIM = 0.5   # (Dec 4 night, Noah: "make the ring of light around the altar dimmer or 50% translucent so it's easier to see")
 
 
 def ring(R):
@@ -353,6 +362,9 @@ def ring(R):
     q = R * 1.0
     J.shape('disc', 'disc', 'altar', 1.1, [(-q, -q, 2.5, 0, 1, 1), (q, -q, 2.5, 1, 1, 1), (q, q, 2.5, 1, 0, 1), (-q, q, 2.5, 0, 0, 1)],
             [(0, 1, 2), (0, 2, 3)], parent='DISC', clamp=0)
+    # (every part of it - band, runes, curtain, motes, the turning disc - at half its light: added on top, so half as opaque too)
+    import re as _re
+    J.rows = [_re.sub(r' scale=([0-9.]+)', lambda m: f' scale={float(m.group(1)) * RING_DIM:.3f}', r) if r.startswith('shape ') else r for r in J.rows]
     J.write(f'ring_{R}')
 
 
