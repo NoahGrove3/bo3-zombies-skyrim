@@ -216,6 +216,25 @@ namespace coa
 			return false;
 		}
 		std::int64_t NowMs() { return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+		// (Noah, Dec 5: "i want the night enemies to not drop any XP" - Experience is told 0 for every kind of ours, and in case a 0
+		// falls back to its race's XP) XP that comes in the moment one of ours dies, other than our own trial or city XP, is taken back
+		std::atomic<std::int64_t> g_ourDiedAt{ 0 }, g_shareAt{ 0 };
+		void KillXpGuard(RE::PlayerCharacter* a_p)
+		{
+			auto* sk = a_p ? a_p->GetInfoRuntimeData().skills : nullptr;
+			if (!sk || !sk->data) return;
+			static float          last = -1.0f;
+			static std::uint16_t  lastLvl = 0;
+			const float           xp = sk->data->xp;
+			const auto            lvl = a_p->GetLevel();
+			const std::int64_t    now = NowMs();
+			if (last >= 0.0f && lvl == lastLvl && xp > last + 0.01f && now - g_ourDiedAt.load() < 1500 && now - g_shareAt.load() > 3000) {
+				if (static int told = 0; told++ < 8) logger::info("xp: {:.1f} from one of the dead taken back", xp - last);
+				sk->data->xp = last;
+				return;
+			}
+			last = xp, lastLvl = lvl;
+		}
 		struct PlayerUseSkill
 		{
 			static void thunk(RE::PlayerCharacter* a_this, RE::ActorValue a_av, float a_points, RE::TESForm* a_arg3)
@@ -375,6 +394,7 @@ namespace coa
 				};
 				++trace;
 				Watchdog::PlayerTicked();
+				KillXpGuard(a_this);
 				T("game");
 				g_playerTicked = std::chrono::steady_clock::now();
 				func(a_this, a_delta);
@@ -758,6 +778,7 @@ namespace coa
 					}
 					seen[id] = now;
 				}
+				if (auto* dying = a_event->actorDying->As<RE::Actor>(); dying && OurEnemy(dying)) g_ourDiedAt = NowMs();
 				auto* dying = a_event->actorDying->As<RE::Actor>();
 				auto* player = RE::PlayerCharacter::GetSingleton();
 				if (dying && dying == player) {  // who or what killed you (a new character's first minutes are watched closely)
@@ -1940,6 +1961,8 @@ namespace coa
 		void NoteTouch(RE::Actor* a_z, int a_who) { Touch(a_z, a_who); }
 		int  Toucher(RE::Actor* a_z, float a_secs) { return Touched(a_z, a_secs); }
 		void FreeCamTick() { FreeCamTickImpl(); }
+		void NoteLevelShare() { g_shareAt = NowMs(); }
+		bool OurKillXpWindow() { const auto n = NowMs(); return n - g_ourDiedAt.load() < 1500 && n - g_shareAt.load() > 3000; }
 		void InstallLoadGuard()
 		{
 			// the ExtraGlobal branch of the reference loader (ID 12095): its call that adds the new extra

@@ -1501,6 +1501,8 @@ namespace coa
 	{
 		void InstallMenuWatch();
 		void InstallLoadGuard();  // (a save holding an extra twice no longer crashes as it loads)
+		void NoteLevelShare();    // (Dec 5) XP given for a trial or a city freed - the kill guard lets it through
+		bool OurKillXpWindow();   // (Dec 5) one of ours just died, no trial XP due: XP now is the kill's, and is taken back
 		void FreeCamTick();       // (the free camera: the mod's frame from the screen's frame, since Skyrim stops updating you)
 		// (Noah: "I wasn't getting Cursed Essence from every kill") who last laid a blow on one of the dead: 1 you, 2 your
 		// summons and allies. A death whose killer isn't ours (none, one of the dead's own blasts, a guard) still pays its

@@ -384,6 +384,7 @@ namespace coa
 			auto* sk = pl ? pl->GetInfoRuntimeData().skills : nullptr;
 			const float need = sk && sk->data && sk->data->levelThreshold > 1.0f ? sk->data->levelThreshold : 100.0f;
 			const auto  pts = static_cast<std::int32_t>(std::max(1L, std::lround(need * 0.4f)));
+			Events::NoteLevelShare();
 			auto*       vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
 			RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
 			if (vm) vm->DispatchStaticCall("Experience", "AddExperience", RE::MakeFunctionArguments(static_cast<std::int32_t>(pts), true), none);
