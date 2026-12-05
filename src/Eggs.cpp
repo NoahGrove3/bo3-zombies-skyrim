@@ -1388,14 +1388,23 @@ namespace coa::Eggs
 						Hud::QuestBanner(mech == "summonsonly" ? "You struck a blow - only your summons may kill. The den starts again." : "You were hurt - the brew is shaken. Hold the altar again.", 4.0f);
 						break;
 					}
+					if (!g_live.started && (g_live.mechT -= a_dt) > 0) break;   // (none could rise: tried again in a few seconds)
 					if (!g_live.started) {
 						g_live.started = true, g_live.struck = false, g_live.hurt = false;
-						Hud::QuestBanner(std::string(s.text), 4.0f);
 						for (int i = 0; i < s.n; ++i) {
 							const float a = 6.2832f * i / s.n, r = 650.0f + 250.0f * (i % 3);
 							const auto  spot = Walkable(a_p, c + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 0 }, 500.0f);
 							if (auto h = Director::RaiseTrial(spot.value_or(c), i % 6 == 5); h) g_live.foes.push_back(h);
 						}
+						// (Dec 5, the Easter egg pass: on a crowded night none could rise - and an empty den counted as cleared at once) none
+						// raised: it tries again in a moment
+						if (g_live.foes.empty()) {
+							g_live.started = false, g_live.mechT = 4.0f;
+							logger::info("eggs: {} step {} - none of its {} could rise yet", gen::kEggs[e].id, st + 1, s.n);
+							break;
+						}
+						Hud::QuestBanner(std::string(s.text), 4.0f);
+						logger::info("eggs: {} step {} - {} of {} risen round the altar", gen::kEggs[e].id, st + 1, g_live.foes.size(), s.n);
 					}
 					std::erase_if(g_live.foes, [](const RE::ActorHandle& h) { auto a = h.get(); return !a || a->IsDead() || a->IsDisabled(); });
 					if (g_live.foes.empty()) Advance(e);
