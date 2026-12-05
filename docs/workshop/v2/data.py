@@ -2732,6 +2732,24 @@ U('ar_blue', st='ready', since='5df7d94', what=FEATURES[[f['id'] for f in FEATUR
 INSTALLED = {'sha': NB48, 'date': '2026-12-04', 'label': 'The evening run\'s fixes: the underwear and claw gloves drawn, the trial rings drawn, the sheens in their own colours, the class switch taking the last set off, the riddle on the HUD, the map\'s night',
              'extra': 'The DLL and .asi from build 0b39d47 (old in Data\\_to_delete\\before_0b39d47), the plugin from 5df7d94 (old there too), the underwear and claw-glove meshes rebuilt (old in before_0b39d47\\uw and before_repart). Seen in game 23:05-23:25 UTC: the underwear on, the Spellsword set without the hood, Stormtalons with its twin, the riddle in the quest list, NIGHT 5 on the map.'}
 
+# (Dec 4, night) the rest of the test list, played by Claude; what broke, fixed and seen
+NB49 = '3175cce'
+SYSTEMS_CHECKED = NB49
+U('st_r20', since='1858a01', what=FEATURES[[f['id'] for f in FEATURES].index('st_r20')]['what'] + ' Dec 4 night: it came back once at night 6 (a crumbled body deleted while the game still moved it - Crash Logger named the SIC "Hunger"); a body is now only let go once the game has dropped it. Night 20 played for 8 minutes after: no crash.')
+U('ar_looks', since='f748ee8', what=FEATURES[[f['id'] for f in FEATURES].index('ar_looks')]['what'] + ' Dec 4 night: the Sheen was one strength at every tier and drenched armour, hair, face and weapon in blotchy noise - toned down (your pick) and now faint at Tier I, stronger at II, full from III.')
+F('al_soulcircles', 'altars', 'No square of blue circles over the altar', 'ready', 'Your note (Dec 4 night): "weird blue circles in a square shape" on the Echo Altar during the first trial. The souls\' flames and the stone\'s "taken" ring were flipbooks showing their whole 4 x 4 sheet at once - all sixteen frames hung round the stone. They play one frame at a time now: white fireballs streaming into the stone.',
+  how='Slay the Undead at night: kill the dead in the altar\'s light.', look='White fireballs with trailing flames flying into the stone; no grid of circles.', since='3175cce')
+F('al_ringdim', 'altars', 'The altar\'s ring of light at half its brightness', 'ready', 'Your ask (Dec 4 night): "make the ring of light around the altar dimmer or 50% translucent so it\'s easier to see". Every part of the ring - band, runes, curtain, motes, the turning disc - at half its light (it is added light, so half as opaque too), for all three ring sizes.',
+  how='Take up any trial at night; look at the ring and through it.', look='The ring softer, the ground and the dead through it easy to see.', since='3175cce')
+F('al_sealinn', 'altars', 'Riverwood\'s inn seal out on the street', 'ready', 'Found in the test: the Priest\'s seal at the Sleeping Giant Inn stood inside the inn\'s roof corner, a beam through it. It stands out front by the inn\'s sign now.',
+  how='Break the Priest\'s Seals at Riverwood.', look='The inn\'s seal clear of the building.', since='719492b')
+F('ui_laddericon', 'altars', 'A spell ladder\'s icon in its spell\'s colour', 'ready', 'Found in the test: Cinder Storm - fire - wore the frost-blue icon of its ladder\'s first rung. The icon follows the spell you have on the ladder now.',
+  how='Destruction at Tier III: open the altar.', look='Cinder Storm with a fire icon.', since='1e13854')
+OLD.update({'ar_ssbody': 'Replaced by "The Spellsword\'s set: Skyrim\'s Elven armour" (your pick).'})
+U('ar_ssbody', old=OLD['ar_ssbody'])
+INSTALLED = {'sha': NB49, 'date': '2026-12-04', 'label': 'The test list played through: the round-20 crash, the Sheen toned down and by tier, the souls over the altar, the ring at half brightness, the inn\'s seal moved, a ladder icon',
+             'extra': 'The DLL and .asi from 719492b and its plugin (old in Data\\_to_delete\\before_719492b), the trial ring and soul meshes (old in before_trialfx), the underwear and claw gloves rebuilt (before_0b39d47\\uw, before_repart). Seen in game 01:45-02:06 UTC: the Sheen faint at Tier I and stronger by tier, the ring dimmer, the souls as white fireballs, the seal clear of the inn.'}
+
 def main():
     class_looks()
     wonder_looks()

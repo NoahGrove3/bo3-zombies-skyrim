@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "78b31c9",
+  "sha": "3175cce",
   "date": "2026-12-04",
-  "label": "The evening run's fixes: the underwear and claw gloves drawn, the trial rings drawn, the sheens in their own colours, the class switch taking the last set off, the riddle on the HUD, the map's night",
-  "extra": "The DLL and .asi from build 0b39d47 (old in Data\\_to_delete\\before_0b39d47), the plugin from 5df7d94 (old there too), the underwear and claw-glove meshes rebuilt (old in before_0b39d47\\uw and before_repart). Seen in game 23:05-23:25 UTC: the underwear on, the Spellsword set without the hood, Stormtalons with its twin, the riddle in the quest list, NIGHT 5 on the map."
+  "label": "The test list played through: the round-20 crash, the Sheen toned down and by tier, the souls over the altar, the ring at half brightness, the inn's seal moved, a ladder icon",
+  "extra": "The DLL and .asi from 719492b and its plugin (old in Data\\_to_delete\\before_719492b), the trial ring and soul meshes (old in before_trialfx), the underwear and claw gloves rebuilt (before_0b39d47\\uw, before_repart). Seen in game 01:45-02:06 UTC: the Sheen faint at Tier I and stronger by tier, the ring dimmer, the souls as white fireballs, the seal clear of the inn."
  },
  "systems": [
   {
@@ -824,18 +824,19 @@
    "how": "Tester's Kit: the Spellsword set at Tier I, III and Ascend; walk, run and sprint in third person; look from behind.",
    "look": "Dark trousers and greaves, no skin showing, nothing through the legs; the inventory still shows the Draugr boots' model.",
    "note": "Last test (3edd0b7): \"the back is clipping through my legs and I don't like that my legs are visible\".",
-   "since": "f88dc6b"
+   "since": "f88dc6b",
+   "old": "Replaced by \"The Spellsword's set: Skyrim's Elven armour\" (your pick)."
   },
   {
    "id": "ar_looks",
    "sys": "armour",
    "t": "Each set's own look",
    "st": "ready",
-   "what": "The Embers are motes rising all round you, from every side; the Sheen a flowing glow brightest at its edges. The Mantle as you approved it.",
+   "what": "The Embers are motes rising all round you, from every side; the Sheen a flowing glow brightest at its edges. The Mantle as you approved it. Dec 4 night: the Sheen was one strength at every tier and drenched armour, hair, face and weapon in blotchy noise - toned down (your pick) and now faint at Tier I, stronger at II, full from III.",
    "how": "Tester's Kit: each class's set at Tier I, then III, then Ascend (Legendary); look in third person.",
    "look": "Faint at Tier I, stronger each tier; the second look joining at Legendary; nothing blocking your view in first person.",
    "note": "Last test (3edd0b7): \"They don't look in game how they look in the preview\".",
-   "since": "f88dc6b"
+   "since": "f748ee8"
   },
   {
    "id": "ar_inv",
@@ -1096,11 +1097,11 @@
    "sys": "stability",
    "t": "Round 20 crash",
    "st": "ready",
-   "what": "The game fell 0.6 s after a Bonereaper kill raised a Frost Brute. The raise is fixed; Crash Logger is installed to catch anything else.",
+   "what": "The game fell 0.6 s after a Bonereaper kill raised a Frost Brute. The raise is fixed; Crash Logger is installed to catch anything else. Dec 4 night: it came back once at night 6 (a crumbled body deleted while the game still moved it - Crash Logger named the SIC \"Hunger\"); a body is now only let go once the game has dropped it. Night 20 played for 8 minutes after: no crash.",
    "how": "Play to round 20, heavy attacks on big crowds.",
    "look": "No crash. If one comes, Crash Logger writes a log I can read.",
    "note": "\"I crashed on round 20 when I did a heavy attack on a crowd using one of the tablet scythes\".",
-   "since": "3edd0b7"
+   "since": "1858a01"
   },
   {
    "id": "ld_menuwords",
@@ -3287,6 +3288,50 @@
    "look": "The Spellsword set alone - your own hair, no purple hood.",
    "note": "",
    "since": "0b39d47"
+  },
+  {
+   "id": "al_soulcircles",
+   "sys": "altars",
+   "t": "No square of blue circles over the altar",
+   "st": "ready",
+   "what": "Your note (Dec 4 night): \"weird blue circles in a square shape\" on the Echo Altar during the first trial. The souls' flames and the stone's \"taken\" ring were flipbooks showing their whole 4 x 4 sheet at once - all sixteen frames hung round the stone. They play one frame at a time now: white fireballs streaming into the stone.",
+   "how": "Slay the Undead at night: kill the dead in the altar's light.",
+   "look": "White fireballs with trailing flames flying into the stone; no grid of circles.",
+   "note": "",
+   "since": "3175cce"
+  },
+  {
+   "id": "al_ringdim",
+   "sys": "altars",
+   "t": "The altar's ring of light at half its brightness",
+   "st": "ready",
+   "what": "Your ask (Dec 4 night): \"make the ring of light around the altar dimmer or 50% translucent so it's easier to see\". Every part of the ring - band, runes, curtain, motes, the turning disc - at half its light (it is added light, so half as opaque too), for all three ring sizes.",
+   "how": "Take up any trial at night; look at the ring and through it.",
+   "look": "The ring softer, the ground and the dead through it easy to see.",
+   "note": "",
+   "since": "3175cce"
+  },
+  {
+   "id": "al_sealinn",
+   "sys": "altars",
+   "t": "Riverwood's inn seal out on the street",
+   "st": "ready",
+   "what": "Found in the test: the Priest's seal at the Sleeping Giant Inn stood inside the inn's roof corner, a beam through it. It stands out front by the inn's sign now.",
+   "how": "Break the Priest's Seals at Riverwood.",
+   "look": "The inn's seal clear of the building.",
+   "note": "",
+   "since": "719492b"
+  },
+  {
+   "id": "ui_laddericon",
+   "sys": "altars",
+   "t": "A spell ladder's icon in its spell's colour",
+   "st": "ready",
+   "what": "Found in the test: Cinder Storm - fire - wore the frost-blue icon of its ladder's first rung. The icon follows the spell you have on the ladder now.",
+   "how": "Destruction at Tier III: open the altar.",
+   "look": "Cinder Storm with a fire icon.",
+   "note": "",
+   "since": "1e13854"
   }
  ],
  "decisions": [],
@@ -4526,6 +4571,36 @@
   }
  ],
  "builds": [
+  {
+   "sha": "3175cce",
+   "when": "2026-12-04 20:36",
+   "what": "The altar's ring of light at half its brightness (his ask); the souls' and the stone's flipbooks one frame at a time"
+  },
+  {
+   "sha": "719492b",
+   "when": "2026-12-04 20:30",
+   "what": "Riverwood's seal at the Sleeping Giant Inn set out on the street in front (it stood inside the inn's roof corner, a beam through it)"
+  },
+  {
+   "sha": "1e13854",
+   "when": "2026-12-04 20:28",
+   "what": "Altar: a spell ladder's icon in the colour of the spell you have on it (Cinder Storm, fire, wore frost blue)"
+  },
+  {
+   "sha": "f748ee8",
+   "when": "2026-12-04 20:27",
+   "what": "Armour Sheen faint at Tier I, stronger at II, full from III (the test: one strength at every tier)"
+  },
+  {
+   "sha": "1858a01",
+   "when": "2026-12-04 19:49",
+   "what": "Round-20 crash: a crumbled body is only deleted once the game has dropped it"
+  },
+  {
+   "sha": "031718c",
+   "when": "2026-12-04 19:41",
+   "what": "Armour Sheen toned down (his pick): the flowing fill a third as strong, the rim brighter"
+  },
   {
    "sha": "78b31c9",
    "when": "2026-12-04 18:15",
@@ -23759,7 +23834,7 @@
   ],
   "now": "Nothing being made here: see Movesets from the best mods on the To-Do test list."
  },
- "checked": "78b31c9",
+ "checked": "3175cce",
  "tablooks": {
   "fushammer": [
    {
