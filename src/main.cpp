@@ -56,8 +56,11 @@ namespace
 		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(path.string(), true);
 		auto log = std::make_shared<spdlog::logger>("global", std::move(sink));
 		log->set_level(spdlog::level::info);
-		log->flush_on(spdlog::level::info);
+		// (Dec 4, the FPS pass: every info line was written through to the disk at once, on the game's own thread - dozens a second
+		// on a busy night) the log written out once a second, and at once for a warning, an error or a crash (Watchdog flushes too)
+		log->flush_on(spdlog::level::warn);
 		spdlog::set_default_logger(std::move(log));
+		spdlog::flush_every(std::chrono::seconds(1));
 		spdlog::set_pattern("[%H:%M:%S.%e] [%l] %v");
 	}
 
