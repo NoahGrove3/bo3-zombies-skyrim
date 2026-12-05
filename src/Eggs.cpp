@@ -327,6 +327,8 @@ namespace coa::Eggs
 			x ^= x >> 16, x *= 0x7feb352d, x ^= x >> 15, x *= 0x846ca68b, x ^= x >> 16;
 			return x;
 		}
+		int   g_setupTries = 0;    // (a step set out again while its ground isn't loaded yet)
+		float g_setupWait = 0;
 		void Setup(RE::PlayerCharacter* a_p, int e, int st, RE::TESObjectREFR* a_altar)
 		{
 			Clear();
@@ -355,8 +357,18 @@ namespace coa::Eggs
 						at = Walkable(a_p, c + RE::NiPoint3{ std::cos(ang) * r, std::sin(ang) * r, 0 }, 350.0f);
 						if (at && std::abs(at->z - c.z) > 600.0f) at.reset();  // (never up on a roof)
 					}
+					// (Dec 5, the Easter egg pass: come into Winterhold, the three spirit cats were set in a row by the altar - the ground
+					// round it not yet loaded) no ground found: the step is set out again in a moment, up to five times, before the altar
+					// stands in for it
+					if (!at && g_setupTries < 5) {
+						++g_setupTries;
+						Clear();
+						g_setupWait = 2.0f;
+						logger::info("eggs: {} step {} - no ground yet for its {} {}: set out again in 2 s", gen::kEggs[e].id, st + 1, s.name, i + 1);
+						return;
+					}
 					Mark m;
-					if (!at && Mech(e, st) != "flee") logger::warn("eggs: {} step {} - no walkable ground found for its {} {}: set by the altar instead", gen::kEggs[e].id, st + 1, s.name, i + 1);
+					if (!at) logger::warn("eggs: {} step {} - no walkable ground found for its {} {}: set by the altar instead", gen::kEggs[e].id, st + 1, s.name, i + 1);
 					m.at = at.value_or(c + RE::NiPoint3{ 200.0f * (i + 1), 0, 0 });
 					m.taken = s.type == gen::kEggTouch && i < prog;
 					const auto mech = Mech(e, st);
@@ -1512,7 +1524,12 @@ namespace coa::Eggs
 				Hud::Lore("THE ALTAR SPEAKS PLAINLY", std::string(gen::kEggs[e].steps[st].text), 9.0f);
 			}
 		}
-		if (g_live.egg != e || g_live.step != st) Setup(p, e, st, altar);
+		if (g_live.egg != e || g_live.step != st) {
+			if ((g_setupWait -= a_delta) > 0) return;
+			Setup(p, e, st, altar);
+			if (g_live.egg != e) return;   // (its ground not in yet: again shortly)
+			g_setupTries = 0;
+		}
 		TickStep(p, e, altar, a_delta);
 		{
 			std::scoped_lock l(Hud::Lock());
