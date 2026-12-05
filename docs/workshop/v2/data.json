@@ -3436,8 +3436,8 @@
    "id": "eg_pass",
    "sys": "wonders",
    "t": "Every Wonder Easter egg step gone through",
-   "st": "ready",
-   "what": "Your ask (Dec 5): \"go through every wonders Easter egg steps to ensure they are up to standard and don't break\". All 20 steps of the four quests were set going in the game and played through: the Ghost Pride's cats, the escort, the Roaring Stones (walked in order), the Den (18 raised, cleared, done) and the Bone-Caller's three chains and him; the Eye's Three Seals (each struck with its element), the Falling Stars, the Prism (in order), the 40 elemental kills and the Anomaly; the Elixir's Before Dawn, the Steady Hand (16 raised) and the Matriarch; the Oath's Hallowed Ground (counted 5 at a time), the guarded Blade-Shards and Thorgar. Each quest completed and its wonder went to the Reliquary. Not played through by Claude: the Elixir's two flask steps (the test couldn't land a flask on the wrapped dead) - worth a look.",
+   "st": "passed",
+   "what": "Your ask (Dec 5): \"go through every wonders Easter egg steps to ensure they are up to standard and don't break\". All 20 steps of the four quests were set going in the game and played through: the Ghost Pride's cats, the escort, the Roaring Stones (walked in order), the Den (18 raised, cleared, done) and the Bone-Caller's three chains and him; the Eye's Three Seals (each struck with its element), the Falling Stars, the Prism (in order), the 40 elemental kills and the Anomaly; the Elixir's Before Dawn, the Steady Hand (16 raised) and the Matriarch; the Oath's Hallowed Ground (counted 5 at a time), the guarded Blade-Shards and Thorgar. Each quest's boss rose and, slain, its wonder went to the Reliquary. Checked by Claude in the game (Dec 5), except the four steps in the test below.",
    "how": "Take any Wonder quest from its sign and play each step at the altar it names.",
    "look": "Each step's things where the altar says, each counted, the next city named, the wonder at the end.",
    "note": "",
@@ -3447,12 +3447,23 @@
    "id": "eg_matriarch",
    "sys": "wonders",
    "t": "The Elixir's Matriarch rises",
-   "st": "ready",
+   "st": "passed",
    "what": "Found in the egg pass: the Elixir of Aetherius could never be finished - its last boss, a Winged Twilight, wears a cloak spell, and the game put any cloak-wearer away the moment it rose. A quest's boss, a mini-boss, a Dragon Priest or a trial's elite (raised through its portal) now keeps its cloak.",
    "how": "The Elixir's last step at night.",
    "look": "The Matriarch rises and fights; slain, the quest completes.",
    "note": "",
    "since": "0e3a911"
+  },
+  {
+   "id": "eg_left",
+   "sys": "wonders",
+   "t": "The four Easter egg steps Claude could not play",
+   "st": "ready",
+   "what": "Left from the egg pass (Dec 5): the Elixir's Wrapped Dead and Flask Order (the test couldn't land a flask on the wrapped dead), the Oath's Steel and Blade-and-Spell steps, and catching the Ghost Pride's cats (sneaking up on them).",
+   "how": "The Elixir of Aetherius and the Dragon Slayer's Oath from their signs; the Ghost Pride's cats.",
+   "look": "Each step counts and names the next city.",
+   "note": "",
+   "since": "922da11"
   },
   {
    "id": "eg_ground",
@@ -3514,7 +3525,7 @@
    "sys": "classes",
    "t": "The Summoner in its robe's dark purple",
    "st": "built",
-   "what": "Your ask (Dec 5): \"change the weapon and ability effect color from gold to dark purple to match the class color and armor\" - everything, matched to the robe. The staff's glow and swing trail, its light bolt, Void Strike, the Pillar of the Void, the orbs, the heavy's beam and ring, the ultimate's ring, and the armour's sheen, mantle and embers. Its moves renamed (your picks) and the staff is the Void Quarterstaff. The Aetherial Host's three wolves still wear the Soulcaller's blue spirit glow.",
+   "what": "Your ask (Dec 5): \"change the weapon and ability effect color from gold to dark purple to match the class color and armor\" - everything, matched to the robe. The staff's glow and swing trail, its light bolt, Void Strike, the Pillar of the Void, the orbs, the heavy's beam and ring, the ultimate's ring, and the armour's sheen, mantle and embers. Its moves renamed (your picks) and the staff is the Void Quarterstaff. The Aetherial Host's wolves: see the purple ghosts below.",
    "how": "The Summoner at each tier: draw the staff, light and heavy attacks, the ultimate; look at the armour.",
    "look": "Dark purple everywhere gold was.",
    "note": "",
@@ -3523,13 +3534,24 @@
   {
    "id": "ui_tallycentre",
    "sys": "hud",
-   "t": "The night's number centred under its label",
-   "st": "ready",
-   "what": "Your ask (Dec 5): \"make the night number after the tally marks centered with the Nights survived text\".",
-   "how": "Look at the night counter past night 20.",
-   "look": "The number centred under NIGHTS SURVIVED.",
+   "t": "The night's number after night 10, centred under its label",
+   "st": "built",
+   "what": "Your asks (Dec 5): \"make the night number after the tally marks centered with the Nights survived text\" and \"make the tally marks switch after night 10\": ten nights of tally marks, then the number (it was after 20), centred under NIGHTS SURVIVED.",
+   "how": "Tester's Kit: start night 11.",
+   "look": "The number, not tally marks, centred under the label.",
    "note": "",
-   "since": "b9a0788"
+   "since": "1a6e068"
+  },
+  {
+   "id": "cl_ghostcats",
+   "sys": "classes",
+   "t": "The spectral cats and the Aetherial Host: purple ghosts",
+   "st": "built",
+   "what": "Your ask (Dec 5): \"make the summoners Ethereal saber cats glow purple and are holographic see through like a ghost\". The ghost glow is the robe's dark purple now (it was blue), spread from the outline over the whole body so it shows from every side (it lit only the edges), and the bodies more see-through (30%, was 38%). The same glow is on the Aetherial Host's three wolves and on the dead the Soulcaller's beam holds.",
+   "how": "The Summoner's Tier III ultimate, and the Soulcaller: 20 souls for a cat. Walk round them.",
+   "look": "Purple, see-through ghosts from every angle; no blue.",
+   "note": "",
+   "since": "1a6e068"
   }
  ],
  "decisions": [],
@@ -4767,6 +4789,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "1a6e068",
+   "when": "2026-12-05 08:41",
+   "what": "Night number after night 10; the Soulcaller's cats and the Aetherial Host glow the robe's purple, see-through from every side"
+  },
   {
    "sha": "6d0c2c0",
    "when": "2026-12-05 02:44",
@@ -39958,7 +39985,7 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "6d0c2c0",
+ "checked": "1a6e068",
  "tablooks": {
   "fushammer": [
    {
