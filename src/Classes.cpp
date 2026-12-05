@@ -4151,7 +4151,7 @@ namespace coa::Classes
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
 			{ "Radiant Quarterstaff", "The Summoner's own Ebony quarterstaff. Its moves wake as it is upgraded.",
 				{ "Tier I - Radiant Strike: each strike flares with sunlight that sears the dead and blinds them for a moment.", "Tier II - Pillar of Dawn: your heavy attack calls a pillar of sunlight down on the one ahead.",
-				  "Tier III - Radiant Orbit: three orbs of light circle you while the staff is drawn and strike the dead that come close." } },
+				  "Tier III - Radiant Orbit: three orbs of light circle you while the staff is drawn; one at a time they fly at the nearest of the dead and burst on it, each fading back in 5 s later." } },
 			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
 				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },

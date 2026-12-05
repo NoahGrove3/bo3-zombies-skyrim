@@ -2425,8 +2425,13 @@ namespace coa
 		}
 		// (Noah, the Summoner's Tier III: "three white light blades circle you and strike the dead that come near") blades of
 		// light turning round you at chest height; each in turn darts at the nearest of the dead in reach
-		struct HaloState { std::vector<Spellcraft::Fx> blades; std::string model; float scale = 1, period = 1.6f, t = 0, next = 0; int turn = 0; std::function<void(RE::Actor*)> strike; };
+		// (Noah, Dec 5: "the 3 gold circulating orbs ... should seek the nearest enemy in combat and visibly fly to them one at a time
+		// and regenerate after and fade in one by one after 5s") each orb in turn leaves the circle, flies to the nearest of the dead
+		// and bursts on it; spent, it comes back 5 s later, growing in out of a few motes of light - one at a time
+		struct HaloOrb { int st = 0; float t = 0, grow = 1.0f; RE::NiPoint3 at{}; RE::ActorHandle tgt; };   // st: 0 circling, 1 flying, 2 spent, 3 coming back
+		struct HaloState { std::vector<Spellcraft::Fx> blades; std::vector<HaloOrb> orbs; std::string model; float scale = 1, period = 1.6f, t = 0, next = 0, backGap = 0; int turn = 0; std::function<void(RE::Actor*)> strike; };
 		HaloState g_halo;
+		constexpr float kOrbRange = 1300.0f, kOrbSpeed = 1500.0f, kOrbBack = 5.0f, kOrbGrow = 0.6f;
 		void TickHalo(float a_delta)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -2437,32 +2442,79 @@ namespace coa
 			g_halo.t += a_delta;
 			const RE::NiPoint3 c = p->GetPosition() + RE::NiPoint3{ 0, 0, 95.0f };
 			const int n = static_cast<int>(g_halo.blades.size());
+			if (static_cast<int>(g_halo.orbs.size()) != n) g_halo.orbs.assign(n, {});
+			const auto parts = FxParts(g_halo.model);
+			const FxPart& hp = parts.front();
+			auto nearest = [&](const RE::NiPoint3& a_from) -> RE::Actor* {
+				RE::Actor* best = nullptr;
+				float      bd = kOrbRange;
+				for (auto* f : Foes(p->GetPosition(), kOrbRange)) if (const float d = f->GetPosition().GetDistance(a_from); d < bd) bd = d, best = f;
+				return best;
+			};
+			bool flying = false;
+			g_halo.backGap = std::max(0.0f, g_halo.backGap - a_delta);
 			for (int i = 0; i < n; ++i) {
 				auto& b = g_halo.blades[i];
-				// (the effects map: its stand-in's model, colour and size - blades of light, not steel)
-				const auto parts = FxParts(g_halo.model);
-				const FxPart& hp = parts.front();
+				auto& o = g_halo.orbs[i];
+				const float a = g_halo.t * 1.4f + 6.2832f * i / n;
+				const RE::NiPoint3 slot = c + RE::NiPoint3{ std::cos(a) * 85.0f, std::sin(a) * 85.0f, std::sin(g_halo.t * 2.0f + i) * 8.0f };
+				if (o.st == 2) {   // spent: back after 5 s, one at a time
+					if ((o.t -= a_delta) <= 0 && g_halo.backGap <= 0) {
+						o.st = 3, o.grow = 0, g_halo.backGap = kOrbGrow + 0.4f;
+						Motes(4, slot, 0.3f, 0.8f);
+					}
+					if (o.st == 2) { b.Detach(); continue; }
+				}
 				if (!b.obj) {
 					b = Spellcraft::Fx{ Spellcraft::LoadPath(hp.none || hp.blast >= 0 ? g_halo.model : hp.model) };
 					if (b.obj) TintTree(b.obj.get(), hp);
 				}
 				if (!b.obj) continue;
 				b.Attach(root->AsNode());
-				const float a = g_halo.t * 1.4f + 6.2832f * i / n;
-				const RE::NiPoint3 at = c + RE::NiPoint3{ std::cos(a) * 85.0f, std::sin(a) * 85.0f, std::sin(g_halo.t * 2.0f + i) * 8.0f };
-				// the blade upright-ish, its point leading round the circle
+				if (o.st == 3 && (o.grow += a_delta / kOrbGrow) >= 1.0f) o.grow = 1.0f, o.st = 0;
+				const float g = o.grow * o.grow * (3.0f - 2.0f * o.grow);   // (eased in)
+				if (o.st == 1) {   // on its way: it bends toward the one it hunts (another, if that one falls first)
+					auto t = o.tgt.get();
+					if (!t || t->IsDead() || t->IsDisabled()) {
+						if (auto* nx = nearest(o.at)) o.tgt = nx->GetHandle(), t = o.tgt.get();
+					}
+					if (!t || t->IsDead() || t->IsDisabled()) {   // nothing left to strike: back into the circle
+						const RE::NiPoint3 to = slot - o.at;
+						const float        l = to.Length();
+						if (l < 40.0f) o.st = 0;
+						else o.at += to * std::min(1.0f, kOrbSpeed * a_delta / l), flying = true;
+					} else {
+						const RE::NiPoint3 aim = FoeCentre(t.get());
+						const RE::NiPoint3 to = aim - o.at;
+						const float        l = to.Length();
+						if (l < 70.0f || l < kOrbSpeed * a_delta) {
+							if (g_halo.strike) g_halo.strike(t.get());
+							o.st = 2, o.t = kOrbBack;
+							b.Detach();
+							g_halo.next = 0.35f;   // (the next one leaves a moment later)
+							continue;
+						}
+						o.at += to * (kOrbSpeed * a_delta / l);
+						flying = true;
+					}
+					b.Place(o.at, Spellcraft::Facing(RE::NiPoint3{ 0, 0, 1 }) * hp.rot, g_halo.scale * hp.scale * 1.15f);
+					continue;
+				}
+				o.at = slot;
 				const RE::NiPoint3 tangent{ -std::sin(a), std::cos(a), 0.35f };
-				b.Place(at, Spellcraft::Facing(tangent) * hp.rot, g_halo.scale * hp.scale);
+				b.Place(slot, Spellcraft::Facing(tangent) * hp.rot, g_halo.scale * hp.scale * std::max(0.02f, g));
 			}
-			if ((g_halo.next -= a_delta) <= 0) {
-				RE::Actor* best = nullptr;
-				float bd = 650.0f;
-				for (auto* f : Foes(p->GetPosition(), 650.0f)) if (const float d = f->GetPosition().GetDistance(p->GetPosition()); d < bd) bd = d, best = f;
-				if (best && g_halo.strike) {
-					g_halo.strike(best);
-					g_halo.next = g_halo.period / static_cast<float>(n);
-					++g_halo.turn;
-				} else g_halo.next = 0.25f;
+			// one at a time: when none is out and the last has struck, the next circling one in turn goes for the nearest in reach
+			if (!g_halo.strike || flying || (g_halo.next -= a_delta) > 0) return;
+			g_halo.next = 0.2f;
+			auto* t = nearest(p->GetPosition());
+			if (!t) return;
+			for (int k = 0; k < n; ++k) {
+				auto& o = g_halo.orbs[(g_halo.turn + k) % n];
+				if (o.st != 0) continue;
+				o.st = 1, o.tgt = t->GetHandle();
+				g_halo.turn = (g_halo.turn + k + 1) % n;
+				break;
 			}
 		}
 		void  Slash(const SlashSpec& a_s)
@@ -2590,10 +2642,11 @@ namespace coa
 		}
 		void  Halo(int a_count, const std::string& a_model, float a_scale, float a_period, std::function<void(RE::Actor*)> a_strike)
 		{
-			if (a_count <= 0) { for (auto& b : g_halo.blades) b.Detach(); g_halo.blades.clear(); return; }
+			if (a_count <= 0) { for (auto& b : g_halo.blades) b.Detach(); g_halo.blades.clear(); g_halo.orbs.clear(); return; }
 			if (static_cast<int>(g_halo.blades.size()) == a_count && g_halo.model == a_model) { g_halo.strike = std::move(a_strike); g_halo.period = a_period; return; }
 			for (auto& b : g_halo.blades) b.Detach();
 			g_halo.blades.assign(a_count, {});
+			g_halo.orbs.assign(a_count, {});
 			g_halo.model = a_model, g_halo.scale = a_scale, g_halo.period = a_period, g_halo.strike = std::move(a_strike);
 		}
 		float g_wflameScale = 1.0f;
