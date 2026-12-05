@@ -6,7 +6,7 @@ writes
     MCM/Config/CurseOfAlduin/config.json     the pages (MCM Helper format)
     MCM/Config/CurseOfAlduin/settings.ini    the defaults (MCM Helper keeps the player's own in MCM/Settings/CurseOfAlduin.ini)
     Scripts/CurseOfAlduin_MCM.pex            the page's script: a bare MCM_ConfigBase (assets/mcm, made by tools/pexrename.py)
-    SKSE/Plugins/Experience/Actors/CurseOfAlduin.ini   the night's kinds give a quarter of the usual XP
+    SKSE/Plugins/Experience/Actors/CurseOfAlduin.ini   the night's kinds give no XP
 
 The game reads the same ini (src/Settings.cpp); the quest that registers the page is in the plugin (tools/gen_esp.py).
 Mods without a menu of their own (QuickLoot, Character Menu) get a page here; their files are written when the game
@@ -166,10 +166,12 @@ def main():
         if not lid.startswith('0x') or (r['plugin'], lid) in seen:
             continue
         seen.add((r['plugin'], lid))
-        by.setdefault(r['plugin'], []).append(f"; {r['label']} ({r['id']})\n{int(lid, 16):08X} = {max(1, XP_FULL.get(r['id'], 1))}")
+        # (Noah, Dec 5: "i want the night enemies to not drop any XP or skills experience" - his pick: both; levels come from the
+        # trials and freeing cities instead - src/Curse.cpp GiveLevelShare) every kind the night raises gives none
+        by.setdefault(r['plugin'], []).append(f"; {r['label']} ({r['id']})\n{int(lid, 16):08X} = 0")
     exp = OUT / 'SKSE' / 'Plugins' / 'Experience' / 'Actors'
     exp.mkdir(parents=True, exist_ok=True)
-    (exp / 'CurseOfAlduin.ini').write_text('; The Curse of Alduin: the night\'s kinds give a quarter of the usual XP (tools/mcm.py)\n' +
+    (exp / 'CurseOfAlduin.ini').write_text('; The Curse of Alduin: the night\'s kinds give no XP - levels come from the trials and freeing cities (tools/mcm.py)\n' +
                                            '\n'.join(f'[{p}]\n' + '\n'.join(v) + '\n' for p, v in by.items()))
     print('mcm: wrote', cfg, 'and', exp / 'CurseOfAlduin.ini')
 

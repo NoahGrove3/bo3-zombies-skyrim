@@ -1,6 +1,6 @@
 {
   "sheet": "curse",
-  "about": "The Curse of Alduin: lore, and the trials every city's Echo Altar sets before it wakes. (Noah, 2026-11-23: the trials remade to the story - the same four in every city, each with the city's own places) In order, all at night, shared by the party: restless (Slay the Undead: n of the risen slain in the altar's light, lightRadius, their souls rising past Alduin's mist), whisper (The Stone's Whisper - Felldir's Whisper once six altars are free: the altar speaks a riddle naming a place in the city (cities.whisper); find it at night and slay n of the risen there, within whisperRadius), echo (Hold the Light - Noah, 2026-11-24, in place of Repeat the Echo: at night, step into the altar's light and it closes in on the stone over the trial's seconds while the dead pour in; stand inside until it closes - outside, it slips back) and seals (Break the Priest's Seals: three dragon-script seals at city landmarks (cities.seals), each guarded by an elite; kill the guard, then strike the seal; the last calls the city's Dragon Priest out at once). Slaying the Dragon Priest frees the city and ends the night. Each trial's n is given per Skyrim difficulty, Novice to Legendary (iDifficulty 0-5). Progress lives in one global per city (5000000 + doneBits*100000 + active*10000 + progress, 9000000 = freed; a value from the old trials, under 5000000, starts the city fresh), saved with the game. Positions are x, y, z in the city's worldspace (the station's): the spot just outside each building's door, from Skyrim.esm. {city} is filled per city, {n} with the trial's count. A freed city is a sanctuary: no undead rise within zoneRadius of its station or in its own location.",
+  "about": "The Curse of Alduin: lore, and the trials every city's Echo Altar sets before it wakes. (Noah, 2026-11-23: the trials remade to the story - the same four in every city, each with the city's own places) In order, all at night, shared by the party: restless (Slay the Undead: n of the risen slain in the altar's light, lightRadius, their souls rising past Alduin's mist), whisper (The Stone's Whisper - Felldir's Whisper once six altars are free: the altar speaks a riddle naming a place in the city (cities.whisper); find it at night and slay n of the risen there, within whisperRadius), echo (Hold the Light - Noah, 2026-11-24, in place of Repeat the Echo: at night, step into the altar's light and it closes in on the stone over the trial's seconds while the dead pour in; stand inside until it closes - outside, it slips back) and seals (Break the Priest's Seals: three dragon-script seals at city landmarks (cities.seals), each guarded by an elite; kill the guard, then strike the seal; the last calls the city's Dragon Priest out at once). Slaying the Dragon Priest frees the city and ends the night. Each trial's n is given per Skyrim difficulty, Novice to Legendary (iDifficulty 0-5). Progress lives in one global per city (5000000 + doneBits*100000 + active*10000 + progress, 9000000 = freed; a value from the old trials, under 5000000, starts the city fresh), saved with the game. Positions are x, y, z in the city's worldspace (the station's): (Noah, Dec 5: \"place them in more convenient places for combat instead of right in front of a door or porch\") open flat ground near each named place, found in the game (dev openspot), away from doors, porches and roofs. {city} is filled per city, {n} with the trial's count. A freed city is a sanctuary: no undead rise within zoneRadius of its station or in its own location.",
   "prologueTitle": "THE CURSE OF ALDUIN",
   "prologue": "Helgen burned, and you lived. Alduin did not stay to finish what he started: he flew north over the smoke, and as he went he shouted three words into the earth - SLEN TIID VO, Flesh, Time, Undo. It is the shout he uses to raise his dragons from their burial mounds, but this time it fell on every grave in Skyrim, and every barrow answered. His shout hangs like a mist over every road the dead walk - to Shor's hall and every other - and now the dead of Skyrim cannot pass: the mist turns them back, and when the sun goes down Alduin's voice throws them down to Skyrim again in beams of red light. The Dragon Priests who swore themselves to Alduin in the Merethic Era remember their oaths and wake with them. Only the Echo Altars the ancient Tongues raised in every hold can still his voice, and they have gone dark. Wake them, city by city, and their dead will sleep again.",
   "liftedBanner": "THE ECHO ALTAR OF {CITY} AWAKENS",
@@ -16,28 +16,28 @@
       "whisper": {
         "place": "Alvor's forge",
         "riddle": "Where the hammer wakes the anvil every morning and the river hears it ring, the valley's dead are gathering. Go to the smith's fire.",
-        "x": 21406,
-        "y": -44778,
-        "z": -82
+        "x": 21311,
+        "y": -45497,
+        "z": -148
       },
       "seals": [
         {
           "place": "the Sleeping Giant Inn",
-          "x": 22800,
-          "y": -44330,
-          "z": -8
+          "x": 22340,
+          "y": -44790,
+          "z": -140
         },
         {
           "place": "the Riverwood Trader",
-          "x": 21954,
-          "y": -45644,
-          "z": 105
+          "x": 22669,
+          "y": -46576,
+          "z": -32
         },
         {
           "place": "the mill",
           "x": 23509,
-          "y": -47197,
-          "z": -5
+          "y": -45947,
+          "z": -11
         }
       ]
     },
@@ -48,16 +48,16 @@
       "whisper": {
         "place": "the Hall of the Dead",
         "riddle": "Below the Jarl's hall, where Arkay's priest lays the city's dead in beds of stone, the beds are empty. Go where Whiterun buries its own.",
-        "x": 22752,
-        "y": -2016,
-        "z": -3008
+        "x": 22127,
+        "y": -3099,
+        "z": -3069
       },
       "seals": [
         {
           "place": "Jorrvaskr",
-          "x": 27392,
-          "y": -4202,
-          "z": -2569
+          "x": 26992,
+          "y": -4895,
+          "z": -2582
         },
         {
           "place": "the Temple of Kynareth",
@@ -67,9 +67,9 @@
         },
         {
           "place": "the Bannered Mare",
-          "x": 25670,
-          "y": -7633,
-          "z": -3237
+          "x": 24897,
+          "y": -7426,
+          "z": -3392
         }
       ]
     },
@@ -80,27 +80,27 @@
       "whisper": {
         "place": "the Bards College",
         "riddle": "Where Solitude teaches its young to sing of the dead, the dead have come to listen. Go where the songs are learned.",
-        "x": -54480,
-        "y": 104736,
-        "z": -8608
+        "x": -54936,
+        "y": 105086,
+        "z": -8704
       },
       "seals": [
         {
           "place": "Castle Dour",
-          "x": -62806,
-          "y": 108069,
-          "z": -7200
+          "x": -62406,
+          "y": 108762,
+          "z": -7128
         },
         {
           "place": "the Temple of the Divines",
-          "x": -58718,
-          "y": 110639,
+          "x": -59178,
+          "y": 110179,
           "z": -7936
         },
         {
           "place": "the Blue Palace",
-          "x": -50608,
-          "y": 99960,
+          "x": -51416,
+          "y": 100295,
           "z": -8608
         }
       ]
@@ -112,22 +112,22 @@
       "whisper": {
         "place": "Candlehearth Hall",
         "riddle": "There is a candle in this city that has burned since its first stone was laid, and never once gone out. The dead are drawn to it like moths. Find the hearth that never goes cold.",
-        "x": 134591,
-        "y": 37193,
-        "z": -12111
+        "x": 134744,
+        "y": 38358,
+        "z": -12116
       },
       "seals": [
         {
           "place": "the Palace of the Kings",
-          "x": 134716,
-          "y": 42717,
-          "z": -11867
+          "x": 134884,
+          "y": 42089,
+          "z": -11875
         },
         {
           "place": "the Hall of the Dead",
-          "x": 131492,
-          "y": 38362,
-          "z": -12608
+          "x": 131032,
+          "y": 37902,
+          "z": -12461
         },
         {
           "place": "the Grey Quarter",
@@ -151,9 +151,9 @@
       "seals": [
         {
           "place": "Understone Keep",
-          "x": -179040,
+          "x": -178090,
           "y": 3308,
-          "z": -2176
+          "z": -2228
         },
         {
           "place": "the Hall of the Dead",
@@ -163,9 +163,9 @@
         },
         {
           "place": "the Silver-Blood Inn",
-          "x": -174538,
-          "y": 4971,
-          "z": -3306
+          "x": -174815,
+          "y": 5641,
+          "z": -3340
         }
       ]
     },
@@ -183,21 +183,21 @@
       "seals": [
         {
           "place": "Mistveil Keep",
-          "x": 173396,
-          "y": -100216,
-          "z": 11496
+          "x": 173720,
+          "y": -101423,
+          "z": 11367
         },
         {
           "place": "the Temple of Mara",
-          "x": 176323,
-          "y": -97022,
+          "x": 176744,
+          "y": -96967,
           "z": 11392
         },
         {
           "place": "the Bee and Barb",
-          "x": 172928,
-          "y": -96100,
-          "z": 11140
+          "x": 173263,
+          "y": -96908,
+          "z": 11278
         }
       ]
     },
@@ -208,28 +208,28 @@
       "whisper": {
         "place": "the graveyard",
         "riddle": "More dead than living lie in this town's earth, and tonight they are restless in their rows. Go where Falkreath counts its dead.",
-        "x": -34558,
-        "y": -84351,
-        "z": -3448
+        "x": -34692,
+        "y": -85367,
+        "z": -3465
       },
       "seals": [
         {
           "place": "the Jarl's Longhouse",
-          "x": -29466,
-          "y": -87603,
-          "z": -2960
+          "x": -28403,
+          "y": -87888,
+          "z": -3033
         },
         {
           "place": "Dead Man's Drink",
-          "x": -32175,
-          "y": -87653,
-          "z": -3099
+          "x": -31257,
+          "y": -87407,
+          "z": -3132
         },
         {
           "place": "Dengeir's Hall",
-          "x": -30503,
-          "y": -85227,
-          "z": -3108
+          "x": -30389,
+          "y": -86095,
+          "z": -3117
         }
       ]
     },
@@ -240,28 +240,28 @@
       "whisper": {
         "place": "the Thaumaturgist's Hut",
         "riddle": "In a crooked hut at the marsh's edge, roots and mushrooms steep in the dark, and the drowned of the swamp come to drink. Find the brewer's door.",
-        "x": -37996,
-        "y": 64969,
-        "z": -13681
+        "x": -39082,
+        "y": 65419,
+        "z": -13937
       },
       "seals": [
         {
           "place": "Highmoon Hall",
-          "x": -38660,
-          "y": 63424,
-          "z": -13786
+          "x": -38260,
+          "y": 62731,
+          "z": -13914
         },
         {
           "place": "the Moorside Inn",
-          "x": -40054,
-          "y": 65484,
-          "z": -13802
+          "x": -40922,
+          "y": 65598,
+          "z": -13920
         },
         {
           "place": "Falion's House",
-          "x": -35451,
-          "y": 65876,
-          "z": -13913
+          "x": -36014,
+          "y": 65551,
+          "z": -14065
         }
       ]
     },
@@ -272,28 +272,28 @@
       "whisper": {
         "place": "the Quicksilver Mine",
         "riddle": "Where men cut a metal that runs like water out of the cold hill, the dead have dug their way up. Go to the mouth of the mine.",
-        "x": 27359,
-        "y": 105202,
-        "z": -13795
+        "x": 27800,
+        "y": 105777,
+        "z": -13804
       },
       "seals": [
         {
           "place": "the White Hall",
-          "x": 32883,
-          "y": 102685,
-          "z": -13187
+          "x": 32168,
+          "y": 103617,
+          "z": -13309
         },
         {
           "place": "the Windpeak Inn",
-          "x": 29359,
+          "x": 28259,
           "y": 102088,
-          "z": -13209
+          "z": -13284
         },
         {
           "place": "Rustleif's forge",
-          "x": 29742,
-          "y": 104129,
-          "z": -13771
+          "x": 30134,
+          "y": 105076,
+          "z": -13955
         }
       ]
     },
@@ -304,16 +304,16 @@
       "whisper": {
         "place": "the Frozen Hearth",
         "riddle": "The rest of this town turns mages from its door. One fire still burns for them, and tonight the dead have found it. Go to the hearth that welcomes the College.",
-        "x": 110268,
-        "y": 101613,
-        "z": -8955
+        "x": 109400,
+        "y": 101727,
+        "z": -9021
       },
       "seals": [
         {
           "place": "the Jarl's Longhouse",
-          "x": 109763,
-          "y": 101024,
-          "z": -8950
+          "x": 110213,
+          "y": 99938,
+          "z": -9004
         },
         {
           "place": "Ranmir's house",
@@ -323,9 +323,9 @@
         },
         {
           "place": "the north road houses",
-          "x": 108755,
-          "y": 104026,
-          "z": -8997
+          "x": 109425,
+          "y": 104303,
+          "z": -9020
         }
       ]
     }

@@ -375,6 +375,21 @@ namespace coa
 			}
 		}
 
+		// (Noah, Dec 5: "i want the night enemies to not drop any XP or skills experience" - his picks: levels from the trials and freeing
+		// cities, "About 2 levels a city", split "Even") each of a city's four trials and its freeing gives two fifths of the level you are on:
+		// five steps, two levels a city. Handed to Experience (its own AddExperience), so its meter and level-up follow as for any XP.
+		void GiveLevelShare(const char* a_why)
+		{
+			auto* pl = RE::PlayerCharacter::GetSingleton();
+			auto* sk = pl ? pl->GetInfoRuntimeData().skills : nullptr;
+			const float need = sk && sk->data && sk->data->levelThreshold > 1.0f ? sk->data->levelThreshold : 100.0f;
+			const auto  pts = static_cast<std::int32_t>(std::max(1L, std::lround(need * 0.4f)));
+			auto*       vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+			RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
+			if (vm) vm->DispatchStaticCall("Experience", "AddExperience", RE::MakeFunctionArguments(static_cast<std::int32_t>(pts), true), none);
+			logger::info("curse: +{} XP for {} (two fifths of the {:.0f} this level needs)", pts, a_why, need);
+		}
+
 		void Lift(RE::PlayerCharacter* a_player, int a_town)
 		{
 			Put(a_town, St{ true });
@@ -393,6 +408,7 @@ namespace coa
 			auto* shrine = Shops::Placed(a_town, 0);
 			Director::LiftWave(shrine ? shrine->GetPosition() : a_player->GetPosition());
 			Points::Add(5000);
+			GiveLevelShare("freeing a city");
 			logger::info("curse: {} is freed", gen::kTowns[a_town]);
 			bool all = true;
 			for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) {
@@ -432,6 +448,7 @@ namespace coa
 			ClearRun();
 			Forms::Play(gen::Sound::sx_trial_done);   // (his Sounds tab: a trial completed)
 			Points::Add(1000);   // (Noah, Dec 3: "make the echo alter trials give 1k cursed essence when completed")
+			GiveLevelShare("a trial");
 			if (next < kTrialCount) {
 				Hud::QuestBanner(Upper(std::string(Title(tr))) + " - COMPLETE   next: " + Upper(std::string(Title(next))), 6.0f);
 				if (next == gen::kTrial_whisper && Get(a_town).Trial() == gen::kTrial_whisper) SayRiddle(a_town);
@@ -1639,6 +1656,7 @@ namespace coa
 					Forms::Play(gen::Sound::quest_step);
 					Hud::QuestBanner(Upper(std::string(Title(i))) + " - COMPLETE (your party)", 5.0f);
 					Points::Add(500 * after.Count());
+					GiveLevelShare("a trial (your party)");
 					Stats::Note(Stats::kTrial);
 					logger::info("curse: {} trial {} done by the party", gen::kTowns[a_town], gen::kTrials[i].id);
 				}
@@ -1656,6 +1674,7 @@ namespace coa
 				}
 				Note(text, 10.0f);
 				Points::Add(5000);
+				GiveLevelShare("freeing a city (your party)");
 				Party::CityFreed(a_town);
 				if (!Net::IsClient()) {  // the host's nights: the light runs out over the fallen (the night goes on to its last wave)
 					if (auto* pl = RE::PlayerCharacter::GetSingleton()) {

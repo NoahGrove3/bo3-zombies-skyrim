@@ -222,7 +222,14 @@ namespace coa
 			{
 				bool ours = NowMs() - g_ourFoeAt.load() < 1500;
 				if (!ours && a_this) if (auto t = a_this->GetActorRuntimeData().currentCombatTarget.get(); t && OurEnemy(t.get())) ours = true;
-				func(a_this, a_av, ours ? a_points * 0.25f : a_points, a_arg3);
+				// (Noah, Dec 5: "i want the night enemies to not drop any XP or skills experience" - his pick: both) no skill rises from
+				// fighting the dead: striking them, being struck, or anything used while a night is under way
+				if (!ours && Director::DevNightUp()) ours = true;
+				if (ours) {
+					if (static int told = 0; told++ < 6) logger::info("skills: {:.1f} toward skill {} held back (the dead give none)", a_points, static_cast<int>(a_av));
+					return;
+				}
+				func(a_this, a_av, a_points, a_arg3);
 			}
 			static inline REL::Relocation<decltype(thunk)> func;
 		};
@@ -1185,6 +1192,10 @@ namespace coa
 							}
 						});
 					}
+				}
+				// (struck by one of ours: the armour and block skills don't rise from it either)
+				if (a_event && player && a_event->target.get() == player) {
+					if (auto c = a_event->cause; c) if (auto* ca = c->As<RE::Actor>(); ca && OurEnemy(ca)) g_ourFoeAt = NowMs();
 				}
 				if (a_event && player && a_event->cause.get() == player && a_event->target && a_event->target.get() != player) {
 					if (auto* t = a_event->target->As<RE::Actor>(); t && OurEnemy(t)) g_ourFoeAt = NowMs();

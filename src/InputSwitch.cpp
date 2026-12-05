@@ -19,6 +19,12 @@ namespace coa::InputSwitch
 		// menu opening sets the cursor, which Skyrim reports as a mouse move; the controller was then switched off and its buttons
 		// ignored for the three quiet seconds) a menu opening or closing: the mouse's moves for a moment after are the game's, not his
 		std::atomic<std::chrono::steady_clock::time_point> g_menuMoved{ std::chrono::steady_clock::time_point{} };
+		// (Noah, Dec 5: "Have you found out why keyboard and mouse won't swap with controller? When I use controller it doesn't work and
+		// vice versa" - his log, 13:43, 13:49, 13:55: the left trigger squeezed, and 10-50 ms later "the mouse moved" - the game (or a
+		// mod on the trigger) sets the cursor as it squeezes, Skyrim reports that as a mouse move, the game went over to keyboard and
+		// mouse and his controller was shut out for three seconds) the controller last in use: while it is, a few counts of "mouse"
+		// are the game's own, not a hand on the mouse
+		std::atomic<std::chrono::steady_clock::time_point> g_padUsed{ std::chrono::steady_clock::time_point{} };
 
 		template <int N>
 		struct PadEnabled
@@ -83,7 +89,8 @@ namespace coa::InputSwitch
 		static float acc = 0.0f;
 		const auto   now = std::chrono::steady_clock::now();
 		// (a menu just opened or closed - its cursor set - or one jump across the screen at once: the game's, not a hand on the mouse)
-		if (now - g_menuMoved.load() < std::chrono::milliseconds(700) || std::abs(a_dx) + std::abs(a_dy) > 400) {
+		if (now - g_menuMoved.load() < std::chrono::milliseconds(700) || std::abs(a_dx) + std::abs(a_dy) > 400 ||
+			(!g_kbm.load() && now - g_padUsed.load() < std::chrono::milliseconds(1200))) {
 			acc = 0.0f;
 			return;
 		}
@@ -126,7 +133,8 @@ namespace coa::InputSwitch
 			// were used nothing from it counts; after that only a real press does - a face, shoulder, Start or Back button or a
 			// trigger held a moment (not the d-pad, which a touchpad or a knock sends), or a stick pushed far and held, and only a
 			// stick that rests near its middle (one resting off-centre, drifting or driven by motion, is ignored)
-			const bool            quiet = tnow - g_lastKbm.load() < std::chrono::milliseconds(3000);
+			// (Dec 5: three seconds shut his controller out after every stray "mouse" - now one)
+			const bool            quiet = tnow - g_lastKbm.load() < std::chrono::milliseconds(1000);
 			for (DWORD i = 0; i < 4; ++i) {
 				XINPUT_STATE st{};
 				if (g_getState(i, &st) != ERROR_SUCCESS) { have[i] = false; continue; }
@@ -135,6 +143,18 @@ namespace coa::InputSwitch
 				// often before this sees the menu: any new press holds the mouse's moves off a moment too)
 				static WORD prevButtons[4]{};
 				if ((g.wButtons & ~prevButtons[i]) != 0) g_menuMoved = std::chrono::steady_clock::now();
+				// (the controller in use: a button or the d-pad changing, a trigger moving, a stick moving)
+				static XINPUT_GAMEPAD prev[4]{};
+				{
+					const auto& q = prev[i];
+					const auto  apart = [](SHORT a, SHORT b) { return std::abs(static_cast<int>(a) - static_cast<int>(b)) > 6000; };
+					if (g.wButtons != q.wButtons || std::abs(g.bLeftTrigger - q.bLeftTrigger) > 40 || std::abs(g.bRightTrigger - q.bRightTrigger) > 40 ||
+						apart(g.sThumbLX, q.sThumbLX) || apart(g.sThumbLY, q.sThumbLY) || apart(g.sThumbRX, q.sThumbRX) || apart(g.sThumbRY, q.sThumbRY) ||
+						g.bLeftTrigger > 60 || g.bRightTrigger > 60) {
+						g_padUsed = tnow;
+					}
+					prev[i] = g;
+				}
 				prevButtons[i] = g.wButtons;
 				// (Noah, Dec 5: "when I hold left trigger on the controller the mouse cursor pops up") the left trigger's squeeze and the
 				// mode then, in the log, to see what follows it
@@ -148,7 +168,8 @@ namespace coa::InputSwitch
 				const auto& r = rest[i];
 				const auto pushed = [](SHORT a, SHORT b) { return std::abs(static_cast<int>(b)) < 8000 && std::abs(static_cast<int>(a)) > 23000 && std::abs(static_cast<int>(a) - static_cast<int>(b)) > 16000; };
 				constexpr WORD kDpad = XINPUT_GAMEPAD_DPAD_UP | XINPUT_GAMEPAD_DPAD_DOWN | XINPUT_GAMEPAD_DPAD_LEFT | XINPUT_GAMEPAD_DPAD_RIGHT;
-				const bool pressed = ((g.wButtons & ~r.wButtons) & ~kDpad) != 0 || g.bLeftTrigger > r.bLeftTrigger + 160 || g.bRightTrigger > r.bRightTrigger + 160;
+				// (Dec 5: the d-pad counts too once the quiet second is over - he moves through the menus with it; a knock is shorter than three reads)
+				const bool pressed = (g.wButtons & ~r.wButtons) != 0 || g.bLeftTrigger > r.bLeftTrigger + 160 || g.bRightTrigger > r.bRightTrigger + 160;
 				const bool moved = pushed(g.sThumbLX, r.sThumbLX) || pushed(g.sThumbLY, r.sThumbLY) || pushed(g.sThumbRX, r.sThumbRX) || pushed(g.sThumbRY, r.sThumbRY);
 				pressedFor[i] = pressed ? pressedFor[i] + 1 : 0;
 				held[i] = moved ? held[i] + dt : 0.0f;
