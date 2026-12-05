@@ -605,7 +605,7 @@ CLASSES = [
                 dict(key='cls_falmer_alch', name='Falmer scythe', src='Built from Skyrim\'s Falmer axe and longsword (ours)'),
                 dict(key='cls_dwarven_alch', name='Dwarven scythe', src='Built from Skyrim\'s Dwarven battleaxe and greatsword (ours)'),
                 dict(key='cls_dragonpriest_alch', name='Dragon Priest scythe', src='Built from a Dragon Priest staff and dagger (ours)')]),
-    dict(id='summoner', lk='radiant', name='Summoner', weapon='Radiant Quarterstaff', now='Steel, Ebony, Daedric, Dragonbone by tier (Animated Armoury)',
+    dict(id='summoner', lk='radiant', name='Summoner', weapon='Void Quarterstaff', now='Steel, Ebony, Daedric, Dragonbone by tier (Animated Armoury)',
          cands=[dict(key='cls_steelstaff_radiant', name='Steel quarterstaff', src='Animated Armoury - to be rebuilt from Skyrim\'s meshes'),
                 dict(key='cls_ebonystaff_radiant', name='Ebony quarterstaff', src='Animated Armoury - to be rebuilt from Skyrim\'s meshes'),
                 dict(key='cls_daedricstaff_radiant', name='Daedric quarterstaff', src='Animated Armoury - to be rebuilt from Skyrim\'s meshes'),
@@ -852,17 +852,17 @@ CLASS_MOVES = {
     ]),
     'summoner': dict(el='holy', why='The Summoner fights beside what it calls: marks for its servants, light from the sky, spirits on command.', moves=[
         ('light', 'Light attack', [
-            ('radiant', 'Radiant Strike', 'Each strike flares with sunlight that sears the dead and blinds them for a moment.', [A('swing', .2), FX(.32, 'impact', 'core', 't0', .9), R(.34, 't0', 'burn'), R(.5, 't0', 'lost')]),
+            ('radiant', 'Void Strike', 'Each strike flares with void-light that sears the dead and blinds them for a moment.', [A('swing', .2), FX(.32, 'impact', 'core', 't0', .9), R(.34, 't0', 'burn'), R(.5, 't0', 'lost')]),
             ('lash', 'Spirit Lash', 'Each strike sends a small spirit off the staff that seeks out another of the dead.', [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6), R(.34, 't0'), BOLT(.45, 't1', .6, True, SMALL(), 't0', .6, 'spirit'), R(1.05, 't1', 'lost')]),
             ('command', 'Command', 'Each strike marks the dead: your summons go for the marked first, and hit them harder.', [A('swing', .2), FX(.32, 'impact', 'core', 't0', .6), dict(k='mark', t=.35, at='t0', d=1.8), dict(k='ghost', t=.6, d=1.6, at=[90, 120], face='t0', swings=[.6, 1.0]), R(1.2, 't0', 'die')])]),
         ('heavy', 'Heavy attack', [
-            ('dawn', 'Pillar of Dawn', 'Both heads driven down: a pillar of sunlight pours onto the spot (your kit pick).', [A('slam', .2), FX(.42, 'above', 'pillar', 't0', 1), R(.6, 'near:300@t0', 'burn'), R(1.6, 't0', 'die')]),
+            ('dawn', 'Pillar of the Void', 'Both heads driven down: a pillar of void-light pours onto the spot (your kit pick).', [A('slam', .2), FX(.42, 'above', 'pillar', 't0', 1), R(.6, 'near:300@t0', 'burn'), R(1.6, 't0', 'die')]),
             ('pack', 'Call the Pack', 'The slam calls two spectral wolves out of the light to hunt for 8 s.', [A('slam', .2), FX(.42, 'burst', 'nova', 'me', .8), dict(k='ghost', t=.55, d=1.9, at=[-60, 40], face='t0', swings=[.5, 1.1], el='spirit'), dict(k='ghost', t=.7, d=1.8, at=[-80, -90], face='t4', swings=[.6, 1.2], el='spirit'), R(1.2, 't0', 'die'), R(1.4, 't4', 'die')]),
             ('consecrate', 'Consecrate', 'A circle of runes where your summons heal and the dead burn.', [A('slam', .2), FX(.42, 'ground', 'rune', 'front', 1.1), R(.7, 'near:330@front', 'burn')])]),
         ('special', 'Special', [
             ('bond', 'Soul Bond', 'Every 15 kills, your summons blaze with light: half again as strong for 10 s.', [A('cast', .2), FX(.4, 'burst', 'big', 'me', .7), dict(k='ghost', t=.5, d=1.8, at=[40, 140], face='t0', swings=[.5, .9, 1.3]), R(1.0, 't0', 'die')]),
             ('ancestor', 'Ancestor\'s Guard', 'Every 20 kills, a spectral Nord warrior rises from the light and fights beside you for 12 s.', [A('cast', .2), FX(.3, 'above', 'pillar', [-60, 70], .7), dict(k='ghost', t=.6, d=2.4, at=[-60, 70], face='t0', swings=[.9, 1.5, 2.0]), FX(1.55, 'impact', 'core', 't0', .8), R(1.55, 't0', 'die'), R(2.05, 't4', 'stagger')]),
-            ('orbit', 'Radiant Orbit', 'Three orbs of light circle you and strike the dead that come close.', [dict(k='orbit', t=.1, d=2.4, n=3), BOLT(.8, 't4', .3, False, SMALL(), 'me', .5), R(1.1, 't4', 'burn'), BOLT(1.5, 't0', .35, False, SMALL(), 'me', .5), R(1.85, 't0', 'burn')])]),
+            ('orbit', 'Void Orbit', 'Three orbs of void-light circle you; one at a time they fly at the nearest of the dead and burst, each back 5 s later.', [dict(k='orbit', t=.1, d=2.4, n=3), BOLT(.8, 't4', .3, False, SMALL(), 'me', .5), R(1.1, 't4', 'burn'), BOLT(1.5, 't0', .35, False, SMALL(), 'me', .5), R(1.85, 't0', 'burn')])]),
     ]),
     'destruction': dict(el='arcane', why='The Battle-mage is the caster: a tap fires (0.5 s between shots), a hold channels a beam that costs magicka, and power builds the longer you keep it up.', moves=[
         ('light', 'Tap: the bolt (0.5 s between shots)', [
@@ -2777,7 +2777,50 @@ F('pt_logflush', 'stability', 'The FPS pass', 'ready', 'Your ask: "fully optimiz
 INSTALLED = {'sha': NB50, 'date': '2026-12-04', 'label': 'Every city tested; the crosshair (SmoothCam\'s) and the Voice of the Mountain\'s stone head fixed; hound nights, Solitude\'s streets, seals with no room; the altar stone and Tablet solid',
              'extra': 'The DLL and .asi from 094ce9a, the Voice of the Mountain\'s model and stone textures, the altar\'s heart stone and the Tablet with collision (old ones in Data\\_to_delete\\before_8020dd7, before_2de8c79, before_dac056c, before_094ce9a).'}
 
-KNOCK_ANSWER = None   # (Noah, Dec 5: which enemy knocks him down over and over, and which makes the wind blasts - filled from the game's tracer)
+# ---- Dec 5, after midnight: the Wonder Easter eggs gone through, the nights' lineup, the hound nights, your knockdown and wind-blast
+# picks, the Summoner in dark purple (build NB51)
+NB51 = '922da11'
+SYSTEMS_CHECKED = '6d0c2c0'   # (after NB51: the staff's palette made darker - its texture already on his PC)
+F('eg_pass', 'wonders', 'Every Wonder Easter egg step gone through', 'ready', 'Your ask (Dec 5): "go through every wonders Easter egg steps to ensure they are up to standard and don\'t break". All 20 steps of the four quests were set going in the game and played through: the Ghost Pride\'s cats, the escort, the Roaring Stones (walked in order), the Den (18 raised, cleared, done) and the Bone-Caller\'s three chains and him; the Eye\'s Three Seals (each struck with its element), the Falling Stars, the Prism (in order), the 40 elemental kills and the Anomaly; the Elixir\'s Before Dawn, the Steady Hand (16 raised) and the Matriarch; the Oath\'s Hallowed Ground (counted 5 at a time), the guarded Blade-Shards and Thorgar. Each quest completed and its wonder went to the Reliquary. Not played through by Claude: the Elixir\'s two flask steps (the test couldn\'t land a flask on the wrapped dead) - worth a look.',
+  how='Take any Wonder quest from its sign and play each step at the altar it names.', look='Each step\'s things where the altar says, each counted, the next city named, the wonder at the end.', since='922da11')
+F('eg_matriarch', 'wonders', 'The Elixir\'s Matriarch rises', 'ready', 'Found in the egg pass: the Elixir of Aetherius could never be finished - its last boss, a Winged Twilight, wears a cloak spell, and the game put any cloak-wearer away the moment it rose. A quest\'s boss, a mini-boss, a Dragon Priest or a trial\'s elite (raised through its portal) now keeps its cloak.',
+  how='The Elixir\'s last step at night.', look='The Matriarch rises and fights; slain, the quest completes.', since='0e3a911')
+F('eg_ground', 'wonders', 'Egg steps wait for the city to load', 'ready', 'Found in the egg pass: arriving in Winterhold, a step set out before the ground round the altar had loaded - the spirit cats and the roaring stones stood in a row by the altar, the Hallowed Ground on the altar itself. A step with no ground yet is set out again every 2 s (five tries) before the altar stands in.',
+  how='Arrive at a step\'s city (fast travel straight in).', look='Its marks spread round the altar, not in a line beside it.', since='d6ec42e')
+F('eg_den', 'wonders', 'A held altar never cleared by nobody', 'ready', 'Found in the egg pass: the Den and the Steady Hand count as won when every one of their dead is down - on a crowded night none could rise, and the empty den was won at once. It tries again in 4 s now. Also: "An ember seal" (it said "A ember"), and the Ghost Pride\'s lone spirit no longer searches twelve times a frame by Dawnstar\'s sea.',
+  how='The Den on a crowded night.', look='Its dead rise and must be beaten.', since='0bff71d')
+U('nt_houndnight', t='Hound nights: Death Hounds every 5th night', st='ready', since='005fd2f', what='Your picks (Dec 5): hound nights are Dawnguard\'s Death Hounds (and the Feral ones) and nothing else, every 5th night from night 5 - 2 waves the first time, one more each hound night after (night 10: 3, night 15: 4). The night\'s boss still comes the same nights.',
+  how='Tester\'s Kit: start night 5, then 10.', look='Only Death Hounds rise, 2 waves on night 5, 3 on night 10; the boss comes partway in.')
+U('nt_n5', st='ready', since='e1e9218', what='One of your kept mini-bosses as night 5\'s boss. Found tonight: it never came - the boss-night test read the mini-boss\'s own row, which has no boss pace and comes "from night 99". Night 5 now raises it (Giant Brute Berserker, Minotaur Lord, Ogrim Lord or Plague Dragon, in turn by save), then the three bosses from night 10.',
+  how='Tester\'s Kit: start night 5.', look='The mini-boss rises about 10 s into the night, with the Death Hounds.')
+F('nt_knock', 'nights', 'The Skeleton Reaper Berserker staggers, never knocks down', 'ready', 'Your note: "the stronger draugr have a move that knocks me on the ground over and over". Found with the new tracer: the Skeleton Reaper Berserker (a Draugr-race skeleton in armour) - its Grave Sweep every 7 s knocked you down. Your pick: a stagger instead; the damage and stamina drain stay. It comes as a seal\'s guard, in Armored Champions and in the egg dens.',
+  how='Fight a Skeleton Reaper Berserker up close (a city\'s seals trial).', look='"SWEPT" and a stumble, never on the ground.', since='922da11')
+F('nt_pound', 'nights', 'The Draman Brute\'s wind blasts only when it is nearly dead', 'ready', 'Your note: "the enemy that\'s making the wind blasts". Found: the Draman Brute\'s Ground Pound - a ring of eight shout-like wind bursts every 8 s. Your pick: only once it is below 30% health.',
+  how='Fight a Draman Brute and wear it down.', look='No wind blasts until its health bar is under a third.', since='922da11')
+F('nt_lineup', 'nights', 'The Nights & enemies tab', 'done', 'Your ask: "List every night and the enemies that come with them include special nights too" and "a model preview of the enemy and list what it does and what its attacks do, their full stats". A new tab: nights 1-40 (waves, health, speed, who rises with new ones marked, boss nights, hound nights, what else can come) and 55 enemies, each photographed in the game with its numbers read from it there.', since='922da11')
+U('mv_summoner', t='Summoner: Void Strike, Pillar of the Void, Void Orbit', st='ready', since='b9a0788', what='Your picks (Dec 5): renamed for the dark purple. Void Orbit (Tier III): with the staff drawn, three orbs circle you; in a fight one at a time leaves the circle, flies to the nearest of the dead in reach and bursts on it, each fading back in 5 s later, one by one.',
+  how='The Summoner at Tier III: draw the staff in a fight.', look='Purple orbs flying out one at a time, coming back one by one.')
+F('cl_summonerpurple', 'classes', 'The Summoner in its robe\'s dark purple', 'ready', 'Your ask (Dec 5): "change the weapon and ability effect color from gold to dark purple to match the class color and armor" - everything, matched to the robe. The staff\'s glow and swing trail, its light bolt, Void Strike, the Pillar of the Void, the orbs, the heavy\'s beam and ring, the ultimate\'s ring, and the armour\'s sheen, mantle and embers. Its moves renamed (your picks) and the staff is the Void Quarterstaff. The Aetherial Host\'s three wolves still wear the Soulcaller\'s blue spirit glow.',
+  how='The Summoner at each tier: draw the staff, light and heavy attacks, the ultimate; look at the armour.', look='Dark purple everywhere gold was.', since='6d0c2c0')
+F('ui_tallycentre', 'hud', 'The night\'s number centred under its label', 'ready', 'Your ask (Dec 5): "make the night number after the tally marks centered with the Nights survived text".',
+  how='Look at the night counter past night 20.', look='The number centred under NIGHTS SURVIVED.', since='b9a0788')
+INSTALLED = {'sha': NB51, 'date': '2026-12-05', 'label': 'The Easter eggs gone through (the Matriarch rises), hound nights every 5th night, night 5\'s boss, your knockdown and wind-blast picks, the Summoner in dark purple, the Void Orbit, the night number centred',
+             'extra': 'The DLL and .asi from 922da11, the plugin, effects map, the Void Quarterstaff\'s looks and trail, the purple orb, Void Strike\'s and the Pillar\'s effects and their textures (old ones in Data\\_to_delete\\before_005fd2f, before_b9a0788).'}
+INSTALLS[NB51] = '2026-12-05 02:22'
+LATEST = dict(build=NB51, when='Dec 5, after midnight', title='The Easter eggs gone through; the Nights & enemies tab; your knockdown, wind-blast and Summoner picks', changes=[
+    'Every Wonder Easter egg step played through: the Elixir\'s Matriarch could never rise - she does now; steps set out on arriving wait for the city to load.',
+    'Hound nights: Death Hounds only, every 5th night from night 5, 2 waves then one more each time; night 5\'s boss comes (it never did).',
+    'The knockdown was the Skeleton Reaper Berserker - a stagger now; the wind blasts were the Draman Brute - only below 30% health.',
+    'The Summoner in its robe\'s dark purple; Void Strike, Pillar of the Void, Void Orbit; the Void Quarterstaff.',
+    'Void Orbit\'s orbs fly at the dead one at a time and fade back in after 5 s.',
+    'The night\'s number centred under NIGHTS SURVIVED.',
+    'New tab: Nights & enemies - every night 1-40 and 55 enemies photographed with their numbers.',
+])
+KNOCK_ANSWER = [
+    'The knockdown: the Skeleton Reaper Berserker (a Draugr-race skeleton in armour). Its Grave Sweep - every 7 s, 4.5 s once enraged - knocked you to the ground; seen in the game with the new tracer ("SWEPT", then "you are knocked down" the same instant). None of the enemies\' own Skyrim attacks carries a knockdown except the Hunting Ground King\'s sprinting swipes. Your pick: a stagger instead.',
+    'The wind blasts: the Draman Brute\'s Ground Pound - a ring of eight shout-like wind bursts round it every 8 s. Your pick: only once it is below 30% health. It also casts a fear aura (Hysteria) on you up close.',
+    'Both come as a city\'s seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night\'s crowd.',
+]
 
 def main():
     class_looks()
