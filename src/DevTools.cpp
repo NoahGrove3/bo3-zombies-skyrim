@@ -433,6 +433,13 @@ namespace coa
 				float f = 24, u = 9, sd = 7.5f;
 				in >> f >> u >> sd;
 				Classes::SetEyeFlames(f, u, sd);
+			} else if (cmd == "qrtest") {   // qrtest: the Quick Revive Draught held, then a fall (its down, its revive, up)
+				Save::SetPerkStacks(gen::kPerk_quickrevive, 1);
+				if (player) {
+					auto* av = player->AsActorValueOwner();
+					av->DamageActorValue(RE::ActorValue::kHealth, std::max(0.0f, av->GetActorValue(RE::ActorValue::kHealth) - 0.5f));
+				}
+				logger::info("dev: qrtest - the draught held, health to the edge");
 			} else if (cmd == "points") {
 				int n = 0;
 				in >> n;

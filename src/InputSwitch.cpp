@@ -74,7 +74,11 @@ namespace coa::InputSwitch
 		if (now - since > std::chrono::milliseconds(500)) acc = 0.0f, since = now;
 		acc += static_cast<float>(std::abs(a_dx) + std::abs(a_dy));
 		if (std::abs(a_dx) + std::abs(a_dy) > 0) g_lastKbm = now;
-		if (acc > 25.0f) Set(true, "the mouse moved"), acc = 0.0f;
+		if (acc > 25.0f) {
+			static int told = 0;
+			if (!g_kbm.load() && told++ < 30) logger::info("input: the mouse moved {},{} (added up {:.0f})", a_dx, a_dy, acc);
+			Set(true, "the mouse moved"), acc = 0.0f;
+		}
 	}
 
 	// each frame: the controller read directly; a menu told when the mode changed (its buttons, its cursor)
@@ -116,6 +120,14 @@ namespace coa::InputSwitch
 				static WORD prevButtons[4]{};
 				if ((g.wButtons & ~prevButtons[i]) != 0) g_menuMoved = std::chrono::steady_clock::now();
 				prevButtons[i] = g.wButtons;
+				// (Noah, Dec 5: "when I hold left trigger on the controller the mouse cursor pops up") the left trigger's squeeze and the
+				// mode then, in the log, to see what follows it
+				static bool ltWas[4]{};
+				if (const bool lt = g.bLeftTrigger > 120; lt != ltWas[i]) {
+					ltWas[i] = lt;
+					static int told = 0;
+					if (told++ < 40) logger::info("input: pad {} left trigger {} ({} mode)", i, lt ? "squeezed" : "let go", kbm ? "keyboard and mouse" : "controller");
+				}
 				if (!kbm || !wasKbm || !have[i]) { rest[i] = g, have[i] = true, held[i] = 0, pressedFor[i] = 0; continue; }   // (the resting place, taken as the switch happens)
 				const auto& r = rest[i];
 				const auto pushed = [](SHORT a, SHORT b) { return std::abs(static_cast<int>(b)) < 8000 && std::abs(static_cast<int>(a)) > 23000 && std::abs(static_cast<int>(a) - static_cast<int>(b)) > 16000; };
