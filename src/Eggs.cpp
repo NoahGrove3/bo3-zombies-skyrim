@@ -398,7 +398,15 @@ namespace coa::Eggs
 			} else if (s.type == gen::kEggKills) {
 				const std::uint32_t h = Hash(static_cast<std::uint32_t>(e * 313 + st));
 				const float ang = (h % 3600) * 0.0017453f, r = s.r0 + ((h >> 12) % 1000) / 1000.0f * (s.r1 - s.r0);
-				g_live.anchor = Walkable(a_p, c + RE::NiPoint3{ std::cos(ang) * r, std::sin(ang) * r, 0 }, 400.0f).value_or(c);
+				const auto ground = Walkable(a_p, c + RE::NiPoint3{ std::cos(ang) * r, std::sin(ang) * r, 0 }, 400.0f);
+				if (!ground && g_setupTries < 5) {   // (as the marks: its ground not loaded yet - again in a moment)
+					++g_setupTries;
+					Clear();
+					g_setupWait = 2.0f;
+					logger::info("eggs: {} step {} - no ground yet for {}: set out again in 2 s", gen::kEggs[e].id, st + 1, s.name);
+					return;
+				}
+				g_live.anchor = ground.value_or(c);
 				g_live.anchorObj = Place(a_p, gen::kRelBeam, g_live.anchor, 0.5f);  // (the marked ground: a pale beam)
 				g_live.anchorLight = Place(a_p, gen::kRelRelicLight, g_live.anchor + RE::NiPoint3{ 0, 0, 120.0f }, 1.0f);
 				logger::info("eggs: {} step {} ({}) hallowed ground at ({:.0f},{:.0f},{:.0f}), {:.0f} out", gen::kEggs[e].id, st + 1, s.title, g_live.anchor.x, g_live.anchor.y, g_live.anchor.z, std::hypot(g_live.anchor.x - c.x, g_live.anchor.y - c.y));

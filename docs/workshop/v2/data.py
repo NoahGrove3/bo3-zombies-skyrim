@@ -2777,6 +2777,8 @@ F('pt_logflush', 'stability', 'The FPS pass', 'ready', 'Your ask: "fully optimiz
 INSTALLED = {'sha': NB50, 'date': '2026-12-04', 'label': 'Every city tested; the crosshair (SmoothCam\'s) and the Voice of the Mountain\'s stone head fixed; hound nights, Solitude\'s streets, seals with no room; the altar stone and Tablet solid',
              'extra': 'The DLL and .asi from 094ce9a, the Voice of the Mountain\'s model and stone textures, the altar\'s heart stone and the Tablet with collision (old ones in Data\\_to_delete\\before_8020dd7, before_2de8c79, before_dac056c, before_094ce9a).'}
 
+KNOCK_ANSWER = None   # (Noah, Dec 5: which enemy knocks him down over and over, and which makes the wind blasts - filled from the game's tracer)
+
 def main():
     class_looks()
     wonder_looks()
@@ -2804,6 +2806,9 @@ def main():
                 elements=[dict(id=a, name=b, col=c, about=d) for a, b, c, d in ELEMENTS], kit=[dict(name=a, about=b) for a, b in KIT_PARTS],
                 classes=CLASSES, tablet=TABLET, tabnew=TABLET_NEW, kits=element_kits(), abil=CLASS_ABIL, tabnew2=TABLET_NEW2, rarity=RARITY_DEFAULT, odds=ODDS_DEFAULT, rolls=ROLLS, lore=lore(), notelog=NOTE_LOG, picklog=PICK_LOG, moves=CLASS_MOVES, tabmoves=TABLET_MOVES, wonders=WONDERS, relics=RELICS, altarfree=ALTAR_FREE, movestyles=[dict(group=g, items=it) for g, it in MOVESTYLES], animsets=[dict(id=a['id'], clips=[dict(id=f"{a['id']}_l{j}", src=x) for j, x in enumerate(a['light'])] + [dict(id=f"{a['id']}_h{j}", src=x) for j, x in enumerate(a['heavy'])]) for a in ANIMSETS if any(a['id'] in v for v in MOVESET_OF.values())], puzzles=[dict(city=c, opts=[dict(id=i, name=n, how=h) for i, n, h in o]) for c, o in PUZZLES])
     data['movesets'] = MOVESETS
+    import lineup as _lu   # (Dec 5: the Nights tab - every night 1-40 and every enemy, its photo and numbers from the game)
+    data['lineup'] = _lu.lineup()
+    data['lineup']['answer'] = KNOCK_ANSWER
     data['checked'] = SYSTEMS_CHECKED
     data['tablooks'] = TAB_LOOKS
     data['spellmodels'] = json.loads((HERE / 'spellmodels.json').read_text())   # (Nov 29: every spell's Magic menu model - tools/spellmenu.py)

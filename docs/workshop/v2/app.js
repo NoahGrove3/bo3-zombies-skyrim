@@ -94,7 +94,7 @@ function paintWait() {
   const dec = D.decisions.filter(d => !(DB.get('decisions', d.id) || {}).pick).length + (D.waiting || []).length;
   el.innerHTML = `<a href="#now"><b>${left}</b> to test</a><a href="#now"><b>${dec}</b> ${dec === 1 ? 'choice' : 'choices'} waiting</a>`;
 }
-const SECTIONS = ['now', 'systems', 'weapons', 'ui', 'sounds', 'lore', 'release', 'history'];
+const SECTIONS = ['now', 'systems', 'nights', 'weapons', 'ui', 'sounds', 'lore', 'release', 'history'];
 const drawn = {};
 function route() {
   let s = (location.hash || '').replace('#', '');
@@ -1706,12 +1706,80 @@ ${i.own ? '' : `<details class="pr"><summary>Prompt${i.redone ? ' (remade from y
   DB.watch('sfxok', repaint);
   paint();
 }
-const DRAW = { now: drawNow, systems: drawSystems, weapons: drawWeapons, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory };
+
+// ================================================================ NIGHTS: (Noah, Dec 5: "List every night and the enemies that come with
+// them include special nights too all of it so I can see the lineup"; "make sure it includes a model preview of the enemy and list what
+// it does and what its attacks do, their full stats essentially") - lineup.py: the game's own rules, each enemy read in the game
+function drawNights() {
+  const el = $('section[data-s="nights"]'), L = D.lineup; if (!L) { el.innerHTML = '<h2 class="sec">Nights &amp; enemies</h2><p class="lead">Not built yet.</p>'; return; }
+  const F = Object.fromEntries(L.foes.map(f => [f.id, f])), nm = id => F[id] ? F[id].name : id;
+  const chip = (id, cls = '', extra = '') => `<a class="fchip ${cls}" href="#nights" data-foe="${esc(id)}">${esc(nm(id))}${extra}</a>`;
+  const pct = x => `${Math.round(x * 100)}%`;
+  const bossCell = n => !n.boss ? '' : n.boss.kind === 'kept' ? `<div class="fchips">${n.boss.rows.map(r => chip(r, 'boss')).join('')}</div><div class="nalso">one of these four, in turn by save</div>` : `<div class="fchips">${n.boss.rows.map(r => chip(r, 'boss')).join('')}</div>`;
+  const rows = L.nights.map(n => `<tr class="${n.hound ? 'hound' : ''} ${n.boss ? 'bossn' : ''}"><td><span class="nn">${n.n}</span>${n.hound ? '<span class="nk">Hound night</span>' : ''}${n.boss ? '<span class="nk" style="color:var(--ember)">Boss night</span>' : ''}</td>
+<td class="nums"><b>${n.waves}</b> waves<br>${n.sizes.join(' &middot; ')}<br><b>${n.total}</b> in all</td>
+<td class="nums"><b>${n.hp}</b> health<br>speed <b>${n.speed}</b><br>blows ${n.early}%</td>
+<td><div class="fchips">${n.pool.map(p => chip(p.id, n.new.includes(p.id) ? 'new' : '', `<small>${p.share}%</small>`)).join('')}</div></td>
+<td>${bossCell(n)}${!n.hound && !n.boss ? `<div class="nalso">Mini-boss: 1 in 5</div>` : ''}${n.event ? `<div class="nalso">Event night: 1 in 8</div>` : ''}${n.themed ? `<div class="nalso">Themed waves: 1 in 6 from wave 3</div>` : ''}</td></tr>`).join('');
+  const statsOf = f => {
+    const c = f.cap, out = [];
+    out.push([`x${f.hp.toFixed(2).replace(/\.?0+$/, '')}`, 'a zombie\'s health']);
+    const hpAt = n => Math.round(L.nights[n - 1].hp * f.hp);
+    if (!f.groups.includes('boss') && !f.groups.includes('priest') && !f.groups.includes('egg')) out.push([`${hpAt(10)} / ${hpAt(20)} / ${hpAt(30)}`, 'health, nights 10/20/30']);
+    out.push([`x${f.speed.toFixed(2).replace(/\.?0+$/, '')}`, 'the night\'s speed']);
+    if (c && c.scale) out.push([c.scale.toFixed(2), 'size']);
+    if (c && c.race) out.push([c.race, 'race']);
+    return out.map(([b, s]) => `<div><b>${esc(String(b))}</b><span>${esc(s)}</span></div>`).join('');
+  };
+  const capOf = f => {
+    const c = f.cap; if (!c) return '<p class="nalso">Its own weapons, spells and attacks: being read in the game.</p>';
+    const parts = [];
+    if (c.hands && c.hands.length) parts.push(`<div><b>Weapons</b> ${c.hands.map(h => esc(`${h.name} (${h.hand}${h.damage != null ? `, ${h.damage} base damage, reach ${h.reach}, speed ${h.speed}` : ''})`)).join('; ')}</div>`);
+    if (c.spells && c.spells.length) parts.push(`<div><b>Spells and abilities</b> ${c.spells.map(x => esc(x.name + (x.fx ? ' - ' + x.fx : ''))).join('; ')}</div>`);
+    if (c.shouts && c.shouts.length) parts.push(`<div><b>Shouts</b> ${c.shouts.map(esc).join(', ')} (taken away from the night's dead)</div>`);
+    const kd = (c.attacks || []).filter(a => a.knock > 0), pw = (c.attacks || []).filter(a => a.power);
+    if (c.attacks && c.attacks.length) parts.push(`<div class="${kd.length ? 'knock' : ''}"><b>Its own attacks</b> ${c.attacks.length} (${pw.length} power attacks)${kd.length ? ` - <b>${kd.length} knock you down</b>: ${kd.map(a => esc(a.ev)).join(', ')}` : ', none knocks you down'}</div>`);
+    return `<div class="fmoves">${parts.join('')}</div>${c.attacks && c.attacks.length ? `<details><summary>Every attack it has</summary><ul>${c.attacks.map(a => `<li>${esc(a.ev)}: damage x${a.dmg}${a.power ? ', power' : ''}${a.bash ? ', bash' : ''}${a.charge ? ', charge' : ''}${a.rot ? ', spinning' : ''}${a.knock > 0 ? `, <b>knock-down ${a.knock}</b>` : ''}${a.spell ? ', casts ' + esc(a.spell) : ''}</li>`).join('')}</ul></details>` : ''}`;
+  };
+  const card = f => `<article class="foe" id="foe-${esc(f.id)}" data-fid="${esc(f.id)}"><div class="fimg">${f.img ? `<img src="${esc(f.img)}" alt="${esc(f.name)} in the game" loading="lazy">` : 'Photo being taken in the game'}</div>
+<div class="fbody"><h4>${esc(f.title || f.name)}${f.title && f.title !== f.name ? `<small>${esc(f.name)}</small>` : ''}<small>${esc(f.plugin.replace(/\.es[mp]$/, ''))}</small></h4>
+<ul class="fwhere">${[...new Set(f.where)].map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+<div class="fstats">${statsOf(f)}</div>
+<div class="fmoves">${f.moves.map(m => `<div class="${/KNOCK/.test(m.t) ? 'knock' : ''}"><b>${esc(m.n)}</b> ${esc(m.t)}</div>`).join('')}${f.bosskit ? `<div><b>The boss's moves</b> all of the boss moves below the table (Fire Breath, Rending Flurry, Wyrm Leap, Grave Slam, Grave Eruption, summons, enraged Ash Fall).</div>` : ''}${!f.groups.includes('boss') ? `<div><b>Its blows</b> ${esc(L.blow)}</div>` : ''}</div>
+${capOf(f)}
+<div class="fnote"><textarea rows="1" placeholder="What to change about it (optional)" aria-label="Note on ${esc(f.name)}"></textarea><span class="saved"></span></div></div></article>`;
+  const shown = new Set();
+  const groups = L.groups.map(g => { const list = L.foes.filter(f => f.groups[0] === g.id); list.forEach(f => shown.add(f.id));
+    return list.length ? `<div class="ngroup" id="ng-${g.id}"><h3>${esc(g.name)}</h3><p>${esc(g.about)}</p></div><div class="foegrid">${list.map(card).join('')}</div>` : ''; }).join('');
+  el.innerHTML = `<h2 class="sec">Nights &amp; enemies</h2>
+<p class="lead">Every night from 1 to ${L.rules.last} and who comes with it, worked out from the game's own rules - then every enemy, photographed in the game, with what it does and its numbers read from it there. Hound nights are every ${L.rules.every}th from night ${L.rules.first}; the boss comes the same nights. Tap a name to jump to it.</p>
+<nav class="jumpnav"><a href="#nights" data-j="nlist">Night by night</a><a href="#nights" data-j="nknock">Your note: the knockdowns and wind blasts</a>${L.groups.map(g => `<a href="#nights" data-j="ng-${g.id}">${esc(g.name)}</a>`).join('')}<a href="#nights" data-j="nbosskit">The boss's moves</a></nav>
+${L.answer ? `<div class="callout" id="nknock"><h3>Your note: the knockdowns and wind blasts</h3>${L.answer.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}
+<div class="ngroup" id="nlist"><h3>Night by night</h3><p>Waves are solo (each friend in co-op brings half again). Health is a plain zombie's; every enemy's own is a multiple of it (its card). "Blows" is how hard the dead hit on that night next to full. NEW marks the night something first rises.</p></div>
+<div class="tablewrap"><table class="ntable"><thead><tr><th>Night</th><th>Waves</th><th>The dead</th><th>Who rises (share of the night)</th><th>Boss, and what else can come</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="nalso">Past night ${L.rules.last} it goes on the same way: waves stay at 8, each night's first wave 5 bigger, health 8% more a night, the bosses in turn every 5th night.</p>
+${groups}
+<div class="ngroup" id="nbosskit"><h3>The boss's moves</h3><p>Every boss night's boss - night 5's kept mini-boss included - fights with these, on top of its own swings. A dragon flies as Skyrim flies it: no leap, no stepping through the earth.</p></div>
+<div class="foe" style="grid-template-columns:1fr"><div class="fbody"><div class="fmoves">${L.bosskit.map(m => `<div><b>${esc(m.n)}</b> ${esc(m.t)}</div>`).join('')}</div></div></div>`;
+  el.onclick = e => {
+    const j = e.target.closest('[data-j]'); if (j) { e.preventDefault(); const t = $('#' + j.dataset.j); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const c = e.target.closest('[data-foe]'); if (c) { e.preventDefault(); const t = $('#foe-' + CSS.escape(c.dataset.foe)); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.animate([{ outline: '2px solid var(--ember)' }, { outline: '2px solid transparent' }], 1600); } }
+  };
+  el.onchange = async e => { if (e.target.tagName !== 'TEXTAREA') return; const card = e.target.closest('[data-fid]'); await saveTo('foenote', card.dataset.fid, { note: e.target.value.slice(0, 2000) }, $('.saved', card)); };
+  paintNights();
+}
+function paintNights() {
+  if (!drawn.nights) return;
+  $$('[data-fid]').forEach(card => { const p = DB.get('foenote', card.dataset.fid) || {}; const ta = $('textarea', card); if (ta && document.activeElement !== ta) ta.value = p.note || ''; });
+}
+
+const DRAW = { now: drawNow, systems: drawSystems, nights: drawNights, weapons: drawWeapons, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory };
 // (everything marked anywhere repaints what shows it)
 DB.watch('marks', () => { paintBadge(); paintNow(); paintSystems(); paintHistory(); });
 DB.watch('groups', () => { paintBadge(); paintNow(); paintSystems(); });
 DB.watch('decisions', () => { paintBadge(); paintNow(); });
 DB.watch('mods', () => paintMods());
+DB.watch('foenote', () => paintNights());
 DB.watch('cwpick', () => { if (drawn.weapons && wTab === 'classes') paintClass(); });
 DB.watch('tierlook', () => { if (drawn.weapons && wTab === 'classes') paintClass(); });
 DB.watch('kits', () => { if (drawn.weapons && wTab === 'kits') paintKits(); });

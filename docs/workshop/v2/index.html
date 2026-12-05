@@ -370,6 +370,42 @@ section.trial { margin: 0 0 30px; padding-top: 6px; border-top: 1px solid var(--
 .qa p, .legg details p { margin: 6px 0 0; font: 16px/1.55 'Cormorant Garamond', Georgia, serif; }
 __UICSS__
 .u-stage { aspect-ratio: 16 / 9; width: 100%; }
+
+/* (Noah, Dec 5: "List every night and the enemies that come with them" - "a model preview of the enemy and list what it does and what
+   its attacks do, their full stats") the Nights tab */
+.ntable { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 860px; }
+.ntable th { text-align: left; font: 700 12px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); padding: 8px 10px; border-bottom: 1px solid var(--line2); position: sticky; top: 0; background: var(--panel); }
+.ntable td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ntable tr.hound td { background: var(--violet-soft); } .ntable tr.bossn td:first-child { box-shadow: inset 3px 0 0 var(--ember); }
+.ntable .nn { font: 700 22px/1 Cinzel, Georgia, serif; color: var(--fg); }
+.ntable .nk { display: block; font: 700 11px/1.3 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); margin-top: 4px; }
+.ntable .nums { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.ntable .nums b { color: var(--fg); }
+.fchips { display: flex; flex-wrap: wrap; gap: 4px; }
+.fchip { font-size: 12px; line-height: 1.2; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel2); color: var(--fg); text-decoration: none; white-space: nowrap; }
+.fchip.new { border-color: var(--ember); background: var(--ember-soft); } .fchip.new::before { content: 'NEW '; font: 700 10px/1 'Barlow Condensed', sans-serif; letter-spacing: .12em; color: var(--ember); }
+.fchip small { color: var(--faint); margin-left: 3px; }
+.fchip.boss { border-color: var(--red); background: var(--red-soft); }
+.nalso { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.ngroup { margin: 26px 0 8px; } .ngroup h3 { margin: 0 0 4px; font: 700 20px/1.2 Cinzel, Georgia, serif; } .ngroup p { margin: 0; color: var(--muted); max-width: 72ch; }
+.foegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 14px; margin-top: 12px; }
+.foe { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 190px minmax(0, 1fr); box-shadow: var(--shadow); }
+@media (max-width: 560px) { .foe { grid-template-columns: 1fr; } }
+.foe .fimg { background: #0a0908; min-height: 220px; display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 12px; text-align: center; padding: 0; }
+.foe .fimg img { width: 100%; height: 100%; object-fit: cover; display: block; max-height: 320px; }
+.foe .fbody { padding: 12px 14px; min-width: 0; display: grid; gap: 8px; align-content: start; }
+.foe h4 { margin: 0; font: 700 17px/1.2 Cinzel, Georgia, serif; } .foe h4 small { display: block; font: 500 12px/1.4 Inter, sans-serif; color: var(--faint); margin-top: 2px; }
+.foe .fwhere { margin: 0; padding-left: 16px; font-size: 13px; color: var(--muted); }
+.fstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+.fstats div { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; min-width: 0; }
+.fstats b { display: block; font: 700 16px/1.1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; } .fstats span { font-size: 11.5px; color: var(--faint); }
+.fmoves { display: grid; gap: 6px; font-size: 13px; } .fmoves div b { color: var(--ember); } .fmoves div.knock b { color: var(--red); }
+.foe details summary { cursor: pointer; font-size: 12.5px; color: var(--gold); }
+.foe details ul { margin: 6px 0 0; padding-left: 16px; font-size: 12.5px; color: var(--muted); display: grid; gap: 3px; }
+.foe .fnote { display: grid; gap: 4px; } .foe .fnote textarea { width: 100%; min-height: 34px; resize: vertical; background: var(--panel2); color: var(--fg); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 13px; }
+.callout { border: 1px solid var(--ember); background: var(--ember-soft); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+.callout h3 { margin: 0 0 6px; font: 700 16px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ember); }
+.callout p { margin: 4px 0; }
 </style>
 
 <header class="top"><div class="wrap brand">
@@ -379,6 +415,7 @@ __UICSS__
 <nav class="sections" aria-label="Workshop sections"><div class="wrap" id="nav">
   <a href="#now" data-s="now">To-Do<span class="n" id="n-now" hidden></span></a>
   <a href="#systems" data-s="systems">Systems</a>
+  <a href="#nights" data-s="nights">Nights &amp; enemies</a>
   <a href="#weapons" data-s="weapons">Weapons &amp; effects</a>
   <a href="#ui" data-s="ui">In-game UI</a>
   <a href="#sounds" data-s="sounds">Sounds</a>
@@ -390,6 +427,7 @@ __UICSS__
 <main class="wrap">
   <section data-s="now"></section>
   <section data-s="systems"></section>
+  <section data-s="nights"></section>
   <section data-s="weapons"></section>
   <section data-s="ui"></section>
   <section data-s="sounds"></section>
