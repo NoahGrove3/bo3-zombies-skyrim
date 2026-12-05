@@ -264,7 +264,10 @@ float TallyNight(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_flash
 		const float cut = std::clamp(1.0f - (a_flash - 1.0f), 0.0f, 1.0f);
 		TallyMarks(dl, { p.x, y }, th, s.round, s.round > 0 ? cut : 1.0f, 1.0f);
 	} else {
-		TText(dl, HFB(), th * 1.05f, { p.x, y - th * 0.12f }, fl > 0 ? IM_COL32(255, 210, 170, 255) : kTAcc, std::to_string(s.round), 0.0f, IM_COL32(232, 90, 40, 255), 0.45f * u);
+		// (Noah, Dec 5: "make the night number after the tally marks centered with the Nights survived text") under the label's middle
+		const std::string num = std::to_string(s.round);
+		const float labW = TMeasure(HF(), 0.62f * u, lab, 0.45f).x, numW = TMeasure(HFB(), th * 1.05f, num).x;
+		TText(dl, HFB(), th * 1.05f, { p.x + std::max(0.0f, (labW - numW) * 0.5f), y - th * 0.12f }, fl > 0 ? IM_COL32(255, 210, 170, 255) : kTAcc, num, 0.0f, IM_COL32(232, 90, 40, 255), 0.45f * u);
 	}
 	y += th;
 	if (!sub.empty()) {

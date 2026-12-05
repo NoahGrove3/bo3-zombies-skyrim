@@ -288,7 +288,7 @@ namespace coa::Picks
 		{ "Alduin's Bane", "w:bane" },
 		{ "Shadowflame Scythe", "w:scythe" },
 		{ "Carian Wand", "w:wand" },
-		{ "Radiant Quarterstaff", "w:staff" },
+		{ "Void Quarterstaff", "w:staff" },
 		{ "Spellbound Rapier", "w:rapier" },
 	};
 	inline constexpr std::pair<const char*, const char*> kOwnerCard[] = {

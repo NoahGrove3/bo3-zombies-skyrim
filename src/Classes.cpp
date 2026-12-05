@@ -3021,7 +3021,7 @@ namespace coa::Classes
 	int AuraColour(int a_cls);
 	void PaintAuraModel(int a_i, RE::NiAVObject* a_o, int a_cls, int a_tier)
 	{
-		static constexpr const char* kPal[8] = { "sun", "violet", "shadow", "fire", "frost", "shock", "iceblue", "blue" };
+		static constexpr const char* kPal[8] = { "sun", "void", "shadow", "fire", "frost", "shock", "iceblue", "blue" };   // (Dec 5: [1] the Summoner's dark purple - its sheen and trail the violet ones)
 		const int col = AuraColour(a_cls);
 		// (Noah: "make it a lot smaller ... just on the outside of the armor set ... very subtle") the Mantle a faint glow close to
 		// the body; the Embers brighter, each tier more
@@ -4009,7 +4009,7 @@ namespace coa::Classes
 		}
 		const char* ArcModel(int a_key)
 		{
-			static constexpr const char* kArc[10] = { "purple", "carian", "white", "red", "fire", "frost", "shock", "sun", "blood", "gold" };
+			static constexpr const char* kArc[10] = { "purple", "carian", "void", "red", "fire", "frost", "shock", "sun", "blood", "gold" };
 			static std::string s[10];
 			if (a_key < 0 || a_key > 9) a_key = 3;
 			if (s[a_key].empty()) s[a_key] = std::string("CurseOfAlduin\\fx\\arc_") + kArc[a_key] + ".nif";
@@ -4058,7 +4058,7 @@ namespace coa::Classes
 	{
 		// (Noah, Nov 29: Destruction's look "a light blue"; the Spellsword's armour and look "dark blue", whatever its element)
 		switch (a_cls) {
-		case coffer::kSummoner: return 0;
+		case coffer::kSummoner: return 1;   // (Noah, Dec 5: "from gold to dark purple to match the class color and armor")
 		case coffer::kDestruction: return 6;
 		case coffer::kAlchemist: return 2;
 		default: return 7;
@@ -4149,9 +4149,9 @@ namespace coa::Classes
 		inline const Card kCards[] = {
 			// (Noah, Nov 27 test of 3edd0b7: "All the weapons descriptions needs to be updated with the changes too") each class's own
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
-			{ "Radiant Quarterstaff", "The Summoner's own Ebony quarterstaff. Its moves wake as it is upgraded.",
-				{ "Tier I - Radiant Strike: each strike flares with sunlight that sears the dead and blinds them for a moment.", "Tier II - Pillar of Dawn: your heavy attack calls a pillar of sunlight down on the one ahead.",
-				  "Tier III - Radiant Orbit: three orbs of light circle you while the staff is drawn; one at a time they fly at the nearest of the dead and burst on it, each fading back in 5 s later." } },
+			{ "Void Quarterstaff", "The Summoner's own Ebony quarterstaff, burning with dark void-light. Its moves wake as it is upgraded.",
+				{ "Tier I - Void Strike: each strike flares with void-light that sears the dead and blinds them for a moment.", "Tier II - Pillar of the Void: your heavy attack calls a pillar of void-light down on the one ahead.",
+				  "Tier III - Void Orbit: three orbs of void-light circle you while the staff is drawn; one at a time they fly at the nearest of the dead and burst on it, each fading back in 5 s later." } },
 			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
 				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
@@ -4339,11 +4339,11 @@ namespace coa::Classes
 			Gun::BlastSound("lightmassive", at, 0.9f);
 			const float pw = a_pw, whole = Director::RoundHealth() * gen::kRounds.hpScale;
 			Tasks::Later(0.5f, [at, r, pw, whole, big]() {   // (the sun's bolt lands about half a second on)
-				Gun::Ring("white", at, 30.0f, r, 0.6f);
+				Gun::Ring("void", at, 30.0f, r, 0.6f);   // (Noah, Dec 5: the Summoner in its robe's dark purple)
 				Gun::AreaHurt(at, r, (big ? 0.55f : 0.4f) * pw, "");
 				for (auto* f : NearFoes(at, r, 20)) { Gun::Burn(f, whole * 0.04f * pw, 3.0f); Gun::Knock(f, 0.6f); }
 			});
-			logger::info("swords: the Radiant Quarterstaff's sun pillar ({})", big ? "great" : "small");
+			logger::info("swords: the Void Quarterstaff's pillar ({})", big ? "great" : "small");
 			return;
 		}
 		// (seen in game: a burst and ring set off 120 units before your eyes filled the whole screen orange as the cyclone rose)
@@ -4604,7 +4604,7 @@ namespace coa::Classes
 			// same animation") the Dragon Slayer's art round the blade coloured gold, in both bodies
 			if (want && key == 9) for (const bool fp : { false, true }) if (auto* root = p->Get3D(fp)) Gun::TintGold(root->GetObjectByName("WEAPON"));
 			// (Noah, clips 8-9: the Radiant Quarterstaff's art showed frost-blue and green - "should be white") the Summoner's in white
-			if (want && key == 2) for (const bool fp : { false, true }) if (auto* root = p->Get3D(fp)) Gun::TintPal(root->GetObjectByName("WEAPON"), "textures\\CurseOfAlduin\\fx\\pal_white.dds", false);
+			if (want && key == 2) for (const bool fp : { false, true }) if (auto* root = p->Get3D(fp)) Gun::TintPal(root->GetObjectByName("WEAPON"), "textures\\CurseOfAlduin\\fx\\pal_void.dds", false);
 			// (Noah, 2026-11-21: "The swords gold glow effect is only visible in first person it goes away in third person. the weapon
 			// effects are in a teal color") in the third-person body the look's art doesn't hang under the WEAPON node - it stayed its
 			// own teal: the art's own model, wherever it hangs, coloured too
@@ -4620,7 +4620,7 @@ namespace coa::Classes
 					if (e && !e->finished && e->target.get().get() == p && std::find(arts.begin(), arts.end(), e->artObject) != arts.end()) {
 						if (auto* o = e->artObject3D.get()) {
 							if (key == 9) Gun::TintGold(o);
-							else Gun::TintPal(o, "textures\\CurseOfAlduin\\fx\\pal_white.dds", false);
+							else Gun::TintPal(o, "textures\\CurseOfAlduin\\fx\\pal_void.dds", false);
 						}
 					}
 					return RE::BSContainer::ForEachResult::kContinue;
@@ -5638,7 +5638,7 @@ namespace coa::Classes
 			logger::info("ladder: {} ultimate (Ascend {})", a_cls == 0 ? "Aetherial Host" : a_cls == 1 ? "Starfall" : a_cls == 2 ? "Soul Harvest" : "Spell Lance", asc);
 			if (a_cls == 0) {   // Aetherial Host: three wolves of light, 15 s
 				Gun::BlastSound("lightmassive", me, 0.9f);
-				Gun::Ring("white", me, 40.0f, 520.0f * sz, 0.8f);
+				Gun::Ring("void", me, 40.0f, 520.0f * sz, 0.8f);
 				auto* base = SoulWolf();
 				for (int n = 0; n < 3 && base; ++n) {
 					const float a = p->GetAngleZ() + (n - 1) * 0.9f;

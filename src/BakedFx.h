@@ -6,7 +6,7 @@
 namespace coa::baked
 {
 	struct Def { std::string_view name; int cols, rows, frames; float dur, stepU, stepV, w, h, cy; bool flat; };   // (flat: lies on the ground)
-	inline constexpr std::array<Def, 30> kDefs{ {
+	inline constexpr std::array<Def, 32> kDefs{ {
 		Def{ "big_arcane", 7, 10, 64, 2.596f, 0.142822f, 0.099854f, 640.0f, 520.0f, 190.0f, false },
 		Def{ "drain_fire", 8, 8, 64, 1.438f, 0.125000f, 0.125000f, 260.0f, 220.0f, 40.0f, false },
 		Def{ "flask_blood", 5, 13, 64, 1.025f, 0.199951f, 0.076904f, 350.0f, 150.0f, 35.0f, false },
@@ -22,6 +22,7 @@ namespace coa::baked
 		Def{ "impact_shadowfire", 8, 8, 64, 1.450f, 0.125000f, 0.125000f, 210.0f, 210.0f, 45.0f, false },
 		Def{ "impact_shock", 8, 8, 64, 1.450f, 0.125000f, 0.125000f, 210.0f, 210.0f, 45.0f, false },
 		Def{ "impact_spirit", 8, 8, 64, 1.450f, 0.125000f, 0.125000f, 210.0f, 210.0f, 45.0f, false },
+		Def{ "impact_void", 8, 8, 64, 1.450f, 0.125000f, 0.125000f, 210.0f, 210.0f, 45.0f, false },
 		Def{ "mist_fire", 8, 8, 64, 3.562f, 0.125000f, 0.125000f, 440.0f, 440.0f, 0.0f, true },
 		Def{ "mist_shadowfire", 8, 8, 64, 3.488f, 0.125000f, 0.125000f, 440.0f, 440.0f, 0.0f, true },
 		Def{ "nova_arcane", 5, 13, 64, 1.075f, 0.199951f, 0.076904f, 560.0f, 240.0f, 56.0f, false },
@@ -35,6 +36,7 @@ namespace coa::baked
 		Def{ "pillar_holy", 15, 5, 64, 2.406f, 0.066650f, 0.199951f, 260.0f, 820.0f, 400.0f, false },
 		Def{ "pillar_shock", 15, 5, 64, 2.406f, 0.066650f, 0.199951f, 260.0f, 820.0f, 400.0f, false },
 		Def{ "pillar_spirit", 15, 5, 64, 2.406f, 0.066650f, 0.199951f, 260.0f, 820.0f, 400.0f, false },
+		Def{ "pillar_void", 15, 5, 64, 2.406f, 0.066650f, 0.199951f, 260.0f, 820.0f, 400.0f, false },
 		Def{ "pillar_wind", 13, 5, 64, 2.406f, 0.076904f, 0.199951f, 312.0f, 820.0f, 400.0f, false },
 		Def{ "spikes_shadowfire", 7, 10, 64, 2.537f, 0.142822f, 0.099854f, 470.0f, 330.0f, 125.0f, false },
 	} };

@@ -22,14 +22,17 @@ Unlit, additive layers (tools/modelconv/fxwrite), warm gold-white: white-hot -> 
                 opposite ways                                                         (nodes LO_MotesA / LO_MotesB)
 build/lightorb is emptied afterwards.
 """
-import math, pathlib, shutil, subprocess, sys
+import math, os, pathlib, shutil, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOOLS = pathlib.Path('/home/claude/tools')
 FXWRITE = str(TOOLS / 'fxwrite')
-WORK = ROOT / 'build' / 'lightorb'
+# (Noah, Dec 5: the Summoner's effects "from gold to dark purple to match the class color and armor") ORB=lightorb_void makes the
+# Void Orbit's orb: the same orb in the Summoner robe's violet, as lightorb_void.nif and its own lightorb_void_*.dds
+NAME = os.environ.get('ORB', 'lightorb')
+WORK = ROOT / 'build' / NAME
 TEXREL = 'CurseOfAlduin\\fx\\'
 
 # the warm ramp, by radius out of 1: white-hot, pale gold, gold, amber (pushed a little red: the game's tonemap washes
@@ -37,6 +40,9 @@ TEXREL = 'CurseOfAlduin\\fx\\'
 GOLD = [(0.0, (1.0, 0.98, 0.92)), (0.2, (1.0, 0.88, 0.58)), (0.5, (1.0, 0.68, 0.24)), (0.78, (1.0, 0.48, 0.09)), (1.0, (0.88, 0.3, 0.03))]
 
 # spins (turns a second) and their axes
+VOID = [(0.0, (0.9, 0.74, 1.0)), (0.2, (0.72, 0.44, 1.0)), (0.5, (0.55, 0.24, 0.92)), (0.78, (0.42, 0.12, 0.78)), (1.0, (0.26, 0.05, 0.52))]
+if NAME.endswith('_void'): GOLD = VOID
+
 SPIN_A, SPIN_B = 1 / 26.0, 1 / 34.0          # the 3D beams
 MOTE_A, MOTE_B = 1 / 7.0, 1 / 9.5            # the mote rings
 TILT_A, TILT_B = (math.radians(28), math.radians(20)), (math.radians(-35), math.radians(110))   # (tilt from Z, azimuth)
@@ -101,7 +107,7 @@ def textures(data):
     a = np.clip(disc + skirt * (1 - disc), 0, 1)
     rgb = ramp_img(np.clip((R - 0.25) / 0.9, 0, 1) * 0.6)      # white in the middle, pale gold at the limb
     rgb = rgb + (1 - rgb) * np.exp(-(R / 0.2) ** 2)[..., None]  # (a pure white-hot heart)
-    T['core'] = save(np.dstack([rgb, a]), data, 'lightorb_core.dds')
+    T['core'] = save(np.dstack([rgb, a]), data, f'{NAME}_core.dds')
     # corona filaments, polar: u round (1024, tiling), v out (256); smooth along v (radial strands), fine across u
     h, w = 256, 1024
     f1 = tileable(h, w, 1.5, 3, aniso=(1.0, 0.08))
@@ -109,7 +115,7 @@ def textures(data):
     v = (np.arange(h, dtype=np.float32)[:, None] + 0.5) / h
     strands = np.clip((f1 - 0.3) * 1.8, 0, 1) ** 1.3 * (0.6 + 0.6 * f2)
     a = 0.35 + 0.75 * strands                                    # (a base glow, the strands on it)
-    T['corona'] = save(white(np.clip(a, 0, 1) * np.ones_like(v)), data, 'lightorb_corona.dds')
+    T['corona'] = save(white(np.clip(a, 0, 1) * np.ones_like(v)), data, f'{NAME}_corona.dds')
     # god rays, polar (u round, v out to the tip): thin rays, each its own length and strength, narrowing to the tip,
     # with a faint fine haze of very thin rays between them
     for key, seed, n_rays in (('raysa', 21, 22), ('raysb', 37, 15)):
@@ -130,7 +136,7 @@ def textures(data):
         haze = tileable(h, w, 1.3, seed + 1, aniso=(1.0, 0.04))
         a += 0.22 * np.clip((haze - 0.45) * 2.5, 0, 1) * np.clip(1 - V / 0.8, 0, 1) ** 2
         a *= np.clip(V / 0.12, 0, 1)                              # (nothing at the middle: the core is there)
-        T[key] = save(white(np.clip(a, 0, 1)), data, f'lightorb_{key}.dds')
+        T[key] = save(white(np.clip(a, 0, 1)), data, f'{NAME}_{key}.dds')
     # halo: a broad soft bloom (two gaussians and a long tail), gold to amber, near nothing at the edge, and a faint
     # thin ghost ring the way a lens catches a bright point
     X, Y, R = polar_grid(256)
@@ -138,25 +144,25 @@ def textures(data):
     ring = 0.045 * np.exp(-((R - 0.62) / 0.025) ** 2) + 0.02 * np.exp(-((R - 0.66) / 0.08) ** 2)
     a = (bloom + ring) * np.clip((1 - R) / 0.3, 0, 1) ** 2
     rgb = ramp_img(0.3 + 0.7 * np.clip(R / 0.8, 0, 1))
-    T['halo'] = save(np.dstack([rgb, np.clip(a, 0, 1)]), data, 'lightorb_halo.dds')
+    T['halo'] = save(np.dstack([rgb, np.clip(a, 0, 1)]), data, f'{NAME}_halo.dds')
     # flare: a thin horizontal streak, white in the middle, amber out along it
     h, w = 64, 512
     xx = np.abs((np.arange(w, dtype=np.float32)[None, :] + 0.5) / w * 2 - 1)
     yy = np.abs((np.arange(h, dtype=np.float32)[:, None] + 0.5) / h * 2 - 1)
     a = np.exp(-(yy / (0.22 * (1 - 0.7 * xx))) ** 2) * (np.exp(-xx / 0.18) * 0.7 + 0.3 * (1 - xx) ** 2.5)
     rgb = ramp_img(np.broadcast_to(0.2 + 0.8 * xx, (h, w)))
-    T['flare'] = save(np.dstack([rgb, np.clip(a, 0, 1)]), data, 'lightorb_flare.dds')
+    T['flare'] = save(np.dstack([rgb, np.clip(a, 0, 1)]), data, f'{NAME}_flare.dds')
     # mote: a soft spark with a pin-point heart
     X, Y, R = polar_grid(64)
     a = 0.9 * np.exp(-(R / 0.16) ** 2) + 0.35 * np.exp(-(R / 0.45) ** 2)
     a *= np.clip((1 - R) / 0.2, 0, 1)
-    T['mote'] = save(np.dstack([ramp_img(R * 0.7), np.clip(a, 0, 1)]), data, 'lightorb_mote.dds')
+    T['mote'] = save(np.dstack([ramp_img(R * 0.7), np.clip(a, 0, 1)]), data, f'{NAME}_mote.dds')
     # spike: a beam along v (base at v=1, tip at v=0), gaussian across u, fading to the tip
     h, w = 256, 32
     V = (np.arange(h, dtype=np.float32)[:, None] + 0.5) / h
     U = np.abs((np.arange(w, dtype=np.float32)[None, :] + 0.5) / w * 2 - 1)
     a = np.exp(-(U / (0.18 + 0.32 * V)) ** 2) * V ** 1.8 * np.clip((1 - V) / 0.08, 0, 1)
-    T['spike'] = save(white(np.clip(a, 0, 1)), data, 'lightorb_spike.dds')
+    T['spike'] = save(white(np.clip(a, 0, 1)), data, f'{NAME}_spike.dds')
     return T
 
 
@@ -309,7 +315,7 @@ def build(data):
     WORK.mkdir(parents=True, exist_ok=True)
     T = textures(data)
     S = model(T)
-    out = pathlib.Path(data) / 'Meshes' / 'CurseOfAlduin' / 'fx' / 'lightorb.nif'
+    out = pathlib.Path(data) / 'Meshes' / 'CurseOfAlduin' / 'fx' / f'{NAME}.nif'
     out.parent.mkdir(parents=True, exist_ok=True)
     # each world layer goes in on its own, then spinwrap hangs it (alone at the root) under its spinning node
     prev = None
@@ -422,7 +428,7 @@ def main():
 
 
 def textures_names():
-    return {k: TEXREL + f'lightorb_{k}.dds' for k in ('core', 'corona', 'raysa', 'raysb', 'halo', 'flare', 'mote', 'spike')}
+    return {k: TEXREL + f'{NAME}_{k}.dds' for k in ('core', 'corona', 'raysa', 'raysb', 'halo', 'flare', 'mote', 'spike')}
 
 
 if __name__ == '__main__':

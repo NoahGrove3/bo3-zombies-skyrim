@@ -673,27 +673,27 @@ KV = 'kv\\crystalsword\\'
 # (Noah: "all of the swords needs real work and attention to detail for inventory view and descriptions") what each sword is
 # and what each of its tiers does - its description, and (TIER_TEXT) the tier's own line on the item card
 SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so they are short and to the point"; each tier's line added by src/Classes.cpp TickItemCard)
-    'radiant': "The Summoner's quarterstaff of white sunlight.",
+    'radiant': "The Summoner's quarterstaff of dark void-light.",
     'carian': "The Battle-mage's wand. Hold to cast a bolt every 0.5 s, cycling fire, lightning and ice.",
     'alch': "The Alchemist's scythe. Sheathe it to bring your flasks to hand.",
     'ss_none': "The Spellsword's blade. It takes the element of the spell in your other hand.",
     'slayer': "The Spellsword's wonder, a two-handed dragonbone sword. Light: a golden fireball, double damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m. Swings 50% faster.",
 }
 TIER_TEXT = {   # (the look's enchantment on the item card: what this tier adds)
-    'radiant': ("Light attacks throw sun balls.", "Heavy attacks call a sunbeam on your target.", "Heavy attacks call a great sunbeam."),
+    'radiant': ("Light attacks throw void-light bolts.", "Heavy attacks call a pillar of the Void on your target.", "Heavy attacks call a great pillar of the Void."),
     'carian': ("Bolts every 0.5 s.", "Every 2nd bolt is a great bolt that pierces.", "Every 2nd bolt is a great bolt with a volley either side."),
     'alch': ("Light attacks fire burning shadowflame bolts.", "Heavy attacks raise a purple fire tornado.", "Heavy attacks raise a great purple fire tornado."),
     'ss': ("Light attacks fire bolts of that element.", "Heavy attacks raise a tornado that casts your spell on all it hits.", "Heavy attacks raise a great tornado."),
     'slayer': ("Light: golden fireballs. Heavy: a rain of golden fireballs.",) * 3,
 }
-TIER_NAME = {'radiant': 'Radiant Light', 'carian': 'Carian Sorcery', 'alch': 'Shadowflame', 'ss': 'Spellbound', 'slayer': 'Golden Dragonfire'}
+TIER_NAME = {'radiant': 'Void Light', 'carian': 'Carian Sorcery', 'alch': 'Shadowflame', 'ss': 'Spellbound', 'slayer': 'Golden Dragonfire'}
 # (Noah: "use the swords from Light Greatswords"; "make them required") the swords are Light Greatswords' own models, read from
 # that mod (a requirement): the class swords drawn at 85% by src/Classes.cpp (one-handed), the Bane and the Slayer as they are
 LGS = {'radiant': 'silver', 'carian': 'stahlrim', 'shadowflame': 'daedric', 'spellbound': 'nordic', 'bane': 'dragonbone', 'slayer': 'akaviri'}
 def lgs(k): return f'Light Greatswords\\{LGS[k]}\\LightGreatsword.nif'
 # (Noah: "hang them at the hip") the four class swords: our copies sheathed at the hip (src/ArmorForge.cpp BuildHipBlades)
 def hip(k): return f'CurseOfAlduin\\hipblades\\{LGS[k]}.nif'
-crystal_weapon('riftblade', 'COA_Riftblade', 'Radiant Quarterstaff', hip('radiant'), '1st_riftblade',
+crystal_weapon('riftblade', 'COA_Riftblade', 'Void Quarterstaff', hip('radiant'), '1st_riftblade',
     SWORD_DESC['radiant'],
     (900, 10.0, 10))
 crystal_weapon('carianblade', 'COA_CarianBlade', 'Carian Wand', hip('carian'), '1st_kvblue',
@@ -840,7 +840,7 @@ for n, t in enumerate(MAD_GLOW, start=1):
 BV_COL = {   # fill, edge, spark keys (bright, mid, dark)
     'alch':     ((150, 40, 255), (200, 110, 255), ((245, 220, 255), (185, 90, 255), (90, 10, 190))),
     'carian':   ((70, 130, 255), (150, 200, 255), ((235, 245, 255), (120, 180, 255), (40, 70, 220))),
-    'radiant':  ((235, 238, 255), (255, 255, 255), ((255, 255, 255), (235, 240, 255), (190, 205, 255))),
+    'radiant':  ((122, 48, 200), (175, 120, 245), ((235, 215, 255), (150, 80, 230), (70, 15, 130))),   # (Noah, Dec 5: the Summoner's dark purple, its robe's)
     'ss_none':  ((220, 30, 20), (255, 80, 50), ((255, 210, 180), (240, 60, 30), (140, 0, 0))),
     'ss_fire':  ((255, 110, 20), (255, 170, 60), ((255, 240, 200), (255, 150, 40), (220, 50, 10))),
     'ss_frost': ((120, 200, 255), (190, 235, 255), ((240, 250, 255), (150, 215, 255), (60, 140, 230))),

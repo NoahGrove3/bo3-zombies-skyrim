@@ -66,6 +66,9 @@ JOBS = {
     # Spellsword's Spell Aegis bursting outward (burst: nova) in each of its elements
     'mist_shadowfire': ('shadowfire', 'ground', 'mist', 1, 2048),
     **{f'nova_{el}': (el, 'burst', 'nova', .8, 4096) for el in ['fire', 'frost', 'shock', 'holy', 'arcane']},
+    # (Noah, Dec 5: the Summoner's in its robe's dark purple) the Void Strike's impact and the Pillar of the Void
+    'impact_void': ('void', 'impact', 'core', 1, 2048),
+    'pillar_void': ('void', 'above', 'pillar', 1, 4096),
 }
 
 

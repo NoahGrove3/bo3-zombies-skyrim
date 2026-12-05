@@ -43,6 +43,7 @@ COL = {
     'white': '#eaf1ff', 'blue': '#4f8bff', 'iceblue': '#8fd8ff', 'orange': '#ff7a1f', 'red': '#e0262b', 'green': '#48d058',
     'poison': '#9be03a', 'drain': '#6e5bff', 'purple': '#a54bff', 'moon': '#c9d4e8', 'fear': '#c0182a', 'gold': '#ffc54a',
     'ss_none': '#ff4a32', 'arcane': '#a8c4ff', 'shockv': '#9f8cff', 'shadow': '#9a3bff', 'carian': '#4682ff',
+    'void': '#7a30c8',   # (Noah, Dec 5: the Summoner's dark purple, its robe's)
 }
 # each weapon: its model, its steel (shape names; '*' any lit shape), the height band that is steel (y from, to), its look and
 # colour (Noah's picks, the workshop 2026-11-25)
@@ -114,13 +115,13 @@ LEFT = {'tab_stormtalons_l', 'tab_talons_l', 'tab_cinderclaws_l'}
 BV_KEYS = ['alch', 'carian', 'radiant', 'ss_none', 'ss_fire', 'ss_frost', 'ss_shock', 'ss_sun', 'ss_blood', 'slayer',
            'carian1', 'radiant_L', 'ss_none_L', 'ss_fire_L', 'ss_frost_L', 'ss_shock_L', 'ss_sun_L', 'ss_blood_L',
            'alch_L']   # (18, Nov 29 afternoon: the Alchemist's Legendary - the same living flame twice over, src/Classes.cpp HandLookKey)   # (Nov 27 final: 10 Destruction's Tier I; 11-17 the Legendary layers: src/Classes.cpp HandLookKey)
-BV_PICK = {'alch': ('o1', 'shadow'), 'carian': ('o1', 'purple'), 'radiant': ('o2', 'gold'), 'ss_none': ('o1', 'white'), 'ss_fire': ('o2', 'orange'), 'ss_frost': ('o1', 'iceblue'), 'ss_shock': ('o1', 'iceblue'), 'ss_sun': ('o1', 'orange'), 'ss_blood': ('o1', 'blue'), 'slayer': ('o3', 'gold')}   # (Noah's picks, the workshop 2026-11-25, doc 8cd53a1; ss_fire and slayer changed in doc 5865977, 2026-11-26)
+BV_PICK = {'alch': ('o1', 'shadow'), 'carian': ('o1', 'purple'), 'radiant': ('o2', 'void'), 'ss_none': ('o1', 'white'), 'ss_fire': ('o2', 'orange'), 'ss_frost': ('o1', 'iceblue'), 'ss_shock': ('o1', 'iceblue'), 'ss_sun': ('o1', 'orange'), 'ss_blood': ('o1', 'blue'), 'slayer': ('o3', 'gold')}   # (Noah's picks, the workshop 2026-11-25, doc 8cd53a1; ss_fire and slayer changed in doc 5865977, 2026-11-26)
 # (Noah's final tier picks, Nov 27: Destruction Tier I Sorcery then Glintstone Mist; Legendary: the Summoner's + Dawn Halo, the
 # Spellsword's + Spellbound; the Alchemist and Destruction at their brightest - the tier's strength alone)
 BV_PICK.update({'carian1': ('o3', 'purple'), 'radiant_L': ('o1+o3', 'gold'), 'slayer': ('o4+o1', 'gold')})
 # (Noah's tier ladders, Nov 29: the Alchemist's Shadowflame Look 1 through every tier, the Summoner's Look 2 with Look 3 laid over it at
 # Legendary; the Battle-mage's and the Spellsword's as they were)
-BV_PICK.update({'radiant_L': ('o2+o3', 'gold')})
+BV_PICK.update({'radiant_L': ('o2+o3', 'void')})   # (Noah, Dec 5: the Summoner's dark purple)
 BV_PICK.update({k + '_L': (BV_PICK[k][0] + '+o2', BV_PICK[k][1]) for k in ['ss_none', 'ss_fire', 'ss_frost', 'ss_shock', 'ss_sun', 'ss_blood']})
 BV_PICK['ss_fire_L'] = ('o2+o1', BV_PICK['ss_fire'][1])
 BV_PICK['alch_L'] = ('o1+o1', 'shadow')

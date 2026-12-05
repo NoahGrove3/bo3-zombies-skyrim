@@ -31,6 +31,8 @@ const ELEM = {
   shock: { c: ['#120a40', '#7b6cff', '#f4f2ff'], rise: 0.4, nsc: 2.6, spark: 'spark', bolts: true, light: '#b9a8ff', tint: [.6, .75, 1] },
   shadowfire: { c: ['#050008', '#7a1cff', '#efc8ff'], rise: 1.0, nsc: 2.2, spark: 'ember', dark: true, light: '#9a3bff', tint: [.7, .3, 1] },
   holy: { c: ['#4a2c00', '#ffc23a', '#ffffff'], rise: 0.6, nsc: 1.5, spark: 'mote', rays: true, light: '#ffd56a', tint: [1, .85, .45] },
+  // (Noah, Dec 5: the Summoner's effects "from gold to dark purple to match the class color and armor") the Summoner robe's violet
+  void: { c: ['#12041f', '#7a30c8', '#e6d2ff'], rise: 0.6, nsc: 1.5, spark: 'mote', rays: true, light: '#9a5bff', tint: [.55, .25, .95] },
   poison: { c: ['#071400', '#5fc21c', '#e4ff8a'], smoke: true, rise: 0.15, nsc: 1.8, spark: 'drip', light: '#9be03a', tint: [.35, .9, .2] },
   arcane: { c: ['#070c3a', '#4f86ff', '#e8f0ff'], rise: 0.3, nsc: 1.9, spark: 'mote', runes: true, light: '#8fb4ff', tint: [.5, .65, 1] },
   blood: { c: ['#140000', '#9a0010', '#ff5a48'], smoke: true, rise: 0.2, nsc: 2.0, spark: 'drip', light: '#c0182a', tint: [.9, .08, .05] },
@@ -41,7 +43,7 @@ const ELEM = {
   wind: { c: ['#163042', '#8fcbe8', '#f4fcff'], smoke: true, rise: 0.35, nsc: 1.1, spark: 'streak', swirl: true, dust: true, light: '#bfe6ff', tint: [.75, .9, 1] },
 };
 // the colours a weapon look is drawn in (viewer.js COLS keys) -> the element it moves like
-const LOOK_ELEM = { shadow: 'shadowfire', purple: 'shadowfire', gold: 'holy', white: 'holy', blue: 'arcane', carian: 'arcane', iceblue: 'frost', orange: 'fire', red: 'fire',
+const LOOK_ELEM = { shadow: 'shadowfire', purple: 'shadowfire', gold: 'holy', white: 'holy', void: 'void', blue: 'arcane', carian: 'arcane', iceblue: 'frost', orange: 'fire', red: 'fire',
   green: 'poison', poison: 'poison', drain: 'arcane', moon: 'spirit', fear: 'blood', ss_none: 'fire', arcane: 'arcane', shockv: 'shock' };
 // (additive: one + one, the colour's own brightness added - the shaders write alpha 0 for it)
 const ADD = () => ({ blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor });

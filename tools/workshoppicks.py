@@ -73,7 +73,7 @@ def main():
              ('Rimewick Quarterstaff', 'lanternwick'), ('Cinderclaws', 'cinderclaws'), ('Eclipse Edge', 'eclipse'), ('The Wandering Star', 'wanderstar'), ('Frostmourn Rapier', 'frostmourn'),
              ('Silver Reaping Scythe', 'silverscythe'), ('Bonereaper', 'bonereaper'), ('Wyrmtooth Scythe', 'wyrmtooth'), ('Bloodmoon Scythe', 'bloodmoon'),
              ('Wyrmspine Javelin', 'javelin'), ("Soulcaller's Staff", 'soulcaller'), ('Mutagen Staff', 'mutagen'), ('Dragon Slayer', 'slayer'), ("Alduin's Bane", 'bane'),
-             ('Shadowflame Scythe', 'scythe'), ('Carian Wand', 'wand'), ('Radiant Quarterstaff', 'staff'), ('Spellbound Rapier', 'rapier')]
+             ('Shadowflame Scythe', 'scythe'), ('Carian Wand', 'wand'), ('Void Quarterstaff', 'staff'), ('Spellbound Rapier', 'rapier')]
     L += ['\tinline constexpr std::pair<const char*, const char*> kWeaponKey[] = {'] + [f'\t\t{{ "{n}", "w:{k}" }},' for n, k in NAMES] + ['\t};']
     # the owners (src/Gun.cpp FxScope) and the card each speaks for
     own = [(a['owner'], a['owner'] if a['owner'] in SX['cards'] else a['card']) for a in realfx.ABIL]   # (an owner with his Sounds tab's own card speaks for itself)

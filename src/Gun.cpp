@@ -2412,7 +2412,7 @@ namespace coa
 				}
 				if (stopped) broke = true, l.gone = l.s.range + 1.0f;
 				if (broke) {   // its shatter where it struck: a burst of its own colour
-					static const std::unordered_map<std::string_view, int> kElem{ { "purple", 9 }, { "carian", 1 }, { "white", 4 }, { "red", 0 }, { "fire", 0 }, { "frost", 1 },
+					static const std::unordered_map<std::string_view, int> kElem{ { "purple", 9 }, { "void", 9 }, { "carian", 1 }, { "white", 4 }, { "red", 0 }, { "fire", 0 }, { "frost", 1 },
 						{ "shock", 2 }, { "sun", 4 }, { "blood", 5 }, { "arcane", 5 }, { "gold", 8 }, { "bane", 3 } };
 					int el = 4;
 					for (auto& [k, e] : kElem) if (l.s.model.find(std::string("arc_") + std::string(k) + ".nif") != std::string::npos) el = e;
@@ -2876,7 +2876,7 @@ namespace coa
 			// fades", "Golden motes rising") a bolt of sunlight drops out of the sky; where it lands Mysticism's sunburst goes off, the
 			// pillar of sunlit fire rises turning (a cyclone that stands: it spins, swells as it ends, and is gone), and golden sparks
 			// rise round its foot (fxmap.ini sun_bolt, sun_burst, sun_pillar, sun_motes) - about half a second from the call to the strike
-			// (Noah, 2026-11-25: the Radiant Quarterstaff's "white" - fxmap.ini sun_*_white; Holy Water keeps the gold)
+			// (Noah, 2026-11-25: the Radiant Quarterstaff's "white" - fxmap.ini sun_*_white, Dec 5 the Void Quarterstaff's dark purple; Holy Water keeps the gold)
 			const float life = std::max(1.2f, a_secs);
 			Lob(a_white ? "CurseOfAlduin\\fx\\sun_bolt_white.nif" : "CurseOfAlduin\\fx\\sun_bolt.nif", a_at + RE::NiPoint3{ 0, 0, 1800.0f }, RE::NiPoint3{ 0, 0, -4200.0f }, 1.0f, [life, a_white](const RE::NiPoint3& at) {
 				QueueFx(a_white ? "CurseOfAlduin\\fx\\sun_burst_white.nif" : "CurseOfAlduin\\fx\\sun_burst.nif", at, 1.0f, 0.0f, life, false);

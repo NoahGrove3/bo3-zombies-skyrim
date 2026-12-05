@@ -761,9 +761,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// design" - the drafts approved) a motto, then what it fights with, how it grows, what it starts with
 			static const Card kCards[4] = {
 				{ "SUMMONER", "Conjurer of the College of Winterhold", IM_COL32(170, 120, 255, 255), "Never fight alone.",
-				  "Summoned beasts, the risen dead, Daedra and Dwemer machines, with the Radiant Quarterstaff in hand",
+				  "Summoned beasts, the risen dead, Daedra and Dwemer machines, with the Void Quarterstaff in hand",
 				  "Each freed city opens a new family of summons; every one can be raised to Legendary",
-				  "Radiant Quarterstaff \xC2\xB7 Conjure Wolf \xC2\xB7 Conjure Skeleton \xC2\xB7 Summoner Set" },
+				  "Void Quarterstaff \xC2\xB7 Conjure Wolf \xC2\xB7 Conjure Skeleton \xC2\xB7 Summoner Set" },
 				{ "DESTRUCTION", "Battle-mage of the College of Winterhold", IM_COL32(255, 120, 60, 255), "Unmake the dead with the elements.",
 				  "Fire, frost, shock, sun and arcane spells cast from range, and the Carian Wand",
 				  "Freed cities open new elements; every spell and the wand climb to Legendary",

@@ -85,7 +85,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		// Radiant Strike: each strike flares with sunlight that sears the dead and blinds them for a moment
 		// (Noah, Nov 27: "I want the preview effects in this workshop to be exactly how it shows in game") the preview's own impact,
 		// baked (tools/fxbake.py): holy, impact core
-		Gun::BakedAt("impact_holy", a_target->GetPosition() + RE::NiPoint3{ 0, 0, -10.0f });
+		Gun::BakedAt("impact_void", a_target->GetPosition() + RE::NiPoint3{ 0, 0, -10.0f });   // (Noah, Dec 5: dark purple)
 		Gun::Burn(a_target, MoveWhole() * 0.035f * pw, 3.0f, -1);
 		Gun::Knock(a_target, 0.25f);
 	} else if (cls == 3 && !a_power) {
@@ -235,7 +235,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 			const float d = f->GetPosition().GetDistance(me);
 			if (d < best) best = d, at = f->GetPosition();
 		}
-		Gun::BakedAt("pillar_holy", at, Gun::kBakedScale * (1.0f + 0.1f * static_cast<float>(t - 2)));
+		Gun::BakedAt("pillar_void", at, Gun::kBakedScale * (1.0f + 0.1f * static_cast<float>(t - 2)));
 		Gun::BlastSound("lightmassive", at, 0.9f);
 		const float r = 280.0f + 40.0f * static_cast<float>(t - 2);
 		Tasks::Later(0.35f, [at, r, pw] {
@@ -501,9 +501,9 @@ void MovesTick(float a_dt)
 	const int cls = w ? SwordClass(w) : -1;
 	if (drawn && cls == 0 && MoveTier(w) >= kSpecialTier) {
 		const float pw = MovePw(w);
-		Gun::Halo(3, "CurseOfAlduin\\fx\\lightorb.nif", 0.32f, 2.4f, [pw](RE::Actor* a) {
+		Gun::Halo(3, "CurseOfAlduin\\fx\\lightorb_void.nif", 0.32f, 2.4f, [pw](RE::Actor* a) {
 			if (!a || a->IsDead()) return;
-			Gun::BakedAt("impact_holy", a->GetPosition() + RE::NiPoint3{ 0, 0, -10.0f }, Gun::kBakedScale * 0.8f);
+			Gun::BakedAt("impact_void", a->GetPosition() + RE::NiPoint3{ 0, 0, -10.0f }, Gun::kBakedScale * 0.8f);
 			Gun::Burn(a, MoveWhole() * 0.03f * pw, 3.0f, -1);
 			Gun::Knock(a, 0.2f);
 		});
