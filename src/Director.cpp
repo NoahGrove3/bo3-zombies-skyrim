@@ -1523,6 +1523,11 @@ namespace coa
 			}
 			return -1;
 		}
+		int BossEvery()   // (the boss rows' own: every 5th night)
+		{
+			for (const auto& e : gen::kEnemies) if (e.bossEvery > 0 && e.id != std::string_view("herald")) return e.bossEvery;
+			return 5;
+		}
 		int BossRow()
 		{
 			if (g_wantHerald) {
@@ -2578,7 +2583,10 @@ namespace coa
 			g_champ.slainTonight = false;
 			g_bossNight = false;
 			if (!g_boss.handle.get()) g_wantHerald = false;
-			if (const int row = BossRow(); !Coop::Client() && row >= 0 && a_round >= gen::kEnemies[row].minRound && a_round % gen::kEnemies[row].bossEvery == 0) {
+			// (Dec 5, the nights' lineup: night 5's kept mini-boss never came - its row has no bossEvery and comes "from night 99", so
+			// the old test, the row's own minRound and bossEvery, let it by) a boss night is every boss row's 5th night: night 5 the
+			// kept mini-boss, from night 10 the bosses in turn, each from its own first night
+			if (const int row = BossRow(); !Coop::Client() && row >= 0 && a_round % BossEvery() == 0 && (a_round < 2 * BossEvery() || a_round >= gen::kEnemies[row].minRound)) {
 				g_boss.spawnIn = gen::boss::spawnDelay;
 				g_bossNight = true;  // (Noah: a boss night every 5th night - a power-up waits at its dawn)
 			}
