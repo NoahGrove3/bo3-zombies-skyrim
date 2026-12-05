@@ -1028,12 +1028,14 @@ for key, fill, edge in (('sun', (255, 190, 70), (255, 230, 150)), ('violet', (13
     # edge brighter
     d = bytearray(tsub('efsh_enchpurple', 'DATA'))
     d[0] |= 0x08
-    struct.pack_into('<f', d, 0x20, 2.2)     # (the fill's lasting strength)
+    # (Dec 4 night, his pick: "tone it down" - the fill had drenched armour, hair, face and the weapon in blotchy noise) the flowing
+    # fill about a third as strong, the rim at the edges brighter
+    struct.pack_into('<f', d, 0x20, 0.75)    # (the fill's lasting strength)
     struct.pack_into('<f', d, 0x24, 0.18)    # (its breath)
     struct.pack_into('<f', d, 0x28, 0.55)
     struct.pack_into('<f', d, 0x2C, 0.04)    # (the noise drifting across)
     struct.pack_into('<f', d, 0x30, -0.11)   # (and up)
-    struct.pack_into('<f', d, 0x48, 2.4)     # (the edge's lasting strength)
+    struct.pack_into('<f', d, 0x48, 3.0)     # (the edge's lasting strength)
     d[0x10:0x13] = bytes(fill)
     d[0x38:0x3B] = bytes(edge)
     # (Dec 4, the play-test: every set's sheen came out violet and pink - the Spellsword's "dark blue", Destruction's "light blue" - the
