@@ -1175,6 +1175,7 @@ namespace coa
 		// of the dead rise
 		bool g_devCalm = false;
 		std::unordered_set<RE::FormID> g_devShown;   // (foeshow's: never crumbled by day - they stand to be photographed)
+		bool g_devShowing = false;                   // (foeshow raising one: any kind, a cloak and all)
 		void Vanish(RE::Actor* a);   // (below)
 		// (Noah, Dec 2: his Sounds tab) each boss, mini-boss and word-dragon arrives with its own sound
 		std::optional<gen::Sound> ArriveOf(int a_row)
@@ -1396,7 +1397,9 @@ namespace coa
 				const bool person = actor->GetRace() && actor->GetRace()->GetPlayable();
 				if (!(vanilla && person)) MakeHeadlong(cs);
 			}
-			if (kindRow.bossEvery <= 0 && UsesCloak(actor)) {
+			// (Dec 5, the Easter egg pass: the Elixir's last step never came - its Matriarch, a Winged Twilight, wears a cloak spell and
+			// was put away as she rose) a champion, a boss of a quest or a trial's elite, raised through its portal, keeps its cloak
+			if (kindRow.bossEvery <= 0 && g_summonRaise == 0 && !g_devShowing && UsesCloak(actor)) {
 				g_cloakBanned.insert(*pick);
 				logger::warn("night: {} ({}) fights in a cloak spell - put away, its kind rises no more", actor->GetName(), kindRow.id);
 				Vanish(actor);
@@ -4483,7 +4486,9 @@ namespace coa
 			const float yaw = p->GetAngleZ();
 			const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ std::sin(yaw) * 350.0f, std::cos(yaw) * 350.0f, 0.0f };
 			const bool calm = std::exchange(g_devCalm, false);
+			g_devShowing = true;
 			DevSpawnAt(a_row, at, yaw * 57.2958f + 180.0f);
+			g_devShowing = false;
 			g_devCalm = calm;
 			RE::Actor* a = nullptr;
 			for (auto& [id, row] : g_ours) {
