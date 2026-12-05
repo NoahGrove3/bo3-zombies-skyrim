@@ -273,7 +273,11 @@ namespace coa
 			}
 			RE::NiPoint3 at = a_at;
 			float        land = 0;
-			if (RE::TES::GetSingleton()->GetLandHeight(at, land)) {
+			// (Dec 4, the city tests) the floor at the spot first - a street or a stair over the land (Solitude's arch, Markarth's
+			// stone) - and only where nothing is found the land itself
+			if (const auto floor = Director::GroundAt(at, 300.0f)) {
+				at.z = *floor;
+			} else if (RE::TES::GetSingleton()->GetLandHeight(at, land)) {
 				at.z = land;
 			}
 			probe->SetPosition(at);
@@ -1118,6 +1122,7 @@ namespace coa
 			s.done = (1 << a_trial) - 1, s.active = 0, s.prog = 0;
 			Put(z, s);
 			ClearRun();
+			g_dark &= ~(1u << z);   // (Dec 4, the city tests: a trial failed earlier this night left the altar dark - the kit's trial never woke)
 			g_testerForce = true;
 			StartTrial(z, a_trial);
 			g_testerForce = false;

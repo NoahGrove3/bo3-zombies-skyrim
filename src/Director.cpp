@@ -647,7 +647,10 @@ namespace coa
 				}
 			}
 			float land = 0;
-			if (!interior && RE::TES::GetSingleton()->GetLandHeight(pos, land)) {
+			// (Dec 4, the city tests) a city's streets before the land under them (Solitude's arch stands far over its land)
+			if (const auto floor = !interior ? WalkTop(a_player->GetParentCell(), { pos.x, pos.y, base.z }, 500.0f) : std::nullopt; floor && std::abs(*floor - base.z) < 700.0f) {
+				pos.z = *floor + R.spawnHeightOffset;
+			} else if (!interior && RE::TES::GetSingleton()->GetLandHeight(pos, land)) {
 				pos.z = land + R.spawnHeightOffset;
 			}
 			return pos;
@@ -1198,8 +1201,12 @@ namespace coa
 			const bool interior = cell->IsInteriorCell();
 			RE::NiPoint3 pos = a_at ? *a_at : SpawnSpot(a_player);
 			if (a_at && !interior) {
+				// (Dec 4, the city tests: a seal's guard in Solitude rose on the land far under the arch's streets) the floor at the
+				// spot first, the land only where there is none
 				float land = 0;
-				if (RE::TES::GetSingleton()->GetLandHeight(pos, land)) {
+				if (const auto floor = WalkTop(cell, pos, 300.0f)) {
+					pos.z = *floor + R.spawnHeightOffset;
+				} else if (RE::TES::GetSingleton()->GetLandHeight(pos, land)) {
 					pos.z = land + R.spawnHeightOffset;
 				}
 			}
@@ -2253,7 +2260,9 @@ namespace coa
 					const float a = (k + 0.5f * ring) * 6.2832f / n;
 					RE::NiPoint3 at{ here.x + std::cos(a) * r + jitter(g_rng), here.y + std::sin(a) * r + jitter(g_rng), here.z };
 					float land = at.z;
-					if (RE::TES::GetSingleton()->GetLandHeight(at, land)) {
+					if (const auto floor = WalkTop(p->GetParentCell(), at, 500.0f); floor && std::abs(*floor - here.z) < 700.0f) {
+						at.z = *floor;   // (the streets of a raised city before the land under them)
+					} else if (RE::TES::GetSingleton()->GetLandHeight(at, land)) {
 						at.z = land;
 					}
 					auto* base = RE::TESForm::LookupByID<RE::TESBoundObject>(kMist[(k + ring) % std::size(kMist)]);

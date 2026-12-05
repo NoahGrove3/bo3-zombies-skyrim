@@ -454,9 +454,14 @@ namespace coa::Picks
 				auto at = a->GetPosition();
 				float land = at.z;
 				if (!RE::TES::GetSingleton()->GetLandHeight(at, land) || at.z - land < 600.0f) continue;
+				// (Dec 4, the city tests: Solitude's streets stand on the arch some 2,000 over its land - every one of the dead walking
+				// them was "held over the land" and dropped under the city, then raised again near you, over and over) only one
+				// that is truly off the ground - Skyrim calls it in the air - counts; one on a street, a bridge or a roof is standing
+				if (!a->IsInMidair()) continue;
 				const float t = (high.contains(a->GetFormID()) ? high[a->GetFormID()] : 0.0f) + 0.5f;
 				if (t >= 4.0f) {
-					at.z = Director::GroundAt({ at.x, at.y, land }, 200.0f).value_or(land) + 10.0f;
+					// set down on the first floor under its feet (a street under it before the land far below)
+					at.z = Director::GroundAt({ at.x, at.y, at.z - 120.0f }, 0.0f).value_or(Director::GroundAt({ at.x, at.y, land }, 200.0f).value_or(land)) + 10.0f;
 					a->SetPosition(at, true);
 					a->EnableAI(true);
 					logger::info("night: {} was held {:.0f} over the land - set down", a->GetName(), a->GetPosition().z - land);
