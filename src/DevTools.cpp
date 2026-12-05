@@ -423,9 +423,9 @@ namespace coa
 				in >> b;
 				Save::SetDragonBond(b);
 				logger::info("dev: dragon bond {}", Save::DragonBond());
-			} else if (cmd == "egg" || cmd == "eggjump" || cmd == "eggnext" || cmd == "eggto" || cmd == "eggsay" || cmd == "eggsign" || cmd == "eggreset") {
+			} else if (cmd == "egg" || cmd == "eggjump" || cmd == "eggnext" || cmd == "eggto" || cmd == "eggsay" || cmd == "eggsign" || cmd == "eggreset" || cmd == "eggcast" || cmd == "eggflask" || cmd == "eggkill" || cmd == "eggslay") {
 				std::string arg;
-				in >> arg;
+				std::getline(in >> std::ws, arg);
 				Eggs::Dev(cmd, arg);
 			} else if (cmd == "altarhide") {  // altarhide: the altars not yet freed sink back, to rise again when you come near
 				Shops::DevAltarHide();

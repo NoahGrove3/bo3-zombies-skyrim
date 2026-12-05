@@ -1,5 +1,6 @@
 #include "CurseOfAlduin.h"
 #include "WorkshopPicks.h"
+#include <sstream>
 
 // (Noah: "one longer Easter egg for each class ... make the wonders harder to obtain") the hidden quests, Black Ops style
 // (sheet: eggs): one per class, waking once six cities are freed, never explained in game - and finishing it is the
@@ -1113,7 +1114,7 @@ namespace coa::Eggs
 					// (The Eye of Magnus) each seal opens to a spell of its own element cast close by
 					if (mech == "seals") {
 						for (auto& m : g_live.marks) {
-							if (!m.taken && !m.told && pp.GetDistance(m.at) < 400.0f) m.told = true, Hud::QuestBanner(fmt::format("A {} seal. It wants {}.", m.el == 1 ? "ember" : m.el == 2 ? "rime" : "storm", kEl[m.el]), 3.0f);
+							if (!m.taken && !m.told && pp.GetDistance(m.at) < 400.0f) m.told = true, Hud::QuestBanner(fmt::format("{} seal. It wants {}.", m.el == 1 ? "An ember" : m.el == 2 ? "A rime" : "A storm", kEl[m.el]), 3.0f);
 						}
 						if (const int i = AimedMark(g_live.marks, pp, 1400.0f, true); i >= 0) {
 							auto& m = g_live.marks[i];
@@ -2075,6 +2076,48 @@ namespace coa::Eggs
 			ClearSign(true);
 			g_sign = {};
 			logger::info("dev: eggsign - {}'s sign comes now", SignQuest() >= 0 ? gen::kEggs[SignQuest()].title : "no");
+		} else if (a_cmd == "eggcast" && p) {   // (Dec 5, the Easter egg pass) eggcast <1 fire|2 frost|3 storm|4 sun>: a cast of that element, here
+			int el = 1;
+			try { el = std::stoi(std::string(a_arg)); } catch (...) {}
+			g_castEl = std::clamp(el, 1, 4), g_castAt = std::chrono::steady_clock::now(), g_castFrom = p->GetPosition();
+			logger::info("dev: eggcast {}", g_castEl);
+		} else if (a_cmd == "eggflask" && p) {   // eggflask <0-5>: a flask of that element burst on the nearest of the step's things (or here)
+			int el = 0;
+			try { el = std::stoi(std::string(a_arg)); } catch (...) {}
+			RE::NiPoint3 at = p->GetPosition();
+			float        best = 2500.0f;
+			auto closer = [&](const RE::NiPoint3& q) { if (const float d = q.GetDistance(p->GetPosition()); d < best) best = d, at = q; };
+			for (const auto& m : g_live.marks) {
+				if (auto g = m.guard.get()) closer(g->GetPosition());
+				else if (!m.taken) closer(m.at);
+			}
+			if (auto b = g_live.boss.get()) closer(b->GetPosition());
+			OnFlask(std::clamp(el, 0, 5), at);
+			logger::info("dev: eggflask {} at ({:.0f},{:.0f},{:.0f})", el, at.x, at.y, at.z);
+		} else if (a_cmd == "eggkill") {   // eggkill <how 0-3> [element]: a class kill counted (0 summons, 1 Destruction, 2 flask, 3 blade)
+			std::istringstream in{ std::string(a_arg) };
+			int how = 0, el = 0;
+			in >> how >> el;
+			OnClassKill(how, el);
+			if (const int e = Active(); e >= 0) logger::info("dev: eggkill {} {} - step {} at {}", how, el, Step(e) + 1, Prog(e));
+		} else if (a_cmd == "eggslay" && p) {   // eggslay: the step's boss (or the nearest of the risen) struck down
+			RE::Actor* t = g_live.boss.get().get();
+			if (!t || t->IsDead()) {
+				float best = 3000.0f;
+				t = nullptr;
+				for (auto& h : g_live.foes) if (auto a = h.get(); a && !a->IsDead() && a->GetPosition().GetDistance(p->GetPosition()) < best) best = a->GetPosition().GetDistance(p->GetPosition()), t = a.get();
+				if (!t) {
+					RE::TES::GetSingleton()->ForEachReferenceInRange(p, 3000.0f, [&](RE::TESObjectREFR* r) {
+						auto* a = r ? r->As<RE::Actor>() : nullptr;
+						if (a && a != p && !a->IsDead() && !a->IsPlayerTeammate() && a->IsHostileToActor(p)) {
+							if (const float d = a->GetPosition().GetDistance(p->GetPosition()); d < best) best = d, t = a;
+						}
+						return RE::BSContainer::ForEachResult::kContinue;
+					});
+				}
+			}
+			if (t) t->KillImmediate();
+			logger::info("dev: eggslay {}", t ? t->GetName() : "- none near");
 		} else if (a_cmd == "eggreset") {
 			for (int e = 0; e < kCount; ++e) SetRaw(e, 0), SetTowns(e, 0), SetOpenSaid(e, false), SetBit(12 + e, false);
 			Clear();

@@ -1161,7 +1161,7 @@ namespace coa
 					if (auto* w = src ? src->As<RE::TESObjectWEAP>() : nullptr; w && w->formEnchanting) ench = " enchanted " + FormLabel(w->formEnchanting);
 					g_lastHitOnYou = { fmt::format("{} with {}{}{}{}", a_event->cause->GetName(), FormLabel(src), ench, proj ? " projectile " + FormLabel(proj) : std::string(),
 						a_event->flags.any(RE::TESHitEvent::Flag::kPowerAttack) ? " (power attack)" : ""), std::chrono::steady_clock::now() };
-					if (static int said = 0; said++ < 400) logger::info("hit you: {}", g_lastHitOnYou.what);
+					if (static int said = 0; said++ < 40) logger::info("hit you: {}", g_lastHitOnYou.what);
 				}
 				// (Tiny Terrors) a shrunk one falls to a single blow of yours, your summons' or your party's
 				if (a_event && a_event->target && a_event->cause) {
@@ -1423,7 +1423,7 @@ namespace coa
 					if (auto* c = a_event->caster.get(); c && c != RE::PlayerCharacter::GetSingleton()) {
 						auto* mgef = RE::TESForm::LookupByID<RE::EffectSetting>(a_event->magicEffect);
 						g_lastEffectOnYou = { fmt::format("{} cast {} (archetype {})", c->GetName(), FormLabel(mgef), mgef ? static_cast<int>(mgef->GetArchetype()) : -1), std::chrono::steady_clock::now() };
-						if (static int said = 0; said++ < 400) logger::info("effect on you: {}", g_lastEffectOnYou.what);
+						if (static int said = 0; said++ < 40) logger::info("effect on you: {}", g_lastEffectOnYou.what);
 					}
 					Perks::OnEffect(a_event->magicEffect);
 				} else if (a_event && a_event->caster.get() == RE::PlayerCharacter::GetSingleton() && a_event->target) {
