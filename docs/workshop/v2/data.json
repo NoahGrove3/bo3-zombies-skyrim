@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "a4adbde",
+  "sha": "56b6780",
   "date": "2026-12-05",
-  "label": "Your video and pictures: the altar prompt on the stone, the altars out of the grass, the Tab menu answering, Settings with Save, Quick Revive's fall, the underwear, the night number after 10, the purple ghosts",
-  "extra": "The DLL and .asi from a4adbde, the plugin, the altar's platform and its new solid, the underwear meshes, sliders and textures (old ones in Data\\_to_delete\\before_ce954f1)."
+  "label": "While you were away: our own grass guard, flasks thrown with an aim, the cloak's trailing embers, Skyrim's own swing, the XP pop-up and night counter, the scythe, the soft blue ring, the shimmer and the Alchemist's green, the D-pad altar, the trials moved, no XP from the dead, the controller swap",
+  "extra": "The DLL and .asi from 56b6780, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience's files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>."
  },
  "systems": [
   {
@@ -1747,7 +1747,7 @@
    "sys": "combat",
    "t": "Weapon trails",
    "st": "replaced",
-   "what": "Replaced by the weapon looks made subtle (Dec 4, 5547969): a thin edge glint and a blade ribbon on every swing - the old flames, mist, sparks and clouds are gone. Before: Your pick: a streak of light behind every swing, in the colour of the look your weapon wears (the scythe's shadowflame, the wand's glintstone, radiant gold, the rapier's spell...; a warm white otherwise) - a ribbon along the blade from its middle to its point, fading behind it in a sixth of a second, its point's edge brightest. Off in Mod Configuration > Gameplay (Weapon trails).",
+   "what": "Replaced by \"Skyrim's own swing - our trails gone\" (Dec 5).",
    "how": "Swing each class weapon, light and heavy, in both views.",
    "look": "A short coloured streak following the blade, gone a moment after.",
    "note": "",
@@ -1990,13 +1990,13 @@
   {
    "id": "lt_cloak",
    "sys": "world",
-   "t": "The Dragonborn Cloak, as its preview",
+   "t": "The Dragonborn Cloak: embers trailing behind you",
    "st": "ready",
-   "what": "Rebuilt to its preview in 297fa46: small warm embers on three thin rings round you, rising from your feet past your head and fading in and out. On the play-test in your game (Dec 3, 21:50) its sparks were too big and bright and a few flickering embers read as long streaks - your OK to tone it down: smaller, softer sparks (22 to a band, not 40), the streaks gone. In d2ed433, not on your PC yet.",
-   "how": "Wear the cloak at night in third person, standing and walking.",
-   "look": "Small soft warm sparks rising round you, no streaks; warm light on the ground.",
+   "what": "Your note (Dec 5): fire embers that trail softly behind you. 48 small embers live in the world round you, rising and flickering; as you move they are left behind and drift after you, never in front of your eyes. Checked by Claude in the game, walking and running.",
+   "how": "Wear the cloak; stand, walk and run at night.",
+   "look": "Warm sparks rising round you and trailing softly behind as you move.",
    "note": "\"the Dragonborn cloak does not look how it does in the preview on the workshop\"",
-   "since": "d2ed433"
+   "since": "56b6780"
   },
   {
    "id": "ui_statbars",
@@ -2058,8 +2058,8 @@
    "id": "fl_cork",
    "sys": "flasks",
    "t": "Every flask burns with the cork flame",
-   "st": "ready",
-   "what": "Your picks: Blood, Fire, Frost, Poison, Shock and Sun flasks all with the flame at the cork, the nova impact and the swirling liquid at half size; the Philosopher keeps its wisp.",
+   "st": "replaced",
+   "what": "Replaced by \"The cork flame only on the Fire Flask\" (Dec 5).",
    "how": "Throw each flask at the dead.",
    "look": "A small flame at the cork, a nova where it lands, the liquid swirling.",
    "note": "",
@@ -2940,8 +2940,8 @@
    "id": "wfx_trails",
    "sys": "classes",
    "t": "Trails: the weapons' and the armour aura's",
-   "st": "ready",
-   "what": "Your trails ask, every weapon now: the Summoner's quarterstaff, the Alchemist's scythe, the Spellbound Rapier with an element in your other hand and the Carian Wand (Tier I up) shed particles born on the weapon in the world, so a swing leaves a sharp streak behind it; the Dragon Slayer's saber (Tier I up) and the Tablet's weapons leave a gold one (8ae51ed); and with any class's armour aura from Tier I, small motes shed off you stream behind as you move, jump or turn - third person only. The looks themselves are unchanged (the bare Spellbound Rapier still wears nothing, as you asked).",
+   "st": "replaced",
+   "what": "Replaced by \"Skyrim's own swing - our trails gone\" (Dec 5).",
    "how": "Each class at Tier I or higher, and a Tablet weapon: swing fast in first and third person; run, jump and turn in third person.",
    "look": "A crisp streak behind each swing (gold on the Slayer's saber and the Tablet's weapons); motes trailing behind you as you move.",
    "note": "",
@@ -3568,8 +3568,8 @@
    "id": "al_grass",
    "sys": "altars",
    "t": "The altars raised out of the grass",
-   "st": "passed",
-   "what": "Your note (Dec 5): \"there is also grass poking through the echo alter base can you fix that for all the echo alters\" - your pick: \"Raise the altars ... but make it look good and no floating alters\". Every altar's platform stands 40 higher on a sloping stone skirt that runs into the ground; its stone, the floating rocks, the lights, the freed beam and runes rise with it; the walk up is still a gentle ramp. Seen by Claude at Riverwood: no grass on the floor, the skirt in the ground.",
+   "st": "replaced",
+   "what": "Replaced by \"Our own grass guard\" (Dec 5): the altars are back on the ground as they were. Before: Your note (Dec 5): \"there is also grass poking through the echo alter base can you fix that for all the echo alters\" - your pick: \"Raise the altars ... but make it look good and no floating alters\". Every altar's platform stands 40 higher on a sloping stone skirt that runs into the ground; its stone, the floating rocks, the lights, the freed beam and runes rise with it; the walk up is still a gentle ramp. Seen by Claude at Riverwood: no grass on the floor, the skirt in the ground.",
    "how": "Look at an altar in a grassy city (Riverwood, Falkreath); walk up onto it.",
    "look": "No grass through the floor; the altar sits in the ground, nothing floating; no snag walking up.",
    "note": "",
@@ -3640,10 +3640,332 @@
    "look": "Black linen shorts like hers; no prisoner boxers showing.",
    "note": "",
    "since": "a4adbde"
+  },
+  {
+   "id": "gg_grass",
+   "sys": "world",
+   "t": "Our own grass guard: no grass inside our objects",
+   "st": "passed",
+   "what": "Your ask (Dec 5): our own fix for grass growing through things - your pick: only our mod's objects. As Skyrim lays a cell's grass out, we take away every blade standing inside an Echo Altar, its Echo Stone or a Tablet's plinth - at every one in Skyrim - and keep the rest. A cell is cleared when it next loads. If another grass mod has changed the same place in the game, ours stands aside and says so in the log. Checked by Claude in the game: the altars at Riverwood and Falkreath clear, grass right up to their edge.",
+   "how": "Look at an Echo Altar in a grassy city (Riverwood, Falkreath) and a Tablet.",
+   "look": "No grass through the platform or the stones; grass right up to the edge.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "al_dpad",
+   "sys": "altars",
+   "t": "The Echo Altar with the D-pad: tabs left and right, rows up and down",
+   "st": "ready",
+   "what": "Your ask (Dec 5): the altar's menu all on the D-pad - left and right always change the tab; up and down move the rows, and in the Brews row one brew at a time, then on to the next row. Checked by Claude with controller presses sent to the game; the feel on your controller is yours to test.",
+   "how": "Controller: open an Echo Altar; left and right through the tabs; up and down through every row, Brews too.",
+   "look": "One step per press; left / right only change the tab; Brews one at a time.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "ui_stick5",
+   "sys": "menu",
+   "t": "Menus: one step per press after the Tester's Kit",
+   "st": "ready",
+   "what": "Your note (Dec 5): after the Tester's Kit one press of the D-pad moved five or more rows. The left stick was read as still pushed after a menu closed and kept stepping; it is now read straight from the controller and let go whenever a menu opens or closes.",
+   "how": "Controller: take the Tester's Kit, then open the altar, the Tab menu and Settings; press each direction once.",
+   "look": "One row per press everywhere.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "fl_throw",
+   "sys": "flasks",
+   "t": "Flasks thrown: tap to toss, hold to aim",
+   "st": "ready",
+   "what": "Your note (Dec 5): the flasks felt like daggers - your pick: both. A tap tosses the flask ahead; held a moment, an arc of dots in its colour shows where it flies and a ring where it lands; let go to throw it there. The bottle spins on its way. Checked by Claude in the game (the arc, the ring, the fire flask's burst); the feel is yours to test.",
+   "how": "Alchemist with flasks: tap the throw; then hold it, aim, let go - each flask.",
+   "look": "The arc and the ring while held; a spinning bottle landing on the ring.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "fl_burst2",
+   "sys": "flasks",
+   "t": "Every flask bursts in its element and leaves a pool",
+   "st": "ready",
+   "what": "Your note (Dec 5): no explosion on impact, and only the holy and void flasks showed anything (and those broken). Every flask now bursts in its own element where it lands - a flash, sparks, a ring along the ground - and leaves a pool of its colour for a few seconds. The void flask's cloud is the shadowfire puff. Checked by Claude in the game for the fire flask; the rest built the same way.",
+   "how": "Throw each of the six flasks at the ground and at the dead.",
+   "look": "Each its own colour of burst and a pool where it landed.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "fl_hold2",
+   "sys": "flasks",
+   "t": "Flasks held the right way up",
+   "st": "passed",
+   "what": "Your note (Dec 5): sometimes held upside down. In first person both hands now hold the flask upright by its belly. Checked by Claude in the game, both hands.",
+   "how": "First person: draw a flask in each hand.",
+   "look": "Both upright, cork at the top.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "fl_cork2",
+   "sys": "flasks",
+   "t": "The cork flame only on the Fire Flask",
+   "st": "passed",
+   "what": "Your note (Dec 5): fire above every cork. The flame now burns only above the Fire Flask's cork. Checked by Claude in the game.",
+   "how": "Draw each flask.",
+   "look": "Fire above the Fire Flask's cork only.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "wfx_off",
+   "sys": "combat",
+   "t": "Skyrim's own swing - our trails gone",
+   "st": "passed",
+   "what": "Your ask (Dec 5): remove our swing trails and use Skyrim's. Our trails are off on every weapon and the \"Weapon trails\" setting is gone; what you see on a swing is Skyrim's own. Checked by Claude in the game.",
+   "how": "Swing every class weapon.",
+   "look": "No streak of our own behind the swing.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "ui_xp",
+   "sys": "hud",
+   "t": "The XP pop-up at the right, middle of the screen",
+   "st": "ready",
+   "what": "Your ask (Dec 5): the XP pop-up moved to the middle of the screen at the far right. Experience's own messages are turned off (its settings file kept in Data\\_to_delete\\before_dec5_experience); ours shows \"+N XP\" at the right edge, half way down, adding up kills close together and fading.",
+   "how": "Kill a few of the dead in a row.",
+   "look": "\"+N XP\" at the far right, half way down, adding up, then fading.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "hd_nightshow",
+   "sys": "hud",
+   "t": "The night counter shows again",
+   "st": "passed",
+   "what": "Your note (Dec 5): the night counter was invisible. It shows from the moment you have a class: \"0\" before the first night, then the tally. Checked by Claude in the game.",
+   "how": "Start or load; look at the top of the screen before and after a night.",
+   "look": "The night counter always there.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "cw_scythe5",
+   "sys": "classes",
+   "t": "The Shadowflame Scythe: purple flaming blade, held lower",
+   "st": "passed",
+   "what": "Your notes (Dec 5): a purple flaming blade, and \"the hand placement on the scythe should be further down the handle\". The blade burns with a ribbon of violet flame along its edge, fuller at each tier; your hands hold the haft lower down. Checked by Claude in the game, both views.",
+   "how": "The Alchemist's scythe at base, I, III and Legendary, first and third person.",
+   "look": "Violet fire along the blade; hands lower on the haft.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "cw_scythemoves",
+   "sys": "classes",
+   "t": "The scythe's abilities and its card",
+   "st": "ready",
+   "what": "Your note (Dec 5): its abilities broken and \"undefined\" on its description. Every ability's look now draws (they called looks the game never drew: now each is a real 3D effect - Reaping Arc's impact, Shadowfire Eruption's spires, the Philosopher's pillar). The card's \"undefined\" was a number the card read after we had cleared it. Checked by Claude in the game: the Black Pyre's purple spires.",
+   "how": "Alchemist: use each scythe ability; open the scythe's card.",
+   "look": "Each ability its own effect; no \"undefined\" on the card.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "al_ring3",
+   "sys": "altars",
+   "t": "The trial ring: soft blue, along the ground",
+   "st": "passed",
+   "what": "Your ask (Dec 5): a soft blue ring that doesn't go through things. The ring now follows the ground and paths round it, one unbroken line, softer and wider; where a wall or rock stands on it that part goes dark instead of running through. Checked by Claude in the game.",
+   "how": "Start a trial with a ring in a city.",
+   "look": "A soft blue line on the ground; nothing going through walls.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "ar_shimmer",
+   "sys": "armour",
+   "t": "The armour aura: Skyrim's enchant shimmer",
+   "st": "passed",
+   "what": "Your pick (Dec 5): Skyrim's enchant shimmer in the class colour, on the armour only. At Tier I, II and III each worn set piece glows faintly with Skyrim's own enchanted-armour shimmer in your class colour; nothing on your skin, hair or weapon. Checked by Claude in the game.",
+   "how": "Each class set at Tier I, II and III.",
+   "look": "A faint shimmer on the armour only, in the class colour.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "cl_green",
+   "sys": "classes",
+   "t": "The Alchemist in deep forest green",
+   "st": "passed",
+   "what": "Your pick (Dec 5): Deep forest. The Alchemist's armour shimmer, HUD and class colour are deep forest green. Checked by Claude in the game.",
+   "how": "Play the Alchemist.",
+   "look": "Deep forest green wherever the class colour shows.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "ar_wrists",
+   "sys": "armour",
+   "t": "The Alchemist's wrists show",
+   "st": "passed",
+   "what": "Your note (Dec 5): the Alchemist's wrists were invisible. The chest piece and the gloves both claimed the forearms, so the game hid one; the chest piece now leaves them to the gloves. Checked by Claude in the game (Tier III, third person).",
+   "how": "The Alchemist's set at each tier, first and third person.",
+   "look": "Wrists and forearms all there.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "al_spots",
+   "sys": "altars",
+   "t": "Every trial after the first in an open place to fight",
+   "st": "ready",
+   "what": "Your ask (Dec 5): every trial after the first, in every city, moved somewhere good to fight - not a door or a porch. Each was searched for in the game: flat open ground, away from doors, roofs and porches, apart from the other trials, near enough to walk to. 34 of the 40 moved; six had no better ground near their named place and stay where they were: Whiterun's Temple of Kynareth, Windhelm's Grey Quarter, Markarth's Temple of Dibella and Hall of the Dead, Riften's Ratway gate and Winterhold's Ranmir's house.",
+   "how": "In each city, start the second, third and fourth trials.",
+   "look": "Each in open flat ground, room to fight, no door or porch.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "fx_audit5",
+   "sys": "classes",
+   "t": "Every weapon, spell and ability look checked",
+   "st": "passed",
+   "what": "Your ask (Dec 5): a full check of every weapon, spell, ability, look and impact. Found: many looks called a kind of effect the game never draws (flat cards) - nothing showed. Every one now uses a real 3D effect of its element. Checked by Claude in the game for the Black Pyre, the Summoner's Pillar of the Void, the Destruction storm, the Spellsword's pillar and the fire flask.",
+   "how": "Use each class's moves and spells.",
+   "look": "Every move shows its effect.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "st_crash5",
+   "sys": "stability",
+   "t": "The crash (Dec 5, 13:59)",
+   "st": "ready",
+   "what": "Your note (Dec 5): a crash. The crash log points inside the game's own drawing threads with no line of ours on it, so no sure cause. Two suspects are gone: the fading arcs and the copying of those flat-card looks (none are used now). If it happens again, send me the newest crash log.",
+   "how": "Play a few nights as usual.",
+   "look": "No crash; if one comes, the crash log from Documents\\My Games\\Skyrim Special Edition\\SKSE.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "xp_dead",
+   "sys": "combat",
+   "t": "The dead give no XP and no skill gains",
+   "st": "ready",
+   "what": "Your ask (Dec 5): \"i want the night enemies to not drop any XP or skills experience i think it will make getting levels way too quickly\" - your pick: both. Every kind the night raises gives 0 XP, and no skill rises from striking them, being struck by them, or anything you use while a night is on.",
+   "how": "Fight a night; watch your skills and the XP bar.",
+   "look": "No \"+XP\" from kills; no skill going up during the night.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "xp_trials",
+   "sys": "altars",
+   "t": "Trials and freeing a city give XP: about 2 levels a city",
+   "st": "ready",
+   "what": "Your picks (Dec 5): levels from the trials and freeing cities, about 2 levels a city, split even. Each of a city's four trials and its freeing gives two fifths of the level you are on, through Experience - its bar and level-up as usual, and our \"+N XP\" at the right.",
+   "how": "Finish a trial; free a city.",
+   "look": "\"+N XP\" at the right each time; about two levels over a whole city.",
+   "note": "",
+   "since": "56b6780"
+  },
+  {
+   "id": "ui_swap",
+   "sys": "menu",
+   "t": "Keyboard and mouse, and the controller, swap again",
+   "st": "ready",
+   "what": "Your note (Dec 5): \"Have you found out why keyboard and mouse won't swap with controller? When I use controller it doesn't work and vice versa.\" Found in your log: squeezing the left trigger moves the cursor a hair, the game took that as you touching the mouse and shut the controller out for three seconds - over and over. Now while the controller is in use those tiny moves are ignored; after real mouse or keyboard use the controller takes over again after one second (not three), and the D-pad counts too. The first press that swaps back is only used to swap.",
+   "how": "Play with the controller, squeezing the left trigger; then the mouse and keys; then the controller and D-pad again, in play and in menus.",
+   "look": "Each takes over straight away; no dead controller after the left trigger.",
+   "note": "",
+   "since": "56b6780"
   }
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-12-05",
+   "sys": "combat",
+   "q": "Night enemies: what should killing or fighting them stop giving you?",
+   "pick": "Both - no kill XP and no skill gains",
+   "where": "chat",
+   "done": "Built: the dead give 0 XP, and no skill rises from striking them, being struck by them or anything used at night."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "altars",
+   "q": "If the dead give nothing, where should your levels come from?",
+   "pick": "Trials and freeing cities",
+   "where": "chat",
+   "done": "Built: each trial and each city freed gives XP."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "hud",
+   "q": "Keep the XP pop-up for whatever XP you still get?",
+   "pick": "Keep it",
+   "where": "chat",
+   "done": "Kept at the far right, half way down."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "altars",
+   "q": "How many levels should freeing one city give?",
+   "pick": "About 2 levels a city",
+   "where": "chat",
+   "done": "Built: two fifths of the level you are on for each of the 4 trials and the freeing."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "altars",
+   "q": "How should that split between the trials and the freeing?",
+   "pick": "Even",
+   "where": "chat",
+   "done": "Built: the same for each trial and the freeing."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "world",
+   "q": "Our own grass blocker: keep grass out of which objects?",
+   "pick": "Only our mod's objects",
+   "where": "chat",
+   "done": "Built: no grass inside an Echo Altar, its Echo Stone or a Tablet's plinth, at every one; the altars back on the ground. Seen in the game."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "flasks",
+   "q": "The flasks feel like daggers: how should a throw work?",
+   "pick": "Both - tap to toss, hold to aim an arc",
+   "where": "chat",
+   "done": "A tap tosses it ahead; held, an arc of dots and a ring where it lands; the bottle spins, bursts in its element and leaves a pool. Seen in the game."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "classes",
+   "q": "The Alchemist's colour: which green?",
+   "pick": "Deep forest",
+   "where": "chat",
+   "done": "The armour's shimmer, the HUD and the class colour; seen in the game."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "armour",
+   "q": "The armour aura: what should it be?",
+   "pick": "Skyrim's enchant shimmer, in the class colour, on the armour only",
+   "where": "chat",
+   "done": "Built from Skyrim's own enchanted-armour shader at three strengths; seen in the game."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "classes",
+   "q": "(your note, 15:08) \"the hand placement on the scythe should be further down the handle\"",
+   "pick": "Lower on the haft",
+   "where": "chat",
+   "done": "The scythe sits 24 further up in the hands, so they hold it lower down; both views, seen in the game."
+  },
   {
    "when": "2026-12-05",
    "sys": "armour",
@@ -4894,17 +5216,22 @@
   }
  ],
  "latest": {
-  "build": "a4adbde",
-  "when": "Dec 5, midday",
-  "title": "Your video and pictures: altars, the Tab menu, Settings, Quick Revive, the underwear",
+  "build": "56b6780",
+  "when": "Dec 5, evening",
+  "title": "While you were away: grass, flasks, the cloak, the HUD, the scythe, the ring, the armour, the trials",
   "changes": [
-   "The Echo Altar's prompt shows only on its stone, at every altar.",
-   "Every altar raised out of the grass on a stone skirt into the ground.",
-   "The Tab menu answers the controller, keys and mouse again (it was being kept from all three).",
-   "Settings: changes wait for SAVE; backing out asks Save or Discard; the difficulty and compass switch take effect.",
-   "Quick Revive: down as in co-op, the revive bar, then up - no save loaded.",
-   "Her top a sweetheart curve with no nipple shape, the shorts to the navel; his shorts to match.",
-   "The night number after night 10; the Summoner's ghost cats and Aetherial Host purple and see-through."
+   "Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars back on the ground.",
+   "Flasks: tap to toss, hold to aim an arc; a spinning bottle, its element's burst and a pool; held upright; the cork flame only on fire.",
+   "The Dragonborn Cloak's embers trail softly behind you.",
+   "Our swing trails gone - Skyrim's own swing.",
+   "The XP pop-up at the far right, half way down; the night counter shows again.",
+   "The scythe: violet fire on the blade, held lower, its abilities' looks drawn, no \"undefined\".",
+   "The trial ring soft blue along the ground, nothing through walls.",
+   "Armour: Skyrim's enchant shimmer in the class colour; the Alchemist deep forest green; the wrists back.",
+   "The altar menu all on the D-pad; one step per press after the Tester's Kit.",
+   "The dead give no XP and no skill gains; each trial and each city freed gives XP - about 2 levels a city.",
+   "Keyboard and mouse and the controller swap again: the left trigger no longer shuts the controller out.",
+   "The second, third and fourth trials in every city moved to open flat ground near their named places (34 of 40; six had nowhere better and stay)."
   ]
  },
  "waiting": [
@@ -4918,1197 +5245,1232 @@
  ],
  "builds": [
   {
-   "sha": "a4adbde",
+   "sha": "56b67800",
+   "when": "2026-12-05 18:01",
+   "what": "Trials after the first moved to open ground in every city (34 of 40; six had no better place and stay); the dead give no XP and no skill gains, each trial and each city freed gives two fifths of a level instead; the controller no longer shut out when the left trigger moves the cursor, and the d-pad takes it back from the keyboard"
+  },
+  {
+   "sha": "03cfd6c3",
+   "when": "2026-12-05 17:05",
+   "what": "Dev openspot: ground only (no roofs, porches or carts), the street under a porch's spot, the last pass without the straight-line check; HUD logs the XP it shows"
+  },
+  {
+   "sha": "164fd4d7",
+   "when": "2026-12-05 16:27",
+   "what": "Dev openspot: no navmesh probe (it failed after a move across the city), three passes asking less each time, reachable in a straight line, 'openspot reset'"
+  },
+  {
+   "sha": "408f0f66",
+   "when": "2026-12-05 15:56",
+   "what": "Seen in the game: the flasks held upright by the belly in first person (left hand no longer turned), the armour's shimmer much softer, the cloak's embers larger, the scythe's flames fuller; the trial ring one unbroken line along the ground, dark where something stands on it, its light softer and wider; openspot gives each place its own ground"
+  },
+  {
+   "sha": "25d74202",
+   "when": "2026-12-05 15:23",
+   "what": "Menus: the left stick read from the controller itself (a stale stick report kept our menus stepping after the Tester's Kit); its steps logged"
+  },
+  {
+   "sha": "4b4411f0",
+   "when": "2026-12-05 15:18",
+   "what": "Flasks: tap to toss, hold to aim an arc; each breaks in its element's 3D burst, ring and pool; only the fire flask's wick burns; held right way up in first person; the armour's enchant shimmer on the armour alone; the Alchemist in deep forest green; wrists back; the scythe's violet-fire blade, lower grip and working moves; XP at the middle right; the night counter from the start"
+  },
+  {
+   "sha": "085a237e",
+   "when": "2026-12-05 14:59",
+   "what": "Altar lowered back to the ground; our own grass guard keeps grass out of the altars, Echo Stones and Tablet plinths; the Dragonborn Cloak as single trailing embers; the trial ring set on the ground arc by arc; our swing trails gone (Precision's stay); Brews on the d-pad; dev pad/grass"
+  },
+  {
+   "sha": "a4adbdef",
    "when": "2026-12-05 13:07",
    "what": "The Tab menu answers again: Dear Diary's Tab menu was taken for our own ring, so its keys, buttons and clicks were all kept from it; Settings' key hint only with changes to save"
   },
   {
-   "sha": "ce954f1",
+   "sha": "ce954f17",
    "when": "2026-12-05 12:39",
    "what": "Dev: qrtest (the Quick Revive Draught held, health to the edge); the log says the left trigger's squeezes and the mouse moves that switch modes"
   },
   {
-   "sha": "be93df9",
+   "sha": "be93df9b",
    "when": "2026-12-05 12:38",
    "what": "Echo Altar prompt on its stone only, the altars raised out of the grass, the controller kept in menus, Settings saved with a Save button, Quick Revive downs you then revives you, the underwear reshaped and his to match"
   },
   {
-   "sha": "1a6e068",
+   "sha": "1a6e0685",
    "when": "2026-12-05 08:41",
    "what": "Night number after night 10; the Soulcaller's cats and the Aetherial Host glow the robe's purple, see-through from every side"
   },
   {
-   "sha": "6d0c2c0",
+   "sha": "6d0c2c07",
    "when": "2026-12-05 02:44",
    "what": "The Void Quarterstaff's glow a darker purple: its palette deep plum to violet, no warm white core (seen pinkish in the game)"
   },
   {
-   "sha": "922da11",
+   "sha": "922da11d",
    "when": "2026-12-05 01:47",
    "what": "Your picks on the knockdown and the wind blasts: the Skeleton Reaper Berserker's Grave Sweep staggers instead of knocking you down; the Draman Brute's Ground Pound only once it is below 30% health"
   },
   {
-   "sha": "b9a0788",
+   "sha": "b9a07883",
    "when": "2026-12-05 01:33",
    "what": "The Summoner in its robe's dark purple: the staff's look and swing trail, its light bolt, Void Strike, the Pillar of the Void, the Void Orbit's orbs, the heavy's beam and ring, the ultimate's ring and the armour's sheen, mantle and embers (a 'void' palette, the orb and two baked effects made in it); the Radiant Quarterstaff is the Void Quarterstaff. The night's number after the tally centred under"
   },
   {
-   "sha": "d6ec42e",
+   "sha": "d6ec42e3",
    "when": "2026-12-05 01:17",
    "what": "Easter eggs: the Hallowed Ground waits for its ground to load as the marks do (it was laid on the altar itself on arriving in Winterhold)"
   },
   {
-   "sha": "53588e9",
+   "sha": "53588e99",
    "when": "2026-12-05 01:14",
    "what": "Radiant Orbit (the Radiant Quarterstaff's Tier III): one orb at a time leaves the circle, flies visibly to the nearest of the dead in reach and bursts on it; each spent orb grows back into the circle 5 s later, one at a time"
   },
   {
-   "sha": "e5212d1",
+   "sha": "e5212d16",
    "when": "2026-12-05 00:59",
    "what": "Easter eggs: a step set out before the ground round its altar is loaded (just arrived) is set out again in a moment, up to five times, instead of lining its marks up by the altar"
   },
   {
-   "sha": "a39f2b2",
+   "sha": "a39f2b27",
    "when": "2026-12-05 00:57",
    "what": "Easter egg test hooks (eggcast, eggflask, eggkill, eggslay); 'An ember seal'; the hit and effect tracer logs only its first 40 of each (the knockdown line still names the last)"
   },
   {
-   "sha": "0e3a911",
+   "sha": "0e3a9110",
    "when": "2026-12-05 00:50",
    "what": "The Elixir's Matriarch can rise: a quest's boss, a champion or a trial's elite raised through its portal keeps its cloak spell (a Winged Twilight was put away as she rose, so the Elixir of Aetherius could never be finished)"
   },
   {
-   "sha": "61ffb75",
+   "sha": "61ffb75f",
    "when": "2026-12-05 00:44",
    "what": "foeshow: the one raised stands where asked at once (no red beam a few metres off) and is never crumbled by day, to be photographed; the lone spirit's search by Dawnstar's sea waits 1.5 s between tries"
   },
   {
-   "sha": "0bff71d",
+   "sha": "0bff71d5",
    "when": "2026-12-05 00:29",
    "what": "Easter eggs: a held-altar step (the Den, the Steady Hand) with none of its dead able to rise no longer counts as cleared at once - it tries again in a few seconds"
   },
   {
-   "sha": "e1e9218",
+   "sha": "e1e92184",
    "when": "2026-12-05 00:24",
    "what": "Night 5's boss comes: the kept mini-boss's row (no bossEvery, from night 99) failed the boss-night test, so night 5 had no boss - a boss night is now every 5th night by the boss rows' own pace"
   },
   {
-   "sha": "54637ec",
+   "sha": "54637ec8",
    "when": "2026-12-05 00:21",
    "what": "Easter egg pass: where each step's marks and hallowed ground were set out is logged (and a warning when no ground was found for one); near <range> <word> lists every model with that word"
   },
   {
-   "sha": "005fd2f",
+   "sha": "005fd2f2",
    "when": "2026-12-05 00:17",
    "what": "Hound nights: Death Hounds back for them alone, every 5th night from night 5 - 2 waves, one more each hound night after (the night's boss still comes); a knockdown tracer (who and what last hit you with a blow or a spell when you're knocked down); foeshow dev command (an enemy raised and held still, its stats, weapons, spells and attacks logged)"
   },
   {
-   "sha": "84d4c59",
+   "sha": "84d4c592",
    "when": "2026-12-04 23:40",
    "what": "The log's last lines written out when the game closes (it is written once a second now)"
   },
   {
-   "sha": "094ce9a",
+   "sha": "094ce9ad",
    "when": "2026-12-04 23:27",
    "what": "Solid Echo Altar stone and Tablet plinth: a stone box in the altar's heart stone (both looks) and round the Tablet's plinth, so they can't be walked through (Noah's ask); tools/modelconv/nifcollide"
   },
   {
-   "sha": "8cf71e8",
+   "sha": "8cf71e8e",
    "when": "2026-12-04 23:24",
    "what": "City tests: a seal with no room (a roof under 3.2 m or walls on three sides - Riverwood's mill, Dengeir's Hall, the Bee and Barb) is set on the nearest open ground on its own level within 7 m; spotcheck says where"
   },
   {
-   "sha": "dac056c",
+   "sha": "dac056c8",
    "when": "2026-12-04 22:54",
    "what": "Journal: the Curse's night objective reads 'Survive night N' (by day, the night that falls next) - it said 'Survive the night: wave 23' after night 23 was won"
   },
   {
-   "sha": "0969aa7",
+   "sha": "0969aa76",
    "when": "2026-12-04 22:53",
    "what": "FPS pass: the log written out once a second (at once for warnings, errors and crashes) instead of every line on the game's thread"
   },
   {
-   "sha": "cd411be",
+   "sha": "cd411bea",
    "when": "2026-12-04 22:52",
    "what": "City tests: trial spots on the land unless far over it (a ray from just over the spot - never from high, where roofs and trees were met first); seals and the whisper's place settled on walkable ground once you come near (their ground loaded), the sheet's spot until then"
   },
   {
-   "sha": "2de8c79",
+   "sha": "2de8c792",
    "when": "2026-12-04 22:25",
    "what": "spotcheck measures where the game sets each spot (slid onto walkable ground), its floor from just over it"
   },
   {
-   "sha": "8020dd7",
+   "sha": "8020dd7e",
    "when": "2026-12-04 22:06",
    "what": "spotcheck: 'far' is a Windows macro - renamed"
   },
   {
-   "sha": "273aead",
+   "sha": "273aead1",
    "when": "2026-12-04 22:02",
    "what": "City tests: raised cities (Solitude's arch) - the dead on its streets no longer dropped to the land far below, spawns, seal guards and trial spots set on the street floor before the land; a kit trial wakes an altar left dark by a failed one"
   },
   {
-   "sha": "ec81efc",
+   "sha": "ec81efc9",
    "when": "2026-12-04 21:56",
    "what": "City tests: hound nights with no hounds left become ordinary nights (nothing rose all night), spotcheck dev command, SmoothCam's crosshair (Skyrim's shown again for it), Voice of the Mountain carved stone with runes-only glow"
   },
   {
-   "sha": "3175cce",
+   "sha": "3175cce2",
    "when": "2026-12-04 20:36",
    "what": "The altar's ring of light at half its brightness (his ask); the souls' and the stone's flipbooks one frame at a time"
   },
   {
-   "sha": "719492b",
+   "sha": "719492bc",
    "when": "2026-12-04 20:30",
    "what": "Riverwood's seal at the Sleeping Giant Inn set out on the street in front (it stood inside the inn's roof corner, a beam through it)"
   },
   {
-   "sha": "1e13854",
+   "sha": "1e13854b",
    "when": "2026-12-04 20:28",
    "what": "Altar: a spell ladder's icon in the colour of the spell you have on it (Cinder Storm, fire, wore frost blue)"
   },
   {
-   "sha": "f748ee8",
+   "sha": "f748ee8a",
    "when": "2026-12-04 20:27",
    "what": "Armour Sheen faint at Tier I, stronger at II, full from III (the test: one strength at every tier)"
   },
   {
-   "sha": "1858a01",
+   "sha": "1858a016",
    "when": "2026-12-04 19:49",
    "what": "Round-20 crash: a crumbled body is only deleted once the game has dropped it"
   },
   {
-   "sha": "031718c",
+   "sha": "031718cf",
    "when": "2026-12-04 19:41",
    "what": "Armour Sheen toned down (his pick): the flowing fill a third as strong, the rim brighter"
   },
   {
-   "sha": "78b31c9",
+   "sha": "78b31c9b",
    "when": "2026-12-04 18:15",
    "what": "The fitted underwear and the claw gloves drawn: their skin partitions held no bones"
   },
   {
-   "sha": "5df7d94",
+   "sha": "5df7d94d",
    "when": "2026-12-04 17:53",
    "what": "Armour sheens take their own colour, not the purple template's palette"
   },
   {
-   "sha": "0b39d47",
+   "sha": "0b39d47d",
    "when": "2026-12-04 17:41",
    "what": "Class switch: the other classes' pieces you wear come off as your set goes on (the Destruction hood stayed over the Spellsword set); workshop: the evening run's fixes (NB47)"
   },
   {
-   "sha": "d2f7bb5",
+   "sha": "d2f7bb59",
    "when": "2026-12-04 17:24",
    "what": "Tablet claws: equipping one puts its left-hand twin in your other hand whatever its weapon type (Stormtalons came alone)"
   },
   {
-   "sha": "ff82465",
+   "sha": "ff824651",
    "when": "2026-12-04 17:22",
    "what": "Trial rings, seals and souls drawn: a placed model of ours the game left hanging from nothing (ringdiag: loaded, lit, not culled, no parent) is hung under its cell's node"
   },
   {
-   "sha": "4e37029",
+   "sha": "4e370293",
    "when": "2026-12-04 17:05",
    "what": "HUD: the Whisper's riddle carved on the altar shown under the trial (over the altar and in the quest list); a night's kind no longer said twice (THE PACK / THE PACK)"
   },
   {
-   "sha": "c9c6359",
+   "sha": "c9c6359f",
    "when": "2026-12-04 17:03",
    "what": "Map: the night's number kept up with the rest screen shut (it still read NIGHT 1 on night 3); Dear Diary's legend hidden whole (its toggle stood over our city list); slow time written in the log"
   },
   {
-   "sha": "bc281d9",
+   "sha": "bc281d9d",
    "when": "2026-12-04 16:49",
    "what": "dev: tp altar's fallback builds on Windows ('near' is a macro there)"
   },
   {
-   "sha": "ceac91d",
+   "sha": "ceac91dc",
    "when": "2026-12-04 16:49",
    "what": "dev: ringdiag - the trial ring's model as the game holds it, shape by shape (still unseen in the game)"
   },
   {
-   "sha": "3a8c2df",
+   "sha": "3a8c2df2",
    "when": "2026-12-04 16:39",
    "what": "New-game picker: the side names readable over the paintings, the veil deeper; dev: tp altar walks to an unplaced altar's spot, hideshape for looking under a shape"
   },
   {
-   "sha": "3364a68",
+   "sha": "3364a687",
    "when": "2026-12-04 15:59",
    "what": "Dev channel: the first Skyrim started answers even when an overlay holds the front (a second one only in front)"
   },
   {
-   "sha": "02e8e37",
+   "sha": "02e8e371",
    "when": "2026-12-04 15:37",
    "what": "Dev: gfxs (a menu callback with text) and gfxinvoke on the test channel"
   },
   {
-   "sha": "3e28f1b",
+   "sha": "3e28f1bf",
    "when": "2026-12-04 15:33",
    "what": "Altar: a freed altar's title keeps its city's name"
   },
   {
-   "sha": "5e861ff",
+   "sha": "5e861ff8",
    "when": "2026-12-04 15:13",
    "what": "Classes: switching to a class whose set is already in your pack puts that set on (the last class's set stayed worn); the Tester's Kit wears the set it gives"
   },
   {
-   "sha": "dec1d49",
+   "sha": "dec1d493",
    "when": "2026-12-04 15:07",
    "what": "Dev: tkpage (the Tester's Kit page) and trial <n> on the test channel"
   },
   {
-   "sha": "f06c7ed",
+   "sha": "f06c7ede",
    "when": "2026-12-04 15:06",
    "what": "Menus: Skyrim's blur stopped behind the inventory, magic, Tab, map, containers and shops (Noah: no zoom, no blur)"
   },
   {
-   "sha": "9dc73ee",
+   "sha": "9dc73ee4",
    "when": "2026-12-04 15:05",
    "what": "Map: the night's number right in the city list (it read NIGHT 1 whenever the rest screen was shut); Dear Diary's marker legend folded away as the map opens"
   },
   {
-   "sha": "184cf28",
+   "sha": "184cf289",
    "when": "2026-12-04 15:03",
    "what": "Tablet: uses by rarity as Noah picked (Rare 100, Epic 60, Legendary 30) - the Wyrmspine (Rare) had 30, the Rimewick and Eclipse (Epic) 30"
   },
   {
-   "sha": "e0e46ac",
+   "sha": "e0e46ac3",
    "when": "2026-12-04 14:56",
    "what": "No prompt over an empty ash or ice pile; no checkpoint save tried at night (Skyrim's 'You cannot save right now' on a class switch)"
   },
   {
-   "sha": "75af99d",
+   "sha": "75af99d6",
    "when": "2026-12-04 14:30",
    "what": "Sight to the dead: a ray meeting the target's own body (or yours) no longer counts as blocked - the wand never homed on the near dead, and stuck ones were reburied in plain view"
   },
   {
-   "sha": "719d9f8",
+   "sha": "719d9f85",
    "when": "2026-12-04 13:56",
    "what": "Tablet: never write a model's shader glow colour (two crashes 5 s into an offering: the won one's rarity colour found in freed heap memory); the cat's body likewise. Altar: the HUD fades out under it. Dev: tp altar finds the Echo Altar"
   },
   {
-   "sha": "05afbef",
+   "sha": "05afbef6",
    "when": "2026-12-04 13:49",
    "what": "Journal: back from Mod Configuration to ours (its panel's own fade read; written out as it changes), and closed while there, ours again next time - every later Esc was a blurred world and a cursor; dev gfxget"
   },
   {
-   "sha": "c09cb37",
+   "sha": "c09cb376",
    "when": "2026-12-04 13:22",
    "what": "Dev: tp tablet / tp altar - before the nearest one, facing it (play-tests)"
   },
   {
-   "sha": "c874c2e",
+   "sha": "c874c2e6",
    "when": "2026-12-04 13:21",
    "what": "Tablet: a weapon's rarity light only lights a model the game has finished building and hung in the world (a crash: its colour written into freed memory during an Epic offering)"
   },
   {
-   "sha": "85c6ae0",
+   "sha": "85c6ae0a",
    "when": "2026-12-04 13:13",
    "what": "Nights: one of the dead waiting behind the crowd at you is no longer called stuck and set down 2,500 away"
   },
   {
-   "sha": "5aa9f94",
+   "sha": "5aa9f94e",
    "when": "2026-12-04 13:09",
    "what": "Journal: Mod Configuration under Dear Diary's journal opens SkyUI's settings through the journal's own call; logs while it waits"
   },
   {
-   "sha": "5547969",
+   "sha": "5547969f",
    "when": "2026-12-04 12:28",
    "what": "Noah, Dec 4: 'the weapon looks need to be more subtle ... super clean and simple animations with really good weapon trail effects made for each weapon type' - his picks: the class, Tablet, relic and wonder weapons wear only a thin edge glint at rest (the rim of the steel in its look's colour, breathing slowly; brighter each tier), and leave a clean blade ribbon on every swing (wtrail_<colour>, 16 "
   },
   {
-   "sha": "9aaadde",
+   "sha": "9aaadde6",
    "when": "2026-12-04 12:18",
    "what": "No Activate prompt on a living foe: Skyrim leaves its words empty on the night's undead (and anything out to hurt you), and Dear Diary's E and its line stood alone - Noah's photo, Dec 4"
   },
   {
-   "sha": "d57c53e",
+   "sha": "d57c53ee",
    "when": "2026-12-04 12:16",
    "what": "The no-spell rapier's glow even at last: one flat light (aura_flat) in place of the flowing noise, which read as dark bands along the blade; the rim carries the edge - seen in game: a clean white blade of light. The workshop's preview the same (no noise in its skin)"
   },
   {
-   "sha": "249c4f5",
+   "sha": "249c4f5a",
    "when": "2026-12-04 12:09",
    "what": "The no-spell rapier's smooth glow brighter (it vanished by day with nothing else on the blade): the skin x2.2, its rim x3 - seen in game: an even white glow along the blade, no clumps"
   },
   {
-   "sha": "02b81bd",
+   "sha": "02b81bd9",
    "when": "2026-12-04 11:43",
    "what": "The white shards: the Spellsword's no-spell look (white, o1) - its strips, motes and glow volume made glitchy white clumps along the rapier. Noah's pick: a smooth white glow - the steel's own skin of light alone, slow, rim-lit; the workshop's preview the same"
   },
   {
-   "sha": "adbaca6",
+   "sha": "adbaca67",
    "when": "2026-12-04 11:37",
    "what": "The 60 FPS found: Skyrim's own frame lock (bLockFramerate), which the '90fps' mod had turned off until it went out with the small extras on Nov 28. Ours turns it off while our VSync setting is off (tested live: the main menu 59 -> 120, our menu cap)"
   },
   {
-   "sha": "0d3847c",
+   "sha": "0d3847cb",
    "when": "2026-12-04 11:33",
    "what": "Started through skse64_loader (the way Nexus players start), the .asi came up first and the SKSE copy stepped aside: SKSE warned 'CurseOfAlduin.dll: reported as incompatible during load' and held the game at that box. Now the .asi stays quiet where SKSE is loaded, and if it came up first anyway the SKSE copy takes over and the .asi stands down"
   },
   {
-   "sha": "c202d2e",
+   "sha": "c202d2eb",
    "when": "2026-12-04 00:50",
    "what": "FPS diagnosis: the perf line says where each frame's time goes (inside the real Present vs our cap's wait) and, once, any known frame holder loaded in the game (RivaTuner, ReShade, overlays) - Noah's ~59 plugged in, with NVIDIA's limits off and 59 even on the main menu"
   },
   {
-   "sha": "8675d14",
+   "sha": "8675d141",
    "when": "2026-12-04 00:47",
    "what": "Dear Diary's cursor on every screen (main menu, ours, Skyrim's): its arrow and pulsing gem drawn by us at its own size, from a picture made on Noah's PC out of his Dear Diary file (tools/diary_cursor.py, never in the project). The Tab menu no longer stretched to a 16:10 screen under Dear Diary. No activate prompt on nameless things (our effects' pieces). Dev: scale <menu> [mode]"
   },
   {
-   "sha": "7d173a3",
+   "sha": "7d173a3e",
    "when": "2026-12-04 00:32",
    "what": "Fix: the moves' 3D effects (and every grown model of ours) never drew - placed as references the game skipped them; now hung on the cell's scene, each with its own materials. The pillar's ground ring smaller and softer"
   },
   {
-   "sha": "3042b6d",
+   "sha": "3042b6d8",
    "when": "2026-12-04 00:22",
    "what": "Fix: the white shards out of the class weapons from Tier I - the looks' particle trails (and the armour aura's) off until remade as our own 3D trail"
   },
   {
-   "sha": "00d002a",
+   "sha": "00d002ae",
    "when": "2026-12-04 00:02",
    "what": "The zombies' red beam sound subtle (Noah's pick): heard from where it lands, soft, gone by 40 m, one at a time"
   },
   {
-   "sha": "5547a25",
+   "sha": "5547a259",
    "when": "2026-12-03 23:21",
    "what": "Fix: the crash loading a save under Dear Diary's HUD - the one-time listing of the HUD's clips for the log walked into one of its SkyHUD clips (removed; nothing used it)"
   },
   {
-   "sha": "d3e6cd4",
+   "sha": "d3e6cd4d",
    "when": "2026-12-03 23:00",
    "what": "Dear Diary Dark Mode on the screens Noah picked: our Inventory/Magic, Tab ring and Skills frame step aside; Skyrim's cursor (Dear Diary's) in Skyrim's menus; Skyrim's whole Activate prompt"
   },
   {
-   "sha": "5587c75",
+   "sha": "5587c75e",
    "when": "2026-12-03 22:40",
    "what": "Class moves: impact, pillar and nova as our own 3D effects (tools/movefx.py) in place of the baked cards"
   },
   {
-   "sha": "d2ed433",
+   "sha": "d2ed4337",
    "when": "2026-12-03 22:14",
    "what": "60 FPS: Skyrim's own VSync line set to 0 at launch while our VSync setting is off (Noah's OK)"
   },
   {
-   "sha": "2c6ccfc",
+   "sha": "2c6ccfce",
    "when": "2026-12-03 21:55",
    "what": "Play-test: baked/face/move test commands; the cloak's sparks small and soft as the preview's"
   },
   {
-   "sha": "297fa46",
+   "sha": "297fa469",
    "when": "2026-12-03 21:15",
    "what": "Test channel: kit <class> <tier> - a class's kit at a tier with its weapon drawn, for play-testing every move"
   },
   {
-   "sha": "77e8740",
+   "sha": "77e8740e",
    "when": "2026-12-03 20:47",
    "what": "Spellsword armour visible on men: its meshes made Special Edition ones; the cloak light's colour in the plugin"
   },
   {
-   "sha": "ee716fb",
+   "sha": "ee716fb3",
    "when": "2026-12-03 20:40",
    "what": "Dragonborn Cloak rebuilt to its workshop preview"
   },
   {
-   "sha": "e808d09",
+   "sha": "e808d095",
    "when": "2026-12-03 20:33",
    "what": "Elder Wand and Soulcaller's Staff textured again; the wand's orb at its point"
   },
   {
-   "sha": "451e345",
+   "sha": "451e345a",
    "when": "2026-12-03 20:26",
    "what": "Fixes from Noah's Dec 3 list: crosshair, journal, map panel, input switch, wand aim and homing, fps diagnosis"
   },
   {
-   "sha": "e9a0b1f",
+   "sha": "e9a0b1ff",
    "when": "2026-12-03 19:56",
    "what": "Main menu: backing out of the credits no longer opens them again"
   },
   {
-   "sha": "da99c15",
+   "sha": "da99c159",
    "when": "2026-12-03 19:27",
    "what": "Crash in the Creations store fixed: the mouse/controller switch leaves Bethesda's online pages alone"
   },
   {
-   "sha": "4efe1a5",
+   "sha": "4efe1a51",
    "when": "2026-12-03 18:58",
    "what": "Main menu: our menu alone opens the party - a click no longer opens it from Skyrim's hidden list"
   },
   {
-   "sha": "adccc8a",
+   "sha": "adccc8a0",
    "when": "2026-12-03 18:32",
    "what": "Main menu: one click again after Load, the party only when picked, Credits and Creations show, a black band behind the chosen word"
   },
   {
-   "sha": "80a0099",
+   "sha": "80a00992",
    "when": "2026-12-03 13:48",
    "what": "The crash at the main menu fixed; the Alduin painting slowly zooms in and out on the launch, the main menu and the loading screens"
   },
   {
-   "sha": "824e1ba",
+   "sha": "824e1ba0",
    "when": "2026-12-03 12:59",
    "what": "Sounds: Select, Tab open and Tab switch remade from his menu-move low hums (his Sounds tab notes; his answer: reuse those takes)"
   },
   {
-   "sha": "69e6fdd",
+   "sha": "69e6fdd7",
    "when": "2026-12-03 11:31",
    "what": "Build fix: 'near' is a Windows macro - the seal's reach and the map's foe check renamed"
   },
   {
-   "sha": "d32f9ab",
+   "sha": "d32f9abc",
    "when": "2026-12-03 11:31",
    "what": "Map B and Skills A: his picks, our parts over Skyrim's own map and sky"
   },
   {
-   "sha": "08bdbb7",
+   "sha": "08bdbb79",
    "when": "2026-12-03 11:15",
    "what": "Trials: his picked looks - the carved rune ring for Slay the Undead, the Whisper and Hold the Light; the floating rune seal"
   },
   {
-   "sha": "7a11940",
+   "sha": "7a119402",
    "when": "2026-12-03 11:10",
    "what": "The Spellsword's set: his pick, Skyrim's Elven armour (cuirass, gauntlets, boots) in the class's dark blue tiers"
   },
   {
-   "sha": "d35d5af",
+   "sha": "d35d5aff",
    "when": "2026-12-03 11:01",
    "what": "The crosshair: his pick, the ember dot - small, ember gold with a dark edge"
   },
   {
-   "sha": "9e17257",
+   "sha": "9e17257e",
    "when": "2026-12-03 10:57",
    "what": "The Carian Wand fires his picked spell each tier while held (Base Glintstone Bolt, I Frost Lance, II Comet, III Azur's Comet, Legendary Carian Greatsword); the ten optional puzzles off for now; each Echo Altar trial pays 1,000 Cursed Essence"
   },
   {
-   "sha": "8ae51ed",
+   "sha": "8ae51edb",
    "when": "2026-12-03 09:08",
    "what": "Trails: the Dragon Slayer's saber (from Tier I) and the Tablet's weapons leave a gold trail - a particle-only shader laid on the weapon in hand alone"
   },
   {
-   "sha": "dacdfff",
+   "sha": "dacdfff5",
    "when": "2026-12-03 00:40",
    "what": "Trails: the armour aura's trail (motes shed off you into the world, lagging behind as you move; any class's aura from Tier I, third person) and the Carian Wand's trail from Tier I"
   },
   {
-   "sha": "1f944f7",
+   "sha": "1f944f73",
    "when": "2026-12-03 00:33",
    "what": "Trails: the class weapons' looks leave a sharp streak of particles born on the weapon in the world (particle-only shaders, no membrane on the blade), denser each tier - the Summoner's quarterstaff and the Alchemist's scythe; their 30 shaders moved into the light plugin's range"
   },
   {
-   "sha": "785f91f",
+   "sha": "785f91ff",
    "when": "2026-12-03 00:23",
    "what": "The Mace of the Bound's violet mark and the other purple soul shader looked up as effect shaders (Forms::Ours never found them); the Spellsword's four candidate sets packed for the workshop"
   },
   {
-   "sha": "6220179",
+   "sha": "62201795",
    "when": "2026-12-03 00:12",
    "what": "The stuck night guarded, the wait-for-night loop, the creator's stance, the flash of Skyrim's menus, the wand's base glow and hold-fire, the Tablet reel's glow"
   },
   {
-   "sha": "78d4d78",
+   "sha": "78d4d78e",
    "when": "2026-12-02 23:31",
    "what": "His Dec 2 night test: our Inventory and Magic on a controller, Mod Configuration straight to our settings, the Tab ring's signs, the slide removed"
   },
   {
-   "sha": "aef0c22",
+   "sha": "aef0c22e",
    "when": "2026-12-02 22:48",
    "what": "The Tablet's lineup to his final workshop picks: the Sweetroll of the Damned and the Frostbite Egg Sac out of the pool (his Dec 2 'No'; kept as forms so old saves load) - eleven roll: Gravebell, Frostmourn, Lanternwick, Wyrmspine, Eclipse, Voice of the Mountain, Soulrender, Chaurus Fang, Mace of the Bound, Giant's Toe Club, Grasp of Apocrypha (60/30/10, the Storm)"
   },
   {
-   "sha": "bf13ab1",
+   "sha": "bf13ab1a",
    "when": "2026-12-02 19:45",
    "what": "The Echo Altar's menu with the left stick: a push moves the focus one row (or across), held it repeats, as the D-pad; while the menu is open the stick is the menu's and no longer walks you off the altar"
   },
   {
-   "sha": "418fdf7",
+   "sha": "418fdf79",
    "when": "2026-12-02 19:19",
    "what": "Saves that crashed as they loaded fixed; the brew is the altar's blessing; one QUIT; the old Tablet map icon gone"
   },
   {
-   "sha": "9526eb9",
+   "sha": "9526eb9a",
    "when": "2026-12-02 18:58",
    "what": "Playtest fixes, first: main menu clicks no longer all open CO-OP PARTY (a click was read before the list moved its selection - now only a click on its own line, two frames on); sounds asked for before our plugin is read are looked up again until found (the menu's embers never played); every session's log kept (a relaunch within 30 s lost the playtest's); a perf line every 10 s (fps, our cost a fra"
   },
   {
-   "sha": "e1e8cdd",
+   "sha": "e1e8cdd0",
    "when": "2026-12-02 17:35",
    "what": "Fix his crash at launch: the main menu's ambience bed asked for its sound on the launch's loading screen before Skyrim's data handler exists (a null read at +0xD68); sounds are now looked up only once the forms are loaded, and asked again then"
   },
   {
-   "sha": "1a84a08",
+   "sha": "1a84a080",
    "when": "2026-12-02 17:03",
    "what": "Tester's Kit for his big test: its pages in the order a test goes (You, Items, Magic, Brews, Echo Altars, The Night, The Dead, Bosses); a new Brews page - every brew drunk as bought (its bottle in your hand, its kick-in) or given back; Echo Altars gets 'Fail the trial taken up here'"
   },
   {
-   "sha": "616b930",
+   "sha": "616b9302",
    "when": "2026-12-02 16:55",
    "what": "The brew drink in the game (his OK on the 3D preview) and his menu theme: buying a brew puts its bottle in your hand - our own BO3-style perk bottle (tools/perkbottles.py: moulded glass, crimped crown cap with the brew's sign, our label in its colour with its sign in a gold medallion and its name either side) in a gloved hand before your eyes in first person, in your right hand in third - the cap "
   },
   {
-   "sha": "2046392",
+   "sha": "20463925",
    "when": "2026-12-02 08:19",
    "what": "Limbs (his picks, the fast version first): an arm or a leg comes off the night's dead where the blow lands - during the fight and on the killing blow (MCM Effects > Limbs: off / kills only / full; bosses and champions only as they die) - folded away at the joint on any body, ours or the requirement mods', every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear, fire burns "
   },
   {
-   "sha": "5d405e8",
+   "sha": "5d405e8c",
    "when": "2026-12-02 01:58",
    "what": "Sounds: 26 more at their moments (332 of 400) - the altar spells' full charge and fizzle by element, the element arcs and cyclones on the class weapons (fire, frost, shock, holy, blood, arcane, shadowfire, wind), the flasks' Legendary bursts and the Voidglass's Lunar Tide, the swing's trail of light, an item equipped"
   },
   {
-   "sha": "6cdecdf",
+   "sha": "6cdecdf1",
    "when": "2026-12-02 01:57",
    "what": "Sounds: 34 more at their moments (306 of 400) - the class weapons' Tier III ultimates, the Dragon Slayer's golden fire and its bite on a dragon, Alduin's Bane pulling its fire in, the Mutagen Staff's lob and element change, the Wyrmspine Javelin's charge, flight and return, the Soulcaller's beam (start, hum, let go), its souls and its cat, the Rimewick's blizzard, the Soulrender's trapped souls an"
   },
   {
-   "sha": "7d3d662",
+   "sha": "7d3d6629",
    "when": "2026-12-02 01:54",
    "what": "Sounds: 44 more at their moments (272 of 400) - the brews (bought, drunk, each one's own kick-in in turn, refunded) and the altar's spells carrying their element's charge loop, bolt in flight and burst on the spells themselves (their own hit sounds left to the ladder's landing)"
   },
   {
-   "sha": "c2c029b",
+   "sha": "c2c029b0",
    "when": "2026-12-02 01:52",
    "what": "Sounds: 17 more at their moments (228 of 400) - a body thrown by a heavy, burnt to ash, a soul torn out, a head knocked off, and the Tablet weapons' powers (the Voice of the Mountain's stagger and FUS, the Soulrender's storm, the Chaurus Fang's spray and acid, the Mace of the Bound's brand, the Giant's Toe launch and stomp, the Sweetroll's boom, the Grasp of Apocrypha's lash and ring, the Egg Sac'"
   },
   {
-   "sha": "1473bb8",
+   "sha": "1473bb82",
    "when": "2026-12-02 01:51",
    "what": "Sounds: 59 more of his sounds at their moments (211 of 400) - the main menu (its bed, NEW/CONTINUE, sliders, a load, a delete, a key rebound), the night air between fights, the last kill's slow beat, essence gained, spent and not enough, a kill, a weapon's tier climbing, the altar's class chosen, kit claimed, Armory buy, the Dragon Priest called, slain and his relic, the soul's flight, Felldir at "
   },
   {
-   "sha": "d505a98",
+   "sha": "d505a981",
    "when": "2026-12-02 01:21",
    "what": "Sounds: his eight footstep sounds left out - every kind of the dead walks on a requirement mod's body with its own footsteps (his pick); 152 of 400 sounds at their moments"
   },
   {
-   "sha": "38f084b",
+   "sha": "38f084b6",
    "when": "2026-12-02 01:04",
    "what": "Sounds: 46 more of his Sounds-tab sounds at their moments (160 of 408) - the footsteps by kind of the dead (walkers, runners, skeletons, rag draugr, the hound, the brutes, the ash spawn, the Hunger), each boss, mini-boss and word-dragon's arrival, the four special nights' openings and their beds, the 10-second countdown and its last second, a style callout, the slide and its loop, a hard landing, "
   },
   {
-   "sha": "70edae1",
+   "sha": "70edae1e",
    "when": "2026-12-02 00:58",
    "what": "Sounds: his Sounds tab in the game - 408 sounds (634 Use takes) cut, looped and levelled as previewed, 44.1 kHz (mono in the world, stereo for the menus) in Data\\Sound\\fx\\CurseOfAlduin\\v2; several takes of one sound played in turn (src/Audio.cpp NextTake); 114 at their moments now (the game's own records, the weapons' and abilities' moments - his new takes replacing his November Skyrim picks - and"
   },
   {
-   "sha": "c62b791",
+   "sha": "c62b791f",
    "when": "2026-12-01 00:26",
    "what": "The Grasp of Apocrypha: its book's spine a real rounded leather back with raised bands (not a cylinder); in the Magic menu (his PC) the tentacles short, thick green octopus arms parted and curled, a glowing green skin on them, squirming like Li'l Arnie's (our own wave loop, nifunseq wiggle)"
   },
   {
-   "sha": "5c40f43",
+   "sha": "5c40f43e",
    "when": "2026-11-30 10:19",
    "what": "Your Nov 30 morning notes: every spell model real 3D (spheres of the element's matter in 4K surfaces, coronas, bands, flames that turn with the menu); the touch spells' flame rising out of the orb; the Tab signs centred on their medallions; Skyrim's sweet roll with an icing dollop round the fuse and the spider egg sac's 4K detail (your PC)"
   },
   {
-   "sha": "f12f3cc",
+   "sha": "f12f3cc9",
    "when": "2026-11-30 02:20",
    "what": "Your Nov 30 notes: the Tab menu's signs as 4K 60 fps flipbooks with clean loops; the Egg Sac's moves in ice and the Gravebell's in gold; Skyrim's own sweet roll (with our fuse) and frost spider egg sac in the palm, on your PC; Lil' Atronach, Spriggan's Heartroot and the Ward-Shield cut from the Tablet"
   },
   {
-   "sha": "d6c88f7",
+   "sha": "d6c88f76",
    "when": "2026-11-30 01:46",
    "what": "The walls' spell models fade out from their middle: softer flame sides, their foot fading, no hard box"
   },
   {
-   "sha": "7728786",
+   "sha": "77287861",
    "when": "2026-11-30 01:44",
    "what": "Spell models at 60 fps (120 frames, the same 2 s loop); the Spellsword's blades rounded into their orb and fading; the Grasp of Apocrypha's model the book alone with Mora's tentacles rising out of it and writhing (no circle, no outline)"
   },
   {
-   "sha": "369fbd7",
+   "sha": "369fbd76",
    "when": "2026-11-30 01:36",
    "what": "The Tester's Kit: its own page, every build's newest items, spells, enemies and bosses read from the game"
   },
   {
-   "sha": "5dc5afa",
+   "sha": "5dc5afad",
    "when": "2026-11-30 00:33",
    "what": "The Tablet's own models remade photo-real (tools/photoreal.py): clean worked metal with tarnish, brushing and scratches, bronze greening, iron rusting; real wood grain; woven cloth; grained leather; a veined egg"
   },
   {
-   "sha": "4d3424a",
+   "sha": "4d3424ab",
    "when": "2026-11-30 00:10",
    "what": "Every spell its own animated model in the Magic menu; the Grasp of Apocrypha's Green Mist on the casting hand"
   },
   {
-   "sha": "2f4f0d4",
+   "sha": "2f4f0d45",
    "when": "2026-11-29 22:51",
    "what": "Tablet: Noah's look picks (Mountain Wind, Soul Mist worn on the Legendary two); Chaurus Fang's spine plates removed"
   },
   {
-   "sha": "32081f1",
+   "sha": "32081f16",
    "when": "2026-11-29 22:47",
    "what": "Tablet: only Legendary weapons wear an animated look; Rare/Epic models bare"
   },
   {
-   "sha": "085e490",
+   "sha": "085e490a",
    "when": "2026-11-29 22:07",
    "what": "Release: the Tablet weapons' textures in a zip of their own (the textures zip passed GitHub's 2 GB)"
   },
   {
-   "sha": "887f8ae",
+   "sha": "887f8aee",
    "when": "2026-11-29 22:05",
    "what": "Subtler looks: the relics' edges alone (no skin over the whole blade), the Mistblade's hilt sparks and circling light gone; the new Tablet weapons' looks softer so the models show"
   },
   {
-   "sha": "0267db8",
+   "sha": "0267db8a",
    "when": "2026-11-29 21:49",
    "what": "Boxes fade in as they appear (the Tablet's hold, the countdown, the altar words, the uses, the weapon card); the Ward-Shield's and the Grasp's looks for the doc"
   },
   {
-   "sha": "dcd0b03",
+   "sha": "dcd0b038",
    "when": "2026-11-29 21:46",
    "what": "The new Tablet weapons on our own models with their looks; the relics' looks redone subtle and their effects on the element kits; summons out of the portal; the 2K effects option"
   },
   {
-   "sha": "74f52ce",
+   "sha": "74f52ced",
    "when": "2026-11-29 19:12",
    "what": "The Mutagen Staff's strike: Acid Splash (Noah's doc pick, confirmed Nov 29 evening)"
   },
   {
-   "sha": "243679a",
+   "sha": "243679a1",
    "when": "2026-11-29 17:57",
    "what": "The doc's confirmed picks made true in the game: the Soulcaller and the Dragon Slayer in their doc looks, eight Tablet moves"
   },
   {
-   "sha": "bb017e8",
+   "sha": "bb017e86",
    "when": "2026-11-29 16:30",
    "what": "The Carian Wand's mist thinner, hugging the wand; the javelin: Elemental Edge with Wyrm Ember over it in every element (Noah's picks, Nov 29 evening)"
   },
   {
-   "sha": "4c2537e",
+   "sha": "4c2537ea",
    "when": "2026-11-29 16:14",
    "what": "Noah's Nov 29 evening notes: one flame over the whole blade flowing to the tip, one bolt hilt to tip, the holy glow growing, the wand brighter each tier with a glowing tip that pulses each cast"
   },
   {
-   "sha": "d331bd6",
+   "sha": "d331bd61",
    "when": "2026-11-29 15:24",
    "what": "Fix the build: the puzzles in the mod's own namespace"
   },
   {
-   "sha": "2958c97",
+   "sha": "2958c97e",
    "when": "2026-11-29 15:20",
    "what": "The puzzles' task in the tracker (no pop-ups), Falkreath's graves lit in turn; the workshop for this round"
   },
   {
-   "sha": "08f07a7",
+   "sha": "08f07a71",
    "when": "2026-11-29 15:17",
    "what": "The cities' puzzles (optional, 10,000 Cursed Essence each), the inventory's model centred and wearing its look, the Tab menu's signs alive, the build fixes"
   },
   {
-   "sha": "cd591f0",
+   "sha": "cd591f05",
    "when": "2026-11-29 15:10",
    "what": "Noah's Nov 29 afternoon notes: one living flame, per-element Spellsword ladders, Tempered stat bars, altars on the compass once found"
   },
   {
-   "sha": "f33bb91",
+   "sha": "f33bb919",
    "when": "2026-11-29 04:16",
    "what": "Fix the build: 'near' is a Windows macro (Seeker Motes' list renamed)"
   },
   {
-   "sha": "27cb96d",
+   "sha": "27cb96de",
    "when": "2026-11-29 04:14",
    "what": "Tablet: your move picks for the weapons in game - Grave Toll, Spine Sweep, Twilight Beam (Noah, Nov 29)"
   },
   {
-   "sha": "8b17c62",
+   "sha": "8b17c622",
    "when": "2026-11-29 04:13",
    "what": "Compass: every map icon, Skyrim's and ours, once it is on your map - none before (Noah, Nov 29)"
   },
   {
-   "sha": "515a4b2",
+   "sha": "515a4b26",
    "when": "2026-11-29 04:08",
    "what": "Round 2 of Noah's Nov 29 notes: new class moves, real fire looks, solid models, dark-blue Spellsword"
   },
   {
-   "sha": "d027ec3",
+   "sha": "d027ec39",
    "when": "2026-11-29 02:00",
    "what": "Your doc of Nov 29 night: a hand on the Echo Altar frees the city, the Storm dimmer with its colour climbing to the rarity rolled, the Dragonborn Cloak, six moves per tier, real movesets"
   },
   {
-   "sha": "75c6d96",
+   "sha": "75c6d96f",
    "when": "2026-11-28 23:39",
    "what": "Your doc, Nov 29: the tiers told apart by the look's parts (I the faces' light, II and a line along the edges, III the whole look, Legendary its second over it), the same in the game and the workshop's ladders; the Elder Wand (knotted dark wood) as the Battle-mage's wand; 36 new elemental moves to pick from; five lights to carry; the Now tab named To-Do"
   },
   {
-   "sha": "f1a81f7",
+   "sha": "f1a81f7e",
    "when": "2026-11-28 23:20",
    "what": "Your UI notes, part 3: Quests - gold, the list and the page each half of the window, the page centred, no compass line, no Lore, every Skyrim quest's description (its newest journal entry); System - eight tiles with glyphs and what each does; every item's and spell's 3D model 1.7x larger"
   },
   {
-   "sha": "c897e44",
+   "sha": "c897e443",
    "when": "2026-11-28 23:16",
    "what": "Your UI notes, part 2: the compass N, E, S, W only; the essence a kill gives pops over its head in the essence's blue with the soul; five brew slots bottom left, the empty ones shown; the Tablet weapon's uses centred over the health bar"
   },
   {
-   "sha": "9675183",
+   "sha": "96751830",
    "when": "2026-11-28 23:14",
    "what": "Your UI notes, part 1: the death screen (YOU DIED and the night, slowly growing; the bar fills, then A / X or Left click to Respawn loads your save; an eerie toll); co-op bleed-out (45 s bar draining green-yellow-red, seen by friends at any range with the name over it; 10 s revive that holds the drain, a bar for both players; dead until the night ends); the workshop's build card"
   },
   {
-   "sha": "95c1b03",
+   "sha": "95c1b030",
    "when": "2026-11-28 23:10",
    "what": "Your doc, Nov 29: claws out of the Tablet; the Tablet rolls as the Storm (the lineup's real weapons whirling, the won one settling at the front); workshop restructured - Now (latest update, choices, tests), Systems (newest only, the mod stack, being built), History (six parts: decisions, picks, notes, old and remade, mods taken out, builds)"
   },
   {
-   "sha": "62706c0",
+   "sha": "62706c06",
    "when": "2026-11-28 21:08",
    "what": "Our own animations, step one: tools/hkx reads Skyrim SE's animation files (packfile, spline-compressed tracks, decoded to the byte on 35 of Skyrim-format files) and writes them as Skyrim's own (THREECOMP40 rotations, the events as annotations); a first in-game test built from the bow's jump"
   },
   {
-   "sha": "06f33da",
+   "sha": "06f33dae",
    "when": "2026-11-28 20:18",
    "what": "Movement: the dodge, the slide strike and the close call taken out (Noah: \"I didn't ask for those ... so it's just Omni movement and the slide carrying momentum\"); sprinting any way, the slide, landing into it and the slide-jump chain stay"
   },
   {
-   "sha": "81a961a",
+   "sha": "81a961a8",
    "when": "2026-11-28 19:19",
    "what": "The Dragon Priest's fall: the slow time called by its public name (declared before it)"
   },
   {
-   "sha": "2b808c2",
+   "sha": "2b808c2f",
    "when": "2026-11-28 19:12",
    "what": "More of our own weapon models, from Skyrim's own: the Tablet's Frostmourn Rapier (Silver Greatsword) and Wyrmspine pike (Dragonbone Battleaxe and Greatsword), the Soulcaller's Staff (a Dragon Priest's staff with a soul gem in its claws), the four class swords at the hip; their looks refitted; the other mods' swings lent only while they are installed"
   },
   {
-   "sha": "c9a3339",
+   "sha": "c9a33390",
    "when": "2026-11-28 19:08",
    "what": "Quest list: a slim gold rule down the left, no dark oval (your pick B); weapon trails - a streak of light behind every swing in your weapon's colour; the night's last kill (and its Dragon Priest's fall) slower and longer, the view drawn in"
   },
   {
-   "sha": "9296830",
+   "sha": "9296830d",
    "when": "2026-11-28 18:43",
    "what": "Mods: the log says at load which of the mods the Curse can use are here and what is missing without each; tools/modsout.py switches off and moves aside (never deletes) the mods ticked out in the workshop"
   },
   {
-   "sha": "98a71b6",
+   "sha": "98a71b69",
    "when": "2026-11-28 18:41",
    "what": "Our own class weapons: the Spellsword's Daedric rapier, the Battle-mage's Daedric wand and the Summoner's Ebony quarterstaff built from Skyrim's own weapons (tools/classweapons.py), each with its first-person record and its looks fitted to it; Animated Armoury's and Fulcimentum's swings lent only while they are installed"
   },
   {
-   "sha": "2b53915",
+   "sha": "2b53915e",
    "when": "2026-11-28 18:36",
    "what": "Tab ring: your class and level at its top (the night and essence gone from there); the journal's QUESTS as Edge UI's were - sections (the Curse's own, main, factions, Daedric, side, miscellaneous, lore, completed), a page with its kind and a carved rule, the lore's pages; STATS shows Skyrim's own (health, magicka, stamina, armour, carrying, gold, dragon souls, best skills) beside the Curse's"
   },
   {
-   "sha": "d6b4f69",
+   "sha": "d6b4f69b",
    "when": "2026-11-28 18:32",
    "what": "Our own movement: the slide's body posed on your skeleton (no animation files), crouch on the way down lands you sliding, the slide-jump-slide chain keeps its speed; our own dodge (a roll or a quick step, TK Dodge's only if picked and installed); a slide strike and a close call"
   },
   {
-   "sha": "10b1084",
+   "sha": "10b10843",
    "when": "2026-11-28 14:11",
    "what": "Our own Tab ring (its keys ours: Skills, Magic, Items, Map open), our own journal (Quests, Stats, System: save, load, settings, mod configuration, party, quit), the Inventory remade with its card at the right; Skyrim's own HUD bars hidden under ours"
   },
   {
-   "sha": "b40482b",
+   "sha": "b40482ba",
    "when": "2026-11-28 14:04",
    "what": "Compass: a name Windows doesn't define"
   },
   {
-   "sha": "2b26be9",
+   "sha": "2b26be9a",
    "when": "2026-11-28 14:03",
    "what": "Underwear fitted: flush on the skin, the skin's own bones, a soft mound over the nipples, straight across between the breasts and the legs; the character creator's triggers step only between Sliders and Camera; the Mod Configuration menu up to date and the only one shown"
   },
   {
-   "sha": "9dccd08",
+   "sha": "9dccd08f",
    "when": "2026-11-28 13:56",
    "what": "Echo Altar: the class painting at its own shape, no hard bar under the panel, the chosen trial in an ember frame, carved glyphs for the tabs, the kit and the trials; your essence in its blue look in the altar and the ring, the kills' essence blue; the save's loading bar fills as it loads"
   },
   {
-   "sha": "4612a1c",
+   "sha": "4612a1c1",
    "when": "2026-11-28 13:52",
    "what": "Compass: every mark's bearing worked out as it is drawn (the dead eased, every frame), the places in the map's own icons, the Echo Altar the shrine, the Tablet the slab - and the Tablet's own icon on the world map"
   },
   {
-   "sha": "91e9c50",
+   "sha": "91e9c50a",
    "when": "2026-11-28 13:49",
    "what": "Wait runs on Skyrim's own clock; the class's kit in your pack before its save; no glider flag; dodge on Left Ctrl (Sneak to C); sharp countdown digits; pointed tally marks; the party page with trials and a records grid, named from your saves"
   },
   {
-   "sha": "f922230",
+   "sha": "f9222306",
    "when": "2026-11-28 03:09",
    "what": "Menu: no prompts, right-click backs out, sliders drag, Load chooses then loads (or deletes); the party as a page; soft shades; the save's loading screen from the start; a larger centred compass; carved-rune tallies cut in with sparks; the Tablet's uses as a bar left of magicka"
   },
   {
-   "sha": "168adac",
+   "sha": "168adac5",
    "when": "2026-11-28 01:38",
    "what": "Main menu keys, pad and mouse fixed; Keybinds (ours and Skyrim's, in the menu and in game); one font (Philosopher); the old blue essence"
   },
   {
-   "sha": "f88dc6b",
+   "sha": "f88dc6b7",
    "when": "2026-11-28 00:09",
    "what": "The Ember Tally main menu, ours entirely: sparks, title, Load, Settings, party, questions"
   },
   {
-   "sha": "2b534e1",
+   "sha": "2b534e12",
    "when": "2026-11-27 13:50",
    "what": "Noah's three decisions: Alduin's Bane as the preview, our main-menu words, the Spellsword's Black Mage legs"
   },
   {
-   "sha": "6c22c73",
+   "sha": "6c22c737",
    "when": "2026-11-27 05:58",
    "what": "Fix build: the embers' struct closed"
   },
   {
-   "sha": "ed9dd2c",
+   "sha": "ed9dd2cb",
    "when": "2026-11-27 05:52",
    "what": "Fix build: 'near' is a Windows macro (the menu's embers)"
   },
   {
-   "sha": "82b25a6",
+   "sha": "82b25a60",
    "when": "2026-11-27 05:27",
    "what": "Noah's 3edd0b7 test, part 3 - the preview's effects in the game: the workshop's own effects baked frame by frame into 4K flipbooks (tools/fxbake.py) and played once from their start on cards that face you from every side (src/Baked.inl): the flasks' Ring sized to exactly what each flask catches, the Summoner's and the Spellsword's pillars, every class Light's impact, Shadowfire Eruption, Alduin's "
   },
   {
-   "sha": "9afc6cf",
+   "sha": "9afc6cfd",
    "when": "2026-11-27 05:04",
    "what": "Noah's 3edd0b7 test, part 2: summons ignore your hits (no fight with you); the javelin gripped overhand, palm to your head; the Carian wand's tip light at its tip at every tier; the slide seen by the crouch itself (logged); the Tablet says when the hold mends instead of turning; a probe for the dead jumping when struck"
   },
   {
-   "sha": "9db4ab3",
+   "sha": "9db4ab37",
    "when": "2026-11-27 04:59",
    "what": "Noah's 3edd0b7 test, part 1: Fire Storm in Inferno's place (Immolate kept); the class moves unlock Light I, Heavy II, Special III (the wand's tap always its Glintstone Bolt); Reaping Arc a sweep as in the preview (no ball); the Spell Pillar one beam; Arcane Ray logged; the Whisper trial's riddle carved on the altar (Felldir silent until freed); the Inventory recoloured (Untarnished layout, our col"
   },
   {
-   "sha": "a2ffc6b",
+   "sha": "a2ffc6bb",
    "when": "2026-11-27 04:14",
    "what": "Ember Tally menus: the Inventory and Magic menus' categories and list drawn ours (Skyrim's 3D model and item card kept, the flasks under Weapons as Skyrim files them; a click selects, a second uses), the Tab menu's four medallions with the night, essence and class"
   },
   {
-   "sha": "ae642d1",
+   "sha": "ae642d13",
    "when": "2026-11-27 04:11",
    "what": "Release split in two (the zip had reached GitHub's 2 GB limit): the textures in CurseOfAlduin-0.2.0-textures.zip; the cut Codex's model and textures removed (the Grasp of Apocrypha's book takes its place)"
   },
   {
-   "sha": "38faa88",
+   "sha": "38faa88f",
    "when": "2026-11-27 04:09",
    "what": "Ember Tally HUD, part 1 (Noah's Nov 27 UI direction): the night's ember tally, quests under it (the altar's trial over its altar), our compass, Cursed Essence bottom right with kill pops, brews bottom left, the boss bar, the hold prompt, the night's countdown, the Tablet weapon's uses ring, the priest's card, banners and lore fading in and out, falling; the new Echo Altar menu (tabs with icons, th"
   },
   {
-   "sha": "bad5a40",
+   "sha": "bad5a407",
    "when": "2026-11-27 03:56",
    "what": "Crash fix (Noah, Nov 27 03:53): our effect bursts make no sound the dead can hear - the crash was Skyrim's detection, on a worker thread, handling one of them"
   },
   {
-   "sha": "ae3d562",
+   "sha": "ae3d5623",
    "when": "2026-11-27 03:31",
    "what": "The Tablet's eleven new weapons (Noah's Nov 27 picks) and the Wheel roll"
   },
   {
-   "sha": "3edd0b7",
+   "sha": "3edd0b7d",
    "when": "2026-11-27 03:01",
    "what": "The looks (Noah's Nov 27 picks): the flasks' potions swirl in the glass; each class set's own look - the Summoner a Sheen, Destruction Embers, the Alchemist a Mantle, the Spellsword a Sheen in its element, each adding its second at Legendary; the Rune Arrow cursor; the javelin's look follows the spell in your other hand; the wonders in his looks with their second laid over; the wand in Sorcery at "
   },
   {
-   "sha": "7eb037f",
+   "sha": "7eb037f2",
    "when": "2026-11-27 02:32",
    "what": "Each class's own moves (Noah's Nov 27 picks): Summoner Radiant Strike / Pillar of Dawn / Ancestor's Guard; Destruction's wand a tap Glintstone Bolt (0.5 s), a held Arcane Ray that costs magicka, Starfall every 25th bolt; Alchemist Reaping Arc / Shadowfire Eruption / Philosopher's Edge; Spellsword Spellthrust / Spell Pillar / Elemental Wake. The Destruction wand is the Daedric wand. Wonders: the So"
   },
   {
-   "sha": "3938d82",
+   "sha": "3938d825",
    "when": "2026-11-27 00:51",
    "what": "Noah's finalized workshop picks (Nov 27): one model per class weapon at every tier (Dragon Priest scythe, Glass wand, Ebony quarterstaff, Daedric rapier) with his looks at each tier's strength; Tablet lineup (seven cut from the pool), Rare/Epic/Legendary at 60/30/10 with blue/purple/gold glows; Fire Storm in Immolate's place; trial I renamed Slay the Undead; Skyrim's main theme as the menu music; "
   },
   {
-   "sha": "f696bbb",
+   "sha": "f696bbb3",
    "when": "2026-11-26 19:16",
    "what": "Alduin's Bane's light meteors: a smaller impact, no white flash, no firestorm stacked on it (Noah: \"massive ... blinding\")"
   },
   {
-   "sha": "aa2ca45",
+   "sha": "aa2ca453",
    "when": "2026-11-26 19:15",
    "what": "The Spellsword's cuirass on slot 58 alone, the body left to the skin (NakedTorso in the cuirass didn't bring it back); the esp regenerated for the 1st-person Mutagen Staff"
   },
   {
-   "sha": "ad61a60",
+   "sha": "ad61a605",
    "when": "2026-11-26 19:12",
    "what": "The round 20 crash: a thrall raised from a dead one's temporary leveled base (freed with its body) - raised from the record it was placed from"
   },
   {
-   "sha": "764ce7b",
+   "sha": "764ce7bc",
    "when": "2026-11-26 19:10",
    "what": "Stabilization (Noah's Nov 26 night test): the ultimates, weapon card and soul-torn death off; bigger night counter and quests; slide from a sprint; ash and bodies gone after 5 s; no loot on the night's dead; Continue's cover only from the main menu; grounded dragons; javelin palm to you; 1st-person Mutagen Staff; fire and holy flask bursts; Stormtalons' stun without ice, Talons of Woe's burst full"
   },
   {
-   "sha": "15cfd57",
+   "sha": "15cfd57f",
    "when": "2026-11-26 16:44",
    "what": "Noah's Nov 26 evening asks: only the 123 fitting Compendium loading screens in game, our own Curse of Alduin loading screen when a saved game loads from the main menu; every weapon's own draw, swing, heavy and hit sound and the abilities' unset slots on the doc's recommended picks (the Issues tab's generic and same-sounding swings); his fire death - burned to a pile of ash"
   },
   {
-   "sha": "b95083f",
+   "sha": "b95083fc",
    "when": "2026-11-26 16:12",
    "what": "The ladder's kill and ultimate declared ahead of their first use"
   },
   {
-   "sha": "650d613",
+   "sha": "650d6131",
    "when": "2026-11-26 15:46",
    "what": "The ability ladder (Noah's doc XziAfzRj): the four class weapons' Tier III ultimate, fired by a heavy (the wand: its next cast) once 25 kills fill the meter - Aetherial Host (three wolves of light, 15 s), Starfall (twelve great bolts), Soul Harvest (every dead within 12 m has its soul torn out), Spell Lance (a lance of your element through a line); each Ascend +15% damage and +10% size; the meter "
   },
   {
-   "sha": "286a000",
+   "sha": "286a0002",
    "when": "2026-11-26 15:43",
    "what": "Noah's doc XziAfzRj picks, part 1: BO3 movement (sprint wind-up 180 ms and 440 speed, 7 degree view kick, slide tilt, light swings 1.2x), the javelin's draw/throw/landing sounds, night countdown 10 s and no between-wave countdown, no night or wave banners, the night counter as his clean plain number, a smaller quest stack, the held weapon's lore card bottom right, hints off, the hit arc half size"
   },
   {
-   "sha": "a4584e6",
+   "sha": "a4584e6a",
    "when": "2026-11-26 14:45",
    "what": "Noah's decisions (doc 59NMqJ): night 5's boss one of his kept mini-bosses; his death pick in the game - a kill by shadow, spirit or arcane tears the soul out (Alduin's soul sound); hit feel read from his picks (no pause, no shake); WorkshopPicks generated again"
   },
   {
-   "sha": "e93f679",
+   "sha": "e93f6795",
    "when": "2026-11-26 04:50",
    "what": "Noah's workshop changes (doc WSKjuLEJ): 99 enemies taken out, his dragons (Vile Grimmvar, Necro 4 Grahzah, Aether Tiidrah, a Plague Dragon mini-boss), no hit pause or shake, his 15 ability picks, the Radiant Quarterstaff's heavy as Holy Water's pillar, the javelin and Soulcaller looks, every weapon art rebuilt from the looks the doc shows, the restless trial's light at 860"
   },
   {
-   "sha": "c9230c8",
+   "sha": "c9230c88",
    "when": "2026-11-26 03:58",
    "what": "Gun: kRagdoll named from its namespace (the build); the workshop doc for this build: dragons and the dead to keep or swap, the wonders' effects, the Nexus bar, this build's tests and decisions; the fire flask's picked burst"
   },
   {
-   "sha": "76167f7",
+   "sha": "76167f76",
    "when": "2026-11-26 03:50",
    "what": "Fix build: Mutagen Staff's staff keywords off, Spellsword body shown, dragons at half size and flying free, reaper scythes faced out, javelin solid with effects"
   },
   {
-   "sha": "5865977",
+   "sha": "58659770",
    "when": "2026-11-26 00:29",
    "what": "Test build: all of Noah's workshop picks in the game, and the Tester's Kit"
   },
   {
-   "sha": "852e3f2",
+   "sha": "852e3f20",
    "when": "2026-11-26 00:01",
    "what": "The test build's plan: all of Noah's workshop picks at once, and a Tester's Kit power behind a test file"
   },
   {
-   "sha": "542bf69",
+   "sha": "542bf697",
    "when": "2026-11-25 23:49",
    "what": "Noah's sound picks, final: every weapon and ability sound at 20%; the Mutagen Staff's flasks take the Alchemist flasks' sounds"
   },
   {
-   "sha": "9e6d746",
+   "sha": "9e6d746f",
    "when": "2026-11-25 17:50",
    "what": "The workshop as the master doc: sounds, hit feel, deaths, the trials in 3D, big nights, issues, simple cards"
   },
   {
-   "sha": "2b2b079",
+   "sha": "2b2b0792",
    "when": "2026-11-25 16:34",
    "what": "Five weapon looks and five ability options each; the scythes' joins"
   },
   {
-   "sha": "b447496",
+   "sha": "b447496e",
    "when": "2026-11-25 14:41",
    "what": "The white sunbeam stands in Auriel's sunbeam, white all through"
   },
   {
-   "sha": "2056461",
+   "sha": "2056461d",
    "when": "2026-11-25 14:25",
    "what": "The Radiant Quarterstaff's sunbeam in white; ability pictures from the real parts"
   },
   {
-   "sha": "871b59a",
+   "sha": "871b59aa",
    "when": "2026-11-25 13:52",
    "what": "Our own scythes in the game (CurseOfAlduin\\reapers): nine built from Skyrim's weapons, 25% larger, the Silver Reaping, Wyrmtooth and Bloodmoon blades set flush on their poles; their looks refitted to the new blades; Noah's ability picks (the Bane's heavy a wind shockwave, the Radiant staff's heavy white); the Soulcaller's cats come through Skyrim's own summon portal"
   },
   {
-   "sha": "9b0de93",
+   "sha": "9b0de931",
    "when": "2026-11-25 04:19",
    "what": "Every ability rebuilt from real parts: Skyrim's, Dawnguard's, Dragonborn's, Apocalypse's and Mysticism's own particle effects put together, one new effect each, in its own colour and size, each part on its own beat; Vahlok's chains real links that catch the dead and haul them in; class spells play their own; Noah's look picks in; our own scythes built from Skyrim's weapons for the workshop"
   },
   {
-   "sha": "8cd53a1",
+   "sha": "8cd53a16",
    "when": "2026-11-25 03:25",
    "what": "Each weapon three looks of its own (no add-ons, no shared families); every ability one custom effect from Skyrim's textures, the same in the workshop and the game"
   },
   {
-   "sha": "d7da111",
+   "sha": "d7da1119",
    "when": "2026-11-25 02:27",
    "what": "Every weapon, bolt, flask and class spell its own effects, on Skyrim's own: each look's own signature, 2K textures (4K for the wonders and Alduin's Bane), Skyrim's enchantment membranes as the looks' second skin"
   },
   {
-   "sha": "13d37a7",
+   "sha": "13d37a73",
    "when": "2026-11-25 01:00",
    "what": "Weapon looks: light comes to a point at tips and ends, slanted sheets for depth, no motes; staff effects on the heads only; Noah's 2026-11-25 picks; priest weapons lose their old built-in pillars"
   },
   {
-   "sha": "22f0f37",
+   "sha": "22f0f372",
    "when": "2026-11-24 23:48",
    "what": "Mist softer still; the workshop's record of the mod and its road to Nexus kept in the repo"
   },
   {
-   "sha": "c34b333",
+   "sha": "c34b3339",
    "when": "2026-11-24 23:41",
    "what": "Looks remade: rising Flame, real-lightning Storm, softer Mist, new Frost/Shadow/Radiance/Spirit; Ascended keeps Tier III's model"
   },
   {
-   "sha": "9b02d0d",
+   "sha": "9b02d0dc",
    "when": "2026-11-24 22:59",
    "what": "Live workshop previews: weapons in every look, packed small for the review doc"
   },
   {
-   "sha": "c9a3c8f",
+   "sha": "c9a3c8fa",
    "when": "2026-11-24 22:34",
    "what": "Blade effects run guard to tip, smoother lightning, Carian Wand mist, class voices out"
   },
   {
-   "sha": "d0bdc53",
+   "sha": "d0bdc532",
    "when": "2026-11-24 22:06",
    "what": "Preview renders for the per-build review doc; nifworld prints UVs"
   },
   {
-   "sha": "c2db1a3",
+   "sha": "c2db1a33",
    "when": "2026-11-24 21:50",
    "what": "White-fireball souls, smooth altar ring fill, cut-plugin and dead-code cleanup"
   },
   {
-   "sha": "35fb293",
+   "sha": "35fb293c",
    "when": "2026-11-24 21:28",
    "what": "Javelin throw: the javelin itself laid along your aim when cocked and thrown (the wrist aimed too)"
   },
   {
-   "sha": "28d29f7",
+   "sha": "28d29f7f",
    "when": "2026-11-24 21:19",
    "what": "Regenerate the plugin and the guide for Hold the Light"
   },
   {
-   "sha": "f64b181",
+   "sha": "f64b181b",
    "when": "2026-11-24 21:17",
    "what": "Trials: Hold the Light replaces Repeat the Echo; souls are blue spirit flames in the world; the altar's ring is real light on the ground"
   },
   {
-   "sha": "dec31f3",
+   "sha": "dec31f31",
    "when": "2026-11-24 21:09",
    "what": "Javelin seen in the hand, tap jabs and hold throws, a human overhand throw, trails you can follow; Wandering Star's tip; Mutagen Staff in the hands"
   },
   {
-   "sha": "07d6c6f",
+   "sha": "07d6c6f6",
    "when": "2026-11-24 21:04",
    "what": "Weapon effects: whole blade, no outline lines, scythes the right way round, claws lined up and in both hands"
   },
   {
-   "sha": "6a0f8a0",
+   "sha": "6a0f8a01",
    "when": "2026-11-24 19:18",
    "what": "Weapon effects for the class weapons: an art fitted to each tier's model in each look"
   },
   {
-   "sha": "7f76e15",
+   "sha": "7f76e15d",
    "when": "2026-11-24 19:12",
    "what": "Our own weapon effects in place of Visual Animated Enchants (Noah's picks on the Curse Weapon Effects page): each of the 24 Dragon Priest, Tablet and Bane weapons wears its look fitted to its own model - a living sheet along its real edges and a glow worked into its steel - hung on it in the hand in both views (src/WeaponFx.cpp, tools/weaponfx.py, tools/modelconv/nifworld.cpp)"
   },
   {
-   "sha": "a52f811",
+   "sha": "a52f8111",
    "when": "2026-11-24 18:27",
    "what": "The Curse of Alduin by name everywhere (Noah): src/BO3Z.h is src/CurseOfAlduin.h, namespace bo3z is coa, every record's editor ID COA_ (was UN_ and BO3Z_ - form IDs unchanged, saves load), the co-op lobby and Skyrim Together hook files curse-of-alduin (an older undying-nights patch taken out first)"
   },
   {
-   "sha": "5cf655c",
+   "sha": "5cf655c2",
    "when": "2026-11-24 18:26",
    "what": "The class swords' element art hung on the blade (its models name the WEAPON node: AttachT, as Vibrant Weapons' do) - it stood on the floor at your feet; tools/modelconv/addattach.cpp"
   },
   {
-   "sha": "7a4779a",
+   "sha": "7a4779a2",
    "when": "2026-11-24 18:06",
    "what": "Tier III class sets come alive (Noah: \"Both\"): the trim and runes breathe and flare as you cast or strike, and a light trail of wisps in the set's colour rises off you with a soft edge glow"
   },
   {
-   "sha": "204db07",
+   "sha": "204db07a",
    "when": "2026-11-24 18:00",
    "what": "Class sets: every piece's addon claims the slots Skyrim's own addon for its mesh does (the robe's calves, the boots' calf wraps, the gauntlets' forearms, the hood's hair) - the invisible legs; Skyrim's floating quest markers (the gold ticks in the air) hidden, the compass keeps them"
   },
   {
-   "sha": "a5f788a",
+   "sha": "a5f788a6",
    "when": "2026-11-24 17:57",
    "what": "Felldir's echo shorter (Noah: \"2 Short\"): two soft repeats at 180 and 360 ms, less of the hall, a shorter tail - every altar line and whisper made again"
   },
   {
-   "sha": "50ebf5b",
+   "sha": "50ebf5b9",
    "when": "2026-11-24 17:53",
    "what": "Class sets: the robe's and cuirass's addons claim the forearms and calves as Skyrim's own robes do (the sleeves' forearm partition was never drawn in first person); the set waits in Your Kit to be claimed, never handed over by itself"
   },
   {
-   "sha": "a43789f",
+   "sha": "a43789f2",
    "when": "2026-11-24 16:36",
    "what": "Felldir's voice carried on the altar (a bare point played to no one), subtitles centred by the movie's own visible frame, the Sanctuary banner and Edge UI's crosshair gone, Tiny Terrors fells shrunk common dead in one blow (never dragons, elites or bosses), the night's number burning in the blood moon, owed altar wakings played when you arrive"
   },
   {
-   "sha": "0c786e2",
+   "sha": "0c786e25",
    "when": "2026-11-24 16:14",
    "what": "Class armour: every skinned shape's bounding sphere left empty as Skyrim's own (the sleeves were culled in first person - the invisible forearms); tools/modelconv/zerobounds.cpp"
   },
   {
-   "sha": "c7ee84f",
+   "sha": "c7ee84f7",
    "when": "2026-11-24 15:34",
    "what": "Talk only at freed altars (Noah): the dark altar's trial hints and greetings retired, no question in two tabs; Felldir's echo dies away smoothly (four repeats, a gentle fade); build fix (the wisps' HUD names)"
   },
   {
-   "sha": "42ac32b",
+   "sha": "42ac32bf",
    "when": "2026-11-24 15:25",
    "what": "Polish: the game's sounds back (only the master held under the black, never the paused-in-menu categories), Felldir's voice clear with a stone echo and from the altar's centre stone (whole within 5 m, gone at 30 m), every altar line by file, subtitles centred, Talk only at a freed altar and silent until asked, Lay the Restless to Rest without the old ring of runes and its souls as pale blue wisps "
   },
   {
-   "sha": "297dca5",
+   "sha": "297dca55",
    "when": "2026-11-24 02:08",
    "what": "Ground: trees, plants, shrubs and rocks hanging over nothing set down onto what's under them, all over the map, as their cells load"
   },
   {
-   "sha": "16a2160",
+   "sha": "16a2160a",
    "when": "2026-11-24 01:41",
    "what": "dev: armour - what you wear (slots, addons, first-person models) and every body shape in both views, drawn or hidden"
   },
   {
-   "sha": "25b8849",
+   "sha": "25b88490",
    "when": "2026-11-24 01:39",
    "what": "Felldir's ending lines re-recorded: the echo broken, Alduin left to face in Sovngarde"
   },
   {
-   "sha": "c182a39",
+   "sha": "c182a396",
    "when": "2026-11-24 01:38",
    "what": "Talk: greeted once a visit, \"nothing more\" once a topic, an answer let finish when you leave (no goodbye over it), questions opening night by night and altar by altar; the story ends right before Skyrim's own fight with Alduin (Felldir waits in Sovngarde)"
   },
   {
-   "sha": "8ce05c1",
+   "sha": "8ce05c19",
    "when": "2026-11-24 01:29",
    "what": "New character: no sound under the loading screen or the black after the name (faded back in with the picture), a quick fade to black on Enter, no rain in the creator, RaceMenu's bottom bar at the bottom of a 16:10 screen"
   },
   {
-   "sha": "c650db3",
+   "sha": "c650db36",
    "when": "2026-11-24 01:23",
    "what": "Menu music from the launch's loading screen through the main menu, faded out over 3 s when a game starts"
   },
   {
-   "sha": "66d7a75",
+   "sha": "66d7a75f",
    "when": "2026-11-24 00:54",
    "what": "Talk: build fixes (PlayTalk's return, NoteFreed declared, its heard bits renamed)"
   },
   {
-   "sha": "0b672f9",
+   "sha": "0b672f94",
    "when": "2026-11-24 00:53",
    "what": "Felldir's new voice in game: the altar's 244 Talk lines and its 67 whispers re-recorded, with the lighter altar effect (C)"
   },
   {
-   "sha": "e7c4b49",
+   "sha": "e7c4b49b",
    "when": "2026-11-24 00:51",
    "what": "whisperfx: only the end's silence trimmed (it cut lines at their first long pause); the medium effect for Felldir's new voice"
   },
   {
-   "sha": "59ab036",
+   "sha": "59ab0361",
    "when": "2026-11-24 00:45",
    "what": "The Echo Altar's Talk: Speak with the voice - four topics, what you can ask changing with the story, Felldir's answers"
   },
   {
-   "sha": "45969b9",
+   "sha": "45969b92",
    "when": "2026-11-24 00:23",
    "what": "Echo Altar voice: Felldir's new voice, every line he says in one list, and the generator/review script"
   },
   {
-   "sha": "69721a4",
+   "sha": "69721a4b",
    "when": "2026-11-24 00:19",
    "what": "The Alchemist's hidden quest: The Elixir of Aetherius (was the Philosopher's Stone)"
   },
   {
-   "sha": "a66890d",
+   "sha": "a66890d9",
    "when": "2026-11-24 00:17",
    "what": "Lore fixes: Helgen beside Riverwood, every road of the dead (not only Sovngarde), King Harald's siege of Forelhost, what the Echo of Alduin is"
   }
@@ -6149,7 +6511,8 @@
   "5547969": "2026-12-04 12:44",
   "75af99d": "2026-12-04 14:52",
   "922da11": "2026-12-05 02:22",
-  "a4adbde": "2026-12-05 13:40"
+  "a4adbde": "2026-12-05 13:40",
+  "56b6780": "2026-12-05 18:45"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -40129,8 +40492,16 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "a4adbde",
+ "checked": "56b6780",
  "shaOrder": {
+  "56b6780": 1796511685,
+  "03cfd6c": 1796508313,
+  "164fd4d": 1796506066,
+  "408f0f6": 1796504196,
+  "25d7420": 1796502230,
+  "4b4411f": 1796501881,
+  "085a237": 1796500757,
+  "977162a": 1796495631,
   "a4adbde": 1796494076,
   "ce954f1": 1796492359,
   "be93df9": 1796492286,
@@ -40931,7 +41302,825 @@
   "9edd54b": 1793774804,
   "30148dc": 1793768304,
   "7db3dbe": 1793766965,
-  "9ccf098": 1793766256
+  "9ccf098": 1793766256,
+  "4bdd054": 1793765777,
+  "e3afef2": 1793764786,
+  "69e8343": 1793763146,
+  "b44e57e": 1793762221,
+  "4fd96c1": 1793761203,
+  "838f6ce": 1793760631,
+  "a29065a": 1793760126,
+  "df3b03b": 1793759071,
+  "e50c884": 1793758396,
+  "400b300": 1793757543,
+  "6276ddb": 1793756910,
+  "2eada95": 1793755717,
+  "ff8f086": 1793753913,
+  "ceffc2c": 1793752856,
+  "0938cc6": 1793751883,
+  "0b35cc9": 1793750284,
+  "9a10df2": 1793749271,
+  "35c1d1c": 1793746044,
+  "6e18577": 1793744974,
+  "34857eb": 1793744588,
+  "3a98c6b": 1793741953,
+  "81d47cb": 1793740094,
+  "21b718d": 1793737001,
+  "1ad8d6f": 1793736061,
+  "df32f19": 1793735214,
+  "81bcd55": 1793733225,
+  "70cd1c3": 1793731761,
+  "5616b53": 1793686496,
+  "312a002": 1793684922,
+  "c9ebd6c": 1793684865,
+  "bed647e": 1793682134,
+  "e419e75": 1793679366,
+  "697011c": 1793678297,
+  "7738da8": 1793677558,
+  "a17c777": 1793676672,
+  "3fa3d4c": 1793676486,
+  "313c452": 1793675599,
+  "3b15b53": 1793675360,
+  "909f04d": 1793673677,
+  "079affb": 1793670634,
+  "638606a": 1793670300,
+  "21b14c2": 1793669594,
+  "140da3c": 1793668596,
+  "6942733": 1793667085,
+  "71dd82f": 1793666791,
+  "d1a8246": 1793663698,
+  "b54df87": 1793661354,
+  "9e7a17f": 1793652009,
+  "5d24349": 1793651029,
+  "fe4cef2": 1793600961,
+  "b6b4691": 1793599220,
+  "81107c9": 1793598738,
+  "2fdb030": 1793598270,
+  "b4e644c": 1793598239,
+  "e36a59e": 1793597918,
+  "b1d4f57": 1793597056,
+  "0956f1a": 1793596973,
+  "ffb7ffa": 1793595738,
+  "c74dc90": 1793593056,
+  "ee50154": 1793592766,
+  "b74616a": 1793565655,
+  "5fa5800": 1793560208,
+  "68a4da0": 1793559141,
+  "d15b153": 1793495707,
+  "b8f4d68": 1793494782,
+  "c7980a2": 1793490526,
+  "f87b2f9": 1793489166,
+  "2223b0e": 1793485483,
+  "46e7f80": 1793484721,
+  "0cbdb76": 1793482084,
+  "15b19f2": 1793476541,
+  "759f999": 1793476231,
+  "27e6e84": 1793423014,
+  "9e75bf7": 1793418509,
+  "348ca11": 1793417417,
+  "9b7233b": 1793414047,
+  "fd8ebd6": 1793412813,
+  "f2d9b2f": 1793412104,
+  "731b069": 1793402720,
+  "8daeb73": 1793402091,
+  "8eb2d29": 1793392061,
+  "f59013f": 1793387841,
+  "43de080": 1793387279,
+  "5d8aee5": 1793387109,
+  "264490a": 1793386526,
+  "2bbde20": 1793386331,
+  "af5b090": 1793384565,
+  "e55a984": 1793383890,
+  "18bbafd": 1793383626,
+  "6336db2": 1793380393,
+  "401a065": 1793379817,
+  "a479fd0": 1793350744,
+  "8eafbdd": 1793349718,
+  "1cf2830": 1793349226,
+  "a9db77e": 1793345192,
+  "260642e": 1793343021,
+  "bd368eb": 1793342769,
+  "1518ebb": 1793342279,
+  "58e1e30": 1793341371,
+  "55351e7": 1793339908,
+  "6a9bb45": 1793339316,
+  "0b386f4": 1793338409,
+  "edb699f": 1793338054,
+  "158131f": 1793337959,
+  "542c613": 1793335864,
+  "b34a95e": 1793334702,
+  "abca463": 1793333415,
+  "7550c0b": 1793332908,
+  "df0250c": 1793330497,
+  "d92f639": 1793329532,
+  "ff814f3": 1793329034,
+  "431523d": 1793328674,
+  "e29a439": 1793328436,
+  "57559e7": 1793327682,
+  "c4d0f14": 1793327646,
+  "fa630ac": 1793323693,
+  "1808348": 1793314750,
+  "823fe04": 1793314096,
+  "94fe8a9": 1793313567,
+  "a810a7e": 1793313278,
+  "835cb2f": 1793310026,
+  "7b45aab": 1793309405,
+  "a533942": 1793308908,
+  "aacf9c9": 1793308294,
+  "9bea207": 1793287445,
+  "f287034": 1793287005,
+  "007db77": 1793260286,
+  "dc595bb": 1793259792,
+  "956a59d": 1793258791,
+  "f0ea70c": 1793258551,
+  "bda767c": 1793258289,
+  "5f5a93d": 1793253482,
+  "4201303": 1793252903,
+  "50af789": 1793251831,
+  "c1dfec4": 1793251471,
+  "9b281cf": 1793250121,
+  "919db63": 1793243389,
+  "0893a73": 1793239396,
+  "aa580f5": 1793230664,
+  "29052f0": 1793227413,
+  "646e52c": 1793226163,
+  "50f7151": 1793224995,
+  "564a8c3": 1793224422,
+  "619381b": 1793223550,
+  "fb8a6fd": 1793223201,
+  "1afba4b": 1793223055,
+  "5ca9109": 1793220005,
+  "346e27f": 1793219362,
+  "cc3aa08": 1793218245,
+  "8ff90f8": 1793217746,
+  "4e8845a": 1793217407,
+  "06b7cc2": 1793216996,
+  "cbf4938": 1793213553,
+  "7b5aa97": 1793212041,
+  "b7fc328": 1793211186,
+  "bdac34e": 1793209779,
+  "c5b6837": 1793208536,
+  "cd56d54": 1793207798,
+  "6ef7b08": 1793206887,
+  "2ea8d12": 1793203986,
+  "28f6b2d": 1793203363,
+  "d43edc7": 1793202616,
+  "5569aea": 1793161905,
+  "8fc90e8": 1793160145,
+  "e6732e8": 1793157943,
+  "d0a2947": 1793156433,
+  "d028f1a": 1793154842,
+  "71a1b7e": 1793154563,
+  "034ff19": 1793154364,
+  "68e13ec": 1793153473,
+  "13479d9": 1793152951,
+  "ff04222": 1793152319,
+  "19a662a": 1793151768,
+  "ab2a13f": 1793149967,
+  "1b2cff7": 1793149342,
+  "ba2aaef": 1793148063,
+  "2be1b17": 1793146204,
+  "e6d3c5f": 1793145246,
+  "9eb2fdc": 1793143740,
+  "15af29b": 1793142943,
+  "aa1fccc": 1793142734,
+  "3fd0793": 1793139374,
+  "efe3008": 1793136481,
+  "0ffc4dc": 1793131344,
+  "6e357d5": 1793130845,
+  "d238bde": 1793130237,
+  "eb27bf6": 1793129040,
+  "2d962c0": 1793127892,
+  "c12cb19": 1793127271,
+  "d7c6676": 1793125202,
+  "bb11b88": 1793079273,
+  "53f9ff1": 1793078072,
+  "2bf5b29": 1793077829,
+  "1916bbd": 1793075493,
+  "c20d755": 1793071870,
+  "10dba29": 1793065798,
+  "b6eac52": 1793065229,
+  "c239908": 1793064048,
+  "621074a": 1793063826,
+  "f0ce565": 1793061075,
+  "c8d475e": 1793060557,
+  "47161e9": 1793055101,
+  "0a7c573": 1793054565,
+  "d27ae42": 1793053740,
+  "47f5d6d": 1793053321,
+  "0e5d9d6": 1793051857,
+  "ad1b6c8": 1793044857,
+  "8ddd5c9": 1793042981,
+  "f40a0db": 1793042121,
+  "7bcdf00": 1793040162,
+  "cc0a514": 1793039668,
+  "2206bfe": 1793002936,
+  "86d4b31": 1793002630,
+  "9e59b62": 1792993298,
+  "947c5bf": 1792992930,
+  "38b9abf": 1792991757,
+  "31d60da": 1792991118,
+  "5c2854d": 1792954971,
+  "d8ab4e8": 1792953857,
+  "584a8a9": 1792953351,
+  "e40c076": 1792951187,
+  "61e1ce7": 1792949394,
+  "b8bc301": 1792948872,
+  "cf0e8b4": 1792942854,
+  "f8f938a": 1792914900,
+  "db7e6be": 1792914673,
+  "13fa0f0": 1792901555,
+  "e370cd7": 1792899879,
+  "a18f800": 1792896799,
+  "4bb08f6": 1792896289,
+  "0ca9d62": 1792890899,
+  "c315bc7": 1792890388,
+  "f70044b": 1792889721,
+  "e62ab2d": 1792889105,
+  "fb09e57": 1792876273,
+  "53fdbe9": 1792876158,
+  "4711469": 1792873105,
+  "353ab81": 1792872650,
+  "5bfcf91": 1792872055,
+  "23123ca": 1792871207,
+  "00c2df8": 1792870634,
+  "65b0f1c": 1792868521,
+  "90a3ba0": 1792867781,
+  "c3de242": 1792867480,
+  "d6f4325": 1792867461,
+  "b60498a": 1792860522,
+  "df08f42": 1792859551,
+  "4a91ba7": 1792859085,
+  "419df59": 1792830824,
+  "e9ea541": 1792830062,
+  "ace229e": 1792826567,
+  "9639eb0": 1792825618,
+  "49860ac": 1792824131,
+  "cbb0545": 1792823623,
+  "5f9f08d": 1792821915,
+  "3ab2404": 1792821635,
+  "9df2179": 1792800557,
+  "6b01745": 1792799149,
+  "ebc34e9": 1792793955,
+  "35a16a4": 1792790631,
+  "18c774c": 1792781518,
+  "617ad89": 1792781085,
+  "0199e7e": 1792759406,
+  "0670c01": 1792758233,
+  "26df85d": 1792757721,
+  "1c2ac95": 1792736259,
+  "b176f85": 1792734460,
+  "e06ec44": 1792733602,
+  "0fc57be": 1792732436,
+  "b2c4080": 1792731607,
+  "9f4c43b": 1792730468,
+  "1ce609f": 1792725078,
+  "eeb5dd8": 1792724011,
+  "ca3f0cc": 1792723283,
+  "c523591": 1792720120,
+  "6c596ab": 1792718449,
+  "ad9f806": 1792715094,
+  "a629054": 1792714173,
+  "a5f50be": 1792712785,
+  "de05083": 1792706589,
+  "038bff2": 1792705727,
+  "f49f50c": 1792705515,
+  "07ed251": 1792704546,
+  "f4b6374": 1792695565,
+  "2a73d50": 1792684028,
+  "155f8bd": 1792681088,
+  "8d2a3bd": 1792680621,
+  "979ba44": 1792678666,
+  "81d79c9": 1792657064,
+  "50601b4": 1792654352,
+  "701b518": 1792653648,
+  "3ad1d45": 1792652454,
+  "70e4f6c": 1792649438,
+  "dc9ce79": 1792648412,
+  "bdfb990": 1792648300,
+  "979d512": 1792647099,
+  "d779c7f": 1792645240,
+  "74955a7": 1792631638,
+  "a539040": 1792631401,
+  "4604e18": 1792630764,
+  "d0156d9": 1792629738,
+  "7be00e2": 1792628670,
+  "891b72e": 1792622242,
+  "e3d4a53": 1792621120,
+  "b70cdbf": 1792620421,
+  "1e81d34": 1792619788,
+  "b36da15": 1792618245,
+  "10dfc40": 1792616781,
+  "ec58f41": 1792615141,
+  "d3c6794": 1792610627,
+  "736d6fb": 1792603797,
+  "874a5a3": 1792603554,
+  "02c5a3f": 1792601426,
+  "ab15b58": 1792600565,
+  "82b423a": 1792599734,
+  "34d207c": 1792556085,
+  "1b9f065": 1792555610,
+  "a529f2b": 1792551543,
+  "2dbc7cb": 1792550133,
+  "92b1c51": 1792545192,
+  "c3ef368": 1792543322,
+  "0780832": 1792543308,
+  "cd8a222": 1792541427,
+  "bfdbf81": 1792530377,
+  "e0d1391": 1792526715,
+  "63ebac7": 1792526196,
+  "e305833": 1792521041,
+  "c7a0980": 1792520768,
+  "7069d99": 1792514708,
+  "491bed0": 1792514472,
+  "c2ebbb7": 1792508132,
+  "aea153c": 1792475237,
+  "771ce73": 1792474516,
+  "5ea24be": 1792474255,
+  "806b674": 1792470633,
+  "7e37b0a": 1792470115,
+  "1d4f072": 1792469479,
+  "00242f4": 1792469228,
+  "3b0ecfb": 1792466495,
+  "7b5e1e1": 1792463601,
+  "c5f8f34": 1792463367,
+  "21f7477": 1792462855,
+  "37e9162": 1792462188,
+  "cc1004a": 1792458274,
+  "f931cb8": 1792456613,
+  "26525c8": 1792455952,
+  "6d4c0fe": 1792455373,
+  "3d6fe14": 1792453361,
+  "befe01e": 1792451988,
+  "ae9bada": 1792448312,
+  "550cb7b": 1792447395,
+  "84c7f78": 1792443103,
+  "6e5f688": 1792441023,
+  "2c67290": 1792440617,
+  "33f8796": 1792440374,
+  "669079d": 1792439498,
+  "a1b352d": 1792439241,
+  "595204f": 1792437169,
+  "0838d23": 1792436946,
+  "8a38f54": 1792435851,
+  "6bfe9a5": 1792435156,
+  "bd16bb8": 1792434935,
+  "6413f81": 1792434327,
+  "7dc3573": 1792431973,
+  "b524193": 1792431720,
+  "29c1b5e": 1792431239,
+  "4e7c04d": 1792428001,
+  "faa4bfc": 1792427012,
+  "5c86bc9": 1792425889,
+  "fbb77b3": 1792424650,
+  "5498e40": 1792424351,
+  "63d05f6": 1792399462,
+  "668f7a6": 1792399250,
+  "cf236aa": 1792398778,
+  "60c88e3": 1792398174,
+  "1b42095": 1792393306,
+  "80c8d01": 1792392106,
+  "e807ea3": 1792390844,
+  "f818dbd": 1792390127,
+  "83087c0": 1792389281,
+  "442f9f2": 1792388204,
+  "2f64657": 1792386639,
+  "93019d3": 1792386435,
+  "20c2978": 1792385885,
+  "e782d4a": 1792385020,
+  "8fb4389": 1792384822,
+  "a765081": 1792381733,
+  "08b9e9c": 1792378740,
+  "30308d4": 1792377041,
+  "faf954d": 1792375737,
+  "f011db4": 1792355419,
+  "f6405bb": 1792349840,
+  "6e75ae0": 1792347816,
+  "73c4835": 1792346981,
+  "c7fb2b2": 1792331303,
+  "5ebdfa2": 1792331056,
+  "77039ff": 1792305904,
+  "99a805a": 1792305648,
+  "6d309f5": 1792303641,
+  "0c4764f": 1792303305,
+  "04cb076": 1792301272,
+  "8f3a0ba": 1792300946,
+  "8ab7543": 1792296107,
+  "370c8fe": 1792295898,
+  "3a33572": 1792293829,
+  "aeea05d": 1792293013,
+  "cbf9f01": 1792292334,
+  "93ef4bf": 1792291483,
+  "8e76e6c": 1792291273,
+  "4735419": 1792290417,
+  "e985dcb": 1792290145,
+  "2f38c00": 1792289328,
+  "a52bc04": 1792287318,
+  "af45465": 1792286993,
+  "acee25e": 1792286288,
+  "f31c217": 1792285288,
+  "44f7fad": 1792282150,
+  "02aaef5": 1792281796,
+  "1d2329f": 1792281206,
+  "57cec29": 1792281171,
+  "a05fe5f": 1792280232,
+  "637576b": 1792279427,
+  "6b9f99b": 1792278788,
+  "258017c": 1792278405,
+  "55c724c": 1792277732,
+  "2b67f6e": 1792277029,
+  "0af81ea": 1792276433,
+  "d5be2d1": 1792275532,
+  "8022a57": 1792275364,
+  "ba679a2": 1792274384,
+  "75cf67b": 1792265839,
+  "4e98e97": 1792265764,
+  "d127b38": 1792265531,
+  "d188d28": 1792260504,
+  "2ea6883": 1792260215,
+  "94457a0": 1792259673,
+  "4c5315b": 1792258638,
+  "4970da7": 1792257686,
+  "2b0bc97": 1792257671,
+  "99aae63": 1792257651,
+  "8deb52a": 1792256899,
+  "c9f67ba": 1792256556,
+  "5649adf": 1792255766,
+  "f58a51f": 1792255379,
+  "669b2a9": 1792254969,
+  "9f55736": 1792253422,
+  "a530851": 1792220265,
+  "fe41a79": 1792219682,
+  "9532940": 1792218561,
+  "f9fcc63": 1792218328,
+  "6acb26a": 1792217191,
+  "6ea9021": 1792215508,
+  "5d01bc5": 1792215495,
+  "5fa2e09": 1792215223,
+  "92183ec": 1792214555,
+  "49cf107": 1792213102,
+  "9fd348c": 1792209966,
+  "3a79d8d": 1792209953,
+  "5029cf9": 1792209120,
+  "646a927": 1792208445,
+  "bd4829a": 1792207849,
+  "e7a641c": 1792207164,
+  "28bd1d4": 1792206948,
+  "d4a64ed": 1792206273,
+  "0a5e5f5": 1792206148,
+  "a2bcab2": 1792204202,
+  "b78ec18": 1792204080,
+  "1156f05": 1792203363,
+  "25200c4": 1792203260,
+  "cfed1b4": 1792203143,
+  "6fdddb4": 1792202271,
+  "0c38042": 1792202197,
+  "38b4cfc": 1792201929,
+  "bb501da": 1792201189,
+  "05e52a9": 1792200842,
+  "2aac6c2": 1792199252,
+  "9c20f82": 1792195813,
+  "20bd03f": 1792190470,
+  "d19a8a5": 1792190073,
+  "c372a85": 1792188826,
+  "b6c52f2": 1792187980,
+  "d990cdb": 1792183569,
+  "fee1574": 1792182909,
+  "7621f23": 1792182696,
+  "0a37426": 1792182033,
+  "781a3b0": 1792181841,
+  "a3781cd": 1792181151,
+  "b58bdf4": 1792180793,
+  "dce3d3f": 1792180615,
+  "44d4623": 1792179750,
+  "570b76c": 1792178739,
+  "8e96382": 1792178067,
+  "a38af28": 1792177220,
+  "506de39": 1792176557,
+  "563033a": 1792175530,
+  "8da19a3": 1792174926,
+  "19e6e8e": 1792173701,
+  "1c701b8": 1792169026,
+  "eadc747": 1792168650,
+  "acc9b88": 1792168409,
+  "21bb017": 1792165364,
+  "fa21c86": 1792162688,
+  "1e8a0e8": 1792162410,
+  "faff810": 1792138689,
+  "a9ee4ed": 1792138431,
+  "5503210": 1792137318,
+  "d903391": 1792136696,
+  "d1d5157": 1792135546,
+  "b53cc15": 1792135529,
+  "6fcbd9d": 1792134069,
+  "298b191": 1792133228,
+  "c8cbfc1": 1792133024,
+  "e0ab6ff": 1792130014,
+  "47ddfc1": 1792128824,
+  "069f133": 1792125615,
+  "58c7b70": 1792124250,
+  "d6a4379": 1792124214,
+  "d5e4a4a": 1792123864,
+  "4fc5c44": 1792122658,
+  "eed0985": 1792122032,
+  "d7f2a09": 1792105493,
+  "63b93ec": 1792104454,
+  "f1e92c1": 1792099981,
+  "85dc500": 1792071071,
+  "e556cb6": 1792070153,
+  "f0ec9e0": 1792069842,
+  "88f0f44": 1792068953,
+  "53e8b3b": 1792068919,
+  "f254807": 1792045974,
+  "6a8c0b7": 1792045553,
+  "ca32f91": 1792045327,
+  "e0ace06": 1792043655,
+  "b3b1ba8": 1792042475,
+  "340a277": 1792041190,
+  "bad6a48": 1792040248,
+  "f26b4c4": 1792039974,
+  "4548cf9": 1792038670,
+  "eecdee5": 1792036809,
+  "fa5eb50": 1792035560,
+  "4be14c8": 1792034149,
+  "f7ffc80": 1792034138,
+  "77c48ea": 1792033236,
+  "607a30d": 1792033223,
+  "42e6a37": 1792032981,
+  "8519cb8": 1792032173,
+  "0cd3f7a": 1792032146,
+  "a076cf5": 1792031627,
+  "da25fa0": 1792031112,
+  "bd91207": 1792028813,
+  "52e67cc": 1792028585,
+  "2150c5f": 1792025655,
+  "940e500": 1792024591,
+  "7eb577c": 1792006308,
+  "0a798dd": 1792004274,
+  "7c42135": 1792003029,
+  "c3b04df": 1792002348,
+  "483fb18": 1792001265,
+  "63742e2": 1792000990,
+  "1bcdcc2": 1791966376,
+  "12d68cf": 1791965238,
+  "ff9ab0c": 1791965030,
+  "a9d4162": 1791962365,
+  "55feaa7": 1791960256,
+  "0de57d1": 1791959300,
+  "46a136c": 1791958764,
+  "3539c77": 1791957398,
+  "1293f1b": 1791957071,
+  "957efa2": 1791954945,
+  "5e9a09a": 1791954194,
+  "32de1b6": 1791954146,
+  "fb2bcab": 1791953473,
+  "f06d33a": 1791953212,
+  "ca9cf23": 1791953192,
+  "9de9027": 1791953033,
+  "14b1dc5": 1791952772,
+  "20224e8": 1791952735,
+  "de95e32": 1791952073,
+  "66d6d60": 1791950884,
+  "88a4bb0": 1791950655,
+  "de17a6d": 1791949134,
+  "9ecc45f": 1791949012,
+  "8b9f4a1": 1791948370,
+  "d22574d": 1791946827,
+  "8de85c9": 1791934887,
+  "fdd3356": 1791934268,
+  "b4fe55e": 1791877731,
+  "c5ed2d0": 1791875748,
+  "9574160": 1791874859,
+  "66e8e70": 1791872932,
+  "1ae6bde": 1791870586,
+  "a4e3b60": 1791868873,
+  "8b6e26b": 1791867851,
+  "5a285a0": 1791864923,
+  "1c9ef27": 1791863676,
+  "76dbd2e": 1791863047,
+  "5c6b1a8": 1791863034,
+  "acf907d": 1791862507,
+  "4b13428": 1791861450,
+  "86acc93": 1791860618,
+  "3086217": 1791860232,
+  "9fc4423": 1791859392,
+  "a06a64f": 1791859348,
+  "60db218": 1791859271,
+  "61b17e7": 1791858698,
+  "e8c4ab7": 1791858421,
+  "6b33c4d": 1791857936,
+  "317046a": 1791856934,
+  "2227c2c": 1791856648,
+  "bf6af4f": 1791854149,
+  "3639d3d": 1791854129,
+  "3da1286": 1791854067,
+  "ed28ff3": 1791853984,
+  "c62ed59": 1791853960,
+  "3d97db3": 1791853769,
+  "5293d34": 1791853380,
+  "439c7b7": 1791853329,
+  "0bf0104": 1791834544,
+  "333c271": 1791833810,
+  "0323659": 1791833214,
+  "0b684c6": 1791832956,
+  "5762f51": 1791832721,
+  "cf465c7": 1791832681,
+  "2747a69": 1791832618,
+  "26a0140": 1791832577,
+  "1df6de4": 1791832100,
+  "36c358f": 1791832061,
+  "2e03ab1": 1791831362,
+  "6487829": 1791830437,
+  "3b6b64b": 1791829911,
+  "5615646": 1791829393,
+  "707d3b0": 1791828207,
+  "4c5fee9": 1791827536,
+  "fc0830a": 1791824728,
+  "0e9589a": 1791823827,
+  "a561c24": 1791823118,
+  "08c1d90": 1791822348,
+  "c346baf": 1791821624,
+  "42ec88c": 1791821047,
+  "282e62b": 1791820715,
+  "8b23ddb": 1791819745,
+  "bd7f7f0": 1791819736,
+  "5e10862": 1791819229,
+  "4af0edb": 1791818659,
+  "409a804": 1791818458,
+  "c236624": 1791817536,
+  "95f8339": 1791817295,
+  "b27f391": 1791812892,
+  "1160ac3": 1791812237,
+  "12012c7": 1791809921,
+  "7f7fcb8": 1791791963,
+  "7329909": 1791791252,
+  "1d949cb": 1791790988,
+  "0dd5d4b": 1791790104,
+  "98f9b52": 1791788745,
+  "1626497": 1791788681,
+  "c9c6bbb": 1791787889,
+  "564100f": 1791771562,
+  "ce335f1": 1791770765,
+  "2d5ed22": 1791770188,
+  "7038e6e": 1791769503,
+  "3d7a38a": 1791767524,
+  "bad3ef5": 1791766317,
+  "a204336": 1791766264,
+  "88e5773": 1791766217,
+  "77938b2": 1791766030,
+  "054205e": 1791765896,
+  "0c1e3b6": 1791765714,
+  "9762669": 1791764889,
+  "e3f86b3": 1791757042,
+  "defb360": 1791756193,
+  "e9c109e": 1791755649,
+  "3244500": 1791755562,
+  "df15da6": 1791754276,
+  "3ad7cc4": 1791753693,
+  "d590f15": 1791752783,
+  "ff731e9": 1791749453,
+  "34b046c": 1791748953,
+  "bb346f4": 1791747829,
+  "d647332": 1791747783,
+  "533e142": 1791747532,
+  "6ddc1b9": 1791747149,
+  "31e07c9": 1791734111,
+  "65be709": 1791734022,
+  "1d7168c": 1791733996,
+  "1d9b670": 1791733115,
+  "7dfa8cb": 1791732781,
+  "6a9c5ce": 1791732755,
+  "2f239ef": 1791732682,
+  "d32da1d": 1791732335,
+  "ce85e9f": 1791732121,
+  "30aba3c": 1791533781,
+  "a8852ef": 1791533054,
+  "60b71c7": 1791532894,
+  "668071e": 1791532018,
+  "f04fc1c": 1791531291,
+  "980ac59": 1791520290,
+  "81ed7c4": 1791517661,
+  "bb3881e": 1791517178,
+  "faefa49": 1791517110,
+  "60f743f": 1791516867,
+  "00a7b38": 1791516567,
+  "479ed25": 1791516475,
+  "f5772ef": 1791516235,
+  "2c5c33c": 1791515978,
+  "74c2b8b": 1791515510,
+  "fee2352": 1791515495,
+  "16a5014": 1791515008,
+  "815af48": 1791514988,
+  "a40b70b": 1791514501,
+  "d38830c": 1791514472,
+  "ad830b7": 1791514398,
+  "fd5455e": 1791514224,
+  "235eaba": 1791513926,
+  "d984304": 1791513306,
+  "06a92fe": 1791513201,
+  "20b8e38": 1791509257,
+  "2c644e9": 1791508346,
+  "5340fe9": 1791507776,
+  "65ddcb0": 1791507023,
+  "0f17fe6": 1791506597,
+  "635f816": 1791500537,
+  "63de3bf": 1791500442,
+  "2ff3d77": 1791498977,
+  "f408882": 1791498548,
+  "82d9079": 1791498360,
+  "ed3a346": 1791497203,
+  "0556f96": 1791496734,
+  "ecd9ad9": 1791495529,
+  "19e2959": 1791495303,
+  "801b66b": 1791494710,
+  "5edddbf": 1791493523,
+  "f5a81e1": 1791493126,
+  "e77c0da": 1791492624,
+  "12e023b": 1791492046,
+  "7d27762": 1791476931,
+  "20369e0": 1791442980,
+  "e50a9d2": 1791442517,
+  "cc7bd71": 1791442503,
+  "fd44b57": 1791441504,
+  "a83769a": 1791440341,
+  "e4a1433": 1791440288,
+  "c5e4911": 1791438224,
+  "81f43ec": 1791436675,
+  "8c3d8e7": 1791436621,
+  "a45f62d": 1791435889,
+  "3d580ef": 1791434768,
+  "ba7acb1": 1791434144,
+  "6319bda": 1791433238,
+  "69fdf39": 1791432758,
+  "e0735d7": 1791420872,
+  "c2374f9": 1791420321,
+  "1485d54": 1791420043,
+  "995eea3": 1791406670,
+  "2857ca4": 1791406261,
+  "d2b9f7d": 1791405039,
+  "e7788b1": 1791404410,
+  "68e259d": 1791401441,
+  "8789a91": 1791400985,
+  "92012c3": 1791399676,
+  "9dfaa60": 1791399228,
+  "8cf8bdd": 1791398845,
+  "faad135": 1791398323,
+  "0a1e1c4": 1791398062,
+  "c22482e": 1791396039,
+  "075be2a": 1791395787,
+  "8855c46": 1791395572,
+  "1b9e80b": 1791382034,
+  "2e4c019": 1791381796,
+  "ec64125": 1791381314,
+  "9e1daa5": 1791380265,
+  "a133a49": 1791379130,
+  "f7c4c12": 1791378994,
+  "4f3cdd5": 1791378226,
+  "5c46cf4": 1791377193,
+  "5d9e600": 1791376283,
+  "bc26398": 1791375732,
+  "378f2b9": 1791371748,
+  "5870465": 1791371296,
+  "f8edb61": 1791370411,
+  "c440766": 1791370199,
+  "1cdf740": 1791369979,
+  "59f5768": 1791365416,
+  "c78081f": 1791365134,
+  "31fd3dc": 1791363012,
+  "f56a8e2": 1791362019,
+  "ca47784": 1791361597,
+  "903eb17": 1791361095,
+  "1116b07": 1791360250,
+  "7097949": 1791357390,
+  "e0a9c9d": 1791357150,
+  "869eb4a": 1791356394,
+  "0b3bc1f": 1791355842,
+  "0813862": 1791355511,
+  "47146b3": 1791355240,
+  "df486fd": 1791355028,
+  "0e20579": 1791353190,
+  "33c27a7": 1791353008,
+  "ddbb326": 1791352839,
+  "31286d9": 1791352730,
+  "fe10867": 1791352257,
+  "e63b771": 1791352060,
+  "af52b26": 1791347770,
+  "2b4847b": 1791345664,
+  "02d43f9": 1791344562,
+  "a3afc96": 1791344340,
+  "c431005": 1791342393,
+  "c1bcc16": 1791341730,
+  "b764039": 1791338079,
+  "8b3f6ef": 1791336314,
+  "6842abf": 1791334471,
+  "27cceea": 1791332656,
+  "0ea559a": 1791332498,
+  "9fc2abc": 1791330490,
+  "4fc630a": 1791328405,
+  "e357fb6": 1791328370,
+  "621a8b3": 1791327851,
+  "167a31e": 1791324960,
+  "e78b298": 1791324914
  },
  "tablooks": {
   "fushammer": [
@@ -64332,7 +65521,7 @@
   ]
  },
  "nexus": {
-  "updated": "Dec 2, 2026",
+  "updated": "Dec 5, 2026",
   "groups": [
    [
     "Gameplay",
@@ -64347,13 +65536,13 @@
       "classes",
       "Four classes, kits and tiers",
       "testing",
-      "One model per class, ours now (Nov 28): the scythe, rapier, wand and quarterstaff built from Skyrim's own weapons."
+      "Dec 5: the scythe's violet flame and lower grip, the flasks thrown with an aim, the armour's enchant shimmer; your test next."
      ],
      [
       "trials",
       "Echo Altar trials and freeing",
-      "doing",
-      "Trials can fail (Dec 2). Their visuals to be remade - a section on the Altars tab first."
+      "testing",
+      "Dec 5: the later trials moved to open ground (34 of 40), the soft blue ring along the ground, XP from each trial and freeing."
      ],
      [
       "relics",
@@ -64418,7 +65607,7 @@
       "looks",
       "Weapon looks (replacing Visual Animated Enchants)",
       "testing",
-      "Noah's picks in (9b0de93); check in game."
+      "Dec 5: every look that used flat cards (which never drew) now a real 3D effect; check in game."
      ],
      [
       "lookbase",
@@ -64501,8 +65690,8 @@
      [
       "trails",
       "Combat flash: trails, the last kill",
-      "testing",
-      "Weapon trails and the slow last kill (Nov 28)."
+      "done",
+      "Dec 5: our trails taken out - Skyrim's own swing, your ask."
      ],
      [
       "ui",
@@ -64603,7 +65792,7 @@
   ]
  },
  "modnow": {
-  "updated": "Dec 2 2026 (bf13ab1 on your PC; 78d4d78 built: our menus on a controller, Mod Configuration, the slide out)",
+  "updated": "Dec 5 2026 (56b6780 on your PC: grass guard, flasks thrown, the cloak, the scythe, the ring, the shimmer, the trials moved, no XP from the dead)",
   "about": "Everything the mod is, as built - kept in the repo (docs/workshop/modnow.json) and updated with every build. The workshop's \"The mod now\" tab is drawn from it.",
   "sections": [
    [
@@ -64624,7 +65813,8 @@
      "Special nights: <b>The Pack, Daedric Incursion, Armored Champions, Blood Fog</b>.",
      "After night 10: kill essence tapers, and Tablet, upgrade and Armory prices rise 3% a night (brews stay fixed).",
      "<b>Hit feel</b>: no hit pause and no shake (Nov 26). Bodies fly half as far (Alduin's Bane as before).",
-     "<b>Saves</b> (Dec 2): nothing of ours a save can't keep goes into one - our effects' references are saved as bare markers and taken away when it loads, so a save made mid-night loads."
+     "<b>Saves</b> (Dec 2): nothing of ours a save can't keep goes into one - our effects' references are saved as bare markers and taken away when it loads, so a save made mid-night loads.",
+     "<b>The dead give no XP and no skill gains</b> (Dec 5): no kill XP, and no skill rises from fighting them or from anything used at night. XP shows as \"+N XP\" at the far right, half way down; Experience's own messages are off."
     ]
    ],
    [
@@ -64641,7 +65831,8 @@
      "Four trials, in order, at night, shared by the party: <b>Lay the Restless to Rest</b> (souls fly to the stone as white fireballs, the ring of light fills smoothly), <b>The Stone's Whisper</b> (Felldir's Whisper once six are free), <b>Hold the Light</b>, <b>Break the Priest's Seals</b>.",
      "The last seal calls the city's <b>Dragon Priest</b> at once; his fall frees the city and drops his relic to every player.",
      "<b>Felldir the Old</b> speaks from each freed altar's centre stone (his own ElevenLabs voice, a short stone echo, centred subtitles). <b>Talk</b>: four topics, 244 lines and 67 whispers, opening as the story goes.",
-     "The altar menu (the D-pad or, from bf13ab1, the left stick; W / S and a click): choose your class, <b>Your Kit</b> (claim your weapon, armour set and spells), the <b>Armory</b>, the <b>Tablet of Mysteries</b>, brews."
+     "The altar menu (the D-pad or, from bf13ab1, the left stick; W / S and a click): choose your class, <b>Your Kit</b> (claim your weapon, armour set and spells), the <b>Armory</b>, the <b>Tablet of Mysteries</b>, brews.",
+     "<b>Levels come from the altars</b> (Dec 5): each of a city's four trials and its freeing gives two fifths of the level you are on - about 2 levels a city. The second, third and fourth trials stand on open flat ground near their named places, not at doors or porches (34 of 40 moved). Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars sit on the ground. The trial ring: a soft blue line along the ground, dark where something stands on it."
     ]
    ],
    [
@@ -64651,7 +65842,8 @@
      "<b>Battle-mage (Destruction)</b>: the Carian Wand (our own Daedric wand at every tier, built from Skyrim's Daedric Greatsword), Destruction spells; wonder: the Wyrmspine Javelin (tap jabs, hold throws); Arch-Mage's robes.",
      "<b>Alchemist</b>: the Shadowflame Scythe (Forsworn, Falmer, Dwarven, Dragon Priest by tier; sheathe it for your flasks), six flasks; wonder: the Mutagen Staff; Morag Tong set.",
      "<b>Spellsword</b>: the Spellbound Rapier (our own Daedric rapier at every tier, built from Skyrim's Daedric Greatsword; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
-     "Every item climbs Base, Tier I, II, III and Ascended. <b>Ascended adds damage only; it keeps Tier III's model.</b> Class weapons wear their look from Tier I. Class sets: hoods only, a class-colour aura that grows; Tier III sets breathe and trail wisps. The Spellsword's set wears the Black Mage robe's trousers and greaves (from your install, fitted to your body) with its Draugr cuirass cut at the belt behind (Nov 27)."
+     "Every item climbs Base, Tier I, II, III and Ascended. <b>Ascended adds damage only; it keeps Tier III's model.</b> Class weapons wear their look from Tier I. Class sets: hoods only, a class-colour aura that grows; Tier III sets breathe and trail wisps. The Spellsword's set wears the Black Mage robe's trousers and greaves (from your install, fitted to your body) with its Draugr cuirass cut at the belt behind (Nov 27).",
+     "Dec 5: the Alchemist in deep forest green; the Shadowflame Scythe burns with violet flame along its blade and is held lower on the haft. Armour at Tier I-III wears Skyrim's enchant shimmer in the class colour, on the armour only. The Dragonborn Cloak: 48 embers that rise round you and trail softly behind as you move."
     ]
    ],
    [
@@ -64666,7 +65858,8 @@
    [
     "Flasks (Alchemist)",
     [
-     "Fire Flask, Frost Flask (2 cities freed), Shock Flask (4), Acid Flask (6), Holy Water (8), Voidglass Flask (9). Each bursts, leaves its ground, and has a tier power (Firestorm, Frost Nova, Lightning Strike, Mana Void then Lunar Tide)."
+     "Fire Flask, Frost Flask (2 cities freed), Shock Flask (4), Acid Flask (6), Holy Water (8), Voidglass Flask (9). Each bursts, leaves its ground, and has a tier power (Firestorm, Frost Nova, Lightning Strike, Mana Void then Lunar Tide).",
+     "Dec 5: tap to toss, hold to aim (an arc of dots and a landing ring in the flask's colour); the bottle spins, bursts in its element and leaves a pool; held upright in both hands; the cork flame on the Fire Flask only."
     ]
    ],
    [
@@ -64771,7 +65964,8 @@
      "Nov 26 evening: the night and wave banners, the between-wave countdown, the weapon hints, the blood-moon night counter; Tamrielic Grass, Veydosebrom, Origins of Forest.",
      "Nov 28 (your ticks, moved aside once your PC is linked): Animation Motion Revolution, Black Mage Armor, Character Menu, Cover Animation, Crafting Categories, Dynamic Animation Casting, Edge UI's subtitles, the face mods, Better Jumping, the small extras, moreHUD, the NPC mods, the places, Dragon Races, Skyrim Souls, True Directional Movement, Thunderchild, TK Dodge, Tween Menu, the old Underwear, Modern Wait Menu. (Dec 2: Animation Motion Revolution, Dynamic Animation Casting, Better Jumping, True Directional Movement, TK Dodge, Skyrim Souls RE and Tween Menu Overhaul came back, your pick.)",
      "Nov 28 night: the dodge (roll and quick step), the slide strike and the close call - \"I didn't ask for those\". (TK Dodge's own roll is back with the movement mods, Dec 2.)",
-     "Dec 2: the brew drink (our perk bottle, the drink and the toss) - a brew is the altar's blessing now; our own movesets (keyed by code) - the moveset mods instead, your pick."
+     "Dec 2: the brew drink (our perk bottle, the drink and the toss) - a brew is the altar's blessing now; our own movesets (keyed by code) - the moveset mods instead, your pick.",
+     "Dec 5: our weapon swing trails and the \"Weapon trails\" setting (Skyrim's own swing instead); the Echo Altars raised on stone skirts (back on the ground, the grass guard instead); the cork flame on every flask but fire; the armour's particle aura and sheen (the enchant shimmer instead); kill XP and skill gains from the dead."
     ]
    ]
   ]

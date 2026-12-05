@@ -1,5 +1,5 @@
 {
- "updated": "Dec 2, 2026",
+ "updated": "Dec 5, 2026",
  "groups": [
   [
    "Gameplay",
@@ -14,13 +14,13 @@
      "classes",
      "Four classes, kits and tiers",
      "testing",
-     "One model per class, ours now (Nov 28): the scythe, rapier, wand and quarterstaff built from Skyrim's own weapons."
+     "Dec 5: the scythe's violet flame and lower grip, the flasks thrown with an aim, the armour's enchant shimmer; your test next."
     ],
     [
      "trials",
      "Echo Altar trials and freeing",
-     "doing",
-     "Trials can fail (Dec 2). Their visuals to be remade - a section on the Altars tab first."
+     "testing",
+     "Dec 5: the later trials moved to open ground (34 of 40), the soft blue ring along the ground, XP from each trial and freeing."
     ],
     [
      "relics",
@@ -85,7 +85,7 @@
      "looks",
      "Weapon looks (replacing Visual Animated Enchants)",
      "testing",
-     "Noah's picks in (9b0de93); check in game."
+     "Dec 5: every look that used flat cards (which never drew) now a real 3D effect; check in game."
     ],
     [
      "lookbase",
@@ -168,8 +168,8 @@
     [
      "trails",
      "Combat flash: trails, the last kill",
-     "testing",
-     "Weapon trails and the slow last kill (Nov 28)."
+     "done",
+     "Dec 5: our trails taken out - Skyrim's own swing, your ask."
     ],
     [
      "ui",

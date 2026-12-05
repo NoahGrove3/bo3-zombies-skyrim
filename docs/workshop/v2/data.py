@@ -2894,6 +2894,94 @@ LATEST = dict(build=NB53, when='Dec 5, midday', title='Your video and pictures: 
 ])
 SYSTEMS_CHECKED = NB53
 
+# ---- Dec 5 afternoon and evening (you away, about 8 hours): our own grass guard and the altars back down, the flasks thrown
+# with an aim, the cloak's embers, Skyrim's own swing, the HUD's XP and night number, the scythe, the trial ring, the armour's
+# shimmer, the Alchemist in green, the altar with the D-pad, every trial after the first moved, the crash, every look checked
+NB54 = '56b6780'
+DECIDED[:0] = [
+    dict(when='2026-12-05', sys='world', q='Our own grass blocker: keep grass out of which objects?', pick='Only our mod\'s objects', where='chat', done='Built: no grass inside an Echo Altar, its Echo Stone or a Tablet\'s plinth, at every one; the altars back on the ground. Seen in the game.'),
+    dict(when='2026-12-05', sys='flasks', q='The flasks feel like daggers: how should a throw work?', pick='Both - tap to toss, hold to aim an arc', where='chat', done='A tap tosses it ahead; held, an arc of dots and a ring where it lands; the bottle spins, bursts in its element and leaves a pool. Seen in the game.'),
+    dict(when='2026-12-05', sys='classes', q='The Alchemist\'s colour: which green?', pick='Deep forest', where='chat', done='The armour\'s shimmer, the HUD and the class colour; seen in the game.'),
+    dict(when='2026-12-05', sys='armour', q='The armour aura: what should it be?', pick='Skyrim\'s enchant shimmer, in the class colour, on the armour only', where='chat', done='Built from Skyrim\'s own enchanted-armour shader at three strengths; seen in the game.'),
+    dict(when='2026-12-05', sys='classes', q='(your note, 15:08) "the hand placement on the scythe should be further down the handle"', pick='Lower on the haft', where='chat', done='The scythe sits 24 further up in the hands, so they hold it lower down; both views, seen in the game.'),
+]
+F('gg_grass', 'world', 'Our own grass guard: no grass inside our objects', 'passed', 'Your ask (Dec 5): our own fix for grass growing through things - your pick: only our mod\'s objects. As Skyrim lays a cell\'s grass out, we take away every blade standing inside an Echo Altar, its Echo Stone or a Tablet\'s plinth - at every one in Skyrim - and keep the rest. A cell is cleared when it next loads. If another grass mod has changed the same place in the game, ours stands aside and says so in the log. Checked by Claude in the game: the altars at Riverwood and Falkreath clear, grass right up to their edge.',
+  how='Look at an Echo Altar in a grassy city (Riverwood, Falkreath) and a Tablet.', look='No grass through the platform or the stones; grass right up to the edge.', since=NB54)
+U('al_grass', st='replaced', what='Replaced by "Our own grass guard" (Dec 5): the altars are back on the ground as they were. Before: ' + next(f for f in FEATURES if f['id'] == 'al_grass')['what'])
+F('al_dpad', 'altars', 'The Echo Altar with the D-pad: tabs left and right, rows up and down', 'ready', 'Your ask (Dec 5): the altar\'s menu all on the D-pad - left and right always change the tab; up and down move the rows, and in the Brews row one brew at a time, then on to the next row. Checked by Claude with controller presses sent to the game; the feel on your controller is yours to test.',
+  how='Controller: open an Echo Altar; left and right through the tabs; up and down through every row, Brews too.', look='One step per press; left / right only change the tab; Brews one at a time.', since=NB54)
+F('ui_stick5', 'menu', 'Menus: one step per press after the Tester\'s Kit', 'ready', 'Your note (Dec 5): after the Tester\'s Kit one press of the D-pad moved five or more rows. The left stick was read as still pushed after a menu closed and kept stepping; it is now read straight from the controller and let go whenever a menu opens or closes.',
+  how='Controller: take the Tester\'s Kit, then open the altar, the Tab menu and Settings; press each direction once.', look='One row per press everywhere.', since=NB54)
+F('fl_throw', 'flasks', 'Flasks thrown: tap to toss, hold to aim', 'ready', 'Your note (Dec 5): the flasks felt like daggers - your pick: both. A tap tosses the flask ahead; held a moment, an arc of dots in its colour shows where it flies and a ring where it lands; let go to throw it there. The bottle spins on its way. Checked by Claude in the game (the arc, the ring, the fire flask\'s burst); the feel is yours to test.',
+  how='Alchemist with flasks: tap the throw; then hold it, aim, let go - each flask.', look='The arc and the ring while held; a spinning bottle landing on the ring.', since=NB54)
+F('fl_burst2', 'flasks', 'Every flask bursts in its element and leaves a pool', 'ready', 'Your note (Dec 5): no explosion on impact, and only the holy and void flasks showed anything (and those broken). Every flask now bursts in its own element where it lands - a flash, sparks, a ring along the ground - and leaves a pool of its colour for a few seconds. The void flask\'s cloud is the shadowfire puff. Checked by Claude in the game for the fire flask; the rest built the same way.',
+  how='Throw each of the six flasks at the ground and at the dead.', look='Each its own colour of burst and a pool where it landed.', since=NB54)
+F('fl_hold2', 'flasks', 'Flasks held the right way up', 'passed', 'Your note (Dec 5): sometimes held upside down. In first person both hands now hold the flask upright by its belly. Checked by Claude in the game, both hands.',
+  how='First person: draw a flask in each hand.', look='Both upright, cork at the top.', since=NB54)
+F('fl_cork2', 'flasks', 'The cork flame only on the Fire Flask', 'passed', 'Your note (Dec 5): fire above every cork. The flame now burns only above the Fire Flask\'s cork. Checked by Claude in the game.',
+  how='Draw each flask.', look='Fire above the Fire Flask\'s cork only.', since=NB54)
+U('fl_cork', st='replaced', what='Replaced by "The cork flame only on the Fire Flask" (Dec 5).')
+U('lt_cloak', st='ready', since=NB54, t='The Dragonborn Cloak: embers trailing behind you', what='Your note (Dec 5): fire embers that trail softly behind you. 48 small embers live in the world round you, rising and flickering; as you move they are left behind and drift after you, never in front of your eyes. Checked by Claude in the game, walking and running.',
+  how='Wear the cloak; stand, walk and run at night.', look='Warm sparks rising round you and trailing softly behind as you move.')
+F('wfx_off', 'combat', 'Skyrim\'s own swing - our trails gone', 'passed', 'Your ask (Dec 5): remove our swing trails and use Skyrim\'s. Our trails are off on every weapon and the "Weapon trails" setting is gone; what you see on a swing is Skyrim\'s own. Checked by Claude in the game.',
+  how='Swing every class weapon.', look='No streak of our own behind the swing.', since=NB54)
+for _i in ('wfx_trails', 'cb_trails'):
+    U(_i, st='replaced', what='Replaced by "Skyrim\'s own swing - our trails gone" (Dec 5).')
+F('ui_xp', 'hud', 'The XP pop-up at the right, middle of the screen', 'ready', 'Your ask (Dec 5): the XP pop-up moved to the middle of the screen at the far right. Experience\'s own messages are turned off (its settings file kept in Data\\_to_delete\\before_dec5_experience); ours shows "+N XP" at the right edge, half way down, adding up kills close together and fading.',
+  how='Kill a few of the dead in a row.', look='"+N XP" at the far right, half way down, adding up, then fading.', since=NB54)
+F('hd_nightshow', 'hud', 'The night counter shows again', 'passed', 'Your note (Dec 5): the night counter was invisible. It shows from the moment you have a class: "0" before the first night, then the tally. Checked by Claude in the game.',
+  how='Start or load; look at the top of the screen before and after a night.', look='The night counter always there.', since=NB54)
+F('cw_scythe5', 'classes', 'The Shadowflame Scythe: purple flaming blade, held lower', 'passed', 'Your notes (Dec 5): a purple flaming blade, and "the hand placement on the scythe should be further down the handle". The blade burns with a ribbon of violet flame along its edge, fuller at each tier; your hands hold the haft lower down. Checked by Claude in the game, both views.',
+  how='The Alchemist\'s scythe at base, I, III and Legendary, first and third person.', look='Violet fire along the blade; hands lower on the haft.', since=NB54)
+F('cw_scythemoves', 'classes', 'The scythe\'s abilities and its card', 'ready', 'Your note (Dec 5): its abilities broken and "undefined" on its description. Every ability\'s look now draws (they called looks the game never drew: now each is a real 3D effect - Reaping Arc\'s impact, Shadowfire Eruption\'s spires, the Philosopher\'s pillar). The card\'s "undefined" was a number the card read after we had cleared it. Checked by Claude in the game: the Black Pyre\'s purple spires.',
+  how='Alchemist: use each scythe ability; open the scythe\'s card.', look='Each ability its own effect; no "undefined" on the card.', since=NB54)
+F('al_ring3', 'altars', 'The trial ring: soft blue, along the ground', 'passed', 'Your ask (Dec 5): a soft blue ring that doesn\'t go through things. The ring now follows the ground and paths round it, one unbroken line, softer and wider; where a wall or rock stands on it that part goes dark instead of running through. Checked by Claude in the game.',
+  how='Start a trial with a ring in a city.', look='A soft blue line on the ground; nothing going through walls.', since=NB54)
+F('ar_shimmer', 'armour', 'The armour aura: Skyrim\'s enchant shimmer', 'passed', 'Your pick (Dec 5): Skyrim\'s enchant shimmer in the class colour, on the armour only. At Tier I, II and III each worn set piece glows faintly with Skyrim\'s own enchanted-armour shimmer in your class colour; nothing on your skin, hair or weapon. Checked by Claude in the game.',
+  how='Each class set at Tier I, II and III.', look='A faint shimmer on the armour only, in the class colour.', since=NB54)
+F('cl_green', 'classes', 'The Alchemist in deep forest green', 'passed', 'Your pick (Dec 5): Deep forest. The Alchemist\'s armour shimmer, HUD and class colour are deep forest green. Checked by Claude in the game.',
+  how='Play the Alchemist.', look='Deep forest green wherever the class colour shows.', since=NB54)
+F('ar_wrists', 'armour', 'The Alchemist\'s wrists show', 'passed', 'Your note (Dec 5): the Alchemist\'s wrists were invisible. The chest piece and the gloves both claimed the forearms, so the game hid one; the chest piece now leaves them to the gloves. Checked by Claude in the game (Tier III, third person).',
+  how='The Alchemist\'s set at each tier, first and third person.', look='Wrists and forearms all there.', since=NB54)
+F('al_spots', 'altars', 'Every trial after the first in an open place to fight', 'ready', 'Your ask (Dec 5): every trial after the first, in every city, moved somewhere good to fight - not a door or a porch. Each was searched for in the game: flat open ground, away from doors, roofs and porches, apart from the other trials, near enough to walk to. 34 of the 40 moved; six had no better ground near their named place and stay where they were: Whiterun\'s Temple of Kynareth, Windhelm\'s Grey Quarter, Markarth\'s Temple of Dibella and Hall of the Dead, Riften\'s Ratway gate and Winterhold\'s Ranmir\'s house.',
+  how='In each city, start the second, third and fourth trials.', look='Each in open flat ground, room to fight, no door or porch.', since=NB54)
+F('fx_audit5', 'classes', 'Every weapon, spell and ability look checked', 'passed', 'Your ask (Dec 5): a full check of every weapon, spell, ability, look and impact. Found: many looks called a kind of effect the game never draws (flat cards) - nothing showed. Every one now uses a real 3D effect of its element. Checked by Claude in the game for the Black Pyre, the Summoner\'s Pillar of the Void, the Destruction storm, the Spellsword\'s pillar and the fire flask.',
+  how='Use each class\'s moves and spells.', look='Every move shows its effect.', since=NB54)
+F('st_crash5', 'stability', 'The crash (Dec 5, 13:59)', 'ready', 'Your note (Dec 5): a crash. The crash log points inside the game\'s own drawing threads with no line of ours on it, so no sure cause. Two suspects are gone: the fading arcs and the copying of those flat-card looks (none are used now). If it happens again, send me the newest crash log.',
+  how='Play a few nights as usual.', look='No crash; if one comes, the crash log from Documents\\My Games\\Skyrim Special Edition\\SKSE.', since=NB54)
+DECIDED[:0] = [
+    dict(when='2026-12-05', sys='combat', q='Night enemies: what should killing or fighting them stop giving you?', pick='Both - no kill XP and no skill gains', where='chat', done='Built: the dead give 0 XP, and no skill rises from striking them, being struck by them or anything used at night.'),
+    dict(when='2026-12-05', sys='altars', q='If the dead give nothing, where should your levels come from?', pick='Trials and freeing cities', where='chat', done='Built: each trial and each city freed gives XP.'),
+    dict(when='2026-12-05', sys='hud', q='Keep the XP pop-up for whatever XP you still get?', pick='Keep it', where='chat', done='Kept at the far right, half way down.'),
+    dict(when='2026-12-05', sys='altars', q='How many levels should freeing one city give?', pick='About 2 levels a city', where='chat', done='Built: two fifths of the level you are on for each of the 4 trials and the freeing.'),
+    dict(when='2026-12-05', sys='altars', q='How should that split between the trials and the freeing?', pick='Even', where='chat', done='Built: the same for each trial and the freeing.'),
+]
+F('xp_dead', 'combat', 'The dead give no XP and no skill gains', 'ready', 'Your ask (Dec 5): "i want the night enemies to not drop any XP or skills experience i think it will make getting levels way too quickly" - your pick: both. Every kind the night raises gives 0 XP, and no skill rises from striking them, being struck by them, or anything you use while a night is on.',
+  how='Fight a night; watch your skills and the XP bar.', look='No "+XP" from kills; no skill going up during the night.', since=NB54)
+F('xp_trials', 'altars', 'Trials and freeing a city give XP: about 2 levels a city', 'ready', 'Your picks (Dec 5): levels from the trials and freeing cities, about 2 levels a city, split even. Each of a city\'s four trials and its freeing gives two fifths of the level you are on, through Experience - its bar and level-up as usual, and our "+N XP" at the right.',
+  how='Finish a trial; free a city.', look='"+N XP" at the right each time; about two levels over a whole city.', since=NB54)
+F('ui_swap', 'menu', 'Keyboard and mouse, and the controller, swap again', 'ready', 'Your note (Dec 5): "Have you found out why keyboard and mouse won\'t swap with controller? When I use controller it doesn\'t work and vice versa." Found in your log: squeezing the left trigger moves the cursor a hair, the game took that as you touching the mouse and shut the controller out for three seconds - over and over. Now while the controller is in use those tiny moves are ignored; after real mouse or keyboard use the controller takes over again after one second (not three), and the D-pad counts too. The first press that swaps back is only used to swap.',
+  how='Play with the controller, squeezing the left trigger; then the mouse and keys; then the controller and D-pad again, in play and in menus.', look='Each takes over straight away; no dead controller after the left trigger.', since=NB54)
+INSTALLED = {'sha': NB54, 'date': '2026-12-05', 'label': 'While you were away: our own grass guard, flasks thrown with an aim, the cloak\'s trailing embers, Skyrim\'s own swing, the XP pop-up and night counter, the scythe, the soft blue ring, the shimmer and the Alchemist\'s green, the D-pad altar, the trials moved, no XP from the dead, the controller swap',
+             'extra': 'The DLL and .asi from 56b6780, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience\'s files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>.'}
+INSTALLS[NB54] = '2026-12-05 18:45'
+LATEST = dict(build=NB54, when='Dec 5, evening', title='While you were away: grass, flasks, the cloak, the HUD, the scythe, the ring, the armour, the trials', changes=[
+    'Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars back on the ground.',
+    'Flasks: tap to toss, hold to aim an arc; a spinning bottle, its element\'s burst and a pool; held upright; the cork flame only on fire.',
+    'The Dragonborn Cloak\'s embers trail softly behind you.',
+    'Our swing trails gone - Skyrim\'s own swing.',
+    'The XP pop-up at the far right, half way down; the night counter shows again.',
+    'The scythe: violet fire on the blade, held lower, its abilities\' looks drawn, no "undefined".',
+    'The trial ring soft blue along the ground, nothing through walls.',
+    'Armour: Skyrim\'s enchant shimmer in the class colour; the Alchemist deep forest green; the wrists back.',
+    'The altar menu all on the D-pad; one step per press after the Tester\'s Kit.',
+    'The dead give no XP and no skill gains; each trial and each city freed gives XP - about 2 levels a city.',
+    'Keyboard and mouse and the controller swap again: the left trigger no longer shuts the controller out.',
+    'The second, third and fourth trials in every city moved to open flat ground near their named places (34 of 40; six had nowhere better and stay).',
+])
+SYSTEMS_CHECKED = NB54
+
+
 def main():
     class_looks()
     wonder_looks()
