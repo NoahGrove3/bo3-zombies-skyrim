@@ -3554,7 +3554,10 @@ namespace coa
 								Director::HurtPlayer(0.15f, false);
 								auto* pav = a_player->AsActorValueOwner();
 								pav->DamageActorValue(RE::ActorValue::kStamina, pav->GetActorValue(RE::ActorValue::kStamina) * 0.5f);
-								knock(0.6f);
+								// (Noah, Dec 5: "the stronger draugr have a move that knocks me on the ground over and over" - his pick: a
+								// stagger, no knockdown) the sweep throws you off your feet no more: you stumble
+								a_player->SetGraphVariableFloat("staggerMagnitude", 0.6f);
+								a_player->NotifyAnimationGraph("staggerStart");
 								Hud::Banner("SWEPT", 0.8f);
 							}
 							s.ability = 7.0f * cdm;
@@ -3634,7 +3637,7 @@ namespace coa
 					}
 					if (s.ability > 0 && !(id == "hf_ettin" && s.hook <= 0) && !(id == "hf_goblin_warlord")) continue;
 					if (id == "reaper" && flat < 320.0f) windUp(0.8f, "attackPowerStartForward");
-					else if (id == "brute" && flat < 600.0f) windUp(0.9f, "attackPowerStart");
+					else if (id == "brute" && flat < 600.0f && hp < maxHp * 0.3f) windUp(0.9f, "attackPowerStart");   // (Noah, Dec 5, the wind blasts: "make it happen only once the enemy's health is lower than 30%")
 					else if (id == "king" && flat > 250.0f && flat < 1500.0f && clear()) windUp(0.6f, "attackStart");
 					else if (id == "knight" && flat > 400.0f && flat < 1500.0f && clear()) windUp(0.6f, "attackStart");
 					else if ((id == "bloater" || id == "hf_minotaur") && flat > 450.0f && flat < 1600.0f && clear()) windUp(0.8f, "attackPowerStartForward");
