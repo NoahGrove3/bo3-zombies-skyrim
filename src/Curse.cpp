@@ -292,6 +292,58 @@ namespace coa
 			return got;
 		}
 
+		// a ray between two points: how far along it something solid is (the line-of-sight layer)
+		std::optional<float> RayHit(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to)
+		{
+			auto* world = a_cell ? a_cell->GetbhkWorld() : nullptr;
+			if (!world) return std::nullopt;
+			const float s = RE::bhkWorld::GetWorldScale();
+			RE::bhkPickData pick;
+			pick.rayInput.from = RE::hkVector4(a_from * s);
+			pick.rayInput.to = RE::hkVector4(a_to * s);
+			pick.rayInput.filterInfo.SetCollisionLayer(RE::COL_LAYER::kLOS);
+			{
+				RE::BSReadLockGuard lock(world->worldLock);
+				world->PickObject(pick);
+			}
+			if (!pick.rayOutput.HasHit()) return std::nullopt;
+			return a_from.GetDistance(a_to) * pick.rayOutput.hitFraction;
+		}
+		// (Dec 4, the city tests: the seals at Riverwood's mill, Dengeir's Hall in Falkreath and Riften's Bee and Barb stood under
+		// eaves and porches, boxed in by walls - the turning disc, 1.8 m across and 2.4 m tall, cut through them, as the inn's did)
+		// a spot's room: its floor (a ray from just over it), what is over it, and how many of eight sides a wall closes within 1.3 m
+		struct Room { RE::NiPoint3 floor; float up; int walls; };
+		std::optional<Room> RoomAt(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_at)
+		{
+			const auto down = RayHit(a_cell, a_at + RE::NiPoint3{ 0, 0, 80.0f }, a_at - RE::NiPoint3{ 0, 0, 600.0f });
+			if (!down) return std::nullopt;
+			Room r{ a_at, 9999.0f, 0 };
+			r.floor.z = a_at.z + 80.0f - *down;
+			if (const auto up = RayHit(a_cell, r.floor + RE::NiPoint3{ 0, 0, 20.0f }, r.floor + RE::NiPoint3{ 0, 0, 600.0f })) r.up = *up + 20.0f;
+			for (int k = 0; k < 8; ++k) {
+				const float a = 6.2832f * k / 8.0f;
+				const RE::NiPoint3 mid = r.floor + RE::NiPoint3{ 0, 0, 120.0f };
+				r.walls += RayHit(a_cell, mid, mid + RE::NiPoint3{ std::cos(a) * 130.0f, std::sin(a) * 130.0f, 0 }).has_value();
+			}
+			return r;
+		}
+		bool Roomy(const Room& a_r) { return a_r.up > 320.0f && a_r.walls <= 2; }
+		// the nearest open ground to a boxed-in spot (on its own level, within 7 m), or none when it has room already
+		std::optional<RE::NiPoint3> OpenGroundNear(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_at)
+		{
+			const auto here = RoomAt(a_cell, a_at);
+			if (!here || Roomy(*here)) return std::nullopt;
+			for (float rad = 100.0f; rad <= 700.0f; rad += 60.0f) {
+				for (int k = 0; k < 16; ++k) {
+					const float a = 6.2832f * (k + (static_cast<int>(rad) / 60 % 2) * 0.5f) / 16.0f;
+					const RE::NiPoint3 q{ a_at.x + std::cos(a) * rad, a_at.y + std::sin(a) * rad, here->floor.z };
+					const auto r = RoomAt(a_cell, q);
+					if (r && std::abs(r->floor.z - here->floor.z) < 120.0f && Roomy(*r) && !RayHit(a_cell, here->floor + RE::NiPoint3{ 0, 0, 60.0f }, r->floor + RE::NiPoint3{ 0, 0, 60.0f })) return r->floor;
+				}
+			}
+			return std::nullopt;
+		}
+
 		[[maybe_unused]] float HealthFrac(RE::PlayerCharacter* a_player)
 		{
 			auto*       av = a_player->AsActorValueOwner();
@@ -1017,6 +1069,10 @@ namespace coa
 					if (!g.known[i]) g.at[i] = raw, g.known[i] = true;
 					if (pp.GetDistance(raw) < 2500.0f) {
 						if (auto w = Walkable(a_p, raw, 350.0f)) g.at[i] = *w;
+						if (const auto open = OpenGroundNear(a_p->GetParentCell(), g.at[i])) {
+							logger::info("curse: {} - the seal at {} had no room (a roof or walls round it): set {:.0f} away on open ground", gen::kTowns[a_z], pl.place, open->GetDistance(g.at[i]));
+							g.at[i] = *open;
+						}
 						g.snapped[i] = true;
 					}
 				}
@@ -1180,9 +1236,14 @@ namespace coa
 					const RE::NiPoint3 mid = f + RE::NiPoint3{ 0, 0, 120.0f };
 					walls += ray(mid, mid + RE::NiPoint3{ std::cos(a) * 150.0f, std::sin(a) * 150.0f, 0 }).has_value();
 				}
-				logger::info("spotcheck: {} {} - set at ({:.0f},{:.0f},{:.0f}), {} | floor {:+.0f} from the sheet | overhead {} | walls {}/8 within 1.5 m | {:.0f} from you",
+				std::string moved;
+				if (a_name.rfind("seal", 0) == 0) {
+					if (const auto open = OpenGroundNear(cell, at)) moved = fmt::format(" | NO ROOM - the seal goes {:.0f} away to ({:.0f},{:.0f},{:.0f})", open->GetDistance(at), open->x, open->y, open->z);
+					else if (const auto rm = RoomAt(cell, at); rm && !Roomy(*rm)) moved = " | NO ROOM - and no open ground within 7 m";
+				}
+				logger::info("spotcheck: {} {} - set at ({:.0f},{:.0f},{:.0f}), {} | floor {:+.0f} from the sheet | overhead {} | walls {}/8 within 1.5 m | {:.0f} from you{}",
 					gen::kTowns[z], a_name, f.x, f.y, f.z, slide < 0 ? std::string("no walkable ground within 3.5 m") : fmt::format("slid {:.0f} onto walkable ground", slide),
-					f.z - a_at.z, up ? fmt::format("something {:.0f} up", *up + 20.0f) : std::string("open sky"), walls, away);
+					f.z - a_at.z, up ? fmt::format("something {:.0f} up", *up + 20.0f) : std::string("open sky"), walls, away, moved);
 			};
 			const auto& c = gen::kCurseCities[z];
 			check(fmt::format("whisper '{}'", c.whisper.place), PlaceAt(c.whisper));
