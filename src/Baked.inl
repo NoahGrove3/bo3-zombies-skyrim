@@ -27,7 +27,7 @@ const baked::Def* BakedDef(std::string_view a_name)
 std::string MvModel(const char* a_part, std::string_view a_el) { return fmt::format("CurseOfAlduin\\mv\\mv_{}_{}.nif", a_part, a_el); }
 bool MvElement(std::string_view a_el)
 {
-	for (const char* e : { "fire", "frost", "shock", "holy", "arcane", "shadowfire", "spirit" }) if (a_el == e) return true;
+	for (const char* e : { "fire", "frost", "shock", "holy", "arcane", "shadowfire", "spirit", "acid" }) if (a_el == e) return true;
 	return false;
 }
 void MvArcs(const RE::NiPoint3& a_c, float a_r, int a_n)   // (shock's bolts, as the preview's: short arcs thrown out from the heart)
@@ -60,20 +60,61 @@ void MvNova(std::string_view a_el, const RE::NiPoint3& a_at, float a_m)
 	GrowEx(MvModel("core", a_el), a_at + RE::NiPoint3{ 0, 0, 60.0f * a_m }, 0.0f, 0.6f * a_m, 1.3f * a_m, 0.2f, 0.4f, 0.1f, false);
 	if (a_el == "shock") MvArcs(a_at + RE::NiPoint3{ 0, 0, 30.0f }, 380.0f * a_m, 6);
 }
-// a baked effect's name -> its 3D model, if it has one (a_k the card's size: kBakedScale its everyday one)
+// (Noah, Dec 5: "The flasks don't make any explosion on impact ... the other flasks do damage with no visual" - in the game the baked
+// cards drew nothing at all) a flask's shatter: a bright burst of its element where it broke, its sparks thrown out, a ring of it running
+// out along the ground to the edge of what it catches, and a short pool of it left lying there; a_r its reach
+void MvFlask(std::string_view a_el, const RE::NiPoint3& a_at, float a_r)
+{
+	const float yaw = std::uniform_real_distribution<float>(0.0f, 6.2832f)(g_rng);
+	const float m = std::clamp(a_r / 330.0f, 0.3f, 0.75f);
+	GrowEx(MvModel("core", a_el), a_at + RE::NiPoint3{ 0, 0, 30.0f }, yaw, 0.35f * m, 0.9f * m, 0.1f, 0.55f, 0.15f, false);
+	GrowEx(MvModel("sparks", a_el), a_at + RE::NiPoint3{ 0, 0, 25.0f }, yaw, 0.3f * m, 3.6f * m, 0.45f, 0.7f, 0.25f, false);
+	const float n = a_r / 100.0f;   // (the nova: 100 across its middle at size 1)
+	GrowEx(MvModel("nova", a_el), a_at, yaw, 0.25f * n, 1.0f * n, 0.35f, 0.8f, 0.4f, true);
+	// the pool: low and wide, lying on where it broke a little longer, fading away
+	Tasks::Later(0.25f, [el = std::string(a_el), a_at, yaw, n] { GrowEx(MvModel("nova", el), a_at, yaw + 0.7f, 0.55f * n, 0.62f * n, 0.6f, 2.6f, 1.2f, true); });
+	Tasks::Later(0.06f, [el = std::string(a_el), a_at, yaw, m] { GrowEx(MvModel("puff", el), a_at + RE::NiPoint3{ 0, 0, 20.0f }, yaw, 0.45f * m, 1.0f * m, 0.8f, 1.2f, 0.5f, false); });
+	if (a_el == "shock") MvArcs(a_at + RE::NiPoint3{ 0, 0, 30.0f }, a_r * 0.8f, 4);
+}
+// a baked effect's name -> our 3D effect for it (a_k the card's size: kBakedScale its everyday one). (Dec 5: the baked cards draw nothing
+// in the game - every one of them is answered here now, by the nearest 3D effect of its element)
 bool MvFor(std::string_view a_name, const RE::NiPoint3& a_at, float a_k, float a_delay)
 {
 	const auto us = a_name.find('_');
 	if (us == std::string_view::npos) return false;
-	const std::string_view kind = a_name.substr(0, us), el = a_name.substr(us + 1);
-	if (!MvElement(el) || (kind != "impact" && kind != "pillar" && kind != "nova")) return false;
+	std::string kind(a_name.substr(0, us)), el(a_name.substr(us + 1));
+	// (the elements and kinds that have no model of their own: the nearest that has)
+	if (el == "void" || el == "blood") el = "shadowfire";
+	else if (el == "sun" || el == "gold") el = "holy";
+	else if (el == "poison") el = "acid";
+	else if (el == "wind") el = "spirit";
+	if (kind == "big") kind = "nova";
+	else if (kind == "drain") kind = "impact";
+	else if (kind == "spikes") kind = a_k > 1.5f ? "erupt" : "spire";   // (the scythe's Black Pyre wall: spires of shadowfire; its great eruption)
+	else if (kind == "mist") kind = "pool";
+	if (!MvElement(el) || (kind != "impact" && kind != "pillar" && kind != "nova" && kind != "flask" && kind != "pool" && kind != "spire" && kind != "erupt")) return false;
 	const float m = a_k / kBakedScale;
-	auto go = [kind = std::string(kind), el = std::string(el), a_at, m] {
+	auto go = [kind, el, a_at, m, a_k] {
 		if (kind == "impact") MvImpact(el, a_at + RE::NiPoint3{ 0, 0, 104.0f * m }, m);   // (the card's middle: its foot 10 below the feet it's set at)
 		else if (kind == "pillar") MvPillar(el, a_at, m);
+		else if (kind == "flask") MvFlask(el, a_at, a_k * 125.0f);   // (the flask's own scale: its reach / 125)
+		else if (kind == "pool") GrowEx(MvModel("nova", el), a_at, 0.0f, 1.2f * m, 1.6f * m, 0.8f, 3.4f, 1.8f, true);
+		else if (kind == "spire") {   // (a short column of it standing out of the ground, then the flames at its foot)
+			const float yaw = std::uniform_real_distribution<float>(0.0f, 6.2832f)(g_rng);
+			GrowEx(MvModel("pillar", el), a_at, yaw, 0.14f * m * 3.8f, 0.22f * m * 3.8f, 0.25f, 1.4f, 0.8f, true);   // (at the wall's size: ~300 tall)
+			GrowEx(MvModel("core", el), a_at + RE::NiPoint3{ 0, 0, 40.0f }, yaw, 0.25f * m * 2.1f, 0.55f * m * 2.1f, 0.15f, 0.6f, 0.2f, false);
+		} else if (kind == "erupt") {   // (a great eruption round you: its nova, a burst at its heart and a ring of short columns)
+			MvNova(el, a_at, m * 0.6f);
+			MvImpact(el, a_at + RE::NiPoint3{ 0, 0, 80.0f }, m * 0.5f);
+			for (int i = 0; i < 6; ++i) {
+				const float a = static_cast<float>(i) / 6.0f * 6.2832f;
+				const RE::NiPoint3 at = a_at + RE::NiPoint3{ std::cos(a) * 60.0f * m, std::sin(a) * 60.0f * m, 0.0f };
+				Tasks::Later(0.05f * static_cast<float>(i), [el, at, m] { GrowEx(MvModel("pillar", el), at, 0.0f, 0.1f * m, 0.16f * m, 0.25f, 1.3f, 0.8f, true); });
+			}
+		}
 		else MvNova(el, a_at, m);
 	};
-	if (static int told = 0; told++ < 16) logger::info("movefx: {} as 3D ({} x{:.2f})", a_name, kind, m);
+	if (static int told = 0; told++ < 24) logger::info("movefx: {} as 3D ({} {} x{:.2f})", a_name, kind, el, m);
 	if (a_delay > 0.01f) Tasks::Later(a_delay, go); else go();
 	return true;
 }

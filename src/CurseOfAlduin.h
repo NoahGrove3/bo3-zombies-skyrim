@@ -483,6 +483,9 @@ namespace coa
 		int                FlaskElementInHand(bool a_left);  // which flask that hand holds (drawn or not): 0-6, -1 none
 		void               FlaskAttack(bool a_left);  // its throw
 		void               FlaskAttackUp(bool a_left);  // the attack let go (the Mutagen Gauntlet's beam stops)
+		bool               FlaskAimPath(std::vector<RE::NiPoint3>& a_out);   // (Dec 5) a held flask's aimed arc, while it's held: its points to where it lands
+		int                FlaskAimElement();   // (the flask being aimed, -1 none)
+		float              FlaskAimRadius();    // (its burst's reach)
 		void               DevWyrm(std::string_view a_what, std::string_view a_plugin, RE::FormID a_id);   // (dev: wyrm base|play|call)
 		void               DevGauntletHold(bool a_on, bool a_left);  // (dev: gbeam) the Gauntlet's attack held down / let go
 		// (Noah: "make the mutagen staff just like a quarter staff ... holding block should fire the beam and heavy attack should
@@ -494,6 +497,8 @@ namespace coa
 		void               SetEyeFlames(float a_ahead, float a_up, float a_side);
 		RE::Actor*         SpiritCat(const RE::NiPoint3& a_at, bool a_ally, float a_seconds);  // (the Summoner's secret) a spectral sabre cat: an ally, or a shy untouchable one  // (dev) where the Soulcaller's cats' blue eye flames sit
 		void               DevClawForm(RE::FormID a_local, float a_x, float a_y, float a_z);  // one claw's own turn (its NewArmoury id)
+		void               DevFlaskRot(bool a_left, float a_x, float a_y, float a_z);   // (Dec 5) a held flask's turn in first person
+		void               DevScytheSlide(float a_units);   // (Dec 5) how far the Shadowflame Scythe sits up through the hands
 		void               WandButton(bool a_down);   // the attack pressed / let go with the Carian Wand drawn
 		void               WandKick(int a_slot);      // a wand's cast: its tip flares, the hand kicks (0 the class wand, 1 the Wandering Star)
 		RE::NiPoint3       WandTipAt(float a_tipY);   // a wand's tip (along its model's +Y) in the body you're seen in
@@ -783,6 +788,7 @@ namespace coa
 		void  StartTrial(int a_town, int a_trial);       // the altar's menu: take up the next of the four trials (gen::kTrials, in order)
 		void  DevTrial(int a_trial);                     // (the Tester's Kit) that trial taken up now in the city you're in
 		void  DevRingDiag();                             // (Dec 4) what the game holds of the trial ring's model, shape by shape
+		void  DevOpenSpot(int a_which);                  // (Dec 5) open ground for a fight near the whisper's place (0) or a seal (1-3), logged
 		void  DevSpotCheck();                            // (Dec 4) every trial spot of the city you're in measured: floor, walkable ground, roof over it, walls round it
 		void  DevFailTrial();                            // (the Tester's Kit) the trial taken up in the city you're in failed now
 		void  NoteHit(RE::FormID a_target, bool a_melee);  // the player's last blow on one of the dead (Trial of Steel)

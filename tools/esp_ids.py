@@ -133,6 +133,8 @@ def echo_ids(S):
     ids += [('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')]   # (Dec 3: the aura's trail - motes shed off you that lag behind)
     # (Dec 4 night, the test: "faint at Tier I, stronger each tier" - the sheen was one strength at every tier) a fainter sheen for Tier I and II
     ids += [('EFSH', f'sheen_{k}_t{t}') for t in (1, 2) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')]
+    # (Dec 5, his pick "Skyrim enchant shimmer") the armour's enchant shimmer, by tier, in each class's colour (the Alchemist's forest green)
+    ids += [('EFSH', f'shim_{k}_t{t}') for t in (1, 2, 3) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy', 'forest')]
     return ids
 def blasts():
     """Spell blasts: no-damage copies of Skyrim's explosions (tools/templates/expl/<name>.json)."""

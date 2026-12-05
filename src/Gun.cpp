@@ -2670,7 +2670,9 @@ namespace coa
 					// the world in gaps as you swung) the mace's own violet fire, in its own space: it moves with every swing
 					// (the class swords: their looks are enchantments now - Classes::BladeLook - nothing hung on the blade)
 					(void)mace; (void)mad; (void)t;
-					g_wflameScale = mace ? 0.19f + 0.04f * static_cast<float>(t) : 1.0f;  // (Noah: "I can only see the after images of the effect" - at 0.11 it was a smudge)
+					// (Noah, Dec 5: "a purple flaming scythe blade") the Shadowflame Scythe's blade burns in violet fire, more each tier
+					if (mace) want = fmt::format("CurseOfAlduin\\fx\\scytheflame_{}.nif", t);
+					g_wflameScale = 1.0f;  // (Noah: "I can only see the after images of the effect" - at 0.11 it was a smudge)
 				}
 			}
 			if (want != g_wflame.path) {

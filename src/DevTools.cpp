@@ -725,6 +725,10 @@ namespace coa
 				}
 			} else if (cmd == "tkpage") {   // tkpage: the Tester's Kit's page, as its cast opens it
 				Tester::DevOpen();
+			} else if (cmd == "openspot") {   // openspot <0 whisper | 1-3 a seal>: open ground for a fight near it (log: openspot:)
+				int w = 0;
+				in >> w;
+				Curse::DevOpenSpot(w);
 			} else if (cmd == "spotcheck") {   // spotcheck: the city's whisper, seals, altar stand and tablet spots measured (log: spotcheck:)
 				Curse::DevSpotCheck();
 			} else if (cmd == "ringdiag") {   // ringdiag: the trial ring's model as the game holds it (Dec 4: still unseen)
@@ -929,8 +933,11 @@ namespace coa
 			} else if (cmd == "flask") {  // flask <l|r>: the held flask's attack, as the button would
 				std::string hand;
 				in >> hand;
-				logger::info("dev: flask attack ({} hand, held {})", hand == "l" ? "left" : "right", Classes::FlaskInHand(hand == "l"));
+				float hold = 0.05f;   // (flask <l|r> [seconds held]: held past 0.28 s it is the aimed arc)
+				in >> hold;
+				logger::info("dev: flask attack ({} hand, held {}, {:.2f} s)", hand == "l" ? "left" : "right", Classes::FlaskInHand(hand == "l"), hold);
 				Classes::FlaskAttack(hand == "l");
+				Tasks::Later(std::max(0.02f, hold), [left = hand == "l"] { Classes::FlaskAttackUp(left); });
 			} else if (cmd == "wyrm") {  // wyrm <base|play|call> [plugin hex]: the Violet Wyrm's body and call (call: hex 1 = two)
 				std::string what, plugin, hex;
 				in >> what >> plugin >> hex;
@@ -1095,6 +1102,15 @@ namespace coa
 					});
 				}
 				logger::info("dev: hideshape '{}' {} - {} shapes", part, hide ? "hidden" : "drawn", n);
+			} else if (cmd == "flaskrot") {   // flaskrot <l|r> <x> <y> <z>: a held flask's turn in first person, degrees
+				std::string hand;
+				float x = 0, y = 0, z = 0;
+				in >> hand >> x >> y >> z;
+				Classes::DevFlaskRot(hand == "l", x, y, z);
+			} else if (cmd == "scytheslide") {   // scytheslide <units>: the Shadowflame Scythe up through the hands
+				float u = 0;
+				in >> u;
+				Classes::DevScytheSlide(u);
 			} else if (cmd == "nodes") {
 				Gun::DevNodes();
 			} else if (cmd == "quit") {  // the game closed to the desktop (so a new build can go in)

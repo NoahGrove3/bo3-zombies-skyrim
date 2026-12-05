@@ -3039,7 +3039,7 @@ namespace coa::Classes
 	void PaintAuraModel(int a_i, RE::NiAVObject* a_o, int a_cls, int a_tier)
 	{
 		static constexpr const char* kPal[8] = { "sun", "void", "shadow", "fire", "frost", "shock", "iceblue", "blue" };   // (Dec 5: [1] the Summoner's dark purple - its sheen and trail the violet ones)
-		const int col = AuraColour(a_cls);
+		const int col = std::clamp(AuraColour(a_cls), 0, 7);
 		// (Noah: "make it a lot smaller ... just on the outside of the armor set ... very subtle") the Mantle a faint glow close to
 		// the body; the Embers brighter, each tier more
 		if (a_i == 0) {
@@ -3615,6 +3615,14 @@ namespace coa::Classes
 			Gun::Lob(std::string("CurseOfAlduin\\alchemist\\flask_") + kModel[a_el] + ".nif", a_from, a_vel, a_child ? 0.7f : 1.0f,
 				[shot](const RE::NiPoint3& at) { FlaskBurst(shot, at); }, 12.0f, a_child ? 900.0f : 450.0f);
 		}
+		void LaunchFlaskAimed(int a_el, int a_tier, const RE::NiPoint3& a_from, const RE::NiPoint3& a_vel)
+		{
+			static constexpr const char* kModel[7] = { "fire", "frost", "shock", "poison", "sun", "blood", "philosopher" };
+			FlaskShot shot{ {}, a_el, a_tier, a_from, false, false, 0.0f };
+			// (spinning end over end along its arc, as a stone's pull brings it down where the aim showed)
+			Gun::Lob(std::string("CurseOfAlduin\\alchemist\\flask_") + kModel[a_el] + ".nif", a_from, a_vel, 1.0f,
+				[shot](const RE::NiPoint3& at) { FlaskBurst(shot, at); }, 14.0f, 900.0f);
+		}
 		void FlaskBlast(int a_el, int a_tier, const RE::NiPoint3& a_at, float a_size, float a_share, float a_radius)
 		{
 			// (the element's own spell blast: Skyrim's explosion for it - FxBlast below - or, for Holy Water, the effects map's sun)
@@ -3791,7 +3799,8 @@ namespace coa::Classes
 			if (f.el == 5) {  // (Noah: the Bloodbloom made the Voidglass Flask - "Mana Void pull") Apocalypse's Mana Void: the dead round it
 				// dragged in to where it broke for a second and a half (fxmap.ini flask_manavoid), then struck
 				Gun::CycloneSpec cs;
-				cs.model = "CurseOfAlduin\\fx\\flask_manavoid.nif";
+				// (Noah, Dec 5: the void flask's effect "looks broken" - Apocalypse's blue blast, stretched) our own void, a dark violet churn
+				cs.model = "CurseOfAlduin\\mv\\mv_puff_shadowfire.nif";
 				cs.from = a_at, cs.fwd = { 0, 1, 0 }, cs.dist = 0.0f, cs.life = 1.5f, cs.size = std::max(0.6f, r / 420.0f), cs.fec = -1;
 				cs.share = 0.03f * FlaskShare(t);
 				cs.burst = [r, share](const RE::NiPoint3& at) { Gun::AreaHurt(at, r * 0.8f, 0.6f * share, ""); };
@@ -3932,8 +3941,44 @@ namespace coa::Classes
 	{
 		float g_flaskCool = 0, g_philCool = 0;
 		std::chrono::steady_clock::time_point g_throwAt{};
-		void ThrowFlaskEl(int el, bool a_left)
+		// (Noah, Dec 5: "the flasks don't feel good to play with at all they have the same animations as the daggers" - his pick, "Both":
+		// tap for a quick toss, hold for an aimed arc) a held throw's arc: where it will come down, and the throw that gets it there
+		struct FlaskAim { bool on = false, left = false; int el = -1; std::chrono::steady_clock::time_point t0{}; };
+		FlaskAim g_aim;
+		constexpr float kAimHold = 0.28f;      // (held longer than this, the throw is aimed)
+		constexpr float kAimGrav = 900.0f;     // (an aimed flask falls as a stone does: a real arc)
+		constexpr float kAimRange = 2400.0f;
+		bool AimedThrow(bool a_left, RE::NiPoint3& a_from, RE::NiPoint3& a_vel, RE::NiPoint3& a_to)
 		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			auto* cam = RE::PlayerCamera::GetSingleton();
+			if (!p || !cam || !cam->cameraRoot) return false;
+			const auto& w = cam->cameraRoot->world;
+			RE::NiPoint3 dir{ w.rotate.entry[0][1], w.rotate.entry[1][1], w.rotate.entry[2][1] };
+			dir.Unitize();
+			a_from = p->GetPosition() + RE::NiPoint3{ 0.0f, 0.0f, 110.0f };
+			if (auto* root = p->Get3D(cam->IsInFirstPerson())) {
+				if (auto* hand = root->GetObjectByName(a_left ? "NPC L Hand [LHnd]" : "NPC R Hand [RHnd]"); hand && hand->world.translate.GetDistance(p->GetPosition()) < 250.0f) a_from = hand->world.translate + dir * 10.0f;
+			}
+			a_to = Gun::CrosshairPoint(kAimRange);
+			RE::NiPoint3 d = a_to - a_from;
+			const float flat = std::hypot(d.x, d.y);
+			// (the higher the farther, never a flat line: about half a second to a second and a quarter in the air)
+			const float T = std::clamp(0.45f + flat / 2600.0f, 0.45f, 1.25f);
+			a_vel = RE::NiPoint3{ d.x / T, d.y / T, (d.z + 0.5f * kAimGrav * T * T) / T };
+			return true;
+		}
+		void LaunchFlaskAimed(int el, int t, const RE::NiPoint3& a_from, const RE::NiPoint3& a_vel);
+		void ThrowFlaskEl(int el, bool a_left, bool a_aimed = false)
+		{
+			if (a_aimed) {
+				RE::NiPoint3 from, vel, to;
+				if (AimedThrow(a_left, from, vel, to)) {
+					if (el >= 0 && el < 6) g_lastFlaskEl = el;
+					LaunchFlaskAimed(el, el == 6 ? 0 : std::max(0, Kit::FlaskTier(el)), from, vel);
+					return;
+				}
+			}
 			if (el >= 0 && el < 6) g_lastFlaskEl = el;
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			auto* cam = RE::PlayerCamera::GetSingleton();
@@ -4071,13 +4116,13 @@ namespace coa::Classes
 			logger::info("swords: the tier looks are our own fitted arts (no enchantment shader or art)");
 		}
 	}
-	int AuraColour(int a_cls)   // (the armour's looks) 0 sun, 1 violet, 2 shadowfire, 3 fire, 4 frost, 5 shock, 6 light blue, 7 dark blue
+	int AuraColour(int a_cls)   // (the armour's looks) 0 sun, 1 violet, 2 shadowfire, 3 fire, 4 frost, 5 shock, 6 light blue, 7 dark blue, 8 forest green
 	{
 		// (Noah, Nov 29: Destruction's look "a light blue"; the Spellsword's armour and look "dark blue", whatever its element)
 		switch (a_cls) {
 		case coffer::kSummoner: return 1;   // (Noah, Dec 5: "from gold to dark purple to match the class color and armor")
 		case coffer::kDestruction: return 6;
-		case coffer::kAlchemist: return 2;
+		case coffer::kAlchemist: return 8;   // (Noah, Dec 5: "I also want the alchemist class color to be green since the summoner class color is already purple" - "Deep forest")
 		default: return 7;
 		}
 	}
@@ -4091,7 +4136,7 @@ namespace coa::Classes
 		if (w == Slayer()) return 9;
 		const int cls = SwordClass(w);
 		const int t = Kit::TierOfWeapon(w);
-		if (cls < 0 || t < 1) return -1;
+		if (cls < 0 || t < 1 || cls == 2) return -1;   // (Dec 5: the scythe wears its violet fire, not a look)
 		const int key = LookKey(cls);
 		// (Noah's final tier picks, Nov 27: tools/weaponfx.py BV_KEYS 10-17) Destruction's wand wears Sorcery at Tier I; at Legendary
 		// the Summoner's quarterstaff and the Spellsword's rapier wear their look with a second laid over it
@@ -4119,6 +4164,9 @@ namespace coa::Classes
 		// (Noah: "the static red effect is still on the spellbound blade I want that removed") the Spellbound Rapier wears no
 		// look at all - other mods dress any fire enchantment in their own red art, whatever ours carries
 		// (Noah: "I want the blade to show the element of the spell in my other hand") its element looks back; bare-handed, none
+		// (Noah, Dec 5: the scythe "just looks like an enchanted weapon instead of a purple flaming scythe blade") no enchantment's glow on it:
+		// its blade burns in violet fire instead (src/Gun.cpp TickWeaponFlame, tools/bladefx.py scythe)
+		if (SwordClass(a_w) == 2) return nullptr;
 		if (key < 0 || key == 3 || a_tier < 1) return nullptr;
 		return RE::TESDataHandler::GetSingleton()->LookupForm<RE::EnchantmentItem>(gen::kBladeViz[key][std::clamp(a_tier, 1, 3) - 1], gen::kPlugin);
 	}
@@ -4265,13 +4313,17 @@ namespace coa::Classes
 		if (!field) field = "effects";
 		RE::GFxValue cur;
 		const bool same = card->obj.GetMember(field, &cur) && cur.IsString() && cur.GetString() && want == cur.GetString();
-		if (same && !card->obj.HasMember("charge")) return;
+		// (Noah, Dec 5: "the description for the scythe says undefined" - the card's charge taken away left the enchanted weapon's card
+		// reading a charge that wasn't there) its charge kept, full
+		RE::GFxValue ch;
+		const bool full = !card->obj.HasMember("charge") || (card->obj.GetMember("charge", &ch) && ch.IsNumber() && ch.GetNumber() >= 100.0);
+		if (same && full) return;
 		RE::GFxValue text;
 		card->view->CreateString(&text, want.c_str());
 		card->obj.SetMember(field, text);
-		card->obj.DeleteMember("charge");
+		if (card->obj.HasMember("charge")) card->obj.SetMember("charge", RE::GFxValue(100.0));
 		menu->uiMovie->Invoke("_root.Menu_mc.UpdateItemCardInfo", nullptr, &card->obj, 1);
-		if (static int said = 0; said++ < 12) logger::info("cards: {} - its card laid over ({}, no charge): {}", nm, field, want);
+		if (static int said = 0; said++ < 12) logger::info("cards: {} - its card laid over ({}, charge full): {}", nm, field, want);
 	}
 	// ---- (Noah, Nov 26 doc: the ability ladder) the four class weapons: Tier I the light ability, Tier II the heavy, Tier III an
 	// ultimate a heavy attack fires once the kill meter is full (25 kills with the weapon - "Kills only (about 25 to fill)"); each
@@ -4728,7 +4780,39 @@ namespace coa::Classes
 	{
 #include "GauntletBeam.inl"
 	}
-	void FlaskAttackUp(bool a_left) { if (FlaskHeld(a_left) == 6) g_gb.held = false; }
+	void FlaskAttackUp(bool a_left)
+	{
+		if (FlaskHeld(a_left) == 6) g_gb.held = false;
+		// (Noah, Dec 5 - "Both") let go: a tap tossed it at once, quick and flat; held, it flies the aimed arc to where the aim showed
+		if (!g_aim.on || g_aim.left != a_left) return;
+		const float held = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_aim.t0).count();
+		const int   el = g_aim.el;
+		g_aim = {};
+		if (FlaskHeld(a_left) != el || Gun::Throwing()) return;
+		float& cool = g_flaskCool;
+		if (cool > 0) return;
+		cool = 0.9f * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f) * Perks::FlaskCostMult();
+		g_throwAt = std::chrono::steady_clock::now();
+		const bool aimed = held >= kAimHold;
+		Gun::StartThrow(a_left, [el, a_left, aimed]() { ThrowFlaskEl(el, a_left, aimed); });
+	}
+	bool FlaskAimPath(std::vector<RE::NiPoint3>& a_out)
+	{
+		a_out.clear();
+		if (!g_aim.on || std::chrono::duration<float>(std::chrono::steady_clock::now() - g_aim.t0).count() < kAimHold) return false;
+		if (FlaskHeld(g_aim.left) != g_aim.el) { g_aim = {}; return false; }
+		RE::NiPoint3 from, vel, to;
+		if (!AimedThrow(g_aim.left, from, vel, to)) return false;
+		const float flat = std::hypot(to.x - from.x, to.y - from.y);
+		const float T = std::clamp(0.45f + flat / 2600.0f, 0.45f, 1.25f);
+		for (int i = 1; i <= 24; ++i) {
+			const float t = T * static_cast<float>(i) / 24.0f;
+			a_out.push_back(from + vel * t + RE::NiPoint3{ 0.0f, 0.0f, -0.5f * kAimGrav * t * t });
+		}
+		return true;
+	}
+	int FlaskAimElement() { return g_aim.on ? g_aim.el : -1; }
+	float FlaskAimRadius() { return g_aim.on && g_aim.el >= 0 && g_aim.el < 6 ? FlaskRadius(std::max(0, Kit::FlaskTier(g_aim.el))) : 0.0f; }
 	void DevGauntletHold(bool a_on, bool a_left) { if (a_on) GauntletPress(a_left); else g_gb.held = false; }
 	// ---- (Noah: "make the mutagen staff just like a quarter staff ... give it the quarterstaff animations. And make it cast a
 	// 2-second laser beam that pierces and is an element for each of the vials"; "holding block should fire the beam and heavy
@@ -4832,6 +4916,11 @@ namespace coa::Classes
 		// (Noah, 2026-11-11: "all the weapons/ wonders are usable for all classes. So people can mix and match their own builds
 		// with the loot available") the flasks and the Mutagen Staff answer to anyone
 		if (el == 6) { GauntletPress(a_left); return; }   // (Noah: the Mutagen Gauntlet's beam - held, not thrown)
+		// (Noah, Dec 5 - "Both") pressed: nothing yet - let go soon and it is tossed, hold and an arc shows where it will land
+		if (el >= 0 && el < 6) {
+			g_aim.on = true, g_aim.left = a_left, g_aim.el = el, g_aim.t0 = std::chrono::steady_clock::now();
+			return;
+		}
 		float& cool = el == 6 ? g_philCool : g_flaskCool;
 		if (cool > 0) {
 			if (el == 6) Hud::Hint(fmt::format("The Mutagen Staff is recharging ({:.0f} s)", std::ceil(cool)), 1.5f);
@@ -4910,6 +4999,59 @@ namespace coa::Classes
 				it->second.applied = ch->local.rotate;
 			}
 		}
+		}
+	}
+	// (Noah, Dec 5) what sits in the hand, set right each frame: "the flasks sometimes are held upside down" - in first person the
+	// dagger's hold raised the bottle over the fist (in third person it hangs below it, as it should): there it is turned over; and
+	// "the hand placement on the scythe should be further down the handle" - the Shadowflame Scythe slid up through the hands
+	namespace
+	{
+		RE::NiPoint3 g_flaskTurn1st[2]{ { 180.0f, 0.0f, 0.0f }, { 180.0f, 0.0f, 0.0f } };   // (right, left: degrees about x, y, z - dev: flaskrot)
+		float        g_scytheSlide = 24.0f;   // (units up the haft - dev: scytheslide)
+		struct HeldSeat { RE::NiMatrix3 origR, appliedR; RE::NiPoint3 origT, appliedT; };
+		std::unordered_map<RE::NiAVObject*, HeldSeat> g_heldSeats;
+	}
+	void DevFlaskRot(bool a_left, float a_x, float a_y, float a_z) { g_flaskTurn1st[a_left ? 1 : 0] = { a_x, a_y, a_z }; logger::info("dev: flaskrot {} {:.0f} {:.0f} {:.0f}", a_left ? "left" : "right", a_x, a_y, a_z); }
+	void DevScytheSlide(float a_units) { g_scytheSlide = a_units; logger::info("dev: scytheslide {:.1f}", a_units); }
+	void TickHeldSeats()
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (!p || !p->Is3DLoaded()) return;
+		if (g_heldSeats.size() > 64) g_heldSeats.clear();
+		auto same = [](const RE::NiMatrix3& a, const RE::NiMatrix3& b) {
+			for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) if (std::abs(a.entry[i][j] - b.entry[i][j]) > 1e-3f) return false;
+			return true;
+		};
+		for (const bool first : { true, false }) {
+			auto* root = p->Get3D(first);
+			if (!root) continue;
+			for (const bool left : { false, true }) {
+				auto* o = p->GetEquippedObject(left);
+				const int  el = o ? FlaskHeld(left) : -1;
+				const bool flask = first && el >= 0 && el < 6;
+				const bool scythe = !left && o && o == AlchemistKnife();
+				if (!flask && !scythe) continue;
+				auto* node = root->GetObjectByName(left ? "SHIELD" : "WEAPON");
+				auto* nn = node ? node->AsNode() : nullptr;
+				if (!nn) continue;
+				for (auto& ch : nn->GetChildren()) {
+					if (!ch) continue;
+					auto [it, fresh] = g_heldSeats.try_emplace(ch.get(), HeldSeat{ ch->local.rotate, ch->local.rotate, ch->local.translate, ch->local.translate });
+					if (!fresh && !same(ch->local.rotate, it->second.appliedR)) it->second.origR = ch->local.rotate;
+					if (!fresh && ch->local.translate.GetDistance(it->second.appliedT) > 0.01f) it->second.origT = ch->local.translate;
+					RE::NiMatrix3 r = it->second.origR;
+					RE::NiPoint3  t = it->second.origT;
+					if (flask) {
+						const auto&   d = g_flaskTurn1st[left ? 1 : 0];
+						RE::NiMatrix3 turn;
+						turn.SetEulerAnglesXYZ(d.x * 0.0174533f, d.y * 0.0174533f, d.z * 0.0174533f);
+						r = r * turn;
+					}
+					if (scythe) t = t + r * RE::NiPoint3{ 0.0f, g_scytheSlide, 0.0f };   // (along the model's own +Y: up the haft)
+					ch->local.rotate = r, ch->local.translate = t;
+					it->second.appliedR = r, it->second.appliedT = t;
+				}
+			}
 		}
 	}
 	// (Noah: the Alchemist's scythe is two-handed - "Swap by sheathing") sheathe the scythe and your flasks come to hand (the
@@ -5305,6 +5447,7 @@ namespace coa::Classes
 			}
 		}
 		TickClaws();
+		TickHeldSeats();
 		// (Noah: "when swinging the whips, I don't see the whip uncoil") its chain told again each time it's drawn - the
 		// variable Animated Armoury's script sets on equipping doesn't outlive the weapon's 3D being put away and remade
 		TickScytheSwap();
@@ -5558,8 +5701,12 @@ namespace coa::Classes
 			// (Noah, Nov 27 final - his picks, src above: AuraArt) which looks this class's set wears, the Legendary its second
 			const bool legend = at >= 4;
 			const bool on = worn && at >= 1 && p->Is3DLoaded() && !p->IsDead();
-			const bool wantArt[2] = { on && c == coffer::kAlchemist, on && (c == coffer::kDestruction || (legend && (c == coffer::kSummoner || c == coffer::kSpellsword))) };
-			const bool wantSheen = on && (c == coffer::kSummoner || c == coffer::kSpellsword || (legend && (c == coffer::kDestruction || c == coffer::kAlchemist)));
+			// (Noah, Dec 5: "The armor aura is too overwhelming ... look like enchanted armor instead of a full aura" - "Skyrim enchant shimmer";
+			// "the class armor effect also apply to the character model when it should only be on the armor itself") the Mantle, the Embers, the
+			// Sheen round the whole body and the trail all taken off: Skyrim's enchant shimmer on each worn piece of the set, below
+			(void)legend;
+			const bool wantArt[2] = { false, false };
+			const bool wantSheen = false;
 			for (int i = 0; i < 2; ++i) {
 				auto& A = g_auras[i];
 				auto* art = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSArtObject>(A.id, gen::kPlugin);
@@ -5586,7 +5733,7 @@ namespace coa::Classes
 				auto* dh = RE::TESDataHandler::GetSingleton();
 				// (Dec 4 night, the test: "faint at Tier I, stronger each tier") Tier I and II wear a fainter sheen, Tier III and up the full one
 				const auto& tierSheen = at <= 1 ? gen::kArmSheenT1 : at == 2 ? gen::kArmSheenT2 : gen::kArmSheen;
-				auto* want = wantSheen ? dh->LookupForm<RE::TESEffectShader>(tierSheen[AuraColour(c)], gen::kPlugin) : nullptr;
+				auto* want = wantSheen && AuraColour(c) < 8 ? dh->LookupForm<RE::TESEffectShader>(tierSheen[AuraColour(c)], gen::kPlugin) : nullptr;
 				bool have = false;
 				if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
 					if (!e || e->finished || e->target.get().get() != p || !e->effectData) return RE::BSContainer::ForEachResult::kContinue;
@@ -5609,7 +5756,8 @@ namespace coa::Classes
 				auto* dh = RE::TESDataHandler::GetSingleton();
 				auto* cam = RE::PlayerCamera::GetSingleton();
 				const bool third = cam && !cam->IsInFirstPerson();
-				auto* want = on && third ? dh->LookupForm<RE::TESEffectShader>(gen::kArmTrail[AuraColour(c)], gen::kPlugin) : nullptr;
+				auto* want = static_cast<RE::TESEffectShader*>(nullptr);   // (Dec 5: no trail - the shimmer on the armour alone)
+				(void)third;
 				bool have = false;
 				if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
 					if (!e || e->finished || e->target.get().get() != p || !e->effectData) return RE::BSContainer::ForEachResult::kContinue;
@@ -5623,6 +5771,44 @@ namespace coa::Classes
 					return RE::BSContainer::ForEachResult::kContinue;
 				});
 				if (want && !have) p->ApplyEffectShader(want, -1.0f);
+			}
+			// the enchant shimmer: Skyrim's own, in the class's colour (Tier I faint, II fuller, III and up full), laid on each worn piece's
+			// own model - first and third person - and nothing else; laid again on a piece whose model was made anew
+			{
+				auto* dh = RE::TESDataHandler::GetSingleton();
+				const int col = std::clamp(AuraColour(c), 0, 8);
+				const int ti = std::clamp(at, 1, 3) - 1;
+				auto* want = on ? dh->LookupForm<RE::TESEffectShader>(gen::kArmShimmer[ti][col], gen::kPlugin) : nullptr;
+				std::vector<RE::NiAVObject*> nodes;
+				if (want) {
+					const auto set = SetForms(c, 0);
+					for (const bool fp : { false, true }) {
+						const auto& b = p->GetBiped(fp);
+						if (!b) continue;
+						for (auto& o : b->objects) {
+							auto* ar = o.item ? o.item->As<RE::TESObjectARMO>() : nullptr;
+							auto* n = o.partClone.get();
+							if (!ar || !n || std::find(set.begin(), set.end(), ar) == set.end()) continue;
+							if (std::find(nodes.begin(), nodes.end(), n) == nodes.end()) nodes.push_back(n);
+						}
+					}
+				}
+				std::vector<RE::NiAVObject*> have;
+				if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
+					if (!e || e->finished || e->target.get().get() != p || !e->effectData) return RE::BSContainer::ForEachResult::kContinue;
+					bool ours = false;
+					for (const auto& row : gen::kArmShimmer) for (auto id : row) if (auto* sh = dh->LookupForm<RE::TESEffectShader>(id, gen::kPlugin); sh && sh == e->effectData) ours = true;
+					if (!ours) return RE::BSContainer::ForEachResult::kContinue;
+					auto* n = e->targetRoot.get();
+					if (e->effectData == want && n && std::find(nodes.begin(), nodes.end(), n) != nodes.end() && std::find(have.begin(), have.end(), n) == have.end()) have.push_back(n);
+					else e->finished = true, e->lifetime = 0.0f;
+					return RE::BSContainer::ForEachResult::kContinue;
+				});
+				for (auto* n : nodes) {
+					if (std::find(have.begin(), have.end(), n) != have.end()) continue;
+					p->ApplyEffectShader(want, -1.0f, nullptr, false, false, n);
+					if (static int said = 0; said++ < 8) logger::info("classes: the set's enchant shimmer on '{}' (tier {}, colour {})", n->name.c_str(), at, col);
+				}
 			}
 		}
 		// (the Gondorian set, Tier I) the Ranger's stride: 10% faster

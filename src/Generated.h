@@ -2418,6 +2418,7 @@ namespace coa::gen
 	inline constexpr std::uint32_t kArmAura = 0xF2E;  // (the class armour's aura: the Flame Cloak in the class's colour)
 	inline constexpr std::uint32_t kArmEmbers = 0xDFF;  // (Nov 27 final: the armour look "Embers")
 	inline constexpr std::array<std::uint32_t, 8> kArmTrail{ 0x605, 0x606, 0x607, 0x608, 0x609, 0x60A, 0x60B, 0x60C };  // (Dec 3) the aura's trail: motes shed off you into the world, lagging behind as you move
+	inline constexpr std::uint32_t kArmShimmer[3][9] = { { 0x61E, 0x61F, 0x620, 0x621, 0x622, 0x623, 0x624, 0x625, 0x626 }, { 0x627, 0x628, 0x629, 0x62A, 0x62B, 0x62C, 0x62D, 0x62E, 0x62F }, { 0x630, 0x631, 0x632, 0x633, 0x634, 0x635, 0x636, 0x637, 0x638 } };  // (Dec 5) the armour's enchant shimmer, Tier I, II, III+: sun, violet, purple, fire, frost, shock, light blue, dark blue, forest green
 	inline constexpr std::array<std::uint32_t, 8> kArmSheen{ 0xE02, 0xE05, 0xE08, 0xE0B, 0xE0E, 0xE11, 0x41F, 0x420 };  // (Nov 27 final: the armour look "Sheen": sun, violet, purple, fire, frost, shock; Nov 29: light blue, dark blue)
 	inline constexpr std::array<std::uint32_t, 8> kArmSheenT1{ 0x60D, 0x60E, 0x60F, 0x610, 0x611, 0x612, 0x613, 0x614 };  // (Dec 4 night: the sheen fainter at Tier I)
 	inline constexpr std::array<std::uint32_t, 8> kArmSheenT2{ 0x615, 0x616, 0x617, 0x618, 0x619, 0x61A, 0x61B, 0x61C };  // (Dec 4 night: the sheen fainter at Tier II)

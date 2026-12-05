@@ -1550,6 +1550,38 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 
 			// (Noah, Dec 5: "I want to remove the blade swing trails and just use the Skyrim ones") ours gone - Precision draws its own
+			// (Noah, Dec 5: "The xp pop up is overlapping the quest UI so put that in the middle of the screen all the way to the right") the
+			// experience you gain - Experience's own message turned off (its ini) - shown here instead, middle right: "+40 XP", the gains of a
+			// moment added up, rising a little and fading
+			{
+				static float lastXp = -1.0f, lastThr = 0.0f, shownGain = 0.0f, gainT = 99.0f;
+				static std::uint16_t lastLvl = 0;
+				auto* pl = RE::PlayerCharacter::GetSingleton();
+				auto* sk = pl ? pl->GetInfoRuntimeData().skills : nullptr;
+				const float dt = ImGui::GetIO().DeltaTime;
+				gainT += dt;
+				if (sk && sk->data) {
+					const float xp = sk->data->xp, thr = sk->data->levelThreshold;
+					const auto  lvl = pl->GetLevel();
+					if (lastXp >= 0.0f) {
+						float got = 0.0f;
+						if (lvl > lastLvl) got = std::max(0.0f, lastThr - lastXp) + xp;
+						else if (lvl == lastLvl && xp > lastXp) got = xp - lastXp;
+						if (got >= 0.5f && got < 100000.0f) {
+							if (gainT > 1.6f) shownGain = 0.0f;
+							shownGain += got, gainT = 0.0f;
+						}
+					}
+					lastXp = xp, lastThr = thr, lastLvl = lvl;
+				}
+				if (gainT < 2.6f && shownGain >= 0.5f && !s.perkMenu) {
+					const float a = gainT < 0.15f ? gainT / 0.15f : gainT > 1.8f ? std::max(0.0f, 1.0f - (gainT - 1.8f) / 0.8f) : 1.0f;
+					const std::string t = fmt::format("+{} XP", static_cast<int>(std::lround(shownGain)));
+					const float px = 30.0f * k, rx = size.x - 36.0f * k, y = size.y * 0.5f - 18.0f * k - std::min(gainT, 1.0f) * 10.0f * k;
+					const float tw = Measure(g_title, px, t).x;
+					Txt(dl, g_title, px, { rx - tw, y }, Fade(IM_COL32(245, 222, 160, 255), a), t, 3.0f * k, IM_COL32(232, 140, 60, 255));
+				}
+			}
 			if (s.compassOn && !s.perkMenu && s.bossName.empty()) {  // (a boss's bar takes the top of the screen while it lives)
 				if (Hud::kTally) TallyCompass(dl, s, size);
 				else if (!Hud::kEdgeHud) DrawCompass(dl, s, size, k, now);
@@ -1562,6 +1594,41 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// edge, so it reads on snow and on night sky (before: none - "it looks cleaner without it")
 			// (Noah, Dec 3 20:13: "remove the dot crosshair that we added ... the combat mod has its own crosshair, so we'll just use
 			// that instead") off: SmoothCam's world crosshair in third person, Skyrim's own in first person (his pick)
+			// (Noah, Dec 5 - the flasks: "hold for an aimed arc") while a flask is held back, its arc in dots of its element's colour, and a
+			// ring on the ground where it will break, as wide as its burst
+			if (!s.perkMenu) {
+				static std::vector<RE::NiPoint3> arc;
+				if (Classes::FlaskAimPath(arc) && !arc.empty()) {
+					static constexpr ImU32 kEl[6] = { IM_COL32(255, 128, 40, 255), IM_COL32(120, 200, 255, 255), IM_COL32(170, 140, 255, 255), IM_COL32(120, 240, 60, 255), IM_COL32(255, 210, 90, 255), IM_COL32(180, 90, 255, 255) };
+					const int   el = std::clamp(Classes::FlaskAimElement(), 0, 5);
+					const ImU32 col = kEl[el];
+					auto* cam = RE::Main::WorldRootCamera();
+					auto  scr = [&](const RE::NiPoint3& w, ImVec2& o) {
+						float x = 0, y = 0, z = 0;
+						if (!cam || !cam->WorldPtToScreenPt3(w, x, y, z, 1e-5f) || z < 0) return false;
+						o = { x * size.x, (1.0f - y) * size.y };
+						return true;
+					};
+					for (std::size_t i = 0; i < arc.size(); ++i) {
+						ImVec2 o;
+						if (!scr(arc[i], o)) continue;
+						const float f = static_cast<float>(i) / static_cast<float>(arc.size());
+						dl->AddCircleFilled(o, (2.0f + 1.6f * f) * k, Fade(col, 0.35f + 0.5f * f), 12);
+					}
+					const auto  at = arc.back();
+					const float r = std::max(60.0f, Classes::FlaskAimRadius());
+					ImVec2      ring[40];
+					int         n = 0;
+					for (int i = 0; i < 40; ++i) {
+						const float a = static_cast<float>(i) / 40.0f * 6.2831853f;
+						if (scr(at + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 6.0f }, ring[n])) ++n;
+					}
+					if (n == 40) {
+						dl->AddPolyline(ring, n, Fade(col, 0.75f), ImDrawFlags_Closed, 2.2f * k);
+						dl->AddConvexPolyFilled(ring, n, Fade(col, 0.10f));
+					}
+				}
+			}
 			constexpr bool kCrosshairDot = false;
 			if (kCrosshairDot && !s.perkMenu && !s.lootOn) {
 				const ImVec2 cc{ std::floor(size.x * 0.5f) + 0.5f, std::floor(size.y * 0.5f) + 0.5f };
@@ -1982,7 +2049,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			const bool classChosen = Classes::Get() >= 0;
 			static float leftFoot = 0;   // (the quests stack under the night's box, top-left)
 			leftFoot = 0;
-			if (Hud::kTally && s.round > 0 && classChosen) {
+			// (Noah, Dec 5: "I'm pretty sure the night counter is invisible" - it waited for the first night) from the moment a class is chosen
+			if (Hud::kTally && s.round >= 0 && classChosen) {
 				leftFoot = TallyNight(dl, s, size, roundFlash);
 			} else if (Hud::kEdgeHud && s.round > 0 && classChosen) {
 				// (Noah, Nov 26 doc: his Plain number - "smaller text and make it cleaner and more centered in the top left corner")
@@ -3251,7 +3319,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// (Noah: "a complete rework of the echo altar UI so it changes depending on which class the player is using")
 				// the class's own colour runs through it - its name under the title, its rows' marks, its progress bars
 				const int   altarCls = Classes::Get();
-				static constexpr ImU32 kClassTint[4] = { IM_COL32(178, 132, 255, 255), IM_COL32(255, 138, 70, 255), IM_COL32(132, 206, 112, 255), IM_COL32(120, 182, 255, 255) };
+				static constexpr ImU32 kClassTint[4] = { IM_COL32(178, 132, 255, 255), IM_COL32(255, 138, 70, 255), IM_COL32(74, 168, 92, 255) /* (Dec 5: the Alchemist's deep forest green) */, IM_COL32(120, 182, 255, 255) };
 				const ImU32 tint = altarCls >= 0 && altarCls < 4 ? kClassTint[altarCls] : kGold;
 				TxtC(dl, g_title, 27 * k, cx, a.y + 16 * k - scroll, IM_COL32(232, 214, 176, 255), "THE ECHO ALTAR", Hud::kEdgeHud ? 0.0f : 2.5f * k, IM_COL32(70, 140, 255, 255));
 				Divider(dl, cx, a.y + 54 * k - scroll, w * 0.38f, k);

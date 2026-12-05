@@ -1242,6 +1242,68 @@ namespace coa
 				if (l.town == z && l.fixed) check("tablet", { l.x, l.y, l.z });
 			}
 		}
+		// (Noah, Dec 5: "go through all of the trial locations for the trials after the first one and place them in more convenient places
+		// for combat instead of right in front of a door or porch") open ground for a fight near a place: on the same level, flat, clear
+		// sky over it, open to every side for 5 m, no door within 6 m, reachable on foot from the place - the best of them, about 5-9 m
+		// out from it; a_which 0 the whisper's place, 1..3 the seals (log: openspot:)
+		void DevOpenSpot(int a_which)
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			const int z = ZoneTown();
+			auto* cell = p ? p->GetParentCell() : nullptr;
+			if (!p || z < 0 || !cell || a_which < 0 || a_which > 3) { logger::info("openspot: stand in one of the ten cities"); return; }
+			const auto& c = gen::kCurseCities[z];
+			const RE::NiPoint3 at0 = a_which == 0 ? PlaceAt(c.whisper) : PlaceAt(c.seals[a_which - 1]);
+			const std::string name = a_which == 0 ? std::string(c.whisper.place) : std::string(c.seals[a_which - 1].place);
+			const auto w0 = Walkable(p, at0, 350.0f);
+			const auto here = RoomAt(cell, w0 ? *w0 : at0);
+			if (!here) { logger::info("openspot: {} {} '{}' - not loaded ({:.0f} away)", gen::kTowns[z], a_which, name, at0.GetDistance(p->GetPosition())); return; }
+			std::vector<RE::NiPoint3> doors;
+			RE::TES::GetSingleton()->ForEachReferenceInRange(p, 6000.0f, [&](RE::TESObjectREFR* r) {
+				auto* b = r ? r->GetBaseObject() : nullptr;
+				if (b && b->Is(RE::FormType::Door) && r->GetPosition().GetDistance(at0) < 2600.0f) doors.push_back(r->GetPosition());
+				return RE::BSContainer::ForEachResult::kContinue;
+			});
+			struct Best { RE::NiPoint3 at; float score = -1e9f; int open = 0; float door = 0, flat = 0; };
+			Best best;
+			int tried = 0;
+			for (float rad = 250.0f; rad <= 1300.0f; rad += 75.0f) {
+				for (int k = 0; k < 24; ++k) {
+					const float a = 6.2832f * (k + 0.5f * (static_cast<int>(rad / 75.0f) % 2)) / 24.0f;
+					const RE::NiPoint3 q{ at0.x + std::cos(a) * rad, at0.y + std::sin(a) * rad, here->floor.z };
+					const auto wq = Walkable(p, q, 120.0f);
+					if (!wq) continue;
+					const auto r = RoomAt(cell, *wq);
+					++tried;
+					if (!r || std::abs(r->floor.z - here->floor.z) > 260.0f || r->up < 700.0f || r->walls > 0) continue;
+					float dd = 1e9f;
+					for (const auto& d : doors) dd = std::min(dd, std::hypot(d.x - r->floor.x, d.y - r->floor.y));
+					if (dd < 600.0f) continue;
+					int open = 0;
+					const RE::NiPoint3 mid = r->floor + RE::NiPoint3{ 0, 0, 110.0f };
+					for (int j = 0; j < 16; ++j) {
+						const float b = 6.2832f * j / 16.0f;
+						open += !RayHit(cell, mid, mid + RE::NiPoint3{ std::cos(b) * 500.0f, std::sin(b) * 500.0f, 0 }).has_value();
+					}
+					if (open < 13) continue;
+					float flat = 0;
+					bool  ok = true;
+					for (int j = 0; j < 8 && ok; ++j) {
+						const float b = 6.2832f * j / 8.0f;
+						const auto rr = RoomAt(cell, r->floor + RE::NiPoint3{ std::cos(b) * 320.0f, std::sin(b) * 320.0f, 0 });
+						if (!rr) { ok = false; break; }
+						flat = std::max(flat, std::abs(rr->floor.z - r->floor.z));
+					}
+					if (!ok || flat > 110.0f) continue;
+					const float away = std::hypot(r->floor.x - at0.x, r->floor.y - at0.y);
+					const float score = open * 3.0f - flat / 20.0f - std::abs(away - 650.0f) / 120.0f + std::min(dd, 1500.0f) / 300.0f;
+					if (score > best.score) best = { r->floor, score, open, dd, flat };
+				}
+			}
+			if (best.score < -1e8f) { logger::info("openspot: {} {} '{}' - none found ({} tried)", gen::kTowns[z], a_which, name, tried); return; }
+			logger::info("openspot: {} {} '{}' -> ({:.0f},{:.0f},{:.0f}) {:.0f} from it, open {}/16, flat {:.0f}, door {:.0f} away ({} tried)",
+				gen::kTowns[z], a_which, name, best.at.x, best.at.y, best.at.z, std::hypot(best.at.x - at0.x, best.at.y - at0.y), best.open, best.flat, best.door, tried);
+		}
 		// (Dec 4: the trial ring still not seen in the game) what the game holds of the ring's model, shape by shape: drawn or culled,
 		// its shader's flags and material, its textures loaded, its alpha, where it is
 		void DevRingDiag()

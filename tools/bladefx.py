@@ -98,10 +98,65 @@ def madness(t):
     write(L, f'madflame_{t}.nif')
 
 
+# (Noah, Dec 5: "The weapon visual effect on the scythe blade looks wrong it just looks like an enchanted weapon instead of a purple flaming
+# scythe blade") the Shadowflame Scythe's blade burning in violet fire: the fire's sheath laid along the blade's own curve (its middle
+# line read off the Dragon Priest scythe's blade, Meshes/CurseOfAlduin/reapers/dragonpriest.nif - from the haft's head out to its point),
+# two crossed sheets of it, the flame running along the edge forever; wider and hotter each tier, embers rising off it from Tier II
+SCYTHE_LINE = [(4.6, 71.5), (-1.0, 71.7), (-6.7, 72.7), (-12.3, 72.1), (-17.9, 73.3), (-23.5, 72.3), (-29.1, 70.9), (-34.7, 68.0),
+               (-40.3, 66.1), (-46.0, 62.4), (-51.6, 52.0), (-56.5, 41.5)]
+
+
+def ribbon(L, name, tex, tint, sc, pts, w, rep, scroll, plane, fade_in=0.12, fade_out=0.22, lift=0.0):
+    """a sheet of fire along a curve in the weapon's x-y plane: across it +-w in the plane (plane=True) or out of it (z), the flame
+    sliding along it forever, faded out at both ends"""
+    P = [(x, y) for x, y in pts]
+    seg = [0.0]
+    for i in range(1, len(P)): seg.append(seg[-1] + math.dist(P[i - 1], P[i]))
+    tot = seg[-1]
+    L.append(f'shape {name} tex={tex} color={tint},1 scale={sc} blend=add single=0 vscroll={scroll:.2f}')
+    for i, (x, y) in enumerate(P):
+        a, b = P[max(0, i - 1)], P[min(len(P) - 1, i + 1)]
+        tx, ty = b[0] - a[0], b[1] - a[1]; n = math.hypot(tx, ty) or 1.0
+        nx, ny = -ty / n, tx / n
+        if ny < 0: nx, ny = -nx, -ny                       # (the in-plane side up, off the blade's back)
+        f = seg[i] / tot
+        fade = min(1.0, f / fade_in) * min(1.0, (1 - f) / fade_out)
+        fade = fade * fade * (3 - 2 * fade)
+        v = f * rep
+        for side, uu in ((-1, 0.0), (1, 1.0)):
+            if plane: X, Y, Z = x + side * w * nx + nx * lift, y + side * w * ny + ny * lift, 0.0
+            else: X, Y, Z = x + nx * lift, y + ny * lift, side * w
+            L.append(f'v {X:.3f} {Y:.3f} {Z:.3f} {uu} {v:.4f} {fade:.3f} {fade:.3f} {fade:.3f} 1')
+    for k in range(len(P) - 1):
+        a0 = 2 * k
+        L += [f't {a0} {a0 + 1} {a0 + 3}', f't {a0} {a0 + 3} {a0 + 2}']
+
+
+def scythe(t):
+    random.seed(500 + t)
+    L = []
+    w, sc = [(5.5, 1.3), (6.5, 1.5), (7.8, 1.75), (9.0, 2.0)][t]
+    tex = FX + 'blade_flame_violet.dds'
+    ribbon(L, 'f0', tex, '1,1,1', sc, SCYTHE_LINE, w, 2.2, -1.4, True)
+    ribbon(L, 'f1', tex, '0.9,0.85,1', sc * 0.85, SCYTHE_LINE, w * 0.8, 2.6, -1.1, False)
+    if t >= 1:
+        ribbon(L, 'g0', tex, '0.8,0.7,1', sc * 0.6, SCYTHE_LINE, w * 1.4, 3.4, -0.8, True, lift=2.5)
+    if t >= 2:
+        for k in range(2 + t):
+            x, y = SCYTHE_LINE[2 + k * 2 % (len(SCYTHE_LINE) - 3)]
+            card(L, f'e{k}', FX + 'pillar_flame_violet.dds', '0.9,0.8,1', 0.9, 4.5, 0, 14 + 3 * t, (x, y + 2, 0), (16, 8), random.uniform(54, 66), k * 0.7)
+    write(L, f'scytheflame_{t}.nif')
+
+
 def main():
+    import sys
+    if 'scythe' in sys.argv[1:]:
+        for t in range(4): scythe(t)
+        return
     for t in range(4):
         mace(t)
         madness(t)
+        scythe(t)
 
 
 if __name__ == '__main__':

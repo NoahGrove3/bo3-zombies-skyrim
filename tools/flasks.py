@@ -418,6 +418,9 @@ def fx_cards(el, anchors):
     if not phil:
         # (Noah, Nov 29, all six: the cork "Element flame" - "a small living flame of its element burning on the cork, like a lit
         # fuse") the fire's own living flame on every cork, in the flask's element colour (the Philosopher's keeps its wisp)
+        # (Noah, Dec 5: "all of the flasks has the fire element above the bottles cork") only the fire flask's wick burns now; the
+        # others are corked and quiet, their light the potion's own
+        if el != 'fire': return cards
         fxtex = f'CurseOfAlduin\\fx\\alch_{ALCHFX["emberstring"]}.dds'
         size = 4.4
     cards.append(('fizz0', fxtex, '1,1,1' if el == 'fire' else tint, sc, size, fz, True, 0.0))

@@ -1082,6 +1082,29 @@ for key, fill, edge in (('sun', (255, 190, 70), (255, 230, 150)), ('violet', (13
         subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
     recs['EFSH'].append(record('EFSH', fid('EFSH', 'atrail_' + key), subs))
 
+# (Noah, Dec 5: "The armor aura is too overwhelming I want to change it to look like enchanted armor instead of a full aura" - his pick,
+# "Skyrim enchant shimmer": in the class colour, on the armour only, never the skin) Skyrim's own enchantment shimmer - its flowing
+# enchant texture, membrane only - in each class's colour, fainter at Tier I, fuller at II, full from III; src/Classes.cpp lays it on
+# each worn piece's own model, so the body under it is never touched
+SHIM = (('sun', (255, 190, 70), (255, 232, 160)), ('violet', (130, 60, 255), (205, 170, 255)), ('purple', (150, 60, 240), (215, 160, 255)),
+        ('fire', (255, 110, 30), (255, 196, 120)), ('frost', (80, 170, 255), (196, 232, 255)), ('shock', (120, 120, 255), (205, 212, 255)),
+        ('iceblue', (110, 200, 255), (205, 240, 255)), ('navy', (30, 60, 200), (90, 130, 245)), ('forest', (30, 135, 55), (120, 225, 135)))
+for key, fill, edge in SHIM:
+    for t, k in ((1, 0.45), (2, 0.72), (3, 1.0)):
+        d = bytearray(tsub('efsh_enchpurple', 'DATA'))
+        d[0] |= 0x08                                             # (no particles: the shimmer alone)
+        struct.pack_into('<f', d, 0x20, 0.55 * k)                # (its fill)
+        struct.pack_into('<f', d, 0x24, 0.8 * k)
+        struct.pack_into('<f', d, 0x48, 1.1 * k)                 # (its edge)
+        d[0x10:0x13] = bytes(fill)
+        d[0x38:0x3B] = bytes(edge)
+        d[0x180] &= ~0x02 & 0xFF                                 # (its own colour, not the template's purple palette)
+        subs = [sub('EDID', z(f'COA_ArmourShimmer_{key}_T{t}'))]
+        for name, hx in T['efsh_enchpurple']['subs']:
+            if name == 'EDID': continue
+            subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
+        recs['EFSH'].append(record('EFSH', fid('EFSH', f'shim_{key}_t{t}'), subs))
+
 # (Noah: "shadowflame ... should set enemies on fire with purple flames") Shadowflame on its victim: Skyrim's enchantment fire
 # wrapped round the whole body in violet - a burning membrane and a thick stream of violet flames rising off it - for as
 # long as it burns (src/Classes.cpp Shadowburn lays it on)
@@ -1818,7 +1841,9 @@ NAKED_TORSO = 0x000D67
 # (Noah: "my legs are invisible too" - the robe's calves and the boots' own calf wraps) every piece's addon claims what
 # Skyrim's own addon for that mesh does: body+forearms+calves, the hood's hair, long hair and ears, the gauntlets' hands and
 # forearms, the boots' feet and calves
-CS_AA_SLOT = {'robes': 0x114, 'cuirass': 0x114, 'hood': 0x2802, 'gauntlets': 0x18, 'boots': 0x180}
+# (Noah, Dec 5: "my characters wrists are invisible when using the alchemist class") a cuirass worn with gauntlets left the forearms to
+# the cuirass too - both claimed slot 34, and the gauntlets' bracers (the wrists) went undrawn: a cuirass claims body and calves only
+CS_AA_SLOT = {'robes': 0x114, 'cuirass': 0x104, 'hood': 0x2802, 'gauntlets': 0x18, 'boots': 0x180}
 # (Noah, 2026-11-26: the Spellsword's set made the body under it vanish - its addon and NakedTorso both on the body slot, and
 # Skyrim draws one) the Spellsword's cuirass is worn on slot 58 (tools/armoursets.py OWN_SLOT), the body left to NakedTorso
 CS_OWN_SLOT = {}   # (Dec 3: the Elven set is worn on the body slot)
@@ -1970,6 +1995,7 @@ recs['CONT'] = [record('CONT', fid('CONT', 'classchest'), [
 _efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)} | {fid('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 3: the looks' trails - particles only, no membrane)
 _efsh_on = _efsh_on | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
 _efsh_on = _efsh_on | {fid('EFSH', f'sheen_{k}_t{t}') for t in (1, 2) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 4 night: Tier I and II fainter)
+_efsh_on = _efsh_on | {fid('EFSH', f'shim_{k}_t{t}') for t in (1, 2, 3) for k, _, _ in SHIM}   # (Dec 5: the armour's enchant shimmer)
 out += group('EFSH', [r for r in recs['EFSH'] if struct.unpack_from('<I', r, 12)[0] in _efsh_on])
 for k in ['KYWD', 'GLOB', 'FACT', 'VTYP', 'FSTS', 'LSCR', 'MUSC', 'MUST', 'ARTO', 'MGEF', 'BOOK', 'ENCH', 'SPEL', 'WOOP', 'SHOU', 'ACTI', 'ARMO', 'LIGH', 'STAT', 'WEAP', 'AMMO', 'NPC_', 'ALCH', 'PROJ', 'PERK', 'ARMA', 'SNDR', 'QUST', 'CONT']: out += group(k, recs[k])  # (PERK: the Summoner's command - it was never written before)  # Bethesda's group order: effects load before the spells that use them
 (ROOT / 'data').mkdir(exist_ok=True)

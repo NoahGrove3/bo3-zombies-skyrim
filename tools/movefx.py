@@ -37,6 +37,7 @@ ELEM = {
     'arcane': ('#070c3a', '#4f86ff', '#e8f0ff'),
     'shadowfire': ('#050008', '#7a1cff', '#efc8ff'),
     'spirit': ('#0a1828', '#9fd2ff', '#ffffff'),
+    'acid': ('#0a2000', '#62f01e', '#eeffc4'),   # (Dec 5: the Alchemist's acid flask's burst)
 }
 
 
@@ -341,7 +342,10 @@ def build(el, models):
 
 def main():
     models = {}
-    for el in ELEM: build(el, models)
+    import sys
+    only = sys.argv[1:]   # (one or more elements alone: the rest left as they are)
+    for el in ELEM:
+        if not only or el in only: build(el, models)
     (WORK / 'models.json').write_text(json.dumps(models))
     print('written:', ', '.join(sorted(models)))
 
