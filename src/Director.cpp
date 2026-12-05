@@ -2622,16 +2622,32 @@ namespace coa
 			a->Disable();
 			g_purge.push_back({ a->GetHandle(), 2.0f });
 		}
+		// (Dec 4 night, the round-20 crash: a movement worker read "Hunger" after it had been deleted - disabled and crumbled to
+		// ash, it was still on the game's process lists with its movement controller running) a body is only let go once the game
+		// has taken it off every process list and its 3D is gone; until then it waits (half a minute at most)
+		bool StillProcessed(RE::Actor* a_a)
+		{
+			if (a_a->Is3DLoaded()) return true;
+			auto* pl = RE::ProcessLists::GetSingleton();
+			if (!pl) return false;
+			for (auto* list : { &pl->highActorHandles, &pl->middleHighActorHandles, &pl->middleLowActorHandles, &pl->lowActorHandles })
+				for (auto& h : *list)
+					if (h.get().get() == a_a) return true;
+			return false;
+		}
 		void TickPurge(float a_delta)
 		{
 			for (auto& [h, t] : g_purge) {
-				if ((t -= a_delta) <= 0) {
-					if (auto a = h.get()) {
-						a->SetDelete(true);
-					}
+				if ((t -= a_delta) > 0) continue;
+				auto a = h.get();
+				if (a && t > -30.0f && StillProcessed(a.get())) continue;   // (not yet: t runs on below zero while it waits)
+				if (a) {
+					if (static int told = 0; t < -0.5f && told++ < 8) logger::info("purge: {:08X} let go after waiting {:.1f} s for the game to drop it", a->GetFormID(), -t);
+					a->SetDelete(true);
 				}
+				t = -100.0f;
 			}
-			std::erase_if(g_purge, [](const auto& e) { return e.second <= 0; });
+			std::erase_if(g_purge, [](const auto& e) { return e.second <= -100.0f; });
 		}
 
 		// (Noah: "smoother round flow") the wave's last kill: the world slows to a third for half a second, then back
