@@ -367,6 +367,9 @@ def main():
     base = [f'in {WORK / "heartstone.obj"}', f'scale {S}', 'ground 0']
     run('modelconv', base + [f'out {mesh("heartstone.nif")}', f'mat heartstone diffuse={sdif} normal={snrm} glow={sglo} emit=0.3,0.7,1.0 emitmult=2.2 spec=0.35 gloss=40'], 'heartstone')
     run('modelconv', base + [f'out {mesh("heartstone_lit.nif")}', f'mat heartstone diffuse={ldif} normal={snrm} glow={lglo} emit=0.45,0.8,1.0 emitmult=2.0 spec=0.6 gloss=60'], 'heartstone_lit')
+    # (Noah, Dec 4: "give the echo alter ... physical models so players can't just walk through them") a solid box in the stone
+    for n in ('heartstone.nif', 'heartstone_lit.nif'):
+        subprocess.run([str(TOOLS / 'nifcollide'), str(mesh(n)), str(mesh(n)), '-34', '-13', '-85', '34', '13', '86'], check=True)
 
     # a rune stone floating over each column
     run('modelconv', [f'in {SRC / "runestone/source/rune_stone_low.fbx"}', f'out {mesh("pillarrock.nif")}', 'fit 52', 'rotate 90 0 0', 'ground 0',

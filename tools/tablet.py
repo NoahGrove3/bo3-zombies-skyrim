@@ -848,6 +848,9 @@ def build():
     if r is None:
         td.tool('nifanim'); r = subprocess.run([str(TOOLS / 'nifanim'), str(aj)], capture_output=True, text=True)
     if r.returncode: print(r.stdout, r.stderr); raise SystemExit('nifanim failed')
+    # (Noah, Dec 4: "give the ... table physical models so players can't just walk through them") a solid box round its plinth (the plinth
+    # stands in every city; the tablet over it only where it is - a box round the slab would be an invisible wall where it isn't)
+    subprocess.run([str(TOOLS / 'nifcollide'), str(out), str(out), '-27', '-15', '0', '31', '15', '48'], check=True)
     tri = sum(len(g[5]) for M in parts.values() for g in M.groups)
     print(f'{out}: {tri} triangles; textures {SIZE}')
     return parts, out
