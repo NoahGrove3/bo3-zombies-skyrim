@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "56b6780",
+  "sha": "c747aaa",
   "date": "2026-12-05",
   "label": "While you were away: our own grass guard, flasks thrown with an aim, the cloak's trailing embers, Skyrim's own swing, the XP pop-up and night counter, the scythe, the soft blue ring, the shimmer and the Alchemist's green, the D-pad altar, the trials moved, no XP from the dead, the controller swap",
-  "extra": "The DLL and .asi from 56b6780, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience's files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>."
+  "extra": "The DLL and .asi from c747aaa, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience's files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>."
  },
  "systems": [
   {
@@ -1996,7 +1996,7 @@
    "how": "Wear the cloak; stand, walk and run at night.",
    "look": "Warm sparks rising round you and trailing softly behind as you move.",
    "note": "\"the Dragonborn cloak does not look how it does in the preview on the workshop\"",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "ui_statbars",
@@ -3650,7 +3650,7 @@
    "how": "Look at an Echo Altar in a grassy city (Riverwood, Falkreath) and a Tablet.",
    "look": "No grass through the platform or the stones; grass right up to the edge.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "al_dpad",
@@ -3661,7 +3661,7 @@
    "how": "Controller: open an Echo Altar; left and right through the tabs; up and down through every row, Brews too.",
    "look": "One step per press; left / right only change the tab; Brews one at a time.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "ui_stick5",
@@ -3672,7 +3672,7 @@
    "how": "Controller: take the Tester's Kit, then open the altar, the Tab menu and Settings; press each direction once.",
    "look": "One row per press everywhere.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "fl_throw",
@@ -3683,7 +3683,7 @@
    "how": "Alchemist with flasks: tap the throw; then hold it, aim, let go - each flask.",
    "look": "The arc and the ring while held; a spinning bottle landing on the ring.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "fl_burst2",
@@ -3694,7 +3694,7 @@
    "how": "Throw each of the six flasks at the ground and at the dead.",
    "look": "Each its own colour of burst and a pool where it landed.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "fl_hold2",
@@ -3705,7 +3705,7 @@
    "how": "First person: draw a flask in each hand.",
    "look": "Both upright, cork at the top.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "fl_cork2",
@@ -3716,7 +3716,7 @@
    "how": "Draw each flask.",
    "look": "Fire above the Fire Flask's cork only.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "wfx_off",
@@ -3727,18 +3727,18 @@
    "how": "Swing every class weapon.",
    "look": "No streak of our own behind the swing.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "ui_xp",
    "sys": "hud",
    "t": "The XP pop-up at the right, middle of the screen",
-   "st": "ready",
-   "what": "Your ask (Dec 5): the XP pop-up moved to the middle of the screen at the far right. Experience's own messages are turned off (its settings file kept in Data\\_to_delete\\before_dec5_experience); ours shows \"+N XP\" at the right edge, half way down, adding up kills close together and fading.",
+   "st": "passed",
+   "what": "Your ask (Dec 5): the XP pop-up moved to the middle of the screen at the far right. Experience's own messages are turned off (its settings file kept in Data\\_to_delete\\before_dec5_experience); ours shows \"+N XP\" at the right edge, half way down, adding up gains close together and fading. Checked by Claude in the game: a trial's +40 XP shown.",
    "how": "Kill a few of the dead in a row.",
    "look": "\"+N XP\" at the far right, half way down, adding up, then fading.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "hd_nightshow",
@@ -3749,7 +3749,7 @@
    "how": "Start or load; look at the top of the screen before and after a night.",
    "look": "The night counter always there.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "cw_scythe5",
@@ -3760,7 +3760,7 @@
    "how": "The Alchemist's scythe at base, I, III and Legendary, first and third person.",
    "look": "Violet fire along the blade; hands lower on the haft.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "cw_scythemoves",
@@ -3771,7 +3771,7 @@
    "how": "Alchemist: use each scythe ability; open the scythe's card.",
    "look": "Each ability its own effect; no \"undefined\" on the card.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "al_ring3",
@@ -3782,7 +3782,7 @@
    "how": "Start a trial with a ring in a city.",
    "look": "A soft blue line on the ground; nothing going through walls.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "ar_shimmer",
@@ -3793,7 +3793,7 @@
    "how": "Each class set at Tier I, II and III.",
    "look": "A faint shimmer on the armour only, in the class colour.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "cl_green",
@@ -3804,7 +3804,7 @@
    "how": "Play the Alchemist.",
    "look": "Deep forest green wherever the class colour shows.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "ar_wrists",
@@ -3815,7 +3815,7 @@
    "how": "The Alchemist's set at each tier, first and third person.",
    "look": "Wrists and forearms all there.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "al_spots",
@@ -3826,7 +3826,7 @@
    "how": "In each city, start the second, third and fourth trials.",
    "look": "Each in open flat ground, room to fight, no door or porch.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "fx_audit5",
@@ -3837,7 +3837,7 @@
    "how": "Use each class's moves and spells.",
    "look": "Every move shows its effect.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "st_crash5",
@@ -3848,29 +3848,29 @@
    "how": "Play a few nights as usual.",
    "look": "No crash; if one comes, the crash log from Documents\\My Games\\Skyrim Special Edition\\SKSE.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "xp_dead",
    "sys": "combat",
    "t": "The dead give no XP and no skill gains",
    "st": "ready",
-   "what": "Your ask (Dec 5): \"i want the night enemies to not drop any XP or skills experience i think it will make getting levels way too quickly\" - your pick: both. Every kind the night raises gives 0 XP, and no skill rises from striking them, being struck by them, or anything you use while a night is on.",
+   "what": "Your ask (Dec 5): \"i want the night enemies to not drop any XP or skills experience i think it will make getting levels way too quickly\" - your pick: both. Every kind the night raises gives 0 XP, and no skill rises from striking them, being struck by them, or anything you use while a night is on (checked in the game: the skill gains held back). Should Experience give a kill XP anyway, it is taken back the moment it arrives.",
    "how": "Fight a night; watch your skills and the XP bar.",
    "look": "No \"+XP\" from kills; no skill going up during the night.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "xp_trials",
    "sys": "altars",
    "t": "Trials and freeing a city give XP: about 2 levels a city",
-   "st": "ready",
-   "what": "Your picks (Dec 5): levels from the trials and freeing cities, about 2 levels a city, split even. Each of a city's four trials and its freeing gives two fifths of the level you are on, through Experience - its bar and level-up as usual, and our \"+N XP\" at the right.",
+   "st": "passed",
+   "what": "Your picks (Dec 5): levels from the trials and freeing cities, about 2 levels a city, split even. Each of a city's four trials and its freeing gives two fifths of the level you are on, through Experience - its bar and level-up as usual, and our \"+N XP\" at the right. Checked by Claude in the game: Hold the Light at Riften gave +40 (two fifths of the 100 level 1 needs).",
    "how": "Finish a trial; free a city.",
    "look": "\"+N XP\" at the right each time; about two levels over a whole city.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   },
   {
    "id": "ui_swap",
@@ -3881,7 +3881,7 @@
    "how": "Play with the controller, squeezing the left trigger; then the mouse and keys; then the controller and D-pad again, in play and in menus.",
    "look": "Each takes over straight away; no dead controller after the left trigger.",
    "note": "",
-   "since": "56b6780"
+   "since": "c747aaa"
   }
  ],
  "decisions": [],
@@ -5216,7 +5216,7 @@
   }
  ],
  "latest": {
-  "build": "56b6780",
+  "build": "c747aaa",
   "when": "Dec 5, evening",
   "title": "While you were away: grass, flasks, the cloak, the HUD, the scythe, the ring, the armour, the trials",
   "changes": [
@@ -5244,6 +5244,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "c747aaa9",
+   "when": "2026-12-05 18:34",
+   "what": "The dead's XP guarded: XP that arrives as one of ours dies (should Experience's 0 fall back to the race's XP) is taken back, and the pop-up doesn't show it; trial and city XP checked in the game (+40 at level 1, the pop-up logged)"
+  },
   {
    "sha": "56b67800",
    "when": "2026-12-05 18:01",
@@ -6512,7 +6517,7 @@
   "75af99d": "2026-12-04 14:52",
   "922da11": "2026-12-05 02:22",
   "a4adbde": "2026-12-05 13:40",
-  "56b6780": "2026-12-05 18:45"
+  "c747aaa": "2026-12-05 18:45"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -40492,8 +40497,10 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "56b6780",
+ "checked": "c747aaa",
  "shaOrder": {
+  "c747aaa": 1796513660,
+  "b526d05": 1796512041,
   "56b6780": 1796511685,
   "03cfd6c": 1796508313,
   "164fd4d": 1796506066,
