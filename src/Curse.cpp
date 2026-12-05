@@ -1154,9 +1154,9 @@ namespace coa
 				return a.GetDistance(b) * pick.rayOutput.hitFraction;
 			};
 			auto check = [&](const std::string& a_name, RE::NiPoint3 a_at) {
-				const float far = std::hypot(a_at.x - p->GetPosition().x, a_at.y - p->GetPosition().y);
+				const float away = std::hypot(a_at.x - p->GetPosition().x, a_at.y - p->GetPosition().y);
 				const auto down = ray(a_at + RE::NiPoint3{ 0, 0, 300.0f }, a_at - RE::NiPoint3{ 0, 0, 1200.0f });
-				if (!down) { logger::info("spotcheck: {} {} - no floor found ({:.0f} away: not loaded?)", gen::kTowns[z], a_name, far); return; }
+				if (!down) { logger::info("spotcheck: {} {} - no floor found ({:.0f} away: not loaded?)", gen::kTowns[z], a_name, away); return; }
 				RE::NiPoint3 f = a_at;
 				f.z = a_at.z + 300.0f - *down;
 				const auto walk = Walkable(p, a_at, 350.0f);
@@ -1170,7 +1170,7 @@ namespace coa
 				}
 				logger::info("spotcheck: {} {} - floor {:.0f} ({:+.0f} from the sheet) | walkable {} | overhead {} | walls {}/8 within 1.5 m | {:.0f} from you",
 					gen::kTowns[z], a_name, f.z, f.z - a_at.z, slide < 0 ? std::string("none within 3.5 m") : fmt::format("{:.0f} off", slide),
-					up ? fmt::format("something {:.0f} up", *up + 15.0f) : std::string("open sky"), walls, far);
+					up ? fmt::format("something {:.0f} up", *up + 15.0f) : std::string("open sky"), walls, away);
 			};
 			const auto& c = gen::kCurseCities[z];
 			check(fmt::format("whisper '{}'", c.whisper.place), PlaceAt(c.whisper));
