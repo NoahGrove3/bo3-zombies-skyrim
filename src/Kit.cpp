@@ -119,7 +119,12 @@ namespace coa::Kit
 			const auto defs = Defs(a_cls);
 			if (a_i < 0 || a_i >= static_cast<int>(defs.size())) return 0xC8B48C;
 			const auto& d = defs[a_i];
-			if (d.kind == Kind::Ladder) return Arcana::ElementColor(Arcana::ElementOf(LadderRung1(a_cls, d.ref)));
+			// (Dec 4 night, the test: Cinder Storm - fire - wore the Storms ladder's first rung's frost blue) the spell you have on
+			// the ladder now gives its colour; none yet, its first rung
+			if (d.kind == Kind::Ladder) {
+				const int k = a_cls == Cls() ? LadderKnown(a_cls, d.ref) : -1;
+				return Arcana::ElementColor(Arcana::ElementOf(k >= 0 ? k : LadderRung1(a_cls, d.ref)));
+			}
 			if (d.kind == Kind::Armour) return 0xD2C8B4;
 			if (d.kind == Kind::Bomb) { static constexpr std::uint32_t kC[6] = { 0xFF6A1E, 0x8FD8FF, 0xA88CFF, 0x7CFF3C, 0xFFD24A, 0xE0202A }; return kC[std::clamp(Elem(d), 0, 5)]; }
 			return std::string_view(d.ref) == "riftblade" ? 0xFF5A28 : 0xB4C8FF;
