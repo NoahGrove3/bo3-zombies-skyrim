@@ -1085,6 +1085,7 @@ namespace coa
 				Gun::DevNodes();
 			} else if (cmd == "quit") {  // the game closed to the desktop (so a new build can go in)
 				logger::info("dev: quitting to the desktop");
+				spdlog::default_logger()->flush();
 				if (auto* m = RE::Main::GetSingleton()) m->quitGame = true;
 			} else if (cmd == "clawrot") {  // clawrot <x> <y> <z> | clawrot off: the claws' turn in first person, in degrees
 				std::string a;

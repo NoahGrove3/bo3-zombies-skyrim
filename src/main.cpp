@@ -61,6 +61,7 @@ namespace
 		log->flush_on(spdlog::level::warn);
 		spdlog::set_default_logger(std::move(log));
 		spdlog::flush_every(std::chrono::seconds(1));
+		std::atexit([] { if (auto l = spdlog::default_logger()) l->flush(); });   // (and the last of it when the game closes)
 		spdlog::set_pattern("[%H:%M:%S.%e] [%l] %v");
 	}
 
