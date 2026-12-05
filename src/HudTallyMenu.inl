@@ -930,7 +930,7 @@ bool TmSettings(ImDrawList* fg, ImVec2 size, float now, float a, ImVec2 cur, boo
 		bool hv = false;
 		const std::string word = any ? "SAVE CHANGES" : "SAVED";
 		const bool hit = TmWord(fg, HFB(), 1.35f * u, W * 0.5f, sy, word, any, cur, click && any, 0.3f, any ? a : 0.45f * a, &hv);
-		TTextC(fg, HF(), 0.8f * u, W * 0.5f, sy + 2.1f * u, Fade(kTLab, (any ? 0.9f : 0.4f) * a), (g_padLast ? Hud::PadWord("X") : std::string("X")) + (any ? "  TO SAVE" : ""), 0.25f);
+		if (any) TTextC(fg, HF(), 0.8f * u, W * 0.5f, sy + 2.1f * u, Fade(kTLab, 0.9f * a), (g_padLast ? Hud::PadWord("X") : std::string("X")) + "  TO SAVE", 0.25f);
 		if (any && (hit || in.dels > 0)) saveAll();
 		if (savedFor > 0.0f) TTextC(fg, Inter(), 0.95f * u, W * 0.5f, sy + 3.6f * u, Fade(kTAcc, a * std::min(1.0f, savedFor)), "Saved - your changes are in the game now.");
 	}

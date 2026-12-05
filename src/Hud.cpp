@@ -7841,7 +7841,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					}
 				}
 				auto* gui = RE::UI::GetSingleton();
-				const bool oursUp = gui && (StartOwn(gui) || (Hud::kTally && TweenOurs(gui)));   // (Noah, Nov 28: our ring and our journal take every key)
+				// (Noah, Dec 5: "I am unable to select my map, inventory, magic, or skills menus with controller ... It also won't let me close the
+				// nav menu" - and the keyboard and clicks did nothing either) the Tab menu is Dear Diary's since his Dec 3 pick, not our ring:
+				// it was still taken for ours here, so every key, button and click was kept from it. Only our own ring takes them now
+				const bool oursUp = gui && (StartOwn(gui) || (Hud::kTally && !Hud::kDiaryTween && TweenOurs(gui)));   // (Noah, Nov 28: our ring and our journal take every key)
 				if ((g_partyOpen || g_menuOwn || g_tmGame || oursUp) && a_ev && *a_ev) {
 					auto* ui = RE::UI::GetSingleton();
 					const bool main = ui && ui->IsMenuOpen(RE::MainMenu::MENU_NAME);
@@ -8260,7 +8263,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				if ((dev == RE::INPUT_DEVICE::kKeyboard && id == 0x01) || (dev == RE::INPUT_DEVICE::kGamepad && id == 0x0010)) g_startViaEsc = true;
 				else if ((dev == RE::INPUT_DEVICE::kKeyboard && id == 0x24) || (dev == RE::INPUT_DEVICE::kGamepad && id == 0x0020)) g_startViaEsc = false;
 			}
-			const bool oursKeys = ui && (StartOwn(ui) || (Hud::kTally && TweenOurs(ui)));
+			const bool oursKeys = ui && (StartOwn(ui) || (Hud::kTally && !Hud::kDiaryTween && TweenOurs(ui)));
 			if (!a_b || !a_b->IsDown() || !ui || (!ui->IsMenuOpen(RE::MainMenu::MENU_NAME) && !(g_tmGame && ui->IsMenuOpen(RE::JournalMenu::MENU_NAME)) && !oursKeys)) {
 				return;
 			}
