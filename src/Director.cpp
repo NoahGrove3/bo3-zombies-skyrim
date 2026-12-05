@@ -2554,8 +2554,8 @@ namespace coa
 			g_current = a_round;
 			g_special = a_round >= R.specialFirstRound && (a_round - R.specialFirstRound) % R.specialEveryRounds == 0;
 			// (Dec 4, the city tests: night 22 in Whiterun - nothing rose for the whole night) a hound night draws only from the
-			// sheet's hound rows, and the hounds went with the 99 enemies taken out on Nov 26: with none left to raise it's an
-			// ordinary night
+			// sheet's hound rows (Dawnguard's Death Hounds, back on Dec 5 for hound nights alone): if none can be raised (their rows
+			// taken out, the plugin missing) it's an ordinary night
 			if (g_special) {
 				bool any = false;
 				for (std::size_t i = 0; i < gen::kEnemies.size() && !any; ++i) any = gen::kEnemies[i].specialRound && gen::kEnemies[i].weight > 0 && Forms::Enemy(i);
@@ -2568,6 +2568,9 @@ namespace coa
 			g_toSpawn = std::clamp(static_cast<int>(std::ceil(TotalFor(PaceRound(a_round)) * gen::kSpawnMultiplier / 3.0f)), AtOnceMin(a_round), PaceRound(a_round) < 4 ? AtOnceMin(a_round) : R.maxAlive);
 			g_bodyStall = false, g_bodyStalls = 0;
 			g_waves = WavesFor(a_round), g_wave = 1, g_waveSize = WaveSize(1), g_waveSpawned = 0, g_waveRest = 0, g_nightCleared = false, g_priestHold = false;
+			// (Noah, Dec 5: "hounds only but make it only 2 waves and goes up 1 wave every hound night after that") a hound night is
+			// short: 2 waves the first time, one more each hound night after
+			if (g_special) g_waves = 2 + (a_round - R.specialFirstRound) / std::max(1, R.specialEveryRounds);
 			Curse::OnWave(false);
 			g_spawnTimer = 0;
 			g_phase = Phase::Fighting;
@@ -4459,6 +4462,76 @@ namespace coa
 				}
 			}
 			logger::warn("dev: no enemy row '{}'", a_row);
+		}
+		// (Noah, Dec 5: "the enemy lineup ... a model preview of the enemy and list what it does and what its attacks do, their full stats")
+		// foeshow <row>: one of that row raised 3.5 m before you, frozen in place to be looked at, and everything about it logged
+		// ("foe:" lines): its race and health as the night sets it, its speed, its weapons, its spells and shouts, and every attack its
+		// race (or itself) has - power, bash, the knock-down they carry
+		void DevFoeShow(std::string_view a_row)
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			if (!p) return;
+			const float yaw = p->GetAngleZ();
+			const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ std::sin(yaw) * 350.0f, std::cos(yaw) * 350.0f, 0.0f };
+			const bool calm = std::exchange(g_devCalm, false);
+			DevSpawnAt(a_row, at, yaw * 57.2958f + 180.0f);
+			g_devCalm = calm;
+			RE::Actor* a = nullptr;
+			for (auto& [id, row] : g_ours) {
+				auto* x = RE::TESForm::LookupByID<RE::Actor>(id);
+				if (x && gen::kEnemies[row].id == a_row && x->GetPosition().GetDistance(at) < 400.0f) a = x;
+			}
+			if (!a) { logger::info("foe: {} - none raised", a_row); return; }
+			std::size_t ri = 0;
+			for (std::size_t i = 0; i < gen::kEnemies.size(); ++i) if (gen::kEnemies[i].id == a_row) ri = i;
+			Tasks::Later(1.5f, [h = a->GetHandle(), ri] {
+				auto x = h.get();
+				if (!x) return;
+				x->EnableAI(false);   // (held still to be looked at)
+				const auto& row = gen::kEnemies[ri];
+				auto* npc = x->GetActorBase();
+				auto* race = x->GetRace();
+				auto* av = x->AsActorValueOwner();
+				auto name = [](RE::TESForm* f) { return f && f->GetName() && *f->GetName() ? std::string(f->GetName()) : std::string("-"); };
+				logger::info("foe: {} '{}' | race {} | base {} [{:08X}] from {} | health {:.0f} (night {}), speed {:.0f}, scale {:.2f}, damage x{:.2f} | sheet: from night {}, weight {}, health x{:.2f}, speed x{:.2f}{}",
+					row.id, row.label, name(race), name(npc), npc ? npc->GetFormID() : 0, npc && npc->GetFile(0) ? npc->GetFile(0)->GetFilename() : "?",
+					av->GetActorValue(RE::ActorValue::kHealth), g_current, av->GetActorValue(RE::ActorValue::kSpeedMult), x->GetScale(), av->GetActorValue(RE::ActorValue::kAttackDamageMult),
+					row.minRound, row.weight, row.healthMult, row.speedMult, row.specialRound ? ", hound nights" : "");
+				for (bool left : { false, true }) {
+					auto* o = x->GetEquippedObject(left);
+					if (auto* w = o ? o->As<RE::TESObjectWEAP>() : nullptr) {
+						logger::info("foe: {} {} hand: {} - damage {}, reach {:.2f}, speed {:.2f}, {}{}", row.id, left ? "left" : "right", name(w), w->attackDamage, w->weaponData.reach, w->weaponData.speed,
+							static_cast<int>(w->GetWeaponType()), w->formEnchanting ? " enchanted " + name(w->formEnchanting) : "");
+					} else if (o) {
+						logger::info("foe: {} {} hand: {} ({})", row.id, left ? "left" : "right", name(o), RE::FormTypeToString(o->GetFormType()));
+					}
+				}
+				auto spells = [&](RE::SpellItem* sp, const char* how) {
+					if (!sp) return;
+					std::string fx;
+					for (auto* e : sp->effects) if (e && e->baseEffect) fx += fmt::format("{} (archetype {}, magnitude {:.0f}), ", name(e->baseEffect), static_cast<int>(e->baseEffect->GetArchetype()), e->effectItem.magnitude);
+					logger::info("foe: {} {}: {} [{:08X}] - {}", row.id, how, name(sp), sp->GetFormID(), fx);
+				};
+				for (auto* sp : x->GetActorRuntimeData().addedSpells) spells(sp, "spell");
+				if (npc && npc->actorEffects) {
+					for (std::uint32_t i = 0; i < npc->actorEffects->numSpells; ++i) spells(npc->actorEffects->spells[i], "its spell");
+					for (std::uint32_t i = 0; i < npc->actorEffects->numShouts; ++i) if (auto* sh = npc->actorEffects->shouts[i]) logger::info("foe: {} shout: {}", row.id, name(sh));
+				}
+				if (race && race->actorEffects) for (std::uint32_t i = 0; i < race->actorEffects->numSpells; ++i) spells(race->actorEffects->spells[i], "race spell");
+				auto attacks = [&](RE::BGSAttackDataMap* m, const char* whose) {
+					if (!m) return;
+					for (auto& [ev, ad] : m->attackDataMap) {
+						if (!ad) continue;
+						const auto& d = ad->data;
+						logger::info("foe: {} attack ({}) {} - damage x{:.2f}, chance {:.2f}{}{}{}{}, knock-down {:.2f}, stagger {:.2f}{}", row.id, whose, ev.c_str(), d.damageMult, d.attackChance,
+							d.flags.any(RE::AttackData::AttackFlag::kPowerAttack) ? ", POWER" : "", d.flags.any(RE::AttackData::AttackFlag::kBashAttack) ? ", bash" : "",
+							d.flags.any(RE::AttackData::AttackFlag::kChargeAttack) ? ", charge" : "", d.flags.any(RE::AttackData::AttackFlag::kRotatingAttack) ? ", rotating" : "",
+							d.knockDown, d.staggerOffset, d.attackSpell ? " spell " + name(d.attackSpell) : "");
+					}
+				};
+				if (race) attacks(race->attackDataMap.get(), "race");
+				if (npc) attacks(npc->attackDataMap.get(), "its own");
+			});
 		}
 		void DevShowUndead(bool a_show)
 		{

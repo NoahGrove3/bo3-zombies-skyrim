@@ -19,7 +19,7 @@ namespace coa::gen
 		std::array<float, 2> spawnRingExterior, spawnRingInterior; float spawnHeightOffset; int maxCorpses; };
 	inline constexpr Rounds kRounds{ 21.0f, 5.6f, 10.0f, 10.0f, 64, 24, 6,
 		{ 0.25f, 0.3f, 0.5f, 0.7f, 0.9f }, 225, 150, 9, 1.1f, 8.0f,
-		1.0f, 0.95f, 0.15f, 6, 10,
+		1.0f, 0.95f, 0.15f, 5, 5,
 		{ 3400.f, 4600.f }, { 1400.f, 2100.f }, 120.f, 12 };
 	inline constexpr FormRef kIntroQuest{ "Skyrim.esm", 0x03372B, "MQ101" };
 	struct Enemy { std::string_view id, label; FormRef form; bool isLeveledList; int minRound, weight; bool specialRound; std::string_view headNode; bool forceCombat; int bossEvery; bool elite; int kind; float healthMult, speedMult; bool rig; };
@@ -38,8 +38,8 @@ namespace coa::gen
 		Enemy{ "rag_restless", "Restless Rag Draugr", { "Skyrim Immersive Creatures Special Edition.esp", 0x46B109, "_00EncDraugrMummyVarM02" }, false, 2, 1, false, "auto", true, 0, false, 0, 1.1f, 1.0f, false },
 		Enemy{ "sk_rotten", "Rotten Skeleton", { "Skyrim Immersive Creatures Special Edition.esp", 0x551F9D, "_00EncSkeletonVarA01Melee1H" }, false, 1, 3, false, "auto", true, 0, false, 0, 0.8f, 1.05f, false },
 		Enemy{ "sk_bloody", "Bloody Skeleton", { "Skyrim Immersive Creatures Special Edition.esp", 0x3B3C1E, "_00EncSkeletonBloody01Melee1H" }, false, 2, 2, false, "auto", true, 0, false, 0, 0.9f, 1.05f, false },
-		Enemy{ "death_hound", "Death Hound", { "Dawnguard.esm", 0x00C5EF, "DLC1encDeathHound" }, false, 999, 0, false, "auto", true, 0, false, 0, 0.7f, 1.0f, false },
-		Enemy{ "death_hound2", "Feral Death Hound", { "Dawnguard.esm", 0x00C5EF, "DLC1encDeathHound" }, false, 3, 1, false, "auto", true, 0, false, 0, 0.95f, 1.08f, false },
+		Enemy{ "death_hound", "Death Hound", { "Dawnguard.esm", 0x00C5EF, "DLC1encDeathHound" }, false, 1, 2, true, "auto", true, 0, false, 0, 0.7f, 1.0f, false },
+		Enemy{ "death_hound2", "Feral Death Hound", { "Dawnguard.esm", 0x00C5EF, "DLC1encDeathHound" }, false, 3, 1, true, "auto", true, 0, false, 0, 0.95f, 1.08f, false },
 		Enemy{ "boneman", "Boneman", { "Skyrim Immersive Creatures Special Edition.esp", 0x5C8DAC, "_00DLC1LvlSoulCairnBonemanVarMelee" }, false, 999, 0, false, "auto", true, 0, false, 0, 1.0f, 1.0f, false },
 		Enemy{ "marksman", "Boneman Archer", { "Skyrim Immersive Creatures Special Edition.esp", 0x5D7B52, "_00DLC1SoulCairnBonemanVarMissileSummon" }, false, 999, 0, false, "auto", true, 0, false, 2, 0.9f, 1.0f, false },
 		Enemy{ "boneman_warrior", "Boneman Warrior", { "Skyrim Immersive Creatures Special Edition.esp", 0x5D7B53, "_00DLC1SoulCairnBonemanVarMeleeSummon" }, false, 999, 0, false, "auto", true, 0, false, 0, 1.2f, 1.0f, false },

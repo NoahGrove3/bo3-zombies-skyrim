@@ -590,6 +590,10 @@ namespace coa
 						logger::info("dev: sound {}", id);
 					}
 				}
+			} else if (cmd == "foeshow") {   // foeshow <row>: one raised before you, held still, its race, health, weapons, spells and attacks logged (foe:)
+				std::string id;
+				in >> id;
+				Director::DevFoeShow(id);
 			} else if (cmd == "spawnat" && player) {
 				// spawnat <row> <x> <y> <z> [yaw deg]: raise that undead at a point (art captures)
 				std::string  id;

@@ -324,6 +324,18 @@ namespace coa
 			}
 			static inline REL::Relocation<decltype(thunk)> func;
 		};
+		// (Noah, Dec 5: "the stronger draugr have a move that knocks me on the ground over and over - find out which enemy is doing that, as
+		// well as the enemy that's making the wind blasts") the last blow and the last spell effect that reached you from the night's
+		// dead, so a knockdown can name them (log: "knockdown:", "hit you:", "effect on you:")
+		struct LastOnYou { std::string what; std::chrono::steady_clock::time_point at{}; };
+		LastOnYou g_lastHitOnYou, g_lastEffectOnYou;
+		std::string FormLabel(RE::TESForm* a_f)
+		{
+			if (!a_f) return "nothing";
+			auto* file = a_f->GetFile(0);
+			const char* name = a_f->GetName();
+			return fmt::format("{} [{:08X} {} {}]", name && *name ? name : "(no name)", a_f->GetFormID(), RE::FormTypeToString(a_f->GetFormType()), file ? file->GetFilename() : "?");
+		}
 		std::chrono::steady_clock::time_point g_playerTicked{};
 		// (Noah: "it needs to be a blood moon") the moons coloured right after the sky's own update of them, so its colour is
 		// the last word each frame (Director::TintMoons)
@@ -359,6 +371,23 @@ namespace coa
 				T("game");
 				g_playerTicked = std::chrono::steady_clock::now();
 				func(a_this, a_delta);
+				{   // (Noah, Dec 5) you knocked off your feet: what last struck you, what last hit you with a spell, who's close
+					static bool down = false;
+					const bool now = a_this && (a_this->IsInRagdollState() || a_this->AsActorState()->GetKnockState() != RE::KNOCK_STATE_ENUM::kNormal);
+					if (now && !down) {
+						const auto t = std::chrono::steady_clock::now();
+						auto ago = [&](const LastOnYou& l) { return l.what.empty() ? std::string("none") : fmt::format("{} ({:.1f} s before)", l.what, std::chrono::duration<float>(t - l.at).count()); };
+						std::string nearBy;
+						if (auto* pl = RE::ProcessLists::GetSingleton()) {
+							for (auto& h : pl->highActorHandles) {
+								auto a = h.get();
+								if (a && !a->IsDead() && a.get() != a_this && a->GetPosition().GetDistance(a_this->GetPosition()) < 600.0f) nearBy += fmt::format("{} {:.0f}, ", a->GetName(), a->GetPosition().GetDistance(a_this->GetPosition()));
+							}
+						}
+						logger::info("knockdown: you are knocked down - last blow: {} | last spell on you: {} | close by: {}", ago(g_lastHitOnYou), ago(g_lastEffectOnYou), nearBy.empty() ? "nobody" : nearBy);
+					}
+					down = now;
+				}
 				Ours(a_this, a_delta, T);
 			}
 			// everything of ours each frame, after the game's own update of you
@@ -1124,6 +1153,16 @@ namespace coa
 							a_event->projectile != 0, player->GetPosition());
 					}
 				}
+				// (Noah, Dec 5: the knockdowns) a blow on you from one of the night's dead: who, with what, how
+				if (a_event && player && a_event->target.get() == player && a_event->cause && a_event->cause.get() != player) {
+					auto* src = a_event->source ? RE::TESForm::LookupByID(a_event->source) : nullptr;
+					auto* proj = a_event->projectile ? RE::TESForm::LookupByID(a_event->projectile) : nullptr;
+					std::string ench;
+					if (auto* w = src ? src->As<RE::TESObjectWEAP>() : nullptr; w && w->formEnchanting) ench = " enchanted " + FormLabel(w->formEnchanting);
+					g_lastHitOnYou = { fmt::format("{} with {}{}{}{}", a_event->cause->GetName(), FormLabel(src), ench, proj ? " projectile " + FormLabel(proj) : std::string(),
+						a_event->flags.any(RE::TESHitEvent::Flag::kPowerAttack) ? " (power attack)" : ""), std::chrono::steady_clock::now() };
+					if (static int said = 0; said++ < 400) logger::info("hit you: {}", g_lastHitOnYou.what);
+				}
 				// (Tiny Terrors) a shrunk one falls to a single blow of yours, your summons' or your party's
 				if (a_event && a_event->target && a_event->cause) {
 					if (auto* t = a_event->target->As<RE::Actor>(); t && t != player) {
@@ -1380,6 +1419,12 @@ namespace coa
 			RE::BSEventNotifyControl ProcessEvent(const RE::TESMagicEffectApplyEvent* a_event, RE::BSTEventSource<RE::TESMagicEffectApplyEvent>*) override
 			{
 				if (a_event && a_event->target.get() == RE::PlayerCharacter::GetSingleton()) {
+					// (Noah, Dec 5: the knockdowns and the wind blasts) a spell effect on you from someone else: whose, which
+					if (auto* c = a_event->caster.get(); c && c != RE::PlayerCharacter::GetSingleton()) {
+						auto* mgef = RE::TESForm::LookupByID<RE::EffectSetting>(a_event->magicEffect);
+						g_lastEffectOnYou = { fmt::format("{} cast {} (archetype {})", c->GetName(), FormLabel(mgef), mgef ? static_cast<int>(mgef->GetArchetype()) : -1), std::chrono::steady_clock::now() };
+						if (static int said = 0; said++ < 400) logger::info("effect on you: {}", g_lastEffectOnYou.what);
+					}
 					Perks::OnEffect(a_event->magicEffect);
 				} else if (a_event && a_event->caster.get() == RE::PlayerCharacter::GetSingleton() && a_event->target) {
 					if (const int ci = Arcana::IndexOfEffect(a_event->magicEffect); ci >= 0) {

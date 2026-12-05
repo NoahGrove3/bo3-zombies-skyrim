@@ -262,6 +262,7 @@ namespace coa
 		void             DevSpawn(std::string_view a_row, int a_count);  // DevTools: raise that undead in front of you
 		void             DevCalm(bool a_on);  // DevTools (filming): no undead rise while on, those up now put away; the night goes on
 		void             DevSpawnAt(std::string_view a_row, const RE::NiPoint3& a_at, float a_yawDeg);  // DevTools: ...at a point, facing yaw
+		void             DevFoeShow(std::string_view a_row);  // (Dec 5) foeshow <row>: one raised before you, held still, everything about it logged (foe:)
 		void             DevShowUndead(bool a_show);  // DevTools: hide/show every undead we raised (clean plates for art captures)
 		void             EndNight();
 		void             SkipToDawn(const char* a_banner, bool a_lapse = true);  // first light: a sunrise time-lapse (a_lapse false: the clock jumps)  // the clock jumps to first light (the night counts as survived)

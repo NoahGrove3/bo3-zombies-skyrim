@@ -311,7 +311,7 @@
    "recordType": "NPC_",
    "minRound": 1,
    "weight": 2,
-   "specialRound": false,
+   "specialRound": true,
    "headNode": "auto",
    "forceCombat": true,
    "bossEvery": 0,
@@ -321,7 +321,7 @@
    "healthMult": 0.7,
    "speedMult": 1.0,
    "rig": false,
-   "removed": true
+   "note": "(Noah, Dec 5: \"the hound nights should be the undead hound enemy\" - Death Hounds, hound nights only, every 5th night from night 5)"
   },
   {
    "id": "death_hound2",
@@ -332,7 +332,7 @@
    "recordType": "NPC_",
    "minRound": 3,
    "weight": 1,
-   "specialRound": false,
+   "specialRound": true,
    "headNode": "auto",
    "forceCombat": true,
    "bossEvery": 0,
@@ -341,7 +341,8 @@
    "kind": "zombie",
    "healthMult": 0.95,
    "speedMult": 1.08,
-   "rig": false
+   "rig": false,
+   "note": "(Noah, Dec 5: \"the hound nights should be the undead hound enemy\" - Death Hounds, hound nights only, every 5th night from night 5)"
   },
   {
    "id": "boneman",
