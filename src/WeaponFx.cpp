@@ -168,6 +168,14 @@ namespace coa::WeaponFx
 		void TrailTick(int a_hand, const RE::TESForm* a_held, RE::NiAVObject* a_art, float a_dt, int a_tier)
 		{
 			auto& T = g_trail[a_hand];
+			// (Noah, Dec 5: "I want to remove the blade swing trails and just use the Skyrim ones") ours taken down - Precision's
+			// own trail follows every swing
+			if (constexpr bool kOurTrails = false; !kOurTrails) {
+				T.h.clear();
+				T.Detach();
+				(void)a_held, (void)a_art, (void)a_dt, (void)a_tier;
+				return;
+			}
 			const auto* w = a_held ? a_held->As<RE::TESObjectWEAP>() : nullptr;
 			const Kind K = KindOf(w);
 			auto* wb = a_art ? a_art->GetObjectByName("WT_Base") : nullptr;

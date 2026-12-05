@@ -1549,7 +1549,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				}
 			}
 
-			SwingTrail(dl, size);   // (Noah, Nov 28: weapon trails)
+			// (Noah, Dec 5: "I want to remove the blade swing trails and just use the Skyrim ones") ours gone - Precision draws its own
 			if (s.compassOn && !s.perkMenu && s.bossName.empty()) {  // (a boss's bar takes the top of the screen while it lives)
 				if (Hud::kTally) TallyCompass(dl, s, size);
 				else if (!Hud::kEdgeHud) DrawCompass(dl, s, size, k, now);

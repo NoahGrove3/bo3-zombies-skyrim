@@ -1483,6 +1483,13 @@ namespace coa
 		void PressKey(RE::INPUT_DEVICE a_device, std::uint32_t a_id, float a_hold);  // through Skyrim's input queue, as if pressed
 	}
 
+	// (Noah, Dec 5) no grass in our own objects: the Echo Altars, their Echo Stones and the Tablets' plinths (src/GrassGuard.cpp)
+	namespace GrassGuard
+	{
+		void        Install();
+		std::string Report();
+	}
+
 	namespace Events
 	{
 		void InstallMenuWatch();

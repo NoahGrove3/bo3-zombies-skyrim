@@ -433,6 +433,8 @@ namespace coa
 				float f = 24, u = 9, sd = 7.5f;
 				in >> f >> u >> sd;
 				Classes::SetEyeFlames(f, u, sd);
+			} else if (cmd == "grass") {   // grass: what the grass guard has done
+				logger::info("dev: {}", GrassGuard::Report());
 			} else if (cmd == "qrtest") {   // qrtest: the Quick Revive Draught held, then a fall (its down, its revive, up)
 				Save::SetPerkStacks(gen::kPerk_quickrevive, 1);
 				if (player) {
@@ -516,12 +518,13 @@ namespace coa
 				const RE::BSFixedString ev(RE::ControlMap::GetSingleton()->GetUserEventName(id, RE::INPUT_DEVICE::kKeyboard, RE::UserEvents::INPUT_CONTEXT_ID::kGameplay));
 				g_pendingKeys.push_back({ RE::INPUT_DEVICE::kKeyboard, id, ev, 0, secs });
 				logger::info("dev: keyhold {} ({}) {:.1f} s", id, ev.c_str(), secs);
-			} else if (cmd == "key" || cmd == "mouse") {
-				// key <dik> [menu]: press and release a key inside Skyrim's own input queue (no window focus needed)
+			} else if (cmd == "key" || cmd == "mouse" || cmd == "pad") {
+				// key <dik> [menu]: press and release a key inside Skyrim's own input queue (no window focus needed); pad <button> [menu]:
+				// a controller button (1 up, 2 down, 4 left, 8 right, 4096 A, 8192 B, 256 LB, 512 RB, 16 Start, 32 Back)
 				std::uint32_t id = 0;
 				std::string   ctx, name;
 				in >> id >> ctx >> name;
-				const auto device = cmd == "key" ? RE::INPUT_DEVICE::kKeyboard : RE::INPUT_DEVICE::kMouse;
+				const auto device = cmd == "key" ? RE::INPUT_DEVICE::kKeyboard : cmd == "pad" ? RE::INPUT_DEVICE::kGamepad : RE::INPUT_DEVICE::kMouse;
 				const auto context = ctx == "menu" ? RE::UserEvents::INPUT_CONTEXT_ID::kMenuMode : RE::UserEvents::INPUT_CONTEXT_ID::kGameplay;
 				const RE::BSFixedString ev(!name.empty() ? std::string_view(name) : RE::ControlMap::GetSingleton()->GetUserEventName(id, device, context));
 				g_pendingKeys.push_back({ device, id, ev, 0 });

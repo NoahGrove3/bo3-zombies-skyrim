@@ -37,7 +37,7 @@ WORK = ROOT / 'build' / 'trialfx'
 GT = 'CurseOfAlduin\\trial\\'
 TOOLS = pathlib.Path('/home/claude/tools')
 RADII = (1400, 750, 650)   # (gen kCurseLight, kCurseWhisperRadius, kCurseEchoRadius)
-SEGS = 48
+SEGS = 96   # (Dec 5: twice as many, shorter arcs - each lies on its own patch of ground)
 
 
 def save(rgba, name):
@@ -297,74 +297,52 @@ RING_DIM = 0.5   # (Dec 4 night, Noah: "make the ring of light around the altar 
 
 
 def ring(R):
+    """(Noah, Dec 5: "The echo alter trial visual for the rings cut into the floor and are elevated in some areas above grass breaking the
+    circle. Make the trial area visual a soft blue light ring that doesn't phase through objects and looks fantastic") a soft blue band of
+    light and nothing else - no runes, no curtain, no carved disc - in 96 short arcs, each set down on what lies under it and tilted to
+    its slope by src/Curse.cpp, so the ring lies along the ground unbroken. Unlit ("D"): a faint thread; lit ("L"): the thread bright, a
+    wide soft spill of its light round it and a low haze of light rising a hand off the ground."""
     J = Job(MESH / f'ring_{R}.nif')
-    rng = np.random.default_rng(R)
-    Wb = 22.0 + R * 0.012          # the band's width
-    Hc = 48.0 + R * 0.025          # the curtain's height
-    G = Wb * 0.62                  # a rune's half-size
+    Wb = 16.0 + R * 0.008          # the band's width
     da = 2 * math.pi / SEGS
-    k = 6                          # (steps along each arc)
+    k = 3                          # (steps along each arc)
     for i in range(SEGS):
         a0 = i * da; ac = a0 + da / 2
         cx, cy = math.cos(ac) * R, math.sin(ac) * R
         S = f'S{i:02d}'
         J.node(S, 'FX', cx, cy, 0.0)
         J.node(S + 'D', S); J.node(S + 'L', S)
-        # the arc's points, in the node's own space (its centre at the node)
         pts = []
         for j in range(k + 1):
             a = a0 + da * j / k
             pts.append((math.cos(a), math.sin(a), a))
         def band(width, z, vrep):
             V, T = [], []
-            for j, (c, s, a) in enumerate(pts):
+            for j, (c, s_, a) in enumerate(pts):
                 vv = (i * k + j) / (SEGS * k) * vrep
                 for side, uu in ((-1, 0.0), (1, 1.0)):
                     rr = R + side * width / 2
-                    V.append((c * rr - cx, s * rr - cy, z, uu, vv, 1.0))
+                    V.append((c * rr - cx, s_ * rr - cy, z, uu, vv, 1.0))
             for j in range(k):
                 q = j * 2
                 T += [(q, q + 1, q + 3), (q, q + 3, q + 2)]
             return V, T
-        V, T = band(Wb, 1.5, 6.0)
-        J.shape(f'{S}_db', 'band', 'altar', 0.45, V, T, parent=S + 'D', clamp=1, vscroll=14)
-        J.shape(f'{S}_lb', 'band', 'altar', 1.5, V, T, parent=S + 'L', clamp=1, vscroll=9)
-        V2, T2 = band(Wb * 2.6, 1.2, 4.0)
-        J.shape(f'{S}_lh', 'band', 'altar', 0.5, V2, T2, parent=S + 'L', clamp=1, vscroll=17)   # (the wide spill of its light on the ground)
-        # the rune: flat on the band, upright toward the altar's outside
-        g = int(rng.integers(32)); gr, gc = divmod(g, 8)
-        u0, u1, v0, v1 = gc / 8, (gc + 1) / 8, gr / 4, (gr + 1) / 4
-        tx, ty = -math.sin(ac), math.cos(ac)      # (along the ring)
-        ox, oy = math.cos(ac), math.sin(ac)       # (out from the altar)
-        quad = []
-        for (sa, sb, uu, vv) in ((-1, -1, u0, v1), (1, -1, u1, v1), (1, 1, u1, v0), (-1, 1, u0, v0)):
-            quad.append((tx * sa * G + ox * sb * G, ty * sa * G + oy * sb * G, 2.0, uu, vv, 1.0))
-        J.shape(f'{S}_dr', 'runes', 'altar', 0.55, quad, [(0, 1, 2), (0, 2, 3)], parent=S + 'D', clamp=0)
-        J.shape(f'{S}_lr', 'runes', 'altar', 2.4, quad, [(0, 1, 2), (0, 2, 3)], parent=S + 'L', clamp=0, pulse=f'{2.0 + rng.random():.2f},0.8,1.25')
-        # the curtain: a low wall of light standing on the ring, fading up
+        V, T = band(Wb, 1.0, 6.0)
+        J.shape(f'{S}_db', 'band', 'altar', 0.35, V, T, parent=S + 'D', clamp=1, vscroll=10)
+        J.shape(f'{S}_lb', 'band', 'altar', 1.25, V, T, parent=S + 'L', clamp=1, vscroll=7)
+        V2, T2 = band(Wb * 4.0, 0.6, 3.0)
+        J.shape(f'{S}_lh', 'band', 'altar', 0.38, V2, T2, parent=S + 'L', clamp=1, vscroll=12)   # (the wide soft spill on the ground)
+        # a low haze of light standing on the ring, a hand high, fading up
         V, T = [], []
-        for j, (c, s, a) in enumerate(pts):
-            uu = (i * k + j) / (SEGS * k) * (2 * math.pi * R / 260.0)
-            for z, vv, al in ((0.0, 0.0, 1.0), (Hc * 0.45, 0.45, 0.55), (Hc, 1.0, 0.0)):
-                V.append((c * R - cx, s * R - cy, z, uu, vv, al))
+        Hc = 14.0 + R * 0.004
+        for j, (c, s_, a) in enumerate(pts):
+            uu = (i * k + j) / (SEGS * k) * (2 * math.pi * R / 300.0)
+            for z, vv, al in ((0.0, 0.0, 1.0), (Hc, 1.0, 0.0)):
+                V.append((c * R - cx, s_ * R - cy, z, uu, vv, al))
         for j in range(k):
-            q = j * 3
-            for r_ in range(2):
-                T += [(q + r_, q + r_ + 3, q + r_ + 4), (q + r_, q + r_ + 4, q + r_ + 1)]
-        J.shape(f'{S}_lc', 'curtain', 'altar', 0.9, V, T, parent=S + 'L', vscroll=3.5)
-        J.shape(f'{S}_dc', 'curtain', 'altar', 0.12, V, T, parent=S + 'D', vscroll=5.0)
-        # a mote lifting off it (lit)
-        if i % 2 == 0:
-            J.card(f'{S}_lm', 'glow', 'altar', 1.4, 3.0 + R * 0.002, (0.0, 0.0, Hc * rng.uniform(0.25, 0.8)), parent=S + 'L',
-                   pulse=f'{1.2 + rng.random() * 1.6:.2f},0.0,1.0')
-    # (Dec 3) the carved runes across the whole circle, just over the ground: DISC turns (src/Curse.cpp)
-    J.node('DISC', 'FX', 0.0, 0.0, 0.0)
-    q = R * 1.0
-    J.shape('disc', 'disc', 'altar', 1.1, [(-q, -q, 2.5, 0, 1, 1), (q, -q, 2.5, 1, 1, 1), (q, q, 2.5, 1, 0, 1), (-q, q, 2.5, 0, 0, 1)],
-            [(0, 1, 2), (0, 2, 3)], parent='DISC', clamp=0)
-    # (every part of it - band, runes, curtain, motes, the turning disc - at half its light: added on top, so half as opaque too)
-    import re as _re
-    J.rows = [_re.sub(r' scale=([0-9.]+)', lambda m: f' scale={float(m.group(1)) * RING_DIM:.3f}', r) if r.startswith('shape ') else r for r in J.rows]
+            q = j * 2
+            T += [(q, q + 2, q + 3), (q, q + 3, q + 1)]
+        J.shape(f'{S}_lc', 'curtain', 'altar', 0.35, V, T, parent=S + 'L', vscroll=2.5)
     J.write(f'ring_{R}')
 
 

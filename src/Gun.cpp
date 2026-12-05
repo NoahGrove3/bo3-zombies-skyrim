@@ -2177,7 +2177,12 @@ namespace coa
 		// 15 meters ... animated circulating and showing light beams, visually lighting up my surroundings") the Light Orb:
 		// its model (tools/lightorb.py) hung in the scene a little over your head, drifting round in a slow circle and bobbing,
 		// and the lantern's real light (shadow-casting, 15 m) carried inside it
-		struct LightOrb { Spellcraft::Fx fx; RE::NiPointer<RE::NiLight> light; bool want = false; float t = 0; RE::NiPoint3 at; bool placed = false; float lightFade = 0; };
+		// (Noah, Dec 5: the cloak "should look like fire embers around the player that move based on the direction the player moves like a
+		// soft attach") each of the cloak's sparks flown on its own in the world (tools/dragoncloak.py: e00_bb .. e47_bb)
+		constexpr int kCloakEmbers = 48;
+		struct CloakEmber { RE::NiPoint3 at, vel; float age = 0, life = 0, size = 0, flick = 0; RE::NiAVObject* node = nullptr; };
+		struct LightOrb { Spellcraft::Fx fx; RE::NiPointer<RE::NiLight> light; bool want = false; float t = 0; RE::NiPoint3 at; bool placed = false; float lightFade = 0;
+			std::array<CloakEmber, kCloakEmbers> em{}; RE::NiAVObject* emFor = nullptr; RE::NiPoint3 last{}; bool emSet = false; };
 		LightOrb g_orb;
 		void OrbDown()
 		{
@@ -2712,12 +2717,56 @@ namespace coa
 			if (auto* body = root->AsNode()) g_orb.fx.Attach(body);
 			g_orb.t += a_delta;
 			const float t = g_orb.t;
-			// (the cloak stands round you from your feet, turning slowly so its embers never sit still; it keeps up with you at once)
+			// the sparks: each born round you (feet to head), rising and drifting a little round you, growing in and fading out over its
+			// life; they keep only some of your own movement, so they stream back behind you as you go and gather round you when you stop
 			g_orb.at = p->GetPosition();
 			g_orb.placed = true;
-			RE::NiMatrix3 turn;
-			turn.SetEulerAnglesXYZ(0.0f, 0.0f, t * 0.25f);
-			g_orb.fx.Place(g_orb.at, turn, 1.0f);
+			g_orb.fx.Place(g_orb.at, RE::NiMatrix3{}, 1.0f);
+			{
+				auto* fo = g_orb.fx.obj.get();
+				if (g_orb.emFor != fo) {
+					g_orb.emFor = fo, g_orb.emSet = false;
+					for (int i = 0; i < kCloakEmbers; ++i) g_orb.em[i].node = fo ? fo->GetObjectByName(fmt::format("e{:02d}_bb", i)) : nullptr;
+				}
+				const auto here = g_orb.at;
+				RE::NiPoint3 moved = here - g_orb.last;
+				const bool jump = !g_orb.emSet || moved.Length() > 400.0f;
+				g_orb.last = here;
+				if (jump) moved = {};
+				auto rnd = [] { return static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX); };
+				auto born = [&](CloakEmber& e, bool a_anyAge) {
+					const float a = rnd() * 2.0f * RE::NI_PI, r = 16.0f + 26.0f * std::sqrt(rnd());
+					e.at = here + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 6.0f + rnd() * 120.0f };
+					// (rising, and a slow turn round you)
+					const float sw = (rnd() - 0.5f) * 30.0f;
+					e.vel = RE::NiPoint3{ -std::sin(a) * sw + (rnd() - 0.5f) * 8.0f, std::cos(a) * sw + (rnd() - 0.5f) * 8.0f, 22.0f + rnd() * 26.0f };
+					e.life = 1.3f + rnd() * 1.6f;
+					e.age = a_anyAge ? rnd() * e.life : 0.0f;
+					e.size = 2.4f + rnd() * 2.6f;
+					e.flick = rnd() * 6.28f;
+				};
+				for (auto& e : g_orb.em) {
+					if (jump || e.age >= e.life) born(e, jump);
+					e.age += a_delta;
+					// (a soft hold: 55% of your own step kept, the rest left behind - a trail as you run, never left far behind)
+					e.at += moved * 0.55f + e.vel * a_delta;
+					e.vel.z += 6.0f * a_delta;
+					RE::NiPoint3 off = e.at - here;
+					const float flat = std::hypot(off.x, off.y);
+					if (flat > 150.0f) e.at.x = here.x + off.x / flat * 150.0f, e.at.y = here.y + off.y / flat * 150.0f, off = e.at - here;
+					if (auto* n = e.node) {
+						const float k = std::clamp(e.age / std::max(0.01f, e.life), 0.0f, 1.0f);
+						const float glow = std::pow(std::sin(RE::NI_PI * k), 0.7f) * (0.8f + 0.2f * std::sin(t * 11.0f + e.flick));
+						n->local.translate = off;
+						n->local.scale = std::max(0.001f, e.size * glow);
+					}
+				}
+				g_orb.emSet = true;
+				if (fo) {
+					RE::NiUpdateData u;
+					fo->Update(u);
+				}
+			}
 			// (Noah: the game crashed twice a few seconds after loading into Dragonsreach - the light had been moved onto a node of
 			// our own hung on the scene's root) the light rides your body's own root, as the belt lantern's did for weeks without
 			// trouble, a little over your head in the body's frame; hung again when the game takes it down or the body is rebuilt

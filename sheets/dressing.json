@@ -1,6 +1,6 @@
 {
   "sheet": "dressing",
-  "about": "Extra pieces placed around each town object. for = a kind (perk|box|wallbuy) or one object (objects:<id>). '$potion' = that perk's bottle model, '$perk' = that perk's colour. Offsets in the object's frame (y = forward), Skyrim units. freed: only once the city's curse is lifted (the shrine then burns gold, a beam over it). The freed altar (its night's waves all slain) raises its Echo Stone (behind it), a circle of the Tongues' runes turning in the air over it, and its heart stone turns to blue light. held: only while the city is still cursed. (Dec 5: the altar's platform is its own piece - 'platform' - the altar itself only the unseen solid round its heart stone, so its prompt shows on the stone alone; the platform raised 40 out of the grass, everything on it with it.)",
+  "about": "Extra pieces placed around each town object. for = a kind (perk|box|wallbuy) or one object (objects:<id>). '$potion' = that perk's bottle model, '$perk' = that perk's colour. Offsets in the object's frame (y = forward), Skyrim units. freed: only once the city's curse is lifted (the shrine then burns gold, a beam over it). The freed altar (its night's waves all slain) raises its Echo Stone (behind it), a circle of the Tongues' runes turning in the air over it, and its heart stone turns to blue light. held: only while the city is still cursed. (Dec 5: the altar's platform is its own piece - 'platform' - the altar itself only the unseen solid round its heart stone, so its prompt shows on the stone alone; the platform sits on the ground as before (raised 40 for a day, Dec 5, then lowered back: Noah disliked the stretched skirt); grass is kept out of it by our grass guard instead.)",
   "columns": [
     "id",
     "for",
@@ -59,7 +59,7 @@
       "radius": 0,
       "x": 0,
       "y": 0,
-      "z": 215.0,
+      "z": 175,
       "scale": 1.0,
       "spin": 8,
       "verify": [
@@ -77,7 +77,7 @@
       "radius": 0,
       "x": 0,
       "y": 0,
-      "z": 215.0,
+      "z": 175,
       "scale": 1.0,
       "spin": 8,
       "verify": [
@@ -95,7 +95,7 @@
       "radius": 0,
       "x": 0,
       "y": 0,
-      "z": 40.0,
+      "z": 0,
       "scale": 1.0,
       "spin": 0,
       "verify": [
@@ -113,7 +113,7 @@
       "radius": 0,
       "x": 194,
       "y": 0,
-      "z": 244.6,
+      "z": 204.6,
       "scale": 1.0,
       "spin": 6,
       "verify": [
@@ -131,7 +131,7 @@
       "radius": 0,
       "x": 96.5,
       "y": -168,
-      "z": 271.6,
+      "z": 231.6,
       "scale": 1.0,
       "spin": 7,
       "verify": [
@@ -149,7 +149,7 @@
       "radius": 0,
       "x": -96.6,
       "y": -167.5,
-      "z": 322.0,
+      "z": 282.0,
       "scale": 1.0,
       "spin": 8,
       "verify": [
@@ -167,7 +167,7 @@
       "radius": 0,
       "x": -193.4,
       "y": 0,
-      "z": 271.6,
+      "z": 231.6,
       "scale": 1.0,
       "spin": 9,
       "verify": [
@@ -185,7 +185,7 @@
       "radius": 0,
       "x": -96.6,
       "y": 167.5,
-      "z": 322.0,
+      "z": 282.0,
       "scale": 1.0,
       "spin": 10,
       "verify": [
@@ -203,7 +203,7 @@
       "radius": 0,
       "x": 97.6,
       "y": 168,
-      "z": 322.0,
+      "z": 282.0,
       "scale": 1.0,
       "spin": 11,
       "verify": [
@@ -221,7 +221,7 @@
       "radius": 420,
       "x": 0,
       "y": 0,
-      "z": 300.0,
+      "z": 260,
       "scale": 1,
       "spin": 0,
       "verify": [
@@ -239,7 +239,7 @@
       "radius": 0,
       "x": 0,
       "y": 0,
-      "z": 290,
+      "z": 250,
       "scale": 0.18,
       "spin": 0,
       "verify": [
@@ -257,7 +257,7 @@
       "radius": 320,
       "x": 0,
       "y": 0,
-      "z": 310,
+      "z": 270,
       "scale": 1,
       "spin": 0,
       "verify": [
@@ -323,7 +323,7 @@
       "radius": 520,
       "x": 0,
       "y": 0,
-      "z": 300.0,
+      "z": 260,
       "scale": 1,
       "spin": 0,
       "freed": true,
@@ -341,7 +341,7 @@
       "radius": 0,
       "x": 0,
       "y": 0,
-      "z": 190.0,
+      "z": 150,
       "scale": 0.4,
       "spin": 0,
       "freed": true,
@@ -375,7 +375,7 @@
       "radius": 300,
       "x": 0,
       "y": 0,
-      "z": 300.0,
+      "z": 260,
       "scale": 1,
       "spin": 0,
       "freed": true,
@@ -391,7 +391,7 @@
       "radius": 0,
       "x": 0,
       "y": 0,
-      "z": 370.0,
+      "z": 330,
       "scale": 1.0,
       "spin": 8,
       "verify": [],

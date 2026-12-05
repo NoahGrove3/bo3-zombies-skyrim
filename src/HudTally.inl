@@ -347,7 +347,7 @@ void TallyQuests(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_top)
 // ---- (Noah, Nov 28: "Skyrim's combat but improved and flashy" - his pick: weapon trails) a streak of light behind every swing,
 // in the colour of the look your weapon wears: the blade's line from its middle to its point, kept for 0.16 s and drawn on the
 // screen as a ribbon fading behind it, brighter along the point's edge
-void SwingTrail(ImDrawList* dl, ImVec2 size)
+[[maybe_unused]] void SwingTrail(ImDrawList* dl, ImVec2 size)
 {
 	struct Smp { RE::NiPoint3 a, b; double t; };
 	static std::deque<Smp> trail;

@@ -211,7 +211,7 @@ namespace coa
 		// (Noah, Dec 5: grass grew up through the altar's floor - "raise the altars ... no floating alters") the platform stands
 		// this much higher over the altar's own place than before, on a stone skirt into the ground (tools/echoaltar.py RAISE); the
 		// pieces on it rise with it (the dressing sheet)
-		constexpr float kAltarRaise = 40.0f;
+		constexpr float kAltarRaise = 0.0f;  // (40 for a day, Dec 5; lowered back)
 		// (Noah: the prompt only on the altar itself) standing on its platform: within its round floor, at its height
 		bool OnAltarBase(RE::TESObjectREFR* a_altar)
 		{
@@ -2019,7 +2019,10 @@ namespace coa
 					if (talkHere) tabs.push_back(kSecTalk);
 					if (!whispers.empty()) tabs.push_back(kSecWhispers);
 					if (std::find(tabs.begin(), tabs.end(), g_open) == tabs.end()) g_open = tabs.front();
-					if (side && g_focus != kRowPerk) tabSide = side;   // (left / right: the tabs, but on the brews they pick one)
+					// (Noah, Dec 5: "I should be able to fully navigate it with the dpad ... left and right move the tabs but on the brews
+					// tab left and right move the perk selection instead of up and down") left / right are always the tabs; up / down the rows,
+					// on the Brews tab one brew at a time
+					if (side) tabSide = side;
 					if (tabSide) {
 						const auto ti = std::find(tabs.begin(), tabs.end(), g_open) - tabs.begin();
 						g_open = tabs[(ti + tabSide + static_cast<int>(tabs.size())) % static_cast<int>(tabs.size())];
@@ -2061,9 +2064,13 @@ namespace coa
 				}
 				auto at = std::find(rows.begin(), rows.end(), g_focus);
 				int  i = at == rows.end() ? 0 : static_cast<int>(at - rows.begin());
-				if (nav) {
+				if (nav && Hud::kTally && g_focus == kRowPerk && n > 0 && g_sel + nav >= 0 && g_sel + nav < n) {
+					g_sel += nav;   // (the Brews: down and up through the brews, one at a time, before leaving their row)
+					PlayUi(UiSnd::kMove, 0.7f);
+				} else if (nav) {
 					i = (i + nav + static_cast<int>(rows.size())) % static_cast<int>(rows.size());
 					g_focus = rows[i];
+					if (g_focus == kRowPerk && n > 0) g_sel = nav > 0 ? 0 : n - 1;
 					if (g_focus >= kRowTrial && g_focus < kRowTrial + 5) g_trialSel = g_focus - kRowTrial;
 					PlayUi(UiSnd::kMove, 0.7f);  // (a soft stone tick)
 				} else if (side && g_focus >= kSecKit && g_focus <= kSecTalk) {

@@ -580,30 +580,6 @@ namespace coa
 		// to be glowing or illuminated should look like real light, not a circle in a color") the ring is light lying in the world now,
 		// not lines over the screen: tools/trialfx.py's ring, 48 arcs each set down on the ground under it, lit round as the trial fills
 		struct WorldRing { RE::ObjectRefHandle ref; int R = 0; RE::NiPoint3 c{}; int lit = -1; bool painted = false, told = false; float groundT = 0, shown = 0, lead = -1, spin = 0; std::unordered_map<RE::BSEffectShaderProperty*, float> base; } g_wring;
-		// (Noah, 2026-11-24: "make it fill in smooth, much smoother so it's not choppy") the arc being lit fades up by how far into
-		// it the trial is: each of its shapes given a material of its own once, and its brightness scaled
-		void FadeArc(RE::NiAVObject* a_arc, float a_k)
-		{
-			if (!a_arc) return;
-			RE::BSVisit::TraverseScenegraphGeometries(a_arc, [&](RE::BSGeometry* g) {
-				auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
-				auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
-				if (!m) return RE::BSVisit::BSVisitControl::kContinue;
-				auto it = g_wring.base.find(ep);
-				if (it == g_wring.base.end()) {
-					if (auto* nm = static_cast<RE::BSEffectShaderMaterial*>(m->Create())) {
-						nm->CopyMembers(m);
-						ep->SetMaterial(nm, true);
-						nm->~BSEffectShaderMaterial();
-						RE::free(nm);
-					}
-					m = static_cast<RE::BSEffectShaderMaterial*>(ep->material);
-					it = g_wring.base.emplace(ep, m ? m->baseColorScale : 1.0f).first;
-				}
-				if (m) m->baseColorScale = it->second * std::clamp(a_k, 0.0f, 1.0f);
-				return RE::BSVisit::BSVisitControl::kContinue;
-			});
-		}
 		// (Noah, 2026-11-24: "the souls that come from the enemies for killing trials should be light blue wisps that go into the echo
 		// altar's center stone, not a magic effect or a little burst") each of the restless put down sends its soul up out of the body
 		// and across to the altar's centre stone on a soft arc - a pale blue wisp with a fading tail - where the stone takes it with a
@@ -669,59 +645,69 @@ namespace coa
 			if (!W.told) {   // (what the game made of it, once: where it stands, how far it reaches, whether it is drawn)
 				W.told = true;
 				int arcs = 0;
-				for (int i = 0; i < 48; ++i) arcs += o->GetObjectByName(fmt::format("S{:02d}", i)) ? 1 : 0;
+				for (int i = 0; i < 96; ++i) arcs += o->GetObjectByName(fmt::format("S{:02d}", i)) ? 1 : 0;
 				logger::info("curse: the ring ({}) at ({:.0f},{:.0f},{:.0f}) scale {:.2f}: {} arcs, world bound r {:.0f} at ({:.0f},{:.0f},{:.0f}), culled {}, alpha-culled {}",
 					R, o->world.translate.x, o->world.translate.y, o->world.translate.z, sc, arcs, o->worldBound.radius,
 					o->worldBound.center.x, o->worldBound.center.y, o->worldBound.center.z, o->GetAppCulled(), r->IsDisabled());
 			}
-			// each arc set down on the ground under it (the ring follows the lie of the land, shrinking or not)
+			// (Noah, Dec 5: "the rings cut into the floor and are elevated in some areas above grass breaking the circle. Make the trial
+			// area visual a soft blue light ring that doesn't phase through objects") 96 short arcs, each set down on what lies under its
+			// middle - the ground, a path, a step - and tilted along the ring to the slope between its two ends, so it lies along the
+			// ground unbroken
+			constexpr int kSegs = 96;
+			auto groundAt = [&](const RE::NiPoint3& a_at) {
+				float land = W.c.z;
+				if (const auto top = Director::GroundAt({ a_at.x, a_at.y, W.c.z + 60.0f }, 200.0f); top && std::abs(*top - W.c.z) < 400.0f) land = *top;
+				else if (!RE::TES::GetSingleton()->GetLandHeight(a_at, land) || std::abs(land - W.c.z) > 400.0f) land = W.c.z;
+				return land;
+			};
 			if ((W.groundT -= a_delta) <= 0) {
 				W.groundT = 0.5f;
-				for (int i = 0; i < 48; ++i) {
+				const float da = 2.0f * RE::NI_PI / kSegs;
+				const float chord = 2.0f * g_ring.radius * std::sin(da * 0.5f);
+				for (int i = 0; i < kSegs; ++i) {
 					auto* n = o->GetObjectByName(fmt::format("S{:02d}", i));
 					if (!n) continue;
-					const float a = (i + 0.5f) * 2.0f * RE::NI_PI / 48.0f;
-					RE::NiPoint3 at = W.c + RE::NiPoint3{ std::cos(a) * g_ring.radius, std::sin(a) * g_ring.radius, 0.0f };
-					// (Noah, 2026-11-26: "the ring around the echo altar ... is invisible", and the Whisper's and Hold the Light's)
-					// on top of what's there - the altar's platform, a path, a porch - not the terrain buried under it
-					float land = W.c.z;
-					if (const auto top = Director::GroundAt({ at.x, at.y, W.c.z }, 150.0f); top && std::abs(*top - W.c.z) < 400.0f) land = *top;
-					else if (!RE::TES::GetSingleton()->GetLandHeight(at, land) || std::abs(land - W.c.z) > 400.0f) land = W.c.z;
-					n->local.translate = RE::NiPoint3{ std::cos(a) * R, std::sin(a) * R, (land - W.c.z + 3.0f) / sc };
+					const float a = (i + 0.5f) * da, a0 = i * da, a1 = a0 + da;
+					const auto on = [&](float x) { return W.c + RE::NiPoint3{ std::cos(x) * g_ring.radius, std::sin(x) * g_ring.radius, 0.0f }; };
+					const float z0 = groundAt(on(a0)), z1 = groundAt(on(a1)), zc = groundAt(on(a));
+					const float mid = std::max(zc, (z0 + z1) * 0.5f);   // (never sunk under its own middle)
+					n->local.translate = RE::NiPoint3{ std::cos(a) * R, std::sin(a) * R, (mid - W.c.z + 2.0f) / sc };
+					// tilted round its outward line by the slope along it (a turn about the radial axis lifts the arc's +tangent end)
+					const float th = std::atan2(z1 - z0, std::max(1.0f, chord));
+					const float ux = std::cos(a), uy = std::sin(a), c = std::cos(th), sn = std::sin(th), t1 = 1.0f - c;
+					RE::NiMatrix3 m;
+					m.entry[0][0] = c + ux * ux * t1, m.entry[0][1] = ux * uy * t1, m.entry[0][2] = uy * sn;
+					m.entry[1][0] = uy * ux * t1, m.entry[1][1] = c + uy * uy * t1, m.entry[1][2] = -ux * sn;
+					m.entry[2][0] = -uy * sn, m.entry[2][1] = ux * sn, m.entry[2][2] = c;
+					n->local.rotate = m;
 				}
 				W.lit = -1;   // (and the light set again below, with the update)
 			}
-			// the arcs the trial has reached burn; the rest glimmer. What is shown eases after the trial (no jumps), and the arc
-			// it is passing through fades up by how far into it it is - the light running round smoothly
+			// the arcs the trial has reached burn; the rest a faint thread. What is shown eases after the trial (no jumps), and the arc it
+			// is passing through grows in by how far into it it is (its light only scaled - the shader itself is never touched)
 			const float want = std::clamp(g_ring.frac, 0.0f, 1.0f);
 			W.shown += (want - W.shown) * std::min(1.0f, a_delta * 2.2f);
 			if (std::abs(want - W.shown) < 0.0005f) W.shown = want;
-			const float f = W.shown * 48.0f;
-			const int lit = std::clamp(static_cast<int>(f), 0, 48);
-			const int lead = lit < 48 ? lit : -1;
+			const float f = W.shown * static_cast<float>(kSegs);
+			const int lit = std::clamp(static_cast<int>(f), 0, kSegs);
+			const int lead = lit < kSegs ? lit : -1;
 			const float k = f - static_cast<float>(lit);
 			if (lit != W.lit || lead != static_cast<int>(W.lead)) {
 				W.lit = lit;
-				for (int i = 0; i < 48; ++i) {
-					auto* L = o->GetObjectByName(fmt::format("S{:02d}L", i));
-					if (L) {
+				for (int i = 0; i < kSegs; ++i) {
+					if (auto* L = o->GetObjectByName(fmt::format("S{:02d}L", i))) {
 						L->SetAppCulled(i > lit || (i == lit && lead < 0));
-						if (i < lit) FadeArc(L, 1.0f);
+						L->local.scale = 1.0f;
 					}
 					if (auto* D = o->GetObjectByName(fmt::format("S{:02d}D", i))) D->SetAppCulled(i < lit);
 				}
 				W.lead = static_cast<float>(lead);
+			}
+			if (lead >= 0) if (auto* L = o->GetObjectByName(fmt::format("S{:02d}L", lead))) L->local.scale = std::max(0.02f, k);
+			{
 				RE::NiUpdateData ud;
 				o->Update(ud);
-			}
-			if (lead >= 0) if (auto* L = o->GetObjectByName(fmt::format("S{:02d}L", lead))) FadeArc(L, k);
-			// (Noah, Dec 3 pick: the "Ember ring" for every trial - the workshop's preview) the carved runes across the circle turn
-			// slowly; Hold the Light's turn faster as it closes on the stone
-			if (auto* disc = o->GetObjectByName("DISC")) {
-				W.spin += a_delta * (0.25f + (R == 1400 ? 1.4f * std::clamp(g_ring.frac, 0.0f, 1.0f) : 0.0f));
-				disc->local.rotate.SetEulerAnglesXYZ(0.0f, 0.0f, W.spin);
-				RE::NiUpdateData ud;
-				disc->Update(ud);
 			}
 		}
 		void PublishRing(float a_delta)

@@ -27,8 +27,8 @@ LIFT = 36.0       # the platform's foot over the model's origin
 # alters") the platform raised RAISE over its foot, its foot pushed out FLARE into a sloping stone skirt down to the ground: the
 # floor stands clear of the grass and the altar still sits in the ground. Everything on the altar rises with it (its dressing
 # sheet's heights, src/Shops.cpp kAltarRaise).
-RAISE = 40.0
-FLARE = 55.0
+RAISE = 0.0  # (Dec 5 evening: Noah disliked it raised - stretched textures, caught on its lip, grass on the skirt: back on the
+FLARE = 0.0  #  ground, src/GrassGuard.cpp keeps the grass out of it instead)
 TEX = 'CurseOfAlduin\\shrine\\'
 
 
@@ -366,11 +366,11 @@ def main():
     # the platform and the columns (no stone): walkable, the columns solid
     col = [(194, 0, 222), (96.5, -168, 270), (-96.6, -167.5, 340), (-193.4, 0, 270), (-96.6, 167.5, 340), (97.6, 168, 340)]
     lines = [f'in {SRC / "altar/source/runestone_lp.fbx"}', f'out {mesh("shrine.nif")}', f'scale {S}', 'rotate 90 0 0', 'ground 1', f'offset 0 0 {LIFT}',
-             'skip stone', f'lift {LIFT + 0.5:.1f} {RAISE:.1f} {FLARE:.1f}',
+             'skip stone'] + ([f'lift {LIFT + 0.5:.1f} {RAISE:.1f} {FLARE:.1f}'] if RAISE else []) + [
              # (Noah: "I always get caught on some invisible blocker walking onto the altar") the old box stood 38 units
              # straight up at the rim, its corners past the round steps: now a gentle ramp up the steps (29 degrees) to the top -
              # (Dec 5) up the raised platform's skirt and steps, as gentle
-             f'collidefrustum -150 -150 150 150 {LIFT + 32 + RAISE:.1f} {LIFT:.1f} {62 + FLARE + 20:.1f}',
+             f'collidefrustum -150 -150 150 150 {LIFT + 32 + RAISE:.1f} {LIFT:.1f} {62 + (FLARE + 20 if RAISE else 0):.1f}',
              f'mat platform diffuse={pdif} normal={pnrm} glow={pglo} emit=0.4,0.8,1.0 emitmult=1.8 spec=0.3 gloss=30',
              f'mat pillars diffuse={cdif} normal={cnrm} spec=0.25 gloss=25']
     for x, y, h in col:
