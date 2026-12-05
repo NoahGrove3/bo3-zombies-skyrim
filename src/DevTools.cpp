@@ -726,9 +726,9 @@ namespace coa
 			} else if (cmd == "tkpage") {   // tkpage: the Tester's Kit's page, as its cast opens it
 				Tester::DevOpen();
 			} else if (cmd == "openspot") {   // openspot <0 whisper | 1-3 a seal>: open ground for a fight near it (log: openspot:)
-				int w = 0;
+				std::string w;
 				in >> w;
-				Curse::DevOpenSpot(w);
+				Curse::DevOpenSpot(w == "reset" ? -1 : std::atoi(w.c_str()));
 			} else if (cmd == "spotcheck") {   // spotcheck: the city's whisper, seals, altar stand and tablet spots measured (log: spotcheck:)
 				Curse::DevSpotCheck();
 			} else if (cmd == "ringdiag") {   // ringdiag: the trial ring's model as the game holds it (Dec 4: still unseen)
