@@ -2832,6 +2832,26 @@ F('cl_ghostcats', 'classes', 'The spectral cats and the Aetherial Host: purple g
   how='The Summoner\'s Tier III ultimate, and the Soulcaller: 20 souls for a cat. Walk round them.', look='Purple, see-through ghosts from every angle; no blue.', since=NB52)
 SYSTEMS_CHECKED = NB52
 
+# ---- Dec 5 morning: tests a later build replaced, cleared from To-do (his pick "Clear outdated ones"); each keeps what it said,
+# the line in front says what replaced it
+_GLINT = 'the weapon looks made subtle (Dec 4, 5547969): a thin edge glint and a blade ribbon on every swing - the old flames, mist, sparks and clouds are gone'
+for _i, _by in (
+    ('nov27_models', _GLINT), ('cw_layers', _GLINT), ('cw_tiers2', _GLINT), ('cw_realfire', _GLINT), ('cw_livingflame', _GLINT),
+    ('cw_oneflame', _GLINT), ('cw_wandtip', _GLINT), ('cw_wandthin', _GLINT), ('cw_ssbolt', _GLINT), ('cw_sselements', _GLINT),
+    ('cw_rapiershock', _GLINT), ('cw_ssnone_smooth', _GLINT), ('cb_trails', _GLINT), ('wd_looks', _GLINT), ('wd_docpicks', _GLINT),
+    ('wd_javlook', _GLINT), ('rl_looks2', _GLINT), ('tb_legendlook', _GLINT), ('tb_lookpicks', _GLINT),
+    ('nov27_tablet', 'the Storm (tb_storm2, tb_storm3): the Tablet no longer turns a wheel'),
+    ('tb_new11', 'your final lineup (tb_final) and the three cut (tb_cut3)'),
+    ('fl_holy', 'the nova burst and the cork flame (fl_cork)'),
+    ('fl_rest', 'the same burst, tested as "Every flask burns with the cork flame"'),
+    ('ui_uses', 'the uses bar over the health bar (ui_uses2)'),
+    ('cw_radiant', 'the Pillar of the Void (Dec 5) - tested with the Summoner\'s moves'),
+    ('ar_ssbody', 'the Spellsword\'s Elven set (ss_newset)'),
+    ('st_build', 'the build named at the top right of the page, every build'),
+):
+    _f = next(f for f in FEATURES if f['id'] == _i)
+    U(_i, st='replaced', what='Replaced by ' + _by + '. Before: ' + _f['what'])
+
 def main():
     class_looks()
     wonder_looks()

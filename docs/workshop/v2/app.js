@@ -15,8 +15,8 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const BUILD = D.installed.sha;
 // (Nov 28: "anything old or remade should go into the history tab") old or remade features only in History
 D.oldFeatures = D.features.filter(f => f.old); D.features = D.features.filter(f => !f.old);
-const ST_NAME = { idea: 'Your idea, to do', building: 'Being built', built: 'Built - not on your PC yet', ready: 'Ready to test', passed: 'Passed', failed: 'Failed', done: 'Done' };
-const ST_ORDER = ['ready', 'failed', 'built', 'building', 'idea', 'passed', 'done'];
+const ST_NAME = { idea: 'Your idea, to do', building: 'Being built', built: 'Built - not on your PC yet', ready: 'Ready to test', passed: 'Passed', failed: 'Failed', done: 'Done', replaced: 'Replaced by a later build' };
+const ST_ORDER = ['ready', 'failed', 'built', 'building', 'idea', 'passed', 'done', 'replaced'];
 const SYS = Object.fromEntries(D.systems.map(s => [s.id, s]));
 const pill = st => `<span class="pill st-${st}">${ST_NAME[st]}</span>`;
 
