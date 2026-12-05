@@ -1155,22 +1155,25 @@ namespace coa
 			};
 			auto check = [&](const std::string& a_name, RE::NiPoint3 a_at) {
 				const float away = std::hypot(a_at.x - p->GetPosition().x, a_at.y - p->GetPosition().y);
-				const auto down = ray(a_at + RE::NiPoint3{ 0, 0, 300.0f }, a_at - RE::NiPoint3{ 0, 0, 1200.0f });
-				if (!down) { logger::info("spotcheck: {} {} - no floor found ({:.0f} away: not loaded?)", gen::kTowns[z], a_name, away); return; }
-				RE::NiPoint3 f = a_at;
-				f.z = a_at.z + 300.0f - *down;
+				// measured where the game itself sets it: the sheet's spot slid onto the nearest walkable ground (Walkable), and the
+				// floor there by a ray from just over it (never from high above: a roof or a tree over the spot would be taken for it)
 				const auto walk = Walkable(p, a_at, 350.0f);
+				const RE::NiPoint3 at = walk ? *walk : a_at;
 				const float slide = walk ? std::hypot(walk->x - a_at.x, walk->y - a_at.y) : -1.0f;
-				const auto up = ray(f + RE::NiPoint3{ 0, 0, 15.0f }, f + RE::NiPoint3{ 0, 0, 600.0f });
+				const auto down = ray(at + RE::NiPoint3{ 0, 0, 80.0f }, at - RE::NiPoint3{ 0, 0, 600.0f });
+				if (!down) { logger::info("spotcheck: {} {} - no floor found ({:.0f} away: not loaded?)", gen::kTowns[z], a_name, away); return; }
+				RE::NiPoint3 f = at;
+				f.z = at.z + 80.0f - *down;
+				const auto up = ray(f + RE::NiPoint3{ 0, 0, 20.0f }, f + RE::NiPoint3{ 0, 0, 600.0f });
 				int walls = 0;
 				for (int k = 0; k < 8; ++k) {
 					const float a = 6.2832f * k / 8.0f;
 					const RE::NiPoint3 mid = f + RE::NiPoint3{ 0, 0, 120.0f };
 					walls += ray(mid, mid + RE::NiPoint3{ std::cos(a) * 150.0f, std::sin(a) * 150.0f, 0 }).has_value();
 				}
-				logger::info("spotcheck: {} {} - floor {:.0f} ({:+.0f} from the sheet) | walkable {} | overhead {} | walls {}/8 within 1.5 m | {:.0f} from you",
-					gen::kTowns[z], a_name, f.z, f.z - a_at.z, slide < 0 ? std::string("none within 3.5 m") : fmt::format("{:.0f} off", slide),
-					up ? fmt::format("something {:.0f} up", *up + 15.0f) : std::string("open sky"), walls, away);
+				logger::info("spotcheck: {} {} - set at ({:.0f},{:.0f},{:.0f}), {} | floor {:+.0f} from the sheet | overhead {} | walls {}/8 within 1.5 m | {:.0f} from you",
+					gen::kTowns[z], a_name, f.x, f.y, f.z, slide < 0 ? std::string("no walkable ground within 3.5 m") : fmt::format("slid {:.0f} onto walkable ground", slide),
+					f.z - a_at.z, up ? fmt::format("something {:.0f} up", *up + 20.0f) : std::string("open sky"), walls, away);
 			};
 			const auto& c = gen::kCurseCities[z];
 			check(fmt::format("whisper '{}'", c.whisper.place), PlaceAt(c.whisper));
