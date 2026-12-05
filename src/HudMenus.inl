@@ -385,7 +385,8 @@ void TallyTween(RE::UI* a_ui, ImVec2 size, const Hud::State& s, float now, int a
 	static int heard = -1;   // (his Sounds tab: moving between the four signs)
 	TmIn in{ g_padMove.exchange(0), g_padAccept.exchange(0), g_padBack.exchange(0), g_padSide.exchange(0), g_wheel.exchange(0), g_padTab.exchange(0), g_padDel.exchange(0) };
 	{
-		const float lx = g_lsX.load(), ly = g_lsY.load();   // (the stick, held: where it points)
+		float lx = g_lsX.load(), ly = g_lsY.load();   // (the stick, held: where it points)
+		if (float px, py; InputSwitch::PadLeftStick(px, py)) lx = px, ly = py;
 		if (std::hypot(lx, ly) > 0.5f) sel = std::abs(ly) >= std::abs(lx) ? (ly > 0 ? 0 : 3) : (lx < 0 ? 1 : 2);
 	}
 	if (in.moves < 0) sel = 0;

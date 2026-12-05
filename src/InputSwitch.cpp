@@ -56,6 +56,22 @@ namespace coa::InputSwitch
 	}
 
 	bool KeyboardMouse() { return g_kbm.load(); }
+	// (Noah, Dec 5: "after I used the test kit ... when I press up or down on the d pad instead of moving it by 1 it moves my selection by 5 or
+	// more") our menus' stick read from the controller itself - the game's last stick report could stay pushed when a menu closed on it, and
+	// the menus then kept stepping on their own
+	bool PadLeftStick(float& a_x, float& a_y)
+	{
+		a_x = a_y = 0.0f;
+		if (!g_getState) return false;
+		for (DWORD i = 0; i < 4; ++i) {
+			XINPUT_STATE st{};
+			if (g_getState(i, &st) != ERROR_SUCCESS) continue;
+			const float x = static_cast<float>(st.Gamepad.sThumbLX) / 32767.0f, y = static_cast<float>(st.Gamepad.sThumbLY) / 32767.0f;
+			if (std::abs(x) + std::abs(y) > std::abs(a_x) + std::abs(a_y)) a_x = x, a_y = y;
+			return true;
+		}
+		return false;
+	}
 
 	// keyboard keys and the mouse (from the input sink)
 	void OnKeyboardOrMouse(bool a_moved) { g_lastKbm = std::chrono::steady_clock::now(); Set(true, a_moved ? "the mouse moved" : "a key or click"); }

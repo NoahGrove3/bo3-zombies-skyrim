@@ -21,11 +21,14 @@ void TmStick(TmIn& a_in, float a_dt)
 	auto step = [&](float v, float& t, int& out, int sign) {
 		if (std::abs(v) < 0.55f) { t = -1.0f; return; }
 		const int d = (v > 0 ? 1 : -1) * sign;
-		if (t < 0.0f) { out += d, t = 0.0f; return; }
+		if (t < 0.0f) { out += d, t = 0.0f; if (static int told = 0; told++ < 20) logger::info("menus: the stick steps {} ({:.2f})", d, v); return; }
 		t += a_dt;
 		if (t > 0.38f) out += d, t -= 0.12f;
 	};
-	const float x = g_lsX.load(), y = g_lsY.load();
+	static std::size_t menus = 0;
+	if (auto* ui = RE::UI::GetSingleton(); ui && ui->menuStack.size() != menus) menus = ui->menuStack.size(), g_lsX = 0.0f, g_lsY = 0.0f;
+	float x = g_lsX.load(), y = g_lsY.load();
+	if (float px, py; InputSwitch::PadLeftStick(px, py)) x = px, y = py;   // (Dec 5: the controller itself, never a stale report)
 	if (std::abs(y) >= std::abs(x)) step(y, ty, a_in.moves, -1), tx = -1.0f;
 	else step(x, tx, a_in.sides, 1), ty = -1.0f;
 }

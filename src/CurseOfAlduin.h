@@ -1002,6 +1002,7 @@ namespace coa
 		void OnMouseMove(int a_dx, int a_dy);    // the mouse's movement, added up
 		void Tick();                             // the controller read; menus told of a change
 		bool KeyboardMouse();                    // keyboard and mouse mode now
+		bool PadLeftStick(float& a_x, float& a_y);   // (Dec 5) the controller's left stick as it is now (false: no controller read)
 	}
 
 	namespace RaceTidy

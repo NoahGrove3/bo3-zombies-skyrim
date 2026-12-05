@@ -7595,7 +7595,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// Skyrim's own cursor (the one the map picks markers with), unless Skyrim is already moving it
 			if (onMap && g_padLast) {
 				static ImVec2 written{ -1, -1 };
-				const float lx = g_lsX.load(), ly = g_lsY.load();
+				float lx = g_lsX.load(), ly = g_lsY.load();
+				if (float px, py; InputSwitch::PadLeftStick(px, py)) lx = px, ly = py;
 				if (auto* mc = RE::MenuCursor::GetSingleton(); mc && std::hypot(lx, ly) > 0.15f) {
 					auto&       r = mc->GetRuntimeData();
 					const bool  skyrimMoves = written.x >= 0 && (std::abs(r.cursorPosX - written.x) + std::abs(r.cursorPosY - written.y) > 0.5f);
@@ -7947,7 +7948,12 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			static inline REL::Relocation<decltype(thunk)> func;
 		};
-		void OnLeftStick(float a_x, float a_y) { g_lsX = a_x, g_lsY = a_y; }
+		void OnLeftStick(float a_x, float a_y)
+		{
+			g_lsX = a_x, g_lsY = a_y;
+			// (Dec 5: the d-pad moving 5 or more after the Tester's Kit) a stick held over the last frames before a menu changed - its
+			// release lost with it - is let go when the menus change (src/HudTallyMenu.inl TmStick reads the controller itself too)
+		}
 		std::pair<float, float> LeftStick() { return { g_lsX.load(), g_lsY.load() }; }
 		void InstallInputGate()
 		{
