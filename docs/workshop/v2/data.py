@@ -2852,6 +2852,48 @@ for _i, _by in (
     _f = next(f for f in FEATURES if f['id'] == _i)
     U(_i, st='replaced', what='Replaced by ' + _by + '. Before: ' + _f['what'])
 
+# ---- Dec 5 midday: your video and pictures - the altar's prompt and grass, the controller in the Tab menu, Settings with a Save,
+# Quick Revive's fall, the underwear reshaped and his to match (build NB53, with NB52's night number and purple ghosts)
+NB53 = 'a4adbde'
+DECIDED[:0] = [
+    dict(when='2026-12-05', sys='armour', q='Her top\'s upper edge: which curve instead of the straight line?', pick='Sweetheart', where='chat', done='Rounds up over each breast and dips between them; built and seen in the game.'),
+    dict(when='2026-12-05', sys='armour', q='How high should the shorts\' waistband go?', pick='Up to the navel', where='chat', done='Built and seen in the game.'),
+    dict(when='2026-12-05', sys='altars', q='Grass grows up through the Echo Altar floors: which fix?', pick='Raise the altars - "but make it look good and no floating alters"', where='chat', done='The platform 40 higher on a sloping stone skirt into the ground, at every altar; seen at Riverwood.'),
+    dict(when='2026-12-05', sys='menu', q='Settings, with the new Save button: backing out with changes unsaved?', pick='Ask: Save or Discard', where='chat', done='Built and checked in the game.'),
+    dict(when='2026-12-05', sys='stability', q='The old tests a later build replaced?', pick='Clear outdated ones', where='chat', done='27 marked "Replaced by a later build"; passes now carry over between builds while a feature is unchanged.'),
+]
+F('al_prompt', 'altars', 'The Echo Altar\'s prompt on its stone only', 'passed', 'Your video (Dec 5): "the echo alter pop up shows when looking at the floor base. It should only show when looking at the center stone" - at every altar. The altar you commune with is now only an unseen solid round its heart stone; the platform under it is a piece of its own, with no prompt. Checked by Claude in the game at Riverwood: looking at the floor, nothing; at the stone, "Echo Altar".',
+  how='Walk onto any Echo Altar; look at the floor, then the stone.', look='The prompt only while the crosshair is on the stone.', since=NB53)
+F('al_grass', 'altars', 'The altars raised out of the grass', 'passed', 'Your note (Dec 5): "there is also grass poking through the echo alter base can you fix that for all the echo alters" - your pick: "Raise the altars ... but make it look good and no floating alters". Every altar\'s platform stands 40 higher on a sloping stone skirt that runs into the ground; its stone, the floating rocks, the lights, the freed beam and runes rise with it; the walk up is still a gentle ramp. Seen by Claude at Riverwood: no grass on the floor, the skirt in the ground.',
+  how='Look at an altar in a grassy city (Riverwood, Falkreath); walk up onto it.', look='No grass through the floor; the altar sits in the ground, nothing floating; no snag walking up.', since=NB53)
+F('ui_tabfix', 'menu', 'The Tab menu answers the controller, keys and mouse', 'ready', 'Your video (Dec 5): "I am unable to select my map, inventory, magic, or skills menus with controller ... It also won\'t let me close the nav menu". Found: since your Dec 3 pick the Tab menu is Dear Diary\'s, but the game still took it for our own ring and kept every key, button and click from it - the controller, the keyboard and the mouse alike. Also found in the log: opening a menu from the controller sets the cursor, which counted as moving the mouse - the controller was switched off for three seconds. Both fixed: the menu gets its input, and a menu opening is not the mouse. Checked by Claude in the game: Esc closes it now (before this, it stayed stuck open); picking each with the controller is yours to try.',
+  how='Controller: open the Tab menu, pick each of the four and back out; the same with the keyboard and the mouse.', look='Each opens; B / Circle closes it; no cursor popping up.', since=NB53)
+F('ui_lt', 'menu', 'The left trigger and the cursor (in the log)', 'ready', 'Your note (Dec 5): "when I hold left trigger on the controller the mouse cursor pops up and it lets me use my mouse but I can\'t click anything and my keyboard is unresponsive". The can\'t-click and dead keyboard were the Tab menu fix above. For the cursor: the log now says each squeeze of the left trigger and what the game switched to - if it still happens, it shows what did it (DualSenseX can drive the mouse from the controller too).',
+  how='Hold the left trigger in play and in a menu.', look='No cursor; if one comes up, tell me - the log has it.', since=NB53)
+F('set_save', 'menu', 'Settings: a Save button', 'passed', 'Your ask (Dec 5): "make sure the settings sliders and selections actually change in the game ... add a save button for any changes made in the settings so it actually applies" - your pick for leaving unsaved: "Ask: Save or Discard". A change shows at once with a mark by it and waits for SAVE CHANGES (X / Square, X on the keyboard, or a click), which puts them all into the game together and writes Skyrim\'s own into SkyrimPrefs.ini; backing out with changes asks SAVE or DISCARD. Checked by Claude: changed, discarded, saved and put back. Also: the difficulty is set in the game itself on save (not only its file), and the Compass switch now works on our compass. The ones marked RESTART still need a restart.',
+  how='Settings: change the frame cap and brightness; back out; then save.', look='The question when backing out; after SAVE the frame cap and brightness change at once.', since=NB53)
+F('qr_down', 'combat', 'Quick Revive downs you, then revives you', 'passed', 'Your ask (Dec 5): "the quick revive perk should make it so the player gets downed like they would in co-op then get revived from the perk ... the drain bar and the revive bar then the player gets back up. Make sure this actually works and doesn\'t glitch or load a save in the middle of being revived". Alone or in a party: YOU ARE DOWN, the bar draining a moment, then QUICK REVIVE IS REVIVING YOU with its bar (5 s), and up at full health with a breath of safety. Nothing hits you while you\'re down; no save is loaded; loading a save mid-way ends it cleanly. Checked by Claude in the game (solo).',
+  how='Hold the Quick Revive Draught and fall in a night.', look='The co-op down screen, the revive bar, up again; the draught\'s slot empty after.', since=NB53)
+F('uw_dec5', 'armour', 'Her underwear: sweetheart top, no nipple shape, shorts to the navel', 'passed', 'Your pictures (Dec 5): "I can still see the nipple indent and instead of making a hard line across the top ... make it a curve and raise the shorts part higher up". The top\'s edge is a sweetheart curve (your pick), the cups a smooth dome (the body\'s nipple sliders too, spread over the cup), and the shorts\' waistband at the navel (your pick). Seen by Claude in the game on a female character.',
+  how='A female character with nothing on: look front, side, back; try RaceMenu\'s breast and nipple sliders.', look='No nipple shape; the curved edge; the waistband at the navel.', since=NB53)
+F('uw_male', 'armour', 'His underwear: shorts matching hers', 'ready', 'Your ask (Dec 5): "I also want the male underwear to match the female in style and color but just the bottom part ... the male doesn\'t need a top". HIMBO\'s body is open where its boxers are, so his shorts are the boxers\' own shape in our black linen, hemmed the same, on their bones and with their sliders; HIMBO\'s own boxers are hidden under them. Not seen by Claude in the game (the character on your PC is female).',
+  how='A male character with nothing on.', look='Black linen shorts like hers; no prisoner boxers showing.', since=NB53)
+U('ui_tallycentre', st='ready')
+U('cl_ghostcats', st='ready')
+INSTALLED = {'sha': NB53, 'date': '2026-12-05', 'label': 'Your video and pictures: the altar prompt on the stone, the altars out of the grass, the Tab menu answering, Settings with Save, Quick Revive\'s fall, the underwear, the night number after 10, the purple ghosts',
+             'extra': 'The DLL and .asi from a4adbde, the plugin, the altar\'s platform and its new solid, the underwear meshes, sliders and textures (old ones in Data\\_to_delete\\before_ce954f1).'}
+INSTALLS[NB53] = '2026-12-05 13:40'
+LATEST = dict(build=NB53, when='Dec 5, midday', title='Your video and pictures: altars, the Tab menu, Settings, Quick Revive, the underwear', changes=[
+    'The Echo Altar\'s prompt shows only on its stone, at every altar.',
+    'Every altar raised out of the grass on a stone skirt into the ground.',
+    'The Tab menu answers the controller, keys and mouse again (it was being kept from all three).',
+    'Settings: changes wait for SAVE; backing out asks Save or Discard; the difficulty and compass switch take effect.',
+    'Quick Revive: down as in co-op, the revive bar, then up - no save loaded.',
+    'Her top a sweetheart curve with no nipple shape, the shorts to the navel; his shorts to match.',
+    'The night number after night 10; the Summoner\'s ghost cats and Aetherial Host purple and see-through.',
+])
+SYSTEMS_CHECKED = NB53
+
 def main():
     class_looks()
     wonder_looks()

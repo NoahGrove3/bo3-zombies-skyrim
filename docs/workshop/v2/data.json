@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "922da11",
+  "sha": "a4adbde",
   "date": "2026-12-05",
-  "label": "The Easter eggs gone through (the Matriarch rises), hound nights every 5th night, night 5's boss, your knockdown and wind-blast picks, the Summoner in dark purple, the Void Orbit, the night number centred",
-  "extra": "The DLL and .asi from 922da11, the plugin, effects map, the Void Quarterstaff's looks and trail, the purple orb, Void Strike's and the Pillar's effects and their textures (old ones in Data\\_to_delete\\before_005fd2f, before_b9a0788)."
+  "label": "Your video and pictures: the altar prompt on the stone, the altars out of the grass, the Tab menu answering, Settings with Save, Quick Revive's fall, the underwear, the night number after 10, the purple ghosts",
+  "extra": "The DLL and .asi from a4adbde, the plugin, the altar's platform and its new solid, the underwear meshes, sliders and textures (old ones in Data\\_to_delete\\before_ce954f1)."
  },
  "systems": [
   {
@@ -3524,7 +3524,7 @@
    "id": "cl_summonerpurple",
    "sys": "classes",
    "t": "The Summoner in its robe's dark purple",
-   "st": "built",
+   "st": "ready",
    "what": "Your ask (Dec 5): \"change the weapon and ability effect color from gold to dark purple to match the class color and armor\" - everything, matched to the robe. The staff's glow and swing trail, its light bolt, Void Strike, the Pillar of the Void, the orbs, the heavy's beam and ring, the ultimate's ring, and the armour's sheen, mantle and embers. Its moves renamed (your picks) and the staff is the Void Quarterstaff. The Aetherial Host's wolves: see the purple ghosts below.",
    "how": "The Summoner at each tier: draw the staff, light and heavy attacks, the ultimate; look at the armour.",
    "look": "Dark purple everywhere gold was.",
@@ -3535,7 +3535,7 @@
    "id": "ui_tallycentre",
    "sys": "hud",
    "t": "The night's number after night 10, centred under its label",
-   "st": "built",
+   "st": "ready",
    "what": "Your asks (Dec 5): \"make the night number after the tally marks centered with the Nights survived text\" and \"make the tally marks switch after night 10\": ten nights of tally marks, then the number (it was after 20), centred under NIGHTS SURVIVED.",
    "how": "Tester's Kit: start night 11.",
    "look": "The number, not tally marks, centred under the label.",
@@ -3546,16 +3546,144 @@
    "id": "cl_ghostcats",
    "sys": "classes",
    "t": "The spectral cats and the Aetherial Host: purple ghosts",
-   "st": "built",
+   "st": "ready",
    "what": "Your ask (Dec 5): \"make the summoners Ethereal saber cats glow purple and are holographic see through like a ghost\". The ghost glow is the robe's dark purple now (it was blue), spread from the outline over the whole body so it shows from every side (it lit only the edges), and the bodies more see-through (30%, was 38%). The same glow is on the Aetherial Host's three wolves and on the dead the Soulcaller's beam holds.",
    "how": "The Summoner's Tier III ultimate, and the Soulcaller: 20 souls for a cat. Walk round them.",
    "look": "Purple, see-through ghosts from every angle; no blue.",
    "note": "",
    "since": "1a6e068"
+  },
+  {
+   "id": "al_prompt",
+   "sys": "altars",
+   "t": "The Echo Altar's prompt on its stone only",
+   "st": "passed",
+   "what": "Your video (Dec 5): \"the echo alter pop up shows when looking at the floor base. It should only show when looking at the center stone\" - at every altar. The altar you commune with is now only an unseen solid round its heart stone; the platform under it is a piece of its own, with no prompt. Checked by Claude in the game at Riverwood: looking at the floor, nothing; at the stone, \"Echo Altar\".",
+   "how": "Walk onto any Echo Altar; look at the floor, then the stone.",
+   "look": "The prompt only while the crosshair is on the stone.",
+   "note": "",
+   "since": "a4adbde"
+  },
+  {
+   "id": "al_grass",
+   "sys": "altars",
+   "t": "The altars raised out of the grass",
+   "st": "passed",
+   "what": "Your note (Dec 5): \"there is also grass poking through the echo alter base can you fix that for all the echo alters\" - your pick: \"Raise the altars ... but make it look good and no floating alters\". Every altar's platform stands 40 higher on a sloping stone skirt that runs into the ground; its stone, the floating rocks, the lights, the freed beam and runes rise with it; the walk up is still a gentle ramp. Seen by Claude at Riverwood: no grass on the floor, the skirt in the ground.",
+   "how": "Look at an altar in a grassy city (Riverwood, Falkreath); walk up onto it.",
+   "look": "No grass through the floor; the altar sits in the ground, nothing floating; no snag walking up.",
+   "note": "",
+   "since": "a4adbde"
+  },
+  {
+   "id": "ui_tabfix",
+   "sys": "menu",
+   "t": "The Tab menu answers the controller, keys and mouse",
+   "st": "ready",
+   "what": "Your video (Dec 5): \"I am unable to select my map, inventory, magic, or skills menus with controller ... It also won't let me close the nav menu\". Found: since your Dec 3 pick the Tab menu is Dear Diary's, but the game still took it for our own ring and kept every key, button and click from it - the controller, the keyboard and the mouse alike. Also found in the log: opening a menu from the controller sets the cursor, which counted as moving the mouse - the controller was switched off for three seconds. Both fixed: the menu gets its input, and a menu opening is not the mouse. Checked by Claude in the game: Esc closes it now (before this, it stayed stuck open); picking each with the controller is yours to try.",
+   "how": "Controller: open the Tab menu, pick each of the four and back out; the same with the keyboard and the mouse.",
+   "look": "Each opens; B / Circle closes it; no cursor popping up.",
+   "note": "",
+   "since": "a4adbde"
+  },
+  {
+   "id": "ui_lt",
+   "sys": "menu",
+   "t": "The left trigger and the cursor (in the log)",
+   "st": "ready",
+   "what": "Your note (Dec 5): \"when I hold left trigger on the controller the mouse cursor pops up and it lets me use my mouse but I can't click anything and my keyboard is unresponsive\". The can't-click and dead keyboard were the Tab menu fix above. For the cursor: the log now says each squeeze of the left trigger and what the game switched to - if it still happens, it shows what did it (DualSenseX can drive the mouse from the controller too).",
+   "how": "Hold the left trigger in play and in a menu.",
+   "look": "No cursor; if one comes up, tell me - the log has it.",
+   "note": "",
+   "since": "a4adbde"
+  },
+  {
+   "id": "set_save",
+   "sys": "menu",
+   "t": "Settings: a Save button",
+   "st": "passed",
+   "what": "Your ask (Dec 5): \"make sure the settings sliders and selections actually change in the game ... add a save button for any changes made in the settings so it actually applies\" - your pick for leaving unsaved: \"Ask: Save or Discard\". A change shows at once with a mark by it and waits for SAVE CHANGES (X / Square, X on the keyboard, or a click), which puts them all into the game together and writes Skyrim's own into SkyrimPrefs.ini; backing out with changes asks SAVE or DISCARD. Checked by Claude: changed, discarded, saved and put back. Also: the difficulty is set in the game itself on save (not only its file), and the Compass switch now works on our compass. The ones marked RESTART still need a restart.",
+   "how": "Settings: change the frame cap and brightness; back out; then save.",
+   "look": "The question when backing out; after SAVE the frame cap and brightness change at once.",
+   "note": "",
+   "since": "a4adbde"
+  },
+  {
+   "id": "qr_down",
+   "sys": "combat",
+   "t": "Quick Revive downs you, then revives you",
+   "st": "passed",
+   "what": "Your ask (Dec 5): \"the quick revive perk should make it so the player gets downed like they would in co-op then get revived from the perk ... the drain bar and the revive bar then the player gets back up. Make sure this actually works and doesn't glitch or load a save in the middle of being revived\". Alone or in a party: YOU ARE DOWN, the bar draining a moment, then QUICK REVIVE IS REVIVING YOU with its bar (5 s), and up at full health with a breath of safety. Nothing hits you while you're down; no save is loaded; loading a save mid-way ends it cleanly. Checked by Claude in the game (solo).",
+   "how": "Hold the Quick Revive Draught and fall in a night.",
+   "look": "The co-op down screen, the revive bar, up again; the draught's slot empty after.",
+   "note": "",
+   "since": "a4adbde"
+  },
+  {
+   "id": "uw_dec5",
+   "sys": "armour",
+   "t": "Her underwear: sweetheart top, no nipple shape, shorts to the navel",
+   "st": "passed",
+   "what": "Your pictures (Dec 5): \"I can still see the nipple indent and instead of making a hard line across the top ... make it a curve and raise the shorts part higher up\". The top's edge is a sweetheart curve (your pick), the cups a smooth dome (the body's nipple sliders too, spread over the cup), and the shorts' waistband at the navel (your pick). Seen by Claude in the game on a female character.",
+   "how": "A female character with nothing on: look front, side, back; try RaceMenu's breast and nipple sliders.",
+   "look": "No nipple shape; the curved edge; the waistband at the navel.",
+   "note": "",
+   "since": "a4adbde"
+  },
+  {
+   "id": "uw_male",
+   "sys": "armour",
+   "t": "His underwear: shorts matching hers",
+   "st": "ready",
+   "what": "Your ask (Dec 5): \"I also want the male underwear to match the female in style and color but just the bottom part ... the male doesn't need a top\". HIMBO's body is open where its boxers are, so his shorts are the boxers' own shape in our black linen, hemmed the same, on their bones and with their sliders; HIMBO's own boxers are hidden under them. Not seen by Claude in the game (the character on your PC is female).",
+   "how": "A male character with nothing on.",
+   "look": "Black linen shorts like hers; no prisoner boxers showing.",
+   "note": "",
+   "since": "a4adbde"
   }
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-12-05",
+   "sys": "armour",
+   "q": "Her top's upper edge: which curve instead of the straight line?",
+   "pick": "Sweetheart",
+   "where": "chat",
+   "done": "Rounds up over each breast and dips between them; built and seen in the game."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "armour",
+   "q": "How high should the shorts' waistband go?",
+   "pick": "Up to the navel",
+   "where": "chat",
+   "done": "Built and seen in the game."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "altars",
+   "q": "Grass grows up through the Echo Altar floors: which fix?",
+   "pick": "Raise the altars - \"but make it look good and no floating alters\"",
+   "where": "chat",
+   "done": "The platform 40 higher on a sloping stone skirt into the ground, at every altar; seen at Riverwood."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "menu",
+   "q": "Settings, with the new Save button: backing out with changes unsaved?",
+   "pick": "Ask: Save or Discard",
+   "where": "chat",
+   "done": "Built and checked in the game."
+  },
+  {
+   "when": "2026-12-05",
+   "sys": "stability",
+   "q": "The old tests a later build replaced?",
+   "pick": "Clear outdated ones",
+   "where": "chat",
+   "done": "27 marked \"Replaced by a later build\"; passes now carry over between builds while a feature is unchanged."
+  },
   {
    "when": "2026-11-29",
    "sys": "altars",
@@ -4766,17 +4894,17 @@
   }
  ],
  "latest": {
-  "build": "922da11",
-  "when": "Dec 5, after midnight",
-  "title": "The Easter eggs gone through; the Nights & enemies tab; your knockdown, wind-blast and Summoner picks",
+  "build": "a4adbde",
+  "when": "Dec 5, midday",
+  "title": "Your video and pictures: altars, the Tab menu, Settings, Quick Revive, the underwear",
   "changes": [
-   "Every Wonder Easter egg step played through: the Elixir's Matriarch could never rise - she does now; steps set out on arriving wait for the city to load.",
-   "Hound nights: Death Hounds only, every 5th night from night 5, 2 waves then one more each time; night 5's boss comes (it never did).",
-   "The knockdown was the Skeleton Reaper Berserker - a stagger now; the wind blasts were the Draman Brute - only below 30% health.",
-   "The Summoner in its robe's dark purple; Void Strike, Pillar of the Void, Void Orbit; the Void Quarterstaff.",
-   "Void Orbit's orbs fly at the dead one at a time and fade back in after 5 s.",
-   "The night's number centred under NIGHTS SURVIVED.",
-   "New tab: Nights & enemies - every night 1-40 and 55 enemies photographed with their numbers."
+   "The Echo Altar's prompt shows only on its stone, at every altar.",
+   "Every altar raised out of the grass on a stone skirt into the ground.",
+   "The Tab menu answers the controller, keys and mouse again (it was being kept from all three).",
+   "Settings: changes wait for SAVE; backing out asks Save or Discard; the difficulty and compass switch take effect.",
+   "Quick Revive: down as in co-op, the revive bar, then up - no save loaded.",
+   "Her top a sweetheart curve with no nipple shape, the shorts to the navel; his shorts to match.",
+   "The night number after night 10; the Summoner's ghost cats and Aetherial Host purple and see-through."
   ]
  },
  "waiting": [
@@ -4789,6 +4917,21 @@
   }
  ],
  "builds": [
+  {
+   "sha": "a4adbde",
+   "when": "2026-12-05 13:07",
+   "what": "The Tab menu answers again: Dear Diary's Tab menu was taken for our own ring, so its keys, buttons and clicks were all kept from it; Settings' key hint only with changes to save"
+  },
+  {
+   "sha": "ce954f1",
+   "when": "2026-12-05 12:39",
+   "what": "Dev: qrtest (the Quick Revive Draught held, health to the edge); the log says the left trigger's squeezes and the mouse moves that switch modes"
+  },
+  {
+   "sha": "be93df9",
+   "when": "2026-12-05 12:38",
+   "what": "Echo Altar prompt on its stone only, the altars raised out of the grass, the controller kept in menus, Settings saved with a Save button, Quick Revive downs you then revives you, the underwear reshaped and his to match"
+  },
   {
    "sha": "1a6e068",
    "when": "2026-12-05 08:41",
@@ -6005,7 +6148,8 @@
   "adbaca6": "2026-12-04 12:01",
   "5547969": "2026-12-04 12:44",
   "75af99d": "2026-12-04 14:52",
-  "922da11": "2026-12-05 02:22"
+  "922da11": "2026-12-05 02:22",
+  "a4adbde": "2026-12-05 13:40"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -39985,8 +40129,12 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "1a6e068",
+ "checked": "a4adbde",
  "shaOrder": {
+  "a4adbde": 1796494076,
+  "ce954f1": 1796492359,
+  "be93df9": 1796492286,
+  "4028cd0": 1796479700,
   "149b981": 1796478320,
   "9ce8b25": 1796478174,
   "1a6e068": 1796478066,
