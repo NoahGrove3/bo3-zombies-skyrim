@@ -5006,12 +5006,15 @@ namespace coa::Classes
 	// "the hand placement on the scythe should be further down the handle" - the Shadowflame Scythe slid up through the hands
 	namespace
 	{
-		RE::NiPoint3 g_flaskTurn1st[2]{ { 180.0f, 0.0f, 0.0f }, { 180.0f, 0.0f, 0.0f } };   // (right, left: degrees about x, y, z - dev: flaskrot)
+		// (in first person the right hand's rest held the bottle belly up and cork down, the left's belly down below the fist, out of
+		// sight) both stood upright - the right turned over - and held by the belly, the cork up out of the fist, in view
+		RE::NiPoint3 g_flaskTurn1st[2]{ { 180.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };   // (right, left: degrees about x, y, z - dev: flaskrot)
+		float        g_flaskGrip = 9.5f;   // (how far down the bottle the fist closes, from its neck - dev: flaskrot's fifth)
 		float        g_scytheSlide = 24.0f;   // (units up the haft - dev: scytheslide)
 		struct HeldSeat { RE::NiMatrix3 origR, appliedR; RE::NiPoint3 origT, appliedT; };
 		std::unordered_map<RE::NiAVObject*, HeldSeat> g_heldSeats;
 	}
-	void DevFlaskRot(bool a_left, float a_x, float a_y, float a_z) { g_flaskTurn1st[a_left ? 1 : 0] = { a_x, a_y, a_z }; logger::info("dev: flaskrot {} {:.0f} {:.0f} {:.0f}", a_left ? "left" : "right", a_x, a_y, a_z); }
+	void DevFlaskRot(bool a_left, float a_x, float a_y, float a_z, float a_grip) { g_flaskTurn1st[a_left ? 1 : 0] = { a_x, a_y, a_z }; if (a_grip > -900.0f) g_flaskGrip = a_grip; logger::info("dev: flaskrot {} {:.0f} {:.0f} {:.0f} grip {:.1f}", a_left ? "left" : "right", a_x, a_y, a_z, g_flaskGrip); }
 	void DevScytheSlide(float a_units) { g_scytheSlide = a_units; logger::info("dev: scytheslide {:.1f}", a_units); }
 	void TickHeldSeats()
 	{
@@ -5046,6 +5049,7 @@ namespace coa::Classes
 						RE::NiMatrix3 turn;
 						turn.SetEulerAnglesXYZ(d.x * 0.0174533f, d.y * 0.0174533f, d.z * 0.0174533f);
 						r = r * turn;
+						t = t + r * RE::NiPoint3{ 0.0f, g_flaskGrip, 0.0f };   // (the belly, not the neck, in the fist)
 					}
 					if (scythe) t = t + r * RE::NiPoint3{ 0.0f, g_scytheSlide, 0.0f };   // (along the model's own +Y: up the haft)
 					ch->local.rotate = r, ch->local.translate = t;

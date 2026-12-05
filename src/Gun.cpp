@@ -2744,7 +2744,7 @@ namespace coa
 					e.vel = RE::NiPoint3{ -std::sin(a) * sw + (rnd() - 0.5f) * 8.0f, std::cos(a) * sw + (rnd() - 0.5f) * 8.0f, 22.0f + rnd() * 26.0f };
 					e.life = 1.3f + rnd() * 1.6f;
 					e.age = a_anyAge ? rnd() * e.life : 0.0f;
-					e.size = 2.4f + rnd() * 2.6f;
+					e.size = 3.6f + rnd() * 3.4f;   // (Dec 5, seen in the game: a touch larger, so they read as embers from a few steps back)
 					e.flick = rnd() * 6.28f;
 				};
 				for (auto& e : g_orb.em) {

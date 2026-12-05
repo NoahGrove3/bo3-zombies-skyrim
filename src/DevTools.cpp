@@ -1104,9 +1104,9 @@ namespace coa
 				logger::info("dev: hideshape '{}' {} - {} shapes", part, hide ? "hidden" : "drawn", n);
 			} else if (cmd == "flaskrot") {   // flaskrot <l|r> <x> <y> <z>: a held flask's turn in first person, degrees
 				std::string hand;
-				float x = 0, y = 0, z = 0;
-				in >> hand >> x >> y >> z;
-				Classes::DevFlaskRot(hand == "l", x, y, z);
+				float x = 0, y = 0, z = 0, grip = -999.0f;
+				in >> hand >> x >> y >> z >> grip;
+				Classes::DevFlaskRot(hand == "l", x, y, z, grip);
 			} else if (cmd == "scytheslide") {   // scytheslide <units>: the Shadowflame Scythe up through the hands
 				float u = 0;
 				in >> u;

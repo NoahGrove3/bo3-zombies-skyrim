@@ -1093,9 +1093,11 @@ for key, fill, edge in SHIM:
     for t, k in ((1, 0.45), (2, 0.72), (3, 1.0)):
         d = bytearray(tsub('efsh_enchpurple', 'DATA'))
         d[0] |= 0x08                                             # (no particles: the shimmer alone)
-        struct.pack_into('<f', d, 0x20, 0.55 * k)                # (its fill)
-        struct.pack_into('<f', d, 0x24, 0.8 * k)
-        struct.pack_into('<f', d, 0x48, 1.1 * k)                 # (its edge)
+        # (Dec 5, seen in the game at Tier III: the first strengths turned the armour to white chrome) a light shimmer over it, the
+        # piece's own colours through it
+        struct.pack_into('<f', d, 0x20, 0.22 * k)                # (its fill)
+        struct.pack_into('<f', d, 0x24, 0.32 * k)
+        struct.pack_into('<f', d, 0x48, 0.7 * k)                 # (its edge)
         d[0x10:0x13] = bytes(fill)
         d[0x38:0x3B] = bytes(edge)
         d[0x180] &= ~0x02 & 0xFF                                 # (its own colour, not the template's purple palette)

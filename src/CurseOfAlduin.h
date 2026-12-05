@@ -497,7 +497,7 @@ namespace coa
 		void               SetEyeFlames(float a_ahead, float a_up, float a_side);
 		RE::Actor*         SpiritCat(const RE::NiPoint3& a_at, bool a_ally, float a_seconds);  // (the Summoner's secret) a spectral sabre cat: an ally, or a shy untouchable one  // (dev) where the Soulcaller's cats' blue eye flames sit
 		void               DevClawForm(RE::FormID a_local, float a_x, float a_y, float a_z);  // one claw's own turn (its NewArmoury id)
-		void               DevFlaskRot(bool a_left, float a_x, float a_y, float a_z);   // (Dec 5) a held flask's turn in first person
+		void               DevFlaskRot(bool a_left, float a_x, float a_y, float a_z, float a_grip = -999.0f);   // (Dec 5) a held flask's turn in first person
 		void               DevScytheSlide(float a_units);   // (Dec 5) how far the Shadowflame Scythe sits up through the hands
 		void               WandButton(bool a_down);   // the attack pressed / let go with the Carian Wand drawn
 		void               WandKick(int a_slot);      // a wand's cast: its tip flares, the hand kicks (0 the class wand, 1 the Wandering Star)

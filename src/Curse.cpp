@@ -579,7 +579,7 @@ namespace coa
 		// (Noah, 2026-11-24: "make sure the ring for the first quest around the altar is hyper realistic ... anything that is supposed
 		// to be glowing or illuminated should look like real light, not a circle in a color") the ring is light lying in the world now,
 		// not lines over the screen: tools/trialfx.py's ring, 48 arcs each set down on the ground under it, lit round as the trial fills
-		struct WorldRing { RE::ObjectRefHandle ref; int R = 0; RE::NiPoint3 c{}; int lit = -1; bool painted = false, told = false; float groundT = 0, shown = 0, lead = -1, spin = 0; std::unordered_map<RE::BSEffectShaderProperty*, float> base; } g_wring;
+		struct WorldRing { RE::ObjectRefHandle ref; int R = 0; RE::NiPoint3 c{}; int lit = -1; bool painted = false, told = false; float groundT = 0, shown = 0, lead = -1, spin = 0; std::unordered_map<RE::BSEffectShaderProperty*, float> base; std::array<bool, 96> blocked{}; } g_wring;
 		// (Noah, 2026-11-24: "the souls that come from the enemies for killing trials should be light blue wisps that go into the echo
 		// altar's center stone, not a magic effect or a little burst") each of the restless put down sends its soul up out of the body
 		// and across to the altar's centre stone on a soft arc - a pale blue wisp with a fading tail - where the stone takes it with a
@@ -655,24 +655,42 @@ namespace coa
 			// middle - the ground, a path, a step - and tilted along the ring to the slope between its two ends, so it lies along the
 			// ground unbroken
 			constexpr int kSegs = 96;
-			auto groundAt = [&](const RE::NiPoint3& a_at) {
+			// (Dec 5, seen in the game: arcs stood up on a fence and a bridge's rail, others sank, so the ring broke into dashes) every arc
+			// now runs exactly between the two points it shares with its neighbours - one unbroken line along the ground - each point on
+			// the land, or on a path or step a little over it; where something taller stands on the ring (a fence, a rock, a wall) the
+			// arcs touching it go dark rather than cut through it or climb over it
+			auto pointAt = [&](float a_ang, bool& a_blocked) {
+				const RE::NiPoint3 on = W.c + RE::NiPoint3{ std::cos(a_ang) * g_ring.radius, std::sin(a_ang) * g_ring.radius, 0.0f };
 				float land = W.c.z;
-				if (const auto top = Director::GroundAt({ a_at.x, a_at.y, W.c.z + 60.0f }, 200.0f); top && std::abs(*top - W.c.z) < 400.0f) land = *top;
-				else if (!RE::TES::GetSingleton()->GetLandHeight(a_at, land) || std::abs(land - W.c.z) > 400.0f) land = W.c.z;
-				return land;
+				const bool gotLand = RE::TES::GetSingleton()->GetLandHeight(on, land) && std::abs(land - W.c.z) < 500.0f;
+				if (!gotLand) land = W.c.z;
+				a_blocked = false;
+				float z = land;
+				if (const auto top = Director::GroundAt({ on.x, on.y, land }, 130.0f); top && std::abs(*top - land) < 400.0f) {   // (from knee-high and a little more: a fence, a rock, a cart - not a roof or branches overhead)
+					if (*top > land + 45.0f) a_blocked = true;            // (something stands there, taller than a step)
+					else if (*top > land - 25.0f) z = std::max(land, *top);   // (a path, a step: on top of it)
+				} else if (!gotLand) {
+					if (const auto top2 = Director::GroundAt({ on.x, on.y, W.c.z + 60.0f }, 200.0f); top2 && std::abs(*top2 - W.c.z) < 400.0f) z = *top2;
+				}
+				return z;
 			};
 			if ((W.groundT -= a_delta) <= 0) {
 				W.groundT = 0.5f;
 				const float da = 2.0f * RE::NI_PI / kSegs;
 				const float chord = 2.0f * g_ring.radius * std::sin(da * 0.5f);
+				std::array<float, kSegs + 1> hz{};
+				std::array<bool, kSegs + 1> hb{};
+				for (int i = 0; i < kSegs; ++i) { bool bl = false; hz[i] = pointAt(i * da, bl); hb[i] = bl; }
+				hz[kSegs] = hz[0], hb[kSegs] = hb[0];
 				for (int i = 0; i < kSegs; ++i) {
 					auto* n = o->GetObjectByName(fmt::format("S{:02d}", i));
 					if (!n) continue;
-					const float a = (i + 0.5f) * da, a0 = i * da, a1 = a0 + da;
-					const auto on = [&](float x) { return W.c + RE::NiPoint3{ std::cos(x) * g_ring.radius, std::sin(x) * g_ring.radius, 0.0f }; };
-					const float z0 = groundAt(on(a0)), z1 = groundAt(on(a1)), zc = groundAt(on(a));
-					const float mid = std::max(zc, (z0 + z1) * 0.5f);   // (never sunk under its own middle)
-					n->local.translate = RE::NiPoint3{ std::cos(a) * R, std::sin(a) * R, (mid - W.c.z + 2.0f) / sc };
+					bool midBlocked = false;
+					(void)pointAt((i + 0.5f) * da, midBlocked);
+					W.blocked[i] = hb[i] || hb[i + 1] || midBlocked;
+					const float a = (i + 0.5f) * da;
+					const float z0 = hz[i], z1 = hz[i + 1];
+					n->local.translate = RE::NiPoint3{ std::cos(a) * R, std::sin(a) * R, ((z0 + z1) * 0.5f - W.c.z + 2.0f) / sc };
 					// tilted round its outward line by the slope along it (a turn about the radial axis lifts the arc's +tangent end)
 					const float th = std::atan2(z1 - z0, std::max(1.0f, chord));
 					const float ux = std::cos(a), uy = std::sin(a), c = std::cos(th), sn = std::sin(th), t1 = 1.0f - c;
@@ -681,6 +699,7 @@ namespace coa
 					m.entry[1][0] = uy * ux * t1, m.entry[1][1] = c + uy * uy * t1, m.entry[1][2] = -ux * sn;
 					m.entry[2][0] = -uy * sn, m.entry[2][1] = ux * sn, m.entry[2][2] = c;
 					n->local.rotate = m;
+					n->SetAppCulled(W.blocked[i]);
 				}
 				W.lit = -1;   // (and the light set again below, with the update)
 			}
@@ -1264,6 +1283,10 @@ namespace coa
 				if (b && b->Is(RE::FormType::Door) && r->GetPosition().GetDistance(at0) < 2600.0f) doors.push_back(r->GetPosition());
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
+			// (the city's spots already chosen this run: each place its own ground, a fight's width apart)
+			static int takenTown = -1;
+			static std::vector<RE::NiPoint3> taken;
+			if (takenTown != z) takenTown = z, taken.clear();
 			struct Best { RE::NiPoint3 at; float score = -1e9f; int open = 0; float door = 0, flat = 0; };
 			Best best;
 			int tried = 0;
@@ -1295,12 +1318,14 @@ namespace coa
 						flat = std::max(flat, std::abs(rr->floor.z - r->floor.z));
 					}
 					if (!ok || flat > 110.0f) continue;
+					if (std::any_of(taken.begin(), taken.end(), [&](const RE::NiPoint3& t) { return std::hypot(t.x - r->floor.x, t.y - r->floor.y) < 1100.0f; })) continue;
 					const float away = std::hypot(r->floor.x - at0.x, r->floor.y - at0.y);
 					const float score = open * 3.0f - flat / 20.0f - std::abs(away - 650.0f) / 120.0f + std::min(dd, 1500.0f) / 300.0f;
 					if (score > best.score) best = { r->floor, score, open, dd, flat };
 				}
 			}
 			if (best.score < -1e8f) { logger::info("openspot: {} {} '{}' - none found ({} tried)", gen::kTowns[z], a_which, name, tried); return; }
+			taken.push_back(best.at);
 			logger::info("openspot: {} {} '{}' -> ({:.0f},{:.0f},{:.0f}) {:.0f} from it, open {}/16, flat {:.0f}, door {:.0f} away ({} tried)",
 				gen::kTowns[z], a_which, name, best.at.x, best.at.y, best.at.z, std::hypot(best.at.x - at0.x, best.at.y - at0.y), best.open, best.flat, best.door, tried);
 		}

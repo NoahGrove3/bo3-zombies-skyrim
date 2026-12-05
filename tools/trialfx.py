@@ -328,13 +328,14 @@ def ring(R):
                 T += [(q, q + 1, q + 3), (q, q + 3, q + 2)]
             return V, T
         V, T = band(Wb, 1.0, 6.0)
-        J.shape(f'{S}_db', 'band', 'altar', 0.35, V, T, parent=S + 'D', clamp=1, vscroll=10)
-        J.shape(f'{S}_lb', 'band', 'altar', 1.25, V, T, parent=S + 'L', clamp=1, vscroll=7)
-        V2, T2 = band(Wb * 4.0, 0.6, 3.0)
-        J.shape(f'{S}_lh', 'band', 'altar', 0.38, V2, T2, parent=S + 'L', clamp=1, vscroll=12)   # (the wide soft spill on the ground)
+        J.shape(f'{S}_db', 'band', 'altar', 0.5, V, T, parent=S + 'D', clamp=1, vscroll=10)
+        J.shape(f'{S}_lb', 'band', 'altar', 1.7, V, T, parent=S + 'L', clamp=1, vscroll=7)
+        # (Dec 5, seen in the game: a thin line at night - the soft light round it brighter and wider)
+        V2, T2 = band(Wb * 5.0, 0.6, 3.0)
+        J.shape(f'{S}_lh', 'band', 'altar', 0.85, V2, T2, parent=S + 'L', clamp=1, vscroll=12)   # (the wide soft spill on the ground)   # (the wide soft spill on the ground)
         # a low haze of light standing on the ring, a hand high, fading up
         V, T = [], []
-        Hc = 14.0 + R * 0.004
+        Hc = 22.0 + R * 0.006
         for j, (c, s_, a) in enumerate(pts):
             uu = (i * k + j) / (SEGS * k) * (2 * math.pi * R / 300.0)
             for z, vv, al in ((0.0, 0.0, 1.0), (Hc, 1.0, 0.0)):
@@ -342,7 +343,7 @@ def ring(R):
         for j in range(k):
             q = j * 2
             T += [(q, q + 2, q + 3), (q, q + 3, q + 1)]
-        J.shape(f'{S}_lc', 'curtain', 'altar', 0.35, V, T, parent=S + 'L', vscroll=2.5)
+        J.shape(f'{S}_lc', 'curtain', 'altar', 0.6, V, T, parent=S + 'L', vscroll=2.5)
     J.write(f'ring_{R}')
 
 

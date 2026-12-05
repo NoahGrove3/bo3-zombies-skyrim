@@ -135,7 +135,7 @@ def ribbon(L, name, tex, tint, sc, pts, w, rep, scroll, plane, fade_in=0.12, fad
 def scythe(t):
     random.seed(500 + t)
     L = []
-    w, sc = [(5.5, 1.3), (6.5, 1.5), (7.8, 1.75), (9.0, 2.0)][t]
+    w, sc = [(7.0, 1.5), (8.5, 1.75), (10.0, 2.0), (11.5, 2.3)][t]   # (Dec 5, seen in the game: fuller)
     tex = FX + 'blade_flame_violet.dds'
     ribbon(L, 'f0', tex, '1,1,1', sc, SCYTHE_LINE, w, 2.2, -1.4, True)
     ribbon(L, 'f1', tex, '0.9,0.85,1', sc * 0.85, SCYTHE_LINE, w * 0.8, 2.6, -1.1, False)
