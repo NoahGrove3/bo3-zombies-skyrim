@@ -187,7 +187,7 @@ namespace coa
 			int                                town = -1;
 			std::array<RE::ObjectRefHandle, 3> stone, runes;
 			std::array<RE::ActorHandle, 3>     guard;
-			std::array<bool, 3>                down{}, raised{}, snapped{};
+			std::array<bool, 3>                down{}, raised{}, snapped{}, known{};   // (known: its spot set - snapped: settled on walkable ground)
 			std::array<RE::NiPoint3, 3>        at{};
 			std::array<float, 3>               retry{}, pulse{}, ang{}, open{};   // (open: seconds since its guard fell - 30 and he rises again)
 			std::array<int, 3>                 hits{};                            // (Dec 3: three blows to shatter it, a crack each)
@@ -273,11 +273,14 @@ namespace coa
 			}
 			RE::NiPoint3 at = a_at;
 			float        land = 0;
-			// (Dec 4, the city tests) the floor at the spot first - a street or a stair over the land (Solitude's arch, Markarth's
-			// stone) - and only where nothing is found the land itself
-			if (const auto floor = Director::GroundAt(at, 300.0f)) {
-				at.z = *floor;
-			} else if (RE::TES::GetSingleton()->GetLandHeight(at, land)) {
+			// (Dec 4, the city tests) the land under the spot - unless the spot stands far over it (Solitude's arch, Markarth's stone
+			// stairs): there the floor just under the spot (a ray from a little over it - from high above it would meet a roof or a
+			// tree over the spot first)
+			const bool gotLand = RE::TES::GetSingleton()->GetLandHeight(at, land);
+			if (!gotLand || a_at.z - land > 400.0f) {
+				if (const auto floor = Director::GroundAt(a_at, 80.0f)) at.z = *floor;
+				else if (gotLand) at.z = land;
+			} else {
 				at.z = land;
 			}
 			probe->SetPosition(at);
@@ -888,7 +891,7 @@ namespace coa
 			const auto& w = gen::kCurseCities[a_z].whisper;
 			if (g_whisperTown != a_z) g_whisperTown = a_z, g_whisperAt = { w.x, w.y, w.z }, g_whisperSnapped = false;
 			const auto pp = a_p->GetPosition();
-			if (!g_whisperSnapped && pp.GetDistance(g_whisperAt) < 9000.0f) {
+			if (!g_whisperSnapped && pp.GetDistance(g_whisperAt) < 2500.0f) {   // (Dec 4: settled once its ground is loaded round it, as the seals)
 				if (auto at = Walkable(a_p, g_whisperAt, 350.0f)) g_whisperAt = *at;
 				g_whisperSnapped = true;
 			}
@@ -1006,10 +1009,16 @@ namespace coa
 				}
 				const auto& pl = gen::kCurseCities[a_z].seals[i];
 				if (!g.snapped[i]) {
-					RE::NiPoint3 at{ pl.x, pl.y, pl.z };
-					if (pp.GetDistance(at) > 9000.0f) continue;
-					if (auto w = Walkable(a_p, at, 350.0f)) at = *w;
-					g.at[i] = at, g.snapped[i] = true;
+					// (Dec 4, the city tests: a seal far across the city was settled from the altar, its ground not yet loaded - the
+					// walkable search found nothing and it kept the sheet's height) the sheet's spot until you come within 25 m or so,
+					// then settled on the walkable ground there, its ground loaded round it
+					const RE::NiPoint3 raw{ pl.x, pl.y, pl.z };
+					if (pp.GetDistance(raw) > 9000.0f) continue;
+					if (!g.known[i]) g.at[i] = raw, g.known[i] = true;
+					if (pp.GetDistance(raw) < 2500.0f) {
+						if (auto w = Walkable(a_p, raw, 350.0f)) g.at[i] = *w;
+						g.snapped[i] = true;
+					}
 				}
 				const auto  at = g.at[i];
 				const float d = std::hypot(pp.x - at.x, pp.y - at.y);
