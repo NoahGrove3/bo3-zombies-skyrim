@@ -341,23 +341,33 @@ namespace coa
 			a_player->NotifyAnimationGraph("bleedOutStop");
 			a_player->NotifyAnimationGraph("IdleForceDefaultState");
 		}
-		// (Noah: Quick Revive - "gives the player one life if killed they will be revived one time"; "It's used up") the blow
-		// that would have felled you is caught: you are up where you stand, whole, kept on your feet a moment; the draught is
-		// spent and its slot opens again
-		bool QuickRevive()
+		// (Noah: Quick Revive - "gives the player one life if killed they will be revived one time"; "It's used up")
+		// (Noah, Dec 5: "the quick revive perk should make it so the player gets downed like they would in co-op then get revived
+		// from the perk ... the drain bar and the revive bar then the player gets back up") the fall is Party's: you go down as in
+		// co-op and the draught revives you (src/Party.cpp QuickFall); here, the draught spent and then the rising
+		bool QuickReady()
 		{
 			auto* pl = RE::PlayerCharacter::GetSingleton();
-			if (!pl || pl->IsDead() || !Live(gen::kPerk_quickrevive)) return false;
+			return pl && !pl->IsDead() && Live(gen::kPerk_quickrevive);
+		}
+		bool TakeQuickRevive()
+		{
+			if (!QuickReady()) return false;
 			Save::SetPerkStacks(gen::kPerk_quickrevive, 0);
+			Forms::Play(gen::Sound::drink);
+			logger::info("perk: quickrevive spent - a fall caught: down, then up");
+			return true;
+		}
+		void QuickRevived()
+		{
+			auto* pl = RE::PlayerCharacter::GetSingleton();
+			if (!pl) return;
 			g_grace = 3.0f;
 			Stand(pl);
 			auto* av = pl->AsActorValueOwner();
 			av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth));
 			av->RestoreActorValue(RE::ActorValue::kStamina, av->GetPermanentActorValue(RE::ActorValue::kStamina));
-			Forms::Play(gen::Sound::drink);
 			Hud::Banner("QUICK REVIVE  -  back on your feet (the draught is spent: its slot is open)", 4.0f);
-			logger::info("perk: quickrevive spent - a fall caught");
-			return true;
 		}
 		float ReviveSecondsMult() { return Live(gen::kPerk_quickrevive) ? 1.0f - gen::kPerks[gen::kPerk_quickrevive].value : 1.0f; }
 		// your own spells never hurt you: a harmful effect you cast that lands on yourself is lifted at once, and a hit
@@ -498,7 +508,10 @@ namespace coa
 			if (g_grace > 0) {
 				return;
 			}
-			if (QuickRevive()) return;  // (the killing blow, caught)
+			if (QuickReady()) {   // (the killing blow, caught: held at the edge - Party downs you and the draught revives you)
+				av->DamageActorValue(RE::ActorValue::kHealth, std::max(0.0f, hp - 1.0f));
+				return;
+			}
 			if (p->GetActorRuntimeData().boolFlags.any(RE::Actor::BOOL_FLAGS::kEssential)) {
 				av->DamageActorValue(RE::ActorValue::kHealth, std::max(0.0f, hp - 1.0f));  // (to the edge: the party's fall takes it from there)
 				return;

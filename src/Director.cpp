@@ -6169,7 +6169,7 @@ namespace coa
 		RE::TESBoundObject* ScoutBeamForm()
 		{
 			for (const auto& d : gen::kDress) {
-				if (d.object == 0 && !d.light && d.z == 250.0f) return RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESBoundObject>(d.formId, gen::kPlugin);
+				if (d.object == 0 && !d.light && d.z == 290.0f) return  /* (the freed beam: 250 before the altar rose 40, Dec 5) */ RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESBoundObject>(d.formId, gen::kPlugin);
 			}
 			return nullptr;
 		}

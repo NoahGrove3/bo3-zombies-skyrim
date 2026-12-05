@@ -208,6 +208,10 @@ namespace coa
 				return RE::BSVisit::BSVisitControl::kContinue;
 			});
 		}
+		// (Noah, Dec 5: grass grew up through the altar's floor - "raise the altars ... no floating alters") the platform stands
+		// this much higher over the altar's own place than before, on a stone skirt into the ground (tools/echoaltar.py RAISE); the
+		// pieces on it rise with it (the dressing sheet)
+		constexpr float kAltarRaise = 40.0f;
 		// (Noah: the prompt only on the altar itself) standing on its platform: within its round floor, at its height
 		bool OnAltarBase(RE::TESObjectREFR* a_altar)
 		{
@@ -216,7 +220,7 @@ namespace coa
 				return false;
 			}
 			const auto a = a_altar->GetPosition(), q = p->GetPosition();
-			const float floor = a.z + 74.0f * a_altar->GetScale();  // (the platform's top over the altar's origin: tools/echoaltar.py)
+			const float floor = a.z + (74.0f + kAltarRaise) * a_altar->GetScale();  // (the platform's top over the altar's origin: tools/echoaltar.py)
 			return std::hypot(q.x - a.x, q.y - a.y) < 215.0f * a_altar->GetScale() && q.z > floor - 70.0f && q.z < floor + 60.0f;
 		}
 		// Skyrim's own interface sounds (Skyrim.esm), for the altar's menu
@@ -2358,7 +2362,7 @@ namespace coa
 							EndBeams();
 							if (auto hr = g_glowHeart.get()) HeartGlow(hr.get(), 1.0f);
 							g_glowHeart = {};
-							const auto at = r->GetPosition() + RE::NiPoint3{ 0, 0, 175.0f };
+							const auto at = r->GetPosition() + RE::NiPoint3{ 0, 0, 175.0f + kAltarRaise };
 							// (Noah: "make the green explosion blue in color instead of green but keep the same effect") Skyrim's mass
 							// light burst itself, in blue (fxmap.ini altar_burst)
 							Gun::QueueFx("CurseOfAlduin\\fx\\altar_burst.nif", at, 1.0f, 0.0f, 3.0f, false);
@@ -2426,7 +2430,7 @@ namespace coa
 					if (r) {
 						if (auto* cam = RE::Main::WorldRootCamera()) {
 							float x = 0, y = 0, z = 0;
-							cam->WorldPtToScreenPt3(r->GetPosition() + RE::NiPoint3{ 0, 0, 175.0f }, x, y, z, 1e-5f);
+							cam->WorldPtToScreenPt3(r->GetPosition() + RE::NiPoint3{ 0, 0, 175.0f + kAltarRaise }, x, y, z, 1e-5f);
 							h.pulseOn = el >= kPulseCharge, h.pulseX = z > 0 ? x : 0.5f, h.pulseY = z > 0 ? 1.0f - y : 0.5f;
 						}
 					}

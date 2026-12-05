@@ -14,6 +14,11 @@ namespace coa::InputSwitch
 		std::atomic<bool> g_kbm{ false };   // keyboard and mouse in use (the controller set aside)
 		std::atomic<bool> g_changed{ false };
 		std::atomic<std::chrono::steady_clock::time_point> g_lastKbm{ std::chrono::steady_clock::time_point{} };   // the mouse or a key, last
+		// (Noah, Dec 5: "I am unable to select my map, inventory, magic, or skills menus with controller ... It also won't let me close the
+		// nav menu" - the log: the Tab ring opened from the controller, and 20 ms later "keyboard and mouse mode (the mouse moved)" - the
+		// menu opening sets the cursor, which Skyrim reports as a mouse move; the controller was then switched off and its buttons
+		// ignored for the three quiet seconds) a menu opening or closing: the mouse's moves for a moment after are the game's, not his
+		std::atomic<std::chrono::steady_clock::time_point> g_menuMoved{ std::chrono::steady_clock::time_point{} };
 
 		template <int N>
 		struct PadEnabled
@@ -61,6 +66,11 @@ namespace coa::InputSwitch
 		static auto  since = std::chrono::steady_clock::now();
 		static float acc = 0.0f;
 		const auto   now = std::chrono::steady_clock::now();
+		// (a menu just opened or closed - its cursor set - or one jump across the screen at once: the game's, not a hand on the mouse)
+		if (now - g_menuMoved.load() < std::chrono::milliseconds(700) || std::abs(a_dx) + std::abs(a_dy) > 400) {
+			acc = 0.0f;
+			return;
+		}
 		if (now - since > std::chrono::milliseconds(500)) acc = 0.0f, since = now;
 		acc += static_cast<float>(std::abs(a_dx) + std::abs(a_dy));
 		if (std::abs(a_dx) + std::abs(a_dy) > 0) g_lastKbm = now;
@@ -101,6 +111,11 @@ namespace coa::InputSwitch
 				XINPUT_STATE st{};
 				if (g_getState(i, &st) != ERROR_SUCCESS) { have[i] = false; continue; }
 				const auto& g = st.Gamepad;
+				// (a button just pressed opens or closes a menu, and the cursor it sets is reported as a move a frame or two later -
+				// often before this sees the menu: any new press holds the mouse's moves off a moment too)
+				static WORD prevButtons[4]{};
+				if ((g.wButtons & ~prevButtons[i]) != 0) g_menuMoved = std::chrono::steady_clock::now();
+				prevButtons[i] = g.wButtons;
 				if (!kbm || !wasKbm || !have[i]) { rest[i] = g, have[i] = true, held[i] = 0, pressedFor[i] = 0; continue; }   // (the resting place, taken as the switch happens)
 				const auto& r = rest[i];
 				const auto pushed = [](SHORT a, SHORT b) { return std::abs(static_cast<int>(b)) < 8000 && std::abs(static_cast<int>(a)) > 23000 && std::abs(static_cast<int>(a) - static_cast<int>(b)) > 16000; };
@@ -109,8 +124,11 @@ namespace coa::InputSwitch
 				const bool moved = pushed(g.sThumbLX, r.sThumbLX) || pushed(g.sThumbLY, r.sThumbLY) || pushed(g.sThumbRX, r.sThumbRX) || pushed(g.sThumbRY, r.sThumbRY);
 				pressedFor[i] = pressed ? pressedFor[i] + 1 : 0;
 				held[i] = moved ? held[i] + dt : 0.0f;
-				if (quiet) { pressedFor[i] = 0, held[i] = 0.0f; continue; }
-				if (pressedFor[i] >= 3) {
+				// (Dec 5) in the quiet seconds after the mouse or keys only a real button - face, shoulder, Start, Back, a stick's click,
+				// pressed and held two reads - takes the game back (the d-pad, the triggers and the sticks still wait them out)
+				const bool button = ((g.wButtons & ~r.wButtons) & ~kDpad) != 0;
+				if (quiet && !(button && pressedFor[i] >= 2)) { if (!button) pressedFor[i] = 0; held[i] = 0.0f; continue; }
+				if (pressedFor[i] >= (quiet ? 2 : 3)) {
 					Set(false, "a controller button");
 					static int told = 0;
 					if (told++ < 10) logger::info("input: pad {} buttons {:04X} (resting {:04X}) triggers {} {}", i, g.wButtons, r.wButtons, g.bLeftTrigger, g.bRightTrigger);
@@ -127,7 +145,7 @@ namespace coa::InputSwitch
 		if (auto* ui = RE::UI::GetSingleton()) {
 			static std::size_t lastOpen = 0;
 			const std::size_t  open = ui->menuStack.size();
-			if (open != lastOpen) lastOpen = open, g_changed = true;
+			if (open != lastOpen) lastOpen = open, g_changed = true, g_menuMoved = std::chrono::steady_clock::now();
 		}
 		if (!g_changed.exchange(false)) return;
 		SKSE::GetTaskInterface()->AddUITask([] {

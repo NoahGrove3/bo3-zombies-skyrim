@@ -19,7 +19,7 @@
       "kind": "box",
       "label": "Echo Altar",
       "activateText": "Commune",
-      "model": "CurseOfAlduin\\shrine\\shrine.nif",
+      "model": "CurseOfAlduin\\shrine\\shrine_touch.nif",
       "cost": 950,
       "refs": "none",
       "verify": [

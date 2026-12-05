@@ -373,7 +373,12 @@ namespace coa::Compass
 		if (h.objOn) {
 			marks.push_back({ h.objAng, h.objDist, 1, h.objLabel });
 		}
-		h.compassOn = true;
+		// (Noah, Dec 5: "make sure the settings sliders and selections actually change in the game") Settings' Compass switch: ours
+		// follows Skyrim's own compass setting
+		{
+			static RE::Setting* show = RE::INIPrefSettingCollection::GetSingleton() ? RE::INIPrefSettingCollection::GetSingleton()->GetSetting("bShowCompass:Interface") : nullptr;
+			h.compassOn = !show || show->GetBool();
+		}
 		h.heading = heading;
 		{  // the shout you have equipped and its cooldown (Noah: a shout card under the spell icons, bottom right) - the
 			// game's own recovery time, or our own count from when you spoke it, whichever is longer

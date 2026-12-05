@@ -118,6 +118,21 @@ def smooth(x, a, b):
     return t * t * (3 - 2 * t)
 
 
+def navel(b):
+    """the navel's height: on the belly's middle line, the deepest point (nearest the spine) between the crotch and the ribs"""
+    fs = front_sign(b)
+    z0 = crotch(b)
+    X, Y, Z = b.V[:, 0], b.V[:, 1] * fs, b.V[:, 2]
+    m = (np.abs(X) < 1.0) & (Z > z0 + 12) & (Z < z0 + 26) & (Y > np.median(Y[(Z > z0 + 12) & (Z < z0 + 26)]))
+    zz, yy = Z[m], Y[m]
+    o = np.argsort(zz); zz, yy = zz[o], yy[o]
+    # the belly's line smoothed; the navel where the skin dips furthest under it
+    k = np.convolve(yy, np.ones(9) / 9, mode='same')
+    dip = k - yy
+    dip[:5] = dip[-5:] = -1
+    return float(zz[np.argmax(dip)])
+
+
 def briefs(b, female):
     """the pelvis wrapped from a little below the navel to a cut across the top of each thigh, higher at the hip (a brief's leg
     opening), fuller behind - as a field over the body, positive where the cloth is (its edge where it crosses 0, cut smooth)"""
@@ -125,10 +140,12 @@ def briefs(b, female):
     z0 = crotch(b)
     X, Y, Z = b.V[:, 0], b.V[:, 1] * fs, b.V[:, 2]
     fr = smooth(Y, -2.0, 2.0)                     # (0 behind, 1 in front)
-    top = z0 + (13.5 if female else 14.5) + 1.2 * (1 - fr)   # (Noah: "fuller coverage" - up to the navel's line)
+    # (Noah, Dec 5: "raise the shorts part of the underwear higher up" - his pick: "Up to the navel") the waistband at the navel,
+    # a little higher behind; his the same (Noah: "the male underwear to match the female in style and color")
+    top = navel(b) - 0.4 + 1.2 * (1 - fr)
     side = np.maximum(np.abs(X) - 2.0, 0.0)
     cut = z0 - 6.0 + 0.04 * side - 0.5 * (1 - fr)   # (Noah: "fuller coverage" - shorts: a level hem a hand below the crotch)
-    arms = b.weight('Arm', 'Hand', 'Clavicle')
+    arms = b.weight('Arm', 'arm', 'Hand', 'Finger', 'Clavicle')   # (Dec 5: 'Forearm' too - the raised waistband reached her wrists)
     return np.minimum.reduce([top - Z, Z - cut, (0.3 - arms) * 20.0, Z - (z0 - 4.0)])
 
 
@@ -141,7 +158,18 @@ def bandeau(b):
     X, Y, Z = b.V[:, 0], b.V[:, 1] * fs, b.V[:, 2]
     fr = smooth(Y, -3.0, 2.0)
     arms = b.weight('UpperArm', 'Forearm', 'Hand', 'UpperarmTwist')
-    upper = under + 7.0 + (over + 3.0 - under - 7.0) * fr   # (taller: well over the breasts in front, a deep band behind)
+    # (Noah, Dec 5: "instead of making a hard line across the top of the top part ... make it a curve" - his pick: "Sweetheart")
+    # in front the edge rounds up over each breast and dips between them, easing down to the band's line round the back
+    tp = tips(b)
+    xt = np.mean([abs(t[0][0]) for t in tp]) if tp else 5.0
+    zt = np.mean([t[0][2] for t in tp]) if tp else (under + over) * 0.5
+    ax = np.abs(X)
+    peak = over + 3.6                                   # (over each breast's middle: well over it)
+    centre = max(zt + 3.0, peak - 2.6)                  # (the dip between them: gentle, still well over the nipples)
+    side = over + 0.6                                   # (out at the arms, before it eases down round the back)
+    u = np.clip(ax / xt, 0.0, 1.0)
+    front = np.where(ax <= xt, centre + (peak - centre) * np.sin(u * math.pi / 2) ** 0.8, peak - (peak - side) * smooth(ax, xt, xt + 6.0))
+    upper = under + 7.0 + (front - under - 7.0) * fr
     band = np.minimum.reduce([Z - (under - 2.5), upper - Z, 18.5 - np.abs(X), (0.25 - arms) * 20.0])
     return band
 
@@ -331,7 +359,7 @@ def nipples_smoothed(b, it=220):
         w = np.zeros(len(b.V))
         for tip, _ in tips(b):
             d = np.linalg.norm(b.V - tip, axis=1)
-            w = np.maximum(w, smooth(d, 4.6, 2.4))
+            w = np.maximum(w, smooth(d, 9.0, 4.5))   # (Noah, Dec 5: "I can still see the nipple indent" - a wide patch: a dome, not a point)
         S = b.V.copy()
         for _ in range(it):
             S = S + 0.5 * w[:, None] * (avg(S) - S)
@@ -376,11 +404,11 @@ def fit(P0, Fl, offset, mask, P0n, skin=0.08, it=500):
     dl = d0[rep].copy()
     for _ in range(12):
         dl = np.maximum(dl * 0.97, 0.5 * dl + 0.5 * avg(dl))
-    for _ in range(60):
+    for _ in range(320):   # (Dec 5: spread over the whole cup - a gentle swell, no point to show where the nipple is)
         dl = 0.5 * dl + 0.5 * avg(dl)
     dl = dl[rep]
     if (d0 > 1e-3).any():   # (the blur takes the top off: raised until the soft mound clears each nipple)
-        dl = dl * min(3.0, max(1.0, float((d0[d0 > 1e-3] / np.maximum(dl[d0 > 1e-3], 1e-6)).max())))
+        dl = dl * min(40.0, max(1.0, float((d0[d0 > 1e-3] / np.maximum(dl[d0 > 1e-3], 1e-6)).max())))
     off = offset + dl
     # laid over the body with its nipples smoothed away, raised into a soft mound where they were: no print of them
     S = P0n + Nn * off[:, None]
@@ -411,7 +439,7 @@ def piece(b, recipe, Fl, offset, tipl=(), kind='briefs'):
 
 
 # ================================================================== the linen
-def linen_tex(edges_uv):
+def linen_tex(edges_uv, stem='linen'):
     """undyed linen: a fine plain weave, slubs in the thread, a soft mottle; a turned hem along every edge of the cloth (its
     uv edges drawn in) with a row of stitches beside it"""
     v, u = (np.mgrid[0:S, 0:S].astype(np.float32) + 0.5) / S
@@ -440,11 +468,11 @@ def linen_tex(edges_uv):
     dash = (np.sin((u + v) * S * math.pi / 7.0) > 0.2).astype(np.float32)
     rib = 0.5 + 0.5 * np.sin((u - v) * S * math.pi / 4.0)
     col = col * (1 + (0.18 + 0.25 * rib[..., None]) * hemA[..., None]) + np.array([26, 25, 28]) * (stA * dash)[..., None] * 0.6   # (on black: the band a shade lighter and ribbed, its stitches grey)
-    D = g.save(col, 'linen_d.dds')
+    D = g.save(col, f'{stem}_d.dds')
     h = 0.6 * weave + 0.2 * slub + 0.15 * slub2 + hemA * (1.0 + 0.6 * rib) - 0.6 * stA * dash
     nrm = height_to_normal(gaussian_filter(h, 0.6), 3.0)
     spec = np.full((S, S), 18.0, np.float32)
-    N = g.save(np.dstack([nrm, spec]), 'linen_n.dds', True)
+    N = g.save(np.dstack([nrm, spec]), f'{stem}_n.dds', True)
     return D, N
 
 
@@ -510,7 +538,16 @@ def cloth_morphs(b, P, Fl, morphs, k=40):
         C = (D[ii] * w[..., None]).sum(1)
         C = C + Nc * np.maximum(Dn - (C * Nc).sum(1), 0)[:, None]
         if 'Nipple' in mn or 'Areola' in mn:
-            C = Nc * np.maximum(Dn, 0)[:, None]
+            # (Dec 5: the sliders' push spread as a dome over the cup round each tip - the full push at the tip, none at the cup's
+            # edge - so the cloth swells smoothly and never takes the nipple's shape)
+            push = np.maximum(Dn, 0)
+            dome = np.zeros(len(P))
+            for tip, _ in tips(b):
+                dt = np.linalg.norm(P - tip, axis=1)
+                near = dt < 2.5
+                peak = float(push[near].max()) if near.any() else float(push.max())
+                dome = np.maximum(dome, peak * smooth(10.0 - dt, 0.0, 8.0))
+            C = Nc * np.maximum(dome, push * 0.0)[:, None]
         if np.abs(C).max() > 1e-4: out[mn] = C
     return out
 
@@ -531,8 +568,8 @@ def write_tri(path, shapes):
     path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(bytes(b))
 
 
-def write(name, body_nif, pieces, mat):
-    lines = [f'template {body_nif}', f'out {MESHDIR / (name + ".nif")}', f'partition {PARTITION}', f'bodytri {TRI_OUT}']
+def write(name, body_nif, pieces, mat, tri_out=None):
+    lines = [f'template {body_nif}', f'out {MESHDIR / (name + ".nif")}', f'partition {PARTITION}', f'bodytri {tri_out or TRI_OUT}']
     for sname, (P, UV, BW, Fl) in pieces.items():
         N = normals(P, Fl)
         lines.append(f'shape {sname} {mat}')
@@ -611,7 +648,8 @@ def build(do_render=False):
     tool('nifexport'); tool('skinglove')
     made = {}
     edges = []
-    # (him: the male bodies in use already wear theirs - HIMBO its boxers, Skyrim's own its loincloth - so only she is dressed here)
+    # (Noah, Dec 5: "I also want the male underwear to match the female in style and color but just the bottom part where the "pants"
+    # would be the male doesn't need a top") his shorts, as hers, on HIMBO's body (its own boxers hidden in the game, src/Classes.cpp)
     for sex, shape in (('female', '3BA'),):
         bodies = {w: Body(GAME / f'{sex}body_{w}.nif', shape) for w in (0, 1)}
         b1 = bodies[1]
@@ -626,6 +664,13 @@ def build(do_render=False):
             _, UV, _, _ = piece(b1, recipe, Fl, off)
             edges += boundary_uv(Fl, UV, blend(b1, recipe, 0.0)[0])
     D, N = linen_tex(edges)
+    # (Noah, Dec 5: "I also want the male underwear to match the female in style and color but just the bottom part") HIMBO's
+    # body is open where its boxers are (they are the skin there), so his shorts are its boxers' own shape - a hair outside them,
+    # on their bones, with their sliders - in our linen, hemmed along their own edges; HIMBO's boxers are hidden under them in the
+    # game (src/Classes.cpp HideBoxers)
+    male = {w: Body(GAME / f'malebody_{w}.nif', 'HIMBO - Boxers') for w in (0, 1)}
+    mb = male[1]
+    Dm, Nm = linen_tex(boundary_uv(mb.F, mb.UV, mb.V), 'linen_m')
     global TEX
     TEX = np.asarray(Image.open(WORK / 'linen_d.dds.png').convert('RGB'), np.float32) / 255
     mat = f'diffuse={D} normal={N} spec=0.12 gloss=8'
@@ -633,16 +678,28 @@ def build(do_render=False):
         for w, b in bodies.items():
             tipl = ()   # (the nipple mound tried: it showed more, not less - left out)
             pieces = {f'{sex}_{k}': piece(b, recipe, Fl, off, tipl if k == 'bandeau' else (), k) for k, ((recipe, Fl), off) in parts.items()}
-            write(f'{sex}_underwear_{w}', GAME / f'{sex}body_{w}.nif', pieces, mat)
+            write(f'{sex}_underwear_{w}', GAME / f'{sex}body_{w}.nif', pieces, mat, f'CurseOfAlduin\\underwear\\{sex}_underwear.tri')
             if w == 1: worn = pieces
             if do_render and w == 1:
                 print('preview', render(f'{sex}_underwear', b, pieces))
-        morphs = read_tri(TRI_SRC, '3BA')
+        morphs = read_tri(GAME / f'{sex}body.tri', {'female': '3BA', 'male': 'HIMBO - Body'}[sex])
         b1 = bodies[1]
-        assert max(ids.max() for ids, _ in morphs.values()) < len(b1.V), 'femalebody.tri is not this body'
+        assert max(ids.max() for ids, _ in morphs.values()) < len(b1.V), f'{sex}body.tri is not this body'
         shapes = {sn: cloth_morphs(b1, P, Fl, morphs) for sn, (P, UV, BW, Fl) in worn.items()}
         write_tri(MESHDIR / f'{sex}_underwear.tri', shapes)
         print('morphs', {k: len(v) for k, v in shapes.items()})
+    matm = f'diffuse={Dm} normal={Nm} spec=0.12 gloss=8'
+    for w, bx in male.items():
+        P = bx.V + bx.N * 0.12
+        BW = [[(int(bx.B[i][k]), float(bx.W[i][k])) for k in range(4) if bx.W[i][k] > 0] for i in range(len(bx.V))]
+        write(f'male_underwear_{w}', GAME / f'malebody_{w}.nif', {'male_shorts': (P, bx.UV, BW, bx.F)}, matm, 'CurseOfAlduin\\underwear\\male_underwear.tri')
+    bm = read_tri(GAME / 'malebody.tri', 'HIMBO - Boxers')
+    shapes = {'male_shorts': {}}
+    for mn, (ids, dl) in bm.items():
+        C = np.zeros_like(mb.V); C[ids] = dl
+        if np.abs(C).max() > 1e-4: shapes['male_shorts'][mn] = C
+    write_tri(MESHDIR / 'male_underwear.tri', shapes)
+    print('male morphs', len(shapes['male_shorts']))
 
 
 if __name__ == '__main__':

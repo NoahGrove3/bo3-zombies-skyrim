@@ -23,6 +23,12 @@ WORK.mkdir(parents=True, exist_ok=True)
 TOOLS = pathlib.Path('/home/claude/tools')
 S = 0.6           # the download is ~700 across: the stand's altar is ~420
 LIFT = 36.0       # the platform's foot over the model's origin
+# (Noah, Dec 5: grass grew up through the altar's floor - his pick: "Raise the altars ... but make it look good and no floating
+# alters") the platform raised RAISE over its foot, its foot pushed out FLARE into a sloping stone skirt down to the ground: the
+# floor stands clear of the grass and the altar still sits in the ground. Everything on the altar rises with it (its dressing
+# sheet's heights, src/Shops.cpp kAltarRaise).
+RAISE = 40.0
+FLARE = 55.0
 TEX = 'CurseOfAlduin\\shrine\\'
 
 
@@ -336,6 +342,18 @@ def rising(name, tex, halo, n_sheets, alpha, top, extra_halo):
     run('fxwrite', job, name.replace('.nif', ''))
 
 
+def touch():
+    """(Noah, Dec 5: "the echo alter pop up shows when looking at the floor base. It should only show when looking at the center
+    stone") the Echo Altar you commune with is only its heart stone now: an unseen solid round the stone (it turns and floats inside
+    it) - the platform under it is a piece of its own (the dressing sheet's 'platform', no prompt)"""
+    src = mesh('heartstone.nif')
+    tmp = WORK / 'touch_empty.nif'
+    subprocess.run([str(TOOLS / 'nifdrop'), str(src), str(tmp), 'defaultobject:0'], check=True, capture_output=True)
+    z0, z1 = 175.0 + RAISE - 95.0, 175.0 + RAISE + 98.0
+    subprocess.run([str(TOOLS / 'nifcollide'), str(tmp), str(mesh('shrine_touch.nif')), '-44', '-44', f'{z0:.1f}', '44', '44', f'{z1:.1f}'], check=True)
+    print('shrine_touch.nif: the heart stone\'s solid, z', z0, '..', z1)
+
+
 def main():
     A = SRC / 'altar/textures'
     R = SRC / 'runestone/textures'
@@ -344,22 +362,27 @@ def main():
     pglo = dds(Image.fromarray((np.asarray(load(A / 'runestone_lp1_platform_Emissive.png', 1024), np.float32) * np.array([0.75, 1.0, 1.15])).clip(0, 255).astype(np.uint8)), 'altar_platform_g.dds')
     cdif = dds(load(A / 'runestone_lp1_pillars_BaseColor.png', 2048), 'altar_pillars_d.dds')
     cnrm = dds(normal(A / 'runestone_lp1_pillars_Normal.png', A / 'runestone_lp1_pillars_Roughness.png', 2048), 'altar_pillars_n.dds', alpha=True)
-    rdif = dds(load(R / 'rune_stone_low_DefaultMaterial_BaseColor.jpg', 2048), 'runerock_d.dds')
-    rnrm = dds(normal(R / 'rune_stone_low_DefaultMaterial_Normal.jpg', R / 'rune_stone_low_DefaultMaterial_Roughness.jpg', 2048), 'runerock_n.dds', alpha=True)
-    rglo = dds(Image.fromarray((np.asarray(load(R / 'rune_stone_low_DefaultMaterial_Emissive.jpg', 2048), np.float32) * 1.3).clip(0, 255).astype(np.uint8)), 'runerock_g.dds')
 
     # the platform and the columns (no stone): walkable, the columns solid
     col = [(194, 0, 222), (96.5, -168, 270), (-96.6, -167.5, 340), (-193.4, 0, 270), (-96.6, 167.5, 340), (97.6, 168, 340)]
     lines = [f'in {SRC / "altar/source/runestone_lp.fbx"}', f'out {mesh("shrine.nif")}', f'scale {S}', 'rotate 90 0 0', 'ground 1', f'offset 0 0 {LIFT}',
-             'skip stone',
+             'skip stone', f'lift {LIFT + 0.5:.1f} {RAISE:.1f} {FLARE:.1f}',
              # (Noah: "I always get caught on some invisible blocker walking onto the altar") the old box stood 38 units
-             # straight up at the rim, its corners past the round steps: now a gentle ramp up the steps (29 degrees) to the top
-             f'collidefrustum -150 -150 150 150 {LIFT + 32:.1f} {LIFT:.1f} 62',
+             # straight up at the rim, its corners past the round steps: now a gentle ramp up the steps (29 degrees) to the top -
+             # (Dec 5) up the raised platform's skirt and steps, as gentle
+             f'collidefrustum -150 -150 150 150 {LIFT + 32 + RAISE:.1f} {LIFT:.1f} {62 + FLARE + 20:.1f}',
              f'mat platform diffuse={pdif} normal={pnrm} glow={pglo} emit=0.4,0.8,1.0 emitmult=1.8 spec=0.3 gloss=30',
              f'mat pillars diffuse={cdif} normal={cnrm} spec=0.25 gloss=25']
     for x, y, h in col:
-        lines.append(f'collidebox2 {x - 16:.1f} {y - 16:.1f} {LIFT:.1f} {x + 16:.1f} {y + 16:.1f} {LIFT + h * S:.1f}')
+        lines.append(f'collidebox2 {x - 16:.1f} {y - 16:.1f} {LIFT:.1f} {x + 16:.1f} {y + 16:.1f} {LIFT + h * S + RAISE:.1f}')
     run('modelconv', lines, 'shrine')
+    touch()
+    if '--shrine' in sys.argv:
+        return
+
+    rdif = dds(load(R / 'rune_stone_low_DefaultMaterial_BaseColor.jpg', 2048), 'runerock_d.dds')
+    rnrm = dds(normal(R / 'rune_stone_low_DefaultMaterial_Normal.jpg', R / 'rune_stone_low_DefaultMaterial_Roughness.jpg', 2048), 'runerock_n.dds', alpha=True)
+    rglo = dds(Image.fromarray((np.asarray(load(R / 'rune_stone_low_DefaultMaterial_Emissive.jpg', 2048), np.float32) * 1.3).clip(0, 255).astype(np.uint8)), 'runerock_g.dds')
 
     # the heart stone, then lit
     stone_obj()

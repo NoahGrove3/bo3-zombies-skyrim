@@ -1794,9 +1794,10 @@ UW_SLOT = 1 << (52 - 30)
 UW_RACES = [0x013740, 0x013741, 0x013742, 0x013743, 0x013744, 0x013745, 0x013746, 0x013747, 0x013748, 0x013749,
             0x067CD8, 0x088794, 0x08883A, 0x08883C, 0x08883D, 0x088840, 0x088844, 0x088845, 0x088846, 0x088884, 0x0A82B9, 0x0A82BA, 0x10760A]
 uw = z('CurseOfAlduin\\underwear\\female_underwear_1.nif')
+uwm = z('CurseOfAlduin\\underwear\\male_underwear_1.nif')   # (Noah, Dec 5: his shorts, matching hers)
 recs['ARMA'].append(record('ARMA', fid('ARMA', 'underwear'), [
     sub('EDID', z('COA_UnderwearAA')), sub('BOD2', struct.pack('<II', UW_SLOT, 2)), sub('RNAM', struct.pack('<I', 0x19)),
-    sub('DNAM', bytes.fromhex('050502020000001700000000')), sub('MOD3', uw)] + [sub('MODL', struct.pack('<I', r)) for r in UW_RACES]))
+    sub('DNAM', bytes.fromhex('050502020000001700000000')), sub('MOD2', uwm), sub('MOD3', uw)] + [sub('MODL', struct.pack('<I', r)) for r in UW_RACES]))
 recs['ARMO'].append(record('ARMO', fid('ARMO', 'underwear'), [
     sub('EDID', z('COA_Underwear')), sub('OBND', bytes(12)), sub('FULL', z('Underwear')), sub('BOD2', struct.pack('<II', UW_SLOT, 2)),
     sub('RNAM', struct.pack('<I', 0x19)), sub('MODL', struct.pack('<I', fid('ARMA', 'underwear'))),

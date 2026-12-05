@@ -2336,13 +2336,27 @@ namespace coa::Classes
 		}
 		return uw;
 	}
+	// (Noah, Dec 5: "the male underwear to match the female in style and color") his shorts are HIMBO's boxers' own shape in our linen
+	// (tools/underwear.py): the body's own boxers, under them, are hidden - in either view, each time the body is drawn anew
+	void HideBoxers(RE::PlayerCharacter* a_p)
+	{
+		for (const bool first : { false, true }) {
+			auto* root = a_p->Get3D(first);
+			if (!root) continue;
+			RE::BSVisit::TraverseScenegraphGeometries(root, [](RE::BSGeometry* g) {
+				if (g && g->name == "HIMBO - Boxers" && !g->GetAppCulled()) g->SetAppCulled(true);
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
+	}
 	void DressUnder(bool a_anySex)
 	{
+		(void)a_anySex;   // (Dec 5: his too - every character wears ours)
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		auto* uw = Underwear();
 		auto* em = RE::ActorEquipManager::GetSingleton();
 		if (!p || !uw || !em || p->IsDead() || !p->Is3DLoaded()) return;
-		if (!a_anySex && !(p->GetActorBase() && p->GetActorBase()->IsFemale())) return;
+		const bool male = !(p->GetActorBase() && p->GetActorBase()->IsFemale());
 		// (ours is its own slot, not the body's: a robe or cuirass going on no longer pushes it off by itself - it comes off here
 		// the moment the body is covered, so it never shows through what you wear, and goes back on the moment it isn't)
 		auto* body = p->GetWornArmor(RE::BGSBipedObjectForm::BipedObjectSlot::kBody);
@@ -2351,7 +2365,10 @@ namespace coa::Classes
 			if (on) em->UnequipObject(p, uw, nullptr, 1, nullptr, false, false, false, true);
 			return;
 		}
-		if (on) return;
+		if (on) {
+			if (male) HideBoxers(p);
+			return;
+		}
 		if (p->GetItemCount(uw) <= 0) p->AddObjectToContainer(uw, nullptr, 1, nullptr);
 		em->EquipObject(p, uw, nullptr, 1, nullptr, false, false, false, true);
 	}

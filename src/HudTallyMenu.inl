@@ -118,7 +118,7 @@ bool TmBack(ImDrawList* fg, ImVec2 size, ImVec2 cur, bool click, float a)
 }
 
 // a question in our style: the scene dimmed, the words in the middle, YES and NO under them. Returns 1 yes, 0 no, -1 asking.
-int TmAsk(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, const std::string& a_sub, ImVec2 cur, bool click, const TmIn& in, int& a_focus)
+int TmAsk(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, const std::string& a_sub, ImVec2 cur, bool click, const TmIn& in, int& a_focus, const char* a_yes = "YES", const char* a_no = "NO")
 {
 	const float W = size.x, H = size.y, u = TU(size);
 	fg->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 2, 1, static_cast<int>(170 * a)));
@@ -129,8 +129,8 @@ int TmAsk(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, const
 	a_focus = std::clamp(a_focus + in.sides + in.moves, 0, 1);
 	bool hy = false, hn = false;
 	const float y = H * 0.50f;
-	const bool  cy = TmWord(fg, HFB(), 1.6f * u, W * 0.5f - 6.0f * u, y, "YES", a_focus == 0, cur, click, 0.35f, a, &hy);
-	const bool  cn = TmWord(fg, HFB(), 1.6f * u, W * 0.5f + 6.0f * u, y, "NO", a_focus == 1, cur, click, 0.35f, a, &hn);
+	const bool  cy = TmWord(fg, HFB(), 1.6f * u, W * 0.5f - 6.0f * u, y, a_yes, a_focus == 0, cur, click, 0.35f, a, &hy);
+	const bool  cn = TmWord(fg, HFB(), 1.6f * u, W * 0.5f + 6.0f * u, y, a_no, a_focus == 1, cur, click, 0.35f, a, &hn);
 	if (hy) a_focus = 0;
 	if (hn) a_focus = 1;
 	const int  h = TmHints(fg, size, { { g_padLast ? Hud::PadWord("A") : std::string("ENTER"), "CHOOSE" }, { g_padLast ? Hud::PadWord("B") : std::string("ESC"), "NO" } }, cur, click, a);
@@ -750,6 +750,16 @@ std::vector<std::vector<TOpt>>& SettingsTabs()
 }
 #include "HudKeybinds.inl"
 
+// the value one step on from a_v (a switch flipped, the next name, a slider's next notch)
+float TmStepped(const TOpt& o, float v, int a_dir)
+{
+	if (o.kind == 0) return v != 0.0f ? 0.0f : 1.0f;
+	if (o.kind == 1) {
+		const int n = std::max<int>(1, static_cast<int>(o.names.size()));
+		return static_cast<float>((static_cast<int>(v) + a_dir + n) % n);
+	}
+	return std::clamp(std::round((v + o.step * static_cast<float>(a_dir)) / o.step) * o.step, o.mn, o.mx);
+}
 void TmStep(TOpt& o, int a_dir)
 {
 	const float v = o.get();
@@ -776,6 +786,45 @@ bool TmSettings(ImDrawList* fg, ImVec2 size, float now, float a, ImVec2 cur, boo
 	if (!g_mouseHeld) dragRow = -1;
 	const float W = size.x, H = size.y, u = TU(size);
 	auto& tabs = SettingsTabs();
+	// (Noah, Dec 5: "make sure the settings sliders and selections actually change in the game ... Also add a save button for any changes
+	// made in the settings so it actually applies" - his pick for leaving with changes unsaved: "Ask: Save or Discard") a change waits
+	// here, shown as it will be, until SAVE puts every one into the game at once (and Skyrim's own into SkyrimPrefs.ini)
+	static std::map<int, float> pend;          // (its options' tab * 1000 + row) -> the value chosen
+	static int  askFocus = 0;
+	static bool asking = false;
+	static float savedFor = 0.0f;
+	savedFor = std::max(0.0f, savedFor - dt);
+	auto saveAll = [&] {
+		for (const auto& [k, v] : pend) {
+			auto& o = tabs[static_cast<std::size_t>(k / 1000)][static_cast<std::size_t>(k % 1000)];
+			o.set(v);
+		}
+		const std::size_t n = pend.size();
+		pend.clear();
+		if (auto* pl = RE::PlayerCharacter::GetSingleton()) pl->GetPlayerRuntimeData().difficulty = static_cast<std::int32_t>(TPrefGet("iDifficulty:GamePlay", 2));   // (the game's own difficulty, not only its file)
+		if (g_tmPrefsDirty) {
+			if (auto* c = RE::INIPrefSettingCollection::GetSingleton()) c->WriteAllSettings();
+			g_tmPrefsDirty = false;
+		}
+		savedFor = 2.5f;
+		Audio::Ui(gen::Sound::ui_select, 0.9f);
+		logger::info("settings: saved - {} changes put into the game", n);
+	};
+	if (asking) {
+		TmIn ain = in;
+		const bool cancel = ain.backs > 0;
+		ain.backs = 0;
+		const int ans = TmAsk(fg, size, a, "SAVE YOUR CHANGES?", std::to_string(pend.size()) + (pend.size() == 1 ? " setting changed" : " settings changed"), cur, click, ain, askFocus, "SAVE", "DISCARD");
+		if (cancel) asking = false;   // (B / Esc: back to the page, nothing lost)
+		else if (ans >= 0) {
+			if (ans == 1) saveAll();
+			else pend.clear(), logger::info("settings: changes discarded");
+			asking = false;
+			TmSettingsLeave();
+			return false;
+		}
+		return true;
+	}
 	TmHeading(fg, size, 6.0f * u, "SETTINGS", a);
 	static const char* kTabs[6] = { "GRAPHICS", "DISPLAY", "GAMEPLAY", "CONTROLS", "KEYBINDS", "AUDIO" };
 	static constexpr int kTabOf[6] = { 0, 1, 2, 3, 5, 4 };   // (the tab shown -> its options; KEYBINDS is drawn on its own)
@@ -827,8 +876,15 @@ bool TmSettings(ImDrawList* fg, ImVec2 size, float now, float a, ImVec2 cur, boo
 			const float lw = TMeasure(HF(), 1.2f * u, TmUpper(o.label), 0.16f).x;
 			TText(fg, HF(), 0.75f * u, { colL + 2.4f * u + lw, y + 0.42f * u }, Fade(kTGold, 0.7f * a), "RESTART", 0.25f);
 		}
-		// the value: < NAME > for a choice, ON / OFF, or a slider with its number
-		const float v = o.get();
+		// the value: < NAME > for a choice, ON / OFF, or a slider with its number (a change not yet saved: as chosen, marked)
+		const int   pk = kTabOf[tab] * 1000 + i;
+		const auto  pit = pend.find(pk);
+		const float v = pit != pend.end() ? pit->second : o.get();
+		if (pit != pend.end()) fg->AddCircleFilled({ colL + 0.75f * u, y + 0.75f * u }, 0.22f * u, Fade(kTGold, a), 12);
+		auto choose = [&](float nv) {
+			if (std::abs(nv - o.get()) < 1e-4f) pend.erase(pk);
+			else pend[pk] = nv;
+		};
 		if (o.kind == 2) {
 			const float bx0 = valC - 7.5f * u, bx1 = valC + 4.5f * u, by = y + 0.85f * u, t = (v - o.mn) / std::max(1e-6f, o.mx - o.mn);
 			fg->AddRectFilled({ bx0, by - 0.12f * u }, { bx1, by + 0.12f * u }, IM_COL32(255, 255, 255, static_cast<int>(40 * a)));
@@ -843,25 +899,47 @@ bool TmSettings(ImDrawList* fg, ImVec2 size, float now, float a, ImVec2 cur, boo
 				sel = i;
 				const float nv = o.mn + (o.mx - o.mn) * std::clamp((cur.x - bx0) / (bx1 - bx0), 0.0f, 1.0f);
 				const float sv = std::clamp(std::round(nv / o.step) * o.step, o.mn, o.mx);
-				if (std::abs(sv - v) > o.step * 0.25f) o.set(sv), Audio::Ui(gen::Sound::sx_menu_slider, 0.7f);
+				if (std::abs(sv - v) > o.step * 0.25f) choose(sv), Audio::Ui(gen::Sound::sx_menu_slider, 0.7f);
 			}
 		} else {
 			const std::string sv = o.kind == 0 ? std::string(v != 0.0f ? "ON" : "OFF") : (o.names.empty() ? std::string() : o.names[std::clamp(static_cast<std::size_t>(std::max(0.0f, v)), std::size_t{ 0 }, o.names.size() - 1)]);
 			TTextC(fg, HFB(), 1.15f * u, valC, y + 0.12f * u, Fade(lit ? kTAcc : (o.kind == 0 && v == 0.0f ? kTLab : kTTxt), a), sv, 0.18f);
 			const float sw = TMeasure(HFB(), 1.15f * u, sv, 0.18f).x;
 			bool hl = false, hr = false;
-			if (TmWord(fg, HFB(), 1.2f * u, valC - sw * 0.5f - 2.2f * u, y + 0.05f * u, "<", false, cur, click, 0.0f, lit ? a : 0.5f * a, &hl)) TmStep(o, -1);
-			else if (TmWord(fg, HFB(), 1.2f * u, valC + sw * 0.5f + 2.2f * u, y + 0.05f * u, ">", false, cur, click, 0.0f, lit ? a : 0.5f * a, &hr)) TmStep(o, 1);
-			else if (click && over && std::abs(cur.x - valC) < sw * 0.5f + 1.0f * u) TmStep(o, 1);
+			const auto step = [&](int d) { choose(TmStepped(o, v, d)); Audio::Ui(gen::Sound::ui_move, 0.8f); };
+			if (TmWord(fg, HFB(), 1.2f * u, valC - sw * 0.5f - 2.2f * u, y + 0.05f * u, "<", false, cur, click, 0.0f, lit ? a : 0.5f * a, &hl)) step(-1);
+			else if (TmWord(fg, HFB(), 1.2f * u, valC + sw * 0.5f + 2.2f * u, y + 0.05f * u, ">", false, cur, click, 0.0f, lit ? a : 0.5f * a, &hr)) step(1);
+			else if (click && over && std::abs(cur.x - valC) < sw * 0.5f + 1.0f * u) step(1);
 		}
 	}
-	if (n > 0 && in.sides) TmStep(opts[sel], in.sides > 0 ? 1 : -1);
-	if (n > 0 && in.accepts > 0 && opts[sel].kind != 2) TmStep(opts[sel], 1);
+	auto keyStep = [&](int d) {
+		auto& o = opts[sel];
+		const int   pk = kTabOf[tab] * 1000 + sel;
+		const auto  pit = pend.find(pk);
+		const float nv = TmStepped(o, pit != pend.end() ? pit->second : o.get(), d);
+		if (std::abs(nv - o.get()) < 1e-4f) pend.erase(pk);
+		else pend[pk] = nv;
+		Audio::Ui(o.kind == 2 ? gen::Sound::sx_menu_slider : gen::Sound::ui_move, 0.8f);
+	};
+	if (n > 0 && in.sides) keyStep(in.sides > 0 ? 1 : -1);
+	if (n > 0 && in.accepts > 0 && opts[sel].kind != 2) keyStep(1);
+	// SAVE: under the list - X / Square, X or Delete on the keyboard, or a click
+	{
+		const float sy = top + rowH * static_cast<float>(n) + 1.6f * u;
+		const bool  any = !pend.empty();
+		bool hv = false;
+		const std::string word = any ? "SAVE CHANGES" : "SAVED";
+		const bool hit = TmWord(fg, HFB(), 1.35f * u, W * 0.5f, sy, word, any, cur, click && any, 0.3f, any ? a : 0.45f * a, &hv);
+		TTextC(fg, HF(), 0.8f * u, W * 0.5f, sy + 2.1f * u, Fade(kTLab, (any ? 0.9f : 0.4f) * a), (g_padLast ? Hud::PadWord("X") : std::string("X")) + (any ? "  TO SAVE" : ""), 0.25f);
+		if (any && (hit || in.dels > 0)) saveAll();
+		if (savedFor > 0.0f) TTextC(fg, Inter(), 0.95f * u, W * 0.5f, sy + 3.6f * u, Fade(kTAcc, a * std::min(1.0f, savedFor)), "Saved - your changes are in the game now.");
+	}
 	if (g_tmRestartChanged) TTextC(fg, Inter(), 0.95f * u, W * 0.5f, H - 7.0f * u, Fade(kTGold, a), "Settings marked RESTART take effect the next time you start Skyrim.");
 	const bool pad = g_padLast;
 	const int h = TmHints(fg, size, { { pad ? Hud::PadWord("LB") + " " + Hud::PadWord("RB") : std::string("Q  E"), "TAB" }, { pad ? std::string("D-PAD") : std::string("ARROWS"), "CHANGE" }, { pad ? Hud::PadWord("B") : std::string("ESC"), "BACK" } }, cur, click, a);
 	if (h == 0) tab = (tab + 1) % 6, sel = 0;
 	if (h == 2 || in.backs > 0 || TmBack(fg, size, cur, click, a)) {
+		if (!pend.empty()) { asking = true, askFocus = 0; return true; }   // (changes unsaved: Save or Discard first)
 		TmSettingsLeave();
 		return false;
 	}

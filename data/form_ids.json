@@ -2726,6 +2726,7 @@
   "EFSH:sheen_frost_t2": "0x619",
   "EFSH:sheen_shock_t2": "0x61a",
   "EFSH:sheen_iceblue_t2": "0x61b",
-  "EFSH:sheen_navy_t2": "0x61c"
+  "EFSH:sheen_navy_t2": "0x61c",
+  "STAT:platform": "0x61d"
  }
 }

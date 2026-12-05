@@ -2043,25 +2043,26 @@ namespace coa::gen
 		ObjectDef{ "tablet", "Tablet of Mysteries", 7, 1500, -1, 0xEB4, 1.0f, false },
 	} };
 	struct DressDef { int object; std::uint32_t formId; bool light; float x, y, z, scale, spin; bool freed, held; };  // held: only while the city is still cursed
-	inline constexpr std::array<DressDef, 18> kDress{ {
+	inline constexpr std::array<DressDef, 19> kDress{ {
 		DressDef{ 0, 0x926, false, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, false, false },
-		DressDef{ 0, 0xC87, false, 0.0f, 0.0f, 175.0f, 1.0f, 8.0f, false, true },
-		DressDef{ 0, 0xC88, false, 0.0f, 0.0f, 175.0f, 1.0f, 8.0f, true, false },
-		DressDef{ 0, 0xC89, false, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, true, false },
-		DressDef{ 0, 0xC8B, false, 194.0f, 0.0f, 204.6f, 1.0f, 6.0f, false, false },
-		DressDef{ 0, 0xC8C, false, 96.5f, -168.0f, 231.6f, 1.0f, 7.0f, false, false },
-		DressDef{ 0, 0xC8D, false, -96.6f, -167.5f, 282.0f, 1.0f, 8.0f, false, false },
-		DressDef{ 0, 0xC8E, false, -193.4f, 0.0f, 231.6f, 1.0f, 9.0f, false, false },
-		DressDef{ 0, 0xC8F, false, -96.6f, 167.5f, 282.0f, 1.0f, 10.0f, false, false },
-		DressDef{ 0, 0xC90, false, 97.6f, 168.0f, 282.0f, 1.0f, 11.0f, false, false },
-		DressDef{ 0, 0xBCF, true, 0.0f, 0.0f, 260.0f, 1.0f, 0.0f, false, false },
-		DressDef{ 0, 0x84D, false, 0.0f, 0.0f, 250.0f, 0.18f, 0.0f, true, false },
-		DressDef{ 0, 0x84E, true, 0.0f, 0.0f, 270.0f, 1.0f, 0.0f, false, false },
-		DressDef{ 0, 0xBFA, true, 0.0f, 0.0f, 260.0f, 1.0f, 0.0f, true, false },
-		DressDef{ 0, 0xBFB, false, 0.0f, 0.0f, 150.0f, 0.4f, 0.0f, true, false },
+		DressDef{ 0, 0x61D, false, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, false, false },
+		DressDef{ 0, 0xC87, false, 0.0f, 0.0f, 215.0f, 1.0f, 8.0f, false, true },
+		DressDef{ 0, 0xC88, false, 0.0f, 0.0f, 215.0f, 1.0f, 8.0f, true, false },
+		DressDef{ 0, 0xC89, false, 0.0f, 0.0f, 40.0f, 1.0f, 0.0f, true, false },
+		DressDef{ 0, 0xC8B, false, 194.0f, 0.0f, 244.6f, 1.0f, 6.0f, false, false },
+		DressDef{ 0, 0xC8C, false, 96.5f, -168.0f, 271.6f, 1.0f, 7.0f, false, false },
+		DressDef{ 0, 0xC8D, false, -96.6f, -167.5f, 322.0f, 1.0f, 8.0f, false, false },
+		DressDef{ 0, 0xC8E, false, -193.4f, 0.0f, 271.6f, 1.0f, 9.0f, false, false },
+		DressDef{ 0, 0xC8F, false, -96.6f, 167.5f, 322.0f, 1.0f, 10.0f, false, false },
+		DressDef{ 0, 0xC90, false, 97.6f, 168.0f, 322.0f, 1.0f, 11.0f, false, false },
+		DressDef{ 0, 0xBCF, true, 0.0f, 0.0f, 300.0f, 1.0f, 0.0f, false, false },
+		DressDef{ 0, 0x84D, false, 0.0f, 0.0f, 290.0f, 0.18f, 0.0f, true, false },
+		DressDef{ 0, 0x84E, true, 0.0f, 0.0f, 310.0f, 1.0f, 0.0f, false, false },
+		DressDef{ 0, 0xBFA, true, 0.0f, 0.0f, 300.0f, 1.0f, 0.0f, true, false },
+		DressDef{ 0, 0xBFB, false, 0.0f, 0.0f, 190.0f, 0.4f, 0.0f, true, false },
 		DressDef{ 0, 0xC27, false, 0.0f, -380.0f, 0.0f, 1.0f, 0.0f, true, false },
-		DressDef{ 0, 0xC28, true, 0.0f, 0.0f, 260.0f, 1.0f, 0.0f, true, false },
-		DressDef{ 0, 0xC84, false, 0.0f, 0.0f, 330.0f, 1.0f, 8.0f, true, false },
+		DressDef{ 0, 0xC28, true, 0.0f, 0.0f, 300.0f, 1.0f, 0.0f, true, false },
+		DressDef{ 0, 0xC84, false, 0.0f, 0.0f, 370.0f, 1.0f, 8.0f, true, false },
 	} };
 	inline constexpr std::uint32_t kHeartStone = 0xC87, kHeartStoneLit = 0xC88;  // the Echo Altar's heart stone (dressing)
 	inline constexpr std::uint32_t kFreedRunes = 0xC84, kHeartMotes = 0xC89;  // a freed altar's golden rune circle and its rising motes (they grow / fade in as it is freed)

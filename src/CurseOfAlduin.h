@@ -709,6 +709,7 @@ namespace coa
 			float               reviveFrac{ -1 };  // reviving a friend: 0..1 (-1 none near)
 			float               helpFrac{ -1 };    // down: a friend reviving us, 0..1 (-1 nobody)
 			std::string         helpName;          // down: who
+			float               helpSeconds{ kReviveSeconds };  // down: how long that revive takes in all
 			std::string         reviveName;
 			std::vector<Fallen> fallen;           // friends down right now
 			struct Mark { std::string name; float x, y, dist; bool front; Life life; float hp{ 1.0f }; float ang{ 0 }; int cls{ -1 }; float left{ 0 }; float help{ -1 }; };  // left: down, seconds to bleed out; help: being revived 0..1  // cls: their class  // hp: 0..1 from their figure
@@ -721,6 +722,7 @@ namespace coa
 		bool ActivateHeld();                           // Activate (E / A) is down right now
 		Life State();
 		View Now();
+		bool QuickReviving();                          // (Quick Revive Draught) down, its draught reviving you
 		Out  Outgoing();                               // Net: what to tell the party
 		void Heard(std::uint64_t a_from, const std::string& a_name, std::uint8_t a_life, const RE::NiPoint3& a_at, float a_left, std::int8_t a_wonder = -1, std::int8_t a_cls = -1, std::uint32_t a_credit = 0, std::int8_t a_held = 0, std::uint64_t a_helping = 0, float a_helpFrac = 0, std::uint64_t a_me = 0);
 		int  FriendsShort(int a_town, int a_need, std::string* a_names = nullptr);  // (co-op altars) friends in the party with fewer than a_need own trials there
@@ -1073,7 +1075,9 @@ namespace coa
 		float SinceZombieHit(RE::FormID a_zombie);  // seconds since this one's blow last landed (large: never)
 		void Tick();
 		bool SelfRevive();         // just risen: a killing blow is caught for a moment
-		bool QuickRevive();        // (Quick Revive Draught) a fall caught once: up where you stand, the draught spent
+		bool QuickReady();         // (Quick Revive Draught) held: a fall will be caught
+		bool TakeQuickRevive();    // ... a fall: the draught spent (its slot opens), true if it was held
+		void QuickRevived();       // ... its revive done: on your feet, whole, a moment of grace
 		float ReviveSecondsMult(); // (Quick Revive Draught) reviving a friend takes half as long
 		void SelfHit();            // your own spell hit you: what it took is given back
 		void RearmAfterLoad();     // a moment after a load: the first-person hands rebuilt

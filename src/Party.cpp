@@ -217,6 +217,13 @@ namespace coa::Party
 	namespace
 	{
 		float           g_soloT = -1.0f;  // seconds since you fell (-1: standing)
+		// (Noah, Dec 5: "the quick revive perk should make it so the player gets downed like they would in co-op then get revived from
+		// the perk. It should be the same visual as the co-op downed UI the drain bar and the revive bar then the player gets back up.
+		// Make sure this actually works and doesn't glitch or load a save in the middle of being revived") alone or in a party, a fall
+		// with the draught held: down as in co-op - the bar draining a moment, then the draught's revive filling under it - and up.
+		// No save is loaded (the solo fall's screen never starts), nothing lands on you while you lie there, and a load mid-way ends it
+		float           g_qrT = -1.0f;    // seconds since a Quick Revive fall (-1: none)
+		constexpr float kQrDrain = 1.5f, kQrRevive = kReviveSeconds * 0.5f;
 		bool            g_soloPressed = false;
 		bool            g_soloLoading = false;
 		std::atomic<int> g_fallGen{ 0 };  // (the audit) each fall, rise and load a new number: a stale save-load task does nothing
@@ -282,6 +289,47 @@ namespace coa::Party
 			Stats::OnHurt();
 			logger::info("fallen: you fell (night {}, {} kills tonight) - no save is loaded, the wave begins again", line.night, line.kills);
 			(void)p;
+		}
+		void QuickFall(RE::PlayerCharacter* p)
+		{
+			g_qrT = 0.0f;
+			g_life = Life::Down, g_left = kDownSeconds;
+			FallControls(true);
+			Audio::LoopStop(Audio::kLoopCharge, 150), Audio::LoopStop(Audio::kLoopSpell, 150);
+			HoldDown();
+			Ghost(kGhostFall, true);
+			p->NotifyAnimationGraph("BleedoutStart");
+			Stats::OnHurt();
+			logger::info("party: down - the Quick Revive Draught takes hold");
+		}
+		// true while its revive runs (each frame: held down, the bar draining a moment, then the revive filling; done, you rise)
+		bool TickQuick(RE::PlayerCharacter* p)
+		{
+			if (g_qrT < 0.0f) return false;
+			const float dt = std::clamp(RE::GetSecondsSinceLastFrame(), 0.0f, 0.1f);
+			g_qrT += dt;
+			HoldDown();
+			if (g_qrT < kQrDrain) g_left = std::max(0.0f, g_left - dt);
+			if (g_qrT >= kQrDrain + kQrRevive) {
+				g_qrT = -1.0f;
+				Rise(1.0f, "Quick Revive");
+				FallControls(false);
+				Perks::QuickRevived();
+				if (auto* cm = RE::ControlMap::GetSingleton()) cm->ToggleControls(kFallControls, true, false);
+				const int gen = ++g_fallGen;
+				// (the stand looked at again a moment on, as after a fall: the knees let go, the ghost lifted after a breath of safety)
+				Tasks::Later(0.6f, [gen] {
+					if (gen != g_fallGen.load()) return;
+					if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+						pl->NotifyAnimationGraph("BleedOutStop"), pl->NotifyAnimationGraph("bleedOutStop");
+						if (pl->AsActorState()->IsBleedingOut()) pl->AsActorState()->actorState1.lifeState = RE::ACTOR_LIFE_STATE::kAlive;
+					}
+				});
+				Tasks::Later(2.0f, [] { if (g_qrT < 0.0f && g_soloT < 0.0f) Ghost(kGhostFall, false); });
+				logger::info("party: the Quick Revive Draught's revive done - up again");
+			}
+			(void)p;
+			return true;
 		}
 		void SoloRise(RE::PlayerCharacter* p)
 		{
@@ -358,7 +406,8 @@ namespace coa::Party
 				// (Helgen's own hold, and the grace after rising, see to a fall themselves)
 				if (!Save::Flag(Save::kFlagMoved) || Perks::SelfRevive()) return;
 				if (hp <= 1.0f || p->AsActorState()->IsBleedingOut()) {
-					if (!Perks::QuickRevive()) SoloFall(p);
+					if (Perks::TakeQuickRevive()) QuickFall(p);
+					else SoloFall(p);
 				}
 				return;
 			}
@@ -513,6 +562,7 @@ namespace coa::Party
 		std::scoped_lock l(g_lock);
 		g_at = p->GetPosition();
 		if (!active) {
+			if (TickQuick(p)) return;
 			if (g_life != Life::Alive) {
 				Rise(1.0f, "On your feet");
 			}
@@ -524,13 +574,17 @@ namespace coa::Party
 		// fallen: zero health (Skyrim holds an essential player in bleedout instead of killing them)
 		auto*       av = p->AsActorValueOwner();
 		const float hp = av->GetActorValue(RE::ActorValue::kHealth);
-		if (g_life == Life::Alive && (hp <= 1.0f || p->AsActorState()->IsBleedingOut()) && !Perks::SelfRevive() && !Perks::QuickRevive()) {
+		if (g_life == Life::Alive && (hp <= 1.0f || p->AsActorState()->IsBleedingOut()) && !Perks::SelfRevive() && Perks::TakeQuickRevive()) {
+			QuickFall(p);
+		} else if (g_life == Life::Alive && (hp <= 1.0f || p->AsActorState()->IsBleedingOut()) && !Perks::SelfRevive()) {
 			g_life = Life::Down, g_left = kDownSeconds;
 			Tablet::OnFell();   // (Noah: the donated weapon is lost if you fall)
 			// ("YOU ARE DOWN" is on the screen itself)
 			logger::info("party: down");
 		}
-		if (g_life == Life::Down) {
+		if (TickQuick(p)) {
+			// (the draught revives you: the drain held, a friend's revive not needed)
+		} else if (g_life == Life::Down) {
 			HoldDown();
 			for (auto who : g_reviveIn) {
 				Rise(0.5f, ("Revived by " + (g_remote.contains(who) ? g_remote[who].name : std::string("a friend"))).c_str());
@@ -637,12 +691,14 @@ namespace coa::Party
 	}
 
 	bool SoloFallen() { return g_soloT >= 0.0f; }
+	bool QuickReviving() { return g_qrT >= 0.0f; }
 	bool HoldsDeath() { return g_essentialSet && !g_wipeLoading; }
 
 	void OnLoad()
 	{
 		if (g_soloT >= 0.0f || g_soloLoading) logger::info("fallen: your save loaded - the fall is over");
-		g_soloT = -1.0f, g_soloLoading = false, g_soloPressed = false;
+		if (g_qrT >= 0.0f) logger::info("party: a save loaded during the Quick Revive's revive - it ends there");
+		g_soloT = -1.0f, g_soloLoading = false, g_soloPressed = false, g_qrT = -1.0f;
 		Director::NormalTime();
 		++g_fallGen;
 		FallControls(false);
@@ -692,7 +748,10 @@ namespace coa::Party
 		v.left = g_left;
 		v.watching = g_watchName;
 		v.reviveFrac = g_reviveWho ? std::clamp(g_reviveT / (kReviveSeconds * Perks::ReviveSecondsMult()), 0.0f, 1.0f) : -1.0f;
-		if (g_life == Life::Down && g_helpBy && Clock::now() - g_helpAt < std::chrono::milliseconds(700)) {
+		if (g_life == Life::Down && g_qrT >= 0.0f) {
+			v.helpFrac = g_qrT < kQrDrain ? -1.0f : std::clamp((g_qrT - kQrDrain) / kQrRevive, 0.0f, 1.0f);
+			v.helpName = "Quick Revive", v.helpSeconds = kQrRevive;
+		} else if (g_life == Life::Down && g_helpBy && Clock::now() - g_helpAt < std::chrono::milliseconds(700)) {
 			v.helpFrac = g_helpFrac;
 			v.helpName = g_remote.contains(g_helpBy) ? g_remote[g_helpBy].name : std::string("A friend");
 		}

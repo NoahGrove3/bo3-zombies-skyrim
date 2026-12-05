@@ -1738,7 +1738,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 
 			// Co-op: down (a bleed-out ring and the seconds left), dead (whom you watch), a friend to revive, friends down
-			if (Net::InLobby()) {
+			// (Noah, Dec 5: Quick Revive downs you as co-op does, alone too: the same screen - the drain, then its revive bar)
+			const bool soloQuick = !Net::InLobby() && Party::QuickReviving();
+			if (Net::InLobby() || soloQuick) {
 				const auto pv = Party::Now();
 				// where each friend is: a marker over them (their name, the distance), or at the screen's edge
 				for (const auto& m : pv.marks) {
@@ -1785,7 +1787,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					if (pv.helpFrac >= 0.0f) {
 						TxtC(dl, g_title, 24 * k, c.x, c.y + 50 * k, IM_COL32(150, 235, 255, 255), Upper(pv.helpName) + " IS REVIVING YOU", 1 * k, IM_COL32(0, 30, 50, 200));
 						ReviveBar(dl, { c.x, c.y + 92 * k }, 320 * k, 8 * k, pv.helpFrac);
-						TxtC(dl, g_num, 16 * k, c.x, c.y + 104 * k, IM_COL32(200, 230, 240, 220), std::to_string(static_cast<int>(std::ceil((1.0f - pv.helpFrac) * Party::kReviveSeconds))) + "s");
+						TxtC(dl, g_num, 16 * k, c.x, c.y + 104 * k, IM_COL32(200, 230, 240, 220), std::to_string(static_cast<int>(std::ceil((1.0f - pv.helpFrac) * pv.helpSeconds))) + "s");
+					} else if (soloQuick) {
+						TxtC(dl, g_body, 20 * k, c.x, c.y + 50 * k, IM_COL32(220, 210, 196, 230), "Your Quick Revive Draught takes hold...");
 					} else {
 						TxtC(dl, g_body, 20 * k, c.x, c.y + 50 * k, IM_COL32(220, 210, 196, 230), "A friend can revive you: they stand by you and hold E (A on a controller)");
 					}
@@ -1796,7 +1800,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					TxtC(dl, g_body, 20 * k, size.x / 2, size.y * 0.10f + 80 * k, IM_COL32(190, 180, 165, 220), "You rise again when a trial is complete, or at dawn");
 				}
 				// the party, left side under the night: each friend's badge, name, health and state (Edge: in the pause menu's Party page)
-				if (!Hud::kEdgeHud) {
+				if (!Hud::kEdgeHud && !soloQuick) {
 					float py = (s.round > 0 ? (s.nightActive && s.nightEvent >= 0 ? 200.0f : 172.0f) : 60.0f) * k;  // (under the night's plaque)
 					for (const auto& m : pv.marks) {
 						const bool  down = m.life == Party::Life::Down, dead = m.life == Party::Life::Dead;

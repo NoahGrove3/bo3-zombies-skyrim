@@ -50,7 +50,8 @@ int main(int argc, char** argv)
 	Vector3       boxLo, boxHi;              // weapons: attach point (Prn extra data), e.g. WeaponStaff
 	float         fit = 0;  // if set: scale so the longest side is this many units
 	std::set<std::string>      skip;
-	std::map<std::string, aiVector3D> meshOffset;  // final-units nudge per source mesh (e.g. a lid resting open)
+	std::map<std::string, aiVector3D> meshOffset;
+	float         liftCut = 0, liftDz = 0, liftFlare = 0;  // lift zcut dz flare: over zcut raised dz; at or under it, pushed out flare (a skirt)  // final-units nudge per source mesh (e.g. a lid resting open)
 	std::map<std::string, Mat> mats;
 	while (std::getline(jf, line)) {
 		std::istringstream ss(line);
@@ -69,6 +70,7 @@ int main(int argc, char** argv)
 		else if (k == "collidebox2") { Vector3 a, b; ss >> a.x >> a.y >> a.z >> b.x >> b.y >> b.z; extraBoxes.push_back({ a, b }); }
 		else if (k == "collidebox") { ss >> boxLo.x >> boxLo.y >> boxLo.z >> boxHi.x >> boxHi.y >> boxHi.z; boxSet = collide = true; }
 		else if (k == "fit") ss >> fit;
+		else if (k == "lift") ss >> liftCut >> liftDz >> liftFlare;
 		else if (k == "meshoffset") { std::string n; float x, y, z; ss >> n >> x >> y >> z; meshOffset[n] = { x, y, z }; }
 		else if (k == "skip") { std::string n; std::getline(ss >> std::ws, n); skip.insert(n); }
 		else if (k == "mat") {
@@ -160,6 +162,11 @@ int main(int argc, char** argv)
 			auto p = rot((meshGlobal[me] * me->mVertices[v]) * scale);
 			aiVector3D mo = meshOffset.count(me->mName.C_Str()) ? meshOffset[me->mName.C_Str()] : aiVector3D(0, 0, 0);
 			verts.emplace_back(p.x + shift.x + mo.x, p.y + shift.y + mo.y, p.z + shift.z + mo.z);
+			if (liftDz != 0) {
+				auto& w = verts.back();
+				if (w.z > liftCut) w.z += liftDz;
+				else if (const float r = std::hypot(w.x, w.y); r > 1.0f) w.x *= (r + liftFlare) / r, w.y *= (r + liftFlare) / r;
+			}
 			const auto& vv = verts.back();
 			bmin = Vector3(std::min(bmin.x, vv.x), std::min(bmin.y, vv.y), std::min(bmin.z, vv.z));
 			bmax = Vector3(std::max(bmax.x, vv.x), std::max(bmax.y, vv.y), std::max(bmax.z, vv.z));
