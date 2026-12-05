@@ -1264,7 +1264,9 @@ namespace coa
 				// near [range]: the trees, rocks and plants nearest you - model, who placed it, who last moved it, its height
 				// over the ground (Noah: stand by a floating one)
 				float range = 700.0f;
-				in >> range;
+				std::string only;   // (Dec 5) near <range> <word>: only models with that word in them, all of them, not the nearest 25
+				in >> range >> only;
+				std::ranges::transform(only, only.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 				struct Row { float d; std::string line; };
 				std::vector<Row> rows;
 				// (Noah: "a floating lamp that's not attached to anything", seen through the free camera) in the free camera it's what
@@ -1277,6 +1279,11 @@ namespace coa
 					const auto ft = base->GetFormType();
 					if (ft != RE::FormType::Tree && ft != RE::FormType::Static && ft != RE::FormType::Flora && ft != RE::FormType::MovableStatic && ft != RE::FormType::Activator && ft != RE::FormType::Light) return RE::BSContainer::ForEachResult::kContinue;
 					auto* mdl = base->As<RE::TESModel>();
+					if (!only.empty()) {
+						std::string m = mdl && mdl->GetModel() ? mdl->GetModel() : "";
+						std::ranges::transform(m, m.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+						if (m.find(only) == std::string::npos) return RE::BSContainer::ForEachResult::kContinue;
+					}
 					const auto pos = r->GetPosition();
 					float land = 0;
 					const bool got = RE::TES::GetSingleton()->GetLandHeight(pos, land);
@@ -1291,7 +1298,7 @@ namespace coa
 					return RE::BSContainer::ForEachResult::kContinue;
 				});
 				std::sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) { return a.d < b.d; });
-				for (std::size_t i = 0; i < rows.size() && i < 25; ++i) logger::info("{}", rows[i].line);
+				for (std::size_t i = 0; i < rows.size() && i < (only.empty() ? 25u : 80u); ++i) logger::info("{}", rows[i].line);
 				logger::info("dev: near {} within {:.0f}", rows.size(), range);
 			} else if (cmd == "hush") {
 				// hush <ref hex>: switch one placed sound off (disable) - hush <ref hex> on: back on

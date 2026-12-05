@@ -355,6 +355,7 @@ namespace coa::Eggs
 						if (at && std::abs(at->z - c.z) > 600.0f) at.reset();  // (never up on a roof)
 					}
 					Mark m;
+					if (!at && Mech(e, st) != "flee") logger::warn("eggs: {} step {} - no walkable ground found for its {} {}: set by the altar instead", gen::kEggs[e].id, st + 1, s.name, i + 1);
 					m.at = at.value_or(c + RE::NiPoint3{ 200.0f * (i + 1), 0, 0 });
 					m.taken = s.type == gen::kEggTouch && i < prog;
 					const auto mech = Mech(e, st);
@@ -376,12 +377,18 @@ namespace coa::Eggs
 						for (int i = 0; i < static_cast<int>(g_live.marks.size()); ++i) g_live.marks[i].el = els[i % 6];
 					}
 				}
+				{   // (Dec 5, the Easter egg pass) where each thing was set out, for checking
+					std::string w;
+					for (const auto& m : g_live.marks) w += fmt::format("({:.0f},{:.0f},{:.0f}) {:.0f} out{}{}; ", m.at.x, m.at.y, m.at.z, std::hypot(m.at.x - c.x, m.at.y - c.y), m.taken ? " taken" : "", m.el >= 0 ? fmt::format(" el {}", m.el) : "");
+					logger::info("eggs: {} step {} ({}) set out round {}'s altar: {}", gen::kEggs[e].id, st + 1, s.title, gen::kTowns[Curse::ZoneTown() >= 0 ? Curse::ZoneTown() : 0], w);
+				}
 			} else if (s.type == gen::kEggKills) {
 				const std::uint32_t h = Hash(static_cast<std::uint32_t>(e * 313 + st));
 				const float ang = (h % 3600) * 0.0017453f, r = s.r0 + ((h >> 12) % 1000) / 1000.0f * (s.r1 - s.r0);
 				g_live.anchor = Walkable(a_p, c + RE::NiPoint3{ std::cos(ang) * r, std::sin(ang) * r, 0 }, 400.0f).value_or(c);
 				g_live.anchorObj = Place(a_p, gen::kRelBeam, g_live.anchor, 0.5f);  // (the marked ground: a pale beam)
 				g_live.anchorLight = Place(a_p, gen::kRelRelicLight, g_live.anchor + RE::NiPoint3{ 0, 0, 120.0f }, 1.0f);
+				logger::info("eggs: {} step {} ({}) hallowed ground at ({:.0f},{:.0f},{:.0f}), {:.0f} out", gen::kEggs[e].id, st + 1, s.title, g_live.anchor.x, g_live.anchor.y, g_live.anchor.z, std::hypot(g_live.anchor.x - c.x, g_live.anchor.y - c.y));
 			} else if (s.type == gen::kEggBoss && Mech(e, st) == "chains") {
 				// the Bone-Caller's three soul-chains round the altar: he can't be hurt while one stands
 				for (int i = 0; i < 3; ++i) {
