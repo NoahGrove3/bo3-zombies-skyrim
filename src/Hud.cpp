@@ -1568,6 +1568,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						if (lvl > lastLvl) got = std::max(0.0f, lastThr - lastXp) + xp;
 						else if (lvl == lastLvl && xp > lastXp) got = xp - lastXp;
 						if (got >= 0.5f && got < 100000.0f) {
+							if (static int told = 0; told++ < 12) logger::info("hud: +{:.0f} XP (level {}, {:.0f} of {:.0f})", got, lvl, xp, thr);
 							if (gainT > 1.6f) shownGain = 0.0f;
 							shownGain += got, gainT = 0.0f;
 						}

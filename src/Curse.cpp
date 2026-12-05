@@ -1279,7 +1279,8 @@ namespace coa
 			const RE::NiPoint3 at0 = a_which == 0 ? PlaceAt(c.whisper) : PlaceAt(c.seals[a_which - 1]);
 			const std::string name = a_which == 0 ? std::string(c.whisper.place) : std::string(c.seals[a_which - 1].place);
 			// (the spot's own floor: from a little over the sheet's height, down)
-			const auto here = RoomAt(cell, at0 + RE::NiPoint3{ 0, 0, 40.0f });
+			auto here = RoomAt(cell, at0 + RE::NiPoint3{ 0, 0, 40.0f });
+			if (float land = 0; here && RE::TES::GetSingleton()->GetLandHeight(at0, land) && here->floor.z - land > 20.0f && here->floor.z - land < 300.0f) here->floor.z = land;   // (a porch's spot: the street under it)
 			if (!here) { logger::info("openspot: {} {} '{}' - not loaded ({:.0f} away)", gen::kTowns[z], a_which, name, at0.GetDistance(p->GetPosition())); return; }
 			std::vector<RE::NiPoint3> doors;
 			RE::TES::GetSingleton()->ForEachReferenceInRange(p, 6000.0f, [&](RE::TESObjectREFR* r) {
@@ -1302,6 +1303,11 @@ namespace coa
 						const auto r = RoomAt(cell, q);
 						++tried;
 						if (!r || std::abs(r->floor.z - here->floor.z) > 260.0f || r->up < A.up || r->walls > 0) continue;
+						// (on the ground itself - never a roof, a porch or a cart, which are as open to the sky: the land under it, or where
+						// a city is built over the land - Markarth, Riften - no higher than the place's own street)
+						if (float land = 0; RE::TES::GetSingleton()->GetLandHeight(r->floor, land) && std::abs(r->floor.z - land) < 400.0f) {
+							if (std::abs(r->floor.z - land) > 50.0f) continue;
+						} else if (r->floor.z > here->floor.z + 40.0f) continue;
 						if (std::any_of(taken.begin(), taken.end(), [&](const RE::NiPoint3& t) { return std::hypot(t.x - r->floor.x, t.y - r->floor.y) < A.apart; })) continue;
 						float dd = 1e9f;
 						for (const auto& d : doors) dd = std::min(dd, std::hypot(d.x - r->floor.x, d.y - r->floor.y));
@@ -1323,7 +1329,7 @@ namespace coa
 						}
 						if (!ok || flat > A.flat) continue;
 						// (reachable on foot from the place: nothing solid on the straight way there, knee to head high)
-						if (RayHit(cell, here->floor + RE::NiPoint3{ 0, 0, 70.0f }, r->floor + RE::NiPoint3{ 0, 0, 70.0f })) continue;
+						if (pass < 2 && RayHit(cell, here->floor + RE::NiPoint3{ 0, 0, 140.0f }, r->floor + RE::NiPoint3{ 0, 0, 140.0f })) continue;   // (over a porch's rail; the last pass asks only for the ground itself)
 						const float away = std::hypot(r->floor.x - at0.x, r->floor.y - at0.y);
 						const float score = open * 3.0f - flat / 20.0f - std::abs(away - 600.0f) / 120.0f + std::min(dd, 1500.0f) / 300.0f;
 						if (score > best.score) best = { r->floor, score, open, dd, flat, pass };
