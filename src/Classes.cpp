@@ -4983,7 +4983,7 @@ namespace coa::Classes
 		}
 		void SoulLook(RE::Actor* a_w, float a_secs)
 		{
-			// (Noah: "All blue") the Soulcaller's own ghost glow - its shader made blue (tools/gen_esp.py) - on the cats and on
+			// (Noah, Dec 5: purple, the robe's) the Soulcaller's own ghost glow - its shader (tools/gen_esp.py) - on the cats, the Aetherial Host and on
 			// the dead its beam holds
 			static auto* blue = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin);
 			static auto* spirit = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0FE68D);   // GhostWolfSpiritFXShader
@@ -4992,7 +4992,7 @@ namespace coa::Classes
 		}
 		// (Noah, 2026-11-19, a picture of a spectral sabre cat: see-through, its edges lit) a cat: the blue glow, and the body itself
 		// faded so the night shows through it
-		constexpr float kCatAlpha = 0.38f;
+		constexpr float kCatAlpha = 0.3f;   // (Noah, Dec 5: "holographic see through like a ghost" - 0.38 before)
 		void CatLook(RE::Actor* a_c, float a_secs)
 		{
 			SoulLook(a_c, a_secs);

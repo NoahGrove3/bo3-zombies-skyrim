@@ -981,14 +981,19 @@ recs['EFSH'].append(record('EFSH', fid('EFSH', 'spectral'), subs))
 # gradient swapped for Skyrim's violet one and its red edge turned violet (src/Classes.cpp SoulLook)
 # (Noah, 2026-11-19: the Soulcaller's spectral sabre cats, "blue flames to match the color of the translucent effect" - "All
 # blue") the glow made blue: the cats, and the dead its beam holds (the record keeps its old key, so its form id stays)
+# (Noah, Dec 5: "make the summoners Ethereal saber cats glow purple and are holographic see through like a ghost") the robe's dark
+# purple, and the glow spread from the rim over the whole body (a softer fall-off, the edge held brighter) so it reads from every side
 d = bytearray(tsub('efsh_ghostwolf', 'DATA'))
-d[0x38:0x3B] = bytes((60, 140, 255))
+d[0x38:0x3B] = bytes((150, 80, 240))
+struct.pack_into('<f', d, 0x34, 0.9)    # edge fall-off: 2.0 lit only the outline, edge-on
+struct.pack_into('<f', d, 0x48, 0.9)    # edge persistent alpha (0.5)
+struct.pack_into('<f', d, 0x58, 0.9)    # edge full alpha ratio (0.5)
 subs = [sub('EDID', z('COA_SoulPurpleShader'))]
 for name, hx in T['efsh_ghostwolf']['subs']:
     if name == 'EDID': continue
     # (Noah: "the spectral wolves kind of change colors. Can you just make it a solid one color, purple?") our one violet ramp,
     # not Skyrim's violet ghost gradient (pink through blue)
-    b = bytes(d) if name == 'DATA' else z('CurseOfAlduin\\fx\\pal_blue.dds') if name == 'ICON' else bytes.fromhex(hx)
+    b = bytes(d) if name == 'DATA' else z('CurseOfAlduin\\fx\\pal_void.dds') if name == 'ICON' else bytes.fromhex(hx)
     subs.append(sub(name, b))
 recs['EFSH'].append(record('EFSH', fid('EFSH', 'soulpurple'), subs))
 # (Noah: the Tablet's roll "with green being a common weapon and gold being a legendary") the reel's little weapons glow in

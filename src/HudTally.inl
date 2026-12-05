@@ -252,14 +252,14 @@ float TallyNight(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_flash
 	const float th = 4.6f * u;
 	const float shade = 1.0f;
 	float y = p.y;
-	const float wTally = s.round <= 20 ? std::min(TallyWidth(s.round, th), 22.0f * u) : TMeasure(HFB(), th * 1.05f, std::to_string(s.round)).x;
+	const float wTally = s.round <= 10 ? std::min(TallyWidth(s.round, th), 22.0f * u) : TMeasure(HFB(), th * 1.05f, std::to_string(s.round)).x;
 	const float w = std::max({ wTally, TMeasure(HF(), 0.62f * u, lab, 0.45f).x, TMeasure(HF(), 0.72f * u, sub, 0.14f).x }) + 1.0f * u;
 	const float foot = p.y + 0.62f * u + 0.25f * u + th + (sub.empty() ? 0.0f : 0.25f * u + 0.9f * u) + (ev ? 0.9f * u : 0.0f) + (theme ? 0.9f * u : 0.0f);
 	dl->AddRectFilledMultiColor({ 0, 0 }, { p.x + w + 4 * u, foot + 1.2f * u }, IM_COL32(0, 0, 0, static_cast<int>(70 * shade)), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, static_cast<int>(40 * shade)));
 	TText(dl, HF(), 0.62f * u, { p.x, y }, kTLab, lab, 0.45f);
 	y += 0.62f * u + 0.25f * u;
 	const float fl = std::clamp(a_flash, 0.0f, 1.0f);
-	if (s.round <= 20) {
+	if (s.round <= 10) {
 		// (the newest cut in as its night begins: roundFlash runs 2 .. 0)
 		const float cut = std::clamp(1.0f - (a_flash - 1.0f), 0.0f, 1.0f);
 		TallyMarks(dl, { p.x, y }, th, s.round, s.round > 0 ? cut : 1.0f, 1.0f);
