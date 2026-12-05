@@ -2883,6 +2883,9 @@ def main():
     data['lineup'] = _lu.lineup()
     data['lineup']['answer'] = KNOCK_ANSWER
     data['checked'] = SYSTEMS_CHECKED
+    # (Dec 5: marks made on an earlier build carry over while the feature hasn't changed since - app.js markOf) each commit's time
+    _log = subprocess.run(['git', 'log', '--since=2026-10-01', '--format=%H %ct'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    data['shaOrder'] = {_log[k][:7]: int(_log[k + 1]) for k in range(0, len(_log), 2)}
     data['tablooks'] = TAB_LOOKS
     data['spellmodels'] = json.loads((HERE / 'spellmodels.json').read_text())   # (Nov 29: every spell's Magic menu model - tools/spellmenu.py)
     data['sfx'] = json.loads((HERE / 'sfx.json').read_text())   # (Dec 1: every sound as an ElevenLabs prompt - tools/elevenlabs_sfx.py)

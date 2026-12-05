@@ -58,7 +58,23 @@ function savedMsg(el, e) {
 }
 
 // ---------------------------------------------------------------- a feature's status now: its own, with this build's marks over it
-function markOf(f) { return DB.get('marks', BUILD + '_' + f.id); }
+// (Noah, Dec 5: "Are the 150 tests remaining new tests?" - no: a mark was kept only for the build it was made on, so every new build
+// put every passed test back on the list) a test passed or failed on an earlier build keeps that mark while the feature hasn't
+// changed since (its `since` no newer than the build it was marked on); changed, it is to test again
+const SHA_T = D.shaOrder || {};
+function markOf(f) {
+  const own = DB.get('marks', BUILD + '_' + f.id);
+  if (own && own.r) return own;
+  const since = SHA_T[f.since] || 0, now = SHA_T[BUILD] || Infinity;
+  let best = null, bt = -1;
+  for (const m of Object.values(DB.all('marks'))) {
+    if (!m || m.feature !== f.id || !m.r || !m.build || m.build === BUILD) continue;
+    const t = SHA_T[m.build];
+    if (t === undefined || t < since || t > now || t <= bt) continue;
+    best = m, bt = t;
+  }
+  return best ? Object.assign({}, best, { carried: best.build }) : own;
+}
 function groupOf(sys) { return DB.get('groups', BUILD + '_' + sys); }
 function statusOf(f) {
   if (f.st !== 'ready') return f.st;
