@@ -548,6 +548,9 @@ def palettes():
     for name, h in COL.items():
         pos = x[None, :] * (0.4 + 0.6 * v[:, None])
         rgb = ramp(hexrgb(h), pos)
+        if name == 'void':   # (Noah, Dec 5: "dark purple" - no warm white-hot core: deep plum to violet, a cool lilac at the brightest)
+            stops = [(0.0, (14, 2, 26)), (0.35, (70, 18, 125)), (0.7, (125, 50, 205)), (0.9, (170, 110, 240)), (1.0, (210, 175, 255))]
+            rgb = np.dstack([np.interp(pos, [a for a, _ in stops], [c[i] / 255 for _, c in stops]) for i in range(3)])
         a = np.clip(x[None, :] * 1.3, 0, 1) * (0.35 + 0.65 * v[:, None])
         TEX.mkdir(parents=True, exist_ok=True)
         Image.fromarray((np.dstack([rgb, a]) * 255).astype(np.uint8), 'RGBA').save(TEX / f'pal_{name}.dds')
