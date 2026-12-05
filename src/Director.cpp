@@ -1174,6 +1174,7 @@ namespace coa
 		// (Noah: "The enemies got in the way of the tablet clip") dev calm: the night goes on (the Tablet stays down) but none
 		// of the dead rise
 		bool g_devCalm = false;
+		std::unordered_set<RE::FormID> g_devShown;   // (foeshow's: never crumbled by day - they stand to be photographed)
 		void Vanish(RE::Actor* a);   // (below)
 		// (Noah, Dec 2: his Sounds tab) each boss, mini-boss and word-dragon arrives with its own sound
 		std::optional<gen::Sound> ArriveOf(int a_row)
@@ -4490,6 +4491,13 @@ namespace coa
 				if (x && gen::kEnemies[row].id == a_row && x->GetPosition().GetDistance(at) < 400.0f) a = x;
 			}
 			if (!a) { logger::info("foe: {} - none raised", a_row); return; }
+			// (Dec 5: by day the one raised crumbled, and it came down a red beam a few metres off) it stands where asked, at once,
+			// and stays by day
+			g_devShown.insert(a->GetFormID());
+			std::erase_if(g_risers, [&](const Riser& r) { return r.h.get().get() == a; });
+			ShowRiser(a, true);
+			a->SetPosition(at, true);
+			logger::info("foe: {} ref {:08X} at ({:.0f},{:.0f},{:.0f})", a_row, a->GetFormID(), at.x, at.y, at.z);
 			std::size_t ri = 0;
 			for (std::size_t i = 0; i < gen::kEnemies.size(); ++i) if (gen::kEnemies[i].id == a_row) ri = i;
 			Tasks::Later(1.5f, [h = a->GetHandle(), ri] {
@@ -5495,6 +5503,7 @@ namespace coa
 					return RE::BSContainer::ForEachResult::kContinue;
 				}
 				const auto h = a->GetHandle();
+				if (g_devShown.contains(a->GetFormID())) return RE::BSContainer::ForEachResult::kContinue;   // (foeshow: held to be photographed by day)
 				if (!dark && g_phase != Phase::Break && g_phase != Phase::Fighting) {
 					Vanish(a);
 					++day;

@@ -722,6 +722,8 @@ namespace coa::Eggs
 					return;
 				}
 				if (g_sign.dropOut || g_sign.ghostDone) return;
+				static float retry = 0;   // (Dec 5, the Easter egg pass: by Dawnstar's sea, twelve navmesh probes a frame while none was found)
+				if (!cat && g_sign.path.empty() && (retry -= a_dt) > 0) return;
 				if (!cat && g_sign.path.empty()) {   // the lone spirit and the way it will lead
 					const auto  c = altar->GetPosition();
 					float       a0 = 0;
@@ -733,7 +735,8 @@ namespace coa::Eggs
 					}
 					if (!at) {
 						static int miss = 0;
-						if (miss++ % 120 == 0) logger::info("eggs: no walkable ground near {}'s altar for the lone spirit yet", gen::kTowns[town]);
+						if (miss++ % 20 == 0) logger::info("eggs: no walkable ground near {}'s altar for the lone spirit yet", gen::kTowns[town]);
+						retry = 1.5f;
 						return;
 					}
 					g_sign.path.push_back(*at);
