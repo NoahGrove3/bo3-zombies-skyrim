@@ -2540,6 +2540,17 @@ namespace coa
 		{
 			g_current = a_round;
 			g_special = a_round >= R.specialFirstRound && (a_round - R.specialFirstRound) % R.specialEveryRounds == 0;
+			// (Dec 4, the city tests: night 22 in Whiterun - nothing rose for the whole night) a hound night draws only from the
+			// sheet's hound rows, and the hounds went with the 99 enemies taken out on Nov 26: with none left to raise it's an
+			// ordinary night
+			if (g_special) {
+				bool any = false;
+				for (std::size_t i = 0; i < gen::kEnemies.size() && !any; ++i) any = gen::kEnemies[i].specialRound && gen::kEnemies[i].weight > 0 && Forms::Enemy(i);
+				if (!any) {
+					g_special = false;
+					logger::info("round {}: a hound night, but no hound is left in the sheet - an ordinary night", a_round);
+				}
+			}
 			// One round per night: the dead keep coming until dawn. How many walk at once grows night by night.
 			g_toSpawn = std::clamp(static_cast<int>(std::ceil(TotalFor(PaceRound(a_round)) * gen::kSpawnMultiplier / 3.0f)), AtOnceMin(a_round), PaceRound(a_round) < 4 ? AtOnceMin(a_round) : R.maxAlive);
 			g_bodyStall = false, g_bodyStalls = 0;

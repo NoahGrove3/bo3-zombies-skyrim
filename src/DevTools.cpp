@@ -711,6 +711,8 @@ namespace coa
 				}
 			} else if (cmd == "tkpage") {   // tkpage: the Tester's Kit's page, as its cast opens it
 				Tester::DevOpen();
+			} else if (cmd == "spotcheck") {   // spotcheck: the city's whisper, seals, altar stand and tablet spots measured (log: spotcheck:)
+				Curse::DevSpotCheck();
 			} else if (cmd == "ringdiag") {   // ringdiag: the trial ring's model as the game holds it (Dec 4: still unseen)
 				Curse::DevRingDiag();
 			} else if (cmd == "trial") {    // trial <0-3>: that trial taken up now in the city you're in (as the Tester's Kit does)

@@ -7465,11 +7465,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					}
 					// (Noah, Dec 3 20:13: our dot gone - "Skyrim's own" in first person, where SmoothCam is off; in third person
 					// SmoothCam's world crosshair stands in, so Skyrim's stays hidden there and the two never show together)
-					const auto* cam   = RE::PlayerCamera::GetSingleton();
-					const bool  first = cam && cam->IsInFirstPerson();
-					for (const char* v : { "_root.HUDMovieBaseInstance.CrosshairInstance", "_root.HUDMovieBaseInstance.CrosshairAlert", "_root.HUDMovieBaseInstance.Crosshair" }) {
-						hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(first ? 100.0 : 0.0));
-						hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(first));
+					// (Dec 4, the test list: no crosshair in either view - SmoothCam's never showed. SmoothCam's crosshair is Skyrim's own,
+					// moved and sized by SmoothCam onto where you aim (its dot takes over while a bow or a spell is drawn): hiding Skyrim's
+					// in third person hid SmoothCam's with it. Noah's pick: SmoothCam's) Skyrim's crosshair shown in both views, for
+					// SmoothCam to place. Brought back once for each HUD (an older save kept it hidden) and then left to Skyrim and
+					// SmoothCam, which hide it themselves while its dot is up - set every frame, the two would show together
+					static const void* restored = nullptr;
+					if (restored != hud->uiMovie.get()) {
+						restored = hud->uiMovie.get();
+						for (const char* v : { "_root.HUDMovieBaseInstance.CrosshairInstance", "_root.HUDMovieBaseInstance.Crosshair" }) {
+							hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(100.0));
+							hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(true));
+						}
+						logger::info("hud: Skyrim's crosshair shown again, for SmoothCam to place");
 					}
 				}
 			}

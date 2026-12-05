@@ -148,7 +148,10 @@ _VWX += [k for k in ('tab_fushammer', 'tab_soulrender', 'tab_chaurus', 'tab_boun
 # (Noah, Nov 29 night: "for the new and existing tablet weapons I want only the legendary weapons to have an animated look the other
 # rarity weapons should just be the model") a Tablet weapon wears its look only when it is Legendary
 _TRAR = {'tab_' + w['id']: w.get('rarity', 'rare') for w in S['tablet']['rows']}
-_VWX = [k for k in _VWX if not k.startswith('tab_') or _TRAR.get(k) == 'legendary']   # (Noah, 2026-11-26: the Mutagen Staff, the Soulcaller and the javelin wear effects too)
+_VWX = [k for k in _VWX if not k.startswith('tab_') or _TRAR.get(k) == 'legendary']
+# (Dec 4: the Voice of the Mountain's look lay over its whole head as a near-white block - Noah's pick: carved stone, the runes alone
+# glowing, from the model's own glow map: tools/tabletweapons2.py)
+_VWX = [k for k in _VWX if k != 'tab_fushammer']   # (Noah, 2026-11-26: the Mutagen Staff, the Soulcaller and the javelin wear effects too)
 o.append(f'\tinline constexpr std::array<WeaponFxArt, {len(_VWX)}> kWeaponFx{{ {{ ' + ', '.join(f'WeaponFxArt{{ 0x{IDS[("WEAP", k)]:03X}, "CurseOfAlduin\\\\wfx\\\\{k}.nif" }}' for k in _VWX) + ' } };')
 _WFC = json.load(open(root / 'data' / 'weaponfx_class.json'))
 o.append(f'\tstruct WeaponFxClassArt {{ std::string_view model; int key; std::string_view art; }};  // (Noah, 2026-11-24) each class weapon model at each look (tools/weaponfx.py)')

@@ -780,6 +780,7 @@ namespace coa
 		void  StartTrial(int a_town, int a_trial);       // the altar's menu: take up the next of the four trials (gen::kTrials, in order)
 		void  DevTrial(int a_trial);                     // (the Tester's Kit) that trial taken up now in the city you're in
 		void  DevRingDiag();                             // (Dec 4) what the game holds of the trial ring's model, shape by shape
+		void  DevSpotCheck();                            // (Dec 4) every trial spot of the city you're in measured: floor, walkable ground, roof over it, walls round it
 		void  DevFailTrial();                            // (the Tester's Kit) the trial taken up in the city you're in failed now
 		void  NoteHit(RE::FormID a_target, bool a_melee);  // the player's last blow on one of the dead (Trial of Steel)
 		void  OnClassKill(int a_how, int a_element, float a_dist);  // the class trial: 0 summon, 1 Destruction spell, 2 bow/crossbow, 3 melee

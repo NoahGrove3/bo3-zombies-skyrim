@@ -47,11 +47,31 @@ def glow_sheet(name, rgb, seed, veins=True):
     return save(np.array(rgb, np.float32) * (0.25 * cl[..., None] + 1.2 * np.clip(m, 0, 1)[..., None]), name + '_g.dds')
 
 
+def fus_stone(name):
+    """the Voice of the Mountain's head: grey Word Wall stone, weathered and mottled (no moss, no quartz), three rows of
+    dragon-script cut deep into it - dark grooves by day; the glow map lights the cuts alone, faintly"""
+    mott = tileable(S, S, 2.4, 911); spk = tileable(S, S, 0.18, 912); big = tileable(S, S, 0.9, 913)
+    lum = 0.72 + 0.26 * (mott - 0.5) + 0.12 * (spk - 0.5) + 0.08 * (big - 0.5)
+    col = np.array([118, 121, 126], np.float32) * lum[..., None]
+    rm = rune_bands([0.22, 0.5, 0.78], 914, h=int(S * 0.075))
+    col = col * (1 - 0.62 * rm[..., None])
+    D = save(col, name + '_d.dds')
+    h = 0.45 * mott + 0.25 * spk + 0.2 * big - 1.8 * rm
+    N = save(np.dstack([height_to_normal(gaussian_filter(h, 1.0 * KQ), 5.0 * KQ), np.clip(40 + 30 * mott, 0, 255)]), name + '_n.dds', True)
+    g = np.clip(gaussian_filter(rm, 1.5 * KQ) * 1.1, 0, 1)
+    G = save(np.array([120, 170, 230], np.float32) * g[..., None] * 0.8, name + '_g.dds')
+    return D, N, G
+
+
 # ================================================================== the warhammers
 def fushammer():
     """(Voice of the Mountain) a Nordic warhammer: a block of grey Word Wall stone for its head, its faces carved with
     dragon-script, bound in two straps of old iron; a long ash haft, its grip leather, an iron spike for a butt"""
-    sD, sN = stone_tex('w_fushammer_stone', (128, 130, 134), moss=0.15, seed=901, runes=902)
+    # (Dec 4, the test list: in the game its head was a glowing near-white block - the Mountain Wind look's haze lay over the
+    # whole stone. Noah's pick: "carved stone - grey Nordic stone with the dragon-script carving, a faint glow only in the
+    # runes") the look's art is off (tools/gen.py) and the stone carries its own: three rows of dragon-script cut deep into
+    # weathered grey stone, the cuts alone lit a faint cold blue
+    sD, sN, sG = fus_stone('w_fushammer_stone')
     iD, iN = metal_tex('w_fushammer_iron', (72, 72, 74), rust=0.4, dark=0.85, etch=knot(903, 6) * 0.7, seed=904)
     wD, wN = wood_tex('w_fushammer_wood', (128, 102, 74), grey=0.2, seed=905)
     lD, lN = leather_tex('w_fushammer_leather', (54, 38, 28), seed=906)
@@ -69,7 +89,8 @@ def fushammer():
     for z in (hz - 8.6, hz - 6.6):
         M.add('Iron', 'iron', *torus(np.array([0, 0, z]), 1.62, 0.18, (0, 0, 1), 24, 8))
     fx = Fx()
-    mats = {'stone': mat(sD, sN, 0.2, 10), 'iron': mat(iD, iN, 0.3, 14), 'wood': mat(wD, wN, 0.15, 9), 'leather': mat(lD, lN, 0.15, 8)}
+    mats = {'stone': mat(sD, sN, 0.12, 8, glow=sG, emit='0.62,0.82,1.0', mult=0.55), 'iron': mat(iD, iN, 0.3, 14), 'wood': mat(wD, wN, 0.15, 9),
+            'leather': mat(lD, lN, 0.15, 8)}
     return pw.finish(M, 'fushammer', mats, fx.L, 'WeaponBack')
 
 

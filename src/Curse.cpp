@@ -1123,6 +1123,61 @@ namespace coa
 			g_testerForce = false;
 			logger::info("tester: {} - trial {} taken up", gen::kTowns[z], gen::kTrials[a_trial].id);
 		}
+		// (Dec 4, Noah: "test each city to make sure the trials, echo altar and tablet locations are good") every spot of the city you
+		// stand in, measured: the floor under it (and how far that is from the sheet's height), the nearest walkable ground (how far
+		// the trial would slide it), what hangs over it (a roof or beam the seal or the ring would cut through - Riverwood's inn) and
+		// how many of eight sides a wall closes within 1.5 m. One log line a spot: "spotcheck: <town> <spot> ..."
+		void DevSpotCheck()
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			const int z = ZoneTown();
+			auto* cell = p ? p->GetParentCell() : nullptr;
+			if (!p || z < 0 || !cell) { logger::info("spotcheck: stand in one of the ten cities"); return; }
+			auto* world = cell->GetbhkWorld();
+			const float s = RE::bhkWorld::GetWorldScale();
+			auto ray = [&](const RE::NiPoint3& a, const RE::NiPoint3& b) -> std::optional<float> {   // how far along a->b something solid is
+				if (!world) return std::nullopt;
+				RE::bhkPickData pick;
+				pick.rayInput.from = RE::hkVector4(a * s);
+				pick.rayInput.to = RE::hkVector4(b * s);
+				pick.rayInput.filterInfo.SetCollisionLayer(RE::COL_LAYER::kLOS);
+				{
+					RE::BSReadLockGuard lock(world->worldLock);
+					world->PickObject(pick);
+				}
+				if (!pick.rayOutput.HasHit()) return std::nullopt;
+				return a.GetDistance(b) * pick.rayOutput.hitFraction;
+			};
+			auto check = [&](const std::string& a_name, RE::NiPoint3 a_at) {
+				const float far = std::hypot(a_at.x - p->GetPosition().x, a_at.y - p->GetPosition().y);
+				const auto down = ray(a_at + RE::NiPoint3{ 0, 0, 300.0f }, a_at - RE::NiPoint3{ 0, 0, 1200.0f });
+				if (!down) { logger::info("spotcheck: {} {} - no floor found ({:.0f} away: not loaded?)", gen::kTowns[z], a_name, far); return; }
+				RE::NiPoint3 f = a_at;
+				f.z = a_at.z + 300.0f - *down;
+				const auto walk = Walkable(p, a_at, 350.0f);
+				const float slide = walk ? std::hypot(walk->x - a_at.x, walk->y - a_at.y) : -1.0f;
+				const auto up = ray(f + RE::NiPoint3{ 0, 0, 15.0f }, f + RE::NiPoint3{ 0, 0, 600.0f });
+				int walls = 0;
+				for (int k = 0; k < 8; ++k) {
+					const float a = 6.2832f * k / 8.0f;
+					const RE::NiPoint3 mid = f + RE::NiPoint3{ 0, 0, 120.0f };
+					walls += ray(mid, mid + RE::NiPoint3{ std::cos(a) * 150.0f, std::sin(a) * 150.0f, 0 }).has_value();
+				}
+				logger::info("spotcheck: {} {} - floor {:.0f} ({:+.0f} from the sheet) | walkable {} | overhead {} | walls {}/8 within 1.5 m | {:.0f} from you",
+					gen::kTowns[z], a_name, f.z, f.z - a_at.z, slide < 0 ? std::string("none within 3.5 m") : fmt::format("{:.0f} off", slide),
+					up ? fmt::format("something {:.0f} up", *up + 15.0f) : std::string("open sky"), walls, far);
+			};
+			const auto& c = gen::kCurseCities[z];
+			check(fmt::format("whisper '{}'", c.whisper.place), PlaceAt(c.whisper));
+			for (int i = 0; i < 3; ++i) check(fmt::format("seal '{}'", c.seals[i].place), PlaceAt(c.seals[i]));
+			RE::NiPoint3 st;
+			float yaw = 0;
+			RE::TESWorldSpace* ws = nullptr;
+			if (Shops::StandFrame(z, st, yaw, ws)) check(ws == p->GetWorldspace() ? "altar stand" : "altar stand (another worldspace)", st);
+			for (const auto& l : gen::kLocations) {
+				if (l.town == z && l.fixed) check("tablet", { l.x, l.y, l.z });
+			}
+		}
 		// (Dec 4: the trial ring still not seen in the game) what the game holds of the ring's model, shape by shape: drawn or culled,
 		// its shader's flags and material, its textures loaded, its alpha, where it is
 		void DevRingDiag()
