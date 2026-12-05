@@ -344,6 +344,8 @@ o.append(f'\tinline constexpr std::uint32_t kArmAura = 0x{IDS[("ARTO", "armaura"
 o.append(f'\tinline constexpr std::uint32_t kArmEmbers = 0x{IDS[("ARTO", "armembers")]:03X};  // (Nov 27 final: the armour look "Embers")')
 o.append('\tinline constexpr std::array<std::uint32_t, 8> kArmTrail{ ' + ', '.join(f'0x{IDS[("EFSH", "atrail_" + k)]:03X}' for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')) + ' };  // (Dec 3) the aura\'s trail: motes shed off you into the world, lagging behind as you move')
 o.append('\tinline constexpr std::array<std::uint32_t, 8> kArmSheen{ ' + ', '.join(f'0x{IDS[("EFSH", "sheen_" + k)]:03X}' for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')) + ' };  // (Nov 27 final: the armour look "Sheen": sun, violet, purple, fire, frost, shock; Nov 29: light blue, dark blue)')
+for _t in (1, 2):
+    o.append(f'\tinline constexpr std::array<std::uint32_t, 8> kArmSheenT{_t}{{ ' + ', '.join(f'0x{IDS[("EFSH", f"sheen_{k}_t{_t}")]:03X}' for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')) + ' };  // (Dec 4 night: the sheen fainter at Tier ' + ('I' if _t == 1 else 'II') + ')')
 o.append(f'\tinline constexpr std::uint32_t kTabletLamp = 0x{IDS[("LIGH", "tablet_lamp")]:03X};  // (a bright white light before the tablet\'s face while it rolls and offers)')
 o.append(f'\tinline constexpr std::uint32_t kTabletBeacon = 0x{IDS[("STAT", "tablet_beacon")]:03X}, kTabletMask = 0x{IDS[("STAT", "tablet_mask")]:03X};  // (the tablet\'s beam over it; the mask that sends it on)')
 # Stage 2 (sheet: echo): src/Echo.cpp

@@ -1046,6 +1046,17 @@ for key, fill, edge in (('sun', (255, 190, 70), (255, 230, 150)), ('violet', (13
         if name == 'EDID': continue
         subs.append(sub(name, bytes(d) if name == 'DATA' else z('CurseOfAlduin\\wfx\\aura_noise.dds') if name == 'ICON' else bytes.fromhex(hx)))
     recs['EFSH'].append(record('EFSH', fid('EFSH', 'sheen_' + key), subs))
+    # (Dec 4 night, the test: "faint at Tier I, stronger each tier") the same sheen fainter for Tier I and II - Tier III and up wear the
+    # full one above
+    for t, k in ((1, 0.3), (2, 0.6)):
+        dt = bytearray(d)
+        struct.pack_into('<f', dt, 0x20, 0.75 * k)
+        struct.pack_into('<f', dt, 0x48, 3.0 * k)
+        subs = [sub('EDID', z(f'COA_ArmourSheen_{key}_T{t}'))]
+        for name, hx in T['efsh_enchpurple']['subs']:
+            if name == 'EDID': continue
+            subs.append(sub(name, bytes(dt) if name == 'DATA' else z('CurseOfAlduin\\wfx\\aura_noise.dds') if name == 'ICON' else bytes.fromhex(hx)))
+        recs['EFSH'].append(record('EFSH', fid('EFSH', f'sheen_{key}_t{t}'), subs))
     # (Dec 3, his ask: the auras "loosely attached, lagging smoothly behind you (a jump, a turn)") the aura's trail: particles only, no
     # membrane - small motes born on you that stay where they were born in the world and drift up, so they stream behind as you move
     d = bytearray(tsub('efsh_enchpurple', 'DATA'))
@@ -1952,6 +1963,7 @@ recs['CONT'] = [record('CONT', fid('CONT', 'classchest'), [
 # aura only": the aura is the Flame Cloak's art now)
 _efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)} | {fid('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 3: the looks' trails - particles only, no membrane)
 _efsh_on = _efsh_on | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
+_efsh_on = _efsh_on | {fid('EFSH', f'sheen_{k}_t{t}') for t in (1, 2) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 4 night: Tier I and II fainter)
 out += group('EFSH', [r for r in recs['EFSH'] if struct.unpack_from('<I', r, 12)[0] in _efsh_on])
 for k in ['KYWD', 'GLOB', 'FACT', 'VTYP', 'FSTS', 'LSCR', 'MUSC', 'MUST', 'ARTO', 'MGEF', 'BOOK', 'ENCH', 'SPEL', 'WOOP', 'SHOU', 'ACTI', 'ARMO', 'LIGH', 'STAT', 'WEAP', 'AMMO', 'NPC_', 'ALCH', 'PROJ', 'PERK', 'ARMA', 'SNDR', 'QUST', 'CONT']: out += group(k, recs[k])  # (PERK: the Summoner's command - it was never written before)  # Bethesda's group order: effects load before the spells that use them
 (ROOT / 'data').mkdir(exist_ok=True)

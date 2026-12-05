@@ -5567,17 +5567,20 @@ namespace coa::Classes
 			// the Sheen: the rim of light in the class's colour (one shader at a time; another colour, the old one ended)
 			{
 				auto* dh = RE::TESDataHandler::GetSingleton();
-				auto* want = wantSheen ? dh->LookupForm<RE::TESEffectShader>(gen::kArmSheen[AuraColour(c)], gen::kPlugin) : nullptr;
+				// (Dec 4 night, the test: "faint at Tier I, stronger each tier") Tier I and II wear a fainter sheen, Tier III and up the full one
+				const auto& tierSheen = at <= 1 ? gen::kArmSheenT1 : at == 2 ? gen::kArmSheenT2 : gen::kArmSheen;
+				auto* want = wantSheen ? dh->LookupForm<RE::TESEffectShader>(tierSheen[AuraColour(c)], gen::kPlugin) : nullptr;
 				bool have = false;
 				if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
 					if (!e || e->finished || e->target.get().get() != p || !e->effectData) return RE::BSContainer::ForEachResult::kContinue;
-					for (auto id : gen::kArmSheen) {
-						auto* sh = dh->LookupForm<RE::TESEffectShader>(id, gen::kPlugin);
-						if (sh && e->effectData == sh) {
-							if (sh == want) have = true;
-							else e->finished = true, e->lifetime = 0.0f;
+					for (const auto* arr : { &gen::kArmSheen, &gen::kArmSheenT1, &gen::kArmSheenT2 })
+						for (auto id : *arr) {
+							auto* sh = dh->LookupForm<RE::TESEffectShader>(id, gen::kPlugin);
+							if (sh && e->effectData == sh) {
+								if (sh == want) have = true;
+								else e->finished = true, e->lifetime = 0.0f;
+							}
 						}
-					}
 					return RE::BSContainer::ForEachResult::kContinue;
 				});
 				if (want && !have) p->ApplyEffectShader(want, -1.0f);

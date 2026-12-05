@@ -2418,6 +2418,8 @@ namespace coa::gen
 	inline constexpr std::uint32_t kArmEmbers = 0xDFF;  // (Nov 27 final: the armour look "Embers")
 	inline constexpr std::array<std::uint32_t, 8> kArmTrail{ 0x605, 0x606, 0x607, 0x608, 0x609, 0x60A, 0x60B, 0x60C };  // (Dec 3) the aura's trail: motes shed off you into the world, lagging behind as you move
 	inline constexpr std::array<std::uint32_t, 8> kArmSheen{ 0xE02, 0xE05, 0xE08, 0xE0B, 0xE0E, 0xE11, 0x41F, 0x420 };  // (Nov 27 final: the armour look "Sheen": sun, violet, purple, fire, frost, shock; Nov 29: light blue, dark blue)
+	inline constexpr std::array<std::uint32_t, 8> kArmSheenT1{ 0x60D, 0x60E, 0x60F, 0x610, 0x611, 0x612, 0x613, 0x614 };  // (Dec 4 night: the sheen fainter at Tier I)
+	inline constexpr std::array<std::uint32_t, 8> kArmSheenT2{ 0x615, 0x616, 0x617, 0x618, 0x619, 0x61A, 0x61B, 0x61C };  // (Dec 4 night: the sheen fainter at Tier II)
 	inline constexpr std::uint32_t kTabletLamp = 0xF2D;  // (a bright white light before the tablet's face while it rolls and offers)
 	inline constexpr std::uint32_t kTabletBeacon = 0xF15, kTabletMask = 0xF16;  // (the tablet's beam over it; the mask that sends it on)
 	struct EchoWonder { std::string_view id, label, text; std::uint32_t color, pedestal, gem; };
