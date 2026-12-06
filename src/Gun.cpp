@@ -2008,8 +2008,10 @@ namespace coa
 		// (Noah: "use the spell sound effect that the potion is casting - if it's fire it'll sound like fire") a Skyrim spell
 		// explosion's own sound (its impact: the fireball's roar, the frost's crackle, the rune's thunder), carried on you at a
 		// volume set by how far away it went off (a sound set at a bare point played to no one)
+		std::chrono::steady_clock::time_point g_lastBlastSound{};   // (Dec 6: an element burst's own sound only when nothing else just sounded)
 		void  BlastSound(std::string_view a_name, const RE::NiPoint3& a_at, float a_vol)
 		{
+			g_lastBlastSound = std::chrono::steady_clock::now();
 			// (Noah, 2026-11-26) an ability whose sound he picked plays that instead (its own effect plays it, FxParts)
 			if (!g_fxOwner.empty() && Picks::OwnerHasSound(g_fxOwner)) return;
 			auto* ex = BlastForm(BlastIndex(a_name));
@@ -3562,6 +3564,18 @@ namespace coa
 			static constexpr const char* kName[12] = { "fire", "frost", "shock", "wind", "sun", "blood", "void", "poison", "gold", "shadowfire", "holy", "crimson" };
 			if (a_elem < 0 || a_elem >= 12) return;
 			QueueFx(std::string("CurseOfAlduin\\fx\\burst_") + kName[a_elem] + ".nif", a_at, a_scale, a_delay, a_life, false);
+			// (Noah, Dec 6: "Every hit lands" - an impact, a sound, a reaction) a burst no sound of its own came with is heard too: its
+			// element's, quietly (one every 90 ms at most, never over a sound just played for it)
+			static constexpr const char* kSnd[12] = { "fireball", "frost", "runeshock", "shoutarea", "light", "bloodplague", "dark", "poisongas", "light", "fireball", "turnundead", "bloodplague" };
+			auto sound = [snd = std::string(kSnd[a_elem]), a_at, v = std::clamp(0.25f + 0.3f * a_scale, 0.25f, 0.6f)] {
+				static auto last = std::chrono::steady_clock::time_point{};
+				const auto now = std::chrono::steady_clock::now();
+				if (now - g_lastBlastSound < std::chrono::milliseconds(120) || now - last < std::chrono::milliseconds(90)) return;
+				last = now;
+				BlastSound(snd, a_at, v);
+			};
+			if (a_delay > 0.01f) Tasks::Later(a_delay, sound);
+			else Tasks::Later(0.02f, sound);   // (a frame on: a sound the caller plays with it comes first)
 		}
 		// a pool of the element on the ground (tools/puddle.py): the Alchemist's flasks' Tier I
 		void  Puddle(int a_elem, const RE::NiPoint3& a_at, float a_scale, float a_life)
