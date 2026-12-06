@@ -2839,6 +2839,26 @@ namespace coa
 		// effects map again
 		struct Look { WorldFx fx; float t = 0, life = 4; RE::NiPoint3 at; float scale = 1; };
 		std::vector<Look> g_looks;
+		// (Noah, Dec 6: "all the weapons and spells ... feel and look fantastic and the same constant high quality") one element's impact as
+		// each of our three families draws it - left our old burst (ElemBurst), middle our 3D kit (MvImpact), right Skyrim's own spell
+		// explosion - 350 ahead, 260 apart, three times 2.5 s apart (screenshots for the element style)
+		void DevElemCmp(int a_elem, float a_scale)
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			if (!p || a_elem < 0 || a_elem > 11) return;
+			static constexpr const char* kMv[12] = { "fire", "frost", "shock", "spirit", "holy", "shadowfire", "arcane", "acid", "holy", "shadowfire", "holy", "shadowfire" };
+			static constexpr const char* kSk[12] = { "fireball", "frost", "runeshock", "shoutarea", "light", "bloodplague", "dark", "poisongas", "lightmassive", "dark", "turnundead", "bloodplague" };
+			const float yaw = p->GetAngleZ();
+			const RE::NiPoint3 fwd{ std::sin(yaw), std::cos(yaw), 0.0f }, side{ std::cos(yaw), -std::sin(yaw), 0.0f };
+			const RE::NiPoint3 c = p->GetPosition() + fwd * 350.0f + RE::NiPoint3{ 0, 0, 70.0f };
+			for (int k = 0; k < 3; ++k) {
+				const float d = 2.5f * static_cast<float>(k);
+				ElemBurst(a_elem, c - side * 260.0f, a_scale, d, 1.2f);
+				Tasks::Later(d, [el = std::string(kMv[a_elem]), at = c, a_scale] { MvImpact(el, at, a_scale); });
+				Tasks::Later(d, [nm = std::string(kSk[a_elem]), at = c + side * 260.0f, a_scale] { FxBlastSized(nm, at, 0.6f * a_scale); });
+			}
+			logger::info("dev: elemcmp {} - burst | {} | {}", a_elem, kMv[a_elem], kSk[a_elem]);
+		}
 		void DevLook(const std::string& a_model, const std::string& a_mode, float a_scale, const std::string& a_pal, float a_secs)
 		{
 			(void)FxParts("");   // (the map read first: never read over the look's own entry)

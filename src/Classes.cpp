@@ -1255,6 +1255,16 @@ namespace coa::Classes
 	}
 	// one light blow of a blade: its share of one of the night's dead (before the night's power) - the one upgrade curve on its
 	// tiers. (Noah: "the sword slashes ... should do the same damage as the swords light attack that grows through the tiers")
+	// (Noah, Dec 6: "One damage scale" - "same 'light 2, heavy 1' on the night each unlocks", for every weapon, flask and spell) the night
+	// a tier opens (Kit::NightGate: I night 3, II 7, III 12, Ascend 18 then one every 6) and how far behind tonight's dead it has fallen
+	// since: the dead's health then over now, to the 0.6 (gently), held between 0.3 and 1.6
+	float TierPace(int a_tier)
+	{
+		const int   kt = std::max(0, a_tier);
+		const int   gate = Kit::NightGate(std::min(kt, 4)) + 6 * std::max(0, kt - 4);
+		const float now = Director::RoundHealth(), atGate = Director::HealthOnNight(std::max(1, gate));
+		return std::clamp(now > 1.0f && atGate > 1.0f ? std::pow(atGate / now, 0.6f) : 1.0f, 0.3f, 1.6f);
+	}
 	float BladeShare(const RE::TESObjectWEAP* a_w)
 	{
 		if (Tablet::IsTablet(a_w)) return Tablet::Share();   // (the Tablet's donated weapons: one or two tiers over your sword, nothing else)
@@ -1265,10 +1275,7 @@ namespace coa::Classes
 		// that night a light blow takes about half of one of the dead (with Skyrim's own hit on top), a heavy one all of it; as the nights
 		// go on and the dead grow tougher it falls behind - gently (the dead's health to the 0.6) - until the next tier puts it back
 		if (const int kt = Kit::TierOfWeapon(a_w); kt >= 0 && !Tablet::IsTablet(a_w)) {
-			const int   gateNight = Kit::NightGate(std::min(kt, 4)) + 6 * std::max(0, kt - 4);   // (Ascends: one every 6 nights after 18)
-			const float now = Director::RoundHealth(), atGate = Director::HealthOnNight(std::max(1, gateNight));
-			const float behind = now > 1.0f && atGate > 1.0f ? std::pow(atGate / now, 0.6f) : 1.0f;
-			share = 0.42f * std::clamp(behind, 0.3f, 1.6f);
+			share = 0.42f * TierPace(kt);
 		}
 		// (the class audit: the Spellsword's blade, single-target, trailed every other class) its blade a half again; a
 		// two-handed wonder's slower swing made up for
@@ -3612,7 +3619,9 @@ namespace coa::Classes
 		std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> g_gildedUntil;   // (the Philosopher's Flask's statues: until when)
 		// (Noah, the flasks redone: Tier I "Bigger burst radius" - half again as far)
 		float FlaskRadius(int a_tier) { return 230.0f * (a_tier >= 1 ? 1.5f : 1.0f) * (Kit::ArmourTier(coffer::kAlchemist) >= 2 ? 1.2f : 1.0f) * Perks::FlaskRadiusMult(); }
-		float FlaskShare(int a_tier) { return 0.5f * UpgradeMult(a_tier) * (0.7f + 0.3f * Arcana::Power()) * (a_tier >= 3 ? 1.3f : 1.0f); }
+		// (Dec 6, one damage scale) a flask's burst like a heavy blow on the night its tier opens - most of one of the dead, all of it
+		// with the burn after - over everything it catches
+		float FlaskShare(int a_tier) { return 0.75f * TierPace(a_tier) * (0.7f + 0.3f * Arcana::Power()); }
 		void FlaskBurst(const FlaskShot& f, const RE::NiPoint3& a_at);
 		void LaunchFlask(int a_el, int a_tier, const RE::NiPoint3& a_from, const RE::NiPoint3& a_vel, bool a_child)
 		{

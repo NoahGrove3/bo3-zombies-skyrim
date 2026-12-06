@@ -963,6 +963,11 @@ namespace coa
 				float side = 0;
 				in >> path >> root >> side;
 				Gun::DevFx(path, root, side);
+			} else if (cmd == "elemcmp") {  // elemcmp <element 0-11> [scale]: its three impact looks side by side (the quality pass)
+				int e = 0;
+				float sc = 1.0f;
+				in >> e >> sc;
+				Gun::DevElemCmp(e, sc > 0.0f ? sc : 1.0f);
 			} else if (cmd == "look") {  // look <model> [w|x|h] [scale] [pal|-] [seconds]
 				std::string model, mode = "w", pal = "-";
 				float scale = 1.0f, secs = 4.0f;

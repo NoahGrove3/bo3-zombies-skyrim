@@ -459,6 +459,7 @@ namespace coa
 		void             NoteCast(RE::FormID a_spell); // a summon spell: called up here if Skyrim's own didn't come
 		bool             IsOwnSummon(RE::Actor* a_actor);
 		int              SummonFamily(RE::Actor* a_actor);  // the Summoner spell (kSpells index) that called it up (-1)
+		float            TierPace(int a_tier);   // (Dec 6, one damage scale) how far a thing at this tier keeps up tonight: 1 on the night its tier opens, falling gently (0.3-1.6)
 		float            BladeShare(const RE::TESObjectWEAP* a_w);  // one light blow of a blade: its share of one of the night's dead, at its tiers (before the night's power)
 		int              AltarGearUpgrades(const RE::TESForm* a_w);  // an altar spell-weapon's steel as upgrades (0..3), -1 when it isn't altar gear
 		int              BladeSpell();  // the Spellsword spell your blade carries (in a hand, or the last held with a two-handed blade; -1)
@@ -967,6 +968,7 @@ namespace coa
 		void                  DevFx(const std::string& a_path, const std::string& a_root, float a_side);
 		void                  DevNodes();
 		void                  DevLook(const std::string& a_model, const std::string& a_mode, float a_scale, const std::string& a_pal, float a_secs);
+		void                  DevElemCmp(int a_elem, float a_scale);   // (Dec 6, the quality pass) one element's three impact looks side by side, ahead of you
 		void                  DevFxReload();
 		void                  PreloadFx();   // every effect model in the map in memory (at data load)
 		void                  TintRef(RE::TESObjectREFR* a_ref, float a_r, float a_g, float a_b);  // a placed model's effect shaders in a colour
