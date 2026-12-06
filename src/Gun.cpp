@@ -2000,7 +2000,6 @@ namespace coa
 		FxScope::FxScope(std::string a_owner) : prev(g_fxOwner) { g_fxOwner = std::move(a_owner); }
 		FxScope::~FxScope() { g_fxOwner = prev; }
 		const std::string& FxOwner() { return g_fxOwner; }
-		void  FxBlastSized(std::string_view a_name, const RE::NiPoint3& a_at, float a_scale) { Blast(BlastIndex(a_name), a_at, 0.0f, a_scale); }
 		void  FxFrom(RE::BGSExplosion* a_src, const RE::NiPoint3& a_at, float a_scale)
 		{
 			if (auto* q = QuietClone(a_src); q && g_blasts.size() < 32) g_blasts.push_back({ a_at, 0.0f, -1, a_scale, q });

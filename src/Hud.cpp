@@ -3229,16 +3229,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const int   meters = static_cast<int>(s.objDist * 0.01428f);
 				const std::string dist = std::to_string(meters) + " m";
 				const float pulse = 0.75f + 0.25f * std::sin(now * 3.0f);
-				auto diamond = [&](ImVec2 c, float r) {
-					for (int i = 3; i >= 1; --i) {
-						const float g = r * (1.0f + 0.45f * i);
-						dl->AddQuadFilled({ c.x, c.y - g }, { c.x + g * 0.7f, c.y }, { c.x, c.y + g }, { c.x - g * 0.7f, c.y }, Fade(col, 0.07f * pulse));
-					}
-					dl->AddQuadFilled({ c.x, c.y - r }, { c.x + r * 0.7f, c.y }, { c.x, c.y + r }, { c.x - r * 0.7f, c.y }, dark);
-					dl->AddQuad({ c.x, c.y - r }, { c.x + r * 0.7f, c.y }, { c.x, c.y + r }, { c.x - r * 0.7f, c.y }, col, 2.0f * k);
-					const float q = r * 0.42f;
-					dl->AddQuadFilled({ c.x, c.y - q }, { c.x + q * 0.7f, c.y }, { c.x, c.y + q }, { c.x - q * 0.7f, c.y }, Fade(IM_COL32(255, 210, 120, 255), pulse));
-				};
+				(void)dark;
+				auto diamond = [&](ImVec2 c, float r) { TQuestMark(dl, c, r, 1.0f); };   // (Dec 6: Skyrim's own quest mark)
 				if (onScreen) {
 					diamond(p, 15 * k);
 					TxtC(dl, g_title, 17 * k, p.x, p.y - 46 * k, IM_COL32(236, 222, 190, 235), s.objLabel, 1.5f * k, col);
@@ -4006,10 +3998,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				ImVec2 at;
 				if (proj(a_s.objWorld, at) && at.x > panelW) {
 					const float r = 9.0f * k * (0.9f + 0.1f * pulse);
-					const ImVec2 q[4] = { { at.x, at.y - r * 1.4f }, { at.x + r, at.y }, { at.x, at.y + r * 1.4f }, { at.x - r, at.y } };
-					for (int i = 3; i >= 1; --i) a_dl->AddCircleFilled(at, r * (1.0f + 0.5f * i), Fade(kEmber, 0.07f * pulse), 24);
-					a_dl->AddConvexPolyFilled(q, 4, IM_COL32(30, 14, 8, 230));
-					a_dl->AddPolyline(q, 4, kEmber, ImDrawFlags_Closed, 1.8f * k);
+					TQuestMark(a_dl, at, r * 1.3f, 1.0f);   // (Dec 6: Skyrim's own quest mark)
 				}
 			}
 			// (Noah, Dec 3, 20:09: "my UI is overlapping the map UI. And remove the compass because the map already has a compass built

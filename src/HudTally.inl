@@ -441,6 +441,19 @@ void TallyQuests(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_top)
 	}
 }
 
+// (Noah, Dec 6: "for the quest icons, like on the compass, instead of just an orange triangle or diamond, can you make it look like the
+// Skyrim quest icon?") Skyrim's own quest mark: a downward arrowhead, its top notched, pale with a dark edge
+void TQuestMark(ImDrawList* dl, ImVec2 c, float r, float a)
+{
+	const float px = c.x, my = c.y;
+	const ImVec2 P[4] = { { px - r, my - 0.78f * r }, { px, my - 0.28f * r }, { px + r, my - 0.78f * r }, { px, my + r } };
+	const ImVec2 Q[4] = { { P[0].x - 0.16f * r, P[0].y - 0.12f * r }, { P[1].x, P[1].y - 0.18f * r }, { P[2].x + 0.16f * r, P[2].y - 0.12f * r }, { P[3].x, P[3].y + 0.22f * r } };
+	dl->AddTriangleFilled(Q[0], Q[1], Q[3], Fade(IM_COL32(0, 0, 0, 200), a));
+	dl->AddTriangleFilled(Q[1], Q[2], Q[3], Fade(IM_COL32(0, 0, 0, 200), a));
+	dl->AddTriangleFilled(P[0], P[1], P[3], Fade(IM_COL32(236, 230, 214, 255), a));
+	dl->AddTriangleFilled(P[1], P[2], P[3], Fade(IM_COL32(236, 230, 214, 255), a));
+}
+
 // ---- the compass, top centre: the directions spaced along a hairline, the quest's mark in ember, the dead as red dots
 void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 {
@@ -494,6 +507,7 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 		dl->AddImage(tex, { px - r, my - r }, { px + r, my + r }, uv0, uv1, Fade(tint, edge));
 		return true;
 	};
+	auto questMark = [&](float px, float my, float r, float edge) { TQuestMark(dl, { px, my }, r, edge); };
 	for (const auto& m : s.compass) {
 		float px, edge;
 		if (!place(angOf(m), px, edge)) continue;
@@ -506,8 +520,7 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 				dl->AddQuadFilled({ px, my - r }, { px + r, my }, { px, my + r }, { px - r, my }, Fade(kTGold, edge));
 			}
 		} else if (m.kind == 1) {
-			const float r = 0.32f * u;
-			dl->AddQuadFilled({ px, my - r }, { px + r, my }, { px, my + r }, { px - r, my }, Fade(kTEmb, edge));
+			questMark(px, my, 0.36f * u, edge);
 		} else if (m.kind >= 3 && m.kind <= 6) {
 			if (!icon(m.icon, px, my, (m.kind == 3 ? 0.46f : 0.4f) * u, edge * (m.known ? 1.0f : 0.55f), m.kind == 3 ? IM_COL32(255, 236, 196, 255) : IM_COL32(236, 232, 224, 230))) {
 				dl->AddCircle({ px, my }, 0.22f * u, Fade(IM_COL32(239, 231, 216, 200), edge), 12, 0.08f * u);
@@ -530,8 +543,7 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 	if (s.objOn) {
 		float px, edge;
 		if (place(s.objAng, px, edge)) {
-			const float my = y + 0.42f * u, r = 0.38f * u;
-			dl->AddQuadFilled({ px, my - r }, { px + r, my }, { px, my + r }, { px - r, my }, Fade(kTEmb, edge));
+			questMark(px, y + 0.42f * u, 0.4f * u, edge);
 		}
 	}
 }

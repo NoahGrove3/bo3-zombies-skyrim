@@ -202,11 +202,13 @@ namespace coa::InputSwitch
 		// (Noah, Dec 6: "the only thing that worked on keyboard and mouse is the TK dodge" - his log: the switch to the keyboard happened,
 		// yet the game moved on none of the keys; TK Dodge, reading the keys itself, still did) Skyrim's own "ignore the keyboard and
 		// mouse" switch (ControlMap, set when a controller is in use) is turned off whenever the keyboard and mouse are ours
+		// (Dec 6, in the game: with the controller last used, keys sent to the game never arrived at all - not even to say "the keyboard
+		// is in use" - so the switch could never happen) never ignored, whichever is in use: a key is always heard
 		if (auto* cm = RE::ControlMap::GetSingleton()) {
-			static bool told = false;
-			if (g_kbm.load() && cm->GetRuntimeData().ignoreKeyboardMouse) {
+			static int told = 0;
+			if (cm->GetRuntimeData().ignoreKeyboardMouse) {
 				cm->GetRuntimeData().ignoreKeyboardMouse = false;
-				if (!told) told = true, logger::info("input: Skyrim was ignoring the keyboard and mouse - turned back on");
+				if (told++ < 10) logger::info("input: Skyrim was ignoring the keyboard and mouse ({} mode) - turned back on", g_kbm.load() ? "keyboard and mouse" : "controller");
 			}
 		}
 		// (Noah, Nov 28: Skyrim's "This save relies on Creations... Activate now?" box over the main menu took no clicks) a menu
