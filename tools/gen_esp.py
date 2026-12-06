@@ -1095,9 +1095,17 @@ for key, fill, edge in SHIM:
         d[0] |= 0x08                                             # (no particles: the shimmer alone)
         # (Dec 5, seen in the game at Tier III: the first strengths turned the armour to white chrome) a light shimmer over it, the
         # piece's own colours through it
-        struct.pack_into('<f', d, 0x20, 0.22 * k)                # (its fill)
-        struct.pack_into('<f', d, 0x24, 0.32 * k)
-        struct.pack_into('<f', d, 0x48, 0.7 * k)                 # (its edge)
+        # (Noah, Dec 6: "the armor effect ... looks really blurry, and it just looks like there's green paint on the armor instead of a
+        # magic effect" - his pick, "Slow flowing magic ripple") barely any standing fill: the enchant texture flowing slowly up over the
+        # piece and swelling now and then in a slow pulse, a light rim breathing with it - magic passing over the armour, not a coat on it
+        struct.pack_into('<f', d, 0x20, 0.05 * k)                # (its fill: a trace at rest)
+        struct.pack_into('<f', d, 0x24, 0.26 * k)                # (the swell)
+        struct.pack_into('<f', d, 0x28, 0.33)                    # (once every 3 s)
+        struct.pack_into('<f', d, 0x2C, 0.0)                     # (the texture flowing up, slowly)
+        struct.pack_into('<f', d, 0x30, 0.16)
+        struct.pack_into('<f', d, 0x48, 0.22 * k)                # (its rim, faint)
+        struct.pack_into('<f', d, 0x4C, 0.3 * k)                 # (breathing with the swell)
+        struct.pack_into('<f', d, 0x50, 0.33)
         d[0x10:0x13] = bytes(fill)
         d[0x38:0x3B] = bytes(edge)
         d[0x180] &= ~0x02 & 0xFF                                 # (its own colour, not the template's purple palette)
