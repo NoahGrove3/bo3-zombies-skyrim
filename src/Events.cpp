@@ -1305,6 +1305,8 @@ namespace coa
 							float share = gen::kShareSpell;
 							if (auto* w = src->As<RE::TESObjectWEAP>()) {
 								share = Classes::BladeShare(w);  // (Noah: the one upgrade curve) an altar spell-weapon by its steel
+								// (Dec 6, the balance pass: "Light 2, heavy 1") a class weapon's heavy blow lands twice a light one
+								if (Kit::TierOfWeapon(w) >= 0 && (a_event->flags.any(RE::TESHitEvent::Flag::kPowerAttack) || Gun::PlayerPowerAttack())) share *= 2.0f;
 							} else if (Tablet::IsTabletSpell(src)) {
 								share = Tablet::Share();  // (a donated staff's or the Codex's cast)
 							} else if (src->Is(RE::FormType::Spell)) {

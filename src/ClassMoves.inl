@@ -141,32 +141,36 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
 	if (a_cls == 2 && !a_power) {
 		if (t < kLightTier) return;
-		// Reaping Arc (Noah, Nov 27: "Match the preview" - no ball flying out): the swing itself sweeps a wide arc in front of you; every
-		// one of the dead it catches takes the blow and your Shadowfire light impact (his pick: impact core) and is set smouldering in
-		// shadowfire; the burn stacks with each sweep (up to three)
-		const float reach = 330.0f * AscSize(AscOf(a_w));
-		const float share = BladeShare(a_w->As<RE::TESObjectWEAP>()) * 0.5f * (0.7f + 0.3f * Arcana::Power());
-		int n = 0;
-		for (auto* f : NearFoes(me + fwd * (reach * 0.5f), reach, 12)) {
+		// (Noah, Dec 6: "the light attack should shoot the Shadowflame fireball with or without contact on an enemy") every light swing
+		// looses a ball of violet fire (tools/shadowfire.py - Skyrim's own fire in violet) where you aim, seeking the one of the dead
+		// nearest your aim; it bursts in violet fire where it strikes, hurting and setting alight all round it
+		const RE::NiPoint3 from = me + RE::NiPoint3{ 0, 0, 120.0f } + fwd * 60.0f;
+		RE::NiPoint3 dir = Gun::CrosshairPoint(2400.0f) - from;
+		if (dir.Length() < 50.0f) dir = fwd;
+		dir.Unitize();
+		RE::Actor* aim = nullptr;
+		float best = 1e9f;
+		for (auto* f : NearFoes(from + dir * 900.0f, 1000.0f, 16)) {
 			if (!f || f->IsDead()) continue;
-			RE::NiPoint3 to = f->GetPosition() - me;
-			to.z = 0.0f;
+			RE::NiPoint3 to = Gun::FoeCentre(f) - from;
 			const float d = to.Length();
-			if (d > reach || (d > 60.0f && to.Dot(fwd) / d < 0.26f)) continue;   // (about 150 degrees across, in front)
-			const float delay = 0.04f * static_cast<float>(n++);
-			Tasks::Later(delay, [h = f->GetHandle(), t, pw, share] {
-				auto a = h.get();
-				if (!a || a->IsDead()) return;
-				Gun::BakedAt("impact_shadowfire", a->GetPosition() + RE::NiPoint3{ 0, 0, -10.0f }, Gun::kBakedScale * (1.0f + 0.06f * static_cast<float>(t)));   // (his pick: impact core)
-				Gun::AreaHurt(a->GetPosition(), 1.0f, share, "");
-				if (a->IsDead()) { CorpseBurn(a.get()); return; }
-				Shadowburn(a.get(), t);
-				const int k = std::min(3, ++g_reapStacks[a->GetFormID()]);
-				if (k > 1) Gun::Burn(a.get(), MoveWhole() * 0.03f * static_cast<float>(k - 1) * pw, 3.0f, -1);
-			});
-			if (n >= 8) break;
+			if (d < 1.0f || d > 2000.0f || to.Dot(dir) / d < 0.9f) continue;   // (within about 25 degrees of your aim)
+			const float score = d * (2.0f - to.Dot(dir) / d);
+			if (score < best) best = score, aim = f;
 		}
-		if (g_reapStacks.size() > 300) g_reapStacks.clear();
+		const float share = BladeShare(a_w->As<RE::TESObjectWEAP>()) * 0.6f * (0.7f + 0.3f * Arcana::Power());
+		const float r = 150.0f * AscSize(AscOf(a_w));
+		Gun::Lob("CurseOfAlduin\\fx\\shadowfireball.nif", from, dir * 1500.0f, 1.0f * (1.0f + 0.08f * static_cast<float>(t)), [share, r, t](const RE::NiPoint3& hit) {
+			Gun::ElemBurst(6, hit, 0.9f, 0.0f, 0.6f);   // (void: violet)
+			Gun::QueueFx("CurseOfAlduin\\fx\\shadowfireball.nif", hit, 2.2f, 0.0f, 0.45f, false);
+			Gun::BlastSound("fireball", hit, 0.8f);
+			Gun::AreaHurt(hit, r, share, "");
+			for (auto* f : NearFoes(hit, r, 10)) {
+				if (f->IsDead()) { CorpseBurn(f); continue; }
+				Shadowburn(f, t);
+			}
+		}, 0.0f, 0.0f);
+		if (aim) Gun::LobChaseLast(aim);
 		return;
 	}
 	if (!a_power) return;
@@ -177,7 +181,12 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 			g_distillArmed = false;
 			const float r = 420.0f * AscSize(AscOf(a_w));
 			Gun::BlastSound("fireball", me, 1.0f);
-			Gun::BakedAt("spikes_shadowfire", me, (r + 60.0f) / 135.0f);
+			for (int i = 0; i < 8; ++i) {   // (a ring of violet fire columns round you)
+				const float an = static_cast<float>(i) / 8.0f * 6.2832f;
+				RE::NiPoint3 at = me + RE::NiPoint3{ std::cos(an) * r * 0.7f, std::sin(an) * r * 0.7f, 0.0f };
+				if (const auto gz = Director::GroundAt(at + RE::NiPoint3{ 0, 0, 120.0f }, 400.0f)) at.z = *gz;
+				Gun::QueueFx("CurseOfAlduin\\fx\\shadowpillar.nif", at, 1.1f, 0.04f * static_cast<float>(i), 2.4f, false);
+			}
 			Tasks::Later(0.25f, [me, r, pw, t] {
 				Gun::AreaHurt(me, r, 0.9f * pw, "");
 				for (auto* f : NearFoes(me, r, 30)) { Shadowburn(f, t); Gun::Knock(f, 0.9f); }
@@ -190,10 +199,15 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		const RE::NiPoint3 c = me + fwd * 220.0f, side{ fwd.y, -fwd.x, 0.0f };
 		const float half = 230.0f * AscSize(AscOf(a_w));
 		Gun::BlastSound("fireball", c, 0.8f);
-		for (int i = -2; i <= 2; ++i) Gun::BakedAt("spikes_shadowfire", c + side * (half * 0.45f * static_cast<float>(i)), 0.55f, 0.05f * static_cast<float>(i + 2));
+		// (Noah, Dec 6: "heavy attack should be the shadowflame pillars but that pillar effect needs to be hyper realistic and look like purple
+		// fire") five columns of Skyrim's own fire in violet (tools/shadowfire.py) stand along the wall for its 5 s
+		for (int i = -2; i <= 2; ++i) {
+			RE::NiPoint3 at = c + side * (half * 0.45f * static_cast<float>(i));
+			if (const auto gz = Director::GroundAt(at + RE::NiPoint3{ 0, 0, 120.0f }, 400.0f)) at.z = *gz;
+			Gun::QueueFx("CurseOfAlduin\\fx\\shadowpillar.nif", at, 0.95f + 0.05f * static_cast<float>(t), 0.06f * static_cast<float>(i + 2), 5.2f, false);
+		}
 		for (int k = 0; k < 5; ++k) {
 			Tasks::Later(0.3f + static_cast<float>(k), [c, side, half, pw, t] {
-				for (int i = -2; i <= 2; ++i) Gun::BakedAt("mist_shadowfire", c + side * (half * 0.45f * static_cast<float>(i)), 0.55f);
 				for (auto* f : NearFoes(c, half + 60.0f, 24)) {
 					const RE::NiPoint3 d = f->GetPosition() - c;
 					if (std::abs(d.x * side.x + d.y * side.y) > half || std::abs(d.x * side.y - d.y * side.x) > 90.0f) continue;   // (on the wall)

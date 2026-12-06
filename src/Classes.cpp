@@ -1260,6 +1260,16 @@ namespace coa::Classes
 		if (Tablet::IsTablet(a_w)) return Tablet::Share();   // (the Tablet's donated weapons: one or two tiers over your sword, nothing else)
 		const int gear = AltarGearUpgrades(a_w);
 		float share = gen::kShareMelee * (gear >= 0 ? UpgradeMult(gear) : 1.0f);
+		// (Noah, Dec 6: "the class weapons and tier upgrades should all scale so its balanced ... maybe we need to do a full game balance" -
+		// his picks: the full pass; "Light 2, heavy 1" for a tier just opened) a class weapon's blow is sized to the night its tier opens: on
+		// that night a light blow takes about half of one of the dead (with Skyrim's own hit on top), a heavy one all of it; as the nights
+		// go on and the dead grow tougher it falls behind - gently (the dead's health to the 0.6) - until the next tier puts it back
+		if (const int kt = Kit::TierOfWeapon(a_w); kt >= 0 && !Tablet::IsTablet(a_w)) {
+			const int   gateNight = Kit::NightGate(std::min(kt, 4)) + 6 * std::max(0, kt - 4);   // (Ascends: one every 6 nights after 18)
+			const float now = Director::RoundHealth(), atGate = Director::HealthOnNight(std::max(1, gateNight));
+			const float behind = now > 1.0f && atGate > 1.0f ? std::pow(atGate / now, 0.6f) : 1.0f;
+			share = 0.42f * std::clamp(behind, 0.3f, 1.6f);
+		}
 		// (the class audit: the Spellsword's blade, single-target, trailed every other class) its blade a half again; a
 		// two-handed wonder's slower swing made up for
 		if (Get() == 3 && a_w && a_w == SpellswordBlade()) share *= 1.5f * (Kit::ArmourTier(3) >= 3 ? 1.15f : 1.0f);  // (its set's Tier III: 15% more)
@@ -3724,14 +3734,16 @@ namespace coa::Classes
 			if (!a_f || a_f->IsDead()) return;
 			const float perSec = Director::RoundHealth() * gen::kRounds.hpScale * 0.06f * 2.0f * UpgradeMult(a_t) * (0.7f + 0.3f * Arcana::Power());
 			for (auto& s : g_shadow) if (s.who.get().get() == a_f) {   // (caught again: renewed to its full 5 s, never doubled)
-				if (s.left < kShadowSeconds - 0.25f) Gun::Burn(a_f, perSec, kShadowSeconds - s.left);
+				if (s.left < kShadowSeconds - 0.25f) Gun::Burn(a_f, perSec, kShadowSeconds - s.left, -1);
 				s.left = kShadowSeconds;
 				ShadowCloak(a_f);
 				return;
 			}
 			// the fire's own burn (a fire flask's or a meteor arrow's: 6% of one of the night's dead a second), doubled,
 			// grown with the sword's tier and your Arcana
-			Gun::Burn(a_f, perSec, kShadowSeconds);
+			// (Noah, Dec 6: "its giving enemies red fire effects not purple" - its kill was told it died a fire death, and the fire-death
+			// mod set the body alight in Skyrim's orange) no fire death: the violet fire burns the body down (CorpseBurn)
+			Gun::Burn(a_f, perSec, kShadowSeconds, -1);
 			g_shadow.push_back({ a_f->GetHandle(), kShadowSeconds, 0.0f });
 			ShadowCloak(a_f);
 		}
@@ -3755,7 +3767,7 @@ namespace coa::Classes
 			for (const auto& at : blasts) {
 				Gun::ElemBurst(9, at + RE::NiPoint3{ 0, 0, 40.0f }, 1.2f, 0.0f, 0.6f);
 				Gun::Ring("purple", at, 30.0f, 300.0f, 0.5f);
-				Gun::FxBlast("fireball", at + RE::NiPoint3{ 0, 0, 40.0f });
+				Gun::QueueFx("CurseOfAlduin\\fx\\shadowfireball.nif", at + RE::NiPoint3{ 0, 0, 40.0f }, 2.6f, 0.0f, 0.5f, false);   // (Dec 6: violet, not Fireball's orange)
 				Gun::AreaHurt(at, 300.0f, 0.3f * UpgradeMult(g_shadowTier), "");
 				for (auto* f : NearFoes(at, 300.0f, 12)) Shadowburn(f, g_shadowTier);
 			}
@@ -4231,8 +4243,8 @@ namespace coa::Classes
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
 				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
 			{ "Shadowflame Scythe", "The Alchemist's Dragon Priest scythe. Sheathe it to bring your flasks to hand.",
-				{ "Tier I - Reaping Arc: each sweep cuts every one of the dead in front of you and sets them smouldering in shadowfire (it stacks three deep).",
-				  "Tier II - Black Pyre: your heavy attack drags the scythe across the ground - a wall of shadowfire stands in front of you for 5 s and burns the dead that walk through it.",
+				{ "Tier I - Shadowflame: every light swing looses a ball of violet fire where you aim; it seeks the nearest of the dead and bursts, setting all round it alight.",
+				  "Tier II - Shadowflame Pillars: your heavy attack raises five columns of violet fire in a line in front of you for 5 s; the dead that walk through them burn.",
 				  "Tier III - Essence Distillation: each kill drips Cursed Essence into the blade; at 25, your next heavy attack is a great shadowfire eruption." } },
 			{ "Spellbound Rapier", "The Spellsword's own Daedric rapier. Its moves follow the spell in your other hand.",
 				{ "Tier I - Spellthrust: each thrust that lands carries the spell - fire burns, frost slows, shock arcs to one more.",

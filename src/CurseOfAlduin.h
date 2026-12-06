@@ -212,6 +212,7 @@ namespace coa
 		void             DevSky(std::string_view a_look);  // dev: blood | twilight | off
 		std::optional<float> GroundUnder(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_from);  // the first thing a ray straight down from a point meets
 		float            RoundHealth();  // a zombie's full health this round (Skyrim units)
+		float            HealthOnNight(int a_night);  // (the balance pass) a zombie's full health on that night
 		float            KillEssenceScale();  // (the essence economy) a kill's essence after night 10: tapering as the dead multiply
 		float            PriceScale();        // the repeat buys' prices: 3% more a night after night 10
 		RE::TESFaction*  UndeadFactionForm();  // the Curse's own faction (the night's dead)

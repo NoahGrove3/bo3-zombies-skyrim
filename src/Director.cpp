@@ -4303,6 +4303,7 @@ namespace coa
 		}
 
 		float RoundHealth() { return HealthFor(std::max(1, g_current)); }
+		float HealthOnNight(int a_night) { return HealthFor(std::max(1, a_night)); }
 		// (Noah, 2026-11-08, the essence economy: "in later rounds when there's hundreds of enemies I think inflation will cause
 		// unintended effects") the night's dead for one player (waves of 20, +10 a wave, +5 a night; capped as WaveSize is)
 		static int SoloNightKills(int a_night)
