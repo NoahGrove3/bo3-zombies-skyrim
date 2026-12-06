@@ -59,7 +59,9 @@ void MvImpact(std::string_view a_el, const RE::NiPoint3& a_c, float a_m)
 	if (const char* sk = MvSkyBlast(a_el)) FxBlastSized(sk, a_c, std::clamp(0.55f * a_m, 0.25f, 1.2f));
 	else GrowEx(MvModel("core", a_el), a_c, yaw, 0.12f * a_m, 0.32f * a_m, 0.06f, 0.22f, 0.06f, false);   // (a short flash, not a ball)
 	GrowEx(MvModel("sparks", a_el), a_c, yaw, 0.4f * a_m, 4.5f * a_m, 0.5f, 0.75f, 0.22f, false);
-	Tasks::Later(0.08f, [el = std::string(a_el), a_c, yaw, a_m] { GrowEx(MvModel("puff", el), a_c, yaw, 0.6f * a_m, 1.4f * a_m, 1.0f, 1.5f, 0.6f, false); });
+	// (Dec 6, seen in the game again: the "puff" grew into the glossy ball - with Skyrim's blast its smoke is the blast's own; the rest
+	// a small, quick one)
+	if (!MvSkyBlast(a_el)) Tasks::Later(0.08f, [el = std::string(a_el), a_c, yaw, a_m] { GrowEx(MvModel("puff", el), a_c, yaw, 0.2f * a_m, 0.45f * a_m, 0.3f, 0.6f, 0.2f, false); });
 	if (a_el == "shock") MvArcs(a_c, 150.0f * a_m, 3);
 }
 void MvPillar(std::string_view a_el, const RE::NiPoint3& a_at, float a_m)
@@ -89,7 +91,7 @@ void MvFlask(std::string_view a_el, const RE::NiPoint3& a_at, float a_r)
 	GrowEx(MvModel("nova", a_el), a_at, yaw, 0.25f * n, 1.0f * n, 0.35f, 0.8f, 0.4f, true);
 	// the pool: low and wide, lying on where it broke a little longer, fading away
 	Tasks::Later(0.25f, [el = std::string(a_el), a_at, yaw, n] { GrowEx(MvModel("nova", el), a_at, yaw + 0.7f, 0.55f * n, 0.62f * n, 0.6f, 2.6f, 1.2f, true); });
-	Tasks::Later(0.06f, [el = std::string(a_el), a_at, yaw, m] { GrowEx(MvModel("puff", el), a_at + RE::NiPoint3{ 0, 0, 20.0f }, yaw, 0.45f * m, 1.0f * m, 0.8f, 1.2f, 0.5f, false); });
+	if (!MvSkyBlast(a_el)) Tasks::Later(0.06f, [el = std::string(a_el), a_at, yaw, m] { GrowEx(MvModel("puff", el), a_at + RE::NiPoint3{ 0, 0, 20.0f }, yaw, 0.15f * m, 0.35f * m, 0.3f, 0.6f, 0.2f, false); });   // (Dec 6: not the glossy ball)
 	if (a_el == "shock") MvArcs(a_at + RE::NiPoint3{ 0, 0, 30.0f }, a_r * 0.8f, 4);
 }
 // a baked effect's name -> our 3D effect for it (a_k the card's size: kBakedScale its everyday one). (Dec 5: the baked cards draw nothing
