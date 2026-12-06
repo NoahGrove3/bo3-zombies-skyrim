@@ -2982,6 +2982,79 @@ LATEST = dict(build=NB54, when='Dec 5, evening', title='While you were away: gra
 SYSTEMS_CHECKED = NB54
 
 
+# ---- Dec 6 (you away from 14:25): the crash, keyboard and mouse, the scythe and the balance, flasks, armour, the HUD, icons, the
+# ring, the map, Felldir trimmed and speaking at dark altars
+NB55 = '4135643'
+DECIDED[:0] = [
+    dict(when='2026-12-06', sys='hud', q='(your note, 13:34) the menu text background "looks like a bunch of lines"', pick='One smooth black gradient', where='chat', done='Built (08c7bdc): every text backing is one soft mesh fading smoothly; seen in the game.'),
+    dict(when='2026-12-06', sys='flasks', q='The flasks\' bursts: what should they look like?', pick='Skyrim\'s own spell explosions, each its element\'s', where='chat', done='Built (5610f0b): Fireball\'s blast, the frost burst, the lightning rune with bolts, the poison cloud, the sun\'s light, the dark.'),
+    dict(when='2026-12-06', sys='flasks', q='The corks: one look for all?', pick='Each cork shows its own element', where='chat', done='Built (5610f0b): flame, frost-mist, arcs, sunlight, green wisps, void smoke.'),
+    dict(when='2026-12-06', sys='combat', q='Class weapons and tiers: how should damage scale?', pick='A full balance pass - on the night a tier opens, light 2 hits, heavy 1', where='chat', done='Built (8cf9ab5): a class weapon\'s blow is sized to the night its tier opens and falls behind gently until the next tier.'),
+    dict(when='2026-12-06', sys='armour', q='The armour shimmer "looks like green paint" - what instead?', pick='A slow flowing magic ripple', where='chat', done='Built (0290e60).'),
+    dict(when='2026-12-06', sys='hud', q='The kit, Armory and Dragon Glider icons: what style?', pick='Painted, like the menu art', where='chat', done='Built (aeb3d1e, tools/paintedicons.py).'),
+    dict(when='2026-12-06', sys='felldir', q='Felldir\'s Talk is too much: how to cut it?', pick='One short list, no topics; keep the main story and Felldir\'s own story', where='chat', done='Built (77e4280): 18 questions, four at a time, new first; 131 answers out of the mod.'),
+    dict(when='2026-12-06', sys='felldir', q='His whispers: which to cut?', pick='The 20 "step done" lines', where='chat', done='Built (77e4280): the quest strip shows the step done instead.'),
+    dict(when='2026-12-06', sys='felldir', q='Lines before an altar is freed?', pick='Next-trial hints, said on their own as you come near; voiced', where='chat', done='Built (77e4280): five lines; Slay the Undead voiced - ElevenLabs ran out of credits (11 left), the other four show as subtitles until it renews.'),
+]
+F('ui_softbg', 'hud', 'Text backgrounds: one smooth black gradient', 'passed', 'Your note (Dec 6): the text backing looked like a bunch of lines. Every backing behind our words (menus, the question box, the night counter, the altar) is now one soft shape fading smoothly to nothing. Checked by Claude in the game.',
+  how='Open the main menu, an Echo Altar and a question box.', look='A smooth soft black behind the words, no bands.', since='08c7bdc')
+F('st_crash6', 'stability', 'The crash every play (Dec 4-6)', 'ready', 'Your note (Dec 6): "the crashes are a big issue they happen everytime I play". The crash logs all pointed at one of the dead being read by the game after we had deleted it. Now a body is deleted only once nothing of the game still holds it (no movement, no combat, not processed); one held longer than 10 minutes is left disabled instead. Every summon, egg spirit and corpse goes through the same safe path. Claude played nights since with no crash.',
+  how='Play several nights as usual - kill lots, let corpses pile up.', look='No crash. If one comes, send the newest crash log from Documents\\My Games\\Skyrim Special Edition\\SKSE.', since='c8876d9')
+U('st_crash5', st='replaced', what='Replaced by "The crash every play (Dec 4-6)".')
+F('in_kbm6', 'menu', 'Keyboard and mouse answer again after the controller', 'ready', 'Your note (Dec 6): after the controller nothing on the keyboard worked but TK Dodge. Skyrim\'s own "ignore the keyboard and mouse" switch stayed on once a controller was used; it is now turned off every frame, so keys always reach the game. Checked by Claude: W, Enter and Tab work after the controller.',
+  how='Play with the controller, then put it down and use the keys and mouse (moving, attacking, menus); swap back and forth.', look='Both work at once, every time.', since='da81350')
+F('in_dpadhold', 'menu', 'The D-pad no longer scrolls on forever', 'ready', 'Your note (Dec 6): the D-pad kept scrolling in the inventory. A bump of the mouse while a D-pad button was held switched to keyboard and mouse, and Skyrim never heard the button let go. The mouse no longer takes over while any controller button is held. The Tab menu\'s cursor is now written to the log each time it changes, to find why it disappears on its entries.',
+  how='Controller: scroll the inventory with the D-pad, with the mouse resting on the desk. Keyboard and mouse: open the Tab menu and point at each entry.', look='One step per press. (If the cursor still vanishes on the Tab menu, send the log.)', since='77e4280')
+F('hd_questmark', 'hud', 'The quest mark like Skyrim\'s', 'ready', 'Your note (Dec 6): the compass and quest icons should look like Skyrim\'s quest mark. The compass, the mark over the target in the world and the map now draw Skyrim\'s notched arrowhead, pale with a dark edge.',
+  how='Look at the compass and the world map with a quest target.', look='Skyrim\'s own kind of quest arrow.', since='da81350')
+F('fl_spellburst', 'flasks', 'Each flask bursts in Skyrim\'s own spell explosion', 'ready', 'Your pick (Dec 6): Fireball\'s blast, the frost burst, the lightning rune with three bolts, the poison cloud, the sun\'s light, the dark - sized to the flask\'s reach.',
+  how='Throw each flask.', look='Each its own Skyrim spell explosion.', since='5610f0b')
+F('fl_corks3', 'flasks', 'Every cork shows its own element', 'ready', 'Your pick (Dec 6): flame on the Fire Flask, frost-mist, arcs, sunlight, green wisps and void smoke on the others.',
+  how='Draw each flask, first and third person.', look='Each cork alive in its own element.', since='5610f0b')
+U('fl_cork2', st='replaced', what='Replaced by "Every cork shows its own element" (Dec 6).')
+F('cw_scythe6', 'classes', 'The Shadowflame Scythe: violet fireballs and pillars', 'ready', 'Your notes (Dec 6): light attack fires a Shadowflame fireball, heavy raises pillars of hyper-real purple fire, the burn purple, the card\'s "undefined". Every light swing (Tier I+) looses a ball of Skyrim\'s own fire in violet that seeks the nearest of the dead and bursts; the heavy (Tier II+) raises five columns of violet fire for 5 s, the great eruption a ring of them; its burn no longer ends in an orange fire death; the card reads in full. Claude saw the ball and the pillars made in the game.',
+  how='Alchemist, scythe at Tier I, II and III: light swings with and without hitting; heavy swings; read the card.', look='A violet fireball every light swing; five violet fire columns on a heavy; purple burn; no "undefined".', since='8cf9ab5')
+U('cw_scythemoves', st='replaced', what='Replaced by "The Shadowflame Scythe: violet fireballs and pillars" (Dec 6).')
+F('bal_tiers', 'combat', 'Balance: class weapons sized to the night their tier opens', 'ready', 'Your pick (Dec 6): a full pass, "light 2, heavy 1". On the night a tier opens (I night 3, II night 7, III night 12, Ascend 18) a light blow takes about half of one of the dead with Skyrim\'s own hit on top - two to kill - and a heavy all of it. As the nights go on and the dead get tougher it falls behind gently (to about 3-4 light hits) until the next tier puts it back. Enemy health grows about 2x by night 5, 3.5x by 10.',
+  how='Fight the night a tier opens and a few nights after.', look='About 2 light hits or 1 heavy to kill on the night it opens; never one-shotting, never a slog.', since='8cf9ab5')
+F('ar_ripple', 'armour', 'The armour: a slow flowing magic ripple', 'ready', 'Your pick (Dec 6): the shimmer looked like green paint. Now a trace of colour with Skyrim\'s enchant texture flowing slowly up the armour, a soft swell every 3 seconds and a faint breathing rim.',
+  how='Each class set at Tier I, II and III.', look='A slow ripple of magic over the armour, not paint.', since='0290e60')
+U('ar_shimmer', st='replaced', what='Replaced by "The armour: a slow flowing magic ripple" (Dec 6).')
+U('lt_cloak', st='ready', since='5610f0b', what='Your note (Dec 6): no wall of particles behind you when running. Each ember stays where it is born and fades once you leave it behind - shorter-lived while running - and new ones keep coming off you.',
+  how='Wear the cloak; stand, walk and run at night.', look='Embers rising off you; behind you only a short fading trail, never a wall.')
+F('ui_painted', 'altars', 'Painted icons: the kit, the Armory and the Dragon Glider', 'ready', 'Your pick (Dec 6): painted, like the menu art. The kit\'s weapon, spells, conjurings, armour and flasks, the Your Kit and Armory tabs and the Dragon Glider row each have a small lit, brush-grained painting (a shield, crossed swords on a shield, a sword, a flame, a rune ring, a helm, a green flask, a dragon\'s wing).',
+  how='Open an Echo Altar: Your Kit, the Armory and the Dragon Glider row.', look='Full-colour painted icons in place of the white glyphs.', since='aeb3d1e')
+F('al_ring4', 'altars', 'The trial ring: thin, light blue, on the ground', 'ready', 'Your note (Dec 6): the ring and the trial areas floated waist-high. The low haze that stood on the ring (it read as floating) is gone and its glow narrower: a thin light-blue line on the ground, half see-through. Claude checked it lies on the ground at Riverwood.',
+  how='Start each trial in a city (the altar\'s ring, the Whisper\'s place, Hold the Light).', look='A thin half see-through light-blue line on the ground.', since='aeb3d1e')
+U('al_ring3', st='replaced', what='Replaced by "The trial ring: thin, light blue, on the ground" (Dec 6).')
+F('mp_oneicon', 'altars', 'One Echo Altar icon on the map', 'ready', 'Your note (Dec 6): one fast-travel icon, red while cursed and gold when freed, no second icon over it. Ours now covers Skyrim\'s own icon wholly (still clicked for fast travel).',
+  how='Open the world map near a found city, cursed and freed.', look='One icon: red cursed, gold freed; clicking it fast-travels.', since='aeb3d1e')
+F('fd_list', 'felldir', 'Felldir: one short list', 'ready', 'Your picks (Dec 6): less filler, more to the point. No topics: one list of 18 questions - the story\'s beats and Felldir\'s own story - opening as the story moves, four at a time, unasked first, straight under the header. 131 answers are out of the mod (kept in the repo\'s history).',
+  how='Talk at a freed altar early and late in the story.', look='One short list, no topics; at most four questions.', since='77e4280')
+U('fd_four', st='replaced', what='Replaced by "Felldir: one short list" (Dec 6).')
+F('fd_dark', 'felldir', 'Felldir at a dark altar: the next trial', 'ready', 'Your picks (Dec 6): before an altar is freed, coming within 12 m of it, Felldir says one faint line on his own pointing at its next trial (Slay the Undead, the Whisper, Hold the Light, the Seals) or warning that its Dragon Priest is coming - once per city and step. Slay the Undead is voiced; the other four show as subtitles until your ElevenLabs credits renew (11 left).',
+  how='Walk up to an altar not yet freed, at each trial step.', look='One faint line, with its subtitle, once.', since='77e4280')
+U('fd_runes', what=next(f for f in FEATURES if f['id'] == 'fd_runes')['what'] + ' (Dec 6: he now also says a faint line at the dark altar - "Felldir at a dark altar".)')
+F('fd_whcut', 'felldir', 'The "step done" whispers cut', 'ready', 'Your pick (Dec 6): the 20 whispers that said a wonder step was done are gone; the quest strip under the compass shows it.',
+  how='Finish a step of your wonder quest.', look='No whisper after the step; the strip shows it done.', since='77e4280')
+INSTALLED = {'sha': NB55, 'date': '2026-12-06', 'label': 'While you were away (Dec 6): the crash, keyboard and mouse, the scythe and the balance, flasks, armour, painted icons, the ring, the map, Felldir trimmed',
+             'extra': 'The DLL and .asi from 4135643, the plugin, the flask, scythe-fire, ring and Felldir files. What each replaced is in Data\\_to_delete\\before_<build>.'}
+INSTALLS[NB55] = '2026-12-06'
+LATEST = dict(build=NB55, when='Dec 6, afternoon', title='While you were away: crashes, controls, the scythe, balance, flasks, icons, Felldir', changes=[
+    'The crash every play: a body is deleted only once nothing of the game holds it.',
+    'Keyboard and mouse always answer after the controller; the D-pad no longer scrolls on forever.',
+    'The Shadowflame Scythe: violet fireballs on light, five violet fire pillars on heavy, purple burn, the card in full.',
+    'Balance: class weapons sized to the night their tier opens - light 2 hits, heavy 1.',
+    'Flasks burst in Skyrim\'s own spell explosions; every cork shows its element.',
+    'Armour: a slow flowing magic ripple; the cloak\'s embers fade behind you, no wall when running.',
+    'Smooth black text backings; Skyrim\'s quest mark on the compass and map; one Echo Altar icon on the map.',
+    'Painted icons for the kit, the Armory and the Dragon Glider.',
+    'The trial ring: thin, light blue, on the ground.',
+    'Felldir: one short list of 18 questions; a faint line at each dark altar for its next trial; the "step done" whispers cut.',
+])
+SYSTEMS_CHECKED = NB55
+
+
 def main():
     class_looks()
     wonder_looks()

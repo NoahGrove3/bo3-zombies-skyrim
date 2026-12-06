@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "badab1f",
-  "date": "2026-12-05",
-  "label": "While you were away: our own grass guard, flasks thrown with an aim, the cloak's trailing embers, Skyrim's own swing, the XP pop-up and night counter, the scythe, the soft blue ring, the shimmer and the Alchemist's green, the D-pad altar, the trials moved, no XP from the dead, the controller swap",
-  "extra": "The DLL and .asi from badab1f, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience's files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>."
+  "sha": "4135643",
+  "date": "2026-12-06",
+  "label": "While you were away (Dec 6): the crash, keyboard and mouse, the scythe and the balance, flasks, armour, painted icons, the ring, the map, Felldir trimmed",
+  "extra": "The DLL and .asi from 4135643, the plugin, the flask, scythe-fire, ring and Felldir files. What each replaced is in Data\\_to_delete\\before_<build>."
  },
  "systems": [
   {
@@ -974,8 +974,8 @@
    "id": "fd_four",
    "sys": "felldir",
    "t": "Four questions a topic",
-   "st": "ready",
-   "what": "Each topic lists at most four questions, the ones you haven't asked first.",
+   "st": "replaced",
+   "what": "Replaced by \"Felldir: one short list\" (Dec 6).",
    "how": "At a freed altar, open each Talk topic.",
    "look": "Four questions at most in each list.",
    "note": "\"way too many dialogue options\".",
@@ -1309,7 +1309,7 @@
    "sys": "felldir",
    "t": "Trial riddles carved on the altar",
    "st": "ready",
-   "what": "Your pick: before an altar is freed, Felldir is silent - the Whisper trial's riddle is carved on the stone (quest line, journal, Codex), never his speech.",
+   "what": "Your pick: before an altar is freed, Felldir is silent - the Whisper trial's riddle is carved on the stone (quest line, journal, Codex), never his speech. (Dec 6: he now also says a faint line at the dark altar - \"Felldir at a dark altar\".)",
    "how": "Take a city's Stone's Whisper trial.",
    "look": "\"Carved on the altar: ...\" - no quotes, no voice.",
    "note": "\"the echo alter trials show Feldirs voice lines and hints ... but his voice is turned off until the echo alter is freed\".",
@@ -1992,11 +1992,11 @@
    "sys": "world",
    "t": "The Dragonborn Cloak: embers trailing behind you",
    "st": "ready",
-   "what": "Your note (Dec 5): fire embers that trail softly behind you. 48 small embers live in the world round you, rising and flickering; as you move they are left behind and drift after you, never in front of your eyes. Checked by Claude in the game, walking and running.",
+   "what": "Your note (Dec 6): no wall of particles behind you when running. Each ember stays where it is born and fades once you leave it behind - shorter-lived while running - and new ones keep coming off you.",
    "how": "Wear the cloak; stand, walk and run at night.",
-   "look": "Warm sparks rising round you and trailing softly behind as you move.",
+   "look": "Embers rising off you; behind you only a short fading trail, never a wall.",
    "note": "\"the Dragonborn cloak does not look how it does in the preview on the workshop\"",
-   "since": "badab1f"
+   "since": "5610f0b"
   },
   {
    "id": "ui_statbars",
@@ -3711,8 +3711,8 @@
    "id": "fl_cork2",
    "sys": "flasks",
    "t": "The cork flame only on the Fire Flask",
-   "st": "passed",
-   "what": "Your note (Dec 5): fire above every cork. The flame now burns only above the Fire Flask's cork. Checked by Claude in the game.",
+   "st": "replaced",
+   "what": "Replaced by \"Every cork shows its own element\" (Dec 6).",
    "how": "Draw each flask.",
    "look": "Fire above the Fire Flask's cork only.",
    "note": "",
@@ -3766,8 +3766,8 @@
    "id": "cw_scythemoves",
    "sys": "classes",
    "t": "The scythe's abilities and its card",
-   "st": "ready",
-   "what": "Your note (Dec 5): its abilities broken and \"undefined\" on its description. Every ability's look now draws (they called looks the game never drew: now each is a real 3D effect - Reaping Arc's impact, Shadowfire Eruption's spires, the Philosopher's pillar). The card's \"undefined\" was a number the card read after we had cleared it. Checked by Claude in the game: the Black Pyre's purple spires.",
+   "st": "replaced",
+   "what": "Replaced by \"The Shadowflame Scythe: violet fireballs and pillars\" (Dec 6).",
    "how": "Alchemist: use each scythe ability; open the scythe's card.",
    "look": "Each ability its own effect; no \"undefined\" on the card.",
    "note": "",
@@ -3777,8 +3777,8 @@
    "id": "al_ring3",
    "sys": "altars",
    "t": "The trial ring: soft blue, along the ground",
-   "st": "passed",
-   "what": "Your ask (Dec 5): a soft blue ring that doesn't go through things. The ring now follows the ground and paths round it, one unbroken line, softer and wider; where a wall or rock stands on it that part goes dark instead of running through. Checked by Claude in the game.",
+   "st": "replaced",
+   "what": "Replaced by \"The trial ring: thin, light blue, on the ground\" (Dec 6).",
    "how": "Start a trial with a ring in a city.",
    "look": "A soft blue line on the ground; nothing going through walls.",
    "note": "",
@@ -3788,8 +3788,8 @@
    "id": "ar_shimmer",
    "sys": "armour",
    "t": "The armour aura: Skyrim's enchant shimmer",
-   "st": "passed",
-   "what": "Your pick (Dec 5): Skyrim's enchant shimmer in the class colour, on the armour only. At Tier I, II and III each worn set piece glows faintly with Skyrim's own enchanted-armour shimmer in your class colour; nothing on your skin, hair or weapon. Checked by Claude in the game.",
+   "st": "replaced",
+   "what": "Replaced by \"The armour: a slow flowing magic ripple\" (Dec 6).",
    "how": "Each class set at Tier I, II and III.",
    "look": "A faint shimmer on the armour only, in the class colour.",
    "note": "",
@@ -3843,8 +3843,8 @@
    "id": "st_crash5",
    "sys": "stability",
    "t": "The crash (Dec 5, 13:59)",
-   "st": "ready",
-   "what": "Your note (Dec 5): a crash. The crash log points inside the game's own drawing threads with no line of ours on it, so no sure cause. Two suspects are gone: the fading arcs and the copying of those flat-card looks (none are used now). If it happens again, send me the newest crash log.",
+   "st": "replaced",
+   "what": "Replaced by \"The crash every play (Dec 4-6)\".",
    "how": "Play a few nights as usual.",
    "look": "No crash; if one comes, the crash log from Documents\\My Games\\Skyrim Special Edition\\SKSE.",
    "note": "",
@@ -3882,10 +3882,258 @@
    "look": "Whichever you touch works at once, everything on both; the prompts and the cursor follow.",
    "note": "",
    "since": "badab1f"
+  },
+  {
+   "id": "ui_softbg",
+   "sys": "hud",
+   "t": "Text backgrounds: one smooth black gradient",
+   "st": "passed",
+   "what": "Your note (Dec 6): the text backing looked like a bunch of lines. Every backing behind our words (menus, the question box, the night counter, the altar) is now one soft shape fading smoothly to nothing. Checked by Claude in the game.",
+   "how": "Open the main menu, an Echo Altar and a question box.",
+   "look": "A smooth soft black behind the words, no bands.",
+   "note": "",
+   "since": "08c7bdc"
+  },
+  {
+   "id": "st_crash6",
+   "sys": "stability",
+   "t": "The crash every play (Dec 4-6)",
+   "st": "ready",
+   "what": "Your note (Dec 6): \"the crashes are a big issue they happen everytime I play\". The crash logs all pointed at one of the dead being read by the game after we had deleted it. Now a body is deleted only once nothing of the game still holds it (no movement, no combat, not processed); one held longer than 10 minutes is left disabled instead. Every summon, egg spirit and corpse goes through the same safe path. Claude played nights since with no crash.",
+   "how": "Play several nights as usual - kill lots, let corpses pile up.",
+   "look": "No crash. If one comes, send the newest crash log from Documents\\My Games\\Skyrim Special Edition\\SKSE.",
+   "note": "",
+   "since": "c8876d9"
+  },
+  {
+   "id": "in_kbm6",
+   "sys": "menu",
+   "t": "Keyboard and mouse answer again after the controller",
+   "st": "ready",
+   "what": "Your note (Dec 6): after the controller nothing on the keyboard worked but TK Dodge. Skyrim's own \"ignore the keyboard and mouse\" switch stayed on once a controller was used; it is now turned off every frame, so keys always reach the game. Checked by Claude: W, Enter and Tab work after the controller.",
+   "how": "Play with the controller, then put it down and use the keys and mouse (moving, attacking, menus); swap back and forth.",
+   "look": "Both work at once, every time.",
+   "note": "",
+   "since": "da81350"
+  },
+  {
+   "id": "in_dpadhold",
+   "sys": "menu",
+   "t": "The D-pad no longer scrolls on forever",
+   "st": "ready",
+   "what": "Your note (Dec 6): the D-pad kept scrolling in the inventory. A bump of the mouse while a D-pad button was held switched to keyboard and mouse, and Skyrim never heard the button let go. The mouse no longer takes over while any controller button is held. The Tab menu's cursor is now written to the log each time it changes, to find why it disappears on its entries.",
+   "how": "Controller: scroll the inventory with the D-pad, with the mouse resting on the desk. Keyboard and mouse: open the Tab menu and point at each entry.",
+   "look": "One step per press. (If the cursor still vanishes on the Tab menu, send the log.)",
+   "note": "",
+   "since": "77e4280"
+  },
+  {
+   "id": "hd_questmark",
+   "sys": "hud",
+   "t": "The quest mark like Skyrim's",
+   "st": "ready",
+   "what": "Your note (Dec 6): the compass and quest icons should look like Skyrim's quest mark. The compass, the mark over the target in the world and the map now draw Skyrim's notched arrowhead, pale with a dark edge.",
+   "how": "Look at the compass and the world map with a quest target.",
+   "look": "Skyrim's own kind of quest arrow.",
+   "note": "",
+   "since": "da81350"
+  },
+  {
+   "id": "fl_spellburst",
+   "sys": "flasks",
+   "t": "Each flask bursts in Skyrim's own spell explosion",
+   "st": "ready",
+   "what": "Your pick (Dec 6): Fireball's blast, the frost burst, the lightning rune with three bolts, the poison cloud, the sun's light, the dark - sized to the flask's reach.",
+   "how": "Throw each flask.",
+   "look": "Each its own Skyrim spell explosion.",
+   "note": "",
+   "since": "5610f0b"
+  },
+  {
+   "id": "fl_corks3",
+   "sys": "flasks",
+   "t": "Every cork shows its own element",
+   "st": "ready",
+   "what": "Your pick (Dec 6): flame on the Fire Flask, frost-mist, arcs, sunlight, green wisps and void smoke on the others.",
+   "how": "Draw each flask, first and third person.",
+   "look": "Each cork alive in its own element.",
+   "note": "",
+   "since": "5610f0b"
+  },
+  {
+   "id": "cw_scythe6",
+   "sys": "classes",
+   "t": "The Shadowflame Scythe: violet fireballs and pillars",
+   "st": "ready",
+   "what": "Your notes (Dec 6): light attack fires a Shadowflame fireball, heavy raises pillars of hyper-real purple fire, the burn purple, the card's \"undefined\". Every light swing (Tier I+) looses a ball of Skyrim's own fire in violet that seeks the nearest of the dead and bursts; the heavy (Tier II+) raises five columns of violet fire for 5 s, the great eruption a ring of them; its burn no longer ends in an orange fire death; the card reads in full. Claude saw the ball and the pillars made in the game.",
+   "how": "Alchemist, scythe at Tier I, II and III: light swings with and without hitting; heavy swings; read the card.",
+   "look": "A violet fireball every light swing; five violet fire columns on a heavy; purple burn; no \"undefined\".",
+   "note": "",
+   "since": "8cf9ab5"
+  },
+  {
+   "id": "bal_tiers",
+   "sys": "combat",
+   "t": "Balance: class weapons sized to the night their tier opens",
+   "st": "ready",
+   "what": "Your pick (Dec 6): a full pass, \"light 2, heavy 1\". On the night a tier opens (I night 3, II night 7, III night 12, Ascend 18) a light blow takes about half of one of the dead with Skyrim's own hit on top - two to kill - and a heavy all of it. As the nights go on and the dead get tougher it falls behind gently (to about 3-4 light hits) until the next tier puts it back. Enemy health grows about 2x by night 5, 3.5x by 10.",
+   "how": "Fight the night a tier opens and a few nights after.",
+   "look": "About 2 light hits or 1 heavy to kill on the night it opens; never one-shotting, never a slog.",
+   "note": "",
+   "since": "8cf9ab5"
+  },
+  {
+   "id": "ar_ripple",
+   "sys": "armour",
+   "t": "The armour: a slow flowing magic ripple",
+   "st": "ready",
+   "what": "Your pick (Dec 6): the shimmer looked like green paint. Now a trace of colour with Skyrim's enchant texture flowing slowly up the armour, a soft swell every 3 seconds and a faint breathing rim.",
+   "how": "Each class set at Tier I, II and III.",
+   "look": "A slow ripple of magic over the armour, not paint.",
+   "note": "",
+   "since": "0290e60"
+  },
+  {
+   "id": "ui_painted",
+   "sys": "altars",
+   "t": "Painted icons: the kit, the Armory and the Dragon Glider",
+   "st": "ready",
+   "what": "Your pick (Dec 6): painted, like the menu art. The kit's weapon, spells, conjurings, armour and flasks, the Your Kit and Armory tabs and the Dragon Glider row each have a small lit, brush-grained painting (a shield, crossed swords on a shield, a sword, a flame, a rune ring, a helm, a green flask, a dragon's wing).",
+   "how": "Open an Echo Altar: Your Kit, the Armory and the Dragon Glider row.",
+   "look": "Full-colour painted icons in place of the white glyphs.",
+   "note": "",
+   "since": "aeb3d1e"
+  },
+  {
+   "id": "al_ring4",
+   "sys": "altars",
+   "t": "The trial ring: thin, light blue, on the ground",
+   "st": "ready",
+   "what": "Your note (Dec 6): the ring and the trial areas floated waist-high. The low haze that stood on the ring (it read as floating) is gone and its glow narrower: a thin light-blue line on the ground, half see-through. Claude checked it lies on the ground at Riverwood.",
+   "how": "Start each trial in a city (the altar's ring, the Whisper's place, Hold the Light).",
+   "look": "A thin half see-through light-blue line on the ground.",
+   "note": "",
+   "since": "aeb3d1e"
+  },
+  {
+   "id": "mp_oneicon",
+   "sys": "altars",
+   "t": "One Echo Altar icon on the map",
+   "st": "ready",
+   "what": "Your note (Dec 6): one fast-travel icon, red while cursed and gold when freed, no second icon over it. Ours now covers Skyrim's own icon wholly (still clicked for fast travel).",
+   "how": "Open the world map near a found city, cursed and freed.",
+   "look": "One icon: red cursed, gold freed; clicking it fast-travels.",
+   "note": "",
+   "since": "aeb3d1e"
+  },
+  {
+   "id": "fd_list",
+   "sys": "felldir",
+   "t": "Felldir: one short list",
+   "st": "ready",
+   "what": "Your picks (Dec 6): less filler, more to the point. No topics: one list of 18 questions - the story's beats and Felldir's own story - opening as the story moves, four at a time, unasked first, straight under the header. 131 answers are out of the mod (kept in the repo's history).",
+   "how": "Talk at a freed altar early and late in the story.",
+   "look": "One short list, no topics; at most four questions.",
+   "note": "",
+   "since": "77e4280"
+  },
+  {
+   "id": "fd_dark",
+   "sys": "felldir",
+   "t": "Felldir at a dark altar: the next trial",
+   "st": "ready",
+   "what": "Your picks (Dec 6): before an altar is freed, coming within 12 m of it, Felldir says one faint line on his own pointing at its next trial (Slay the Undead, the Whisper, Hold the Light, the Seals) or warning that its Dragon Priest is coming - once per city and step. Slay the Undead is voiced; the other four show as subtitles until your ElevenLabs credits renew (11 left).",
+   "how": "Walk up to an altar not yet freed, at each trial step.",
+   "look": "One faint line, with its subtitle, once.",
+   "note": "",
+   "since": "77e4280"
+  },
+  {
+   "id": "fd_whcut",
+   "sys": "felldir",
+   "t": "The \"step done\" whispers cut",
+   "st": "ready",
+   "what": "Your pick (Dec 6): the 20 whispers that said a wonder step was done are gone; the quest strip under the compass shows it.",
+   "how": "Finish a step of your wonder quest.",
+   "look": "No whisper after the step; the strip shows it done.",
+   "note": "",
+   "since": "77e4280"
   }
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-12-06",
+   "sys": "hud",
+   "q": "(your note, 13:34) the menu text background \"looks like a bunch of lines\"",
+   "pick": "One smooth black gradient",
+   "where": "chat",
+   "done": "Built (08c7bdc): every text backing is one soft mesh fading smoothly; seen in the game."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "flasks",
+   "q": "The flasks' bursts: what should they look like?",
+   "pick": "Skyrim's own spell explosions, each its element's",
+   "where": "chat",
+   "done": "Built (5610f0b): Fireball's blast, the frost burst, the lightning rune with bolts, the poison cloud, the sun's light, the dark."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "flasks",
+   "q": "The corks: one look for all?",
+   "pick": "Each cork shows its own element",
+   "where": "chat",
+   "done": "Built (5610f0b): flame, frost-mist, arcs, sunlight, green wisps, void smoke."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "combat",
+   "q": "Class weapons and tiers: how should damage scale?",
+   "pick": "A full balance pass - on the night a tier opens, light 2 hits, heavy 1",
+   "where": "chat",
+   "done": "Built (8cf9ab5): a class weapon's blow is sized to the night its tier opens and falls behind gently until the next tier."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "armour",
+   "q": "The armour shimmer \"looks like green paint\" - what instead?",
+   "pick": "A slow flowing magic ripple",
+   "where": "chat",
+   "done": "Built (0290e60)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "hud",
+   "q": "The kit, Armory and Dragon Glider icons: what style?",
+   "pick": "Painted, like the menu art",
+   "where": "chat",
+   "done": "Built (aeb3d1e, tools/paintedicons.py)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "felldir",
+   "q": "Felldir's Talk is too much: how to cut it?",
+   "pick": "One short list, no topics; keep the main story and Felldir's own story",
+   "where": "chat",
+   "done": "Built (77e4280): 18 questions, four at a time, new first; 131 answers out of the mod."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "felldir",
+   "q": "His whispers: which to cut?",
+   "pick": "The 20 \"step done\" lines",
+   "where": "chat",
+   "done": "Built (77e4280): the quest strip shows the step done instead."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "felldir",
+   "q": "Lines before an altar is freed?",
+   "pick": "Next-trial hints, said on their own as you come near; voiced",
+   "where": "chat",
+   "done": "Built (77e4280): five lines; Slay the Undead voiced - ElevenLabs ran out of credits (11 left), the other four show as subtitles until it renews."
+  },
   {
    "when": "2026-12-05",
    "sys": "combat",
@@ -5216,22 +5464,20 @@
   }
  ],
  "latest": {
-  "build": "badab1f",
-  "when": "Dec 5, evening",
-  "title": "While you were away: grass, flasks, the cloak, the HUD, the scythe, the ring, the armour, the trials",
+  "build": "4135643",
+  "when": "Dec 6, afternoon",
+  "title": "While you were away: crashes, controls, the scythe, balance, flasks, icons, Felldir",
   "changes": [
-   "Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars back on the ground.",
-   "Flasks: tap to toss, hold to aim an arc; a spinning bottle, its element's burst and a pool; held upright; the cork flame only on fire.",
-   "The Dragonborn Cloak's embers trail softly behind you.",
-   "Our swing trails gone - Skyrim's own swing.",
-   "The XP pop-up at the far right, half way down; the night counter shows again.",
-   "The scythe: violet fire on the blade, held lower, its abilities' looks drawn, no \"undefined\".",
-   "The trial ring soft blue along the ground, nothing through walls.",
-   "Armour: Skyrim's enchant shimmer in the class colour; the Alchemist deep forest green; the wrists back.",
-   "The altar menu all on the D-pad; one step per press after the Tester's Kit.",
-   "The dead give no XP and no skill gains; each trial and each city freed gives XP - about 2 levels a city.",
-   "Keyboard and mouse or the controller, swapping by itself the instant you use one - every press goes through, nothing shut out.",
-   "The second, third and fourth trials in every city moved to open flat ground near their named places (34 of 40; six had nowhere better and stay)."
+   "The crash every play: a body is deleted only once nothing of the game holds it.",
+   "Keyboard and mouse always answer after the controller; the D-pad no longer scrolls on forever.",
+   "The Shadowflame Scythe: violet fireballs on light, five violet fire pillars on heavy, purple burn, the card in full.",
+   "Balance: class weapons sized to the night their tier opens - light 2 hits, heavy 1.",
+   "Flasks burst in Skyrim's own spell explosions; every cork shows its element.",
+   "Armour: a slow flowing magic ripple; the cloak's embers fade behind you, no wall when running.",
+   "Smooth black text backings; Skyrim's quest mark on the compass and map; one Echo Altar icon on the map.",
+   "Painted icons for the kit, the Armory and the Dragon Glider.",
+   "The trial ring: thin, light blue, on the ground.",
+   "Felldir: one short list of 18 questions; a faint line at each dark altar for its next trial; the \"step done\" whispers cut."
   ]
  },
  "waiting": [
@@ -5244,6 +5490,51 @@
   }
  ],
  "builds": [
+  {
+   "sha": "41356435",
+   "when": "2026-12-06 16:18",
+   "what": "Build fix: the Tab-menu cursor log read its atomics as plain values."
+  },
+  {
+   "sha": "77e42803",
+   "when": "2026-12-06 16:08",
+   "what": "Felldir trimmed (your picks): no topics - one short list of 18 questions (the story's beats and his own), new ones first, four at a time, opening straight under the header; 131 talk lines and the 20 'step done' whispers out of the mod. At a dark altar he now speaks on his own once as you come near: a faint line for the city's next trial and one as its Dragon Priest is to come out (Slay the Undead'"
+  },
+  {
+   "sha": "aeb3d1e8",
+   "when": "2026-12-06 15:32",
+   "what": "Painted icons (your pick): the kit's weapon, spells, conjurings, armour and flasks, the Armory, Your Kit and the Dragon Glider each a small lit, brush-grained painting (tools/paintedicons.py). The trial ring: a thin light-blue line on the ground, half see-through - the haze standing on it gone, its glow narrower. The map's Echo Altar: one icon, ours wholly over Skyrim's (still clicked for fast tra"
+  },
+  {
+   "sha": "da81350f",
+   "when": "2026-12-06 15:19",
+   "what": "Build fix (Gun::FxBlastSized declared twice). Keyboard and mouse always answered again after the controller (Skyrim's own 'ignore keyboard and mouse' flag reset every frame, whichever is in use). The compass, the world ping and the map mark the quest with Skyrim's own notched arrowhead."
+  },
+  {
+   "sha": "0290e602",
+   "when": "2026-12-06 14:47",
+   "what": "Armour: the enchant shimmer becomes a slow flowing magic ripple (a trace of fill, the enchant texture flowing up, a slow swell every 3 s and a faint breathing rim) - your pick"
+  },
+  {
+   "sha": "8cf9ab53",
+   "when": "2026-12-06 14:45",
+   "what": "Shadowflame Scythe reworked: every light swing looses a ball of violet fire (Skyrim's own fire in violet, tools/shadowfire.py) that seeks the nearest of the dead and bursts; the heavy raises five columns of violet fire for 5 s; the great eruption a ring of them; its burn no longer kills with an orange fire death. The balance pass begun: a class weapon's blow sized to the night its tier opens (ligh"
+  },
+  {
+   "sha": "5610f0be",
+   "when": "2026-12-06 14:41",
+   "what": "Flasks burst in Skyrim's own spell explosions, each its element's (Fireball's blast, the frost burst, the lightning rune with bolts, the poison cloud, the sun's light, the dark) - your pick; every cork carries its own element alive (flame, frost-mist, arcs, sunlight, green wisps, void smoke). The cloak's embers stay where they're born and fade once left behind - no wall when running. The item card"
+  },
+  {
+   "sha": "c8876d9e",
+   "when": "2026-12-06 14:26",
+   "what": "The crashes: a body is deleted only once nothing of the game holds it (off every process list, its 3D gone, no movement or combat controller - before, one was deleted after 30 s whatever, and the movement and combat workers read it after: the Dec 4, 5 and 6 crashes); summons and quest foes go the same way. Keyboard/mouse: Skyrim's \"ignore the keyboard and mouse\" switch turned off while they're in "
+  },
+  {
+   "sha": "08c7bdcc",
+   "when": "2026-12-06 13:36",
+   "what": "Text backgrounds one smooth black gradient (TSoftBox: one mesh fading on a smooth curve) - the menu's chosen-word band and every soft shade behind words (the questions, pop-ups, quests) no longer show their layers' edges as lines"
+  },
   {
    "sha": "badab1f5",
    "when": "2026-12-05 19:35",
@@ -6522,7 +6813,8 @@
   "75af99d": "2026-12-04 14:52",
   "922da11": "2026-12-05 02:22",
   "a4adbde": "2026-12-05 13:40",
-  "badab1f": "2026-12-05 19:58"
+  "badab1f": "2026-12-05 19:58",
+  "4135643": "2026-12-06"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -9318,336 +9610,13 @@
    "id": "curse",
    "title": "The Curse",
    "lead": "At Helgen, Alduin shouted SLEN TIID VO - his raising shout - into the earth, and every grave in Skyrim heard it. His voice now hangs like a mist over the road to Sovngarde: the dead cannot pass, and every night it throws them back down to Skyrim as red beams of light. The Echo Altars the old Tongues raised in every city went dark; wake them, city by city, and the dead sleep again. The questline ends right before Skyrim's own fight with Alduin.",
-   "qa": [
-    {
-     "q": "What has happened to Skyrim?",
-     "a": [
-      "Helgen burned. The World-Eater flew north over the smoke... and as he flew, he shouted into the earth.",
-      "Three words. SLEN... TIID... VO. Flesh. Time. Undo. The shout he raises his dragons with.",
-      "But this time it fell on every grave in Skyrim. And every grave heard it."
-     ]
-    },
-    {
-     "q": "Why do the dead come back?",
-     "a": [
-      "His shout hangs like a mist over every road the dead walk. Shor's hall, Arkay's mercy, whatever waits for them... none of them can pass it.",
-      "They try, every night. The mist turns them back... and his voice throws them down to Skyrim again, as red light out of the sky."
-     ]
-    },
-    {
-     "q": "What are the red beams in the sky?",
-     "a": [
-      "The dead, falling. Turned back from Sovngarde, and thrown down wherever his voice is strongest.",
-      "The red lightning is worse. That is how the strong ones come... the ones his voice holds tightest."
-     ]
-    },
-    {
-     "q": "What are these altars?",
-     "a": [
-      "Echo Altars. The old Tongues raised one in every hold, long before your Empire, to answer a dragon's voice with their own.",
-      "When the World-Eater shouted, they went dark. Wake one, and its city's dead will sleep again."
-     ]
-    },
-    {
-     "q": "How do I wake an altar?",
-     "a": [
-      "...four trials... at night... the dead... the stone will show you...",
-      "...one city at a time... and then I will be clearer..."
-     ]
-    },
-    {
-     "q": "Why can I do this?",
-     "a": [
-      "You have a dragon's soul in a mortal's body. When you kill one of the dead, the stone hears it the way it hears a shout.",
-      "The Tongues would have given anything to be what you are. Do not waste it."
-     ]
-    },
-    {
-     "q": "What is the Cursed Essence?",
-     "a": [
-      "What is left of his shout in the dead. When they fall, it comes out of them... and it comes to you.",
-      "The stone can make it into steel, and spells, and brews. Spend it. It does no good in your pocket."
-     ]
-    },
-    {
-     "q": "What happens if I fall?",
-     "a": [
-      "The dead will drag you down. If anyone stands with you, they can lift you again. If no one does... the night ends without you.",
-      "Do not let it. I have lost enough people to the dark."
-     ]
-    },
-    {
-     "q": "What is the Tablet of Mysteries?",
-     "a": [
-      "An old thing, and a strange one. The Tongues left weapons with it that they did not want to keep.",
-      "Feed it the essence, and it will give you one. It does not tell you which. Neither will I."
-     ]
-    },
-    {
-     "q": "Why do the cities teach me shouts?",
-     "a": [
-      "Every freed city remembers a little of the Voice. They teach it to the one who freed them.",
-      "Use them. A shout is a weapon the dead cannot answer."
-     ]
-    },
-    {
-     "q": "What has changed?",
-     "a": [
-      "Two stones awake, and their voices carry to each other. That is how you hear me now.",
-      "Every stone you wake makes the mist thinner. Not gone... but thinner."
-     ]
-    },
-    {
-     "q": "Why one city at a time?",
-     "a": [
-      "Each altar answers for its own hold. The dead of Whiterun do not care that Riverwood sleeps.",
-      "And each city has its keeper. A priest who swore an oath to the World-Eater... and remembers it."
-     ]
-    },
-    {
-     "q": "Who are the Dragon Priests?",
-     "a": [
-      "Men who served the dragons when the dragons ruled. They wore masks of the dragons' faces, and took the dragons' power.",
-      "When the shout came, every one of them woke with his oath still in his mouth. They keep the altars dark for their master.",
-      "Break a city's seals, and its priest must come out to face you."
-     ]
-    },
-    {
-     "q": "Are we close?",
-     "a": [
-      "Four stones. Five. The mist trembles when the sixth wakes... I can feel it already.",
-      "At six... I will be able to tell you who I am. And something old will begin to stir."
-     ]
-    },
-    {
-     "q": "What stirs at six altars?",
-     "a": [
-      "The wonders. Four weapons, one for each path, hidden when the Tongues still walked. They sleep no longer.",
-      "Each waits for the one who walks its path. But none of them will simply be found. Each must be earned.",
-      "When yours is won, the Greybeards will call you to the mountain. The wonder waits beneath their hall."
-     ]
-    },
-    {
-     "q": "What do the Greybeards have to do with this?",
-     "a": [
-      "High Hrothgar sits on the Throat of the World. Where the Tongues cast the World-Eater out of time.",
-      "Beneath it is a room the Greybeards guard and do not speak of. The wonders are kept there, until they are won."
-     ]
-    },
-    {
-     "q": "What is the echo on the summit?",
-     "a": [
-      "When we cast him out of time, his voice did not all go with him. Part of it stayed behind, caught on the summit where we broke him.",
-      "It has circled there since, waiting. Now that he is back in the world, it answers him... and it is louder than ever.",
-      "He flies where he likes. The echo cannot leave the mountain. That is why you can reach it... and why breaking it breaks his hold on the dead."
-     ]
-    },
-    {
-     "q": "Every altar is awake. Is it over?",
-     "a": [
-      "Every stone sings again. Listen... all of Skyrim answering at once. I have not heard that in a very long time.",
-      "But the World-Eater's voice is not gone. It lingers in the wild places... and in the echo he left on the summit.",
-      "The cities are safe. The rest of Skyrim is not. Not yet."
-     ]
-    },
-    {
-     "q": "The wonders are won. What now?",
-     "a": [
-      "Now the words wake. Each of the three words of his shout was carried by a dragon. They are flying again.",
-      "SLEN in the Reach. TIID under Labyrinthian. VO on the peak of Mount Anthor. Silence all three.",
-      "Each will come at night, with a siege of the dead before it. And each one gives back what it stole."
-     ]
-    },
-    {
-     "q": "Tell me of SLEN.",
-     "a": [
-      "Slenvahrin. The Flesh-Wyrm. It circles the cult's old shrine in the Reach, and the barrow-dead around it grow new flesh.",
-      "Kill it, and the strength the World-Eater poured into the dead will run in you instead."
-     ]
-    },
-    {
-     "q": "Tell me of TIID.",
-     "a": [
-      "Tiidrah. The Time-Wyrm. It sleeps under Labyrinthian, where the cult laid its dead by the thousand.",
-      "It gives the dead back the years the grave took. Take them from it... and the time is yours."
-     ]
-    },
-    {
-     "q": "Tell me of VO.",
-     "a": [
-      "Vonahlok. The Undoing. It keeps the last word, on the frozen peak of Mount Anthor.",
-      "Where it flies, death itself comes undone. It is the oldest of the three... and the angriest."
-     ]
-    },
-    {
-     "q": "Slenvahrin is dead.",
-     "a": [
-      "I felt it fall. SLEN is silent... the dead in the Reach are only bones again. You are stronger for it."
-     ]
-    },
-    {
-     "q": "Tiidrah is dead.",
-     "a": [
-      "TIID is silent. The time the dead stole is yours now. Spend it better than they did."
-     ]
-    },
-    {
-     "q": "Vonahlok is dead.",
-     "a": [
-      "The Undoing has undone its last. I never thought I would hear VO go quiet."
-     ]
-    },
-    {
-     "q": "What is left?",
-     "a": [
-      "Only their maker. On the summit of the Throat of the World, where we cast him out of time, his echo still circles.",
-      "It is not the World-Eater himself. Only the shape his voice left in the sky. It is enough to kill you.",
-      "Break it... and the curse breaks with it. Every grave in Skyrim will be quiet."
-     ]
-    },
-    {
-     "q": "How do I beat the Echo?",
-     "a": [
-      "Bring everything you have earned. The wonder. The words you took from the three. And anyone who will stand with you.",
-      "It will call the dead of all Skyrim to the summit. Do not let them pull you away from it."
-     ]
-    },
-    {
-     "q": "Is it over?",
-     "a": [
-      "Here, it is. The echo is broken, and Skyrim's dead are sleeping again. The nights are only nights.",
-      "But the World-Eater himself still lives. Without his echo, he has nowhere left to hide... but Sovngarde.",
-      "He will go there to feed on the souls of the dead. That is where the last fight waits for you."
-     ]
-    },
-    {
-     "q": "What is the Hall of the Awakened?",
-     "a": [
-      "A room beneath High Hrothgar that opened when the echo broke. The Tongues built it for whoever ended this.",
-      "It is yours now. Go and see it."
-     ]
-    }
-   ]
+   "qa": []
   },
   {
    "id": "felldir",
    "title": "Felldir the Old",
    "lead": "The voice in the altar's centre stone - one of the three ancient Tongues who cast Alduin out of time. He speaks only from a freed altar, and his story opens as more cities are freed (his name is kept secret until six altars are free).",
-   "qa": [
-    {
-     "q": "Who are you?",
-     "a": [
-      "...someone who has waited... too long... wake another stone...",
-      "Someone who was here when these stones were raised. That is all I can give you... for now.",
-      "My name is in the mist with everything else. Wake more stones, and it will come back to me."
-     ]
-    },
-    {
-     "q": "Where are you?",
-     "a": [
-      "Far. Behind the mist he left across the road to Sovngarde. I speak through the stones because I cannot speak any other way."
-     ]
-    },
-    {
-     "q": "How old are these stones?",
-     "a": [
-      "Older than your Empire. Older than the first Nord kings. They were raised while dragons still ruled the sky.",
-      "We raised them in secret, in the dark, where the dragons' priests would not see."
-     ]
-    },
-    {
-     "q": "Who raised the stones?",
-     "a": [
-      "The three of us. The first who learned the Voice... and turned it on our masters.",
-      "One fell at the summit, before the end. One I have not seen since. And I... I am still here."
-     ]
-    },
-    {
-     "q": "Who fell at the summit?",
-     "a": [
-      "A warrior with a golden hilt. She was the bravest of us. She went at him first, and he took her first.",
-      "I watched her fall. I did not stop. That is what she would have wanted."
-     ]
-    },
-    {
-     "q": "And the other one?",
-     "a": [
-      "A warrior with one eye, who saw more than most with two. After the summit... I lost him in the mist.",
-      "Perhaps he is in Sovngarde, waiting for the road to open. I hope so."
-     ]
-    },
-    {
-     "q": "What is your name?",
-     "a": [
-      "Six stones are free... and I remember. I am Felldir. Felldir the Old.",
-      "It has been a very long time since anyone asked me that."
-     ]
-    },
-    {
-     "q": "What did you do at the summit?",
-     "a": [
-      "I read the Elder Scroll. The others held him in the sky, and I read it... and the World-Eater was cast out of time.",
-      "We thought it was the end. We were young. We did not know that time has a way of giving things back."
-     ]
-    },
-    {
-     "q": "Why are you still here?",
-     "a": [
-      "I lived a long life after the summit, and died old, and took the road to Sovngarde. When he shouted at Helgen, the mist fell over it... with me still on it.",
-      "I cannot go forward, and I will not go back. So I wait... and I speak through the stones we raised."
-     ]
-    },
-    {
-     "q": "Have you been alone all this time?",
-     "a": [
-      "The dead pass me in the mist. They cannot see the way. Neither can I. We are all lost together.",
-      "Then you came. The first living voice I have heard in a very long time."
-     ]
-    },
-    {
-     "q": "What was Alduin like?",
-     "a": [
-      "Proud. Patient. He did not hate us. You do not hate the grass you walk on.",
-      "That is what frightened me most. Not his anger... his certainty."
-     ]
-    },
-    {
-     "q": "Did you know there would be a Dragonborn?",
-     "a": [
-      "We hoped. The Scroll told us he would come back. It did not tell us who would be waiting when he did.",
-      "I am glad it was you."
-     ]
-    },
-    {
-     "q": "Who are the Greybeards to you?",
-     "a": [
-      "They came after us. They took the Voice and made it quiet, and climbed the mountain to keep it safe.",
-      "We used it to fight. They use it to listen. Perhaps they are wiser than we were."
-     ]
-    },
-    {
-     "q": "Do you hate the dragons?",
-     "a": [
-      "I did. For a long time. Then I was dead for longer than I was ever alive, and hate is hard to carry that far.",
-      "Now I only want them to stop. That is not the same thing."
-     ]
-    },
-    {
-     "q": "What do the dead want?",
-     "a": [
-      "To go home. Nothing more. They are not cruel... they are lost, and the World-Eater's voice is all they can hear.",
-      "When you put them down, you are not killing them. You are showing them the way."
-     ]
-    },
-    {
-     "q": "What will happen to you now?",
-     "a": [
-      "I go back into the mist, to wait with the others. A golden hilt... and one eye. They are there. I can feel them.",
-      "When you come to Sovngarde, we will be waiting. Three old voices, ready to shout beside you one more time.",
-      "Thank you, Dragonborn. Until Sovngarde."
-     ]
-    }
-   ]
+   "qa": []
   },
   {
    "id": "trials",
@@ -9722,253 +9691,13 @@
      "d": "Hits burst with magic. Heavy: a magicka shockwave that refills your magicka."
     }
    ],
-   "qa": [
-    {
-     "q": "Is Riverwood safe now?",
-     "a": [
-      "The mill wheel turns, and no red light falls over the barrow. Listen... it is a quiet valley again.",
-      "This was the first stone you woke. I will remember that."
-     ]
-    },
-    {
-     "q": "What was Riverwood like in your time?",
-     "a": [
-      "When we raised this stone, there was no town here. Only the river, and a dragon's nest on the mountain above it."
-     ]
-    },
-    {
-     "q": "Is Whiterun safe now?",
-     "a": [
-      "The Gildergreen is quiet. The plains are only grass again.",
-      "Nahkriin's gate has one less keeper. The road to Sovngarde is a little clearer for it."
-     ]
-    },
-    {
-     "q": "What was Whiterun like in your time?",
-     "a": [
-      "The dragon in Dragonsreach was not the first caged on that hill. The first was there in our time. We heard it screaming for a year."
-     ]
-    },
-    {
-     "q": "Is Solitude safe now?",
-     "a": [
-      "The arch over the sea is quiet. The bards can sing of the dead again, instead of to them.",
-      "Solitude will tell this story for a hundred years. They will get it wrong. Let them."
-     ]
-    },
-    {
-     "q": "What was Solitude like in your time?",
-     "a": [
-      "There were Tongues who lived on these cliffs, and taught their students to shout across the water. The sea still remembers the sound."
-     ]
-    },
-    {
-     "q": "Is Windhelm safe now?",
-     "a": [
-      "The candle still burns, and nothing comes to it but the living.",
-      "Windhelm has buried enough of its own. It can rest now."
-     ]
-    },
-    {
-     "q": "What was Windhelm like in your time?",
-     "a": [
-      "Ysgramor's people built over the stone without knowing it was here. It has listened to every king of Windhelm since."
-     ]
-    },
-    {
-     "q": "Is Markarth safe now?",
-     "a": [
-      "The stone city is still. Even the Reach's oldest dead have gone back to sleep.",
-      "Otar is gone. I will not mourn him. Neither did his cult."
-     ]
-    },
-    {
-     "q": "What was Markarth like in your time?",
-     "a": [
-      "The deep elves had a stone of their own, under the cliff. Ours answered it once. Nothing answers from down there now."
-     ]
-    },
-    {
-     "q": "Is Riften safe now?",
-     "a": [
-      "The canal is only water again. The thieves can go back to stealing from the living.",
-      "Rahgot's followers died for him twice. Let them stay dead this time."
-     ]
-    },
-    {
-     "q": "What was Riften like in your time?",
-     "a": [
-      "The lake here was a holy place to Mara before there was a city. We raised the stone where her pilgrims rested."
-     ]
-    },
-    {
-     "q": "Is Falkreath safe now?",
-     "a": [
-      "The rows are quiet. Falkreath can bury its dead and leave them buried.",
-      "Krosis grieved for a thousand years. I hope he has stopped."
-     ]
-    },
-    {
-     "q": "What was Falkreath like in your time?",
-     "a": [
-      "Even in our time, people came here to bury their dead. Some places are made for grief."
-     ]
-    },
-    {
-     "q": "Is Morthal safe now?",
-     "a": [
-      "The fog is only fog again. Morthal can sleep with its doors unbarred.",
-      "Hevnoraak's servants were right to seal him. You finished what they started."
-     ]
-    },
-    {
-     "q": "What was Morthal like in your time?",
-     "a": [
-      "The marsh swallowed the first stone we raised here. This is the second. We were careful where we put it."
-     ]
-    },
-    {
-     "q": "Is Dawnstar safe now?",
-     "a": [
-      "The harbour is frozen and still. Tonight, Dawnstar will sleep without dreaming.",
-      "The nightmares are over here. For once, the dreamers will wake rested."
-     ]
-    },
-    {
-     "q": "What was Dawnstar like in your time?",
-     "a": [
-      "There was a shrine in the hills here to a god of dreams. We built the stone well away from it. We were right to."
-     ]
-    },
-    {
-     "q": "Is Winterhold safe now?",
-     "a": [
-      "The storm has passed. The bridge to the College is only a bridge again.",
-      "Morokei is gone, and the College will claim the credit. Let it."
-     ]
-    },
-    {
-     "q": "What was Winterhold like in your time?",
-     "a": [
-      "This stone once stood in a great city. The sea took the city. The stone held on. So did the College."
-     ]
-    }
-   ]
+   "qa": []
   },
   {
    "id": "classes",
    "title": "Your class and its wonder",
    "lead": "Each class has its own place in the story and its own wonder, earned by a hidden quest that Felldir whispers.",
-   "qa": [
-    {
-     "q": "What are the four paths?",
-     "a": [
-      "The stone offers four ways to fight the dead. The Tongues walked all of them, once.",
-      "The Summoner, who calls the dead's own kind to fight them. The Destruction mage, who burns them where they stand.",
-      "The Alchemist, who bottles every element and pours it out. The Spellsword, steel in one hand and a spell in the other.",
-      "Choose at the stone. Choosing again later costs dearly, so choose well."
-     ]
-    },
-    {
-     "q": "Can I change my path?",
-     "a": [
-      "The stone will let you. It will cost you fifty thousand of the essence the dead leave behind.",
-      "Your kit stays your own. But your path's powers stay with the path."
-     ]
-    },
-    {
-     "q": "What do you see in me?",
-     "a": [
-      "You call things to fight for you, and they come. The Tongues had a word for people like you. It was not a kind word.",
-      "But it was a useful one. The dead fear what does not fear them.",
-      "Fire. Frost. Storm. You do not ask the dead to sleep. You make them.",
-      "The Tongues had mages like you. The dragons learned to fear them... for a while.",
-      "You bottle what the rest of us fear. Fire in glass, frost in glass... even, one day, the curse itself.",
-      "The Tongues never trusted alchemists. They trusted their potions well enough.",
-      "Steel in one hand, a spell in the other. You fight the way the first Tongues fought, before they had the Voice.",
-      "You get closer to the dead than anyone should. They feel it."
-     ]
-    },
-    {
-     "q": "Teach me of the Summoner's craft.",
-     "a": [
-      "Let your servants hold the line. You are the one who must not fall. Without you, they go back where they came from.",
-      "The more you call, the thinner you are spread. Be wise about it."
-     ]
-    },
-    {
-     "q": "Is there a wonder for my path?",
-     "a": [
-      "There is. The Soulcaller's Staff. But it sleeps, and it will not wake until six stones are free.",
-      "There is. The Wyrmspine Javelin. But it sleeps, and it will not wake until six stones are free.",
-      "There is. The Mutagen Staff. But it sleeps, and it will not wake until six stones are free.",
-      "There is. The Dragon Slayer. But it sleeps, and it will not wake until six stones are free."
-     ]
-    },
-    {
-     "q": "Where does my path lead?",
-     "a": [
-      "Listen... the ghost-cats that guarded the Tongues still prowl. Their souls are scattered. Gather them.",
-      "Follow them quietly at night, near a freed stone. They fear the hunter. They will come to a patient one.",
-      "A god's eye fell to Nirn, and the curse buried its light. The Eye of Magnus... its pieces are falling again.",
-      "When a star crosses the sky above you at night, strike it down. That is where the path begins.",
-      "Every element can be bottled. Brew the Elixir of Aetherius... and the Mutagen Staff will answer you.",
-      "One of the dead burns brighter than the rest. Break it with glass... and catch what falls.",
-      "A slayer once swore an oath and broke his blade on the World-Eater's scales. The pieces are scattered.",
-      "Take up his oath. Where the World-Eater first returned, a broken blade waits for a hand. Begin there."
-     ]
-    },
-    {
-     "q": "My wonder is won.",
-     "a": [
-      "The Soulcaller's Staff. Every soul it takes is one the dead will never get back.",
-      "At twenty souls the pride answers. They remember who freed them.",
-      "The Wyrmspine Javelin. Carved from a dragon's spine, and it remembers the sky.",
-      "Throw it hard. It wants to fly again.",
-      "The Mutagen Staff. Six vials of the world's elements, poured through one orb.",
-      "The Elixir of Aetherius was only ever a story. You made it true.",
-      "The Dragon Slayer. Every blow carries the spell in your other hand.",
-      "The slayer's oath is kept. He would have been glad of you."
-     ]
-    },
-    {
-     "q": "Did the Tongues fight like me?",
-     "a": [
-      "One of us could call the wolves down from the mountain with a word. They followed her to the summit. None of them came back.",
-      "Our fire-callers burned the dragons' priests out of their towers. The dragons answered in kind. Fire was cheap in those days.",
-      "We had a healer who brewed in a skull, because it was the only bowl she had. She kept more of us alive than the Voice did.",
-      "Before the Voice, we had steel and a little magic, and we fought dragons with that. Most of us died. The ones who lived taught the rest."
-     ]
-    },
-    {
-     "q": "Teach me of the Destruction mage's craft.",
-     "a": [
-      "Your power is in your magicka, and your magicka runs out. Never let the dead catch you empty.",
-      "Each element has its use. Fire for the crowd. Frost to slow them. Storm for whatever is still standing."
-     ]
-    },
-    {
-     "q": "Teach me of the Alchemist's craft.",
-     "a": [
-      "Your flasks are your strength. Know which element the dead fear, and give them that one.",
-      "Never stand still to brew. The dead do not wait for anything to cool."
-     ]
-    },
-    {
-     "q": "Teach me of the Spellsword's craft.",
-     "a": [
-      "Your blade carries your spell. Choose the spell before you choose the fight.",
-      "Get close, and stay close. A Spellsword at the edge of a fight is only half of one."
-     ]
-    },
-    {
-     "q": "What of my companions?",
-     "a": [
-      "Each of you walks a path of your own. Together, you are what the Tongues were. Stay together.",
-      "If one of you falls, the rest of you lift them. The dead do not take prisoners."
-     ]
-    }
-   ]
+   "qa": []
   },
   {
    "id": "eggs",
@@ -10010,15 +9739,10 @@
      "whispers": [
       "Listen... the ghost-cats that guarded the Tongues still prowl. Gather their scattered souls, and the Soulcaller's Staff will answer you.",
       "Three spirit cats stalk the edges of this city by moonlight. They fear the hunter. Come to them quietly.",
-      "Three souls pad behind you now.",
       "A pride must hunt. Let your servants kill thirty of the dead tonight, and keep the spirit at your side alive.",
-      "The pride has tasted the hunt.",
       "Four stones remember the pride's roar. Listen to the order they call, then answer them.",
-      "The roar is whole again.",
       "Stand at this altar while the dead come. Lift no blade. Let only what you call do the killing.",
-      "The den is ready.",
       "The Bone-Caller chains the Old King's soul. Break the chains, then break him.",
-      "The Old King runs free.",
       "The pride is whole. The Greybeards are calling. The Soulcaller's Staff waits at High Hrothgar."
      ]
     },
@@ -10057,15 +9781,10 @@
      "whispers": [
       "A god's eye fell to Nirn, and the curse buried its light. Wake its fire, frost and storm, and the Wyrmspine Javelin is yours to claim.",
       "Three seals sleep near this altar: ember, rime and storm. Strike each with its own element, before the first goes dark again.",
-      "The seals are open.",
       "Pieces of the Eye are falling tonight. Catch five before they burn out.",
-      "The light is gathered.",
       "Four stones, four colours. Ember before frost, frost before storm, and storm before the sun. Strike them so.",
-      "The prism shines.",
       "Burn forty of the dead tonight. Fire, frost and storm... the Eye hungers for all three.",
-      "The Eye is kindled.",
       "The Great Anomaly wears every element in turn. Strike it with what it fears, never with what it wears.",
-      "The Anomaly is unmade.",
       "The Eye sees again. The Greybeards are calling. The Wyrmspine Javelin waits at High Hrothgar."
      ]
     },
@@ -10104,15 +9823,10 @@
      "whispers": [
       "Every element can be bottled... even the curse. Brew the Elixir of Aetherius, and the Mutagen Staff will be yours.",
       "Six of the dead rise tonight, each wrapped in an element. Answer each with its own flask, and take what falls.",
-      "Six essences. Carry them carefully.",
       "A crucible needs an altar's fire. Bring the essences here before dawn.",
-      "The crucible is lit.",
       "Four braziers flicker a formula. Copy it with your flasks, in the order they burn.",
-      "The formula holds.",
       "The brew must not be shaken. Hold this altar against the dead, and do not bleed.",
-      "The Elixir is settling.",
       "The Matriarch drinks whatever strikes her. Never feed her the same element twice.",
-      "The Matriarch is spent.",
       "The Elixir is brewed. The Greybeards are calling. The Mutagen Staff waits at High Hrothgar."
      ]
     },
@@ -10151,15 +9865,10 @@
      "whispers": [
       "A slayer swore an oath and broke his blade on Alduin's scales. Take up his oath, and the Dragon Slayer will be yours.",
       "The ground near this altar is hallowed. Feed it thirty of the dead, slain where it glows.",
-      "The ground is fed.",
       "Five shards of the old blade lie scattered tonight. Their guardians wake when you come near.",
-      "The blade is gathered.",
       "Four rune-stones sing in turn. Strike them with steel, in the order they sing.",
-      "The runes remember the blade.",
       "Swear the oath in steel. Forty of the dead by your blade, a spell ready in your other hand.",
-      "The oath is sworn.",
       "Thorgar the Skulltaker holds the hilt. Magic will not touch him. Face him with the blade alone.",
-      "The hilt is yours.",
       "The blade is whole. The Greybeards are calling. The Dragon Slayer waits at High Hrothgar."
      ]
     }
@@ -40502,8 +40211,18 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "badab1f",
+ "checked": "4135643",
  "shaOrder": {
+  "4135643": 1796591894,
+  "77e4280": 1796591325,
+  "aeb3d1e": 1796589138,
+  "da81350": 1796588392,
+  "0290e60": 1796586440,
+  "8cf9ab5": 1796586328,
+  "5610f0b": 1796586114,
+  "c8876d9": 1796585169,
+  "08c7bdc": 1796582194,
+  "8a695bf": 1796519160,
   "df6590b": 1796517379,
   "badab1f": 1796517350,
   "aaa3e21": 1796513702,
@@ -65807,7 +65526,7 @@
   ]
  },
  "modnow": {
-  "updated": "Dec 5 2026 (56b6780 on your PC: grass guard, flasks thrown, the cloak, the scythe, the ring, the shimmer, the trials moved, no XP from the dead)",
+  "updated": "Dec 6 2026 (4135643 on your PC: the crash, keyboard and mouse, the scythe and the balance, flasks, armour, painted icons, the ring, the map, Felldir trimmed)",
   "about": "Everything the mod is, as built - kept in the repo (docs/workshop/modnow.json) and updated with every build. The workshop's \"The mod now\" tab is drawn from it.",
   "sections": [
    [
@@ -65820,7 +65539,7 @@
      "<b>Bosses</b>: night 5 one of your kept mini-bosses at random (Giant Brute, Minotaur Lord, Ogrim Lord, Plague Dragon), the Hunting Ground King from 10, Gehenoth from 15, Grahzah from 20. No noise hunter (off since Nov 17).",
      "<b>Movement</b> (Dec 2, your pick after your test: the movement mods are back - True Directional Movement with lock-on on the right stick, Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting; the movesets from BFCO with the Elden Rim collection and Mixed Scythe (our class scythe too), with SCAR, in place of our own; SmoothCam on the camera). Ours on top: sprint in any direction in first person (casting or with a bow drawn too); the sprint winds up (180 ms) and widens the view 7 degrees. The slide is removed (Dec 2, your pick). Every swing leaves a short trail of light in your weapon's colour; the night's last kill plays two seconds at a fifth, the view drawn in.",
      "<b>The ability ladder</b>: the class weapons' Tier I light ability, Tier II heavy, Tier III ultimate from a 25-kill meter (Aetherial Host, Starfall, Soul Harvest, Spell Lance); each Ascend +15% damage, +10% size.",
-     "<b>On screen</b>: the night counter a plain number top left with the quests under it; the essence bottom left; the held weapon's card bottom right; the ultimate's meter above the perks; no banners or hints; a 10 s countdown before a night only.",
+     "<b>On screen</b>: the night counter a plain number top left with the quests under it; the essence bottom left; the held weapon's card bottom right; the ultimate's meter above the perks; no banners or hints; a 10 s countdown before a night only. Text backings one smooth black gradient; the compass, world ping and map mark the quest with Skyrim's own notched arrow (Dec 6).",
      "<b>Loading screens</b>: 123 of the Load Screen Compendium's that fit the Curse, at random; our own Curse of Alduin screen when a saved game loads from the main menu. <b>Sounds</b>: your Sounds tab (Dec 2): only the takes you marked Use, cut, looped and levelled as you heard them; your own main menu theme (Broken Clock, 0:18 to 1:30, looping).",
      "<b>Deaths</b>: a kill by shadow, spirit or arcane tears the soul out (a white beam, Alduin's soul sound); heavies throw the body at half strength; fire kills burn to a pile of ash; the rest through FEC, as you chose.",
      "Free every city at its <b>Echo Altar</b>; the questline ends right before Skyrim's own Alduin fight. The last three dragons and the Echo of Alduin are the hardest fights.",
@@ -65828,7 +65547,7 @@
      "Special nights: <b>The Pack, Daedric Incursion, Armored Champions, Blood Fog</b>.",
      "After night 10: kill essence tapers, and Tablet, upgrade and Armory prices rise 3% a night (brews stay fixed).",
      "<b>Hit feel</b>: no hit pause and no shake (Nov 26). Bodies fly half as far (Alduin's Bane as before).",
-     "<b>Saves</b> (Dec 2): nothing of ours a save can't keep goes into one - our effects' references are saved as bare markers and taken away when it loads, so a save made mid-night loads.",
+     "<b>Saves</b> (Dec 2): nothing of ours a save can't keep goes into one - our effects' references are saved as bare markers and taken away when it loads, so a save made mid-night loads. The dead are deleted only once nothing of the game holds them (Dec 6: the crash every play).",
      "<b>The dead give no XP and no skill gains</b> (Dec 5): no kill XP, and no skill rises from fighting them or from anything used at night. XP shows as \"+N XP\" at the far right, half way down; Experience's own messages are off."
     ]
    ],
@@ -65845,9 +65564,9 @@
     [
      "Four trials, in order, at night, shared by the party: <b>Lay the Restless to Rest</b> (souls fly to the stone as white fireballs, the ring of light fills smoothly), <b>The Stone's Whisper</b> (Felldir's Whisper once six are free), <b>Hold the Light</b>, <b>Break the Priest's Seals</b>.",
      "The last seal calls the city's <b>Dragon Priest</b> at once; his fall frees the city and drops his relic to every player.",
-     "<b>Felldir the Old</b> speaks from each freed altar's centre stone (his own ElevenLabs voice, a short stone echo, centred subtitles). <b>Talk</b>: four topics, 244 lines and 67 whispers, opening as the story goes.",
-     "The altar menu (the D-pad or, from bf13ab1, the left stick; W / S and a click): choose your class, <b>Your Kit</b> (claim your weapon, armour set and spells), the <b>Armory</b>, the <b>Tablet of Mysteries</b>, brews.",
-     "<b>Levels come from the altars</b> (Dec 5): each of a city's four trials and its freeing gives two fifths of the level you are on - about 2 levels a city. The second, third and fourth trials stand on open flat ground near their named places, not at doors or porches (34 of 40 moved). Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars sit on the ground. The trial ring: a soft blue line along the ground, dark where something stands on it."
+     "<b>Felldir the Old</b> speaks from each freed altar's centre stone (his own ElevenLabs voice, a short stone echo, centred subtitles). <b>Talk</b> (Dec 6): one short list of 18 questions - the story's beats and his own story - four at a time, unasked first. At a dark altar he says one faint line on his own as you come near, pointing at its next trial or warning its Dragon Priest is coming. 47 whispers (the wonder quests' hints, the city riddles, his reveals).",
+     "The altar menu (the D-pad or, from bf13ab1, the left stick; W / S and a click): choose your class, <b>Your Kit</b> (claim your weapon, armour set and spells), the <b>Armory</b>, the <b>Tablet of Mysteries</b>, brews. Painted icons (Dec 6) for Your Kit, the Armory, each kit item and the Dragon Glider. The world map: one Echo Altar icon, red cursed, gold freed.",
+     "<b>Levels come from the altars</b> (Dec 5): each of a city's four trials and its freeing gives two fifths of the level you are on - about 2 levels a city. The second, third and fourth trials stand on open flat ground near their named places, not at doors or porches (34 of 40 moved). Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars sit on the ground. The trial ring: a thin, half see-through light-blue line on the ground, dark where something stands on it (Dec 6)."
     ]
    ],
    [
@@ -65858,7 +65577,7 @@
      "<b>Alchemist</b>: the Shadowflame Scythe (Forsworn, Falmer, Dwarven, Dragon Priest by tier; sheathe it for your flasks), six flasks; wonder: the Mutagen Staff; Morag Tong set.",
      "<b>Spellsword</b>: the Spellbound Rapier (our own Daedric rapier at every tier, built from Skyrim's Daedric Greatsword; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
      "Every item climbs Base, Tier I, II, III and Ascended. <b>Ascended adds damage only; it keeps Tier III's model.</b> Class weapons wear their look from Tier I. Class sets: hoods only, a class-colour aura that grows; Tier III sets breathe and trail wisps. The Spellsword's set wears the Black Mage robe's trousers and greaves (from your install, fitted to your body) with its Draugr cuirass cut at the belt behind (Nov 27).",
-     "Dec 5: the Alchemist in deep forest green; the Shadowflame Scythe burns with violet flame along its blade and is held lower on the haft. Armour at Tier I-III wears Skyrim's enchant shimmer in the class colour, on the armour only. The Dragonborn Cloak: 48 embers that rise round you and trail softly behind as you move."
+     "Dec 5-6: the Alchemist in deep forest green. The Shadowflame Scythe burns with violet flame along its blade and is held lower; every light swing (Tier I+) looses a seeking ball of violet fire, the heavy (Tier II+) raises five violet fire columns, its burn purple. Class weapons are sized to the night their tier opens: light 2 hits, heavy 1 to kill then (Dec 6). Armour at Tier I-III: a slow flowing magic ripple in the class colour, on the armour only."
     ]
    ],
    [
@@ -65874,7 +65593,7 @@
     "Flasks (Alchemist)",
     [
      "Fire Flask, Frost Flask (2 cities freed), Shock Flask (4), Acid Flask (6), Holy Water (8), Voidglass Flask (9). Each bursts, leaves its ground, and has a tier power (Firestorm, Frost Nova, Lightning Strike, Mana Void then Lunar Tide).",
-     "Dec 5: tap to toss, hold to aim (an arc of dots and a landing ring in the flask's colour); the bottle spins, bursts in its element and leaves a pool; held upright in both hands; the cork flame on the Fire Flask only."
+     "Dec 5-6: tap to toss, hold to aim (an arc of dots and a landing ring in the flask's colour); the bottle spins and bursts in Skyrim's own spell explosion for its element (Fireball, frost, lightning rune, poison cloud, sunlight, dark), leaving a pool; held upright in both hands; every cork alive in its own element."
     ]
    ],
    [
@@ -65961,7 +65680,7 @@
      "Ember Tally throughout, in one font - <b>Philosopher</b> - for every word we draw. <b>Edge UI is out</b> (Nov 28; its files moved aside): the Tab ring, the journal (Quests, Stats, System) and the Inventory are ours; SkyUI / Skyrim's own draw the rest. The night's tallies carved in stone, pointed at both ends, the new one cut in with sparks; the countdown's digits sharp; the compass smooth every frame in the world map's own icons (the Echo Altars a shrine, the Tablet a slab - on the map too). The ring's top shows your class and level; the journal's QUESTS lists the Curse's own, Skyrim's and every mod's quests by section, the lore's pages and what's done, each with its page; STATS shows Skyrim's figures and the Curse's.",
      "Only these pop-ups: the Carian Wand and Mutagen Staff hints, the Dragon Priest slain card, and the small callouts (essence, style tags, round tally, hit marker). No crosshair marks.",
      "The MCM: only The Curse of Alduin's is shown (the others hidden); its pages current - Start Here, Gameplay, View & Effects, Controls.",
-     "<b>Keybinds</b> (Nov 28): the Curse's keys (perk, Thu'um, leave and bond at the altar, the Codex, the party) and Skyrim's controls, keyboard & mouse and controller, every one rebindable. Keyboard & mouse and controller switch by which you really use (a controller left on the desk doesn't take over). Keyboard: dodge on Left Ctrl, sneak on C.",
+     "<b>Keybinds</b> (Nov 28): the Curse's keys (perk, Thu'um, leave and bond at the altar, the Codex, the party) and Skyrim's controls, keyboard & mouse and controller, every one rebindable. Keyboard & mouse and controller switch by which you really use (a controller left on the desk doesn't take over). Keyboard: dodge on Left Ctrl, sneak on C. (Dec 6: the keyboard is always heard after the controller; a held D-pad is never lost to a nudge of the mouse.)",
      "The Tablet weapon's uses: its name and uses over a thin bar in its rarity colour, left of the magicka bar.",
      "Waiting runs Skyrim's own clock to the hour you choose (stopping at dusk). Your essence in its blue look on the HUD, the altar and the ring; the kills' essence flies in blue. The save's loading bar fills as it loads. The party page: trials, a records grid, your name from your saves.",
      "The quest list on the HUD: a slim gold rule down the left of each quest, no dark oval (Nov 28 pick).",
@@ -65980,7 +65699,7 @@
      "Nov 28 (your ticks, moved aside once your PC is linked): Animation Motion Revolution, Black Mage Armor, Character Menu, Cover Animation, Crafting Categories, Dynamic Animation Casting, Edge UI's subtitles, the face mods, Better Jumping, the small extras, moreHUD, the NPC mods, the places, Dragon Races, Skyrim Souls, True Directional Movement, Thunderchild, TK Dodge, Tween Menu, the old Underwear, Modern Wait Menu. (Dec 2: Animation Motion Revolution, Dynamic Animation Casting, Better Jumping, True Directional Movement, TK Dodge, Skyrim Souls RE and Tween Menu Overhaul came back, your pick.)",
      "Nov 28 night: the dodge (roll and quick step), the slide strike and the close call - \"I didn't ask for those\". (TK Dodge's own roll is back with the movement mods, Dec 2.)",
      "Dec 2: the brew drink (our perk bottle, the drink and the toss) - a brew is the altar's blessing now; our own movesets (keyed by code) - the moveset mods instead, your pick.",
-     "Dec 5: our weapon swing trails and the \"Weapon trails\" setting (Skyrim's own swing instead); the Echo Altars raised on stone skirts (back on the ground, the grass guard instead); the cork flame on every flask but fire; the armour's particle aura and sheen (the enchant shimmer instead); kill XP and skill gains from the dead."
+     "Dec 5: our weapon swing trails and the \"Weapon trails\" setting (Skyrim's own swing instead); the Echo Altars raised on stone skirts (back on the ground, the grass guard instead); the cork flame on every flask but fire; the armour's particle aura and sheen (the enchant shimmer instead); kill XP and skill gains from the dead. Dec 6: Felldir's four Talk topics and 131 of his answers (one short list instead); the 20 'step done' whispers; the trial ring's standing haze; the armour's flat shimmer (the ripple instead)."
     ]
    ]
   ]

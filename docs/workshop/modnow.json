@@ -1,5 +1,5 @@
 {
- "updated": "Dec 5 2026 (56b6780 on your PC: grass guard, flasks thrown, the cloak, the scythe, the ring, the shimmer, the trials moved, no XP from the dead)",
+ "updated": "Dec 6 2026 (4135643 on your PC: the crash, keyboard and mouse, the scythe and the balance, flasks, armour, painted icons, the ring, the map, Felldir trimmed)",
  "about": "Everything the mod is, as built - kept in the repo (docs/workshop/modnow.json) and updated with every build. The workshop's \"The mod now\" tab is drawn from it.",
  "sections": [
   [
@@ -12,7 +12,7 @@
     "<b>Bosses</b>: night 5 one of your kept mini-bosses at random (Giant Brute, Minotaur Lord, Ogrim Lord, Plague Dragon), the Hunting Ground King from 10, Gehenoth from 15, Grahzah from 20. No noise hunter (off since Nov 17).",
     "<b>Movement</b> (Dec 2, your pick after your test: the movement mods are back - True Directional Movement with lock-on on the right stick, Animation Motion Revolution, Better Jumping, TK Dodge, Dynamic Animation Casting; the movesets from BFCO with the Elden Rim collection and Mixed Scythe (our class scythe too), with SCAR, in place of our own; SmoothCam on the camera). Ours on top: sprint in any direction in first person (casting or with a bow drawn too); the sprint winds up (180 ms) and widens the view 7 degrees. The slide is removed (Dec 2, your pick). Every swing leaves a short trail of light in your weapon's colour; the night's last kill plays two seconds at a fifth, the view drawn in.",
     "<b>The ability ladder</b>: the class weapons' Tier I light ability, Tier II heavy, Tier III ultimate from a 25-kill meter (Aetherial Host, Starfall, Soul Harvest, Spell Lance); each Ascend +15% damage, +10% size.",
-    "<b>On screen</b>: the night counter a plain number top left with the quests under it; the essence bottom left; the held weapon's card bottom right; the ultimate's meter above the perks; no banners or hints; a 10 s countdown before a night only.",
+    "<b>On screen</b>: the night counter a plain number top left with the quests under it; the essence bottom left; the held weapon's card bottom right; the ultimate's meter above the perks; no banners or hints; a 10 s countdown before a night only. Text backings one smooth black gradient; the compass, world ping and map mark the quest with Skyrim's own notched arrow (Dec 6).",
     "<b>Loading screens</b>: 123 of the Load Screen Compendium's that fit the Curse, at random; our own Curse of Alduin screen when a saved game loads from the main menu. <b>Sounds</b>: your Sounds tab (Dec 2): only the takes you marked Use, cut, looped and levelled as you heard them; your own main menu theme (Broken Clock, 0:18 to 1:30, looping).",
     "<b>Deaths</b>: a kill by shadow, spirit or arcane tears the soul out (a white beam, Alduin's soul sound); heavies throw the body at half strength; fire kills burn to a pile of ash; the rest through FEC, as you chose.",
     "Free every city at its <b>Echo Altar</b>; the questline ends right before Skyrim's own Alduin fight. The last three dragons and the Echo of Alduin are the hardest fights.",
@@ -20,7 +20,7 @@
     "Special nights: <b>The Pack, Daedric Incursion, Armored Champions, Blood Fog</b>.",
     "After night 10: kill essence tapers, and Tablet, upgrade and Armory prices rise 3% a night (brews stay fixed).",
     "<b>Hit feel</b>: no hit pause and no shake (Nov 26). Bodies fly half as far (Alduin's Bane as before).",
-    "<b>Saves</b> (Dec 2): nothing of ours a save can't keep goes into one - our effects' references are saved as bare markers and taken away when it loads, so a save made mid-night loads.",
+    "<b>Saves</b> (Dec 2): nothing of ours a save can't keep goes into one - our effects' references are saved as bare markers and taken away when it loads, so a save made mid-night loads. The dead are deleted only once nothing of the game holds them (Dec 6: the crash every play).",
     "<b>The dead give no XP and no skill gains</b> (Dec 5): no kill XP, and no skill rises from fighting them or from anything used at night. XP shows as \"+N XP\" at the far right, half way down; Experience's own messages are off."
    ]
   ],
@@ -37,9 +37,9 @@
    [
     "Four trials, in order, at night, shared by the party: <b>Lay the Restless to Rest</b> (souls fly to the stone as white fireballs, the ring of light fills smoothly), <b>The Stone's Whisper</b> (Felldir's Whisper once six are free), <b>Hold the Light</b>, <b>Break the Priest's Seals</b>.",
     "The last seal calls the city's <b>Dragon Priest</b> at once; his fall frees the city and drops his relic to every player.",
-    "<b>Felldir the Old</b> speaks from each freed altar's centre stone (his own ElevenLabs voice, a short stone echo, centred subtitles). <b>Talk</b>: four topics, 244 lines and 67 whispers, opening as the story goes.",
-    "The altar menu (the D-pad or, from bf13ab1, the left stick; W / S and a click): choose your class, <b>Your Kit</b> (claim your weapon, armour set and spells), the <b>Armory</b>, the <b>Tablet of Mysteries</b>, brews.",
-    "<b>Levels come from the altars</b> (Dec 5): each of a city's four trials and its freeing gives two fifths of the level you are on - about 2 levels a city. The second, third and fourth trials stand on open flat ground near their named places, not at doors or porches (34 of 40 moved). Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars sit on the ground. The trial ring: a soft blue line along the ground, dark where something stands on it."
+    "<b>Felldir the Old</b> speaks from each freed altar's centre stone (his own ElevenLabs voice, a short stone echo, centred subtitles). <b>Talk</b> (Dec 6): one short list of 18 questions - the story's beats and his own story - four at a time, unasked first. At a dark altar he says one faint line on his own as you come near, pointing at its next trial or warning its Dragon Priest is coming. 47 whispers (the wonder quests' hints, the city riddles, his reveals).",
+    "The altar menu (the D-pad or, from bf13ab1, the left stick; W / S and a click): choose your class, <b>Your Kit</b> (claim your weapon, armour set and spells), the <b>Armory</b>, the <b>Tablet of Mysteries</b>, brews. Painted icons (Dec 6) for Your Kit, the Armory, each kit item and the Dragon Glider. The world map: one Echo Altar icon, red cursed, gold freed.",
+    "<b>Levels come from the altars</b> (Dec 5): each of a city's four trials and its freeing gives two fifths of the level you are on - about 2 levels a city. The second, third and fourth trials stand on open flat ground near their named places, not at doors or porches (34 of 40 moved). Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars sit on the ground. The trial ring: a thin, half see-through light-blue line on the ground, dark where something stands on it (Dec 6)."
    ]
   ],
   [
@@ -50,7 +50,7 @@
     "<b>Alchemist</b>: the Shadowflame Scythe (Forsworn, Falmer, Dwarven, Dragon Priest by tier; sheathe it for your flasks), six flasks; wonder: the Mutagen Staff; Morag Tong set.",
     "<b>Spellsword</b>: the Spellbound Rapier (our own Daedric rapier at every tier, built from Skyrim's Daedric Greatsword; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
     "Every item climbs Base, Tier I, II, III and Ascended. <b>Ascended adds damage only; it keeps Tier III's model.</b> Class weapons wear their look from Tier I. Class sets: hoods only, a class-colour aura that grows; Tier III sets breathe and trail wisps. The Spellsword's set wears the Black Mage robe's trousers and greaves (from your install, fitted to your body) with its Draugr cuirass cut at the belt behind (Nov 27).",
-    "Dec 5: the Alchemist in deep forest green; the Shadowflame Scythe burns with violet flame along its blade and is held lower on the haft. Armour at Tier I-III wears Skyrim's enchant shimmer in the class colour, on the armour only. The Dragonborn Cloak: 48 embers that rise round you and trail softly behind as you move."
+    "Dec 5-6: the Alchemist in deep forest green. The Shadowflame Scythe burns with violet flame along its blade and is held lower; every light swing (Tier I+) looses a seeking ball of violet fire, the heavy (Tier II+) raises five violet fire columns, its burn purple. Class weapons are sized to the night their tier opens: light 2 hits, heavy 1 to kill then (Dec 6). Armour at Tier I-III: a slow flowing magic ripple in the class colour, on the armour only."
    ]
   ],
   [
@@ -66,7 +66,7 @@
    "Flasks (Alchemist)",
    [
     "Fire Flask, Frost Flask (2 cities freed), Shock Flask (4), Acid Flask (6), Holy Water (8), Voidglass Flask (9). Each bursts, leaves its ground, and has a tier power (Firestorm, Frost Nova, Lightning Strike, Mana Void then Lunar Tide).",
-    "Dec 5: tap to toss, hold to aim (an arc of dots and a landing ring in the flask's colour); the bottle spins, bursts in its element and leaves a pool; held upright in both hands; the cork flame on the Fire Flask only."
+    "Dec 5-6: tap to toss, hold to aim (an arc of dots and a landing ring in the flask's colour); the bottle spins and bursts in Skyrim's own spell explosion for its element (Fireball, frost, lightning rune, poison cloud, sunlight, dark), leaving a pool; held upright in both hands; every cork alive in its own element."
    ]
   ],
   [
@@ -153,7 +153,7 @@
     "Ember Tally throughout, in one font - <b>Philosopher</b> - for every word we draw. <b>Edge UI is out</b> (Nov 28; its files moved aside): the Tab ring, the journal (Quests, Stats, System) and the Inventory are ours; SkyUI / Skyrim's own draw the rest. The night's tallies carved in stone, pointed at both ends, the new one cut in with sparks; the countdown's digits sharp; the compass smooth every frame in the world map's own icons (the Echo Altars a shrine, the Tablet a slab - on the map too). The ring's top shows your class and level; the journal's QUESTS lists the Curse's own, Skyrim's and every mod's quests by section, the lore's pages and what's done, each with its page; STATS shows Skyrim's figures and the Curse's.",
     "Only these pop-ups: the Carian Wand and Mutagen Staff hints, the Dragon Priest slain card, and the small callouts (essence, style tags, round tally, hit marker). No crosshair marks.",
     "The MCM: only The Curse of Alduin's is shown (the others hidden); its pages current - Start Here, Gameplay, View & Effects, Controls.",
-    "<b>Keybinds</b> (Nov 28): the Curse's keys (perk, Thu'um, leave and bond at the altar, the Codex, the party) and Skyrim's controls, keyboard & mouse and controller, every one rebindable. Keyboard & mouse and controller switch by which you really use (a controller left on the desk doesn't take over). Keyboard: dodge on Left Ctrl, sneak on C.",
+    "<b>Keybinds</b> (Nov 28): the Curse's keys (perk, Thu'um, leave and bond at the altar, the Codex, the party) and Skyrim's controls, keyboard & mouse and controller, every one rebindable. Keyboard & mouse and controller switch by which you really use (a controller left on the desk doesn't take over). Keyboard: dodge on Left Ctrl, sneak on C. (Dec 6: the keyboard is always heard after the controller; a held D-pad is never lost to a nudge of the mouse.)",
     "The Tablet weapon's uses: its name and uses over a thin bar in its rarity colour, left of the magicka bar.",
     "Waiting runs Skyrim's own clock to the hour you choose (stopping at dusk). Your essence in its blue look on the HUD, the altar and the ring; the kills' essence flies in blue. The save's loading bar fills as it loads. The party page: trials, a records grid, your name from your saves.",
     "The quest list on the HUD: a slim gold rule down the left of each quest, no dark oval (Nov 28 pick).",
@@ -172,7 +172,7 @@
     "Nov 28 (your ticks, moved aside once your PC is linked): Animation Motion Revolution, Black Mage Armor, Character Menu, Cover Animation, Crafting Categories, Dynamic Animation Casting, Edge UI's subtitles, the face mods, Better Jumping, the small extras, moreHUD, the NPC mods, the places, Dragon Races, Skyrim Souls, True Directional Movement, Thunderchild, TK Dodge, Tween Menu, the old Underwear, Modern Wait Menu. (Dec 2: Animation Motion Revolution, Dynamic Animation Casting, Better Jumping, True Directional Movement, TK Dodge, Skyrim Souls RE and Tween Menu Overhaul came back, your pick.)",
     "Nov 28 night: the dodge (roll and quick step), the slide strike and the close call - \"I didn't ask for those\". (TK Dodge's own roll is back with the movement mods, Dec 2.)",
     "Dec 2: the brew drink (our perk bottle, the drink and the toss) - a brew is the altar's blessing now; our own movesets (keyed by code) - the moveset mods instead, your pick.",
-    "Dec 5: our weapon swing trails and the \"Weapon trails\" setting (Skyrim's own swing instead); the Echo Altars raised on stone skirts (back on the ground, the grass guard instead); the cork flame on every flask but fire; the armour's particle aura and sheen (the enchant shimmer instead); kill XP and skill gains from the dead."
+    "Dec 5: our weapon swing trails and the \"Weapon trails\" setting (Skyrim's own swing instead); the Echo Altars raised on stone skirts (back on the ground, the grass guard instead); the cork flame on every flask but fire; the armour's particle aura and sheen (the enchant shimmer instead); kill XP and skill gains from the dead. Dec 6: Felldir's four Talk topics and 131 of his answers (one short list instead); the 20 'step done' whispers; the trial ring's standing haze; the armour's flat shimmer (the ripple instead)."
    ]
   ]
  ]
