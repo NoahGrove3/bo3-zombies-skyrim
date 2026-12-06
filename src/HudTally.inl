@@ -1264,10 +1264,11 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		y += 3.0f * u;
 	} else if (open == 217) {   // Talk: Felldir's topics, each with how many you haven't asked; what you can ask under the open one
 		static constexpr const char* kTopic[5] = { "", "The story so far", "This city", "Your path and wonder", "Who the voice is" };
-		for (int g = 1; g <= 4; ++g) {
+		constexpr int kTopics = static_cast<int>(gen::kTalkTopics.size()) - 1;   // (Dec 6: one short list - no topic row then)
+		for (int g = 1; g <= std::min(kTopics, 4); ++g) {
 			const bool any = s.talkAny[g], op = s.talkTopic == g && any;
 			const std::string nm = g == 4 && s.whisperNamed ? std::string("Who Felldir is") : std::string(kTopic[g]);
-			line(500 + g, L0, R0, 0, (op ? "- " : "+ ") + nm, std::string(), !any ? std::string("nothing yet") : s.talkNew[g] ? fmt::format("{} new", s.talkNew[g]) : std::string("all asked"), s.talkNew[g] ? kTAcc : kTTxt, -1, !any);
+			if (kTopics > 1) line(500 + g, L0, R0, 0, (op ? "- " : "+ ") + nm, std::string(), !any ? std::string("nothing yet") : s.talkNew[g] ? fmt::format("{} new", s.talkNew[g]) : std::string("all asked"), s.talkNew[g] ? kTAcc : kTTxt, -1, !any);
 			if (!op) continue;
 			for (int q = 0; q < static_cast<int>(s.talkRows.size()); ++q) {
 				const auto& tr = s.talkRows[q];

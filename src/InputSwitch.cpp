@@ -127,6 +127,17 @@ namespace coa::InputSwitch
 		return false;
 	}
 
+	// any button, d-pad or trigger of a controller held down now
+	bool PadHeld()
+	{
+		if (!g_getState) return false;
+		for (DWORD i = 0; i < 4; ++i) {
+			XINPUT_STATE st{};
+			if (g_getState(i, &st) != ERROR_SUCCESS) continue;
+			if (st.Gamepad.wButtons != 0 || st.Gamepad.bLeftTrigger > 60 || st.Gamepad.bRightTrigger > 60) return true;
+		}
+		return false;
+	}
 	// keyboard keys and the mouse (from the input sink)
 	void OnKeyboardOrMouse(bool a_moved) { g_lastKbm = std::chrono::steady_clock::now(); Set(true, a_moved ? "the mouse moved" : "a key or click"); }
 	// (the main menu: the mouse moved slowly, a count or two a frame, never reached one big step) its movement added up over
@@ -145,6 +156,12 @@ namespace coa::InputSwitch
 		if (now - since > std::chrono::milliseconds(400)) acc = 0.0f, since = now;
 		acc += static_cast<float>(std::abs(a_dx) + std::abs(a_dy));
 		if (std::abs(a_dx) + std::abs(a_dy) > 0) g_lastKbm = now;
+		// (Noah, Dec 6: "the D-pad scrolls continuously in the inventory lists") a button of the controller held as the mouse took over
+		// was never let go in Skyrim's eyes - its menus went on stepping: while any is held, the mouse doesn't take the game
+		if (!g_kbm.load() && acc > 40.0f && PadHeld()) {
+			acc = 0.0f;
+			return;
+		}
 		if (acc > 40.0f) {
 			static int told = 0;
 			if (!g_kbm.load() && told++ < 30) logger::info("input: the mouse moved {},{} (added up {:.0f})", a_dx, a_dy, acc);

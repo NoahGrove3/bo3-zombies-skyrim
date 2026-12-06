@@ -27,13 +27,53 @@
       "[softly] I have told you all I know of that. For now.",
       "Nothing more... not yet. Free another stone, and I may remember more."
      ]
+    },
+    {
+     "id": "dark_restless",
+     "gate": "here_dark&trial=restless",
+     "ask": "(near the dark altar)",
+     "lines": [
+      "[whispers, faint] ...the dead crowd this stone... lay them down... in its light... and it will hear you..."
+     ]
+    },
+    {
+     "id": "dark_whisper",
+     "gate": "here_dark&trial=whisper",
+     "ask": "(near the dark altar)",
+     "lines": [
+      "[whispers, faint] ...the stone remembers a place... read what is carved on it... go there when night falls... and hold it..."
+     ]
+    },
+    {
+     "id": "dark_echo",
+     "gate": "here_dark&trial=echo",
+     "ask": "(near the dark altar)",
+     "lines": [
+      "[whispers, faint] ...its light is waking... stand inside it when the dead come... and do not leave it... until it closes..."
+     ]
+    },
+    {
+     "id": "dark_seals",
+     "gate": "here_dark&trial=seals",
+     "ask": "(near the dark altar)",
+     "lines": [
+      "[whispers, faint] ...three seals... his oath bound in them... break all three... and he must come out to you..."
+     ]
+    },
+    {
+     "id": "dark_priest",
+     "gate": "here_dark&trial=priest",
+     "ask": "(near the dark altar)",
+     "lines": [
+      "[whispers, tense] ...his seals are broken... the Priest is coming... do not let him reach the stone..."
+     ]
     }
    ]
   },
   {
-   "id": "story",
-   "title": "The story so far",
-   "about": "What has happened, and what comes next - the list grows with each act.",
+   "id": "ask",
+   "title": "Ask Felldir",
+   "about": "One short list: the story, and Felldir's own.",
    "prompts": [
     {
      "id": "s_what",
@@ -46,24 +86,6 @@
      ]
     },
     {
-     "id": "s_dead",
-     "gate": "night>=2",
-     "ask": "Why do the dead come back?",
-     "lines": [
-      "His shout hangs like a mist over every road the dead walk. Shor's hall, Arkay's mercy, whatever waits for them... none of them can pass it.",
-      "[sad] They try, every night. The mist turns them back... and his voice throws them down to Skyrim again, as red light out of the sky."
-     ]
-    },
-    {
-     "id": "s_beams",
-     "gate": "night>=2",
-     "ask": "What are the red beams in the sky?",
-     "lines": [
-      "The dead, falling. Turned back from Sovngarde, and thrown down wherever his voice is strongest.",
-      "[tense] The red lightning is worse. That is how the strong ones come... the ones his voice holds tightest."
-     ]
-    },
-    {
      "id": "s_altars",
      "gate": "always",
      "ask": "What are these altars?",
@@ -73,668 +95,20 @@
      ]
     },
     {
-     "id": "s_how",
-     "gate": "freed<2",
-     "ask": "How do I wake an altar?",
-     "lines": [
-      "[whispers] ...four trials... at night... the dead... the stone will show you...",
-      "...one city at a time... and then I will be clearer..."
-     ]
-    },
-    {
-     "id": "s_me",
-     "gate": "night>=4",
-     "ask": "Why can I do this?",
-     "lines": [
-      "You have a dragon's soul in a mortal's body. When you kill one of the dead, the stone hears it the way it hears a shout.",
-      "The Tongues would have given anything to be what you are. [softly] Do not waste it."
-     ]
-    },
-    {
-     "id": "s_essence",
-     "gate": "night>=3",
-     "ask": "What is the Cursed Essence?",
-     "lines": [
-      "What is left of his shout in the dead. When they fall, it comes out of them... and it comes to you.",
-      "The stone can make it into steel, and spells, and brews. Spend it. It does no good in your pocket."
-     ]
-    },
-    {
-     "id": "s_fall",
-     "gate": "night>=3",
-     "ask": "What happens if I fall?",
-     "lines": [
-      "The dead will drag you down. If anyone stands with you, they can lift you again. If no one does... [pause] the night ends without you.",
-      "Do not let it. I have lost enough people to the dark."
-     ]
-    },
-    {
-     "id": "s_tablet",
-     "gate": "freed>=1&night>=3",
-     "ask": "What is the Tablet of Mysteries?",
-     "lines": [
-      "An old thing, and a strange one. The Tongues left weapons with it that they did not want to keep.",
-      "Feed it the essence, and it will give you one. It does not tell you which. [softly] Neither will I."
-     ]
-    },
-    {
-     "id": "s_shouts",
-     "gate": "freed>=2&night>=4",
-     "ask": "Why do the cities teach me shouts?",
-     "lines": [
-      "Every freed city remembers a little of the Voice. They teach it to the one who freed them.",
-      "Use them. A shout is a weapon the dead cannot answer."
-     ]
-    },
-    {
-     "id": "s_two",
-     "gate": "freed>=2&freed<4",
-     "ask": "What has changed?",
-     "lines": [
-      "Two stones awake, and their voices carry to each other. That is how you hear me now.",
-      "Every stone you wake makes the mist thinner. Not gone... but thinner."
-     ]
-    },
-    {
-     "id": "s_cities",
-     "gate": "freed>=2&freed<6",
-     "ask": "Why one city at a time?",
-     "lines": [
-      "Each altar answers for its own hold. The dead of Whiterun do not care that Riverwood sleeps.",
-      "And each city has its keeper. A priest who swore an oath to the World-Eater... and remembers it."
-     ]
-    },
-    {
-     "id": "s_priests",
-     "gate": "freed>=3",
-     "ask": "Who are the Dragon Priests?",
-     "lines": [
-      "Men who served the dragons when the dragons ruled. They wore masks of the dragons' faces, and took the dragons' power.",
-      "[bitter] When the shout came, every one of them woke with his oath still in his mouth. They keep the altars dark for their master.",
-      "Break a city's seals, and its priest must come out to face you."
-     ]
-    },
-    {
-     "id": "s_four",
-     "gate": "freed>=4&freed<6",
-     "ask": "Are we close?",
-     "lines": [
-      "Four stones. Five. The mist trembles when the sixth wakes... I can feel it already.",
-      "At six... I will be able to tell you who I am. And something old will begin to stir."
-     ]
-    },
-    {
-     "id": "s_wonders",
-     "gate": "freed>=6&wonders_all=0",
-     "ask": "What stirs at six altars?",
-     "lines": [
-      "The wonders. Four weapons, one for each path, hidden when the Tongues still walked. They sleep no longer.",
-      "Each waits for the one who walks its path. But none of them will simply be found. Each must be earned.",
-      "When yours is won, the Greybeards will call you to the mountain. The wonder waits beneath their hall."
-     ]
-    },
-    {
-     "id": "s_greybeards",
-     "gate": "freed>=6&wonders_all=0",
-     "ask": "What do the Greybeards have to do with this?",
-     "lines": [
-      "High Hrothgar sits on the Throat of the World. Where the Tongues cast the World-Eater out of time.",
-      "Beneath it is a room the Greybeards guard and do not speak of. The wonders are kept there, until they are won."
-     ]
-    },
-    {
-     "id": "s_echo_what",
-     "gate": "freed>=10",
-     "ask": "What is the echo on the summit?",
-     "lines": [
-      "When we cast him out of time, his voice did not all go with him. Part of it stayed behind, caught on the summit where we broke him.",
-      "It has circled there since, waiting. Now that he is back in the world, it answers him... and it is louder than ever.",
-      "He flies where he likes. The echo cannot leave the mountain. That is why you can reach it... and why breaking it breaks his hold on the dead."
-     ]
-    },
-    {
-     "id": "s_ten",
-     "gate": "freed>=10&echo_slain=0",
-     "ask": "Every altar is awake. Is it over?",
-     "lines": [
-      "[softly] Every stone sings again. Listen... all of Skyrim answering at once. I have not heard that in a very long time.",
-      "But the World-Eater's voice is not gone. It lingers in the wild places... and in the echo he left on the summit.",
-      "The cities are safe. The rest of Skyrim is not. Not yet."
-     ]
-    },
-    {
-     "id": "s_dragons",
-     "gate": "wonders_all&echo_awake=0",
-     "ask": "The wonders are won. What now?",
-     "lines": [
-      "[tense] Now the words wake. Each of the three words of his shout was carried by a dragon. They are flying again.",
-      "SLEN in the Reach. TIID under Labyrinthian. VO on the peak of Mount Anthor. Silence all three.",
-      "Each will come at night, with a siege of the dead before it. And each one gives back what it stole."
-     ]
-    },
-    {
-     "id": "s_slen",
-     "gate": "wonders_all&slain_slen=0",
-     "ask": "Tell me of SLEN.",
-     "lines": [
-      "Slenvahrin. The Flesh-Wyrm. It circles the cult's old shrine in the Reach, and the barrow-dead around it grow new flesh.",
-      "Kill it, and the strength the World-Eater poured into the dead will run in you instead."
-     ]
-    },
-    {
-     "id": "s_tiid",
-     "gate": "wonders_all&slain_tiid=0",
-     "ask": "Tell me of TIID.",
-     "lines": [
-      "Tiidrah. The Time-Wyrm. It sleeps under Labyrinthian, where the cult laid its dead by the thousand.",
-      "It gives the dead back the years the grave took. Take them from it... and the time is yours."
-     ]
-    },
-    {
-     "id": "s_vo",
-     "gate": "wonders_all&slain_vo=0",
-     "ask": "Tell me of VO.",
-     "lines": [
-      "[fearful] Vonahlok. The Undoing. It keeps the last word, on the frozen peak of Mount Anthor.",
-      "Where it flies, death itself comes undone. It is the oldest of the three... and the angriest."
-     ]
-    },
-    {
-     "id": "s_slen_done",
-     "gate": "slain_slen",
-     "ask": "Slenvahrin is dead.",
-     "lines": [
-      "I felt it fall. SLEN is silent... the dead in the Reach are only bones again. You are stronger for it."
-     ]
-    },
-    {
-     "id": "s_tiid_done",
-     "gate": "slain_tiid",
-     "ask": "Tiidrah is dead.",
-     "lines": [
-      "TIID is silent. The time the dead stole is yours now. [softly] Spend it better than they did."
-     ]
-    },
-    {
-     "id": "s_vo_done",
-     "gate": "slain_vo",
-     "ask": "Vonahlok is dead.",
-     "lines": [
-      "[relieved] The Undoing has undone its last. I never thought I would hear VO go quiet."
-     ]
-    },
-    {
-     "id": "s_echo",
-     "gate": "echo_awake",
-     "ask": "What is left?",
-     "lines": [
-      "Only their maker. On the summit of the Throat of the World, where we cast him out of time, his echo still circles.",
-      "It is not the World-Eater himself. Only the shape his voice left in the sky. [pause] It is enough to kill you.",
-      "Break it... and the curse breaks with it. Every grave in Skyrim will be quiet."
-     ]
-    },
-    {
-     "id": "s_echo_how",
-     "gate": "echo_awake",
-     "ask": "How do I beat the Echo?",
-     "lines": [
-      "Bring everything you have earned. The wonder. The words you took from the three. And anyone who will stand with you.",
-      "It will call the dead of all Skyrim to the summit. Do not let them pull you away from it."
-     ]
-    },
-    {
-     "id": "s_after",
-     "gate": "echo_slain",
-     "ask": "Is it over?",
-     "lines": [
-      "[softly] Here, it is. The echo is broken, and Skyrim's dead are sleeping again. The nights are only nights.",
-      "But the World-Eater himself still lives. Without his echo, he has nowhere left to hide... but Sovngarde.",
-      "[tense] He will go there to feed on the souls of the dead. That is where the last fight waits for you."
-     ]
-    },
-    {
-     "id": "s_hall",
-     "gate": "echo_slain",
-     "ask": "What is the Hall of the Awakened?",
-     "lines": [
-      "A room beneath High Hrothgar that opened when the echo broke. The Tongues built it for whoever ended this.",
-      "It is yours now. Go and see it."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "city",
-   "title": "This city",
-   "about": "About the city the altar stands in: its dead, its Dragon Priest, its trials - and once it's free, what is left.",
-   "prompts": [
-    {
-     "id": "c_riverwood_free",
-     "gate": "here=riverwood&here_free",
-     "ask": "Is Riverwood safe now?",
-     "lines": [
-      "[softly] The mill wheel turns, and no red light falls over the barrow. Listen... it is a quiet valley again.",
-      "This was the first stone you woke. I will remember that."
-     ]
-    },
-    {
-     "id": "c_riverwood_old",
-     "gate": "here=riverwood&here_free",
-     "ask": "What was Riverwood like in your time?",
-     "lines": [
-      "When we raised this stone, there was no town here. Only the river, and a dragon's nest on the mountain above it."
-     ]
-    },
-    {
-     "id": "c_whiterun_free",
-     "gate": "here=whiterun&here_free",
-     "ask": "Is Whiterun safe now?",
-     "lines": [
-      "The Gildergreen is quiet. The plains are only grass again.",
-      "Nahkriin's gate has one less keeper. The road to Sovngarde is a little clearer for it."
-     ]
-    },
-    {
-     "id": "c_whiterun_old",
-     "gate": "here=whiterun&here_free",
-     "ask": "What was Whiterun like in your time?",
-     "lines": [
-      "The dragon in Dragonsreach was not the first caged on that hill. The first was there in our time. We heard it screaming for a year."
-     ]
-    },
-    {
-     "id": "c_solitude_free",
-     "gate": "here=solitude&here_free",
-     "ask": "Is Solitude safe now?",
-     "lines": [
-      "The arch over the sea is quiet. The bards can sing of the dead again, instead of to them.",
-      "[softly] Solitude will tell this story for a hundred years. They will get it wrong. Let them."
-     ]
-    },
-    {
-     "id": "c_solitude_old",
-     "gate": "here=solitude&here_free",
-     "ask": "What was Solitude like in your time?",
-     "lines": [
-      "There were Tongues who lived on these cliffs, and taught their students to shout across the water. The sea still remembers the sound."
-     ]
-    },
-    {
-     "id": "c_windhelm_free",
-     "gate": "here=windhelm&here_free",
-     "ask": "Is Windhelm safe now?",
-     "lines": [
-      "The candle still burns, and nothing comes to it but the living.",
-      "Windhelm has buried enough of its own. It can rest now."
-     ]
-    },
-    {
-     "id": "c_windhelm_old",
-     "gate": "here=windhelm&here_free",
-     "ask": "What was Windhelm like in your time?",
-     "lines": [
-      "Ysgramor's people built over the stone without knowing it was here. It has listened to every king of Windhelm since."
-     ]
-    },
-    {
-     "id": "c_markarth_free",
-     "gate": "here=markarth&here_free",
-     "ask": "Is Markarth safe now?",
-     "lines": [
-      "The stone city is still. Even the Reach's oldest dead have gone back to sleep.",
-      "Otar is gone. I will not mourn him. Neither did his cult."
-     ]
-    },
-    {
-     "id": "c_markarth_old",
-     "gate": "here=markarth&here_free",
-     "ask": "What was Markarth like in your time?",
-     "lines": [
-      "The deep elves had a stone of their own, under the cliff. Ours answered it once. [softly] Nothing answers from down there now."
-     ]
-    },
-    {
-     "id": "c_riften_free",
-     "gate": "here=riften&here_free",
-     "ask": "Is Riften safe now?",
-     "lines": [
-      "The canal is only water again. The thieves can go back to stealing from the living.",
-      "Rahgot's followers died for him twice. [softly] Let them stay dead this time."
-     ]
-    },
-    {
-     "id": "c_riften_old",
-     "gate": "here=riften&here_free",
-     "ask": "What was Riften like in your time?",
-     "lines": [
-      "The lake here was a holy place to Mara before there was a city. We raised the stone where her pilgrims rested."
-     ]
-    },
-    {
-     "id": "c_falkreath_free",
-     "gate": "here=falkreath&here_free",
-     "ask": "Is Falkreath safe now?",
-     "lines": [
-      "The rows are quiet. Falkreath can bury its dead and leave them buried.",
-      "Krosis grieved for a thousand years. I hope he has stopped."
-     ]
-    },
-    {
-     "id": "c_falkreath_old",
-     "gate": "here=falkreath&here_free",
-     "ask": "What was Falkreath like in your time?",
-     "lines": [
-      "Even in our time, people came here to bury their dead. Some places are made for grief."
-     ]
-    },
-    {
-     "id": "c_morthal_free",
-     "gate": "here=morthal&here_free",
-     "ask": "Is Morthal safe now?",
-     "lines": [
-      "The fog is only fog again. Morthal can sleep with its doors unbarred.",
-      "Hevnoraak's servants were right to seal him. You finished what they started."
-     ]
-    },
-    {
-     "id": "c_morthal_old",
-     "gate": "here=morthal&here_free",
-     "ask": "What was Morthal like in your time?",
-     "lines": [
-      "The marsh swallowed the first stone we raised here. This is the second. We were careful where we put it."
-     ]
-    },
-    {
-     "id": "c_dawnstar_free",
-     "gate": "here=dawnstar&here_free",
-     "ask": "Is Dawnstar safe now?",
-     "lines": [
-      "The harbour is frozen and still. Tonight, Dawnstar will sleep without dreaming.",
-      "[softly] The nightmares are over here. For once, the dreamers will wake rested."
-     ]
-    },
-    {
-     "id": "c_dawnstar_old",
-     "gate": "here=dawnstar&here_free",
-     "ask": "What was Dawnstar like in your time?",
-     "lines": [
-      "There was a shrine in the hills here to a god of dreams. We built the stone well away from it. We were right to."
-     ]
-    },
-    {
-     "id": "c_winterhold_free",
-     "gate": "here=winterhold&here_free",
-     "ask": "Is Winterhold safe now?",
-     "lines": [
-      "The storm has passed. The bridge to the College is only a bridge again.",
-      "Morokei is gone, and the College will claim the credit. Let it."
-     ]
-    },
-    {
-     "id": "c_winterhold_old",
-     "gate": "here=winterhold&here_free",
-     "ask": "What was Winterhold like in your time?",
-     "lines": [
-      "This stone once stood in a great city. The sea took the city. The stone held on. [softly] So did the College."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "class",
-   "title": "Your class and wonder",
-   "about": "Before a class is chosen, the four paths; after, what the voice sees in you, your craft, and your wonder.",
-   "prompts": [
-    {
-     "id": "k_paths",
-     "gate": "noclass",
-     "ask": "What are the four paths?",
-     "lines": [
-      "The stone offers four ways to fight the dead. The Tongues walked all of them, once.",
-      "The Summoner, who calls the dead's own kind to fight them. The Destruction mage, who burns them where they stand.",
-      "The Alchemist, who bottles every element and pours it out. The Spellsword, steel in one hand and a spell in the other.",
-      "Choose at the stone. Choosing again later costs dearly, so choose well."
-     ]
-    },
-    {
-     "id": "k_change",
-     "gate": "freed>=2&class=any",
-     "ask": "Can I change my path?",
-     "lines": [
-      "The stone will let you. It will cost you fifty thousand of the essence the dead leave behind.",
-      "Your kit stays your own. But your path's powers stay with the path."
-     ]
-    },
-    {
-     "id": "k_sum_seen",
-     "gate": "class=sum&night>=2",
-     "ask": "What do you see in me?",
-     "lines": [
-      "You call things to fight for you, and they come. The Tongues had a word for people like you. It was not a kind word.",
-      "[softly] But it was a useful one. The dead fear what does not fear them."
-     ]
-    },
-    {
-     "id": "k_sum_craft",
-     "gate": "class=sum&night>=3",
-     "ask": "Teach me of the Summoner's craft.",
-     "lines": [
-      "Let your servants hold the line. You are the one who must not fall. Without you, they go back where they came from.",
-      "The more you call, the thinner you are spread. Be wise about it."
-     ]
-    },
-    {
-     "id": "k_sum_sleep",
-     "gate": "class=sum&wonder_sleeps&freed>=1",
-     "ask": "Is there a wonder for my path?",
-     "lines": [
-      "There is. The Soulcaller's Staff. But it sleeps, and it will not wake until six stones are free."
-     ]
-    },
-    {
-     "id": "k_sum_quest",
-     "gate": "class=sum&wonder_open",
-     "ask": "Where does my path lead?",
-     "lines": [
-      "Listen... the ghost-cats that guarded the Tongues still prowl. Their souls are scattered. Gather them.",
-      "Follow them quietly at night, near a freed stone. They fear the hunter. They will come to a patient one."
-     ]
-    },
-    {
-     "id": "k_sum_won",
-     "gate": "class=sum&wonder_won",
-     "ask": "My wonder is won.",
-     "lines": [
-      "The Soulcaller's Staff. Every soul it takes is one the dead will never get back.",
-      "At twenty souls the pride answers. [softly] They remember who freed them."
-     ]
-    },
-    {
-     "id": "k_sum_old",
-     "gate": "class=sum&freed>=4",
-     "ask": "Did the Tongues fight like me?",
-     "lines": [
-      "One of us could call the wolves down from the mountain with a word. They followed her to the summit. None of them came back."
-     ]
-    },
-    {
-     "id": "k_des_seen",
-     "gate": "class=des&night>=2",
-     "ask": "What do you see in me?",
-     "lines": [
-      "Fire. Frost. Storm. You do not ask the dead to sleep. You make them.",
-      "[softly] The Tongues had mages like you. The dragons learned to fear them... for a while."
-     ]
-    },
-    {
-     "id": "k_des_craft",
-     "gate": "class=des&night>=3",
-     "ask": "Teach me of the Destruction mage's craft.",
-     "lines": [
-      "Your power is in your magicka, and your magicka runs out. Never let the dead catch you empty.",
-      "Each element has its use. Fire for the crowd. Frost to slow them. Storm for whatever is still standing."
-     ]
-    },
-    {
-     "id": "k_des_sleep",
-     "gate": "class=des&wonder_sleeps&freed>=1",
-     "ask": "Is there a wonder for my path?",
-     "lines": [
-      "There is. The Wyrmspine Javelin. But it sleeps, and it will not wake until six stones are free."
-     ]
-    },
-    {
-     "id": "k_des_quest",
-     "gate": "class=des&wonder_open",
-     "ask": "Where does my path lead?",
-     "lines": [
-      "A god's eye fell to Nirn, and the curse buried its light. The Eye of Magnus... its pieces are falling again.",
-      "When a star crosses the sky above you at night, strike it down. That is where the path begins."
-     ]
-    },
-    {
-     "id": "k_des_won",
-     "gate": "class=des&wonder_won",
-     "ask": "My wonder is won.",
-     "lines": [
-      "The Wyrmspine Javelin. Carved from a dragon's spine, and it remembers the sky.",
-      "Throw it hard. It wants to fly again."
-     ]
-    },
-    {
-     "id": "k_des_old",
-     "gate": "class=des&freed>=4",
-     "ask": "Did the Tongues fight like me?",
-     "lines": [
-      "Our fire-callers burned the dragons' priests out of their towers. The dragons answered in kind. Fire was cheap in those days."
-     ]
-    },
-    {
-     "id": "k_alc_seen",
-     "gate": "class=alc&night>=2",
-     "ask": "What do you see in me?",
-     "lines": [
-      "You bottle what the rest of us fear. Fire in glass, frost in glass... [softly] even, one day, the curse itself.",
-      "The Tongues never trusted alchemists. They trusted their potions well enough."
-     ]
-    },
-    {
-     "id": "k_alc_craft",
-     "gate": "class=alc&night>=3",
-     "ask": "Teach me of the Alchemist's craft.",
-     "lines": [
-      "Your flasks are your strength. Know which element the dead fear, and give them that one.",
-      "Never stand still to brew. The dead do not wait for anything to cool."
-     ]
-    },
-    {
-     "id": "k_alc_sleep",
-     "gate": "class=alc&wonder_sleeps&freed>=1",
-     "ask": "Is there a wonder for my path?",
-     "lines": [
-      "There is. The Mutagen Staff. But it sleeps, and it will not wake until six stones are free."
-     ]
-    },
-    {
-     "id": "k_alc_quest",
-     "gate": "class=alc&wonder_open",
-     "ask": "Where does my path lead?",
-     "lines": [
-      "Every element can be bottled. Brew the Elixir of Aetherius... and the Mutagen Staff will answer you.",
-      "One of the dead burns brighter than the rest. Break it with glass... and catch what falls."
-     ]
-    },
-    {
-     "id": "k_alc_won",
-     "gate": "class=alc&wonder_won",
-     "ask": "My wonder is won.",
-     "lines": [
-      "The Mutagen Staff. Six vials of the world's elements, poured through one orb.",
-      "The Elixir of Aetherius was only ever a story. You made it true."
-     ]
-    },
-    {
-     "id": "k_alc_old",
-     "gate": "class=alc&freed>=4",
-     "ask": "Did the Tongues fight like me?",
-     "lines": [
-      "We had a healer who brewed in a skull, because it was the only bowl she had. She kept more of us alive than the Voice did."
-     ]
-    },
-    {
-     "id": "k_ssw_seen",
-     "gate": "class=ssw&night>=2",
-     "ask": "What do you see in me?",
-     "lines": [
-      "Steel in one hand, a spell in the other. You fight the way the first Tongues fought, before they had the Voice.",
-      "[softly] You get closer to the dead than anyone should. They feel it."
-     ]
-    },
-    {
-     "id": "k_ssw_craft",
-     "gate": "class=ssw&night>=3",
-     "ask": "Teach me of the Spellsword's craft.",
-     "lines": [
-      "Your blade carries your spell. Choose the spell before you choose the fight.",
-      "Get close, and stay close. A Spellsword at the edge of a fight is only half of one."
-     ]
-    },
-    {
-     "id": "k_ssw_sleep",
-     "gate": "class=ssw&wonder_sleeps&freed>=1",
-     "ask": "Is there a wonder for my path?",
-     "lines": [
-      "There is. The Dragon Slayer. But it sleeps, and it will not wake until six stones are free."
-     ]
-    },
-    {
-     "id": "k_ssw_quest",
-     "gate": "class=ssw&wonder_open",
-     "ask": "Where does my path lead?",
-     "lines": [
-      "A slayer once swore an oath and broke his blade on the World-Eater's scales. The pieces are scattered.",
-      "Take up his oath. Where the World-Eater first returned, a broken blade waits for a hand. Begin there."
-     ]
-    },
-    {
-     "id": "k_ssw_won",
-     "gate": "class=ssw&wonder_won",
-     "ask": "My wonder is won.",
-     "lines": [
-      "The Dragon Slayer. Every blow carries the spell in your other hand.",
-      "The slayer's oath is kept. [softly] He would have been glad of you."
-     ]
-    },
-    {
-     "id": "k_ssw_old",
-     "gate": "class=ssw&freed>=4",
-     "ask": "Did the Tongues fight like me?",
-     "lines": [
-      "Before the Voice, we had steel and a little magic, and we fought dragons with that. Most of us died. The ones who lived taught the rest."
-     ]
-    },
-    {
-     "id": "k_party",
-     "gate": "party&freed>=1",
-     "ask": "What of my companions?",
-     "lines": [
-      "Each of you walks a path of your own. Together, you are what the Tongues were. [softly] Stay together.",
-      "If one of you falls, the rest of you lift them. The dead do not take prisoners."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "voice",
-   "title": "Who the voice is",
-   "about": "The voice tells you more of itself with each stage - its name only once six altars are free.",
-   "prompts": [
-    {
      "id": "v_who0",
      "gate": "freed<2",
      "ask": "Who are you?",
      "lines": [
       "[whispers] ...someone who has waited... too long... wake another stone..."
+     ]
+    },
+    {
+     "id": "s_dead",
+     "gate": "night>=2",
+     "ask": "Why do the dead come back?",
+     "lines": [
+      "His shout hangs like a mist over every road the dead walk. Shor's hall, Arkay's mercy, whatever waits for them... none of them can pass it.",
+      "[sad] They try, every night. The mist turns them back... and his voice throws them down to Skyrim again, as red light out of the sky."
      ]
     },
     {
@@ -747,29 +121,22 @@
      ]
     },
     {
-     "id": "v_where2",
-     "gate": "freed>=2&freed<6",
-     "ask": "Where are you?",
+     "id": "s_me",
+     "gate": "night>=4",
+     "ask": "Why can I do this?",
      "lines": [
-      "Far. Behind the mist he left across the road to Sovngarde. I speak through the stones because I cannot speak any other way."
+      "You have a dragon's soul in a mortal's body. When you kill one of the dead, the stone hears it the way it hears a shout.",
+      "The Tongues would have given anything to be what you are. [softly] Do not waste it."
      ]
     },
     {
-     "id": "v_old",
+     "id": "s_priests",
      "gate": "freed>=3",
-     "ask": "How old are these stones?",
+     "ask": "Who are the Dragon Priests?",
      "lines": [
-      "Older than your Empire. Older than the first Nord kings. They were raised while dragons still ruled the sky.",
-      "We raised them in secret, in the dark, where the dragons' priests would not see."
-     ]
-    },
-    {
-     "id": "v_three",
-     "gate": "freed>=4",
-     "ask": "Who raised the stones?",
-     "lines": [
-      "The three of us. The first who learned the Voice... and turned it on our masters.",
-      "One fell at the summit, before the end. One I have not seen since. And I... I am still here."
+      "Men who served the dragons when the dragons ruled. They wore masks of the dragons' faces, and took the dragons' power.",
+      "[bitter] When the shout came, every one of them woke with his oath still in his mouth. They keep the altars dark for their master.",
+      "Break a city's seals, and its priest must come out to face you."
      ]
     },
     {
@@ -788,6 +155,16 @@
      "lines": [
       "A warrior with one eye, who saw more than most with two. After the summit... I lost him in the mist.",
       "Perhaps he is in Sovngarde, waiting for the road to open. I hope so."
+     ]
+    },
+    {
+     "id": "s_wonders",
+     "gate": "freed>=6&wonders_all=0",
+     "ask": "What stirs at six altars?",
+     "lines": [
+      "The wonders. Four weapons, one for each path, hidden when the Tongues still walked. They sleep no longer.",
+      "Each waits for the one who walks its path. But none of them will simply be found. Each must be earned.",
+      "When yours is won, the Greybeards will call you to the mountain. The wonder waits beneath their hall."
      ]
     },
     {
@@ -818,57 +195,43 @@
      ]
     },
     {
-     "id": "v_alone",
-     "gate": "freed>=6",
-     "ask": "Have you been alone all this time?",
+     "id": "s_ten",
+     "gate": "freed>=10&echo_slain=0",
+     "ask": "Every altar is awake. Is it over?",
      "lines": [
-      "[sad] The dead pass me in the mist. They cannot see the way. Neither can I. We are all lost together.",
-      "Then you came. [softly] The first living voice I have heard in a very long time."
+      "[softly] Every stone sings again. Listen... all of Skyrim answering at once. I have not heard that in a very long time.",
+      "But the World-Eater's voice is not gone. It lingers in the wild places... and in the echo he left on the summit.",
+      "The cities are safe. The rest of Skyrim is not. Not yet."
      ]
     },
     {
-     "id": "v_alduin",
-     "gate": "freed>=6",
-     "ask": "What was Alduin like?",
+     "id": "s_dragons",
+     "gate": "wonders_all&echo_awake=0",
+     "ask": "The wonders are won. What now?",
      "lines": [
-      "Proud. Patient. He did not hate us. You do not hate the grass you walk on.",
-      "That is what frightened me most. Not his anger... his certainty."
+      "[tense] Now the words wake. Each of the three words of his shout was carried by a dragon. They are flying again.",
+      "SLEN in the Reach. TIID under Labyrinthian. VO on the peak of Mount Anthor. Silence all three.",
+      "Each will come at night, with a siege of the dead before it. And each one gives back what it stole."
      ]
     },
     {
-     "id": "v_dragonborn",
-     "gate": "freed>=6",
-     "ask": "Did you know there would be a Dragonborn?",
+     "id": "s_echo",
+     "gate": "echo_awake",
+     "ask": "What is left?",
      "lines": [
-      "We hoped. The Scroll told us he would come back. It did not tell us who would be waiting when he did.",
-      "[softly] I am glad it was you."
+      "Only their maker. On the summit of the Throat of the World, where we cast him out of time, his echo still circles.",
+      "It is not the World-Eater himself. Only the shape his voice left in the sky. [pause] It is enough to kill you.",
+      "Break it... and the curse breaks with it. Every grave in Skyrim will be quiet."
      ]
     },
     {
-     "id": "v_greybeards",
-     "gate": "freed>=6",
-     "ask": "Who are the Greybeards to you?",
+     "id": "s_after",
+     "gate": "echo_slain",
+     "ask": "Is it over?",
      "lines": [
-      "They came after us. They took the Voice and made it quiet, and climbed the mountain to keep it safe.",
-      "We used it to fight. They use it to listen. [softly] Perhaps they are wiser than we were."
-     ]
-    },
-    {
-     "id": "v_dragons",
-     "gate": "freed>=6",
-     "ask": "Do you hate the dragons?",
-     "lines": [
-      "I did. For a long time. Then I was dead for longer than I was ever alive, and hate is hard to carry that far.",
-      "Now I only want them to stop. That is not the same thing."
-     ]
-    },
-    {
-     "id": "v_deadwant",
-     "gate": "freed>=2&night>=5",
-     "ask": "What do the dead want?",
-     "lines": [
-      "To go home. Nothing more. They are not cruel... they are lost, and the World-Eater's voice is all they can hear.",
-      "[sad] When you put them down, you are not killing them. You are showing them the way."
+      "[softly] Here, it is. The echo is broken, and Skyrim's dead are sleeping again. The nights are only nights.",
+      "But the World-Eater himself still lives. Without his echo, he has nowhere left to hide... but Sovngarde.",
+      "[tense] He will go there to feed on the souls of the dead. That is where the last fight waits for you."
      ]
     },
     {

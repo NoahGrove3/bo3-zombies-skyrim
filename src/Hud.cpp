@@ -3643,9 +3643,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					for (int g = 1; g <= 4; ++g) newAll += s.talkNew[g];
 					if (section(217, s.whisperNamed ? "SPEAK WITH FELLDIR" : "SPEAK WITH THE VOICE", newAll ? fmt::format("{} new", newAll) : std::string("nothing new"), newAll > 0)) {
 						static constexpr const char* kTopic[5] = { "", "THE STORY SO FAR", "THIS CITY", "YOUR PATH AND WONDER", "WHO THE VOICE IS" };
-						for (int g = 1; g <= 4; ++g) {
+						constexpr int kTopics = static_cast<int>(gen::kTalkTopics.size()) - 1;   // (Dec 6: one short list - no topic row then)
+						for (int g = 1; g <= std::min(kTopics, 4); ++g) {
 							const int  grow = 500 + g;
 							const bool any = s.talkAny[g], open = s.talkTopic == g && any;
+							if (kTopics == 1) {
+								if (!open) continue;
+							} else {
 							focusRow(grow, y - 6 * k, y + 34 * k);
 							{  // a small chevron: right shut, down open
 								const ImVec2 c{ L + 13 * k, y + 13 * k };
@@ -3659,6 +3663,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							Txt(dl, g_body, 15 * k, { Rr - Measure(g_body, 15 * k, sum).x, y + 6 * k }, s.talkNew[g] ? Fade(tint, 0.95f) : IM_COL32(170, 156, 132, 220), sum);
 							y += 40 * k;
 							if (!open) continue;
+							}
 							for (int q = 0; q < static_cast<int>(s.talkRows.size()); ++q) {
 								const auto& tr = s.talkRows[q];
 								const int   row = 600 + q;
@@ -7607,6 +7612,17 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			if (!Hud::kDiarySkills && uiM && uiM->IsMenuOpen(RE::StatsMenu::MENU_NAME) && !mainMenu && !g_filmOn) DrawSkillsChrome(ImGui::GetForegroundDrawList(), io.DisplaySize, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()));
 			if (onMap && !g_filmOn) DrawMapChrome(ImGui::GetForegroundDrawList(), s, io.DisplaySize, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()), g_skCursor.x < 0 ? ImVec2{ io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f } : g_skCursor, clicks > 0);
+			// (Noah, Dec 6: "the cursor disappears on the Tab menu's entries") why it is or isn't drawn, once each time a menu set changes
+			{
+				static std::string lastWhy;
+				const std::string why = fmt::format("cursorUp {} main {} codex {} film {} sk ({:.0f},{:.0f}) skMenu {} padLast {} tween {}", cursorUp, mainMenu, codex, g_filmOn, g_skCursor.x, g_skCursor.y,
+					skCursorMenu, g_padLast, uiM && uiM->IsMenuOpen(RE::TweenMenu::MENU_NAME));
+				if (why != lastWhy && (uiM && uiM->IsMenuOpen(RE::TweenMenu::MENU_NAME))) {
+					static int told = 0;
+					if (told++ < 40) logger::info("cursor: {}", why);
+				}
+				lastWhy = why;
+			}
 			if (cursorUp && !mainMenu && !codex && !g_filmOn && (g_skCursor.x >= 0 || onMap) && !skCursorMenu) {  // in Skyrim's own menus: ours, right where its cursor is (Dear Diary's where its cursor menu is up)
 				const ImVec2 at = g_skCursor.x < 0 ? ImVec2{ io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f } : g_skCursor;  // (the map moves Skyrim's cursor by the left stick: ours follows it)
 				DrawPingCursor(ImGui::GetForegroundDrawList(), at, io.DisplaySize.y / 1080.0f, static_cast<float>(ImGui::GetTime()), onMap);

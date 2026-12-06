@@ -1985,8 +1985,10 @@ namespace coa
 				const auto talk = talkHere && g_talkOpen > 0 ? Eggs::TalkRows(t, g_talkOpen) : std::vector<Eggs::TalkRow>{};
 				if (talkHere) rows.push_back(kSecTalk);
 				if (talkHere && g_open == kSecTalk) {
-					for (int g = 1; g <= 4; ++g) {
-						rows.push_back(kRowTalkTopic + g);
+					// (Noah, Dec 6: "one short list") a single topic: no topic row - what you can ask, straight under the header
+					constexpr int kTopics = static_cast<int>(gen::kTalkTopics.size()) - 1;
+					for (int g = 1; g <= std::min(kTopics, 4); ++g) {
+						if (kTopics > 1) rows.push_back(kRowTalkTopic + g);
 						if (g_talkOpen == g) for (int q = 0; q < static_cast<int>(talk.size()) && q < 200; ++q) rows.push_back(kRowTalk + q);
 					}
 				}
@@ -2094,7 +2096,10 @@ namespace coa
 					bool       kitOk = false;
 					if (g_focus >= kSecKit && g_focus <= kSecTalk) {  // a header: open it (shutting the one open), or shut it
 						g_open = g_open == g_focus ? 0 : g_focus;
-						if (g_open == kSecTalk) Eggs::TalkOpen(t);   // (the voice greets you)
+						if (g_open == kSecTalk) {
+							Eggs::TalkOpen(t);   // (the voice greets you)
+							if (gen::kTalkTopics.size() == 2) g_talkOpen = 1, Eggs::TalkTopic(t, 1);   // (one list: open at once)
+						}
 						PlayUi(UiSnd::kChoose);
 						return true;
 					}

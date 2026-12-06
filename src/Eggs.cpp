@@ -1,5 +1,6 @@
 #include "CurseOfAlduin.h"
 #include "WorkshopPicks.h"
+#include <set>
 #include <sstream>
 
 // (Noah: "one longer Easter egg for each class ... make the wonders harder to obtain") the hidden quests, Black Ops style
@@ -968,7 +969,7 @@ namespace coa::Eggs
 		{
 			const int st = Step(e) + 1;
 			Forms::Play(gen::Sound::quest_step);
-			Say(StepKey(e, st - 1, true), gen::kEggs[e].steps[st - 1].done);   // (it counted: Felldir says so, wherever you are)
+			// (Noah, Dec 6: "less filler" - his pick: the 20 "step done" whispers cut; the quest's strip shows the step finished)
 			if (st >= gen::kEggs[e].nSteps) {
 				Complete(e);
 				return;
@@ -1437,6 +1438,7 @@ namespace coa::Eggs
 		}
 	}
 
+	void DarkAltar(RE::PlayerCharacter* a_p);   // (Dec 6) Felldir's faint line at a dark altar (below)
 	void Tick(float a_delta)
 	{
 		struct Flush { ~Flush() { g_flaskEvents.clear(); } } flush;   // (a flask's burst is heard once, the frame after it)
@@ -1469,6 +1471,7 @@ namespace coa::Eggs
 			if (g_resetReveal) g_resetReveal = false, last = -1;
 		}
 		NoteFreed();
+		DarkAltar(p);
 		TickSign(p, a_delta);
 		TickWhispers(p, e, a_delta);
 		if (e < 0) {
@@ -1766,7 +1769,7 @@ namespace coa::Eggs
 				Say(fmt::format("echo_{}_open", d.voice), d.open);
 			} else if (k >= 1 && k <= d.nSteps) {
 				Say(StepKey(e, k - 1, false), d.steps[k - 1].hint);
-				if (k - 1 < Step(e)) Say(StepKey(e, k - 1, true), d.steps[k - 1].done);   // (a step found: how it ended, too)
+
 			} else if (k == 15) {
 				SayCity(CurTown(e));
 			} else if (k == 17) {
@@ -1850,6 +1853,7 @@ namespace coa::Eggs
 				if (!here || Curse::Freed(a_town)) return false;
 				constexpr std::string_view kTr[4] = { "restless", "whisper", "echo", "seals" };
 				const int n = Curse::Altar(a_town).next;
+				if (c.substr(6) == "priest") return n >= 4;   // (Dec 6: every trial done - its Dragon Priest is to come out)
 				return n >= 0 && n < 4 && c.substr(6) == kTr[n];
 			}
 			if (c == "wonder_sleeps" || c == "wonder_open" || c == "wonder_won") {
@@ -1973,6 +1977,28 @@ namespace coa::Eggs
 	{
 		const int c = Speaking();
 		return c >= kTalkCard ? c - kTalkCard : -1;
+	}
+
+	// (Noah, Dec 6: "I would like Felldir to say some lines before the echo altar is freed" - his picks: a faint line pointing at the
+	// city's next trial, and one as its Dragon Priest is to come out; said on its own as you come near the dark altar) once for each
+	// city and step a session, when you come within 12 m of its altar and nothing else is being said
+	void DarkAltar(RE::PlayerCharacter* a_p)
+	{
+		static std::set<int> said;   // (town * 8 + its next trial)
+		const int t = Curse::ZoneTown();
+		if (!a_p || t < 0 || t >= 10 || Curse::Freed(t) || Speaking() >= 0) return;
+		auto* alt = Shops::Placed(t, 0);
+		if (!alt || alt->GetPosition().GetDistance(a_p->GetPosition()) > 850.0f) return;
+		const int key = t * 8 + Curse::Altar(t).next;
+		if (said.contains(key)) return;
+		for (int i = 0; i < static_cast<int>(gen::kTalkPrompts.size()); ++i) {
+			const auto& p = gen::kTalkPrompts[i];
+			if (!p.id.starts_with("dark_") || !Gate(p.gate, t)) continue;
+			said.insert(key);
+			SayTalk(i, true);
+			logger::info("talk: the dark altar of {} - \"{}\"", gen::kTowns[t], p.id);
+			return;
+		}
 	}
 
 	// (the test: "spirit cats 2 of 3" went to the log only - banners are off) the step under way, under the compass while you're in

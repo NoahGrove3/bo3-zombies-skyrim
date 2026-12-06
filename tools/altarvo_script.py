@@ -348,7 +348,37 @@ ask('v_after', 'echo_slain', 'What will happen to you now?',
     'When you come to Sovngarde, we will be waiting. Three old voices, ready to shout beside you one more time.',
     '[softly] Thank you, Dragonborn. Until Sovngarde.')
 
+# --------------------------------------------------------------------------------------------------------------------------
+# (Noah, Dec 6: "make the echo alter voice lines much less so the player isn't overwhelmed with a ton of questions ... less filler and
+# lines that are more to the point of the story" - his picks: one short list, no topics; the main story beats and Felldir's own story
+# kept; the cut lines' audio out of the mod) everything above stays as the record; the game gets only these, in the order they open
+ASK_ORDER = ['s_what', 's_altars', 'v_who0', 's_dead', 'v_who2', 's_me', 's_priests', 'v_fell', 'v_lost', 's_wonders', 'v_name', 'v_scroll',
+             'v_wait', 's_ten', 's_dragons', 's_echo', 's_after', 'v_after']
+# (Noah, Dec 6: "I would like Felldir to say some lines before the echo altar is freed" - his picks: a faint line pointing at the
+# city's next trial, and one as its Dragon Priest is to come out, said on its own once as you come near the dark altar) never listed
+# in the Talk menu (topic 0): src/Eggs.cpp DarkAltar says them
+DARK = [
+    ('dark_restless', 'here_dark&trial=restless',
+     '[whispers, faint] ...the dead crowd this stone... lay them down... in its light... and it will hear you...'),
+    ('dark_whisper', 'here_dark&trial=whisper',
+     '[whispers, faint] ...the stone remembers a place... read what is carved on it... go there when night falls... and hold it...'),
+    ('dark_echo', 'here_dark&trial=echo',
+     '[whispers, faint] ...its light is waking... stand inside it when the dead come... and do not leave it... until it closes...'),
+    ('dark_seals', 'here_dark&trial=seals',
+     '[whispers, faint] ...three seals... his oath bound in them... break all three... and he must come out to you...'),
+    ('dark_priest', 'here_dark&trial=priest',
+     '[whispers, tense] ...his seals are broken... the Priest is coming... do not let him reach the stone...'),
+]
+
+
+def game_topics():
+    byid = {p['id']: p for t in T for p in t['prompts']}
+    greet = dict(T[0]); greet['prompts'] = list(T[0]['prompts']) + [{'id': i, 'gate': g, 'ask': '(near the dark altar)', 'lines': [l]} for i, g, l in DARK]
+    return [greet, {'id': 'ask', 'title': 'Ask Felldir', 'about': 'One short list: the story, and Felldir\'s own.', 'prompts': [byid[i] for i in ASK_ORDER]}]
+
+
 if __name__ == '__main__':
+    T[:] = game_topics()
     n = sum(len(p['lines']) for t in T for p in t['prompts'])
     chars = sum(len(l) for t in T for p in t['prompts'] for l in p['lines'])
     out = {'about': __doc__.split('\n\n')[0], 'voice': VOICE, 'model': 'eleven_v3', 'topics': T}
@@ -364,7 +394,7 @@ if __name__ == '__main__':
         L.append({'id': f'echo_{v}_open', 'group': 'Whispers: ' + e['title'], 'ask': 'the quest opens', 'text': e['open']})
         for k, st in enumerate(e['steps'], 1):
             L.append({'id': f'echo_{v}_s{k}', 'group': 'Whispers: ' + e['title'], 'ask': f'step {k}', 'text': st['hint']})
-            if st.get('done'): L.append({'id': f'echo_{v}_s{k}_done', 'group': 'Whispers: ' + e['title'], 'ask': f'step {k} done', 'text': st['done']})
+            # (Dec 6, Noah's pick: the "step done" whispers cut)
         L.append({'id': f'echo_{v}_final', 'group': 'Whispers: ' + e['title'], 'ask': 'the quest done', 'text': e['final']})
     W = E['whisper']
     L.append({'id': 'echo_asleep', 'group': 'Whispers', 'ask': 'the wonders sleep', 'text': W['asleep']})

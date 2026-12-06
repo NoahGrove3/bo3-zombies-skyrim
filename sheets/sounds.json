@@ -8122,24 +8122,6 @@
    "use": "Felldir the Old's whisper: echo_eye_s1"
   },
   {
-   "id": "wh_eye_s1_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_eye_s1_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_eye_s1_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_eye_s1_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_eye_s1_done"
-  },
-  {
    "id": "wh_eye_s2",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8156,24 +8138,6 @@
    "cat": "ui",
    "loop": false,
    "use": "Felldir the Old's whisper: echo_eye_s2"
-  },
-  {
-   "id": "wh_eye_s2_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_eye_s2_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_eye_s2_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_eye_s2_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_eye_s2_done"
   },
   {
    "id": "wh_eye_s3",
@@ -8194,24 +8158,6 @@
    "use": "Felldir the Old's whisper: echo_eye_s3"
   },
   {
-   "id": "wh_eye_s3_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_eye_s3_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_eye_s3_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_eye_s3_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_eye_s3_done"
-  },
-  {
    "id": "wh_eye_s4",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8230,24 +8176,6 @@
    "use": "Felldir the Old's whisper: echo_eye_s4"
   },
   {
-   "id": "wh_eye_s4_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_eye_s4_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_eye_s4_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_eye_s4_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_eye_s4_done"
-  },
-  {
    "id": "wh_eye_s5",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8264,24 +8192,6 @@
    "cat": "ui",
    "loop": false,
    "use": "Felldir the Old's whisper: echo_eye_s5"
-  },
-  {
-   "id": "wh_eye_s5_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_eye_s5_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_eye_s5_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_eye_s5_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_eye_s5_done"
   },
   {
    "id": "wh_next",
@@ -8356,24 +8266,6 @@
    "use": "Felldir the Old's whisper: echo_oath_s1"
   },
   {
-   "id": "wh_oath_s1_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_oath_s1_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_oath_s1_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_oath_s1_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_oath_s1_done"
-  },
-  {
    "id": "wh_oath_s2",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8390,24 +8282,6 @@
    "cat": "ui",
    "loop": false,
    "use": "Felldir the Old's whisper: echo_oath_s2"
-  },
-  {
-   "id": "wh_oath_s2_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_oath_s2_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_oath_s2_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_oath_s2_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_oath_s2_done"
   },
   {
    "id": "wh_oath_s3",
@@ -8428,24 +8302,6 @@
    "use": "Felldir the Old's whisper: echo_oath_s3"
   },
   {
-   "id": "wh_oath_s3_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_oath_s3_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_oath_s3_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_oath_s3_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_oath_s3_done"
-  },
-  {
    "id": "wh_oath_s4",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8464,24 +8320,6 @@
    "use": "Felldir the Old's whisper: echo_oath_s4"
   },
   {
-   "id": "wh_oath_s4_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_oath_s4_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_oath_s4_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_oath_s4_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_oath_s4_done"
-  },
-  {
    "id": "wh_oath_s5",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8498,24 +8336,6 @@
    "cat": "ui",
    "loop": false,
    "use": "Felldir the Old's whisper: echo_oath_s5"
-  },
-  {
-   "id": "wh_oath_s5_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_oath_s5_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_oath_s5_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_oath_s5_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_oath_s5_done"
   },
   {
    "id": "wh_pride_final",
@@ -8572,24 +8392,6 @@
    "use": "Felldir the Old's whisper: echo_pride_s1"
   },
   {
-   "id": "wh_pride_s1_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_pride_s1_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_pride_s1_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_pride_s1_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_pride_s1_done"
-  },
-  {
    "id": "wh_pride_s2",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8606,24 +8408,6 @@
    "cat": "ui",
    "loop": false,
    "use": "Felldir the Old's whisper: echo_pride_s2"
-  },
-  {
-   "id": "wh_pride_s2_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_pride_s2_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_pride_s2_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_pride_s2_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_pride_s2_done"
   },
   {
    "id": "wh_pride_s3",
@@ -8644,24 +8428,6 @@
    "use": "Felldir the Old's whisper: echo_pride_s3"
   },
   {
-   "id": "wh_pride_s3_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_pride_s3_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_pride_s3_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_pride_s3_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_pride_s3_done"
-  },
-  {
    "id": "wh_pride_s4",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8680,24 +8446,6 @@
    "use": "Felldir the Old's whisper: echo_pride_s4"
   },
   {
-   "id": "wh_pride_s4_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_pride_s4_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_pride_s4_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_pride_s4_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_pride_s4_done"
-  },
-  {
    "id": "wh_pride_s5",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8714,24 +8462,6 @@
    "cat": "ui",
    "loop": false,
    "use": "Felldir the Old's whisper: echo_pride_s5"
-  },
-  {
-   "id": "wh_pride_s5_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_pride_s5_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_pride_s5_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_pride_s5_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_pride_s5_done"
   },
   {
    "id": "wh_stone_final",
@@ -8788,24 +8518,6 @@
    "use": "Felldir the Old's whisper: echo_stone_s1"
   },
   {
-   "id": "wh_stone_s1_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_stone_s1_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_stone_s1_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_stone_s1_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_stone_s1_done"
-  },
-  {
    "id": "wh_stone_s2",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8822,24 +8534,6 @@
    "cat": "ui",
    "loop": false,
    "use": "Felldir the Old's whisper: echo_stone_s2"
-  },
-  {
-   "id": "wh_stone_s2_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_stone_s2_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_stone_s2_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_stone_s2_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_stone_s2_done"
   },
   {
    "id": "wh_stone_s3",
@@ -8860,24 +8554,6 @@
    "use": "Felldir the Old's whisper: echo_stone_s3"
   },
   {
-   "id": "wh_stone_s3_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_stone_s3_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_stone_s3_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_stone_s3_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_stone_s3_done"
-  },
-  {
    "id": "wh_stone_s4",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8896,24 +8572,6 @@
    "use": "Felldir the Old's whisper: echo_stone_s4"
   },
   {
-   "id": "wh_stone_s4_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_stone_s4_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_stone_s4_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_stone_s4_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_stone_s4_done"
-  },
-  {
    "id": "wh_stone_s5",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -8930,24 +8588,6 @@
    "cat": "ui",
    "loop": false,
    "use": "Felldir the Old's whisper: echo_stone_s5"
-  },
-  {
-   "id": "wh_stone_s5_done",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_wh_stone_s5_done",
-   "file": "fx\\CurseOfAlduin\\whisper\\echo_stone_s5_done.wav",
-   "space": "2d",
-   "verify": [],
-   "files": [
-    "fx\\CurseOfAlduin\\whisper\\echo_stone_s5_done.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "cat": "ui",
-   "loop": false,
-   "use": "Felldir the Old's whisper: echo_stone_s5_done"
   },
   {
    "id": "wh_voice_2",
