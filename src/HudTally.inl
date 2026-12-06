@@ -841,6 +841,17 @@ bool AltarIcon(ImDrawList* dl, int a_idx, ImVec2 c, float r, ImU32 col)
 	dl->AddImage(tex, { c.x - r, c.y - r }, { c.x + r, c.y + r }, uv0, uv1, col);
 	return true;
 }
+// (Noah, Dec 6 pick: "painted, like the menu art") one of the painted icons (tools/paintedicons.py: 0 kit, 1 Armory, 2 weapon, 3 spell,
+// 4 conjuring, 5 armour, 6 flask, 7 the Dragon Glider), in its own colours - a_alpha fades it (locked rows)
+bool PaintedIcon(ImDrawList* dl, int a_idx, ImVec2 c, float r, float a_alpha)
+{
+	if (!g_paintedIcons || a_idx < 0 || a_idx > 7) return false;
+	const ImVec2 uv0{ a_idx / 8.0f, 0.0f }, uv1{ (a_idx + 1) / 8.0f, 1.0f };
+	dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_paintedIcons)), { c.x - r, c.y - r }, { c.x + r, c.y + r }, uv0, uv1, IM_COL32(255, 255, 255, static_cast<int>(255 * std::clamp(a_alpha, 0.0f, 1.0f))));
+	return true;
+}
+// the altar glyph KitIcon names, as its painted icon (100: the Dragon Glider)
+int PaintedFor(int a_altar) { return a_altar == 100 ? 7 : a_altar == 7 ? 2 : a_altar == 8 ? 3 : a_altar == 9 ? 4 : a_altar == 10 ? 5 : a_altar == 11 ? 6 : a_altar == 0 ? 0 : a_altar == 1 ? 1 : -1; }
 // a kit or Armory item's glyph by what it is (its name says)
 int KitIcon(const std::string& a_name)
 {
@@ -855,6 +866,7 @@ void TallyTabIcon(ImDrawList* dl, int a_sec, ImVec2 c, float r, ImU32 col)
 {
 	{   // (Noah, Nov 28: "the icons ... need to be enhanced and polished") the carved glyphs, where they are installed
 		const int idx = a_sec == 210 ? 0 : a_sec == 211 ? 1 : a_sec == 212 ? 2 : a_sec == 213 ? 3 : a_sec == 214 ? 4 : a_sec == 217 ? 5 : 6;
+		if ((a_sec == 210 || a_sec == 211) && PaintedIcon(dl, a_sec == 210 ? 0 : 1, c, r * 1.45f, ((col >> IM_COL32_A_SHIFT) & 0xFF) / 255.0f)) return;   // (Dec 6: painted)
 		if (AltarIcon(dl, idx, c, r * 1.25f, col)) return;
 	}
 	const float w = std::max(1.0f, r * 0.16f);
@@ -1057,7 +1069,8 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			// (the item's own glyph in its colour, in a soft ring of it; the old diamond where the glyphs are missing)
 			dl->AddCircleFilled(c, 0.95f * u, Fade(a_dot, 0.16f * bodyA), 24);
 			dl->AddCircle(c, 0.95f * u, Fade(a_dot, 0.45f * bodyA), 24, 0.06f * u);
-			if (a_icon < 0 || !AltarIcon(dl, a_icon, c, 0.72f * u, Fade(a_dot, bodyA * (a_lock ? 0.5f : 1.0f)))) {
+			if (PaintedFor(a_icon) >= 0 && PaintedIcon(dl, PaintedFor(a_icon), c, 0.92f * u, bodyA * (a_lock ? 0.5f : 1.0f))) {
+			} else if (a_icon < 0 || a_icon == 100 || !AltarIcon(dl, a_icon, c, 0.72f * u, Fade(a_dot, bodyA * (a_lock ? 0.5f : 1.0f)))) {
 				const float r = 0.45f * u;
 				dl->AddQuadFilled({ c.x, c.y - r }, { c.x + r, c.y }, { c.x, c.y + r }, { c.x - r, c.y }, Fade(a_dot, bodyA));
 			}
@@ -1109,7 +1122,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			const std::string nm = s.bondLocked ? std::string("Dragon Glider - locked") : maxed ? std::string("Dragon Bond: every bond made") : "Dragon Bond " + std::string(have == 0 ? "I" : have == 1 ? "II" : "III") + ": " + kBond[have + 1];
 			const std::string sub = s.bondLocked ? fmt::format("Free Whiterun's Echo Altar to unlock it - bond {} of 3", have) : maxed ? std::string("It is yours to the end") : fmt::format("Bond {} of 3", have);
 			const bool can = !maxed && !s.bondLocked && s.points >= Movement::kBondCost[std::min(have, 2)];
-			line(5, lx0, lx1, IM_COL32(120, 190, 255, 255), nm, sub, maxed || s.bondLocked ? std::string() : Num(Movement::kBondCost[have]), can ? kTGold : IM_COL32(200, 90, 70, 255), have, s.bondLocked);
+			line(5, lx0, lx1, IM_COL32(120, 190, 255, 255), nm, sub, maxed || s.bondLocked ? std::string() : Num(Movement::kBondCost[have]), can ? kTGold : IM_COL32(200, 90, 70, 255), have, s.bondLocked, 100);
 		}
 		if (cls >= 0) {   // your brews, as their icons
 			float bx = lx0;

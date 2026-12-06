@@ -51,6 +51,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_menuBg = nullptr;   // the main menu's backdrop (tools/cover.py, MENU=1)
 		ID3D11ShaderResourceView* g_menuFog = nullptr;  // a tileable fog layer that drifts over it
 		ID3D11ShaderResourceView* g_mapIcons = nullptr;  // the world map's marker icons, an 8x8 atlas (tools/mapicons.py)
+		ID3D11ShaderResourceView* g_paintedIcons = nullptr;   // (Noah, Dec 6 pick: painted kit, Armory and Dragon Glider icons - tools/paintedicons.py, 8 x 1)
 		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
 		ID3D11ShaderResourceView* g_tallyTex = nullptr;   // (Noah, Nov 28: the tallies as carved runes) 4 groove strokes (tools/tallytex.py)
 		ID3D11ShaderResourceView* g_essence = nullptr;  // the Cursed Essence emblem: 8x6 flipbook (tools/essence.py)
@@ -3984,7 +3985,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float  r = 17.0f * k;
 				const ImU32  col = c.freed ? kFreedC : kCursedC;
 				for (int i = 4; i >= 1; --i) a_dl->AddCircleFilled(at, r * (1.0f + 0.32f * i), Fade(col, (c.freed ? 0.09f : 0.06f) * pulse), 32);
-				a_dl->AddCircleFilled(at, r * 1.05f, IM_COL32(40, 26, 6, 200), 32);
+				// (Noah, Dec 6: "one fast-travel icon, red while cursed and gold when freed, not a second icon over it") ours drawn
+				// wholly over Skyrim's own Echo Altar icon (which stays under it to be clicked for fast travel): an opaque disc a little
+				// wider than Skyrim's icon, so only one icon is ever seen
+				a_dl->AddCircleFilled(at, r * 1.08f, IM_COL32(34, 22, 8, 255), 40);
 				a_dl->AddCircle(at, r * 1.12f, Fade(col, 0.9f * pulse), 32, 1.8f * k);
 				if (g_mapIcons) {
 					constexpr int kShrine = 34;  // (RE::MARKER_TYPE::kShrine: the Echo Altars' icon)
@@ -6290,6 +6294,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\essence.png", nullptr, &g_essence);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\tally.png", nullptr, &g_tallyTex);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\altaricons.png", nullptr, &g_altarIcons);
+			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\paintedicons.png", nullptr, &g_paintedIcons);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\bloodmoon.png", nullptr, &g_moon);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\divider.png", nullptr, &g_divider);
 			g_init = true;

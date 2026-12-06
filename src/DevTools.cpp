@@ -883,6 +883,14 @@ namespace coa
 				const RE::NiPoint3 at = player->GetPosition() + RE::NiPoint3{ std::sin(yaw) * ahead, std::cos(yaw) * ahead, 0.0f };
 				const bool ok = Gun::BakedAt(name, at, k > 0.0f ? k : Gun::kBakedScale);
 				logger::info("dev: baked {} x{:.2f} at ({:.0f},{:.0f},{:.0f}) - {}", name, k, at.x, at.y, at.z, ok ? "queued" : "unknown");
+			} else if (cmd == "slay" && player) {  // slay [n]: the n nearest of the dead struck down (crash stress tests: deaths, corpses, the purge)
+				int n = 5;
+				in >> n;
+				int done = 0;
+				for (auto* f : Gun::FoesNearest(player->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 6000.0f, std::clamp(n, 1, 40))) {
+					if (f && !f->IsDead()) Gun::HurtOne(f, 3.0f), ++done;
+				}
+				logger::info("dev: slay {} of the dead", done);
 			} else if (cmd == "face" && player) {  // face: turn to the nearest of the dead (play-tests)
 				RE::Actor* best = nullptr;
 				float bd = 1e9f;
