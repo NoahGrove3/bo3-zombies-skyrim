@@ -1187,12 +1187,9 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 			if (glow[i] > 0.01f) {
 				const float a = glow[i] * in0 * wordsA * (question ? 0.35f : 1.0f);
 				const float cx = W * 0.5f, cy = y + (1.0f - ease) * 0.6f * u + fs * 0.5f, half = tw * 0.5f + 4.5f * u;
-				for (int L = 0; L < 4; ++L) {   // (four layers, each a little shorter and stronger: the soft top and bottom)
-					const float hh = rowH * (0.62f - 0.11f * static_cast<float>(L)) * 0.5f;
-					const ImU32 blk = IM_COL32(0, 0, 0, static_cast<int>(62.0f * a)), none = IM_COL32(0, 0, 0, 0);
-					fg->AddRectFilledMultiColor({ cx - half, cy - hh }, { cx, cy + hh }, none, blk, blk, none);
-					fg->AddRectFilledMultiColor({ cx, cy - hh }, { cx + half, cy + hh }, blk, none, none, blk);
-				}
+				// (Dec 6: "it looks like a bunch of lines" - the four stacked layers' edges showed) one smooth gradient instead
+				const float hh = rowH * 0.12f;
+				TSoftBox(fg, { cx - half + 3.5f * u, cy - hh }, { cx + half - 3.5f * u, cy + hh }, 4.5f * u, rowH * 0.24f, hh, IM_COL32(0, 0, 0, 175), a);
 			}
 			TTextC(fg, HF(), fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, r.text, track, glow[i] > 0.02f ? IM_COL32(232, 90, 40, static_cast<int>(170 * glow[i] * br * in0 * wordsA)) : 0, 0.07f * fs * glow[i]);
 		}

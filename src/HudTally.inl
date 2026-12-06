@@ -125,18 +125,53 @@ struct BoxFade
 	}
 };
 // a smoked shadow fading out on every side behind a block of words (no box)
+// (Noah, Dec 6: "can you make the text background a smooth black gradient? it looks like a bunch of lines") a box of shade with
+// no steps in it: full inside a..b, then thinning on a smooth curve to nothing fx out to the sides and fy above and below - one mesh,
+// its colour carried smoothly between thin rings (the old way stacked faint boxes, and each box's edge showed as a line)
+void TSoftBox(ImDrawList* dl, ImVec2 a, ImVec2 b, float fx, float fy, float r, ImU32 col, float a_alpha)
+{
+	constexpr int kRings = 16, kCorner = 12, M = 4 * kCorner;
+	if (a_alpha <= 0.004f || b.x <= a.x || b.y <= a.y) return;
+	const ImVec2 uv = ImGui::GetFontTexUvWhitePixel();
+	const float  A = static_cast<float>((col >> IM_COL32_A_SHIFT) & 0xFF) * std::clamp(a_alpha, 0.0f, 1.0f);
+	const ImU32  rgb = col & ~IM_COL32_A_MASK;
+	r = std::clamp(r, 0.0f, std::min(b.x - a.x, b.y - a.y) * 0.5f);
+	const ImVec2 ctr[4] = { { b.x - r, a.y + r }, { b.x - r, b.y - r }, { a.x + r, b.y - r }, { a.x + r, a.y + r } };
+	const int    vc = 1 + (kRings + 1) * M, ic = 3 * M + 6 * M * kRings;
+	dl->PrimReserve(ic, vc);
+	const auto base = static_cast<ImDrawIdx>(dl->_VtxCurrentIdx);
+	auto put = [&](ImVec2 p, float al) {
+		dl->_VtxWritePtr->pos = p, dl->_VtxWritePtr->uv = uv;
+		dl->_VtxWritePtr->col = rgb | (static_cast<ImU32>(std::clamp(al, 0.0f, 255.0f) + 0.5f) << IM_COL32_A_SHIFT);
+		++dl->_VtxWritePtr;
+	};
+	put({ (a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f }, A);
+	for (int k = 0; k <= kRings; ++k) {
+		const float t = static_cast<float>(k) / kRings, sm = t * t * (3.0f - 2.0f * t);
+		const float ex = fx * t, ey = fy * t;
+		for (int j = 0; j < M; ++j) {
+			const int   c = j / kCorner;
+			const float th = (static_cast<float>(c) - 1.0f + static_cast<float>(j % kCorner) / (kCorner - 1)) * 1.5707963f;
+			put({ ctr[c].x + (r + ex) * std::cos(th), ctr[c].y + (r + ey) * std::sin(th) }, A * (1.0f - sm));
+		}
+	}
+	auto idx = [&](int v) { *dl->_IdxWritePtr++ = static_cast<ImDrawIdx>(base + v); };
+	for (int j = 0; j < M; ++j) idx(0), idx(1 + j), idx(1 + (j + 1) % M);
+	for (int k = 0; k < kRings; ++k) {
+		for (int j = 0; j < M; ++j) {
+			const int i0 = 1 + k * M + j, i1 = 1 + k * M + (j + 1) % M, o0 = i0 + M, o1 = i1 + M;
+			idx(i0), idx(o0), idx(o1), idx(i0), idx(o1), idx(i1);
+		}
+	}
+	dl->_VtxCurrentIdx += vc;
+}
 void TShade(ImDrawList* dl, ImVec2 a, ImVec2 b, float a_pad, float a_alpha)
 {
 	// (Noah, Nov 28: "I noticed these black background boxes on the pop ups and I also see this behind the quest UI") no box: a soft
-	// dark haze that thins out past its edges, round at the corners - many faint rounded layers, each a little larger
-	constexpr int kLayers = 16;
-	const int per = std::max(1, static_cast<int>(std::lround(15.0f * a_alpha)));
-	for (int i = 0; i < kLayers; ++i) {
-		const float t = static_cast<float>(i) / static_cast<float>(kLayers - 1);   // 0 the outermost .. 1 the innermost
-		const float e = a_pad * (1.0f - t) - a_pad * 0.35f * t;
-		if (b.x - a.x + 2 * e <= 1.0f || b.y - a.y + 2 * e <= 1.0f) continue;
-		dl->AddRectFilled({ a.x - e, a.y - e }, { b.x + e, b.y + e }, IM_COL32(8, 5, 3, per), a_pad * 0.6f + std::max(0.0f, e));
-	}
+	// dark haze that thins out past its edges, round at the corners (Dec 6: one smooth gradient, TSoftBox)
+	const float in = a_pad * 0.35f;
+	if (b.x - a.x <= 2 * in || b.y - a.y <= 2 * in) return;
+	TSoftBox(dl, { a.x + in, a.y + in }, { b.x - in, b.y - in }, a_pad * 1.35f, a_pad * 1.35f, a_pad * 0.6f, IM_COL32(8, 5, 3, 170), a_alpha);
 }
 // a thin bar: a dark trough and its fill
 void TBar(ImDrawList* dl, ImVec2 a, float w, float h, float v, ImU32 fill, ImU32 trough = IM_COL32(255, 255, 255, 41), bool a_glow = false)
