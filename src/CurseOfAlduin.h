@@ -174,6 +174,7 @@ namespace coa
 
 	namespace Director
 	{
+		void PurgeLater(RE::Actor* a_a);   // (Dec 6, the crashes) an actor put away now, deleted only once nothing of the game holds it
 		void LearnDance(bool a_announce);  // Tiny Terrors taught (Solitude freed, or the test kit)
 		bool  TinyStruck(RE::Actor* a_target, RE::Actor* a_by);  // (Tiny Terrors) a shrunk one struck by your side: dead in one blow (true: it was)
 		float TinyHitMult(RE::Actor* a_actor);  // (Tiny Terrors) a shrunk one's blow: a sixth; anyone else's: 1

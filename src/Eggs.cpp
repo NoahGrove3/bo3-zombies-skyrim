@@ -291,10 +291,7 @@ namespace coa::Eggs
 		}
 		void Gone(RE::ActorHandle& h)
 		{
-			if (auto a = h.get()) {
-				a->Disable();
-				a->SetDelete(true);
-			}
+			if (auto a = h.get()) Director::PurgeLater(a.get());   // (Dec 6, the crashes: deleted only once the game has let it go)
 			h = {};
 		}
 		void Heal(RE::Actor* a, float a_frac)

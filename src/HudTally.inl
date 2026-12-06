@@ -290,7 +290,9 @@ float TallyNight(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_flash
 	const float wTally = s.round >= 1 && s.round <= 10 ? std::min(TallyWidth(s.round, th), 22.0f * u) : TMeasure(HFB(), th * 1.05f, std::to_string(s.round)).x;
 	const float w = std::max({ wTally, TMeasure(HF(), 0.62f * u, lab, 0.45f).x, TMeasure(HF(), 0.72f * u, sub, 0.14f).x }) + 1.0f * u;
 	const float foot = p.y + 0.62f * u + 0.25f * u + th + (sub.empty() ? 0.0f : 0.25f * u + 0.9f * u) + (ev ? 0.9f * u : 0.0f) + (theme ? 0.9f * u : 0.0f);
-	dl->AddRectFilledMultiColor({ 0, 0 }, { p.x + w + 4 * u, foot + 1.2f * u }, IM_COL32(0, 0, 0, static_cast<int>(70 * shade)), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, static_cast<int>(40 * shade)));
+	// (Noah, Dec 6: "there's a black box behind the Nights Arrived. Can you fix that?" - a shade with hard right and bottom edges) a soft
+	// shade fading out on every side
+	TSoftBox(dl, { p.x, p.y + 0.2f * u }, { p.x + w * 0.85f, foot - 0.4f * u }, 2.8f * u, 1.8f * u, 1.0f * u, IM_COL32(0, 0, 0, 95), shade);
 	TText(dl, HF(), 0.62f * u, { p.x, y }, kTLab, lab, 0.45f);
 	y += 0.62f * u + 0.25f * u;
 	const float fl = std::clamp(a_flash, 0.0f, 1.0f);

@@ -1912,9 +1912,7 @@ namespace coa::Classes
 			a->StopCombat();
 			Gun::FxBlast("dark", a->GetPosition() + RE::NiPoint3{ 0, 0, 50.0f });
 			Console(a, "SetPlayerTeammate 0");
-			a->Disable();
-			const RE::ObjectRefHandle h = a->GetHandle();
-			Tasks::Later(1.5f, [h] { if (auto r = h.get()) r->SetDelete(true); });
+			Director::PurgeLater(a);   // (Dec 6, the crashes: deleted only once the game has let it go)
 		}
 		RE::Actor* RaiseAlly(RE::PlayerCharacter* p, RE::TESNPC* a_base, const RE::NiPoint3& a_at, float a_seconds, float a_health, int a_cap)
 		{

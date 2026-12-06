@@ -199,12 +199,34 @@ namespace coa::InputSwitch
 			}
 			if (kbm) PadWakes();
 		}
+		// (Noah, Dec 6: "the only thing that worked on keyboard and mouse is the TK dodge" - his log: the switch to the keyboard happened,
+		// yet the game moved on none of the keys; TK Dodge, reading the keys itself, still did) Skyrim's own "ignore the keyboard and
+		// mouse" switch (ControlMap, set when a controller is in use) is turned off whenever the keyboard and mouse are ours
+		if (auto* cm = RE::ControlMap::GetSingleton()) {
+			static bool told = false;
+			if (g_kbm.load() && cm->GetRuntimeData().ignoreKeyboardMouse) {
+				cm->GetRuntimeData().ignoreKeyboardMouse = false;
+				if (!told) told = true, logger::info("input: Skyrim was ignoring the keyboard and mouse - turned back on");
+			}
+		}
 		// (Noah, Nov 28: Skyrim's "This save relies on Creations... Activate now?" box over the main menu took no clicks) a menu
 		// opened after the last switch came up on whichever platform Skyrim thought it was: each newly opened menu is told too
+		// (Dec 6, his log: "the main menu told it's on keyboard and mouse" every frame for seconds while the Creations page was up - the
+		// cursor's own menu, shown here, came and went and counted as a menu opening each time) only a real menu opening or closing counts,
+		// by its name, the cursor's menu aside
 		if (auto* ui = RE::UI::GetSingleton()) {
-			static std::size_t lastOpen = 0;
-			const std::size_t  open = ui->menuStack.size();
-			if (open != lastOpen) lastOpen = open, g_changed = true, g_menuMoved = std::chrono::steady_clock::now();
+			static std::string lastOpen;
+			std::string        open;
+			for (auto& m : ui->menuStack) {
+				if (!m) continue;
+				for (auto& [name, entry] : ui->menuMap) {
+					if (entry.menu.get() == m.get()) {
+						if (name != RE::CursorMenu::MENU_NAME) open += name.c_str(), open += '|';
+						break;
+					}
+				}
+			}
+			if (open != lastOpen) lastOpen = std::move(open), g_changed = true, g_menuMoved = std::chrono::steady_clock::now();
 		}
 		if (!g_changed.exchange(false)) return;
 		SKSE::GetTaskInterface()->AddUITask([] {
@@ -245,7 +267,7 @@ namespace coa::InputSwitch
 				}
 			}
 			// the cursor itself: Skyrim's own cursor menu, shown for the mouse, put away for the controller
-			if (auto* q = RE::UIMessageQueue::GetSingleton(); q && cursor) {
+			if (auto* q = RE::UIMessageQueue::GetSingleton(); q && cursor && ui->IsMenuOpen(RE::CursorMenu::MENU_NAME) != g_kbm.load()) {
 				q->AddMessage(RE::CursorMenu::MENU_NAME, g_kbm.load() ? RE::UI_MESSAGE_TYPE::kShow : RE::UI_MESSAGE_TYPE::kHide, nullptr);
 			}
 		});

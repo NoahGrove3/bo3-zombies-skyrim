@@ -2639,6 +2639,7 @@ namespace coa
 		// fighting mid-frame can crash the game).
 		std::vector<std::pair<RE::ActorHandle, float>> g_purge;
 		std::vector<std::pair<RE::ActorHandle, float>> g_fading;  // the fallen: seconds until the body crumbles
+		void PurgeQueue(RE::Actor* a) { if (a) g_purge.push_back({ a->GetHandle(), 2.0f }); }
 		void Vanish(RE::Actor* a)
 		{
 			std::erase_if(g_risers, [&](const Riser& r) { return r.h.get().get() == a; });  // (no longer rising: nothing more is done to it)
@@ -2674,19 +2675,37 @@ namespace coa
 					if (h.get().get() == a_a) return true;
 			return false;
 		}
+		// (Noah, Dec 6: "the crashes are a big issue they happen everytime I play" - his crash logs, Dec 4 19:45, Dec 5 01:35, Dec 6 14:01:
+		// a movement worker read a body already deleted ("Deranged Zombie", "Hunger", form 0, kDeleted); and Dec 4-5 three more in the
+		// combat AI over the dead) a body was deleted after half a minute even if the game still had it moving or in a fight. Now it is
+		// only let go once nothing of the game holds it - off every process list, its 3D gone, no movement controller, no combat
+		// controller - however long that takes; one that never comes free stays put away (disabled), never deleted under the game
+		bool SafeToDelete(RE::Actor* a_a)
+		{
+			if (StillProcessed(a_a)) return false;
+			const auto& rd = a_a->GetActorRuntimeData();
+			return !rd.movementController && !rd.combatController;
+		}
 		void TickPurge(float a_delta)
 		{
 			for (auto& [h, t] : g_purge) {
+				if (t <= -1.0e8f) continue;
 				if ((t -= a_delta) > 0) continue;
 				auto a = h.get();
-				if (a && t > -30.0f && StillProcessed(a.get())) continue;   // (not yet: t runs on below zero while it waits)
+				if (a && !SafeToDelete(a.get())) {
+					if (t < -600.0f) {   // (ten minutes and still held: left disabled, never deleted)
+						if (static int told = 0; told++ < 8) logger::info("purge: {:08X} still held by the game after ten minutes - left put away, not deleted", a->GetFormID());
+						t = -1.0e9f;
+					}
+					continue;
+				}
 				if (a) {
 					if (static int told = 0; t < -0.5f && told++ < 8) logger::info("purge: {:08X} let go after waiting {:.1f} s for the game to drop it", a->GetFormID(), -t);
 					a->SetDelete(true);
 				}
-				t = -100.0f;
+				t = -1.0e9f;
 			}
-			std::erase_if(g_purge, [](const auto& e) { return e.second <= -100.0f; });
+			std::erase_if(g_purge, [](const auto& e) { return e.second <= -1.0e8f; });
 		}
 
 		// (Noah: "smoother round flow") the wave's last kill: the world slows to a third for half a second, then back
@@ -4111,6 +4130,13 @@ namespace coa
 
 	namespace Director
 	{
+		void PurgeLater(RE::Actor* a_a)
+		{
+			if (!a_a) return;
+			a_a->StopCombat();
+			a_a->Disable();
+			PurgeQueue(a_a);
+		}
 		// A vanilla spell (sheet: spells) flung from the player at a target: the visible half of a perk.
 		void CastFx(int a_spell, RE::Actor* a_target)
 		{
