@@ -6960,6 +6960,14 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			return true;
 		}
 
+		// (Dec 6, the crash on loading a save: the HUD's Flash movie written to 40 ms after the world came up, while the loading screen
+		// was still over it and the HUD being set up again - Scaleform fell over) Skyrim's HUD movie, only when it is safe to touch: no
+		// loading screen up, and two seconds past a load
+		RE::GPtr<RE::IMenu> SafeHud(RE::UI* a_ui)
+		{
+			if (!a_ui || a_ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME) || Save::SinceWorldReady() < 2.0f) return nullptr;
+			return a_ui->GetMenu(RE::HUDMenu::MENU_NAME);
+		}
 		void Frame(IDXGISwapChain* a_swap)
 		{
 			const auto  now = std::chrono::steady_clock::now();
@@ -7300,9 +7308,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			const bool keepUi = s.perkMenu || s.hallMenu || Classes::Open() || Intro::SetupOpen() || Director::RestOpen();
 			if (static bool was = false; was != DevTools::HudOff()) {
 				was = DevTools::HudOff();
-				if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) hud->uiMovie->SetVisible(!was);
+				if (auto hud = SafeHud(uiM); hud && hud->uiMovie) hud->uiMovie->SetVisible(!was);
 			} else if (was) {   // (Skyrim shows its HUD again on a load or a menu closing: kept hidden)
-				if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie && hud->uiMovie->GetVisible()) hud->uiMovie->SetVisible(false);
+				if (auto hud = SafeHud(uiM); hud && hud->uiMovie && hud->uiMovie->GetVisible()) hud->uiMovie->SetVisible(false);
 			}
 			// (Noah, Dec 2: "it still looks like my UI is fighting Skyrim's UI ... sometimes the Skyrim UI takes over" - his clips: Skyrim's
 			// inventory and magic lists on a controller, ours only once the mouse moved) the Inventory and Magic are ours; on a controller
@@ -7448,7 +7456,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				}
 				const bool hideRoll = s.orbAim || s.ownAim || s.lootOn || onNothing;
 				if (static int lastAim = -1; true) {  // (every frame: Skyrim keeps fading its own back in)
-					if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {
+					if (auto hud = SafeHud(uiM); hud && hud->uiMovie) {
 						lastAim = hideRoll ? 1 : 0;
 						// its words come back when it is Skyrim's turn; its button glyph and the grey line under it never do
 						// (Noah: left behind on the screen after looking away from a foe, they were all that showed)
@@ -7468,7 +7476,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// (Noah: "remove the shout meter from Edge's UI on the bottom left") every frame (the HUD's own script shows its
 				// parts again): the shout meter's bar, its alternate bar and both warnings - the compass they share a holder
 				// with stays
-				if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {
+				if (auto hud = SafeHud(uiM); hud && hud->uiMovie) {
 					for (const char* v : { "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutMeterInstance", "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutMeterBarAlt",
 						     "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutWarningInstance", "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutWarningInstanceAlt",
 						     "_root.HUDMovieBaseInstance.ShoutMeter_mc", "_root.HUDMovieBaseInstance.ShoutMeterAlt_mc" }) {
@@ -7486,7 +7494,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				}
 				// Skyrim's enemy bar under the compass gives way to ours over each foe
 				if (static int vb = 0; vb++ % 15 == 0) {
-					if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {
+					if (auto hud = SafeHud(uiM); hud && hud->uiMovie) {
 						if (!Hud::kEdgeHud) hud->uiMovie->SetVariable("_root.HUDMovieBaseInstance.EnemyHealth_mc._visible", RE::GFxValue(false));
 						// (Nov 28: Edge UI out - Skyrim's own HUD under ours again) its health, magicka and stamina bars give way to our plate, its
 						// enemy bar to TrueHUD's over each foe
@@ -7529,7 +7537,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// marker, Edge UI's look, over the quest's target - here Before the Storm's Jarl in Whiterun, shown once Riverwood's
 			// part was done) the floating markers hidden every frame; the compass still shows where a quest points
 			if (InGame()) {
-				if (auto hud = uiM ? uiM->GetMenu(RE::HUDMenu::MENU_NAME) : nullptr; hud && hud->uiMovie) {
+				if (auto hud = SafeHud(uiM); hud && hud->uiMovie) {
 					for (const char* v : { "_root.HUDMovieBaseInstance.FloatingQuestMarkerInstance", "_root.HUDMovieBaseInstance.FloatingQuestMarker_mc",
 						     "_root.HUDMovieBaseInstance.Health", "_root.HUDMovieBaseInstance.Magica", "_root.HUDMovieBaseInstance.Stamina", "_root.HUDMovieBaseInstance.EnemyHealth_mc" }) {
 						hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(0.0));
