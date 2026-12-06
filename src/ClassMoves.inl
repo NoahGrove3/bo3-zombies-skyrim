@@ -162,7 +162,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		const float r = 150.0f * AscSize(AscOf(a_w));
 		Gun::Lob("CurseOfAlduin\\fx\\shadowfireball.nif", from, dir * 1500.0f, 1.0f * (1.0f + 0.08f * static_cast<float>(t)), [share, r, t](const RE::NiPoint3& hit) {
 			Gun::ElemBurst(6, hit, 0.9f, 0.0f, 0.6f);   // (void: violet)
-			Gun::QueueFx("CurseOfAlduin\\fx\\shadowfireball.nif", hit, 2.2f, 0.0f, 0.45f, false);
+			Gun::QueueFx("CurseOfAlduin\\fx\\shadowfireball.nif", hit, 1.5f, 0.0f, 0.45f, false);
 			Gun::BlastSound("fireball", hit, 0.8f);
 			Gun::AreaHurt(hit, r, share, "");
 			for (auto* f : NearFoes(hit, r, 10)) {

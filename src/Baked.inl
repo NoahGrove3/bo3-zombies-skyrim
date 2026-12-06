@@ -67,7 +67,16 @@ void MvImpact(std::string_view a_el, const RE::NiPoint3& a_c, float a_m)
 void MvPillar(std::string_view a_el, const RE::NiPoint3& a_at, float a_m)
 {
 	const float yaw = std::uniform_real_distribution<float>(0.0f, 6.2832f)(g_rng);
-	GrowEx(MvModel("pillar", a_el), a_at, yaw, 0.55f * a_m, 1.0f * a_m, 0.3f, 2.4f, 1.6f, true);
+	// (Dec 6, one element style; seen in the game: the Summoner's Pillar of Dawn burned the whole screen white) shadowfire stands as the
+	// Shadowflame Scythe's own columns of violet fire - three of them; the other elements' pillars a third narrower
+	if (a_el == "shadowfire") {
+		for (int i = 0; i < 3; ++i) {
+			const float an = yaw + 2.094f * static_cast<float>(i);
+			QueueFx("CurseOfAlduin\\fx\\shadowpillar.nif", a_at + RE::NiPoint3{ std::cos(an) * 28.0f * a_m, std::sin(an) * 28.0f * a_m, 0.0f }, 1.1f * a_m, 0.05f * static_cast<float>(i), 2.4f, true);
+		}
+		return;
+	}
+	GrowEx(MvModel("pillar", a_el), a_at, yaw, 0.4f * a_m, 0.7f * a_m, 0.3f, 2.4f, 1.6f, true);
 	if (a_el == "shock") for (int i = 0; i < 3; ++i) LightningArc(a_at + RE::NiPoint3{ 0, 0, 1400.0f * a_m }, a_at + RE::NiPoint3{ 0, 0, 10.0f }, 0.15f + 0.35f * static_cast<float>(i));
 }
 void MvNova(std::string_view a_el, const RE::NiPoint3& a_at, float a_m)

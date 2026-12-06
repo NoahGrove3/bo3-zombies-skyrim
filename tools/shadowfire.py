@@ -36,6 +36,7 @@ def write(L, name):
     if r.returncode: raise SystemExit('fxwrite failed')
 
 
+# (Dec 6, seen in the game: many additive flame cards over one another burned the screen white - each a little under half as bright)
 def fireball():
     random.seed(31)
     L = []
@@ -46,20 +47,20 @@ def fireball():
     for i in range(9):
         a = 2 * math.pi * i / 9
         r = random.uniform(2, 7)
-        card(L, f'f{i}', FX + 'alch_fire.dds', random.choice(VIOLET), 1.35, random.uniform(16, 21), -16, 26,
+        card(L, f'f{i}', FX + 'alch_fire.dds', random.choice(VIOLET), 0.7, random.uniform(16, 21), -16, 26,
              (r * math.cos(a), random.uniform(-4, 4), r * math.sin(a)), (16, 8), random.uniform(54, 66), random.uniform(0, 2.1))
     # the tongues streaming back behind it (the ball flies along +Y: the tail toward -Y), thinning
     for i in range(7):
         y = -10 - 11 * i
         w = 15 - 1.6 * i
-        card(L, f't{i}', FX + 'alch_fire.dds', random.choice(VIOLET), 1.1 - 0.1 * i, w, -w * 0.9, w * 1.4,
+        card(L, f't{i}', FX + 'alch_fire.dds', random.choice(VIOLET), 0.6 - 0.05 * i, w, -w * 0.9, w * 1.4,
              (random.uniform(-3, 3), y, random.uniform(-3, 3)), (16, 8), random.uniform(54, 66), random.uniform(0, 2.1))
     # its white-violet heart and the glow round it
-    card(L, 'core', FX + 'glow_disc.dds', '0.85,0.6,1', 2.2, 18, -18, 18, (0, 4, 0))
-    card(L, 'halo', FX + 'glow_disc.dds', '0.45,0.12,0.8', 1.3, 46, -46, 46, (0, 0, 0))
+    card(L, 'core', FX + 'glow_disc.dds', '0.85,0.6,1', 1.0, 18, -18, 18, (0, 4, 0))
+    card(L, 'halo', FX + 'glow_disc.dds', '0.45,0.12,0.8', 0.5, 46, -46, 46, (0, 0, 0))
     # embers shed off the tail
     for i in range(4):
-        card(L, f'e{i}', FX + 'motes_rise.dds', '0.75,0.4,1', 1.5, 14, -6, 40, (random.uniform(-6, 6), -30 - 18 * i, 0), (16, 16), random.uniform(54, 66), i * 0.5)
+        card(L, f'e{i}', FX + 'motes_rise.dds', '0.75,0.4,1', 0.9, 14, -6, 40, (random.uniform(-6, 6), -30 - 18 * i, 0), (16, 16), random.uniform(54, 66), i * 0.5)
     write(L, 'shadowfireball.nif')
     card = plain
 
@@ -72,13 +73,13 @@ def pillar():
         for i in range(n):
             a = 2 * math.pi * (i + random.uniform(-0.2, 0.2)) / n + ring * 0.45
             r = R * random.uniform(0.85, 1.1)
-            card(L, f'f{k}', FX + 'pillar_flame_violet.dds', random.choice(VIOLET), 1.3, w * random.uniform(0.9, 1.15), -w * 0.1, w * 3.6,
+            card(L, f'f{k}', FX + 'pillar_flame_violet.dds', random.choice(VIOLET), 0.55, w * random.uniform(0.9, 1.15), -w * 0.1, w * 3.6,
                  (r * math.cos(a), r * math.sin(a), z0 + random.uniform(-6, 6)), (16, 8), random.uniform(52, 64), random.uniform(0, 2.1))
             k += 1
     for i in range(6):   # embers lifting off it
         a = 2 * math.pi * i / 6
-        card(L, f'e{i}', FX + 'motes_rise.dds', '0.7,0.35,1', 1.6, 30, 0, 200, (36 * math.cos(a), 36 * math.sin(a), 40 + 50 * (i % 3)), (16, 16), random.uniform(54, 66), i * 0.6)
-    card(L, 'foot', FX + 'glow_disc.dds', '0.35,0.08,0.6', 1.2, 150, -60, 120, (0, 0, 20))
+        card(L, f'e{i}', FX + 'motes_rise.dds', '0.7,0.35,1', 0.9, 30, 0, 200, (36 * math.cos(a), 36 * math.sin(a), 40 + 50 * (i % 3)), (16, 16), random.uniform(54, 66), i * 0.6)
+    card(L, 'foot', FX + 'glow_disc.dds', '0.35,0.08,0.6', 0.5, 150, -60, 120, (0, 0, 20))
     write(L, 'shadowpillar.nif')
 
 
