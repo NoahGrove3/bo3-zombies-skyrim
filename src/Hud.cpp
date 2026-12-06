@@ -7615,8 +7615,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// (Noah, Dec 6: "the cursor disappears on the Tab menu's entries") why it is or isn't drawn, once each time a menu set changes
 			{
 				static std::string lastWhy;
-				const std::string why = fmt::format("cursorUp {} main {} codex {} film {} sk ({:.0f},{:.0f}) skMenu {} padLast {} tween {}", cursorUp, mainMenu, codex, g_filmOn, g_skCursor.x, g_skCursor.y,
-					skCursorMenu, g_padLast, uiM && uiM->IsMenuOpen(RE::TweenMenu::MENU_NAME));
+				const std::string why = fmt::format("cursorUp {} main {} codex {} film {} sk ({:.0f},{:.0f}) skMenu {} padLast {} tween {}", cursorUp, mainMenu, codex, g_filmOn.load(), g_skCursor.x, g_skCursor.y,
+					skCursorMenu, static_cast<bool>(g_padLast), uiM && uiM->IsMenuOpen(RE::TweenMenu::MENU_NAME));
 				if (why != lastWhy && (uiM && uiM->IsMenuOpen(RE::TweenMenu::MENU_NAME))) {
 					static int told = 0;
 					if (told++ < 40) logger::info("cursor: {}", why);
