@@ -3633,10 +3633,22 @@ namespace coa::Classes
 			// of damage being dealt"; the bursts flickered, showed only from some angles and paused every 3 s) his pick as the preview plays
 			// it - the Ring (burst: nova) in the flask's element, baked (tools/fxbake.py) - its ring running out exactly to the edge of what
 			// the flask catches, facing you from every side, once from its start
+			// (Noah, Dec 6: "all the flasks have the same explosion visual. The only thing that changes is the color ... make it more
+			// elemental and hyper-realistic" - his pick: Skyrim's own spell explosions) each element's own: Fireball's blast, the frost
+			// burst, the lightning rune's crackle (with bolts), the poison cloud, the sun's light, the dark - sized to what it catches
 			{
-				static constexpr const char* kBaked[7] = { "flask_fire", "flask_frost", "flask_shock", "flask_poison", "flask_sun", "flask_blood", "flask_sun" };
+				static constexpr const char* kBlast[7] = { "fireball", "frost", "runeshock", "poisongas", "light", "dark", "lightmassive" };
 				(void)a_size, (void)kFlaskBurst;
-				Gun::BakedAt(kBaked[std::clamp(a_el, 0, 6)], a_at, std::max(60.0f, a_radius) / 125.0f);   // (the ring's own reach in the workshop: 125 at 50%)
+				const float sc = std::clamp(std::max(60.0f, a_radius) / 330.0f * 0.62f, 0.3f, 0.7f);
+				Gun::FxBlastSized(kBlast[std::clamp(a_el, 0, 6)], a_at + RE::NiPoint3{ 0, 0, 10.0f }, sc);
+				if (a_el == 2) {   // (lightning: a bolt down onto it and two thrown out along the ground)
+					Gun::LightningArc(a_at + RE::NiPoint3{ 0, 0, 900.0f }, a_at + RE::NiPoint3{ 0, 0, 8.0f }, 0.0f);
+					for (int i = 0; i < 2; ++i) {
+						static std::mt19937 rng{ std::random_device{}() };
+						const float an = std::uniform_real_distribution<float>(0.0f, 6.2832f)(rng), r = std::max(80.0f, a_radius) * 0.8f;
+						Gun::LightningArc(a_at + RE::NiPoint3{ 0, 0, 30.0f }, a_at + RE::NiPoint3{ r * std::cos(an), r * std::sin(an), 5.0f }, 0.05f + 0.1f * i);
+					}
+				}
 			}
 			// (Noah: "each flask to have its own impact sound effect, depending on the element") the bottle breaking and its element
 			// let loose (tools/alchsfx.py hits)
@@ -4319,6 +4331,12 @@ namespace coa::Classes
 		RE::GFxValue text;
 		card->view->CreateString(&text, want.c_str());
 		card->obj.SetMember(field, text);
+		// (Noah, Dec 6: Shadowflame Scythe II's card still said "undefined" - the card drew its text from the other field, empty) both
+		// fields hold it, so whichever the card shows has the words
+		for (const char* f : { "description", "effects" }) {
+			RE::GFxValue v;
+			if (std::strcmp(f, field) != 0 && (!card->obj.GetMember(f, &v) || !v.IsString() || !v.GetString() || !v.GetString()[0] || std::string(v.GetString()) == "undefined")) card->obj.SetMember(f, text);
+		}
 		if (card->obj.HasMember("charge")) card->obj.SetMember("charge", RE::GFxValue(100.0));
 		menu->uiMovie->Invoke("_root.Menu_mc.UpdateItemCardInfo", nullptr, &card->obj, 1);
 		if (static int said = 0; said++ < 12) logger::info("cards: {} - its card laid over ({}, charge full): {}", nm, field, want);

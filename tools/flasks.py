@@ -420,9 +420,12 @@ def fx_cards(el, anchors):
         # fuse") the fire's own living flame on every cork, in the flask's element colour (the Philosopher's keeps its wisp)
         # (Noah, Dec 5: "all of the flasks has the fire element above the bottles cork") only the fire flask's wick burns now; the
         # others are corked and quiet, their light the potion's own
-        if el != 'fire': return cards
-        fxtex = f'CurseOfAlduin\\fx\\alch_{ALCHFX["emberstring"]}.dds'
-        size = 4.4
+        # (Noah, Dec 6: "only the fire flask has the animated cork, or the animated element above the cork" - his pick: "Each flask's
+        # own element") above every cork its own element, alive: the fire's flame, a curl of frost-mist, crackling arcs, sunlight,
+        # green acid wisps, void smoke
+        CORK = {'fire': 'fire', 'frost': 'frost', 'shock': 'shock', 'poison': 'wind', 'sun': 'sun', 'blood': 'void'}
+        fxtex = f'CurseOfAlduin\\fx\\alch_{CORK[el]}.dds'
+        size = 4.4 if el == 'fire' else 3.9
     cards.append(('fizz0', fxtex, '1,1,1' if el == 'fire' else tint, sc, size, fz, True, 0.0))
     cards.append(('fizz1', fxtex, tint, sc * 0.8, size * 1.3, (fz[0], fz[1] + 0.4, fz[2]), True, 1.3))
     return cards

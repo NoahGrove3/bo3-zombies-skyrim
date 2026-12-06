@@ -1996,6 +1996,7 @@ namespace coa
 			}
 			Blast(BlastIndex(a_name), a_at, a_delay, 0.6f);
 		}
+		void FxBlastSized(std::string_view a_name, const RE::NiPoint3& a_at, float a_scale, float a_delay) { Blast(BlastIndex(a_name), a_at, a_delay, a_scale); }
 		FxScope::FxScope(std::string a_owner) : prev(g_fxOwner) { g_fxOwner = std::move(a_owner); }
 		FxScope::~FxScope() { g_fxOwner = prev; }
 		const std::string& FxOwner() { return g_fxOwner; }
@@ -2747,18 +2748,27 @@ namespace coa
 					e.size = 3.6f + rnd() * 3.4f;   // (Dec 5, seen in the game: a touch larger, so they read as embers from a few steps back)
 					e.flick = rnd() * 6.28f;
 				};
+				// (Noah, Dec 6: "when I'm running, the particles look like a wall behind me, and then they disappear and then start from my
+				// character. Don't make the lingering particles ... stay there until I stop. They should just disappear") each ember stays
+				// where it was born in the world, rising - nothing drags it along - and fades out quickly once you've left it a little
+				// behind; running, each lives shorter, so only a short soft trail is ever seen, and new ones keep coming off you
+				const float speed = a_delta > 0.0001f ? moved.Length() / a_delta : 0.0f;
+				const float runK = std::clamp((speed - 60.0f) / 300.0f, 0.0f, 1.0f);
 				for (auto& e : g_orb.em) {
-					if (jump || e.age >= e.life) born(e, jump);
+					if (jump || e.age >= e.life) {
+						born(e, jump);
+						e.life *= 1.0f - 0.55f * runK;
+					}
 					e.age += a_delta;
-					// (a soft hold: 55% of your own step kept, the rest left behind - a trail as you run, never left far behind)
-					e.at += moved * 0.55f + e.vel * a_delta;
+					e.at += e.vel * a_delta;
 					e.vel.z += 6.0f * a_delta;
-					RE::NiPoint3 off = e.at - here;
+					const RE::NiPoint3 off = e.at - here;
 					const float flat = std::hypot(off.x, off.y);
-					if (flat > 150.0f) e.at.x = here.x + off.x / flat * 150.0f, e.at.y = here.y + off.y / flat * 150.0f, off = e.at - here;
+					const float nearK = std::clamp(1.0f - (flat - 55.0f) / 55.0f, 0.0f, 1.0f);   // (left behind past ~55: gone by ~110)
+					if (nearK <= 0.0f) e.age = e.life;   // (reborn on you next frame)
 					if (auto* n = e.node) {
 						const float k = std::clamp(e.age / std::max(0.01f, e.life), 0.0f, 1.0f);
-						const float glow = std::pow(std::sin(RE::NI_PI * k), 0.7f) * (0.8f + 0.2f * std::sin(t * 11.0f + e.flick));
+						const float glow = std::pow(std::sin(RE::NI_PI * k), 0.7f) * (0.8f + 0.2f * std::sin(t * 11.0f + e.flick)) * nearK;
 						n->local.translate = off;
 						n->local.scale = std::max(0.001f, e.size * glow);
 					}
