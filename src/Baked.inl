@@ -40,10 +40,24 @@ void MvArcs(const RE::NiPoint3& a_c, float a_r, int a_n)   // (shock's bolts, as
 		LightningArc(a_c, a_c + d * a_r, 0.03f * static_cast<float>(i));
 	}
 }
+// (Noah, Dec 6: "all the weapons and spells ... the same constant high quality" - his pick, one element style everywhere; seen in the
+// game: our impact's core was a big glossy sphere, the weakest look of all) an element's impact: Skyrim's own spell explosion of that
+// element at its heart (real fire, frost, lightning, the Thu'um's push, poison), our sparks thrown out of it and its smoke after; the
+// sphere only a brief flash, small, for the elements Skyrim has no explosion of its own for (holy, arcane, shadowfire)
+const char* MvSkyBlast(std::string_view a_el)
+{
+	if (a_el == "fire") return "fireball";
+	if (a_el == "frost") return "frost";
+	if (a_el == "shock") return "runeshock";
+	if (a_el == "spirit") return "shoutarea";
+	if (a_el == "acid") return "poisongas";
+	return nullptr;
+}
 void MvImpact(std::string_view a_el, const RE::NiPoint3& a_c, float a_m)
 {
 	const float yaw = std::uniform_real_distribution<float>(0.0f, 6.2832f)(g_rng);
-	GrowEx(MvModel("core", a_el), a_c, yaw, 0.45f * a_m, 1.0f * a_m, 0.12f, 0.7f, 0.16f, false);
+	if (const char* sk = MvSkyBlast(a_el)) FxBlastSized(sk, a_c, std::clamp(0.55f * a_m, 0.25f, 1.2f));
+	else GrowEx(MvModel("core", a_el), a_c, yaw, 0.12f * a_m, 0.32f * a_m, 0.06f, 0.22f, 0.06f, false);   // (a short flash, not a ball)
 	GrowEx(MvModel("sparks", a_el), a_c, yaw, 0.4f * a_m, 4.5f * a_m, 0.5f, 0.75f, 0.22f, false);
 	Tasks::Later(0.08f, [el = std::string(a_el), a_c, yaw, a_m] { GrowEx(MvModel("puff", el), a_c, yaw, 0.6f * a_m, 1.4f * a_m, 1.0f, 1.5f, 0.6f, false); });
 	if (a_el == "shock") MvArcs(a_c, 150.0f * a_m, 3);
@@ -57,7 +71,9 @@ void MvPillar(std::string_view a_el, const RE::NiPoint3& a_at, float a_m)
 void MvNova(std::string_view a_el, const RE::NiPoint3& a_at, float a_m)
 {
 	GrowEx(MvModel("nova", a_el), a_at, 0.0f, 0.3f * a_m, 4.0f * a_m, 0.9f, 1.1f, 0.45f, true);
-	GrowEx(MvModel("core", a_el), a_at + RE::NiPoint3{ 0, 0, 60.0f * a_m }, 0.0f, 0.6f * a_m, 1.3f * a_m, 0.2f, 0.4f, 0.1f, false);
+	// (Dec 6: the glossy sphere at its heart gone - Skyrim's own blast of the element there, or a brief flash)
+	if (const char* sk = MvSkyBlast(a_el)) FxBlastSized(sk, a_at + RE::NiPoint3{ 0, 0, 40.0f * a_m }, std::clamp(0.8f * a_m, 0.3f, 1.5f));
+	else GrowEx(MvModel("core", a_el), a_at + RE::NiPoint3{ 0, 0, 60.0f * a_m }, 0.0f, 0.15f * a_m, 0.45f * a_m, 0.08f, 0.25f, 0.08f, false);
 	if (a_el == "shock") MvArcs(a_at + RE::NiPoint3{ 0, 0, 30.0f }, 380.0f * a_m, 6);
 }
 // (Noah, Dec 5: "The flasks don't make any explosion on impact ... the other flasks do damage with no visual" - in the game the baked
@@ -67,7 +83,7 @@ void MvFlask(std::string_view a_el, const RE::NiPoint3& a_at, float a_r)
 {
 	const float yaw = std::uniform_real_distribution<float>(0.0f, 6.2832f)(g_rng);
 	const float m = std::clamp(a_r / 330.0f, 0.3f, 0.75f);
-	GrowEx(MvModel("core", a_el), a_at + RE::NiPoint3{ 0, 0, 30.0f }, yaw, 0.35f * m, 0.9f * m, 0.1f, 0.55f, 0.15f, false);
+	GrowEx(MvModel("core", a_el), a_at + RE::NiPoint3{ 0, 0, 30.0f }, yaw, 0.12f * m, 0.35f * m, 0.06f, 0.22f, 0.06f, false);   // (Dec 6: a flash, not a ball)
 	GrowEx(MvModel("sparks", a_el), a_at + RE::NiPoint3{ 0, 0, 25.0f }, yaw, 0.3f * m, 3.6f * m, 0.45f, 0.7f, 0.25f, false);
 	const float n = a_r / 100.0f;   // (the nova: 100 across its middle at size 1)
 	GrowEx(MvModel("nova", a_el), a_at, yaw, 0.25f * n, 1.0f * n, 0.35f, 0.8f, 0.4f, true);
