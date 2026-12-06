@@ -1129,7 +1129,7 @@ namespace coa
 			// (Noah: the one upgrade curve) its rung and its Ascends are its upgrades
 			const int   ups = Arcana::Ups(a_index);  // (the altar rework: its tier on the one curve)
 			// (Dec 6, one damage scale: "light 2" on the night its tier opens) a cast takes half of one of the dead then, falling behind gently
-			const float grow = Classes::TierPace(ups) * (0.5f / gen::kShareSpell) * (0.7f + 0.3f * Arcana::Power());
+			const float grow = Classes::TierPace(ups) * (0.6f / gen::kShareSpell) * (0.7f + 0.3f * Arcana::Power());
 			// (Noah's plan, Destruction) dual-casting one element: the same spell in both hands hits a third harder
 			const auto  hands = Arcana::Hands();
 			const float twin = (Classes::Get() == 1 && hands[0] == a_index && hands[1] == a_index ? 1.35f : 1.0f) * (std::chrono::steady_clock::now() < g_splitUntil ? 0.5f : 1.0f);

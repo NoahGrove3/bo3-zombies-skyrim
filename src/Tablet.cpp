@@ -1885,7 +1885,7 @@ namespace coa::Tablet
 		const int kit = std::max(0, Kit::TierOfWeapon(sword));
 		return kit + (g_held >= 0 && gen::kTabletWeapons[g_held].battered ? 2 : 1);
 	}
-	float Share() { return 0.42f * Classes::TierPace(PowerTier()); }   // (Dec 6, one damage scale: a tier or two over your blade, on its curve)
+	float Share() { return 0.6f * Classes::TierPace(PowerTier()); }   // (Dec 6, one damage scale: a tier or two over your blade, on its curve)
 	float Wear() { return g_held >= 0 ? static_cast<float>(g_uses) / std::max(1, gen::kTabletWeapons[g_held].uses) : -1.0f; }
 	std::string_view HeldName() { return g_held >= 0 ? gen::kTabletWeapons[g_held].label : std::string_view{}; }
 

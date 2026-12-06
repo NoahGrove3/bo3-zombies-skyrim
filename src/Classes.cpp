@@ -1275,7 +1275,7 @@ namespace coa::Classes
 		// that night a light blow takes about half of one of the dead (with Skyrim's own hit on top), a heavy one all of it; as the nights
 		// go on and the dead grow tougher it falls behind - gently (the dead's health to the 0.6) - until the next tier puts it back
 		if (const int kt = Kit::TierOfWeapon(a_w); kt >= 0 && !Tablet::IsTablet(a_w)) {
-			share = 0.42f * TierPace(kt);
+			share = 0.6f * TierPace(kt);   // (with the night's power (x0.85 on night 1 to x1.15+ later) just over half: two light blows kill on the night the tier opens)
 		}
 		// (the class audit: the Spellsword's blade, single-target, trailed every other class) its blade a half again; a
 		// two-handed wonder's slower swing made up for
