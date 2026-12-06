@@ -2850,8 +2850,14 @@ namespace coa
 					for (auto& z : g_alive) {
 						auto a = z.handle.get();
 						if (a && !a->IsDead() && Director::IsGreat(a.get())) {
-							if (a->Is3DLoaded() && a->GetWorldspace() == a_player->GetWorldspace() && !a->HasKeywordString("ActorTypeDragon") &&
-								a->GetPosition().GetDistance(a_player->GetPosition()) >= 1500.0f) Resurface(a.get(), a_player);  // (only one out of reach)
+							// (Dec 6, the soak test: a dragon mini-boss flew off 20,000 away and the night stood still for good with it "alive")
+							// a dragon out past 6,000 is set down near you too - it takes to the air again from there
+							const float apart = a->GetPosition().GetDistance(a_player->GetPosition());
+							const bool  dragon = a->HasKeywordString("ActorTypeDragon");
+							if (a->GetWorldspace() == a_player->GetWorldspace() && ((!dragon && a->Is3DLoaded() && apart >= 1500.0f) || (dragon && apart >= 6000.0f))) {
+								logger::info("night {}: {} out of reach ({:.0f} away) - brought back", g_current, a->GetName(), apart);
+								Resurface(a.get(), a_player);  // (only one out of reach)
+							}
 							continue;
 						}
 						if (a && !a->IsDead() && a->Is3DLoaded() && a->GetPosition().GetDistance(a_player->GetPosition()) < 1500.0f) continue;
