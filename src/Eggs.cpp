@@ -1438,7 +1438,6 @@ namespace coa::Eggs
 		}
 	}
 
-	void DarkAltar(RE::PlayerCharacter* a_p);   // (Dec 6) Felldir's faint line at a dark altar (below)
 	void Tick(float a_delta)
 	{
 		struct Flush { ~Flush() { g_flaskEvents.clear(); } } flush;   // (a flask's burst is heard once, the frame after it)
@@ -1471,7 +1470,6 @@ namespace coa::Eggs
 			if (g_resetReveal) g_resetReveal = false, last = -1;
 		}
 		NoteFreed();
-		DarkAltar(p);
 		TickSign(p, a_delta);
 		TickWhispers(p, e, a_delta);
 		if (e < 0) {
@@ -1977,28 +1975,6 @@ namespace coa::Eggs
 	{
 		const int c = Speaking();
 		return c >= kTalkCard ? c - kTalkCard : -1;
-	}
-
-	// (Noah, Dec 6: "I would like Felldir to say some lines before the echo altar is freed" - his picks: a faint line pointing at the
-	// city's next trial, and one as its Dragon Priest is to come out; said on its own as you come near the dark altar) once for each
-	// city and step a session, when you come within 12 m of its altar and nothing else is being said
-	void DarkAltar(RE::PlayerCharacter* a_p)
-	{
-		static std::set<int> said;   // (town * 8 + its next trial)
-		const int t = Curse::ZoneTown();
-		if (!a_p || t < 0 || t >= 10 || Curse::Freed(t) || Speaking() >= 0) return;
-		auto* alt = Shops::Placed(t, 0);
-		if (!alt || alt->GetPosition().GetDistance(a_p->GetPosition()) > 850.0f) return;
-		const int key = t * 8 + Curse::Altar(t).next;
-		if (said.contains(key)) return;
-		for (int i = 0; i < static_cast<int>(gen::kTalkPrompts.size()); ++i) {
-			const auto& p = gen::kTalkPrompts[i];
-			if (!p.id.starts_with("dark_") || !Gate(p.gate, t)) continue;
-			said.insert(key);
-			SayTalk(i, true);
-			logger::info("talk: the dark altar of {} - \"{}\"", gen::kTowns[t], p.id);
-			return;
-		}
 	}
 
 	// (the test: "spirit cats 2 of 3" went to the log only - banners are off) the step under way, under the compass while you're in

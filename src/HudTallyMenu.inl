@@ -265,25 +265,23 @@ ID3D11ShaderResourceView* SaveShot(const std::string& a_file, int& a_w, int& a_h
 	a_w = cur.w, a_h = cur.h;
 	return cur.srv;
 }
-// (Noah's pick: "Delete a save") put aside, not destroyed: the save and its SKSE co-save are moved into Saves\Deleted, where
-// Skyrim no longer lists them (and from where they can be brought back)
+// (Noah's pick: "Delete a save"; Dec 6: "make sure if I delete a save in the load within our UI it actually deletes the save") the
+// save, its SKSE co-save and Skyrim's backup of it are deleted for good (the menu asks first)
 bool DeleteSave(const std::string& a_file)
 {
 	auto dir = SKSE::log::log_directory();
 	if (!dir || a_file.empty()) return false;
-	const auto saves = dir->parent_path() / "Saves", aside = saves / "Deleted";
+	const auto saves = dir->parent_path() / "Saves";
 	std::error_code ec;
-	std::filesystem::create_directories(aside, ec);
-	bool moved = false;
-	for (const char* ext : { ".ess", ".skse" }) {
-		const auto from = saves / (a_file + ext);
-		if (!std::filesystem::exists(from, ec)) continue;
-		std::filesystem::rename(from, aside / (a_file + ext), ec);
-		if (ec) logger::warn("menu: '{}{}' could not be put aside ({})", a_file, ext, ec.message());
-		else moved = true;
+	bool gone = false;
+	for (const char* ext : { ".ess", ".skse", ".ess.bak", ".ess.tmp" }) {
+		const auto f = saves / (a_file + ext);
+		if (!std::filesystem::exists(f, ec)) continue;
+		if (std::filesystem::remove(f, ec) && !ec) gone = gone || std::string_view(ext) == ".ess";
+		else logger::warn("menu: '{}{}' could not be deleted ({})", a_file, ext, ec.message());
 	}
-	logger::info("menu: save '{}' {} Saves\\Deleted", a_file, moved ? "put aside in" : "NOT moved to");
-	return moved;
+	logger::info("menu: save '{}' {}", a_file, gone ? "deleted" : "NOT deleted");
+	return gone;
 }
 
 // ---------------------------------------------------------------- LOAD: every save, its picture, by character

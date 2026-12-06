@@ -357,18 +357,7 @@ ASK_ORDER = ['s_what', 's_altars', 'v_who0', 's_dead', 'v_who2', 's_me', 's_prie
 # (Noah, Dec 6: "I would like Felldir to say some lines before the echo altar is freed" - his picks: a faint line pointing at the
 # city's next trial, and one as its Dragon Priest is to come out, said on its own once as you come near the dark altar) never listed
 # in the Talk menu (topic 0): src/Eggs.cpp DarkAltar says them
-DARK = [
-    ('dark_restless', 'here_dark&trial=restless',
-     '[whispers, faint] ...the dead crowd this stone... lay them down... in its light... and it will hear you...'),
-    ('dark_whisper', 'here_dark&trial=whisper',
-     '[whispers, faint] ...the stone remembers a place... read what is carved on it... go there when night falls... and hold it...'),
-    ('dark_echo', 'here_dark&trial=echo',
-     '[whispers, faint] ...its light is waking... stand inside it when the dead come... and do not leave it... until it closes...'),
-    ('dark_seals', 'here_dark&trial=seals',
-     '[whispers, faint] ...three seals... his oath bound in them... break all three... and he must come out to you...'),
-    ('dark_priest', 'here_dark&trial=priest',
-     '[whispers, tense] ...his seals are broken... the Priest is coming... do not let him reach the stone...'),
-]
+DARK = []   # (Dec 6, later: "Remove all 5" - Felldir silent at dark altars again; the lines kept in git history)
 
 
 def game_topics():

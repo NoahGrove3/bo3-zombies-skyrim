@@ -27,46 +27,6 @@
       "[softly] I have told you all I know of that. For now.",
       "Nothing more... not yet. Free another stone, and I may remember more."
      ]
-    },
-    {
-     "id": "dark_restless",
-     "gate": "here_dark&trial=restless",
-     "ask": "(near the dark altar)",
-     "lines": [
-      "[whispers, faint] ...the dead crowd this stone... lay them down... in its light... and it will hear you..."
-     ]
-    },
-    {
-     "id": "dark_whisper",
-     "gate": "here_dark&trial=whisper",
-     "ask": "(near the dark altar)",
-     "lines": [
-      "[whispers, faint] ...the stone remembers a place... read what is carved on it... go there when night falls... and hold it..."
-     ]
-    },
-    {
-     "id": "dark_echo",
-     "gate": "here_dark&trial=echo",
-     "ask": "(near the dark altar)",
-     "lines": [
-      "[whispers, faint] ...its light is waking... stand inside it when the dead come... and do not leave it... until it closes..."
-     ]
-    },
-    {
-     "id": "dark_seals",
-     "gate": "here_dark&trial=seals",
-     "ask": "(near the dark altar)",
-     "lines": [
-      "[whispers, faint] ...three seals... his oath bound in them... break all three... and he must come out to you..."
-     ]
-    },
-    {
-     "id": "dark_priest",
-     "gate": "here_dark&trial=priest",
-     "ask": "(near the dark altar)",
-     "lines": [
-      "[whispers, tense] ...his seals are broken... the Priest is coming... do not let him reach the stone..."
-     ]
     }
    ]
   },

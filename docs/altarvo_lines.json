@@ -39,36 +39,6 @@
    "text": "Nothing more... not yet. Free another stone, and I may remember more."
   },
   {
-   "id": "av_dark_restless_1",
-   "group": "Greeting and farewell",
-   "ask": "(near the dark altar)",
-   "text": "[whispers, faint] ...the dead crowd this stone... lay them down... in its light... and it will hear you..."
-  },
-  {
-   "id": "av_dark_whisper_1",
-   "group": "Greeting and farewell",
-   "ask": "(near the dark altar)",
-   "text": "[whispers, faint] ...the stone remembers a place... read what is carved on it... go there when night falls... and hold it..."
-  },
-  {
-   "id": "av_dark_echo_1",
-   "group": "Greeting and farewell",
-   "ask": "(near the dark altar)",
-   "text": "[whispers, faint] ...its light is waking... stand inside it when the dead come... and do not leave it... until it closes..."
-  },
-  {
-   "id": "av_dark_seals_1",
-   "group": "Greeting and farewell",
-   "ask": "(near the dark altar)",
-   "text": "[whispers, faint] ...three seals... his oath bound in them... break all three... and he must come out to you..."
-  },
-  {
-   "id": "av_dark_priest_1",
-   "group": "Greeting and farewell",
-   "ask": "(near the dark altar)",
-   "text": "[whispers, tense] ...his seals are broken... the Priest is coming... do not let him reach the stone..."
-  },
-  {
    "id": "av_s_what_1",
    "group": "Ask Felldir",
    "ask": "What has happened to Skyrim?",
