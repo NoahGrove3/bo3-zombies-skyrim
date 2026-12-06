@@ -26,24 +26,72 @@ namespace coa::InputSwitch
 		// are the game's own, not a hand on the mouse
 		std::atomic<std::chrono::steady_clock::time_point> g_padUsed{ std::chrono::steady_clock::time_point{} };
 
-		template <int N>
-		struct PadEnabled
-		{
-			static bool thunk(RE::BSIInputDevice* a_this) { return !g_kbm.load() && func(a_this); }
-			static inline REL::Relocation<decltype(thunk)> func;
-		};
-
 		using GetState_t = DWORD(WINAPI*)(DWORD, XINPUT_STATE*);
 		GetState_t g_getState = nullptr;
+		std::atomic<std::uint32_t> g_kbmGen{ 0 };   // (each time the keyboard and mouse take over: the controller's resting place taken again)
 
 		void Set(bool a_kbm, const char* a_why)
 		{
 			if (g_kbm.exchange(a_kbm) != a_kbm) {
 				g_changed = true;
+				if (a_kbm) ++g_kbmGen;
 				static int told = 0;
-				if (told++ < 30) logger::info("input: {} mode ({})", a_kbm ? "keyboard and mouse" : "controller", a_why);
+				if (told++ < 40) logger::info("input: {} mode ({})", a_kbm ? "keyboard and mouse" : "controller", a_why);
 			}
 		}
+
+		// (Noah, Dec 5: "I should be able to play fully with my keyboard and mouse and if I start using a controller it will switch
+		// automatically for me to play fully with controller everything should work on both" - his DualSense through Steam Input)
+		// while the keyboard and mouse are in use the controller is set aside (a controller lying idle sent the game stray stick and
+		// d-pad reads - Nov 28, Dec 3); the moment it is really used it takes over, read straight from the controller as Skyrim
+		// asks it for its input, so that very press, push or squeeze goes through - no waiting, no press lost:
+		//  - any button newly pressed, the d-pad too
+		//  - a trigger squeezed past half way
+		//  - a stick pushed past half way from a resting place near its middle (one resting off-centre is ignored)
+		// For a quarter second after a key or the mouse only a button counts (a knocked stick doesn't take the game back).
+		std::mutex g_wakeLock;
+		bool PadWakes()
+		{
+			if (!g_getState || !g_kbm.load()) return false;
+			std::scoped_lock lk(g_wakeLock);
+			static XINPUT_GAMEPAD rest[4]{};
+			static std::uint32_t  restGen[4]{ ~0u, ~0u, ~0u, ~0u };
+			const std::uint32_t   gen = g_kbmGen.load();
+			const bool justKbm = std::chrono::steady_clock::now() - g_lastKbm.load() < std::chrono::milliseconds(250);
+			for (DWORD i = 0; i < 4; ++i) {
+				XINPUT_STATE st{};
+				if (g_getState(i, &st) != ERROR_SUCCESS) { restGen[i] = ~0u; continue; }
+				const auto& g = st.Gamepad;
+				if (restGen[i] != gen) { rest[i] = g, restGen[i] = gen; continue; }   // (where it lay as the keyboard and mouse took over)
+				auto& r = rest[i];
+				const WORD fresh = g.wButtons & ~r.wButtons;
+				r.wButtons &= g.wButtons;   // (a button held through the switch, once let go, counts when pressed again)
+				const bool trig = (g.bLeftTrigger > 128 && r.bLeftTrigger < 60) || (g.bRightTrigger > 128 && r.bRightTrigger < 60);
+				const auto pushed = [](SHORT a, SHORT b) { return std::abs(static_cast<int>(b)) < 9000 && std::abs(static_cast<int>(a)) > 16500; };
+				const bool stick = pushed(g.sThumbLX, r.sThumbLX) || pushed(g.sThumbLY, r.sThumbLY) || pushed(g.sThumbRX, r.sThumbRX) || pushed(g.sThumbRY, r.sThumbRY);
+				if (fresh || trig || (stick && !justKbm)) {
+					static int told = 0;
+					if (told++ < 20) logger::info("input: pad {} takes over - buttons {:04X} (resting {:04X}) triggers {} {} sticks L {},{} R {},{}", i, g.wButtons, r.wButtons, g.bLeftTrigger, g.bRightTrigger, g.sThumbLX, g.sThumbLY, g.sThumbRX, g.sThumbRY);
+					Set(false, fresh ? "a controller button" : trig ? "a controller trigger" : "a controller stick");
+					return true;
+				}
+				if (std::abs(static_cast<int>(g.sThumbLX)) < 9000 && std::abs(static_cast<int>(g.sThumbLY)) < 9000) r.sThumbLX = g.sThumbLX, r.sThumbLY = g.sThumbLY;
+				if (std::abs(static_cast<int>(g.sThumbRX)) < 9000 && std::abs(static_cast<int>(g.sThumbRY)) < 9000) r.sThumbRX = g.sThumbRX, r.sThumbRY = g.sThumbRY;
+				r.bLeftTrigger = std::min(r.bLeftTrigger, g.bLeftTrigger), r.bRightTrigger = std::min(r.bRightTrigger, g.bRightTrigger);
+			}
+			return false;
+		}
+
+		template <int N>
+		struct PadEnabled
+		{
+			static bool thunk(RE::BSIInputDevice* a_this)
+			{
+				if (g_kbm.load()) PadWakes();   // (the controller used: it takes over before Skyrim reads it, its input kept)
+				return !g_kbm.load() && func(a_this);
+			}
+			static inline REL::Relocation<decltype(thunk)> func;
+		};
 	}
 
 	void Install()
@@ -94,10 +142,10 @@ namespace coa::InputSwitch
 			acc = 0.0f;
 			return;
 		}
-		if (now - since > std::chrono::milliseconds(500)) acc = 0.0f, since = now;
+		if (now - since > std::chrono::milliseconds(400)) acc = 0.0f, since = now;
 		acc += static_cast<float>(std::abs(a_dx) + std::abs(a_dy));
 		if (std::abs(a_dx) + std::abs(a_dy) > 0) g_lastKbm = now;
-		if (acc > 25.0f) {
+		if (acc > 40.0f) {
 			static int told = 0;
 			if (!g_kbm.load() && told++ < 30) logger::info("input: the mouse moved {},{} (added up {:.0f})", a_dx, a_dy, acc);
 			Set(true, "the mouse moved"), acc = 0.0f;
@@ -116,28 +164,12 @@ namespace coa::InputSwitch
 			// the desk took the game back from the mouse many times a second. Now it must really be used: a stick pushed well
 			// over (past 60%, away from where it lay) and held there a fifth of a second, or a button pressed and held two reads;
 			// and for half a second after the mouse or keys were last used, only a button counts.
-			static XINPUT_GAMEPAD rest[4]{};
-			static bool           have[4]{};
-			static bool           wasKbm = false;
-			static float          held[4]{};
-			static int            pressedFor[4]{};
-			static auto           lastTick = std::chrono::steady_clock::now();
+			// (Dec 5: the switch to the controller is PadWakes, above; here the controller's use is noted for the mouse's sake)
 			const auto            tnow = std::chrono::steady_clock::now();
-			const float           dt = std::min(0.1f, std::chrono::duration<float>(tnow - lastTick).count());
-			lastTick = tnow;
 			const bool            kbm = g_kbm.load();
-			// (Noah, Dec 3, 20:09: "I'm not able to use my keyboard and mouse to really play the game or navigate any menus or the map
-			// ... make sure that it automatically switches when a mouse or keyboard input is detected" - the log: the mouse taking over,
-			// then 0.2-0.6 s later "controller mode" from a d-pad press or a stick he wasn't touching, a stick resting at half-way) the
-			// controller lying by the keyboard no longer takes the game back by itself: for three seconds after the mouse or keys
-			// were used nothing from it counts; after that only a real press does - a face, shoulder, Start or Back button or a
-			// trigger held a moment (not the d-pad, which a touchpad or a knock sends), or a stick pushed far and held, and only a
-			// stick that rests near its middle (one resting off-centre, drifting or driven by motion, is ignored)
-			// (Dec 5: three seconds shut his controller out after every stray "mouse" - now one)
-			const bool            quiet = tnow - g_lastKbm.load() < std::chrono::milliseconds(1000);
 			for (DWORD i = 0; i < 4; ++i) {
 				XINPUT_STATE st{};
-				if (g_getState(i, &st) != ERROR_SUCCESS) { have[i] = false; continue; }
+				if (g_getState(i, &st) != ERROR_SUCCESS) continue;
 				const auto& g = st.Gamepad;
 				// (a button just pressed opens or closes a menu, and the cursor it sets is reported as a move a frame or two later -
 				// often before this sees the menu: any new press holds the mouse's moves off a moment too)
@@ -164,30 +196,8 @@ namespace coa::InputSwitch
 					static int told = 0;
 					if (told++ < 40) logger::info("input: pad {} left trigger {} ({} mode)", i, lt ? "squeezed" : "let go", kbm ? "keyboard and mouse" : "controller");
 				}
-				if (!kbm || !wasKbm || !have[i]) { rest[i] = g, have[i] = true, held[i] = 0, pressedFor[i] = 0; continue; }   // (the resting place, taken as the switch happens)
-				const auto& r = rest[i];
-				const auto pushed = [](SHORT a, SHORT b) { return std::abs(static_cast<int>(b)) < 8000 && std::abs(static_cast<int>(a)) > 23000 && std::abs(static_cast<int>(a) - static_cast<int>(b)) > 16000; };
-				constexpr WORD kDpad = XINPUT_GAMEPAD_DPAD_UP | XINPUT_GAMEPAD_DPAD_DOWN | XINPUT_GAMEPAD_DPAD_LEFT | XINPUT_GAMEPAD_DPAD_RIGHT;
-				// (Dec 5: the d-pad counts too once the quiet second is over - he moves through the menus with it; a knock is shorter than three reads)
-				const bool pressed = (g.wButtons & ~r.wButtons) != 0 || g.bLeftTrigger > r.bLeftTrigger + 160 || g.bRightTrigger > r.bRightTrigger + 160;
-				const bool moved = pushed(g.sThumbLX, r.sThumbLX) || pushed(g.sThumbLY, r.sThumbLY) || pushed(g.sThumbRX, r.sThumbRX) || pushed(g.sThumbRY, r.sThumbRY);
-				pressedFor[i] = pressed ? pressedFor[i] + 1 : 0;
-				held[i] = moved ? held[i] + dt : 0.0f;
-				// (Dec 5) in the quiet seconds after the mouse or keys only a real button - face, shoulder, Start, Back, a stick's click,
-				// pressed and held two reads - takes the game back (the d-pad, the triggers and the sticks still wait them out)
-				const bool button = ((g.wButtons & ~r.wButtons) & ~kDpad) != 0;
-				if (quiet && !(button && pressedFor[i] >= 2)) { if (!button) pressedFor[i] = 0; held[i] = 0.0f; continue; }
-				if (pressedFor[i] >= (quiet ? 2 : 3)) {
-					Set(false, "a controller button");
-					static int told = 0;
-					if (told++ < 10) logger::info("input: pad {} buttons {:04X} (resting {:04X}) triggers {} {}", i, g.wButtons, r.wButtons, g.bLeftTrigger, g.bRightTrigger);
-				} else if (held[i] > 0.35f) {
-					Set(false, "a controller stick");
-					static int told = 0;
-					if (told++ < 10) logger::info("input: pad {} sticks L {},{} R {},{} (resting L {},{} R {},{})", i, g.sThumbLX, g.sThumbLY, g.sThumbRX, g.sThumbRY, r.sThumbLX, r.sThumbLY, r.sThumbRX, r.sThumbRY);
-				}
 			}
-			wasKbm = kbm;
+			if (kbm) PadWakes();
 		}
 		// (Noah, Nov 28: Skyrim's "This save relies on Creations... Activate now?" box over the main menu took no clicks) a menu
 		// opened after the last switch came up on whichever platform Skyrim thought it was: each newly opened menu is told too
