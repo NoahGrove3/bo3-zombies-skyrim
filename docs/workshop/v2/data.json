@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "c747aaa",
+  "sha": "badab1f",
   "date": "2026-12-05",
   "label": "While you were away: our own grass guard, flasks thrown with an aim, the cloak's trailing embers, Skyrim's own swing, the XP pop-up and night counter, the scythe, the soft blue ring, the shimmer and the Alchemist's green, the D-pad altar, the trials moved, no XP from the dead, the controller swap",
-  "extra": "The DLL and .asi from c747aaa, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience's files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>."
+  "extra": "The DLL and .asi from badab1f, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience's files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>."
  },
  "systems": [
   {
@@ -1996,7 +1996,7 @@
    "how": "Wear the cloak; stand, walk and run at night.",
    "look": "Warm sparks rising round you and trailing softly behind as you move.",
    "note": "\"the Dragonborn cloak does not look how it does in the preview on the workshop\"",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "ui_statbars",
@@ -3650,7 +3650,7 @@
    "how": "Look at an Echo Altar in a grassy city (Riverwood, Falkreath) and a Tablet.",
    "look": "No grass through the platform or the stones; grass right up to the edge.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "al_dpad",
@@ -3661,7 +3661,7 @@
    "how": "Controller: open an Echo Altar; left and right through the tabs; up and down through every row, Brews too.",
    "look": "One step per press; left / right only change the tab; Brews one at a time.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "ui_stick5",
@@ -3672,7 +3672,7 @@
    "how": "Controller: take the Tester's Kit, then open the altar, the Tab menu and Settings; press each direction once.",
    "look": "One row per press everywhere.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "fl_throw",
@@ -3683,7 +3683,7 @@
    "how": "Alchemist with flasks: tap the throw; then hold it, aim, let go - each flask.",
    "look": "The arc and the ring while held; a spinning bottle landing on the ring.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "fl_burst2",
@@ -3694,7 +3694,7 @@
    "how": "Throw each of the six flasks at the ground and at the dead.",
    "look": "Each its own colour of burst and a pool where it landed.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "fl_hold2",
@@ -3705,7 +3705,7 @@
    "how": "First person: draw a flask in each hand.",
    "look": "Both upright, cork at the top.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "fl_cork2",
@@ -3716,7 +3716,7 @@
    "how": "Draw each flask.",
    "look": "Fire above the Fire Flask's cork only.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "wfx_off",
@@ -3727,7 +3727,7 @@
    "how": "Swing every class weapon.",
    "look": "No streak of our own behind the swing.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "ui_xp",
@@ -3738,7 +3738,7 @@
    "how": "Kill a few of the dead in a row.",
    "look": "\"+N XP\" at the far right, half way down, adding up, then fading.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "hd_nightshow",
@@ -3749,7 +3749,7 @@
    "how": "Start or load; look at the top of the screen before and after a night.",
    "look": "The night counter always there.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "cw_scythe5",
@@ -3760,7 +3760,7 @@
    "how": "The Alchemist's scythe at base, I, III and Legendary, first and third person.",
    "look": "Violet fire along the blade; hands lower on the haft.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "cw_scythemoves",
@@ -3771,7 +3771,7 @@
    "how": "Alchemist: use each scythe ability; open the scythe's card.",
    "look": "Each ability its own effect; no \"undefined\" on the card.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "al_ring3",
@@ -3782,7 +3782,7 @@
    "how": "Start a trial with a ring in a city.",
    "look": "A soft blue line on the ground; nothing going through walls.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "ar_shimmer",
@@ -3793,7 +3793,7 @@
    "how": "Each class set at Tier I, II and III.",
    "look": "A faint shimmer on the armour only, in the class colour.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "cl_green",
@@ -3804,7 +3804,7 @@
    "how": "Play the Alchemist.",
    "look": "Deep forest green wherever the class colour shows.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "ar_wrists",
@@ -3815,7 +3815,7 @@
    "how": "The Alchemist's set at each tier, first and third person.",
    "look": "Wrists and forearms all there.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "al_spots",
@@ -3826,7 +3826,7 @@
    "how": "In each city, start the second, third and fourth trials.",
    "look": "Each in open flat ground, room to fight, no door or porch.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "fx_audit5",
@@ -3837,7 +3837,7 @@
    "how": "Use each class's moves and spells.",
    "look": "Every move shows its effect.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "st_crash5",
@@ -3848,7 +3848,7 @@
    "how": "Play a few nights as usual.",
    "look": "No crash; if one comes, the crash log from Documents\\My Games\\Skyrim Special Edition\\SKSE.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "xp_dead",
@@ -3859,7 +3859,7 @@
    "how": "Fight a night; watch your skills and the XP bar.",
    "look": "No \"+XP\" from kills; no skill going up during the night.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "xp_trials",
@@ -3870,18 +3870,18 @@
    "how": "Finish a trial; free a city.",
    "look": "\"+N XP\" at the right each time; about two levels over a whole city.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   },
   {
    "id": "ui_swap",
    "sys": "menu",
-   "t": "Keyboard and mouse, and the controller, swap again",
+   "t": "Play fully on keyboard and mouse or the controller, swapping by itself",
    "st": "ready",
-   "what": "Your note (Dec 5): \"Have you found out why keyboard and mouse won't swap with controller? When I use controller it doesn't work and vice versa.\" Found in your log: squeezing the left trigger moves the cursor a hair, the game took that as you touching the mouse and shut the controller out for three seconds - over and over. Now while the controller is in use those tiny moves are ignored; after real mouse or keyboard use the controller takes over again after one second (not three), and the D-pad counts too. The first press that swaps back is only used to swap.",
-   "how": "Play with the controller, squeezing the left trigger; then the mouse and keys; then the controller and D-pad again, in play and in menus.",
-   "look": "Each takes over straight away; no dead controller after the left trigger.",
+   "what": "Your ask (Dec 5): \"I should be able to play fully with my keyboard and mouse and if I start using a controller it will switch automatically for me to play fully with controller everything should work on both\" (your DualSense through Steam Input). Found: after any mouse or key use the controller was shut out for up to three seconds and the press that should have taken it back was thrown away; and squeezing the left trigger nudged the cursor, which threw the game back to the mouse. Now the controller takes over the instant it is really used - any button, the D-pad too, a trigger or a stick past half way - and that very press goes through; a key, a click or a real mouse move takes it straight back (tiny cursor nudges while you hold the controller are ignored). Menus, the cursor and the button prompts follow whichever you used last. Not tested with a real controller by Claude - yours to test; if anything still doesn't answer, tell me where and the log will show why.",
+   "how": "Play with the controller (move, fight, flasks, the Tab menu, an Echo Altar, the map); then pick up the mouse and keys and do the same; swap back and forth, in play and with a menu open.",
+   "look": "Whichever you touch works at once, everything on both; the prompts and the cursor follow.",
    "note": "",
-   "since": "c747aaa"
+   "since": "badab1f"
   }
  ],
  "decisions": [],
@@ -5216,7 +5216,7 @@
   }
  ],
  "latest": {
-  "build": "c747aaa",
+  "build": "badab1f",
   "when": "Dec 5, evening",
   "title": "While you were away: grass, flasks, the cloak, the HUD, the scythe, the ring, the armour, the trials",
   "changes": [
@@ -5230,7 +5230,7 @@
    "Armour: Skyrim's enchant shimmer in the class colour; the Alchemist deep forest green; the wrists back.",
    "The altar menu all on the D-pad; one step per press after the Tester's Kit.",
    "The dead give no XP and no skill gains; each trial and each city freed gives XP - about 2 levels a city.",
-   "Keyboard and mouse and the controller swap again: the left trigger no longer shuts the controller out.",
+   "Keyboard and mouse or the controller, swapping by itself the instant you use one - every press goes through, nothing shut out.",
    "The second, third and fourth trials in every city moved to open flat ground near their named places (34 of 40; six had nowhere better and stay)."
   ]
  },
@@ -5244,6 +5244,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "badab1f5",
+   "when": "2026-12-05 19:35",
+   "what": "Keyboard/mouse and controller: the controller takes over the moment it is really used - any button (the d-pad too), a trigger past half, a stick past half - read as Skyrim asks it for input, so that very press goes through; no quiet seconds, no held presses; the mouse takes over only on a real move with the controller at rest"
+  },
   {
    "sha": "c747aaa9",
    "when": "2026-12-05 18:34",
@@ -6517,7 +6522,7 @@
   "75af99d": "2026-12-04 14:52",
   "922da11": "2026-12-05 02:22",
   "a4adbde": "2026-12-05 13:40",
-  "c747aaa": "2026-12-05 18:45"
+  "badab1f": "2026-12-05 19:58"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -40497,8 +40502,11 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "c747aaa",
+ "checked": "badab1f",
  "shaOrder": {
+  "df6590b": 1796517379,
+  "badab1f": 1796517350,
+  "aaa3e21": 1796513702,
   "c747aaa": 1796513660,
   "b526d05": 1796512041,
   "56b6780": 1796511685,

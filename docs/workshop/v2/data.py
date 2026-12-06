@@ -2897,7 +2897,7 @@ SYSTEMS_CHECKED = NB53
 # ---- Dec 5 afternoon and evening (you away, about 8 hours): our own grass guard and the altars back down, the flasks thrown
 # with an aim, the cloak's embers, Skyrim's own swing, the HUD's XP and night number, the scythe, the trial ring, the armour's
 # shimmer, the Alchemist in green, the altar with the D-pad, every trial after the first moved, the crash, every look checked
-NB54 = 'c747aaa'
+NB54 = 'badab1f'
 DECIDED[:0] = [
     dict(when='2026-12-05', sys='world', q='Our own grass blocker: keep grass out of which objects?', pick='Only our mod\'s objects', where='chat', done='Built: no grass inside an Echo Altar, its Echo Stone or a Tablet\'s plinth, at every one; the altars back on the ground. Seen in the game.'),
     dict(when='2026-12-05', sys='flasks', q='The flasks feel like daggers: how should a throw work?', pick='Both - tap to toss, hold to aim an arc', where='chat', done='A tap tosses it ahead; held, an arc of dots and a ring where it lands; the bottle spins, bursts in its element and leaves a pool. Seen in the game.'),
@@ -2963,8 +2963,8 @@ F('xp_trials', 'altars', 'Trials and freeing a city give XP: about 2 levels a ci
 F('ui_swap', 'menu', 'Play fully on keyboard and mouse or the controller, swapping by itself', 'ready', 'Your ask (Dec 5): "I should be able to play fully with my keyboard and mouse and if I start using a controller it will switch automatically for me to play fully with controller everything should work on both" (your DualSense through Steam Input). Found: after any mouse or key use the controller was shut out for up to three seconds and the press that should have taken it back was thrown away; and squeezing the left trigger nudged the cursor, which threw the game back to the mouse. Now the controller takes over the instant it is really used - any button, the D-pad too, a trigger or a stick past half way - and that very press goes through; a key, a click or a real mouse move takes it straight back (tiny cursor nudges while you hold the controller are ignored). Menus, the cursor and the button prompts follow whichever you used last. Not tested with a real controller by Claude - yours to test; if anything still doesn\'t answer, tell me where and the log will show why.',
   how='Play with the controller (move, fight, flasks, the Tab menu, an Echo Altar, the map); then pick up the mouse and keys and do the same; swap back and forth, in play and with a menu open.', look='Whichever you touch works at once, everything on both; the prompts and the cursor follow.', since=NB54)
 INSTALLED = {'sha': NB54, 'date': '2026-12-05', 'label': 'While you were away: our own grass guard, flasks thrown with an aim, the cloak\'s trailing embers, Skyrim\'s own swing, the XP pop-up and night counter, the scythe, the soft blue ring, the shimmer and the Alchemist\'s green, the D-pad altar, the trials moved, no XP from the dead, the controller swap',
-             'extra': 'The DLL and .asi from c747aaa, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience\'s files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>.'}
-INSTALLS[NB54] = '2026-12-05 18:45'
+             'extra': 'The DLL and .asi from badab1f, the plugin, the flask, cloak, scythe, ring and armour shimmer files, and Experience\'s files (its messages off; the dead give 0 XP). What each replaced is in Data\\_to_delete\\before_<build>.'}
+INSTALLS[NB54] = '2026-12-05 19:58'
 LATEST = dict(build=NB54, when='Dec 5, evening', title='While you were away: grass, flasks, the cloak, the HUD, the scythe, the ring, the armour, the trials', changes=[
     'Our own grass guard keeps grass out of every altar, Echo Stone and Tablet plinth; the altars back on the ground.',
     'Flasks: tap to toss, hold to aim an arc; a spinning bottle, its element\'s burst and a pool; held upright; the cork flame only on fire.',
