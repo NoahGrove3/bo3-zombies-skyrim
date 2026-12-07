@@ -151,7 +151,7 @@ _TRAR = {'tab_' + w['id']: w.get('rarity', 'rare') for w in S['tablet']['rows']}
 _VWX = [k for k in _VWX if not k.startswith('tab_') or _TRAR.get(k) == 'legendary']
 # (Dec 4: the Voice of the Mountain's look lay over its whole head as a near-white block - Noah's pick: carved stone, the runes alone
 # glowing, from the model's own glow map: tools/tabletweapons2.py)
-_VWX = [k for k in _VWX if k != 'tab_fushammer']   # (Noah, 2026-11-26: the Mutagen Staff, the Soulcaller and the javelin wear effects too)
+_VWX = [k for k in _VWX if k != 'tab_fushammer']   # (Noah, 2026-11-26: the Flask Lock Pistol, the Soulcaller and the javelin wear effects too)
 o.append(f'\tinline constexpr std::array<WeaponFxArt, {len(_VWX)}> kWeaponFx{{ {{ ' + ', '.join(f'WeaponFxArt{{ 0x{IDS[("WEAP", k)]:03X}, "CurseOfAlduin\\\\wfx\\\\{k}.nif" }}' for k in _VWX) + ' } };')
 _WFC = json.load(open(root / 'data' / 'weaponfx_class.json'))
 o.append(f'\tstruct WeaponFxClassArt {{ std::string_view model; int key; std::string_view art; }};  // (Noah, 2026-11-24) each class weapon model at each look (tools/weaponfx.py)')
@@ -472,7 +472,7 @@ _FLASKCOL = {'fire': '#ff7a2a', 'frost': '#9fdcff', 'shock': '#b48cff', 'poison'
 for _e, _c in _FLASKCOL.items():
     _rules.append({"match": {"formType": "Weapon", "formId": {"anyOf": [f'CurseOfAlduin.esp|{IDS[("WEAP", "flaskweap_" + _e)]:X}']}},
                    "assign": {"subTypeDisplay": "Quarterstaff" if _e == 'philosopher' else "Alchemist", "iconSource": "skyui/icons_item_psychosteve.swf",
-                              "iconLabel": "weapon_staff" if _e == 'philosopher' else "default_potion", "iconColor": _c}})   # (Noah: the Mutagen Staff "still has the old potion icon instead of the staff icon")
+                              "iconLabel": "weapon_staff" if _e == 'philosopher' else "default_potion", "iconColor": _c}})   # (Noah: the Flask Lock Pistol "still has the old potion icon instead of the staff icon")
 # (Noah: "the Radiant Quarterstaff says that the weapon type is Warhammer ... the weapon icon ... a hammer that's blue when it
 # should be the staff") the weapons that wear Animated Armoury's and Fulcimentum's looks: their own kind and icon
 _KINDS = [('riftblade', 'Quarterstaff', 'weapon_staff'), ('carianblade', 'Wand', 'weapon_staff'), ('alchknife', 'Scythe', 'weapon_battleaxe'),

@@ -79,7 +79,7 @@ namespace coa
 					if (t == "weaponswing") {
 						g_weaponSwing = true;
 						MeleeSwing(false);
-						// (Noah, 2026-11-20: the Mutagen Staff's "light attack and heavy attack is normal" - its flasks come from blocking only)
+						// (Noah, 2026-11-20: the Flask Lock Pistol's "light attack and heavy attack is normal" - its flasks come from blocking only)
 					} else if (t == "weaponleftswing") {
 						MeleeSwing(true);
 					} else if (t == "weapondraw") {
@@ -3019,7 +3019,7 @@ namespace coa
 			// fades", "Golden motes rising") a bolt of sunlight drops out of the sky; where it lands Mysticism's sunburst goes off, the
 			// pillar of sunlit fire rises turning (a cyclone that stands: it spins, swells as it ends, and is gone), and golden sparks
 			// rise round its foot (fxmap.ini sun_bolt, sun_burst, sun_pillar, sun_motes) - about half a second from the call to the strike
-			// (Noah, 2026-11-25: the Radiant Quarterstaff's "white" - fxmap.ini sun_*_white, Dec 5 the Void Quarterstaff's dark purple; Holy Water keeps the gold)
+			// (Noah, 2026-11-25: the Radiant Quarterstaff's "white" - fxmap.ini sun_*_white, Dec 5 the Void Staff's dark purple; Holy Water keeps the gold)
 			const float life = std::max(1.2f, a_secs);
 			Lob(a_white ? "CurseOfAlduin\\fx\\sun_bolt_white.nif" : "CurseOfAlduin\\fx\\sun_bolt.nif", a_at + RE::NiPoint3{ 0, 0, 1800.0f }, RE::NiPoint3{ 0, 0, -4200.0f }, 1.0f, [life, a_white](const RE::NiPoint3& at) {
 				QueueFx(a_white ? "CurseOfAlduin\\fx\\sun_burst_white.nif" : "CurseOfAlduin\\fx\\sun_burst.nif", at, 1.0f, 0.0f, life, false);
@@ -4141,7 +4141,7 @@ namespace coa
 					else if (up) Tablet::StarButton(false);
 					return false;
 				}
-				// (Noah: the Mutagen Staff "just like a quarter staff") swung as one; the block button held looses its beam
+				// (Noah: the Flask Lock Pistol "just like a quarter staff") swung as one; the block button held looses its beam
 				if (Classes::MutagenInHand()) {
 					if (left && down) Classes::MutagenBlock(true);
 					else if (left && up) Classes::MutagenBlock(false);
@@ -4159,7 +4159,7 @@ namespace coa
 				if (Classes::FlaskInHand(left)) {
 					if (down) Classes::FlaskAttack(left);
 					else if (up) Classes::FlaskAttackUp(left);
-					// (the Mutagen Staff: Skyrim's own staff cast plays while the attack is held - the beam is ours)
+					// (the Flask Lock Pistol: Skyrim's own staff cast plays while the attack is held - the beam is ours)
 					if (Classes::FlaskElementInHand(left) != 6) return true;
 				}
 			}

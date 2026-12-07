@@ -6,7 +6,7 @@
 // on a full-screen picker the moment it is out of the character creator; the pick hands over the class's starter kit.
 // Any Echo Altar can switch class for 20,000 Cursed Essence. (Noah: "one inventory for each player so a player can mix
 // and match") everything you carry - weapons, armour, spells - stays with you; a class's own powers (the horn, the
-// Mutagen Staff, the flasks) answer only to that class. The class you take up gets its kit the first time.
+// Flask Lock Pistol, the flasks) answer only to that class. The class you take up gets its kit the first time.
 // Co-save 'CLAS': [class+1] then, per class, [kit given][n] and n x [spell index, level].
 namespace coa::Classes
 {
@@ -421,7 +421,7 @@ namespace coa::Classes
 	{
 		constexpr int kWonderSteps = 3, kWonderOpensAt = 6;  // (g_wStep: 0 shut, 1-3 its quest open, 4 won and taken up, 5 won - waiting on its pedestal)
 		constexpr int kWonderTaken = kWonderSteps + 1, kWonderWaiting = kWonderSteps + 2;
-		constexpr const char* kWonderName[4] = { "Soulcaller's Staff", "Wyrmspine Javelin", "Mutagen Staff", "Dragon Slayer" };  // (Noah: the Summoner's, Destruction's and the Alchemist's remade; 2026-11-21 Destruction's the Wyrmspine Javelin - "you can obtain the staff of Magnus in base Skyrim")
+		constexpr const char* kWonderName[4] = { "Soulcaller's Staff", "Wyrmspine Javelin", "Flask Lock Pistol", "Dragon Slayer" };  // (Noah: the Summoner's, Destruction's and the Alchemist's remade; 2026-11-21 Destruction's the Wyrmspine Javelin - "you can obtain the staff of Magnus in base Skyrim")
 		std::array<std::uint8_t, 4>  g_wStep{};    // per class: 0 not open, 1..3 the step under way, 4 earned
 		std::array<std::uint16_t, 4> g_wKills{};
 		std::array<std::uint32_t, 4> g_wTowns{};   // cities where a step was done (bits)
@@ -443,7 +443,7 @@ namespace coa::Classes
 		bool AfterSovngarde() { return Echo::DragonsSlain(); }  // (the story: the wonders' Legendary form - once the three dragons fall)
 		RE::TESObjectWEAP* Soulcaller() { auto* f = Lookup(gen::kSoulcaller, gen::kPlugin); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (the Summoner's wonder now)
 		RE::SpellItem* WyrmSpell() { auto* dh = RE::TESDataHandler::GetSingleton(); return dh ? dh->LookupForm<RE::SpellItem>(gen::kBoneHorn, gen::kPlugin) : nullptr; }  // (the Bone-Throne Horn)
-		RE::TESObjectWEAP* Magnus() { auto* f = Lookup(0x035369, "Skyrim.esm"); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (Skyrim's own Staff of Magnus: its beam lent to the Soulcaller's and Mutagen Staffs)
+		RE::TESObjectWEAP* Magnus() { auto* f = Lookup(0x035369, "Skyrim.esm"); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (Skyrim's own Staff of Magnus: its beam lent to the Soulcaller's and Flask Lock Pistols)
 		RE::TESObjectWEAP* Javelin() { auto* f = Lookup(gen::kJavelinWeap, gen::kPlugin); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (Destruction's wonder: the Wyrmspine Javelin)
 		RE::SpellItem* TomeSpell() { auto* dh = RE::TESDataHandler::GetSingleton(); return dh ? dh->LookupForm<RE::SpellItem>(gen::kWonderTomeSpell, gen::kPlugin) : nullptr; }
 		RE::TESObjectWEAP* Slayer() { auto* f = Lookup(gen::kSlayerWeap, gen::kPlugin); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (our own one-handed sword: the Ayleid Crystal Saber)
@@ -717,7 +717,7 @@ namespace coa::Classes
 			if (woke) {
 				Forms::Play(gen::Sound::quest_start);
 				Hud::Lore("THE FOUR SECRETS",
-					"Six cities are free, and the four wonders stir somewhere beneath the Echo Altars - the Soulcaller's Staff, the Wyrmspine Javelin, the Mutagen Staff and the Dragon Slayer. Any of you may win any of them. Nobody will tell you how. Stand at a freed altar and listen to its whispers.", 12.0f);
+					"Six cities are free, and the four wonders stir somewhere beneath the Echo Altars - the Soulcaller's Staff, the Wyrmspine Javelin, the Flask Lock Pistol and the Dragon Slayer. Any of you may win any of them. Nobody will tell you how. Stand at a freed altar and listen to its whispers.", 12.0f);
 			}
 		}
 		// (Noah's plan, the Spellsword's resonance) its touch spells climb on melee kills only - a power attack counts twice
@@ -973,7 +973,7 @@ namespace coa::Classes
 				me->data.castingArt = src->data.castingArt;
 				me->data.hitEffectArt = src->data.hitEffectArt;
 				me->data.effectShader = src->data.effectShader;
-				logger::info("alchemist: the Mutagen Staff casts the Staff of Magnus's beam ({})", src->GetFullName());
+				logger::info("alchemist: the Flask Lock Pistol casts the Staff of Magnus's beam ({})", src->GetFullName());
 			}
 			beamed = true;
 		}
@@ -1336,7 +1336,7 @@ namespace coa::Classes
 		GiveFlask(6);
 		if (auto* sc = Soulcaller(); sc && p->GetItemCount(sc) <= 0) GiveItem(p, sc, 1, false);   // (the Summoner's: the Soulcaller's Staff)
 		for (int c = 0; c < 4; ++c) g_wStep[c] = kWonderTaken;   // (every class's wonder: the Dragon Slayer is given beside the kit)
-		logger::info("testkit: the four wonders - the Soulcaller's Staff, the Wyrmspine Javelin, the Mutagen Staff, the Dragon Slayer");
+		logger::info("testkit: the four wonders - the Soulcaller's Staff, the Wyrmspine Javelin, the Flask Lock Pistol, the Dragon Slayer");
 	}
 	void DevGiveWonder(int a_cls)
 	{
@@ -1863,7 +1863,7 @@ namespace coa::Classes
 		if (!Director::IsFoe(a_target) || a_target->IsDead()) return;
 		if (!src) return;
 		MovesHit(a_target, src, a_power);   // (the class weapons' own Light moves on contact: Radiant Strike, Spellthrust)
-		MutagenStrike(a_target, src, a_power);   // (the Mutagen Staff's Mutating Strike)
+		MutagenStrike(a_target, src, a_power);   // (the Flask Lock Pistol's Mutating Strike)
 		if (auto* w = src->As<RE::TESObjectWEAP>(); w && !w->IsBow() && !w->IsCrossbow() && !w->IsStaff()) Perks::OnMeleeHit();  // (Bladesong Mead)
 		(void)&MagnusHit;   // (the Staff of Magnus is Skyrim's own again: its beam's touch does only what Skyrim's does)
 		// (Noah: "the old weapon abilities ... would be fully replaced") the class swords' and the Dragon Slayer's work is done by
@@ -4245,7 +4245,7 @@ namespace coa::Classes
 		inline const Card kCards[] = {
 			// (Noah, Nov 27 test of 3edd0b7: "All the weapons descriptions needs to be updated with the changes too") each class's own
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
-			{ "Void Quarterstaff", "The Summoner's own Ebony quarterstaff, burning with dark void-light. Its moves wake as it is upgraded.",
+			{ "Void Staff", "The Summoner's own Ebony quarterstaff, burning with dark void-light. Its moves wake as it is upgraded.",
 				{ "Tier I - Void Strike: each strike flares with void-light that sears the dead and blinds them for a moment.", "Tier II - Pillar of the Void: your heavy attack calls a pillar of void-light down on the one ahead.",
 				  "Tier III - Void Orbit: three orbs of void-light circle you while the staff is drawn; one at a time they fly at the nearest of the dead and burst on it, each fading back in 5 s later." } },
 			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
@@ -4449,7 +4449,7 @@ namespace coa::Classes
 				Gun::AreaHurt(at, r, (big ? 0.55f : 0.4f) * pw, "");
 				for (auto* f : NearFoes(at, r, 20)) { Gun::Burn(f, whole * 0.04f * pw, 3.0f); Gun::Knock(f, 0.6f); }
 			});
-			logger::info("swords: the Void Quarterstaff's pillar ({})", big ? "great" : "small");
+			logger::info("swords: the Void Staff's pillar ({})", big ? "great" : "small");
 			return;
 		}
 		// (seen in game: a burst and ring set off 120 units before your eyes filled the whole screen orange as the cyclone rose)
@@ -4802,7 +4802,7 @@ namespace coa::Classes
 	bool FlaskSwingBlocked(bool a_left)
 	{
 		const int el = FlaskHeld(a_left);
-		if (el < 0 || el == 6) return false;   // (the Mutagen Staff: Skyrim's staff cast plays)
+		if (el < 0 || el == 6) return false;   // (the Flask Lock Pistol: Skyrim's staff cast plays)
 		// (Noah: "my character is still making swing grunt sounds when throwing") Skyrim's own swing never plays with a flask in
 		// hand - its grunt came with it, whatever voice you had; the throw is all ours (the arm posed by hand, Gun's PoseThrow)
 		return true;
@@ -4889,7 +4889,7 @@ namespace coa::Classes
 		auto* mut = FlaskItem(6) ? FlaskItem(6)->As<RE::TESObjectWEAP>() : nullptr;
 		auto* f = Lookup(0x18B75A, "NewArmoury.esp");   // Animated Armoury's Dwarven Quarterstaff
 		auto* s = f ? f->As<RE::TESObjectWEAP>() : nullptr;
-		if (!mut || !s) { logger::warn("alchemist: the Mutagen Staff can't take the Dwarven Quarterstaff's look - is Animated Armoury installed?"); return; }
+		if (!mut || !s) { logger::warn("alchemist: the Flask Lock Pistol can't take the Dwarven Quarterstaff's look - is Animated Armoury installed?"); return; }
 		// (Noah, 2026-11-20: "use our mutagen staff model but the dwarven quarter staff attack animations") the quarterstaff's swings,
 		// reach and sounds; our own staff in the hands (tools/modelconv/qsfit.cpp: grown to a quarterstaff's length, gripped as one)
 		const std::string ownModel = mut->GetModel() ? mut->GetModel() : "";
@@ -4906,11 +4906,11 @@ namespace coa::Classes
 				auto* k = mut->keywords[i];
 				if (k && (k->GetFormID() == 0x01E716 || k->GetFormID() == 0x08F958) && !s->HasKeyword(k)) drop.push_back(k);
 			}
-			if (!drop.empty()) mut->RemoveKeywords(drop), logger::info("alchemist: the Mutagen Staff's staff keywords ({}) taken off", drop.size());
+			if (!drop.empty()) mut->RemoveKeywords(drop), logger::info("alchemist: the Flask Lock Pistol's staff keywords ({}) taken off", drop.size());
 		}
 		mut->attackDamage = 50;  // (Noah, 2026-11-20: "light attack and heavy attack is normal and 50 damage on contact")
 		mut->formEnchanting = nullptr, mut->amountofEnchantment = 0;   // (no staff cast of Skyrim's: its beam and flasks are ours)
-		logger::info("alchemist: the Mutagen Staff takes the look of {} - swung as a quarterstaff", s->GetName());
+		logger::info("alchemist: the Flask Lock Pistol takes the look of {} - swung as a quarterstaff", s->GetName());
 	}
 	void MutagenBlock(bool a_down) { g_mq.block = a_down; }
 	void MutagenPower()
@@ -4951,7 +4951,7 @@ namespace coa::Classes
 		const int el = FlaskHeld(a_left);
 		if (el < 0 || Gun::Throwing()) return;
 		// (Noah, 2026-11-11: "all the weapons/ wonders are usable for all classes. So people can mix and match their own builds
-		// with the loot available") the flasks and the Mutagen Staff answer to anyone
+		// with the loot available") the flasks and the Flask Lock Pistol answer to anyone
 		if (el == 6) { GauntletPress(a_left); return; }   // (Noah: the Mutagen Gauntlet's beam - held, not thrown)
 		// (Noah, Dec 5 - "Both") pressed: nothing yet - let go soon and it is tossed, hold and an arc shows where it will land
 		if (el >= 0 && el < 6) {
@@ -4960,7 +4960,7 @@ namespace coa::Classes
 		}
 		float& cool = el == 6 ? g_philCool : g_flaskCool;
 		if (cool > 0) {
-			if (el == 6) Hud::Hint(fmt::format("The Mutagen Staff is recharging ({:.0f} s)", std::ceil(cool)), 1.5f);
+			if (el == 6) Hud::Hint(fmt::format("The Flask Lock Pistol is recharging ({:.0f} s)", std::ceil(cool)), 1.5f);
 			return;
 		}
 		cool = el == 6 ? 30.0f :   /* (Noah: the Mutagen Gauntlet "once every 30s") */ 0.9f * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f) * Perks::FlaskCostMult();
@@ -5110,7 +5110,7 @@ namespace coa::Classes
 			const bool sheathedNow = now == RE::WEAPON_STATE::kSheathed && was != RE::WEAPON_STATE::kSheathed && was != RE::WEAPON_STATE::kWantToDraw;
 			was = now;
 			// (Noah, 2026-11-26: "when I sheath the mutagen staff ... it turns into the Shadow Flame Scythe. And then if I put it away
-			// ... it gives me the Spellbound Rapier") the Mutagen Staff is a weapon of its own, never one of the flasks the scythe
+			// ... it gives me the Spellbound Rapier") the Flask Lock Pistol is a weapon of its own, never one of the flasks the scythe
 			// swaps with - and the swap is the Alchemist's alone
 			auto thrown = [](bool a_left) { const int el = FlaskHeld(a_left); return el >= 0 && el < 6 ? el : -1; };
 			for (bool left : { false, true }) if (const int el = thrown(left); el >= 0) g_lastFlask[left ? 1 : 0] = FlaskItem(el)->GetFormID();

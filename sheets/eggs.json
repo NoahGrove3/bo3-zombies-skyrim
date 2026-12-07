@@ -211,7 +211,7 @@
    "cls": "ranger",
    "title": "The Elixir of Aetherius",
    "reward": "wonder",
-   "rewardText": "The Greybeards call you to High Hrothgar: the Mutagen Staff waits in the great hall.",
+   "rewardText": "The Greybeards call you to High Hrothgar: the Flask Lock Pistol waits in the great hall.",
    "steps": [
     {
      "type": "touch",

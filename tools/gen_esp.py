@@ -114,7 +114,7 @@ FLASKS = [('fire', 'Fire Flask', 'Bursts into flame where it lands.'),
           ('poison', 'Acid Flask', 'Bursts into a corroding splash where it lands.'),
           ('sun', 'Holy Water', 'Bursts into searing holy light where it lands.'),
           ('blood', 'Voidglass Flask', 'Shatters and drags the dead in to where it broke.'),
-          ('philosopher', "Mutagen Staff", "The Alchemist's wonder, a quarterstaff. Hold block: throws a flask every 0.5 s, cycling the six elements. Light and heavy: staff strikes for 50 damage.")]
+          ('philosopher', "Flask Lock Pistol", "The Alchemist's wonder, a quarterstaff. Hold block: throws a flask every 0.5 s, cycling the six elements. Light and heavy: staff strikes for 50 damage.")]
 FLASK_TIERS = ' Tier I: the burst reaches 50% wider. Tier II: its kills burst too. Legendary: a greater burst of its own.'
 for e, label, text in FLASKS:
     pd = bytearray(tsub('proj_bullet', 'DATA'))
@@ -189,7 +189,7 @@ for e, label, text in FLASKS:
         for name, hx in T['weap_staff']['subs']:
             b = bytes.fromhex(hx)
             if name == 'EDID': b = z('COA_Flask_' + e)
-            elif name == 'FULL': b = z('Mutagen Staff')
+            elif name == 'FULL': b = z('Flask Lock Pistol')
             elif name == 'MODL': b = z('CurseOfAlduin\\alchemist\\mutagen_staff_qs.nif')   # (Noah, 2026-11-20: our model, held as a quarterstaff - tools/modelconv/qsfit.cpp)
             elif name == 'EITM': b = struct.pack('<I', fid('ENCH', 'mutagenstaff'))
             elif name == 'EAMT': b = struct.pack('<H', 3000)
@@ -228,6 +228,7 @@ PW_KIND = {   # template, animation type, speed, reach, weight, its keywords (We
     'greatsword': ('weap_draugr_gs', 5, 0.75, 1.3, 18.0, (0x06D931, 0x08F958)),
     'battleaxe': ('weap_draugr_gs', 6, 0.7, 1.3, 24.0, (0x06D932, 0x08F958)),
     'warhammer': ('weap_draugr_gs', 6, 0.65, 1.3, 26.0, (0x06D930, 0x08F958)),
+    'mace': ('weap_daedricmace', 4, 0.9, 1.0, 14.0, (0x01E714, 0x08F958)),   # (Dec 7: the Keyhammer, one-handed)
     'bow': ('weap_longbow', 7, 1.0, 1.0, 10.0, (0x01E715, 0x08F958)),
     # (Noah: the scythes - Battle Scythe's models, the MCO scythe moveset) a two-handed axe that carries our scythe keyword: the
     # moveset's DAR folders ask for it (tools/install_scythes), so other battleaxes and warhammers keep their own swings
@@ -693,7 +694,7 @@ LGS = {'radiant': 'silver', 'carian': 'stahlrim', 'shadowflame': 'daedric', 'spe
 def lgs(k): return f'Light Greatswords\\{LGS[k]}\\LightGreatsword.nif'
 # (Noah: "hang them at the hip") the four class swords: our copies sheathed at the hip (src/ArmorForge.cpp BuildHipBlades)
 def hip(k): return f'CurseOfAlduin\\hipblades\\{LGS[k]}.nif'
-crystal_weapon('riftblade', 'COA_Riftblade', 'Void Quarterstaff', hip('radiant'), '1st_riftblade',
+crystal_weapon('riftblade', 'COA_Riftblade', 'Void Staff', hip('radiant'), '1st_riftblade',
     SWORD_DESC['radiant'],
     (900, 10.0, 10))
 crystal_weapon('carianblade', 'COA_CarianBlade', 'Carian Wand', hip('carian'), '1st_kvblue',
@@ -1551,7 +1552,7 @@ def guide_text():
            "[pagebreak]", h("The Wonder Weapons"),
            p("<b>Soulcaller's Staff</b> (Summoner) - its beam takes the souls of the dead it kills; every 20 souls a spectral sabre cat fights at your side, three at most."),
            p("<b>Staff of Magnus</b> (Destruction) - its beam drains the dead and feeds your magicka, and erupts where it lets go."),
-           p("<b>Mutagen Staff</b> (Alchemist) - its beam pierces the dead, pouring each of its six elements in turn."),
+           p("<b>Flask Lock Pistol</b> (Alchemist) - its beam pierces the dead, pouring each of its six elements in turn."),
            p("<b>Dragon Slayer</b> (Spellsword) - every hit carries the spell in your other hand."),
            p("When the three dragons fall, every wonder wakes to its <b>Legendary</b> form."),
            "[pagebreak]", h("The Three Dragons"),
@@ -1691,7 +1692,7 @@ recs['ACTI'].append(record('ACTI', fid('ACTI', 'rel_portal'), [sub('EDID', z('CO
 # (Noah: "just use High Hrothgar's building") the wonders and Alduin's Bane float in the great hall to be taken up, each in a soft
 # glow, and a fiery pillar holds the Hall's rewards: nameless activators (no prompt of Skyrim's - src/Echo.cpp aims and takes them)
 # (Noah, 2026-11-18: the old wonders' leftovers out) each class's wonder floats as itself: the Summoner's Soulcaller's Staff
-# (Fulcimentum's Glass Staff), the Alchemist's Mutagen Staff; their greyed likenesses made by tools/modelconv/ghostnif.cpp
+# (Fulcimentum's Glass Staff), the Alchemist's Flask Lock Pistol; their greyed likenesses made by tools/modelconv/ghostnif.cpp
 for key, model, r in (('hf_gravecaller', 'SSS\\GlassStaff.nif', 80), ('hf_frostbinder', 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', 80),
                       ('hf_wolfcrown', 'CurseOfAlduin\\alchemist\\mutagen_staff.nif', 80), ('hf_barrowhorn', 'CurseOfAlduin\\slayer\\dragonslayer.nif', 60),
                       ('hf_bane', lgs('bane'), 90), ('hf_glow', 'CurseOfAlduin\\fx\\hall_glow.nif', 60),

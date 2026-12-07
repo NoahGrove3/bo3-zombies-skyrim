@@ -406,7 +406,7 @@
    "sys": "classes",
    "t": "Summoner: Void Strike, Pillar of the Void, Void Orbit",
    "st": "ready",
-   "what": "As the Void Quarterstaff's card names them. Void Strike (Tier I): each strike flares with void-light that sears the dead and blinds them for a moment. Pillar of the Void (Tier II): your heavy calls a pillar of void-light down on the one ahead. Void Orbit (Tier III): three orbs of void-light circle you while the staff is drawn, flying one at a time at the nearest of the dead.",
+   "what": "As the Void Staff's card names them. Void Strike (Tier I): each strike flares with void-light that sears the dead and blinds them for a moment. Pillar of the Void (Tier II): your heavy calls a pillar of void-light down on the one ahead. Void Orbit (Tier III): three orbs of void-light circle you while the staff is drawn, flying one at a time at the nearest of the dead.",
    "how": "The Summoner at Tier III: draw the staff in a fight.",
    "look": "Purple orbs flying out one at a time, coming back one by one.",
    "note": "Last test (3edd0b7): \"I want the preview effects in this workshop to be exactly how it shows in game if not better\"; \"still using the old ... attacks\".",
@@ -492,10 +492,10 @@
   {
    "id": "cw_mutagen1p",
    "sys": "classes",
-   "t": "Mutagen Staff in first person",
+   "t": "Flask Lock Pistol in first person",
    "st": "done",
    "what": "A first-person model of its own, set lower in the hand so your hand no longer passes through its head.",
-   "how": "Alchemist with the Mutagen Staff: first person, idle and swinging.",
+   "how": "Alchemist with the Flask Lock Pistol: first person, idle and swinging.",
    "look": "Your hand on the shaft, the head well above it.",
    "note": "\"my players hand clipping through the head of the staff\".",
    "since": "3938d82"
@@ -503,9 +503,9 @@
   {
    "id": "cw_sheath",
    "sys": "classes",
-   "t": "Sheathing the Mutagen Staff",
+   "t": "Sheathing the Flask Lock Pistol",
    "st": "idea",
-   "what": "Your note: it must stay the Mutagen Staff when drawn and sheathed. Not started yet.",
+   "what": "Your note: it must stay the Flask Lock Pistol when drawn and sheathed. Not started yet.",
    "how": "",
    "look": "",
    "note": "Failed last test (no note).",
@@ -741,10 +741,10 @@
    "sys": "wonders",
    "t": "The wonders' looks, each with its second",
    "st": "replaced",
-   "what": "Replaced by the weapon looks made subtle (Dec 4, 5547969): a thin edge glint and a blade ribbon on every swing - the old flames, mist, sparks and clouds are gone. Before: Your picks: the Soulcaller Conjurer's Runes + Soul Wisps; the Mutagen Staff Transmutation Runes + Living Mutagen (on its orb); the Dragon Slayer Golden Mist + Sovngarde Light; Alduin's Bane Words of Power + World-Eater's Fire; the Javelin Elemental Edge + Wyrm Ember. (The Soulcaller's and the Slayer's changed in the doc on Nov 29 morning; the game wears them from 243679a, your answer.)",
+   "what": "Replaced by the weapon looks made subtle (Dec 4, 5547969): a thin edge glint and a blade ribbon on every swing - the old flames, mist, sparks and clouds are gone. Before: Your picks: the Soulcaller Conjurer's Runes + Soul Wisps; the Flask Lock Pistol Transmutation Runes + Living Mutagen (on its orb); the Dragon Slayer Golden Mist + Sovngarde Light; Alduin's Bane Words of Power + World-Eater's Fire; the Javelin Elemental Edge + Wyrm Ember. (The Soulcaller's and the Slayer's changed in the doc on Nov 29 morning; the game wears them from 243679a, your answer.)",
    "how": "Draw each wonder and look at it.",
    "look": "Each in your picked look with the second laid over it.",
-   "note": "Last test (3edd0b7): Soulcaller flat from some angles; the Mutagen Staff's look below its orb. Now the aura on each, and the Mutagen look on the orb in first person.",
+   "note": "Last test (3edd0b7): Soulcaller flat from some angles; the Flask Lock Pistol's look below its orb. Now the aura on each, and the Mutagen look on the orb in first person.",
    "since": "f88dc6b",
    "old": "Replaced by \"Weapon looks: a thin edge glint, and a trail on every swing\" (Dec 4, your note: more subtle, the blade clear to see)."
   },
@@ -774,10 +774,10 @@
   {
    "id": "wd_mutagenstrike",
    "sys": "wonders",
-   "t": "Mutagen Staff: Mutating Strike",
+   "t": "Flask Lock Pistol: Mutating Strike",
    "st": "done",
    "what": "Your pick for its staff strike: each strike marks the one struck, and a second later the mark bursts as the next flask's element in turn - fire, frost, shock, acid, holy water, voidglass - like the block's flasks.",
-   "how": "Strike the dead several times with the Mutagen Staff.",
+   "how": "Strike the dead several times with the Flask Lock Pistol.",
    "look": "A burst a second after each strike, a different element each time, cycling through all six.",
    "note": "\"got the mutating strike make it cycle through the flask effects like the block does.\"",
    "since": "3edd0b7"
@@ -2263,10 +2263,10 @@
   {
    "id": "wd_docpicks",
    "sys": "wonders",
-   "t": "The Soulcaller, the Dragon Slayer and the Mutagen Staff as the doc has them",
+   "t": "The Soulcaller, the Dragon Slayer and the Flask Lock Pistol as the doc has them",
    "st": "replaced",
-   "what": "Replaced by the weapon looks made subtle (Dec 4, 5547969): a thin edge glint and a blade ribbon on every swing - the old flames, mist, sparks and clouds are gone. Before: Your answers (Nov 29 evening): the doc had saved new picks for three wonders that never reached the game. Now the game matches: the Soulcaller's Staff in Conjurer's Runes with Soul Wisps; the Dragon Slayer in Golden Mist with Sovngarde Light; the Mutagen Staff's strike is Acid Splash - each strike splashes acid off its head over the dead in front of you (it was Mutating Strike).",
-   "how": "Draw the Soulcaller and the Dragon Slayer (the Tester's Kit); strike the dead with the Mutagen Staff.",
+   "what": "Replaced by the weapon looks made subtle (Dec 4, 5547969): a thin edge glint and a blade ribbon on every swing - the old flames, mist, sparks and clouds are gone. Before: Your answers (Nov 29 evening): the doc had saved new picks for three wonders that never reached the game. Now the game matches: the Soulcaller's Staff in Conjurer's Runes with Soul Wisps; the Dragon Slayer in Golden Mist with Sovngarde Light; the Flask Lock Pistol's strike is Acid Splash - each strike splashes acid off its head over the dead in front of you (it was Mutating Strike).",
+   "how": "Draw the Soulcaller and the Dragon Slayer (the Tester's Kit); strike the dead with the Flask Lock Pistol.",
    "look": "Runes and wisps on the Soulcaller's head; a golden mist and light on the Slayer; an acid burst and pool in front of you with each Mutagen strike.",
    "note": "",
    "since": "74f52ce"
@@ -3525,7 +3525,7 @@
    "sys": "classes",
    "t": "The Summoner in its robe's dark purple",
    "st": "ready",
-   "what": "Your ask (Dec 5): \"change the weapon and ability effect color from gold to dark purple to match the class color and armor\" - everything, matched to the robe. The staff's glow and swing trail, its light bolt, Void Strike, the Pillar of the Void, the orbs, the heavy's beam and ring, the ultimate's ring, and the armour's sheen, mantle and embers. Its moves renamed (your picks) and the staff is the Void Quarterstaff. The Aetherial Host's wolves: see the purple ghosts below.",
+   "what": "Your ask (Dec 5): \"change the weapon and ability effect color from gold to dark purple to match the class color and armor\" - everything, matched to the robe. The staff's glow and swing trail, its light bolt, Void Strike, the Pillar of the Void, the orbs, the heavy's beam and ring, the ultimate's ring, and the armour's sheen, mantle and embers. Its moves renamed (your picks) and the staff is the Void Staff. The Aetherial Host's wolves: see the purple ghosts below.",
    "how": "The Summoner at each tier: draw the staff, light and heavy attacks, the ultimate; look at the armour.",
    "look": "Dark purple everywhere gold was.",
    "note": "",
@@ -4251,9 +4251,31 @@
    "sys": "classes",
    "t": "Every weapon model remade from your reference images",
    "st": "building",
-   "what": "Your ask (Dec 7): \"I want the weapon models to look like the ones in the images attached as close as possible\" - all 25 references in; the Gravebell Mace keeps its look (your note). Built from scratch here (no one else's mesh or art): the four class weapons (the Shadowflame Scythe, the one-headed Singularity quarterstaff, the Carian Wand, the Spellsword's longsword), the ten Dragon Priest relics, the Tablet weapons (Eclipse Edge now a greatsword, Rimewick now an ice trident), the Wyrmspine Javelin, the Soulcaller's Staff, the Dragon Slayer, Alduin's Bane and the new Alchemist wonder, the Flask Lock Pistol (in place of the Mutagen Staff). Each shown beside its reference here for your OK before it goes in.",
+   "what": "Your ask (Dec 7): \"I want the weapon models to look like the ones in the images attached as close as possible\" - all 25 references in; the Gravebell Mace keeps its look (your note). Built from scratch here (no one else's mesh or art): the four class weapons (the Shadowflame Scythe, the one-headed Singularity quarterstaff, the Carian Wand, the Spellsword's longsword), the ten Dragon Priest relics, the Tablet weapons (Eclipse Edge now a greatsword, Rimewick now an ice trident), the Wyrmspine Javelin, the Soulcaller's Staff, the Dragon Slayer, Alduin's Bane and the new Alchemist wonder, the Flask Lock Pistol (in place of the Flask Lock Pistol). Each shown beside its reference here for your OK before it goes in.",
    "how": "",
    "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "ren_dec7",
+   "sys": "classes",
+   "t": "Renamed: the Void Staff and the Flask Lock Pistol",
+   "st": "ready",
+   "what": "Your notes (Dec 7): \"Change the name to Void Staff\", \"Update the name to Flask Lock Pistol\". Both renamed on the weapon, its card, hints, the codex, guides and the Echo Altar's label. The Flask Lock Pistol still wears the Mutagen Staff's model until its new one is made. Three voiced lines still say \"Mutagen Staff\" (the Elixir of Aetherius quest's opening and closing lines, and the Echo Altar's line), until they are re-voiced.",
+   "how": "Take the Summoner and the Alchemist (the Tester's Kit): read the names in the inventory, the weapon cards and the hints.",
+   "look": "\"Void Staff\" and \"Flask Lock Pistol\" everywhere.",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "kh_onehand",
+   "sys": "classes",
+   "t": "The Jailor's Keyhammer, one-handed",
+   "st": "ready",
+   "what": "Your note (Dec 7): \"I want to make this weapon a one handed hammer\". It is a one-handed mace now: 30 damage (one-handed swings, faster), its model shrunk to two-thirds and held near the haft's foot, hung at the hip. Its new model comes with the others.",
+   "how": "Take the Keyhammer (Riverwood's relic): draw it, swing light and heavy, sheathe it.",
+   "look": "Held in one hand at a mace's size; its green look and chains still on it.",
    "note": "",
    "since": ""
   },
@@ -4359,6 +4381,30 @@
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "How should the weapon models be made to match your references?",
+   "pick": "Free, on your PC (Hunyuan3D-2, image to 3D), then cleaned, textured and converted",
+   "where": "chat",
+   "done": "Waiting on Hunyuan3D-2 installed through Pinokio on your PC."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "The references are other people's artwork: how should the released models treat them?",
+   "pick": "Close, with small changes",
+   "where": "chat",
+   "done": "Each model as close as possible in shape, detail and quality, with small changes so the design is ours."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "The renames (Void Staff, Flask Lock Pistol) and the one-handed Keyhammer: now or with the new models?",
+   "pick": "Yes, do them now",
+   "where": "chat",
+   "done": "Built (see Systems): both renamed everywhere the game shows them, but the three voiced lines; the Keyhammer one-handed."
+  },
   {
    "when": "2026-12-07",
    "sys": "classes",
@@ -7634,7 +7680,7 @@
    [
     "Wonder Weapons",
     "The four wonders",
-    "Soulcaller's Staff, Wyrmspine Javelin, Mutagen Staff, Dragon Slayer: each earned by a hidden quest."
+    "Soulcaller's Staff, Wyrmspine Javelin, Flask Lock Pistol, Dragon Slayer: each earned by a hidden quest."
    ],
    [
     "Easter eggs",
@@ -7863,7 +7909,7 @@
    "id": "summoner",
    "lk": "radiant",
    "name": "Summoner",
-   "weapon": "Void Quarterstaff",
+   "weapon": "Void Staff",
    "now": "Steel, Ebony, Daedric, Dragonbone by tier (Animated Armoury)",
    "cands": [
     {
@@ -10578,7 +10624,7 @@
     {
      "t": "The Elixir of Aetherius",
      "cls": "ranger",
-     "reward": "The Greybeards call you to High Hrothgar: the Mutagen Staff waits in the great hall.",
+     "reward": "The Greybeards call you to High Hrothgar: the Flask Lock Pistol waits in the great hall.",
      "open": "Every element can be bottled... even the curse. Brew the Elixir of Aetherius, and the Mutagen Staff will be yours.",
      "steps": [
       {
@@ -22213,7 +22259,7 @@
    "id": "mutagen",
    "key": "flaskweap_philosopher",
    "cls": "alchemist",
-   "name": "Mutagen Staff",
+   "name": "Flask Lock Pistol",
    "el": "poison",
    "look": "o1",
    "who": "Alchemist's wonder (The Elixir of Aetherius)",
@@ -23199,8 +23245,8 @@
    "name": "Jailor's Keyhammer",
    "priest": "Vahlok the Jailor",
    "city": "Riverwood",
-   "kind": "warhammer",
-   "dmg": 42,
+   "kind": "mace",
+   "dmg": 30,
    "hit": "Hits shackle the dead in place.",
    "heavy": "Chains yank the nearby dead together.",
    "look": "o1",
@@ -24043,7 +24089,7 @@
     },
     {
      "id": "wd_mutagen",
-     "name": "The Mutagen Staff",
+     "name": "The Flask Lock Pistol",
      "cls": "alchemist",
      "key": "flaskweap_philosopher",
      "styles": [
@@ -41060,7 +41106,7 @@
      },
      {
       "id": "wl_summoner",
-      "name": "Void Quarterstaff",
+      "name": "Void Staff",
       "grp": "Class weapons",
       "sub": "Summoner",
       "what": "Its look on the two heads only.",
@@ -41236,7 +41282,7 @@
      },
      {
       "id": "wl_mutagen",
-      "name": "Mutagen Staff",
+      "name": "Flask Lock Pistol",
       "grp": "Wonders",
       "sub": "Alchemist's wonder (The Elixir of Aetherius)",
       "what": "",
@@ -41616,7 +41662,7 @@
      },
      {
       "id": "wd_mutagen",
-      "name": "Mutagen Staff",
+      "name": "Flask Lock Pistol",
       "grp": "Alchemist's wonder (The Elixir of Aetherius)",
       "sub": "",
       "what": "Hold block: throws a flask every 0.5 s, cycling the six elements. Power attack: throws the next flask. And its normal staff attacks.",
@@ -42887,6 +42933,8 @@
   }
  ],
  "shaOrder": {
+  "70847e7": 1796656998,
+  "83037a9": 1796656973,
   "462a770": 1796629758,
   "14d6b93": 1796628081,
   "b8da2f2": 1796623149,

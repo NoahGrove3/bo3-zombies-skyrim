@@ -297,7 +297,7 @@ W['slayer'] = (('gold', 'white'), [
 
 # ---------------------------------------------------------------- two more each (Noah, 2026-11-25: "add 2 more for each weapon on the
 # weapon looks" - five to pick from), each its own idea for that weapon, not a recolour of its first three
-# (Noah, 2026-11-26: "Whole-weapon effects on the Mutagen Staff, the Soulcaller Staff and the javelin") their five looks each
+# (Noah, 2026-11-26: "Whole-weapon effects on the Flask Lock Pistol, the Soulcaller Staff and the javelin") their five looks each
 W['flaskweap_philosopher'] = (('poison', 'purple'), [
     L('Living Mutagen', 'Green-violet light swirling in the glass head, bubbling up the brass.',
       [E('molten_strip', 1.6, 1.0, 3.0, 1.0, 0.8), E('sig_embers', 2.4, 1.4, 1.2, 0.8, 0.8, along='axis', col='c2')], [Fc('sk_swirls', 'all', 14.0, 0.45, scroll=4.0), Fc('halo_shell', 'edge', 12.0, 0.3, pulse=(2.5, 0.6, 1.2), col='c2')]),

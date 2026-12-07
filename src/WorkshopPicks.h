@@ -283,12 +283,12 @@ namespace coa::Picks
 		{ "Bloodmoon Scythe", "w:bloodmoon" },
 		{ "Wyrmspine Javelin", "w:javelin" },
 		{ "Soulcaller's Staff", "w:soulcaller" },
-		{ "Mutagen Staff", "w:mutagen" },
+		{ "Flask Lock Pistol", "w:mutagen" },
 		{ "Dragon Slayer", "w:slayer" },
 		{ "Alduin's Bane", "w:bane" },
 		{ "Shadowflame Scythe", "w:scythe" },
 		{ "Carian Wand", "w:wand" },
-		{ "Void Quarterstaff", "w:staff" },
+		{ "Void Staff", "w:staff" },
 		{ "Spellbound Rapier", "w:rapier" },
 	};
 	inline constexpr std::pair<const char*, const char*> kOwnerCard[] = {

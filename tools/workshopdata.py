@@ -24,7 +24,7 @@ FEEL = {'classes': [
      'opts': [['a1', 'As it is now', 'No hit-stop, no shake.', P(0, 0, 0, 0)], ['a2', 'Weighty', 'Each blow stops a beat; a heavy stops longer and shakes the screen.', P(50, 110, 45, 15)],
               ['a3', 'Subtle', 'Half of that.', P(25, 60, 22, 0)], ['a4', 'Brutal', 'A crunch on every blow.', P(80, 180, 75, 25)]], 'rec': 'a2',
      'why': 'Big weapons should feel big: the stop sells the weight, the shake sells the power attack.'},
-    {'id': 'magic', 'name': 'Wands, staffs and flasks', 'who': 'Carian Wand, Radiant Quarterstaff (its bolts), Soulcaller\'s and Mutagen Staffs, the Wandering Star, the flasks', 'item': 'wand', 'key': 'wand_heavy',
+    {'id': 'magic', 'name': 'Wands, staffs and flasks', 'who': 'Carian Wand, Radiant Quarterstaff (its bolts), Soulcaller\'s and Flask Lock Pistols, the Wandering Star, the flasks', 'item': 'wand', 'key': 'wand_heavy',
      'opts': [['a1', 'As it is now', 'No hit-stop, no shake.', P(0, 0, 0, 0)], ['a2', 'Impact only', 'No stop on casts; a small shake when a great bolt lands.', P(0, 0, 25, 10)],
               ['a3', 'Subtle', 'A smaller shake.', P(0, 0, 12, 0)], ['a4', 'Punchy', 'A short stop and a shake on each great bolt.', P(20, 60, 45, 15)]], 'rec': 'a2',
      'why': 'Spells hit far from you: stopping the screen on them feels wrong, but a shake on the big ones lands.'},

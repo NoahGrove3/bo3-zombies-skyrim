@@ -419,7 +419,7 @@ namespace coa
 		bool     g_hallSwept = false;  // (what a save kept standing in the hall: taken away once, made again fresh)
 		std::array<int, 5> g_hallKind{};
 		std::array<bool, 5> g_hallFixed{};   // (held still, and its ghostly look laid on, once its 3D is in)
-		// (Noah, 2026-11-19: "the soulcaller staff needs to be centered with the stone engraving", the Mutagen Staff too; the Staff
+		// (Noah, 2026-11-19: "the soulcaller staff needs to be centered with the stone engraving", the Flask Lock Pistol too; the Staff
 		// of Magnus "looks small ... not the same size as the other staffs") each wonder's own middle and size, read from its
 		// model once it's drawn: turned about its true middle, centred on the relief, and the three staffs at one length
 		struct Native { RE::NiPoint3 c; float r = 0; };
@@ -748,7 +748,7 @@ namespace coa
 				RE::NiPoint3 mc{ 0, kFloatMid[i], 0 };
 				if (i < 4 && g_native[i].r > 0) {
 					mc = g_native[i].c;
-					// the Staff of Magnus and the Mutagen Staff as long as the Soulcaller's Staff floats (its own size kept)
+					// the Staff of Magnus and the Flask Lock Pistol as long as the Soulcaller's Staff floats (its own size kept)
 					if ((i == 1 || i == 2) && g_native[0].r > 0) sc = g_native[0].r * kFloatScale[0] / g_native[i].r;
 				}
 				const RE::NiPoint3 mid = FloatSpots()[i].at + RE::NiPoint3{ 0, 0, bob };

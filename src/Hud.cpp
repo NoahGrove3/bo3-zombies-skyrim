@@ -762,9 +762,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// design" - the drafts approved) a motto, then what it fights with, how it grows, what it starts with
 			static const Card kCards[4] = {
 				{ "SUMMONER", "Conjurer of the College of Winterhold", IM_COL32(170, 120, 255, 255), "Never fight alone.",
-				  "Summoned beasts, the risen dead, Daedra and Dwemer machines, with the Void Quarterstaff in hand",
+				  "Summoned beasts, the risen dead, Daedra and Dwemer machines, with the Void Staff in hand",
 				  "Each freed city opens a new family of summons; every one can be raised to Legendary",
-				  "Void Quarterstaff \xC2\xB7 Conjure Wolf \xC2\xB7 Conjure Skeleton \xC2\xB7 Summoner Set" },
+				  "Void Staff \xC2\xB7 Conjure Wolf \xC2\xB7 Conjure Skeleton \xC2\xB7 Summoner Set" },
 				{ "DESTRUCTION", "Battle-mage of the College of Winterhold", IM_COL32(255, 120, 60, 255), "Unmake the dead with the elements.",
 				  "Fire, frost, shock, sun and arcane spells cast from range, and the Carian Wand",
 				  "Freed cities open new elements; every spell and the wand climb to Legendary",
@@ -8136,7 +8136,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		// (Noah: "I also want the quest & new shout unlocked UI to come back") the quests' own lines - a trial taken up, its
 		// progress, a trial or a hidden quest done, a city freed, a relic reclaimed - cross the screen again, as the shout learned
 		// does; every other banner stays in the log
-		// (Noah, 2026-11-23: "remove all of these pop ups ... keep the hints for Carian Wand and Mutagen Staff") the quests'
+		// (Noah, 2026-11-23: "remove all of these pop ups ... keep the hints for Carian Wand and Flask Lock Pistol") the quests'
 		// lines go to the log only now; the two weapons' hints (Hint) are the only lines still shown across the screen
 		void QuestBanner(std::string a_text, float a_seconds)
 		{

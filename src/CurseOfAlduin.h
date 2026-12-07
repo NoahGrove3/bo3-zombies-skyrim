@@ -515,7 +515,7 @@ namespace coa
 		struct CodexSnap { int cls{ -1 }, nights{ 0 }, freed{ 0 }, points{ 0 }; std::string wonder; std::vector<CodexKit> kit; };
 		CodexSnap          Codex();
 		void               MutagenLook();                        // (data loaded: the look taken)
-		bool               MutagenInHand();                      // the Mutagen Staff drawn in your hands
+		bool               MutagenInHand();                      // the Flask Lock Pistol drawn in your hands
 		void               MutagenBlock(bool a_down);            // the block button pressed / let go with it drawn
 		void               MutagenPower();                       // a power attack swung with it
 		void               LadderKill(RE::Actor* a_killer);   // (the ladder) a kill fills the held class weapon's meter
@@ -1456,7 +1456,7 @@ namespace coa
 		void        Subtitle(std::string a_text, float a_seconds);     // a spoken line in the HUD's own subtitle line (Edge UI), if the MCM's subtitles are on
 		void        SetUltimate(float a_fill);   // (the ladder) the held class weapon's kill meter 0..1, -1 hidden
 		void        WeaponCard(std::string a_title, std::string a_text, float a_seconds);   // (Noah, Nov 26 doc) the held weapon's lore card, bottom right
-		void        Hint(std::string a_text, float a_seconds);         // a weapon's hint across the screen (the Carian Wand, the Mutagen Staff - the only ones left)
+		void        Hint(std::string a_text, float a_seconds);         // a weapon's hint across the screen (the Carian Wand, the Flask Lock Pistol - the only ones left)
 		void        ShoutLearned(std::string_view a_name, std::string_view a_words);  // the shout-learned pop-up (the one banner still shown)
 		void        Say(std::string a_who, std::string a_line, float a_seconds = 4.5f);  // a townsperson's words, as a subtitle
 		void        Essence(const RE::NiPoint3& a_at);  // a kill's essence flies from the body to your count

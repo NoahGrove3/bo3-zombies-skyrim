@@ -50,7 +50,7 @@ def build(data, names):
     G = []
     G.append(dict(id='spells', title='Class spells', about='All 79 altar spells, by class and ladder. Skyrim\'s own stay as they are; the 35 from Mysticism and Apocalypse are being rebuilt as ours under the names you picked.', items=spells(names)))
     looks = [dict(id='wl_scythe', name='Shadowflame Scythe', grp='Class weapons', sub='Alchemist', what='Shadowflame along the blade\'s edges, stronger each tier.', status='film')]
-    for cid, nm, w in (('summoner', 'Void Quarterstaff', 'Its look on the two heads only.'), ('destruction', 'Carian Wand', 'Its look on the wand\'s crown.'), ('spellsword', 'Spellbound Rapier', 'The element of the spell in your other hand, along the blade.')):
+    for cid, nm, w in (('summoner', 'Void Staff', 'Its look on the two heads only.'), ('destruction', 'Carian Wand', 'Its look on the wand\'s crown.'), ('spellsword', 'Spellbound Rapier', 'The element of the spell in your other hand, along the blade.')):
         looks.append(dict(id=f'wl_{cid}', name=nm, grp='Class weapons', sub=cid.title(), what=w, status='film'))
     looks += [dict(id=f'wl_{r["id"]}', name=r['name'], grp='Dragon Priest relics', sub=r['priest'], what='', status='film') for r in data['relics']]
     looks += [dict(id=f'wl_{t["id"]}', name=t['name'], grp='Tablet weapons', sub=t.get('kind', ''), what='', status='film')

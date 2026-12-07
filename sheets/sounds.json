@@ -14162,7 +14162,7 @@
    "layer": "none",
    "atten": 0,
    "loop": false,
-   "use": "(his Sounds tab) Mutagen Staff: drawn"
+   "use": "(his Sounds tab) Flask Lock Pistol: drawn"
   },
   {
    "id": "sx_mutagen_idle_loop",
@@ -14180,7 +14180,7 @@
    "layer": "none",
    "atten": 0,
    "loop": true,
-   "use": "(his Sounds tab) Mutagen Staff: its living mutagen bubbling"
+   "use": "(his Sounds tab) Flask Lock Pistol: its living mutagen bubbling"
   },
   {
    "id": "sx_mutagen_flask_throw",
@@ -14200,7 +14200,7 @@
    "layer": "none",
    "atten": 0,
    "loop": false,
-   "use": "(his Sounds tab) Mutagen Staff: a flask lobbed (every 0.5 s while blocking)"
+   "use": "(his Sounds tab) Flask Lock Pistol: a flask lobbed (every 0.5 s while blocking)"
   },
   {
    "id": "sx_mutagen_cycle",
@@ -14218,7 +14218,7 @@
    "layer": "none",
    "atten": 0,
    "loop": false,
-   "use": "(his Sounds tab) Mutagen Staff: the element changes to the next of six"
+   "use": "(his Sounds tab) Flask Lock Pistol: the element changes to the next of six"
   },
   {
    "id": "sx_slayer_draw",

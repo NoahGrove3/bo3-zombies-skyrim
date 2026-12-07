@@ -459,7 +459,7 @@ void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt)
 	}
 }
 
-// ---- the Mutagen Staff's strike (Noah's pick, Nov 29: "Acid splash", in place of Nov 27's Mutating Strike): each strike splashes
+// ---- the Flask Lock Pistol's strike (Noah's pick, Nov 29: "Acid splash", in place of Nov 27's Mutating Strike): each strike splashes
 // acid off the staff's head over the dead in front of you - the Acid Flask's burst there, and its burning on each one it catches
 void MutagenStrike(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 {
