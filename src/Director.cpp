@@ -4076,7 +4076,7 @@ namespace coa
 					if (dist <= 260.0f && !swinging && !caster && !held && !IsRising(a.get())) s.idleNear += kStep;
 					else s.idleNear = 0;
 				}
-				const bool wedged = !boss && s.idleNear >= 10.0f && s.still >= 10.0f;
+				const bool wedged = !boss && !queued && s.idleNear >= 10.0f && s.still >= 10.0f;   // (the soak at night 14: ten of a crowd round you, waiting their turn, were taken for wedged - only one with no crowd at you is)
 				if (!filming && (((pinned || s.stuck >= 10.0f) && !inView) || wedged) && grounded >= 1.5f && relocGap <= 0 && !IsRising(a.get())) {
 					// (Noah: "they get stuck, and then they teleport underground" - over a hundred a night: Find why they freeze)
 					// what one called stuck was doing, for the first ones each session
