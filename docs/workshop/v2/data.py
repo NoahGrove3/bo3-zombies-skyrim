@@ -3055,6 +3055,47 @@ LATEST = dict(build=NB55, when='Dec 6, afternoon', title='While you were away: c
 SYSTEMS_CHECKED = NB55
 
 
+# ---- Dec 6 evening: your answers (saves cleared, Felldir silent at dark altars) and the quality pass begun - one damage scale, one
+# element style, every hit heard, the scythe's fire toned down, a night that stood still on a dragon
+NB56 = '4634615'
+DECIDED[:0] = [
+    dict(when='2026-12-06', sys='start', q='Delete your old saves?', pick='All of them - and a save deleted in our Load menu is really deleted', where='chat', done='Your 24 saves and the 88 our menu had put aside moved to My Games\\Skyrim Special Edition\\_to_delete\\saves-2026-12-06; our Load menu now deletes for good (it asks first, No chosen).'),
+    dict(when='2026-12-06', sys='felldir', q='The dark-altar lines without a voice?', pick='Remove all 5', where='chat', done='Felldir is silent at dark altars again.'),
+    dict(when='2026-12-06', sys='combat', q='The quality pass for every weapon and spell: what should it include?', pick='One element style everywhere, every hit lands, one damage scale, a gallery to review - and abilities never all one look in another colour: each matches what it does', where='chat', done='Begun: the damage scale and the element impacts built; every hit heard; the gallery under way.'),
+    dict(when='2026-12-06', sys='stability', q='What else should the polish cover?', pick='Stability soak, performance, the first hour, UI consistency', where='chat', done='Soak begun: one night-stall found and fixed (a dragon flown off).'),
+]
+F('bal_all', 'combat', 'One damage scale: weapons, spells, flasks and Tablet weapons', 'ready', 'Your pick (Dec 6): every weapon, spell and flask on one curve. On the night a tier opens (I night 3, II 7, III 12, Ascend 18 then every 6) a light blow or a cast takes just over half of one of the dead - two to kill - a heavy all of it, a flask\'s burst three quarters of every one it catches; a Tablet weapon sits a tier or two above your blade. As the dead get tougher each falls behind gently to three hits until the next tier. The dead\'s health: x1.5 by night 3, x2.6 by 7, x4 by 12, x6 by 18, x20 by 30. (The wonders stay above it all, as before.)',
+  how='Fight with each weapon and spell on the night its tier opens, and a few nights later.', look='Two light hits or casts, one heavy, on its night; three a few nights on; never one-shots, never a slog.', since=NB56)
+U('bal_tiers', st='replaced', what='Replaced by "One damage scale" (Dec 6, evening).')
+F('fx_element', 'combat', 'One element style: Skyrim\'s own impact of each element', 'ready', 'Your pick (Dec 6): every class move, relic hit, nova and flask lands with Skyrim\'s own spell explosion of its element (real fire, frost, lightning, the Thu\'um\'s push, poison) and our sparks; the big glossy ball that sat in all of them (seen in the game, the weakest look) is gone - holy, arcane and shadowfire, which Skyrim has no explosion for, keep a brief small flash. Each ability keeps its own shape (a pillar, a chain, a ring), only the element\'s material is shared. Shadowfire pillars everywhere are the scythe\'s violet fire columns.',
+  how='Use each class\'s light and heavy moves, the relics\' hits and the flasks.', look='Real Skyrim fire, frost, lightning on impact; no glossy ball; each move still its own shape.', since=NB56)
+F('fx_hitsound', 'combat', 'Every hit heard', 'ready', 'Your pick (Dec 6, "every hit lands"): an element burst that had no sound of its own now plays its element\'s, quietly, never on top of a sound just played for it.',
+  how='Hit the dead with the relics, Tablet weapons and class moves.', look='Each hit a soft sound of its element; nothing silent.', since=NB56)
+F('cw_scythe7', 'classes', 'The scythe\'s fire no longer burns the screen white', 'ready', 'Seen in the game (Dec 6): the fireball and the pillars, many additive flames over one another, filled the screen with white. Each flame is a little under half as bright and the burst smaller; still Skyrim\'s fire in violet.',
+  how='Alchemist, scythe Tier III: light and heavy close to the dead, third person.', look='Violet fire you can see through, no white screen.', since=NB56)
+F('nt_dragonstall', 'nights', 'A night never stands still on a dragon', 'ready', 'Found in the soak test (Dec 6): a dragon mini-boss flew 20,000 away and the night stayed open forever with it "alive". After the stalled wave\'s wait it is set down near you and takes off again.',
+  how='Fight nights with a dragon mini-boss.', look='The night always ends.', since=NB56)
+F('st_loadcrash', 'stability', 'The crash on loading a save', 'ready', 'Found tonight (Dec 6): loading a save crashed in Skyrim\'s HUD code - our HUD wrote to Skyrim\'s HUD 40 ms after the world came up, with the loading screen still over it. It now waits until no loading screen is up and two seconds have passed. A save loaded cleanly after.',
+  how='Load a save several times; die and let it reload.', look='No crash on loading.', since=NB56)
+F('ui_savedel', 'start', 'Deleting a save deletes it', 'ready', 'Your ask (Dec 6): a save deleted in our Load menu is gone for good - the save, its SKSE file and Skyrim\'s backup. The menu asks first, No chosen.',
+  how='Load menu: delete a save.', look='It disappears from the list and from Documents\\My Games\\Skyrim Special Edition\\Saves.', since=NB56)
+U('fd_dark', st='replaced', what='Removed (Dec 6, your pick: "Remove all 5") - Felldir is silent at dark altars.')
+INSTALLED = {'sha': NB56, 'date': '2026-12-06', 'label': 'The quality pass begun: one damage scale, Skyrim\'s own element impacts, every hit heard, the scythe\'s fire toned down, a dragon no longer stalls a night',
+             'extra': 'The DLL and .asi from 4634615 and the scythe\'s fire files. Your saves are in My Games\\Skyrim Special Edition\\_to_delete\\saves-2026-12-06.'}
+INSTALLS[NB56] = '2026-12-06'
+LATEST = dict(build=NB56, when='Dec 6, evening', title='The quality pass begun: damage, element looks, sound, the scythe\'s fire', changes=[
+    'Saves: yours cleared (moved to _to_delete); our Load menu\'s delete now really deletes.',
+    'Felldir silent at dark altars again.',
+    'One damage scale: weapons, spells, flasks and Tablet weapons - two light hits or casts, one heavy, on the night a tier opens.',
+    'Skyrim\'s own impact of each element on every move, relic hit, nova and flask; the glossy ball gone; each move keeps its own shape.',
+    'Every hit heard: a quiet sound of its element where there was none.',
+    'The scythe\'s fireball and pillars no longer burn the screen white.',
+    'A dragon flown off no longer holds a night open forever.',
+    'A crash on loading a save fixed (our HUD waits for the loading screen to go).',
+])
+SYSTEMS_CHECKED = NB56
+
+
 def main():
     class_looks()
     wonder_looks()
