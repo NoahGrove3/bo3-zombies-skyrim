@@ -690,6 +690,37 @@ namespace coa
 					fc->rotation.y = yaw * 0.0174533f;
 					logger::info("dev: cam at {:.0f},{:.0f},{:.0f} yaw {:.1f} pitch {:.1f}", at.x, at.y, at.z, yaw, pitch);
 				}
+			} else if (cmd == "filmspot" && player) {
+				// filmspot [range]: (the Spells & Abilities clips: "go to a flat area") the flattest open ground within range - land that
+				// varies least over a 600-wide circle - and you set down on it, facing north
+				float range = 4000;
+				in >> range;
+				auto* tes = RE::TES::GetSingleton();
+				const auto pp = player->GetPosition();
+				float bestV = 1e9f; RE::NiPoint3 best = pp;
+				for (float dx = -range; dx <= range; dx += 400.0f) {
+					for (float dy = -range; dy <= range; dy += 400.0f) {
+						RE::NiPoint3 c{ pp.x + dx, pp.y + dy, pp.z + 3000.0f };
+						float h0 = 0;
+						if (!tes || !tes->GetLandHeight(c, h0)) continue;
+						float lo = h0, hi = h0; bool ok = true;
+						for (int k = 0; k < 16 && ok; ++k) {
+							for (float r : { 150.0f, 300.0f }) {
+								RE::NiPoint3 q{ c.x + std::cos(k * 0.3927f) * r, c.y + std::sin(k * 0.3927f) * r, c.z };
+								float h = 0;
+								if (!tes->GetLandHeight(q, h)) { ok = false; break; }
+								lo = std::min(lo, h), hi = std::max(hi, h);
+							}
+						}
+						if (!ok) continue;
+						// (the land under water, or a rock or a house standing on it: not open ground)
+						if (const auto g = Director::GroundUnder(player->GetParentCell(), RE::NiPoint3{ c.x, c.y, h0 + 600.0f }); !g || std::abs(*g - h0) > 15.0f) continue;
+						if (const float v = hi - lo; v < bestV) bestV = v, best = { c.x, c.y, h0 + 10.0f };
+					}
+				}
+				player->SetPosition(best, true);
+				player->SetAngle({ 0.0f, 0.0f, 0.0f });
+				logger::info("dev: filmspot {:.0f},{:.0f},{:.0f} (the land varies {:.0f} round it)", best.x, best.y, best.z, bestV);
 			} else if (cmd == "filmcam" && player) {
 				// filmcam <dist> <side> <up> <look ahead> [look up]: (Noah, Dec 6: the Spells & Abilities clips - "third person, close ... make sure
 				// nothing is blocking the view") the free camera set behind you and to the side (side + is your right), up above your feet,
