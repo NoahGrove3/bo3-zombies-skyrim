@@ -3171,14 +3171,44 @@ _ANS = {'ui_skyrimmenus': 'Leave them', 'atonce': 'At most 45 at once', 'sp_orde
 _DONE = {'ui_skyrimmenus': 'The Tab box, the inventory, Mod Configuration and the map\'s button bar stay as they are.',
          'atonce': 'Done (build after e31fbd1): never more than 45 of the dead walk at once; a night brings the same number, in more turns.',
          'sp_order': 'All 35 mod spells rebuilt, in whatever order is quickest.', 'sp_vanilla': 'Only the 35 from Mysticism (29) and Apocalypse (6) are rebuilt; Skyrim\'s and the DLCs\' stay.',
-         'sp_names': 'A list of new names for the 35 is coming here for you to pick from.', 'sp_streams': 'Sunbeam and Daybreak stay held streams.',
+         'sp_names': 'New names for the 35 are in the Choices for you to pick (Spell names).', 'sp_streams': 'Sunbeam and Daybreak stay held streams.',
          'sp_summons': 'The 10 summons from Mysticism: Skyrim\'s creatures, our own arrival and leaving per ladder.', 'sp_preview': 'Each one a 3D preview here first, to keep or redo.'}
 _DQ = {d['id']: d['q'] for d in DECISIONS}
 DECIDED[:0] = [dict(when='2026-12-06', sys=('hud' if k == 'ui_skyrimmenus' else 'nights' if k == 'atonce' else 'spells'), q=_DQ[k], pick=v, where='workshop', done=_DONE[k]) for k, v in _ANS.items()]
 DECISIONS[:] = [d for d in DECISIONS if d['id'] not in _ANS]
+# (Dec 6, his pick "new names only for the mods' ones": a name for each of the 35 from Mysticism and Apocalypse, from the Curse's world)
+_SPN = [   # (id, now, ladder and rung, what it does, name A (why), name B (why))
+    ('immolate', 'Immolate', 'Fire, rung 4', 'a pillar of fire on the dead', 'Alduin\'s Pyre', 'the World-Eater\'s own fire', 'Ember Throne', 'the Ember Tally\'s fire, at its height'),
+    ('throat', 'Throat of the World', 'Frost, rung 4', 'a storm of ice round you', 'Felldir\'s Winter', 'the winter that held Alduin', 'The Long Frost', 'a cold that does not end'),
+    ('shocknova', 'Shock Nova', 'Shock, rung 2', 'a ring of lightning out from you', 'Thunder Ring', 'what it is', 'Storm Pulse', 'the storm\'s heartbeat'),
+    ('finger', 'Finger of the Mountain', 'Shock, rung 3', 'one great bolt from the sky', 'Kyne\'s Spear', 'the sky-mother\'s bolt', 'Stormcrown Lance', 'the storm\'s crown, thrown'),
+    ('lstrike', 'Lightning Strike', 'Shock, rung 4', 'bolts crashing down all round', 'Skyfall', 'the sky itself coming down', 'Kyne\'s Wrath', 'the sky-mother angered'),
+    ('solarflare', 'Solar Flare', 'Sun, rung 1', 'a bolt of sunlight', 'Dawnshard', 'a splinter of morning', 'Sunspark', 'a spark of the sun'),
+    ('sunbeam', 'Sunbeam', 'Sun, rung 2 (held)', 'a held beam of sunlight', 'Dawn\'s Thread', 'a line of morning, held', 'Lightwell', 'a well of light poured out'),
+    ('forbiddensun', 'Forbidden Sun', 'Sun, rung 3', 'a burning sun dropped on the dead', 'Black Noon', 'a noon in the dead of night', 'The Sealed Sun', 'a sun the priests had locked away'),
+    ('daybreak', 'Daybreak', 'Sun, rung 4 (held)', 'a vast held beam of dawn', 'First Light', 'the dawn the nights wait for', 'Dawn Unending', 'a morning that will not set'),
+    ('apocalypse', 'Apocalypse', 'Arcane, rung 4', 'the sky torn open on the dead', 'World\'s End', 'Alduin\'s prophecy, turned on his dead', 'The Last Night', 'the night that ends the nights'),
+    ('frostnova', 'Frost Nova', 'Storms, rung 1', 'a ring of frost out from you', 'Rimeburst', 'rime, bursting', 'Hoarfrost Ring', 'a ring of hoarfrost'),
+    ('multivortex', 'Multivortex', 'Storms, rung 3', 'whirlwinds that wander the field', 'Twin Tempest', 'storms that walk in pairs', 'Storm Crown', 'a crown of whirlwinds'),
+    ('cinderstorm', 'Cinder Storm', 'Storms, rung 4', 'a storm of burning ash', 'Ashfall', 'the sky raining ash', 'Ember Tempest', 'a tempest of embers'),
+]
+for i, now, lad, what, a, aw, b, bw in _SPN:
+    DECISIONS.append(dict(id='spn_' + i, sys='spells', q=f'Spell names: {now} ({lad} - {what}). Its new name?',
+        opts=[('a', a, aw), ('b', b, bw), ('keep', f'Keep "{now}"', 'its name as now')]))
+_TOUCH = [   # (ladder, now 1-3, set A, set B)
+    ('fire', 'Fire', ('Burning Touch', 'Flame Touch', 'Fiery Grasp'), ('Emberhand', 'Flame Brand', 'Pyre Grip'), ('Cinder Touch', 'Burning Brand', 'Alduin\'s Grasp')),
+    ('frost', 'Frost', ('Chilling Touch', 'Icy Touch', 'Freezing Grasp'), ('Rimehand', 'Frost Brand', 'Winter\'s Grip'), ('Hoarfrost Touch', 'Rime Brand', 'Felldir\'s Grasp')),
+    ('shock', 'Shock', ('Shocking Touch', 'Static Touch', 'Thundering Grasp'), ('Sparkhand', 'Storm Brand', 'Thunder Grip'), ('Static Palm', 'Arc Brand', 'Kyne\'s Grasp')),
+    ('sun', 'Sun', ('Sunlight Touch', 'Radiant Touch', 'Searing Grasp'), ('Dawnhand', 'Sun Brand', 'Noon Grip'), ('Glowing Palm', 'Dawn Brand', 'Daybreak Grasp')),
+]
+for i, lad, now, a, b in _TOUCH:
+    DECISIONS.append(dict(id='spn_touch_' + i, sys='spells', q=f'Spell names: the Spellsword\'s {lad} touches ({", ".join(now)}). Their new names, rungs 1-3?',
+        opts=[('a', ' / '.join(a), 'Brand at rung 2, like Arcane Brand'), ('b', ' / '.join(b), 'the last one named for the Curse\'s world'), ('keep', 'Keep them', ' / '.join(now))]))
+DECISIONS.append(dict(id='spn_summons', sys='spells', q='Spell names: the 10 summons from Mysticism (Conjure Skeleton, Ash Husk, Ash Guardian, Death Hound, Volkihar Hound, Gargoyle, Gargoyle Brute, Dremora Warlock, Wrathman Marksman, Wrathman Warlock)?',
+    opts=[('keep', 'Keep "Conjure ..."', 'the same as the other 30 summons: you always know what comes'), ('new', 'New names', 'each named for how it arrives (I write a list for you to pick from)')]))
 NB59 = 'e31fbd1'
 F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'building', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', since='301ff9a')
-SYSTEMS_CHECKED = '301ff9a'
+SYSTEMS_CHECKED = '0e996d9'   # (the log line only)
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's
