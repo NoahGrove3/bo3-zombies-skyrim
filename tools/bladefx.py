@@ -132,38 +132,58 @@ def ribbon(L, name, tex, tint, sc, pts, w, rep, scroll, plane, fade_in=0.12, fad
         L += [f't {a0} {a0 + 1} {a0 + 3}', f't {a0} {a0 + 3} {a0 + 2}']
 
 
+# (Dec 7) the Dragon Priest scythe's blade outline, read off its Blade:1 shape (Meshes/CurseOfAlduin/reapers/dragonpriest.nif, the
+# model's own space): its back and its cutting edge, every 2 units from the heel to the point
+BLADE_BACK = [(4.72, 74.96), (2.73, 75.11), (0.73, 75.3), (-0.73, 75.52), (-2.68, 76.01), (-4.62, 76.5), (-7.75, 76.8), (-9.76, 76.78), (-11.74, 76.48), (-12.38, 76.4), (-14.37, 76.64), (-16.35, 76.97), (-19.77, 76.67), (-21.74, 76.32), (-23.68, 75.78), (-25.86, 75.28), (-27.78, 74.75), (-29.66, 74.02), (-32.15, 72.89), (-34.0, 72.11), (-35.79, 71.23), (-37.03, 70.24), (-38.91, 69.58), (-40.72, 68.68), (-42.56, 66.7), (-44.1, 65.4), (-45.91, 64.52), (-48.04, 62.62), (-49.15, 60.94), (-50.78, 59.55), (-51.95, 57.91), (-53.13, 56.27), (-54.13, 54.54), (-54.62, 52.35), (-55.2, 50.41), (-55.75, 48.46), (-56.28, 46.5), (-56.75, 44.51), (-57.9, 42.84)]
+BLADE_EDGE = [(4.47, 67.75), (2.47, 67.9), (0.47, 67.99), (-2.02, 68.2), (-4.0, 68.49), (-5.92, 69.07), (-6.96, 69.39), (-8.98, 69.45), (-10.96, 69.21), (-13.87, 69.42), (-15.86, 69.68), (-17.86, 69.93), (-18.62, 70.22), (-20.61, 70.0), (-22.61, 69.79), (-24.4, 69.45), (-26.44, 69.38), (-28.33, 68.71), (-29.7, 68.16), (-31.54, 67.37), (-33.41, 66.63), (-35.49, 65.72), (-37.26, 64.72), (-39.1, 63.9), (-40.18, 63.03), (-41.61, 61.56), (-43.24, 60.4), (-43.73, 60.3), (-44.85, 58.63), (-46.2, 57.08), (-47.74, 55.64), (-49.08, 54.09), (-51.05, 52.88), (-52.26, 51.25), (-53.19, 49.47), (-54.11, 47.7), (-55.28, 46.04), (-55.51, 43.93), (-56.52, 42.2)]
+
+
 def scythe(t):
-    """(Noah, Dec 6: "you haven't fixed the scythe weapon look to properly align with the scythe blade" - and his standing rule: small,
-    hyper-realistic particles, no glowing sheets, no blur, no layers over layers) small tongues of real filmed fire (Skyrim's own fire
-    flipbook through tools/realfire.py, on the violet ramp) standing in a row along the blade's own edge, each its own phase so they
-    lick independently; a few more and a little taller each tier. Hung on the scythe model's own root (src/Gun.cpp), so it sits
-    exactly on the blade however the scythe is held."""
-    random.seed(500 + t)
+    """(Noah, Dec 7: "for weapon effects it should take the shape of the weapon so the scythe blade shadow flame effect should be along
+    the edges of the blade part of the scythe model so it doesn't look like a bunch of individual tiny flames just placed on the top of
+    the blade") the blade sheathed in violet fire along its own outline: real filmed flame (Skyrim's fire flipbook, tools/realfire.py, the
+    violet ramp) rising off the back and off the cutting edge from heel to point - quads rooted on the edge itself, overlapping so the
+    flame runs unbroken along it, each leaning a little out of the blade's plane so it has depth; lower at the heel and the point,
+    a little taller each tier. One sheath, never stacked."""
+    random.seed(700 + t)
     L = []
-    P = SCYTHE_LINE
-    seg = [0.0]
-    for i in range(1, len(P)): seg.append(seg[-1] + math.dist(P[i - 1], P[i]))
-    tot = seg[-1]
-    def at(d):   # the point d along the blade, and its in-plane normal (toward the blade's outer edge)
-        for i in range(1, len(P)):
-            if seg[i] >= d or i == len(P) - 1:
-                f = (d - seg[i - 1]) / max(1e-6, seg[i] - seg[i - 1])
-                x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f; y = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f
-                tx, ty = P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]; n = math.hypot(tx, ty) or 1.0
-                nx, ny = -ty / n, tx / n
-                if ny < 0: nx, ny = -nx, -ny
-                return x, y, nx, ny
-    count = [10, 13, 16, 20][t]
-    h = [5.0, 6.0, 7.0, 8.5][t]
-    for k in range(count):
-        d = tot * (0.06 + 0.88 * (k + random.uniform(-0.3, 0.3)) / (count - 1))
-        x, y, nx, ny = at(max(0.0, min(tot, d)))
-        taper = math.sin(math.pi * min(1.0, max(0.0, d / tot))) ** 0.6   # (smaller toward the heel and the point)
-        hh = h * (0.55 + 0.45 * taper) * random.uniform(0.8, 1.15)
-        w = hh * 0.32
-        side = random.uniform(-0.6, 0.6)
-        card(L, f'f{k}', FX + 'alch_fire.dds', '0.75,0.7,0.8', 1.0, w, -hh * 0.15, hh,
-             (x + nx * 0.8, y + ny * 0.8, side), (16, 8), random.uniform(26, 34), random.uniform(0, 4))
+    hmax = [3.6, 4.4, 5.2, 6.2][t]
+    quads = []
+    for line, side in ((BLADE_BACK, 1.0), (BLADE_EDGE, -1.0)):
+        n = len(line)
+        for k in range(n):
+            a, b = line[max(0, k - 1)], line[min(n - 1, k + 1)]
+            tx, ty = b[0] - a[0], b[1] - a[1]; ln = math.hypot(tx, ty) or 1.0; tx, ty = tx / ln, ty / ln
+            nx, ny = -ty, tx
+            # outward: away from the blade's middle (the other edge)
+            o = (BLADE_EDGE if side > 0 else BLADE_BACK)[k]
+            if (line[k][0] - o[0]) * nx + (line[k][1] - o[1]) * ny < 0: nx, ny = -nx, -ny
+            f = k / (n - 1)
+            taper = math.sin(math.pi * min(1.0, 0.08 + f * 0.92)) ** 0.5   # (low at the heel, coming to a point at the tip)
+            h = hmax * (0.45 + 0.55 * taper) * random.uniform(0.85, 1.15) * (0.85 if side < 0 else 1.0)
+            w = 2.1
+            lean = random.uniform(-0.45, 0.45)   # (out of the blade's plane, either way: depth, not a flat sheet)
+            x0, y0 = line[k]
+            quads.append((x0, y0, tx, ty, nx, ny, h, w, lean))
+    # 12 flame shapes, each its own phase: a shape's quads lie far apart along the blade, so no two neighbours flicker alike
+    S = 12
+    for g in range(S):
+        L.append(f'shape f{g} tex={FX}alch_fire.dds color=0.8,0.75,0.85,1 scale=1.0 blend=add single=0 flip=16x8 fps={random.uniform(26, 34):.1f} phase={random.uniform(0, 4):.2f} at=0,0,0')
+        vi = 0
+        for q in quads[g::S]:
+            x0, y0, tx, ty, nx, ny, h, w, lean = q
+            cu, cv = 1 / 16, 1 / 8
+            mir = random.random() < 0.5
+            u0, u1 = (cu, 0.0) if mir else (0.0, cu)
+            base = -0.6
+            for (along, up, u, v) in ((-w, h, u0, 0.0), (w, h, u1, 0.0), (w, base, u1, cv), (-w, base, u0, cv)):
+                X = x0 + tx * along + nx * up * (1 - abs(lean) * 0.4)
+                Y = y0 + ty * along + ny * up * (1 - abs(lean) * 0.4)
+                Z = up * lean
+                fade = 1.0 if up > 0 else 0.6
+                L.append(f'v {X:.3f} {Y:.3f} {Z:.3f} {u:.5f} {v:.5f} {fade} {fade} {fade} 1')
+            L += [f't {vi} {vi + 1} {vi + 2}', f't {vi} {vi + 2} {vi + 3}']
+            vi += 4
     out = MESH / f'scytheflame_{t}.nif'
     WORK.mkdir(parents=True, exist_ok=True)
     import realfire

@@ -233,6 +233,16 @@ namespace coa
 				logger::info("dev: filmspot {:.0f},{:.0f},{:.0f} (the land varies {:.0f} round it)", best.x, best.y, best.z, bestV);
 				return;
 			}
+			if (cmd == "attack" && player) {   // attack <light|heavy|left>: (filming, Dec 7: "my character isn't doing a swing it looks like
+				// it's blocking") a real attack, straight to the animation graph - the swing plays and its own events fire the moves
+				std::string w;
+				in >> w;
+				player->AsActorValueOwner()->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kStamina, 1000.0f);
+				const char* ev = w == "heavy" ? "attackPowerStartInPlace" : w == "left" ? "attackStartLeftHand" : "attackStart";
+				const bool ok = player->NotifyAnimationGraph(ev);
+				logger::info("dev: attack {} ({}) {}", w, ev, ok ? "played" : "refused by the graph");
+				return;
+			}
 			if (cmd == "pov") {   // pov <1|3>: first or third person now (filming: the free camera shows your body only from third person)
 				int v = 3;
 				in >> v;

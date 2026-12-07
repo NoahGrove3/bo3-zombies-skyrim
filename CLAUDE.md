@@ -1,26 +1,114 @@
-# The Curse of Alduin: standing rules
+# The Curse of Alduin: build rules and quality standards
 
-## Every effect (spells, abilities, weapon looks, impacts, trials)
+This is Noah's standing context sheet. Read it before any change or new build, and follow
+it without being reminded. When he adds a rule, it goes here, in the same words he used
+where possible. The workshop's Rules tab shows this same sheet.
 
-Noah has said this many times (latest Dec 6, 2026: "I keep having to repeat myself"):
+## 1. Every effect (spells, abilities, weapon looks, impacts, trials, auras)
 
-- **Hyper realistic.** Build effects from Skyrim's own full-resolution effect textures
-  (or our own made to the same standard). Nothing blurry, nothing low resolution.
-- **Small particle effects.** Fine sparks, embers, snow, frost crystals, arcs, motes and wisps.
-  No colored orbs or glowing balls. No flat cards that read as stickers.
-- **No layered duplicates.** One effect each, never the same effect stacked two or three
-  times to look bigger.
-- **Never screen-filling.** You must always be able to see the target and what is going on.
-  No white-outs, no hazes over the view, no blasts bigger than the area they hit.
-- **Each effect matches what the weapon or spell does.** Not the same effect in a
-  different color.
-- An effect isn't done until it has been seen in the game (filmed for the workshop's
-  Spells & Abilities tab: a flat open area, one zombie, third-person close camera, nothing
-  in the way).
+Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
 
-## Working with Noah
+- **Hyper realistic.** It should look like Skyrim with modern-level visuals. Build it from
+  Skyrim's own full-resolution effect textures and models (or our own made to the same
+  standard). Never blurry, low resolution, or flat-shaded.
+- **Small particle effects.** Use fine sparks, embers, snow, frost crystals, arcs, motes and
+  wisps. Never colored orbs or glowing balls, and never flat cards that read as stickers.
+- **Its shape comes from what it is.** Shape the effect to what makes most sense for the
+  element or for the ability's description. Lightning has real lightning bolts and sparks
+  with blue particles. Fire has real flame. Frost has ice crystals and rime. And so on.
+- **A weapon's effect takes the weapon's shape.** It runs along the edges and form of the
+  model itself. The scythe's shadowflame burns along the edges of the blade. It isn't a
+  row of separate tiny flames sitting on top of the blade, and it isn't a sheet hung beside it.
+  Quarterstaff effects go only on its two heads, not the handle. Effects come to a point
+  in the weapon's shape, with no hard cut-offs.
+- **No layered duplicates.** Each effect appears once. Never stack the same effect two or
+  three times to make it look bigger.
+- **Never screen-filling.** The target and what's happening must always be visible. No
+  white-outs, no haze over the view, and no blast bigger than the area it hits.
+- **Every weapon and spell gets its own effect.** Build it from that weapon's description
+  and model. Never recycle one effect in a new color.
+- **Effects do damage that matches them.** Each element applies its own debuff with real
+  numbers. For example, Shadowflame applies the Shadowflame debuff: it burns for 2 s and
+  does 2x the damage of the normal fire debuff. Frost slows, shock arcs, and so on. Every
+  effect's numbers are listed in the workshop.
+- **Ours replaces mods.** Where an effect or model comes from another mod, ours replaces it.
+  It must match or beat the original's quality.
 
-- Ask multiple-choice questions; don't assume.
-- Everything goes into the one workshop artifact (every tab kept current).
-- Install only with the game closed; close the game at the end and tell him.
-- Never delete his files: move them to a `_to_delete` folder.
+## 2. Previews: the workshop's Spells & Abilities tab
+
+- Film every effect in the game. A preview counts only as footage from the game.
+- **Two views for each one:** one close up, where the effect fills the frame (the weapon's
+  blade or the spell's hand), and one far away, showing the whole move, the target and
+  the result.
+- The setting: a flat open area in daylight, grass hidden, and one zombie in front of you.
+  Nothing blocks the view. The camera is third person (close behind the shoulder for the
+  far view).
+- Your character really performs the move: a real swing, a real cast, a real heavy.
+  Never a block, never a pose. Each clip shows the move it's named for. Two clips must
+  never show the same thing.
+- **Film category by category, in order:** weapon looks, then class weapon moves (each
+  class: light, heavy, special), then relics, Tablet weapons, wonders, flasks, spells
+  (by class and ladder) and casting animations. Never in random order.
+- Check every clip myself before it goes into the workshop. Watch the frames and mark
+  anything that breaks these rules as "to redo". Never present a clip that breaks them.
+- Each clip gets Keep / Redo and a note box. Noah's notes are the next build's work.
+
+## 3. Asking and deciding
+
+- Ask multiple-choice questions. Never assume, and never decide for him. Ask as many
+  questions as needed.
+- Pick effects from recorded clips of 2-3 candidates, through a multiple-choice question.
+  When an effect has no match in a mod or in vanilla Skyrim, ask first.
+- Ask about every change before it's built.
+
+## 4. The workshop (one permanent artifact)
+
+https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
+
+- Keep every tab current with every build, so nothing old is left over. Whatever it shows
+  as confirmed must match what's in the game. Keep the Systems tab accurate: what's
+  being built, and his ideas still to do.
+- His picks are recorded in DECIDED (History > Decisions you've made). His notes are
+  cleared from their boxes once built and kept in the build history with what was done.
+- It holds an in-game test list grouped by category, a progress-to-Nexus tab and a
+  "mod now" tab listing everything the mod includes.
+- His steps for when he's away go on the To-Do tab.
+
+## 5. Builds, his PC and his files
+
+- Commit and push everything. Commit messages end with the attribution lines from the
+  session's reminder. Doc-only commits get `[skip ci]`.
+- Install only with the game closed. Close the game at the end of a session and tell him.
+- Never delete his files. Move them to a `_to_delete` folder. (Raw video frames in
+  SKSE\CurseOfAlduin-rec are the exception: he allowed deleting those once they're made
+  into clips.)
+- Never print or commit Party.txt or any key, token or password. The ElevenLabs key file
+  is D:\un_tmp\elevenlabs_key.txt; never print it.
+- Ask before anything that costs money.
+- Don't commit other authors' assets. Name the game's own paths, or link to them.
+- Never invite anyone, post, or send anything from his accounts. If the game opens a
+  Steam invite or the co-op party by mistake, close it.
+
+## 6. Quality bar and the mod's direction
+
+- As high quality as Nolvus, just not as large. It feels like a DLC with a night-time
+  game mode for a normal playthrough.
+- As few other mods required as possible. Only very hard-to-replace mods stay required.
+- Textures are 4K for the wonders and Alduin's Bane and 2K for the rest. Effects run at a
+  smooth 30 fps or better.
+- The whole UI uses one font (Philosopher) in the Ember Tally look. It must be playable
+  on both keyboard/mouse and controller, switching automatically.
+- Night enemies arrive in red beams of light from the sky and give no XP.
+- Art direction (Dec 1): living motion and 4K creature-level detail. A calm idle that
+  flares in fights. Like BO3 Zombies.
+
+## 7. Filming tools (for me)
+
+- On the PC: `D:\un_tmp\filmsetup.sh` (open meadow west of Whiterun, grass off, midday,
+  HUD off, third person), `film.sh <name> <secs> "<actions>"`, `shoot.sh`, clips into
+  `D:\un_tmp\clips`.
+- Dev commands: `filmspot`, `filmcam <dist> <side> <up> <ahead> [lookUp]`, `pov 1|3`,
+  `rec`, `spawn`, `face`, `kit <class> <tier>`, `equip`, `hold`, `wondergive`.
+- Never use `despawn` while filming (it crashed the game on Dec 6). Never use `mainlist`
+  to pick from the main menu without checking the list first (it opened the co-op party
+  and a Steam invite on Dec 6).

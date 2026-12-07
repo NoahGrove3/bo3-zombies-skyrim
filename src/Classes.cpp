@@ -3720,7 +3720,7 @@ namespace coa::Classes
 		// (Nocturnal's, from the game's files), set burning a moment where it's wanted
 		struct Shadowflame { RE::ActorHandle who; float left = 0, tick = 0; };
 		std::vector<Shadowflame> g_shadow;
-		constexpr float kShadowSeconds = 5.0f;   // (Noah: "2x flame damage for 5 seconds")
+		constexpr float kShadowSeconds = 2.0f;   // (Noah, Dec 7: "the Shadowflame debuff which damages them for 2s and does 2x damage than the normal fire debuff"; was 5 s)
 		bool g_shadowChain = false;               // the Shadowflame Whip's Tier III: the burning dead explode (set by TickSwords)
 		int  g_shadowTier = 1;
 		// (Noah: "it should set enemies on fire with purple flames") the burning one wrapped in violet fire for as long as it burns
@@ -3742,7 +3742,7 @@ namespace coa::Classes
 		{
 			if (!a_f || a_f->IsDead()) return;
 			const float perSec = Director::RoundHealth() * gen::kRounds.hpScale * 0.06f * 2.0f * UpgradeMult(a_t) * (0.7f + 0.3f * Arcana::Power());
-			for (auto& s : g_shadow) if (s.who.get().get() == a_f) {   // (caught again: renewed to its full 5 s, never doubled)
+			for (auto& s : g_shadow) if (s.who.get().get() == a_f) {   // (caught again: renewed to its full 2 s, never doubled)
 				if (s.left < kShadowSeconds - 0.25f) Gun::Burn(a_f, perSec, kShadowSeconds - s.left, -1);
 				s.left = kShadowSeconds;
 				ShadowCloak(a_f);
