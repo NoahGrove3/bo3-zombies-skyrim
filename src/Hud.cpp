@@ -7672,11 +7672,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				UINT           nvp = 4;
 				g_context->RSGetViewports(&nvp, vp);
 				UINT          sw = 0, sh = 0;
-				IDXGISwapChain2* sc2 = nullptr;
-				if (SUCCEEDED(a_swap->QueryInterface(__uuidof(IDXGISwapChain2), reinterpret_cast<void**>(&sc2))) && sc2) {
-					sc2->GetSourceSize(&sw, &sh);
-					sc2->Release();
-				}
+				// (Dec 7, the crash with DLSS Frame Generation on: Community Shaders' swap chain proxy answers the IDXGISwapChain2 query
+				// but has no GetSourceSize - calling it crashed the game two minutes in) the source size isn't asked any more
+				(void)a_swap;
 				auto* win = RE::BSGraphics::Renderer::GetCurrentRenderWindow();
 				auto* st = RE::BSGraphics::State::GetSingleton();
 				logger::info("hud: sizes window {}x{} at {},{} | state screen {}x{} fbvp {}x{} dynres {:.2f}x{:.2f} | viewport[{}] {:.0f}x{:.0f}+{:.0f},{:.0f} | sourceSize {}x{}",
