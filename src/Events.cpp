@@ -1315,6 +1315,11 @@ namespace coa
 							}
 							NoteStruck(z, false);
 							const auto* bw = src->As<RE::TESObjectWEAP>();
+							// (Noah, Dec 6: "every hit lands" - a reaction on every hit) a heavy blow of any blade staggers the one struck
+							// (Skyrim's own stagger; a light blow keeps the dead's own flinch - no stun-lock)
+							if (bw && !bw->IsBow() && !bw->IsCrossbow() && !bw->IsStaff() && (a_event->flags.any(RE::TESHitEvent::Flag::kPowerAttack) || Gun::PlayerPowerAttack())) {
+								Gun::Knock(z, 0.45f);
+							}
 							HurtUndead(z, Director::RoundHealth() * share * (0.7f + 0.3f * Arcana::Power()), nullptr, bw && Classes::SwordClass(bw) == 2 ? 0 : -1);  // (the night's power curve; the Shadowflame Whip's dead die by fire)
 							Undead::OnHit(z);
 							MarkHit(z);
