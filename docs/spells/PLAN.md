@@ -68,3 +68,10 @@ from the installed plugins: every effect, projectile, explosion, hand art and im
 - Rungs 1-3 of a ladder share the element's motion. Rung 4 (Legendary) gets its own.
 - They're shown in the workshop first, on his character in the 3D viewer with the spell's
   new effect.
+
+## Also before the two mods can come out
+
+79 of the 226 effect stand-ins in `assets/fx/SKSE/Plugins/CurseOfAlduin/fxmap.ini` use
+Apocalypse (64) or Mysticism (16) models. These are relic, Tablet and class-move impacts.
+They get rebuilt as ours alongside the 35 spells. After that, the required list is
+10 entries (Dec 6), or 9 once our own Alduin's Bane model replaces Light/Ultra Greatswords.
