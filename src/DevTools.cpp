@@ -690,6 +690,29 @@ namespace coa
 					fc->rotation.y = yaw * 0.0174533f;
 					logger::info("dev: cam at {:.0f},{:.0f},{:.0f} yaw {:.1f} pitch {:.1f}", at.x, at.y, at.z, yaw, pitch);
 				}
+			} else if (cmd == "filmcam" && player) {
+				// filmcam <dist> <side> <up> <look ahead> [look up]: (Noah, Dec 6: the Spells & Abilities clips - "third person, close ... make sure
+				// nothing is blocking the view") the free camera set behind you and to the side (side + is your right), up above your feet,
+				// looking at the point that far ahead of you at chest height - you, your hands and the one before you all in frame
+				float dist = 170, side = 70, up = 120, ahead = 260, lookUp = 90;
+				in >> dist >> side >> up >> ahead;
+				if (!(in >> lookUp)) lookUp = 90;
+				const float yaw = player->GetAngleZ();
+				const RE::NiPoint3 fwd{ std::sin(yaw), std::cos(yaw), 0.0f }, right{ std::cos(yaw), -std::sin(yaw), 0.0f };
+				const auto  pp = player->GetPosition();
+				const RE::NiPoint3 at = pp - fwd * dist + right * side + RE::NiPoint3{ 0, 0, up };
+				const RE::NiPoint3 aim = pp + fwd * ahead + RE::NiPoint3{ 0, 0, lookUp };
+				const RE::NiPoint3 d = aim - at;
+				auto* pc = RE::PlayerCamera::GetSingleton();
+				g_camAnim.mode = 0;
+				if (pc && !pc->IsInFreeCameraMode()) pc->ToggleFreeCameraMode(false);
+				if (pc && pc->currentState && pc->IsInFreeCameraMode()) {
+					auto* fc = static_cast<RE::FreeCameraState*>(pc->currentState.get());
+					fc->translation = at;
+					fc->rotation.y = std::atan2(d.x, d.y);
+					fc->rotation.x = -std::atan2(d.z, std::max(1.0f, std::sqrt(d.x * d.x + d.y * d.y)));
+				}
+				logger::info("dev: filmcam at {:.0f},{:.0f},{:.0f} looking at {:.0f},{:.0f},{:.0f}", at.x, at.y, at.z, aim.x, aim.y, aim.z);
 			} else if (cmd == "campath") {
 				// campath x1 y1 z1 yaw1 pitch1 x2 y2 z2 yaw2 pitch2 seconds [ease 1|0]: the free camera glides from one set-up to the other
 				CamAnim A;

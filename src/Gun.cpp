@@ -2743,7 +2743,14 @@ namespace coa
 			for (int k = 0; k < 2; ++k) {
 				auto* root = p->Get3D(k == 1);
 				auto* node = root ? root->GetObjectByName("WEAPON") : nullptr;
-				g_wflame.fx[k].Attach(node ? node->AsNode() : nullptr);
+				// (Noah, Dec 6: "the scythe weapon look [doesn't] properly align with the scythe blade" - hung on WEAPON, the fire sat where
+				// the blade was before the scythe was slid 24 down through the hands) the fire rides the scythe model's own root (the parent
+				// of its Blade shape): exactly on the blade, however it is held or slid
+				RE::NiNode* host = node ? node->AsNode() : nullptr;
+				if (node && want.find("scytheflame") != std::string::npos) {
+					if (auto* blade = node->GetObjectByName("Blade:1"); blade && blade->parent) host = blade->parent;
+				}
+				g_wflame.fx[k].Attach(host);
 				// the mace's fire: on the crystal (48.4 up the haft), sized by tier, and always burning upward as real fire does,
 				// however the mace is held or swung
 				if (auto* o = g_wflame.fx[k].obj.get(); o && node && want.starts_with("effects\\")) {

@@ -133,19 +133,44 @@ def ribbon(L, name, tex, tint, sc, pts, w, rep, scroll, plane, fade_in=0.12, fad
 
 
 def scythe(t):
+    """(Noah, Dec 6: "you haven't fixed the scythe weapon look to properly align with the scythe blade" - and his standing rule: small,
+    hyper-realistic particles, no glowing sheets, no blur, no layers over layers) small tongues of real filmed fire (Skyrim's own fire
+    flipbook through tools/realfire.py, on the violet ramp) standing in a row along the blade's own edge, each its own phase so they
+    lick independently; a few more and a little taller each tier. Hung on the scythe model's own root (src/Gun.cpp), so it sits
+    exactly on the blade however the scythe is held."""
     random.seed(500 + t)
     L = []
-    w, sc = [(7.0, 1.5), (8.5, 1.75), (10.0, 2.0), (11.5, 2.3)][t]   # (Dec 5, seen in the game: fuller)
-    tex = FX + 'blade_flame_violet.dds'
-    ribbon(L, 'f0', tex, '1,1,1', sc, SCYTHE_LINE, w, 2.2, -1.4, True)
-    ribbon(L, 'f1', tex, '0.9,0.85,1', sc * 0.85, SCYTHE_LINE, w * 0.8, 2.6, -1.1, False)
-    if t >= 1:
-        ribbon(L, 'g0', tex, '0.8,0.7,1', sc * 0.6, SCYTHE_LINE, w * 1.4, 3.4, -0.8, True, lift=2.5)
-    if t >= 2:
-        for k in range(2 + t):
-            x, y = SCYTHE_LINE[2 + k * 2 % (len(SCYTHE_LINE) - 3)]
-            card(L, f'e{k}', FX + 'pillar_flame_violet.dds', '0.9,0.8,1', 0.9, 4.5, 0, 14 + 3 * t, (x, y + 2, 0), (16, 8), random.uniform(54, 66), k * 0.7)
-    write(L, f'scytheflame_{t}.nif')
+    P = SCYTHE_LINE
+    seg = [0.0]
+    for i in range(1, len(P)): seg.append(seg[-1] + math.dist(P[i - 1], P[i]))
+    tot = seg[-1]
+    def at(d):   # the point d along the blade, and its in-plane normal (toward the blade's outer edge)
+        for i in range(1, len(P)):
+            if seg[i] >= d or i == len(P) - 1:
+                f = (d - seg[i - 1]) / max(1e-6, seg[i] - seg[i - 1])
+                x = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f; y = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f
+                tx, ty = P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]; n = math.hypot(tx, ty) or 1.0
+                nx, ny = -ty / n, tx / n
+                if ny < 0: nx, ny = -nx, -ny
+                return x, y, nx, ny
+    count = [10, 13, 16, 20][t]
+    h = [5.0, 6.0, 7.0, 8.5][t]
+    for k in range(count):
+        d = tot * (0.06 + 0.88 * (k + random.uniform(-0.3, 0.3)) / (count - 1))
+        x, y, nx, ny = at(max(0.0, min(tot, d)))
+        taper = math.sin(math.pi * min(1.0, max(0.0, d / tot))) ** 0.6   # (smaller toward the heel and the point)
+        hh = h * (0.55 + 0.45 * taper) * random.uniform(0.8, 1.15)
+        w = hh * 0.32
+        side = random.uniform(-0.6, 0.6)
+        card(L, f'f{k}', FX + 'alch_fire.dds', '0.75,0.7,0.8', 1.0, w, -hh * 0.15, hh,
+             (x + nx * 0.8, y + ny * 0.8, side), (16, 8), random.uniform(26, 34), random.uniform(0, 4))
+    out = MESH / f'scytheflame_{t}.nif'
+    WORK.mkdir(parents=True, exist_ok=True)
+    import realfire
+    jf = WORK / (out.stem + '.job'); jf.write_text('\n'.join([f'out {out}'] + realfire.fix(L, 'violet')) + '\n')
+    r = subprocess.run(['/home/claude/tools/fxwrite', str(jf)], capture_output=True, text=True)
+    print(out.name, r.stdout.strip()[-120:], r.stderr.strip()[-200:])
+    if r.returncode: raise SystemExit('fxwrite failed')
 
 
 def main():
