@@ -990,6 +990,19 @@ namespace coa
 		void Blast(int a_expl, const RE::NiPoint3& a_at, float a_delay = 0.0f, float a_scale = kBlastScale)
 		{
 			Director::Noise(2.0f);  // (the Volatiles) a spell bursting is heard far off
+			// (Dec 6, the gallery: the frost relics' heavies and a ring of frost burst all at once filled the screen with white) no more
+			// than four of Skyrim's blasts start in any 0.15 s, and the brightest kinds (frost, the great light) are held a little smaller
+			if (a_expl >= 0 && a_delay <= 0.01f) {
+				static std::array<std::chrono::steady_clock::time_point, 4> recent{};
+				const auto now = std::chrono::steady_clock::now();
+				auto oldest = std::min_element(recent.begin(), recent.end());
+				if (now - *oldest < std::chrono::milliseconds(150)) return;
+				*oldest = now;
+			}
+			if (a_expl >= 0 && a_expl < static_cast<int>(gen::kBlasts.size())) {
+				const auto nm = gen::kBlasts[a_expl].first;
+				if (nm == "frost" || nm == "icevolley" || nm == "lightmassive" || nm == "icewraith") a_scale = std::min(a_scale * 0.7f, 0.9f);
+			}
 			if (a_expl >= 0 && g_blasts.size() < 32) {
 				g_blasts.push_back({ a_at, a_delay, a_expl, a_scale });
 			}
@@ -4320,7 +4333,9 @@ namespace coa
 				{ 5, 1.0f, "poisongas" }, { 6, 0.9f, "light" }, { 4, 1.1f, "runeshock" }, { 6, 1.0f, "light" }, { 6, 1.2f, "lightmassive" } };
 			// (Noah's answer, Nov 29: "keep the relics' moves, only new effects" - their effects redone on the element kits) each
 			// hit lands as its element kit's own baked impact where the kit has one; each heavy as the kit's nova, pillar or burst
-			static constexpr const char* kImp[10] = { "impact_spirit", "impact_holy", nullptr, "impact_frost", "impact_shock", nullptr, nullptr, "impact_spirit", "impact_spirit", "impact_arcane" };
+			// (Dec 6, the gallery: Windcutter's, the Sacrifice Knife's and the Grief Blade's light hits showed nothing) every relic's light hit
+			// its element's impact
+			static constexpr const char* kImp[10] = { "impact_spirit", "impact_holy", "impact_wind", "impact_frost", "impact_shock", "impact_poison", "impact_blood", "impact_spirit", "impact_spirit", "impact_arcane" };
 			static constexpr const char* kBig[10] = { "pillar_spirit", "nova_holy", "pillar_wind", "nova_frost", "nova_shock", "flask_poison", "flask_blood", "nova_holy", "pillar_spirit", "nova_arcane" };
 			if (kImp[w]) BakedAt(kImp[w], tp + RE::NiPoint3{ 0, 0, -10.0f }, kBakedScale * (heavy ? 1.1f : 0.75f));
 			else ElemBurst(kLook[w].elem, Chest(a_t), kLook[w].scale * (heavy ? 1.6f : 1.0f), 0.0f, 0.6f);

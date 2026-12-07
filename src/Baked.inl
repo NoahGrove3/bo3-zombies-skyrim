@@ -57,7 +57,10 @@ void MvImpact(std::string_view a_el, const RE::NiPoint3& a_c, float a_m)
 {
 	const float yaw = std::uniform_real_distribution<float>(0.0f, 6.2832f)(g_rng);
 	if (const char* sk = MvSkyBlast(a_el)) FxBlastSized(sk, a_c, std::clamp(0.55f * a_m, 0.25f, 1.2f));
-	else GrowEx(MvModel("core", a_el), a_c, yaw, 0.12f * a_m, 0.32f * a_m, 0.06f, 0.22f, 0.06f, false);   // (a short flash, not a ball)
+	else {   // (holy, arcane, shadowfire: our own element bursts - the shadowfire's violet fire cloud, the holy light, the void smoke - and a short flash)
+		GrowEx(MvModel("core", a_el), a_c, yaw, 0.12f * a_m, 0.32f * a_m, 0.06f, 0.22f, 0.06f, false);
+		ElemBurst(a_el == "holy" ? 10 : a_el == "arcane" ? 6 : 9, a_c, 0.55f * a_m, 0.0f, 0.7f);
+	}
 	GrowEx(MvModel("sparks", a_el), a_c, yaw, 0.4f * a_m, 4.5f * a_m, 0.5f, 0.75f, 0.22f, false);
 	// (Dec 6, seen in the game again: the "puff" grew into the glossy ball - with Skyrim's blast its smoke is the blast's own; the rest
 	// a small, quick one)
