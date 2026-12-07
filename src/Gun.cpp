@@ -2807,7 +2807,7 @@ namespace coa
 					e.vel = RE::NiPoint3{ -std::sin(a) * sw + (rnd() - 0.5f) * 8.0f, std::cos(a) * sw + (rnd() - 0.5f) * 8.0f, 22.0f + rnd() * 26.0f };
 					e.life = 1.3f + rnd() * 1.6f;
 					e.age = a_anyAge ? rnd() * e.life : 0.0f;
-					e.size = 3.6f + rnd() * 3.4f;   // (Dec 5, seen in the game: a touch larger, so they read as embers from a few steps back)
+					e.size = 1.1f + rnd() * 1.0f;   // (Dec 6, Noah: "very small particle effects instead of those colored orbs" - at 3.6-7 with their glow they read as orbs)
 					e.flick = rnd() * 6.28f;
 				};
 				// (Noah, Dec 6: "when I'm running, the particles look like a wall behind me, and then they disappear and then start from my

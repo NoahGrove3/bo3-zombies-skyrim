@@ -37,8 +37,10 @@ def ember_tile():
     n = SPRITE
     yy, xx = (np.mgrid[0:n, 0:n].astype(np.float32) + 0.5 - n / 2) / (n / 2)
     d = np.sqrt(xx * xx + yy * yy)
-    core = np.exp(-(d / 0.16) ** 2)
-    glow = np.exp(-(d / 0.42) ** 2) * 0.55 + np.exp(-(d / 0.85) ** 2) * 0.12
+    # (Noah, Dec 6: "very small particle effects instead of those colored orbs" - the soft glow round each spark read as an orb) a hot
+    # point with only a thin warm fringe: a real ember, not a ball of light
+    core = np.exp(-(d / 0.30) ** 2)
+    glow = np.exp(-(d / 0.55) ** 2) * 0.18
     edge = np.clip((1.0 - d) / 0.12, 0, 1)
     hot, warm = np.array([1.0, 0.93, 0.72]), np.array([1.0, 0.48, 0.14])
     img = (core[..., None] * hot + glow[..., None] * warm) * edge[..., None]
