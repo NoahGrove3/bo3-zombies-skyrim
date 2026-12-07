@@ -152,6 +152,7 @@ bool MvFor(std::string_view a_name, const RE::NiPoint3& a_at, float a_k, float a
 // a_k: the game's units for one of the workshop's (kBakedScale is its everyday size: the dead stand as tall as the preview's)
 bool BakedAt(std::string_view a_name, const RE::NiPoint3& a_at, float a_k, float a_delay)
 {
+	NoteElemAt(a_at, FecOfName(a_name));   // (a kill on it dies its element's death)
 	if (MvFor(a_name, a_at, a_k, a_delay)) return true;
 	const auto* d = BakedDef(a_name);
 	if (!d) { if (static int said = 0; said++ < 8) logger::warn("baked: no effect {}", a_name); return false; }

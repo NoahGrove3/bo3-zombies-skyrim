@@ -931,6 +931,8 @@ namespace coa
 		void                  GrowEx(const std::string& a_model, const RE::NiPoint3& a_at, float a_yaw, float a_s0, float a_s1, float a_grow, float a_life, float a_fadeFrom, bool a_ground);   // a model grown from one size to another and faded (a_ground: set on the ground beneath)  // a shockwave ring growing across the ground (ring_<colour>.nif)
 		void                  Knock(RE::Actor* a_a, float a_mag);  // a stagger
 		void                  FireDeath(RE::Actor* a_a, int a_elem);  // the element's touch laid on one about to die, so FEC gives it that death (0 fire)
+		int                   ElemNear(RE::Actor* a_a);   // the element that burst on it this moment (FEC's numbering), -1 none
+		void                  NoteElem(const RE::NiPoint3& a_at, std::string_view a_name);   // an element (by its effect's name) burst here: a kill on it dies that death
 		int                   FecElem(int a_elem);  // the element the blows struck from now on kill with (FEC's death effects: 0 fire 1 frost 2 shock ...); returns the one before
 		struct CycloneSpec
 		{

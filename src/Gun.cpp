@@ -376,6 +376,45 @@ namespace coa
 				Forms::CastOnce(p, sp, a_target, 1.0f, p);
 			}
 		}
+		// (Noah, Dec 6: "every hit lands" - a kill look per element) where an element just burst: a kill there with no element of its
+		// own (a class blade, a relic, a Tablet weapon, a flask) dies that element's death (FEC: burned, frozen, shocked, ...)
+		struct ElemNote { RE::NiPoint3 at; int fec = -1; std::chrono::steady_clock::time_point t{}; };
+		std::array<ElemNote, 24> g_elemNotes{};
+		std::size_t              g_elemNoteI = 0;
+		std::mutex               g_elemNoteLock;
+		void NoteElemAt(const RE::NiPoint3& a_at, int a_fec)
+		{
+			if (a_fec < 0 || a_fec >= 8) return;
+			std::scoped_lock l(g_elemNoteLock);
+			g_elemNotes[g_elemNoteI++ % g_elemNotes.size()] = { a_at, a_fec, std::chrono::steady_clock::now() };
+		}
+		int FecOfName(std::string_view n)
+		{
+			auto has = [&](std::string_view k) { return n.find(k) != std::string_view::npos; };
+			if (has("shadowfire") || has("fire") || has("flame") || has("ember") || has("dragonstorm")) return 0;
+			if (has("frost") || has("ice") || has("snow") || has("rime")) return 1;
+			if (has("shock") || has("storm") || has("bolt") || has("lightning") || has("chain")) return 2;
+			if (has("poison") || has("acid") || has("spit") || has("venom")) return 3;
+			if (has("holy") || has("sun") || has("light") || has("gold") || has("turnundead")) return 5;
+			if (has("blood") || has("crimson") || has("drain")) return 6;
+			if (has("arcane") || has("void") || has("dark") || has("spirit") || has("daedra") || has("tentacle")) return 7;
+			return -1;
+		}
+		int ElemNearImpl(RE::Actor* a_a)
+		{
+			if (!a_a) return -1;
+			const auto at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f };
+			const auto now = std::chrono::steady_clock::now();
+			std::scoped_lock l(g_elemNoteLock);
+			int best = -1; auto bestT = std::chrono::steady_clock::time_point{};
+			for (const auto& e : g_elemNotes) {
+				if (e.fec < 0 || now - e.t > std::chrono::milliseconds(900) || e.t < bestT) continue;
+				RE::NiPoint3 d = e.at - at;
+				if (d.x * d.x + d.y * d.y > 320.0f * 320.0f || std::abs(d.z) > 260.0f) continue;
+				best = e.fec, bestT = e.t;
+			}
+			return best;
+		}
 		int FecOfEffect(int a_fx)
 		{
 			switch (a_fx) {
@@ -437,7 +476,7 @@ namespace coa
 					Audio::Voice(a_target, Audio::VoiceEvent::kDeath);  // its death cry the instant the blow lands
 				}
 				if (!a_target->IsDead()) {
-					if (g_fecElem >= 0) FecMark(a_target, g_fecElem);  // (FEC: the element's death)
+					if (const int fe = g_fecElem >= 0 ? g_fecElem : ElemNearImpl(a_target); fe >= 0) FecMark(a_target, fe);  // (FEC: the element's death - the blow's, or the element that just burst on it)
 					a_target->KillImpl(player, damage, true, false);
 				}
 				if (a_head && !a_melee && Picks::kHeadMarks) {   // (Noah's workshop pick: headshot feedback off - its tick, flash and burst)
@@ -990,6 +1029,7 @@ namespace coa
 		void Blast(int a_expl, const RE::NiPoint3& a_at, float a_delay = 0.0f, float a_scale = kBlastScale)
 		{
 			Director::Noise(2.0f);  // (the Volatiles) a spell bursting is heard far off
+			if (a_expl >= 0 && a_expl < static_cast<int>(gen::kBlasts.size())) NoteElemAt(a_at, FecOfName(gen::kBlasts[a_expl].first));
 			// (Dec 6, the gallery: the frost relics' heavies and a ring of frost burst all at once filled the screen with white) no more
 			// than four of Skyrim's blasts start in any 0.15 s, and the brightest kinds (frost, the great light) are held a little smaller
 			if (a_expl >= 0 && a_delay <= 0.01f) {
@@ -3365,6 +3405,8 @@ namespace coa
 		void Knock(RE::Actor* a_a, float a_mag) { if (a_a && !a_a->IsDead()) Stagger(a_a, a_mag); }
 		int  FecElem(int a_elem) { const int was = g_fecElem; g_fecElem = a_elem; return was; }
 		void FireDeath(RE::Actor* a_a, int a_elem) { FecMark(a_a, a_elem); }
+		int  ElemNear(RE::Actor* a_a) { return ElemNearImpl(a_a); }
+		void NoteElem(const RE::NiPoint3& a_at, std::string_view a_name) { NoteElemAt(a_at, FecOfName(a_name)); }
 		// (Noah, the Shadowflame Whip: "Fire cyclone") a spinning tornado of violet fire (tools/firecyclone.py) carried along the
 		// ground from a point, slowing as it goes: the dead near it are dragged in, those it touches caught (a_touch, once
 		// each) and those in its heart burned every beat; at its end it bursts (a_burst)
@@ -3576,6 +3618,7 @@ namespace coa
 		{
 			static constexpr const char* kName[12] = { "fire", "frost", "shock", "wind", "sun", "blood", "void", "poison", "gold", "shadowfire", "holy", "crimson" };
 			if (a_elem < 0 || a_elem >= 12) return;
+			{ static constexpr int kFe[12] = { 0, 1, 2, -1, 5, 6, 7, 3, 5, 0, 5, 6 }; NoteElemAt(a_at, kFe[a_elem]); }
 			QueueFx(std::string("CurseOfAlduin\\fx\\burst_") + kName[a_elem] + ".nif", a_at, a_scale, a_delay, a_life, false);
 			// (Noah, Dec 6: "Every hit lands" - an impact, a sound, a reaction) a burst no sound of its own came with is heard too: its
 			// element's, quietly (one every 90 ms at most, never over a sound just played for it)

@@ -1014,7 +1014,7 @@ namespace coa
 					auto a = h.get();
 					if (!a || a->IsDead() || a->IsDeleted() || a->IsDisabled()) return;
 					auto by = k.get();
-					if (a_fec >= 0) Gun::FireDeath(a.get(), a_fec);   // (Noah: the Shadowflame's dead burn to char - FEC's fire death)
+					if (const int fe = a_fec >= 0 ? a_fec : Gun::ElemNear(a.get()); fe >= 0) Gun::FireDeath(a.get(), fe);   // (Noah: the Shadowflame's dead burn to char - FEC's fire death; any other blow, the element that just burst on it)
 					a->KillImpl(by ? by.get() : nullptr, a_damage, true, false);
 				});
 			}
