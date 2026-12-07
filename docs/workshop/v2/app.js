@@ -110,7 +110,7 @@ function paintWait() {
   const dec = D.decisions.filter(d => !(DB.get('decisions', d.id) || {}).pick).length + (D.waiting || []).length;
   el.innerHTML = `<a href="#now"><b>${left}</b> to test</a><a href="#now"><b>${dec}</b> ${dec === 1 ? 'choice' : 'choices'} waiting</a>`;
 }
-const SECTIONS = ['now', 'systems', 'nights', 'weapons', 'spells', 'ui', 'sounds', 'lore', 'release', 'history'];
+const SECTIONS = ['now', 'systems', 'nights', 'weapons', 'spells', 'ui', 'sounds', 'lore', 'release', 'history', 'rules'];
 const drawn = {};
 function route() {
   let s = (location.hash || '').replace('#', '');
@@ -1821,8 +1821,8 @@ function drawSpellsAb() {
 <p class="hint"><b>${filmed}</b> of ${all.length} filmed so far. The rest show where they stand. Keep or Redo each clip, with a note on what to change.</p>
 <div class="chips" id="sabchips">${[['all', 'All'], ...S.groups.map(g => [g.id, g.title])].map(([id, t]) => `<button class="chip" data-sabg="${id}" aria-pressed="${id === sabFilter}">${esc(t)}</button>`).join('')}</div>
 <div id="sabbody">${S.groups.map(g => `<section class="sabg" data-g="${g.id}"><h3 class="sub">${esc(g.title)}</h3><p class="hint">${esc(g.about)}</p>
-${[...new Set(g.items.map(i => i.grp))].map(gr => `<h4 style="margin:16px 0 8px">${esc(gr)}</h4><div class="sabgrid">${g.items.filter(i => i.grp === gr).map(i => `<article class="cat sab" data-sab="${esc(i.id)}">
-${i.clip ? `<video muted loop playsinline preload="none" data-src="${esc(i.clip)}" aria-label="${esc(i.name)} in the game"></video>` : `<div class="sabwait" data-st="${esc(i.status)}"><span>${esc(S.status[i.status] || '')}</span></div>`}
+${[...new Set(g.items.map(i => i.grp))].map(gr => `<h4 style="margin:16px 0 8px">${esc(gr)}</h4><div class="sabgrid two">${g.items.filter(i => i.grp === gr).map(i => `<article class="cat sab" data-sab="${esc(i.id)}">
+${i.clip ? `<div class="sabviews">${(i.clips || [['far', i.clip]]).map(([k, u]) => `<figure><video muted loop playsinline preload="none" data-src="${esc(u)}" aria-label="${esc(i.name)} in the game, ${k === 'close' ? 'close up' : 'far view'}"></video><figcaption>${k === 'close' ? 'Close up' : 'Far view'}</figcaption></figure>`).join('')}</div>` : `<div class="sabwait" data-st="${esc(i.status)}"><span>${esc(S.status[i.status] || '')}</span></div>`}
 <div class="sabtx"><b>${esc(i.name)}</b>${i.was ? ` <span class="muted">(was ${esc(i.was)})</span>` : ''}<div class="muted" style="font-size:12px">${esc(i.sub)}</div>${i.what ? `<p style="font-size:13px;margin:4px 0 0">${esc(i.what)}</p>` : ''}${i.check ? `<p style="font-size:12px;margin:4px 0 0;color:#e8703f"><b>My check:</b> ${esc(i.check)}</p>` : ''}</div>
 ${i.clip ? `<div class="marks"><button class="btn neutral" data-sk="keep" aria-pressed="false">Keep</button><button class="btn neutral" data-sk="redo" aria-pressed="false">Redo</button></div><textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(i.name)}"></textarea><span class="saved"></span>` : ''}
 </article>`).join('')}</div>`).join('')}</section>`).join('')}</div>`;
@@ -1842,7 +1842,27 @@ ${i.clip ? `<div class="marks"><button class="btn neutral" data-sk="keep" aria-p
     box.addEventListener('click', e => { const b = e.target.closest('button[data-sk]'); if (!b) return; cur = { ...(DB.get('sab', id) || cur), pick: cur.pick === b.dataset.sk ? '' : b.dataset.sk }; paint(); save(); });
     $('textarea', box).addEventListener('change', () => { cur = { ...cur, note: $('textarea', box).value.slice(0, 2000) }; save(); }); });
 }
-const DRAW = { now: drawNow, systems: drawSystems, nights: drawNights, weapons: drawWeapons, spells: drawSpellsAb, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory };
+
+// ================================================================ RULES: his build rules and quality standards (CLAUDE.md, the sheet every build follows)
+function drawRules() {
+  const el = $('section[data-s="rules"]');
+  const md = D.rules || '';
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/(https:\/\/claude\.ai\/[^\s<]+)/g, '<a href="$1">$1</a>');
+  const out = []; let list = null, para = [];
+  const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } if (list) { out.push(`<ul>${list.map(x => `<li>${inline(x)}</li>`).join('')}</ul>`); list = null; } };
+  for (const raw of md.split('\n')) {
+    const line = raw.replace(/\s+$/, '');
+    if (/^# /.test(line)) { flush(); out.push(`<h2 class="sec">${inline(line.slice(2))}</h2>`); }
+    else if (/^## /.test(line)) { flush(); out.push(`<h3 class="sub">${inline(line.slice(3))}</h3>`); }
+    else if (/^- /.test(line)) { if (para.length) flush(); (list = list || []).push(line.slice(2)); }
+    else if (/^\s+\S/.test(line) && list) list[list.length - 1] += ' ' + line.trim();
+    else if (!line.trim()) flush();
+    else { if (list) flush(); para.push(line.trim()); }
+  }
+  flush();
+  el.innerHTML = `<div class="rulesheet" style="max-width:860px">${out.join('')}</div>`;
+}
+const DRAW = { now: drawNow, systems: drawSystems, nights: drawNights, weapons: drawWeapons, spells: drawSpellsAb, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory, rules: drawRules };
 // (everything marked anywhere repaints what shows it)
 DB.watch('marks', () => { paintBadge(); paintNow(); paintSystems(); paintHistory(); });
 // (Dec 6: the gallery's, the steps' and Spells & Abilities' saved marks read back - they were saved but never loaded on a fresh open)

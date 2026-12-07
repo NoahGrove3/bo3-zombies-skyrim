@@ -4250,7 +4250,7 @@
    "id": "cw_scythealign",
    "sys": "classes",
    "t": "The scythe's fire on its blade",
-   "st": "building",
+   "st": "replaced",
    "what": "Your note (Dec 6): \"you haven't fixed the scythe weapon look to properly align with the scythe blade\". It was hung on your hand, so when the scythe was slid down through your hands (Dec 5) the fire stayed where the blade had been. It now rides the scythe itself, and it is small tongues of real filmed fire along the edge instead of the glowing sheet.",
    "how": "",
    "look": "",
@@ -4267,6 +4267,50 @@
    "look": "",
    "note": "",
    "since": "97d2c29"
+  },
+  {
+   "id": "cw_scytheedge",
+   "sys": "classes",
+   "t": "The scythe burns along its blade's edges",
+   "st": "building",
+   "what": "Your note (Dec 7): \"it should take the shape of the weapon so the scythe blade shadow flame effect should be along the edges of the blade part of the scythe model so it doesn't look like a bunch of individual tiny flames just placed on the top of the blade\". The fire now follows the blade's own outline - its back and its cutting edge, heel to point, read off the model - unbroken real filmed flame rooted on the edge, leaning a little out of the blade for depth, lower at the heel and point, taller each tier.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "b7acb3d"
+  },
+  {
+   "id": "cb_shadowdebuff",
+   "sys": "combat",
+   "t": "The Shadowflame debuff: 2 s at twice the fire burn",
+   "st": "building",
+   "what": "Your rule (Dec 7): \"the shadowflame should give enemies the shadowflame debuff which damages them for 2s and does 2x damage than the normal fire debuff\". The scythe's hits and moves lay it: 12% of one of the night's dead a second (fire's burn is 6%) for 2 s, grown with the tier and your Arcana; caught again it's renewed, never stacked (was 5 s).",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "b7acb3d"
+  },
+  {
+   "id": "gfx_dlss",
+   "sys": "start",
+   "t": "DLSS and Frame Generation on",
+   "st": "building",
+   "what": "Your pick (Dec 6) and the add-on you downloaded: Community Shaders' Upscaling 1.4.0 installed in Data\\Shaders; DLSS Quality with Frame Generation already set in its settings. Checked in the game next.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "ws_rules",
+   "sys": "start",
+   "t": "Your rules sheet",
+   "st": "done",
+   "what": "Your ask (Dec 7): every build rule and quality standard in one sheet that every change follows - the workshop's Rules tab (CLAUDE.md in the project).",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
   },
   {
    "id": "nt_cap45",
@@ -5996,6 +6040,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "b7acb3db",
+   "when": "2026-12-07 00:26",
+   "what": "The Shadowflame Scythe's fire burns along its blade's own outline - its back and its cutting edge, heel to point - unbroken real filmed flame rooted on the edge (not a row of separate flames on top). The Shadowflame debuff 2 s at twice the fire burn (your rule; was 5 s). Dev: attack light|heavy - a real swing for the clips. CLAUDE.md: your build rules and quality standards, the full sheet."
+  },
   {
    "sha": "b9cf2569",
    "when": "2026-12-06 23:14",
@@ -40842,7 +40891,7 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "b9cf256",
+ "checked": "b7acb3d",
  "steps": [
   {
    "id": "dec6_upscaling",
@@ -40880,6 +40929,7 @@
    "how": "The Gallery at the bottom of this page: every class move, relic hit and heavy, and Tablet weapon heavy, photographed in the game tonight. Keep or Redo each, with a note."
   }
  ],
+ "rules": "# The Curse of Alduin: build rules and quality standards\n\nThis is Noah's standing context sheet. Read it before any change or new build, and follow\nit without being reminded. When he adds a rule, it goes here, in the same words he used\nwhere possible. The workshop's Rules tab shows this same sheet.\n\n## 1. Every effect (spells, abilities, weapon looks, impacts, trials, auras)\n\nLatest: Dec 6-7, 2026 (\"I keep having to repeat myself\").\n\n- **Hyper realistic.** It should look like Skyrim with modern-level visuals. Build it from\n  Skyrim's own full-resolution effect textures and models (or our own made to the same\n  standard). Never blurry, low resolution, or flat-shaded.\n- **Small particle effects.** Use fine sparks, embers, snow, frost crystals, arcs, motes and\n  wisps. Never colored orbs or glowing balls, and never flat cards that read as stickers.\n- **Its shape comes from what it is.** Shape the effect to what makes most sense for the\n  element or for the ability's description. Lightning has real lightning bolts and sparks\n  with blue particles. Fire has real flame. Frost has ice crystals and rime. And so on.\n- **A weapon's effect takes the weapon's shape.** It runs along the edges and form of the\n  model itself. The scythe's shadowflame burns along the edges of the blade. It isn't a\n  row of separate tiny flames sitting on top of the blade, and it isn't a sheet hung beside it.\n  Quarterstaff effects go only on its two heads, not the handle. Effects come to a point\n  in the weapon's shape, with no hard cut-offs.\n- **No layered duplicates.** Each effect appears once. Never stack the same effect two or\n  three times to make it look bigger.\n- **Never screen-filling.** The target and what's happening must always be visible. No\n  white-outs, no haze over the view, and no blast bigger than the area it hits.\n- **Every weapon and spell gets its own effect.** Build it from that weapon's description\n  and model. Never recycle one effect in a new color.\n- **Effects do damage that matches them.** Each element applies its own debuff with real\n  numbers. For example, Shadowflame applies the Shadowflame debuff: it burns for 2 s and\n  does 2x the damage of the normal fire debuff. Frost slows, shock arcs, and so on. Every\n  effect's numbers are listed in the workshop.\n- **Ours replaces mods.** Where an effect or model comes from another mod, ours replaces it.\n  It must match or beat the original's quality.\n\n## 2. Previews: the workshop's Spells & Abilities tab\n\n- Film every effect in the game. A preview counts only as footage from the game.\n- **Two views for each one:** one close up, where the effect fills the frame (the weapon's\n  blade or the spell's hand), and one far away, showing the whole move, the target and\n  the result.\n- The setting: a flat open area in daylight, grass hidden, and one zombie in front of you.\n  Nothing blocks the view. The camera is third person (close behind the shoulder for the\n  far view).\n- Your character really performs the move: a real swing, a real cast, a real heavy.\n  Never a block, never a pose. Each clip shows the move it's named for. Two clips must\n  never show the same thing.\n- **Film category by category, in order:** weapon looks, then class weapon moves (each\n  class: light, heavy, special), then relics, Tablet weapons, wonders, flasks, spells\n  (by class and ladder) and casting animations. Never in random order.\n- Check every clip myself before it goes into the workshop. Watch the frames and mark\n  anything that breaks these rules as \"to redo\". Never present a clip that breaks them.\n- Each clip gets Keep / Redo and a note box. Noah's notes are the next build's work.\n\n## 3. Asking and deciding\n\n- Ask multiple-choice questions. Never assume, and never decide for him. Ask as many\n  questions as needed.\n- Pick effects from recorded clips of 2-3 candidates, through a multiple-choice question.\n  When an effect has no match in a mod or in vanilla Skyrim, ask first.\n- Ask about every change before it's built.\n\n## 4. The workshop (one permanent artifact)\n\nhttps://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC\n\n- Keep every tab current with every build, so nothing old is left over. Whatever it shows\n  as confirmed must match what's in the game. Keep the Systems tab accurate: what's\n  being built, and his ideas still to do.\n- His picks are recorded in DECIDED (History > Decisions you've made). His notes are\n  cleared from their boxes once built and kept in the build history with what was done.\n- It holds an in-game test list grouped by category, a progress-to-Nexus tab and a\n  \"mod now\" tab listing everything the mod includes.\n- His steps for when he's away go on the To-Do tab.\n\n## 5. Builds, his PC and his files\n\n- Commit and push everything. Commit messages end with the attribution lines from the\n  session's reminder. Doc-only commits get `[skip ci]`.\n- Install only with the game closed. Close the game at the end of a session and tell him.\n- Never delete his files. Move them to a `_to_delete` folder. (Raw video frames in\n  SKSE\\CurseOfAlduin-rec are the exception: he allowed deleting those once they're made\n  into clips.)\n- Never print or commit Party.txt or any key, token or password. The ElevenLabs key file\n  is D:\\un_tmp\\elevenlabs_key.txt; never print it.\n- Ask before anything that costs money.\n- Don't commit other authors' assets. Name the game's own paths, or link to them.\n- Never invite anyone, post, or send anything from his accounts. If the game opens a\n  Steam invite or the co-op party by mistake, close it.\n\n## 6. Quality bar and the mod's direction\n\n- As high quality as Nolvus, just not as large. It feels like a DLC with a night-time\n  game mode for a normal playthrough.\n- As few other mods required as possible. Only very hard-to-replace mods stay required.\n- Textures are 4K for the wonders and Alduin's Bane and 2K for the rest. Effects run at a\n  smooth 30 fps or better.\n- The whole UI uses one font (Philosopher) in the Ember Tally look. It must be playable\n  on both keyboard/mouse and controller, switching automatically.\n- Night enemies arrive in red beams of light from the sky and give no XP.\n- Art direction (Dec 1): living motion and 4K creature-level detail. A calm idle that\n  flares in fights. Like BO3 Zombies.\n\n## 7. Filming tools (for me)\n\n- On the PC: `D:\\un_tmp\\filmsetup.sh` (open meadow west of Whiterun, grass off, midday,\n  HUD off, third person), `film.sh <name> <secs> \"<actions>\"`, `shoot.sh`, clips into\n  `D:\\un_tmp\\clips`.\n- Dev commands: `filmspot`, `filmcam <dist> <side> <up> <ahead> [lookUp]`, `pov 1|3`,\n  `rec`, `spawn`, `face`, `kit <class> <tier>`, `equip`, `hold`, `wondergive`.\n- Never use `despawn` while filming (it crashed the game on Dec 6). Never use `mainlist`\n  to pick from the main menu without checking the list first (it opened the co-op party\n  and a Steam invite on Dec 6).\n",
  "sab": {
   "status": {
    "filmed": "Filmed in the game",
@@ -40888,6 +40938,456 @@
    "making": "Being made, then filmed"
   },
   "groups": [
+   {
+    "id": "looks",
+    "title": "Weapon looks",
+    "about": "Each weapon's look on its blade, as you see it in your hands.",
+    "items": [
+     {
+      "id": "wl_scythe",
+      "name": "Shadowflame Scythe: its fire",
+      "grp": "Alchemist",
+      "sub": "Tier III",
+      "what": "Fixed Dec 6: the fire rides the blade.",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "moves",
+    "title": "Class weapon moves",
+    "about": "Each class weapon's own Light, Heavy and Special.",
+    "items": [
+     {
+      "id": "mv_summoner_light",
+      "name": "Radiant Strike",
+      "grp": "Summoner",
+      "sub": "Light attack (Tier I)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_summoner_heavy",
+      "name": "Pillar of Dawn",
+      "grp": "Summoner",
+      "sub": "Heavy attack (Tier II)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_summoner_special",
+      "name": "Radiant Orbit",
+      "grp": "Summoner",
+      "sub": "Special (Tier III)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_destruction_light",
+      "name": "Seeker Motes",
+      "grp": "Destruction",
+      "sub": "Light attack (Tier I)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_destruction_heavy",
+      "name": "Forking Beam",
+      "grp": "Destruction",
+      "sub": "Heavy attack (Tier II)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_destruction_special",
+      "name": "Arcane Familiar",
+      "grp": "Destruction",
+      "sub": "Special (Tier III)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_alchemist_light",
+      "name": "Shadowflame Fireball",
+      "grp": "Alchemist",
+      "sub": "Light attack (Tier I)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_alchemist_heavy",
+      "name": "Shadowflame Pillars",
+      "grp": "Alchemist",
+      "sub": "Heavy attack (Tier II)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_alchemist_special",
+      "name": "Essence Distillation",
+      "grp": "Alchemist",
+      "sub": "Special (Tier III)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_spellsword_light",
+      "name": "Spellthrust",
+      "grp": "Spellsword",
+      "sub": "Light attack (Tier I)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_spellsword_heavy",
+      "name": "Spell Pillar",
+      "grp": "Spellsword",
+      "sub": "Heavy attack (Tier II)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_spellsword_special",
+      "name": "Spell Aegis",
+      "grp": "Spellsword",
+      "sub": "Special (Tier III)",
+      "what": "",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "relics",
+    "title": "Dragon Priest relics",
+    "about": "Each relic's light hit and heavy.",
+    "items": [
+     {
+      "id": "rl_vahlok_light",
+      "name": "Jailor's Keyhammer: light hit",
+      "grp": "Vahlok the Jailor",
+      "sub": "Riverwood",
+      "what": "Hits shackle the dead in place.",
+      "status": "film"
+     },
+     {
+      "id": "rl_vahlok_heavy",
+      "name": "Jailor's Keyhammer: heavy",
+      "grp": "Vahlok the Jailor",
+      "sub": "Riverwood",
+      "what": "Chains yank the nearby dead together.",
+      "status": "film"
+     },
+     {
+      "id": "rl_nahkriin_light",
+      "name": "Mistblade: light hit",
+      "grp": "Nahkriin, Warden of Skuldafn",
+      "sub": "Whiterun",
+      "what": "Hits blind the dead: they slow and hit weaker.",
+      "status": "film"
+     },
+     {
+      "id": "rl_nahkriin_heavy",
+      "name": "Mistblade: heavy",
+      "grp": "Nahkriin, Warden of Skuldafn",
+      "sub": "Whiterun",
+      "what": "A fog where they wander lost.",
+      "status": "film"
+     },
+     {
+      "id": "rl_volsung_light",
+      "name": "Windcutter: light hit",
+      "grp": "Volsung of Volskygge",
+      "sub": "Solitude",
+      "what": "A gust that staggers the dead 8 m ahead.",
+      "status": "film"
+     },
+     {
+      "id": "rl_volsung_heavy",
+      "name": "Windcutter: heavy",
+      "grp": "Volsung of Volskygge",
+      "sub": "Solitude",
+      "what": "A 12 m cone that knocks them down.",
+      "status": "film"
+     },
+     {
+      "id": "rl_zahkriisos_light",
+      "name": "Glacier Greatsword: light hit",
+      "grp": "Zahkriisos the Frost-Priest",
+      "sub": "Windhelm",
+      "what": "Hits freeze the dead until they die.",
+      "status": "film"
+     },
+     {
+      "id": "rl_zahkriisos_heavy",
+      "name": "Glacier Greatsword: heavy",
+      "grp": "Zahkriisos the Frost-Priest",
+      "sub": "Windhelm",
+      "what": "Shatters every frozen one around you.",
+      "status": "film"
+     },
+     {
+      "id": "rl_otar_light",
+      "name": "Storm Blade: light hit",
+      "grp": "Otar the Mad",
+      "sub": "Markarth",
+      "what": "Hits chain lightning to 2 more of the dead.",
+      "status": "film"
+     },
+     {
+      "id": "rl_otar_heavy",
+      "name": "Storm Blade: heavy",
+      "grp": "Otar the Mad",
+      "sub": "Markarth",
+      "what": "Lightning arcs to all around you.",
+      "status": "film"
+     },
+     {
+      "id": "rl_rahgot_light",
+      "name": "Sacrifice Knife: light hit",
+      "grp": "Rahgot of Forelhost",
+      "sub": "Riften",
+      "what": "Hits poison, spreading to the next of the dead.",
+      "status": "film"
+     },
+     {
+      "id": "rl_rahgot_heavy",
+      "name": "Sacrifice Knife: heavy",
+      "grp": "Rahgot of Forelhost",
+      "sub": "Riften",
+      "what": "Every poisoned one bursts.",
+      "status": "film"
+     },
+     {
+      "id": "rl_krosis_light",
+      "name": "Grief Blade: light hit",
+      "grp": "Krosis of Shearpoint",
+      "sub": "Falkreath",
+      "what": "Hits heal you 1%.",
+      "status": "film"
+     },
+     {
+      "id": "rl_krosis_heavy",
+      "name": "Grief Blade: heavy",
+      "grp": "Krosis of Shearpoint",
+      "sub": "Falkreath",
+      "what": "A wail that weakens the dead around you.",
+      "status": "film"
+     },
+     {
+      "id": "rl_hevnoraak_light",
+      "name": "Sealbreaker: light hit",
+      "grp": "Hevnoraak of Valthume",
+      "sub": "Morthal",
+      "what": "Hits shatter armour.",
+      "status": "film"
+     },
+     {
+      "id": "rl_hevnoraak_heavy",
+      "name": "Sealbreaker: heavy",
+      "grp": "Hevnoraak of Valthume",
+      "sub": "Morthal",
+      "what": "A shockwave that staggers all around you.",
+      "status": "film"
+     },
+     {
+      "id": "rl_vokun_light",
+      "name": "Nightcaller's Scythe: light hit",
+      "grp": "Vokun of High Gate",
+      "sub": "Dawnstar",
+      "what": "Hits put the dead to sleep.",
+      "status": "film"
+     },
+     {
+      "id": "rl_vokun_heavy",
+      "name": "Nightcaller's Scythe: heavy",
+      "grp": "Vokun of High Gate",
+      "sub": "Dawnstar",
+      "what": "A nightmare fog that slows them.",
+      "status": "film"
+     },
+     {
+      "id": "rl_morokei_light",
+      "name": "Arcane Maul: light hit",
+      "grp": "Morokei of Labyrinthian",
+      "sub": "Winterhold",
+      "what": "Hits burst with magic.",
+      "status": "film"
+     },
+     {
+      "id": "rl_morokei_heavy",
+      "name": "Arcane Maul: heavy",
+      "grp": "Morokei of Labyrinthian",
+      "sub": "Winterhold",
+      "what": "A magicka shockwave that refills your magicka.",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "tablet",
+    "title": "Tablet of Mysteries weapons",
+    "about": "Every weapon the Tablet can roll.",
+    "items": [
+     {
+      "id": "tb_gravebell",
+      "name": "Gravebell Mace",
+      "grp": "Tablet",
+      "sub": "Mace - worn",
+      "what": "Every 5th hit tolls the bell, stunning the dead within 5 m.",
+      "status": "film"
+     },
+     {
+      "id": "tb_frostmourn",
+      "name": "Frostmourn Rapier",
+      "grp": "Tablet",
+      "sub": "Rapier - worn",
+      "what": "Thrusts slow the dead. Heavy: freezes a ring of the dead round you.",
+      "status": "film"
+     },
+     {
+      "id": "tb_silverscythe",
+      "name": "Silver Reaping Scythe",
+      "grp": "Tablet",
+      "sub": "Scythe - worn",
+      "what": "Every 4th hit: a silver flash that briefly slows the dead.",
+      "status": "film"
+     },
+     {
+      "id": "tb_lanternwick",
+      "name": "Rimewick Quarterstaff",
+      "grp": "Tablet",
+      "sub": "Quarterstaff - battered",
+      "what": "Light: freezes the dead for 3 s. Heavy: a 10 m blizzard for 6 s.",
+      "status": "film"
+     },
+     {
+      "id": "tb_wyrmspine",
+      "name": "Wyrmspine Pike",
+      "grp": "Tablet",
+      "sub": "Pike - battered",
+      "what": "Thrusts pierce 2 more in a line. Heavy: a shockwave within 8 m.",
+      "status": "film"
+     },
+     {
+      "id": "tb_eclipse",
+      "name": "Eclipse Edge",
+      "grp": "Tablet",
+      "sub": "Glass pike - battered",
+      "what": "Hits alternate frost and sun. Heavy: an ice shockwave, then a sun shockwave.",
+      "status": "film"
+     },
+     {
+      "id": "tb_wanderstar",
+      "name": "The Wandering Star",
+      "grp": "Tablet",
+      "sub": "Wand - battered",
+      "what": "Hold to cast a gold star every 0.5 s that bounces to up to 4 of the dead.",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "wonders",
+    "title": "Wonders",
+    "about": "The four class wonders and Alduin's Bane.",
+    "items": [
+     {
+      "id": "wd_soulcaller",
+      "name": "Soulcaller's Staff",
+      "grp": "Summoner's wonder (The Ghost Pride)",
+      "sub": "",
+      "what": "Hold to cast: each of the dead the beam kills gives a soul. Every 20 souls: a spectral sabre cat for 45 s (max 3).",
+      "status": "film"
+     },
+     {
+      "id": "wd_javelin",
+      "name": "Wyrmspine Javelin",
+      "grp": "Destruction's wonder (The Eye of Magnus)",
+      "sub": "",
+      "what": "Hold attack to charge, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.",
+      "status": "film"
+     },
+     {
+      "id": "wd_mutagen",
+      "name": "Mutagen Staff",
+      "grp": "Alchemist's wonder (The Elixir of Aetherius)",
+      "sub": "",
+      "what": "Hold block: throws a flask every 0.5 s, cycling the six elements. Power attack: throws the next flask. And its normal staff attacks.",
+      "status": "film"
+     },
+     {
+      "id": "wd_slayer",
+      "name": "Dragon Slayer",
+      "grp": "Spellsword's wonder (The Slayer's Oath)",
+      "sub": "",
+      "what": "Light: a golden fireball, 2x damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m.",
+      "status": "film"
+     },
+     {
+      "id": "wd_bane",
+      "name": "Alduin's Bane",
+      "grp": "The last weapon (the Hall of the Awakened)",
+      "sub": "",
+      "what": "Light: Ash of Helgen - the fire pulled into the one struck until it pops, embers on the ground, the fire spreading to those beside it. Heavy: a pillar of white wind 3 m before you that hurls the dead near it away.",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "flasks",
+    "title": "The Alchemist's flasks",
+    "about": "Thrown flasks, each breaking in its element.",
+    "items": [
+     {
+      "id": "fl_fire",
+      "name": "Fire flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_frost",
+      "name": "Frost flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_shock",
+      "name": "Shock flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_poison",
+      "name": "Poison flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_sun",
+      "name": "Sun flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_blood",
+      "name": "Blood flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     }
+    ]
+   },
    {
     "id": "spells",
     "title": "Class spells",
@@ -41607,468 +42107,6 @@
     ]
    },
    {
-    "id": "looks",
-    "title": "Weapon looks",
-    "about": "Each weapon's look on its blade, as you see it in your hands.",
-    "items": [
-     {
-      "id": "wl_scythe",
-      "name": "Shadowflame Scythe: its fire",
-      "grp": "Alchemist",
-      "sub": "Tier III",
-      "what": "Fixed Dec 6: the fire rides the blade.",
-      "status": "filmed",
-      "clip": "/_blob/5e649edcf1004b38287cbe541b4825b1",
-      "filmed": "f7eb85e",
-      "check": "The fire now rides the blade itself: small tongues of real filmed flame along the edge. The cloak's embers are tiny points now."
-     }
-    ]
-   },
-   {
-    "id": "moves",
-    "title": "Class weapon moves",
-    "about": "Each class weapon's own Light, Heavy and Special.",
-    "items": [
-     {
-      "id": "mv_summoner_light",
-      "name": "Radiant Strike",
-      "grp": "Summoner",
-      "sub": "Light attack (Tier I)",
-      "what": "",
-      "status": "filmed",
-      "clip": "/_blob/f9867fb5f78361886144be5b11d7c2cf",
-      "filmed": "f7eb85e",
-      "check": "Against your rule: the radiant burst reads as a purple blob, not small particles. To redo."
-     },
-     {
-      "id": "mv_summoner_heavy",
-      "name": "Pillar of Dawn",
-      "grp": "Summoner",
-      "sub": "Heavy attack (Tier II)",
-      "what": "",
-      "status": "filmed",
-      "clip": "/_blob/5df30e273be1841d3c54f0828c7ea0d3",
-      "filmed": "f7eb85e",
-      "check": ""
-     },
-     {
-      "id": "mv_summoner_special",
-      "name": "Radiant Orbit",
-      "grp": "Summoner",
-      "sub": "Special (Tier III)",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "mv_destruction_light",
-      "name": "Seeker Motes",
-      "grp": "Destruction",
-      "sub": "Light attack (Tier I)",
-      "what": "",
-      "status": "filmed",
-      "clip": "/_blob/43d0a85fd26d96d20ab9091df4c611ac",
-      "filmed": "f7eb85e",
-      "check": "Against your rule: the Seeker Motes are a spray of big white glowing orbs filling the sky. To redo as small sparks."
-     },
-     {
-      "id": "mv_destruction_heavy",
-      "name": "Forking Beam",
-      "grp": "Destruction",
-      "sub": "Heavy attack (Tier II)",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "mv_destruction_special",
-      "name": "Arcane Familiar",
-      "grp": "Destruction",
-      "sub": "Special (Tier III)",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "mv_alchemist_light",
-      "name": "Shadowflame Fireball",
-      "grp": "Alchemist",
-      "sub": "Light attack (Tier I)",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "mv_alchemist_heavy",
-      "name": "Shadowflame Pillars",
-      "grp": "Alchemist",
-      "sub": "Heavy attack (Tier II)",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "mv_alchemist_special",
-      "name": "Essence Distillation",
-      "grp": "Alchemist",
-      "sub": "Special (Tier III)",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "mv_spellsword_light",
-      "name": "Spellthrust",
-      "grp": "Spellsword",
-      "sub": "Light attack (Tier I)",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "mv_spellsword_heavy",
-      "name": "Spell Pillar",
-      "grp": "Spellsword",
-      "sub": "Heavy attack (Tier II)",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "mv_spellsword_special",
-      "name": "Spell Aegis",
-      "grp": "Spellsword",
-      "sub": "Special (Tier III)",
-      "what": "",
-      "status": "film"
-     }
-    ]
-   },
-   {
-    "id": "relics",
-    "title": "Dragon Priest relics",
-    "about": "Each relic's light hit and heavy.",
-    "items": [
-     {
-      "id": "rl_vahlok_light",
-      "name": "Jailor's Keyhammer: light hit",
-      "grp": "Vahlok the Jailor",
-      "sub": "Riverwood",
-      "what": "Hits shackle the dead in place.",
-      "status": "film"
-     },
-     {
-      "id": "rl_vahlok_heavy",
-      "name": "Jailor's Keyhammer: heavy",
-      "grp": "Vahlok the Jailor",
-      "sub": "Riverwood",
-      "what": "Chains yank the nearby dead together.",
-      "status": "film"
-     },
-     {
-      "id": "rl_nahkriin_light",
-      "name": "Mistblade: light hit",
-      "grp": "Nahkriin, Warden of Skuldafn",
-      "sub": "Whiterun",
-      "what": "Hits blind the dead: they slow and hit weaker.",
-      "status": "film"
-     },
-     {
-      "id": "rl_nahkriin_heavy",
-      "name": "Mistblade: heavy",
-      "grp": "Nahkriin, Warden of Skuldafn",
-      "sub": "Whiterun",
-      "what": "A fog where they wander lost.",
-      "status": "film"
-     },
-     {
-      "id": "rl_volsung_light",
-      "name": "Windcutter: light hit",
-      "grp": "Volsung of Volskygge",
-      "sub": "Solitude",
-      "what": "A gust that staggers the dead 8 m ahead.",
-      "status": "film"
-     },
-     {
-      "id": "rl_volsung_heavy",
-      "name": "Windcutter: heavy",
-      "grp": "Volsung of Volskygge",
-      "sub": "Solitude",
-      "what": "A 12 m cone that knocks them down.",
-      "status": "film"
-     },
-     {
-      "id": "rl_zahkriisos_light",
-      "name": "Glacier Greatsword: light hit",
-      "grp": "Zahkriisos the Frost-Priest",
-      "sub": "Windhelm",
-      "what": "Hits freeze the dead until they die.",
-      "status": "film"
-     },
-     {
-      "id": "rl_zahkriisos_heavy",
-      "name": "Glacier Greatsword: heavy",
-      "grp": "Zahkriisos the Frost-Priest",
-      "sub": "Windhelm",
-      "what": "Shatters every frozen one around you.",
-      "status": "film"
-     },
-     {
-      "id": "rl_otar_light",
-      "name": "Storm Blade: light hit",
-      "grp": "Otar the Mad",
-      "sub": "Markarth",
-      "what": "Hits chain lightning to 2 more of the dead.",
-      "status": "film"
-     },
-     {
-      "id": "rl_otar_heavy",
-      "name": "Storm Blade: heavy",
-      "grp": "Otar the Mad",
-      "sub": "Markarth",
-      "what": "Lightning arcs to all around you.",
-      "status": "film"
-     },
-     {
-      "id": "rl_rahgot_light",
-      "name": "Sacrifice Knife: light hit",
-      "grp": "Rahgot of Forelhost",
-      "sub": "Riften",
-      "what": "Hits poison, spreading to the next of the dead.",
-      "status": "film"
-     },
-     {
-      "id": "rl_rahgot_heavy",
-      "name": "Sacrifice Knife: heavy",
-      "grp": "Rahgot of Forelhost",
-      "sub": "Riften",
-      "what": "Every poisoned one bursts.",
-      "status": "film"
-     },
-     {
-      "id": "rl_krosis_light",
-      "name": "Grief Blade: light hit",
-      "grp": "Krosis of Shearpoint",
-      "sub": "Falkreath",
-      "what": "Hits heal you 1%.",
-      "status": "film"
-     },
-     {
-      "id": "rl_krosis_heavy",
-      "name": "Grief Blade: heavy",
-      "grp": "Krosis of Shearpoint",
-      "sub": "Falkreath",
-      "what": "A wail that weakens the dead around you.",
-      "status": "film"
-     },
-     {
-      "id": "rl_hevnoraak_light",
-      "name": "Sealbreaker: light hit",
-      "grp": "Hevnoraak of Valthume",
-      "sub": "Morthal",
-      "what": "Hits shatter armour.",
-      "status": "film"
-     },
-     {
-      "id": "rl_hevnoraak_heavy",
-      "name": "Sealbreaker: heavy",
-      "grp": "Hevnoraak of Valthume",
-      "sub": "Morthal",
-      "what": "A shockwave that staggers all around you.",
-      "status": "film"
-     },
-     {
-      "id": "rl_vokun_light",
-      "name": "Nightcaller's Scythe: light hit",
-      "grp": "Vokun of High Gate",
-      "sub": "Dawnstar",
-      "what": "Hits put the dead to sleep.",
-      "status": "film"
-     },
-     {
-      "id": "rl_vokun_heavy",
-      "name": "Nightcaller's Scythe: heavy",
-      "grp": "Vokun of High Gate",
-      "sub": "Dawnstar",
-      "what": "A nightmare fog that slows them.",
-      "status": "film"
-     },
-     {
-      "id": "rl_morokei_light",
-      "name": "Arcane Maul: light hit",
-      "grp": "Morokei of Labyrinthian",
-      "sub": "Winterhold",
-      "what": "Hits burst with magic.",
-      "status": "film"
-     },
-     {
-      "id": "rl_morokei_heavy",
-      "name": "Arcane Maul: heavy",
-      "grp": "Morokei of Labyrinthian",
-      "sub": "Winterhold",
-      "what": "A magicka shockwave that refills your magicka.",
-      "status": "film"
-     }
-    ]
-   },
-   {
-    "id": "tablet",
-    "title": "Tablet of Mysteries weapons",
-    "about": "Every weapon the Tablet can roll.",
-    "items": [
-     {
-      "id": "tb_gravebell",
-      "name": "Gravebell Mace",
-      "grp": "Tablet",
-      "sub": "Mace - worn",
-      "what": "Every 5th hit tolls the bell, stunning the dead within 5 m.",
-      "status": "film"
-     },
-     {
-      "id": "tb_frostmourn",
-      "name": "Frostmourn Rapier",
-      "grp": "Tablet",
-      "sub": "Rapier - worn",
-      "what": "Thrusts slow the dead. Heavy: freezes a ring of the dead round you.",
-      "status": "film"
-     },
-     {
-      "id": "tb_silverscythe",
-      "name": "Silver Reaping Scythe",
-      "grp": "Tablet",
-      "sub": "Scythe - worn",
-      "what": "Every 4th hit: a silver flash that briefly slows the dead.",
-      "status": "film"
-     },
-     {
-      "id": "tb_lanternwick",
-      "name": "Rimewick Quarterstaff",
-      "grp": "Tablet",
-      "sub": "Quarterstaff - battered",
-      "what": "Light: freezes the dead for 3 s. Heavy: a 10 m blizzard for 6 s.",
-      "status": "film"
-     },
-     {
-      "id": "tb_wyrmspine",
-      "name": "Wyrmspine Pike",
-      "grp": "Tablet",
-      "sub": "Pike - battered",
-      "what": "Thrusts pierce 2 more in a line. Heavy: a shockwave within 8 m.",
-      "status": "film"
-     },
-     {
-      "id": "tb_eclipse",
-      "name": "Eclipse Edge",
-      "grp": "Tablet",
-      "sub": "Glass pike - battered",
-      "what": "Hits alternate frost and sun. Heavy: an ice shockwave, then a sun shockwave.",
-      "status": "film"
-     },
-     {
-      "id": "tb_wanderstar",
-      "name": "The Wandering Star",
-      "grp": "Tablet",
-      "sub": "Wand - battered",
-      "what": "Hold to cast a gold star every 0.5 s that bounces to up to 4 of the dead.",
-      "status": "film"
-     }
-    ]
-   },
-   {
-    "id": "wonders",
-    "title": "Wonders",
-    "about": "The four class wonders and Alduin's Bane.",
-    "items": [
-     {
-      "id": "wd_soulcaller",
-      "name": "Soulcaller's Staff",
-      "grp": "Summoner's wonder (The Ghost Pride)",
-      "sub": "",
-      "what": "Hold to cast: each of the dead the beam kills gives a soul. Every 20 souls: a spectral sabre cat for 45 s (max 3).",
-      "status": "film"
-     },
-     {
-      "id": "wd_javelin",
-      "name": "Wyrmspine Javelin",
-      "grp": "Destruction's wonder (The Eye of Magnus)",
-      "sub": "",
-      "what": "Hold attack to charge, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.",
-      "status": "film"
-     },
-     {
-      "id": "wd_mutagen",
-      "name": "Mutagen Staff",
-      "grp": "Alchemist's wonder (The Elixir of Aetherius)",
-      "sub": "",
-      "what": "Hold block: throws a flask every 0.5 s, cycling the six elements. Power attack: throws the next flask. And its normal staff attacks.",
-      "status": "film"
-     },
-     {
-      "id": "wd_slayer",
-      "name": "Dragon Slayer",
-      "grp": "Spellsword's wonder (The Slayer's Oath)",
-      "sub": "",
-      "what": "Light: a golden fireball, 2x damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m.",
-      "status": "film"
-     },
-     {
-      "id": "wd_bane",
-      "name": "Alduin's Bane",
-      "grp": "The last weapon (the Hall of the Awakened)",
-      "sub": "",
-      "what": "Light: Ash of Helgen - the fire pulled into the one struck until it pops, embers on the ground, the fire spreading to those beside it. Heavy: a pillar of white wind 3 m before you that hurls the dead near it away.",
-      "status": "film"
-     }
-    ]
-   },
-   {
-    "id": "flasks",
-    "title": "The Alchemist's flasks",
-    "about": "Thrown flasks, each breaking in its element.",
-    "items": [
-     {
-      "id": "fl_fire",
-      "name": "Fire flask",
-      "grp": "Flasks",
-      "sub": "Thrown",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "fl_frost",
-      "name": "Frost flask",
-      "grp": "Flasks",
-      "sub": "Thrown",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "fl_shock",
-      "name": "Shock flask",
-      "grp": "Flasks",
-      "sub": "Thrown",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "fl_poison",
-      "name": "Poison flask",
-      "grp": "Flasks",
-      "sub": "Thrown",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "fl_sun",
-      "name": "Sun flask",
-      "grp": "Flasks",
-      "sub": "Thrown",
-      "what": "",
-      "status": "film"
-     },
-     {
-      "id": "fl_blood",
-      "name": "Blood flask",
-      "grp": "Flasks",
-      "sub": "Thrown",
-      "what": "",
-      "status": "film"
-     }
-    ]
-   },
-   {
     "id": "casting",
     "title": "Casting animations",
     "about": "Ours, replacing Magic Spell Casting, Dynamic Random Spell Idle, the Spellsword Moveset's casting and Dynamic Animation Casting: one motion per element, its own at rung 4.",
@@ -42188,7 +42226,7 @@
     ]
    }
   ],
-  "rig": "Filmed in the game: a flat open place in daylight, one of the dead before you, the camera close behind your shoulder, the HUD off."
+  "rig": "Filmed in the game, two views each - close up on the effect, and far enough to see the whole move and the one it hits: a flat open meadow in daylight, grass hidden, one of the dead before you, the HUD off. Filmed category by category, in this order."
  },
  "gallery": [
   {
@@ -42515,6 +42553,8 @@
   }
  ],
  "shaOrder": {
+  "b7acb3d": 1796621209,
+  "1c8860d": 1796619407,
   "24637e7": 1796616867,
   "b9cf256": 1796616846,
   "f7eb85e": 1796615169,

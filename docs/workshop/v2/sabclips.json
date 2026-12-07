@@ -1,6 +1,1 @@
-{
- "wl_scythe": {"url": "/_blob/5e649edcf1004b38287cbe541b4825b1", "build": "f7eb85e", "check": "The fire now rides the blade itself: small tongues of real filmed flame along the edge. The cloak's embers are tiny points now."},
- "mv_summoner_light": {"url": "/_blob/f9867fb5f78361886144be5b11d7c2cf", "build": "f7eb85e", "check": "Against your rule: the radiant burst reads as a purple blob, not small particles. To redo."},
- "mv_summoner_heavy": {"url": "/_blob/5df30e273be1841d3c54f0828c7ea0d3", "build": "f7eb85e", "check": ""},
- "mv_destruction_light": {"url": "/_blob/43d0a85fd26d96d20ab9091df4c611ac", "build": "f7eb85e", "check": "Against your rule: the Seeker Motes are a spray of big white glowing orbs filling the sky. To redo as small sparks."}
-}
+{}

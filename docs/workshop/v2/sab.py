@@ -61,11 +61,15 @@ def build(data, names):
                     ('summon', 'Summon', 'Calling a creature.'), ('idle', 'Spell readied', 'The idle with a spell in hand.')):
         ca.append(dict(id=f'ca_{k}', name=n, grp='Casting', sub='', what=w, status='making'))
     G.append(dict(id='casting', title='Casting animations', about='Ours, replacing Magic Spell Casting, Dynamic Random Spell Idle, the Spellsword Moveset\'s casting and Dynamic Animation Casting: one motion per element, its own at rung 4.', items=ca))
+    ORDER = ['looks', 'moves', 'relics', 'tablet', 'wonders', 'flasks', 'spells', 'casting']   # (Noah, Dec 7: "by category in an organized fashion")
+    G.sort(key=lambda g: ORDER.index(g['id']))
     clips = json.loads((HERE / 'sabclips.json').read_text()) if (HERE / 'sabclips.json').exists() else {}
     for g in G:
         for it in g['items']:
             c = clips.get(it['id'])
             if c:
-                it['clip'] = c['url']
+                # (Noah, Dec 7: "make sure there is two view one up close and 1 far away") the close view and the far one
+                it['clips'] = [[k, c[k]] for k in ('close', 'far') if c.get(k)] or ([['far', c['url']]] if c.get('url') else [])
+                it['clip'] = it['clips'][0][1] if it['clips'] else ''
                 it.update(status='filmed', filmed=c.get('build', ''), check=c.get('check', ''))
-    return dict(status=STATUS, groups=G, rig='Filmed in the game: a flat open place in daylight, one of the dead before you, the camera close behind your shoulder, the HUD off.')
+    return dict(status=STATUS, groups=G, rig='Filmed in the game, two views each - close up on the effect, and far enough to see the whole move and the one it hits: a flat open meadow in daylight, grass hidden, one of the dead before you, the HUD off. Filmed category by category, in this order.')

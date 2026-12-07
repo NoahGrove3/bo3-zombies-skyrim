@@ -3235,11 +3235,16 @@ SAB_NAMES = [('Immolate', 'Ember Throne'), ('Throat of the World', 'Felldir\'s W
     ('Burning Touch', 'Cinder Touch'), ('Flame Touch', 'Burning Brand'), ('Fiery Grasp', 'Alduin\'s Grasp'), ('Chilling Touch', 'Rimehand'), ('Icy Touch', 'Frost Brand'),
     ('Freezing Grasp', 'Winter\'s Grip'), ('Shocking Touch', 'Sparkhand'), ('Static Touch', 'Storm Brand'), ('Thundering Grasp', 'Thunder Grip'),
     ('Sunlight Touch', 'Glowing Palm'), ('Radiant Touch', 'Dawn Brand'), ('Searing Grasp', 'Daybreak Grasp')]
-F('cw_scythealign', 'classes', 'The scythe\'s fire on its blade', 'building', 'Your note (Dec 6): "you haven\'t fixed the scythe weapon look to properly align with the scythe blade". It was hung on your hand, so when the scythe was slid down through your hands (Dec 5) the fire stayed where the blade had been. It now rides the scythe itself, and it is small tongues of real filmed fire along the edge instead of the glowing sheet.', since='bde4e75')
+F('cw_scythealign', 'classes', 'The scythe\'s fire on its blade', 'replaced', 'Your note (Dec 6): "you haven\'t fixed the scythe weapon look to properly align with the scythe blade". It was hung on your hand, so when the scythe was slid down through your hands (Dec 5) the fire stayed where the blade had been. It now rides the scythe itself, and it is small tongues of real filmed fire along the edge instead of the glowing sheet.', since='bde4e75')
 F('fx_cloaksmall', 'hud', 'The Dragonborn Cloak: tiny embers, not orbs', 'building', 'Your rule (Dec 6): "very small particle effects instead of those colored orbs". Its 48 embers were 3.6-7 units each in a wide glow and read as orange orbs; now 1-2 units, a hot point with a thin warm fringe.', since='97d2c29')
+# ---- Dec 7, 00:22: his notes (the scythe's fire, the effects rule, previews, the rules sheet) and the DLSS add-on
+F('cw_scytheedge', 'classes', 'The scythe burns along its blade\'s edges', 'building', 'Your note (Dec 7): "it should take the shape of the weapon so the scythe blade shadow flame effect should be along the edges of the blade part of the scythe model so it doesn\'t look like a bunch of individual tiny flames just placed on the top of the blade". The fire now follows the blade\'s own outline - its back and its cutting edge, heel to point, read off the model - unbroken real filmed flame rooted on the edge, leaning a little out of the blade for depth, lower at the heel and point, taller each tier.', since='b7acb3d')
+F('cb_shadowdebuff', 'combat', 'The Shadowflame debuff: 2 s at twice the fire burn', 'building', 'Your rule (Dec 7): "the shadowflame should give enemies the shadowflame debuff which damages them for 2s and does 2x damage than the normal fire debuff". The scythe\'s hits and moves lay it: 12% of one of the night\'s dead a second (fire\'s burn is 6%) for 2 s, grown with the tier and your Arcana; caught again it\'s renewed, never stacked (was 5 s).', since='b7acb3d')
+F('gfx_dlss', 'start', 'DLSS and Frame Generation on', 'building', 'Your pick (Dec 6) and the add-on you downloaded: Community Shaders\' Upscaling 1.4.0 installed in Data\\Shaders; DLSS Quality with Frame Generation already set in its settings. Checked in the game next.')
+F('ws_rules', 'start', 'Your rules sheet', 'done', 'Your ask (Dec 7): every build rule and quality standard in one sheet that every change follows - the workshop\'s Rules tab (CLAUDE.md in the project).')
 NB59 = 'e31fbd1'
 F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'ready', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', how='Play a late night (12 or more) and let them gather.', look='Never more than 45 round you; the frame rate holds (73-80 fps at night 14 in my soak).', since='301ff9a')
-SYSTEMS_CHECKED = 'b9cf256'   # (dev commands only since bde4e75, and the cloak's embers)
+SYSTEMS_CHECKED = 'b7acb3d'
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's
@@ -3295,6 +3300,7 @@ def main():
     data['checked'] = SYSTEMS_CHECKED
     data['steps'] = STEPS
     import sab
+    data['rules'] = (HERE.parents[2] / 'CLAUDE.md').read_text()   # (Noah, Dec 7: "a context sheet containing all of my build rules and quality standards")
     data['sab'] = sab.build(data, {v_now: v_new for v_now, v_new in SAB_NAMES})
     data['gallery'] = json.loads((HERE / 'gallery.json').read_text())   # (Dec 6: every weapon's hit as it is in the game - keep or redo)
     # (Dec 5: marks made on an earlier build carry over while the feature hasn't changed since - app.js markOf) each commit's time

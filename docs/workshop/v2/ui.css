@@ -619,3 +619,8 @@ section[data-s="ui"] .curgrid:has(.curcard[data-picked="true"]) .curcard[data-pi
 .sabwait[data-st="rebuild"]{border-color:#b07cff66}
 .sabwait[data-st="making"]{border-color:#e8703f66}
 .sabtx{margin:6px 0 4px}
+.sabviews{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sabviews figure{margin:0;position:relative;min-width:0}
+.sabviews figcaption{position:absolute;left:6px;top:6px;font:600 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2e6cf;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:4px}
+.sabgrid.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.rulesheet li{margin:4px 0}.rulesheet p{color:var(--muted)}.rulesheet code{font-size:13px;background:var(--panel2);padding:1px 4px;border-radius:4px}
