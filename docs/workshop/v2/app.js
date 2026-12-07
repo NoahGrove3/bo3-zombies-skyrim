@@ -1872,7 +1872,9 @@ function drawRules() {
 // his pictures and a note - shared with the same effect's card on Spells & Abilities
 function refBox(id, name) {
   const v = DB.get('refs', id) || {};
-  return `<div class="refbox" data-ref="${esc(id)}"><div class="refimgs">${(v.media || []).map((m, k) => `<figure><img src="${esc(m.url)}" alt="Reference for ${esc(name)}: ${esc(m.name || '')}" loading="lazy"><button class="x" data-unref="${k}" aria-label="Remove this reference">&times;</button></figure>`).join('')}</div>
+  const draft = (D.refdrafts || {})[id];
+  const dr = draft ? `<figure class="refdraft"><img src="${esc(draft)}" alt="Our model for ${esc(name)} beside your reference" loading="lazy"><figcaption>Our model, first draft beside your reference (the model only: its flames, glows and particles are its look, added on top). Tell me what to change in the box below.</figcaption></figure>` : '';
+  return `<div class="refbox" data-ref="${esc(id)}">${dr}<div class="refimgs">${(v.media || []).map((m, k) => `<figure><img src="${esc(m.url)}" alt="Reference for ${esc(name)}: ${esc(m.name || '')}" loading="lazy"><button class="x" data-unref="${k}" aria-label="Remove this reference">&times;</button></figure>`).join('')}</div>
 <label class="btn sm refadd">Add reference image<input type="file" accept="image/*,video/*" multiple hidden></label><span class="up muted" style="font-size:12px"></span>
 <textarea rows="1" placeholder="What to take from it (optional)" aria-label="Reference note for ${esc(name)}">${esc(v.note || '')}</textarea><span class="saved"></span></div>`;
 }

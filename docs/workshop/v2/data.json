@@ -4247,6 +4247,28 @@
    "since": "0e996d9"
   },
   {
+   "id": "wm_refs",
+   "sys": "classes",
+   "t": "Every weapon model remade from your reference images",
+   "st": "building",
+   "what": "Your ask (Dec 7): \"I want the weapon models to look like the ones in the images attached as close as possible\" - all 25 references in; the Gravebell Mace keeps its look (your note). Built from scratch here (no one else's mesh or art): the four class weapons (the Shadowflame Scythe, the one-headed Singularity quarterstaff, the Carian Wand, the Spellsword's longsword), the ten Dragon Priest relics, the Tablet weapons (Eclipse Edge now a greatsword, Rimewick now an ice trident), the Wyrmspine Javelin, the Soulcaller's Staff, the Dragon Slayer, Alduin's Bane and the new Alchemist wonder, the Flask Lock Pistol (in place of the Mutagen Staff). Each shown beside its reference here for your OK before it goes in.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
+   "id": "cm_new",
+   "sys": "classes",
+   "t": "New class weapon moves (BO3 + Skyrim)",
+   "st": "idea",
+   "what": "Your picks (Dec 7): Alchemist - Catalyst Cut, Grim Harvest, Reaper's Shade. Summoner - Void Lash, Event Horizon, Void Thrall. Destruction - Glintstone Shard, a 3-level charged heavy (bolt, burst, Glintstone Comet), Starfall. Spellsword - Spellthrust, Spectral Blades, Bound Arsenal. Specials charge with 25 kills, like a BO3 Specialist. Still Light at Tier I, Heavy at II, Special at III.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
    "id": "cw_scythealign",
    "sys": "classes",
    "t": "The scythe's fire on its blade",
@@ -4337,6 +4359,70 @@
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "The Mutagen reference is a Flask Lock Pistol: how should the new Alchemist wonder work?",
+   "pick": "Flask in, beam out - \"the beam should cycle the colors of the flask elements and so should the bottle; the bottle should have the colors of all of the flasks\"",
+   "where": "chat",
+   "done": "To build: the pistol model from your reference; today's beam from its barrel, cycling the flasks' colours; its glass globe holding all of them."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "The Void Quarterstaff's reference (Singularity) has one head: one or two?",
+   "pick": "One head, as the reference",
+   "where": "chat",
+   "done": "To build: the black-hole orb and spear point on top, a plain butt; its look on that head only."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "The Spellsword's reference is five longswords: which shape?",
+   "pick": "Longsword, as the reference",
+   "where": "chat",
+   "done": "To build: the Spellbound Rapier becomes a longsword (a sword's moveset), its element along the blade as in the reference."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "tablet",
+   "q": "Two references don't match their weapon's type (Eclipse Edge, Rimewick Quarterstaff): what changes?",
+   "pick": "Eclipse Edge becomes a greatsword; Rimewick becomes a trident",
+   "where": "chat",
+   "done": "To build from their references."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "The Alchemist's new moves?",
+   "pick": "Volatile Brew: Catalyst Cut / Grim Harvest / Reaper's Shade",
+   "where": "chat",
+   "done": "To build: Catalyst Cut brands the dead, a branded one that dies bursts (3 m alight); Grim Harvest a 2-turn whirl pulling the dead 3 m in, burning; Reaper's Shade (25 kills) 10 s of crescent waves 10 m ahead with each swing."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "The Summoner's new moves?",
+   "pick": "Event Horizon: Void Lash / Event Horizon / Void Thrall",
+   "where": "chat",
+   "done": "To build: Void Lash scars the dead, the next hit pulls those within 3 m in; Event Horizon a singularity 6 m ahead dragging the dead in for 3 s, then collapsing; Void Thrall (25 kills) a void Dremora for 20 s."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "Destruction's new moves?",
+   "pick": "Origins Staff: Glintstone Shard / charged heavy (3 levels) / Starfall",
+   "where": "chat",
+   "done": "To build: a fast bolt piercing 2; hold to charge - a heavy bolt, a 4 m burst, a homing Glintstone Comet; Starfall (25 kills) shards on an 8 m circle for 4 s."
+  },
+  {
+   "when": "2026-12-07",
+   "sys": "classes",
+   "q": "The Spellsword's new moves?",
+   "pick": "Bound Arsenal: Spellthrust / Spectral Blades / Bound Arsenal",
+   "where": "chat",
+   "done": "To build: Spellthrust kept; 3 bound swords of your element at the 3 nearest dead; Bound Arsenal (25 kills) 4 swords circling you for 15 s."
+  },
   {
    "when": "2026-12-06",
    "sys": "spells",
@@ -42449,6 +42535,33 @@
   ],
   "rig": "Filmed in the game, two views each - close up on the effect, and far enough to see the whole move and the one it hits: a flat open meadow in daylight, grass hidden, one of the dead before you, the HUD off. Filmed category by category, in this order."
  },
+ "refdrafts": {
+  "wl_bane": "/_blob/2994956a52cf94666b7e6d3c25a44d6a",
+  "wl_destruction": "/_blob/c8446b4128fec042787cd099723953d8",
+  "wl_eclipse": "/_blob/79fb6939913a7a8487fc53f53354e978",
+  "wl_frostmourn": "/_blob/04be7fcf41e1e217c291b046eda3dedc",
+  "wl_hevnoraak": "/_blob/b09132e028cca7f6e6ea382336ed5263",
+  "wl_javelin": "/_blob/e7b178a7228651413fe8e905c7bf43b2",
+  "wl_krosis": "/_blob/b538e39e19f9c2b8dd5845d1f994f7e3",
+  "wl_lanternwick": "/_blob/29711fa48debdc1d3145d7bbf6246d7f",
+  "wl_morokei": "/_blob/08ce2e22c200a806c3053aa2be9f7ba9",
+  "wl_mutagen": "/_blob/cd4f9317c0de63a0e0802130938939e8",
+  "wl_nahkriin": "/_blob/7d36e960c3714b5f36f551522210bb79",
+  "wl_otar": "/_blob/99a46ae7fd6b54c647c800ce7e2b7da8",
+  "wl_rahgot": "/_blob/71fad11c723e40ebd3d2a2a7477974ee",
+  "wl_scythe": "/_blob/3657c280f99aedc8baf91e010fb0aab8",
+  "wl_silverscythe": "/_blob/9729195f7f42cf7269f31bedff6f397e",
+  "wl_slayer": "/_blob/e2383634d4ae61e618e4cfc1e1504bad",
+  "wl_soulcaller": "/_blob/b6e17a1045d320afc965bb199f9db7f7",
+  "wl_spellsword": "/_blob/4a8231076f93b0f4b5b0803005555b49",
+  "wl_summoner": "/_blob/d5a2832c5ecd350c6d4aa822145683c3",
+  "wl_vahlok": "/_blob/134cad25f1f61de0c3c133521e46155e",
+  "wl_vokun": "/_blob/3a0f16f39ec8a062d3f4c2a865056c16",
+  "wl_volsung": "/_blob/1d08674f6cdf9775b50b55b97d7fbe8f",
+  "wl_wanderstar": "/_blob/b13acfb1e76c235baa7f8334fa1017db",
+  "wl_wyrmspine": "/_blob/4149b5d1bc0d9b675d3359194097d00b",
+  "wl_zahkriisos": "/_blob/7a338e17b1a461b4da150aae8c6e65c2"
+ },
  "gallery": [
   {
    "id": "gc0light",
@@ -42774,6 +42887,8 @@
   }
  ],
  "shaOrder": {
+  "462a770": 1796629758,
+  "14d6b93": 1796628081,
   "b8da2f2": 1796623149,
   "0062981": 1796623134,
   "2ad9844": 1796621945,
