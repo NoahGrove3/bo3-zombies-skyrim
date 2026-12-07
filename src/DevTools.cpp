@@ -233,6 +233,16 @@ namespace coa
 				logger::info("dev: filmspot {:.0f},{:.0f},{:.0f} (the land varies {:.0f} round it)", best.x, best.y, best.z, bestV);
 				return;
 			}
+			if (cmd == "pov") {   // pov <1|3>: first or third person now (filming: the free camera shows your body only from third person)
+				int v = 3;
+				in >> v;
+				if (auto* pc = RE::PlayerCamera::GetSingleton()) {
+					if (pc->IsInFreeCameraMode()) pc->ToggleFreeCameraMode(false);
+					if (v == 1) pc->ForceFirstPerson(); else pc->ForceThirdPerson();
+				}
+				logger::info("dev: pov {}", v);
+				return;
+			}
 			if (cmd == "filmcam" && player) {
 				// filmcam <dist> <side> <up> <look ahead> [look up]: (Noah, Dec 6: the Spells & Abilities clips - "third person, close ... make sure
 				// nothing is blocking the view") the free camera set behind you and to the side (side + is your right), up above your feet,
