@@ -406,7 +406,7 @@
    "sys": "classes",
    "t": "Summoner: Void Strike, Pillar of the Void, Void Orbit",
    "st": "ready",
-   "what": "Your picks (Dec 5): renamed for the dark purple. Void Orbit (Tier III): with the staff drawn, three orbs circle you; in a fight one at a time leaves the circle, flies to the nearest of the dead in reach and bursts on it, each fading back in 5 s later, one by one.",
+   "what": "As the Void Quarterstaff's card names them. Void Strike (Tier I): each strike flares with void-light that sears the dead and blinds them for a moment. Pillar of the Void (Tier II): your heavy calls a pillar of void-light down on the one ahead. Void Orbit (Tier III): three orbs of void-light circle you while the staff is drawn, flying one at a time at the nearest of the dead.",
    "how": "The Summoner at Tier III: draw the staff in a fight.",
    "look": "Purple orbs flying out one at a time, coming back one by one.",
    "note": "Last test (3edd0b7): \"I want the preview effects in this workshop to be exactly how it shows in game if not better\"; \"still using the old ... attacks\".",
@@ -426,9 +426,9 @@
   {
    "id": "mv_alchemist",
    "sys": "classes",
-   "t": "Alchemist: Reaping Arc, Black Pyre, Essence Distillation",
+   "t": "Alchemist: Shadowflame, Shadowflame Pillars, Essence Distillation",
    "st": "ready",
-   "what": "Your picks. Reaping Arc (light): the sweep catches every one of the dead in front of you. Black Pyre (heavy): a wall of shadowfire rises across your front and burns for 5 s, burning whatever crosses it. Essence Distillation (special): every 25 kills arm it, essence motes drift off each kill, and your next heavy is the great eruption.",
+   "what": "As the Shadowflame Scythe's card names them. Shadowflame (Tier I): every light swing looses a ball of violet fire that seeks the nearest of the dead and bursts. Shadowflame Pillars (Tier II): your heavy raises five columns of violet fire in a line for 5 s. Essence Distillation (Tier III): at 25 kills your next heavy is a great shadowfire eruption.",
    "how": "Tester's Kit: the scythe at Tier I (light), II (heavy), III (25 kills, then a heavy).",
    "look": "The sweep; a burning wall in front of you for 5 s; after 25 kills, a far bigger eruption.",
    "note": "Last test (3edd0b7): \"it all works from base tier when it should be unlocked as it's fully upgraded\"; \"Light attack from base is shooting the purple fire ball but it explodes like 3m in front\".",
@@ -1939,7 +1939,7 @@
    "st": "ready",
    "what": "Your note: more abilities for each weapon, unique to it and in its own element - the shadowflame scythe all shadowflame. Every class weapon now has 6 designs for each of Light, Heavy and Special (its 3 and 3 new), all its own. The ones you picked are what the game does, with each tier's card saying so.",
    "how": "Play each class; read the weapon's card in the inventory at each tier.",
-   "look": "The card names the move the game plays at that tier (Summoner: Radiant Strike, Pillar of Dawn, Ancestor's Guard; Battle-mage: Glintstone Bolt, then holding fires a bolt every half second - the Arcane Ray is retired at your Dec 2 ask; Alchemist: Reaping Arc, Shadowfire Eruption, Philosopher's Edge; Spellsword: Spellthrust, Spell Pillar, Elemental Wake). The Battle-mage's card names the Elder Wand.",
+   "look": "The card names the move the game plays at that tier (Summoner: Void Strike, Pillar of the Void, Void Orbit; Destruction: Seeker Motes, Forking Beam, Arcane Familiar; Alchemist: Shadowflame, Shadowflame Pillars, Essence Distillation; Spellsword: Spellthrust, Spell Pillar, Spell Aegis).",
    "note": "",
    "since": "d027ec3"
   },
@@ -41181,26 +41181,26 @@
     "items": [
      {
       "id": "mv_summoner_light",
-      "name": "Radiant Strike",
+      "name": "Void Strike",
       "grp": "Summoner",
       "sub": "Light attack (Tier I)",
-      "what": "",
+      "what": "each strike flares with void-light that sears the dead and blinds them for a moment.",
       "status": "film"
      },
      {
       "id": "mv_summoner_heavy",
-      "name": "Pillar of Dawn",
+      "name": "Pillar of the Void",
       "grp": "Summoner",
       "sub": "Heavy attack (Tier II)",
-      "what": "",
+      "what": "your heavy attack calls a pillar of void-light down on the one ahead.",
       "status": "film"
      },
      {
       "id": "mv_summoner_special",
-      "name": "Radiant Orbit",
+      "name": "Void Orbit",
       "grp": "Summoner",
       "sub": "Special (Tier III)",
-      "what": "",
+      "what": "three orbs of void-light circle you while the staff is drawn; one at a time they fly at the nearest of the dead and burst on it, each fading back in 5 s later.",
       "status": "film"
      },
      {
@@ -41208,7 +41208,7 @@
       "name": "Seeker Motes",
       "grp": "Destruction",
       "sub": "Light attack (Tier I)",
-      "what": "",
+      "what": "each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).",
       "status": "film"
      },
      {
@@ -41216,7 +41216,7 @@
       "name": "Forking Beam",
       "grp": "Destruction",
       "sub": "Heavy attack (Tier II)",
-      "what": "",
+      "what": "hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
       "status": "film"
      },
      {
@@ -41224,15 +41224,15 @@
       "name": "Arcane Familiar",
       "grp": "Destruction",
       "sub": "Special (Tier III)",
-      "what": "",
+      "what": "every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps.",
       "status": "film"
      },
      {
       "id": "mv_alchemist_light",
-      "name": "Shadowflame Fireball",
+      "name": "Shadowflame",
       "grp": "Alchemist",
       "sub": "Light attack (Tier I)",
-      "what": "",
+      "what": "every light swing looses a ball of violet fire where you aim; it seeks the nearest of the dead and bursts, setting all round it alight.",
       "status": "film"
      },
      {
@@ -41240,7 +41240,7 @@
       "name": "Shadowflame Pillars",
       "grp": "Alchemist",
       "sub": "Heavy attack (Tier II)",
-      "what": "",
+      "what": "your heavy attack raises five columns of violet fire in a line in front of you for 5 s; the dead that walk through them burn.",
       "status": "film"
      },
      {
@@ -41248,7 +41248,7 @@
       "name": "Essence Distillation",
       "grp": "Alchemist",
       "sub": "Special (Tier III)",
-      "what": "",
+      "what": "each kill drips Cursed Essence into the blade; at 25, your next heavy attack is a great shadowfire eruption.",
       "status": "film"
      },
      {
@@ -41256,7 +41256,7 @@
       "name": "Spellthrust",
       "grp": "Spellsword",
       "sub": "Light attack (Tier I)",
-      "what": "",
+      "what": "each thrust that lands carries the spell - fire burns, frost slows, shock arcs to one more.",
       "status": "film"
      },
      {
@@ -41264,7 +41264,7 @@
       "name": "Spell Pillar",
       "grp": "Spellsword",
       "sub": "Heavy attack (Tier II)",
-      "what": "",
+      "what": "your heavy attack pours a pillar of your element down on the one ahead.",
       "status": "film"
      },
      {
@@ -41272,7 +41272,7 @@
       "name": "Spell Aegis",
       "grp": "Spellsword",
       "sub": "Special (Tier III)",
-      "what": "",
+      "what": "block, and your element shields you from blows in front; at the 4th it bursts outward over the dead round you (6 s to form again).",
       "status": "film"
      }
     ]
@@ -42774,6 +42774,7 @@
   }
  ],
  "shaOrder": {
+  "b8da2f2": 1796623149,
   "0062981": 1796623134,
   "2ad9844": 1796621945,
   "26720d8": 1796621697,

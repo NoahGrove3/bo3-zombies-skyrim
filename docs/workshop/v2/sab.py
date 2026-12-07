@@ -29,13 +29,23 @@ def spells(names):
     return out
 
 
+def cardmoves():
+    """each class weapon's Light, Heavy and Special as its card in the game names them: ("Tier I - Name: what it does")"""
+    src = (ROOT / 'src' / 'Classes.cpp').read_text()
+    rows = re.findall(r'"Tier (I{1,3})(?: - Legendary)? - ([^:"]+): ([^"]+)"', src)
+    order = ['Summoner', 'Destruction', 'Alchemist', 'Spellsword']
+    out, i = {}, 0
+    for c in order:
+        three = rows[i:i + 3]
+        i += 3
+        out[c] = [(k, n.strip(), w.strip()) for k, (_, n, w) in zip(('light', 'heavy', 'special'), three)]
+    return out
+
+
 def build(data, names):
-    moves = {
-        'Summoner': [('light', 'Radiant Strike'), ('heavy', 'Pillar of Dawn'), ('special', 'Radiant Orbit')],
-        'Destruction': [('light', 'Seeker Motes'), ('heavy', 'Forking Beam'), ('special', 'Arcane Familiar')],
-        'Alchemist': [('light', 'Shadowflame Fireball'), ('heavy', 'Shadowflame Pillars'), ('special', 'Essence Distillation')],
-        'Spellsword': [('light', 'Spellthrust'), ('heavy', 'Spell Pillar'), ('special', 'Spell Aegis')],
-    }
+    # (Noah, Dec 7: "I noticed some old names for some of the weapons attacks") the names and words the game's own weapon card
+    # shows at each tier (Classes.cpp), read from there so they can't fall behind again
+    moves = cardmoves()
     slot = {'light': 'Light attack (Tier I)', 'heavy': 'Heavy attack (Tier II)', 'special': 'Special (Tier III)'}
     G = []
     G.append(dict(id='spells', title='Class spells', about='All 79 altar spells, by class and ladder. Skyrim\'s own stay as they are; the 35 from Mysticism and Apocalypse are being rebuilt as ours under the names you picked.', items=spells(names)))
@@ -48,7 +58,7 @@ def build(data, names):
     looks += [dict(id=f'wl_{w["id"]}', name=w['name'], grp='Wonders', sub=w.get('who', ''), what='', status='film') for w in data['wonders']]
     G.append(dict(id='looks', title='Weapon looks', about='Each weapon\'s look on the weapon itself, in its shape, as you see it in your hands.', items=looks))
     G.append(dict(id='moves', title='Class weapon moves', about='Each class weapon\'s own Light, Heavy and Special.', items=[
-        dict(id=f'mv_{c.lower()}_{k}', name=n, grp=c, sub=slot[k], what='', status='film') for c, l in moves.items() for k, n in l]))
+        dict(id=f'mv_{c.lower()}_{k}', name=n, grp=c, sub=slot[k], what=w, status='film') for c, l in moves.items() for k, n, w in l]))
     G.append(dict(id='relics', title='Dragon Priest relics', about='Each relic\'s light hit and heavy.', items=[
         dict(id=f'rl_{r["id"]}_{k}', name=f'{r["name"]}: {"light hit" if k == "light" else "heavy"}', grp=r['priest'], sub=r['city'], what=r['hit'] if k == 'light' else r['heavy'], status='film')
         for r in data['relics'] for k in ('light', 'heavy')]))
