@@ -3177,7 +3177,8 @@ _DQ = {d['id']: d['q'] for d in DECISIONS}
 DECIDED[:0] = [dict(when='2026-12-06', sys=('hud' if k == 'ui_skyrimmenus' else 'nights' if k == 'atonce' else 'spells'), q=_DQ[k], pick=v, where='workshop', done=_DONE[k]) for k, v in _ANS.items()]
 DECISIONS[:] = [d for d in DECISIONS if d['id'] not in _ANS]
 NB59 = 'e31fbd1'
-F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'building', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.')
+F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'building', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', since='301ff9a')
+SYSTEMS_CHECKED = '301ff9a'
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's

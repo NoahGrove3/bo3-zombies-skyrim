@@ -4233,7 +4233,7 @@
    "how": "",
    "look": "",
    "note": "",
-   "since": ""
+   "since": "301ff9a"
   }
  ],
  "decisions": [],
@@ -5776,6 +5776,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "301ff9a6",
+   "when": "2026-12-06 20:39",
+   "what": "Your pick (workshop, Dec 6): at most 45 of the dead walk at once (a night brings as many, in more turns). Workshop: your eight answers recorded; our own spells planned to them (the 35 from Mysticism and Apocalypse, previews here first)."
+  },
   {
    "sha": "e31fbd19",
    "when": "2026-12-06 20:14",
@@ -40574,7 +40579,7 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "e31fbd1",
+ "checked": "301ff9a",
  "steps": [
   {
    "id": "dec6_upscaling",
@@ -40937,6 +40942,7 @@
   }
  ],
  "shaOrder": {
+  "301ff9a": 1796607567,
   "e31fbd1": 1796606081,
   "ee2ee5c": 1796605914,
   "8aaea46": 1796605866,
