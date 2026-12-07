@@ -237,7 +237,7 @@ namespace coa
 				// it's blocking") a real attack, straight to the animation graph - the swing plays and its own events fire the moves
 				std::string w;
 				in >> w;
-				player->AsActorValueOwner()->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kStamina, 1000.0f);
+				player->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kStamina, 1000.0f);
 				const char* ev = w == "heavy" ? "attackPowerStartInPlace" : w == "left" ? "attackStartLeftHand" : "attackStart";
 				const bool ok = player->NotifyAnimationGraph(ev);
 				logger::info("dev: attack {} ({}) {}", w, ev, ok ? "played" : "refused by the graph");
