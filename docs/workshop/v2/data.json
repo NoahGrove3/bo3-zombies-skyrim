@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "4634615",
+  "sha": "e31fbd1",
   "date": "2026-12-06",
-  "label": "The quality pass begun: one damage scale, Skyrim's own element impacts, every hit heard, the scythe's fire toned down, a dragon no longer stalls a night",
-  "extra": "The DLL and .asi from 4634615 and the scythe's fire files. Your saves are in My Games\\Skyrim Special Edition\\_to_delete\\saves-2026-12-06."
+  "label": "The gallery's fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate",
+  "extra": "The DLL and .asi from e31fbd1 (with the kill look per element and the wedged dead set down). Graphics: Community Shaders' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6)."
  },
  "systems": [
   {
@@ -4140,7 +4140,7 @@
    "id": "fx_stagger",
    "sys": "combat",
    "t": "Heavy blows stagger the dead",
-   "st": "built",
+   "st": "ready",
    "what": "Your pick (Dec 6, \"every hit lands\"): a heavy blow of any blade staggers the one struck (Skyrim's own stagger); light blows keep the dead's own flinch so they can't be stun-locked.",
    "how": "Heavy attacks on the dead with any blade.",
    "look": "Each heavy staggers its target.",
@@ -4151,7 +4151,7 @@
    "id": "fx_relichits",
    "sys": "relics",
    "t": "Every relic's light hit shows",
-   "st": "built",
+   "st": "ready",
    "what": "Found in the gallery (Dec 6): Windcutter's, the Sacrifice Knife's and the Grief Blade's light hits showed nothing; each now lands its element's impact. Holy, arcane and shadowfire impacts have their own burst again.",
    "how": "Light hits with each relic.",
    "look": "A visible hit of its element every time.",
@@ -4162,7 +4162,7 @@
    "id": "fx_whiteout",
    "sys": "combat",
    "t": "No more white screens from frost",
-   "st": "built",
+   "st": "ready",
    "what": "Found in the gallery (Dec 6): the Glacier Greatsword's and the Frostmourn Rapier's heavies filled the screen with white. No more than four of Skyrim's blasts start in any 0.15 s, and frost and the great light are held smaller.",
    "how": "Heavy with the Glacier Greatsword among many frozen dead; the Frostmourn's heavy.",
    "look": "Frost you can see through, never a white screen.",
@@ -4184,12 +4184,34 @@
    "id": "sp_ours",
    "sys": "spells",
    "t": "Our own spells, every one",
-   "st": "idea",
-   "what": "Your pick (Dec 6, \"Everything ours\"): every spell rebuilt as our own from Skyrim's textures and models and our element kit - the 34 combat spells (Destruction and the touch spells) first, then the 40 summons (their creatures Skyrim's, their casting and arrival ours) - so no spell mod is needed and every spell matches the weapons. Waiting on your six answers (the Choices, Spells).",
+   "st": "building",
+   "what": "Your picks (Dec 6): the 35 spells from Mysticism (29) and Apocalypse (6) rebuilt as ours from Skyrim's textures and models and our element kit, so neither mod is needed - Skyrim's own and the DLCs' stay as they are. The 25 combat spells keep what they do (held streams stay held) with new names you pick; the 10 summons keep Skyrim's creatures with our own arrival and leaving. Each shown here as a 3D preview first, to keep or redo, then built into the game.",
    "how": "",
    "look": "",
    "note": "",
    "since": ""
+  },
+  {
+   "id": "st_wedged",
+   "sys": "stability",
+   "t": "No more of the dead wedged in stone",
+   "st": "building",
+   "what": "Found in the soak (Dec 6, night 4): the wave's last stood inside the shrine's pillar beside you for minutes, out of every blow's reach. One that stands by you 10 s without a swing (not a dancer, a gold statue or the paralysed) now rises again a few steps off.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "e31fbd1"
+  },
+  {
+   "id": "ui_mappanel",
+   "sys": "hud",
+   "t": "The map's cities panel in the Ember Tally look",
+   "st": "building",
+   "what": "The UI pass (Dec 6): the place, the night and THE CITIES in the menus' spaced capitals, the tabs' ember underline, an ember edge.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "e31fbd1"
   },
   {
    "id": "fx_killlook",
@@ -4201,177 +4223,85 @@
    "look": "Each dies its element's way.",
    "note": "",
    "since": "8aaea46"
-  }
- ],
- "decisions": [
-  {
-   "id": "ui_skyrimmenus",
-   "sys": "hud",
-   "q": "UI consistency: your Tab box (Tween Menu Overhaul) and the inventory (SkyUI) are in their own looks, not Ember Tally like our journal, altar and map. Make them match?",
-   "opts": [
-    {
-     "id": "fonts",
-     "name": "Fonts only",
-     "about": "Skyrim's own menu font swapped for our Philosopher everywhere (one font file, every menu, nothing else changes)."
-    },
-    {
-     "id": "full",
-     "name": "Full Ember Tally",
-     "about": "The Tab box and the inventory redrawn in our look like the journal - more work, the biggest change."
-    },
-    {
-     "id": "leave",
-     "name": "Leave them",
-     "about": "They stay as they are."
-    }
-   ]
   },
   {
-   "id": "atonce",
+   "id": "nt_cap45",
+   "sys": "nights",
+   "t": "At most 45 of the dead at once",
+   "st": "building",
+   "what": "Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  }
+ ],
+ "decisions": [],
+ "decided": [
+  {
+   "when": "2026-12-06",
+   "sys": "hud",
+   "q": "UI consistency: checked every screen (Dec 6). Ours (Ember Tally): the pause menu, Settings, Load, the journal, the altar, the HUD, the map's cities panel (now in the same spaced capitals). Not ours: the Tab box (Tween Menu Overhaul), the inventory and the Mod Configuration pages (SkyUI), and the button bar under the map (Skyrim's). Make them match?",
+   "pick": "Leave them",
+   "where": "workshop",
+   "done": "The Tab box, the inventory, Mod Configuration and the map's button bar stay as they are."
+  },
+  {
+   "when": "2026-12-06",
    "sys": "nights",
    "q": "Frame rate with the night's crowd: night 12 put 54 of the dead on you at once (52 fps). Fewer at once, more waves?",
-   "opts": [
-    {
-     "id": "cap36",
-     "name": "At most 36 at once",
-     "about": "The same number each night, in more, shorter waves - steadier frame rate."
-    },
-    {
-     "id": "cap45",
-     "name": "At most 45 at once",
-     "about": "A middle way."
-    },
-    {
-     "id": "keep",
-     "name": "Keep it as it is",
-     "about": "The full crowd; DLSS Frame Generation carries it."
-    }
-   ]
+   "pick": "At most 45 at once",
+   "where": "workshop",
+   "done": "Done (build after e31fbd1): never more than 45 of the dead walk at once; a night brings the same number, in more turns."
   },
   {
-   "id": "sp_order",
+   "when": "2026-12-06",
    "sys": "spells",
    "q": "Our own spells: which ladders first? (79 spells in 21 ladders; 36 now come from Mysticism and Apocalypse)",
-   "opts": [
-    {
-     "id": "dest",
-     "name": "Destruction first",
-     "about": "Fire, Frost, Shock, Sun, Arcane, Walls, Storms - the ones you see most; then the touches, then the summons."
-    },
-    {
-     "id": "touch",
-     "name": "Spellsword touches first",
-     "about": "The 15 touch spells (all Mysticism's today) - the smallest set, done fastest; then Destruction, then the summons."
-    },
-    {
-     "id": "mods",
-     "name": "The mods' spells first",
-     "about": "Only the 36 from Mysticism and Apocalypse, so the mods can come out soonest; Skyrim's own and ours after."
-    }
-   ]
+   "pick": "(no pick) \"I want all of them done in no particular order first\"",
+   "where": "workshop",
+   "done": "All 35 mod spells rebuilt, in whatever order is quickest."
   },
   {
-   "id": "sp_vanilla",
+   "when": "2026-12-06",
    "sys": "spells",
    "q": "Skyrim's own 18 spells (Firebolt, Fireball, Ice Spike, Chain Lightning, the walls, the atronachs): rebuild them too?",
-   "opts": [
-    {
-     "id": "ours",
-     "name": "Rebuild them too",
-     "about": "Every spell in our own look, matching the weapons - Skyrim's versions no longer used."
-    },
-    {
-     "id": "base",
-     "name": "Skyrim's as the base",
-     "about": "Keep Skyrim's model and sound, add our element kit on top (impact, kill look, tier glow)."
-    },
-    {
-     "id": "keep",
-     "name": "Leave them as Skyrim's",
-     "about": "Only the mod spells are rebuilt."
-    }
-   ]
+   "pick": "Leave them as Skyrim's",
+   "where": "workshop",
+   "done": "Only the 35 from Mysticism (29) and Apocalypse (6) are rebuilt; Skyrim's and the DLCs' stay."
   },
   {
-   "id": "sp_names",
+   "when": "2026-12-06",
    "sys": "spells",
    "q": "Their names: the spells keep the names you know, or new ones in our world's words?",
-   "opts": [
-    {
-     "id": "keep",
-     "name": "Keep the names",
-     "about": "Firebolt, Throat of the World, Searing Grasp ... as now."
-    },
-    {
-     "id": "new",
-     "name": "New names",
-     "about": "Each named for the Curse's world (I write a list for you to pick from)."
-    },
-    {
-     "id": "mix",
-     "name": "New only for the mods' ones",
-     "about": "Skyrim's keep theirs; the 36 from the mods get our names."
-    }
-   ]
+   "pick": "New only for the mods' ones",
+   "where": "workshop",
+   "done": "A list of new names for the 35 is coming here for you to pick from."
   },
   {
-   "id": "sp_streams",
+   "when": "2026-12-06",
    "sys": "spells",
    "q": "The held spells (Sunbeam, Daybreak, the three walls, Lightning Storm): keep them as streams you hold?",
-   "opts": [
-    {
-     "id": "hold",
-     "name": "Keep them held",
-     "about": "A stream or wall as long as you hold the button."
-    },
-    {
-     "id": "burst",
-     "name": "Cast and release",
-     "about": "Each becomes one big cast: a beam that fires for a moment, a wall that stands a few seconds."
-    }
-   ]
+   "pick": "Keep them held",
+   "where": "workshop",
+   "done": "Sunbeam and Daybreak stay held streams."
   },
   {
-   "id": "sp_summons",
+   "when": "2026-12-06",
    "sys": "spells",
    "q": "The summons (40): what is ours about them?",
-   "opts": [
-    {
-     "id": "arrive",
-     "name": "Our arrival and leaving",
-     "about": "Skyrim's creatures; our own portal, rise from the ground and death burst for each ladder (the Dead from the earth, the Daedra through fire, the Dwemer in steam ...)."
-    },
-    {
-     "id": "look",
-     "name": "Arrival plus a look on them",
-     "about": "As that, and each wears its ladder's glow (the tier look, like the weapons), stronger at each rung."
-    },
-    {
-     "id": "full",
-     "name": "Our own creatures",
-     "about": "New creatures built from Skyrim's meshes and textures - the biggest job by far."
-    }
-   ]
+   "pick": "Our arrival and leaving",
+   "where": "workshop",
+   "done": "The 10 summons from Mysticism: Skyrim's creatures, our own arrival and leaving per ladder."
   },
   {
-   "id": "sp_preview",
+   "when": "2026-12-06",
    "sys": "spells",
    "q": "How you see them before they go in the game:",
-   "opts": [
-    {
-     "id": "ws",
-     "name": "In the workshop first",
-     "about": "Each spell as a 3D preview here to keep or redo, then built into the game."
-    },
-    {
-     "id": "game",
-     "name": "Straight into the game",
-     "about": "Built in the game and photographed for the Gallery to keep or redo."
-    }
-   ]
-  }
- ],
- "decided": [
+   "pick": "In the workshop first",
+   "where": "workshop",
+   "done": "Each one a 3D preview here first, to keep or redo."
+  },
   {
    "when": "2026-12-06",
    "sys": "spells",
@@ -5847,6 +5777,11 @@
  ],
  "builds": [
   {
+   "sha": "e31fbd19",
+   "when": "2026-12-06 20:14",
+   "what": "One of the dead wedged in stone beside you (the soak, night 4: the wave's last stood inside the shrine's pillar for minutes, out of every blow's reach) is set down again after 10 s by you without a swing - not a dancer, a gold statue or the paralysed. The map's cities panel in the Ember Tally's spaced capitals, its ember underline and edge."
+  },
+  {
    "sha": "8aaea46d",
    "when": "2026-12-06 20:11",
    "what": "Every hit lands: a kill look per element - a kill where an element just burst (a class blade's, a relic's, a Tablet weapon's or a flask's impact, any of Skyrim's blasts) dies that element's death (FEC: burned, frozen, shocked, sunlit, arcane), not only kills by our spells."
@@ -7241,7 +7176,8 @@
   "a4adbde": "2026-12-05 13:40",
   "badab1f": "2026-12-05 19:58",
   "4135643": "2026-12-06",
-  "4634615": "2026-12-06"
+  "4634615": "2026-12-06",
+  "e31fbd1": "2026-12-06"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -40638,7 +40574,7 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "8aaea46",
+ "checked": "e31fbd1",
  "steps": [
   {
    "id": "dec6_upscaling",
@@ -41001,6 +40937,8 @@
   }
  ],
  "shaOrder": {
+  "e31fbd1": 1796606081,
+  "ee2ee5c": 1796605914,
   "8aaea46": 1796605866,
   "ab133dc": 1796605776,
   "f745781": 1796605558,

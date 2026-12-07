@@ -55,7 +55,7 @@
       "nightEndHour": 5.6,
       "breakSeconds": 10.0,
       "firstBreakSeconds": 10.0,
-      "maxAlive": 64,
+      "maxAlive": 45,
       "aiMaxBase": 24,
       "aiPerPlayer": 6,
       "earlyRoundScale": [

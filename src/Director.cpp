@@ -2879,7 +2879,7 @@ namespace coa
 				// each wave after it, 2 more each night (and never fewer than the night's old count); they still rise one by one,
 				// each at the next spawn point in turn
 				const int   field = std::max(g_toSpawn, 10 + 4 * (std::max(1, g_wave) - 1) + 2 * (std::max(1, g_current) - 1));
-				const int   want = std::min({ static_cast<int>(field * Curse::SpawnBoost()), R.maxAlive * 3 / 2, g_waveSize });
+				const int   want = std::min({ static_cast<int>(field * Curse::SpawnBoost()), R.maxAlive, g_waveSize });   // (Noah, Dec 6, for frame rate: at most 45 at once - the same number a night, in more of the waves' turns)
 				// (Noah, filming night 10: "there's only like 4 zombies" - in the free camera your body isn't updated, and with its place
 				// written under the camera Skyrim took it for in mid-air: no one was raised) in the free camera the mid-air rule is off
 				const bool filmCam = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFreeCameraMode();

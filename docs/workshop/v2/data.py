@@ -3103,7 +3103,7 @@ DECIDED[:0] = [
     dict(when='2026-12-06', sys='start', q='For 120+ fps: what should change?', pick='DLSS + Frame Generation, and lighter settings now', where='chat', done='Lighter settings made (shadows, grass, Screen Space GI, volumetric light): 77 to 91-94 fps at the same spot. DLSS waits on the Community Shaders Upscaling add-on (your steps).'),
 ]
 DECISIONS += [
-    dict(id='ui_skyrimmenus', sys='hud', q='UI consistency: your Tab box (Tween Menu Overhaul) and the inventory (SkyUI) are in their own looks, not Ember Tally like our journal, altar and map. Make them match?',
+    dict(id='ui_skyrimmenus', sys='hud', q='UI consistency: checked every screen (Dec 6). Ours (Ember Tally): the pause menu, Settings, Load, the journal, the altar, the HUD, the map\'s cities panel (now in the same spaced capitals). Not ours: the Tab box (Tween Menu Overhaul), the inventory and the Mod Configuration pages (SkyUI), and the button bar under the map (Skyrim\'s). Make them match?',
          opts=[('fonts', 'Fonts only', 'Skyrim\'s own menu font swapped for our Philosopher everywhere (one font file, every menu, nothing else changes).'),
                ('full', 'Full Ember Tally', 'The Tab box and the inventory redrawn in our look like the journal - more work, the biggest change.'),
                ('leave', 'Leave them', 'They stay as they are.')]),
@@ -3144,10 +3144,10 @@ F('fx_relichits', 'relics', 'Every relic\'s light hit shows', 'ready', 'Found in
 F('fx_whiteout', 'combat', 'No more white screens from frost', 'ready', 'Found in the gallery (Dec 6): the Glacier Greatsword\'s and the Frostmourn Rapier\'s heavies filled the screen with white. No more than four of Skyrim\'s blasts start in any 0.15 s, and frost and the great light are held smaller.',
   how='Heavy with the Glacier Greatsword among many frozen dead; the Frostmourn\'s heavy.', look='Frost you can see through, never a white screen.', since=NB57)
 F('st_soak2', 'stability', 'The soak test at night 12', 'passed', 'Dec 6: nights 2, 3 and 12 played through with fast kills (54 of the dead at once at night 12) - no crash.', since=NB57)
-F('sp_ours', 'spells', 'Our own spells, every one', 'idea', 'Your pick (Dec 6, "Everything ours"): every spell rebuilt as our own from Skyrim\'s textures and models and our element kit - the 34 combat spells (Destruction and the touch spells) first, then the 40 summons (their creatures Skyrim\'s, their casting and arrival ours) - so no spell mod is needed and every spell matches the weapons. Waiting on your six answers (the Choices, Spells).')
-#PENDING# INSTALLED = {'sha': NB57, 'date': '2026-12-06', 'label': 'The gallery\'s fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate',
-#PENDING#              'extra': 'The DLL and .asi from f745781. Graphics: Community Shaders\' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6).'}
-#PENDING# INSTALLS[NB57] = '2026-12-06'
+F('sp_ours', 'spells', 'Our own spells, every one', 'building', 'Your picks (Dec 6): the 35 spells from Mysticism (29) and Apocalypse (6) rebuilt as ours from Skyrim\'s textures and models and our element kit, so neither mod is needed - Skyrim\'s own and the DLCs\' stay as they are. The 25 combat spells keep what they do (held streams stay held) with new names you pick; the 10 summons keep Skyrim\'s creatures with our own arrival and leaving. Each shown here as a 3D preview first, to keep or redo, then built into the game.')
+INSTALLED = {'sha': 'e31fbd1', 'date': '2026-12-06', 'label': 'The gallery\'s fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate',
+             'extra': 'The DLL and .asi from e31fbd1 (with the kill look per element and the wedged dead set down). Graphics: Community Shaders\' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6).'}
+INSTALLS['e31fbd1'] = '2026-12-06'
 LATEST = dict(build=NB57, when='Dec 6, night', title='The gallery, hits that land, frame rate', changes=[
     'Your steps for when you get home, at the top of this page.',
     'The Gallery at the bottom: every class move, relic and Tablet weapon photographed in the game - keep or redo each.',
@@ -3159,10 +3159,25 @@ LATEST = dict(build=NB57, when='Dec 6, night', title='The gallery, hits that lan
 ])
 SYSTEMS_CHECKED = NB57
 NB58 = '8aaea46'
+F('st_wedged', 'stability', 'No more of the dead wedged in stone', 'building', 'Found in the soak (Dec 6, night 4): the wave\'s last stood inside the shrine\'s pillar beside you for minutes, out of every blow\'s reach. One that stands by you 10 s without a swing (not a dancer, a gold statue or the paralysed) now rises again a few steps off.', since='e31fbd1')
+F('ui_mappanel', 'hud', 'The map\'s cities panel in the Ember Tally look', 'building', 'The UI pass (Dec 6): the place, the night and THE CITIES in the menus\' spaced capitals, the tabs\' ember underline, an ember edge.', since='e31fbd1')
 F('fx_killlook', 'combat', 'A kill look for every element', 'building', 'Your pick (Dec 6, "every hit lands"): a kill where an element has just burst - a class blade\'s, a relic\'s, a Tablet weapon\'s or a flask\'s impact, or any of Skyrim\'s blasts - dies that element\'s death (Frozen Electrocuted Combustion: burned, frozen to ice, shocked to char, sunlit, arcane), not only kills by our spells. Poison and blood have no death of their own in FEC yet.',
   how='Kill the dead with each element\'s weapons (the Glacier Greatsword, Otar\'s storm relic, the Scythe\'s fire, the holy staff).', look='Each dies its element\'s way.', since=NB58)
 LATEST['changes'].insert(3, 'A kill look for every element: what an element\'s impact kills dies its death (burned, frozen, shocked) - in the build after this one.')
-SYSTEMS_CHECKED = NB58
+SYSTEMS_CHECKED = 'e31fbd1'
+# ---- Noah's answers in the workshop (Dec 6, 20:33-20:36)
+_ANS = {'ui_skyrimmenus': 'Leave them', 'atonce': 'At most 45 at once', 'sp_order': '(no pick) "I want all of them done in no particular order first"',
+        'sp_vanilla': 'Leave them as Skyrim\'s', 'sp_names': 'New only for the mods\' ones', 'sp_streams': 'Keep them held', 'sp_summons': 'Our arrival and leaving', 'sp_preview': 'In the workshop first'}
+_DONE = {'ui_skyrimmenus': 'The Tab box, the inventory, Mod Configuration and the map\'s button bar stay as they are.',
+         'atonce': 'Done (build after e31fbd1): never more than 45 of the dead walk at once; a night brings the same number, in more turns.',
+         'sp_order': 'All 35 mod spells rebuilt, in whatever order is quickest.', 'sp_vanilla': 'Only the 35 from Mysticism (29) and Apocalypse (6) are rebuilt; Skyrim\'s and the DLCs\' stay.',
+         'sp_names': 'A list of new names for the 35 is coming here for you to pick from.', 'sp_streams': 'Sunbeam and Daybreak stay held streams.',
+         'sp_summons': 'The 10 summons from Mysticism: Skyrim\'s creatures, our own arrival and leaving per ladder.', 'sp_preview': 'Each one a 3D preview here first, to keep or redo.'}
+_DQ = {d['id']: d['q'] for d in DECISIONS}
+DECIDED[:0] = [dict(when='2026-12-06', sys=('hud' if k == 'ui_skyrimmenus' else 'nights' if k == 'atonce' else 'spells'), q=_DQ[k], pick=v, where='workshop', done=_DONE[k]) for k, v in _ANS.items()]
+DECISIONS[:] = [d for d in DECISIONS if d['id'] not in _ANS]
+NB59 = 'e31fbd1'
+F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'building', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.')
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's

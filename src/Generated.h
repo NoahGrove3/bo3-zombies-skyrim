@@ -17,7 +17,7 @@ namespace coa::gen
 		std::array<float, 5> earlyRoundScale; int hpStart, hpLinearPerRound, hpLinearUntil; float hpMultAfter, hpScale;
 		float spawnDelayStart, spawnDelayDecay, spawnDelayMin; int specialEveryRounds, specialFirstRound;
 		std::array<float, 2> spawnRingExterior, spawnRingInterior; float spawnHeightOffset; int maxCorpses; };
-	inline constexpr Rounds kRounds{ 21.0f, 5.6f, 10.0f, 10.0f, 64, 24, 6,
+	inline constexpr Rounds kRounds{ 21.0f, 5.6f, 10.0f, 10.0f, 45, 24, 6,
 		{ 0.25f, 0.3f, 0.5f, 0.7f, 0.9f }, 225, 150, 9, 1.1f, 8.0f,
 		1.0f, 0.95f, 0.15f, 5, 5,
 		{ 3400.f, 4600.f }, { 1400.f, 2100.f }, 120.f, 12 };
