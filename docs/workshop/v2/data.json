@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "0e996d9",
+  "sha": "09e1add",
   "date": "2026-12-06",
   "label": "The gallery's fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate",
-  "extra": "The DLL and .asi from 0e996d9 (the kill look per element, the wedged dead set down, at most 45 at once). Graphics: Community Shaders' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6)."
+  "extra": "The DLL and .asi from 09e1add (the kill look per element, the wedged dead set down - only one alone by you, at most 45 at once). Tonight's test save moved to My Games\\Skyrim Special Edition\\_to_delete\\test-saves-2026-12-06-night, so New game starts clean. Graphics: Community Shaders' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6)."
  },
  "systems": [
   {
@@ -7391,7 +7391,8 @@
   "4135643": "2026-12-06",
   "4634615": "2026-12-06",
   "e31fbd1": "2026-12-06",
-  "0e996d9": "2026-12-06"
+  "0e996d9": "2026-12-06",
+  "09e1add": "2026-12-06"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -41151,6 +41152,8 @@
   }
  ],
  "shaOrder": {
+  "ed7657d": 1796611200,
+  "d50fd30": 1796610424,
   "09e1add": 1796610393,
   "714389b": 1796609788,
   "78d0044": 1796607787,
