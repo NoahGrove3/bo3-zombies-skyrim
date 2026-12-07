@@ -3235,9 +3235,10 @@ SAB_NAMES = [('Immolate', 'Ember Throne'), ('Throat of the World', 'Felldir\'s W
     ('Freezing Grasp', 'Winter\'s Grip'), ('Shocking Touch', 'Sparkhand'), ('Static Touch', 'Storm Brand'), ('Thundering Grasp', 'Thunder Grip'),
     ('Sunlight Touch', 'Glowing Palm'), ('Radiant Touch', 'Dawn Brand'), ('Searing Grasp', 'Daybreak Grasp')]
 F('cw_scythealign', 'classes', 'The scythe\'s fire on its blade', 'building', 'Your note (Dec 6): "you haven\'t fixed the scythe weapon look to properly align with the scythe blade". It was hung on your hand, so when the scythe was slid down through your hands (Dec 5) the fire stayed where the blade had been. It now rides the scythe itself, and it is small tongues of real filmed fire along the edge instead of the glowing sheet.', since='bde4e75')
+F('fx_cloaksmall', 'hud', 'The Dragonborn Cloak: tiny embers, not orbs', 'building', 'Your rule (Dec 6): "very small particle effects instead of those colored orbs". Its 48 embers were 3.6-7 units each in a wide glow and read as orange orbs; now 1-2 units, a hot point with a thin warm fringe.', since='97d2c29')
 NB59 = 'e31fbd1'
 F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'ready', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', how='Play a late night (12 or more) and let them gather.', look='Never more than 45 round you; the frame rate holds (73-80 fps at night 14 in my soak).', since='301ff9a')
-SYSTEMS_CHECKED = 'bde4e75'
+SYSTEMS_CHECKED = 'b9cf256'   # (dev commands only since bde4e75, and the cloak's embers)
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's

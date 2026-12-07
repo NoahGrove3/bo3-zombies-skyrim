@@ -4258,6 +4258,17 @@
    "since": "bde4e75"
   },
   {
+   "id": "fx_cloaksmall",
+   "sys": "hud",
+   "t": "The Dragonborn Cloak: tiny embers, not orbs",
+   "st": "building",
+   "what": "Your rule (Dec 6): \"very small particle effects instead of those colored orbs\". Its 48 embers were 3.6-7 units each in a wide glow and read as orange orbs; now 1-2 units, a hot point with a thin warm fringe.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "97d2c29"
+  },
+  {
    "id": "nt_cap45",
    "sys": "nights",
    "t": "At most 45 of the dead at once",
@@ -5985,6 +5996,31 @@
   }
  ],
  "builds": [
+  {
+   "sha": "b9cf2569",
+   "when": "2026-12-06 23:14",
+   "what": "Dev: pov 1|3 - first or third person now (filming)."
+  },
+  {
+   "sha": "f7eb85ef",
+   "when": "2026-12-06 22:46",
+   "what": "Dev: one of the dead raised by hand (spawn) isn't crumbled by day - for filming the clips in daylight."
+  },
+  {
+   "sha": "46a34ca0",
+   "when": "2026-12-06 22:45",
+   "what": "Fix build: filmspot and filmcam in the early branch (C1061)"
+  },
+  {
+   "sha": "f6f11832",
+   "when": "2026-12-06 22:36",
+   "what": "Dev: filmspot - the flattest open ground nearby, for filming the Spells & Abilities clips."
+  },
+  {
+   "sha": "97d2c294",
+   "when": "2026-12-06 22:33",
+   "what": "The Dragonborn Cloak's embers small hot points (they read as orbs: 3.6-7 units each in a wide glow; now 1-2 with a thin fringe)."
+  },
   {
    "sha": "bde4e75f",
    "when": "2026-12-06 22:14",
@@ -40805,7 +40841,7 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "bde4e75",
+ "checked": "b9cf256",
  "steps": [
   {
    "id": "dec6_upscaling",
@@ -42451,6 +42487,12 @@
   }
  ],
  "shaOrder": {
+  "b9cf256": 1796616846,
+  "f7eb85e": 1796615169,
+  "46a34ca": 1796615116,
+  "f6f1183": 1796614562,
+  "97d2c29": 1796614387,
+  "6e31f43": 1796613705,
   "bde4e75": 1796613264,
   "11a3b7b": 1796612786,
   "97a08bd": 1796611658,
