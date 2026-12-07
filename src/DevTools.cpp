@@ -200,6 +200,20 @@ namespace coa
 				logger::info("dev: slay {} of the dead", done);
 				return;
 			}
+			if (cmd == "strike" && player) {   // strike <hex form id, load order> [0|1 heavy]: that weapon's hit on the nearest of the dead, as a real blow (the gallery)
+				std::string hex;
+				int heavy = 0;
+				in >> hex >> heavy;
+				const auto id = static_cast<RE::FormID>(std::stoul(hex, nullptr, 16));
+				auto foes = Gun::FoesNearest(player->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 1500.0f, 1);
+				if (!foes.empty()) {
+					Gun::PriestHit(foes[0], id, heavy != 0);
+					Tablet::OnStrike(foes[0], id, heavy != 0, false);
+					Classes::NoteHit(foes[0], id, heavy != 0);
+				}
+				logger::info("dev: strike {:08X}{} on {}", id, heavy ? " (heavy)" : "", foes.empty() ? "nothing" : foes[0]->GetName());
+				return;
+			}
 			if (cmd == "elemcmp") {
 				int e = 0;
 				float sc = 1.0f;

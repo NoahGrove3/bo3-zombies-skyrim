@@ -136,6 +136,7 @@ function drawNow() {
 <p class="lead">Only three things here: what the latest update changed, the choices waiting for you, and what to test. Everything you've decided is in History; every feature and the mod stack are in Systems.</p>
 <div class="latest"><span class="lbl">Latest update &middot; build ${esc(L.build || BUILD)} &middot; ${esc(L.when || '')}</span><h3>${esc(L.title || '')}</h3><ul>${(L.changes || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
 <div class="stats" id="nowstats"></div>
+${(D.steps || []).length ? `<h3 class="sub">When you get home - your steps</h3><p class="hint">In order. Tick each as you do it (saved here).</p><div class="flist" id="steps">${D.steps.map((st, i) => `<label class="frow step" data-step="${esc(st.id)}" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" style="margin-top:4px;width:18px;height:18px"><div><div class="ttl"><b>${i + 1}. ${esc(st.what)}</b></div>${st.how ? `<p>${esc(st.how)}</p>` : ''}</div></label>`).join('')}</div>` : ''}
 <h3 class="sub">Choices waiting for you</h3><p class="hint">Every choice open, wherever it is in the doc. Answer here or on its tab; at the next build it moves to History &gt; Decisions you've made.</p><div id="decs"></div><div id="waiting"></div>
 <h3 class="sub">Test by category</h3><div id="cats"></div>
 <h3 class="sub">Back to fix</h3><div id="fails"></div>`;
@@ -155,6 +156,12 @@ function drawNow() {
   // (picks waiting on other tabs: each a link there)
   $('#waiting').innerHTML = (D.waiting || []).length ? `<div class="flist">${D.waiting.map(w => `<a class="frow wlink" href="#${esc(w.tab)}" data-go="${esc(w.tab)}" data-sub="${esc(w.sub || '')}"><div class="ttl"><b>${esc(w.what)}</b><span class="lbl">${esc(w.where)}</span></div>${w.about ? `<p>${esc(w.about)}</p>` : ''}</a>`).join('')}</div>` : '';
   if (!D.decisions.length && !(D.waiting || []).length) $('#decs').innerHTML = '<p class="empty">Nothing waiting: every choice answered.</p>';
+  // (Dec 6: his steps for when he gets home - each tick saved)
+  $$('#steps .step').forEach(async row => {
+    const cb = $('input', row), id = row.dataset.step;
+    try { const v = DB.get('steps', id); if (v && v.done) cb.checked = true; } catch (er) {}
+    cb.addEventListener('change', async () => { try { await DB.set('steps', id, { done: cb.checked }); } catch (er) {} });
+  });
   el.addEventListener('click', async e => {
     const mb = e.target.closest('button[data-mark]');
     if (mb) {

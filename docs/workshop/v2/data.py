@@ -3096,6 +3096,26 @@ LATEST = dict(build=NB56, when='Dec 6, evening', title='The quality pass begun: 
 SYSTEMS_CHECKED = NB56
 
 
+# (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's
+# checklist, in order (each tick saved in the workshop)
+STEPS = [
+    dict(id='dec6_upscaling', what='Download the Community Shaders "Upscaling" add-on (for DLSS and Frame Generation)',
+         how='On Nexus open Community Shaders (mod 86492) and look under its Files (or its Requirements / optional features) for "Upscaling" made for version 1.8.4 - your installed version. Download it with "Manual download" into your Downloads folder and tell me; I install it and switch on DLSS Quality + DLSS Frame Generation. (Your Community Shaders log says the Upscaling feature is off because its files are missing.)'),
+    dict(id='dec6_fps', what='Check the frame rate with the lighter settings I made',
+         how='Shadows 2048 and 5000 far, grass to 5000, Screen Space GI at lower quality, volumetric light quality 1. If anything looks worse than you want, tell me which; the old files are in D:\\un_tmp\\_backup_fps_dec6.'),
+    dict(id='dec6_newgame', what='Start a new game',
+         how='Your saves are cleared (moved to My Games\\Skyrim Special Edition\\_to_delete\\saves-2026-12-06). New game - character, your Helgen companion, Survival on or off.'),
+    dict(id='dec6_firsthour', what='Play the first hour: new game to the first freed city',
+         how='Your item 3. Note anything confusing, slow or broken in a test\'s note box or tell me.'),
+    dict(id='dec6_later', what='The four checks you saved for later',
+         how='Wrists after a death and reload (third person); the cursor on the Tab menu\'s entries; the scythe\'s blade fire at base tier; the flask grips in first and third person.'),
+    dict(id='dec6_tests', what='Go through "Test by category" below',
+         how='Mark each pass or fail with a note - the newest: one damage scale, the element impacts, every hit heard, the scythe\'s fire, the crash on load.'),
+    dict(id='dec6_gallery', what='Mark the gallery: keep or redo',
+         how='Weapons > Gallery - every relic, Tablet weapon, flask and class move as it is in the game.'),
+]
+
+
 def main():
     class_looks()
     wonder_looks()
@@ -3127,6 +3147,7 @@ def main():
     data['lineup'] = _lu.lineup()
     data['lineup']['answer'] = KNOCK_ANSWER
     data['checked'] = SYSTEMS_CHECKED
+    data['steps'] = STEPS
     # (Dec 5: marks made on an earlier build carry over while the feature hasn't changed since - app.js markOf) each commit's time
     _log = subprocess.run(['git', 'log', '--since=2026-10-01', '--format=%H %ct'], cwd=ROOT, capture_output=True, text=True).stdout.split()
     data['shaOrder'] = {_log[k][:7]: int(_log[k + 1]) for k in range(0, len(_log), 2)}
