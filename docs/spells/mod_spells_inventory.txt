@@ -1,0 +1,436 @@
+=== Immolate (MysticismMagic.esp 1D7020)
+  cost 400 casting 1 delivery 2 charge 1.00 range 0
+  effect MAG_FireDamageFFAimedArea100 (MysticismMagic.esp) mag 80 area 20 dur 0
+    archetype 0 av 24 light LIGH MagicLightFireInHand
+    projectile: PROJ MAG_ProjectileFireboltMassive [magus\mysticism\fireboltmassprojectile.nif]
+    explosion: EXPL FireBallExp01 [Magic\FireBallExp01.nif]
+    castingArt: ARTO MAG_FireStormHandEffects1h [magus\mysticism\firestormhandeffects1h.nif]
+    impact: IPDS MAGFirebolt01ImpactSet
+    hitShader: EFSH FireFXShader
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 20 dur 0
+    archetype 33 av 4294967295 light 00000000?
+  effect MAG_PerkIntenseFlamesConfDownFFAimedArea (MysticismMagic.esp) mag 99 area 20 dur 15
+    archetype 7 av 1 light LIGH MagicLightIllusionNegHand01
+    explosion: EXPL MAG_ExplosionIllusionDark01 [Magic\ExplosionIlusionDark01.nif]
+    castingArt: ARTO IllusionNegFXHand01 [Magic\IllusionNegFXHand01.nif]
+=== Throat of the World (MysticismMagic.esp 2E8870)
+  cost 388 casting 1 delivery 2 charge 1.00 range 0
+  effect MAG_FrostDamageFFAimedArea100 (MysticismMagic.esp) mag 80 area 0 dur 0
+    archetype 5 av 24 light LIGH MagicLightFrostHand01
+    projectile: PROJ MAG_FrostStormProjectile02 [magus\mysticism\icestormmassprojectile.nif]
+    castingArt: ARTO MAG_BlizzardHandEffects1h [magus\mysticism\blizzardhandeffects1h.nif]
+    impact: IPDS MAGFrostIceStorm01ImpactSet
+    hitShader: EFSH FrostFXShader
+  effect MAG_FrostSlowFFAimed (MysticismMagic.esp) mag 0 area 0 dur 3
+    archetype 1 av 4294967295 light 00000000?
+    hitShader: EFSH FrostFXShader
+  effect MAG_PerkDeepFreezeFFAimedArea15 (MysticismMagic.esp) mag 0 area 0 dur 3
+    archetype 21 av 53 light LIGH MagicLightParalyzeHand
+    projectile: PROJ ParalyzeProjectile [Magic\ParalyzeProjectile.nif]
+    castingArt: ARTO ParalyzeFXHand01 [Magic\ParalyzeFXHand01.nif]
+    hitShader: EFSH FrostFXShader
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 0 dur 0
+    archetype 33 av 4294967295 light 00000000?
+=== Shock Nova (Apocalypse - Magic of Skyrim.esp 00186D)
+  cost 375 casting 1 delivery 0 charge 0.50 range 0
+  effect WB_Des_Shock4_Effect_ShockNova (Apocalypse - Magic of Skyrim.esp) mag 40 area 25 dur 0
+    archetype 5 av 24 light LIGH MagicLightShockHand
+    explosion: EXPL WB_DestructionShock_Explosion_ShockNova [ApocNew\DestructionShock_Explosion_ThunderNova.nif]
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+    dualArt: 03001871?
+    hitShader: EFSH ShockFXShader
+  effect WB_Des_Shock4_Effect_ShockNova_Rim01 (Apocalypse - Magic of Skyrim.esp) mag 20 area 25 dur 0
+    archetype 5 av 24 light LIGH MagicLightShockHand
+    explosion: EXPL WB_DestructionShock_Explosion_ShockNova [ApocNew\DestructionShock_Explosion_ThunderNova.nif]
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+    dualArt: 03001871?
+  effect WB_Des_Shock4_Effect_ShockNova_Rim02 (Apocalypse - Magic of Skyrim.esp) mag 20 area 25 dur 0
+    archetype 5 av 24 light LIGH MagicLightShockHand
+    explosion: EXPL WB_DestructionShock_Explosion_ShockNova [ApocNew\DestructionShock_Explosion_ThunderNova.nif]
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+    dualArt: 03001871?
+  effect WB_Des_Shock4_Effect_ShockNova_PerkDisintegrate (Apocalypse - Magic of Skyrim.esp) mag 200 area 25 dur 1
+    archetype 0 av 24 light 00000000?
+=== Finger of the Mountain (MysticismMagic.esp 1DC141)
+  cost 412 casting 1 delivery 2 charge 1.00 range 0
+  effect MAG_ShockDamageFFAimedArea100 (MysticismMagic.esp) mag 80 area 20 dur 0
+    archetype 5 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ MAG_ShockBoltAimChainMass [magus\mysticism\lightningboltmasschain.nif]
+    explosion: EXPL MAG_ChainLightningMassExplosion [Magic\ImpactShock02Explo.nif]
+    castingArt: ARTO MAG_LightningStormHandEffects1h [magus\mysticism\lightningstormhandeffects1h.nif]
+    impact: IPDS MAGShock02ImpactSet
+    hitShader: EFSH ShockFXShader
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 20 dur 1
+    archetype 33 av 4294967295 light 00000000?
+  effect MAG_PerkDisintegrateFFAimedArea (MysticismMagic.esp) mag 200 area 20 dur 1
+    archetype 0 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ ShockBoltAimChain [Magic\LightningBolt02.nif]
+    explosion: EXPL MAG_ChainLightningExplosion [Magic\ImpactShock02Explo.nif]
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+    impact: IPDS MAGShock02ImpactSet
+=== Solar Flare (MysticismMagic.esp 2466C0)
+  cost 372 casting 1 delivery 2 charge 1.00 range 0
+  effect MAG_SunDamageFFAimedArea100 (MysticismMagic.esp) mag 80 area 20 dur 0
+    archetype 0 av 24 light LIGH MagicLightHealHand01
+    projectile: PROJ MAG_SunLightSpellProjectile03 [magus\mysticism\sunlightprojectile02.nif]
+    explosion: EXPL MAG_ExplosionVampiresBane [magus\mysticism\sunlightexplosion01.nif]
+    castingArt: ARTO DLC1_VampireBaneHandFX [DLC01\Magic\DLC1_VampireBaneHandFX.nif]
+    hitArt: ARTO DLC01_SunAuraLightSpellFX [DLC01\Magic\DLC01_SunAuraLightSpellFX.nif]
+    impact: IPDS MAG_ImpactSetSunFire01
+    hitShader: EFSH MAG_SunDamageFXShader
+=== Sunbeam (MysticismMagic.esp 7388D3)
+  cost 16 casting 2 delivery 2 charge 0.00 range 0
+  effect MAG_SunDamageConcAimed00 (MysticismMagic.esp) mag 8 area 0 dur 1
+    archetype 0 av 24 light LIGH MagicLightHealHand01
+    projectile: PROJ MAG_ProjectileSunbeam01 [magus\mysticism\sunbeam.nif]
+    castingArt: ARTO DLC1_SunCloakSpellHandFX [DLC01\Magic\DLC1_SunCloakSpellHandFX.nif]
+    impact: IPDS MAG_ImpactSetSunFire02
+    hitShader: EFSH DLC1SunFireFXShader
+=== Forbidden Sun (Apocalypse - Magic of Skyrim.esp 044264)
+  cost 610 casting 1 delivery 2 charge 0.00 range 0
+  effect WB_Des_Fire5_Effect_ForbiddenSun (Apocalypse - Magic of Skyrim.esp) mag 100 area 30 dur 0
+    archetype 0 av 24 light LIGH MagicLightFireballStorm01
+    projectile: PROJ WB_DestructionFire_Projectile_ForbiddenSun_2 [ApocNew\DestructionFire_Projectile_ForbiddenSun.nif]
+    explosion: EXPL WB_DestructionFire_Explosion_ForbiddenSun [ApocNew\DestructionFire_Explosion_ForbiddenSun.nif]
+    castingArt: ARTO FireStormHandEffects [Magic\FireStormHandEffects.nif]
+    impact: IPDS MAGFirebolt01WithRocksImpactSet
+    hitShader: EFSH FireFXShader
+  effect WB_Des_Fire5_Effect_ForbiddenSun_ResistDrain (Apocalypse - Magic of Skyrim.esp) mag 1 area 30 dur 4
+    archetype 34 av 24 light LIGH MagicLightFireballStorm01
+    projectile: PROJ WB_DestructionFire_Projectile_ForbiddenSun_2 [ApocNew\DestructionFire_Projectile_ForbiddenSun.nif]
+    explosion: EXPL WB_DestructionFire_Explosion_ForbiddenSun [ApocNew\DestructionFire_Explosion_ForbiddenSun.nif]
+    castingArt: ARTO FireStormHandEffects [Magic\FireStormHandEffects.nif]
+    impact: IPDS MAGFirebolt01WithRocksImpactSet
+    hitShader: EFSH FireFXShaderOLD
+  effect PerkImpactStaggerPushFFAimed (Skyrim.esm) mag 0 area 0 dur 0
+    archetype 33 av 4294967295 light 00000000?
+  effect PerkIntenseFlamesConfDownFFAimedArea (Skyrim.esm) mag 99 area 15 dur 15
+    archetype 7 av 1 light LIGH MagicLightIllusionNegHand01
+    projectile: PROJ TurnUndeadAreaProjectile [Magic\TurnUndAreaProjectile01.nif]
+    explosion: EXPL ExplosionIllusionDark01 [Magic\ExplosionIlusionDark01.nif]
+    castingArt: ARTO IllusionNegFXHand01 [Magic\IllusionNegFXHand01.nif]
+=== Daybreak (MysticismMagic.esp 7BC311)
+  cost 160 casting 2 delivery 2 charge 0.00 range 0
+  effect MAG_SunDamageConcAimed100 (MysticismMagic.esp) mag 40 area 0 dur 1
+    archetype 0 av 24 light LIGH MagicLightHealHand01
+    projectile: PROJ MAG_ProjectileSunbeam02 [magus\mysticism\sunbeammassbolt.nif]
+    castingArt: ARTO DLC1_SunCloakSpellHandFX [DLC01\Magic\DLC1_SunCloakSpellHandFX.nif]
+    impact: IPDS MAG_ImpactSetSunFire02
+    hitShader: EFSH DLC1SunFireFXShader
+=== Apocalypse (Apocalypse - Magic of Skyrim.esp 023316)
+  cost 800 casting 1 delivery 2 charge 0.00 range 0
+  effect WB_Des_Spectral5_Effect_Apocalypse (Apocalypse - Magic of Skyrim.esp) mag 0 area 0 dur 10
+    archetype 1 av 4294967295 light LIGH WB_DestructionAnomaly_Light_Hands
+    projectile: PROJ WB_DestructionAnomaly_Beam [ApocNew\DestructionAnomaly_Beam.nif]
+    castingArt: ARTO WB_DestructionAnomaly_Hands [ApocNew\DestructionAnomaly_Hands.nif]
+    projectile explosion: 3FC00000?
+=== Conjure Skeleton (MysticismMagic.esp 413541)
+  cost 90 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonSkeleton (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MagicLightSummon01
+    castingArt: ARTO SummonHandFX01 [Magic\SummonHandFX01.nif]
+    hitArt: ARTO SummonTargetFX [Magic\SummonTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_SkeletonSummon
+=== Conjure Dremora Warlock (MysticismMagic.esp 42795A)
+  cost 378 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonDremoraWarlock (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MagicLightSummon01
+    castingArt: ARTO SummonHandFX01 [Magic\SummonHandFX01.nif]
+    hitArt: ARTO SummonTargetFX [Magic\SummonTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_DremoraWarlockSummon
+=== Burning Touch (MysticismMagic.esp 1AE7FA)
+  cost 35 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_FireDamageFFTouch00 (MysticismMagic.esp) mag 20 area 0 dur 0
+    archetype 0 av 24 light LIGH MagicLightFireInHand
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL FireBallExp01 [Magic\FireBallExp01.nif]
+    castingArt: ARTO FireCloakHandEffects [Magic\FXFireCloakHandEffects.nif]
+    impact: IPDS MAGFlames01ImpactSet
+    hitShader: EFSH FireFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkIntenseFlamesConfDownFFAimed (MysticismMagic.esp) mag 99 area 0 dur 15
+    archetype 7 av 1 light LIGH MagicLightIllusionNegHand01
+    castingArt: ARTO IllusionNegFXHand01 [Magic\IllusionNegFXHand01.nif]
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 0 dur 1
+    archetype 33 av 4294967295 light 00000000?
+=== Flame Touch (MysticismMagic.esp C43A35)
+  cost 125 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_FireDamageFFTouch50 (MysticismMagic.esp) mag 50 area 1 dur 0
+    archetype 0 av 24 light LIGH MagicLightFireInHand
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL FireBallExp01 [Magic\FireBallExp01.nif]
+    castingArt: ARTO FireCloakHandEffects [Magic\FXFireCloakHandEffects.nif]
+    impact: IPDS MAGFlames01ImpactSet
+    hitShader: EFSH FireFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkIntenseFlamesConfDownFFAimed (MysticismMagic.esp) mag 99 area 0 dur 15
+    archetype 7 av 1 light LIGH MagicLightIllusionNegHand01
+    castingArt: ARTO IllusionNegFXHand01 [Magic\IllusionNegFXHand01.nif]
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 0 dur 1
+    archetype 33 av 4294967295 light 00000000?
+=== Fiery Grasp (MysticismMagic.esp 1D702D)
+  cost 298 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_FireDamageFFTouch75 (MysticismMagic.esp) mag 90 area 3 dur 0
+    archetype 0 av 24 light LIGH MagicLightFireInHand
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL FireBallExp01 [Magic\FireBallExp01.nif]
+    castingArt: ARTO FireCloakHandEffects [Magic\FXFireCloakHandEffects.nif]
+    impact: IPDS MAGFlames01ImpactSet
+    hitShader: EFSH FireFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkIntenseFlamesConfDownFFAimedArea (MysticismMagic.esp) mag 99 area 3 dur 15
+    archetype 7 av 1 light LIGH MagicLightIllusionNegHand01
+    explosion: EXPL MAG_ExplosionIllusionDark01 [Magic\ExplosionIlusionDark01.nif]
+    castingArt: ARTO IllusionNegFXHand01 [Magic\IllusionNegFXHand01.nif]
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 3 dur 1
+    archetype 33 av 4294967295 light 00000000?
+=== Chilling Touch (MysticismMagic.esp 1AE800)
+  cost 32 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_FrostDamageFFTouch00 (MysticismMagic.esp) mag 20 area 0 dur 0
+    archetype 5 av 24 light LIGH MagicLightFrostHand01
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL MAG_ExplosionFrost02
+    castingArt: ARTO FXIceCloakHandEffects [Magic\FXIceCloakHandEffects.nif]
+    impact: IPDS MAGFrost01ImpactSet
+    hitShader: EFSH FrostFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 0 dur 1
+    archetype 33 av 4294967295 light 00000000?
+  effect MAG_FrostSlowFFAimed (MysticismMagic.esp) mag 0 area 0 dur 3
+    archetype 1 av 4294967295 light 00000000?
+    hitShader: EFSH FrostFXShader
+  effect MAG_PerkDeepFreezeFFAimed (MysticismMagic.esp) mag 0 area 0 dur 3
+    archetype 21 av 53 light LIGH MagicLightParalyzeHand
+    projectile: PROJ ParalyzeProjectile [Magic\ParalyzeProjectile.nif]
+    castingArt: ARTO ParalyzeFXHand01 [Magic\ParalyzeFXHand01.nif]
+    hitShader: EFSH FrostFXShader
+=== Icy Touch (MysticismMagic.esp CDB97D)
+  cost 120 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_FrostDamageFFTouch50 (MysticismMagic.esp) mag 50 area 1 dur 0
+    archetype 5 av 24 light LIGH MagicLightFrostHand01
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL MAG_ExplosionFrost01 [Magic\ExplosionFrost01.nif]
+    castingArt: ARTO FXIceCloakHandEffects [Magic\FXIceCloakHandEffects.nif]
+    impact: IPDS MAGFrost01ImpactSet
+    hitShader: EFSH FrostFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 1 dur 1
+    archetype 33 av 4294967295 light 00000000?
+  effect MAG_FrostSlowFFAimed (MysticismMagic.esp) mag 0 area 1 dur 3
+    archetype 1 av 4294967295 light 00000000?
+    hitShader: EFSH FrostFXShader
+  effect MAG_PerkDeepFreezeFFAimed (MysticismMagic.esp) mag 0 area 1 dur 3
+    archetype 21 av 53 light LIGH MagicLightParalyzeHand
+    projectile: PROJ ParalyzeProjectile [Magic\ParalyzeProjectile.nif]
+    castingArt: ARTO ParalyzeFXHand01 [Magic\ParalyzeFXHand01.nif]
+    hitShader: EFSH FrostFXShader
+=== Freezing Grasp (MysticismMagic.esp 1D7031)
+  cost 286 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_FrostDamageFFTouch75 (MysticismMagic.esp) mag 90 area 3 dur 0
+    archetype 5 av 24 light LIGH MagicLightFrostHand01
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL MAG_ExplosionFrost01 [Magic\ExplosionFrost01.nif]
+    castingArt: ARTO FXIceCloakHandEffects [Magic\FXIceCloakHandEffects.nif]
+    impact: IPDS MAGFrost01ImpactSet
+    hitShader: EFSH FrostFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 3 dur 1
+    archetype 33 av 4294967295 light 00000000?
+  effect MAG_FrostSlowFFAimed (MysticismMagic.esp) mag 0 area 3 dur 3
+    archetype 1 av 4294967295 light 00000000?
+    hitShader: EFSH FrostFXShader
+  effect MAG_PerkDeepFreezeFFAimed (MysticismMagic.esp) mag 0 area 3 dur 3
+    archetype 21 av 53 light LIGH MagicLightParalyzeHand
+    projectile: PROJ ParalyzeProjectile [Magic\ParalyzeProjectile.nif]
+    castingArt: ARTO ParalyzeFXHand01 [Magic\ParalyzeFXHand01.nif]
+    hitShader: EFSH FrostFXShader
+=== Shocking Touch (MysticismMagic.esp 1AE801)
+  cost 38 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_ShockDamageFFTouch00 (MysticismMagic.esp) mag 20 area 0 dur 0
+    archetype 5 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    castingArt: ARTO FXShockCloakHandEffects [Magic\FXShockCloakHandEffects.nif]
+    impact: IPDS MAGShock01ImpactSet
+    hitShader: EFSH ShockFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkDisintegrateFFAimed (MysticismMagic.esp) mag 200 area 0 dur 1
+    archetype 0 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ ShockBoltConAim [Magic\LightningBolt01.nif]
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+    impact: IPDS MAGShock01ImpactSet
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 0 dur 1
+    archetype 33 av 4294967295 light 00000000?
+=== Static Touch (MysticismMagic.esp CF9FAB)
+  cost 130 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_ShockDamageFFTouch50 (MysticismMagic.esp) mag 50 area 1 dur 0
+    archetype 5 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL MAG_ExplosionShockMass01 [Magic\ExplosionShockMass01.nif]
+    castingArt: ARTO FXShockCloakHandEffects [Magic\FXShockCloakHandEffects.nif]
+    impact: IPDS MAGShock01ImpactSet
+    hitShader: EFSH ShockFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkDisintegrateFFAimed (MysticismMagic.esp) mag 200 area 1 dur 1
+    archetype 0 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ ShockBoltConAim [Magic\LightningBolt01.nif]
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+    impact: IPDS MAGShock01ImpactSet
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 1 dur 1
+    archetype 33 av 4294967295 light 00000000?
+=== Thundering Grasp (MysticismMagic.esp 1D702F)
+  cost 310 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_ShockDamageFFTouch75 (MysticismMagic.esp) mag 90 area 3 dur 0
+    archetype 5 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL MAG_ExplosionShockMass01 [Magic\ExplosionShockMass01.nif]
+    castingArt: ARTO FXShockCloakHandEffects [Magic\FXShockCloakHandEffects.nif]
+    impact: IPDS MAGShock01ImpactSet
+    hitShader: EFSH ShockFXShader
+    projectile explosion: 3FC00000?
+  effect MAG_PerkDisintegrateFFAimed (MysticismMagic.esp) mag 200 area 3 dur 1
+    archetype 0 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ ShockBoltConAim [Magic\LightningBolt01.nif]
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+    impact: IPDS MAGShock01ImpactSet
+  effect MAG_PerkImpactStaggerPushFFAimed (MysticismMagic.esp) mag 0 area 3 dur 1
+    archetype 33 av 4294967295 light 00000000?
+=== Sunlight Touch (MysticismMagic.esp 20496A)
+  cost 32 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_SunDamageFFTouch00 (MysticismMagic.esp) mag 20 area 0 dur 0
+    archetype 0 av 24 light LIGH MagicLightHealHand01
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    castingArt: ARTO DLC1_VampireBaneHandFX [DLC01\Magic\DLC1_VampireBaneHandFX.nif]
+    impact: IPDS MAG_ImpactSetSunFire01
+    hitShader: EFSH DLC1SunFireFXShader
+    projectile explosion: 3FC00000?
+=== Radiant Touch (MysticismMagic.esp D45F28)
+  cost 120 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_SunDamageFFTouch50 (MysticismMagic.esp) mag 50 area 1 dur 0
+    archetype 0 av 24 light LIGH MagicLightHealHand01
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL MAG_ExplosionVampiresBane [magus\mysticism\sunlightexplosion01.nif]
+    castingArt: ARTO DLC1_VampireBaneHandFX [DLC01\Magic\DLC1_VampireBaneHandFX.nif]
+    hitShader: EFSH DLC1SunFireFXShader
+    projectile explosion: 3FC00000?
+=== Searing Grasp (MysticismMagic.esp 2280B0)
+  cost 272 casting 1 delivery 2 charge 0.50 range 0
+  effect MAG_SunDamageFFTouch75 (MysticismMagic.esp) mag 90 area 3 dur 0
+    archetype 0 av 24 light LIGH MagicLightHealHand01
+    projectile: PROJ MAG_TouchSpellProjectile [Effects\FXEmptyObject.nif]
+    explosion: EXPL MAG_ExplosionVampiresBane [magus\mysticism\sunlightexplosion01.nif]
+    castingArt: ARTO DLC1_SunCloakSpellHandFX [DLC01\Magic\DLC1_SunCloakSpellHandFX.nif]
+    impact: IPDS MAG_ImpactSetSunFire01
+    hitShader: EFSH DLC1SunFireFXShader
+    projectile explosion: 3FC00000?
+=== Conjure Ash Husk (MysticismMagic.esp 45F595)
+  cost 649 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonAshHusk (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MAG_MagicLightSummonBlue01
+    castingArt: ARTO MAG_SummonBlueHandFX01 [magus\mysticism\summonbluehandfx01.nif]
+    hitArt: ARTO SummonValorTargetFX [Magic\SummonValorTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_AshHuskSummon
+=== Conjure Ash Guardian (MysticismMagic.esp E7ADBD)
+  cost 383 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonAshGuardian (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MAG_MagicLightSummonBlue01
+    castingArt: ARTO MAG_SummonBlueHandFX01 [magus\mysticism\summonbluehandfx01.nif]
+    hitArt: ARTO MAG_SummonBlueTargetFX [Magic\SummonValorTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_AshGuardianSummon
+=== Conjure Death Hound (MysticismMagic.esp E7FEC6)
+  cost 145 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonDeathHound (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MAG_MagicLightSummonBlue01
+    castingArt: ARTO MAG_SummonBlueHandFX01 [magus\mysticism\summonbluehandfx01.nif]
+    hitArt: ARTO MAG_SummonBlueTargetFX [Magic\SummonValorTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_DeathHoundSummon
+=== Conjure Volkihar Hound (MysticismMagic.esp E7FECB)
+  cost 372 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonVolkiharHound (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MAG_MagicLightSummonBlue01
+    castingArt: ARTO MAG_SummonBlueHandFX01 [magus\mysticism\summonbluehandfx01.nif]
+    hitArt: ARTO MAG_SummonBlueTargetFX [Magic\SummonValorTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_VolkiharHoundSummon
+=== Conjure Gargoyle (MysticismMagic.esp E7FED0)
+  cost 261 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonGargoyle (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MAG_MagicLightSummonBlue01
+    castingArt: ARTO MAG_SummonBlueHandFX01 [magus\mysticism\summonbluehandfx01.nif]
+    hitArt: ARTO MAG_SummonBlueTargetFX [Magic\SummonValorTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_GargoyleSummon
+=== Conjure Gargoyle Brute (MysticismMagic.esp E7FED5)
+  cost 652 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonGargoyleBrute (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MAG_MagicLightSummonBlue01
+    castingArt: ARTO MAG_SummonBlueRitualHandFX1h [magus\mysticism\summonblueritualhandeffects1h.nif]
+    hitArt: ARTO MAG_SummonBlueTargetFX [Magic\SummonValorTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_GargoyleBruteSummon
+=== Conjure Wrathman Marksman (MysticismMagic.esp 01F2FA)
+  cost 661 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonWrathmanMarksman (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MagicLightSummon01
+    castingArt: ARTO MAG_SummonRitualHandFX1h [magus\mysticism\summonritualhandeffects1h.nif]
+    hitArt: ARTO SummonTargetFX [Magic\SummonTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_WrathmanMarksmanSummon
+=== Conjure Wrathman Warlock (MysticismMagic.esp 01F2FB)
+  cost 661 casting 1 delivery 4 charge 1.00 range 24
+  effect MAG_SummonWrathmanWarlock (MysticismMagic.esp) mag 0 area 0 dur 60
+    archetype 18 av 4294967295 light LIGH MagicLightSummon01
+    castingArt: ARTO MAG_SummonRitualHandFX1h [magus\mysticism\summonritualhandeffects1h.nif]
+    hitArt: ARTO SummonTargetFX [Magic\SummonTargetFX.nif]
+    impact: IPDS MAGConjure01ImpactSet
+    summons: NPC_ MAG_WrathmanWarlockSummon
+=== Frost Nova (Apocalypse - Magic of Skyrim.esp 1347EE)
+  cost 136 casting 1 delivery 0 charge 0.50 range 0
+  effect WB_Des_Frost3_Effect_FrostNova (Apocalypse - Magic of Skyrim.esp) mag 30 area 25 dur 0
+    archetype 5 av 24 light LIGH MagicLightFrostHand01
+    explosion: EXPL WB_DestructionFrost_Explosion_FrostNova [ApocNew\DestructionFrost_Explosion_FrostNova.nif]
+    castingArt: ARTO FrostHandFX01 [Magic\FrostBoltHandFX01.nif]
+    dualArt: 030D1E60?
+    hitShader: EFSH FrostFXShader
+  effect WB_Des_Frost3_Effect_FrostNova_Centre01 (Apocalypse - Magic of Skyrim.esp) mag 15 area 15 dur 0
+    archetype 5 av 24 light LIGH MagicLightFrostHand01
+    explosion: EXPL WB_DestructionFrost_Explosion_FrostNova [ApocNew\DestructionFrost_Explosion_FrostNova.nif]
+    castingArt: ARTO FrostHandFX01 [Magic\FrostBoltHandFX01.nif]
+  effect WB_Des_Frost3_Effect_FrostNova_Centre02 (Apocalypse - Magic of Skyrim.esp) mag 15 area 8 dur 0
+    archetype 5 av 24 light LIGH MagicLightFrostHand01
+    explosion: EXPL WB_DestructionFrost_Explosion_FrostNova [ApocNew\DestructionFrost_Explosion_FrostNova.nif]
+    castingArt: ARTO FrostHandFX01 [Magic\FrostBoltHandFX01.nif]
+  effect WB_Des_FrostSlowArea (Apocalypse - Magic of Skyrim.esp) mag 50 area 25 dur 3
+    archetype 1 av 4294967295 light 00000000?
+  effect WB_Des_EffectPerkDeepFreezeParalyze (Apocalypse - Magic of Skyrim.esp) mag 0 area 25 dur 3
+    archetype 21 av 53 light LIGH MagicLightParalyzeHand
+    projectile: PROJ ParalyzeProjectile [Magic\ParalyzeProjectile.nif]
+    castingArt: ARTO ParalyzeFXHand01 [Magic\ParalyzeFXHand01.nif]
+    hitShader: EFSH FrostFXShader
+=== Multivortex (Apocalypse - Magic of Skyrim.esp 1A4A4A)
+  cost 200 casting 1 delivery 0 charge 0.50 range 0
+  effect WB_Des_Spectral3_Effect_Multivortex (Apocalypse - Magic of Skyrim.esp) mag 0 area 50 dur 0
+    archetype 1 av 4294967295 light LIGH WB_DestructionGold_Light_Hands
+    castingArt: ARTO WB_DestructionGold_Hands2 [ApocNew\DestructionGold_Hands2.nif]
+=== Lightning Strike (Apocalypse - Magic of Skyrim.esp 002878)
+  cost 361 casting 1 delivery 4 charge 0.50 range 125
+  effect WB_Des_Shock4_Effect_LightningStrike (Apocalypse - Magic of Skyrim.esp) mag 60 area 0 dur 0
+    archetype 5 av 24 light LIGH MagicLightShockHand
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+  effect WB_Des_PerkDisintegrateFFTargetLocation_LightningStrike (Apocalypse - Magic of Skyrim.esp) mag 200 area 0 dur 1
+    archetype 0 av 24 light LIGH MagicLightShockHand
+    projectile: PROJ WB_DestructionShock_Projectile_LightningStrike [ApocNew\DestructionShock_Hazard_LightningStrikeIncoming.nif]
+    castingArt: ARTO ShockHandEffects [Magic\ShockHandEffects.nif]
+    dualArt: 03100BAA?
+=== Cinder Storm (MysticismMagic.esp 4B065B)
+  cost 658 casting 1 delivery 2 charge 1.00 range 0
+  effect MAG_AshFormFFAimedArea100 (MysticismMagic.esp) mag 0 area 30 dur 30
+    archetype 21 av 53 light LIGH MagicLightFireInHand
+    projectile: PROJ DLC2AshspawnProjectile01 [DLC02\Effects\DLC2AshSpawnProjectile01.nif]
+    explosion: EXPL DLC2ExplosionAshSpawn [DLC02\Effects\DLC2AshSpawnExp01.nif]
+    castingArt: ARTO DLC2Ashspawn01HandEffects [DLC02\Effects\DLC2AshSpawnHandEffects.nif]
+    hitShader: EFSH DLC2AshShellFXS
