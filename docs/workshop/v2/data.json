@@ -4135,10 +4135,126 @@
    "look": "It disappears from the list and from Documents\\My Games\\Skyrim Special Edition\\Saves.",
    "note": "",
    "since": "4634615"
+  },
+  {
+   "id": "fx_stagger",
+   "sys": "combat",
+   "t": "Heavy blows stagger the dead",
+   "st": "built",
+   "what": "Your pick (Dec 6, \"every hit lands\"): a heavy blow of any blade staggers the one struck (Skyrim's own stagger); light blows keep the dead's own flinch so they can't be stun-locked.",
+   "how": "Heavy attacks on the dead with any blade.",
+   "look": "Each heavy staggers its target.",
+   "note": "",
+   "since": "f745781"
+  },
+  {
+   "id": "fx_relichits",
+   "sys": "relics",
+   "t": "Every relic's light hit shows",
+   "st": "built",
+   "what": "Found in the gallery (Dec 6): Windcutter's, the Sacrifice Knife's and the Grief Blade's light hits showed nothing; each now lands its element's impact. Holy, arcane and shadowfire impacts have their own burst again.",
+   "how": "Light hits with each relic.",
+   "look": "A visible hit of its element every time.",
+   "note": "",
+   "since": "f745781"
+  },
+  {
+   "id": "fx_whiteout",
+   "sys": "combat",
+   "t": "No more white screens from frost",
+   "st": "built",
+   "what": "Found in the gallery (Dec 6): the Glacier Greatsword's and the Frostmourn Rapier's heavies filled the screen with white. No more than four of Skyrim's blasts start in any 0.15 s, and frost and the great light are held smaller.",
+   "how": "Heavy with the Glacier Greatsword among many frozen dead; the Frostmourn's heavy.",
+   "look": "Frost you can see through, never a white screen.",
+   "note": "",
+   "since": "f745781"
+  },
+  {
+   "id": "st_soak2",
+   "sys": "stability",
+   "t": "The soak test at night 12",
+   "st": "passed",
+   "what": "Dec 6: nights 2, 3 and 12 played through with fast kills (54 of the dead at once at night 12) - no crash.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "f745781"
+  },
+  {
+   "id": "sp_ours",
+   "sys": "spells",
+   "t": "Our own spells, every one",
+   "st": "idea",
+   "what": "Your pick (Dec 6, \"Everything ours\"): every spell rebuilt as our own from Skyrim's textures and models and our element kit - the 34 combat spells (Destruction and the touch spells) first, then the 40 summons (their creatures Skyrim's, their casting and arrival ours) - so no spell mod is needed and every spell matches the weapons.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
   }
  ],
- "decisions": [],
+ "decisions": [
+  {
+   "id": "ui_skyrimmenus",
+   "sys": "hud",
+   "q": "UI consistency: your Tab box (Tween Menu Overhaul) and the inventory (SkyUI) are in their own looks, not Ember Tally like our journal, altar and map. Make them match?",
+   "opts": [
+    {
+     "id": "fonts",
+     "name": "Fonts only",
+     "about": "Skyrim's own menu font swapped for our Philosopher everywhere (one font file, every menu, nothing else changes)."
+    },
+    {
+     "id": "full",
+     "name": "Full Ember Tally",
+     "about": "The Tab box and the inventory redrawn in our look like the journal - more work, the biggest change."
+    },
+    {
+     "id": "leave",
+     "name": "Leave them",
+     "about": "They stay as they are."
+    }
+   ]
+  },
+  {
+   "id": "atonce",
+   "sys": "nights",
+   "q": "Frame rate with the night's crowd: night 12 put 54 of the dead on you at once (52 fps). Fewer at once, more waves?",
+   "opts": [
+    {
+     "id": "cap36",
+     "name": "At most 36 at once",
+     "about": "The same number each night, in more, shorter waves - steadier frame rate."
+    },
+    {
+     "id": "cap45",
+     "name": "At most 45 at once",
+     "about": "A middle way."
+    },
+    {
+     "id": "keep",
+     "name": "Keep it as it is",
+     "about": "The full crowd; DLSS Frame Generation carries it."
+    }
+   ]
+  }
+ ],
  "decided": [
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Make our own spells from Skyrim's textures and ours instead of the spell mods?",
+   "pick": "Everything ours - every spell, summons too",
+   "where": "chat",
+   "done": "Planned: the 34 combat spells first, then the summons; see \"Our own spells\" in Systems."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "start",
+   "q": "For 120+ fps: what should change?",
+   "pick": "DLSS + Frame Generation, and lighter settings now",
+   "where": "chat",
+   "done": "Lighter settings made (shadows, grass, Screen Space GI, volumetric light): 77 to 91-94 fps at the same spot. DLSS waits on the Community Shaders Upscaling add-on (your steps)."
+  },
   {
    "when": "2026-12-06",
    "sys": "start",
@@ -5573,18 +5689,17 @@
   }
  ],
  "latest": {
-  "build": "4634615",
-  "when": "Dec 6, evening",
-  "title": "The quality pass begun: damage, element looks, sound, the scythe's fire",
+  "build": "f745781",
+  "when": "Dec 6, night",
+  "title": "The gallery, hits that land, frame rate",
   "changes": [
-   "Saves: yours cleared (moved to _to_delete); our Load menu's delete now really deletes.",
-   "Felldir silent at dark altars again.",
-   "One damage scale: weapons, spells, flasks and Tablet weapons - two light hits or casts, one heavy, on the night a tier opens.",
-   "Skyrim's own impact of each element on every move, relic hit, nova and flask; the glossy ball gone; each move keeps its own shape.",
-   "Every hit heard: a quiet sound of its element where there was none.",
-   "The scythe's fireball and pillars no longer burn the screen white.",
-   "A dragon flown off no longer holds a night open forever.",
-   "A crash on loading a save fixed (our HUD waits for the loading screen to go)."
+   "Your steps for when you get home, at the top of this page.",
+   "The Gallery at the bottom: every class move, relic and Tablet weapon photographed in the game - keep or redo each.",
+   "Every relic's light hit shows; holy, arcane and shadowfire impacts have their burst again.",
+   "No white screens: at most four of Skyrim's blasts at once, frost and the great light smaller.",
+   "Heavy blows stagger the dead.",
+   "Frame rate: lighter shadows, grass, Screen Space GI and volumetric light - 77 to 91-94 fps at the same spot; DLSS + Frame Generation next (your step 1).",
+   "Soak test at night 12 with 54 of the dead at once: no crash."
   ]
  },
  "waiting": [
@@ -5597,6 +5712,21 @@
   }
  ],
  "builds": [
+  {
+   "sha": "f745781e",
+   "when": "2026-12-06 20:05",
+   "what": "From the gallery: no more than four of Skyrim's blasts start in any 0.15 s and frost and the great light are held smaller (the frost heavies burned the screen white); holy, arcane and shadowfire impacts get their own element burst (they had faded to a flash); every relic's light hit lands its element's impact (Windcutter, the Sacrifice Knife and the Grief Blade showed nothing)."
+  },
+  {
+   "sha": "f1f757bc",
+   "when": "2026-12-06 19:36",
+   "what": "Every hit lands: a heavy blow of any blade staggers the one struck (Skyrim's own stagger; light blows keep the dead's own flinch - no stun-lock)."
+  },
+  {
+   "sha": "2ce411ab",
+   "when": "2026-12-06 19:35",
+   "what": "Dev: strike <form> [heavy] - a weapon's hit on the nearest of the dead (the gallery). Workshop: your steps for when you get home, on the To-Do tab, each ticked off as you go."
+  },
   {
    "sha": "4634615f",
    "when": "2026-12-06 18:47",
@@ -40369,8 +40499,373 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "4634615",
+ "checked": "f745781",
+ "steps": [
+  {
+   "id": "dec6_upscaling",
+   "what": "Download the Community Shaders \"Upscaling\" add-on (for DLSS and Frame Generation)",
+   "how": "On Nexus open Community Shaders (mod 86492) and look under its Files (or its Requirements / optional features) for \"Upscaling\" made for version 1.8.4 - your installed version. Download it with \"Manual download\" into your Downloads folder and tell me; I install it and switch on DLSS Quality + DLSS Frame Generation. (Your Community Shaders log says the Upscaling feature is off because its files are missing.)"
+  },
+  {
+   "id": "dec6_fps",
+   "what": "Check the frame rate with the lighter settings I made",
+   "how": "Shadows 2048 and 5000 far, grass to 5000, Screen Space GI at lower quality, volumetric light quality 1 - measured 77 to 91-94 fps at the same spot. If anything looks worse than you want, tell me which; the old files are in D:\\un_tmp\\_backup_fps_dec6. Then answer the two choices below (Tab/inventory look, how many dead at once)."
+  },
+  {
+   "id": "dec6_newgame",
+   "what": "Start a new game",
+   "how": "Your saves are cleared (moved to My Games\\Skyrim Special Edition\\_to_delete\\saves-2026-12-06). New game - character, your Helgen companion, Survival on or off."
+  },
+  {
+   "id": "dec6_firsthour",
+   "what": "Play the first hour: new game to the first freed city",
+   "how": "Your item 3. Note anything confusing, slow or broken in a test's note box or tell me."
+  },
+  {
+   "id": "dec6_later",
+   "what": "The four checks you saved for later",
+   "how": "Wrists after a death and reload (third person); the cursor on the Tab menu's entries; the scythe's blade fire at base tier; the flask grips in first and third person."
+  },
+  {
+   "id": "dec6_tests",
+   "what": "Go through \"Test by category\" below",
+   "how": "Mark each pass or fail with a note - the newest: one damage scale, the element impacts, every hit heard, the scythe's fire, the crash on load."
+  },
+  {
+   "id": "dec6_gallery",
+   "what": "Mark the gallery: keep or redo",
+   "how": "The Gallery at the bottom of this page: every class move, relic hit and heavy, and Tablet weapon heavy, photographed in the game tonight. Keep or Redo each, with a note."
+  }
+ ],
+ "gallery": [
+  {
+   "id": "gc0light",
+   "img": "gallery/gc0light.jpg",
+   "group": "Class weapons (Tier III)",
+   "title": "Summoner - Radiant Quarterstaff: light",
+   "note": ""
+  },
+  {
+   "id": "gc0heavy",
+   "img": "gallery/gc0heavy.jpg",
+   "group": "Class weapons (Tier III)",
+   "title": "Summoner - Radiant Quarterstaff: heavy",
+   "note": ""
+  },
+  {
+   "id": "gc1light",
+   "img": "gallery/gc1light.jpg",
+   "group": "Class weapons (Tier III)",
+   "title": "Battle-mage - Carian Wand: light",
+   "note": ""
+  },
+  {
+   "id": "gc1heavy",
+   "img": "gallery/gc1heavy.jpg",
+   "group": "Class weapons (Tier III)",
+   "title": "Battle-mage - Carian Wand: heavy",
+   "note": ""
+  },
+  {
+   "id": "gc2light",
+   "img": "gallery/gc2light.jpg",
+   "group": "Class weapons (Tier III)",
+   "title": "Alchemist - Shadowflame Scythe: light",
+   "note": ""
+  },
+  {
+   "id": "gc2heavy",
+   "img": "gallery/gc2heavy.jpg",
+   "group": "Class weapons (Tier III)",
+   "title": "Alchemist - Shadowflame Scythe: heavy",
+   "note": ""
+  },
+  {
+   "id": "gc3light",
+   "img": "gallery/gc3light.jpg",
+   "group": "Class weapons (Tier III)",
+   "title": "Spellsword - Spellbound Rapier: light",
+   "note": ""
+  },
+  {
+   "id": "gc3heavy",
+   "img": "gallery/gc3heavy.jpg",
+   "group": "Class weapons (Tier III)",
+   "title": "Spellsword - Spellbound Rapier: heavy",
+   "note": ""
+  },
+  {
+   "id": "gr0_0",
+   "img": "gallery/gr0_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Jailor's Keyhammer (Vahlok): light hit",
+   "note": ""
+  },
+  {
+   "id": "gr0_1",
+   "img": "gallery/gr0_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Jailor's Keyhammer (Vahlok): heavy",
+   "note": ""
+  },
+  {
+   "id": "gr1_0",
+   "img": "gallery/gr1_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Mistblade (Nahkriin): light hit",
+   "note": ""
+  },
+  {
+   "id": "gr1_1",
+   "img": "gallery/gr1_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Mistblade (Nahkriin): heavy",
+   "note": ""
+  },
+  {
+   "id": "gr2_0",
+   "img": "gallery/gr2_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Windcutter (Volsung): light hit",
+   "note": "light hit fixed in the next build (showed nothing)"
+  },
+  {
+   "id": "gr2_1",
+   "img": "gallery/gr2_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Windcutter (Volsung): heavy",
+   "note": ""
+  },
+  {
+   "id": "gr3_0",
+   "img": "gallery/gr3_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Glacier Greatsword (Zahkriisos): light hit",
+   "note": ""
+  },
+  {
+   "id": "gr3_1",
+   "img": "gallery/gr3_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Glacier Greatsword (Zahkriisos): heavy",
+   "note": "heavy: the white screen fixed in the next build"
+  },
+  {
+   "id": "gr4_0",
+   "img": "gallery/gr4_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Storm Blade (Otar): light hit",
+   "note": ""
+  },
+  {
+   "id": "gr4_1",
+   "img": "gallery/gr4_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Storm Blade (Otar): heavy",
+   "note": ""
+  },
+  {
+   "id": "gr5_0",
+   "img": "gallery/gr5_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Sacrifice Knife (Rahgot): light hit",
+   "note": "light hit fixed in the next build"
+  },
+  {
+   "id": "gr5_1",
+   "img": "gallery/gr5_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Sacrifice Knife (Rahgot): heavy",
+   "note": ""
+  },
+  {
+   "id": "gr6_0",
+   "img": "gallery/gr6_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Grief Blade (Krosis): light hit",
+   "note": "light hit fixed in the next build"
+  },
+  {
+   "id": "gr6_1",
+   "img": "gallery/gr6_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Grief Blade (Krosis): heavy",
+   "note": ""
+  },
+  {
+   "id": "gr7_0",
+   "img": "gallery/gr7_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Sealbreaker (Hevnoraak): light hit",
+   "note": ""
+  },
+  {
+   "id": "gr7_1",
+   "img": "gallery/gr7_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Sealbreaker (Hevnoraak): heavy",
+   "note": ""
+  },
+  {
+   "id": "gr8_0",
+   "img": "gallery/gr8_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Nightcaller's Scythe (Vokun): light hit",
+   "note": ""
+  },
+  {
+   "id": "gr8_1",
+   "img": "gallery/gr8_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Nightcaller's Scythe (Vokun): heavy",
+   "note": ""
+  },
+  {
+   "id": "gr9_0",
+   "img": "gallery/gr9_0.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Arcane Maul (Morokei): light hit",
+   "note": ""
+  },
+  {
+   "id": "gr9_1",
+   "img": "gallery/gr9_1.jpg",
+   "group": "Dragon Priest relics",
+   "title": "Arcane Maul (Morokei): heavy",
+   "note": ""
+  },
+  {
+   "id": "gt40B",
+   "img": "gallery/gt40B.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Voice of the Mountain",
+   "note": ""
+  },
+  {
+   "id": "gt40C",
+   "img": "gallery/gt40C.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Soulrender",
+   "note": ""
+  },
+  {
+   "id": "gt40D",
+   "img": "gallery/gt40D.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Chaurus Fang",
+   "note": ""
+  },
+  {
+   "id": "gt40E",
+   "img": "gallery/gt40E.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Mace of the Bound",
+   "note": ""
+  },
+  {
+   "id": "gt40F",
+   "img": "gallery/gt40F.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Giant's Toe Club",
+   "note": ""
+  },
+  {
+   "id": "gt410",
+   "img": "gallery/gt410.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Spriggan's Heartroot",
+   "note": ""
+  },
+  {
+   "id": "gt411",
+   "img": "gallery/gt411.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Sweetroll of the Damned",
+   "note": ""
+  },
+  {
+   "id": "gt412",
+   "img": "gallery/gt412.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Lil' Atronach",
+   "note": ""
+  },
+  {
+   "id": "gt413",
+   "img": "gallery/gt413.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Frostbite Egg Sac",
+   "note": ""
+  },
+  {
+   "id": "gtEBE",
+   "img": "gallery/gtEBE.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Gravebell Mace",
+   "note": ""
+  },
+  {
+   "id": "gtEC2",
+   "img": "gallery/gtEC2.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Rimewick Quarterstaff",
+   "note": ""
+  },
+  {
+   "id": "gtEC4",
+   "img": "gallery/gtEC4.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Eclipse Edge",
+   "note": ""
+  },
+  {
+   "id": "gtEC5",
+   "img": "gallery/gtEC5.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "The Wandering Star",
+   "note": ""
+  },
+  {
+   "id": "gtEE5",
+   "img": "gallery/gtEE5.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Stormtalons",
+   "note": ""
+  },
+  {
+   "id": "gtEE7",
+   "img": "gallery/gtEE7.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Wyrmspine Pike",
+   "note": ""
+  },
+  {
+   "id": "gtEE8",
+   "img": "gallery/gtEE8.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Cinderclaws",
+   "note": ""
+  },
+  {
+   "id": "gtEE9",
+   "img": "gallery/gtEE9.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Frostmourn Rapier",
+   "note": "white screen fixed in the next build"
+  },
+  {
+   "id": "gtEF0",
+   "img": "gallery/gtEF0.jpg",
+   "group": "Tablet weapons (heavy)",
+   "title": "Silver Reaping Scythe",
+   "note": ""
+  }
+ ],
  "shaOrder": {
+  "f745781": 1796605558,
+  "f1f757b": 1796603763,
+  "2ce411a": 1796603734,
+  "e3b4d11": 1796602403,
   "f8a587a": 1796602391,
   "4634615": 1796600856,
   "181ac3c": 1796599172,

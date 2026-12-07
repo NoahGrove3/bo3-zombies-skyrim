@@ -3096,13 +3096,52 @@ LATEST = dict(build=NB56, when='Dec 6, evening', title='The quality pass begun: 
 SYSTEMS_CHECKED = NB56
 
 
+# ---- Dec 6, night: your answers (gallery, hit reactions, UI, soak; fps; our own spells) and what came of them
+NB57 = 'f745781'
+DECIDED[:0] = [
+    dict(when='2026-12-06', sys='spells', q='Make our own spells from Skyrim\'s textures and ours instead of the spell mods?', pick='Everything ours - every spell, summons too', where='chat', done='Planned: the 34 combat spells first, then the summons; see "Our own spells" in Systems.'),
+    dict(when='2026-12-06', sys='start', q='For 120+ fps: what should change?', pick='DLSS + Frame Generation, and lighter settings now', where='chat', done='Lighter settings made (shadows, grass, Screen Space GI, volumetric light): 77 to 91-94 fps at the same spot. DLSS waits on the Community Shaders Upscaling add-on (your steps).'),
+]
+DECISIONS += [
+    dict(id='ui_skyrimmenus', sys='hud', q='UI consistency: your Tab box (Tween Menu Overhaul) and the inventory (SkyUI) are in their own looks, not Ember Tally like our journal, altar and map. Make them match?',
+         opts=[('fonts', 'Fonts only', 'Skyrim\'s own menu font swapped for our Philosopher everywhere (one font file, every menu, nothing else changes).'),
+               ('full', 'Full Ember Tally', 'The Tab box and the inventory redrawn in our look like the journal - more work, the biggest change.'),
+               ('leave', 'Leave them', 'They stay as they are.')]),
+    dict(id='atonce', sys='nights', q='Frame rate with the night\'s crowd: night 12 put 54 of the dead on you at once (52 fps). Fewer at once, more waves?',
+         opts=[('cap36', 'At most 36 at once', 'The same number each night, in more, shorter waves - steadier frame rate.'),
+               ('cap45', 'At most 45 at once', 'A middle way.'),
+               ('keep', 'Keep it as it is', 'The full crowd; DLSS Frame Generation carries it.')]),
+]
+F('fx_stagger', 'combat', 'Heavy blows stagger the dead', 'ready', 'Your pick (Dec 6, "every hit lands"): a heavy blow of any blade staggers the one struck (Skyrim\'s own stagger); light blows keep the dead\'s own flinch so they can\'t be stun-locked.',
+  how='Heavy attacks on the dead with any blade.', look='Each heavy staggers its target.', since=NB57)
+F('fx_relichits', 'relics', 'Every relic\'s light hit shows', 'ready', 'Found in the gallery (Dec 6): Windcutter\'s, the Sacrifice Knife\'s and the Grief Blade\'s light hits showed nothing; each now lands its element\'s impact. Holy, arcane and shadowfire impacts have their own burst again.',
+  how='Light hits with each relic.', look='A visible hit of its element every time.', since=NB57)
+F('fx_whiteout', 'combat', 'No more white screens from frost', 'ready', 'Found in the gallery (Dec 6): the Glacier Greatsword\'s and the Frostmourn Rapier\'s heavies filled the screen with white. No more than four of Skyrim\'s blasts start in any 0.15 s, and frost and the great light are held smaller.',
+  how='Heavy with the Glacier Greatsword among many frozen dead; the Frostmourn\'s heavy.', look='Frost you can see through, never a white screen.', since=NB57)
+F('st_soak2', 'stability', 'The soak test at night 12', 'passed', 'Dec 6: nights 2, 3 and 12 played through with fast kills (54 of the dead at once at night 12) - no crash.', since=NB57)
+F('sp_ours', 'spells', 'Our own spells, every one', 'idea', 'Your pick (Dec 6, "Everything ours"): every spell rebuilt as our own from Skyrim\'s textures and models and our element kit - the 34 combat spells (Destruction and the touch spells) first, then the 40 summons (their creatures Skyrim\'s, their casting and arrival ours) - so no spell mod is needed and every spell matches the weapons.')
+#PENDING# INSTALLED = {'sha': NB57, 'date': '2026-12-06', 'label': 'The gallery\'s fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate',
+#PENDING#              'extra': 'The DLL and .asi from f745781. Graphics: Community Shaders\' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6).'}
+#PENDING# INSTALLS[NB57] = '2026-12-06'
+LATEST = dict(build=NB57, when='Dec 6, night', title='The gallery, hits that land, frame rate', changes=[
+    'Your steps for when you get home, at the top of this page.',
+    'The Gallery at the bottom: every class move, relic and Tablet weapon photographed in the game - keep or redo each.',
+    'Every relic\'s light hit shows; holy, arcane and shadowfire impacts have their burst again.',
+    'No white screens: at most four of Skyrim\'s blasts at once, frost and the great light smaller.',
+    'Heavy blows stagger the dead.',
+    'Frame rate: lighter shadows, grass, Screen Space GI and volumetric light - 77 to 91-94 fps at the same spot; DLSS + Frame Generation next (your step 1).',
+    'Soak test at night 12 with 54 of the dead at once: no crash.',
+])
+SYSTEMS_CHECKED = NB57
+
+
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's
 # checklist, in order (each tick saved in the workshop)
 STEPS = [
     dict(id='dec6_upscaling', what='Download the Community Shaders "Upscaling" add-on (for DLSS and Frame Generation)',
          how='On Nexus open Community Shaders (mod 86492) and look under its Files (or its Requirements / optional features) for "Upscaling" made for version 1.8.4 - your installed version. Download it with "Manual download" into your Downloads folder and tell me; I install it and switch on DLSS Quality + DLSS Frame Generation. (Your Community Shaders log says the Upscaling feature is off because its files are missing.)'),
     dict(id='dec6_fps', what='Check the frame rate with the lighter settings I made',
-         how='Shadows 2048 and 5000 far, grass to 5000, Screen Space GI at lower quality, volumetric light quality 1. If anything looks worse than you want, tell me which; the old files are in D:\\un_tmp\\_backup_fps_dec6.'),
+         how='Shadows 2048 and 5000 far, grass to 5000, Screen Space GI at lower quality, volumetric light quality 1 - measured 77 to 91-94 fps at the same spot. If anything looks worse than you want, tell me which; the old files are in D:\\un_tmp\\_backup_fps_dec6. Then answer the two choices below (Tab/inventory look, how many dead at once).'),
     dict(id='dec6_newgame', what='Start a new game',
          how='Your saves are cleared (moved to My Games\\Skyrim Special Edition\\_to_delete\\saves-2026-12-06). New game - character, your Helgen companion, Survival on or off.'),
     dict(id='dec6_firsthour', what='Play the first hour: new game to the first freed city',
@@ -3112,7 +3151,7 @@ STEPS = [
     dict(id='dec6_tests', what='Go through "Test by category" below',
          how='Mark each pass or fail with a note - the newest: one damage scale, the element impacts, every hit heard, the scythe\'s fire, the crash on load.'),
     dict(id='dec6_gallery', what='Mark the gallery: keep or redo',
-         how='Weapons > Gallery - every relic, Tablet weapon, flask and class move as it is in the game.'),
+         how='The Gallery at the bottom of this page: every class move, relic hit and heavy, and Tablet weapon heavy, photographed in the game tonight. Keep or Redo each, with a note.'),
 ]
 
 
@@ -3148,6 +3187,7 @@ def main():
     data['lineup']['answer'] = KNOCK_ANSWER
     data['checked'] = SYSTEMS_CHECKED
     data['steps'] = STEPS
+    data['gallery'] = json.loads((HERE / 'gallery.json').read_text())   # (Dec 6: every weapon's hit as it is in the game - keep or redo)
     # (Dec 5: marks made on an earlier build carry over while the feature hasn't changed since - app.js markOf) each commit's time
     _log = subprocess.run(['git', 'log', '--since=2026-10-01', '--format=%H %ct'], cwd=ROOT, capture_output=True, text=True).stdout.split()
     data['shaOrder'] = {_log[k][:7]: int(_log[k + 1]) for k in range(0, len(_log), 2)}

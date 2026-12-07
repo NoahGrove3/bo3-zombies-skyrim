@@ -1,0 +1,324 @@
+[
+ {
+  "id": "gc0light",
+  "img": "gallery/gc0light.jpg",
+  "group": "Class weapons (Tier III)",
+  "title": "Summoner - Radiant Quarterstaff: light",
+  "note": ""
+ },
+ {
+  "id": "gc0heavy",
+  "img": "gallery/gc0heavy.jpg",
+  "group": "Class weapons (Tier III)",
+  "title": "Summoner - Radiant Quarterstaff: heavy",
+  "note": ""
+ },
+ {
+  "id": "gc1light",
+  "img": "gallery/gc1light.jpg",
+  "group": "Class weapons (Tier III)",
+  "title": "Battle-mage - Carian Wand: light",
+  "note": ""
+ },
+ {
+  "id": "gc1heavy",
+  "img": "gallery/gc1heavy.jpg",
+  "group": "Class weapons (Tier III)",
+  "title": "Battle-mage - Carian Wand: heavy",
+  "note": ""
+ },
+ {
+  "id": "gc2light",
+  "img": "gallery/gc2light.jpg",
+  "group": "Class weapons (Tier III)",
+  "title": "Alchemist - Shadowflame Scythe: light",
+  "note": ""
+ },
+ {
+  "id": "gc2heavy",
+  "img": "gallery/gc2heavy.jpg",
+  "group": "Class weapons (Tier III)",
+  "title": "Alchemist - Shadowflame Scythe: heavy",
+  "note": ""
+ },
+ {
+  "id": "gc3light",
+  "img": "gallery/gc3light.jpg",
+  "group": "Class weapons (Tier III)",
+  "title": "Spellsword - Spellbound Rapier: light",
+  "note": ""
+ },
+ {
+  "id": "gc3heavy",
+  "img": "gallery/gc3heavy.jpg",
+  "group": "Class weapons (Tier III)",
+  "title": "Spellsword - Spellbound Rapier: heavy",
+  "note": ""
+ },
+ {
+  "id": "gr0_0",
+  "img": "gallery/gr0_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Jailor's Keyhammer (Vahlok): light hit",
+  "note": ""
+ },
+ {
+  "id": "gr0_1",
+  "img": "gallery/gr0_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Jailor's Keyhammer (Vahlok): heavy",
+  "note": ""
+ },
+ {
+  "id": "gr1_0",
+  "img": "gallery/gr1_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Mistblade (Nahkriin): light hit",
+  "note": ""
+ },
+ {
+  "id": "gr1_1",
+  "img": "gallery/gr1_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Mistblade (Nahkriin): heavy",
+  "note": ""
+ },
+ {
+  "id": "gr2_0",
+  "img": "gallery/gr2_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Windcutter (Volsung): light hit",
+  "note": "light hit fixed in the next build (showed nothing)"
+ },
+ {
+  "id": "gr2_1",
+  "img": "gallery/gr2_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Windcutter (Volsung): heavy",
+  "note": ""
+ },
+ {
+  "id": "gr3_0",
+  "img": "gallery/gr3_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Glacier Greatsword (Zahkriisos): light hit",
+  "note": ""
+ },
+ {
+  "id": "gr3_1",
+  "img": "gallery/gr3_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Glacier Greatsword (Zahkriisos): heavy",
+  "note": "heavy: the white screen fixed in the next build"
+ },
+ {
+  "id": "gr4_0",
+  "img": "gallery/gr4_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Storm Blade (Otar): light hit",
+  "note": ""
+ },
+ {
+  "id": "gr4_1",
+  "img": "gallery/gr4_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Storm Blade (Otar): heavy",
+  "note": ""
+ },
+ {
+  "id": "gr5_0",
+  "img": "gallery/gr5_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Sacrifice Knife (Rahgot): light hit",
+  "note": "light hit fixed in the next build"
+ },
+ {
+  "id": "gr5_1",
+  "img": "gallery/gr5_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Sacrifice Knife (Rahgot): heavy",
+  "note": ""
+ },
+ {
+  "id": "gr6_0",
+  "img": "gallery/gr6_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Grief Blade (Krosis): light hit",
+  "note": "light hit fixed in the next build"
+ },
+ {
+  "id": "gr6_1",
+  "img": "gallery/gr6_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Grief Blade (Krosis): heavy",
+  "note": ""
+ },
+ {
+  "id": "gr7_0",
+  "img": "gallery/gr7_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Sealbreaker (Hevnoraak): light hit",
+  "note": ""
+ },
+ {
+  "id": "gr7_1",
+  "img": "gallery/gr7_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Sealbreaker (Hevnoraak): heavy",
+  "note": ""
+ },
+ {
+  "id": "gr8_0",
+  "img": "gallery/gr8_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Nightcaller's Scythe (Vokun): light hit",
+  "note": ""
+ },
+ {
+  "id": "gr8_1",
+  "img": "gallery/gr8_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Nightcaller's Scythe (Vokun): heavy",
+  "note": ""
+ },
+ {
+  "id": "gr9_0",
+  "img": "gallery/gr9_0.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Arcane Maul (Morokei): light hit",
+  "note": ""
+ },
+ {
+  "id": "gr9_1",
+  "img": "gallery/gr9_1.jpg",
+  "group": "Dragon Priest relics",
+  "title": "Arcane Maul (Morokei): heavy",
+  "note": ""
+ },
+ {
+  "id": "gt40B",
+  "img": "gallery/gt40B.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Voice of the Mountain",
+  "note": ""
+ },
+ {
+  "id": "gt40C",
+  "img": "gallery/gt40C.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Soulrender",
+  "note": ""
+ },
+ {
+  "id": "gt40D",
+  "img": "gallery/gt40D.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Chaurus Fang",
+  "note": ""
+ },
+ {
+  "id": "gt40E",
+  "img": "gallery/gt40E.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Mace of the Bound",
+  "note": ""
+ },
+ {
+  "id": "gt40F",
+  "img": "gallery/gt40F.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Giant's Toe Club",
+  "note": ""
+ },
+ {
+  "id": "gt410",
+  "img": "gallery/gt410.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Spriggan's Heartroot",
+  "note": ""
+ },
+ {
+  "id": "gt411",
+  "img": "gallery/gt411.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Sweetroll of the Damned",
+  "note": ""
+ },
+ {
+  "id": "gt412",
+  "img": "gallery/gt412.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Lil' Atronach",
+  "note": ""
+ },
+ {
+  "id": "gt413",
+  "img": "gallery/gt413.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Frostbite Egg Sac",
+  "note": ""
+ },
+ {
+  "id": "gtEBE",
+  "img": "gallery/gtEBE.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Gravebell Mace",
+  "note": ""
+ },
+ {
+  "id": "gtEC2",
+  "img": "gallery/gtEC2.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Rimewick Quarterstaff",
+  "note": ""
+ },
+ {
+  "id": "gtEC4",
+  "img": "gallery/gtEC4.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Eclipse Edge",
+  "note": ""
+ },
+ {
+  "id": "gtEC5",
+  "img": "gallery/gtEC5.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "The Wandering Star",
+  "note": ""
+ },
+ {
+  "id": "gtEE5",
+  "img": "gallery/gtEE5.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Stormtalons",
+  "note": ""
+ },
+ {
+  "id": "gtEE7",
+  "img": "gallery/gtEE7.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Wyrmspine Pike",
+  "note": ""
+ },
+ {
+  "id": "gtEE8",
+  "img": "gallery/gtEE8.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Cinderclaws",
+  "note": ""
+ },
+ {
+  "id": "gtEE9",
+  "img": "gallery/gtEE9.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Frostmourn Rapier",
+  "note": "white screen fixed in the next build"
+ },
+ {
+  "id": "gtEF0",
+  "img": "gallery/gtEF0.jpg",
+  "group": "Tablet weapons (heavy)",
+  "title": "Silver Reaping Scythe",
+  "note": ""
+ }
+]

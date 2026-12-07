@@ -139,7 +139,8 @@ function drawNow() {
 ${(D.steps || []).length ? `<h3 class="sub">When you get home - your steps</h3><p class="hint">In order. Tick each as you do it (saved here).</p><div class="flist" id="steps">${D.steps.map((st, i) => `<label class="frow step" data-step="${esc(st.id)}" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" style="margin-top:4px;width:18px;height:18px"><div><div class="ttl"><b>${i + 1}. ${esc(st.what)}</b></div>${st.how ? `<p>${esc(st.how)}</p>` : ''}</div></label>`).join('')}</div>` : ''}
 <h3 class="sub">Choices waiting for you</h3><p class="hint">Every choice open, wherever it is in the doc. Answer here or on its tab; at the next build it moves to History &gt; Decisions you've made.</p><div id="decs"></div><div id="waiting"></div>
 <h3 class="sub">Test by category</h3><div id="cats"></div>
-<h3 class="sub">Back to fix</h3><div id="fails"></div>`;
+<h3 class="sub">Back to fix</h3><div id="fails"></div>
+${(D.gallery || []).length ? `<h3 class="sub">Gallery - every hit as it is in the game</h3><p class="hint">Photographed in the game (Dec 6, night 13). Keep or Redo each; a note says what to change.</p><div id="gallery">${[...new Set(D.gallery.map(g => g.group))].map(gr => `<h4 style="margin:18px 0 8px">${esc(gr)}</h4><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">${D.gallery.filter(g => g.group === gr).map(g => `<div class="cat gal" data-gal="${esc(g.id)}" style="padding:8px"><img src="${esc(g.img)}" alt="${esc(g.title)}" loading="lazy" style="width:100%;border-radius:6px;display:block"><div style="margin:6px 0 4px"><b>${esc(g.title)}</b>${g.note ? `<div class="muted" style="font-size:12px">${esc(g.note)}</div>` : ''}</div><div class="marks"><button class="btn neutral" data-gk="keep" aria-pressed="false">Keep</button><button class="btn neutral" data-gk="redo" aria-pressed="false">Redo</button></div><textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(g.title)}"></textarea><span class="saved"></span></div>`).join('')}</div>`).join('')}</div>` : ''}`;
   // the categories with something to test
   const cats = D.systems.filter(s => readyIn(s.id).length);
   $('#cats').innerHTML = cats.map(s => `<details class="cat" data-sys="${s.id}"><summary><h4>${esc(s.name)}</h4><span class="prog"><span class="c"></span><i></i></span>
@@ -156,6 +157,17 @@ ${(D.steps || []).length ? `<h3 class="sub">When you get home - your steps</h3><
   // (picks waiting on other tabs: each a link there)
   $('#waiting').innerHTML = (D.waiting || []).length ? `<div class="flist">${D.waiting.map(w => `<a class="frow wlink" href="#${esc(w.tab)}" data-go="${esc(w.tab)}" data-sub="${esc(w.sub || '')}"><div class="ttl"><b>${esc(w.what)}</b><span class="lbl">${esc(w.where)}</span></div>${w.about ? `<p>${esc(w.about)}</p>` : ''}</a>`).join('')}</div>` : '';
   if (!D.decisions.length && !(D.waiting || []).length) $('#decs').innerHTML = '<p class="empty">Nothing waiting: every choice answered.</p>';
+  // (Dec 6: the gallery - keep or redo, with a note)
+  $$('#gallery .gal').forEach(box => {
+    const id = box.dataset.gal;
+    const paint = v => $$('button[data-gk]', box).forEach(b => b.setAttribute('aria-pressed', String((v && v.pick) === b.dataset.gk)));
+    let cur = {};
+    try { cur = DB.get('gallery', id) || {}; } catch (er) {}
+    paint(cur); $('textarea', box).value = cur.note || '';
+    const save = async () => { try { await DB.set('gallery', id, cur); savedMsg($('.saved', box)); } catch (er) { savedMsg($('.saved', box), er); } };
+    box.addEventListener('click', e => { const b = e.target.closest('button[data-gk]'); if (!b) return; e.stopPropagation(); cur = { ...cur, pick: cur.pick === b.dataset.gk ? '' : b.dataset.gk }; paint(cur); save(); });
+    $('textarea', box).addEventListener('change', () => { cur = { ...cur, note: $('textarea', box).value.slice(0, 2000) }; save(); });
+  });
   // (Dec 6: his steps for when he gets home - each tick saved)
   $$('#steps .step').forEach(async row => {
     const cb = $('input', row), id = row.dataset.step;
