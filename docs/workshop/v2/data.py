@@ -3242,9 +3242,10 @@ F('cw_scytheedge', 'classes', 'The scythe burns along its blade\'s edges', 'buil
 F('cb_shadowdebuff', 'combat', 'The Shadowflame debuff: 2 s at twice the fire burn', 'building', 'Your rule (Dec 7): "the shadowflame should give enemies the shadowflame debuff which damages them for 2s and does 2x damage than the normal fire debuff". The scythe\'s hits and moves lay it: 12% of one of the night\'s dead a second (fire\'s burn is 6%) for 2 s, grown with the tier and your Arcana; caught again it\'s renewed, never stacked (was 5 s).', since='b7acb3d')
 F('gfx_dlss', 'start', 'DLSS and Frame Generation on', 'building', 'Your pick (Dec 6) and the add-on you downloaded: Community Shaders\' Upscaling 1.4.0 installed in Data\\Shaders; DLSS Quality with Frame Generation already set in its settings. Checked in the game next.')
 F('ws_rules', 'start', 'Your rules sheet', 'done', 'Your ask (Dec 7): every build rule and quality standard in one sheet that every change follows - the workshop\'s Rules tab (CLAUDE.md in the project).')
+F('st_fgcrash', 'stability', 'No crash with Frame Generation on', 'building', 'Found Dec 7 with your Upscaling add-on: the game crashed two minutes in - our HUD asked Frame Generation\'s swap chain for a size it can\'t give, once every 600 frames. That check is gone.', since='2ad9844')
 NB59 = 'e31fbd1'
 F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'ready', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', how='Play a late night (12 or more) and let them gather.', look='Never more than 45 round you; the frame rate holds (73-80 fps at night 14 in my soak).', since='301ff9a')
-SYSTEMS_CHECKED = 'b7acb3d'
+SYSTEMS_CHECKED = '2ad9844'
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's
