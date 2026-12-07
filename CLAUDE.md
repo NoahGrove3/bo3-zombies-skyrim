@@ -101,6 +101,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - Night enemies arrive in red beams of light from the sky and give no XP.
 - Art direction (Dec 1): living motion and 4K creature-level detail. A calm idle that
   flares in fights. Like BO3 Zombies.
+- **Weapon models (Dec 7): "The models you made need to look 99% identical to the
+  references I gave you."** Every small detail in the reference goes on the model, every
+  piece attached (nothing floating or clipping), sharp edges that read as one clean edge,
+  and high-detail textures (never smooth or blocky). Made from his picture with
+  Hunyuan3D-2 on his PC, then cleaned, textured and converted. Because the pictures are
+  other people's art, the released models keep the reference's look with small changes so
+  the design is ours (his pick).
 
 ## 7. Filming tools (for me)
 
