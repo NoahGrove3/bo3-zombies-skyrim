@@ -112,3 +112,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - Never use `despawn` while filming (it crashed the game on Dec 6). Never use `mainlist`
   to pick from the main menu without checking the list first (it opened the co-op party
   and a Steam invite on Dec 6).
+
+## 8. His references
+
+- Before building or remaking an effect, check his reference images and notes for it.
+  They're in Weapons & Effects > Effect references and on each Spells & Abilities card,
+  in the workshop database collection `refs`, keyed by the effect's id. Build from the
+  reference, under these rules.

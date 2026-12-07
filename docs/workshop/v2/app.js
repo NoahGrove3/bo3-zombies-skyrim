@@ -364,13 +364,13 @@ ${m && m.note ? `<p class="note">You, build ${esc(BUILD)}: ${esc(m.note)}</p>` :
 }
 
 // ================================================================ WEAPONS & EFFECTS
-let wTab = 'classes', kitEl = 'fire';
+let wTab = 'refs', kitEl = 'fire';
 let FINAL = true;   // (Noah, Nov 28: "for my finalized choices make those save those and remove the other unused choices") only his picks shown, the rest put away
 function drawWeapons() {
   const el = $('section[data-s="weapons"]');
   el.innerHTML = `<h2 class="sec">Weapons &amp; effects</h2>
 <p class="lead">The foundation for every weapon and effect. <b>Element kits</b> set how each element looks and sounds, once; each <b>class weapon</b> then gets its four tier looks on the model you picked; the <b>Tablet</b> gets its new lineup. Abilities are built per weapon from its element's kit next.</p>
-<div class="chips" id="wtabs">${[['classes', 'Class weapons'], ['wonders', 'Wonders'], ['relics', 'Dragon Priest relics'], ['spells', 'Spell models'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['wand', 'Carian Wand spells'], ['trials', 'Trials remade'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
+<div class="chips" id="wtabs">${[['refs', 'Effect references'], ['classes', 'Class weapons'], ['wonders', 'Wonders'], ['relics', 'Dragon Priest relics'], ['spells', 'Spell models'], ['armour', 'Armour looks'], ['flasks', 'Flasks'], ['kits', 'Element kits'], ['tablet', 'Tablet lineup'], ['movesets', 'Movesets'], ['light', 'Light source'], ['wand', 'Carian Wand spells'], ['trials', 'Trials remade'], ['clips', 'Test Range clips']].map(([k, n]) => `<button class="chip" data-w="${k}" aria-pressed="${k === wTab}">${n}</button>`).join('')}</div>
 <div class="finalbar"><span id="finaltxt"></span></div>
 <div id="wbody"></div>`;
   $('#wtabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; wTab = b.dataset.w; $$('#wtabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); paintWeapons(true); });
@@ -434,6 +434,8 @@ function paintWeapons(full) {
     if (full) drawKits(); else paintKits();
   } else if (wTab === 'relics') {
     if (full) drawRelics(); else paintRelics();
+  } else if (wTab === 'refs') {
+    drawRefs();
   } else if (wTab === 'spells') {
     if (full) drawSpells();
   } else if (wTab === 'light') {
@@ -1824,11 +1826,13 @@ function drawSpellsAb() {
 ${[...new Set(g.items.map(i => i.grp))].map(gr => `<h4 style="margin:16px 0 8px">${esc(gr)}</h4><div class="sabgrid two">${g.items.filter(i => i.grp === gr).map(i => `<article class="cat sab" data-sab="${esc(i.id)}">
 ${i.clip ? `<div class="sabviews">${(i.clips || [['far', i.clip]]).map(([k, u]) => `<figure><video muted loop playsinline preload="none" data-src="${esc(u)}" aria-label="${esc(i.name)} in the game, ${k === 'close' ? 'close up' : 'far view'}"></video><figcaption>${k === 'close' ? 'Close up' : 'Far view'}</figcaption></figure>`).join('')}</div>` : `<div class="sabwait" data-st="${esc(i.status)}"><span>${esc(S.status[i.status] || '')}</span></div>`}
 <div class="sabtx"><b>${esc(i.name)}</b>${i.was ? ` <span class="muted">(was ${esc(i.was)})</span>` : ''}<div class="muted" style="font-size:12px">${esc(i.sub)}</div>${i.what ? `<p style="font-size:13px;margin:4px 0 0">${esc(i.what)}</p>` : ''}${i.check ? `<p style="font-size:12px;margin:4px 0 0;color:#e8703f"><b>My check:</b> ${esc(i.check)}</p>` : ''}</div>
+<details class="refwrap"><summary>Reference images</summary>${refBox(i.id, i.name)}</details>
 ${i.clip ? `<div class="marks"><button class="btn neutral" data-sk="keep" aria-pressed="false">Keep</button><button class="btn neutral" data-sk="redo" aria-pressed="false">Redo</button></div><textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(i.name)}"></textarea><span class="saved"></span>` : ''}
 </article>`).join('')}</div>`).join('')}</section>`).join('')}</div>`;
   const paintFilter = () => { $$('#sabchips .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.sabg === sabFilter))); $$('.sabg', el).forEach(s => s.hidden = sabFilter !== 'all' && s.dataset.g !== sabFilter); };
   $('#sabchips').addEventListener('click', e => { const c = e.target.closest('[data-sabg]'); if (!c) return; sabFilter = c.dataset.sabg; paintFilter(); });
   paintFilter();
+  wireRefs(el);
   // the clips play only while on screen (and load only then)
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { const v = en.target;
     if (en.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' }) : null;
@@ -1862,6 +1866,58 @@ function drawRules() {
   flush();
   el.innerHTML = `<div class="rulesheet" style="max-width:860px">${out.join('')}</div>`;
 }
+
+// ================================================================ EFFECT REFERENCES (Noah, Dec 7: "I want to give you a reference for each weapon effect
+// style ... list all of the different effects for me to add an image as reference for you to use when making them") one box per effect -
+// his pictures and a note - shared with the same effect's card on Spells & Abilities
+function refBox(id, name) {
+  const v = DB.get('refs', id) || {};
+  return `<div class="refbox" data-ref="${esc(id)}"><div class="refimgs">${(v.media || []).map((m, k) => `<figure><img src="${esc(m.url)}" alt="Reference for ${esc(name)}: ${esc(m.name || '')}" loading="lazy"><button class="x" data-unref="${k}" aria-label="Remove this reference">&times;</button></figure>`).join('')}</div>
+<label class="btn sm refadd">Add reference image<input type="file" accept="image/*,video/*" multiple hidden></label><span class="up muted" style="font-size:12px"></span>
+<textarea rows="1" placeholder="What to take from it (optional)" aria-label="Reference note for ${esc(name)}">${esc(v.note || '')}</textarea><span class="saved"></span></div>`;
+}
+function wireRefs(root) {
+  root.addEventListener('change', async e => {
+    const box = e.target.closest('.refbox'); if (!box) return;
+    const id = box.dataset.ref, prev = DB.get('refs', id) || {};
+    if (e.target.type === 'file') {
+      const files = [...e.target.files]; e.target.value = ''; const up = $('.up', box);
+      const a = await assetsReady; if (!a) { up.textContent = 'Adding pictures works when this page is opened in Claude.'; return; }
+      const added = [];
+      for (const f of files) {
+        if (f.size > 20 * 1024 * 1024) { up.textContent = `${f.name} is over 20 MB.`; continue; }
+        up.textContent = `Adding ${f.name}...`;
+        try { const r = await a.upload(f); added.push({ id: r.id, url: r.url, name: f.name.slice(0, 120) }); up.textContent = ''; }
+        catch (er) { up.textContent = er && er.code === 'not_granted' ? 'You can view this page but not add to it.' : `${f.name} didn't upload. Try again.`; }
+      }
+      if (added.length) { await saveTo('refs', id, Object.assign({}, prev, { media: (prev.media || []).concat(added).slice(0, 12) }), $('.saved', box)); paintRefs(); }
+    } else if (e.target.tagName === 'TEXTAREA') {
+      await saveTo('refs', id, Object.assign({}, prev, { note: e.target.value.slice(0, 2000) }), $('.saved', box));
+    }
+  });
+  root.addEventListener('click', async e => {
+    const b = e.target.closest('button[data-unref]'); if (!b) return;
+    const box = b.closest('.refbox'), id = box.dataset.ref, prev = DB.get('refs', id) || {}, media = (prev.media || []).slice(), gone = media.splice(+b.dataset.unref, 1)[0];
+    await saveTo('refs', id, Object.assign({}, prev, { media }), $('.saved', box));
+    const a = await assetsReady; if (a && gone && gone.id) { try { await a.delete(gone.id); } catch (er) {} }
+    paintRefs();
+  });
+}
+function paintRefs() {
+  $$('.refbox').forEach(box => { const id = box.dataset.ref, v = DB.get('refs', id) || {};
+    const imgs = $('.refimgs', box); const name = (box.closest('[data-name]') || {}).dataset ? box.closest('[data-name]').dataset.name : '';
+    imgs.innerHTML = (v.media || []).map((m, k) => `<figure><img src="${esc(m.url)}" alt="Reference: ${esc(m.name || '')}" loading="lazy"><button class="x" data-unref="${k}" aria-label="Remove this reference">&times;</button></figure>`).join('');
+    const ta = $('textarea', box); if (ta && document.activeElement !== ta) ta.value = v.note || ''; });
+}
+function drawRefs() {
+  const box = $('#wbody'), S = D.sab; if (!S) return;
+  const groups = S.groups.filter(g => g.id !== 'spells' && g.id !== 'casting');
+  const n = groups.reduce((a, g) => a + g.items.length, 0);
+  box.innerHTML = `<p class="hint">Every weapon effect, ${n} in all: add a picture (or a short clip) of the style you want for each, and a note on what to take from it. I build each effect from your reference, under the rules on the Rules tab. The same box is on its card in Spells &amp; Abilities.</p>
+${groups.map(g => `<h3 class="sub">${esc(g.title)}</h3>${[...new Set(g.items.map(i => i.grp))].map(gr => `<h4 style="margin:14px 0 8px">${esc(gr)}</h4><div class="refgrid">${g.items.filter(i => i.grp === gr).map(i => `<article class="cat refcard" data-name="${esc(i.name)}" style="padding:10px"><b>${esc(i.name)}</b>${i.sub ? `<div class="muted" style="font-size:12px">${esc(i.sub)}</div>` : ''}${i.what ? `<p style="font-size:13px;margin:4px 0 8px">${esc(i.what)}</p>` : ''}${refBox(i.id, i.name)}</article>`).join('')}</div>`).join('')}`).join('')}`;
+  if (!box.dataset.refwired) { wireRefs(box); box.dataset.refwired = '1'; }
+}
+DB.watch('refs', paintRefs);
 const DRAW = { now: drawNow, systems: drawSystems, nights: drawNights, weapons: drawWeapons, spells: drawSpellsAb, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory, rules: drawRules };
 // (everything marked anywhere repaints what shows it)
 DB.watch('marks', () => { paintBadge(); paintNow(); paintSystems(); paintHistory(); });

@@ -624,3 +624,8 @@ section[data-s="ui"] .curgrid:has(.curcard[data-picked="true"]) .curcard[data-pi
 .sabviews figcaption{position:absolute;left:6px;top:6px;font:600 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2e6cf;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:4px}
 .sabgrid.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
 .rulesheet li{margin:4px 0}.rulesheet p{color:var(--muted)}.rulesheet code{font-size:13px;background:var(--panel2);padding:1px 4px;border-radius:4px}
+.refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.refbox{display:grid;gap:6px}.refimgs{display:flex;flex-wrap:wrap;gap:6px}.refimgs:empty{display:none}
+.refimgs figure{margin:0;position:relative;width:calc(50% - 3px);min-width:0}.refimgs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:#000}
+.refimgs .x{position:absolute;right:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:4px;cursor:pointer;width:22px;height:22px}
+.refadd{justify-self:start}.refwrap summary{cursor:pointer;font-size:13px;color:var(--muted);margin:4px 0}

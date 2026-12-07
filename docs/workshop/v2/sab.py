@@ -39,8 +39,14 @@ def build(data, names):
     slot = {'light': 'Light attack (Tier I)', 'heavy': 'Heavy attack (Tier II)', 'special': 'Special (Tier III)'}
     G = []
     G.append(dict(id='spells', title='Class spells', about='All 79 altar spells, by class and ladder. Skyrim\'s own stay as they are; the 35 from Mysticism and Apocalypse are being rebuilt as ours under the names you picked.', items=spells(names)))
-    G.append(dict(id='looks', title='Weapon looks', about='Each weapon\'s look on its blade, as you see it in your hands.', items=[
-        dict(id='wl_scythe', name='Shadowflame Scythe: its fire', grp='Alchemist', sub='Tier III', what='Fixed Dec 6: the fire rides the blade.', status='film')]))
+    looks = [dict(id='wl_scythe', name='Shadowflame Scythe', grp='Class weapons', sub='Alchemist', what='Shadowflame along the blade\'s edges, stronger each tier.', status='film')]
+    for cid, nm, w in (('summoner', 'Void Quarterstaff', 'Its look on the two heads only.'), ('destruction', 'Carian Wand', 'Its look on the wand\'s crown.'), ('spellsword', 'Spellbound Rapier', 'The element of the spell in your other hand, along the blade.')):
+        looks.append(dict(id=f'wl_{cid}', name=nm, grp='Class weapons', sub=cid.title(), what=w, status='film'))
+    looks += [dict(id=f'wl_{r["id"]}', name=r['name'], grp='Dragon Priest relics', sub=r['priest'], what='', status='film') for r in data['relics']]
+    looks += [dict(id=f'wl_{t["id"]}', name=t['name'], grp='Tablet weapons', sub=t.get('kind', ''), what='', status='film')
+              for t in data['tablet'] if not t.get('cut') and t['id'] not in ('talons', 'riverstone', 'bonereaper', 'wyrmtooth', 'bloodmoon')]
+    looks += [dict(id=f'wl_{w["id"]}', name=w['name'], grp='Wonders', sub=w.get('who', ''), what='', status='film') for w in data['wonders']]
+    G.append(dict(id='looks', title='Weapon looks', about='Each weapon\'s look on the weapon itself, in its shape, as you see it in your hands.', items=looks))
     G.append(dict(id='moves', title='Class weapon moves', about='Each class weapon\'s own Light, Heavy and Special.', items=[
         dict(id=f'mv_{c.lower()}_{k}', name=n, grp=c, sub=slot[k], what='', status='film') for c, l in moves.items() for k, n in l]))
     G.append(dict(id='relics', title='Dragon Priest relics', about='Each relic\'s light hit and heavy.', items=[

@@ -40941,14 +40941,214 @@
    {
     "id": "looks",
     "title": "Weapon looks",
-    "about": "Each weapon's look on its blade, as you see it in your hands.",
+    "about": "Each weapon's look on the weapon itself, in its shape, as you see it in your hands.",
     "items": [
      {
       "id": "wl_scythe",
-      "name": "Shadowflame Scythe: its fire",
-      "grp": "Alchemist",
-      "sub": "Tier III",
-      "what": "Fixed Dec 6: the fire rides the blade.",
+      "name": "Shadowflame Scythe",
+      "grp": "Class weapons",
+      "sub": "Alchemist",
+      "what": "Shadowflame along the blade's edges, stronger each tier.",
+      "status": "film"
+     },
+     {
+      "id": "wl_summoner",
+      "name": "Void Quarterstaff",
+      "grp": "Class weapons",
+      "sub": "Summoner",
+      "what": "Its look on the two heads only.",
+      "status": "film"
+     },
+     {
+      "id": "wl_destruction",
+      "name": "Carian Wand",
+      "grp": "Class weapons",
+      "sub": "Destruction",
+      "what": "Its look on the wand's crown.",
+      "status": "film"
+     },
+     {
+      "id": "wl_spellsword",
+      "name": "Spellbound Rapier",
+      "grp": "Class weapons",
+      "sub": "Spellsword",
+      "what": "The element of the spell in your other hand, along the blade.",
+      "status": "film"
+     },
+     {
+      "id": "wl_vahlok",
+      "name": "Jailor's Keyhammer",
+      "grp": "Dragon Priest relics",
+      "sub": "Vahlok the Jailor",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_nahkriin",
+      "name": "Mistblade",
+      "grp": "Dragon Priest relics",
+      "sub": "Nahkriin, Warden of Skuldafn",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_volsung",
+      "name": "Windcutter",
+      "grp": "Dragon Priest relics",
+      "sub": "Volsung of Volskygge",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_zahkriisos",
+      "name": "Glacier Greatsword",
+      "grp": "Dragon Priest relics",
+      "sub": "Zahkriisos the Frost-Priest",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_otar",
+      "name": "Storm Blade",
+      "grp": "Dragon Priest relics",
+      "sub": "Otar the Mad",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_rahgot",
+      "name": "Sacrifice Knife",
+      "grp": "Dragon Priest relics",
+      "sub": "Rahgot of Forelhost",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_krosis",
+      "name": "Grief Blade",
+      "grp": "Dragon Priest relics",
+      "sub": "Krosis of Shearpoint",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_hevnoraak",
+      "name": "Sealbreaker",
+      "grp": "Dragon Priest relics",
+      "sub": "Hevnoraak of Valthume",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_vokun",
+      "name": "Nightcaller's Scythe",
+      "grp": "Dragon Priest relics",
+      "sub": "Vokun of High Gate",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_morokei",
+      "name": "Arcane Maul",
+      "grp": "Dragon Priest relics",
+      "sub": "Morokei of Labyrinthian",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_gravebell",
+      "name": "Gravebell Mace",
+      "grp": "Tablet weapons",
+      "sub": "Mace - worn",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_frostmourn",
+      "name": "Frostmourn Rapier",
+      "grp": "Tablet weapons",
+      "sub": "Rapier - worn",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_silverscythe",
+      "name": "Silver Reaping Scythe",
+      "grp": "Tablet weapons",
+      "sub": "Scythe - worn",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_lanternwick",
+      "name": "Rimewick Quarterstaff",
+      "grp": "Tablet weapons",
+      "sub": "Quarterstaff - battered",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_wyrmspine",
+      "name": "Wyrmspine Pike",
+      "grp": "Tablet weapons",
+      "sub": "Pike - battered",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_eclipse",
+      "name": "Eclipse Edge",
+      "grp": "Tablet weapons",
+      "sub": "Glass pike - battered",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_wanderstar",
+      "name": "The Wandering Star",
+      "grp": "Tablet weapons",
+      "sub": "Wand - battered",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_soulcaller",
+      "name": "Soulcaller's Staff",
+      "grp": "Wonders",
+      "sub": "Summoner's wonder (The Ghost Pride)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_javelin",
+      "name": "Wyrmspine Javelin",
+      "grp": "Wonders",
+      "sub": "Destruction's wonder (The Eye of Magnus)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_mutagen",
+      "name": "Mutagen Staff",
+      "grp": "Wonders",
+      "sub": "Alchemist's wonder (The Elixir of Aetherius)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_slayer",
+      "name": "Dragon Slayer",
+      "grp": "Wonders",
+      "sub": "Spellsword's wonder (The Slayer's Oath)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "wl_bane",
+      "name": "Alduin's Bane",
+      "grp": "Wonders",
+      "sub": "The last weapon (the Hall of the Awakened)",
+      "what": "",
       "status": "film"
      }
     ]
@@ -42553,6 +42753,7 @@
   }
  ],
  "shaOrder": {
+  "d4883e4": 1796621293,
   "b7acb3d": 1796621209,
   "1c8860d": 1796619407,
   "24637e7": 1796616867,
