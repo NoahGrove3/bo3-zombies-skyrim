@@ -4225,6 +4225,17 @@
    "since": "8aaea46"
   },
   {
+   "id": "sp_castanims",
+   "sys": "spells",
+   "t": "Our own casting animations",
+   "st": "idea",
+   "what": "Your ask and picks (Dec 6): every casting animation ours, one motion per element (fire thrown, frost pushed out, shock snapped from the fingers, sun raised overhead, arcane drawn as a rune), a new motion at each ladder's rung 4; charge, release, held streams, dual cast, summon and the readied idle. Shown in the workshop first; then the four casting animation mods come out.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": ""
+  },
+  {
    "id": "nt_cap45",
    "sys": "nights",
    "t": "At most 45 of the dead at once",
@@ -4236,400 +4247,184 @@
    "since": "301ff9a"
   }
  ],
- "decisions": [
+ "decisions": [],
+ "decided": [
   {
-   "id": "spn_immolate",
+   "when": "2026-12-06",
    "sys": "spells",
-   "q": "Spell names: Immolate (Fire, rung 4 - a pillar of fire on the dead). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Alduin's Pyre",
-     "about": "the World-Eater's own fire"
-    },
-    {
-     "id": "b",
-     "name": "Ember Throne",
-     "about": "the Ember Tally's fire, at its height"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Immolate\"",
-     "about": "its name as now"
-    }
-   ]
+   "q": "Our own casting animations (your ask: better than the modded ones) - which?",
+   "pick": "All of them",
+   "where": "chat",
+   "done": "Charge, release, held streams, dual cast, summon and the readied idle - Magic Spell Casting, Dynamic Random Spell Idle, the Spellsword Moveset and Dynamic Animation Casting all replaced."
   },
   {
-   "id": "spn_throat",
+   "when": "2026-12-06",
    "sys": "spells",
-   "q": "Spell names: Throat of the World (Frost, rung 4 - a storm of ice round you). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Felldir's Winter",
-     "about": "the winter that held Alduin"
-    },
-    {
-     "id": "b",
-     "name": "The Long Frost",
-     "about": "a cold that does not end"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Throat of the World\"",
-     "about": "its name as now"
-    }
-   ]
+   "q": "Their style?",
+   "pick": "One per element",
+   "where": "chat",
+   "done": "Fire thrown, frost pushed out, shock snapped from the fingers, sun raised overhead, arcane drawn as a rune."
   },
   {
-   "id": "spn_shocknova",
+   "when": "2026-12-06",
    "sys": "spells",
-   "q": "Spell names: Shock Nova (Shock, rung 2 - a ring of lightning out from you). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Thunder Ring",
-     "about": "what it is"
-    },
-    {
-     "id": "b",
-     "name": "Storm Pulse",
-     "about": "the storm's heartbeat"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Shock Nova\"",
-     "about": "its name as now"
-    }
-   ]
+   "q": "By rung?",
+   "pick": "A new motion at rung 4",
+   "where": "chat",
+   "done": "Rungs 1-3 share each element's motion; the Legendary rung its own."
   },
   {
-   "id": "spn_finger",
+   "when": "2026-12-06",
    "sys": "spells",
-   "q": "Spell names: Finger of the Mountain (Shock, rung 3 - one great bolt from the sky). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Kyne's Spear",
-     "about": "the sky-mother's bolt"
-    },
-    {
-     "id": "b",
-     "name": "Stormcrown Lance",
-     "about": "the storm's crown, thrown"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Finger of the Mountain\"",
-     "about": "its name as now"
-    }
-   ]
+   "q": "Where you see them first?",
+   "pick": "In the workshop",
+   "where": "chat",
+   "done": "On your character in the 3D viewer with the spell's new effect, to keep or redo."
   },
   {
-   "id": "spn_lstrike",
-   "sys": "spells",
-   "q": "Spell names: Lightning Strike (Shock, rung 4 - bolts crashing down all round). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Skyfall",
-     "about": "the sky itself coming down"
-    },
-    {
-     "id": "b",
-     "name": "Kyne's Wrath",
-     "about": "the sky-mother angered"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Lightning Strike\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_solarflare",
-   "sys": "spells",
-   "q": "Spell names: Solar Flare (Sun, rung 1 - a bolt of sunlight). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Dawnshard",
-     "about": "a splinter of morning"
-    },
-    {
-     "id": "b",
-     "name": "Sunspark",
-     "about": "a spark of the sun"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Solar Flare\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_sunbeam",
-   "sys": "spells",
-   "q": "Spell names: Sunbeam (Sun, rung 2 (held) - a held beam of sunlight). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Dawn's Thread",
-     "about": "a line of morning, held"
-    },
-    {
-     "id": "b",
-     "name": "Lightwell",
-     "about": "a well of light poured out"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Sunbeam\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_forbiddensun",
-   "sys": "spells",
-   "q": "Spell names: Forbidden Sun (Sun, rung 3 - a burning sun dropped on the dead). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Black Noon",
-     "about": "a noon in the dead of night"
-    },
-    {
-     "id": "b",
-     "name": "The Sealed Sun",
-     "about": "a sun the priests had locked away"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Forbidden Sun\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_daybreak",
-   "sys": "spells",
-   "q": "Spell names: Daybreak (Sun, rung 4 (held) - a vast held beam of dawn). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "First Light",
-     "about": "the dawn the nights wait for"
-    },
-    {
-     "id": "b",
-     "name": "Dawn Unending",
-     "about": "a morning that will not set"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Daybreak\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_apocalypse",
-   "sys": "spells",
-   "q": "Spell names: Apocalypse (Arcane, rung 4 - the sky torn open on the dead). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "World's End",
-     "about": "Alduin's prophecy, turned on his dead"
-    },
-    {
-     "id": "b",
-     "name": "The Last Night",
-     "about": "the night that ends the nights"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Apocalypse\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_frostnova",
-   "sys": "spells",
-   "q": "Spell names: Frost Nova (Storms, rung 1 - a ring of frost out from you). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Rimeburst",
-     "about": "rime, bursting"
-    },
-    {
-     "id": "b",
-     "name": "Hoarfrost Ring",
-     "about": "a ring of hoarfrost"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Frost Nova\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_multivortex",
-   "sys": "spells",
-   "q": "Spell names: Multivortex (Storms, rung 3 - whirlwinds that wander the field). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Twin Tempest",
-     "about": "storms that walk in pairs"
-    },
-    {
-     "id": "b",
-     "name": "Storm Crown",
-     "about": "a crown of whirlwinds"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Multivortex\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_cinderstorm",
-   "sys": "spells",
-   "q": "Spell names: Cinder Storm (Storms, rung 4 - a storm of burning ash). Its new name?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Ashfall",
-     "about": "the sky raining ash"
-    },
-    {
-     "id": "b",
-     "name": "Ember Tempest",
-     "about": "a tempest of embers"
-    },
-    {
-     "id": "keep",
-     "name": "Keep \"Cinder Storm\"",
-     "about": "its name as now"
-    }
-   ]
-  },
-  {
-   "id": "spn_touch_fire",
-   "sys": "spells",
-   "q": "Spell names: the Spellsword's Fire touches (Burning Touch, Flame Touch, Fiery Grasp). Their new names, rungs 1-3?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Emberhand / Flame Brand / Pyre Grip",
-     "about": "Brand at rung 2, like Arcane Brand"
-    },
-    {
-     "id": "b",
-     "name": "Cinder Touch / Burning Brand / Alduin's Grasp",
-     "about": "the last one named for the Curse's world"
-    },
-    {
-     "id": "keep",
-     "name": "Keep them",
-     "about": "Burning Touch / Flame Touch / Fiery Grasp"
-    }
-   ]
-  },
-  {
-   "id": "spn_touch_frost",
-   "sys": "spells",
-   "q": "Spell names: the Spellsword's Frost touches (Chilling Touch, Icy Touch, Freezing Grasp). Their new names, rungs 1-3?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Rimehand / Frost Brand / Winter's Grip",
-     "about": "Brand at rung 2, like Arcane Brand"
-    },
-    {
-     "id": "b",
-     "name": "Hoarfrost Touch / Rime Brand / Felldir's Grasp",
-     "about": "the last one named for the Curse's world"
-    },
-    {
-     "id": "keep",
-     "name": "Keep them",
-     "about": "Chilling Touch / Icy Touch / Freezing Grasp"
-    }
-   ]
-  },
-  {
-   "id": "spn_touch_shock",
-   "sys": "spells",
-   "q": "Spell names: the Spellsword's Shock touches (Shocking Touch, Static Touch, Thundering Grasp). Their new names, rungs 1-3?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Sparkhand / Storm Brand / Thunder Grip",
-     "about": "Brand at rung 2, like Arcane Brand"
-    },
-    {
-     "id": "b",
-     "name": "Static Palm / Arc Brand / Kyne's Grasp",
-     "about": "the last one named for the Curse's world"
-    },
-    {
-     "id": "keep",
-     "name": "Keep them",
-     "about": "Shocking Touch / Static Touch / Thundering Grasp"
-    }
-   ]
-  },
-  {
-   "id": "spn_touch_sun",
-   "sys": "spells",
-   "q": "Spell names: the Spellsword's Sun touches (Sunlight Touch, Radiant Touch, Searing Grasp). Their new names, rungs 1-3?",
-   "opts": [
-    {
-     "id": "a",
-     "name": "Dawnhand / Sun Brand / Noon Grip",
-     "about": "Brand at rung 2, like Arcane Brand"
-    },
-    {
-     "id": "b",
-     "name": "Glowing Palm / Dawn Brand / Daybreak Grasp",
-     "about": "the last one named for the Curse's world"
-    },
-    {
-     "id": "keep",
-     "name": "Keep them",
-     "about": "Sunlight Touch / Radiant Touch / Searing Grasp"
-    }
-   ]
-  },
-  {
-   "id": "spn_summons",
+   "when": "2026-12-06",
    "sys": "spells",
    "q": "Spell names: the 10 summons from Mysticism (Conjure Skeleton, Ash Husk, Ash Guardian, Death Hound, Volkihar Hound, Gargoyle, Gargoyle Brute, Dremora Warlock, Wrathman Marksman, Wrathman Warlock)?",
-   "opts": [
-    {
-     "id": "keep",
-     "name": "Keep \"Conjure ...\"",
-     "about": "the same as the other 30 summons: you always know what comes"
-    },
-    {
-     "id": "new",
-     "name": "New names",
-     "about": "each named for how it arrives (I write a list for you to pick from)"
-    }
-   ]
-  }
- ],
- "decided": [
+   "pick": "Keep \"Conjure ...\"",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: the Spellsword's Sun touches (Sunlight Touch, Radiant Touch, Searing Grasp). Their new names, rungs 1-3?",
+   "pick": "Glowing Palm / Dawn Brand / Daybreak Grasp",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: the Spellsword's Shock touches (Shocking Touch, Static Touch, Thundering Grasp). Their new names, rungs 1-3?",
+   "pick": "Sparkhand / Storm Brand / Thunder Grip",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: the Spellsword's Frost touches (Chilling Touch, Icy Touch, Freezing Grasp). Their new names, rungs 1-3?",
+   "pick": "Rimehand / Frost Brand / Winter's Grip",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: the Spellsword's Fire touches (Burning Touch, Flame Touch, Fiery Grasp). Their new names, rungs 1-3?",
+   "pick": "Cinder Touch / Burning Brand / Alduin's Grasp",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Throat of the World (Frost, rung 4 - a storm of ice round you). Its new name?",
+   "pick": "Felldir's Winter",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Sunbeam (Sun, rung 2 (held) - a held beam of sunlight). Its new name?",
+   "pick": "Dawn's Thread",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Solar Flare (Sun, rung 1 - a bolt of sunlight). Its new name?",
+   "pick": "Sunspark",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Shock Nova (Shock, rung 2 - a ring of lightning out from you). Its new name?",
+   "pick": "Thunder Ring",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Multivortex (Storms, rung 3 - whirlwinds that wander the field). Its new name?",
+   "pick": "Twin Tempest",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Lightning Strike (Shock, rung 4 - bolts crashing down all round). Its new name?",
+   "pick": "Skyfall",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Immolate (Fire, rung 4 - a pillar of fire on the dead). Its new name?",
+   "pick": "Ember Throne",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Frost Nova (Storms, rung 1 - a ring of frost out from you). Its new name?",
+   "pick": "Hoarfrost Ring",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Forbidden Sun (Sun, rung 3 - a burning sun dropped on the dead). Its new name?",
+   "pick": "The Sealed Sun",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Finger of the Mountain (Shock, rung 3 - one great bolt from the sky). Its new name?",
+   "pick": "Stormcrown Lance",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Daybreak (Sun, rung 4 (held) - a vast held beam of dawn). Its new name?",
+   "pick": "First Light",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Cinder Storm (Storms, rung 4 - a storm of burning ash). Its new name?",
+   "pick": "Ember Tempest",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
+  {
+   "when": "2026-12-06",
+   "sys": "spells",
+   "q": "Spell names: Apocalypse (Arcane, rung 4 - the sky torn open on the dead). Its new name?",
+   "pick": "World's End",
+   "where": "workshop",
+   "done": "Recorded; the spell is built under this name (docs/spells/PLAN.md)."
+  },
   {
    "when": "2026-12-06",
    "sys": "hud",
@@ -41339,6 +41134,8 @@
   }
  ],
  "shaOrder": {
+  "78d0044": 1796607787,
+  "4a06921": 1796607712,
   "0e996d9": 1796607646,
   "71234fe": 1796607580,
   "301ff9a": 1796607567,

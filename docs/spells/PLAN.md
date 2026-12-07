@@ -34,3 +34,37 @@ from the installed plugins: every effect, projectile, explosion, hand art and im
    skeleton and dremora are vanilla). Our arrival and leaving effects go per ladder.
 5. The workshop preview comes first. After Noah keeps it, it goes into the game and gets
    photographed for the Gallery.
+
+## The names Noah picked (Dec 6)
+
+| Now | New |
+|---|---|
+| Immolate | Ember Throne |
+| Throat of the World | Felldir's Winter |
+| Shock Nova | Thunder Ring |
+| Finger of the Mountain | Stormcrown Lance |
+| Lightning Strike | Skyfall |
+| Solar Flare | Sunspark |
+| Sunbeam | Dawn's Thread |
+| Forbidden Sun | The Sealed Sun |
+| Daybreak | First Light |
+| Apocalypse | World's End |
+| Frost Nova | Hoarfrost Ring |
+| Multivortex | Twin Tempest |
+| Cinder Storm | Ember Tempest |
+| Burning Touch / Flame Touch / Fiery Grasp | Cinder Touch / Burning Brand / Alduin's Grasp |
+| Chilling Touch / Icy Touch / Freezing Grasp | Rimehand / Frost Brand / Winter's Grip |
+| Shocking Touch / Static Touch / Thundering Grasp | Sparkhand / Storm Brand / Thunder Grip |
+| Sunlight Touch / Radiant Touch / Searing Grasp | Glowing Palm / Dawn Brand / Daybreak Grasp |
+| the 10 summons | keep "Conjure ..." |
+
+## Casting animations (Noah's ask and picks, Dec 6)
+
+- All of them are ours: charge, release, held streams, dual cast, summon, and the idle
+  while a spell is readied. This replaces Magic Spell Casting, Dynamic Random Spell Idle,
+  the Spellsword Moveset's casting and Dynamic Animation Casting.
+- One motion per element: fire is thrown, frost is pushed out, shock is snapped from the
+  fingers, sun is raised overhead, arcane is drawn as a rune.
+- Rungs 1-3 of a ladder share the element's motion. Rung 4 (Legendary) gets its own.
+- They're shown in the workshop first, on his character in the 3D viewer with the spell's
+  new effect.

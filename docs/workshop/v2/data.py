@@ -3206,6 +3206,23 @@ for i, lad, now, a, b in _TOUCH:
         opts=[('a', ' / '.join(a), 'Brand at rung 2, like Arcane Brand'), ('b', ' / '.join(b), 'the last one named for the Curse\'s world'), ('keep', 'Keep them', ' / '.join(now))]))
 DECISIONS.append(dict(id='spn_summons', sys='spells', q='Spell names: the 10 summons from Mysticism (Conjure Skeleton, Ash Husk, Ash Guardian, Death Hound, Volkihar Hound, Gargoyle, Gargoyle Brute, Dremora Warlock, Wrathman Marksman, Wrathman Warlock)?',
     opts=[('keep', 'Keep "Conjure ..."', 'the same as the other 30 summons: you always know what comes'), ('new', 'New names', 'each named for how it arrives (I write a list for you to pick from)')]))
+# ---- his name picks (Dec 6, 21:05) and the casting animations (his ask, 21:05; his answers 21:15)
+_NP = {'apocalypse': 'a', 'cinderstorm': 'b', 'daybreak': 'a', 'finger': 'b', 'forbiddensun': 'b', 'frostnova': 'b', 'immolate': 'b', 'lstrike': 'a',
+       'multivortex': 'a', 'shocknova': 'a', 'solarflare': 'b', 'sunbeam': 'a', 'throat': 'a', 'touch_fire': 'b', 'touch_frost': 'a', 'touch_shock': 'a', 'touch_sun': 'b', 'summons': 'keep'}
+_byid = {d['id']: d for d in DECISIONS}
+SPELL_NAMES = {}
+for k, v in _NP.items():
+    d = _byid['spn_' + k]; o = next(x for x in d['opts'] if x[0] == v)
+    DECIDED.insert(0, dict(when='2026-12-06', sys='spells', q=d['q'], pick=o[1], where='workshop', done='Recorded; the spell is built under this name (docs/spells/PLAN.md).'))
+    SPELL_NAMES[k] = o[1]
+DECISIONS[:] = [d for d in DECISIONS if not d['id'].startswith('spn_')]
+DECIDED[:0] = [
+    dict(when='2026-12-06', sys='spells', q='Our own casting animations (your ask: better than the modded ones) - which?', pick='All of them', where='chat', done='Charge, release, held streams, dual cast, summon and the readied idle - Magic Spell Casting, Dynamic Random Spell Idle, the Spellsword Moveset and Dynamic Animation Casting all replaced.'),
+    dict(when='2026-12-06', sys='spells', q='Their style?', pick='One per element', where='chat', done='Fire thrown, frost pushed out, shock snapped from the fingers, sun raised overhead, arcane drawn as a rune.'),
+    dict(when='2026-12-06', sys='spells', q='By rung?', pick='A new motion at rung 4', where='chat', done='Rungs 1-3 share each element\'s motion; the Legendary rung its own.'),
+    dict(when='2026-12-06', sys='spells', q='Where you see them first?', pick='In the workshop', where='chat', done='On your character in the 3D viewer with the spell\'s new effect, to keep or redo.'),
+]
+F('sp_castanims', 'spells', 'Our own casting animations', 'idea', 'Your ask and picks (Dec 6): every casting animation ours, one motion per element (fire thrown, frost pushed out, shock snapped from the fingers, sun raised overhead, arcane drawn as a rune), a new motion at each ladder\'s rung 4; charge, release, held streams, dual cast, summon and the readied idle. Shown in the workshop first; then the four casting animation mods come out.')
 NB59 = 'e31fbd1'
 F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'building', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', since='301ff9a')
 SYSTEMS_CHECKED = '0e996d9'   # (the log line only)
