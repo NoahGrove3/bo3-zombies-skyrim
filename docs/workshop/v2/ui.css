@@ -610,3 +610,12 @@ section[data-s="ui"] .curgrid:has(.curcard[data-picked="true"]) .curcard[data-pi
 .m-mapB .city { display: grid; padding: calc(.3 * var(--u)) calc(.6 * var(--u)); font-size: calc(.85 * var(--u)); } .m-mapB .city b { color: #f5e2b8; font-weight: 400; } .m-mapB .city span { font-size: calc(.65 * var(--u)); letter-spacing: .1em; }
 .m-mapB .city.free span { color: #6ab8ff; } .m-mapB .city.curse span { color: #d8402c; } .m-mapB .city.on { background: rgba(232,112,63,.14); box-shadow: inset 2px 0 #e8703f; }
 .m-mapB .side p { font-size: calc(.65 * var(--u)); color: #c9b48a; margin: calc(.6 * var(--u)) 0 0; }
+
+/* Spells & Abilities (Dec 6) */
+.sabgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.sab{padding:8px;min-width:0}
+.sab video{width:100%;aspect-ratio:16/10;border-radius:6px;display:block;background:#000}
+.sabwait{width:100%;aspect-ratio:16/10;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;border:1px dashed var(--line,#8884);color:var(--muted,#888);font-size:13px}
+.sabwait[data-st="rebuild"]{border-color:#b07cff66}
+.sabwait[data-st="making"]{border-color:#e8703f66}
+.sabtx{margin:6px 0 4px}

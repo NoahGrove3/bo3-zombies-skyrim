@@ -110,7 +110,7 @@ function paintWait() {
   const dec = D.decisions.filter(d => !(DB.get('decisions', d.id) || {}).pick).length + (D.waiting || []).length;
   el.innerHTML = `<a href="#now"><b>${left}</b> to test</a><a href="#now"><b>${dec}</b> ${dec === 1 ? 'choice' : 'choices'} waiting</a>`;
 }
-const SECTIONS = ['now', 'systems', 'nights', 'weapons', 'ui', 'sounds', 'lore', 'release', 'history'];
+const SECTIONS = ['now', 'systems', 'nights', 'weapons', 'spells', 'ui', 'sounds', 'lore', 'release', 'history'];
 const drawn = {};
 function route() {
   let s = (location.hash || '').replace('#', '');
@@ -165,7 +165,7 @@ ${(D.gallery || []).length ? `<h3 class="sub">Gallery - every hit as it is in th
     try { cur = DB.get('gallery', id) || {}; } catch (er) {}
     paint(cur); $('textarea', box).value = cur.note || '';
     const save = async () => { try { await DB.set('gallery', id, cur); savedMsg($('.saved', box)); } catch (er) { savedMsg($('.saved', box), er); } };
-    box.addEventListener('click', e => { const b = e.target.closest('button[data-gk]'); if (!b) return; e.stopPropagation(); cur = { ...cur, pick: cur.pick === b.dataset.gk ? '' : b.dataset.gk }; paint(cur); save(); });
+    box.addEventListener('click', e => { const b = e.target.closest('button[data-gk]'); if (!b) return; e.stopPropagation(); cur = { ...(DB.get('gallery', id) || cur), pick: cur.pick === b.dataset.gk ? '' : b.dataset.gk }; paint(cur); save(); });
     $('textarea', box).addEventListener('change', () => { cur = { ...cur, note: $('textarea', box).value.slice(0, 2000) }; save(); });
   });
   // (Dec 6: his steps for when he gets home - each tick saved)
@@ -1808,9 +1808,49 @@ function paintNights() {
   $$('[data-fid]').forEach(card => { const p = DB.get('foenote', card.dataset.fid) || {}; const ta = $('textarea', card); if (ta && document.activeElement !== ta) ta.value = p.note || ''; });
 }
 
-const DRAW = { now: drawNow, systems: drawSystems, nights: drawNights, weapons: drawWeapons, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory };
+
+// ================================================================ SPELLS & ABILITIES (Noah, Dec 6: "make a new tab ... titled Spells & Abilities to show all of
+// them including the casting animations" - each filmed in the game: a flat open place, one of the dead, a close camera, nothing in the way)
+let sabFilter = 'all';
+function drawSpellsAb() {
+  const el = $('section[data-s="spells"]'), S = D.sab;
+  if (!S) { el.innerHTML = '<h2 class="sec">Spells &amp; Abilities</h2><p class="hint">Nothing yet.</p>'; return; }
+  const all = S.groups.flatMap(g => g.items), filmed = all.filter(i => i.clip).length;
+  el.innerHTML = `<h2 class="sec">Spells &amp; Abilities</h2>
+<p class="lead">Every spell, weapon move, relic, Tablet weapon, wonder, flask and casting animation, each as a clip filmed in the game. ${esc(S.rig)}</p>
+<p class="hint"><b>${filmed}</b> of ${all.length} filmed so far. The rest show where they stand. Keep or Redo each clip, with a note on what to change.</p>
+<div class="chips" id="sabchips">${[['all', 'All'], ...S.groups.map(g => [g.id, g.title])].map(([id, t]) => `<button class="chip" data-sabg="${id}" aria-pressed="${id === sabFilter}">${esc(t)}</button>`).join('')}</div>
+<div id="sabbody">${S.groups.map(g => `<section class="sabg" data-g="${g.id}"><h3 class="sub">${esc(g.title)}</h3><p class="hint">${esc(g.about)}</p>
+${[...new Set(g.items.map(i => i.grp))].map(gr => `<h4 style="margin:16px 0 8px">${esc(gr)}</h4><div class="sabgrid">${g.items.filter(i => i.grp === gr).map(i => `<article class="cat sab" data-sab="${esc(i.id)}">
+${i.clip ? `<video muted loop playsinline preload="none" data-src="${esc(i.clip)}" aria-label="${esc(i.name)} in the game"></video>` : `<div class="sabwait" data-st="${esc(i.status)}"><span>${esc(S.status[i.status] || '')}</span></div>`}
+<div class="sabtx"><b>${esc(i.name)}</b>${i.was ? ` <span class="muted">(was ${esc(i.was)})</span>` : ''}<div class="muted" style="font-size:12px">${esc(i.sub)}</div>${i.what ? `<p style="font-size:13px;margin:4px 0 0">${esc(i.what)}</p>` : ''}</div>
+${i.clip ? `<div class="marks"><button class="btn neutral" data-sk="keep" aria-pressed="false">Keep</button><button class="btn neutral" data-sk="redo" aria-pressed="false">Redo</button></div><textarea rows="1" placeholder="What to change (optional)" aria-label="Note on ${esc(i.name)}"></textarea><span class="saved"></span>` : ''}
+</article>`).join('')}</div>`).join('')}</section>`).join('')}</div>`;
+  const paintFilter = () => { $$('#sabchips .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.sabg === sabFilter))); $$('.sabg', el).forEach(s => s.hidden = sabFilter !== 'all' && s.dataset.g !== sabFilter); };
+  $('#sabchips').addEventListener('click', e => { const c = e.target.closest('[data-sabg]'); if (!c) return; sabFilter = c.dataset.sabg; paintFilter(); });
+  paintFilter();
+  // the clips play only while on screen (and load only then)
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { const v = en.target;
+    if (en.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' }) : null;
+  $$('video[data-src]', el).forEach(v => { if (io) io.observe(v); else { v.src = v.dataset.src; v.controls = true; } });
+  $$('.sab', el).forEach(box => { if (!$('textarea', box)) return;
+    const id = box.dataset.sab; let cur = {};
+    try { cur = DB.get('sab', id) || {}; } catch (er) {}
+    const paint = () => $$('button[data-sk]', box).forEach(b => b.setAttribute('aria-pressed', String(cur.pick === b.dataset.sk)));
+    paint(); $('textarea', box).value = cur.note || '';
+    const save = () => saveTo('sab', id, cur, $('.saved', box));
+    box.addEventListener('click', e => { const b = e.target.closest('button[data-sk]'); if (!b) return; cur = { ...(DB.get('sab', id) || cur), pick: cur.pick === b.dataset.sk ? '' : b.dataset.sk }; paint(); save(); });
+    $('textarea', box).addEventListener('change', () => { cur = { ...cur, note: $('textarea', box).value.slice(0, 2000) }; save(); }); });
+}
+const DRAW = { now: drawNow, systems: drawSystems, nights: drawNights, weapons: drawWeapons, spells: drawSpellsAb, ui: drawUI, sounds: drawSounds, lore: drawLore, release: drawRelease, history: drawHistory };
 // (everything marked anywhere repaints what shows it)
 DB.watch('marks', () => { paintBadge(); paintNow(); paintSystems(); paintHistory(); });
+// (Dec 6: the gallery's, the steps' and Spells & Abilities' saved marks read back - they were saved but never loaded on a fresh open)
+const repaintMarks = (coll, sel, key, btn) => () => $$(sel).forEach(box => { const v = DB.get(coll, box.dataset[key]) || {};
+  $$(`button[${btn}]`, box).forEach(b => b.setAttribute('aria-pressed', String(v.pick === b.getAttribute(btn)))); const ta = $('textarea', box); if (ta && document.activeElement !== ta) ta.value = v.note || ''; });
+DB.watch('gallery', repaintMarks('gallery', '#gallery .gal', 'gal', 'data-gk'));
+DB.watch('sab', repaintMarks('sab', '.sab', 'sab', 'data-sk'));
+DB.watch('steps', () => $$('#steps .step').forEach(row => { const v = DB.get('steps', row.dataset.step); const cb = $('input', row); if (cb) cb.checked = !!(v && v.done); }));
 DB.watch('groups', () => { paintBadge(); paintNow(); paintSystems(); });
 DB.watch('decisions', () => { paintBadge(); paintNow(); });
 DB.watch('mods', () => paintMods());

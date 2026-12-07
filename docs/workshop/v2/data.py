@@ -3227,9 +3227,17 @@ DECIDED[:0] = [
 F('sp_castanims', 'spells', 'Our own casting animations', 'idea', 'Your ask and picks (Dec 6): every casting animation ours, one motion per element (fire thrown, frost pushed out, shock snapped from the fingers, sun raised overhead, arcane drawn as a rune), a new motion at each ladder\'s rung 4; charge, release, held streams, dual cast, summon and the readied idle. Shown in the workshop first; then the four casting animation mods come out.')
 # ---- Dec 6, 21:15-21:27: the 0e996d9 build in the game
 F('st_soak3', 'stability', 'The soak at night 14 with 45 at once', 'passed', 'Dec 6: night 14, 45 of the dead at once (your cap) for six minutes with steady kills - 73-80 fps (54 at once had been 52 fps), no crash.', since='0e996d9')
+# (the new names, now -> new, for the Spells & Abilities tab)
+SAB_NAMES = [('Immolate', 'Ember Throne'), ('Throat of the World', 'Felldir\'s Winter'), ('Shock Nova', 'Thunder Ring'), ('Finger of the Mountain', 'Stormcrown Lance'),
+    ('Lightning Strike', 'Skyfall'), ('Solar Flare', 'Sunspark'), ('Sunbeam', 'Dawn\'s Thread'), ('Forbidden Sun', 'The Sealed Sun'), ('Daybreak', 'First Light'),
+    ('Apocalypse', 'World\'s End'), ('Frost Nova', 'Hoarfrost Ring'), ('Multivortex', 'Twin Tempest'), ('Cinder Storm', 'Ember Tempest'),
+    ('Burning Touch', 'Cinder Touch'), ('Flame Touch', 'Burning Brand'), ('Fiery Grasp', 'Alduin\'s Grasp'), ('Chilling Touch', 'Rimehand'), ('Icy Touch', 'Frost Brand'),
+    ('Freezing Grasp', 'Winter\'s Grip'), ('Shocking Touch', 'Sparkhand'), ('Static Touch', 'Storm Brand'), ('Thundering Grasp', 'Thunder Grip'),
+    ('Sunlight Touch', 'Glowing Palm'), ('Radiant Touch', 'Dawn Brand'), ('Searing Grasp', 'Daybreak Grasp')]
+F('cw_scythealign', 'classes', 'The scythe\'s fire on its blade', 'building', 'Your note (Dec 6): "you haven\'t fixed the scythe weapon look to properly align with the scythe blade". It was hung on your hand, so when the scythe was slid down through your hands (Dec 5) the fire stayed where the blade had been. It now rides the scythe itself, and it is small tongues of real filmed fire along the edge instead of the glowing sheet.', since='bde4e75')
 NB59 = 'e31fbd1'
 F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'ready', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', how='Play a late night (12 or more) and let them gather.', look='Never more than 45 round you; the frame rate holds (73-80 fps at night 14 in my soak).', since='301ff9a')
-SYSTEMS_CHECKED = '09e1add'
+SYSTEMS_CHECKED = 'bde4e75'
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's
@@ -3284,6 +3292,8 @@ def main():
     data['lineup']['answer'] = KNOCK_ANSWER
     data['checked'] = SYSTEMS_CHECKED
     data['steps'] = STEPS
+    import sab
+    data['sab'] = sab.build(data, {v_now: v_new for v_now, v_new in SAB_NAMES})
     data['gallery'] = json.loads((HERE / 'gallery.json').read_text())   # (Dec 6: every weapon's hit as it is in the game - keep or redo)
     # (Dec 5: marks made on an earlier build carry over while the feature hasn't changed since - app.js markOf) each commit's time
     _log = subprocess.run(['git', 'log', '--since=2026-10-01', '--format=%H %ct'], cwd=ROOT, capture_output=True, text=True).stdout.split()

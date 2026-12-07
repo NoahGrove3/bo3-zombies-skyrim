@@ -4247,6 +4247,17 @@
    "since": "0e996d9"
   },
   {
+   "id": "cw_scythealign",
+   "sys": "classes",
+   "t": "The scythe's fire on its blade",
+   "st": "building",
+   "what": "Your note (Dec 6): \"you haven't fixed the scythe weapon look to properly align with the scythe blade\". It was hung on your hand, so when the scythe was slid down through your hands (Dec 5) the fire stayed where the blade had been. It now rides the scythe itself, and it is small tongues of real filmed fire along the edge instead of the glowing sheet.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "bde4e75"
+  },
+  {
    "id": "nt_cap45",
    "sys": "nights",
    "t": "At most 45 of the dead at once",
@@ -5974,6 +5985,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "bde4e75f",
+   "when": "2026-12-06 22:14",
+   "what": "The Shadowflame Scythe's fire on its blade: hung on the scythe model's own root (it sat where the blade was before the scythe was slid down through the hands), and made of small tongues of real filmed fire along the edge instead of a glowing sheet. Dev: filmcam - the free camera behind you and to the side, for the Spells & Abilities clips."
+  },
   {
    "sha": "09e1add0",
    "when": "2026-12-06 21:26",
@@ -40789,7 +40805,7 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "09e1add",
+ "checked": "bde4e75",
  "steps": [
   {
    "id": "dec6_upscaling",
@@ -40827,6 +40843,1289 @@
    "how": "The Gallery at the bottom of this page: every class move, relic hit and heavy, and Tablet weapon heavy, photographed in the game tonight. Keep or Redo each, with a note."
   }
  ],
+ "sab": {
+  "status": {
+   "filmed": "Filmed in the game",
+   "film": "To be filmed next",
+   "rebuild": "Being rebuilt as ours (small realistic particles), then filmed",
+   "making": "Being made, then filmed"
+  },
+  "groups": [
+   {
+    "id": "spells",
+    "title": "Class spells",
+    "about": "All 79 altar spells, by class and ladder. Skyrim's own stay as they are; the 35 from Mysticism and Apocalypse are being rebuilt as ours under the names you picked.",
+    "items": [
+     {
+      "id": "sp0",
+      "name": "Firebolt",
+      "was": "",
+      "grp": "Destruction: Fire",
+      "sub": "Rung 1 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp1",
+      "name": "Fireball",
+      "was": "",
+      "grp": "Destruction: Fire",
+      "sub": "Rung 2 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp2",
+      "name": "Incinerate",
+      "was": "",
+      "grp": "Destruction: Fire",
+      "sub": "Rung 3 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp3",
+      "name": "Ember Throne",
+      "was": "Immolate",
+      "grp": "Destruction: Fire",
+      "sub": "Rung 4 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp4",
+      "name": "Ice Spike",
+      "was": "",
+      "grp": "Destruction: Frost",
+      "sub": "Rung 1 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp5",
+      "name": "Ice Storm",
+      "was": "",
+      "grp": "Destruction: Frost",
+      "sub": "Rung 2 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp6",
+      "name": "Icy Spear",
+      "was": "",
+      "grp": "Destruction: Frost",
+      "sub": "Rung 3 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp7",
+      "name": "Felldir's Winter",
+      "was": "Throat of the World",
+      "grp": "Destruction: Frost",
+      "sub": "Rung 4 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp8",
+      "name": "Chain Lightning",
+      "was": "",
+      "grp": "Destruction: Shock",
+      "sub": "Rung 1 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp9",
+      "name": "Thunder Ring",
+      "was": "Shock Nova",
+      "grp": "Destruction: Shock",
+      "sub": "Rung 2 of 4",
+      "what": "Now from Apocalypse; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp10",
+      "name": "Stormcrown Lance",
+      "was": "Finger of the Mountain",
+      "grp": "Destruction: Shock",
+      "sub": "Rung 3 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp11",
+      "name": "Sunspark",
+      "was": "Solar Flare",
+      "grp": "Destruction: Sun",
+      "sub": "Rung 1 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp12",
+      "name": "Dawn's Thread",
+      "was": "Sunbeam",
+      "grp": "Destruction: Sun",
+      "sub": "Rung 2 of 4 - held",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp13",
+      "name": "The Sealed Sun",
+      "was": "Forbidden Sun",
+      "grp": "Destruction: Sun",
+      "sub": "Rung 3 of 4",
+      "what": "Now from Apocalypse; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp14",
+      "name": "First Light",
+      "was": "Daybreak",
+      "grp": "Destruction: Sun",
+      "sub": "Rung 4 of 4 - held",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp15",
+      "name": "Arcane Bolt",
+      "was": "",
+      "grp": "Destruction: Arcane",
+      "sub": "Rung 1 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp16",
+      "name": "Mana Void",
+      "was": "",
+      "grp": "Destruction: Arcane",
+      "sub": "Rung 2 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp17",
+      "name": "Lunar Tide",
+      "was": "",
+      "grp": "Destruction: Arcane",
+      "sub": "Rung 3 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp18",
+      "name": "World's End",
+      "was": "Apocalypse",
+      "grp": "Destruction: Arcane",
+      "sub": "Rung 4 of 4",
+      "what": "Now from Apocalypse; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp19",
+      "name": "Conjure Wolf",
+      "was": "",
+      "grp": "Summoner: Beasts",
+      "sub": "Rung 1 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp20",
+      "name": "Conjure Ice Wolf",
+      "was": "",
+      "grp": "Summoner: Beasts",
+      "sub": "Rung 2 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp21",
+      "name": "Conjure Alpha Wolf",
+      "was": "",
+      "grp": "Summoner: Beasts",
+      "sub": "Rung 3 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp22",
+      "name": "Conjure Werebear",
+      "was": "",
+      "grp": "Summoner: Beasts",
+      "sub": "Rung 4 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp23",
+      "name": "Conjure Skeleton",
+      "was": "",
+      "grp": "Summoner: The Dead",
+      "sub": "Rung 1 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp24",
+      "name": "Conjure Draugr Wight",
+      "was": "",
+      "grp": "Summoner: The Dead",
+      "sub": "Rung 2 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp25",
+      "name": "Conjure Draugr Deathlord Warrior",
+      "was": "",
+      "grp": "Summoner: The Dead",
+      "sub": "Rung 3 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp26",
+      "name": "Conjure Draugr Death Overlord",
+      "was": "",
+      "grp": "Summoner: The Dead",
+      "sub": "Rung 4 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp27",
+      "name": "Conjure Dremora",
+      "was": "",
+      "grp": "Summoner: Daedra",
+      "sub": "Rung 1 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp28",
+      "name": "Conjure Dremora Archer",
+      "was": "",
+      "grp": "Summoner: Daedra",
+      "sub": "Rung 2 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp29",
+      "name": "Conjure Dremora Mage",
+      "was": "",
+      "grp": "Summoner: Daedra",
+      "sub": "Rung 3 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp30",
+      "name": "Conjure Dremora Warlock",
+      "was": "",
+      "grp": "Summoner: Daedra",
+      "sub": "Rung 4 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp31",
+      "name": "Conjure Dwarven Spider",
+      "was": "",
+      "grp": "Summoner: Dwemer",
+      "sub": "Rung 1 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp32",
+      "name": "Conjure Dwarven Sphere",
+      "was": "",
+      "grp": "Summoner: Dwemer",
+      "sub": "Rung 2 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp33",
+      "name": "Conjure Dwarven Centurion",
+      "was": "",
+      "grp": "Summoner: Dwemer",
+      "sub": "Rung 3 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp34",
+      "name": "Conjure Dwarven Ballista Master",
+      "was": "",
+      "grp": "Summoner: Dwemer",
+      "sub": "Rung 4 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp35",
+      "name": "Conjure Spriggan",
+      "was": "",
+      "grp": "Summoner: The Wild",
+      "sub": "Rung 1 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp36",
+      "name": "Conjure Spriggan Matron",
+      "was": "",
+      "grp": "Summoner: The Wild",
+      "sub": "Rung 2 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp37",
+      "name": "Conjure Burnt Spriggan",
+      "was": "",
+      "grp": "Summoner: The Wild",
+      "sub": "Rung 3 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp38",
+      "name": "Conjure Spriggan Earth Mother",
+      "was": "",
+      "grp": "Summoner: The Wild",
+      "sub": "Rung 4 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp39",
+      "name": "Cinder Touch",
+      "was": "Burning Touch",
+      "grp": "Spellsword: Fire",
+      "sub": "Rung 1 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp40",
+      "name": "Burning Brand",
+      "was": "Flame Touch",
+      "grp": "Spellsword: Fire",
+      "sub": "Rung 2 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp41",
+      "name": "Alduin's Grasp",
+      "was": "Fiery Grasp",
+      "grp": "Spellsword: Fire",
+      "sub": "Rung 3 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp42",
+      "name": "Rimehand",
+      "was": "Chilling Touch",
+      "grp": "Spellsword: Frost",
+      "sub": "Rung 1 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp43",
+      "name": "Frost Brand",
+      "was": "Icy Touch",
+      "grp": "Spellsword: Frost",
+      "sub": "Rung 2 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp44",
+      "name": "Winter's Grip",
+      "was": "Freezing Grasp",
+      "grp": "Spellsword: Frost",
+      "sub": "Rung 3 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp45",
+      "name": "Sparkhand",
+      "was": "Shocking Touch",
+      "grp": "Spellsword: Shock",
+      "sub": "Rung 1 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp46",
+      "name": "Storm Brand",
+      "was": "Static Touch",
+      "grp": "Spellsword: Shock",
+      "sub": "Rung 2 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp47",
+      "name": "Thunder Grip",
+      "was": "Thundering Grasp",
+      "grp": "Spellsword: Shock",
+      "sub": "Rung 3 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp48",
+      "name": "Glowing Palm",
+      "was": "Sunlight Touch",
+      "grp": "Spellsword: Sun",
+      "sub": "Rung 1 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp49",
+      "name": "Dawn Brand",
+      "was": "Radiant Touch",
+      "grp": "Spellsword: Sun",
+      "sub": "Rung 2 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp50",
+      "name": "Daybreak Grasp",
+      "was": "Searing Grasp",
+      "grp": "Spellsword: Sun",
+      "sub": "Rung 3 of 3",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp51",
+      "name": "Arcane Edge",
+      "was": "",
+      "grp": "Spellsword: Arcane",
+      "sub": "Rung 1 of 3",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp52",
+      "name": "Arcane Brand",
+      "was": "",
+      "grp": "Spellsword: Arcane",
+      "sub": "Rung 2 of 3",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp53",
+      "name": "Arcane Cascade",
+      "was": "",
+      "grp": "Spellsword: Arcane",
+      "sub": "Rung 3 of 3",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp54",
+      "name": "Conjure Flame Atronach",
+      "was": "",
+      "grp": "Summoner: Atronachs",
+      "sub": "Rung 1 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp55",
+      "name": "Conjure Frost Atronach",
+      "was": "",
+      "grp": "Summoner: Atronachs",
+      "sub": "Rung 2 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp56",
+      "name": "Conjure Storm Atronach",
+      "was": "",
+      "grp": "Summoner: Atronachs",
+      "sub": "Rung 3 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp57",
+      "name": "Conjure Storm Monarch",
+      "was": "",
+      "grp": "Summoner: Atronachs",
+      "sub": "Rung 4 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp58",
+      "name": "Conjure Ash Spawn",
+      "was": "",
+      "grp": "Summoner: Ash",
+      "sub": "Rung 1 of 4",
+      "what": "From Dragonborn (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp59",
+      "name": "Conjure Ash Husk",
+      "was": "",
+      "grp": "Summoner: Ash",
+      "sub": "Rung 2 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp60",
+      "name": "Conjure Ash Spawn Immolator",
+      "was": "",
+      "grp": "Summoner: Ash",
+      "sub": "Rung 3 of 4",
+      "what": "From ours",
+      "status": "film"
+     },
+     {
+      "id": "sp61",
+      "name": "Conjure Ash Guardian",
+      "was": "",
+      "grp": "Summoner: Ash",
+      "sub": "Rung 4 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp62",
+      "name": "Conjure Death Hound",
+      "was": "",
+      "grp": "Summoner: The Night",
+      "sub": "Rung 1 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp63",
+      "name": "Conjure Volkihar Hound",
+      "was": "",
+      "grp": "Summoner: The Night",
+      "sub": "Rung 2 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp64",
+      "name": "Conjure Gargoyle",
+      "was": "",
+      "grp": "Summoner: The Night",
+      "sub": "Rung 3 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp65",
+      "name": "Conjure Gargoyle Brute",
+      "was": "",
+      "grp": "Summoner: The Night",
+      "sub": "Rung 4 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp66",
+      "name": "Conjure Mistman",
+      "was": "",
+      "grp": "Summoner: The Wrath",
+      "sub": "Rung 1 of 4",
+      "what": "From Dawnguard (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp67",
+      "name": "Conjure Wrathman",
+      "was": "",
+      "grp": "Summoner: The Wrath",
+      "sub": "Rung 2 of 4",
+      "what": "From Dawnguard (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp68",
+      "name": "Conjure Wrathman Marksman",
+      "was": "",
+      "grp": "Summoner: The Wrath",
+      "sub": "Rung 3 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp69",
+      "name": "Conjure Wrathman Warlock",
+      "was": "",
+      "grp": "Summoner: The Wrath",
+      "sub": "Rung 4 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp70",
+      "name": "Wall of Flames",
+      "was": "",
+      "grp": "Destruction: Walls",
+      "sub": "Rung 1 of 4 - held",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp71",
+      "name": "Wall of Frost",
+      "was": "",
+      "grp": "Destruction: Walls",
+      "sub": "Rung 2 of 4 - held",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp72",
+      "name": "Wall of Storms",
+      "was": "",
+      "grp": "Destruction: Walls",
+      "sub": "Rung 3 of 4 - held",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp73",
+      "name": "Hoarfrost Ring",
+      "was": "Frost Nova",
+      "grp": "Destruction: Storms",
+      "sub": "Rung 1 of 4",
+      "what": "Now from Apocalypse; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp74",
+      "name": "Lightning Storm",
+      "was": "",
+      "grp": "Destruction: Storms",
+      "sub": "Rung 2 of 4 - held",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp75",
+      "name": "Twin Tempest",
+      "was": "Multivortex",
+      "grp": "Destruction: Storms",
+      "sub": "Rung 3 of 4",
+      "what": "Now from Apocalypse; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp76",
+      "name": "Skyfall",
+      "was": "Lightning Strike",
+      "grp": "Destruction: Shock",
+      "sub": "Rung 4 of 4",
+      "what": "Now from Apocalypse; being rebuilt as ours",
+      "status": "rebuild"
+     },
+     {
+      "id": "sp77",
+      "name": "Fire Storm",
+      "was": "",
+      "grp": "Destruction: Walls",
+      "sub": "Rung 4 of 4",
+      "what": "From Skyrim (Skyrim's own, kept as you picked)",
+      "status": "film"
+     },
+     {
+      "id": "sp78",
+      "name": "Ember Tempest",
+      "was": "Cinder Storm",
+      "grp": "Destruction: Storms",
+      "sub": "Rung 4 of 4",
+      "what": "Now from MysticismMagic; being rebuilt as ours",
+      "status": "rebuild"
+     }
+    ]
+   },
+   {
+    "id": "moves",
+    "title": "Class weapon moves",
+    "about": "Each class weapon's own Light, Heavy and Special.",
+    "items": [
+     {
+      "id": "mv_summoner_light",
+      "name": "Radiant Strike",
+      "grp": "Summoner",
+      "sub": "Light attack (Tier I)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_summoner_heavy",
+      "name": "Pillar of Dawn",
+      "grp": "Summoner",
+      "sub": "Heavy attack (Tier II)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_summoner_special",
+      "name": "Radiant Orbit",
+      "grp": "Summoner",
+      "sub": "Special (Tier III)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_destruction_light",
+      "name": "Seeker Motes",
+      "grp": "Destruction",
+      "sub": "Light attack (Tier I)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_destruction_heavy",
+      "name": "Forking Beam",
+      "grp": "Destruction",
+      "sub": "Heavy attack (Tier II)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_destruction_special",
+      "name": "Arcane Familiar",
+      "grp": "Destruction",
+      "sub": "Special (Tier III)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_alchemist_light",
+      "name": "Shadowflame Fireball",
+      "grp": "Alchemist",
+      "sub": "Light attack (Tier I)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_alchemist_heavy",
+      "name": "Shadowflame Pillars",
+      "grp": "Alchemist",
+      "sub": "Heavy attack (Tier II)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_alchemist_special",
+      "name": "Essence Distillation",
+      "grp": "Alchemist",
+      "sub": "Special (Tier III)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_spellsword_light",
+      "name": "Spellthrust",
+      "grp": "Spellsword",
+      "sub": "Light attack (Tier I)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_spellsword_heavy",
+      "name": "Spell Pillar",
+      "grp": "Spellsword",
+      "sub": "Heavy attack (Tier II)",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "mv_spellsword_special",
+      "name": "Spell Aegis",
+      "grp": "Spellsword",
+      "sub": "Special (Tier III)",
+      "what": "",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "relics",
+    "title": "Dragon Priest relics",
+    "about": "Each relic's light hit and heavy.",
+    "items": [
+     {
+      "id": "rl_vahlok_light",
+      "name": "Jailor's Keyhammer: light hit",
+      "grp": "Vahlok the Jailor",
+      "sub": "Riverwood",
+      "what": "Hits shackle the dead in place.",
+      "status": "film"
+     },
+     {
+      "id": "rl_vahlok_heavy",
+      "name": "Jailor's Keyhammer: heavy",
+      "grp": "Vahlok the Jailor",
+      "sub": "Riverwood",
+      "what": "Chains yank the nearby dead together.",
+      "status": "film"
+     },
+     {
+      "id": "rl_nahkriin_light",
+      "name": "Mistblade: light hit",
+      "grp": "Nahkriin, Warden of Skuldafn",
+      "sub": "Whiterun",
+      "what": "Hits blind the dead: they slow and hit weaker.",
+      "status": "film"
+     },
+     {
+      "id": "rl_nahkriin_heavy",
+      "name": "Mistblade: heavy",
+      "grp": "Nahkriin, Warden of Skuldafn",
+      "sub": "Whiterun",
+      "what": "A fog where they wander lost.",
+      "status": "film"
+     },
+     {
+      "id": "rl_volsung_light",
+      "name": "Windcutter: light hit",
+      "grp": "Volsung of Volskygge",
+      "sub": "Solitude",
+      "what": "A gust that staggers the dead 8 m ahead.",
+      "status": "film"
+     },
+     {
+      "id": "rl_volsung_heavy",
+      "name": "Windcutter: heavy",
+      "grp": "Volsung of Volskygge",
+      "sub": "Solitude",
+      "what": "A 12 m cone that knocks them down.",
+      "status": "film"
+     },
+     {
+      "id": "rl_zahkriisos_light",
+      "name": "Glacier Greatsword: light hit",
+      "grp": "Zahkriisos the Frost-Priest",
+      "sub": "Windhelm",
+      "what": "Hits freeze the dead until they die.",
+      "status": "film"
+     },
+     {
+      "id": "rl_zahkriisos_heavy",
+      "name": "Glacier Greatsword: heavy",
+      "grp": "Zahkriisos the Frost-Priest",
+      "sub": "Windhelm",
+      "what": "Shatters every frozen one around you.",
+      "status": "film"
+     },
+     {
+      "id": "rl_otar_light",
+      "name": "Storm Blade: light hit",
+      "grp": "Otar the Mad",
+      "sub": "Markarth",
+      "what": "Hits chain lightning to 2 more of the dead.",
+      "status": "film"
+     },
+     {
+      "id": "rl_otar_heavy",
+      "name": "Storm Blade: heavy",
+      "grp": "Otar the Mad",
+      "sub": "Markarth",
+      "what": "Lightning arcs to all around you.",
+      "status": "film"
+     },
+     {
+      "id": "rl_rahgot_light",
+      "name": "Sacrifice Knife: light hit",
+      "grp": "Rahgot of Forelhost",
+      "sub": "Riften",
+      "what": "Hits poison, spreading to the next of the dead.",
+      "status": "film"
+     },
+     {
+      "id": "rl_rahgot_heavy",
+      "name": "Sacrifice Knife: heavy",
+      "grp": "Rahgot of Forelhost",
+      "sub": "Riften",
+      "what": "Every poisoned one bursts.",
+      "status": "film"
+     },
+     {
+      "id": "rl_krosis_light",
+      "name": "Grief Blade: light hit",
+      "grp": "Krosis of Shearpoint",
+      "sub": "Falkreath",
+      "what": "Hits heal you 1%.",
+      "status": "film"
+     },
+     {
+      "id": "rl_krosis_heavy",
+      "name": "Grief Blade: heavy",
+      "grp": "Krosis of Shearpoint",
+      "sub": "Falkreath",
+      "what": "A wail that weakens the dead around you.",
+      "status": "film"
+     },
+     {
+      "id": "rl_hevnoraak_light",
+      "name": "Sealbreaker: light hit",
+      "grp": "Hevnoraak of Valthume",
+      "sub": "Morthal",
+      "what": "Hits shatter armour.",
+      "status": "film"
+     },
+     {
+      "id": "rl_hevnoraak_heavy",
+      "name": "Sealbreaker: heavy",
+      "grp": "Hevnoraak of Valthume",
+      "sub": "Morthal",
+      "what": "A shockwave that staggers all around you.",
+      "status": "film"
+     },
+     {
+      "id": "rl_vokun_light",
+      "name": "Nightcaller's Scythe: light hit",
+      "grp": "Vokun of High Gate",
+      "sub": "Dawnstar",
+      "what": "Hits put the dead to sleep.",
+      "status": "film"
+     },
+     {
+      "id": "rl_vokun_heavy",
+      "name": "Nightcaller's Scythe: heavy",
+      "grp": "Vokun of High Gate",
+      "sub": "Dawnstar",
+      "what": "A nightmare fog that slows them.",
+      "status": "film"
+     },
+     {
+      "id": "rl_morokei_light",
+      "name": "Arcane Maul: light hit",
+      "grp": "Morokei of Labyrinthian",
+      "sub": "Winterhold",
+      "what": "Hits burst with magic.",
+      "status": "film"
+     },
+     {
+      "id": "rl_morokei_heavy",
+      "name": "Arcane Maul: heavy",
+      "grp": "Morokei of Labyrinthian",
+      "sub": "Winterhold",
+      "what": "A magicka shockwave that refills your magicka.",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "tablet",
+    "title": "Tablet of Mysteries weapons",
+    "about": "Every weapon the Tablet can roll.",
+    "items": [
+     {
+      "id": "tb_gravebell",
+      "name": "Gravebell Mace",
+      "grp": "Tablet",
+      "sub": "Mace - worn",
+      "what": "Every 5th hit tolls the bell, stunning the dead within 5 m.",
+      "status": "film"
+     },
+     {
+      "id": "tb_frostmourn",
+      "name": "Frostmourn Rapier",
+      "grp": "Tablet",
+      "sub": "Rapier - worn",
+      "what": "Thrusts slow the dead. Heavy: freezes a ring of the dead round you.",
+      "status": "film"
+     },
+     {
+      "id": "tb_silverscythe",
+      "name": "Silver Reaping Scythe",
+      "grp": "Tablet",
+      "sub": "Scythe - worn",
+      "what": "Every 4th hit: a silver flash that briefly slows the dead.",
+      "status": "film"
+     },
+     {
+      "id": "tb_lanternwick",
+      "name": "Rimewick Quarterstaff",
+      "grp": "Tablet",
+      "sub": "Quarterstaff - battered",
+      "what": "Light: freezes the dead for 3 s. Heavy: a 10 m blizzard for 6 s.",
+      "status": "film"
+     },
+     {
+      "id": "tb_wyrmspine",
+      "name": "Wyrmspine Pike",
+      "grp": "Tablet",
+      "sub": "Pike - battered",
+      "what": "Thrusts pierce 2 more in a line. Heavy: a shockwave within 8 m.",
+      "status": "film"
+     },
+     {
+      "id": "tb_eclipse",
+      "name": "Eclipse Edge",
+      "grp": "Tablet",
+      "sub": "Glass pike - battered",
+      "what": "Hits alternate frost and sun. Heavy: an ice shockwave, then a sun shockwave.",
+      "status": "film"
+     },
+     {
+      "id": "tb_wanderstar",
+      "name": "The Wandering Star",
+      "grp": "Tablet",
+      "sub": "Wand - battered",
+      "what": "Hold to cast a gold star every 0.5 s that bounces to up to 4 of the dead.",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "wonders",
+    "title": "Wonders",
+    "about": "The four class wonders and Alduin's Bane.",
+    "items": [
+     {
+      "id": "wd_soulcaller",
+      "name": "Soulcaller's Staff",
+      "grp": "Summoner's wonder (The Ghost Pride)",
+      "sub": "",
+      "what": "Hold to cast: each of the dead the beam kills gives a soul. Every 20 souls: a spectral sabre cat for 45 s (max 3).",
+      "status": "film"
+     },
+     {
+      "id": "wd_javelin",
+      "name": "Wyrmspine Javelin",
+      "grp": "Destruction's wonder (The Eye of Magnus)",
+      "sub": "",
+      "what": "Hold attack to charge, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.",
+      "status": "film"
+     },
+     {
+      "id": "wd_mutagen",
+      "name": "Mutagen Staff",
+      "grp": "Alchemist's wonder (The Elixir of Aetherius)",
+      "sub": "",
+      "what": "Hold block: throws a flask every 0.5 s, cycling the six elements. Power attack: throws the next flask. And its normal staff attacks.",
+      "status": "film"
+     },
+     {
+      "id": "wd_slayer",
+      "name": "Dragon Slayer",
+      "grp": "Spellsword's wonder (The Slayer's Oath)",
+      "sub": "",
+      "what": "Light: a golden fireball, 2x damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m.",
+      "status": "film"
+     },
+     {
+      "id": "wd_bane",
+      "name": "Alduin's Bane",
+      "grp": "The last weapon (the Hall of the Awakened)",
+      "sub": "",
+      "what": "Light: Ash of Helgen - the fire pulled into the one struck until it pops, embers on the ground, the fire spreading to those beside it. Heavy: a pillar of white wind 3 m before you that hurls the dead near it away.",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "flasks",
+    "title": "The Alchemist's flasks",
+    "about": "Thrown flasks, each breaking in its element.",
+    "items": [
+     {
+      "id": "fl_fire",
+      "name": "Fire flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_frost",
+      "name": "Frost flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_shock",
+      "name": "Shock flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_poison",
+      "name": "Poison flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_sun",
+      "name": "Sun flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     },
+     {
+      "id": "fl_blood",
+      "name": "Blood flask",
+      "grp": "Flasks",
+      "sub": "Thrown",
+      "what": "",
+      "status": "film"
+     }
+    ]
+   },
+   {
+    "id": "casting",
+    "title": "Casting animations",
+    "about": "Ours, replacing Magic Spell Casting, Dynamic Random Spell Idle, the Spellsword Moveset's casting and Dynamic Animation Casting: one motion per element, its own at rung 4.",
+    "items": [
+     {
+      "id": "ca_fire_13",
+      "name": "Fire: rungs 1-3",
+      "grp": "Casting by element",
+      "sub": "Charge and release",
+      "what": "Fire thrown.",
+      "status": "making"
+     },
+     {
+      "id": "ca_fire_4",
+      "name": "Fire: rung 4",
+      "grp": "Casting by element",
+      "sub": "Its own Legendary motion",
+      "what": "",
+      "status": "making"
+     },
+     {
+      "id": "ca_frost_13",
+      "name": "Frost: rungs 1-3",
+      "grp": "Casting by element",
+      "sub": "Charge and release",
+      "what": "Frost pushed out from the chest.",
+      "status": "making"
+     },
+     {
+      "id": "ca_frost_4",
+      "name": "Frost: rung 4",
+      "grp": "Casting by element",
+      "sub": "Its own Legendary motion",
+      "what": "",
+      "status": "making"
+     },
+     {
+      "id": "ca_shock_13",
+      "name": "Shock: rungs 1-3",
+      "grp": "Casting by element",
+      "sub": "Charge and release",
+      "what": "Shock snapped from the fingers.",
+      "status": "making"
+     },
+     {
+      "id": "ca_shock_4",
+      "name": "Shock: rung 4",
+      "grp": "Casting by element",
+      "sub": "Its own Legendary motion",
+      "what": "",
+      "status": "making"
+     },
+     {
+      "id": "ca_sun_13",
+      "name": "Sun: rungs 1-3",
+      "grp": "Casting by element",
+      "sub": "Charge and release",
+      "what": "Sun raised overhead.",
+      "status": "making"
+     },
+     {
+      "id": "ca_sun_4",
+      "name": "Sun: rung 4",
+      "grp": "Casting by element",
+      "sub": "Its own Legendary motion",
+      "what": "",
+      "status": "making"
+     },
+     {
+      "id": "ca_arcane_13",
+      "name": "Arcane: rungs 1-3",
+      "grp": "Casting by element",
+      "sub": "Charge and release",
+      "what": "Arcane drawn in the air as a rune.",
+      "status": "making"
+     },
+     {
+      "id": "ca_arcane_4",
+      "name": "Arcane: rung 4",
+      "grp": "Casting by element",
+      "sub": "Its own Legendary motion",
+      "what": "",
+      "status": "making"
+     },
+     {
+      "id": "ca_hold",
+      "name": "Held streams",
+      "grp": "Casting",
+      "sub": "",
+      "what": "Dawn's Thread, First Light, the walls, Lightning Storm.",
+      "status": "making"
+     },
+     {
+      "id": "ca_dual",
+      "name": "Dual cast",
+      "grp": "Casting",
+      "sub": "",
+      "what": "Both hands at once.",
+      "status": "making"
+     },
+     {
+      "id": "ca_summon",
+      "name": "Summon",
+      "grp": "Casting",
+      "sub": "",
+      "what": "Calling a creature.",
+      "status": "making"
+     },
+     {
+      "id": "ca_idle",
+      "name": "Spell readied",
+      "grp": "Casting",
+      "sub": "",
+      "what": "The idle with a spell in hand.",
+      "status": "making"
+     }
+    ]
+   }
+  ],
+  "rig": "Filmed in the game: a flat open place in daylight, one of the dead before you, the camera close behind your shoulder, the HUD off."
+ },
  "gallery": [
   {
    "id": "gc0light",
@@ -41152,6 +42451,9 @@
   }
  ],
  "shaOrder": {
+  "bde4e75": 1796613264,
+  "11a3b7b": 1796612786,
+  "97a08bd": 1796611658,
   "ed7657d": 1796611200,
   "d50fd30": 1796610424,
   "09e1add": 1796610393,
