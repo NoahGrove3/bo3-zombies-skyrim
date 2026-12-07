@@ -4017,21 +4017,22 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			{
 				const ImVec2 a{ 0, 0 }, b{ panelW, a_size.y };
 				a_dl->AddRectFilledMultiColor(a, b, IM_COL32(8, 6, 4, 235), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 180), IM_COL32(8, 6, 4, 235));
-				a_dl->AddLine({ b.x, 0 }, { b.x, a_size.y }, Fade(kMutedC, 0.25f), 1.0f * k);
+				a_dl->AddLine({ b.x, 0 }, { b.x, a_size.y }, Fade(kEmber, 0.35f), 1.0f * k);   // (the Ember Tally's edge)
 				float y = a_size.y * 0.05f;
 				const float x = panelW * 0.09f, rw = panelW * 0.86f;
 				{   // where you are, and when the next night falls
 					std::string place = a_s.mapPlace, hold = a_s.mapHold == a_s.mapPlace ? std::string() : a_s.mapHold;
 					std::transform(place.begin(), place.end(), place.begin(), [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); });
 					std::transform(hold.begin(), hold.end(), hold.begin(), [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); });
-					if (!place.empty()) Txt(a_dl, g_title, 20 * k, { x, y }, kInkC, place), y += 26 * k;
-					if (!hold.empty()) Txt(a_dl, g_body, 14 * k, { x, y }, kMutedC, hold), y += 22 * k;
-					if (!a_s.mapNight.empty()) Txt(a_dl, g_title, 14 * k, { x, y }, IM_COL32(232, 162, 74, 255), a_s.mapNight), y += 22 * k;
+					if (!place.empty()) TText(a_dl, HF(), 20 * k, { x, y }, kInkC, place, 0.25f), y += 26 * k;   // (Dec 6, the UI pass: the Ember Tally's spaced capitals)
+					if (!hold.empty()) TText(a_dl, HF(), 13 * k, { x, y }, kMutedC, hold, 0.3f), y += 22 * k;
+					if (!a_s.mapNight.empty()) TText(a_dl, HF(), 13 * k, { x, y }, IM_COL32(232, 162, 74, 255), a_s.mapNight, 0.2f), y += 22 * k;
 					y += 14 * k;
 					a_dl->AddLine({ x, y }, { x + rw, y }, Fade(kMutedC, 0.25f), 1.0f * k);
 					y += 18 * k;
 				}
-				Txt(a_dl, g_title, 15 * k, { x, y }, kMutedC, "THE CITIES");
+				TText(a_dl, HF(), 14 * k, { x, y }, kMutedC, "THE CITIES", 0.4f);
+				a_dl->AddRectFilled({ x, y + 21 * k }, { x + TMeasure(HF(), 14 * k, "THE CITIES", 0.4f).x, y + 22.6f * k }, kEmber);   // (the tabs' ember underline)
 				y += 32 * k;
 				for (int i = 0; i < static_cast<int>(a_s.mapCities.size()); ++i) {
 					const auto& c = a_s.mapCities[i];

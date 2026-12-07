@@ -29,6 +29,7 @@ namespace coa
 			RE::NiPoint3    lastPos{};      // (Noah: "stuck on porches and behind houses") where it stood a few seconds ago
 			float           still{ 0 };     // seconds it has barely moved while out of reach
 			bool            freed{ false }; // (its graph already set back once from the emerge's animation-driven state)
+			float           idleNear{ 0 };  // seconds it has stood by you without swinging (wedged in a rock or a pillar)
 			float           ability{ 4.0f };   // Iron Reaper: next reap / Necromancer: next summon
 			float           windup{ -1.0f };   // Iron Reaper: seconds until the telegraphed sweep lands
 			float           mounted{ 0 };      // the extra speed it has while the player rides (MountChase)
@@ -4066,7 +4067,17 @@ namespace coa
 					s.freed = true, s.still = 0, s.lastPos = a->GetPosition();   // (its legs given back first: reburied only if it still won't move)
 					continue;
 				}
-				if (!filming && (pinned || s.stuck >= 10.0f) && !inView && grounded >= 1.5f && relocGap <= 0 && !IsRising(a.get())) {
+				// (Dec 6, the soak at night 4: one of the dead stood inside the shrine's pillar two steps from you, the wave's last, for minutes -
+				// too near to be called caught, and no blow could reach it) one close by that hasn't moved for 8 s with stone between you and
+				// its chest is set down again, even in sight
+				{
+					const bool swinging = a->AsActorState()->GetAttackState() != RE::ATTACK_STATE_ENUM::kNone;
+					const bool held = Undead::IsDancing(a.get()) || Classes::Gilded(a.get()) || a->AsActorValueOwner()->GetActorValue(RE::ActorValue::kParalysis) > 0 || a->IsBleedingOut();   // (a dancer, a gold statue, the paralysed: held on purpose)
+					if (dist <= 260.0f && !swinging && !caster && !held && !IsRising(a.get())) s.idleNear += kStep;
+					else s.idleNear = 0;
+				}
+				const bool wedged = !boss && s.idleNear >= 10.0f && s.still >= 10.0f;
+				if (!filming && (((pinned || s.stuck >= 10.0f) && !inView) || wedged) && grounded >= 1.5f && relocGap <= 0 && !IsRising(a.get())) {
 					// (Noah: "they get stuck, and then they teleport underground" - over a hundred a night: Find why they freeze)
 					// what one called stuck was doing, for the first ones each session
 					if (static int told = 0; told++ < 40) {
@@ -4086,10 +4097,10 @@ namespace coa
 							animDriven, bInJump, static_cast<int>(ac->AsActorState()->GetSitSleepState()), ac->AsActorValueOwner()->GetActorValue(RE::ActorValue::kSpeedMult),
 							here.z, a_player->GetPositionZ(), nav ? nav->GetFormEditorID() : "");
 					}
-					relocGap = 2.5f, s.stuck = 0, s.stall = 0, s.still = 0, s.lastDist = -1;  // (no more than one set down every 2.5 s)
+					relocGap = 2.5f, s.stuck = 0, s.stall = 0, s.still = 0, s.idleNear = 0, s.lastDist = -1;  // (no more than one set down every 2.5 s)
 					Resurface(a.get(), a_player);
 					s.lastPos = a->GetPosition();
-					logger::info("night: {} {} ({:.0f} away) - risen again near you", gen::kEnemies[s.enemy].id, pinned ? "caught on something" : "not getting closer", dist);
+					logger::info("night: {} {} ({:.0f} away) - risen again near you", gen::kEnemies[s.enemy].id, wedged ? "wedged in stone beside you" : pinned ? "caught on something" : "not getting closer", dist);
 					continue;
 				}
 				// Not closing in while still out of reach: it lost track of the player, so re-target from scratch.
