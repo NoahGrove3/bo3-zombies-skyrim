@@ -3145,9 +3145,10 @@ F('fx_whiteout', 'combat', 'No more white screens from frost', 'ready', 'Found i
   how='Heavy with the Glacier Greatsword among many frozen dead; the Frostmourn\'s heavy.', look='Frost you can see through, never a white screen.', since=NB57)
 F('st_soak2', 'stability', 'The soak test at night 12', 'passed', 'Dec 6: nights 2, 3 and 12 played through with fast kills (54 of the dead at once at night 12) - no crash.', since=NB57)
 F('sp_ours', 'spells', 'Our own spells, every one', 'building', 'Your picks (Dec 6): the 35 spells from Mysticism (29) and Apocalypse (6) rebuilt as ours from Skyrim\'s textures and models and our element kit, so neither mod is needed - Skyrim\'s own and the DLCs\' stay as they are. The 25 combat spells keep what they do (held streams stay held) with new names you pick; the 10 summons keep Skyrim\'s creatures with our own arrival and leaving. Each shown here as a 3D preview first, to keep or redo, then built into the game.')
-INSTALLED = {'sha': 'e31fbd1', 'date': '2026-12-06', 'label': 'The gallery\'s fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate',
-             'extra': 'The DLL and .asi from e31fbd1 (with the kill look per element and the wedged dead set down). Graphics: Community Shaders\' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6).'}
+INSTALLED = {'sha': '0e996d9', 'date': '2026-12-06', 'label': 'The gallery\'s fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate',
+             'extra': 'The DLL and .asi from 0e996d9 (the kill look per element, the wedged dead set down, at most 45 at once). Graphics: Community Shaders\' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6).'}
 INSTALLS['e31fbd1'] = '2026-12-06'
+INSTALLS['0e996d9'] = '2026-12-06'
 LATEST = dict(build=NB57, when='Dec 6, night', title='The gallery, hits that land, frame rate', changes=[
     'Your steps for when you get home, at the top of this page.',
     'The Gallery at the bottom: every class move, relic and Tablet weapon photographed in the game - keep or redo each.',
@@ -3159,9 +3160,9 @@ LATEST = dict(build=NB57, when='Dec 6, night', title='The gallery, hits that lan
 ])
 SYSTEMS_CHECKED = NB57
 NB58 = '8aaea46'
-F('st_wedged', 'stability', 'No more of the dead wedged in stone', 'building', 'Found in the soak (Dec 6, night 4): the wave\'s last stood inside the shrine\'s pillar beside you for minutes, out of every blow\'s reach. One that stands by you 10 s without a swing (not a dancer, a gold statue or the paralysed) now rises again a few steps off.', since='e31fbd1')
+F('st_wedged', 'stability', 'No more of the dead wedged in stone', 'building', 'Found in the soak (Dec 6, night 4): the wave\'s last stood inside the shrine\'s pillar beside you for minutes, out of every blow\'s reach. One alone by you that stands 10 s without a swing (not a dancer, a gold statue or the paralysed) now rises again a few steps off; a crowd waiting its turn is left alone (fixed after the night-14 soak).', since='09e1add')
 F('ui_mappanel', 'hud', 'The map\'s cities panel in the Ember Tally look', 'building', 'The UI pass (Dec 6): the place, the night and THE CITIES in the menus\' spaced capitals, the tabs\' ember underline, an ember edge.', since='e31fbd1')
-F('fx_killlook', 'combat', 'A kill look for every element', 'building', 'Your pick (Dec 6, "every hit lands"): a kill where an element has just burst - a class blade\'s, a relic\'s, a Tablet weapon\'s or a flask\'s impact, or any of Skyrim\'s blasts - dies that element\'s death (Frozen Electrocuted Combustion: burned, frozen to ice, shocked to char, sunlit, arcane), not only kills by our spells. Poison and blood have no death of their own in FEC yet.',
+F('fx_killlook', 'combat', 'A kill look for every element', 'ready', 'Your pick (Dec 6, "every hit lands"): a kill where an element has just burst - a class blade\'s, a relic\'s, a Tablet weapon\'s or a flask\'s impact, or any of Skyrim\'s blasts - dies that element\'s death (Frozen Electrocuted Combustion: burned, frozen to ice, shocked to char, sunlit, arcane), not only kills by our spells. Poison and blood have no death of their own in FEC yet. Seen in the game\'s log (Dec 6): the Glacier Greatsword\'s heavy kill died a frost death.',
   how='Kill the dead with each element\'s weapons (the Glacier Greatsword, Otar\'s storm relic, the Scythe\'s fire, the holy staff).', look='Each dies its element\'s way.', since=NB58)
 LATEST['changes'].insert(3, 'A kill look for every element: what an element\'s impact kills dies its death (burned, frozen, shocked) - in the build after this one.')
 SYSTEMS_CHECKED = 'e31fbd1'
@@ -3223,9 +3224,11 @@ DECIDED[:0] = [
     dict(when='2026-12-06', sys='spells', q='Where you see them first?', pick='In the workshop', where='chat', done='On your character in the 3D viewer with the spell\'s new effect, to keep or redo.'),
 ]
 F('sp_castanims', 'spells', 'Our own casting animations', 'idea', 'Your ask and picks (Dec 6): every casting animation ours, one motion per element (fire thrown, frost pushed out, shock snapped from the fingers, sun raised overhead, arcane drawn as a rune), a new motion at each ladder\'s rung 4; charge, release, held streams, dual cast, summon and the readied idle. Shown in the workshop first; then the four casting animation mods come out.')
+# ---- Dec 6, 21:15-21:27: the 0e996d9 build in the game
+F('st_soak3', 'stability', 'The soak at night 14 with 45 at once', 'passed', 'Dec 6: night 14, 45 of the dead at once (your cap) for six minutes with steady kills - 73-80 fps (54 at once had been 52 fps), no crash.', since='0e996d9')
 NB59 = 'e31fbd1'
-F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'building', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', since='301ff9a')
-SYSTEMS_CHECKED = '0e996d9'   # (the log line only)
+F('nt_cap45', 'nights', 'At most 45 of the dead at once', 'ready', 'Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.', how='Play a late night (12 or more) and let them gather.', look='Never more than 45 round you; the frame rate holds (73-80 fps at night 14 in my soak).', since='301ff9a')
+SYSTEMS_CHECKED = '09e1add'
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's
@@ -3234,7 +3237,7 @@ STEPS = [
     dict(id='dec6_upscaling', what='Download the Community Shaders "Upscaling" add-on (for DLSS and Frame Generation)',
          how='On Nexus open Community Shaders (mod 86492) and look under its Files (or its Requirements / optional features) for "Upscaling" made for version 1.8.4 - your installed version. Download it with "Manual download" into your Downloads folder and tell me; I install it and switch on DLSS Quality + DLSS Frame Generation. (Your Community Shaders log says the Upscaling feature is off because its files are missing.)'),
     dict(id='dec6_fps', what='Check the frame rate with the lighter settings I made',
-         how='Shadows 2048 and 5000 far, grass to 5000, Screen Space GI at lower quality, volumetric light quality 1 - measured 77 to 91-94 fps at the same spot. If anything looks worse than you want, tell me which; the old files are in D:\\un_tmp\\_backup_fps_dec6. Then answer the two choices below (Tab/inventory look, how many dead at once).'),
+         how='Shadows 2048 and 5000 far, grass to 5000, Screen Space GI at lower quality, volumetric light quality 1 - measured 77 to 91-94 fps at the same spot. If anything looks worse than you want, tell me which; the old files are in D:\\un_tmp\\_backup_fps_dec6. With your cap of 45 at once, night 14 held 73-80 fps in my soak.'),
     dict(id='dec6_newgame', what='Start a new game',
          how='Your saves are cleared (moved to My Games\\Skyrim Special Edition\\_to_delete\\saves-2026-12-06). New game - character, your Helgen companion, Survival on or off.'),
     dict(id='dec6_firsthour', what='Play the first hour: new game to the first freed city',

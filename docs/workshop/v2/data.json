@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "e31fbd1",
+  "sha": "0e996d9",
   "date": "2026-12-06",
   "label": "The gallery's fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate",
-  "extra": "The DLL and .asi from e31fbd1 (with the kill look per element and the wedged dead set down). Graphics: Community Shaders' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6)."
+  "extra": "The DLL and .asi from 0e996d9 (the kill look per element, the wedged dead set down, at most 45 at once). Graphics: Community Shaders' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6)."
  },
  "systems": [
   {
@@ -4196,11 +4196,11 @@
    "sys": "stability",
    "t": "No more of the dead wedged in stone",
    "st": "building",
-   "what": "Found in the soak (Dec 6, night 4): the wave's last stood inside the shrine's pillar beside you for minutes, out of every blow's reach. One that stands by you 10 s without a swing (not a dancer, a gold statue or the paralysed) now rises again a few steps off.",
+   "what": "Found in the soak (Dec 6, night 4): the wave's last stood inside the shrine's pillar beside you for minutes, out of every blow's reach. One alone by you that stands 10 s without a swing (not a dancer, a gold statue or the paralysed) now rises again a few steps off; a crowd waiting its turn is left alone (fixed after the night-14 soak).",
    "how": "",
    "look": "",
    "note": "",
-   "since": "e31fbd1"
+   "since": "09e1add"
   },
   {
    "id": "ui_mappanel",
@@ -4217,8 +4217,8 @@
    "id": "fx_killlook",
    "sys": "combat",
    "t": "A kill look for every element",
-   "st": "building",
-   "what": "Your pick (Dec 6, \"every hit lands\"): a kill where an element has just burst - a class blade's, a relic's, a Tablet weapon's or a flask's impact, or any of Skyrim's blasts - dies that element's death (Frozen Electrocuted Combustion: burned, frozen to ice, shocked to char, sunlit, arcane), not only kills by our spells. Poison and blood have no death of their own in FEC yet.",
+   "st": "ready",
+   "what": "Your pick (Dec 6, \"every hit lands\"): a kill where an element has just burst - a class blade's, a relic's, a Tablet weapon's or a flask's impact, or any of Skyrim's blasts - dies that element's death (Frozen Electrocuted Combustion: burned, frozen to ice, shocked to char, sunlit, arcane), not only kills by our spells. Poison and blood have no death of their own in FEC yet. Seen in the game's log (Dec 6): the Glacier Greatsword's heavy kill died a frost death.",
    "how": "Kill the dead with each element's weapons (the Glacier Greatsword, Otar's storm relic, the Scythe's fire, the holy staff).",
    "look": "Each dies its element's way.",
    "note": "",
@@ -4236,13 +4236,24 @@
    "since": ""
   },
   {
+   "id": "st_soak3",
+   "sys": "stability",
+   "t": "The soak at night 14 with 45 at once",
+   "st": "passed",
+   "what": "Dec 6: night 14, 45 of the dead at once (your cap) for six minutes with steady kills - 73-80 fps (54 at once had been 52 fps), no crash.",
+   "how": "",
+   "look": "",
+   "note": "",
+   "since": "0e996d9"
+  },
+  {
    "id": "nt_cap45",
    "sys": "nights",
    "t": "At most 45 of the dead at once",
-   "st": "building",
+   "st": "ready",
    "what": "Your pick (Dec 6, for frame rate): never more than 45 walk at once (it was up to 96 in a late wave); the night still brings as many, in more turns.",
-   "how": "",
-   "look": "",
+   "how": "Play a late night (12 or more) and let them gather.",
+   "look": "Never more than 45 round you; the frame rate holds (73-80 fps at night 14 in my soak).",
    "note": "",
    "since": "301ff9a"
   }
@@ -5964,6 +5975,11 @@
  ],
  "builds": [
   {
+   "sha": "09e1add0",
+   "when": "2026-12-06 21:26",
+   "what": "The wedged check only for one of the dead alone by you (the soak at night 14: ten of a crowd waiting their turn were set down)."
+  },
+  {
    "sha": "0e996d9c",
    "when": "2026-12-06 20:40",
    "what": "Log: each element death laid on a kill (the first 30), to check the kill looks in the game."
@@ -7374,7 +7390,8 @@
   "badab1f": "2026-12-05 19:58",
   "4135643": "2026-12-06",
   "4634615": "2026-12-06",
-  "e31fbd1": "2026-12-06"
+  "e31fbd1": "2026-12-06",
+  "0e996d9": "2026-12-06"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -40771,7 +40788,7 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "0e996d9",
+ "checked": "09e1add",
  "steps": [
   {
    "id": "dec6_upscaling",
@@ -40781,7 +40798,7 @@
   {
    "id": "dec6_fps",
    "what": "Check the frame rate with the lighter settings I made",
-   "how": "Shadows 2048 and 5000 far, grass to 5000, Screen Space GI at lower quality, volumetric light quality 1 - measured 77 to 91-94 fps at the same spot. If anything looks worse than you want, tell me which; the old files are in D:\\un_tmp\\_backup_fps_dec6. Then answer the two choices below (Tab/inventory look, how many dead at once)."
+   "how": "Shadows 2048 and 5000 far, grass to 5000, Screen Space GI at lower quality, volumetric light quality 1 - measured 77 to 91-94 fps at the same spot. If anything looks worse than you want, tell me which; the old files are in D:\\un_tmp\\_backup_fps_dec6. With your cap of 45 at once, night 14 held 73-80 fps in my soak."
   },
   {
    "id": "dec6_newgame",
@@ -41134,6 +41151,8 @@
   }
  ],
  "shaOrder": {
+  "09e1add": 1796610393,
+  "714389b": 1796609788,
   "78d0044": 1796607787,
   "4a06921": 1796607712,
   "0e996d9": 1796607646,
