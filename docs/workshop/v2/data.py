@@ -3145,11 +3145,12 @@ F('fx_whiteout', 'combat', 'No more white screens from frost', 'ready', 'Found i
   how='Heavy with the Glacier Greatsword among many frozen dead; the Frostmourn\'s heavy.', look='Frost you can see through, never a white screen.', since=NB57)
 F('st_soak2', 'stability', 'The soak test at night 12', 'passed', 'Dec 6: nights 2, 3 and 12 played through with fast kills (54 of the dead at once at night 12) - no crash.', since=NB57)
 F('sp_ours', 'spells', 'Our own spells, every one', 'building', 'Your picks (Dec 6): the 35 spells from Mysticism (29) and Apocalypse (6) rebuilt as ours from Skyrim\'s textures and models and our element kit, so neither mod is needed - Skyrim\'s own and the DLCs\' stay as they are. The 25 combat spells keep what they do (held streams stay held) with new names you pick; the 10 summons keep Skyrim\'s creatures with our own arrival and leaving. Each shown here as a 3D preview first, to keep or redo, then built into the game.')
-INSTALLED = {'sha': '09e1add', 'date': '2026-12-06', 'label': 'The gallery\'s fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate',
-             'extra': 'The DLL and .asi from 09e1add (the kill look per element, the wedged dead set down - only one alone by you, at most 45 at once). Tonight\'s test save moved to My Games\\Skyrim Special Edition\\_to_delete\\test-saves-2026-12-06-night, so New game starts clean. Graphics: Community Shaders\' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6).'}
+INSTALLED = {'sha': 'b9cf256', 'date': '2026-12-06', 'label': 'The scythe\'s fire on its blade; the cloak\'s embers tiny; the kill look per element; at most 45 at once; the wedged dead set down',
+             'extra': 'The DLL and .asi from b9cf256 (the scythe\'s fire on its blade, the cloak\'s tiny embers, the filming commands; with everything since 09e1add). Tonight\'s test save moved to My Games\\Skyrim Special Edition\\_to_delete\\test-saves-2026-12-06-night, so New game starts clean. Graphics: Community Shaders\' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6).'}
 INSTALLS['e31fbd1'] = '2026-12-06'
 INSTALLS['0e996d9'] = '2026-12-06'
 INSTALLS['09e1add'] = '2026-12-06'
+INSTALLS['b9cf256'] = '2026-12-06'
 LATEST = dict(build=NB57, when='Dec 6, night', title='The gallery, hits that land, frame rate', changes=[
     'Your steps for when you get home, at the top of this page.',
     'The Gallery at the bottom: every class move, relic and Tablet weapon photographed in the game - keep or redo each.',

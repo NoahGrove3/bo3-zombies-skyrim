@@ -39,6 +39,8 @@ def build(data, names):
     slot = {'light': 'Light attack (Tier I)', 'heavy': 'Heavy attack (Tier II)', 'special': 'Special (Tier III)'}
     G = []
     G.append(dict(id='spells', title='Class spells', about='All 79 altar spells, by class and ladder. Skyrim\'s own stay as they are; the 35 from Mysticism and Apocalypse are being rebuilt as ours under the names you picked.', items=spells(names)))
+    G.append(dict(id='looks', title='Weapon looks', about='Each weapon\'s look on its blade, as you see it in your hands.', items=[
+        dict(id='wl_scythe', name='Shadowflame Scythe: its fire', grp='Alchemist', sub='Tier III', what='Fixed Dec 6: the fire rides the blade.', status='film')]))
     G.append(dict(id='moves', title='Class weapon moves', about='Each class weapon\'s own Light, Heavy and Special.', items=[
         dict(id=f'mv_{c.lower()}_{k}', name=n, grp=c, sub=slot[k], what='', status='film') for c, l in moves.items() for k, n in l]))
     G.append(dict(id='relics', title='Dragon Priest relics', about='Each relic\'s light hit and heavy.', items=[
@@ -65,5 +67,5 @@ def build(data, names):
             c = clips.get(it['id'])
             if c:
                 it['clip'] = c['url']
-                it.update(status='filmed', filmed=c.get('build', ''))
+                it.update(status='filmed', filmed=c.get('build', ''), check=c.get('check', ''))
     return dict(status=STATUS, groups=G, rig='Filmed in the game: a flat open place in daylight, one of the dead before you, the camera close behind your shoulder, the HUD off.')

@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "09e1add",
+  "sha": "b9cf256",
   "date": "2026-12-06",
-  "label": "The gallery's fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate",
-  "extra": "The DLL and .asi from 09e1add (the kill look per element, the wedged dead set down - only one alone by you, at most 45 at once). Tonight's test save moved to My Games\\Skyrim Special Edition\\_to_delete\\test-saves-2026-12-06-night, so New game starts clean. Graphics: Community Shaders' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6)."
+  "label": "The scythe's fire on its blade; the cloak's embers tiny; the kill look per element; at most 45 at once; the wedged dead set down",
+  "extra": "The DLL and .asi from b9cf256 (the scythe's fire on its blade, the cloak's tiny embers, the filming commands; with everything since 09e1add). Tonight's test save moved to My Games\\Skyrim Special Edition\\_to_delete\\test-saves-2026-12-06-night, so New game starts clean. Graphics: Community Shaders' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6)."
  },
  "systems": [
   {
@@ -7444,7 +7444,8 @@
   "4634615": "2026-12-06",
   "e31fbd1": "2026-12-06",
   "0e996d9": "2026-12-06",
-  "09e1add": "2026-12-06"
+  "09e1add": "2026-12-06",
+  "b9cf256": "2026-12-06"
  },
  "bible": {
   "motto": "Skyrim look, BO3 punch.",
@@ -41606,6 +41607,24 @@
     ]
    },
    {
+    "id": "looks",
+    "title": "Weapon looks",
+    "about": "Each weapon's look on its blade, as you see it in your hands.",
+    "items": [
+     {
+      "id": "wl_scythe",
+      "name": "Shadowflame Scythe: its fire",
+      "grp": "Alchemist",
+      "sub": "Tier III",
+      "what": "Fixed Dec 6: the fire rides the blade.",
+      "status": "filmed",
+      "clip": "/_blob/5e649edcf1004b38287cbe541b4825b1",
+      "filmed": "f7eb85e",
+      "check": "The fire now rides the blade itself: small tongues of real filmed flame along the edge. The cloak's embers are tiny points now."
+     }
+    ]
+   },
+   {
     "id": "moves",
     "title": "Class weapon moves",
     "about": "Each class weapon's own Light, Heavy and Special.",
@@ -41616,7 +41635,10 @@
       "grp": "Summoner",
       "sub": "Light attack (Tier I)",
       "what": "",
-      "status": "film"
+      "status": "filmed",
+      "clip": "/_blob/f9867fb5f78361886144be5b11d7c2cf",
+      "filmed": "f7eb85e",
+      "check": "Against your rule: the radiant burst reads as a purple blob, not small particles. To redo."
      },
      {
       "id": "mv_summoner_heavy",
@@ -41624,7 +41646,10 @@
       "grp": "Summoner",
       "sub": "Heavy attack (Tier II)",
       "what": "",
-      "status": "film"
+      "status": "filmed",
+      "clip": "/_blob/5df30e273be1841d3c54f0828c7ea0d3",
+      "filmed": "f7eb85e",
+      "check": ""
      },
      {
       "id": "mv_summoner_special",
@@ -41640,7 +41665,10 @@
       "grp": "Destruction",
       "sub": "Light attack (Tier I)",
       "what": "",
-      "status": "film"
+      "status": "filmed",
+      "clip": "/_blob/43d0a85fd26d96d20ab9091df4c611ac",
+      "filmed": "f7eb85e",
+      "check": "Against your rule: the Seeker Motes are a spray of big white glowing orbs filling the sky. To redo as small sparks."
      },
      {
       "id": "mv_destruction_heavy",
@@ -42487,6 +42515,7 @@
   }
  ],
  "shaOrder": {
+  "24637e7": 1796616867,
   "b9cf256": 1796616846,
   "f7eb85e": 1796615169,
   "46a34ca": 1796615116,
