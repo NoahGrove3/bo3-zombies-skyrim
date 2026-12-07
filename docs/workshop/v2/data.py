@@ -3112,6 +3112,31 @@ DECISIONS += [
                ('cap45', 'At most 45 at once', 'A middle way.'),
                ('keep', 'Keep it as it is', 'The full crowd; DLSS Frame Generation carries it.')]),
 ]
+# (Dec 6: "Everything ours" - the questions before the big build; 36 spells come from Mysticism and Apocalypse, 25 are ours already, 18 are Skyrim's own)
+DECISIONS += [
+    dict(id='sp_order', sys='spells', q='Our own spells: which ladders first? (79 spells in 21 ladders; 36 now come from Mysticism and Apocalypse)',
+         opts=[('dest', 'Destruction first', 'Fire, Frost, Shock, Sun, Arcane, Walls, Storms - the ones you see most; then the touches, then the summons.'),
+               ('touch', 'Spellsword touches first', 'The 15 touch spells (all Mysticism\'s today) - the smallest set, done fastest; then Destruction, then the summons.'),
+               ('mods', 'The mods\' spells first', 'Only the 36 from Mysticism and Apocalypse, so the mods can come out soonest; Skyrim\'s own and ours after.')]),
+    dict(id='sp_vanilla', sys='spells', q='Skyrim\'s own 18 spells (Firebolt, Fireball, Ice Spike, Chain Lightning, the walls, the atronachs): rebuild them too?',
+         opts=[('ours', 'Rebuild them too', 'Every spell in our own look, matching the weapons - Skyrim\'s versions no longer used.'),
+               ('base', 'Skyrim\'s as the base', 'Keep Skyrim\'s model and sound, add our element kit on top (impact, kill look, tier glow).'),
+               ('keep', 'Leave them as Skyrim\'s', 'Only the mod spells are rebuilt.')]),
+    dict(id='sp_names', sys='spells', q='Their names: the spells keep the names you know, or new ones in our world\'s words?',
+         opts=[('keep', 'Keep the names', 'Firebolt, Throat of the World, Searing Grasp ... as now.'),
+               ('new', 'New names', 'Each named for the Curse\'s world (I write a list for you to pick from).'),
+               ('mix', 'New only for the mods\' ones', 'Skyrim\'s keep theirs; the 36 from the mods get our names.')]),
+    dict(id='sp_streams', sys='spells', q='The held spells (Sunbeam, Daybreak, the three walls, Lightning Storm): keep them as streams you hold?',
+         opts=[('hold', 'Keep them held', 'A stream or wall as long as you hold the button.'),
+               ('burst', 'Cast and release', 'Each becomes one big cast: a beam that fires for a moment, a wall that stands a few seconds.')]),
+    dict(id='sp_summons', sys='spells', q='The summons (40): what is ours about them?',
+         opts=[('arrive', 'Our arrival and leaving', 'Skyrim\'s creatures; our own portal, rise from the ground and death burst for each ladder (the Dead from the earth, the Daedra through fire, the Dwemer in steam ...).'),
+               ('look', 'Arrival plus a look on them', 'As that, and each wears its ladder\'s glow (the tier look, like the weapons), stronger at each rung.'),
+               ('full', 'Our own creatures', 'New creatures built from Skyrim\'s meshes and textures - the biggest job by far.')]),
+    dict(id='sp_preview', sys='spells', q='How you see them before they go in the game:',
+         opts=[('ws', 'In the workshop first', 'Each spell as a 3D preview here to keep or redo, then built into the game.'),
+               ('game', 'Straight into the game', 'Built in the game and photographed for the Gallery to keep or redo.')]),
+]
 F('fx_stagger', 'combat', 'Heavy blows stagger the dead', 'ready', 'Your pick (Dec 6, "every hit lands"): a heavy blow of any blade staggers the one struck (Skyrim\'s own stagger); light blows keep the dead\'s own flinch so they can\'t be stun-locked.',
   how='Heavy attacks on the dead with any blade.', look='Each heavy staggers its target.', since=NB57)
 F('fx_relichits', 'relics', 'Every relic\'s light hit shows', 'ready', 'Found in the gallery (Dec 6): Windcutter\'s, the Sacrifice Knife\'s and the Grief Blade\'s light hits showed nothing; each now lands its element\'s impact. Holy, arcane and shadowfire impacts have their own burst again.',
@@ -3119,7 +3144,7 @@ F('fx_relichits', 'relics', 'Every relic\'s light hit shows', 'ready', 'Found in
 F('fx_whiteout', 'combat', 'No more white screens from frost', 'ready', 'Found in the gallery (Dec 6): the Glacier Greatsword\'s and the Frostmourn Rapier\'s heavies filled the screen with white. No more than four of Skyrim\'s blasts start in any 0.15 s, and frost and the great light are held smaller.',
   how='Heavy with the Glacier Greatsword among many frozen dead; the Frostmourn\'s heavy.', look='Frost you can see through, never a white screen.', since=NB57)
 F('st_soak2', 'stability', 'The soak test at night 12', 'passed', 'Dec 6: nights 2, 3 and 12 played through with fast kills (54 of the dead at once at night 12) - no crash.', since=NB57)
-F('sp_ours', 'spells', 'Our own spells, every one', 'idea', 'Your pick (Dec 6, "Everything ours"): every spell rebuilt as our own from Skyrim\'s textures and models and our element kit - the 34 combat spells (Destruction and the touch spells) first, then the 40 summons (their creatures Skyrim\'s, their casting and arrival ours) - so no spell mod is needed and every spell matches the weapons.')
+F('sp_ours', 'spells', 'Our own spells, every one', 'idea', 'Your pick (Dec 6, "Everything ours"): every spell rebuilt as our own from Skyrim\'s textures and models and our element kit - the 34 combat spells (Destruction and the touch spells) first, then the 40 summons (their creatures Skyrim\'s, their casting and arrival ours) - so no spell mod is needed and every spell matches the weapons. Waiting on your six answers (the Choices, Spells).')
 #PENDING# INSTALLED = {'sha': NB57, 'date': '2026-12-06', 'label': 'The gallery\'s fixes: every relic hit seen, no white screens from frost, heavy blows stagger; lighter graphics settings for frame rate',
 #PENDING#              'extra': 'The DLL and .asi from f745781. Graphics: Community Shaders\' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6).'}
 #PENDING# INSTALLS[NB57] = '2026-12-06'
@@ -3133,6 +3158,11 @@ LATEST = dict(build=NB57, when='Dec 6, night', title='The gallery, hits that lan
     'Soak test at night 12 with 54 of the dead at once: no crash.',
 ])
 SYSTEMS_CHECKED = NB57
+NB58 = '8aaea46'
+F('fx_killlook', 'combat', 'A kill look for every element', 'building', 'Your pick (Dec 6, "every hit lands"): a kill where an element has just burst - a class blade\'s, a relic\'s, a Tablet weapon\'s or a flask\'s impact, or any of Skyrim\'s blasts - dies that element\'s death (Frozen Electrocuted Combustion: burned, frozen to ice, shocked to char, sunlit, arcane), not only kills by our spells. Poison and blood have no death of their own in FEC yet.',
+  how='Kill the dead with each element\'s weapons (the Glacier Greatsword, Otar\'s storm relic, the Scythe\'s fire, the holy staff).', look='Each dies its element\'s way.', since=NB58)
+LATEST['changes'].insert(3, 'A kill look for every element: what an element\'s impact kills dies its death (burned, frozen, shocked) - in the build after this one.')
+SYSTEMS_CHECKED = NB58
 
 
 # (Noah, Dec 6, 19:23: "Save all of the steps I need to complete to the workshop so I know what to do when I get home") the To-Do tab's

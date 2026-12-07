@@ -4185,11 +4185,22 @@
    "sys": "spells",
    "t": "Our own spells, every one",
    "st": "idea",
-   "what": "Your pick (Dec 6, \"Everything ours\"): every spell rebuilt as our own from Skyrim's textures and models and our element kit - the 34 combat spells (Destruction and the touch spells) first, then the 40 summons (their creatures Skyrim's, their casting and arrival ours) - so no spell mod is needed and every spell matches the weapons.",
+   "what": "Your pick (Dec 6, \"Everything ours\"): every spell rebuilt as our own from Skyrim's textures and models and our element kit - the 34 combat spells (Destruction and the touch spells) first, then the 40 summons (their creatures Skyrim's, their casting and arrival ours) - so no spell mod is needed and every spell matches the weapons. Waiting on your six answers (the Choices, Spells).",
    "how": "",
    "look": "",
    "note": "",
    "since": ""
+  },
+  {
+   "id": "fx_killlook",
+   "sys": "combat",
+   "t": "A kill look for every element",
+   "st": "building",
+   "what": "Your pick (Dec 6, \"every hit lands\"): a kill where an element has just burst - a class blade's, a relic's, a Tablet weapon's or a flask's impact, or any of Skyrim's blasts - dies that element's death (Frozen Electrocuted Combustion: burned, frozen to ice, shocked to char, sunlit, arcane), not only kills by our spells. Poison and blood have no death of their own in FEC yet.",
+   "how": "Kill the dead with each element's weapons (the Glacier Greatsword, Otar's storm relic, the Scythe's fire, the holy staff).",
+   "look": "Each dies its element's way.",
+   "note": "",
+   "since": "8aaea46"
   }
  ],
  "decisions": [
@@ -4234,6 +4245,128 @@
      "id": "keep",
      "name": "Keep it as it is",
      "about": "The full crowd; DLSS Frame Generation carries it."
+    }
+   ]
+  },
+  {
+   "id": "sp_order",
+   "sys": "spells",
+   "q": "Our own spells: which ladders first? (79 spells in 21 ladders; 36 now come from Mysticism and Apocalypse)",
+   "opts": [
+    {
+     "id": "dest",
+     "name": "Destruction first",
+     "about": "Fire, Frost, Shock, Sun, Arcane, Walls, Storms - the ones you see most; then the touches, then the summons."
+    },
+    {
+     "id": "touch",
+     "name": "Spellsword touches first",
+     "about": "The 15 touch spells (all Mysticism's today) - the smallest set, done fastest; then Destruction, then the summons."
+    },
+    {
+     "id": "mods",
+     "name": "The mods' spells first",
+     "about": "Only the 36 from Mysticism and Apocalypse, so the mods can come out soonest; Skyrim's own and ours after."
+    }
+   ]
+  },
+  {
+   "id": "sp_vanilla",
+   "sys": "spells",
+   "q": "Skyrim's own 18 spells (Firebolt, Fireball, Ice Spike, Chain Lightning, the walls, the atronachs): rebuild them too?",
+   "opts": [
+    {
+     "id": "ours",
+     "name": "Rebuild them too",
+     "about": "Every spell in our own look, matching the weapons - Skyrim's versions no longer used."
+    },
+    {
+     "id": "base",
+     "name": "Skyrim's as the base",
+     "about": "Keep Skyrim's model and sound, add our element kit on top (impact, kill look, tier glow)."
+    },
+    {
+     "id": "keep",
+     "name": "Leave them as Skyrim's",
+     "about": "Only the mod spells are rebuilt."
+    }
+   ]
+  },
+  {
+   "id": "sp_names",
+   "sys": "spells",
+   "q": "Their names: the spells keep the names you know, or new ones in our world's words?",
+   "opts": [
+    {
+     "id": "keep",
+     "name": "Keep the names",
+     "about": "Firebolt, Throat of the World, Searing Grasp ... as now."
+    },
+    {
+     "id": "new",
+     "name": "New names",
+     "about": "Each named for the Curse's world (I write a list for you to pick from)."
+    },
+    {
+     "id": "mix",
+     "name": "New only for the mods' ones",
+     "about": "Skyrim's keep theirs; the 36 from the mods get our names."
+    }
+   ]
+  },
+  {
+   "id": "sp_streams",
+   "sys": "spells",
+   "q": "The held spells (Sunbeam, Daybreak, the three walls, Lightning Storm): keep them as streams you hold?",
+   "opts": [
+    {
+     "id": "hold",
+     "name": "Keep them held",
+     "about": "A stream or wall as long as you hold the button."
+    },
+    {
+     "id": "burst",
+     "name": "Cast and release",
+     "about": "Each becomes one big cast: a beam that fires for a moment, a wall that stands a few seconds."
+    }
+   ]
+  },
+  {
+   "id": "sp_summons",
+   "sys": "spells",
+   "q": "The summons (40): what is ours about them?",
+   "opts": [
+    {
+     "id": "arrive",
+     "name": "Our arrival and leaving",
+     "about": "Skyrim's creatures; our own portal, rise from the ground and death burst for each ladder (the Dead from the earth, the Daedra through fire, the Dwemer in steam ...)."
+    },
+    {
+     "id": "look",
+     "name": "Arrival plus a look on them",
+     "about": "As that, and each wears its ladder's glow (the tier look, like the weapons), stronger at each rung."
+    },
+    {
+     "id": "full",
+     "name": "Our own creatures",
+     "about": "New creatures built from Skyrim's meshes and textures - the biggest job by far."
+    }
+   ]
+  },
+  {
+   "id": "sp_preview",
+   "sys": "spells",
+   "q": "How you see them before they go in the game:",
+   "opts": [
+    {
+     "id": "ws",
+     "name": "In the workshop first",
+     "about": "Each spell as a 3D preview here to keep or redo, then built into the game."
+    },
+    {
+     "id": "game",
+     "name": "Straight into the game",
+     "about": "Built in the game and photographed for the Gallery to keep or redo."
     }
    ]
   }
@@ -5696,6 +5829,7 @@
    "Your steps for when you get home, at the top of this page.",
    "The Gallery at the bottom: every class move, relic and Tablet weapon photographed in the game - keep or redo each.",
    "Every relic's light hit shows; holy, arcane and shadowfire impacts have their burst again.",
+   "A kill look for every element: what an element's impact kills dies its death (burned, frozen, shocked) - in the build after this one.",
    "No white screens: at most four of Skyrim's blasts at once, frost and the great light smaller.",
    "Heavy blows stagger the dead.",
    "Frame rate: lighter shadows, grass, Screen Space GI and volumetric light - 77 to 91-94 fps at the same spot; DLSS + Frame Generation next (your step 1).",
@@ -5712,6 +5846,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "8aaea46d",
+   "when": "2026-12-06 20:11",
+   "what": "Every hit lands: a kill look per element - a kill where an element just burst (a class blade's, a relic's, a Tablet weapon's or a flask's impact, any of Skyrim's blasts) dies that element's death (FEC: burned, frozen, shocked, sunlit, arcane), not only kills by our spells."
+  },
   {
    "sha": "f745781e",
    "when": "2026-12-06 20:05",
@@ -40499,7 +40638,7 @@
    "Both come as a city's seal guards, in Armored Champions nights and themed waves, and in the Easter egg dens - not in the ordinary night's crowd."
   ]
  },
- "checked": "f745781",
+ "checked": "8aaea46",
  "steps": [
   {
    "id": "dec6_upscaling",
@@ -40862,6 +41001,8 @@
   }
  ],
  "shaOrder": {
+  "8aaea46": 1796605866,
+  "ab133dc": 1796605776,
   "f745781": 1796605558,
   "f1f757b": 1796603763,
   "2ce411a": 1796603734,
