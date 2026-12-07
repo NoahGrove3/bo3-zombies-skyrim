@@ -4497,6 +4497,10 @@ namespace coa
 						const float a = p->GetAngleZ() + (k - a_count / 2) * 0.35f;
 						const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ std::sin(a) * 450.0f, std::cos(a) * 450.0f, 30.0f };
 						SpawnOne(p, static_cast<int>(i), &at);
+						// (Dec 6, filming the Spells & Abilities clips by day: one raised by hand isn't crumbled by the sun)
+						for (auto& [id, row] : g_ours) {
+							if (auto* z = RE::TESForm::LookupByID<RE::Actor>(id); z && row == i && z->GetPosition().GetDistance(at) < 600.0f) g_devShown.insert(id);
+						}
 					}
 					logger::info("dev: spawned {} x{}", a_row, a_count);
 					return;
