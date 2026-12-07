@@ -374,6 +374,7 @@ namespace coa
 			}
 			if (auto* sp = cache[a_elem]; sp) {
 				Forms::CastOnce(p, sp, a_target, 1.0f, p);
+				if (static int told = 0; told++ < 30) logger::info("fec: {} dies by element {} ({})", a_target->GetName(), a_elem, sp->GetName());
 			}
 		}
 		// (Noah, Dec 6: "every hit lands" - a kill look per element) where an element just burst: a kill there with no element of its
