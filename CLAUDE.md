@@ -119,3 +119,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   They're in Weapons & Effects > Effect references and on each Spells & Abilities card,
   in the workshop database collection `refs`, keyed by the effect's id. Build from the
   reference, under these rules.
+- The order of work (Dec 7): wait until he has given all the reference images, then for each
+  category build the effects from his references, test them in the game, then film them
+  (close up and far). Never film before the references are in.
