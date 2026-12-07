@@ -11,3 +11,6 @@ assets/shrine/motes.png
 assets/fx/Meshes/CurseOfAlduin/fx/portal_red*.nif
 # (Minemiz Archery's - another author's, never committed)
 assets/fx/Meshes/actors/character/_1stperson/animations/OpenAnimationReplacer/mzbw/
+
+# (Dec 7) the reference-model drafts' textures: 900+ MB, rebuilt by tools/refweapons.py; committed once Noah approves each model
+assets/fx/Textures/CurseOfAlduin/ref/
