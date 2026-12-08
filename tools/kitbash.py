@@ -109,21 +109,23 @@ def turn3(s, R):
 SICKLE_C = [(-2.2, 28.0), (-6.0, 29.9), (-10.5, 29.9), (-15.5, 28.2), (-19.6, 25.3), (-22.6, 21.5), (-24.6, 17.2), (-25.9, 13.0), (-26.6, 9.6)]
 SICKLE_HW = [3.2, 3.3, 3.0, 2.5, 2.1, 1.7, 1.25, 0.75, 0.25]
 GLASS = (0.45, 1.0, 0.5)          # (the green glass brought up to acid green)
-DARK = (0.34, 0.40, 0.36)         # (the haft and head: near-black green, as his reference)
+DARK = (0.34, 0.40, 0.36)
+SKULL = (0.20, 0.25, 0.22)        # ("Second skull, darker": dark metal, not bone)         # (the haft and head: near-black green, as his reference)
 
 
-def crescent(move=(0, 0), scale=1.0):
+def crescent(move=(0, 0), scale=1.0, hw=None, cut=0.2):
     b = biggest(part('weapons/glass/glassgreatsword.nif', '1stPersonGlassGreatSword01:1'))
     # (the sword's stepped shoulder by its guard is left off: the sickle's glass runs clean out of the head)
     u = np.unique(b['F']); y0, y1 = b['V'][u, 1].min(), b['V'][u, 1].max()
-    b = keep(b, lambda c: c[:, 1] > y0 + 0.2 * (y1 - y0))
+    b = keep(b, lambda c: c[:, 1] > y0 + cut * (y1 - y0))
     C = (np.array(SICKLE_C) - SICKLE_C[0]) * scale + SICKLE_C[0] + np.array(move)
-    b = bend(b, C, np.array(SICKLE_HW) * scale, zs=1.25)
+    b = bend(b, C, np.array(hw if hw is not None else SICKLE_HW) * scale, zs=1.25)
     b['tint'] = GLASS; b['glow'] = 0.10; b['name'] = 'Blade'
     return b
 
 
 def skull(at, scale=0.2, tint=(0.30, 0.37, 0.33)):
+    at = (at[0], at[1], at[2])
     out = []
     for face in (1, -1):
         s = part('clutter/bones/humanskullfullstatic.nif', 'Skull:0')
@@ -139,10 +141,24 @@ def skull(at, scale=0.2, tint=(0.30, 0.37, 0.33)):
 
 def sickle(v):
     P = []
-    if v == 'a':     # Glass: the glass war axe's own frame (its horned crest, scaled haft), darkened; its blades gone
+    if v == 'a':     # Glass (his pick, Dec 8): the glass war axe's own frame (its horned crest, scaled haft), darkened; its blades gone
         f = part('weapons/glass/glasswaraxe.nif', 'GlassWarAxe:0')
         f = place(f, scale=64 / 50.0, move=(0, -8.9, 0)); f['tint'] = DARK; f['name'] = 'Haft'; P.append(f)
-        P += skull((0, 25.0, 2.7), 0.26); P.append(crescent((-4.6, -1.6), 0.92))
+        # ("Second skull, darker") two skulls in dark metal: one in the crest, a smaller one below it on the haft
+        P += skull((0, 25.0, 2.7), 0.26, SKULL) + skull((0, 13.4, 2.3), 0.19, SKULL)
+        # ("Wider, smoother blade") the crescent broad where it leaves the head's left wing, no shoulder
+        P.append(crescent((-3.4, -1.4), 0.95, hw=(4.7, 4.5, 4.1, 3.6, 3.0, 2.4, 1.7, 0.95, 0.25), cut=0.3))
+        # ("Bat-wing back spikes") the glass war axe's own back blade, where its frame holds it, in the head's dark metal
+        w = part('weapons/glass/glasswaraxe.nif', 'GlassWarAxe:1')
+        w = keep(w, lambda c: c[:, 0] > 0.8); w = biggest(w)
+        w = place(w, scale=64 / 50.0, move=(0, -8.9, 0)); w = place(w, scale=0.56, move=(1.6, -1.5, 0), about=(3.0, 27.0)); w['tint'] = (0.30, 0.36, 0.33); w['name'] = 'Wing'; P.append(w)
+        # ("Longer spear pommel") a straight spear point under the haft's foot: the glass greatsword's own point, darkened
+        e = biggest(part('weapons/glass/glassgreatsword.nif', '1stPersonGlassGreatSword01:1'))
+        u = np.unique(e['F']); y0, y1 = e['V'][u, 1].min(), e['V'][u, 1].max()
+        e = keep(e, lambda c: c[:, 1] > y0 + 0.72 * (y1 - y0))
+        u = np.unique(e['F']); base = e['V'][u, 1].min()
+        e['V'] = (e['V'] - [0, base, 0]) * [0.62, -0.52, 1.5] + [0, -24.5, 0]; e['F'] = e['F'][:, ::-1]; e = renormal(e)
+        e['tint'] = (0.24, 0.33, 0.28); e['name'] = 'Pommel'; P.append(e)
     if v == 'b':     # Daedric: the Daedric war axe, its axe blade cut away - the barbed black head and haft
         f = part('weapons/daedric/daedricwaraxe.nif', 'DaedricWarAxe:0')
         f = place(f, scale=64 / 67.7, move=(0, -9.2, 0)); f['tint'] = (0.8, 0.9, 0.82); f['name'] = 'Haft'
