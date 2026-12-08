@@ -157,13 +157,30 @@ def look(v, t):
                 ln = random.uniform(4, 7) * k * (0.4 + 0.6 * tp)   # (Dec 7: in the game the fizz barely showed - a taller band, brighter)
                 quads.append(((x - nx * 0.3, y - ny * 0.3, side * 0.3), (nx, ny * 0.6 + 0.4, 0), (tx, ty, 0), ln, 2.6, side * 0.3, tp))
         strips(L, 'acid_bubbles.dds', 4, quads, 0.55, 4.0)
-    else:   # vapor: fumes off the edge, rising out and up
-        for x, y, tx, ty, nx, ny, tp in points(2):
+    else:
+        # (Noah, Dec 7, his pick: C vapor - "Smaller at Legendary", "Make the effect more in the shape of the blade with particle
+        # effects and green acid mist coming off of it") a low mist hugging both edges of the blade the whole way to its point,
+        # short and dense so it reads as the blade's own outline; fine acid particles rising off the edge through it
+        kk = [0, 1.0, 1.2, 1.4][t]
+        for x, y, tx, ty, nx, ny, tp in points(1):
             for side in (-1, 1):
-                ln = random.uniform(8, 16) * k * (0.35 + 0.65 * tp)
-                d = np.array([nx * 0.7, ny * 0.7 + 0.5, side * 0.25]); d /= np.linalg.norm(d)
-                quads.append(((x, y, side * 0.25), tuple(d), (tx, ty, 0), ln, 3.0 * k, 0.0, 0.8 * tp))
-        strips(L, 'acid_vapor.dds', 4, quads, 0.18, 1.6)
+                ln = random.uniform(2.5, 5.0) * kk * (0.3 + 0.7 * tp)
+                d = np.array([nx * 0.85, ny * 0.85 + 0.25, side * 0.35]); d /= np.linalg.norm(d)
+                quads.append(((x - nx * 0.4, y - ny * 0.4, side * 0.2), tuple(d), (tx, ty, 0), ln, 1.7, 0.0, 0.85 * tp))
+        strips(L, 'acid_vapor.dds', 4, quads, 0.22, 1.5)
+        # the particles: motes of acid lifting off the edge (Skyrim-style rising motes, our flipbook), a few more each tier
+        pts = points(1)
+        step = [0, 3, 2, 2][t]
+        for i, (x, y, tx, ty, nx, ny, tp) in enumerate(pts[::step]):
+            if tp < 0.25: continue
+            h = random.uniform(3, 5.5) * kk * tp; w = 0.9 + 0.3 * kk
+            L.append(f'shape mote{i} tex={FX}motes_rise.dds color=0.5,1.0,0.3,1 scale=1.4 blend=add single=0 flip=16x16 fps={random.uniform(50, 66):.1f} phase={random.uniform(0, 4):.2f} at=0,0,0')
+            ux, uy = nx * 0.6, ny * 0.6 + 0.8; n = math.hypot(ux, uy); ux, uy = ux / n, uy / n
+            cu, cv = 1 / 16, 1 / 16
+            for along, across, u, vv in ((h, -w, 0, 0), (h, w, cu, 0), (0, w, cu, cv), (0, -w, 0, cv)):
+                X = x + ux * along + tx * across; Y = y + uy * along + ty * across
+                L.append(f'v {X:.3f} {Y:.3f} {random.uniform(-0.3, 0.3):.3f} {u:.5f} {vv:.5f} 1 1 1 1')
+            L += ['t 0 1 2', 't 0 2 3']
     write(L, f'sickleacid_{v}_{t}.nif')
 
 

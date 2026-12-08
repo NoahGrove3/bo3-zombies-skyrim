@@ -138,7 +138,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   next hits melt the dead outright. He sends the reference picture for the model.
 - **Tiers (Dec 7):** "remove ascendant upgrade tiers so it's only base-3, three being legendary max level." Base, Tier I,
   Tier II, Legendary. The Ascends are removed entirely (his pick): no Ascend upgrade, no Ascend bonuses.
-- **The sickle's acid look (Dec 7):** his picks: 3 candidates filmed for him to choose (drips, bubbles, vapor); Base has
-  none, the look grows from Tier I to Legendary.
+- **The sickle's acid look (Dec 7):** his pick: **C vapor**, "Smaller at Legendary", and "Make the effect more in the shape
+  of the blade with particle effects and green acid mist coming off of it". Base has none; it grows from Tier I to Legendary.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
