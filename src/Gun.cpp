@@ -2714,6 +2714,31 @@ namespace coa
 		// doesn't get messed up again") the sickle's look is Skyrim's own effect shaders, laid by the game on the blade's own shape
 		// (the model's "M3" shape, tools/outlineweapon.py) - nothing of ours hung on it. The three to film for his pick (dev: acidlook):
 		//   d  the green enchantment glow (EnchGreenFXShader)     e  poison mist (ChaurusPoisonFXShader)     f  both
+		// its strength by tier: Skyrim's own shader at Legendary; at Tier I and II a copy of it made here, its fill, edge glow and
+		// particles turned down (not yet seen in the game - Dec 8, built while his game was closed)
+		RE::TESEffectShader* TierShader(RE::TESEffectShader* a_src, int a_tier)
+		{
+			static std::unordered_map<RE::TESEffectShader*, std::array<RE::TESEffectShader*, 2>> made;
+			if (!a_src || a_tier >= 3 || a_tier < 1) return a_src;
+			auto& row = made[a_src];
+			if (!row[a_tier - 1]) {
+				auto* fac = RE::IFormFactory::GetConcreteFormFactoryByType<RE::TESEffectShader>();
+				auto* c = fac ? fac->Create() : nullptr;
+				if (!c) return a_src;
+				const float k = a_tier == 1 ? 0.45f : 0.7f;
+				c->data = a_src->data;
+				c->fillTexture.textureName = a_src->fillTexture.textureName;
+				c->particleShaderTexture.textureName = a_src->particleShaderTexture.textureName;
+				c->holesTexture.textureName = a_src->holesTexture.textureName;
+				c->membranePaletteTexture.textureName = a_src->membranePaletteTexture.textureName;
+				c->particlePaletteTexture.textureName = a_src->particlePaletteTexture.textureName;
+				c->data.fillTextureEffectPersistentAlphaRatio *= k, c->data.fillTextureEffectFullAlphaRatio *= k;
+				c->data.edgeEffectPersistentAlphaRatio *= k, c->data.edgeEffectFullAlphaRatio *= k;
+				c->data.particleShaderFullParticleBirthRatio *= k;
+				row[a_tier - 1] = c;
+			}
+			return row[a_tier - 1];
+		}
 		void SickleLook(RE::PlayerCharacter* p, int a_tier)
 		{
 			static RE::NiAVObject* had[2] = { nullptr, nullptr };
@@ -2741,15 +2766,17 @@ namespace coa
 			}
 			if (now[0] == had[0] && now[1] == had[1] && a_tier == hadTier && g_acidLook == hadLook) return;
 			if (p) if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
-				if (e && !e->finished && e->target.get().get() == p && e->effectData && (e->effectData == glow || e->effectData == mist)) e->finished = true, e->lifetime = 0.0f;
+				bool ours = false;
+				for (auto* src : { glow, mist }) for (int t = 1; t <= 3; ++t) if (src && e && e->effectData == TierShader(src, t)) ours = true;
+				if (e && !e->finished && e->target.get().get() == p && ours) e->finished = true, e->lifetime = 0.0f;
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
 			had[0] = now[0], had[1] = now[1], hadTier = a_tier, hadLook = g_acidLook;
 			const bool wantGlow = g_acidLook == 'd' || g_acidLook == 'f', wantMist = g_acidLook == 'e' || g_acidLook == 'f';
 			for (auto* n : now) {
 				if (!n) continue;
-				if (wantGlow && glow) p->ApplyEffectShader(glow, -1.0f, nullptr, false, false, n, false);
-				if (wantMist && mist) p->ApplyEffectShader(mist, -1.0f, nullptr, false, false, n, false);
+				if (wantGlow && glow) p->ApplyEffectShader(TierShader(glow, a_tier), -1.0f, nullptr, false, false, n, false);
+				if (wantMist && mist) p->ApplyEffectShader(TierShader(mist, a_tier), -1.0f, nullptr, false, false, n, false);
 				logger::info("sickle look: {} on {} (tier {}, glow {} mist {})", g_acidLook, n->name.c_str(), a_tier, wantGlow && glow, wantMist && mist);
 			}
 		}
