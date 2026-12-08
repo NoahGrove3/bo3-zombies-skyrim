@@ -36,7 +36,6 @@ void MeltInto(RE::Actor* a_a)
 	Gun::Puddle(3, at, 0.45f, 5.0f);
 	AcidCloak(a_a, std::max(2.0f, Settings::CorpseSeconds() * 0.8f));
 }
-bool g_distillArmed = false;    // (Essence Distillation) 25 kills drawn in: the next heavy is the great eruption
 float g_familiarT = 0.0f;       // (Arcane Familiar) seconds left with the wisp beside you
 struct AegisState { int took = 0; float cool = 0; };
 AegisState g_aegis;             // (Spell Aegis) blows the shield has taken, and its rest after it bursts
@@ -105,6 +104,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 50.0f, "");
 				MeltInto(a_target);
 			}
+			logger::info("moves: Melt - {} ({} melting hits left)", a_target->GetName(), g_meltHits);
 			if (g_meltHits == 0) Hud::Hint("Melt spent", 1.2f);
 			return;
 		}
@@ -112,6 +112,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 			// Hooking Slash (Tier I): the blow that lands coats them in acid - its fast burn, renewed by every hit
 			Gun::ElemBurst(7, at, 0.3f, 0.0f, 0.4f);
 			Acidburn(a_target, t);
+			if (static int said = 0; said++ < 40) logger::info("moves: Hooking Slash - acid on {} (tier {})", a_target->GetName(), t);
 		}
 		return;
 	}

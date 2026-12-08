@@ -1005,6 +1005,8 @@ namespace coa
 					}
 				}
 				logger::info("dev: face {} ({:.0f} away)", best ? best->GetName() : "nothing", best ? bd : 0.0f);
+			} else if (cmd == "specialready") {
+				Classes::DevSpecialReady();
 			} else if (cmd == "move" && player) {  // move <light|heavy|block>: the class weapon's move fired now, as a hit on the nearest of the dead would
 				std::string which;
 				in >> which;

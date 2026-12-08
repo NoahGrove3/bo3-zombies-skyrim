@@ -533,6 +533,7 @@ namespace coa
 		RE::EnchantmentItem* BladeLook(const RE::TESObjectWEAP* a_w, int a_tier);   // a sword's look at a tier (nullptr: bare)
 		void               TickShadowflame(float a_delta);
 		float WeaponBlock(RE::Actor* a_by);   // (Noah, Nov 29: the Spellsword's Spell Aegis takes a blocked blow - how much gets through, -1 not its)
+		void               DevSpecialReady();   // (dev: specialready) every class weapon's Special one kill from charged
 		bool               FlaskSwingBlocked(bool a_left);  // a flask in that hand whose next throw isn't ready (its swing held back)
 		RE::TESObjectWEAP* AlchemistKnife();
 		std::string        ArmourSetName(int a_cls, int a_tier);   // (the class armour sets) its name at that tier

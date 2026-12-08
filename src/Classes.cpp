@@ -5450,6 +5450,8 @@ namespace coa::Classes
 	{
 #include "ClassMoves.inl"
 	}
+	// (dev: specialready) the held class weapon's Special one kill from charged - for filming it without 25 kills first
+	void DevSpecialReady() { for (auto& k : g_moveKills) k = 24; logger::info("dev: every Special one kill from charged"); }
 
 	void TickAlchemy(float a_delta)
 	{
