@@ -25,6 +25,7 @@ SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
 SICKLE_MODEL = '/_blob/973269a34ab5ae6e89fffac7a24e0217'
 SICKLE_ACID = '/_blob/351fc52755ba06da1af9205fd84ebfca'
+SICKLE_VAPOR = '/_blob/36403d0289790a95c989849ad85148bd'
 
 TIERS = ['Base', 'Tier I', 'Tier II', 'Legendary']
 SAB = {g['id']: g for g in D['sab']['groups']}
@@ -66,9 +67,9 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
     item('cw_sickle', "Herbalist's Sickle", 'Class weapon - one-handed (war axe swings)', 'doing',
          "Made from your picture (Hunyuan3D-2, textured from the picture so it stays sharp): skull head, side spikes, wrapped grip, "
          "the green-glass edge that glows. The head and blade shine, the handle is matte. In your right hand; the other is free for flasks.",
-         "Pick its acid look: A drips, B bubbles or C vapor - in the game at Tier I, II and Legendary (the picture: rows A, B, C).",
-         ref='wl_sickle', imgs=[[SICKLE_ACID, 'The three acid looks in the game: rows A drips, B bubbles, C vapor; Tier I, II, Legendary'], [SICKLE_REF, 'Your reference'], [SICKLE_MODEL, 'Our model (right) beside your picture'], [SICKLE_GAME, 'In the game, Dec 7']],
-         tiers=look_tiers('The glowing green edge only', ['Acid look, a little', 'Acid look, more', 'Acid look, the most expressive'])),
+         "Your Keep or Redo on its acid look (your pick, C vapor, remade as you asked); then its moves.",
+         ref='wl_sickle', imgs=[[SICKLE_VAPOR, 'Its acid look, your pick: C vapor - the mist along the blade with acid particles, smaller at Legendary (in the game, Dec 8)'], [SICKLE_REF, 'Your reference'], [SICKLE_MODEL, 'Our model (right) beside your picture'], [SICKLE_GAME, 'In the game, Dec 7']],
+         tiers=look_tiers('The glowing green edge only', ['A thin green acid mist along both edges, a few particles rising', 'The mist thicker, more particles', 'The fullest mist and particles - kept close to the blade'])),
     [item('mv_alch_light', 'Hooking slashes', 'Light attack (move)', 'todo', 'Quick hooking slashes that stack acid on the dead: armor melts, the burn grows with each hit.',
           'Built after the acid look is picked; its numbers set then.', numbers=[['Acid debuff', 'set with the moves (stacks, grows each hit)']]),
      item('mv_alch_heavy', 'Reaping spin', 'Heavy attack (move)', 'todo', 'A reaping spin that splashes acid round you.', 'Built after the light attack.'),
@@ -138,10 +139,11 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing='Waiting on your pick of the Herbalist\'s Sickle\'s acid look (A drips, B bubbles, C vapor) - shown in the game at Tier I, II and Legendary on its card.',
-    next=['You pick the acid look.', 'The sickle\'s light, heavy and special moves, with the acid debuff\'s numbers - filmed at each tier.',
+    doing='The Herbalist\'s Sickle\'s acid look is in (your pick, C vapor, along the blade with particles, smaller at Legendary). Next: its moves.',
+    next=['Your Keep or Redo on the acid look (Phase 1 > Alchemist).', 'The sickle\'s light, heavy and special moves, with the acid debuff\'s numbers - filmed at each tier.',
           'The six flasks, then the Flask Lock Pistol.', 'Then the Summoner: the Void Staff from your reference.'],
     latest=[
+        'The sickle\'s acid look: <b>C vapor</b> (your pick) - a green acid mist along the blade\'s edges with particles rising off it, growing from Tier I, smaller at Legendary than first shown.',
         'The Alchemist\'s weapon is now the <b>Herbalist\'s Sickle</b>, made from your picture - one-handed, war axe swings. The Shadowflame Scythe is gone.',
         'Weapon models are made from your reference with Hunyuan3D-2 on your PC and textured straight from your picture, so they stay sharp. Blades shine; handles and designs are matte.',
         'Tiers end at <b>Legendary</b>: Base, I, II, Legendary. The Ascends are removed.',
@@ -150,7 +152,7 @@ NOW = dict(
     ])
 
 STEPS = [
-    dict(id='dec7_acid', what='Pick the sickle\'s acid look', how='Phase 1 > Alchemist > Herbalist\'s Sickle: A drips, B bubbles or C vapor, each at Tier I, II and Legendary.'),
+    dict(id='dec7_acid', what='Keep or Redo the sickle\'s acid look', how='Phase 1 > Alchemist > Herbalist\'s Sickle: your pick (C vapor) remade along the blade with particles, smaller at Legendary.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
     dict(id='dec7_saves', what='Ignore the test character\'s saves', how='The new "Prisoner" saves from Dec 7 are my sickle test; your own character is untouched.'),
 ]
