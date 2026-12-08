@@ -98,7 +98,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 			// Melt (Legendary): the hit melts one of the night's dead outright; a boss, a champion or a dragon takes a heavy wound
 			--g_meltHits;
 			if (Director::IsGreat(a_target)) {
-				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 3.0f * pw, "");
+				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 2.0f, "");   // (Noah, Dec 8: "2 zombies worth of health (15% of their health)")
 				Acidburn(a_target, t);
 				Gun::ElemBurst(7, at, 0.7f, 0.0f, 0.6f);
 			} else {
@@ -189,8 +189,8 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 			Gun::ElemBurst(7, at + RE::NiPoint3{ 0, 0, 30.0f }, 0.45f, 0.03f * static_cast<float>(i), 0.6f);
 		}
 		Gun::Motes(7, me, 0.9f, 1.5f);
-		Tasks::Later(0.2f, [me, r, pw, t] {
-			Gun::AreaHurt(me, r, 0.45f * pw, "");
+		Tasks::Later(0.2f, [me, r, t] {
+			Gun::AreaHurt(me, r, 0.5f, "");   // (Noah, Dec 8: "the spin should do 50% of zombies health")
 			for (auto* f : NearFoes(me, r, 30)) { Acidburn(f, t); Gun::Knock(f, 0.4f); }
 		});
 		logger::info("moves: Reaping Spin (tier {})", t);

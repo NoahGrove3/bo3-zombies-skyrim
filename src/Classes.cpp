@@ -901,7 +901,6 @@ namespace coa::Classes
 	std::string WonderLineNow();
 	void Tick()
 	{
-		Hud::SetUltimate(-1.0f);   // (Noah, Nov 26 night: "I want to remove the ultimates" - no meter)
 		static auto last = std::chrono::steady_clock::now();
 		if (std::chrono::steady_clock::now() - last < std::chrono::seconds(1)) return;
 		last = std::chrono::steady_clock::now();
@@ -4394,51 +4393,14 @@ namespace coa::Classes
 		menu->uiMovie->Invoke("_root.Menu_mc.UpdateItemCardInfo", nullptr, &card->obj, 1);
 		if (static int said = 0; said++ < 12) logger::info("cards: {} - its card laid over ({}, charge full): {}", nm, field, want);
 	}
-	// ---- (Noah, Nov 26 doc: the ability ladder) the four class weapons: Tier I the light ability, Tier II the heavy, Tier III an
-	// ultimate a heavy attack fires once the kill meter is full (25 kills with the weapon - "Kills only (about 25 to fill)"); each
-	// Ascend +15% damage and +10% size ("+15% damage, +10% size"). His ultimates: the Radiant Quarterstaff's Aetherial Host (three
-	// wolves of light run with you for 15 s), the Carian Wand's Starfall (twelve great bolts rain down in front of you), the
-	// Shadowflame Scythe's Soul Harvest (every dead within 12 m has its soul torn out) and the Spellbound Rapier's Spell Lance (a
-	// long lance of your element pierces everything in a line)
+	// (Noah, Dec 8: "none of the class weapons have ultimates anymore" - only the Specials unlocked at Legendary; the ladder's
+	// kill meter and its four ultimates are gone)
 	namespace
 	{
-		constexpr float      kUltKills = 25.0f;
-		std::array<float, 4> g_ultKills{};
 		float                g_ascK = 1.0f;   // the swing under way's Ascend size (ClassCyclone reads it)
 		int AscOf(const RE::TESForm* a_w) { return std::max(0, Kit::TierOfWeapon(a_w) - 3); }
 		float AscDmg(int a_asc) { return 1.0f + 0.15f * a_asc; }
 		float AscSize(int a_asc) { return 1.0f + 0.10f * a_asc; }
-		int HeldClassWeapon(RE::TESForm** a_out = nullptr)
-		{
-			auto* p = RE::PlayerCharacter::GetSingleton();
-			auto* w = p ? p->GetEquippedObject(false) : nullptr;
-			const int cls = SwordClass(w);
-			if (a_out) *a_out = w;
-			return cls >= 0 && Kit::TierOfWeapon(w) >= 3 ? cls : -1;
-		}
-		void FireUltimate(int a_cls, RE::TESForm* a_w);   // (below: it calls the Soulcaller's wolves)
-	}
-	void LadderKill(RE::Actor* a_killer)
-	{
-		auto* p = RE::PlayerCharacter::GetSingleton();
-		if (!p || a_killer != p) return;
-		if (const int cls = HeldClassWeapon(); cls >= 0) g_ultKills[cls] = std::min(kUltKills, g_ultKills[cls] + 1.0f);
-	}
-	float UltimateFill()
-	{
-		const int cls = HeldClassWeapon();
-		auto* p = RE::PlayerCharacter::GetSingleton();
-		if (cls < 0 || !p || !p->AsActorState()->IsWeaponDrawn()) return -1.0f;
-		return g_ultKills[cls] / kUltKills;
-	}
-	bool TryUltimate()
-	{
-		RE::TESForm* w = nullptr;
-		const int cls = HeldClassWeapon(&w);
-		if (cls < 0 || g_ultKills[cls] < kUltKills) return false;
-		g_ultKills[cls] = 0;
-		FireUltimate(cls, w);
-		return true;
 	}
 	void ClassCyclone(int a_cls, int a_key, int a_t, float a_pw, RE::SpellItem* a_spell, const RE::NiPoint3& a_me, const RE::NiPoint3& a_dir)
 	{
@@ -5892,88 +5854,6 @@ namespace coa::Classes
 				auto* av = p->AsActorValueOwner();  // (a speed change shows once the carry weight is touched)
 				av->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, RE::ActorValue::kCarryWeight, 0.1f);
 				av->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, RE::ActorValue::kCarryWeight, -0.1f);
-			}
-		}
-	}
-	namespace
-	{
-		void FireUltimate(int a_cls, RE::TESForm* a_w)
-		{
-			auto* p = RE::PlayerCharacter::GetSingleton();
-			if (!p) return;
-			{   // (his Sounds tab) each class weapon's Tier III ultimate its own sound
-				using S = gen::Sound;
-				static constexpr S kUlt[4] = { S::sx_radiant_quarterstaff_ultimate, S::sx_carian_wand_ultimate, S::sx_shadowflame_scythe_ultimate, S::sx_spellbound_rapier_ultimate };
-				if (a_cls >= 0 && a_cls < 4) Audio::Ui(kUlt[a_cls], 0.9f);
-			}
-			const int   asc = AscOf(a_w);
-			const float dm = UpgradeMult(3) * (0.7f + 0.3f * Arcana::Power()) * AscDmg(asc), sz = AscSize(asc);
-			const RE::NiPoint3 me = p->GetPosition(), dir = Gun::SwingDir();
-			const RE::NiPoint3 fwd = Flat(dir, p);
-			const float whole = Director::RoundHealth() * gen::kRounds.hpScale;
-			logger::info("ladder: {} ultimate (Ascend {})", a_cls == 0 ? "Aetherial Host" : a_cls == 1 ? "Starfall" : a_cls == 2 ? "Soul Harvest" : "Spell Lance", asc);
-			if (a_cls == 0) {   // Aetherial Host: three wolves of light, 15 s
-				Gun::BlastSound("lightmassive", me, 0.9f);
-				Gun::Ring("void", me, 40.0f, 520.0f * sz, 0.8f);
-				auto* base = SoulWolf();
-				for (int n = 0; n < 3 && base; ++n) {
-					const float a = p->GetAngleZ() + (n - 1) * 0.9f;
-					const RE::NiPoint3 at = me + RE::NiPoint3{ std::sin(a) * 200.0f, std::cos(a) * 200.0f, 0.0f };
-					Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", at, 1.0f, 0.0f, 0.0f, false);
-					Tasks::Later(0.15f + 0.15f * n, [base, at, whole, dm, sz] {
-						auto* pc = RE::PlayerCharacter::GetSingleton();
-						if (!pc || pc->IsDead()) return;
-						if (auto* c = RaiseAlly(pc, base, at, 15.0f, whole * 2.0f * dm, 12)) {
-							c->SetScale(1.15f * sz);
-							c->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, 2.0f * dm);
-							g_soulWolves.push_back({ c->GetHandle(), 0.0f });   // (the Soulcaller's pack: the same white light and eyes)
-						}
-					});
-				}
-			} else if (a_cls == 1) {   // Starfall: twelve great bolts down in front of you, fire, lightning and ice in turn
-				for (int n = 0; n < 12; ++n) {
-					static std::mt19937 rng{ std::random_device{}() };
-					std::uniform_real_distribution<float> u(-1.0f, 1.0f);
-					const float d = 300.0f + 900.0f * (0.5f + 0.5f * u(rng)), side = 450.0f * u(rng);
-					const RE::NiPoint3 right{ fwd.y, -fwd.x, 0.0f };
-					const RE::NiPoint3 at = OnGround(me + fwd * d + right * side, me.z);
-					const int el = n % 3;   // (0 fire, 1 shock, 2 frost)
-					Tasks::Later(0.12f * n, [at, el, dm, sz, whole] {
-						Gun::Meteor(at, false, 0.9f * sz, [el, dm, sz, whole](const RE::NiPoint3& hit) {
-							static constexpr int kB[3] = { 0, 2, 1 };   // (ElemBurst: 0 fire 1 frost 2 shock)
-							static constexpr const char* kS[3] = { "fireball", "runeshock", "frost" };
-							Gun::ElemBurst(kB[el], hit + RE::NiPoint3{ 0, 0, 40.0f }, 1.2f * sz, 0.0f, 0.8f);
-							Gun::BlastSound(kS[el], hit, 0.8f);
-							Gun::AreaHurt(hit, 300.0f * sz, 0.55f * dm, "");
-							(void)whole;
-						});
-					});
-				}
-			} else if (a_cls == 2) {   // Soul Harvest: every one of the dead within 12 m has its soul torn out
-				Gun::BlastSound("bloodplague", me, 0.9f);
-				Gun::Ring("purple", me, 40.0f, 840.0f * sz, 0.9f);
-				for (auto* f : NearFoes(me, 840.0f * sz, 40)) { Picks::SoulTorn(f); Shadowburn(f, 3); }
-				Gun::AreaHurt(me, 840.0f * sz, 2.5f * dm, "");   // (most of the night's dead fall; a boss takes a great wound)
-				(void)whole;
-			} else {   // Spell Lance: a long lance of your element through everything in a line
-				const int key = LookKey(3);
-				Gun::SlashSpec sl;
-				sl.model = ArcModel(key);
-				sl.from = Gun::SwingFrom();
-				sl.dir = dir;
-				sl.roll = Gun::SwingRoll(dir);
-				sl.range = 3200.0f;
-				sl.radius = 170.0f * sz;
-				sl.bolt = true, sl.speed = 2600.0f;
-				sl.scale = 2.4f * sz;
-				sl.share = 1.6f * dm;
-				sl.flingKill = 22.0f;
-				sl.onHit = [key](RE::Actor* a, bool) {
-					if (!a) return;
-					Gun::ElemBurst(key == 5 ? 1 : key == 6 ? 2 : key == 7 ? 4 : key == 8 ? 5 : 0, a->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, 0.6f, 0.0f, 0.5f);
-				};
-				Gun::Slash(sl);
-				Gun::BlastSound("lightmassive", me, 0.8f);
 			}
 		}
 	}

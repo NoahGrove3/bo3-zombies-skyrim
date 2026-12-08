@@ -3545,7 +3545,7 @@
   {
    "id": "cl_ghostcats",
    "sys": "classes",
-   "t": "The spectral cats and the Aetherial Host: purple ghosts",
+   "t": "The spectral cats: purple ghosts",
    "st": "ready",
    "what": "Your ask (Dec 5): \"make the summoners Ethereal saber cats glow purple and are holographic see through like a ghost\". The ghost glow is the robe's dark purple now (it was blue), spread from the outline over the whole body so it shows from every side (it lit only the edges), and the bodies more see-through (30%, was 38%). The same glow is on the Aetherial Host's three wolves and on the dead the Soulcaller's beam holds.",
    "how": "The Summoner's Tier III ultimate, and the Soulcaller: 20 souls for a cat. Walk round them.",
@@ -4381,6 +4381,22 @@
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The sickle's spin and melt numbers?",
+   "pick": "Spin 50% of a zombie's health; a Melt hit on a boss 2 zombies' worth (about 15% of a boss)",
+   "where": "chat",
+   "done": "Built."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "Class weapon ultimates?",
+   "pick": "None - only the Specials unlocked at Legendary",
+   "where": "chat",
+   "done": "Removed from the code, the HUD and the sounds."
+  },
   {
    "when": "2026-12-08",
    "sys": "classes",
@@ -6215,6 +6231,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "pending",
+   "when": "2026-12-08 00:30",
+   "what": "Ultimates removed entirely (your word: only the Specials unlocked at Legendary): the kill meter, the four ultimates and their sounds are gone from the code. The sickle's Reaping Spin now does 50% of a zombie's health; a Melt hit on a boss does 2 zombies' worth. The acid mist rebuilt soft: each wisp fades from the blade to nothing, no hard edges."
+  },
   {
    "sha": "ee0b3ad6",
    "when": "2026-12-08 05:12",

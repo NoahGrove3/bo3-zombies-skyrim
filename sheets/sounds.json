@@ -12803,24 +12803,6 @@
    "use": "(his Sounds tab) Radiant Quarterstaff (Summoner): it hits one of the dead"
   },
   {
-   "id": "sx_radiant_quarterstaff_ultimate",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_sx_radiant_quarterstaff_ultimate",
-   "verify": [],
-   "space": "3d",
-   "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_ultimate_1.wav",
-   "files": [
-    "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\radiant_quarterstaff_ultimate_1.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "loop": false,
-   "use": "(his Sounds tab) Radiant Quarterstaff (Summoner): its Tier III ultimate, Aetherial Host"
-  },
-  {
    "id": "sx_carian_wand_draw",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -12932,24 +12914,6 @@
    "atten": 0,
    "loop": false,
    "use": "(his Sounds tab) Carian Wand (Battle-mage): it hits one of the dead"
-  },
-  {
-   "id": "sx_carian_wand_ultimate",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_sx_carian_wand_ultimate",
-   "verify": [],
-   "space": "3d",
-   "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_ultimate_1.wav",
-   "files": [
-    "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\carian_wand_ultimate_1.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "loop": false,
-   "use": "(his Sounds tab) Carian Wand (Battle-mage): its Tier III ultimate, Starfall"
   },
   {
    "id": "sx_shadowflame_scythe_draw",
@@ -13065,24 +13029,6 @@
    "use": "(his Sounds tab) Shadowflame Scythe (Alchemist): it hits one of the dead"
   },
   {
-   "id": "sx_shadowflame_scythe_ultimate",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_sx_shadowflame_scythe_ultimate",
-   "verify": [],
-   "space": "3d",
-   "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_ultimate_1.wav",
-   "files": [
-    "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\shadowflame_scythe_ultimate_1.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "loop": false,
-   "use": "(his Sounds tab) Shadowflame Scythe (Alchemist): its Tier III ultimate, Soul Harvest"
-  },
-  {
    "id": "sx_spellbound_rapier_draw",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",
@@ -13194,24 +13140,6 @@
    "atten": 0,
    "loop": false,
    "use": "(his Sounds tab) Spellbound Rapier (Spellsword): it hits one of the dead"
-  },
-  {
-   "id": "sx_spellbound_rapier_ultimate",
-   "plugin": "CurseOfAlduin.esp",
-   "localId": "auto",
-   "editorId": "COA_sx_spellbound_rapier_ultimate",
-   "verify": [],
-   "space": "3d",
-   "cat": "sfx",
-   "file": "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_ultimate_1.wav",
-   "files": [
-    "fx\\CurseOfAlduin\\v2\\13_Class_Weapons\\spellbound_rapier_ultimate_1.wav"
-   ],
-   "shift": 0,
-   "layer": "none",
-   "atten": 0,
-   "loop": false,
-   "use": "(his Sounds tab) Spellbound Rapier (Spellsword): its Tier III ultimate, Spell Lance"
   },
   {
    "id": "sx_fire_line_cast",
