@@ -243,6 +243,26 @@ namespace coa
 				logger::info("dev: attack {} ({}) {}", w, ev, ok ? "played" : "refused by the graph");
 				return;
 			}
+			if (cmd == "pull" && player) {
+				// pull [dist] [count]: the nearest of the dead brought to that far in front of you, facing you (filming the melee moves:
+				// a spawned one stands 5 m off, out of a sickle's reach); more than one fanned out round that point
+				float dist = 110.0f;
+				int   count = 1;
+				in >> dist >> count;
+				const float yaw = player->GetAngleZ();
+				auto foes = Gun::FoesNearest(player->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 3000.0f, std::max(1, count));
+				int k = 0;
+				for (auto* f : foes) {
+					const float a = yaw + (static_cast<float>(k) - (static_cast<float>(foes.size()) - 1.0f) * 0.5f) * 0.55f;
+					RE::NiPoint3 at = player->GetPosition() + RE::NiPoint3{ std::sin(a) * dist, std::cos(a) * dist, 0.0f };
+					f->SetPosition(at, true);
+					f->SetAngle({ 0.0f, 0.0f, a + 3.14159f });
+					++k;
+				}
+				logger::info("dev: pull {} of the dead to {:.0f} in front", k, dist);
+				return;
+			}
+			if (cmd == "specialready") { Classes::DevSpecialReady(); return; }
 			if (cmd == "pov") {   // pov <1|3>: first or third person now (filming: the free camera shows your body only from third person)
 				int v = 3;
 				in >> v;
@@ -1005,25 +1025,6 @@ namespace coa
 					}
 				}
 				logger::info("dev: face {} ({:.0f} away)", best ? best->GetName() : "nothing", best ? bd : 0.0f);
-			} else if (cmd == "pull" && player) {
-				// pull [dist] [count]: the nearest of the dead brought to that far in front of you, facing you (filming the melee moves:
-				// a spawned one stands 5 m off, out of a sickle's reach); more than one fanned out round that point
-				float dist = 110.0f;
-				int   count = 1;
-				in >> dist >> count;
-				const float yaw = player->GetAngleZ();
-				auto foes = Gun::FoesNearest(player->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 3000.0f, std::max(1, count));
-				int k = 0;
-				for (auto* f : foes) {
-					const float a = yaw + (static_cast<float>(k) - (static_cast<float>(foes.size()) - 1.0f) * 0.5f) * 0.55f;
-					RE::NiPoint3 at = player->GetPosition() + RE::NiPoint3{ std::sin(a) * dist, std::cos(a) * dist, 0.0f };
-					f->SetPosition(at, true);
-					f->SetAngle({ 0.0f, 0.0f, a + 3.14159f });
-					++k;
-				}
-				logger::info("dev: pull {} of the dead to {:.0f} in front", k, dist);
-			} else if (cmd == "specialready") {
-				Classes::DevSpecialReady();
 			} else if (cmd == "move" && player) {  // move <light|heavy|block>: the class weapon's move fired now, as a hit on the nearest of the dead would
 				std::string which;
 				in >> which;
