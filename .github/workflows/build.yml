@@ -11,10 +11,26 @@ jobs:
     runs-on: windows-latest
     env:
       VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\.vcpkg-cache
+      # (Noah, Dec 8: "Quick DLL builds") a push builds only what testing needs - the plugin and the plugin file, about 6 minutes;
+      # the full mod (every texture, model and sound, zipped) only when the commit says [full] or the build is started by hand
+      FULL: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[full]') }}
     steps:
       - uses: actions/checkout@v4
+        if: env.FULL == 'true'
         with:
           submodules: recursive
+      - uses: actions/checkout@v4   # (quick: the code, and only the few assets the code generation reads)
+        if: env.FULL != 'true'
+        with:
+          submodules: recursive
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/assets/
+            /assets/sound/whisper/
+            /assets/sound/altarvo/
+            /assets/fx/SKSE/
       - name: Sheets preflight and code generation
         run: |
           # (each step stops the build when it fails: PowerShell goes on past a failed program, so a broken preflight went unseen)
@@ -58,7 +74,19 @@ jobs:
             Select-String -Path build.log -Pattern ' error |error C|error LNK|fatal error' | Select-Object -First 40 | ForEach-Object { Write-Output "::error::$($_.Line.Trim())" }
             exit $code
           }
+      - name: Package (quick - the plugin and the plugin file)
+        if: env.FULL != 'true'
+        run: |
+          $v = "0.2.0"
+          $stage = "dist\stage"
+          New-Item -ItemType Directory -Force "$stage\Data\SKSE\Plugins" | Out-Null
+          Copy-Item build\CurseOfAlduin.dll "$stage\CurseOfAlduin.asi"
+          Copy-Item build\CurseOfAlduin.dll "$stage\Data\SKSE\Plugins\CurseOfAlduin.dll"
+          Copy-Item data\CurseOfAlduin.esp "$stage\Data\CurseOfAlduin.esp"
+          python tools/zipdir.py "$stage" "dist\CurseOfAlduin-$v.zip"
+          python tools/zipdir.py build "dist\CurseOfAlduin-$v-pdb.zip" --only CurseOfAlduin.pdb
       - name: Package
+        if: env.FULL == 'true'
         run: |
           $v = "0.2.0"
           $stage = "dist\stage"
@@ -96,6 +124,7 @@ jobs:
           python tools/zipdir.py "$stage" "dist\CurseOfAlduin-$v-textures-tablet.zip" --under Data/Textures/CurseOfAlduin/tablet/   # (Nov 29 night: the Tablet weapons' 4K textures in a file of their own - together they passed 2 GB)
           python tools/zipdir.py build "dist\CurseOfAlduin-$v-pdb.zip" --only CurseOfAlduin.pdb
       - uses: actions/upload-artifact@v4
+        if: env.FULL == 'true'
         continue-on-error: true   # (the release below is what we install; artifacts only add to the storage quota)
         with:
           name: CurseOfAlduin
