@@ -26,6 +26,33 @@ W = {
 }
 
 
+# (Noah, Dec 8: "I think the blade point needs to be sharper") the generator rounds a fine point off: the last few units of the
+# blade drawn in to a needle point - narrowed across, thinned through, and carried on a little further along its line.
+# key: (tip x, tip y, back x, back y, reach) in the posed weapon's side view (tools/sickle_outline.json's frame)
+TIPS = {'sickle': (-25.98, 12.13, -24.08, 18.13, 8.0)}
+
+
+def sharpen(V, tip):
+    V = np.array(V, float)
+    tx, ty, bx, by, R = tip
+    d = np.array([tx - bx, ty - by]); d /= np.linalg.norm(d)
+    nrm = np.array([-d[1], d[0]])
+    P = np.stack([V[:, 0], V[:, 2]], 1)                     # (the kit's x, z are the side view's x, y)
+    rel = P - [tx, ty]
+    along = rel @ d                                          # (0 at the point, negative back along the blade)
+    across = rel @ nrm
+    w = np.clip(1 + along / R, 0, 1)                         # (1 at the point, 0 a reach back)
+    m = (along > -R) & (np.hypot(rel[:, 0], rel[:, 1]) < R * 1.3)
+    f = 1 - 0.85 * w ** 1.5                                  # (narrowed most at the point)
+    ext = 1.6 * w ** 2.5                                     # (and drawn out a little further)
+    across2 = across * np.where(m, f, 1)
+    along2 = along + np.where(m, ext, 0)
+    P2 = np.array([tx, ty]) + np.outer(along2, d) + np.outer(across2, nrm)
+    V[:, 0], V[:, 2] = P2[:, 0], P2[:, 1]
+    V[:, 1] = V[:, 1] * np.where(m, 1 - 0.7 * w ** 1.5, 1)  # (thinned through, to an edge)
+    return V
+
+
 def build(key, glb, picture, posed=True):
     out, length, grip, side, prn, texsize, gloss = W[key][:7]
     pose = W[key][7] if len(W[key]) > 7 and posed else None
@@ -44,6 +71,8 @@ def build(key, glb, picture, posed=True):
             A[:, 0], A[:, 2] = c * x - s_ * z, s_ * x + c * z
             return A
         M.groups = [(gn, m, turn(V, True), turn(N, False), UV, F) for gn, m, V, N, UV, F in M.groups]
+    if posed and key in TIPS:
+        M.groups = [(gn, m, sharpen(V, TIPS[key]), N, UV, F) for gn, m, V, N, UV, F in M.groups]
     if not posed: out = out + '_unposed'
     return pw.finish(M, out, mats, None, prn)
 

@@ -161,6 +161,22 @@ def outline():
     return json.load(open(ROOT / 'tools' / 'sickle_outline.json'))['lines']
 
 
+_SURF = None
+def surface_z(X, Y):
+    """the blade's own face height at a point (the model built unposed, posed as the hand holds it): the film lies just on it,
+    so it never sinks into the glass (flicker) or floats off it (a sheet)"""
+    global _SURF
+    if _SURF is None:
+        import sys; sys.path.insert(0, str(ROOT / 'tools'))
+        from bladeoutline import pose_xy
+        V = np.array([[float(x) for x in l.split()[1:4]] for l in open(ROOT / 'build' / 'priests' / 'sickle_unposed.obj') if l.startswith('v ')])
+        _SURF = (pose_xy(V[:, :2], (6.4, 0.0, 0.0)), np.abs(V[:, 2]))
+    P, Z = _SURF
+    d = np.hypot(P[:, 0] - X, P[:, 1] - Y)
+    m = d < 0.7
+    return float(Z[m].max()) if m.any() else 0.2
+
+
 def blade(v, t):
     """the film laid on both faces of the blade along its edge, as one soft ribbon (no cards, no ends: it thins to nothing at
     both ends and on both sides); its liquid flows slowly toward the point"""
@@ -176,17 +192,20 @@ def blade(v, t):
         d = abs(i - tip) / max(tip, n - 1 - tip)           # (0 at the point, 1 at the far ends)
         if d > reach: return 0.0
         e = 1 - d / max(reach, 1e-3)
-        return min(1.0, e * 3.0) * min(1.0, (1 - d) * 4)      # (thinning in to nothing at its ends: no hard cut-offs)
-    for face, zf in (('a', 0.22), ('b', -0.22)):
+        near = min(1.0, abs(i - tip) / 3.0)                  # (Dec 8, in game: the film's end at the point cut off flat - it thins
+        return min(1.0, e * 3.0) * min(1.0, (1 - d) * 4) * near   #  away to nothing before the point; the drop hangs there)
+    # (Dec 8, in game: it flickered against the blade's faces, and hung off the edge like a band) held clear of the faces, and kept
+    # on the glass: from a little in from the edge out to the very edge, never past it
+    for face, zf in (('a', 1.0), ('b', -1.0)):
         L.append(f'shape film{face} tex={FX}acid_film.dds color=1,1,1,1 scale=1.0 blend=alpha single=0 vscroll={-0.06:.3f} at=0,0,0')
-        ACROSS = ((-1.0, 0.0), (-0.4, 0.8), (0.15, 1.0), (0.6, 0.6), (1.0, 0.0))   # (- in on the glass, + out to the very edge)
+        ACROSS = ((-1.0, 0.0), (-0.65, 0.7), (-0.3, 1.0), (-0.08, 0.7), (0.0, 0.0))   # (in on the glass .. the very edge)
         s = 0.0
         rows = []
         for i in range(n):
             x, y, nx, ny = line[i]
             if i: s += math.hypot(x - line[i - 1][0], y - line[i - 1][1])
             w = weight(i)
-            rows.append([(x + nx * (c * wid - 0.15), y + ny * (c * wid - 0.15), zf, 0.5 + 0.5 * c, s / 30.0, w * fa) for c, fa in ACROSS])
+            rows.append([(x + nx * (c * wid * 1.6), y + ny * (c * wid * 1.6), zf * (surface_z(x + nx * (c * wid * 1.6), y + ny * (c * wid * 1.6)) + 0.06), 0.5 + 0.5 * c, s / 30.0, w * fa) for c, fa in ACROSS])
         k = 0
         for r_ in rows:
             for X, Y, Z, u, vv, al in r_:
@@ -214,7 +233,7 @@ def blade(v, t):
             vi += 4
     # the drop at the point: gathering on it and falling (a camera-facing card hung under the point - small, liquid)
     if t >= 1:
-        x, y = line[tip][0], line[tip][1]
+        x, y = line[tip][0] - 0.48, line[tip][1] - 1.52   # (the point as sharpened, tools/hyweapons.py TIPS: 1.6 further on)
         for k, (ox, ph) in enumerate([(0.0, 0.0)] + ([(1.6, 1.1)] if t == 3 else [])):
             L.append(f'shape drop{k} tex={FX}acid_drip.dds color=1,1,1,1 scale=1.0 blend=alpha billboard=2 single=0 flip=8x4 fps={13 + 2 * k} phase={ph:.2f} at={x + ox:.2f},{y - 3.2:.2f},0')
             w, h = 1.6, 3.4
