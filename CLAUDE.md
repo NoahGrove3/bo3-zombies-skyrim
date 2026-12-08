@@ -131,5 +131,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (close up and far). Never film before the references are in.
 - **One class at a time (Dec 7):** "Let's go through every class completely before we move on to the next one." The
   Alchemist first: the scythe, then every tier of the scythe, then everything else in the class (the flasks, its wonder).
+- **The Alchemist's weapon (Dec 7):** the Shadowflame Scythe is dropped ("it doesn't really match the class's color, and it
+  doesn't really make sense with the Alchemist class"). His picks: the **Herbalist's Sickle**, one-handed (the other hand
+  free for flasks), green-glass edge dripping **acid** (armor melts, damage over time grows each hit). New moves: light,
+  quick hooking slashes that stack acid; heavy, a reaping spin that splashes acid round you; special, every 25 kills your
+  next hits melt the dead outright. He sends the reference picture for the model.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
