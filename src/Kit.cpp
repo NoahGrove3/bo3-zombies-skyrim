@@ -142,9 +142,9 @@ namespace coa::Kit
 				const int k = a_cls == Cls() ? LadderKnown(a_cls, d.ref) : -1;
 				return k >= 0 ? Arcana::Ups(k) : 0;
 			}
-			case Kind::Blade: return st.tier[a_i];
-			case Kind::Armour: return st.tier[a_i];
-			case Kind::Bomb: return st.tier[a_i];
+			case Kind::Blade: return std::min(static_cast<int>(st.tier[a_i]), 3);   // (an old save's Ascends count as Legendary)
+			case Kind::Armour: return std::min(static_cast<int>(st.tier[a_i]), 3);
+			case Kind::Bomb: return std::min(static_cast<int>(st.tier[a_i]), 3);
 			}
 			return 0;
 		}
@@ -173,7 +173,9 @@ namespace coa::Kit
 		}
 		int UpgradeGate(int a_next) { return a_next <= 1 ? 0 : a_next == 2 ? 2 : a_next == 3 ? 4 : 6; }
 		int NightNow() { return Save::Get(gen::kAV_round) + 1; }
-		constexpr int kMaxTier = 3 + 10;  // (ten Ascends at most)
+		// (Noah, Dec 7: "remove ascendant upgrade tiers so it's only base-3, three being legendary max level" - his pick, the
+		// Ascends removed entirely) Base, I, II, then Legendary at the top
+		constexpr int kMaxTier = 3;
 		int ArmoryCost(int a_at)
 		{
 			const int base = a_at <= 3 ? 3000 : a_at <= 6 ? 6500 : 10000;
@@ -181,7 +183,7 @@ namespace coa::Kit
 		}
 		const char* TierLabel(int t)
 		{
-			static constexpr const char* kL[4] = { "Base", "Tier I", "Tier II", "Tier III - Legendary" };
+			static constexpr const char* kL[4] = { "Base", "Tier I", "Tier II", "Legendary" };
 			return t >= 0 && t < 4 ? kL[t] : "Legendary";
 		}
 
@@ -471,7 +473,7 @@ namespace coa::Kit
 			return true;
 		}
 		const int t = ItemTier(c, item);
-		if (t >= kMaxTier) { Hud::Banner(ItemName(c, item) + " has ascended as far as it goes", 2.5f); return false; }
+		if (t >= kMaxTier) { Hud::Banner(ItemName(c, item) + " is Legendary - as far as it goes", 2.5f); return false; }
 		if (freed < UpgradeGate(t + 1) && !Testing()) {
 			Hud::Banner(fmt::format("{}'s next tier waits for {} cities freed ({} of {})", ItemName(c, item), UpgradeGate(t + 1), freed, UpgradeGate(t + 1)), 3.0f);
 			return false;
@@ -572,7 +574,7 @@ namespace coa::Kit
 		for (int i = 0; i < static_cast<int>(defs.size()); ++i) {
 			if (defs[i].kind != Kind::Blade || !(g_cls[c].owned >> i & 1)) continue;
 			auto* w = BladeOf(defs[i].ref);
-			if (w && w == a_w) return g_cls[c].tier[i];
+			if (w && w == a_w) return std::min(static_cast<int>(g_cls[c].tier[i]), 3);
 		}
 		return -1;
 	}
@@ -591,7 +593,7 @@ namespace coa::Kit
 	int ArmourTier(int a_cls)
 	{
 		const int i = ArmourIndex(a_cls);
-		return a_cls >= 0 && a_cls < 4 && i >= 0 && (g_cls[a_cls].owned >> i & 1) ? g_cls[a_cls].tier[i] : -1;
+		return a_cls >= 0 && a_cls < 4 && i >= 0 && (g_cls[a_cls].owned >> i & 1) ? std::min(static_cast<int>(g_cls[a_cls].tier[i]), 3) : -1;
 	}
 	int ArmourRating(int a_cls) { const int t = ArmourTier(a_cls); return t < 0 ? 0 : 10 + 10 * t; }
 	// (Noah: "I want the armor to say damage reduction +5% and go up by 5% per upgrade maxing at 20%") the class's set takes
@@ -599,7 +601,7 @@ namespace coa::Kit
 	float ArmorResist() { const int t = ArmourTier(Cls()); return t < 0 ? 0.0f : std::min(0.20f, 0.05f * static_cast<float>(t + 1)); }
 	// (Noah: "the armor ascending should increase class damage by 5% and cost more each ascend like the other armor sets")
 	// every Ascend of the set past Tier III: +5% to everything your side deals the dead (the price climbs as every Ascend's)
-	float ArmorAscendMult() { return 1.0f + 0.05f * static_cast<float>(std::max(0, ArmourTier(Cls()) - 3)); }
+	float ArmorAscendMult() { return 1.0f; }   // (Dec 7: no Ascends any more)
 
 	// ---- co-op auras ----
 	bool PartyHas(int a_cls)

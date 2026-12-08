@@ -13,7 +13,10 @@ import planartex
 # the blade areas (picture pixels) that burn - not the head's designs or the haft
 # (Noah, Dec 7: "I don't want the bottom of the handle to have the weapon effect, only the top blade" - his pick: the big top
 # blade only, the great crescent)
-BLADES = {'scythe': [
+BLADES = {
+    # (Dec 7: the Herbalist's Sickle - its green-glass crescent, from the head's edge out to the point)
+    'sickle': [[[250, 475], [285, 330], [375, 205], [480, 165], [598, 160], [612, 255], [560, 246], [470, 222], [385, 265], [312, 365], [288, 478]]],
+    'scythe': [
     [[455, 112], [560, 66], [700, 64], [845, 205], [812, 220], [690, 128], [560, 124], [480, 196], [458, 182]]]}
 
 
@@ -26,7 +29,7 @@ def pose_xy(P, pose, normals=False):
     return np.stack([c * Q[:, 0] - s_ * Q[:, 1], s_ * Q[:, 0] + c * Q[:, 1]], 1)
 
 
-def main(key, picture, obj, out, pose=None):
+def main(key, picture, obj, out, pose=None, mirrored=True):
     """(Dec 7, his in-game check: "the effects aren't fully on the blade part") the outline is now the model's own: its side
     silhouette, rasterised from its triangles at 8 px a unit - the flame sits exactly on the blade's edge. The picture only
     picks which stretch of the outline is blade (BLADES, mapped by the shared box)."""
@@ -39,8 +42,8 @@ def main(key, picture, obj, out, pose=None):
     V = np.array(V); F = np.array(F)
     # picture -> model by the shared box (the picture's right is the model's -x, its top the model's +y)
     ys, xs = np.nonzero(mask)
-    sx = -(V[:, 0].max() - V[:, 0].min()) / (xs.max() - xs.min()); sy = -(V[:, 1].max() - V[:, 1].min()) / (ys.max() - ys.min())
-    ox0, oy0 = V[:, 0].min() - sx * xs.max(), V[:, 1].min() - sy * ys.max()
+    sx = (V[:, 0].max() - V[:, 0].min()) / (xs.max() - xs.min()) * (-1 if mirrored else 1); sy = -(V[:, 1].max() - V[:, 1].min()) / (ys.max() - ys.min())
+    ox0, oy0 = V[:, 0].min() - sx * (xs.max() if mirrored else xs.min()), V[:, 1].min() - sy * ys.max()   # (mirrored: the model turned round, its side -z)
     to_pic = lambda x, y: ((x - ox0) / sx, (y - oy0) / sy)
     # the model's silhouette
     k = 8.0; x0, y0 = V[:, 0].min() - 4, V[:, 1].min() - 4
@@ -87,4 +90,5 @@ def main(key, picture, obj, out, pose=None):
 
 if __name__ == '__main__':
     import hyweapons
-    main(*sys.argv[1:5], pose=hyweapons.W[sys.argv[1]][7] if len(hyweapons.W[sys.argv[1]]) > 7 else None)
+    w = hyweapons.W[sys.argv[1]]
+    main(*sys.argv[1:5], pose=w[7] if len(w) > 7 else None, mirrored=w[3][2] < 0)

@@ -136,5 +136,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   free for flasks), green-glass edge dripping **acid** (armor melts, damage over time grows each hit). New moves: light,
   quick hooking slashes that stack acid; heavy, a reaping spin that splashes acid round you; special, every 25 kills your
   next hits melt the dead outright. He sends the reference picture for the model.
+- **Tiers (Dec 7):** "remove ascendant upgrade tiers so it's only base-3, three being legendary max level." Base, Tier I,
+  Tier II, Legendary. The Ascends are removed entirely (his pick): no Ascend upgrade, no Ascend bonuses.
+- **The sickle's acid look (Dec 7):** his picks: 3 candidates filmed for him to choose (drips, bubbles, vapor); Base has
+  none, the look grows from Tier I to Legendary.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).

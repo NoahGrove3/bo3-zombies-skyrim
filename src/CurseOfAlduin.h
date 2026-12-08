@@ -864,6 +864,7 @@ namespace coa
 
 	namespace Gun
 	{
+		inline char g_acidLook = 'a';   // (Dec 7: the Herbalist's Sickle's acid look until Noah picks - a drips, b bubbles, c vapor; dev: acidlook)
 		// (Noah, 2026-11-26: "reduce the amount of ragdoll enemies receive by about half ... other than Alduin's Bane") every push
 		// on the dead - a kill's fall, a blast's force, an ability's knock - at half its strength (the Bane's own throw keeps its)
 		inline constexpr float kRagdoll = 0.5f;

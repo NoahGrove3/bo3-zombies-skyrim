@@ -1223,6 +1223,11 @@ namespace coa
 				Classes::DevScytheSlide(u);
 			} else if (cmd == "nodes") {
 				Gun::DevNodes();
+			} else if (cmd == "acidlook") {  // acidlook <a|b|c>: the sickle's acid look (drips, bubbles, vapor) - the three to film for Noah's pick
+				std::string v;
+				in >> v;
+				if (!v.empty() && v[0] >= 'a' && v[0] <= 'c') Gun::g_acidLook = v[0];
+				logger::info("dev: acidlook {}", Gun::g_acidLook);
 			} else if (cmd == "quit") {  // the game closed to the desktop (so a new build can go in)
 				logger::info("dev: quitting to the desktop");
 				spdlog::default_logger()->flush();

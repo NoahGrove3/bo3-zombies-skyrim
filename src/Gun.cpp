@@ -2727,7 +2727,8 @@ namespace coa
 					// (the class swords: their looks are enchantments now - Classes::BladeLook - nothing hung on the blade)
 					(void)mace; (void)mad; (void)t;
 					// (Noah, Dec 5: "a purple flaming scythe blade") the Shadowflame Scythe's blade burns in violet fire, more each tier
-					// (Dec 7: the scythe dropped for the Herbalist's Sickle - its acid look waits for his reference)
+					// (Noah, Dec 7: the Herbalist's Sickle's acid - "Base none, grows I to III") one of the three looks (tools/acidfx.py)
+					if (mace && t >= 1) want = fmt::format("CurseOfAlduin\\fx\\sickleacid_{}_{}.nif", g_acidLook, t);
 					g_wflameScale = 1.0f;  // (Noah: "I can only see the after images of the effect" - at 0.11 it was a smudge)
 				}
 			}
@@ -4062,6 +4063,10 @@ namespace coa
 					// (the classes' growth: nothing came after a Legendary) Ascend - the top of a ladder grows three times more,
 					// each a share more power (a summon family: harder-hitting summons), at six freed altars, 120 kills each
 					const int lv = Arcana::Level(sp);
+					if (true) {   // (Noah, Dec 7: the Ascends removed - Legendary is the top)
+						Hud::Banner(name + " is Legendary - as far as it goes", 2.5f);
+						return false;
+					}
 					if (lv >= gen::kForgeMax) {
 						Hud::Banner(name + " has ascended as far as it can", 2.5f);
 						return false;
