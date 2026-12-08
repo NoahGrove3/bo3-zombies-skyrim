@@ -149,21 +149,23 @@ def scythe(t):
     L = []
     hmax = [3.6, 4.4, 5.2, 6.2][t]
     quads = []
-    for line, side in ((BLADE_BACK, 1.0), (BLADE_EDGE, -1.0)):
+    # (Dec 7: his new scythe, made from his reference - three blades: the great crescent, the lower curl and the foot's hook)
+    # the outlines of its blades, traced off the clean picture into the model's space (tools/bladeoutline.py), each point with
+    # the way out of the blade
+    import json
+    lines = json.load(open(pathlib.Path(__file__).with_name('scythe_outline.json')))['lines']
+    for line in lines:
         n = len(line)
         for k in range(n):
             a, b = line[max(0, k - 1)], line[min(n - 1, k + 1)]
             tx, ty = b[0] - a[0], b[1] - a[1]; ln = math.hypot(tx, ty) or 1.0; tx, ty = tx / ln, ty / ln
-            nx, ny = -ty, tx
-            # outward: away from the blade's middle (the other edge)
-            o = (BLADE_EDGE if side > 0 else BLADE_BACK)[k]
-            if (line[k][0] - o[0]) * nx + (line[k][1] - o[1]) * ny < 0: nx, ny = -nx, -ny
+            nx, ny = line[k][2], line[k][3]
             f = k / (n - 1)
-            taper = math.sin(math.pi * min(1.0, 0.08 + f * 0.92)) ** 0.5   # (low at the heel, coming to a point at the tip)
-            h = hmax * (0.45 + 0.55 * taper) * random.uniform(0.85, 1.15) * (0.85 if side < 0 else 1.0)
+            taper = math.sin(math.pi * min(1.0, 0.08 + f * 0.92)) ** 0.5   # (low at the ends, coming to a point)
+            h = hmax * (0.45 + 0.55 * taper) * random.uniform(0.85, 1.15)
             w = 2.1
             lean = random.uniform(-0.45, 0.45)   # (out of the blade's plane, either way: depth, not a flat sheet)
-            x0, y0 = line[k]
+            x0, y0 = line[k][0], line[k][1]
             quads.append((x0, y0, tx, ty, nx, ny, h, w, lean))
     # 12 flame shapes, each its own phase: a shape's quads lie far apart along the blade, so no two neighbours flicker alike
     S = 12
