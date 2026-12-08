@@ -4384,6 +4384,14 @@
   {
    "when": "2026-12-08",
    "sys": "classes",
+   "q": "A held heavy set off the Reaping Spin twice - how many?",
+   "pick": "Once per heavy",
+   "where": "chat",
+   "done": "Built: one spin per heavy attack (a second within 1.5 s is a normal blow)."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
    "q": "The Reaping Spin's green blobs - what should it show?",
    "pick": "Just the droplet ring",
    "where": "chat",

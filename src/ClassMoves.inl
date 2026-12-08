@@ -184,6 +184,11 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	if (a_cls == 2) {
 		// Reaping Spin (his pick, Dec 7: "4 m ring of acid splash") the sickle swept round you: acid splashes out in a ring as the blade
 		// passes, burst by burst round the circle, and every one of the dead within 4 m is splashed - hurt and given the acid's burn
+		// (Noah, Dec 8: "Once per heavy" - a held heavy plays two swings, and both spun) one spin to a heavy attack
+		static auto lastSpin = std::chrono::steady_clock::now() - std::chrono::seconds(5);
+		const auto spinNow = std::chrono::steady_clock::now();
+		if (spinNow - lastSpin < std::chrono::milliseconds(1500)) return;
+		lastSpin = spinNow;
 		const float r = 280.0f;   // (4 m)
 		Gun::BlastSound("poisongas", me, 0.7f);
 		const float yaw = p->GetAngleZ();
