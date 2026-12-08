@@ -4384,6 +4384,22 @@
   {
    "when": "2026-12-08",
    "sys": "classes",
+   "q": "The Reaping Spin's green blobs - what should it show?",
+   "pick": "Just the droplet ring",
+   "where": "chat",
+   "done": "The flask's rising motes removed from the spin and from each kill."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "Which acid droplet look (clips a, b, c)?",
+   "pick": "a: fine spray",
+   "where": "chat",
+   "done": "Built as the default."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
    "q": "Real swings did not set off the sickle moves in my test - fix first?",
    "pick": "Yes, fix it first",
    "where": "chat",

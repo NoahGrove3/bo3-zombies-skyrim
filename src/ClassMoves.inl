@@ -152,7 +152,6 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 	if (cls == 2) {
 		// Melt (his pick, Dec 7): every 25 kills, your next 5 hits melt the dead outright
 		if (g_meltHits <= 0) {
-			Gun::Motes(7, at + RE::NiPoint3{ 0, 0, 60.0f }, 0.25f, 0.8f);
 			if (++g_moveKills[2] >= 25) {
 				g_moveKills[2] = 0, g_meltHits = 5;
 				Hud::Hint("Melt: your next 5 hits melt the dead", 2.5f);
@@ -195,7 +194,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 			if (const auto gz = Director::GroundAt(at + RE::NiPoint3{ 0, 0, 120.0f }, 400.0f)) at.z = *gz;
 			AcidSplash(at + RE::NiPoint3{ 0, 0, 10.0f }, 1.4f, 0.03f * static_cast<float>(i));
 		}
-		Gun::Motes(7, me, 0.9f, 1.5f);
+		// (Noah, Dec 8: "Just the droplet ring" - the flask's rising motes floated up across the screen as green blobs: gone)
 		Tasks::Later(0.2f, [me, r, t] {
 			Gun::AreaHurt(me, r, 0.5f, "");   // (Noah, Dec 8: "the spin should do 50% of zombies health")
 			for (auto* f : NearFoes(me, r, 30)) { Acidburn(f, t); Gun::Knock(f, 0.4f); }
