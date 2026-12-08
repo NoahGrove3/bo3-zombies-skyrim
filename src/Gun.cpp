@@ -2741,7 +2741,11 @@ namespace coa
 				}
 			}
 			if (want.empty()) return;
+			// (Dec 8: the sickle's acid floated beside the blade in third person - the copy hung on the first-person arms drew there
+			// too) only the view you're in carries it
+			const bool firstView = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFirstPerson();
 			for (int k = 0; k < 2; ++k) {
+				if ((k == 1) != firstView) { g_wflame.fx[k].Attach(nullptr); continue; }
 				auto* root = p->Get3D(k == 1);
 				auto* node = root ? root->GetObjectByName("WEAPON") : nullptr;
 				// (Noah, Dec 6: "the scythe weapon look [doesn't] properly align with the scythe blade" - hung on WEAPON, the fire sat where
