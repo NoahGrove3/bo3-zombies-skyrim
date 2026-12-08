@@ -25,14 +25,20 @@ RE::NiPoint3 MoveFwd(RE::PlayerCharacter* a_p)
 	return { std::sin(z), std::cos(z), 0.0f };
 }
 int g_moveKills[4]{};          // kills toward each class's Special
-int g_meltHits = 0;             // (the sickle's Melt) hits left that melt the dead outright
+int g_meltHits = 0;
+// (Noah, Dec 8: the flask's gas burst made a green haze over the screen - "Fine acid droplets") the sickle's acid splash: our
+// own droplets flung from where it strikes (tools/acidsplash.py), the size of the blow
+void AcidSplash(const RE::NiPoint3& a_at, float a_scale, float a_delay)
+{
+	Gun::QueueFx(fmt::format("CurseOfAlduin\\fx\\acidsplash_{}.nif", Gun::g_acidSplash), a_at, a_scale, a_delay, 0.8f, false);
+}             // (the sickle's Melt) hits left that melt the dead outright
 // (Noah, Dec 7: the sickle's Special - "next 5 hits melt") one of the dead melted: it falls where it stands and runs into a pool of
 // green acid (the acid flask's own ground pool and rising motes), its body eaten by the acid till it goes
 void MeltInto(RE::Actor* a_a)
 {
 	if (!a_a) return;
 	const RE::NiPoint3 at = a_a->GetPosition();
-	Gun::ElemBurst(7, at + RE::NiPoint3{ 0, 0, 50.0f }, 0.55f, 0.0f, 0.6f);
+	AcidSplash(at + RE::NiPoint3{ 0, 0, 40.0f }, 1.3f, 0.0f);
 	Gun::Puddle(3, at, 0.45f, 5.0f);
 	AcidCloak(a_a, std::max(2.0f, Settings::CorpseSeconds() * 0.8f));
 }
@@ -99,7 +105,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 			if (Director::IsGreat(a_target)) {
 				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 2.0f, "");   // (Noah, Dec 8: "2 zombies worth of health (15% of their health)")
 				Acidburn(a_target, t);
-				Gun::ElemBurst(7, at, 0.7f, 0.0f, 0.6f);
+				AcidSplash(at, 1.2f, 0.0f);
 			} else {
 				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 50.0f, "");
 				MeltInto(a_target);
@@ -110,7 +116,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		}
 		if (!a_power) {
 			// Hooking Slash (Tier I): the blow that lands coats them in acid - its fast burn, renewed by every hit
-			Gun::ElemBurst(7, at, 0.3f, 0.0f, 0.4f);
+			AcidSplash(at, 1.0f, 0.0f);
 			Acidburn(a_target, t);
 			if (static int said = 0; said++ < 40) logger::info("moves: Hooking Slash - acid on {} (tier {})", a_target->GetName(), t);
 		}
@@ -175,7 +181,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
 	if (a_cls == 2 && !a_power) return;   // (the sickle's Hooking Slash works on contact: MovesHit)
 	if (!a_power) return;
-	if (t < kHeavyTier) return;
+	if (t < kHeavyTier) { if (static int said = 0; said++ < 20) logger::info("moves: heavy at tier {} - its heavy waits for Tier II", t); return; }
 	if (a_cls == 2) {
 		// Reaping Spin (his pick, Dec 7: "4 m ring of acid splash") the sickle swept round you: acid splashes out in a ring as the blade
 		// passes, burst by burst round the circle, and every one of the dead within 4 m is splashed - hurt and given the acid's burn
@@ -187,7 +193,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 			const float d = r * (0.55f + 0.35f * static_cast<float>(i % 2));
 			RE::NiPoint3 at = me + RE::NiPoint3{ std::sin(an) * d, std::cos(an) * d, 0.0f };
 			if (const auto gz = Director::GroundAt(at + RE::NiPoint3{ 0, 0, 120.0f }, 400.0f)) at.z = *gz;
-			Gun::ElemBurst(7, at + RE::NiPoint3{ 0, 0, 30.0f }, 0.45f, 0.03f * static_cast<float>(i), 0.6f);
+			AcidSplash(at + RE::NiPoint3{ 0, 0, 10.0f }, 1.4f, 0.03f * static_cast<float>(i));
 		}
 		Gun::Motes(7, me, 0.9f, 1.5f);
 		Tasks::Later(0.2f, [me, r, t] {

@@ -262,6 +262,13 @@ namespace coa
 				logger::info("dev: pull {} of the dead to {:.0f} in front", k, dist);
 				return;
 			}
+			if (cmd == "acidsplash") {   // acidsplash <a|b|c>: the sickle's acid splash (spray, beads, fizz) - the three to film for Noah's pick
+				std::string v;
+				in >> v;
+				if (!v.empty() && v[0] >= 'a' && v[0] <= 'c') Gun::g_acidSplash = v[0];
+				logger::info("dev: acidsplash {}", Gun::g_acidSplash);
+				return;
+			}
 			if (cmd == "specialready") { Classes::DevSpecialReady(); return; }
 			if (cmd == "pov") {   // pov <1|3>: first or third person now (filming: the free camera shows your body only from third person)
 				int v = 3;

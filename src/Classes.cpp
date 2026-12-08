@@ -1859,6 +1859,7 @@ namespace coa::Classes
 		if (g_lastBlade.size() > 400) g_lastBlade.clear();
 		g_lastHit[a_target->GetFormID()] = a_source;
 		if (a_power) g_powerHit.insert(a_target->GetFormID()); else g_powerHit.erase(a_target->GetFormID());
+		if (static int said = 0; said++ < 300) logger::info("hit: you struck {} with {} ({}, foe {})", a_target->GetName(), src ? src->GetName() : "?", a_power ? "power" : "light", Director::IsFoe(a_target));   // (Dec 8: every blow of yours logged)
 		if (!Director::IsFoe(a_target) || a_target->IsDead()) return;
 		if (!src) return;
 		MovesHit(a_target, src, a_power);   // (the class weapons' own Light moves on contact: Radiant Strike, Spellthrust)

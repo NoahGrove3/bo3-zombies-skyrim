@@ -489,6 +489,10 @@ namespace Props
 			auto* proc = p->GetActorRuntimeData().currentProcess;
 			auto* high = proc ? proc->high : nullptr;
 			const bool power = dev ? dev == 2 : high && high->attackData && high->attackData->data.flags.any(RE::AttackData::AttackFlag::kPowerAttack);
+			if (static int said = 0; said++ < 300) {   // (Dec 8, Noah: "fix it first" - real swings didn't set off the sickle's moves in a test: every swing logged)
+				auto* w = p->GetEquippedObject(false);
+				logger::info("swing: {} with {} (dev {}, attack data {})", power ? "heavy" : "light", w ? w->GetName() : "nothing", dev, high && high->attackData ? "yes" : "no");
+			}
 			Picks::WeaponSwing(power);   // (its own swing or heavy sound, the workshop's)
 			Tablet::OnSwing(power);      // (Nov 27: the Tablet weapons' heavies, hit or miss)
 			if (FangInHand(p)) BaneWind(p, power);  // (Noah: every class's every swing - wind slashes down the line that blow the dead FAR away)
