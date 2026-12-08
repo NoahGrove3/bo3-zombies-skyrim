@@ -107,8 +107,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **Weapon models (Dec 7): "The models you made need to look 99% identical to the
   references I gave you."** Every small detail in the reference goes on the model, every
   piece attached (nothing floating or clipping), sharp edges that read as one clean edge,
-  and high-detail textures (never smooth or blocky). Made from his picture with
-  Hunyuan3D-2 on his PC, then cleaned, textured and converted. Because the pictures are
+  and high-detail textures (never smooth or blocky). Made from his picture as one piece
+  on its outline (Dec 8, section 8; Hunyuan3D-2 is dropped), approved from a turntable. Because the pictures are
   other people's art, the released models keep the reference's look with small changes so
   the design is ours (his pick).
 

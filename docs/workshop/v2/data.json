@@ -1395,11 +1395,11 @@
   {
    "id": "cb_limbs",
    "sys": "combat",
-   "t": "Limbs coming off the dead",
-   "st": "ready",
-   "what": "Your picks (the fast version first, Dec 2): an arm or a leg comes off the night's dead where your blow lands - every enemy, the requirement mods' too, folded away at its joint (no cut meshes yet), during the fight and on the killing blow; bosses and champions only as they die. Mod Configuration > Effects > Limbs: off / kills only / full (full by default). Every weapon its own way: blades cut, blunt weapons smash, arrows and bolts tear, fire burns it to ash, frost shatters it, shock blasts it apart - each with your Sounds-tab sound and its look (blood, or the element's burst); cut, smashed and torn limbs fall as Skyrim's bloody arm or leg (a bare bone off a skeleton), tumbling and thudding as they land. A body on the human skeleton that loses a leg while alive drops and crawls at you with your Mixamo Zombie Crawl, biting at your ankles; the others lose their legs only as they die. One-armed ones keep coming. The full version (each body's own mesh cut into real limbs on your PC) comes after.",
-   "how": "Fight a night with a sword, then a mace, a bow and the fire, frost and shock spells; kill some with a power attack. Try MCM > Effects > Limbs on kills only and off.",
-   "look": "Arms and legs folding away at the joint with blood or the element's burst, the limb falling and thudding; legless ones crawling and biting; nothing coming off a boss until it dies.",
+   "t": "Limbs coming off the dead (removed)",
+   "st": "removed",
+   "what": "Removed on Dec 8 (your words: \"remove the enemy dismembering effect because it doesn't look the way I'd hoped it would\", your pick \"All of it\"): no limbs come off the dead, none of them fall apart, and a headshot kill no longer bursts the head. Built in 736d375.",
+   "how": "Fight a night: the dead die whole, whatever you hit them with.",
+   "look": "Nothing comes off the dead.",
    "note": "\"are we able to make it so all enemy limbs are able to fall off like enemy body damage from spells bows or melee weapons\"",
    "since": "2046392"
   },
@@ -4384,6 +4384,62 @@
   {
    "when": "2026-12-08",
    "sys": "classes",
+   "q": "The drop at the blade's tip?",
+   "pick": "Remove the drip",
+   "where": "chat",
+   "done": "Removed."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The sickle's blade effect, remade from Skyrim's own effects - which candidates to film?",
+   "pick": "Enchantment glow (green), poison mist particles, and glow plus mist",
+   "where": "chat",
+   "done": "All three are in build 736d375 as Skyrim's own effect shaders laid on the blade's shape. Waiting to film them in the game for your pick."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "combat",
+   "q": "Which enemy dismembering effect to remove?",
+   "pick": "All of it",
+   "where": "chat",
+   "done": "Limbs coming off, bodies falling apart and headshot head bursts are all off (build 736d375)."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The one-piece sickle's turntable - ready for the game?",
+   "pick": "Approved, put it in game (\"Looks very well done\")",
+   "where": "chat",
+   "done": "Converted and installed. In game you then saw the texture stretched down its sides and a drip that looked wrong - both fixed in build 736d375 (the sides read the picture along their curve; the drip is removed)."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "Ready-made parts look bolted together - which way instead?",
+   "pick": "Reference outline, Skyrim metal",
+   "where": "chat",
+   "done": "The sickle is now one continuous piece cut on your reference's exact outline, with clean edges, the designs raised on it, Skyrim metal and glass grain, and two real Skyrim skulls set in."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "Three sickles assembled from Skyrim parts (Glass, Daedric, Ebony) - which base?",
+   "pick": "A: Glass frame, with a wider smoother blade, back spikes, a longer spear pommel and a second, darker skull",
+   "where": "chat",
+   "done": "Built and shown as a second turntable - you marked it the wrong direction: darker, near black, and the blade should blend into the head like the reference."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The sickle model still looked distorted and its effects wrong after two days - a new strategy?",
+   "pick": "Models from Skyrim parts; effects on the blade itself; turntable approval first; the sickle redone this way",
+   "where": "chat",
+   "done": "Hunyuan3D-2 dropped. New tools read Skyrim's own models from your game, and every model is shown as a spinning turntable beside your reference before it goes in."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
    "q": "How to fix the distorted skulls on the sickle model?",
    "pick": "Both: regenerate the head up close, then sharper detail maps",
    "where": "chat",
@@ -6303,6 +6359,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "736d375d",
+   "when": "2026-12-08 16:35",
+   "what": "The Herbalist's Sickle remade your new way: one piece cut on your reference's outline (approved from its turntable), installed. Its blade effect is now Skyrim's own effect shaders on the blade (three candidates to film: green enchantment glow, poison mist, both); the acid film and the drip are gone. The texture no longer stretches down the model's sides. Dismembering removed entirely (limbs, bodies, head bursts). The acid shows only while the sickle is in the hand. Quick plugin builds; the Nights Survived counter hidden until the first night."
+  },
   {
    "sha": "b6846f75",
    "when": "2026-12-08 10:10",

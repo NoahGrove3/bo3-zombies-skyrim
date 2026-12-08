@@ -18,14 +18,16 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '7718554'          # (what's on his PC now)
-UPDATED = 'Dec 8, 2026, 1 am'
+BUILD = '736d375'          # (what's on his PC now)
+UPDATED = 'Dec 8, 2026, 4:45 pm'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
 SICKLE_MODEL = '/_blob/973269a34ab5ae6e89fffac7a24e0217'
 SICKLE_ACID = '/_blob/351fc52755ba06da1af9205fd84ebfca'
 SICKLE_VAPOR = '/_blob/36403d0289790a95c989849ad85148bd'
+SICKLE_DEC8 = '/_blob/6a41312efb662a97f6d9c96c4a388ca6'      # (the outline model in the game, Dec 8)
+SICKLE_TURN = '/_blob/b9e8133dffc5a58886b4bd982160a730'      # (its approved turntable's close-up)
 
 TIERS = ['Base', 'Tier I', 'Tier II', 'Legendary']
 SAB = {g['id']: g for g in D['sab']['groups']}
@@ -65,17 +67,18 @@ def weapon_card(lid, name, kind, nxt):
 
 ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
     item('cw_sickle', "Herbalist's Sickle", 'Class weapon - one-handed (war axe swings)', 'doing',
-         "Made from your picture (Hunyuan3D-2, textured from the picture so it stays sharp): skull head, side spikes, wrapped grip, "
-         "the green-glass edge that glows. The head and blade shine, the handle is matte. In your right hand; the other is free for flasks.",
-         "Your Keep or Redo on its acid look (your pick, C vapor, remade as you asked). Its three moves are built below.",
-         ref='wl_sickle', imgs=[[SICKLE_VAPOR, 'Its acid look, your pick: C vapor - the mist along the blade with acid particles, smaller at Legendary (in the game, Dec 8)'], [SICKLE_REF, 'Your reference'], [SICKLE_MODEL, 'Our model (right) beside your picture'], [SICKLE_GAME, 'In the game, Dec 7']],
-         tiers=look_tiers('The glowing green edge only', ['A thin green acid mist along both edges, a few particles rising', 'The mist thicker, more particles', 'The fullest mist and particles - kept close to the blade'])),
+         "Remade your new way (Dec 8): one continuous piece cut on your reference's exact outline, so the blade flows out of the head as in "
+         "the picture - clean edges, the designs raised on it, near-black metal with Skyrim's own metal and glass grain, and two real Skyrim "
+         "skulls set in. You approved it from its turntable (\"Looks very well done\"). The blade shines, the handle is matte.",
+         "Your pick of its blade effect, from clips of three candidates made only from Skyrim's own effects: green enchantment glow, poison mist, or both. They are in build 736d375, waiting to be filmed in the game.",
+         ref='wl_sickle', imgs=[[SICKLE_DEC8, 'In the game, Dec 8 (before the sides\' texture fix and with the old acid film, now removed)'], [SICKLE_TURN, 'The turntable you approved'], [SICKLE_REF, 'Your reference']],
+         tiers=look_tiers('The glowing green edge only', ['Its Skyrim effect, faint (once you pick it)', 'Stronger', 'The fullest'])),
     [item('mv_alch_light', 'Hooking Slash', 'Light attack (move) - Tier I', 'doing',
-          'Each light blow that lands coats the dead in acid (your pick, fast burn): a strong burn for 2 s, renewed by every hit, never stacked. A small acid splash where it lands and a green film on the one it eats.',
-          'Filming it at Tier I, II and Legendary for your Keep or Redo.',
+          'Each light blow that lands coats the dead in acid (your pick, fast burn): a strong burn for 2 s, renewed by every hit, never stacked. The struck one hisses and smokes as the acid eats in (your pick, Sizzle on the zombie) - no splash.',
+          'Your pick of the sizzle from clips of its three versions, then filmed at Tier I, II and Legendary.',
           numbers=[['Acid burn', '12% of a zombie\'s health a second for 2 s at base (twice the fire burn), grown by the tier and your Arcana'], ['Renewed', 'each hit resets it to 2 s; no stacks']]),
      item('mv_alch_heavy', 'Reaping Spin', 'Heavy attack (move) - Tier II', 'doing',
-          'The sickle swept round you: acid splashes out in a ring as the blade passes, and every one of the dead within 4 m is splashed (your pick).',
+          'The sickle swept round you once per heavy attack: every one of the dead within 4 m takes the blow and the acid burn, and sizzles (your picks). No splash ring.',
           'Filming it at Tier II and Legendary for your Keep or Redo.',
           numbers=[['Reach', '4 m all round you'], ['Damage', '50% of a zombie\'s health (your number), plus the acid burn'], ['Stagger', 'a light knock']]),
      item('mv_alch_special', 'Melt', 'Special (move) - Legendary', 'doing',
@@ -147,22 +150,22 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing='Fixing the sickle\'s moves after the test clips: the acid splash remade as fine droplets (three looks), and finding why real swings didn\'t set off the moves.',
-    next=['Link your PC (open this chat in the desktop app) so I can test real swings and film the three droplet looks for your pick.', 'Then the moves filmed again at each tier, close and far.', 'Then the six flasks, then the Flask Lock Pistol.'],
+    doing='The Herbalist\'s Sickle is remade your new way and installed (build 736d375). Its blade effect is being redone from Skyrim\'s own effects: three candidates are built and wait to be filmed for your pick.',
+    next=['Film the three blade effects (green enchantment glow, poison mist, both) and the three sizzles in the game, then your picks.', 'Each tier\'s strength of the effect you pick, then the moves filmed close and far.', 'Then the six flasks and the Flask Lock Pistol, then the Summoner - each weapon made the sickle\'s way.'],
     latest=[
-        'No class weapon has an ultimate any more (your word): the kill meter, its bar and the four ultimates are gone; each weapon\'s Special at Legendary is its top move. The sickle\'s acid mist now fades from the blade to nothing - no hard edges.',
-        'The sickle\'s moves (your picks): <b>Hooking Slash</b> at Tier I (acid fast burn, 2 s, renewed each hit), <b>Reaping Spin</b> at Tier II (a 4 m ring of acid splash), <b>Melt</b> at Legendary (every 25 kills, your next 5 hits melt the dead).',
-        'The sickle\'s acid look: <b>C vapor</b> (your pick) - a green acid mist along the blade\'s edges with particles rising off it, growing from Tier I, smaller at Legendary than first shown.',
-        'The Alchemist\'s weapon is now the <b>Herbalist\'s Sickle</b>, made from your picture - one-handed, war axe swings. The Shadowflame Scythe is gone.',
-        'Weapon models are made from your reference with Hunyuan3D-2 on your PC and textured straight from your picture, so they stay sharp. Blades shine; handles and designs are matte.',
+        '<b>New way of making weapons (your picks, Dec 8):</b> the model is cut as one piece on your reference\'s exact outline, you approve it from a spinning turntable beside your reference, and only then does it go into the game. Its effect is made from Skyrim\'s own effects laid on the blade. Every class weapon will be made this way.',
+        'The sickle\'s model: approved from its turntable and installed. The texture no longer stretches down its sides, and the drip at the tip is removed (your notes from the game).',
+        '<b>Dismembering is removed entirely</b> (your pick, All of it): no limbs coming off, no bodies falling apart, no head bursts.',
+        'The sickle\'s moves: <b>Hooking Slash</b> at Tier I (acid fast burn, 2 s, renewed each hit), <b>Reaping Spin</b> at Tier II (4 m, 50% of a zombie\'s health, once per heavy), <b>Melt</b> at Legendary (every 25 kills, your next 5 hits). The struck dead sizzle; the splash is gone.',
+        'No class weapon has an ultimate any more; each weapon\'s Special at Legendary is its top move.',
+        'The Nights Survived counter stays hidden until your first night.',
+        'Builds are quicker: a change to the plugin builds in about 8 minutes; fixes from one test round go into one build.',
         'Tiers end at <b>Legendary</b>: Base, I, II, Legendary. The Ascends are removed.',
-        'The character creator opens with the camera level (it pointed at the sky).',
-        'DLSS and frame generation off (Skyrim\'s TAA instead) - no more after-images of the quests and compass. 503 of your 4K+ textures shrunk to 2K.',
     ])
 
 STEPS = [
-    dict(id='dec8_sickle', what='Try the sickle\'s moves and its softer mist', how='Build 7718554 is installed. Alchemist, sickle drawn: light hits (acid burn), heavy at Tier II (the 4 m acid spin), and at Legendary 25 kills charge Melt. Note what you see on each card.'),
-    dict(id='dec7_acid', what='Keep or Redo the sickle\'s acid look', how='Phase 1 > Alchemist > Herbalist\'s Sickle: your pick (C vapor) remade along the blade with particles, smaller at Legendary.'),
+    dict(id='dec8_film', what='Leave the game closed until you want to play; tell me when I can run it', how='The three blade effects and the sizzles can only be filmed in the game. When you are done playing, say so and I film them and send the clips for your pick.'),
+    dict(id='dec8_refs', what='Send the reference pictures for the next class weapons', how='Each one is made the sickle\'s way from your picture: a clean side view on a plain background works best. Next up: the Summoner\'s Void Staff.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
     dict(id='dec7_saves', what='Ignore the test character\'s saves', how='The new "Prisoner" saves from Dec 7 are my sickle test; your own character is untouched.'),
 ]
