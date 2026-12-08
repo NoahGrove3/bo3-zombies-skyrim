@@ -270,6 +270,7 @@ namespace coa
 				return;
 			}
 			if (cmd == "specialready") { Classes::DevSpecialReady(); return; }
+			if (cmd == "wfdiag") { Gun::DevWfDiag(); return; }
 			if (cmd == "pov") {   // pov <1|3>: first or third person now (filming: the free camera shows your body only from third person)
 				int v = 3;
 				in >> v;

@@ -2257,6 +2257,7 @@ namespace coa
 		// tier's fire (tools/bladefx.py) hung on the weapon itself - its WEAPON node, the weapon's own space - in both views
 		struct WeaponFlame { Spellcraft::Fx fx[2]; std::string path; };
 		WeaponFlame g_wflame;
+		bool g_wfDiag = false;   // dev: wfdiag - where the weapon look and the blade sit, once
 		// (Noah: "tier 1 sends out arc slashes from the blade ... that pierce enemies, swing in the color of the sword"; the
 		// Bane's "white arc aligning with the blade swing angle") a crescent flying out from a swing: placed in the world each
 		// frame (tools/arcfx.py's models, hung on your body's root), turned to the angle the blade swept, cutting through every
@@ -2756,6 +2757,14 @@ namespace coa
 					if (auto* blade = node->GetObjectByName("Blade:1"); blade && blade->parent) host = blade->parent;
 				}
 				g_wflame.fx[k].Attach(host);
+				if (g_wfDiag && k == 0) {
+					auto w = [](RE::NiAVObject* o) { return o ? fmt::format("{} ({:.1f},{:.1f},{:.1f})", o->name.c_str(), o->world.translate.x, o->world.translate.y, o->world.translate.z) : std::string("none"); };
+					std::string kids;
+					if (host) for (auto& ch : host->GetChildren()) if (ch) kids += w(ch.get()) + (ch.get() == g_wflame.fx[k].obj.get() ? "[look] " : " ");
+					logger::info("wfdiag: firstView {} | k{} host {} | kids {}", firstView, k, w(host), kids);
+					if (auto* r1 = p->Get3D(true)) logger::info("wfdiag: 1st WEAPON {}", w(r1->GetObjectByName("WEAPON")));
+					g_wfDiag = false;
+				}
 				// the mace's fire: on the crystal (48.4 up the haft), sized by tier, and always burning upward as real fire does,
 				// however the mace is held or swung
 				if (auto* o = g_wflame.fx[k].obj.get(); o && node && want.starts_with("effects\\")) {
@@ -5160,6 +5169,7 @@ namespace coa
 			Hud::Banner(std::string(L >= 1 ? sh.w1 : "") + (L >= 2 ? std::string(" ") + std::string(sh.w2) : "") + (L >= 3 ? std::string(" ") + std::string(sh.w3) + "!" : ""), 1.6f);
 			logger::info("shout: {} level {}", sh.id, L);
 		}
+		void DevWfDiag() { g_wfDiag = true; }
 	}
 
 }
