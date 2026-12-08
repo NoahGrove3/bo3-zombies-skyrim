@@ -4382,6 +4382,38 @@
  "decisions": [],
  "decided": [
   {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The sickle's acid debuff: how should it work?",
+   "pick": "Fast burn - a strong 2 s burn, each hit renews it, no stacks",
+   "where": "chat",
+   "done": "Built: the Shadowflame's numbers in acid (twice the fire burn: 12% of a zombie's health a second at base, grown by tier and Arcana), 2 s, renewed per hit; a green acid film on the one it eats."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "When does each sickle move unlock?",
+   "pick": "Light at Tier I, Heavy at Tier II, Special at Legendary",
+   "where": "chat",
+   "done": "Built."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The sickle's heavy (reaping spin): what does it do?",
+   "pick": "A 4 m ring of acid splash",
+   "where": "chat",
+   "done": "Built: ten acid bursts follow the blade round you; every one of the dead within 4 m is hurt and given the acid burn."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The sickle's special: how does the melt work?",
+   "pick": "Next 5 hits melt",
+   "where": "chat",
+   "done": "Built: every 25 kills, your next 5 hits kill ordinary dead outright and melt them into green acid; a boss, champion or dragon takes a heavy wound instead."
+  },
+  {
    "when": "2026-12-07",
    "sys": "classes",
    "q": "How should the weapon models be made to match your references?",
@@ -6183,6 +6215,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "ee0b3ad6",
+   "when": "2026-12-08 05:12",
+   "what": "The Herbalist's Sickle's moves (your picks): Hooking Slash (Tier I) coats the dead in acid on each hit - a 2 s fast burn, renewed, no stacks; Reaping Spin (Tier II) splashes acid in a 4 m ring; Melt (Legendary) every 25 kills makes your next 5 hits melt the dead. The old Shadowflame moves are gone from the Alchemist."
+  },
   {
    "sha": "2ad9844a",
    "when": "2026-12-07 00:39",
