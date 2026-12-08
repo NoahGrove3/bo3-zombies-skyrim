@@ -105,3 +105,7 @@ if __name__ == '__main__':
     import hyweapons
     hyweapons.build('sickle', old, pic, posed=False)
     hyweapons.build('sickle', old, pic)
+    # the game holds classweap/sickle.nif (src/Classes.cpp OurLook), not ref/ - keep it the same model
+    import shutil
+    M = hyweapons.ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin'
+    shutil.copyfile(M / 'ref' / 'sickle.nif', M / 'classweap' / 'sickle.nif')
