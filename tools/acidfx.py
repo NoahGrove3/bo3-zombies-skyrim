@@ -109,20 +109,32 @@ def write(L, name):
 
 def strips(L, tex, groups, quads, scroll, bright, blend='add'):
     """quads in `groups` shapes (each its own scroll speed, so nothing moves in lockstep); quad: (root, dir, side, length,
-    width, lean, fade): a strip from the edge out along dir, across it along side, its texture flowing along it"""
+    width, lean, fade): a strip from the edge out along dir, across it along side, its texture flowing along it.
+    (Noah, Dec 8: "it looks like a hard cut - it needs to come from the blade and gradually fade out so no hard lines") each strip
+    is a soft grid, not one hard-edged card: across it, nothing at its two sides rising to its middle; along it, strongest just
+    off the blade and thinning to nothing at its tip - so no strip ever shows an edge or an end"""
+    ACROSS = ((-1.0, 0.0), (-0.5, 0.55), (0.0, 1.0), (0.5, 0.55), (1.0, 0.0))
+    ALONG = ((0.0, 0.7), (0.12, 1.0), (0.35, 0.7), (0.65, 0.28), (1.0, 0.0))
     for g in range(groups):
         sp = scroll * random.uniform(0.75, 1.3)
         L.append(f'shape {tex.split(".")[0]}{g} tex={FX}{tex} color={ACID[0] * bright:.3f},{ACID[1] * bright:.3f},{ACID[2] * bright:.3f},1 scale=1.0 blend={blend} single=0 vscroll={sp:.3f} at=0,0,0')
         vi = 0
         for (rx, ry, rz), (dx, dy, dz), (sx, sy, sz), ln, w, lean, fade in quads[g::groups]:
-            u0 = random.uniform(0, 0.75); v0 = random.uniform(0, 1)
+            u0 = random.uniform(0, 1); v0 = random.uniform(0, 1)
             vlen = ln / 40.0     # (the texture's own scale: 40 units of it a strip's height)
-            for along, across, u, v, f in ((0, -w, u0, v0, fade), (0, w, u0 + 0.25, v0, fade), (ln, w, u0 + 0.25, v0 + vlen, 0.0), (ln, -w, u0, v0 + vlen, 0.0)):
-                X = rx + dx * along + sx * across; Y = ry + dy * along + sy * across; Z = rz + dz * along + sz * across + lean * along
-                c = f if blend == 'add' else 1.0   # (additive fades by its colour, alpha-blended by its alpha)
-                L.append(f'v {X:.3f} {Y:.3f} {Z:.3f} {u:.4f} {v:.4f} {c:.3f} {c:.3f} {c:.3f} {f:.3f}')
-            L += [f't {vi} {vi + 1} {vi + 2}', f't {vi} {vi + 2} {vi + 3}']
-            vi += 4
+            for a, fa in ALONG:
+                for c_, fc in ACROSS:
+                    along, across = a * ln, c_ * w
+                    X = rx + dx * along + sx * across; Y = ry + dy * along + sy * across; Z = rz + dz * along + sz * across + lean * along
+                    f = fade * fa * fc
+                    c = f if blend == 'add' else 1.0   # (additive fades by its colour, alpha-blended by its alpha)
+                    L.append(f'v {X:.3f} {Y:.3f} {Z:.3f} {u0 + 0.5 * (c_ + 1) * 0.5:.4f} {v0 + a * vlen:.4f} {c:.3f} {c:.3f} {c:.3f} {f:.3f}')
+            n = len(ACROSS)
+            for i in range(len(ALONG) - 1):
+                for j in range(n - 1):
+                    p0 = vi + i * n + j
+                    L += [f't {p0} {p0 + 1} {p0 + n + 1}', f't {p0} {p0 + n + 1} {p0 + n}']
+            vi += len(ALONG) * n
 
 
 def points(step):
@@ -167,7 +179,7 @@ def look(v, t):
                 ln = random.uniform(2.5, 5.0) * kk * (0.3 + 0.7 * tp)
                 d = np.array([nx * 0.85, ny * 0.85 + 0.25, side * 0.35]); d /= np.linalg.norm(d)
                 quads.append(((x - nx * 0.4, y - ny * 0.4, side * 0.2), tuple(d), (tx, ty, 0), ln, 1.7, 0.0, 0.85 * tp))
-        strips(L, 'acid_vapor.dds', 4, quads, 0.22, 1.5)
+        strips(L, 'acid_vapor.dds', 4, quads, 0.22, 1.9)   # (a touch brighter: the soft grid loses its hard-edged corners' light)
         # the particles: motes of acid lifting off the edge (Skyrim-style rising motes, our flipbook), a few more each tier
         pts = points(1)
         step = [0, 3, 2, 2][t]
@@ -179,7 +191,8 @@ def look(v, t):
             cu, cv = 1 / 16, 1 / 16
             for along, across, u, vv in ((h, -w, 0, 0), (h, w, cu, 0), (0, w, cu, cv), (0, -w, 0, cv)):
                 X = x + ux * along + tx * across; Y = y + uy * along + ty * across
-                L.append(f'v {X:.3f} {Y:.3f} {random.uniform(-0.3, 0.3):.3f} {u:.5f} {vv:.5f} 1 1 1 1')
+                f = 0.85 if along > 0 else 0.35   # (softer where it leaves the blade)
+                L.append(f'v {X:.3f} {Y:.3f} {random.uniform(-0.3, 0.3):.3f} {u:.5f} {vv:.5f} {f} {f} {f} {f}')
             L += ['t 0 1 2', 't 0 2 3']
     write(L, f'sickleacid_{v}_{t}.nif')
 
