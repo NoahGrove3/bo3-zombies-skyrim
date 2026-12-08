@@ -1,5 +1,5 @@
 {
- "updated": "Dec 5, 2026",
+ "updated": "Dec 7, 2026",
  "groups": [
   [
    "Gameplay",
@@ -13,8 +13,8 @@
     [
      "classes",
      "Four classes, kits and tiers",
-     "testing",
-     "Dec 5: the scythe's violet flame and lower grip, the flasks thrown with an aim, the armour's enchant shimmer; your test next."
+     "doing",
+     "Dec 7: the polish pass, class by class - the Alchemist's Herbalist's Sickle in the game; its acid look and moves next."
     ],
     [
      "trials",
@@ -157,7 +157,7 @@
      "models",
      "Our own weapon models (dropping weapon mods)",
      "doing",
-     "Ours (Nov 28): the class rapier, wand and quarterstaff, Frostmourn, Wyrmspine, the Soulcaller's Staff, the hip swords. Left: the Tablet's claws (they need claw animations), and making them more unique."
+     "Dec 7: every weapon remade from your reference pictures (Hunyuan3D-2 on your PC, textured from your picture). Done: the Herbalist's Sickle."
     ],
     [
      "movesets",
@@ -210,7 +210,7 @@
      "perf",
      "Performance pass",
      "doing",
-     "Your Dec 2 test: 60 fps on your 165 Hz screen; a perf line in the log every 10 s finds what holds it. Aim: no cap in play, 120 at the menu."
+     "Dec 7: DLSS and frame generation off (TAA); 503 4K+ textures shrunk to 2K."
     ],
     [
      "hitches",
