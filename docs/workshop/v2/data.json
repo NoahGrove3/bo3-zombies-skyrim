@@ -4384,6 +4384,22 @@
   {
    "when": "2026-12-08",
    "sys": "classes",
+   "q": "Real swings did not set off the sickle moves in my test - fix first?",
+   "pick": "Yes, fix it first",
+   "where": "chat",
+   "done": "Every swing and blow now logged; the next in-game test finds the cause."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The sickle's acid splash (the flask's gas burst hazed the screen in the test clips)?",
+   "pick": "Fine acid droplets",
+   "where": "chat",
+   "done": "Built three to film: a spray, b beads, c fizz (our own droplet flipbooks). Waiting on the clips for your pick."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
    "q": "The sickle's spin and melt numbers?",
    "pick": "Spin 50% of a zombie's health; a Melt hit on a boss 2 zombies' worth (about 15% of a boss)",
    "where": "chat",
@@ -6231,6 +6247,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "b6846f75",
+   "when": "2026-12-08 10:10",
+   "what": "Test clips of the sickle's moves sent (light, spin, Melt). The acid splash remade as fine droplets (three looks to pick from) in place of the flask's gas burst, which hazed the screen. Swings and blows logged to find why real swings didn't trigger the moves. Dev: pull, specialready, acidsplash."
+  },
   {
    "sha": "pending",
    "when": "2026-12-08 00:30",

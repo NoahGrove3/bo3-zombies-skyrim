@@ -147,8 +147,8 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing='The Herbalist\'s Sickle\'s three moves are built (your picks): Hooking Slash, Reaping Spin and Melt, with the acid fast burn. Next: filming them at each tier.',
-    next=['Your Keep or Redo on the acid look and, once filmed, on each move (Phase 1 > Alchemist).', 'The six flasks, then the Flask Lock Pistol.', 'Then the Summoner: the Void Staff from your reference.'],
+    doing='Fixing the sickle\'s moves after the test clips: the acid splash remade as fine droplets (three looks), and finding why real swings didn\'t set off the moves.',
+    next=['Link your PC (open this chat in the desktop app) so I can test real swings and film the three droplet looks for your pick.', 'Then the moves filmed again at each tier, close and far.', 'Then the six flasks, then the Flask Lock Pistol.'],
     latest=[
         'No class weapon has an ultimate any more (your word): the kill meter, its bar and the four ultimates are gone; each weapon\'s Special at Legendary is its top move. The sickle\'s acid mist now fades from the blade to nothing - no hard edges.',
         'The sickle\'s moves (your picks): <b>Hooking Slash</b> at Tier I (acid fast burn, 2 s, renewed each hit), <b>Reaping Spin</b> at Tier II (a 4 m ring of acid splash), <b>Melt</b> at Legendary (every 25 kills, your next 5 hits melt the dead).',
