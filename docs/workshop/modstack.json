@@ -140,9 +140,9 @@
      "apoc",
      "Apocalypse - Magic of Skyrim",
      "Spells; its effects are parts of our abilities.",
-     "need",
-     "keep",
-     "Keep: many of our ability effects are built from its parts.",
+     "no",
+     "drop",
+     "Removed Dec 8 (your word: \"uninstall and delete the spell and spell casting mods ... so its not confusing for what we are making\"; your pick, All of them now). Its files are in Data\\_to_delete\\spellmods_dec8 for you to delete.",
      [
       "Keep"
      ]
@@ -151,9 +151,9 @@
      "myst",
      "Mysticism",
      "Spells; its effects are parts of our abilities.",
-     "need",
-     "keep",
-     "Keep, same reason.",
+     "no",
+     "drop",
+     "Removed Dec 8 (your word: \"uninstall and delete the spell and spell casting mods ... so its not confusing for what we are making\"; your pick, All of them now). Its files are in Data\\_to_delete\\spellmods_dec8 for you to delete.",
      [
       "Keep"
      ]
@@ -162,9 +162,9 @@
      "dsi",
      "Deadly Spell Impacts",
      "Scorch marks where spells land.",
-     "rec",
-     "keep",
-     "Keep.",
+     "no",
+     "drop",
+     "Removed Dec 8 (your word: \"uninstall and delete the spell and spell casting mods ... so its not confusing for what we are making\"; your pick, All of them now). Its files are in Data\\_to_delete\\spellmods_dec8 for you to delete.",
      [
       "Keep",
       "Drop"
@@ -187,8 +187,8 @@
      "Strange Runes",
      "Rune spell looks.",
      "no",
-     "keep",
-     "Keep.",
+     "drop",
+     "Removed Dec 8 (your word: \"uninstall and delete the spell and spell casting mods ... so its not confusing for what we are making\"; your pick, All of them now). Its files are in Data\\_to_delete\\spellmods_dec8 for you to delete.",
      [
       "Keep",
       "Drop"
@@ -238,9 +238,9 @@
      "fulci",
      "Fulcimentum - More Staves and Wands",
      "The wands and the Soulcaller's look.",
-     "need",
-     "keep",
-     "Keep, or we make our own wand and staff models later.",
+     "no",
+     "drop",
+     "Removed Dec 8 (your word: \"uninstall and delete the spell and spell casting mods ... so its not confusing for what we are making\"; your pick, All of them now). Its files are in Data\\_to_delete\\spellmods_dec8 for you to delete.",
      [
       "Keep",
       "Make our own"
@@ -274,9 +274,9 @@
      "spellsword",
      "Spell Sword / Spellsword",
      "Spell-in-blade casting.",
-     "rec",
-     "keep",
-     "Keep.",
+     "no",
+     "drop",
+     "Removed Dec 8 (your word: \"uninstall and delete the spell and spell casting mods ... so its not confusing for what we are making\"; your pick, All of them now). Its files are in Data\\_to_delete\\spellmods_dec8 for you to delete.",
      [
       "Keep",
       "Drop"
@@ -304,7 +304,7 @@
      "Movement and dodges.",
      "rec",
      "keep",
-     "Back Dec 2 (your pick: all the movement ones): lock-on on the right stick, the dodge, the jumps, root motion and casting while moving. Our sprint any way (first person), slide and slide-jump sit on top.",
+     "Back Dec 2 (your pick: all the movement ones): lock-on on the right stick, the dodge, the jumps, root motion and casting while moving. Our sprint any way (first person), slide and slide-jump sit on top. Dec 8: Dynamic Animation Casting removed with the spell mods (Data\\_to_delete\\spellmods_dec8).",
      [
       "Our own BO3 movement",
       "Keep as is"

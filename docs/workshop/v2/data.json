@@ -4383,6 +4383,30 @@
  "decided": [
   {
    "when": "2026-12-08",
+   "sys": "mods",
+   "q": "Remove the spell and spell-casting mods - which, and when?",
+   "pick": "All of them now",
+   "where": "chat",
+   "done": "Moved to Data\\_to_delete\\spellmods_dec8 and taken out of Plugins.txt (a copy of the old list is in that folder): Apocalypse, Mysticism, Fulcimentum, Strange Runes, Deadly Spell Impacts, Embers XD Fire Magick Add-On, Spell Sword, Spellsword (and our patch for it), Dynamic Animation Casting, and the inactive conjurer, wizard and tome mods. The classes' borrowed spells are gone until ours are made. Not yet started in the game since."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "\"Weapon animations incredibly good quality\" - which?",
+   "pick": "Both: the effects' motion and the character's swing and attack moves",
+   "where": "chat",
+   "done": "Planned per weapon with its model; nothing built yet."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "All the other weapons made the sickle's way - how do you want to approve them?",
+   "pick": "Build them all and install them; approve or deny each with notes in the workshop, then test play",
+   "where": "chat",
+   "done": "Recorded as the process. Each weapon's card has Keep / Redo and a note box. The 21 other references are artwork with backgrounds and angles: each is first cleaned into a flat side view on your PC, which starts when you finish Rocket League (your pick)."
+  },
+  {
+   "when": "2026-12-08",
    "sys": "classes",
    "q": "The drop at the blade's tip?",
    "pick": "Remove the drip",

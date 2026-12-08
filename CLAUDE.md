@@ -173,5 +173,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   only (**Enchantment glow, green**, **Poison mist particles**, **Glow plus mist**), he picks from the clips.
 - **The weapon process from here (Dec 8):** every class weapon is made the sickle's way: the model cut on his reference's outline
   (tools/outlineweapon.py), approved from a turntable, then its effect from Skyrim's own effects laid on the blade's shape.
+- **All weapons, his way (Dec 8):** "If you could make all the weapon models with just as high quality as we made the sickle and make
+  their weapon animations incredibly good quality, just have me approve or deny them with a notes tab in the workshop. That way you
+  could just build all of them and install them in my game, and then I can test play them." So: build every weapon the sickle's way,
+  install it, and he approves or denies with notes in the workshop (this replaces waiting on a turntable before installing).
+  "Animations": his pick **Both** (the effects' motion and the character's swing and attack moves). His references are artwork; each
+  is cleaned to a flat side view on his PC first - his pick **After Rocket League** (never while he is playing).
+- **Spell mods removed (Dec 8):** "uninstall and delete the spell and spell casting mods we have installed so its not confusing for
+  what we are making" - his pick **All of them now**. Moved to Data\_to_delete\spellmods_dec8 (his to delete). Our own spells replace
+  the borrowed ones; never build on those mods again.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).

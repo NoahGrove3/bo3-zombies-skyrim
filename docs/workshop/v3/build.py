@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '736d375'          # (what's on his PC now)
-UPDATED = 'Dec 8, 2026, 4:45 pm'
+BUILD = '7bccff3'          # (what's on his PC now)
+UPDATED = 'Dec 8, 2026, 5:15 pm'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -153,6 +153,8 @@ NOW = dict(
     doing='The Herbalist\'s Sickle is remade your new way and installed (build 736d375). Its blade effect is being redone from Skyrim\'s own effects: three candidates are built and wait to be filmed for your pick.',
     next=['Film the three blade effects (green enchantment glow, poison mist, both) and the three sizzles in the game, then your picks.', 'Each tier\'s strength of the effect you pick, then the moves filmed close and far.', 'Then the six flasks and the Flask Lock Pistol, then the Summoner - each weapon made the sickle\'s way.'],
     latest=[
+        '<b>Spell mods removed</b> (your pick, all of them now): Apocalypse, Mysticism, Fulcimentum, Strange Runes, Deadly Spell Impacts, the Embers fire-magic add-on, Spell Sword, Spellsword and Dynamic Animation Casting are out of your game, in Data\\_to_delete\\spellmods_dec8. The classes\' borrowed spells are gone until ours are made. The game has not been started since - I check it starts cleanly next time I may run it.',
+        '<b>All weapons next</b> (your word): each made the sickle\'s way and installed for you to test, with Keep / Redo and notes on its card. Their reference pictures are cleaned into flat side views on your PC first, after your Rocket League.',
         '<b>New way of making weapons (your picks, Dec 8):</b> the model is cut as one piece on your reference\'s exact outline, you approve it from a spinning turntable beside your reference, and only then does it go into the game. Its effect is made from Skyrim\'s own effects laid on the blade. Every class weapon will be made this way.',
         'The sickle\'s model: approved from its turntable and installed. The texture no longer stretches down its sides, and the drip at the tip is removed (your notes from the game).',
         '<b>Dismembering is removed entirely</b> (your pick, All of it): no limbs coming off, no bodies falling apart, no head bursts.',
@@ -164,7 +166,8 @@ NOW = dict(
     ])
 
 STEPS = [
-    dict(id='dec8_film', what='Leave the game closed until you want to play; tell me when I can run it', how='The three blade effects and the sizzles can only be filmed in the game. When you are done playing, say so and I film them and send the clips for your pick.'),
+    dict(id='dec8_rl', what='Tell me when you are done with Rocket League', how='Then I clean the 21 weapon references on your PC (it uses the graphics card), start the game once to check it runs without the spell mods, and film the sickle\'s three blade effects for your pick.'),
+    dict(id='dec8_spellmods', what='Delete Data\\_to_delete\\spellmods_dec8 when you are sure', how='It holds the spell mods taken out today and the old Plugins.txt. To put one back, move its files into Data and add its line back.'),
     dict(id='dec8_refs', what='Send the reference pictures for the next class weapons', how='Each one is made the sickle\'s way from your picture: a clean side view on a plain background works best. Next up: the Summoner\'s Void Staff.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
     dict(id='dec7_saves', what='Ignore the test character\'s saves', how='The new "Prisoner" saves from Dec 7 are my sickle test; your own character is untouched.'),
