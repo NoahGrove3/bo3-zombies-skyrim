@@ -2245,6 +2245,7 @@ namespace coa::gen
 	inline constexpr std::uint32_t kMadEnch[3] = { 0xD26, 0xD29, 0xD2C };  // the Madness Sword's violet fire, brighter each tier
 	inline constexpr std::uint32_t kMadShader[3] = { 0x207B, 0x207C, 0x207D };  // the Madness Sword's violet fire, drawn on the blade itself (src/Kit.cpp)
 	inline constexpr std::uint32_t kShadowburnShader = 0x20A4;  // Shadowflame on its victim
+	inline constexpr std::uint32_t kArtAcidSizzle[3] = { 0x63B, 0x63D, 0x63F }, kArtAcidSizzleBig[3] = { 0x63C, 0x63E, 0x640 };  // the sickle's acid sizzling on the struck (and the Melt's)
 	inline constexpr std::uint32_t kAcidburnShader = 0x63A;  // the sickle's acid on its victim
 	inline constexpr std::uint32_t kCarianWeap = 0xDB9;  // Destruction's Carian Blade
 	inline constexpr std::uint32_t kClassSet[4][3] = { { 0xC1C, 0xC29, 0xC2A }, { 0xC2B, 0xC2C, 0xC2D }, { 0xC2E, 0xC2F, 0xC30 }, { 0xC5D, 0xC5E, 0xC5F } };  // each class's set (tools/armoursets.py): body, hood/gauntlets, boots

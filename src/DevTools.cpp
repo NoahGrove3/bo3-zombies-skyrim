@@ -262,11 +262,11 @@ namespace coa
 				logger::info("dev: pull {} of the dead to {:.0f} in front", k, dist);
 				return;
 			}
-			if (cmd == "acidsplash") {   // acidsplash <a|b|c>: the sickle's acid splash (spray, beads, fizz) - the three to film for Noah's pick
-				std::string v;
+			if (cmd == "acidsizzle") {   // acidsizzle <1|2|3>: the sickle's acid sizzling on the struck - the three to film for Noah's pick
+				int v = 0;
 				in >> v;
-				if (!v.empty() && v[0] >= 'a' && v[0] <= 'c') Gun::g_acidSplash = v[0];
-				logger::info("dev: acidsplash {}", Gun::g_acidSplash);
+				if (v >= 1 && v <= 3) Gun::g_acidSizzle = v;
+				logger::info("dev: acidsizzle {}", Gun::g_acidSizzle);
 				return;
 			}
 			if (cmd == "specialready") { Classes::DevSpecialReady(); return; }
@@ -1253,7 +1253,7 @@ namespace coa
 			} else if (cmd == "acidlook") {  // acidlook <a|b|c>: the sickle's acid look (drips, bubbles, vapor) - the three to film for Noah's pick
 				std::string v;
 				in >> v;
-				if (!v.empty() && v[0] >= 'a' && v[0] <= 'c') Gun::g_acidLook = v[0];
+				if (!v.empty() && v[0] >= 'a' && v[0] <= 'f') Gun::g_acidLook = v[0];
 				logger::info("dev: acidlook {}", Gun::g_acidLook);
 			} else if (cmd == "quit") {  // the game closed to the desktop (so a new build can go in)
 				logger::info("dev: quitting to the desktop");

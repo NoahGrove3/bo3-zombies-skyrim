@@ -496,6 +496,9 @@ for r in SCRAFT.values():
     recs['LIGH'].append(record('LIGH', fid('LIGH', 'fx_' + r['id'] + '_light'), [sub('EDID', z('COA_SpellLight_' + r['id'])), sub('OBND', tsub('ligh', 'OBND')), sub('DATA', bytes(data)), sub('FNAM', struct.pack('<f', 1.0))]))
 for n in ('iceshell', 'roots', 'burn', 'poison'):
     arto('fx_' + n, 'CurseOfAlduin\\fx\\status_' + n + '.nif', 1)                             # magic hit effect art
+for _k in (1, 2, 3):   # (Noah, Dec 8: "Sizzle on the zombie" - the sickle's acid hissing and smoking on the struck, tools/acidlook2.py)
+    for _b in ('', '_big'):
+        arto(f'acidsizzle_{_k}{_b}', f'CurseOfAlduin\\fx\\acid_sizzle_{_k}{_b}.nif', 1)
 arto('fx_portal', 'CurseOfAlduin\\fx\\portal_red.nif', 1)        # (the night's dead come through a conjuring portal: KittyVFX - Portals' summon mesh, in the Curse's red -
 arto('fx_portal_big', 'CurseOfAlduin\\fx\\portal_red_big.nif', 1)  #  tools/modelconv/fxtint, shipped with the Party Pack; elites and bosses get the big one)
 # (Noah: "remake the staff - a green orb, three meters of splash damage, one-time damage that sets the target for the

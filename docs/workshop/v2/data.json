@@ -4384,6 +4384,38 @@
   {
    "when": "2026-12-08",
    "sys": "classes",
+   "q": "How to fix the distorted skulls on the sickle model?",
+   "pick": "Both: regenerate the head up close, then sharper detail maps",
+   "where": "chat",
+   "done": "To build."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "Which kind of effect for each move?",
+   "pick": "Sizzle on the zombie",
+   "where": "chat",
+   "done": "Building: three candidates of each look to film for his pick."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "What's wrong with the move effects?",
+   "pick": "Looks cheap or flat; wrong idea for acid; doesn't like the big splash droplets",
+   "where": "chat",
+   "done": "To build."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
+   "q": "The sickle's blade look (he didn't like the vapor in game)?",
+   "pick": "Liquid acid coating",
+   "where": "chat",
+   "done": "Building: three candidates of each look to film for his pick."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "classes",
    "q": "A held heavy set off the Reaping Spin twice - how many?",
    "pick": "Once per heavy",
    "where": "chat",

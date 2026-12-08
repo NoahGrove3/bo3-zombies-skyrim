@@ -862,8 +862,8 @@ namespace coa
 
 	namespace Gun
 	{
-		inline char g_acidSplash = 'a';  // (Noah, Dec 8: "Fine acid droplets" for the sickle's splash - his pick from the clips: a, the fine spray; dev: acidsplash a|b|c)
-		inline char g_acidLook = 'c';   // (Noah, Dec 7: his pick, C vapor - the mist along the blade with rising acid particles; dev: acidlook a|b|c to compare)
+		inline int  g_acidSizzle = 1;    // (Noah, Dec 8: "Sizzle on the zombie" - three to film: 1 fizz+smoke, 2 smoke, 3 fizz+smoke+drips; dev: acidsizzle 1|2|3)
+		inline char g_acidLook = 'd';  // (Dec 8: "Liquid acid coating" - d film, e runs, f sheen, to film for his pick; was c vapor)   // (Noah, Dec 7: his pick, C vapor - the mist along the blade with rising acid particles; dev: acidlook a|b|c to compare)
 		// (Noah, 2026-11-26: "reduce the amount of ragdoll enemies receive by about half ... other than Alduin's Bane") every push
 		// on the dead - a kill's fall, a blast's force, an ability's knock - at half its strength (the Bane's own throw keeps its)
 		inline constexpr float kRagdoll = 0.5f;

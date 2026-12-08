@@ -147,7 +147,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   of the blade with particle effects and green acid mist coming off of it". Base has none; it grows from Tier I to Legendary.
 - **The sickle's moves (Dec 8):** acid debuff a fast burn (2 s, renewed per hit, no stacks); Light at Tier I, Heavy at Tier II,
   Special at Legendary; the spin a 4 m ring (50% of a zombie's health); Melt: every 25 kills the next 5 hits melt the dead (a boss
-  takes 2 zombies' worth). No class weapon has an ultimate any more. The acid splash is fine droplets, his pick **a, the fine
-  spray**; the spin shows **just the droplet ring** (no rising motes).
+  takes 2 zombies' worth). One spin per heavy. No class weapon has an ultimate any more.
+- **The sickle, second pass (Dec 8, after seeing it in game):** the move effects "look cheap or flat", are the "wrong idea for
+  acid", and "I don't like the big splash droplet effect": his pick **Sizzle on the zombie** (the struck hisses and smokes, eating
+  in; no splash). The blade look: **Liquid acid coating** (a wet green film on the edge, drops gathering at the tip and falling)
+  in place of the vapor. The skulls on the model "look distorted ... make sure the rest of the weapon model is just as high
+  quality" as the blade, like the reference: his pick **Both** - regenerate the head close up with Hunyuan3D-2, then sharper
+  detail maps on top.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).

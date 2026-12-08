@@ -2756,6 +2756,12 @@
   "EFSH:shim_navy_t3": "0x637",
   "EFSH:shim_forest_t3": "0x638",
   "STAT:1st_cw_sickle": "0x639",
-  "EFSH:acidburn": "0x63a"
+  "EFSH:acidburn": "0x63a",
+  "ARTO:acidsizzle_1": "0x63b",
+  "ARTO:acidsizzle_1_big": "0x63c",
+  "ARTO:acidsizzle_2": "0x63d",
+  "ARTO:acidsizzle_2_big": "0x63e",
+  "ARTO:acidsizzle_3": "0x63f",
+  "ARTO:acidsizzle_3_big": "0x640"
  }
 }

@@ -3766,10 +3766,13 @@ namespace coa::Classes
 		}
 		// (Noah, Dec 7: the Herbalist's Sickle's acid - his pick "Fast burn": a strong 2 s burn, each hit renews it, never stacked) the
 		// Shadowflame's numbers (the fire's burn doubled, grown with the tier and your Arcana) in acid: green, eating at them
-		void AcidCloak(RE::Actor* a_f, float a_secs)
+		// (Noah, Dec 8: the green film over the body "looks cheap or flat" - "Sizzle on the zombie") where the acid is on one of the
+		// dead it hisses and smokes, eating in: our own sizzle hung on the body (tools/acidlook2.py), the Melt's thicker
+		void AcidCloak(RE::Actor* a_f, float a_secs, bool a_big = false)
 		{
-			static auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kAcidburnShader, gen::kPlugin);
-			if (fx && a_f && a_f->Is3DLoaded()) a_f->ApplyEffectShader(fx, a_secs, nullptr, false, false, nullptr, false);
+			const int k = std::clamp(Gun::g_acidSizzle, 1, 3) - 1;
+			auto* art = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSArtObject>(a_big ? gen::kArtAcidSizzleBig[k] : gen::kArtAcidSizzle[k], gen::kPlugin);
+			if (art && a_f && a_f->Is3DLoaded()) a_f->ApplyArtObject(art, a_secs);
 		}
 		constexpr float kAcidSeconds = 2.0f;
 		float AcidPerSec(int a_t) { return Director::RoundHealth() * gen::kRounds.hpScale * 0.06f * 2.0f * UpgradeMult(a_t) * (0.7f + 0.3f * Arcana::Power()); }
