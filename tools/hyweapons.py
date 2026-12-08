@@ -13,24 +13,39 @@ import numpy as np
 import glb2kit, priestweapons as pw, gauntlet as g
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# key: (out name, length along its haft, grip (share of the length up from the foot), side, prn, texsize, gloss)
+# key: (out name, length along its haft, grip (share of the length up from the foot), side, prn, texsize, gloss, pose)
+#  pose (cx, cy, deg): (Noah, Dec 7: "The scythe does not look correct in the character's hand" - his pick, the hands on the
+#  lower half of the handle) the handle's spot there (the model's own x, y) moved to the grip, the handle there turned upright
 #  side (-z): the picture turned so its main blade points the way the game's own model's does (-x)
 W = {
     # (the game's scythe, reapers/dragonpriest.nif: 128 long, foot at -50, the head at +78, the blade out to -x)
-    'scythe': ('shadowflame_scythe', 128.0, 50 / 128, (0, 0, -1), 'WeaponBack', 2048, 90),
+    'scythe': ('shadowflame_scythe', 128.0, 50 / 128, (0, 0, -1), 'WeaponBack', 2048, 90, (-31.0, -10.0, 35.0)),
 }
 
 
-def build(key, glb, picture):
-    out, length, grip, side, prn, texsize, gloss = W[key]
+def build(key, glb, picture, posed=True):
+    out, length, grip, side, prn, texsize, gloss = W[key][:7]
+    pose = W[key][7] if len(W[key]) > 7 and posed else None
     g.TEXDIR = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'ref'
     g.TEXREL = 'CurseOfAlduin\\ref\\'
     pw.MESHDIR = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'ref'
     M, mats = glb2kit.to_kit(glb, out, length, head=(0, 1, 0), grip=grip, side=side, texsize=texsize, spec=1.6, gloss=gloss,
                              picture=picture, shine_key=key)
     pw.ROUGH.pop('m0', None)     # (the shape is Hunyuan's, already forged - no extra noise pushed in)
+    if pose:   # (in the kit's frame the model's x, y are its x, z)
+        cx, cy, deg = pose
+        c, s_ = np.cos(np.radians(deg)), np.sin(np.radians(deg))
+        def turn(A, move):
+            A = np.array(A, float); x = A[:, 0] - (cx if move else 0); z = A[:, 2] - (cy if move else 0)
+            A[:, 0], A[:, 2] = c * x - s_ * z, s_ * x + c * z
+            return A
+        M.groups = [(gn, m, turn(V, True), turn(N, False), UV, F) for gn, m, V, N, UV, F in M.groups]
+    if not posed: out = out + '_unposed'
     return pw.finish(M, out, mats, None, prn)
 
 
 if __name__ == '__main__':
-    build(*sys.argv[1:4])
+    # the model unposed (for its blade outline, tools/bladeoutline.py), then posed in the hand
+    key, glb, pic = sys.argv[1:4]
+    build(key, glb, pic, posed=False)
+    build(key, glb, pic)
