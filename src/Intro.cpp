@@ -219,6 +219,7 @@ namespace coa
 			if (!a_opening) {
 				return;
 			}
+			if (auto* p = RE::PlayerCharacter::GetSingleton()) p->SetAngle({ 0.0f, 0.0f, p->GetAngleZ() });  // (the creator's camera level, not at the sky)
 			if (g_raceAfterSkip == 1 && Save::Flag(Save::kFlagMoved)) {
 				g_raceAfterSkip = 2;
 				logger::info("intro: Skyrim opened the creator at Riverwood itself - ours won't follow");
@@ -557,6 +558,15 @@ namespace coa
 					static int settle = 0;
 					if (++settle > 60) {
 						settle = 0, g_raceAfterSkip = 2;
+						// (Noah, Dec 7: "when I created my character, my camera was pointing at the sky") the creator's camera
+						// looks the way you do: your view levelled first - no tilt up or down, the third-person camera behind you
+						player->SetAngle({ 0.0f, 0.0f, player->GetAngleZ() });
+						if (auto* cam = RE::PlayerCamera::GetSingleton(); cam && cam->currentState) {
+							if (auto* tps = cam->currentState.get(); tps && tps->id == RE::CameraState::kThirdPerson) {
+								auto* tp = static_cast<RE::ThirdPersonState*>(tps);
+								tp->freeRotation.x = 0.0f, tp->freeRotation.y = 0.0f;
+							}
+						}
 						auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
 						RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
 						if (vm) vm->DispatchStaticCall("Game", "ShowRaceMenu", RE::MakeFunctionArguments(), none);
