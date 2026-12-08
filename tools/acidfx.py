@@ -107,19 +107,20 @@ def write(L, name):
     if r.returncode: raise SystemExit('fxwrite failed')
 
 
-def strips(L, tex, groups, quads, scroll, bright):
+def strips(L, tex, groups, quads, scroll, bright, blend='add'):
     """quads in `groups` shapes (each its own scroll speed, so nothing moves in lockstep); quad: (root, dir, side, length,
     width, lean, fade): a strip from the edge out along dir, across it along side, its texture flowing along it"""
     for g in range(groups):
         sp = scroll * random.uniform(0.75, 1.3)
-        L.append(f'shape {tex.split(".")[0]}{g} tex={FX}{tex} color={ACID[0] * bright:.3f},{ACID[1] * bright:.3f},{ACID[2] * bright:.3f},1 scale=1.0 blend=add single=0 vscroll={sp:.3f} at=0,0,0')
+        L.append(f'shape {tex.split(".")[0]}{g} tex={FX}{tex} color={ACID[0] * bright:.3f},{ACID[1] * bright:.3f},{ACID[2] * bright:.3f},1 scale=1.0 blend={blend} single=0 vscroll={sp:.3f} at=0,0,0')
         vi = 0
         for (rx, ry, rz), (dx, dy, dz), (sx, sy, sz), ln, w, lean, fade in quads[g::groups]:
             u0 = random.uniform(0, 0.75); v0 = random.uniform(0, 1)
             vlen = ln / 40.0     # (the texture's own scale: 40 units of it a strip's height)
             for along, across, u, v, f in ((0, -w, u0, v0, fade), (0, w, u0 + 0.25, v0, fade), (ln, w, u0 + 0.25, v0 + vlen, 0.0), (ln, -w, u0, v0 + vlen, 0.0)):
                 X = rx + dx * along + sx * across; Y = ry + dy * along + sy * across; Z = rz + dz * along + sz * across + lean * along
-                L.append(f'v {X:.3f} {Y:.3f} {Z:.3f} {u:.4f} {v:.4f} {f:.3f} {f:.3f} {f:.3f} 1')
+                c = f if blend == 'add' else 1.0   # (additive fades by its colour, alpha-blended by its alpha)
+                L.append(f'v {X:.3f} {Y:.3f} {Z:.3f} {u:.4f} {v:.4f} {c:.3f} {c:.3f} {c:.3f} {f:.3f}')
             L += [f't {vi} {vi + 1} {vi + 2}', f't {vi} {vi + 2} {vi + 3}']
             vi += 4
 
@@ -139,28 +140,30 @@ def points(step):
 
 def look(v, t):
     random.seed(900 + t * 7 + ord(v))
-    k = [0, 0.6, 0.85, 1.15][t]           # (Tier I a little, Tier II more, Legendary the most)
+    # (Dec 7, first look in the game: all three barely showed - additive green on the bright green glass - so bigger,
+    # the drips a real liquid laid over what's behind it)
+    k = [0, 1.0, 1.45, 2.0][t]           # (Tier I a little, Tier II more, Legendary the most)
     L, quads = [], []
     if v == 'a':   # drips: hanging from the edge, down the weapon (-y), a run every point, longer each tier
         for x, y, tx, ty, nx, ny, tp in points(1 if t >= 2 else 2):
             if tp < 0.2: continue
             for side in (-1, 1):
-                ln = random.uniform(3, 7) * k * tp
-                quads.append(((x + nx * 0.2, y + ny * 0.2, side * 0.45), (nx * 0.35, -1.0, 0), (1, 0, 0), ln, random.uniform(0.35, 0.6), side * 0.05, min(1, 0.6 + 0.4 * k)))
-        strips(L, 'acid_drips.dds', 4, quads, -0.35, 1.25)
+                ln = random.uniform(5, 11) * k * tp
+                quads.append(((x + nx * 0.2, y + ny * 0.2, side * 0.5), (nx * 0.35, -1.0, 0), (1, 0, 0), ln, random.uniform(0.8, 1.3), side * 0.05, 1.0))
+        strips(L, 'acid_drips.dds', 4, quads, -0.35, 1.0, 'alpha')
     elif v == 'b':   # bubbles: a band standing off the edge, fizzing outward
         for x, y, tx, ty, nx, ny, tp in points(1):
             for side in (-1, 1):
-                ln = random.uniform(1.4, 2.6) * k * (0.4 + 0.6 * tp)
-                quads.append(((x - nx * 0.3, y - ny * 0.3, side * 0.3), (nx, ny, 0), (tx, ty, 0), ln, 1.3, side * 0.35, min(1, 0.55 + 0.45 * k) * tp))
-        strips(L, 'acid_bubbles.dds', 4, quads, 0.45, 1.2)
+                ln = random.uniform(4, 7) * k * (0.4 + 0.6 * tp)   # (Dec 7: in the game the fizz barely showed - a taller band, brighter)
+                quads.append(((x - nx * 0.3, y - ny * 0.3, side * 0.3), (nx, ny * 0.6 + 0.4, 0), (tx, ty, 0), ln, 2.6, side * 0.3, tp))
+        strips(L, 'acid_bubbles.dds', 4, quads, 0.55, 4.0)
     else:   # vapor: fumes off the edge, rising out and up
         for x, y, tx, ty, nx, ny, tp in points(2):
             for side in (-1, 1):
-                ln = random.uniform(5, 10) * k * (0.35 + 0.65 * tp)
+                ln = random.uniform(8, 16) * k * (0.35 + 0.65 * tp)
                 d = np.array([nx * 0.7, ny * 0.7 + 0.5, side * 0.25]); d /= np.linalg.norm(d)
-                quads.append(((x, y, side * 0.25), tuple(d), (tx, ty, 0), ln, 1.9 * k, 0.0, 0.55 * tp))
-        strips(L, 'acid_vapor.dds', 4, quads, 0.18, 0.75)
+                quads.append(((x, y, side * 0.25), tuple(d), (tx, ty, 0), ln, 3.0 * k, 0.0, 0.8 * tp))
+        strips(L, 'acid_vapor.dds', 4, quads, 0.18, 1.6)
     write(L, f'sickleacid_{v}_{t}.nif')
 
 
