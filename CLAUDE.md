@@ -154,5 +154,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   in place of the vapor. The skulls on the model "look distorted ... make sure the rest of the weapon model is just as high
   quality" as the blade, like the reference: his pick **Both** - regenerate the head close up with Hunyuan3D-2, then sharper
   detail maps on top.
+- **New strategy (Dec 8, his picks):** "The sickle model still looks distorted and the weapon effects dont look right I think we need
+  a new strategy that can make what I want quicker and higher quality. We've been working on this one weapon for 2 days now."
+  Models: **Build from Skyrim parts** (assembled from the game's own high-quality meshes, reshaped and retextured; no more
+  Hunyuan3D-2). Effects: **On the blade itself** (an animated material on the blade's own surface, plus Skyrim's real particle
+  emitters for drips and mist; never a separate shape hung beside it). Approval: **Turntable first** (a spinning close-up render
+  next to his reference; nothing goes into the game until he says it matches). The sickle is redone this way first.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
