@@ -2756,11 +2756,18 @@ namespace coa
 				if (node && want.find("scytheflame") != std::string::npos) {
 					if (auto* blade = node->GetObjectByName("Blade:1"); blade && blade->parent) host = blade->parent;
 				}
+				// (Dec 8, filmed: the sickle's acid hung in the air beside the blade whenever the held model sat turned in the hand - the
+				// look was the model's sibling on WEAPON, not its child) it rides the held model's own node, wherever that sits
+				if (node && want.find("sickleacid") != std::string::npos) {
+					if (auto* wn = node->AsNode()) for (auto& ch : wn->GetChildren()) {
+						if (ch && ch.get() != g_wflame.fx[k].obj.get() && ch->AsNode() && std::string_view(ch->name.c_str()).starts_with("Weapon")) { host = ch->AsNode(); break; }
+					}
+				}
 				g_wflame.fx[k].Attach(host);
 				if (g_wfDiag && k == 0) {
 					auto w = [](RE::NiAVObject* o) { return o ? fmt::format("{} ({:.1f},{:.1f},{:.1f})", o->name.c_str(), o->world.translate.x, o->world.translate.y, o->world.translate.z) : std::string("none"); };
 					std::string kids;
-					if (host) for (auto& ch : host->GetChildren()) if (ch) kids += w(ch.get()) + (ch.get() == g_wflame.fx[k].obj.get() ? "[look] " : " ");
+					if (host) for (auto& ch : host->GetChildren()) if (ch) kids += w(ch.get()) + fmt::format("<r {:.2f} {:.2f} {:.2f} t {:.1f} {:.1f} {:.1f}>", ch->local.rotate.entry[0][0], ch->local.rotate.entry[1][1], ch->local.rotate.entry[2][2], ch->local.translate.x, ch->local.translate.y, ch->local.translate.z) + (ch.get() == g_wflame.fx[k].obj.get() ? "[look] " : " ");
 					logger::info("wfdiag: firstView {} | k{} host {} | kids {}", firstView, k, w(host), kids);
 					if (auto* r1 = p->Get3D(true)) logger::info("wfdiag: 1st WEAPON {}", w(r1->GetObjectByName("WEAPON")));
 					g_wfDiag = false;
