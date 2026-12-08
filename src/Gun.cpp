@@ -2759,6 +2759,9 @@ namespace coa
 				// (Dec 8, filmed: the sickle's acid hung in the air beside the blade whenever the held model sat turned in the hand - the
 				// look was the model's sibling on WEAPON, not its child) it rides the held model's own node, wherever that sits
 				if (node && want.find("sickleacid") != std::string::npos) {
+					// (Dec 8, filmed: with the sickle still on the hip - the game calling it drawn - the acid hung alone at the hand)
+					// no sickle in the hand, no acid
+					host = nullptr;
 					if (auto* wn = node->AsNode()) for (auto& ch : wn->GetChildren()) {
 						if (ch && ch.get() != g_wflame.fx[k].obj.get() && ch->AsNode() && std::string_view(ch->name.c_str()).starts_with("Weapon")) { host = ch->AsNode(); break; }
 					}
