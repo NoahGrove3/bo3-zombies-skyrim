@@ -2763,6 +2763,10 @@ namespace coa
 					}
 				}
 			}
+			if (static std::tuple<int, void*, void*> seen{ -9, nullptr, nullptr }; seen != std::tuple<int, void*, void*>{ a_tier, now[0], now[1] }) {
+				seen = { a_tier, now[0], now[1] };
+				logger::info("sickle look: seen tier {} third {} first {}", a_tier, now[0] ? now[0]->name.c_str() : "-", now[1] ? now[1]->name.c_str() : "-");
+			}
 			if (now[0] == had[0] && now[1] == had[1] && a_tier == hadTier) return;
 			if (p) if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
 				// (the mist is also the acid's look on the struck dead - only what's laid on you is taken off)
@@ -2797,7 +2801,8 @@ namespace coa
 					(void)mace; (void)mad; (void)t;
 					// (Noah, Dec 5: "a purple flaming scythe blade") the Shadowflame Scythe's blade burns in violet fire, more each tier
 					// (Noah, Dec 7: the Herbalist's Sickle's acid - "Base none, grows I to III") one of the three looks (tools/acidfx.py)
-					sickleTier = mace ? t : 0;   // (Dec 8: its look is Skyrim's own effect shaders on the blade - SickleLook below)
+					sickleTier = mace ? t : 0;
+					if (static int seenT = -9; seenT != (mace ? t : -1)) { seenT = mace ? t : -1; logger::info("sickle look: in hand {} tier {} (raw {})", mace, t, Kit::TierOfWeapon(eq)); }   // (Dec 8: its look is Skyrim's own effect shaders on the blade - SickleLook below)
 					g_wflameScale = 1.0f;  // (Noah: "I can only see the after images of the effect" - at 0.11 it was a smudge)
 				}
 			}
