@@ -1136,6 +1136,25 @@ for name, hx in T['efsh_enchfire']['subs']:
     subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
 recs['EFSH'].append(record('EFSH', fid('EFSH', 'shadowburn'), subs))
 
+# (Noah, Dec 7: the Herbalist's Sickle's acid on the one it eats) a thin green film over the body, glistening, with fine droplets
+# and wisps of acid vapour rising off it - not fire: few, small, slow particles (src/Classes.cpp Acidburn lays it on, 2 s)
+d = bytearray(tsub('efsh_enchfire', 'DATA'))
+d[0] &= ~0x08
+struct.pack_into('<f', d, 0x20, 0.9)            # the film, a sheen not a glow
+struct.pack_into('<f', d, 0x24, 0.35)
+d[0x10:0x13] = bytes((60, 200, 30))
+d[0x38:0x3B] = bytes((150, 255, 80))
+struct.pack_into('<f', d, 0x7C, 90.0)           # fewer particles than a fire
+struct.pack_into('<fff', d, 0xC8, 0.08, 0.35, 0.08)   # and small
+struct.pack_into('<f', d, 0xB0, 5.0)            # rising slowly, like vapour
+struct.pack_into('<f', d, 0x84, 0.8)
+for k, rgb in enumerate(((220, 255, 170), (110, 230, 50), (30, 110, 10))): d[0xBC + 4 * k:0xBC + 4 * k + 3] = bytes(rgb)
+subs = [sub('EDID', z('COA_AcidburnShader'))]
+for name, hx in T['efsh_enchfire']['subs']:
+    if name == 'EDID': continue
+    subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
+recs['EFSH'].append(record('EFSH', fid('EFSH', 'acidburn'), subs))
+
 # (Noah: "for all the bows' animations in hand they should be high quality and flow with the model of the bow, not circulating
 # orbs") each bow's element as a living skin over the whole bow - the enchantment shader's membrane and its particles running
 # over the model as it bends (src/Bows.inl TickSkin lays it on the bow in your hands)
@@ -2003,7 +2022,7 @@ recs['CONT'] = [record('CONT', fid('CONT', 'classchest'), [
 # turning them on changes how those things look today
 # (the armour sets' glows were written for a night - Noah: "the marks on the armor are actually on my players skin" - "Remove it,
 # aura only": the aura is the Flame Cloak's art now)
-_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)} | {fid('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 3: the looks' trails - particles only, no membrane)
+_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow', 'acidburn')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)} | {fid('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 3: the looks' trails - particles only, no membrane)
 _efsh_on = _efsh_on | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
 _efsh_on = _efsh_on | {fid('EFSH', f'sheen_{k}_t{t}') for t in (1, 2) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 4 night: Tier I and II fainter)
 _efsh_on = _efsh_on | {fid('EFSH', f'shim_{k}_t{t}') for t in (1, 2, 3) for k, _, _ in SHIM}   # (Dec 5: the armour's enchant shimmer)

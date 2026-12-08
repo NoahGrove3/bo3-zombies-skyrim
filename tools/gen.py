@@ -241,6 +241,7 @@ o.append('\tinline constexpr std::array<std::uint32_t, 6> kArcaneSpell{ ' + ', '
 o.append('\tinline constexpr std::uint32_t kMadEnch[3] = { ' + ', '.join(f'0x{IDS[("ENCH", f"madglow{n}")]:03X}' for n in (1, 2, 3)) + ' };  // the Madness Sword\'s violet fire, brighter each tier')
 o.append('\tinline constexpr std::uint32_t kMadShader[3] = { ' + ', '.join(f'0x{IDS[("EFSH", f"madshader{n}")]:03X}' for n in (1, 2, 3)) + ' };  // the Madness Sword\'s violet fire, drawn on the blade itself (src/Kit.cpp)')
 o.append('\tinline constexpr std::uint32_t kShadowburnShader = 0x' + f'{IDS[("EFSH", "shadowburn")]:03X};  // Shadowflame on its victim')
+o.append('\tinline constexpr std::uint32_t kAcidburnShader = 0x' + f'{IDS[("EFSH", "acidburn")]:03X};  // the sickle\'s acid on its victim')
 o.append('\tinline constexpr std::uint32_t kCarianWeap = 0x' + f'{IDS[("WEAP", "carianblade")]:03X};  // Destruction\'s Carian Blade')
 from esp_ids import BLADE_VIZ
 from esp_ids import CLASS_ARMOUR, CLASS_PIECES

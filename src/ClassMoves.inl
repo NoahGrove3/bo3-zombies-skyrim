@@ -2,7 +2,7 @@
 // a Light, a Heavy and a Special that class alone has, the tiers making them stronger; his picks, Nov 27 final):
 //   Summoner     Radiant Strike / Pillar of Dawn / Radiant Orbit             (holy)
 //   Destruction  Seeker Motes (tap) / Forking Beam (hold, costs magicka) / Arcane Familiar   (arcane)
-//   Alchemist    Reaping Arc / Black Pyre / Essence Distillation              (shadowfire)
+//   Alchemist    Hooking Slash / Reaping Spin / Melt                         (acid - the Herbalist's Sickle, Noah's picks of Dec 7)
 //   Spellsword   Spellthrust / Spell Pillar / Spell Aegis                     (the spell in the other hand)
 // (his picks of Nov 29, from six designs per tier, each in the weapon's own element; Seeker Motes "cast time .75" - one tap every
 // 0.75 s, two homing bolts)
@@ -25,6 +25,17 @@ RE::NiPoint3 MoveFwd(RE::PlayerCharacter* a_p)
 	return { std::sin(z), std::cos(z), 0.0f };
 }
 int g_moveKills[4]{};          // kills toward each class's Special
+int g_meltHits = 0;             // (the sickle's Melt) hits left that melt the dead outright
+// (Noah, Dec 7: the sickle's Special - "next 5 hits melt") one of the dead melted: it falls where it stands and runs into a pool of
+// green acid (the acid flask's own ground pool and rising motes), its body eaten by the acid till it goes
+void MeltInto(RE::Actor* a_a)
+{
+	if (!a_a) return;
+	const RE::NiPoint3 at = a_a->GetPosition();
+	Gun::ElemBurst(7, at + RE::NiPoint3{ 0, 0, 50.0f }, 0.55f, 0.0f, 0.6f);
+	Gun::Puddle(3, at, 0.45f, 5.0f);
+	AcidCloak(a_a, std::max(2.0f, Settings::CorpseSeconds() * 0.8f));
+}
 bool g_distillArmed = false;    // (Essence Distillation) 25 kills drawn in: the next heavy is the great eruption
 float g_familiarT = 0.0f;       // (Arcane Familiar) seconds left with the wisp beside you
 struct AegisState { int took = 0; float cool = 0; };
@@ -81,6 +92,29 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 	if (MoveTier(a_src) < kLightTier) return;
 	const float pw = MovePw(a_src);
 	[[maybe_unused]] const RE::NiPoint3 at = a_target->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f };
+	if (cls == 2) {
+		const int t = std::clamp(Kit::TierOfWeapon(a_src), 0, 3);
+		if (g_meltHits > 0) {
+			// Melt (Legendary): the hit melts one of the night's dead outright; a boss, a champion or a dragon takes a heavy wound
+			--g_meltHits;
+			if (Director::IsGreat(a_target)) {
+				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 3.0f * pw, "");
+				Acidburn(a_target, t);
+				Gun::ElemBurst(7, at, 0.7f, 0.0f, 0.6f);
+			} else {
+				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 50.0f, "");
+				MeltInto(a_target);
+			}
+			if (g_meltHits == 0) Hud::Hint("Melt spent", 1.2f);
+			return;
+		}
+		if (!a_power) {
+			// Hooking Slash (Tier I): the blow that lands coats them in acid - its fast burn, renewed by every hit
+			Gun::ElemBurst(7, at, 0.3f, 0.0f, 0.4f);
+			Acidburn(a_target, t);
+		}
+		return;
+	}
 	if (cls == 0 && !a_power) {
 		// Radiant Strike: each strike flares with sunlight that sears the dead and blinds them for a moment
 		// (Noah, Nov 27: "I want the preview effects in this workshop to be exactly how it shows in game") the preview's own impact,
@@ -109,14 +143,13 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 	const float pw = MovePw(a_src);
 	const RE::NiPoint3 at = a_dying->GetPosition();
 	if (cls == 2) {
-		// Essence Distillation (his pick, Nov 29): each kill drips Cursed Essence into the blade; at 25, your next heavy is a giant
-		// shadowfire eruption
-		if (!g_distillArmed) {
-			Gun::Motes(9, at + RE::NiPoint3{ 0, 0, 60.0f }, 0.25f, 0.8f);
+		// Melt (his pick, Dec 7): every 25 kills, your next 5 hits melt the dead outright
+		if (g_meltHits <= 0) {
+			Gun::Motes(7, at + RE::NiPoint3{ 0, 0, 60.0f }, 0.25f, 0.8f);
 			if (++g_moveKills[2] >= 25) {
-				g_moveKills[2] = 0, g_distillArmed = true;
-				Hud::Hint("Essence Distillation: your next heavy erupts", 2.5f);
-				logger::info("moves: Essence Distillation - 25 kills drawn in, the next heavy erupts");
+				g_moveKills[2] = 0, g_meltHits = 5;
+				Hud::Hint("Melt: your next 5 hits melt the dead", 2.5f);
+				logger::info("moves: Melt - 25 kills, the next 5 hits melt");
 			}
 		}
 	} else if (cls == 1) {
@@ -139,83 +172,28 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	const int t = std::clamp(Kit::TierOfWeapon(a_w), 0, 3);
 	const float pw = MovePw(a_w);
 	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
-	if (a_cls == 2 && !a_power) {
-		if (t < kLightTier) return;
-		// (Noah, Dec 6: "the light attack should shoot the Shadowflame fireball with or without contact on an enemy") every light swing
-		// looses a ball of violet fire (tools/shadowfire.py - Skyrim's own fire in violet) where you aim, seeking the one of the dead
-		// nearest your aim; it bursts in violet fire where it strikes, hurting and setting alight all round it
-		const RE::NiPoint3 from = me + RE::NiPoint3{ 0, 0, 120.0f } + fwd * 60.0f;
-		RE::NiPoint3 dir = Gun::CrosshairPoint(2400.0f) - from;
-		if (dir.Length() < 50.0f) dir = fwd;
-		dir.Unitize();
-		RE::Actor* aim = nullptr;
-		float best = 1e9f;
-		for (auto* f : NearFoes(from + dir * 900.0f, 1000.0f, 16)) {
-			if (!f || f->IsDead()) continue;
-			RE::NiPoint3 to = Gun::FoeCentre(f) - from;
-			const float d = to.Length();
-			if (d < 1.0f || d > 2000.0f || to.Dot(dir) / d < 0.9f) continue;   // (within about 25 degrees of your aim)
-			const float score = d * (2.0f - to.Dot(dir) / d);
-			if (score < best) best = score, aim = f;
-		}
-		const float share = BladeShare(a_w->As<RE::TESObjectWEAP>()) * 0.6f * (0.7f + 0.3f * Arcana::Power());
-		const float r = 150.0f * AscSize(AscOf(a_w));
-		Gun::Lob("CurseOfAlduin\\fx\\shadowfireball.nif", from, dir * 1500.0f, 1.0f * (1.0f + 0.08f * static_cast<float>(t)), [share, r, t](const RE::NiPoint3& hit) {
-			Gun::ElemBurst(6, hit, 0.9f, 0.0f, 0.6f);   // (void: violet)
-			Gun::QueueFx("CurseOfAlduin\\fx\\shadowfireball.nif", hit, 1.5f, 0.0f, 0.45f, false);
-			Gun::BlastSound("fireball", hit, 0.8f);
-			Gun::AreaHurt(hit, r, share, "");
-			for (auto* f : NearFoes(hit, r, 10)) {
-				if (f->IsDead()) { CorpseBurn(f); continue; }
-				Shadowburn(f, t);
-			}
-		}, 0.0f, 0.0f);
-		if (aim) Gun::LobChaseLast(aim);
-		return;
-	}
+	if (a_cls == 2 && !a_power) return;   // (the sickle's Hooking Slash works on contact: MovesHit)
 	if (!a_power) return;
 	if (t < kHeavyTier) return;
 	if (a_cls == 2) {
-		if (g_distillArmed) {
-			// (Essence Distillation, drawn in) the great eruption: geysers of shadowfire round you, twice the reach of a heavy
-			g_distillArmed = false;
-			const float r = 420.0f * AscSize(AscOf(a_w));
-			Gun::BlastSound("fireball", me, 1.0f);
-			for (int i = 0; i < 8; ++i) {   // (a ring of violet fire columns round you)
-				const float an = static_cast<float>(i) / 8.0f * 6.2832f;
-				RE::NiPoint3 at = me + RE::NiPoint3{ std::cos(an) * r * 0.7f, std::sin(an) * r * 0.7f, 0.0f };
-				if (const auto gz = Director::GroundAt(at + RE::NiPoint3{ 0, 0, 120.0f }, 400.0f)) at.z = *gz;
-				Gun::QueueFx("CurseOfAlduin\\fx\\shadowpillar.nif", at, 1.1f, 0.04f * static_cast<float>(i), 2.4f, false);
-			}
-			Tasks::Later(0.25f, [me, r, pw, t] {
-				Gun::AreaHurt(me, r, 0.9f * pw, "");
-				for (auto* f : NearFoes(me, r, 30)) { Shadowburn(f, t); Gun::Knock(f, 0.9f); }
-			});
-			logger::info("moves: Essence Distillation - the great eruption");
-			return;
-		}
-		// Black Pyre (his pick, Nov 29): the scythe dragged across the ground - a wall of shadowfire rises in front of you for 5 s,
-		// and the dead burn walking through it (the preview's spikes along it, then its fire held on the ground)
-		const RE::NiPoint3 c = me + fwd * 220.0f, side{ fwd.y, -fwd.x, 0.0f };
-		const float half = 230.0f * AscSize(AscOf(a_w));
-		Gun::BlastSound("fireball", c, 0.8f);
-		// (Noah, Dec 6: "heavy attack should be the shadowflame pillars but that pillar effect needs to be hyper realistic and look like purple
-		// fire") five columns of Skyrim's own fire in violet (tools/shadowfire.py) stand along the wall for its 5 s
-		for (int i = -2; i <= 2; ++i) {
-			RE::NiPoint3 at = c + side * (half * 0.45f * static_cast<float>(i));
+		// Reaping Spin (his pick, Dec 7: "4 m ring of acid splash") the sickle swept round you: acid splashes out in a ring as the blade
+		// passes, burst by burst round the circle, and every one of the dead within 4 m is splashed - hurt and given the acid's burn
+		const float r = 280.0f;   // (4 m)
+		Gun::BlastSound("poisongas", me, 0.7f);
+		const float yaw = p->GetAngleZ();
+		for (int i = 0; i < 10; ++i) {   // (the splashes follow the blade round, clockwise from in front)
+			const float an = yaw + static_cast<float>(i) / 10.0f * 6.2832f;
+			const float d = r * (0.55f + 0.35f * static_cast<float>(i % 2));
+			RE::NiPoint3 at = me + RE::NiPoint3{ std::sin(an) * d, std::cos(an) * d, 0.0f };
 			if (const auto gz = Director::GroundAt(at + RE::NiPoint3{ 0, 0, 120.0f }, 400.0f)) at.z = *gz;
-			Gun::QueueFx("CurseOfAlduin\\fx\\shadowpillar.nif", at, 0.95f + 0.05f * static_cast<float>(t), 0.06f * static_cast<float>(i + 2), 5.2f, false);
+			Gun::ElemBurst(7, at + RE::NiPoint3{ 0, 0, 30.0f }, 0.45f, 0.03f * static_cast<float>(i), 0.6f);
 		}
-		for (int k = 0; k < 5; ++k) {
-			Tasks::Later(0.3f + static_cast<float>(k), [c, side, half, pw, t] {
-				for (auto* f : NearFoes(c, half + 60.0f, 24)) {
-					const RE::NiPoint3 d = f->GetPosition() - c;
-					if (std::abs(d.x * side.x + d.y * side.y) > half || std::abs(d.x * side.y - d.y * side.x) > 90.0f) continue;   // (on the wall)
-					Shadowburn(f, t);
-					Gun::AreaHurt(f->GetPosition(), 1.0f, 0.08f * pw, "");
-				}
-			});
-		}
+		Gun::Motes(7, me, 0.9f, 1.5f);
+		Tasks::Later(0.2f, [me, r, pw, t] {
+			Gun::AreaHurt(me, r, 0.45f * pw, "");
+			for (auto* f : NearFoes(me, r, 30)) { Acidburn(f, t); Gun::Knock(f, 0.4f); }
+		});
+		logger::info("moves: Reaping Spin (tier {})", t);
 		return;
 	}
 	if (a_cls == 3) {

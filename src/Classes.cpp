@@ -3726,7 +3726,7 @@ namespace coa::Classes
 		// renewed, never stacked
 		// (Noah: "swinging the mace, the fire effects should look like real fire that is purple") Skyrim's own purple fire
 		// (Nocturnal's, from the game's files), set burning a moment where it's wanted
-		struct Shadowflame { RE::ActorHandle who; float left = 0, tick = 0; };
+		struct Shadowflame { RE::ActorHandle who; float left = 0, tick = 0; bool acid = false; };
 		std::vector<Shadowflame> g_shadow;
 		constexpr float kShadowSeconds = 2.0f;   // (Noah, Dec 7: "the Shadowflame debuff which damages them for 2s and does 2x damage than the normal fire debuff"; was 5 s)
 		bool g_shadowChain = false;               // the Shadowflame Whip's Tier III: the burning dead explode (set by TickSwords)
@@ -3750,7 +3750,7 @@ namespace coa::Classes
 		{
 			if (!a_f || a_f->IsDead()) return;
 			const float perSec = Director::RoundHealth() * gen::kRounds.hpScale * 0.06f * 2.0f * UpgradeMult(a_t) * (0.7f + 0.3f * Arcana::Power());
-			for (auto& s : g_shadow) if (s.who.get().get() == a_f) {   // (caught again: renewed to its full 2 s, never doubled)
+			for (auto& s : g_shadow) if (!s.acid && s.who.get().get() == a_f) {   // (caught again: renewed to its full 2 s, never doubled)
 				if (s.left < kShadowSeconds - 0.25f) Gun::Burn(a_f, perSec, kShadowSeconds - s.left, -1);
 				s.left = kShadowSeconds;
 				ShadowCloak(a_f);
@@ -3764,12 +3764,36 @@ namespace coa::Classes
 			g_shadow.push_back({ a_f->GetHandle(), kShadowSeconds, 0.0f });
 			ShadowCloak(a_f);
 		}
+		// (Noah, Dec 7: the Herbalist's Sickle's acid - his pick "Fast burn": a strong 2 s burn, each hit renews it, never stacked) the
+		// Shadowflame's numbers (the fire's burn doubled, grown with the tier and your Arcana) in acid: green, eating at them
+		void AcidCloak(RE::Actor* a_f, float a_secs)
+		{
+			static auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kAcidburnShader, gen::kPlugin);
+			if (fx && a_f && a_f->Is3DLoaded()) a_f->ApplyEffectShader(fx, a_secs, nullptr, false, false, nullptr, false);
+		}
+		constexpr float kAcidSeconds = 2.0f;
+		float AcidPerSec(int a_t) { return Director::RoundHealth() * gen::kRounds.hpScale * 0.06f * 2.0f * UpgradeMult(a_t) * (0.7f + 0.3f * Arcana::Power()); }
+		void Acidburn(RE::Actor* a_f, int a_t)
+		{
+			if (!a_f || a_f->IsDead()) return;
+			const float perSec = AcidPerSec(a_t);
+			for (auto& s : g_shadow) if (s.acid && s.who.get().get() == a_f) {   // (hit again: renewed to its full 2 s, never doubled)
+				if (s.left < kAcidSeconds - 0.25f) Gun::Burn(a_f, perSec, kAcidSeconds - s.left, -1);
+				s.left = kAcidSeconds;
+				AcidCloak(a_f, kAcidSeconds);
+				return;
+			}
+			Gun::Burn(a_f, perSec, kAcidSeconds, -1);
+			g_shadow.push_back({ a_f->GetHandle(), kAcidSeconds, 0.0f, true });
+			AcidCloak(a_f, kAcidSeconds);
+		}
 		void TickShadow(float a_delta)
 		{
 			std::vector<RE::NiPoint3> blasts;
 			for (auto& s : g_shadow) {
 				auto a = s.who.get();
 				if (!a) { s.left = 0; continue; }
+				if (a->IsDead() && s.acid) { s.left = 0; continue; }   // (the acid's dead: no violet fire on them)
 				if (a->IsDead()) {   // (Noah, the Alchemist's Tier III: "chain reaction") died burning: it bursts and sets those round it alight
 					if (g_shadowChain && s.left > 0) blasts.push_back(a->GetPosition());
 					CorpseBurn(a.get());
@@ -4260,9 +4284,9 @@ namespace coa::Classes
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
 				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
 			{ "Herbalist's Sickle", "The Alchemist's sickle, its green-glass edge dripping acid. Your other hand stays free for flasks.",
-				{ "Tier I - Shadowflame: every light swing looses a ball of violet fire where you aim; it seeks the nearest of the dead and bursts, setting all round it alight.",
-				  "Tier II - Shadowflame Pillars: your heavy attack raises five columns of violet fire in a line in front of you for 5 s; the dead that walk through them burn.",
-				  "Tier III - Essence Distillation: each kill drips Cursed Essence into the blade; at 25, your next heavy attack is a great shadowfire eruption." } },
+				{ "Tier I - Hooking Slash: each light blow that lands coats the dead in acid - a strong burn for 2 s, renewed by every hit.",
+				  "Tier II - Reaping Spin: your heavy attack spins the sickle round you and splashes acid over every one of the dead within 4 m.",
+				  "Legendary - Melt: every 25 kills, your next 5 hits melt the dead outright into green acid; a boss takes a heavy wound instead." } },
 			{ "Spellbound Rapier", "The Spellsword's own Daedric rapier. Its moves follow the spell in your other hand.",
 				{ "Tier I - Spellthrust: each thrust that lands carries the spell - fire burns, frost slows, shock arcs to one more.",
 				  "Tier II - Spell Pillar: your heavy attack pours a pillar of your element down on the one ahead.",

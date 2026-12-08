@@ -2755,6 +2755,7 @@
   "EFSH:shim_iceblue_t3": "0x636",
   "EFSH:shim_navy_t3": "0x637",
   "EFSH:shim_forest_t3": "0x638",
-  "STAT:1st_cw_sickle": "0x639"
+  "STAT:1st_cw_sickle": "0x639",
+  "EFSH:acidburn": "0x63a"
  }
 }
