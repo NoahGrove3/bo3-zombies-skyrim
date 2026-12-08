@@ -50,7 +50,8 @@ def build(key, picture, out):
     green = ((g > r * 1.35) & (g > b * 1.2) & (g > 55) & (mask > 0)).astype(np.uint8)
     green = cv2.morphologyEx(green, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
     n, lab, st, _ = cv2.connectedComponentsWithStats(green); green = (lab == 1 + st[1:, 4].argmax()).astype(np.float32)
-    wb = cv2.GaussianBlur(green, (0, 0), 14)
+    wb = cv2.GaussianBlur(green, (0, 0), 14) / np.maximum(cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 14), 0.05)   # (whole to the very rim and point)
+    wb = np.clip(wb, 0, 1)
     # the height of one face over the picture
     d = np.maximum(sdf, 0) * k
     Rc = w['body']; zc = Rc * np.sqrt(np.clip(1 - (1 - np.minimum(d, Rc) / Rc) ** 2, 0, 1))
@@ -115,7 +116,72 @@ def build(key, picture, out):
              **{f'tex{i}': np.array(p['tex'][:2]) for i, p in enumerate(P)}, **{f'tint{i}': np.array(p.get('tint', (1, 1, 1))) for i, p in enumerate(P)},
              **{f'glow{i}': np.array(p.get('glow', 0.0)) for i, p in enumerate(P)})
     print(key, len(V), 'vertices', len(F), 'triangles', np.round(V.min(0), 1), np.round(V.max(0), 1), 'texture', col.shape)
+    wbv = cv2.remap(wb, fx[None], fy[None], cv2.INTER_LINEAR)[0]; dv = np.maximum(cv2.remap(sdf, fx[None], fy[None], cv2.INTER_LINEAR)[0], 0) * k
+    hcrop = Z[y0 - pad:y1 + pad, x0 - pad:x1 + pad]
+    return dict(P=P, col=col, wbt=wbt[..., 0], height=cv2.resize(hcrop.astype(np.float32), (TW, TH)), grain=gm[..., 0], X=X, Y=Y, Z=Zv, wb=wbv, d=dv, F0=F[:len(F) // 2], UV0=np.stack([U, Vv], 1))
+
+
+def game(key, picture):
+    """(his approval, Dec 8: "Approved, put it in game ... Looks very well done") the approved model as the game's: its colour,
+    normal and shine maps, the blade's glow, the skulls in dark metal - and the acid as the blade's own surface (his pick "On the
+    blade itself"): the blade's very triangles again, a hair above them, in flowing liquid acid, more of the blade each tier"""
+    import shutil, tempfile
+    import priestweapons as pw, gauntlet as g, acidlook2
+    from throwdagger import Mesh, height_to_normal
+    from PIL import Image
+    B = build(key, picture, pathlib.Path(tempfile.gettempdir()) / f'{key}_outline.npz')
+    g.TEXDIR = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'ref'; g.TEXREL = 'CurseOfAlduin\\ref\\'
+    pw.MESHDIR = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'ref'
+    kit = lambda A: np.stack([A[:, 0], A[:, 2], A[:, 1]], 1)        # (the kit's frame: across, through, up)
+    M = Mesh(); body = B['P'][0]
+    M.add(f'{key}_body', 'm0', kit(body['V']), kit(body['N']), body['UV'], body['F'])
+    for i, sk in enumerate(B['P'][1:]): M.add(f'{key}_skull{i}', 'm1', kit(sk['V']), kit(sk['N']), sk['UV'], sk['F'])
+    TH, TW = 2048, 1024
+    rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
+    col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height']); gr = rs(B['grain'])
+    nrm = height_to_normal(hgt * 60 + (gr - 1) * 6 * (1 - wbt), 1.0)
+    # (Dec 7: "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny")
+    spec = 30 + 225 * np.clip(wbt * 1.2, 0, 1) + 40 * (1 - wbt) * np.clip(col.mean(-1) / 90, 0, 1)
+    D = g.save(col, f'{key}_0_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{key}_0_n.dds', True)
+    f = col / 255.0; bright = np.clip((f.max(-1) - f.min(-1) - 0.25) / 0.35, 0, 1) * np.clip((f.max(-1) - 0.25) / 0.3, 0, 1)
+    G = g.save(col * bright[..., None], f'{key}_0_g.dds')
+    mats = {'m0': f'diffuse={D} normal={Nn} spec=1.6 gloss=90 alpha=0 doublesided=0 glow={G} emit=0.15,1.0,0.3 emitmult=1.2'}
+    # the skulls: Skyrim's own skull, its texture darkened to the head's metal (made on his PC from his game's files, not committed)
+    sk = np.asarray(Image.open(VAN / 'actors/skeleton/skeleton.dds').convert('RGB').resize((1024, 1024)), np.float32)
+    skn = np.asarray(Image.open(VAN / 'actors/skeleton/skeleton_n.dds').convert('RGBA').resize((1024, 1024)), np.float32)
+    skn[..., 3] = 70
+    SD = g.save(sk * [0.16, 0.20, 0.18], f'{key}_1_d.dds'); SN = g.save(skn, f'{key}_1_n.dds', True)
+    mats['m1'] = f'diffuse={SD} normal={SN} spec=0.8 gloss=60 alpha=0 doublesided=0'
+    for m in ('m0', 'm1'): pw.ROUGH.pop(m, None)
+    pw.finish(M, key, mats, None, 'WeaponAxe')
+    MD = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin'
+    shutil.copyfile(MD / 'ref' / f'{key}.nif', MD / 'classweap' / f'{key}.nif')     # (the file the game holds: src/Classes.cpp OurLook)
+    # ---- the acid: the blade's own surface
+    X, Y, Zf, wbv, dv, F0 = B['X'], B['Y'], B['Z'], B['wb'], B['d'], B['F0']
+    bl = wbv > 0.5; tip = np.argmin(np.where(bl & (X < X.min() + 6), Y, 1e9)); far = np.hypot(X - X[tip], Y - Y[tip])
+    sN = far / far[bl].max()                                      # 0 at the point .. 1 at the head
+    FX = acidlook2.FX
+    for t in (1, 2, 3):
+        reach = [0, 0.5, 0.8, 1.05][t]
+        fade = np.clip((reach - sN) / 0.3, 0, 1); fade = fade * fade * (3 - 2 * fade)
+        # a wet film: full along the cutting edge, thinning away up the blade's face; none on the head
+        alpha = np.clip((wbv - 0.35) / 0.5, 0, 1) * fade * (0.30 + 0.70 * np.exp(-dv / 1.3)) * [0, 0.75, 0.9, 1.0][t]
+        use = (alpha[F0] > 0.02).any(1); Fu = F0[use]; ids = np.unique(Fu); re = -np.ones(len(X), int); re[ids] = np.arange(len(ids))
+        L = []
+        for face, zf in (('a', 1.0), ('b', -1.0)):
+            L.append(f'shape film{face} tex={FX}acid_film.dds color=1,1,1,1 scale=1.0 blend=alpha single=0 vscroll={-0.06:.3f} at=0,0,0')
+            for i in ids: L.append(f'v {X[i]:.3f} {Y[i]:.3f} {zf * (Zf[i] + 0.035):.3f} {min(dv[i] / 3.2, 1.0):.4f} {sN[i] * 2.2:.4f} 1 1 1 {alpha[i]:.3f}')
+            for a_, b_, c_ in re[Fu]: L.append(f't {a_} {b_} {c_}' if zf > 0 else f't {a_} {c_} {b_}')
+        # the drop gathering at the point and falling (ours, tools/acidlook2.py's flipbook)
+        for kdrop, (ox, ph) in enumerate([(0.0, 0.0)] + ([(1.3, 1.1)] if t == 3 else [])):
+            L.append(f'shape drop{kdrop} tex={FX}acid_drip.dds color=1,1,1,1 scale=1.0 blend=alpha billboard=2 single=0 flip=8x4 fps={13 + 2 * kdrop} phase={ph:.2f} at={X[tip] + 0.15 + ox:.2f},{Y[tip] - 2.9 + 1.2 * kdrop:.2f},0')
+            wq, hq = 1.4, 3.0
+            for XX, YY, u, vv in ((-wq, hq, 0, 0), (wq, hq, 1 / 8, 0), (wq, -hq, 1 / 8, 1 / 4), (-wq, -hq, 0, 1 / 4)): L.append(f'v {XX:.2f} {YY:.2f} 0 {u} {vv} 1 1 1 1')
+            L += ['t 0 1 2', 't 0 2 3']
+        for look in 'def': acidlook2.write(L, f'sickleacid_{look}_{t}.nif')     # (one look now: the three picks' files all carry it)
+    print('tip', X[tip], Y[tip])
 
 
 if __name__ == '__main__':
-    build(sys.argv[1], sys.argv[2], sys.argv[3])
+    if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
+    else: build(sys.argv[1], sys.argv[2], sys.argv[3])
