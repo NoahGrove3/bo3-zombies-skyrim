@@ -171,7 +171,7 @@ POWERUPS = [('instakill', 'FF3030'), ('double', 'FFD040'), ('kaboom', 'FF8A20'),
 
 # (Noah, 2026-11-25: our own scythes, built from Skyrim's own weapons - tools/scythes.py; the glass one is still Battle Scythe's)
 def scythe_model(n): return ('CurseOfAlduin\\scythes\\' if n == 'glass' else 'CurseOfAlduin\\reapers\\') + n + '.nif'
-CLASS_WEAPONS = ['rapier', 'wand', 'staff', 'soulcaller']
+CLASS_WEAPONS = ['rapier', 'wand', 'staff', 'soulcaller', 'sickle']   # (Dec 7: the Alchemist's Herbalist's Sickle, tools/hyweapons.py)
 SCYTHES = ['forsworn', 'falmer', 'dwarven', 'glass', 'dragonpriest', 'silver', 'Skeleton', 'dragonTeeth', 'vampire', 'daedric']
 
 

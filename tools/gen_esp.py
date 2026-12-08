@@ -676,7 +676,7 @@ KV = 'kv\\crystalsword\\'
 SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so they are short and to the point"; each tier's line added by src/Classes.cpp TickItemCard)
     'radiant': "The Summoner's quarterstaff of dark void-light.",
     'carian': "The Battle-mage's wand. Hold to cast a bolt every 0.5 s, cycling fire, lightning and ice.",
-    'alch': "The Alchemist's scythe. Sheathe it to bring your flasks to hand.",
+    'alch': "The Alchemist's sickle, its green-glass edge dripping acid. Your other hand stays free for flasks.",
     'ss_none': "The Spellsword's blade. It takes the element of the spell in your other hand.",
     'slayer': "The Spellsword's wonder, a two-handed dragonbone sword. Light: a golden fireball, double damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m. Swings 50% faster.",
 }
@@ -701,7 +701,7 @@ crystal_weapon('carianblade', 'COA_CarianBlade', 'Carian Wand', hip('carian'), '
     SWORD_DESC['carian'],
     (900, 10.0, 10))
 
-crystal_weapon('alchknife', 'COA_AlchemistKnife', 'Shadowflame Scythe', hip('shadowflame'), '1st_mace',
+crystal_weapon('alchknife', 'COA_AlchemistKnife', "Herbalist's Sickle", hip('shadowflame'), '1st_mace',
     SWORD_DESC['alch'],
     (900, 10.0, 10))
 

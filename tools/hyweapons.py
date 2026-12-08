@@ -19,6 +19,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 #  side (-z): the picture turned so its main blade points the way the game's own model's does (-x)
 W = {
     # (the game's scythe, reapers/dragonpriest.nif: 128 long, foot at -50, the head at +78, the blade out to -x)
+    # (Noah, Dec 7: the Alchemist's Herbalist's Sickle, from his picture - "Make it a one-handed weapon"; his picks: the length
+    # of a war axe, war axe swings) the hand on the wrapped grip, the blade's crescent out to -x as the game's own blades
+    'sickle': ('sickle', 64.0, 0.424, (0, 0, 1), 'WeaponAxe', 2048, 90, (6.4, 0.0, 0.0), (0.15, 1.0, 0.3)),
     'scythe': ('shadowflame_scythe', 128.0, 50 / 128, (0, 0, -1), 'WeaponBack', 2048, 90, (-31.0, -10.0, 35.0)),
 }
 
@@ -26,11 +29,12 @@ W = {
 def build(key, glb, picture, posed=True):
     out, length, grip, side, prn, texsize, gloss = W[key][:7]
     pose = W[key][7] if len(W[key]) > 7 and posed else None
+    glow = W[key][8] if len(W[key]) > 8 else None
     g.TEXDIR = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'ref'
     g.TEXREL = 'CurseOfAlduin\\ref\\'
     pw.MESHDIR = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'ref'
     M, mats = glb2kit.to_kit(glb, out, length, head=(0, 1, 0), grip=grip, side=side, texsize=texsize, spec=1.6, gloss=gloss,
-                             picture=picture, shine_key=key)
+                             picture=picture, shine_key=key, glow=glow)
     pw.ROUGH.pop('m0', None)     # (the shape is Hunyuan's, already forged - no extra noise pushed in)
     if pose:   # (in the kit's frame the model's x, y are its x, z)
         cx, cy, deg = pose

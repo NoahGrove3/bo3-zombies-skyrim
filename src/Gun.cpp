@@ -2727,7 +2727,7 @@ namespace coa
 					// (the class swords: their looks are enchantments now - Classes::BladeLook - nothing hung on the blade)
 					(void)mace; (void)mad; (void)t;
 					// (Noah, Dec 5: "a purple flaming scythe blade") the Shadowflame Scythe's blade burns in violet fire, more each tier
-					if (mace) want = fmt::format("CurseOfAlduin\\fx\\scytheflame_{}.nif", t);
+					// (Dec 7: the scythe dropped for the Herbalist's Sickle - its acid look waits for his reference)
 					g_wflameScale = 1.0f;  // (Noah: "I can only see the after images of the effect" - at 0.11 it was a smudge)
 				}
 			}

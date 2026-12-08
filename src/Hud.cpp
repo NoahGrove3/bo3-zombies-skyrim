@@ -772,7 +772,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				{ "ALCHEMIST", "A wanderer of the Drifter's road", IM_COL32(150, 230, 90, 255), "Every flask is a bomb.",
 				  "Thrown flasks of fire, frost, shock, acid, holy water and void, and a scythe of shadowflame",
 				  "Freed cities open a new flask each; the flasks and the scythe climb to Legendary",
-				  "Shadowflame Scythe \xC2\xB7 Fire Flask \xC2\xB7 Alchemist Set" },
+				  "Herbalist's Sickle \xC2\xB7 Fire Flask \xC2\xB7 Alchemist Set" },
 				{ "SPELLSWORD", "A Vigilant of Stendarr", IM_COL32(120, 180, 255, 255), "Steel in one hand, a spell in the other.",
 				  "A blade that takes on the element of the touch spell in your other hand",
 				  "Freed cities open frost, shock, sun and arcane touches; the blade and every spell climb to Legendary",

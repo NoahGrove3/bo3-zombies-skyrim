@@ -172,6 +172,9 @@ def to_kit(path, name, length, head=(0, 1, 0), grip=0.5, side=(1, 0, 0), texsize
             line = f'diffuse={D} normal={Nn} spec={spec} gloss={gloss} alpha=0 doublesided=0'
             if glow is not None:
                 bright = np.clip((lum - 0.62) / 0.3, 0, 1) ** 1.5
+                if picture is not None:   # (a picture's glowing parts: its strongly coloured ones, as the sickle's green edge)
+                    f = rgb / 255.0
+                    bright = np.clip((f.max(-1) - f.min(-1) - 0.25) / 0.35, 0, 1) * np.clip((f.max(-1) - 0.25) / 0.3, 0, 1)
                 G = g.save(rgb * bright[..., None], f'{name}_{mi}_g.dds')
                 line += f' glow={G} emit={glow[0]},{glow[1]},{glow[2]} emitmult=1.2'
             mats[key] = line

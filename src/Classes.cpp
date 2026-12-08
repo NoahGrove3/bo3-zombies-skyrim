@@ -3572,10 +3572,18 @@ namespace coa::Classes
 			// (Noah, 2026-11-24: Ascended keeps Tier III's look - "Tier III gets the last") Forsworn, Falmer, Dwarven, then the Dragon
 			// Priest's scythe from Tier III on; the Glass scythe is no longer worn
 			// (Noah, Nov 27 workshop: one model - his pick, the Dragon Priest scythe - at every tier)
-			static constexpr const char* kScythe[5] = { "CurseOfAlduin\\reapers\\dragonpriest.nif", "CurseOfAlduin\\reapers\\dragonpriest.nif", "CurseOfAlduin\\reapers\\dragonpriest.nif",
-				"CurseOfAlduin\\reapers\\dragonpriest.nif", "CurseOfAlduin\\reapers\\dragonpriest.nif" };
-			const bool changed = ScytheLook(a_w, kScythe[std::clamp(a_tier, 0, 4)]);
-			if (changed) logger::info("classes: the {} takes the look of {}", a_w->GetName(), kScythe[std::clamp(a_tier, 0, 4)]);
+			// (Noah, Dec 7: the scythe dropped - "it doesn't really match the class's color" - for the Herbalist's Sickle, from his
+			// picture, "a one-handed weapon"; his picks: a war axe's length and swings) one model at every tier
+			(void)a_tier;
+			const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\sickle.nif", gen::kCwFirstSickle, nullptr, RE::WEAPON_TYPE::kOneHandAxe, false);
+			if (auto* one = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F42)) a_w->SetEquipSlot(one);   // (RightHand: one hand, the other free for flasks)
+			a_w->weaponData.reach = 1.0f, a_w->weaponData.speed = 1.0f;
+			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x01E790); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeWarAxe
+			if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x00013790); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kOneHandAxe) {   // (the Iron War Axe's sounds)
+				a_w->attackSound = ref->attackSound, a_w->attackSound2D = ref->attackSound2D, a_w->attackFailSound = ref->attackFailSound;
+				a_w->equipSound = ref->equipSound, a_w->unequipSound = ref->unequipSound, a_w->impactDataSet = ref->impactDataSet;
+			}
+			if (changed) logger::info("classes: the {} takes the Herbalist's Sickle", a_w->GetName());
 			return changed;
 		}
 		(void)kWhip;
@@ -4251,7 +4259,7 @@ namespace coa::Classes
 			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
 				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
-			{ "Shadowflame Scythe", "The Alchemist's Dragon Priest scythe. Sheathe it to bring your flasks to hand.",
+			{ "Herbalist's Sickle", "The Alchemist's sickle, its green-glass edge dripping acid. Your other hand stays free for flasks.",
 				{ "Tier I - Shadowflame: every light swing looses a ball of violet fire where you aim; it seeks the nearest of the dead and bursts, setting all round it alight.",
 				  "Tier II - Shadowflame Pillars: your heavy attack raises five columns of violet fire in a line in front of you for 5 s; the dead that walk through them burn.",
 				  "Tier III - Essence Distillation: each kill drips Cursed Essence into the blade; at 25, your next heavy attack is a great shadowfire eruption." } },
@@ -5069,7 +5077,7 @@ namespace coa::Classes
 				auto* o = p->GetEquippedObject(left);
 				const int  el = o ? FlaskHeld(left) : -1;
 				const bool flask = first && el >= 0 && el < 6;
-				const bool scythe = !left && o && o == AlchemistKnife();
+				const bool scythe = false;   // (Dec 7: the scythe is gone - the sickle sits in the hand as it is made)
 				if (!flask && !scythe) continue;
 				auto* node = root->GetObjectByName(left ? "SHIELD" : "WEAPON");
 				auto* nn = node ? node->AsNode() : nullptr;

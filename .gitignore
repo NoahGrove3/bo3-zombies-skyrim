@@ -15,3 +15,6 @@ assets/fx/Meshes/actors/character/_1stperson/animations/OpenAnimationReplacer/mz
 # (Dec 7) the reference-model drafts' textures: 900+ MB, rebuilt by tools/refweapons.py; committed once Noah approves each model
 assets/fx/Textures/CurseOfAlduin/ref/
 assets/fx/Meshes/CurseOfAlduin/ref/
+
+# (Dec 7) the Herbalist's Sickle is from his reference picture (other people's art): kept out of git until the small changes make it ours
+assets/fx/Meshes/CurseOfAlduin/classweap/sickle.nif
