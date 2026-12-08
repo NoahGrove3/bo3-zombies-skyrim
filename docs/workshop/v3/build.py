@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '23f1563'          # (what's on his PC now)
-UPDATED = 'Dec 7, 2026, late'
+BUILD = '7718554'          # (what's on his PC now)
+UPDATED = 'Dec 8, 2026, 1 am'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -161,6 +161,7 @@ NOW = dict(
     ])
 
 STEPS = [
+    dict(id='dec8_sickle', what='Try the sickle\'s moves and its softer mist', how='Build 7718554 is installed. Alchemist, sickle drawn: light hits (acid burn), heavy at Tier II (the 4 m acid spin), and at Legendary 25 kills charge Melt. Note what you see on each card.'),
     dict(id='dec7_acid', what='Keep or Redo the sickle\'s acid look', how='Phase 1 > Alchemist > Herbalist\'s Sickle: your pick (C vapor) remade along the blade with particles, smaller at Legendary.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
     dict(id='dec7_saves', what='Ignore the test character\'s saves', how='The new "Prisoner" saves from Dec 7 are my sickle test; your own character is untouched.'),
