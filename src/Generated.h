@@ -2370,7 +2370,7 @@ namespace coa::gen
 	} };
 	inline constexpr std::uint32_t kTabletArrow = 0xEC9;
 	inline constexpr std::array<std::pair<std::string_view, std::uint32_t>, 10> kScytheFirst{ { { "CurseOfAlduin\\reapers\\forsworn.nif", 0xF1C }, { "CurseOfAlduin\\reapers\\falmer.nif", 0xF1D }, { "CurseOfAlduin\\reapers\\dwarven.nif", 0xF1E }, { "CurseOfAlduin\\scythes\\glass.nif", 0xF1F }, { "CurseOfAlduin\\reapers\\dragonpriest.nif", 0xF20 }, { "CurseOfAlduin\\reapers\\silver.nif", 0xF21 }, { "CurseOfAlduin\\reapers\\Skeleton.nif", 0xF22 }, { "CurseOfAlduin\\reapers\\dragonTeeth.nif", 0xF23 }, { "CurseOfAlduin\\reapers\\vampire.nif", 0xF24 }, { "CurseOfAlduin\\reapers\\daedric.nif", 0xF25 } } };  // (each scythe model: its first-person STAT, the item menu's view)
-	inline constexpr std::uint32_t kCwFirstRapier = 0x417, kCwFirstWand = 0x418, kCwFirstStaff = 0x419, kCwFirstSoul = 0x41C;  // (our class weapons: their first-person STATs)
+	inline constexpr std::uint32_t kCwFirstRapier = 0x417, kCwFirstWand = 0x418, kCwFirstStaff = 0x419, kCwFirstSoul = 0x41C, kCwFirstSickle = 0x639;  // (our class weapons: their first-person STATs)
 	inline constexpr std::uint32_t kSpectralShader = 0x20A6;  // (the Soulcaller's wolves)
 	inline constexpr std::uint32_t kSoulPurple = 0xF2B;  // (the Soulcaller's violet ghost glow: its wolves and the dead its beam holds)
 	inline constexpr std::uint32_t kNoGlowShader = 0x5E6;  // draws nothing: the Carian Wand's carried cast wears it (no default enchantment glow)
