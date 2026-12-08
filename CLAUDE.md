@@ -76,6 +76,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 
 ## 5. Builds, his PC and his files
 
+- **Speed (Dec 8, his picks):** a push builds only the plugin (quick, ~6 min); the full mod zip only with `[full]` in the
+  commit or a hand-started build. Gather every fix from one test round into one build. After a test round, ask all his
+  questions at once. Film each move with one command (`filmmove.sh`).
 - Commit and push everything. Commit messages end with the attribution lines from the
   session's reminder. Doc-only commits get `[skip ci]`.
 - Install only with the game closed. Close the game at the end of a session and tell him.
@@ -111,6 +114,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 
 ## 7. Filming tools (for me)
 
+- `D:\un_tmp\filmmove.sh <class> <tier> <light|heavy|special>`: one class weapon move, close and far, real swings
+  (the right mouse button is the right hand: `hold 1`, never `hold 0`, for the class weapon). `pull`, `specialready`.
 - On the PC: `D:\un_tmp\filmsetup.sh` (open meadow west of Whiterun, grass off, midday,
   HUD off, third person), `film.sh <name> <secs> "<actions>"`, `shoot.sh`, clips into
   `D:\un_tmp\clips`.
