@@ -86,16 +86,64 @@ def smooth_normals(V, F):
     return N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12)
 
 
-def to_kit(path, name, length, head=(0, 1, 0), grip=0.5, side=(1, 0, 0), texsize=2048, spec=1.2, gloss=70, glow=None):
+def detail(rgb, seed=7):
+    """fine grain over a picture's colour so it holds up close at 2K/4K: brushed-metal streaks and pitting, a few percent"""
+    from scipy.ndimage import gaussian_filter
+    r = np.random.default_rng(seed); H, W = rgb.shape[:2]
+    n = r.standard_normal((H, W)).astype(np.float32)
+    streak = gaussian_filter(n, (0.6, 6.0)) * 2.2          # (long thin brushed lines)
+    pits = gaussian_filter(n, 1.2) * 1.5
+    k = 1 + 0.06 * streak + 0.05 * pits
+    return np.clip(rgb.astype(np.float32) * k[..., None], 0, 255).astype(np.uint8)
+
+
+def shine_mask(rgb):
+    """(Noah, Dec 7: "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny") 0..1, where the
+    surface is polished: smooth, plain metal (the blades). Busy relief (the designs, the ornaments) and warm brown (wood and
+    leather handles) stay matte"""
+    import cv2
+    f = rgb.astype(np.float32) / 255
+    lum = f.mean(-1)
+    sc = max(1, rgb.shape[0] // 1024)
+    m1 = cv2.GaussianBlur(lum, (0, 0), 3 * sc); m2 = cv2.GaussianBlur(lum * lum, (0, 0), 3 * sc)
+    busy = np.sqrt(np.clip(m2 - m1 * m1, 0, None))                      # (local detail)
+    smooth = np.clip(1 - (busy - 0.025) / 0.05, 0, 1)
+    warm = cv2.GaussianBlur(np.clip(((f[..., 0] - f[..., 2]) / (lum + 0.02) - 0.12) / 0.12, 0, 1), (0, 0), 2 * sc)   # (brown: redder than blue for its brightness)
+    m = smooth * (1 - warm)
+    return cv2.GaussianBlur(m, (0, 0), 2 * sc)
+
+
+def shine_zones(name, shape, k):
+    """0..1 shine over a picture-based texture: the hand-drawn blade areas from weaponshine.json (scaled by k from the
+    picture to the texture), softened a little at their borders; None when the weapon has none listed"""
+    import cv2, json
+    zones = json.load(open(pathlib.Path(__file__).with_name('weaponshine.json'))).get(name)
+    if not zones: return None
+    m = np.zeros(shape, np.uint8)
+    for poly in zones: cv2.fillPoly(m, [np.round(np.array(poly, np.float32) * k).astype(np.int32)], 1)
+    return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.5 * k)
+
+
+def to_kit(path, name, length, head=(0, 1, 0), grip=0.5, side=(1, 0, 0), texsize=2048, spec=1.2, gloss=70, glow=None, picture=None, shine_key=None):
     """the .glb laid as our weapons are: its long axis (head: the direction its head points in the .glb's own frame) to +Z,
     `side` (its flat's normal - the direction the blade faces) to +Y, `length` long, the grip at `grip` of the way up from
     the foot placed at the origin. Its colour texture saved at texsize as our DDS (its normal map made from that colour's
-    detail); glow: an emissive colour (r,g,b 0..1) to light its bright parts - the tool bakes light into colour"""
+    detail); glow: an emissive colour (r,g,b 0..1) to light its bright parts - the tool bakes light into colour.
+    picture: (Noah, Dec 7: "Clean picture + detail", back mirrors the front) the clean side-view picture laid onto the model
+    in place of the generator's blurry texture (planartex), with fine metal grain added to its colour and normal map"""
     import gauntlet as g
     import priestweapons as pw
     from throwdagger import Mesh, height_to_normal
     from scipy.ndimage import gaussian_filter
     meshes, images = load(path)
+    if picture is not None:
+        import planartex
+        V, N, UV, F, tex, _ = planartex.retexture(path, picture, texsize)
+        meshes = [(meshes[0][0], V, N, UV, F, 0)]
+        import cv2
+        ph = max(cv2.imread(str(picture)).shape[:2])
+        zones = shine_zones(shine_key or name, tex.shape[:2], texsize / ph)
+        images = {0: np.dstack([detail(tex), np.full(tex.shape[:2], 255, np.uint8)])}
     up = np.asarray(head, float); up /= np.linalg.norm(up)
     sd = np.asarray(side, float); sd = sd - up * (sd @ up); sd /= np.linalg.norm(sd)
     third = np.cross(up, sd)
@@ -118,7 +166,7 @@ def to_kit(path, name, length, head=(0, 1, 0), grip=0.5, side=(1, 0, 0), texsize
             rgb = A[..., :3]
             lum = rgb.mean(-1) / 255
             nrm = height_to_normal(gaussian_filter(lum, 0.8), 4.0)
-            spec_m = np.clip(60 + 160 * lum, 0, 255)
+            spec_m = np.clip(60 + 160 * lum, 0, 255) if picture is None else 25 + 230 * (zones if zones is not None else shine_mask(rgb))
             D = g.save(rgb, f'{name}_{mi}_d.dds')
             Nn = g.save(np.dstack([nrm, spec_m]), f'{name}_{mi}_n.dds', True)
             line = f'diffuse={D} normal={Nn} spec={spec} gloss={gloss} alpha=0 doublesided=0'

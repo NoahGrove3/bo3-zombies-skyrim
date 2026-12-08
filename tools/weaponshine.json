@@ -1,0 +1,8 @@
+{
+  "_about": "Noah, Dec 7: \"the handle and designs shouldnt be shiny but the blade of the weapons should be shiny\". For each weapon, the blade areas of its clean side-view picture (pixels of the 1088 picture), drawn by hand. Inside: polished. Outside (handles, designs, chains): matte.",
+  "scythe": [
+    [[470, 150], [560, 82], [700, 78], [830, 205], [812, 212], [690, 122], [560, 118], [482, 185]],
+    [[232, 418], [302, 418], [300, 590], [352, 712], [332, 716], [248, 600]],
+    [[762, 902], [828, 893], [812, 985], [732, 1040], [728, 1030]]
+  ]
+}
