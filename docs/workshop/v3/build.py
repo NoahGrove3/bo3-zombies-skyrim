@@ -18,12 +18,13 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = 'eb708db'          # (what's on his PC now)
+BUILD = '23f1563'          # (what's on his PC now)
 UPDATED = 'Dec 7, 2026, late'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
 SICKLE_MODEL = '/_blob/973269a34ab5ae6e89fffac7a24e0217'
+SICKLE_ACID = '/_blob/351fc52755ba06da1af9205fd84ebfca'
 
 TIERS = ['Base', 'Tier I', 'Tier II', 'Legendary']
 SAB = {g['id']: g for g in D['sab']['groups']}
@@ -65,8 +66,8 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
     item('cw_sickle', "Herbalist's Sickle", 'Class weapon - one-handed (war axe swings)', 'doing',
          "Made from your picture (Hunyuan3D-2, textured from the picture so it stays sharp): skull head, side spikes, wrapped grip, "
          "the green-glass edge that glows. The head and blade shine, the handle is matte. In your right hand; the other is free for flasks.",
-         "Pick its acid look: drips, bubbles or vapor, each filmed in the game at Tier I, II and Legendary (being filmed now).",
-         ref='wl_sickle', imgs=[[SICKLE_REF, 'Your reference'], [SICKLE_MODEL, 'Our model (right) beside your picture'], [SICKLE_GAME, 'In the game, Dec 7']],
+         "Pick its acid look: A drips, B bubbles or C vapor - in the game at Tier I, II and Legendary (the picture: rows A, B, C).",
+         ref='wl_sickle', imgs=[[SICKLE_ACID, 'The three acid looks in the game: rows A drips, B bubbles, C vapor; Tier I, II, Legendary'], [SICKLE_REF, 'Your reference'], [SICKLE_MODEL, 'Our model (right) beside your picture'], [SICKLE_GAME, 'In the game, Dec 7']],
          tiers=look_tiers('The glowing green edge only', ['Acid look, a little', 'Acid look, more', 'Acid look, the most expressive'])),
     [item('mv_alch_light', 'Hooking slashes', 'Light attack (move)', 'todo', 'Quick hooking slashes that stack acid on the dead: armor melts, the burn grows with each hit.',
           'Built after the acid look is picked; its numbers set then.', numbers=[['Acid debuff', 'set with the moves (stacks, grows each hit)']]),
@@ -137,7 +138,7 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing='Filming the three acid looks on the Herbalist\'s Sickle (drips, bubbles, vapor) at Tier I, II and Legendary for your pick.',
+    doing='Waiting on your pick of the Herbalist\'s Sickle\'s acid look (A drips, B bubbles, C vapor) - shown in the game at Tier I, II and Legendary on its card.',
     next=['You pick the acid look.', 'The sickle\'s light, heavy and special moves, with the acid debuff\'s numbers - filmed at each tier.',
           'The six flasks, then the Flask Lock Pistol.', 'Then the Summoner: the Void Staff from your reference.'],
     latest=[
@@ -149,7 +150,7 @@ NOW = dict(
     ])
 
 STEPS = [
-    dict(id='dec7_acid', what='Pick the sickle\'s acid look', how='When the three clips are up (Phase 1 > Alchemist > Herbalist\'s Sickle), pick drips, bubbles or vapor.'),
+    dict(id='dec7_acid', what='Pick the sickle\'s acid look', how='Phase 1 > Alchemist > Herbalist\'s Sickle: A drips, B bubbles or C vapor, each at Tier I, II and Legendary.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
     dict(id='dec7_saves', what='Ignore the test character\'s saves', how='The new "Prisoner" saves from Dec 7 are my sickle test; your own character is untouched.'),
 ]
