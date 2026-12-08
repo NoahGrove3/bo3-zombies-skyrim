@@ -278,6 +278,8 @@ float TallyNight(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_flash
 {
 	const float u = TU(size);
 	const ImVec2 p{ size.x * 0.024f, size.y * 0.036f };
+	// (Noah, Dec 8: "hide the Nights Survived counter until the first night - I don't want it to say nights survived 0")
+	if (!s.nightActive && s.round <= 0) return p.y;
 	const bool waveOn = s.nightActive && s.waves > 0 && s.sanctuary.empty();
 	const bool ev = s.nightActive && s.nightEvent >= 0 && s.nightEvent < static_cast<int>(gen::kEvents.size());
 	// (Dec 4, the play-test: "THE PACK" twice - the night's kind and the wave's theme were the same words) said once
