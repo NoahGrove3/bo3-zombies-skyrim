@@ -13,7 +13,7 @@ _T = {}
 
 
 def tex(rel):
-    p = VAN / str(rel).lower().replace('\\', '/')
+    p = pathlib.Path(str(rel)) if str(rel).startswith('/') else VAN / str(rel).lower().replace('\\', '/')
     if p not in _T: _T[p] = np.asarray(Image.open(p).convert('RGB'), np.float32) / 255
     return _T[p]
 
@@ -58,7 +58,7 @@ def draw(parts, yaw=0.0, size=900, box=None, bg=(0.13, 0.13, 0.14), pitch=0.0):
             dif = 0.28 + 0.85 * np.clip(n @ Ld, 0, 1)[..., None]
             spec = (np.clip(n @ Hv, 0, 1) ** 40)[..., None] * 0.45 * (0.4 + col.mean(-1, keepdims=True) * 1.2)
             rim = ((1 - n[..., 2:3]) ** 3) * 0.10
-            out = col * dif * 1.9 + spec + rim + col * p['glow'] * 2.2
+            out = col * dif * 1.45 + spec + rim + col * p['glow'] * 2.2
             sub = img[ya:yb + 1, xa:xb + 1]; sub[m] = out[m]; zb[ya:yb + 1, xa:xb + 1][m] = z[m]
     return (np.clip(img, 0, 1) ** (1 / 1.15) * 255).astype(np.uint8)
 

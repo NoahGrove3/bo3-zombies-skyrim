@@ -160,5 +160,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Hunyuan3D-2). Effects: **On the blade itself** (an animated material on the blade's own surface, plus Skyrim's real particle
   emitters for drips and mist; never a separate shape hung beside it). Approval: **Turntable first** (a spinning close-up render
   next to his reference; nothing goes into the game until he says it matches). The sickle is redone this way first.
+- **Sickle direction (Dec 8, after two parts turntables):** ready-made parts were the "Wrong direction"; he wants it "Darker, near
+  black" and "Make the blade part of the sickle blend better with the handle and head of the sickle just like how the reference
+  looks". His pick: **Reference outline, Skyrim metal** - one continuous piece cut on the reference's exact outline, clean sharp
+  edges, covered in Skyrim's own black metal and green glass, real Skyrim skulls set in (tools/outlineweapon.py).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
