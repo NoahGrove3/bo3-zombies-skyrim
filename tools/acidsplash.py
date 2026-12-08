@@ -66,21 +66,25 @@ def simulate(v, seed):
 
 
 def frames(v, seed):
+    """(seen in game, Dec 8: nothing showed - the game starts a model's flipbook at whatever point its clock is at, so a one-shot
+    splash mostly played its empty end) a seamless loop instead: droplets thrown out all through the loop, each its own moment,
+    so whatever frame it starts on there is a spray, for the 0.8 s it is in the world"""
     P = simulate(v, seed)
     rnd = random.Random(seed + 1)
     G = 420.0       # (gravity, pixels a second squared)
     dt = 1.0 / FPS
+    n = COLS * ROWS
+    T = n * dt
+    born = [rnd.uniform(0, T) for _ in P]
     out = []
-    born = [0.0] * len(P)
-    for i in range(COLS * ROWS):
+    for i in range(n):
         img = np.zeros((F, F), np.float32)
-        t = i * dt
         for p, b in zip(P, born):
             x, y, vx, vy, r, life, kind = p
+            t = (i * dt - b) % T
             if t > life: continue
             fade = (1 - t / life) ** 0.5
             g = G * (0.25 if kind == 'f' else 1.0)
-            # (where it is now, and a moment ago - the streak of its flight)
             def at(tt):
                 return x + vx * tt, y + vy * tt + 0.5 * (g if kind != 'f' else -G * 0.05) * tt * tt
             px, py = at(t)
@@ -105,8 +109,10 @@ def sheet(v):
         a[r * F:(r + 1) * F, c * F:(c + 1) * F] = f
     a = np.clip(a * 2.4, 0, 1)   # (seen in a preview: the fine drops all but vanished - brighter, still tiny)
     # the colour: the sickle's acid green, its brightest points paler (light caught on the liquid)
-    rgb = np.stack([90 + 150 * a ** 2, 200 + 55 * a, 50 + 120 * a ** 2], -1) * a[..., None]
-    rgba = np.dstack([rgb, a * 255])
+    # (seen in game, Dec 8: added light vanished against the daylit sky and grass) liquid, drawn over what is behind it: a
+    # deep acid green body, its cores catching light pale - and the glass-green glow of the sickle's edge in it
+    rgb = np.stack([40 + 170 * a ** 3, 150 + 105 * a ** 1.5, 20 + 110 * a ** 3], -1)
+    rgba = np.dstack([rgb, np.clip(a * 1.4, 0, 1) * 255])
     WORK.mkdir(parents=True, exist_ok=True); TEX.mkdir(parents=True, exist_ok=True)
     png = WORK / f'acidsplash_{v}.png'
     Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), 'RGBA').save(png)
@@ -120,9 +126,9 @@ def nif(v):
     rnd = random.Random(7 + ord(v))
     L = [f'out {MESH / f"acidsplash_{v}.nif"}']
     for k in range(3):
-        w = 20.0 * rnd.uniform(0.85, 1.1)
+        w = 30.0 * rnd.uniform(0.85, 1.1)   # (60 units across: seen in game the 40 read as nothing)
         at = (rnd.uniform(-4, 4), rnd.uniform(-4, 4), 8.0 + rnd.uniform(-2, 2))
-        L.append(f'shape s{k} tex={FX}acidsplash_{v}.dds color=1,1,1,1 scale=1.0 blend=add billboard=2 flip={COLS}x{ROWS} fps={FPS:.0f} phase={k * 0.0:.2f} at={at[0]:.1f},{at[1]:.1f},{at[2]:.1f}')
+        L.append(f'shape s{k} tex={FX}acidsplash_{v}.dds color=1,1,1,1 scale=1.0 blend=alpha billboard=2 flip={COLS}x{ROWS} fps={FPS:.0f} phase={k * 0.0:.2f} at={at[0]:.1f},{at[1]:.1f},{at[2]:.1f}')
         flipx = k == 1   # (the middle card mirrored, so the three never line up)
         cu, cv = 1 / COLS, 1 / ROWS
         for X, Y, u, vv in ((-w, w, 0, 0), (w, w, cu, 0), (w, -w, cu, cv), (-w, -w, 0, cv)):
