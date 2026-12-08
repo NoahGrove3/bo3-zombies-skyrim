@@ -215,8 +215,9 @@ def blade(v, t):
             for j in range(m - 1):
                 p0 = i * m + j
                 L += [f't {p0} {p0 + 1} {p0 + m + 1}', f't {p0} {p0 + m + 1} {p0 + m}']
-    if v == 'e':   # runs: thin beads of acid sliding along the edge toward the point (strips along the edge, their own flow)
-        L.append(f'shape runs tex={FX}acid_drip.dds color=1,1,1,1 scale=1.0 blend=alpha single=0 flip=8x4 fps=14 phase=0.4 at=0,0,0')
+    # (Dec 8, in game: the runs sat flat at one depth and cut through the curved blade in a hard line) they lie on each face
+    for face, zf in ((('a', 1.0), ('b', -1.0)) if v == 'e' else ()):   # runs: thin beads of acid sliding along the edge to the point
+        L.append(f'shape runs{face} tex={FX}acid_drip.dds color=1,1,1,1 scale=1.0 blend=alpha single=0 flip=8x4 fps=14 phase=0.4 at=0,0,0')
         vi = 0
         for i in range(2, n - 2, 4 if t < 3 else 3):
             if weight(i) < 0.3: continue
@@ -228,7 +229,7 @@ def blade(v, t):
             h, w = 3.2, 0.9
             for X0, Y0, u, vv in ((0, w, 0, 0), (0, -w, 1 / 8, 0), (h, -w, 1 / 8, 1 / 4), (h, w, 0, 1 / 4)):
                 X = x - nx * 0.2 + ax * X0 + nx * Y0 * 0.2; Y = y - ny * 0.2 + ay * X0 + ny * Y0 * 0.2
-                L.append(f'v {X:.3f} {Y:.3f} 0.3 {u:.4f} {vv:.4f} 1 1 1 {0.9 * weight(i):.3f}')
+                L.append(f'v {X:.3f} {Y:.3f} {zf * (surface_z(X, Y) + 0.09):.3f} {u:.4f} {vv:.4f} 1 1 1 {0.9 * weight(i):.3f}')
             L += [f't {vi} {vi + 1} {vi + 2}', f't {vi} {vi + 2} {vi + 3}']
             vi += 4
     # the drop at the point: gathering on it and falling (a camera-facing card hung under the point - small, liquid)
