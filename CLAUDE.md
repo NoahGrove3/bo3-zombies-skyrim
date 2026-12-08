@@ -129,3 +129,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - The order of work (Dec 7): wait until he has given all the reference images, then for each
   category build the effects from his references, test them in the game, then film them
   (close up and far). Never film before the references are in.
+- **One class at a time (Dec 7):** "Let's go through every class completely before we move on to the next one." The
+  Alchemist first: the scythe, then every tier of the scythe, then everything else in the class (the flasks, its wonder).
+- **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
+  the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
