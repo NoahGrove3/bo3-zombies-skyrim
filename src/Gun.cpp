@@ -301,7 +301,7 @@ namespace coa
 		// (Noah: headshots make their heads explode, then they die) a headshot kill bursts the head in blood: Skyrim's own
 		// decapitation where the body has one (the draugr, the men and mer), else the head bone shrunk away; blood sprays
 		// from the neck in every direction, the body's own gore explosion goes off there, and a wet crunch
-		void HeadBurst(RE::Actor* a)
+		[[maybe_unused]] void HeadBurst(RE::Actor* a)
 		{
 			if (!a || !Settings::Blood()) {
 				return;
@@ -480,9 +480,7 @@ namespace coa
 					if (const int fe = g_fecElem >= 0 ? g_fecElem : ElemNearImpl(a_target); fe >= 0) FecMark(a_target, fe);  // (FEC: the element's death - the blow's, or the element that just burst on it)
 					a_target->KillImpl(player, damage, true, false);
 				}
-				if (a_head && !a_melee && Picks::kHeadMarks) {   // (Noah's workshop pick: headshot feedback off - its tick, flash and burst)
-					HeadBurst(a_target);
-				}
+				// (Noah, Dec 8: the dismembering removed, "All of it" - no head bursts on a headshot kill either)
 				if (Coop::Client() && ours) {
 					Curse::OnUndeadDeath(a_target);  // (the host's game prunes its own dead; here the kill is the count)
 				}
@@ -2712,10 +2710,55 @@ namespace coa
 			g_halo.model = a_model, g_halo.scale = a_scale, g_halo.period = a_period, g_halo.strike = std::move(a_strike);
 		}
 		float g_wflameScale = 1.0f;
+		// (Noah, Dec 8: "let's remake the weapon effect visual for each tier on the sickle make it easy to use Skyrims effects so it
+		// doesn't get messed up again") the sickle's look is Skyrim's own effect shaders, laid by the game on the blade's own shape
+		// (the model's "M3" shape, tools/outlineweapon.py) - nothing of ours hung on it. The three to film for his pick (dev: acidlook):
+		//   d  the green enchantment glow (EnchGreenFXShader)     e  poison mist (ChaurusPoisonFXShader)     f  both
+		void SickleLook(RE::PlayerCharacter* p, int a_tier)
+		{
+			static RE::NiAVObject* had[2] = { nullptr, nullptr };
+			static int             hadTier = 0;
+			static char            hadLook = 0;
+			auto* glow = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0005D606);
+			auto* mist = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0010CC64);
+			RE::NiAVObject* now[2] = { nullptr, nullptr };
+			if (p && a_tier >= 1 && p->Is3DLoaded()) {
+				const bool firstView = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFirstPerson();
+				for (int k = 0; k < 2; ++k) {
+					if ((k == 1) != firstView) continue;
+					auto* root = p->Get3D(k == 1);
+					auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
+					auto* hn = hand ? hand->AsNode() : nullptr;
+					if (!hn) continue;
+					for (auto& ch : hn->GetChildren()) {   // (the sickle itself in the hand - not while it hangs at the hip)
+						auto* model = ch && std::string_view(ch->name.c_str()).starts_with("Weapon") ? ch->AsNode() : nullptr;
+						if (!model) continue;
+						now[k] = model;
+						for (auto& sh : model->GetChildren()) if (sh && std::string_view(sh->name.c_str()).starts_with("M3")) now[k] = sh.get();
+						break;
+					}
+				}
+			}
+			if (now[0] == had[0] && now[1] == had[1] && a_tier == hadTier && g_acidLook == hadLook) return;
+			if (p) if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
+				if (e && !e->finished && e->target.get().get() == p && e->effectData && (e->effectData == glow || e->effectData == mist)) e->finished = true, e->lifetime = 0.0f;
+				return RE::BSContainer::ForEachResult::kContinue;
+			});
+			had[0] = now[0], had[1] = now[1], hadTier = a_tier, hadLook = g_acidLook;
+			const bool wantGlow = g_acidLook == 'd' || g_acidLook == 'f', wantMist = g_acidLook == 'e' || g_acidLook == 'f';
+			for (auto* n : now) {
+				if (!n) continue;
+				if (wantGlow && glow) p->ApplyEffectShader(glow, -1.0f, nullptr, false, false, n, false);
+				if (wantMist && mist) p->ApplyEffectShader(mist, -1.0f, nullptr, false, false, n, false);
+				logger::info("sickle look: {} on {} (tier {}, glow {} mist {})", g_acidLook, n->name.c_str(), a_tier, wantGlow && glow, wantMist && mist);
+			}
+		}
 		void TickWeaponFlame()
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			std::string want;
+			int sickleTier = 0;
+			struct LookGuard { RE::PlayerCharacter* p; int& t; ~LookGuard() { SickleLook(p, t); } } lookGuard{ p, sickleTier };
 			if (p && p->Is3DLoaded() && Save::SinceWorldReady() > 4.0f && p->AsActorState()->IsWeaponDrawn()) {
 				auto* eq = p->GetEquippedObject(false);
 				const bool mace = eq && eq == Classes::AlchemistKnife(), mad = eq && eq == Classes::SpellswordBlade();
@@ -2729,7 +2772,7 @@ namespace coa
 					(void)mace; (void)mad; (void)t;
 					// (Noah, Dec 5: "a purple flaming scythe blade") the Shadowflame Scythe's blade burns in violet fire, more each tier
 					// (Noah, Dec 7: the Herbalist's Sickle's acid - "Base none, grows I to III") one of the three looks (tools/acidfx.py)
-					if (mace && t >= 1) want = fmt::format("CurseOfAlduin\\fx\\sickleacid_{}_{}.nif", g_acidLook, t);
+					sickleTier = mace ? t : 0;   // (Dec 8: its look is Skyrim's own effect shaders on the blade - SickleLook below)
 					g_wflameScale = 1.0f;  // (Noah: "I can only see the after images of the effect" - at 0.11 it was a smudge)
 				}
 			}

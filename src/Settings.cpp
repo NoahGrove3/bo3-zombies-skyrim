@@ -299,7 +299,9 @@ namespace coa::Settings
 	}
 	bool  Shelter() { Ensure(); return g_shelter; }
 	bool  Blood() { Ensure(); return g_blood; }
-	int   Limbs() { Ensure(); return g_limbs; }
+	// (Noah, Dec 8: "remove the enemy dismembering effect because it doesn't look the way I'd hoped it would" - his pick "All of
+	// it") no limbs come off the dead and none of them fall apart, whatever the setting says
+	int   Limbs() { return 0; }
 	bool  Scout() { Ensure(); return g_scout; }
 	void  SetScout(bool a_on)
 	{

@@ -164,5 +164,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   black" and "Make the blade part of the sickle blend better with the handle and head of the sickle just like how the reference
   looks". His pick: **Reference outline, Skyrim metal** - one continuous piece cut on the reference's exact outline, clean sharp
   edges, covered in Skyrim's own black metal and green glass, real Skyrim skulls set in (tools/outlineweapon.py).
+- **Sickle approved, then in game (Dec 8):** the outline model "Looks very well done" (approved from its turntable). In game: "The
+  models textures look stretched in between the faces of each side of the model. And the dripping effect on the weapon tip doesn't
+  look right so let's remake the weapon effect visual for each tier on the sickle make it easy to use Skyrims effects so it doesn't
+  get messed up again. The same process we're refining for making weapon models and effects will be how we make the rest of them.
+  Also remove the enemy dismembering effect because it doesn't look the way I'd hoped it would." His picks: dismembering - **All of
+  it** (limbs, bodies, head bursts); the drip - **Remove the drip**; the blade effect - candidates filmed from Skyrim's own effects
+  only (**Enchantment glow, green**, **Poison mist particles**, **Glow plus mist**), he picks from the clips.
+- **The weapon process from here (Dec 8):** every class weapon is made the sickle's way: the model cut on his reference's outline
+  (tools/outlineweapon.py), approved from a turntable, then its effect from Skyrim's own effects laid on the blade's shape.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
