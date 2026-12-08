@@ -3768,11 +3768,13 @@ namespace coa::Classes
 		// Shadowflame's numbers (the fire's burn doubled, grown with the tier and your Arcana) in acid: green, eating at them
 		// (Noah, Dec 8: the green film over the body "looks cheap or flat" - "Sizzle on the zombie") where the acid is on one of the
 		// dead it hisses and smokes, eating in: our own sizzle hung on the body (tools/acidlook2.py), the Melt's thicker
+		// (Noah, Dec 8: the abilities' acid from Skyrim's own effects - his pick "Skyrim's poison hit") the struck one wears the game's
+		// own poison effect (ChaurusPoisonFXShader: a green tinge, wisps rising off the body) while the acid burns; nothing of ours
 		void AcidCloak(RE::Actor* a_f, float a_secs, bool a_big = false)
 		{
-			const int k = std::clamp(Gun::g_acidSizzle, 1, 3) - 1;
-			auto* art = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSArtObject>(a_big ? gen::kArtAcidSizzleBig[k] : gen::kArtAcidSizzle[k], gen::kPlugin);
-			if (art && a_f && a_f->Is3DLoaded()) a_f->ApplyArtObject(art, a_secs);
+			(void)a_big;
+			auto* fx = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0010CC64);
+			if (fx && a_f && a_f->Is3DLoaded()) a_f->ApplyEffectShader(fx, a_secs, nullptr, false, false, nullptr, false);
 		}
 		constexpr float kAcidSeconds = 2.0f;
 		float AcidPerSec(int a_t) { return Director::RoundHealth() * gen::kRounds.hpScale * 0.06f * 2.0f * UpgradeMult(a_t) * (0.7f + 0.3f * Arcana::Power()); }

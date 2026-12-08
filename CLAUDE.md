@@ -182,5 +182,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **Spell mods removed (Dec 8):** "uninstall and delete the spell and spell casting mods we have installed so its not confusing for
   what we are making" - his pick **All of them now**. Moved to Data\_to_delete\spellmods_dec8 (his to delete). Our own spells replace
   the borrowed ones; never build on those mods again.
+- **The sickle's tiers and abilities from Skyrim's effects (Dec 8):** the outline model "looks good". "I want to do the [sickle]
+  weapon effects for each tier. And the [sickle's] abilities." His picks: tiers - **A new layer each tier** (Tier I the green
+  enchantment glow, Tier II adds the poison mist, Legendary adds a brighter pulse; Base none); the abilities' acid on a struck
+  zombie - **Skyrim's poison hit** (the game's own green poison effect with wisps, no sizzle art of ours). He sees clips before
+  anything is called final.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).

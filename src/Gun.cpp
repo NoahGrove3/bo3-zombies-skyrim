@@ -2714,38 +2714,37 @@ namespace coa
 		// doesn't get messed up again") the sickle's look is Skyrim's own effect shaders, laid by the game on the blade's own shape
 		// (the model's "M3" shape, tools/outlineweapon.py) - nothing of ours hung on it. The three to film for his pick (dev: acidlook):
 		//   d  the green enchantment glow (EnchGreenFXShader)     e  poison mist (ChaurusPoisonFXShader)     f  both
-		// its strength by tier: Skyrim's own shader at Legendary; at Tier I and II a copy of it made here, its fill, edge glow and
-		// particles turned down (not yet seen in the game - Dec 8, built while his game was closed)
-		RE::TESEffectShader* TierShader(RE::TESEffectShader* a_src, int a_tier)
+		// (Noah, Dec 8: "I want to do the [sickle] weapon effects for each tier" - his pick "A new layer each tier") the sickle's look is
+		// Skyrim's own effect shaders, laid by the game on the blade's own shape (the model's "M3" shape, tools/outlineweapon.py):
+		//   Tier I    the green enchantment glow (EnchGreenFXShader)
+		//   Tier II   the glow, and poison mist rising off the blade (ChaurusPoisonFXShader)
+		//   Legendary both, and a brighter slow pulse over them (the glow's own shader again, made here brighter and pulsing)
+		RE::TESEffectShader* PulseShader(RE::TESEffectShader* a_src)
 		{
-			static std::unordered_map<RE::TESEffectShader*, std::array<RE::TESEffectShader*, 2>> made;
-			if (!a_src || a_tier >= 3 || a_tier < 1) return a_src;
-			auto& row = made[a_src];
-			if (!row[a_tier - 1]) {
-				auto* fac = RE::IFormFactory::GetConcreteFormFactoryByType<RE::TESEffectShader>();
-				auto* c = fac ? fac->Create() : nullptr;
-				if (!c) return a_src;
-				const float k = a_tier == 1 ? 0.45f : 0.7f;
-				c->data = a_src->data;
-				c->fillTexture.textureName = a_src->fillTexture.textureName;
-				c->particleShaderTexture.textureName = a_src->particleShaderTexture.textureName;
-				c->holesTexture.textureName = a_src->holesTexture.textureName;
-				c->membranePaletteTexture.textureName = a_src->membranePaletteTexture.textureName;
-				c->particlePaletteTexture.textureName = a_src->particlePaletteTexture.textureName;
-				c->data.fillTextureEffectPersistentAlphaRatio *= k, c->data.fillTextureEffectFullAlphaRatio *= k;
-				c->data.edgeEffectPersistentAlphaRatio *= k, c->data.edgeEffectFullAlphaRatio *= k;
-				c->data.particleShaderFullParticleBirthRatio *= k;
-				row[a_tier - 1] = c;
-			}
-			return row[a_tier - 1];
+			static RE::TESEffectShader* made = nullptr;
+			if (!a_src || made) return made;
+			auto* fac = RE::IFormFactory::GetConcreteFormFactoryByType<RE::TESEffectShader>();
+			auto* c = fac ? fac->Create() : nullptr;
+			if (!c) return nullptr;
+			c->data = a_src->data;
+			c->fillTexture.textureName = a_src->fillTexture.textureName;
+			c->particleShaderTexture.textureName = a_src->particleShaderTexture.textureName;
+			c->holesTexture.textureName = a_src->holesTexture.textureName;
+			c->membranePaletteTexture.textureName = a_src->membranePaletteTexture.textureName;
+			c->particlePaletteTexture.textureName = a_src->particlePaletteTexture.textureName;
+			c->data.fillTextureEffectFullAlphaRatio = std::min(1.0f, c->data.fillTextureEffectFullAlphaRatio * 1.6f + 0.15f);
+			c->data.fillTextureEffectPersistentAlphaRatio = std::min(1.0f, c->data.fillTextureEffectPersistentAlphaRatio * 1.6f + 0.15f);
+			c->data.fillTextureEffectAlphaPulseAmplitude = 0.6f;
+			c->data.fillTextureEffectAlphaPulseFrequency = 0.7f;
+			return made = c;
 		}
 		void SickleLook(RE::PlayerCharacter* p, int a_tier)
 		{
 			static RE::NiAVObject* had[2] = { nullptr, nullptr };
 			static int             hadTier = 0;
-			static char            hadLook = 0;
 			auto* glow = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0005D606);
 			auto* mist = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0010CC64);
+			auto* pulse = PulseShader(glow);
 			RE::NiAVObject* now[2] = { nullptr, nullptr };
 			if (p && a_tier >= 1 && p->Is3DLoaded()) {
 				const bool firstView = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFirstPerson();
@@ -2764,20 +2763,19 @@ namespace coa
 					}
 				}
 			}
-			if (now[0] == had[0] && now[1] == had[1] && a_tier == hadTier && g_acidLook == hadLook) return;
+			if (now[0] == had[0] && now[1] == had[1] && a_tier == hadTier) return;
 			if (p) if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
-				bool ours = false;
-				for (auto* src : { glow, mist }) for (int t = 1; t <= 3; ++t) if (src && e && e->effectData == TierShader(src, t)) ours = true;
-				if (e && !e->finished && e->target.get().get() == p && ours) e->finished = true, e->lifetime = 0.0f;
+				// (the mist is also the acid's look on the struck dead - only what's laid on you is taken off)
+				if (e && !e->finished && e->target.get().get() == p && e->effectData && (e->effectData == glow || e->effectData == mist || e->effectData == pulse)) e->finished = true, e->lifetime = 0.0f;
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
-			had[0] = now[0], had[1] = now[1], hadTier = a_tier, hadLook = g_acidLook;
-			const bool wantGlow = g_acidLook == 'd' || g_acidLook == 'f', wantMist = g_acidLook == 'e' || g_acidLook == 'f';
+			had[0] = now[0], had[1] = now[1], hadTier = a_tier;
 			for (auto* n : now) {
 				if (!n) continue;
-				if (wantGlow && glow) p->ApplyEffectShader(TierShader(glow, a_tier), -1.0f, nullptr, false, false, n, false);
-				if (wantMist && mist) p->ApplyEffectShader(TierShader(mist, a_tier), -1.0f, nullptr, false, false, n, false);
-				logger::info("sickle look: {} on {} (tier {}, glow {} mist {})", g_acidLook, n->name.c_str(), a_tier, wantGlow && glow, wantMist && mist);
+				if (glow) p->ApplyEffectShader(glow, -1.0f, nullptr, false, false, n, false);
+				if (a_tier >= 2 && mist) p->ApplyEffectShader(mist, -1.0f, nullptr, false, false, n, false);
+				if (a_tier >= 3 && pulse) p->ApplyEffectShader(pulse, -1.0f, nullptr, false, false, n, false);
+				logger::info("sickle look: tier {} on {} (glow{}{})", a_tier, n->name.c_str(), a_tier >= 2 ? ", mist" : "", a_tier >= 3 ? ", pulse" : "");
 			}
 		}
 		void TickWeaponFlame()
