@@ -229,5 +229,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   shards orbit where it landed, slicing all who walk through), **Thu'um Flask** (shatters with Unrelenting Force, hurling every
   zombie back). They replace Fire, Frost, Shock, Acid, Holy Water and Voidglass. Built after the sickle, in the class order (ask
   their numbers and looks first).
+- **The flasks, how they work (Dec 9, his picks, "let's do the flasks now"):** throwing - **Own cooldowns**, "remove the trajectory
+  when aiming it so it's the one throwing way" = **Quick throw only** (one press throws it straight where you look; no aim mode, no
+  arc, no landing circle); recharge **Short (5-10 s)** each (Gravewell and Thu'um 10 s), **a bit shorter each tier** (~10% a tier,
+  ~30% at Legendary); strength **Crowd control** (less raw damage, the effect does the work); tiers **Both** (bigger and stronger each
+  tier, plus a new layer at Legendary); lasting ones (Dragonfire pool, Stormcaller cloud, Aetherium shards, Gravewell rift) **3-4 s**;
+  unlock order **as listed**: Dragonfire (free), Stormcaller (2nd city), Draugr's Breath (4th), Aetherium Shard (6th), Gravewell
+  (8th), Thu'um (9th). Legendary layers: Dragonfire **Spreading fire** (a burning zombie lights others it touches); Stormcaller **Final
+  strike** (one huge bolt at the end stuns all under it); Gravewell **Implodes** (a heavy hit on all still in it at the end);
+  Draugr's Breath frozen **2 s**, **chain shatter** (a shattering's ice shards shatter the frozen next to it); Aetherium **Shards fly
+  out** (at the end each shard pierces a line); Thu'um **Second shout** (a stronger push 1 s after). Looks: 2-3 candidates each from
+  Skyrim's own effects, **all six filmed together** for his picks.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
