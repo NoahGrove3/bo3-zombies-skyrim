@@ -274,6 +274,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   when it's in hand in first person." His picks: the top **Both** (the cork lit, its wisps rising); **Drop the aura** (Legendary = the
   brightest liquid and glass glow plus a few fine sparks); **Liquid in all six** (each flask's inside - cloud, crystal, void, mist,
   runes - floating in its own swirling liquid); the neck **1.25x longer** (tools/flaskvessels.py build_round).
+  From its turntable: "Change first" - the swirl **Near side only**, Legendary **Keep each colour** (as bright, never white), and "The
+  cork elemental effect is doubled make it only 1 and make the neck part of the flask all have the metal coil instead of the cloth"
+  (one wisp off the cork, Dragonfire's its burning wick; every neck wire-coiled - iron, the Aetherium's brass).
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
