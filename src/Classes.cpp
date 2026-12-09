@@ -4291,7 +4291,7 @@ namespace coa::Classes
 			{ "Herbalist's Sickle", "The Alchemist's sickle, its green-glass edge dripping acid. Your other hand stays free for flasks.",
 				{ "Tier I - Hooking Slash: each light blow that lands coats the dead in acid - a strong burn for 2 s, renewed by every hit.",
 				  "Tier II - Acid Slash: each light swing looses a slash of acid that flies 10 m, cutting every one of the dead it passes (a quarter of a zombie's health) and leaving the acid's burn.",
-				  "Legendary - Acid Storm and Melt: your heavy looses slashes of acid all round you to 8 m (half a zombie's health to each they cut); and every 25 kills, your next 5 hits melt the dead outright, a boss taking a heavy wound instead." } },
+				  "Legendary - Melt: every 25 kills, your next 5 hits melt the dead outright; a boss takes a heavy wound instead." } },
 			{ "Spellbound Rapier", "The Spellsword's own Daedric rapier. Its moves follow the spell in your other hand.",
 				{ "Tier I - Spellthrust: each thrust that lands carries the spell - fire burns, frost slows, shock arcs to one more.",
 				  "Tier II - Spell Pillar: your heavy attack pours a pillar of your element down on the one ahead.",

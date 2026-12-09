@@ -2,7 +2,7 @@
 // a Light, a Heavy and a Special that class alone has, the tiers making them stronger; his picks, Nov 27 final):
 //   Summoner     Radiant Strike / Pillar of Dawn / Radiant Orbit             (holy)
 //   Destruction  Seeker Motes (tap) / Forking Beam (hold, costs magicka) / Arcane Familiar   (arcane)
-//   Alchemist    Hooking Slash + Acid Slash / Acid Storm / Melt              (acid - the Herbalist's Sickle; Dec 8 picks)
+//   Alchemist    Hooking Slash (I), Acid Slash (II) / no heavy / Melt (Leg.) (acid - the Herbalist's Sickle; Dec 9 picks)
 //   Spellsword   Spellthrust / Spell Pillar / Spell Aegis                     (the spell in the other hand)
 // (his picks of Nov 29, from six designs per tier, each in the weapon's own element; Seeker Motes "cast time .75" - one tap every
 // 0.75 s, two homing bolts)
@@ -213,35 +213,10 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		return;
 	}
 	if (!a_power) return;
-	if (a_cls == 2 && t < kSpecialTier) { if (static int said = 0; said++ < 20) logger::info("moves: sickle heavy at tier {} - its heavy waits for Legendary", t); return; }
+	// (Noah, Dec 9: "Remove the acid storm so it's just the light attack acid effect from tier 1 then the slash at tier 2 and tier 3 will
+	// be the special") the sickle's heavy is a plain heavy blow at every tier
+	if (a_cls == 2) return;
 	if (t < kHeavyTier) { if (static int said = 0; said++ < 20) logger::info("moves: heavy at tier {} - its heavy waits for Tier II", t); return; }
-	if (a_cls == 2) {
-		// Acid Storm (Noah, Dec 8: "the heavy will be the area slashes within 8 meters of the player" - his pick: at Legendary, in
-		// place of the 4 m Reaping Spin) one heavy, one storm: slashes of acid fly out all round you to 8 m, cutting every one of the
-		// dead they pass - half a zombie's health - and leaving the acid's burn
-		static auto lastStorm = std::chrono::steady_clock::now() - std::chrono::seconds(5);
-		const auto stormNow = std::chrono::steady_clock::now();
-		if (stormNow - lastStorm < std::chrono::milliseconds(1500)) return;   // (a held heavy plays two swings: one storm)
-		lastStorm = stormNow;
-		Gun::BlastSound("poisongas", me, 0.7f);
-		const float yaw0 = p->GetAngleZ();
-		for (int k = 0; k < 8; ++k) {
-			const float yaw = yaw0 + 6.2832f * static_cast<float>(k) / 8.0f;
-			Gun::SlashSpec sl;
-			AcidSlashLook(sl);
-			sl.from = me + RE::NiPoint3{ 0, 0, 80.0f };
-			sl.keepFrom = true;
-			sl.dir = { std::sin(yaw), std::cos(yaw), 0.0f };
-			sl.roll = (k % 2 ? 0.35f : -0.35f);
-			sl.range = 560.0f;      // (8 m)
-			sl.scale = 1.4f;
-			sl.share = 0.5f * pw;   // (half a zombie's health - as the spin did)
-			sl.onHit = [t](RE::Actor* a, bool killed) { if (a && !killed) { Acidburn(a, t); Gun::Knock(a, 0.4f); } };
-			Gun::Slash(sl);
-		}
-		logger::info("moves: Acid Storm (tier {}, look {})", t, g_acidSlashLook);
-		return;
-	}
 	if (a_cls == 3) {
 		// Spell Pillar: a pillar of your element pours down on the one you strike (the nearest just ahead)
 		const int el = SsEl();
