@@ -4384,6 +4384,22 @@
   {
    "when": "2026-12-09",
    "sys": "sickle",
+   "q": "Acid Slash shape",
+   "pick": "A thin, Keep",
+   "where": "chat",
+   "done": "The thin hooked cut is the game's slash."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "sickle",
+   "q": "Melt clips",
+   "pick": "Keep",
+   "where": "chat",
+   "done": "Kept."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "sickle",
    "q": "Hooking Slash clips",
    "pick": "Keep (\"the hooking slash looks good\")",
    "where": "chat",

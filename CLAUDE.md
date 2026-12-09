@@ -216,6 +216,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **Acid Storm removed (Dec 9):** after it crashed the game while filmed: "Remove the acid storm so it's just the light attack acid
   effect from tier 1 then the slash at tier 2 and tier 3 will be the special". So the sickle: Tier I Hooking Slash (the acid on a
   light hit), Tier II Acid Slash (the light's flying slash), Legendary Melt (the special). Its heavy is a plain heavy blow.
+- **The sickle's moves final (Dec 9):** from the clips: Acid Slash **A thin, Keep** (acid_slash_edge; acidslash 0 is the game's
+  default), Melt **Keep**. The Herbalist's Sickle is done: model, tier looks, Hooking Slash, Acid Slash, Melt.
 - **The flasks, all new (Dec 8):** "Since the sickle is acid/posion I want to replace the poison flask and the void flask", then "I
   want new ideas for all of the flasks not just those 2". His six (Black Soul Gem dropped): **Dragonfire Flask** (a pool of
   dragon's-breath flame rolling across the ground a few seconds), **Stormcaller Flask** (a storm cloud dropping real lightning bolts
