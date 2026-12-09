@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '72ab092'          # (what's on his PC now)
-UPDATED = 'Dec 8, 2026, 7:50 pm'
+BUILD = '5a2af9b'          # (what's on his PC now)
+UPDATED = 'Dec 9, 2026, 12:15 am'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -70,7 +70,7 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
          "Remade your new way (Dec 8): one continuous piece cut on your reference's exact outline, so the blade flows out of the head as in "
          "the picture - clean edges, the designs raised on it, near-black metal with Skyrim's own metal and glass grain, and two real Skyrim "
          "skulls set in. You approved it from its turntable (\"Looks very well done\"). The blade shines, the handle is matte.",
-         "Its tier looks are built (your picks: a new layer each tier - Tier I the green enchantment glow, Tier II adds the poison mist, Legendary its glow map pulsing). Next: close-up pictures of each tier from both sides (your note: pictures, not clips). Fixed in build 72ab092: the sickle sitting at your hip while drawn, and the pulse reaching past the tip.",
+         "Its tier looks are in the game, and pictures of each tier from two sides were sent to you on Dec 9 for your Keep or Redo (your note: pictures, not clips). Tier I the green enchantment glow, Tier II adds the poison mist, Legendary adds the blade's glow pulsing. The glow and mist are now the blade's own shape, using Skyrim's own effect textures, because laid on by the game they covered your whole body. Fixed: the sickle sitting at your hip while drawn (it is moved into your hand), and the pulse reaching past the tip.",
          ref='wl_sickle', imgs=[[SICKLE_DEC8, 'In the game, Dec 8 (before the sides\' texture fix and with the old acid film, now removed)'], [SICKLE_TURN, 'The turntable you approved'], [SICKLE_REF, 'Your reference']],
          tiers=look_tiers('Bare', ['Green enchantment glow', 'Glow + poison mist', 'Glow + mist + its glow map pulsing'])),
     [item('mv_alch_light', 'Hooking Slash', 'Light attack (move) - Tier I', 'doing',
@@ -79,7 +79,7 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
           numbers=[['Acid burn', '12% of a zombie\'s health a second for 2 s at base (twice the fire burn), grown by the tier and your Arcana'], ['Renewed', 'each hit resets it to 2 s; no stacks']]),
      item('mv_alch_slash', 'Acid Slash', 'Light attack (move) - Tier II', 'doing',
           'Each light swing looses a slash of acid that flies 10 m and pierces a line (your picks), cutting every one of the dead it passes and leaving the acid burn on each.',
-          'Your pick of its look from clips of three candidates: a green crescent, Skyrim\'s own poison spider spit, or a glowing cut line. Built and installed (build 72ab092), waiting to be filmed.',
+          'Made new to your spec (Dec 8, 23:17): a hooked cut that leaves the blade at the swing\'s angle, flies fast (10 m in about a third of a second), leaves a trail of fine glints and fades out by 10 m. Built from Skyrim\'s own effect textures, in two shapes for your pick (thin, heavy). First film: it reads too faintly from behind, so it is being made brighter and thicker before you see clips.',
           numbers=[['Range', '10 m, through every one it passes'], ['Damage', 'a quarter of a zombie\'s health to each, plus the acid burn']]),
      item('mv_alch_heavy', 'Acid Storm', 'Heavy attack (move) - Legendary', 'doing',
           'Your heavy looses eight slashes of acid all round you, out to 8 m (your pick: in place of the 4 m Reaping Spin, at Legendary). Each cuts every one of the dead it passes and leaves the acid burn. Once per heavy.',

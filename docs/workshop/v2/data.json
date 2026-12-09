@@ -4383,6 +4383,14 @@
  "decided": [
   {
    "when": "2026-12-08",
+   "sys": "sickle",
+   "q": "The acid slashes' look",
+   "pick": "New, not the old ones: hyper realistic magical slashes from the blade at the swing's angle, a particle trail, fast, fading after 10 m (your words)",
+   "where": "chat",
+   "done": "Built (tools/acidslash.py, two shapes); being made brighter before clips."
+  },
+  {
+   "when": "2026-12-08",
    "sys": "flasks",
    "q": "New ideas for all six flasks - which six?",
    "pick": "Dragonfire Flask, Stormcaller Flask, Gravewell, Draugr's Breath, Aetherium Shard, Thu'um Flask (Black Soul Gem dropped)",
@@ -6439,6 +6447,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "5a2af9b",
+   "when": "2026-12-09 00:00",
+   "what": "The sickle's glow and mist are now part of the blade's own shape (Skyrim's own effect textures), because the game's effect shaders had covered your whole body at Tier II and Legendary. The sickle sitting at the hip is moved into your hand (putting it away switched you to flasks). The acid slashes are made new to your Dec 8 spec: a hooked cut from Skyrim's own effect textures, flying fast with a glint trail and fading by 10 m. Two shapes are made; they are still too faint from behind and are being reworked before you see clips."
+  },
   {
    "sha": "72ab0929",
    "when": "2026-12-08 19:45",
