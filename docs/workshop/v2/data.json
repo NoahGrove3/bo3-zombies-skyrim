@@ -4382,6 +4382,30 @@
  "decisions": [],
  "decided": [
   {
+   "when": "2026-12-09",
+   "sys": "sickle",
+   "q": "Hooking Slash clips",
+   "pick": "Keep (\"the hooking slash looks good\")",
+   "where": "chat",
+   "done": "Kept."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "filming",
+   "q": "How to film moves",
+   "pick": "Close up in first person, far in third person",
+   "where": "chat",
+   "done": "The rule for every clip from now."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "sickle",
+   "q": "The Acid Storm crashed the game - what now?",
+   "pick": "Remove it: Tier I the light's acid, Tier II the slash, Legendary the special",
+   "where": "chat",
+   "done": "Removed in build 934920c."
+  },
+  {
    "when": "2026-12-08",
    "sys": "sickle",
    "q": "The acid slashes' look",
@@ -6447,6 +6471,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "934920c",
+   "when": "2026-12-09 11:20",
+   "what": "The Acid Storm is removed (your pick): the sickle is Hooking Slash at Tier I, Acid Slash at Tier II, Melt at Legendary; its heavy is a plain blow. The Acid Slash now flies level at chest height and a little slower, so it is seen the whole way (it had struck the ground a metre out and vanished in a flash)."
+  },
   {
    "sha": "5a2af9b",
    "when": "2026-12-09 00:00",

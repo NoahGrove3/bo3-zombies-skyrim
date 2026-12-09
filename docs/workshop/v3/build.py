@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '5a2af9b'          # (what's on his PC now)
-UPDATED = 'Dec 9, 2026, 12:15 am'
+BUILD = '934920c'          # (what's on his PC now)
+UPDATED = 'Dec 9, 2026, 11:20 am'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -81,10 +81,6 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
           'Each light swing looses a slash of acid that flies 10 m and pierces a line (your picks), cutting every one of the dead it passes and leaving the acid burn on each.',
           'Made new to your spec (Dec 8, 23:17): a hooked cut that leaves the blade at the swing\'s angle, flies fast (10 m in about a third of a second), leaves a trail of fine glints and fades out by 10 m. Built from Skyrim\'s own effect textures, in two shapes for your pick (thin, heavy). First film: it reads too faintly from behind, so it is being made brighter and thicker before you see clips.',
           numbers=[['Range', '10 m, through every one it passes'], ['Damage', 'a quarter of a zombie\'s health to each, plus the acid burn']]),
-     item('mv_alch_heavy', 'Acid Storm', 'Heavy attack (move) - Legendary', 'doing',
-          'Your heavy looses eight slashes of acid all round you, out to 8 m (your pick: in place of the 4 m Reaping Spin, at Legendary). Each cuts every one of the dead it passes and leaves the acid burn. Once per heavy.',
-          'Same look as the Acid Slash (your pick from its clips), then filmed close and far.',
-          numbers=[['Reach', '8 m all round you'], ['Damage', '50% of a zombie\'s health to each, plus the acid burn'], ['Stagger', 'a light knock']]),
      item('mv_alch_special', 'Melt', 'Special (move) - Legendary', 'doing',
           'Every 25 kills, your next 5 hits melt the dead outright: they fall and run into a pool of green acid (your pick). A boss, a champion or a dragon takes a heavy wound instead.',
           'Filming it at Legendary for your Keep or Redo.',
@@ -155,11 +151,11 @@ PHASES = [
 
 NOW = dict(
     doing='The Herbalist\'s Sickle: its tier looks and its new acid moves are built and installed (build 72ab092). Next they are filmed for your Keep or Redo.',
-    next=['Pictures of each tier\'s look from both sides of the blade (your note: pictures, not clips).', 'Film the three acid slash looks on the Acid Slash and the Acid Storm, for your pick.', 'Then the six flasks and the Flask Lock Pistol, then the Summoner - each weapon made the sickle\'s way.'],
+    next=['Film the Acid Slash (both shapes, for your pick) and Melt: close in first person, far in third person (your Dec 9 note).', 'Then the six flasks and the Flask Lock Pistol, then the Summoner - each weapon made the sickle\'s way.'],
     latest=[
         '<b>Fixed: the sickle at your hip while drawn</b> (your "won\'t stay drawn"). Equipped while your hands were already out, it went onto its sheath and swung from there. Now it is put away and drawn again into your hand.',
         '<b>Fixed: the pulse past the tip</b> (your note). The Legendary pulse is now the blade\'s own glow swelling and easing. It cannot reach past the point.',
-        '<b>New sickle moves</b> (your picks): <b>Acid Slash</b> at Tier II (each light swing flies a piercing acid slash 10 m) and <b>Acid Storm</b> at Legendary (your heavy sends eight slashes out to 8 m). The Reaping Spin is gone. Hooking Slash stays at Tier I, Melt at Legendary.',
+        '<b>The sickle\'s moves</b> (your picks): <b>Hooking Slash</b> at Tier I (kept, Dec 9), <b>Acid Slash</b> at Tier II (each light swing flies a piercing acid slash 10 m) and <b>Melt</b> at Legendary. The Acid Storm and the Reaping Spin are gone; its heavy is a plain blow.',
         'Filming: two crashes while filming Melt came from my filming script moving a zombie onto a fresh body. The script is fixed; Melt filmed cleanly after.',
         '<b>Spell mods removed</b> (your pick, all of them now): Apocalypse, Mysticism, Fulcimentum, Strange Runes, Deadly Spell Impacts, the Embers fire-magic add-on, Spell Sword, Spellsword and Dynamic Animation Casting are out of your game, in Data\\_to_delete\\spellmods_dec8. The classes\' borrowed spells are gone until ours are made. The game has not been started since - I check it starts cleanly next time I may run it.',
         '<b>All weapons next</b> (your word): each made the sickle\'s way and installed for you to test, with Keep / Redo and notes on its card. Their reference pictures are cleaned into flat side views on your PC first, after your Rocket League.',
@@ -173,8 +169,7 @@ NOW = dict(
     ])
 
 STEPS = [
-    dict(id='dec8_rl', what='Tell me when you are done with Rocket League', how='Then I take the tier pictures, film the three acid slash looks for your pick, and clean the 21 weapon references on your PC (it uses the graphics card).'),
-    dict(id='dec8_clips', what='Keep or Redo the nine sickle clips I sent', how='The three tier looks from far, and Hooking Slash, the old Reaping Spin and Melt close and far. The Reaping Spin is now replaced by the Acid Storm.'),
+    dict(id='dec9_link', what='Link this chat to your PC again', how='Open this chat in the Claude desktop app on your PC so I can reach the game, then I film the Acid Slash and Melt.'),
     dict(id='dec8_spellmods', what='Delete Data\\_to_delete\\spellmods_dec8 when you are sure', how='It holds the spell mods taken out today and the old Plugins.txt. To put one back, move its files into Data and add its line back.'),
     dict(id='dec8_refs', what='Send the reference pictures for the next class weapons', how='Each one is made the sickle\'s way from your picture: a clean side view on a plain background works best. Next up: the Summoner\'s Void Staff.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
