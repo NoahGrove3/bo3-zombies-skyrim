@@ -10,8 +10,8 @@ slash, made new - nothing of tools/arcfx.py's crescents or textures. Built from 
 Two shapes for his pick from clips (dev `acidslash 0|1`):
   0  acid_slash_edge   a thin hooked cut - the edge line and a slim body behind it, like the sickle's own blade curve
   1  acid_slash_heavy  the same cut with a deeper, brighter acid body and more sparks
-and the trail it leaves (src/ClassMoves.inl drops one every ~30 units of flight; src/Gun.cpp Grow fades each in place):
-     acid_slash_trail  a few fine glints and a faint wisp, hanging where the slash passed
+and the trail it leaves (Dec 9, his pick: the Streak ribbon, short):
+     acid_slash_trail  one length of an unbroken streak along its path, laid down as it flies and faded over 0.3 s
 
 The model's frame (src/Gun.cpp SlashTurn): +Y the flight, X across, the cut lying in the X-Y plane; the swing's roll turns it.
 
@@ -78,22 +78,32 @@ def cut(name, heavy):
 
 
 def trail():
-    """a few fine glints and a faint wisp hanging where the slash passed (each faded in place by the game)"""
-    rng = np.random.default_rng(8)
+    """(Noah, Dec 9: "Remake the trail effect on the slash to look more realistic instead of leaving green dots behind it" - his pick
+    the Streak ribbon, short, ~0.3 s) one length of an unbroken streak: the cut's own hooked curve swept back along its flight, the
+    acid's flowing wisps streaming through it. The game lays one down every TH model units of flight, turned and rolled as the
+    slash is (src/Gun.cpp GrowTurned), each 2*TH long with its light rising to its middle and falling away to both ends - so the
+    lengths overlap by half and add up to one even streak, with no seams and no doubled bands - and each fades out over 0.3 s, so
+    the streak thins away behind the slash. Brightest along the middle of the curve, nothing at its tips; one sheet in the swing's
+    plane (a streak along its own flight is seen edge-on only from straight behind, where the cut itself hides it)."""
+    TH = 20.0
+    R, half = 96.0, 58.0
     L = [f'out {MESH / "acid_slash_trail.nif"}']
-    for k in range(7):
-        x, y, z = rng.normal(0, 7, 3)
-        hs = float(rng.uniform(0.8, 2.0))
-        L.append(f'shape glint{k} tex={GLINT} color={HOT},1 scale={rng.uniform(1.2, 2.2):.2f} blend=add billboard=1 at={x:.2f},{y:.2f},{z:.2f} '
-                 f'flip=4x4 fps={rng.integers(10, 18)} phase={rng.uniform(0, 1):.2f}')
-        for X, Y, uu, vv in ((-hs, hs, 0, 0), (hs, hs, 0.25, 0), (hs, -hs, 0.25, 0.25), (-hs, -hs, 0, 0.25)):
-            L.append(f'v {X:.3f} {Y:.3f} 0 {uu} {vv} 1 1 1 1')
-        L += ['t 0 1 2', 't 0 2 3']
-    hs = 9.0
-    L.append(f'shape wisp tex={FLOW} color={DEEP},1 scale=0.45 blend=add billboard=1 at=0,0,0')
-    for X, Y, uu, vv in ((-hs, hs, 0, 0), (hs, hs, 1, 0), (hs, -hs, 1, 0.5), (-hs, -hs, 0, 0.5)):
-        L.append(f'v {X:.3f} {Y:.3f} 0 {uu} {vv} 1 1 1 0.7')
-    L += ['t 0 1 2', 't 0 2 3']
+    L.append(f'shape streak tex={FLOW} color={ACID},1 scale=1.2 blend=add single=0 falloff=0 uscroll=-1.6')
+    segs, rows = 40, 6
+    for i in range(segs + 1):
+        sa = i / segs
+        ang = math.radians(-half + 2 * half * sa)
+        r = R * (1.0 - 0.22 * sa ** 2.2)                         # (the cut's own hooked curve - tools/acidslash.py arc_band)
+        cx, cy = r * math.sin(ang), r * math.cos(ang) - R
+        taper = math.sin(math.pi * sa) ** 1.6                    # (bright mid-curve, nothing at the tips)
+        for j in range(rows + 1):
+            t = j / rows                                         # (0 its front, 1 its back)
+            tri = 1.0 - abs(2 * t - 1)                           # (rising to its middle, gone at both ends: half-overlaps sum flat)
+            L.append(f'v {cx:.3f} {cy + TH - 2 * TH * t:.3f} 0 {t * 0.5:.4f} {0.15 + sa * 0.7:.4f} 1 1 1 {tri * taper * 0.6:.3f}')
+    for i in range(segs):
+        for j in range(rows):
+            a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
+            L += [f't {a0} {b0} {a0 + 1}', f't {a0 + 1} {b0} {b0 + 1}']
     job('acid_slash_trail', L)
 
 

@@ -40,7 +40,7 @@ void AcidSlashLook(Gun::SlashSpec& sl)
 {
 	sl.model = AcidSlashModel();
 	sl.trail = "CurseOfAlduin\\fx\\acid_slash_trail.nif";
-	sl.trailEvery = 28.0f;
+	sl.trailEvery = 20.0f;      // (model units: half a streak length, tools/acidslash.py trail TH)
 	sl.speed = 1500.0f;         // (about 29 m a second: 10 m in a third of a second - fast, and still seen the whole way)
 	sl.range = 700.0f;          // (10 m - its light dies over the last quarter)
 	sl.bolt = true;

@@ -2438,13 +2438,17 @@ namespace coa
 				const float f = std::min(1.0f, l.gone / std::max(1.0f, l.s.range));
 				l.fx.Place(l.at, SlashTurn(l), l.s.scale * grow);
 				const float fade = f > 0.72f ? std::max(0.0f, 1.0f - (f - 0.72f) / 0.28f) : 1.0f;
-				// (Noah, Dec 8: "have a particle effect trail as they travel") fine glints left hanging along its path, each fading in
-				// place - fewer as the slash itself dies away
+				// (Noah, Dec 9: "Remake the trail effect on the slash to look more realistic instead of leaving green dots behind it" -
+				// his pick the Streak ribbon, short) lengths of one unbroken streak laid along its path, turned and rolled as the
+				// slash is: each overlaps the last by half (their light rises to their middles, so together they add up even) and
+				// fades out over 0.3 s, so the streak thins away behind it; dimmer as the slash itself dies away
 				if (!l.s.trail.empty() && !broke) {
+					const float sz = l.s.scale * grow, every = std::max(4.0f, l.s.trailEvery * sz);
+					if (l.trailNext <= 0.0f) l.trailNext = every;
 					while (l.trailNext <= l.gone) {
 						const float back = l.gone - l.trailNext;
-						if (fade > 0.15f) GrowEx(l.s.trail, l.at - l.s.dir * back, p->GetAngleZ(), l.s.trailScale * fade, l.s.trailScale * fade * 1.5f, 0.35f, 0.45f, 0.05f, false);
-						l.trailNext += l.s.trailEvery;
+						if (fade > 0.05f) GrowTurned(l.s.trail, l.at - l.s.dir * back, SlashTurn(l), sz * l.s.trailScale, 0.3f, fade);
+						l.trailNext += every;
 					}
 				}
 				// (each slash is its own placed copy of the model, with materials of its own: its first brightness is remembered
@@ -3423,7 +3427,7 @@ namespace coa
 		// (Dec 4, the play-test: the moves' 3D effects never showed - "most of them are invisible" - a model of ours made only of effect
 		// shapes, placed as a reference, the game never drew; hung on the cell's own scene it draws) our own models hang on the scene
 		// (own), each with its own copy of its materials so two of them fade apart; Skyrim's and the effects map's stand-ins stay placed
-		struct GrowFx { WorldFx fx; Spellcraft::Fx own; RE::NiPoint3 at; float yaw, s0, s1, grow, life, fadeFrom, t = 0; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; };
+		struct GrowFx { WorldFx fx; Spellcraft::Fx own; RE::NiPoint3 at; float yaw, s0, s1, grow, life, fadeFrom, t = 0; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; bool turned = false; RE::NiMatrix3 mat; float light0 = 1.0f; };
 		RE::NiNode* SceneFor(const RE::NiPoint3&)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -3466,6 +3470,17 @@ namespace coa
 			}
 			if (r.fx.ok) g_grows.push_back(std::move(r));
 		}
+		// (Dec 9, the acid slash's streak) one held at a full turn - yaw, pitch and the swing's roll - not only a yaw, starting at
+		// a_light of its brightness and fading out over its life
+		void GrowTurned(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_life, float a_light)
+		{
+			const auto n = g_grows.size();
+			GrowEx(a_model, a_at, 0.0f, a_scale, a_scale, 0.01f, a_life, 0.0f, false);
+			if (g_grows.size() == n + 1) {
+				auto& r = g_grows.back();
+				r.turned = true, r.mat = a_turn, r.light0 = std::clamp(a_light, 0.0f, 1.0f);
+			}
+		}
 		void Ring(const char* a_colour, const RE::NiPoint3& a_at, float a_r0, float a_r1, float a_life)
 		{
 			Grow(std::string("CurseOfAlduin\\fx\\ring_") + a_colour + ".nif", a_at, 0.0f, a_r0 / 50.0f, a_r1 / 50.0f, a_life, a_life, 0.0f);
@@ -3475,9 +3490,10 @@ namespace coa
 			for (auto& r : g_grows) {
 				r.t += a_delta;
 				const float g = std::min(1.0f, r.t / r.grow), e = 1.0f - (1.0f - g) * (1.0f - g);
-				const float light = r.t <= r.fadeFrom ? 1.0f : std::max(0.0f, 1.0f - (r.t - r.fadeFrom) / std::max(0.01f, r.life - r.fadeFrom));
+				const float light = r.light0 * (r.t <= r.fadeFrom ? 1.0f : std::max(0.0f, 1.0f - (r.t - r.fadeFrom) / std::max(0.01f, r.life - r.fadeFrom)));
 				RE::NiMatrix3 turn;
 				turn.SetEulerAnglesXYZ(0, 0, -r.yaw);
+				if (r.turned) turn = r.mat;
 				auto fade = [&](RE::NiAVObject* o3) { RE::BSVisit::TraverseScenegraphGeometries(o3, [&](RE::BSGeometry* geo) {
 					if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(geo->GetGeometryRuntimeData().shaderProperty.get()))
 						if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
