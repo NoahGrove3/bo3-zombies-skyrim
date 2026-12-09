@@ -294,6 +294,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   acid drips **Yes, and falling** (the picture's glass drips modelled on the edge, a few slowly falling off); the tiers **Picture = Base**
   (Base glows green as pictured; the tiers add the mist and the pulse on top); order **Flasks first** (the six bottles' turntable, then
   the sickle).
+- **The bottles from his pictures, turntable (Dec 9, 16:40):** tools/flaskref.py (each round part on the picture's outline, the liquid the
+  picture itself wrapped round in thirds, the wires and plates modelled and painted out of the liquid). His picks: **Put in game, then
+  screenshots**; the gravestones and crystal **Fine as is** (in the liquid, from the picture); "I'm playing rocket league right now so
+  install then test later".
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
