@@ -2,7 +2,7 @@
 // a Light, a Heavy and a Special that class alone has, the tiers making them stronger; his picks, Nov 27 final):
 //   Summoner     Radiant Strike / Pillar of Dawn / Radiant Orbit             (holy)
 //   Destruction  Seeker Motes (tap) / Forking Beam (hold, costs magicka) / Arcane Familiar   (arcane)
-//   Alchemist    Hooking Slash / Reaping Spin / Melt                         (acid - the Herbalist's Sickle, Noah's picks of Dec 7)
+//   Alchemist    Hooking Slash + Acid Slash / Acid Storm / Melt              (acid - the Herbalist's Sickle; Dec 8 picks)
 //   Spellsword   Spellthrust / Spell Pillar / Spell Aegis                     (the spell in the other hand)
 // (his picks of Nov 29, from six designs per tier, each in the weapon's own element; Seeker Motes "cast time .75" - one tap every
 // 0.75 s, two homing bolts)
@@ -26,6 +26,14 @@ RE::NiPoint3 MoveFwd(RE::PlayerCharacter* a_p)
 }
 int g_moveKills[4]{};          // kills toward each class's Special
 int g_meltHits = 0;             // (the sickle's Melt) hits left that melt the dead outright
+int g_acidSlashLook = 0;        // (Noah, Dec 8: candidates for him to pick from clips) the acid slash's look: 0 crescent, 1 Skyrim's poison spit, 2 the cut line
+const char* AcidSlashModel()
+{
+	static constexpr const char* kM[3] = { "CurseOfAlduin\\fx\\acid_crescent.nif",
+	                                       "actors\\dlc02\\spider_poison\\characterassets\\expspiderprojpoisonthrown.nif",
+	                                       "CurseOfAlduin\\fx\\acid_cut.nif" };
+	return kM[std::clamp(g_acidSlashLook, 0, 2)];
+}
 // (Noah, Dec 7: the sickle's Special - "next 5 hits melt") one of the dead melted: it falls where it stands and runs into a pool of
 // green acid, hissing and smoking as the acid eats it (Dec 8: "Sizzle on the zombie" - the Melt's thicker sizzle, no splash)
 void MeltInto(RE::Actor* a_a)
@@ -169,25 +177,57 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	const int t = std::clamp(Kit::TierOfWeapon(a_w), 0, 3);
 	const float pw = MovePw(a_w);
 	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
-	if (a_cls == 2 && !a_power) return;   // (the sickle's Hooking Slash works on contact: MovesHit)
+	if (a_cls == 2 && !a_power) {
+		// (the sickle's Hooking Slash works on contact: MovesHit)
+		// Acid Slash (Noah, Dec 8: "acid slashes as a projectile for the light attack at tier 2" - his pick: it pierces a line) from
+		// Tier II every light swing looses a slash of acid that flies 10 m, cutting every one of the dead it passes and leaving the
+		// acid's burn on each
+		if (t < 2) return;
+		Gun::SlashSpec sl;
+		sl.model = AcidSlashModel();
+		sl.from = Gun::SwingFrom();
+		sl.dir = Gun::SwingDir();
+		sl.roll = Gun::SwingRoll(sl.dir);
+		sl.range = 700.0f;          // (10 m)
+		sl.speed = 1300.0f;
+		sl.bolt = true;
+		sl.scale = g_acidSlashLook == 1 ? 2.0f : 0.8f + 0.1f * static_cast<float>(t - 2);
+		sl.share = 0.25f * pw;      // (a quarter of a zombie's health to each it cuts)
+		sl.onHit = [t](RE::Actor* a, bool killed) { if (a && !killed) Acidburn(a, t); };
+		Gun::Slash(sl);
+		logger::info("moves: Acid Slash (tier {}, look {})", t, g_acidSlashLook);
+		return;
+	}
 	if (!a_power) return;
+	if (a_cls == 2 && t < kSpecialTier) { if (static int said = 0; said++ < 20) logger::info("moves: sickle heavy at tier {} - its heavy waits for Legendary", t); return; }
 	if (t < kHeavyTier) { if (static int said = 0; said++ < 20) logger::info("moves: heavy at tier {} - its heavy waits for Tier II", t); return; }
 	if (a_cls == 2) {
-		// Reaping Spin (his pick, Dec 7: "4 m ring of acid splash") the sickle swept round you: acid splashes out in a ring as the blade
-		// passes, burst by burst round the circle, and every one of the dead within 4 m is splashed - hurt and given the acid's burn
-		// (Noah, Dec 8: "Once per heavy" - a held heavy plays two swings, and both spun) one spin to a heavy attack
-		static auto lastSpin = std::chrono::steady_clock::now() - std::chrono::seconds(5);
-		const auto spinNow = std::chrono::steady_clock::now();
-		if (spinNow - lastSpin < std::chrono::milliseconds(1500)) return;
-		lastSpin = spinNow;
-		const float r = 280.0f;   // (4 m)
+		// Acid Storm (Noah, Dec 8: "the heavy will be the area slashes within 8 meters of the player" - his pick: at Legendary, in
+		// place of the 4 m Reaping Spin) one heavy, one storm: slashes of acid fly out all round you to 8 m, cutting every one of the
+		// dead they pass - half a zombie's health - and leaving the acid's burn
+		static auto lastStorm = std::chrono::steady_clock::now() - std::chrono::seconds(5);
+		const auto stormNow = std::chrono::steady_clock::now();
+		if (stormNow - lastStorm < std::chrono::milliseconds(1500)) return;   // (a held heavy plays two swings: one storm)
+		lastStorm = stormNow;
 		Gun::BlastSound("poisongas", me, 0.7f);
-		// (Noah, Dec 8: "Sizzle on the zombie" - the droplet ring is gone: every one of the dead the spin reaches hisses and smokes)
-		Tasks::Later(0.2f, [me, r, t] {
-			Gun::AreaHurt(me, r, 0.5f, "");   // (Noah, Dec 8: "the spin should do 50% of zombies health")
-			for (auto* f : NearFoes(me, r, 30)) { Acidburn(f, t); Gun::Knock(f, 0.4f); }
-		});
-		logger::info("moves: Reaping Spin (tier {})", t);
+		const float yaw0 = p->GetAngleZ();
+		for (int k = 0; k < 8; ++k) {
+			const float yaw = yaw0 + 6.2832f * static_cast<float>(k) / 8.0f;
+			Gun::SlashSpec sl;
+			sl.model = AcidSlashModel();
+			sl.from = me + RE::NiPoint3{ 0, 0, 80.0f };
+			sl.keepFrom = true;
+			sl.dir = { std::sin(yaw), std::cos(yaw), 0.0f };
+			sl.roll = (k % 2 ? 0.35f : -0.35f);
+			sl.range = 560.0f;      // (8 m)
+			sl.speed = 1400.0f;
+			sl.bolt = true;
+			sl.scale = g_acidSlashLook == 1 ? 2.0f : 0.9f;
+			sl.share = 0.5f * pw;   // (half a zombie's health - as the spin did)
+			sl.onHit = [t](RE::Actor* a, bool killed) { if (a && !killed) { Acidburn(a, t); Gun::Knock(a, 0.4f); } };
+			Gun::Slash(sl);
+		}
+		logger::info("moves: Acid Storm (tier {}, look {})", t, g_acidSlashLook);
 		return;
 	}
 	if (a_cls == 3) {

@@ -534,6 +534,7 @@ namespace coa
 		void               TickShadowflame(float a_delta);
 		float WeaponBlock(RE::Actor* a_by);   // (Noah, Nov 29: the Spellsword's Spell Aegis takes a blocked blow - how much gets through, -1 not its)
 		void               DevSpecialReady();   // (dev: specialready) every class weapon's Special one kill from charged
+		void               DevAcidSlash(int a_look);   // (dev: acidslash <0|1|2>) the sickle's acid slash candidate: crescent, Skyrim's poison spit, cut line
 		bool               FlaskSwingBlocked(bool a_left);  // a flask in that hand whose next throw isn't ready (its swing held back)
 		RE::TESObjectWEAP* AlchemistKnife();
 		std::string        ArmourSetName(int a_cls, int a_tier);   // (the class armour sets) its name at that tier

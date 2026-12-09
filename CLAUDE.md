@@ -194,6 +194,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   detached please fix this" - the pulse is now the blade's own glow map, not a second shader.
 - **The sickle's moves, third pass (Dec 8):** "I'm not seeing any magical effects other than the magical effects that are on the
   enemy's body. I want this to have acid slashes as a projectile for the light attack at tier 2. And then the heavy will be the area
-  slashes within 8 meters of the player."
+  slashes within 8 meters of the player." His picks: Tier I keeps **Hooking Slash**; the Tier II light's acid slash **pierces a line**
+  (10 m, a quarter of a zombie's health to each, the acid burn); the 8 m area slashes **replace the spin, at Legendary** (Acid Storm:
+  8 slashes out all round, half a zombie's health each; Melt stays); the slash's look - film **all three** candidates for his pick:
+  green crescent arcs (tools/acidslash.py acid_crescent), Skyrim's Dragonborn poison spider spit, glowing cut lines (acid_cut)
+  - dev `acidslash 0|1|2`.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
