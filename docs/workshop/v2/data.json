@@ -4383,6 +4383,14 @@
  "decided": [
   {
    "when": "2026-12-08",
+   "sys": "flasks",
+   "q": "New ideas for all six flasks - which six?",
+   "pick": "Dragonfire Flask, Stormcaller Flask, Gravewell, Draugr's Breath, Aetherium Shard, Thu'um Flask (Black Soul Gem dropped)",
+   "where": "chat",
+   "done": "Recorded; built after the sickle is finished, with their numbers and looks asked first."
+  },
+  {
+   "when": "2026-12-08",
    "sys": "sickle",
    "q": "The sickle's tier looks - how should they grow?",
    "pick": "A new layer each tier",

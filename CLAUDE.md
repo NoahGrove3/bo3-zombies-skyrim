@@ -199,5 +199,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   8 slashes out all round, half a zombie's health each; Melt stays); the slash's look - film **all three** candidates for his pick:
   green crescent arcs (tools/acidslash.py acid_crescent), Skyrim's Dragonborn poison spider spit, glowing cut lines (acid_cut)
   - dev `acidslash 0|1|2`.
+- **The flasks, all new (Dec 8):** "Since the sickle is acid/posion I want to replace the poison flask and the void flask", then "I
+  want new ideas for all of the flasks not just those 2". His six (Black Soul Gem dropped): **Dragonfire Flask** (a pool of
+  dragon's-breath flame rolling across the ground a few seconds), **Stormcaller Flask** (a storm cloud dropping real lightning bolts
+  on the dead below for 4 s), **Gravewell** (a small dark rift sucks the dead in and crushes them, like the Gersh Device),
+  **Draugr's Breath** (ancient tomb frost: the dead freeze solid, the next hit shatters them), **Aetherium Shard** (Dwemer Aetherium
+  shards orbit where it landed, slicing all who walk through), **Thu'um Flask** (shatters with Unrelenting Force, hurling every
+  zombie back). They replace Fire, Frost, Shock, Acid, Holy Water and Voidglass. Built after the sickle, in the class order (ask
+  their numbers and looks first).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
