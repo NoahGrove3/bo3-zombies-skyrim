@@ -252,5 +252,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   tier looks **a new layer each tier** (Base plain, Tier I the liquid glows, Tier II element wisps off the neck, Legendary a brighter
   pulse plus fine sparks); in flight **the tier look on the spinning bottle plus a short element trail from Tier II**; approval
   **Both** (turntables first, and the bottles in the effect clips).
+- **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
+  all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
+  summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
+  can the left hand element imbue with the right hand weapon, and vice versa." His picks: settle each class's six **when we reach it**
+  (one class at a time); each of the six upgrades **like the flasks** (one spell or summon growing Base to Legendary, a new layer at
+  Legendary - no ladders of different spells); unlocked **like the flasks** (first free, then the 2nd, 4th, 6th, 8th, 9th city);
+  imbue **either hand to the other, Spellsword only**. (Today: Destruction 7 ladders, Summoner 9, Spellsword 5.)
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
