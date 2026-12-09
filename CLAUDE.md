@@ -310,6 +310,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   I need it to look smoother, and the handle looks broken and really sharp and pointy" - his picks **Smooth shape, detail in texture**
   (outline smoothed, engravings and skulls in the normal map only) and **Round grip** (the handle turned on a lathe, the picture's wrap
   and pommel laid round it).
+  Then (18:40): "Remove the dripping from the blade please it's not falling the right way and looks wrong" - the falling drops are gone
+  (the drops in the picture's outline stay). In game the bottles' liquid tops showed streaks (the level line stretched to the middle):
+  the tops now take the swirl laid flat, the round parts are cut in thirds (UVs 0..1), and the liquid's added light is a third as
+  strong (it blew out white). His saves from before Dec 8 need the removed spell mods: his pick "delete that save, make a new
+  character" (the save moved to Saves\_to_delete; the test character's save is CurseOfAlduinFilm).
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class

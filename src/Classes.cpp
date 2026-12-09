@@ -5547,7 +5547,8 @@ namespace coa::Classes
 							if (auto o = Gun::FxClone(want)) {
 								o->name = ("FlaskAura " + want).c_str();
 								nn->AttachChild(o.get(), true);
-							}
+								logger::info("flasks: the Legendary particles {} on the {} hand ({} view)", want, left ? "left" : "right", k == 1 ? "first" : "third");
+							} else if (static int said = 0; said++ < 12) logger::warn("flasks: the Legendary particles {} could not be made", want);
 						}
 					}
 					if (g_holdSet) {

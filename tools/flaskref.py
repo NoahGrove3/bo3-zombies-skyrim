@@ -113,13 +113,25 @@ def unwrap2(key, prof, name, rk=1.0, seam=0.12, alpha=None, gain=1.0):
 
 def part(key, prof, nc=96):
     """a round part on the picture's outline (in its pixels: Y up from the base, X across from the axis), its UVs: down its
-    outline, and round it three times (the front third the picture)"""
+    outline, and round it three times (the front third the picture). (In game, Dec 9: the texture is clamped at its edges, so u
+    running past 1 smeared its last column in streaks) each third is its own piece, u 0..1 across it"""
     S = SPEC[key]
-    pr = [(S['base'] - y, r) for y, r in prof][::-1]               # (bottom to top for lathe)
-    V, N, UV, F = fl.lathe(pr, nc)
-    th = UV[:, 0] * 2 * np.pi
-    u = (th - np.pi / 2) * 3 / (2 * np.pi) + 0.5
-    return dict(V=V, N=N, UV=np.stack([u, UV[:, 1]], 1), F=np.asarray(F))
+    pr = np.array([(S['base'] - y, r) for y, r in prof][::-1], float)   # (bottom to top)
+    V, N, UV, F = fl.lathe([tuple(q) for q in pr], 8)                # (for the profile's own normals and v)
+    n = len(pr); m = nc // 3
+    Y, R = pr[:, 0], pr[:, 1]
+    dy, dr = np.gradient(Y), np.gradient(R); pn = unit(np.stack([dy, -dr], -1))
+    s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(Y), np.diff(R)))]); s /= max(s[-1], 1e-9)
+    Vs, Ns, Us, Fs = [], [], [], []
+    for k in range(3):
+        th = np.pi / 2 - np.pi / 3 + k * 2 * np.pi / 3 + np.linspace(0, 2 * np.pi / 3, m + 1)
+        P = np.stack([R[:, None] * np.cos(th), np.repeat(Y[:, None], m + 1, 1), R[:, None] * np.sin(th)], -1)
+        Nn = np.stack([pn[:, :1] * np.cos(th), np.repeat(pn[:, 1:2], m + 1, 1), pn[:, :1] * np.sin(th)], -1)
+        UVk = np.stack(np.meshgrid(np.linspace(0, 1, m + 1), 1 - s), -1)
+        b = sum(len(v) for v in Vs)
+        Vs.append(P.reshape(-1, 3)); Ns.append(Nn.reshape(-1, 3)); Us.append(UVk.reshape(-1, 2))
+        Fs.append(np.array(fl.grid_faces(n, m + 1)) + b)
+    return dict(V=np.vstack(Vs), N=np.vstack(Ns), UV=np.vstack(Us), F=np.vstack(Fs))
 
 
 def inside(prof, level, k=0.93):
@@ -127,7 +139,7 @@ def inside(prof, level, k=0.93):
     p = [(y, r * k) for y, r in prof if y >= level and r > 0]
     ys = np.array([q[0] for q in prof], float); rs = np.array([q[1] for q in prof], float)
     order = np.argsort(ys); rlev = np.interp(level, ys[order], rs[order]) * k
-    body = [(level, 0.0), (level, rlev)] + [(y, r) for y, r in p if y > level + 0.5] + [(prof[-1][0] - 3, 0.0)]
+    body = [(level, 0.0), (level, rlev), (level + 0.001, rlev)] + [(y, r) for y, r in p if y > level + 0.5] + [(prof[-1][0] - 3, 0.0)]   # (the top's rim twice: the top its own UVs)
     return body
 
 
@@ -317,10 +329,15 @@ def build(key):
     tex = unwrap2(key, lp, 'liquid', rk=1.0)
     b.mat('liquid', unwrap2(key, lp, 'liquid_d', gain=0.5), T4['glass_n'], spec=0.25, gloss=30)
     L = part(key, lp)
+    # (in game, Dec 9: looked down on in your hand, the liquid's flat top showed the picture's level line pulled out in streaks to its
+    # middle) the top laid flat over the swirl's middle rows instead
+    top = np.abs(L['V'][:, 1] - (S['base'] - S['level'])) < 1e-4
+    rl = max(1e-6, np.abs(L['V'][top][:, [0, 2]]).max())
+    L['UV'][top] = np.stack([0.5 + L['V'][top][:, 0] / (2 * rl) * 0.9, 0.5 + L['V'][top][:, 2] / (2 * rl) * 0.3], 1)
     b.add('liquid', 'liquid', L)
     Lg = dict(L, V=L['V'] + L['N'] * 0.6)
     for t, k in enumerate(GLOW):
-        b.fxmesh(f'o{t}_glow', -t if t else -10, tex, '1,1,1,1', 1.8 * k, Lg['V'], Lg['UV'], Lg['F'], extra=' single=1', N=Lg['N'])
+        b.fxmesh(f'o{t}_glow', -t if t else -10, tex, '1,1,1,1', 0.55 * k, Lg['V'], Lg['UV'], Lg['F'], extra=' single=1', N=Lg['N'])
     # the cork's effect (one), from Tier II
     if WISP[key]:
         w, tint = WISP[key]

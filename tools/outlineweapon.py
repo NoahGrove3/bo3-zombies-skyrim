@@ -25,7 +25,7 @@ W = {
                     src='build/flaskref/up/sickle.png', src_crop=(0, 20), src_scale=2.0,
                     domes=[(663, 205, 34, 2.2), (622, 243, 21, 1.5), (712, 238, 21, 1.5)], relief=0.32,
                     smooth=3.0, sdf_blur=2.5, geo_relief=0.0, grip=(785, 1262),   # (Dec 9: "too rough", "the handle looks broken and really sharp and pointy" - his picks "Smooth shape, detail in texture", "Round grip")
-                    drips=[(414, 203, 0.0), (300, 252, 0.35), (160, 300, 0.7), (88, 440, 0.15), (46, 622, 0.55)]),
+                    drips=[]),   # (Dec 9, 18:40: "Remove the dripping from the blade please it's not falling the right way and looks wrong")
      'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
