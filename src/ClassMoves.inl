@@ -44,8 +44,6 @@ void AcidSlashLook(Gun::SlashSpec& sl)
 	sl.speed = 2300.0f;         // (about 31 m a second: 10 m in a third of a second)
 	sl.range = 700.0f;          // (10 m - its light dies over the last quarter)
 	sl.bolt = true;
-};
-	return kM[std::clamp(g_acidSlashLook, 0, 2)];
 }
 // (Noah, Dec 7: the sickle's Special - "next 5 hits melt") one of the dead melted: it falls where it stands and runs into a pool of
 // green acid, hissing and smoking as the acid eats it (Dec 8: "Sizzle on the zombie" - the Melt's thicker sizzle, no splash)
