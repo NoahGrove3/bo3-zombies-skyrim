@@ -4384,6 +4384,14 @@
   {
    "when": "2026-12-09",
    "sys": "sickle",
+   "q": "Acid Slash trail",
+   "pick": "Streak ribbon, short (~0.3 s); then Keep",
+   "where": "chat",
+   "done": "One unbroken streak in place of the green dots (8a2db22)."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "sickle",
    "q": "Acid Slash shape",
    "pick": "A thin, Keep",
    "where": "chat",
@@ -6487,6 +6495,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "8a2db22",
+   "when": "2026-12-09 12:35",
+   "what": "The Acid Slash's trail remade (your note: \"more realistic instead of leaving green dots\"): your picks, a streak ribbon, short - one unbroken acid streak in the cut's own curve, laid along its path and fading out over 0.3 s. The green glint dots are gone. Filmed close (first person) and far (third person); your pick: Keep."
+  },
   {
    "sha": "934920c",
    "when": "2026-12-09 11:20",

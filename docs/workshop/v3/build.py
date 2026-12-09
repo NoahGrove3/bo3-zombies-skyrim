@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '0b60554'          # (what's on his PC now)
-UPDATED = 'Dec 9, 2026, 12:20 pm'
+BUILD = '8a2db22'          # (what's on his PC now)
+UPDATED = 'Dec 9, 2026, 12:55 pm'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -79,7 +79,7 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
           numbers=[['Acid burn', '12% of a zombie\'s health a second for 2 s at base (twice the fire burn), grown by the tier and your Arcana'], ['Renewed', 'each hit resets it to 2 s; no stacks']]),
      item('mv_alch_slash', 'Acid Slash', 'Light attack (move) - Tier II', 'doing',
           'Each light swing looses a slash of acid that flies 10 m and pierces a line (your picks), cutting every one of the dead it passes and leaving the acid burn on each.',
-          'Made new to your spec: a thin hooked acid cut that leaves the blade, flies level and fast, leaves a trail of green glints and fades by 10 m. Your pick from the clips (Dec 9): A, the thin cut. Final.',
+          'Made new to your spec: a thin hooked acid cut that leaves the blade, flies level and fast, leaves one unbroken acid streak behind it that fades in 0.3 s (your pick, Dec 9, in place of the green dots), and fades by 10 m. Your picks from the clips (Dec 9): A, the thin cut; the streak, Keep. Final.',
           numbers=[['Range', '10 m, through every one it passes'], ['Damage', 'a quarter of a zombie\'s health to each, plus the acid burn']]),
      item('mv_alch_special', 'Melt', 'Special (move) - Legendary', 'doing',
           'Every 25 kills, your next 5 hits melt the dead outright: they fall and run into a pool of green acid (your pick). A boss, a champion or a dragon takes a heavy wound instead.',
