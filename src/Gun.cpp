@@ -1808,7 +1808,10 @@ namespace coa
 		// players palm should be facing up") a flask drawn sits upright in an open hand turned palm up: the forearm rolled over
 		// (most of the turn in the forearm, the rest in the wrist and the twist bone between, so the skin turns with it), the
 		// fingers eased open round the bottle's belly, and the bottle set on the palm, its neck up out of it
-		constexpr bool kPalmHold = false;
+		// (Noah, Dec 9, the bottles from his pictures: "instead of holding the flask head with the player's hand, it should hold it in the
+		// player's palm with the fingers wrapping around the bottom of the flask. So the player's palm should be facing up") the palm hold
+		// back on: the held bottle's middle at its origin (tools/flaskref.py fit), its base half its height below
+		constexpr bool kPalmHold = true;
 		float g_holdW[2]{};
 		const char* HandBone(bool a_left, const char* a_what)
 		{
@@ -1904,7 +1907,7 @@ namespace coa
 		}
 		// the bottle on the palm (after the throw's swing, so it rides the hand through it): its base where the palm is, its
 		// neck up out of the hand - the held model hangs from its neck (tools/flasks.py), its base this far down it
-		float FlaskBase(int a_el) { return a_el == 6 ? 15.76f : a_el == 0 ? 11.56f : 10.67f; }
+		float FlaskBase(int a_el) { return a_el >= 0 && a_el <= 5 ? 12.0f : a_el == 6 ? 15.76f : 10.67f; }
 		void PlaceHeldFlask(RE::PlayerCharacter* a_player)
 		{
 			for (const bool L : { false, true }) {

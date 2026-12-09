@@ -5522,7 +5522,8 @@ namespace coa::Classes
 						if (!o) return;
 						const std::string_view nm = o->name.c_str() ? o->name.c_str() : "";
 						// (t<N>_ from that tier on; o<N>_ at that tier only - Noah, Dec 9: "Stronger difference", each tier's glow its own colour)
-						if (nm.size() > 3 && (nm[0] == 't' || nm[0] == 'o') && nm[2] == '_' && nm[1] >= '1' && nm[1] <= '3') o->SetAppCulled(nm[0] == 't' ? t < nm[1] - '0' : t != nm[1] - '0');
+						// (o0_ at Base only - Dec 9, the bottles from his pictures: the picture is Legendary, Base its dimmest light)
+						if (nm.size() > 3 && (nm[0] == 't' || nm[0] == 'o') && nm[2] == '_' && nm[1] >= (nm[0] == 'o' ? '0' : '1') && nm[1] <= '3') o->SetAppCulled(nm[0] == 't' ? t < nm[1] - '0' : t != nm[1] - '0');
 						if (auto* nd = o->AsNode()) for (auto& c : nd->GetChildren()) walk(c.get());
 					};
 					walk(n);
