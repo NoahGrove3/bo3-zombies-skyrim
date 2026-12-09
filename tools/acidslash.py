@@ -68,11 +68,11 @@ def cut(name, heavy):
              uv=lambda s, t: (s * 2.0, 0.15 + t * 0.7), alpha_in=0.0, uscroll=-0.9)
     # its thickness across the swing's plane: the acid standing up off the edge, thinning to nothing above and below (so the cut
     # reads from behind, not only from above)
-    arc_band(L, 'core', FLOW, ACID, 2.6 if heavy else 2.0, R=R, half=half, w_out=12.0 if heavy else 8.0, w_in=12.0 if heavy else 8.0,
+    arc_band(L, 'core', FLOW, ACID, 3.4 if heavy else 2.8, R=R, half=half, w_out=24.0 if heavy else 16.0, w_in=24.0 if heavy else 16.0,
              uv=lambda s, t: (s * 2.0, 0.2 + t * 0.6), uscroll=-1.1, stand=True, rows=6)
-    arc_band(L, 'line', LINE, HOT, 3.6 if heavy else 3.0, R=R, half=half, w_out=2.6, w_in=2.6, uv=lambda s, t: (t, 0.5), stand=True, rows=2)
+    arc_band(L, 'line', LINE, HOT, 4.5 if heavy else 4.0, R=R, half=half, w_out=3.5, w_in=3.5, uv=lambda s, t: (t, 0.5), stand=True, rows=2)
     # the sparks: fine glints peeling off its trailing side
-    arc_band(L, 'glints', GLINT, HOT, 1.6 if heavy else 1.1, R=R - 6, half=half + 2, w_out=0.0, w_in=34.0 if heavy else 22.0,
+    arc_band(L, 'glints', GLINT, HOT, 2.4 if heavy else 1.8, R=R - 6, half=half + 2, w_out=0.0, w_in=34.0 if heavy else 22.0,
              uv=lambda s, t: (s * 6.0, t * 1.5), alpha_in=0.0, uscroll=-1.4)
     job(name, L)
 

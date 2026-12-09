@@ -204,6 +204,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   they travel and disappear fading away after 10m make the flashes kind of fast moving through the air so it looks like it has some
   power". So: the three candidates above are dropped (and arcfx's crescents never reused for these); each slash leaves the blade at
   the swing's own angle, flies fast, sheds a particle trail, and fades out by 10 m.
+- **Sickle tier looks final (Dec 9):** after the pictures of each tier: "Good work finalize the sickle weapon effect for the tiers and
+  start on the moveset and abilites now send me clips of them for me to approve". The tier looks (blade shells: glow, + mist, + pulse)
+  are kept as they are.
 - **The flasks, all new (Dec 8):** "Since the sickle is acid/posion I want to replace the poison flask and the void flask", then "I
   want new ideas for all of the flasks not just those 2". His six (Black Soul Gem dropped): **Dragonfire Flask** (a pool of
   dragon's-breath flame rolling across the ground a few seconds), **Stormcaller Flask** (a storm cloud dropping real lightning bolts

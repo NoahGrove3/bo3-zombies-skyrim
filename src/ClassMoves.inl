@@ -202,7 +202,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		sl.dir.z = std::clamp(sl.dir.z, -0.3f, 0.12f);
 		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
 		sl.roll = Gun::SwingRoll(sl.dir);   // (the blade's own angle: set again as it leaves the blade - src/Gun.cpp TickSlashes)
-		sl.scale = 1.0f + 0.1f * static_cast<float>(t - 2);
+		sl.scale = 1.5f + 0.15f * static_cast<float>(t - 2);   // (Dec 9, filmed: at 1.0 it read too faintly from behind)
 		sl.share = 0.25f * pw;      // (a quarter of a zombie's health to each it cuts)
 		sl.onHit = [t](RE::Actor* a, bool killed) { if (a && !killed) Acidburn(a, t); };
 		Gun::Slash(sl);
@@ -231,7 +231,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 			sl.dir = { std::sin(yaw), std::cos(yaw), 0.0f };
 			sl.roll = (k % 2 ? 0.35f : -0.35f);
 			sl.range = 560.0f;      // (8 m)
-			sl.scale = 1.0f;
+			sl.scale = 1.4f;
 			sl.share = 0.5f * pw;   // (half a zombie's health - as the spin did)
 			sl.onHit = [t](RE::Actor* a, bool killed) { if (a && !killed) { Acidburn(a, t); Gun::Knock(a, 0.4f); } };
 			Gun::Slash(sl);
