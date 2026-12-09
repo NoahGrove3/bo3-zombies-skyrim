@@ -187,5 +187,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   enchantment glow, Tier II adds the poison mist, Legendary adds a brighter pulse; Base none); the abilities' acid on a struck
   zombie - **Skyrim's poison hit** (the game's own green poison effect with wisps, no sizzle art of ours). He sees clips before
   anything is called final.
+- **Weapon looks are pictures, moves are clips (Dec 8):** "For the weapon looks, don't use clips for those ... Make the weapon look
+  for each tier a close-up picture of it or screenshot from both sides of it. You can use FreeCam and set yourself up for that. For
+  the weapon's moves and abilities, use clips for those." (The clips showed the sickle at the hip during swings - the drawn-at-the-hip
+  bug, fixed in src/Gun.cpp HandWatch.) The Legendary pulse "is going a little past the tip of the model so it leaves a point
+  detached please fix this" - the pulse is now the blade's own glow map, not a second shader.
+- **The sickle's moves, third pass (Dec 8):** "I'm not seeing any magical effects other than the magical effects that are on the
+  enemy's body. I want this to have acid slashes as a projectile for the light attack at tier 2. And then the heavy will be the area
+  slashes within 8 meters of the player."
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).

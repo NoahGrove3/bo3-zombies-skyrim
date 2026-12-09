@@ -2767,6 +2767,18 @@ namespace coa
 				seen = { a_tier, now[0], now[1] };
 				logger::info("sickle look: seen tier {} third {} first {}", a_tier, now[0] ? now[0]->name.c_str() : "-", now[1] ? now[1]->name.c_str() : "-");
 			}
+			// (Noah, Dec 8: "the glow pulsing animation is going a little past the tip of the model so it leaves a point detached") the
+			// Legendary pulse is no longer a second shader laid over the blade: the blade's own glow map (its material's emissive) swells
+			// and eases, on the blade's own surface - it cannot reach past the point
+			for (auto* n : now) {
+				auto* g = n ? n->AsGeometry() : nullptr;
+				auto* lp = g ? netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;
+				if (!lp) continue;
+				static std::unordered_map<RE::BSLightingShaderProperty*, float> base;
+				const float b = base.try_emplace(lp, lp->emissiveMult).first->second;
+				const float sec = std::chrono::duration<float>(std::chrono::steady_clock::now().time_since_epoch()).count();
+				lp->emissiveMult = a_tier >= 3 ? b * (1.9f + 0.9f * std::sin(sec * 6.2832f * 0.7f)) : b;
+			}
 			if (now[0] == had[0] && now[1] == had[1] && a_tier == hadTier) return;
 			if (p) if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
 				// (the mist is also the acid's look on the struck dead - only what's laid on you is taken off)
@@ -2778,13 +2790,45 @@ namespace coa
 				if (!n) continue;
 				if (glow) p->ApplyEffectShader(glow, -1.0f, nullptr, false, false, n, false);
 				if (a_tier >= 2 && mist) p->ApplyEffectShader(mist, -1.0f, nullptr, false, false, n, false);
-				if (a_tier >= 3 && pulse) p->ApplyEffectShader(pulse, -1.0f, nullptr, false, false, n, false);
-				logger::info("sickle look: tier {} on {} (glow{}{})", a_tier, n->name.c_str(), a_tier >= 2 ? ", mist" : "", a_tier >= 3 ? ", pulse" : "");
+				logger::info("sickle look: tier {} on {} (glow{}{})", a_tier, n->name.c_str(), a_tier >= 2 ? ", mist" : "", a_tier >= 3 ? ", its glow map pulsing" : "");
 			}
+		}
+		// (Noah, Dec 8: "the sickle won't stay drawn"; "the weapon attached to the player's hip, like it's unequipped during the swing")
+		// a class weapon equipped while the hands were already out goes onto its sheath at the hip, and the game still counts it
+		// drawn - every swing then plays with the blade at the hip. Found that way for over a second (no attack playing): put away and
+		// drawn again, so the blade comes into the hand. (The sickle only: its model's root is "Weapon..." - tools/outlineweapon.py -
+		// the others' roots are not checked yet.)
+		void HandWatch(RE::PlayerCharacter* p)
+		{
+			static auto since = std::chrono::steady_clock::time_point{};
+			static auto fixedAt = std::chrono::steady_clock::now() - std::chrono::seconds(10);
+			const auto now = std::chrono::steady_clock::now();
+			bool bad = false;
+			if (p && p->Is3DLoaded() && Save::SinceWorldReady() > 4.0f && p->AsActorState()->IsWeaponDrawn() && !ItemMenusOpen()) {
+				auto* eq = p->GetEquippedObject(false);
+				auto* cam = RE::PlayerCamera::GetSingleton();
+				const bool first = cam && cam->IsInFirstPerson();
+				if (eq && Classes::SwordClass(eq) == 2 && p->AsActorState()->GetWeaponState() == RE::WEAPON_STATE::kDrawn) {
+					auto* root = p->Get3D(first);
+					auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
+					auto* hn = hand ? hand->AsNode() : nullptr;
+					bool held = false;
+					if (hn) for (auto& ch : hn->GetChildren()) held = held || (ch && std::string_view(ch->name.c_str()).starts_with("Weapon"));
+					bad = hn && !held;
+				}
+			}
+			if (!bad) { since = {}; return; }
+			if (since == std::chrono::steady_clock::time_point{}) { since = now; return; }
+			if (now - since < std::chrono::milliseconds(1200) || now - fixedAt < std::chrono::seconds(4)) return;
+			fixedAt = now, since = {};
+			logger::info("hands: the class weapon sat at the hip while drawn - put away and drawn again");
+			p->DrawWeaponMagicHands(false);
+			Tasks::Later(0.9f, [] { if (auto* p2 = RE::PlayerCharacter::GetSingleton(); p2 && !p2->AsActorState()->IsWeaponDrawn()) p2->DrawWeaponMagicHands(true); });
 		}
 		void TickWeaponFlame()
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
+			HandWatch(p);
 			std::string want;
 			int sickleTier = 0;
 			struct LookGuard { RE::PlayerCharacter* p; int& t; ~LookGuard() { SickleLook(p, t); } } lookGuard{ p, sickleTier };
