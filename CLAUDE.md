@@ -282,6 +282,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   picks: **I'll run them myself** (he runs the six prompts and sends the pictures he likes), **Wait for pictures** (the approved bottles
   are held from install until he has seen them), and for the other classes' weapons **Yes, when we get there** (ElevenLabs concept
   pictures as references, per class; he picks, I build from it). ElevenLabs makes pictures, not 3D models: a picture is a reference.
+- **The flask bottles from his ElevenLabs pictures (Dec 9, 15:34):** "When using these references, I need you to make the flasks in-game
+  99% identical to the ones that I'm giving you." His picks: Dragonfire **the wire loop** picture, Stormcaller **one spiral**, Aetherium
+  **the foot ring**, Gravewell **the wire over the belly**, Thu'um **the dragon plate**, Draugr's Breath its one picture with **the
+  gravestones kept** in the mist; the neck **as in the pictures**; the tiers **picture = Legendary** (Base dimmer, the glow growing each
+  tier up to the picture). Held: "instead of holding the flask head with the player's hand, it should hold it in the player's palm with
+  the fingers wrapping around the bottom of the flask. So the player's palm should be facing up while holding it." The pictures are in
+  references/flasks/ (his own ElevenLabs art). He also asked for an ElevenLabs prompt for the sickle (to see what it makes).
+- **The sickle from his ElevenLabs picture (Dec 9, 15:40):** "Use this model for the sickle. Make it 99% identical. including all the
+  detail and engravings, the wear on the blade, and the skulls." (references/sickle_eleven.png, his own ElevenLabs art.) His picks: the
+  acid drips **Yes, and falling** (the picture's glass drips modelled on the edge, a few slowly falling off); the tiers **Picture = Base**
+  (Base glows green as pictured; the tiers add the mist and the pulse on top); order **Flasks first** (the six bottles' turntable, then
+  the sickle).
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
