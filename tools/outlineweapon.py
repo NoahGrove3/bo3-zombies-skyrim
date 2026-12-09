@@ -16,10 +16,27 @@ OUT = ROOT / 'build' / 'outline'
 
 # key: (length in units, the grip's height from the foot (of the length), skulls [(picture x, y, width in picture pixels)],
 #       body half-thickness, blade half-thickness, metal grain, glass grain)
-W = {'sickle': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
+W = {
+     # (Noah, Dec 9, 15:40: "Use this model for the sickle. Make it 99% identical. including all the detail and engravings, the wear
+     # on the blade, and the skulls.") his ElevenLabs picture (references/sickle_eleven.png), upscaled 4x (build/flaskref/up/sickle.png,
+     # its crop x 0..1280, y 20..660) and turned so the handle hangs down; its own colours as they are (no grain over them), its three
+     # skulls raised as domes, its engravings raised from the picture's own light
+     'sickle': dict(length=52.0, foot=-11.5, skulls=[], body=1.45, blade=0.8, metal=None, glass=None, black=True, rot=-1,
+                    src='build/flaskref/up/sickle.png', src_crop=(0, 20), src_scale=2.0,
+                    domes=[(663, 205, 34, 2.2), (622, 243, 21, 1.5), (712, 238, 21, 1.5)], relief=0.32,
+                    drips=[(414, 203, 0.0), (300, 252, 0.35), (160, 300, 0.7), (88, 440, 0.15), (46, 622, 0.55)]),
+     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
 STEP = 4        # the mesh's grid, in worked pixels
+
+
+def rm1(img, xs, ys):
+    """cv2.remap of a list of points, in pieces (it takes at most 32,767 at once)"""
+    xs = np.asarray(xs, np.float32); ys = np.asarray(ys, np.float32); out = np.empty(len(xs), np.float32)
+    for i in range(0, len(xs), 30000):
+        out[i:i + 30000] = cv2.remap(np.asarray(img, np.float32), xs[None, i:i + 30000], ys[None, i:i + 30000], cv2.INTER_LINEAR)[0]
+    return out
 
 
 def grain(rel, size, crop=(700, 700, 512)):
@@ -35,9 +52,20 @@ def grain(rel, size, crop=(700, 700, 512)):
 
 def build(key, picture, out):
     w = W[key]
-    pic = cv2.imread(str(picture))[..., ::-1]
-    big = cv2.resize(pic, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC).astype(np.float32)
-    mask = (cv2.GaussianBlur(big.min(2), (0, 0), 1.2) < 205).astype(np.uint8)
+    if w.get('src'):   # (the picture at 2x its own pixels, from its 4x upscale; turned so the handle hangs down)
+        src = cv2.imread(str(ROOT / w['src']))[..., ::-1]
+        big = cv2.resize(src, None, fx=w['src_scale'] / 4, fy=w['src_scale'] / 4, interpolation=cv2.INTER_AREA)
+        big = np.ascontiguousarray(np.rot90(big, w['rot'])).astype(np.float32)
+    else:
+        pic = cv2.imread(str(picture))[..., ::-1]
+        big = cv2.resize(pic, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    if w.get('black'):   # (on black: the weapon where the picture has any light; the dark seams in it closed, its small dark gaps filled)
+        mask = (cv2.GaussianBlur(big.max(2), (0, 0), 1.2) > 18).astype(np.uint8)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+        n_, lab_, st_, _ = cv2.connectedComponentsWithStats(1 - mask)
+        for i in range(1, n_):
+            if st_[i, 4] < 3000 and st_[i, 0] > 0 and st_[i, 1] > 0: mask[lab_ == i] = 1
+    else: mask = (cv2.GaussianBlur(big.min(2), (0, 0), 1.2) < 205).astype(np.uint8)
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
     sdf = cv2.distanceTransform(mask, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
@@ -58,8 +86,18 @@ def build(key, picture, out):
     zb = w['blade'] * (1 - np.exp(-d / 1.1))
     lum = cv2.GaussianBlur(big.max(2), (0, 0), 1.6)
     hp = (cv2.GaussianBlur(lum, (0, 0), 2.0) - cv2.GaussianBlur(lum, (0, 0), 11)) / 22.0
-    relief = np.clip(hp, -1, 1) * 0.20 * np.clip((d - 0.25) / 0.8, 0, 1) * (1 - 0.75 * wb)
+    relief = np.clip(hp, -1, 1) * w.get('relief', 0.20) * np.clip((d - 0.25) / 0.8, 0, 1) * (1 - 0.75 * wb)
     Z = zc * (1 - wb) + zb * wb + relief
+    if w.get('domes'):   # (the skulls raised: a dome under each, in the picture's own skull)
+        H_, W_ = mask.shape
+        gy_, gx_ = np.mgrid[0:H_, 0:W_].astype(np.float32)
+        for sx, sy, sr, sh in w['domes']:
+            qx, qy = sx - w['src_crop'][0], sy - w['src_crop'][1]
+            sc_ = w['src_scale']
+            if w['rot'] == -1: px_, py_ = (big.shape[1] - 1) - qy * sc_, qx * sc_       # (turned a quarter clockwise)
+            else: px_, py_ = qy * sc_, (big.shape[0] - 1) - qx * sc_
+            rr = np.hypot(gx_ - px_, gy_ - py_) / (sr * sc_)
+            Z = Z + sh * np.sqrt(np.clip(1 - rr ** 2, 0, 1)) * (mask > 0)
     # the mesh: a grid over the shape, its rim pulled exactly onto the outline
     H, Wd = mask.shape
     gy, gx = np.mgrid[max(0, y0 - 2 * STEP):min(H, y1 + 2 * STEP):STEP, max(0, x0 - 2 * STEP):min(Wd, x1 + 2 * STEP):STEP]
@@ -83,8 +121,8 @@ def build(key, picture, out):
     ue, cnt = np.unique(E, axis=0, return_counts=True); rim = np.unique(ue[cnt == 1])
     fx = px[inc].copy(); fy = py[inc].copy(); fz = zz[inc].copy()
     for _ in range(4):
-        sv = cv2.remap(sdf, fx[rim][None], fy[rim][None], cv2.INTER_LINEAR)[0]; ax = cv2.remap(gxx.astype(np.float32), fx[rim][None], fy[rim][None], cv2.INTER_LINEAR)[0]
-        ay = cv2.remap(gyy.astype(np.float32), fx[rim][None], fy[rim][None], cv2.INTER_LINEAR)[0]; l = np.maximum(np.hypot(ax, ay), 1e-3)
+        sv = rm1(sdf, fx[rim], fy[rim]); ax = rm1(gxx.astype(np.float32), fx[rim], fy[rim])
+        ay = rm1(gyy.astype(np.float32), fx[rim], fy[rim]); l = np.maximum(np.hypot(ax, ay), 1e-3)
         fx[rim] -= sv * ax / l; fy[rim] -= sv * ay / l
     fz[rim] = 0.0
     X = (fx - cx) * k; Y = (y1 - fy) * k + w['foot']; Zv = fz
@@ -92,12 +130,12 @@ def build(key, picture, out):
     # (Noah, Dec 8, in game: "The models textures look stretched in between the faces of each side of the model") the picture
     # was laid straight through the body, so its rounded sides took a sliver of it pulled long. Each point now takes the picture
     # as far in from the outline as it lies ALONG the surface (the side's own arc), easing back to straight-through further in.
-    dpx = np.maximum(cv2.remap(sdf, fx[None], fy[None], cv2.INTER_LINEAR)[0], 0); dU = dpx * k
-    wbl = cv2.remap(wb, fx[None], fy[None], cv2.INTER_LINEAR)[0]
+    dpx = np.maximum(rm1(sdf, fx, fy), 0); dU = dpx * k
+    wbl = rm1(wb, fx, fy)
     arc_body = np.where(dU < Rc, Rc * np.arccos(np.clip(1 - dU / Rc, -1, 1)), dU + (np.pi / 2 - 1) * Rc * np.exp(-(dU - Rc) / (1.5 * Rc)))
     arc_blade = np.hypot(dU, w['blade'] * (1 - np.exp(-dU / 1.1)))
     extra = ((arc_body * (1 - wbl) + arc_blade * wbl) - dU) / k                 # (worked pixels further in)
-    gxv = cv2.remap(gxx.astype(np.float32), fx[None], fy[None], cv2.INTER_LINEAR)[0]; gyv = cv2.remap(gyy.astype(np.float32), fx[None], fy[None], cv2.INTER_LINEAR)[0]
+    gxv = rm1(gxx.astype(np.float32), fx, fy); gyv = rm1(gyy.astype(np.float32), fx, fy)
     gl = np.maximum(np.hypot(gxv, gyv), 1e-3)
     tx = fx + gxv / gl * extra; ty = fy + gyv / gl * extra
     U = (tx - (x0 - pad)) / (x1 - x0 + 2 * pad); Vv = (ty - (y0 - pad)) / (y1 - y0 + 2 * pad)
@@ -115,10 +153,12 @@ def build(key, picture, out):
     crop = big[y0 - pad:y1 + pad, x0 - pad:x1 + pad]; cm = mask[y0 - pad:y1 + pad, x0 - pad:x1 + pad]; cw = wb[y0 - pad:y1 + pad, x0 - pad:x1 + pad]
     inner = cv2.erode(cm, np.ones((11, 11), np.uint8))
     fill = cv2.inpaint(np.clip(crop, 0, 255).astype(np.uint8), (1 - inner).astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(np.float32)
-    TH = 2048; TW = int(round(TH * crop.shape[1] / crop.shape[0] / 4)) * 4
+    TH = 4096 if w.get('src') else 2048; TW = int(round(TH * crop.shape[1] / crop.shape[0] / 4)) * 4
     col = cv2.resize(fill, (TW, TH), interpolation=cv2.INTER_LANCZOS4); wbt = cv2.resize(cw, (TW, TH))[..., None]
-    gm = grain(w['metal'], (TH, TW))[..., None]; gg = grain(w['glass'], (TH, TW), (900, 300, 256))[..., None]
-    col = col * ((gm ** 0.9) * 0.8 * (1 - wbt) + (gg ** 0.5) * wbt)   # (his note: "Darker, near black")
+    if w.get('metal'):
+        gm = grain(w['metal'], (TH, TW))[..., None]; gg = grain(w['glass'], (TH, TW), (900, 300, 256))[..., None]
+        col = col * ((gm ** 0.9) * 0.8 * (1 - wbt) + (gg ** 0.5) * wbt)   # (his note: "Darker, near black")
+    else: gm = np.ones((TH, TW, 1), np.float32)
     col = np.clip(col, 0, 255).astype(np.uint8)
     tex = OUT / f'{key}_d.png'; cv2.imwrite(str(tex), col[..., ::-1])
     part.update(tex=np.array([str(tex), '']), tint=(1.0, 1.0, 1.0), glow=0.0, name='Body')
@@ -131,11 +171,17 @@ def build(key, picture, out):
              **{f'tex{i}': np.array(p['tex'][:2]) for i, p in enumerate(P)}, **{f'tint{i}': np.array(p.get('tint', (1, 1, 1))) for i, p in enumerate(P)},
              **{f'glow{i}': np.array(p.get('glow', 0.0)) for i, p in enumerate(P)})
     print(key, len(V), 'vertices', len(F), 'triangles', np.round(V.min(0), 1), np.round(V.max(0), 1), 'texture', col.shape)
-    wbv = cv2.remap(wb, fx[None], fy[None], cv2.INTER_LINEAR)[0]; dv = np.maximum(cv2.remap(sdf, fx[None], fy[None], cv2.INTER_LINEAR)[0], 0) * k
+    wbv = rm1(wb, fx, fy); dv = np.maximum(rm1(sdf, fx, fy), 0) * k
     # (in game the rim sparkled in white teeth: the body's whole rounded height was in the normal map too, a cliff at the outline)
     # the map carries only the fine designs; the body's shape is in its mesh
     hcrop = (relief * (mask > 0))[y0 - pad:y1 + pad, x0 - pad:x1 + pad]
-    return dict(P=P, col=col, wbt=wbt[..., 0], height=cv2.resize(hcrop.astype(np.float32), (TW, TH)), grain=gm[..., 0], X=X, Y=Y, Z=Zv, wb=wbv, d=dv, F0=F[:len(F) // 2], UV0=np.stack([U, Vv], 1))
+    def tf(ox, oy):   # (a point of the original picture to the model: X across, Y up, as the mesh)
+        if w.get('src'):
+            qx, qy = (ox - w['src_crop'][0]) * w['src_scale'], (oy - w['src_crop'][1]) * w['src_scale']
+            wx, wy = ((big.shape[1] - 1) - qy, qx) if w['rot'] == -1 else (qy, (big.shape[0] - 1) - qx)
+        else: wx, wy = ox * UP, oy * UP
+        return (wx - cx) * k, (y1 - wy) * k + w['foot']
+    return dict(tf=tf, P=P, col=col, wbt=wbt[..., 0], height=cv2.resize(hcrop.astype(np.float32), (TW, TH)), grain=gm[..., 0], X=X, Y=Y, Z=Zv, wb=wbv, d=dv, F0=F[:len(F) // 2], UV0=np.stack([U, Vv], 1))
 
 
 def game(key, picture):
@@ -196,6 +242,30 @@ def game(key, picture):
         Q = P + Nv * off
         UV = np.stack([(Q[:, 0] + Q[:, 2]) / span * uvk, Q[:, 1] / span * uvk * 2.0], 1)
         fx.mesh(f'{key}_fx_{nm} tex={tex} color={col} scale={sc} blend=add vscroll={flow}', Q, Nv, UV, TT)
+    # (Noah, Dec 9: the drips "Yes, and falling") the picture's acid drops hang modelled on the edge; from the drip points along it a
+    # drop swells, lets go and falls away (a crisp green glass drop, 8 frames)
+    if W[key].get('drips'):
+        H_, W_ = 128, 128
+        fr = []
+        for i in range(8):
+            t_ = i / 7.0
+            yy, xx = np.mgrid[0:H_, 0:W_].astype(np.float32); cxp = W_ / 2
+            r = 7 + 5 * min(1, t_ * 2.2)
+            cy = 18 + (0 if t_ < 0.45 else (t_ - 0.45) ** 1.6 * 240)
+            neck = (t_ < 0.5) * np.clip(1 - np.abs(xx - cxp) / (3 + 4 * (0.5 - t_)), 0, 1) * (yy < cy) * (yy > 4)
+            dd = np.hypot((xx - cxp) / r, (yy - cy) / (r * (1.25 if t_ > 0.45 else 1.0)))
+            body = np.clip((1 - dd) * 6, 0, 1)
+            rim = np.exp(-((dd - 0.85) / 0.08) ** 2) * (dd < 1.05)
+            hi = np.exp(-(((xx - cxp + r * 0.35) / 2.2) ** 2 + ((yy - cy + r * 0.4) / 2.6) ** 2))
+            fade = 1.0 if t_ < 0.75 else (1 - (t_ - 0.75) / 0.25)
+            a = np.clip(np.maximum(body * 0.45 + rim * 0.9 + hi, neck * 0.6), 0, 1) * fade
+            fr.append(np.dstack([a * 120, a * 255, a * 60]))
+        sheet = np.concatenate(fr, 1)
+        DT = g.save(sheet, f'{key}_drip.dds')
+        for i, (ox, oy, ph) in enumerate(W[key]['drips']):
+            X_, Y_ = B['tf'](ox, oy)
+            at = kit(np.array([[X_, Y_ - 2.4, 0.0]]))[0]
+            fx.card(f'{key}_drip{i}', DT, at, 2.6, '0.6,1,0.3,1', 1.4, flip=(8, 1, 5, ph))
     pw.finish(M, key, mats, fx.L, 'WeaponAxe')
     MD = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin'
     shutil.copyfile(MD / 'ref' / f'{key}.nif', MD / 'classweap' / f'{key}.nif')     # (the file the game holds: src/Classes.cpp OurLook)

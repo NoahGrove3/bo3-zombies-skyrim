@@ -298,6 +298,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   picture itself wrapped round in thirds, the wires and plates modelled and painted out of the liquid). His picks: **Put in game, then
   screenshots**; the gravestones and crystal **Fine as is** (in the liquid, from the picture); "I'm playing rocket league right now so
   install then test later".
+- **The sickle from his picture, built (Dec 9):** tools/outlineweapon.py 'sickle' now cuts the model on his ElevenLabs picture
+  (upscaled 4x, turned handle-down, 52 units long, grip at the origin): its own colours at 4K, the engravings raised from the picture's
+  light, the three skulls raised as domes, the hanging drops in the outline; five drip points where a green drop swells, lets go and
+  falls (an 8-frame card); Base glows green as pictured (its glow map), Tier I adds the enchantment glow shell, Tier II the mist,
+  Legendary the pulse (unchanged). The old Dec 8 picture's settings stay as 'sickle_dec8'. Installed with the flasks for his test.
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
