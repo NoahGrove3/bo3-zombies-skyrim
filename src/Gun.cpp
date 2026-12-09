@@ -2403,7 +2403,7 @@ namespace coa
 				RE::NiPoint3 to = l.at + l.s.dir * step;
 				// the ground or a wall in the way: it breaks there (after the first few centimetres - never on the blade itself)
 				bool broke = false, stopped = false;
-				if (l.gone > 20.0f) {
+				if (l.gone > 20.0f && !l.s.throughWorld) {
 					if (const float wf = Spellcraft::WorldHit(from, to + l.s.dir * 25.0f); wf <= 1.0f) {
 						to = from + (to + l.s.dir * 25.0f - from) * wf;
 						broke = true;

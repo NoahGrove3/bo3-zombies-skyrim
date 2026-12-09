@@ -44,6 +44,7 @@ void AcidSlashLook(Gun::SlashSpec& sl)
 	sl.speed = 1500.0f;         // (about 29 m a second: 10 m in a third of a second - fast, and still seen the whole way)
 	sl.range = 700.0f;          // (10 m - its light dies over the last quarter)
 	sl.bolt = true;
+	sl.throughWorld = true;   // (Dec 9, filmed: it "shattered on the world" 30 units out on the meadow's rises - a cut of acid passes them)
 }
 // (Noah, Dec 7: the sickle's Special - "next 5 hits melt") one of the dead melted: it falls where it stands and runs into a pool of
 // green acid, hissing and smoking as the acid eats it (Dec 8: "Sizzle on the zombie" - the Melt's thicker sizzle, no splash)
