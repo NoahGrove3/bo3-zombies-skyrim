@@ -2443,7 +2443,7 @@ namespace coa
 				if (!l.s.trail.empty() && !broke) {
 					while (l.trailNext <= l.gone) {
 						const float back = l.gone - l.trailNext;
-						if (fade > 0.15f) Grow(l.s.trail, l.at - l.s.dir * back, p->GetAngleZ(), l.s.trailScale * fade, l.s.trailScale * fade * 1.5f, 0.35f, 0.45f, 0.05f);
+						if (fade > 0.15f) GrowEx(l.s.trail, l.at - l.s.dir * back, p->GetAngleZ(), l.s.trailScale * fade, l.s.trailScale * fade * 1.5f, 0.35f, 0.45f, 0.05f, false);
 						l.trailNext += l.s.trailEvery;
 					}
 				}

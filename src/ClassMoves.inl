@@ -198,6 +198,9 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		AcidSlashLook(sl);
 		sl.from = Gun::SwingFrom();
 		sl.dir = Gun::SwingDir();
+		// (Dec 8, filmed: aimed with the view looking up, it flew off into the sky) a cut along the ground: kept near level
+		sl.dir.z = std::clamp(sl.dir.z, -0.3f, 0.12f);
+		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
 		sl.roll = Gun::SwingRoll(sl.dir);   // (the blade's own angle: set again as it leaves the blade - src/Gun.cpp TickSlashes)
 		sl.scale = 1.0f + 0.1f * static_cast<float>(t - 2);
 		sl.share = 0.25f * pw;      // (a quarter of a zombie's health to each it cuts)

@@ -23,10 +23,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'acidslash'
 LINE, FLOW, GLINT = 'Effects\\fxglowspotlinear.dds', 'Effects\\enchflameproject01.dds', 'Effects\\fxglowysparksmoving.dds'
-HOT, ACID, DEEP = '0.78,1,0.55', '0.3,1,0.22', '0.16,0.75,0.12'
+HOT, ACID, DEEP = '0.5,1,0.3', '0.16,1,0.1', '0.1,0.7,0.06'   # (seen in game against the sky: the paler greens read white)
 
 
-def arc_band(L, name, tex, col, scale, *, R, half, w_out, w_in, uv, alpha_in=1.0, uscroll=None, flip=None, segs=64, rows=5):
+def arc_band(L, name, tex, col, scale, *, R, half, w_out, w_in, uv, alpha_in=1.0, uscroll=None, flip=None, segs=64, rows=5, stand=False):
     """a band along a hooked curve: from w_out ahead of the curve to w_in behind it (both thinning to nothing at the tips, the
     trailing tip drawn out longer - a sickle's hook, not a moon). uv(s, r) -> texture coordinates (s along 0..1, r across 0..1)"""
     head = f'shape {name} tex={tex} color={col},1 scale={scale} blend=add single=0 falloff=0'
@@ -44,10 +44,14 @@ def arc_band(L, name, tex, col, scale, *, R, half, w_out, w_in, uv, alpha_in=1.0
         for j in range(rows + 1):
             t = j / rows
             off = w_out * taper * (1 - t) - w_in * taper * t
-            x, y = cx + nx * off, cy + ny * off
+            if stand:   # (a ribbon standing up off the curve, across the swing's plane: the cut's thickness, seen from behind)
+                x, y, z = cx, cy, off
+                al = math.sin(math.pi * t) ** 1.5
+            else:
+                x, y, z = cx + nx * off, cy + ny * off, 0.0
+                al = (1 - t) + t * alpha_in
             u, v = uv(s, t)
-            al = (1 - t) + t * alpha_in
-            L.append(f'v {x:.3f} {y:.3f} 0 {u:.4f} {v:.4f} 1 1 1 {al:.3f}')
+            L.append(f'v {x:.3f} {y:.3f} {z:.3f} {u:.4f} {v:.4f} 1 1 1 {al:.3f}')
     for i in range(segs):
         for j in range(rows):
             a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
@@ -58,10 +62,15 @@ def cut(name, heavy):
     L = [f'out {MESH / (name + ".nif")}']
     R, half = 96.0, 58.0          # (about 2.6 m across its ends)
     # the edge: the spot texture sampled across its middle row - bright on the line, nothing either side
-    arc_band(L, 'edge', LINE, HOT, 3.0 if heavy else 2.6, R=R, half=half, w_out=1.6, w_in=1.6, uv=lambda s, t: (t, 0.5), rows=2)
+    arc_band(L, 'edge', LINE, HOT, 4.2 if heavy else 3.6, R=R, half=half, w_out=1.6, w_in=1.6, uv=lambda s, t: (t, 0.5), rows=2)
     # the body: the acid streaming back along the curve, dying away behind the edge
-    arc_band(L, 'body', FLOW, ACID, 1.35 if heavy else 0.95, R=R, half=half, w_out=0.5, w_in=24.0 if heavy else 13.0,
+    arc_band(L, 'body', FLOW, ACID, 2.2 if heavy else 1.6, R=R, half=half, w_out=0.5, w_in=24.0 if heavy else 13.0,
              uv=lambda s, t: (s * 2.0, 0.15 + t * 0.7), alpha_in=0.0, uscroll=-0.9)
+    # its thickness across the swing's plane: the acid standing up off the edge, thinning to nothing above and below (so the cut
+    # reads from behind, not only from above)
+    arc_band(L, 'core', FLOW, ACID, 2.6 if heavy else 2.0, R=R, half=half, w_out=12.0 if heavy else 8.0, w_in=12.0 if heavy else 8.0,
+             uv=lambda s, t: (s * 2.0, 0.2 + t * 0.6), uscroll=-1.1, stand=True, rows=6)
+    arc_band(L, 'line', LINE, HOT, 3.6 if heavy else 3.0, R=R, half=half, w_out=2.6, w_in=2.6, uv=lambda s, t: (t, 0.5), stand=True, rows=2)
     # the sparks: fine glints peeling off its trailing side
     arc_band(L, 'glints', GLINT, HOT, 1.6 if heavy else 1.1, R=R - 6, half=half + 2, w_out=0.0, w_in=34.0 if heavy else 22.0,
              uv=lambda s, t: (s * 6.0, t * 1.5), alpha_in=0.0, uscroll=-1.4)
