@@ -277,6 +277,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   From its turntable: "Change first" - the swirl **Near side only**, Legendary **Keep each colour** (as bright, never white), and "The
   cork elemental effect is doubled make it only 1 and make the neck part of the flask all have the metal coil instead of the cloth"
   (one wisp off the cork, Dragonfire's its burning wick; every neck wire-coiled - iron, the Aetherium's brass).
+  Approved from the 3b turntable ("Approve, put in game"), then: "I have 40,000 more credits to use on 11 Labs ... Write me a [prompt] to
+  use for our Flask designs, all 6 of them. I want to see what 11 Labs comes up with, and if you could use that for the model." His
+  picks: **I'll run them myself** (he runs the six prompts and sends the pictures he likes), **Wait for pictures** (the approved bottles
+  are held from install until he has seen them), and for the other classes' weapons **Yes, when we get there** (ElevenLabs concept
+  pictures as references, per class; he picks, I build from it). ElevenLabs makes pictures, not 3D models: a picture is a reference.
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
