@@ -303,6 +303,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   light, the three skulls raised as domes, the hanging drops in the outline; five drip points where a green drop swells, lets go and
   falls (an 8-frame card); Base glows green as pictured (its glow map), Tier I adds the enchantment glow shell, Tier II the mist,
   Legendary the pulse (unchanged). The old Dec 8 picture's settings stay as 'sickle_dec8'. Installed with the flasks for his test.
+- **After Rocket League (Dec 9, 17:33):** "in the Flask Tier 3 animations ... the particle effect on the bottle needs to be much more
+  higher quality. They just look like blurred circles that shimmer and are flat. They need to be 3D real particle effects coming from the
+  bottle." His picks: **Film 2-3 and pick** (look 0: Skyrim's cloak hand effects, look 1: the bolt/storm hand effects - fxmap
+  fl_<flask>a<look>_aura, dev `flaskaura 0|1`), **Off the whole bottle**; the flat spark cards are gone. The sickle: "it looks too rough.
+  I need it to look smoother, and the handle looks broken and really sharp and pointy" - his picks **Smooth shape, detail in texture**
+  (outline smoothed, engravings and skulls in the normal map only) and **Round grip** (the handle turned on a lathe, the picture's wrap
+  and pommel laid round it).
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class

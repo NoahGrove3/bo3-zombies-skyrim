@@ -536,6 +536,7 @@ namespace coa
 		void               DevSpecialReady();   // (dev: specialready) every class weapon's Special one kill from charged
 		void               DevAcidSlash(int a_look);   // (dev: acidslash <0|1>) the sickle's acid slash candidate: the thin hooked cut, the heavy one
 		void DevFlaskLook(int a_el, int a_look);   // dev: flasklook <slot 0-5> <look>
+		void DevFlaskAura(int a_look);   // dev: flaskaura <look> - the Legendary bottle's particles (each candidate for his pick)
 		void DevFlaskHold(float a_x, float a_y, float a_z, float a_rx, float a_ry, float a_rz, float a_s);   // dev: flaskhold
 		bool               FlaskSwingBlocked(bool a_left);  // a flask in that hand whose next throw isn't ready (its swing held back)
 		RE::TESObjectWEAP* AlchemistKnife();
@@ -934,6 +935,7 @@ namespace coa
 		void                  Ring(const char* a_colour, const RE::NiPoint3& a_at, float a_r0, float a_r1, float a_life);
 		void                  GrowEx(const std::string& a_model, const RE::NiPoint3& a_at, float a_yaw, float a_s0, float a_s1, float a_grow, float a_life, float a_fadeFrom, bool a_ground);   // a model grown from one size to another and faded (a_ground: set on the ground beneath)  // a shockwave ring growing across the ground (ring_<colour>.nif)
 		void                  GrowTurned(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_life, float a_light);   // a model held at a full turn, faded out over its life
+		RE::NiPointer<RE::NiAVObject> FxClone(const std::string& a_model);   // one of our effect models (by the effects map: Skyrim's own) as a live copy to hang on a node - tinted, sized, its animation started
 		void                  Orbit(const std::string& a_model, const RE::NiPoint3& a_c, int a_n, float a_r, float a_h, float a_period, float a_life, float a_scale);   // models circling a point
 		RE::NiPoint3          OrbitAt(const RE::NiPoint3& a_c, float a_r, float a_h, float a_period, int a_i, int a_n, float a_t);   // where one of them is a_t seconds in
 		void                  Knock(RE::Actor* a_a, float a_mag);  // a stagger

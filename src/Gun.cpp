@@ -3494,6 +3494,19 @@ namespace coa
 			const float an = 6.2832f * (a_t / std::max(0.1f, a_period) + static_cast<float>(a_i) / static_cast<float>(std::max(1, a_n)));
 			return a_c + RE::NiPoint3{ a_r * std::cos(an), a_r * std::sin(an), a_h + 8.0f * std::sin(a_t * 3.0f + a_i) };
 		}
+		RE::NiPointer<RE::NiAVObject> FxClone(const std::string& a_model)
+		{
+			const auto parts = FxParts(a_model);
+			if (parts.empty() || parts.front().none) return {};
+			const auto& fp = parts.front();
+			auto o = Spellcraft::LoadPath(fp.model);
+			if (!o) return {};
+			TintTree(o.get(), fp);
+			o->local = RE::NiTransform{};
+			o->local.rotate = fp.rot, o->local.scale = fp.scale, o->local.translate = { 0, 0, fp.dz };
+			RE::NiTimeController::StartAnimations(o.get());
+			return o;
+		}
 		void Orbit(const std::string& a_model, const RE::NiPoint3& a_c, int a_n, float a_r, float a_h, float a_period, float a_life, float a_scale)
 		{
 			if (g_orbits.size() > 6) return;

@@ -24,6 +24,7 @@ W = {
      'sickle': dict(length=52.0, foot=-11.5, skulls=[], body=1.45, blade=0.8, metal=None, glass=None, black=True, rot=-1,
                     src='build/flaskref/up/sickle.png', src_crop=(0, 20), src_scale=2.0,
                     domes=[(663, 205, 34, 2.2), (622, 243, 21, 1.5), (712, 238, 21, 1.5)], relief=0.32,
+                    smooth=3.0, sdf_blur=2.5, geo_relief=0.0, grip=(785, 1262),   # (Dec 9: "too rough", "the handle looks broken and really sharp and pointy" - his picks "Smooth shape, detail in texture", "Round grip")
                     drips=[(414, 203, 0.0), (300, 252, 0.35), (160, 300, 0.7), (88, 440, 0.15), (46, 622, 0.55)]),
      'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
@@ -68,11 +69,20 @@ def build(key, picture, out):
     else: mask = (cv2.GaussianBlur(big.min(2), (0, 0), 1.2) < 205).astype(np.uint8)
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
-    sdf = cv2.distanceTransform(mask, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
-    sdf = cv2.GaussianBlur(sdf, (0, 0), 1.0)
+    if w.get('smooth'):   # (Noah, Dec 9: "it looks too rough. I need it to look smoother") the outline itself smoothed: no teeth or spikes
+        mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), w['smooth']) > 0.5).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
     ys, xs = np.where(mask); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
     k = w['length'] / (y1 - y0)                                     # units per worked pixel
     cx = np.median(xs[ys > y0 + 0.7 * (y1 - y0)])                    # the handle's axis
+    full = mask.copy()
+    gcut = None
+    if w.get('grip'):   # (his pick "Round grip": the handle turned round on a lathe below; the flat cut-out stops at the ferrule)
+        gcut = int(round((w['grip'][0] - w['src_crop'][0]) * w['src_scale']))
+        mask[gcut:, :] = 0
+        n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
+    sdf = cv2.distanceTransform(mask, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
+    sdf = cv2.GaussianBlur(sdf, (0, 0), w.get('sdf_blur', 1.0))
     # the blade: where the picture is green glass
     r, g, b = big[..., 0], big[..., 1], big[..., 2]
     green = ((g > r * 1.35) & (g > b * 1.2) & (g > 55) & (mask > 0)).astype(np.uint8)
@@ -87,7 +97,8 @@ def build(key, picture, out):
     lum = cv2.GaussianBlur(big.max(2), (0, 0), 1.6)
     hp = (cv2.GaussianBlur(lum, (0, 0), 2.0) - cv2.GaussianBlur(lum, (0, 0), 11)) / 22.0
     relief = np.clip(hp, -1, 1) * w.get('relief', 0.20) * np.clip((d - 0.25) / 0.8, 0, 1) * (1 - 0.75 * wb)
-    Z = zc * (1 - wb) + zb * wb + relief
+    geo = w.get('geo_relief', 1.0)    # (his pick "Smooth shape, detail in texture": the designs in the normal map only, the shape smooth)
+    Z = zc * (1 - wb) + zb * wb + relief * geo
     if w.get('domes'):   # (the skulls raised: a dome under each, in the picture's own skull)
         H_, W_ = mask.shape
         gy_, gx_ = np.mgrid[0:H_, 0:W_].astype(np.float32)
@@ -97,7 +108,8 @@ def build(key, picture, out):
             if w['rot'] == -1: px_, py_ = (big.shape[1] - 1) - qy * sc_, qx * sc_       # (turned a quarter clockwise)
             else: px_, py_ = qy * sc_, (big.shape[0] - 1) - qx * sc_
             rr = np.hypot(gx_ - px_, gy_ - py_) / (sr * sc_)
-            Z = Z + sh * np.sqrt(np.clip(1 - rr ** 2, 0, 1)) * (mask > 0)
+            dome = sh * np.sqrt(np.clip(1 - rr ** 2, 0, 1)) * (mask > 0)
+            Z = Z + dome * geo; relief = relief + dome * 0.12 * (1 - geo)
     # the mesh: a grid over the shape, its rim pulled exactly onto the outline
     H, Wd = mask.shape
     gy, gx = np.mgrid[max(0, y0 - 2 * STEP):min(H, y1 + 2 * STEP):STEP, max(0, x0 - 2 * STEP):min(Wd, x1 + 2 * STEP):STEP]
@@ -167,14 +179,46 @@ def build(key, picture, out):
         ux = (sx * UP - cx) * k; uy = (y1 - sy * UP) * k + w['foot']; sc = sw * UP * k / 12.4
         zf = float(cv2.remap(Z.astype(np.float32), np.float32([[sx * UP]]), np.float32([[sy * UP]]), cv2.INTER_LINEAR)[0, 0])
         P += kitbash.skull((ux, uy + 0.1 * sc * 12, zf - 0.075 * sc * 9), sc, (0.12, 0.15, 0.135))
-    np.savez(out, n=len(P), **{f'{kk}{i}': np.array(p[kk]) for i, p in enumerate(P) for kk in ('V', 'N', 'UV', 'F')},
-             **{f'tex{i}': np.array(p['tex'][:2]) for i, p in enumerate(P)}, **{f'tint{i}': np.array(p.get('tint', (1, 1, 1))) for i, p in enumerate(P)},
-             **{f'glow{i}': np.array(p.get('glow', 0.0)) for i, p in enumerate(P)})
-    print(key, len(V), 'vertices', len(F), 'triangles', np.round(V.min(0), 1), np.round(V.max(0), 1), 'texture', col.shape)
     wbv = rm1(wb, fx, fy); dv = np.maximum(rm1(sdf, fx, fy), 0) * k
     # (in game the rim sparkled in white teeth: the body's whole rounded height was in the normal map too, a cliff at the outline)
     # the map carries only the fine designs; the body's shape is in its mesh
     hcrop = (relief * (mask > 0))[y0 - pad:y1 + pad, x0 - pad:x1 + pad]
+    if gcut is not None:   # the round grip: its outline read row by row off the picture's handle, smoothed round, turned on a lathe
+        import flasks as fl_
+        rows = np.arange(gcut - 6, y1 + 1)
+        cen, rad = [], []
+        for wy in rows:
+            c_ = np.nonzero(full[wy])[0]
+            if len(c_) < 3: cen.append(np.nan); rad.append(0.0); continue
+            cen.append((c_[0] + c_[-1]) / 2); rad.append((c_[-1] - c_[0]) / 2)
+        cen = np.array(cen, float); rad = np.array(rad, float)
+        ok = ~np.isnan(cen); cen[~ok] = np.interp(np.nonzero(~ok)[0], np.nonzero(ok)[0], cen[ok])
+        from scipy.ndimage import median_filter, gaussian_filter1d; rad = gaussian_filter1d(median_filter(rad, 9), 4.0)
+        cax = float(np.median(cen))
+        Yv = (y1 - rows) * k + w['foot']
+        pick = list(range(len(rows) - 1, -1, -3)) + ([0] if (len(rows) - 1) % 3 else [])   # (every third row: a vertex ring 0.1 units apart)
+        prof = [(Yv[-1], 0.0)] + [(Yv[i], max(rad[i], 2.0) * k) for i in pick] + [(Yv[0] + 0.01, 0.0)]
+        Vg, Ng, UVg, Fg = fl_.lathe(prof, 72)
+        Vg = Vg + [(cax - cx) * k, 0, 0]
+        UVg = np.stack([UVg[:, 0], (Yv[0] - Vg[:, 1]) / (Yv[0] - Yv[-1])], 1)
+        # its texture: the picture's handle laid round it (each row its own width: the front as pictured, the back its mirror)
+        TWg, THg = 1024, 2048
+        th = np.linspace(0, 2 * np.pi, TWg, endpoint=False)
+        ri = np.interp(np.linspace(0, len(rows) - 1, THg), np.arange(len(rows)), rad)
+        ci = np.interp(np.linspace(0, len(rows) - 1, THg), np.arange(len(rows)), np.full(len(rows), cax))
+        wyi = np.linspace(rows[0], rows[-1], THg)
+        mx = (ci[:, None] + ri[:, None] * np.cos(th)[None, :]).astype(np.float32); my = np.repeat(wyi[:, None], TWg, 1).astype(np.float32)
+        gtex = cv2.remap(np.clip(big, 0, 255).astype(np.float32), mx, my, cv2.INTER_LINEAR)
+        gtex = np.clip(gtex, 0, 255).astype(np.uint8)
+        gpath = OUT / f'{key}_grip_d.png'; cv2.imwrite(str(gpath), gtex[..., ::-1])
+        lg = cv2.GaussianBlur(gtex.max(2).astype(np.float32), (0, 0), 1.4)
+        ghp = (cv2.GaussianBlur(lg, (0, 0), 1.5) - cv2.GaussianBlur(lg, (0, 0), 9)) / 22.0
+        P.append(dict(V=Vg, N=Ng, UV=UVg, F=np.asarray(Fg), tex=np.array([str(gpath), '']), tint=(1.0, 1.0, 1.0), glow=0.0, name='Grip',
+                      gtex=gtex, gheight=np.clip(ghp, -1, 1) * 0.3))
+    np.savez(out, n=len(P), **{f'{kk}{i}': np.array(p[kk]) for i, p in enumerate(P) for kk in ('V', 'N', 'UV', 'F')},
+             **{f'tex{i}': np.array(p['tex'][:2]) for i, p in enumerate(P)}, **{f'tint{i}': np.array(p.get('tint', (1, 1, 1))) for i, p in enumerate(P)},
+             **{f'glow{i}': np.array(p.get('glow', 0.0)) for i, p in enumerate(P)})
+    print(key, len(V), 'vertices', len(F), 'triangles', np.round(V.min(0), 1), np.round(V.max(0), 1), 'texture', col.shape)
     def tf(ox, oy):   # (a point of the original picture to the model: X across, Y up, as the mesh)
         if w.get('src'):
             qx, qy = (ox - w['src_crop'][0]) * w['src_scale'], (oy - w['src_crop'][1]) * w['src_scale']
@@ -208,7 +252,10 @@ def game(key, picture):
         M.add(name, mat, kit(body['V'][ids]), kit(body['N'][ids]), body['UV'][ids], re[F])
     front = np.arange(len(body['F'])) < nf
     group(f'{key}_front', 'm0', front & ~isb); group(f'{key}_back', 'm2', ~front & ~isb); group(f'{key}_blade', 'm3', isb)
-    for i, sk in enumerate(B['P'][1:]): M.add(f'{key}_skull{i}', 'm1', kit(sk['V']), kit(sk['N']), sk['UV'], sk['F'])
+    grip = None
+    for i, sk in enumerate(B['P'][1:]):
+        if sk.get('name') == 'Grip': grip = sk; M.add(f'{key}_grip', 'm4', kit(sk['V']), kit(sk['N']), sk['UV'], sk['F']); continue
+        M.add(f'{key}_skull{i}', 'm1', kit(sk['V']), kit(sk['N']), sk['UV'], sk['F'])
     TH, TW = 2048, 1024
     rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
     col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height']); gr = rs(B['grain'])
@@ -226,7 +273,11 @@ def game(key, picture):
     SD = g.save(sk * [0.16, 0.20, 0.18], f'{key}_1_d.dds'); SN = g.save(skn, f'{key}_1_n.dds', True)
     mats['m1'] = f'diffuse={SD} normal={SN} spec=0.8 gloss=60 alpha=0 doublesided=0'
     mats['m2'] = mats['m0']; mats['m3'] = mats['m0']
-    for m in ('m0', 'm1', 'm2', 'm3'): pw.ROUGH.pop(m, None)
+    if grip is not None:   # (the round grip: the picture's handle laid round it; matte - "the handle ... shouldnt be shiny")
+        gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
+        GD = g.save(gt, f'{key}_grip_d.dds'); GN = g.save(np.dstack([gn, np.full(gt.shape[:2], 40.0)]), f'{key}_grip_n.dds', True)
+        mats['m4'] = f'diffuse={GD} normal={GN} spec=0.5 gloss=30 alpha=0 doublesided=0'
+    for m in ('m0', 'm1', 'm2', 'm3', 'm4'): pw.ROUGH.pop(m, None)
     # (Dec 8, in game: Skyrim's effect shaders laid by the game reached the whole body - "attach to" places only their particles; the
     # membrane covers the actor) the tier layers are the blade's own triangles again, a hair above them, in Skyrim's own effect
     # textures: the enchantment glow (EnchGreenFXShader's own fill, Effects\EnchFlameProject01.dds) and the poison mist

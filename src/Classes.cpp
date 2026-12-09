@@ -5498,6 +5498,15 @@ namespace coa::Classes
 	}
 	namespace
 	{
+		// (Noah, Dec 9: "the particle effect on the bottle needs to be much more higher quality. They just look like blurred circles that
+		// shimmer and are flat. They need to be 3D real particle effects coming from the bottle" - his picks "Film 2-3 and pick", "Off the
+		// whole bottle") the Legendary bottle in your hand wears one of Skyrim's own particle systems, in its element (the effects map:
+		// fl_<flask>a<look>_aura) - each candidate filmed for his pick (dev: flaskaura <look>)
+		int g_auraLook = 0;
+	}
+	void DevFlaskAura(int a_look) { g_auraLook = std::clamp(a_look, 0, 1); logger::info("dev: flask aura look {}", g_auraLook); }
+	namespace
+	{
 		// (dev: flaskhold x y z rx ry rz scale) the held bottle moved in the hand, to find where the palm cups it
 		bool         g_holdSet = false;
 		RE::NiPoint3 g_holdAt{}, g_holdRot{};
@@ -5527,6 +5536,20 @@ namespace coa::Classes
 						if (auto* nd = o->AsNode()) for (auto& c : nd->GetChildren()) walk(c.get());
 					};
 					walk(n);
+					// the Legendary particles: Skyrim's own, hung on the bottle (and taken off below Legendary, or for another look)
+					if (auto* nn = n->AsNode()) {
+						const std::string want = t >= 3 ? fmt::format("CurseOfAlduin\\fx\\fl_{}a{}_aura.nif", kFlaskKey[el], g_auraLook) : std::string{};
+						RE::NiAVObject* have = nullptr;
+						for (auto& c : nn->GetChildren()) if (c && std::string_view(c->name.c_str() ? c->name.c_str() : "").starts_with("FlaskAura")) have = c.get();
+						const std::string haveName = have ? have->name.c_str() : "";
+						if (have && haveName != "FlaskAura " + want) nn->DetachChild2(have), have = nullptr;
+						if (!have && !want.empty()) {
+							if (auto o = Gun::FxClone(want)) {
+								o->name = ("FlaskAura " + want).c_str();
+								nn->AttachChild(o.get(), true);
+							}
+						}
+					}
 					if (g_holdSet) {
 						n->local.translate = g_holdAt;
 						n->local.rotate.SetEulerAnglesXYZ(g_holdRot.x * 0.017453f, g_holdRot.y * 0.017453f, g_holdRot.z * 0.017453f);

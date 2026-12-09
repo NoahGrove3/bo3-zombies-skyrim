@@ -321,17 +321,11 @@ def build(key):
     Lg = dict(L, V=L['V'] + L['N'] * 0.6)
     for t, k in enumerate(GLOW):
         b.fxmesh(f'o{t}_glow', -t if t else -10, tex, '1,1,1,1', 1.8 * k, Lg['V'], Lg['UV'], Lg['F'], extra=' single=1', N=Lg['N'])
-    # the cork's effect (one), from Tier II; a few fine sparks at Legendary
+    # the cork's effect (one), from Tier II
     if WISP[key]:
         w, tint = WISP[key]
         b.card('t2_wisp', 2, f'CurseOfAlduin\\fx\\alch_{w}.dds', tint, 1.6, (0, base - S['cork'][0][0] + 40, 0), 40, flip='16x8 fps=60 phase=0.00')
-    rr = np.random.default_rng(len(key)); Rb = max(r for _, r in S['glass'])
-    yb = S['base'] - (S['glass'][-1][0] + S['level']) / 2
-    for i in range(5):
-        a = rr.uniform(0, 2 * np.pi)
-        b.card(f't3_spark{i}', 3, 'Effects\\fxglowysparksmoving.dds', (WISP[key] or ('', '1,0.7,0.4'))[1], 2.0,
-               (math.cos(a) * Rb * 1.1, yb + rr.uniform(-0.5, 0.5) * Rb, math.sin(a) * Rb * 1.1), Rb * 0.12,
-               flip=f'4x4 fps={int(rr.integers(10, 18))} phase={rr.uniform(0, 1):.2f}')
+    # (Dec 9: the flat spark cards gone - "3D real particle effects coming from the bottle": Skyrim's own, hung on it by the game)
     b.fit(24.0)
     return b
 
