@@ -262,6 +262,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   angle without it looking distorted, and make the particle effects and visual effects of the flasks hyper realistic, no blurry lights
   or anything." So: every bottle texture 4K and our own (even-scaled UVs with no seam stretching), and their tier effects crisp
   particles and sharp patterns - no soft glow blobs.
+- **The flask bottles, round 2 (Dec 9):** "Change first": shapes, colours/materials, inside effects, tier layers - and "Make our own
+  custom flasks". His picks: **I design, you pick** (2-3 original designs per flask, modelled from scratch, he picks from turntables);
+  style **Mix of both** (Skyrim materials with BO3-style bold shapes and glowing cores). The round-2 bottles (Skyrim potion shapes) are
+  not approved; nothing goes in game until he picks.
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
