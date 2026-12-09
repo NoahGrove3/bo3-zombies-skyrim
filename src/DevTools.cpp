@@ -270,6 +270,22 @@ namespace coa
 				return;
 			}
 			if (cmd == "specialready") { Classes::DevSpecialReady(); return; }
+			if (cmd == "clearbodies") {   // clearbodies: (filming, Dec 9) the dead lying near you taken away, so the next clip starts clean
+				int n = 0;
+				if (auto* pl = RE::ProcessLists::GetSingleton()) {
+					for (auto* list : { &pl->highActorHandles, &pl->middleHighActorHandles, &pl->lowActorHandles }) {
+						for (auto& h : *list) {
+							auto ap = h.get();
+							auto* a = ap.get();
+							if (!a || a->IsPlayerRef() || !a->IsDead() || a->IsDisabled()) continue;
+							a->Disable();
+							++n;
+						}
+					}
+				}
+				logger::info("dev: clearbodies - {} taken away", n);
+				return;
+			}
 			if (cmd == "acidslash") { int n = 0; in >> n; Classes::DevAcidSlash(n); return; }
 			if (cmd == "wfdiag") { Gun::DevWfDiag(); return; }
 			if (cmd == "pov") {   // pov <1|3>: first or third person now (filming: the free camera shows your body only from third person)
