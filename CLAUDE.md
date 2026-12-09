@@ -37,8 +37,8 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
 ## 2. Previews: the workshop's Spells & Abilities tab
 
 - Film every effect in the game. A preview counts only as footage from the game.
-- **Two views for each one:** one close up, where the effect fills the frame (the weapon's
-  blade or the spell's hand), and one far away, showing the whole move, the target and
+- **Two views for each one:** one close up in first person (Dec 9, his pick), where the effect fills the frame (the weapon's
+  blade or the spell's hand), and one far away in third person, showing the whole move, the target and
   the result.
 - The setting: a flat open area in daylight, grass hidden, and one zombie in front of you.
   Nothing blocks the view. The camera is third person (close behind the shoulder for the
@@ -210,6 +210,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **Sickle tier looks final (Dec 9):** after the pictures of each tier: "Good work finalize the sickle weapon effect for the tiers and
   start on the moveset and abilites now send me clips of them for me to approve". The tier looks (blade shells: glow, + mist, + pulse)
   are kept as they are.
+- **Hooking Slash kept; filming views (Dec 9):** "Great work the hooking slash looks good now time to work on the rest of the moves for
+  the alchemist sickle. Can you make the close up version in first person and the far shot in 3rd person?" So from here every move's
+  close clip is filmed in first person and its far clip in third person.
 - **The flasks, all new (Dec 8):** "Since the sickle is acid/posion I want to replace the poison flask and the void flask", then "I
   want new ideas for all of the flasks not just those 2". His six (Black Soul Gem dropped): **Dragonfire Flask** (a pool of
   dragon's-breath flame rolling across the ground a few seconds), **Stormcaller Flask** (a storm cloud dropping real lightning bolts

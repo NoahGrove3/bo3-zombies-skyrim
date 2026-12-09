@@ -41,7 +41,7 @@ void AcidSlashLook(Gun::SlashSpec& sl)
 	sl.model = AcidSlashModel();
 	sl.trail = "CurseOfAlduin\\fx\\acid_slash_trail.nif";
 	sl.trailEvery = 28.0f;
-	sl.speed = 2300.0f;         // (about 31 m a second: 10 m in a third of a second)
+	sl.speed = 1500.0f;         // (about 29 m a second: 10 m in a third of a second - fast, and still seen the whole way)
 	sl.range = 700.0f;          // (10 m - its light dies over the last quarter)
 	sl.bolt = true;
 }
@@ -198,9 +198,12 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		AcidSlashLook(sl);
 		sl.from = Gun::SwingFrom();
 		sl.dir = Gun::SwingDir();
-		// (Dec 8, filmed: aimed with the view looking up, it flew off into the sky) a cut along the ground: kept near level
-		sl.dir.z = std::clamp(sl.dir.z, -0.3f, 0.12f);
+		// (Dec 8-9, filmed: aimed with the view looking up it flew off into the sky; aimed a little down it struck the ground a metre
+		// out and was gone in a flash) a cut flying level at the height of the dead's chests, never into the ground
+		sl.dir.z = 0.0f;
 		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
+		sl.from.z = std::max(sl.from.z, me.z + 80.0f);
+		sl.keepFrom = true;
 		sl.roll = Gun::SwingRoll(sl.dir);   // (the blade's own angle: set again as it leaves the blade - src/Gun.cpp TickSlashes)
 		sl.scale = 1.5f + 0.15f * static_cast<float>(t - 2);   // (Dec 9, filmed: at 1.0 it read too faintly from behind)
 		sl.share = 0.25f * pw;      // (a quarter of a zombie's health to each it cuts)
