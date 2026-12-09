@@ -121,6 +121,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   `D:\un_tmp\clips`.
 - Dev commands: `filmspot`, `filmcam <dist> <side> <up> <ahead> [lookUp]`, `pov 1|3`,
   `rec`, `spawn`, `face`, `kit <class> <tier>`, `equip`, `hold`, `wondergive`.
+- `clearbodies` (Dec 9) takes the dead away between clips; `PULLD=350 filmmove.sh ...` sets the zombie farther off (projectiles).
+  Three crashes (Dec 8-9) came from ragdoll penetration on zombies pulled close together while being knocked/killed - keep pulled
+  zombies spread apart.
 - Never use `despawn` while filming (it crashed the game on Dec 6). Never use `mainlist`
   to pick from the main menu without checking the list first (it opened the co-op party
   and a Steam invite on Dec 6).
