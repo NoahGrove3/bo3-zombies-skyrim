@@ -304,18 +304,52 @@ def cloud():
     return save(np.dstack([col, a * 245]), 'fl4k_cloud_d.dds', True)
 
 
+def cloth():
+    """coarse linen rag: a plain weave at full resolution (every thread), frayed tones, soot and oil stains"""
+    u, v = np.meshgrid(np.arange(S, dtype=np.float32) / S, np.arange(S, dtype=np.float32) / S)
+    f = 160
+    wu = np.sin(2 * np.pi * u * f); wv = np.sin(2 * np.pi * v * f)
+    weave = 0.5 + 0.25 * wu * np.sign(np.sin(np.pi * v * f)) + 0.25 * wv * np.sign(np.sin(np.pi * u * f))
+    st = multi(661); g = fine(663, 0.7)
+    lum = (0.7 + 0.3 * weave) * (0.85 + 0.25 * g)
+    col = np.dstack([200 * lum, 183 * lum, 148 * lum])
+    stain = np.clip((st - 0.55) * 3, 0, 1)[..., None]
+    col = col * (1 - 0.5 * stain) + np.array([60, 44, 28]) * 0.5 * stain
+    return save(col, 'fl4k_cloth_d.dds', False), save(normal(weave * 1.0 + g * 0.3, 3.5), 'fl4k_cloth_n.dds', False)
+
+
+def liquid():
+    """(Noah, Dec 9: "make them in the actual bottle where the liquid is ... The swirling liquid ... Make the liquid glow") the swirling
+    liquid: _d its body (light-grey flowing bands, tinted per flask in game; alpha a deep translucent fill), _g its glow - thin bright
+    filaments of the swirl, sharp (never a soft blob)"""
+    v = np.arange(S, dtype=np.float32)[:, None] / S + np.zeros((1, S), np.float32)
+    def smooth(seed):
+        a = up(noise(512, 2.4, seed)); return (a - a.min()) / (a.max() - a.min())
+    n1 = smooth(711); n2 = smooth(713)
+    ph = v * 6 + n1 * 2.6 + n2 * 1.1
+    band = 0.5 + 0.5 * np.sin(2 * np.pi * ph)
+    lum = 0.55 + 0.35 * band
+    D = save(np.dstack([lum * 235, lum * 235, lum * 235, np.full((S, S), 205)]), 'fl4k_liquid_d.dds', True)
+    f = np.abs(np.sin(np.pi * (ph * 1.5 + n2 * 0.7)))
+    fil = np.clip(1 - f / 0.3, 0, 1) ** 1.3 + 0.35 * np.clip(1 - np.abs(np.sin(np.pi * (ph * 3.0 + 0.5))) / 0.15, 0, 1)
+    g = np.clip(fil * (0.45 + 0.55 * smooth(719)), 0, 1) * 255
+    G = save(np.dstack([g, g, g]), 'fl4k_liquid_g.dds', False)
+    return D, G
+
+
 def make():
     out = {}
     out['glass_n'] = glass_n()
     for key, tint, al in (('dragonfire', (1.0, 0.7, 0.42), 0.3), ('storm', (0.82, 0.88, 0.95), 0.1), ('draugr', (0.78, 0.9, 1.0), 0.28),
-                          ('aetherium', (0.85, 0.92, 0.95), 0.14), ('gravewell', (0.06, 0.05, 0.08), 0.78), ('thuum', (0.3, 0.31, 0.34), 0.6)):
+                          ('aetherium', (0.85, 0.92, 0.95), 0.14), ('gravewell', (0.06, 0.05, 0.08), 0.78), ('thuum', (0.4, 0.42, 0.46), 0.38)):
         out['glass_' + key] = glass(key, tint, al, 400 + len(key))
     out['cork'] = cork(); out['bone'] = bone(); out['iron'] = iron(); out['knot'] = knot(); out['brass'] = brass(); out['stone'] = stone()
     out['rime'] = rime(); out['crystal'] = crystal(); out['embers'] = embers(); out['runes'] = runes(); out['glints'] = glints()
-    out['arcs'] = arcs(); out['wind'] = wind(); out['void'] = void(); out['cloud'] = cloud()
+    out['cloth'] = cloth(); out['liquid'] = liquid(); out['arcs'] = arcs(); out['wind'] = wind(); out['void'] = void(); out['cloud'] = cloud()
     return out
 
 
 if __name__ == '__main__':
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == 'glass_thuum': print(glass('thuum', (0.4, 0.42, 0.46), 0.38, 400 + 5)); sys.exit()
     print(make() if len(sys.argv) < 2 else {k: globals()[k]() for k in sys.argv[1:]})

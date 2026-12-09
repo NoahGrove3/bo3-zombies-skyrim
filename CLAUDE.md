@@ -266,6 +266,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   custom flasks". His picks: **I design, you pick** (2-3 original designs per flask, modelled from scratch, he picks from turntables);
   style **Mix of both** (Skyrim materials with BO3-style bold shapes and glowing cores). The round-2 bottles (Skyrim potion shapes) are
   not approved; nothing goes in game until he picks.
+- **The flask bottles, round 3 (Dec 9):** the custom designs were rejected ("Honestly I liked our original flask design more"): his picks
+  **The old round flasks** (tools/flasks.py flask_mesh: the round belly, long neck, cork, a rag or wire coil) keeping **New 4K textures,
+  New tier layers, Each flask's own colour**. Then: "For the bottle effects, can you make them in the actual bottle where the liquid is?
+  The swirling liquid? Make the liquid glow. And make the outline of the bottle where the liquid is coming from glow ... Keep the
+  elemental cork at the top of the bottle, and make the flask handle longer. So that players can actually see the bottom of the bottle
+  when it's in hand in first person." His picks: the top **Both** (the cork lit, its wisps rising); **Drop the aura** (Legendary = the
+  brightest liquid and glass glow plus a few fine sparks); **Liquid in all six** (each flask's inside - cloud, crystal, void, mist,
+  runes - floating in its own swirling liquid); the neck **1.25x longer** (tools/flaskvessels.py build_round).
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class

@@ -49,7 +49,7 @@ TEX4 = {'glass_n': T4 + 'glass_n.dds', 'cork': (T4 + 'cork_d.dds', T4 + 'cork_n.
         'stone': (T4 + 'stone_d.dds', T4 + 'stone_n.dds'), 'rime': (T4 + 'rime_d.dds', T4 + 'rime_n.dds'),
         'crystal': (T4 + 'crystal_d.dds', T4 + 'crystal_g.dds', T4 + 'crystal_n.dds'), 'embers': (T4 + 'embers_d.dds', T4 + 'embers_g.dds'),
         'runes': T4 + 'runes_g.dds', 'glints': T4 + 'glints.dds', 'arcs': T4 + 'arcs_g.dds', 'wind': T4 + 'wind_g.dds',
-        'void': (T4 + 'void_d.dds', T4 + 'void_g.dds'), 'cloud': T4 + 'cloud_d.dds'}
+        'void': (T4 + 'void_d.dds', T4 + 'void_g.dds'), 'cloud': T4 + 'cloud_d.dds', 'cloth': (T4 + 'cloth_d.dds', T4 + 'cloth_n.dds'), 'liquid': (T4 + 'liquid_d.dds', T4 + 'liquid_g.dds')}
 TEX4.update({'glass_' + k: T4 + f'glass_{k}_d.dds' for k in ('dragonfire', 'storm', 'draugr', 'aetherium', 'gravewell', 'thuum')})
 KEYS = ['dragonfire', 'storm', 'draugr', 'aetherium', 'gravewell', 'thuum']
 
@@ -310,7 +310,7 @@ class Build:
         return k
 
     # the tier layers every flask shares (their own colours and wisps)
-    def tiers(self, shell, tex, top, scroll=True, glass=None):
+    def tiers(self, shell, tex, top, scroll=True, glass=None, gain=1.0):
         """(Noah, Dec 9: "A new layer each tier", then "Stronger difference" - "Both": bigger layers each step and a hotter, brighter
         colour each tier; then "no blurry lights": every layer a sharp pattern or fine particles) o<N>_ shapes show at that tier only
         (its colour), t<N>_ from that tier on:
@@ -322,9 +322,9 @@ class Build:
         if shell is not None:
             V, N, UV, F = shell['V'], shell['N'], shell['UV'], shell['F']
             sc_ = ' vscroll=9' if scroll else ''
-            self.fxmesh('o1_glow', -1, tex, cols[0] + ',1', 1.6, V + N * 0.08, UV, F, extra=sc_)
-            self.fxmesh('o2_glow', -2, tex, cols[1] + ',1', 2.0, V + N * 0.08, UV, F, extra=sc_)
-            self.fxmesh('o3_glow', -3, tex, cols[2] + ',1', 1.6, V + N * 0.08, UV, F, extra=' pulse=1.4,0.8,1.6' + sc_)
+            self.fxmesh('o1_glow', -1, tex, cols[0] + ',1', 1.6 * gain, V + N * 0.08, UV, F, extra=sc_)
+            self.fxmesh('o2_glow', -2, tex, cols[1] + ',1', 2.0 * gain, V + N * 0.08, UV, F, extra=sc_)
+            self.fxmesh('o3_glow', -3, tex, cols[2] + ',1', 1.6 * gain, V + N * 0.08, UV, F, extra=' pulse=1.4,0.8,1.6' + sc_)
         if glass is not None:   # (the glass catching the light from inside: fine glints and caustic threads, brightest at its edges)
             lo, hi = glass['V'][:, 1].min(), glass['V'][:, 1].max()
             g = wrapuv(dict(glass, V=glass['V'] + glass['N'] * 0.05), (hi - lo) * 0.5)
@@ -466,6 +466,121 @@ def build(key):
     return b
 
 
+# (Noah, Dec 9, after the custom designs: "Honestly I liked our original flask design more" - his picks "The old round flasks", keeping
+# "New 4K textures, New tier layers, Each flask's own colour") the old round flask (tools/flasks.py flask_mesh: the round belly, the long
+# neck, the cork, a rag or a coil of wire round the neck) in our 4K materials, each with its own inside and the tier layers
+ROUND = {   # key: (the old flask it is cut as - its wrap: cloth or wire, fire's wick -, the wrap's material, the tails' material)
+    'dragonfire': ('fire', 'cloth', 'cloth'), 'storm': ('shock', 'iron', None), 'draugr': ('frost', 'iron', None),
+    'aetherium': ('frost', 'brass', None), 'gravewell': ('blood', 'cloth', 'cloth'), 'thuum': ('poison', 'cloth', 'cloth')}
+
+
+LIQ = {   # each flask's liquid: its body tint (alpha-blended, translucent) and the colour its swirl glows (Base, Tier I, II, Legendary)
+    'dragonfire': '0.75,0.22,0.04', 'storm': '0.22,0.28,0.6', 'draugr': '0.35,0.6,0.85',
+    'aetherium': '0.3,0.55,0.75', 'gravewell': '0.18,0.04,0.3', 'thuum': '0.5,0.58,0.68'}
+NECK = 2.0   # (Noah, Dec 9: "make the flask handle longer ... so players can actually see the bottom of the bottle when it's in hand" - his
+             # pick 1.25x: the 7.9 neck drawn out by another 2.0)
+
+
+def build_round(key):
+    """(Dec 9, his picks: the glow "in the actual bottle where the liquid is", the cork lit "Both" - lit, its wisps rising - , "Drop the
+    aura", "Liquid in all six", the neck 1.25x) every flask filled with its own swirling liquid, glowing; the glass glowing where the
+    liquid lies against it; its inside (cloud, crystal, void, mist) floating in the liquid; the tiers:
+      Base       the liquid swirling, softly lit
+      Tier I     the liquid bright; the glass round it glowing; the cork lit
+      Tier II    brighter and hotter; the element's wisps off the cork
+      Legendary  brightest, breathing; a few fine sparks close round the glass"""
+    b = Build(key)
+    col = EL[key][0]; T = TEX4
+    el, wrapm, tailm = ROUND[key]
+    M, anc, top = fl.flask_mesh(el)
+    y0, y1 = 13.0, 16.0                                        # (the plain neck between: drawn out by NECK)
+    def lift(y): return np.where(y <= y0, y, np.where(y >= y1, y + NECK, y0 + (y - y0) * (1 + NECK / (y1 - y0))))
+    G = {}
+    for g, m, V, N, UV, F in M.groups:
+        V = V.copy(); V[:, 1] = lift(V[:, 1]); G.setdefault(g, []).append(dict(V=V, N=N, UV=UV, F=F))
+    def cat(parts):
+        V = []; N = []; UV = []; F = []; n = 0
+        for p in parts: V.append(p['V']); N.append(p['N']); UV.append(p['UV']); F.append(p['F'] + n); n += len(p['V'])
+        return dict(V=np.vstack(V), N=np.vstack(N), UV=np.vstack(UV), F=np.vstack(F))
+    glass = cat(G['Glass']); liq = cat(G['Liquid'])
+    c, R = anc['belly'][1], anc['belly_r']
+    fill = liq['V'][:, 1].max()
+    b.mat('glass', T['glass_' + key], T['glass_n'], spec=2.4, gloss=200, alpha='blend')
+    b.add('glass', 'glass', wrapuv(glass, 2 * np.pi * R / 2))
+    cork = wrapuv(cat(G['Cork']), 2.0)
+    b.mat('cork', *T['cork'], spec=0.2, gloss=12)
+    b.add('cork', 'cork', cork)
+    metal = wrapm in ('iron', 'brass')
+    b.mat('wrap', *T[wrapm], spec=1.4 if metal else 0.3, gloss=70 if metal else 14)
+    if metal:   # (the wire coiled up the drawn-out neck - made here on the long neck, so it stays a round wire, never a stretched band)
+        n = 400; s_ = np.linspace(0, 1, n); turns = 8.5; h = 6.9 + NECK
+        C = np.stack([1.62 * np.cos(2 * np.pi * turns * s_), 13.0 + h * s_, 1.62 * np.sin(2 * np.pi * turns * s_)], 1)
+        V, N, UV, F = fl.tube(C, 0.15, 8, u_len=1.2); b.add('wire0', 'wrap', dict(V=V, N=N, UV=UV * [0.25, 1], F=np.asarray(F)))
+        C = [(1.62 + 1.0 * math.sin(math.pi * k / 30) ** 0.8, 17.0 + 2.2 * k / 30, 0.3 * math.sin(2 * math.pi * k / 30)) for k in range(31)]
+        V, N, UV, F = fl.tube(C, 0.13, 8, u_len=1.2); b.add('wire1', 'wrap', dict(V=V, N=N, UV=UV * [0.25, 1], F=np.asarray(F)))
+    else:
+        w = G['Wrap']; b.add('rag', 'wrap', wrapuv(w[0], 1.5)); b.add('knot', 'wrap', wrapuv(w[1], 0.8))
+        for i, p in enumerate(G.get('Tails', [])): b.add(f'tail{i}', 'wrap', dict(p, UV=p['UV'] * [0.6, 2.2]))
+        for i, p in enumerate(G.get('Wick', [])): b.add(f'wick{i}', 'wrap', dict(p, UV=p['UV'] * [0.5, 1.0]))
+    fz = anc['fizz']; b.neck = (fz[0], fz[1] + NECK, fz[2])
+    cols = [','.join(f'{x:.2f}' for x in cc) for cc in TIERCOL[key]]
+    # the liquid: its translucent swirling body, and its swirl glowing (a little at Base, more each tier)
+    L = wrapuv(liq, 2 * np.pi * R * 0.9 / 2)
+    b.fxmesh('liquid', 0, T['liquid'][0], LIQ[key] + ',1', 1.0, L['V'], L['UV'], L['F'], blend='alpha', extra=' vscroll=10', N=L['N'])
+    Lg = dict(L, V=L['V'] + L['N'] * 0.03)
+    b.fxmesh('liq_glow', 0, T['liquid'][1], cols[0] + ',1', 1.4, Lg['V'], Lg['UV'], Lg['F'], extra=' vscroll=10')
+    for i, (sc, ex) in enumerate(((2.4, ''), (4.0, ''), (5.5, ' pulse=1.4,0.8,1.5'))):
+        b.fxmesh(f'o{i + 1}_glow', -(i + 1), T['liquid'][1], cols[i] + ',1', sc, Lg['V'], Lg['UV'], Lg['F'], extra=' vscroll=10' + ex)
+    # the glass glowing where the liquid lies against it (its light through the glass, strongest at the bottle's outline)
+    gb = sub(glass, glass['V'][glass['F']].mean(1)[:, 1] < fill + 0.3)
+    gb = wrapuv(dict(gb, V=gb['V'] + gb['N'] * 0.04), 2 * np.pi * R / 2)
+    b.fxmesh('glassglow', 0, T['liquid'][1], cols[0] + ',1', 1.0, gb['V'], gb['UV'], gb['F'], extra=' rim=1 vscroll=6', N=gb['N'])
+    for i, (sc, ex) in enumerate(((2.0, ''), (3.2, ''), (4.5, ' pulse=1.4,0.8,1.5'))):
+        b.fxmesh(f'o{i + 1}_rim', -(i + 1), T['liquid'][1], cols[i] + ',1', sc, gb['V'], gb['UV'], gb['F'], extra=' rim=1 vscroll=6' + ex, N=gb['N'])
+    # the cork lit in the element from Tier I (his "Both": lit, and its wisps rising off it from Tier II)
+    ck = dict(cork, V=cork['V'] + cork['N'] * 0.03)
+    for i, sc in enumerate((0.5, 0.9, 1.3)):
+        b.fxmesh(f'o{i + 1}_cork', -(i + 1), T['glints'], cols[i] + ',1', sc, ck['V'], ck['UV'], ck['F'], extra=' rim=1', N=ck['N'])
+    wisp, tint = EL[key][1], EL[key][2]
+    fx = f'CurseOfAlduin\\fx\\alch_{wisp}.dds'
+    b.card('t2_wispA', 2, fx, tint, 1.8, b.neck, 4.0, flip='16x8 fps=60 phase=0.00')
+    b.card('t2_wispB', 2, fx, tint, 1.4, (b.neck[0], b.neck[1] + 1.8, b.neck[2]), 4.6, flip='16x8 fps=60 phase=0.70')
+    # Legendary: a few fine sparks close round the glass (no aura - his pick)
+    r = np.random.default_rng(len(key))
+    for i in range(5):
+        a = r.uniform(0, 2 * np.pi); y = c + R * r.uniform(-0.6, 0.6)
+        b.card(f't3_spark{i}', 3, 'Effects\\fxglowysparksmoving.dds', tint, 2.0, (math.cos(a) * R * 1.15, y, math.sin(a) * R * 1.15), R * 0.14,
+               flip=f'4x4 fps={int(r.integers(10, 18))} phase={r.uniform(0, 1):.2f}')
+    # each flask's own inside, floating in its liquid
+    if key == 'dragonfire':
+        b.card('flame', 0, 'CurseOfAlduin\\fx\\alch_fire.dds', '1,0.8,0.55', 1.6, b.neck, 1.6, flip='16x8 fps=50 phase=0.1')
+    elif key == 'storm':
+        for i, (dx, dy, dz, s_) in enumerate(((0, 0.2, 0, 0.5), (-0.4, 0.05, 0.2, 0.38), (0.4, 0.1, -0.2, 0.38), (0.15, 0.32, 0.3, 0.34), (-0.2, 0.3, -0.3, 0.34))):
+            b.card(f'cloud{i}', 0, T['cloud'], '1,1,1', 1.0, (dx * R, c + dy * R, dz * R), R * s_, extra=' blend=alpha')
+        b.card('bolt0', 0, 'CurseOfAlduin\\fx\\alch_shock.dds', '0.75,0.8,1', 2.0, (0, c - 0.25 * R, 0), R * 0.55, flip='16x8 fps=60 phase=0.3')
+    elif key == 'draugr':
+        b.mat('rime', *T['rime'], spec=2.0, gloss=150, alpha='blend')
+        b.add('rime', 'rime', wrapuv(dict(glass, V=glass['V'] + glass['N'] * 0.08), 2 * np.pi * R / 2))
+        mist = dict(L, V=L['V'] * [0.8, 1, 0.8] + [0, c * 0.2 * 0, 0])
+        b.fxmesh('mist', 0, T['wind'], '0.55,0.78,1,1', 0.6, mist['V'], mist['UV'], mist['F'], extra=' vscroll=12')
+    elif key == 'aetherium':
+        g = load('clutter/soulgem/soulgemblack01.nif')[0]
+        cV = (g['V'] - g['V'].mean(0)) * (R * 1.0 / np.ptp(g['V'][:, 1])) * [1.3, 1, 1.3]
+        b.mat('crystal', T['crystal'][0], T['crystal'][2], T['crystal'][1], col, 0.8, spec=2.5, gloss=200)
+        b.add('crystal', 'crystal', wrapuv(dict(g, V=cV + [0, c - 0.1 * R, 0]), 2.0))
+    elif key == 'gravewell':
+        b.card('voidA', 0, T['void'][0], '1,1,1', 1.0, (0, c - 0.1 * R, 0), R * 0.7, extra=' blend=alpha')
+        b.card('voidB', 0, T['void'][1], '1,1,1', 1.6, (0, c - 0.1 * R, 0), R * 0.72)
+    elif key == 'thuum':
+        et = wrapuv(dict(glass, V=glass['V'] + glass['N'] * 0.05), 2 * np.pi * R / 3.0)
+        b.fxmesh('etch', 0, T['runes'], '0.75,0.8,0.86,1', 0.18, et['V'], et['UV'], et['F'])
+        for i, sc in enumerate((0.6, 1.0, 1.4)):
+            b.fxmesh(f'o{i + 1}_runes', -(i + 1), T['runes'], cols[i] + ',1', sc, et['V'], et['UV'], et['F'])
+        b.fxmesh('wind', 0, T['wind'], '0.85,0.9,1,1', 0.35, L['V'] * [0.8, 1, 0.8], L['UV'], L['F'], extra=' vscroll=5')
+    b.fit(26.0 * (27.2 + NECK) / 27.2)
+    return b
+
+
 def shown(ft, tier):
     return ft <= tier if ft >= 0 else -ft == tier
 
@@ -567,13 +682,23 @@ def render(b, tier, yaw, size=520, pitch=0.18, t=0.0):
             mm = m & (z > zb[sy, sx])
             img[sy, sx][mm] = lit[mm]; zb[sy, sx][mm] = z[mm]
         raster(V, N, UV, F, op)
+    # an alpha-blended inside (the flask's liquid) under the glass
+    for f in b.fx:
+        if f['bb'] or f['blend'] != 'alpha' or not shown(f['tier'], tier): continue
+        T = vt(f['tex']); cc = np.array([float(x) for x in f['color'].split(',')[:3]]) * f['scale']
+        def al(sy, sx, m, z, uv, n, T=T, cc=cc):
+            s_ = samp(T, uv + [0, t * 0.1]); a = s_[..., 3:] * 0.92
+            lit = s_[..., :3] * cc * (0.55 + 0.6 * np.clip(n @ Ld, 0, 1)[..., None]) if n is not None else s_[..., :3] * cc
+            mm = m & (z > zb[sy, sx])
+            img[sy, sx][mm] = (img[sy, sx] * (1 - a) + lit * a)[mm]
+        raster(f['V'], f.get('N') if f.get('N') is not None else None, f['UV'], f['F'], al)
     # the glass over what's behind it, then the light (additive) and the cards
     for sy, sx, m, z, lit, a in trans:
         mm = m & (z > zb[sy, sx]); a = a[..., None]
         img[sy, sx][mm] = (img[sy, sx] * (1 - a) + lit * a)[mm]
     rng = np.random.default_rng(int(t * 10) + 3)
     for f in b.fx:
-        if not shown(f['tier'], tier): continue
+        if not shown(f['tier'], tier) or (not f['bb'] and f['blend'] == 'alpha'): continue
         cc = np.array([float(x) for x in f['color'].split(',')[:3]]) * f['scale']
         if f['bb']:
             T = vt(f['tex']); hs = f['hs']; at = np.asarray(f['at']) @ R.T
@@ -666,7 +791,7 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     keys = [a for a in args if a in KEYS] or KEYS
     for f in ('storm_cloud_d.dds',): pass
-    bs = [build(k) for k in keys]
+    bs = [(build if '--vessel' in sys.argv else build_round)(k) for k in keys]
     if '--turntable' in sys.argv:
         d = pathlib.Path(sys.argv[sys.argv.index('--turntable') + 1]); d.mkdir(parents=True, exist_ok=True)
         sheet(bs, d / 'flask_bottles_tiers.jpg')
