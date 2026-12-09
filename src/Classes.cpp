@@ -5458,7 +5458,7 @@ namespace coa::Classes
 	}
 	// (dev: specialready) the held class weapon's Special one kill from charged - for filming it without 25 kills first
 	void DevSpecialReady() { for (auto& k : g_moveKills) k = 24; logger::info("dev: every Special one kill from charged"); }
-	void DevAcidSlash(int a_look) { g_acidSlashLook = std::clamp(a_look, 0, 2); logger::info("dev: acid slash look {}", g_acidSlashLook); }
+	void DevAcidSlash(int a_look) { g_acidSlashLook = std::clamp(a_look, 0, 1); logger::info("dev: acid slash look {}", g_acidSlashLook); }
 
 	void TickAlchemy(float a_delta)
 	{

@@ -199,6 +199,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   8 slashes out all round, half a zombie's health each; Melt stays); the slash's look - film **all three** candidates for his pick:
   green crescent arcs (tools/acidslash.py acid_crescent), Skyrim's Dragonborn poison spider spit, glowing cut lines (acid_cut)
   - dev `acidslash 0|1|2`.
+- **The slashes, made new (Dec 8, 23:17):** "for the weapon slashes don't use our old ones you made. I want you to make new hyper
+  realistic magical slashes that come from the blade at the same angle the blade is being swung and have a particle effect trail as
+  they travel and disappear fading away after 10m make the flashes kind of fast moving through the air so it looks like it has some
+  power". So: the three candidates above are dropped (and arcfx's crescents never reused for these); each slash leaves the blade at
+  the swing's own angle, flies fast, sheds a particle trail, and fades out by 10 m.
 - **The flasks, all new (Dec 8):** "Since the sickle is acid/posion I want to replace the poison flask and the void flask", then "I
   want new ideas for all of the flasks not just those 2". His six (Black Soul Gem dropped): **Dragonfire Flask** (a pool of
   dragon's-breath flame rolling across the ground a few seconds), **Stormcaller Flask** (a storm cloud dropping real lightning bolts

@@ -2260,7 +2260,7 @@ namespace coa
 		// Bane's "white arc aligning with the blade swing angle") a crescent flying out from a swing: placed in the world each
 		// frame (tools/arcfx.py's models, hung on your body's root), turned to the angle the blade swept, cutting through every
 		// one of the dead it passes - each once - then fading at the end of its run
-		struct LiveSlash { WorldFx fx; Gun::SlashSpec s; RE::NiPoint3 at; float gone = 0, wait = 0.08f; std::unordered_set<RE::FormID> hit; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; };
+		struct LiveSlash { WorldFx fx; Gun::SlashSpec s; RE::NiPoint3 at; float gone = 0, wait = 0.08f, trailNext = 0; std::unordered_set<RE::FormID> hit; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; };
 		std::vector<LiveSlash> g_slashes;
 		RE::NiMatrix3 RotY(float a)
 		{
@@ -2438,6 +2438,15 @@ namespace coa
 				const float f = std::min(1.0f, l.gone / std::max(1.0f, l.s.range));
 				l.fx.Place(l.at, SlashTurn(l), l.s.scale * grow);
 				const float fade = f > 0.72f ? std::max(0.0f, 1.0f - (f - 0.72f) / 0.28f) : 1.0f;
+				// (Noah, Dec 8: "have a particle effect trail as they travel") fine glints left hanging along its path, each fading in
+				// place - fewer as the slash itself dies away
+				if (!l.s.trail.empty() && !broke) {
+					while (l.trailNext <= l.gone) {
+						const float back = l.gone - l.trailNext;
+						if (fade > 0.15f) Grow(l.s.trail, l.at - l.s.dir * back, p->GetAngleZ(), l.s.trailScale * fade, l.s.trailScale * fade * 1.5f, 0.35f, 0.45f, 0.05f);
+						l.trailNext += l.s.trailEvery;
+					}
+				}
 				// (each slash is its own placed copy of the model, with materials of its own: its first brightness is remembered
 				// on the slash itself, never in a table keyed by a pointer an old slash may have freed)
 				l.fx.Each([&](RE::NiAVObject* o3) { RE::BSVisit::TraverseScenegraphGeometries(o3, [&](RE::BSGeometry* g) {

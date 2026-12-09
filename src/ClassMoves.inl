@@ -26,12 +26,25 @@ RE::NiPoint3 MoveFwd(RE::PlayerCharacter* a_p)
 }
 int g_moveKills[4]{};          // kills toward each class's Special
 int g_meltHits = 0;             // (the sickle's Melt) hits left that melt the dead outright
-int g_acidSlashLook = 0;        // (Noah, Dec 8: candidates for him to pick from clips) the acid slash's look: 0 crescent, 1 Skyrim's poison spit, 2 the cut line
+int g_acidSlashLook = 0;        // (Noah, Dec 8: made new, his pick from clips) the acid slash's look: 0 the thin hooked cut, 1 the heavy one
 const char* AcidSlashModel()
 {
-	static constexpr const char* kM[3] = { "CurseOfAlduin\\fx\\acid_crescent.nif",
-	                                       "actors\\dlc02\\spider_poison\\characterassets\\expspiderprojpoisonthrown.nif",
-	                                       "CurseOfAlduin\\fx\\acid_cut.nif" };
+	// (Noah, Dec 8, 23:17: "don't use our old ones you made ... new hyper realistic magical slashes" - tools/acidslash.py, from Skyrim's
+	// own effect textures)
+	static constexpr const char* kM[2] = { "CurseOfAlduin\\fx\\acid_slash_edge.nif", "CurseOfAlduin\\fx\\acid_slash_heavy.nif" };
+	return kM[std::clamp(g_acidSlashLook, 0, 1)];
+}
+// (his words: "come from the blade at the same angle the blade is being swung and have a particle effect trail as they travel and
+// disappear fading away after 10m make the flashes kind of fast moving through the air so it looks like it has some power")
+void AcidSlashLook(Gun::SlashSpec& sl)
+{
+	sl.model = AcidSlashModel();
+	sl.trail = "CurseOfAlduin\\fx\\acid_slash_trail.nif";
+	sl.trailEvery = 28.0f;
+	sl.speed = 2300.0f;         // (about 31 m a second: 10 m in a third of a second)
+	sl.range = 700.0f;          // (10 m - its light dies over the last quarter)
+	sl.bolt = true;
+};
 	return kM[std::clamp(g_acidSlashLook, 0, 2)];
 }
 // (Noah, Dec 7: the sickle's Special - "next 5 hits melt") one of the dead melted: it falls where it stands and runs into a pool of
@@ -184,14 +197,11 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		// acid's burn on each
 		if (t < 2) return;
 		Gun::SlashSpec sl;
-		sl.model = AcidSlashModel();
+		AcidSlashLook(sl);
 		sl.from = Gun::SwingFrom();
 		sl.dir = Gun::SwingDir();
-		sl.roll = Gun::SwingRoll(sl.dir);
-		sl.range = 700.0f;          // (10 m)
-		sl.speed = 1300.0f;
-		sl.bolt = true;
-		sl.scale = g_acidSlashLook == 1 ? 2.0f : 0.8f + 0.1f * static_cast<float>(t - 2);
+		sl.roll = Gun::SwingRoll(sl.dir);   // (the blade's own angle: set again as it leaves the blade - src/Gun.cpp TickSlashes)
+		sl.scale = 1.0f + 0.1f * static_cast<float>(t - 2);
 		sl.share = 0.25f * pw;      // (a quarter of a zombie's health to each it cuts)
 		sl.onHit = [t](RE::Actor* a, bool killed) { if (a && !killed) Acidburn(a, t); };
 		Gun::Slash(sl);
@@ -214,15 +224,13 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		for (int k = 0; k < 8; ++k) {
 			const float yaw = yaw0 + 6.2832f * static_cast<float>(k) / 8.0f;
 			Gun::SlashSpec sl;
-			sl.model = AcidSlashModel();
+			AcidSlashLook(sl);
 			sl.from = me + RE::NiPoint3{ 0, 0, 80.0f };
 			sl.keepFrom = true;
 			sl.dir = { std::sin(yaw), std::cos(yaw), 0.0f };
 			sl.roll = (k % 2 ? 0.35f : -0.35f);
 			sl.range = 560.0f;      // (8 m)
-			sl.speed = 1400.0f;
-			sl.bolt = true;
-			sl.scale = g_acidSlashLook == 1 ? 2.0f : 0.9f;
+			sl.scale = 1.0f;
 			sl.share = 0.5f * pw;   // (half a zombie's health - as the spin did)
 			sl.onHit = [t](RE::Actor* a, bool killed) { if (a && !killed) { Acidburn(a, t); Gun::Knock(a, 0.4f); } };
 			Gun::Slash(sl);

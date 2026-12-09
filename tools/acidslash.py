@@ -1,52 +1,100 @@
-"""(Noah, Dec 8: "I want this to have acid slashes as a projectile for the light attack at tier 2. And then the heavy will be the area
-slashes within 8 meters of the player" - his picks: candidates filmed for him to choose from) the sickle's acid slash candidates,
-built on tools/arcfx.py's crescent and its own textures:
+"""(Noah, Dec 8, 23:17: "for the weapon slashes don't use our old ones you made. I want you to make new hyper realistic magical slashes
+that come from the blade at the same angle the blade is being swung and have a particle effect trail as they travel and disappear
+fading away after 10m make the flashes kind of fast moving through the air so it looks like it has some power") the sickle's acid
+slash, made new - nothing of tools/arcfx.py's crescents or textures. Built from Skyrim's own effect textures:
 
-  A  acid_crescent  a sickle-curved blade of acid green, its edge hot, a wake of poison mist streaks sliding along it, a few
-                    drops shed off its ends
-  C  acid_cut       only the cut itself: a thin bright green line along the curve and its sparks - no body, no bloom
+  textures\\effects\\fxglowspotlinear.dds      sampled across its middle: a razor-thin line of light, the cutting edge
+  textures\\effects\\enchflameproject01.dds    the enchantment's flowing wisps: the acid body streaming back along the curve
+  textures\\effects\\fxglowysparksmoving.dds   its 4x4 sheet of fine glints: sparks shed off the trailing edge
 
-(B, the poison spray wave, is Skyrim's own Dragonborn poison spider spit - meshes\\actors\\dlc02\\spider_poison\\characterassets\\
-expspiderprojpoisonthrown.nif - flown by src/ClassMoves.inl as it is; nothing built here.)
+Two shapes for his pick from clips (dev `acidslash 0|1`):
+  0  acid_slash_edge   a thin hooked cut - the edge line and a slim body behind it, like the sickle's own blade curve
+  1  acid_slash_heavy  the same cut with a deeper, brighter acid body and more sparks
+and the trail it leaves (src/ClassMoves.inl drops one every ~30 units of flight; src/Gun.cpp Grow fades each in place):
+     acid_slash_trail  a few fine glints and a faint wisp, hanging where the slash passed
 
-    python3 tools/acidslash.py  ->  assets/fx/Meshes/CurseOfAlduin/fx/acid_crescent.nif, acid_cut.nif"""
-import subprocess, sys, pathlib
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import arcfx as a
+The model's frame (src/Gun.cpp SlashTurn): +Y the flight, X across, the cut lying in the X-Y plane; the swing's roll turns it.
 
-GLOW = '0.32,1,0.18'          # acid green
-CORE = '0.75,1,0.55'          # its edge, the green made hotter (never white)
-MIST = '0.2,0.6,0.12'         # the poison wake, darker
+    python3 tools/acidslash.py  ->  assets/fx/Meshes/CurseOfAlduin/fx/acid_slash_edge.nif, acid_slash_heavy.nif, acid_slash_trail.nif"""
+import math, subprocess, pathlib
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
+WORK = ROOT / 'build' / 'acidslash'
+LINE, FLOW, GLINT = 'Effects\\fxglowspotlinear.dds', 'Effects\\enchflameproject01.dds', 'Effects\\fxglowysparksmoving.dds'
+HOT, ACID, DEEP = '0.78,1,0.55', '0.3,1,0.22', '0.16,0.75,0.12'
+
+
+def arc_band(L, name, tex, col, scale, *, R, half, w_out, w_in, uv, alpha_in=1.0, uscroll=None, flip=None, segs=64, rows=5):
+    """a band along a hooked curve: from w_out ahead of the curve to w_in behind it (both thinning to nothing at the tips, the
+    trailing tip drawn out longer - a sickle's hook, not a moon). uv(s, r) -> texture coordinates (s along 0..1, r across 0..1)"""
+    head = f'shape {name} tex={tex} color={col},1 scale={scale} blend=add single=0 falloff=0'
+    if uscroll: head += f' uscroll={uscroll}'
+    if flip: head += f' flip={flip[0]}x{flip[1]} fps={flip[2]}'
+    L.append(head)
+    for i in range(segs + 1):
+        s = i / segs
+        a = math.radians(-half + 2 * half * s)
+        # the hook: the curve tightens toward its trailing tip (s -> 1), as the sickle's blade does toward its point
+        r = R * (1.0 - 0.22 * s ** 2.2)
+        cx, cy = r * math.sin(a), r * math.cos(a) - R          # (its middle at the origin, the curve bowed forward, +Y)
+        nx, ny = math.sin(a), math.cos(a)
+        taper = math.sin(math.pi * min(1.0, s * 1.08)) ** 0.8 if s < 0.93 else max(0.0, (1 - s) / 0.07) * 0.35
+        for j in range(rows + 1):
+            t = j / rows
+            off = w_out * taper * (1 - t) - w_in * taper * t
+            x, y = cx + nx * off, cy + ny * off
+            u, v = uv(s, t)
+            al = (1 - t) + t * alpha_in
+            L.append(f'v {x:.3f} {y:.3f} 0 {u:.4f} {v:.4f} 1 1 1 {al:.3f}')
+    for i in range(segs):
+        for j in range(rows):
+            a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
+            L += [f't {a0} {b0} {a0 + 1}', f't {a0 + 1} {b0} {b0 + 1}']
+
+
+def cut(name, heavy):
+    L = [f'out {MESH / (name + ".nif")}']
+    R, half = 96.0, 58.0          # (about 2.6 m across its ends)
+    # the edge: the spot texture sampled across its middle row - bright on the line, nothing either side
+    arc_band(L, 'edge', LINE, HOT, 3.0 if heavy else 2.6, R=R, half=half, w_out=1.6, w_in=1.6, uv=lambda s, t: (t, 0.5), rows=2)
+    # the body: the acid streaming back along the curve, dying away behind the edge
+    arc_band(L, 'body', FLOW, ACID, 1.35 if heavy else 0.95, R=R, half=half, w_out=0.5, w_in=24.0 if heavy else 13.0,
+             uv=lambda s, t: (s * 2.0, 0.15 + t * 0.7), alpha_in=0.0, uscroll=-0.9)
+    # the sparks: fine glints peeling off its trailing side
+    arc_band(L, 'glints', GLINT, HOT, 1.6 if heavy else 1.1, R=R - 6, half=half + 2, w_out=0.0, w_in=34.0 if heavy else 22.0,
+             uv=lambda s, t: (s * 6.0, t * 1.5), alpha_in=0.0, uscroll=-1.4)
+    job(name, L)
+
+
+def trail():
+    """a few fine glints and a faint wisp hanging where the slash passed (each faded in place by the game)"""
+    rng = np.random.default_rng(8)
+    L = [f'out {MESH / "acid_slash_trail.nif"}']
+    for k in range(7):
+        x, y, z = rng.normal(0, 7, 3)
+        hs = float(rng.uniform(0.8, 2.0))
+        L.append(f'shape glint{k} tex={GLINT} color={HOT},1 scale={rng.uniform(1.2, 2.2):.2f} blend=add billboard=1 at={x:.2f},{y:.2f},{z:.2f} '
+                 f'flip=4x4 fps={rng.integers(10, 18)} phase={rng.uniform(0, 1):.2f}')
+        for X, Y, uu, vv in ((-hs, hs, 0, 0), (hs, hs, 0.25, 0), (hs, -hs, 0.25, 0.25), (-hs, -hs, 0, 0.25)):
+            L.append(f'v {X:.3f} {Y:.3f} 0 {uu} {vv} 1 1 1 1')
+        L += ['t 0 1 2', 't 0 2 3']
+    hs = 9.0
+    L.append(f'shape wisp tex={FLOW} color={DEEP},1 scale=0.45 blend=add billboard=1 at=0,0,0')
+    for X, Y, uu, vv in ((-hs, hs, 0, 0), (hs, hs, 1, 0), (hs, -hs, 1, 0.5), (-hs, -hs, 0, 0.5)):
+        L.append(f'v {X:.3f} {Y:.3f} 0 {uu} {vv} 1 1 1 0.7')
+    L += ['t 0 1 2', 't 0 2 3']
+    job('acid_slash_trail', L)
 
 
 def job(name, L):
-    jf = a.WORK / f'{name}.job'; a.WORK.mkdir(parents=True, exist_ok=True); jf.write_text('\n'.join(L) + '\n')
+    WORK.mkdir(parents=True, exist_ok=True)
+    jf = WORK / f'{name}.job'; jf.write_text('\n'.join(L) + '\n')
     r = subprocess.run(['/home/claude/tools/fxwrite', str(jf)], capture_output=True, text=True)
-    print(name, r.stdout.strip()[-200:], r.stderr.strip()[-400:])
+    print(name, r.stdout.strip()[-160:], r.stderr.strip()[-300:])
     if r.returncode: raise SystemExit('fxwrite failed')
 
 
-def crescent_a():
-    L = [f'out {a.MESH / "acid_crescent.nif"}']
-    R, HALF, P = 150.0, 52.0, 1.35     # (a sickle's tighter curve than the swords' arcs)
-    for i, (t, sc) in enumerate(((P, 1.1), (P + 0.14, 0.55))):
-        a.crescent(L, f'body{i}', 'arc_slash.dds', GLOW, sc * 1.4, plane='flat', tilt=t, ro=R, half=HALF, depth=10.0, bow=0.0)
-    a.crescent(L, 'edge', 'arc_slash.dds', CORE, 2.6, plane='flat', tilt=P, ro=R, half=HALF - 1, depth=2.5, v0=0, v1=0.25, rows=2, bow=0.0)
-    # the poison wake: wider, darker streaks trailing behind, sliding along the curve
-    a.crescent(L, 'mist0', 'arc_wisp.dds', MIST, 0.55, plane='flat', tilt=P - 0.08, ro=R - 6, half=HALF + 4, depth=40.0, uscroll=0.45, bow=0.0)
-    a.crescent(L, 'mist1', 'arc_wisp.dds', GLOW, 0.25, plane='flat', tilt=P + 0.1, ro=R - 4, half=HALF + 2, depth=30.0, uscroll=-0.35, bow=0.0)
-    a.crescent(L, 'drops', 'arc_spark.dds', CORE, 0.6, plane='flat', tilt=P + 0.06, ro=R + 2, half=HALF + 6, depth=20.0, uscroll=0.3, bow=0.0)
-    job('acid_crescent', L)
-
-
-def cut_c():
-    L = [f'out {a.MESH / "acid_cut.nif"}']
-    R, HALF, P = 150.0, 52.0, 1.35
-    a.crescent(L, 'line', 'arc_slash.dds', CORE, 3.2, plane='flat', tilt=P, ro=R, half=HALF, depth=1.6, v0=0, v1=0.2, rows=2, bow=0.0)
-    a.crescent(L, 'glow', 'arc_slash.dds', GLOW, 1.2, plane='flat', tilt=P, ro=R, half=HALF - 1, depth=4.0, v0=0, v1=0.6, rows=2, bow=0.0)
-    a.crescent(L, 'sparks', 'arc_spark.dds', GLOW, 0.7, plane='flat', tilt=P + 0.05, ro=R + 1, half=HALF + 4, depth=12.0, uscroll=0.4, bow=0.0)
-    job('acid_cut', L)
-
-
 if __name__ == '__main__':
-    crescent_a(); cut_c()
+    cut('acid_slash_edge', False); cut('acid_slash_heavy', True); trail()
