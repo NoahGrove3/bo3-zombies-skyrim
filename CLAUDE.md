@@ -240,5 +240,17 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Draugr's Breath frozen **2 s**, **chain shatter** (a shattering's ice shards shatter the frozen next to it); Aetherium **Shards fly
   out** (at the end each shard pierces a line); Thu'um **Second shout** (a stronger push 1 s after). Looks: 2-3 candidates each from
   Skyrim's own effects, **all six filmed together** for his picks.
+- **The flask bottles (Dec 9):** "Make sure to update the flask models with their new abilities and looks as well as make sure the
+  flasks look good in the players hand when holding it." His picks: made from **Skyrim's own vessels** (the game's potion bottles,
+  urns and Dwemer pieces, reshaped and retextured); the themes as written - Dragonfire dragon-bone-banded glass with glowing ember
+  liquid; Stormcaller clear glass with a tiny storm cloud flickering inside; Draugr's Breath a frosted Nordic burial-urn flask with
+  blue mist; Aetherium a Dwemer brass cage round a glowing Aetherium crystal; Gravewell black glass with a slow swirling void;
+  Thu'um a stone-grey vial carved with dragon-language runes. "Make sure the model for them fits in the player's hand and you can
+  actually see it visibly in the player's hand and during the throwing animation, as well as the projectile through the air. Maybe
+  make the potion spin in the air to give it some realism. I would also like to give the potions a visual effect based on their
+  upgraded tier." Held **cupped in the palm**; size **Larger, game-readable** (about 1.5x a real bottle, like BO3's Monkey Bomb);
+  tier looks **a new layer each tier** (Base plain, Tier I the liquid glows, Tier II element wisps off the neck, Legendary a brighter
+  pulse plus fine sparks); in flight **the tier look on the spinning bottle plus a short element trail from Tier II**; approval
+  **Both** (turntables first, and the bottles in the effect clips).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
