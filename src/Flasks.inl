@@ -214,7 +214,7 @@ void TickWells(float a_delta)
 				if (dist < 70.0f) continue;
 				d.Unitize();
 				const float pull = std::min(dist - 65.0f, (60.0f + 140.0f * (1.0f - dist / rad)) * 0.1f * 3.0f);
-				f->SetPosition(f->GetPosition() + d * pull);
+				f->SetPosition(f->GetPosition() + d * pull, true);
 			}
 			static float crush = 0;
 			if ((crush -= 0.1f) <= 0) {
