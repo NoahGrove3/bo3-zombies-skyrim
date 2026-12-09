@@ -4383,6 +4383,54 @@
  "decided": [
   {
    "when": "2026-12-08",
+   "sys": "sickle",
+   "q": "The sickle's tier looks - how should they grow?",
+   "pick": "A new layer each tier",
+   "where": "chat",
+   "done": "Tier I the green enchantment glow, Tier II adds the poison mist, Legendary adds a pulse (now the blade's own glow map pulsing)."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "sickle",
+   "q": "The acid on a struck zombie?",
+   "pick": "Skyrim's poison hit",
+   "where": "chat",
+   "done": "Skyrim's own green poison effect with wisps on the struck dead."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "sickle",
+   "q": "Tier I light, now the acid slash comes at Tier II?",
+   "pick": "Keep Hooking Slash at I",
+   "where": "chat",
+   "done": "Hooking Slash stays at Tier I."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "sickle",
+   "q": "How does the acid slash travel?",
+   "pick": "Pierces a line",
+   "where": "chat",
+   "done": "Acid Slash: 10 m, cuts every one it passes (build 72ab092)."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "sickle",
+   "q": "The heavy's 8 m area slashes - tier, and the spin?",
+   "pick": "Replace spin, Legendary",
+   "where": "chat",
+   "done": "Acid Storm at Legendary: eight slashes out to 8 m; the Reaping Spin removed (build 72ab092)."
+  },
+  {
+   "when": "2026-12-08",
+   "sys": "sickle",
+   "q": "The acid slashes' look - which candidates to film?",
+   "pick": "All three: green crescent arcs, poison spray wave, glowing cut lines",
+   "where": "chat",
+   "done": "Built and installed (build 72ab092); filmed next for your pick."
+  },
+  {
+   "when": "2026-12-08",
    "sys": "mods",
    "q": "Remove the spell and spell-casting mods - which, and when?",
    "pick": "All of them now",
@@ -6383,6 +6431,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "72ab0929",
+   "when": "2026-12-08 19:45",
+   "what": "The sickle: fixed sitting at your hip while drawn (equipped with your hands out, it went onto its sheath - now put away and drawn again). The Legendary pulse is the blade's own glow map now, so it no longer reaches past the tip. New moves (your picks): Acid Slash at Tier II (a piercing acid slash flies 10 m from each light swing) and Acid Storm at Legendary (eight slashes out to 8 m from your heavy), in place of the Reaping Spin. Three looks for the slash built to film for your pick (dev acidslash 0/1/2)."
+  },
+  {
+   "sha": "14be2d8",
+   "when": "2026-12-08 18:30",
+   "what": "The sickle's tier looks from Skyrim's own effects (your picks: a new layer each tier - glow, then mist, then a pulse) and Skyrim's poison hit on the struck dead."
+  },
   {
    "sha": "736d375d",
    "when": "2026-12-08 16:35",
