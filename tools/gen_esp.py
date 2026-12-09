@@ -108,13 +108,16 @@ cast_mgef('throwdaggers', 'Throwing Daggers', 1)
 # carrying nothing: where it comes down our code bursts it); the Philosopher's Flask is the class's wonder
 cast_mgef('flaskcast', 'Flask', 1)
 # (Noah, 2026-11-21: the item descriptions redrafted and approved - every card in one voice, matched to the game as it plays now)
-FLASKS = [('fire', 'Fire Flask', 'Bursts into flame where it lands.'),
-          ('frost', 'Frost Flask', 'Bursts into killing cold where it lands.'),
-          ('shock', 'Shock Flask', 'Bursts into arcing lightning where it lands.'),
-          ('poison', 'Acid Flask', 'Bursts into a corroding splash where it lands.'),
-          ('sun', 'Holy Water', 'Bursts into searing holy light where it lands.'),
-          ('blood', 'Voidglass Flask', 'Shatters and drags the dead in to where it broke.'),
+# (Noah, Dec 8-9: the six flasks made new - his picks; each keeps its slot's record, so a save's flasks carry over) slot key, name, card
+FLASKS = [('fire', 'Dragonfire Flask', "A wave of dragon's-breath flame rolls across the ground for 3.5 s; the dead it crosses burn."),
+          ('frost', 'Stormcaller Flask', 'A storm cloud hangs over where it breaks for 3.5 s, striking the dead below with lightning that stuns.'),
+          ('shock', "Draugr's Breath", 'Ancient tomb frost freezes the dead solid for 2 s. The next blow shatters them.'),
+          ('poison', 'Aetherium Shard', 'Aetherium shards orbit where it lands for 3.5 s, cutting and slowing all who cross them.'),
+          ('sun', 'Gravewell', 'A dark rift drags the dead in for 3.5 s and crushes them.'),
+          ('blood', "Thu'um Flask", 'It shatters with Unrelenting Force, hurling every one of the dead back.'),
           ('philosopher', "Flask Lock Pistol", "The Alchemist's wonder, a quarterstaff. Hold block: throws a flask every 0.5 s, cycling the six elements. Light and heavy: staff strikes for 50 damage.")]
+# (Dec 9: the new bottles - tools/flaskvessels.py) each slot's model name
+FLASK_MODEL = {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum', 'philosopher': 'philosopher'}
 FLASK_TIERS = ' Tier I: the burst reaches 50% wider. Tier II: its kills burst too. Legendary: a greater burst of its own.'
 for e, label, text in FLASKS:
     pd = bytearray(tsub('proj_bullet', 'DATA'))
@@ -125,7 +128,7 @@ for e, label, text in FLASKS:
     struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
     struct.pack_into('<I', pd, 56, 0); struct.pack_into('<I', pd, 60, 0)
     recs['PROJ'].append(record('PROJ', fid('PROJ', 'flask_' + e), [
-        sub('EDID', z('COA_FlaskProj_' + e)), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('CurseOfAlduin\\alchemist\\flask_' + e + '.nif')),
+        sub('EDID', z('COA_FlaskProj_' + e)), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('CurseOfAlduin\\alchemist\\flask_' + (FLASK_MODEL[e] + '_t0' if e != 'philosopher' else e) + '.nif')),
         sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
     md = bytearray(tsub('mgef_firebolt', 'DATA'))
     struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)  # not hostile: the flask itself does nothing (its burst is ours)
@@ -170,7 +173,7 @@ for e, label, text in FLASKS:
     struct.pack_into('<iIIfI', enit, 0, 0, 0x1, 0, 0.0, 0)   # value 0, no auto-calc, no addiction, no drinking sound
     recs['ALCH'].append(record('ALCH', fid('ALCH', 'flaskitem_' + e), [
         sub('EDID', z('COA_FlaskItem_' + e)), sub('OBND', tsub('alch', 'OBND')), sub('FULL', z(label)),
-        sub('KSIZ', tsub('alch', 'KSIZ')), sub('KWDA', tsub('alch', 'KWDA')), sub('MODL', z('CurseOfAlduin\\alchemist\\flask_' + e + '.nif')),
+        sub('KSIZ', tsub('alch', 'KSIZ')), sub('KWDA', tsub('alch', 'KWDA')), sub('MODL', z('CurseOfAlduin\\alchemist\\flask_' + (FLASK_MODEL[e] + '_held' if e != 'philosopher' else e) + '.nif')),
         sub('YNAM', tsub('alch', 'YNAM')), sub('ZNAM', tsub('alch', 'ZNAM')), sub('DATA', struct.pack('<f', 0.0)),
         sub('ENIT', bytes(enit)), sub('EFID', struct.pack('<I', fid('MGEF', 'flaskcast'))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
 # (Noah: "I want to be able to hold it in my left or right hand with an underhand throwing animation. It should feel like a
@@ -204,7 +207,7 @@ for e, label, text in FLASKS:
         b = bytes.fromhex(hx)
         if name == 'EDID': b = z('COA_Flask_' + e)
         elif name == 'FULL': b = z(label)
-        elif name == 'MODL': b = z('CurseOfAlduin\\alchemist\\gauntlet_hold.nif' if e == 'philosopher' else 'CurseOfAlduin\\alchemist\\flask_' + e + '_held.nif')   # (Noah: the Mutagen Gauntlet - "Glowing hand only")
+        elif name == 'MODL': b = z('CurseOfAlduin\\alchemist\\gauntlet_hold.nif' if e == 'philosopher' else 'CurseOfAlduin\\alchemist\\flask_' + FLASK_MODEL[e] + '_held.nif')   # (Noah: the Mutagen Gauntlet - "Glowing hand only")
         elif name in ('MODT', 'EITM', 'EAMT'): continue
         elif name == 'DESC': b = z(text + ('' if e == 'philosopher' else ' Never runs out.'))   # (Noah: short - its tier's line added by src/Classes.cpp TickItemCard)
         elif name == 'WNAM': b = struct.pack('<I', fid('STAT', '1st_flask_' + e))

@@ -3481,6 +3481,38 @@ namespace coa
 				r.turned = true, r.mat = a_turn, r.light0 = std::clamp(a_light, 0.0f, 1.0f);
 			}
 		}
+		// (Noah, Dec 9: the Aetherium Shard - "Dwemer Aetherium shards orbit where it landed") models circling a point: n of them,
+		// evenly spaced, a turn every a_period seconds, for a_life seconds; their place at any moment OrbitAt (the flask's own cutting
+		// reads the same)
+		struct Orbiter { std::vector<WorldFx> fx; RE::NiPoint3 c; float r, h, period, life, scale, t = 0; };
+		std::vector<Orbiter> g_orbits;
+		RE::NiPoint3 OrbitAt(const RE::NiPoint3& a_c, float a_r, float a_h, float a_period, int a_i, int a_n, float a_t)
+		{
+			const float an = 6.2832f * (a_t / std::max(0.1f, a_period) + static_cast<float>(a_i) / static_cast<float>(std::max(1, a_n)));
+			return a_c + RE::NiPoint3{ a_r * std::cos(an), a_r * std::sin(an), a_h + 8.0f * std::sin(a_t * 3.0f + a_i) };
+		}
+		void Orbit(const std::string& a_model, const RE::NiPoint3& a_c, int a_n, float a_r, float a_h, float a_period, float a_life, float a_scale)
+		{
+			if (g_orbits.size() > 6) return;
+			Orbiter o{ {}, a_c, a_r, a_h, a_period, a_life, a_scale };
+			for (int i = 0; i < a_n; ++i) o.fx.emplace_back(a_model);
+			g_orbits.push_back(std::move(o));
+		}
+		void TickOrbits(float a_delta)
+		{
+			for (auto& o : g_orbits) {
+				o.t += a_delta;
+				const int n = static_cast<int>(o.fx.size());
+				for (int i = 0; i < n; ++i) {
+					const RE::NiPoint3 at = OrbitAt(o.c, o.r, o.h, o.period, i, n, o.t);
+					RE::NiMatrix3 turn;   // (each shard turning on itself as it goes round, its long axis along its path)
+					turn.SetEulerAnglesXYZ(0.4f * std::sin(o.t * 2.0f + i), o.t * 4.0f + i, -(6.2832f * (o.t / o.period + static_cast<float>(i) / n)));
+					o.fx[i].Place(at, turn, o.scale);
+				}
+			}
+			for (auto& o : g_orbits) if (o.t > o.life) for (auto& f : o.fx) f.Detach();
+			std::erase_if(g_orbits, [](const Orbiter& o) { return o.t > o.life; });
+		}
 		void Ring(const char* a_colour, const RE::NiPoint3& a_at, float a_r0, float a_r1, float a_life)
 		{
 			Grow(std::string("CurseOfAlduin\\fx\\ring_") + a_colour + ".nif", a_at, 0.0f, a_r0 / 50.0f, a_r1 / 50.0f, a_life, a_life, 0.0f);
@@ -4973,6 +5005,7 @@ namespace coa
 			TickBaked(a_delta);
 			TickLobs(a_delta);
 			TickGrows(a_delta);
+			TickOrbits(a_delta);
 			TickCyclones(a_delta);
 			TickLightOrb(a_delta);
 			TickWeaponFlame();

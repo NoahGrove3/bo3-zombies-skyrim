@@ -126,7 +126,7 @@ namespace coa::Kit
 				return Arcana::ElementColor(Arcana::ElementOf(k >= 0 ? k : LadderRung1(a_cls, d.ref)));
 			}
 			if (d.kind == Kind::Armour) return 0xD2C8B4;
-			if (d.kind == Kind::Bomb) { static constexpr std::uint32_t kC[6] = { 0xFF6A1E, 0x8FD8FF, 0xA88CFF, 0x7CFF3C, 0xFFD24A, 0xE0202A }; return kC[std::clamp(Elem(d), 0, 5)]; }
+			if (d.kind == Kind::Bomb) { static constexpr std::uint32_t kC[6] = { 0xFF6A1E, 0x9FB4FF, 0x8FD8FF, 0xBFE8FF, 0x9B4DFF, 0xDDE8F5 }; /* (Dec 9: the six new flasks) */ return kC[std::clamp(Elem(d), 0, 5)]; }
 			return std::string_view(d.ref) == "riftblade" ? 0xFF5A28 : 0xB4C8FF;
 		}
 

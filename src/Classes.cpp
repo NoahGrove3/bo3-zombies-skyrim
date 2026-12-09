@@ -1845,7 +1845,7 @@ namespace coa::Classes
 		Gun::JavelinLoose([]() { JavThrow(); });
 	}
 
-	namespace { void MaceHit(RE::PlayerCharacter* a_p, RE::Actor* a_target, bool a_power); }
+	namespace { void MaceHit(RE::PlayerCharacter* a_p, RE::Actor* a_target, bool a_power); void DraugrHit(RE::Actor* a_target); }
 	void NoteHit(RE::Actor* a_target, RE::FormID a_source, bool a_power)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -1862,6 +1862,7 @@ namespace coa::Classes
 		if (static int said = 0; said++ < 300) logger::info("hit: you struck {} with {} ({}, foe {})", a_target->GetName(), src ? src->GetName() : "?", a_power ? "power" : "light", Director::IsFoe(a_target));   // (Dec 8: every blow of yours logged)
 		if (!Director::IsFoe(a_target) || a_target->IsDead()) return;
 		if (!src) return;
+		DraugrHit(a_target);   // (Draugr's Breath: the frozen shatter at the next blow)
 		MovesHit(a_target, src, a_power);   // (the class weapons' own Light moves on contact: Radiant Strike, Spellthrust)
 		MutagenStrike(a_target, src, a_power);   // (the Flask Lock Pistol's Mutating Strike)
 		if (auto* w = src->As<RE::TESObjectWEAP>(); w && !w->IsBow() && !w->IsCrossbow() && !w->IsStaff()) Perks::OnMeleeHit();  // (Bladesong Mead)
@@ -3631,22 +3632,31 @@ namespace coa::Classes
 		// with the burn after - over everything it catches
 		float FlaskShare(int a_tier) { return 0.75f * TierPace(a_tier) * (0.7f + 0.3f * Arcana::Power()); }
 		void FlaskBurst(const FlaskShot& f, const RE::NiPoint3& a_at);
+#include "Flasks.inl"
+		// (Dec 9, the new bottles: tools/flaskvessels.py) the thrown one at its tier, tumbling end over end; the Flask Lock Pistol's its own
+		std::string FlaskModel(int a_el, int a_tier)
+		{
+			if (a_el >= 0 && a_el < 6) return fmt::format("CurseOfAlduin\\alchemist\\flask_{}_t{}.nif", kFlaskKey[a_el], std::clamp(a_tier, 0, 3));
+			return "CurseOfAlduin\\alchemist\\flask_philosopher.nif";
+		}
 		void LaunchFlask(int a_el, int a_tier, const RE::NiPoint3& a_from, const RE::NiPoint3& a_vel, bool a_child)
 		{
 			static constexpr const char* kModel[7] = { "fire", "frost", "shock", "poison", "sun", "blood", "philosopher" };
 			FlaskShot shot{ {}, a_el, a_tier, a_from, false, a_child, 0.0f };
 			// (Noah: "flasks are thrown faster and straighter so it's easier to land them on enemies") a flatter, quicker flight: a
 			// thrown flask falls at half the pull a stone would (a chain-reaction's child keeps the old arc)
-			Gun::Lob(std::string("CurseOfAlduin\\alchemist\\flask_") + kModel[a_el] + ".nif", a_from, a_vel, a_child ? 0.7f : 1.0f,
-				[shot](const RE::NiPoint3& at) { FlaskBurst(shot, at); }, 12.0f, a_child ? 900.0f : 450.0f);
+			(void)kModel;
+			Gun::Lob(FlaskModel(a_el, a_tier), a_from, a_vel, a_child ? 0.7f : 1.0f,
+				[shot](const RE::NiPoint3& at) { FlaskBurst(shot, at); }, 10.0f, a_child ? 900.0f : 450.0f);   // (Noah, Dec 9: "make the potion spin in the air")
 		}
 		void LaunchFlaskAimed(int a_el, int a_tier, const RE::NiPoint3& a_from, const RE::NiPoint3& a_vel)
 		{
 			static constexpr const char* kModel[7] = { "fire", "frost", "shock", "poison", "sun", "blood", "philosopher" };
 			FlaskShot shot{ {}, a_el, a_tier, a_from, false, false, 0.0f };
 			// (spinning end over end along its arc, as a stone's pull brings it down where the aim showed)
-			Gun::Lob(std::string("CurseOfAlduin\\alchemist\\flask_") + kModel[a_el] + ".nif", a_from, a_vel, 1.0f,
-				[shot](const RE::NiPoint3& at) { FlaskBurst(shot, at); }, 14.0f, 900.0f);
+			(void)kModel;
+			Gun::Lob(FlaskModel(a_el, a_tier), a_from, a_vel, 1.0f,
+				[shot](const RE::NiPoint3& at) { FlaskBurst(shot, at); }, 10.0f, 900.0f);
 		}
 		void FlaskBlast(int a_el, int a_tier, const RE::NiPoint3& a_at, float a_size, float a_share, float a_radius)
 		{
@@ -3821,6 +3831,10 @@ namespace coa::Classes
 		void FlaskBurst(const FlaskShot& f, const RE::NiPoint3& a_at)
 		{
 			if (f.el >= 0 && f.el < 6) Eggs::OnFlask(f.el, a_at);   // (the Alchemist's secret: its braziers, its wrapped dead, the Matriarch)
+			if (f.el >= 0 && f.el < 6) {   // (Dec 9: the six made new - src/Flasks.inl)
+				if (!f.child) NewFlaskBurst(f.el, f.tier, a_at);
+				return;
+			}
 			if (f.el == 6) {  // (Noah: the Philosopher's Flask made the Mutagen Gauntlet - "Bouncing cluster", "6 bounces, fixed order") the cluster
 				// bounces from one of the dead to the next, a flask of each element bursting on each in turn: fire, frost, shock, acid,
 				// holy, void; once the three dragons fall each burst is its Legendary form ("Bigger bursts")
@@ -4008,6 +4022,7 @@ namespace coa::Classes
 	namespace
 	{
 		float g_flaskCool = 0, g_philCool = 0;
+		float g_flaskCools[6]{};   // (Noah, Dec 9: "Own cooldowns" - each flask's own recharge)
 		std::chrono::steady_clock::time_point g_throwAt{};
 		// (Noah, Dec 5: "the flasks don't feel good to play with at all they have the same animations as the daggers" - his pick, "Both":
 		// tap for a quick toss, hold for an aimed arc) a held throw's arc: where it will come down, and the throw that gets it there
@@ -4076,6 +4091,7 @@ namespace coa::Classes
 			}
 			// (Noah: "faster and straighter") about twice as fast, barely lifted: it flies near where the crosshair points
 			const float speed = el == 6 ? 2500.0f : 2700.0f;
+			g_lastThrowDir = aim;   // (the Dragonfire Flask's flame rolls on the way it was thrown)
 			LaunchFlask(el, t, from, aim * speed + RE::NiPoint3{ 0.0f, 0.0f, 90.0f }, false);
 		}
 		int FlaskHeld(bool a_left)
@@ -4331,17 +4347,17 @@ namespace coa::Classes
 		if (!card->obj.GetMember("name", &name) || !name.IsString() || !name.GetString()) return;
 		const std::string nm = name.GetString();
 		static const Card kFlasks[] = {
-			{ "Fire Flask", "Bursts into flame where it lands.", {} },
-			{ "Frost Flask", "Bursts into killing cold where it lands.", {} },
-			{ "Shock Flask", "Bursts into arcing lightning where it lands.", {} },
-			{ "Acid Flask", "Bursts into a corroding splash where it lands.", {} },
-			{ "Holy Water", "Bursts into searing holy light where it lands.", {} },
-			{ "Voidglass Flask", "Shatters and drags the dead in to where it broke.", {} },
+			{ "Dragonfire Flask", "A wave of dragon's-breath flame rolls across the ground for 3.5 s; the dead it crosses burn (6% of one a second for 2 s).", {} },
+			{ "Stormcaller Flask", "A storm cloud hangs over where it breaks for 3.5 s, its lightning striking the dead below and stunning them.", {} },
+			{ "Draugr's Breath", "Ancient tomb frost freezes the dead solid for 2 s. The next blow shatters them.", {} },
+			{ "Aetherium Shard", "Aetherium shards orbit where it lands for 3.5 s, cutting and slowing (40%) all who cross them.", {} },
+			{ "Gravewell", "A dark rift drags the dead in for 3.5 s and crushes them.", {} },
+			{ "Thu'um Flask", "It shatters with Unrelenting Force, hurling every one of the dead back.", {} },
 		};
-		static constexpr const char* kFlaskTier[3] = { "Tier I: the burst reaches 50% wider.", "Tier II: its kills burst too.", "Legendary: a greater burst." };
-		static constexpr const char* kFlaskLegend[6] = { "Legendary: a ring of fire.", "Legendary: a nova that halves the dead's speed for 5 s.",
-			"Legendary: 3 lightning strikes from the sky.", "Legendary: splits into 3 more splashes.",
-			"Legendary: a beam of sunlight from the sky.", "Legendary: then a lunar tide blasts them out." };
+		static constexpr const char* kFlaskTier[3] = { "Tier I: 15% wider, a quarter harder, recharges 10% faster.", "Tier II: 30% wider, half again as hard, 20% faster.", "Legendary." };
+		static constexpr const char* kFlaskLegend[6] = { "Legendary: the burning dead set others alight.", "Legendary: one huge final bolt stuns all beneath it.",
+			"Legendary: a shattering's ice shatters the frozen beside it.", "Legendary: at the end the shards fly out, each through a line of the dead.",
+			"Legendary: the rift implodes with a heavy blow.", "Legendary: a second, stronger shout a moment later." };
 		static const Card kSets[] = {
 			{ "Summoner Set", "The Summoner's robes.", { "Tier I: your summons take 20% less harm.", "Tier II: you can hold one more summon.", "Tier III: your summons' kills heal you." } },
 			{ "Destruction Set", "The Battle-mage's robes.", { "Tier I: spells cost 10% less.", "Tier II: magicka returns faster.", "Tier III: spells cost 25% less." } },
@@ -4820,6 +4836,10 @@ namespace coa::Classes
 	void FlaskAttackUp(bool a_left)
 	{
 		if (FlaskHeld(a_left) == 6) g_gb.held = false;
+		// (Noah, Dec 9: "remove the trajectory when aiming it so it's the one throwing way" - his pick "Quick throw only") the throw
+		// goes on the press (FlaskAttack); letting go does nothing
+		g_aim = {};
+		return;
 		// (Noah, Dec 5 - "Both") let go: a tap tossed it at once, quick and flat; held, it flies the aimed arc to where the aim showed
 		if (!g_aim.on || g_aim.left != a_left) return;
 		const float held = std::chrono::duration<float>(std::chrono::steady_clock::now() - g_aim.t0).count();
@@ -4836,6 +4856,7 @@ namespace coa::Classes
 	bool FlaskAimPath(std::vector<RE::NiPoint3>& a_out)
 	{
 		a_out.clear();
+		return false;   // (Dec 9: no arc drawn - quick throw only)
 		if (!g_aim.on || std::chrono::duration<float>(std::chrono::steady_clock::now() - g_aim.t0).count() < kAimHold) return false;
 		if (FlaskHeld(g_aim.left) != g_aim.el) { g_aim = {}; return false; }
 		RE::NiPoint3 from, vel, to;
@@ -4953,9 +4974,18 @@ namespace coa::Classes
 		// (Noah, 2026-11-11: "all the weapons/ wonders are usable for all classes. So people can mix and match their own builds
 		// with the loot available") the flasks and the Flask Lock Pistol answer to anyone
 		if (el == 6) { GauntletPress(a_left); return; }   // (Noah: the Mutagen Gauntlet's beam - held, not thrown)
-		// (Noah, Dec 5 - "Both") pressed: nothing yet - let go soon and it is tossed, hold and an arc shows where it will land
+		// (Noah, Dec 9: "Own cooldowns", "Quick throw only") pressed: thrown at once, straight where you look, if its own recharge is
+		// done (5-10 s, shorter each tier)
 		if (el >= 0 && el < 6) {
-			g_aim.on = true, g_aim.left = a_left, g_aim.el = el, g_aim.t0 = std::chrono::steady_clock::now();
+			float& c = g_flaskCools[el];
+			if (c > 0) {
+				auto* it = FlaskItem(el);
+				Hud::Hint(fmt::format("{} is recharging ({:.0f} s)", it && it->GetName() ? it->GetName() : "The flask", std::ceil(c)), 1.2f);
+				return;
+			}
+			c = FlaskRecharge(el, std::max(0, Kit::FlaskTier(el)));
+			g_throwAt = std::chrono::steady_clock::now();
+			Gun::StartThrow(a_left, [el, a_left]() { ThrowFlaskEl(el, a_left); });
 			return;
 		}
 		float& cool = el == 6 ? g_philCool : g_flaskCool;
@@ -5459,6 +5489,57 @@ namespace coa::Classes
 	// (dev: specialready) the held class weapon's Special one kill from charged - for filming it without 25 kills first
 	void DevSpecialReady() { for (auto& k : g_moveKills) k = 24; logger::info("dev: every Special one kill from charged"); }
 	void DevAcidSlash(int a_look) { g_acidSlashLook = std::clamp(a_look, 0, 1); logger::info("dev: acid slash look {}", g_acidSlashLook); }
+	// (dev: flasklook <slot> <look>) one of the flask's looks from Skyrim's own effects, for his pick from the clips
+	void DevFlaskLook(int a_el, int a_look)
+	{
+		if (a_el < 0 || a_el > 5) return;
+		g_flaskLook[a_el] = std::clamp(a_look, 0, kFlaskLooks[a_el] - 1);
+		logger::info("dev: {} look {}", kFlaskKey[a_el], g_flaskLook[a_el]);
+	}
+	namespace
+	{
+		// (dev: flaskhold x y z rx ry rz scale) the held bottle moved in the hand, to find where the palm cups it
+		bool         g_holdSet = false;
+		RE::NiPoint3 g_holdAt{}, g_holdRot{};
+		float        g_holdScale = 1.0f;
+		// (Noah, Dec 9: "I would also like to give the potions a visual effect based on their upgraded tier" - "A new layer each tier")
+		// the bottle in your hand shows the layers up to its tier: t1_ the glow, t2_ the wisps, t3_ the pulse and sparks
+		void FlaskHeldLook()
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			if (!p || !p->Is3DLoaded()) return;
+			for (int k = 0; k < 2; ++k) {
+				auto* root = p->Get3D(k == 1);
+				if (!root) continue;
+				for (const bool left : { false, true }) {
+					const int el = FlaskHeld(left);
+					if (el < 0 || el > 5) continue;
+					auto* hand = root->GetObjectByName(left ? "SHIELD" : "WEAPON");
+					auto* n = hand ? hand->GetObjectByName("AlchemistFlask") : nullptr;
+					if (!n) continue;
+					const int t = std::clamp(Kit::FlaskTier(el), 0, 3);
+					std::function<void(RE::NiAVObject*)> walk = [&](RE::NiAVObject* o) {
+						if (!o) return;
+						const std::string_view nm = o->name.c_str() ? o->name.c_str() : "";
+						// (t<N>_ from that tier on; o<N>_ at that tier only - Noah, Dec 9: "Stronger difference", each tier's glow its own colour)
+						if (nm.size() > 3 && (nm[0] == 't' || nm[0] == 'o') && nm[2] == '_' && nm[1] >= '1' && nm[1] <= '3') o->SetAppCulled(nm[0] == 't' ? t < nm[1] - '0' : t != nm[1] - '0');
+						if (auto* nd = o->AsNode()) for (auto& c : nd->GetChildren()) walk(c.get());
+					};
+					walk(n);
+					if (g_holdSet) {
+						n->local.translate = g_holdAt;
+						n->local.rotate.SetEulerAnglesXYZ(g_holdRot.x * 0.017453f, g_holdRot.y * 0.017453f, g_holdRot.z * 0.017453f);
+						n->local.scale = g_holdScale;
+					}
+				}
+			}
+		}
+	}
+	void DevFlaskHold(float a_x, float a_y, float a_z, float a_rx, float a_ry, float a_rz, float a_s)
+	{
+		g_holdSet = true, g_holdAt = { a_x, a_y, a_z }, g_holdRot = { a_rx, a_ry, a_rz }, g_holdScale = a_s;
+		logger::info("dev: flaskhold {:.1f} {:.1f} {:.1f} / {:.0f} {:.0f} {:.0f} x{:.2f}", a_x, a_y, a_z, a_rx, a_ry, a_rz, a_s);
+	}
 
 	void TickAlchemy(float a_delta)
 	{
@@ -5466,6 +5547,9 @@ namespace coa::Classes
 		TickShadow(a_delta);
 		TickSwords(a_delta);
 		g_flaskCool = std::max(0.0f, g_flaskCool - a_delta), g_philCool = std::max(0.0f, g_philCool - a_delta);
+		for (auto& c : g_flaskCools) c = std::max(0.0f, c - a_delta);
+		TickNewFlasks(a_delta);
+		FlaskHeldLook();
 		TickGauntletBeam(a_delta);
 		TickMutagen(a_delta);
 		// (Noah, 2026-11-20: "whenever I sheath [a quarter staff] my hands are still in the holding the staff position but the staff is
