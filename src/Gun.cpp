@@ -2767,9 +2767,8 @@ namespace coa
 		}
 		// (Noah, Dec 8: "the sickle won't stay drawn"; "the weapon attached to the player's hip, like it's unequipped during the swing")
 		// a class weapon equipped while the hands were already out goes onto its sheath at the hip, and the game still counts it
-		// drawn - every swing then plays with the blade at the hip. Found that way for over a second (no attack playing): put away and
-		// drawn again, so the blade comes into the hand. (The sickle only: its model's root is "Weapon..." - tools/outlineweapon.py -
-		// the others' roots are not checked yet.)
+		// drawn - every swing then plays with the blade at the hip. Found that way for over a second (no attack playing):
+		// the model is moved into the hand. (The sickle only - found by its blade shape "M3:2", tools/outlineweapon.py.)
 		void HandWatch(RE::PlayerCharacter* p)
 		{
 			static auto since = std::chrono::steady_clock::time_point{};
@@ -2785,7 +2784,7 @@ namespace coa
 					auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
 					auto* hn = hand ? hand->AsNode() : nullptr;
 					bool held = false;
-					if (hn) for (auto& ch : hn->GetChildren()) held = held || (ch && std::string_view(ch->name.c_str()).starts_with("Weapon"));
+					if (hn) for (auto& ch : hn->GetChildren()) held = held || (ch && ch->GetObjectByName("M3:2"));
 					bad = hn && !held;
 				}
 			}
@@ -2793,9 +2792,27 @@ namespace coa
 			if (since == std::chrono::steady_clock::time_point{}) { since = now; return; }
 			if (now - since < std::chrono::milliseconds(1200) || now - fixedAt < std::chrono::seconds(4)) return;
 			fixedAt = now, since = {};
-			logger::info("hands: the class weapon sat at the hip while drawn - put away and drawn again");
-			p->DrawWeaponMagicHands(false);
-			Tasks::Later(0.9f, [] { if (auto* p2 = RE::PlayerCharacter::GetSingleton(); p2 && !p2->AsActorState()->IsWeaponDrawn()) p2->DrawWeaponMagicHands(true); });
+			// (Dec 8, in game: putting it away to draw it again switched the Alchemist to his flasks in both hands) the model is moved
+			// from the hip's sheath node into the hand, as the game itself does on a draw
+			const bool first = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFirstPerson();
+			auto* root = p->Get3D(first);
+			auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
+			auto* hn = hand ? hand->AsNode() : nullptr;
+			int moved = 0;
+			for (const char* sheathName : { "WeaponAxe", "WeaponSword", "WeaponDagger", "WeaponMace" }) {
+				auto* sh = root ? root->GetObjectByName(sheathName) : nullptr;
+				auto* sn = sh && sh != hand ? sh->AsNode() : nullptr;
+				if (!sn || !hn) continue;
+				std::vector<RE::NiPointer<RE::NiAVObject>> take;
+				for (auto& ch : sn->GetChildren()) if (ch && ch->GetObjectByName("M3:2")) take.push_back(ch);
+				for (auto& ch : take) {
+					sn->DetachChild2(ch.get());
+					ch->local = RE::NiTransform{};
+					hn->AttachChild(ch.get(), true);
+					++moved;
+				}
+			}
+			logger::info("hands: the sickle sat at the hip while drawn - {} model(s) moved into the hand", moved);
 		}
 		void TickWeaponFlame()
 		{

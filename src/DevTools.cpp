@@ -1003,9 +1003,8 @@ namespace coa
 				in >> c >> t;
 				if (c >= 0 && c <= 3) {
 					if (Classes::Get() != c) Classes::Choose(c);
-					// (Dec 8: equipped while the hands were out, the sickle went onto its sheath at the hip and stayed there "drawn") put away
-					// first, then equipped, then drawn
-					if (player->AsActorState()->IsWeaponDrawn()) player->DrawWeaponMagicHands(false);
+					// (Dec 8: equipped while the hands were out, the sickle can land on its sheath at the hip "drawn" - src/Gun.cpp HandWatch
+					// moves it into the hand; putting the hands away first switched the Alchemist to his flasks)
 					Kit::DevGiveClass(c, t);
 					const RE::FormID want = Classes::ClassWeapon(c) ? Classes::ClassWeapon(c)->GetFormID() : 0;
 					Tasks::Later(1.0f, [want] {
