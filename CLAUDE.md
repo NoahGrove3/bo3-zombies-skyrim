@@ -218,6 +218,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   light hit), Tier II Acid Slash (the light's flying slash), Legendary Melt (the special). Its heavy is a plain heavy blow.
 - **The sickle's moves final (Dec 9):** from the clips: Acid Slash **A thin, Keep** (acid_slash_edge; acidslash 0 is the game's
   default), Melt **Keep**. The Herbalist's Sickle is done: model, tier looks, Hooking Slash, Acid Slash, Melt.
+- **The slash's trail (Dec 9):** "Remake the trail effect on the slash to look more realistic instead of leaving green dots behind
+  it" - his picks **Streak ribbon**, **Short (~0.3 s)**: one unbroken streak of the cut's curve swept along its path (overlapping
+  half-lengths, src/Gun.cpp GrowTurned), fading out over 0.3 s; the glint cards are gone. Clips sent for Keep/Redo.
 - **The flasks, all new (Dec 8):** "Since the sickle is acid/posion I want to replace the poison flask and the void flask", then "I
   want new ideas for all of the flasks not just those 2". His six (Black Soul Gem dropped): **Dragonfire Flask** (a pool of
   dragon's-breath flame rolling across the ground a few seconds), **Stormcaller Flask** (a storm cloud dropping real lightning bolts
