@@ -4383,6 +4383,38 @@
  "decided": [
   {
    "when": "2026-12-09",
+   "sys": "flasks",
+   "q": "Flask bottles' design",
+   "pick": "The old round flasks, keeping new 4K textures, new tier layers, each flask's own colour",
+   "where": "chat",
+   "done": "Rebuilt on the round flask (tools/flaskvessels.py build_round)."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "flasks",
+   "q": "Flask bottle effects",
+   "pick": "In the liquid: swirling glowing liquid, the glass lit where it lies; the cork lit and its wisps; no aura; liquid in all six; neck 1.25x",
+   "where": "chat",
+   "done": "Built (round 3)."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "flasks",
+   "q": "Flask bottles, round 3 changes",
+   "pick": "Near-side swirl only; Legendary keeps each colour; one cork effect; a wire coil on every neck",
+   "where": "chat",
+   "done": "Built (round 3b); approved: Approve, put in game."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "flasks",
+   "q": "ElevenLabs flask pictures",
+   "pick": "I'll run them myself; wait for pictures before installing; weapons for other classes: yes, when we get there",
+   "where": "chat",
+   "done": "Six prompts given; the bottles held from install."
+  },
+  {
+   "when": "2026-12-09",
    "sys": "sickle",
    "q": "Acid Slash trail",
    "pick": "Streak ribbon, short (~0.3 s); then Keep",
