@@ -4384,6 +4384,30 @@
   {
    "when": "2026-12-09",
    "sys": "flasks",
+   "q": "Flask bottles from his ElevenLabs pictures",
+   "pick": "Dragonfire wire loop, Stormcaller one spiral, Aetherium foot ring, Gravewell wire over belly, Thu'um dragon plate, Draugr with gravestones; neck as pictured; picture = Legendary; palm-up hold",
+   "where": "chat",
+   "done": "Built (tools/flaskref.py); installed def9399."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "flasks",
+   "q": "Flask bottles, in game",
+   "pick": "Put in game, then screenshots; gravestones and crystal fine as is",
+   "where": "chat",
+   "done": "Installed def9399; screenshots after his test."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "classes",
+   "q": "Sickle from his ElevenLabs picture",
+   "pick": "99% identical; drips yes and falling; picture = Base; flasks first",
+   "where": "chat",
+   "done": "Built (tools/outlineweapon.py); installed def9399."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "flasks",
    "q": "Flask bottles' design",
    "pick": "The old round flasks, keeping new 4K textures, new tier layers, each flask's own colour",
    "where": "chat",

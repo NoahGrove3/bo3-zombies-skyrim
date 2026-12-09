@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '8a2db22'          # (what's on his PC now)
-UPDATED = 'Dec 9, 2026, 3:30 pm'
+BUILD = 'def9399'          # (what's on his PC now)
+UPDATED = 'Dec 9, 2026, 6:40 pm'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -150,9 +150,11 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing='The six new flasks: their bottles are approved (round 3b: the old round flasks, glowing swirling liquid, a wire coil on every neck) and built, but held from your game until you have seen your ElevenLabs pictures (your pick).',
-    next=['Your ElevenLabs flask pictures: any you like become the next pass on the bottles, then they go in your game.', 'Then the six flasks filmed (2-3 Skyrim-effect candidates each, close in first person, far in third person) for your picks; then the Flask Lock Pistol, the Alchemist\'s wonder, then the Summoner.'],
+    doing='Installed for your test (build def9399): the six flask bottles made from your ElevenLabs pictures, held palm up, and the Herbalist\'s Sickle made from your ElevenLabs picture.',
+    next=['Your test: the bottles in your hand and thrown at each tier, the sickle\'s look and its falling drips. Then screenshots and your Keep / Redo.', 'Then the six flasks\' effects filmed (2-3 Skyrim-effect candidates each) for your picks; the Flask Lock Pistol, the Alchemist\'s wonder, then the Summoner.'],
     latest=[
+        '<b>The flask bottles from your pictures</b> (installed): each bottle\'s shape traced from your picture, its liquid your picture itself (the same from every side), the wires, Aetherium brass and medallion, Thu\'um\'s dragon plate and Draugr\'s knot pendant modelled. Your picture is Legendary; Base is dimmer. Held in your palm, palm up, fingers round the bottom.',
+        '<b>The Herbalist\'s Sickle from your picture</b> (installed): cut on its outline in its own colours at 4K, the knotwork engravings and the three skulls raised, the drops on the edge, and drops that swell and fall from five points. Base glows green as pictured; Tier I adds the glow, Tier II the mist, Legendary the pulse.',
         '<b>Flask bottles approved</b> (round 3b): the old round flasks in new 4K textures, each filled with its own glowing, swirling liquid (its cloud, crystal, void, mist or runes floating in it), the glass lit where the liquid lies, one element effect off the cork (Dragonfire\'s burning wick), a wire coil on every neck, the neck 1.25x longer so the bottom shows in hand. Legendary keeps each colour. Held from your game until you see your ElevenLabs pictures.',
         '<b>ElevenLabs</b>: it makes pictures, not 3D models, so a picture you like becomes the reference I build from. Your picks: you run the six flask prompts yourself; for the other classes\' weapons, yes, when we get there.',
         '<b>Fixed: the sickle at your hip while drawn</b> (your "won\'t stay drawn"). Equipped while your hands were already out, it went onto its sheath and swung from there. Now it is put away and drawn again into your hand.',
@@ -171,7 +173,7 @@ NOW = dict(
     ])
 
 STEPS = [
-    dict(id='dec9_eleven', what='Run the six flask prompts on ElevenLabs and send me the pictures you like', how='The prompts are in our chat (Dec 9, 3:20 pm), one per flask. The approved bottles wait for these; any picture you pick becomes the next pass on that bottle.'),
+    dict(id='dec9_test', what='Test the new flask bottles and the sickle', how='Build def9399 is installed. Equip the Alchemist: hold each flask (palm up), throw it, and look at the sickle at each tier. Leave Keep / Redo and notes in the workshop, or tell me.'),
     dict(id='dec8_spellmods', what='Delete Data\\_to_delete\\spellmods_dec8 when you are sure', how='It holds the spell mods taken out today and the old Plugins.txt. To put one back, move its files into Data and add its line back.'),
     dict(id='dec8_refs', what='Send the reference pictures for the next class weapons', how='Each one is made the sickle\'s way from your picture: a clean side view on a plain background works best. Next up: the Summoner\'s Void Staff.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
