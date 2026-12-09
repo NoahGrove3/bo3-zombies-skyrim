@@ -181,7 +181,22 @@ def game(key, picture):
     mats['m1'] = f'diffuse={SD} normal={SN} spec=0.8 gloss=60 alpha=0 doublesided=0'
     mats['m2'] = mats['m0']; mats['m3'] = mats['m0']
     for m in ('m0', 'm1', 'm2', 'm3'): pw.ROUGH.pop(m, None)
-    pw.finish(M, key, mats, None, 'WeaponAxe')
+    # (Dec 8, in game: Skyrim's effect shaders laid by the game reached the whole body - "attach to" places only their particles; the
+    # membrane covers the actor) the tier layers are the blade's own triangles again, a hair above them, in Skyrim's own effect
+    # textures: the enchantment glow (EnchGreenFXShader's own fill, Effects\EnchFlameProject01.dds) and the poison mist
+    # (ChaurusPoisonFXShader's own fill, Effects\CloudTileFrostSmall.dds), flowing along the blade. The game shows each from its
+    # tier (src/Gun.cpp SickleLook): they can never leave the blade's shape
+    Vb = kit(body['V']); Nb = kit(body['N']); Fb = body['F'][isb]; used = np.unique(Fb)
+    re_ = -np.ones(len(Vb), int); re_[used] = np.arange(len(used)); TT = re_[Fb]
+    P = Vb[used]; Nv = Nb[used] / (np.linalg.norm(Nb[used], axis=1, keepdims=True) + 1e-9)
+    span = float(np.ptp(P, axis=0).max())
+    fx = pw.Fx()
+    for nm, tex, col, off, sc, flow, uvk in (('glow', 'Effects\\EnchFlameProject01.dds', '0.25,1,0.3,1', 0.035, 1.25, 3.0, 2.0),
+                                              ('mist', 'Effects\\CloudTileFrostSmall.dds', '0.3,0.85,0.25,1', 0.11, 0.55, 7.0, 1.2)):
+        Q = P + Nv * off
+        UV = np.stack([(Q[:, 0] + Q[:, 2]) / span * uvk, Q[:, 1] / span * uvk * 2.0], 1)
+        fx.mesh(f'{key}_fx_{nm} tex={tex} color={col} scale={sc} blend=add vscroll={flow}', Q, Nv, UV, TT)
+    pw.finish(M, key, mats, fx.L, 'WeaponAxe')
     MD = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin'
     shutil.copyfile(MD / 'ref' / f'{key}.nif', MD / 'classweap' / f'{key}.nif')     # (the file the game holds: src/Classes.cpp OurLook)
     # (Dec 8: the acid film and its drop are gone - "the dripping effect on the weapon tip doesn't look right"; the blade's look is

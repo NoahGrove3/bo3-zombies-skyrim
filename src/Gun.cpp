@@ -2716,82 +2716,54 @@ namespace coa
 		//   d  the green enchantment glow (EnchGreenFXShader)     e  poison mist (ChaurusPoisonFXShader)     f  both
 		// (Noah, Dec 8: "I want to do the [sickle] weapon effects for each tier" - his pick "A new layer each tier") the sickle's look is
 		// Skyrim's own effect shaders, laid by the game on the blade's own shape (the model's "M3" shape, tools/outlineweapon.py):
-		//   Tier I    the green enchantment glow (EnchGreenFXShader)
-		//   Tier II   the glow, and poison mist rising off the blade (ChaurusPoisonFXShader)
-		//   Legendary both, and a brighter slow pulse over them (the glow's own shader again, made here brighter and pulsing)
-		RE::TESEffectShader* PulseShader(RE::TESEffectShader* a_src)
-		{
-			static RE::TESEffectShader* made = nullptr;
-			if (!a_src || made) return made;
-			auto* fac = RE::IFormFactory::GetConcreteFormFactoryByType<RE::TESEffectShader>();
-			auto* c = fac ? fac->Create() : nullptr;
-			if (!c) return nullptr;
-			c->data = a_src->data;
-			c->fillTexture.textureName = a_src->fillTexture.textureName;
-			c->particleShaderTexture.textureName = a_src->particleShaderTexture.textureName;
-			c->holesTexture.textureName = a_src->holesTexture.textureName;
-			c->membranePaletteTexture.textureName = a_src->membranePaletteTexture.textureName;
-			c->particlePaletteTexture.textureName = a_src->particlePaletteTexture.textureName;
-			c->data.fillTextureEffectFullAlphaRatio = std::min(1.0f, c->data.fillTextureEffectFullAlphaRatio * 1.6f + 0.15f);
-			c->data.fillTextureEffectPersistentAlphaRatio = std::min(1.0f, c->data.fillTextureEffectPersistentAlphaRatio * 1.6f + 0.15f);
-			c->data.fillTextureEffectAlphaPulseAmplitude = 0.6f;
-			c->data.fillTextureEffectAlphaPulseFrequency = 0.7f;
-			return made = c;
-		}
+		//   Tier I    the green enchantment glow (EnchGreenFXShader's own texture)
+		//   Tier II   the glow, and poison mist flowing over the blade (ChaurusPoisonFXShader's own texture)
+		//   Legendary both, and the blade's own glow map pulsing
+		// (Dec 8, the tier pictures: the glow and the mist laid by the game covered the whole body - Skyrim's effect shaders take the
+		// actor; their "attach to" places only particles) the layers are shapes in the model now - the blade's own triangles a hair
+		// above it, in Skyrim's own effect textures (tools/outlineweapon.py: sickle_fx_glow, EnchGreenFXShader's fill; sickle_fx_mist,
+		// ChaurusPoisonFXShader's fill) - shown from their tier, only while the sickle is in the hand. They cannot leave the blade.
 		void SickleLook(RE::PlayerCharacter* p, int a_tier)
 		{
-			static RE::NiAVObject* had[2] = { nullptr, nullptr };
-			static int             hadTier = 0;
-			auto* glow = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0005D606);
-			auto* mist = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0010CC64);
-			auto* pulse = PulseShader(glow);
-			RE::NiAVObject* now[2] = { nullptr, nullptr };
-			if (p && a_tier >= 1 && p->Is3DLoaded()) {
-				const bool firstView = RE::PlayerCamera::GetSingleton() && RE::PlayerCamera::GetSingleton()->IsInFirstPerson();
-				for (int k = 0; k < 2; ++k) {
-					if ((k == 1) != firstView) continue;
-					auto* root = p->Get3D(k == 1);
-					auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
-					auto* hn = hand ? hand->AsNode() : nullptr;
-					if (!hn) continue;
-					for (auto& ch : hn->GetChildren()) {   // (the sickle itself in the hand - not while it hangs at the hip)
-						auto* model = ch && std::string_view(ch->name.c_str()).starts_with("Weapon") ? ch->AsNode() : nullptr;
-						if (!model) continue;
-						now[k] = model;
-						for (auto& sh : model->GetChildren()) if (sh && std::string_view(sh->name.c_str()).starts_with("M3")) now[k] = sh.get();
-						break;
-					}
+			if (!p || !p->Is3DLoaded()) return;
+			static bool cleaned = false;   // (the leaked shaders of builds 14be2d8-72ab092, still on a save: taken off once)
+			if (!cleaned) {
+				cleaned = true;
+				auto* glow = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0005D606);
+				auto* mist = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0010CC64);
+				if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
+					if (e && !e->finished && e->target.get().get() == p && e->effectData && (e->effectData == glow || e->effectData == mist)) e->finished = true, e->lifetime = 0.0f;
+					return RE::BSContainer::ForEachResult::kContinue;
+				});
+			}
+			const float sec = std::chrono::duration<float>(std::chrono::steady_clock::now().time_since_epoch()).count();
+			static std::string said;
+			std::string now;
+			for (int k = 0; k < 2; ++k) {
+				auto* root = p->Get3D(k == 1);
+				if (!root) continue;
+				auto* hand = root->GetObjectByName("WEAPON");
+				auto inHand = [&](RE::NiAVObject* o) { for (auto* q = o ? o->parent : nullptr; q; q = q->parent) if (q == hand) return true; return false; };
+				for (auto [name, from] : { std::pair{ "sickle_fx_glow", 1 }, std::pair{ "sickle_fx_mist", 2 } }) {
+					auto* o = root->GetObjectByName(name);
+					if (!o) continue;
+					const bool show = a_tier >= from && inHand(o);
+					o->SetAppCulled(!show);
+					if (show) now += std::string(k ? "1st " : "3rd ") + name + " ";
+				}
+				// (Noah, Dec 8: "the glow pulsing animation is going a little past the tip") the Legendary pulse is the blade's own glow
+				// map (its material's emissive) swelling and easing, on its own surface
+				auto* m3 = root->GetObjectByName("M3:2");
+				auto* g = m3 && inHand(m3) ? m3->AsGeometry() : nullptr;
+				auto* lp = g ? netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;
+				if (lp) {
+					static std::unordered_map<RE::BSLightingShaderProperty*, float> base;
+					const float b = base.try_emplace(lp, lp->emissiveMult).first->second;
+					lp->emissiveMult = a_tier >= 3 ? b * (1.9f + 0.9f * std::sin(sec * 6.2832f * 0.7f)) : b;
+					if (a_tier >= 3) now += "pulse ";
 				}
 			}
-			if (static std::tuple<int, void*, void*> seen{ -9, nullptr, nullptr }; seen != std::tuple<int, void*, void*>{ a_tier, now[0], now[1] }) {
-				seen = { a_tier, now[0], now[1] };
-				logger::info("sickle look: seen tier {} third {} first {}", a_tier, now[0] ? now[0]->name.c_str() : "-", now[1] ? now[1]->name.c_str() : "-");
-			}
-			// (Noah, Dec 8: "the glow pulsing animation is going a little past the tip of the model so it leaves a point detached") the
-			// Legendary pulse is no longer a second shader laid over the blade: the blade's own glow map (its material's emissive) swells
-			// and eases, on the blade's own surface - it cannot reach past the point
-			for (auto* n : now) {
-				auto* g = n ? n->AsGeometry() : nullptr;
-				auto* lp = g ? netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;
-				if (!lp) continue;
-				static std::unordered_map<RE::BSLightingShaderProperty*, float> base;
-				const float b = base.try_emplace(lp, lp->emissiveMult).first->second;
-				const float sec = std::chrono::duration<float>(std::chrono::steady_clock::now().time_since_epoch()).count();
-				lp->emissiveMult = a_tier >= 3 ? b * (1.9f + 0.9f * std::sin(sec * 6.2832f * 0.7f)) : b;
-			}
-			if (now[0] == had[0] && now[1] == had[1] && a_tier == hadTier) return;
-			if (p) if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
-				// (the mist is also the acid's look on the struck dead - only what's laid on you is taken off)
-				if (e && !e->finished && e->target.get().get() == p && e->effectData && (e->effectData == glow || e->effectData == mist || e->effectData == pulse)) e->finished = true, e->lifetime = 0.0f;
-				return RE::BSContainer::ForEachResult::kContinue;
-			});
-			had[0] = now[0], had[1] = now[1], hadTier = a_tier;
-			for (auto* n : now) {
-				if (!n) continue;
-				if (glow) p->ApplyEffectShader(glow, -1.0f, nullptr, false, false, n, false);
-				if (a_tier >= 2 && mist) p->ApplyEffectShader(mist, -1.0f, nullptr, false, false, n, false);
-				logger::info("sickle look: tier {} on {} (glow{}{})", a_tier, n->name.c_str(), a_tier >= 2 ? ", mist" : "", a_tier >= 3 ? ", its glow map pulsing" : "");
-			}
+			if (now != said) said = now, logger::info("sickle look: tier {} - {}", a_tier, now.empty() ? "nothing shown (not in the hand)" : now);
 		}
 		// (Noah, Dec 8: "the sickle won't stay drawn"; "the weapon attached to the player's hip, like it's unequipped during the swing")
 		// a class weapon equipped while the hands were already out goes onto its sheath at the hip, and the game still counts it
