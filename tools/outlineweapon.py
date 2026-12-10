@@ -25,7 +25,7 @@ W = {
                     src='build/flaskref/up/sickle.png', src_crop=(0, 20), src_scale=2.0,
                     domes=[(663, 205, 34, 2.2), (622, 243, 21, 1.5), (712, 238, 21, 1.5)], relief=0.32,
                     smooth=3.0, sdf_blur=2.5, geo_relief=0.0, grip=(785, 1262),   # (Dec 9: "too rough", "the handle looks broken and really sharp and pointy" - his picks "Smooth shape, detail in texture", "Round grip")
-                    drips=[]),   # (Dec 9, 18:40: "Remove the dripping from the blade please it's not falling the right way and looks wrong")
+                    clean_edge={}, drips=[]),   # (Dec 9, 18:40: "Remove the dripping from the blade please it's not falling the right way and looks wrong")
      'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
@@ -51,6 +51,27 @@ def grain(rel, size, crop=(700, 700, 512)):
     return np.clip(np.tile(g, reps)[:size[0], :size[1]], 0.78, 1.22)
 
 
+def clean_edge(mask, big, k=25, tip=(66, 93), zone=130, sig=9.0):
+    """the picture's hanging acid drops cut off the blade's edge, and its point brought to one sharp tip (no drop on it)"""
+    r, g, b = big[..., 0], big[..., 1], big[..., 2]
+    gr = ((g > r * 1.35) & (g > b * 1.2) & (g > 55)).astype(np.uint8)
+    near = cv2.dilate(gr, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))) > 0
+    op = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    H, W = mask.shape; yy, xx = np.mgrid[0:H, 0:W]
+    d = np.hypot(xx - tip[0], yy - tip[1])
+    sm = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), sig) > 0.5).astype(np.uint8)
+    out = np.where(near, sm & op | sm & (cv2.GaussianBlur(op.astype(np.float32), (0, 0), sig) > 0.5), mask).astype(np.uint8)
+    out[d < zone] = op[d < zone]
+    ring = (op > 0) & (d >= zone - 12) & (d < zone)
+    ys, xs = np.where(ring)
+    if len(xs):
+        a = np.arctan2(ys - tip[1], xs - tip[0]); i, j = a.argmin(), a.argmax()
+        tri = np.array([[tip[0], tip[1]], [xs[i], ys[i]], [xs[j], ys[j]]], np.int32)
+        cv2.fillPoly(out, [tri], 1)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(out); out = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
+    return out
+
+
 def build(key, picture, out):
     w = W[key]
     if w.get('src'):   # (the picture at 2x its own pixels, from its 4x upscale; turned so the handle hangs down)
@@ -72,6 +93,8 @@ def build(key, picture, out):
     if w.get('smooth'):   # (Noah, Dec 9: "it looks too rough. I need it to look smoother") the outline itself smoothed: no teeth or spikes
         mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), w['smooth']) > 0.5).astype(np.uint8)
         n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
+    if w.get('clean_edge') is not None:   # (Noah, Dec 9, 19:47: "make the sickle blade a clean and sharp blade without the droplet parts on the model")
+        mask = clean_edge(mask, big, **w['clean_edge'])
     ys, xs = np.where(mask); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
     k = w['length'] / (y1 - y0)                                     # units per worked pixel
     cx = np.median(xs[ys > y0 + 0.7 * (y1 - y0)])                    # the handle's axis

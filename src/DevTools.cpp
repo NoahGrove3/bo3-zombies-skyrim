@@ -287,7 +287,6 @@ namespace coa
 				return;
 			}
 			if (cmd == "acidslash") { int n = 0; in >> n; Classes::DevAcidSlash(n); return; }
-			if (cmd == "flaskaura") { int n = 0; in >> n; Classes::DevFlaskAura(n); return; }
 			if (cmd == "flasklook") { int e = 0, n = 0; in >> e >> n; Classes::DevFlaskLook(e, n); return; }
 			if (cmd == "flaskhold") { float x = 0, y = 0, z = 0, a = 0, b = 0, c = 0, k = 1; in >> x >> y >> z >> a >> b >> c >> k; Classes::DevFlaskHold(x, y, z, a, b, c, k); return; }
 			if (cmd == "wfdiag") { Gun::DevWfDiag(); return; }

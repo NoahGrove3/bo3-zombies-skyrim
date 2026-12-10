@@ -536,7 +536,6 @@ namespace coa
 		void               DevSpecialReady();   // (dev: specialready) every class weapon's Special one kill from charged
 		void               DevAcidSlash(int a_look);   // (dev: acidslash <0|1>) the sickle's acid slash candidate: the thin hooked cut, the heavy one
 		void DevFlaskLook(int a_el, int a_look);   // dev: flasklook <slot 0-5> <look>
-		void DevFlaskAura(int a_look);   // dev: flaskaura <look> - the Legendary bottle's particles (each candidate for his pick)
 		void DevFlaskHold(float a_x, float a_y, float a_z, float a_rx, float a_ry, float a_rz, float a_s);   // dev: flaskhold
 		bool               FlaskSwingBlocked(bool a_left);  // a flask in that hand whose next throw isn't ready (its swing held back)
 		RE::TESObjectWEAP* AlchemistKnife();

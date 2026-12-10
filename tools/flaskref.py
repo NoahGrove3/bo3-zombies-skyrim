@@ -12,7 +12,7 @@ How each is made:
   * wires, straps and their curls: tubes on the picture's paths, in our 4K iron and brass
   * the front pieces (Thu'um's dragon plate, Draugr's knot pendant): relief plates cut from the picture
   * tiers (picture = Legendary): the liquid's own light - the picture's glow added over it - grows o0 (Base) 0.35, o1 0.55, o2 0.8,
-    o3 1.0; the cork's effect from Tier II (Dragonfire's wick always burning); a few fine sparks at Legendary
+    o3 1.0; the element alive inside the glass from Tier I, livelier each tier (tools/flaskinside.py); nothing outside the glass
 
     python3 tools/flaskref.py [keys] [--turntable dir [--clip]] [--nif]
 """
@@ -30,25 +30,25 @@ REF = ROOT / 'references' / 'flasks'
 UP = ROOT / 'build' / 'flaskref' / 'up'          # (4x of the crop x 380..900, y 0..720)
 CROP_X = 380
 TEXDIR = fv.TEXDIR
-T4 = dict(fv.TEX4, glass_gravewell2=fv.T4 + 'glass_gravewell2_d.dds')
+T4 = dict(fv.TEX4, glass_gravewell2=fv.T4 + 'glass_gravewell2_d.dds', glass_thick=fv.T4 + 'glass_thick_d.dds', white=fv.T4 + 'white.dds')
 
 # ---------------------------------------------------------------- each picture read off: (y, r) in its pixels, top to bottom
 SPEC = {
     'dragonfire': dict(cx=628, base=700, level=425, glass=[(140, 44), (140, 51), (160, 51), (165, 44), (250, 42), (330, 43), (350, 52), (362, 66),
                        (375, 88), (390, 108), (410, 132), (440, 155), (480, 168), (530, 173), (580, 168), (620, 155), (650, 135), (665, 120),
                        (672, 118), (698, 114), (700, 0)],
-                       cork=[(107, 0), (107, 37), (110, 39), (138, 39), (165, 41)], wire='iron', glasstex='storm'),
+                       cork=[(107, 0), (107, 37), (110, 39), (138, 39), (165, 41)], wire='iron', glasstex='thick'),
     'storm':      dict(cx=640, base=688, level=370, glass=[(95, 44), (95, 52), (118, 52), (122, 43), (200, 42), (290, 44), (300, 50), (310, 62),
                        (320, 95), (335, 130), (360, 160), (400, 182), (450, 193), (500, 195), (550, 190), (600, 172), (640, 145), (668, 115),
                        (680, 100), (686, 96), (688, 0)],
-                       cork=[(52, 0), (52, 42), (56, 44), (95, 39), (118, 41)], wire='iron', glasstex='storm'),
+                       cork=[(52, 0), (52, 42), (56, 44), (95, 39), (118, 41)], wire='iron', glasstex='thick'),
     'draugr':     dict(cx=640, base=695, level=290, glass=[(100, 50), (100, 60), (140, 58), (150, 48), (220, 47), (280, 50), (295, 65), (310, 100),
                        (330, 150), (360, 180), (400, 200), (450, 212), (500, 215), (550, 210), (600, 190), (640, 160), (670, 125), (688, 100),
                        (695, 0)],
                        cork=[(62, 0), (62, 55), (66, 58), (100, 56), (140, 48)], wire='iron', glasstex='draugr'),
     'aetherium':  dict(cx=640, base=702, level=135, glass=[(130, 43), (200, 43), (270, 50), (285, 75), (305, 120), (330, 160), (370, 190), (420, 207),
                        (470, 212), (520, 205), (570, 185), (610, 160), (640, 148), (700, 140), (702, 0)],
-                       cork=[(22, 0), (22, 53), (26, 56), (70, 55), (130, 44)], wire='brass', glasstex='aetherium'),
+                       cork=[(22, 0), (22, 53), (26, 56), (70, 55), (130, 44)], wire='brass', glasstex='thick'),
     'gravewell':  dict(cx=640, base=695, level=370, glass=[(110, 50), (110, 57), (126, 55), (132, 41), (180, 42), (250, 50), (270, 58), (290, 80),
                        (320, 130), (350, 170), (400, 200), (450, 215), (480, 220), (530, 218), (580, 200), (630, 165), (670, 130), (688, 112),
                        (695, 0)],
@@ -56,11 +56,10 @@ SPEC = {
     'thuum':      dict(cx=640, base=702, level=170, glass=[(145, 42), (145, 50), (165, 50), (170, 42), (290, 44), (320, 58), (350, 78), (375, 110),
                        (390, 150), (410, 190), (450, 212), (500, 222), (540, 222), (580, 212), (620, 190), (660, 160), (690, 135), (700, 128),
                        (702, 0)],
-                       cork=[(105, 0), (105, 36), (109, 38), (145, 37), (170, 40)], wire='iron', glasstex='storm'),
+                       cork=[(105, 0), (105, 36), (109, 38), (145, 37), (170, 40)], wire='iron', glasstex='thick'),
 }
-WISP = {'dragonfire': None, 'storm': ('shock', '0.6,0.7,1'), 'draugr': ('frost', '0.85,0.92,1'), 'aetherium': ('sun', '1,0.9,0.6'),
-        'gravewell': ('void', '0.75,0.4,1'), 'thuum': ('wind', '0.9,0.95,1')}
 GLOW = (0.35, 0.55, 0.8, 1.0)     # (picture = Legendary: Base, Tier I, II, Legendary)
+INSIDE = ((10, 0.45), (20, 0.75), (30, 1.1))   # (the inside's animation, Tier I, II, Legendary: frames a second, strength)
 
 _PIC = {}
 
@@ -247,6 +246,9 @@ def build(key):
     b.mat('glass', T4['glass_' + S['glasstex']], T4['glass_n'], spec=2.4, gloss=200, alpha='blend')
     g = part(key, S['glass'])
     b.add('glass', 'glass', dict(g, UV=g['UV'] * [3, 3]))
+    # (Noah, Dec 9, 19:47: "it's literally invisible" - his pick "Like real thick glass") thicker glass, and its edge catching the light
+    # as real glass does where you look along it
+    b.fxmesh('glassrim', 0, T4['white'], '0.5,0.55,0.6,1', 0.9, g['V'] + g['N'] * 0.15, g['UV'], g['F'], extra=' rim=1', N=g['N'])
     # the cork, in the picture's own cork
     b.mat('cork', unwrap2(key, S['cork'], 'cork'), T4['cork'][1], spec=0.2, gloss=12)
     b.add('cork', 'cork', part(key, S['cork'], 48))
@@ -266,7 +268,7 @@ def build(key):
         V_, N_, UV_, F_ = fl.tube(np.hstack([2 * t, base - 107 + 47 * t, 0 * t]), 9 - 2 * t[:, 0], 10)
         b.mat('wick', *T4['cloth'], spec=0.3, gloss=14)
         b.add('wick', 'wick', dict(V=V_, N=N_, UV=UV_, F=np.asarray(F_)))
-        b.card('flame', 0, 'CurseOfAlduin\\fx\\alch_fire.dds', '1,0.8,0.55', 1.8, (2, base - 40, 0), 34, flip='16x8 fps=50 phase=0.1')
+        # (Dec 9: "Nothing outside and the [cork] wisp should be gone" - the wick no longer burns)
     elif key == 'storm':
         W('coil', helix(S, 110, 300, 2.5, 46, phase=-0.6), 6)
         P = on_glass(S, [(640 - 40, 300), (615, 312)], off=4)
@@ -338,12 +340,18 @@ def build(key):
     Lg = dict(L, V=L['V'] + L['N'] * 0.6)
     for t, k in enumerate(GLOW):
         b.fxmesh(f'o{t}_glow', -t if t else -10, tex, '1,1,1,1', 0.55 * k, Lg['V'], Lg['UV'], Lg['F'], extra=' single=1', N=Lg['N'])
-    # the cork's effect (one), from Tier II
-    if WISP[key]:
-        w, tint = WISP[key]
-        b.card('t2_wisp', 2, f'CurseOfAlduin\\fx\\alch_{w}.dds', tint, 1.6, (0, base - S['cork'][0][0] + 40, 0), 40, flip='16x8 fps=60 phase=0.00')
-    # (Dec 9: the flat spark cards gone - "3D real particle effects coming from the bottle": Skyrim's own, hung on it by the game)
-    b.fit(24.0)
+    # (Noah, Dec 9: "Make the inside of the bottle have the cool animations" - his picks "Each element alive", "Nothing outside and
+    # the [cork] wisp should be gone", "Grows each tier") the element alive inside the glass: its flipbook (tools/flaskinside.py) laid
+    # over the liquid's near side, a third of the belly a cell; Base still, Tier I slow and dim, Tier II livelier, Legendary in full
+    import flaskinside as fi
+    ftex = fi.TEXREL(key)
+    keep = ~np.all(top[L['F']], axis=1)                       # (not on the liquid's flat top)
+    Fi = L['F'][keep]
+    Vi = L['V'] + L['N'] * 0.3
+    UVi = L['UV'] / fi.N
+    for t, (fps, k) in enumerate(INSIDE, start=1):
+        b.fxmesh(f'o{t}_inside', -t, ftex, '1,1,1,1', k, Vi, UVi, Fi, extra=f' single=1 flip={fi.N}x{fi.N} fps={fps} phase=0.0', N=L['N'])
+    b.fit(16.0)   # (Dec 9, 19:47: "the flask size needs to be smaller so it fits in the players palm" - "Fits the palm", 2/3)
     return b
 
 

@@ -85,6 +85,11 @@ def glass(name, tint, alpha0, seed):
     return save(np.dstack([col, a * 255]), f'fl4k_glass_{name}_d.dds', True)
 
 
+def white():
+    """a plain light (the glass's edge catching the light: tools/flaskref.py rim)"""
+    return save(np.full((64, 64, 3), 255.0), 'fl4k_white.dds', False)
+
+
 def glass_n():
     streak = up(noise(1024, 1.4, 501, aniso=(0.08, 1.0)))
     return save(normal(streak * 2.0 + fine(502, 0.7) * 0.15, 3.0), 'fl4k_glass_n.dds', False)
@@ -351,5 +356,7 @@ def make():
 
 if __name__ == '__main__':
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == 'glass_thick':   # (Noah, Dec 9, 19:47: "make the flasks glass not as transparent it's literally invisible" - "Like real thick glass")
+        print(glass('thick', (0.86, 0.9, 0.93), 0.2, 431), glass('draugr', (0.78, 0.9, 1.0), 0.32, 400 + 6), white()); sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'glass_thuum': print(glass('thuum', (0.4, 0.42, 0.46), 0.38, 400 + 5)); sys.exit()
     print(make() if len(sys.argv) < 2 else {k: globals()[k]() for k in sys.argv[1:]})

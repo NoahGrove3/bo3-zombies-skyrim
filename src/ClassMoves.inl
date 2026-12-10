@@ -198,12 +198,12 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		Gun::SlashSpec sl;
 		AcidSlashLook(sl);
 		sl.from = Gun::SwingFrom();
-		sl.dir = Gun::SwingDir();
-		// (Dec 8-9, filmed: aimed with the view looking up it flew off into the sky; aimed a little down it struck the ground a metre
-		// out and was gone in a flash) a cut flying level at the height of the dead's chests, never into the ground
-		sl.dir.z = 0.0f;
-		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
+		// (Noah, Dec 9, 19:47: "For the sickle slashes make them fly in the direction the player is looking") straight at where the
+		// crosshair is (up and down too), from in front of your eyes
 		sl.from.z = std::max(sl.from.z, me.z + 80.0f);
+		sl.dir = Gun::CrosshairPoint(1500.0f) - sl.from;
+		if (sl.dir.Length() < 50.0f) sl.dir = Gun::SwingDir();
+		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
 		sl.keepFrom = true;
 		sl.roll = Gun::SwingRoll(sl.dir);   // (the blade's own angle: set again as it leaves the blade - src/Gun.cpp TickSlashes)
 		sl.scale = 1.5f + 0.15f * static_cast<float>(t - 2);   // (Dec 9, filmed: at 1.0 it read too faintly from behind)

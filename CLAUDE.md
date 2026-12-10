@@ -57,9 +57,15 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
 
 - Ask multiple-choice questions. Never assume, and never decide for him. Ask as many
   questions as needed.
-- Pick effects from recorded clips of 2-3 candidates, through a multiple-choice question.
-  When an effect has no match in a mod or in vanilla Skyrim, ask first.
-- Ask about every change before it's built.
+- **Speed without losing quality (Dec 9, his picks, "You've been at this one step for a long time now"):**
+  - **I check it in game first:** before anything reaches him, I look at it in his game myself (hand, bottle, blade, close up)
+    and fix whatever breaks these rules. He only sees what already passes.
+  - **One candidate, not 2-3:** I build my best version from his words and show it; he says Keep or what to change.
+  - **Small calls are mine:** sizes, speeds, brightness and the like, inside these rules - listed in the workshop for him to
+    overrule. Anything new is still asked first.
+  - **Whole batches:** all of a set (e.g. all six flasks, every tier) in one build and one test round, reviewed together.
+- When an effect has no match in a mod or in vanilla Skyrim, ask first.
+- Ask about every new change before it's built.
 
 ## 4. The workshop (one permanent artifact)
 
@@ -315,6 +321,20 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the tops now take the swirl laid flat, the round parts are cut in thirds (UVs 0..1), and the liquid's added light is a third as
   strong (it blew out white). His saves from before Dec 8 need the removed spell mods: his pick "delete that save, make a new
   character" (the save moved to Saves\_to_delete; the test character's save is CurseOfAlduinFilm).
+- **The bottles' life is inside (Dec 9, 19:30):** the Legendary particle candidates (Skyrim's hand effects hung on the bottle) were
+  filmed; his answer: "Make the inside of the bottle have the cool animations", look 0 "Not what I want". His picks: **Each element
+  alive** (Dragonfire flames licking up inside, Stormcaller small bolts flickering through its cloud, Draugr's Breath frost growing and
+  mist drifting round the gravestones, Aetherium sparks circling the crystal, Gravewell the void turning into a dark core, Thu'um the
+  runes lighting one after another as wind swirls); **Nothing outside** - "the [cork] wisp should be gone" (Dragonfire's wick unlit
+  too); **Grows each tier** (Base still, Tier I slow, Tier II livelier, Legendary in full). tools/flaskinside.py, laid in by
+  tools/flaskref.py. (Found then: the held bottle's root is named "Weapon  (<id>)" in game, so its tier layers had never been hidden.)
+- **His test round, 19:47 (Dec 9):** "make the sickle blade a clean and sharp blade without the droplet parts on the model"; "make the
+  flasks glass not as transparent it's literally invisible" - his pick **Like real thick glass**; "The flasks liquid needs to be
+  animated"; "the flask size needs to be smaller so it fits in the players palm" - his pick **Fits the palm** (about 2/3 of before);
+  "The hand should be holding the flask from the bottom with their fingers wrapped around it"; "the flask is shaking in my players hand
+  ... my players fingers are straight when holding the flask"; "my mouse sensitivity is extremely high ... when I use controller
+  anytime I hit left trigger it makes my camera spazz out"; "remove the element effect above the flask corks"; "For the sickle slashes
+  make them fly in the direction the player is looking."
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
