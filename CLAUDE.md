@@ -335,6 +335,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   ... my players fingers are straight when holding the flask"; "my mouse sensitivity is extremely high ... when I use controller
   anytime I hit left trigger it makes my camera spazz out"; "remove the element effect above the flask corks"; "For the sickle slashes
   make them fly in the direction the player is looking."
+- **The grip, clean (Dec 9, 21:31):** "The flask bottle should be in the center of the hand but I don't want fingers clipping through the
+  bottle it needs to look super clean and realistic" - the bottle's foot on the palm's middle, each finger closed round its belly and
+  stopped at the glass (src/Gun.cpp BottleInHand, PoseFlaskHand; dev `flaskcurl <k> <along> <pad> <side>` to tune in game).
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class

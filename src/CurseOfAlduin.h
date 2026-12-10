@@ -994,7 +994,7 @@ namespace coa
 		void                  LobHomeLast(RE::Actor* a_to);  // the last thing lobbed flies home to that one, through anything
 		void                  StartThrow(bool a_left, std::function<void()> a_release);  // the underhand throw on that arm; a_release at the top of the swing
 		bool                  Throwing();  // the Light Orb over your head, lit or put away
-		void                  DevFlaskCurl(float a_k);   // dev: flaskcurl <k> - the held flask's finger curl, times k
+		void                  DevFlaskCurl(float a_k, float a_along, float a_pad, float a_side);   // dev: flaskcurl <k> <along> <pad> <side> - the held flask's grip and seat
 		void                  Lob(const std::string& a_model, const RE::NiPoint3& a_from, const RE::NiPoint3& a_vel, float a_scale, std::function<void(const RE::NiPoint3&)> a_land, float a_spin = 12.0f, float a_grav = 900.0f);  // (a_spin 0: it flies nose first - a meteor)  // a thrown thing flown on its arc; a_land where it comes down
 		void                  Hazard(const std::string& a_model, const RE::NiPoint3& a_at, float a_scale, float a_life, float a_yaw = 0.0f, std::vector<RE::ObjectRefHandle>* a_placed = nullptr);  // a model of light lingering a_life seconds where it's set (drawn as the flasks' ground fires are)
 		RE::ObjectRefHandle   PlaceAt(RE::TESBoundObject* a_obj, const RE::NiPoint3& a_at, float a_yaw);  // a placed object made at the point itself (its 3D drawn there, not made at the player and moved)

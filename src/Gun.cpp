@@ -1820,6 +1820,7 @@ namespace coa
 		// back on: the held bottle's middle at its origin (tools/flaskref.py fit), its base half its height below
 		constexpr bool kPalmHold = true;
 		float g_holdW[2]{};
+		float g_palmAlong = 0.45f, g_palmPad = 1.6f, g_palmSide = 0.0f;   // (dev: flaskcurl <k> <along> <pad> <side> - where the bottle sits on the palm)
 		float g_curlK = 1.6f;   // (dev: flaskcurl <k> - the fingers' curl round the bottle, times this; 1.6 from the tries in game, Dec 9 - 1 read straight, 3 closed over the bottle)
 		const char* HandBone(bool a_left, const char* a_what)
 		{
@@ -1856,6 +1857,43 @@ namespace coa
 			a_centre = hand->world.translate * 0.45f + knuckles * 0.55f + n * (1.2f * hand->world.scale);
 			return true;
 		}
+		// (Noah, Dec 9, 21:31: "The flask bottle should be in the center of the hand but I don't want fingers clipping through the bottle it
+		// needs to look super clean and realistic") where the bottle sits, worked out once in the hand bone's own frame for both the pose and
+		// the placing: its foot on the middle of the palm (between the wrist and the knuckles of all four fingers), its belly a sphere the
+		// fingers close round and stop at
+		float FlaskBase(int a_el) { return a_el >= 0 && a_el <= 5 ? 8.0f : a_el == 6 ? 15.76f : 10.67f; }   // (the bottles 2/3 the size - "Fits the palm")
+		// each bottle's belly: its middle's height above the foot and its radius, in the model's units (tools/flaskref.py, fit 16)
+		constexpr float kBelly[6][2] = { { 4.25f, 4.32f }, { 4.73f, 4.91f }, { 4.93f, 5.43f }, { 5.46f, 4.99f }, { 5.43f, 5.56f }, { 5.41f, 5.95f } };
+		struct HandBottle { RE::NiTransform want; RE::NiTransform rel; RE::NiPoint3 belly; float bellyR = 0; };
+		bool BottleInHand(RE::NiAVObject* a_root, bool a_left, int a_el, HandBottle& a_o)
+		{
+			auto* node = a_root->GetObjectByName(a_left ? "SHIELD" : "WEAPON");
+			auto* hand = a_root->GetObjectByName(HandBone(a_left, "hand"));
+			if (!node || !hand) return false;
+			std::vector<RE::NiAVObject*> chain;
+			RE::NiAVObject* o = node;
+			for (; o && o != hand; o = o->parent) chain.push_back(o);
+			if (!o) return false;
+			a_o.rel = RE::NiTransform{};
+			for (auto it = chain.rbegin(); it != chain.rend(); ++it) a_o.rel = a_o.rel * (*it)->local;
+			RE::NiPoint3 kn{};
+			int nk = 0;
+			for (const char* f : { "10", "20", "30", "40" })
+				if (auto* b = a_root->GetObjectByName(HandBone(a_left, f)); b && b->parent == hand) kn += b->local.translate, ++nk;
+			if (nk == 0) return false;
+			kn = kn * (1.0f / nk);
+			const RE::NiPoint3 nl{ 0.0f, -1.0f, 0.0f };   // (the palm's side; the bottle's +y, its neck, out of it; its +z along the fingers)
+			const float s = std::max(0.01f, a_o.rel.scale);
+			const RE::NiPoint3 palm = kn * g_palmAlong + nl * g_palmPad + RE::NiPoint3{ g_palmSide, 0.0f, 0.0f };   // (the palm's middle, on its skin)
+			a_o.want = RE::NiTransform{};
+			a_o.want.rotate.entry[0][0] = -1.0f, a_o.want.rotate.entry[1][1] = -1.0f, a_o.want.rotate.entry[2][2] = 1.0f;
+			a_o.want.translate = palm + nl * (FlaskBase(a_el) * s);
+			a_o.want.scale = s;
+			const int e = std::clamp(a_el, 0, 5);
+			a_o.belly = palm + nl * (kBelly[e][0] * s);
+			a_o.bellyR = (kBelly[e][1] + 0.35f) * s;   // (and the glass's own thickness and the wire over it)
+			return true;
+		}
 		void PoseFlaskHand(RE::PlayerCharacter* a_player, float a_delta)
 		{
 			for (const bool L : { false, true }) {
@@ -1888,39 +1926,55 @@ namespace coa
 							TurnBone(hand, AxisAngle(a, phi * 0.4f));
 						}
 					}
-					// (Noah, Dec 9, 19:47: "The hand should be holding the flask from the bottom with their fingers wrapped around it ... my
-					// players fingers are straight when holding the flask") each finger joint straightened, then curled up round the bottle's
-					// belly toward the palm's side - the knuckles a little, the joints past them more; the thumb along its side
+					// (Noah, Dec 9, 19:47: "The hand should be holding the flask from the bottom with their fingers wrapped around it"; 21:31:
+					// "I don't want fingers clipping through the bottle") each finger joint straightened, then closed up round the bottle's
+					// belly a little at a time - and stopped the moment it would touch the glass: every finger rests on it, none goes in
 					RE::NiPoint3 n2, f2, c2;
 					if (!PalmNormal(root, L, n2, f2, c2)) continue;   // (the palm again: the roll above turned it up)
+					HandBottle hb;
+					const int hel = Classes::FlaskElementInHand(L);
+					const bool round = hel >= 0 && hel <= 5 && BottleInHand(root, L, hel, hb);
+					const auto& HW = hand->world;
+					const RE::NiPoint3 C = HW.translate + HW.rotate * (hb.belly * HW.scale);
+					const float R = hb.bellyR * HW.scale + 0.7f * HW.scale;   // (a finger's own thickness)
 					for (int i = 0; i < 5; ++i) {
+						RE::NiAVObject* fb[3]{};
 						for (int j = 0; j < 3; ++j) {
 							const char id[3] = { static_cast<char>('0' + i), static_cast<char>('0' + j), 0 };
-							auto* bone = root->GetObjectByName(HandBone(L, id));
+							fb[j] = root->GetObjectByName(HandBone(L, id));
+						}
+						for (int j = 0; j < 3; ++j) {
+							auto* bone = fb[j];
 							if (!bone) continue;
-							RE::NiAVObject* prev = hand;
-							if (j > 0) {
-								const char pid[3] = { static_cast<char>('0' + i), static_cast<char>('0' + j - 1), 0 };
-								prev = root->GetObjectByName(HandBone(L, pid));
-							}
+							RE::NiAVObject* prev = j > 0 ? fb[j - 1] : hand;
 							if (!prev) continue;
 							const RE::NiPoint3 pd = BoneZ(prev), sd = BoneZ(bone);
 							RE::NiPoint3 ax = pd.Cross(sd);
 							const float sn = ax.Length();
 							if (sn > 1e-3f) TurnBone(bone, AxisAngle(ax * (1.0f / sn), -std::atan2(sn, pd.Dot(sd)) * ww));   // (straight on its parent)
-							if (j == 0 && i > 0) continue;   // (the finger bases stay on the palm's line: the bottle sits on it)
-							// (in game, the first try: the finger bones' own axes don't run along the finger - bent about them it only
-							// twisted) the joint's segment: from it to the next joint (the tip's: the segment before it)
-							RE::NiPoint3 seg{};
-							if (j < 2) {
-								const char nid[3] = { static_cast<char>('0' + i), static_cast<char>('0' + j + 1), 0 };
-								if (auto* nb = root->GetObjectByName(HandBone(L, nid))) seg = nb->world.translate - bone->world.translate;
-							} else seg = bone->world.translate - prev->world.translate;
+							// the joint's segment: to the next joint, or (the tip) as long again as the one before it
+							auto tipOf = [&]() -> RE::NiPoint3 {
+								if (j < 2 && fb[j + 1]) return fb[j + 1]->world.translate;
+								const RE::NiPoint3 d = bone->world.translate - prev->world.translate;
+								return bone->world.translate + d * 0.8f;
+							};
+							RE::NiPoint3 seg = tipOf() - bone->world.translate;
 							if (seg.Length() < 1e-3f) continue;
 							RE::NiPoint3 cx = seg.Cross(n2);
 							if (cx.Length() < 1e-3f) continue;
-							const float curl = (i == 0 ? (j == 0 ? 0.25f : 0.35f) : j == 1 ? 0.95f : 0.85f) * ww * g_curlK;   // (radians)
-							TurnBone(bone, AxisAngle(cx, curl));
+							cx.Unitize();
+							const float most = (i == 0 ? (j == 0 ? 0.35f : 0.5f) : j == 0 ? 1.0f : 1.4f) * ww * (g_curlK / 1.6f);
+							if (!round) { TurnBone(bone, AxisAngle(cx, most * 0.6f)); continue; }
+							auto inside = [&]() {
+								const RE::NiPoint3 a = bone->world.translate, b = tipOf(), m = (a + b) * 0.5f;
+								return (b - C).Length() < R || (m - C).Length() < R;
+							};
+							if (inside()) continue;   // (already on the glass: no further)
+							constexpr float kStep = 0.05f;
+							for (float done = 0.0f; done < most; done += kStep) {
+								TurnBone(bone, AxisAngle(cx, kStep));
+								if (inside()) { TurnBone(bone, AxisAngle(cx, -kStep)); break; }
+							}
 						}
 					}
 				}
@@ -1929,7 +1983,6 @@ namespace coa
 		// (Noah, Dec 9, 19:47: "the flask is shaking in my players hand") placed in the hand bone's own frame - the bottle's turn and spot
 		// fixed to the hand (its palm, -Y, up the bottle's side; the fingers, +Z, its depth) and carried down to the held node by the
 		// bones' own local turns, never by world positions read part-way through the frame
-		float FlaskBase(int a_el) { return a_el >= 0 && a_el <= 5 ? 8.0f : a_el == 6 ? 15.76f : 10.67f; }   // (the bottles 2/3 the size - "Fits the palm")
 		void PlaceHeldFlask(RE::PlayerCharacter* a_player)
 		{
 			for (const bool L : { false, true }) {
@@ -1942,31 +1995,9 @@ namespace coa
 					auto* root = a_player->Get3D(first);
 					auto* node = root ? root->GetObjectByName(L ? "SHIELD" : "WEAPON") : nullptr;
 					auto* nn = node ? node->AsNode() : nullptr;
-					auto* hand = root ? root->GetObjectByName(HandBone(L, "hand")) : nullptr;
-					if (!nn || !hand) continue;
-					RE::NiTransform rel;   // (the held node in the hand's frame)
-					std::vector<RE::NiAVObject*> chain;
-					RE::NiAVObject* o = nn;
-					for (; o && o != hand; o = o->parent) chain.push_back(o);
-					if (!o) continue;
-					for (auto it = chain.rbegin(); it != chain.rend(); ++it) rel = rel * (*it)->local;
-					// the palm's middle, in the hand's frame: between the wrist and the knuckles, a touch off the palm
-					RE::NiPoint3 kn{};
-					int nk = 0;
-					for (const char* f : { "10", "20", "40" })
-						if (auto* b = root->GetObjectByName(HandBone(L, f)); b && b->parent == hand) kn += b->local.translate, ++nk;
-					if (nk == 0) continue;
-					kn = kn * (1.0f / nk);
-					const RE::NiPoint3 nl{ 0.0f, -1.0f, 0.0f };   // (the palm's side)
-					RE::NiTransform want;
-					// (the bottle's +y, its neck, out of the palm; its +z along the fingers; its +x across)
-					want.rotate.entry[0][0] = -1.0f, want.rotate.entry[0][1] = 0.0f, want.rotate.entry[0][2] = 0.0f;
-					want.rotate.entry[1][0] = 0.0f, want.rotate.entry[1][1] = -1.0f, want.rotate.entry[1][2] = 0.0f;
-					want.rotate.entry[2][0] = 0.0f, want.rotate.entry[2][1] = 0.0f, want.rotate.entry[2][2] = 1.0f;
-					const float s = std::max(0.01f, rel.scale);
-					want.translate = kn * 0.55f + nl * (1.2f + FlaskBase(el) * s);
-					want.scale = s;
-					const RE::NiTransform lt = rel.Invert() * want;   // (the bottle in the held node's frame)
+					HandBottle hb;
+					if (!nn || !BottleInHand(root, L, el, hb)) continue;
+					const RE::NiTransform lt = hb.rel.Invert() * hb.want;   // (the bottle in the held node's frame)
 					for (auto& kid : nn->GetChildren()) {
 						if (!kid) continue;
 						kid->local.rotate = ww >= 0.999f ? lt.rotate : Movement::SlerpRot(RE::NiMatrix3{}, lt.rotate, ww);
@@ -2017,7 +2048,7 @@ namespace coa
 			g_throw.on = true, g_throw.left = a_left, g_throw.released = false, g_throw.t = 0, g_throw.release = std::move(a_release);
 		}
 		bool ThrowingImpl() { return g_throw.on; }
-		void FlaskCurlImpl(float a_k) { g_curlK = a_k; logger::info("dev: flaskcurl {:.2f}", a_k); }
+		void FlaskCurlImpl(float a_k, float a_along, float a_pad, float a_side) { g_curlK = a_k, g_palmAlong = a_along, g_palmPad = a_pad, g_palmSide = a_side; logger::info("dev: flaskcurl {:.2f} along {:.2f} pad {:.2f} side {:.2f}", a_k, a_along, a_pad, a_side); }
 		void JavelinDrawImpl(bool a_left)
 		{
 			if (g_throw.on) return;
@@ -3284,7 +3315,7 @@ namespace coa
 		void  JavelinDraw(bool a_left) { JavelinDrawImpl(a_left); }
 		void  JavelinLoose(std::function<void()> a_release) { JavelinLooseImpl(std::move(a_release)); }
 		bool  Throwing() { return ThrowingImpl(); }
-		void  DevFlaskCurl(float a_k) { FlaskCurlImpl(a_k); }
+		void  DevFlaskCurl(float a_k, float a_along, float a_pad, float a_side) { FlaskCurlImpl(a_k, a_along, a_pad, a_side); }
 		// (Noah: the Alchemist's flasks "explode right in front of my face - there's no travel, it doesn't arc") a thrown
 		// flask is flown here: its model hung in the scene, carried along its arc under gravity, tumbling; it comes down on
 		// the first body or wall or ground its path crosses, and its burst is called there
