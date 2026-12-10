@@ -162,7 +162,15 @@ void VoidSalts(int a_t, float a_mult, float a_reach)
 		if (along < best) best = along, first = f;
 	}
 	const RE::NiPoint3 end = first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(2600.0f);
-	Gun::LightningArc(from, end, 0.0f);
+	// (Dec 10, seen in game: our drawn arc didn't show) the bolt is Skyrim's own Lightning Bolt, cast from your hand at the first, and
+	// from each struck one at the next (its own damage a quarter; ours does the rest)
+	auto* lb = RE::TESForm::LookupByID<RE::SpellItem>(0x0002DD29);
+	auto* pc = RE::PlayerCharacter::GetSingleton();
+	auto bolt = [lb, pc](RE::Actor* a_from, RE::Actor* a_to) {
+		if (!lb || !a_from) return;
+		if (auto* c = a_from->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) c->CastSpellImmediate(lb, false, a_to, 0.25f, false, 0.0f, pc);
+	};
+	bolt(pc, first);
 	Gun::QueueFx(AlchFx(kVoidSalts, "hit"), end, a_reach, 0.0f, 0.6f, false);
 	Gun::BlastSound("shock", end, 0.7f);
 	if (!first) return;
@@ -181,7 +189,7 @@ void VoidSalts(int a_t, float a_mult, float a_reach)
 		}
 		if (!next) break;
 		const float delay = 0.07f * static_cast<float>(n + 1);
-		Gun::LightningArc(Gun::FoeCentre(at), Gun::FoeCentre(next), delay);
+		Tasks::Later(delay, [bolt, h0 = at->GetHandle(), h1 = next->GetHandle()]() { auto a0 = h0.get(); auto a1 = h1.get(); if (a0 && a1) bolt(a0.get(), a1.get()); });
 		Gun::QueueFx(AlchFx(kVoidSalts, "hit"), Gun::FoeCentre(next), 0.8f * a_reach, delay, 0.6f, false);
 		Tasks::Later(delay, [h = next->GetHandle(), a_t, a_mult]() { if (auto a = h.get(); a && !a->IsDead()) AlchHurt(a.get(), 0.3f * AlchPow(a_t) * a_mult); });
 		hit.push_back(next);
@@ -322,7 +330,7 @@ void AlchPatch()
 	done = true;
 	constexpr RE::FormID kFrostbite = 0x0002B96B, kFirebolt = 0x00012FD0, kLightning = 0x0002DD29;
 	constexpr RE::FormID kSrc[kAlchKinds] = { kFrostbite, kFirebolt, kFrostbite, kLightning, kFirebolt, kFrostbite };
-	constexpr bool kLight[kAlchKinds] = { false, true, true, true, false, false };
+	constexpr bool kLight[kAlchKinds] = { false, true, true, false, false, false };   // (seen in game: Lightning Bolt's light made a glowing ball of the hand)
 	for (int k = 0; k < kAlchKinds; ++k) {
 		auto* sp = AlchSpell(k);
 		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
