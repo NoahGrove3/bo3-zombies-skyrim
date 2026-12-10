@@ -372,6 +372,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   **Reaper's kit** (light swings fling scything waves; heavy a 6 m reaping spin; every 30 kills a held special sweeps a giant spectral
   scythe 15 m round you), **Two hands, battleaxe swings**, its model from **a new ElevenLabs picture** (he makes it from my prompt; I build
   it 99% identical). The Flask Lock Pistol is dropped (tools/pistol.py stays in the repo history).
+- **The Shadowflame Scythe from his picture (Dec 10, 15:12):** "Use the first image for the new shadow flame scythe as the new alchemist
+  class wonder" (references/scythe/scythe_eleven.png, his ElevenLabs art). tools/outlineweapon.py `gamescythe`: cut on its outline (the
+  blade traced clean under the drawn flames, its tip one point), the shaft lathe-turned, the pommel's four spikes; its shadowflame Skyrim's
+  own scrolling fire (Effects\fxfirescrolltilegrey.dds) in violet on a ribbon out from the blade's outline; the Reaper's Sweep's spectral
+  scythe the same shape in that fire (greatscythe_spectral.nif). Its moves in src/ClassMoves.inl ReaperSwing.
+- **The class change 10k (Dec 10, 15:28):** "Can you make the class change cost 10k cursed essence?" (Classes::SwitchCost).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
