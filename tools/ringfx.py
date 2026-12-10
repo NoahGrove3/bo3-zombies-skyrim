@@ -13,7 +13,7 @@ TEX = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'ringfx'
 FX = 'CurseOfAlduin\\fx\\'
 COL = {'white': '1,0.95,0.8', 'blue': '0.35,0.62,1', 'gold': '1,0.72,0.2', 'fire': '1,0.42,0.08', 'purple': '0.62,0.25,1',
-       'frost': '0.55,0.85,1', 'shock': '0.6,0.5,1', 'blood': '0.75,0.05,0.06', 'sun': '1,0.85,0.35'}
+       'frost': '0.55,0.85,1', 'shock': '0.6,0.5,1', 'blood': '0.75,0.05,0.06', 'sun': '1,0.85,0.35', 'acid': '0.42,1,0.16'}
 
 
 def texture():
