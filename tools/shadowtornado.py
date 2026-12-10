@@ -6,7 +6,7 @@ afar (flat wind cards plus the fire pillar's column), so the funnel is made here
   textures\\effects\\fxglowysparksmoving.dds    its sheet of fine glints: embers carried round and up
 
 Narrow at the ground, opening upward, every strand coming to nothing at its ends (no hard cut-offs); the game spins it
-(src/Gun.cpp TickCyclones) and the fire scrolls up its strands. About 7 m tall, 7 m across at the top - its pull reaches 4 m.
+(src/Gun.cpp TickCyclones) and the fire scrolls up its strands. About 7 m tall, 7 m across at the top - its pull reaches 6 m.
 
     python3 tools/shadowtornado.py  ->  assets/fx/Meshes/CurseOfAlduin/fx/shadowtornado.nif"""
 import math, subprocess, pathlib

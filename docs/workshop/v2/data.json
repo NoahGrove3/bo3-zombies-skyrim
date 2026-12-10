@@ -4384,6 +4384,54 @@
   {
    "when": "2026-12-10",
    "sys": "alchemist",
+   "q": "The fireball",
+   "pick": "Bursts, small area (about 3 m, the Shadowflame burn)",
+   "where": "chat",
+   "done": "Built in 41fccd2."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The Reaper's Sweep",
+   "pick": "Removed",
+   "where": "chat",
+   "done": "Built in 41fccd2."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The tornado's place",
+   "pick": "Heavy, 15 s cooldown",
+   "where": "chat",
+   "done": "Built in c8ba6b6."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "ui",
+   "q": "The class change cost",
+   "pick": "10,000 Cursed Essence",
+   "where": "chat",
+   "done": "Built in eef85e5."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The scythe's picture",
+   "pick": "The first image",
+   "where": "chat",
+   "done": "Built in eef85e5."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The wonder: the Flask Lock Pistol or something else",
+   "pick": "A larger scythe: Shadowflame, two hands, battleaxe swings, from a new ElevenLabs picture",
+   "where": "chat",
+   "done": "Built (the Flask Lock Pistol dropped)."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
    "q": "The spells from the clip reel",
    "pick": "Nightshade, Fire Salts, Void Salts, Vampire Dust, mace swings Keep; Frost Salts stronger; Deathbell redo",
    "where": "chat",
@@ -6719,6 +6767,31 @@
   }
  ],
  "builds": [
+  {
+   "sha": "c8ba6b6",
+   "when": "2026-12-10 17:20",
+   "what": "The tornado our own funnel of shadowflame (tools/shadowtornado.py); the fireball larger; the tally marks show only their ember (no oval against a bright sky)."
+  },
+  {
+   "sha": "993a230",
+   "when": "2026-12-10 17:00",
+   "what": "The tornado never drags a zombie lying in its ragdoll (a crash while filming)."
+  },
+  {
+   "sha": "6036a4c",
+   "when": "2026-12-10 16:40",
+   "what": "The scythe's handle turned on half the rings (it overran a shape's triangle limit and the scythe went unseen); the old staff's floating look removed; the tornado climbs rising ground."
+  },
+  {
+   "sha": "41fccd2",
+   "when": "2026-12-10 16:15",
+   "what": "The Shadowflame Scythe: fireball light (3 m), roaming tornado heavy (15 s, 10 s, blocked by walls), the Sweep removed; the right hand mid-handle, full 4K textures, only the metal shining; the tally marks without the glow lens, clean mip-mapped edges."
+  },
+  {
+   "sha": "eef85e5",
+   "when": "2026-12-10 15:30",
+   "what": "The Shadowflame Scythe from your picture as the Alchemist's wonder; the class change 10,000 essence; no dark box behind the night counter."
+  },
   {
    "sha": "eae1d6d",
    "when": "2026-12-10 11:50",
@@ -11472,6 +11545,19 @@
   }
  ],
  "notelog": [
+  {
+   "build": "Dec 10 afternoon: the scythe and the tally",
+   "date": "2026-12-10",
+   "notes": [
+    {
+     "when": "2026-12-10 15:48",
+     "where": "chat",
+     "note": "The oval behind the tally marks, refine their edges, show their animation; the right hand mid-handle; the scythe's textures full and sharper; only the blade and metal shiny; the purple fireball on the light and a purple tornado roaming 10 s toward the nearest zombie, never through objects.",
+     "choice": "Tornado heavy 15 s; Sweep removed; fireball bursts 3 m",
+     "done": "Built in 41fccd2 - c8ba6b6 and filmed."
+    }
+   ]
+  },
   {
    "build": "Your playtest of e1e8cdd, Dec 2 evening (first fixes in 9526eb9, 418fdf7 and bf13ab1)",
    "date": "2026-12-02",
