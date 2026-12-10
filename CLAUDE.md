@@ -367,6 +367,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **The Flask Lock Pistol, of the six spells (Dec 10):** the flasks being gone, his pick **Pistol of the six spells**: **One beam, all six**
   (one held beam that shifts through poison, fire, frost, shock, deathbell and drain while held, applying each spell's debuff as it passes),
   **All six always** (a wonder, every element from the start), the model from **his old reference** (its workshop card).
+- **The wonder a great scythe (Dec 10, 12:21):** "Instead of the flask pistol what if we made the wonder a larger scythe with very strong
+  abilities to match the other wonders?" His picks: **Shadowflame** (violet-black fire; its debuff burns 2 s at 2x the fire debuff),
+  **Reaper's kit** (light swings fling scything waves; heavy a 6 m reaping spin; every 30 kills a held special sweeps a giant spectral
+  scythe 15 m round you), **Two hands, battleaxe swings**, its model from **a new ElevenLabs picture** (he makes it from my prompt; I build
+  it 99% identical). The Flask Lock Pistol is dropped (tools/pistol.py stays in the repo history).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
