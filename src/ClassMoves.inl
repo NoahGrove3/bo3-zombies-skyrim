@@ -166,7 +166,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
 		sl.keepFrom = true;
 		sl.roll = 0.0f;
-		sl.scale = 1.0f;
+		sl.scale = 1.8f;           // (a fist-sized glob: at 1.0 it was too small to see in flight)
 		sl.damage = 0.0f, sl.share = 0.0f;   // (the burst does the harm, not the glob's own touch)
 		sl.shatterFx = "CurseOfAlduin\\fx\\acid_ball_burst.nif";
 		const float share = 0.25f * pw;
@@ -190,7 +190,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		const auto now = std::chrono::steady_clock::now();
 		if (now - last < std::chrono::milliseconds(5000)) return;
 		last = now;
-		Gun::QueueFx("CurseOfAlduin\\fx\\acid_shockwave.nif", me, 1.0f, 0.0f, 0.9f, true);
+		Gun::QueueFx("CurseOfAlduin\\fx\\acid_shockwave.nif", me, 1.0f, 0.0f, 0.9f, false);   // (a burst, not a pool left lying)
 		const float share = 0.5f * pw;
 		Tasks::Later(0.12f, [me, t, share] {
 			Gun::AreaHurt(me, kAcidWaveR, share, "");
