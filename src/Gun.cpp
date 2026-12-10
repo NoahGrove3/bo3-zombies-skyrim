@@ -3827,7 +3827,7 @@ namespace coa
 					if (d > 55.0f && !c.noPull && onFeet) {   // (dragged in, harder the nearer)
 						const RE::NiPoint3 np = pos + to * (std::min(d - 45.0f, 560.0f * (1.0f + 1.5f * (1.0f - d / pull)) * a_delta) / d);
 						// (a roaming one never drags them through a wall, so none ends up stuck inside a building)
-						if (c.roam <= 0.0f || PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
+						if ((c.roam <= 0.0f && !c.still) || PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 					}
 					if (c.push) {   // (a tornado turned outward: each that comes near thrown off it - again if it comes back after a second)
 						if (auto it = c.thrown.find(a->GetFormID()); (it == c.thrown.end() || c.t - it->second > 1.0f) && d < pull) {
