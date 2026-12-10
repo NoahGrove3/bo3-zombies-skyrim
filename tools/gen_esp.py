@@ -115,7 +115,7 @@ FLASKS = [('fire', 'Dragonfire Flask', "A wave of dragon's-breath flame rolls ac
           ('poison', 'Aetherium Shard', 'Aetherium shards orbit where it lands for 3.5 s, cutting and slowing all who cross them.'),
           ('sun', 'Gravewell', 'A dark rift drags the dead in for 3.5 s and crushes them.'),
           ('blood', "Thu'um Flask", 'It shatters with Unrelenting Force, hurling every one of the dead back.'),
-          ('philosopher', "Flask Lock Pistol", "The Alchemist's wonder, a quarterstaff. Hold block: throws a flask every 0.5 s, cycling the six elements. Light and heavy: staff strikes for 50 damage.")]
+          ('philosopher', "Flask Lock Pistol", "The Alchemist's wonder, held in one hand like a spell. Hold attack: one beam from its barrel, shifting through poison, fire, frost, shock, deathbell and drain - 5 s each, each its spell's touch on all it pierces. Let go and the spent ones refill in 5 s.")]
 # (Dec 9: the new bottles - tools/flaskvessels.py) each slot's model name
 FLASK_MODEL = {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum', 'philosopher': 'philosopher'}
 FLASK_TIERS = ' Tier I: the burst reaches 50% wider. Tier II: its kills burst too. Legendary: a greater burst of its own.'
@@ -193,7 +193,7 @@ for e, label, text in FLASKS:
             b = bytes.fromhex(hx)
             if name == 'EDID': b = z('COA_Flask_' + e)
             elif name == 'FULL': b = z('Flask Lock Pistol')
-            elif name == 'MODL': b = z('CurseOfAlduin\\alchemist\\mutagen_staff_qs.nif')   # (Noah, 2026-11-20: our model, held as a quarterstaff - tools/modelconv/qsfit.cpp)
+            elif name == 'MODL': b = z('CurseOfAlduin\\alchemist\\flasklockpistol.nif')   # (Noah, Dec 10: from his reference, held in one hand like a spell - tools/pistol.py)
             elif name == 'EITM': b = struct.pack('<I', fid('ENCH', 'mutagenstaff'))
             elif name == 'EAMT': b = struct.pack('<H', 3000)
             elif name == 'WNAM': b = struct.pack('<I', fid('STAT', '1st_flask_' + e))

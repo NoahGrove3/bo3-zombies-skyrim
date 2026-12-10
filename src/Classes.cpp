@@ -960,22 +960,8 @@ namespace coa::Classes
 			logger::info("summoner: the Soulcaller's Staff wears the Glass Staff and casts the Staff of Magnus's beam");
 		}
 		if (auto* sp = WyrmSpell(); sp && p->HasSpell(sp)) { p->RemoveSpell(sp); logger::info("summoner: the Call of the Violet Wyrm taken back - the Soulcaller's Staff is the wonder now"); }
-		if (static bool beamed = false; !beamed) {
-			auto* mut = dh->LookupForm<RE::TESObjectWEAP>(gen::kFlaskItem[6], gen::kPlugin);
-			auto* mg = Magnus();
-			auto* me = mut && mut->formEnchanting && !mut->formEnchanting->effects.empty() && mut->formEnchanting->effects[0] ? mut->formEnchanting->effects[0]->baseEffect : nullptr;
-			auto* src = mg && mg->formEnchanting && !mg->formEnchanting->effects.empty() && mg->formEnchanting->effects[0] ? mg->formEnchanting->effects[0]->baseEffect : nullptr;
-			if (me && src) {
-				me->data.delivery = RE::MagicSystem::Delivery::kAimed;
-				me->data.castingType = RE::MagicSystem::CastingType::kConcentration;
-				me->data.projectileBase = src->data.projectileBase;
-				me->data.castingArt = src->data.castingArt;
-				me->data.hitEffectArt = src->data.hitEffectArt;
-				me->data.effectShader = src->data.effectShader;
-				logger::info("alchemist: the Flask Lock Pistol casts the Staff of Magnus's beam ({})", src->GetFullName());
-			}
-			beamed = true;
-		}
+		// (Noah, Dec 10: the Flask Lock Pistol's beam is the six spells' own, poured from its barrel - GauntletBeam.inl: its staff
+		// enchantment only lets Skyrim play the staff's held cast; the Staff of Magnus's beam it wore is gone)
 		TuneCorrosion();
 		TuneSpellswordGear();
 		TickArmour();
@@ -4892,7 +4878,7 @@ namespace coa::Classes
 		struct MutagenQs { bool block = false; float beam = 0, cool = 0, tick = 0, burst = 0; int el = 0, throwEl = 0, beamEl = -1; };
 		MutagenQs g_mq;
 		constexpr std::uint64_t kMqLoop = 0x6A07B0A2ull;
-		RE::NiPoint3 MutagenTip(RE::PlayerCharacter* a_p)
+		[[maybe_unused]] RE::NiPoint3 MutagenTip(RE::PlayerCharacter* a_p)
 		{
 			auto* cam = RE::PlayerCamera::GetSingleton();
 			const bool first = cam && cam->IsInFirstPerson();
@@ -4906,7 +4892,7 @@ namespace coa::Classes
 			}
 			return Gun::SwingFrom();
 		}
-		void MutagenBeamStop()
+		[[maybe_unused]] void MutagenBeamStop()
 		{
 			if (g_mq.beam > 0 || g_mq.beamEl >= 0) { Audio::LoopStop(kMqLoop, 250); Gun::GauntletBeamOff(); }
 			g_mq.beam = 0, g_mq.beamEl = -1;
@@ -4919,64 +4905,17 @@ namespace coa::Classes
 	}
 	void MutagenLook()
 	{
+		// (Noah, Dec 10: "One hand, aimed like a spell") the Flask Lock Pistol is Skyrim's staff record (tools/gen_esp.py): held in either
+		// hand, its held cast Skyrim's own staff cast; its model ours (tools/pistol.py). The quarterstaff's look it once borrowed is gone.
 		auto* mut = FlaskItem(6) ? FlaskItem(6)->As<RE::TESObjectWEAP>() : nullptr;
-		auto* f = Lookup(0x18B75A, "NewArmoury.esp");   // Animated Armoury's Dwarven Quarterstaff
-		auto* s = f ? f->As<RE::TESObjectWEAP>() : nullptr;
-		if (!mut || !s) { logger::warn("alchemist: the Flask Lock Pistol can't take the Dwarven Quarterstaff's look - is Animated Armoury installed?"); return; }
-		// (Noah, 2026-11-20: "use our mutagen staff model but the dwarven quarter staff attack animations") the quarterstaff's swings,
-		// reach and sounds; our own staff in the hands (tools/modelconv/qsfit.cpp: grown to a quarterstaff's length, gripped as one)
-		const std::string ownModel = mut->GetModel() ? mut->GetModel() : "";
-		auto* const       ownFirst = mut->firstPersonModelObject;
-		AdoptLook(mut, s);
-		if (!ownModel.empty()) mut->SetModel(ownModel.c_str());
-		if (ownFirst) mut->firstPersonModelObject = ownFirst;
-		// (Noah, 2026-11-26: "the mutagen staff sits wrong in first person" - Animated Armoury's own quarterstaff looks right) our
-		// record began as Skyrim's staff and kept its WeapTypeStaff keyword: in first person a staff's held pose answered to it over
-		// the quarterstaff's. The staff's keywords the quarterstaff hasn't, taken off
-		{
-			std::vector<RE::BGSKeyword*> drop;
-			for (std::uint32_t i = 0; i < mut->numKeywords; ++i) {
-				auto* k = mut->keywords[i];
-				if (k && (k->GetFormID() == 0x01E716 || k->GetFormID() == 0x08F958) && !s->HasKeyword(k)) drop.push_back(k);
-			}
-			if (!drop.empty()) mut->RemoveKeywords(drop), logger::info("alchemist: the Flask Lock Pistol's staff keywords ({}) taken off", drop.size());
-		}
-		mut->attackDamage = 50;  // (Noah, 2026-11-20: "light attack and heavy attack is normal and 50 damage on contact")
-		mut->formEnchanting = nullptr, mut->amountofEnchantment = 0;   // (no staff cast of Skyrim's: its beam and flasks are ours)
-		logger::info("alchemist: the Flask Lock Pistol takes the look of {} - swung as a quarterstaff", s->GetName());
+		if (!mut) return;
+		mut->attackDamage = 20;
+		logger::info("alchemist: the Flask Lock Pistol - held like a staff, one hand ({})", mut->GetModel() ? mut->GetModel() : "?");
 	}
 	void MutagenBlock(bool a_down) { g_mq.block = a_down; }
-	void MutagenPower()
-	{
-		// (Noah, 2026-11-11: "make it so all the weapons/ wonders are usable for all classes") any class wields it
-		static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(5);
-		const auto now = std::chrono::steady_clock::now();
-		if (now - last < std::chrono::milliseconds(400)) return;   // (one swing, heard once)
-		last = now;
-		const int el = g_mq.throwEl;
-		g_mq.throwEl = (g_mq.throwEl + 1) % 6;
-		Audio::Ui(gen::Sound::sx_mutagen_cycle, 0.7f);   // (his Sounds tab: the element changes to the next)
-		ThrowFlaskEl(el, false);   // fire, frost, storm, acid, holy water, void in turn
-	}
-	void TickMutagen(float a_delta)
-	{
-		auto* p = RE::PlayerCharacter::GetSingleton();
-		auto* ui = RE::UI::GetSingleton();
-		const bool ok = p && MutagenInHand() && !p->IsDead() && !ItemMenusOpen() && !(ui && ui->GameIsPaused());
-		if (!ok) { g_mq.block = false; MutagenBeamStop(); return; }
-		g_mq.cool = std::max(0.0f, g_mq.cool - a_delta);
-		MutagenBeamStop();   // (Noah: "remove the beam")
-		// (Noah: "when holding block it should be throwing the flasks from the center of the staff alternating through all of them" -
-		// "One every 0.5 s") block held: a flask every half second from the staff in your hands - fire, frost, storm, acid, holy
-		// water, void in turn
-		if (g_mq.block && g_mq.cool <= 0) {
-			g_mq.cool = 0.5f;
-			const int el = g_mq.el;
-			g_mq.el = (g_mq.el + 1) % 6;
-			Audio::Ui(gen::Sound::sx_mutagen_flask_throw, 0.6f);   // (his Sounds tab: a flask lobbed)
-			ThrowFlaskEl(el, false);
-		}
-	}
+	// (Dec 10: the flasks are gone - the pistol's block button and its swing throw nothing now; its beam is the attack held)
+	void MutagenPower() {}
+	void TickMutagen(float) { g_mq.block = false; }
 	// (Noah: "hold it in my left or right hand with an underhand throwing animation ... it should feel like a weapon") the
 	// hand's attack: the arm swings it underhand and lets it go at the top of the swing; a breath between throws
 	void FlaskAttack(bool a_left)

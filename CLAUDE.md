@@ -360,6 +360,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (one class at a time); each of the six upgrades **like the flasks** (one spell or summon growing Base to Legendary, a new layer at
   Legendary - no ladders of different spells); unlocked **like the flasks** (first free, then the 2nd, 4th, 6th, 8th, 9th city);
   imbue **either hand to the other, Spellsword only**. (Today: Destruction 7 ladders, Summoner 9, Spellsword 5.)
+- **The spells from the clip reel (Dec 10, 11:11):** Nightshade, Fire Salts, Void Salts, Vampire Dust and the mace swings **Keep**; Frost Salts
+  **stronger** (a thicker, more visible frost spray); Deathbell **redo** - its cloud a **Dark spore haze** (fine dark-violet spore particles
+  drifting low over the ground, thin enough to see the zombies through; no big gas puffs) and its cast flash **Small and dark** (a small puff
+  of dark spores leaving the hand, no bright flash).
+- **The Flask Lock Pistol, of the six spells (Dec 10):** the flasks being gone, his pick **Pistol of the six spells**: **One beam, all six**
+  (one held beam that shifts through poison, fire, frost, shock, deathbell and drain while held, applying each spell's debuff as it passes),
+  **All six always** (a wonder, every element from the start), the model from **his old reference** (its workshop card).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

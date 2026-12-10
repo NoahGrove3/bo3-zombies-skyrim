@@ -267,13 +267,17 @@ void AlchStreams(float a_delta)
 	}
 	// (Dec 10, seen in game: Skyrim's poison spray drew nothing as a stream) Nightshade's stream: fine puffs of Skyrim's own poison spray
 	// flown out of the hand one after another, a little spread, faded at the stream's end
-	static float puff = 0;
-	if ((pouring[0] == kNightshade || pouring[1] == kNightshade) && (puff -= a_delta) <= 0) {
-		puff = 0.06f;
+	// (Noah, Dec 10: Frost Salts "stronger" - Frostbite's cone showed faint) Frost Salts pours the same way: fine puffs of Skyrim's own
+	// frost spray flown one after another
+	static float puffs[2] = { 0, 0 };
+	for (int pk : { static_cast<int>(kNightshade), static_cast<int>(kFrostSalts) }) {
+	float& puff = puffs[pk == kNightshade ? 0 : 1];
+	if ((pouring[0] == pk || pouring[1] == pk) && (puff -= a_delta) <= 0) {
+		puff = pk == kNightshade ? 0.06f : 0.05f;
 		static std::mt19937 rr{ 77u };
 		std::uniform_real_distribution<float> j(-0.06f, 0.06f);
 		Gun::SlashSpec sl;
-		sl.model = AlchFx(kNightshade, "spray");
+		sl.model = AlchFx(pk, "spray");
 		sl.from = AlchFrom(), sl.keepFrom = true;
 		RE::NiPoint3 d = AlchDir(520.0f) + RE::NiPoint3{ j(rr), j(rr), j(rr) * 0.6f };
 		d.Unitize();
@@ -281,6 +285,7 @@ void AlchStreams(float a_delta)
 		sl.speed = 1100.0f, sl.range = 520.0f * AlchReach(), sl.radius = 1.0f, sl.scale = 1.0f;
 		sl.bolt = true, sl.throughWorld = true, sl.damage = 0.0f, sl.share = 0.0f;
 		Gun::Slash(sl);
+	}
 	}
 	static float tick = 0;
 	if ((tick -= a_delta) > 0) return;

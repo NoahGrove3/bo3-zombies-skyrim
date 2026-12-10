@@ -30,55 +30,80 @@
 		if (g_gb.phase == 2) { g_gb.since = 0; Audio::LoopStop(kGbLoop, 250); Gun::GauntletBeamOff(); }
 		g_gb.phase = 0, g_gb.t = 0, g_gb.lastEl = -1;
 	}
+	// (Noah, Dec 10: "Pistol of the six spells" - "One beam, all six", "All six always", "Keep 5 s each, 5 s refill") the beam pours
+	// the six Alchemist spells in turn - poison, fire, frost, shock, deathbell, drain - each its own spell's look and its own touch
+	// on every one of the dead it pierces (the spells' own debuffs, at their Legendary strength: a wonder)
+	constexpr const char* kPistolEl[6] = { "poison", "fire", "frost", "shock", "deathbell", "drain" };
 	void GbStrike(int e, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_dt)
 	{
-		const bool  legend = AfterSovngarde();
-		const float whole = Director::RoundHealth() * gen::kRounds.hpScale;
-		// (its strength: about two thrown flasks' worth a second on everything in it; Holy Water's light a quarter more)
-		const float dps = 1.8f * FlaskShare(legend ? 3 : 1) * (e == 4 ? 1.25f : 1.0f);
-		const auto hit = Gun::LineHurt(a_from, a_to, 45.0f, dps * a_dt);
-		if ((g_gb.fxTick -= a_dt) > 0) return;
-		g_gb.fxTick = 0.6f;
-		const auto now = std::chrono::steady_clock::now();
-		int arcs = 0;
-		for (auto* f : hit) {
-			if (!f || f->IsDead()) continue;
-			switch (e) {
-			case 0: Gun::Burn(f, whole * 0.05f, 1.2f); break;                      // fire: set burning
-			case 1: {                                                               // frost: slowed to half, 2 s
-				auto it = g_gbSlow.find(f->GetFormID());
-				if (it == g_gbSlow.end() || it->second < now) {
-					f->AsActorValueOwner()->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, RE::ActorValue::kSpeedMult, -50.0f);
-					Tasks::Later(2.0f, [h = f->GetHandle()]() { if (auto a = h.get()) a->AsActorValueOwner()->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, RE::ActorValue::kSpeedMult, 50.0f); });
-					g_gbSlow[f->GetFormID()] = now + std::chrono::milliseconds(2000);
-				}
-				break;
+		const float dps = 1.8f * FlaskShare(AfterSovngarde() ? 3 : 1);   // (about two of the old flasks' worth a second on everything in it)
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		std::vector<RE::Actor*> hit;
+		for (auto* f : Gun::LineHurt(a_from, a_to, 45.0f, 0.0f)) if (f && !f->IsDead()) hit.push_back(f);
+		for (auto* f : hit) AlchHurt(f, dps * a_dt * (e == 5 ? 0.85f : 1.0f));
+		const int t = 3;
+		switch (e) {
+		case 0: for (auto* f : hit) Poison(f, t); break;                 // poison: Nightshade's poison, renewed
+		case 1: for (auto* f : hit) SetAlight(f, t); break;              // fire: set burning (the fire debuff)
+		case 2: for (auto* f : hit) Slow(f, 1.0f); break;                // frost: half their speed while in it and 1 s after
+		case 3: {                                                        // shock: Skyrim's Lightning Bolt along it, arcing to 2 more
+			static float boltT = 0;
+			if ((boltT -= a_dt) > 0) break;
+			boltT = 0.35f;
+			auto* lb = RE::TESForm::LookupByID<RE::SpellItem>(0x0002DD29);
+			RE::Actor* first = nullptr;
+			float best = 1e9f;
+			for (auto* f : hit) if (const float d = f->GetPosition().GetDistance(a_from); d < best) best = d, first = f;
+			if (lb && p) if (auto* c = p->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) c->CastSpellImmediate(lb, false, first, 0.15f, false, 0.0f, p);
+			if (!first) break;
+			int n = 0;
+			for (auto* o : NearFoes(first->GetPosition(), 450.0f, 8)) {
+				if (o == first || o->IsDead() || std::find(hit.begin(), hit.end(), o) != hit.end() || n >= 2) continue;
+				++n;
+				if (lb) if (auto* c = first->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) c->CastSpellImmediate(lb, false, o, 0.15f, false, 0.0f, p);
+				AlchHurt(o, 0.3f * dps * 0.35f);
 			}
-			case 2:                                                                 // shock: lightning leaps to two more
-				if (arcs < 3) {
-					++arcs;
-					int n = 0;
-					for (auto* o : NearFoes(f->GetPosition(), 450.0f, 6)) {
-						if (o == f || o->IsDead() || std::find(hit.begin(), hit.end(), o) != hit.end() || n >= 2) continue;
-						Gun::LightningArc(f->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, o->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, 0.05f * static_cast<float>(n++));
-						Gun::AreaHurt(o->GetPosition(), 80.0f, 0.3f * dps, "");
-					}
-				}
-				break;
-			case 3: Gun::Burn(f, whole * 0.06f, 1.8f); break;                      // acid: eats at them
-			case 5: Gun::Knock(f, 0.6f); break;                                      // void: staggered where they stand
-			default: break;                                                          // holy: its light burns harder (above)
-			}
+			break;
 		}
-		if (g_gbSlow.size() > 300) g_gbSlow.clear();
+		case 4: for (auto* f : hit) Weaken(f, t); break;                 // deathbell: weakened, 35% more taken for 3 s
+		case 5: {                                                        // drain: your life back, 6% of your health a second for each (two at most)
+			if (hit.empty() || !p) break;
+			auto* av = p->AsActorValueOwner();
+			const float maxHp = av->GetPermanentActorValue(RE::ActorValue::kHealth);
+			const float missing = std::max(0.0f, maxHp - av->GetActorValue(RE::ActorValue::kHealth));
+			av->RestoreActorValue(RE::ActorValue::kHealth, std::min(maxHp * 0.06f * static_cast<float>(std::min<std::size_t>(hit.size(), 2)) * a_dt, missing));
+			break;
+		}
+		default: break;
+		}
+	}
+	// its look: the element's own spell poured from the barrel - fine puffs of Skyrim's own sprays flown one after another (poison,
+	// fire, frost, the deathbell spores, the drain); the shock is Skyrim's own Lightning Bolt (GbStrike)
+	void GbPour(int e, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to)
+	{
+		if (e == 3) return;
+		static constexpr int kSpell[6] = { kNightshade, kFireSalts, kFrostSalts, kVoidSalts, kDeathbell, kVampireDust };
+		static std::mt19937 rr{ 131u };
+		std::uniform_real_distribution<float> j(-0.035f, 0.035f);
+		RE::NiPoint3 d = a_to - a_from;
+		const float len = std::max(200.0f, d.Length());
+		d.Unitize();
+		d = d + RE::NiPoint3{ j(rr), j(rr), j(rr) * 0.6f };
+		d.Unitize();
+		Gun::SlashSpec sl;
+		sl.model = AlchFx(kSpell[e], "spray");
+		sl.from = a_from, sl.keepFrom = true, sl.dir = d;
+		sl.speed = 1500.0f, sl.range = std::min(len, 2000.0f), sl.radius = 1.0f, sl.scale = 1.0f;
+		sl.bolt = true, sl.throughWorld = true, sl.damage = 0.0f, sl.share = 0.0f;
+		Gun::Slash(sl);
 	}
 	void TickGauntletBeam(float a_delta)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		const int hand = FlaskHeld(false) == 6 ? 0 : (FlaskHeld(true) == 6 ? 1 : -1);
 		auto* ui = RE::UI::GetSingleton();
-		const bool ok = p && hand >= 0 && FlaskInHand(hand == 1) && !p->IsDead() && !ItemMenusOpen() && g_class.load() == coffer::kAlchemist &&
-		                !(ui && ui->GameIsPaused());
+		// (Noah, 2026-11-11: "make it so all the weapons/ wonders are usable for all classes") any class pours it
+		const bool ok = p && hand >= 0 && FlaskInHand(hand == 1) && !p->IsDead() && !ItemMenusOpen() && !(ui && ui->GameIsPaused());
 		if (hand >= 0) g_gb.left = hand == 1;
 		if (!ok) g_gb.held = false;
 		switch (g_gb.phase) {
@@ -108,21 +133,21 @@
 			}
 			g_gb.fill[e] = std::max(0.0f, g_gb.fill[e] - a_delta / kGbVial);
 			RE::NiPoint3 from, to;
-			if (Gun::GauntletBeam(e, -1.0f, from, to)) {   // (the beam itself is the Staff of Magnus's, from the staff: ours only finds where it strikes)
+			if (Gun::GauntletBeam(e, -1.0f, from, to)) {   // (from the barrel's mouth to where you aim: WonderProps PalmOrb)
 				if (e != g_gb.lastEl) {
-					static constexpr const char* kSnd[6] = { "fireball", "frost", "runeshock", "poisongas", "light", "lightmassive" };
-					Gun::BlastSound(kSnd[e], from, 0.7f);
+					static constexpr const char* kSnd[6] = { "poisongas", "fireball", "frost", "runeshock", "poisongas", "fireball" };
+					Gun::BlastSound(kSnd[e], from, 0.6f);
 					g_gb.lastEl = e;
-					logger::info("alchemist: the Mutagen Gauntlet's beam pours its {} vial", e);
+					logger::info("alchemist: the Flask Lock Pistol pours {}", kPistolEl[e]);
 				}
 				Audio::LoopAt(kGbLoop, gen::Sound::rite_hum, from, 0.9f);
 				if ((g_gb.tick -= a_delta) <= 0) {
-					g_gb.tick = 0.2f;
-					GbStrike(e, from, to, 0.2f);
+					g_gb.tick = 0.1f;
+					GbStrike(e, from, to, 0.1f);
 				}
-				if ((g_gb.burst -= a_delta) <= 0) {   // (where it strikes: the element bursting, again and again)
-					g_gb.burst = 0.45f;
-					Gun::ElemBurst(kFlaskBurst[e], to, 0.7f, 0.0f, 0.6f);
+				if ((g_gb.burst -= a_delta) <= 0) {   // (its spray, a puff every 0.05 s)
+					g_gb.burst = 0.05f;
+					GbPour(e, from, to);
 				}
 			}
 			break;

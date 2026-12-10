@@ -56,7 +56,7 @@ ALCH_SPELLS = [
     ('voidsalts', 'Void Salts', 'A bolt of void salts that arcs on to the dead nearby.', 1, 32, 'shock',
      'magic\\lightningstormhandeffects.nif', '', 6),
     ('deathbell', 'Deathbell Cloud', 'Lob a cloud of deathbell spores. The dead inside are weakened and take more damage.', 1, 36, 'corrosion',
-     'magic\\illusionnegfxhand01.nif', '', 8),
+     'dlc01\\magic\\dlc1vampireparalyzehandfx.nif', '', 8),
     ('vampiredust', 'Vampire Dust', 'Hold to drain the life of the dead into your own.', 2, 14, 'blood',
      'magic\\absorbredhandfx01.nif', 'dlc01\\magic\\dlc1vampiredrainspray01.nif', 9),
 ]
@@ -219,7 +219,7 @@ def dressing(S):
         sc_ids = {r['id'] for r in S['spellcraft']['rows']} if 'spellcraft' in S else set()
         records[('STAT', 'show_' + w['id'])] = {'model': f"CurseOfAlduin\\fx\\{w['id']}_icon.nif" if w['id'] in sc_ids else w['standinModel'], 'color': '', 'radius': 0}  # the roll shows the spell's logo
     for _e in ('fire', 'frost', 'shock', 'poison', 'sun', 'blood', 'philosopher'):   # (Noah: the flasks held in the hand)
-        records[('STAT', '1st_flask_' + _e)] = {'model': 'CurseOfAlduin\\alchemist\\mutagen_staff_qs_1st.nif' if _e == 'philosopher' else 'CurseOfAlduin\\alchemist\\flask_' + {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum'}[_e] + '_held.nif', 'color': '', 'radius': 0}
+        records[('STAT', '1st_flask_' + _e)] = {'model': 'CurseOfAlduin\\alchemist\\flasklockpistol.nif' if _e == 'philosopher' else 'CurseOfAlduin\\alchemist\\flask_' + {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum'}[_e] + '_held.nif', 'color': '', 'radius': 0}
     for _t, (_k, _n, _m, _kind, _d, _x) in PRIEST_WEAPONS.items():   # (the Dragon Priests' weapons, held)
         records[('STAT', '1st_priest_' + _k)] = {'model': PRIEST_FIRST.get(_k, _m if '\\' in _m else 'CurseOfAlduin\\priests\\' + _m + '.nif'), 'color': '', 'radius': 0}
     records[('STAT', '1st_javelin')] = {'model': 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', 'color': '', 'radius': 0}   # (Noah, 2026-11-21) the Wyrmspine Javelin

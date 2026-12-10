@@ -4426,12 +4426,6 @@ namespace coa
 					else if (up) Tablet::StarButton(false);
 					return false;
 				}
-				// (Noah: the Flask Lock Pistol "just like a quarter staff") swung as one; the block button held looses its beam
-				if (Classes::MutagenInHand()) {
-					if (left && down) Classes::MutagenBlock(true);
-					else if (left && up) Classes::MutagenBlock(false);
-					return false;
-				}
 				// (Noah, 2026-11-21: the Wyrmspine Javelin) held to charge, let go to throw
 				if (Classes::JavelinInHand(left) && up) {   // (let go: a charged throw flies; a tap was only the jab)
 					Classes::JavelinButton(left, false);

@@ -22,7 +22,7 @@ namespace Props
 		RE::NiAVObject* flare[6]{};
 		RE::NiAVObject* core = nullptr;
 	};
-	void FindParts(GloveParts& a_p, RE::NiAVObject* a_root)
+	[[maybe_unused]] void FindParts(GloveParts& a_p, RE::NiAVObject* a_root)
 	{
 		a_p = GloveParts{};
 		a_p.root = a_root;
@@ -46,7 +46,7 @@ namespace Props
 		};
 		walk(a_root);
 	}
-	void ShowParts(GloveParts& a_p, float a_delta)
+	[[maybe_unused]] void ShowParts(GloveParts& a_p, float a_delta)
 	{
 		const auto& s = g_gs;
 		for (int e = 0; e < 6; ++e) {
@@ -76,37 +76,56 @@ namespace Props
 	}
 	GloveParts g_parts[2][2];
 	float g_glDelta = 0.016f;
-	// (Noah: the Mutagen Gauntlet made a staff - "Orb in a cage of vials") its model (tools/mutagenstaff.py, root MutagenStaff)
-	// is the weapon itself, drawn by Skyrim in either body: found there each frame, its vials' levels, tubes and orb shown
+	// (Noah, Dec 10: the Flask Lock Pistol - "Pistol of the six spells", "The glass globe") its model (tools/pistol.py, root
+	// FlaskLockPistol) is the weapon itself, drawn by Skyrim in either body: found there each frame; the flask in its globe (the shape
+	// "Liquid") glows in the element the beam pours, dim and still when it rests; the beam leaves its barrel's mouth
 	RE::NiAVObject* g_staff[2]{};   // [body: third, first]
+	RE::NiAVObject* g_liquid[2]{};
+	constexpr RE::NiPoint3 kMuzzle{ -18.45f, 28.37f, 0.0f };   // (tools/pistol.py's build/pistol/points.txt, in the model's own frame)
+	// poison, fire, frost, shock, deathbell, drain (the six spells' own colours)
+	constexpr float kGlobeCol[6][3] = { { 0.35f, 1.0f, 0.25f }, { 1.0f, 0.42f, 0.08f }, { 0.45f, 0.8f, 1.0f }, { 0.55f, 0.65f, 1.0f }, { 0.6f, 0.28f, 1.0f }, { 1.0f, 0.12f, 0.12f } };
 	void TickGauntlet(float a_delta)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		g_glDelta = a_delta;
 		const bool held = p && (Classes::FlaskElementInHand(false) == 6 || Classes::FlaskElementInHand(true) == 6);
+		const auto& s = g_gs;
+		// the element shown: the one pouring; at rest the next to pour (or the first), dim
+		int el = s.phase >= 1 && s.active >= 0 ? s.active : 0;
+		if (s.phase == 0) { for (int e = 0; e < 6; ++e) if (s.fill[e] > 0.999f) { el = e; break; } }
+		const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(Spellcraft::g_time) * 7.0f);
+		const float bright = s.phase == 2 ? 1.9f + 0.5f * pulse : (s.phase == 1 ? 1.3f : 0.55f);
 		for (int b = 0; b < 2; ++b) {
 			auto* root = held ? p->Get3D(b == 1) : nullptr;
-			auto* st = root ? root->GetObjectByName("MutagenStaff") : nullptr;
-			g_staff[b] = st;
-			if (!st) continue;
-			auto& gp = g_parts[0][b];
-			if (gp.root != st) {
-				FindParts(gp, st);
-				logger::info("mutagen staff: found in the {} body (orb {}, vials {})", b == 1 ? "first-person" : "third-person", gp.core != nullptr,
-					std::count_if(std::begin(gp.top), std::end(gp.top), [](auto* x) { return x != nullptr; }));
+			auto* st = root ? root->GetObjectByName("FlaskLockPistol") : nullptr;
+			if (st != g_staff[b]) {
+				g_staff[b] = st, g_liquid[b] = nullptr;
+				std::function<void(RE::NiAVObject*)> walk = [&](RE::NiAVObject* o) {
+					if (!o || g_liquid[b]) return;
+					if (std::string_view(o->name.c_str()).starts_with("Liquid") && o->AsGeometry()) { g_liquid[b] = o; return; }
+					if (auto* nd = o->AsNode()) for (auto& c : nd->GetChildren()) walk(c.get());
+				};
+				walk(st);
+				if (st) logger::info("flask lock pistol: found in the {} body (its globe {})", b == 1 ? "first-person" : "third-person", g_liquid[b] != nullptr);
 			}
-			ShowParts(gp, g_glDelta);
+			auto* g = g_liquid[b] ? g_liquid[b]->AsGeometry() : nullptr;
+			auto* lp = g ? netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;
+			if (lp && lp->emissiveColor) {
+				lp->emissiveColor->red = kGlobeCol[el][0], lp->emissiveColor->green = kGlobeCol[el][1], lp->emissiveColor->blue = kGlobeCol[el][2];
+				lp->emissiveMult = bright;
+			}
 		}
 	}
 
-	// the orb's place in the world: the staff in the body you are seeing
+	// the barrel's mouth in the world: the pistol in the body you are seeing
 	bool PalmOrb(RE::NiPoint3& a_at)
 	{
 		auto* cam = RE::PlayerCamera::GetSingleton();
 		const int b = cam && cam->IsInFirstPerson() ? 1 : 0;
-		auto* core = g_staff[b] ? g_parts[0][b].core : nullptr;
-		if (!core) return false;
-		a_at = core->world.translate;
+		auto* st = g_staff[b];
+		if (!st) return false;
+		const auto& w = st->world;
+		a_at = w.translate + (w.rotate * kMuzzle) * w.scale;
 		return true;
 	}
 	// the beam: segments of the element's beam (tools/gauntlet.py gauntlet_beam_<el>.nif, 64 units along +Y) laid end to

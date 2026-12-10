@@ -18,3 +18,7 @@ assets/fx/Meshes/CurseOfAlduin/ref/
 
 # (Dec 7) the Herbalist's Sickle is from his reference picture (other people's art): kept out of git until the small changes make it ours
 assets/fx/Meshes/CurseOfAlduin/classweap/sickle.nif
+# (Dec 10) the Flask Lock Pistol is made from someone else's concept art (his reference): its model and textures stay off the repo,
+# made by tools/pistol.py from build/pistol/up.png and copied to his game by hand
+assets/fx/Meshes/CurseOfAlduin/alchemist/flasklockpistol.nif
+assets/fx/Textures/CurseOfAlduin/alchemist/flasklockpistol*
