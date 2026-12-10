@@ -6632,6 +6632,11 @@
  ],
  "builds": [
   {
+   "sha": "135795f",
+   "when": "2026-12-10 01:00",
+   "what": "The spells fixed in testing: Void Salts casts Skyrim's Lightning Bolt, Nightshade's spray drawn, Frost pours Frostbite's cone, Deathbell lands on your aim (then its cloud Skyrim's own gas-trap gas, data-only), the dev pull ends the fight first."
+  },
+  {
    "sha": "a23eebe",
    "when": "2026-12-10 00:25",
    "what": "The Alchemist's six spells in the flasks' places (Nightshade Spray, Fire Salts, Frost Salts, Void Salts, Deathbell Cloud, Vampire Dust), the flasks taken back, the sickle in either hand, the set and brews on the spells."

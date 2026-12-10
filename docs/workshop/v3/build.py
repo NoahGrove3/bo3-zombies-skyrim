@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = 'a23eebe'          # (what's on his PC now)
-UPDATED = 'Dec 10, 2026, 12:30 am'
+BUILD = '135795f'          # (what's on his PC now)
+UPDATED = 'Dec 10, 2026, 1:40 am'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -66,7 +66,7 @@ def weapon_card(lid, name, kind, nxt):
 
 
 def alch_spell(id, name, how, what, numbers, legend):
-    return item(id, name, 'Spell - ' + how, 'doing', what, 'Built (build a23eebe); I film all six together, close (first person) and far, for your Keep / Redo.',
+    return item(id, name, 'Spell - ' + how, 'doing', what, 'Filmed in your game (build 135795f): in the Dec 10 clip reel for your Keep / Redo.',
                 tiers=look_tiers('The spell', ['A quarter harder', 'Half again as hard' + (' (3 arcs)' if id == 'as_voidsalts' else ''), 'Three-quarters harder + ' + legend]),
                 numbers=numbers)
 
@@ -97,7 +97,7 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
                 [['Mist', '18% a second'], ['Slow', 'half their speed while in it and 1 s after'], ['Reach', '5 m cone']], 'held 1.5 s in the mist, they freeze solid for 2 s'),
      alch_spell('as_voidsalts', 'Void Salts', 'tap (6th city)', 'A bolt of real lightning to the first of the dead along your aim, then arcing on.',
                 [['Bolt', '45% to the first'], ['Arcs', '2 more (3 from Tier II) for 30% each, within 4.5 m']], 'the arcs reach twice as far (9 m)'),
-     alch_spell('as_deathbell', 'Deathbell Cloud', 'tap (8th city)', 'Lobs a cloud of deathbell spores that lingers 4 s; the dead in it are weakened.',
+     alch_spell('as_deathbell', 'Deathbell Cloud', 'tap (8th city)', "Lobs deathbell spores onto where you aim; a low cloud of Skyrim's own dark gas-trap gas lingers 4 s and the dead in it are weakened.",
                 [['Cloud', '2.6 m, 4 s'], ['Weakened', 'take 35% more damage while in it and 3 s after']], 'the weakened burst into spores when they die'),
      alch_spell('as_vampiredust', 'Vampire Dust', 'hold (9th city)', "Drains the life of the dead into you (Skyrim's own drain spray, red hands).",
                 [['Drain', '22% a second'], ['Heal', '6% of your health a second for each it drains (two at most)']], 'healing with nowhere to go becomes a ward for 5 s'),
@@ -167,9 +167,11 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing="The Alchemist's six spells (your picks) built in a23eebe; next I install it, test all six in your game and film them together.",
+    doing="The Alchemist's six spells are in your game (135795f), tested and filmed: one clip reel of all six, dual-cast and the mace swings, waiting for your Keep / Redo.",
     next=["Then the Flask Lock Pistol (the Alchemist's wonder), then the Summoner.", 'Still open: the mouse feeling too fast.'],
     latest=[
+        "<b>All six spells filmed</b> in your game, close (first person) and far, plus dual-cast (Vampire Dust in both hands) and the sickle's mace swings. Fixed while testing: Void Salts casts Skyrim's real Lightning Bolt; Nightshade's spray shows; Deathbell lands where you aim, its cloud now Skyrim's own gas-trap gas, kept low.",
+        '<b>Crash</b>: one more while filming (01:28), a different place in the game this time; still only with dev-spawned zombies.',
         "<b>The sickle is complete</b> (your words). Swung as a mace now (the sword swings didn't look right), and it can go in either hand.",
         '<b>The flasks are gone</b>: six ingredient spells in their places - Nightshade Spray, Fire Salts, Frost Salts, Void Salts, Deathbell Cloud, Vampire Dust - each one spell from Base to Legendary, unlocked by the same cities.',
         "<b>Casting</b>: Skyrim's own casting animations (Goetia and Dynamic Random Spell Idle, already installed); Dynamic Animation Casting went back to the removed folder, as it only casts spells off animations.",
@@ -178,7 +180,7 @@ NOW = dict(
     ])
 
 STEPS = [
-    dict(id='dec10_spells', what='Try the six Alchemist spells and the mace swings', how='Once installed: each spell in either hand, both hands together, at each tier. Keep / Redo and notes on each spell card, or tell me.'),
+    dict(id='dec10_spells', what='Watch the spell reel, then try the six spells and the mace swings', how='Installed (135795f): each spell in either hand, both hands together, at each tier. Keep / Redo and notes on each spell card, or tell me.'),
     dict(id='dec8_spellmods', what='Delete Data\\_to_delete\\spellmods_dec8 when you are sure', how='It holds the spell mods taken out today and the old Plugins.txt. To put one back, move its files into Data and add its line back.'),
     dict(id='dec8_refs', what='Send the reference pictures for the next class weapons', how='Each one is made the sickle\'s way from your picture: a clean side view on a plain background works best. Next up: the Summoner\'s Void Staff.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
