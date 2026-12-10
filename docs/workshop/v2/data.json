@@ -4384,6 +4384,38 @@
   {
    "when": "2026-12-09",
    "sys": "flasks",
+   "q": "Legendary flask particles (filmed look 0 and 1)",
+   "pick": "Not what I want - \"Make the inside of the bottle have the cool animations\": each element alive inside, nothing outside (the cork wisp gone), grows each tier",
+   "where": "chat",
+   "done": "Built (tools/flaskinside.py); installed 175a074/bc3fb2c."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "flasks",
+   "q": "Flask glass",
+   "pick": "Like real thick glass",
+   "where": "chat",
+   "done": "Thicker glass and its edge catching the light; installed."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "flasks",
+   "q": "Flask size in the palm",
+   "pick": "Fits the palm (about 2/3)",
+   "where": "chat",
+   "done": "Installed."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "workflow",
+   "q": "Speeding things up without losing quality",
+   "pick": "I check it in game first; one candidate, not 2-3; small calls are mine (listed for you to overrule); whole batches",
+   "where": "chat",
+   "done": "In the Rules (CLAUDE.md section 3)."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "flasks",
    "q": "Flask bottles from his ElevenLabs pictures",
    "pick": "Dragonfire wire loop, Stormcaller one spiral, Aetherium foot ring, Gravewell wire over belly, Thu'um dragon plate, Draugr with gravestones; neck as pictured; picture = Legendary; palm-up hold",
    "where": "chat",
@@ -6551,6 +6583,21 @@
   }
  ],
  "builds": [
+  {
+   "sha": "fae03c0",
+   "when": "2026-12-09 20:42",
+   "what": "dev: flaskcurl (the held flask's finger curl, for tuning in game)."
+  },
+  {
+   "sha": "bc3fb2c",
+   "when": "2026-12-09 20:30",
+   "what": "The held bottle's own animations now run in your hand (they stood still); the glass edge light softer; fingers bent along their real joints (still being tuned)."
+  },
+  {
+   "sha": "175a074",
+   "when": "2026-12-09 20:12",
+   "what": "Your notes from 19:47: the sickle blade a clean edge with one sharp tip (the droplet bumps and the drop on the tip cut off the model); the flasks' element alive inside the liquid (Dragonfire flames licking up, Stormcaller bolts, Draugr frost ferns and low mist, Aetherium sparks circling, Gravewell void turning in, Thu'um runes lighting in turn) growing each tier; nothing outside the bottle (cork wisps and the wick flame gone); thick glass with its edge catching the light; the bottles 2/3 the size; held steady in the hand's own frame (no shaking); Acid Slash flies where you look. Also found: the bottle's tier layers had never been hidden in hand (the game renames the held model) - fixed."
+  },
   {
    "sha": "8a2db22",
    "when": "2026-12-09 12:35",
