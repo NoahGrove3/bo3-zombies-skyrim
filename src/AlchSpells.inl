@@ -244,6 +244,23 @@ void AlchStreams(float a_delta)
 		const int k = AlchKindOf(c->currentSpell->GetFormID());
 		if (k >= 0 && kAlchHeld[k]) pouring[h] = k;
 	}
+	// (Dec 10, seen in game: Skyrim's poison spray drew nothing as a stream) Nightshade's stream: fine puffs of Skyrim's own poison spray
+	// flown out of the hand one after another, a little spread, faded at the stream's end
+	static float puff = 0;
+	if ((pouring[0] == kNightshade || pouring[1] == kNightshade) && (puff -= a_delta) <= 0) {
+		puff = 0.06f;
+		static std::mt19937 rr{ 77u };
+		std::uniform_real_distribution<float> j(-0.06f, 0.06f);
+		Gun::SlashSpec sl;
+		sl.model = AlchFx(kNightshade, "spray");
+		sl.from = AlchFrom(), sl.keepFrom = true;
+		RE::NiPoint3 d = AlchDir(520.0f) + RE::NiPoint3{ j(rr), j(rr), j(rr) * 0.6f };
+		d.Unitize();
+		sl.dir = d;
+		sl.speed = 1100.0f, sl.range = 520.0f * AlchReach(), sl.radius = 1.0f, sl.scale = 1.0f;
+		sl.bolt = true, sl.throughWorld = true, sl.damage = 0.0f, sl.share = 0.0f;
+		Gun::Slash(sl);
+	}
 	static float tick = 0;
 	if ((tick -= a_delta) > 0) return;
 	tick = 0.1f;
@@ -313,6 +330,7 @@ void AlchPatch()
 		auto* sm = src && !src->effects.empty() && src->effects[0] ? src->effects[0]->baseEffect : nullptr;
 		if (!me || !sm) continue;
 		me->effectSounds = sm->effectSounds;
+		if (k == kFrostSalts && sm->data.projectileBase) me->data.projectileBase = sm->data.projectileBase;   // (seen in game: Frostbite's own cone, not a faint copy)
 		me->data.castingSoundLevel = sm->data.castingSoundLevel;
 		if (kLight[k]) me->data.light = sm->data.light;
 	}
