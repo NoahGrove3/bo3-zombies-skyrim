@@ -266,6 +266,13 @@ namespace coa
 				logger::info("dev: pull {} of the dead to {:.0f} in front", k, dist);
 				return;
 			}
+			if (cmd == "pistolpose") {   // pistolpose <rx ry rz degrees> <ox oy oz>: the Flask Lock Pistol's turn and place in the hand
+				float r[6]{};
+				for (float& x : r) in >> x;
+				Gun::DevPistolPose(r[0], r[1], r[2], r[3], r[4], r[5]);
+				logger::info("dev: pistol pose {} {} {} / {} {} {}", r[0], r[1], r[2], r[3], r[4], r[5]);
+				return;
+			}
 			if (cmd == "acidsizzle") {   // acidsizzle <1|2|3>: the sickle's acid sizzling on the struck - the three to film for Noah's pick
 				int v = 0;
 				in >> v;
@@ -1110,11 +1117,6 @@ namespace coa
 				RE::FormID id = 0;
 				try { id = static_cast<RE::FormID>(std::stoul(hex.empty() ? (what == "call" ? plugin : "0") : hex, nullptr, 16)); } catch (...) {}
 				Classes::DevWyrm(what, what == "call" ? "" : plugin, id);
-			} else if (cmd == "pistolpose") {  // pistolpose <rx ry rz degrees> <ox oy oz>: the Flask Lock Pistol's turn and place in the hand
-				float r[6]{};
-				for (float& x : r) in >> x;
-				Gun::DevPistolPose(r[0], r[1], r[2], r[3], r[4], r[5]);
-				logger::info("dev: pistol pose {} {} {} / {} {} {}", r[0], r[1], r[2], r[3], r[4], r[5]);
 			} else if (cmd == "gbeam") {  // gbeam <1|0> [l]: the Gauntlet's attack held / let go
 				int on = 0;
 				std::string hand;
