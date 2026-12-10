@@ -1813,6 +1813,7 @@ namespace coa
 		// back on: the held bottle's middle at its origin (tools/flaskref.py fit), its base half its height below
 		constexpr bool kPalmHold = true;
 		float g_holdW[2]{};
+		float g_curlK = 1.0f;   // (dev: flaskcurl <k> - the fingers' curl round the bottle, times this)
 		const char* HandBone(bool a_left, const char* a_what)
 		{
 			static std::unordered_map<std::string, std::string> names;
@@ -1911,7 +1912,7 @@ namespace coa
 							if (seg.Length() < 1e-3f) continue;
 							RE::NiPoint3 cx = seg.Cross(n2);
 							if (cx.Length() < 1e-3f) continue;
-							const float curl = (i == 0 ? (j == 0 ? 0.25f : 0.35f) : j == 1 ? 0.95f : 0.85f) * ww;   // (radians)
+							const float curl = (i == 0 ? (j == 0 ? 0.25f : 0.35f) : j == 1 ? 0.95f : 0.85f) * ww * g_curlK;   // (radians)
 							TurnBone(bone, AxisAngle(cx, curl));
 						}
 					}
@@ -2009,6 +2010,7 @@ namespace coa
 			g_throw.on = true, g_throw.left = a_left, g_throw.released = false, g_throw.t = 0, g_throw.release = std::move(a_release);
 		}
 		bool ThrowingImpl() { return g_throw.on; }
+		void FlaskCurlImpl(float a_k) { g_curlK = a_k; logger::info("dev: flaskcurl {:.2f}", a_k); }
 		void JavelinDrawImpl(bool a_left)
 		{
 			if (g_throw.on) return;
@@ -3275,6 +3277,7 @@ namespace coa
 		void  JavelinDraw(bool a_left) { JavelinDrawImpl(a_left); }
 		void  JavelinLoose(std::function<void()> a_release) { JavelinLooseImpl(std::move(a_release)); }
 		bool  Throwing() { return ThrowingImpl(); }
+		void  DevFlaskCurl(float a_k) { FlaskCurlImpl(a_k); }
 		// (Noah: the Alchemist's flasks "explode right in front of my face - there's no travel, it doesn't arc") a thrown
 		// flask is flown here: its model hung in the scene, carried along its arc under gravity, tumbling; it comes down on
 		// the first body or wall or ground its path crosses, and its burst is called there
