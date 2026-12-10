@@ -109,10 +109,73 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 }
 
 // ---- Specials that count kills
+// ---- (Noah, Dec 10, 12:21: "make the wonder a larger scythe with very strong abilities to match the other wonders" - his picks
+// "Shadowflame", "Reaper's kit", "Two hands, battleaxe swings") the Alchemist's wonder, the Shadowflame Scythe. Every blow of its
+// moves leaves the Shadowflame burn (2 s, twice the fire's - Shadowburn):
+//   Light   a scything wave of shadowflame (Skyrim's own flame wave, violet) flies out at the swing's angle, through all it meets, 13 m
+//   Heavy   a reaping spin: a ring of shadowflame (Skyrim's Fire Storm, violet) 6 m round you, a heavy blow to each
+//   Special every 30 kills the next heavy is the Reaper's Sweep: a giant spectral scythe sweeps once round you, 15 m
+int g_reapCharge = 0;
+constexpr int   kReapCharge = 30;
+constexpr float kReaperSpinR = 420.0f, kReaperSweepR = 1050.0f;   // (6 m, 15 m)
+float ReaperPw() { return UpgradeMult(kWonderUps) * (0.7f + 0.3f * Arcana::Power()); }
+void ReaperKill()
+{
+	if (g_reapCharge >= kReapCharge) return;
+	if (++g_reapCharge == kReapCharge) { Hud::Hint("Reaper's Sweep ready", 1.8f); logger::info("moves: the Reaper's Sweep is ready"); }
+}
+void ReaperSwing(bool a_power)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return;
+	const float pw = ReaperPw();
+	const RE::NiPoint3 me = p->GetPosition();
+	if (!a_power) {
+		Gun::SlashSpec sl;
+		sl.model = "CurseOfAlduin\\fx\\reaper_wave.nif";
+		sl.speed = 1900.0f, sl.range = 900.0f, sl.radius = 120.0f;
+		sl.bolt = true, sl.throughWorld = true;
+		sl.from = Gun::SwingFrom();
+		sl.dir = Gun::CrosshairPoint(900.0f) - sl.from;
+		if (sl.dir.Length() < 50.0f) sl.dir = Gun::SwingDir();
+		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
+		sl.keepFrom = true;
+		sl.roll = Gun::SwingRoll(sl.dir);   // (at the swing's own angle)
+		sl.share = 0.35f * pw, sl.scale = 1.0f, sl.fec = -1;
+		sl.onHit = [](RE::Actor* a_a, bool) { if (a_a) Shadowburn(a_a, 3); };
+		Gun::Slash(sl);
+		logger::info("moves: Shadowflame Scythe - a scything wave");
+		return;
+	}
+	if (g_reapCharge >= kReapCharge) {
+		g_reapCharge = 0;
+		Gun::ReaperSweep("CurseOfAlduin\\alchemist\\greatscythe_spectral.nif", 8.0f, 0.9f);
+		Gun::BlastSound("fireball", me, 1.0f);
+		for (int k = 0; k < 4; ++k) {   // (each quarter of the turn strikes the dead in it)
+			Tasks::Later(0.2f + 0.2f * static_cast<float>(k), [me, pw] {
+				const float share = 0.25f * pw;
+				Gun::AreaHurt(me, kReaperSweepR, share, "");
+				for (auto* f : NearFoes(me, kReaperSweepR, 40)) { Shadowburn(f, 3); Gun::Knock(f, 0.5f); }
+			});
+		}
+		Hud::Hint("Reaper's Sweep", 1.2f);
+		logger::info("moves: Shadowflame Scythe - the Reaper's Sweep");
+		return;
+	}
+	Gun::QueueFx("CurseOfAlduin\\fx\\reaper_spin.nif", me, 1.0f, 0.05f, 1.4f, true);
+	Gun::BlastSound("fireball", me, 0.8f);
+	Tasks::Later(0.15f, [me, pw] {
+		Gun::AreaHurt(me, kReaperSpinR, 0.6f * pw, "");
+		for (auto* f : NearFoes(me, kReaperSpinR, 24)) { Shadowburn(f, 3); Gun::Knock(f, 0.6f); }
+	});
+	logger::info("moves: Shadowflame Scythe - a reaping spin");
+}
+
 void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 {
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	if (!p || !a_dying || !a_src) return;
+	if (a_src == FlaskItem(6)) { ReaperKill(); return; }   // (the Shadowflame Scythe's Reaper's Sweep fills with its kills)
 	const int cls = SwordClass(a_src);
 	if (cls < 0) return;
 	g_reapStacks.erase(a_dying->GetFormID());

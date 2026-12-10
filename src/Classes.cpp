@@ -4,7 +4,7 @@
 
 // The four classes (Noah, the classes overhaul): Summoner, Destruction, Ranger, Spellsword. A new character picks one
 // on a full-screen picker the moment it is out of the character creator; the pick hands over the class's starter kit.
-// Any Echo Altar can switch class for 20,000 Cursed Essence. (Noah: "one inventory for each player so a player can mix
+// Any Echo Altar can switch class for 10,000 Cursed Essence. (Noah: "one inventory for each player so a player can mix
 // and match") everything you carry - weapons, armour, spells - stays with you; a class's own powers (the horn, the
 // Flask Lock Pistol, the flasks) answer only to that class. The class you take up gets its kit the first time.
 // Co-save 'CLAS': [class+1] then, per class, [kit given][n] and n x [spell index, level].
@@ -40,6 +40,8 @@ namespace coa::Classes
 		float AegisBlock(RE::Actor* a_by);
 		void MovesTick(float a_dt);
 		void MutagenStrike(RE::Actor* a_target, RE::TESForm* a_src, bool a_power);
+		void ReaperSwing(bool a_power);   // (the Shadowflame Scythe's moves, ClassMoves.inl)
+		void ReaperKill();
 
 		RE::TESForm* Lookup(std::uint32_t a_id, std::string_view a_plugin)
 		{
@@ -509,7 +511,7 @@ namespace coa::Classes
 	int  Selected() { return g_sel.load(); }
 	bool Switching() { return g_switching.load(); }
 	std::string_view Name(int a_cls) { return a_cls >= 0 && a_cls < 4 ? coffer::kClassName[a_cls] : "None"; }
-	int  SwitchCost() { return 20000; }   // (Noah, Nov 27: "make the class change cost 20k instead of 50k")
+	int  SwitchCost() { return 10000; }   // (Noah, Dec 10: "Can you make the class change cost 10k cursed essence?"; Nov 27 it was 20k)
 
 	void OpenPicker(bool a_switch)
 	{
@@ -1850,7 +1852,7 @@ namespace coa::Classes
 		if (!src) return;
 		DraugrHit(a_target);   // (Draugr's Breath: the frozen shatter at the next blow)
 		MovesHit(a_target, src, a_power);   // (the class weapons' own Light moves on contact: Radiant Strike, Spellthrust)
-		MutagenStrike(a_target, src, a_power);   // (the Flask Lock Pistol's Mutating Strike)
+		(void)&MutagenStrike;   // (Dec 10: the wonder is the Shadowflame Scythe - its moves on its swings, ClassMoves.inl ReaperSwing)
 		if (auto* w = src->As<RE::TESObjectWEAP>(); w && !w->IsBow() && !w->IsCrossbow() && !w->IsStaff()) Perks::OnMeleeHit();  // (Bladesong Mead)
 		(void)&MagnusHit;   // (the Staff of Magnus is Skyrim's own again: its beam's touch does only what Skyrim's does)
 		// (Noah: "the old weapon abilities ... would be fully replaced") the class swords' and the Dragon Slayer's work is done by
@@ -4825,7 +4827,9 @@ namespace coa::Classes
 	bool FlaskInHand(bool a_left)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
-		return p && p->AsActorState()->IsWeaponDrawn() && FlaskHeld(a_left) >= 0;
+		// (Dec 10: the wonder is a great scythe now, swung - never thrown or poured: not a flask)
+		const int el = FlaskHeld(a_left);
+		return p && p->AsActorState()->IsWeaponDrawn() && el >= 0 && el != 6;
 	}
 	namespace
 	{
@@ -4905,12 +4909,11 @@ namespace coa::Classes
 	}
 	void MutagenLook()
 	{
-		// (Noah, Dec 10: "One hand, aimed like a spell") the Flask Lock Pistol is Skyrim's staff record (tools/gen_esp.py): held in either
-		// hand, its held cast Skyrim's own staff cast; its model ours (tools/pistol.py). The quarterstaff's look it once borrowed is gone.
+		// (Noah, Dec 10, 12:21: the wonder a great Shadowflame scythe - "Two hands, battleaxe swings") Skyrim's two-handed record with a
+		// battleaxe's swings (tools/gen_esp.py), our model (tools/outlineweapon.py gamescythe); its moves ClassMoves.inl ReaperSwing
 		auto* mut = FlaskItem(6) ? FlaskItem(6)->As<RE::TESObjectWEAP>() : nullptr;
 		if (!mut) return;
-		mut->attackDamage = 20;
-		logger::info("alchemist: the Flask Lock Pistol - held like a staff, one hand ({})", mut->GetModel() ? mut->GetModel() : "?");
+		logger::info("alchemist: the Shadowflame Scythe - two-handed, battleaxe swings ({})", mut->GetModel() ? mut->GetModel() : "?");
 	}
 	void MutagenBlock(bool a_down) { g_mq.block = a_down; }
 	// (Dec 10: the flasks are gone - the pistol's block button and its swing throw nothing now; its beam is the attack held)
@@ -5437,6 +5440,14 @@ namespace coa::Classes
 	{
 #include "ClassMoves.inl"
 	}
+	// (Noah, Dec 10: the Alchemist's wonder, the Shadowflame Scythe) in either hand, drawn
+	bool ScytheInHand()
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		auto* w = FlaskItem(6);
+		return p && w && p->AsActorState()->IsWeaponDrawn() && (p->GetEquippedObject(false) == w || p->GetEquippedObject(true) == w);
+	}
+	void ScytheSwing(bool a_power) { ReaperSwing(a_power); }
 	// (dev: specialready) the held class weapon's Special one kill from charged - for filming it without 25 kills first
 	void DevSpecialReady() { for (auto& k : g_moveKills) k = 24; logger::info("dev: every Special one kill from charged"); }
 	void DevAcidSlash(int a_look) { g_acidSlashLook = std::clamp(a_look, 0, 1); logger::info("dev: acid slash look {}", g_acidSlashLook); }

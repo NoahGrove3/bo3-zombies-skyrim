@@ -115,7 +115,7 @@ FLASKS = [('fire', 'Dragonfire Flask', "A wave of dragon's-breath flame rolls ac
           ('poison', 'Aetherium Shard', 'Aetherium shards orbit where it lands for 3.5 s, cutting and slowing all who cross them.'),
           ('sun', 'Gravewell', 'A dark rift drags the dead in for 3.5 s and crushes them.'),
           ('blood', "Thu'um Flask", 'It shatters with Unrelenting Force, hurling every one of the dead back.'),
-          ('philosopher', "Flask Lock Pistol", "The Alchemist's wonder, held in one hand like a spell. Hold attack: one beam from its barrel, shifting through poison, fire, frost, shock, deathbell and drain - 5 s each, each its spell's touch on all it pierces. Let go and the spent ones refill in 5 s.")]
+          ('philosopher', "Shadowflame Scythe", "The Alchemist's wonder, a great two-handed scythe burning with shadowflame. Light: a scything wave of shadowflame flies out. Heavy: a reaping spin 6 m round you. Every 30 kills, the next heavy is the Reaper's Sweep: a giant spectral scythe sweeps 15 m round you. Its shadowflame burns 2 s at twice the fire's burn.")]
 # (Dec 9: the new bottles - tools/flaskvessels.py) each slot's model name
 FLASK_MODEL = {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum', 'philosopher': 'philosopher'}
 FLASK_TIERS = ' Tier I: the burst reaches 50% wider. Tier II: its kills burst too. Legendary: a greater burst of its own.'
@@ -188,19 +188,21 @@ recs['ENCH'].append(record('ENCH', fid('ENCH', 'mutagenstaff'), [
     sub('EFID', struct.pack('<I', fid('MGEF', 'mutagencast'))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
 for e, label, text in FLASKS:
     subs = []
-    if e == 'philosopher':   # the staff: Skyrim's staff record, our model and enchantment (the same form: old saves keep it)
-        for name, hx in T['weap_staff']['subs']:
-            b = bytes.fromhex(hx)
+    if e == 'philosopher':   # (Noah, Dec 10: the wonder a great Shadowflame scythe - his picks "Two hands, battleaxe swings") Skyrim's two-handed
+        # record with a battleaxe's swings and keywords, our model (tools/outlineweapon.py gamescythe); the same form, so old saves keep it
+        for name, hx in T['weap_draugr_gs']['subs']:
+            b = bytearray(bytes.fromhex(hx))
             if name == 'EDID': b = z('COA_Flask_' + e)
-            elif name == 'FULL': b = z('Flask Lock Pistol')
-            elif name == 'MODL': b = z('CurseOfAlduin\\alchemist\\flasklockpistol.nif')   # (Noah, Dec 10: from his reference, held in one hand like a spell - tools/pistol.py)
-            elif name == 'EITM': b = struct.pack('<I', fid('ENCH', 'mutagenstaff'))
-            elif name == 'EAMT': b = struct.pack('<H', 3000)
+            elif name == 'FULL': b = z('Shadowflame Scythe')
+            elif name == 'MODL': b = z('CurseOfAlduin\\alchemist\\greatscythe.nif')
+            elif name in ('MODT', 'EITM', 'EAMT'): continue
+            elif name == 'KSIZ': b = struct.pack('<I', 2)
+            elif name == 'KWDA': b = struct.pack('<2I', 0x06D932, 0x08F958)
             elif name == 'WNAM': b = struct.pack('<I', fid('STAT', '1st_flask_' + e))
             elif name == 'DESC': b = z(text)
-            elif name == 'MODT': continue
-            elif name == 'DATA': b = struct.pack('<IfH', 0, 1.0, 50)   # (Noah, 2026-11-20: "50 damage on contact with normal attacks")
-            subs.append(sub(name, b))
+            elif name == 'DATA': b = struct.pack('<IfH', 0, 22.0, 60)   # (a wonder's blow: 60)
+            elif name == 'DNAM': b[0] = 6; struct.pack_into('<ff', b, 4, 0.75, 1.4)   # (a battleaxe's swings, a scythe's reach)
+            subs.append(sub(name, bytes(b)))
         recs['WEAP'].append(record('WEAP', fid('WEAP', 'flaskweap_' + e), subs))
         continue
     for name, hx in T['weap_daedricdagger']['subs']:

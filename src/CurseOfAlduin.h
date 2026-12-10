@@ -520,6 +520,8 @@ namespace coa
 		bool               MutagenInHand();                      // the Flask Lock Pistol drawn in your hands
 		void               MutagenBlock(bool a_down);            // the block button pressed / let go with it drawn
 		void               MutagenPower();                       // a power attack swung with it
+		bool               ScytheInHand();             // (Dec 10) the Alchemist's wonder, the Shadowflame Scythe, drawn
+		void               ScytheSwing(bool a_power);  // its swing: a scything wave, a reaping spin, or the Reaper's Sweep
 		void               MaceSwing(bool a_power);  // a swing of a class sword (any swing: hit or miss) - its tier's arc, burst and Tier III
 		void               SlayerSwing(bool a_power);  // the Dragon Slayer's swing: a charged one spends its dragon embers (Dragonbreaker)
 		void               SlayerKill();              // a kill by the Dragon Slayer: an ember
@@ -927,6 +929,7 @@ namespace coa
 		RE::NiPoint3          SwingDir();
 		RE::NiPoint3          SwingFrom();  // where a swing's slash starts: ahead of your eyes (first person), your chest (third)
 		float                 SwingRoll(const RE::NiPoint3& a_dir);
+		void                  ReaperSweep(const std::string& a_model, float a_scale, float a_secs);   // (the Shadowflame Scythe's special) a giant spectral scythe swept once round you
 		void                  Halo(int a_count, const std::string& a_model, float a_scale, float a_period, std::function<void(RE::Actor*)> a_strike);
 		void                  BlastSound(std::string_view a_name, const RE::NiPoint3& a_at, float a_vol = 1.0f);  // a Skyrim spell explosion's own impact sound
 		void                  Meteor(const RE::NiPoint3& a_at, bool a_gold, float a_scale, std::function<void(const RE::NiPoint3&)> a_land);

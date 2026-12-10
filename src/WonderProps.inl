@@ -526,6 +526,7 @@ namespace Props
 			Tablet::OnSwing(power);      // (Nov 27: the Tablet weapons' heavies, hit or miss)
 			if (FangInHand(p)) BaneWind(p, power);  // (Noah: every class's every swing - wind slashes down the line that blow the dead FAR away)
 			else if (SlayerInHand(p)) Classes::SlayerSwing(power);  // (Dragonbreaker: its embers spent on a charged swing)
+			else if (Classes::ScytheInHand()) Classes::ScytheSwing(power);  // (Dec 10: the Alchemist's wonder, the Shadowflame Scythe)
 			else Classes::MaceSwing(power);  // (the Alchemist's Shadowflame mace: its flames go out with every swing)
 		}
 		for (auto& t : g_twisters) {

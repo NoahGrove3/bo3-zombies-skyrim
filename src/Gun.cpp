@@ -2798,6 +2798,36 @@ namespace coa
 			if (roll > 1.5708f) roll -= 3.14159f; else if (roll < -1.5708f) roll += 3.14159f;   // (a crescent bows forward either way)
 			return -roll;
 		}
+		// (Noah, Dec 10: the Shadowflame Scythe's Reaper's Sweep) the spectral scythe laid flat at your chest, its shaft out from you, swept
+		// once round you, its blade leading; gone when the turn is done
+		struct ReaperState { Spellcraft::Fx fx; std::string model; float scale = 8.0f, t = -1.0f, secs = 0.9f, yaw0 = 0.0f; };
+		ReaperState g_reaper;
+		void ReaperSweep(const std::string& a_model, float a_scale, float a_secs)
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			if (!p) return;
+			g_reaper.fx.Detach();
+			g_reaper.fx = Spellcraft::Fx{ Spellcraft::LoadPath(a_model) };
+			g_reaper.model = a_model, g_reaper.scale = a_scale, g_reaper.secs = std::max(0.2f, a_secs), g_reaper.t = 0.0f;
+			g_reaper.yaw0 = 1.5708f - p->GetAngleZ();   // (starting from straight ahead)
+		}
+		void TickReaper(float a_delta)
+		{
+			if (g_reaper.t < 0.0f) return;
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			g_reaper.t += a_delta;
+			if (!p || g_reaper.t >= g_reaper.secs) { g_reaper.fx.Detach(); g_reaper.t = -1.0f; return; }
+			const float a = g_reaper.yaw0 - 6.2832f * (g_reaper.t / g_reaper.secs);   // (clockwise, seen from above)
+			const RE::NiPoint3 r{ std::cos(a), std::sin(a), 0.0f }, tg{ std::sin(a), -std::cos(a), 0.0f };   // (out from you; the way it sweeps)
+			// the model's axes in the world: its shaft (+Y) out along r, its blade (-X) leading along tg, its flat face up
+			const RE::NiPoint3 X = tg * -1.0f, Y = r, Z{ X.y * Y.z - X.z * Y.y, X.z * Y.x - X.x * Y.z, X.x * Y.y - X.y * Y.x };
+			RE::NiMatrix3 m;
+			m.entry[0][0] = X.x, m.entry[1][0] = X.y, m.entry[2][0] = X.z;
+			m.entry[0][1] = Y.x, m.entry[1][1] = Y.y, m.entry[2][1] = Y.z;
+			m.entry[0][2] = Z.x, m.entry[1][2] = Z.y, m.entry[2][2] = Z.z;
+			const float fade = std::min({ 1.0f, g_reaper.t / 0.12f, (g_reaper.secs - g_reaper.t) / 0.15f });
+			g_reaper.fx.Place(p->GetPosition() + RE::NiPoint3{ 0, 0, 95.0f }, m, g_reaper.scale * std::max(0.05f, fade));
+		}
 		void  Halo(int a_count, const std::string& a_model, float a_scale, float a_period, std::function<void(RE::Actor*)> a_strike)
 		{
 			if (a_count <= 0) { for (auto& b : g_halo.blades) b.Detach(); g_halo.blades.clear(); g_halo.orbs.clear(); return; }
@@ -5106,6 +5136,7 @@ namespace coa
 			TickSlashes(a_delta);
 			TickSkyBeams(a_delta);
 			TickHalo(a_delta);
+			TickReaper(a_delta);
 			for (auto& d : g_devFx) if ((d.left -= a_delta) <= 0) d.fx.Detach();
 			std::erase_if(g_devFx, [](auto& d) { return d.left <= 0; });
 			TickThrow(a_delta);
