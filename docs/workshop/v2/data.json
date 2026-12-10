@@ -4382,6 +4382,94 @@
  "decisions": [],
  "decided": [
   {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The spells from the clip reel",
+   "pick": "Nightshade, Fire Salts, Void Salts, Vampire Dust, mace swings Keep; Frost Salts stronger; Deathbell redo",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "Deathbell's cloud",
+   "pick": "Dark spore haze",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "Deathbell's cast flash",
+   "pick": "Small and dark",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The Flask Lock Pistol, flasks gone",
+   "pick": "Pistol of the six spells",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "Its model",
+   "pick": "Your old reference",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "How it switches elements",
+   "pick": "One beam, all six",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "Which elements",
+   "pick": "All six always",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "Held and fired",
+   "pick": "One hand, aimed like a spell",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "Rhythm",
+   "pick": "Keep 5 s each, 5 s refill",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "Where the element shows",
+   "pick": "The glass globe",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "Release of a model from others' art",
+   "pick": "Yes, small changes",
+   "where": "chat",
+   "done": "Built in eae1d6d."
+  },
+  {
    "when": "2026-12-09",
    "sys": "alchemist",
    "q": "The sickle's Acid Ball and Acid Shockwave (clips)",
@@ -6631,6 +6719,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "eae1d6d",
+   "when": "2026-12-10 11:50",
+   "what": "Frost Salts poured in puffs of Skyrim's frost spray (stronger); Deathbell's cloud a low dark spore haze, its hand Dawnguard's dark paralysis art; the Flask Lock Pistol of the six spells: your reference's model, held in one hand like a staff, one beam pouring the six spells 5 s each, its globe lit in the element."
+  },
   {
    "sha": "135795f",
    "when": "2026-12-10 01:00",

@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '135795f'          # (what's on his PC now)
-UPDATED = 'Dec 10, 2026, 1:40 am'
+BUILD = 'eae1d6d'          # (what's on his PC now)
+UPDATED = 'Dec 10, 2026, 11:55 am'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -104,9 +104,10 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
      item('as_rules', 'How the six cast', 'All six', 'doing',
           "Skyrim's own casting (Goetia casting animations), Skyrim's own spell hands; magicka, no cooldowns; either hand holds the sickle or a spell, or a spell in each; the same spell in both hands cast together lands 80% harder and reaches a quarter farther.",
           'In the build; the set and brews now work on the spells (Tier I 15% less magicka, Tier II 20% wider, Tier III spell kills heal 2%; Quickhand 25% less, Volatile 25% wider, Catalyst 15% more taken).')],
-    item('wl_mutagen', 'Flask Lock Pistol', "The Alchemist's wonder", 'todo',
-         "Flask in, beam out: the beam and the bottle cycle every element's colour (your note).",
-         'Next after the six spells.', ref='wl_mutagen'),
+    item('wl_mutagen', 'Flask Lock Pistol', "The Alchemist's wonder - one hand, aimed like a spell", 'doing',
+         "Made from your reference. Hold attack: one beam from its barrel shifting through the six spells - poison, fire, frost, shock, deathbell, drain - 5 s each, each its spell's own look and debuff on all it pierces; the flask in its glass globe glows in the element. Let go and the spent ones refill in 5 s. Every class can use it.",
+         'Installed (eae1d6d); I test and film it before you see it.', ref='wl_mutagen',
+         numbers=[['Beam', "about 1.4 of a zombie's health a second on all it pierces (night-scaled)"], ['Each element', '5 s, then the next; 5 s to refill'], ['Shock', "Skyrim's Lightning Bolt every 0.35 s, arcing to 2 more"], ['Drain', '6% of your health a second per zombie (two at most)']]),
     now=True)
 
 SUMM = class_section('summoner', 'Summoner', '#b284ff',
@@ -167,7 +168,7 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing="The Alchemist's six spells are in your game (135795f), tested and filmed: one clip reel of all six, dual-cast and the mace swings, waiting for your Keep / Redo.",
+    doing="Installed eae1d6d: Frost Salts stronger, Deathbell's dark spore haze, and the Flask Lock Pistol of the six spells from your reference. Next I test and film it in your game (your PC was locked).",
     next=["Then the Flask Lock Pistol (the Alchemist's wonder), then the Summoner.", 'Still open: the mouse feeling too fast.'],
     latest=[
         "<b>All six spells filmed</b> in your game, close (first person) and far, plus dual-cast (Vampire Dust in both hands) and the sickle's mace swings. Fixed while testing: Void Salts casts Skyrim's real Lightning Bolt; Nightshade's spray shows; Deathbell lands where you aim, its cloud now Skyrim's own gas-trap gas, kept low.",
