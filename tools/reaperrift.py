@@ -70,13 +70,13 @@ def build(k):
           't 0 1 2', 't 0 2 3']
     # its lips: shadowflame burning along both edges, licking outward, scrolling up; thin at the ends (it comes to a point)
     for side in (-1, 1):
-        head(L, f'lip{"lr"[side > 0]}', FIRE, VIOLET, 1.6, extra=' vscroll=-1.2')
+        head(L, f'lip{"lr"[side > 0]}', FIRE, VIOLET, 2.0, extra=' vscroll=-1.2')
         segs, rows = 48, 3
         for i in range(segs + 1):
             t = i / segs
             y = -HALF_H + 2 * HALF_H * t
             w0 = edge(t) * 0.85
-            reach = 16 + 22 * math.sin(math.pi * t) ** 0.8          # (how far the flames lick out)
+            reach = 24 + 34 * math.sin(math.pi * t) ** 0.8          # (how far the flames lick out)
             for j in range(rows + 1):
                 k = j / rows
                 x = side * (w0 + reach * k)
@@ -86,21 +86,7 @@ def build(k):
             for j in range(rows):
                 a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
                 L += [f't {a0} {b0} {a0 + 1}', f't {a0 + 1} {b0} {b0 + 1}']
-    # embers drawn in: fine glints on a wide ring round the tear, scrolling inward (toward it), faded at the ring's rim and heart
-    head(L, 'embers', GLINT, HOT, 1.5, extra=' flip=4x4 fps=16 uscroll=0 vscroll=1.3')
-    nu, nv = 40, 6
-    for j in range(nv + 1):
-        s = j / nv                                                   # (0 at the tear, 1 far out)
-        for i in range(nu + 1):
-            th = 2 * math.pi * i / nu
-            rx = HALF_W * 1.4 + 180 * s; ry = HALF_H * 0.9 + 110 * s
-            x, y = rx * math.cos(th) * (1 + 0.15 * s * math.sin(th * 3)), ry * math.sin(th)
-            al = math.sin(math.pi * s) ** 1.2 * 0.8
-            L.append(V(x, y, 0, f'{i / nu * 6:.3f}', f'{s * 2:.3f}', 1, 1, 1, f'{al:.3f}'))
-    for j in range(nv):
-        for i in range(nu):
-            a0 = j * (nu + 1) + i; b0 = a0 + nu + 1
-            L += [f't {a0} {b0} {a0 + 1}', f't {a0 + 1} {b0} {b0 + 1}']
+    # (seen in game: a ring of embers drawn in read as an even dashed outline round it - left out; the burning lips carry it)
     WORK.mkdir(parents=True, exist_ok=True)
     jf = WORK / f'reaper_rift_{k}.job'; jf.write_text('\n'.join(L) + '\n')
     r = subprocess.run(['/home/claude/tools/fxwrite', str(jf)], capture_output=True, text=True)
