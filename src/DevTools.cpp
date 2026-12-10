@@ -255,8 +255,12 @@ namespace coa
 				for (auto* f : foes) {
 					const float a = yaw + (static_cast<float>(k) - (static_cast<float>(foes.size()) - 1.0f) * 0.5f) * 0.55f;
 					RE::NiPoint3 at = player->GetPosition() + RE::NiPoint3{ std::sin(a) * dist, std::cos(a) * dist, 0.0f };
+					// (Dec 10: four filming crashes in the combat AI came moments after a pull - one moved mid-fight while its combat
+					// thinking ran on) its fight ended first, moved, then it takes you on again a moment later
+					f->StopCombat();
 					f->SetPosition(at, true);
 					f->SetAngle({ 0.0f, 0.0f, a + 3.14159f });
+					Tasks::Later(0.3f, [h = f->GetHandle()] { auto z = h.get(); auto* pl = RE::PlayerCharacter::GetSingleton(); if (z && pl && !z->IsDead()) z->StartCombat(pl); });
 					++k;
 				}
 				logger::info("dev: pull {} of the dead to {:.0f} in front", k, dist);
