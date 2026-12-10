@@ -5525,6 +5525,11 @@ namespace coa::Classes
 					if (el < 0 || el > 5) continue;
 					auto* hand = root->GetObjectByName(left ? "SHIELD" : "WEAPON");
 					auto* n = hand ? hand->GetObjectByName("AlchemistFlask") : nullptr;
+					// (Dec 9, in game: the equipped model's root is renamed "Weapon  (<form id>)" when the game hangs it on the hand -
+					// found by its own name it never was, so no tier layer was ever hidden and the Legendary particles never came)
+					if (!n && hand && hand->AsNode()) for (auto& c : hand->AsNode()->GetChildren()) {
+						if (c && c->AsNode() && std::string_view(c->name.c_str() ? c->name.c_str() : "").starts_with("Weapon")) { n = c.get(); break; }
+					}
 					if (!n) continue;
 					const int t = std::clamp(Kit::FlaskTier(el), 0, 3);
 					std::function<void(RE::NiAVObject*)> walk = [&](RE::NiAVObject* o) {
