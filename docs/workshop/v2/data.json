@@ -4383,6 +4383,54 @@
  "decided": [
   {
    "when": "2026-12-09",
+   "sys": "alchemist",
+   "q": "The sickle's Acid Ball and Acid Shockwave (clips)",
+   "pick": "\"the sickle is complete awesome work\"",
+   "where": "chat",
+   "done": "Complete."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "alchemist",
+   "q": "The sickle's swings",
+   "pick": "\"change the combat moves to a mace\"",
+   "where": "chat",
+   "done": "Built in 5b109d0."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "alchemist",
+   "q": "Replace the six flasks",
+   "pick": "The sickle + 6 ingredient hand spells, either hand (any mix, never two sickles), magicka cost, flasks removed",
+   "where": "chat",
+   "done": "Built in a23eebe."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "alchemist",
+   "q": "The six spells: cast styles, Legendary layers, hands, both hands",
+   "pick": "Mixed as listed; these Legendary layers; Skyrim spell hands; Skyrim dual-cast",
+   "where": "chat",
+   "done": "Built in a23eebe."
+  },
+  {
+   "when": "2026-12-09",
+   "sys": "alchemist",
+   "q": "Casting animations mod",
+   "pick": "The casting anims (Goetia + Dynamic Random Spell Idle stay; Dynamic Animation Casting back out)",
+   "where": "chat",
+   "done": "Done on your PC."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The Alchemist Set and brews (flask-only)",
+   "pick": "Carry over to the spells",
+   "where": "chat",
+   "done": "Built in a23eebe."
+  },
+  {
+   "when": "2026-12-09",
    "sys": "flasks",
    "q": "Legendary flask particles (filmed look 0 and 1)",
    "pick": "Not what I want - \"Make the inside of the bottle have the cool animations\": each element alive inside, nothing outside (the cork wisp gone), grows each tier",
@@ -6583,6 +6631,31 @@
   }
  ],
  "builds": [
+  {
+   "sha": "a23eebe",
+   "when": "2026-12-10 00:25",
+   "what": "The Alchemist's six spells in the flasks' places (Nightshade Spray, Fire Salts, Frost Salts, Void Salts, Deathbell Cloud, Vampire Dust), the flasks taken back, the sickle in either hand, the set and brews on the spells."
+  },
+  {
+   "sha": "5b109d0",
+   "when": "2026-12-09 23:50",
+   "what": "The sickle swung as a mace."
+  },
+  {
+   "sha": "86bf935",
+   "when": "2026-12-09 23:15",
+   "what": "Acid Shockwave: a ring rolling 5 m along the ground with acid bursts on its edge (no cloud over your view)."
+  },
+  {
+   "sha": "17e413e",
+   "when": "2026-12-09 22:45",
+   "what": "Acid Ball 1.8x bigger (seen in flight)."
+  },
+  {
+   "sha": "bf4b4c2",
+   "when": "2026-12-09 22:35",
+   "what": "Mouse with a flask held: left the sickle, right the flask; finger curl tuned."
+  },
   {
    "sha": "5a123f7",
    "when": "2026-12-09 21:17",

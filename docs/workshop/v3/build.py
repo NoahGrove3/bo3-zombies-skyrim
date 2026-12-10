@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '5a123f7'          # (what's on his PC now)
-UPDATED = 'Dec 9, 2026, 9:20 pm'
+BUILD = 'a23eebe'          # (what's on his PC now)
+UPDATED = 'Dec 10, 2026, 12:30 am'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -65,31 +65,48 @@ def weapon_card(lid, name, kind, nxt):
                 tiers=look_tiers('Its own model', ['Its look, faint', 'Its look, stronger', 'Its look, the most expressive']))
 
 
+def alch_spell(id, name, how, what, numbers, legend):
+    return item(id, name, 'Spell - ' + how, 'doing', what, 'Built (build a23eebe); I film all six together, close (first person) and far, for your Keep / Redo.',
+                tiers=look_tiers('The spell', ['A quarter harder', 'Half again as hard' + (' (3 arcs)' if id == 'as_voidsalts' else ''), 'Three-quarters harder + ' + legend]),
+                numbers=numbers)
+
+
 ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
-    item('cw_sickle', "Herbalist's Sickle", 'Class weapon - one-handed (war axe swings)', 'doing',
-         "Remade your new way (Dec 8): one continuous piece cut on your reference's exact outline, so the blade flows out of the head as in "
-         "the picture - clean edges, the designs raised on it, near-black metal with Skyrim's own metal and glass grain, and two real Skyrim "
-         "skulls set in. You approved it from its turntable (\"Looks very well done\"). The blade shines, the handle is matte.",
-         "Its tier looks are in the game, and pictures of each tier from two sides were sent to you on Dec 9 for your Keep or Redo (your note: pictures, not clips). Tier I the green enchantment glow, Tier II adds the poison mist, Legendary adds the blade's glow pulsing. The glow and mist are now the blade's own shape, using Skyrim's own effect textures, because laid on by the game they covered your whole body. Fixed: the sickle sitting at your hip while drawn (it is moved into your hand), and the pulse reaching past the tip.",
-         ref='wl_sickle', imgs=[[SICKLE_DEC8, 'In the game, Dec 8 (before the sides\' texture fix and with the old acid film, now removed)'], [SICKLE_TURN, 'The turntable you approved'], [SICKLE_REF, 'Your reference']],
+    item('cw_sickle', "Herbalist's Sickle", 'Class weapon - one-handed, either hand (swung as a mace)', 'done',
+         "Cut on your ElevenLabs picture as one piece: a clean sharp blade, the engravings and skulls in its surface, a round grip. Its tier "
+         "looks are final (Tier I the green enchantment glow, Tier II adds the poison mist, Legendary its glow map pulsing). Complete (Dec 9: "
+         "\"the sickle is complete awesome work\"). Swung as a mace from Dec 9, 23:48 (your note: the sword swings didn't look right); it can go "
+         "in either hand.",
+         'Done. The mace swings are in the next build for you to try.',
+         ref='wl_sickle', imgs=[[SICKLE_REF, 'Your reference']],
          tiers=look_tiers('Bare', ['Green enchantment glow', 'Glow + poison mist', 'Glow + mist + its glow map pulsing'])),
-    [item('mv_alch_light', 'Hooking Slash', 'Light attack (move) - Tier I', 'doing',
-          'Each light blow that lands coats the dead in acid (your pick, fast burn): a strong burn for 2 s, renewed by every hit, never stacked. The struck one wears Skyrim\'s own green poison effect with wisps (your pick, Skyrim\'s poison hit).',
-          'Filmed close and far (sent Dec 8) - your Keep or Redo.',
-          numbers=[['Acid burn', '12% of a zombie\'s health a second for 2 s at base (twice the fire burn), grown by the tier and your Arcana'], ['Renewed', 'each hit resets it to 2 s; no stacks']]),
-     item('mv_alch_slash', 'Acid Slash', 'Light attack (move) - Tier II', 'doing',
-          'Each light swing looses a slash of acid that flies 10 m and pierces a line (your picks), cutting every one of the dead it passes and leaving the acid burn on each.',
-          'Made new to your spec: a thin hooked acid cut that leaves the blade, flies level and fast, leaves one unbroken acid streak behind it that fades in 0.3 s (your pick, Dec 9, in place of the green dots), and fades by 10 m. Your picks from the clips (Dec 9): A, the thin cut; the streak, Keep. Final.',
-          numbers=[['Range', '10 m, through every one it passes'], ['Damage', 'a quarter of a zombie\'s health to each, plus the acid burn']]),
-     item('mv_alch_special', 'Melt', 'Special (move) - Legendary', 'doing',
-          'Every 25 kills, your next 5 hits melt the dead outright: they fall and run into a pool of green acid (your pick). A boss, a champion or a dragon takes a heavy wound instead.',
-          'Filming it at Legendary for your Keep or Redo.',
-          numbers=[['Charge', '25 kills with the sickle'], ['Melting hits', '5'], ['On a boss', '2 zombies\' worth of health - about 15% of a boss (your number), plus the acid burn']])],
-    [item(f['id'], f['name'], 'Flask', 'todo', 'Thrown with an aim; bursts in its element where it lands.', 'Polished after the sickle and its moves (class by class).')
-     for f in SAB['flasks']['items']],
+    [item('mv_alch_light', 'Hooking Slash', 'Light attack (move) - Tier I', 'done',
+          "Each light blow that lands coats the dead in acid; the struck one wears Skyrim's own green poison effect.", 'Done (Keep).',
+          numbers=[['Acid burn', "12% of a zombie's health a second for 5 s (your Dec 9 pick), renewed by every hit, never stacked"]]),
+     item('mv_alch_ball', 'Acid Ball', 'Light attack (move) - Tier II', 'done',
+          "A light swing throws a glob of acid straight where you look; it bursts on what it strikes into Skyrim's own poison gas.", 'Done (complete).',
+          numbers=[['Cooldown', '2 s (a plain cut between)'], ['Burst', "5 m, a quarter of a zombie's health + the acid burn to each"]]),
+     item('mv_alch_wave', 'Acid Shockwave', 'Heavy attack (move) - Legendary', 'done',
+          'A heavy blow sends a green ring rolling 5 m along the ground round you, small bursts of acid breaking on its edge, knocking the dead down.', 'Done (complete).',
+          numbers=[['Cooldown', '5 s (a plain heavy between)'], ['Reach', "5 m, half a zombie's health + the acid burn to each"]])],
+    [alch_spell('as_nightshade', 'Nightshade Spray', 'hold (free)', "Pours a stream of nightshade poison (Skyrim's own poison spray) from the hand.",
+                [['Stream', "30% of a zombie's health a second to all in it"], ['Poison', '6% a second for 4 s, renewed'], ['Reach', '5 m cone']], 'the poison jumps to the dead beside one that falls'),
+     alch_spell('as_firesalts', 'Fire Salts', 'tap (2nd city)', 'Throws a handful of fire salts that bursts into a burning splash.',
+                [['Splash', '45% over 2 m'], ['Burn', 'sets them alight (the fire debuff)']], 'a burning patch for 3 s'),
+     alch_spell('as_frostsalts', 'Frost Salts', 'hold (4th city)', "Breathes a freezing mist (Skyrim's own frost spray) that slows the dead.",
+                [['Mist', '18% a second'], ['Slow', 'half their speed while in it and 1 s after'], ['Reach', '5 m cone']], 'held 1.5 s in the mist, they freeze solid for 2 s'),
+     alch_spell('as_voidsalts', 'Void Salts', 'tap (6th city)', 'A bolt of real lightning to the first of the dead along your aim, then arcing on.',
+                [['Bolt', '45% to the first'], ['Arcs', '2 more (3 from Tier II) for 30% each, within 4.5 m']], 'the arcs reach twice as far (9 m)'),
+     alch_spell('as_deathbell', 'Deathbell Cloud', 'tap (8th city)', 'Lobs a cloud of deathbell spores that lingers 4 s; the dead in it are weakened.',
+                [['Cloud', '2.6 m, 4 s'], ['Weakened', 'take 35% more damage while in it and 3 s after']], 'the weakened burst into spores when they die'),
+     alch_spell('as_vampiredust', 'Vampire Dust', 'hold (9th city)', "Drains the life of the dead into you (Skyrim's own drain spray, red hands).",
+                [['Drain', '22% a second'], ['Heal', '6% of your health a second for each it drains (two at most)']], 'healing with nowhere to go becomes a ward for 5 s'),
+     item('as_rules', 'How the six cast', 'All six', 'doing',
+          "Skyrim's own casting (Goetia casting animations), Skyrim's own spell hands; magicka, no cooldowns; either hand holds the sickle or a spell, or a spell in each; the same spell in both hands cast together lands 80% harder and reaches a quarter farther.",
+          'In the build; the set and brews now work on the spells (Tier I 15% less magicka, Tier II 20% wider, Tier III spell kills heal 2%; Quickhand 25% less, Volatile 25% wider, Catalyst 15% more taken).')],
     item('wl_mutagen', 'Flask Lock Pistol', "The Alchemist's wonder", 'todo',
-         'Flask in, beam out: the beam and the bottle cycle every flask element\'s colour (your note).',
-         'Remade from your reference after the flasks.', ref='wl_mutagen'),
+         "Flask in, beam out: the beam and the bottle cycle every element's colour (your note).",
+         'Next after the six spells.', ref='wl_mutagen'),
     now=True)
 
 SUMM = class_section('summoner', 'Summoner', '#b284ff',
@@ -150,20 +167,18 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing='Installed (build 5a123f7): your 19:47 notes - the sickle\'s clean sharp blade, the flasks alive inside, thicker glass, smaller bottles held steady on the palm, the Acid Slash flying where you look.',
-    next=['Fixed in 5a123f7: the fingers wrap the bottom of the bottle; the controller\'s left trigger no longer spins the camera (mouse movement ignored while you play on the controller). Still open: the mouse feeling too fast.', 'Then all six flasks checked at every tier in one batch, and their effects when thrown.'],
+    doing="The Alchemist's six spells (your picks) built in a23eebe; next I install it, test all six in your game and film them together.",
+    next=["Then the Flask Lock Pistol (the Alchemist's wonder), then the Summoner.", 'Still open: the mouse feeling too fast.'],
     latest=[
-        '<b>The sickle</b>: a clean edge with one sharp tip - the droplet bumps along the edge and the drop on the tip are cut off the model.',
-        '<b>The flasks alive inside</b> (your picks): Dragonfire flames licking up, Stormcaller small bolts flickering, Draugr\'s Breath frost ferns growing and mist drifting low, Aetherium sparks circling with short trails, Gravewell the void\'s arms turning into a dark core, Thu\'um runes lighting one after another as wind streams round. Base still, Tier I slow, Tier II livelier, Legendary in full. Nothing outside the glass: the cork wisps and Dragonfire\'s wick flame are gone.',
-        '<b>Glass</b>: thicker (your pick, like real thick glass), its edge catching the light.',
-        '<b>In the hand</b>: the bottles are 2/3 the size (your pick, fits the palm), sit upright on the open palm, and no longer shake - they are placed in the hand\'s own frame.',
-        '<b>Acid Slash</b> flies straight where you look, up and down too.',
-        '<b>Found and fixed</b>: the game renames the model in your hand, so the bottle\'s tier layers had never been hidden (all four glows were stacked - the blown-out look) and its animations never started.',
-        '<b>How we work now</b> (your picks): I check everything in your game first, show you one best version, make the small calls myself (listed here for you to overrule), and do whole sets in one build.',
+        "<b>The sickle is complete</b> (your words). Swung as a mace now (the sword swings didn't look right), and it can go in either hand.",
+        '<b>The flasks are gone</b>: six ingredient spells in their places - Nightshade Spray, Fire Salts, Frost Salts, Void Salts, Deathbell Cloud, Vampire Dust - each one spell from Base to Legendary, unlocked by the same cities.',
+        "<b>Casting</b>: Skyrim's own casting animations (Goetia and Dynamic Random Spell Idle, already installed); Dynamic Animation Casting went back to the removed folder, as it only casts spells off animations.",
+        '<b>The Acid Shockwave</b>: a ring rolling 5 m along the ground with small acid bursts on its edge - no cloud over your view.',
+        "<b>Found</b>: two crashes while filming came from the zombie's own combat AI right after a hit; the loading script no longer presses Enter blind (it once opened the co-op party - nobody was invited).",
     ])
 
 STEPS = [
-    dict(id='dec9_test2', what='Test the flasks and the sickle (build fae03c0)', how='Build 5a123f7. Hold each flask at each tier (the inside should move), throw it, swing the sickle at Tier II (the slash flies where you look). Keep / Redo and notes here, or tell me.'),
+    dict(id='dec10_spells', what='Try the six Alchemist spells and the mace swings', how='Once installed: each spell in either hand, both hands together, at each tier. Keep / Redo and notes on each spell card, or tell me.'),
     dict(id='dec8_spellmods', what='Delete Data\\_to_delete\\spellmods_dec8 when you are sure', how='It holds the spell mods taken out today and the old Plugins.txt. To put one back, move its files into Data and add its line back.'),
     dict(id='dec8_refs', what='Send the reference pictures for the next class weapons', how='Each one is made the sickle\'s way from your picture: a clean side view on a plain background works best. Next up: the Summoner\'s Void Staff.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
