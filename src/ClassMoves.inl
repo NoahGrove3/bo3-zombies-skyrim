@@ -149,19 +149,31 @@ void ReaperSwing(bool a_power)
 		logger::info("moves: Shadowflame Scythe - a fireball");
 		return;
 	}
+	// (Noah, Dec 10, 17:33: the tornado "looks bad" - his pick "Reaper's rift", its cooldown 5 s) the heavy tears a rift in the air
+	// ahead (tools/reaperrift.py): the dead within 5 m dragged into it for 5 s - never through a wall (the cyclones' own pull), burned
+	// as they reach it - then it snaps shut in a violet burst, 3 m round it
 	static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(60);
 	const auto now = std::chrono::steady_clock::now();
-	if (now - last < std::chrono::seconds(15)) return;   // (within its 15 s a heavy is a plain heavy blow)
+	if (now - last < std::chrono::seconds(5)) return;   // (within its 5 s a heavy is a plain heavy blow)
 	last = now;
 	Gun::CycloneSpec cs;
-	cs.model = "CurseOfAlduin\\fx\\shadowtornado.nif";   // (Dec 10: our own funnel, tools/shadowtornado.py - the Cyclone shout read as a beam)
-	cs.from = me + MoveFwd(p) * 220.0f, cs.fwd = MoveFwd(p), cs.dist = 0.0f, cs.life = 10.0f;
-	cs.share = 0.08f * pw;   // (each third of a second, to all in its heart)
-	cs.size = 1.0f, cs.fec = -1, cs.roam = 260.0f;
+	cs.model = "CurseOfAlduin\\fx\\reaper_rift.nif";
+	cs.from = me + MoveFwd(p) * 320.0f, cs.fwd = MoveFwd(p), cs.dist = 0.0f, cs.life = 5.0f;
+	cs.share = 0.05f * pw;   // (each third of a second, to all at its heart)
+	cs.size = 0.85f, cs.fec = -1, cs.still = true;   // (its pull 420 x 0.85: about 5 m)
 	cs.touch = [](RE::Actor* a_a) { if (a_a) Shadowburn(a_a, 3); };
+	const float shut = 0.5f * pw;
+	cs.burst = [shut](const RE::NiPoint3& a_at) {
+		const int was = Gun::FecElem(-1);
+		Gun::AreaHurt(a_at, kReaperBallR, shut, "");
+		Gun::FecElem(was);
+		for (auto* f : NearFoes(a_at, kReaperBallR, 16)) Shadowburn(f, 3);
+		Gun::QueueFx("CurseOfAlduin\\fx\\reaper_burst.nif", a_at + RE::NiPoint3{ 0, 0, 150.0f }, 1.3f, 0.0f, 1.5f, false);
+		Gun::BlastSound("fireball", a_at, 0.8f);
+	};
 	Gun::ElemCyclone(std::move(cs));
-	Gun::BlastSound("fireball", me, 0.8f);
-	logger::info("moves: Shadowflame Scythe - a tornado");
+	Gun::BlastSound("fireball", me, 0.6f);
+	logger::info("moves: Shadowflame Scythe - the Reaper's rift");
 }
 
 void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)

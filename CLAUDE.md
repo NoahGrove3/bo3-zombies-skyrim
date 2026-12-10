@@ -386,6 +386,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   zombies and lasts for 10s roaming towards the nearest zombie. Make sure the tornado can't go through objects so sucked in zombies don't
   get stuck in a building." His picks: the tornado **Heavy, 15 s cooldown** (in the reaping spin's place); the Reaper's Sweep **Removed**;
   the fireball **Bursts, small area** (about 3 m, the Shadowflame burn on each).
+- **The Reaper's rift (Dec 10, 17:33):** the fireball "looks great but the tornado looks bad" - his pick **Reaper's rift** in its place on
+  the heavy, cooldown **5 s**: a jagged tear of black void in the air ahead, its lips burning in shadowflame, embers drawn in; the dead
+  within 5 m dragged in for 5 s (never through walls), then it snaps shut in a violet burst (tools/reaperrift.py). The tornado removed.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

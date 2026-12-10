@@ -115,7 +115,7 @@ FLASKS = [('fire', 'Dragonfire Flask', "A wave of dragon's-breath flame rolls ac
           ('poison', 'Aetherium Shard', 'Aetherium shards orbit where it lands for 3.5 s, cutting and slowing all who cross them.'),
           ('sun', 'Gravewell', 'A dark rift drags the dead in for 3.5 s and crushes them.'),
           ('blood', "Thu'um Flask", 'It shatters with Unrelenting Force, hurling every one of the dead back.'),
-          ('philosopher', "Shadowflame Scythe", "The Alchemist's wonder, a great two-handed scythe burning with shadowflame. Light: a shadowflame fireball that bursts 3 m round where it lands. Heavy (every 15 s): a shadowflame tornado that roams 10 s toward the nearest zombie, pulling them in. Its shadowflame burns 2 s at twice the fire's burn.")]
+          ('philosopher', "Shadowflame Scythe", "The Alchemist's wonder, a great two-handed scythe burning with shadowflame. Light: a shadowflame fireball that bursts 3 m round where it lands. Heavy (every 5 s): the Reaper's rift - a tear in the air ahead drags the dead within 5 m into it for 5 s, then snaps shut in a violet burst. Its shadowflame burns 2 s at twice the fire's burn.")]
 # (Dec 9: the new bottles - tools/flaskvessels.py) each slot's model name
 FLASK_MODEL = {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum', 'philosopher': 'philosopher'}
 FLASK_TIERS = ' Tier I: the burst reaches 50% wider. Tier II: its kills burst too. Legendary: a greater burst of its own.'

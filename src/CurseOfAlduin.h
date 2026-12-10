@@ -952,6 +952,7 @@ namespace coa
 			std::function<void(RE::Actor*)> touch; std::function<void(const RE::NiPoint3&)> burst;
 			bool follow = false, push = false;   /* (Alduin's Bane: it spins on you, and throws the dead out rather than drawing them in) */
 			float roam = 0.0f;   /* (Dec 10, the Shadowflame Scythe's tornado: it roams toward the nearest of the dead at this speed, never through walls or objects) */
+			bool still = false;  /* (Dec 10, the Reaper's rift: it hangs where it was torn, unturned - its look faces you) */
 		};
 		void                  ElemCyclone(CycloneSpec a_s);
 		// (Noah: the Mutagen Gauntlet "shoot a beam coming from the palm/glass ball while holding attack") its state, set by

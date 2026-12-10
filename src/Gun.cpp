@@ -3712,6 +3712,7 @@ namespace coa
 			float trail = 0;   // (the time to the next of what it leaves burning on the ground behind it)
 			bool  follow = false, push = false;   // (on you the whole while; the dead thrown out, not drawn in)
 			float roam = 0.0f;                    // (roaming toward the nearest of the dead at this speed; never through what stands in its way)
+			bool  still = false;                  // (unturned: a rift hanging in the air)
 			std::unordered_map<RE::FormID, float> thrown;   // (push: when each was last thrown)
 		};
 		std::vector<Cyclone> g_cyclones;
@@ -3733,7 +3734,7 @@ namespace coa
 			}
 			c.size = std::max(0.1f, a_s.size), c.fec = a_s.fec, c.dragons = a_s.dragons, c.noPull = a_s.noPull || a_s.push;
 			c.follow = a_s.follow, c.push = a_s.push;
-			c.roam = a_s.roam;
+			c.roam = a_s.roam, c.still = a_s.still;
 			if (c.fx.ok) g_cyclones.push_back(std::move(c));
 			else logger::warn("cyclone: {} has no look", a_s.model);
 		}
@@ -3797,7 +3798,7 @@ namespace coa
 				if (float land = 0; RE::TES::GetSingleton()->GetLandHeight(c.at, land) && std::abs(land - c.at.z) < 160.0f) c.at.z = land;
 				if (world) {
 					RE::NiMatrix3 spin;
-					spin.SetEulerAnglesXYZ(0, 0, c.t * 9.0f);
+					spin.SetEulerAnglesXYZ(0, 0, c.still ? 0.0f : c.t * 9.0f);
 					const float grow = std::min(1.0f, c.t / 0.25f) * (f > 0.9f ? 1.0f + (f - 0.9f) * 3.0f : 1.0f);   // (swelling as it's about to burst)
 					c.fx.Place(c.at, spin, c.size * grow * (1.0f + 0.05f * std::sin(c.t * 13.0f)));
 				}
