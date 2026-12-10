@@ -484,6 +484,14 @@ namespace Props
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (p) TickBane(p, a_delta);
+		// (Dec 9, the sickle swung as a one-handed sword: its animations sent no "weaponSwing" tag, so none of its moves went off) a swing
+		// is also the attack state turning to the swing itself - whichever comes first (MaceSwing hears one swing once)
+		if (p) {
+			static RE::ATTACK_STATE_ENUM prevAs = RE::ATTACK_STATE_ENUM::kNone;
+			const auto as = p->AsActorState()->GetAttackState();
+			if (as == RE::ATTACK_STATE_ENUM::kSwing && prevAs != RE::ATTACK_STATE_ENUM::kSwing) g_weaponSwing = true;
+			prevAs = as;
+		}
 		const int dev = g_devSwing.exchange(0);
 		if ((g_weaponSwing.exchange(false) || dev) && p) {
 			auto* proc = p->GetActorRuntimeData().currentProcess;
