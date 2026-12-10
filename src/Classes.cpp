@@ -5448,6 +5448,7 @@ namespace coa::Classes
 		return p && w && p->AsActorState()->IsWeaponDrawn() && (p->GetEquippedObject(false) == w || p->GetEquippedObject(true) == w);
 	}
 	void ScytheSwing(bool a_power) { ReaperSwing(a_power); }
+	void DevReaperReady() { g_reapCharge = kReapCharge; logger::info("dev: the Reaper's Sweep ready"); }
 	// (dev: specialready) the held class weapon's Special one kill from charged - for filming it without 25 kills first
 	void DevSpecialReady() { for (auto& k : g_moveKills) k = 24; logger::info("dev: every Special one kill from charged"); }
 	void DevAcidSlash(int a_look) { g_acidSlashLook = std::clamp(a_look, 0, 1); logger::info("dev: acid slash look {}", g_acidSlashLook); }

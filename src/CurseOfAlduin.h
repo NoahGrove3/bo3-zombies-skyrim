@@ -521,7 +521,8 @@ namespace coa
 		void               MutagenBlock(bool a_down);            // the block button pressed / let go with it drawn
 		void               MutagenPower();                       // a power attack swung with it
 		bool               ScytheInHand();             // (Dec 10) the Alchemist's wonder, the Shadowflame Scythe, drawn
-		void               ScytheSwing(bool a_power);  // its swing: a scything wave, a reaping spin, or the Reaper's Sweep
+		void               ScytheSwing(bool a_power);
+		void               DevReaperReady();           // (dev: reaperready) its next heavy the Reaper's Sweep  // its swing: a scything wave, a reaping spin, or the Reaper's Sweep
 		void               MaceSwing(bool a_power);  // a swing of a class sword (any swing: hit or miss) - its tier's arc, burst and Tier III
 		void               SlayerSwing(bool a_power);  // the Dragon Slayer's swing: a charged one spends its dragon embers (Dragonbreaker)
 		void               SlayerKill();              // a kill by the Dragon Slayer: an ember

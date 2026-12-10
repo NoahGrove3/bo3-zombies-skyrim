@@ -536,6 +536,19 @@ def game_scythe(key='greatscythe'):
              Q, Nb[used], UVq, re_[Fk], alpha=np.full(len(Q), 0.75))
     fx2.mesh(f'{key}_spectral_flame tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.8 blend=add vscroll=-0.9',
              kit(Vr), kit(Nr), UVr, Fr, alpha=al)
+    # (Light: "a scything wave") the blade itself flung - its own crescent alone, in the same violet fire, with its flaming edge
+    G3 = Mesh()
+    G3.add(f'{key}_wave_pin', 'm9', kit(np.array([[0, 0, 0], [0.01, 0, 0], [0, 0.01, 0]], float)), kit(np.array([[0, 0, 1.0]] * 3)), np.zeros((3, 2)), np.array([[0, 1, 2]]))
+    fx3 = pw.Fx()
+    keepb = isb & (body['V'][body['F']][:, :, 0].mean(1) < -8)
+    Fk = body['F'][keepb]; used = np.unique(Fk); re_ = -np.ones(len(Vb), int); re_[used] = np.arange(len(used))
+    Qb = Vb[used]; c0 = Qb.mean(0)     # (centred on itself: it flies about its own middle)
+    UVb = np.stack([(Qb[:, 0] + Qb[:, 1]) / span * 2.0, Qb[:, 2] / span * 3.0], 1)
+    fx3.mesh(f'{key}_wave_body tex=Effects\\fxfirescrolltilegrey.dds color=0.5,0.25,1.0,1 scale=1.3 blend=add vscroll=-1.2',
+             Qb - c0, Nb[used], UVb, re_[Fk], alpha=np.full(len(Qb), 0.85))
+    fx3.mesh(f'{key}_wave_flame tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.8 blend=add vscroll=-0.9',
+             kit(Vr) - c0, kit(Nr), UVr, Fr, alpha=al)
+    pw.finish(G3, f'{key}_wave', {'m9': f'diffuse={D} normal={Nn} spec=0 gloss=1 alpha=0 doublesided=0'}, fx3.L, 'WeaponBack')
     pw.finish(G2, f'{key}_spectral', {'m9': f'diffuse={D} normal={Nn} spec=0 gloss=1 alpha=0 doublesided=0'}, fx2.L, 'WeaponBack')
     print('game:', key)
 

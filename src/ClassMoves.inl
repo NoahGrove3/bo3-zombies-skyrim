@@ -132,7 +132,7 @@ void ReaperSwing(bool a_power)
 	const RE::NiPoint3 me = p->GetPosition();
 	if (!a_power) {
 		Gun::SlashSpec sl;
-		sl.model = "CurseOfAlduin\\fx\\reaper_wave.nif";
+		sl.model = "CurseOfAlduin\\alchemist\\greatscythe_wave.nif";   // (the blade itself flung, in violet fire: tools/outlineweapon.py)
 		sl.speed = 1900.0f, sl.range = 900.0f, sl.radius = 120.0f;
 		sl.bolt = true, sl.throughWorld = true;
 		sl.from = Gun::SwingFrom();
@@ -141,7 +141,7 @@ void ReaperSwing(bool a_power)
 		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
 		sl.keepFrom = true;
 		sl.roll = Gun::SwingRoll(sl.dir);   // (at the swing's own angle)
-		sl.share = 0.35f * pw, sl.scale = 1.0f, sl.fec = -1;
+		sl.share = 0.35f * pw, sl.scale = 1.6f, sl.fec = -1, sl.shatter = 0.0f;   // (no burst of another colour where it cuts)
 		sl.onHit = [](RE::Actor* a_a, bool) { if (a_a) Shadowburn(a_a, 3); };
 		Gun::Slash(sl);
 		logger::info("moves: Shadowflame Scythe - a scything wave");
@@ -154,7 +154,9 @@ void ReaperSwing(bool a_power)
 		for (int k = 0; k < 4; ++k) {   // (each quarter of the turn strikes the dead in it)
 			Tasks::Later(0.2f + 0.2f * static_cast<float>(k), [me, pw] {
 				const float share = 0.25f * pw;
+				const int was = Gun::FecElem(-1);   // (its dead burn down in violet - Shadowburn's - never the fire death's orange)
 				Gun::AreaHurt(me, kReaperSweepR, share, "");
+				Gun::FecElem(was);
 				for (auto* f : NearFoes(me, kReaperSweepR, 40)) { Shadowburn(f, 3); Gun::Knock(f, 0.5f); }
 			});
 		}
@@ -162,10 +164,21 @@ void ReaperSwing(bool a_power)
 		logger::info("moves: Shadowflame Scythe - the Reaper's Sweep");
 		return;
 	}
-	Gun::QueueFx("CurseOfAlduin\\fx\\reaper_spin.nif", me, 1.0f, 0.05f, 1.4f, true);
+	// (seen in game: Fire Storm's own ring drew nothing set off by us) the spin's sweep traced in Skyrim's own fire bursts, violet, round
+	// you clockwise from ahead - out to 6 m
+	{
+		const float yaw0 = p->GetAngleZ();
+		for (int k = 0; k < 14; ++k) {
+			const float a = yaw0 + 6.2832f * static_cast<float>(k) / 14.0f;
+			const RE::NiPoint3 d{ std::sin(a), std::cos(a), 0.0f };
+			Gun::QueueFx("CurseOfAlduin\\fx\\reaper_spin.nif", me + d * (kReaperSpinR * 0.7f), 1.0f, 0.03f * static_cast<float>(k), 1.0f, false);
+		}
+	}
 	Gun::BlastSound("fireball", me, 0.8f);
 	Tasks::Later(0.15f, [me, pw] {
+		const int was = Gun::FecElem(-1);
 		Gun::AreaHurt(me, kReaperSpinR, 0.6f * pw, "");
+		Gun::FecElem(was);
 		for (auto* f : NearFoes(me, kReaperSpinR, 24)) { Shadowburn(f, 3); Gun::Knock(f, 0.6f); }
 	});
 	logger::info("moves: Shadowflame Scythe - a reaping spin");
@@ -175,7 +188,7 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 {
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	if (!p || !a_dying || !a_src) return;
-	if (a_src == FlaskItem(6)) { ReaperKill(); return; }   // (the Shadowflame Scythe's Reaper's Sweep fills with its kills)
+	if (a_src == FlaskItem(6)) { CorpseBurn(a_dying); ReaperKill(); return; }   // (its dead burn down in violet fire)   // (the Shadowflame Scythe's Reaper's Sweep fills with its kills)
 	const int cls = SwordClass(a_src);
 	if (cls < 0) return;
 	g_reapStacks.erase(a_dying->GetFormID());
