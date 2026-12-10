@@ -369,3 +369,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   my mod to use" - his pick **Yes, required**: restored from Data\_to_delete\spellmods_dec8 (loki_DynamicAnimationCasting.dll and its
   _DynamicAnimationCasting folder; only the old Spellsword's toml is in it) and the Alchemist's six spells cast on it (our own toml).
   This replaces the Dec 6 plan of our own casting animations for these spells.
+- **The sickle complete (Dec 9, 23:45):** "the sickle is complete awesome work" - model, tier looks, Hooking Slash, Acid Ball (Tier II
+  light, 2 s), Acid Shockwave (Legendary heavy, 5 s: a green ring rolling 5 m along the ground with small acid bursts on its edge).
+- **The six spells, how they play (Dec 9, 23:47, his picks):** cast styles **Mixed, as listed** - Nightshade Spray hold (a poison
+  stream), Fire Salts tap (a thrown burning splash), Frost Salts hold (a freezing mist cone that slows), Void Salts tap (a bolt arcing
+  to 2-3 nearby), Deathbell Cloud tap (a lobbed cloud lingering 4 s, weakens: they take more damage), Vampire Dust hold (drains life
+  to you). Legendary layers **These**: Nightshade - the poison jumps to neighbours when one dies; Fire Salts - the splash leaves a
+  burning patch; Frost Salts - the slowed long enough freeze solid; Void Salts - the arcs chain twice as far; Deathbell - the weakened
+  burst into spores when they die; Vampire Dust - overflow healing becomes a short ward. Hands **Skyrim spell hands** (each spell's own
+  hand effect from Skyrim's spell art). Both hands **Skyrim dual-cast** (the same spell in both hands cast together is stronger).
