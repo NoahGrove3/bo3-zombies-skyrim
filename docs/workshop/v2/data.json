@@ -4384,6 +4384,22 @@
   {
    "when": "2026-12-10",
    "sys": "alchemist",
+   "q": "The rift's look",
+   "pick": "Cast from the blade at the swing's angle",
+   "where": "chat",
+   "done": "Built in 29cb54f."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "In place of the tornado",
+   "pick": "Reaper's rift, 5 s cooldown",
+   "where": "chat",
+   "done": "Built in d84365d."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
    "q": "The fireball",
    "pick": "Bursts, small area (about 3 m, the Shadowflame burn)",
    "where": "chat",
@@ -6767,6 +6783,26 @@
   }
  ],
  "builds": [
+  {
+   "sha": "90d1f44",
+   "when": "2026-12-10 18:45",
+   "what": "The rift lets go of each zombie with a third of its life left (Havok crashed when one died in its grip); no ember ring (it read as a dashed outline), its lips burning wider."
+  },
+  {
+   "sha": "f837089",
+   "when": "2026-12-10 18:15",
+   "what": "The rift draws the dead in by their footing, not by setting their place."
+  },
+  {
+   "sha": "29cb54f",
+   "when": "2026-12-10 18:00",
+   "what": "The Reaper's rift cast by the blade: a cut of shadowflame flung at the swing's angle, the tear opening along that line."
+  },
+  {
+   "sha": "d84365d",
+   "when": "2026-12-10 17:47",
+   "what": "The Reaper's rift (5 s) in the tornado's place."
+  },
   {
    "sha": "c8ba6b6",
    "when": "2026-12-10 17:20",
@@ -11555,6 +11591,13 @@
      "note": "The oval behind the tally marks, refine their edges, show their animation; the right hand mid-handle; the scythe's textures full and sharper; only the blade and metal shiny; the purple fireball on the light and a purple tornado roaming 10 s toward the nearest zombie, never through objects.",
      "choice": "Tornado heavy 15 s; Sweep removed; fireball bursts 3 m",
      "done": "Built in 41fccd2 - c8ba6b6 and filmed."
+    },
+    {
+     "when": "2026-12-10 17:33",
+     "where": "chat",
+     "note": "The fireball looks great but the tornado looks bad - what instead? Then: make the rift's slash appear from the angle the blade is swung, so the scythe casts it.",
+     "choice": "Reaper's rift, 5 s",
+     "done": "Built in d84365d - 90d1f44 and filmed."
     }
    ]
   },
