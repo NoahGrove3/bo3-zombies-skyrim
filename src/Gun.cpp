@@ -1936,7 +1936,7 @@ namespace coa
 					const bool round = hel >= 0 && hel <= 5 && BottleInHand(root, L, hel, hb);
 					const auto& HW = hand->world;
 					const RE::NiPoint3 C = HW.translate + HW.rotate * (hb.belly * HW.scale);
-					const float R = hb.bellyR * HW.scale + 0.7f * HW.scale;   // (a finger's own thickness)
+					const float R = hb.bellyR * HW.scale + 0.45f * HW.scale;   // (a finger's own thickness)
 					for (int i = 0; i < 5; ++i) {
 						RE::NiAVObject* fb[3]{};
 						for (int j = 0; j < 3; ++j) {
@@ -1965,11 +1965,15 @@ namespace coa
 							cx.Unitize();
 							const float most = (i == 0 ? (j == 0 ? 0.35f : 0.5f) : j == 0 ? 1.0f : 1.4f) * ww * (g_curlK / 1.6f);
 							if (!round) { TurnBone(bone, AxisAngle(cx, most * 0.6f)); continue; }
+							// (in game, the first try: the knuckles lie under the bottle's foot, inside its sphere, so every finger counted as
+							// "already touching" and stayed straight) the joint's far end is what must not go in; its middle only if it
+							// started out of the glass
+							const bool midIn0 = ((bone->world.translate + tipOf()) * 0.5f - C).Length() < R;
 							auto inside = [&]() {
 								const RE::NiPoint3 a = bone->world.translate, b = tipOf(), m = (a + b) * 0.5f;
-								return (b - C).Length() < R || (m - C).Length() < R;
+								return (b - C).Length() < R || (!midIn0 && (m - C).Length() < R);
 							};
-							if (inside()) continue;   // (already on the glass: no further)
+							if ((tipOf() - C).Length() < R) continue;   // (its end already on the glass: no further)
 							constexpr float kStep = 0.05f;
 							for (float done = 0.0f; done < most; done += kStep) {
 								TurnBone(bone, AxisAngle(cx, kStep));
