@@ -346,6 +346,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   plain cut); its look **a glob of liquid acid** (wobbling, glassy and wet, fine drops and a thin vapour trail; it bursts into a splash
   and acid mist); its hit **a quarter of a zombie's health + the acid burn** to all within 5 m; the shockwave **at Legendary, 5 m**,
   half a zombie's health and the burn to each (in Melt's place - Melt and the Acid Slash removed).
+- **The acid burn 5 s (Dec 9, 21:56):** "Make the acid burn debuff last 5s for all the moves on the sickle" (kAcidSeconds; its strength a
+  second unchanged, renewed by each hit, never stacked).
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
