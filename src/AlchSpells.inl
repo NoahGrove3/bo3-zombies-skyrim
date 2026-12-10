@@ -201,14 +201,27 @@ void DeathbellCloud(int a_t, float a_mult, float a_reach)
 {
 	// lobbed: where it comes down, a cloud of deathbell spores lingers 4 s; the dead in it are weakened (35% more taken) while in it
 	// and 3 s after
-	const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(1800.0f);
-	Gun::Lob(AlchFx(kDeathbell, "lob"), from, dir * 1500.0f + RE::NiPoint3{ 0, 0, 260.0f }, 1.0f, [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
+	// (Dec 10, seen in game: aimed along the view it came down at your feet) it arcs onto where the crosshair lands, 2.5 m to 18 m off
+	const RE::NiPoint3 from = AlchFrom();
+	RE::NiPoint3 to = Gun::CrosshairPoint(1800.0f);
+	RE::NiPoint3 flat = to - from; flat.z = 0;
+	float dist = flat.Length();
+	if (dist < 250.0f) {   // (looking down at your feet: 2.5 m ahead along your facing)
+		RE::NiPoint3 f = Gun::SwingDir(); f.z = 0;
+		if (f.Length() < 1e-3f) f = { 0, 1, 0 };
+		f.Unitize();
+		to = from + f * 250.0f, to.z = from.z - 120.0f, flat = to - from, flat.z = 0, dist = 250.0f;
+	}
+	constexpr float kGrav = 900.0f;
+	const float T = std::clamp(dist / 1100.0f, 0.35f, 1.6f);
+	const RE::NiPoint3 vel{ flat.x / T, flat.y / T, ((to.z - from.z) + 0.5f * kGrav * T * T) / T };
+	Gun::Lob(AlchFx(kDeathbell, "lob"), from, vel, 1.0f, [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
 		Gun::QueueFx(AlchFx(kDeathbell, "burst"), a_at, a_reach, 0.0f, 1.0f, false);
 
 		Gun::BlastSound("poison", a_at, 0.6f);
 		g_alchPatches.push_back({ a_at, 0.0f, 4.0f, 0.0f, 260.0f * a_reach, a_t, kDeathbell, a_mult });
 		logger::info("alchemy: Deathbell Cloud set down (tier {}{})", a_t, a_mult > 1.0f ? ", both hands" : "");
-	}, 6.0f, 900.0f);
+	}, 6.0f, kGrav);
 }
 
 // a tap of one of them (fire-and-forget): both hands together (the other hand's cast of the same spell within a moment) is the

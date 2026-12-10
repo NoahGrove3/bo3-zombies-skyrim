@@ -56,7 +56,7 @@ ALCH_SPELLS = [
     ('voidsalts', 'Void Salts', 'A bolt of void salts that arcs on to the dead nearby.', 1, 32, 'shock',
      'magic\\lightningstormhandeffects.nif', '', 6),
     ('deathbell', 'Deathbell Cloud', 'Lob a cloud of deathbell spores. The dead inside are weakened and take more damage.', 1, 36, 'corrosion',
-     'magic\\paralyzefxhand01.nif', '', 8),
+     'magic\\illusionnegfxhand01.nif', '', 8),
     ('vampiredust', 'Vampire Dust', 'Hold to drain the life of the dead into your own.', 2, 14, 'blood',
      'magic\\absorbredhandfx01.nif', 'dlc01\\magic\\dlc1vampiredrainspray01.nif', 9),
 ]
