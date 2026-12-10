@@ -150,30 +150,45 @@ void ReaperSwing(bool a_power)
 		return;
 	}
 	// (Noah, Dec 10, 17:33: the tornado "looks bad" - his pick "Reaper's rift", its cooldown 5 s) the heavy tears a rift in the air
-	// ahead (tools/reaperrift.py): the dead within 5 m dragged into it for 5 s - never through a wall (the cyclones' own pull), burned
+	// (tools/reaperrift.py): the dead within 5 m dragged into it for 5 s - never through a wall (the cyclones' own pull), burned
 	// as they reach it - then it snaps shut in a violet burst, 3 m round it
 	static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(60);
 	const auto now = std::chrono::steady_clock::now();
 	if (now - last < std::chrono::seconds(5)) return;   // (within its 5 s a heavy is a plain heavy blow)
 	last = now;
-	Gun::CycloneSpec cs;
-	cs.model = "CurseOfAlduin\\fx\\reaper_rift.nif";
-	cs.from = me + MoveFwd(p) * 320.0f, cs.fwd = MoveFwd(p), cs.dist = 0.0f, cs.life = 5.0f;
-	cs.share = 0.05f * pw;   // (each third of a second, to all at its heart)
-	cs.size = 0.85f, cs.fec = -1, cs.still = true;   // (its pull 420 x 0.85: about 5 m)
-	cs.touch = [](RE::Actor* a_a) { if (a_a) Shadowburn(a_a, 3); };
-	const float shut = 0.5f * pw;
-	cs.burst = [shut](const RE::NiPoint3& a_at) {
-		const int was = Gun::FecElem(-1);
-		Gun::AreaHurt(a_at, kReaperBallR, shut, "");
-		Gun::FecElem(was);
-		for (auto* f : NearFoes(a_at, kReaperBallR, 16)) Shadowburn(f, 3);
-		Gun::QueueFx("CurseOfAlduin\\fx\\reaper_burst.nif", a_at + RE::NiPoint3{ 0, 0, 150.0f }, 1.3f, 0.0f, 1.5f, false);
-		Gun::BlastSound("fireball", a_at, 0.8f);
+	// (Noah, Dec 10, 17:50: "Make the reapers rift slash appear from the angle the blade is being swung on the heavy attack so it looks
+	// like the scythe casts it") the blade flings a cut of shadowflame at the swing's own angle; where it stops, 4.5 m out, the air
+	// tears open along that same line
+	const RE::NiPoint3 dir = Gun::SwingDir();
+	const float roll = Gun::SwingRoll(dir);
+	const float deg = std::fmod(std::fmod(-roll * 57.29578f - 90.0f, 180.0f) + 180.0f, 180.0f);
+	const int turn = static_cast<int>(std::lround(deg / 22.5f)) % 8;   // (tools/reaperrift.py: the tear turned every 22.5 degrees from upright)
+	const float share = 0.05f * pw, shut = 0.5f * pw;
+	Gun::SlashSpec sl;
+	sl.model = "CurseOfAlduin\\fx\\reaper_cut.nif";
+	sl.from = Gun::SwingFrom(), sl.dir = dir, sl.roll = roll;
+	sl.speed = 2400.0f, sl.range = 330.0f, sl.radius = 90.0f, sl.share = 0.15f * pw, sl.throughWorld = true, sl.fec = -1;
+	sl.onHit = [](RE::Actor* a_a, bool) { if (a_a) Shadowburn(a_a, 3); };
+	sl.onBurst = [dir, turn, share, shut](const RE::NiPoint3& a_at) {
+		Gun::CycloneSpec cs;
+		cs.model = "CurseOfAlduin\\fx\\reaper_rift_" + std::to_string(turn) + ".nif";
+		cs.from = a_at, cs.fwd = dir, cs.dist = 0.0f, cs.life = 5.0f;
+		cs.share = share;   // (each third of a second, to all at its heart)
+		cs.size = 0.85f, cs.fec = -1, cs.still = true;   // (its pull 420 x 0.85: about 5 m)
+		cs.touch = [](RE::Actor* a_a) { if (a_a) Shadowburn(a_a, 3); };
+		cs.burst = [shut](const RE::NiPoint3& a_b) {
+			const int was = Gun::FecElem(-1);
+			Gun::AreaHurt(a_b, kReaperBallR, shut, "");
+			Gun::FecElem(was);
+			for (auto* f : NearFoes(a_b, kReaperBallR, 16)) Shadowburn(f, 3);
+			Gun::QueueFx("CurseOfAlduin\\fx\\reaper_burst.nif", a_b + RE::NiPoint3{ 0, 0, 150.0f }, 1.3f, 0.0f, 1.5f, false);
+			Gun::BlastSound("fireball", a_b, 0.8f);
+		};
+		Gun::ElemCyclone(std::move(cs));
 	};
-	Gun::ElemCyclone(std::move(cs));
+	Gun::Slash(sl);
 	Gun::BlastSound("fireball", me, 0.6f);
-	logger::info("moves: Shadowflame Scythe - the Reaper's rift");
+	logger::info("moves: Shadowflame Scythe - the Reaper's rift (the swing's roll {:.2f}, the tear's turn {})", roll, turn);
 }
 
 void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)

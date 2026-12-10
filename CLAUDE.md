@@ -389,6 +389,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **The Reaper's rift (Dec 10, 17:33):** the fireball "looks great but the tornado looks bad" - his pick **Reaper's rift** in its place on
   the heavy, cooldown **5 s**: a jagged tear of black void in the air ahead, its lips burning in shadowflame, embers drawn in; the dead
   within 5 m dragged in for 5 s (never through walls), then it snaps shut in a violet burst (tools/reaperrift.py). The tornado removed.
+  Then (17:50): "Make the reapers rift slash appear from the angle the blade is being swung on the heavy attack so it looks like the scythe
+  casts it" - the blade flings a cut of shadowflame at the swing's angle (reaper_cut.nif), and the tear opens 4.5 m out along that same
+  line (reaper_rift_0..7.nif, every 22.5 degrees).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

@@ -3824,8 +3824,11 @@ namespace coa
 					// (Dec 10, filmed: the game crashed as the tornado dragged zombies the scythe's blow had just thrown down - a body
 					// in its ragdoll moved by hand breaks Havok) only those on their feet are dragged
 					const bool onFeet = !a->IsDead() && !a->IsInRagdollState() && a->AsActorState()->GetKnockState() == RE::KNOCK_STATE_ENUM::kNormal;
-					if (d > 55.0f && !c.noPull && onFeet) {   // (dragged in, harder the nearer)
-						const RE::NiPoint3 np = pos + to * (std::min(d - 45.0f, 560.0f * (1.0f + 1.5f * (1.0f - d / pull)) * a_delta) / d);
+					// (a rift draws them to a ring round it, never into one heap: the dead pressed together and then blown down at once
+					// broke Havok - two crashes filming)
+					const float stopAt = c.still ? 140.0f : 55.0f;
+					if (d > stopAt && !c.noPull && onFeet) {   // (dragged in, harder the nearer)
+						const RE::NiPoint3 np = pos + to * (std::min(d - stopAt + 10.0f, 560.0f * (1.0f + 1.5f * (1.0f - d / pull)) * a_delta) / d);
 						// (a roaming one never drags them through a wall, so none ends up stuck inside a building)
 						if ((c.roam <= 0.0f && !c.still) || PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 					}

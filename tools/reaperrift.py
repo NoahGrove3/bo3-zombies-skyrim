@@ -8,7 +8,7 @@ of ours:
   textures\\effects\\fxfirescrolltilegrey.dds  Skyrim's scrolling fire, violet: burning along both lips of the tear
   textures\\effects\\fxglowysparksmoving.dds   Skyrim's fine glints: embers spiralling in from all round
 
-    python3 tools/reaperrift.py  ->  assets/fx/Meshes/CurseOfAlduin/fx/reaper_rift.nif (+ assets/fx/Textures/CurseOfAlduin/fx/rift_void.dds)"""
+    python3 tools/reaperrift.py  ->  assets/fx/Meshes/CurseOfAlduin/fx/reaper_rift_0..7.nif, reaper_cut.nif (+ assets/fx/Textures/CurseOfAlduin/fx/rift_void.dds)"""
 import math, pathlib, subprocess
 import numpy as np
 from PIL import Image
@@ -46,16 +46,27 @@ def void_tex():
     return 'CurseOfAlduin\\fx\\rift_void.dds'
 
 
+ROT = [0.0]   # (the tear's turn in the screen's plane, radians from upright: the swing's own angle)
+
+
+def V(x, y, z, *rest):
+    c, s_ = math.cos(ROT[0]), math.sin(ROT[0])
+    return f'v {x * c - y * s_:.2f} {x * s_ + y * c:.2f} {z}' + ''.join(f' {r}' for r in rest)
+
+
 def head(L, name, tex, col, scale, blend='add', extra=''):
     L.append(f'shape {name} tex={tex} color={col},1 scale={scale} blend={blend} billboard=1 single=0 falloff=0 at=0,0,{MID}{extra}')
 
 
-def build():
-    L = [f'out {MESH / "reaper_rift.nif"}']
+def build(k):
+    # (Noah, Dec 10, 17:50: "Make the reapers rift slash appear from the angle the blade is being swung on the heavy attack so it looks
+    # like the scythe casts it") eight turns of the tear, every 22.5 degrees: the game opens the one nearest the swing's own angle
+    ROT[0] = math.radians(22.5 * k)
+    L = [f'out {MESH / f"reaper_rift_{k}.nif"}']
     void = void_tex()
     # the void: one card over the tear
     head(L, 'void', void, '1,1,1', 1.0, 'alpha')
-    L += [f'v {-HALF_W} {-HALF_H} 0 0 1', f'v {HALF_W} {-HALF_H} 0 1 1', f'v {HALF_W} {HALF_H} 0 1 0', f'v {-HALF_W} {HALF_H} 0 0 0',
+    L += [V(-HALF_W, -HALF_H, 0, 0, 1), V(HALF_W, -HALF_H, 0, 1, 1), V(HALF_W, HALF_H, 0, 1, 0), V(-HALF_W, HALF_H, 0, 0, 0),
           't 0 1 2', 't 0 2 3']
     # its lips: shadowflame burning along both edges, licking outward, scrolling up; thin at the ends (it comes to a point)
     for side in (-1, 1):
@@ -70,7 +81,7 @@ def build():
                 k = j / rows
                 x = side * (w0 + reach * k)
                 al = math.sin(math.pi * t) ** 0.6 * (1 - k) ** 1.3
-                L.append(f'v {x:.2f} {y:.2f} 0 {k:.3f} {t * 2.5:.3f} 1 1 1 {al:.3f}')
+                L.append(V(x, y, 0, f'{k:.3f}', f'{t * 2.5:.3f}', 1, 1, 1, f'{al:.3f}'))
         for i in range(segs):
             for j in range(rows):
                 a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
@@ -85,17 +96,31 @@ def build():
             rx = HALF_W * 1.4 + 180 * s; ry = HALF_H * 0.9 + 110 * s
             x, y = rx * math.cos(th) * (1 + 0.15 * s * math.sin(th * 3)), ry * math.sin(th)
             al = math.sin(math.pi * s) ** 1.2 * 0.8
-            L.append(f'v {x:.2f} {y:.2f} 0 {i / nu * 6:.3f} {s * 2:.3f} 1 1 1 {al:.3f}')
+            L.append(V(x, y, 0, f'{i / nu * 6:.3f}', f'{s * 2:.3f}', 1, 1, 1, f'{al:.3f}'))
     for j in range(nv):
         for i in range(nu):
             a0 = j * (nu + 1) + i; b0 = a0 + nu + 1
             L += [f't {a0} {b0} {a0 + 1}', f't {a0 + 1} {b0} {b0 + 1}']
     WORK.mkdir(parents=True, exist_ok=True)
-    jf = WORK / 'reaper_rift.job'; jf.write_text('\n'.join(L) + '\n')
+    jf = WORK / f'reaper_rift_{k}.job'; jf.write_text('\n'.join(L) + '\n')
     r = subprocess.run(['/home/claude/tools/fxwrite', str(jf)], capture_output=True, text=True)
     print(r.stdout.strip()[-200:], r.stderr.strip()[-300:])
     if r.returncode: raise SystemExit('fxwrite failed')
 
 
+def cut():
+    """the cut the scythe flings to open it: a thin crescent of shadowflame flying out at the swing's angle (src/Gun.cpp Slash's
+    frame: +Y the flight, X across, the cut in the X-Y plane) - a razor line of violet light with Skyrim's scrolling fire streaming
+    back off it"""
+    import acidslash as a_
+    L = [f'out {MESH / "reaper_cut.nif"}']
+    R, half = 110.0, 56.0
+    a_.arc_band(L, 'edge', a_.LINE, HOT, 3.4, R=R, half=half, w_out=1.8, w_in=1.8, uv=lambda s, t: (t, 0.5), rows=2)
+    a_.arc_band(L, 'body', FIRE, VIOLET, 1.8, R=R, half=half, w_out=0.5, w_in=26.0, uv=lambda s, t: (s * 2.0, 0.1 + t * 0.8), alpha_in=0.0, uscroll=-1.2)
+    a_.arc_band(L, 'core', FIRE, VIOLET, 2.2, R=R, half=half, w_out=18.0, w_in=18.0, uv=lambda s, t: (s * 2.0, 0.2 + t * 0.6), uscroll=-1.4, stand=True, rows=6)
+    a_.job('reaper_cut', L)
+
+
 if __name__ == '__main__':
-    build()
+    for k in range(8): build(k)
+    cut()
