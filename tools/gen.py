@@ -143,7 +143,7 @@ _SM += [('CurseOfAlduin.esp', IDS[('SPEL', 'tab_apocrypha')], IDS[('STAT', 'sm_a
 o.append('\tstruct SpellMenuModel { std::string_view plugin; std::uint32_t spell; std::uint32_t model; };   // (Nov 29) each spell and its Magic menu model (ours)')
 o.append(f'\tinline constexpr std::array<SpellMenuModel, {len(_SM)}> kSpellMenu{{ {{ ' + ', '.join(f'SpellMenuModel{{ "{a}", 0x{b:06X}, 0x{c:03X} }}' for a, b, c in _SM) + ' } };')
 o.append(f'\tstruct WeaponFxArt {{ std::uint32_t weap; std::string_view model; }};  // (Noah, 2026-11-24) each weapon of ours and its own effect art (tools/weaponfx.py)')
-_VWX = list(_VW) + ['flaskweap_philosopher', 'soulcaller', 'javelin']
+_VWX = list(_VW) + ['soulcaller', 'javelin']   # (Dec 10: the Alchemist's wonder is the Shadowflame Scythe - its shadowflame is in its own model; the old staff's look is gone)
 _VWX += [k for k in ('tab_fushammer', 'tab_soulrender', 'tab_chaurus', 'tab_bound', 'tab_giantclub', 'tab_spriggan', 'tab_sweetroll', 'tab_atronach', 'tab_eggsac') if k not in _VWX]   # (Nov 29 evening: the new Tablet weapons' own looks)
 # (Noah, Nov 29 night: "for the new and existing tablet weapons I want only the legendary weapons to have an animated look the other
 # rarity weapons should just be the model") a Tablet weapon wears its look only when it is Legendary

@@ -3755,6 +3755,9 @@ namespace coa
 				world->PickObject(pick);
 			}
 			if (!pick.rayOutput.HasHit()) return true;
+			// (Dec 10, seen in game: it stood still on the open meadow - the rising ground caught the ray) a hit facing up is ground
+			// it can climb, not a wall
+			if (pick.rayOutput.normal.quad.m128_f32[2] > 0.55f) return true;
 			if (pick.rayOutput.rootCollidable) {
 				auto* ref = RE::TESHavokUtilities::FindCollidableRef(*pick.rayOutput.rootCollidable);
 				if (ref && ref->As<RE::Actor>()) return true;   // (one of the dead, or you: not a wall)
@@ -3784,6 +3787,8 @@ namespace coa
 								const RE::NiPoint3 d2{ dir.x * std::cos(turn) - dir.y * std::sin(turn), dir.x * std::sin(turn) + dir.y * std::cos(turn), 0.0f };
 								const RE::NiPoint3 next = c.at + d2 * step;
 								if (PathClear(c.at, c.at + d2 * (step + 120.0f))) { c.at = next; break; }
+								static int logged = 0;
+								if (turn == -1.2f && logged++ < 3) logger::info("cyclone: boxed in at ({:.0f},{:.0f}) - standing", c.at.x, c.at.y);
 							}
 						}
 					}

@@ -321,7 +321,10 @@ def build(key, picture, out):
         cax = float(np.median(cen))
         Yv = (y1 - rows) * k + w['foot']
         print('grip: from', round(Yv[-1], 1), 'to', round(Yv[0], 1))
-        pick = list(range(len(rows) - 1, -1, -3)) + ([0] if (len(rows) - 1) % 3 else [])   # (every third row: a vertex ring 0.1 units apart)
+        # (every third row; at the scythe's 2x source every sixth: a Skyrim shape holds at most 65,535 triangles - Dec 10, the grip
+        # turned on twice the rows overran it and the whole scythe went unseen in game)
+        st = 3 * int(round(w.get('src_scale', 1.0)))
+        pick = list(range(len(rows) - 1, -1, -st)) + ([0] if (len(rows) - 1) % st else [])
         prof = [(Yv[-1], 0.0)] + [(Yv[i], max(rad[i], 2.0) * k) for i in pick] + [(Yv[0] + 0.01, 0.0)]
         Vg, Ng, UVg, Fg = fl_.lathe(prof, 72)
         Vg = Vg + [(cax - cx) * k, 0, 0]
