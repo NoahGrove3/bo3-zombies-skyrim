@@ -3823,7 +3823,14 @@ namespace coa
 					const float d = to.Length();
 					// (Dec 10, filmed: the game crashed as the tornado dragged zombies the scythe's blow had just thrown down - a body
 					// in its ragdoll moved by hand breaks Havok) only those on their feet are dragged
-					const bool onFeet = !a->IsDead() && !a->IsInRagdollState() && a->AsActorState()->GetKnockState() == RE::KNOCK_STATE_ENUM::kNormal;
+					bool onFeet = !a->IsDead() && !a->IsInRagdollState() && a->AsActorState()->GetKnockState() == RE::KNOCK_STATE_ENUM::kNormal;
+					// (Dec 10: twice the rift crashed Havok the moment one it was drawing in died - let go of each while it still has
+					// a third of its life, so none dies in its grip)
+					if (onFeet && c.still) {
+						auto* av = a->AsActorValueOwner();
+						const float mx = av ? av->GetPermanentActorValue(RE::ActorValue::kHealth) : 0.0f;
+						if (mx > 0.0f && av->GetActorValue(RE::ActorValue::kHealth) < 0.34f * mx) onFeet = false;
+					}
 					// (a rift draws them to a ring round it, never into one heap: the dead pressed together and then blown down at once
 					// broke Havok - two crashes filming)
 					const float stopAt = c.still ? 140.0f : 55.0f;
