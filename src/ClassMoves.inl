@@ -175,7 +175,7 @@ void ReaperSwing(bool a_power)
 		cs.from = a_at, cs.fwd = dir, cs.dist = 0.0f, cs.life = 5.0f;
 		cs.share = share;   // (each third of a second, to all at its heart)
 		cs.size = 0.85f, cs.fec = -1, cs.still = true;   // (its pull 420 x 0.85: about 5 m)
-		cs.touch = [](RE::Actor* a_a) { if (a_a) Shadowburn(a_a, 3); };
+		cs.touch = [](RE::Actor* a_a) { if (a_a && !(Gun::g_riftTest & 4)) Shadowburn(a_a, 3); };
 		cs.burst = [shut](const RE::NiPoint3& a_b) {
 			const int was = Gun::FecElem(-1);
 			Gun::AreaHurt(a_b, kReaperBallR, shut, "");

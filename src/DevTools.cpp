@@ -273,6 +273,11 @@ namespace coa
 				logger::info("dev: pistol pose {} {} {} / {} {} {}", r[0], r[1], r[2], r[3], r[4], r[5]);
 				return;
 			}
+			if (cmd == "rifttest") {   // rifttest <bits>: 1 the rift pulls no one, 2 its beats harm no one, 4 its touch burns no one
+				in >> Gun::g_riftTest;
+				logger::info("dev: rifttest {}", Gun::g_riftTest);
+				return;
+			}
 			if (cmd == "acidsizzle") {   // acidsizzle <1|2|3>: the sickle's acid sizzling on the struck - the three to film for Noah's pick
 				int v = 0;
 				in >> v;

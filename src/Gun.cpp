@@ -3827,7 +3827,7 @@ namespace coa
 					// (a rift draws them to a ring round it, never into one heap: the dead pressed together and then blown down at once
 					// broke Havok - two crashes filming)
 					const float stopAt = c.still ? 140.0f : 55.0f;
-					if (d > stopAt && !c.noPull && onFeet) {   // (dragged in, harder the nearer)
+					if (d > stopAt && !c.noPull && onFeet && !(c.still && (g_riftTest & 1))) {   // (dragged in, harder the nearer)
 						const RE::NiPoint3 np = pos + to * (std::min(d - stopAt + 10.0f, 560.0f * (1.0f + 1.5f * (1.0f - d / pull)) * a_delta) / d);
 						// (a roaming one never drags them through a wall, so none ends up stuck inside a building)
 						// (Dec 10: a third crash, the rift drawing one zombie in - Havok's own thread, moments after) a rift never
@@ -3860,6 +3860,7 @@ namespace coa
 					g_fecElem = c.fec;   // (they die as its element kills: burning, frozen, shocked)
 					static auto* dragonKw = RE::TESForm::LookupByID<RE::BGSKeyword>(0x035D59);   // ActorTypeDragon
 					for (auto* a : Foes(c.at, 170.0f * std::max(1.0f, c.size))) {
+						if (c.still && (g_riftTest & 2)) break;
 						auto* race = a->GetRace();
 						const bool dragon = c.dragons && dragonKw && race && race->HasKeyword(dragonKw);
 						Damage(a, whole * c.share * (dragon ? 2.0f : 1.0f), false, false, true);

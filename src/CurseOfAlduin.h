@@ -869,6 +869,7 @@ namespace coa
 
 	namespace Gun
 	{
+		inline int  g_riftTest = 0;      // (dev riftfx <bits>: finding the rift's crash - 1 no pull, 2 no beat harm, 4 no Shadowburn on touch)
 		inline int  g_acidSizzle = 1;    // (Noah, Dec 8: "Sizzle on the zombie" - three to film: 1 fizz+smoke, 2 smoke, 3 fizz+smoke+drips; dev: acidsizzle 1|2|3)
 		void DevWfDiag();   // dev: wfdiag
 		inline char g_acidLook = 'd';  // (Dec 8: "Liquid acid coating" - d film, e runs, f sheen, to film for his pick; was c vapor)   // (Noah, Dec 7: his pick, C vapor - the mist along the blade with rising acid particles; dev: acidlook a|b|c to compare)
