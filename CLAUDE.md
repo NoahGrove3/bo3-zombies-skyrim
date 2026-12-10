@@ -130,6 +130,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - `clearbodies` (Dec 9) takes the dead away between clips; `PULLD=350 filmmove.sh ...` sets the zombie farther off (projectiles).
   Three crashes (Dec 8-9) came from ragdoll penetration on zombies pulled close together while being knocked/killed - keep pulled
   zombies spread apart.
+- `D:\un_tmp\filmspell.sh <spell id> <tap|hold> <name> [tier] [dual]` (Dec 10): one of the Alchemist's spells in the right hand (the
+  sickle in the left), close and far. Spell ids FE034642 Nightshade, 645 Fire Salts, 648 Frost Salts, 64B Void Salts, 64E Deathbell, 651
+  Vampire Dust. `hold 1` casts the right hand, `hold 0` the left. Four filming crashes (Dec 8-10) were in the zombies' combat AI moments
+  after a `pull`: pull now ends the fight before the move and starts it again after (b17fa85). load.sh never presses Enter blind (a lost
+  `mainlist 0` once opened the co-op party): it checks "main list 0 pressed" and only confirms the Continue box once it's shown.
 - Never use `despawn` while filming (it crashed the game on Dec 6). Never use `mainlist`
   to pick from the main menu without checking the list first (it opened the co-op party
   and a Steam invite on Dec 6).
