@@ -365,3 +365,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   never two sickles); casting **Magicka cost** (Skyrim's own casting, paid with magicka, no cooldowns); the six flasks **Removed** (out
   of the game and the workshop; their files only in the repo history). Unlocked and upgraded like the other classes' six (first free,
   then the 2nd, 4th, 6th, 8th, 9th city; Base to Legendary, a new layer at Legendary). (A blade-oils idea came first; superseded.)
+- **Dynamic Animation Casting back, required (Dec 9, 23:20):** "I'm thinking about bringing back the dynamic casting animations mod for
+  my mod to use" - his pick **Yes, required**: restored from Data\_to_delete\spellmods_dec8 (loki_DynamicAnimationCasting.dll and its
+  _DynamicAnimationCasting folder; only the old Spellsword's toml is in it) and the Alchemist's six spells cast on it (our own toml).
+  This replaces the Dec 6 plan of our own casting animations for these spells.
