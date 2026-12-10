@@ -197,6 +197,13 @@ namespace coa
 				if (Shops::MenuEats(a_event) || Classes::MenuEats(a_event) || Intro::SetupEats(a_event) || Director::RestEats(a_event) || Loot::Eats(a_event) || Echo::Eats(a_event) || Director::BedEats(a_event)) {
 					return false;
 				}
+				// (Noah, Dec 9: "when I use controller anytime I hit left trigger it makes my camera spazz out" - his PlayStation controller
+				// through Steam Input; the Dec 5 log: a squeeze of the trigger, then "the mouse moved" 10-50 ms later - Steam's layout
+				// sends mouse movement, its gyro, while the trigger is held) while the controller is in use, mouse movement doesn't turn
+				// the camera (the first and third person cameras' look)
+				if constexpr (N == 3 || N == 4) {
+					if (a_event && a_event->GetEventType() == RE::INPUT_EVENT_TYPE::kMouseMove && !InputSwitch::KeyboardMouse()) return false;
+				}
 				if constexpr (N == 2) {  // (the menu-open handler) the Wait key opens the Curse's rest screen - Skyrim's "enemies nearby" never stops it
 					if (Director::WaitKey(a_event)) return false;
 				}
@@ -1813,7 +1820,7 @@ namespace coa
 		// back on: the held bottle's middle at its origin (tools/flaskref.py fit), its base half its height below
 		constexpr bool kPalmHold = true;
 		float g_holdW[2]{};
-		float g_curlK = 1.0f;   // (dev: flaskcurl <k> - the fingers' curl round the bottle, times this)
+		float g_curlK = 1.6f;   // (dev: flaskcurl <k> - the fingers' curl round the bottle, times this; 1.6 from the tries in game, Dec 9 - 1 read straight, 3 closed over the bottle)
 		const char* HandBone(bool a_left, const char* a_what)
 		{
 			static std::unordered_map<std::string, std::string> names;
