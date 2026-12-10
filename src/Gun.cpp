@@ -2798,36 +2798,6 @@ namespace coa
 			if (roll > 1.5708f) roll -= 3.14159f; else if (roll < -1.5708f) roll += 3.14159f;   // (a crescent bows forward either way)
 			return -roll;
 		}
-		// (Noah, Dec 10: the Shadowflame Scythe's Reaper's Sweep) the spectral scythe laid flat at your chest, its shaft out from you, swept
-		// once round you, its blade leading; gone when the turn is done
-		struct ReaperState { Spellcraft::Fx fx; std::string model; float scale = 8.0f, t = -1.0f, secs = 0.9f, yaw0 = 0.0f; };
-		ReaperState g_reaper;
-		void ReaperSweep(const std::string& a_model, float a_scale, float a_secs)
-		{
-			auto* p = RE::PlayerCharacter::GetSingleton();
-			if (!p) return;
-			g_reaper.fx.Detach();
-			g_reaper.fx = Spellcraft::Fx{ Spellcraft::LoadPath(a_model) };
-			g_reaper.model = a_model, g_reaper.scale = a_scale, g_reaper.secs = std::max(0.2f, a_secs), g_reaper.t = 0.0f;
-			g_reaper.yaw0 = 1.5708f - p->GetAngleZ();   // (starting from straight ahead)
-		}
-		void TickReaper(float a_delta)
-		{
-			if (g_reaper.t < 0.0f) return;
-			auto* p = RE::PlayerCharacter::GetSingleton();
-			g_reaper.t += a_delta;
-			if (!p || g_reaper.t >= g_reaper.secs) { g_reaper.fx.Detach(); g_reaper.t = -1.0f; return; }
-			const float a = g_reaper.yaw0 - 6.2832f * (g_reaper.t / g_reaper.secs);   // (clockwise, seen from above)
-			const RE::NiPoint3 r{ std::cos(a), std::sin(a), 0.0f }, tg{ std::sin(a), -std::cos(a), 0.0f };   // (out from you; the way it sweeps)
-			// the model's axes in the world: its shaft (+Y) out along r, its blade (-X) leading along tg, its flat face up
-			const RE::NiPoint3 X = tg * -1.0f, Y = r, Z{ X.y * Y.z - X.z * Y.y, X.z * Y.x - X.x * Y.z, X.x * Y.y - X.y * Y.x };
-			RE::NiMatrix3 m;
-			m.entry[0][0] = X.x, m.entry[1][0] = X.y, m.entry[2][0] = X.z;
-			m.entry[0][1] = Y.x, m.entry[1][1] = Y.y, m.entry[2][1] = Y.z;
-			m.entry[0][2] = Z.x, m.entry[1][2] = Z.y, m.entry[2][2] = Z.z;
-			const float fade = std::min({ 1.0f, g_reaper.t / 0.12f, (g_reaper.secs - g_reaper.t) / 0.15f });
-			g_reaper.fx.Place(p->GetPosition() + RE::NiPoint3{ 0, 0, 95.0f }, m, g_reaper.scale * std::max(0.05f, fade));
-		}
 		void  Halo(int a_count, const std::string& a_model, float a_scale, float a_period, std::function<void(RE::Actor*)> a_strike)
 		{
 			if (a_count <= 0) { for (auto& b : g_halo.blades) b.Detach(); g_halo.blades.clear(); g_halo.orbs.clear(); return; }
@@ -3741,6 +3711,7 @@ namespace coa
 			float size = 1.0f; int fec = 0; bool dragons = false, noPull = false;   // (its size; how its dead die; twice the harm to dragons)
 			float trail = 0;   // (the time to the next of what it leaves burning on the ground behind it)
 			bool  follow = false, push = false;   // (on you the whole while; the dead thrown out, not drawn in)
+			float roam = 0.0f;                    // (roaming toward the nearest of the dead at this speed; never through what stands in its way)
 			std::unordered_map<RE::FormID, float> thrown;   // (push: when each was last thrown)
 		};
 		std::vector<Cyclone> g_cyclones;
@@ -3762,8 +3733,33 @@ namespace coa
 			}
 			c.size = std::max(0.1f, a_s.size), c.fec = a_s.fec, c.dragons = a_s.dragons, c.noPull = a_s.noPull || a_s.push;
 			c.follow = a_s.follow, c.push = a_s.push;
+			c.roam = a_s.roam;
 			if (c.fx.ok) g_cyclones.push_back(std::move(c));
 			else logger::warn("cyclone: {} has no look", a_s.model);
+		}
+		// (Noah, Dec 10: "Make sure the tornado can't go through objects so sucked in zombies don't get stuck in a building") nothing solid
+		// between two points at waist height: walls, rocks, buildings stop it; the dead themselves don't
+		bool PathClear(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to)
+		{
+			auto* player = RE::PlayerCharacter::GetSingleton();
+			auto* world = player && player->GetParentCell() ? player->GetParentCell()->GetbhkWorld() : nullptr;
+			if (!world) return true;
+			const float s = RE::bhkWorld::GetWorldScale();
+			const RE::NiPoint3 up{ 0, 0, 75.0f };
+			RE::bhkPickData pick;
+			pick.rayInput.from = RE::hkVector4((a_from + up) * s);
+			pick.rayInput.to = RE::hkVector4((a_to + up) * s);
+			pick.rayInput.filterInfo.SetCollisionLayer(RE::COL_LAYER::kLOS);
+			{
+				RE::BSReadLockGuard lock(world->worldLock);
+				world->PickObject(pick);
+			}
+			if (!pick.rayOutput.HasHit()) return true;
+			if (pick.rayOutput.rootCollidable) {
+				auto* ref = RE::TESHavokUtilities::FindCollidableRef(*pick.rayOutput.rootCollidable);
+				if (ref && ref->As<RE::Actor>()) return true;   // (one of the dead, or you: not a wall)
+			}
+			return false;
 		}
 		void TickCyclones(float a_delta)
 		{
@@ -3774,7 +3770,24 @@ namespace coa
 			for (auto& c : g_cyclones) {
 				c.t += a_delta;
 				const float f = std::min(1.0f, c.t / c.life), go = 1.0f - std::pow(1.0f - f, 1.6f);
-				c.at = c.from + c.fwd * (c.dist * go);
+				if (c.roam > 0.0f) {   // (it hunts: toward the nearest of the dead, steering round what blocks it, standing if boxed in)
+					RE::Actor* prey = nullptr;
+					float best = 3000.0f;
+					for (auto* a : Foes(c.at, 3000.0f)) if (const float d = a->GetPosition().GetDistance(c.at); d > 60.0f && d < best) best = d, prey = a;
+					if (prey) {
+						RE::NiPoint3 dir = prey->GetPosition() - c.at;
+						dir.z = 0;
+						if (dir.Length() > 1e-3f) {
+							dir.Unitize();
+							const float step = c.roam * a_delta;
+							for (const float turn : { 0.0f, 0.6f, -0.6f, 1.2f, -1.2f }) {
+								const RE::NiPoint3 d2{ dir.x * std::cos(turn) - dir.y * std::sin(turn), dir.x * std::sin(turn) + dir.y * std::cos(turn), 0.0f };
+								const RE::NiPoint3 next = c.at + d2 * step;
+								if (PathClear(c.at, c.at + d2 * (step + 120.0f))) { c.at = next; break; }
+							}
+						}
+					}
+				} else c.at = c.from + c.fwd * (c.dist * go);
 				if (c.follow) if (auto* pl = RE::PlayerCharacter::GetSingleton()) c.at = pl->GetPosition();
 				if (float land = 0; RE::TES::GetSingleton()->GetLandHeight(c.at, land) && std::abs(land - c.at.z) < 160.0f) c.at.z = land;
 				if (world) {
@@ -3803,8 +3816,9 @@ namespace coa
 					to.z = 0;
 					const float d = to.Length();
 					if (d > 55.0f && !c.noPull) {   // (dragged in, harder the nearer)
-						pos += to * (std::min(d - 45.0f, 560.0f * (1.0f + 1.5f * (1.0f - d / pull)) * a_delta) / d);
-						a->SetPosition(pos, true);
+						const RE::NiPoint3 np = pos + to * (std::min(d - 45.0f, 560.0f * (1.0f + 1.5f * (1.0f - d / pull)) * a_delta) / d);
+						// (a roaming one never drags them through a wall, so none ends up stuck inside a building)
+						if (c.roam <= 0.0f || PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 					}
 					if (c.push) {   // (a tornado turned outward: each that comes near thrown off it - again if it comes back after a second)
 						if (auto it = c.thrown.find(a->GetFormID()); (it == c.thrown.end() || c.t - it->second > 1.0f) && d < pull) {
@@ -5136,7 +5150,6 @@ namespace coa
 			TickSlashes(a_delta);
 			TickSkyBeams(a_delta);
 			TickHalo(a_delta);
-			TickReaper(a_delta);
 			for (auto& d : g_devFx) if ((d.left -= a_delta) <= 0) d.fx.Detach();
 			std::erase_if(g_devFx, [](auto& d) { return d.left <= 0; });
 			TickThrow(a_delta);

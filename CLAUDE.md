@@ -378,6 +378,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   own scrolling fire (Effects\fxfirescrolltilegrey.dds) in violet on a ribbon out from the blade's outline; the Reaper's Sweep's spectral
   scythe the same shape in that fire (greatscythe_spectral.nif). Its moves in src/ClassMoves.inl ReaperSwing.
 - **The class change 10k (Dec 10, 15:28):** "Can you make the class change cost 10k cursed essence?" (Classes::SwitchCost).
+- **His look at the scythe and the tally (Dec 10, 15:48):** "I noticed this oval outline behind the tally marks can you clean up that and
+  make the tally mark edges more refined. Also show me the animation for the tally marks when they show up each night. The hand placement
+  on the scythe needs to be a little higher up so the right hand is in the middle of the handle. The scythe model textures need to be much
+  higher quality and fully filled not invisible parts. Make only the blade and metal parts shiny the rest should be Matt looking finish.
+  The abilites for the shadow flame scythe should be the purple fireball on light attack and purple hyper realistic tornado that sucks
+  zombies and lasts for 10s roaming towards the nearest zombie. Make sure the tornado can't go through objects so sucked in zombies don't
+  get stuck in a building." His picks: the tornado **Heavy, 15 s cooldown** (in the reaping spin's place); the Reaper's Sweep **Removed**;
+  the fireball **Bursts, small area** (about 3 m, the Shadowflame burn on each).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

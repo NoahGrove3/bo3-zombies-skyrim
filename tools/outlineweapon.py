@@ -28,7 +28,8 @@ W = {
                     clean_edge={}, drips=[]),   # (Dec 9, 18:40: "Remove the dripping from the blade please it's not falling the right way and looks wrong")
      # (Noah, Dec 10, 15:12: "Use the first image for the new shadow flame scythe as the new alchemist class wonder" - his ElevenLabs
     # picture, references/scythe/scythe_eleven.png, upscaled 4x and turned shaft-down: build/scythe/up.png) two-handed, 130 units
-    'greatscythe': dict(length=130.0, foot=-20.0, skulls=[], body=1.6, blade=0.9, metal=None, glass=None, black=True, rot=0,
+    'greatscythe': dict(length=130.0, foot=-54.0, tex_full=True,   # (Dec 10: "the right hand is in the middle of the handle")
+                    skulls=[], body=1.6, blade=0.9, metal=None, glass=None, black=True, rot=0,
                     src='build/scythe/up.png', src_crop=(0, 0), src_scale=2.0, violet=dict(blade_x=1150,
                     # (the blade's edges under the drawn flames, traced off the picture: its spine and its cutting edge, one sharp tip)
                     top=[(100, 670), (150, 550), (220, 450), (310, 362), (420, 282), (560, 228), (700, 200), (850, 193), (1000, 218), (1150, 250), (1230, 290)],
@@ -228,12 +229,29 @@ def build(key, picture, out):
     fill = cv2.inpaint(np.clip(crop, 0, 255).astype(np.uint8), (1 - inner).astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(np.float32)
     TH = 4096 if w.get('src') else 2048; TW = int(round(TH * crop.shape[1] / crop.shape[0] / 4)) * 4
     col = cv2.resize(fill, (TW, TH), interpolation=cv2.INTER_LANCZOS4); wbt = cv2.resize(cw, (TW, TH))[..., None]
+    if w.get('tex_full'):   # (Noah, Dec 10: "The scythe model textures need to be much higher quality and fully filled") the colours from
+        # the full 4x picture itself (the mesh works at half of it), its surround filled from its own rim at that size
+        f_ = 4.0 / w['src_scale']
+        srcF = cv2.imread(str(ROOT / w['src']))[..., ::-1].astype(np.float32)
+        Y0, Y1, X0, X1 = [int(round(v * f_)) for v in (y0 - pad, y1 + pad, x0 - pad, x1 + pad)]
+        cropF = srcF[Y0:Y1, X0:X1]
+        cmF = cv2.resize(cm.astype(np.uint8), (cropF.shape[1], cropF.shape[0]), interpolation=cv2.INTER_NEAREST)
+        innerF = cv2.erode(cmF, np.ones((21, 21), np.uint8))
+        fillF = cv2.inpaint(np.clip(cropF, 0, 255).astype(np.uint8), (1 - innerF).astype(np.uint8), 7, cv2.INPAINT_TELEA).astype(np.float32)
+        col = cv2.resize(fillF, (TW, TH), interpolation=cv2.INTER_AREA)
+        if w.get('violet'):   # (the picture's own flames: their measure at full size too)
+            bbF, ggF, mxF = fillF[..., 2], fillF[..., 1], fillF.max(2)
+            vF = np.clip(((bbF - ggF) - 12) / 60.0, 0, 1) * np.clip((mxF - 30) / 90.0, 0, 1)
+            w['_vio'] = None; w['_vioF'] = cv2.resize(vF.astype(np.float32), (TW, TH), interpolation=cv2.INTER_AREA)
+        lumF = cv2.resize(fillF.max(2), (TW, TH), interpolation=cv2.INTER_AREA)
+        hpF = (cv2.GaussianBlur(lumF, (0, 0), 1.2) - cv2.GaussianBlur(lumF, (0, 0), 8)) / 22.0
+        w['_relief_t'] = np.clip(hpF, -1, 1) * w.get('relief', 0.2) * cv2.resize(cm.astype(np.float32), (TW, TH))
     if w.get('metal'):
         gm = grain(w['metal'], (TH, TW))[..., None]; gg = grain(w['glass'], (TH, TW), (900, 300, 256))[..., None]
         col = col * ((gm ** 0.9) * 0.8 * (1 - wbt) + (gg ** 0.5) * wbt)   # (his note: "Darker, near black")
     else: gm = np.ones((TH, TW, 1), np.float32)
     if w.get('violet'):   # (the flames drawn on the blade painted out to its dark steel: the game lays real shadowflame on it)
-        vio = cv2.resize(w['_vio'][y0 - pad:y1 + pad, x0 - pad:x1 + pad].astype(np.float32), (TW, TH))
+        vio = w['_vioF'] if w.get('_vioF') is not None else cv2.resize(w['_vio'][y0 - pad:y1 + pad, x0 - pad:x1 + pad].astype(np.float32), (TW, TH))
         rng_ = np.random.default_rng(7)
         nz = cv2.GaussianBlur(rng_.standard_normal((TH, TW)).astype(np.float32), (0, 0), 1.2) * 9.0 + \
              cv2.GaussianBlur(rng_.standard_normal((TH, TW)).astype(np.float32), (0, 0), 6.0) * 10.0
@@ -302,19 +320,24 @@ def build(key, picture, out):
         from scipy.ndimage import median_filter, gaussian_filter1d; rad = gaussian_filter1d(median_filter(rad, 9), 4.0)
         cax = float(np.median(cen))
         Yv = (y1 - rows) * k + w['foot']
+        print('grip: from', round(Yv[-1], 1), 'to', round(Yv[0], 1))
         pick = list(range(len(rows) - 1, -1, -3)) + ([0] if (len(rows) - 1) % 3 else [])   # (every third row: a vertex ring 0.1 units apart)
         prof = [(Yv[-1], 0.0)] + [(Yv[i], max(rad[i], 2.0) * k) for i in pick] + [(Yv[0] + 0.01, 0.0)]
         Vg, Ng, UVg, Fg = fl_.lathe(prof, 72)
         Vg = Vg + [(cax - cx) * k, 0, 0]
         UVg = np.stack([UVg[:, 0], (Yv[0] - Vg[:, 1]) / (Yv[0] - Yv[-1])], 1)
         # its texture: the picture's handle laid round it (each row its own width: the front as pictured, the back its mirror)
-        TWg, THg = 1024, 2048
+        TWg, THg = (2048, 4096) if w.get('tex_full') else (1024, 2048)
         th = np.linspace(0, 2 * np.pi, TWg, endpoint=False)
         ri = np.interp(np.linspace(0, len(rows) - 1, THg), np.arange(len(rows)), rad)
         ci = np.interp(np.linspace(0, len(rows) - 1, THg), np.arange(len(rows)), np.full(len(rows), cax))
         wyi = np.linspace(rows[0], rows[-1], THg)
         mx = (ci[:, None] + ri[:, None] * np.cos(th)[None, :]).astype(np.float32); my = np.repeat(wyi[:, None], TWg, 1).astype(np.float32)
-        gtex = cv2.remap(np.clip(big, 0, 255).astype(np.float32), mx, my, cv2.INTER_LINEAR)
+        if w.get('tex_full'):   # (the full 4x picture: twice the worked size)
+            f_ = 4.0 / w['src_scale']
+            srcF_ = cv2.imread(str(ROOT / w['src']))[..., ::-1].astype(np.float32)
+            gtex = cv2.remap(srcF_, (mx + 0.5) * f_ - 0.5, (my + 0.5) * f_ - 0.5, cv2.INTER_CUBIC)
+        else: gtex = cv2.remap(np.clip(big, 0, 255).astype(np.float32), mx, my, cv2.INTER_LINEAR)
         gtex = np.clip(gtex, 0, 255).astype(np.uint8)
         gpath = OUT / f'{key}_grip_d.png'; cv2.imwrite(str(gpath), gtex[..., ::-1])
         lg = cv2.GaussianBlur(gtex.max(2).astype(np.float32), (0, 0), 1.4)
@@ -367,7 +390,8 @@ def build(key, picture, out):
         nrm2[inside] *= -1
         bline = dict(P=np.stack([(c_[:, 0] - cx) * k, (y1 - c_[:, 1]) * k + w['foot']], 1), N=np.stack([nrm2[:, 0], -nrm2[:, 1]], 1),
                      tip=np.array([(w['violet']['top'][0][0] - cx) * k, (y1 - w['violet']['top'][0][1]) * k + w['foot']]))
-    return dict(tf=tf, P=P, col=col, bline=bline, wbt=wbt[..., 0], height=cv2.resize(hcrop.astype(np.float32), (TW, TH)), grain=gm[..., 0], X=X, Y=Y, Z=Zv, wb=wbv, d=dv, F0=F[:len(F) // 2], UV0=np.stack([U, Vv], 1))
+    height = cv2.resize(hcrop.astype(np.float32), (TW, TH)) if w.get('_relief_t') is None else w['_relief_t']
+    return dict(tf=tf, P=P, col=col, bline=bline, height_full=height, wbt=wbt[..., 0], height=cv2.resize(hcrop.astype(np.float32), (TW, TH)), grain=gm[..., 0], X=X, Y=Y, Z=Zv, wb=wbv, d=dv, F0=F[:len(F) // 2], UV0=np.stack([U, Vv], 1))
 
 
 def game(key, picture):
@@ -491,20 +515,25 @@ def game_scythe(key='greatscythe'):
     M.add(f'{key}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], grip['F'])
     TH, TW = 4096, 2048
     rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
-    col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height'])
+    col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height_full'])
     nrm = height_to_normal(hgt * 110, 1.0)
-    # (Dec 7: "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny"; for the scythe "the whole metal
-    # head shining, only the handle matte")
-    spec = 60 + 195 * np.clip(wbt * 1.2, 0, 1) + 70 * (1 - wbt) * np.clip(col.mean(-1) / 90, 0, 1)
+    # (Noah, Dec 10, 15:48: "Make only the blade and metal parts shiny the rest should be Matt looking finish") the blade and the grey
+    # steel and iron shine; the brown wood and leather of the shaft are matte
+    sat = (col.max(-1) - col.min(-1)); warm = np.clip((col[..., 0] - col[..., 2] - 6) / 18.0, 0, 1)
+    metal = np.clip(1 - sat / 45.0, 0, 1) * (1 - warm) * np.clip((col.mean(-1) - 25) / 40.0, 0, 1)
+    spec = 18 + 230 * np.clip(np.maximum(wbt * 1.2, metal), 0, 1)
     D = g.save(col, f'{key}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{key}_n.dds', True)
     f = col / 255.0
     vio = np.clip(((f[..., 2] - f[..., 1]) - 0.10) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.25) / 0.3, 0, 1)
     G = g.save(col * vio[..., None], f'{key}_g.dds')
-    mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=100 alpha=0 doublesided=0 glow={G} emit=0.6,0.3,1.0 emitmult=1.4'}
-    mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=160 alpha=0 doublesided=0 glow={G} emit=0.6,0.3,1.0 emitmult=1.4'
+    # (Noah, Dec 10: "fully filled not invisible parts") every face drawn from both sides
+    mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=100 alpha=0 doublesided=1 glow={G} emit=0.6,0.3,1.0 emitmult=1.4'}
+    mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=160 alpha=0 doublesided=1 glow={G} emit=0.6,0.3,1.0 emitmult=1.4'
     gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
-    GD = g.save(gt, f'{key}_grip_d.dds'); GN = g.save(np.dstack([gn, np.full(gt.shape[:2], 45.0)]), f'{key}_grip_n.dds', True)
-    mats['m4'] = f'diffuse={GD} normal={GN} spec=0.6 gloss=40 alpha=0 doublesided=0'
+    gsat = gt.max(-1) - gt.min(-1); gwarm = np.clip((gt[..., 0] - gt[..., 2] - 6) / 18.0, 0, 1)
+    gmetal = np.clip(1 - gsat / 45.0, 0, 1) * (1 - gwarm) * np.clip((gt.mean(-1) - 25) / 40.0, 0, 1)
+    GD = g.save(gt, f'{key}_grip_d.dds'); GN = g.save(np.dstack([gn, 15 + 220 * gmetal]), f'{key}_grip_n.dds', True)
+    mats['m4'] = f'diffuse={GD} normal={GN} spec=1.6 gloss=90 alpha=0 doublesided=1'   # (its iron rings and pommel shine, the wood and leather matte)
     for m in mats: pw.ROUGH.pop(m, None)
     fx = pw.Fx()
     bl = B['bline']; P2, N2 = bl['P'], bl['N']
@@ -521,35 +550,7 @@ def game_scythe(key='greatscythe'):
     fx.mesh(f'{key}_shadowflame tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.6 blend=add vscroll=-0.9',
             kit(Vr), kit(Nr), UVr, Fr, alpha=al)
     pw.finish(M, key, mats, fx.L, 'WeaponBack')
-    # (his pick "Reaper's kit": every 30 kills a giant spectral scythe sweeps round you) the spectral scythe: this scythe's own shape
-    # (its head and blade, both faces) in Skyrim's scrolling fire, violet and see-through, and its blade's shadowflame - the game
-    # sweeps it round you, eight times the size (src/Gun.cpp ReaperSweep)
-    G2 = Mesh()
-    G2.add(f'{key}_spectral_pin', 'm9', kit(np.array([[0, 0, 0], [0.01, 0, 0], [0, 0.01, 0]], float)), kit(np.array([[0, 0, 1.0]] * 3)), np.zeros((3, 2)), np.array([[0, 1, 2]]))
-    fx2 = pw.Fx()
-    Vb = kit(body['V']); Nb = kit(body['N'])
-    keep = (np.r_[B['wb'], B['wb']][body['F']].mean(1) > -1) & (body['V'][body['F']][:, :, 1].mean(1) > 30)   # (the head and blade, not the shaft)
-    Fk = body['F'][keep]; used = np.unique(Fk); re_ = -np.ones(len(Vb), int); re_[used] = np.arange(len(used))
-    Q = Vb[used]; span = float(np.ptp(Q, axis=0).max())
-    UVq = np.stack([(Q[:, 0] + Q[:, 1]) / span * 2.0, Q[:, 2] / span * 3.0], 1)
-    fx2.mesh(f'{key}_spectral_body tex=Effects\\fxfirescrolltilegrey.dds color=0.5,0.25,1.0,1 scale=1.1 blend=add vscroll=-1.6',
-             Q, Nb[used], UVq, re_[Fk], alpha=np.full(len(Q), 0.75))
-    fx2.mesh(f'{key}_spectral_flame tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.8 blend=add vscroll=-0.9',
-             kit(Vr), kit(Nr), UVr, Fr, alpha=al)
-    # (Light: "a scything wave") the blade itself flung - its own crescent alone, in the same violet fire, with its flaming edge
-    G3 = Mesh()
-    G3.add(f'{key}_wave_pin', 'm9', kit(np.array([[0, 0, 0], [0.01, 0, 0], [0, 0.01, 0]], float)), kit(np.array([[0, 0, 1.0]] * 3)), np.zeros((3, 2)), np.array([[0, 1, 2]]))
-    fx3 = pw.Fx()
-    keepb = isb & (body['V'][body['F']][:, :, 0].mean(1) < -8)
-    Fk = body['F'][keepb]; used = np.unique(Fk); re_ = -np.ones(len(Vb), int); re_[used] = np.arange(len(used))
-    Qb = Vb[used]; c0 = Qb.mean(0)     # (centred on itself: it flies about its own middle)
-    UVb = np.stack([(Qb[:, 0] + Qb[:, 1]) / span * 2.0, Qb[:, 2] / span * 3.0], 1)
-    fx3.mesh(f'{key}_wave_body tex=Effects\\fxfirescrolltilegrey.dds color=0.5,0.25,1.0,1 scale=1.3 blend=add vscroll=-1.2',
-             Qb - c0, Nb[used], UVb, re_[Fk], alpha=np.full(len(Qb), 0.85))
-    fx3.mesh(f'{key}_wave_flame tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.8 blend=add vscroll=-0.9',
-             kit(Vr) - c0, kit(Nr), UVr, Fr, alpha=al)
-    pw.finish(G3, f'{key}_wave', {'m9': f'diffuse={D} normal={Nn} spec=0 gloss=1 alpha=0 doublesided=0'}, fx3.L, 'WeaponBack')
-    pw.finish(G2, f'{key}_spectral', {'m9': f'diffuse={D} normal={Nn} spec=0 gloss=1 alpha=0 doublesided=0'}, fx2.L, 'WeaponBack')
+    Vb = kit(body['V']); Nb = kit(body['N']); span = float(np.ptp(Vb, axis=0).max())
     print('game:', key)
 
 

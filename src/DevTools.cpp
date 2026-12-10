@@ -266,7 +266,6 @@ namespace coa
 				logger::info("dev: pull {} of the dead to {:.0f} in front", k, dist);
 				return;
 			}
-			if (cmd == "reaperready") { Classes::DevReaperReady(); return; }   // the Shadowflame Scythe's next heavy the Reaper's Sweep
 			if (cmd == "pistolpose") {   // pistolpose <rx ry rz degrees> <ox oy oz>: the Flask Lock Pistol's turn and place in the hand
 				float r[6]{};
 				for (float& x : r) in >> x;

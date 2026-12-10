@@ -522,7 +522,6 @@ namespace coa
 		void               MutagenPower();                       // a power attack swung with it
 		bool               ScytheInHand();             // (Dec 10) the Alchemist's wonder, the Shadowflame Scythe, drawn
 		void               ScytheSwing(bool a_power);
-		void               DevReaperReady();           // (dev: reaperready) its next heavy the Reaper's Sweep  // its swing: a scything wave, a reaping spin, or the Reaper's Sweep
 		void               MaceSwing(bool a_power);  // a swing of a class sword (any swing: hit or miss) - its tier's arc, burst and Tier III
 		void               SlayerSwing(bool a_power);  // the Dragon Slayer's swing: a charged one spends its dragon embers (Dragonbreaker)
 		void               SlayerKill();              // a kill by the Dragon Slayer: an ember
@@ -930,7 +929,6 @@ namespace coa
 		RE::NiPoint3          SwingDir();
 		RE::NiPoint3          SwingFrom();  // where a swing's slash starts: ahead of your eyes (first person), your chest (third)
 		float                 SwingRoll(const RE::NiPoint3& a_dir);
-		void                  ReaperSweep(const std::string& a_model, float a_scale, float a_secs);   // (the Shadowflame Scythe's special) a giant spectral scythe swept once round you
 		void                  Halo(int a_count, const std::string& a_model, float a_scale, float a_period, std::function<void(RE::Actor*)> a_strike);
 		void                  BlastSound(std::string_view a_name, const RE::NiPoint3& a_at, float a_vol = 1.0f);  // a Skyrim spell explosion's own impact sound
 		void                  Meteor(const RE::NiPoint3& a_at, bool a_gold, float a_scale, std::function<void(const RE::NiPoint3&)> a_land);
@@ -953,6 +951,7 @@ namespace coa
 			std::string model; RE::NiPoint3 from, fwd; float dist, life, share, size = 1.0f; int fec = 0; bool dragons = false; bool noPull = false;   /* (a blizzard: it stands, it doesn't drag the dead in) */
 			std::function<void(RE::Actor*)> touch; std::function<void(const RE::NiPoint3&)> burst;
 			bool follow = false, push = false;   /* (Alduin's Bane: it spins on you, and throws the dead out rather than drawing them in) */
+			float roam = 0.0f;   /* (Dec 10, the Shadowflame Scythe's tornado: it roams toward the nearest of the dead at this speed, never through walls or objects) */
 		};
 		void                  ElemCyclone(CycloneSpec a_s);
 		// (Noah: the Mutagen Gauntlet "shoot a beam coming from the palm/glass ball while holding attack") its state, set by

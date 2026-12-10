@@ -227,24 +227,8 @@ void TallyMarks(ImDrawList* dl, ImVec2 p, float a_h, int n, float a_new, float a
 		const ImVec2 A{ p.x + a.x * s, p.y + a.y * s }, B{ p.x + b.x * s, p.y + b.y * s };
 		const float L = std::hypot(B.x - A.x, B.y - A.y);
 		if (L < 0.5f) continue;
-		// the ember's glow round the groove (brighter on the one being cut)
-		const float hot = newest ? 1.6f : 1.0f;
-		// (Noah, Nov 28: "The night tally marker has a hard line on the top and bottom of it instead of it coming to a point" - the glow
-		// was two thick lines, square at their ends) the glow is a lens now, widest in the middle and closing to a point at each end
-		{
-			const ImVec2 d{ (B.x - A.x) / L, (B.y - A.y) / L }, nrm{ -d.y, d.x };
-			auto lens = [&](float a_half, int a_al) {
-				ImVec2 pts[26];
-				for (int k = 0; k <= 12; ++k) {
-					const float t = static_cast<float>(k) / 12.0f, w = a_half * std::pow(std::sin(t * 3.14159265f), 0.8f);
-					pts[k] = { A.x + (B.x - A.x) * t + nrm.x * w, A.y + (B.y - A.y) * t + nrm.y * w };
-					pts[25 - k] = { A.x + (B.x - A.x) * t - nrm.x * w, A.y + (B.y - A.y) * t - nrm.y * w };
-				}
-				dl->AddConvexPolyFilled(pts, 26, IM_COL32(232, 90, 40, std::min(255, a_al)));
-			};
-			lens(8.0f * s, static_cast<int>(34 * hot * a_alpha));
-			lens(4.5f * s, static_cast<int>(52 * hot * a_alpha));
-		}
+		// (Noah, Dec 10: "I noticed this oval outline behind the tally marks can you clean up that and make the tally mark edges more
+		// refined") no glow lens behind the mark any more: the groove alone, its edges smooth (tally.png mip-mapped, tools/tallytex.py)
 		if (g_tallyTex) {
 			const ImVec2 d{ (B.x - A.x) / L, (B.y - A.y) / L }, nrm{ -d.y, d.x };
 			const float T = 14.0f * s * 0.5f;
@@ -259,7 +243,6 @@ void TallyMarks(ImDrawList* dl, ImVec2 p, float a_h, int n, float a_new, float a
 		}
 		if (newest) {   // the chisel's tip: a white-hot point and sparks thrown off it
 			dl->AddCircleFilled(B, 3.2f * s, IM_COL32(255, 236, 200, static_cast<int>(230 * a_alpha)), 12);
-			dl->AddCircleFilled(B, 7.0f * s, IM_COL32(255, 140, 60, static_cast<int>(70 * a_alpha)), 16);
 			for (int k = 0; k < 18; ++k) {
 				const float ph = std::fmod(now * 2.6f + static_cast<float>(k) * 0.0557f * 7.0f, 1.0f);
 				const float ang = -1.5707963f + (r(k * 3 + 1) - 0.5f) * 3.2f;   // (up and out, mostly)

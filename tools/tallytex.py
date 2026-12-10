@@ -21,14 +21,14 @@ def stroke(seed):
     x = np.linspace(0, 1, W)[None, :]
     y = np.linspace(-1, 1, H)[:, None]
     # the chisel's path: thickest a little before the middle, tapering to points, the edges chipped
-    taper = np.clip(np.minimum(x / 0.24, (1 - x) / 0.30), 0, 1) ** 0.95 * (0.9 + 0.1 * np.sin(x * 11 + seed))
+    taper = np.clip(np.minimum(x / 0.24, (1 - x) / 0.30), 0, 1) ** 0.95 * (0.96 + 0.04 * np.sin(x * 7 + seed))
     chip = noise(W, H, 20, seed) * 2 - 1
     grain = noise(W, H, 6, seed + 7)
     fine = noise(W, H, 2, seed + 13)
-    half = 0.62 * taper * (1 + 0.28 * chip)          # the groove's half-width, in -1..1 of the strip
-    d = np.abs(y + 0.06 * chip) / np.maximum(half, 1e-3)   # 0 at the groove's floor, 1 at its lip
-    inside = np.clip((1.0 - d) * 6, 0, 1)
-    lip = np.clip((1.35 - d) * 4, 0, 1) - inside            # the broken stone round the cut
+    half = 0.62 * taper * (1 + 0.02 * chip)   # (Dec 10: "more refined" edges - a clean cut, barely chipped)          # the groove's half-width, in -1..1 of the strip
+    d = np.abs(y) / np.maximum(half, 1e-3)   # 0 at the groove's floor, 1 at its lip
+    inside = np.clip((1.0 - d) * 3.2, 0, 1) ** 0.8     # (a smooth anti-aliased edge)
+    lip = np.clip(np.clip((1.12 - d) * 9, 0, 1) - inside, 0, 1)   # (a thin clean rim, no broken stone halo)            # the broken stone round the cut
     # the ember deep in the groove: hottest at its floor, mottled; the walls darker, the lip charred
     heat = np.clip(1.0 - d * 1.9, 0, 1) ** 1.2 * (0.7 + 0.3 * grain) * (0.85 + 0.15 * fine)
     wall = np.clip(inside - heat * 1.4, 0, 1)                # the groove's walls: dark, lit from below by the ember
@@ -37,7 +37,7 @@ def stroke(seed):
     g = 255 * np.clip(0.56 * heat ** 1.25, 0, 1) + 30 * wall * (0.5 + 0.5 * (1 - d)) + 104 * stone
     b = 255 * np.clip(0.2 * heat ** 2.2, 0, 1) + 16 * wall + 90 * stone
     ends = np.clip(np.minimum(x / 0.05, (1 - x) / 0.05), 0, 1) ** 1.5   # (each end fades to nothing: a point, never a cut edge)
-    a = np.clip(inside + 0.75 * lip, 0, 1) * ends * 255
+    a = np.clip(inside + 0.5 * lip, 0, 1) * ends * 255
     return np.dstack([np.clip(r, 0, 255), np.clip(g, 0, 255), np.clip(b, 0, 255), a]).astype(np.uint8)
 
 
