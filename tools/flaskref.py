@@ -248,7 +248,7 @@ def build(key):
     b.add('glass', 'glass', dict(g, UV=g['UV'] * [3, 3]))
     # (Noah, Dec 9, 19:47: "it's literally invisible" - his pick "Like real thick glass") thicker glass, and its edge catching the light
     # as real glass does where you look along it
-    b.fxmesh('glassrim', 0, T4['white'], '0.5,0.55,0.6,1', 0.9, g['V'] + g['N'] * 0.15, g['UV'], g['F'], extra=' rim=1', N=g['N'])
+    b.fxmesh('glassrim', 0, T4['white'], '0.5,0.55,0.6,1', 0.35, g['V'] + g['N'] * 0.15, g['UV'], g['F'], extra=' rim=1', N=g['N'])
     # the cork, in the picture's own cork
     b.mat('cork', unwrap2(key, S['cork'], 'cork'), T4['cork'][1], spec=0.2, gloss=12)
     b.add('cork', 'cork', part(key, S['cork'], 48))

@@ -5522,6 +5522,12 @@ namespace coa::Classes
 						if (c && c->AsNode() && std::string_view(c->name.c_str() ? c->name.c_str() : "").starts_with("Weapon")) { n = c.get(); break; }
 					}
 					if (!n) continue;
+					// (Dec 9, in game: the inside's animation stood still in the hand - the game doesn't run a held model's own
+					// controllers) each new bottle in the hand has its animations started
+					{
+						static RE::NiAVObject* started[2][2]{};
+						if (started[k][left ? 1 : 0] != n) started[k][left ? 1 : 0] = n, RE::NiTimeController::StartAnimations(n);
+					}
 					const int t = std::clamp(Kit::FlaskTier(el), 0, 3);
 					std::function<void(RE::NiAVObject*)> walk = [&](RE::NiAVObject* o) {
 						if (!o) return;

@@ -1901,7 +1901,15 @@ namespace coa
 							const float sn = ax.Length();
 							if (sn > 1e-3f) TurnBone(bone, AxisAngle(ax * (1.0f / sn), -std::atan2(sn, pd.Dot(sd)) * ww));   // (straight on its parent)
 							if (j == 0 && i > 0) continue;   // (the finger bases stay on the palm's line: the bottle sits on it)
-							RE::NiPoint3 cx = BoneZ(bone).Cross(n2);
+							// (in game, the first try: the finger bones' own axes don't run along the finger - bent about them it only
+							// twisted) the joint's segment: from it to the next joint (the tip's: the segment before it)
+							RE::NiPoint3 seg{};
+							if (j < 2) {
+								const char nid[3] = { static_cast<char>('0' + i), static_cast<char>('0' + j + 1), 0 };
+								if (auto* nb = root->GetObjectByName(HandBone(L, nid))) seg = nb->world.translate - bone->world.translate;
+							} else seg = bone->world.translate - prev->world.translate;
+							if (seg.Length() < 1e-3f) continue;
+							RE::NiPoint3 cx = seg.Cross(n2);
 							if (cx.Length() < 1e-3f) continue;
 							const float curl = (i == 0 ? (j == 0 ? 0.25f : 0.35f) : j == 1 ? 0.95f : 0.85f) * ww;   // (radians)
 							TurnBone(bone, AxisAngle(cx, curl));
