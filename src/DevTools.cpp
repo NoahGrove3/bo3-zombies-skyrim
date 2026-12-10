@@ -1084,7 +1084,9 @@ namespace coa
 				const bool left = hand == "l";
 				auto* f = RE::TESForm::LookupByID(static_cast<RE::FormID>(std::stoul(hex, nullptr, 16)));
 				auto* b = f ? f->As<RE::TESBoundObject>() : nullptr;
-				if (auto* em = RE::ActorEquipManager::GetSingleton(); b && em) em->EquipObject(player, b, nullptr, 1, RE::TESForm::LookupByID<RE::BGSEquipSlot>(left ? 0x013F43 : 0x013F42), false, true, false, true);
+				if (auto* sp = f ? f->As<RE::SpellItem>() : nullptr; sp) {   // (a spell: into that hand as the Magic menu would)
+					if (auto* em = RE::ActorEquipManager::GetSingleton()) em->EquipSpell(player, sp, RE::TESForm::LookupByID<RE::BGSEquipSlot>(left ? 0x013F43 : 0x013F42));
+				} else if (auto* em = RE::ActorEquipManager::GetSingleton(); b && em) em->EquipObject(player, b, nullptr, 1, RE::TESForm::LookupByID<RE::BGSEquipSlot>(left ? 0x013F43 : 0x013F42), false, true, false, true);
 				logger::info("dev: equip {} ({}) in the {} hand", hex, b ? b->GetName() : "not found", left ? "left" : "right");
 			} else if (cmd == "hands" && player) {
 				auto name = [](RE::TESForm* o) { return o ? fmt::format("{} [{:08X}]", o->GetName(), o->GetFormID()) : std::string("empty"); };

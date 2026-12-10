@@ -474,6 +474,8 @@ namespace coa
 		RE::TESNPC*      RealBase(RE::Actor* a_a);    // the record a body was placed from (never a temporary one made for it)
 		RE::Actor*       RaiseFor(RE::TESNPC* a_base, const RE::NiPoint3& a_at, float a_seconds, float a_health, int a_cap, bool a_spirit);   // an ally for a while (a_spirit: a ghost of light)
 		RE::TESObjectWEAP* Riftblade();
+		float               AlchTakenMult(RE::Actor* a_actor);   // (Dec 9: Deathbell Cloud's weakened take more)
+		float               AlchWard(float a_amount);            // (Vampire Dust at Legendary: its ward takes a blow first - what's left)
 		RE::TESBoundObject* FlaskItem(int a_el);  // the Alchemist's flasks, items in the pack (0 fire 1 frost 2 shock 3 acid 4 holy water 5 bloodbloom 6 the Philosopher's Flask)
 		void               GiveFlask(int a_el);   // put in your pack
 		bool               ArcaneBladeHit(RE::Actor* a_target, RE::SpellItem* a_spell);   // the Spellsword's arcane rung on a blade hit (false: not one)

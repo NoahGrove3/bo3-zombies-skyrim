@@ -100,6 +100,8 @@ def load():
         out[(OURS, name)] = (ids[('SPEL', key)], cost, False, 'Destruction' if key.startswith('arcane') else 'Conjuration')
     # (Noah, 2026-11-21: Phase 2) the Summoner's conjurations, our own (tools/esp_ids.py CONJURE) - Calling of the Conjurer's and
     # Summonable Spriggans' no longer read
+    for a in esp_ids.ALCH_SPELLS:   # (Dec 9: the Alchemist's six spells, our own)
+        out[(OURS, a[1])] = (ids[('SPEL', 'alch_' + a[0])], a[4] * (4 if a[3] == 2 else 1), a[3] == 2, 'Alteration')
     for key, spell, label, tmpl, cost in esp_ids.CONJURE:
         out[(OURS, spell)] = (ids[('SPEL', 'conj_' + key)], cost, False, 'Conjuration')
     for n, (fid, cost) in VANILLA.items():
@@ -128,6 +130,13 @@ def main():
     for cls, lad, label, elem, rungs in LADDERS:
         for k, key in enumerate(APPEND.get((cls, lad), [])):
             rows.append(row(cls, lad, label, elem, len(rungs) + k, key, len(rungs) + len(APPEND[(cls, lad)])))
+    # (Noah, Dec 9: the Alchemist's six spells - "each upgrades like the flasks": one spell, Base to Legendary on its own level, no
+    # rungs of other spells) one-rung ladders, appended after every other spell (a spell's index is in the saves)
+    import esp_ids
+    for a in esp_ids.ALCH_SPELLS:
+        r = row('alchemist', a[0], a[1], a[5], 0, (OURS, a[1]), 1)
+        r['cost'], r['tier'] = a[4], 0   # (its tier is its own level, Base to Legendary)
+        rows.append(r)
     sheet = dict(sheet='coffer_spells', about='The Echo Altar\'s spells, one pool per class (tools/classpool.py): the altar rolls a ladder\'s first rung; '
                  'the class\'s own upgrade climbs it, its last rung Legendary.', columns=list(rows[0].keys()), count=len(rows), rows=rows)
     (ROOT / 'sheets' / 'coffer_spells.json').write_text(json.dumps(sheet, indent=1, ensure_ascii=False) + '\n')

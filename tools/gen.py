@@ -343,6 +343,7 @@ o.append('\tinline constexpr std::array<std::pair<std::string_view, std::uint32_
 o.append('\tinline constexpr std::uint32_t kCwFirstRapier = 0x' + format(IDS[('STAT', '1st_cw_rapier')], '03X') + ', kCwFirstWand = 0x' + format(IDS[('STAT', '1st_cw_wand')], '03X') + ', kCwFirstStaff = 0x' + format(IDS[('STAT', '1st_cw_staff')], '03X') + ', kCwFirstSoul = 0x' + format(IDS[('STAT', '1st_cw_soulcaller')], '03X') + ', kCwFirstSickle = 0x' + format(IDS[('STAT', '1st_cw_sickle')], '03X') + ';  // (our class weapons: their first-person STATs)')
 o.append(f'\tinline constexpr std::uint32_t kSpectralShader = 0x{IDS[("EFSH", "spectral")]:03X};  // (the Soulcaller\'s wolves)')
 o.append(f'\tinline constexpr std::uint32_t kSoulPurple = 0x{IDS[("EFSH", "soulpurple")]:03X};  // (the Soulcaller\'s violet ghost glow: its wolves and the dead its beam holds)')
+o.append(f'\tinline constexpr std::uint32_t kAlchWardArt = 0x{IDS[("ARTO", "alch_ward")]:03X};  // (Dec 9) Vampire Dust at Legendary: the ward round you (Skyrim\'s own ward)')
 o.append(f'\tinline constexpr std::uint32_t kNoGlowShader = 0x{IDS[("EFSH", "noglow")]:03X};  // draws nothing: the Carian Wand\'s carried cast wears it (no default enchantment glow)')
 o.append(f'\tinline constexpr std::uint32_t kTabletGreen = 0x{IDS[("EFSH", "tabletgreen")]:03X}, kTabletGold = 0x{IDS[("EFSH", "tabletgold")]:03X};  // the Tablet reel\'s rarity glows')
 o.append(f'\tinline constexpr std::uint32_t kArmAura = 0x{IDS[("ARTO", "armaura")]:03X};  // (the class armour\'s aura: the Flame Cloak in the class\'s colour)')

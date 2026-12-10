@@ -1004,7 +1004,7 @@ namespace coa
 			if (auto* pc = RE::PlayerCharacter::GetSingleton(); player == pc) Touch(a_actor, 1);
 			else if (player && ((player->IsCommandedActor() && player->GetCommandingActor().get() == pc) || Classes::IsOwnSummon(player) || Echo::IsAlly(player))) Touch(a_actor, 2);
 			if (Undead::IsDancing(a_actor)) a_damage *= 1.5f;  // (the Dance Of Death: half again as hard)
-			a_damage *= Director::TakenMult(a_actor) * Kit::ArmorAscendMult() * Echo::SetDamageMult() * Perks::TakenMult(a_actor) * Tablet::TakenMult(a_actor);  // (Catalyst Philter) (the Saltrice Sickle's salt)  // (a brute dazed or berserk; your armor's Ascends; the First Dragonborn's Regalia)
+			a_damage *= Director::TakenMult(a_actor) * Kit::ArmorAscendMult() * Echo::SetDamageMult() * Perks::TakenMult(a_actor) * Tablet::TakenMult(a_actor) * Classes::AlchTakenMult(a_actor);  // (Catalyst Philter) (the Saltrice Sickle's salt)  // (a brute dazed or berserk; your armor's Ascends; the First Dragonborn's Regalia)
 			av->DamageActorValue(RE::ActorValue::kHealth, a_damage);
 			if (av->GetActorValue(RE::ActorValue::kHealth) <= 0) {
 				// (the stability audit: a kill from inside the hit event - one per magic effect, mid-apply - can tear down the

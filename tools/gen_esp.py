@@ -489,7 +489,45 @@ for _sm in sorted(k for (kind, k) in IDS if kind == 'STAT' and k.startswith('sm_
         sub('MODL', z('CurseOfAlduin\\spellmenu\\' + _sm[3:] + '.nif')), sub('DNAM', struct.pack('<fI', 90.0, 0))]))
 arto('apoc_hand', 'CurseOfAlduin\\spellmenu\\apocrypha_hand.nif', 0)   # (the Grasp of Apocrypha's Green Mist on the casting hand)
 arto('armaura', 'dlc01\\magic\\dlc01_sunaurabodyfx.nif', 1)   # (then: "too overwhelming" - "Dawnguard Sun Aura")
-arto('armembers', 'CurseOfAlduin\\fx\\aura_embers.nif', 1)   # (Nov 27 final: the armour look "Embers" - tools/auraembers.py, painted in the class's colour)
+arto('armembers', 'CurseOfAlduin\\fx\\aura_embers.nif', 1)
+# (Noah, Dec 9: the Alchemist's flasks replaced by six ingredient hand spells, tools/esp_ids.py ALCH_SPELLS) each a hand spell that
+# casts with Skyrim's own casting, its hand wearing Skyrim's own spell art; a tap only plays the cast (src/AlchSpells.inl throws the
+# salts, the bolt, the cloud), a held one pours Skyrim's own spray as Flames pours its fire (a flame-type stream, harmless - the
+# poison, frost and drain are ours, src/AlchSpells.inl)
+from esp_ids import ALCH_SPELLS
+arto('alch_ward', 'magic\\wardbodyfx.nif', 1)   # (Vampire Dust at Legendary: its overflow held as a ward round you)
+for key, label, text, cast, cost, elem, hand, stream, at in ALCH_SPELLS:
+    arto('alch_' + key, hand, 0)
+    if stream:
+        pd = bytearray(tsub('proj_bullet', 'DATA'))
+        struct.pack_into('<H', pd, 2, 0x08)                    # a flame-type stream (concentration)
+        struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 1400.0); struct.pack_into('<f', pd, 12, 520.0)
+        struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
+        struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
+        recs['PROJ'].append(record('PROJ', fid('PROJ', 'alchstream_' + key), [
+            sub('EDID', z('COA_AlchStream_' + key)), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z(stream)),
+            sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
+    md = bytearray(tsub('mgef_firebolt', 'DATA'))
+    struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)  # no magnitude/duration/area; not hostile itself (our code strikes)
+    struct.pack_into('<f', md, 4, 0.0)
+    struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
+    struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)   # script archetype: does nothing itself
+    struct.pack_into('<I', md, 72, fid('PROJ', 'alchstream_' + key) if stream else 0)
+    struct.pack_into('<I', md, 76, 0)
+    struct.pack_into('<I', md, 80, cast)               # 1 fire-and-forget, 2 concentration
+    struct.pack_into('<I', md, 84, 2 if stream else 0) # a stream aimed; a tap on yourself (nothing launched natively)
+    for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
+    struct.pack_into('<I', md, 92, fid('ARTO', 'alch_' + key))   # its hand's look (Skyrim's own spell art)
+    _mdob = struct.pack('<I', fid('STAT', f'sm_alchemist_{key}_1')) if ('STAT', f'sm_alchemist_{key}_1') in IDS else tsub('mgef_firebolt', 'MDOB')
+    recs['MGEF'].append(record('MGEF', fid('MGEF', 'alch_' + key), [
+        sub('EDID', z('COA_Alch_' + key)), sub('FULL', z(label)), sub('MDOB', _mdob), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
+    sp = bytearray(tsub('spel_firebolt', 'SPIT'))
+    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 2 if stream else 0, 0.35 if cast == 1 else 0.0, 0.0, 0)
+    recs['SPEL'].append(record('SPEL', fid('SPEL', 'alch_' + key), [
+        sub('EDID', z('COA_Alch_' + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
+        sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
+        sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'alch_' + key))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
+   # (Nov 27 final: the armour look "Embers" - tools/auraembers.py, painted in the class's colour)
 for r in SCRAFT.values():
     arto('fx_' + r['id'] + '_hand', 'CurseOfAlduin\\fx\\' + r['id'] + '_hand.nif', 0)          # magic casting art
     recs['STAT'].append(record('STAT', fid('STAT', 'fx_' + r['id'] + '_orb'), [sub('EDID', z('COA_Orb_' + r['id'])), sub('OBND', struct.pack('<6h', -30, -30, -30, 30, 30, 30)),

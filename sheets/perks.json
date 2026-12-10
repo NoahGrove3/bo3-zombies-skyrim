@@ -178,7 +178,7 @@
       "effect": "flask_radius",
       "value": 1.25,
       "potionModel": "Clutter\\Potions\\MeadHonningBrew01.nif",
-      "description": "Your flasks' bursts reach 25% wider.",
+      "description": "Your alchemy spells reach 25% wider.",
       "color": "7CFF3C",
       "verify": []
     },
@@ -190,7 +190,7 @@
       "effect": "flask_speed",
       "value": 0.75,
       "potionModel": "Clutter\\Potions\\PotionMagickaLesser.nif",
-      "description": "You throw your flasks 25% faster.",
+      "description": "Your alchemy spells cost 25% less magicka.",
       "color": "B0FF70",
       "verify": []
     },
@@ -202,7 +202,7 @@
       "effect": "catalyst",
       "value": 1.15,
       "potionModel": "Clutter\\Potions\\PotionResistMagicka50.nif",
-      "description": "Enemies hit by one of your flasks take 15% more damage for 5 seconds.",
+      "description": "Enemies hit by one of your alchemy spells take 15% more damage for 5 seconds.",
       "color": "50D0A0",
       "verify": []
     },

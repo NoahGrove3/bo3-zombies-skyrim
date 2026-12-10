@@ -481,6 +481,8 @@ namespace coa
 			// (Noah, filming night 10 in god mode: "you fell" to the Hunting Ground King - the boss's blasts, slams and breath came
 			// this way, not past the god-mode check the dead's hands have) console god mode: nothing of the night's lands
 			if (RE::PlayerCharacter::IsGodMode()) return;
+			a_amount = Classes::AlchWard(a_amount);   // (Vampire Dust at Legendary: its ward first)
+			if (a_amount <= 0) return;
 			if (Echo::WordSilenced(1)) {
 				a_amount *= 0.8f;  // (TIID silenced: borrowed time)
 			}

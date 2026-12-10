@@ -25,8 +25,10 @@ namespace coa::Kit
 			{ Kind::Blade, "carian", -1 } };  // (Noah: "destruction should get an elemental upgradable sword too" - last: the saves' order)
 		// (Noah: "remove everything from the Ranger class ... and replace it with the Alchemist class") the knife, six flasks
 		// opening with the cities freed, and the Drifter's outfit
-		constexpr Def kAlchemist[] = { { Kind::Blade, "knife", -1 }, { Kind::Bomb, "0", -1 }, { Kind::Bomb, "1", 2 }, { Kind::Bomb, "2", 4 },
-			{ Kind::Bomb, "3", 6 }, { Kind::Bomb, "4", 8 }, { Kind::Bomb, "5", 9 }, { Kind::Armour, "armour", -1 } };  // (Noah: "replace the crossbows with ... throwing daggers") (last: the saves' order)
+		// (Noah, Dec 9, 23:16: "the sickle as the class weapon that can be upgraded and 6 new alchemist style hand spells" - the flasks
+		// removed) the six spells in the flasks' places (a save's owned bits by place), each one spell on its own level, Base to Legendary
+		constexpr Def kAlchemist[] = { { Kind::Blade, "knife", -1 }, { Kind::Ladder, "Nightshade Spray", -1 }, { Kind::Ladder, "Fire Salts", 2 }, { Kind::Ladder, "Frost Salts", 4 },
+			{ Kind::Ladder, "Void Salts", 6 }, { Kind::Ladder, "Deathbell Cloud", 8 }, { Kind::Ladder, "Vampire Dust", 9 }, { Kind::Armour, "armour", -1 } };  // (Noah: "replace the crossbows with ... throwing daggers") (last: the saves' order)
 		constexpr Def kSpellsword[] = { { Kind::Blade, "sword", -1 }, { Kind::Ladder, "Fire", -1 }, { Kind::Ladder, "Frost", 1 }, { Kind::Ladder, "Flame Breath", kGone },
 			{ Kind::Ladder, "Shock", 3 }, { Kind::Ladder, "Frost Breath", kGone }, { Kind::Ladder, "Sun", 5 }, { Kind::Ladder, "Storm Breath", kGone },
 			{ Kind::Ladder, "Arcane", 7 }, { Kind::Ladder, "Poison", kGone }, { Kind::Ladder, "Blood Breath", kGone }, { Kind::Ladder, "Poison Breath", kGone },

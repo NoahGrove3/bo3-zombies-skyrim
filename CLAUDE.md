@@ -380,3 +380,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   hand effect from Skyrim's spell art). Both hands **Skyrim dual-cast** (the same spell in both hands cast together is stronger).
 - **The sickle swung as a mace (Dec 9, 23:48):** "I want you to change the combat moves to a mace for the sickle please the one handed
   sword animations dont look right" - kOneHandMace, WeapTypeMace, the Iron Mace's sounds.
+- **The set and brews carried over (Dec 10, 00:0x):** his pick **Carry over** - the Alchemist Set: Tier I spells cost 15% less
+  magicka, Tier II they reach 20% wider, Tier III each spell kill heals 2%; Volatile Tincture spells reach 25% wider, Quickhand
+  Elixir spells cost 25% less, Catalyst Philter the dead your spells hit take 15% more for 5 s. (src/AlchSpells.inl; the numbers of
+  each spell are small calls, listed in the workshop for him to overrule.)

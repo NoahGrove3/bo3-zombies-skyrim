@@ -43,6 +43,25 @@ VAE_WEAP = {'priest_nahkriin': 'white', 'priest_volsung': 'blue', 'priest_zahkri
             'tab_lanternwick': 'iceblue', 'tab_cinderclaws': 'orange', 'tab_eclipse': 'gold+iceblue', 'tab_frostmourn': 'iceblue', 'tab_silverscythe': 'moon',
             'tab_bonereaper': 'white', 'tab_wyrmtooth': 'orange', 'tab_bloodmoon': 'red', 'fang': 'orange'}
 PRIEST_FIRST = {}   # (a first-person model of its own)
+# (Noah, Dec 9, 23:16-23:47: the Alchemist's flasks replaced by six ingredient hand spells - his picks) key, name, card, cast (1 a tap,
+# 2 held), magicka (a tap's, or a second's held), element (tools/classpool.py), the casting hand's art (Skyrim's own), the stream a
+# held one pours (Skyrim's own spray, flown as Flames' is), cities freed to unlock (-1 the start)
+ALCH_SPELLS = [
+    ('nightshade', 'Nightshade Spray', 'Hold to pour a stream of nightshade poison. The struck take poison damage over time.', 2, 14, 'poison',
+     'magic\\absorbgreenhandfx01.nif', 'magic\\poisonsprayprojectile01.nif', -1),
+    ('firesalts', 'Fire Salts', 'Throw a handful of fire salts that bursts into a burning splash.', 1, 28, 'fire',
+     'magic\\fireball01handeffects.nif', '', 2),
+    ('frostsalts', 'Frost Salts', 'Hold to breathe a freezing mist of frost salts that slows the dead.', 2, 12, 'frost',
+     'magic\\frosthandfx01.nif', 'magic\\icesprayprojectile01.nif', 4),
+    ('voidsalts', 'Void Salts', 'A bolt of void salts that arcs on to the dead nearby.', 1, 32, 'shock',
+     'magic\\shockhandeffects.nif', '', 6),
+    ('deathbell', 'Deathbell Cloud', 'Lob a cloud of deathbell spores. The dead inside are weakened and take more damage.', 1, 36, 'corrosion',
+     'magic\\paralyzefxhand01.nif', '', 8),
+    ('vampiredust', 'Vampire Dust', 'Hold to drain the life of the dead into your own.', 2, 14, 'blood',
+     'magic\\absorbredhandfx01.nif', 'dlc01\\magic\\dlc1vampiredrainspray01.nif', 9),
+]
+
+
 def sheets():
     return {json.load(open(p))['sheet']: json.load(open(p)) for p in sorted((ROOT / 'sheets').glob('*.json'))}
 def assign(S=None, write=False):
@@ -78,6 +97,7 @@ def assign(S=None, write=False):
     wanted += [(k, 'conj_' + c[0]) for c in CONJURE for k in ('NPC_', 'MGEF', 'SPEL')]   # (Phase 2: the Summoner's conjurations, our own)
     wanted += [('ARMA', 'underwear'), ('ARMO', 'underwear')]   # (Phase 2: our own underwear, tools/underwear.py)
     wanted += [('ARMO', f'ca_{c}_{p}') for c in CLASS_ARMOUR for p in CLASS_SET[c]] + [('ARMA', f'ca_{c}_{p}_t{t}') for c in CLASS_ARMOUR for p in CLASS_SET[c] for t in range(4)]   # (the class sets, tools/armoursets.py)
+    wanted += [(k, 'alch_' + a[0]) for a in ALCH_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')] + [('ARTO', 'alch_ward')] + [('PROJ', 'alchstream_' + a[0]) for a in ALCH_SPELLS if a[3] == 2]   # (Dec 9: the Alchemist's six spells)
     wanted += [('WEAP', 'javelin')]   # (Noah, 2026-11-21: Destruction's wonder, the Wyrmspine Javelin - tools/wyrmspine.py)
     wanted += [('MGEF', 'testerkit'), ('SPEL', 'testerkit')]   # (Noah, 2026-11-26: the Tester's Kit - a power, only with CurseOfAlduin_Test.ini)
     # (Noah, Nov 29: every spell its own animated model in the Magic menu, tools/spellmenu.py - one per ladder and rung; the Grasp of

@@ -2979,6 +2979,7 @@ namespace coa::Classes
 			logger::info("classes: {} spare Carian Wand(s) taken away - one wand at a time", n - 1);
 		}
 	}
+	namespace { bool AlchCast(RE::FormID a_spell); }   // (src/AlchSpells.inl)
 	bool OnCast(RE::FormID a_spell)
 	{
 		if (g_wandEchoArmed && a_spell == g_wandEcho && std::chrono::steady_clock::now() - g_wandEchoAt < std::chrono::milliseconds(150)) {
@@ -2987,6 +2988,7 @@ namespace coa::Classes
 		}
 		PatchArcane();
 		if (const int k = ArcaneKind(a_spell); k >= 0 && k < 3) { ArcaneCast(k, a_spell); return true; }
+		if (AlchCast(a_spell)) return true;   // (Dec 9: the Alchemist's six spells - src/AlchSpells.inl)
 		if (ThrowFlask(a_spell)) return true;
 		if (CarianBlade() && CarianBlade()->formEnchanting && a_spell == CarianBlade()->formEnchanting->GetFormID()) return true;   // (its bolts: TickWand, while held)
 		if (auto* horn = WyrmSpell(); horn && a_spell == horn->GetFormID()) {
@@ -3579,7 +3581,8 @@ namespace coa::Classes
 			// (Noah, Dec 9, 21:51: "change the sickle combat moveset to a single handed sword"; 23:48: "change the combat moves to a mace
 			// for the sickle please the one handed sword animations dont look right") swung as a mace
 			const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\sickle.nif", gen::kCwFirstSickle, nullptr, RE::WEAPON_TYPE::kOneHandMace, false);
-			if (auto* one = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F42)) a_w->SetEquipSlot(one);   // (RightHand: one hand, the other free for flasks)
+			// (Noah, Dec 9, 23:16: "The sickle and the spells should be able to be wielded on left or right hand") either hand
+			if (auto* either = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F44)) a_w->SetEquipSlot(either);
 			a_w->weaponData.reach = 1.0f, a_w->weaponData.speed = 1.0f;
 			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x01E790); k && a_w->HasKeyword(k)) a_w->RemoveKeyword(k);   // (no longer a war axe)
 			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x01E711); k && a_w->HasKeyword(k)) a_w->RemoveKeyword(k);   // (no longer a sword)
@@ -3640,6 +3643,7 @@ namespace coa::Classes
 		float FlaskShare(int a_tier) { return 0.75f * TierPace(a_tier) * (0.7f + 0.3f * Arcana::Power()); }
 		void FlaskBurst(const FlaskShot& f, const RE::NiPoint3& a_at);
 #include "Flasks.inl"
+#include "AlchSpells.inl"
 		// (Dec 9, the new bottles: tools/flaskvessels.py) the thrown one at its tier, tumbling end over end; the Flask Lock Pistol's its own
 		std::string FlaskModel(int a_el, int a_tier)
 		{
@@ -4368,7 +4372,7 @@ namespace coa::Classes
 		static const Card kSets[] = {
 			{ "Summoner Set", "The Summoner's robes.", { "Tier I: your summons take 20% less harm.", "Tier II: you can hold one more summon.", "Tier III: your summons' kills heal you." } },
 			{ "Destruction Set", "The Battle-mage's robes.", { "Tier I: spells cost 10% less.", "Tier II: magicka returns faster.", "Tier III: spells cost 25% less." } },
-			{ "Alchemist Set", "The Alchemist's armour.", { "Tier I: you throw 15% faster.", "Tier II: flask bursts reach 20% wider.", "Tier III: each flask kill heals you 2%." } },
+			{ "Alchemist Set", "The Alchemist's armour.", { "Tier I: your spells cost 15% less magicka.", "Tier II: your spells reach 20% wider.", "Tier III: each spell kill heals you 2%." } },
 			{ "Spellsword Set", "The Spellsword's plate.", { "Tier I: you heal slowly while fighting.", "Tier II: blade hits restore magicka.", "Tier III: your blade hits 15% harder." } },
 		};
 		std::string want;
@@ -4538,6 +4542,7 @@ namespace coa::Classes
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		auto* w = p ? p->GetEquippedObject(false) : nullptr;
+		if (p && SwordClass(w) < 0 && SwordClass(p->GetEquippedObject(true)) == 2) w = p->GetEquippedObject(true);   // (the sickle in the left hand)
 		const int cls = SwordClass(w);
 		if (!p || cls < 0 || !p->AsActorState()->IsWeaponDrawn()) return;
 		static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(5);  // (one swing heard from both bodies)
@@ -5565,6 +5570,21 @@ namespace coa::Classes
 		logger::info("dev: flaskhold {:.1f} {:.1f} {:.1f} / {:.0f} {:.0f} {:.0f} x{:.2f}", a_x, a_y, a_z, a_rx, a_ry, a_rz, a_s);
 	}
 
+	// (Dec 9: Deathbell Cloud) the weakened take 35% more; (Vampire Dust at Legendary) its ward takes a blow first
+	float AlchTakenMult(RE::Actor* a_actor)
+	{
+		if (!a_actor) return 1.0f;
+		auto it = g_weakened.find(a_actor->GetFormID());
+		return it != g_weakened.end() && it->second.until > g_alchClock ? kWeakTaken : 1.0f;
+	}
+	float AlchWard(float a_amount)
+	{
+		if (g_ward <= 0 || g_wardUntil < g_alchClock || a_amount <= 0) return a_amount;
+		const float took = std::min(g_ward, a_amount);
+		g_ward -= took;
+		if (static int said = 0; said++ < 10) logger::info("alchemy: the ward took {:.1f} ({:.1f} left)", took, g_ward);
+		return a_amount - took;
+	}
 	void TickAlchemy(float a_delta)
 	{
 		TickGoldClouds(a_delta);
@@ -5573,6 +5593,7 @@ namespace coa::Classes
 		g_flaskCool = std::max(0.0f, g_flaskCool - a_delta), g_philCool = std::max(0.0f, g_philCool - a_delta);
 		for (auto& c : g_flaskCools) c = std::max(0.0f, c - a_delta);
 		TickNewFlasks(a_delta);
+		TickAlchSpells(a_delta);
 		FlaskHeldLook();
 		TickGauntletBeam(a_delta);
 		TickMutagen(a_delta);
@@ -5642,7 +5663,17 @@ namespace coa::Classes
 		look = 1.0f;
 		for (int el = 0; el < 7; ++el) {  // an Alchemist's flasks never leave you (dropped or sold: back in the pack)
 			auto* it = FlaskItem(el);
-			const bool owned = el == 6 ? WonderState(coffer::kAlchemist) >= 4 : Kit::FlaskTier(el) >= 0;
+			// (Noah, Dec 9, 23:16: the six flasks removed for six hand spells) the six taken back; the Flask Lock Pistol (the wonder) stays
+			if (el < 6) {
+				if (it && p->GetItemCount(it) > 0) {
+					if (auto* em = RE::ActorEquipManager::GetSingleton()) for (const bool left : { false, true }) if (p->GetEquippedObject(left) == it) em->UnequipObject(p, it, nullptr, 1, nullptr, false, true, false, true);
+					p->RemoveItem(it, p->GetItemCount(it), RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+					logger::info("alchemy: the flask {} taken back (the six spells in its place)", el);
+				}
+				if (auto* old = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESBoundObject>(gen::kFlaskPotion[el], gen::kPlugin); old && p->GetItemCount(old) > 0) p->RemoveItem(old, p->GetItemCount(old), RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+				continue;
+			}
+			const bool owned = WonderState(coffer::kAlchemist) >= 4;
 			if (it && owned && p->GetItemCount(it) <= 0) p->AddObjectToContainer(it, nullptr, 1, nullptr);
 			// (the flasks were potions for a build: those taken back)
 			if (auto* old = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESBoundObject>(gen::kFlaskPotion[el], gen::kPlugin); old && p->GetItemCount(old) > 0) p->RemoveItem(old, p->GetItemCount(old), RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);

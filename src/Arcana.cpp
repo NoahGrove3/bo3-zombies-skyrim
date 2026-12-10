@@ -78,7 +78,9 @@ namespace coa::Arcana
 			}
 			// (Noah: "the Summoner's starting spells' magicka cost needs to be half") the first rung of each summoner ladder
 			const float firstSummon = me.cls == coffer::kSummoner && me.rung == 1 ? 0.5f : 1.0f;
-			sp->data.costOverride = std::max(1, static_cast<int>(std::lround(TierSpellCost(ups) * (Concentration(a_index) ? 0.2f : 1.0f) * Difficulty::Mana() * firstSummon * Kit::AuraCostMult() * (Echo::WearsRobes() ? 0.75f : 1.0f))));  // (one cost for every spell at a tier; a stream's is a second's)
+			// (Noah, Dec 10: the Alchemist Set's Tier I and Quickhand Elixir carried over to the six spells - 15% and 25% less magicka)
+			const float alch = me.cls == coffer::kAlchemist ? (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f) * Perks::FlaskCostMult() : 1.0f;
+			sp->data.costOverride = std::max(1, static_cast<int>(std::lround(TierSpellCost(ups) * (Concentration(a_index) ? 0.2f : 1.0f) * Difficulty::Mana() * firstSummon * Kit::AuraCostMult() * alch * (Echo::WearsRobes() ? 0.75f : 1.0f))));  // (one cost for every spell at a tier; a stream's is a second's)
 		}
 	}
 
