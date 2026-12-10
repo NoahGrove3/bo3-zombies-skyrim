@@ -6584,6 +6584,11 @@
  ],
  "builds": [
   {
+   "sha": "5a123f7",
+   "when": "2026-12-09 21:17",
+   "what": "Held flask: the fingers now curl round the bottom of the bottle (tuned in your game). On the controller, mouse movement no longer turns the camera, so Steam's gyro on the left trigger can't spin it."
+  },
+  {
    "sha": "fae03c0",
    "when": "2026-12-09 20:42",
    "what": "dev: flaskcurl (the held flask's finger curl, for tuning in game)."

@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = 'fae03c0'          # (what's on his PC now)
-UPDATED = 'Dec 9, 2026, 8:55 pm'
+BUILD = '5a123f7'          # (what's on his PC now)
+UPDATED = 'Dec 9, 2026, 9:20 pm'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -150,8 +150,8 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing='Installed (build fae03c0): your 19:47 notes - the sickle\'s clean sharp blade, the flasks alive inside, thicker glass, smaller bottles held steady on the palm, the Acid Slash flying where you look.',
-    next=['Still open: the fingers wrapping round the bottle (they stay straight - being tuned in game), and your mouse sensitivity and the controller\'s left trigger (questions to you).', 'Then all six flasks checked at every tier in one batch, and their effects when thrown.'],
+    doing='Installed (build 5a123f7): your 19:47 notes - the sickle\'s clean sharp blade, the flasks alive inside, thicker glass, smaller bottles held steady on the palm, the Acid Slash flying where you look.',
+    next=['Fixed in 5a123f7: the fingers wrap the bottom of the bottle; the controller\'s left trigger no longer spins the camera (mouse movement ignored while you play on the controller). Still open: the mouse feeling too fast.', 'Then all six flasks checked at every tier in one batch, and their effects when thrown.'],
     latest=[
         '<b>The sickle</b>: a clean edge with one sharp tip - the droplet bumps along the edge and the drop on the tip are cut off the model.',
         '<b>The flasks alive inside</b> (your picks): Dragonfire flames licking up, Stormcaller small bolts flickering, Draugr\'s Breath frost ferns growing and mist drifting low, Aetherium sparks circling with short trails, Gravewell the void\'s arms turning into a dark core, Thu\'um runes lighting one after another as wind streams round. Base still, Tier I slow, Tier II livelier, Legendary in full. Nothing outside the glass: the cork wisps and Dragonfire\'s wick flame are gone.',
@@ -163,7 +163,7 @@ NOW = dict(
     ])
 
 STEPS = [
-    dict(id='dec9_test2', what='Test the flasks and the sickle (build fae03c0)', how='Hold each flask at each tier (the inside should move), throw it, swing the sickle at Tier II (the slash flies where you look). Keep / Redo and notes here, or tell me.'),
+    dict(id='dec9_test2', what='Test the flasks and the sickle (build fae03c0)', how='Build 5a123f7. Hold each flask at each tier (the inside should move), throw it, swing the sickle at Tier II (the slash flies where you look). Keep / Redo and notes here, or tell me.'),
     dict(id='dec8_spellmods', what='Delete Data\\_to_delete\\spellmods_dec8 when you are sure', how='It holds the spell mods taken out today and the old Plugins.txt. To put one back, move its files into Data and add its line back.'),
     dict(id='dec8_refs', what='Send the reference pictures for the next class weapons', how='Each one is made the sickle\'s way from your picture: a clean side view on a plain background works best. Next up: the Summoner\'s Void Staff.'),
     dict(id='dec7_vortex', what='If Vortex says files changed outside it, keep the changes', how='Otherwise it may put the 4K textures back (the 2K ones are ours from Dec 7; the originals are in Data\\_to_delete\\textures_4k_dec7).'),
