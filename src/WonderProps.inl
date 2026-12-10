@@ -489,6 +489,7 @@ namespace Props
 		if (p) {
 			static RE::ATTACK_STATE_ENUM prevAs = RE::ATTACK_STATE_ENUM::kNone;
 			const auto as = p->AsActorState()->GetAttackState();
+			if (as != prevAs) { if (static int said = 0; said++ < 200) logger::info("swing: attack state {} -> {}", static_cast<int>(prevAs), static_cast<int>(as)); }
 			if (as == RE::ATTACK_STATE_ENUM::kSwing && prevAs != RE::ATTACK_STATE_ENUM::kSwing) g_weaponSwing = true;
 			prevAs = as;
 		}

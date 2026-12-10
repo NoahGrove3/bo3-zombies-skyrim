@@ -76,8 +76,8 @@ namespace coa
 					std::transform(t.begin(), t.end(), t.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 					// (Dec 9, the sickle as a sword: its swings played but no "weaponSwing" came - the tags seen, to find what the sword's
 					// animations send)
-					if ((t.find("swing") != std::string::npos || t.find("attack") != std::string::npos || t.find("hit") != std::string::npos) && t != "weaponswing") {
-						if (static int said = 0; said++ < 60) logger::info("swing: animation tag '{}'", t);
+					if (t != "weaponswing" && t.find("foot") == std::string::npos && t.find("idle") == std::string::npos) {
+						if (static int said = 0; said++ < 250) logger::info("swing: animation tag '{}'", t);
 					}
 					Movement::OnSwingTag(t);
 					Tablet::OnSwingTag(t);   // (the Ward-Shield's power bash)
