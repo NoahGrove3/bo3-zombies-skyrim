@@ -154,7 +154,7 @@ void ReaperSwing(bool a_power)
 	if (now - last < std::chrono::seconds(15)) return;   // (within its 15 s a heavy is a plain heavy blow)
 	last = now;
 	Gun::CycloneSpec cs;
-	cs.model = "CurseOfAlduin\\fx\\firecyclone.nif";
+	cs.model = "CurseOfAlduin\\fx\\shadowtornado.nif";   // (Dec 10: our own funnel, tools/shadowtornado.py - the Cyclone shout read as a beam)
 	cs.from = me + MoveFwd(p) * 220.0f, cs.fwd = MoveFwd(p), cs.dist = 0.0f, cs.life = 10.0f;
 	cs.share = 0.08f * pw;   // (each third of a second, to all in its heart)
 	cs.size = 1.0f, cs.fec = -1, cs.roam = 260.0f;
