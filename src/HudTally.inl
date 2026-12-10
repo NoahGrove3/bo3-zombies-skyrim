@@ -294,7 +294,8 @@ float TallyNight(ImDrawList* dl, const Hud::State& s, ImVec2 size, float a_flash
 	const float foot = p.y + 0.62f * u + 0.25f * u + th + (sub.empty() ? 0.0f : 0.25f * u + 0.9f * u) + (ev ? 0.9f * u : 0.0f) + (theme ? 0.9f * u : 0.0f);
 	// (Noah, Dec 6: "there's a black box behind the Nights Arrived. Can you fix that?" - a shade with hard right and bottom edges) a soft
 	// shade fading out on every side
-	TSoftBox(dl, { p.x, p.y + 0.2f * u }, { p.x + w * 0.85f, foot - 0.4f * u }, 2.8f * u, 1.8f * u, 1.0f * u, IM_COL32(0, 0, 0, 95), shade);
+	// (Noah, Dec 10: "Can you remove the black background behind the night counter?") no shade behind it at all now
+	(void)shade, (void)w;
 	TText(dl, HF(), 0.62f * u, { p.x, y }, kTLab, lab, 0.45f);
 	y += 0.62f * u + 0.25f * u;
 	const float fl = std::clamp(a_flash, 0.0f, 1.0f);

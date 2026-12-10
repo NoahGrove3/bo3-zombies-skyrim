@@ -958,6 +958,7 @@ namespace coa
 		bool                  GauntletBeam(int a_el, float a_width, RE::NiPoint3& a_from, RE::NiPoint3& a_to);   // the beam laid from the palm's orb to where you aim (false: no glove in sight)
 		bool                  StaffBeam(int a_el, float a_width, const RE::NiPoint3& a_from, RE::NiPoint3& a_to);   // a beam drawn from a point to where you aim
 		void                  GauntletBeamOff();
+		void                  DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz);   // (the Flask Lock Pistol in the hand: its turn in degrees and offset, tuned in game)
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share);   // every one of the dead along a line struck (share of one's health); those struck
 		bool                  SkyBeam(const RE::NiPoint3& a_at, float a_secs, bool a_white = false);   // Mysticism's Sunbeam down out of the sky onto a point (false: not installed - the sunlit pillar instead)
 		// (Noah, Nov 27: the preview's effects exactly in the game) one of the workshop's own effects, baked (tools/fxbake.py): played once at a

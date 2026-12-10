@@ -175,8 +175,8 @@ def game(tilt=0.0):
     M.add('pistol_front', 'm0', kit(b['V']), kit(b['N']), b['UV'], b['F'][:nf])
     M.add('pistol_back', 'm0', kit(b['V']), kit(b['N']), b['UV'], b['F'][nf:])
     s = B['strap']; M.add('pistol_strap', 'm0', kit(s['V']), kit(s['N']), s['UV'], s['F'])
-    M.add('pistol_liquid', 'liquid', kit(B['liqV']), kit(B['liqN']), B['liqUV'], B['Fs'])
-    M.add('pistol_glass', 'glass', kit(B['glassV']), kit(B['glassN']), B['glassUV'], B['Fs'])
+    M.add('pistol_liquid', 'flpliquid', kit(B['liqV']), kit(B['liqN']), B['liqUV'], B['Fs'])
+    M.add('pistol_glass', 'flpglass', kit(B['glassV']), kit(B['glassN']), B['glassUV'], B['Fs'])
     col = B['col'][..., ::-1].astype(np.float32)                       # (BGR to RGB)
     nrm = height_to_normal(B['hgt'] * 90, 1.0)
     lumc = col.mean(-1)
@@ -193,8 +193,8 @@ def game(tilt=0.0):
     GD = g.save(gtex, 'flasklockpistol_glass_d.dds', True)
     mats = {'m0': f'diffuse={D} normal={N} spec=1.8 gloss=110 alpha=0 doublesided=0',
             # (the picture's own flask: orange as drawn - the game sets the colour to the beam's element)
-            'liquid': f'diffuse={LD} normal={FN} glow={LG} emit=1.0,0.55,0.15 emitmult=1.6 spec=0.8 gloss=80 alpha=0 doublesided=0',
-            'glass': f'diffuse={GD} normal={FN} spec=3.0 gloss=240 alpha=blend doublesided=0'}
+            'flpliquid': f'diffuse={LD} normal={FN} glow={LG} emit=1.0,0.55,0.15 emitmult=1.6 spec=0.8 gloss=80 alpha=0 doublesided=0',
+            'flpglass': f'diffuse={GD} normal={FN} spec=3.0 gloss=240 alpha=blend doublesided=0'}
     for m in mats: pw.ROUGH.pop(m, None)
     pw.finish(M, 'flasklockpistol', mats, None, 'WeaponStaff', root='FlaskLockPistol')
     (ROOT / 'build' / 'pistol' / 'points.txt').write_text(

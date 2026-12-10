@@ -81,6 +81,7 @@ namespace Props
 	// "Liquid") glows in the element the beam pours, dim and still when it rests; the beam leaves its barrel's mouth
 	RE::NiAVObject* g_staff[2]{};   // [body: third, first]
 	RE::NiAVObject* g_liquid[2]{};
+	float           g_pistolPose[6]{ 0, 0, 0, 0, 0, 0 };   // (its turn in the hand, degrees x y z, and its offset: dev pistolpose)
 	constexpr RE::NiPoint3 kMuzzle{ -18.45f, 28.37f, 0.0f };   // (tools/pistol.py's build/pistol/points.txt, in the model's own frame)
 	// poison, fire, frost, shock, deathbell, drain (the six spells' own colours)
 	constexpr float kGlobeCol[6][3] = { { 0.35f, 1.0f, 0.25f }, { 1.0f, 0.42f, 0.08f }, { 0.45f, 0.8f, 1.0f }, { 0.55f, 0.65f, 1.0f }, { 0.6f, 0.28f, 1.0f }, { 1.0f, 0.12f, 0.12f } };
@@ -96,17 +97,17 @@ namespace Props
 		const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(Spellcraft::g_time) * 7.0f);
 		const float bright = s.phase == 2 ? 1.9f + 0.5f * pulse : (s.phase == 1 ? 1.3f : 0.55f);
 		for (int b = 0; b < 2; ++b) {
+			// (seen in game: the weapon's root takes the game's own name, "Weapon (<id>)") found by its globe's liquid, a shape named for it
 			auto* root = held ? p->Get3D(b == 1) : nullptr;
-			auto* st = root ? root->GetObjectByName("FlaskLockPistol") : nullptr;
+			auto* lq = root ? root->GetObjectByName("Flpliquid") : nullptr;
+			auto* st = lq ? lq->parent : nullptr;
 			if (st != g_staff[b]) {
-				g_staff[b] = st, g_liquid[b] = nullptr;
-				std::function<void(RE::NiAVObject*)> walk = [&](RE::NiAVObject* o) {
-					if (!o || g_liquid[b]) return;
-					if (std::string_view(o->name.c_str()).starts_with("Liquid") && o->AsGeometry()) { g_liquid[b] = o; return; }
-					if (auto* nd = o->AsNode()) for (auto& c : nd->GetChildren()) walk(c.get());
-				};
-				walk(st);
-				if (st) logger::info("flask lock pistol: found in the {} body (its globe {})", b == 1 ? "first-person" : "third-person", g_liquid[b] != nullptr);
+				g_staff[b] = st, g_liquid[b] = lq;
+				if (st) logger::info("flask lock pistol: found in the {} body ({})", b == 1 ? "first-person" : "third-person", st->name.c_str());
+			}
+			if (st) {
+				st->local.rotate.SetEulerAnglesXYZ(g_pistolPose[0] * 0.0174533f, g_pistolPose[1] * 0.0174533f, g_pistolPose[2] * 0.0174533f);
+				st->local.translate = { g_pistolPose[3], g_pistolPose[4], g_pistolPose[5] };
 			}
 			auto* g = g_liquid[b] ? g_liquid[b]->AsGeometry() : nullptr;
 			auto* lp = g ? netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;

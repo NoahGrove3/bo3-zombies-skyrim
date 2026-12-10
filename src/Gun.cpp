@@ -2192,6 +2192,11 @@ namespace coa
 			return true;
 		}
 		void GauntletBeamOff() { Props::GBeamOff(); }
+		void DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz)
+		{
+			const float v[6]{ a_rx, a_ry, a_rz, a_ox, a_oy, a_oz };
+			for (int i = 0; i < 6; ++i) Props::g_pistolPose[i] = v[i];
+		}
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share)
 		{
 			std::vector<RE::Actor*> out;
