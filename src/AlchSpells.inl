@@ -204,7 +204,7 @@ void DeathbellCloud(int a_t, float a_mult, float a_reach)
 	const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(1800.0f);
 	Gun::Lob(AlchFx(kDeathbell, "lob"), from, dir * 1500.0f + RE::NiPoint3{ 0, 0, 260.0f }, 1.0f, [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
 		Gun::QueueFx(AlchFx(kDeathbell, "burst"), a_at, a_reach, 0.0f, 1.0f, false);
-		Gun::QueueFx(AlchFx(kDeathbell, "cloud"), a_at, a_reach, 0.0f, 4.0f, true);
+
 		Gun::BlastSound("poison", a_at, 0.6f);
 		g_alchPatches.push_back({ a_at, 0.0f, 4.0f, 0.0f, 260.0f * a_reach, a_t, kDeathbell, a_mult });
 		logger::info("alchemy: Deathbell Cloud set down (tier {}{})", a_t, a_mult > 1.0f ? ", both hands" : "");
@@ -364,6 +364,16 @@ void TickAlchSpells(float a_delta)
 		for (auto* f : NearFoes(c.at, c.r, 24)) {
 			if (c.kind == kFireSalts) { AlchHurt(f, 0.12f * AlchPow(c.tier) * c.mult * 0.25f); SetAlight(f, c.tier); }
 			else if (c.kind == kDeathbell) { AlchHurt(f, 0.04f * AlchPow(c.tier) * c.mult * 0.25f); Weaken(f, c.tier); }
+		}
+		// (Dec 10, seen in game: the gas trap's cloud drew nothing set down) the cloud is puffs of spores breaking over its ground one
+		// after another, its whole life
+		if (c.kind == kDeathbell) {
+			static std::mt19937 rr{ 91u };
+			std::uniform_real_distribution<float> u(-1.0f, 1.0f);
+			for (int n = 0; n < 1; ++n) {
+				const RE::NiPoint3 p = c.at + RE::NiPoint3{ u(rr) * c.r * 0.7f, u(rr) * c.r * 0.7f, 30.0f };
+				Gun::QueueFx(AlchFx(kDeathbell, "cloud"), p, 1.0f, 0.12f * n, 1.2f, false);
+			}
 		}
 	}
 	std::erase_if(g_alchPatches, [](const AlchPool& c) { return c.t > c.life; });
