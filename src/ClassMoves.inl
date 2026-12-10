@@ -25,36 +25,9 @@ RE::NiPoint3 MoveFwd(RE::PlayerCharacter* a_p)
 	return { std::sin(z), std::cos(z), 0.0f };
 }
 int g_moveKills[4]{};          // kills toward each class's Special
-int g_meltHits = 0;             // (the sickle's Melt) hits left that melt the dead outright
+constexpr float kAcidBallR = 350.0f;   // (5 m: the acid ball's burst)
+constexpr float kAcidWaveR = 350.0f;   // (5 m: the acid shockwave)
 int g_acidSlashLook = 0;        // (Noah, Dec 8: made new, his pick from clips) the acid slash's look: 0 the thin hooked cut, 1 the heavy one
-const char* AcidSlashModel()
-{
-	// (Noah, Dec 8, 23:17: "don't use our old ones you made ... new hyper realistic magical slashes" - tools/acidslash.py, from Skyrim's
-	// own effect textures)
-	static constexpr const char* kM[2] = { "CurseOfAlduin\\fx\\acid_slash_edge.nif", "CurseOfAlduin\\fx\\acid_slash_heavy.nif" };
-	return kM[std::clamp(g_acidSlashLook, 0, 1)];
-}
-// (his words: "come from the blade at the same angle the blade is being swung and have a particle effect trail as they travel and
-// disappear fading away after 10m make the flashes kind of fast moving through the air so it looks like it has some power")
-void AcidSlashLook(Gun::SlashSpec& sl)
-{
-	sl.model = AcidSlashModel();
-	sl.trail = "CurseOfAlduin\\fx\\acid_slash_trail.nif";
-	sl.trailEvery = 20.0f;      // (model units: half a streak length, tools/acidslash.py trail TH)
-	sl.speed = 1500.0f;         // (about 29 m a second: 10 m in a third of a second - fast, and still seen the whole way)
-	sl.range = 700.0f;          // (10 m - its light dies over the last quarter)
-	sl.bolt = true;
-	sl.throughWorld = true;   // (Dec 9, filmed: it "shattered on the world" 30 units out on the meadow's rises - a cut of acid passes them)
-}
-// (Noah, Dec 7: the sickle's Special - "next 5 hits melt") one of the dead melted: it falls where it stands and runs into a pool of
-// green acid, hissing and smoking as the acid eats it (Dec 8: "Sizzle on the zombie" - the Melt's thicker sizzle, no splash)
-void MeltInto(RE::Actor* a_a)
-{
-	if (!a_a) return;
-	const RE::NiPoint3 at = a_a->GetPosition();
-	Gun::Puddle(3, at, 0.45f, 5.0f);
-	AcidCloak(a_a, std::max(2.0f, Settings::CorpseSeconds() * 0.8f), true);
-}
 float g_familiarT = 0.0f;       // (Arcane Familiar) seconds left with the wisp beside you
 struct AegisState { int took = 0; float cool = 0; };
 AegisState g_aegis;             // (Spell Aegis) blows the shield has taken, and its rest after it bursts
@@ -112,20 +85,6 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 	[[maybe_unused]] const RE::NiPoint3 at = a_target->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f };
 	if (cls == 2) {
 		const int t = std::clamp(Kit::TierOfWeapon(a_src), 0, 3);
-		if (g_meltHits > 0) {
-			// Melt (Legendary): the hit melts one of the night's dead outright; a boss, a champion or a dragon takes a heavy wound
-			--g_meltHits;
-			if (Director::IsGreat(a_target)) {
-				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 2.0f, "");   // (Noah, Dec 8: "2 zombies worth of health (15% of their health)")
-				Acidburn(a_target, t);
-			} else {
-				Gun::AreaHurt(a_target->GetPosition(), 20.0f, 50.0f, "");
-				MeltInto(a_target);
-			}
-			logger::info("moves: Melt - {} ({} melting hits left)", a_target->GetName(), g_meltHits);
-			if (g_meltHits == 0) Hud::Hint("Melt spent", 1.2f);
-			return;
-		}
 		if (!a_power) {
 			// Hooking Slash (Tier I): the blow that lands coats them in acid - its fast burn, renewed by every hit
 			Acidburn(a_target, t);
@@ -161,14 +120,7 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 	const float pw = MovePw(a_src);
 	const RE::NiPoint3 at = a_dying->GetPosition();
 	if (cls == 2) {
-		// Melt (his pick, Dec 7): every 25 kills, your next 5 hits melt the dead outright
-		if (g_meltHits <= 0) {
-			if (++g_moveKills[2] >= 25) {
-				g_moveKills[2] = 0, g_meltHits = 5;
-				Hud::Hint("Melt: your next 5 hits melt the dead", 2.5f);
-				logger::info("moves: Melt - 25 kills, the next 5 hits melt");
-			}
-		}
+		// (Noah, Dec 9, 21:51: "remove the sickle special attack" - Melt is gone; its Legendary move is the Acid Shockwave, MovesSwing)
 	} else if (cls == 1) {
 		// Arcane Familiar (his pick, Nov 29): every 25 kills an arcane wisp joins you for 15 s and looses a mote with every tap of yours
 		if (g_familiarT <= 0.0f && ++g_moveKills[1] >= 25) {
@@ -191,32 +143,62 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
 	if (a_cls == 2 && !a_power) {
 		// (the sickle's Hooking Slash works on contact: MovesHit)
-		// Acid Slash (Noah, Dec 8: "acid slashes as a projectile for the light attack at tier 2" - his pick: it pierces a line) from
-		// Tier II every light swing looses a slash of acid that flies 10 m, cutting every one of the dead it passes and leaving the
-		// acid's burn on each
+		// Acid Ball (Noah, Dec 9, 21:51: "shoot acid balls that explode on impact and give the acid debuff to enemies within 5m of the
+		// explosion make this acid ball a 2s cooldown" - his picks: the light attack from Tier II, a glob of liquid acid, a quarter of a
+		// zombie's health and the burn) from Tier II a light swing throws a glob of acid straight where you look; it bursts on the first
+		// thing it strikes (or at the end of its flight) into a splash and acid mist, hurting all within 5 m and leaving the burn on each.
+		// Within its 2 s cooldown a light swing is a plain cut.
 		if (t < 2) return;
+		static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(10);
+		const auto now = std::chrono::steady_clock::now();
+		if (now - last < std::chrono::milliseconds(2000)) return;
+		last = now;
 		Gun::SlashSpec sl;
-		AcidSlashLook(sl);
+		sl.model = "CurseOfAlduin\\fx\\acid_glob.nif";
+		sl.speed = 1300.0f;         // (about 25 m a second)
+		sl.range = 2100.0f;         // (30 m)
+		sl.radius = 40.0f;
+		sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false;
 		sl.from = Gun::SwingFrom();
-		// (Noah, Dec 9, 19:47: "For the sickle slashes make them fly in the direction the player is looking") straight at where the
-		// crosshair is (up and down too), from in front of your eyes
 		sl.from.z = std::max(sl.from.z, me.z + 80.0f);
-		sl.dir = Gun::CrosshairPoint(1500.0f) - sl.from;
+		sl.dir = Gun::CrosshairPoint(2100.0f) - sl.from;   // (Noah, Dec 9, 19:47: "fly in the direction the player is looking")
 		if (sl.dir.Length() < 50.0f) sl.dir = Gun::SwingDir();
 		if (sl.dir.Length() > 1e-3f) sl.dir.Unitize();
 		sl.keepFrom = true;
-		sl.roll = Gun::SwingRoll(sl.dir);   // (the blade's own angle: set again as it leaves the blade - src/Gun.cpp TickSlashes)
-		sl.scale = 1.5f + 0.15f * static_cast<float>(t - 2);   // (Dec 9, filmed: at 1.0 it read too faintly from behind)
-		sl.share = 0.25f * pw;      // (a quarter of a zombie's health to each it cuts)
-		sl.onHit = [t](RE::Actor* a, bool killed) { if (a && !killed) Acidburn(a, t); };
+		sl.roll = 0.0f;
+		sl.scale = 1.0f;
+		sl.damage = 0.0f, sl.share = 0.0f;   // (the burst does the harm, not the glob's own touch)
+		sl.shatterFx = "CurseOfAlduin\\fx\\acid_ball_burst.nif";
+		const float share = 0.25f * pw;
+		sl.onBurst = [t, share](const RE::NiPoint3& a_at) {
+			Gun::AreaHurt(a_at, kAcidBallR, share, "");
+			for (auto* f : NearFoes(a_at, kAcidBallR, 24)) Acidburn(f, t);
+			logger::info("moves: Acid Ball bursts ({:.0f},{:.0f},{:.0f})", a_at.x, a_at.y, a_at.z);
+		};
 		Gun::Slash(sl);
-		logger::info("moves: Acid Slash (tier {}, look {})", t, g_acidSlashLook);
 		return;
 	}
 	if (!a_power) return;
 	// (Noah, Dec 9: "Remove the acid storm so it's just the light attack acid effect from tier 1 then the slash at tier 2 and tier 3 will
 	// be the special") the sickle's heavy is a plain heavy blow at every tier
-	if (a_cls == 2) return;
+	if (a_cls == 2) {
+		// Acid Shockwave (Noah, Dec 9, 21:51: "replace it with a heavy attack ability that creates an acid shockwave with a 5s cooldown" -
+		// his picks: at Legendary, 5 m, half a zombie's health and the burn to each) a heavy blow at Legendary sends a ring of acid out
+		// 5 m round you; within its 5 s cooldown a heavy is a plain heavy blow
+		if (t < 3) return;
+		static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(10);
+		const auto now = std::chrono::steady_clock::now();
+		if (now - last < std::chrono::milliseconds(5000)) return;
+		last = now;
+		Gun::QueueFx("CurseOfAlduin\\fx\\acid_shockwave.nif", me, 1.0f, 0.0f, 0.9f, true);
+		const float share = 0.5f * pw;
+		Tasks::Later(0.12f, [me, t, share] {
+			Gun::AreaHurt(me, kAcidWaveR, share, "");
+			for (auto* f : NearFoes(me, kAcidWaveR, 24)) { Acidburn(f, t); Gun::Knock(f, 0.3f); }
+		});
+		logger::info("moves: Acid Shockwave (tier {})", t);
+		return;
+	}
 	if (t < kHeavyTier) { if (static int said = 0; said++ < 20) logger::info("moves: heavy at tier {} - its heavy waits for Tier II", t); return; }
 	if (a_cls == 3) {
 		// Spell Pillar: a pillar of your element pours down on the one you strike (the nearest just ahead)

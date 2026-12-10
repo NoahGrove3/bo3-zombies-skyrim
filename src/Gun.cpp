@@ -2549,6 +2549,8 @@ namespace coa
 					if (l.s.stopOnHit) { stopped = true; break; }   // (a fireball: it bursts on the first it strikes)
 				}
 				if (stopped) broke = true, l.gone = l.s.range + 1.0f;
+				if (!broke && l.s.onBurst && l.gone > l.s.range) broke = true;   // (one that bursts: at the end of its flight too)
+				if (broke && l.s.onBurst) l.s.onBurst(l.at);
 				if (broke) {   // its shatter where it struck: a burst of its own colour
 					static const std::unordered_map<std::string_view, int> kElem{ { "purple", 9 }, { "void", 9 }, { "carian", 1 }, { "white", 4 }, { "red", 0 }, { "fire", 0 }, { "frost", 1 },
 						{ "shock", 2 }, { "sun", 4 }, { "blood", 5 }, { "arcane", 5 }, { "gold", 8 }, { "bane", 3 } };

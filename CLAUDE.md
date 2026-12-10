@@ -338,6 +338,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **The grip, clean (Dec 9, 21:31):** "The flask bottle should be in the center of the hand but I don't want fingers clipping through the
   bottle it needs to look super clean and realistic" - the bottle's foot on the palm's middle, each finger closed round its belly and
   stopped at the glass (src/Gun.cpp BottleInHand, PoseFlaskHand; dev `flaskcurl <k> <along> <pad> <side>` to tune in game).
+- **The sickle's moveset, remade (Dec 9, 21:51):** "change the sickle combat moveset to a single handed sword. It currently looks like
+  daggers and move my opposite hand with it as if I'm holding 2 blades"; "The sickle slashes also feel broken and clunky can we make it
+  shoot acid balls that explode on impact and give the acid debuff to enemies within 5m of the explosion make this acid ball a 2s
+  cooldown. I also want to remove the sickle special attack and replace it with a heavy attack ability that creates an acid shockwave
+  with a 5s cooldown." His picks: the acid ball on the **light attack from Tier II** (in Acid Slash's place; within its cooldown a
+  plain cut); its look **a glob of liquid acid** (wobbling, glassy and wet, fine drops and a thin vapour trail; it bursts into a splash
+  and acid mist); its hit **a quarter of a zombie's health + the acid burn** to all within 5 m; the shockwave **at Legendary, 5 m**,
+  half a zombie's health and the burn to each (in Melt's place - Melt and the Acid Slash removed).
 - **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
   all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
   summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
