@@ -378,3 +378,5 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   burning patch; Frost Salts - the slowed long enough freeze solid; Void Salts - the arcs chain twice as far; Deathbell - the weakened
   burst into spores when they die; Vampire Dust - overflow healing becomes a short ward. Hands **Skyrim spell hands** (each spell's own
   hand effect from Skyrim's spell art). Both hands **Skyrim dual-cast** (the same spell in both hands cast together is stronger).
+- **The sickle swung as a mace (Dec 9, 23:48):** "I want you to change the combat moves to a mace for the sickle please the one handed
+  sword animations dont look right" - kOneHandMace, WeapTypeMace, the Iron Mace's sounds.
