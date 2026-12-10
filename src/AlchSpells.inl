@@ -120,8 +120,8 @@ void Slow(RE::Actor* a_f, float a_secs)
 }
 
 // ---- Fire Salts' burning patches (Legendary: "the splash leaves a burning patch") and Deathbell's clouds ----
-struct AlchPatch { RE::NiPoint3 at; float t = 0, life = 3.0f, tick = 0, r = 180.0f; int tier = 0; int kind = 0; float mult = 1.0f; };
-std::vector<AlchPatch> g_alchPatches;
+struct AlchPool { RE::NiPoint3 at; float t = 0, life = 3.0f, tick = 0, r = 180.0f; int tier = 0; int kind = 0; float mult = 1.0f; };
+std::vector<AlchPool> g_alchPatches;
 float g_ward = 0, g_wardUntil = 0;   // (Vampire Dust at Legendary: the overflow of its healing held as a ward)
 
 void FireSalts(int a_t, float a_mult, float a_reach)
@@ -279,7 +279,7 @@ void AlchStreams(float a_delta)
 				const float maxHp = av->GetPermanentActorValue(RE::ActorValue::kHealth);
 				const float heal = maxHp * 0.06f * static_cast<float>(std::min(n, 2)) * (dual ? kDualMult : 1.0f) * 0.1f;
 				const float missing = std::max(0.0f, maxHp - av->GetActorValue(RE::ActorValue::kHealth));
-				av->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kHealth, std::min(heal, missing));
+				av->RestoreActorValue(RE::ActorValue::kHealth, std::min(heal, missing));
 				// (Legendary, his pick: "overflow healing becomes a short ward") what your health had no room for, held as a ward 5 s
 				if (t >= 3 && heal > missing) {
 					g_ward = std::min(g_ward + (heal - missing), maxHp * 0.4f);
@@ -340,7 +340,7 @@ void TickAlchSpells(float a_delta)
 			else if (c.kind == kDeathbell) { AlchHurt(f, 0.04f * AlchPow(c.tier) * c.mult * 0.25f); Weaken(f, c.tier); }
 		}
 	}
-	std::erase_if(g_alchPatches, [](const AlchPatch& c) { return c.t > c.life; });
+	std::erase_if(g_alchPatches, [](const AlchPool& c) { return c.t > c.life; });
 	// the dead that fall marked: Nightshade's poison jumps on (Legendary), Deathbell's weakened burst into spores (Legendary)
 	static float look = 0;
 	if ((look -= a_delta) <= 0) {
@@ -383,6 +383,6 @@ void TickAlchSpells(float a_delta)
 		g_alchStruck.clear();
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (dead && p && Kit::ArmourTier(coffer::kAlchemist) >= 3)
-			p->AsActorValueOwner()->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kHealth, p->AsActorValueOwner()->GetPermanentActorValue(RE::ActorValue::kHealth) * std::min(0.1f, 0.02f * static_cast<float>(dead)));
+			p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kHealth, p->AsActorValueOwner()->GetPermanentActorValue(RE::ActorValue::kHealth) * std::min(0.1f, 0.02f * static_cast<float>(dead)));
 	}
 }
