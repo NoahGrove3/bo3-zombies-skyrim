@@ -37,7 +37,11 @@ def stroke(seed):
     g = 255 * np.clip(0.56 * heat ** 1.25, 0, 1) + 30 * wall * (0.5 + 0.5 * (1 - d)) + 104 * stone
     b = 255 * np.clip(0.2 * heat ** 2.2, 0, 1) + 16 * wall + 90 * stone
     ends = np.clip(np.minimum(x / 0.05, (1 - x) / 0.05), 0, 1) ** 1.5   # (each end fades to nothing: a point, never a cut edge)
-    a = np.clip(inside + 0.5 * lip, 0, 1) * ends * 255
+    # (Dec 10, seen in game against a bright sky: the dark walls and the rim still drew an oval round each mark) only the ember
+    # shows: its light is its opacity, the walls a thin dark-red fringe fading out, no rim
+    a = np.clip(1.4 * heat, 0, 1) ** 0.6 * ends * 255
+    k = np.clip(heat * 1.3, 0, 1)                            # (the colour all ember: deep red at its edges, hot orange at its floor)
+    r = 150 + 105 * k; g = 38 + 130 * k ** 1.2; b = 12 + 50 * k ** 2.2
     return np.dstack([np.clip(r, 0, 255), np.clip(g, 0, 255), np.clip(b, 0, 255), a]).astype(np.uint8)
 
 
