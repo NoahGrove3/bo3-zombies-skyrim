@@ -357,3 +357,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   imbue **either hand to the other, Spellsword only**. (Today: Destruction 7 ladders, Summoner 9, Spellsword 5.)
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
+- **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
+  alchemist kit I think I want to have the sickle as the class weapon that can be upgraded and 6 new alchemist style hand spells. The
+  sickle and the spells should be able to be wielded on left or right hand." His picks: the six **Ingredient spells** - Nightshade Spray
+  (poison stream), Fire Salts (burning splash), Frost Salts (freezing mist that slows), Void Salts (shock arcs), Deathbell Cloud (weakens:
+  they take more damage), Vampire Dust (drains life to you); hands **Any mix** (each hand the sickle or a spell; a spell in each hand;
+  never two sickles); casting **Magicka cost** (Skyrim's own casting, paid with magicka, no cooldowns); the six flasks **Removed** (out
+  of the game and the workshop; their files only in the repo history). Unlocked and upgraded like the other classes' six (first free,
+  then the 2nd, 4th, 6th, 8th, 9th city; Base to Legendary, a new layer at Legendary). (A blade-oils idea came first; superseded.)
