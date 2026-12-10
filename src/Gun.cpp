@@ -167,7 +167,11 @@ namespace coa
 			{
 				// the mouse's hands the natural way round: the left button is the left hand, the right button the right
 				// (Skyrim has them crossed). Not on a controller.
-				if (a_event && a_event->GetDevice() == RE::INPUT_DEVICE::kMouse) {
+				// (Dec 9, testing the sickle: with a flask in the other hand the swap sent the left button to the flask's hand - the flask
+				// swung like a second blade and the sickle never did) with a flask in either hand the buttons go as the throw reads them:
+				// the left button the right hand (the sickle), the right button the left hand (its flask, thrown by OnButton)
+				const bool flask = Classes::FlaskElementInHand(true) >= 0 || Classes::FlaskElementInHand(false) >= 0;
+				if (a_event && a_event->GetDevice() == RE::INPUT_DEVICE::kMouse && !flask) {
 					if (auto* ue = RE::UserEvents::GetSingleton()) {
 						if (a_event->QUserEvent() == ue->rightAttack) {
 							a_event->SetUserEvent(ue->leftAttack);
@@ -1826,7 +1830,7 @@ namespace coa
 		constexpr bool kPalmHold = true;
 		float g_holdW[2]{};
 		float g_palmAlong = 0.45f, g_palmPad = 1.6f, g_palmSide = 0.0f;   // (dev: flaskcurl <k> <along> <pad> <side> - where the bottle sits on the palm)
-		float g_curlK = 1.6f;   // (dev: flaskcurl <k> - the fingers' curl round the bottle, times this; 1.6 from the tries in game, Dec 9 - 1 read straight, 3 closed over the bottle)
+		float g_curlK = 3.2f;   // (dev: flaskcurl <k> - the fingers' curl round the bottle, times this; 1.6 from the tries in game, Dec 9 - 1 read straight, 3 closed over the bottle)
 		const char* HandBone(bool a_left, const char* a_what)
 		{
 			static std::unordered_map<std::string, std::string> names;
@@ -1968,7 +1972,7 @@ namespace coa
 							RE::NiPoint3 cx = seg.Cross(n2);
 							if (cx.Length() < 1e-3f) continue;
 							cx.Unitize();
-							const float most = (i == 0 ? (j == 0 ? 0.35f : 0.5f) : j == 0 ? 1.0f : 1.4f) * ww * (g_curlK / 1.6f);
+							const float most = (i == 0 ? (j == 0 ? 0.35f : 0.5f) : j == 0 ? 1.0f : 1.4f) * ww * (g_curlK / 1.6f);   // (3.2: from the tries in game, Dec 9 22:30 - the fingers up the bottle's side, stopped at the glass)
 							if (!round) { TurnBone(bone, AxisAngle(cx, most * 0.6f)); continue; }
 							// (in game, the first try: the knuckles lie under the bottle's foot, inside its sphere, so every finger counted as
 							// "already touching" and stayed straight) the joint's far end is what must not go in; its middle only if it
