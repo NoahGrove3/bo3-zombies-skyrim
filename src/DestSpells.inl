@@ -169,6 +169,7 @@ bool DestCast(RE::FormID a_spell)
 {
 	const int k = DestKindOf(a_spell);
 	if (k < 0) return false;
+	AlchHandFor(a_spell);
 	if (kDestHeld[k]) return true;   // (the held ones: TickDestSpells, while they're held)
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	auto* sp = DestSpell(k);
@@ -228,12 +229,14 @@ void DestHeld(float a_delta)
 	// Chain Lightning: a bolt every 0.35 s while held
 	static float chain = 0;
 	if (const int n = hands(kChainLightning); n && (chain -= a_delta) <= 0) {
+		g_castHand = pouring[1] == kChainLightning ? 1 : 0;   // (from the hand that holds it)
 		chain = 0.35f;
 		ChainBolt(DestTier(kChainLightning), n == 2 ? kDualMult : 1.0f, n == 2 ? kDualReach : 1.0f);
 	} else if (!n) chain = 0;
 	// Sunbeam: sunlight flown from the hand in a fast unbroken stream, burning all along it; at Legendary its end scorches the ground
 	static float puff = 0, sunHurt = 0, scorch = 0;
 	if (const int n = hands(kSunbeam); n) {
+		g_castHand = pouring[1] == kSunbeam ? 1 : 0;
 		const int t = DestTier(kSunbeam);
 		const float mult = n == 2 ? kDualMult : 1.0f, reach = n == 2 ? kDualReach : 1.0f;
 		const RE::NiPoint3 from = AlchFrom();

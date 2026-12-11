@@ -50,6 +50,18 @@ recs['PROJ'].append(record('PROJ', fid('PROJ', 'castflame'), [
     sub('EDID', z('COA_CastCarrier')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('')),
     sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
 
+# (Noah, Dec 11, 12:07: "The spells are being casted from my players mouth instead of the hand ... missing the hold and throw casting
+# animations it's only doing the touch spell looking animation") the tap spells' carrier: aimed, so Skyrim (and the casting animations)
+# play the throw - a missile with no model that ends a hand's breadth out (our code flies the real bolt from the hand)
+pd = bytearray(tsub('proj_bullet', 'DATA'))
+struct.pack_into('<H', pd, 2, 0x01)                    # type: missile
+struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 3000.0); struct.pack_into('<f', pd, 12, 12.0)
+struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
+struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
+recs['PROJ'].append(record('PROJ', fid('PROJ', 'castbolt'), [
+    sub('EDID', z('COA_CastBoltCarrier')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('')),
+    sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
+
 def cast_mgef(key, label, cast=2, aimed=False):
     md = bytearray(tsub('mgef_firebolt', 'DATA'))
     struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)  # no magnitude/duration/area; not hostile (no crime, no aggro)
@@ -514,17 +526,17 @@ for key, label, text, cast, cost, elem, hand, stream, at in ALCH_SPELLS:
     struct.pack_into('<f', md, 4, 0.0)
     struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
     struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)   # script archetype: does nothing itself
-    struct.pack_into('<I', md, 72, fid('PROJ', 'alchstream_' + key) if stream else 0)
+    struct.pack_into('<I', md, 72, fid('PROJ', 'alchstream_' + key) if stream else fid('PROJ', 'castbolt'))
     struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)               # 1 fire-and-forget, 2 concentration
-    struct.pack_into('<I', md, 84, 2 if stream else 0) # a stream aimed; a tap on yourself (nothing launched natively)
+    struct.pack_into('<I', md, 84, 2)                  # aimed (Dec 11: the throw and hold animations, never the self-cast)
     for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
     struct.pack_into('<I', md, 92, fid('ARTO', 'alch_' + key))   # its hand's look (Skyrim's own spell art)
     _mdob = struct.pack('<I', fid('STAT', f'sm_alchemist_{key}_1')) if ('STAT', f'sm_alchemist_{key}_1') in IDS else tsub('mgef_firebolt', 'MDOB')
     recs['MGEF'].append(record('MGEF', fid('MGEF', 'alch_' + key), [
         sub('EDID', z('COA_Alch_' + key)), sub('FULL', z(label)), sub('MDOB', _mdob), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
     sp = bytearray(tsub('spel_firebolt', 'SPIT'))
-    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 2 if stream else 0, 0.35 if cast == 1 else 0.0, 0.0, 0)
+    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 2, 0.35 if cast == 1 else 0.0, 0.0, 0)
     recs['SPEL'].append(record('SPEL', fid('SPEL', 'alch_' + key), [
         sub('EDID', z('COA_Alch_' + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
         sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
@@ -540,16 +552,16 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
     struct.pack_into('<f', md, 4, 0.0)
     struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
     struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)
-    struct.pack_into('<I', md, 72, 0); struct.pack_into('<I', md, 76, 0)
+    struct.pack_into('<I', md, 72, fid('PROJ', 'castflame' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)
-    struct.pack_into('<I', md, 84, 0)                  # on yourself (nothing launched natively)
+    struct.pack_into('<I', md, 84, 2)                  # aimed through a carrier with no model (Dec 11: the throw and hold animations)
     for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
     struct.pack_into('<I', md, 92, fid('ARTO', 'dest_' + key))
     _mdob = struct.pack('<I', fid('STAT', f'sm_destruction_{key}_1')) if ('STAT', f'sm_destruction_{key}_1') in IDS else tsub('mgef_firebolt', 'MDOB')
     recs['MGEF'].append(record('MGEF', fid('MGEF', 'dest_' + key), [
         sub('EDID', z('COA_Dest_' + key)), sub('FULL', z(label)), sub('MDOB', _mdob), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
     sp = bytearray(tsub('spel_firebolt', 'SPIT'))
-    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 0, 0.35 if cast == 1 else 0.0, 0.0, 0)
+    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 2, 0.35 if cast == 1 else 0.0, 0.0, 0)
     recs['SPEL'].append(record('SPEL', fid('SPEL', 'dest_' + key), [
         sub('EDID', z('COA_Dest_' + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
         sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),

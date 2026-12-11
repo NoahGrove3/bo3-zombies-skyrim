@@ -2814,6 +2814,7 @@
   "STAT:sm_destruction_chainlightning_1": "0x671",
   "STAT:sm_destruction_arcanemissiles_1": "0x672",
   "STAT:sm_destruction_sunbeam_1": "0x673",
-  "STAT:sm_destruction_voidrift_1": "0x674"
+  "STAT:sm_destruction_voidrift_1": "0x674",
+  "PROJ:castbolt": "0x675"
  }
 }

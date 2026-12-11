@@ -59,7 +59,30 @@ void AlchArea(const RE::NiPoint3& a_at, float a_r, float a_share)
 }   // (both hands together: his pick "Skyrim dual-cast")
 
 // where a cast leaves from and which way it goes: the casting hand (first person: ahead of your eyes) toward the crosshair
-RE::NiPoint3 AlchFrom() { return Gun::SwingFrom(); }
+// (Noah, Dec 11, 12:07: "The spells are being casted from my players mouth instead of the hand") every spell of ours leaves the hand
+// that cast it - its magic node, where Skyrim's own spells leave from (in first person, the first-person hand's)
+int g_castHand = 1;   // (0 the left hand, 1 the right: the hand casting now)
+void AlchHandFor(RE::FormID a_spell)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return;
+	for (int h : { 1, 0 }) {
+		auto* c = p->GetMagicCaster(h == 0 ? RE::MagicSystem::CastingSource::kLeftHand : RE::MagicSystem::CastingSource::kRightHand);
+		if (c && c->currentSpell && c->currentSpell->GetFormID() == a_spell) { g_castHand = h; return; }
+	}
+	auto* r = p->GetEquippedObject(false);
+	g_castHand = r && r->GetFormID() == a_spell ? 1 : 0;
+}
+RE::NiPoint3 AlchFrom()
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	auto* cam = RE::PlayerCamera::GetSingleton();
+	const bool first = cam && cam->IsInFirstPerson();
+	if (auto* root = p ? p->Get3D(first) : nullptr) {
+		if (auto* node = root->GetObjectByName(g_castHand == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) return node->world.translate;
+	}
+	return Gun::SwingFrom();
+}
 RE::NiPoint3 AlchDir(float a_range)
 {
 	RE::NiPoint3 d = Gun::CrosshairPoint(a_range) - AlchFrom();
@@ -243,6 +266,7 @@ bool AlchCast(RE::FormID a_spell)
 {
 	const int k = AlchKindOf(a_spell);
 	if (k < 0) return false;
+	AlchHandFor(a_spell);
 	if (kAlchHeld[k]) return true;   // (the streams: TickAlchSpells, while they're held)
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	auto* sp = AlchSpell(k);
@@ -273,6 +297,7 @@ void AlchStreams(float a_delta)
 	for (int pk : { static_cast<int>(kNightshade), static_cast<int>(kFrostSalts) }) {
 	float& puff = puffs[pk == kNightshade ? 0 : 1];
 	if ((pouring[0] == pk || pouring[1] == pk) && (puff -= a_delta) <= 0) {
+		g_castHand = pouring[1] == pk ? 1 : 0;   // (from the hand that pours it)
 		puff = pk == kNightshade ? 0.06f : 0.05f;
 		static std::mt19937 rr{ 77u };
 		std::uniform_real_distribution<float> j(-0.06f, 0.06f);
@@ -293,6 +318,7 @@ void AlchStreams(float a_delta)
 	for (int k : { static_cast<int>(kNightshade), static_cast<int>(kFrostSalts), static_cast<int>(kVampireDust) }) {
 		const int hands = (pouring[0] == k ? 1 : 0) + (pouring[1] == k ? 1 : 0);
 		if (!hands) continue;
+		g_castHand = pouring[1] == k ? 1 : 0;
 		const bool  dual = hands == 2;
 		const int   t = AlchTier(k);
 		const float mult = (dual ? kDualMult : 1.0f) * 0.1f, reach = (dual ? kDualReach : 1.0f) * AlchReach();   // (a tenth of a second's worth)
