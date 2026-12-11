@@ -115,16 +115,37 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
          'Tried in your game (5f02f63 has the stream firing, one wand at a time). The shorter wand is built for the next install - you test it when your PC is free.',
          ref='wl_mutagen',
          numbers=[['A bolt', "12% of a zombie's health (one bolt every 0.15 s) + its brew"], ['Fire', 'sets them alight (the fire debuff: 6% a second for 2 s)'], ['Frost', 'half their speed for 2 s'], ['Poison', 'Nightshade\'s poison: 6% a second for 4 s'], ['Catalyst reaction', "two different brews within 4 s: 3 m, half a zombie's health to each; it chains to the caught carrying a brew"], ['Magicka', '2 a bolt (about 13 a second)']]),
-    now=True)
+    now=False)
 
 SUMM = class_section('summoner', 'Summoner', '#b284ff',
     weapon_card('wl_summoner', 'Void Staff', 'Class weapon', 'Next class after the Alchemist: remade from your reference (one head, pieces attached).'),
     old_moves('summoner'), [],
     weapon_card('wl_soulcaller', "Soulcaller's Staff", "The Summoner's wonder", 'Remade from your reference with sharp, high-detail textures.'))
+def dest_spell(id, name, how, what, numbers, legend):
+    return item(id, name, 'Spell - ' + how, 'doing', what, 'Built (a3887ad); filmed in your game when your PC is free, close and far, for your Keep / Redo.',
+                tiers=look_tiers('The spell', ['A quarter harder', 'Half again as hard', 'Three-quarters harder + ' + legend]), numbers=numbers)
+
+
 DEST = class_section('destruction', 'Battle-mage', '#ff8a46',
-    weapon_card('wl_destruction', 'Carian Wand', 'Class weapon', 'Remade from your reference: high-detail wood, not crystal.'),
-    old_moves('destruction'), [],
-    weapon_card('wl_javelin', 'Wyrmspine Javelin', "The Battle-mage's wonder", 'Remade: the blade seated into the handle, high-detail textures.'))
+    item('wl_destruction', 'Carian Wand', 'Class weapon - kept as it is (Dec 11)', 'done',
+         'Hold attack: a spell leaves its tip every 0.5 s - Base the Glintstone Bolt, Tier I the Frost Lance, Tier II the Comet, Legendary Azur\'s Comet.',
+         'Kept as is (your pick).', ref='wl_destruction'),
+    [], [dest_spell('ds_fireball', 'Fireball', 'tap (free)', "Hurls Skyrim's own fireball; it bursts 3 m round where it strikes, setting the dead alight.",
+                    [['Burst', "50% of a zombie's health over 3 m"], ['Burn', 'the fire debuff: 6% a second for 2 s']], 'a burning patch on the ground for 3 s'),
+         dest_spell('ds_icelance', 'Ice Lance', 'tap (2nd city)', 'A lance of ice that pierces every one of the dead along a line and slows them.',
+                    [['Each struck', '35%'], ['Slow', 'half their speed for 2 s']], 'one already slowed freezes solid 2 s; the next hit shatters it'),
+         dest_spell('ds_chain', 'Chain Lightning', 'hold (4th city)', "Skyrim's own Lightning Bolt into the first of the dead ahead every 0.35 s, arcing on.",
+                    [['First', '30% a bolt'], ['Arcs', '2 more within 4.5 m, 20% each']], 'it arcs to 4'),
+         dest_spell('ds_missiles', 'Arcane Missiles', 'tap (6th city)', 'Three missiles of arcane light leave the hand and bend to the nearest of the dead.',
+                    [['Each missile', '28%'], ['Missiles', '3']], 'five missiles, and each kill gives 5 magicka back'),
+         dest_spell('ds_sunbeam', 'Sunbeam', 'hold (8th city)', "A stream of Dawnguard's sunlight from the hand to where you aim, burning all along it.",
+                    [['Beam', "40% of a zombie's health a second to all along it"], ['Reach', '25 m']], 'its end scorches the ground, burning those who cross it'),
+         dest_spell('ds_voidrift', 'Void Rift', 'tap (9th city)', 'A bolt of the void opens a rift where it lands; it drags the dead within 4 m in for 3 s, then implodes.',
+                    [['In the rift', '9% a second'], ['Implosion', '60% over 2 m']], 'twice as big (8 m), holding them 5 s'),
+         item('ds_rules', 'How the six cast', 'All six', 'doing',
+              "Skyrim's own casting and spell hands; magicka; any spell in either hand, or one in each; the same spell in both hands cast together lands 80% harder and reaches a quarter farther. The old Destruction ladders are no longer offered.",
+              'Built (a3887ad).')],
+    weapon_card('wl_javelin', 'Wyrmspine Javelin', "The Battle-mage's wonder", 'Remade: the blade seated into the handle, high-detail textures.'), now=True)
 SPELL = class_section('spellsword', 'Spellsword', '#78b6ff',
     weapon_card('wl_spellsword', 'Spellbound Longsword', 'Class weapon', 'Remade from the green sword reference, a seamless hilt.'),
     old_moves('spellsword'), [],
@@ -165,7 +186,7 @@ IMPACTS = dict(id='impacts', name='Impacts by element', col='#ff9a6a', now=False
 PHASES = [
     dict(id='p1', n=1, name='Class weapons', now=True,
          about='Every class weapon remade from your reference, its look at each tier, then its light, heavy and special moves at each tier - and the rest of the class (flasks, its wonder) - one class at a time.',
-         sections=[ALCH, SUMM, DEST, SPELL, BANE]),
+         sections=[ALCH, DEST, SUMM, SPELL, BANE]),
     dict(id='p2', n=2, name='Armory, tiers, Tablet and Dragon Priests', now=False,
          about='The Echo Altar armory and the upgrade tiers, then the Tablet of Mysteries weapons and the ten Dragon Priest weapons.',
          sections=[ARMORY, TABLET, PRIESTS]),
@@ -175,9 +196,10 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing="Off your PC tonight (your note, 00:01): the workshop brought up to date and the Alchemist's last pieces checked; previews rendered here for you to finalize.",
-    next=['When your PC is free: install the shorter Catalyst Wand and film it close and far (the stream, the reaction).', 'Then the Summoner (its six summons, its staff from your picture).', 'Still open: the mouse feeling too fast.'],
+    doing="The Battle-mage (your picks, 00:19-00:40): its six spells built - Fireball, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam, Void Rift. Your PC in the background only (your movie).",
+    next=['When your PC is free: the Alchemist\'s final tests (the shorter Catalyst Wand, its reaction) and the six new spells filmed close and far.', 'Then the Battle-mage\'s wonder, the Wyrmspine Javelin; then the Summoner.', 'Still open: the mouse feeling too fast.'],
     latest=[
+        "<b>The Battle-mage's six spells</b> (Dec 11): Fireball, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam and Void Rift - each one spell growing to Legendary with a new effect there, Skyrim's own spell art, both hands together stronger, unlocked with the cities (Fireball free). The old Destruction ladders are no longer offered. The Carian Wand stays as it is.",
         "<b>The Catalyst Wand</b> is the Alchemist's wonder (your picks, Dec 10, 22:18): a dark-wood, brass and glass-ball wand in one hand, a spell in the other. Hold attack for a stream of brew bolts cycling fire, frost and poison; any of the dead carrying two different brews explodes 3 m round and the explosion chains. 2 magicka a bolt.",
         "<b>Its look</b> (23:14): matte wood, leather and brass; the tip a closed glass ball whose liquid swirls and glows the next bolt's colour, sparks racing round it while you cast. Shortened to a hand wand from its preview (00:10).",
         "<b>Fixed in game</b>: the stream never left the ball (the liquid wasn't named as the game looks for it); the stream now also follows Skyrim's own staff cast; one wand at a time (a revive had put one in each hand); a clearer glass so the colour shows.",

@@ -4383,6 +4383,78 @@
  "decided": [
   {
    "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "The six spells",
+   "pick": "Fire, Frost, Shock, Arcane, Sun, Void - Set A (Fireball, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam, Void Rift)",
+   "where": "chat",
+   "done": "Built in a3887ad."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "How they cast",
+   "pick": "Mixed, each its own",
+   "where": "chat",
+   "done": "Built in a3887ad."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Legendary",
+   "pick": "Bigger + a new effect (these six)",
+   "where": "chat",
+   "done": "Built in a3887ad."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Their looks",
+   "pick": "Skyrim's own spell art",
+   "where": "chat",
+   "done": "Built in a3887ad."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "The old Destruction ladders",
+   "pick": "Replace them all",
+   "where": "chat",
+   "done": "Built in a3887ad."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Dual-cast",
+   "pick": "Yes, like the Alchemist",
+   "where": "chat",
+   "done": "Built in a3887ad."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Unlocks",
+   "pick": "As listed (Fireball free)",
+   "where": "chat",
+   "done": "Built in a3887ad."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "First",
+   "pick": "The six spells first",
+   "where": "chat",
+   "done": "Built in a3887ad."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "The Carian Wand",
+   "pick": "Keep as is",
+   "where": "chat",
+   "done": "Unchanged."
+  },
+  {
+   "when": "2026-12-11",
    "sys": "alchemist",
    "q": "The Catalyst Wand's length",
    "pick": "Shorter wand (about 3/4, a hand wand)",
@@ -6879,6 +6951,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "a3887ad",
+   "when": "2026-12-11 00:55",
+   "what": "The Battle-mage's six spells."
+  },
+  {
+   "sha": "ef08a53",
+   "when": "2026-12-11 00:25",
+   "what": "The Alchemist's last pieces (cards and texts); installed in the background."
+  },
   {
    "sha": "4aea323",
    "when": "2026-12-11 00:12",

@@ -97,11 +97,11 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 	if (!p) return;
 	const int n = a_t >= 3 ? 5 : 3;
 	const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(2500.0f);
-	std::vector<std::pair<float, RE::Actor*>> near;
-	for (auto* f : NearFoes(from + dir * 900.0f, 1600.0f * a_reach, 32)) near.push_back({ f->GetPosition().GetDistance(from), f });
-	std::sort(near.begin(), near.end(), [](auto& a, auto& b) { return a.first < b.first; });
+	std::vector<std::pair<float, RE::Actor*>> nearby;
+	for (auto* f : NearFoes(from + dir * 900.0f, 1600.0f * a_reach, 32)) nearby.push_back({ f->GetPosition().GetDistance(from), f });
+	std::sort(nearby.begin(), nearby.end(), [](auto& a, auto& b) { return a.first < b.first; });
 	for (int i = 0; i < n; ++i) {
-		RE::Actor* tgt = near.empty() ? nullptr : near[i % near.size()].second;
+		RE::Actor* tgt = nearby.empty() ? nullptr : nearby[i % nearby.size()].second;
 		const float spread = (static_cast<float>(i) - (n - 1) * 0.5f) * 0.22f;
 		RE::NiPoint3 d{ dir.x * std::cos(spread) - dir.y * std::sin(spread), dir.x * std::sin(spread) + dir.y * std::cos(spread), dir.z + 0.12f };
 		d.Unitize();
