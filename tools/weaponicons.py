@@ -143,13 +143,14 @@ KINDS = {'javelin': javelin, 'wand': wand, 'sickle': sickle, 'scythe': scythe, '
 
 
 def glyph(fn):
-    im = fn().rotate(-45, resample=Image.BICUBIC, center=(S / 2, S / 2))   # (the point to the upper right, as SkyUI's lie)
+    im = fn().filter(ImageFilter.MaxFilter(23))   # (in game, the first try read thin beside SkyUI's own: every stroke thickened)
+    im = im.rotate(-45, resample=Image.BICUBIC, center=(S / 2, S / 2))   # (the point to the upper right, as SkyUI's lie)
     box = im.getbbox()
     side = max(box[2] - box[0], box[3] - box[1])
     cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
     sq = im.crop((int(cx - side / 2), int(cy - side / 2), int(cx + side / 2), int(cy + side / 2)))
-    a = sq.resize((112, 112), Image.LANCZOS)
-    out = Image.new('L', (128, 128), 0); out.paste(a, (8, 8))
+    a = sq.resize((120, 120), Image.LANCZOS)
+    out = Image.new('L', (128, 128), 0); out.paste(a, (4, 4))
     return out
 
 

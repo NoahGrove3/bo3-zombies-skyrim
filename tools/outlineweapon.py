@@ -775,8 +775,8 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         P = Vb[used]; Nv = Nb[used] / (np.linalg.norm(Nb[used], axis=1, keepdims=True) + 1e-9)
         span = float(np.ptp(P, axis=0).max())
         fxs = pw.Fx()
-        for nm, tex, col_, off, sc, flow, uvk in (('sheen', 'Effects\\EnchFlameProject01.dds', '0.55,0.85,1,1', 0.03, 0.45, 2.2, 2.0),
-                                                  ('ghost', 'Effects\\CloudTileFrostSmall.dds', '0.35,0.7,1,1', 0.09, 0.32, 4.5, 1.1)):
+        for nm, tex, col_, off, sc, flow, uvk in (('sheen', 'Effects\\EnchFlameProject01.dds', '0.55,0.85,1,1', 0.03, 0.7, 2.2, 2.0),
+                                                  ('ghost', 'Effects\\CloudTileFrostSmall.dds', '0.35,0.7,1,1', 0.14, 0.5, 4.5, 1.1)):
             Q = P + Nv * off
             UV = np.stack([(Q[:, 0] + Q[:, 1]) / span * uvk, Q[:, 2] / span * uvk * 2.0], 1)
             fxs.mesh(f'{name}_spectral_{nm} tex={tex} color={col_} scale={sc} blend=add vscroll={flow}', Q, Nv, UV, TT)
