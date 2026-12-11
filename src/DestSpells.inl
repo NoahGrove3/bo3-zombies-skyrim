@@ -202,7 +202,10 @@ void ChainBolt(int a_t, float a_mult, float a_reach)
 		if (!lb || !a_from) return;
 		if (auto* c = a_from->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) c->CastSpellImmediate(lb, false, a_to, 0.2f, false, 0.0f, pc);
 	};
-	bolt(pc, first);
+	// (Dec 11, filmed: Skyrim's own bolt cast from your body went straight up when nothing stood in the line) the first bolt drawn
+	// from the casting hand to the one it strikes - or to where you aim when none does
+	Gun::LightningArc(from, first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(1800.0f), 0.0f);
+	(void)lb; (void)pc;
 	if (!first) return;
 	Gun::QueueFx(DestFx("chain_hit"), Gun::FoeCentre(first), 1.0f, 0.0f, 0.5f, false);
 	DestHurt(first, 0.3f * AlchPow(a_t) * a_mult);
@@ -218,7 +221,7 @@ void ChainBolt(int a_t, float a_mult, float a_reach)
 		}
 		if (!next) break;
 		const float delay = 0.06f * static_cast<float>(n + 1);
-		Tasks::Later(delay, [bolt, h0 = at->GetHandle(), h1 = next->GetHandle()]() { auto a0 = h0.get(); auto a1 = h1.get(); if (a0 && a1) bolt(a0.get(), a1.get()); });
+		Gun::LightningArc(Gun::FoeCentre(at), Gun::FoeCentre(next), delay);   // (each arc between the two it joins)
 		Tasks::Later(delay, [h = next->GetHandle(), a_t, a_mult]() { if (auto a = h.get(); a && !a->IsDead()) DestHurt(a.get(), 0.2f * AlchPow(a_t) * a_mult); });
 		hit.push_back(next);
 		at = next;
