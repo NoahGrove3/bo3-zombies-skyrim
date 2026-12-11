@@ -567,7 +567,8 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
     # lightning beam; the rest through our modelless carriers (their flight drawn by src/DestSpells.inl)
     # (Dec 11, his pick "Bigger and slower": the spear now ours, flown slower and larger - src/DestSpells.inl; the beam Lightning
     # Bolt's thicker one in place of Sparks')
-    _native = {'chainlightning': 0x00058E9C}
+    # (Dec 11, filmed: Lightning Bolt's beam drew nothing poured as a held spell - Chain Lightning's beam is laid by src/DestSpells.inl)
+    _native = {}
     struct.pack_into('<I', md, 72, _native.get(key) or fid('PROJ', 'castheld' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)
     struct.pack_into('<I', md, 84, 2)                  # aimed through a carrier with no model (Dec 11: the throw and hold animations)

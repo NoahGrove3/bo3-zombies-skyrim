@@ -56,7 +56,7 @@ ALCH_SPELLS = [
     ('voidsalts', 'Void Salts', 'A bolt of void salts that arcs on to the dead nearby.', 1, 32, 'shock',
      'magic\\lightningstormhandeffects.nif', '', 6),
     ('deathbell', 'Deathbell Cloud', 'Lob a cloud of deathbell spores. The dead inside are weakened and take more damage.', 1, 36, 'corrosion',
-     'magic\\soultraphandeffects.nif', '', 8),
+     'magic\\reanimatehandfx01.nif', '', 8),
     ('vampiredust', 'Vampire Dust', 'Hold to drain the life of the dead into your own.', 2, 14, 'blood',
      'magic\\absorbredhandfx01.nif', 'dlc01\\magic\\dlc1vampiredrainspray01.nif', 9),
 ]
@@ -64,6 +64,7 @@ ALCH_SPELLS = [
 # (Noah, Dec 11, 00:19-00:40: the Battle-mage's six - his picks "Fire Frost Shock Arcane Sun Void", "Mixed, each its own", "Set A",
 # Legendary "Bigger + a new effect" ("These"), "Skyrim's own spell art", the old ladders "Replace them all", dual-cast "Yes, like the
 # Alchemist", unlocks "As listed") as ALCH_SPELLS: key, name, card, cast (1 tap, 2 held), magicka, element, hand art, stream, cities
+# (Noah, Dec 11: Deathbell's hand his pick "Dark poison wisps" - Skyrim's reanimate wisps, the soul-trap orb gone)
 # (Noah, Dec 11: each its own hand art - Fireball, Ice Lance and Void Rift no longer share the Alchemist's)
 DEST_SPELLS = [
     ('fireball', 'Fireball', 'Hurl a ball of fire that bursts 3 m round where it strikes, setting the dead alight.', 1, 30, 'fire',
@@ -77,7 +78,7 @@ DEST_SPELLS = [
     ('sunbeam', 'Sunbeam', 'Hold to pour a beam of sunlight through the dead ahead.', 2, 18, 'sun',
      'magic\\fxlightspellhandeffects.nif', '', 8),
     ('voidrift', 'Void Rift', 'Open a rift of the void where you aim; it drags the dead in, then implodes.', 1, 40, 'arcane',
-     'magic\\da16skullofcorruptiondestructionhandeffects.nif', '', 9),
+     'magic\\illusionnegfxhand01.nif', '', 9),
 ]
 
 

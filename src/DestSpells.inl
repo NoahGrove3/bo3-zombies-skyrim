@@ -206,7 +206,7 @@ void ChainBolt(int a_t, float a_mult, float a_reach)
 	};
 	// (Dec 11, filmed: Skyrim's own bolt cast from your body went straight up when nothing stood in the line) the first bolt drawn
 	// from the casting hand to the one it strikes - or to where you aim when none does
-	// (Noah, Dec 11: "Skyrim's real projectiles") the beam from the hand is Lightning Bolt's own (thicker than Sparks') (the spell pours it); each jump on
+	// (Noah, Dec 11: "Skyrim's real projectiles") the beam from the hand is laid in DestHeld (the shock beam) (the spell pours it); each jump on
 	// from the one struck is Skyrim's own Lightning Bolt
 	(void)from;
 	if (!first) return;
@@ -249,6 +249,16 @@ void DestHeld(float a_delta)
 		chain = 0.35f;
 		ChainBolt(DestTier(kChainLightning), n == 2 ? kDualMult : 1.0f, n == 2 ? kDualReach : 1.0f);
 	} else if (!n) chain = 0;
+	// (Dec 11, filmed: neither Sparks' nor Lightning Bolt's beam showed when poured) the lightning from the hand laid every frame as
+	// the shock beam - to the first of the dead along your aim, or to where you aim
+	static bool chainOn = false;
+	if (const int n = hands(kChainLightning); n) {
+		g_castHand = pouring[1] == kChainLightning ? 1 : 0;
+		const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(2600.0f);
+		RE::Actor* first = DestFirst(from, dir, 2600.0f);
+		Gun::BeamLay(2, 1.6f * (n == 2 ? kDualReach : 1.0f), from, first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(2600.0f));
+		chainOn = true;
+	} else if (chainOn) { chainOn = false; if (!hands(kSunbeam)) Gun::GauntletBeamOff(); }
 	// Sunbeam: sunlight flown from the hand in a fast unbroken stream, burning all along it; at Legendary its end scorches the ground
 	static float sunHurt = 0, scorch = 0;
 	static bool sunOn = false;
@@ -272,7 +282,7 @@ void DestHeld(float a_delta)
 			Gun::QueueFx(DestFx("sun_scorch"), to, reach, 0.0f, 2.0f, true);
 			g_alchPatches.push_back({ to, 0.0f, 2.0f, 0.0f, 150.0f * reach, t, kFireSalts, mult });
 		}
-	} else if (sunOn) { sunOn = false; Gun::GauntletBeamOff(); }
+	} else if (sunOn) { sunOn = false; if (!hands(kChainLightning)) Gun::GauntletBeamOff(); }
 }
 
 // (once) each spell's cast sounds and hand light Skyrim's own: Firebolt's, Ice Spike's, Lightning Bolt's, Firebolt's (the missiles),

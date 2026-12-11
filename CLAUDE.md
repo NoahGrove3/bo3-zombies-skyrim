@@ -464,6 +464,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   zombie held still 7 m off - film.sh `HOLDZ=1`), and hand art **Each its own** (Fireball firestorm, Ice Lance Ice Spike's frost bolt,
   Chain Lightning shock, Arcane absorb-blue, Sunbeam the light spell, Void Rift the Skull of Corruption's - none shared with the
   Alchemist's).
+- **One more round (Dec 11, 15:20, his picks):** only Ice Lance passed the bigger-and-slower round. **Yes, one more round** on all eight
+  (the Alchemist's Catalyst Wand, Frost Salts and Deathbell first, then the Battle-mage's five); the sickle's Acid Shockwave **Fix it**
+  (its green band read as a flat dome over the view - now three rings of fine acid spray rolling out to 5 m, no band, no gas puffs);
+  Deathbell's hand **Dark poison wisps** (Skyrim's reanimate wisps in place of the soul-trap orb). Small calls: Chain Lightning's beam the
+  shock beam laid from the hand (no Skyrim beam showed held), Void Rift's hand the dark illusion art (the Skull of Corruption's whited out
+  the view), the missiles smaller in the arcane colour, Frost Salts' spray puffs larger.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

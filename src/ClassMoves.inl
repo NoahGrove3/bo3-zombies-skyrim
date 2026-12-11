@@ -274,14 +274,17 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		const auto now = std::chrono::steady_clock::now();
 		if (now - last < std::chrono::milliseconds(5000)) return;
 		last = now;
-		// (the first film: one big cloud on you filled the first-person view and hid the reach) a ring of acid along the ground
-		// rolling out to 5 m: a green band growing outward, and small bursts of acid gas breaking along it, the inner ones first
-		Gun::Ring("acid", me, 30.0f, kAcidWaveR, 0.45f);
-		for (int k = 0; k < 10; ++k) {
-			const float a = static_cast<float>(k) * 0.6283f + 0.3f;
-			const RE::NiPoint3 d{ std::sin(a), std::cos(a), 0.0f };
-			Gun::QueueFx("CurseOfAlduin\\fx\\acid_shockwave.nif", me + d * (kAcidWaveR * 0.55f), 1.0f, 0.08f, 0.9f, false);
-			Gun::QueueFx("CurseOfAlduin\\fx\\acid_shockwave.nif", me + d * kAcidWaveR, 1.0f, 0.2f, 0.9f, false);
+		// (the first film: one big cloud on you filled the first-person view and hid the reach) (Dec 11, filmed: the green band read as a
+		// flat dome over the bottom of the view - his pick "Fix it") a low ring of fine acid droplets and spray rolling out along the
+		// ground to 5 m: three rings of small bursts, the inner first, no band and no gas puffs
+		for (int ring = 0; ring < 3; ++ring) {
+			const float r = kAcidWaveR * (0.4f + 0.3f * static_cast<float>(ring));
+			const int n = 8 + ring * 4;
+			for (int k = 0; k < n; ++k) {
+				const float a = static_cast<float>(k) * 6.2832f / static_cast<float>(n) + 0.2f * static_cast<float>(ring);
+				const RE::NiPoint3 d{ std::sin(a), std::cos(a), 0.0f };
+				Gun::QueueFx("CurseOfAlduin\\fx\\acid_shockwave.nif", me + d * r, 1.0f, 0.06f + 0.09f * static_cast<float>(ring), 0.8f, false);
+			}
 		}
 		const float share = 0.5f * pw;
 		Tasks::Later(0.12f, [me, t, share] {
