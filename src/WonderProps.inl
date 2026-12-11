@@ -82,7 +82,7 @@ namespace Props
 	RE::NiAVObject* g_staff[2]{};   // [body: third, first]
 	RE::NiAVObject* g_liquid[2]{};
 	float           g_pistolPose[6]{ 0, 0, 0, 0, 0, 0 };   // (its turn in the hand, degrees x y z, and its offset: dev pistolpose)
-	constexpr RE::NiPoint3 kMuzzle{ -18.45f, 28.37f, 0.0f };   // (tools/pistol.py's build/pistol/points.txt, in the model's own frame)
+	constexpr RE::NiPoint3 kMuzzle{ 0.0f, 29.35f, 0.0f };   // (the Catalyst Wand's vial mouth, in the model's own frame: tools/catalystwand.py MUZZLE)
 	// poison, fire, frost, shock, deathbell, drain (the six spells' own colours)
 	constexpr float kGlobeCol[6][3] = { { 0.35f, 1.0f, 0.25f }, { 1.0f, 0.42f, 0.08f }, { 0.45f, 0.8f, 1.0f }, { 0.55f, 0.65f, 1.0f }, { 0.6f, 0.28f, 1.0f }, { 1.0f, 0.12f, 0.12f } };
 	void TickGauntlet(float a_delta)
@@ -93,7 +93,7 @@ namespace Props
 		const auto& s = g_gs;
 		// the element shown: the one pouring; at rest the next to pour (or the first), dim
 		int el = s.phase >= 1 && s.active >= 0 ? s.active : 0;
-		if (s.phase == 0) { for (int e = 0; e < 6; ++e) if (s.fill[e] > 0.999f) { el = e; break; } }
+		if (s.phase == 0 && s.active >= 0) el = s.active;   // (the Catalyst Wand: at rest, the next bolt's brew)
 		const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(Spellcraft::g_time) * 7.0f);
 		const float bright = s.phase == 2 ? 1.9f + 0.5f * pulse : (s.phase == 1 ? 1.3f : 0.55f);
 		for (int b = 0; b < 2; ++b) {
@@ -500,34 +500,8 @@ namespace Props
 			}
 		}
 	}
-	// (Noah, Dec 10, 21:43 - his pick "Veins always, fire flares in combat") the Void Reaper's smoke-fire (its shapes vrflare_NN,
-	// tools/outlineweapon.py game_voidreaper) shown only in a fight: a swing in the last 6 s, or one of the dead within 15 m
-	float g_reaperFight = 99.0f;
-	void ReaperFlare(RE::PlayerCharacter* p, float a_delta)
-	{
-		static float scan = 0.0f;
-		g_reaperFight += a_delta;
-		if ((scan -= a_delta) > 0.0f || !p || !p->Is3DLoaded()) return;
-		scan = 0.25f;
-		const bool scythe = Classes::ScytheInHand();
-		const bool fight = scythe && (g_reaperFight < 6.0f || !Foes(p->GetPosition(), 1500.0f).empty());
-		static int said = -1;
-		if (said != static_cast<int>(fight)) said = fight, logger::info("void reaper: smoke-fire {}", fight ? "flaring (a fight)" : "out (calm: the veins alone)");
-		for (int k = 0; k < 2; ++k) {
-			auto* root = p->Get3D(k == 1);
-			if (!root || !root->GetObjectByName("vrflare_00")) continue;
-			for (int i = 0; i < 100; ++i) {
-				char nm[16];
-				std::snprintf(nm, sizeof(nm), "vrflare_%02d", i);
-				auto* o = root->GetObjectByName(nm);
-				if (!o) break;
-				o->SetAppCulled(!fight);
-			}
-		}
-	}
 	void TickFang(float a_delta)
 	{
-		ReaperFlare(RE::PlayerCharacter::GetSingleton(), a_delta);
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (p) TickBane(p, a_delta);
 		// (Dec 9, the sickle swung as a one-handed sword: its animations sent no "weaponSwing" tag, so none of its moves went off) a swing
@@ -552,7 +526,7 @@ namespace Props
 			Tablet::OnSwing(power);      // (Nov 27: the Tablet weapons' heavies, hit or miss)
 			if (FangInHand(p)) BaneWind(p, power);  // (Noah: every class's every swing - wind slashes down the line that blow the dead FAR away)
 			else if (SlayerInHand(p)) Classes::SlayerSwing(power);  // (Dragonbreaker: its embers spent on a charged swing)
-			else if (Classes::ScytheInHand()) g_reaperFight = 0.0f, Classes::ScytheSwing(power);  // (Dec 10: the Alchemist's wonder, the Shadowflame Scythe)
+			else if (Classes::ScytheInHand()) Classes::ScytheSwing(power);  // (Dec 10: the Alchemist's wonder, the Shadowflame Scythe)
 			else Classes::MaceSwing(power);  // (the Alchemist's Shadowflame mace: its flames go out with every swing)
 		}
 		for (auto& t : g_twisters) {

@@ -412,6 +412,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   fire rolling off the blade, head and hook only in a fight - src/WonderProps.inl ReaperFlare), **Same job, new look** for the heavy
   (still pulls the dead within 10 m for 5 s, then explodes; now a churning 3D violet orb with a crackling ring inside and a wide swirl
   turning round it - tools/reapervortex.py).
+- **The Catalyst Wand (Dec 10, 22:18):** "Alright scratch the whole scythe with their abilities let's do another weapon easier for you to
+  make we've spent too long trying to correct this one" - the Shadowflame Scythe and its moves removed (its files only in the repo
+  history). His picks: an alchemist wand, the **Catalyst wand**, **One hand, spell in other**, model **From Skyrim's parts** - **Dark
+  wood, brass, glass tip** (the vial's liquid glows the next bolt's colour; tools/catalystwand.py); **Hold for a stream** of brew bolts
+  cycling fire, frost and poison, each its touch (burn, slow, poison); the **Catalyst reaction** made **Automatic** - one of the dead
+  carrying two different brews explodes, **3 m, half a zombie**, and those it catches carrying a brew explode in turn; ammo: "make it cost
+  mana but not too much mana" (src/GauntletBeam.inl).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

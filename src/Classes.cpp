@@ -4826,9 +4826,8 @@ namespace coa::Classes
 	bool FlaskInHand(bool a_left)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
-		// (Dec 10: the wonder is a great scythe now, swung - never thrown or poured: not a flask)
-		const int el = FlaskHeld(a_left);
-		return p && p->AsActorState()->IsWeaponDrawn() && el >= 0 && el != 6;
+		// (Dec 10, 22:18: the wonder the Catalyst Wand - held like a staff, its attack held pours its stream: GauntletBeam.inl)
+		return p && p->AsActorState()->IsWeaponDrawn() && FlaskHeld(a_left) >= 0;
 	}
 	namespace
 	{
@@ -4908,11 +4907,11 @@ namespace coa::Classes
 	}
 	void MutagenLook()
 	{
-		// (Noah, Dec 10, 12:21: the wonder a great Shadowflame scythe - "Two hands, battleaxe swings") Skyrim's two-handed record with a
-		// battleaxe's swings (tools/gen_esp.py), our model (tools/outlineweapon.py gamescythe); its moves ClassMoves.inl ReaperSwing
+		// (Noah, Dec 10, 22:18: the scythe scrapped - his pick the Catalyst Wand, "One hand, spell in other") Skyrim's staff record, its
+		// held cast Skyrim's staff cast (tools/gen_esp.py); our model (tools/catalystwand.py), our stream (GauntletBeam.inl)
 		auto* mut = FlaskItem(6) ? FlaskItem(6)->As<RE::TESObjectWEAP>() : nullptr;
 		if (!mut) return;
-		logger::info("alchemist: the Shadowflame Scythe - two-handed, battleaxe swings ({})", mut->GetModel() ? mut->GetModel() : "?");
+		logger::info("alchemist: the Catalyst Wand - held like a staff, one hand ({})", mut->GetModel() ? mut->GetModel() : "?");
 	}
 	void MutagenBlock(bool a_down) { g_mq.block = a_down; }
 	// (Dec 10: the flasks are gone - the pistol's block button and its swing throw nothing now; its beam is the attack held)
@@ -5439,13 +5438,9 @@ namespace coa::Classes
 	{
 #include "ClassMoves.inl"
 	}
-	// (Noah, Dec 10: the Alchemist's wonder, the Shadowflame Scythe) in either hand, drawn
-	bool ScytheInHand()
-	{
-		auto* p = RE::PlayerCharacter::GetSingleton();
-		auto* w = FlaskItem(6);
-		return p && w && p->AsActorState()->IsWeaponDrawn() && (p->GetEquippedObject(false) == w || p->GetEquippedObject(true) == w);
-	}
+	// (Dec 10, 22:18: the Shadowflame Scythe scrapped - "scratch the whole scythe with their abilities"; the wonder is the Catalyst Wand,
+	// whose stream is GauntletBeam.inl) never in hand now: its swings' moves (ClassMoves.inl ReaperSwing) go unused
+	bool ScytheInHand() { return false; }
 	void ScytheSwing(bool a_power) { ReaperSwing(a_power); }
 	// (dev: specialready) the held class weapon's Special one kill from charged - for filming it without 25 kills first
 	void DevSpecialReady() { for (auto& k : g_moveKills) k = 24; logger::info("dev: every Special one kill from charged"); }
