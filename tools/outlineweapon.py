@@ -35,6 +35,24 @@ W = {
                     top=[(100, 670), (150, 550), (220, 450), (310, 362), (420, 282), (560, 228), (700, 200), (850, 193), (1000, 218), (1150, 250), (1230, 290)],
                     edge=[(100, 670), (175, 570), (262, 487), (380, 408), (530, 364), (700, 342), (880, 352), (1030, 396), (1150, 480), (1200, 570)]), relief=0.30,
                     smooth=0.0, sdf_blur=2.0, geo_relief=0.0, grip=(430, 0), spikes=(4, 3.2, 0.55)),
+    # (Noah, Dec 10, 21:43: "this is the exact weapon effect I want on my scythe as in the imagine provided" - the Void Reaper picture,
+    # his pick "Swap the model too": build/voidreaper/up.png, his picture upscaled 4x and turned 18 degrees so its shaft hangs straight
+    # down) the metal near black on black, so its outline is traced by hand off the picture (in its quarter-size grid, x2 = worked px):
+    # the head with its eye ring and spiked hook, the crescent blade, the shaft (turned round) and the spear-head pommel
+    'voidreaper': dict(length=130.0, foot=-63.0, tex_full=True, skulls=[], body=1.6, blade=0.9, metal=None, glass=None, black=True, rot=0,
+                    src='build/voidreaper/up.png', src_crop=(0, 0), src_scale=2.0, relief=0.30, smooth=2.0, sdf_blur=2.0, geo_relief=0.0,
+                    grip=(345, 0, 830), grip_x=(278, 316),   # (the shaft's own columns: the hook's tip hangs down beside it)
+                    polys=[[(281, 142), (262, 160), (233, 178), (200, 197), (175, 220), (146, 240), (125, 253), (108, 288), (90, 313),
+                            (92, 347), (108, 380), (140, 410), (121, 384), (106, 351), (104, 326), (117, 313), (129, 305), (158, 284),
+                            (183, 276), (212, 267), (233, 276), (242, 288), (258, 305), (272, 325), (287, 345), (306, 345), (312, 318),
+                            (325, 295), (345, 280), (362, 268), (350, 158), (330, 160), (300, 162), (290, 155)],
+                           [(287, 330), (306, 330), (306, 842), (287, 842)],
+                           [(287, 830), (275, 843), (252, 856), (268, 866), (276, 880), (266, 900), (262, 935), (276, 960), (282, 1030),
+                            (298, 975), (316, 945), (335, 925), (318, 905), (320, 880), (345, 850), (318, 842), (306, 830)],
+                           [(398, 153), (405, 134), (428, 154)], [(493, 161), (499, 140), (522, 170)]],
+                    bladepoly=[(345, 158), (400, 152), (450, 155), (500, 162), (540, 175), (575, 197), (610, 224), (640, 255), (668, 290),
+                               (693, 330), (712, 368), (700, 345), (680, 315), (655, 290), (625, 268), (590, 250), (550, 235), (500, 226),
+                               (455, 226), (415, 235), (385, 250), (362, 268), (350, 275)]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
@@ -90,7 +108,10 @@ def build(key, picture, out):
     else:
         pic = cv2.imread(str(picture))[..., ::-1]
         big = cv2.resize(pic, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC).astype(np.float32)
-    if w.get('violet'):   # (the scythe's picture: its blade's edge drawn in violet flame - the blade is the metal and the flames' dense
+    if w.get('polys'):   # (traced by hand: the picture's quarter grid, x2 at the worked size)
+        mask = np.zeros(big.shape[:2], np.uint8)
+        for P_ in w['polys'] + [w['bladepoly']]: cv2.fillPoly(mask, [np.round(np.array(P_, float) * 2).astype(np.int32)], 1)
+    elif w.get('violet'):   # (the scythe's picture: its blade's edge drawn in violet flame - the blade is the metal and the flames' dense
         # core along it, the wisps and embers outside left off; the outline smoothed into clean curves)
         bb, gg_, rr_ = big[..., 2], big[..., 1], big[..., 0]
         mx_ = big.max(2); vio = (bb - gg_ > 28) & (rr_ - gg_ > 12)
@@ -138,13 +159,20 @@ def build(key, picture, out):
     gcut = None
     if w.get('grip'):   # (his pick "Round grip": the handle turned round on a lathe below; the flat cut-out stops at the ferrule)
         gcut = int(round((w['grip'][0] - w['src_crop'][0]) * w['src_scale']))
-        mask[gcut:, :] = 0
-        n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
+        gend = int(round((w['grip'][2] - w['src_crop'][0]) * w['src_scale'])) if len(w['grip']) > 2 else None
+        gx0, gx1 = [int(round(v * w['src_scale'])) for v in w.get('grip_x', (0, 1e5))]
+        mask[gcut:gend, gx0:gx1] = 0
+        n, lab, st, _ = cv2.connectedComponentsWithStats(mask)
+        if gend is None: mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
+        else: mask = np.isin(lab, 1 + np.nonzero(st[1:, 4] > 0.02 * st[1:, 4].max())[0]).astype(np.uint8)   # (the pommel's spear head kept flat below it)
     sdf = cv2.distanceTransform(mask, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
     sdf = cv2.GaussianBlur(sdf, (0, 0), w.get('sdf_blur', 1.0))
     # the blade: where the picture is green glass (the scythe: everything out past its head)
     r, g, b = big[..., 0], big[..., 1], big[..., 2]
-    if w.get('violet'):
+    if w.get('bladepoly'):
+        green = np.zeros(mask.shape, np.uint8); cv2.fillPoly(green, [np.round(np.array(w['bladepoly'], float) * 2).astype(np.int32)], 1)
+        green = (cv2.GaussianBlur(green.astype(np.float32), (0, 0), 3) > 0.5).astype(np.float32) * mask
+    elif w.get('violet'):
         green = np.zeros(mask.shape, np.float32); green[:, :w['violet']['blade_x']] = 1; green *= mask
     else:
         green = ((g > r * 1.35) & (g > b * 1.2) & (g > 55) & (mask > 0)).astype(np.uint8)
@@ -309,10 +337,10 @@ def build(key, picture, out):
     hcrop = (relief * (mask > 0))[y0 - pad:y1 + pad, x0 - pad:x1 + pad]
     if gcut is not None:   # the round grip: its outline read row by row off the picture's handle, smoothed round, turned on a lathe
         import flasks as fl_
-        rows = np.arange(gcut - 6, y1 + 1)
+        rows = np.arange(gcut - 6, (gend + 6) if gend is not None else y1 + 1)
         cen, rad = [], []
         for wy in rows:
-            c_ = np.nonzero(full[wy])[0]
+            c_ = np.nonzero(full[wy, gx0:gx1])[0] + gx0
             if len(c_) < 3: cen.append(np.nan); rad.append(0.0); continue
             cen.append((c_[0] + c_[-1]) / 2); rad.append((c_[-1] - c_[0]) / 2)
         cen = np.array(cen, float); rad = np.array(rad, float)
@@ -597,7 +625,97 @@ def game_scythe(key='greatscythe'):
     print('game:', key)
 
 
+def game_voidreaper(key='voidreaper', name='greatscythe'):
+    """(Noah, Dec 10, 21:43: "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my scythe as
+    in the imagine provided" - his picks "Swap the model too", "Veins always, fire flares in combat") the Void Reaper as the game's
+    Shadowflame Scythe (same model path): cut on his picture's traced outline, its colours at 4K, its violet veins and eye ring its own
+    glow map (always lit); and the violet smoke-fire rolling off the blade, the head and the hook as in the picture - Skyrim's own
+    animated fire (Effects\\fxfireanim04loop.dds, 8x4 frames) in small flames standing upright along the outline, each its own frame
+    and size, shown only in a fight (src/WonderProps.inl ReaperFlare: shapes vrflare_NN)"""
+    import tempfile
+    import priestweapons as pw, gauntlet as g
+    from throwdagger import Mesh, height_to_normal
+    B = build(key, None, pathlib.Path(tempfile.gettempdir()) / f'{key}_outline.npz')
+    w = W[key]
+    g.TEXDIR = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'alchemist'; g.TEXREL = 'CurseOfAlduin\\alchemist\\'
+    pw.MESHDIR = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'alchemist'
+    # (his picture holds its blade to the right of the shaft; the scythe in game has always held it to the left (its cutting edge
+    # toward the swing): mirrored across, as the old one stood)
+    kit = lambda A: np.stack([-A[:, 0], A[:, 2], A[:, 1]], 1)
+    M = Mesh(); body = B['P'][0]
+    nf = len(body['F']) // 2
+    isb = (np.r_[B['wb'], B['wb']][body['F']].mean(1) > 0.5)
+    def group(gname, mat, sel):
+        F = body['F'][sel]; ids = np.unique(F); re = -np.ones(len(body['V']), int); re[ids] = np.arange(len(ids))
+        M.add(gname, mat, kit(body['V'][ids]), kit(body['N'][ids]), body['UV'][ids], re[F][:, ::-1])
+    front = np.arange(len(body['F'])) < nf
+    group(f'{name}_front', 'm0', front & ~isb); group(f'{name}_back', 'm0', ~front & ~isb)
+    group(f'{name}_bladef', 'm3', front & isb); group(f'{name}_bladeb', 'm3', ~front & isb)
+    grip = B['P'][1]
+    M.add(f'{name}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], np.asarray(grip['F'])[:, ::-1])
+    TH, TW = 4096, 2048
+    rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
+    col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height_full'])
+    nrm = height_to_normal(hgt * 110, 1.0)
+    # (Dec 7 / Dec 10: the blade and the metal shine, the rest matte) the dark steel shines; the violet veins are light, not metal
+    f = col / 255.0
+    vio = np.clip(((f[..., 2] - f[..., 1]) - 0.12) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.30) / 0.30, 0, 1)
+    sat = (col.max(-1) - col.min(-1))
+    metal = np.clip(1 - sat / 70.0, 0, 1) * np.clip((col.mean(-1) - 12) / 40.0, 0, 1)
+    spec = 30 + 220 * np.clip(np.maximum(wbt * 1.1, metal), 0, 1) * (1 - 0.7 * vio)
+    D = g.save(col, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
+    G = g.save(col * vio[..., None], f'{name}_g.dds')   # (the veins and the eye ring: always lit)
+    mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={G} emit=0.62,0.3,1.0 emitmult=1.6'}
+    mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit=0.62,0.3,1.0 emitmult=1.6'
+    gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
+    gf = gt / 255.0
+    gvio = np.clip(((gf[..., 2] - gf[..., 1]) - 0.12) / 0.25, 0, 1) * np.clip((gf.max(-1) - 0.30) / 0.30, 0, 1)
+    GD = g.save(gt, f'{name}_grip_d.dds'); GN = g.save(np.dstack([gn, 40 + 190 * (1 - gvio)]), f'{name}_grip_n.dds', True)
+    GG = g.save(gt * gvio[..., None], f'{name}_grip_g.dds')
+    mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit=0.62,0.3,1.0 emitmult=1.6'
+    for m in mats: pw.ROUGH.pop(m, None)
+    # the outline the fire rolls off: the head, hook and blade (the shaft and pommel left bare), every ~3 units
+    X, Y = B['X'], B['Y']
+    msk = np.zeros((4400, 4400), np.uint8)
+    sc_ = 20.0; ox, oy = -X.min() + 5, -Y.min() + 5
+    pts2 = np.c_[(X + ox) * sc_, (Y + oy) * sc_]
+    F0 = B['F0']
+    cv2.fillPoly(msk, [np.round(pts2[t]).astype(np.int32) for t in F0], 1)
+    cs, _ = cv2.findContours(msk, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    c_ = max(cs, key=len)[:, 0, :].astype(np.float32) / sc_ - [ox, oy]
+    gtop = 36.9   # (the grip's top: below it, the bare shaft)
+    rng = np.random.default_rng(21)
+    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c_, axis=0), axis=1))]
+    tg = np.gradient(c_, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
+    nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
+    cen = c_.mean(0)
+    # (outward: away from the shape's own inside)
+    probe = c_ + nr * 0.6
+    from matplotlib.path import Path as _Path
+    ins = _Path(c_).contains_points(probe); nr[ins] *= -1
+    fx = pw.Fx(); n = 0; last = -99.0
+    for i in range(len(c_)):
+        if c_[i, 1] < gtop + 2.0 or seg[i] - last < 3.0: continue
+        last = seg[i]
+        hs = rng.uniform(3.2, 5.6); at = c_[i] + nr[i] * rng.uniform(0.6, 1.8)
+        z = rng.uniform(-1.0, 1.0)
+        A = kit(np.array([[at[0], at[1] + hs * 0.55, z]]))[0]   # (its foot on the steel, it rises)
+        cu, cv = 1 / 8, 1 / 4
+        fr = rng.uniform(0, 1.33)
+        col_ = f'{rng.uniform(0.5, 0.66):.2f},{rng.uniform(0.18, 0.28):.2f},1.0,1'
+        fx.L.append(f'shape vrflare_{n:02d} tex=Effects\\fxfireanim04loop.dds color={col_} scale={rng.uniform(1.6, 2.2):.2f} blend=add '
+                    f'billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f} flip=8x4 fps={rng.uniform(20, 28):.1f} phase={fr:.2f}')
+        for Xv, Yv, uu, vv in ((-hs, hs, 0, 0), (hs, hs, cu, 0), (hs, -hs, cu, cv), (-hs, -hs, 0, cv)):
+            fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 1')
+        fx.L.extend(['t 0 1 2', 't 0 2 3'])
+        n += 1
+    print('flare flames:', n)
+    pw.finish(M, name, mats, fx.L, 'WeaponBack')
+    print('game:', key, '->', name)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'gamescythe': game_scythe(); sys.exit()
+    if sys.argv[1] == 'gamevoidreaper': game_voidreaper(); sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])

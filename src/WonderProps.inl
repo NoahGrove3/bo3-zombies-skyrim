@@ -500,8 +500,34 @@ namespace Props
 			}
 		}
 	}
+	// (Noah, Dec 10, 21:43 - his pick "Veins always, fire flares in combat") the Void Reaper's smoke-fire (its shapes vrflare_NN,
+	// tools/outlineweapon.py game_voidreaper) shown only in a fight: a swing in the last 6 s, or one of the dead within 15 m
+	float g_reaperFight = 99.0f;
+	void ReaperFlare(RE::PlayerCharacter* p, float a_delta)
+	{
+		static float scan = 0.0f;
+		g_reaperFight += a_delta;
+		if ((scan -= a_delta) > 0.0f || !p || !p->Is3DLoaded()) return;
+		scan = 0.25f;
+		const bool scythe = Classes::ScytheInHand();
+		const bool fight = scythe && (g_reaperFight < 6.0f || !Foes(p->GetPosition(), 1500.0f).empty());
+		static int said = -1;
+		if (said != static_cast<int>(fight)) said = fight, logger::info("void reaper: smoke-fire {}", fight ? "flaring (a fight)" : "out (calm: the veins alone)");
+		for (int k = 0; k < 2; ++k) {
+			auto* root = p->Get3D(k == 1);
+			if (!root || !root->GetObjectByName("vrflare_00")) continue;
+			for (int i = 0; i < 100; ++i) {
+				char nm[16];
+				std::snprintf(nm, sizeof(nm), "vrflare_%02d", i);
+				auto* o = root->GetObjectByName(nm);
+				if (!o) break;
+				o->SetAppCulled(!fight);
+			}
+		}
+	}
 	void TickFang(float a_delta)
 	{
+		ReaperFlare(RE::PlayerCharacter::GetSingleton(), a_delta);
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (p) TickBane(p, a_delta);
 		// (Dec 9, the sickle swung as a one-handed sword: its animations sent no "weaponSwing" tag, so none of its moves went off) a swing
@@ -526,7 +552,7 @@ namespace Props
 			Tablet::OnSwing(power);      // (Nov 27: the Tablet weapons' heavies, hit or miss)
 			if (FangInHand(p)) BaneWind(p, power);  // (Noah: every class's every swing - wind slashes down the line that blow the dead FAR away)
 			else if (SlayerInHand(p)) Classes::SlayerSwing(power);  // (Dragonbreaker: its embers spent on a charged swing)
-			else if (Classes::ScytheInHand()) Classes::ScytheSwing(power);  // (Dec 10: the Alchemist's wonder, the Shadowflame Scythe)
+			else if (Classes::ScytheInHand()) g_reaperFight = 0.0f, Classes::ScytheSwing(power);  // (Dec 10: the Alchemist's wonder, the Shadowflame Scythe)
 			else Classes::MaceSwing(power);  // (the Alchemist's Shadowflame mace: its flames go out with every swing)
 		}
 		for (auto& t : g_twisters) {

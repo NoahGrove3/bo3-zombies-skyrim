@@ -9,7 +9,7 @@ of ours:
   textures\\effects\\fxglowysparksmoving.dds   Skyrim's fine glints: embers spiralling in from all round
 
     python3 tools/reaperrift.py  ->  assets/fx/Meshes/CurseOfAlduin/fx/reaper_rift.nif, reaper_cut.nif (+ assets/fx/Textures/CurseOfAlduin/fx/rift_void.dds)"""
-import math, pathlib, subprocess
+import math, pathlib, subprocess, sys
 import numpy as np
 from PIL import Image
 
@@ -152,5 +152,6 @@ def cut():
 
 
 if __name__ == '__main__':
-    build()
+    # (Dec 10, 21:43: the black hole remade like his picture - tools/reapervortex.py writes reaper_rift.nif now; only the cut here)
+    if 'old' in sys.argv: build()
     cut()
