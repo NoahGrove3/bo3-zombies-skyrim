@@ -404,6 +404,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   shadow flame that sucks in all enemies within 10m then explodes with shadow flame. That should be easier to make than the rift
   portal" - a round black void, a corona of shadowflame falling into it, three arms of shadowflame spiralling in, single sparks drawn
   in; the dead within 10 m pulled in for 5 s, then it explodes in shadowflame 4 m round.
+- **The Void Reaper (Dec 10, 21:43):** "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my
+  scythe as in the imagine provided. The 2nd image is what I want the heavy attack to look like. The orb in the middle needs to look 3D
+  and animated as well as the outside effect swirling around it following my rules." His picks: **Swap the model too** (the scythe
+  rebuilt on his Void Reaper picture - head with the eye ring, spiked hook, crescent blade, spiked shaft, spear pommel; tools/outlineweapon.py
+  `gamevoidreaper`), **Veins always, fire flares in combat** (the violet veins and eye ring its glow map, always lit; Skyrim's animated
+  fire rolling off the blade, head and hook only in a fight - src/WonderProps.inl ReaperFlare), **Same job, new look** for the heavy
+  (still pulls the dead within 10 m for 5 s, then explodes; now a churning 3D violet orb with a crackling ring inside and a wide swirl
+  turning round it - tools/reapervortex.py).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
