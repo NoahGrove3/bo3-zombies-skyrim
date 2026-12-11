@@ -4384,6 +4384,46 @@
   {
    "when": "2026-12-11",
    "sys": "destruction",
+   "q": "Javelin's gold hue",
+   "pick": "Remove it; a spectral effect, ethereal, not overwhelming",
+   "where": "chat",
+   "done": "Built in 68151c5, installed."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Inventory icons",
+   "pick": "Each weapon its own kind's icon; Inventory Injector put back",
+   "where": "chat",
+   "done": "Built in 496c42b/68151c5, installed."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Spells from the mouth, touch-spell animation",
+   "pick": "Cast from the hand with the throw and hold animations",
+   "where": "chat",
+   "done": "Built in eb2ae22, installed."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Wand grip and jitter",
+   "pick": "Fix",
+   "where": "chat",
+   "done": "Built in 2990ff3, installed."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Cursed Essence emblem",
+   "pick": "His dark-blue vortex video, looping",
+   "where": "chat",
+   "done": "Built in 2990ff3, installed."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
    "q": "The javelin's head and butt",
    "pick": "Symmetric, unsmeared, like the reference; sharp blade edges incl. the wings; handle unchanged",
    "where": "chat",
@@ -6975,6 +7015,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "68151c5",
+   "when": "2026-12-11 12:45",
+   "what": "Inventory icons of our own (javelin, wand, sickle, scythe, quarterstaff, claws, pike, halberd, rapier, maul) for every modded weapon (Inventory Injector restored); the javelin's gold sheet removed and a faint spectral sheen and ghost-mist on its head and butt; spells thrown and held from the casting hand (the throw and hold animations); the wand in the staff grip (no jitter); the Cursed Essence emblem from his video. Installed."
+  },
   {
    "sha": "7bc3dbb",
    "when": "2026-12-11 11:40",

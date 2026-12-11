@@ -453,6 +453,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   own grip); "The spells are being casted from my players mouth instead of the hand. It also looks like it's missing the hold and throw
   casting animations it's only doing the touch spell looking animation" (every spell of ours aimed through a modelless carrier so the
   throw and hold animations play, and every bolt leaves the casting hand's magic node).
+- **Icons and the javelin's look (Dec 11, 12:14-12:29):** "update the inventory icons for all of our modded weapons so it actually shows
+  what the weapon is" (tools/weaponicons.py: our own SWF of kinds, pointed at by tools/gen.py; his pick **Put it back** - Inventory
+  Interface Information Injector restored to SKSE\Plugins, a requirement); "at the head of the javelin there is a gold hue please remove
+  that and make the javelin have a spectral weapon effect that looks ethereal and magical but not overwhelming" (the old element sheet
+  gone; a pale sheen and ghost-mist laid on the head and butt's own steel).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
