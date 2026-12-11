@@ -49,6 +49,11 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
 - **Film category by category, in order:** weapon looks, then class weapon moves (each
   class: light, heavy, special), then relics, Tablet weapons, wonders, flasks, spells
   (by class and ladder) and casting animations. Never in random order.
+- **Test as the player (Dec 11, 18:26):** "When you're testing be thorough and put yourself in the players shoes so nothing looks or
+  feels broken when it's released" - use the real buttons and the real flow (equip, draw, hold, let go, aim, run out of magicka), never
+  only a dev shortcut, and check how it looks and feels, not just that it fires.
+- **One shot, first person (Dec 11, 18:45):** "to make things quicker you can just film in first person one good shot of each thing you
+  need to show me" - this replaces the close-and-far pair: one good first-person clip per thing.
 - Check every clip myself before it goes into the workshop. Watch the frames and mark
   anything that breaks these rules as "to redo". Never present a clip that breaks them.
 - Each clip gets Keep / Redo and a note box. Noah's notes are the next build's work.
