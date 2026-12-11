@@ -107,7 +107,8 @@ def build():
             a0 = 2 * i
             L.extend([f't {a0} {a0 + 2} {a0 + 1}', f't {a0 + 1} {a0 + 2} {a0 + 3}'])
 
-    for n in range(18):
+    # (seen in game, 20:30: wide wisps read as flat purple tentacles - thin strands now, many, half-seen, so they read as a pull)
+    for n in range(32):
         th0 = rnd.uniform(0, 2 * math.pi)
         r0 = rnd.uniform(320.0, 650.0)
         curl = rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.4)
@@ -120,9 +121,9 @@ def build():
             nrm = math.hypot(tx, ty) or 1.0
             path.append((s_, r * math.cos(th), r * math.sin(th) * 0.8, tx / nrm, ty / nrm))
         sp = rnd.uniform(-2.2, -1.4)
-        ribbon(f'wisp{n}', FIRE, SHADE, 1.0, 'alpha', f' uscroll={sp:.2f}', path, rnd.uniform(16.0, 26.0), 0.8)
+        ribbon(f'wisp{n}', FIRE, SHADE, 1.0, 'alpha', f' uscroll={sp:.2f}', path, rnd.uniform(3.5, 7.0), 0.5)
         ribbon(f'emb{n}', GLINT, HOT, rnd.uniform(2.6, 3.4), 'add', f' flip=4x4 fps={rnd.randint(14, 22)} uscroll={sp:.2f}', path,
-               rnd.uniform(9.0, 15.0), 1.0)
+               rnd.uniform(4.0, 8.0), 1.0)
     WORK.mkdir(parents=True, exist_ok=True)
     jf = WORK / 'reaper_rift.job'; jf.write_text('\n'.join(L) + '\n')
     r = subprocess.run(['/home/claude/tools/fxwrite', str(jf)], capture_output=True, text=True)
