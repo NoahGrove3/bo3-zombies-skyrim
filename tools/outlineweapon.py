@@ -53,6 +53,29 @@ W = {
                     bladepoly=[(345, 158), (400, 152), (450, 155), (500, 162), (540, 175), (575, 197), (610, 224), (640, 255), (668, 290),
                                (693, 330), (712, 368), (700, 345), (680, 315), (655, 290), (625, 268), (590, 250), (550, 235), (500, 226),
                                (455, 226), (415, 235), (385, 250), (362, 268), (350, 275)]),
+    # (Noah, Dec 11: the Battle-mage's wonder, the Wyrmspine Javelin - "Keep it, remake the model"; his reference's note: "Where the blade
+    # connects to the handle are clipping through the handle and the textures don't look nearly as high quality as the reference I gave
+    # you") cut on his picture (the workshop's wl_javelin reference, turned upright: build/javelin/up.png) - one piece, the head on its
+    # traced outline, the shaft turned round with the picture's bands, wraps and runes laid round it, the butt spike flat
+    'javelin': dict(length=112.0, foot=-51.3, tex_full=True, skulls=[], body=1.4, blade=0.8, metal=None, glass=None, black=True, rot=0,
+                    src='build/javelin/up.png', src_crop=(0, 0), src_scale=2.0, relief=0.30, smooth=1.5, sdf_blur=1.5, geo_relief=0.0,
+                    grip=(436, 0, 1106), grip_x=(374, 422),
+                    polys=[[(399, 35), (413, 67), (426, 113), (436, 167), (442, 226), (447, 263), (440, 290), (459, 284), (465, 305), (467, 325),
+                            (465, 342), (460, 357), (450, 380), (443, 368), (436, 362), (440, 385), (438, 400), (433, 416), (424, 410),
+                            (415, 425), (410, 438), (388, 438), (380, 425), (371, 410), (357, 416), (352, 400), (350, 385), (354, 362),
+                            (347, 368), (339, 381), (330, 357), (324, 342), (320, 325), (323, 305), (331, 284), (350, 290), (342, 263),
+                            (349, 226), (359, 167), (372, 113), (386, 67)],
+                           [(384, 430), (410, 430), (410, 470), (408, 470), (408, 600), (411, 600), (411, 615), (404, 615), (404, 905),
+                            (410, 905), (410, 925), (408, 925), (408, 1050), (410, 1050), (410, 1070), (403, 1070), (403, 1112),
+                            (387, 1112), (387, 1070), (382, 1070), (382, 1050), (384, 1050), (384, 925), (382, 925), (382, 905),
+                            (386, 905), (386, 615), (381, 615), (381, 600), (384, 600), (384, 470), (384, 430)],
+                           [(395, 1100), (405, 1120), (412, 1138), (419, 1163), (425, 1201), (410, 1230), (394, 1262), (381, 1230),
+                            (367, 1201), (375, 1163), (383, 1138), (388, 1120)]],
+                    bladepoly=[(399, 35), (413, 67), (426, 113), (436, 167), (442, 226), (447, 263), (342, 263), (349, 226), (359, 167),
+                               (372, 113), (386, 67)], holes=[(430, 327, 10), (360, 327, 10)],
+                    trim_cyan=(436, [[(399, 35), (413, 67), (426, 113), (436, 167), (442, 226), (447, 263), (342, 263), (349, 226), (359, 167),
+                                      (372, 113), (386, 67)], [(395, 278), (412, 350), (395, 420), (378, 350)],
+                                     [(342, 258), (447, 258), (440, 302), (350, 302)]])),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
@@ -111,6 +134,18 @@ def build(key, picture, out):
     if w.get('polys'):   # (traced by hand: the picture's quarter grid, x2 at the worked size)
         mask = np.zeros(big.shape[:2], np.uint8)
         for P_ in w['polys'] + [w['bladepoly']]: cv2.fillPoly(mask, [np.round(np.array(P_, float) * 2).astype(np.int32)], 1)
+        for hx, hy, hr in w.get('holes', []): cv2.circle(mask, (int(hx * 2), int(hy * 2)), int(hr * 2), 0, -1)   # (the picture's open rings)
+        if w.get('trim_cyan'):   # (the picture's glowing sky showing between the head's horns and hooks: cut away, but never the blade's
+            # own glowing runes or its centre stone)
+            y_end, keep_polys = w['trim_cyan']
+            keep = np.zeros(mask.shape, np.uint8)
+            for P_ in keep_polys: cv2.fillPoly(keep, [np.round(np.array(P_, float) * 2).astype(np.int32)], 1)
+            bl_ = cv2.GaussianBlur(big, (0, 0), 1.5)
+            sky = ((np.minimum(bl_[..., 1], bl_[..., 2]) - bl_[..., 0]) > 38).astype(np.uint8)
+            sky[int(y_end * 2):] = 0
+            sky = cv2.morphologyEx(sky, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+            mask[(sky > 0) & (keep == 0)] = 0
+            mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
     elif w.get('violet'):   # (the scythe's picture: its blade's edge drawn in violet flame - the blade is the metal and the flames' dense
         # core along it, the wisps and embers outside left off; the outline smoothed into clean curves)
         bb, gg_, rr_ = big[..., 2], big[..., 1], big[..., 0]
@@ -625,7 +660,7 @@ def game_scythe(key='greatscythe'):
     print('game:', key)
 
 
-def game_voidreaper(key='voidreaper', name='greatscythe'):
+def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0'):
     """(Noah, Dec 10, 21:43: "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my scythe as
     in the imagine provided" - his picks "Swap the model too", "Veins always, fire flares in combat") the Void Reaper as the game's
     Shadowflame Scythe (same model path): cut on his picture's traced outline, its colours at 4K, its violet veins and eye ring its own
@@ -637,43 +672,54 @@ def game_voidreaper(key='voidreaper', name='greatscythe'):
     from throwdagger import Mesh, height_to_normal
     B = build(key, None, pathlib.Path(tempfile.gettempdir()) / f'{key}_outline.npz')
     w = W[key]
-    g.TEXDIR = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'alchemist'; g.TEXREL = 'CurseOfAlduin\\alchemist\\'
-    pw.MESHDIR = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'alchemist'
+    g.TEXDIR = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / folder; g.TEXREL = f'CurseOfAlduin\\{folder}\\'
+    pw.MESHDIR = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / folder
     # (his picture holds its blade to the right of the shaft; the scythe in game has always held it to the left (its cutting edge
     # toward the swing): mirrored across, as the old one stood)
-    kit = lambda A: np.stack([-A[:, 0], A[:, 2], A[:, 1]], 1)
+    sx = -1.0 if mirror else 1.0
+    kit = lambda A: np.stack([sx * A[:, 0], A[:, 2], A[:, 1]], 1)
     M = Mesh(); body = B['P'][0]
     nf = len(body['F']) // 2
     isb = (np.r_[B['wb'], B['wb']][body['F']].mean(1) > 0.5)
     def group(gname, mat, sel):
         F = body['F'][sel]; ids = np.unique(F); re = -np.ones(len(body['V']), int); re[ids] = np.arange(len(ids))
-        M.add(gname, mat, kit(body['V'][ids]), kit(body['N'][ids]), body['UV'][ids], re[F][:, ::-1])
+        M.add(gname, mat, kit(body['V'][ids]), kit(body['N'][ids]), body['UV'][ids], (re[F][:, ::-1] if mirror else re[F]))
     front = np.arange(len(body['F'])) < nf
     group(f'{name}_front', 'm0', front & ~isb); group(f'{name}_back', 'm0', ~front & ~isb)
     group(f'{name}_bladef', 'm3', front & isb); group(f'{name}_bladeb', 'm3', ~front & isb)
     grip = B['P'][1]
-    M.add(f'{name}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], np.asarray(grip['F'])[:, ::-1])
+    M.add(f'{name}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], (np.asarray(grip['F'])[:, ::-1] if mirror else np.asarray(grip['F'])))
     TH, TW = 4096, 2048
     rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
     col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height_full'])
     nrm = height_to_normal(hgt * 110, 1.0)
     # (Dec 7 / Dec 10: the blade and the metal shine, the rest matte) the dark steel shines; the violet veins are light, not metal
     f = col / 255.0
-    vio = np.clip(((f[..., 2] - f[..., 1]) - 0.12) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.30) / 0.30, 0, 1)
+    def glowmap(f):
+        if glow == 'cyan':   # (the javelin's runes: cyan light - green and blue high, red low)
+            return np.clip(((np.minimum(f[..., 1], f[..., 2]) - f[..., 0]) - 0.22) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.45) / 0.3, 0, 1)
+        return np.clip(((f[..., 2] - f[..., 1]) - 0.12) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.30) / 0.30, 0, 1)
+    vio = glowmap(f)
     sat = (col.max(-1) - col.min(-1))
     metal = np.clip(1 - sat / 70.0, 0, 1) * np.clip((col.mean(-1) - 12) / 40.0, 0, 1)
+    if glow == 'cyan':   # (its gold shines: warm and bright)
+        metal = np.maximum(metal, np.clip((f[..., 0] - f[..., 2] - 0.08) / 0.2, 0, 1) * np.clip((f.mean(-1) - 0.3) / 0.3, 0, 1))
     spec = 30 + 220 * np.clip(np.maximum(wbt * 1.1, metal), 0, 1) * (1 - 0.7 * vio)
     D = g.save(col, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
     G = g.save(col * vio[..., None], f'{name}_g.dds')   # (the veins and the eye ring: always lit)
-    mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={G} emit=0.62,0.3,1.0 emitmult=1.6'}
-    mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit=0.62,0.3,1.0 emitmult=1.6'
+    mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'}
+    mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
     gf = gt / 255.0
-    gvio = np.clip(((gf[..., 2] - gf[..., 1]) - 0.12) / 0.25, 0, 1) * np.clip((gf.max(-1) - 0.30) / 0.30, 0, 1)
+    gvio = glowmap(gf)
     GD = g.save(gt, f'{name}_grip_d.dds'); GN = g.save(np.dstack([gn, 40 + 190 * (1 - gvio)]), f'{name}_grip_n.dds', True)
     GG = g.save(gt * gvio[..., None], f'{name}_grip_g.dds')
-    mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit=0.62,0.3,1.0 emitmult=1.6'
+    mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit={emit} emitmult=1.6'
     for m in mats: pw.ROUGH.pop(m, None)
+    if not flare:
+        pw.finish(M, name, mats, None, prn)
+        print('game:', key, '->', name)
+        return
     # the outline the fire rolls off: the head, hook and blade (the shaft and pommel left bare), every ~3 units
     X, Y = B['X'], B['Y']
     msk = np.zeros((4400, 4400), np.uint8)
@@ -717,5 +763,6 @@ def game_voidreaper(key='voidreaper', name='greatscythe'):
 if __name__ == '__main__':
     if sys.argv[1] == 'gamescythe': game_scythe(); sys.exit()
     if sys.argv[1] == 'gamevoidreaper': game_voidreaper(); sys.exit()
+    if sys.argv[1] == 'gamejavelin': game_voidreaper('javelin', 'wyrmspine', 'wyrmspine', mirror=False, glow='cyan', flare=False, prn='WeaponBack', emit='0.35,0.95,1.0'); sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])
