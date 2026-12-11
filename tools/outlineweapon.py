@@ -695,18 +695,18 @@ def game_voidreaper(key='voidreaper', name='greatscythe'):
     ins = _Path(c_).contains_points(probe); nr[ins] *= -1
     fx = pw.Fx(); n = 0; last = -99.0
     for i in range(len(c_)):
-        if c_[i, 1] < gtop + 2.0 or seg[i] - last < 3.0: continue
+        if c_[i, 1] < gtop + 2.0 or seg[i] - last < 3.6: continue
         last = seg[i]
-        hs = rng.uniform(3.2, 5.6); at = c_[i] + nr[i] * rng.uniform(0.6, 1.8)
+        hs = rng.uniform(1.8, 3.2); at = c_[i] + nr[i] * rng.uniform(0.3, 1.0)   # (Dec 10 in game: at 3-5.6 and bright they ran together into one pink-white cloud)
         z = rng.uniform(-1.0, 1.0)
         A = kit(np.array([[at[0], at[1] + hs * 0.55, z]]))[0]   # (its foot on the steel, it rises)
         cu, cv = 1 / 8, 1 / 4
         fr = rng.uniform(0, 1.33)
-        col_ = f'{rng.uniform(0.5, 0.66):.2f},{rng.uniform(0.18, 0.28):.2f},1.0,1'
-        fx.L.append(f'shape vrflare_{n:02d} tex=Effects\\fxfireanim04loop.dds color={col_} scale={rng.uniform(1.6, 2.2):.2f} blend=add '
+        col_ = f'{rng.uniform(0.36, 0.48):.2f},{rng.uniform(0.06, 0.12):.2f},0.95,1'
+        fx.L.append(f'shape vrflare_{n:02d} tex=Effects\\fxfireanim04loop.dds color={col_} scale={rng.uniform(0.8, 1.1):.2f} blend=add '
                     f'billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f} flip=8x4 fps={rng.uniform(20, 28):.1f} phase={fr:.2f}')
         for Xv, Yv, uu, vv in ((-hs, hs, 0, 0), (hs, hs, cu, 0), (hs, -hs, cu, cv), (-hs, -hs, 0, cv)):
-            fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 1')
+            fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 0.75')
         fx.L.extend(['t 0 1 2', 't 0 2 3'])
         n += 1
     print('flare flames:', n)
