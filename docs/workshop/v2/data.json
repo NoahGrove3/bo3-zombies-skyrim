@@ -4384,6 +4384,46 @@
   {
    "when": "2026-12-11",
    "sys": "destruction",
+   "q": "How the Battle-mage spells read",
+   "pick": "Skyrim's real projectiles, then Bigger and slower",
+   "where": "chat",
+   "done": "Built in f839447 and 1d63f38, installed; Ice Lance passes."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Each spell its own hand art",
+   "pick": "Each its own",
+   "where": "chat",
+   "done": "Built in 1d63f38 / be02761."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "alchemist",
+   "q": "One more round on all eight",
+   "pick": "Yes, one more round",
+   "where": "chat",
+   "done": "Built in be02761, filmed; Deathbell, Frost Salts and the Catalyst Wand still to redo."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "alchemist",
+   "q": "Acid Shockwave's flat green dome",
+   "pick": "Fix it - fine acid spray rings",
+   "where": "chat",
+   "done": "Built in be02761, installed."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "alchemist",
+   "q": "Deathbell's hand art",
+   "pick": "Dark poison wisps",
+   "where": "chat",
+   "done": "Built in be02761 (Skyrim's reanimate wisps) - filmed, still reads as a blue orb; to redo."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
    "q": "Javelin's gold hue",
    "pick": "Remove it; a spectral effect, ethereal, not overwhelming",
    "where": "chat",
@@ -7015,6 +7055,21 @@
   }
  ],
  "builds": [
+  {
+   "sha": "be02761",
+   "when": "2026-12-11 15:35",
+   "what": "Round two of the spell fixes: the sickle's Acid Shockwave as three rings of fine acid spray (no green dome); Deathbell's hand Skyrim's reanimate wisps; Chain Lightning's beam laid from the hand; Void Rift's hand the dark illusion art (the Skull of Corruption's whited out the view); Arcane Missiles smaller in the arcane colour; Frost Salts' spray larger. Installed and filmed: Deathbell's new hand still reads as a blue orb, Frost Salts still faint, and the Catalyst Wand's held attack swung it instead of pouring the stream - not sent, to redo."
+  },
+  {
+   "sha": "1d63f38",
+   "when": "2026-12-11 14:55",
+   "what": "Battle-mage spells bigger and slower: Ice Lance our own slower, larger ice spear (filmed - passes, sent); the missiles and void bolt slower and larger; each spell its own hand art. Filmed: Chain Lightning's beam didn't show, the missiles flared white at launch, Void Rift's new hand whited out the view - fixed in be02761."
+  },
+  {
+   "sha": "f839447",
+   "when": "2026-12-11 14:20",
+   "what": "Ice Lance and Chain Lightning through Skyrim's real projectiles (Ice Spike's spear, Sparks' beam); filmed - both too fast or thin to read."
+  },
   {
    "sha": "dd633c1",
    "when": "2026-12-11 13:25",
