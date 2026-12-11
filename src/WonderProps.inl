@@ -82,7 +82,7 @@ namespace Props
 	RE::NiAVObject* g_staff[2]{};   // [body: third, first]
 	RE::NiAVObject* g_liquid[2]{};
 	float           g_pistolPose[6]{ 0, 0, 0, 0, 0, 0 };   // (its turn in the hand, degrees x y z, and its offset: dev pistolpose)
-	constexpr RE::NiPoint3 kMuzzle{ 0.0f, 29.35f, 0.0f };   // (the Catalyst Wand's vial mouth, in the model's own frame: tools/catalystwand.py MUZZLE)
+	constexpr RE::NiPoint3 kMuzzle{ 0.0f, 26.95f, 0.0f };   // (just over the Catalyst Wand's glass ball, in the model's own frame: tools/catalystwand.py MUZZLE)
 	// poison, fire, frost, shock, deathbell, drain (the six spells' own colours)
 	constexpr float kGlobeCol[6][3] = { { 0.35f, 1.0f, 0.25f }, { 1.0f, 0.42f, 0.08f }, { 0.45f, 0.8f, 1.0f }, { 0.55f, 0.65f, 1.0f }, { 0.6f, 0.28f, 1.0f }, { 1.0f, 0.12f, 0.12f } };
 	void TickGauntlet(float a_delta)
@@ -95,7 +95,7 @@ namespace Props
 		int el = s.phase >= 1 && s.active >= 0 ? s.active : 0;
 		if (s.phase == 0 && s.active >= 0) el = s.active;   // (the Catalyst Wand: at rest, the next bolt's brew)
 		const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(Spellcraft::g_time) * 7.0f);
-		const float bright = s.phase == 2 ? 1.9f + 0.5f * pulse : (s.phase == 1 ? 1.3f : 0.55f);
+		const float bright = s.phase == 2 ? 1.9f + 0.5f * pulse : (s.phase == 1 ? 1.4f : 0.9f);   // (Dec 10, 23:14: "glowing" - lit at rest too)
 		for (int b = 0; b < 2; ++b) {
 			// (seen in game: the weapon's root takes the game's own name, "Weapon (<id>)") found by its globe's liquid, a shape named for it
 			auto* root = held ? p->Get3D(b == 1) : nullptr;
@@ -114,6 +114,24 @@ namespace Props
 			if (lp && lp->emissiveColor) {
 				lp->emissiveColor->red = kGlobeCol[el][0], lp->emissiveColor->green = kGlobeCol[el][1], lp->emissiveColor->blue = kGlobeCol[el][2];
 				lp->emissiveMult = bright;
+			}
+			// (Noah, Dec 10, 23:14: "make the liquid swirling around and glowing with a casting animation visual") the swirl inside the
+			// ball (tools/catalystwand.py Flpswirl0/1) in the brew's colour, brighter while it pours; the sparks racing round the ball
+			// (Flpcast) only while it casts
+			for (const char* nm : { "Flpswirl0", "Flpswirl1", "Flpcast" }) {
+				auto* o = root ? root->GetObjectByName(nm) : nullptr;
+				auto* sg = o ? o->AsGeometry() : nullptr;
+				if (!sg) continue;
+				const bool cast = nm[3] == 'c';
+				sg->SetAppCulled(cast && s.phase < 1);
+				if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(sg->GetGeometryRuntimeData().shaderProperty.get())) {
+					if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
+						m->baseColor = { kGlobeCol[el][0], kGlobeCol[el][1], kGlobeCol[el][2], m->baseColor.alpha };
+						static std::unordered_map<RE::BSEffectShaderMaterial*, float> base;
+						const float b0 = base.try_emplace(m, m->baseColorScale).first->second;
+						m->baseColorScale = b0 * (cast ? (0.8f + 0.4f * pulse) : (s.phase == 2 ? 1.6f + 0.4f * pulse : 0.85f));
+					}
+				}
 			}
 		}
 	}

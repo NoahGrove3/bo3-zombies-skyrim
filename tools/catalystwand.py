@@ -5,7 +5,10 @@ round glass vial whose liquid glows the colour of the next bolt (the game sets t
 the liquid by its shape's name, "Flpliquid", and its mouth by kMuzzle).
 
 Its materials are the Mutagen Staff's (tools/mutagenstaff.py: the dark wood, the oxblood leather, the engraved brass) and the
-Gauntlet's glass (tools/gauntlet.py), each at 2048.
+Gauntlet's glass (tools/gauntlet.py), each at 2048 - matte (Noah, Dec 10, 23:14: "make the want textures not shiny").
+(23:14: "make the liquid swirling around and glowing with a casting animation visual") inside the ball, two shells of Skyrim's swirl
+smoke turning (Flpswirl0/1, coloured by the game with the liquid), and while it pours a shell of fine sparks racing round the ball
+(Flpcast, shown only while casting).
 
 A staff as Skyrim's are: on the WEAPON node, up +Y, the grip at the origin; Prn WeaponStaff.
 
@@ -24,8 +27,7 @@ WORK = ROOT / 'build' / 'catalystwand'
 FOOT, SHAFT_TOP = -7.0, 20.6
 CUP = (20.2, 22.6)
 VIAL_C, VIAL_R = 24.9, 1.75
-NECK_TOP = 29.0
-MUZZLE = NECK_TOP + 0.35          # (where its bolts leave: just above the vial's open mouth)
+MUZZLE = VIAL_C + VIAL_R + 0.3   # (where its bolts leave: just over the ball's top)
 
 
 def wand_r(z):
@@ -64,9 +66,6 @@ def build(tex):
         pts = [(1.25 * math.cos(a), 1.25 * math.sin(a), c1)] + pts
         P, N, UV, F = ms.btube(np.array(pts), np.linspace(0.16, 0.08, len(pts)), 8)
         M.add('Brass', 'brass', P, N, UV, F)
-    # its neck's brass ring
-    nz = NECK_TOP - 0.7
-    M.add('Brass', 'brass', *ms.blathe([(nz - 0.25, 0.5), (nz - 0.15, 0.66), (nz + 0.15, 0.66), (nz + 0.25, 0.5)], 28))
     # the grip: the staff's leather wrap, wound up the wand
     g0, g1, nr, nc = -5.6, 5.6, 90, 28
     zz = np.linspace(g0, g1, nr); th = np.linspace(0, 2 * np.pi, nc + 1)
@@ -78,17 +77,37 @@ def build(tex):
     N = g.outward(g.grid_n(V[:, :-1]), V[:, :-1], (0, 0)); N = np.concatenate([N, N[:, :1]], 1)
     UV = np.stack([T / (2 * np.pi), (Z - g0) / (g1 - g0)], -1)
     M.add('Grip', 'grip', V.reshape(-1, 3), N.reshape(-1, 3), UV.reshape(-1, 2), grid_faces(nr, nc + 1))
-    # the vial: a round glass belly and a short neck open at the top, turned; the liquid a little inside it
-    prof = []
-    for a in np.linspace(-math.pi / 2, math.pi / 2 - 0.42, 40):
-        prof.append((VIAL_C + VIAL_R * math.sin(a), VIAL_R * math.cos(a)))
-    prof += [(VIAL_C + VIAL_R * 0.95, 0.5), (NECK_TOP - 0.3, 0.42), (NECK_TOP, 0.48), (NECK_TOP + 0.08, 0.44)]
-    prof = [(VIAL_C - VIAL_R - 0.001, 0.0)] + prof
+    # (Noah, Dec 10, 23:14: "remove the neck and cork so its just a glass ball with the color of the liquid inside") the vial a closed
+    # glass ball; the liquid a little inside it
+    prof = [(VIAL_C + VIAL_R * math.sin(a), VIAL_R * math.cos(a)) for a in np.linspace(-math.pi / 2, math.pi / 2, 40)]
     M.add('Glass', 'glass', *ms.lathe(prof, 40, 0, 1, 0, 1))
     rl = VIAL_R * 0.9
     lp = [(VIAL_C + rl * math.sin(a), rl * math.cos(a)) for a in np.linspace(-math.pi / 2, math.pi / 2, 30)]
     M.add('Flpliquid', 'flpliquid', *ms.lathe(lp, 40, 0, 2, 0, 1))
     return M
+
+
+def fx_lines():
+    """the ball's life, in the game's frame (+Y up): the swirl inside, the casting sparks round it"""
+    L = []
+    def sphere(name, tex, r, sc, us, vs, alpha, nu=36, nv=18, twist=0.0):
+        L.append(f'shape {name} tex={tex} color=1,0.45,0.1,1 scale={sc} blend=add falloff=1 single=0 uscroll={us} vscroll={vs}')
+        for j in range(nv + 1):
+            ph = math.pi * j / nv
+            for i in range(nu + 1):
+                th = 2 * math.pi * i / nu
+                x, z = r * math.sin(ph) * math.cos(th), r * math.sin(ph) * math.sin(th)
+                y = VIAL_C + r * math.cos(ph)
+                L.append(f'v {x:.4f} {y:.4f} {z:.4f} {i / nu * 2 + twist * j / nv:.4f} {j / nv:.4f} 1 1 1 {alpha:.2f}')
+                L.append(f'n {x / r:.4f} {(y - VIAL_C) / r:.4f} {z / r:.4f}')
+        for j in range(nv):
+            for i in range(nu):
+                a = j * (nu + 1) + i; b = a + nu + 1
+                L.extend([f't {a} {b} {a + 1}', f't {a + 1} {b} {b + 1}'])
+    sphere('Flpswirl0', 'Effects\\swirltile.dds', VIAL_R * 0.86, 1.6, 2.6, 4.0, 0.9, twist=1.0)
+    sphere('Flpswirl1', 'Effects\\swirltile.dds', VIAL_R * 0.62, 1.4, -3.4, 5.5, 0.8, twist=-1.4)
+    sphere('Flpcast', 'Effects\\fxglowysparksmoving.dds', VIAL_R * 1.35, 2.2, 0.6, 1.1, 0.95, twist=2.0)
+    return L
 
 
 def liquid_tex():
@@ -118,16 +137,21 @@ def game():
     obj = WORK / 'catalystwand.obj'; M.write_obj(obj)
     bD, bN = tex['brass']; gD, gN, tD = tex['glass']; wD, wN = tex['wood']; rD, rN = tex['grip']
     nif = ms.MESHDIR / 'catalystwand.nif'
-    job = [f'in {obj}', f'out {nif}', 'scale 1', 'ground 0', 'origin 1', 'offset 0 0 0',
-           f'mat wood diffuse={wD} normal={wN} spec=0.6 gloss=30 alpha=0 doublesided=0',
-           f'mat grip diffuse={rD} normal={rN} spec=0.5 gloss=22 alpha=0 doublesided=0',
-           f'mat brass diffuse={bD} normal={bN} spec=1.9 gloss=90 alpha=0 doublesided=0',
-           f'mat flpliquid diffuse={LD} normal={FN} glow={LG} emit=1.0,0.45,0.1 emitmult=1.6 spec=0.8 gloss=80 alpha=0 doublesided=0',
-           f'mat glass diffuse={gD} normal={gN} spec=2.6 gloss=200 alpha=blend doublesided=0']
+    static = WORK / 'catalystwand_static.nif'
+    job = [f'in {obj}', f'out {static}', 'scale 1', 'ground 0', 'origin 1', 'offset 0 0 0',
+           f'mat wood diffuse={wD} normal={wN} spec=0.12 gloss=8 alpha=0 doublesided=0',
+           f'mat grip diffuse={rD} normal={rN} spec=0.1 gloss=8 alpha=0 doublesided=0',
+           f'mat brass diffuse={bD} normal={bN} spec=0.3 gloss=14 alpha=0 doublesided=0',
+           f'mat flpliquid diffuse={LD} normal={FN} glow={LG} emit=1.0,0.45,0.1 emitmult=1.6 spec=0.1 gloss=8 alpha=0 doublesided=0',
+           f'mat glass diffuse={gD} normal={gN} spec=0.8 gloss=60 alpha=blend doublesided=0']
     jf = WORK / 'wand.job'; jf.write_text('\n'.join(job) + '\n')
     r = subprocess.run([str(ms.TOOLS / 'modelconv'), str(jf)], capture_output=True, text=True)
     if r.returncode: print(r.stdout, r.stderr); raise SystemExit('modelconv failed')
-    rename_root(nif, 'CatalystWand')
+    rename_root(static, 'CatalystWand')
+    L = [f'base {static}', f'out {nif}'] + fx_lines()
+    (WORK / 'fx.job').write_text('\n'.join(g.fx_fix(L)) + '\n')
+    r = subprocess.run([str(ms.TOOLS / 'fxwrite'), str(WORK / 'fx.job')], capture_output=True, text=True)
+    if r.returncode or 'no node' in r.stderr: print(r.stdout, r.stderr); raise SystemExit('fxwrite failed')
     subprocess.run([str(ms.TOOLS / 'addprn'), str(nif), str(nif), 'WeaponStaff'], check=True)
     lo, hi = M.bounds()
     print(f'{nif.name}: x {lo[0]:.1f}..{hi[0]:.1f}  y {lo[1]:.1f}..{hi[1]:.1f}  z {lo[2]:.1f}..{hi[2]:.1f}; '

@@ -419,6 +419,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   cycling fire, frost and poison, each its touch (burn, slow, poison); the **Catalyst reaction** made **Automatic** - one of the dead
   carrying two different brews explodes, **3 m, half a zombie**, and those it catches carrying a brew explode in turn; ammo: "make it cost
   mana but not too much mana" (src/GauntletBeam.inl).
+- **The Catalyst Wand's look (Dec 10, 23:14):** "make the want textures not shiny and remove the neck and cork so its just a glass ball
+  with the color of the liquid inside. make the liquid swirling around and glowing with a casting animation visual" - the wood, leather
+  and brass matte; the vial a closed glass ball; inside it two turning shells of Skyrim's swirl smoke in the brew's colour, lit at rest
+  and brighter while it pours; while it casts, fine sparks race round the ball (tools/catalystwand.py, src/WonderProps.inl).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
