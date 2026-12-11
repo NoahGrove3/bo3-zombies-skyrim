@@ -529,6 +529,31 @@ for key, label, text, cast, cost, elem, hand, stream, at in ALCH_SPELLS:
         sub('EDID', z('COA_Alch_' + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
         sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
         sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'alch_' + key))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
+
+# (Noah, Dec 11: the Battle-mage's six spells, tools/esp_ids.py DEST_SPELLS) made as the Alchemist's are: Skyrim's own casting and hand art;
+# a tap only plays the cast, a held one is held (what each does is ours: src/DestSpells.inl)
+from esp_ids import DEST_SPELLS
+for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
+    arto('dest_' + key, hand, 0)
+    md = bytearray(tsub('mgef_firebolt', 'DATA'))
+    struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)
+    struct.pack_into('<f', md, 4, 0.0)
+    struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
+    struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)
+    struct.pack_into('<I', md, 72, 0); struct.pack_into('<I', md, 76, 0)
+    struct.pack_into('<I', md, 80, cast)
+    struct.pack_into('<I', md, 84, 0)                  # on yourself (nothing launched natively)
+    for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
+    struct.pack_into('<I', md, 92, fid('ARTO', 'dest_' + key))
+    _mdob = struct.pack('<I', fid('STAT', f'sm_destruction_{key}_1')) if ('STAT', f'sm_destruction_{key}_1') in IDS else tsub('mgef_firebolt', 'MDOB')
+    recs['MGEF'].append(record('MGEF', fid('MGEF', 'dest_' + key), [
+        sub('EDID', z('COA_Dest_' + key)), sub('FULL', z(label)), sub('MDOB', _mdob), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
+    sp = bytearray(tsub('spel_firebolt', 'SPIT'))
+    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 0, 0.35 if cast == 1 else 0.0, 0.0, 0)
+    recs['SPEL'].append(record('SPEL', fid('SPEL', 'dest_' + key), [
+        sub('EDID', z('COA_Dest_' + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
+        sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
+        sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'dest_' + key))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
    # (Nov 27 final: the armour look "Embers" - tools/auraembers.py, painted in the class's colour)
 for r in SCRAFT.values():
     arto('fx_' + r['id'] + '_hand', 'CurseOfAlduin\\fx\\' + r['id'] + '_hand.nif', 0)          # magic casting art

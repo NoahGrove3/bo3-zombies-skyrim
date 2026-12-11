@@ -19,9 +19,11 @@ namespace coa::Kit
 		constexpr Def kSummoner[] = { { Kind::Blade, "riftblade", -1 }, { Kind::Ladder, "Beasts", -1 }, { Kind::Ladder, "The Dead", -1 },
 			{ Kind::Ladder, "Daedra", 5 }, { Kind::Ladder, "The Wild", kGone }  /* (Noah, 2026-11-18: Summonable Spriggans cut from the mod) */, { Kind::Ladder, "Dwemer", 1 },
 			{ Kind::Armour, "armour", -1 }, { Kind::Ladder, "Atronachs", 2 }, { Kind::Ladder, "Ash", 4 }, { Kind::Ladder, "The Night", 7 }, { Kind::Ladder, "The Wrath", 9 } };  // (Noah: "I want them all to be 7")  // (Noah: the Dwarven Spider at 1 city freed, the Spriggan at 3, the Dremora - the strongest - at 5) (the list's order is the save's: the Armory shows them by when they open)
-		constexpr Def kDestruction[] = { { Kind::Ladder, "Fire", -1 }, { Kind::Ladder, "Frost", -1 }, { Kind::Ladder, "Shock", 1 }, { Kind::Ladder, "Sun", 3 },
-			{ Kind::Ladder, "Arcane", 5 }, { Kind::Ladder, "Runes", kGone },   /* (Noah: "I dont want to use runes or cloaks in the loot pool") */
-			{ Kind::Armour, "armour", -1 }, { Kind::Ladder, "Cloaks", kGone }, { Kind::Ladder, "Walls", 4 }, { Kind::Ladder, "Storms", 9 },
+		// (Noah, Dec 11: the Battle-mage's six spells, his picks - "Replace them all", unlocks "As listed") each one spell on its own level,
+		// Base to Legendary, in the old ladders' places (a save's owned bits by place); the old ladders never offered again
+		constexpr Def kDestruction[] = { { Kind::Ladder, "Fireball", -1 }, { Kind::Ladder, "Ice Lance", 2 }, { Kind::Ladder, "Chain Lightning", 4 }, { Kind::Ladder, "Arcane Missiles", 6 },
+			{ Kind::Ladder, "Sunbeam", 8 }, { Kind::Ladder, "Void Rift", 9 },
+			{ Kind::Armour, "armour", -1 }, { Kind::Ladder, "Cloaks", kGone }, { Kind::Ladder, "Walls", kGone }, { Kind::Ladder, "Storms", kGone },
 			{ Kind::Blade, "carian", -1 } };  // (Noah: "destruction should get an elemental upgradable sword too" - last: the saves' order)
 		// (Noah: "remove everything from the Ranger class ... and replace it with the Alchemist class") the knife, six flasks
 		// opening with the cities freed, and the Drifter's outfit

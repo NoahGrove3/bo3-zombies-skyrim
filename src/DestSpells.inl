@@ -1,0 +1,296 @@
+// (Noah, Dec 11, 00:19-00:40: "Let's work on destruction class now" - his picks) the Battle-mage's six spells, each one spell growing
+// Base to Legendary with a new effect at Legendary, cast with Skyrim's own casting and hand art, paid in magicka; the same spell in
+// both hands cast together the stronger cast (as the Alchemist's): Fireball (tap) bursts 3 m and sets the dead alight - Legendary a
+// burning patch 3 s; Ice Lance (tap) pierces a line and slows - Legendary the slowed freeze solid and the next hit shatters them;
+// Chain Lightning (held) arcs to 2 more - Legendary to 4; Arcane Missiles (tap) three seeking missiles - Legendary five, and each
+// kill gives a little magicka back; Sunbeam (held) a beam of sunlight through the dead - Legendary it scorches the ground where it
+// ends; Void Rift (tap) drags the dead in for 3 s, then implodes - Legendary twice as big, holding them 5 s.
+// Every look is Skyrim's own (the effects map's CurseOfAlduin\fx\dest_* names stand for them). Included by Classes.cpp after
+// AlchSpells.inl (it shares its marks: the slowed, the patches).
+
+enum DestKind : int { kFireball, kIceLance, kChainLightning, kArcaneMissiles, kSunbeam, kVoidRift, kDestKinds };
+constexpr const char* kDestName[kDestKinds] = { "Fireball", "Ice Lance", "Chain Lightning", "Arcane Missiles", "Sunbeam", "Void Rift" };
+constexpr bool kDestHeld[kDestKinds] = { false, false, true, false, true, false };
+
+RE::SpellItem* DestSpell(int a_k)
+{
+	for (int j = 0; j < static_cast<int>(coffer::kSpells.size()); ++j) {
+		const auto& s = coffer::kSpells[j];
+		if (s.cls == coffer::kDestruction && std::string_view(s.plugin) == gen::kPlugin && std::string_view(s.name) == kDestName[a_k]) return Arcana::Spell(j);
+	}
+	return nullptr;
+}
+int DestKindOf(RE::FormID a_spell)
+{
+	if (!a_spell) return -1;
+	for (int k = 0; k < kDestKinds; ++k) if (auto* sp = DestSpell(k); sp && sp->GetFormID() == a_spell) return k;
+	return -1;
+}
+int DestTier(int a_k)
+{
+	auto* sp = DestSpell(a_k);
+	const int i = sp ? Arcana::IndexOf(sp) : -1;
+	return i >= 0 ? std::clamp(Arcana::Ups(i), 0, 3) : 0;
+}
+std::string DestFx(const char* a_part) { return fmt::format("CurseOfAlduin\\fx\\dest_{}.nif", a_part); }
+void DestHurt(RE::Actor* a_f, float a_share) { if (a_f && !a_f->IsDead()) Gun::HurtOne(a_f, a_share); }
+
+// the first of the dead along your aim (within 90 units of the line, widening a little with distance)
+RE::Actor* DestFirst(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_range)
+{
+	RE::Actor* first = nullptr;
+	float best = 1e9f;
+	for (auto* f : NearFoes(a_from + a_dir * (a_range * 0.5f), a_range * 0.5f + 100.0f, 32)) {
+		RE::NiPoint3 to = Gun::FoeCentre(f) - a_from;
+		const float along = to.x * a_dir.x + to.y * a_dir.y + to.z * a_dir.z;
+		if (along < 0 || along > a_range) continue;
+		if ((to - a_dir * along).Length() > 90.0f + along * 0.04f) continue;
+		if (along < best) best = along, first = f;
+	}
+	return first;
+}
+
+// ---- the taps ----
+void Fireball(int a_t, float a_mult, float a_reach)
+{
+	Gun::SlashSpec sl;
+	sl.model = DestFx("fireball_bolt");
+	sl.from = AlchFrom(), sl.dir = AlchDir(3000.0f), sl.keepFrom = true;
+	sl.speed = 1800.0f, sl.range = 3000.0f, sl.radius = 45.0f, sl.scale = 1.0f;
+	sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
+	sl.shatterFx = DestFx("fireball_burst");
+	sl.onBurst = [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
+		const float r = 210.0f * a_reach;
+		Gun::BlastSound("fireball", a_at, 0.9f);
+		for (auto* f : NearFoes(a_at, r, 24)) { DestHurt(f, 0.5f * AlchPow(a_t) * a_mult); SetAlight(f, a_t); }
+		if (a_t >= 3) {   // (Legendary, his pick: a burning patch on the ground for 3 s)
+			Gun::QueueFx(AlchFx(kFireSalts, "patch"), a_at, a_reach, 0.1f, 3.0f, true);
+			g_alchPatches.push_back({ a_at, 0.0f, 3.0f, 0.0f, 170.0f * a_reach, a_t, kFireSalts, a_mult });
+		}
+	};
+	Gun::Slash(sl);
+}
+void IceLance(int a_t, float a_mult, float a_reach)
+{
+	Gun::SlashSpec sl;
+	sl.model = DestFx("icelance_bolt");
+	sl.from = AlchFrom(), sl.dir = AlchDir(2400.0f), sl.keepFrom = true;
+	sl.speed = 2600.0f, sl.range = 2400.0f * a_reach, sl.radius = 60.0f, sl.scale = 1.0f;
+	sl.bolt = true, sl.stopOnHit = false, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;   // (it pierces the line)
+	sl.onHit = [a_t, a_mult](RE::Actor* a, bool) {
+		if (!a || a->IsDead()) return;
+		Gun::QueueFx(DestFx("icelance_hit"), Gun::FoeCentre(a), 1.0f, 0.0f, 0.8f, false);
+		// the frozen shatter at its touch; at Legendary, one already slowed freezes solid 2 s - the next hit shatters it
+		if (auto it = g_frozen.find(a->GetFormID()); it != g_frozen.end() && it->second.first > g_flaskClock) { Shatter(a, 0, 0); return; }
+		const bool slowed = g_slowedUntil.count(a->GetFormID()) && g_slowedUntil[a->GetFormID()] > g_alchClock;
+		DestHurt(a, 0.35f * AlchPow(a_t) * a_mult);
+		Slow(a, 2.0f);
+		if (a_t >= 3 && slowed && !a->IsDead()) { Gun::Freeze(a, 2.0f); g_frozen[a->GetFormID()] = { g_flaskClock + 2.0f, 0 }; }
+	};
+	Gun::Slash(sl);
+	Gun::BlastSound("frost", AlchFrom(), 0.5f);
+}
+void ArcaneMissiles(int a_t, float a_mult, float a_reach)
+{
+	// three missiles (five at Legendary), each to one of the nearest of the dead ahead of you, bending to it
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return;
+	const int n = a_t >= 3 ? 5 : 3;
+	const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(2500.0f);
+	std::vector<std::pair<float, RE::Actor*>> near;
+	for (auto* f : NearFoes(from + dir * 900.0f, 1600.0f * a_reach, 32)) near.push_back({ f->GetPosition().GetDistance(from), f });
+	std::sort(near.begin(), near.end(), [](auto& a, auto& b) { return a.first < b.first; });
+	for (int i = 0; i < n; ++i) {
+		RE::Actor* tgt = near.empty() ? nullptr : near[i % near.size()].second;
+		const float spread = (static_cast<float>(i) - (n - 1) * 0.5f) * 0.22f;
+		RE::NiPoint3 d{ dir.x * std::cos(spread) - dir.y * std::sin(spread), dir.x * std::sin(spread) + dir.y * std::cos(spread), dir.z + 0.12f };
+		d.Unitize();
+		Gun::SlashSpec sl;
+		sl.model = DestFx("arcane_missile");
+		sl.from = from, sl.dir = d, sl.keepFrom = true;
+		sl.speed = 1500.0f, sl.range = 3000.0f, sl.radius = 50.0f, sl.scale = 1.0f, sl.turn = 2.5f;
+		if (tgt) sl.seek = tgt->GetHandle();
+		sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
+		sl.shatterFx = DestFx("arcane_hit");
+		sl.onHit = [a_t, a_mult](RE::Actor* a, bool) {
+			if (!a || a->IsDead()) return;
+			DestHurt(a, 0.28f * AlchPow(a_t) * a_mult);
+			if (a_t >= 3 && a->IsDead())   // (Legendary, his pick: each kill gives a little magicka back)
+				if (auto* pp = RE::PlayerCharacter::GetSingleton()) pp->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, 5.0f);
+		};
+		Tasks::Later(0.06f * static_cast<float>(i), [sl]() { Gun::Slash(sl); });
+	}
+	Gun::BlastSound("shockmass", from, 0.4f);
+}
+void VoidRift(int a_t, float a_mult, float a_reach)
+{
+	// a bolt of the void to where you aim; there a rift opens, drags the dead within 4 m in (8 m at Legendary) for 3 s (5 s), then
+	// implodes
+	Gun::SlashSpec sl;
+	sl.model = DestFx("void_bolt");
+	sl.from = AlchFrom(), sl.dir = AlchDir(2000.0f), sl.keepFrom = true;
+	sl.speed = 1600.0f, sl.range = 2000.0f, sl.radius = 45.0f, sl.scale = 1.0f;
+	sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
+	sl.onBurst = [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
+		const bool legend = a_t >= 3;
+		const float size = legend ? 2.0f : 1.0f;
+		Gun::CycloneSpec cs;
+		cs.model = DestFx("void_rift");
+		cs.from = a_at + RE::NiPoint3{ 0, 0, 20.0f }, cs.fwd = { 0, 1, 0 }, cs.dist = 0.0f, cs.life = legend ? 5.0f : 3.0f;
+		cs.share = 0.03f * AlchPow(a_t) * a_mult;
+		cs.size = size * a_reach, cs.fec = -1, cs.still = true, cs.pullR = 280.0f * size * a_reach;
+		cs.burst = [a_t, a_mult, size, a_reach](const RE::NiPoint3& a_b) {
+			Gun::QueueFx(DestFx("void_implode"), a_b + RE::NiPoint3{ 0, 0, 60.0f }, size, 0.0f, 1.2f, false);
+			Gun::BlastSound("shockmass", a_b, 0.9f);
+			for (auto* f : NearFoes(a_b, 220.0f * size * a_reach, 24)) DestHurt(f, 0.6f * AlchPow(a_t) * a_mult);
+			logger::info("destruction: Void Rift implodes (tier {})", a_t);
+		};
+		Gun::ElemCyclone(std::move(cs));
+	};
+	Gun::Slash(sl);
+}
+
+struct DestPending { int kind = -1; float wait = 0; int casts = 0; };
+DestPending g_destPending;
+void DestLoose(int a_k, bool a_dual)
+{
+	const int   t = DestTier(a_k);
+	const float mult = a_dual ? kDualMult : 1.0f, reach = a_dual ? kDualReach : 1.0f;
+	switch (a_k) {
+	case kFireball: Fireball(t, mult, reach); break;
+	case kIceLance: IceLance(t, mult, reach); break;
+	case kArcaneMissiles: ArcaneMissiles(t, mult, reach); break;
+	case kVoidRift: VoidRift(t, mult, reach); break;
+	default: break;
+	}
+	logger::info("destruction: {} (tier {}{})", kDestName[a_k], t, a_dual ? ", both hands" : "");
+}
+bool DestCast(RE::FormID a_spell)
+{
+	const int k = DestKindOf(a_spell);
+	if (k < 0) return false;
+	if (kDestHeld[k]) return true;   // (the held ones: TickDestSpells, while they're held)
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	auto* sp = DestSpell(k);
+	const bool both = p && sp && p->GetEquippedObject(true) == sp && p->GetEquippedObject(false) == sp;
+	if (!both) { DestLoose(k, false); return true; }
+	if (g_destPending.kind == k && g_destPending.wait > 0) { ++g_destPending.casts; return true; }
+	g_destPending = { k, 0.15f, 1 };
+	return true;
+}
+
+// ---- the held ones ----
+void ChainBolt(int a_t, float a_mult, float a_reach)
+{
+	// Skyrim's own Lightning Bolt from your hand into the first of the dead along your aim, arcing on to 2 more (4 at Legendary)
+	const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(2600.0f);
+	RE::Actor* first = DestFirst(from, dir, 2600.0f);
+	auto* lb = RE::TESForm::LookupByID<RE::SpellItem>(0x0002DD29);
+	auto* pc = RE::PlayerCharacter::GetSingleton();
+	auto bolt = [lb, pc](RE::Actor* a_from, RE::Actor* a_to) {
+		if (!lb || !a_from) return;
+		if (auto* c = a_from->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) c->CastSpellImmediate(lb, false, a_to, 0.2f, false, 0.0f, pc);
+	};
+	bolt(pc, first);
+	if (!first) return;
+	Gun::QueueFx(DestFx("chain_hit"), Gun::FoeCentre(first), 1.0f, 0.0f, 0.5f, false);
+	DestHurt(first, 0.3f * AlchPow(a_t) * a_mult);
+	const int hops = a_t >= 3 ? 4 : 2;
+	std::vector<RE::Actor*> hit{ first };
+	RE::Actor* at = first;
+	for (int n = 0; n < hops; ++n) {
+		RE::Actor* next = nullptr;
+		float nearest = 1e9f;
+		for (auto* f : NearFoes(at->GetPosition(), 450.0f * a_reach, 12)) {
+			if (std::find(hit.begin(), hit.end(), f) != hit.end()) continue;
+			if (const float d = f->GetPosition().GetDistance(at->GetPosition()); d < nearest) nearest = d, next = f;
+		}
+		if (!next) break;
+		const float delay = 0.06f * static_cast<float>(n + 1);
+		Tasks::Later(delay, [bolt, h0 = at->GetHandle(), h1 = next->GetHandle()]() { auto a0 = h0.get(); auto a1 = h1.get(); if (a0 && a1) bolt(a0.get(), a1.get()); });
+		Tasks::Later(delay, [h = next->GetHandle(), a_t, a_mult]() { if (auto a = h.get(); a && !a->IsDead()) DestHurt(a.get(), 0.2f * AlchPow(a_t) * a_mult); });
+		hit.push_back(next);
+		at = next;
+	}
+}
+void DestHeld(float a_delta)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p || !p->Is3DLoaded() || p->IsDead()) return;
+	int pouring[2] = { -1, -1 };
+	for (int h = 0; h < 2; ++h) {
+		auto* c = p->GetMagicCaster(h == 0 ? RE::MagicSystem::CastingSource::kLeftHand : RE::MagicSystem::CastingSource::kRightHand);
+		if (!c || !c->currentSpell || c->state.get() != RE::MagicCaster::State::kCasting) continue;
+		const int k = DestKindOf(c->currentSpell->GetFormID());
+		if (k >= 0 && kDestHeld[k]) pouring[h] = k;
+	}
+	auto hands = [&](int k) { return (pouring[0] == k ? 1 : 0) + (pouring[1] == k ? 1 : 0); };
+	// Chain Lightning: a bolt every 0.35 s while held
+	static float chain = 0;
+	if (const int n = hands(kChainLightning); n && (chain -= a_delta) <= 0) {
+		chain = 0.35f;
+		ChainBolt(DestTier(kChainLightning), n == 2 ? kDualMult : 1.0f, n == 2 ? kDualReach : 1.0f);
+	} else if (!n) chain = 0;
+	// Sunbeam: sunlight flown from the hand in a fast unbroken stream, burning all along it; at Legendary its end scorches the ground
+	static float puff = 0, sunHurt = 0, scorch = 0;
+	if (const int n = hands(kSunbeam); n) {
+		const int t = DestTier(kSunbeam);
+		const float mult = n == 2 ? kDualMult : 1.0f, reach = n == 2 ? kDualReach : 1.0f;
+		const RE::NiPoint3 from = AlchFrom();
+		const RE::NiPoint3 to = Gun::CrosshairPoint(2500.0f * reach);
+		if ((puff -= a_delta) <= 0) {
+			puff = 0.035f;
+			Gun::SlashSpec sl;
+			sl.model = DestFx("sun_puff");
+			sl.from = from, sl.keepFrom = true;
+			RE::NiPoint3 d = to - from;
+			const float len = std::max(100.0f, d.Length());
+			d.Unitize();
+			sl.dir = d, sl.speed = 3200.0f, sl.range = len, sl.radius = 1.0f, sl.scale = 1.0f;
+			sl.bolt = true, sl.throughWorld = true, sl.damage = 0.0f, sl.share = 0.0f;
+			Gun::Slash(sl);
+		}
+		if ((sunHurt -= a_delta) <= 0) {
+			sunHurt = 0.1f;
+			const auto struck = Gun::LineHurt(from, to, 70.0f * reach, 0.04f * AlchPow(t) * mult);   // (40% of a zombie's health a second)
+			if (!struck.empty() && static_cast<int>(g_alchClock * 10.0f) % 3 == 0) Gun::QueueFx(DestFx("sun_hit"), Gun::FoeCentre(struck.front()), 1.0f, 0.0f, 0.5f, false);
+		}
+		if (t >= 3 && (scorch -= a_delta) <= 0) {   // (Legendary, his pick: it scorches the ground where it ends)
+			scorch = 0.5f;
+			Gun::QueueFx(DestFx("sun_scorch"), to, reach, 0.0f, 2.0f, true);
+			g_alchPatches.push_back({ to, 0.0f, 2.0f, 0.0f, 150.0f * reach, t, kFireSalts, mult });
+		}
+	}
+}
+
+// (once) each spell's cast sounds and hand light Skyrim's own: Firebolt's, Ice Spike's, Lightning Bolt's, Firebolt's (the missiles),
+// Sun Fire's (Dawnguard), Frostbite's (the rift)
+void DestPatch()
+{
+	static bool done = false;
+	if (done || !DestSpell(0)) return;
+	done = true;
+	constexpr RE::FormID kSrc[kDestKinds] = { 0x00012FD0, 0x0002B96C, 0x0002DD29, 0x00012FD0, 0x00012FD0, 0x0002B96B };
+	for (int k = 0; k < kDestKinds; ++k) {
+		auto* sp = DestSpell(k);
+		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
+		auto* src = RE::TESForm::LookupByID<RE::SpellItem>(kSrc[k]);
+		auto* sm = src && !src->effects.empty() && src->effects[0] ? src->effects[0]->baseEffect : nullptr;
+		if (!me || !sm) continue;
+		me->effectSounds = sm->effectSounds;
+		me->data.castingSoundLevel = sm->data.castingSoundLevel;
+	}
+	logger::info("destruction: the six spells' casts sound as Skyrim's own");
+}
+
+void TickDestSpells(float a_delta)
+{
+	DestPatch();
+	if (g_destPending.kind >= 0 && (g_destPending.wait -= a_delta) <= 0) {
+		const int k = g_destPending.kind;
+		const bool dual = g_destPending.casts >= 2;
+		g_destPending = {};
+		DestLoose(k, dual);
+	}
+	DestHeld(a_delta);
+}

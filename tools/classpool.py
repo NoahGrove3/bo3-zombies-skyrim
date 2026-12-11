@@ -102,6 +102,8 @@ def load():
     # Summonable Spriggans' no longer read
     for a in esp_ids.ALCH_SPELLS:   # (Dec 9: the Alchemist's six spells, our own)
         out[(OURS, a[1])] = (ids[('SPEL', 'alch_' + a[0])], a[4] * (4 if a[3] == 2 else 1), a[3] == 2, 'Alteration')
+    for a in esp_ids.DEST_SPELLS:   # (Dec 11: the Battle-mage's six spells, our own)
+        out[(OURS, a[1])] = (ids[('SPEL', 'dest_' + a[0])], a[4] * (4 if a[3] == 2 else 1), a[3] == 2, 'Destruction')
     for key, spell, label, tmpl, cost in esp_ids.CONJURE:
         out[(OURS, spell)] = (ids[('SPEL', 'conj_' + key)], cost, False, 'Conjuration')
     for n, (fid, cost) in VANILLA.items():
@@ -136,6 +138,12 @@ def main():
     for a in esp_ids.ALCH_SPELLS:
         r = row('alchemist', a[0], a[1], a[5], 0, (OURS, a[1]), 1)
         r['cost'], r['tier'] = a[4], 0   # (its tier is its own level, Base to Legendary)
+        rows.append(r)
+    # (Noah, Dec 11: the Battle-mage's six spells, the same way - "Replace them all": the old Destruction ladders stay in the list, their
+    # places in the saves, never offered again: src/Kit.cpp)
+    for a in esp_ids.DEST_SPELLS:
+        r = row('destruction', a[0], a[1], a[5], 0, (OURS, a[1]), 1)
+        r['cost'], r['tier'] = a[4], 0
         rows.append(r)
     sheet = dict(sheet='coffer_spells', about='The Echo Altar\'s spells, one pool per class (tools/classpool.py): the altar rolls a ladder\'s first rung; '
                  'the class\'s own upgrade climbs it, its last rung Legendary.', columns=list(rows[0].keys()), count=len(rows), rows=rows)

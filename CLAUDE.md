@@ -427,6 +427,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   26). Tonight (00:01): "dont use my pc for the rest of the night im going to be using it so lets get as much done then test later so show
   me previews for me to finalize" - previews rendered off his PC until he says; his picks for the night: **Update the workshop**,
   **Alchemist's last pieces**.
+- **The Battle-mage next (Dec 11, 00:19):** "Now that alchemist class is done just a few final tests for it. Let's work on destruction class
+  now" (his PC in the background only - "I'm watching a movie so don't mess with that"). His picks: the six **Fire Frost Shock Arcane Sun
+  Void**, casting **Mixed, each its own**, **Set A** - Fireball (tap, a 3 m burst that sets them alight), Ice Lance (tap, pierces a line and
+  slows), Chain Lightning (hold, arcs to 2 more), Arcane Missiles (tap, 3 seeking missiles), Sunbeam (hold, a beam of sunlight), Void Rift
+  (tap, drags the dead in 3 s, then implodes); Legendary **Bigger + a new effect** - **These**: Fireball a burning patch 3 s, Ice Lance the
+  slowed freeze solid and the next hit shatters them, Chain Lightning arcs to 4, Arcane Missiles 5 and a little magicka back per kill,
+  Sunbeam scorches the ground where it ends, Void Rift twice as big holding them 5 s; looks **Skyrim's own spell art**; the old ladders
+  **Replace them all** (never offered again; their places in the saves kept); dual-cast **Yes, like the Alchemist**; unlocks **As listed**
+  (Fireball free, then the 2nd, 4th, 6th, 8th, 9th city); built **The six spells first** (src/DestSpells.inl). The Carian Wand: "Keep as
+  is" (Base the Glintstone Bolt, Tier I the Frost Lance, Tier II the Comet, Legendary Azur's Comet - a held cast every 0.5 s).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

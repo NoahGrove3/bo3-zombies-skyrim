@@ -61,6 +61,24 @@ ALCH_SPELLS = [
      'magic\\absorbredhandfx01.nif', 'dlc01\\magic\\dlc1vampiredrainspray01.nif', 9),
 ]
 
+# (Noah, Dec 11, 00:19-00:40: the Battle-mage's six - his picks "Fire Frost Shock Arcane Sun Void", "Mixed, each its own", "Set A",
+# Legendary "Bigger + a new effect" ("These"), "Skyrim's own spell art", the old ladders "Replace them all", dual-cast "Yes, like the
+# Alchemist", unlocks "As listed") as ALCH_SPELLS: key, name, card, cast (1 tap, 2 held), magicka, element, hand art, stream, cities
+DEST_SPELLS = [
+    ('fireball', 'Fireball', 'Hurl a ball of fire that bursts 3 m round where it strikes, setting the dead alight.', 1, 30, 'fire',
+     'magic\\fireball01handeffects.nif', '', -1),
+    ('icelance', 'Ice Lance', 'Throw a lance of ice that pierces a line of the dead and slows them.', 1, 26, 'frost',
+     'magic\\frostbolthandfx01.nif', '', 2),
+    ('chainlightning', 'Chain Lightning', 'Hold to pour lightning into the dead ahead, arcing on to two more.', 2, 16, 'shock',
+     'magic\\shockhandeffects.nif', '', 4),
+    ('arcanemissiles', 'Arcane Missiles', 'Loose three missiles of arcane magicka that seek out the nearest of the dead.', 1, 24, 'arcane',
+     'magic\\absorbbluehandfx01.nif', '', 6),
+    ('sunbeam', 'Sunbeam', 'Hold to pour a beam of sunlight through the dead ahead.', 2, 18, 'sun',
+     'magic\\fxlightspellhandeffects.nif', '', 8),
+    ('voidrift', 'Void Rift', 'Open a rift of the void where you aim; it drags the dead in, then implodes.', 1, 40, 'arcane',
+     'magic\\da16skullhandfx01.nif', '', 9),
+]
+
 
 def sheets():
     return {json.load(open(p))['sheet']: json.load(open(p)) for p in sorted((ROOT / 'sheets').glob('*.json'))}
@@ -98,6 +116,7 @@ def assign(S=None, write=False):
     wanted += [('ARMA', 'underwear'), ('ARMO', 'underwear')]   # (Phase 2: our own underwear, tools/underwear.py)
     wanted += [('ARMO', f'ca_{c}_{p}') for c in CLASS_ARMOUR for p in CLASS_SET[c]] + [('ARMA', f'ca_{c}_{p}_t{t}') for c in CLASS_ARMOUR for p in CLASS_SET[c] for t in range(4)]   # (the class sets, tools/armoursets.py)
     wanted += [(k, 'alch_' + a[0]) for a in ALCH_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')] + [('ARTO', 'alch_ward')] + [('PROJ', 'alchstream_' + a[0]) for a in ALCH_SPELLS if a[3] == 2]   # (Dec 9: the Alchemist's six spells)
+    wanted += [(k, 'dest_' + a[0]) for a in DEST_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')]   # (Dec 11: the Battle-mage's six spells)
     wanted += [('WEAP', 'javelin')]   # (Noah, 2026-11-21: Destruction's wonder, the Wyrmspine Javelin - tools/wyrmspine.py)
     wanted += [('MGEF', 'testerkit'), ('SPEL', 'testerkit')]   # (Noah, 2026-11-26: the Tester's Kit - a power, only with CurseOfAlduin_Test.ini)
     # (Noah, Nov 29: every spell its own animated model in the Magic menu, tools/spellmenu.py - one per ladder and rung; the Grasp of

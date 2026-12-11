@@ -11,8 +11,8 @@ namespace coa::coffer
 	inline constexpr const char* kClassName[kClasses] = { "Summoner", "Destruction", "Alchemist", "Spellsword" };
 	struct Spell { const char* plugin; std::uint32_t id; const char* name; Element element; std::uint8_t tier; std::uint16_t cost; bool concentration; float power;
 		Class cls; std::uint8_t ladder, rung, rungs; const char* ladderLabel; };   // rung 1 is what the altar rolls; the last rung is Legendary
-	inline constexpr int kLadders = 27;
-	inline constexpr std::array<Spell, 85> kSpells{ {
+	inline constexpr int kLadders = 33;
+	inline constexpr std::array<Spell, 91> kSpells{ {
 		{ "Skyrim.esm", 0x012FD0, "Firebolt", kFire, 0, 11, false, 1.0f, kDestruction, 0, 1, 4, "Fire" },
 		{ "Skyrim.esm", 0x01C789, "Fireball", kFire, 1, 33, false, 1.0f, kDestruction, 0, 2, 4, "Fire" },
 		{ "Skyrim.esm", 0x10F7ED, "Incinerate", kFire, 2, 60, false, 1.0f, kDestruction, 0, 3, 4, "Fire" },
@@ -98,6 +98,12 @@ namespace coa::coffer
 		{ "CurseOfAlduin.esp", 0x00064B, "Void Salts", kShock, 0, 32, false, 1.0f, kAlchemist, 24, 1, 1, "Void Salts" },
 		{ "CurseOfAlduin.esp", 0x00064E, "Deathbell Cloud", kCorrosion, 0, 36, false, 1.0f, kAlchemist, 25, 1, 1, "Deathbell Cloud" },
 		{ "CurseOfAlduin.esp", 0x000651, "Vampire Dust", kBlood, 0, 14, true, 1.0f, kAlchemist, 26, 1, 1, "Vampire Dust" },
+		{ "CurseOfAlduin.esp", 0x00065E, "Fireball", kFire, 0, 30, false, 1.0f, kDestruction, 27, 1, 1, "Fireball" },
+		{ "CurseOfAlduin.esp", 0x000661, "Ice Lance", kFrost, 0, 26, false, 1.0f, kDestruction, 28, 1, 1, "Ice Lance" },
+		{ "CurseOfAlduin.esp", 0x000664, "Chain Lightning", kShock, 0, 16, true, 1.0f, kDestruction, 29, 1, 1, "Chain Lightning" },
+		{ "CurseOfAlduin.esp", 0x000667, "Arcane Missiles", kArcane, 0, 24, false, 1.0f, kDestruction, 30, 1, 1, "Arcane Missiles" },
+		{ "CurseOfAlduin.esp", 0x00066A, "Sunbeam", kSun, 0, 18, true, 1.0f, kDestruction, 31, 1, 1, "Sunbeam" },
+		{ "CurseOfAlduin.esp", 0x00066D, "Void Rift", kArcane, 0, 40, false, 1.0f, kDestruction, 32, 1, 1, "Void Rift" },
 	} };
 	// the spells a rung casts by script (their hits are the rung's): its index in kSpells, the proc's plugin and id
 	struct Proc { int spell; const char* plugin; std::uint32_t id; };

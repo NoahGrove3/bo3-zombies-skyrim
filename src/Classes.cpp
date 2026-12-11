@@ -867,7 +867,7 @@ namespace coa::Classes
 			}
 			break;
 		case coffer::kDestruction:
-			out.push_back("Hold a different element in each hand: fire, frost and shock each have their own way with the dead.");
+			out.push_back("Six spells, each growing to Legendary: Fireball, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam and Void Rift. The same spell in both hands casts stronger.");
 			break;
 		case coffer::kAlchemist:
 			break;
@@ -2966,7 +2966,7 @@ namespace coa::Classes
 			logger::info("classes: {} spare Carian Wand(s) taken away - one wand at a time", n - 1);
 		}
 	}
-	namespace { bool AlchCast(RE::FormID a_spell); }   // (src/AlchSpells.inl)
+	namespace { bool AlchCast(RE::FormID a_spell); bool DestCast(RE::FormID a_spell); }   // (src/AlchSpells.inl, src/DestSpells.inl)
 	bool OnCast(RE::FormID a_spell)
 	{
 		if (g_wandEchoArmed && a_spell == g_wandEcho && std::chrono::steady_clock::now() - g_wandEchoAt < std::chrono::milliseconds(150)) {
@@ -2976,6 +2976,7 @@ namespace coa::Classes
 		PatchArcane();
 		if (const int k = ArcaneKind(a_spell); k >= 0 && k < 3) { ArcaneCast(k, a_spell); return true; }
 		if (AlchCast(a_spell)) return true;   // (Dec 9: the Alchemist's six spells - src/AlchSpells.inl)
+		if (DestCast(a_spell)) return true;   // (Dec 11: the Battle-mage's six spells - src/DestSpells.inl)
 		if (ThrowFlask(a_spell)) return true;
 		if (CarianBlade() && CarianBlade()->formEnchanting && a_spell == CarianBlade()->formEnchanting->GetFormID()) return true;   // (its bolts: TickWand, while held)
 		if (auto* horn = WyrmSpell(); horn && a_spell == horn->GetFormID()) {
@@ -3631,6 +3632,7 @@ namespace coa::Classes
 		void FlaskBurst(const FlaskShot& f, const RE::NiPoint3& a_at);
 #include "Flasks.inl"
 #include "AlchSpells.inl"
+#include "DestSpells.inl"   // (Dec 11: the Battle-mage's six spells)
 		// (Dec 9, the new bottles: tools/flaskvessels.py) the thrown one at its tier, tumbling end over end; the Flask Lock Pistol's its own
 		std::string FlaskModel(int a_el, int a_tier)
 		{
@@ -5545,6 +5547,7 @@ namespace coa::Classes
 		for (auto& c : g_flaskCools) c = std::max(0.0f, c - a_delta);
 		TickNewFlasks(a_delta);
 		TickAlchSpells(a_delta);
+		TickDestSpells(a_delta);
 		FlaskHeldLook();
 		TickGauntletBeam(a_delta);
 		TickMutagen(a_delta);
