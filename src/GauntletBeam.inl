@@ -88,6 +88,16 @@
 		auto* ui = RE::UI::GetSingleton();
 		const bool ok = p && hand >= 0 && FlaskInHand(hand == 1) && !p->IsDead() && !ItemMenusOpen() && !(ui && ui->GameIsPaused());
 		if (hand >= 0) g_gb.left = hand == 1;
+		// (his pick "One hand, spell in other"; seen in game: a revive re-armed both hands with it) one wand at a time, the other hand free
+		if (static float check = 0; p && (check -= a_delta) <= 0) {
+			check = 0.5f;
+			auto* w = FlaskItem(6);
+			if (w && p->GetEquippedObject(false) == w && p->GetEquippedObject(true) == w && !ItemMenusOpen())
+				if (auto* em = RE::ActorEquipManager::GetSingleton()) {
+					em->UnequipObject(p, w, nullptr, 1, RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F43), false, true, false, true);
+					logger::info("alchemist: the Catalyst Wand in both hands - the left let go (one wand, a spell in the other hand)");
+				}
+		}
 		if (!ok) g_gb.held = false;
 		if (!g_gb.held) GbStop();
 		else if (g_gb.phase == 0) g_gb.phase = 1, g_gb.t = 0;

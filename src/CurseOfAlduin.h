@@ -520,6 +520,7 @@ namespace coa
 		bool               MutagenInHand();                      // the Flask Lock Pistol drawn in your hands
 		void               MutagenBlock(bool a_down);            // the block button pressed / let go with it drawn
 		void               MutagenPower();                       // a power attack swung with it
+		void               CatalystCast(bool a_left, bool a_on);  // (Dec 10) Skyrim's staff cast begun / stopped: the Catalyst Wand's stream held / let go
 		bool               ScytheInHand();             // (Dec 10) the Alchemist's wonder, the Shadowflame Scythe, drawn
 		void               ScytheSwing(bool a_power);
 		void               MaceSwing(bool a_power);  // a swing of a class sword (any swing: hit or miss) - its tier's arc, burst and Tier III

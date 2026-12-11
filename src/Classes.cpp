@@ -4871,6 +4871,13 @@ namespace coa::Classes
 	}
 	int FlaskAimElement() { return g_aim.on ? g_aim.el : -1; }
 	float FlaskAimRadius() { return g_aim.on && g_aim.el >= 0 && g_aim.el < 6 ? FlaskRadius(std::max(0, Kit::FlaskTier(g_aim.el))) : 0.0f; }
+	// (Dec 10, in game: the attack held reached the staff's cast but not always our button hook) the cast's own start and stop hold
+	// and let go of the Catalyst Wand's stream too
+	void CatalystCast(bool a_left, bool a_on)
+	{
+		if (!a_on) { g_gb.held = false; return; }
+		if (FlaskHeld(a_left) == 6) GauntletPress(a_left);
+	}
 	void DevGauntletHold(bool a_on, bool a_left) { if (a_on) GauntletPress(a_left); else g_gb.held = false; }
 	// ---- (Noah: "make the mutagen staff just like a quarter staff ... give it the quarterstaff animations. And make it cast a
 	// 2-second laser beam that pierces and is an element for each of the vials"; "holding block should fire the beam and heavy

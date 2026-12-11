@@ -136,18 +136,24 @@ def game():
     M.groups = [(m.capitalize(), m, np.vstack(e[2]) @ R.T, np.vstack(e[3]) @ R.T, np.vstack(e[4]), np.vstack(e[5])) for m, e in merged.items()]
     obj = WORK / 'catalystwand.obj'; M.write_obj(obj)
     bD, bN = tex['brass']; gD, gN, tD = tex['glass']; wD, wN = tex['wood']; rD, rN = tex['grip']
+    # (seen in game: the Gauntlet's glass, laid over a small ball, read milky white and hid the liquid's colour) a clearer glass of its
+    # own - a faint smudge, little cover - so the brew shows through
+    fn = tileable(512, 512, 0.6, 71)
+    gD = g.save(np.stack([210 + 20 * fn, 220 + 20 * fn, 228 + 20 * fn, 14 + 18 * fn], -1), 'catalystwand_glass_d.dds', True)
     nif = ms.MESHDIR / 'catalystwand.nif'
     static = WORK / 'catalystwand_static.nif'
     job = [f'in {obj}', f'out {static}', 'scale 1', 'ground 0', 'origin 1', 'offset 0 0 0',
            f'mat wood diffuse={wD} normal={wN} spec=0.12 gloss=8 alpha=0 doublesided=0',
            f'mat grip diffuse={rD} normal={rN} spec=0.1 gloss=8 alpha=0 doublesided=0',
            f'mat brass diffuse={bD} normal={bN} spec=0.3 gloss=14 alpha=0 doublesided=0',
-           f'mat flpliquid diffuse={LD} normal={FN} glow={LG} emit=1.0,0.45,0.1 emitmult=1.6 spec=0.1 gloss=8 alpha=0 doublesided=0',
+           f'mat flpliquid diffuse={LD} normal={FN} glow={LG} emit=1.0,0.45,0.1 emitmult=2.2 spec=0.1 gloss=8 alpha=0 doublesided=0',
            f'mat glass diffuse={gD} normal={gN} spec=0.8 gloss=60 alpha=blend doublesided=0']
     jf = WORK / 'wand.job'; jf.write_text('\n'.join(job) + '\n')
     r = subprocess.run([str(ms.TOOLS / 'modelconv'), str(jf)], capture_output=True, text=True)
     if r.returncode: print(r.stdout, r.stderr); raise SystemExit('modelconv failed')
     rename_root(static, 'CatalystWand')
+    # (in game the liquid went unfound: modelconv names its shapes "<group>:<n>") the liquid named exactly as the game looks for it
+    subprocess.run([tool('shapename'), str(static), str(static), 'Flpliquid', 'Flpliquid'], check=True)
     L = [f'base {static}', f'out {nif}'] + fx_lines()
     (WORK / 'fx.job').write_text('\n'.join(g.fx_fix(L)) + '\n')
     r = subprocess.run([str(ms.TOOLS / 'fxwrite'), str(WORK / 'fx.job')], capture_output=True, text=True)

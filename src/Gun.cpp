@@ -87,6 +87,10 @@ namespace coa
 						// (Noah, 2026-11-20: the Flask Lock Pistol's "light attack and heavy attack is normal" - its flasks come from blocking only)
 					} else if (t == "weaponleftswing") {
 						MeleeSwing(true);
+					} else if (t == "begincastright" || t == "begincastleft") {
+						Classes::CatalystCast(t == "begincastleft", true);   // (the Catalyst Wand: its stream while Skyrim's staff cast is held)
+					} else if (t == "caststop") {
+						Classes::CatalystCast(false, false);
 					} else if (t == "weapondraw") {
 						Picks::WeaponDrawn();
 					} else if (t == "weaponsheathe") {
