@@ -1910,7 +1910,9 @@ namespace coa
 		void PoseFlaskHand(RE::PlayerCharacter* a_player, float a_delta)
 		{
 			for (const bool L : { false, true }) {
-				const bool want = (Classes::FlaskInHand(L) || Tablet::ThrowInHand(L)) && !Movement::Gliding();   // (and the Tablet's throwables)
+				// (Noah, Dec 11, 12:01: "the hand grip on the wand looks wrong and my players hand is jittery when holding the wand") the
+				// Catalyst Wand (the flask slot's 6) is held in the staff's own grip: never the bottle's palm-up roll and finger curl
+				const bool want = ((Classes::FlaskInHand(L) && Classes::FlaskElementInHand(L) != 6) || Tablet::ThrowInHand(L)) && !Movement::Gliding();   // (and the Tablet's throwables)
 				float& w = g_holdW[L ? 1 : 0];
 				w = std::clamp(w + (want ? 1.0f : -1.0f) * a_delta * 5.0f, 0.0f, 1.0f);
 				if (w <= 0.001f) continue;

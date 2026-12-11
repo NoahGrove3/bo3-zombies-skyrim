@@ -54,7 +54,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_paintedIcons = nullptr;   // (Noah, Dec 6 pick: painted kit, Armory and Dragon Glider icons - tools/paintedicons.py, 8 x 1)
 		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
 		ID3D11ShaderResourceView* g_tallyTex = nullptr;   // (Noah, Nov 28: the tallies as carved runes) 4 groove strokes (tools/tallytex.py)
-		ID3D11ShaderResourceView* g_essence = nullptr;  // the Cursed Essence emblem: 8x6 flipbook (tools/essence.py)
+		ID3D11ShaderResourceView* g_essence = nullptr;  // the Cursed Essence emblem: 11x10 flipbook of his video (tools/essence_video.py)
 		ID3D11ShaderResourceView* g_moon = nullptr;     // the night box's blood moon: 8x6 flipbook (tools/bloodmoon.py)
 		ID3D11ShaderResourceView* g_fire = nullptr;     // the shrine orb's purple magic fire: 16x8 flipbook (tools/magicfire.py)
 		ID3D11ShaderResourceView* g_flame = nullptr;    // the aura round a spell emblem: 4x4 atlas of a looping white flame ring (tools/flameaura.py)
@@ -2125,16 +2125,17 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				{
 				if (!Hud::kTally) dl->AddRectFilledMultiColor({ 0, foot - 76 * k }, { w + 70 * k, foot }, IM_COL32(0, 0, 0, Hud::kEdgeHud ? 60 : 90), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, 0), IM_COL32(0, 0, 0, Hud::kEdgeHud ? 90 : 140));
 				// (Noah: their own essence, not septims - "Cursed Essence", animated) a soul burning in Alduin's curse,
-				// ringed by turning dragon-script (tools/essence.py: an 8x6 flipbook, 24 frames a second)
+				// ringed by turning dragon-script (Dec 11, 12:01: his own video, "make this the new cursed essence visual" - the dark-blue
+				// vortex in its ring of runes, tools/essence_video.py: an 11x10 flipbook, 109 frames at 24 a second, looping)
 				const float cr = 15 * k;
 				if (g_essence) {
-					const int   fr = static_cast<int>(now * 24.0f) % 48;
-					const float uu = (fr % 8) / 8.0f, vv = (fr / 8) / 6.0f;
+					const int   fr = static_cast<int>(now * 24.0f) % 109;
+					const float uu = (fr % 11) / 11.0f, vv = (fr / 11) / 10.0f;
 					const float hh = cr * (rising ? 2.45f : 2.2f);
 					dl->AddCircleFilled(coin, hh * 0.9f, IM_COL32(0, 0, 0, 110), 40);
-					dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_essence)), { coin.x - hh, coin.y - hh }, { coin.x + hh, coin.y + hh }, { uu, vv }, { uu + 0.125f, vv + 1.0f / 6.0f });
+					dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_essence)), { coin.x - hh, coin.y - hh }, { coin.x + hh, coin.y + hh }, { uu, vv }, { uu + 1.0f / 11.0f, vv + 1.0f / 10.0f });
 					if (rising) {
-						dl->AddCircleFilled(coin, hh * 1.05f, IM_COL32(150, 90, 255, 40), 40);
+						dl->AddCircleFilled(coin, hh * 1.05f, IM_COL32(70, 140, 255, 40), 40);
 					}
 				} else {  // (the texture missing: the old mote)
 					dl->AddCircleFilled(coin, cr * (rising ? 2.1f : 1.6f), IM_COL32(140, 90, 255, rising ? 70 : 36), 32);
