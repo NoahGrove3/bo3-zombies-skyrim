@@ -422,7 +422,7 @@ namespace coa::Classes
 	{
 		constexpr int kWonderSteps = 3, kWonderOpensAt = 6;  // (g_wStep: 0 shut, 1-3 its quest open, 4 won and taken up, 5 won - waiting on its pedestal)
 		constexpr int kWonderTaken = kWonderSteps + 1, kWonderWaiting = kWonderSteps + 2;
-		constexpr const char* kWonderName[4] = { "Soulcaller's Staff", "Wyrmspine Javelin", "Flask Lock Pistol", "Dragon Slayer" };  // (Noah: the Summoner's, Destruction's and the Alchemist's remade; 2026-11-21 Destruction's the Wyrmspine Javelin - "you can obtain the staff of Magnus in base Skyrim")
+		constexpr const char* kWonderName[4] = { "Soulcaller's Staff", "Wyrmspine Javelin", "Catalyst Wand", "Dragon Slayer" };  // (Noah: the Summoner's, Destruction's and the Alchemist's remade; 2026-11-21 Destruction's the Wyrmspine Javelin - "you can obtain the staff of Magnus in base Skyrim")
 		std::array<std::uint8_t, 4>  g_wStep{};    // per class: 0 not open, 1..3 the step under way, 4 earned
 		std::array<std::uint16_t, 4> g_wKills{};
 		std::array<std::uint32_t, 4> g_wTowns{};   // cities where a step was done (bits)
@@ -494,7 +494,7 @@ namespace coa::Classes
 			static constexpr const char* kText[4] = {   // (Noah, 2026-11-12: short and to the point)
 				"Hold to cast: each of the dead the beam kills gives a soul. Every 20 souls: a spectral sabre cat for 45 s (max 3).",
 				"Hold its beam on the dead: it drains them and feeds your magicka, and erupts where it ends.",
-				"Hold block: throws a flask every 0.5 s, cycling the six elements. Power attack: throws the next flask.",
+				"Hold attack: a stream of brew bolts - fire, frost, poison. The dead carrying two brews explode.",
 				"Light: a golden fireball, 2x damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m." };
 			std::string up(kWonderName[a_cls]);
 			for (auto& ch : up) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
