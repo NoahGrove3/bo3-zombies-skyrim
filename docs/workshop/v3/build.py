@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '5f02f63'          # (what's on his PC now)
-UPDATED = 'Dec 11, 2026, 12:20 am'
+BUILD = '51489e3'          # (what's on his PC now)
+UPDATED = 'Dec 11, 2026, 1:20 am'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -122,7 +122,7 @@ SUMM = class_section('summoner', 'Summoner', '#b284ff',
     old_moves('summoner'), [],
     weapon_card('wl_soulcaller', "Soulcaller's Staff", "The Summoner's wonder", 'Remade from your reference with sharp, high-detail textures.'))
 def dest_spell(id, name, how, what, numbers, legend):
-    return item(id, name, 'Spell - ' + how, 'doing', what, 'Built (a3887ad); filmed in your game when your PC is free, close and far, for your Keep / Redo.',
+    return item(id, name, 'Spell - ' + how, 'doing', what, 'Installed (51489e3); filmed in your game when your PC is free, close and far, for your Keep / Redo.',
                 tiers=look_tiers('The spell', ['A quarter harder', 'Half again as hard', 'Three-quarters harder + ' + legend]), numbers=numbers)
 
 
