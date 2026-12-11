@@ -254,8 +254,7 @@ void DestHeld(float a_delta)
 		const RE::NiPoint3 to = Gun::CrosshairPoint(2500.0f * reach);
 		// (Dec 11, filmed: the stream of small sun-puffs never showed as a beam) one unbroken shaft of sunlight laid from the hand to
 		// where you aim, its flare at both ends (the holy light beam, gauntlet_beam_holy)
-		RE::NiPoint3 beamTo;
-		Gun::StaffBeam(4, 0.9f * reach, from, beamTo);
+		Gun::BeamLay(4, 0.9f * reach, from, to);   // (to where the strike lands - in game the camera's own ray hit the ground a step ahead)
 		sunOn = true;
 		if ((sunHurt -= a_delta) <= 0) {
 			sunHurt = 0.1f;

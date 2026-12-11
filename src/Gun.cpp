@@ -2197,6 +2197,7 @@ namespace coa
 			if (a_width > 0.0f) Props::GBeamLay(a_el, a_from, a_to, a_width);
 			return true;
 		}
+		void BeamLay(int a_el, float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::GBeamLay(a_el, a_from, a_to, a_width); }   // (a beam laid between two points: the Sunbeam)
 		void GauntletBeamOff() { Props::GBeamOff(); }
 		void DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz)
 		{
