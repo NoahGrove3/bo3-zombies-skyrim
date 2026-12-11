@@ -441,6 +441,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   handle, sharper textures); the old Destruction spells already learned **Remove from Battle-mages** (src/DestSpells.inl DestRetire).
 - **The Spectral Javelin (Dec 11):** the remade javelin (its blade seated in the gold head, his picture's 4K textures) - his pick
   **Keep it**, "and change the name to spectral javelin" (the Wyrmspine Javelin renamed everywhere in the game and the workshop).
+- **The Spectral Javelin's head and butt (Dec 11, 11:11-11:18):** "make sure that the details and the design aren't smeared at all, and
+  they're mirrored on each side of the blade so it's symmetrical ... The handle itself looks good. Just change the bottom part and the top
+  part"; "Make sure the blade parts come to an edge, including the wings ... It needs to look sharp, like an actual blade." So: the head and
+  the butt spike straightened onto one axis and mirrored from the picture's clean gold side (tools/outlineweapon.py sym_rows), the white
+  glare painted back to gold, the wings retraced on the picture's own hooks, and the head and butt ground to a flat bevel meeting in one
+  keen edge (`edge`); the handle unchanged.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

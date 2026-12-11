@@ -59,23 +59,17 @@ W = {
     # traced outline, the shaft turned round with the picture's bands, wraps and runes laid round it, the butt spike flat
     'javelin': dict(length=112.0, foot=-51.3, tex_full=True, skulls=[], body=1.4, blade=0.8, metal=None, glass=None, black=True, rot=0,
                     src='build/javelin/up.png', src_crop=(0, 0), src_scale=2.0, relief=0.30, smooth=1.5, sdf_blur=1.5, geo_relief=0.0,
-                    grip=(436, 0, 1106), grip_x=(374, 422),
-                    polys=[[(399, 35), (413, 67), (426, 113), (436, 167), (442, 226), (447, 263), (440, 290), (459, 284), (465, 305), (467, 325),
-                            (465, 342), (460, 357), (450, 380), (443, 368), (436, 362), (440, 385), (438, 400), (433, 416), (424, 410),
-                            (415, 425), (410, 438), (388, 438), (380, 425), (371, 410), (357, 416), (352, 400), (350, 385), (354, 362),
-                            (347, 368), (339, 381), (330, 357), (324, 342), (320, 325), (323, 305), (331, 284), (350, 290), (342, 263),
-                            (349, 226), (359, 167), (372, 113), (386, 67)],
+                    grip=(436, 0, 1170), grip_x=(374, 422),
+                    polys=[[(394.5, 35), (381.9, 67), (368.6, 113), (356, 167), (347.9, 226), (342, 263), (337.5, 271), (344, 281), (350, 292), (351, 306), (343, 299), (337, 290), (330.5, 282.5), (325, 300), (320, 317), (318, 332), (320, 350), (326, 365), (334, 377), (338.75, 382.5), (342, 372), (349, 361), (358, 357), (364, 361), (365, 372), (361, 388), (350, 400), (348, 410), (353.75, 418.75), (358, 412), (363, 408), (369, 411), (371, 424), (376, 434), (386, 440), (403, 440), (413, 434), (418, 424), (420, 411), (426, 408), (431, 412), (435.25, 418.75), (441, 410), (439, 400), (428, 388), (424, 372), (425, 361), (431, 357), (440, 361), (447, 372), (450.25, 382.5), (455, 377), (463, 365), (469, 350), (471, 332), (469, 317), (464, 300), (458.5, 282.5), (452, 290), (446, 299), (438, 306), (439, 292), (445, 281), (451.5, 271), (447, 263), (441.1, 226), (433, 167), (420.4, 113), (407.1, 67)],
                            [(384, 430), (410, 430), (410, 470), (408, 470), (408, 600), (411, 600), (411, 615), (404, 615), (404, 905),
-                            (410, 905), (410, 925), (408, 925), (408, 1050), (410, 1050), (410, 1070), (403, 1070), (403, 1112),
-                            (387, 1112), (387, 1070), (382, 1070), (382, 1050), (384, 1050), (384, 925), (382, 925), (382, 905),
+                            (410, 905), (410, 925), (408, 925), (408, 1050), (410, 1050), (410, 1070), (404, 1070), (404, 1174),
+                            (385, 1174), (385, 1070), (382, 1070), (382, 1050), (384, 1050), (384, 925), (382, 925), (382, 905),
                             (386, 905), (386, 615), (381, 615), (381, 600), (384, 600), (384, 470), (384, 430)],
-                           [(395, 1100), (405, 1120), (412, 1138), (419, 1163), (425, 1201), (410, 1230), (394, 1262), (381, 1230),
-                            (367, 1201), (375, 1163), (383, 1138), (388, 1120)]],
-                    bladepoly=[(399, 35), (413, 67), (426, 113), (436, 167), (442, 226), (447, 263), (342, 263), (349, 226), (359, 167),
-                               (372, 113), (386, 67)], holes=[(430, 327, 10), (360, 327, 10)],
-                    trim_cyan=(436, [[(399, 35), (413, 67), (426, 113), (436, 167), (442, 226), (447, 263), (342, 263), (349, 226), (359, 167),
-                                      (372, 113), (386, 67)], [(395, 278), (412, 350), (395, 420), (378, 350)],
-                                     [(342, 258), (447, 258), (440, 302), (350, 302)]])),
+                           [(387, 1150), (386.5, 1162), (384, 1172), (380, 1182), (372, 1189), (368.5, 1193), (371, 1200), (375, 1212), (380, 1228), (386, 1243), (391, 1255), (394.5, 1264), (398, 1255), (403, 1243), (409, 1228), (414, 1212), (418, 1200), (420.5, 1193), (417, 1189), (409, 1182), (405, 1172), (402.5, 1162), (402, 1150)]],
+                    bladepoly=[(394.5, 35), (381.9, 67), (368.6, 113), (356, 167), (347.9, 226), (342, 263), (447, 263), (441.1, 226), (433, 167), (420.4, 113), (407.1, 67)], holes=[(429, 327, 10), (360, 327, 10)],
+                    edge=(0.55, 1.25, [(20, 440), (1170, 1275)]),
+                    sym=[(20, 440, [(35, 399.0), (167, 397.5), (263, 394.5), (440, 394.5)], 'left'), (1092, 1275, [(1092, 394.5), (1275, 394.5)], 'left')],
+                    trim_cyan=(436, [[(394.5, 35), (381.9, 67), (368.6, 113), (356, 167), (347.9, 226), (342, 263), (447, 263), (441.1, 226), (433, 167), (420.4, 113), (407.1, 67)], [(394.5, 278), (411.5, 350), (394.5, 420), (377.5, 350)], [(342, 258), (447, 258), (440, 302), (349, 302)]])),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
@@ -122,8 +116,43 @@ def clean_edge(mask, big, k=25, tip=(66, 93), zone=130, sig=9.0):
     return out
 
 
+def sym_rows(img, spec, s):
+    """(Noah, Dec 11: "make sure that the details and the design aren't smeared at all, and they're mirrored on each side of the blade so
+    it's symmetrical") rows ya..yb of a picture (quarter-grid units; s pixels to a unit) straightened onto one upright axis - the
+    picture's lean taken out, the axis through the (row, x) points given, ending upright - then its cleaner half mirrored onto the other"""
+    ya, yb, axis_, keep = spec
+    img = img.copy(); r0, r1 = int(round(ya * s)), int(round(yb * s)); ww = img.shape[1]
+    A_ = np.array(axis_, float); ax = np.interp(np.arange(r0, r1) / s, A_[:, 0], A_[:, 1]) * s; c = A_[-1, 1] * s
+    mx_, my_ = np.meshgrid(np.arange(ww, dtype=np.float32), np.arange(r0, r1, dtype=np.float32))
+    mx_ = mx_ + (ax - c)[:, None].astype(np.float32)
+    B = cv2.remap(img, mx_, my_, cv2.INTER_LANCZOS4 if img.ndim == 3 else cv2.INTER_LINEAR)
+    ci = int(round(c)); half = min(ci, ww - ci - 1)
+    if keep == 'right': B[:, ci - half:ci] = B[:, ci + 1:ci + half + 1][:, ::-1]
+    else: B[:, ci + 1:ci + half + 1] = B[:, ci - half:ci][:, ::-1]
+    img[r0:r1] = B
+    return img
+
+
 def build(key, picture, out):
     w = W[key]
+    if w.get('sym') and not w.get('_sym'):   # (the full picture made symmetric once; every later read of it takes this copy)
+        full_ = cv2.imread(str(ROOT / w['src'])).astype(np.float32)
+        for spec_ in w['sym']: full_ = sym_rows(full_, spec_, 4.0)
+        # (and the picture's white glare taken off: on the metal it turns back to the gold under it; inside the glowing stones and runes
+        # it turns to their own cyan, so no white seam is left down their middles)
+        bgr = full_; r_, g_, b_ = bgr[..., 2], bgr[..., 1], bgr[..., 0]
+        cy = ((np.minimum(g_, b_) - r_) > 50) & (bgr.max(-1) > 110)
+        cy[:, :int((394.5 - 17) * 4)] = False; cy[:, int((394.5 + 17) * 4):] = False   # (only the stones and the centre channel: never the sky)
+        cyd = cv2.dilate(cy.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))) > 0
+        wht = np.clip((bgr.min(-1) - 165) / 45.0, 0, 1) * np.clip(1 - (bgr.max(-1) - bgr.min(-1) - 40) / 40.0, 0, 1)
+        rows = np.zeros(wht.shape, bool)
+        for spec_ in w['sym']: rows[int(spec_[0] * 4):int(spec_[1] * 4)] = True
+        v = bgr.max(-1, keepdims=True)
+        gold = v * np.array([0.42, 0.76, 0.98], np.float32); ice = v * np.array([1.0, 0.93, 0.55], np.float32)
+        tgt = np.where(cyd[..., None], ice, gold); a_ = (wht * rows)[..., None]
+        full_ = bgr * (1 - a_) + tgt * a_
+        symp = (ROOT / w['src']).with_name('up_sym.png'); cv2.imwrite(str(symp), np.clip(full_, 0, 255).astype(np.uint8))
+        w['src'] = str(symp.relative_to(ROOT)); w['_sym'] = True
     if w.get('src'):   # (the picture at 2x its own pixels, from its 4x upscale; turned so the handle hangs down)
         src = cv2.imread(str(ROOT / w['src']))[..., ::-1]
         big = cv2.resize(src, None, fx=w['src_scale'] / 4, fy=w['src_scale'] / 4, interpolation=cv2.INTER_AREA)
@@ -182,6 +211,8 @@ def build(key, picture, out):
     else: mask = (cv2.GaussianBlur(big.min(2), (0, 0), 1.2) < 205).astype(np.uint8)
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
+    if w.get('sym'):
+        n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
     if w.get('smooth'):   # (Noah, Dec 9: "it looks too rough. I need it to look smoother") the outline itself smoothed: no teeth or spikes
         mask = (cv2.GaussianBlur(mask.astype(np.float32), (0, 0), w['smooth']) > 0.5).astype(np.uint8)
         n, lab, st, _ = cv2.connectedComponentsWithStats(mask); mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
@@ -224,6 +255,16 @@ def build(key, picture, out):
     relief = np.clip(hp, -1, 1) * w.get('relief', 0.20) * np.clip((d - 0.25) / 0.8, 0, 1) * (1 - 0.75 * wb)
     geo = w.get('geo_relief', 1.0)    # (his pick "Smooth shape, detail in texture": the designs in the normal map only, the shape smooth)
     Z = zc * (1 - wb) + zb * wb + relief * geo
+    we = None
+    if w.get('edge'):   # (Noah, Dec 11: "Make sure the blade parts come to an edge, including the wings on the javelin blade, so it doesn't look
+        # dull or smooth. It needs to look sharp, like an actual blade") in these rows each face is a flat bevel rising straight from
+        # the outline (both faces meeting there in one keen edge), up to a flat top: a ground edge, never a rounded one
+        sl_, cap_, bands_ = w['edge']
+        we = np.zeros(mask.shape, np.float32)
+        for ya_, yb_ in bands_: we[int(ya_ * 2):int(yb_ * 2)] = 1
+        we = cv2.GaussianBlur(we, (0, 0), 6)
+        ze = np.minimum(d * sl_, cap_)
+        Z = Z * (1 - we) + (ze + relief * geo) * we
     if w.get('domes'):   # (the skulls raised: a dome under each, in the picture's own skull)
         H_, W_ = mask.shape
         gy_, gx_ = np.mgrid[0:H_, 0:W_].astype(np.float32)
@@ -271,7 +312,12 @@ def build(key, picture, out):
     wbl = rm1(wb, fx, fy)
     arc_body = np.where(dU < Rc, Rc * np.arccos(np.clip(1 - dU / Rc, -1, 1)), dU + (np.pi / 2 - 1) * Rc * np.exp(-(dU - Rc) / (1.5 * Rc)))
     arc_blade = np.hypot(dU, w['blade'] * (1 - np.exp(-dU / 1.1)))
-    extra = ((arc_body * (1 - wbl) + arc_blade * wbl) - dU) / k                 # (worked pixels further in)
+    arc_ = arc_body * (1 - wbl) + arc_blade * wbl
+    if we is not None:   # (the bevel's own slope: the picture laid along it unstretched)
+        sl_, cap_, _ = w['edge']; hy_ = np.hypot(1.0, sl_); dcap = cap_ / sl_
+        arc_edge = np.where(dU < dcap, dU * hy_, dcap * hy_ + (dU - dcap))
+        wev = rm1(we, fx, fy); arc_ = arc_ * (1 - wev) + arc_edge * wev
+    extra = (arc_ - dU) / k                 # (worked pixels further in)
     gxv = rm1(gxx.astype(np.float32), fx, fy); gyv = rm1(gyy.astype(np.float32), fx, fy)
     gl = np.maximum(np.hypot(gxv, gyv), 1e-3)
     tx = fx + gxv / gl * extra; ty = fy + gyv / gl * extra
