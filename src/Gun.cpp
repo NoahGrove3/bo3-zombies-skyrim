@@ -3838,18 +3838,11 @@ namespace coa
 					if (d > stopAt && !c.noPull && onFeet && !(c.still && (g_riftTest & 1))) {   // (dragged in, harder the nearer)
 						const RE::NiPoint3 np = pos + to * (std::min(d - stopAt + 10.0f, 560.0f * (1.0f + 1.5f * (1.0f - d / pull)) * a_delta) / d);
 						// (a roaming one never drags them through a wall, so none ends up stuck inside a building)
-						// (Dec 10: a third crash, the rift drawing one zombie in - Havok's own thread, moments after) a rift never
-						// moves them by hand: it pushes on their footing (the capsule's velocity), so the physics carries them and walls
-						// stop them as they stop anyone walking
+						// (Dec 10: pushing on their footing alone was undone by their own walking - none came in. Moved by hand again,
+						// never through a wall; the crash that came with it was a zombie dying in the grip, so the rift lets go of each
+						// with a third of its life left - above)
 						if (c.still) {
-							if (auto* cc = a->GetCharController()) {
-								const float ws = RE::bhkWorld::GetWorldScale();
-								const float sp = std::min((d - stopAt) / std::max(a_delta, 1e-3f), 560.0f * (1.0f + 1.5f * (1.0f - d / pull)));
-								RE::hkVector4 v;
-								cc->GetLinearVelocityImpl(v);
-								const RE::NiPoint3 u = to * (1.0f / d);
-								cc->SetLinearVelocityImpl(RE::hkVector4(u.x * sp * ws, u.y * sp * ws, v.quad.m128_f32[2], 0.0f));
-							}
+							if (PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 						} else if (c.roam <= 0.0f || PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 					}
 					if (c.push) {   // (a tornado turned outward: each that comes near thrown off it - again if it comes back after a second)
