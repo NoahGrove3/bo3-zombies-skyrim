@@ -722,18 +722,18 @@ KV = 'kv\\crystalsword\\'
 SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so they are short and to the point"; each tier's line added by src/Classes.cpp TickItemCard)
     'radiant': "The Summoner's quarterstaff of dark void-light.",
     'carian': "The Battle-mage's wand. Hold to cast a bolt every 0.5 s, cycling fire, lightning and ice.",
-    'alch': "The Alchemist's sickle, its green-glass edge dripping acid. Your other hand stays free for flasks.",
+    'alch': "The Alchemist's sickle, its green-glass edge dripping acid. Swung in either hand; the other stays free for a spell.",
     'ss_none': "The Spellsword's blade. It takes the element of the spell in your other hand.",
     'slayer': "The Spellsword's wonder, a two-handed dragonbone sword. Light: a golden fireball, double damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m. Swings 50% faster.",
 }
 TIER_TEXT = {   # (the look's enchantment on the item card: what this tier adds)
     'radiant': ("Light attacks throw void-light bolts.", "Heavy attacks call a pillar of the Void on your target.", "Heavy attacks call a great pillar of the Void."),
     'carian': ("Bolts every 0.5 s.", "Every 2nd bolt is a great bolt that pierces.", "Every 2nd bolt is a great bolt with a volley either side."),
-    'alch': ("Light attacks fire burning shadowflame bolts.", "Heavy attacks raise a purple fire tornado.", "Heavy attacks raise a great purple fire tornado."),
+    'alch': ("Hooking Slash: each light blow that lands coats the dead in acid (5 s burn).", "Acid Ball: a light swing throws a glob of acid that bursts 5 m round (every 2 s).", "Acid Shockwave: a heavy blow sends a ring of acid 5 m round you (every 5 s)."),
     'ss': ("Light attacks fire bolts of that element.", "Heavy attacks raise a tornado that casts your spell on all it hits.", "Heavy attacks raise a great tornado."),
     'slayer': ("Light: golden fireballs. Heavy: a rain of golden fireballs.",) * 3,
 }
-TIER_NAME = {'radiant': 'Void Light', 'carian': 'Carian Sorcery', 'alch': 'Shadowflame', 'ss': 'Spellbound', 'slayer': 'Golden Dragonfire'}
+TIER_NAME = {'radiant': 'Void Light', 'carian': 'Carian Sorcery', 'alch': 'Acid', 'ss': 'Spellbound', 'slayer': 'Golden Dragonfire'}
 # (Noah: "use the swords from Light Greatswords"; "make them required") the swords are Light Greatswords' own models, read from
 # that mod (a requirement): the class swords drawn at 85% by src/Classes.cpp (one-handed), the Bane and the Slayer as they are
 LGS = {'radiant': 'silver', 'carian': 'stahlrim', 'shadowflame': 'daedric', 'spellbound': 'nordic', 'bane': 'dragonbone', 'slayer': 'akaviri'}

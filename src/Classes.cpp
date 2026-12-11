@@ -718,7 +718,7 @@ namespace coa::Classes
 			if (woke) {
 				Forms::Play(gen::Sound::quest_start);
 				Hud::Lore("THE FOUR SECRETS",
-					"Six cities are free, and the four wonders stir somewhere beneath the Echo Altars - the Soulcaller's Staff, the Wyrmspine Javelin, the Flask Lock Pistol and the Dragon Slayer. Any of you may win any of them. Nobody will tell you how. Stand at a freed altar and listen to its whispers.", 12.0f);
+					"Six cities are free, and the four wonders stir somewhere beneath the Echo Altars - the Soulcaller's Staff, the Wyrmspine Javelin, the Catalyst Wand and the Dragon Slayer. Any of you may win any of them. Nobody will tell you how. Stand at a freed altar and listen to its whispers.", 12.0f);
 			}
 		}
 		// (Noah's plan, the Spellsword's resonance) its touch spells climb on melee kills only - a power attack counts twice
@@ -4302,7 +4302,7 @@ namespace coa::Classes
 			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
 				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
-			{ "Herbalist's Sickle", "The Alchemist's sickle, its green-glass edge dripping acid. Your other hand stays free for flasks.",
+			{ "Herbalist's Sickle", "The Alchemist's sickle, its green-glass edge dripping acid. Swung in either hand; the other stays free for a spell.",
 				{ "Tier I - Hooking Slash: each light blow that lands coats the dead in acid - a strong burn for 5 s, renewed by every hit.",
 				  "Tier II - Acid Ball: a light swing throws a glob of acid where you look; it bursts on what it strikes, a quarter of a zombie's health and the acid's burn to all within 5 m (every 2 s).",
 				  "Legendary - Acid Shockwave: a heavy blow sends a ring of acid out 5 m round you - half a zombie's health and the burn to each (every 5 s)." } },
@@ -4949,7 +4949,7 @@ namespace coa::Classes
 		}
 		float& cool = el == 6 ? g_philCool : g_flaskCool;
 		if (cool > 0) {
-			if (el == 6) Hud::Hint(fmt::format("The Flask Lock Pistol is recharging ({:.0f} s)", std::ceil(cool)), 1.5f);
+			if (el == 6) Hud::Hint(fmt::format("The Catalyst Wand is recharging ({:.0f} s)", std::ceil(cool)), 1.5f);
 			return;
 		}
 		cool = el == 6 ? 30.0f :   /* (Noah: the Mutagen Gauntlet "once every 30s") */ 0.9f * (Kit::ArmourTier(coffer::kAlchemist) >= 1 ? 0.85f : 1.0f) * Perks::FlaskCostMult();
