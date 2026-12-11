@@ -7016,6 +7016,11 @@
  ],
  "builds": [
   {
+   "sha": "dd633c1",
+   "when": "2026-12-11 13:25",
+   "what": "From the in-game test: one Void Rift at a time (two rifts dragged a zombie two ways and crashed Havok); Sunbeam now one unbroken beam of light to where it strikes, its scorch small embers instead of a flat white ring; Ice Lance and Arcane Missiles drawn larger. Installed; the hold and throw casting animations confirmed in game."
+  },
+  {
    "sha": "68151c5",
    "when": "2026-12-11 12:45",
    "what": "Inventory icons of our own (javelin, wand, sickle, scythe, quarterstaff, claws, pike, halberd, rapier, maul) for every modded weapon (Inventory Injector restored); the javelin's gold sheet removed and a faint spectral sheen and ghost-mist on its head and butt; spells thrown and held from the casting hand (the throw and hold animations); the wand in the staff grip (no jitter); the Cursed Essence emblem from his video. Installed."
