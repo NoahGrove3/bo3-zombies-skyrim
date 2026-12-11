@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '43e0741'          # (what's on his PC now)
-UPDATED = 'Dec 11, 2026, 10:50 am'
+BUILD = '7bc3dbb'          # (what's on his PC now)
+UPDATED = 'Dec 11, 2026, 11:45 am'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -145,7 +145,7 @@ DEST = class_section('destruction', 'Battle-mage', '#ff8a46',
          item('ds_rules', 'How the six cast', 'All six', 'doing',
               "Skyrim's own casting and spell hands; magicka; any spell in either hand, or one in each; the same spell in both hands cast together lands 80% harder and reaches a quarter farther. The old Destruction ladders are no longer offered.",
               'Built (a3887ad).')],
-    weapon_card('wl_javelin', 'Spectral Javelin', "The Battle-mage's wonder", 'Kept (Dec 11) and renamed from the Wyrmspine Javelin: remade on your picture, the blade seated in the gold head, 4K textures. The model is installed; the new name arrives with the next install.'), now=True)
+    weapon_card('wl_javelin', 'Spectral Javelin', "The Battle-mage's wonder", 'Kept and renamed (Dec 11). Head and butt spike mirrored so both sides match, the wings retraced on your picture, gold instead of glare, and every blade edge (wings too) bevelled sharp. Installed - test it in game.'), now=True)
 SPELL = class_section('spellsword', 'Spellsword', '#78b6ff',
     weapon_card('wl_spellsword', 'Spellbound Longsword', 'Class weapon', 'Remade from the green sword reference, a seamless hilt.'),
     old_moves('spellsword'), [],

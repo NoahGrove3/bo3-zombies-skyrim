@@ -4384,6 +4384,14 @@
   {
    "when": "2026-12-11",
    "sys": "destruction",
+   "q": "The javelin's head and butt",
+   "pick": "Symmetric, unsmeared, like the reference; sharp blade edges incl. the wings; handle unchanged",
+   "where": "chat",
+   "done": "Built in 7bc3dbb (installed)."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
    "q": "The remade javelin (Battle-mage's wonder)",
    "pick": "Keep it, and rename it the Spectral Javelin",
    "where": "chat",
@@ -6967,6 +6975,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "7bc3dbb",
+   "when": "2026-12-11 11:40",
+   "what": "Spectral Javelin: head and butt spike mirrored symmetric from the picture's clean gold side, the wings retraced on the picture's hooks, the white glare back to gold, and the head and butt bevelled to a keen edge. Installed with ce5d2da (the new name)."
+  },
   {
    "sha": "ce5d2da",
    "when": "2026-12-11 10:50",
