@@ -3741,6 +3741,19 @@ namespace coa
 		}
 		// (Noah, Dec 10: "Make sure the tornado can't go through objects so sucked in zombies don't get stuck in a building") nothing solid
 		// between two points at waist height: walls, rocks, buildings stop it; the dead themselves don't
+		// (Dec 10: the rift's drag crashed Havok again with no one dying in its grip - a zombie moved by hand into a body lying in its
+		// ragdoll, the old "pulled close together" crash) a dead body within this reach of where one would be set down
+		bool NearBody(const RE::NiPoint3& a_at, float a_r)
+		{
+			auto* pl = RE::ProcessLists::GetSingleton();
+			if (!pl) return false;
+			for (auto& h : pl->highActorHandles) {
+				auto a = h.get();
+				if (a && (a->IsDead() || a->IsInRagdollState()) && a->GetPosition().GetDistance(a_at) < a_r) return true;
+			}
+			return false;
+		}
+
 		bool PathClear(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to)
 		{
 			auto* player = RE::PlayerCharacter::GetSingleton();
@@ -3842,7 +3855,7 @@ namespace coa
 						// never through a wall; the crash that came with it was a zombie dying in the grip, so the rift lets go of each
 						// with a third of its life left - above)
 						if (c.still) {
-							if (PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
+							if (!NearBody(np, 120.0f) && PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 						} else if (c.roam <= 0.0f || PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 					}
 					if (c.push) {   // (a tornado turned outward: each that comes near thrown off it - again if it comes back after a second)

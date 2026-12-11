@@ -18,7 +18,7 @@ MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
 TEX = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'reaperrift'
 FIRE, GLINT = 'Effects\\fxfirescrolltilegrey.dds', 'Effects\\fxglowysparksmoving.dds'
-VIOLET, HOT, SHADE, MOTE = '0.62,0.22,1.0', '0.85,0.55,1.0', '0.10,0.02,0.18', '0.75,0.30,1.0'
+VIOLET, HOT, SHADE, MOTE = '0.62,0.22,1.0', '0.85,0.55,1.0', '0.22,0.06,0.36', '0.80,0.35,1.0'
 SWIRL, SPARKS = 'Effects\\swirltile.dds', 'Effects\\fxsparkfieldparticles.dds'
 HALF_H, HALF_W, MID = 150.0, 34.0, 170.0     # (about 4.3 m tall, 1 m across at its widest, its middle 2.4 m up)
 
@@ -106,7 +106,7 @@ def build():
         for i in range(nu + 1):
             th = 2 * math.pi * i / nu
             r = R0 + (R1 - R0) * s_ ** 1.4
-            al = (1 - s_) ** 1.6 * min(1.0, s_ / 0.08) * 0.7
+            al = (1 - s_) ** 1.2 * min(1.0, s_ / 0.08)   # (seen in game at 0.7 it hardly showed)
             L.append(V(r * math.cos(th), r * math.sin(th) * 0.85, 0, f'{i / nu * 3:.3f}', f'{s_ * 2.2 + 0.6 * i / nu:.3f}', 1, 1, 1, f'{al:.3f}'))
     for j in range(nv):
         for i in range(nu):
@@ -116,7 +116,7 @@ def build():
         th0 = rnd.uniform(0, 2 * math.pi)
         r0 = rnd.uniform(250.0, 680.0)
         curl = rnd.uniform(1.2, 2.4)                             # (all turning the same way, as round a hole)
-        wid = rnd.uniform(2.5, 5.0)
+        wid = rnd.uniform(7.0, 12.0)   # (seen in game thinner lanes vanished; the spark field is sparse points, so wide lanes still read as single sparks)
         head(L, f'motes{n}', SPARKS, MOTE, rnd.uniform(3.0, 4.2), extra=f' uscroll={rnd.uniform(-2.6, -1.2):.2f}')
         segs = 30
         for i in range(segs + 1):
