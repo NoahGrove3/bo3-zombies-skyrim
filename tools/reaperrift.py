@@ -18,7 +18,7 @@ MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
 TEX = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'reaperrift'
 FIRE, GLINT = 'Effects\\fxfirescrolltilegrey.dds', 'Effects\\fxglowysparksmoving.dds'
-VIOLET, HOT = '0.62,0.22,1.0', '0.85,0.55,1.0'
+VIOLET, HOT, SHADE = '0.62,0.22,1.0', '0.85,0.55,1.0', '0.18,0.04,0.30'
 HALF_H, HALF_W, MID = 150.0, 34.0, 170.0     # (about 4.3 m tall, 1 m across at its widest, its middle 2.4 m up)
 
 
@@ -90,30 +90,39 @@ def build():
     # streams drawn in: fine glints carried along curving paths from up to ~7 m out into the tear, each its own angle, length and
     # curl (seen in game, one even ring of embers read as a dashed outline - these are scattered, never a ring), scrolling inward,
     # fading in far out and out as they reach the void
+    # (seen in game, 20:25: bright glints alone vanished against the daylit meadow) each stream is a dark violet wisp of shadow
+    # (Skyrim's scrolling fire laid over what's behind it, so it shows by day) with fine bright embers riding it inward
     import random
     rnd = random.Random(11)
-    for n in range(26):
-        th0 = rnd.uniform(0, 2 * math.pi)
-        r0 = rnd.uniform(300.0, 640.0)
-        curl = rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.4)
-        wid = rnd.uniform(5.0, 11.0)
-        head(L, f'stream{n}', GLINT, HOT if n % 3 else VIOLET, rnd.uniform(1.4, 2.2),
-             extra=f' flip=4x4 fps={rnd.randint(14, 22)} uscroll={rnd.uniform(-2.2, -1.4):.2f}')
-        segs = 28
-        for i in range(segs + 1):
-            s_ = i / segs                                        # (0 far out .. 1 at the tear)
-            r = r0 * (1 - s_) ** 1.3 + HALF_W * 0.6 * s_
-            th = th0 + curl * s_ ** 1.5
-            cx, cy = r * math.cos(th), r * math.sin(th) * 0.8
-            tx, ty = -math.sin(th), math.cos(th) * 0.8             # (across the stream)
-            nrm = math.hypot(tx, ty) or 1.0
-            w = wid * (0.4 + 0.6 * (1 - s_))
-            al = min(1.0, s_ / 0.2) * min(1.0, (1 - s_) / 0.15) * 0.85
+
+    def ribbon(name, tex, col, scale, blend, extra, path, wid, alpha):
+        head(L, name, tex, col, scale, blend=blend, extra=extra)
+        segs = len(path) - 1
+        for i, (s_, cx, cy, tx, ty) in enumerate(path):
+            w = wid * (0.35 + 0.65 * (1 - s_))
+            al = min(1.0, s_ / 0.2) * min(1.0, (1 - s_) / 0.15) * alpha
             for j, side in enumerate((-1, 1)):
-                L.append(V(cx + side * w * tx / nrm, cy + side * w * ty / nrm, 0, f'{s_ * 4:.3f}', f'{j:.1f}', 1, 1, 1, f'{al:.3f}'))
+                L.append(V(cx + side * w * tx, cy + side * w * ty, 0, f'{s_ * 4:.3f}', f'{j:.1f}', 1, 1, 1, f'{al:.3f}'))
         for i in range(segs):
             a0 = 2 * i
-            L += [f't {a0} {a0 + 2} {a0 + 1}', f't {a0 + 1} {a0 + 2} {a0 + 3}']
+            L.extend([f't {a0} {a0 + 2} {a0 + 1}', f't {a0 + 1} {a0 + 2} {a0 + 3}'])
+
+    for n in range(18):
+        th0 = rnd.uniform(0, 2 * math.pi)
+        r0 = rnd.uniform(320.0, 650.0)
+        curl = rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.4)
+        path = []
+        for i in range(29):
+            s_ = i / 28                                          # (0 far out .. 1 at the tear)
+            r = r0 * (1 - s_) ** 1.3 + HALF_W * 0.6 * s_
+            th = th0 + curl * s_ ** 1.5
+            tx, ty = -math.sin(th), math.cos(th) * 0.8
+            nrm = math.hypot(tx, ty) or 1.0
+            path.append((s_, r * math.cos(th), r * math.sin(th) * 0.8, tx / nrm, ty / nrm))
+        sp = rnd.uniform(-2.2, -1.4)
+        ribbon(f'wisp{n}', FIRE, SHADE, 1.0, 'alpha', f' uscroll={sp:.2f}', path, rnd.uniform(16.0, 26.0), 0.8)
+        ribbon(f'emb{n}', GLINT, HOT, rnd.uniform(2.6, 3.4), 'add', f' flip=4x4 fps={rnd.randint(14, 22)} uscroll={sp:.2f}', path,
+               rnd.uniform(9.0, 15.0), 1.0)
     WORK.mkdir(parents=True, exist_ok=True)
     jf = WORK / 'reaper_rift.job'; jf.write_text('\n'.join(L) + '\n')
     r = subprocess.run(['/home/claude/tools/fxwrite', str(jf)], capture_output=True, text=True)
