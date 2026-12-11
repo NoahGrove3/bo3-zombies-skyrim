@@ -429,7 +429,7 @@ namespace coa
 	namespace Classes
 	{
 		int HandLookKey();     // (Noah, 2026-11-24) the look the class weapon in your right hand wears, or -1 (src/WeaponFx.cpp)
-		int JavelinLook(const RE::TESForm* a_w, bool a_left);   // the Wyrmspine Javelin's look by its other hand's element (0 fire 1 frost 2 shock), or -1 if not it
+		int JavelinLook(const RE::TESForm* a_w, bool a_left);   // the Spectral Javelin's look by its other hand's element (0 fire 1 frost 2 shock), or -1 if not it
 		bool HeldCard(std::string& a_title, std::string& a_text);   // the weapon in hand's card (its name, what it does at its tier)
 		void TickItemCard();   // (Noah: the swords' item cards "way too long" - each tier's card tells only what it is and what that tier does; the charge bar hidden)
 		int              Get();            // -1 none chosen yet
@@ -481,7 +481,7 @@ namespace coa
 		bool               ArcaneBladeHit(RE::Actor* a_target, RE::SpellItem* a_spell);   // the Spellsword's arcane rung on a blade hit (false: not one)
 		bool               Gilded(RE::Actor* a_a);    // turned to gold by the Philosopher's Flask (held fast, every blow twice as hard)
 		bool               FlaskInHand(bool a_left);  // a flask held, drawn, in that hand
-		bool               JavelinInHand(bool a_left);  // the Wyrmspine Javelin drawn in that hand
+		bool               JavelinInHand(bool a_left);  // the Spectral Javelin drawn in that hand
 		void               JavelinButton(bool a_left, bool a_down);  // its attack pressed (charge) / let go (throw)
 		bool               JavelinEats(bool a_left, const RE::ButtonEvent* a_b);  // its attack held past a jab: the charge starts, the button kept from Skyrim
 		void               JavelinLook();
@@ -1590,7 +1590,7 @@ namespace coa
 		void  WeaponSheathed();                                      // its picked sheathe sound
 		void  SpellSound(RE::FormID a_spell, bool a_land, const RE::NiPoint3* a_at);   // (his Sounds tab) one of the altar's spells: its ladder's cast or landing
 		void  WeaponSwing(bool a_power);                             // its picked swing or heavy sound
-		void  WeaponHit(const RE::NiPoint3& a_at);                   // its picked hit sound                                         // the weapon in hand's picked draw sound (the Wyrmspine Javelin's fire)
+		void  WeaponHit(const RE::NiPoint3& a_at);                   // its picked hit sound                                         // the weapon in hand's picked draw sound (the Spectral Javelin's fire)
 		void  FireAsh(RE::Actor* a_dying);                           // (Noah's death pick) a kill by fire: burned to a pile of ash
 		void  SoulTorn(RE::Actor* a_dying);                          // (Noah's death pick) a kill by shadow, spirit or arcane: its soul rises out of it
 		bool  HasTrial(std::string_view a_event);                    // a trial moment he gave a sound of its own

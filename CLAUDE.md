@@ -439,6 +439,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   is" (Base the Glintstone Bolt, Tier I the Frost Lance, Tier II the Comet, Legendary Azur's Comet - a held cast every 0.5 s).
 - **The Battle-mage's wonder and the old spells (Dec 11):** the Wyrmspine Javelin **Keep it, remake the model** (the blade seated into the
   handle, sharper textures); the old Destruction spells already learned **Remove from Battle-mages** (src/DestSpells.inl DestRetire).
+- **The Spectral Javelin (Dec 11):** the remade javelin (its blade seated in the gold head, his picture's 4K textures) - his pick
+  **Keep it**, "and change the name to spectral javelin" (the Wyrmspine Javelin renamed everywhere in the game and the workshop).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

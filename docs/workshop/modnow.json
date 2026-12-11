@@ -46,7 +46,7 @@
    "The four classes",
    [
     "<b>Summoner</b>: the Void Staff (being remade from your reference), conjurations of our own; wonder: the Soulcaller's Staff; Necromancer robes.",
-    "<b>Battle-mage (Destruction)</b>: the Carian Wand (our own Daedric wand at every tier, built from Skyrim's Daedric Greatsword), Destruction spells; wonder: the Wyrmspine Javelin (tap jabs, hold throws); Arch-Mage's robes.",
+    "<b>Battle-mage (Destruction)</b>: the Carian Wand (our own Daedric wand at every tier, built from Skyrim's Daedric Greatsword), Destruction spells; wonder: the Spectral Javelin (tap jabs, hold throws); Arch-Mage's robes.",
     "<b>Alchemist</b>: the <b>Herbalist's Sickle</b> (Dec 7: one-handed, made from your picture - skull head, green-glass edge that glows; mace swings; in either hand; Hooking Slash, Acid Ball, Acid Shockwave), six ingredient spells (Nightshade Spray, Fire Salts, Frost Salts, Void Salts, Deathbell Cloud, Vampire Dust); wonder: the <b>Catalyst Wand</b> (a stream of fire, frost and poison bolts; the dead carrying two brews explode); the Alchemist Set.",
     "<b>Spellsword</b>: the Spellbound Rapier (our own Daedric rapier at every tier, built from Skyrim's Daedric Greatsword; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
     "Every item climbs <b>Base, Tier I, Tier II, Legendary</b> (Dec 7: the Ascends are removed - no Ascend upgrade, no Ascend bonuses; an old save's Ascended items count as Legendary). Class sets: hoods only, a class-colour aura that grows; Legendary sets breathe and trail wisps.",
@@ -109,7 +109,7 @@
   [
    "Wonders, secrets and the last weapon",
    [
-    "Wonders: <b>Soulcaller's Staff</b> (white soul-gem glow on its glass head), <b>Wyrmspine Javelin</b> (throw only; it leaves your hand until it returns, flies bare, bursts in its element, Dragonfire look on its head; a solid model, the bones overlapping), <b>Flask Lock Pistol</b> (being remade from your reference: flask in, beam out, the bottle holding every flask's colour), <b>Dragon Slayer</b>.",
+    "Wonders: <b>Soulcaller's Staff</b> (white soul-gem glow on its glass head), <b>Spectral Javelin</b> (throw only; it leaves your hand until it returns, flies bare, bursts in its element, Dragonfire look on its head; a solid model, the bones overlapping), <b>Flask Lock Pistol</b> (being remade from your reference: flask in, beam out, the bottle holding every flask's colour), <b>Dragon Slayer</b>.",
     "Hidden quests: <b>wyrm, sixfires, vortex, slayer</b>.",
     "<b>Alduin's Bane</b>, from the Hall of the Awakened (Nov 27, as the Wonders page plays it): Ash of Helgen on each light hit - the fire pulled into the one struck until it pops, embers on the ground, the fire spreading to those beside it; on a heavy, a pillar of white wind 3 m ahead that hurls the dead near it away while the rest stagger."
    ]

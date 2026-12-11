@@ -281,7 +281,7 @@ namespace coa::Picks
 		{ "Bonereaper", "w:bonereaper" },
 		{ "Wyrmtooth Scythe", "w:wyrmtooth" },
 		{ "Bloodmoon Scythe", "w:bloodmoon" },
-		{ "Wyrmspine Javelin", "w:javelin" },
+		{ "Spectral Javelin", "w:javelin" },
 		{ "Soulcaller's Staff", "w:soulcaller" },
 		{ "Flask Lock Pistol", "w:mutagen" },
 		{ "Dragon Slayer", "w:slayer" },

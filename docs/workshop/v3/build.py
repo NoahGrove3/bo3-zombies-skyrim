@@ -145,7 +145,7 @@ DEST = class_section('destruction', 'Battle-mage', '#ff8a46',
          item('ds_rules', 'How the six cast', 'All six', 'doing',
               "Skyrim's own casting and spell hands; magicka; any spell in either hand, or one in each; the same spell in both hands cast together lands 80% harder and reaches a quarter farther. The old Destruction ladders are no longer offered.",
               'Built (a3887ad).')],
-    weapon_card('wl_javelin', 'Wyrmspine Javelin', "The Battle-mage's wonder", 'Remade: the blade seated into the handle, high-detail textures.'), now=True)
+    weapon_card('wl_javelin', 'Spectral Javelin', "The Battle-mage's wonder", 'Remade: the blade seated into the handle, high-detail textures.'), now=True)
 SPELL = class_section('spellsword', 'Spellsword', '#78b6ff',
     weapon_card('wl_spellsword', 'Spellbound Longsword', 'Class weapon', 'Remade from the green sword reference, a seamless hilt.'),
     old_moves('spellsword'), [],
@@ -197,7 +197,7 @@ PHASES = [
 
 NOW = dict(
     doing="The Battle-mage (your picks, 00:19-00:40): its six spells built - Fireball, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam, Void Rift. Your PC in the background only (your movie).",
-    next=['When your PC is free: the Alchemist\'s final tests (the shorter Catalyst Wand, its reaction) and the six new spells filmed close and far.', 'Then the Battle-mage\'s wonder, the Wyrmspine Javelin; then the Summoner.', 'Still open: the mouse feeling too fast.'],
+    next=['When your PC is free: the Alchemist\'s final tests (the shorter Catalyst Wand, its reaction) and the six new spells filmed close and far.', 'Then the Battle-mage\'s wonder, the Spectral Javelin; then the Summoner.', 'Still open: the mouse feeling too fast.'],
     latest=[
         "<b>The Battle-mage's six spells</b> (Dec 11): Fireball, Ice Lance, Chain Lightning, Arcane Missiles, Sunbeam and Void Rift - each one spell growing to Legendary with a new effect there, Skyrim's own spell art, both hands together stronger, unlocked with the cities (Fireball free). The old Destruction ladders are no longer offered. The Carian Wand stays as it is.",
         "<b>The Catalyst Wand</b> is the Alchemist's wonder (your picks, Dec 10, 22:18): a dark-wood, brass and glass-ball wand in one hand, a spell in the other. Hold attack for a stream of brew bolts cycling fire, frost and poison; any of the dead carrying two different brews explodes 3 m round and the explosion chains. 2 magicka a bolt.",

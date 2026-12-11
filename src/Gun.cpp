@@ -1598,7 +1598,7 @@ namespace coa
 		struct ThrowPose { bool on = false, left = false, released = false, clinked = false, whooshed = false; float t = 0; std::function<void()> release; bool over = false, hold = false; };
 		ThrowPose g_throw;
 		constexpr float kThrowLen = 0.95f, kThrowRelease = 0.46f;   // (Noah: "a little more weight" - a slower draw back, a heavier swing)
-		// (Noah, 2026-11-21: the Wyrmspine Javelin, "hold to charge it like a bow draw") a javelin's throw is overhand: the arm
+		// (Noah, 2026-11-21: the Spectral Javelin, "hold to charge it like a bow draw") a javelin's throw is overhand: the arm
 		// raised back behind the head with the elbow bent and the shoulders turned away - held there for as long as you charge -
 		// then whipped over and forward, the shoulders turning through, let go above and ahead of the head
 		constexpr float kJavBack = 0.32f, kJavRelease = 0.47f, kJavLen = 0.9f;
@@ -3356,7 +3356,7 @@ namespace coa
 				l.t += dt;
 				// (Noah: "The Dragon Slayer's meteors should be homing ... realistic, smaller fireballs that home in on enemies") one
 				// chasing one of the dead: steered onto it as it moves, no falling
-				// (Noah: the Wyrmspine Javelin "returns" to your hand) one flying home: straight back to whoever threw it, through
+				// (Noah: the Spectral Javelin "returns" to your hand) one flying home: straight back to whoever threw it, through
 				// anything in its way, and down in their hand
 				if (auto ho = l.home.get()) {
 					const RE::NiPoint3 to = ho->GetPosition() + RE::NiPoint3{ 0, 0, 100.0f };
@@ -4522,7 +4522,7 @@ namespace coa
 					else if (up) Tablet::StarButton(false);
 					return false;
 				}
-				// (Noah, 2026-11-21: the Wyrmspine Javelin) held to charge, let go to throw
+				// (Noah, 2026-11-21: the Spectral Javelin) held to charge, let go to throw
 				if (Classes::JavelinInHand(left) && up) {   // (let go: a charged throw flies; a tap was only the jab)
 					Classes::JavelinButton(left, false);
 					return false;

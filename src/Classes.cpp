@@ -422,7 +422,7 @@ namespace coa::Classes
 	{
 		constexpr int kWonderSteps = 3, kWonderOpensAt = 6;  // (g_wStep: 0 shut, 1-3 its quest open, 4 won and taken up, 5 won - waiting on its pedestal)
 		constexpr int kWonderTaken = kWonderSteps + 1, kWonderWaiting = kWonderSteps + 2;
-		constexpr const char* kWonderName[4] = { "Soulcaller's Staff", "Wyrmspine Javelin", "Catalyst Wand", "Dragon Slayer" };  // (Noah: the Summoner's, Destruction's and the Alchemist's remade; 2026-11-21 Destruction's the Wyrmspine Javelin - "you can obtain the staff of Magnus in base Skyrim")
+		constexpr const char* kWonderName[4] = { "Soulcaller's Staff", "Spectral Javelin", "Catalyst Wand", "Dragon Slayer" };  // (Noah: the Summoner's, Destruction's and the Alchemist's remade; 2026-11-21 Destruction's the Spectral Javelin - "you can obtain the staff of Magnus in base Skyrim")
 		std::array<std::uint8_t, 4>  g_wStep{};    // per class: 0 not open, 1..3 the step under way, 4 earned
 		std::array<std::uint16_t, 4> g_wKills{};
 		std::array<std::uint32_t, 4> g_wTowns{};   // cities where a step was done (bits)
@@ -445,7 +445,7 @@ namespace coa::Classes
 		RE::TESObjectWEAP* Soulcaller() { auto* f = Lookup(gen::kSoulcaller, gen::kPlugin); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (the Summoner's wonder now)
 		RE::SpellItem* WyrmSpell() { auto* dh = RE::TESDataHandler::GetSingleton(); return dh ? dh->LookupForm<RE::SpellItem>(gen::kBoneHorn, gen::kPlugin) : nullptr; }  // (the Bone-Throne Horn)
 		RE::TESObjectWEAP* Magnus() { auto* f = Lookup(0x035369, "Skyrim.esm"); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (Skyrim's own Staff of Magnus: its beam lent to the Soulcaller's and Flask Lock Pistols)
-		RE::TESObjectWEAP* Javelin() { auto* f = Lookup(gen::kJavelinWeap, gen::kPlugin); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (Destruction's wonder: the Wyrmspine Javelin)
+		RE::TESObjectWEAP* Javelin() { auto* f = Lookup(gen::kJavelinWeap, gen::kPlugin); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (Destruction's wonder: the Spectral Javelin)
 		RE::SpellItem* TomeSpell() { auto* dh = RE::TESDataHandler::GetSingleton(); return dh ? dh->LookupForm<RE::SpellItem>(gen::kWonderTomeSpell, gen::kPlugin) : nullptr; }
 		RE::TESObjectWEAP* Slayer() { auto* f = Lookup(gen::kSlayerWeap, gen::kPlugin); return f ? f->As<RE::TESObjectWEAP>() : nullptr; }  // (our own one-handed sword: the Ayleid Crystal Saber)
 		RE::SpellItem* Myst(std::uint32_t a_id) { auto* f = Lookup(a_id, "MysticismMagic.esp"); return f ? f->As<RE::SpellItem>() : nullptr; }
@@ -718,7 +718,7 @@ namespace coa::Classes
 			if (woke) {
 				Forms::Play(gen::Sound::quest_start);
 				Hud::Lore("THE FOUR SECRETS",
-					"Six cities are free, and the four wonders stir somewhere beneath the Echo Altars - the Soulcaller's Staff, the Wyrmspine Javelin, the Catalyst Wand and the Dragon Slayer. Any of you may win any of them. Nobody will tell you how. Stand at a freed altar and listen to its whispers.", 12.0f);
+					"Six cities are free, and the four wonders stir somewhere beneath the Echo Altars - the Soulcaller's Staff, the Spectral Javelin, the Catalyst Wand and the Dragon Slayer. Any of you may win any of them. Nobody will tell you how. Stand at a freed altar and listen to its whispers.", 12.0f);
 			}
 		}
 		// (Noah's plan, the Spellsword's resonance) its touch spells climb on melee kills only - a power attack counts twice
@@ -1322,7 +1322,7 @@ namespace coa::Classes
 		GiveFlask(6);
 		if (auto* sc = Soulcaller(); sc && p->GetItemCount(sc) <= 0) GiveItem(p, sc, 1, false);   // (the Summoner's: the Soulcaller's Staff)
 		for (int c = 0; c < 4; ++c) g_wStep[c] = kWonderTaken;   // (every class's wonder: the Dragon Slayer is given beside the kit)
-		logger::info("testkit: the four wonders - the Soulcaller's Staff, the Wyrmspine Javelin, the Flask Lock Pistol, the Dragon Slayer");
+		logger::info("testkit: the four wonders - the Soulcaller's Staff, the Spectral Javelin, the Flask Lock Pistol, the Dragon Slayer");
 	}
 	void DevGiveWonder(int a_cls)
 	{
@@ -1518,7 +1518,7 @@ namespace coa::Classes
 		}
 	}
 
-	// ---- (Noah, 2026-11-21: Destruction's new wonder, "Wyrmspine Javelin: Carved from a dragon's spine. Hold to charge it like a
+	// ---- (Noah, 2026-11-21: Destruction's new wonder, "Spectral Javelin: Carved from a dragon's spine. Hold to charge it like a
 	// bow draw; the longer the charge, the bigger the blast. A kill makes it ricochet to the next enemy before it returns" - and,
 	// as every one of the spears offered, "switches element to match the fire, frost or shock spell in your other hand, and comes
 	// back to your hand after a throw") Held: the attack drawn back overhand and held while it charges (full at 1.5 s, the
@@ -4313,7 +4313,7 @@ namespace coa::Classes
 				  "Tier II - Spell Pillar: your heavy attack pours a pillar of your element down on the one ahead.",
 				  "Tier III - Spell Aegis: block, and your element shields you from blows in front; at the 4th it bursts outward over the dead round you (6 s to form again)." } },
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
-			{ "Wyrmspine Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
+			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
 		};
 	}
 	// (Noah, Nov 26 doc: "only the Lore Cards to show players what the weapon theyre holding does") the card of the weapon in

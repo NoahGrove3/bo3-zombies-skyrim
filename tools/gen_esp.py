@@ -834,10 +834,10 @@ SLAYER_NIF = 'CurseOfAlduin\\slayer\\dragonslayer.nif'
 crystal_weapon('slayer', 'COA_DragonSlayer', 'Dragon Slayer', SLAYER_NIF, '1st_slayer',
     SWORD_DESC['slayer'],
     (6000, 16.0, 26), 'weap_draugr_gs', 0.75 * 1.5)   # (Noah: "make 2hand attacks faster by 50% only while holding those 2 weapons")
-# (Noah, 2026-11-21: Destruction's wonder, "Wyrmspine Javelin" - in place of the Staff of Magnus, which Skyrim gives anyone) a
+# (Noah, 2026-11-21: Destruction's wonder, "Spectral Javelin" - in place of the Staff of Magnus, which Skyrim gives anyone) a
 # one-handed record held as a spear and carried on the back (tools/wyrmspine.py); its throw, charge, blast and ricochet are
 # src/Classes.cpp's (TickJavelin) - its attack is never swung
-crystal_weapon('javelin', 'COA_WyrmspineJavelin', 'Wyrmspine Javelin', 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', '1st_javelin',
+crystal_weapon('javelin', 'COA_WyrmspineJavelin', 'Spectral Javelin', 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', '1st_javelin',
     "Destruction's wonder, a javelin carved from a dragon's spine. Light attack: a quick jab. Hold attack to charge, let go to throw: it bursts in the element of the spell in your other hand, bigger the longer you held. A kill sends it on to the next enemy, then it flies back to your hand.",
     (6000, 8.0, 30))
 

@@ -117,7 +117,7 @@ def assign(S=None, write=False):
     wanted += [('ARMO', f'ca_{c}_{p}') for c in CLASS_ARMOUR for p in CLASS_SET[c]] + [('ARMA', f'ca_{c}_{p}_t{t}') for c in CLASS_ARMOUR for p in CLASS_SET[c] for t in range(4)]   # (the class sets, tools/armoursets.py)
     wanted += [(k, 'alch_' + a[0]) for a in ALCH_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')] + [('ARTO', 'alch_ward')] + [('PROJ', 'alchstream_' + a[0]) for a in ALCH_SPELLS if a[3] == 2]   # (Dec 9: the Alchemist's six spells)
     wanted += [(k, 'dest_' + a[0]) for a in DEST_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')]   # (Dec 11: the Battle-mage's six spells)
-    wanted += [('WEAP', 'javelin')]   # (Noah, 2026-11-21: Destruction's wonder, the Wyrmspine Javelin - tools/wyrmspine.py)
+    wanted += [('WEAP', 'javelin')]   # (Noah, 2026-11-21: Destruction's wonder, the Spectral Javelin - tools/wyrmspine.py)
     wanted += [('MGEF', 'testerkit'), ('SPEL', 'testerkit')]   # (Noah, 2026-11-26: the Tester's Kit - a power, only with CurseOfAlduin_Test.ini)
     # (Noah, Nov 29: every spell its own animated model in the Magic menu, tools/spellmenu.py - one per ladder and rung; the Grasp of
     # Apocrypha's book in Green Mist, and that mist on the casting hand)
@@ -241,7 +241,7 @@ def dressing(S):
         records[('STAT', '1st_flask_' + _e)] = {'model': 'CurseOfAlduin\\alchemist\\catalystwand.nif' if _e == 'philosopher' else 'CurseOfAlduin\\alchemist\\flask_' + {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum'}[_e] + '_held.nif', 'color': '', 'radius': 0}
     for _t, (_k, _n, _m, _kind, _d, _x) in PRIEST_WEAPONS.items():   # (the Dragon Priests' weapons, held)
         records[('STAT', '1st_priest_' + _k)] = {'model': PRIEST_FIRST.get(_k, _m if '\\' in _m else 'CurseOfAlduin\\priests\\' + _m + '.nif'), 'color': '', 'radius': 0}
-    records[('STAT', '1st_javelin')] = {'model': 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', 'color': '', 'radius': 0}   # (Noah, 2026-11-21) the Wyrmspine Javelin
+    records[('STAT', '1st_javelin')] = {'model': 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', 'color': '', 'radius': 0}   # (Noah, 2026-11-21) the Spectral Javelin
     records[('STAT', '1st_slayer')] = {'model': 'CurseOfAlduin\\slayer\\dragonslayer.nif', 'color': '', 'radius': 0}        # (Noah, 2026-11-20) the Dragon Slayer: our own dragonbone katana (tools/dragonslayer.py)
     records[('STAT', '1st_mace')] = {'model': 'CurseOfAlduin\\hipblades\\daedric.nif', 'color': '', 'radius': 0}  # (Noah) the Alchemist's Shadowflame Sword: Kv's purple crystal sword
     records[('STAT', '1st_kvred')] = {'model': 'CurseOfAlduin\\hipblades\\nordic.nif', 'color': '', 'radius': 0}  # the Spellsword's
