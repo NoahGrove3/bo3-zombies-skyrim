@@ -117,7 +117,7 @@ def assign(S=None, write=False):
     wanted += [('ARMO', f'ca_{c}_{p}') for c in CLASS_ARMOUR for p in CLASS_SET[c]] + [('ARMA', f'ca_{c}_{p}_t{t}') for c in CLASS_ARMOUR for p in CLASS_SET[c] for t in range(4)]   # (the class sets, tools/armoursets.py)
     wanted += [(k, 'alch_' + a[0]) for a in ALCH_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')] + [('ARTO', 'alch_ward')] + [('PROJ', 'alchstream_' + a[0]) for a in ALCH_SPELLS if a[3] == 2]   # (Dec 9: the Alchemist's six spells)
     wanted += [(k, 'dest_' + a[0]) for a in DEST_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')]   # (Dec 11: the Battle-mage's six spells)
-    wanted += [('PROJ', 'castbolt')]   # (Dec 11, 12:07: the tap spells' modelless aimed carrier - the throw animation)
+    wanted += [('PROJ', 'castbolt'), ('PROJ', 'castheld')]   # (Dec 11, 12:07: the tap spells' modelless aimed carrier - the throw animation)
     wanted += [('WEAP', 'javelin')]   # (Noah, 2026-11-21: Destruction's wonder, the Spectral Javelin - tools/wyrmspine.py)
     wanted += [('MGEF', 'testerkit'), ('SPEL', 'testerkit')]   # (Noah, 2026-11-26: the Tester's Kit - a power, only with CurseOfAlduin_Test.ini)
     # (Noah, Nov 29: every spell its own animated model in the Magic menu, tools/spellmenu.py - one per ladder and rung; the Grasp of

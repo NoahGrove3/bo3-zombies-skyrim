@@ -62,6 +62,17 @@ recs['PROJ'].append(record('PROJ', fid('PROJ', 'castbolt'), [
     sub('EDID', z('COA_CastBoltCarrier')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('')),
     sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
 
+# (Dec 11, filmed: the held Battle-mage spells struck nothing - the shared flame carrier's own stream, 300 units long, stood in the
+# line of the aim and every ray stopped on it 1.3 m out) their own carrier: a flame-type stream one unit long
+pd = bytearray(tsub('proj_bullet', 'DATA'))
+struct.pack_into('<H', pd, 2, 0x08)
+struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 1500.0); struct.pack_into('<f', pd, 12, 1.0)
+struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
+struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
+recs['PROJ'].append(record('PROJ', fid('PROJ', 'castheld'), [
+    sub('EDID', z('COA_CastHeldCarrier')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('')),
+    sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
+
 def cast_mgef(key, label, cast=2, aimed=False):
     md = bytearray(tsub('mgef_firebolt', 'DATA'))
     struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)  # no magnitude/duration/area; not hostile (no crime, no aggro)
@@ -552,7 +563,7 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
     struct.pack_into('<f', md, 4, 0.0)
     struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
     struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)
-    struct.pack_into('<I', md, 72, fid('PROJ', 'castflame' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
+    struct.pack_into('<I', md, 72, fid('PROJ', 'castheld' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)
     struct.pack_into('<I', md, 84, 2)                  # aimed through a carrier with no model (Dec 11: the throw and hold animations)
     for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
