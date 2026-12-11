@@ -447,6 +447,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the butt spike straightened onto one axis and mirrored from the picture's clean gold side (tools/outlineweapon.py sym_rows), the white
   glare painted back to gold, the wings retraced on the picture's own hooks, and the head and butt ground to a flat bevel meeting in one
   keen edge (`edge`); the handle unchanged.
+- **Test round, Dec 11 (12:01-12:07):** "Can you make this the new cursed essence visual on the bottom right of the screen" (his own
+  ElevenLabs video, a dark-blue vortex in a ring of runes - tools/essence_video.py, an 11x10 looping flipbook); "the hand grip on the wand
+  looks wrong and my players hand is jittery when holding the wand" (the wand had taken the flask bottle's palm-up pose - now the staff's
+  own grip); "The spells are being casted from my players mouth instead of the hand. It also looks like it's missing the hold and throw
+  casting animations it's only doing the touch spell looking animation" (every spell of ours aimed through a modelless carrier so the
+  throw and hold animations play, and every bolt leaves the casting hand's magic node).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
