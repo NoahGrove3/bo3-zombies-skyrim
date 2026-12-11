@@ -4382,6 +4382,78 @@
  "decisions": [],
  "decided": [
   {
+   "when": "2026-12-11",
+   "sys": "alchemist",
+   "q": "The Catalyst Wand's length",
+   "pick": "Shorter wand (about 3/4, a hand wand)",
+   "where": "chat",
+   "done": "Built in 4aea323 (to install)."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The Catalyst Wand's look",
+   "pick": "Matte; just a glass ball, the liquid swirling and glowing, a casting visual",
+   "where": "chat",
+   "done": "Built in 9dcf1be."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The reaction's blast",
+   "pick": "3 m, half a zombie (it chains)",
+   "where": "chat",
+   "done": "Built in 47a90a2."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The reaction",
+   "pick": "Automatic",
+   "where": "chat",
+   "done": "Built in 47a90a2."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The wand's cost",
+   "pick": "Magicka, not too much (2 a bolt)",
+   "where": "chat",
+   "done": "Built in 47a90a2."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "How it fires",
+   "pick": "Hold for a stream; the Catalyst reaction",
+   "where": "chat",
+   "done": "Built in 47a90a2."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The wonder's look",
+   "pick": "Dark wood, brass, glass tip; from Skyrim's parts",
+   "where": "chat",
+   "done": "Built in 47a90a2."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The new wonder",
+   "pick": "Catalyst wand, one hand, a spell in the other (the scythe scrapped)",
+   "where": "chat",
+   "done": "Built in 47a90a2; the scythe removed."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The Void Reaper",
+   "pick": "Swap the model; veins always, fire in combat; the vortex same job",
+   "where": "chat",
+   "done": "Built (b46494d), then dropped with the scythe."
+  },
+  {
    "when": "2026-12-10",
    "sys": "alchemist",
    "q": "The rift",
@@ -6807,6 +6879,36 @@
   }
  ],
  "builds": [
+  {
+   "sha": "4aea323",
+   "when": "2026-12-11 00:12",
+   "what": "The Catalyst Wand shorter, a hand wand (to install)."
+  },
+  {
+   "sha": "7f924c0",
+   "when": "2026-12-11 00:05",
+   "what": "The wonder's lore card names the Catalyst Wand."
+  },
+  {
+   "sha": "5f02f63",
+   "when": "2026-12-10 23:58",
+   "what": "The wand's stream fires (its liquid found), follows the staff cast, one wand at a time, clearer glass."
+  },
+  {
+   "sha": "9dcf1be",
+   "when": "2026-12-10 23:20",
+   "what": "The wand matte, a glass ball, the liquid swirling and glowing, sparks while casting."
+  },
+  {
+   "sha": "47a90a2",
+   "when": "2026-12-10 22:45",
+   "what": "The Catalyst Wand replaces the Shadowflame Scythe (removed)."
+  },
+  {
+   "sha": "b46494d",
+   "when": "2026-12-10 22:00",
+   "what": "The Void Reaper scythe and its vortex (then dropped)."
+  },
   {
    "sha": "3444eda",
    "when": "2026-12-10 21:35",
