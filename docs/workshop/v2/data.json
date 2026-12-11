@@ -4251,7 +4251,7 @@
    "sys": "classes",
    "t": "Every weapon model remade from your reference images",
    "st": "building",
-   "what": "Your ask (Dec 7): \"I want the weapon models to look like the ones in the images attached as close as possible\" - all 25 references in; the Gravebell Mace keeps its look (your note). Built from scratch here (no one else's mesh or art): the four class weapons (the Shadowflame Scythe, the one-headed Singularity quarterstaff, the Carian Wand, the Spellsword's longsword), the ten Dragon Priest relics, the Tablet weapons (Eclipse Edge now a greatsword, Rimewick now an ice trident), the Wyrmspine Javelin, the Soulcaller's Staff, the Dragon Slayer, Alduin's Bane and the new Alchemist wonder, the Flask Lock Pistol (in place of the Flask Lock Pistol). Each shown beside its reference here for your OK before it goes in.",
+   "what": "Your ask (Dec 7): \"I want the weapon models to look like the ones in the images attached as close as possible\" - all 25 references in; the Gravebell Mace keeps its look (your note). Built from scratch here (no one else's mesh or art): the four class weapons (the Shadowflame Scythe, the one-headed Singularity quarterstaff, the Carian Wand, the Spellsword's longsword), the ten Dragon Priest relics, the Tablet weapons (Eclipse Edge now a greatsword, Rimewick now an ice trident), the Spectral Javelin, the Soulcaller's Staff, the Dragon Slayer, Alduin's Bane and the new Alchemist wonder, the Flask Lock Pistol (in place of the Flask Lock Pistol). Each shown beside its reference here for your OK before it goes in.",
    "how": "",
    "look": "",
    "note": "",
@@ -4381,6 +4381,22 @@
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "The remade javelin (Battle-mage's wonder)",
+   "pick": "Keep it, and rename it the Spectral Javelin",
+   "where": "chat",
+   "done": "Model in abeb50e (installed with 43e0741); renamed in ce5d2da."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "The old Destruction spells already learned",
+   "pick": "Remove from Battle-mages",
+   "where": "chat",
+   "done": "Built in 43e0741 (installed)."
+  },
   {
    "when": "2026-12-11",
    "sys": "destruction",
@@ -6952,6 +6968,21 @@
  ],
  "builds": [
   {
+   "sha": "ce5d2da",
+   "when": "2026-12-11 10:50",
+   "what": "The Battle-mage's wonder renamed the Spectral Javelin."
+  },
+  {
+   "sha": "abeb50e",
+   "when": "2026-12-11 01:40",
+   "what": "The javelin remade on his reference: the blade seated in the gold head, 4K textures from his picture."
+  },
+  {
+   "sha": "43e0741",
+   "when": "2026-12-11 01:30",
+   "what": "Old Destruction spells taken from Battle-mages (DestRetire)."
+  },
+  {
    "sha": "a3887ad",
    "when": "2026-12-11 00:55",
    "what": "The Battle-mage's six spells."
@@ -8653,7 +8684,7 @@
    [
     "Wonder Weapons",
     "The four wonders",
-    "Soulcaller's Staff, Wyrmspine Javelin, Flask Lock Pistol, Dragon Slayer: each earned by a hidden quest."
+    "Soulcaller's Staff, Spectral Javelin, Flask Lock Pistol, Dragon Slayer: each earned by a hidden quest."
    ],
    [
     "Easter eggs",
@@ -11555,8 +11586,8 @@
     {
      "t": "The Eye of Magnus",
      "cls": "destruction",
-     "reward": "The Greybeards call you to High Hrothgar: the Wyrmspine Javelin waits in the great hall.",
-     "open": "A god's eye fell to Nirn, and the curse buried its light. Wake its fire, frost and storm, and the Wyrmspine Javelin is yours to claim.",
+     "reward": "The Greybeards call you to High Hrothgar: the Spectral Javelin waits in the great hall.",
+     "open": "A god's eye fell to Nirn, and the curse buried its light. Wake its fire, frost and storm, and the Spectral Javelin is yours to claim.",
      "steps": [
       {
        "t": "The Three Seals",
@@ -11585,13 +11616,13 @@
       }
      ],
      "whispers": [
-      "A god's eye fell to Nirn, and the curse buried its light. Wake its fire, frost and storm, and the Wyrmspine Javelin is yours to claim.",
+      "A god's eye fell to Nirn, and the curse buried its light. Wake its fire, frost and storm, and the Spectral Javelin is yours to claim.",
       "Three seals sleep near this altar: ember, rime and storm. Strike each with its own element, before the first goes dark again.",
       "Pieces of the Eye are falling tonight. Catch five before they burn out.",
       "Four stones, four colours. Ember before frost, frost before storm, and storm before the sun. Strike them so.",
       "Burn forty of the dead tonight. Fire, frost and storm... the Eye hungers for all three.",
       "The Great Anomaly wears every element in turn. Strike it with what it fears, never with what it wears.",
-      "The Eye sees again. The Greybeards are calling. The Wyrmspine Javelin waits at High Hrothgar."
+      "The Eye sees again. The Greybeards are calling. The Spectral Javelin waits at High Hrothgar."
      ]
     },
     {
@@ -22893,7 +22924,7 @@
    "id": "javelin",
    "key": "javelin",
    "cls": "destruction",
-   "name": "Wyrmspine Javelin",
+   "name": "Spectral Javelin",
    "el": "fire",
    "els": [
     "fire",
@@ -25054,7 +25085,7 @@
     },
     {
      "id": "wd_javelin",
-     "name": "The Wyrmspine Javelin",
+     "name": "The Spectral Javelin",
      "cls": "spellsword",
      "key": "javelin",
      "styles": [
@@ -42274,7 +42305,7 @@
      },
      {
       "id": "wl_javelin",
-      "name": "Wyrmspine Javelin",
+      "name": "Spectral Javelin",
       "grp": "Wonders",
       "sub": "Destruction's wonder (The Eye of Magnus)",
       "what": "",
@@ -42654,7 +42685,7 @@
      },
      {
       "id": "wd_javelin",
-      "name": "Wyrmspine Javelin",
+      "name": "Spectral Javelin",
       "grp": "Destruction's wonder (The Eye of Magnus)",
       "sub": "",
       "what": "Hold attack to charge, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.",
@@ -60290,7 +60321,7 @@
      },
      {
       "file": "javelin/draw",
-      "what": "Wyrmspine Javelin: drawn",
+      "what": "Spectral Javelin: drawn",
       "prompt": "Drawing a heavy spear from the back: a firm leather slide and the wooden shaft rattling, a bone spearhead scraping its holder, a faint flare of dragon fire. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
       "secs": 1.2,
       "loop": false,
@@ -60300,7 +60331,7 @@
      },
      {
       "file": "javelin/idle_loop",
-      "what": "Wyrmspine Javelin: its living hum",
+      "what": "Spectral Javelin: its living hum",
       "prompt": "A bone javelin alive with dragon fire: a low slow breathing ember crackle with a faint pulse. Skyrim-style magic with a faint eerie occult electric crackle beneath. Seamless even loop, no music, no voices.",
       "secs": 6,
       "loop": true,
@@ -60309,7 +60340,7 @@
      },
      {
       "file": "javelin/charge_loop",
-      "what": "Wyrmspine Javelin: held to charge",
+      "what": "Spectral Javelin: held to charge",
       "prompt": "A spear charging with elemental power: a rising roaring hum, building tension. Skyrim-style magic with a faint eerie occult electric crackle beneath. An otherworldly buzzing hum with a faint rising whine. Seamless even loop, no music, no voices.",
       "secs": 2,
       "loop": true,
@@ -60318,7 +60349,7 @@
      },
      {
       "file": "javelin/throw",
-      "what": "Wyrmspine Javelin: thrown",
+      "what": "Spectral Javelin: thrown",
       "prompt": "A heavy javelin thrown hard: a powerful grunt-less whoosh with a fiery trail. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. An otherworldly rising whine and buzzing hum into a heavy discharge. Dry and close, no reverb, no music, no voices.",
       "secs": 0.8,
       "loop": false,
@@ -60327,7 +60358,7 @@
      },
      {
       "file": "javelin/flight_loop",
-      "what": "Wyrmspine Javelin: in flight",
+      "what": "Spectral Javelin: in flight",
       "prompt": "A heavy javelin released from the hand: one powerful fast whoosh with a fiery trail, fading away. A single throw, not repeating. Nordic forged steel, leather and bone. Dry and close, no reverb, no music, no voices.",
       "secs": 1.2,
       "loop": false,
@@ -60337,7 +60368,7 @@
      },
      {
       "file": "javelin/bounce",
-      "what": "Wyrmspine Javelin: a kill sends it on",
+      "what": "Spectral Javelin: a kill sends it on",
       "prompt": "A javelin ricocheting off a body: a meaty hit and a sharp whip-like whoosh redirecting. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. An otherworldly rising whine and buzzing hum into a heavy discharge. Dry and close, no reverb, no music, no voices.",
       "secs": 0.8,
       "loop": false,
@@ -60346,7 +60377,7 @@
      },
      {
       "file": "javelin/return",
-      "what": "Wyrmspine Javelin: flies back to your hand",
+      "what": "Spectral Javelin: flies back to your hand",
       "prompt": "A javelin flying back and caught: a rising whoosh and a firm slap into a gauntlet. Nordic forged steel, leather and bone. Skyrim-style magic with a faint eerie occult electric crackle beneath. An otherworldly rising whine and buzzing hum into a heavy discharge. Dry and close, no reverb, no music, no voices.",
       "secs": 1.0,
       "loop": false,
@@ -69344,7 +69375,7 @@
     "The four classes",
     [
      "<b>Summoner</b>: the Radiant Quarterstaff (our own Ebony quarterstaff at every tier, built from Skyrim's Ebony Battleaxe), conjurations of our own; wonder: the Soulcaller's Staff; Necromancer robes.",
-     "<b>Battle-mage (Destruction)</b>: the Carian Wand (our own Daedric wand at every tier, built from Skyrim's Daedric Greatsword), Destruction spells; wonder: the Wyrmspine Javelin (tap jabs, hold throws); Arch-Mage's robes.",
+     "<b>Battle-mage (Destruction)</b>: the Carian Wand (our own Daedric wand at every tier, built from Skyrim's Daedric Greatsword), Destruction spells; wonder: the Spectral Javelin (tap jabs, hold throws); Arch-Mage's robes.",
      "<b>Alchemist</b>: the Shadowflame Scythe (Forsworn, Falmer, Dwarven, Dragon Priest by tier; sheathe it for your flasks), six flasks; wonder: the Mutagen Staff; Morag Tong set.",
      "<b>Spellsword</b>: the Spellbound Rapier (our own Daedric rapier at every tier, built from Skyrim's Daedric Greatsword; its look follows the spell in your other hand), touch spells; wonder: the Dragon Slayer; Ahzidal's set.",
      "Every item climbs Base, Tier I, II, III and Ascended. <b>Ascended adds damage only; it keeps Tier III's model.</b> Class weapons wear their look from Tier I. Class sets: hoods only, a class-colour aura that grows; Tier III sets breathe and trail wisps. The Spellsword's set wears the Black Mage robe's trousers and greaves (from your install, fitted to your body) with its Draugr cuirass cut at the belt behind (Nov 27).",
@@ -69407,7 +69438,7 @@
    [
     "Wonders, secrets and the last weapon",
     [
-     "Wonders: <b>Soulcaller's Staff</b> (white soul-gem glow on its glass head), <b>Wyrmspine Javelin</b> (throw only; it leaves your hand until it returns, flies bare, bursts in its element, Dragonfire look on its head; a solid model, the bones overlapping), <b>Mutagen Staff</b> (Living Mutagen glow on its head), <b>Dragon Slayer</b>.",
+     "Wonders: <b>Soulcaller's Staff</b> (white soul-gem glow on its glass head), <b>Spectral Javelin</b> (throw only; it leaves your hand until it returns, flies bare, bursts in its element, Dragonfire look on its head; a solid model, the bones overlapping), <b>Mutagen Staff</b> (Living Mutagen glow on its head), <b>Dragon Slayer</b>.",
      "Hidden quests: <b>wyrm, sixfires, vortex, slayer</b>.",
      "<b>Alduin's Bane</b>, from the Hall of the Awakened (Nov 27, as the Wonders page plays it): Ash of Helgen on each light hit - the fire pulled into the one struck until it pops, embers on the ground, the fire spreading to those beside it; on a heavy, a pillar of white wind 3 m ahead that hurls the dead near it away while the rest stagger."
     ]
