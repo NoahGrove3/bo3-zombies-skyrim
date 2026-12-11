@@ -470,6 +470,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Deathbell's hand **Dark poison wisps** (Skyrim's reanimate wisps in place of the soul-trap orb). Small calls: Chain Lightning's beam the
   shock beam laid from the hand (no Skyrim beam showed held), Void Rift's hand the dark illusion art (the Skull of Corruption's whited out
   the view), the missiles smaller in the arcane colour, Frost Salts' spray puffs larger.
+- **The Alchemist not final yet; the way on (Dec 11, ~16:00, his picks):** the Catalyst Wand's held attack swung it like a club with
+  the real button (the stream had only been seen through the dev command) - **Fix it first**; the spells still failing (Deathbell,
+  Frost Salts, Chain Lightning, Arcane Missiles, Sunbeam, Void Rift) - **One reel, I pick**: 2-3 of Skyrim's own options each, side
+  by side in one reel, he picks by letter; the Summoner and Spellsword questions **asked now**, built while the reel is filmed.
+- **The Summoner's six (Dec 11, his picks):** **Set A with Ash Spawn in the Dremora's place** - Wolf pack, Draugr, Ash Spawn,
+  Atronach (one atronach whose element grows), Dwemer (Spider to Centurion), Spriggan; tiers **Both** (a stronger form each tier, plus
+  a second one at Legendary); limits: "Times 60s and max summon slots is 4 or 8 if the summons are legendary because legendary adds
+  an extra summon for that class" (each summon 60 s; 4 out at once, 8 when Legendary); unlocks **like the others**.
+- **The Spellsword's six (Dec 11, his picks):** Fire, Frost, Shock, Sun, Arcane and **Wind** (Gale Touch: hurls the struck back);
+  played **Tap for a palm strike** (a 2 m burst from the palm); imbue **Automatic while held** (a touch spell in one hand, a weapon in
+  the other: the blade carries that element - its look on the blade, its debuff on each hit); tiers **Imbue gets stronger too** (more
+  damage and reach each tier, a new effect at Legendary, and the imbued blade's debuff grows each tier).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
