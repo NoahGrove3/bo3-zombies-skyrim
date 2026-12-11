@@ -283,9 +283,30 @@ void DestPatch()
 	logger::info("destruction: the six spells' casts sound as Skyrim's own");
 }
 
+// (Noah, Dec 11: "Remove from Battle-mages") a Battle-mage who learned the old Destruction ladders' spells loses them: only the six stay
+void DestRetire(float a_delta)
+{
+	static float check = 0;
+	if ((check -= a_delta) > 0) return;
+	check = 5.0f;
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p || !p->Is3DLoaded() || Get() != coffer::kDestruction) return;
+	int n = 0;
+	for (int j = 0; j < static_cast<int>(coffer::kSpells.size()); ++j) {
+		const auto& s = coffer::kSpells[j];
+		if (s.cls != coffer::kDestruction) continue;
+		bool mine = false;
+		for (const char* nm : kDestName) mine = mine || (std::string_view(s.ladderLabel) == nm && std::string_view(s.plugin) == gen::kPlugin);
+		if (mine) continue;
+		if (auto* sp = Arcana::Spell(j); sp && p->HasSpell(sp)) { p->RemoveSpell(sp); ++n; }
+	}
+	if (n) logger::info("destruction: {} of the old Destruction spells taken from the Battle-mage (only the six stay)", n);
+}
+
 void TickDestSpells(float a_delta)
 {
 	DestPatch();
+	DestRetire(a_delta);
 	if (g_destPending.kind >= 0 && (g_destPending.wait -= a_delta) <= 0) {
 		const int k = g_destPending.kind;
 		const bool dual = g_destPending.casts >= 2;

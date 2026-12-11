@@ -437,6 +437,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   **Replace them all** (never offered again; their places in the saves kept); dual-cast **Yes, like the Alchemist**; unlocks **As listed**
   (Fireball free, then the 2nd, 4th, 6th, 8th, 9th city); built **The six spells first** (src/DestSpells.inl). The Carian Wand: "Keep as
   is" (Base the Glintstone Bolt, Tier I the Frost Lance, Tier II the Comet, Legendary Azur's Comet - a held cast every 0.5 s).
+- **The Battle-mage's wonder and the old spells (Dec 11):** the Wyrmspine Javelin **Keep it, remake the model** (the blade seated into the
+  handle, sharper textures); the old Destruction spells already learned **Remove from Battle-mages** (src/DestSpells.inl DestRetire).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
