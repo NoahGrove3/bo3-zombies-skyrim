@@ -3855,7 +3855,11 @@ namespace coa
 						// never through a wall; the crash that came with it was a zombie dying in the grip, so the rift lets go of each
 						// with a third of its life left - above)
 						if (c.still) {
-							if (!NearBody(np, 120.0f) && PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
+							// (Dec 10: a third Havok crash - the heavy's own blow landing on a zombie in the same moment the rift first moved
+							// it) the rift waits until the swing is over, and never touches one in your reach (your blows land there)
+							auto* me = RE::PlayerCharacter::GetSingleton();
+							const bool inReach = me && me->GetPosition().GetDistance(pos) < 320.0f;
+							if (c.t > 0.9f && !inReach && !NearBody(np, 120.0f) && PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 						} else if (c.roam <= 0.0f || PathClear(pos, np + to * (30.0f / d))) a->SetPosition(np, true);
 					}
 					if (c.push) {   // (a tornado turned outward: each that comes near thrown off it - again if it comes back after a second)
