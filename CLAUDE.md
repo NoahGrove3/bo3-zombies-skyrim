@@ -391,7 +391,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   within 5 m dragged in for 5 s (never through walls), then it snaps shut in a violet burst (tools/reaperrift.py). The tornado removed.
   Then (17:50): "Make the reapers rift slash appear from the angle the blade is being swung on the heavy attack so it looks like the scythe
   casts it" - the blade flings a cut of shadowflame at the swing's angle (reaper_cut.nif), and the tear opens 4.5 m out along that same
-  line (reaper_rift_0..7.nif, every 22.5 degrees).
+  line. Then (20:07): "Instead of making it the angle of the blade make it vertical and visibly sucking in particles and enemies within
+  10m of the rift" - the tear always upright (reaper_rift.nif), streams of fine embers drawn into it from all round, the dead within 10 m
+  pulled in.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

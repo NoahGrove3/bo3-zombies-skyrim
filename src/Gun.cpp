@@ -3713,6 +3713,7 @@ namespace coa
 			bool  follow = false, push = false;   // (on you the whole while; the dead thrown out, not drawn in)
 			float roam = 0.0f;                    // (roaming toward the nearest of the dead at this speed; never through what stands in its way)
 			bool  still = false;                  // (unturned: a rift hanging in the air)
+			float pullR = 0.0f;
 			std::unordered_map<RE::FormID, float> thrown;   // (push: when each was last thrown)
 		};
 		std::vector<Cyclone> g_cyclones;
@@ -3734,7 +3735,7 @@ namespace coa
 			}
 			c.size = std::max(0.1f, a_s.size), c.fec = a_s.fec, c.dragons = a_s.dragons, c.noPull = a_s.noPull || a_s.push;
 			c.follow = a_s.follow, c.push = a_s.push;
-			c.roam = a_s.roam, c.still = a_s.still;
+			c.roam = a_s.roam, c.still = a_s.still, c.pullR = a_s.pullR;
 			if (c.fx.ok) g_cyclones.push_back(std::move(c));
 			else logger::warn("cyclone: {} has no look", a_s.model);
 		}
@@ -3815,7 +3816,7 @@ namespace coa
 					}
 					if (!it->second.empty()) QueueFx(it->second, c.at, c.size, 0.0f, 2.5f, true);
 				}
-				const float pull = 420.0f * c.size;
+				const float pull = c.pullR > 0.0f ? c.pullR : 420.0f * c.size;
 				for (auto* a : Foes(c.at, pull)) {
 					auto pos = a->GetPosition();
 					RE::NiPoint3 to = c.at - pos;
