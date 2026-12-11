@@ -64,11 +64,12 @@ ALCH_SPELLS = [
 # (Noah, Dec 11, 00:19-00:40: the Battle-mage's six - his picks "Fire Frost Shock Arcane Sun Void", "Mixed, each its own", "Set A",
 # Legendary "Bigger + a new effect" ("These"), "Skyrim's own spell art", the old ladders "Replace them all", dual-cast "Yes, like the
 # Alchemist", unlocks "As listed") as ALCH_SPELLS: key, name, card, cast (1 tap, 2 held), magicka, element, hand art, stream, cities
+# (Noah, Dec 11: each its own hand art - Fireball, Ice Lance and Void Rift no longer share the Alchemist's)
 DEST_SPELLS = [
     ('fireball', 'Fireball', 'Hurl a ball of fire that bursts 3 m round where it strikes, setting the dead alight.', 1, 30, 'fire',
-     'magic\\fireball01handeffects.nif', '', -1),
+     'magic\\firestormhandeffects.nif', '', -1),
     ('icelance', 'Ice Lance', 'Throw a lance of ice that pierces a line of the dead and slows them.', 1, 26, 'frost',
-     'magic\\frosthandfx01.nif', '', 2),
+     'magic\\frostbolthandfx01.nif', '', 2),
     ('chainlightning', 'Chain Lightning', 'Hold to pour lightning into the dead ahead, arcing on to two more.', 2, 16, 'shock',
      'magic\\shockhandeffects.nif', '', 4),
     ('arcanemissiles', 'Arcane Missiles', 'Loose three missiles of arcane magicka that seek out the nearest of the dead.', 1, 24, 'arcane',
@@ -76,7 +77,7 @@ DEST_SPELLS = [
     ('sunbeam', 'Sunbeam', 'Hold to pour a beam of sunlight through the dead ahead.', 2, 18, 'sun',
      'magic\\fxlightspellhandeffects.nif', '', 8),
     ('voidrift', 'Void Rift', 'Open a rift of the void where you aim; it drags the dead in, then implodes.', 1, 40, 'arcane',
-     'magic\\soultraphandeffects.nif', '', 9),
+     'magic\\da16skullofcorruptiondestructionhandeffects.nif', '', 9),
 ]
 
 

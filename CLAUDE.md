@@ -458,6 +458,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Interface Information Injector restored to SKSE\Plugins, a requirement); "at the head of the javelin there is a gold hue please remove
   that and make the javelin have a spectral weapon effect that looks ethereal and magical but not overwhelming" (the old element sheet
   gone; a pale sheen and ghost-mist laid on the head and butt's own steel).
+- **The Battle-mage's spells, filmed (Dec 11, 13:39-14:45):** Fireball passed; the rest barely showed. His picks: **Skyrim's real
+  projectiles**, then **Bigger and slower** (Ice Lance's own ice spear at about half Ice Spike's speed and 1.4x its size, the missiles
+  and the void bolt slower and larger, Chain Lightning Lightning Bolt's thicker beam, the Sunbeam half again as wide; filmed with the
+  zombie held still 7 m off - film.sh `HOLDZ=1`), and hand art **Each its own** (Fireball firestorm, Ice Lance Ice Spike's frost bolt,
+  Chain Lightning shock, Arcane absorb-blue, Sunbeam the light spell, Void Rift the Skull of Corruption's - none shared with the
+  Alchemist's).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

@@ -565,7 +565,9 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
     struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)
     # (Noah, Dec 11: "Skyrim's real projectiles") Ice Lance launches Skyrim's own Ice Spike spear, Chain Lightning pours Sparks' own
     # lightning beam; the rest through our modelless carriers (their flight drawn by src/DestSpells.inl)
-    _native = {'icelance': 0x0002F774, 'chainlightning': 0x00034190}
+    # (Dec 11, his pick "Bigger and slower": the spear now ours, flown slower and larger - src/DestSpells.inl; the beam Lightning
+    # Bolt's thicker one in place of Sparks')
+    _native = {'chainlightning': 0x00058E9C}
     struct.pack_into('<I', md, 72, _native.get(key) or fid('PROJ', 'castheld' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)
     struct.pack_into('<I', md, 84, 2)                  # aimed through a carrier with no model (Dec 11: the throw and hold animations)

@@ -75,9 +75,9 @@ void IceLance(int a_t, float a_mult, float a_reach)
 	Gun::SlashSpec sl;
 	sl.model = DestFx("icelance_bolt");
 	sl.from = AlchFrom(), sl.dir = AlchDir(2400.0f), sl.keepFrom = true;
-	// (Noah, Dec 11: "Skyrim's real projectiles") the spear seen is Skyrim's own Ice Spike (the spell launches it); ours flies unseen
-	// beside it at its speed and does the piercing, the slow and the shatter
-	sl.speed = 2500.0f, sl.range = 2400.0f * a_reach, sl.radius = 60.0f, sl.scale = 0.001f;
+	// (Noah, Dec 11: "Skyrim's real projectiles", then "Bigger and slower") Skyrim's own ice spear, about half Ice Spike's speed and
+	// half again its size, so its flight is seen; it does the piercing, the slow and the shatter
+	sl.speed = 1250.0f, sl.range = 2400.0f * a_reach, sl.radius = 60.0f, sl.scale = 1.0f;
 	sl.bolt = true, sl.stopOnHit = false, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;   // (it pierces the line)
 	sl.onHit = [a_t, a_mult](RE::Actor* a, bool) {
 		if (!a || a->IsDead()) return;
@@ -110,7 +110,7 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 		Gun::SlashSpec sl;
 		sl.model = DestFx("arcane_missile");
 		sl.from = from, sl.dir = d, sl.keepFrom = true;
-		sl.speed = 1500.0f, sl.range = 3000.0f, sl.radius = 50.0f, sl.scale = 1.0f, sl.turn = 2.5f;
+		sl.speed = 900.0f, sl.range = 3000.0f, sl.radius = 50.0f, sl.scale = 1.0f, sl.turn = 3.0f;   // (Dec 11: slower, to be seen)
 		if (tgt) sl.seek = tgt->GetHandle();
 		sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
 		sl.shatterFx = DestFx("arcane_hit");
@@ -131,7 +131,7 @@ void VoidRift(int a_t, float a_mult, float a_reach)
 	Gun::SlashSpec sl;
 	sl.model = DestFx("void_bolt");
 	sl.from = AlchFrom(), sl.dir = AlchDir(2000.0f), sl.keepFrom = true;
-	sl.speed = 1600.0f, sl.range = 2000.0f, sl.radius = 45.0f, sl.scale = 1.0f;
+	sl.speed = 1000.0f, sl.range = 2000.0f, sl.radius = 45.0f, sl.scale = 1.0f;   // (Dec 11: slower, to be seen)
 	sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
 	sl.onBurst = [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
 		const bool legend = a_t >= 3;
@@ -206,7 +206,7 @@ void ChainBolt(int a_t, float a_mult, float a_reach)
 	};
 	// (Dec 11, filmed: Skyrim's own bolt cast from your body went straight up when nothing stood in the line) the first bolt drawn
 	// from the casting hand to the one it strikes - or to where you aim when none does
-	// (Noah, Dec 11: "Skyrim's real projectiles") the beam from the hand is Sparks' own lightning (the spell pours it); each jump on
+	// (Noah, Dec 11: "Skyrim's real projectiles") the beam from the hand is Lightning Bolt's own (thicker than Sparks') (the spell pours it); each jump on
 	// from the one struck is Skyrim's own Lightning Bolt
 	(void)from;
 	if (!first) return;
@@ -260,7 +260,7 @@ void DestHeld(float a_delta)
 		const RE::NiPoint3 to = Gun::CrosshairPoint(2500.0f * reach);
 		// (Dec 11, filmed: the stream of small sun-puffs never showed as a beam) one unbroken shaft of sunlight laid from the hand to
 		// where you aim, its flare at both ends (the holy light beam, gauntlet_beam_holy)
-		Gun::BeamLay(4, 2.2f * reach, from, to);   // (to where the strike lands - in game the camera's own ray hit the ground a step ahead)
+		Gun::BeamLay(4, 3.3f * reach, from, to);   // (Dec 11: half again as wide)   // (to where the strike lands - in game the camera's own ray hit the ground a step ahead)
 		sunOn = true;
 		if ((sunHurt -= a_delta) <= 0) {
 			sunHurt = 0.1f;
