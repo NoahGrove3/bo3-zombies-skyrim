@@ -157,7 +157,7 @@ void ReaperSwing(bool a_power)
 	if (now - last < std::chrono::seconds(5)) return;   // (within its 5 s a heavy is a plain heavy blow)
 	last = now;
 	// (Noah, Dec 10, 17:50: cast from the blade; then 20:07: "Instead of making it the angle of the blade make it vertical and visibly
-	// sucking in particles and enemies within 10m of the rift") the blade flings an upright cut of shadowflame; where it stops, 4.5 m
+	// sucking in particles and enemies within 10m of the rift") the blade flings an upright cut of shadowflame; where it stops, 6.5 m
 	// out, the air tears open upright, embers streaming into it, the dead within 10 m drawn in
 	const RE::NiPoint3 dir = Gun::SwingDir();
 	const float roll = -1.5708f;   // (upright)
@@ -165,7 +165,7 @@ void ReaperSwing(bool a_power)
 	Gun::SlashSpec sl;
 	sl.model = "CurseOfAlduin\\fx\\reaper_cut.nif";
 	sl.from = Gun::SwingFrom(), sl.dir = dir, sl.roll = roll;
-	sl.speed = 2400.0f, sl.range = 330.0f, sl.radius = 90.0f, sl.share = 0.15f * pw, sl.throughWorld = true, sl.fec = -1;
+	sl.speed = 2400.0f, sl.range = 450.0f, sl.radius = 90.0f, sl.share = 0.15f * pw, sl.throughWorld = true, sl.fec = -1;
 	sl.onHit = [](RE::Actor* a_a, bool) { if (a_a) Shadowburn(a_a, 3); };
 	sl.onBurst = [dir, share, shut](const RE::NiPoint3& a_at) {
 		Gun::CycloneSpec cs;
