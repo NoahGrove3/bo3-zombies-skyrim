@@ -399,6 +399,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   hole so wind effects and individual purple glowing particles getting sucked through the rift portal." So the Shadowflame Scythe's fire
   covers both faces of the whole blade with tongues off its outline (this replaces "along the edges" for the scythe); the rift has a
   turning wind disc of Skyrim's swirl smoke pouring inward and single violet sparks spiralling into the tear.
+- **Flames toward the tip; the rift a black hole (Dec 10, 21:22-21:23):** "Make the flames on the scythe blade move toward the tip of
+  the blade instead of against the grain" (the fire's rising axis laid along the blade toward its tip). "Make the rift a black hole of
+  shadow flame that sucks in all enemies within 10m then explodes with shadow flame. That should be easier to make than the rift
+  portal" - a round black void, a corona of shadowflame falling into it, three arms of shadowflame spiralling in, single sparks drawn
+  in; the dead within 10 m pulled in for 5 s, then it explodes in shadowflame 4 m round.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

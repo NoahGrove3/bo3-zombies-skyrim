@@ -176,10 +176,13 @@ void ReaperSwing(bool a_power)
 		cs.touch = [](RE::Actor* a_a) { if (a_a && !(Gun::g_riftTest & 4)) Shadowburn(a_a, 3); };
 		cs.burst = [shut](const RE::NiPoint3& a_b) {
 			const int was = Gun::FecElem(-1);
-			Gun::AreaHurt(a_b, kReaperBallR, shut, "");
+			// (Noah, Dec 10, 21:23: "a black hole of shadow flame that sucks in all enemies within 10m then explodes with shadow flame")
+			// it bursts in shadowflame 4 m round it
+			constexpr float kHoleBurst = 280.0f;
+			Gun::AreaHurt(a_b, kHoleBurst, shut, "");
 			Gun::FecElem(was);
-			for (auto* f : NearFoes(a_b, kReaperBallR, 16)) Shadowburn(f, 3);
-			Gun::QueueFx("CurseOfAlduin\\fx\\reaper_burst.nif", a_b + RE::NiPoint3{ 0, 0, 150.0f }, 0.9f, 0.0f, 1.5f, false);   // (smaller: seen close, it washed the view)
+			for (auto* f : NearFoes(a_b, kHoleBurst, 16)) Shadowburn(f, 3);
+			Gun::QueueFx("CurseOfAlduin\\fx\\reaper_burst.nif", a_b + RE::NiPoint3{ 0, 0, 170.0f }, 1.25f, 0.0f, 1.5f, false);
 			Gun::BlastSound("fireball", a_b, 0.8f);
 		};
 		Gun::ElemCyclone(std::move(cs));

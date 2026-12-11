@@ -20,7 +20,8 @@ WORK = ROOT / 'build' / 'reaperrift'
 FIRE, GLINT = 'Effects\\fxfirescrolltilegrey.dds', 'Effects\\fxglowysparksmoving.dds'
 VIOLET, HOT, SHADE, MOTE = '0.62,0.22,1.0', '0.85,0.55,1.0', '0.22,0.06,0.36', '0.80,0.35,1.0'
 SWIRL, SPARKS = 'Effects\\swirltile.dds', 'Effects\\fxsparkfieldparticles.dds'
-HALF_H, HALF_W, MID = 150.0, 34.0, 170.0     # (about 4.3 m tall, 1 m across at its widest, its middle 2.4 m up)
+HALF_H, HALF_W, MID = 150.0, 34.0, 170.0     # (the old tear's measure)
+CORE = 62.0                                   # (Dec 10, 21:23: the black hole's void, about 1.8 m across)
 
 
 def edge(t, seed=3):
@@ -31,16 +32,16 @@ def edge(t, seed=3):
 
 
 def void_tex():
-    W, H = 256, 1024
-    y = np.linspace(1, 0, H)[:, None]; x = np.linspace(-1, 1, W)[None, :]
-    half = np.array([edge(t) / HALF_W for t in y[:, 0]])[:, None] * 0.92
-    d = np.abs(x) / np.maximum(half, 1e-3)
-    a = np.clip((1 - d) * 18, 0, 1)                                   # (clean edges, anti-aliased)
-    rng = np.random.default_rng(5)
-    sw = np.asarray(Image.fromarray((rng.random((64, 16)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)) / 255.0
-    glow = np.clip(1 - d, 0, 1) ** 3 * (0.4 + 0.6 * sw)
-    r, g, b = 0.10 * glow, 0.02 * glow, 0.22 * glow                   # (almost black: a faint violet deep inside)
-    img = np.dstack([r, g, b, a * 0.97]) * 255
+    """the black hole's void: a round disc of black, its edge clean and anti-aliased, a faint violet swirl deep in it"""
+    W = 512
+    y, x = np.mgrid[-1:1:W * 1j, -1:1:W * 1j]
+    d = np.hypot(x, y)
+    a = np.clip((1 - d) * 30, 0, 1)
+    th = np.arctan2(y, x)
+    sw = 0.5 + 0.5 * np.sin(th * 3 + d * 14)
+    glow = np.clip(1 - d, 0, 1) ** 2 * (0.3 + 0.7 * sw) * np.clip(d * 3, 0, 1)
+    r, g, b = 0.12 * glow, 0.02 * glow, 0.26 * glow
+    img = np.dstack([r, g, b, a]) * 255
     TEX.mkdir(parents=True, exist_ok=True); WORK.mkdir(parents=True, exist_ok=True)
     tmp = WORK / 'rift_void.png'; Image.fromarray(img.astype(np.uint8), 'RGBA').save(tmp)
     subprocess.run(['convert', str(tmp), '-define', 'dds:compression=dxt5', '-define', 'dds:mipmaps=8', str(TEX / 'rift_void.dds')], check=True)
@@ -65,53 +66,50 @@ def build():
     ROT[0] = 0.0
     k = 0
     L = [f'out {MESH / "reaper_rift.nif"}']
+    # (Noah, Dec 10, 21:23: "Make the rift a black hole of shadow flame that sucks in all enemies within 10m then explodes with shadow
+    # flame") a round hole of black void, a corona of shadowflame burning round its rim and falling into it, three arms of shadowflame
+    # spiralling in from round it, and the single sparks drawn in along their lanes
     void = void_tex()
-    # the void: one card over the tear
     head(L, 'void', void, '1,1,1', 1.0, 'alpha')
-    L += [V(-HALF_W, -HALF_H, 0, 0, 1), V(HALF_W, -HALF_H, 0, 1, 1), V(HALF_W, HALF_H, 0, 1, 0), V(-HALF_W, HALF_H, 0, 0, 0),
-          't 0 1 2', 't 0 2 3']
-    # its lips: shadowflame burning along both edges, licking outward, scrolling up; thin at the ends (it comes to a point)
-    for side in (-1, 1):
-        head(L, f'lip{"lr"[side > 0]}', FIRE, VIOLET, 2.0, extra=' vscroll=-1.2')
+    L += [V(-CORE, -CORE, 0, 0, 1), V(CORE, -CORE, 0, 1, 1), V(CORE, CORE, 0, 1, 0), V(-CORE, CORE, 0, 0, 0), 't 0 1 2', 't 0 2 3']
+
+    def ring(name, col, scale, r_in, r_out, extra, a_in, a_out, nu=72, nv=4, urep=6.0, twist=0.0):
+        head(L, name, FIRE, col, scale, extra=extra)
+        for j in range(nv + 1):
+            t = j / nv
+            r = r_in + (r_out - r_in) * t
+            for i in range(nu + 1):
+                th = 2 * math.pi * i / nu + twist * t
+                al = (a_in + (a_out - a_in) * t) * math.sin(math.pi * min(1.0, t * 1.0 + 0.0001)) ** 0.0
+                L.append(V(r * math.cos(th), r * math.sin(th), 0, f'{i / nu * urep:.3f}', f'{1 - t:.3f}', 1, 1, 1, f'{al:.3f}'))
+        for j in range(nv):
+            for i in range(nu):
+                a0 = j * (nu + 1) + i; b0 = a0 + nu + 1
+                L.extend([f't {a0} {a0 + 1} {b0}', f't {a0 + 1} {b0 + 1} {b0}'])
+    # the corona: flames standing off the rim, their fire running inward into the hole (scrolled toward it), fading out at their tips
+    ring('corona', VIOLET, 2.2, CORE * 0.82, CORE + 70.0, ' vscroll=1.1', 1.0, 0.0, twist=0.5)
+    # the arms: three bands of shadowflame wound round it and pouring in
+    for k in range(3):
+        head(L, f'arm{k}', FIRE, VIOLET, 1.8, extra=' vscroll=1.4')
         segs, rows = 48, 3
+        th0 = k * 2 * math.pi / 3
         for i in range(segs + 1):
-            t = i / segs
-            y = -HALF_H + 2 * HALF_H * t
-            w0 = edge(t) * 0.85
-            reach = 24 + 34 * math.sin(math.pi * t) ** 0.8          # (how far the flames lick out)
+            s_ = i / segs                                     # (0 far out .. 1 at the rim)
+            r = 330.0 * (1 - s_) ** 1.2 + CORE * 0.9 * s_
+            th = th0 + 2.6 * s_ ** 1.3
+            nx, ny = math.cos(th), math.sin(th)
+            w = 14.0 + 34.0 * (1 - s_)
+            al = min(1.0, s_ / 0.25) * 0.9
             for j in range(rows + 1):
-                k = j / rows
-                x = side * (w0 + reach * k)
-                al = math.sin(math.pi * t) ** 0.6 * (1 - k) ** 1.3
-                L.append(V(x, y, 0, f'{k:.3f}', f'{t * 2.5:.3f}', 1, 1, 1, f'{al:.3f}'))
+                q = j / rows - 0.5
+                L.append(V((r + q * w) * nx, (r + q * w) * ny, 0, f'{j / rows:.3f}', f'{(1 - s_) * 3:.3f}', 1, 1, 1,
+                           f'{al * math.cos(q * math.pi) ** 1.5:.3f}'))
         for i in range(segs):
             for j in range(rows):
                 a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
-                L += [f't {a0} {b0} {a0 + 1}', f't {a0 + 1} {b0} {b0 + 1}']
-    # streams drawn in: fine glints carried along curving paths from up to ~7 m out into the tear, each its own angle, length and
-    # curl (seen in game, one even ring of embers read as a dashed outline - these are scattered, never a ring), scrolling inward,
-    # fading in far out and out as they reach the void
-    # (Noah, Dec 10, 20:35: "For the rift sucking animations make it like a black hole so wind effects and individual purple glowing
-    # particles getting sucked through the rift portal") round the tear, facing you like the tear:
-    #   the wind - Skyrim's dark swirl smoke (textures\effects\swirltile.dds) on a disc round it, turning and flowing inward, faint at
-    #              its rim, thick near the tear, so the air itself is seen pouring in;
-    #   the particles - single violet sparks (textures\effects\fxsparkfieldparticles.dds, a field of separate points) carried along
-    #              thin spiral lanes into the void, each lane its own speed, so every spark is seen travelling in and vanishing.
+                L.extend([f't {a0} {b0} {a0 + 1}', f't {a0 + 1} {b0} {b0 + 1}'])
     import random
     rnd = random.Random(11)
-    nu, nv, R0, R1 = 64, 10, HALF_W * 1.3, 560.0
-    head(L, 'wind', SWIRL, SHADE, 1.0, blend='alpha', extra=' uscroll=0.35 vscroll=0.9')
-    for j in range(nv + 1):
-        s_ = j / nv                                              # (0 at the tear .. 1 the rim)
-        for i in range(nu + 1):
-            th = 2 * math.pi * i / nu
-            r = R0 + (R1 - R0) * s_ ** 1.4
-            al = (1 - s_) ** 1.2 * min(1.0, s_ / 0.08)   # (seen in game at 0.7 it hardly showed)
-            L.append(V(r * math.cos(th), r * math.sin(th) * 0.85, 0, f'{i / nu * 3:.3f}', f'{s_ * 2.2 + 0.6 * i / nu:.3f}', 1, 1, 1, f'{al:.3f}'))
-    for j in range(nv):
-        for i in range(nu):
-            a0 = j * (nu + 1) + i; b0 = a0 + nu + 1
-            L.extend([f't {a0} {a0 + 1} {b0}', f't {a0 + 1} {b0 + 1} {b0}'])
     for n in range(36):
         th0 = rnd.uniform(0, 2 * math.pi)
         r0 = rnd.uniform(250.0, 680.0)
@@ -121,7 +119,7 @@ def build():
         segs = 30
         for i in range(segs + 1):
             s_ = i / segs
-            r = r0 * (1 - s_) ** 1.5 + HALF_W * 0.5 * s_
+            r = r0 * (1 - s_) ** 1.5 + CORE * 0.6 * s_
             th = th0 + curl * s_ ** 1.6
             cx, cy = r * math.cos(th), r * math.sin(th) * 0.85
             tx, ty = -math.sin(th), math.cos(th) * 0.85

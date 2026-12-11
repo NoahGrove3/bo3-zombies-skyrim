@@ -557,6 +557,11 @@ def game_scythe(key='greatscythe'):
     wav = 1.0 + 0.35 * np.sin(seg / 3.1) + 0.2 * np.sin(seg / 1.3 + 1.0)            # (tongues of different heights)
     width = width * wav
     jun = np.clip(np.minimum(np.arange(n_), n_ - 1 - np.arange(n_)) / 12.0, 0, 1)   # (gone at the open ends, by the head)
+    # (Noah, Dec 10, 21:22: "Make the flames on the scythe blade move toward the tip of the blade instead of against the grain") the
+    # fire's rising axis (the texture's v, scrolled) laid along the blade toward its tip: on the outline by the distance round it to
+    # the tip, on the faces along the line from the blade's root to its tip
+    ti = int(np.argmin(dtip)); along = seg[-1] - np.abs(seg - seg[ti])
+    UVr = np.concatenate([np.c_[np.zeros(n_), along / 9.0], np.c_[np.ones(n_), along / 9.0]])
     outer = np.c_[P2[:, 0] + N2[:, 0] * width, P2[:, 1] + N2[:, 1] * width, np.zeros(n_)]
     Vr = np.concatenate([inner, outer])
     al = np.r_[jun * 0.95, np.zeros(n_)]
@@ -581,11 +586,12 @@ def game_scythe(key='greatscythe'):
     from scipy.spatial import cKDTree
     dd, ii = cKDTree(P2).query(pts)
     fa = jun[ii] * np.clip(0.55 + 0.45 * np.clip(dd / 6.0, 0, 1), 0, 1) * 0.8       # (strongest in the blade's middle, its root fading)
+    root0 = (P2[0] + P2[-1]) / 2.0; dir0 = bl['tip'] - root0; dir0 = dir0 / np.linalg.norm(dir0); side0 = np.array([-dir0[1], dir0[0]])
     for sgn in (-1, 1):
         Vf = np.c_[pts, np.full(len(pts), sgn * (W[key]['blade'] + 0.5))]
         Ff = [tuple(t) if sgn > 0 else (t[0], t[2], t[1]) for t in keep]
         fx.mesh(f'{key}_shadowface{"ab"[sgn > 0]} tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.4 blend=add vscroll=-1.0',
-                kit(Vf), kit(np.tile([[0, 0, sgn * 1.0]], (len(pts), 1))), np.c_[pts[:, 0] / 14.0, pts[:, 1] / 14.0], Ff, alpha=fa)
+                kit(Vf), kit(np.tile([[0, 0, sgn * 1.0]], (len(pts), 1))), np.c_[(pts - root0) @ side0 / 14.0, (pts - root0) @ dir0 / 14.0], Ff, alpha=fa)
     pw.finish(M, key, mats, fx.L, 'WeaponBack')
     Vb = kit(body['V']); Nb = kit(body['N']); span = float(np.ptp(Vb, axis=0).max())
     print('game:', key)
