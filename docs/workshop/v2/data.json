@@ -4384,6 +4384,30 @@
   {
    "when": "2026-12-10",
    "sys": "alchemist",
+   "q": "The rift",
+   "pick": "A black hole of shadowflame: pulls all within 10 m, then explodes",
+   "where": "chat",
+   "done": "Built in 3444eda."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The scythe's flames",
+   "pick": "Engulf the whole blade, moving toward its tip",
+   "where": "chat",
+   "done": "Built in 3444eda."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
+   "q": "The rift",
+   "pick": "Upright, visibly pulling particles and the dead within 10 m",
+   "where": "chat",
+   "done": "Built in b04ebb7."
+  },
+  {
+   "when": "2026-12-10",
+   "sys": "alchemist",
    "q": "The rift's look",
    "pick": "Cast from the blade at the swing's angle",
    "where": "chat",
@@ -6783,6 +6807,26 @@
   }
  ],
  "builds": [
+  {
+   "sha": "3444eda",
+   "when": "2026-12-10 21:35",
+   "what": "The black hole of shadowflame (explodes 4 m round); the blade engulfed, its fire running to the tip."
+  },
+  {
+   "sha": "42f4f60",
+   "when": "2026-12-10 21:18",
+   "what": "The pull waits for the swing and never touches a zombie within your reach (Havok crash)."
+  },
+  {
+   "sha": "6e6e561",
+   "when": "2026-12-10 21:04",
+   "what": "The pull never sets a zombie down by a fallen body (Havok crash)."
+  },
+  {
+   "sha": "b04ebb7",
+   "when": "2026-12-10 20:16",
+   "what": "The rift upright, the dead within 10 m pulled in."
+  },
   {
    "sha": "90d1f44",
    "when": "2026-12-10 18:45",
@@ -11598,6 +11642,13 @@
      "note": "The fireball looks great but the tornado looks bad - what instead? Then: make the rift's slash appear from the angle the blade is swung, so the scythe casts it.",
      "choice": "Reaper's rift, 5 s",
      "done": "Built in d84365d - 90d1f44 and filmed."
+    },
+    {
+     "when": "2026-12-10 20:07-21:23",
+     "where": "chat",
+     "note": "The rift upright, pulling particles and enemies within 10 m; then the blade engulfed in flame moving toward the tip; then the rift a black hole of shadowflame that explodes.",
+     "choice": "",
+     "done": "Built in b04ebb7 - 3444eda and filmed."
     }
    ]
   },

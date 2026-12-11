@@ -18,8 +18,8 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = '90d1f44'          # (what's on his PC now)
-UPDATED = 'Dec 10, 2026, 6:55 pm'
+BUILD = '3444eda'          # (what's on his PC now)
+UPDATED = 'Dec 10, 2026, 9:45 pm'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
 SICKLE_GAME = '/_blob/9b98743b711b2724b73720b8b28e6a9b'
@@ -108,12 +108,13 @@ ALCH = class_section('alchemist', 'Alchemist', '#4aa85c',
          "Cut on your ElevenLabs picture (the blade traced clean, the shaft turned round, the pommel's four spikes): its own colours in full at "
          "4K, every face drawn from both sides, only the blade and metal shining (the wood and leather matte), the right hand at the middle of "
          "the handle. Light: a violet fireball (Skyrim's own fireball) that bursts 3 m round where it lands (you: Keep). Heavy: the Reaper's "
-         "rift - the blade flings a cut of shadowflame at the swing's own angle, and 4.5 m out the air tears open along that line: a "
-         "jagged slit of black void, its lips burning in Skyrim's scrolling fire, dragging the dead within 5 m to it for 5 s (never "
-         "through walls), then it snaps shut in a violet burst. The tornado and the Reaper's Sweep are removed.",
-         'Installed (90d1f44) and filmed: the rift close and far. Your Keep / Redo.', ref='wl_mutagen',
+         "rift - the blade flings an upright cut of shadowflame, and 6.5 m out it opens a black hole of shadowflame: a round black void, "
+         "a corona of shadowflame falling into it, three arms of shadowflame spiralling in and single violet sparks drawn in along their "
+         "lanes; the dead within 10 m are pulled to it for 5 s (never through walls), then it explodes in shadowflame 4 m round. The "
+         "blade's own fire now engulfs the whole blade, running toward its tip. The tornado and the Reaper's Sweep are removed.",
+         'Installed (3444eda) and filmed: the blade, the black hole close and far. Your Keep / Redo.', ref='wl_mutagen',
          imgs=[['/_blob/06259b25f0f5eb94c39144348abea803', 'In your game']],
-         numbers=[['Fireball', "40% of a zombie's health to all within 3 m + the Shadowflame burn"], ['Rift', '5 s cooldown; open 5 s; draws in the dead within 5 m to a ring round it; 5% every third of a second to those at its heart + the Shadowflame burn'], ['Its cut', "15% to all it passes"], ['Snapping shut', "50% to all within 3 m + the Shadowflame burn"], ['Shadowflame burn', '2 s at twice the fire burn']]),
+         numbers=[['Fireball', "40% of a zombie's health to all within 3 m + the Shadowflame burn"], ['Black hole', '5 s cooldown; open 5 s; draws in the dead within 10 m to a ring round it (not those within your reach); 5% every third of a second to those at its heart + the Shadowflame burn'], ['Its cut', "15% to all it passes"], ['Exploding', "50% to all within 4 m + the Shadowflame burn"], ['Shadowflame burn', '2 s at twice the fire burn']]),
     now=True)
 
 SUMM = class_section('summoner', 'Summoner', '#b284ff',
@@ -174,10 +175,11 @@ PHASES = [
 ]
 
 NOW = dict(
-    doing="Installed 90d1f44 and filmed: the Shadowflame Scythe's new heavy, the Reaper's rift, cast from the blade at the swing's angle. Your Keep / Redo on the clips.",
+    doing="Installed 3444eda and filmed: the Shadowflame Scythe's blade engulfed in fire running to its tip, and its heavy a black hole of shadowflame pulling the dead in from 10 m, then exploding. Your Keep / Redo on the clips.",
     next=['Then the Summoner (its six summons, its staff from your picture).', 'Still open: the mouse feeling too fast.'],
     latest=[
-        "<b>The Reaper's rift</b> replaces the tornado (5 s): the blade flings a cut of shadowflame at the swing's angle and the air tears open along it, drawing the dead in for 5 s before snapping shut. Found while filming: Havok crashed when a zombie died while being drawn in - it now lets go of each with a third of its life left.",
+        "<b>The black hole</b> (Dec 10 evening): the rift is now a black hole of shadowflame pulling the dead in from 10 m, then exploding 4 m round; the blade's fire engulfs the whole blade and runs toward its tip. Two more Havok crashes found while filming - the pull no longer sets a zombie down by a fallen body, never touches one within your reach, and starts after the swing.",
+        "<b>The Reaper's rift</b> replaced the tornado (5 s): the blade flings a cut of shadowflame at the swing's angle and the air tears open along it, drawing the dead in for 5 s before snapping shut. Found while filming: Havok crashed when a zombie died while being drawn in - it now lets go of each with a third of its life left.",
         "<b>The Shadowflame Scythe</b>, from your picture, is the Alchemist's wonder: a violet fireball on the light (3 m burst, your Keep), the Reaper's rift on the heavy; the Reaper's Sweep removed.",
         "<b>Its model</b>: textures in full at 4K, every face drawn from both sides, only the blade and metal shine, the right hand at the handle's middle. (Found: its handle had overrun the most triangles a shape can hold, so the whole scythe was unseen - fixed.)",
         "<b>The tally marks</b>: the glow behind them is gone and only the ember in each groove shows, with smooth pointed edges (no oval in daylight either).",
@@ -185,7 +187,7 @@ NOW = dict(
     ])
 
 STEPS = [
-    dict(id='dec10_scythe', what='Try the Shadowflame Scythe', how='Installed (90d1f44): light for the fireball, heavy for the Reaper\'s rift (5 s). Keep / Redo on its card, or tell me.'),
+    dict(id='dec10_scythe', what='Try the Shadowflame Scythe', how='Installed (3444eda): light for the fireball, heavy for the black hole (5 s). Keep / Redo on its card, or tell me.'),
     dict(id='dec10_recdel', what='Delete My Games\\Skyrim Special Edition\\SKSE\\CurseOfAlduin-rec\\_to_delete when you like', how='Old raw video frames moved aside (deleting was off this session); Data\\_to_delete\\tornado_tests holds two test models.'),
     dict(id='dec10_spells', what='Try the six spells and the mace swings', how='Installed: each spell in either hand, both hands together, at each tier.'),
     dict(id='dec8_spellmods', what='Delete Data\\_to_delete\\spellmods_dec8 when you are sure', how='It holds the spell mods taken out today and the old Plugins.txt. To put one back, move its files into Data and add its line back.'),
