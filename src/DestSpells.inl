@@ -134,6 +134,16 @@ void VoidRift(int a_t, float a_mult, float a_reach)
 	sl.onBurst = [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
 		const bool legend = a_t >= 3;
 		const float size = legend ? 2.0f : 1.0f;
+		// (Dec 11, filmed: two rifts open at once dragged the same zombie two ways and Havok crashed) one rift at a time - while one is
+		// open, another bolt only bursts in the void where it lands
+		static auto openUntil = std::chrono::steady_clock::time_point{};
+		const auto now = std::chrono::steady_clock::now();
+		if (now < openUntil) {
+			Gun::QueueFx(DestFx("void_implode"), a_at + RE::NiPoint3{ 0, 0, 40.0f }, 0.5f, 0.0f, 1.0f, false);
+			for (auto* f : NearFoes(a_at, 160.0f, 8)) DestHurt(f, 0.25f * AlchPow(a_t) * a_mult);
+			return;
+		}
+		openUntil = now + std::chrono::milliseconds(static_cast<int>((legend ? 5.0f : 3.0f) * 1000.0f) + 300);
 		Gun::CycloneSpec cs;
 		cs.model = DestFx("void_rift");
 		cs.from = a_at + RE::NiPoint3{ 0, 0, 20.0f }, cs.fwd = { 0, 1, 0 }, cs.dist = 0.0f, cs.life = legend ? 5.0f : 3.0f;
@@ -234,25 +244,19 @@ void DestHeld(float a_delta)
 		ChainBolt(DestTier(kChainLightning), n == 2 ? kDualMult : 1.0f, n == 2 ? kDualReach : 1.0f);
 	} else if (!n) chain = 0;
 	// Sunbeam: sunlight flown from the hand in a fast unbroken stream, burning all along it; at Legendary its end scorches the ground
-	static float puff = 0, sunHurt = 0, scorch = 0;
+	static float sunHurt = 0, scorch = 0;
+	static bool sunOn = false;
 	if (const int n = hands(kSunbeam); n) {
 		g_castHand = pouring[1] == kSunbeam ? 1 : 0;
 		const int t = DestTier(kSunbeam);
 		const float mult = n == 2 ? kDualMult : 1.0f, reach = n == 2 ? kDualReach : 1.0f;
 		const RE::NiPoint3 from = AlchFrom();
 		const RE::NiPoint3 to = Gun::CrosshairPoint(2500.0f * reach);
-		if ((puff -= a_delta) <= 0) {
-			puff = 0.035f;
-			Gun::SlashSpec sl;
-			sl.model = DestFx("sun_puff");
-			sl.from = from, sl.keepFrom = true;
-			RE::NiPoint3 d = to - from;
-			const float len = std::max(100.0f, d.Length());
-			d.Unitize();
-			sl.dir = d, sl.speed = 3200.0f, sl.range = len, sl.radius = 1.0f, sl.scale = 1.0f;
-			sl.bolt = true, sl.throughWorld = true, sl.damage = 0.0f, sl.share = 0.0f;
-			Gun::Slash(sl);
-		}
+		// (Dec 11, filmed: the stream of small sun-puffs never showed as a beam) one unbroken shaft of sunlight laid from the hand to
+		// where you aim, its flare at both ends (the holy light beam, gauntlet_beam_holy)
+		RE::NiPoint3 beamTo;
+		Gun::StaffBeam(4, 0.9f * reach, from, beamTo);
+		sunOn = true;
 		if ((sunHurt -= a_delta) <= 0) {
 			sunHurt = 0.1f;
 			const auto struck = Gun::LineHurt(from, to, 70.0f * reach, 0.04f * AlchPow(t) * mult);   // (40% of a zombie's health a second)
@@ -263,7 +267,7 @@ void DestHeld(float a_delta)
 			Gun::QueueFx(DestFx("sun_scorch"), to, reach, 0.0f, 2.0f, true);
 			g_alchPatches.push_back({ to, 0.0f, 2.0f, 0.0f, 150.0f * reach, t, kFireSalts, mult });
 		}
-	}
+	} else if (sunOn) { sunOn = false; Gun::GauntletBeamOff(); }
 }
 
 // (once) each spell's cast sounds and hand light Skyrim's own: Firebolt's, Ice Spike's, Lightning Bolt's, Firebolt's (the missiles),
