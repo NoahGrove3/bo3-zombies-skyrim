@@ -423,6 +423,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   with the color of the liquid inside. make the liquid swirling around and glowing with a casting animation visual" - the wood, leather
   and brass matte; the vial a closed glass ball; inside it two turning shells of Skyrim's swirl smoke in the brew's colour, lit at rest
   and brighter while it pours; while it casts, fine sparks race round the ball (tools/catalystwand.py, src/WonderProps.inl).
+- **The Catalyst Wand shorter (Dec 11, from its preview):** his pick **Shorter wand** (about 3/4 the length, a hand wand: 35 units made
+  26). Tonight (00:01): "dont use my pc for the rest of the night im going to be using it so lets get as much done then test later so show
+  me previews for me to finalize" - previews rendered off his PC until he says; his picks for the night: **Update the workshop**,
+  **Alchemist's last pieces**.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

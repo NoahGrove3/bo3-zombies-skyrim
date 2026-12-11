@@ -24,9 +24,10 @@ from throwdagger import Mesh, grid_faces, tileable, tool, rename_root
 
 ROOT = g.ROOT
 WORK = ROOT / 'build' / 'catalystwand'
-FOOT, SHAFT_TOP = -7.0, 20.6
-CUP = (20.2, 22.6)
-VIAL_C, VIAL_R = 24.9, 1.75
+# (Noah, Dec 11, from its preview: "Shorter wand" - about 3/4 the length, more a hand wand: 35 units made 26)
+FOOT, SHAFT_TOP = -6.2, 12.0
+CUP = (11.6, 14.0)
+VIAL_C, VIAL_R = 16.3, 1.75
 MUZZLE = VIAL_C + VIAL_R + 0.3   # (where its bolts leave: just over the ball's top)
 
 
@@ -45,7 +46,7 @@ def build(tex):
     f0 = FOOT
     knob = [(f0 - 1.3, 0.0), (f0 - 1.2, 0.3), (f0 - 0.9, 0.62), (f0 - 0.4, 0.78), (f0 + 0.1, 0.74), (f0 + 0.5, 0.66), (f0 + 0.9, 0.7), (f0 + 1.1, 0.6)]
     M.add('Brass', 'brass', *ms.blathe(knob, 32))
-    for zc in (6.6, 12.5, 17.4):
+    for zc in (6.4, 9.6):
         r = float(wand_r(zc)); w = 0.28
         prof = [(zc - w - 0.06, r - 0.02), (zc - w, r + 0.07), (zc - w * 0.4, r + 0.12), (zc, r + 0.1), (zc + w * 0.4, r + 0.12), (zc + w, r + 0.07), (zc + w + 0.06, r - 0.02)]
         M.add('Brass', 'brass', *ms.blathe(prof, 32))
@@ -67,7 +68,7 @@ def build(tex):
         P, N, UV, F = ms.btube(np.array(pts), np.linspace(0.16, 0.08, len(pts)), 8)
         M.add('Brass', 'brass', P, N, UV, F)
     # the grip: the staff's leather wrap, wound up the wand
-    g0, g1, nr, nc = -5.6, 5.6, 90, 28
+    g0, g1, nr, nc = -5.0, 5.0, 80, 28
     zz = np.linspace(g0, g1, nr); th = np.linspace(0, 2 * np.pi, nc + 1)
     Z, T = np.meshgrid(zz, th, indexing='ij')
     ph = T / (2 * np.pi) + (Z - g0) / 0.8

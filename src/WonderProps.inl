@@ -82,7 +82,7 @@ namespace Props
 	RE::NiAVObject* g_staff[2]{};   // [body: third, first]
 	RE::NiAVObject* g_liquid[2]{};
 	float           g_pistolPose[6]{ 0, 0, 0, 0, 0, 0 };   // (its turn in the hand, degrees x y z, and its offset: dev pistolpose)
-	constexpr RE::NiPoint3 kMuzzle{ 0.0f, 26.95f, 0.0f };   // (just over the Catalyst Wand's glass ball, in the model's own frame: tools/catalystwand.py MUZZLE)
+	constexpr RE::NiPoint3 kMuzzle{ 0.0f, 18.35f, 0.0f };   // (just over the Catalyst Wand's glass ball, in the model's own frame: tools/catalystwand.py MUZZLE)
 	// poison, fire, frost, shock, deathbell, drain (the six spells' own colours)
 	constexpr float kGlobeCol[6][3] = { { 0.35f, 1.0f, 0.25f }, { 1.0f, 0.42f, 0.08f }, { 0.45f, 0.8f, 1.0f }, { 0.55f, 0.65f, 1.0f }, { 0.6f, 0.28f, 1.0f }, { 1.0f, 0.12f, 0.12f } };
 	void TickGauntlet(float a_delta)
