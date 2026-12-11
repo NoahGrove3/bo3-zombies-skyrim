@@ -118,15 +118,15 @@
         "formType": "Weapon",
         "formId": {
           "anyOf": [
-            "CurseOfAlduin.esp|D99"
+            "CurseOfAlduin.esp|FAF"
           ]
         }
       },
       "assign": {
-        "subTypeDisplay": "Quarterstaff",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_staff",
-        "iconColor": "#ffc94a"
+        "subTypeDisplay": "Javelin",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "javelin",
+        "iconColor": "#e8e8e8"
       }
     },
     {
@@ -134,14 +134,14 @@
         "formType": "Weapon",
         "formId": {
           "anyOf": [
-            "CurseOfAlduin.esp|D10"
+            "CurseOfAlduin.esp|D99"
           ]
         }
       },
       "assign": {
-        "subTypeDisplay": "Quarterstaff",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_staff",
+        "subTypeDisplay": "Wand",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand",
         "iconColor": "#e8e8e8"
       }
     },
@@ -156,168 +156,8 @@
       },
       "assign": {
         "subTypeDisplay": "Wand",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_staff",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|D77"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Scythe",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_battleaxe",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|D1E"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Rapier",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_sword",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|EE5"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Claws",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_dagger",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|EE6"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Claws",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_dagger",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|EE8"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Claws",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_dagger",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|EE7"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Pike",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_greatsword",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|EE9"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Rapier",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_sword",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|EC4"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Pike",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_greatsword",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|EC2"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Quarterstaff",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_staff",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|EC0"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Halberd",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_battleaxe",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand",
         "iconColor": "#e8e8e8"
       }
     },
@@ -332,8 +172,200 @@
       },
       "assign": {
         "subTypeDisplay": "Wand",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D77"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Sickle",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "sickle",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D10"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Staff",
         "iconSource": "skyui/icons_item_psychosteve.swf",
         "iconLabel": "weapon_staff",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|F12"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Staff",
+        "iconSource": "skyui/icons_item_psychosteve.swf",
+        "iconLabel": "weapon_staff",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D1E"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Rapier",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE9"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Rapier",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE5"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Claws",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE6"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Claws",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE8"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Claws",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE7"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Pike",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC4"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Pike",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC0"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Halberd",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "halberd",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC2"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Quarterstaff",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "quarterstaff",
         "iconColor": "#e8e8e8"
       }
     },
@@ -348,8 +380,8 @@
       },
       "assign": {
         "subTypeDisplay": "Scythe",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_battleaxe",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe",
         "iconColor": "#e8e8e8"
       }
     },
@@ -364,8 +396,8 @@
       },
       "assign": {
         "subTypeDisplay": "Scythe",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_battleaxe",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe",
         "iconColor": "#e8e8e8"
       }
     },
@@ -380,8 +412,8 @@
       },
       "assign": {
         "subTypeDisplay": "Scythe",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_battleaxe",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe",
         "iconColor": "#e8e8e8"
       }
     },
@@ -396,8 +428,8 @@
       },
       "assign": {
         "subTypeDisplay": "Scythe",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_battleaxe",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe",
         "iconColor": "#e8e8e8"
       }
     },
@@ -412,8 +444,72 @@
       },
       "assign": {
         "subTypeDisplay": "Scythe",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_battleaxe",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|96C"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Scythe",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E90"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Maul",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40B"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Maul",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul",
+        "iconColor": "#e8e8e8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40F"
+          ]
+        }
+      },
+      "assign": {
+        "subTypeDisplay": "Club",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul",
         "iconColor": "#e8e8e8"
       }
     },

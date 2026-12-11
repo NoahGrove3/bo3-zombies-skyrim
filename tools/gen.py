@@ -478,16 +478,25 @@ for _e, _c in _FLASKCOL.items():
                               "iconLabel": "weapon_staff" if _e == 'philosopher' else "default_potion", "iconColor": _c}})   # (Noah: the Flask Lock Pistol "still has the old potion icon instead of the staff icon")
 # (Noah: "the Radiant Quarterstaff says that the weapon type is Warhammer ... the weapon icon ... a hammer that's blue when it
 # should be the staff") the weapons that wear Animated Armoury's and Fulcimentum's looks: their own kind and icon
-_KINDS = [('riftblade', 'Quarterstaff', 'weapon_staff'), ('carianblade', 'Wand', 'weapon_staff'), ('alchknife', 'Scythe', 'weapon_battleaxe'),
-          ('madness', 'Rapier', 'weapon_sword'), ('tab_stormtalons', 'Claws', 'weapon_dagger'), ('tab_talons', 'Claws', 'weapon_dagger'),
-          ('tab_cinderclaws', 'Claws', 'weapon_dagger'), ('tab_wyrmspine', 'Pike', 'weapon_greatsword'), ('tab_frostmourn', 'Rapier', 'weapon_sword'),
-          ('tab_eclipse', 'Pike', 'weapon_greatsword'), ('tab_lanternwick', 'Quarterstaff', 'weapon_staff'), ('tab_riverstone', 'Halberd', 'weapon_battleaxe'),
-          ('tab_wanderstar', 'Wand', 'weapon_staff'), ('tab_silverscythe', 'Scythe', 'weapon_battleaxe'), ('tab_bonereaper', 'Scythe', 'weapon_battleaxe'),
-          ('tab_wyrmtooth', 'Scythe', 'weapon_battleaxe'), ('tab_bloodmoon', 'Scythe', 'weapon_battleaxe'), ('priest_vokun', 'Scythe', 'weapon_battleaxe')]
-for _k, _sub, _icon in _KINDS:
+# (Noah, Dec 11, 12:14: "update the inventory icons for all of our modded weapons so it actually shows what the weapon is ... the javelin
+# inventory icon should be a javelin, not a staff. And the wand icon should look like a wand") each its own kind and our own icon for it
+# (tools/weaponicons.py: Interface/CurseOfAlduin/weaponicons.swf), or SkyUI's own where SkyUI has the right one
+_OURS = 'CurseOfAlduin/weaponicons.swf'
+_SKY = 'skyui/icons_item_psychosteve.swf'
+_KINDS = [('javelin', 'Javelin', _OURS, 'javelin'), ('flaskweap_philosopher', 'Wand', _OURS, 'wand'), ('carianblade', 'Wand', _OURS, 'wand'),
+          ('tab_wanderstar', 'Wand', _OURS, 'wand'), ('alchknife', 'Sickle', _OURS, 'sickle'), ('riftblade', 'Staff', _SKY, 'weapon_staff'),
+          ('soulcaller', 'Staff', _SKY, 'weapon_staff'), ('madness', 'Rapier', _OURS, 'rapier'), ('tab_frostmourn', 'Rapier', _OURS, 'rapier'),
+          ('tab_stormtalons', 'Claws', _OURS, 'claws'), ('tab_talons', 'Claws', _OURS, 'claws'), ('tab_cinderclaws', 'Claws', _OURS, 'claws'),
+          ('tab_wyrmspine', 'Pike', _OURS, 'pike'), ('tab_eclipse', 'Pike', _OURS, 'pike'), ('tab_riverstone', 'Halberd', _OURS, 'halberd'),
+          ('tab_lanternwick', 'Quarterstaff', _OURS, 'quarterstaff'), ('tab_silverscythe', 'Scythe', _OURS, 'scythe'),
+          ('tab_bonereaper', 'Scythe', _OURS, 'scythe'), ('tab_wyrmtooth', 'Scythe', _OURS, 'scythe'), ('tab_bloodmoon', 'Scythe', _OURS, 'scythe'),
+          ('priest_vokun', 'Scythe', _OURS, 'scythe'), ('reaper_scythe', 'Scythe', _OURS, 'scythe'), ('priest_morokei', 'Maul', _OURS, 'maul'),
+          ('tab_fushammer', 'Maul', _OURS, 'maul'), ('tab_giantclub', 'Club', _OURS, 'maul')]
+_rules = [r for r in _rules if not (r['match'].get('formType') == 'Weapon' and f'CurseOfAlduin.esp|{IDS[("WEAP", "flaskweap_philosopher")]:X}' in r['match']['formId']['anyOf'])]
+for _k, _sub, _src, _icon in _KINDS:
     if ('WEAP', _k) not in IDS: print('no WEAP', _k); continue
     _rules.append({"match": {"formType": "Weapon", "formId": {"anyOf": [f'CurseOfAlduin.esp|{IDS[("WEAP", _k)]:X}']}},
-                   "assign": {"subTypeDisplay": _sub, "iconSource": "skyui/icons_item_psychosteve.swf", "iconLabel": _icon, "iconColor": "#e8e8e8"}})
+                   "assign": {"subTypeDisplay": _sub, "iconSource": _src, "iconLabel": _icon, "iconColor": "#e8e8e8"}})
 _leg = [f'{r["plugin"]}|{int(r["formId"], 16):X}' for r in S['coffer_spells']['rows'] if int(r.get('tier', 0)) >= 3]
 if _leg:
     _rules.append({"match": {"formType": "Spell", "formId": {"anyOf": _leg}},
