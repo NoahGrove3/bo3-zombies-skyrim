@@ -75,7 +75,9 @@ void IceLance(int a_t, float a_mult, float a_reach)
 	Gun::SlashSpec sl;
 	sl.model = DestFx("icelance_bolt");
 	sl.from = AlchFrom(), sl.dir = AlchDir(2400.0f), sl.keepFrom = true;
-	sl.speed = 2600.0f, sl.range = 2400.0f * a_reach, sl.radius = 60.0f, sl.scale = 1.0f;
+	// (Noah, Dec 11: "Skyrim's real projectiles") the spear seen is Skyrim's own Ice Spike (the spell launches it); ours flies unseen
+	// beside it at its speed and does the piercing, the slow and the shatter
+	sl.speed = 2500.0f, sl.range = 2400.0f * a_reach, sl.radius = 60.0f, sl.scale = 0.001f;
 	sl.bolt = true, sl.stopOnHit = false, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;   // (it pierces the line)
 	sl.onHit = [a_t, a_mult](RE::Actor* a, bool) {
 		if (!a || a->IsDead()) return;
@@ -204,8 +206,9 @@ void ChainBolt(int a_t, float a_mult, float a_reach)
 	};
 	// (Dec 11, filmed: Skyrim's own bolt cast from your body went straight up when nothing stood in the line) the first bolt drawn
 	// from the casting hand to the one it strikes - or to where you aim when none does
-	Gun::LightningArc(from, first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(1800.0f), 0.0f);
-	(void)lb; (void)pc;
+	// (Noah, Dec 11: "Skyrim's real projectiles") the beam from the hand is Sparks' own lightning (the spell pours it); each jump on
+	// from the one struck is Skyrim's own Lightning Bolt
+	(void)from;
 	if (!first) return;
 	Gun::QueueFx(DestFx("chain_hit"), Gun::FoeCentre(first), 1.0f, 0.0f, 0.5f, false);
 	DestHurt(first, 0.3f * AlchPow(a_t) * a_mult);
@@ -221,7 +224,7 @@ void ChainBolt(int a_t, float a_mult, float a_reach)
 		}
 		if (!next) break;
 		const float delay = 0.06f * static_cast<float>(n + 1);
-		Gun::LightningArc(Gun::FoeCentre(at), Gun::FoeCentre(next), delay);   // (each arc between the two it joins)
+		Tasks::Later(delay, [bolt, h0 = at->GetHandle(), h1 = next->GetHandle()]() { auto a0 = h0.get(); auto a1 = h1.get(); if (a0 && a1) bolt(a0.get(), a1.get()); });
 		Tasks::Later(delay, [h = next->GetHandle(), a_t, a_mult]() { if (auto a = h.get(); a && !a->IsDead()) DestHurt(a.get(), 0.2f * AlchPow(a_t) * a_mult); });
 		hit.push_back(next);
 		at = next;
@@ -257,7 +260,7 @@ void DestHeld(float a_delta)
 		const RE::NiPoint3 to = Gun::CrosshairPoint(2500.0f * reach);
 		// (Dec 11, filmed: the stream of small sun-puffs never showed as a beam) one unbroken shaft of sunlight laid from the hand to
 		// where you aim, its flare at both ends (the holy light beam, gauntlet_beam_holy)
-		Gun::BeamLay(4, 0.9f * reach, from, to);   // (to where the strike lands - in game the camera's own ray hit the ground a step ahead)
+		Gun::BeamLay(4, 2.2f * reach, from, to);   // (to where the strike lands - in game the camera's own ray hit the ground a step ahead)
 		sunOn = true;
 		if ((sunHurt -= a_delta) <= 0) {
 			sunHurt = 0.1f;
