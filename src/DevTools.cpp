@@ -1229,6 +1229,27 @@ namespace coa
 				for (auto* sp : DevAddedSpells()) if (sp && player->HasSpell(sp)) player->RemoveSpell(sp), ++n;
 				DevAddedSpells().clear();
 				logger::info("dev: arclean - {} spells taken back", n);
+			} else if (cmd == "artmodel") {   // artmodel <MGEF hex> <nif under Meshes>: (Dec 11, the spells' look reel) a spell's hand art swapped live
+				std::string hex, path;
+				in >> hex >> path;
+				RE::FormID id = 0;
+				try { id = static_cast<RE::FormID>(std::stoul(hex, nullptr, 16)); } catch (...) {}
+				auto* mg = RE::TESForm::LookupByID<RE::EffectSetting>(id);
+				if (mg && mg->data.castingArt) { mg->data.castingArt->SetModel(path.c_str()); logger::info("dev: {} hand art now {}", mg->GetName(), path); }
+				else logger::info("dev: artmodel - no effect {} with hand art", hex);
+			} else if (cmd == "chainbeam") {   // chainbeam 0|1: Chain Lightning's laid shock beam off / on (the look reel)
+				int v = 1;
+				in >> v;
+				Gun::g_chainBeam = v != 0;
+				logger::info("dev: chainbeam {}", v);
+			} else if (cmd == "mgefproj") {   // mgefproj <MGEF hex> <PROJ hex | 0>: (Dec 11, the look reel) the projectile a spell launches, swapped live
+				std::string hex, proj;
+				in >> hex >> proj;
+				RE::FormID id = 0, pid = 0;
+				try { id = static_cast<RE::FormID>(std::stoul(hex, nullptr, 16)); pid = static_cast<RE::FormID>(std::stoul(proj, nullptr, 16)); } catch (...) {}
+				auto* mg = RE::TESForm::LookupByID<RE::EffectSetting>(id);
+				auto* pr = pid ? RE::TESForm::LookupByID<RE::BGSProjectile>(pid) : nullptr;
+				if (mg) { mg->data.projectileBase = pr; logger::info("dev: {} launches {}", mg->GetName(), pr ? pr->GetName() : "nothing"); }
 			} else if (cmd == "fxreload") {
 				Gun::DevFxReload();
 			} else if (cmd == "swing") {  // swing <0 light|1 heavy>: the weapon in hand's swing effects

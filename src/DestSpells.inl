@@ -256,8 +256,8 @@ void DestHeld(float a_delta)
 		g_castHand = pouring[1] == kChainLightning ? 1 : 0;
 		const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(2600.0f);
 		RE::Actor* first = DestFirst(from, dir, 2600.0f);
-		Gun::BeamLay(2, 1.6f * (n == 2 ? kDualReach : 1.0f), from, first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(2600.0f));
-		chainOn = true;
+		if (Gun::g_chainBeam) Gun::BeamLay(2, 1.6f * (n == 2 ? kDualReach : 1.0f), from, first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(2600.0f));
+		chainOn = Gun::g_chainBeam;
 	} else if (chainOn) { chainOn = false; if (!hands(kSunbeam)) Gun::GauntletBeamOff(); }
 	// Sunbeam: sunlight flown from the hand in a fast unbroken stream, burning all along it; at Legendary its end scorches the ground
 	static float sunHurt = 0, scorch = 0;

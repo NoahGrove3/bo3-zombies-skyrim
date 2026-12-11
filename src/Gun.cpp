@@ -174,7 +174,10 @@ namespace coa
 				// (Dec 9, testing the sickle: with a flask in the other hand the swap sent the left button to the flask's hand - the flask
 				// swung like a second blade and the sickle never did) with a flask in either hand the buttons go as the throw reads them:
 				// the left button the right hand (the sickle), the right button the left hand (its flask, thrown by OnButton)
-				const bool flask = Classes::FlaskElementInHand(true) >= 0 || Classes::FlaskElementInHand(false) >= 0;
+				// (Dec 11, filmed: the Catalyst Wand counted as a flask, so with it in hand the buttons stayed crossed - the right button swung
+				// the other hand and the wand never poured) only a thrown flask keeps them crossed; the wand (6) is a hand's weapon like any
+				auto thrown = [](bool l) { const int e = Classes::FlaskElementInHand(l); return e >= 0 && e < 6; };
+				const bool flask = thrown(true) || thrown(false);
 				if (a_event && a_event->GetDevice() == RE::INPUT_DEVICE::kMouse && !flask) {
 					if (auto* ue = RE::UserEvents::GetSingleton()) {
 						if (a_event->QUserEvent() == ue->rightAttack) {
@@ -4533,6 +4536,15 @@ namespace coa
 				if (Tablet::ThrowInHand(left)) {   // (Nov 27: the Tablet's Sweetroll, Lil' Atronach, the Egg Sac - thrown like a flask)
 					if (down) Tablet::ThrowPress(left);
 					return true;
+				}
+				// (Dec 11: the Catalyst Wand's buttons go the natural way round with the mouse - the button on its own side - as the swap above
+				// sends them; a thrown flask keeps the crossed way)
+				const bool mouse = a_event->GetDevice() == RE::INPUT_DEVICE::kMouse;
+				const bool wandSide = mouse ? IsFireButton(a_event) : left;
+				if (Classes::FlaskElementInHand(wandSide) == 6) {
+					if (down) Classes::FlaskAttack(wandSide);
+					else if (up) Classes::FlaskAttackUp(wandSide);
+					return false;   // (Skyrim's own staff cast plays while it is held - the stream is ours)
 				}
 				if (Classes::FlaskInHand(left)) {
 					if (down) Classes::FlaskAttack(left);
