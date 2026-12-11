@@ -550,8 +550,42 @@ def game_scythe(key='greatscythe'):
     Nr = np.tile([[0, 0, 1.0]], (2 * n_, 1))
     Fr = [(i, i + 1, n_ + i + 1) for i in range(n_ - 1)] + [(i, n_ + i + 1, n_ + i) for i in range(n_ - 1)]
     al = np.r_[np.clip(width / 2.6, 0, 1), np.zeros(n_)]               # (bright at the steel, gone at the flames' tips)
-    fx.mesh(f'{key}_shadowflame tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.6 blend=add vscroll=-0.9',
+    # (Noah, Dec 10, 20:35: "make the shadow flames engulf the blade instead of around the edges. It should look like the whole blade
+    # is on fire with shadow flame blades") the fire over the whole blade, both faces, and tall tongues off its whole outline - in the
+    # blade's plane and standing out of it, so it burns seen from any side; fading where the blade meets the head, a point at its tip
+    width = 9.0 * np.clip(dtip / 22.0, 0, 1) ** 0.8
+    wav = 1.0 + 0.35 * np.sin(seg / 3.1) + 0.2 * np.sin(seg / 1.3 + 1.0)            # (tongues of different heights)
+    width = width * wav
+    jun = np.clip(np.minimum(np.arange(n_), n_ - 1 - np.arange(n_)) / 12.0, 0, 1)   # (gone at the open ends, by the head)
+    outer = np.c_[P2[:, 0] + N2[:, 0] * width, P2[:, 1] + N2[:, 1] * width, np.zeros(n_)]
+    Vr = np.concatenate([inner, outer])
+    al = np.r_[jun * 0.95, np.zeros(n_)]
+    fx.mesh(f'{key}_shadowflame tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.8 blend=add vscroll=-1.1',
             kit(Vr), kit(Nr), UVr, Fr, alpha=al)
+    for sgn in (-1, 1):   # (standing out of the blade's plane, both sides: flames seen edge-on)
+        fin = np.c_[P2[:, 0] + N2[:, 0] * width * 0.4, P2[:, 1] + N2[:, 1] * width * 0.4, np.full(n_, sgn * 1.0) * width * 0.55]
+        root = np.c_[P2[:, 0], P2[:, 1], np.full(n_, sgn * 0.8)]
+        fx.mesh(f'{key}_shadowfin{"ab"[sgn > 0]} tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.5 blend=add vscroll=-1.3',
+                kit(np.concatenate([root, fin])), kit(np.tile([[0, 0, sgn * 1.0]], (2 * n_, 1))), UVr, Fr, alpha=np.r_[jun * 0.8, np.zeros(n_)])
+    # the faces: the blade's whole surface burning - Skyrim's scrolling fire laid over both faces just off the steel
+    from matplotlib.path import Path as _Path
+    from scipy.spatial import Delaunay
+    poly = _Path(P2)
+    lo, hi = P2.min(0), P2.max(0)
+    gx, gy = np.meshgrid(np.arange(lo[0], hi[0], 1.6), np.arange(lo[1], hi[1], 1.6))
+    pts = np.c_[gx.ravel(), gy.ravel()]
+    pts = np.concatenate([P2, pts[poly.contains_points(pts, radius=-0.8)]])
+    tri = Delaunay(pts)
+    cen = pts[tri.simplices].mean(1)
+    keep = tri.simplices[poly.contains_points(cen)]
+    from scipy.spatial import cKDTree
+    dd, ii = cKDTree(P2).query(pts)
+    fa = jun[ii] * np.clip(0.55 + 0.45 * np.clip(dd / 6.0, 0, 1), 0, 1) * 0.8       # (strongest in the blade's middle, its root fading)
+    for sgn in (-1, 1):
+        Vf = np.c_[pts, np.full(len(pts), sgn * (W[key]['blade'] + 0.5))]
+        Ff = [tuple(t) if sgn > 0 else (t[0], t[2], t[1]) for t in keep]
+        fx.mesh(f'{key}_shadowface{"ab"[sgn > 0]} tex=Effects\\fxfirescrolltilegrey.dds color=0.62,0.22,1.0,1 scale=1.4 blend=add vscroll=-1.0',
+                kit(Vf), kit(np.tile([[0, 0, sgn * 1.0]], (len(pts), 1))), np.c_[pts[:, 0] / 14.0, pts[:, 1] / 14.0], Ff, alpha=fa)
     pw.finish(M, key, mats, fx.L, 'WeaponBack')
     Vb = kit(body['V']); Nb = kit(body['N']); span = float(np.ptp(Vb, axis=0).max())
     print('game:', key)

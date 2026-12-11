@@ -18,7 +18,8 @@ MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
 TEX = ROOT / 'assets' / 'fx' / 'Textures' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'reaperrift'
 FIRE, GLINT = 'Effects\\fxfirescrolltilegrey.dds', 'Effects\\fxglowysparksmoving.dds'
-VIOLET, HOT, SHADE = '0.62,0.22,1.0', '0.85,0.55,1.0', '0.18,0.04,0.30'
+VIOLET, HOT, SHADE, MOTE = '0.62,0.22,1.0', '0.85,0.55,1.0', '0.10,0.02,0.18', '0.75,0.30,1.0'
+SWIRL, SPARKS = 'Effects\\swirltile.dds', 'Effects\\fxsparkfieldparticles.dds'
 HALF_H, HALF_W, MID = 150.0, 34.0, 170.0     # (about 4.3 m tall, 1 m across at its widest, its middle 2.4 m up)
 
 
@@ -90,40 +91,48 @@ def build():
     # streams drawn in: fine glints carried along curving paths from up to ~7 m out into the tear, each its own angle, length and
     # curl (seen in game, one even ring of embers read as a dashed outline - these are scattered, never a ring), scrolling inward,
     # fading in far out and out as they reach the void
-    # (seen in game, 20:25: bright glints alone vanished against the daylit meadow) each stream is a dark violet wisp of shadow
-    # (Skyrim's scrolling fire laid over what's behind it, so it shows by day) with fine bright embers riding it inward
+    # (Noah, Dec 10, 20:35: "For the rift sucking animations make it like a black hole so wind effects and individual purple glowing
+    # particles getting sucked through the rift portal") round the tear, facing you like the tear:
+    #   the wind - Skyrim's dark swirl smoke (textures\effects\swirltile.dds) on a disc round it, turning and flowing inward, faint at
+    #              its rim, thick near the tear, so the air itself is seen pouring in;
+    #   the particles - single violet sparks (textures\effects\fxsparkfieldparticles.dds, a field of separate points) carried along
+    #              thin spiral lanes into the void, each lane its own speed, so every spark is seen travelling in and vanishing.
     import random
     rnd = random.Random(11)
-
-    def ribbon(name, tex, col, scale, blend, extra, path, wid, alpha):
-        head(L, name, tex, col, scale, blend=blend, extra=extra)
-        segs = len(path) - 1
-        for i, (s_, cx, cy, tx, ty) in enumerate(path):
-            w = wid * (0.35 + 0.65 * (1 - s_))
-            al = min(1.0, s_ / 0.2) * min(1.0, (1 - s_) / 0.15) * alpha
-            for j, side in enumerate((-1, 1)):
-                L.append(V(cx + side * w * tx, cy + side * w * ty, 0, f'{s_ * 4:.3f}', f'{j:.1f}', 1, 1, 1, f'{al:.3f}'))
+    nu, nv, R0, R1 = 64, 10, HALF_W * 1.3, 560.0
+    head(L, 'wind', SWIRL, SHADE, 1.0, blend='alpha', extra=' uscroll=0.35 vscroll=0.9')
+    for j in range(nv + 1):
+        s_ = j / nv                                              # (0 at the tear .. 1 the rim)
+        for i in range(nu + 1):
+            th = 2 * math.pi * i / nu
+            r = R0 + (R1 - R0) * s_ ** 1.4
+            al = (1 - s_) ** 1.6 * min(1.0, s_ / 0.08) * 0.7
+            L.append(V(r * math.cos(th), r * math.sin(th) * 0.85, 0, f'{i / nu * 3:.3f}', f'{s_ * 2.2 + 0.6 * i / nu:.3f}', 1, 1, 1, f'{al:.3f}'))
+    for j in range(nv):
+        for i in range(nu):
+            a0 = j * (nu + 1) + i; b0 = a0 + nu + 1
+            L.extend([f't {a0} {a0 + 1} {b0}', f't {a0 + 1} {b0 + 1} {b0}'])
+    for n in range(36):
+        th0 = rnd.uniform(0, 2 * math.pi)
+        r0 = rnd.uniform(250.0, 680.0)
+        curl = rnd.uniform(1.2, 2.4)                             # (all turning the same way, as round a hole)
+        wid = rnd.uniform(2.5, 5.0)
+        head(L, f'motes{n}', SPARKS, MOTE, rnd.uniform(3.0, 4.2), extra=f' uscroll={rnd.uniform(-2.6, -1.2):.2f}')
+        segs = 30
+        for i in range(segs + 1):
+            s_ = i / segs
+            r = r0 * (1 - s_) ** 1.5 + HALF_W * 0.5 * s_
+            th = th0 + curl * s_ ** 1.6
+            cx, cy = r * math.cos(th), r * math.sin(th) * 0.85
+            tx, ty = -math.sin(th), math.cos(th) * 0.85
+            nrm = math.hypot(tx, ty) or 1.0
+            w = wid * (0.5 + 0.5 * (1 - s_))
+            al = min(1.0, s_ / 0.15) * min(1.0, (1 - s_) / 0.12)
+            for jj, side in enumerate((-1, 1)):
+                L.append(V(cx + side * w * tx / nrm, cy + side * w * ty / nrm, 0, f'{s_ * r0 / 60:.3f}', f'{0.3 + 0.4 * jj:.2f}', 1, 1, 1, f'{al:.3f}'))
         for i in range(segs):
             a0 = 2 * i
             L.extend([f't {a0} {a0 + 2} {a0 + 1}', f't {a0 + 1} {a0 + 2} {a0 + 3}'])
-
-    # (seen in game, 20:30: wide wisps read as flat purple tentacles - thin strands now, many, half-seen, so they read as a pull)
-    for n in range(32):
-        th0 = rnd.uniform(0, 2 * math.pi)
-        r0 = rnd.uniform(320.0, 650.0)
-        curl = rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.4)
-        path = []
-        for i in range(29):
-            s_ = i / 28                                          # (0 far out .. 1 at the tear)
-            r = r0 * (1 - s_) ** 1.3 + HALF_W * 0.6 * s_
-            th = th0 + curl * s_ ** 1.5
-            tx, ty = -math.sin(th), math.cos(th) * 0.8
-            nrm = math.hypot(tx, ty) or 1.0
-            path.append((s_, r * math.cos(th), r * math.sin(th) * 0.8, tx / nrm, ty / nrm))
-        sp = rnd.uniform(-2.2, -1.4)
-        ribbon(f'wisp{n}', FIRE, SHADE, 1.0, 'alpha', f' uscroll={sp:.2f}', path, rnd.uniform(3.5, 7.0), 0.5)
-        ribbon(f'emb{n}', GLINT, HOT, rnd.uniform(2.6, 3.4), 'add', f' flip=4x4 fps={rnd.randint(14, 22)} uscroll={sp:.2f}', path,
-               rnd.uniform(4.0, 8.0), 1.0)
     WORK.mkdir(parents=True, exist_ok=True)
     jf = WORK / 'reaper_rift.job'; jf.write_text('\n'.join(L) + '\n')
     r = subprocess.run(['/home/claude/tools/fxwrite', str(jf)], capture_output=True, text=True)

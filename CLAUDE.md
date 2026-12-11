@@ -17,7 +17,7 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
   element or for the ability's description. Lightning has real lightning bolts and sparks
   with blue particles. Fire has real flame. Frost has ice crystals and rime. And so on.
 - **A weapon's effect takes the weapon's shape.** It runs along the edges and form of the
-  model itself. The scythe's shadowflame burns along the edges of the blade. It isn't a
+  model itself. The scythe's shadowflame engulfs the whole blade (Dec 10, 20:35). It isn't a
   row of separate tiny flames sitting on top of the blade, and it isn't a sheet hung beside it.
   Quarterstaff effects go only on its two heads, not the handle. Effects come to a point
   in the weapon's shape, with no hard cut-offs.
@@ -394,6 +394,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   line. Then (20:07): "Instead of making it the angle of the blade make it vertical and visibly sucking in particles and enemies within
   10m of the rift" - the tear always upright (reaper_rift.nif), streams of fine embers drawn into it from all round, the dead within 10 m
   pulled in.
+- **Engulfed blade, black-hole rift (Dec 10, 20:35):** "For the scythe make the shadow flames engulf the blade instead of around the
+  edges. It should look like the whole blade is on fire with shadow flame blades. For the rift sucking animations make it like a black
+  hole so wind effects and individual purple glowing particles getting sucked through the rift portal." So the Shadowflame Scythe's fire
+  covers both faces of the whole blade with tongues off its outline (this replaces "along the edges" for the scythe); the rift has a
+  turning wind disc of Skyrim's swirl smoke pouring inward and single violet sparks spiralling into the tear.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
