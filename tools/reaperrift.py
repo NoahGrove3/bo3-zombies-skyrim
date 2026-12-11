@@ -2,7 +2,7 @@
 heavy swing tears a rift in the air ahead: a tall jagged slit of black void, its lips burning in shadowflame, fine violet embers drawn
 into it from all round; the dead within 5 m are dragged in for 5 s, then it snaps shut in a violet burst (src/ClassMoves.inl).
 
-Every layer faces the camera (billboard), so the tear reads the same from any side. Built from Skyrim's own effect textures and one
+Every layer faces the camera upright (billboard 2, rigid face-camera - mode 1 turned it about the up axis and laid it flat), so the tear reads the same from any side. Built from Skyrim's own effect textures and one
 of ours:
   CurseOfAlduin\\fx\\rift_void.dds             ours: the tear's black void, a jagged lens, a faint violet swirl deep in it (alpha)
   textures\\effects\\fxfirescrolltilegrey.dds  Skyrim's scrolling fire, violet: burning along both lips of the tear
@@ -55,7 +55,7 @@ def V(x, y, z, *rest):
 
 
 def head(L, name, tex, col, scale, blend='add', extra=''):
-    L.append(f'shape {name} tex={tex} color={col},1 scale={scale} blend={blend} billboard=1 single=0 falloff=0 at=0,0,{MID}{extra}')
+    L.append(f'shape {name} tex={tex} color={col},1 scale={scale} blend={blend} billboard=2 single=0 falloff=0 at=0,0,{MID}{extra}')
 
 
 def build():
