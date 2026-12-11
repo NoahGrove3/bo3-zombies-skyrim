@@ -706,7 +706,7 @@ def game_scythe(key='greatscythe'):
     print('game:', key)
 
 
-def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0'):
+def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None):
     """(Noah, Dec 10, 21:43: "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my scythe as
     in the imagine provided" - his picks "Swap the model too", "Veins always, fire flares in combat") the Void Reaper as the game's
     Shadowflame Scythe (same model path): cut on his picture's traced outline, its colours at 4K, its violet veins and eye ring its own
@@ -762,6 +762,26 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     GG = g.save(gt * gvio[..., None], f'{name}_grip_g.dds')
     mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit={emit} emitmult=1.6'
     for m in mats: pw.ROUGH.pop(m, None)
+    if spectral:   # (Noah, Dec 11, 12:29: "remove [the gold hue] and make the javelin have a spectral weapon effect that looks ethereal and
+        # magical but not overwhelming") the head and the butt spike only - their own triangles again, a hair above them, in Skyrim's own
+        # effect textures: a pale cold sheen flowing along the steel (EnchFlameProject01, ice-white) and a thin ghost-mist drifting off it
+        # (CloudTileFrostSmall, spectral blue) - faint, always on, never past the steel's own shape
+        Vb = kit(body['V']); Nb = kit(body['N']); yv = body['V'][:, 1]
+        Fy = yv[body['F']].mean(1)
+        sel = np.zeros(len(body['F']), bool)
+        for y0_, y1_ in spectral: sel |= (Fy >= y0_) & (Fy <= y1_)
+        Fb = body['F'][sel]; used = np.unique(Fb)
+        re_ = -np.ones(len(Vb), int); re_[used] = np.arange(len(used)); TT = re_[Fb]
+        P = Vb[used]; Nv = Nb[used] / (np.linalg.norm(Nb[used], axis=1, keepdims=True) + 1e-9)
+        span = float(np.ptp(P, axis=0).max())
+        fxs = pw.Fx()
+        for nm, tex, col_, off, sc, flow, uvk in (('sheen', 'Effects\\EnchFlameProject01.dds', '0.55,0.85,1,1', 0.03, 0.45, 2.2, 2.0),
+                                                  ('ghost', 'Effects\\CloudTileFrostSmall.dds', '0.35,0.7,1,1', 0.09, 0.32, 4.5, 1.1)):
+            Q = P + Nv * off
+            UV = np.stack([(Q[:, 0] + Q[:, 1]) / span * uvk, Q[:, 2] / span * uvk * 2.0], 1)
+            fxs.mesh(f'{name}_spectral_{nm} tex={tex} color={col_} scale={sc} blend=add vscroll={flow}', Q, Nv, UV, TT)
+        print('spectral shells:', len(TT), 'triangles')
+        pw.finish(M, name, mats, fxs.L, prn); return
     if not flare:
         pw.finish(M, name, mats, None, prn)
         print('game:', key, '->', name)
@@ -809,6 +829,6 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
 if __name__ == '__main__':
     if sys.argv[1] == 'gamescythe': game_scythe(); sys.exit()
     if sys.argv[1] == 'gamevoidreaper': game_voidreaper(); sys.exit()
-    if sys.argv[1] == 'gamejavelin': game_voidreaper('javelin', 'wyrmspine', 'wyrmspine', mirror=False, glow='cyan', flare=False, prn='WeaponBack', emit='0.35,0.95,1.0'); sys.exit()
+    if sys.argv[1] == 'gamejavelin': game_voidreaper('javelin', 'wyrmspine', 'wyrmspine', mirror=False, glow='cyan', flare=False, prn='WeaponBack', emit='0.35,0.95,1.0', spectral=[(23.5, 61.0), (-52.0, -40.0)]); sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])
