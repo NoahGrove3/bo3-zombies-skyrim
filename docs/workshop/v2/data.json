@@ -4382,6 +4382,38 @@
  "decisions": [],
  "decided": [
   {
+   "when": "2026-12-12",
+   "sys": "sunbeam",
+   "q": "Sunbeam's look",
+   "pick": "Auriel's sun beam, then Our beam, sun textures",
+   "where": "chat",
+   "done": "Built in 6bf926b"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "wandcast",
+   "q": "Catalyst Wand cast",
+   "pick": "Staff cast + wand forward (aimed, like the Carian Wand)",
+   "where": "chat",
+   "done": "Built in 6bf926b"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "fulcimentum",
+   "q": "Fulcimentum",
+   "pick": "Remove it again",
+   "where": "chat",
+   "done": "Built in 6bf926b"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "spellswordidle",
+   "q": "Spellsword idle",
+   "pick": "the left-over Spellsword Moveset animations moved to _to_delete",
+   "where": "chat",
+   "done": "Built in 6bf926b"
+  },
+  {
    "when": "2026-12-11",
    "sys": "stability",
    "q": "When to do the stability pass",
@@ -7175,6 +7207,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "6bf926b",
+   "when": "2026-12-12 14:15",
+   "what": "Stability pass, day 2: every class played with the real buttons. Fixed: the Catalyst Wand crashed the game on its first pour; the Spectral Javelin (and the Carian Wand, Wandering Star and Tablet throws) never answered the right mouse button; a test click left over from before a crash could press the main menu at the next launch. Your notes: the Sunbeam is now a real Skyrim beam (our model in Dawnguard's sun-beam textures) that shows by day and flows out from the hand; Arcane Missiles leave side by side, fly straight 4 m, then split off and home hard; the Spellsword's third-person idle loops cleanly (the leftover Spellsword Moveset animations from the Dec 8 removal were cutting it); the Catalyst Wand casts arm-out with the wand pointed ahead, like the Carian Wand (its cast was set to 'on yourself', which plays the restoration gesture). Fulcimentum stays removed."
+  },
   {
    "sha": "0f0ac63",
    "when": "2026-12-11 22:50",
