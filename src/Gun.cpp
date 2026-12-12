@@ -3601,11 +3601,11 @@ namespace coa
 				const float e = 1.0f - (1.0f - k) * (1.0f - k);   // (fast out of the start, easing into its end)
 				const float an = s.a0 + (s.a1 - s.a0) * e;
 				const float c = std::cos(an), sn = std::sin(an);
-				// (+Y the blade, turned an radians left of fwd about the up axis; its flat (the model's X-Y plane) stood upright, so the
-				// sweep shows its face: +X up, +Z = X x Y)
+				// (+Y the blade, turned an radians left of fwd about the up axis; its flat (the model's X-Y plane) lying level, swept below
+				// the eyes so it is seen from above - seen in game: stood upright, a blade swung round you is edge-on to your eyes all the way)
 				const RE::NiPoint3 y{ s.fwd.x * c - s.fwd.y * sn, s.fwd.x * sn + s.fwd.y * c, 0.0f };
-				const RE::NiPoint3 x{ 0, 0, 1 };
-				const RE::NiPoint3 z{ x.y * y.z - x.z * y.y, x.z * y.x - x.x * y.z, x.x * y.y - x.y * y.x };
+				const RE::NiPoint3 z{ 0, 0, 1 };
+				const RE::NiPoint3 x{ y.y * z.z - y.z * z.y, y.z * z.x - y.x * z.z, y.x * z.y - y.y * z.x };
 				RE::NiMatrix3 m;
 				m.entry[0][0] = x.x, m.entry[0][1] = y.x, m.entry[0][2] = z.x;
 				m.entry[1][0] = x.y, m.entry[1][1] = y.y, m.entry[1][2] = z.y;

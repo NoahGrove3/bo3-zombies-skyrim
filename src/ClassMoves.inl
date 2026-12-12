@@ -442,7 +442,7 @@ void CarianGreatsword(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 	RE::NiPoint3 flat{ dir.x, dir.y, 0.0f };
 	if (flat.Length() < 1e-3f) flat = { 0, 1, 0 };
 	flat.Unitize();
-	Gun::Sweep("CurseOfAlduin\\fx\\carian_greatsword.nif", at + RE::NiPoint3{ 0, 0, 95.0f }, flat, 1.25f, -1.25f, 0.26f, 1.0f);
+	Gun::Sweep("CurseOfAlduin\\fx\\carian_greatsword.nif", at + flat * 30.0f + RE::NiPoint3{ 0, 0, 70.0f }, flat, 1.25f, -1.25f, 0.3f, 1.0f);   // (at the waist: seen from above)
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 2.2f;
 	for (auto* f : NearFoes(at + flat * 160.0f, 320.0f, 12)) {
 		RE::NiPoint3 to = f->GetPosition() - at;
@@ -477,7 +477,7 @@ void StarSwarm(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 		Gun::SlashSpec sl;
 		sl.model = "CurseOfAlduin\\fx\\carian_star.nif";
 		sl.from = from, sl.dir = d, sl.keepFrom = true;
-		sl.speed = 1300.0f, sl.range = 2600.0f, sl.radius = 45.0f, sl.scale = 1.0f;
+		sl.speed = 1300.0f, sl.range = 2600.0f, sl.radius = 45.0f, sl.scale = 1.4f;
 		sl.turn = 8.0f, sl.seekAfter = 140.0f;
 		if (!foes.empty()) sl.seek = foes[static_cast<std::size_t>(i) % foes.size()]->GetHandle();
 		sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
