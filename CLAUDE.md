@@ -516,7 +516,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Then (Dec 12, 11:50-13:30, his picks): the Sunbeam's strip never showed by day (Dawnguard's CloudTileLight is a greyscale tile coloured
   by its gradient, Effects\Gradients\GradLightBeam.dds) - **Auriel's sun beam** tried (its model stands upright with a 14 m fan), then
   **Our beam, sun textures**: our own tube model in Dawnguard's sun-beam textures with their gradient, poured as a real Skyrim beam
-  spell (tools/sunbeam_beam.py, PROJ COA_SunbeamBeam). The Catalyst Wand: "only the wand moves my players hand and arm stay in the same
+  spell (tools/sunbeam_beam.py, PROJ COA_SunbeamBeam). From its clip (14:10): "that sun beam preview looks great approve that one" - **Keep**. The Catalyst Wand: "only the wand moves my players hand and arm stay in the same
   position" - **Staff cast + wand forward**; then "The staff cast looks like a restoration spell cast not a staff or wand cast": the
   Carian Wand's arm-out cast comes from its enchantment being aimed; the Catalyst Wand's was cast on yourself (the restoration
   self-cast) - now aimed too (tools/gen_esp.py mutagenstaff). Fulcimentum was briefly restored on a wrong guess of mine, then his pick

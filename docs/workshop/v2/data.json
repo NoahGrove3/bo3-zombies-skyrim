@@ -4384,6 +4384,14 @@
   {
    "when": "2026-12-12",
    "sys": "sunbeam",
+   "q": "The Sunbeam from its clip",
+   "pick": "Approved - \"looks great\"",
+   "where": "chat",
+   "done": "Final"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "sunbeam",
    "q": "Sunbeam's look",
    "pick": "Auriel's sun beam, then Our beam, sun textures",
    "where": "chat",
