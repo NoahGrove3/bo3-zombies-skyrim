@@ -118,7 +118,7 @@ namespace Props
 					st->parent->UpdateWorldData(nullptr);
 					const auto& pw = st->parent->world;
 					const RE::NiPoint3 from = pw.translate;
-					RE::NiPoint3 y = CrosshairPoint(3000.0f) - from;
+					RE::NiPoint3 y = Gun::CrosshairPoint(3000.0f) - from;
 					if (y.Length() > 1.0f) {
 						y.Unitize();
 						RE::NiPoint3 x = y.Cross(RE::NiPoint3{ 0, 0, 1 });
