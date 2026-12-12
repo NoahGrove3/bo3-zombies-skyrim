@@ -78,7 +78,7 @@ recs['PROJ'].append(record('PROJ', fid('PROJ', 'castheld'), [
 # reaches (Auriel's own runs 19000 units into the sky), no light and no explosion of its own - our code does the burning
 pd = bytearray(tsub('proj_bullet', 'DATA'))
 struct.pack_into('<H', pd, 0, 0x200); struct.pack_into('<H', pd, 2, 0x04)   # (Skyrim's own aimed beams' flags) type: beam
-struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 20000.0); struct.pack_into('<f', pd, 12, 2500.0)
+struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 20000.0); struct.pack_into('<f', pd, 12, 1.0)   # (Dec 12: the beam laid by src/DestSpells.inl so it can grow and draw back; this one a hand's breadth)
 struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
 struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
 recs['PROJ'].append(record('PROJ', fid('PROJ', 'sunbeam_beam'), [

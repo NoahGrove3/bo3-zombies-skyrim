@@ -269,8 +269,9 @@ void DestHeld(float a_delta)
 	static float sunHurt = 0, scorch = 0;
 	static bool sunOn = false;
 	// (Noah, Dec 12, 14:17: "Make it gradually grow to its full beam size then fade coming back to the hand so it's not so sudden when
-	// casting and stopping casting it") the beam's reach grows from the palm to its full length over 0.35 s (its projectile's range,
-	// Skyrim drawing it no farther); let go, it draws back into the palm over 0.3 s (laid by us - the spell itself has stopped)
+	// casting and stopping casting it") the beam's reach grows from the palm to its full length over 0.35 s; let go, it draws back into
+	// the palm over 0.3 s. (Filmed: Skyrim's own beam took no change of its reach once poured) so the beam is laid by us the whole time,
+	// pieces of its tube from the palm (WonderProps SunBeamLay); the spell's own beam reaches only a hand's breadth (tools/gen_esp.py)
 	static float sunLen = 0, back = 0, backFull = 1;
 	static RE::NiPoint3 backDir{ 0, 1, 0 };
 	auto* sunProj = [] {
@@ -278,7 +279,7 @@ void DestHeld(float a_delta)
 		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
 		return me ? me->data.projectileBase : nullptr;
 	}();
-	if (static bool short0 = false; sunProj && !short0) { short0 = true; sunProj->data.range = 30.0f; }   // (it starts at the palm)
+	if (static bool short0 = false; sunProj && !short0) { short0 = true; sunProj->data.range = 1.0f; }   // (its own beam unseen)
 	if (const int n = hands(kSunbeam); n) {
 		g_castHand = pouring[1] == kSunbeam ? 1 : 0;
 		const int t = DestTier(kSunbeam);
@@ -290,10 +291,10 @@ void DestHeld(float a_delta)
 		dir.Unitize();
 		if (!sunOn) sunLen = 0;
 		sunLen = std::min(full, sunLen + full * a_delta / 0.35f);
-		if (sunProj) sunProj->data.range = std::max(30.0f, sunLen);
-		if (back > 0) { back = 0; Gun::SunBeamOff(); }
+		back = 0;
 		backDir = dir;
 		const RE::NiPoint3 to = from + dir * sunLen;
+		Gun::SunBeamLay(1.0f, from, to);
 		// (Dec 11, filmed: the stream of small sun-puffs never showed as a beam) one unbroken shaft of sunlight laid from the hand to
 		// where you aim, its flare at both ends (the holy light beam, gauntlet_beam_holy)
 		// (Dec 12, his pick "Auriel's sun beam": the strip laid here never showed by day) the beam is Skyrim's own, poured by the spell
@@ -310,7 +311,7 @@ void DestHeld(float a_delta)
 			g_alchPatches.push_back({ to, 0.0f, 2.0f, 0.0f, 150.0f * reach, t, kFireSalts, mult });
 		}
 	} else {
-		if (sunOn) { sunOn = false; back = backFull = std::max(30.0f, sunLen); sunLen = 0; if (sunProj) sunProj->data.range = 30.0f; }
+		if (sunOn) { sunOn = false; back = backFull = std::max(30.0f, sunLen); sunLen = 0; }
 		if (back > 0) {
 			back -= backFull * a_delta / 0.3f;
 			const RE::NiPoint3 from = AlchFrom();
