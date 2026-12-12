@@ -411,14 +411,17 @@ void CarrierSweep(float a_delta)
 	for (auto src : { RE::MagicSystem::CastingSource::kLeftHand, RE::MagicSystem::CastingSource::kRightHand })
 		if (auto* c = p->GetMagicCaster(src); c && c->state.get() != RE::MagicCaster::State::kNone) pouring = true;
 	int n = 0;
+	static std::unordered_map<RE::FormID, float> seen;
+	if (seen.size() > 4000) seen.clear();
 	std::vector<RE::ObjectRefHandle> gone;
 	RE::TES::GetSingleton()->ForEachReferenceInRange(p, 30000.0f, [&](RE::TESObjectREFR* r) {
 		if (!r || r->IsMarkedForDeletion()) return RE::BSContainer::ForEachResult::kContinue;
 		auto* b = r->GetBaseObject();
 		if (b && (b == carriers[0] || (!pouring && (b == carriers[1] || b == carriers[2])))) {
-			auto* pr = r->As<RE::Projectile>();
-			// (a moment old: a carrier still under way this instant is left to finish - the cast's own animation rides on it)
-			if (!pr || pr->GetProjectileRuntimeData().livingTime > 0.5f) gone.push_back(r->GetHandle());
+			// (a moment old: a carrier still under way this instant is left to finish - the cast's own animation rides on it; a carrier
+			// with no model never moves on, so its own living time stays nought - its age is counted here, from when it was first seen)
+			auto [it, fresh] = seen.try_emplace(r->GetFormID(), g_alchClock);
+			if (!fresh && g_alchClock - it->second > 0.8f) gone.push_back(r->GetHandle());
 		}
 		return RE::BSContainer::ForEachResult::kContinue;
 	});
