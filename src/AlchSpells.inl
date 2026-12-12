@@ -238,6 +238,8 @@ void DeathbellCloud(int a_t, float a_mult, float a_reach)
 	constexpr float kGrav = 900.0f;
 	const float T = std::clamp(dist / 1100.0f, 0.35f, 1.6f);
 	const RE::NiPoint3 vel{ flat.x / T, flat.y / T, ((to.z - from.z) + 0.5f * kGrav * T * T) / T };
+	// (Noah, Dec 11, his pick "Our own spore puff": no hand art - a small dark puff of spores leaves the hand as it is thrown)
+	Gun::QueueFx(AlchFx(kDeathbell, "handpuff"), from, 1.0f, 0.0f, 0.9f, false);
 	Gun::Lob(AlchFx(kDeathbell, "lob"), from, vel, 1.0f, [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
 		Gun::QueueFx(AlchFx(kDeathbell, "burst"), a_at, a_reach, 0.0f, 1.0f, false);
 

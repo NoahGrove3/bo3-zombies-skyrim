@@ -542,7 +542,7 @@ for key, label, text, cast, cost, elem, hand, stream, at in ALCH_SPELLS:
     struct.pack_into('<I', md, 80, cast)               # 1 fire-and-forget, 2 concentration
     struct.pack_into('<I', md, 84, 2)                  # aimed (Dec 11: the throw and hold animations, never the self-cast)
     for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
-    struct.pack_into('<I', md, 92, fid('ARTO', 'alch_' + key))   # its hand's look (Skyrim's own spell art)
+    struct.pack_into('<I', md, 92, fid('ARTO', 'alch_' + key) if hand else 0)   # its hand's look (Skyrim's own spell art; none for Deathbell - its puff is ours)
     _mdob = struct.pack('<I', fid('STAT', f'sm_alchemist_{key}_1')) if ('STAT', f'sm_alchemist_{key}_1') in IDS else tsub('mgef_firebolt', 'MDOB')
     recs['MGEF'].append(record('MGEF', fid('MGEF', 'alch_' + key), [
         sub('EDID', z('COA_Alch_' + key)), sub('FULL', z(label)), sub('MDOB', _mdob), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
@@ -568,7 +568,7 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
     # (Dec 11, his pick "Bigger and slower": the spear now ours, flown slower and larger - src/DestSpells.inl; the beam Lightning
     # Bolt's thicker one in place of Sparks')
     # (Dec 11, filmed: Lightning Bolt's beam drew nothing poured as a held spell - Chain Lightning's beam is laid by src/DestSpells.inl)
-    _native = {}
+    _native = {'chainlightning': 0x00034190}   # (Dec 11, his pick B from the reel: Skyrim's own Sparks beam)
     struct.pack_into('<I', md, 72, _native.get(key) or fid('PROJ', 'castheld' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)
     struct.pack_into('<I', md, 84, 2)                  # aimed through a carrier with no model (Dec 11: the throw and hold animations)

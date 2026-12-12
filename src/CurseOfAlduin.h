@@ -871,7 +871,7 @@ namespace coa
 	namespace Gun
 	{
 		inline int  g_riftTest = 0;      // (dev riftfx <bits>: finding the rift's crash - 1 no pull, 2 no beat harm, 4 no Shadowburn on touch)
-		inline bool g_chainBeam = true;  // (Dec 11, the look reel: Chain Lightning's laid shock beam - dev chainbeam 0|1, to film it against Skyrim's own)
+		inline bool g_chainBeam = false;  // (Dec 11, the look reel: Chain Lightning's laid shock beam - dev chainbeam 0|1, to film it against Skyrim's own)
 		inline int  g_acidSizzle = 1;    // (Noah, Dec 8: "Sizzle on the zombie" - three to film: 1 fizz+smoke, 2 smoke, 3 fizz+smoke+drips; dev: acidsizzle 1|2|3)
 		void DevWfDiag();   // dev: wfdiag
 		inline char g_acidLook = 'd';  // (Dec 8: "Liquid acid coating" - d film, e runs, f sheen, to film for his pick; was c vapor)   // (Noah, Dec 7: his pick, C vapor - the mist along the blade with rising acid particles; dev: acidlook a|b|c to compare)
@@ -967,6 +967,8 @@ namespace coa
 		bool                  StaffBeam(int a_el, float a_width, const RE::NiPoint3& a_from, RE::NiPoint3& a_to);   // a beam drawn from a point to where you aim
 		void                  BeamLay(int a_el, float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // the beam laid between two points (Sunbeam)
 		void                  GauntletBeamOff();
+		void                  SunBeamLay(float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 11) the Sunbeam: the Dawnguard light beam's light
+		void                  SunBeamOff();
 		void                  DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz);   // (the Flask Lock Pistol in the hand: its turn in degrees and offset, tuned in game)
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share);   // every one of the dead along a line struck (share of one's health); those struck
 		bool                  SkyBeam(const RE::NiPoint3& a_at, float a_secs, bool a_white = false);   // Mysticism's Sunbeam down out of the sky onto a point (false: not installed - the sunlit pillar instead)

@@ -258,7 +258,7 @@ void DestHeld(float a_delta)
 		RE::Actor* first = DestFirst(from, dir, 2600.0f);
 		if (Gun::g_chainBeam) Gun::BeamLay(2, 1.6f * (n == 2 ? kDualReach : 1.0f), from, first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(2600.0f));
 		chainOn = Gun::g_chainBeam;
-	} else if (chainOn) { chainOn = false; if (!hands(kSunbeam)) Gun::GauntletBeamOff(); }
+	} else if (chainOn) { chainOn = false; Gun::GauntletBeamOff(); }
 	// Sunbeam: sunlight flown from the hand in a fast unbroken stream, burning all along it; at Legendary its end scorches the ground
 	static float sunHurt = 0, scorch = 0;
 	static bool sunOn = false;
@@ -270,7 +270,7 @@ void DestHeld(float a_delta)
 		const RE::NiPoint3 to = Gun::CrosshairPoint(2500.0f * reach);
 		// (Dec 11, filmed: the stream of small sun-puffs never showed as a beam) one unbroken shaft of sunlight laid from the hand to
 		// where you aim, its flare at both ends (the holy light beam, gauntlet_beam_holy)
-		Gun::BeamLay(4, 3.3f * reach, from, to);   // (Dec 11: half again as wide)   // (to where the strike lands - in game the camera's own ray hit the ground a step ahead)
+		Gun::SunBeamLay(1.0f * reach, from, to);   // (Dec 11, his pick: the Dawnguard light beam's light, thin, fading in at the hand)   // (to where the strike lands - in game the camera's own ray hit the ground a step ahead)
 		sunOn = true;
 		if ((sunHurt -= a_delta) <= 0) {
 			sunHurt = 0.1f;
@@ -282,7 +282,7 @@ void DestHeld(float a_delta)
 			Gun::QueueFx(DestFx("sun_scorch"), to, reach, 0.0f, 2.0f, true);
 			g_alchPatches.push_back({ to, 0.0f, 2.0f, 0.0f, 150.0f * reach, t, kFireSalts, mult });
 		}
-	} else if (sunOn) { sunOn = false; if (!hands(kChainLightning)) Gun::GauntletBeamOff(); }
+	} else if (sunOn) { sunOn = false; Gun::SunBeamOff(); }
 }
 
 // (once) each spell's cast sounds and hand light Skyrim's own: Firebolt's, Ice Spike's, Lightning Bolt's, Firebolt's (the missiles),

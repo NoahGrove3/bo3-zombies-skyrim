@@ -108,6 +108,34 @@ namespace Props
 			if (st) {
 				st->local.rotate.SetEulerAnglesXYZ(g_pistolPose[0] * 0.0174533f, g_pistolPose[1] * 0.0174533f, g_pistolPose[2] * 0.0174533f);
 				st->local.translate = { g_pistolPose[3], g_pistolPose[4], g_pistolPose[5] };
+				// (Noah, Dec 11: "the wand casting looks completely wrong it should be pointing the wand forward while it casts not the hand
+				// casting with the wand stuck to the hand") while it pours, the wand turns in the hand to point where you aim (its ball's
+				// axis, +Y, along the aim), eased in and out
+				static float aimBlend[2]{};
+				const float want = s.phase >= 1 ? 1.0f : 0.0f;
+				aimBlend[b] += std::clamp(want - aimBlend[b], -a_delta * 8.0f, a_delta * 8.0f);
+				if (aimBlend[b] > 0.001f && st->parent) {
+					st->parent->UpdateWorldData(nullptr);
+					const auto& pw = st->parent->world;
+					const RE::NiPoint3 from = pw.translate;
+					RE::NiPoint3 y = CrosshairPoint(3000.0f) - from;
+					if (y.Length() > 1.0f) {
+						y.Unitize();
+						RE::NiPoint3 x = y.Cross(RE::NiPoint3{ 0, 0, 1 });
+						if (x.Length() < 1e-3f) x = { 1, 0, 0 };
+						x.Unitize();
+						const RE::NiPoint3 z = x.Cross(y);
+						RE::NiMatrix3 want3;
+						want3.entry[0][0] = x.x, want3.entry[1][0] = x.y, want3.entry[2][0] = x.z;
+						want3.entry[0][1] = y.x, want3.entry[1][1] = y.y, want3.entry[2][1] = y.z;
+						want3.entry[0][2] = z.x, want3.entry[1][2] = z.y, want3.entry[2][2] = z.z;
+						const RE::NiMatrix3 aimLocal = pw.rotate.Transpose() * want3;
+						const float t = aimBlend[b] * aimBlend[b] * (3.0f - 2.0f * aimBlend[b]);
+						RE::NiMatrix3 m;
+						for (int r = 0; r < 3; ++r) for (int c = 0; c < 3; ++c) m.entry[r][c] = st->local.rotate.entry[r][c] * (1.0f - t) + aimLocal.entry[r][c] * t;
+						st->local.rotate = m;
+					}
+				}
 			}
 			auto* g = g_liquid[b] ? g_liquid[b]->AsGeometry() : nullptr;
 			auto* lp = g ? netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;
@@ -191,6 +219,33 @@ namespace Props
 		if (static float said = 0; (said -= 0.016f) <= 0) {
 			said = 1.0f;
 			logger::info("gauntlet beam: {} segments, {:.0f} long, drawn {}", n, len, g_gbeam.segs.empty() ? false : g_gbeam.segs[0].drawn);
+		}
+	}
+
+	// (Noah, Dec 11: "Sunbeam should be the normal Skyrim sun beam ... there is a hard cut on the visuals in between the hand and the
+	// beam" - his pick "Dawnguard light beam") the Sunbeam's shaft of the Dawnguard light beam's own light (tools/sunbeam.py), thin, laid
+	// end to end from the hand - the first segment fading in from nothing at the palm, so it never starts on a hard edge
+	struct SBeam { std::vector<WorldFx> segs; };
+	SBeam g_sbeam;
+	void SunBeamOff()
+	{
+		for (auto& f : g_sbeam.segs) f.Detach();
+		g_sbeam.segs.clear();
+	}
+	void SunBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b, float w)
+	{
+		const RE::NiPoint3 d = b - a;
+		const float len = d.Length();
+		const float step = kGSeg * w;
+		const int n = std::clamp(static_cast<int>(std::ceil(len / std::max(1.0f, step))), 1, 40);
+		while (static_cast<int>(g_sbeam.segs.size()) > n) { g_sbeam.segs.back().Detach(); g_sbeam.segs.pop_back(); }
+		while (static_cast<int>(g_sbeam.segs.size()) < n)
+			g_sbeam.segs.emplace_back(g_sbeam.segs.empty() ? "CurseOfAlduin\\fx\\sunbeam_head.nif" : "CurseOfAlduin\\fx\\sunbeam_seg.nif");
+		RE::NiPoint3 prev = a;
+		for (int i = 0; i < n; ++i) {
+			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
+			g_sbeam.segs[i].Place(prev, Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f), std::max(0.01f, (next - prev).Length() / kGSeg));
+			prev = next;
 		}
 	}
 

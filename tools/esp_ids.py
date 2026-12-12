@@ -56,7 +56,7 @@ ALCH_SPELLS = [
     ('voidsalts', 'Void Salts', 'A bolt of void salts that arcs on to the dead nearby.', 1, 32, 'shock',
      'magic\\lightningstormhandeffects.nif', '', 6),
     ('deathbell', 'Deathbell Cloud', 'Lob a cloud of deathbell spores. The dead inside are weakened and take more damage.', 1, 36, 'corrosion',
-     'magic\\reanimatehandfx01.nif', '', 8),
+     '', '', 8),   # (Dec 11, his pick "Our own spore puff": no hand art - src/AlchSpells.inl puffs spores at the hand)
     ('vampiredust', 'Vampire Dust', 'Hold to drain the life of the dead into your own.', 2, 14, 'blood',
      'magic\\absorbredhandfx01.nif', 'dlc01\\magic\\dlc1vampiredrainspray01.nif', 9),
 ]
@@ -78,7 +78,7 @@ DEST_SPELLS = [
     ('sunbeam', 'Sunbeam', 'Hold to pour a beam of sunlight through the dead ahead.', 2, 18, 'sun',
      'magic\\fxlightspellhandeffects.nif', '', 8),
     ('voidrift', 'Void Rift', 'Open a rift of the void where you aim; it drags the dead in, then implodes.', 1, 40, 'arcane',
-     'magic\\illusionnegfxhand01.nif', '', 9),
+     'magic\\paralyzemasshandeffects.nif', '', 9),   # (Dec 11, his pick C from the reel)
 ]
 
 

@@ -2202,6 +2202,8 @@ namespace coa
 		}
 		void BeamLay(int a_el, float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::GBeamLay(a_el, a_from, a_to, a_width); }   // (a beam laid between two points: the Sunbeam)
 		void GauntletBeamOff() { Props::GBeamOff(); }
+		void SunBeamLay(float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::SunBeamLay(a_from, a_to, a_width); }
+		void SunBeamOff() { Props::SunBeamOff(); }
 		void DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz)
 		{
 			const float v[6]{ a_rx, a_ry, a_rz, a_ox, a_oy, a_oz };
@@ -4544,7 +4546,7 @@ namespace coa
 				if (Classes::FlaskElementInHand(wandSide) == 6) {
 					if (down) Classes::FlaskAttack(wandSide);
 					else if (up) Classes::FlaskAttackUp(wandSide);
-					return false;   // (Skyrim's own staff cast plays while it is held - the stream is ours)
+					return true;   // (Dec 11, his note: no staff cast pose - the hand keeps its grip and the wand turns to point where you aim)
 				}
 				if (Classes::FlaskInHand(left)) {
 					if (down) Classes::FlaskAttack(left);

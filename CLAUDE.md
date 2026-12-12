@@ -487,6 +487,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   played **Tap for a palm strike** (a 2 m burst from the palm); imbue **Automatic while held** (a touch spell in one hand, a weapon in
   the other: the blade carries that element - its look on the blade, its debuff on each hit); tiers **Imbue gets stronger too** (more
   damage and reach each tier, a new effect at Legendary, and the imbued blade's debuff grows each tier).
+- **Picks from the spell look reel (Dec 11, 19:15-19:20):** Deathbell **Our own spore puff** (no hand art; a small dark puff of fine
+  spores leaves the hand - src/AlchSpells.inl, fxmap alch_deathbell_handpuff); Frost Salts **C** (mps\mpsfrostmagicespray); Void Rift's
+  hand **C** (mass paralysis); Chain Lightning **B** (Skyrim's own Sparks beam), Arcane Missiles **A** (arcane colour); Sunbeam: "should
+  be the normal Skyrim sun beam the one you made is too large and there is a hard cut on the visuals in between the hand and the beam" -
+  his pick **Dawnguard light beam** (tools/sunbeam.py: a thin shaft of the Dawnguard light beam's own Effects\CloudTileLight.dds, the
+  first segment fading in from nothing at the palm). And (19:20): "the wand casting looks completely wrong it should be pointing the wand
+  forward while it casts not the hand casting with the wand stuck to the hand" - the Catalyst Wand plays no staff cast pose; while it
+  pours it turns in the hand to point where you aim (src/WonderProps.inl).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
