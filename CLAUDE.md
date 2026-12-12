@@ -529,6 +529,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   able to be used on left or right hand." His picks: the beam **All six braided** (strands of poison, fire, frost, shock, deathbell
   spores and drain at once), its touch **Every debuff at once** (each element's own debuff while the beam holds on a target - the
   Catalyst reaction gone), **Yes, two wands** (a wand in each hand at once), **Every wand** gets the aimed cast.
+- **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
+  with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
+  catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
+  Battle-mage **Overcharge** (hold both hands' spells together: they fuse into one bigger spell); Summoner **Bound pact** (each summon out
+  gives you a small bonus of its kind - wolves speed, an atronach its element's resistance, draugr armour); built **With each class's
+  six** (the Summoner's with its six summons, and so on; the Alchemist's and Battle-mage's when their classes are next touched).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
