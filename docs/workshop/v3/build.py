@@ -18,7 +18,7 @@ D = json.loads((HERE.parent / 'v2' / 'data.json').read_text())
 MODNOW = json.loads((HERE.parent / 'modnow.json').read_text())
 NEXUS = json.loads((HERE.parent / 'nexus.json').read_text())
 RULES = (ROOT / 'CLAUDE.md').read_text()
-BUILD = 'c1735d2's on his PC now)
+BUILD = 'c1735d2'          # (what's on his PC now)
 UPDATED = 'Dec 11, 2026, 7:50 pm'
 
 SICKLE_REF = '/_blob/03389cd0589f13d8a9a8625bbc826d0d'
