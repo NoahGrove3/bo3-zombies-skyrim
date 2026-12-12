@@ -513,6 +513,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   and non-combat idles cut between each other with no blend); moved to Data\_to_delete\spellmods_dec8 with the rest.
   Dev channel: a command left in the file from before a crash is dropped at the next launch, and no held mouse press reaches the main
   menu (one had opened the co-op party - nothing hosted, closed at once).
+  Then (Dec 12, 11:50-13:30, his picks): the Sunbeam's strip never showed by day (Dawnguard's CloudTileLight is a greyscale tile coloured
+  by its gradient, Effects\Gradients\GradLightBeam.dds) - **Auriel's sun beam** tried (its model stands upright with a 14 m fan), then
+  **Our beam, sun textures**: our own tube model in Dawnguard's sun-beam textures with their gradient, poured as a real Skyrim beam
+  spell (tools/sunbeam_beam.py, PROJ COA_SunbeamBeam). The Catalyst Wand: "only the wand moves my players hand and arm stay in the same
+  position" - **Staff cast + wand forward**; then "The staff cast looks like a restoration spell cast not a staff or wand cast" - last
+  month's wand cast was Fulcimentum's (removed Dec 8 with the spell mods): his pick **Bring Fulcimentum back** (restored from
+  _to_delete, a requirement again; the Catalyst Wand and the Carian Wand cast as its Daedric wand).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
