@@ -115,7 +115,8 @@ namespace Props
 				const float want = s.phase >= 1 ? 1.0f : 0.0f;
 				aimBlend[b] += std::clamp(want - aimBlend[b], -a_delta * 8.0f, a_delta * 8.0f);
 				if (aimBlend[b] > 0.001f && st->parent) {
-					st->parent->UpdateWorldData(nullptr);
+					// (Dec 12, a crash in the stability pass: UpdateWorldData(nullptr) reads the update data's flags - a null read the first
+					// frame the wand poured) the hand's world from this frame's animation is already laid; read it as it is
 					const auto& pw = st->parent->world;
 					const RE::NiPoint3 from = pw.translate;
 					RE::NiPoint3 y = Gun::CrosshairPoint(3000.0f) - from;
