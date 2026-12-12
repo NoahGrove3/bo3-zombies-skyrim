@@ -15,14 +15,14 @@ WORK = ROOT / 'build' / 'catalystbeam'
 FXW = pathlib.Path('/home/claude/tools/fxwrite')
 LEN = 256.0
 TWIST = 1.0            # turns of the braid a piece
-BRAID_R = 4.2          # how far each strand winds from the beam's middle
+BRAID_R = 6.5          # how far each strand winds from the beam's middle
 # name, texture, gradient, strand radius, alpha, brightness, scroll (seconds a turn of the texture)
-STRANDS = (('CatPoison', 'Effects\\MagicCausticTile.dds', 'Effects\\Gradients\\GradPoisonForm.dds', 1.7, 0.9, 1.6, 0.7),
-           ('CatFire', 'Effects\\FXFireScrollTileGrey.dds', 'Effects\\Gradients\\GradFireStream02.dds', 1.9, 1.0, 1.8, 0.5),
-           ('CatFrost', 'Effects\\CloudTileLight.dds', 'Effects\\Gradients\\GradFrostEnch.dds', 1.7, 0.9, 1.6, 0.9),
-           ('CatShock', 'Effects\\ShockTile01.dds', 'Effects\\Gradients\\GradShockEnch.dds', 1.5, 1.0, 2.0, 0.35),
-           ('CatSpore', 'Effects\\FXpuffsTile.dds', 'Effects\\Gradients\\GradPurple05.dds', 2.0, 0.8, 1.4, 1.2),
-           ('CatDrain', 'Effects\\CloudTileLight.dds', 'Effects\\Gradients\\GradRedBright.dds', 1.7, 0.9, 1.6, 0.8))
+STRANDS = (('CatPoison', 'Effects\\MagicCausticTile.dds', 'Effects\\Gradients\\GradPoisonForm.dds', 3.4, 1.0, 2.8, 0.7),
+           ('CatFire', 'Effects\\FXFireScrollTileGrey.dds', 'Effects\\Gradients\\GradFireStream02.dds', 3.6, 1.0, 3.0, 0.5),
+           ('CatFrost', 'Effects\\CloudTileLight.dds', 'Effects\\Gradients\\GradFrostEnch.dds', 3.4, 1.0, 2.8, 0.9),
+           ('CatShock', 'Effects\\ShockTile01.dds', 'Effects\\Gradients\\GradShockEnch.dds', 3.0, 1.0, 3.2, 0.35),
+           ('CatSpore', 'Effects\\FXpuffsTile.dds', 'Effects\\Gradients\\GradPurple05.dds', 3.6, 1.0, 2.6, 1.2),
+           ('CatDrain', 'Effects\\CloudTileLight.dds', 'Effects\\Gradients\\GradRedBright.dds', 3.4, 1.0, 2.8, 0.8))
 
 
 def norm(v):

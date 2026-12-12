@@ -287,6 +287,10 @@ namespace Props
 			g_cbeam.segs[i].Place(prev, Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f), std::max(0.01f, (next - prev).Length() / kGSeg));
 			prev = next;
 		}
+		if (static float said = 0; (said -= 0.016f) <= 0) {
+			said = 1.0f;
+			logger::info("catalyst beam: {} pieces, {:.0f} long, from ({:.0f} {:.0f} {:.0f}), drawn {}", n, len, a.x, a.y, a.z, g_cbeam.segs[0].drawn);
+		}
 	}
 
 	void Gone(RE::ObjectRefHandle& a_h)
