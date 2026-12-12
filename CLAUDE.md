@@ -535,6 +535,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   second. The Carian Wand and the Wandering Star answer either hand (the left on its SHIELD node and caster). Found then: the first-person
   arms are drawn at their own narrower FOV (80 vs the world's), so anything leaving a first-person hand began in mid-air - the Catalyst
   ball and the wand tips are now mapped to where they show (Gun::ViewmodelToWorld); the spells' AlchFrom is not yet.
+- **The Carian Wand remade, FOV, the hand fix (Dec 12, 17:07-17:40):** "The catalyst beam doesn't look like it's twisting the smaller
+  beams together they look stationary" (the braid now turns round its own line, 1.5 turns a second); "I want to go over the powers of
+  the carian wand ... the explosions look pretty bad". His picks: all four powers replaced - Base **Magic pebble** (one fast crystal,
+  no homing, hits hard), Tier I **Moon slash** (a thin crescent through a line), Tier II **Spectral greatsword** "but make the cast
+  speed on it 1/s instead of every 0.5s since it's stronger", Legendary **Star swarm** (a dozen homing stars); the hits **Tight burst
+  of fine sparks** (only as big as the area hurt). The hand fix "Yes all the spells including the spellsword ... Can you also make the
+  FOV slider apply to the arms in first person as well? Make the fov slider for first and third person 60-200 fov" - his picks
+  **60-150** (past that the view stretches) and arms **Exactly the same FOV**. Built (becb89d-5272ff9): our own models for all four
+  (tools/carianpebble.py, tools/moonslash.py - the crescent standing across its flight -, tools/carianfx.py greatsword and star); the
+  sparks Skyrim's Shock impact only. Seen in game and dropped: Dragonborn's constellation burst and the metal sparks (each carried a
+  light that bloomed into a sunburst), Absorb's impact (a glowing ball), Azura's Star crystals (a sunburst), the bound sword (never
+  showed). Filming: the midday sun's glare bloomed behind casts - film.sh takes HOUR=16.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
