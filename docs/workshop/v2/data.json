@@ -4383,6 +4383,14 @@
  "decided": [
   {
    "when": "2026-12-11",
+   "sys": "stability",
+   "q": "When to do the stability pass",
+   "pick": "Now, before more features",
+   "where": "chat",
+   "done": "Three fixes built and tested in 0f0ac63; more long sessions to come."
+  },
+  {
+   "when": "2026-12-11",
    "sys": "alchemist",
    "q": "Deathbell's hand",
    "pick": "Our own spore puff",
@@ -7167,6 +7175,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "0f0ac63",
+   "when": "2026-12-11 22:50",
+   "what": "Stability pass (your pick: now, before more features). Fixed: the freeze right after loading a save (the class armour was taken off and put back on all at once as the load finished - now a moment later, through Skyrim's own equip queue; 10 loads in a row clean after); every spell of ours left an invisible carrier projectile behind forever (169 after one night, saved into the game - now cleared, old saves too); the game's frame rate halved over one night (bodies waiting to be removed were each checked against every actor in the game every frame - now twice a second). Tested with three full nights of real casting: no freezes, no crashes, the frame rate steady through the night (about 75 at night, 95-110 by day, where before it slid to 43 and stayed there)."
+  },
   {
    "sha": "c1735d2",
    "when": "2026-12-11 19:35",

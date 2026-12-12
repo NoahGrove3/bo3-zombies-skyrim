@@ -499,6 +499,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   release?" - his pick **Now, before more features**: a stability pass - the load-time freeze fixed first (the class armour taken off and
   put back on all at once, applied on the spot, as the save finished loading - now a moment later through Skyrim's equip queue), then
   long play sessions with the real buttons and none of the test commands, every freeze or crash from our code fixed, until they run clean.
+  Found and fixed in the first sessions (Dec 11, 21:00-23:05): the load freeze (10 loads clean after); every spell of ours left its
+  modelless carrier projectile behind for good, saved with the game (src/AlchSpells.inl CarrierSweep); the bodies waiting to be let go
+  were each checked against all the game's process lists every frame - 11 s of every minute by a night's end, halving the frame rate
+  (Director TickPurge, now twice a second). Dev `refcount` lists what piles up; the director's parts are timed in the log each minute.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
