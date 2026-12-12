@@ -2622,7 +2622,7 @@ namespace coa::Classes
 			if (auto* root = a_p->Get3D(cam && cam->IsInFirstPerson())) {
 				if (auto* wn = root->GetObjectByName(a_left ? "SHIELD" : "WEAPON")) {
 					const auto at = wn->world.translate + (wn->world.rotate * RE::NiPoint3{ 0.0f, a_tipY, 0.0f }) * wn->world.scale;
-					if (at.GetDistance(a_p->GetPosition()) < 400.0f) return at;
+					if (at.GetDistance(a_p->GetPosition()) < 400.0f) return Gun::ViewmodelToWorld(at);   // (first person: where the tip shows)
 				}
 			}
 			if (auto* c = a_p->GetMagicCaster(a_left ? RE::MagicSystem::CastingSource::kLeftHand : RE::MagicSystem::CastingSource::kRightHand)) {

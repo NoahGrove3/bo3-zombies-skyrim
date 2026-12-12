@@ -972,6 +972,7 @@ namespace coa
 		void                  SunBeamOff();
 		void                  CatBeamLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 12) the Catalyst Wand's braided beam
 		void                  CatBeamOff();
+		RE::NiPoint3          ViewmodelToWorld(const RE::NiPoint3& a_at);   // a point on the first-person arms where it shows on screen in the world's view
 		void                  DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz);   // (the Flask Lock Pistol in the hand: its turn in degrees and offset, tuned in game)
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share);   // every one of the dead along a line struck (share of one's health); those struck
 		bool                  SkyBeam(const RE::NiPoint3& a_at, float a_secs, bool a_white = false);   // Mysticism's Sunbeam down out of the sky onto a point (false: not installed - the sunlit pillar instead)

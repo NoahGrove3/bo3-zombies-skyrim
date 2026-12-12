@@ -2216,6 +2216,7 @@ namespace coa
 		void SunBeamOff() { Props::SunBeamOff(); }
 		void CatBeamLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::CatBeamLay(a_from, a_to); }
 		void CatBeamOff() { Props::CatBeamOff(); }
+		RE::NiPoint3 ViewmodelToWorld(const RE::NiPoint3& a_at) { return Props::ViewmodelToWorld(a_at); }
 		void DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz)
 		{
 			const float v[6]{ a_rx, a_ry, a_rz, a_ox, a_oy, a_oz };

@@ -166,6 +166,24 @@ namespace Props
 	}
 
 	// the barrel's mouth in the world: the pistol in the body you are seeing
+	// (Dec 12, seen in game: the Catalyst beam began in mid-air, well ahead of the glass ball) the first-person arms are drawn at their own
+	// narrower field of view (gen::kViewmodelFov, Gun's camera) than the world: a point on them shows on screen where, in the world's view, a
+	// point farther out to the side lies. Moved there (its depth kept), what leaves it starts where the eye sees the hand.
+	RE::NiPoint3 ViewmodelToWorld(const RE::NiPoint3& a_at)
+	{
+		auto* cam = RE::PlayerCamera::GetSingleton();
+		if (!cam || !cam->cameraRoot || !cam->IsInFirstPerson()) return a_at;
+		const auto& rd = cam->GetRuntimeData2();
+		const float fw = rd.worldFOV, fv = rd.firstPersonFOV;
+		if (fw < 1.0f || fv < 1.0f || std::abs(fw - fv) < 0.5f) return a_at;
+		const float k = std::tan(fw * 0.5f * 0.0174533f) / std::tan(fv * 0.5f * 0.0174533f);
+		const auto& cw = cam->cameraRoot->world;
+		const RE::NiPoint3 rt{ cw.rotate.entry[0][0], cw.rotate.entry[1][0], cw.rotate.entry[2][0] };
+		const RE::NiPoint3 fw3{ cw.rotate.entry[0][1], cw.rotate.entry[1][1], cw.rotate.entry[2][1] };
+		const RE::NiPoint3 up{ cw.rotate.entry[0][2], cw.rotate.entry[1][2], cw.rotate.entry[2][2] };
+		const RE::NiPoint3 d = a_at - cw.translate;
+		return cw.translate + rt * (d.Dot(rt) * k) + up * (d.Dot(up) * k) + fw3 * d.Dot(fw3);
+	}
 	bool PalmOrb(RE::NiPoint3& a_at)
 	{
 		auto* cam = RE::PlayerCamera::GetSingleton();
@@ -174,6 +192,7 @@ namespace Props
 		if (!st) return false;
 		const auto& w = st->world;
 		a_at = w.translate + (w.rotate * kMuzzle) * w.scale;
+		if (b == 1) a_at = ViewmodelToWorld(a_at);
 		return true;
 	}
 	// the beam: segments of the element's beam (tools/gauntlet.py gauntlet_beam_<el>.nif, 64 units along +Y) laid end to
