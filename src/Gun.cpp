@@ -150,9 +150,9 @@ namespace coa
 						if (!thrown(true) && !thrown(false)) jl = !jl;
 					}
 					if (uev && (ue == uev->leftAttack || ue == uev->rightAttack) && Classes::JavelinEats(jl, b)) return false;   // (the javelin held: its throw, not a power attack)
-					// (Dec 12, filmed: pouring the Catalyst Wand still raised the arm in the staff's cast - Gun::OnButton only listens, it never
-					// stops the game's own attack) its hand's attack never reaches the game: the wand pours from our code, the grip kept
-					if (uev && (ue == uev->leftAttack || ue == uev->rightAttack) && Classes::FlaskElementInHand(jl) == 6) return false;
+					// (Noah, Dec 12, 12:07: with the arm kept still "only the wand moves" - his pick "Staff cast + wand forward") the wand's
+					// attack goes on to the game: Skyrim's own staff cast lifts the arm, as the Carian Wand's does, and the wand turns along
+					// it to point where you aim (WonderProps TickGauntlet)
 				}
 				if (Echo::Eats(a_event)) return false;  // (the hall: a left click takes what's in your sights, no swing)
 				if (MeleeRefused(a_event)) return false;

@@ -73,6 +73,18 @@ recs['PROJ'].append(record('PROJ', fid('PROJ', 'castheld'), [
     sub('EDID', z('COA_CastHeldCarrier')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('')),
     sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
 
+# (Noah, Dec 12: "Auriel's sun beam" - our strip of the Dawnguard light never showed by day) the Sunbeam pours a real Skyrim beam:
+# Dawnguard's own sun beam model (Auriel's Bow's, DLC01\Magic\DLC1AurielSunBeam01.nif) on a beam of our own, as long as the spell
+# reaches (Auriel's own runs 19000 units into the sky), no light and no explosion of its own - our code does the burning
+pd = bytearray(tsub('proj_bullet', 'DATA'))
+struct.pack_into('<H', pd, 0, 0x200); struct.pack_into('<H', pd, 2, 0x04)   # (Skyrim's own aimed beams' flags) type: beam
+struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 20000.0); struct.pack_into('<f', pd, 12, 2500.0)
+struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
+struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
+recs['PROJ'].append(record('PROJ', fid('PROJ', 'sunbeam_beam'), [
+    sub('EDID', z('COA_SunbeamBeam')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('DLC01\\Magic\\DLC1AurielSunBeam01.nif')),
+    sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
+
 def cast_mgef(key, label, cast=2, aimed=False):
     md = bytearray(tsub('mgef_firebolt', 'DATA'))
     struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)  # no magnitude/duration/area; not hostile (no crime, no aggro)
@@ -568,7 +580,7 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
     # (Dec 11, his pick "Bigger and slower": the spear now ours, flown slower and larger - src/DestSpells.inl; the beam Lightning
     # Bolt's thicker one in place of Sparks')
     # (Dec 11, filmed: Lightning Bolt's beam drew nothing poured as a held spell - Chain Lightning's beam is laid by src/DestSpells.inl)
-    _native = {'chainlightning': 0x00034190}   # (Dec 11, his pick B from the reel: Skyrim's own Sparks beam)
+    _native = {'chainlightning': 0x00034190, 'sunbeam': fid('PROJ', 'sunbeam_beam')}   # (Dec 11, his pick B from the reel: Skyrim's own Sparks beam; Dec 12 the Sunbeam Auriel's)
     struct.pack_into('<I', md, 72, _native.get(key) or fid('PROJ', 'castheld' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)
     struct.pack_into('<I', md, 84, 2)                  # aimed through a carrier with no model (Dec 11: the throw and hold animations)
