@@ -529,6 +529,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   able to be used on left or right hand." His picks: the beam **All six braided** (strands of poison, fire, frost, shock, deathbell
   spores and drain at once), its touch **Every debuff at once** (each element's own debuff while the beam holds on a target - the
   Catalyst reaction gone), **Yes, two wands** (a wand in each hand at once), **Every wand** gets the aimed cast.
+  Built (Dec 12, 47d5768-de4112d): the beam six strands twisted together in Skyrim's own textures and gradients (tools/catalystbeam.py),
+  laid in pieces from the glass ball (WonderProps CatBeamLay), growing out over 0.25 s and drawing back in; it holds up to 3 of the dead,
+  each burning, slowed, poisoned, weakened and drained, the first arcing Skyrim's Lightning Bolt to a neighbour every 0.5 s; 12 magicka a
+  second. The Carian Wand and the Wandering Star answer either hand (the left on its SHIELD node and caster). Found then: the first-person
+  arms are drawn at their own narrower FOV (80 vs the world's), so anything leaving a first-person hand began in mid-air - the Catalyst
+  ball and the wand tips are now mapped to where they show (Gun::ViewmodelToWorld); the spells' AlchFrom is not yet.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
