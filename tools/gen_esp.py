@@ -216,10 +216,12 @@ for e, label, text in FLASKS:
 # underhand (src/Gun.cpp catches the button and the arm's swing; src/Classes.cpp lobs it) - never used up
 # (Noah: the Mutagen Gauntlet made a staff - "Hold attack, staff thrust") its enchantment: concentration, on yourself (nothing
 # launched natively), a staff's, free - only so Skyrim plays its staff cast while the attack is held; the beam is ours
-cast_mgef('mutagencast', 'Mutagen Beam', 2)
+# (Noah, Dec 12, 13:18: "The staff cast looks like a restoration spell cast not a staff or wand cast") cast on yourself, Skyrim played
+# the self-cast (the restoration look); the Carian Wand's is aimed - the arm thrust out, the wand pointed - and so is this now
+cast_mgef('mutagencast', 'Mutagen Beam', 2, aimed=True)
 recs['ENCH'].append(record('ENCH', fid('ENCH', 'mutagenstaff'), [
     sub('EDID', z('COA_MutagenStaffEnch')), sub('OBND', bytes(12)), sub('FULL', z('Mutagen Beam')),
-    sub('ENIT', struct.pack('<iIIiIIfII', 0, 0x1, 2, 3000, 0, 0x0C, 0.0, 0, 0)),
+    sub('ENIT', struct.pack('<iIIiIIfII', 0, 0x1, 2, 3000, 2, 0x0C, 0.0, 0, 0)),
     sub('EFID', struct.pack('<I', fid('MGEF', 'mutagencast'))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
 for e, label, text in FLASKS:
     subs = []
