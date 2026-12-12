@@ -17,12 +17,13 @@ LEN = 256.0
 TWIST = 1.0            # turns of the braid a piece
 BRAID_R = 4.6          # how far each strand winds from the beam's middle
 # name, texture, gradient, strand radius, alpha, brightness, scroll (seconds a turn of the texture)
-STRANDS = (('CatPoison', 'Effects\\MagicCausticTile.dds', 'Effects\\Gradients\\GradPoisonForm.dds', 2.2, 0.85, 1.7, 0.7),
-           ('CatFire', 'Effects\\FXFireScrollTileGrey.dds', 'Effects\\Gradients\\GradFireStream02.dds', 2.2, 0.85, 1.7, 0.5),
-           ('CatFrost', 'Effects\\CloudTileLight.dds', 'Effects\\Gradients\\GradFrostEnch.dds', 2.2, 0.85, 1.7, 0.9),
-           ('CatShock', 'Effects\\ShockTile01.dds', 'Effects\\Gradients\\GradShockEnch.dds', 1.9, 0.85, 2.0, 0.35),
-           ('CatSpore', 'Effects\\FXpuffsTile.dds', 'Effects\\Gradients\\GradPurple05.dds', 2.2, 0.85, 1.7, 1.2),
-           ('CatDrain', 'Effects\\CloudTileLight.dds', 'Effects\\Gradients\\GradRedBright.dds', 2.2, 0.85, 1.7, 0.8))
+# (Dec 12, seen in game: six strands of similar brightness added up to white - each now in its own strong colour, softer, so each reads)
+STRANDS = (('CatPoison', 'Effects\\MagicCausticTile.dds', 'Effects\\Gradients\\GradGreenEnch.dds', 2.2, 0.9, 1.5, 0.7),
+           ('CatFire', 'Effects\\FXFireScrollTileGrey.dds', 'Effects\\Gradients\\GradFireStream02.dds', 2.3, 0.9, 1.6, 0.5),
+           ('CatFrost', 'Effects\\CloudTileLight.dds', 'Effects\\Gradients\\GradFrostEnch.dds', 2.0, 0.7, 0.9, 0.9),
+           ('CatShock', 'Effects\\ShockTile01.dds', 'Effects\\Gradients\\GradShockEnch.dds', 1.8, 0.8, 1.4, 0.35),
+           ('CatSpore', 'Effects\\FXpuffsTile.dds', 'Effects\\Gradients\\GradPurpleEnch.dds', 2.3, 0.9, 1.5, 1.2),
+           ('CatDrain', 'Effects\\CloudTileLight.dds', 'Effects\\Gradients\\GradRedEnch.dds', 2.2, 0.9, 1.6, 0.8))
 
 
 def norm(v):
