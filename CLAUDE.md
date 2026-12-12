@@ -503,6 +503,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   modelless carrier projectile behind for good, saved with the game (src/AlchSpells.inl CarrierSweep); the bodies waiting to be let go
   were each checked against all the game's process lists every frame - 11 s of every minute by a night's end, halving the frame rate
   (Director TickPurge, now twice a second). Dev `refcount` lists what piles up; the director's parts are timed in the log each minute.
+  Dec 12 (play-testing every class with the real buttons): the Catalyst Wand crashed on its first pour (a null update in its aim turn) -
+  fixed; the Spectral Javelin (and the Carian Wand, Wandering Star, Tablet throws) never answered the right mouse button since the
+  hands were set the natural way round - fixed; the wand's pour still played the staff's cast pose - its attack now kept from the game.
+  His notes (Dec 12, 10:49-11:02): the Sunbeam "looks like it's moving the wrong direction and it just looks like a rectangle" (the
+  light now flows outward, soft-sided, brighter); Arcane Missiles "fire in a straight line then split off to home in on enemies" (they
+  leave side by side, fly straight 4 m, then each bends hard onto its own); the Spellsword's third-person idle "keeps resetting and
+  cutting off the end" - the Spellsword Moveset's animations had been left behind when its plugin was removed on Dec 8 (their combat
+  and non-combat idles cut between each other with no blend); moved to Data\_to_delete\spellmods_dec8 with the rest.
+  Dev channel: a command left in the file from before a crash is dropped at the next launch, and no held mouse press reaches the main
+  menu (one had opened the co-op party - nothing hosted, closed at once).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
