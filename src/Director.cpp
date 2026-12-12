@@ -2689,11 +2689,29 @@ namespace coa
 		}
 		void TickPurge(float a_delta)
 		{
+			// (Dec 11, the stability pass: the frame rate halved over one night - every frame, each body waiting to be let go scanned all
+			// of the game's process lists, and the waiting bodies grow through a night: 11 s of every minute spent here by its end) the
+			// waiting bodies looked at twice a second, against one list of what the game still processes, built once for the lot
+			static float acc = 0;
+			acc += a_delta;
+			if (g_purge.empty() || acc < 0.5f) return;
+			const float step = acc;
+			acc = 0;
+			std::unordered_set<RE::Actor*> held;
+			if (auto* pl = RE::ProcessLists::GetSingleton())
+				for (auto* list : { &pl->highActorHandles, &pl->middleHighActorHandles, &pl->middleLowActorHandles, &pl->lowActorHandles })
+					for (auto& h : *list)
+						if (auto a = h.get()) held.insert(a.get());
+			auto safe = [&](RE::Actor* a) {
+				if (a->Is3DLoaded() || held.contains(a)) return false;
+				const auto& rd = a->GetActorRuntimeData();
+				return !rd.movementController && !rd.combatController;
+			};
 			for (auto& [h, t] : g_purge) {
 				if (t <= -1.0e8f) continue;
-				if ((t -= a_delta) > 0) continue;
+				if ((t -= step) > 0) continue;
 				auto a = h.get();
-				if (a && !SafeToDelete(a.get())) {
+				if (a && !safe(a.get())) {
 					if (t < -600.0f) {   // (ten minutes and still held: left disabled, never deleted)
 						if (static int told = 0; told++ < 8) logger::info("purge: {:08X} still held by the game after ten minutes - left put away, not deleted", a->GetFormID());
 						t = -1.0e9f;
@@ -2707,6 +2725,7 @@ namespace coa
 				t = -1.0e9f;
 			}
 			std::erase_if(g_purge, [](const auto& e) { return e.second <= -1.0e8f; });
+			if (static int said = 0; g_purge.size() > 60 && said++ < 5) logger::info("purge: {} bodies waiting for the game to let them go", g_purge.size());
 		}
 
 		// (Noah: "smoother round flow") the wave's last kill: the world slows to a third for half a second, then back
