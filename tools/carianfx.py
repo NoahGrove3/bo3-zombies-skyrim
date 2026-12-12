@@ -64,7 +64,7 @@ def greatsword():
     L.append(f'shape blade tex={MOON} palette={GRAD} color=1,1,1,1 scale=1.6 blend=add single=0 falloff=0 vscroll=-0.8')
     for k, y in enumerate(ys):
         h = half(y)
-        a = 0.85 * min(1.0, (y - G) / 20.0 + 0.4)
+        a = 0.85 * min(1.0, (y - G) / 70.0)   # (fading in from nothing over its first 70 units, near you)
         for s in (-1, 0, 1):
             L.append(f'v {s * h:.3f} {y:.3f} 0 {(s + 1) / 2:.3f} {k / 40 * 2:.4f} 1 1 1 {a * (0.75 if s == 0 else 0.45):.3f}')
     for k in range(40):
@@ -75,12 +75,10 @@ def greatsword():
     L.append(f'shape edges tex={LINE} color={RIM},1 scale=2.6 blend=add single=0 falloff=0')
     for side in (-1, 1):
         pts = [(side * half(y), y) for y in ys[:-1]] + [(0.0, P)]
-        strip(L, pts, [1.1] * len(pts), [0.95] * len(pts))
-    strip(L, [(0.0, y) for y in ys], [0.8] * len(ys), [0.6] * len(ys))
-    # the guard and the grip
-    L.append(f'shape hilt tex={LINE} color={RIM},1 scale=2.2 blend=add single=0 falloff=0')
-    strip(L, [(-26.0, G), (0.0, G - 2.0), (26.0, G)], [2.4, 2.8, 2.4], [0.8, 0.95, 0.8])
-    strip(L, [(0.0, 0.0), (0.0, G - 3.0)], [2.6, 2.6], [0.7, 0.8])
+        fade = [0.95 * min(1.0, (p[1] - G) / 70.0) for p in pts]
+        strip(L, pts, [1.1] * len(pts), fade)
+    strip(L, [(0.0, y) for y in ys], [0.8] * len(ys), [0.6 * min(1.0, (y - G) / 70.0) for y in ys])
+    # (no guard or grip: seen in game, swept from your waist they passed right under your eyes as thick white bars)
     job('carian_greatsword', L)
 
 
@@ -90,7 +88,7 @@ def star():
     # from any side
     L.append(f'shape glint tex={LINE} color={RIM},1 scale=3.0 blend=add single=0 falloff=0')
     for plane in ('xy', 'xz'):
-        for (dx, dy, ln) in ((1, 0, 9.0), (0, 1, 5.0)):
+        for (dx, dy, ln) in ((1, 0, 6.0), (0, 1, 6.0)):   # (an even four-pointed glint)
             pts = [(-dx * ln, -dy * ln), (0.0, 0.0), (dx * ln, dy * ln)]
             strip(L, pts, [0.05, 1.0, 0.05], [0.0, 1.0, 0.0], plane=plane)
     # its streak: two crossed thin ribbons of light 60 units back along -Y, fading out
@@ -99,7 +97,7 @@ def star():
     for plane in (0, 1):
         for k in range(9):
             t = k / 8
-            y, w, al = -1.0 - 60.0 * t, 1.0 * (1 - t) ** 0.6, (1 - t) ** 1.4
+            y, w, al = -1.0 - 45.0 * t, 0.7 * (1 - t) ** 0.6, 0.7 * (1 - t) ** 1.6
             for sg in (-1, 1):
                 x, z = (sg * w, 0.0) if plane == 0 else (0.0, sg * w)
                 L.append(f'v {x:.3f} {y:.3f} {z:.3f} {(sg + 1) / 2:.3f} 0.5 1 1 1 {al:.3f}')
