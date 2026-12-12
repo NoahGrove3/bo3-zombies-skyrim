@@ -4383,6 +4383,62 @@
  "decided": [
   {
    "when": "2026-12-11",
+   "sys": "alchemist",
+   "q": "Deathbell's hand",
+   "pick": "Our own spore puff",
+   "where": "chat",
+   "done": "Built in c1735d2."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "alchemist",
+   "q": "Frost Salts' spray",
+   "pick": "C frost magic spray",
+   "where": "chat",
+   "done": "Built in c1735d2."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Void Rift's hand",
+   "pick": "C mass paralysis",
+   "where": "chat",
+   "done": "Built in c1735d2."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "destruction",
+   "q": "Chain / Arcane / Sunbeam",
+   "pick": "Chain B (Sparks), Arcane A, Sunbeam the Dawnguard light beam",
+   "where": "chat",
+   "done": "Built in c1735d2."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "alchemist",
+   "q": "The wand's casting",
+   "pick": "Point the wand forward while it casts",
+   "where": "chat",
+   "done": "Built in c1735d2."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "summoner",
+   "q": "The Summoner's six",
+   "pick": "Wolf pack, Draugr, Ash Spawn, Atronach, Dwemer, Spriggan; stronger form each tier + a second at Legendary; 60 s, 4 slots (8 Legendary)",
+   "where": "chat",
+   "done": "To build."
+  },
+  {
+   "when": "2026-12-11",
+   "sys": "spellsword",
+   "q": "The Spellsword's six",
+   "pick": "Fire, Frost, Shock, Sun, Arcane, Wind; tap palm strike; imbue automatic; imbue grows each tier",
+   "where": "chat",
+   "done": "To build."
+  },
+  {
+   "when": "2026-12-11",
    "sys": "destruction",
    "q": "How the Battle-mage spells read",
    "pick": "Skyrim's real projectiles, then Bigger and slower",
@@ -7055,6 +7111,16 @@
   }
  ],
  "builds": [
+  {
+   "sha": "c1735d2",
+   "when": "2026-12-11 19:35",
+   "what": "Your reel picks built: Deathbell's own small dark spore puff at the hand (no hand art), Frost Salts' frost magic spray (C), Void Rift's mass-paralysis hand (C), Chain Lightning on Skyrim's Sparks beam (B), Arcane Missiles in the arcane colour (A), Sunbeam a thin shaft of the Dawnguard light beam's light that fades in at the palm (no hard cut); the Catalyst Wand pours with the real attack button (it had swung like a club) and points where you aim while it pours, with no staff cast pose. Installed; not yet filmed - the game froze at the Continue box."
+  },
+  {
+   "sha": "cbe0dba",
+   "when": "2026-12-11 18:30",
+   "what": "The spells' look reel filmed (dev artmodel, mgefproj, chainbeam swap the looks live); the Catalyst Wand's button fix first seen working in game."
+  },
   {
    "sha": "be02761",
    "when": "2026-12-11 15:35",
