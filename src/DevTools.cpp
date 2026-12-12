@@ -751,6 +751,12 @@ namespace coa
 				std::uint32_t id = 0;
 				float         secs = 1.0f;
 				in >> id >> secs;
+				// (Dec 12: a test's mouse press left from before a crash reached the main menu at the next launch and opened the co-op
+				// party) no held mouse while the main menu is up
+				if (auto* ui = RE::UI::GetSingleton(); ui && ui->IsMenuOpen(RE::MainMenu::MENU_NAME)) {
+					logger::info("dev: hold mouse {} dropped - the main menu is open", id);
+					return;
+				}
 				const RE::BSFixedString ev(RE::ControlMap::GetSingleton()->GetUserEventName(id, RE::INPUT_DEVICE::kMouse, RE::UserEvents::INPUT_CONTEXT_ID::kGameplay));
 				g_pendingKeys.push_back({ RE::INPUT_DEVICE::kMouse, id, ev, 0, secs });
 				logger::info("dev: hold mouse {} for {:.1f}s ({})", id, secs, ev.c_str());
@@ -1654,6 +1660,14 @@ namespace coa
 			static const bool firstGame = [] { ::CreateMutexW(nullptr, FALSE, L"Local\\CurseOfAlduin.DevChannel"); return ::GetLastError() != ERROR_ALREADY_EXISTS; }();
 			if (DWORD pid = 0; !firstGame && (::GetWindowThreadProcessId(::GetForegroundWindow(), &pid), pid != ::GetCurrentProcessId())) {
 				if (static int told = 0; told++ % 200 == 0) logger::info("dev: a command waits - this game isn't the window in front (pid {})", ::GetCurrentProcessId());
+				return;
+			}
+			// (Dec 12: a command written just before a crash waited in the file and ran at the next launch's main menu) a command
+			// older than this game's start is dropped
+			static const auto started = std::filesystem::file_time_type::clock::now();
+			if (const auto wt = std::filesystem::last_write_time(file, ec); !ec && wt < started - std::chrono::seconds(5)) {
+				std::filesystem::remove(file, ec);
+				logger::info("dev: a command left from before the game started - dropped");
 				return;
 			}
 			std::ifstream in(file);
