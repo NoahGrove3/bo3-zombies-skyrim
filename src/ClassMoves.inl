@@ -385,12 +385,12 @@ void WandStrike(const RE::NiPoint3& a_hit, RE::ActorHandle a_q, float a_r, float
 // ---- (Noah, Dec 12: "I want to go over the powers of the carian wand ... the explosions look pretty bad" - his picks: all four
 // powers replaced; Base "Magic pebble", Tier I "Moon slash", Tier II "Spectral greatsword but make the cast speed on it 1/s instead of
 // every 0.5s since it's stronger", Legendary "Star swarm"; the hits "Tight burst of fine sparks", only as big as the area they hurt)
-// Each lands in Skyrim's own constellation burst (Dragonborn's star sparks) with fine blue metal sparks, small (fxmap carian_burst).
+// Each lands in fine blue sparks and Absorb's small blue impact, only as big as the area it hurts (fxmap carian_burst).
 void CarianBurst(const RE::NiPoint3& a_at, float a_r)
 {
-	Gun::QueueFx("CurseOfAlduin\\fx\\carian_burst.nif", a_at, a_r / 140.0f, 0.0f, 1.2f, false);
+	Gun::QueueFx("CurseOfAlduin\\fx\\carian_burst.nif", a_at, a_r / 60.0f, 0.0f, 1.2f, false);   // (fxmap: scale 1 is the pebble's burst, 60 units round)
 }
-// Base, the Magic pebble: one fast, small glowing crystal (Azura's Star's own) loosed straight where you aim - no homing - that
+// Base, the Magic pebble (tools/carianpebble.py): one fast, small crystal of starlight loosed straight where you aim - no homing - that
 // strikes hard, the first it meets
 void MagicPebble(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
@@ -424,16 +424,17 @@ void MoonSlash(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.8f;
 	Gun::SlashSpec sl;
 	sl.model = "CurseOfAlduin\\fx\\carian_moonslash.nif";
-	sl.from = from, sl.dir = dir, sl.keepFrom = true, sl.roll = 0.0f;
-	sl.speed = 2600.0f, sl.range = 1050.0f, sl.radius = 100.0f, sl.scale = 0.75f, sl.share = share;
+	// (tilted a little off flat: seen at eye height a flat crescent was only a line)
+	sl.from = from, sl.dir = dir, sl.keepFrom = true, sl.roll = -0.45f;
+	sl.speed = 2600.0f, sl.range = 1050.0f, sl.radius = 100.0f, sl.scale = 0.9f, sl.share = share;
 	sl.stopOnHit = false, sl.throughWorld = false;
-	sl.trail = "CurseOfAlduin\\fx\\carian_moonslash_trail.nif", sl.trailEvery = 20.0f, sl.trailScale = 0.75f;
+	sl.trail = "CurseOfAlduin\\fx\\carian_moonslash_trail.nif", sl.trailEvery = 20.0f, sl.trailScale = 0.9f;
 	sl.onHit = [](RE::Actor* a_a, bool) { if (a_a) CarianBurst(Gun::FoeCentre(a_a), 40.0f); };
 	Gun::Slash(sl);
 	WandKick(0);
 	if (auto* snd = ReleaseSound(0x0002B96C)) Audio::Game(snd->GetFormID(), a_p, 0.7f);
 }
-// Tier II, the Spectral greatsword (once a second): Skyrim's own bound sword, three times its size, swept across the front of you
+// Tier II, the Spectral greatsword (once a second): a long sword of cold light (tools/carianfx.py), 3.4 m, swept across the front of you
 // in a quarter second - every one in that wide arc cut and thrown back
 void CarianGreatsword(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
@@ -455,7 +456,7 @@ void CarianGreatsword(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 	Gun::BlastSound("shockmass", at + flat * 200.0f, 0.5f);
 	WandKick(1);
 }
-// Legendary, the Star swarm: a dozen small stars burst from the tip in a spray, fly out 2 m, then each hunts one of the dead
+// Legendary, the Star swarm (tools/carianfx.py carian_star): a dozen small stars burst from the tip in a spray, fly out 2 m, then each hunts one of the dead
 // nearby (the nearest dozen in 20 m, shared out; with fewer, some share one)
 void StarSwarm(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {

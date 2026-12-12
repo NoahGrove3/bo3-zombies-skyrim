@@ -52,10 +52,10 @@ def band(L, name, tex, col, scale, *, w_out, w_in, uv, alpha_in=1.0, vscroll=Non
 
 def slash():
     L = [f'out {MESH / "carian_moonslash.nif"}']
-    band(L, 'rim', LINE, RIM, 3.4, w_out=1.3, w_in=1.3, uv=lambda s, t: (t, 0.5), rows=2)
-    band(L, 'moonlight', MOON, '1,1,1', 1.5, w_out=0.4, w_in=15.0, uv=lambda s, t: (s * 1.6, 0.1 + t * 0.8), alpha_in=0.0,
+    band(L, 'rim', LINE, RIM, 4.6, w_out=1.3, w_in=1.3, uv=lambda s, t: (t, 0.5), rows=2)
+    band(L, 'moonlight', MOON, '1,1,1', 2.4, w_out=0.4, w_in=15.0, uv=lambda s, t: (s * 1.6, 0.1 + t * 0.8), alpha_in=0.0,
          vscroll=-0.7, pal=GRAD)
-    band(L, 'depth', MOON, '1,1,1', 2.0, w_out=9.0, w_in=9.0, uv=lambda s, t: (s * 1.6, 0.2 + t * 0.6), vscroll=-0.9, stand=True,
+    band(L, 'depth', MOON, '1,1,1', 2.6, w_out=9.0, w_in=9.0, uv=lambda s, t: (s * 1.6, 0.2 + t * 0.6), vscroll=-0.9, stand=True,
          rows=6, pal=GRAD)
     band(L, 'rimline', LINE, RIM, 3.6, w_out=2.6, w_in=2.6, uv=lambda s, t: (t, 0.5), stand=True, rows=2)
     band(L, 'motes', MOTES, RIM, 1.6, w_out=0.0, w_in=26.0, uv=lambda s, t: (s * 5.0, t * 1.2), alpha_in=0.0, vscroll=-1.2, Rr=R - 4,
