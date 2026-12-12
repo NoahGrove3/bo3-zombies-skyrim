@@ -274,7 +274,10 @@ namespace coa
 					if (!r || (r->GetFormID() >> 24) != 0xFF) return RE::BSContainer::ForEachResult::kContinue;
 					auto* b = r->GetBaseObject();
 					std::string key = r->As<RE::Actor>() ? std::string("actor ") + (r->As<RE::Actor>()->IsDead() ? "dead " : "alive ") + r->GetName() : "?";
-					if (!r->As<RE::Actor>() && b) if (auto* m = b->As<RE::TESModel>()) key = m->GetModel();
+					if (!r->As<RE::Actor>() && b) {
+						auto* m = b->As<RE::TESModel>();
+						key = fmt::format("{} {:08X} {}", RE::FormTypeToString(b->GetFormType()), b->GetFormID(), m && m->GetModel() && *m->GetModel() ? m->GetModel() : (b->GetName() && *b->GetName() ? b->GetName() : "-"));
+					}
 					auto& g = groups[key];
 					g[r->IsMarkedForDeletion() ? 2 : (r->IsDisabled() ? 1 : 0)]++;
 					++total;
