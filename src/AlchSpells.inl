@@ -391,8 +391,44 @@ void AlchPatch()
 	logger::info("alchemy: the six spells' casts sound as Skyrim's own");
 }
 
+// (Dec 11, the stability pass: the frame rate halved over one night - every spell of ours cast through a modelless carrier left
+// its carrier behind, enabled, for good: 169 after a night, saved with the game) the carriers (tools/gen_esp.py castbolt, castheld,
+// castflame) taken away once they have flown their moment - and any an older save still holds
+void CarrierSweep(float a_delta)
+{
+	static float every = 0;
+	if ((every -= a_delta) > 0) return;
+	every = 1.0f;
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	auto* dh = RE::TESDataHandler::GetSingleton();
+	if (!p || !dh || !p->Is3DLoaded()) return;
+	static RE::TESForm* carriers[3]{};
+	if (!carriers[0]) {
+		carriers[0] = dh->LookupForm(0x675, gen::kPlugin), carriers[1] = dh->LookupForm(0x676, gen::kPlugin), carriers[2] = dh->LookupForm(0x908, gen::kPlugin);
+	}
+	// (a held spell's stream carrier lives as long as the hand pours: left alone while either hand casts)
+	bool pouring = false;
+	for (auto src : { RE::MagicSystem::CastingSource::kLeftHand, RE::MagicSystem::CastingSource::kRightHand })
+		if (auto* c = p->GetMagicCaster(src); c && c->state.get() != RE::MagicCaster::State::kNone) pouring = true;
+	int n = 0;
+	std::vector<RE::ObjectRefHandle> gone;
+	RE::TES::GetSingleton()->ForEachReferenceInRange(p, 30000.0f, [&](RE::TESObjectREFR* r) {
+		if (!r || r->IsMarkedForDeletion()) return RE::BSContainer::ForEachResult::kContinue;
+		auto* b = r->GetBaseObject();
+		if (b && (b == carriers[0] || (!pouring && (b == carriers[1] || b == carriers[2])))) {
+			auto* pr = r->As<RE::Projectile>();
+			// (a moment old: a carrier still under way this instant is left to finish - the cast's own animation rides on it)
+			if (!pr || pr->GetProjectileRuntimeData().livingTime > 0.5f) gone.push_back(r->GetHandle());
+		}
+		return RE::BSContainer::ForEachResult::kContinue;
+	});
+	for (auto& h : gone) if (auto r = h.get()) { r->Disable(); r->SetDelete(true); ++n; }
+	if (n > 0) if (static int said = 0; said++ < 20) logger::info("carriers: {} spent spell carriers taken away", n);
+}
+
 void TickAlchSpells(float a_delta)
 {
+	CarrierSweep(a_delta);
 	g_alchClock += a_delta;
 	AlchPatch();
 	if (g_alchPending.kind >= 0 && (g_alchPending.wait -= a_delta) <= 0) {
