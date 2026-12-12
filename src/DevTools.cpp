@@ -287,6 +287,22 @@ namespace coa
 				for (auto& [k, g] : groups) order.push_back({ g[0] + g[1] + g[2], k });
 				std::sort(order.rbegin(), order.rend());
 				logger::info("dev: refcount {} made at run time near you, {} kinds", total, groups.size());
+				// (and what hangs in the scene without a reference: lights, lit shapes, particle systems, and the scene root's own children
+				// with how much hangs under each, the biggest first)
+				if (auto* ssn = RE::BSShaderManager::State::GetSingleton().shadowSceneNode[0]) {
+					auto& rd = ssn->GetRuntimeData();
+					logger::info("dev:   scene: {} lights ({} shadowed), {} lit shapes, {} particle systems, {} children at its root", rd.activeLights.size(),
+						rd.activeShadowLights.size(), rd.litGeometry.size(), rd.particleNodes.size(), ssn->GetChildren().size());
+					std::vector<std::pair<int, std::string>> kids;
+					for (auto& c : ssn->GetChildren()) {
+						if (!c) continue;
+						int n = 0;
+						RE::BSVisit::TraverseScenegraphObjects(c.get(), [&](RE::NiAVObject*) { ++n; return RE::BSVisit::BSVisitControl::kContinue; });
+						kids.push_back({ n, c->name.c_str() ? c->name.c_str() : "?" });
+					}
+					std::sort(kids.rbegin(), kids.rend());
+					for (std::size_t i = 0; i < kids.size() && i < 8; ++i) logger::info("dev:     {:6} under '{}'", kids[i].first, kids[i].second);
+				}
 				for (std::size_t i = 0; i < order.size() && i < 25; ++i) {
 					const auto& g = groups[order[i].second];
 					logger::info("dev:   {:4} {} (enabled {}, disabled {}, deleted {})", order[i].first, order[i].second, g[0], g[1], g[2]);
