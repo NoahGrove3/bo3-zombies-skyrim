@@ -299,11 +299,19 @@ namespace Props
 			CatBeamOff();
 			for (int i = 0; i < n; ++i) g_cbeam.segs.emplace_back(model(i));
 		}
-		// (each piece one whole turn of the braid, so the strands run on unbroken; the pieces keep one roll, the braid turning slowly)
+		// (each piece one whole turn of the braid, so the strands run on unbroken) (Noah, Dec 12: "The catalyst beam doesn't look like it's
+		// twisting the smaller beams together they look stationary") the whole braid turns round its own line, 1.5 turns a second, so the
+		// strands wind round one another as it pours - every piece the same turn, so they stay joined
+		static const auto t0 = std::chrono::steady_clock::now();
+		const float spin = std::fmod(std::chrono::duration<float>(std::chrono::steady_clock::now() - t0).count() * 1.5f, 1.0f) * 6.2831853f;
+		RE::NiMatrix3 roll;
+		roll.entry[0][0] = std::cos(spin), roll.entry[0][1] = 0.0f, roll.entry[0][2] = std::sin(spin);
+		roll.entry[1][0] = 0.0f, roll.entry[1][1] = 1.0f, roll.entry[1][2] = 0.0f;
+		roll.entry[2][0] = -std::sin(spin), roll.entry[2][1] = 0.0f, roll.entry[2][2] = std::cos(spin);
 		RE::NiPoint3 prev = a;
 		for (int i = 0; i < n; ++i) {
 			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
-			g_cbeam.segs[i].Place(prev, Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f), std::max(0.01f, (next - prev).Length() / kGSeg));
+			g_cbeam.segs[i].Place(prev, Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f) * roll, std::max(0.01f, (next - prev).Length() / kGSeg));
 			prev = next;
 		}
 		if (static float said = 0; (said -= 0.016f) <= 0) {

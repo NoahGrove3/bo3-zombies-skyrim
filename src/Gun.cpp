@@ -3583,6 +3583,38 @@ namespace coa
 		}
 		// (Dec 9, the acid slash's streak) one held at a full turn - yaw, pitch and the swing's roll - not only a yaw, starting at
 		// a_light of its brightness and fading out over its life
+		// (Noah, Dec 12: the Carian Wand's Tier II "Spectral greatsword") a model held out flat from a point - a sword of light, its blade
+		// along +Y - swept round across the front over a moment, then shrinking away
+		struct LiveSweep { WorldFx fx; RE::NiPoint3 at, fwd; float a0, a1, secs, scale, t = 0; };
+		std::vector<LiveSweep> g_sweeps;
+		void Sweep(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiPoint3& a_fwd, float a_from, float a_to, float a_secs, float a_scale)
+		{
+			if (g_sweeps.size() > 4) return;
+			g_sweeps.push_back({ WorldFx{ a_model }, a_at, a_fwd, a_from, a_to, std::max(0.05f, a_secs), a_scale });
+		}
+		void TickSweeps(float a_delta)
+		{
+			constexpr float kShrink = 0.08f;
+			for (auto& s : g_sweeps) {
+				s.t += a_delta;
+				const float k = std::clamp(s.t / s.secs, 0.0f, 1.0f);
+				const float e = 1.0f - (1.0f - k) * (1.0f - k);   // (fast out of the start, easing into its end)
+				const float an = s.a0 + (s.a1 - s.a0) * e;
+				const float c = std::cos(an), sn = std::sin(an);
+				// (+Y the blade, turned an radians left of fwd about the up axis; +Z up; +X = Y x Z)
+				const RE::NiPoint3 y{ s.fwd.x * c - s.fwd.y * sn, s.fwd.x * sn + s.fwd.y * c, 0.0f };
+				const RE::NiPoint3 z{ 0, 0, 1 };
+				const RE::NiPoint3 x{ y.y * z.z - y.z * z.y, y.z * z.x - y.x * z.z, y.x * z.y - y.y * z.x };
+				RE::NiMatrix3 m;
+				m.entry[0][0] = x.x, m.entry[0][1] = y.x, m.entry[0][2] = z.x;
+				m.entry[1][0] = x.y, m.entry[1][1] = y.y, m.entry[1][2] = z.y;
+				m.entry[2][0] = x.z, m.entry[2][1] = y.z, m.entry[2][2] = z.z;
+				const float fade = s.t > s.secs ? std::max(0.0f, 1.0f - (s.t - s.secs) / kShrink) : 1.0f;
+				s.fx.Place(s.at, m, std::max(0.01f, s.scale * fade));
+			}
+			for (auto& s : g_sweeps) if (s.t > s.secs + kShrink) s.fx.Detach();
+			std::erase_if(g_sweeps, [](const LiveSweep& s) { return s.t > s.secs + kShrink; });
+		}
 		void GrowTurned(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_life, float a_light)
 		{
 			const auto n = g_grows.size();
@@ -5228,6 +5260,7 @@ namespace coa
 			TickWeaponFlame();
 			TrackBlade(a_delta);
 			TickSlashes(a_delta);
+			TickSweeps(a_delta);
 			TickSkyBeams(a_delta);
 			TickHalo(a_delta);
 			for (auto& d : g_devFx) if ((d.left -= a_delta) <= 0) d.fx.Detach();
@@ -5237,8 +5270,9 @@ namespace coa
 				// the field of view is the player's own (Settings: first person and third person each)
 				auto& rd = cam->GetRuntimeData2();
 				rd.worldFOV = (cam->IsInFirstPerson() ? Settings::FovFirst() : Settings::FovThird()) + Movement::FovKick();   // (+ the sprint's kick)
-				// the hands follow the same slider: a wider view draws them smaller and further off, a narrower one closer
-				rd.firstPersonFOV = std::clamp(gen::kViewmodelFov + (Settings::FovFirst() - 100.0f) * 0.6f, 55.0f, 110.0f);
+				// (Noah, Dec 12: "make the FOV slider apply to the arms in first person as well" - his pick "Exactly the same FOV") the arms
+				// drawn at the world's own field of view, so a spell or beam leaving the hand starts in the palm where you see it
+				rd.firstPersonFOV = rd.worldFOV;
 			}
 			// (Noah: "an ADS sensitivity slider") while you aim - a drawn bow - the look turns at
 			// Skyrim's own sensitivity times ours; let go (or open a menu) and Skyrim's own comes back exactly as it was

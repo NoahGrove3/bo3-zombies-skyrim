@@ -347,7 +347,7 @@ namespace coa::Settings
 		const float v = std::clamp(std::round(a_v), kFovMin, kFovMax);
 		(a_first ? g_fovFirst : g_fovThird) = v;
 		Write(L"General", a_first ? L"fFovFirst" : L"fFovThird", v, false);
-		Write(L"General", a_first ? L"iFovFirstStep" : L"iFovThirdStep", std::clamp(std::round((v - 60.0f) / 5.0f), 0.0f, 14.0f), true);
+		Write(L"General", a_first ? L"iFovFirstStep" : L"iFovThirdStep", std::clamp(std::round((v - 60.0f) / 5.0f), 0.0f, 18.0f), true);
 	}
 
 	int  PadKey(int a_action) { Ensure(); return a_action >= 0 && a_action < kKeys ? g_pad[a_action] : -1; }

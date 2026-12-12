@@ -76,8 +76,8 @@ PAGES = [
     ]},
     {'pageDisplayName': '3. View & Effects', 'cursorFillMode': 'topToBottom', 'content': [
         header('View'),
-        stepper('iFovFirstStep:General', 'First-person field of view', 'How wide you see in first person (degrees). Left / right to step it.', [str(60 + 5 * i) for i in range(15)]),
-        stepper('iFovThirdStep:General', 'Third-person field of view', 'How wide you see in third person (degrees). Left / right to step it.', [str(60 + 5 * i) for i in range(15)]),
+        stepper('iFovFirstStep:General', 'First-person field of view', 'How wide you see in first person (degrees). Left / right to step it.', [str(60 + 5 * i) for i in range(19)]),
+        stepper('iFovThirdStep:General', 'Third-person field of view', 'How wide you see in third person (degrees). Left / right to step it.', [str(60 + 5 * i) for i in range(19)]),
         slider('fBrightness:General', 'Brightness', 'How bright the world is (1.00 = as Skyrim made it).', 0.5, 2.0, 0.05, '{2}'),
         slider('fAdsSensitivity:General', 'ADS sensitivity', 'How fast you look around while aiming down sights, against Skyrim\'s own look sensitivity (1.00 = the same).', 0.1, 2.0, 0.05, '{2}'),
         header('Effects'),

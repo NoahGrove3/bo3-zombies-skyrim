@@ -382,111 +382,124 @@ void WandStrike(const RE::NiPoint3& a_hit, RE::ActorHandle a_q, float a_r, float
 	if (q && !q->IsDead() && Gun::FoeCentre(q.get()).GetDistance(a_hit) < a_r + 120.0f && q->GetPosition().GetDistance(a_hit) > a_r) Gun::HurtOne(q.get(), a_share);
 	Gun::AreaHurt(a_hit, a_r, a_share, "");
 }
-void SeekerMote(const RE::NiPoint3& a_from, RE::Actor* a_to, const RE::NiPoint3& a_dir, float a_side, float a_share)
+// ---- (Noah, Dec 12: "I want to go over the powers of the carian wand ... the explosions look pretty bad" - his picks: all four
+// powers replaced; Base "Magic pebble", Tier I "Moon slash", Tier II "Spectral greatsword but make the cast speed on it 1/s instead of
+// every 0.5s since it's stronger", Legendary "Star swarm"; the hits "Tight burst of fine sparks", only as big as the area they hurt)
+// Each lands in Skyrim's own constellation burst (Dragonborn's star sparks) with fine blue metal sparks, small (fxmap carian_burst).
+void CarianBurst(const RE::NiPoint3& a_at, float a_r)
 {
-	RE::NiPoint3 side{ a_dir.y, -a_dir.x, 0.0f };
-	if (side.Length() > 1e-3f) side.Unitize();
-	// (a small loop out to its side, less than before, so it reads as flying where you aim)
-	const RE::NiPoint3 vel = a_dir * 1100.0f + side * (a_side * 300.0f) + RE::NiPoint3{ 0, 0, 90.0f };
-	const RE::ActorHandle q = a_to ? a_to->GetHandle() : RE::ActorHandle{};
-	Gun::Lob(ArcModel(1), a_from, a_to ? vel : a_dir * 1250.0f, 0.55f, [a_share, q](const RE::NiPoint3& hit) {
-		Gun::BakedAt("impact_arcane", hit, Gun::kBakedScale * 0.7f);
-		WandStrike(hit, q, 70.0f, a_share);
-	}, 0.0f, 0.0f);
-	if (a_to) Gun::LobChaseLast(a_to);
+	Gun::QueueFx("CurseOfAlduin\\fx\\carian_burst.nif", a_at, a_r / 140.0f, 0.0f, 1.2f, false);
 }
-void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
+// Base, the Magic pebble: one fast, small glowing crystal (Azura's Star's own) loosed straight where you aim - no homing - that
+// strikes hard, the first it meets
+void MagicPebble(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
 	const RE::NiPoint3 from = WandTip(a_p);
-	std::vector<RE::Actor*> foes;
-	const RE::NiPoint3 dir = WandAim(from, foes);
-	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.75f;
-	RE::Actor* a0 = foes.size() > 0 ? foes[0] : nullptr;
-	RE::Actor* a1 = foes.size() > 1 ? foes[1] : a0;
-	SeekerMote(from, a0, dir, -1.0f, share);
-	if (MoveTier(a_w) >= kLightTier) SeekerMote(from, a1, dir, 1.0f, share);   // (the base wand looses one; Tier I, the pair)
-	if (g_familiarT > 0.0f) {
-		RE::Actor* a2 = foes.size() > 2 ? foes[2] : a0;
-		SeekerMote(a_p->GetPosition() + RE::NiPoint3{ 0, 0, 150.0f }, a2, dir, 0.0f, share);
-	}
+	RE::NiPoint3 dir = Gun::CrosshairPoint(4000.0f) - from;
+	if (dir.Length() < 50.0f) dir = Gun::SwingDir();
+	dir.Unitize();
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 1.1f;
+	Gun::SlashSpec sl;
+	sl.model = "CurseOfAlduin\\fx\\carian_pebble.nif";
+	sl.from = from, sl.dir = dir, sl.keepFrom = true, sl.roll = 0.0f;
+	sl.speed = 3600.0f, sl.range = 4000.0f, sl.radius = 40.0f, sl.scale = 1.0f;
+	sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
+	sl.shatterFx = "CurseOfAlduin\\fx\\carian_nohit.nif";
+	sl.onBurst = [share](const RE::NiPoint3& a_at) {
+		Gun::AreaHurt(a_at, 60.0f, share, "");
+		CarianBurst(a_at, 60.0f);
+	};
+	Gun::Slash(sl);
 	WandKick(0);
 	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.8f);
 }
-// (Noah, Dec 3 - his picks on the workshop's Carian Wand spells: Base, the Glintstone Bolt; Tier I, the Frost Lance; Tier II, the
-// Comet; Tier III, Azur's Comet; Legendary, the Carian Greatsword) what a held wand looses every half second at each tier
-void FrostLance(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
+void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w) { MagicPebble(a_p, a_w); }
+// Tier I, the Moon slash: a thin crescent of moonlight (tools/moonslash.py) flies flat from the tip through a line of the dead, 15 m
+void MoonSlash(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
 	const RE::NiPoint3 from = WandTip(a_p);
-	std::vector<RE::Actor*> foes;
-	const RE::NiPoint3 dir = WandAim(from, foes);
-	const RE::ActorHandle q = foes.empty() ? RE::ActorHandle{} : foes[0]->GetHandle();
+	RE::NiPoint3 dir = Gun::CrosshairPoint(1500.0f) - from;
+	if (dir.Length() < 50.0f) dir = Gun::SwingDir();
+	dir.Unitize();
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.8f;
-	// a lance of ice, homing on its quarry: it strikes the first and goes on through to the next
-	Gun::Lob(ArcModel(5), from, dir * 2800.0f, 0.75f, [share, dir, q](const RE::NiPoint3& hit) {
-		WandStrike(hit, q, 70.0f, share);
-		Gun::BlastSound("frost", hit, 0.45f);
-		Gun::Lob(ArcModel(5), hit + dir * 70.0f, dir * 2800.0f, 0.6f, [share](const RE::NiPoint3& h2) {
-			Gun::AreaHurt(h2, 70.0f, share * 0.7f, "");
-		}, 0.0f, 0.0f);
-	}, 0.0f, 0.0f);
-	if (!foes.empty()) Gun::LobChaseLast(foes[0]);
+	Gun::SlashSpec sl;
+	sl.model = "CurseOfAlduin\\fx\\carian_moonslash.nif";
+	sl.from = from, sl.dir = dir, sl.keepFrom = true, sl.roll = 0.0f;
+	sl.speed = 2600.0f, sl.range = 1050.0f, sl.radius = 100.0f, sl.scale = 0.75f, sl.share = share;
+	sl.stopOnHit = false, sl.throughWorld = false;
+	sl.trail = "CurseOfAlduin\\fx\\carian_moonslash_trail.nif", sl.trailEvery = 20.0f, sl.trailScale = 0.75f;
+	sl.onHit = [](RE::Actor* a_a, bool) { if (a_a) CarianBurst(Gun::FoeCentre(a_a), 40.0f); };
+	Gun::Slash(sl);
 	WandKick(0);
-	if (auto* snd = ReleaseSound(0x0002B96C)) Audio::Game(snd->GetFormID(), a_p, 0.8f);   // (Ice Spike leaving the hand)
+	if (auto* snd = ReleaseSound(0x0002B96C)) Audio::Game(snd->GetFormID(), a_p, 0.7f);
 }
-void WandComet(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, bool a_azur)
-{
-	const RE::NiPoint3 from = WandTip(a_p);
-	std::vector<RE::Actor*> foes;
-	const RE::NiPoint3 dir = WandAim(from, foes);
-	const RE::ActorHandle q = foes.empty() ? RE::ActorHandle{} : foes[0]->GetHandle();
-	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * (a_azur ? 1.5f : 1.7f);
-	// the Comet: a slow, heavy star of magicka that homes and bursts on the first it meets; Azur's: brighter and faster, and it pierces on
-	auto burst = [share, a_azur, q](const RE::NiPoint3& hit) {
-		Gun::BakedAt("nova_arcane", hit, Gun::kBakedScale * (a_azur ? 0.9f : 1.15f));
-		Gun::BlastSound("shockmass", hit, 0.5f);
-		WandStrike(hit, q, a_azur ? 150.0f : 210.0f, share);
-		for (auto* f : NearFoes(hit, a_azur ? 150.0f : 210.0f, 8)) Gun::Knock(f, 0.35f);
-	};
-	Gun::Lob(ArcModel(1), from, dir * (a_azur ? 2000.0f : 1150.0f), a_azur ? 1.7f : 2.3f, [burst, a_azur, dir](const RE::NiPoint3& hit) {
-		burst(hit);
-		if (a_azur) Gun::Lob(ArcModel(1), hit + dir * 90.0f, dir * 2000.0f, 1.4f, burst, 0.0f, 0.0f);
-	}, 0.0f, 0.0f);
-	if (!foes.empty()) Gun::LobChaseLast(foes[0]);
-	WandKick(1);
-	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.9f);
-}
+// Tier II, the Spectral greatsword (once a second): Skyrim's own bound sword, three times its size, swept across the front of you
+// in a quarter second - every one in that wide arc cut and thrown back
 void CarianGreatsword(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
-	// a great sword of blue light swung where you aim: a sweep across the front, everything in it cut and thrown back
 	const RE::NiPoint3 at = a_p->GetPosition(), dir = Gun::SwingDir();
-	RE::NiPoint3 side{ dir.y, -dir.x, 0.0f };
-	if (side.Length() > 1e-3f) side.Unitize();
+	RE::NiPoint3 flat{ dir.x, dir.y, 0.0f };
+	if (flat.Length() < 1e-3f) flat = { 0, 1, 0 };
+	flat.Unitize();
+	Gun::Sweep("CurseOfAlduin\\fx\\carian_greatsword.nif", at + RE::NiPoint3{ 0, 0, 95.0f }, flat, 1.25f, -1.25f, 0.26f, 1.0f);
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 2.2f;
-	for (int i = 0; i < 5; ++i) {
-		const float k = -1.0f + 0.5f * static_cast<float>(i);
-		const RE::NiPoint3 p = at + dir * (260.0f + 60.0f * (1.0f - std::abs(k))) + side * (k * 240.0f) + RE::NiPoint3{ 0, 0, 90.0f };
-		Tasks::Later(0.04f * static_cast<float>(i), [p] { Gun::BakedAt("impact_arcane", p, Gun::kBakedScale * 1.1f); });
-	}
-	for (auto* f : NearFoes(at + dir * 260.0f, 380.0f, 12)) {
+	for (auto* f : NearFoes(at + flat * 160.0f, 320.0f, 12)) {
 		RE::NiPoint3 to = f->GetPosition() - at;
 		to.z = 0;
 		const float len = to.Length();
-		if (len < 1.0f || to.Dot(dir) / len < 0.25f) continue;   // (in front, a wide arc)
-		Gun::AreaHurt(f->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f }, 40.0f, share, "");
+		if (len < 1.0f || len > 330.0f || to.Dot(flat) / len < 0.25f) continue;   // (in front, a wide arc, within the blade's reach)
+		Gun::HurtOne(f, share);
 		Gun::Knock(f, 0.6f);
+		CarianBurst(Gun::FoeCentre(f), 50.0f);
 	}
-	Gun::BlastSound("shockmass", at + dir * 260.0f, 0.6f);
+	Gun::BlastSound("shockmass", at + flat * 200.0f, 0.5f);
 	WandKick(1);
+}
+// Legendary, the Star swarm: a dozen small stars burst from the tip in a spray, fly out 2 m, then each hunts one of the dead
+// nearby (the nearest dozen in 20 m, shared out; with fewer, some share one)
+void StarSwarm(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
+{
+	const RE::NiPoint3 from = WandTip(a_p);
+	RE::NiPoint3 aim = Gun::CrosshairPoint(2000.0f) - from;
+	if (aim.Length() < 50.0f) aim = Gun::SwingDir();
+	aim.Unitize();
+	RE::NiPoint3 side{ aim.y, -aim.x, 0.0f };
+	if (side.Length() < 1e-3f) side = { 1, 0, 0 };
+	side.Unitize();
+	const auto foes = Gun::FoesNearest(from, 1400.0f, 12);
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.35f;
+	for (int i = 0; i < 12; ++i) {
+		const float k = (static_cast<float>(i) - 5.5f) / 5.5f;                 // (-1 .. 1 across the spray)
+		const float up = 0.15f + 0.25f * std::sin(static_cast<float>(i) * 2.3f);
+		RE::NiPoint3 d = aim + side * (k * 0.9f) + RE::NiPoint3{ 0, 0, up };
+		d.Unitize();
+		Gun::SlashSpec sl;
+		sl.model = "CurseOfAlduin\\fx\\carian_star.nif";
+		sl.from = from, sl.dir = d, sl.keepFrom = true;
+		sl.speed = 1300.0f, sl.range = 2600.0f, sl.radius = 45.0f, sl.scale = 1.0f;
+		sl.turn = 8.0f, sl.seekAfter = 140.0f;
+		if (!foes.empty()) sl.seek = foes[static_cast<std::size_t>(i) % foes.size()]->GetHandle();
+		sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
+		sl.shatterFx = "CurseOfAlduin\\fx\\carian_nohit.nif";
+		sl.onBurst = [share](const RE::NiPoint3& a_at) {
+			Gun::AreaHurt(a_at, 50.0f, share, "");
+			CarianBurst(a_at, 40.0f);
+		};
+		Tasks::Later(0.02f * static_cast<float>(i), [sl]() { Gun::Slash(sl); });
+	}
+	WandKick(1);
+	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.9f);
 }
 void WandSpell(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
 	const int t = Kit::TierOfWeapon(a_w);
-	if (t >= 4) CarianGreatsword(a_p, a_w);
-	else if (t == 3) WandComet(a_p, a_w, true);
-	else if (t == 2) WandComet(a_p, a_w, false);
-	else if (t == 1) FrostLance(a_p, a_w);
-	else GlintBolt(a_p, a_w);
+	if (t >= 3) StarSwarm(a_p, a_w);
+	else if (t == 2) CarianGreatsword(a_p, a_w);
+	else if (t == 1) MoonSlash(a_p, a_w);
+	else MagicPebble(a_p, a_w);
 }
+// (how long a held wand waits between casts at its tier: the greatsword, stronger, once a second - the rest twice)
+float WandEvery(RE::TESObjectWEAP* a_w) { return Kit::TierOfWeapon(a_w) == 2 ? 1.0f : 0.5f; }
 struct RayState { bool on = false; float t = 0, hurt = 0; };
 RayState g_ray;
 void RayStop()

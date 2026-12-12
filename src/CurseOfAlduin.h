@@ -624,7 +624,7 @@ namespace coa
 	namespace Settings
 	{
 		void HideOtherMcms();   // (Noah, Nov 28) only The Curse of Alduin's page in Mod Configuration: the others' names blanked in SkyUI's list
-		inline constexpr float kFovMin = 60.0f, kFovMax = 130.0f;
+		inline constexpr float kFovMin = 60.0f, kFovMax = 150.0f;   // (Noah, Dec 12: "Make the fov slider for first and third person 60-200" - his pick 60-150, past which the view stretches)
 		inline constexpr int   kShrineKeys = 7;    // the shrine's keys: roll, reforge, perk, shout, leave, bond the dragon, call a bow
 		inline constexpr int   kKeys = 9;          // ... and (Noah, Nov 28: the Keybinds tab) the Codex and the co-op party
 		inline constexpr int   kKeyCodex = 7, kKeyParty = 8;
@@ -941,6 +941,7 @@ namespace coa
 		void                  MeteorImpact(const RE::NiPoint3& a_at, bool a_gold, float a_size);  // a meteor's landing: flash, shockwave ring, burning scorch (no damage)
 		void                  Ring(const char* a_colour, const RE::NiPoint3& a_at, float a_r0, float a_r1, float a_life);
 		void                  GrowEx(const std::string& a_model, const RE::NiPoint3& a_at, float a_yaw, float a_s0, float a_s1, float a_grow, float a_life, float a_fadeFrom, bool a_ground);   // a model grown from one size to another and faded (a_ground: set on the ground beneath)  // a shockwave ring growing across the ground (ring_<colour>.nif)
+		void                  Sweep(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiPoint3& a_fwd, float a_from, float a_to, float a_secs, float a_scale);   // (Dec 12) a model held out flat from a_at, its +Y swept round from a_from to a_to radians off a_fwd (left positive) over a_secs, shrinking away at the end
 		void                  GrowTurned(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_life, float a_light);   // a model held at a full turn, faded out over its life
 		RE::NiPointer<RE::NiAVObject> FxClone(const std::string& a_model);   // one of our effect models (by the effects map: Skyrim's own) as a live copy to hang on a node - tinted, sized, its animation started
 		void                  Orbit(const std::string& a_model, const RE::NiPoint3& a_c, int a_n, float a_r, float a_h, float a_period, float a_life, float a_scale);   // models circling a point

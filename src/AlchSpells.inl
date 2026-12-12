@@ -79,7 +79,7 @@ RE::NiPoint3 AlchFrom()
 	auto* cam = RE::PlayerCamera::GetSingleton();
 	const bool first = cam && cam->IsInFirstPerson();
 	if (auto* root = p ? p->Get3D(first) : nullptr) {
-		if (auto* node = root->GetObjectByName(g_castHand == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) return node->world.translate;
+		if (auto* node = root->GetObjectByName(g_castHand == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) return first ? Gun::ViewmodelToWorld(node->world.translate) : node->world.translate;   // (Dec 12: where the palm shows)
 	}
 	return Gun::SwingFrom();
 }

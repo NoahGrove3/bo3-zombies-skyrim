@@ -35,6 +35,7 @@ namespace coa::Classes
 		void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w);
 		void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		void WandSpell(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
+		float WandEvery(RE::TESObjectWEAP* a_w);
 		void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt);
 		void RayStop();
 		float AegisBlock(RE::Actor* a_by);
@@ -2953,7 +2954,7 @@ namespace coa::Classes
 			// held, a bolt leaves its tip at once and every 0.5 s after, at every tier (the Arcane Ray it channelled from Tier II
 			// is retired; which spell each tier fires is his pick on the Weapons tab - until then, the glintstone bolt)
 			if (g_wandNext <= 0.0f && inHand) {
-				g_wandNext = 0.5f;
+				g_wandNext = WandEvery(w);   // (Dec 12: the Spectral greatsword once a second, the others twice)
 				WandSpell(p, w);   // (his picks, Dec 3: each tier's own spell - src/ClassMoves.inl)
 			}
 		} else {
