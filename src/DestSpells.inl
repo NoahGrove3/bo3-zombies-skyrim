@@ -278,6 +278,7 @@ void DestHeld(float a_delta)
 		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
 		return me ? me->data.projectileBase : nullptr;
 	}();
+	if (static bool short0 = false; sunProj && !short0) { short0 = true; sunProj->data.range = 30.0f; }   // (it starts at the palm)
 	if (const int n = hands(kSunbeam); n) {
 		g_castHand = pouring[1] == kSunbeam ? 1 : 0;
 		const int t = DestTier(kSunbeam);
