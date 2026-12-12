@@ -517,9 +517,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   by its gradient, Effects\Gradients\GradLightBeam.dds) - **Auriel's sun beam** tried (its model stands upright with a 14 m fan), then
   **Our beam, sun textures**: our own tube model in Dawnguard's sun-beam textures with their gradient, poured as a real Skyrim beam
   spell (tools/sunbeam_beam.py, PROJ COA_SunbeamBeam). The Catalyst Wand: "only the wand moves my players hand and arm stay in the same
-  position" - **Staff cast + wand forward**; then "The staff cast looks like a restoration spell cast not a staff or wand cast" - last
-  month's wand cast was Fulcimentum's (removed Dec 8 with the spell mods): his pick **Bring Fulcimentum back** (restored from
-  _to_delete, a requirement again; the Catalyst Wand and the Carian Wand cast as its Daedric wand).
+  position" - **Staff cast + wand forward**; then "The staff cast looks like a restoration spell cast not a staff or wand cast": the
+  Carian Wand's arm-out cast comes from its enchantment being aimed; the Catalyst Wand's was cast on yourself (the restoration
+  self-cast) - now aimed too (tools/gen_esp.py mutagenstaff). Fulcimentum was briefly restored on a wrong guess of mine, then his pick
+  **Remove it again** (back in Data\_to_delete\spellmods_dec8; not a requirement).
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the

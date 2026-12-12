@@ -4924,16 +4924,6 @@ namespace coa::Classes
 		// held cast Skyrim's staff cast (tools/gen_esp.py); our model (tools/catalystwand.py), our stream (GauntletBeam.inl)
 		auto* mut = FlaskItem(6) ? FlaskItem(6)->As<RE::TESObjectWEAP>() : nullptr;
 		if (!mut) return;
-		// (Noah, Dec 12, 13:18: "The staff cast looks like a restoration spell cast not a staff or wand cast" - his pick "Bring
-		// Fulcimentum back") the wand casts as the Carian Wand does: Fulcimentum's Daedric wand lends its way of being held and cast,
-		// its swings and sounds; our model stays
-		if (auto* f = Lookup(0x000816, "Fulcimentum - More Staves and Wands of Skyrim.esp"); f && f->As<RE::TESObjectWEAP>()) {
-			const std::string model = mut->GetModel() ? mut->GetModel() : "";
-			auto* first = mut->firstPersonModelObject;
-			AdoptLook(mut, f->As<RE::TESObjectWEAP>());
-			mut->SetModel(model.c_str()), mut->firstPersonModelObject = first;
-			logger::info("alchemist: the Catalyst Wand casts as Fulcimentum's wand (type {})", static_cast<int>(mut->weaponData.animationType.get()));
-		}
 		logger::info("alchemist: the Catalyst Wand - held like a staff, one hand ({})", mut->GetModel() ? mut->GetModel() : "?");
 	}
 	void MutagenBlock(bool a_down) { g_mq.block = a_down; }
