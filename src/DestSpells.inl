@@ -102,15 +102,19 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 	std::vector<std::pair<float, RE::Actor*>> nearby;
 	for (auto* f : NearFoes(from + dir * 900.0f, 1600.0f * a_reach, 32)) nearby.push_back({ f->GetPosition().GetDistance(from), f });
 	std::sort(nearby.begin(), nearby.end(), [](auto& a, auto& b) { return a.first < b.first; });
+	// (Noah, Dec 12: "make them fire in a straight line then split off to home in on enemies because right now they fly off or can't
+	// turn fast enough to properly hit a target") all leave the hand together straight along your aim, a tight bundle; 4 m out each
+	// breaks off to its own quarry and bends hard onto it
 	for (int i = 0; i < n; ++i) {
 		RE::Actor* tgt = nearby.empty() ? nullptr : nearby[i % nearby.size()].second;
-		const float spread = (static_cast<float>(i) - (n - 1) * 0.5f) * 0.22f;
-		RE::NiPoint3 d{ dir.x * std::cos(spread) - dir.y * std::sin(spread), dir.x * std::sin(spread) + dir.y * std::cos(spread), dir.z + 0.12f };
+		const float spread = (static_cast<float>(i) - (n - 1) * 0.5f) * 0.025f;
+		RE::NiPoint3 d{ dir.x * std::cos(spread) - dir.y * std::sin(spread), dir.x * std::sin(spread) + dir.y * std::cos(spread), dir.z };
 		d.Unitize();
 		Gun::SlashSpec sl;
 		sl.model = DestFx("arcane_missile");
 		sl.from = from, sl.dir = d, sl.keepFrom = true;
-		sl.speed = 900.0f, sl.range = 3000.0f, sl.radius = 50.0f, sl.scale = 1.0f, sl.turn = 3.0f;   // (Dec 11: slower, to be seen)
+		sl.speed = 900.0f, sl.range = 3000.0f, sl.radius = 50.0f, sl.scale = 1.0f;   // (Dec 11: slower, to be seen)
+		sl.turn = 10.0f, sl.seekAfter = 280.0f;
 		if (tgt) sl.seek = tgt->GetHandle();
 		sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
 		sl.shatterFx = DestFx("arcane_hit");
@@ -120,7 +124,7 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 			if (a_t >= 3 && a->IsDead())   // (Legendary, his pick: each kill gives a little magicka back)
 				if (auto* pp = RE::PlayerCharacter::GetSingleton()) pp->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, 5.0f);
 		};
-		Tasks::Later(0.06f * static_cast<float>(i), [sl]() { Gun::Slash(sl); });
+		Tasks::Later(0.04f * static_cast<float>(i), [sl]() { Gun::Slash(sl); });
 	}
 	Gun::BlastSound("shockmass", from, 0.4f);
 }

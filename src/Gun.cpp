@@ -2484,7 +2484,7 @@ namespace coa
 				// (Noah, Dec 3: "The orbs should be auto-tracking ... the nearest enemy every time it's casted, so that the magic bolts
 				// are homing. Only on enemies that are in combat with you") a bolt with a quarry bends toward the middle of its body
 				// each frame, on the ground or in the sky; once its quarry falls it flies straight on
-				if (l.s.turn > 0.0f) {
+				if (l.s.turn > 0.0f && l.gone >= l.s.seekAfter) {
 					if (auto qp = l.s.seek.get(); qp && !qp->IsDead() && qp->Is3DLoaded()) {
 						RE::NiPoint3 want = FoeCentre(qp.get()) - l.at;
 						if (want.Length() > 1.0f) {
