@@ -602,17 +602,21 @@ namespace coa::Classes
 		TakeGuides();  // (a save from before: the class path books taken back - The Curse of Alduin holds them all)
 		// (Noah: "it only lets me equip a helmet and boots") the kit and the underwear went on locked in older builds: each
 		// worn piece is taken off and put back on, free to change
-		if (auto* p = RE::PlayerCharacter::GetSingleton(); p) {
-			if (auto* em = RE::ActorEquipManager::GetSingleton()) {
-				std::vector<RE::TESBoundObject*> worn;
-				for (auto& [obj, e] : p->GetInventory([](RE::TESBoundObject& o) { return o.IsArmor(); })) {
-					if (obj && e.second && e.second->IsWorn()) worn.push_back(obj);
-				}
-				for (auto* o : worn) em->UnequipObject(p, o, nullptr, 1, nullptr, false, true, false, true);
-				for (auto* o : worn) em->EquipObject(p, o, nullptr, 1, nullptr, false, false, false, true);
-				if (!worn.empty()) logger::info("classes: {} worn pieces put back on unlocked", worn.size());
+		// (Dec 11, the stability pass: the game locked up 5 s after a save loaded, its main thread waiting on itself, right after this
+		// ran - every piece taken off and put back on at once, each applied on the spot, while the world was still settling) now a
+		// moment after the load, through Skyrim's own equip queue, never applied on the spot
+		Tasks::Later(2.5f, [] {
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			auto* em = RE::ActorEquipManager::GetSingleton();
+			if (!p || !em || !p->Is3DLoaded() || p->IsDead()) return;
+			std::vector<RE::TESBoundObject*> worn;
+			for (auto& [obj, e] : p->GetInventory([](RE::TESBoundObject& o) { return o.IsArmor(); })) {
+				if (obj && e.second && e.second->IsWorn()) worn.push_back(obj);
 			}
-		}
+			for (auto* o : worn) em->UnequipObject(p, o, nullptr, 1, nullptr, true, true, false, false);
+			for (auto* o : worn) em->EquipObject(p, o, nullptr, 1, nullptr, true, false, false, false);
+			if (!worn.empty()) logger::info("classes: {} worn pieces put back on unlocked (queued)", worn.size());
+		});
 		// (his pick, "Save after the gear": loading it gives back anything missing) what the class owns and isn't in your pack
 		// comes back a moment after the load
 		if (g_class.load() >= 0) {

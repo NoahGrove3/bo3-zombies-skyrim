@@ -495,6 +495,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   first segment fading in from nothing at the palm). And (19:20): "the wand casting looks completely wrong it should be pointing the wand
   forward while it casts not the hand casting with the wand stuck to the hand" - the Catalyst Wand plays no staff cast pose; while it
   pours it turns in the hand to point where you aim (src/WonderProps.inl).
+- **Stability first (Dec 11, 20:29-20:45):** "This seems to happen a lot will this freezing persist when new players play after public
+  release?" - his pick **Now, before more features**: a stability pass - the load-time freeze fixed first (the class armour taken off and
+  put back on all at once, applied on the spot, as the save finished loading - now a moment later through Skyrim's equip queue), then
+  long play sessions with the real buttons and none of the test commands, every freeze or crash from our code fixed, until they run clean.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
