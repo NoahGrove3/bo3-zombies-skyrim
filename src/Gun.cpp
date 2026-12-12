@@ -142,7 +142,14 @@ namespace coa
 					auto* uev = RE::UserEvents::GetSingleton();
 					const auto& ue = b->QUserEvent();
 					if (uev && (ue == uev->leftAttack || ue == uev->rightAttack) && Classes::FlaskSwingBlocked(ue == uev->leftAttack)) return false;
-					if (uev && (ue == uev->leftAttack || ue == uev->rightAttack) && Classes::JavelinEats(ue == uev->leftAttack, b)) return false;   // (the javelin held: its throw, not a power attack)
+					// (Dec 12, the stability pass: the javelin in the right hand never threw - this runs before FireButton turns the mouse's
+					// hands the natural way round, so the right button reached it as the left hand's) the hand the button will be
+					bool jl = ue == uev->leftAttack;
+					if (uev && b->GetDevice() == RE::INPUT_DEVICE::kMouse) {
+						auto thrown = [](bool l) { const int e = Classes::FlaskElementInHand(l); return e >= 0 && e < 6; };
+						if (!thrown(true) && !thrown(false)) jl = !jl;
+					}
+					if (uev && (ue == uev->leftAttack || ue == uev->rightAttack) && Classes::JavelinEats(jl, b)) return false;   // (the javelin held: its throw, not a power attack)
 				}
 				if (Echo::Eats(a_event)) return false;  // (the hall: a left click takes what's in your sights, no swing)
 				if (MeleeRefused(a_event)) return false;
@@ -4518,7 +4525,10 @@ namespace coa
 			const bool down = a_event->IsDown(), up = !a_event->IsPressed();
 			// (Noah: the Alchemist's flasks "should feel like a weapon") a flask held in a hand: that hand's attack throws it
 			if (IsFireButton(a_event) || IsAimButton(a_event)) {
-				const bool left = IsAimButton(a_event);
+				// (Dec 12, the stability pass: the Spectral Javelin in the right hand never threw with the right button) the mouse's hands go
+				// the natural way round (FireButton: the left button the left hand) unless a thrown flask is held; a controller's RT is the right
+				const bool mouseNat = a_event->GetDevice() == RE::INPUT_DEVICE::kMouse && [] { auto th = [](bool l) { const int e = Classes::FlaskElementInHand(l); return e >= 0 && e < 6; }; return !th(true) && !th(false); }();
+				const bool left = mouseNat ? IsFireButton(a_event) : IsAimButton(a_event);
 				// (Noah: "the carian wand won't cast") the wand's attack held: its casts (Classes::TickWand)
 				if (!left && Classes::WandInHand()) {
 					if (down) Classes::WandButton(true);
@@ -4541,8 +4551,7 @@ namespace coa
 				}
 				// (Dec 11: the Catalyst Wand's buttons go the natural way round with the mouse - the button on its own side - as the swap above
 				// sends them; a thrown flask keeps the crossed way)
-				const bool mouse = a_event->GetDevice() == RE::INPUT_DEVICE::kMouse;
-				const bool wandSide = mouse ? IsFireButton(a_event) : left;
+				const bool wandSide = left;
 				if (Classes::FlaskElementInHand(wandSide) == 6) {
 					if (down) Classes::FlaskAttack(wandSide);
 					else if (up) Classes::FlaskAttackUp(wandSide);
