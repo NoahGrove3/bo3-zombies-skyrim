@@ -494,7 +494,7 @@ namespace coa::Classes
 			static constexpr const char* kText[4] = {   // (Noah, 2026-11-12: short and to the point)
 				"Hold to cast: each of the dead the beam kills gives a soul. Every 20 souls: a spectral sabre cat for 45 s (max 3).",
 				"Hold its beam on the dead: it drains them and feeds your magicka, and erupts where it ends.",
-				"Hold attack: a stream of brew bolts - fire, frost, poison. The dead carrying two brews explode.",
+				"Hold attack: one beam of all six brews braided - every debuff of the six on the dead it holds.",
 				"Light: a golden fireball, 2x damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m." };
 			std::string up(kWonderName[a_cls]);
 			for (auto& ch : up) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
@@ -2575,7 +2575,13 @@ namespace coa::Classes
 	bool ThrowFlask(RE::FormID a_spell);  // (below: the Alchemist's flasks)
 	void TickAlchemy(float a_delta);
 	namespace { const char* ArcModel(int a_key); }
-	namespace { float g_wandTipMeasured = -1.0f; }   // (the Carian Wand's tip along its +Y, read off the model you hold - WandOrb)
+	namespace
+	{
+		float g_wandTipMeasured = -1.0f;   // (the Carian Wand's tip along its +Y, read off the model you hold - WandOrb)
+		// (Noah, Dec 12, 14:38: "The wands should be able to be used on left or right hand" - his picks "Yes, two wands", "Every wand")
+		// which hand each wand is in: 0 the Carian Wand, 1 the Wandering Star, 2 any other (its tip's orb and its bolts leave that hand)
+		bool g_wandLeft[3] = { false, false, false };
+	}   // (the Carian Wand's tip along its +Y, read off the model you hold - WandOrb)
 	// (Noah: "Destruction - Carian Wands ... Each cast fires a Carian bolt. Tier II: every 3rd cast is a great bolt that pierces")
 	// (Noah: "one wand at a time"; "point like a staff, and holding the wand's attack should cast automatically every 2s
 	// alternating fire, lightning and ice") held, Skyrim's staff cast keeps the wand pointed; a bolt leaves its tip at once and
@@ -2606,19 +2612,20 @@ namespace coa::Classes
 			// (Dec 2, his test: "its light isn't at its tip") measured off the wand in your hand (WandOrb): the far end of its model
 			return g_wandTipMeasured > 0.0f ? g_wandTipMeasured : 36.0f;
 		}
-		RE::NiPoint3 WandTipAtY(RE::PlayerCharacter* a_p, float a_tipY);
-		RE::NiPoint3 WandTip(RE::PlayerCharacter* a_p) { return WandTipAtY(a_p, WandTipY(CarianBlade())); }
-		RE::NiPoint3 WandTipAtY(RE::PlayerCharacter* a_p, float a_tipY)
+		RE::NiPoint3 WandTipAtY(RE::PlayerCharacter* a_p, float a_tipY, bool a_left);
+		RE::NiPoint3 WandTip(RE::PlayerCharacter* a_p) { return WandTipAtY(a_p, WandTipY(CarianBlade()), g_wandLeft[0]); }
+		RE::NiPoint3 WandTipAtY(RE::PlayerCharacter* a_p, float a_tipY, bool a_left)
 		{
-			// (the bolts loosed from the wand's own tip, where its orb hangs, in the body you're seen in)
+			// (the bolts loosed from the wand's own tip, where its orb hangs, in the body you're seen in; a wand in the left hand hangs on
+			// its SHIELD node, Skyrim's own for the left hand's weapon)
 			auto* cam = RE::PlayerCamera::GetSingleton();
 			if (auto* root = a_p->Get3D(cam && cam->IsInFirstPerson())) {
-				if (auto* wn = root->GetObjectByName("WEAPON")) {
+				if (auto* wn = root->GetObjectByName(a_left ? "SHIELD" : "WEAPON")) {
 					const auto at = wn->world.translate + (wn->world.rotate * RE::NiPoint3{ 0.0f, a_tipY, 0.0f }) * wn->world.scale;
 					if (at.GetDistance(a_p->GetPosition()) < 400.0f) return at;
 				}
 			}
-			if (auto* c = a_p->GetMagicCaster(RE::MagicSystem::CastingSource::kRightHand)) {
+			if (auto* c = a_p->GetMagicCaster(a_left ? RE::MagicSystem::CastingSource::kLeftHand : RE::MagicSystem::CastingSource::kRightHand)) {
 				if (auto* n = c->GetMagicNode()) {
 					const auto at = n->world.translate;
 					if (at.GetDistance(a_p->GetPosition()) < 400.0f) return at;
@@ -2640,17 +2647,18 @@ namespace coa::Classes
 		g_wfx[a_slot].pulse = 1.0f;   // (Noah: "remove the wand recoil effect" - the tip's flare alone)
 		Forms::Play(gen::Sound::wand_pulse);   // (Noah: "a sound effect while casting that matches the pulsing animation" - a deep arcane thrum)
 	}
-	RE::NiPoint3 WandTipAt(float a_tipY)
+	RE::NiPoint3 WandTipAt(float a_tipY, bool a_left)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
-		return p ? WandTipAtY(p, a_tipY) : RE::NiPoint3{};
+		return p ? WandTipAtY(p, a_tipY, a_left) : RE::NiPoint3{};
 	}
 	// (Noah: "only a small compact light blue orb looking like compact magic that brightens when casting at the very tip of the
 	// wand's model on each of the models") our little orb (tools/wandtip.py) hung on the wand itself, at its tip, in both bodies -
 	// held, it glows and breathes; each cast it flares
-	void WandOrb(int a_slot, float a_tipY, bool a_inHand, bool a_held, float a_delta)
+	void WandOrb(int a_slot, float a_tipY, bool a_inHand, bool a_held, float a_delta, bool a_left)
 	{
 		if (a_slot < 0 || a_slot > 2) return;
+		g_wandLeft[a_slot] = a_left;
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (!p) return;
 		auto& F = g_wfx[a_slot];
@@ -2660,7 +2668,7 @@ namespace coa::Classes
 		const float glow = a_held ? 1.25f + 0.08f * std::sin(F.t * 9.0f) : 0.75f + 0.04f * std::sin(F.t * 2.5f);
 		for (int v = 0; v < 2; ++v) {
 			auto* root = p->Get3D(v == 1);
-			auto* wn = a_inHand && root ? root->GetObjectByName("WEAPON") : nullptr;
+			auto* wn = a_inHand && root ? root->GetObjectByName(a_left ? "SHIELD" : "WEAPON") : nullptr;
 			auto* node = wn ? wn->AsNode() : nullptr;
 			if (!node) {
 				if (F.tip[v] && F.tip[v]->parent) F.tip[v]->parent->DetachChild2(F.tip[v].get());
@@ -2814,11 +2822,12 @@ namespace coa::Classes
 		w->formEnchanting = en, w->amountofEnchantment = 100;
 	}
 	void WandButton(bool a_down) { g_wandButton = a_down; }
-	bool WandInHand()
+	bool WandInHand(bool a_left)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
-		return p && CarianBlade() && p->GetEquippedObject(false) == CarianBlade() && p->AsActorState()->IsWeaponDrawn();
+		return p && CarianBlade() && p->GetEquippedObject(a_left) == CarianBlade() && p->AsActorState()->IsWeaponDrawn();
 	}
+	bool WandInHand() { return WandInHand(false) || WandInHand(true); }
 	// (Noah, 2026-11-19: the game crashed when "I put Summon Wolf on my left hand ... it was just spamming the Summon every shot" -
 	// "make the wands only work with Destruction spells from its class ... There has to be a spell on the opposite hand for the
 	// wand to use as shots") the wand looses only a Destruction mage's spell: one of Destruction's school, or one of the Echo
@@ -2914,10 +2923,12 @@ namespace coa::Classes
 			}
 		}
 		bool held = false;
-		const bool inHand = p->GetEquippedObject(false) == w && p->AsActorState()->IsWeaponDrawn();
+		// (Dec 12, his pick "Every wand": either hand - the right when it is in both)
+		const bool left = p->GetEquippedObject(false) != w && p->GetEquippedObject(true) == w;
+		const bool inHand = WandInHand(left);
 		if (!inHand) g_wandButton = false;
 		if (inHand) {
-			auto* c = p->GetMagicCaster(RE::MagicSystem::CastingSource::kRightHand);
+			auto* c = p->GetMagicCaster(left ? RE::MagicSystem::CastingSource::kLeftHand : RE::MagicSystem::CastingSource::kRightHand);
 			const bool casting = c && c->currentSpell && w->formEnchanting && c->currentSpell == w->formEnchanting &&
 			                     (c->state.get() == RE::MagicCaster::State::kCasting || c->state.get() == RE::MagicCaster::State::kCharging);
 			// (Noah: "Letting go of casting should stop the wand from casting and holding attack should start the casting") the
@@ -2953,18 +2964,16 @@ namespace coa::Classes
 		if (!inHand) RayStop();
 		wasHeld = held;
 		g_wandHeld = held;
-		WandOrb(0, WandTipY(w), inHand, held, a_delta);
-		// (Noah: "only allowed to hold one wand at a time") never in the left hand, never two in the pack
+		WandOrb(0, WandTipY(w), inHand, held, a_delta, left);
+		// (Noah: "only allowed to hold one wand at a time") never two in the pack (Dec 12, his picks "Every wand" and "Yes, two wands":
+		// either hand now, and another wand in the other)
 		if (ItemMenusOpen()) return;
 		static float check = 0.0f;
 		if ((check -= a_delta) > 0) return;
 		check = 0.5f;
 		auto* em = RE::ActorEquipManager::GetSingleton();
 		if (!w->formEnchanting || w->amountofEnchantment == 0) WandReady();
-		if (em && p->GetEquippedObject(true) == w) {
-			em->UnequipObject(p, w, nullptr, 1, RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F43), false, true, false, true);
-			Hud::Hint("The Carian Wand is held in the right hand only", 2.5f);
-		}
+		(void)em;
 		if (const int n = p->GetItemCount(w); n > 1) {
 			p->RemoveItem(w, n - 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
 			logger::info("classes: {} spare Carian Wand(s) taken away - one wand at a time", n - 1);

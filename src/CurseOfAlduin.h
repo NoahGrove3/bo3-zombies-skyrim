@@ -506,10 +506,11 @@ namespace coa
 		void               DevScytheSlide(float a_units);   // (Dec 5) how far the Shadowflame Scythe sits up through the hands
 		void               WandButton(bool a_down);   // the attack pressed / let go with the Carian Wand drawn
 		void               WandKick(int a_slot);      // a wand's cast: its tip flares, the hand kicks (0 the class wand, 1 the Wandering Star)
-		RE::NiPoint3       WandTipAt(float a_tipY);   // a wand's tip (along its model's +Y) in the body you're seen in
-		void               WandOrb(int a_slot, float a_tipY, bool a_inHand, bool a_held, float a_delta);   // its tip's blue orb, every frame
+		RE::NiPoint3       WandTipAt(float a_tipY, bool a_left = false);   // a wand's tip (along its model's +Y) in the body you're seen in
+		void               WandOrb(int a_slot, float a_tipY, bool a_inHand, bool a_held, float a_delta, bool a_left = false);   // its tip's blue orb, every frame
 		void               PoseWand(RE::PlayerCharacter* a_p);   // (Gun's pose hook) the kick
-		bool               WandInHand();
+		bool               WandInHand();              // the Carian Wand drawn in either hand
+		bool               WandInHand(bool a_left);
 		void               WandReady();   // (data loaded) the Carian Wand carries its cast at every tier   // (dev: clawrot) the claws' turn in first person
 		// (Noah: the Codex redesign - "progress first") the class book's live page: your nights, cities, Essence, wonder and
 		// kit, read once a second on the game's thread (Tick) and drawn by the Codex
@@ -969,6 +970,8 @@ namespace coa
 		void                  GauntletBeamOff();
 		void                  SunBeamLay(float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 11) the Sunbeam: the Dawnguard light beam's light
 		void                  SunBeamOff();
+		void                  CatBeamLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 12) the Catalyst Wand's braided beam
+		void                  CatBeamOff();
 		void                  DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz);   // (the Flask Lock Pistol in the hand: its turn in degrees and offset, tuned in game)
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share);   // every one of the dead along a line struck (share of one's health); those struck
 		bool                  SkyBeam(const RE::NiPoint3& a_at, float a_secs, bool a_white = false);   // Mysticism's Sunbeam down out of the sky onto a point (false: not installed - the sunlit pillar instead)
@@ -1043,7 +1046,8 @@ namespace coa
 
 	namespace Tablet
 	{
-		bool StarWandInHand();      // the Wandering Star (a wand now) drawn in your right hand
+		bool StarWandInHand();      // the Wandering Star (a wand now) drawn in either hand
+		bool StarWandInHand(bool a_left);
 		void StarButton(bool a_down);   // its attack held or let go (Gun's buttons)
 		void AdoptLooks();   // Tablet weapons that wear another mod's weapon (the Eclipse Edge: the Glass Pike)
 		int  Town();                                   // the city it stands in (Riverwood first; the Dragon Priest's mask moves it on)

@@ -2214,6 +2214,8 @@ namespace coa
 		void GauntletBeamOff() { Props::GBeamOff(); }
 		void SunBeamLay(float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::SunBeamLay(a_from, a_to, a_width); }
 		void SunBeamOff() { Props::SunBeamOff(); }
+		void CatBeamLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::CatBeamLay(a_from, a_to); }
+		void CatBeamOff() { Props::CatBeamOff(); }
 		void DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz)
 		{
 			const float v[6]{ a_rx, a_ry, a_rz, a_ox, a_oy, a_oz };
@@ -4533,12 +4535,13 @@ namespace coa
 				const bool mouseNat = a_event->GetDevice() == RE::INPUT_DEVICE::kMouse && [] { auto th = [](bool l) { const int e = Classes::FlaskElementInHand(l); return e >= 0 && e < 6; }; return !th(true) && !th(false); }();
 				const bool left = mouseNat ? IsFireButton(a_event) : IsAimButton(a_event);
 				// (Noah: "the carian wand won't cast") the wand's attack held: its casts (Classes::TickWand)
-				if (!left && Classes::WandInHand()) {
+				// (Dec 12, his pick "Every wand": a wand in either hand answers that hand's button; two wands, each its own)
+				if (Classes::WandInHand(left)) {
 					if (down) Classes::WandButton(true);
 					else if (up) Classes::WandButton(false);
 					return false;
 				}
-				if (!left && Tablet::StarWandInHand()) {   // (the Wandering Star: a wand, its stars while the attack is held)
+				if (Tablet::StarWandInHand(left)) {   // (the Wandering Star: a wand, its stars while the attack is held)
 					if (down) Tablet::StarButton(true);
 					else if (up) Tablet::StarButton(false);
 					return false;

@@ -258,6 +258,37 @@ namespace Props
 		}
 	}
 
+	// (Noah, Dec 12, 14:38: "make the Catalyst Wand a beam of energy combining the element effects from alchemist classes spells" - his
+	// pick "All six braided") the Catalyst Wand's beam: six strands of the Alchemist's six spells twisted round one another
+	// (tools/catalystbeam.py), laid in pieces end to end from the glass ball - its own piece fading in, the far end's fading out
+	SBeam g_cbeam;
+	void CatBeamOff()
+	{
+		for (auto& f : g_cbeam.segs) f.Detach();
+		g_cbeam.segs.clear();
+	}
+	void CatBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b)
+	{
+		const RE::NiPoint3 d = b - a;
+		const float len = d.Length();
+		const int n = std::clamp(static_cast<int>(std::ceil(len / kGSeg)), 1, 40);
+		auto model = [n](int i) {
+			if (n == 1) return "CurseOfAlduin\\fx\\catalyst_beam_one.nif";
+			return i == 0 ? "CurseOfAlduin\\fx\\catalyst_beam_head.nif" : (i == n - 1 ? "CurseOfAlduin\\fx\\catalyst_beam_tip.nif" : "CurseOfAlduin\\fx\\catalyst_beam_mid.nif");
+		};
+		if (static_cast<int>(g_cbeam.segs.size()) != n) {
+			CatBeamOff();
+			for (int i = 0; i < n; ++i) g_cbeam.segs.emplace_back(model(i));
+		}
+		// (each piece one whole turn of the braid, so the strands run on unbroken; the pieces keep one roll, the braid turning slowly)
+		RE::NiPoint3 prev = a;
+		for (int i = 0; i < n; ++i) {
+			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
+			g_cbeam.segs[i].Place(prev, Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f), std::max(0.01f, (next - prev).Length() / kGSeg));
+			prev = next;
+		}
+	}
+
 	void Gone(RE::ObjectRefHandle& a_h)
 	{
 		if (auto r = a_h.get()) {

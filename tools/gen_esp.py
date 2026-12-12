@@ -150,7 +150,7 @@ FLASKS = [('fire', 'Dragonfire Flask', "A wave of dragon's-breath flame rolls ac
           ('poison', 'Aetherium Shard', 'Aetherium shards orbit where it lands for 3.5 s, cutting and slowing all who cross them.'),
           ('sun', 'Gravewell', 'A dark rift drags the dead in for 3.5 s and crushes them.'),
           ('blood', "Thu'um Flask", 'It shatters with Unrelenting Force, hurling every one of the dead back.'),
-          ('philosopher', "Catalyst Wand", "The Alchemist's wonder, a wand of dark wood and brass with a glass vial at its tip. Hold attack: a stream of brew bolts that cycle fire, frost and poison, each its own touch - fire burns, frost slows, poison sickens. Any of the dead carrying two different brews explodes, 3 m round, and those it catches that carry a brew explode in turn. Costs a little magicka a bolt; your other hand stays free for a spell.")]
+          ('philosopher', "Catalyst Wand", "The Alchemist's wonder, a wand of dark wood and brass with a glass ball at its tip. Hold attack: one beam of all six of the Alchemist's brews braided together - the dead it holds burn, slow, sicken, take arcs of lightning, are weakened, and give you their life. Costs a little magicka a second. Held in either hand; the other stays free for a spell or another wand.")]
 # (Dec 9: the new bottles - tools/flaskvessels.py) each slot's model name
 FLASK_MODEL = {'fire': 'dragonfire', 'frost': 'storm', 'shock': 'draugr', 'poison': 'aetherium', 'sun': 'gravewell', 'blood': 'thuum', 'philosopher': 'philosopher'}
 FLASK_TIERS = ' Tier I: the burst reaches 50% wider. Tier II: its kills burst too. Legendary: a greater burst of its own.'

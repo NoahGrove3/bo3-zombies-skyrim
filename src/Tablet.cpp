@@ -1956,16 +1956,19 @@ namespace coa::Tablet
 		{
 			static float heldFor = 0, next = 0;
 			next = std::max(0.0f, next - a_delta);
-			const bool inHand = StarWandInHand();
+			// (Dec 12, his pick "Every wand": either hand - the right when it is in both)
+			const bool left = !StarWandInHand(false) && StarWandInHand(true);
+			const bool inHand = StarWandInHand(left);
+			if (!inHand) g_starButton = false;
 			const bool held = g_starButton && inHand;
 			heldFor = held ? heldFor + a_delta : 0.0f;
-			Classes::WandOrb(1, kStarTipY, inHand, held, a_delta);   // (Noah: "The tip of this wand also needs to have the animated blue glowing tip")
+			Classes::WandOrb(1, kStarTipY, inHand, held, a_delta, left);   // (Noah: "The tip of this wand also needs to have the animated blue glowing tip")
 			if (!held || heldFor < 0.3f || next > 0.0f) return;
 			next = 0.5f;
 			const int si = StarIndex();
 			const float S = Share() * 0.7f;
 			Classes::WandKick(1);
-			const RE::NiPoint3 tip = Classes::WandTipAt(kStarTipY);
+			const RE::NiPoint3 tip = Classes::WandTipAt(kStarTipY, left);
 			Gun::SetSwingFrom(&tip);
 			RE::Actor* t = nullptr;
 			AimPoint(&t);
@@ -1981,13 +1984,14 @@ namespace coa::Tablet
 			(void)a_p;
 		}
 	}
-	bool StarWandInHand()
+	bool StarWandInHand(bool a_left)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		const int si = StarIndex();
 		auto* f = si >= 0 ? FormOf(si) : nullptr;
-		return p && f && p->GetEquippedObject(false) == f && p->AsActorState()->IsWeaponDrawn();
+		return p && f && p->GetEquippedObject(a_left) == f && p->AsActorState()->IsWeaponDrawn();
 	}
+	bool StarWandInHand() { return StarWandInHand(false) || StarWandInHand(true); }
 	void StarButton(bool a_down) { g_starButton = a_down; }
 
 	// holding Activate on the tablet (or the weapon risen from it): a ring fills under the crosshair, and full, it acts
