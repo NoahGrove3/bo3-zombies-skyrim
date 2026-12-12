@@ -14,7 +14,7 @@ TEX = 'Effects\\CloudTileLight.dds'
 # (Noah, Dec 12: "its beam animation looks like it's moving the wrong direction and it just looks like a rectangle") the light flows
 # from the hand outward (the scroll turned round), and each layer fades to nothing at its sides (a middle row of vertices, the edges
 # black and clear) so the shaft reads as a soft beam, not a flat strip
-LAYERS = (('Shaft', 10.0, '1.00,0.86,0.55,1', 1.7, -0.5), ('Core', 3.4, '1.00,0.96,0.85,1', 2.6, -0.8))   # name, half-width, colour, brightness, scroll
+LAYERS = (('Shaft', 11.0, '1.00,0.86,0.55,1', 4.0, -0.5), ('Core', 4.0, '1.00,0.96,0.85,1', 6.0, -0.8))   # (Dec 12, filmed: with soft sides it all but vanished by day - brighter)   # name, half-width, colour, brightness, scroll
 
 
 def job(name, head):
@@ -27,12 +27,12 @@ def job(name, head):
             y = 256.0 * t
             a = min(1.0, (t / 0.85) ** 1.6) if head else 1.0     # (the head fades in from nothing at the palm)
             ww = w * (0.35 + 0.65 * min(1.0, t / 0.5)) if head else w   # (and narrows to a point there)
-            for X, uu, k in ((-ww, 0.0, 0.0), (0.0, 0.5, 1.0), (ww, 1.0, 0.0)):
+            for X, uu, k in ((-ww, 0.0, 0.0), (-ww * 0.45, 0.275, 0.75), (0.0, 0.5, 1.0), (ww * 0.45, 0.725, 0.75), (ww, 1.0, 0.0)):
                 L.append(f'v {X:.3f} {y:.3f} 0 {uu} {2.0 * (1 - t):.4f} {k} {k} {k} {a * k:.3f}')
         for r in range(rows - 1):
-            i = 3 * r
-            for c in range(2):
-                L += [f't {i + c} {i + c + 1} {i + c + 4}', f't {i + c} {i + c + 4} {i + c + 3}']
+            i = 5 * r
+            for c in range(4):
+                L += [f't {i + c} {i + c + 1} {i + c + 6}', f't {i + c} {i + c + 6} {i + c + 5}']
     WORK.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     j = WORK / (name + '.job'); j.write_text('\n'.join(L) + '\n')
     r = subprocess.run([str(FXW), str(j)], capture_output=True, text=True)
