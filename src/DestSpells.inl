@@ -268,12 +268,31 @@ void DestHeld(float a_delta)
 	// Sunbeam: sunlight flown from the hand in a fast unbroken stream, burning all along it; at Legendary its end scorches the ground
 	static float sunHurt = 0, scorch = 0;
 	static bool sunOn = false;
+	// (Noah, Dec 12, 14:17: "Make it gradually grow to its full beam size then fade coming back to the hand so it's not so sudden when
+	// casting and stopping casting it") the beam's reach grows from the palm to its full length over 0.35 s (its projectile's range,
+	// Skyrim drawing it no farther); let go, it draws back into the palm over 0.3 s (laid by us - the spell itself has stopped)
+	static float sunLen = 0, back = 0, backFull = 1;
+	static RE::NiPoint3 backDir{ 0, 1, 0 };
+	auto* sunProj = [] {
+		auto* sp = DestSpell(kSunbeam);
+		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
+		return me ? me->data.projectileBase : nullptr;
+	}();
 	if (const int n = hands(kSunbeam); n) {
 		g_castHand = pouring[1] == kSunbeam ? 1 : 0;
 		const int t = DestTier(kSunbeam);
 		const float mult = n == 2 ? kDualMult : 1.0f, reach = n == 2 ? kDualReach : 1.0f;
 		const RE::NiPoint3 from = AlchFrom();
-		const RE::NiPoint3 to = Gun::CrosshairPoint(2500.0f * reach);
+		const RE::NiPoint3 aim = Gun::CrosshairPoint(2500.0f * reach);
+		RE::NiPoint3 dir = aim - from;
+		const float full = std::max(1.0f, dir.Length());
+		dir.Unitize();
+		if (!sunOn) sunLen = 0;
+		sunLen = std::min(full, sunLen + full * a_delta / 0.35f);
+		if (sunProj) sunProj->data.range = std::max(30.0f, sunLen);
+		if (back > 0) { back = 0; Gun::SunBeamOff(); }
+		backDir = dir;
+		const RE::NiPoint3 to = from + dir * sunLen;
 		// (Dec 11, filmed: the stream of small sun-puffs never showed as a beam) one unbroken shaft of sunlight laid from the hand to
 		// where you aim, its flare at both ends (the holy light beam, gauntlet_beam_holy)
 		// (Dec 12, his pick "Auriel's sun beam": the strip laid here never showed by day) the beam is Skyrim's own, poured by the spell
@@ -289,7 +308,15 @@ void DestHeld(float a_delta)
 			Gun::QueueFx(DestFx("sun_scorch"), to, reach, 0.0f, 2.0f, true);
 			g_alchPatches.push_back({ to, 0.0f, 2.0f, 0.0f, 150.0f * reach, t, kFireSalts, mult });
 		}
-	} else if (sunOn) { sunOn = false; }
+	} else {
+		if (sunOn) { sunOn = false; back = backFull = std::max(30.0f, sunLen); sunLen = 0; if (sunProj) sunProj->data.range = 30.0f; }
+		if (back > 0) {
+			back -= backFull * a_delta / 0.3f;
+			const RE::NiPoint3 from = AlchFrom();
+			if (back > 8.0f) Gun::SunBeamLay(1.0f, from, from + backDir * back);
+			else { back = 0; Gun::SunBeamOff(); }
+		}
+	}
 }
 
 // (once) each spell's cast sounds and hand light Skyrim's own: Firebolt's, Ice Spike's, Lightning Bolt's, Firebolt's (the missiles),

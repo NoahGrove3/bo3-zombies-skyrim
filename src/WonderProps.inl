@@ -235,13 +235,21 @@ namespace Props
 	}
 	void SunBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b, float w)
 	{
+		// (Noah, Dec 12, 14:17: "fade coming back to the hand") the Sunbeam as it draws back into the palm after the cast ends: pieces of
+		// its own tube (tools/sunbeam_beam.py) end to end - the palm's fading in, the far end's fading out, a lone one when short
+		(void)w;
 		const RE::NiPoint3 d = b - a;
 		const float len = d.Length();
-		const float step = kGSeg * w;
-		const int n = std::clamp(static_cast<int>(std::ceil(len / std::max(1.0f, step))), 1, 40);
-		while (static_cast<int>(g_sbeam.segs.size()) > n) { g_sbeam.segs.back().Detach(); g_sbeam.segs.pop_back(); }
-		while (static_cast<int>(g_sbeam.segs.size()) < n)
-			g_sbeam.segs.emplace_back(g_sbeam.segs.empty() ? "CurseOfAlduin\\fx\\sunbeam_head.nif" : "CurseOfAlduin\\fx\\sunbeam_seg.nif");
+		const int n = std::clamp(static_cast<int>(std::ceil(len / kGSeg)), 1, 40);
+		auto model = [n](int i) {
+			if (n == 1) return "CurseOfAlduin\\fx\\sunbeam_piece_one.nif";
+			return i == 0 ? "CurseOfAlduin\\fx\\sunbeam_piece_head.nif" : (i == n - 1 ? "CurseOfAlduin\\fx\\sunbeam_piece_tip.nif" : "CurseOfAlduin\\fx\\sunbeam_piece_mid.nif");
+		};
+		// (pieces keep their place in the line: when the count changes they are laid afresh, each in its own model)
+		if (static_cast<int>(g_sbeam.segs.size()) != n) {
+			SunBeamOff();
+			for (int i = 0; i < n; ++i) g_sbeam.segs.emplace_back(model(i));
+		}
 		RE::NiPoint3 prev = a;
 		for (int i = 0; i < n; ++i) {
 			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
