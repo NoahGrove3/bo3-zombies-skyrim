@@ -266,6 +266,30 @@ namespace coa
 				logger::info("dev: pull {} of the dead to {:.0f} in front", k, dist);
 				return;
 			}
+			if (cmd == "refcount" && player) {   // refcount: (Dec 11, the stability pass - the frame rate halved over one night) every placed reference
+				// within 20000 that the game made at run time (FF...), grouped by its model and its state, the biggest groups first
+				std::map<std::string, std::array<int, 3>> groups;   // model -> enabled, disabled, deleted
+				int total = 0;
+				RE::TES::GetSingleton()->ForEachReferenceInRange(player, 20000.0f, [&](RE::TESObjectREFR* r) {
+					if (!r || (r->GetFormID() >> 24) != 0xFF) return RE::BSContainer::ForEachResult::kContinue;
+					auto* b = r->GetBaseObject();
+					std::string key = r->As<RE::Actor>() ? std::string("actor ") + (r->As<RE::Actor>()->IsDead() ? "dead " : "alive ") + r->GetName() : "?";
+					if (!r->As<RE::Actor>() && b) if (auto* m = b->As<RE::TESModel>()) key = m->GetModel();
+					auto& g = groups[key];
+					g[r->IsMarkedForDeletion() ? 2 : (r->IsDisabled() ? 1 : 0)]++;
+					++total;
+					return RE::BSContainer::ForEachResult::kContinue;
+				});
+				std::vector<std::pair<int, std::string>> order;
+				for (auto& [k, g] : groups) order.push_back({ g[0] + g[1] + g[2], k });
+				std::sort(order.rbegin(), order.rend());
+				logger::info("dev: refcount {} made at run time near you, {} kinds", total, groups.size());
+				for (std::size_t i = 0; i < order.size() && i < 25; ++i) {
+					const auto& g = groups[order[i].second];
+					logger::info("dev:   {:4} {} (enabled {}, disabled {}, deleted {})", order[i].first, order[i].second, g[0], g[1], g[2]);
+				}
+				return;
+			}
 			if (cmd == "artmodel") {   // artmodel <MGEF hex> <nif under Meshes>: (Dec 11, the spells' look reel) a spell's hand art swapped live
 				std::string hex, path;
 				in >> hex >> path;
