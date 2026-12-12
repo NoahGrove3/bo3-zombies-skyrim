@@ -107,12 +107,14 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 	// breaks off to its own quarry and bends hard onto it
 	for (int i = 0; i < n; ++i) {
 		RE::Actor* tgt = nearby.empty() ? nullptr : nearby[i % nearby.size()].second;
-		const float spread = (static_cast<float>(i) - (n - 1) * 0.5f) * 0.025f;
-		RE::NiPoint3 d{ dir.x * std::cos(spread) - dir.y * std::sin(spread), dir.x * std::sin(spread) + dir.y * std::cos(spread), dir.z };
-		d.Unitize();
+		// (filmed: five on one line merged into one white blaze) side by side in a short fan of parallel lines, each its own spark
+		const float k = static_cast<float>(i) - (n - 1) * 0.5f;
+		RE::NiPoint3 side{ dir.y, -dir.x, 0.0f };
+		if (side.Length() > 1e-3f) side.Unitize();
+		const RE::NiPoint3 at = from + side * (k * 22.0f) + RE::NiPoint3{ 0, 0, (i % 2 ? 9.0f : -9.0f) };
 		Gun::SlashSpec sl;
 		sl.model = DestFx("arcane_missile");
-		sl.from = from, sl.dir = d, sl.keepFrom = true;
+		sl.from = at, sl.dir = dir, sl.keepFrom = true;
 		sl.speed = 900.0f, sl.range = 3000.0f, sl.radius = 50.0f, sl.scale = 1.0f;   // (Dec 11: slower, to be seen)
 		sl.turn = 10.0f, sl.seekAfter = 280.0f;
 		if (tgt) sl.seek = tgt->GetHandle();
