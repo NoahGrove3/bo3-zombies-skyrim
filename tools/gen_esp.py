@@ -73,7 +73,7 @@ recs['PROJ'].append(record('PROJ', fid('PROJ', 'castheld'), [
     sub('EDID', z('COA_CastHeldCarrier')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('')),
     sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
 
-# (Noah, Dec 12: "Auriel's sun beam" - our strip of the Dawnguard light never showed by day) the Sunbeam pours a real Skyrim beam:
+# (Noah, Dec 12: "Auriel's sun beam", then - its model stands upright with a 14 m fan - "Our beam, sun textures") the Sunbeam pours a real Skyrim beam:
 # Dawnguard's own sun beam model (Auriel's Bow's, DLC01\Magic\DLC1AurielSunBeam01.nif) on a beam of our own, as long as the spell
 # reaches (Auriel's own runs 19000 units into the sky), no light and no explosion of its own - our code does the burning
 pd = bytearray(tsub('proj_bullet', 'DATA'))
@@ -82,7 +82,7 @@ struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 20000.0); stru
 struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
 struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
 recs['PROJ'].append(record('PROJ', fid('PROJ', 'sunbeam_beam'), [
-    sub('EDID', z('COA_SunbeamBeam')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('DLC01\\Magic\\DLC1AurielSunBeam01.nif')),
+    sub('EDID', z('COA_SunbeamBeam')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('CurseOfAlduin\\fx\\sunbeam_beam.nif')),
     sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
 
 def cast_mgef(key, label, cast=2, aimed=False):
