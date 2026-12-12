@@ -6559,8 +6559,33 @@ namespace coa
 			logger::info("scout: spawn point {} in {} at ({:.0f}, {:.0f}, {:.0f})", n, TownName(town), a_at.x, a_at.y, a_at.z);
 		}
 
+		// (Dec 11, the stability pass: the director's cost a frame grew from 0.1 ms to 6 ms over one night) each of its parts timed, the
+		// costliest named in the log once a minute
+		struct DTAcc { double ms = 0; };
+		inline std::unordered_map<std::string, DTAcc>& DTMap() { static std::unordered_map<std::string, DTAcc> m; return m; }
+		struct DTScope
+		{
+			const char* name;
+			std::chrono::steady_clock::time_point t0 = std::chrono::steady_clock::now();
+			explicit DTScope(const char* a_n) : name(a_n) {}
+			~DTScope() { DTMap()[name].ms += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count(); }
+		};
+		inline void DTReport()
+		{
+			static auto last = std::chrono::steady_clock::now();
+			if (std::chrono::steady_clock::now() - last < std::chrono::seconds(60)) return;
+			last = std::chrono::steady_clock::now();
+			std::vector<std::pair<double, std::string>> v;
+			for (auto& [k, a] : DTMap()) v.push_back({ a.ms, k }), a.ms = 0;
+			std::sort(v.rbegin(), v.rend());
+			std::string line;
+			for (std::size_t i = 0; i < v.size() && i < 6; ++i) line += fmt::format(" {} {:.0f}", v[i].second, v[i].first);
+			logger::info("perf: the director's parts over the last minute (ms):{}", line);
+		}
 		void Tick(float a_delta)
 		{
+			DTReport();
+			DTScope dtAll_("(all)");
 			// (Noah: "my game crashed after I died" - it froze loading back) dead for good, the game is about to load the
 			// last save: nothing more is spawned, moved or posed meanwhile (the load waits on the world's work to finish)
 			static bool quiet = false;
@@ -6588,8 +6613,8 @@ namespace coa
 					logger::info("night: saving {}", want ? "locked until dawn" : "allowed again");
 				}
 			}
-			TickRest();
-			TickBed(std::clamp(RE::GetSecondsSinceLastFrame(), 0.0f, 0.1f));
+			{ DTScope dt_("TickRest"); TickRest(); }
+			{ DTScope dt_("TickBed"); TickBed(std::clamp(RE::GetSecondsSinceLastFrame(), 0.0f, 0.1f)); }
 			Audio::NightMusic(g_phase != Phase::Day && !Scouting());  // (the night's song, from the countdown to dawn)
 			// a rest that runs into dusk ends there (the countdown has begun)
 			if (auto* ui = RE::UI::GetSingleton(); ui && g_phase != Phase::Day && ui->IsMenuOpen(RE::SleepWaitMenu::MENU_NAME)) {
@@ -6597,15 +6622,15 @@ namespace coa
 					q->AddMessage(RE::SleepWaitMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr);
 				}
 			}
-			Settings::Tick();
-			TickFx(a_delta);
-			TickRisers(a_delta);
-			Atmos::Tick(a_delta);
-			TickMist(a_delta, MistAmount());
-			TickClock(a_delta);  // (Skyrim Together's server sets the same uTimeScale, 48: 18 minutes of daylight)
+			{ DTScope dt_("Settings::Tick"); Settings::Tick(); }
+			{ DTScope dt_("TickFx"); TickFx(a_delta); }
+			{ DTScope dt_("TickRisers"); TickRisers(a_delta); }
+			{ DTScope dt_("Atmos::Tick"); Atmos::Tick(a_delta); }
+			{ DTScope dt_("TickMist"); TickMist(a_delta, MistAmount()); }
+			{ DTScope dt_("TickClock"); TickClock(a_delta); }  // (Skyrim Together's server sets the same uTimeScale, 48: 18 minutes of daylight)
 			auto* player = RE::PlayerCharacter::GetSingleton();
-			Undead::Tick(player, a_delta);
-			PublishEnemyBars(player);
+			{ DTScope dt_("Undead::Tick"); Undead::Tick(player, a_delta); }
+			{ DTScope dt_("PublishEnemyBars"); PublishEnemyBars(player); }
 			// Regen: after a few seconds without taking damage, health surges back (day and night).
 			if (player) {
 				static float last = -1, quiet = 0;
@@ -6621,21 +6646,21 @@ namespace coa
 			if (!player) {
 				return;
 			}
-			TickPurge(a_delta);
-			TickLifted(a_delta);
+			{ DTScope dt_("TickPurge"); TickPurge(a_delta); }
+			{ DTScope dt_("TickLifted"); TickLifted(a_delta); }
 			if (!Coop::Client()) {
 				SweepStrays(player, a_delta);  // (on a client every undead is the host's)
 			}
-			TickTruce(player, a_delta);
-			TickPeace(player, a_delta);
-			TickShelter(player, a_delta);
-			TickLantern(player, a_delta);
-			ShrinkSpellFx(player);
-			TickDread(player, a_delta);
-			TickAsh();
-			TickOfferings(player);
-			Prune();
-			MountChase(player);
+			{ DTScope dt_("TickTruce"); TickTruce(player, a_delta); }
+			{ DTScope dt_("TickPeace"); TickPeace(player, a_delta); }
+			{ DTScope dt_("TickShelter"); TickShelter(player, a_delta); }
+			{ DTScope dt_("TickLantern"); TickLantern(player, a_delta); }
+			{ DTScope dt_("ShrinkSpellFx"); ShrinkSpellFx(player); }
+			{ DTScope dt_("TickDread"); TickDread(player, a_delta); }
+			{ DTScope dt_("TickAsh"); TickAsh(); }
+			{ DTScope dt_("TickOfferings"); TickOfferings(player); }
+			{ DTScope dt_("Prune"); Prune(); }
+			{ DTScope dt_("MountChase"); MountChase(player); }
 			{
 				std::scoped_lock l(Hud::Lock());
 				auto& h = Hud::Edit();
@@ -6670,14 +6695,14 @@ namespace coa
 					}
 				}
 			}
-			TickSlow();
-			TickSunrise();
+			{ DTScope dt_("TickSlow"); TickSlow(); }
+			{ DTScope dt_("TickSunrise"); TickSunrise(); }
 			g_pause = std::max(0.0f, g_pause - a_delta);
-			Curse::Tick(a_delta);
-			Echo::Tick(a_delta);
-			Eggs::Tick(a_delta);
-			TickDanceShout(a_delta);
-			TickWhiterunHiss(a_delta);
+			{ DTScope dt_("Curse::Tick"); Curse::Tick(a_delta); }
+			{ DTScope dt_("Echo::Tick"); Echo::Tick(a_delta); }
+			{ DTScope dt_("Eggs::Tick"); Eggs::Tick(a_delta); }
+			{ DTScope dt_("TickDanceShout"); TickDanceShout(a_delta); }
+			{ DTScope dt_("TickWhiterunHiss"); TickWhiterunHiss(a_delta); }
 			if (!Allowed(player)) {
 				return;
 			}
