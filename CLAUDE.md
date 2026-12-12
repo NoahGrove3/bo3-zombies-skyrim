@@ -521,6 +521,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Carian Wand's arm-out cast comes from its enchantment being aimed; the Catalyst Wand's was cast on yourself (the restoration
   self-cast) - now aimed too (tools/gen_esp.py mutagenstaff). Fulcimentum was briefly restored on a wrong guess of mine, then his pick
   **Remove it again** (back in Data\_to_delete\spellmods_dec8; not a requirement).
+  The Sunbeam, from its clip (14:17): "Make it gradually grow to its full beam size then fade coming back to the hand so it's not so
+  sudden when casting and stopping casting it" (grows from the palm over 0.35 s, draws back into the palm over 0.3 s; the whole beam
+  laid by us - Skyrim's own beam kept its reach once poured).
+- **Wands (Dec 12, 14:38):** "This is the wand casting animation I was looking for apply this to all the wand weapons currently in our
+  mod. Also make the Catalyst Wand a beam of energy combining the element effects from alchemist classes spells. The wands should be
+  able to be used on left or right hand." His picks: the beam **All six braided** (strands of poison, fire, frost, shock, deathbell
+  spores and drain at once), its touch **Every debuff at once** (each element's own debuff while the beam holds on a target - the
+  Catalyst reaction gone), **Yes, two wands** (a wand in each hand at once), **Every wand** gets the aimed cast.
 - **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
   the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
 - **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
