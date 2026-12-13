@@ -70,6 +70,27 @@ W = {
                     edge=(0.55, 1.25, [(20, 440), (1170, 1275)]),
                     sym=[(20, 440, [(35, 399.0), (167, 397.5), (263, 394.5), (440, 394.5)], 'left'), (1092, 1275, [(1092, 394.5), (1275, 394.5)], 'left')],
                     trim_cyan=(436, [[(394.5, 35), (381.9, 67), (368.6, 113), (356, 167), (347.9, 226), (342, 263), (447, 263), (441.1, 226), (433, 167), (420.4, 113), (407.1, 67)], [(394.5, 278), (411.5, 350), (394.5, 420), (377.5, 350)], [(342, 258), (447, 258), (440, 302), (349, 302)]])),
+    # (Noah, Dec 13, 01:23: "Here is the model I want for the necromancer class weapon" - his ElevenLabs picture,
+    # references/necroscythe/necro_eleven.png, upscaled 4x to build/necroscythe/up4.png; 01:52: "make it identical to the photo
+    # references without losing any quality or small details! Mirror the front with the back and blend the sides so it looks right")
+    # the outline is his picture's own (tools/refcut.py: the plain grey around it cut away, the drawn smoke and loose bone shards left
+    # off; the blade's two edges and tip traced by hand under the smoke; the leather straps kept): references/necroscythe/outline.png.
+    # Turned a quarter clockwise so the shaft hangs down; the shaft lathe-turned, the straps hanging from it flat
+    'necroscythe': dict(length=125.0, foot=-52.0, tex_full=True, skulls=[], body=1.6, blade=0.9, metal=None, glass=None, black=True, rot=-1,
+                    src='build/necroscythe/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/necroscythe/outline.png',
+                    relief=0.30, smooth=1.2, sdf_blur=1.5, geo_relief=0.0, grip=(402, 0, 1122), grip_x=(513, 592), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(719 - y, x) for x, y in [(95, 190), (70, 240), (50, 300), (40, 360), (40, 420), (48, 480), (62, 540),
+                               (85, 600), (110, 650), (138, 690), (142, 690), (125, 650), (108, 600), (98, 550), (95, 500), (98, 450),
+                               (105, 400), (118, 350), (138, 300), (165, 258), (200, 225), (240, 208), (270, 210)]]),
+    # (Noah, Dec 13, 01:52: "Here is the model I want for the necromancer class wonder" - the Bonelord's Greatblade, his ElevenLabs
+    # picture references/bonegreatblade/greatblade_eleven.png, its rows 100..600 upscaled 4x to build/bonegreatblade/up4.png) turned a
+    # quarter anticlockwise so the point stands up; the leather grip lathe-turned, the vertebra pommel and the horned guard flat on
+    # the picture's outline (references/bonegreatblade/outline.png)
+    'bonegreatblade': dict(length=120.0, foot=-23.0, tex_full=True, skulls=[], body=1.7, blade=0.9, metal=None, glass=None, black=True, rot=1,
+                    src='build/bonegreatblade/up4.png', src_crop=(0, 100), src_scale=2.0, mask='references/bonegreatblade/outline.png',
+                    relief=0.30, smooth=1.2, sdf_blur=1.5, geo_relief=0.0, grip=(948, 0, 1182), grip_x=(205, 282), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(y - 100, 1279 - x) for x, y in [(470, 232), (700, 230), (900, 258), (1140, 276), (1268, 340),
+                               (1140, 404), (900, 424), (700, 438), (470, 442)]]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
@@ -160,7 +181,14 @@ def build(key, picture, out):
     else:
         pic = cv2.imread(str(picture))[..., ::-1]
         big = cv2.resize(pic, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC).astype(np.float32)
-    if w.get('polys'):   # (traced by hand: the picture's quarter grid, x2 at the worked size)
+    if w.get('mask'):   # (Dec 13: a prepared outline of his picture, at its own size: cropped, scaled and turned as the picture is)
+        mk_ = cv2.imread(str(ROOT / w['mask']), 0)
+        cx0_, cy0_ = w['src_crop']; hs_, ws_ = src.shape[0] // 4, src.shape[1] // 4
+        mk_ = mk_[cy0_:cy0_ + hs_, cx0_:cx0_ + ws_]
+        if w.get('mask_erode'): mk_ = cv2.erode(mk_, np.ones((2 * w['mask_erode'] + 1,) * 2, np.uint8))   # (the picture's soft rim left off: no grey halo)
+        mk_ = cv2.resize(mk_.astype(np.float32), (int(round(ws_ * w['src_scale'])), int(round(hs_ * w['src_scale']))), interpolation=cv2.INTER_LINEAR)
+        mask = np.ascontiguousarray(np.rot90((mk_ > 127).astype(np.uint8), w['rot']))
+    elif w.get('polys'):   # (traced by hand: the picture's quarter grid, x2 at the worked size)
         mask = np.zeros(big.shape[:2], np.uint8)
         for P_ in w['polys'] + [w['bladepoly']]: cv2.fillPoly(mask, [np.round(np.array(P_, float) * 2).astype(np.int32)], 1)
         for hx, hy, hr in w.get('holes', []): cv2.circle(mask, (int(hx * 2), int(hy * 2)), int(hr * 2), 0, -1)   # (the picture's open rings)
@@ -230,7 +258,7 @@ def build(key, picture, out):
         mask[gcut:gend, gx0:gx1] = 0
         n, lab, st, _ = cv2.connectedComponentsWithStats(mask)
         if gend is None: mask = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
-        else: mask = np.isin(lab, 1 + np.nonzero(st[1:, 4] > 0.02 * st[1:, 4].max())[0]).astype(np.uint8)   # (the pommel's spear head kept flat below it)
+        else: mask = np.isin(lab, 1 + np.nonzero(st[1:, 4] > w.get('keep_frac', 0.02) * st[1:, 4].max())[0]).astype(np.uint8)   # (the pommel's spear head kept flat below it)
     sdf = cv2.distanceTransform(mask, cv2.DIST_L2, 5) - cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
     sdf = cv2.GaussianBlur(sdf, (0, 0), w.get('sdf_blur', 1.0))
     # the blade: where the picture is green glass (the scythe: everything out past its head)
@@ -341,7 +369,7 @@ def build(key, picture, out):
     if w.get('tex_full'):   # (Noah, Dec 10: "The scythe model textures need to be much higher quality and fully filled") the colours from
         # the full 4x picture itself (the mesh works at half of it), its surround filled from its own rim at that size
         f_ = 4.0 / w['src_scale']
-        srcF = cv2.imread(str(ROOT / w['src']))[..., ::-1].astype(np.float32)
+        srcF = np.ascontiguousarray(np.rot90(cv2.imread(str(ROOT / w['src']))[..., ::-1], w.get('rot', 0))).astype(np.float32)   # (turned as the worked picture is)
         Y0, Y1, X0, X1 = [int(round(v * f_)) for v in (y0 - pad, y1 + pad, x0 - pad, x1 + pad)]
         cropF = srcF[Y0:Y1, X0:X1]
         cmF = cv2.resize(cm.astype(np.uint8), (cropF.shape[1], cropF.shape[0]), interpolation=cv2.INTER_NEAREST)
@@ -444,10 +472,11 @@ def build(key, picture, out):
         ri = np.interp(np.linspace(0, len(rows) - 1, THg), np.arange(len(rows)), rad)
         ci = np.interp(np.linspace(0, len(rows) - 1, THg), np.arange(len(rows)), np.full(len(rows), cax))
         wyi = np.linspace(rows[0], rows[-1], THg)
-        mx = (ci[:, None] + ri[:, None] * np.cos(th)[None, :]).astype(np.float32); my = np.repeat(wyi[:, None], TWg, 1).astype(np.float32)
+        rin_ = 0.93 if w.get('mask_erode') else 1.0   # (Dec 13: the picture's soft rim kept off the grip's sides)
+        mx = (ci[:, None] + ri[:, None] * rin_ * np.cos(th)[None, :]).astype(np.float32); my = np.repeat(wyi[:, None], TWg, 1).astype(np.float32)
         if w.get('tex_full'):   # (the full 4x picture: twice the worked size)
             f_ = 4.0 / w['src_scale']
-            srcF_ = cv2.imread(str(ROOT / w['src']))[..., ::-1].astype(np.float32)
+            srcF_ = np.ascontiguousarray(np.rot90(cv2.imread(str(ROOT / w['src']))[..., ::-1], w.get('rot', 0))).astype(np.float32)
             gtex = cv2.remap(srcF_, (mx + 0.5) * f_ - 0.5, (my + 0.5) * f_ - 0.5, cv2.INTER_CUBIC)
         else: gtex = cv2.remap(np.clip(big, 0, 255).astype(np.float32), mx, my, cv2.INTER_LINEAR)
         gtex = np.clip(gtex, 0, 255).astype(np.uint8)
