@@ -876,20 +876,17 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         ins = _Path(c_).contains_points(c_ + nr * 0.6); nr[ins] *= -1
         fx = pw.Fx(); n = 0; last = -99.0
         for i in range(len(c_)):
-            if seg[i] - last < 4.6: continue
+            if seg[i] - last < 4.0: continue
             last = seg[i]
-            # (Dec 13 in game: at 2-3 units and near-black they vanished against the grass - larger, standing further off the edge, and a
-            # dark violet-grey that still reads as black smoke against both the ground and the sky)
-            hs = rng.uniform(3.4, 5.2); at = c_[i] + nr[i] * rng.uniform(0.8, 2.0)
-            A = kit(np.array([[at[0], at[1] + hs * 0.6, rng.uniform(-0.8, 0.8)]]))[0]
-            cu, cv = 1 / 16, 1 / 8
-            fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\fxsmokenecroanim.dds palette=Effects\\Gradients\\gradsmokedark.dds '
-                        f'color=0.46,0.38,0.56,1 scale={rng.uniform(0.9, 1.2):.2f} blend=alpha billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f} '
-                        f'flip=16x8 fps={rng.uniform(26, 34):.1f} phase={rng.uniform(0, 4.2):.2f}')
-            # (Dec 13: each frame of Skyrim's sheet holds its curl in the middle quarter of its cell - the card is cut to that part, so
-            # the wisp fills the card instead of standing a quarter its size in an empty square)
-            hw = hs * 0.6
-            for Xv, Yv, uu, vv in ((-hw, hs, 0.2 * cu, 0.04 * cv), (hw, hs, 0.8 * cu, 0.04 * cv), (hw, -hs, 0.8 * cu, 0.98 * cv), (-hw, -hs, 0.2 * cu, 0.98 * cv)):
+            hs = rng.uniform(2.8, 4.2); at = c_[i] + nr[i] * rng.uniform(0.6, 1.6)
+            A = kit(np.array([[at[0], at[1] + hs * 0.5, rng.uniform(-0.8, 0.8)]]))[0]
+            # (Dec 13 in game, twice: Skyrim's necromancy smoke sheet holds a faint curl a quarter of each cell - near nothing at this
+            # size) Skyrim's own inky smoke (Effects\smokeinky01.dds: four swirls of fine dark strands), each card one swirl, near
+            # black with the robe's violet in it; the game turns, swells and fades each one as it rises (src/Gun.cpp NecroLook)
+            q = n % 4; u0, v0 = 0.5 * (q % 2), 0.5 * (q // 2)
+            fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\smokeinky01.dds '
+                        f'color=0.2,0.14,0.28,1 scale={rng.uniform(0.9, 1.2):.2f} blend=alpha billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f}')
+            for Xv, Yv, uu, vv in ((-hs, hs, u0, v0), (hs, hs, u0 + 0.5, v0), (hs, -hs, u0 + 0.5, v0 + 0.5), (-hs, -hs, u0, v0 + 0.5)):
                 fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 0.9')
             fx.L.extend(['t 0 1 2', 't 0 2 3'])
             n += 1

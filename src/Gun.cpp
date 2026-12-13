@@ -2964,6 +2964,20 @@ namespace coa
 					const std::string_view nm = o->name.c_str() ? o->name.c_str() : "";
 					if (nm.starts_with("necro_smoke_")) {
 						o->SetAppCulled(a_tier < 2);
+						// (each wisp of Skyrim's inky smoke, over 2.2 s: it swells from a curl to a loose swirl, turns a little, lifts off the
+						// blade and fades in and out again - each its own phase, so the smoke is always rising somewhere along the edge)
+						if (a_tier >= 2) {
+							const float k = static_cast<float>(std::atoi(std::string(nm.substr(12)).c_str()));
+							const float ph = std::fmod(sec / 2.2f + k * 0.383f, 1.0f);
+							const auto r = rest.try_emplace(o, o->local.translate).first->second;
+							o->local.translate = r + RE::NiPoint3{ 0.0f, 3.2f * ph, 0.0f };
+							o->local.scale = 0.55f + 0.8f * ph;
+							o->local.rotate.SetEulerAnglesXYZ(0.0f, 0.0f, k * 1.1f + ph * 0.9f);
+							if (auto* g = o->AsGeometry())
+								if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()))
+									if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material))
+										m->baseColor.alpha = std::sin(3.14159f * ph) * (fed ? 1.0f : 0.85f);
+						}
 					} else if (nm.size() >= 4 && nm[0] == 'M' && nm.find(':') != std::string_view::npos) {
 						const int mi = std::atoi(std::string(nm.substr(1, nm.find(':') - 1)).c_str());
 						if (mi >= 6 && mi <= 15) {   // a bone shard

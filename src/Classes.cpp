@@ -5587,6 +5587,7 @@ namespace coa::Classes
 		return (it != g_weakened.end() && it->second.until > g_alchClock ? kWeakTaken : 1.0f) * mark;
 	}
 	bool NecroFed() { return g_fedT > 0.0f; }   // (the Soul-fed Blade burning: src/Gun.cpp NecroLook)
+	void NecroSouls(int a_n) { g_fedSouls = std::clamp(a_n, 0, kFedSouls - 1); logger::info("dev: {} souls toward the Soul-fed Blade", g_fedSouls); }   // (filming: dev necrosouls)
 	float AlchWard(float a_amount)
 	{
 		if (g_ward <= 0 || g_wardUntil < g_alchClock || a_amount <= 0) return a_amount;

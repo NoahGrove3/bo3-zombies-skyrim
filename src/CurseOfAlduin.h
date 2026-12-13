@@ -476,6 +476,7 @@ namespace coa
 		RE::TESObjectWEAP* Riftblade();
 		float               AlchTakenMult(RE::Actor* a_actor);   // (Dec 9: Deathbell Cloud's weakened take more)
 		bool                NecroFed();   // (Dec 13) the Necromancer's Soul-fed Blade burning
+		void                NecroSouls(int a_n);   // (filming: dev necrosouls) souls already fed toward the Soul-fed Blade
 		float               AlchWard(float a_amount);            // (Vampire Dust at Legendary: its ward takes a blow first - what's left)
 		RE::TESBoundObject* FlaskItem(int a_el);  // the Alchemist's flasks, items in the pack (0 fire 1 frost 2 shock 3 acid 4 holy water 5 bloodbloom 6 the Philosopher's Flask)
 		void               GiveFlask(int a_el);   // put in your pack
