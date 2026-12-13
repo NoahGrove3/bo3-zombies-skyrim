@@ -629,6 +629,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   then the greatblade.
   Then (11:00): "the handle on the greatsword looks too thick in my players hand" - the turned grip slimmed to 0.55 of the picture's
   width (about 2 units round, a Skyrim greatsword's; `grip_scale`).
+- **Cleanup and the order on (Dec 13, 14:57):** the mod is 6.1 GB on his PC (5.5 GB textures) - his pick "Yes to the mod cleanup for
+  old assets" (art of removed things - flasks, dropped scythes, old staffs - moved to _to_delete, never deleted, and kept out of the
+  release). "After the final tests on the summoners wonder and class scythe we will polish the tablet and echo alter dragon Priest
+  weapons." The Bonelord (Dec 13, 14:09-14:20, his picks): Mihail's ESO Bone Colossus (mihailesobonecolossus.esp, in his game) -
+  **a fire version**: **Dragonfire**, its fire **Tint it violet**; the Bonelord summon of the six **Same creature**.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
