@@ -122,6 +122,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   on its outline (Dec 8, section 8; Hunyuan3D-2 is dropped), approved from a turntable. Because the pictures are
   other people's art, the released models keep the reference's look with small changes so
   the design is ours (his pick).
+- **Identical to his pictures (Dec 13, 01:52):** "For the models I give you I want you to make it identical to the photo
+  references without losing any quality or small details! Mirror the front with the back and blend the sides so it looks
+  right." Every model from his picture: the picture's full detail at full resolution on the front, the same mirrored on the
+  back, and the sides (the thickness between them) blended from the two faces so no seam or stretched band shows.
 
 ## 7. Filming tools (for me)
 
@@ -594,7 +598,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Legendary** (Base the runes dark and the eyes faintly lit; Tier I the runes glow violet; Tier II + black smoke off the blade;
   Legendary + bone shards drifting, as pictured); the new wonder **Bonelord's Greatblade** (in the Soulcaller's Staff's place: a huge
   two-handed blade of fused bone - its swings throw bone spikes up from the ground ahead; every 20 kills a Bonelord rises to fight
-  beside you for 20 s), its model from **Your ElevenLabs picture** (my prompt, his picture).
+  beside you for 20 s), its model from **Your ElevenLabs picture** (my prompt, his picture). His picture (Dec 13, 01:52): references/bonegreatblade/
+  greatblade_eleven.png - a greatsword of fused bone: a ribcage lattice down the blade with a row of violet runes on its spine, small
+  bone spikes along its back, a horned skull at the guard with violet eyes, two curved rib-horns as the crossguard bound with cord,
+  a leather grip bound with knuckle bones, a vertebra pommel with a spike; black smoke and bone shards off the blade.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
