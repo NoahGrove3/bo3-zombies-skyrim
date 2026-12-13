@@ -33,6 +33,59 @@ struct AegisState { int took = 0; float cool = 0; };
 AegisState g_aegis;             // (Spell Aegis) blows the shield has taken, and its rest after it bursts
 std::unordered_map<RE::FormID, int> g_reapStacks;   // (Reaping Arc) how many sweeps have caught each one (its burn stacks)
 
+// ---- the Necromancer's scythe (Noah, Dec 13 - his picks: "Do soul but a different tier 3 ability", "Soul-fed blade"; the tiers making sense
+// together): Tier I Death Mark - light blows mark the struck (they take more); Tier II Soul Rip - the heavy tears the soul from every marked
+// one within 8 m as a shadow wisp that heals you; Legendary Soul-fed Blade - every soul ripped feeds the scythe; at 10 it ignites in shadow
+// for 8 s and every hit marks and rips at once. (Small calls, in the workshop: the mark 8 s and +25% taken; a rip a quarter of a zombie's
+// health and 3% of your health back.)
+constexpr float kMarkSecs = 8.0f, kMarkTaken = 1.25f, kRipR = 560.0f, kRipShare = 0.25f, kRipHeal = 0.03f, kFedSecs = 8.0f;   // (kRipR: 8 m)
+constexpr int kFedSouls = 10;
+float g_necroClock = 0.0f;
+std::unordered_map<RE::FormID, float> g_deathMark;   // (Death Mark) each marked one: until when (g_necroClock)
+int g_fedSouls = 0;          // (Soul-fed Blade) souls ripped toward the next ignition
+float g_fedT = 0.0f;         // (Soul-fed Blade) seconds of the ignition left
+bool Marked(RE::Actor* a_a) { auto it = a_a ? g_deathMark.find(a_a->GetFormID()) : g_deathMark.end(); return it != g_deathMark.end() && it->second > g_necroClock; }
+void DeathMark(RE::Actor* a_a)
+{
+	if (!a_a || a_a->IsDead()) return;
+	g_deathMark[a_a->GetFormID()] = g_necroClock + kMarkSecs;
+	Gun::MarkDebuff(a_a, Gun::kDebuffWeak, kMarkSecs);
+	SoulLook(a_a, kMarkSecs);   // (its cold violet glow on the body while marked)
+}
+// one marked soul torn out: the blow, the shadow wisp flying to you, your health back - and at Legendary a soul for the blade
+void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
+{
+	if (!a_p || !a_a) return;
+	g_deathMark.erase(a_a->GetFormID());
+	const RE::NiPoint3 from = Gun::FoeCentre(a_a);
+	Gun::HurtOne(a_a, kRipShare * a_pw);
+	Gun::Motes(6, a_a->GetPosition(), 0.35f, 0.8f);   // (fine void motes where the soul left it)
+	RE::NiPoint3 to = a_p->GetPosition() + RE::NiPoint3{ 0, 0, 95.0f };
+	RE::NiPoint3 d = to - from;
+	const float dist = d.Length();
+	if (dist > 30.0f) {
+		d.Unitize();
+		Gun::SlashSpec sl;
+		sl.model = "CurseOfAlduin\\fx\\necro_wisp.nif";
+		sl.trail = "CurseOfAlduin\\fx\\necro_wisptrail.nif", sl.trailEvery = 26.0f, sl.trailScale = 1.0f;
+		sl.from = from, sl.dir = d, sl.keepFrom = true, sl.roll = 0.0f;
+		sl.speed = 1100.0f, sl.range = std::max(60.0f, dist - 20.0f), sl.radius = 1.0f;
+		sl.bolt = true, sl.stopOnHit = false, sl.throughWorld = true;
+		sl.scale = 1.0f, sl.damage = 0.0f, sl.share = 0.0f, sl.shatter = 0.0f;
+		Gun::Slash(sl);
+	}
+	if (auto* av = a_p->AsActorValueOwner()) {
+		const float maxHp = av->GetPermanentActorValue(RE::ActorValue::kHealth);
+		const float missing = std::max(0.0f, maxHp - av->GetActorValue(RE::ActorValue::kHealth));
+		av->RestoreActorValue(RE::ActorValue::kHealth, std::min(maxHp * kRipHeal, missing));
+	}
+	if (a_t >= 3 && g_fedT <= 0.0f && ++g_fedSouls >= kFedSouls) {
+		g_fedSouls = 0, g_fedT = kFedSecs;
+		Hud::Hint("Soul-fed Blade", 1.5f);
+		logger::info("moves: Soul-fed Blade - the scythe ignites for {:.0f} s", kFedSecs);
+	}
+}
+
 // ---- the Spellsword's element: the spell in its other hand (0 fire 1 frost 2 shock 3 sun 4 arcane/blood), its burst and its pillar
 int SsEl()
 {
@@ -92,7 +145,16 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		}
 		return;
 	}
-	if (cls == 0) return;   // (Noah, Dec 13: "Models in game now, moves after" - the Necromancer's scythe is in; its Death Mark / Soul Rip / Soul-fed blade come next, so the quarterstaff's old moves are off)
+	if (cls == 0) {
+		// Death Mark (Tier I): a light blow that lands marks the struck; while the scythe is Soul-fed (Legendary) every blow marks and rips at once
+		const int t = std::clamp(Kit::TierOfWeapon(a_src), 0, 3);
+		if (t >= 3 && g_fedT > 0.0f) { DeathMark(a_target); SoulRip(p, a_target, pw, t); return; }
+		if (!a_power) {
+			DeathMark(a_target);
+			if (static int said = 0; said++ < 40) logger::info("moves: Death Mark on {} (tier {})", a_target->GetName(), t);
+		}
+		return;
+	}
 	if (cls == 0 && !a_power) {
 		// Radiant Strike: each strike flares with sunlight that sears the dead and blinds them for a moment
 		// (Noah, Nov 27: "I want the preview effects in this workshop to be exactly how it shows in game") the preview's own impact,
@@ -318,7 +380,14 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		});
 		return;
 	}
-	if (a_cls == 0) return;   // (Noah, Dec 13: "Models in game now, moves after" - the Necromancer's scythe is in; its Death Mark / Soul Rip / Soul-fed blade come next, so the quarterstaff's old moves are off)
+	if (a_cls == 0) {
+		// Soul Rip (Tier II): the heavy tears the soul from every marked one within 8 m
+		if (!a_power || t < kHeavyTier) return;
+		int n = 0;
+		for (auto* f : NearFoes(me, kRipR, 24)) if (f && !f->IsDead() && Marked(f)) { SoulRip(p, f, pw, t); ++n; }
+		logger::info("moves: Soul Rip - {} soul(s) torn out (tier {}, {} toward the Soul-fed Blade)", n, t, g_fedSouls);
+		return;
+	}
 	if (a_cls == 0) {
 		// Pillar of Dawn: both heads driven down - a pillar of sunlight pours onto the one ahead (Noah, Nov 27: "the Summoner class is still
 		// using the old ... attacks" - the preview's own holy pillar, baked, in place of the old sunbeam)
@@ -589,6 +658,9 @@ float AegisBlock(RE::Actor* a_by)
 void MovesTick(float a_dt)
 {
 	g_aegis.cool = std::max(0.0f, g_aegis.cool - a_dt);
+	g_necroClock += a_dt;
+	if (g_fedT > 0.0f) g_fedT = std::max(0.0f, g_fedT - a_dt);
+	if (static float sweep = 0; (sweep += a_dt) > 2.0f) { sweep = 0; std::erase_if(g_deathMark, [](const auto& e) { return e.second <= g_necroClock; }); }
 	if (g_familiarT > 0.0f) g_familiarT = std::max(0.0f, g_familiarT - a_dt);
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	auto* w = p ? p->GetEquippedObject(false) : nullptr;

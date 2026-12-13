@@ -2932,7 +2932,7 @@ namespace coa
 				}
 				// (Noah, Dec 8: "the glow pulsing animation is going a little past the tip") the Legendary pulse is the blade's own glow
 				// map (its material's emissive) swelling and easing, on its own surface
-				auto* m3 = root->GetObjectByName("M3:2");
+				auto* m3 = a_tier >= 0 ? root->GetObjectByName("M3:2") : nullptr;   // (Dec 13: not the Necromancer's scythe's blade - NecroLook)
 				auto* g = m3 && inHand(m3) ? m3->AsGeometry() : nullptr;
 				auto* lp = g ? netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;
 				if (lp) {
@@ -2943,6 +2943,58 @@ namespace coa
 				}
 			}
 			if (now != said) said = now, logger::info("sickle look: tier {} - {}", a_tier, now.empty() ? "nothing shown (not in the hand)" : now);
+		}
+		// (Noah, Dec 13 - the Necromancer's scythe, his picks "Picture = Legendary") its tier looks, on its own model (tools/outlineweapon.py
+		// necro): Base the runes dark and the eyes faintly lit (its glow map at a fifth); Tier I the runes glow violet (in full); Tier II + the
+		// black necromancy smoke off the blade (necro_smoke_NN); Legendary + its bone shards drifting off (M6..M15, each its own chip, carried
+		// out from the blade and back over 2.4 s, shrinking away). While the Soul-fed Blade burns the glow swells and eases.
+		void NecroLook(RE::PlayerCharacter* p, int a_tier)
+		{
+			if (!p || !p->Is3DLoaded()) return;
+			const float sec = std::chrono::duration<float>(std::chrono::steady_clock::now().time_since_epoch()).count();
+			const bool fed = a_tier >= 3 && Classes::NecroFed();
+			static std::unordered_map<RE::BSLightingShaderProperty*, float> base;
+			static std::unordered_map<RE::NiAVObject*, RE::NiPoint3> rest;
+			static std::string said;
+			std::string now;
+			for (int k = 0; k < 2; ++k) {
+				auto* root = p->Get3D(k == 1);
+				std::function<void(RE::NiAVObject*, int)> walk = [&](RE::NiAVObject* o, int depth) {
+					if (!o || depth > 6) return;
+					const std::string_view nm = o->name.c_str() ? o->name.c_str() : "";
+					if (nm.starts_with("necro_smoke_")) {
+						o->SetAppCulled(a_tier < 2);
+					} else if (nm.size() >= 4 && nm[0] == 'M' && nm.find(':') != std::string_view::npos) {
+						const int mi = std::atoi(std::string(nm.substr(1, nm.find(':') - 1)).c_str());
+						if (mi >= 6 && mi <= 15) {   // a bone shard
+							o->SetAppCulled(a_tier < 3);
+							const auto r = rest.try_emplace(o, o->local.translate).first->second;
+							if (a_tier >= 3) {
+								const float ph = std::fmod(sec / 2.4f + mi * 0.137f, 1.0f);
+								const float side = (mi % 2) ? 1.0f : -1.0f;
+								o->local.translate = r + RE::NiPoint3{ -1.2f - 2.4f * ph, 3.5f * ph, side * 2.2f * ph };
+								o->local.scale = std::max(0.05f, 1.0f - ph * ph);
+								o->local.rotate.SetEulerAnglesXYZ(sec * (0.9f + 0.1f * mi), sec * 0.6f, mi * 0.7f);
+							}
+						} else if (mi <= 5 && mi != 4) {   // the blade and head (the grip has no runes)
+							if (auto* g = o->AsGeometry()) {
+								if (auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get())) {
+									const float b = base.try_emplace(lp, lp->emissiveMult).first->second;
+									lp->emissiveMult = a_tier < 1 ? b * 0.2f : fed ? b * (1.6f + 0.6f * std::sin(sec * 6.2832f * 0.9f)) : b;
+								}
+							}
+						}
+					}
+					if (auto* n = o->AsNode()) for (auto& c : n->GetChildren()) walk(c.get(), depth + 1);
+				};
+				for (const char* nn : { "WEAPON", "WeaponBack" }) {   // (in the hand, or worn on the back)
+					auto* hand = root ? root->GetObjectByName(nn) : nullptr;
+					if (auto* hn = hand ? hand->AsNode() : nullptr) walk(hn, 0);
+				}
+				now += std::string(k ? "1st " : "3rd ");
+			}
+			now += "tier " + std::to_string(a_tier) + (fed ? " fed" : "");
+			if (now != said) said = now, logger::info("necro look: {}", now);
 		}
 		// (Noah, Dec 8: "the sickle won't stay drawn"; "the weapon attached to the player's hip, like it's unequipped during the swing")
 		// a class weapon equipped while the hands were already out goes onto its sheath at the hip, and the game still counts it
@@ -2998,11 +3050,15 @@ namespace coa
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			HandWatch(p);
 			std::string want;
-			int sickleTier = 0;
-			struct LookGuard { RE::PlayerCharacter* p; int& t; ~LookGuard() { SickleLook(p, t); } } lookGuard{ p, sickleTier };
+			int sickleTier = -1;   // (-1: not the sickle)
+			// (Dec 13: the Necromancer's scythe - its look whenever it is worn: in the hand by its tier, on the back (-2) bare and dim)
+			int necroTier = -9;
+			if (p && p->Is3DLoaded()) if (auto* e0 = p->GetEquippedObject(false); e0 && Classes::SwordClass(e0) == 0) necroTier = -2;
+			struct LookGuard { RE::PlayerCharacter* p; int& t; int& n; ~LookGuard() { SickleLook(p, t); if (n >= -2) NecroLook(p, n); } } lookGuard{ p, sickleTier, necroTier };
 			if (p && p->Is3DLoaded() && Save::SinceWorldReady() > 4.0f && p->AsActorState()->IsWeaponDrawn()) {
 				auto* eq = p->GetEquippedObject(false);
 				const bool mace = eq && eq == Classes::AlchemistKnife(), mad = eq && eq == Classes::SpellswordBlade();
+				if (eq && Classes::SwordClass(eq) == 0) necroTier = std::clamp(Kit::TierOfWeapon(eq), 0, 3);   // (Dec 13: the Necromancer's scythe)
 				if (mace || mad) {
 					const int t = std::clamp(Kit::TierOfWeapon(eq), 0, 3);
 					// (Noah: "the flames should look like real fire that are purple in color") the mace burns with Skyrim's own purple
@@ -3013,7 +3069,7 @@ namespace coa
 					(void)mace; (void)mad; (void)t;
 					// (Noah, Dec 5: "a purple flaming scythe blade") the Shadowflame Scythe's blade burns in violet fire, more each tier
 					// (Noah, Dec 7: the Herbalist's Sickle's acid - "Base none, grows I to III") one of the three looks (tools/acidfx.py)
-					sickleTier = mace ? t : 0;
+					sickleTier = mace ? t : -1;
 					if (static int seenT = -9; seenT != (mace ? t : -1)) { seenT = mace ? t : -1; logger::info("sickle look: in hand {} tier {} (raw {})", mace, t, Kit::TierOfWeapon(eq)); }   // (Dec 8: its look is Skyrim's own effect shaders on the blade - SickleLook below)
 					g_wflameScale = 1.0f;  // (Noah: "I can only see the after images of the effect" - at 0.11 it was a smudge)
 				}

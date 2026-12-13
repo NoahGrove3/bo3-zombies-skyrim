@@ -693,7 +693,7 @@ def game_scythe(key='greatscythe'):
     group(f'{key}_bladef', 'm3', front & isb); group(f'{key}_bladeb', 'm3', ~front & isb)
     grip = B['P'][1]
     M.add(f'{key}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], grip['F'])
-    TH, TW = tex   # (Dec 13: 4K for the wonders, 2K for the class weapons)
+    TH, TW = 4096, 2048
     rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
     col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height_full'])
     nrm = height_to_normal(hgt * 110, 1.0)
@@ -774,7 +774,7 @@ def game_scythe(key='greatscythe'):
     print('game:', key)
 
 
-def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None, tex=(4096, 2048), split=False):
+def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None, tex=(4096, 2048), split=False, necro=False):
     """(Noah, Dec 10, 21:43: "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my scythe as
     in the imagine provided" - his picks "Swap the model too", "Veins always, fire flares in combat") the Void Reaper as the game's
     Shadowflame Scythe (same model path): cut on his picture's traced outline, its colours at 4K, its violet veins and eye ring its own
@@ -804,7 +804,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     group(f'{name}_bladef', 'm3', front & isb); group(f'{name}_bladeb', 'm5' if split else 'm3', ~front & isb)
     grip = B['P'][1]
     M.add(f'{name}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], (np.asarray(grip['F'])[:, ::-1] if mirror else np.asarray(grip['F'])))
-    TH, TW = 4096, 2048
+    TH, TW = tex   # (Dec 13: 4K for the wonders, 2K for the class weapons)
     rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
     col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height_full'])
     nrm = height_to_normal(hgt * 110, 1.0)
@@ -852,6 +852,63 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
             fxs.mesh(f'{name}_spectral_{nm} tex={tex} color={col_} scale={sc} blend=add vscroll={flow}', Q, Nv, UV, TT)
         print('spectral shells:', len(TT), 'triangles')
         pw.finish(M, name, mats, fxs.L, prn); return
+    if necro:   # (Dec 13, the Necromancer's scythe - his picks "Picture = Legendary": Tier II black smoke off the blade, Legendary bone
+        # shards drifting, as pictured) both laid here and shown by their tier in game (src/Gun.cpp NecroLook):
+        #   the smoke: Skyrim's own necromancy smoke (Effects\fxsmokenecroanim.dds, 16x8 frames, in its dark smoke ramp
+        #   gradsmokedark) in small wisps standing off the blade's outline, each its own frame and size (necro_smoke_NN)
+        #   the shards: small chips of the scythe's own bone, each its own shape (M6..M15) so the game can drift them off the blade
+        X, Y = B['X'], B['Y']
+        msk = np.zeros((4400, 4400), np.uint8)
+        sc_ = 20.0; ox, oy = -X.min() + 5, -Y.min() + 5
+        pts2 = np.c_[(X + ox) * sc_, (Y + oy) * sc_]
+        F0 = B['F0']
+        isb0 = B['wb'][F0].mean(1) > 0.5
+        cv2.fillPoly(msk, [np.round(pts2[t]).astype(np.int32) for t in F0[isb0]], 1)
+        msk = cv2.morphologyEx(msk, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+        cs, _ = cv2.findContours(msk, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        c_ = max(cs, key=len)[:, 0, :].astype(np.float32) / sc_ - [ox, oy]
+        rng = np.random.default_rng(13)
+        seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c_, axis=0), axis=1))]
+        tg = np.gradient(c_, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
+        nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
+        from matplotlib.path import Path as _Path
+        ins = _Path(c_).contains_points(c_ + nr * 0.6); nr[ins] *= -1
+        fx = pw.Fx(); n = 0; last = -99.0
+        for i in range(len(c_)):
+            if seg[i] - last < 4.2: continue
+            last = seg[i]
+            hs = rng.uniform(2.2, 3.4); at = c_[i] + nr[i] * rng.uniform(0.2, 0.8)
+            A = kit(np.array([[at[0], at[1] + hs * 0.5, rng.uniform(-0.6, 0.6)]]))[0]
+            cu, cv = 1 / 16, 1 / 8
+            fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\fxsmokenecroanim.dds palette=Effects\\Gradients\\gradsmokedark.dds '
+                        f'color=0.16,0.12,0.2,1 scale={rng.uniform(0.9, 1.2):.2f} blend=alpha billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f} '
+                        f'flip=16x8 fps={rng.uniform(26, 34):.1f} phase={rng.uniform(0, 4.2):.2f}')
+            for Xv, Yv, uu, vv in ((-hs, hs, 0, 0), (hs, hs, cu, 0), (hs, -hs, cu, cv), (-hs, -hs, 0, cv)):
+                fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 0.9')
+            fx.L.extend(['t 0 1 2', 't 0 2 3'])
+            n += 1
+        print('necro smoke wisps:', n)
+        # the shards: chips of bone (an uneven long double point), along the blade's back, each its UVs on a bit of the picture's bone
+        Vb = body['V']; nb = len(Vb) // 2
+        cand = np.nonzero(isb0)[0]
+        for j in range(10):
+            fi = F0[isb0][rng.integers(len(cand))]
+            p0 = Vb[fi].mean(0); uv0 = body['UV'][fi].mean(0)
+            L_ = rng.uniform(1.1, 1.9); W_ = rng.uniform(0.28, 0.5)
+            ax = np.array([rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.5, 0.5)]); ax /= np.linalg.norm(ax)
+            up_ = np.cross(ax, [0, 0, 1.0]); up_ /= np.linalg.norm(up_) + 1e-9; sd_ = np.cross(ax, up_)
+            ring = [up_ * W_ * rng.uniform(0.7, 1.2), sd_ * W_ * 0.7, -up_ * W_ * rng.uniform(0.6, 1.1), -sd_ * W_ * 0.8]
+            ctr = p0 + np.array([0, 0, rng.choice([-1, 1]) * rng.uniform(1.5, 2.6)])
+            Vs = np.array([ctr + ax * L_ * 0.55, ctr - ax * L_ * 0.45] + [ctr + r_ for r_ in ring])
+            Fs = [(0, 2 + k, 2 + (k + 1) % 4) for k in range(4)] + [(1, 2 + (k + 1) % 4, 2 + k) for k in range(4)]
+            Ns = Vs - ctr; Ns /= np.linalg.norm(Ns, axis=1, keepdims=True) + 1e-9
+            UVs = np.tile(uv0, (len(Vs), 1)) + rng.uniform(-0.004, 0.004, (len(Vs), 2))
+            M.add(f'{name}_shard{j}', f'm{6 + j}', kit(Vs), kit(Ns), UVs, np.array(Fs))
+            mats[f'm{6 + j}'] = mats['m0'].replace('emitmult=1.6', 'emitmult=0.0')
+            pw.ROUGH.pop(f'm{6 + j}', None)
+        pw.finish(M, name, mats, fx.L, prn)
+        print('game:', key, '->', name)
+        return
     if not flare:
         pw.finish(M, name, mats, None, prn)
         print('game:', key, '->', name)
@@ -903,7 +960,7 @@ if __name__ == '__main__':
     # (Dec 13: the Necromancer's two, from his pictures - approved) the scythe in the Summoner's class weapon's file, the greatblade in
     # the Soulcaller's Staff's (the wonder it replaces); both violet-lit where the picture glows
     if sys.argv[1] == 'gamenecro':
-        game_voidreaper('necroscythe', 'staff', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(2048, 1024), split=True)
+        game_voidreaper('necroscythe', 'staff', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(2048, 1024), split=True, necro=True)
         game_voidreaper('bonegreatblade', 'soulcaller', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(4096, 2048), split=True)
         sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])

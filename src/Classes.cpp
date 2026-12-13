@@ -4353,8 +4353,8 @@ namespace coa::Classes
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
 			// (Dec 13: the Necromancer's scythe, his picture's model - its moves are the next build; until then the card says so)
 			{ "Necromancer's Scythe", "The Necromancer's scythe of bone and shadow, swung in two hands. Its moves wake as it is upgraded.",
-				{ "Tier I - Death Mark: your light blows mark the dead; the marked take more damage. (Next build.)", "Tier II - Soul Rip: your heavy tears the soul from every marked one within 8 m; each heals you. (Next build.)",
-				  "Legendary - Soul-fed Blade: ten souls ripped ignite the scythe in shadow for 8 s; every hit marks and rips at once. (Next build.)" } },
+				{ "Tier I - Death Mark: your light blows mark the dead for 8 s; the marked take 25% more.", "Tier II - Soul Rip: your heavy tears the soul from every marked one within 8 m - a quarter of a zombie's health - and each heals you 3%.",
+				  "Legendary - Soul-fed Blade: ten souls ripped ignite the scythe in shadow for 8 s; every hit marks and rips at once." } },
 			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
 				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
@@ -5583,8 +5583,10 @@ namespace coa::Classes
 	{
 		if (!a_actor) return 1.0f;
 		auto it = g_weakened.find(a_actor->GetFormID());
-		return it != g_weakened.end() && it->second.until > g_alchClock ? kWeakTaken : 1.0f;
+		const float mark = Marked(a_actor) ? kMarkTaken : 1.0f;   // (Dec 13: the Necromancer's Death Mark)
+		return (it != g_weakened.end() && it->second.until > g_alchClock ? kWeakTaken : 1.0f) * mark;
 	}
+	bool NecroFed() { return g_fedT > 0.0f; }   // (the Soul-fed Blade burning: src/Gun.cpp NecroLook)
 	float AlchWard(float a_amount)
 	{
 		if (g_ward <= 0 || g_wardUntil < g_alchClock || a_amount <= 0) return a_amount;
