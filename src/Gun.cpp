@@ -2957,6 +2957,8 @@ namespace coa
 			static std::unordered_map<RE::NiAVObject*, RE::NiPoint3> rest, centre;
 			static std::string said;
 			std::string now;
+			int smokes = 0, smokeNodes = 0;
+			std::string smokeInfo;
 			for (int k = 0; k < 2; ++k) {
 				auto* root = p->Get3D(k == 1);
 				std::function<void(RE::NiAVObject*, int)> walk = [&](RE::NiAVObject* o, int depth) {
@@ -2964,9 +2966,19 @@ namespace coa
 					const std::string_view nm = o->name.c_str() ? o->name.c_str() : "";
 					if (nm.starts_with("necro_smoke_")) {
 						o->SetAppCulled(a_tier < 2);
+						++smokes;
+						if (!o->AsGeometry()) ++smokeNodes;
+						if (auto* g0 = o->AsGeometry(); g0 && smokeInfo.empty()) {
+							auto* ep0 = netimmerse_cast<RE::BSEffectShaderProperty*>(g0->GetGeometryRuntimeData().shaderProperty.get());
+							auto* m0 = ep0 ? static_cast<RE::BSEffectShaderMaterial*>(ep0->material) : nullptr;
+							smokeInfo = fmt::format("shape under {} (culled {}), its own culled {}, texture {}, colour {:.2f},{:.2f},{:.2f},{:.2f} x{:.2f}",
+								o->parent ? o->parent->name.c_str() : "none", o->parent && o->parent->GetAppCulled(), o->GetAppCulled(),
+								m0 ? m0->sourceTexturePath.c_str() : "none", m0 ? m0->baseColor.red : -1.0f, m0 ? m0->baseColor.green : -1.0f, m0 ? m0->baseColor.blue : -1.0f,
+								m0 ? m0->baseColor.alpha : -1.0f, m0 ? m0->baseColorScale : -1.0f);
+						}
 						// (each wisp of Skyrim's inky smoke, over 2.2 s: it swells from a curl to a loose swirl, turns a little, lifts off the
 						// blade and fades in and out again - each its own phase, so the smoke is always rising somewhere along the edge)
-						if (a_tier >= 2) {
+						if (a_tier >= 2 && o->AsGeometry()) {   // (the shapes only - their billboard nodes are named necro_smoke_NN_bb)
 							const float k = static_cast<float>(std::atoi(std::string(nm.substr(12)).c_str()));
 							const float ph = std::fmod(sec / 2.2f + k * 0.383f, 1.0f);
 							const auto r = rest.try_emplace(o, o->local.translate).first->second;
@@ -3014,7 +3026,7 @@ namespace coa
 				}
 				now += std::string(k ? "1st " : "3rd ");
 			}
-			now += "tier " + std::to_string(a_tier) + (fed ? " fed" : "");
+			now += "tier " + std::to_string(a_tier) + (fed ? " fed" : "") + fmt::format(" - {} smoke ({} not shapes; the first a {})", smokes, smokeNodes, smokeInfo);
 			if (now != said) said = now, logger::info("necro look: {}", now);
 		}
 		// (Noah, Dec 8: "the sickle won't stay drawn"; "the weapon attached to the player's hip, like it's unequipped during the swing")
