@@ -2983,8 +2983,10 @@ namespace coa
 							const float ph = std::fmod(sec / 2.2f + k * 0.383f, 1.0f);
 							const auto r = rest.try_emplace(o, o->local.translate).first->second;
 							o->local.translate = r + RE::NiPoint3{ 0.0f, 3.2f * ph, 0.0f };
-							o->local.scale = 0.55f + 0.8f * ph;
-							o->local.rotate.SetEulerAnglesXYZ(0.0f, 0.0f, k * 1.1f + ph * 0.9f);
+							if (o->parent && std::string_view(o->parent->name.c_str()).ends_with("_bb")) {   // (a card under its billboard: swells and turns about itself)
+								o->local.scale = 0.55f + 0.8f * ph;
+								o->local.rotate.SetEulerAnglesXYZ(0.0f, 0.0f, k * 1.1f + ph * 0.9f);
+							}
 							if (auto* g = o->AsGeometry())
 								if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()))
 									if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material))

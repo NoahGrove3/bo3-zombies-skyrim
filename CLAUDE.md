@@ -643,6 +643,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   strongest and coolest weapon of all (the final reward); (7) the wonders' Easter egg steps redone; (8) the High Hrothgar room updated
   with the finalized models; and the Echo Altar and Felldir (trials, voice lines) polished - many of their fixes are built but not yet
   tested by him, and the trials' redesign is still an idea.
+- **Then his playthrough, then release (Dec 13, 16:39):** "I want the fully polished version and 100% mod completion then I will do a
+  full Skyrim playthrough with my mod as one big playtest and document anything I need fixed or changed then after that it will be full
+  released".
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

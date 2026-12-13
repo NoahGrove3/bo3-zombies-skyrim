@@ -884,11 +884,27 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
             # size) Skyrim's own inky smoke (Effects\smokeinky01.dds: four swirls of fine dark strands), each card one swirl, near
             # black with the robe's violet in it; the game turns, swells and fades each one as it rises (src/Gun.cpp NecroLook)
             q = n % 4; u0, v0 = 0.5 * (q % 2), 0.5 * (q // 2)
-            fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\smokeinky01.dds '
-                        f'color=0.2,0.14,0.28,1 scale={rng.uniform(0.9, 1.2):.2f} blend=alpha billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f}')
-            for Xv, Yv, uu, vv in ((-hs, hs, u0, v0), (hs, hs, u0 + 0.5, v0), (hs, -hs, u0 + 0.5, v0 + 0.5), (-hs, -hs, u0, v0 + 0.5)):
-                fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 0.9')
-            fx.L.extend(['t 0 1 2', 't 0 2 3'])
+            # (Dec 13, the smoke never seen in game: a test - one in three as each of three ways, to learn from one picture which draws)
+            #  A: added light on a camera-facing card (does the card stand where it should, facing you?)
+            #  B: Skyrim's inky smoke, white, alpha-blended on a facing card (does the alpha blend draw at all?)
+            #  C: the inky smoke, near black, on three crossed cards and no billboard (is it the billboard?)
+            way = 'ABC'[n % 3]
+            quad = ((-hs, hs, u0, v0), (hs, hs, u0 + 0.5, v0), (hs, -hs, u0 + 0.5, v0 + 0.5), (-hs, -hs, u0, v0 + 0.5))
+            if way in 'AB':
+                col, bl = ('1,1,1', 'add') if way == 'A' else ('1,1,1', 'alpha')
+                fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\smokeinky01.dds '
+                            f'color={col},1 scale=1.0 blend={bl} billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f}')
+                for Xv, Yv, uu, vv in quad:
+                    fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 0.9')
+                fx.L.extend(['t 0 1 2', 't 0 2 3'])
+            else:
+                fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\smokeinky01.dds color=0.2,0.14,0.28,1 scale=1.0 blend=alpha')
+                k = 0
+                for ang in (0.0, 1.047, 2.094):
+                    ca, sa = np.cos(ang), np.sin(ang)
+                    for Xv, Yv, uu, vv in quad:
+                        fx.L.append(f'v {A[0] + Xv * ca:.3f} {A[1] + Yv:.3f} {A[2] + Xv * sa:.3f} {uu} {vv} 1 1 1 0.9')
+                    fx.L.extend([f't {k} {k + 1} {k + 2}', f't {k} {k + 2} {k + 3}']); k += 4
             n += 1
         print('necro smoke wisps:', n)
         # the shards: chips of bone (an uneven long double point), along the blade's back, each its UVs on a bit of the picture's bone
