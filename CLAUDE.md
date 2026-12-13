@@ -584,7 +584,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Bonelord, Dragon Priest**. The scythe's moves: none of my first three ideas per tier - "tiers 1-3 need to make sense together".
   His pick (Dec 13): "Do soul but a different tier 3 ability" - Tier I light **Death Mark** (light hits mark the struck: they take more
   damage), Tier II heavy **Soul Rip** (the heavy tears the soul from every marked one within 8 m as a shadow wisp that heals you); the
-  Legendary asked again.
+  Legendary **Soul-fed blade** (each soul ripped feeds the scythe; at 10 it ignites in shadow for 8 s, and every hit marks and rips at
+  once).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
