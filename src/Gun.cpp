@@ -2565,20 +2565,10 @@ namespace coa
 				// the ground or a wall in the way: it breaks there (after the first few centimetres - never on the blade itself)
 				bool broke = false, stopped = false;
 				if (l.gone > 20.0f && !l.s.throughWorld) {
-					// (Dec 12, filmed: in first person every wand bolt - the Base pebble too - "shattered on the world" 44-90 units out in an
-					// open meadow, never in third person: the ray met something of your own body by the first-person tip. A hit inside your
-					// own body's room - within 70 units of your middle, feet to head - is not the world)
+					// (Dec 12: what a bolt's ray meets is logged - first-person pebbles "broke on the world" 1-2 m out: that was the body of
+					// a zombie that had walked up to you, its own capsule, so a hit all the same)
 					const float wf = Spellcraft::WorldHit(from, to + l.s.dir * 25.0f);
-					const RE::NiPoint3 hitAt = from + (to + l.s.dir * 25.0f - from) * std::min(wf, 1.0f);
-					const auto ownBody = [&] {
-						auto* me = RE::PlayerCharacter::GetSingleton();
-						if (!me) return false;
-						const RE::NiPoint3 mp = me->GetPosition();
-						const float dx = hitAt.x - mp.x, dy = hitAt.y - mp.y, dz = hitAt.z - mp.z;
-						return dx * dx + dy * dy < 70.0f * 70.0f && dz > -10.0f && dz < 140.0f;
-					};
-					if (wf <= 1.0f && ownBody()) {
-						if (static int said = 0; said++ < 5) logger::info("slash: a hit {:.0f} units out inside your own body passed through ({})", l.gone, Spellcraft::g_lastHitWhat);
+					if (false) {
 					} else if (wf <= 1.0f) {
 						to = from + (to + l.s.dir * 25.0f - from) * wf;
 						broke = true;

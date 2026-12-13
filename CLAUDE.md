@@ -561,6 +561,19 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   ball gone (impactshock01's flash card hidden - fxmap `nomesh`), the hits fine shock arcs only; the Catalyst's and Chain Lightning's
   zombie-to-zombie arcs were Skyrim's Lightning Bolt cast by the zombie, which flew where it faced (at you and the ground) - now
   Gun::LightningArc between the two bodies; the shock coin lightning yellow (a violet one read as the weakened).
+- **Wands at the end of the cast, bigger pebbles, the essence pop (Dec 12, 22:09):** "It's very hard to see the tier 1 and 2 carian
+  wand projectiles can you make them larger. For all wands can you make sure the projectil or beam casted from them doesn't shoot until
+  right at the end of the wand casting animation? I want to change the pop up above enemies head when cursed essence is earned. Make it
+  the cursed essence logo but smaller and the +(cursed essence amount earned)." Built (c91db7f-80833c5): every wand (Carian, Catalyst,
+  Wandering Star) waits for the cast's own MRh/MLh_SpellFire_Event (0.31 s after BeginCast; 0.6 s if it never comes) - seen in the log,
+  the first pebble 11 ms after it, the Catalyst beam at 0.33 s; the Ricochet and Storm pebbles leave the tip at 1.6x and swell as they
+  fly (SlashSpec.farGrow, ~3.5x by 10 m) and fly a third slower (2400) - at a flat 3.5x the streak flared into a white laser at the
+  tip; the kill pop read the Dec 11 emblem as the old 8x6 sheet - now the whole 11x10 emblem, about the number's height, centred
+  with its +amount (not yet seen on film).
+- **The Summoner's staff, filmed (Dec 12, 23:05, his ask "Can you also test the summoners staff abilities"):** never tested this way
+  before (only Dec 6 stills). Radiant Strike (Tier I light) showed nothing on its hits; Pillar of Dawn (Tier II heavy) a white-violet
+  pillar whiting out a third of the view (breaks "never screen-filling"); Radiant Orbit (Legendary) glowing violet orbs (breaks "no
+  glowing balls"). Not changed yet - asked first.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
