@@ -81,6 +81,8 @@ namespace coa::WeaponFx
 			// (Noah, Dec 11, 12:29: "at the head of the javelin there is a gold hue please remove that" - the old element sheets, fitted to
 			// the old model) the Spectral Javelin wears no art of this kind: its spectral sheen and ghost-mist are its own model's
 			if (Classes::JavelinLook(a_w, a_left) >= 0) return {};
+			// (Dec 13: the Necromancer's scythe and the Bonelord's Greatblade - their own looks from his pictures come next; the old staffs' art off)
+			if (const std::string m0 = ModelOf(a_w); m0 == "curseofalduin\\classweap\\staff.nif" || m0 == "curseofalduin\\classweap\\soulcaller.nif") return {};
 			if (const auto it = g_arts.find(a_w->GetFormID()); it != g_arts.end()) return it->second;   // (in either hand: a one-handed weapon of ours in the left wears its look there too)
 			// a class weapon: its model changes at every tier, and its look with the tier (and the Spellbound Rapier's with the
 			// spell in the other hand) - the art fitted to the model it has now, in the look it wears now

@@ -424,7 +424,7 @@ namespace coa::Classes
 	{
 		constexpr int kWonderSteps = 3, kWonderOpensAt = 6;  // (g_wStep: 0 shut, 1-3 its quest open, 4 won and taken up, 5 won - waiting on its pedestal)
 		constexpr int kWonderTaken = kWonderSteps + 1, kWonderWaiting = kWonderSteps + 2;
-		constexpr const char* kWonderName[4] = { "Soulcaller's Staff", "Spectral Javelin", "Catalyst Wand", "Dragon Slayer" };  // (Noah: the Summoner's, Destruction's and the Alchemist's remade; 2026-11-21 Destruction's the Spectral Javelin - "you can obtain the staff of Magnus in base Skyrim")
+		constexpr const char* kWonderName[4] = { "Bonelord's Greatblade", "Spectral Javelin", "Catalyst Wand", "Dragon Slayer" };  // (Noah: the Summoner's, Destruction's and the Alchemist's remade; 2026-11-21 Destruction's the Spectral Javelin - "you can obtain the staff of Magnus in base Skyrim")
 		std::array<std::uint8_t, 4>  g_wStep{};    // per class: 0 not open, 1..3 the step under way, 4 earned
 		std::array<std::uint16_t, 4> g_wKills{};
 		std::array<std::uint32_t, 4> g_wTowns{};   // cities where a step was done (bits)
@@ -943,11 +943,20 @@ namespace coa::Classes
 			auto* gf = Lookup(0x000808, "Fulcimentum - More Staves and Wands of Skyrim.esp");
 			// (Noah, Nov 28: "all the models for our weapons to be made from us") our own model - a Dragon Priest's staff, a soul gem in its
 			// claws (tools/classweapons.py); Fulcimentum's swings and sounds lent only while it is installed
+			// (Noah, Dec 13: the Necromancer's wonder is the Bonelord's Greatblade now, from his picture - approved, "greatsword swings")
+			// a two-handed greatsword with the Iron Greatsword's sounds; no enchantment, so the Soulcaller's beam never pours from it
+			(void)gf;
 			if (sc) {
-				auto* keep = sc->formEnchanting;
-				auto* gs = gf ? gf->As<RE::TESObjectWEAP>() : nullptr;
-				OurLook(sc, "CurseOfAlduin\\classweap\\soulcaller.nif", gen::kCwFirstSoul, gs, RE::WEAPON_TYPE::kStaff, false);
-				sc->formEnchanting = keep, sc->amountofEnchantment = 0;
+				OurLook(sc, "CurseOfAlduin\\classweap\\soulcaller.nif", gen::kCwFirstSoul, nullptr, RE::WEAPON_TYPE::kTwoHandSword, true);
+				sc->formEnchanting = nullptr, sc->amountofEnchantment = 0;
+				sc->weaponData.reach = 1.3f, sc->weaponData.speed = 0.8f;
+				for (const std::uint32_t k : { 0x01E716u, 0x06D930u, 0x06D932u, 0x01E711u }) if (auto* kw = RE::TESForm::LookupByID<RE::BGSKeyword>(k); kw && sc->HasKeyword(kw)) sc->RemoveKeyword(kw);
+				if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x06D931); k && !sc->HasKeyword(k)) sc->AddKeyword(k);   // WeapTypeGreatsword
+				if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x0001359D); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kTwoHandSword) {   // (the Iron Greatsword's sounds)
+					sc->attackSound = ref->attackSound, sc->attackSound2D = ref->attackSound2D, sc->attackFailSound = ref->attackFailSound;
+					sc->equipSound = ref->equipSound, sc->unequipSound = ref->unequipSound, sc->impactDataSet = ref->impactDataSet;
+				}
+				sc->fullName = "Bonelord's Greatblade";
 			}
 			auto* mg = Magnus();
 			auto* me = sc && sc->formEnchanting && !sc->formEnchanting->effects.empty() && sc->formEnchanting->effects[0] ? sc->formEnchanting->effects[0]->baseEffect : nullptr;
@@ -3610,6 +3619,23 @@ namespace coa::Classes
 			return changed;
 		}
 		(void)kWhip;
+		// (Noah, Dec 13: the Summoner becomes the Necromancer - its scythe from his picture, approved: "Two hands, battleaxe swings") one
+		// model at every tier (tools/outlineweapon.py gamenecro: classweap/staff.nif), swung as a battleaxe with the Iron Battleaxe's sounds
+		if (c == 0) {
+			(void)a_tier; (void)kQStaff;
+			const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\staff.nif", gen::kCwFirstStaff, nullptr, RE::WEAPON_TYPE::kTwoHandAxe, true);
+			if (auto* both = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F45)) a_w->SetEquipSlot(both);
+			a_w->weaponData.reach = 1.3f, a_w->weaponData.speed = 0.75f;
+			for (const std::uint32_t k : { 0x01E711u, 0x06D931u, 0x06D930u, 0x01E716u, 0x01E714u }) if (auto* kw = RE::TESForm::LookupByID<RE::BGSKeyword>(k); kw && a_w->HasKeyword(kw)) a_w->RemoveKeyword(kw);
+			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x06D932); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeBattleaxe
+			if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x00013980); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kTwoHandAxe) {   // (the Iron Battleaxe's sounds)
+				a_w->attackSound = ref->attackSound, a_w->attackSound2D = ref->attackSound2D, a_w->attackFailSound = ref->attackFailSound;
+				a_w->equipSound = ref->equipSound, a_w->unequipSound = ref->unequipSound, a_w->impactDataSet = ref->impactDataSet;
+			}
+			a_w->fullName = "Necromancer's Scythe";
+			if (changed) logger::info("classes: the {} takes the Necromancer's scythe", a_w->GetName());
+			return changed;
+		}
 		const Src* src = c == 0 ? &kQStaff : c == 3 ? &kRapier : nullptr;
 		if (!src) return false;
 		// (Noah, 2026-11-24: "One per tier") Base Steel, Tier I Ebony, Tier II Daedric, Tier III Dragonbone - and Ascended keeps it
@@ -4277,6 +4303,7 @@ namespace coa::Classes
 		// (Noah, Dec 5: the scythe "just looks like an enchanted weapon instead of a purple flaming scythe blade") no enchantment's glow on it:
 		// its blade burns in violet fire instead (src/Gun.cpp TickWeaponFlame, tools/bladefx.py scythe)
 		if (SwordClass(a_w) == 2) return nullptr;
+		if (SwordClass(a_w) == 0) return nullptr;   // (Dec 13: the Necromancer's scythe - its tier looks, the picture's shadow, come next; the quarterstaff's void-light off)
 		if (key < 0 || key == 3 || a_tier < 1) return nullptr;
 		return RE::TESDataHandler::GetSingleton()->LookupForm<RE::EnchantmentItem>(gen::kBladeViz[key][std::clamp(a_tier, 1, 3) - 1], gen::kPlugin);
 	}
@@ -4324,9 +4351,10 @@ namespace coa::Classes
 		inline const Card kCards[] = {
 			// (Noah, Nov 27 test of 3edd0b7: "All the weapons descriptions needs to be updated with the changes too") each class's own
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
-			{ "Void Staff", "The Summoner's own Ebony quarterstaff, burning with dark void-light. Its moves wake as it is upgraded.",
-				{ "Tier I - Void Strike: each strike flares with void-light that sears the dead and blinds them for a moment.", "Tier II - Pillar of the Void: your heavy attack calls a pillar of void-light down on the one ahead.",
-				  "Tier III - Void Orbit: three orbs of void-light circle you while the staff is drawn; one at a time they fly at the nearest of the dead and burst on it, each fading back in 5 s later." } },
+			// (Dec 13: the Necromancer's scythe, his picture's model - its moves are the next build; until then the card says so)
+			{ "Necromancer's Scythe", "The Necromancer's scythe of bone and shadow, swung in two hands. Its moves wake as it is upgraded.",
+				{ "Tier I - Death Mark: your light blows mark the dead; the marked take more damage. (Next build.)", "Tier II - Soul Rip: your heavy tears the soul from every marked one within 8 m; each heals you. (Next build.)",
+				  "Legendary - Soul-fed Blade: ten souls ripped ignite the scythe in shadow for 8 s; every hit marks and rips at once. (Next build.)" } },
 			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
 				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
@@ -4467,6 +4495,7 @@ namespace coa::Classes
 		const bool big = a_t >= 3;
 		const RE::NiPoint3 fwd = Flat(a_dir, p);
 		const RE::NiPoint3 from = OnGround(a_me + fwd * 380.0f, a_me.z);   // (seen in game: risen 120 units ahead, its funnel swallowed the camera - the whole screen white and orange)
+		if (a_cls == 0) return;   // (Noah, Dec 13: "Models in game now, moves after" - the Necromancer's scythe is in; its Death Mark / Soul Rip / Soul-fed blade come next, so the quarterstaff's old moves are off)
 		if (a_cls == 0) {
 			// (Noah, the Radiant Quarterstaff reworked: "Sun pillar strike") Auriel's sunbeam slams down where the blow lands, searing all
 			// round it - Tier II smaller, Tier III great (fxmap.ini sun_strike: Dawnguard's own)

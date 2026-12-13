@@ -326,11 +326,11 @@ _sc = []
 for name, hx in T['weap_staff']['subs']:
     b = bytes.fromhex(hx)
     if name == 'EDID': b = z('COA_SoulcallerStaff')
-    elif name == 'FULL': b = z("Soulcaller's Staff")
+    elif name == 'FULL': b = z("Bonelord's Greatblade")   # (Dec 13: the Necromancer's wonder, his picture's model; a greatsword in game - src/Classes.cpp)
     elif name in ('MODT', 'EAMT'): continue
     elif name == 'EITM': b = struct.pack('<I', fid('ENCH', 'soulcaller'))
-    elif name == 'DESC': b = z("The Summoner's wonder. Hold to cast its beam: each of the dead it kills gives a soul. Every 20 souls: a spectral sabre cat for 45 s (up to 3).")
-    elif name == 'DATA': b = struct.pack('<IfH', 0, 8.0, 10)
+    elif name == 'DESC': b = z("The Necromancer's wonder: a huge two-handed blade of fused bone.")
+    elif name == 'DATA': b = struct.pack('<IfH', 0, 18.0, 24)   # (a greatsword's weight and blow)
     _sc.append(sub(name, b))
     if name == 'MODL': _sc.append(sub('EAMT', struct.pack('<H', 0)))
 recs['WEAP'].append(record('WEAP', fid('WEAP', 'soulcaller'), _sc))
@@ -788,7 +788,7 @@ KV = 'kv\\crystalsword\\'
 # (Noah: "all of the swords needs real work and attention to detail for inventory view and descriptions") what each sword is
 # and what each of its tiers does - its description, and (TIER_TEXT) the tier's own line on the item card
 SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so they are short and to the point"; each tier's line added by src/Classes.cpp TickItemCard)
-    'radiant': "The Summoner's quarterstaff of dark void-light.",
+    'radiant': "The Necromancer's scythe of bone and shadow, swung in two hands.",   # (Dec 13: his picture's model)
     'carian': "The Battle-mage's wand, held in either hand. Hold attack to cast: a magic pebble, a fast crystal that strikes hard, every 0.5 s.",
     'alch': "The Alchemist's sickle, its green-glass edge dripping acid. Swung in either hand; the other stays free for a spell.",
     'ss_none': "The Spellsword's blade. It takes the element of the spell in your other hand.",
@@ -808,7 +808,7 @@ LGS = {'radiant': 'silver', 'carian': 'stahlrim', 'shadowflame': 'daedric', 'spe
 def lgs(k): return f'Light Greatswords\\{LGS[k]}\\LightGreatsword.nif'
 # (Noah: "hang them at the hip") the four class swords: our copies sheathed at the hip (src/ArmorForge.cpp BuildHipBlades)
 def hip(k): return f'CurseOfAlduin\\hipblades\\{LGS[k]}.nif'
-crystal_weapon('riftblade', 'COA_Riftblade', 'Void Staff', hip('radiant'), '1st_riftblade',
+crystal_weapon('riftblade', 'COA_Riftblade', "Necromancer's Scythe", hip('radiant'), '1st_riftblade',
     SWORD_DESC['radiant'],
     (900, 10.0, 10))
 crystal_weapon('carianblade', 'COA_CarianBlade', 'Carian Wand', hip('carian'), '1st_kvblue',
@@ -1826,7 +1826,7 @@ recs['ACTI'].append(record('ACTI', fid('ACTI', 'rel_portal'), [sub('EDID', z('CO
 # glow, and a fiery pillar holds the Hall's rewards: nameless activators (no prompt of Skyrim's - src/Echo.cpp aims and takes them)
 # (Noah, 2026-11-18: the old wonders' leftovers out) each class's wonder floats as itself: the Summoner's Soulcaller's Staff
 # (Fulcimentum's Glass Staff), the Alchemist's Flask Lock Pistol; their greyed likenesses made by tools/modelconv/ghostnif.cpp
-for key, model, r in (('hf_gravecaller', 'SSS\\GlassStaff.nif', 80), ('hf_frostbinder', 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', 80),
+for key, model, r in (('hf_gravecaller', 'CurseOfAlduin\\classweap\\soulcaller.nif', 80), ('hf_frostbinder', 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', 80),
                       ('hf_wolfcrown', 'CurseOfAlduin\\alchemist\\mutagen_staff.nif', 80), ('hf_barrowhorn', 'CurseOfAlduin\\slayer\\dragonslayer.nif', 60),
                       ('hf_bane', lgs('bane'), 90), ('hf_glow', 'CurseOfAlduin\\fx\\hall_glow.nif', 60),
                       ('hf_glowtall', 'CurseOfAlduin\\fx\\hall_glow_tall.nif', 120), ('hf_pillar', 'CurseOfAlduin\\reliquary\\pillar_runes.nif', 170)):

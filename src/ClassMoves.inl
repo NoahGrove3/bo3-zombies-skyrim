@@ -92,6 +92,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		}
 		return;
 	}
+	if (cls == 0) return;   // (Noah, Dec 13: "Models in game now, moves after" - the Necromancer's scythe is in; its Death Mark / Soul Rip / Soul-fed blade come next, so the quarterstaff's old moves are off)
 	if (cls == 0 && !a_power) {
 		// Radiant Strike: each strike flares with sunlight that sears the dead and blinds them for a moment
 		// (Noah, Nov 27: "I want the preview effects in this workshop to be exactly how it shows in game") the preview's own impact,
@@ -317,6 +318,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		});
 		return;
 	}
+	if (a_cls == 0) return;   // (Noah, Dec 13: "Models in game now, moves after" - the Necromancer's scythe is in; its Death Mark / Soul Rip / Soul-fed blade come next, so the quarterstaff's old moves are off)
 	if (a_cls == 0) {
 		// Pillar of Dawn: both heads driven down - a pillar of sunlight pours onto the one ahead (Noah, Nov 27: "the Summoner class is still
 		// using the old ... attacks" - the preview's own holy pillar, baked, in place of the old sunbeam)
@@ -592,7 +594,7 @@ void MovesTick(float a_dt)
 	auto* w = p ? p->GetEquippedObject(false) : nullptr;
 	const bool drawn = p && p->AsActorState()->IsWeaponDrawn();
 	const int cls = w ? SwordClass(w) : -1;
-	if (drawn && cls == 0 && MoveTier(w) >= kSpecialTier) {
+	if (false && drawn && cls == 0 && MoveTier(w) >= kSpecialTier) {   // (Dec 13: the Radiant Orbit off with the quarterstaff)
 		const float pw = MovePw(w);
 		Gun::Halo(3, "CurseOfAlduin\\fx\\lightorb_void.nif", 0.32f, 2.4f, [pw](RE::Actor* a) {
 			if (!a || a->IsDead()) return;

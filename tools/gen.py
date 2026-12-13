@@ -484,8 +484,8 @@ for _e, _c in _FLASKCOL.items():
 _OURS = 'CurseOfAlduin/weaponicons.swf'
 _SKY = 'skyui/icons_item_psychosteve.swf'
 _KINDS = [('javelin', 'Javelin', _OURS, 'javelin'), ('flaskweap_philosopher', 'Wand', _OURS, 'wand'), ('carianblade', 'Wand', _OURS, 'wand'),
-          ('tab_wanderstar', 'Wand', _OURS, 'wand'), ('alchknife', 'Sickle', _OURS, 'sickle'), ('riftblade', 'Staff', _SKY, 'weapon_staff'),
-          ('soulcaller', 'Staff', _SKY, 'weapon_staff'), ('madness', 'Rapier', _OURS, 'rapier'), ('tab_frostmourn', 'Rapier', _OURS, 'rapier'),
+          ('tab_wanderstar', 'Wand', _OURS, 'wand'), ('alchknife', 'Sickle', _OURS, 'sickle'), ('riftblade', 'Scythe', _OURS, 'scythe'),   # (Dec 13: the Necromancer's scythe; the greatblade SkyUI's own greatsword)
+          ('madness', 'Rapier', _OURS, 'rapier'), ('tab_frostmourn', 'Rapier', _OURS, 'rapier'),
           ('tab_stormtalons', 'Claws', _OURS, 'claws'), ('tab_talons', 'Claws', _OURS, 'claws'), ('tab_cinderclaws', 'Claws', _OURS, 'claws'),
           ('tab_wyrmspine', 'Pike', _OURS, 'pike'), ('tab_eclipse', 'Pike', _OURS, 'pike'), ('tab_riverstone', 'Halberd', _OURS, 'halberd'),
           ('tab_lanternwick', 'Quarterstaff', _OURS, 'quarterstaff'), ('tab_silverscythe', 'Scythe', _OURS, 'scythe'),

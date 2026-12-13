@@ -4,9 +4,9 @@
  "wonders": [
   {
    "id": "gravecaller",
-   "label": "Soulcaller's Staff",
+   "label": "Bonelord's Greatblade",
    "color": "9CFF6A",
-   "text": "The Soulcaller's Staff. Hold to cast its beam: each of the dead it kills gives a soul. At twenty souls a spectral sabre cat leaps out at your side for 45 seconds - three at most, and the next waits for a place.",
+   "text": "The Bonelord's Greatblade, the Necromancer's wonder: a huge two-handed blade of fused bone. Its bone spikes and the Bonelord it raises come in the next build.",
    "cls": "Summoner"
   },
   {
