@@ -602,6 +602,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   greatblade_eleven.png - a greatsword of fused bone: a ribcage lattice down the blade with a row of violet runes on its spine, small
   bone spikes along its back, a horned skull at the guard with violet eyes, two curved rib-horns as the crossguard bound with cord,
   a leather grip bound with knuckle bones, a vertebra pommel with a spike; black smoke and bone shards off the blade.
+- **The two Necromancer models approved (Dec 13, ~02:15):** built from his pictures with tools/outlineweapon.py `necroscythe` and
+  `bonegreatblade` (the outline his picture's own - references/<weapon>/outline.png, the grey surround and drawn smoke cut away with a
+  matte, tools/refcut.py and rembg - the textures his picture at full 4x, front and mirrored back, the grip lathe-turned). The greatblade
+  **Approve, put in game**; the scythe "Make the blade tip shorter" and the straps **Hang down the shaft** (laid along the turned shaft,
+  front and back), then **Approve, put in game**.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
