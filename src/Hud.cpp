@@ -3100,9 +3100,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					// centered and if there are multiple it stacks next to the other ones shown. Don't make them too large either") a small
 					// coin for each debuff on it, in its element's colour, side by side, centred over the bar (and over its name)
 					if (b.debuffs) {
-						static constexpr ImU32 kPip[7][2] = {   // (lit middle, deep rim) fire, frost, shock, poison, weakened, drained, acid
+						static constexpr ImU32 kPip[7][2] = {   // (lit middle, deep rim) fire, frost, shock (lightning yellow - filmed: a violet one read as the weakened), poison, weakened, drained, acid
 							{ IM_COL32(255, 168, 70, 255), IM_COL32(170, 52, 10, 255) },  { IM_COL32(200, 236, 255, 255), IM_COL32(60, 130, 200, 255) },
-							{ IM_COL32(196, 186, 255, 255), IM_COL32(86, 70, 220, 255) }, { IM_COL32(120, 210, 110, 255), IM_COL32(30, 100, 40, 255) },
+							{ IM_COL32(255, 246, 170, 255), IM_COL32(190, 150, 20, 255) }, { IM_COL32(120, 210, 110, 255), IM_COL32(30, 100, 40, 255) },
 							{ IM_COL32(206, 140, 255, 255), IM_COL32(96, 30, 150, 255) }, { IM_COL32(255, 110, 120, 255), IM_COL32(130, 10, 24, 255) },
 							{ IM_COL32(220, 255, 90, 255), IM_COL32(100, 150, 10, 255) } };
 						int n = 0;

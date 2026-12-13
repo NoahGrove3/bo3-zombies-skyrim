@@ -106,8 +106,9 @@
 			if (d < nearest) nearest = d, next = f;
 		}
 		if (!next) return;
-		if (auto* lb = RE::TESForm::LookupByID<RE::SpellItem>(0x0002DD29))
-			if (auto* c = a_f->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) c->CastSpellImmediate(lb, false, next, 0.25f, false, 0.0f, RE::PlayerCharacter::GetSingleton());
+		// (filmed Dec 12: Skyrim's Lightning Bolt cast by a zombie flies where it faces - at you and the ground in front - never at its
+		// neighbour) the bolt drawn from the one to the other
+		Gun::LightningArc(Gun::FoeCentre(a_f), Gun::FoeCentre(next), 0.0f);
 		AlchHurt(next, 0.15f * FlaskShare(a_t));
 	}
 	void TickGauntletBeam(float a_delta)

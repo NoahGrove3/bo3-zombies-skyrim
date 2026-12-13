@@ -204,11 +204,10 @@ void ChainBolt(int a_t, float a_mult, float a_reach)
 	// Skyrim's own Lightning Bolt from your hand into the first of the dead along your aim, arcing on to 2 more (4 at Legendary)
 	const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(2600.0f);
 	RE::Actor* first = DestFirst(from, dir, 2600.0f);
-	auto* lb = RE::TESForm::LookupByID<RE::SpellItem>(0x0002DD29);
-	auto* pc = RE::PlayerCharacter::GetSingleton();
-	auto bolt = [lb, pc](RE::Actor* a_from, RE::Actor* a_to) {
-		if (!lb || !a_from) return;
-		if (auto* c = a_from->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) c->CastSpellImmediate(lb, false, a_to, 0.2f, false, 0.0f, pc);
+	// (filmed Dec 12: Skyrim's Lightning Bolt cast by a zombie flies where that zombie faces, not at the next) each jump drawn from one
+	// to the other
+	auto bolt = [](RE::Actor* a_from, RE::Actor* a_to) {
+		if (a_from && a_to) Gun::LightningArc(Gun::FoeCentre(a_from), Gun::FoeCentre(a_to), 0.0f);
 	};
 	// (Dec 11, filmed: Skyrim's own bolt cast from your body went straight up when nothing stood in the line) the first bolt drawn
 	// from the casting hand to the one it strikes - or to where you aim when none does
