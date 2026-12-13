@@ -123,7 +123,7 @@
 		if (!ok) g_gb.held = false;
 		if (!g_gb.held) GbStop();
 		else if (g_gb.phase == 0) g_gb.phase = 1, g_gb.t = 0, g_gb.back = 0;
-		if (g_gb.phase == 1 && (g_gb.t += a_delta) >= kCatLift) g_gb.phase = 2, g_gb.next = 0, g_gb.arc = 0, g_gb.len = 0;
+		if (g_gb.phase == 1 && (g_gb.t += a_delta) >= kCatLift && WandCastReady(g_gb.t)) g_gb.phase = 2, g_gb.next = 0, g_gb.arc = 0, g_gb.len = 0;
 		if (g_gb.phase == 2) {
 			auto* av = p->AsActorValueOwner();
 			RE::NiPoint3 from, to;

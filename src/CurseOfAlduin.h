@@ -505,6 +505,8 @@ namespace coa
 		void               DevFlaskRot(bool a_left, float a_x, float a_y, float a_z, float a_grip = -999.0f);   // (Dec 5) a held flask's turn in first person
 		void               DevScytheSlide(float a_units);   // (Dec 5) how far the Shadowflame Scythe sits up through the hands
 		void               WandButton(bool a_down);   // the attack pressed / let go with the Carian Wand drawn
+		void               WandSpellFire(bool a_fired);  // (Dec 12) the wand cast's own spell-fire moment came (true) / a cast began or stopped (false)
+		bool               WandCastReady(float a_heldFor);  // a held wand may loose its shot: the cast's arm has come to its end
 		void               WandKick(int a_slot);      // a wand's cast: its tip flares, the hand kicks (0 the class wand, 1 the Wandering Star)
 		RE::NiPoint3       WandTipAt(float a_tipY, bool a_left = false);   // a wand's tip (along its model's +Y) in the body you're seen in
 		void               WandOrb(int a_slot, float a_tipY, bool a_inHand, bool a_held, float a_delta, bool a_left = false);   // its tip's blue orb, every frame

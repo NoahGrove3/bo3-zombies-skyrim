@@ -2824,6 +2824,13 @@ namespace coa::Classes
 		w->formEnchanting = en, w->amountofEnchantment = 100;
 	}
 	void WandButton(bool a_down) { g_wandButton = a_down; }
+	// (Noah, Dec 12, 22:09: "For all wands can you make sure the projectil or beam casted from them doesn't shoot until right at the end of
+	// the wand casting animation?") the aimed cast sends "MRh_SpellFire_Event" (the left hand's MLh_) as its arm comes out to the end of
+	// the move - 0.31 s after BeginCastRight, filmed - and only then does a wand loose its first shot; if the event never comes (no cast
+	// played), 0.6 s held stands in for it
+	namespace { std::atomic<bool> g_wandFired{ false }; }
+	void WandSpellFire(bool a_fired) { g_wandFired = a_fired; }
+	bool WandCastReady(float a_heldFor) { return g_wandFired.load() || a_heldFor >= 0.6f; }
 	bool WandInHand(bool a_left)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -2954,8 +2961,9 @@ namespace coa::Classes
 			// (Dec 2, his ask: "revert the wand back to the original casting when holding it fires a spell every half a second")
 			// held, a bolt leaves its tip at once and every 0.5 s after, at every tier (the Arcane Ray it channelled from Tier II
 			// is retired; which spell each tier fires is his pick on the Weapons tab - until then, the glintstone bolt)
-			if (WandRays(w) && inHand) RayTick(p, w, a_delta);   // (Dec 12: the Legendary Arcane ray pours while held)
-			else if (g_wandNext <= 0.0f && inHand) {
+			const bool ready = WandCastReady(heldFor);   // (Dec 12, 22:09: nothing leaves the wand before its cast's arm is out)
+			if (WandRays(w) && inHand) RayTick(p, ready ? w : nullptr, a_delta);   // (Dec 12: the Legendary Arcane ray pours while held)
+			else if (ready && g_wandNext <= 0.0f && inHand) {
 				g_wandNext = WandEvery(w);   // (Dec 12: the Storm of pebbles four a second, the others twice)
 				WandSpell(p, w);   // (his picks, Dec 3 and Dec 12: each tier's own spell - src/ClassMoves.inl)
 			}

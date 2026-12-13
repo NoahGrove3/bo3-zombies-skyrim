@@ -564,19 +564,23 @@ void TallyCompass(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 		if (age > 1.3f) continue;
 		// (Noah, Nov 29: "make them pop up above the head of the night enemy killed in the same blue theme for the cursed essence")
 		// over the head of the one killed: a pop in (a little large, settling), a slow rise, a fade; the soul icon beside it as the HUD's
+		// (Noah, Dec 12, 22:09: "Make it the cursed essence logo but smaller and the +(cursed essence amount earned)") the emblem is his
+		// Dec 11 video now - an 11x10 sheet, 109 frames - and the pop still read it as the old 8x6 one (a wrong slice of the sheet): the
+		// whole emblem, smaller than the HUD's, before the +amount
 		const float a = std::clamp(1.0f - (age - 0.95f) / 0.35f, 0.0f, 1.0f) * std::clamp(age / 0.08f, 0.0f, 1.0f);
 		const float pop = 1.0f + 0.35f * std::max(0.0f, 1.0f - age / 0.18f);
 		const ImVec2 p{ m[0] * size.x, m[1] * size.y - age * 1.4f * u };
 		const std::string t = "+" + std::to_string(static_cast<int>(m[3]));
 		const float fs = 1.05f * u * pop, tw = TMeasure(HFB(), fs, t).x;
+		const float r = g_essence ? 0.55f * u * pop : 0.0f, gap = g_essence ? 0.12f * u : 0.0f;   // (about the number's height)
+		const float x0 = p.x - (2 * r + gap + tw) * 0.5f;   // (the emblem and its +amount centred together over the head)
 		if (auto* tex = g_essence) {
-			const float r = 0.42f * u * pop;
-			const ImVec2 ic{ p.x - tw * 0.5f - r - 0.15f * u, p.y + fs * 0.52f };
-			const int fr = static_cast<int>(ImGui::GetTime() * 24.0) % 48;
-			const float uu = (fr % 8) / 8.0f, vv = (fr / 8) / 6.0f;
-			dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { ic.x - r, ic.y - r }, { ic.x + r, ic.y + r }, { uu, vv }, { uu + 0.125f, vv + 1.0f / 6.0f }, Fade(IM_COL32(255, 255, 255, 255), a));
+			const ImVec2 ic{ x0 + r, p.y + fs * 0.52f };
+			const int fr = static_cast<int>(ImGui::GetTime() * 24.0) % 109;
+			const float uu = (fr % 11) / 11.0f, vv = (fr / 11) / 10.0f;
+			dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { ic.x - r, ic.y - r }, { ic.x + r, ic.y + r }, { uu, vv }, { uu + 1.0f / 11.0f, vv + 1.0f / 10.0f }, Fade(IM_COL32(255, 255, 255, 255), a));
 		}
-		TTextC(dl, HFB(), fs, p.x, p.y, Fade(IM_COL32(200, 225, 255, 255), a), t, 0.0f, IM_COL32(90, 150, 255, 255), 0.25f * u);
+		TTextC(dl, HFB(), fs, x0 + 2 * r + gap + tw * 0.5f, p.y, Fade(IM_COL32(200, 225, 255, 255), a), t, 0.0f, IM_COL32(90, 150, 255, 255), 0.25f * u);
 	}
 }
 

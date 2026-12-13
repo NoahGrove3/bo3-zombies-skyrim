@@ -1963,7 +1963,7 @@ namespace coa::Tablet
 			const bool held = g_starButton && inHand;
 			heldFor = held ? heldFor + a_delta : 0.0f;
 			Classes::WandOrb(1, kStarTipY, inHand, held, a_delta, left);   // (Noah: "The tip of this wand also needs to have the animated blue glowing tip")
-			if (!held || heldFor < 0.3f || next > 0.0f) return;
+			if (!held || !Classes::WandCastReady(heldFor) || next > 0.0f) return;   // (Dec 12, 22:09: at the end of the cast's arm)
 			next = 0.5f;
 			const int si = StarIndex();
 			const float S = Share() * 0.7f;
