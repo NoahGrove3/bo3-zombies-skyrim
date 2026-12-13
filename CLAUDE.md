@@ -72,6 +72,10 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
 - When an effect has no match in a mod or in vanilla Skyrim, ask first.
 - Ask about every new change before it's built.
 
+- **Usage (Dec 13, 12:38):** "I don't have Claude max anymore I have pro so you need to adjust with the usage change" - work lean:
+  fewer builds (gather fixes into one), fewer installs and game restarts, fewer pictures looked at (one contact sheet, not many
+  tries), and stop at a clean point with a short status rather than running long.
+
 ## 4. The workshop (one permanent artifact)
 
 https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
