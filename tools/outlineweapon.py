@@ -79,6 +79,7 @@ W = {
     'necroscythe': dict(length=125.0, foot=-52.0, tex_full=True, skulls=[], body=1.6, blade=0.9, metal=None, glass=None, black=True, rot=-1,
                     src='build/necroscythe/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/necroscythe/outline.png',
                     relief=0.30, smooth=1.2, sdf_blur=1.5, geo_relief=0.0, grip=(402, 0, 1122), grip_x=(513, 592), keep_frac=0.002, mask_erode=1,
+                    straps=[(522, 550, 207, 272), (1044, 1090, 207, 320)], straps_src='build/necroscythe/up4.png', straps_alpha='references/necroscythe/matte.png',
                     bladepoly=[(719 - y, x) for x, y in [(95, 190), (70, 240), (50, 300), (40, 360), (40, 420), (48, 480), (62, 540),
                                (85, 600), (110, 650), (138, 690), (142, 690), (125, 650), (108, 600), (98, 550), (95, 500), (98, 450),
                                (105, 400), (118, 350), (138, 300), (165, 258), (200, 225), (240, 208), (270, 210)]]),
@@ -479,6 +480,28 @@ def build(key, picture, out):
             srcF_ = np.ascontiguousarray(np.rot90(cv2.imread(str(ROOT / w['src']))[..., ::-1], w.get('rot', 0))).astype(np.float32)
             gtex = cv2.remap(srcF_, (mx + 0.5) * f_ - 0.5, (my + 0.5) * f_ - 0.5, cv2.INTER_CUBIC)
         else: gtex = cv2.remap(np.clip(big, 0, 255).astype(np.float32), mx, my, cv2.INTER_LINEAR)
+        if w.get('straps'):   # (Noah, Dec 13: the picture's leather straps "Hang down the shaft": each laid flat against the turned shaft,
+            # hanging from where it is tied, on the front and (mirrored) on the back - cut from the full picture with its outline)
+            pic4 = cv2.imread(str(ROOT / w['straps_src']))[..., ::-1].astype(np.float32)
+            rb4 = cv2.imread(str(ROOT / w['straps_alpha']), 0).astype(np.float32) / 255.0
+            rb4 = cv2.resize(rb4, (pic4.shape[1], pic4.shape[0]), interpolation=cv2.INTER_LINEAR)
+            sc_ = w['src_scale']
+            for (sx0, sx1, sy0, sy1) in w['straps']:
+                xc_ = (sx0 + sx1) / 2.0
+                for th0 in (np.pi / 2 + 0.45, 3 * np.pi / 2 - 0.45):
+                    # gtex row i <-> worked row wyi[i] (= picture x * sc); column j <-> angle th[j] round the shaft
+                    py = (wyi / sc_ - xc_) + sy0                               # (down the shaft = down the strap)
+                    rows_ = np.nonzero((py >= sy0) & (py <= sy1))[0]
+                    if not len(rows_): continue
+                    dth = (th[None, :] - th0 + np.pi) % (2 * np.pi) - np.pi
+                    px = xc_ + dth * (ri[rows_][:, None] / sc_)                # (arc length on the shaft = the strap's width)
+                    pyy = np.repeat(py[rows_][:, None], TWg, 1)
+                    mxs, mys = (px * 4.0).astype(np.float32), (pyy * 4.0).astype(np.float32)
+                    colr = cv2.remap(pic4, mxs, mys, cv2.INTER_CUBIC)
+                    al = cv2.remap(rb4, mxs, mys, cv2.INTER_LINEAR)
+                    al = al * ((px >= sx0) & (px <= sx1))
+                    al = np.clip((al - 0.35) / 0.3, 0, 1)[..., None]
+                    gtex[rows_] = gtex[rows_] * (1 - al) + colr * al
         gtex = np.clip(gtex, 0, 255).astype(np.uint8)
         gpath = OUT / f'{key}_grip_d.png'; cv2.imwrite(str(gpath), gtex[..., ::-1])
         lg = cv2.GaussianBlur(gtex.max(2).astype(np.float32), (0, 0), 1.4)
