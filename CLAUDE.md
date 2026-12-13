@@ -590,8 +590,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   seen In the image. Let's also remake the wonder for this class that fits better." (references/necroscythe/necro_eleven.png, his own
   ElevenLabs art: a skull-headed scythe - cracked skull with violet eyes, a vertebra spine down the blade's back, violet runes on the
   blade, a bone-and-leather bound shaft, a small skull and spike at the pommel; black smoke and bone shards trailing off the blade.) The
-  model 99% identical to it; its effect the picture's shadow (black smoke, violet runes, bone shards); the wonder (the Soulcaller's
-  Staff) to be remade - asked.
+  model 99% identical to it; its effect the picture's shadow (black smoke, violet runes, bone shards). His picks: the tiers **Picture =
+  Legendary** (Base the runes dark and the eyes faintly lit; Tier I the runes glow violet; Tier II + black smoke off the blade;
+  Legendary + bone shards drifting, as pictured); the new wonder **Bonelord's Greatblade** (in the Soulcaller's Staff's place: a huge
+  two-handed blade of fused bone - its swings throw bone spikes up from the ground ahead; every 20 kills a Bonelord rises to fight
+  beside you for 20 s), its model from **Your ElevenLabs picture** (my prompt, his picture).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
