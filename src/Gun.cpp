@@ -876,7 +876,7 @@ namespace coa
 		void WatchTint(RE::TESObjectREFR* a_ref, const FxPart& a_part, bool a_play = false)
 		{
 			a_play = a_play && a_part.play;
-			const bool tuned = std::abs(a_part.bright - 1.0f) > 0.001f || std::abs(a_part.light - 1.0f) > 0.001f;
+			const bool tuned = std::abs(a_part.bright - 1.0f) > 0.001f || std::abs(a_part.light - 1.0f) > 0.001f || a_part.nomesh || a_part.noparticles || !a_part.hide.empty();
 			if (a_ref && (!a_part.pal.empty() || a_part.col.x >= 0 || a_play || tuned) && g_tintWatch.size() < 96) g_tintWatch.push_back({ a_ref->GetHandle(), a_part, a_play });
 		}
 		void TickTints(float a_delta)
@@ -887,6 +887,14 @@ namespace coa
 				auto* o = r ? r->Get3D() : nullptr;
 				if (!o) continue;
 				TintTree(o, w.part);
+				// (Dec 12: a burst's own parts left out, as a placed piece's are - seen in game: Skyrim's shock impact carried a flash
+				// card that read as a glowing ball; `nomesh` keeps only its sparks)
+				for (auto& nm : w.part.hide) if (auto* x = o->GetObjectByName(nm)) x->GetFlags().set(RE::NiAVObject::Flag::kHidden);
+				if (w.part.nomesh || w.part.noparticles) RE::BSVisit::TraverseScenegraphObjects(o, [&w](RE::NiAVObject* x) {
+					const bool ps = netimmerse_cast<RE::NiParticleSystem*>(x) != nullptr;
+					if ((w.part.nomesh && x->AsGeometry() && !ps) || (w.part.noparticles && ps)) x->GetFlags().set(RE::NiAVObject::Flag::kHidden);
+					return RE::BSVisit::BSVisitControl::kContinue;
+				});
 				if (w.play) PlayOwn(r.get(), o);
 				w.age = 99.0f;
 			}
