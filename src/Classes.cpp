@@ -33,6 +33,7 @@ namespace coa::Classes
 		void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power);
 		void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src);
 		void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w);
+		void GreatbladeSwing(bool a_power);   // (Dec 13: the Bonelord's Greatblade's bone spikes, ClassMoves.inl)
 		void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		void WandSpell(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		float WandEvery(RE::TESObjectWEAP* a_w);
@@ -4587,6 +4588,14 @@ namespace coa::Classes
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		auto* w = p ? p->GetEquippedObject(false) : nullptr;
 		if (p && SwordClass(w) < 0 && SwordClass(p->GetEquippedObject(true)) == 2) w = p->GetEquippedObject(true);   // (the sickle in the left hand)
+		if (p && w && w == Soulcaller() && p->AsActorState()->IsWeaponDrawn()) {   // (Dec 13: the Necromancer's wonder, the Bonelord's Greatblade)
+			static auto lastG = std::chrono::steady_clock::now() - std::chrono::seconds(5);
+			const auto nowG = std::chrono::steady_clock::now();
+			if (nowG - lastG < std::chrono::milliseconds(200)) return;
+			lastG = nowG;
+			GreatbladeSwing(a_power);
+			return;
+		}
 		const int cls = SwordClass(w);
 		if (!p || cls < 0 || !p->AsActorState()->IsWeaponDrawn()) return;
 		static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(5);  // (one swing heard from both bodies)

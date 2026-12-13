@@ -3671,7 +3671,7 @@ namespace coa
 		// (Dec 4, the play-test: the moves' 3D effects never showed - "most of them are invisible" - a model of ours made only of effect
 		// shapes, placed as a reference, the game never drew; hung on the cell's own scene it draws) our own models hang on the scene
 		// (own), each with its own copy of its materials so two of them fade apart; Skyrim's and the effects map's stand-ins stay placed
-		struct GrowFx { WorldFx fx; Spellcraft::Fx own; RE::NiPoint3 at; float yaw, s0, s1, grow, life, fadeFrom, t = 0; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; bool turned = false; RE::NiMatrix3 mat; float light0 = 1.0f; };
+		struct GrowFx { WorldFx fx; Spellcraft::Fx own; RE::NiPoint3 at; float yaw, s0, s1, grow, life, fadeFrom, t = 0; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; bool turned = false; RE::NiMatrix3 mat; float light0 = 1.0f; float rise = 0.0f, depth = 0.0f; };
 		RE::NiNode* SceneFor(const RE::NiPoint3&)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -3749,6 +3749,17 @@ namespace coa
 			for (auto& s : g_sweeps) if (s.t > s.secs + kShrink) s.fx.Detach();
 			std::erase_if(g_sweeps, [](const LiveSweep& s) { return s.t > s.secs + kShrink; });
 		}
+		// (Dec 13, the Bonelord's Greatblade's bone spikes) a model stood on the ground at a full turn, driven up out of it over a_rise,
+		// held, and drawn back down into it at the end of its life (a_depth: how far below the ground it starts and ends)
+		void GrowSink(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_rise, float a_life, float a_depth)
+		{
+			const auto n = g_grows.size();
+			GrowEx(a_model, a_at, 0.0f, a_scale, a_scale, 0.01f, a_life, a_life, true);
+			if (g_grows.size() == n + 1) {
+				auto& r = g_grows.back();
+				r.turned = true, r.mat = a_turn, r.rise = a_rise, r.depth = a_depth;
+			}
+		}
 		void GrowTurned(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_life, float a_light)
 		{
 			const auto n = g_grows.size();
@@ -3824,13 +3835,20 @@ namespace coa
 						}
 					return RE::BSVisit::BSVisitControl::kContinue;
 				}); };
+				// (GrowSink: driven up out of the ground over `rise`, held, drawn back down over its last 0.3 s)
+				RE::NiPoint3 at = r.at;
+				if (r.depth > 0.0f) {
+					const float up = std::min(1.0f, r.t / std::max(0.01f, r.rise)), eu = 1.0f - (1.0f - up) * (1.0f - up) * (1.0f - up);
+					const float down = std::clamp((r.t - (r.life - 0.3f)) / 0.3f, 0.0f, 1.0f);
+					at.z -= r.depth * std::max(1.0f - eu, down * down);
+				}
 				if (r.own.obj) {
 					if (!r.own.obj->parent) { r.t = r.life + 1.0f; continue; }   // (its cell let go of it)
-					r.own.Place(r.at, turn, r.s0 + (r.s1 - r.s0) * e);
+					r.own.Place(at, turn, r.s0 + (r.s1 - r.s0) * e);
 					fade(r.own.obj.get());
 					continue;
 				}
-				r.fx.Place(r.at, turn, r.s0 + (r.s1 - r.s0) * e);
+				r.fx.Place(at, turn, r.s0 + (r.s1 - r.s0) * e);
 				r.fx.Each(fade);
 			}
 			for (auto& r : g_grows) if (r.t > r.life) r.fx.Detach(), r.own.Detach();

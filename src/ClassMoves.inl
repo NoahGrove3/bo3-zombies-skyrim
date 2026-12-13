@@ -96,6 +96,53 @@ void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 	}
 }
 
+// ---- the Bonelord's Greatblade (Noah, Dec 13 - the Necromancer's wonder; his pick "Every swing": its swings throw bone spikes up from
+// the ground ahead, small on the lights, a bigger line on the heavies) spikes of the blade's own bone (tools/bonespike.py) driven up out
+// of the ground as the blade comes down, held a moment and drawn back in; each that comes up under one of the dead hurts it and
+// throws it up off its feet. (Small calls, listed in the workshop: a light 3 spikes 1.6 m ahead, a quarter of a zombie's health to
+// each within 1.2 m of them; a heavy a line of 6 clusters from 1.2 m to 6 m, half a zombie's health to each within 1.4 m of a cluster.)
+constexpr float kSpikeLightAt = 110.0f, kSpikeLightR = 85.0f, kSpikeLightShare = 0.25f;
+constexpr float kSpikeLineFrom = 85.0f, kSpikeLineTo = 420.0f, kSpikeLineR = 100.0f, kSpikeHeavyShare = 0.5f;
+void SpikeCluster(const RE::NiPoint3& a_at, int a_n, float a_scale, float a_spread, std::uint32_t a_seed)
+{
+	std::uint32_t z = a_seed * 2654435761u + 17u;
+	auto rnd = [&z] { z ^= z << 13; z ^= z >> 17; z ^= z << 5; return (z & 0xFFFF) / 65535.0f; };
+	for (int i = 0; i < a_n; ++i) {
+		const float a = rnd() * 6.2832f, d = a_spread * std::sqrt(rnd());
+		const RE::NiPoint3 at = a_at + RE::NiPoint3{ std::cos(a) * d, std::sin(a) * d, 0.0f };
+		RE::NiMatrix3 turn;   // (leaning out from the cluster's middle, a little, each its own way round)
+		turn.SetEulerAnglesXYZ((rnd() - 0.5f) * 0.55f, (rnd() - 0.5f) * 0.55f, rnd() * 6.2832f);
+		Gun::GrowSink("CurseOfAlduin\\fx\\bonespike.nif", at, turn, a_scale * (0.75f + 0.45f * rnd()), 0.12f, 0.75f + 0.15f * rnd(), 75.0f * a_scale);
+	}
+}
+void GreatbladeSwing(bool a_power)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return;
+	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
+	static std::uint32_t seed = 1;
+	if (!a_power) {
+		Tasks::Later(0.22f, [me, fwd, s = ++seed] {
+			const RE::NiPoint3 at = me + fwd * kSpikeLightAt;
+			SpikeCluster(at, 3, 0.75f, 30.0f, s);
+			Gun::BlastSound("giantslam", at, 0.35f);
+			for (auto* f : NearFoes(at, kSpikeLightR, 8)) if (f && !f->IsDead()) { Gun::HurtOne(f, kSpikeLightShare); Gun::Knock(f, 0.35f); }
+		});
+		logger::info("greatblade: a light swing's bone spikes");
+		return;
+	}
+	for (int k = 0; k < 6; ++k) {
+		const float dist = kSpikeLineFrom + (kSpikeLineTo - kSpikeLineFrom) * k / 5.0f;
+		Tasks::Later(0.36f + 0.05f * k, [me, fwd, dist, k, s = ++seed] {
+			const RE::NiPoint3 at = me + fwd * dist;
+			SpikeCluster(at, 3 + (k > 1), 1.0f + 0.06f * k, 34.0f, s);
+			if (k % 2 == 0) Gun::BlastSound("giantslam", at, 0.6f);
+			for (auto* f : NearFoes(at, kSpikeLineR, 8)) if (f && !f->IsDead()) { Gun::HurtOne(f, kSpikeHeavyShare); Gun::Knock(f, 0.6f); }
+		});
+	}
+	logger::info("greatblade: a heavy swing's line of bone spikes");
+}
+
 // ---- the Spellsword's element: the spell in its other hand (0 fire 1 frost 2 shock 3 sun 4 arcane/blood), its burst and its pillar
 int SsEl()
 {
