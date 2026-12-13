@@ -3694,6 +3694,7 @@ namespace coa
 			return Spellcraft::WorldRoot();
 		}
 		std::vector<GrowFx> g_grows;
+		bool g_growWorld = false;   // (Dec 13: a lit model - the bone spikes - drew nothing hung our own way; the world-effect way draws it)
 		void Grow(const std::string& a_model, const RE::NiPoint3& a_at, float a_yaw, float a_s0, float a_s1, float a_grow, float a_life, float a_fadeFrom)
 		{
 			GrowEx(a_model, a_at, a_yaw, a_s0, a_s1, a_grow, a_life, a_fadeFrom, true);
@@ -3702,7 +3703,7 @@ namespace coa
 		{
 			if (g_grows.size() > 160) return;   // (each ability's own effect is a few of these at once)
 			const auto parts = FxParts(a_model);
-			const bool ours = parts.size() == 1 && !parts.front().none && parts.front().blast < 0 && FxKey(parts.front().model) == FxKey(a_model);
+			const bool ours = !g_growWorld && parts.size() == 1 && !parts.front().none && parts.front().blast < 0 && FxKey(parts.front().model) == FxKey(a_model);
 			GrowFx r{ ours ? WorldFx{} : WorldFx(a_model), {}, a_at, a_yaw, a_s0, a_s1, std::max(0.01f, a_grow), std::max(0.1f, a_life), std::clamp(a_fadeFrom, 0.0f, a_life) };
 			if (float land = 0; a_ground && RE::TES::GetSingleton()->GetLandHeight(r.at, land) && std::abs(land - r.at.z) < 200.0f) r.at.z = land + 2.0f;
 			if (ours) {
@@ -3768,7 +3769,9 @@ namespace coa
 		void GrowSink(const std::string& a_model, const RE::NiPoint3& a_at, const RE::NiMatrix3& a_turn, float a_scale, float a_rise, float a_life, float a_depth)
 		{
 			const auto n = g_grows.size();
+			g_growWorld = true;
 			GrowEx(a_model, a_at, 0.0f, a_scale, a_scale, 0.01f, a_life, a_life, true);
+			g_growWorld = false;
 			if (g_grows.size() == n + 1) {
 				auto& r = g_grows.back();
 				r.turned = true, r.mat = a_turn, r.rise = a_rise, r.depth = a_depth;

@@ -878,27 +878,17 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         for i in range(len(c_)):
             if seg[i] - last < 4.0: continue
             last = seg[i]
-            hs = rng.uniform(2.8, 4.2); at = c_[i] + nr[i] * rng.uniform(0.6, 1.6)
+            hs = rng.uniform(2.2, 3.4); at = c_[i] + nr[i] * rng.uniform(0.6, 1.6)
             A = kit(np.array([[at[0], at[1] + hs * 0.5, rng.uniform(-0.8, 0.8)]]))[0]
             # (Dec 13 in game, twice: Skyrim's necromancy smoke sheet holds a faint curl a quarter of each cell - near nothing at this
             # size) Skyrim's own inky smoke (Effects\smokeinky01.dds: four swirls of fine dark strands), each card one swirl, near
             # black with the robe's violet in it; the game turns, swells and fades each one as it rises (src/Gun.cpp NecroLook)
             q = n % 4; u0, v0 = 0.5 * (q % 2), 0.5 * (q // 2)
-            # (Dec 13, the smoke never seen in game: a test - one in three as each of three ways, to learn from one picture which draws)
-            #  A: added light on a camera-facing card (does the card stand where it should, facing you?)
-            #  B: Skyrim's inky smoke, white, alpha-blended on a facing card (does the alpha blend draw at all?)
-            #  C: the inky smoke, near black, on three crossed cards and no billboard (is it the billboard?)
-            way = 'ABC'[n % 3]
+            # (Dec 13 in game: on camera-facing billboard cards the wisps never drew on the weapon; a test of three ways showed crossed
+            # cards drawing) each wisp three crossed cards of Skyrim's inky smoke, near black with the robe's violet in it
             quad = ((-hs, hs, u0, v0), (hs, hs, u0 + 0.5, v0), (hs, -hs, u0 + 0.5, v0 + 0.5), (-hs, -hs, u0, v0 + 0.5))
-            if way in 'AB':
-                col, bl = ('1,1,1', 'add') if way == 'A' else ('1,1,1', 'alpha')
-                fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\smokeinky01.dds '
-                            f'color={col},1 scale=1.0 blend={bl} billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f}')
-                for Xv, Yv, uu, vv in quad:
-                    fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 0.9')
-                fx.L.extend(['t 0 1 2', 't 0 2 3'])
-            else:
-                fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\smokeinky01.dds color=0.2,0.14,0.28,1 scale=1.0 blend=alpha')
+            if True:
+                fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\smokeinky01.dds color=0.07,0.045,0.09,1 scale=1.0 blend=alpha')
                 k = 0
                 for ang in (0.0, 1.047, 2.094):
                     ca, sa = np.cos(ang), np.sin(ang)
