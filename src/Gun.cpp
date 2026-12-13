@@ -2568,8 +2568,7 @@ namespace coa
 					// (Dec 12: what a bolt's ray meets is logged - first-person pebbles "broke on the world" 1-2 m out: that was the body of
 					// a zombie that had walked up to you, its own capsule, so a hit all the same)
 					const float wf = Spellcraft::WorldHit(from, to + l.s.dir * 25.0f);
-					if (false) {
-					} else if (wf <= 1.0f) {
+					if (wf <= 1.0f) {
 						to = from + (to + l.s.dir * 25.0f - from) * wf;
 						broke = true;
 						if (static int said = 0; said++ < 20) logger::info("slash: shattered on the world {:.0f} units out - {}, {:.0f} from you", l.gone, Spellcraft::g_lastHitWhat, RE::PlayerCharacter::GetSingleton() ? to.GetDistance(RE::PlayerCharacter::GetSingleton()->GetPosition()) : 0.0f);
