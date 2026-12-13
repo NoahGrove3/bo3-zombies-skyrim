@@ -4272,7 +4272,7 @@ namespace coa::Classes
 		if (w == Slayer()) return 9;
 		const int cls = SwordClass(w);
 		const int t = Kit::TierOfWeapon(w);
-		if (cls < 0 || t < 1 || cls == 2) return -1;   // (Dec 5: the scythe wears its violet fire, not a look)
+		if (cls < 0 || t < 1 || cls == 2 || cls == 0) return -1;   // (Dec 5: the scythe wears its violet fire, not a look) (Dec 13: the Necromancer's scythe its own tier looks - src/Gun.cpp NecroLook; a look's culling hid its whole model from Tier I)
 		const int key = LookKey(cls);
 		// (Noah's final tier picks, Nov 27: tools/weaponfx.py BV_KEYS 10-17) Destruction's wand wears Sorcery at Tier I; at Legendary
 		// the Summoner's quarterstaff and the Spellsword's rapier wear their look with a second laid over it
