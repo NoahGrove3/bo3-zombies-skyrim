@@ -2597,7 +2597,7 @@ namespace coa
 				l.at = to;
 				l.gone += broke ? l.s.range + 1 : step;
 				const float f = std::min(1.0f, l.gone / std::max(1.0f, l.s.range));
-				l.fx.Place(l.at, SlashTurn(l), l.s.scale * grow);
+				l.fx.Place(l.at, SlashTurn(l), l.s.scale * grow * (1.0f + l.s.farGrow * l.gone / 1000.0f));
 				const float fade = f > 0.72f ? std::max(0.0f, 1.0f - (f - 0.72f) / 0.28f) : 1.0f;
 				// (Noah, Dec 9: "Remake the trail effect on the slash to look more realistic instead of leaving green dots behind it" -
 				// his pick the Streak ribbon, short) lengths of one unbroken streak laid along its path, turned and rolled as the

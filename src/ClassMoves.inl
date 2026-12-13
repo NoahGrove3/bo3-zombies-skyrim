@@ -424,9 +424,10 @@ void PebbleFrom(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, RE::Actor
 	sl.model = "CurseOfAlduin\\fx\\carian_pebble.nif";
 	sl.from = a_from, sl.dir = a_dir, sl.keepFrom = true, sl.roll = 0.0f;
 	// (Noah, Dec 12, 22:09: "It's very hard to see the tier 1 and 2 carian wand projectiles can you make them larger") the Ricochet's and
-	// the Storm's pebble 3.5x the Base pebble (his approved one, unchanged) and a third slower, so the eye can follow it (filmed: at 1.8x
-	// and 3600 a second it still read as a few white pixels)
-	sl.speed = 2400.0f, sl.range = a_seek ? 900.0f : 4000.0f, sl.radius = 40.0f, sl.scale = 3.5f;
+	// the Storm's pebble larger than the Base pebble (his approved one, unchanged) and a third slower, so the eye can follow it. Filmed: at
+	// 1.8x it read as a few white pixels a few metres out; at 3.5x its streak flared into a white laser at the tip. So it leaves the tip at
+	// 1.6x and swells as it flies - about 3.5x by 10 m - the same size to the eye near and far
+	sl.speed = 2400.0f, sl.range = a_seek ? 900.0f : 4000.0f, sl.radius = 40.0f, sl.scale = 1.6f, sl.farGrow = 1.2f;
 	if (a_seek) sl.seek = a_seek->GetHandle(), sl.turn = 12.0f;
 	sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
 	sl.shatterFx = "CurseOfAlduin\\fx\\carian_nohit.nif";
