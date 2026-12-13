@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "b9cf256",
-  "date": "2026-12-06",
-  "label": "The scythe's fire on its blade; the cloak's embers tiny; the kill look per element; at most 45 at once; the wedged dead set down",
-  "extra": "The DLL and .asi from b9cf256 (the scythe's fire on its blade, the cloak's tiny embers, the filming commands; with everything since 09e1add). Tonight's test save moved to My Games\\Skyrim Special Edition\\_to_delete\\test-saves-2026-12-06-night, so New game starts clean. Graphics: Community Shaders' settings and SkyrimPrefs.ini lightened (the old ones in D:\\un_tmp\\_backup_fps_dec6)."
+  "sha": "1febcb4",
+  "date": "2026-12-12",
+  "label": "The Carian Wand's new tiers, the Catalyst's braided beam and debuffs, debuff coins on the enemy bar, FOV 60-120",
+  "extra": "The DLL and .asi from 1febcb4 with the fxmap from 14767b2. The game is closed."
  },
  "systems": [
   {
@@ -4383,6 +4383,54 @@
  "decided": [
   {
    "when": "2026-12-12",
+   "sys": "wands",
+   "q": "Wands (14:38)",
+   "pick": "The aimed wand cast on every wand; either hand, two at once; the Catalyst a beam of all six Alchemist elements braided, every debuff at once",
+   "where": "chat",
+   "done": "Built in 47d5768-de4112d; approved (\"so does the catalyst wand\")"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "catbraid",
+   "q": "Catalyst braid (17:07)",
+   "pick": "The strands visibly twist round each other",
+   "where": "chat",
+   "done": "Built: 1.5 turns a second; approved"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "fov",
+   "q": "FOV slider",
+   "pick": "60-120 (from 60-150), arms at exactly the world's FOV",
+   "where": "chat",
+   "done": "Built in 4b5b526; default 120"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "carian",
+   "q": "Carian Wand tiers (19:26)",
+   "pick": "Base Magic pebble (kept); Tier I Ricochet pebble; Tier II Storm of pebbles; Legendary Arcane Ray. Hits a tight burst of fine sparks",
+   "where": "chat",
+   "done": "Built in 4b5b526-14767b2; moon slash, greatsword, star swarm removed"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "debuffpips",
+   "q": "Debuffs on the enemy bar",
+   "pick": "A small coin per debuff in its element's colour, centred over the bar, side by side; a thin white ring that drains as it runs out (19:41)",
+   "where": "chat",
+   "done": "Built in 4b5b526 and c6a8618"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "catdebuffs",
+   "q": "Catalyst debuffs",
+   "pick": "Show each debuff on them (each element's look in turn on the held one)",
+   "where": "chat",
+   "done": "Built in 4b5b526"
+  },
+  {
+   "when": "2026-12-12",
    "sys": "sunbeam",
    "q": "The Sunbeam from its clip",
    "pick": "Approved - \"looks great\"",
@@ -7215,6 +7263,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "1febcb4",
+   "when": "2026-12-12 21:35",
+   "what": "Filmed tonight and fixed: the Carian Wand's hit bursts lost their glowing ball (Skyrim's shock impact without its flash card) - fine shock arcs only, as big as the area hurt; the Catalyst beam's arc and Chain Lightning's jumps were Skyrim's Lightning Bolt cast by the zombie, which flew where it faced (at you and the ground) - now drawn from one zombie to the next; the shock debuff coin is lightning yellow (a violet one read as the weakened one). Small calls (yours to overrule): Ricochet pebble 2 bounces within 6 m at 1.1x share; Storm of pebbles 4 a second at 0.8x, 1 bounce; Arcane Ray 26 m, a hit every 0.1 s, grows and draws back over 0.2 s, no magicka; Catalyst 12 magicka a second, up to 3 held, an arc every 0.5 s; debuff coins 4 px radius at 1080p."
+  },
   {
    "sha": "6bf926b",
    "when": "2026-12-12 14:15",
