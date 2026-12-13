@@ -11,13 +11,15 @@ import pathlib, random, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'necrofx'
-SMOKE = 'tex=Effects\\fxsmokenecroanim.dds palette=Effects\\Gradients\\gradsmokedark.dds blend=alpha billboard=1 flip=16x8'
+# (Dec 13 in game: the necromancy sheet's curls stand a quarter of each cell, faint - the wisp could not be seen) Skyrim's inky smoke
+# (Effects\\smokeinky01.dds, four swirls of fine dark strands), one swirl to a card
+SMOKE = 'tex=Effects\\smokeinky01.dds blend=alpha billboard=1'
 
 
 def curl(L, name, at, hs, col, fps, phase, a=0.9):
-    L.append(f'shape {name} {SMOKE} color={col},1 scale=1.0 at={at[0]:.2f},{at[1]:.2f},{at[2]:.2f} fps={fps:.1f} phase={phase:.2f}')
-    cu, cv = 1 / 16, 1 / 8
-    for X, Y, u, v in ((-hs, hs, 0, 0), (hs, hs, cu, 0), (hs, -hs, cu, cv), (-hs, -hs, 0, cv)):
+    L.append(f'shape {name} {SMOKE} color={col},1 scale=1.0 at={at[0]:.2f},{at[1]:.2f},{at[2]:.2f}')
+    q = int(phase * 7) % 4; u0, v0 = 0.5 * (q % 2), 0.5 * (q // 2)
+    for X, Y, u, v in ((-hs, hs, u0, v0), (hs, hs, u0 + 0.5, v0), (hs, -hs, u0 + 0.5, v0 + 0.5), (-hs, -hs, u0, v0 + 0.5)):
         L.append(f'v {X:.2f} {Y:.2f} 0 {u} {v} 1 1 1 {a}')
     L += ['t 0 1 2', 't 0 2 3']
 
