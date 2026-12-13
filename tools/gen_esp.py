@@ -1111,6 +1111,20 @@ for name, hx in T['efsh_ghostwolf']['subs']:
     b = bytes(d) if name == 'DATA' else z('CurseOfAlduin\\fx\\pal_void.dds') if name == 'ICON' else bytes.fromhex(hx)
     subs.append(sub(name, b))
 recs['EFSH'].append(record('EFSH', fid('EFSH', 'soulpurple'), subs))
+# (Noah, Dec 12-13: the Necromancer's magic "Bone and shadow (black smoke, bone shards, a cold violet glow)") the Death Mark on the
+# struck: a thin dark-violet film over the body, its rim a cold violet - a tint you read, not a glow that hides it (the Soulcaller's
+# soulpurple, bright pink-violet over the whole body, read as a glowing figure; src/ClassMoves.inl DeathMark)
+d = bytearray(tsub('efsh_enchpurple', 'DATA'))
+d[0] |= 0x08                                     # no particles
+struct.pack_into('<f', d, 0x20, 0.7)             # a thin film
+struct.pack_into('<f', d, 0x24, 0.1)
+d[0x10:0x13] = bytes((70, 25, 120))
+d[0x38:0x3B] = bytes((150, 100, 235))
+subs = [sub('EDID', z('COA_DeathMarkShader'))]
+for name, hx in T['efsh_enchpurple']['subs']:
+    if name == 'EDID': continue
+    subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
+recs['EFSH'].append(record('EFSH', fid('EFSH', 'deathmark'), subs))
 # (Noah: the Tablet's roll "with green being a common weapon and gold being a legendary") the reel's little weapons glow in
 # their rarity: worn green, battered gold (src/Tablet.cpp)
 for key, fill, edge in (('tabletgreen', (40, 110, 255), (150, 200, 255)), ('tabletgold', (235, 165, 30), (255, 225, 120))):
@@ -2136,7 +2150,7 @@ recs['CONT'] = [record('CONT', fid('CONT', 'classchest'), [
 # turning them on changes how those things look today
 # (the armour sets' glows were written for a night - Noah: "the marks on the armor are actually on my players skin" - "Remove it,
 # aura only": the aura is the Flame Cloak's art now)
-_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow', 'acidburn')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)} | {fid('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 3: the looks' trails - particles only, no membrane)
+_efsh_on = {fid('EFSH', k) for k in ('soulpurple', 'tabletgreen', 'tabletgold', 'noglow', 'acidburn', 'deathmark')} | {fid('EFSH', f'bv_{b}_{n}') for b in BV_COL for n in (1, 2, 3)} | {fid('EFSH', 'atrail_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 3: the looks' trails - particles only, no membrane)
 _efsh_on = _efsh_on | {fid('EFSH', 'sheen_' + k) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}
 _efsh_on = _efsh_on | {fid('EFSH', f'sheen_{k}_t{t}') for t in (1, 2) for k in ('sun', 'violet', 'purple', 'fire', 'frost', 'shock', 'iceblue', 'navy')}   # (Dec 4 night: Tier I and II fainter)
 _efsh_on = _efsh_on | {fid('EFSH', f'shim_{k}_t{t}') for t in (1, 2, 3) for k, _, _ in SHIM}   # (Dec 5: the armour's enchant shimmer)

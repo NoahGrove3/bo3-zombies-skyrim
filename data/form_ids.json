@@ -2817,6 +2817,7 @@
   "STAT:sm_destruction_voidrift_1": "0x674",
   "PROJ:castbolt": "0x675",
   "PROJ:castheld": "0x676",
-  "PROJ:sunbeam_beam": "0x677"
+  "PROJ:sunbeam_beam": "0x677",
+  "EFSH:deathmark": "0x678"
  }
 }

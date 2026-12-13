@@ -2367,6 +2367,7 @@ namespace coa::gen
 	inline constexpr std::uint32_t kCwFirstRapier = 0x417, kCwFirstWand = 0x418, kCwFirstStaff = 0x419, kCwFirstSoul = 0x41C, kCwFirstSickle = 0x639;  // (our class weapons: their first-person STATs)
 	inline constexpr std::uint32_t kSpectralShader = 0x20A6;  // (the Soulcaller's wolves)
 	inline constexpr std::uint32_t kSoulPurple = 0xF2B;  // (the Soulcaller's violet ghost glow: its wolves and the dead its beam holds)
+	inline constexpr std::uint32_t kDeathMarkShader = 0x678;  // (the Necromancer's Death Mark on the struck: a thin dark-violet film)
 	inline constexpr std::uint32_t kAlchWardArt = 0x653;  // (Dec 9) Vampire Dust at Legendary: the ward round you (Skyrim's own ward)
 	inline constexpr std::uint32_t kNoGlowShader = 0x5E6;  // draws nothing: the Carian Wand's carried cast wears it (no default enchantment glow)
 	inline constexpr std::uint32_t kTabletGreen = 0xF28, kTabletGold = 0xF29;  // the Tablet reel's rarity glows

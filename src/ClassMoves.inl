@@ -50,7 +50,10 @@ void DeathMark(RE::Actor* a_a)
 	if (!a_a || a_a->IsDead()) return;
 	g_deathMark[a_a->GetFormID()] = g_necroClock + kMarkSecs;
 	Gun::MarkDebuff(a_a, Gun::kDebuffWeak, kMarkSecs);
-	SoulLook(a_a, kMarkSecs);   // (its cold violet glow on the body while marked)
+	// (Dec 13 on film: the Soulcaller's soulpurple lit the whole body bright pink-violet - a glowing figure) a thin dark-violet film with a
+	// cold rim, Skyrim's enchantment membrane (tools/gen_esp.py deathmark)
+	static auto* mark = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kDeathMarkShader, gen::kPlugin);
+	if (mark) a_a->ApplyEffectShader(mark, kMarkSecs);
 }
 // one marked soul torn out: the blow, the shadow wisp flying to you, your health back - and at Legendary a soul for the blade
 void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
@@ -69,7 +72,7 @@ void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 		sl.model = "CurseOfAlduin\\fx\\necro_wisp.nif";
 		sl.trail = "CurseOfAlduin\\fx\\necro_wisptrail.nif", sl.trailEvery = 26.0f, sl.trailScale = 1.0f;
 		sl.from = from, sl.dir = d, sl.keepFrom = true, sl.roll = 0.0f;
-		sl.speed = 1100.0f, sl.range = std::max(60.0f, dist - 20.0f), sl.radius = 1.0f;
+		sl.speed = 650.0f, sl.range = std::max(60.0f, dist - 20.0f), sl.radius = 1.0f;   // (Dec 13 on film: at 1100 it was gone in a tenth of a second)
 		sl.bolt = true, sl.stopOnHit = false, sl.throughWorld = true;
 		sl.scale = 1.0f, sl.damage = 0.0f, sl.share = 0.0f, sl.shatter = 0.0f;
 		Gun::Slash(sl);
