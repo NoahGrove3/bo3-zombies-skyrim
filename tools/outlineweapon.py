@@ -90,6 +90,7 @@ W = {
     'bonegreatblade': dict(length=120.0, foot=-23.0, tex_full=True, skulls=[], body=1.7, blade=0.9, metal=None, glass=None, black=True, rot=1,
                     src='build/bonegreatblade/up4.png', src_crop=(0, 100), src_scale=2.0, mask='references/bonegreatblade/outline.png',
                     relief=0.30, smooth=1.2, sdf_blur=1.5, geo_relief=0.0, grip=(948, 0, 1182), grip_x=(205, 282), keep_frac=0.002, mask_erode=1,
+                    skullrelief=[(398, 338, 70, 38, 3.4)],   # (Dec 13: the guard's skull raised in 3D, shaped by the picture's own light)
                     bladepoly=[(y - 100, 1279 - x) for x, y in [(470, 232), (700, 230), (900, 258), (1140, 276), (1268, 340),
                                (1140, 404), (900, 424), (700, 438), (470, 442)]]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
@@ -304,7 +305,22 @@ def build(key, picture, out):
             else: px_, py_ = qy * sc_, (big.shape[0] - 1) - qx * sc_
             rr = np.hypot(gx_ - px_, gy_ - py_) / (sr * sc_)
             dome = sh * np.sqrt(np.clip(1 - rr ** 2, 0, 1)) * (mask > 0)
-            Z = Z + dome * geo; relief = relief + dome * 0.12 * (1 - geo)
+            dg_ = max(geo, w.get('dome_geo', 0.0))   # (Dec 13: "the skull on the sword looks flat not 3D" - the dome in the shape even where the designs are texture only)
+            Z = Z + dome * dg_; relief = relief + dome * 0.12 * (1 - dg_)
+    if w.get('skullrelief'):   # (Dec 13: "the skull on the sword looks flat not 3D") the skull raised as an oval mound shaped by the
+        # picture's own light: its brow, cheeks and snout stand out, its eye sockets and nose sink in (dark in the picture = deep)
+        H_, W_ = mask.shape
+        gy_, gx_ = np.mgrid[0:H_, 0:W_].astype(np.float32)
+        lum = cv2.GaussianBlur(big.mean(-1), (0, 0), 4.0) / 255.0
+        for sx, sy, rx, ry, sh in w['skullrelief']:
+            qx, qy = sx - w['src_crop'][0], sy - w['src_crop'][1]
+            sc_ = w['src_scale']
+            if w['rot'] == -1: px_, py_, ax_, ay_ = (big.shape[1] - 1) - qy * sc_, qx * sc_, ry, rx
+            else: px_, py_, ax_, ay_ = qy * sc_, (big.shape[0] - 1) - qx * sc_, ry, rx
+            rr = np.hypot((gx_ - px_) / (ax_ * sc_), (gy_ - py_) / (ay_ * sc_))
+            mound = np.clip(1 - rr ** 2, 0, 1) ** 1.5   # (a gentle rise from its rim: no steep wall for the picture to smear down)
+            lit = np.clip((lum - 0.18) / 0.5, 0, 1)
+            Z = Z + sh * mound * (0.25 + 0.75 * lit) * (mask > 0)
     # the mesh: a grid over the shape, its rim pulled exactly onto the outline
     H, Wd = mask.shape
     gy, gx = np.mgrid[max(0, y0 - 2 * STEP):min(H, y1 + 2 * STEP):STEP, max(0, x0 - 2 * STEP):min(Wd, x1 + 2 * STEP):STEP]

@@ -619,6 +619,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   swing clips): both held right, hands on the grips. Filming note: a blind `key 28 menu` with the game window hidden behind File
   Explorer opened the co-op party screen (nothing hosted - closed at once); the game window must be granted and in front (computer
   use: Skyrimse) before load.sh.
+  His look and picks (Dec 13, ~10:45): "Scythe is awesome but the skull on the sword looks flat not 3D" (the greatblade's guard
+  skull raised in 3D); the bone spikes on **Every swing** (small on lights, a bigger line on heavies); the greatblade's look
+  **Always on, calm** (faint black smoke and a few bone shards at rest, flaring in a fight); order **Scythe tiers + moves first**,
+  then the greatblade.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
