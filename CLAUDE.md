@@ -634,6 +634,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   release). "After the final tests on the summoners wonder and class scythe we will polish the tablet and echo alter dragon Priest
   weapons." The Bonelord (Dec 13, 14:09-14:20, his picks): Mihail's ESO Bone Colossus (mihailesobonecolossus.esp, in his game) -
   **a fire version**: **Dragonfire**, its fire **Tint it violet**; the Bonelord summon of the six **Same creature**.
+- **The road to release (Dec 13, 16:20):** "please finish them in the order you listed don't forget about the classes signature ability
+  and their wonders plus Alduin's bane which should be the strongest and coolest weapon of all since it's the final reward. We're going to
+  have to redo the Easter egg steps for unlocking the wonders and the high hrothgar room needs to be updated with the most recent finalized
+  models." The order: (1) the Necromancer's scythe and Bonelord's Greatblade tested and finished; (2) the Tablet and Echo Altar Dragon
+  Priest weapons polished; (3) the Alchemist, then the Battle-mage, tested and polished with the real buttons; (4) the Spellsword's six
+  touch spells; (5) the Necromancer's six undead summons - each class with its signature ability and its wonder; (6) Alduin's Bane, the
+  strongest and coolest weapon of all (the final reward); (7) the wonders' Easter egg steps redone; (8) the High Hrothgar room updated
+  with the finalized models; and the Echo Altar and Felldir (trials, voice lines) polished - many of their fixes are built but not yet
+  tested by him, and the trials' redesign is still an idea.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
