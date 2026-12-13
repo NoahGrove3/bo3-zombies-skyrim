@@ -556,6 +556,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   held one) and **Show them on the enemy bar** - "Showing debuffs above the enemy health bar like a small circle of the debuffs element
   would be awesome make them centered and if there are multiple it stacks next to the other ones shown. Don't make them too large
   either" (every foe's debuffs from any source: Gun::MarkDebuff / DebuffsOf, drawn in src/Hud.cpp over the bar).
+  Then (19:41): "make a thin white outline around the debuff emblem that drains smoothly for as long as the debuff lasts" (a thin white
+  ring round each coin, from the top clockwise, as much as is left). Filmed (Dec 12, 21:20-21:36, build 1febcb4): the bursts' glow
+  ball gone (impactshock01's flash card hidden - fxmap `nomesh`), the hits fine shock arcs only; the Catalyst's and Chain Lightning's
+  zombie-to-zombie arcs were Skyrim's Lightning Bolt cast by the zombie, which flew where it faced (at you and the ground) - now
+  Gun::LightningArc between the two bodies; the shock coin lightning yellow (a violet one read as the weakened).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
