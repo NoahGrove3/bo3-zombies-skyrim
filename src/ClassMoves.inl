@@ -60,6 +60,13 @@ void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 {
 	if (!a_p || !a_a) return;
 	g_deathMark.erase(a_a->GetFormID());
+	// (its mark's film taken off with the soul)
+	static auto* mark = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kDeathMarkShader, gen::kPlugin);
+	if (mark)
+		if (auto* pl = RE::ProcessLists::GetSingleton()) pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
+			if (e && !e->finished && e->effectData == mark && e->target.get().get() == a_a) e->finished = true, e->lifetime = 0.0f;
+			return RE::BSContainer::ForEachResult::kContinue;
+		});
 	const RE::NiPoint3 from = Gun::FoeCentre(a_a);
 	Gun::HurtOne(a_a, kRipShare * a_pw);
 	Gun::Motes(6, a_a->GetPosition(), 0.35f, 0.8f);   // (fine void motes where the soul left it)
@@ -386,9 +393,14 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	if (a_cls == 0) {
 		// Soul Rip (Tier II): the heavy tears the soul from every marked one within 8 m
 		if (!a_power || t < kHeavyTier) return;
-		int n = 0;
-		for (auto* f : NearFoes(me, kRipR, 24)) if (f && !f->IsDead() && Marked(f)) { SoulRip(p, f, pw, t); ++n; }
-		logger::info("moves: Soul Rip - {} soul(s) torn out (tier {}, {} toward the Soul-fed Blade)", n, t, g_fedSouls);
+		// (Dec 13 on film: torn out as the swing began, before the blade had moved) as the blade comes down
+		Tasks::Later(0.42f, [pw, t] {
+			auto* pl = RE::PlayerCharacter::GetSingleton();
+			if (!pl) return;
+			int n = 0;
+			for (auto* f : NearFoes(pl->GetPosition(), kRipR, 24)) if (f && !f->IsDead() && Marked(f)) { SoulRip(pl, f, pw, t); ++n; }
+			logger::info("moves: Soul Rip - {} soul(s) torn out (tier {}, {} toward the Soul-fed Blade)", n, t, g_fedSouls);
+		});
 		return;
 	}
 	if (a_cls == 0) {

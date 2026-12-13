@@ -886,7 +886,10 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
             fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\fxsmokenecroanim.dds palette=Effects\\Gradients\\gradsmokedark.dds '
                         f'color=0.46,0.38,0.56,1 scale={rng.uniform(0.9, 1.2):.2f} blend=alpha billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f} '
                         f'flip=16x8 fps={rng.uniform(26, 34):.1f} phase={rng.uniform(0, 4.2):.2f}')
-            for Xv, Yv, uu, vv in ((-hs, hs, 0, 0), (hs, hs, cu, 0), (hs, -hs, cu, cv), (-hs, -hs, 0, cv)):
+            # (Dec 13: each frame of Skyrim's sheet holds its curl in the middle quarter of its cell - the card is cut to that part, so
+            # the wisp fills the card instead of standing a quarter its size in an empty square)
+            hw = hs * 0.6
+            for Xv, Yv, uu, vv in ((-hw, hs, 0.2 * cu, 0.04 * cv), (hw, hs, 0.8 * cu, 0.04 * cv), (hw, -hs, 0.8 * cu, 0.98 * cv), (-hw, -hs, 0.2 * cu, 0.98 * cv)):
                 fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 0.9')
             fx.L.extend(['t 0 1 2', 't 0 2 3'])
             n += 1
@@ -896,7 +899,15 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         cand = np.nonzero(isb0)[0]
         for j in range(10):
             fi = F0[isb0][rng.integers(len(cand))]
-            p0 = Vb[fi].mean(0); uv0 = body['UV'][fi].mean(0)
+            p0 = Vb[fi].mean(0)
+            # (Dec 13 in game: a chip coloured from where it sat came out rune-violet - each takes its colour from a bit of the picture's
+            # own pale bone: the palest, greyest of a few tries on the blade)
+            colI = B['col']; Hc, Wc = colI.shape[:2]
+            def boneness(uv):
+                px = colI[int(np.clip(uv[1], 0, 0.999) * Hc), int(np.clip(uv[0], 0, 0.999) * Wc)].astype(float)
+                return px.mean() - 1.5 * (px.max() - px.min())
+            tries = [body['UV'][F0[isb0][rng.integers(len(cand))]].mean(0) for _ in range(40)]
+            uv0 = max(tries, key=boneness)
             L_ = rng.uniform(2.8, 4.2); W_ = rng.uniform(0.6, 1.0)   # (Dec 13 in game: at 1-2 units they could not be seen)
             ax = np.array([rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.5, 0.5)]); ax /= np.linalg.norm(ax)
             up_ = np.cross(ax, [0, 0, 1.0]); up_ /= np.linalg.norm(up_) + 1e-9; sd_ = np.cross(ax, up_)
