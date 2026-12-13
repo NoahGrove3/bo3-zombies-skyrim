@@ -203,25 +203,9 @@
         }
       },
       "assign": {
-        "subTypeDisplay": "Staff",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_staff",
-        "iconColor": "#e8e8e8"
-      }
-    },
-    {
-      "match": {
-        "formType": "Weapon",
-        "formId": {
-          "anyOf": [
-            "CurseOfAlduin.esp|F12"
-          ]
-        }
-      },
-      "assign": {
-        "subTypeDisplay": "Staff",
-        "iconSource": "skyui/icons_item_psychosteve.swf",
-        "iconLabel": "weapon_staff",
+        "subTypeDisplay": "Scythe",
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe",
         "iconColor": "#e8e8e8"
       }
     },
