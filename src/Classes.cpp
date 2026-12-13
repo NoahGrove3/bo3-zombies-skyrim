@@ -635,8 +635,10 @@ namespace coa::Classes
 	// (each class grows its own way) a kill trains the ladders of what you hold: the spell in each hand for Destruction and
 	// the Spellsword, and your summons' kills (or your own, a summon spell in hand) for the Summoner
 	void SlayerKill();
+	void GreatbladeKill(RE::Actor* a_dying);   // (below, with the Bonelord)
 	void OnKill(bool a_bySummon, RE::Actor* a_dying, RE::Actor* a_killer)
 	{
+		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && a_killer == pc) GreatbladeKill(a_dying);
 		Picks::FireAsh(a_dying);   // (his fire death: to ash)
 		if (a_dying && !a_bySummon) {
 			if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) MovesKill(a_dying, RE::TESForm::LookupByID(it->second));
@@ -5224,14 +5226,17 @@ namespace coa::Classes
 		// (Noah, 2026-11-19: "the spectral saber cats ... larger and have ... flaming eyes ... blue" - "each summon cost 20 souls
 		// with a maximum of 3 at a time ... stronger and larger"; the cat leaps out "Instantly at 20", lasts 45 s, 1.5x a sabre
 		// cat, 3x a wolf's health and damage, a Snowy sabre cat beneath the glow; at three out, the next "waits for a slot")
-		constexpr int   kPack = 3;
+		// (Noah, Dec 13: the Bonelord's Greatblade - "every 20 kills a Bonelord rises to fight beside you for 20 s"; his picks: Mihail's
+		// ESO Bone Colossus, already in his game, "a fire version" - Dragonfire - its fire "Tint it violet") one at a time
+		constexpr int   kPack = 1;
 		constexpr int   kSoulsPerCat = 20;
-		constexpr float kCatSecs = 45.0f, kCatScale = 1.25f, kCatStrength = 3.0f;
+		constexpr float kCatSecs = 20.0f, kCatScale = 1.0f, kCatStrength = 3.0f;
 		RE::TESNPC* SoulCat()
 		{
 			static RE::TESNPC* cat = nullptr;
 			if (cat) return cat;
-			cat = RE::TESForm::LookupByID<RE::TESNPC>(0x00023AB6);   // (Skyrim's EncSabreCatSnow)
+			cat = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESNPC>(0x8D2, "mihailesobonecolossus.esp");   // (SUMMONmihailbonecolossusFIRE, the Dragonfire Bone Colossus)
+			if (!cat) cat = RE::TESForm::LookupByID<RE::TESNPC>(0x00023AB6);   // (without his mod: Skyrim's EncSabreCatSnow)
 			if (!cat) cat = SoulWolf();
 			logger::info("summoner: the Soulcaller's cats are {} {:08X}", cat ? cat->GetName() : "none", cat ? cat->GetFormID() : 0);
 			return cat;
@@ -5351,20 +5356,33 @@ namespace coa::Classes
 			// (Noah, Nov 27 test: "no purple spawn portal for the cat" - set off as a burst with no lifetime, it was gone the frame it came)
 			// laid on the ground for 2.5 s with its own animation set going
 			Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", at, 1.3f, 0.0f, 2.5f, true);
-			Audio::AtPoint(gen::Sound::sx_summon_sabrecat, at, 0.3f, 0.9f);   // (his Sounds tab: the spectral sabre cat)
+			Gun::BlastSound("giantslam", at, 0.8f);   // (the Bonelord heaves up out of the ground)
 			Tasks::Later(0.7f, [base, at, hp, dmg] {
 				g_soulPending = std::max(0, g_soulPending - 1);
 				auto* pc = RE::PlayerCharacter::GetSingleton();
 				if (!pc || pc->IsDead()) return;
 				if (auto* c = RaiseAlly(pc, base, at, kCatSecs, hp, 12)) {
 					c->SetScale(kCatScale);
-					c->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, dmg);
+					c->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, kCatStrength);   // (its own blows, three times their weight)
 					g_soulWolves.push_back({ c->GetHandle(), 0.0f });
 					logger::info("summoner: a spectral sabre cat leaps out ({:.0f} health, bite x{:.2f}, {} out)", hp, dmg, g_soulWolves.size());
 				}
 			});
 			Gun::BlastSound("lightmassive", p->GetPosition(), 0.6f);
 		}
+		void TickSoulcaller(float a_delta);
+	}
+	// (Dec 13) each kill made with the Bonelord's Greatblade in hand counts toward the next Bonelord (20)
+	void GreatbladeKill(RE::Actor* a_dying)
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		auto* sc = Soulcaller();
+		if (!p || !sc || p->GetEquippedObject(false) != sc || g_souls >= kSoulsPerCat) return;
+		++g_souls;
+		Gun::Motes(6, a_dying->GetPosition(), 0.5f, 1.0f);
+		logger::info("greatblade: {} of {} kills toward the Bonelord", g_souls, kSoulsPerCat);
+	}
+	namespace {
 		void TickSoulcaller(float a_delta)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -5380,9 +5398,20 @@ namespace coa::Classes
 				if (!w || w->IsDead() || !w->Is3DLoaded() || !w->Get3D()) continue;
 				if (fresh && age >= 0.5f) {
 					if (stagger > 0.0f) { age = 0.49f; continue; }
-					CatLook(w.get(), kCatSecs - 1.0f);
-					EyeFlames(w.get());
 					stagger = 0.05f;
+				}
+				// (his pick, its fire "Tint it violet") every effect on its body - its flame cloak, its burning bones - turned the robe's
+				// violet, again each half second as new flames come on; its bones themselves untouched
+				static float tintT = 0;
+				if ((tintT -= a_delta) <= 0.0f || fresh) {
+					tintT = 0.5f;
+					RE::BSVisit::TraverseScenegraphGeometries(w->Get3D(), [](RE::BSGeometry* g) {
+						if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()))
+							if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
+								m->baseColor.red = 0.62f, m->baseColor.green = 0.32f, m->baseColor.blue = 1.0f;
+							}
+						return RE::BSVisit::BSVisitControl::kContinue;
+					});
 				}
 			}
 			for (auto& [h, age] : g_soulWolves) {
@@ -5395,7 +5424,7 @@ namespace coa::Classes
 				static bool toldFull = false;
 				if (static_cast<int>(g_soulWolves.size()) + g_soulPending < kPack) {
 					g_souls -= kSoulsPerCat;
-					Audio::Ui(gen::Sound::sx_soulcaller_sabrecat, 0.8f);   // (his Sounds tab: twenty souls - the cat comes)
+
 					toldFull = false;
 					CallCat(p);
 				} else if (!std::exchange(toldFull, true)) {
@@ -5596,7 +5625,7 @@ namespace coa::Classes
 		return (it != g_weakened.end() && it->second.until > g_alchClock ? kWeakTaken : 1.0f) * mark;
 	}
 	bool NecroFed() { return g_fedT > 0.0f; }   // (the Soul-fed Blade burning: src/Gun.cpp NecroLook)
-	void NecroSouls(int a_n) { g_fedSouls = std::clamp(a_n, 0, kFedSouls - 1); logger::info("dev: {} souls toward the Soul-fed Blade", g_fedSouls); }   // (filming: dev necrosouls)
+	void NecroSouls(int a_n) { g_fedSouls = std::clamp(a_n, 0, kFedSouls - 1); g_souls = std::clamp(a_n * 2, 0, kSoulsPerCat - 1); logger::info("dev: {} souls toward the Soul-fed Blade, {} kills toward the Bonelord", g_fedSouls, g_souls); }   // (filming: dev necrosouls - n, and 2n for the greatblade)
 	float AlchWard(float a_amount)
 	{
 		if (g_ward <= 0 || g_wardUntil < g_alchClock || a_amount <= 0) return a_amount;
