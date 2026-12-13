@@ -364,6 +364,7 @@ namespace Spellcraft
 		return w.translate + f * a_fwd + r * a_right - u * a_down;
 	}
 	// a world hit along a segment (stopped by walls and ground), as a fraction 0..1, or >1 for none
+	std::string g_lastHitWhat;
 	float WorldHit(const RE::NiPoint3& a, const RE::NiPoint3& b)
 	{
 		auto* player = RE::PlayerCharacter::GetSingleton();
@@ -382,6 +383,13 @@ namespace Spellcraft
 		{
 			RE::BSReadLockGuard lock(world->worldLock);
 			world->PickObject(pick);
+		}
+		// (Dec 12: what a ray met, for the log - first-person wand bolts broke on something 1 m out in an open meadow)
+		g_lastHitWhat.clear();
+		if (pick.rayOutput.HasHit() && pick.rayOutput.rootCollidable) {
+			const auto layer = static_cast<int>(pick.rayOutput.rootCollidable->GetCollisionLayer());
+			auto* ref = RE::TESHavokUtilities::FindCollidableRef(*pick.rayOutput.rootCollidable);
+			g_lastHitWhat = fmt::format("layer {} {} {:08X}", layer, ref && ref->GetName() ? ref->GetName() : "-", ref ? ref->GetFormID() : 0u);
 		}
 		return pick.rayOutput.HasHit() ? pick.rayOutput.hitFraction : 2.0f;
 	}
