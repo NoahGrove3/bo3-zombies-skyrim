@@ -607,6 +607,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   matte, tools/refcut.py and rembg - the textures his picture at full 4x, front and mirrored back, the grip lathe-turned). The greatblade
   **Approve, put in game**; the scythe "Make the blade tip shorter" and the straps **Hang down the shaft** (laid along the turned shaft,
   front and back), then **Approve, put in game**.
+  How they play (Dec 13, ~02:20, his picks): the scythe **Two hands, battleaxe swings** (summons cast with it sheathed); the greatblade
+  **greatsword swings**; order **Models in game now, moves after** (swapped in for the quarterstaff and the Soulcaller's Staff, he tests
+  the look, then the tier looks and Death Mark / Soul Rip / Soul-fed blade and the greatblade's bone spikes). Exported the same night
+  (`outlineweapon.py gamenecro`: classweap/staff.nif the scythe at 2K, classweap/soulcaller.nif the greatblade at 4K); still to do before
+  install: src/Classes.cpp OurLook for both (battleaxe / greatsword, no lent Animated Armoury or Fulcimentum look, the Soulcaller's
+  enchantment and beam off, the old Radiant moves off), the names in the plugin, each shape checked under 65,535 triangles.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

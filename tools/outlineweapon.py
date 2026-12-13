@@ -677,7 +677,7 @@ def game_scythe(key='greatscythe'):
     group(f'{key}_bladef', 'm3', front & isb); group(f'{key}_bladeb', 'm3', ~front & isb)
     grip = B['P'][1]
     M.add(f'{key}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], grip['F'])
-    TH, TW = 4096, 2048
+    TH, TW = tex   # (Dec 13: 4K for the wonders, 2K for the class weapons)
     rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
     col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height_full'])
     nrm = height_to_normal(hgt * 110, 1.0)
@@ -758,7 +758,7 @@ def game_scythe(key='greatscythe'):
     print('game:', key)
 
 
-def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None):
+def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None, tex=(4096, 2048), split=False):
     """(Noah, Dec 10, 21:43: "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my scythe as
     in the imagine provided" - his picks "Swap the model too", "Veins always, fire flares in combat") the Void Reaper as the game's
     Shadowflame Scythe (same model path): cut on his picture's traced outline, its colours at 4K, its violet veins and eye ring its own
@@ -783,8 +783,9 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         F = body['F'][sel]; ids = np.unique(F); re = -np.ones(len(body['V']), int); re[ids] = np.arange(len(ids))
         M.add(gname, mat, kit(body['V'][ids]), kit(body['N'][ids]), body['UV'][ids], (re[F][:, ::-1] if mirror else re[F]))
     front = np.arange(len(body['F'])) < nf
-    group(f'{name}_front', 'm0', front & ~isb); group(f'{name}_back', 'm0', ~front & ~isb)
-    group(f'{name}_bladef', 'm3', front & isb); group(f'{name}_bladeb', 'm3', ~front & isb)
+    # (split: each face its own shape - one shape holds 65,535 triangles at most, and the greatblade's lattice runs past that on one face pair)
+    group(f'{name}_front', 'm0', front & ~isb); group(f'{name}_back', 'm2' if split else 'm0', ~front & ~isb)
+    group(f'{name}_bladef', 'm3', front & isb); group(f'{name}_bladeb', 'm5' if split else 'm3', ~front & isb)
     grip = B['P'][1]
     M.add(f'{name}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], (np.asarray(grip['F'])[:, ::-1] if mirror else np.asarray(grip['F'])))
     TH, TW = 4096, 2048
@@ -813,6 +814,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     GD = g.save(gt, f'{name}_grip_d.dds'); GN = g.save(np.dstack([gn, 40 + 190 * (1 - gvio)]), f'{name}_grip_n.dds', True)
     GG = g.save(gt * gvio[..., None], f'{name}_grip_g.dds')
     mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit={emit} emitmult=1.6'
+    if split: mats['m2'] = mats['m0']; mats['m5'] = mats['m3']
     for m in mats: pw.ROUGH.pop(m, None)
     if spectral:   # (Noah, Dec 11, 12:29: "remove [the gold hue] and make the javelin have a spectral weapon effect that looks ethereal and
         # magical but not overwhelming") the head and the butt spike only - their own triangles again, a hair above them, in Skyrim's own
@@ -882,5 +884,11 @@ if __name__ == '__main__':
     if sys.argv[1] == 'gamescythe': game_scythe(); sys.exit()
     if sys.argv[1] == 'gamevoidreaper': game_voidreaper(); sys.exit()
     if sys.argv[1] == 'gamejavelin': game_voidreaper('javelin', 'wyrmspine', 'wyrmspine', mirror=False, glow='cyan', flare=False, prn='WeaponBack', emit='0.35,0.95,1.0', spectral=[(23.5, 61.0), (-52.0, -40.0)]); sys.exit()
+    # (Dec 13: the Necromancer's two, from his pictures - approved) the scythe in the Summoner's class weapon's file, the greatblade in
+    # the Soulcaller's Staff's (the wonder it replaces); both violet-lit where the picture glows
+    if sys.argv[1] == 'gamenecro':
+        game_voidreaper('necroscythe', 'staff', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(2048, 1024), split=True)
+        game_voidreaper('bonegreatblade', 'soulcaller', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(4096, 2048), split=True)
+        sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])
