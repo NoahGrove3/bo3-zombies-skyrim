@@ -576,7 +576,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   glowing balls"). Not changed yet - asked first.
   His answer (Dec 12, ~23:55): "Let's remake the moves and model for the summoner class and I want to change the class name to
   necromancer what weapon do you think best fits this class?" - the Summoner becomes the **Necromancer**; its weapon, model and moves
-  remade (my suggestion asked as a question: a bone staff).
+  remade (my suggestion asked as a question: a bone staff). His picks: the weapon **Necromancer's scythe** (over the bone staff and
+  the ritual dagger); its magic **Bone and shadow** (black smoke, bone shards, a cold violet glow); the six summons **All undead** (the
+  Dec 11 six - wolves, draugr, Ash Spawn, atronach, Dwemer, Spriggan - replaced; his six asked next); the model **Your ElevenLabs
+  picture** (I write the prompt, he makes the picture, I build it 99% identical).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
