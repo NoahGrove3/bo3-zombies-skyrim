@@ -1955,6 +1955,7 @@ namespace coa
 					b.rank = other ? 3 : champ ? 2 : great ? 1 : 0;
 					b.color = 0xC03028;  // every foe bleeds red; toughness shows as fire round the plate
 					b.debuffs = Gun::DebuffsOf(b.id);
+					for (int k = 0; k < 7; ++k) b.debuffLeft[k] = (b.debuffs & (1u << k)) ? Gun::DebuffLeft(b.id, k) : 0.0f;
 					b.fury = other ? 0 : champ ? 3 : (gen::kEnemies[n.row].elite || gen::kEnemies[n.row].kind == 1) ? 2 : (gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].specialRound) ? 1 : 0;
 					bars.push_back(std::move(b));
 				}

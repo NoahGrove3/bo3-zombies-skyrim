@@ -3117,6 +3117,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							dl->AddCircleFilled({ x, cy }, r + 1.2f * k, Fade(IM_COL32(6, 6, 8, 200), al), 16);   // (a dark edge, so it reads on any sky)
 							dl->AddCircleFilled({ x, cy }, r, Fade(kPip[d][1], al), 16);
 							dl->AddCircleFilled({ x - r * 0.15f, cy - r * 0.2f }, r * 0.58f, Fade(kPip[d][0], al), 14);
+							// (Noah, Dec 12, 19:41: "make a thin white outline around the debuff emblem that drains smoothly for as long as the
+							// debuff lasts") a thin white ring, from the top round clockwise, as much of it as the debuff has left
+							if (const float left = b.debuffLeft[d]; left > 0.01f) {
+								constexpr float kTop = -1.5707963f;
+								dl->PathArcTo({ x, cy }, r + 0.6f * k, kTop, kTop + left * 6.2831853f, std::max(8, static_cast<int>(28 * left)));
+								dl->PathStroke(Fade(IM_COL32(245, 245, 250, 235), al), 0, std::max(1.0f, 1.1f * k));
+							}
 							x += 2 * r + gap;
 						}
 					}

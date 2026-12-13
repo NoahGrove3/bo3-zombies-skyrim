@@ -2222,16 +2222,29 @@ namespace coa
 		// (Noah, Dec 12, 19:26: "Showing debuffs above the enemy health bar like a small circle of the debuffs element would be awesome make
 		// them centered and if there are multiple it stacks next to the other ones shown. Don't make them too large either") each foe's
 		// lasting marks - which element's debuff is on it, and until when
-		namespace { std::unordered_map<RE::FormID, std::array<float, kDebuffKinds>> g_debuffs; float DebuffNow() { static const auto t0 = std::chrono::steady_clock::now(); return std::chrono::duration<float>(std::chrono::steady_clock::now() - t0).count(); } }
+		namespace { std::unordered_map<RE::FormID, std::array<float, kDebuffKinds>> g_debuffs, g_debuffFrom; float DebuffNow() { static const auto t0 = std::chrono::steady_clock::now(); return std::chrono::duration<float>(std::chrono::steady_clock::now() - t0).count(); } }
 		void MarkDebuff(RE::Actor* a_a, int a_kind, float a_secs)
 		{
 			if (!a_a || a_kind < 0 || a_kind >= kDebuffKinds || a_a->IsDead()) return;
 			auto& m = g_debuffs[a_a->GetFormID()];
-			m[a_kind] = std::max(m[a_kind], DebuffNow() + a_secs);
+			const float now = DebuffNow();
+			if (now + a_secs >= m[a_kind]) {   // (renewed: its ring full again)
+				m[a_kind] = now + a_secs;
+				g_debuffFrom[a_a->GetFormID()][a_kind] = now;
+			}
 			if (g_debuffs.size() > 300) {
 				const float now = DebuffNow();
 				std::erase_if(g_debuffs, [now](const auto& e) { return std::all_of(e.second.begin(), e.second.end(), [now](float u) { return u < now; }); });
+				std::erase_if(g_debuffFrom, [](const auto& e) { return !g_debuffs.contains(e.first); });
 			}
+		}
+		float DebuffLeft(RE::FormID a_id, int a_kind)
+		{
+			const auto it = g_debuffs.find(a_id);
+			const auto jt = g_debuffFrom.find(a_id);
+			if (it == g_debuffs.end() || jt == g_debuffFrom.end() || a_kind < 0 || a_kind >= kDebuffKinds) return 0.0f;
+			const float until = it->second[a_kind], from = jt->second[a_kind];
+			return until > from ? std::clamp((until - DebuffNow()) / (until - from), 0.0f, 1.0f) : 0.0f;
 		}
 		std::uint32_t DebuffsOf(RE::FormID a_id)
 		{
