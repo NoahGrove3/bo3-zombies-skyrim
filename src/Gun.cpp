@@ -2971,10 +2971,10 @@ namespace coa
 						if (auto* g0 = o->AsGeometry(); g0 && smokeInfo.empty()) {
 							auto* ep0 = netimmerse_cast<RE::BSEffectShaderProperty*>(g0->GetGeometryRuntimeData().shaderProperty.get());
 							auto* m0 = ep0 ? static_cast<RE::BSEffectShaderMaterial*>(ep0->material) : nullptr;
-							smokeInfo = fmt::format("shape under {} (culled {}), its own culled {}, texture {}, colour {:.2f},{:.2f},{:.2f},{:.2f} x{:.2f}",
+							smokeInfo = fmt::format("shape under {} (culled {}), its own culled {}, texture {}, colour {:.2f},{:.2f},{:.2f} (alpha {:.0f}) x{:.2f}",
 								o->parent ? o->parent->name.c_str() : "none", o->parent && o->parent->GetAppCulled(), o->GetAppCulled(),
 								m0 ? m0->sourceTexturePath.c_str() : "none", m0 ? m0->baseColor.red : -1.0f, m0 ? m0->baseColor.green : -1.0f, m0 ? m0->baseColor.blue : -1.0f,
-								m0 ? m0->baseColor.alpha : -1.0f, m0 ? m0->baseColorScale : -1.0f);
+								m0 ? std::round(m0->baseColor.alpha) : -1.0f, m0 ? m0->baseColorScale : -1.0f);   // (its fading alpha rounded: the line said once, not every frame)
 						}
 						// (each wisp of Skyrim's inky smoke, over 2.2 s: it swells from a curl to a loose swirl, turns a little, lifts off the
 						// blade and fades in and out again - each its own phase, so the smoke is always rising somewhere along the edge)

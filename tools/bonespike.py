@@ -57,6 +57,6 @@ if __name__ == '__main__':
     # (finish turns a weapon's Z up into +Y; a thing stood on the ground keeps Z up - turned back first)
     back = lambda A: np.stack([A[:, 0], -A[:, 2], A[:, 1]], 1)
     M.add('bonespike', 'm0', back(V), back(N), UV, F)
-    mats = {'m0': 'diffuse=CurseOfAlduin\\classweap\\soulcaller_d.dds normal=CurseOfAlduin\\classweap\\soulcaller_n.dds spec=0.7 gloss=45 alpha=0 doublesided=0'}
+    mats = {'m0': 'diffuse=CurseOfAlduin\\classweap\\soulcaller_d.dds normal=CurseOfAlduin\\classweap\\soulcaller_n.dds spec=0.7 gloss=45 alpha=0 doublesided=1'}
     pw.ROUGH.pop('m0', None)
     pw.finish(M, 'bonespike', mats, None, 'WeaponBack')

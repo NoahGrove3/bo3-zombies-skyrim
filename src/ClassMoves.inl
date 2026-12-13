@@ -112,7 +112,7 @@ void SpikeCluster(const RE::NiPoint3& a_at, int a_n, float a_scale, float a_spre
 		const RE::NiPoint3 at = a_at + RE::NiPoint3{ std::cos(a) * d, std::sin(a) * d, 0.0f };
 		RE::NiMatrix3 turn;   // (leaning out from the cluster's middle, a little, each its own way round)
 		turn.SetEulerAnglesXYZ((rnd() - 0.5f) * 0.55f, (rnd() - 0.5f) * 0.55f, rnd() * 6.2832f);
-		Gun::GrowSink("CurseOfAlduin\\fx\\bonespike.nif", at, turn, a_scale * (0.75f + 0.45f * rnd()), 0.12f, 0.75f + 0.15f * rnd(), 75.0f * a_scale);
+		Gun::GrowSink("CurseOfAlduin\\fx\\bonespike.nif", at, turn, a_scale * (0.75f + 0.45f * rnd()), 0.12f, 1.1f + 0.2f * rnd(), 75.0f * a_scale);
 	}
 }
 void GreatbladeSwing(bool a_power)
