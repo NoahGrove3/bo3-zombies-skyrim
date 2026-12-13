@@ -574,6 +574,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   before (only Dec 6 stills). Radiant Strike (Tier I light) showed nothing on its hits; Pillar of Dawn (Tier II heavy) a white-violet
   pillar whiting out a third of the view (breaks "never screen-filling"); Radiant Orbit (Legendary) glowing violet orbs (breaks "no
   glowing balls"). Not changed yet - asked first.
+  His answer (Dec 12, ~23:55): "Let's remake the moves and model for the summoner class and I want to change the class name to
+  necromancer what weapon do you think best fits this class?" - the Summoner becomes the **Necromancer**; its weapon, model and moves
+  remade (my suggestion asked as a question: a bone staff).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
