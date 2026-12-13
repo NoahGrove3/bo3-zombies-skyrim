@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "1febcb4",
+  "sha": "80833c5",
   "date": "2026-12-12",
-  "label": "The Carian Wand's new tiers, the Catalyst's braided beam and debuffs, debuff coins on the enemy bar, FOV 60-120",
-  "extra": "The DLL and .asi from 1febcb4 with the fxmap from 14767b2. The game is closed."
+  "label": "Wands shoot at the end of their cast; bigger Tier I/II pebbles; the essence pop with the emblem",
+  "extra": "The DLL and .asi from 80833c5. The game is closed."
  },
  "systems": [
   {
@@ -4384,6 +4384,14 @@
   {
    "when": "2026-12-12",
    "sys": "wands",
+   "q": "Wand notes (22:09)",
+   "pick": "Tier I/II pebbles larger; every wand shoots at the end of its cast; the essence pop = the logo, smaller, + the amount",
+   "where": "chat",
+   "done": "Built in c91db7f-80833c5"
+  },
+  {
+   "when": "2026-12-12",
+   "sys": "wands",
    "q": "Wands (14:38)",
    "pick": "The aimed wand cast on every wand; either hand, two at once; the Catalyst a beam of all six Alchemist elements braided, every debuff at once",
    "where": "chat",
@@ -7263,6 +7271,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "80833c5",
+   "when": "2026-12-12 23:30",
+   "what": "Your notes (22:09): every wand - the Carian Wand, the Catalyst and the Wandering Star - now waits for its cast's own fire moment (0.31 s after you press, as the arm comes out; 0.6 s if a cast never plays): checked in the log, the first pebble leaves 11 ms after it and the Catalyst beam at 0.33 s. The Ricochet and Storm pebbles leave the tip at 1.6x the Base pebble and swell as they fly to about 3.5x at 10 m, a third slower (2400 a second) - a flat 3.5x flared into a white laser at the tip. The essence pop over a kill shows the whole Cursed Essence emblem (it had read the Dec 11 emblem's sheet wrong and showed a slice of it), about the number's height, centred with its +amount - not yet seen on film. Your Summoner staff ask: filmed for the first time - Radiant Strike showed nothing on its hits, Pillar of Dawn whites out a third of the view, Radiant Orbit is glowing orbs; not changed yet, asked first. Small calls: pebble sizes and speed above."
+  },
   {
    "sha": "1febcb4",
    "when": "2026-12-12 21:35",
