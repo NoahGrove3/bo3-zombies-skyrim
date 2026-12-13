@@ -613,6 +613,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (`outlineweapon.py gamenecro`: classweap/staff.nif the scythe at 2K, classweap/soulcaller.nif the greatblade at 4K); still to do before
   install: src/Classes.cpp OurLook for both (battleaxe / greatsword, no lent Animated Armoury or Fulcimentum look, the Soulcaller's
   enchantment and beam off, the old Radiant moves off), the names in the plugin, each shape checked under 65,535 triangles.
+  Installed (Dec 13, ~10:15, build 3889c96, assets copied with it): the scythe battleaxe-swung with the Iron Battleaxe's sounds (shapes
+  12-35k triangles each), the greatblade greatsword-swung (shapes 12-57k); the quarterstaff's Radiant Strike, Pillar of Dawn, Radiant
+  Orbit, its void-light tier look and fitted art off; the Soulcaller's beam off (no enchantment). Seen in game (stills, first-person
+  swing clips): both held right, hands on the grips. Filming note: a blind `key 28 menu` with the game window hidden behind File
+  Explorer opened the co-op party screen (nothing hosted - closed at once); the game window must be granted and in front (computer
+  use: Skyrimse) before load.sh.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

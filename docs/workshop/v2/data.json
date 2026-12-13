@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "80833c5",
-  "date": "2026-12-12",
-  "label": "Wands shoot at the end of their cast; bigger Tier I/II pebbles; the essence pop with the emblem",
-  "extra": "The DLL and .asi from 80833c5. The game is closed."
+  "sha": "3889c96",
+  "date": "2026-12-13",
+  "label": "The Necromancer's scythe and the Bonelord's Greatblade in game (models from your pictures)",
+  "extra": "The DLL and .asi from 3889c96, with the two models and their textures. The game is closed."
  },
  "systems": [
   {
@@ -4382,6 +4382,22 @@
  "decisions": [],
  "decided": [
   {
+   "when": "2026-12-13",
+   "sys": "necromancer",
+   "q": "How they're held; what goes in first",
+   "pick": "Scythe two hands, battleaxe swings; greatblade greatsword swings; models in game now, moves after",
+   "where": "chat",
+   "done": "Built and installed in 3889c96"
+  },
+  {
+   "when": "2026-12-13",
+   "sys": "necromancer",
+   "q": "The scythe and greatblade models",
+   "pick": "Greatblade: Approve, put in game. Scythe: make the blade tip shorter; straps hang down the shaft; then Approve",
+   "where": "chat",
+   "done": "Built and installed in 3889c96"
+  },
+  {
    "when": "2026-12-12",
    "sys": "wands",
    "q": "Wand notes (22:09)",
@@ -7271,6 +7287,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "3889c96",
+   "when": "2026-12-13 10:15",
+   "what": "Your two approved models in game: the Necromancer's Scythe (from your picture, shorter tip, straps hanging down the shaft) in the Summoner's class weapon's place, swung two-handed as a battleaxe; the Bonelord's Greatblade (from your picture) in the Soulcaller's Staff's place, swung as a greatsword. The quarterstaff's old moves (Radiant Strike, Pillar of Dawn, Radiant Orbit) and its void-light look are off, and the Soulcaller's beam is gone, until the Necromancer's tier looks and moves are built. Checked in game: both held right, hands on the grips (stills and first-person swing clips)."
+  },
   {
    "sha": "80833c5",
    "when": "2026-12-12 23:30",
@@ -22926,11 +22947,11 @@
    "id": "soulcaller",
    "key": "soulcaller",
    "cls": "summoner",
-   "name": "Soulcaller's Staff",
+   "name": "Bonelord's Greatblade",
    "el": "spirit",
    "look": "o2",
-   "who": "Summoner's wonder (The Ghost Pride)",
-   "text": "Hold to cast: each of the dead the beam kills gives a soul. Every 20 souls: a spectral sabre cat for 45 s (max 3).",
+   "who": "Necromancer's wonder",
+   "text": "A huge two-handed blade of fused bone, from your picture (in game, greatsword swings). Next: its swings throw bone spikes up from the ground ahead; every 20 kills a Bonelord rises beside you for 20 s.",
    "slots": [
     [
      "hold",
