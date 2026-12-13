@@ -387,6 +387,10 @@ namespace coa
 				logger::info("dev: pov {}", v);
 				return;
 			}
+			if (cmd == "necrosouls") {  // necrosouls <n>: (filming) souls already fed to the Necromancer's scythe toward its Soul-fed Blade
+				int n = 0; in >> n; Classes::NecroSouls(n);
+				return;
+			}
 			if (cmd == "filmcam" && player) {
 				// filmcam <dist> <side> <up> <look ahead> [look up]: (Noah, Dec 6: the Spells & Abilities clips - "third person, close ... make sure
 				// nothing is blocking the view") the free camera set behind you and to the side (side + is your right), up above your feet,
@@ -1108,8 +1112,6 @@ namespace coa
 						player ? player->GetPositionX() : 0.f, player ? player->GetPositionY() : 0.f, player ? player->GetPositionZ() : 0.f,
 						player && player->GetParentCell() ? player->GetParentCell()->GetFormEditorID() : "");
 				}
-			} else if (cmd == "necrosouls") {  // necrosouls <n>: (filming) souls already fed to the Necromancer's scythe toward its Soul-fed Blade
-				int n = 0; in >> n; Classes::NecroSouls(n);
 			} else if (cmd == "kit" && player) {  // kit <class 0-3> <tier 0-13>: (the Dec 3 play-test) that class, its whole kit at that tier,
 				// its weapon in your right hand and drawn - as the Tester's Kit page does, from the test channel
 				int c = -1, t = 0;
