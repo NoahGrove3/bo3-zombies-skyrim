@@ -305,6 +305,9 @@ namespace coa::Kit
 							// same (right) hand, and whatever the left hand held put back too
 							if (a_reequip && !ItemMenusOpen() && p->AsActorState()->IsWeaponDrawn()) {
 								auto* right = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F42);
+								// (Dec 13: the Necromancer's two-handed scythe - into its own both-hands slot; put in the right hand's slot it stayed on its
+								// sheath while the game counted it drawn, the hands empty)
+								if (auto* own = w->GetEquipSlot(); own && own->GetFormID() == 0x013F45) right = own;
 								auto* left = p->GetEquippedObject(true);
 								em->UnequipObject(p, w, nullptr, 1, right, false, false, false, true);
 								em->EquipObject(p, w, nullptr, 1, right, false, false, false, true);

@@ -3010,7 +3010,7 @@ namespace coa
 				auto* eq = p->GetEquippedObject(false);
 				auto* cam = RE::PlayerCamera::GetSingleton();
 				const bool first = cam && cam->IsInFirstPerson();
-				if (eq && Classes::SwordClass(eq) == 2 && p->AsActorState()->GetWeaponState() == RE::WEAPON_STATE::kDrawn) {
+				if (eq && (Classes::SwordClass(eq) == 2 || Classes::SwordClass(eq) == 0) && p->AsActorState()->GetWeaponState() == RE::WEAPON_STATE::kDrawn) {   // (Dec 13: and the Necromancer's scythe)
 					auto* root = p->Get3D(first);
 					auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
 					auto* hn = hand ? hand->AsNode() : nullptr;
@@ -3030,7 +3030,7 @@ namespace coa
 			auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
 			auto* hn = hand ? hand->AsNode() : nullptr;
 			int moved = 0;
-			for (const char* sheathName : { "WeaponAxe", "WeaponSword", "WeaponDagger", "WeaponMace" }) {
+			for (const char* sheathName : { "WeaponAxe", "WeaponSword", "WeaponDagger", "WeaponMace", "WeaponBack" }) {
 				auto* sh = root ? root->GetObjectByName(sheathName) : nullptr;
 				auto* sn = sh && sh != hand ? sh->AsNode() : nullptr;
 				if (!sn || !hn) continue;
