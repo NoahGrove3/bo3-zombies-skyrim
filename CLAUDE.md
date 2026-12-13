@@ -580,6 +580,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the ritual dagger); its magic **Bone and shadow** (black smoke, bone shards, a cold violet glow); the six summons **All undead** (the
   Dec 11 six - wolves, draugr, Ash Spawn, atronach, Dwemer, Spriggan - replaced; his six asked next); the model **Your ElevenLabs
   picture** (I write the prompt, he makes the picture, I build it 99% identical).
+  The six (Dec 13, ~00:30): "Use set A but switch skeletons to spectral wolves" - **Spectral wolves, Draugr, Ghost warrior, Wrathman,
+  Bonelord, Dragon Priest**. The scythe's moves: none of my first three ideas per tier - "tiers 1-3 need to make sense together".
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
