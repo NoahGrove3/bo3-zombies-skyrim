@@ -646,6 +646,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **Then his playthrough, then release (Dec 13, 16:39):** "I want the fully polished version and 100% mod completion then I will do a
   full Skyrim playthrough with my mod as one big playtest and document anything I need fixed or changed then after that it will be full
   released".
+- **Where step 1 stands (Dec 13, 18:10, build 14c9928 installed):** found in game - our effect-shader cards draw white or
+  bright through alpha but never dark (the scythe's black smoke invisible on billboards and on crossed cards alike; Skyrim's own inky
+  smoke drew only when white): black smoke needs lit (BSLightingShader) alpha cards next. The bone spike model draws when placed the
+  world-effect way (dev `look`), now how GrowSink hangs it; not yet seen from a swing - in the last clip the greatblade's heavy never
+  reached our swing hook (no "swing: heavy" in the log), to find first. Launching: the game starts from the Desktop folder's
+  "_Play The Curse of Alduin - Shortcut" (open File Explorer, Desktop, double-click; the desktop itself is hidden behind an MSI
+  window), and the game window is granted as Skyrimse by its full path.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
