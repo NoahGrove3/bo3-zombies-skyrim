@@ -623,6 +623,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   skull raised in 3D); the bone spikes on **Every swing** (small on lights, a bigger line on heavies); the greatblade's look
   **Always on, calm** (faint black smoke and a few bone shards at rest, flaring in a fight); order **Scythe tiers + moves first**,
   then the greatblade.
+  Then (11:00): "the handle on the greatsword looks too thick in my players hand" - the turned grip slimmed to 0.55 of the picture's
+  width (about 2 units round, a Skyrim greatsword's; `grip_scale`).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

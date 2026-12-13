@@ -89,7 +89,7 @@ W = {
     # the picture's outline (references/bonegreatblade/outline.png)
     'bonegreatblade': dict(length=120.0, foot=-23.0, tex_full=True, skulls=[], body=1.7, blade=0.9, metal=None, glass=None, black=True, rot=1,
                     src='build/bonegreatblade/up4.png', src_crop=(0, 100), src_scale=2.0, mask='references/bonegreatblade/outline.png',
-                    relief=0.30, smooth=1.2, sdf_blur=1.5, geo_relief=0.0, grip=(948, 0, 1182), grip_x=(205, 282), keep_frac=0.002, mask_erode=1,
+                    relief=0.30, smooth=1.2, sdf_blur=1.5, geo_relief=0.0, grip=(948, 0, 1182), grip_x=(205, 282), keep_frac=0.002, mask_erode=1, grip_scale=0.55,
                     skullrelief=[(398, 338, 70, 38, 3.4)],   # (Dec 13: the guard's skull raised in 3D, shaped by the picture's own light)
                     bladepoly=[(y - 100, 1279 - x) for x, y in [(470, 232), (700, 230), (900, 258), (1140, 276), (1268, 340),
                                (1140, 404), (900, 424), (700, 438), (470, 442)]]),
@@ -479,7 +479,8 @@ def build(key, picture, out):
         # turned on twice the rows overran it and the whole scythe went unseen in game)
         st = 3 * int(round(w.get('src_scale', 1.0)))
         pick = list(range(len(rows) - 1, -1, -st)) + ([0] if (len(rows) - 1) % st else [])
-        prof = [(Yv[-1], 0.0)] + [(Yv[i], max(rad[i], 2.0) * k) for i in pick] + [(Yv[0] + 0.01, 0.0)]
+        gs_ = w.get('grip_scale', 1.0)   # (Dec 13: "the handle on the greatsword looks too thick in my players hand" - the turned grip slimmer than the picture's)
+        prof = [(Yv[-1], 0.0)] + [(Yv[i], max(rad[i], 2.0) * k * gs_) for i in pick] + [(Yv[0] + 0.01, 0.0)]
         Vg, Ng, UVg, Fg = fl_.lathe(prof, 72)
         Vg = Vg + [(cax - cx) * k, 0, 0]
         UVg = np.stack([UVg[:, 0], (Yv[0] - Vg[:, 1]) / (Yv[0] - Yv[-1])], 1)
