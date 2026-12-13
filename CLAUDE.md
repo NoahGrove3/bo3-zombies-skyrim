@@ -586,6 +586,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   damage), Tier II heavy **Soul Rip** (the heavy tears the soul from every marked one within 8 m as a shadow wisp that heals you); the
   Legendary **Soul-fed blade** (each soul ripped feeds the scythe; at 10 it ignites in shadow for 8 s, and every hit marks and rips at
   once).
+  His picture (Dec 13, 01:23): "Here is the model I want for the necromancer class weapon. Make the weapon animation the shadow effect
+  seen In the image. Let's also remake the wonder for this class that fits better." (references/necroscythe/necro_eleven.png, his own
+  ElevenLabs art: a skull-headed scythe - cracked skull with violet eyes, a vertebra spine down the blade's back, violet runes on the
+  blade, a bone-and-leather bound shaft, a small skull and spike at the pommel; black smoke and bone shards trailing off the blade.) The
+  model 99% identical to it; its effect the picture's shadow (black smoke, violet runes, bone shards); the wonder (the Soulcaller's
+  Staff) to be remade - asked.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
