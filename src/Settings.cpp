@@ -12,7 +12,7 @@ namespace coa::Settings
 {
 	namespace
 	{
-		float g_melee = 1.3f, g_draw = 1.0f, g_fovFirst = 130.0f, g_fovThird = 120.0f, g_corpse = 10.0f, g_hp = 1.0f, g_dmg = 1.0f, g_bright = 1.5f;  // (Noah's own: 130 / 120 / 1.5)
+		float g_melee = 1.3f, g_draw = 1.0f, g_fovFirst = 120.0f, g_fovThird = 120.0f, g_corpse = 10.0f, g_hp = 1.0f, g_dmg = 1.0f, g_bright = 1.5f;  // (Noah's own: 120 (130 before the slider stopped at 120) / 120 / 1.5)
 		bool  g_shelter = true, g_follow = true, g_padPS = false, g_bankRev = false, g_diveInv = false;
 		bool  g_landSlide = true, g_trails = true;
 		int   g_limbs = 2;   // (Noah, Dec 1: limbs off / kills only / full - his MCM pick)
@@ -199,7 +199,7 @@ namespace coa::Settings
 					}
 				}
 			}
-			g_fovFirst = std::clamp(Read(L"General", L"fFovFirst", 130.0f), kFovMin, kFovMax);
+			g_fovFirst = std::clamp(Read(L"General", L"fFovFirst", 120.0f), kFovMin, kFovMax);
 			g_fovThird = std::clamp(Read(L"General", L"fFovThird", 120.0f), kFovMin, kFovMax);
 			// (Noah: the field-of-view slider's pop-up crashed the game) the Mod Configuration menu steps it instead, in 5s
 			// from 60: a step, when there, is the one the menu set (our own Esc menu writes both)
@@ -347,7 +347,7 @@ namespace coa::Settings
 		const float v = std::clamp(std::round(a_v), kFovMin, kFovMax);
 		(a_first ? g_fovFirst : g_fovThird) = v;
 		Write(L"General", a_first ? L"fFovFirst" : L"fFovThird", v, false);
-		Write(L"General", a_first ? L"iFovFirstStep" : L"iFovThirdStep", std::clamp(std::round((v - 60.0f) / 5.0f), 0.0f, 18.0f), true);
+		Write(L"General", a_first ? L"iFovFirstStep" : L"iFovThirdStep", std::clamp(std::round((v - 60.0f) / 5.0f), 0.0f, 12.0f), true);
 	}
 
 	int  PadKey(int a_action) { Ensure(); return a_action >= 0 && a_action < kKeys ? g_pad[a_action] : -1; }

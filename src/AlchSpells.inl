@@ -123,17 +123,20 @@ void Poison(RE::Actor* a_f, int a_t, float a_mult = 1.0f)
 	// the poison: 6% of one of the dead a second for 4 s, renewed by the stream, never stacked
 	if (m.until < g_alchClock + 0.5f) Gun::Burn(a_f, WholeHealth() * 0.06f * AlchPow(a_t) * a_mult, kPoisonSecs, 3);
 	m.until = g_alchClock + kPoisonSecs, m.tier = std::max(m.tier, a_t);
+	Gun::MarkDebuff(a_f, Gun::kDebuffPoison, kPoisonSecs);
 }
 void Weaken(RE::Actor* a_f, int a_t)
 {
 	if (!a_f || a_f->IsDead()) return;
 	auto& m = g_weakened[a_f->GetFormID()];
 	m.until = g_alchClock + kWeakSecs, m.tier = std::max(m.tier, a_t);
+	Gun::MarkDebuff(a_f, Gun::kDebuffWeak, kWeakSecs);
 }
 void Slow(RE::Actor* a_f, float a_secs)
 {
 	if (!a_f || a_f->IsDead()) return;
 	auto& until = g_slowedUntil[a_f->GetFormID()];
+	Gun::MarkDebuff(a_f, Gun::kDebuffFrost, a_secs);
 	if (until <= g_alchClock) {   // (half their speed while the mist is on them, given back a moment after)
 		a_f->AsActorValueOwner()->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, RE::ActorValue::kSpeedMult, -50.0f);
 		const float back = a_secs;
@@ -198,6 +201,7 @@ void VoidSalts(int a_t, float a_mult, float a_reach)
 	Gun::BlastSound("shock", end, 0.7f);
 	if (!first) return;
 	AlchHurt(first, 0.45f * AlchPow(a_t) * a_mult);
+	Gun::MarkDebuff(first, Gun::kDebuffShock, 1.5f);
 	const int    hops = a_t >= 2 ? 3 : 2;
 	const float  reach = (a_t >= 3 ? 900.0f : 450.0f) * a_reach;
 	std::vector<RE::Actor*> hit{ first };
@@ -214,7 +218,7 @@ void VoidSalts(int a_t, float a_mult, float a_reach)
 		const float delay = 0.07f * static_cast<float>(n + 1);
 		Tasks::Later(delay, [bolt, h0 = at->GetHandle(), h1 = next->GetHandle()]() { auto a0 = h0.get(); auto a1 = h1.get(); if (a0 && a1) bolt(a0.get(), a1.get()); });
 		Gun::QueueFx(AlchFx(kVoidSalts, "hit"), Gun::FoeCentre(next), 0.8f * a_reach, delay, 0.6f, false);
-		Tasks::Later(delay, [h = next->GetHandle(), a_t, a_mult]() { if (auto a = h.get(); a && !a->IsDead()) AlchHurt(a.get(), 0.3f * AlchPow(a_t) * a_mult); });
+		Tasks::Later(delay, [h = next->GetHandle(), a_t, a_mult]() { if (auto a = h.get(); a && !a->IsDead()) { AlchHurt(a.get(), 0.3f * AlchPow(a_t) * a_mult); Gun::MarkDebuff(a.get(), Gun::kDebuffShock, 1.5f); } });
 		hit.push_back(next);
 		at = next;
 	}
@@ -343,6 +347,7 @@ void AlchStreams(float a_delta)
 			int n = 0;
 			for (auto* f : foes) {
 				AlchHurt(f, 0.22f * AlchPow(t) * mult);
+				Gun::MarkDebuff(f, Gun::kDebuffDrain, 0.6f);
 				if (n++ < 2 && (static_cast<int>(g_alchClock * 10.0f) % 4 == 0)) Gun::QueueFx(AlchFx(kVampireDust, "hit"), Gun::FoeCentre(f), 0.6f, 0.0f, 0.6f, false);
 			}
 			if (n > 0) {

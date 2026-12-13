@@ -45,10 +45,45 @@
 		return out;
 	}
 	// every debuff of the six at once on one held, and its share of the beam's damage
+	// (Noah, Dec 12, 19:26: "make sure it gives the enemies the debuffs of the alchemist class" - his pick "Show each debuff on them") the
+	// held one wears each debuff's own look in turn, half a second each - Skyrim's own hit shaders: Firebolt's burning, Frostbite's rime,
+	// Lightning Bolt's sparks, the chaurus poison's green, the soul-violet of Deathbell's weakening - and Vampire Dust's drain (one look at
+	// a time, never six laid over one another; the pips over its bar show them all at once)
+	RE::TESEffectShader* HitShaderOf(RE::FormID a_spell)
+	{
+		auto* sp = RE::TESForm::LookupByID<RE::SpellItem>(a_spell);
+		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
+		return me ? me->data.effectShader : nullptr;
+	}
+	void CatLook(RE::Actor* a_f, int a_step)
+	{
+		if (!a_f || a_f->IsDead() || !a_f->Is3DLoaded()) return;
+		static RE::TESEffectShader* sh[5]{};
+		static bool got = false;
+		if (!got) {
+			got = true;
+			sh[0] = HitShaderOf(0x00012FD0);   // Firebolt
+			sh[1] = HitShaderOf(0x0002B96B);   // Frostbite
+			sh[2] = HitShaderOf(0x0002DD29);   // Lightning Bolt
+			sh[3] = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0010CC64);   // ChaurusPoisonFXShader
+			sh[4] = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin);
+			logger::info("alchemist: the Catalyst's looks - fire {} frost {} shock {} poison {} weaken {}", sh[0] != nullptr, sh[1] != nullptr, sh[2] != nullptr, sh[3] != nullptr, sh[4] != nullptr);
+		}
+		const int k = a_step % 6;
+		if (k < 5) { if (sh[k]) a_f->ApplyEffectShader(sh[k], 0.55f, nullptr, false, false, nullptr, false); }
+		else Gun::QueueFx(AlchFx(kVampireDust, "hit"), Gun::FoeCentre(a_f), 0.6f, 0.0f, 0.6f, false);
+	}
 	void CatTouch(RE::Actor* a_f, int a_t, bool a_arc, int& a_drained)
 	{
 		if (!a_f || a_f->IsDead()) return;
 		AlchHurt(a_f, 0.07f * FlaskShare(a_t));
+		Gun::MarkDebuff(a_f, Gun::kDebuffShock, 0.6f);   // (the beam's shock strand, and Void Salts' arc off it)
+		Gun::MarkDebuff(a_f, Gun::kDebuffDrain, 0.6f);
+		if (static float lookAt = 0; g_catClock >= lookAt) {
+			lookAt = g_catClock + 0.5f;
+			static int step = 0;
+			CatLook(a_f, step++);
+		}
 		SetAlight(a_f, a_t);
 		Slow(a_f, 1.0f);
 		Poison(a_f, a_t);

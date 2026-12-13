@@ -36,6 +36,7 @@ namespace coa::Classes
 		void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		void WandSpell(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		float WandEvery(RE::TESObjectWEAP* a_w);
+		bool WandRays(RE::TESObjectWEAP* a_w);
 		void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt);
 		void RayStop();
 		float AegisBlock(RE::Actor* a_by);
@@ -2953,16 +2954,17 @@ namespace coa::Classes
 			// (Dec 2, his ask: "revert the wand back to the original casting when holding it fires a spell every half a second")
 			// held, a bolt leaves its tip at once and every 0.5 s after, at every tier (the Arcane Ray it channelled from Tier II
 			// is retired; which spell each tier fires is his pick on the Weapons tab - until then, the glintstone bolt)
-			if (g_wandNext <= 0.0f && inHand) {
-				g_wandNext = WandEvery(w);   // (Dec 12: the Spectral greatsword once a second, the others twice)
-				WandSpell(p, w);   // (his picks, Dec 3: each tier's own spell - src/ClassMoves.inl)
+			if (WandRays(w) && inHand) RayTick(p, w, a_delta);   // (Dec 12: the Legendary Arcane ray pours while held)
+			else if (g_wandNext <= 0.0f && inHand) {
+				g_wandNext = WandEvery(w);   // (Dec 12: the Storm of pebbles four a second, the others twice)
+				WandSpell(p, w);   // (his picks, Dec 3 and Dec 12: each tier's own spell - src/ClassMoves.inl)
 			}
 		} else {
-			(void)&RayTick;   // (the retired hold's beam: kept, unused)
 			if (wasHeld) RayStop();
 			heldFor = 0.0f;
 		}
 		if (!inHand) RayStop();
+		if (!held || !inHand) RayTick(p, nullptr, a_delta);   // (the ray drawing back into the tip after you let go)
 		wasHeld = held;
 		g_wandHeld = held;
 		WandOrb(0, WandTipY(w), inHand, held, a_delta, left);
@@ -3809,10 +3811,12 @@ namespace coa::Classes
 			for (auto& s : g_shadow) if (s.acid && s.who.get().get() == a_f) {   // (hit again: renewed to its full 2 s, never doubled)
 				if (s.left < kAcidSeconds - 0.25f) Gun::Burn(a_f, perSec, kAcidSeconds - s.left, -1);
 				s.left = kAcidSeconds;
+				Gun::MarkDebuff(a_f, Gun::kDebuffAcid, kAcidSeconds);
 				AcidCloak(a_f, kAcidSeconds);
 				return;
 			}
 			Gun::Burn(a_f, perSec, kAcidSeconds, -1);
+			Gun::MarkDebuff(a_f, Gun::kDebuffAcid, kAcidSeconds);
 			g_shadow.push_back({ a_f->GetHandle(), kAcidSeconds, 0.0f, true });
 			AcidCloak(a_f, kAcidSeconds);
 		}

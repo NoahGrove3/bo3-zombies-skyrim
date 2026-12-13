@@ -624,7 +624,7 @@ namespace coa
 	namespace Settings
 	{
 		void HideOtherMcms();   // (Noah, Nov 28) only The Curse of Alduin's page in Mod Configuration: the others' names blanked in SkyUI's list
-		inline constexpr float kFovMin = 60.0f, kFovMax = 150.0f;   // (Noah, Dec 12: "Make the fov slider for first and third person 60-200" - his pick 60-150, past which the view stretches)
+		inline constexpr float kFovMin = 60.0f, kFovMax = 120.0f;   // (Noah, Dec 12, 19:26: "For the fov make the slider only go from 60-120 so the arms don't look too distorted")
 		inline constexpr int   kShrineKeys = 7;    // the shrine's keys: roll, reforge, perk, shout, leave, bond the dragon, call a bow
 		inline constexpr int   kKeys = 9;          // ... and (Noah, Nov 28: the Keybinds tab) the Codex and the co-op party
 		inline constexpr int   kKeyCodex = 7, kKeyParty = 8;
@@ -973,6 +973,12 @@ namespace coa
 		void                  SunBeamOff();
 		void                  CatBeamLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 12) the Catalyst Wand's braided beam
 		void                  CatBeamOff();
+		void                  ArcaneRayLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 12) the Carian Wand's Legendary ray
+		void                  ArcaneRayOff();
+		// (Dec 12) the debuffs on a foe, for the pips over its bar: fire, frost (slowed or frozen), shock, poison, weakened, drained, acid
+		enum DebuffKind : int { kDebuffFire, kDebuffFrost, kDebuffShock, kDebuffPoison, kDebuffWeak, kDebuffDrain, kDebuffAcid, kDebuffKinds };
+		void                  MarkDebuff(RE::Actor* a_a, int a_kind, float a_secs);
+		std::uint32_t         DebuffsOf(RE::FormID a_id);
 		RE::NiPoint3          ViewmodelToWorld(const RE::NiPoint3& a_at);   // a point on the first-person arms where it shows on screen in the world's view
 		void                  DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz);   // (the Flask Lock Pistol in the hand: its turn in degrees and offset, tuned in game)
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share);   // every one of the dead along a line struck (share of one's health); those struck
@@ -1417,7 +1423,7 @@ namespace coa
 			std::string questNote;        // quest news in the tracker
 			// the quest's objective marker: where on screen (0..1), in front of you or not, how far (units), what
 			// floating health bars over the wounded undead near you (screen x, y 0..1, health 0..1, a name for the great ones)
-			struct EnemyBar { float x, y, frac, scale; std::string name; std::uint32_t color; std::uint32_t id{ 0 }; int rank{ 0 }; int fury{ 0 }; };  // rank 0 risen, 1 elite / great, 2 champion, 3 another foe; fury: the fire round it (0 none, 1 special, 2 elite, 3 champion)
+			struct EnemyBar { float x, y, frac, scale; std::string name; std::uint32_t color; std::uint32_t id{ 0 }; int rank{ 0 }; int fury{ 0 }; std::uint32_t debuffs{ 0 }; };  // rank 0 risen, 1 elite / great, 2 champion, 3 another foe; fury: the fire round it (0 none, 1 special, 2 elite, 3 champion)
 			std::vector<EnemyBar> enemyBars;
 			// the ritual circle (Circle / Hold rites): its words over the altar, progress, reset flash
 			bool        ringOn{ false }, ringHold{ false };

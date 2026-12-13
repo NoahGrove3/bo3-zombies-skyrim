@@ -286,6 +286,40 @@ namespace Props
 		for (auto& f : g_cbeam.segs) f.Detach();
 		g_cbeam.segs.clear();
 	}
+	// a beam laid in 256-unit pieces from a to b (its <prefix>_head/_mid/_tip/_one models), every piece turned a_spin round the line
+	void PieceBeamLay(SBeam& a_beam, const char* a_prefix, const RE::NiPoint3& a, const RE::NiPoint3& b, float a_spin)
+	{
+		const RE::NiPoint3 d = b - a;
+		const float len = d.Length();
+		const int n = std::clamp(static_cast<int>(std::ceil(len / kGSeg)), 1, 40);
+		auto model = [n, a_prefix](int i) {
+			return fmt::format("CurseOfAlduin\\fx\\{}_{}.nif", a_prefix, n == 1 ? "one" : i == 0 ? "head" : i == n - 1 ? "tip" : "mid");
+		};
+		if (static_cast<int>(a_beam.segs.size()) != n) {
+			for (auto& f : a_beam.segs) f.Detach();
+			a_beam.segs.clear();
+			for (int i = 0; i < n; ++i) a_beam.segs.emplace_back(model(i));
+		}
+		RE::NiMatrix3 roll;
+		roll.entry[0][0] = std::cos(a_spin), roll.entry[0][1] = 0.0f, roll.entry[0][2] = std::sin(a_spin);
+		roll.entry[1][0] = 0.0f, roll.entry[1][1] = 1.0f, roll.entry[1][2] = 0.0f;
+		roll.entry[2][0] = -std::sin(a_spin), roll.entry[2][1] = 0.0f, roll.entry[2][2] = std::cos(a_spin);
+		RE::NiPoint3 prev = a;
+		for (int i = 0; i < n; ++i) {
+			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
+			a_beam.segs[i].Place(prev, Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f) * roll, std::max(0.01f, (next - prev).Length() / kGSeg));
+			prev = next;
+		}
+	}
+	// (Noah, Dec 12, 19:26: the Carian Wand's Legendary - his pick "Arcane ray": held, a thin steady blue ray from the wand's tip that
+	// burns through a line of the dead; tools/arcaneray.py)
+	SBeam g_aray;
+	void ArcaneRayOff()
+	{
+		for (auto& f : g_aray.segs) f.Detach();
+		g_aray.segs.clear();
+	}
+	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f); }
 	void CatBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b)
 	{
 		const RE::NiPoint3 d = b - a;

@@ -3096,6 +3096,30 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					if (pale > b.frac) dl->AddRectFilled({ a.x + w * b.frac, a.y }, { a.x + w * pale, z.y }, Fade(IM_COL32(232, 214, 186, 170), al));
 					const ImU32 lit = b.rank == 2 ? IM_COL32(214, 72, 46, 255) : IM_COL32(186, 34, 30, 255), deep = IM_COL32(110, 16, 16, 255);
 					dl->AddRectFilledMultiColor(a, { a.x + w * b.frac, z.y }, Fade(lit, al), Fade(lit, al), Fade(deep, al), Fade(deep, al));
+					// (Noah, Dec 12, 19:26: "Showing debuffs above the enemy health bar like a small circle of the debuffs element ... make them
+					// centered and if there are multiple it stacks next to the other ones shown. Don't make them too large either") a small
+					// coin for each debuff on it, in its element's colour, side by side, centred over the bar (and over its name)
+					if (b.debuffs) {
+						static constexpr ImU32 kPip[7][2] = {   // (lit middle, deep rim) fire, frost, shock, poison, weakened, drained, acid
+							{ IM_COL32(255, 168, 70, 255), IM_COL32(170, 52, 10, 255) },  { IM_COL32(200, 236, 255, 255), IM_COL32(60, 130, 200, 255) },
+							{ IM_COL32(196, 186, 255, 255), IM_COL32(86, 70, 220, 255) }, { IM_COL32(120, 210, 110, 255), IM_COL32(30, 100, 40, 255) },
+							{ IM_COL32(206, 140, 255, 255), IM_COL32(96, 30, 150, 255) }, { IM_COL32(255, 110, 120, 255), IM_COL32(130, 10, 24, 255) },
+							{ IM_COL32(220, 255, 90, 255), IM_COL32(100, 150, 10, 255) } };
+						int n = 0;
+						for (int d = 0; d < 7; ++d) if (b.debuffs & (1u << d)) ++n;
+						const float r = std::round(4.0f * k * sc), gap = std::round(3.0f * k * sc);
+						float nameH = 0;
+						if ((b.rank == 1 || b.rank == 2) && !b.name.empty()) nameH = std::max(10.0f * k, 12.0f * k * sc) * 1.2f + 3 * k;
+						const float cy = a.y - 2 * k - nameH - r - 3 * k;
+						float x = c.x - (n * 2 * r + (n - 1) * gap) * 0.5f + r;
+						for (int d = 0; d < 7; ++d) {
+							if (!(b.debuffs & (1u << d))) continue;
+							dl->AddCircleFilled({ x, cy }, r + 1.2f * k, Fade(IM_COL32(6, 6, 8, 200), al), 16);   // (a dark edge, so it reads on any sky)
+							dl->AddCircleFilled({ x, cy }, r, Fade(kPip[d][1], al), 16);
+							dl->AddCircleFilled({ x - r * 0.15f, cy - r * 0.2f }, r * 0.58f, Fade(kPip[d][0], al), 14);
+							x += 2 * r + gap;
+						}
+					}
 					if (b.rank == 1 || b.rank == 2) {  // a small diamond at each end, as Edge's dividers
 						if (!Hud::kTally) for (float x : { a.x - 6 * k, z.x + 6 * k }) {
 							dl->AddQuadFilled({ x, c.y - 3 * k }, { x + 3 * k, c.y }, { x, c.y + 3 * k }, { x - 3 * k, c.y }, Fade(kGold, al));

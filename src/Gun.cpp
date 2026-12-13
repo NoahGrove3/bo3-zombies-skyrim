@@ -2128,7 +2128,7 @@ namespace coa
 		// (the Tablet's donated weapons, src/Tablet.cpp) the zones' and the blows' own pieces, for others
 		std::vector<RE::Actor*> FoesNear(const RE::NiPoint3& a_at, float a_radius) { return Foes(a_at, a_radius); }
 		void HitShare(RE::Actor* a_target, float a_share) { if (a_target && !a_target->IsDead()) Damage(a_target, Director::RoundHealth() * gen::kRounds.hpScale * a_share, false, false, true); }
-		void Freeze(RE::Actor* a_target, float a_seconds) { if (a_target && !a_target->IsDead()) FreezeSolid(a_target, a_seconds); }
+		void Freeze(RE::Actor* a_target, float a_seconds) { if (a_target && !a_target->IsDead()) { MarkDebuff(a_target, kDebuffFrost, a_seconds); FreezeSolid(a_target, a_seconds); } }
 		// (Noah: "the heavy attack for Sealbreaker doesn't do anything" - with Precision and MCO the hit's power-attack flag never
 		// came: no "(heavy)" in the log all night) a power attack told by the swing your body is making
 		bool PlayerPowerAttack() { auto* p = RE::PlayerCharacter::GetSingleton(); return p && PowerAttacking(p); }
@@ -2175,6 +2175,7 @@ namespace coa
 		// (Noah: the Alchemist's Shadowflame mace) a burn: a_perSecond of damage for a_seconds, the Gun's own damage-over-time
 		void  Burn(RE::Actor* a_target, float a_perSecond, float a_seconds, int a_fec)
 		{
+			if (a_fec == 0) MarkDebuff(a_target, kDebuffFire, a_seconds); else if (a_fec == 3) MarkDebuff(a_target, kDebuffPoison, a_seconds);
 			if (a_target && !a_target->IsDead() && a_perSecond > 0 && a_seconds > 0) g_dots.push_back({ a_target->GetHandle(), a_perSecond, a_seconds, a_fec });
 		}
 
@@ -2216,6 +2217,31 @@ namespace coa
 		void SunBeamOff() { Props::SunBeamOff(); }
 		void CatBeamLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::CatBeamLay(a_from, a_to); }
 		void CatBeamOff() { Props::CatBeamOff(); }
+		void ArcaneRayLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::ArcaneRayLay(a_from, a_to); }
+		void ArcaneRayOff() { Props::ArcaneRayOff(); }
+		// (Noah, Dec 12, 19:26: "Showing debuffs above the enemy health bar like a small circle of the debuffs element would be awesome make
+		// them centered and if there are multiple it stacks next to the other ones shown. Don't make them too large either") each foe's
+		// lasting marks - which element's debuff is on it, and until when
+		namespace { std::unordered_map<RE::FormID, std::array<float, kDebuffKinds>> g_debuffs; float DebuffNow() { static const auto t0 = std::chrono::steady_clock::now(); return std::chrono::duration<float>(std::chrono::steady_clock::now() - t0).count(); } }
+		void MarkDebuff(RE::Actor* a_a, int a_kind, float a_secs)
+		{
+			if (!a_a || a_kind < 0 || a_kind >= kDebuffKinds || a_a->IsDead()) return;
+			auto& m = g_debuffs[a_a->GetFormID()];
+			m[a_kind] = std::max(m[a_kind], DebuffNow() + a_secs);
+			if (g_debuffs.size() > 300) {
+				const float now = DebuffNow();
+				std::erase_if(g_debuffs, [now](const auto& e) { return std::all_of(e.second.begin(), e.second.end(), [now](float u) { return u < now; }); });
+			}
+		}
+		std::uint32_t DebuffsOf(RE::FormID a_id)
+		{
+			const auto it = g_debuffs.find(a_id);
+			if (it == g_debuffs.end()) return 0;
+			const float now = DebuffNow();
+			std::uint32_t m = 0;
+			for (int k = 0; k < kDebuffKinds; ++k) if (it->second[k] > now) m |= 1u << k;
+			return m;
+		}
 		RE::NiPoint3 ViewmodelToWorld(const RE::NiPoint3& a_at) { return Props::ViewmodelToWorld(a_at); }
 		void DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz)
 		{

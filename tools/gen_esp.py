@@ -796,7 +796,7 @@ SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so th
 }
 TIER_TEXT = {   # (the look's enchantment on the item card: what this tier adds)
     'radiant': ("Light attacks throw void-light bolts.", "Heavy attacks call a pillar of the Void on your target.", "Heavy attacks call a great pillar of the Void."),
-    'carian': ("A crescent of moonlight that cuts through a line of the dead, every 0.5 s.", "A spectral greatsword sweeps across the front of you, throwing the dead back, once a second.", "A swarm of twelve stars bursts out and hunts the dead nearby, every 0.5 s."),
+    'carian': ("The pebble ricochets from the one it strikes to two more nearby.", "A storm of pebbles: four a second while held, each bouncing once.", "Hold for the Arcane Ray: a thin, steady ray of blue light that burns through every one of the dead along it."),
     'alch': ("Hooking Slash: each light blow that lands coats the dead in acid (5 s burn).", "Acid Ball: a light swing throws a glob of acid that bursts 5 m round (every 2 s).", "Acid Shockwave: a heavy blow sends a ring of acid 5 m round you (every 5 s)."),
     'ss': ("Light attacks fire bolts of that element.", "Heavy attacks raise a tornado that casts your spell on all it hits.", "Heavy attacks raise a great tornado."),
     'slayer': ("Light: golden fireballs. Heavy: a rain of golden fireballs.",) * 3,

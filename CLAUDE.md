@@ -547,6 +547,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   sparks Skyrim's Shock impact only. Seen in game and dropped: Dragonborn's constellation burst and the metal sparks (each carried a
   light that bloomed into a sunburst), Absorb's impact (a glowing ball), Azura's Star crystals (a sunburst), the bound sword (never
   showed). Filming: the midday sun's glare bloomed behind casts - film.sh takes HOUR=16.
+- **The Carian Wand's tiers again, FOV 120, debuff pips (Dec 12, 19:26):** "Keep the carian wand pebble that looks great so does the
+  catalyst wand but for the catalyst make sure it gives the enemies the debuffs of the alchemist class. I want to give tier 1-3 for the
+  carian wand different abilities that make more sense with a wand weapon. For the fov make the slider only go from 60-120 so the arms
+  don't look too distorted." His picks: Tier I **Ricochet pebble** (bounces to 2 more), "Make storm of pebbles tier 2" (4 a second
+  while held), "Make arcane ray the tier 3 ability" (held, a thin steady blue ray burning through a line; tools/arcaneray.py); the Moon
+  slash, Spectral greatsword and Star swarm removed. The Catalyst: **Show each debuff on them** (each element's own look in turn on the
+  held one) and **Show them on the enemy bar** - "Showing debuffs above the enemy health bar like a small circle of the debuffs element
+  would be awesome make them centered and if there are multiple it stacks next to the other ones shown. Don't make them too large
+  either" (every foe's debuffs from any source: Gun::MarkDebuff / DebuffsOf, drawn in src/Hud.cpp over the bar).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

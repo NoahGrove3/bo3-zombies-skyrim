@@ -1954,6 +1954,7 @@ namespace coa
 					b.name = other ? std::string(n.a->GetDisplayFullName()) : champ ? g_champ.name : great ? std::string(gen::kEnemies[n.row].label) : std::string();
 					b.rank = other ? 3 : champ ? 2 : great ? 1 : 0;
 					b.color = 0xC03028;  // every foe bleeds red; toughness shows as fire round the plate
+					b.debuffs = Gun::DebuffsOf(b.id);
 					b.fury = other ? 0 : champ ? 3 : (gen::kEnemies[n.row].elite || gen::kEnemies[n.row].kind == 1) ? 2 : (gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].specialRound) ? 1 : 0;
 					bars.push_back(std::move(b));
 				}
