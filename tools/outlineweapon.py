@@ -876,13 +876,15 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         ins = _Path(c_).contains_points(c_ + nr * 0.6); nr[ins] *= -1
         fx = pw.Fx(); n = 0; last = -99.0
         for i in range(len(c_)):
-            if seg[i] - last < 4.2: continue
+            if seg[i] - last < 4.6: continue
             last = seg[i]
-            hs = rng.uniform(2.2, 3.4); at = c_[i] + nr[i] * rng.uniform(0.2, 0.8)
-            A = kit(np.array([[at[0], at[1] + hs * 0.5, rng.uniform(-0.6, 0.6)]]))[0]
+            # (Dec 13 in game: at 2-3 units and near-black they vanished against the grass - larger, standing further off the edge, and a
+            # dark violet-grey that still reads as black smoke against both the ground and the sky)
+            hs = rng.uniform(3.4, 5.2); at = c_[i] + nr[i] * rng.uniform(0.8, 2.0)
+            A = kit(np.array([[at[0], at[1] + hs * 0.6, rng.uniform(-0.8, 0.8)]]))[0]
             cu, cv = 1 / 16, 1 / 8
             fx.L.append(f'shape necro_smoke_{n:02d} tex=Effects\\fxsmokenecroanim.dds palette=Effects\\Gradients\\gradsmokedark.dds '
-                        f'color=0.16,0.12,0.2,1 scale={rng.uniform(0.9, 1.2):.2f} blend=alpha billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f} '
+                        f'color=0.46,0.38,0.56,1 scale={rng.uniform(0.9, 1.2):.2f} blend=alpha billboard=2 at={A[0]:.3f},{A[1]:.3f},{A[2]:.3f} '
                         f'flip=16x8 fps={rng.uniform(26, 34):.1f} phase={rng.uniform(0, 4.2):.2f}')
             for Xv, Yv, uu, vv in ((-hs, hs, 0, 0), (hs, hs, cu, 0), (hs, -hs, cu, cv), (-hs, -hs, 0, cv)):
                 fx.L.append(f'v {Xv:.3f} {Yv:.3f} 0 {uu} {vv} 1 1 1 0.9')
@@ -895,11 +897,11 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         for j in range(10):
             fi = F0[isb0][rng.integers(len(cand))]
             p0 = Vb[fi].mean(0); uv0 = body['UV'][fi].mean(0)
-            L_ = rng.uniform(1.1, 1.9); W_ = rng.uniform(0.28, 0.5)
+            L_ = rng.uniform(2.8, 4.2); W_ = rng.uniform(0.6, 1.0)   # (Dec 13 in game: at 1-2 units they could not be seen)
             ax = np.array([rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.5, 0.5)]); ax /= np.linalg.norm(ax)
             up_ = np.cross(ax, [0, 0, 1.0]); up_ /= np.linalg.norm(up_) + 1e-9; sd_ = np.cross(ax, up_)
             ring = [up_ * W_ * rng.uniform(0.7, 1.2), sd_ * W_ * 0.7, -up_ * W_ * rng.uniform(0.6, 1.1), -sd_ * W_ * 0.8]
-            ctr = p0 + np.array([0, 0, rng.choice([-1, 1]) * rng.uniform(1.5, 2.6)])
+            ctr = p0 + np.array([0, 0, rng.choice([-1, 1]) * rng.uniform(2.6, 4.0)])
             Vs = np.array([ctr + ax * L_ * 0.55, ctr - ax * L_ * 0.45] + [ctr + r_ for r_ in ring])
             Fs = [(0, 2 + k, 2 + (k + 1) % 4) for k in range(4)] + [(1, 2 + (k + 1) % 4, 2 + k) for k in range(4)]
             Ns = Vs - ctr; Ns /= np.linalg.norm(Ns, axis=1, keepdims=True) + 1e-9

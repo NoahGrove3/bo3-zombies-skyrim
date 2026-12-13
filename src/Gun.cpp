@@ -2954,7 +2954,7 @@ namespace coa
 			const float sec = std::chrono::duration<float>(std::chrono::steady_clock::now().time_since_epoch()).count();
 			const bool fed = a_tier >= 3 && Classes::NecroFed();
 			static std::unordered_map<RE::BSLightingShaderProperty*, float> base;
-			static std::unordered_map<RE::NiAVObject*, RE::NiPoint3> rest;
+			static std::unordered_map<RE::NiAVObject*, RE::NiPoint3> rest, centre;
 			static std::string said;
 			std::string now;
 			for (int k = 0; k < 2; ++k) {
@@ -2969,12 +2969,19 @@ namespace coa
 						if (mi >= 6 && mi <= 15) {   // a bone shard
 							o->SetAppCulled(a_tier < 3);
 							const auto r = rest.try_emplace(o, o->local.translate).first->second;
-							if (a_tier >= 3) {
+							// (Dec 13 in game: turned and shrunk about the model's origin - the grip - the shards swung away and slid down the
+							// shaft) each shard's own centre, read once from its bound while it still stands at rest, is what it turns about
+							auto ci = centre.find(o);
+							if (ci == centre.end() && o->parent && o->worldBound.radius > 0.0f)
+								ci = centre.emplace(o, o->parent->world.Invert() * o->worldBound.center).first;
+							if (a_tier >= 3 && ci != centre.end()) {
 								const float ph = std::fmod(sec / 2.4f + mi * 0.137f, 1.0f);
 								const float side = (mi % 2) ? 1.0f : -1.0f;
-								o->local.translate = r + RE::NiPoint3{ -1.2f - 2.4f * ph, 3.5f * ph, side * 2.2f * ph };
-								o->local.scale = std::max(0.05f, 1.0f - ph * ph);
-								o->local.rotate.SetEulerAnglesXYZ(sec * (0.9f + 0.1f * mi), sec * 0.6f, mi * 0.7f);
+								const float s = std::max(0.05f, 1.0f - ph * ph);
+								RE::NiMatrix3 R; R.SetEulerAnglesXYZ(sec * (0.9f + 0.1f * mi), sec * 0.6f, mi * 0.7f);
+								const RE::NiPoint3 c = ci->second;
+								o->local.rotate = R; o->local.scale = s;
+								o->local.translate = r + c - (R * c) * s + RE::NiPoint3{ -2.0f - 3.0f * ph, 6.0f * ph, side * 3.0f * ph };
 							}
 						} else if (mi <= 5 && mi != 4) {   // the blade and head (the grip has no runes)
 							if (auto* g = o->AsGeometry()) {
