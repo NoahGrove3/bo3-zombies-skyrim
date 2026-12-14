@@ -5349,7 +5349,8 @@ namespace coa::Classes
 			float dmg = kCatStrength;
 			if (auto* wolf = SoulWolf(); wolf && wolf->race && base->race && base->race->data.unarmedDamage > 0.0f) dmg = kCatStrength * wolf->race->data.unarmedDamage / base->race->data.unarmedDamage;
 			const float z = p->GetAngleZ();
-			const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ std::sin(z) * 170.0f, std::cos(z) * 170.0f, 0.0f };
+			// (Dec 13 on film: the Bone Colossus rising 2.4 m off, its portal and flames filled the whole view blue - it rises 7 m ahead)
+			const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ std::sin(z) * 500.0f, std::cos(z) * 500.0f, 0.0f };
 			++g_soulPending;
 			// (Noah, Nov 27 final: "the spectral cat should spawn from skyrims purple portals") Skyrim's own conjuring portal opens
 			// first, and the cat steps out of it as it turns
@@ -5365,7 +5366,7 @@ namespace coa::Classes
 					c->SetScale(kCatScale);
 					c->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, kCatStrength);   // (its own blows, three times their weight)
 					g_soulWolves.push_back({ c->GetHandle(), 0.0f });
-					logger::info("summoner: a spectral sabre cat leaps out ({:.0f} health, bite x{:.2f}, {} out)", hp, dmg, g_soulWolves.size());
+					logger::info("summoner: the Bonelord rises ({:.0f} health, bite x{:.2f}, {} out)", hp, dmg, g_soulWolves.size());
 				}
 			});
 			Gun::BlastSound("lightmassive", p->GetPosition(), 0.6f);
