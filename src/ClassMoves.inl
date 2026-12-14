@@ -128,11 +128,14 @@ void GreatbladeSwing(bool a_power)
 	Tasks::Later(0.15f, [] {   // (Dec 13 on film: at 0.3 s it left after the blade had landed)
 		Gun::SlashSpec sl;
 		sl.model = "CurseOfAlduin\\fx\\shadow_cleave.nif";
-		sl.trail = "CurseOfAlduin\\fx\\shadow_cleave_trail.nif", sl.trailEvery = 22.0f, sl.trailScale = 1.0f;
-		sl.from = Gun::SwingFrom();
+		// (Noah, Dec 13, 21:12: "a dark purple mist trail") lengths of violet mist the wave's own shape, laid close so they run together
+		sl.trail = "CurseOfAlduin\\fx\\shadow_cleave_trail.nif", sl.trailEvery = 14.0f, sl.trailScale = 1.0f;
 		sl.dir = Gun::SwingDir();
-		sl.roll = Gun::SwingRoll(sl.dir);
-		sl.speed = 1500.0f, sl.range = 700.0f, sl.radius = 120.0f;
+		// (Noah, Dec 13, 21:10: "looks like ')' flying ... not facing the right way" - his pick "Flat wave, curve forward") the wave flies
+		// level, never rolled to the blade's angle; it sets off 2 m out, so its swept-back tips (6.4 m across) never close round the view
+		sl.from = Gun::SwingFrom() + sl.dir * 150.0f;
+		sl.roll = 0.0f;
+		sl.speed = 1500.0f, sl.range = 700.0f, sl.radius = 220.0f;   // (it cuts as wide as it's drawn)
 		sl.stopOnHit = false, sl.throughWorld = true, sl.scale = 1.0f;
 		sl.bolt = true;   // (Dec 13 on film: grown from a third of its size it missed the dead beside you and barely showed)
 		sl.damage = 0.0f, sl.share = 0.5f;

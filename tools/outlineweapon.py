@@ -776,7 +776,7 @@ def game_scythe(key='greatscythe'):
     print('game:', key)
 
 
-def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None, tex=(4096, 2048), split=False, necro=False):
+def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None, tex=(4096, 2048), split=False, necro=False, shards=True):
     """(Noah, Dec 10, 21:43: "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my scythe as
     in the imagine provided" - his picks "Swap the model too", "Veins always, fire flares in combat") the Void Reaper as the game's
     Shadowflame Scythe (same model path): cut on his picture's traced outline, its colours at 4K, its violet veins and eye ring its own
@@ -920,7 +920,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         # the shards: chips of bone (an uneven long double point), along the blade's back, each its UVs on a bit of the picture's bone
         Vb = body['V']; nb = len(Vb) // 2
         cand = np.nonzero(isb0)[0]
-        for j in range(10):
+        for j in (range(10) if shards else []):   # (Noah, Dec 13, 21:10: "Remove the floating bone effect" - none laid now)
             fi = F0[isb0][rng.integers(len(cand))]
             p0 = Vb[fi].mean(0)
             # (Dec 13 in game: a chip coloured from where it sat came out rune-violet - each takes its colour from a bit of the picture's
@@ -997,8 +997,9 @@ if __name__ == '__main__':
     # (Dec 13: the Necromancer's two, from his pictures - approved) the scythe in the Summoner's class weapon's file, the greatblade in
     # the Soulcaller's Staff's (the wonder it replaces); both violet-lit where the picture glows
     if sys.argv[1] == 'gamenecro':
-        game_voidreaper('necroscythe', 'staff', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(2048, 1024), split=True, necro=True)
-        game_voidreaper('bonegreatblade', 'soulcaller', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(4096, 2048), split=True)
+        game_voidreaper('necroscythe', 'staff', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(2048, 1024), split=True, necro=True, shards=False)
+        # (Noah, Dec 13, 21:10: "just the dark purple mist effect [surrounding] the blade") the greatblade takes the scythe's violet mist shell too
+        game_voidreaper('bonegreatblade', 'soulcaller', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(4096, 2048), split=True, necro=True, shards=False)
         sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])

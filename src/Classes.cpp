@@ -5403,16 +5403,12 @@ namespace coa::Classes
 				}
 				// (his pick, its fire "Tint it violet") every effect on its body - its flame cloak, its burning bones - turned the robe's
 				// violet, again each half second as new flames come on; its bones themselves untouched
+				// (Dec 13 in game: its flames stayed red - Skyrim's fire takes its colour from a ramp, not the base colour) every effect on
+				// its body laid on our violet fire ramp (textures\CurseOfAlduin\fx\pal_purple.dds), its flames kept; each shape only once
 				static float tintT = 0;
 				if ((tintT -= a_delta) <= 0.0f || fresh) {
 					tintT = 0.5f;
-					RE::BSVisit::TraverseScenegraphGeometries(w->Get3D(), [](RE::BSGeometry* g) {
-						if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()))
-							if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
-								m->baseColor.red = 0.62f, m->baseColor.green = 0.32f, m->baseColor.blue = 1.0f;
-							}
-						return RE::BSVisit::BSVisitControl::kContinue;
-					});
+					Gun::TintPal(w->Get3D(), "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
 				}
 			}
 			for (auto& [h, age] : g_soulWolves) {
@@ -5429,7 +5425,7 @@ namespace coa::Classes
 					toldFull = false;
 					CallCat(p);
 				} else if (!std::exchange(toldFull, true)) {
-					Hud::Banner("THE PRIDE IS FULL - THE NEXT CAT WAITS", 2.0f);
+					Hud::Banner("THE BONELORD STILL STANDS - THE NEXT WAITS", 2.0f);   // (Noah, Dec 13: "only one colossus at a time")
 				}
 			}
 			auto* c = p->GetMagicCaster(RE::MagicSystem::CastingSource::kRightHand);

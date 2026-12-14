@@ -6,8 +6,8 @@ even moon of shadow (not the sickle's hooked acid cut), built from Skyrim's own 
   textures\\effects\\fxglowspotlinear.dds      sampled across its middle: one thin line of pale violet light, the cutting edge
   textures\\effects\\fxglowysparksmoving.dds   its sheet of fine glints: violet motes shed off the trailing side
 
-  shadow_cleave.nif        the cleave (+Y its flight; the moon standing across it, X across and Z up, so it faces you as it flies)
-  shadow_cleave_trail.nif  one length of an unbroken streak of shadow along its path (laid down as it flies, faded over 0.35 s)
+  shadow_cleave.nif        the cleave: a wide wave of shadow, curve leading, lying level across its flight (+Y)
+  shadow_cleave_trail.nif  one length of its dark violet mist trail, the wave's shape (laid down as it flies, faded over 0.3 s)
 
     python3 tools/shadowcleave.py"""
 import math, subprocess, pathlib
@@ -17,33 +17,36 @@ MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'shadowcleave'
 LINE, CLOUD, GLINT = 'Effects\\fxglowspotlinear.dds', 'Effects\\cloudtilefrostsmall.dds', 'Effects\\fxglowysparksmoving.dds'
 EDGE, SHADOW, DEEP = '0.92,0.8,1', '0.62,0.22,1', '0.34,0.08,0.7'   # (Dec 13 by day: the deeper violets barely read)
-R, HALF = 150.0, 62.0          # (about 2.6 m across its ends)
+MIST = '0.36,0.1,0.72'           # (Noah, Dec 13, 21:12: "give the shadow cleave a dark purple mist trail")
+# (Noah, Dec 13, 21:10: "The purple slash needs to be larger ... it needs to look like a real slash currently it looks like ')' flying
+# through the air not facing the right way" - his pick "Flat wave, curve forward") a wide wave lying across your view: its curve in the
+# level plane, the middle leading and both tips trailing back, standing a band of shadow tallest at its middle and coming to a point at
+# each tip. In the model +Y is its flight, X across it, Z up (the game flies it level: no roll).
+R, HALF, H = 260.0, 60.0, 55.0   # (about 6.4 m across its tips - it was 2.6 m - and 1.6 m tall at its middle)
 
 
-def moon(L, name, tex, col, scale, *, w_out, w_in, uv, alpha_in=1.0, uscroll=None, segs=72, rows=5, stand=False):
-    """a band along an even moon: w_out ahead of the curve to w_in behind it, thinning to nothing at both tips alike"""
+def wave(L, name, tex, col, scale, *, h, uv, mode='band', w_in=0.0, back=0.0, uscroll=None, segs=80, rows=6, apow=1.5):
+    """mode band: standing on the curve, h above and below it, thinning to the tips; mode wake: lying flat behind the curve, w_in deep"""
     head = f'shape {name} tex={tex} color={col},1 scale={scale} blend=add single=0 falloff=0'
     if uscroll: head += f' uscroll={uscroll}'
     L.append(head)
     for i in range(segs + 1):
         s = i / segs
         a = math.radians(-HALF + 2 * HALF * s)
-        cx, cy = R * math.sin(a), R * math.cos(a) - R
+        cx, cy = R * math.sin(a), R * math.cos(a) - R - back   # (the middle ahead, the tips swept back)
         nx, ny = math.sin(a), math.cos(a)
-        taper = math.sin(math.pi * s) ** 0.9
+        taper = math.sin(math.pi * s) ** 0.8
         for j in range(rows + 1):
             t = j / rows
-            off = w_out * taper * (1 - t) - w_in * taper * t
-            if stand:
-                x, y, z = cx, cy, off
-                al = math.sin(math.pi * t) ** 1.5
+            if mode == 'band':
+                x, y, z = cx, cy, h * taper * (1 - 2 * t)
+                al = math.sin(math.pi * t) ** apow
             else:
+                off = -w_in * taper * t
                 x, y, z = cx + nx * off, cy + ny * off, 0.0
-                al = (1 - t) + t * alpha_in
+                al = (1 - t) ** 1.5
             u, v = uv(s, t)
-            # (Dec 13 on film: lying in the swing's plane it was seen edge-on from behind - a thin line) the moon stands across its
-            # flight, facing you as it flies away: its curve in X (across) and Z (up), its thickness along the flight (+Y)
-            L.append(f'v {x:.3f} {z:.3f} {y:.3f} {u:.4f} {v:.4f} 1 1 1 {al:.3f}')
+            L.append(f'v {x:.3f} {y:.3f} {z:.3f} {u:.4f} {v:.4f} 1 1 1 {al:.3f}')
     for i in range(segs):
         for j in range(rows):
             a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
@@ -51,35 +54,22 @@ def moon(L, name, tex, col, scale, *, w_out, w_in, uv, alpha_in=1.0, uscroll=Non
 
 
 def cleave():
-    # (Dec 13 on film by day: faint against the sky and grass - about twice as bright)
     L = [f'out {MESH / "shadow_cleave.nif"}']
-    moon(L, 'edge', LINE, EDGE, 5.0, w_out=1.8, w_in=1.8, uv=lambda s, t: (t, 0.5), rows=2)
-    moon(L, 'body', CLOUD, SHADOW, 3.2, w_out=1.0, w_in=34.0, uv=lambda s, t: (s * 2.5, 0.1 + t * 0.8), alpha_in=0.0, uscroll=-0.8)
-    moon(L, 'deep', CLOUD, DEEP, 2.6, w_out=0.0, w_in=52.0, uv=lambda s, t: (s * 1.6 + 0.3, t * 0.9), alpha_in=0.0, uscroll=-0.5)
-    moon(L, 'core', CLOUD, SHADOW, 3.8, w_out=20.0, w_in=20.0, uv=lambda s, t: (s * 2.5, 0.2 + t * 0.6), uscroll=-1.0, stand=True, rows=6)
-    moon(L, 'line', LINE, EDGE, 5.0, w_out=3.0, w_in=3.0, uv=lambda s, t: (t, 0.5), stand=True, rows=2)
-    moon(L, 'motes', GLINT, EDGE, 2.4, w_out=0.0, w_in=44.0, uv=lambda s, t: (s * 6.0, t * 1.5), alpha_in=0.0, uscroll=-1.3)
+    # the shadow itself: a band of Skyrim's drifting cloud streaming along the wave, and a wider fainter one round it
+    wave(L, 'body', CLOUD, SHADOW, 3.2, h=H, uv=lambda s, t: (s * 3.0, 0.1 + t * 0.8), uscroll=-0.9)
+    wave(L, 'deep', CLOUD, DEEP, 2.2, h=H * 1.45, back=6.0, uv=lambda s, t: (s * 2.0 + 0.3, t * 0.9), uscroll=-0.6, apow=2.0)
+    # the cutting edge: one thin line of pale violet light along the leading curve
+    wave(L, 'edge', LINE, EDGE, 5.0, h=3.5, uv=lambda s, t: (t, 0.5), rows=2, apow=1.0)
+    # its wake: shadow lying back from the edge, shedding fine violet motes
+    wave(L, 'wake', CLOUD, SHADOW, 2.4, h=0, mode='wake', w_in=70.0, uv=lambda s, t: (s * 2.5, t * 0.8), uscroll=-1.1)
+    wave(L, 'motes', GLINT, EDGE, 2.2, h=H * 0.8, back=14.0, uv=lambda s, t: (s * 7.0, t * 1.5), uscroll=-1.3, apow=2.5)
     job('shadow_cleave', L)
 
 
 def trail():
-    TH = 22.0
+    """one length of its dark violet mist trail: a soft band of mist the wave's own shape, laid down along its path as it flies"""
     L = [f'out {MESH / "shadow_cleave_trail.nif"}']
-    L.append(f'shape streak tex={CLOUD} color={SHADOW},1 scale=1.0 blend=add single=0 falloff=0 uscroll=-1.2')
-    segs, rows = 44, 6
-    for i in range(segs + 1):
-        sa = i / segs
-        ang = math.radians(-HALF + 2 * HALF * sa)
-        cx, cy = R * math.sin(ang), R * math.cos(ang) - R
-        taper = math.sin(math.pi * sa) ** 1.4
-        for j in range(rows + 1):
-            t = j / rows
-            tri = 1.0 - abs(2 * t - 1)
-            L.append(f'v {cx:.3f} {TH - 2 * TH * t:.3f} {cy:.3f} {t * 0.5:.4f} {0.15 + sa * 0.7:.4f} 1 1 1 {tri * taper * 0.55:.3f}')
-    for i in range(segs):
-        for j in range(rows):
-            a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
-            L += [f't {a0} {b0} {a0 + 1}', f't {a0 + 1} {b0} {b0 + 1}']
+    wave(L, 'mist', CLOUD, MIST, 1.6, h=H * 1.1, uv=lambda s, t: (s * 1.8, 0.1 + t * 0.8), uscroll=-0.7, segs=48, rows=6, apow=1.8)
     job('shadow_cleave_trail', L)
 
 
