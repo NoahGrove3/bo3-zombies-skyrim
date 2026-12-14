@@ -190,6 +190,12 @@ namespace coa
 			in >> cmd;
 			auto* player = RE::PlayerCharacter::GetSingleton();
 			// (Dec 6: the chain below is at the compiler's nesting limit - newer commands answer here, before it, and return)
+			if (cmd == "javaxis") {  // javaxis <0-5>: the javelin's point taken as its node's +X -X +Y -Y +Z -Z
+				int k = 4;
+				in >> k;
+				Gun::DevJavAxis(k);
+				return;
+			}
 			if (cmd == "magoff") {  // magoff <x> <y> <z> | magoff off: each hand's magic node at that place in the hand's own frame
 				std::string a;
 				in >> a;

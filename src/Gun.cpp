@@ -1734,6 +1734,7 @@ namespace coa
 			ax = ax * (1.0f / s);
 			TurnBone(a_bone, AxisAngle(ax, std::atan2(s, c) * a_w));
 		}
+		int g_javAxis = 4;   // (0 +X, 1 -X, 2 +Y, 3 -Y, 4 +Z, 5 -Z: the javelin's point in its node)
 		void PoseJavelin(RE::PlayerCharacter* a_player, RE::NiAVObject* a_root, bool a_first)
 		{
 			const float t = g_throw.t;
@@ -1794,7 +1795,8 @@ namespace coa
 				const auto& R = wn->world.rotate;
 				// (Dec 14, K1, seen in game: charged, the javelin lay across the view, its point sideways) the remade javelin (Dec 11,
 				// tools/outlineweapon.py - across, through, up) points along its node's +Z, not +Y as the old Wyrmspine did
-				RE::NiPoint3 cur{ R.entry[0][2], R.entry[1][2], R.entry[2][2] };
+				const int ax_ = g_javAxis / 2, sg_ = g_javAxis % 2 ? -1 : 1;   // (dev javaxis: which of the node's axes is the point)
+				RE::NiPoint3 cur{ sg_ * R.entry[0][ax_], sg_ * R.entry[1][ax_], sg_ * R.entry[2][ax_] };
 				RE::NiPoint3 want = t < kJavRelease ? nrm(aim + up * 0.12f) : nrm(f * 0.9f - up * 0.4f);
 				if (cur.Length() > 1e-3f) {
 					cur.Unitize();
@@ -1857,8 +1859,9 @@ namespace coa
 		// (Noah, Dec 14, D3: spells' hand effects sit at the wrist, not the palm - "make sure all of them are good", first and third person)
 		// each hand's magic node - where Skyrim hangs every spell's hand art and casts from - set on the middle of the palm: between the
 		// wrist and the knuckles (the four fingers' first joints), a little nearer the knuckles, every frame, in both views
-		bool g_magOn = false, g_magLog = false;
-		RE::NiPoint3 g_magOff{};
+		// (Dec 14, K3, set in game with magoff: the hand art cupped in front of the palm, both views) on by default
+		bool g_magOn = true, g_magLog = false;
+		RE::NiPoint3 g_magOff{ -0.5f, -3.5f, 5.5f };
 		void PoseMagicNodes(RE::PlayerCharacter* a_player)
 		{
 			static auto logAt = std::chrono::steady_clock::now();
@@ -3636,6 +3639,7 @@ namespace coa
 					p->GetPositionX(), p->GetPositionY(), p->GetPositionZ(), g_orb.fx.obj->parent ? g_orb.fx.obj->parent->name.c_str() : "none", g_orb.fx.obj->GetAppCulled(), g_orb.light ? "on" : "off");
 			} else logger::info("dev: orb not hung (want {})", g_orb.want);
 		}
+		void  DevJavAxis(int a_k) { g_javAxis = std::clamp(a_k, 0, 5); logger::info("dev: the javelin's point is its node's axis {}", g_javAxis); }
 		void  DevMagOff(bool a_on, float a_x, float a_y, float a_z) { g_magOn = a_on, g_magOff = { a_x, a_y, a_z }; logger::info("dev: magic node offset {} ({:.1f},{:.1f},{:.1f}) in the hand's frame", a_on ? "on" : "off", a_x, a_y, a_z); }
 		void  StartThrow(bool a_left, std::function<void()> a_release) { StartThrowImpl(a_left, std::move(a_release)); }
 		void  JavelinDraw(bool a_left) { JavelinDrawImpl(a_left); }
