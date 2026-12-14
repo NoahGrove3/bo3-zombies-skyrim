@@ -5405,32 +5405,51 @@ namespace coa::Classes
 				// violet, again each half second as new flames come on; its bones themselves untouched
 				// (Dec 13 in game: its flames stayed red - Skyrim's fire takes its colour from a ramp, not the base colour) every effect on
 				// its body laid on our violet fire ramp (textures\CurseOfAlduin\fx\pal_purple.dds), its flames kept; each shape only once
-				static float tintT = 0;
-				if ((tintT -= a_delta) <= 0.0f || fresh) {
-					tintT = 0.5f;
-					Gun::TintPal(w->Get3D(), "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
-				}
-				// (Dec 13 on film: the fireballs it throws, and their bursts, stayed orange - they are no part of its body) everything it
-				// shoots, and every burst near it, laid on the same violet ramp the moment it's seen (ten times a second)
+				// (Noah, Dec 13, 21:50 - its fireballs' bursts stayed orange; his pick "Our violet shadow fire and it should apply to all the
+				// flame effects, the ones on the body and the spiral when it charges an attack") each fireball it throws is put out the moment
+				// it leaves the hand - no burst, no orange fire on the struck - and our own Shadow Fireball flies on in its place along the
+				// same line: violet shadowfire (shadowfireball.nif), bursting in shadowfire 3 m round (burst_shadowfire.nif), a third of a
+				// zombie's health and the Shadowburn to each. Its body's flames and its charging spiral: our violet ramp, ten times a second.
 				static float shotT = 0;
+				static std::unordered_set<RE::FormID> putOut;
 				if ((shotT -= a_delta) <= 0.0f) {
 					shotT = 0.1f;
-					std::vector<RE::NiPointer<RE::NiAVObject>> roots;
+					Gun::TintPal(w->Get3D(), "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
+					struct Shot { RE::NiPoint3 at, dir; };
+					std::vector<Shot> shots;
 					if (auto* mgr = RE::Projectile::Manager::GetSingleton()) {
 						RE::BSSpinLockGuard lock(mgr->projectileLock);
 						for (auto* list : { &mgr->limited, &mgr->unlimited, &mgr->pending })
 							for (auto& ph : *list) {
 								auto pr = ph.get();
-								if (pr && pr->GetProjectileRuntimeData().shooter.get().get() == w.get())
-									if (auto* r3 = pr->Get3D()) roots.emplace_back(r3);
+								if (!pr || pr->GetProjectileRuntimeData().shooter.get().get() != w.get() || !putOut.insert(pr->GetFormID()).second) continue;
+								auto& rd = pr->GetProjectileRuntimeData();
+								RE::NiPoint3 d = rd.linearVelocity;
+								if (d.Length() < 1.0f) d = rd.velocity;
+								if (d.Length() < 1.0f) continue;
+								d.Unitize();
+								rd.explosion = nullptr;                     // (its own burst: never)
+								rd.range = std::max(1.0f, rd.distanceMoved);  // (its flight ends here)
+								if (auto* r3 = pr->Get3D()) r3->SetAppCulled(true);
+								shots.push_back({ pr->GetPosition(), d });
 							}
+						if (putOut.size() > 256) putOut.clear();
 					}
-					if (auto* tes = RE::TES::GetSingleton()) tes->ForEachReferenceInRange(w.get(), 2500.0f, [&](RE::TESObjectREFR* x) {
-						if (x && x->GetBaseObject() && x->GetBaseObject()->Is(RE::FormType::Explosion))
-							if (auto* r3 = x->Get3D()) roots.emplace_back(r3);
-						return RE::BSContainer::ForEachResult::kContinue;
-					});
-					for (auto& r3 : roots) Gun::TintPal(r3.get(), "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
+					for (auto& sh : shots) {
+						Gun::SlashSpec sl;
+						sl.model = "CurseOfAlduin\\fx\\shadowfireball.nif";
+						sl.from = sh.at, sl.dir = sh.dir, sl.keepFrom = true, sl.roll = 0.0f, sl.keepRoll = true;
+						sl.speed = 1500.0f, sl.range = 3000.0f, sl.radius = 80.0f;
+						sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.scale = 1.4f, sl.shatter = 0.0f;
+						sl.damage = 0.0f, sl.share = 0.0f;
+						sl.onBurst = [](const RE::NiPoint3& at) {
+							Gun::QueueFx("CurseOfAlduin\\fx\\burst_shadowfire.nif", at, 1.0f, 0.0f, 1.2f, false);
+							Gun::AreaHurt(at, 210.0f, 0.33f, "");
+							for (auto* f : NearFoes(at, 210.0f, 12)) if (f && !f->IsDead()) Shadowburn(f, 3);
+						};
+						Gun::Slash(sl);
+						if (static int said = 0; said++ < 6) logger::info("summoner: the Bonelord's fireball put out - a Shadow Fireball flies in its place");
+					}
 				}
 			}
 			for (auto& [h, age] : g_soulWolves) {
