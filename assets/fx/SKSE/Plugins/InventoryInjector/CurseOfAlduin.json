@@ -499,6 +499,1926 @@
     },
     {
       "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|FAF"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "javelin_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|FAF"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "javelin_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|FAF"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "javelin_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|FAF"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "javelin_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D99"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D99"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D99"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D99"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|DB9"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|DB9"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|DB9"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|DB9"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC5"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC5"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC5"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC5"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "wand_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D77"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "sickle_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D77"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "sickle_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D77"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "sickle_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D77"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "sickle_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D10"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D10"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D10"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D10"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D1E"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D1E"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D1E"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|D1E"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE9"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE9"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE9"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE9"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "rapier_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE5"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE5"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE5"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE5"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE6"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE6"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE6"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE6"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE8"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE8"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE8"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE8"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "claws_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE7"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE7"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE7"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EE7"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC4"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC4"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC4"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC4"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "pike_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC0"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "halberd_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC0"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "halberd_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC0"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "halberd_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC0"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "halberd_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC2"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "quarterstaff_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC2"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "quarterstaff_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC2"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "quarterstaff_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EC2"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "quarterstaff_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF0"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF0"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF0"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF0"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF1"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF1"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF1"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF1"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF2"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF2"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF2"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF2"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF3"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF3"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF3"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|EF3"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E8F"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E8F"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E8F"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E8F"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|96C"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|96C"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|96C"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|96C"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "scythe_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E90"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E90"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E90"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|E90"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40B"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40B"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40B"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40B"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40F"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier0"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t0",
+        "iconColor": "#b8b8b8"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40F"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier1"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t1",
+        "iconColor": "#7cdc6a"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40F"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier2"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t2",
+        "iconColor": "#6aa8ff"
+      }
+    },
+    {
+      "match": {
+        "formType": "Weapon",
+        "formId": {
+          "anyOf": [
+            "CurseOfAlduin.esp|40F"
+          ]
+        },
+        "keywords": {
+          "anyOf": [
+            "COA_Tier3"
+          ]
+        }
+      },
+      "assign": {
+        "iconSource": "CurseOfAlduin/weaponicons.swf",
+        "iconLabel": "maul_t3",
+        "iconColor": "#ffc94a"
+      }
+    },
+    {
+      "match": {
         "formType": "Spell",
         "formId": {
           "anyOf": [

@@ -261,6 +261,14 @@ namespace coa::Kit
 			const auto& b = it->second;
 			const std::string name = b.name + TierSuffix(a_tier);
 			if (name != (a_w->GetName() ? a_w->GetName() : "")) a_w->fullName = name;
+			// (Noah, Dec 14, B9: "Ring + pips icon") its tier's keyword, for its inventory icon (tools/gen.py: the ring and pips, the tier's colour)
+			for (int t = 0; t < 4; ++t) {
+				auto* kw = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSKeyword>(gen::kTierKeyword[t], gen::kPlugin);
+				if (!kw) continue;
+				const bool want = std::min(a_tier, 3) == t;
+				if (want && !a_w->HasKeyword(kw)) a_w->AddKeyword(kw);
+				else if (!want && a_w->HasKeyword(kw)) a_w->RemoveKeyword(kw);
+			}
 			a_w->attackDamage = static_cast<std::uint16_t>(std::clamp<float>(std::round(b.damage * UpgradeMult(a_tier)), 1.0f, 9999.0f));
 		}
 	}

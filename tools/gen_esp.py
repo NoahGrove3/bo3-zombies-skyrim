@@ -277,6 +277,8 @@ PW_KIND = {   # template, animation type, speed, reach, weight, its keywords (We
     'scythe': ('weap_draugr_gs', 6, 0.75, 1.4, 22.0, (0x06D932, 0x08F958, fid('KYWD', 'scythe'))),
 }
 recs['KYWD'] = [record('KYWD', fid('KYWD', 'scythe'), [sub('EDID', z('COA_WeapTypeScythe')), sub('CNAM', struct.pack('<I', 0x00B0A0C0))])]
+# (Noah, Dec 14, B9: "Ring + pips icon" by tier) a keyword for each tier, laid on our tiered weapons in game (src/Kit.cpp Look); the inventory icon's rule reads it
+recs['KYWD'] += [record('KYWD', fid('KYWD', f'tier{t}'), [sub('EDID', z(f'COA_Tier{t}')), sub('CNAM', struct.pack('<I', 0x00B0A0C0))]) for t in range(4)]
 for _town, (pk, plabel, pmodel, pkind, pdmg, ptext) in PRIEST_WEAPONS.items():
     tmpl, anim, spd, reach, wt, kws = PW_KIND[pkind]
     subs = []

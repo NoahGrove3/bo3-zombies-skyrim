@@ -196,14 +196,32 @@ def shape(cid, bid, px):
     return tag(2, body + bitbytes(recs))
 
 
+TIER_PIPS = (0, 1, 2, 3)
+
+
+def tiered(g, t):
+    """(Noah, Dec 14, B9: his pick "Ring + pips icon" - Base grey, Tier I green, Tier II blue, Legendary gold, tinted by the rule) the glyph
+    drawn smaller inside a ring, and under it a pip for each tier"""
+    big = Image.new('L', (512, 512), 0); d = ImageDraw.Draw(big)
+    d.ellipse((14, 14, 498, 498), outline=W, width=26)
+    inner = g.resize((300, 300), Image.LANCZOS)
+    big.paste(inner, (106, 78), inner)
+    n = TIER_PIPS[t]
+    for k in range(n):
+        x = 256 + (k - (n - 1) / 2) * 62
+        d.ellipse((x - 21, 400 - 21, x + 21, 400 + 21), fill=W)
+    return big.resize((128, 128), Image.LANCZOS)
+
+
 def build(preview=None):
-    names = list(KINDS)
+    names = list(KINDS) + [f'{k}_t{t}' for k in KINDS for t in range(4)]
     tags = [tag(69, struct.pack('<I', 0)), tag(9, bytes([0, 0, 0]))]
     frames = []
     cid = 1
     pv = Image.new('L', (128 * len(names), 128), 0)
     for i, n in enumerate(names):
-        g = glyph(KINDS[n]); pv.paste(g, (128 * i, 0))
+        g = glyph(KINDS[n]) if n in KINDS else tiered(glyph(KINDS[n.rsplit('_t', 1)[0]]), int(n.rsplit('_t', 1)[1]))
+        pv.paste(g, (128 * i, 0))
         a = np.asarray(g, np.uint8)
         argb = np.zeros((128, 128, 4), np.uint8); argb[..., 0] = a; argb[..., 1] = a; argb[..., 2] = a; argb[..., 3] = a   # (premultiplied white)
         bm = struct.pack('<HBHH', cid, 5, 128, 128) + zlib.compress(argb.tobytes(), 9)

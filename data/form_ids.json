@@ -2818,6 +2818,10 @@
   "PROJ:castbolt": "0x675",
   "PROJ:castheld": "0x676",
   "PROJ:sunbeam_beam": "0x677",
-  "EFSH:deathmark": "0x678"
+  "EFSH:deathmark": "0x678",
+  "KYWD:tier0": "0x679",
+  "KYWD:tier1": "0x67a",
+  "KYWD:tier2": "0x67b",
+  "KYWD:tier3": "0x67c"
  }
 }

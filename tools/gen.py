@@ -140,6 +140,7 @@ o.append(f'\tinline constexpr std::array<std::pair<std::uint32_t, std::uint32_t>
 # and the spell's effects, the other mods' spells too)
 _SM = [(r['plugin'], int(r['formId'], 16), IDS[('STAT', f"sm_{r['ladder']}_{r['rung']}")]) for r in S['coffer_spells']['rows']]
 _SM += [('CurseOfAlduin.esp', IDS[('SPEL', 'tab_apocrypha')], IDS[('STAT', 'sm_apocrypha')]), ('CurseOfAlduin.esp', IDS[('SPEL', 'testerkit')], IDS[('STAT', 'sm_testerkit')])]
+o.append(f'\tinline constexpr std::array<std::uint32_t, 4> kTierKeyword{{ {{ ' + ', '.join(f'0x{IDS[("KYWD", f"tier{t}")]:03X}' for t in range(4)) + ' } };   // (Dec 14, B9) COA_Tier0..3')
 o.append('\tstruct SpellMenuModel { std::string_view plugin; std::uint32_t spell; std::uint32_t model; };   // (Nov 29) each spell and its Magic menu model (ours)')
 o.append(f'\tinline constexpr std::array<SpellMenuModel, {len(_SM)}> kSpellMenu{{ {{ ' + ', '.join(f'SpellMenuModel{{ "{a}", 0x{b:06X}, 0x{c:03X} }}' for a, b, c in _SM) + ' } };')
 o.append(f'\tstruct WeaponFxArt {{ std::uint32_t weap; std::string_view model; }};  // (Noah, 2026-11-24) each weapon of ours and its own effect art (tools/weaponfx.py)')
@@ -498,6 +499,14 @@ for _k, _sub, _src, _icon in _KINDS:
     if ('WEAP', _k) not in IDS: print('no WEAP', _k); continue
     _rules.append({"match": {"formType": "Weapon", "formId": {"anyOf": [f'CurseOfAlduin.esp|{IDS[("WEAP", _k)]:X}']}},
                    "assign": {"subTypeDisplay": _sub, "iconSource": _src, "iconLabel": _icon, "iconColor": "#e8e8e8"}})
+# (Noah, Dec 14, B9: "Ring + pips icon") each tiered weapon of ours: its icon in a ring with a pip per tier, tinted by the tier - Base grey,
+# Tier I green, Tier II blue, Legendary gold - by the tier keyword src/Kit.cpp lays on it
+_TIERCOL = ('#b8b8b8', '#7cdc6a', '#6aa8ff', '#ffc94a')
+for _k, _sub, _src, _icon in _KINDS:
+    if _src != _OURS or ('WEAP', _k) not in IDS: continue
+    for _t in range(4):
+        _rules.append({"match": {"formType": "Weapon", "formId": {"anyOf": [f'CurseOfAlduin.esp|{IDS[("WEAP", _k)]:X}']}, "keywords": {"anyOf": [f'COA_Tier{_t}']}},
+                       "assign": {"iconSource": _src, "iconLabel": f'{_icon}_t{_t}', "iconColor": _TIERCOL[_t]}})
 _leg = [f'{r["plugin"]}|{int(r["formId"], 16):X}' for r in S['coffer_spells']['rows'] if int(r.get('tier', 0)) >= 3]
 if _leg:
     _rules.append({"match": {"formType": "Spell", "formId": {"anyOf": _leg}},

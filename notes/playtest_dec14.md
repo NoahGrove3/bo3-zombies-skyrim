@@ -42,7 +42,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
       Built (3cd4c9c): the boss gets an over-head bar like the others, with its debuff icons.
 - [~] B7. Every item description updated for every tier (weapons, spells, items).
 - [~] B8. Every item that deals a debuff says what it does and how long it lasts.
-- [ ] B9. Each weapon tier changes its inventory 3D model and the small icon next to its name.
+- [~] B9. Each weapon tier changes its inventory 3D model and the small icon next to its name.
 
 ## C. Weapons and moves
 - [~] C1. Sickle sheath/draw: sheathing teleports it back into the hand in third person; the sheath animation has the hand grab the
@@ -65,8 +65,8 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [ ] C13. Dragonslayer sword: no changes.
 
 ## D. Spells
-- [ ] D1. Every class spell gets a 3D model that fits what it does (as Ancestor's Wrath is an animated 3D fireball).
-- [ ] D2. Battle-mage spell inventory models are far too big.
+- [~] D1. Every class spell gets a 3D model that fits what it does (as Ancestor's Wrath is an animated 3D fireball).
+- [~] D2. Battle-mage spell inventory models are far too big.
 - [ ] D3. Fireball sits at the wrist, not the palm - every spell's hand visual centred in the palm.
 - [~] D4. Void Rift: hand effect light blue, and its closing explosion light blue (now red).
 - [ ] D5. Spellsword needs the most work - later (its own round).
@@ -133,4 +133,11 @@ Rules for this round: he playtests from now on (don't open his game); I build an
   six), each shaped as what it does.
 - B9 tier looks: **Ring + pips icon**, **3D model shows tier look**, **Name shows the tier** (e.g. Carian Wand II).
 - C2 sprint: the left arm **swings like fists** (the unarmed run) with a weapon in the right hand only.
+  Built (batch 6): D1/D2 - the twelve class spells each their own Magic-menu model, shaped as what it does (tools/classspellmodels.py;
+  looked at in tools/jobpreview.py before install): Fireball a comet of fire, Ice Lance a faceted spear of ice, Chain Lightning bolts
+  leaping between three points, Arcane Missiles three seeking streaks, Sunbeam a shaft of light and its pool, Void Rift an upright
+  light-blue tear; Nightshade jets of poison off three berries, Fire Salts burning crystals, Frost Salts crystals in a low mist, Void Salts
+  crystals arcing, Deathbell a spore cloud, Vampire Dust motes spiralling into a drop - about 15 units across (the old orbs' glow ran 60).
+  B9 - each tiered weapon's inventory icon in a ring with a pip per tier, tinted Base grey / I green / II blue / Legendary gold (a tier
+  keyword laid in game, COA_Tier0-3); names already carry the tier (I, II, III); the 3D preview wears the tier's look as held (to confirm).
 
