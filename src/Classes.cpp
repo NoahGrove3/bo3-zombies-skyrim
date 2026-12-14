@@ -5415,6 +5415,38 @@ namespace coa::Classes
 				if ((shotT -= a_delta) <= 0.0f) {
 					shotT = 0.1f;
 					Gun::TintPal(w->Get3D(), "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
+					// (Dec 13, 22:28 - the ramp swap never showed on its fire) what wears it: every effect shader Skyrim lays over its body (a
+					// burning membrane is coloured by its own record, not a ramp) put out and our Shadowburn's violet fire laid on in its
+					// place; each art it carries and each effect shape on it logged once, so what still burns orange can be named
+					if (auto* pl = RE::ProcessLists::GetSingleton()) {
+						static auto* violet = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kShadowburnShader, gen::kPlugin);
+						static std::unordered_set<std::string> told;
+						bool wearsOurs = false, swapped = false;
+						pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* e) {
+							if (!e || e->finished || e->target.get().get() != w.get()) return RE::BSContainer::ForEachResult::kContinue;
+							if (e->effectData == violet) { wearsOurs = true; return RE::BSContainer::ForEachResult::kContinue; }
+							if (e->effectData && told.insert(fmt::format("shader {:08X}", e->effectData->GetFormID())).second)
+								logger::info("bonelord: wears effect shader {:08X} '{}' - put out, our violet fire in its place", e->effectData->GetFormID(), e->effectData->GetFormEditorID());
+							e->finished = true, e->lifetime = 0.0f, swapped = true;
+							return RE::BSContainer::ForEachResult::kContinue;
+						});
+						if (violet && (!wearsOurs || swapped)) w->ApplyEffectShader(violet, kCatSecs, nullptr, false, false, nullptr, false);
+						pl->ForEachModelEffect([&](RE::ModelReferenceEffect* e) {
+							if (e && e->target.get().get() == w.get() && e->artObject)
+								if (told.insert(fmt::format("art {:08X}", e->artObject->GetFormID())).second)
+									logger::info("bonelord: carries art {:08X} '{}'", e->artObject->GetFormID(), e->artObject->GetModel());
+							return RE::BSContainer::ForEachResult::kContinue;
+						});
+						if (auto* r3 = w->Get3D()) RE::BSVisit::TraverseScenegraphGeometries(r3, [&](RE::BSGeometry* g) {
+							auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+							auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
+							if (m && told.insert(std::string("shape ") + g->name.c_str()).second)
+								logger::info("bonelord: effect shape '{}' ({}) texture {} ramp {} palette {} colour {:.2f},{:.2f},{:.2f}", g->name.c_str(), g->GetRTTI() ? g->GetRTTI()->name : "?",
+									m->sourceTexturePath.c_str(), m->greyscaleTexturePath.c_str(), ep->flags.any(RE::BSShaderProperty::EShaderPropertyFlag::kGrayscaleToPaletteColor),
+									m->baseColor.red, m->baseColor.green, m->baseColor.blue);
+							return RE::BSVisit::BSVisitControl::kContinue;
+						});
+					}
 					struct Shot { RE::NiPoint3 at, dir; };
 					std::vector<Shot> shots;
 					if (auto* mgr = RE::Projectile::Manager::GetSingleton()) {
