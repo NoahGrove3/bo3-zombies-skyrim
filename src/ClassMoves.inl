@@ -134,6 +134,7 @@ void GreatbladeSwing(bool a_power)
 		sl.roll = Gun::SwingRoll(sl.dir);
 		sl.speed = 1500.0f, sl.range = 700.0f, sl.radius = 120.0f;
 		sl.stopOnHit = false, sl.throughWorld = true, sl.scale = 1.0f;
+		sl.bolt = true;   // (Dec 13 on film: grown from a third of its size it missed the dead beside you and barely showed)
 		sl.damage = 0.0f, sl.share = 0.5f;
 		sl.onHit = [](RE::Actor* a_f, bool) { if (a_f) Shadowburn(a_f, 3); };
 		Gun::Slash(sl);

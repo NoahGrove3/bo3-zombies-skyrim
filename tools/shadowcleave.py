@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'shadowcleave'
 LINE, CLOUD, GLINT = 'Effects\\fxglowspotlinear.dds', 'Effects\\cloudtilefrostsmall.dds', 'Effects\\fxglowysparksmoving.dds'
-EDGE, SHADOW, DEEP = '0.75,0.55,1', '0.42,0.12,0.85', '0.22,0.05,0.5'
+EDGE, SHADOW, DEEP = '0.92,0.8,1', '0.62,0.22,1', '0.34,0.08,0.7'   # (Dec 13 by day: the deeper violets barely read)
 R, HALF = 150.0, 62.0          # (about 2.6 m across its ends)
 
 
