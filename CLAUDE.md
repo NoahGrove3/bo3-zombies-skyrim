@@ -692,6 +692,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the **3D model shows the tier look** and **the name shows the tier**; debuffs fire 4 s, Shadowflame 4 s, weakened 5 s, Death Mark 10 s,
   frost slow 10 s; the emblems in colour; the sickle **sword swings + sheath** again; the spells' Magic-menu models **our own per spell** -
   "hyper realistic and take form of what the spell does with animations and 4k textures and no large orbs or poorly done models".
+- **Spell models, round 2 (Dec 14, 12:55):** the twelve I built (comets, ribbons, crystal clusters) were "the wrong direction" - too
+  flat, too abstract, not realistic, too busy. His picks: each spell's Magic-menu model **like Skyrim's Fire Bolt** (one compact, solid,
+  animated object of the element turning in place), from **his ElevenLabs pictures** (my prompt per spell, built 99% from his picture).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

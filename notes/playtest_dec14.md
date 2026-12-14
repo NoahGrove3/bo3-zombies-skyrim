@@ -140,4 +140,8 @@ Rules for this round: he playtests from now on (don't open his game); I build an
   crystals arcing, Deathbell a spore cloud, Vampire Dust motes spiralling into a drop - about 15 units across (the old orbs' glow ran 60).
   B9 - each tiered weapon's inventory icon in a ring with a pip per tier, tinted Base grey / I green / II blue / Legendary gold (a tier
   keyword laid in game, COA_Tier0-3); names already carry the tier (I, II, III); the 3D preview wears the tier's look as held (to confirm).
+- D1 spell models, his look at the previews (12:55): "the wrong direction". His picks: **Like Skyrim's Fire Bolt** (one compact, solid,
+  animated object of the element turning in place); what was off - too flat/thin, too abstract, not realistic enough, too busy;
+  references **I'll make ElevenLabs pictures** (a prompt per spell; I build each 99% from his picture). The batch-6 models stay in game only
+  until his pictures come.
 
