@@ -157,3 +157,23 @@ Rules for this round: he playtests from now on (don't open his game); I build an
   them are good" - built: each hand's magic node set every frame on the middle of the palm (0.4 wrist, 0.6 knuckles; Gun PoseMagicNodes),
   so every spell's hand art and cast sit in the palm.
 
+
+## K. His second playtest (Dec 14, 17:45) - "a lot of the fixes ... aren't actually fixed, and in fact, it's worse"
+He asks for a full audit of every item in this file, each one checked as actually fixed (not only built).
+- [ ] K1. Javelin held: the hand glitches all over the place, with after-images (from C12's idle roll - PoseJavIdle). Hand placement still
+      broken both holding and charging the throw.
+- [ ] K2. Javelin: a 50 m cap on its flight; at 50 m it returns to the hand by itself.
+- [ ] K3. Spell effects still not in the palm (D3 - PoseMagicNodes did not do it).
+- [ ] K4. Coloured icons for the inventory AND the spell inventory for all modded items (B9 / I1 not seen in the inventory).
+- [ ] K5. Bonelord's Greatblade: the detail needs depth (it reads as a flat sword); the hilt skull looks distorted, hard to make out.
+- [ ] K6. Update the whole test kit to the mod's current state (no old items).
+- [ ] K7. Delete all his old saves.
+- [ ] K8. Tablet of Mysteries: the revealed weapon sits too far in front of the tablet - it should be just above the tablet's face.
+- [ ] K9. (offered) ElevenLabs pictures for the inventory, spell and Echo Altar icons, as high quality as the 3D models.
+- [ ] K10. Alduin's Bane: polish and update - new moves, new look, new model.
+- [ ] K11. Sickle invisible in the hand when equipped, shows after 2-3 swings; every weapon and equippable item of the mod must show when
+      equipped and go when not.
+- [ ] K12. The Tablet of Mysteries weapon's usage bar stays above the health bar when the weapon isn't held - it must go.
+- [ ] K13. (A10 not fixed) D-pad scrolling far too fast on the PS5 controller in any spell or inventory menu.
+- [ ] K14. (F2 not fixed) Left trigger still spins the camera - only when the right stick is idle; if he is already looking around, no
+      spin.
