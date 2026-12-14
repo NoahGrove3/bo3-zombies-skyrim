@@ -3183,13 +3183,21 @@ namespace coa
 				auto* eq = p->GetEquippedObject(false);
 				auto* cam = RE::PlayerCamera::GetSingleton();
 				const bool first = cam && cam->IsInFirstPerson();
-				if (eq && (Classes::SwordClass(eq) == 2 || Classes::SwordClass(eq) == 0) && p->AsActorState()->GetWeaponState() == RE::WEAPON_STATE::kDrawn) {   // (Dec 13: and the Necromancer's scythe)
+				// (Noah, Dec 14, K11: "All mod weapons and equippables must show when equipped") every weapon of ours, not only the sickle and the
+				// scythe: an empty hand while one is drawn, and something on a sheath node, is the same fault
+				auto* ew = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
+				auto* file = ew ? ew->GetFile(0) : nullptr;
+				const bool ours = file && std::string_view(file->GetFilename()) == gen::kPlugin && !ew->IsBow() && !ew->IsCrossbow() && !ew->IsStaff();
+				if ((ours || (eq && (Classes::SwordClass(eq) == 2 || Classes::SwordClass(eq) == 0))) && p->AsActorState()->GetWeaponState() == RE::WEAPON_STATE::kDrawn && !ThrowingImpl()) {
 					auto* root = p->Get3D(first);
 					auto* hand = root ? root->GetObjectByName("WEAPON") : nullptr;
 					auto* hn = hand ? hand->AsNode() : nullptr;
-					bool held = false;
-					if (hn) for (auto& ch : hn->GetChildren()) held = held || (ch && ch->GetObjectByName("M3:2"));
-					bad = hn && !held;
+					bool held = false, sheathed = false;
+					if (hn) for (auto& ch : hn->GetChildren()) held = held || static_cast<bool>(ch);
+					for (const char* sheathName : { "WeaponAxe", "WeaponSword", "WeaponDagger", "WeaponMace", "WeaponBack" })
+						if (auto* sn = root ? root->GetObjectByName(sheathName) : nullptr; sn && sn != hand && sn->AsNode())
+							for (auto& ch : sn->AsNode()->GetChildren()) sheathed = sheathed || static_cast<bool>(ch);
+					bad = hn && !held && sheathed;
 				}
 			}
 			if (!bad) { since = {}; return; }
@@ -3208,7 +3216,7 @@ namespace coa
 				auto* sn = sh && sh != hand ? sh->AsNode() : nullptr;
 				if (!sn || !hn) continue;
 				std::vector<RE::NiPointer<RE::NiAVObject>> take;
-				for (auto& ch : sn->GetChildren()) if (ch && ch->GetObjectByName("M3:2")) take.push_back(ch);
+				for (auto& ch : sn->GetChildren()) if (ch) take.push_back(ch);
 				for (auto& ch : take) {
 					sn->DetachChild2(ch.get());
 					ch->local = RE::NiTransform{};
@@ -3216,7 +3224,7 @@ namespace coa
 					++moved;
 				}
 			}
-			logger::info("hands: the sickle sat at the hip while drawn - {} model(s) moved into the hand", moved);
+			logger::info("hands: {} sat on its sheath while drawn - {} model(s) moved into the hand", p->GetEquippedObject(false) ? p->GetEquippedObject(false)->GetName() : "?", moved);
 		}
 		void TickWeaponFlame()
 		{
