@@ -144,4 +144,9 @@ Rules for this round: he playtests from now on (don't open his game); I build an
   animated object of the element turning in place); what was off - too flat/thin, too abstract, not realistic enough, too busy;
   references **I'll make ElevenLabs pictures** (a prompt per spell; I build each 99% from his picture). The batch-6 models stay in game only
   until his pictures come.
+- D1 spell models, round 2 built (Dec 14, 15:19): his twelve ElevenLabs pictures (I ran them, his "I approve all of them they look
+  fantastic"; references/spells/) made into the models - tools/spellrefmodels.py: the picture cut to its object on a 2K sheet of 16
+  frames gently alive (fire and sun shimmering, void/poison/spores/missiles turning, lightning flickering, crystals and blood glinting),
+  laid on one relief of itself (pushed out where full, seen from both sides), 12 units tall. The batch-6 models and their textures
+  (cs_bolt, cs_motes, cs_sporetile) moved out.
 

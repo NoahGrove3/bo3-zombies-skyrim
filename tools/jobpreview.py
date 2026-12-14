@@ -77,7 +77,7 @@ function build(shapes, time){
 function draw(){
   if(pending>0){ setTimeout(draw, 100); return; }
   D.models.forEach((md, mi)=>{ D.times.forEach((t, ti)=>{
-    const scene = new THREE.Scene(); const g = build(md.shapes, t); g.rotation.x = -Math.PI/2; g.rotation.z = md.spin||0.6; scene.add(g);
+    const scene = new THREE.Scene(); const g = build(md.shapes, t); g.rotation.x = -Math.PI/2; g.rotation.z = (md.spin!==undefined?md.spin:0.6); scene.add(g);
     const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 500); cam.position.set(0, 4, md.dist||48); cam.lookAt(0,0,0);
     g.updateMatrixWorld(true);
     g.children.forEach(m=>{ if(m.userData.bb){ const at=new THREE.Vector3(...m.userData.bb).applyMatrix4(g.matrixWorld); m.parent.remove(m); scene.add(m); m.position.copy(at); m.quaternion.copy(cam.quaternion); } });
@@ -96,7 +96,7 @@ def main(out, names):
     for nm in names:
         shapes = parse(WORK / f'{nm}.job')
         for s in shapes: s['png'] = texpng(s['o']['tex'])
-        models.append(dict(name=nm, shapes=shapes))
+        models.append(dict(name=nm, shapes=shapes, spin=float(__import__('os').environ.get('SPIN', '0.6'))))
     (PREV / 'view.html').write_text(HTML.replace('__DATA__', json.dumps(dict(models=models, times=[0.0, 0.9]))))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
