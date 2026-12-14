@@ -2382,7 +2382,7 @@ namespace coa::gen
 	inline constexpr std::uint32_t kTabletBeacon = 0xF15, kTabletMask = 0xF16;  // (the tablet's beam over it; the mask that sends it on)
 	struct EchoWonder { std::string_view id, label, text; std::uint32_t color, pedestal, gem; };
 	inline constexpr std::array<EchoWonder, 4> kEchoWonders{ {
-		EchoWonder{ "gravecaller", "Bonelord's Greatblade", "The Bonelord's Greatblade, the Necromancer's wonder: a huge two-handed blade of fused bone. Its bone spikes and the Bonelord it raises come in the next build.", 0x9CFF6A, 0xC44, 0xC4A },
+		EchoWonder{ "gravecaller", "Bonelord's Greatblade", "The Bonelord's Greatblade, the Necromancer's wonder: a huge two-handed blade of fused bone. Its heavy swings fling a great crescent of shadow that cuts through every one of the dead in a 10 m line, and every 20 kills a Bonelord rises to fight beside you for 20 s.", 0x9CFF6A, 0xC44, 0xC4A },
 		EchoWonder{ "frostbinder", "Spectral Javelin", "The Spectral Javelin, carved from a dragon's spine. Light attack jabs; hold attack to charge it, let go to throw: it bursts in the element of the spell in your other hand, bigger the longer you held. A kill sends it on to the next of the dead before it flies back to your hand.", 0x9FD8FF, 0xC45, 0xC4B },
 		EchoWonder{ "wolfcrown", "Flask Lock Pistol", "The Mutagen Staff. Its orb is fed by six vials of the elements: hold attack to loose a beam that pierces the dead, pouring each vial in turn for 5 seconds; let go and the emptied vials refill.", 0xFFD24A, 0xC46, 0xC4C },
 		EchoWonder{ "barrowhorn", "Dragon Slayer", "The Akaviri dragon slayer. Every hit carries the spell in your other hand. Once the three dragons fall, a power attack sends that spell down the line.", 0xFF7A3C, 0xC47, 0xC4D },
