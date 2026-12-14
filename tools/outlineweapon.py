@@ -87,11 +87,11 @@ W = {
     # picture references/bonegreatblade/greatblade_eleven.png, its rows 100..600 upscaled 4x to build/bonegreatblade/up4.png) turned a
     # quarter anticlockwise so the point stands up; the leather grip lathe-turned, the vertebra pommel and the horned guard flat on
     # the picture's outline (references/bonegreatblade/outline.png)
-    'bonegreatblade': dict(length=120.0, foot=-23.0, tex_full=True, skulls=[], body=1.7, blade=0.9, metal=None, glass=None, black=True, rot=1,
+    'bonegreatblade': dict(length=120.0, foot=-23.0, tex_full=True, skulls=[], body=2.5, blade=1.25, metal=None, glass=None, black=True, rot=1,
                     src='build/bonegreatblade/up4.png', src_crop=(0, 100), src_scale=2.0, mask='references/bonegreatblade/outline.png',
-                    relief=0.30, smooth=1.2, sdf_blur=1.5, geo_relief=0.0, grip=(948, 0, 1182), grip_x=(205, 282), keep_frac=0.002, mask_erode=1, grip_scale=0.55,
+                    relief=0.45, smooth=1.2, sdf_blur=1.5, geo_relief=0.7, grip=(948, 0, 1182), grip_x=(205, 282), keep_frac=0.002, mask_erode=1, grip_scale=0.55,
                     hilt_scale=0.68, hilt_y=(24.0, 31.0),   # (Dec 13, 19:53: the hilt smaller)
-                    skullrelief=[(398, 338, 70, 38, 3.4)],   # (Dec 13: the guard's skull raised in 3D, shaped by the picture's own light)
+                    skullrelief=[(398, 338, 70, 38, 2.2)], skullpow=2.2,   # (Dec 14, K5: 3.4 read as distorted - a lower, rounder mound)   # (Dec 13: the guard's skull raised in 3D, shaped by the picture's own light)
                     bladepoly=[(y - 100, 1279 - x) for x, y in [(470, 232), (700, 230), (900, 258), (1140, 276), (1268, 340),
                                (1140, 404), (900, 424), (700, 438), (470, 442)]]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
@@ -319,7 +319,7 @@ def build(key, picture, out):
             if w['rot'] == -1: px_, py_, ax_, ay_ = (big.shape[1] - 1) - qy * sc_, qx * sc_, ry, rx
             else: px_, py_, ax_, ay_ = qy * sc_, (big.shape[0] - 1) - qx * sc_, ry, rx
             rr = np.hypot((gx_ - px_) / (ax_ * sc_), (gy_ - py_) / (ay_ * sc_))
-            mound = np.clip(1 - rr ** 2, 0, 1) ** 1.5   # (a gentle rise from its rim: no steep wall for the picture to smear down)
+            mound = np.clip(1 - rr ** 2, 0, 1) ** w.get('skullpow', 1.5)   # (a gentle rise from its rim: no steep wall for the picture to smear down)
             lit = np.clip((lum - 0.18) / 0.5, 0, 1)
             Z = Z + sh * mound * (0.25 + 0.75 * lit) * (mask > 0)
     # the mesh: a grid over the shape, its rim pulled exactly onto the outline
