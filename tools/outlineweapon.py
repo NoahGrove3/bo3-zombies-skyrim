@@ -830,10 +830,14 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     if glow == 'cyan':   # (its gold shines: warm and bright)
         metal = np.maximum(metal, np.clip((f[..., 0] - f[..., 2] - 0.08) / 0.2, 0, 1) * np.clip((f.mean(-1) - 0.3) / 0.3, 0, 1))
     spec = 30 + 220 * np.clip(np.maximum(wbt * 1.1, metal), 0, 1) * (1 - 0.7 * vio)
+    if key == 'bonegreatblade':   # (Dec 14, seen in game: its pale bone read as chrome - "metal" by its colour) bone: a soft sheen, never a mirror
+        spec = 22 + 70 * np.clip(wbt, 0, 1) * (1 - 0.7 * vio)
     D = g.save(col, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
     G = g.save(col * vio[..., None], f'{name}_g.dds')   # (the veins and the eye ring: always lit)
     mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'}
+    if key == 'bonegreatblade': mats['m0'] = f'diffuse={D} normal={Nn} spec=0.9 gloss=40 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
+    if key == 'bonegreatblade': mats['m3'] = f'diffuse={D} normal={Nn} spec=1.2 gloss=60 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
     gf = gt / 255.0
     gvio = glowmap(gf)
