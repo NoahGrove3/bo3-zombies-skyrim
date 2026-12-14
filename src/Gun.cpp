@@ -1734,7 +1734,8 @@ namespace coa
 			ax = ax * (1.0f / s);
 			TurnBone(a_bone, AxisAngle(ax, std::atan2(s, c) * a_w));
 		}
-		int g_javAxis = 4;   // (0 +X, 1 -X, 2 +Y, 3 -Y, 4 +Z, 5 -Z: the javelin's point in its node)
+		int g_javAxis = 2;   // (0 +X, 1 -X, 2 +Y, 3 -Y, 4 +Z, 5 -Z: the javelin's point in its node - +Y, seen in game Dec 14)
+		float g_jav3Flip = 1.0f;   // (dev javflip: third person's forward taken the other way, to test)
 		void PoseJavelin(RE::PlayerCharacter* a_player, RE::NiAVObject* a_root, bool a_first)
 		{
 			const float t = g_throw.t;
@@ -1742,7 +1743,8 @@ namespace coa
 			RE::NiPoint3 f{ std::sin(yaw), std::cos(yaw), 0 }, up{ 0, 0, 1 };
 			const bool L = g_throw.left;
 			const float side = L ? -1.0f : 1.0f;
-			RE::NiPoint3 r = RE::NiPoint3{ std::cos(yaw), -std::sin(yaw), 0 } * side;   // (out, toward the throwing side)
+			if (!a_first) f = f * g_jav3Flip;
+			RE::NiPoint3 r = RE::NiPoint3{ std::cos(yaw), -std::sin(yaw), 0 } * side * (a_first ? 1.0f : g_jav3Flip);   // (out, toward the throwing side)
 			RE::NiPoint3 aim = f * std::cos(pitch) - up * std::sin(pitch);
 			// (Noah, 2026-11-26: "when using the wyrmspine javelin, my arm, when looking around, looks broken and my wrist is twisted
 			// when charging") in first person the arms hang off the camera: the throw's keys are the view's own - its forward, up and
@@ -3639,6 +3641,7 @@ namespace coa
 					p->GetPositionX(), p->GetPositionY(), p->GetPositionZ(), g_orb.fx.obj->parent ? g_orb.fx.obj->parent->name.c_str() : "none", g_orb.fx.obj->GetAppCulled(), g_orb.light ? "on" : "off");
 			} else logger::info("dev: orb not hung (want {})", g_orb.want);
 		}
+		void  DevJavFlip(bool a_on) { g_jav3Flip = a_on ? -1.0f : 1.0f; logger::info("dev: javflip {}", a_on); }
 		void  DevJavAxis(int a_k) { g_javAxis = std::clamp(a_k, 0, 5); logger::info("dev: the javelin's point is its node's axis {}", g_javAxis); }
 		void  DevMagOff(bool a_on, float a_x, float a_y, float a_z) { g_magOn = a_on, g_magOff = { a_x, a_y, a_z }; logger::info("dev: magic node offset {} ({:.1f},{:.1f},{:.1f}) in the hand's frame", a_on ? "on" : "off", a_x, a_y, a_z); }
 		void  StartThrow(bool a_left, std::function<void()> a_release) { StartThrowImpl(a_left, std::move(a_release)); }

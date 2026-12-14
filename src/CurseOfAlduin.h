@@ -1027,6 +1027,7 @@ namespace coa
 		void                  StartThrow(bool a_left, std::function<void()> a_release);  // the underhand throw on that arm; a_release at the top of the swing
 		bool                  Throwing();  // the Light Orb over your head, lit or put away
 		void                  DevFlaskCurl(float a_k, float a_along, float a_pad, float a_side);   // dev: flaskcurl <k> <along> <pad> <side> - the held flask's grip and seat
+		void                  DevJavFlip(bool a_on);
 		void                  DevJavAxis(int a_k);   // dev: javaxis <0-5>
 		void                  DevMagOff(bool a_on, float a_x, float a_y, float a_z);   // dev: magoff <x> <y> <z> | off - the magic nodes in the hand's frame
 		void                  Lob(const std::string& a_model, const RE::NiPoint3& a_from, const RE::NiPoint3& a_vel, float a_scale, std::function<void(const RE::NiPoint3&)> a_land, float a_spin = 12.0f, float a_grav = 900.0f);  // (a_spin 0: it flies nose first - a meteor)  // a thrown thing flown on its arc; a_land where it comes down

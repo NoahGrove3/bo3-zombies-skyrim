@@ -665,7 +665,7 @@ def game(key, picture):
             X_, Y_ = B['tf'](ox, oy)
             at = kit(np.array([[X_, Y_ - 2.4, 0.0]]))[0]
             fx.card(f'{key}_drip{i}', DT, at, 2.6, '0.6,1,0.3,1', 1.4, flip=(8, 1, 5, ph))
-    pw.finish(M, key, mats, fx.L, 'WeaponAxe')
+    pw.finish(M, key, mats, fx.L, 'WeaponSword')   # (Dec 14, K11: swung as a sword now - its sheath the sword's, or a draw left it at the hip)
     MD = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin'
     shutil.copyfile(MD / 'ref' / f'{key}.nif', MD / 'classweap' / f'{key}.nif')     # (the file the game holds: src/Classes.cpp OurLook)
     # (Dec 8: the acid film and its drop are gone - "the dripping effect on the weapon tip doesn't look right"; the blade's look is

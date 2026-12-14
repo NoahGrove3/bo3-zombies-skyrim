@@ -190,6 +190,7 @@ namespace coa
 			in >> cmd;
 			auto* player = RE::PlayerCharacter::GetSingleton();
 			// (Dec 6: the chain below is at the compiler's nesting limit - newer commands answer here, before it, and return)
+			if (cmd == "javflip") { std::string v; in >> v; Gun::DevJavFlip(v != "off"); return; }
 			if (cmd == "javaxis") {  // javaxis <0-5>: the javelin's point taken as its node's +X -X +Y -Y +Z -Z
 				int k = 4;
 				in >> k;
