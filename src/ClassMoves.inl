@@ -125,7 +125,7 @@ void GreatbladeSwing(bool a_power)
 	if (!a_power) return;
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	if (!p) return;
-	Tasks::Later(0.3f, [] {
+	Tasks::Later(0.15f, [] {   // (Dec 13 on film: at 0.3 s it left after the blade had landed)
 		Gun::SlashSpec sl;
 		sl.model = "CurseOfAlduin\\fx\\shadow_cleave.nif";
 		sl.trail = "CurseOfAlduin\\fx\\shadow_cleave_trail.nif", sl.trailEvery = 22.0f, sl.trailScale = 1.0f;

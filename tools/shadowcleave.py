@@ -51,13 +51,14 @@ def moon(L, name, tex, col, scale, *, w_out, w_in, uv, alpha_in=1.0, uscroll=Non
 
 
 def cleave():
+    # (Dec 13 on film by day: faint against the sky and grass - about twice as bright)
     L = [f'out {MESH / "shadow_cleave.nif"}']
-    moon(L, 'edge', LINE, EDGE, 3.0, w_out=1.8, w_in=1.8, uv=lambda s, t: (t, 0.5), rows=2)
-    moon(L, 'body', CLOUD, SHADOW, 1.6, w_out=1.0, w_in=34.0, uv=lambda s, t: (s * 2.5, 0.1 + t * 0.8), alpha_in=0.0, uscroll=-0.8)
-    moon(L, 'deep', CLOUD, DEEP, 1.4, w_out=0.0, w_in=52.0, uv=lambda s, t: (s * 1.6 + 0.3, t * 0.9), alpha_in=0.0, uscroll=-0.5)
-    moon(L, 'core', CLOUD, SHADOW, 2.2, w_out=20.0, w_in=20.0, uv=lambda s, t: (s * 2.5, 0.2 + t * 0.6), uscroll=-1.0, stand=True, rows=6)
-    moon(L, 'line', LINE, EDGE, 3.2, w_out=3.0, w_in=3.0, uv=lambda s, t: (t, 0.5), stand=True, rows=2)
-    moon(L, 'motes', GLINT, EDGE, 1.6, w_out=0.0, w_in=44.0, uv=lambda s, t: (s * 6.0, t * 1.5), alpha_in=0.0, uscroll=-1.3)
+    moon(L, 'edge', LINE, EDGE, 5.0, w_out=1.8, w_in=1.8, uv=lambda s, t: (t, 0.5), rows=2)
+    moon(L, 'body', CLOUD, SHADOW, 3.2, w_out=1.0, w_in=34.0, uv=lambda s, t: (s * 2.5, 0.1 + t * 0.8), alpha_in=0.0, uscroll=-0.8)
+    moon(L, 'deep', CLOUD, DEEP, 2.6, w_out=0.0, w_in=52.0, uv=lambda s, t: (s * 1.6 + 0.3, t * 0.9), alpha_in=0.0, uscroll=-0.5)
+    moon(L, 'core', CLOUD, SHADOW, 3.8, w_out=20.0, w_in=20.0, uv=lambda s, t: (s * 2.5, 0.2 + t * 0.6), uscroll=-1.0, stand=True, rows=6)
+    moon(L, 'line', LINE, EDGE, 5.0, w_out=3.0, w_in=3.0, uv=lambda s, t: (t, 0.5), stand=True, rows=2)
+    moon(L, 'motes', GLINT, EDGE, 2.4, w_out=0.0, w_in=44.0, uv=lambda s, t: (s * 6.0, t * 1.5), alpha_in=0.0, uscroll=-1.3)
     job('shadow_cleave', L)
 
 
