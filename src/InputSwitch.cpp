@@ -94,8 +94,41 @@ namespace coa::InputSwitch
 		};
 	}
 
+	bool DropMouseLook();
+	namespace
+	{
+		struct PlayerLookGate
+		{
+			static RE::BSEventNotifyControl thunk(RE::PlayerControls* a_this, RE::InputEvent* const* a_ev, RE::BSTEventSource<RE::InputEvent*>* a_src)
+			{
+				if (!a_ev || !*a_ev || !DropMouseLook()) return func(a_this, a_ev, a_src);
+				std::array<RE::InputEvent*, 96> all{}, nexts{};
+				std::size_t n = 0;
+				bool any = false;
+				for (auto* e = *a_ev; e && n < all.size(); e = e->next) all[n] = e, nexts[n] = e->next, any = any || e->GetEventType() == RE::INPUT_EVENT_TYPE::kMouseMove, ++n;
+				if (!any) return func(a_this, a_ev, a_src);
+				RE::InputEvent* head = nullptr;
+				RE::InputEvent** tail = &head;
+				for (std::size_t i = 0; i < n; ++i) {
+					if (all[i]->GetEventType() == RE::INPUT_EVENT_TYPE::kMouseMove) continue;
+					*tail = all[i], tail = &all[i]->next;
+				}
+				*tail = nullptr;
+				RE::BSEventNotifyControl r = RE::BSEventNotifyControl::kContinue;
+				if (head) { RE::InputEvent* const kept = head; r = func(a_this, &kept, a_src); }
+				for (std::size_t i = 0; i < n; ++i) all[i]->next = nexts[i];
+				return r;
+			}
+			static inline REL::Relocation<decltype(thunk)> func;
+		};
+	}
+
 	void Install()
 	{
+		{
+			REL::Relocation<std::uintptr_t> pc{ RE::VTABLE_PlayerControls[0] };
+			PlayerLookGate::func = pc.write_vfunc(0x1, PlayerLookGate::thunk);
+		}
 		REL::Relocation<std::uintptr_t> xin{ RE::VTABLE_BSWin32GamepadDevice[0] };
 		PadEnabled<0>::func = xin.write_vfunc(0x7, PadEnabled<0>::thunk);
 		REL::Relocation<std::uintptr_t> ps{ RE::VTABLE_BSPCOrbisGamepadDevice[0] };
@@ -139,7 +172,25 @@ namespace coa::InputSwitch
 		return false;
 	}
 	// keyboard keys and the mouse (from the input sink)
-	void OnKeyboardOrMouse(bool a_moved) { g_lastKbm = std::chrono::steady_clock::now(); Set(true, a_moved ? "the mouse moved" : "a key or click"); }
+	// (Noah, Dec 14, K14: the left trigger "still makes my camera spaz out ... only if I'm not looking anywhere" - his log: the trigger squeezed,
+	// then "keyboard and mouse mode (a key or click)" half a second later. His PS5 pad through Steam sends a key or a click of its own
+	// with the trigger (Steam's layout), which put the game into keyboard-and-mouse mode - and then the pad's gyro or the mouse it plays
+	// turned the camera. A key or click within 0.7 s of the controller being used is the controller's, not a hand on the keyboard: it is
+	// named in the log (to find which) and doesn't change the mode)
+	void OnKeyboardOrMouse(bool a_moved, int a_code, bool a_mouse)
+	{
+		const auto now = std::chrono::steady_clock::now();
+		if (!a_moved && !g_kbm.load() && now - g_padUsed.load() < std::chrono::milliseconds(700)) {
+			static int told = 0;
+			if (told++ < 40) logger::info("input: {} {} came with the controller - taken as the controller's (mode kept)", a_mouse ? "click" : "key", a_code);
+			return;
+		}
+		g_lastKbm = now;
+		Set(true, a_moved ? "the mouse moved" : "a key or click");
+	}
+	// (Dec 14, K14) the camera in controller mode turns only by the right stick: the mouse's movement (the pad's gyro or mouse emulation
+	// through Steam, the cursor set by a menu) is kept from the player's look until the mouse really takes over (OnMouseMove)
+	bool DropMouseLook() { return !g_kbm.load(); }
 	// (the main menu: the mouse moved slowly, a count or two a frame, never reached one big step) its movement added up over
 	// half a second - a real move, not a nudge of the desk
 	void OnMouseMove(int a_dx, int a_dy)

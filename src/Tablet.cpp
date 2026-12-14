@@ -67,7 +67,8 @@ namespace coa::Tablet
 		float g_wheelTot = 0.0f;    // how far it turns in the roll (radians): whole turns, so the won one ends in front
 		float g_wheelOff = 0.0f;    // (the skull's roll: it stops anywhere)
 		constexpr int   kWheelN = 8;   // (the Storm, Noah Nov 29: eight of the lineup whirling)
-		constexpr float kWheelR = 62.0f;   // (tools/tabletwheel.py: the rune band 54-70 round the slab, 28 half-wide)
+		constexpr float kWheelR = 62.0f;
+		constexpr float kRevealR = 34.0f;   // (Dec 14, K8: the revealed weapon just off the slab's face - was the wheel's 62 + 40)   // (tools/tabletwheel.py: the rune band 54-70 round the slab, 28 half-wide)
 		int   g_held = -1;          // the donated weapon you carry (kTabletWeapons), -1 none
 		int   g_uses = 0;           // its uses left
 		int   g_paid = 0;           // the last spin's price (the skull gives it back)
@@ -578,7 +579,8 @@ namespace coa::Tablet
 				const float sink = std::clamp((g_t - (kOfferTime - kSinkTime)) / kSinkTime, 0.0f, 1.0f);
 				const float in = std::clamp(g_t / 0.8f, 0.0f, 1.0f), e = (1.0f - (1.0f - in) * (1.0f - in)) * (1.0f - sink);
 				const float sz = WheelScale(g_prize) + (DisplayScale(g_prize) * 0.85f - WheelScale(g_prize)) * e;
-				PoseRing(r.get(), body, g_prize, 0.0f, kWheelR + 40.0f * e, 12.0f * e, sz * (1.0f - 0.9f * sink * sink), 0.12f * std::sin(g_t * 0.9f) * e);
+				PoseRing(r.get(), body, g_prize, 0.0f, kWheelR + (kRevealR - kWheelR) * e, 12.0f * e,   // (Noah, Dec 14, K8: "just above the surface of the tablet face", not out in front)
+					 sz * (1.0f - 0.9f * sink * sink), 0.12f * std::sin(g_t * 0.9f) * e);
 			}
 			// (the mask faces you out of the pool, turning a little; a weapon turns round)
 			if (mask) r->SetAngle({ 0.0f, 0.0f, a_tab->GetAngleZ() + RE::NI_PI + 0.35f * std::sin(g_clock * 1.7f) });
@@ -2141,7 +2143,11 @@ namespace coa::Tablet
 		{
 			std::scoped_lock l(Hud::Lock());
 			auto& h = Hud::Edit();
-			h.tabletWear = Wear(), h.tabletName = std::string(HeldName());
+			// (Noah, Dec 14, K12: "The Tablet of Mysteries weapons usage bar needs to disappear when that weapon is unequipped") shown only
+			// while it is in a hand
+			bool inHand = false;
+			if (g_held >= 0) if (auto* f = FormOf(g_held)) inHand = p->GetEquippedObject(false) == f || p->GetEquippedObject(true) == f;
+			h.tabletWear = inHand ? Wear() : -1.0f, h.tabletName = std::string(HeldName());
 			h.tabletRarity = g_held >= 0 ? gen::kTabletWeapons[g_held].rarity : 0, h.tabletUses = g_held >= 0 ? g_uses : 0;
 		}
 	}

@@ -1023,6 +1023,7 @@ namespace coa
 		void                  JavelinLoose(std::function<void()> a_release);  // ...and whipped through: a_release as it leaves the hand
 		void                  LobChaseLast(RE::Actor* a_target);  // the last thing lobbed steers onto that one
 		void                  LobHomeLast(RE::Actor* a_to);  // the last thing lobbed flies home to that one, through anything
+		void                  LobReachLast(float a_units, std::function<void(const RE::NiPoint3&)> a_far);  // (Dec 14, K2) past this far from where it left: its far call, not a landing
 		void                  StartThrow(bool a_left, std::function<void()> a_release);  // the underhand throw on that arm; a_release at the top of the swing
 		bool                  Throwing();  // the Light Orb over your head, lit or put away
 		void                  DevFlaskCurl(float a_k, float a_along, float a_pad, float a_side);   // dev: flaskcurl <k> <along> <pad> <side> - the held flask's grip and seat
@@ -1044,7 +1045,7 @@ namespace coa
 	namespace InputSwitch
 	{
 		void Install();                          // keyboard/mouse or controller mode, by whichever was used last
-		void OnKeyboardOrMouse(bool a_moved);    // a key, a click or the mouse moving
+		void OnKeyboardOrMouse(bool a_moved, int a_code = 0, bool a_mouse = false);    // a key, a click or the mouse moving
 		void OnMouseMove(int a_dx, int a_dy);    // the mouse's movement, added up
 		void Tick();                             // the controller read; menus told of a change
 		bool KeyboardMouse();                    // keyboard and mouse mode now

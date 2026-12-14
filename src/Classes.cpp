@@ -1631,6 +1631,8 @@ namespace coa::Classes
 		}
 		void JavHome(const RE::NiPoint3& a_from);
 		void JavBurst(const RE::NiPoint3& a_at, float a_c, bool a_first);
+		constexpr float kJavReach = 3500.0f;   // (Noah, Dec 14, K2: 50 m - 70 units to the metre)
+		void JavHome(const RE::NiPoint3& a_from);
 		void JavFly(const RE::NiPoint3& a_from, RE::Actor* a_to, float a_c)
 		{
 			RE::NiPoint3 v = (a_to->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f }) - a_from;
@@ -1638,6 +1640,7 @@ namespace coa::Classes
 			// (a bounce flies slowly enough to be followed by eye, its trail streaming)
 			v = d > 1.0f ? v * (1500.0f / d) : RE::NiPoint3{ 0, 0, 1500.0f };
 			Gun::Lob(JavFlyModel(g_jav.el), a_from, v, 1.0f, [a_c](const RE::NiPoint3& at) { JavBurst(at, a_c, false); }, 0.0f, 0.0f);
+			Gun::LobReachLast(kJavReach, [](const RE::NiPoint3& at) { JavHome(at); });
 			Gun::LobChaseLast(a_to);
 		}
 		void JavBurst(const RE::NiPoint3& a_at, float a_c, bool a_first)
@@ -1716,6 +1719,7 @@ namespace coa::Classes
 			g_jav.flying = true;
 			JavHide(p, true);
 			Gun::Lob(JavFlyModel(g_jav.el), from, aim * (2300.0f + 700.0f * c) + RE::NiPoint3{ 0, 0, 60.0f }, 1.0f, [c](const RE::NiPoint3& at) { JavBurst(at, c, true); }, 0.0f, 260.0f);
+			Gun::LobReachLast(kJavReach, [](const RE::NiPoint3& at) { logger::info("javelin: 50 m out with nothing struck - home"); JavHome(at); });
 			// (Noah's workshop pick: the javelin flies with nothing on it until it lands - no torn-air sound either; its picked throw sound plays)
 			logger::info("javelin: thrown at charge {:.2f}, element {}", c, g_jav.el);
 		}

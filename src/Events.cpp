@@ -883,7 +883,7 @@ namespace coa
 						if (auto* ts = static_cast<RE::ThumbstickEvent*>(e); ts && std::abs(ts->xValue) + std::abs(ts->yValue) > 0.35f) Hud::NotePad();
 					}
 					if (auto* b = e->AsButtonEvent()) {
-						if ((b->GetDevice() == RE::INPUT_DEVICE::kKeyboard || b->GetDevice() == RE::INPUT_DEVICE::kMouse) && b->IsDown()) InputSwitch::OnKeyboardOrMouse(false);
+						if ((b->GetDevice() == RE::INPUT_DEVICE::kKeyboard || b->GetDevice() == RE::INPUT_DEVICE::kMouse) && b->IsDown()) InputSwitch::OnKeyboardOrMouse(false, static_cast<int>(b->GetIDCode()), b->GetDevice() == RE::INPUT_DEVICE::kMouse);
 						// (Noah, Nov 28: with the PS5 controller connected "nothing responds at all" on the laptop's keyboard) the first
 						// keys in play written down with what could have stood in their way, to find where they are lost
 						if (b->GetDevice() == RE::INPUT_DEVICE::kKeyboard && b->IsDown()) {

@@ -1879,7 +1879,7 @@ namespace coa
 				}
 			}
 		}
-		void PoseJavIdle(RE::PlayerCharacter* a_player)
+		[[maybe_unused]] void PoseJavIdle(RE::PlayerCharacter* a_player)   // (Dec 14, K1: off - it shook the hand and left after-images)
 		{
 			if (g_throw.on || !a_player->AsActorState()->IsWeaponDrawn()) return;
 			auto* cam = RE::PlayerCamera::GetSingleton();
@@ -2214,7 +2214,6 @@ namespace coa
 					// by its neck again (tools/flasks.py: the neck drawn out to fill the hand) - the palm-up hold is set aside
 					if constexpr (kPalmHold) PoseFlaskHand(a_this, a_delta);
 					PoseThrow(a_this);
-					PoseJavIdle(a_this);
 					PoseSprintArm(a_this);
 					PoseMagicNodes(a_this);
 					PoseEnd();
@@ -3143,9 +3142,10 @@ namespace coa
 			bool bad = false;
 			// (Noah, Dec 14, C1: "sheathing teleports it back into the hand in third person") only a weapon drawn and left drawn a good while
 			// counts: a draw or a sheathe in its course (the model on its way between hip and hand) is never pulled into the hand
+			// (Dec 14, K11: "the sickle starts invisible ... appears after 2-3 swings" - 2.5 s + 1.2 s was too long a wait: the draw done, 0.35 s)
 			static auto settledFrom = now;
 			if (!p || p->AsActorState()->GetWeaponState() != RE::WEAPON_STATE::kDrawn) settledFrom = now;
-			if (p && now - settledFrom > std::chrono::milliseconds(2500) && p->Is3DLoaded() && Save::SinceWorldReady() > 4.0f && p->AsActorState()->IsWeaponDrawn() && !ItemMenusOpen()) {
+			if (p && now - settledFrom > std::chrono::milliseconds(350) && p->Is3DLoaded() && Save::SinceWorldReady() > 4.0f && p->AsActorState()->IsWeaponDrawn() && !ItemMenusOpen()) {
 				auto* eq = p->GetEquippedObject(false);
 				auto* cam = RE::PlayerCamera::GetSingleton();
 				const bool first = cam && cam->IsInFirstPerson();
@@ -3160,7 +3160,7 @@ namespace coa
 			}
 			if (!bad) { since = {}; return; }
 			if (since == std::chrono::steady_clock::time_point{}) { since = now; return; }
-			if (now - since < std::chrono::milliseconds(1200) || now - fixedAt < std::chrono::seconds(4)) return;
+			if (now - since < std::chrono::milliseconds(150) || now - fixedAt < std::chrono::milliseconds(1500)) return;
 			fixedAt = now, since = {};
 			// (Dec 8, in game: putting it away to draw it again switched the Alchemist to his flasks in both hands) the model is moved
 			// from the hip's sheath node into the hand, as the game itself does on a draw
@@ -3615,7 +3615,7 @@ namespace coa
 		// (Noah: the Alchemist's flasks "explode right in front of my face - there's no travel, it doesn't arc") a thrown
 		// flask is flown here: its model hung in the scene, carried along its arc under gravity, tumbling; it comes down on
 		// the first body or wall or ground its path crosses, and its burst is called there
-		struct Lobbed { Spellcraft::Fx fx; RE::ObjectRefHandle ref; RE::NiPoint3 p, v; float t = 0, spin = 12.0f, scale = 1.0f; std::function<void(const RE::NiPoint3&)> land; bool done = false; bool meteor = false; RE::NiPoint3 target; RE::NiMatrix3 turn; std::vector<std::pair<RE::ObjectRefHandle, FxPart>> trail; RE::ActorHandle chase; float grav = 900.0f; float hold = 0; bool held = false; RE::ActorHandle home; };
+		struct Lobbed { Spellcraft::Fx fx; RE::ObjectRefHandle ref; RE::NiPoint3 p, v; float t = 0, spin = 12.0f, scale = 1.0f; std::function<void(const RE::NiPoint3&)> land; bool done = false; bool meteor = false; RE::NiPoint3 target; RE::NiMatrix3 turn; std::vector<std::pair<RE::ObjectRefHandle, FxPart>> trail; RE::ActorHandle chase; float grav = 900.0f; float hold = 0; bool held = false; RE::ActorHandle home; RE::NiPoint3 start; float maxDist = 0; std::function<void(const RE::NiPoint3&)> far; };
 		std::vector<Lobbed> g_lobs;
 		void TickLobs(float a_delta)
 		{
@@ -3657,6 +3657,16 @@ namespace coa
 					}
 				} else l.v.z -= l.grav * dt;
 				const RE::NiPoint3 next = l.p + l.v * dt;
+				// (Noah, Dec 14, K2: the javelin "needs a max distance cap of 50 meters. And once it hits 50 meters, it will automatically return")
+				// one with a reach: past it, it lands nowhere - its far call is made from where it got to (the javelin: home to the hand)
+				if (l.maxDist > 0 && !l.home.get() && next.GetDistance(l.start) > l.maxDist) {
+					l.fx.Detach();
+					if (auto r = l.ref.get()) r->Disable(), r->SetDelete(true);
+					for (auto& [h, fp] : l.trail) if (auto r = h.get()) r->Disable(), r->SetDelete(true);
+					l.done = true;
+					if (l.far) landed.push_back({ l.far, l.p });
+					continue;
+				}
 				RE::NiPoint3 hit = next;
 				bool down = l.t > 8.0f;
 				// (Noah, clip 291: the gold meteors burst in the treetops) a meteor falls onto its point: nothing stops it until the
@@ -3762,12 +3772,13 @@ namespace coa
 				if (tp.none || tp.blast >= 0 || !Spellcraft::LoadPath(tp.model)) continue;
 				if (auto r = PlaceAtPoint(ModelActivator(tp.model), a_from)) l.trail.push_back({ r->GetHandle(), tp }), WatchTint(r.get(), tp, true);
 			}
-			l.p = a_from, l.v = a_vel, l.scale = a_scale, l.spin = a_spin, l.land = std::move(a_land), l.grav = a_grav;
+			l.p = a_from, l.start = a_from, l.v = a_vel, l.scale = a_scale, l.spin = a_spin, l.land = std::move(a_land), l.grav = a_grav;
 			logger::info("lob: {} ({})", a_model, l.ref ? "placed" : "NOT PLACED");
 			g_lobs.push_back(std::move(l));
 		}
 		void LobChaseLast(RE::Actor* a_target) { if (a_target && !g_lobs.empty()) g_lobs.back().chase = a_target->GetHandle(); }
 		void LobHomeLast(RE::Actor* a_to) { if (a_to && !g_lobs.empty()) g_lobs.back().home = a_to->GetHandle(), g_lobs.back().grav = 0.0f; }
+		void LobReachLast(float a_units, std::function<void(const RE::NiPoint3&)> a_far) { if (!g_lobs.empty()) g_lobs.back().maxDist = a_units, g_lobs.back().far = std::move(a_far); }
 		void Hazard(const std::string& a_model, const RE::NiPoint3& a_at, float a_scale, float a_life, float a_yaw, std::vector<RE::ObjectRefHandle>* a_placed)
 		{
 			for (const auto& fp : FxParts(a_model)) {
