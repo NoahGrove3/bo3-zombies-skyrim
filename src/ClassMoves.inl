@@ -133,11 +133,13 @@ void GreatbladeSwing(bool a_power)
 		sl.dir = Gun::SwingDir();
 		// (Noah, Dec 13, 21:10: "looks like ')' flying ... not facing the right way" - his pick "Flat wave, curve forward") the wave flies
 		// level, never rolled to the blade's angle; it sets off 2 m out, so its swept-back tips (6.4 m across) never close round the view
-		sl.from = Gun::SwingFrom() + sl.dir * 150.0f;
-		sl.roll = 0.0f;
+		sl.from = Gun::SwingFrom() + sl.dir * 120.0f, sl.keepFrom = true;
+		sl.roll = 0.0f, sl.keepRoll = true;   // (Dec 13 on film: turned to the blade's sweep in flight, it stood on end)
 		sl.speed = 1500.0f, sl.range = 700.0f, sl.radius = 220.0f;   // (it cuts as wide as it's drawn)
 		sl.stopOnHit = false, sl.throughWorld = true, sl.scale = 1.0f;
-		sl.bolt = true;   // (Dec 13 on film: grown from a third of its size it missed the dead beside you and barely showed)
+		// (Dec 13 on film: full size from the first frame, 6.4 m across 2 m out, it swept across the whole view) it leaves the blade a
+		// third of its size and swells as it flies (its reach, 220 wide, still takes the dead beside you)
+		sl.bolt = false;
 		sl.damage = 0.0f, sl.share = 0.5f;
 		sl.onHit = [](RE::Actor* a_f, bool) { if (a_f) Shadowburn(a_f, 3); };
 		Gun::Slash(sl);

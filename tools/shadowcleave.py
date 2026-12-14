@@ -56,10 +56,10 @@ def wave(L, name, tex, col, scale, *, h, uv, mode='band', w_in=0.0, back=0.0, us
 def cleave():
     L = [f'out {MESH / "shadow_cleave.nif"}']
     # the shadow itself: a band of Skyrim's drifting cloud streaming along the wave, and a wider fainter one round it
-    wave(L, 'body', CLOUD, SHADOW, 3.2, h=H, uv=lambda s, t: (s * 3.0, 0.1 + t * 0.8), uscroll=-0.9)
+    wave(L, 'body', CLOUD, SHADOW, 2.5, h=H, uv=lambda s, t: (s * 3.0, 0.1 + t * 0.8), uscroll=-0.9)
     wave(L, 'deep', CLOUD, DEEP, 2.2, h=H * 1.45, back=6.0, uv=lambda s, t: (s * 2.0 + 0.3, t * 0.9), uscroll=-0.6, apow=2.0)
     # the cutting edge: one thin line of pale violet light along the leading curve
-    wave(L, 'edge', LINE, EDGE, 5.0, h=3.5, uv=lambda s, t: (t, 0.5), rows=2, apow=1.0)
+    wave(L, 'edge', LINE, EDGE, 3.8, h=3.5, uv=lambda s, t: (t, 0.5), rows=2, apow=1.0)
     # its wake: shadow lying back from the edge, shedding fine violet motes
     wave(L, 'wake', CLOUD, SHADOW, 2.4, h=0, mode='wake', w_in=70.0, uv=lambda s, t: (s * 2.5, t * 0.8), uscroll=-1.1)
     wave(L, 'motes', GLINT, EDGE, 2.2, h=H * 0.8, back=14.0, uv=lambda s, t: (s * 7.0, t * 1.5), uscroll=-1.3, apow=2.5)

@@ -2536,7 +2536,7 @@ namespace coa
 				// out from where you are now, not where you were when the swing began)
 				if (l.wait > 0) {
 					if ((l.wait -= a_delta) > 0) continue;
-					l.s.roll = SwingRoll(l.s.dir);
+					if (!l.s.keepRoll) l.s.roll = SwingRoll(l.s.dir);
 					if (!l.s.sideways && !l.s.keepFrom) l.at = SwingFrom();
 				}
 				if (!l.fx.ok) {

@@ -5410,6 +5410,28 @@ namespace coa::Classes
 					tintT = 0.5f;
 					Gun::TintPal(w->Get3D(), "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
 				}
+				// (Dec 13 on film: the fireballs it throws, and their bursts, stayed orange - they are no part of its body) everything it
+				// shoots, and every burst near it, laid on the same violet ramp the moment it's seen (ten times a second)
+				static float shotT = 0;
+				if ((shotT -= a_delta) <= 0.0f) {
+					shotT = 0.1f;
+					std::vector<RE::NiPointer<RE::NiAVObject>> roots;
+					if (auto* mgr = RE::Projectile::Manager::GetSingleton()) {
+						RE::BSSpinLockGuard lock(mgr->projectileLock);
+						for (auto* list : { &mgr->limited, &mgr->unlimited, &mgr->pending })
+							for (auto& ph : *list) {
+								auto pr = ph.get();
+								if (pr && pr->GetProjectileRuntimeData().shooter.get().get() == w.get())
+									if (auto* r3 = pr->Get3D()) roots.emplace_back(r3);
+							}
+					}
+					if (auto* tes = RE::TES::GetSingleton()) tes->ForEachReferenceInRange(w.get(), 2500.0f, [&](RE::TESObjectREFR* x) {
+						if (x && x->GetBaseObject() && x->GetBaseObject()->Is(RE::FormType::Explosion))
+							if (auto* r3 = x->Get3D()) roots.emplace_back(r3);
+						return RE::BSContainer::ForEachResult::kContinue;
+					});
+					for (auto& r3 : roots) Gun::TintPal(r3.get(), "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
+				}
 			}
 			for (auto& [h, age] : g_soulWolves) {
 				auto w = h.get();
