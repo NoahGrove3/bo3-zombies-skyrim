@@ -3615,7 +3615,7 @@ namespace coa
 		// (Noah: the Alchemist's flasks "explode right in front of my face - there's no travel, it doesn't arc") a thrown
 		// flask is flown here: its model hung in the scene, carried along its arc under gravity, tumbling; it comes down on
 		// the first body or wall or ground its path crosses, and its burst is called there
-		struct Lobbed { Spellcraft::Fx fx; RE::ObjectRefHandle ref; RE::NiPoint3 p, v; float t = 0, spin = 12.0f, scale = 1.0f; std::function<void(const RE::NiPoint3&)> land; bool done = false; bool meteor = false; RE::NiPoint3 target; RE::NiMatrix3 turn; std::vector<std::pair<RE::ObjectRefHandle, FxPart>> trail; RE::ActorHandle chase; float grav = 900.0f; float hold = 0; bool held = false; RE::ActorHandle home; RE::NiPoint3 start; float maxDist = 0; std::function<void(const RE::NiPoint3&)> far; };
+		struct Lobbed { Spellcraft::Fx fx; RE::ObjectRefHandle ref; RE::NiPoint3 p, v; float t = 0, spin = 12.0f, scale = 1.0f; std::function<void(const RE::NiPoint3&)> land; bool done = false; bool meteor = false; RE::NiPoint3 target; RE::NiMatrix3 turn; std::vector<std::pair<RE::ObjectRefHandle, FxPart>> trail; RE::ActorHandle chase; float grav = 900.0f; float hold = 0; bool held = false; RE::ActorHandle home; RE::NiPoint3 start; float maxDist = 0; std::function<void(const RE::NiPoint3&)> onFar; };
 		std::vector<Lobbed> g_lobs;
 		void TickLobs(float a_delta)
 		{
@@ -3664,7 +3664,7 @@ namespace coa
 					if (auto r = l.ref.get()) r->Disable(), r->SetDelete(true);
 					for (auto& [h, fp] : l.trail) if (auto r = h.get()) r->Disable(), r->SetDelete(true);
 					l.done = true;
-					if (l.far) landed.push_back({ l.far, l.p });
+					if (l.onFar) landed.push_back({ l.onFar, l.p });
 					continue;
 				}
 				RE::NiPoint3 hit = next;
@@ -3778,7 +3778,7 @@ namespace coa
 		}
 		void LobChaseLast(RE::Actor* a_target) { if (a_target && !g_lobs.empty()) g_lobs.back().chase = a_target->GetHandle(); }
 		void LobHomeLast(RE::Actor* a_to) { if (a_to && !g_lobs.empty()) g_lobs.back().home = a_to->GetHandle(), g_lobs.back().grav = 0.0f; }
-		void LobReachLast(float a_units, std::function<void(const RE::NiPoint3&)> a_far) { if (!g_lobs.empty()) g_lobs.back().maxDist = a_units, g_lobs.back().far = std::move(a_far); }
+		void LobReachLast(float a_units, std::function<void(const RE::NiPoint3&)> a_far) { if (!g_lobs.empty()) g_lobs.back().maxDist = a_units, g_lobs.back().onFar = std::move(a_far); }
 		void Hazard(const std::string& a_model, const RE::NiPoint3& a_at, float a_scale, float a_life, float a_yaw, std::vector<RE::ObjectRefHandle>* a_placed)
 		{
 			for (const auto& fp : FxParts(a_model)) {
