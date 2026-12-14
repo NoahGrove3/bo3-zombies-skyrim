@@ -659,6 +659,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   His picks: the smoke **Dark violet mist** (the sickle's mist shell over the blade in deep violet - black can't draw); the scythe's moves
   **Keep Death Mark set** (Death Mark, Soul Rip, Soul-fed Blade - fixed, not replaced); the greatblade **Shadow Cleave** (heavies fling a
   big violet crescent of shadow through a 10 m line - tools/shadowcleave.py; the bone spikes dropped); the Bonelord **Keep it**.
+- **Step 1 tested (Dec 13, 20:10-20:47, builds e1c9b36-81cd596):** the greatblade's hilt narrowed (his "reduce the size of the bone
+  swords hilt": guard, skull and pommel 0.68 as wide, `hilt_scale`); Shadow Cleave seen and cutting (half a zombie's health to each on
+  its line, its kills counted); Death Mark's film, Soul Rip on the struck one and the Soul-fed Blade's ignition seen in the log and clips;
+  the Bonelord rises at 20 kills as Mihail's Bone Colossus, 7 m ahead (at 2.4 m its portal filled the view). Found: our own blows' kills
+  come with no killer ("died to nobody") and never counted - now they do; mihailesobonecolossus.esp was installed but off in his load
+  order - switched on (his pick of it; Plugins.txt before it kept as D:\un_tmp\Plugins_before_colossus.txt), a requirement now. Its
+  being a light plugin moved ours from FE034 to FE035 (the greatblade FE035F12, the scythe FE035D10; the scripts in D:\un_tmp updated).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
