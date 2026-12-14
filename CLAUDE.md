@@ -666,6 +666,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   come with no killer ("died to nobody") and never counted - now they do; mihailesobonecolossus.esp was installed but off in his load
   order - switched on (his pick of it; Plugins.txt before it kept as D:\un_tmp\Plugins_before_colossus.txt), a requirement now. Its
   being a light plugin moved ours from FE034 to FE035 (the greatblade FE035F12, the scythe FE035D10; the scripts in D:\un_tmp updated).
+- **The Necromancer's look, round 2 (Dec 13, 21:10-21:12):** "Remove the floating bone effect from the scythe and the bone greatsword so
+  it's just the dark purple mist effect [surrounding] the blade. The purple slash needs to be larger on the bone sword and it needs to look
+  like a real slash currently it looks like ')' flying through the air not facing the right way. I also want the bone colossus to have
+  purple flames if it's possible right now it has red. Make it so there can only be one colossus at a time"; "Also give the shadow cleave
+  a dark purple mist trail". His pick for the cleave **Flat wave, curve forward**. Built (a9fb30e-ab47c4b): no shards on either blade, the
+  greatblade wears the scythe's violet mist shell; the cleave a level wave 6.4 m across, its middle leading, swelling from a third as it
+  flies (`keepRoll` - every slash had been re-turned to the blade's sweep in flight), its trail lengths of dark violet mist in its shape;
+  one Bonelord at a time ("THE BONELORD STILL STANDS"); its body's effects and its fireballs laid on our violet ramp (pal_purple) - the
+  fireballs' bursts still showed orange on film.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
