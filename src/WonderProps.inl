@@ -197,14 +197,33 @@ namespace Props
 		if (!cam || !cam->cameraRoot || !cam->IsInFirstPerson()) return a_at;
 		const auto& rd = cam->GetRuntimeData2();
 		const float fw = rd.worldFOV, fv = rd.firstPersonFOV;
-		if (fw < 1.0f || fv < 1.0f || std::abs(fw - fv) < 0.5f) return a_at;
-		const float k = std::tan(fw * 0.5f * 0.0174533f) / std::tan(fv * 0.5f * 0.0174533f);
+		const float k = (fw < 1.0f || fv < 1.0f || std::abs(fw - fv) < 0.5f) ? 1.0f : std::tan(fw * 0.5f * 0.0174533f) / std::tan(fv * 0.5f * 0.0174533f);
 		const auto& cw = cam->cameraRoot->world;
 		const RE::NiPoint3 rt{ cw.rotate.entry[0][0], cw.rotate.entry[1][0], cw.rotate.entry[2][0] };
 		const RE::NiPoint3 fw3{ cw.rotate.entry[0][1], cw.rotate.entry[1][1], cw.rotate.entry[2][1] };
 		const RE::NiPoint3 up{ cw.rotate.entry[0][2], cw.rotate.entry[1][2], cw.rotate.entry[2][2] };
 		const RE::NiPoint3 d = a_at - cw.translate;
-		return cw.translate + rt * (d.Dot(rt) * k) + up * (d.Dot(up) * k) + fw3 * d.Dot(fw3);
+		const RE::NiPoint3 local = rt * (d.Dot(rt) * k) + up * (d.Dot(up) * k) + fw3 * d.Dot(fw3);
+		// (Noah, Dec 14, C8: "where it joins the weapon/hand it drifts off when you move the stick") the hands and the camera are posed from
+		// last frame's look when our frame runs - turning, everything leaving a hand trailed behind it. Turned on by the look's change since
+		// then (yaw and pitch), and moved on by your own step since, it lands where the hand is drawn this frame
+		auto* pc = RE::PlayerCharacter::GetSingleton();
+		if (!pc) return cw.translate + local;
+		struct Snap { float x = 0, z = 0; RE::NiPoint3 pos; std::uint32_t frame = 0; bool ok = false; };
+		static Snap cur, prev;
+		const auto frame = static_cast<std::uint32_t>(RE::GetDurationOfApplicationRunTime());
+		if (!cur.ok || frame != cur.frame) { prev = cur; cur = { pc->data.angle.x, pc->data.angle.z, pc->GetPosition(), frame, true }; }
+		if (!prev.ok || frame - prev.frame > 100) return cw.translate + local;
+		auto basis = [](float ax, float az, RE::NiPoint3& r, RE::NiPoint3& f, RE::NiPoint3& u) {
+			f = { std::sin(az) * std::cos(ax), std::cos(az) * std::cos(ax), -std::sin(ax) };
+			r = { std::cos(az), -std::sin(az), 0.0f };
+			u = r.Cross(f);
+		};
+		RE::NiPoint3 r0, f0, u0, r1, f1, u1;
+		basis(prev.x, prev.z, r0, f0, u0);
+		basis(cur.x, cur.z, r1, f1, u1);
+		const RE::NiPoint3 turned = r1 * local.Dot(r0) + f1 * local.Dot(f0) + u1 * local.Dot(u0);
+		return cw.translate + (cur.pos - prev.pos) + turned;
 	}
 	bool PalmOrb(RE::NiPoint3& a_at)
 	{

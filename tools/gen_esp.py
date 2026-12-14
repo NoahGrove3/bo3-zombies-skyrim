@@ -789,15 +789,15 @@ KV = 'kv\\crystalsword\\'
 # and what each of its tiers does - its description, and (TIER_TEXT) the tier's own line on the item card
 SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so they are short and to the point"; each tier's line added by src/Classes.cpp TickItemCard)
     'radiant': "The Necromancer's scythe of bone and shadow, swung in two hands.",   # (Dec 13: his picture's model)
-    'carian': "The Battle-mage's wand, held in either hand. Hold attack to cast: a magic pebble, a fast crystal that strikes hard, every 0.5 s.",
+    'carian': "The Battle-mage's wand, held in either hand. Hold attack to cast: a magic pebble, a fast crystal that strikes hard, twice a second.",
     'alch': "The Alchemist's sickle, its green-glass edge dripping acid. Swung in either hand; the other stays free for a spell.",
     'ss_none': "The Spellsword's blade. It takes the element of the spell in your other hand.",
     'slayer': "The Spellsword's wonder, a two-handed dragonbone sword. Light: a golden fireball, double damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m. Swings 50% faster.",
 }
 TIER_TEXT = {   # (the look's enchantment on the item card: what this tier adds)
-    'radiant': ("Death Mark: light blows mark the dead for 10 s (they take 25% more).", "Soul Rip: a heavy tears the soul from every marked one within 8 m; each heals you.", "Soul-fed Blade: ten souls ripped ignite the scythe for 8 s - every hit marks and rips."),   # (Dec 13: the Necromancer's scythe)
+    'radiant': ("Death Mark: light blows mark the dead for 10 s - marked, they take 25% more damage.", "Soul Rip: a heavy tears the soul from every marked one within 8 m; each heals you.", "Soul-fed Blade: ten souls ripped ignite the scythe for 8 s - every hit marks and rips."),   # (Dec 13: the Necromancer's scythe)
     'carian': ("The pebble ricochets from the one it strikes to two more nearby.", "A storm of pebbles: four a second while held, each bouncing once.", "Hold for the Arcane Ray: a thin, steady ray of blue light that burns through every one of the dead along it."),
-    'alch': ("Hooking Slash: each light blow that lands coats the dead in acid (5 s burn).", "Acid Ball: a light swing throws a glob of acid that bursts 5 m round (every 2 s).", "Acid Shockwave: a heavy blow sends a ring of acid 5 m round you (every 5 s)."),
+    'alch': ("Hooking Slash: each light blow coats the dead in acid - acid burn: damage over time for 5 s.", "Acid Ball: a light swing throws a glob of acid that bursts 5 m round - a quarter of a zombie's health and the 5 s acid burn (every 2 s).", "Acid Shockwave: a heavy blow sends a ring of acid 5 m round you - half a zombie's health and the 5 s acid burn (every 5 s)."),
     'ss': ("Light attacks fire bolts of that element.", "Heavy attacks raise a tornado that casts your spell on all it hits.", "Heavy attacks raise a great tornado."),
     'slayer': ("Light: golden fireballs. Heavy: a rain of golden fireballs.",) * 3,
 }
@@ -1669,9 +1669,9 @@ def guide_text():
              "Cursed Essence is the only coin the Echo Altars take."),
            "[pagebreak]", h("The Echo Altar"),
            p("Every city has one. Look into its star and press Activate. Its menu does not stop the night. Move through it with the D-pad (or W and S) and take a row with A (or Enter); B leaves."),
-           p("<b>Your class</b> - Summoner, Battle-mage, Ranger or Spellsword, chosen at the top of the altar. Each keeps its own gear and spells when you change."),
-           p("<b>Your kit</b> - every item your class carries, with its tier and the price of its next upgrade: Tier I, Tier II, Tier III (Legendary), then Ascends."),
-           p("<b>The Armory</b> - more of your class's spells, summons or bows open as you free cities."),
+           p("<b>Your class</b> - Necromancer, Battle-mage, Alchemist or Spellsword, chosen at the top of the altar (a change costs 10,000 Cursed Essence). Each keeps its own gear and spells when you change; collect your starting kit from the Kit tab."),
+           p("<b>Your kit</b> - every item your class carries, with its tier and the price of its next upgrade: Base, Tier I, Tier II, then Legendary - each tier a new power."),
+           p("<b>The Armory</b> - each class has six spells (or summons, or touch spells) of its own: the first is free, the rest open with your 2nd, 4th, 6th, 8th and 9th city freed, and each grows from Base to Legendary."),
                       p("<b>Relics</b> - every Dragon Priest you slay leaves a relic for your class: take it at any altar."),
            p("<b>Perks</b> - one of each a life: death takes them all."),
            p("<b>Trials</b> - the quest that wakes the altar. It sets four, won one after another (take up the first in its Trials section). "
@@ -1683,8 +1683,11 @@ def guide_text():
            p("<b>Hold the Light</b> - step into the altar's light at night and it begins to close round the stone while the dead pour in. Stay inside until it closes. Step out and the light slips back."),
            p("<b>Break the Priest's Seals</b> - three seals in the city's great places, each kept by an elite. Kill the guard, then strike the seal. The last one calls the Dragon Priest out."),
            "[pagebreak]", h("Spells"),
-           p("Tap the attack to throw a bolt. Hold it, and both hands gather the spell's full power: the longer you hold, the harder it strikes. "
-             "Let go too soon and the power gutters out. Magicka comes back fast."),
+           p("Each spell casts in its own way: some are a tap - a fireball, a lance of ice - and some are held, pouring a stream or a beam for as long as you hold. "
+             "The same spell in both hands casts together, stronger and wider. Magicka comes back fast."),
+           p("<b>What they leave on the dead</b> - a small coin over a foe's health bar shows each: <b>Burning</b> (fire, 4 s), <b>Shadowflame</b> (violet fire, twice as hot, 4 s), "
+             "<b>Slowed</b> (frost, 10 s), <b>Shocked</b> (lightning, a moment), <b>Poisoned</b> (4 s), <b>Acid</b> (the sickle's burn, 5 s), "
+             "<b>Weakened</b> (they take 35% more, 5 s), <b>Death Mark</b> (they take 25% more, 10 s) and <b>Drained</b> (their life flows to you)."),
            "[pagebreak]", h("Shouts"),
            p("Two cities teach a Thu'um of their own. Free <b>Whiterun</b> and <i>Dragon's Updraft</i> is yours; free <b>Solitude</b> and its bards give you <i>Tiny Terrors</i>. Equip them like any shout. A shout's cooldown shows on the rim of your stat plate."),
            "[pagebreak]", h("The Dragon"),
@@ -1697,10 +1700,10 @@ def guide_text():
            p("Win one of the four secrets and the Greybeards' shout rolls across Skyrim - its <b>wonder</b> waits for you in the great hall. Go and take it up. "
              "Every wonder answers to every class: win them all and mix your own build."),
            "[pagebreak]", h("The Wonder Weapons"),
-           p("<b>Soulcaller's Staff</b> (Summoner) - its beam takes the souls of the dead it kills; every 20 souls a spectral sabre cat fights at your side, three at most."),
-           p("<b>Staff of Magnus</b> (Destruction) - its beam drains the dead and feeds your magicka, and erupts where it lets go."),
-           p("<b>Flask Lock Pistol</b> (Alchemist) - its beam pierces the dead, pouring each of its six elements in turn."),
-           p("<b>Dragon Slayer</b> (Spellsword) - every hit carries the spell in your other hand."),
+           p("<b>Bonelord's Greatblade</b> (Necromancer) - a greatsword of fused bone; its heavy blows fling a wave of shadow through a line of the dead, and every 20 kills a Bonelord rises to fight beside you."),
+           p("<b>Spectral Javelin</b> (Battle-mage) - charge it overhand and throw: it bursts in a spectral blast, leaps on to the next of the dead with each kill, then flies back to you."),
+           p("<b>Catalyst Wand</b> (Alchemist) - a beam of all six brews braided together: every one it holds burns, slows, sickens, weakens and is drained at once."),
+           p("<b>Dragon Slayer</b> (Spellsword) - a dragonbone greatsword; its blows loose golden fireballs, and its heavy calls a rain of them down."),
            p("When the three dragons fall, every wonder wakes to its <b>Legendary</b> form."),
            "[pagebreak]", h("The Three Dragons"),
            p("With all four wonders won (a party pools theirs), Alduin's three words wake as dragons, each at its own place: <b>SLEN</b> - Slenvahrin, at the cult's old shrine in the Reach; "

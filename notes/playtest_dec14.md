@@ -28,7 +28,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [~] A10. (controller only: both moving the selection and scrolling the list too fast) Class change after the test kit's 50k essence made menu scrolling/selection in the spell and inventory menus far too fast.
 
 ## B. Other UI
-- [ ] B1. The Curse of Alduin book: update it with the latest changes and lore.
+- [~] B1. The Curse of Alduin book: update it with the latest changes and lore.
 - [~] B2. Night countdown: move it right under the compass (now in front of the crosshair).
       Built (3cd4c9c): just under the compass, smaller.
 - [~] B3. Pause menu Stats tab: remove "your skills: the ring (Circle/B, or Tab - Skills".
@@ -40,8 +40,8 @@ Rules for this round: he playtests from now on (don't open his game); I build an
       Built (3cd4c9c): the top bar off.
 - [~] B6. Debuff icons show on boss health bars too.
       Built (3cd4c9c): the boss gets an over-head bar like the others, with its debuff icons.
-- [ ] B7. Every item description updated for every tier (weapons, spells, items).
-- [ ] B8. Every item that deals a debuff says what it does and how long it lasts.
+- [~] B7. Every item description updated for every tier (weapons, spells, items).
+- [~] B8. Every item that deals a debuff says what it does and how long it lasts.
 - [ ] B9. Each weapon tier changes its inventory 3D model and the small icon next to its name.
 
 ## C. Weapons and moves
@@ -55,12 +55,12 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [~] C5. Carian Wand: too little damage (Tier III beam took ~5 s to kill a night-1 zombie).
 - [~] C6. Carian Wand Tier III beam has no sound.
 - [~] C7. Every beam ability needs sound and more damage.
-- [ ] C8. Every beam: where it joins the weapon/hand it drifts off when you move the stick - it must stay attached.
+- [~] C8. Every beam: where it joins the weapon/hand it drifts off when you move the stick - it must stay attached.
 - [~] C9. Catalyst Wand: more damage.
 - [~] C10. Balance all weapons, spells and abilities so damage is consistent and fun. The Dragonslayer sword hits hardest today and
       is "perfect - no changes".
 - [~] C11. Spectral Javelin impact: a very light-blue spectral burst (now a cluster of random effects).
-- [ ] C12. Spectral Javelin: the hand faces the wrong way while just holding it (the hand doesn't change between holding and the
+- [~] C12. Spectral Javelin: the hand faces the wrong way while just holding it (the hand doesn't change between holding and the
       charged throw hold).
 - [ ] C13. Dragonslayer sword: no changes.
 
@@ -93,6 +93,13 @@ Rules for this round: he playtests from now on (don't open his game); I build an
   hand, bolt and implosion on the ice-blue ramp; F4 - Crash Logger named Gerdur's path in Skyrim's path manager: townsfolk sent home at
   dusk no longer go through a load door by our hand (they step out of sight there, back at dawn).
   Still open: C8 (beams drifting off the hand), D2 (spell menu models), F2 (PS5 trigger), F5 (repeated lines) - see the questions.
+
+  Built (batch 4): B1 - the Survivor's Guide (classes, tiers without Ascends, the six-spell Armory, every debuff and its time, the four
+  wonders) and the class guides (the Necromancer's Path, the Battle-mage's six, each wonder as it is now); B7/B8 - the spells' cards say
+  what each leaves and for how long, the Carian Wand's card current, the Catalyst Wand and the Bonelord's Greatblade given cards; C8 -
+  what leaves a first-person hand turned and moved on by your look's change since the hands were posed (beams, wand tips, spells); C12 -
+  the javelin held: its hand rolled palm toward you, as in the charged hold.
+  Still open: C1 (sickle sheath - asked), C2 (sprint left arm), D1/D2 (3D spell models), D3 (palm centring), B9 (tier icons), F5.
 
 ## H. His answers (Dec 14)
 - D1 3D spell model: **Inventory preview** (the model shown when the spell is highlighted in the magic menu).

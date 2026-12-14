@@ -4404,9 +4404,9 @@ namespace coa::Classes
 			{ "Necromancer's Scythe", "The Necromancer's scythe of bone and shadow, swung in two hands. Its moves wake as it is upgraded.",
 				{ "Tier I - Death Mark: your light blows mark the dead for 10 s; the marked take 25% more.", "Tier II - Soul Rip: your heavy tears the soul from every marked one within 8 m - a quarter of a zombie's health - and each heals you 3%.",
 				  "Legendary - Soul-fed Blade: ten souls ripped ignite the scythe in shadow for 8 s; every hit marks and rips at once." } },
-			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
-				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",
-				  "Tier III - Arcane Familiar: every 25 kills, an arcane wisp circles you for 15 s and looses a mote with each of your taps." } },
+			{ "Carian Wand", "The Battle-mage's wand, held in either hand. Hold attack to cast: a magic pebble, a fast crystal of starlight that strikes hard (twice a second).",
+				{ "Tier I - Ricochet Pebble: the pebble bounces from the one it strikes on to two more within 6 m.", "Tier II - Storm of Pebbles: four pebbles a second while held, each bouncing once.",
+				  "Legendary - Arcane Ray: hold for a thin, steady ray of blue light that burns through every one of the dead along it." } },
 			{ "Herbalist's Sickle", "The Alchemist's sickle, its green-glass edge dripping acid. Swung in either hand; the other stays free for a spell.",
 				{ "Tier I - Hooking Slash: each light blow that lands coats the dead in acid - a strong burn for 5 s, renewed by every hit.",
 				  "Tier II - Acid Ball: a light swing throws a glob of acid where you look; it bursts on what it strikes, a quarter of a zombie's health and the acid's burn to all within 5 m (every 2 s).",
@@ -4416,7 +4416,10 @@ namespace coa::Classes
 				  "Tier II - Spell Pillar: your heavy attack pours a pillar of your element down on the one ahead.",
 				  "Tier III - Spell Aegis: block, and your element shields you from blows in front; at the 4th it bursts outward over the dead round you (6 s to form again)." } },
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
-			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
+			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
+			// (Noah, Dec 14, B7/B8: every item's card current, with what each debuff does and how long)
+			{ "Catalyst Wand", "The Alchemist's wonder. Hold attack to pour a beam of all six brews braided together into up to 3 of the dead: each is burning (4 s), slowed (10 s), poisoned (4 s), weakened (5 s - 35% more damage) and drained, and the first arcs lightning to its neighbour. Costs a little magicka a second.", {} },
+			{ "Bonelord's Greatblade", "The Necromancer's wonder, a greatsword of fused bone. Heavy blows fling Shadow Cleave, a wave of shadow through a 10 m line (half a zombie's health to each). Every 20 kills a Bonelord rises to fight beside you for 20 s (one at a time).", {} },
 		};
 	}
 	// (Noah, Nov 26 doc: "only the Lore Cards to show players what the weapon theyre holding does") the card of the weapon in

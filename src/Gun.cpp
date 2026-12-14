@@ -1821,6 +1821,37 @@ namespace coa
 				if (auto* node = rt ? rt->GetObjectByName(L ? "SHIELD" : "WEAPON") : nullptr) node->SetAppCulled(g_throw.released && t < kJavLen);
 			}
 		}
+		// (Noah, Dec 14, C12: "the hand faces the wrong way while just holding it") held, not thrown: the hand rolled about the javelin's own
+		// line so its palm turns toward you, as it does in the charged hold - the javelin's line itself left where the grip has it
+		void PoseJavIdle(RE::PlayerCharacter* a_player)
+		{
+			if (g_throw.on || !a_player->AsActorState()->IsWeaponDrawn()) return;
+			auto* cam = RE::PlayerCamera::GetSingleton();
+			const bool first = cam && cam->IsInFirstPerson();
+			auto* root = a_player->Get3D(first);
+			if (!root) return;
+			g_turnFirst = first;
+			for (const bool L : { false, true }) {
+				if (!Classes::JavelinInHand(L)) continue;
+				auto* hd = root->GetObjectByName(L ? "NPC L Hand [LHnd]" : "NPC R Hand [RHnd]");
+				auto* wn = root->GetObjectByName(L ? "SHIELD" : "WEAPON");
+				if (!hd || !wn) continue;
+				const auto& R = wn->world.rotate;
+				RE::NiPoint3 line{ R.entry[0][1], R.entry[1][1], R.entry[2][1] };
+				if (line.Length() < 1e-3f) continue;
+				line.Unitize();
+				const auto& H = hd->world.rotate;
+				RE::NiPoint3 palm{ -H.entry[0][1], -H.entry[1][1], -H.entry[2][1] };
+				RE::NiPoint3 headAt = a_player->GetPosition() + RE::NiPoint3{ 0, 0, 120.0f };
+				if (auto* hb = root->GetObjectByName("NPC Head [Head]")) headAt = hb->world.translate;
+				if (first && cam->cameraRoot) headAt = cam->cameraRoot->world.translate;
+				auto flat = [&](RE::NiPoint3 v) { v = v - line * v.Dot(line); const float l = v.Length(); return l > 1e-5f ? v * (1.0f / l) : v; };
+				const RE::NiPoint3 pa = flat(palm), pb = flat(headAt - hd->world.translate);
+				if (pa.Length() < 0.5f || pb.Length() < 0.5f) continue;
+				const float ang = std::atan2(pa.Cross(pb).Dot(line), std::clamp(pa.Dot(pb), -1.0f, 1.0f));
+				TurnBone(hd, AxisAngle(line, ang));
+			}
+		}
 		void PoseThrow(RE::PlayerCharacter* a_player)
 		{
 			if (!g_throw.on) return;
@@ -2127,6 +2158,7 @@ namespace coa
 					// by its neck again (tools/flasks.py: the neck drawn out to fill the hand) - the palm-up hold is set aside
 					if constexpr (kPalmHold) PoseFlaskHand(a_this, a_delta);
 					PoseThrow(a_this);
+					PoseJavIdle(a_this);
 					PoseEnd();
 					if constexpr (kPalmHold) PlaceHeldFlask(a_this);
 					Movement::PoseGlideArms(a_this);

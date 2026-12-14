@@ -47,17 +47,17 @@ PRIEST_FIRST = {}   # (a first-person model of its own)
 # 2 held), magicka (a tap's, or a second's held), element (tools/classpool.py), the casting hand's art (Skyrim's own), the stream a
 # held one pours (Skyrim's own spray, flown as Flames' is), cities freed to unlock (-1 the start)
 ALCH_SPELLS = [
-    ('nightshade', 'Nightshade Spray', 'Hold to pour a stream of nightshade poison. The struck take poison damage over time.', 2, 14, 'poison',
+    ('nightshade', 'Nightshade Spray', 'Hold to pour a stream of nightshade poison. Poisoned: damage over time for 4 s. Legendary: the poison jumps to those nearby when one dies.', 2, 14, 'poison',
      'magic\\absorbgreenhandfx01.nif', 'magic\\poisonsprayprojectile01.nif', -1),
-    ('firesalts', 'Fire Salts', 'Throw a handful of fire salts that bursts into a burning splash.', 1, 28, 'fire',
+    ('firesalts', 'Fire Salts', 'Throw a handful of fire salts that bursts into a burning splash. Burning: fire damage for 4 s. Legendary: the splash leaves a burning patch.', 1, 28, 'fire',
      'magic\\fireball01handeffects.nif', '', 2),
-    ('frostsalts', 'Frost Salts', 'Hold to breathe a freezing mist of frost salts that slows the dead.', 2, 12, 'frost',
+    ('frostsalts', 'Frost Salts', 'Hold to breathe a freezing mist of frost salts. Slowed: the dead move slower for 10 s. Legendary: the slowed freeze solid.', 2, 12, 'frost',
      'magic\\frosthandfx01.nif', 'magic\\icesprayprojectile01.nif', 4),
-    ('voidsalts', 'Void Salts', 'A bolt of void salts that arcs on to the dead nearby.', 1, 32, 'shock',
+    ('voidsalts', 'Void Salts', 'A bolt of void salts that arcs on to 2-3 of the dead nearby. Shocked for 1.5 s. Legendary: the arcs reach twice as far.', 1, 32, 'shock',
      'magic\\lightningstormhandeffects.nif', '', 6),
-    ('deathbell', 'Deathbell Cloud', 'Lob a cloud of deathbell spores. The dead inside are weakened and take more damage.', 1, 36, 'corrosion',
+    ('deathbell', 'Deathbell Cloud', 'Lob a cloud of deathbell spores that lingers 4 s. Weakened: the dead take 35% more damage for 5 s. Legendary: the weakened burst into spores when they die.', 1, 36, 'corrosion',
      '', '', 8),   # (Dec 11, his pick "Our own spore puff": no hand art - src/AlchSpells.inl puffs spores at the hand)
-    ('vampiredust', 'Vampire Dust', 'Hold to drain the life of the dead into your own.', 2, 14, 'blood',
+    ('vampiredust', 'Vampire Dust', 'Hold to drain the life of the dead into your own. Drained while the stream holds. Legendary: healing past full becomes a short ward.', 2, 14, 'blood',
      'magic\\absorbredhandfx01.nif', 'dlc01\\magic\\dlc1vampiredrainspray01.nif', 9),
 ]
 
@@ -67,17 +67,17 @@ ALCH_SPELLS = [
 # (Noah, Dec 11: Deathbell's hand his pick "Dark poison wisps" - Skyrim's reanimate wisps, the soul-trap orb gone)
 # (Noah, Dec 11: each its own hand art - Fireball, Ice Lance and Void Rift no longer share the Alchemist's)
 DEST_SPELLS = [
-    ('fireball', 'Fireball', 'Hurl a ball of fire that bursts 3 m round where it strikes, setting the dead alight.', 1, 30, 'fire',
+    ('fireball', 'Fireball', 'Hurl a ball of fire that bursts 3 m round where it strikes. Burning: fire damage for 4 s. Legendary: leaves a burning patch for 3 s.', 1, 30, 'fire',
      'magic\\firestormhandeffects.nif', '', -1),
-    ('icelance', 'Ice Lance', 'Throw a lance of ice that pierces a line of the dead and slows them.', 1, 26, 'frost',
+    ('icelance', 'Ice Lance', 'Throw a lance of ice that pierces a line of the dead. Slowed for 10 s. Legendary: one already slowed freezes solid 2 s; the next hit shatters it.', 1, 26, 'frost',
      'magic\\frostbolthandfx01.nif', '', 2),
-    ('chainlightning', 'Chain Lightning', 'Hold to pour lightning into the dead ahead, arcing on to two more.', 2, 16, 'shock',
+    ('chainlightning', 'Chain Lightning', 'Hold to pour lightning into the dead ahead, arcing on to two more (four at Legendary). Shocked while it holds.', 2, 16, 'shock',
      'magic\\shockhandeffects.nif', '', 4),
-    ('arcanemissiles', 'Arcane Missiles', 'Loose three missiles of arcane magicka that seek out the nearest of the dead.', 1, 24, 'arcane',
+    ('arcanemissiles', 'Arcane Missiles', 'Loose three missiles of arcane magicka that seek out the nearest of the dead. Legendary: five, and each kill gives a little magicka back.', 1, 24, 'arcane',
      'magic\\absorbbluehandfx01.nif', '', 6),
-    ('sunbeam', 'Sunbeam', 'Hold to pour a beam of sunlight through the dead ahead.', 2, 18, 'sun',
+    ('sunbeam', 'Sunbeam', 'Hold to pour a beam of sunlight through the dead ahead. Legendary: it scorches the ground where it ends.', 2, 18, 'sun',
      'magic\\fxlightspellhandeffects.nif', '', 8),
-    ('voidrift', 'Void Rift', 'Open a rift of the void where you aim; it drags the dead in, then implodes.', 1, 40, 'arcane',
+    ('voidrift', 'Void Rift', 'Open a rift of the void where you aim; it drags the dead within 4 m in for 3 s, then implodes. Legendary: twice as big, holding them 5 s.', 1, 40, 'arcane',
      'magic\\paralyzemasshandeffects.nif', '', 9),   # (Dec 11, his pick C from the reel)
 ]
 
