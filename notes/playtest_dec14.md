@@ -25,7 +25,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
       Your Kit. New players collect their starting kit there.
 - [~] A9. Collecting the kit does NOT auto-equip it (auto-equip may be what's causing invisible weapons).
       Built (3cd4c9c): collecting puts things in the pack, never equips (and nothing is auto-claimed on a load).
-- [ ] A10. Class change after the test kit's 50k essence made menu scrolling/selection in the spell and inventory menus far too fast.
+- [ ] A10. (controller only: both moving the selection and scrolling the list too fast) Class change after the test kit's 50k essence made menu scrolling/selection in the spell and inventory menus far too fast.
 
 ## B. Other UI
 - [ ] B1. The Curse of Alduin book: update it with the latest changes and lore.
@@ -90,8 +90,8 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - E1/E2 skill XP: **Skyrim's own by type** (two-handed -> Two-Handed, one-handed -> One-Handed, the javelin -> Archery, wands and
   spells -> their magic school).
 - C10 balance: "Make the middle difficulty feel closest to bo3 zombies and for difficulty below the middle would decrease the
-  difficulty by 10% each tier and plus 10% for the harder." (He played on Master and it was too hard.) [?] which of Skyrim's six is
-  "the middle" - asked.
+  difficulty by 10% each tier and plus 10% for the harder." (He played on Master and it was too hard.) his pick: **Adept** feels like BO3 (Expert +10%,
+  Master +20%, Legendary +30%; Apprentice -10%, Novice -20%).
 - B9 tier icons: **Both** - a coloured ring per tier (Base grey, Tier I green, Tier II blue, Legendary gold) and pips (none, 1, 2, 3).
 
 ## G. Asked for now
