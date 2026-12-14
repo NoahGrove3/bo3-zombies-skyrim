@@ -653,6 +653,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   reached our swing hook (no "swing: heavy" in the log), to find first. Launching: the game starts from the Desktop folder's
   "_Play The Curse of Alduin - Shortcut" (open File Explorer, Desktop, double-click; the desktop itself is hidden behind an MSI
   window), and the game window is granted as Skyrimse by its full path.
+- **Shadow, easier (Dec 13, 19:08):** "For the scythe smoke could you just use the mist effect like what's on the mist blade and paint it
+  black? Also most of the tablet and dragon priest weapons should already be 90% done just gonna do one last skim over them when we get to
+  it. Let's change the scythe and summoner wonder abilities to something that involves shadow or dark purple magic and is easier to make."
+  His picks: the smoke **Dark violet mist** (the sickle's mist shell over the blade in deep violet - black can't draw); the scythe's moves
+  **Keep Death Mark set** (Death Mark, Soul Rip, Soul-fed Blade - fixed, not replaced); the greatblade **Shadow Cleave** (heavies fling a
+  big violet crescent of shadow through a 10 m line - tools/shadowcleave.py; the bone spikes dropped); the Bonelord **Keep it**.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

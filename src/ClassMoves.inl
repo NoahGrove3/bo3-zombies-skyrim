@@ -115,32 +115,30 @@ void SpikeCluster(const RE::NiPoint3& a_at, int a_n, float a_scale, float a_spre
 		Gun::GrowSink("CurseOfAlduin\\fx\\bonespike.nif", at, turn, a_scale * (0.75f + 0.45f * rnd()), 0.12f, 1.1f + 0.2f * rnd(), 75.0f * a_scale);
 	}
 }
+// (Noah, Dec 13, 19:08: "change the scythe and summoner wonder abilities to something that involves shadow or dark purple magic and is
+// easier to make" - his pick "Shadow Cleave": heavies fling a big violet crescent of shadow that cuts through a line 10 m; the bone
+// spikes above are no longer thrown) the heavy flings it from the blade at the swing's own angle; it passes through every one of the
+// dead in its path (half a zombie's health to each, and Shadowburn's 2 s violet burn), leaving a streak of shadow behind it
+// (tools/shadowcleave.py). Lights are plain blows.
 void GreatbladeSwing(bool a_power)
 {
+	if (!a_power) return;
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	if (!p) return;
-	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
-	static std::uint32_t seed = 1;
-	if (!a_power) {
-		Tasks::Later(0.22f, [me, fwd, s = ++seed] {
-			const RE::NiPoint3 at = me + fwd * kSpikeLightAt;
-			SpikeCluster(at, 3, 0.75f, 30.0f, s);
-			Gun::BlastSound("giantslam", at, 0.35f);
-			for (auto* f : NearFoes(at, kSpikeLightR, 8)) if (f && !f->IsDead()) { Gun::HurtOne(f, kSpikeLightShare); Gun::Knock(f, 0.35f); }
-		});
-		logger::info("greatblade: a light swing's bone spikes");
-		return;
-	}
-	for (int k = 0; k < 6; ++k) {
-		const float dist = kSpikeLineFrom + (kSpikeLineTo - kSpikeLineFrom) * k / 5.0f;
-		Tasks::Later(0.36f + 0.05f * k, [me, fwd, dist, k, s = ++seed] {
-			const RE::NiPoint3 at = me + fwd * dist;
-			SpikeCluster(at, 3 + (k > 1), 1.0f + 0.06f * k, 34.0f, s);
-			if (k % 2 == 0) Gun::BlastSound("giantslam", at, 0.6f);
-			for (auto* f : NearFoes(at, kSpikeLineR, 8)) if (f && !f->IsDead()) { Gun::HurtOne(f, kSpikeHeavyShare); Gun::Knock(f, 0.6f); }
-		});
-	}
-	logger::info("greatblade: a heavy swing's line of bone spikes");
+	Tasks::Later(0.3f, [] {
+		Gun::SlashSpec sl;
+		sl.model = "CurseOfAlduin\\fx\\shadow_cleave.nif";
+		sl.trail = "CurseOfAlduin\\fx\\shadow_cleave_trail.nif", sl.trailEvery = 22.0f, sl.trailScale = 1.0f;
+		sl.from = Gun::SwingFrom();
+		sl.dir = Gun::SwingDir();
+		sl.roll = Gun::SwingRoll(sl.dir);
+		sl.speed = 1500.0f, sl.range = 700.0f, sl.radius = 120.0f;
+		sl.stopOnHit = false, sl.throughWorld = true, sl.scale = 1.0f;
+		sl.damage = 0.0f, sl.share = 0.5f;
+		sl.onHit = [](RE::Actor* a_f, bool) { if (a_f) Shadowburn(a_f, 3); };
+		Gun::Slash(sl);
+	});
+	logger::info("greatblade: Shadow Cleave");
 }
 
 // ---- the Spellsword's element: the spell in its other hand (0 fire 1 frost 2 shock 3 sun 4 arcane/blood), its burst and its pillar

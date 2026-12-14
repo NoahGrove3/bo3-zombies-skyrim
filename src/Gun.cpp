@@ -2978,7 +2978,7 @@ namespace coa
 						}
 						// (each wisp of Skyrim's inky smoke, over 2.2 s: it swells from a curl to a loose swirl, turns a little, lifts off the
 						// blade and fades in and out again - each its own phase, so the smoke is always rising somewhere along the edge)
-						if (a_tier >= 2 && o->AsGeometry()) {   // (the shapes only - their billboard nodes are named necro_smoke_NN_bb)
+						if (a_tier >= 2 && o->AsGeometry() && nm != "necro_smoke_mist") {   // (the old wisp cards; the mist shell flows by itself)
 							const float k = static_cast<float>(std::atoi(std::string(nm.substr(12)).c_str()));
 							const float ph = std::fmod(sec / 2.2f + k * 0.383f, 1.0f);
 							const auto r = rest.try_emplace(o, o->local.translate).first->second;

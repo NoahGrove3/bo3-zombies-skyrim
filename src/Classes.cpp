@@ -33,7 +33,7 @@ namespace coa::Classes
 		void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power);
 		void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src);
 		void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w);
-		void GreatbladeSwing(bool a_power);   // (Dec 13: the Bonelord's Greatblade's bone spikes, ClassMoves.inl)
+		void GreatbladeSwing(bool a_power);   // (Dec 13: the Bonelord's Greatblade's Shadow Cleave, ClassMoves.inl)
 		void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		void WandSpell(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w);
 		float WandEvery(RE::TESObjectWEAP* a_w);

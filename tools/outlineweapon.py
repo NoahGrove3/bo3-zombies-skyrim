@@ -875,7 +875,18 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         from matplotlib.path import Path as _Path
         ins = _Path(c_).contains_points(c_ + nr * 0.6); nr[ins] *= -1
         fx = pw.Fx(); n = 0; last = -99.0
-        for i in range(len(c_)):
+        # (Dec 13, 19:08 - his pick "Dark violet mist": the sickle's own mist way - "use the mist effect like what's on the mist blade";
+        # black itself never draws, our effect shells only add light) the blade's own triangles again, a hair above them, in Skyrim's
+        # mist (ChaurusPoisonFXShader's fill, Effects\CloudTileFrostSmall.dds) in a deep shadow violet, flowing along the blade; it can
+        # never leave the blade's shape (necro_smoke_mist; Tier II on, src/Gun.cpp NecroLook)
+        Vb = kit(body['V']); Nb = kit(body['N']); Fb = body['F'][isb]; used = np.unique(Fb)
+        re_ = -np.ones(len(Vb), int); re_[used] = np.arange(len(used)); TT = re_[Fb]
+        P = Vb[used]; Nv = Nb[used] / (np.linalg.norm(Nb[used], axis=1, keepdims=True) + 1e-9)
+        span = float(np.ptp(P, axis=0).max())
+        Q = P + Nv * 0.11
+        UV = np.stack([(Q[:, 0] + Q[:, 2]) / span * 1.2, Q[:, 1] / span * 2.4], 1)
+        fx.mesh('necro_smoke_mist tex=Effects\\CloudTileFrostSmall.dds color=0.42,0.14,0.8,1 scale=0.6 blend=add vscroll=6.0', Q, Nv, UV, TT)
+        for i in []:   # (the wisp cards of before - dark never drew)
             if seg[i] - last < 4.0: continue
             last = seg[i]
             hs = rng.uniform(2.2, 3.4); at = c_[i] + nr[i] * rng.uniform(0.6, 1.6)
