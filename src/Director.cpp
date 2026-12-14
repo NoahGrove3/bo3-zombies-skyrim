@@ -5839,9 +5839,13 @@ namespace coa
 				const bool there = a->GetPosition().GetDistance(d->GetPosition()) < 190.0f;
 				if (there && !it->in) {
 					it->in = true, it->t = 0.0f;
-					d->ActivateRef(a.get(), 0, nullptr, 0, false);   // (the door opens and they go through it)
+					// (Noah, Dec 14, F4: a crash talking to an NPC - Crash Logger: Gerdur in Riverwood, her path's cell gone, inside Skyrim's path
+					// manager) a townsperson sent through a load door by our hand mid-path left her path pointing at a cell she'd left. At the
+					// door now she steps out of sight there (as the faders do) and comes back at dawn with the rest - no door is worked for her
+					FadeShow(a.get(), false);
+					g_sheltered.push_back(a->CreateRefHandle());
 					static int told = 0;
-					if (told++ < 20) logger::info("shelter: {} ran home through a door", a->GetName());
+					if (told++ < 20) logger::info("shelter: {} reached a door - gone in", a->GetName());
 				} else if ((it->in && it->t > 1.5f && a->GetParentCell() && !a->GetParentCell()->IsInteriorCell()) || (!it->in && it->t > 16.0f)) {
 					FadeShow(a.get(), false);   // (still out: the door didn't take them, or they never reached it)
 					it = g_runners.erase(it);

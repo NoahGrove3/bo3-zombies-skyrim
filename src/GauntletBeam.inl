@@ -76,7 +76,7 @@
 	void CatTouch(RE::Actor* a_f, int a_t, bool a_arc, int& a_drained)
 	{
 		if (!a_f || a_f->IsDead()) return;
-		AlchHurt(a_f, 0.07f * FlaskShare(a_t));
+		AlchHurt(a_f, 0.14f * FlaskShare(a_t));   // (Dec 14, C9: twice the damage)
 		Gun::MarkDebuff(a_f, Gun::kDebuffShock, 0.6f);   // (the beam's shock strand, and Void Salts' arc off it)
 		Gun::MarkDebuff(a_f, Gun::kDebuffDrain, 0.6f);
 		if (static float lookAt = 0; g_catClock >= lookAt) {

@@ -364,6 +364,18 @@ void TickDestSpells(float a_delta)
 {
 	DestPatch();
 	DestRetire(a_delta);
+	// (Noah, Dec 14, D4: "Void Rift: hand effect light blue") the hand holding Void Rift: its spell art laid on our pale ice-blue ramp
+	if (static float every = 0; (every -= a_delta) <= 0) {
+		every = 0.1f;
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		auto* vr = DestSpell(kVoidRift);
+		if (p && vr) for (int h = 0; h < 2; ++h) {
+			if (p->GetEquippedObject(h == 0) != vr) continue;
+			for (bool first : { false, true }) if (auto* root = p->Get3D(first)) {
+				if (auto* node = root->GetObjectByName(h == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) Gun::TintPal(node, "textures\\CurseOfAlduin\\fx\\pal_iceblue.dds", false);
+			}
+		}
+	}
 	if (g_destPending.kind >= 0 && (g_destPending.wait -= a_delta) <= 0) {
 		const int k = g_destPending.kind;
 		const bool dual = g_destPending.casts >= 2;

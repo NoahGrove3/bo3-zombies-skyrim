@@ -1860,12 +1860,16 @@ namespace coa
 			// (Noah, Dec 2: "I should be able to navigate the UI for the echo alter using my left stick") while the altar's menu is
 			// open the left stick is the menu's (it moves the focus, in Tick) - it no longer walks you off the altar
 			if (g_menu && a_event && a_event->GetEventType() == RE::INPUT_EVENT_TYPE::kThumbstick) {
-				if (auto* ts = static_cast<RE::ThumbstickEvent*>(a_event); ts && ts->IsLeft()) return true;
+				// (Dec 14, A10) the stick come back to the middle still reaches Skyrim, or it thinks it held and repeats in every menu after
+				if (auto* ts = static_cast<RE::ThumbstickEvent*>(a_event); ts && ts->IsLeft()) return std::abs(ts->xValue) + std::abs(ts->yValue) >= 0.05f;
 			}
 			auto* b = a_event ? a_event->AsButtonEvent() : nullptr;
 			if (!b || !IsMenuKey(b)) {
 				return false;
 			}
+			// (Noah, Dec 14, A10: after a class change at the altar the controller moved and scrolled Skyrim's menus far too fast) a pad
+			// button's let-go eaten here left it held in Skyrim, whose repeat then ran on: every let-go of a pad button reaches it
+			if (b->GetDevice() == RE::INPUT_DEVICE::kGamepad && b->IsUp()) return false;
 			if (b->GetDevice() == RE::INPUT_DEVICE::kKeyboard && b->IsUp()) {
 				const auto c = b->GetIDCode();
 				if (c == 0x11 || c == 0x1E || c == 0x1F || c == 0x20) {

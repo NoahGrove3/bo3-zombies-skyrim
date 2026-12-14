@@ -7971,6 +7971,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						RE::InputEvent** tail = &head;
 						for (std::size_t i = 0; i < n; ++i) {
 							const auto t = all[i]->GetEventType();
+							// (Noah, Dec 14, A10: after the class change, the controller moved and scrolled Skyrim's menus far too fast) a release
+							// kept from Skyrim left its stick or button held - its own repeat ran on in every menu after ours. The let-go of a
+							// button, and a stick come back to the middle, always reach it
+							if (t == RE::INPUT_EVENT_TYPE::kButton) { if (auto* b = all[i]->AsButtonEvent(); b && b->IsUp()) { *tail = all[i], tail = &all[i]->next; continue; } }
+							if (t == RE::INPUT_EVENT_TYPE::kThumbstick) { if (auto* ts = static_cast<RE::ThumbstickEvent*>(all[i]); std::abs(ts->xValue) + std::abs(ts->yValue) < 0.05f) { *tail = all[i], tail = &all[i]->next; continue; } }
 							if (t == RE::INPUT_EVENT_TYPE::kButton || t == RE::INPUT_EVENT_TYPE::kThumbstick || t == RE::INPUT_EVENT_TYPE::kChar) continue;
 							*tail = all[i], tail = &all[i]->next;
 						}

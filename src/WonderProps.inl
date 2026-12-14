@@ -85,8 +85,30 @@ namespace Props
 	constexpr RE::NiPoint3 kMuzzle{ 0.0f, 18.35f, 0.0f };   // (just over the Catalyst Wand's glass ball, in the model's own frame: tools/catalystwand.py MUZZLE)
 	// poison, fire, frost, shock, deathbell, drain (the six spells' own colours)
 	constexpr float kGlobeCol[6][3] = { { 0.35f, 1.0f, 0.25f }, { 1.0f, 0.42f, 0.08f }, { 0.45f, 0.8f, 1.0f }, { 0.55f, 0.65f, 1.0f }, { 0.6f, 0.28f, 1.0f }, { 1.0f, 0.12f, 0.12f } };
+	// (Noah, Dec 14, C6/C7: "Every beam ability needs sound") each held beam its own loop while it pours - the Arcane Ray and the Catalyst
+	// beam arcane, the Sunbeam holy, Chain Lightning's shock, the others their element's - faded out a moment after it was last laid
+	struct BeamSnd { std::uint64_t key; float since = 9.0f; bool on = false; gen::Sound s = gen::Sound::sx_arcane_travel_loop; };
+	BeamSnd g_bsnd[4]{ { 7130 }, { 7131 }, { 7132 }, { 7133 } };   // gauntlet/chain, sun, catalyst, arcane ray
+	void BeamSound(int a_i, gen::Sound a_s)
+	{
+		auto& b = g_bsnd[a_i];
+		b.since = 0.0f;
+		if (b.on && b.s == a_s) return;
+		if (b.on) Audio::LoopStop(b.key, 120);
+		b.on = true, b.s = a_s;
+		Audio::LoopStart(b.key, a_s, RE::PlayerCharacter::GetSingleton());
+		Audio::LoopVolume(b.key, 0.55f);
+	}
+	void TickBeamSounds(float a_delta)
+	{
+		for (auto& b : g_bsnd) {
+			if (!b.on) continue;
+			if ((b.since += a_delta) > 0.15f) b.on = false, Audio::LoopStop(b.key, 250);
+		}
+	}
 	void TickGauntlet(float a_delta)
 	{
+		TickBeamSounds(a_delta);
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		g_glDelta = a_delta;
 		const bool held = p && (Classes::FlaskElementInHand(false) == 6 || Classes::FlaskElementInHand(true) == 6);
@@ -214,6 +236,9 @@ namespace Props
 	{
 		static constexpr const char* kName[6] = { "fire", "frost", "shock", "acid", "holy", "void" };
 		a_el = std::clamp(a_el, 0, 5);
+		static constexpr gen::Sound kSnd[6] = { gen::Sound::sx_fire_travel_loop, gen::Sound::sx_frost_travel_loop, gen::Sound::sx_shock_travel_loop,
+			gen::Sound::sx_poison_travel_loop, gen::Sound::sx_holy_travel_loop, gen::Sound::sx_shadowfire_travel_loop };
+		BeamSound(0, kSnd[a_el]);
 		const std::string seg = std::string("CurseOfAlduin\\alchemist\\gauntlet_beam_") + kName[a_el] + ".nif";
 		if (a_el != g_gbeam.el) {
 			GBeamOff();
@@ -257,6 +282,7 @@ namespace Props
 		// (Noah, Dec 12, 14:17: "fade coming back to the hand") the Sunbeam as it draws back into the palm after the cast ends: pieces of
 		// its own tube (tools/sunbeam_beam.py) end to end - the palm's fading in, the far end's fading out, a lone one when short
 		(void)w;
+		BeamSound(1, gen::Sound::sx_holy_travel_loop);
 		const RE::NiPoint3 d = b - a;
 		const float len = d.Length();
 		const int n = std::clamp(static_cast<int>(std::ceil(len / kGSeg)), 1, 40);
@@ -319,9 +345,10 @@ namespace Props
 		for (auto& f : g_aray.segs) f.Detach();
 		g_aray.segs.clear();
 	}
-	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f); }
+	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { BeamSound(3, gen::Sound::sx_arcane_travel_loop); PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f); }
 	void CatBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b)
 	{
+		BeamSound(2, gen::Sound::sx_poison_travel_loop);
 		const RE::NiPoint3 d = b - a;
 		const float len = d.Length();
 		const int n = std::clamp(static_cast<int>(std::ceil(len / kGSeg)), 1, 40);

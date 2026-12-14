@@ -267,7 +267,7 @@ namespace coa::Settings
 		// hold on with your progress: 30% more for each Echo Altar freed (to ten)
 		// (Noah: "Novice very easy, Apprentice normal, Adept hard, Expert very hard, Master extremely hard, Legendary nearly
 		// impossible" - his table: enemy health 0.6 / 1 / 1.4 / 1.9 / 2.6 / 3.5)
-		constexpr float kUndeadHp[6] = { 0.6f, 1.0f, 1.4f, 1.9f, 2.6f, 3.5f };
+		constexpr float kUndeadHp[6] = { 0.8f, 0.9f, 1.0f, 1.1f, 1.2f, 1.3f };   // (Noah, Dec 14: Adept is BO3's, 10% a step either way)
 	}
 
 	float Brightness() { Ensure(); return g_bright; }

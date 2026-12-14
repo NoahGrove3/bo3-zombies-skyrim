@@ -25,7 +25,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
       Your Kit. New players collect their starting kit there.
 - [~] A9. Collecting the kit does NOT auto-equip it (auto-equip may be what's causing invisible weapons).
       Built (3cd4c9c): collecting puts things in the pack, never equips (and nothing is auto-claimed on a load).
-- [ ] A10. (controller only: both moving the selection and scrolling the list too fast) Class change after the test kit's 50k essence made menu scrolling/selection in the spell and inventory menus far too fast.
+- [~] A10. (controller only: both moving the selection and scrolling the list too fast) Class change after the test kit's 50k essence made menu scrolling/selection in the spell and inventory menus far too fast.
 
 ## B. Other UI
 - [ ] B1. The Curse of Alduin book: update it with the latest changes and lore.
@@ -51,15 +51,15 @@ Rules for this round: he playtests from now on (don't open his game); I build an
       the left hand).
 - [~] C3. Carian Wand: remove its idle hum while held.
       Built (3cd4c9c): the Carian Wand's cast effect made silent (hum, cast loop, carrier) - please confirm the hum is gone.
-- [ ] C4. Carian Wand: damage lands only ~10% of the time - make it consistent.
-- [ ] C5. Carian Wand: too little damage (Tier III beam took ~5 s to kill a night-1 zombie).
-- [ ] C6. Carian Wand Tier III beam has no sound.
-- [ ] C7. Every beam ability needs sound and more damage.
+- [~] C4. Carian Wand: damage lands only ~10% of the time - make it consistent.
+- [~] C5. Carian Wand: too little damage (Tier III beam took ~5 s to kill a night-1 zombie).
+- [~] C6. Carian Wand Tier III beam has no sound.
+- [~] C7. Every beam ability needs sound and more damage.
 - [ ] C8. Every beam: where it joins the weapon/hand it drifts off when you move the stick - it must stay attached.
-- [ ] C9. Catalyst Wand: more damage.
-- [ ] C10. Balance all weapons, spells and abilities so damage is consistent and fun. The Dragonslayer sword hits hardest today and
+- [~] C9. Catalyst Wand: more damage.
+- [~] C10. Balance all weapons, spells and abilities so damage is consistent and fun. The Dragonslayer sword hits hardest today and
       is "perfect - no changes".
-- [ ] C11. Spectral Javelin impact: a very light-blue spectral burst (now a cluster of random effects).
+- [~] C11. Spectral Javelin impact: a very light-blue spectral burst (now a cluster of random effects).
 - [ ] C12. Spectral Javelin: the hand faces the wrong way while just holding it (the hand doesn't change between holding and the
       charged throw hold).
 - [ ] C13. Dragonslayer sword: no changes.
@@ -68,7 +68,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [ ] D1. Every class spell gets a 3D model that fits what it does (as Ancestor's Wrath is an animated 3D fireball).
 - [ ] D2. Battle-mage spell inventory models are far too big.
 - [ ] D3. Fireball sits at the wrist, not the palm - every spell's hand visual centred in the palm.
-- [ ] D4. Void Rift: hand effect light blue, and its closing explosion light blue (now red).
+- [~] D4. Void Rift: hand effect light blue, and its closing explosion light blue (now red).
 - [ ] D5. Spellsword needs the most work - later (its own round).
 
 ## E. Progression
@@ -82,8 +82,17 @@ Rules for this round: he playtests from now on (don't open his game); I build an
       (first reported Dec 9).
 - [~] F3. Boss corpses open the loot window - hide it as for normal enemies.
       Built (3cd4c9c): the boss and Dragon Priest corpses can't be searched.
-- [ ] F4. Crash: Settings, "townsfolk disappearing" unticked, then talking to an NPC.
+- [~] F4. Crash: Settings, "townsfolk disappearing" unticked, then talking to an NPC.
 - [ ] F5. NPCs repeat the same few lines over and over.
+
+  Built (batch 3): A10 - a pad button's let-go and a stick back to the middle always reach Skyrim (the altar's menu and ours had eaten
+  them, so Skyrim's own repeat ran on); C3 - the Carian Wand's held hum (our own idle loop) silenced too; C4 - blasts measure to the body
+  (feet to head), not the feet, so a pebble on the chest lands every time; C5 - Carian pebbles x1.45, Storm x1.25, Arcane Ray x2.5;
+  C6/C7 - every held beam its own loop (Arcane Ray, Catalyst, Sunbeam, Chain Lightning); C9 - Catalyst beam x2; C10 - difficulty: Adept
+  1.0, 10% a step (the dead's health and blows 0.8-1.3), your damage the same on all; C11 - one pale-blue spectral burst; D4 - Void Rift
+  hand, bolt and implosion on the ice-blue ramp; F4 - Crash Logger named Gerdur's path in Skyrim's path manager: townsfolk sent home at
+  dusk no longer go through a load door by our hand (they step out of sight there, back at dawn).
+  Still open: C8 (beams drifting off the hand), D2 (spell menu models), F2 (PS5 trigger), F5 (repeated lines) - see the questions.
 
 ## H. His answers (Dec 14)
 - D1 3D spell model: **Inventory preview** (the model shown when the spell is highlighted in the magic menu).

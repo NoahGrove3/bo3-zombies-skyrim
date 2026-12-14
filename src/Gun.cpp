@@ -1223,13 +1223,21 @@ namespace coa
 			if (auto it = g_fxMap.find("curseofalduin\\fx\\w\\" + g_fxOwner + "_area.nif"); it != g_fxMap.end() && !it->second.empty()) return std::clamp(it->second.front().area, 0.2f, 3.0f);
 			return 1.0f;
 		}
+		float BodyDist(RE::Actor* a_a, const RE::NiPoint3& a_at)
+		{
+			const RE::NiPoint3 f = a_a->GetPosition();
+			const float z = std::clamp(a_at.z, f.z + 10.0f, f.z + 120.0f);
+			return std::max(0.0f, RE::NiPoint3{ f.x, f.y, z }.GetDistance(a_at) - 25.0f);
+		}
 		std::vector<RE::Actor*> Foes(const RE::NiPoint3& a_at, float a_radius)
 		{
 			a_radius *= AreaMult();   // (an ability's own reach, as he set it)
 			auto*                   player = RE::PlayerCharacter::GetSingleton();
 			std::vector<RE::Actor*> out;
 			for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
-				if (auto a = h.get(); a && Targetable(a.get(), player) && a->GetPosition().GetDistance(a_at) <= a_radius) {
+				// (Noah, Dec 14, C4: the Carian Wand's damage "lands only ~10% of the time") measured from the feet, a burst on the chest - a
+				// pebble, a bolt - 70 up was out of a small blast's reach: now the nearest point of the body (feet to head) less its girth
+				if (auto a = h.get(); a && Targetable(a.get(), player) && BodyDist(a.get(), a_at) <= a_radius) {
 					out.push_back(a.get());
 				}
 			}
@@ -5779,12 +5787,15 @@ namespace coa::Difficulty
 	}
 	// (Noah: "the difficulty slider in the Skyrim settings should change everything in the game so it's consistent with the
 	// selected difficulty ... every weapon spell enemy boss elite ALL OF IT" - his table, Apprentice the normal one):
+	// (Noah, Dec 14, C9/C10: "Make the middle difficulty feel closest to bo3 zombies ... decrease the difficulty by 10% each tier and plus 10%
+	// for the harder" - his pick Adept as BO3's) the table below is replaced: Adept 1.0, each step 10% - the dead's health and their blows
+	// 0.8 0.9 1.0 1.1 1.2 1.3; your damage the same on every difficulty (one lever, never two compounding). The old table:
 	//                 Novice  Apprentice  Adept  Expert  Master  Legendary
 	// enemy health     0.6      1.0        1.4    1.9     2.6     3.5      (Settings::UndeadHealthMult, FoeToughness)
 	// their damage     0.5      1.0        1.4    1.9     2.6     3.5      (Taken; Skyrim's own foes: fDiffMultHPToPC*)
 	// your damage      1.5      1.0        0.9    0.8     0.7     0.6      (Dealt: every blow and spell of ours; Skyrim's own: fDiffMultHPByPC*)
-	float Dealt() { static constexpr float k[6] = { 1.5f, 1.0f, 0.9f, 0.8f, 0.7f, 0.6f }; return k[Level()]; }
-	float Taken() { static constexpr float k[6] = { 0.5f, 1.0f, 1.4f, 1.9f, 2.6f, 3.5f }; return Settings::FollowDifficulty() ? k[Level()] : 1.0f; }  // (the night's blows: the only place the difficulty touches them)
+	float Dealt() { return 1.0f; }
+	float Taken() { static constexpr float k[6] = { 0.8f, 0.9f, 1.0f, 1.1f, 1.2f, 1.3f }; return Settings::FollowDifficulty() ? k[Level()] : 1.0f; }  // (the night's blows: the only place the difficulty touches them)
 	float Mana() { static constexpr float k[6] = { 0.8f, 0.9f, 1.0f, 1.08f, 1.16f, 1.25f }; return k[Level()]; }
 	int Freed()
 	{
@@ -5803,7 +5814,7 @@ namespace coa::Difficulty
 	{
 		// (Noah: the difficulty pass) Skyrim's own and the modded foes, against your altar gear: the same steps as the dead,
 		// and the same 30% more with each Echo Altar freed (your gear's upgrade curve)
-		static constexpr float k[6] = { 0.6f, 1.0f, 1.4f, 1.9f, 2.6f, 3.5f };   // (Noah's table: enemy health)
+		static constexpr float k[6] = { 0.8f, 0.9f, 1.0f, 1.1f, 1.2f, 1.3f };   // (Dec 14: Adept 1.0, 10% a step)
 		return k[Level()] * (1.0f + 0.3f * static_cast<float>(std::min(Freed(), 10)));
 	}
 	// and how much harder they hit: Skyrim's own damage-to-you settings (each difficulty's) raised with your progress
@@ -5813,8 +5824,8 @@ namespace coa::Difficulty
 		// set to the table - not Skyrim's 0.5x .. 3x on top of ours
 		static constexpr const char* kNames[6] = { "fDiffMultHPToPCVE", "fDiffMultHPToPCE", "fDiffMultHPToPCN", "fDiffMultHPToPCH", "fDiffMultHPToPCVH", "fDiffMultHPToPCL" };
 		static constexpr const char* kBy[6] = { "fDiffMultHPByPCVE", "fDiffMultHPByPCE", "fDiffMultHPByPCN", "fDiffMultHPByPCH", "fDiffMultHPByPCVH", "fDiffMultHPByPCL" };
-		static constexpr float       kTo[6] = { 0.5f, 1.0f, 1.4f, 1.9f, 2.6f, 3.5f };
-		static constexpr float       kByV[6] = { 1.5f, 1.0f, 0.9f, 0.8f, 0.7f, 0.6f };
+		static constexpr float       kTo[6] = { 0.8f, 0.9f, 1.0f, 1.1f, 1.2f, 1.3f };
+		static constexpr float       kByV[6] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
 		static float applied = -1;
 		auto* gs = RE::GameSettingCollection::GetSingleton();
 		if (!gs) return;

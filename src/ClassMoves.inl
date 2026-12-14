@@ -537,7 +537,7 @@ void MagicPebble(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 	RE::NiPoint3 dir = Gun::CrosshairPoint(4000.0f) - from;
 	if (dir.Length() < 50.0f) dir = Gun::SwingDir();
 	dir.Unitize();
-	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 1.1f;
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 1.6f;   // (Dec 14, C5: more)
 	Gun::SlashSpec sl;
 	sl.model = "CurseOfAlduin\\fx\\carian_pebble.nif";
 	sl.from = from, sl.dir = dir, sl.keepFrom = true, sl.roll = 0.0f;
@@ -599,7 +599,7 @@ void RicochetPebble(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 	RE::NiPoint3 dir = Gun::CrosshairPoint(4000.0f) - from;
 	if (dir.Length() < 50.0f) dir = Gun::SwingDir();
 	dir.Unitize();
-	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 1.1f;
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 1.5f;
 	PebbleFrom(from, dir, nullptr, share, 2, {});
 	WandKick(0);
 	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.8f);
@@ -616,7 +616,7 @@ void PebbleStorm(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 	if (side.Length() > 1e-3f) side.Unitize();
 	RE::NiPoint3 d = dir + side * (0.025f * static_cast<float>((n++ % 3) - 1));   // (a slight scatter, so the stream reads as a stream)
 	d.Unitize();
-	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.8f;
+	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 1.0f;
 	PebbleFrom(from, d, nullptr, share, 1, {});
 	WandKick(0);
 	if (n % 2 == 0) if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.6f);
@@ -669,7 +669,7 @@ void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt)
 	Gun::ArcaneRayLay(from, end);
 	if ((g_ray.hurt -= a_dt) <= 0.0f) {
 		g_ray.hurt = 0.1f;
-		const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.16f;   // (a tenth of a second's worth)
+		const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.4f;   // (a tenth of a second's worth - Dec 14, C5: 2.5x)
 		auto struck = Gun::LineHurt(from, end, 45.0f, share);
 		if ((g_ray.spark -= 0.1f) <= 0.0f && !struck.empty()) {
 			g_ray.spark = 0.3f;

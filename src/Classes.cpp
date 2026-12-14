@@ -1647,15 +1647,12 @@ namespace coa::Classes
 			const int el = g_jav.el;
 			const float c = std::clamp(a_c, 0.0f, 1.0f);
 			const float radius = 170.0f + 280.0f * c, share = (0.45f + 1.35f * c) * JavTop();
-			Gun::ElemBurst(el, a_at + RE::NiPoint3{ 0, 0, 20.0f }, 0.9f + 1.3f * c, 0.0f, 0.9f);
-			static constexpr const char* kBlast[8] = { "fireball", "frost", "shockmass", "shoutarea", "light", "dark", "dark", "poisongas" };
+			// (Noah, Dec 14, C11: "a very light-blue spectral burst" - it was a cluster of random effects) one pale ice-blue spectral burst,
+			// sized to the charge (fxmap jav_spectral_burst), and the frost blast's sound
 			static constexpr const char* kSnd[8] = { "fireball", "frost", "runeshock", "fireball", "light", "bloodplague", "fireball", "poisongas" };
-			static constexpr const char* kRing[8] = { "fire", "frost", "shock", "white", "sun", "blood", "purple", "white" };
-			Gun::FxBlastSized(kBlast[el], a_at, 0.6f + 0.8f * c);
-			Gun::FxBlastSized("light", a_at + RE::NiPoint3{ 0, 0, 30.0f }, 0.35f + 0.3f * c);   // (the strike's flash: seen at a glance, every bounce)
-			Gun::BlastSound(kSnd[el], a_at, 0.8f + 0.2f * c);
-			if (c >= 0.5f) Gun::Ring(kRing[el], a_at, 30.0f, radius * 1.1f, 0.55f);
-			Gun::Motes(std::min(el, 6), a_at, 0.8f + 1.2f * c, 1.5f + c);
+			(void)el;
+			Gun::QueueFx("CurseOfAlduin\\fx\\jav_spectral_burst.nif", a_at + RE::NiPoint3{ 0, 0, 40.0f }, (0.6f + 0.9f * c) * (radius / 300.0f), 0.0f, 1.1f, false);
+			Gun::BlastSound(kSnd[1], a_at, 0.8f + 0.2f * c);
 			std::vector<RE::ActorHandle> caught;
 			for (auto* f : NearFoes(a_at, radius, 24)) {
 				caught.push_back(f->GetHandle());

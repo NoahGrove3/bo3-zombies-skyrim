@@ -375,7 +375,8 @@ namespace coa::Picks
 		static std::string on;
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		const char* k = p && p->AsActorState()->IsWeaponDrawn() && !p->IsDead() ? HeldWeaponKey() : nullptr;
-		const CardSnd* c = k ? Find(k, "idle") : nullptr;
+		// (Noah, Dec 14, C3: "remove its idle hum while held") the Carian Wand keeps quiet in the hand
+		const CardSnd* c = k && std::string_view(k) != "w:wand" ? Find(k, "idle") : nullptr;
 		const std::string want = c && c->s[0].ours >= 0 ? std::string(k) : std::string();
 		if (want == on) return;
 		if (!on.empty()) Audio::LoopStop(kLoopHeld, 600);
