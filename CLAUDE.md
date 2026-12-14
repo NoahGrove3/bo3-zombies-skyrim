@@ -680,6 +680,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Fireball (shadowfireball.nif, burst_shadowfire.nif, 3 m, a third of a zombie + Shadowburn) flown in their place; its body and spiral on
   pal_purple ten times a second. On film (22:15): an orange flare still at its rise and the ramp swap not seen taking on its fire - next:
   log its fire shapes' shader flags and textures and find what colours them (not yet seen throwing a fireball on film).
+  Then (22:28, his "go ahead and work on the colossus fix"; build e3dc7e7): the log named its fire - Skyrim's FireFXShader (0001B212) and
+  the flame cloak's shader (0002ACD8) laid over its body, coloured by their own records, not a ramp; its art Magic\FXFireCloak01.nif and
+  cast/charge shapes (EmbersHD's mx_ textures) all on pal_purple. Both shaders now put out and our Shadowburn violet fire laid on in their
+  place. On film: no orange at its rise; a fireball was replaced (logged) but the fireball and its charging spiral not yet caught in frame.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
