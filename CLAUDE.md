@@ -684,6 +684,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the flame cloak's shader (0002ACD8) laid over its body, coloured by their own records, not a ramp; its art Magic\FXFireCloak01.nif and
   cast/charge shapes (EmbersHD's mx_ textures) all on pal_purple. Both shaders now put out and our Shadowburn violet fire laid on in their
   place. On film: no orange at its rise; a fireball was replaced (logged) but the fireball and its charging spiral not yet caught in frame.
+- **His own playtest (Dec 14, 01:33):** 45 notes, kept item by item in notes/playtest_dec14.md (status per item) - "ORGANIZE ALL OF
+  THESE IN NOTES SO YOU DONT MISS ANY OF THEM OR HALF ASS IT". From now: "don't use my pc to open the game ... I will playtest from now on
+  so I save usage" - I build and install with the game closed; he tests. The Dragonslayer sword is "perfect", the damage reference.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

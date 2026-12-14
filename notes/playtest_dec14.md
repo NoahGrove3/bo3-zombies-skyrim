@@ -1,0 +1,72 @@
+# Noah's playtest, Dec 14 2026 (01:33) - every note, in his words where it matters
+
+Status key: [ ] to do · [~] built, waiting for his test · [x] he confirmed · [?] waiting on his answer
+Rules for this round: he playtests from now on (don't open his game); I build and install while the game is closed.
+
+## A. Echo Altar UI
+- [ ] A1. Class cards out of date - "the necromancer class still says summoner when choosing a path". Update every class card.
+- [ ] A2. Bottom-right cursed essence: show the ONE animated emblem from the in-game HUD (now: many emblems sliding inside a box -
+      the flipbook sheet shown whole instead of one frame at a time).
+- [ ] A3. Item logos don't match their items (the Herbalist's Sickle shows a flame emblem): each item gets its own emblem (the sickle a
+      sickle), centred in its circle.
+- [ ] A4. The circle touches the item's name - leave a small gap.
+- [ ] A5. Perk, Trial, Armory and Kit tab descriptions are hard to read - make them readable.
+- [ ] A6. Tab icons don't match: Your Kit and Armory are coloured, the rest aren't - one consistent style.
+- [ ] A7. Your Kit tab, an owned perk: "Your brews" at the bottom of its box is cut off.
+- [ ] A8. "Collect Starting Kit" button under the class-change button in Your Kit. After picking a class the UI goes straight to
+      Your Kit. New players collect their starting kit there.
+- [ ] A9. Collecting the kit does NOT auto-equip it (auto-equip may be what's causing invisible weapons).
+- [ ] A10. Class change after the test kit's 50k essence made menu scrolling/selection in the spell and inventory menus far too fast.
+
+## B. Other UI
+- [ ] B1. The Curse of Alduin book: update it with the latest changes and lore.
+- [ ] B2. Night countdown: move it right under the compass (now in front of the crosshair).
+- [ ] B3. Pause menu Stats tab: remove "your skills: the ring (Circle/B, or Tab - Skills".
+- [ ] B4. Quest UI, Curse of Alduin tab: remove "Survive Night 2 - it falls at dusk"; show only the main objectives (free every
+      city's Echo Altar from the curse, etc.).
+- [ ] B5. Boss health: remove the bar at the top of the screen; keep only the one over the boss's head.
+- [ ] B6. Debuff icons show on boss health bars too.
+- [ ] B7. Every item description updated for every tier (weapons, spells, items).
+- [ ] B8. Every item that deals a debuff says what it does and how long it lasts.
+- [ ] B9. Each weapon tier changes its inventory 3D model and the small icon next to its name.
+
+## C. Weapons and moves
+- [ ] C1. Sickle sheath/draw: sheathing teleports it back into the hand in third person; the sheath animation has the hand grab the
+      blade and put it at the side. Wanted: mace attack animations, one-handed sword sheath/draw animations (if possible).
+- [ ] C2. Third person, sprinting with a weapon in the right hand: the left arm plays the unarmed run (looks fine with the weapon in
+      the left hand).
+- [ ] C3. Carian Wand: remove its idle hum while held.
+- [ ] C4. Carian Wand: damage lands only ~10% of the time - make it consistent.
+- [ ] C5. Carian Wand: too little damage (Tier III beam took ~5 s to kill a night-1 zombie).
+- [ ] C6. Carian Wand Tier III beam has no sound.
+- [ ] C7. Every beam ability needs sound and more damage.
+- [ ] C8. Every beam: where it joins the weapon/hand it drifts off when you move the stick - it must stay attached.
+- [ ] C9. Catalyst Wand: more damage.
+- [ ] C10. Balance all weapons, spells and abilities so damage is consistent and fun. The Dragonslayer sword hits hardest today and
+      is "perfect - no changes".
+- [ ] C11. Spectral Javelin impact: a very light-blue spectral burst (now a cluster of random effects).
+- [ ] C12. Spectral Javelin: the hand faces the wrong way while just holding it (the hand doesn't change between holding and the
+      charged throw hold).
+- [ ] C13. Dragonslayer sword: no changes.
+
+## D. Spells
+- [ ] D1. Every class spell gets a 3D model that fits what it does (as Ancestor's Wrath is an animated 3D fireball).
+- [ ] D2. Battle-mage spell inventory models are far too big.
+- [ ] D3. Fireball sits at the wrist, not the palm - every spell's hand visual centred in the palm.
+- [ ] D4. Void Rift: hand effect light blue, and its closing explosion light blue (now red).
+- [ ] D5. Spellsword needs the most work - later (its own round).
+
+## E. Progression
+- [ ] E1. Bring back XP and skill XP for every weapon and spell of ours.
+- [ ] E2. Each one levels the right skill (the Necromancer's scythe levelled One-Handed - it's two-handed).
+
+## F. Bugs
+- [ ] F1. After dying and respawning the wrists went invisible again. Also: first autosave 10 s after choosing a class.
+- [ ] F2. PS5 controller: left trigger at any time sends the camera straight up and down very fast - left hand unusable
+      (first reported Dec 9).
+- [ ] F3. Boss corpses open the loot window - hide it as for normal enemies.
+- [ ] F4. Crash: Settings, "townsfolk disappearing" unticked, then talking to an NPC.
+- [ ] F5. NPCs repeat the same few lines over and over.
+
+## G. Asked for now
+- [x] G1. A list of every debuff: what it does and how long it lasts (sent Dec 14).
