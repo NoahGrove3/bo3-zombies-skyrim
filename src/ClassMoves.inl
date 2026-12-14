@@ -205,6 +205,8 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		// Death Mark (Tier I): a light blow that lands marks the struck; while the scythe is Soul-fed (Legendary) every blow marks and rips at once
 		const int t = std::clamp(Kit::TierOfWeapon(a_src), 0, 3);
 		if (t >= 3 && g_fedT > 0.0f) { DeathMark(a_target); SoulRip(p, a_target, pw, t); return; }
+		// (Dec 13 on film: the heavy's own blow killed the marked one before the sweep below came - its soul is torn out as it's struck)
+		if (a_power && t >= kHeavyTier && Marked(a_target)) { SoulRip(p, a_target, pw, t); logger::info("moves: Soul Rip on the struck {}", a_target->GetName()); return; }
 		if (!a_power) {
 			DeathMark(a_target);
 			if (static int said = 0; said++ < 40) logger::info("moves: Death Mark on {} (tier {})", a_target->GetName(), t);
