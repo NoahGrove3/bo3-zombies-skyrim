@@ -638,7 +638,7 @@ namespace coa::Classes
 	void GreatbladeKill(RE::Actor* a_dying);   // (below, with the Bonelord)
 	void OnKill(bool a_bySummon, RE::Actor* a_dying, RE::Actor* a_killer)
 	{
-		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && a_killer == pc) GreatbladeKill(a_dying);
+		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) GreatbladeKill(a_dying);   // (Dec 13 on film: our own blows' kills come with no killer - "died to nobody - paid as your kill" - and never counted)
 		Picks::FireAsh(a_dying);   // (his fire death: to ash)
 		if (a_dying && !a_bySummon) {
 			if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) MovesKill(a_dying, RE::TESForm::LookupByID(it->second));

@@ -2644,6 +2644,7 @@ namespace coa
 					if (l.s.fec >= 0) g_fecElem = l.s.fec;
 					const bool killed = Damage(a, dmg, false, false, true);
 					g_fecElem = was;
+					if (static int said = 0; said++ < 40) logger::info("slash: cut {} for {:.0f}{} ({:.0f} units out)", a->GetName(), dmg, killed ? ", killed" : "", l.gone);
 					if (l.s.onHit) l.s.onHit(a, killed);
 					if (l.s.stopOnHit) { stopped = true; break; }   // (a fireball: it bursts on the first it strikes)
 				}
