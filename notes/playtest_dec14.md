@@ -4,28 +4,42 @@ Status key: [ ] to do · [~] built, waiting for his test · [x] he confirmed · 
 Rules for this round: he playtests from now on (don't open his game); I build and install while the game is closed.
 
 ## A. Echo Altar UI
-- [ ] A1. Class cards out of date - "the necromancer class still says summoner when choosing a path". Update every class card.
-- [ ] A2. Bottom-right cursed essence: show the ONE animated emblem from the in-game HUD (now: many emblems sliding inside a box -
+- [~] A1. Class cards out of date - "the necromancer class still says summoner when choosing a path". Update every class card.
+      Built (3cd4c9c): Necromancer/Battle-mage on the class cards, the altar, the sets, every line.
+- [~] A2. Bottom-right cursed essence: show the ONE animated emblem from the in-game HUD (now: many emblems sliding inside a box -
+      Built (3cd4c9c): one frame of the 11x10 emblem at a time.
       the flipbook sheet shown whole instead of one frame at a time).
-- [ ] A3. Item logos don't match their items (the Herbalist's Sickle shows a flame emblem): each item gets its own emblem (the sickle a
+- [~] A3. Item logos don't match their items (the Herbalist's Sickle shows a flame emblem): each item gets its own emblem (the sickle a
+      Built (3cd4c9c): tools/altaremblems.py: a sickle, scythe, greatsword, wand, javelin, sword, robe, skull and a glyph per spell element, centred in the circle.
       sickle), centred in its circle.
-- [ ] A4. The circle touches the item's name - leave a small gap.
-- [ ] A5. Perk, Trial, Armory and Kit tab descriptions are hard to read - make them readable.
-- [ ] A6. Tab icons don't match: Your Kit and Armory are coloured, the rest aren't - one consistent style.
-- [ ] A7. Your Kit tab, an owned perk: "Your brews" at the bottom of its box is cut off.
-- [ ] A8. "Collect Starting Kit" button under the class-change button in Your Kit. After picking a class the UI goes straight to
+- [~] A4. The circle touches the item's name - leave a small gap.
+      Built (3cd4c9c): the name starts 0.7 units clear of the circle.
+- [~] A5. Perk, Trial, Armory and Kit tab descriptions are hard to read - make them readable.
+      Built (3cd4c9c): descriptions larger, near-white, with a dark edge; perk cards three lines.
+- [~] A6. Tab icons don't match: Your Kit and Armory are coloured, the rest aren't - one consistent style.
+      Built (3cd4c9c): every tab its carved glyph in one tint.
+- [~] A7. Your Kit tab, an owned perk: "Your brews" at the bottom of its box is cut off.
+      Built (3cd4c9c): "Your brews" beside its icons, the row taller.
+- [~] A8. "Collect Starting Kit" button under the class-change button in Your Kit. After picking a class the UI goes straight to
+      Built (3cd4c9c): "Collect Starting Kit" is the first row under the class row; the altar opens on Your Kit after a class is picked.
       Your Kit. New players collect their starting kit there.
-- [ ] A9. Collecting the kit does NOT auto-equip it (auto-equip may be what's causing invisible weapons).
+- [~] A9. Collecting the kit does NOT auto-equip it (auto-equip may be what's causing invisible weapons).
+      Built (3cd4c9c): collecting puts things in the pack, never equips (and nothing is auto-claimed on a load).
 - [ ] A10. Class change after the test kit's 50k essence made menu scrolling/selection in the spell and inventory menus far too fast.
 
 ## B. Other UI
 - [ ] B1. The Curse of Alduin book: update it with the latest changes and lore.
-- [ ] B2. Night countdown: move it right under the compass (now in front of the crosshair).
-- [ ] B3. Pause menu Stats tab: remove "your skills: the ring (Circle/B, or Tab - Skills".
-- [ ] B4. Quest UI, Curse of Alduin tab: remove "Survive Night 2 - it falls at dusk"; show only the main objectives (free every
+- [~] B2. Night countdown: move it right under the compass (now in front of the crosshair).
+      Built (3cd4c9c): just under the compass, smaller.
+- [~] B3. Pause menu Stats tab: remove "your skills: the ring (Circle/B, or Tab - Skills".
+      Built (3cd4c9c): the line removed.
+- [~] B4. Quest UI, Curse of Alduin tab: remove "Survive Night 2 - it falls at dusk"; show only the main objectives (free every
+      Built (3cd4c9c): the night line removed; "Free every city's Echo Altar" stays.
       city's Echo Altar from the curse, etc.).
-- [ ] B5. Boss health: remove the bar at the top of the screen; keep only the one over the boss's head.
-- [ ] B6. Debuff icons show on boss health bars too.
+- [~] B5. Boss health: remove the bar at the top of the screen; keep only the one over the boss's head.
+      Built (3cd4c9c): the top bar off.
+- [~] B6. Debuff icons show on boss health bars too.
+      Built (3cd4c9c): the boss gets an over-head bar like the others, with its debuff icons.
 - [ ] B7. Every item description updated for every tier (weapons, spells, items).
 - [ ] B8. Every item that deals a debuff says what it does and how long it lasts.
 - [ ] B9. Each weapon tier changes its inventory 3D model and the small icon next to its name.
@@ -35,7 +49,8 @@ Rules for this round: he playtests from now on (don't open his game); I build an
       blade and put it at the side. Wanted: mace attack animations, one-handed sword sheath/draw animations (if possible).
 - [ ] C2. Third person, sprinting with a weapon in the right hand: the left arm plays the unarmed run (looks fine with the weapon in
       the left hand).
-- [ ] C3. Carian Wand: remove its idle hum while held.
+- [~] C3. Carian Wand: remove its idle hum while held.
+      Built (3cd4c9c): the Carian Wand's cast effect made silent (hum, cast loop, carrier) - please confirm the hum is gone.
 - [ ] C4. Carian Wand: damage lands only ~10% of the time - make it consistent.
 - [ ] C5. Carian Wand: too little damage (Tier III beam took ~5 s to kill a night-1 zombie).
 - [ ] C6. Carian Wand Tier III beam has no sound.
@@ -61,10 +76,12 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [ ] E2. Each one levels the right skill (the Necromancer's scythe levelled One-Handed - it's two-handed).
 
 ## F. Bugs
-- [ ] F1. After dying and respawning the wrists went invisible again. Also: first autosave 10 s after choosing a class.
+- [~] F1. After dying and respawning the wrists went invisible again. Also: first autosave 10 s after choosing a class.
+      Built (3cd4c9c): the class's save now 10 s after picking (the wrists: to watch on your next respawn).
 - [ ] F2. PS5 controller: left trigger at any time sends the camera straight up and down very fast - left hand unusable
       (first reported Dec 9).
-- [ ] F3. Boss corpses open the loot window - hide it as for normal enemies.
+- [~] F3. Boss corpses open the loot window - hide it as for normal enemies.
+      Built (3cd4c9c): the boss and Dragon Priest corpses can't be searched.
 - [ ] F4. Crash: Settings, "townsfolk disappearing" unticked, then talking to an NPC.
 - [ ] F5. NPCs repeat the same few lines over and over.
 
