@@ -90,6 +90,7 @@ W = {
     'bonegreatblade': dict(length=120.0, foot=-23.0, tex_full=True, skulls=[], body=1.7, blade=0.9, metal=None, glass=None, black=True, rot=1,
                     src='build/bonegreatblade/up4.png', src_crop=(0, 100), src_scale=2.0, mask='references/bonegreatblade/outline.png',
                     relief=0.30, smooth=1.2, sdf_blur=1.5, geo_relief=0.0, grip=(948, 0, 1182), grip_x=(205, 282), keep_frac=0.002, mask_erode=1, grip_scale=0.55,
+                    hilt_scale=0.68, hilt_y=(24.0, 31.0),   # (Dec 13, 19:53: the hilt smaller)
                     skullrelief=[(398, 338, 70, 38, 3.4)],   # (Dec 13: the guard's skull raised in 3D, shaped by the picture's own light)
                     bladepoly=[(y - 100, 1279 - x) for x, y in [(470, 232), (700, 230), (900, 258), (1140, 276), (1268, 340),
                                (1140, 404), (900, 424), (700, 438), (470, 442)]]),
@@ -794,6 +795,14 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     sx = -1.0 if mirror else 1.0
     kit = lambda A: np.stack([sx * A[:, 0], A[:, 2], A[:, 1]], 1)
     M = Mesh(); body = B['P'][0]
+    if w.get('hilt_scale'):   # (Noah, Dec 13, 19:53: "reduce the size of the bone swords hilt") the guard, skull and pommel narrowed
+        # toward the blade's own line - fully below hilt_y[0], blending back to full size at the blade's base (hilt_y[1]); its length kept
+        k = w['hilt_scale']; y0_, y1_ = w['hilt_y']
+        Vv = body['V'].copy(); yy = Vv[:, 1]   # (the body's axes: 0 across, 1 along its length, 2 its thickness)
+        wgt = np.clip((y1_ - yy) / (y1_ - y0_), 0.0, 1.0); wgt = wgt * wgt * (3 - 2 * wgt)
+        sc_ = 1.0 - (1.0 - k) * wgt
+        Vv[:, 0] *= sc_; Vv[:, 2] *= 1.0 - (1.0 - k) * 0.5 * wgt
+        body = dict(body); body['V'] = Vv
     nf = len(body['F']) // 2
     isb = (np.r_[B['wb'], B['wb']][body['F']].mean(1) > 0.5)
     def group(gname, mat, sel):
