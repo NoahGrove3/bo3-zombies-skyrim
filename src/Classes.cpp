@@ -584,13 +584,16 @@ namespace coa::Classes
 		// summoner class selected ... and I can't reselect it" - the log: the class's save was written a moment after the choice,
 		// before the kit was claimed and the set put on; his pick: "Save after the gear") the starting kit and the set come straight
 		// into your pack, worn, and the save is made after them
-		const int got = Kit::ClaimAll(a_cls);
-		// (Dec 4, the play-test: back to a class you had before, its set was already in your pack - "claimed" skipped it, and the last
-		// class's set stayed on you: the Alchemist's green chitin over the Spellsword) the class's own set put on, whatever was worn
-		if (const int at = Kit::ArmourTier(a_cls); at >= 0) GiveArmourSet(a_cls, at, true);
-		logger::info("classes: {} - {} kit items into your pack before the save", Name(a_cls), got);
-		Hud::Lore("THE CURSE OF ALDUIN", "Your starting kit is in your pack and your set is on. Your class's path is a tab in The Curse of Alduin, in your pack under Books (F1).", 9.0f);
-		Party::CheckpointSave(std::string(coffer::kClassName[a_cls]) + " chosen");
+		// (Noah, Dec 14: "When new players select a class they should have to collect their starting kit items from the echo alter so make a
+		// selection option that says Collect Starting Kit under the class change button in the your kit tab ... When a player collects the kit
+		// it should not automatically be equipped because I think that's breaking some things like invisible weapons") nothing comes on
+		// its own: the altar opens on Your Kit with Collect Starting Kit first (Shops' g_pickAltar), and what's collected goes into your
+		// pack unequipped
+		logger::info("classes: {} chosen - its starting kit waits in Your Kit", Name(a_cls));
+		Hud::Lore("THE CURSE OF ALDUIN", "Collect your starting kit at the Echo Altar, under Your Kit. Your class's path is a tab in The Curse of Alduin, in your pack under Books (F1).", 9.0f);
+		// (Noah, Dec 14: "When I died and respawned it make my players wrists invisible again maybe make the first auto save happen 10s after
+		// selecting a class") the class's save 10 s after the choice, once the world has settled
+		Tasks::Later(10.0f, [a_cls] { if (g_class.load() == a_cls) Party::CheckpointSave(std::string(coffer::kClassName[a_cls]) + " chosen"); });
 	}
 
 	// a new character, out of the creator: the picker
@@ -622,13 +625,7 @@ namespace coa::Classes
 		});
 		// (his pick, "Save after the gear": loading it gives back anything missing) what the class owns and isn't in your pack
 		// comes back a moment after the load
-		if (g_class.load() >= 0) {
-			Tasks::Later(3.0f, [] {
-				const int c = g_class.load();
-				const int n = c >= 0 ? Kit::ClaimAll(c) : 0;
-				if (n > 0) logger::info("classes: {} kit items missing from your pack after the load - given back", n);
-			});
-		}
+		// (Dec 14: nothing comes on its own any more - what the class owns and isn't in your pack waits in Your Kit to be collected)
 		if (g_class.load() < 0 && Save::Flag(Save::kFlagStarted)) Hud::Banner("Choose your class at an Echo Altar", 6.0f);
 	}
 
@@ -2834,6 +2831,19 @@ namespace coa::Classes
 		auto* en = RE::TESDataHandler::GetSingleton()->LookupForm<RE::EnchantmentItem>(gen::kCarianWandEnch, gen::kPlugin);
 		if (!w || !en) return;
 		w->formEnchanting = en, w->amountofEnchantment = 100;
+		// (Noah, Dec 14: "Remove the idle sound effect for the carian wand when holding it") its cast makes no sound of its own - not the
+		// staff's ready hum, not the cast loop, not its unseen carrier's flight; the pebbles and the ray carry their own sounds
+		if (static bool hush = false; !hush) {
+			hush = true;
+			for (auto* e : en->effects) {
+				auto* m = e ? e->baseEffect : nullptr;
+				if (!m) continue;
+				for (auto& snd : m->effectSounds) snd.sound = nullptr;
+				m->data.castingSoundLevel = RE::SOUND_LEVEL::kSilent;
+				if (auto* pr = m->data.projectileBase) pr->data.activeSoundLoop = nullptr, pr->data.countdownSound = nullptr, pr->data.deactivateSound = nullptr;
+			}
+			logger::info("wand: the Carian Wand's cast made silent (no idle hum)");
+		}
 	}
 	void WandButton(bool a_down) { g_wandButton = a_down; }
 	// (Noah, Dec 12, 22:09: "For all wands can you make sure the projectil or beam casted from them doesn't shoot until right at the end of
@@ -4416,8 +4426,8 @@ namespace coa::Classes
 			"Legendary: a shattering's ice shatters the frozen beside it.", "Legendary: at the end the shards fly out, each through a line of the dead.",
 			"Legendary: the rift implodes with a heavy blow.", "Legendary: a second, stronger shout a moment later." };
 		static const Card kSets[] = {
-			{ "Summoner Set", "The Summoner's robes.", { "Tier I: your summons take 20% less harm.", "Tier II: you can hold one more summon.", "Tier III: your summons' kills heal you." } },
-			{ "Destruction Set", "The Battle-mage's robes.", { "Tier I: spells cost 10% less.", "Tier II: magicka returns faster.", "Tier III: spells cost 25% less." } },
+			{ "Necromancer Set", "The Necromancer's robes.", { "Tier I: your summons take 20% less harm.", "Tier II: you can hold one more summon.", "Tier III: your summons' kills heal you." } },
+			{ "Battle-mage Set", "The Battle-mage's robes.", { "Tier I: spells cost 10% less.", "Tier II: magicka returns faster.", "Tier III: spells cost 25% less." } },
 			{ "Alchemist Set", "The Alchemist's armour.", { "Tier I: your spells cost 15% less magicka.", "Tier II: your spells reach 20% wider.", "Tier III: each spell kill heals you 2%." } },
 			{ "Spellsword Set", "The Spellsword's plate.", { "Tier I: you heal slowly while fighting.", "Tier II: blade hits restore magicka.", "Tier III: your blade hits 15% harder." } },
 		};
@@ -5881,7 +5891,7 @@ namespace coa::Classes
 	std::string ArmourSetName(int a_cls, int a_tier)
 	{
 		if (a_cls < 0 || a_cls > 3) return "Armor";
-		static constexpr const char* kName[4] = { "Summoner Set", "Destruction Set", "Alchemist Set", "Spellsword Set" };   // (Noah: "renamed to their class like \"Alchemist Set\"")
+		static constexpr const char* kName[4] = { "Necromancer Set", "Battle-mage Set", "Alchemist Set", "Spellsword Set" };   // (Noah: "renamed to their class like \"Alchemist Set\"")
 		return a_tier >= 1 ? fmt::format("{} (Enchanted {})", kName[a_cls], a_tier >= 3 ? "III" : a_tier == 2 ? "II" : "I") : std::string(kName[a_cls]);
 	}
 
@@ -5889,7 +5899,7 @@ namespace coa::Classes
 	// named for its class's set and its place in it
 	void NameSetPieces()
 	{
-		static constexpr const char* kSet[4] = { "Summoner Set", "Destruction Set", "Alchemist Set", "Spellsword Set" };
+		static constexpr const char* kSet[4] = { "Necromancer Set", "Battle-mage Set", "Alchemist Set", "Spellsword Set" };
 		using S = RE::BGSBipedObjectForm::BipedObjectSlot;
 		for (int c = 0; c < 4; ++c) {
 			for (auto* a : SetForms(c, 0)) {

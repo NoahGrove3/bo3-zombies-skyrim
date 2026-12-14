@@ -1991,7 +1991,7 @@ recs['ARMO'].append(record('ARMO', fid('ARMO', 'underwear'), [
 from esp_ids import CLASS_SET
 CS_SLOT = {'robes': 1 << 2, 'cuirass': 1 << 2, 'hood': 1 << 1, 'gauntlets': 1 << 3, 'boots': 1 << 7}
 CS_KW = {'robes': 0x06C0EC, 'cuirass': 0x06C0EC, 'hood': 0x06C0EE, 'gauntlets': 0x06C0EF, 'boots': 0x06C0ED}   # ArmorCuirass, Helmet, Gauntlets, Boots
-CS_NAME = {'summoner': 'Summoner', 'destruction': 'Destruction', 'alchemist': 'Alchemist', 'spellsword': 'Spellsword'}
+CS_NAME = {'summoner': 'Necromancer', 'destruction': 'Battle-mage', 'alchemist': 'Alchemist', 'spellsword': 'Spellsword'}
 NAKED_TORSO = 0x000D67
 # (2026-11-24, Noah's first-person shot: the hands floating, the sleeves stopping short) a robe's or cuirass's sleeve below the
 # elbow is its mesh's forearm partition (34), its legs below the knee the calves (38): Skyrim draws a partition only where the

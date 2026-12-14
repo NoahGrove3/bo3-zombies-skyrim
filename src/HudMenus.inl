@@ -673,7 +673,8 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			c.section = "THE CURSE OF ALDUIN", c.ours = true, c.active = true;
 			// (Dec 4, the polish pass: "Survive the night: wave 23" by day, after night 23 was survived - its number called a wave, and
 			// the night already won) the night under way, or by day the one that falls next
-			if (s.round > 0) c.goals.emplace_back(Director::NightNow() ? fmt::format("Survive night {}", s.round) : fmt::format("Survive night {} - it falls at dusk", s.round + 1), false);
+			// (Noah, Dec 14: "remove [Survive Night 2 - it falls at dusk] ... this is where player would see only the main objectives like
+			// the free every city's echo altar from the curse") only the Curse's main objectives
 			c.goals.emplace_back(fmt::format("Free every city's Echo Altar from the curse ({} of {})", freed, gen::kTowns.size()), freed >= static_cast<int>(gen::kTowns.size()));
 			quests.push_back(std::move(c));
 			std::string st, goal;
@@ -935,7 +936,7 @@ bool TallyStart(RE::UI* a_ui, ImVec2 size, const Hud::State& s, int a_clicks, fl
 			}
 			y += 3.7f * u;
 		}
-		TTextC(dl, Inter(), 0.75f * u, W * 0.5f, y + 1.0f * u, Fade(kTLab, openA * 0.85f), "Your skills: the ring (Circle / B, or Tab) - SKILLS");
+		// (Noah, Dec 14: "it says 'your skills: the ring (Circle/B, or Tab - Skills' I'm not sure what this means so please remove that")
 	} else {
 		// SYSTEM
 		std::string why;

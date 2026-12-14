@@ -68,7 +68,7 @@
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (!p) return;
 		auto refund = [p]() { if (auto* sp = WyrmSpell()) p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, sp->CalculateMagickaCost(p)); };
-		if (g_class.load() != coffer::kSummoner) { refund(); Hud::QuestBanner("The Call of the Violet Wyrm answers only to a Summoner", 2.0f); return; }
+		if (g_class.load() != coffer::kSummoner) { refund(); Hud::QuestBanner("The Call of the Violet Wyrm answers only to a Necromancer", 2.0f); return; }
 		if (g_wh.aloft) { refund(); Hud::QuestBanner("The Violet Wyrm is already aloft", 1.5f); return; }
 		if (g_wh.cool > 0.0f) { refund(); Hud::QuestBanner(fmt::format("The call rests ({:.0f} s)", std::ceil(g_wh.cool)), 1.5f); return; }
 		g_wh.called = true;

@@ -1910,7 +1910,7 @@ namespace coa
 					const float hp = av->GetActorValue(RE::ActorValue::kHealth);
 					const bool  great = gen::kEnemies[s.enemy].kind == 1 || gen::kEnemies[s.enemy].kind == 2 || gen::kEnemies[s.enemy].elite;
 					const float d = a->GetPosition().GetDistance(pp);
-					if (d < 2200.0f && mx > 0 && (hp < mx * 0.999f || great) && a.get() != g_boss.handle.get().get()) {
+					if (d < 2200.0f && mx > 0 && (hp < mx * 0.999f || great) && a.get() != g_boss.handle.get().get()) {   // (the boss: its own row, below)
 						close.push_back({ a.get(), d, static_cast<int>(s.enemy) });
 					}
 				}
@@ -1930,6 +1930,11 @@ namespace coa
 						close.push_back({ a.get(), d, -1 });
 					}
 				}
+				// (Noah, Dec 14: "remove the boss heath bar on the top of the screen only keep it above the enemies head" and "Make sure the
+				// debuff icons show up for boss health bars too") the boss: its bar over its head, always, with its debuffs (row -2)
+				if (auto b = g_boss.handle.get(); b && !b->IsDead() && !b->IsDisabled() && b->Is3DLoaded()) {
+					close.push_back({ b.get(), b->GetPosition().GetDistance(pp) * 0.0f, -2 });
+				}
 				std::sort(close.begin(), close.end(), [](const Close& l, const Close& r) { return l.d < r.d; });
 				if (close.size() > 12) {
 					close.resize(12);
@@ -1943,20 +1948,21 @@ namespace coa
 						continue;
 					}
 					auto*      av = n.a->AsActorValueOwner();
-					const bool other = n.row < 0;
-					const bool champ = !other && g_champ.handle.get().get() == n.a;
-					const bool great = !other && (gen::kEnemies[n.row].kind == 1 || gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].elite || champ);
+					const bool boss = n.row == -2;
+					const bool other = n.row < 0 && !boss;
+					const bool champ = !other && !boss && g_champ.handle.get().get() == n.a;
+					const bool great = boss || (!other && (gen::kEnemies[n.row].kind == 1 || gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].elite || champ));
 					Hud::State::EnemyBar b;
 					b.x = x, b.y = 1.0f - y;
 					b.id = n.a->GetFormID();
 					b.frac = std::clamp(av->GetActorValue(RE::ActorValue::kHealth) / std::max(1.0f, av->GetPermanentActorValue(RE::ActorValue::kHealth)), 0.0f, 1.0f);
 					b.scale = std::clamp(900.0f / std::max(300.0f, n.d), 0.45f, 1.0f) * (great ? 1.25f : 1.0f);
-					b.name = other ? std::string(n.a->GetDisplayFullName()) : champ ? g_champ.name : great ? std::string(gen::kEnemies[n.row].label) : std::string();
-					b.rank = other ? 3 : champ ? 2 : great ? 1 : 0;
+					b.name = other || boss ? std::string(n.a->GetDisplayFullName()) : champ ? g_champ.name : great ? std::string(gen::kEnemies[n.row].label) : std::string();
+					b.rank = other ? 3 : champ || boss ? 2 : great ? 1 : 0;
 					b.color = 0xC03028;  // every foe bleeds red; toughness shows as fire round the plate
 					b.debuffs = Gun::DebuffsOf(b.id);
 					for (int k = 0; k < 7; ++k) b.debuffLeft[k] = (b.debuffs & (1u << k)) ? Gun::DebuffLeft(b.id, k) : 0.0f;
-					b.fury = other ? 0 : champ ? 3 : (gen::kEnemies[n.row].elite || gen::kEnemies[n.row].kind == 1) ? 2 : (gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].specialRound) ? 1 : 0;
+					b.fury = other ? 0 : champ || boss ? 3 : (gen::kEnemies[n.row].elite || gen::kEnemies[n.row].kind == 1) ? 2 : (gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].specialRound) ? 1 : 0;
 					bars.push_back(std::move(b));
 				}
 			}
@@ -4943,7 +4949,9 @@ namespace coa
 			// (Noah: "the armored warrior knights all had loot in their inventory - no items on the Curse's corpses, only
 			// ours, not Skyrim's") one of ours that falls can't be searched, and whatever it carried that isn't on its body
 			// is gone; what it wears stays for its look, out of reach (taken off a body mid-fall is what crashed HDT-SMP)
-			if (a_actor && IsOurs(a_actor)) {
+			// (Noah, Dec 14: "the bosses corpses show the looting UI to see their inventory I want that hidden like how it is for the normal
+			// enemies") the night's boss and the Dragon Priests too
+			if (a_actor && (IsOurs(a_actor) || IsBoss(a_actor))) {
 				a_actor->SetActivationBlocked(true);
 				Tasks::Later(0.8f, [h = a_actor->GetHandle()] {
 					auto b = h.get();

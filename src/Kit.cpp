@@ -368,8 +368,13 @@ namespace coa::Kit
 		for (int i = 0; i < static_cast<int>(defs.size()); ++i) unclaimedN += ((st.owned >> i & 1) && !Carried(c, i)) ? 1 : 0;
 		if (unclaimedN > 0) {
 			Hud::State::KitLine l;
-			l.id = kClaimAll, l.name = "Claim all", l.tier = -1, l.cost = 0, l.can = true, l.carried = false;
-			l.info = fmt::format("Take all {} unclaimed {} into your pack", unclaimedN, unclaimedN == 1 ? "item" : "items");
+			// (Noah, Dec 14: "a selection option that says Collect Starting Kit under the class change button") nothing of the class in
+			// your pack yet: its starting kit to collect; later buys: claim all
+			bool any = false;
+			for (int i = 0; i < static_cast<int>(defs.size()); ++i) any = any || ((st.owned >> i & 1) && Carried(c, i));
+			l.id = kClaimAll, l.name = any ? "Claim all" : "Collect Starting Kit", l.tier = -1, l.cost = 0, l.can = true, l.carried = false;
+			l.info = any ? fmt::format("Take all {} unclaimed {} into your pack", unclaimedN, unclaimedN == 1 ? "item" : "items")
+			             : fmt::format("Your class's {} starting {} - into your pack, ready to equip", unclaimedN, unclaimedN == 1 ? "item" : "items");
 			a_h.kitLines.push_back(std::move(l));
 		}
 		auto line = [&](int a_id, int a_item) {
@@ -434,7 +439,7 @@ namespace coa::Kit
 		int        n = 0;
 		for (int i = 0; i < static_cast<int>(defs.size()); ++i) {
 			if (!(st.owned >> i & 1) || Carried(a_cls, i)) continue;
-			Grant(a_cls, i, n == 0 || defs[i].kind == Kind::Armour);
+			Grant(a_cls, i, false);   // (Noah, Dec 14: collected, never equipped by us - "that's breaking some things like invisible weapons")
 			++n;
 		}
 		if (n > 0) Forms::Play(gen::Sound::sx_kit_claim);   // (his Sounds tab)
@@ -474,7 +479,7 @@ namespace coa::Kit
 		if (item < 0 || item >= static_cast<int>(defs.size()) || !(st.owned >> item & 1)) return false;
 		if (!Carried(c, item)) {  // out of the chest, into your hands (free)
 			if (ItemMenusOpen()) return false;
-			Grant(c, item, true);
+			Grant(c, item, false);   // (Dec 14: into your pack, not your hands)
 			Forms::Play(gen::Sound::sx_kit_claim);   // (his Sounds tab)
 			Hud::Banner(ItemName(c, item) + "  -  claimed", 2.5f);
 			return true;

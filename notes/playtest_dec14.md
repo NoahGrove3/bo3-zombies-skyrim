@@ -68,5 +68,14 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [ ] F4. Crash: Settings, "townsfolk disappearing" unticked, then talking to an NPC.
 - [ ] F5. NPCs repeat the same few lines over and over.
 
+## H. His answers (Dec 14)
+- D1 3D spell model: **Inventory preview** (the model shown when the spell is highlighted in the magic menu).
+- E1/E2 skill XP: **Skyrim's own by type** (two-handed -> Two-Handed, one-handed -> One-Handed, the javelin -> Archery, wands and
+  spells -> their magic school).
+- C10 balance: "Make the middle difficulty feel closest to bo3 zombies and for difficulty below the middle would decrease the
+  difficulty by 10% each tier and plus 10% for the harder." (He played on Master and it was too hard.) [?] which of Skyrim's six is
+  "the middle" - asked.
+- B9 tier icons: **Both** - a coloured ring per tier (Base grey, Tier I green, Tier II blue, Legendary gold) and pips (none, 1, 2, 3).
+
 ## G. Asked for now
 - [x] G1. A list of every debuff: what it does and how long it lasts (sent Dec 14).

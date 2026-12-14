@@ -17,6 +17,7 @@ constexpr ImU32 kTEmb = IM_COL32(232, 112, 63, 255);    // #e8703f the bars' emb
 constexpr ImU32 kTGold = IM_COL32(241, 200, 110, 255);  // #f1c86e essence gold
 constexpr ImU32 kTInk = IM_COL32(245, 226, 184, 255);   // #f5e2b8 titles
 constexpr ImU32 kTTxt = IM_COL32(220, 207, 185, 255);   // #dccfb9 words
+constexpr ImU32 kTRead = IM_COL32(242, 234, 218, 255);  // (Dec 14, "hard to read") the descriptions: near white
 constexpr ImU32 kTLab = IM_COL32(230, 214, 187, 255);   // #e6d6bb small labels
 constexpr ImU32 kTRed = IM_COL32(192, 57, 43, 255);     // #c0392b blood
 
@@ -79,10 +80,12 @@ void EssenceBadge(ImDrawList* dl, float a_x, float a_y, float u, int a_points, f
 	const float x0 = a_align == 0 ? a_x : a_align == 1 ? a_x - W * 0.5f : a_x - W;
 	const ImVec2 coin{ x0 + cr, a_y + cr * 0.85f };
 	if (auto* tex = g_essence) {
-		const int fr = static_cast<int>(ImGui::GetTime() * 24.0) % 48;
-		const float uu = (fr % 8) / 8.0f, vv = (fr / 8) / 6.0f, hh = cr * 1.55f;
+		// (Noah, Dec 14: "In the echo alter UI the cursed essence on the bottom right should be the one animated emblem ... Right now it shows a
+		// bunch of them in a box sliding around" - it still read the old 8x6 sheet) one frame of the 11x10 flipbook at a time, as the HUD's
+		const int fr = static_cast<int>(ImGui::GetTime() * 24.0) % 109;
+		const float uu = (fr % 11) / 11.0f, vv = (fr / 11) / 10.0f, hh = cr * 1.55f;
 		dl->AddCircleFilled(coin, cr * 1.05f, IM_COL32(0, 0, 0, static_cast<int>(110 * a_alpha)), 32);
-		dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { coin.x - hh, coin.y - hh }, { coin.x + hh, coin.y + hh }, { uu, vv }, { uu + 0.125f, vv + 1.0f / 6.0f }, IM_COL32(255, 255, 255, static_cast<int>(255 * a_alpha)));
+		dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(tex)), { coin.x - hh, coin.y - hh }, { coin.x + hh, coin.y + hh }, { uu, vv }, { uu + 1.0f / 11.0f, vv + 1.0f / 10.0f }, IM_COL32(255, 255, 255, static_cast<int>(255 * a_alpha)));
 	} else {
 		dl->AddCircleFilled(coin, cr * 0.8f, Fade(kEssBlue, a_alpha), 28);
 	}
@@ -668,12 +671,14 @@ void TallyCountdown(ImDrawList* dl, const Hud::State& s, ImVec2 size)
 	const float f = s.countdown - std::floor(s.countdown);   // (1 just ticked .. 0)
 	const float pop = 1.0f + 0.12f * f * f;
 	const float a = std::clamp((gen::kRounds.breakSeconds - s.countdown) / 0.5f, 0.0f, 1.0f);   // (it fades in)
-	const float cy = size.y * 0.5f;
-	TTextC(dl, HF(), 0.7f * u, size.x * 0.5f, cy - 3.4f * u, Fade(kTLab, a), "THE NIGHT BEGINS IN", 0.4f);
+	// (Noah, Dec 14: "Make the night countdown UI right under the compass instead of in front of my crosshair") its line just under the
+	// compass, the seconds under it, smaller - never over the crosshair
+	const float cy = size.y * 0.115f + 3.4f * u;
+	TTextC(dl, HF(), 0.6f * u, size.x * 0.5f, cy - 3.4f * u, Fade(kTLab, a), "THE NIGHT BEGINS IN", 0.4f);
 	// (Noah, Nov 28: "the night countdown for the numbers needs to be higher quality as well. The textures look blurry" - the clip: eight
 	// faint copies of the digit spread 0.6 of a unit round it, a smear) the digit drawn once, sharp, at its size: a thin dark rim and a
 	// soft ember light behind it (a round glow, not copies of the number)
-	const float px = 6.0f * u * pop, y = cy - 2.4f * u - (pop - 1.0f) * 3.0f * u;
+	const float px = 3.2f * u * pop, y = cy - 2.6f * u - (pop - 1.0f) * 1.6f * u;
 	const std::string d = std::to_string(n);
 	const ImVec2 sz = TMeasure(HFB(), px, d, 0.0f);
 	const ImVec2 c{ size.x * 0.5f, y + sz.y * 0.55f };
@@ -840,6 +845,44 @@ bool PaintedIcon(ImDrawList* dl, int a_idx, ImVec2 c, float r, float a_alpha)
 	dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_paintedIcons)), { c.x - r, c.y - r }, { c.x + r, c.y + r }, uv0, uv1, IM_COL32(255, 255, 255, static_cast<int>(255 * std::clamp(a_alpha, 0.0f, 1.0f))));
 	return true;
 }
+// (Noah, Dec 14: "the item logos don't make sense for example the herbalist sickle logo ... has a flame emblem ... it should be a sickle
+// emblem centered with the circle") each row's own emblem by what it is (tools/altaremblems.py's cells), -1 where none fits
+int Emblem(const std::string& a_name)
+{
+	auto has = [&](const char* w) { return a_name.find(w) != std::string::npos; };
+	if (has("Sickle")) return 0;
+	if (has("Scythe")) return 1;
+	if (has("Greatblade") || has("Dragon Slayer") || has("Greatsword") || has("Bane")) return 2;
+	if (has("Wand")) return 3;
+	if (has("Javelin")) return 4;
+	if (has("Rapier") || has("Sword") || has("Blade")) return 5;
+	if (has("Set") || has("Armor") || has("Armour") || has("Robe")) return 6;
+	if (has("Conjure") || has("Summon") || has("Beasts") || has("The Dead") || has("Daedra") || has("Dwemer") || has("Atronach") || has("Ash") || has("Bonelord") || has("Wolves")) return 7;
+	if (has("Void Rift")) return 13;
+	if (has("Nightshade")) return 14;
+	if (has("Deathbell")) return 15;
+	if (has("Vampire") || has("Blood") || has("Drain")) return 16;
+	if (has("Fire") || has("Flame") || has("Burning")) return 8;
+	if (has("Frost") || has("Ice")) return 9;
+	if (has("Lightning") || has("Shock") || has("Void Salts") || has("Storm")) return 10;
+	if (has("Arcane")) return 11;
+	if (has("Sun")) return 12;
+	if (has("Void")) return 13;
+	if (has("Wind") || has("Gale")) return 17;
+	if (has("Dragon")) return 18;
+	if (has("Flask") || has("Brew")) return 19;
+	return -1;
+}
+bool EmblemIcon(ImDrawList* dl, int a_idx, ImVec2 c, float r, ImU32 col)
+{
+	if (!g_itemEmblems || a_idx < 0 || a_idx > 23) return false;
+	const ImVec2 uv0{ (a_idx % 8) / 8.0f, (a_idx / 8) / 3.0f }, uv1{ uv0.x + 0.125f, uv0.y + 1.0f / 3.0f };
+	const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(g_itemEmblems));
+	const float al = ((col >> IM_COL32_A_SHIFT) & 0xFF) / 255.0f, o = std::max(1.0f, r * 0.07f);
+	dl->AddImage(tex, { c.x - r + o, c.y - r + o }, { c.x + r + o, c.y + r + o }, uv0, uv1, IM_COL32(0, 0, 0, static_cast<int>(170 * al)));
+	dl->AddImage(tex, { c.x - r, c.y - r }, { c.x + r, c.y + r }, uv0, uv1, col);
+	return true;
+}
 // the altar glyph KitIcon names, as its painted icon (100: the Dragon Glider)
 int PaintedFor(int a_altar) { return a_altar == 100 ? 7 : a_altar == 7 ? 2 : a_altar == 8 ? 3 : a_altar == 9 ? 4 : a_altar == 10 ? 5 : a_altar == 11 ? 6 : a_altar == 0 ? 0 : a_altar == 1 ? 1 : -1; }
 // a kit or Armory item's glyph by what it is (its name says)
@@ -856,7 +899,8 @@ void TallyTabIcon(ImDrawList* dl, int a_sec, ImVec2 c, float r, ImU32 col)
 {
 	{   // (Noah, Nov 28: "the icons ... need to be enhanced and polished") the carved glyphs, where they are installed
 		const int idx = a_sec == 210 ? 0 : a_sec == 211 ? 1 : a_sec == 212 ? 2 : a_sec == 213 ? 3 : a_sec == 214 ? 4 : a_sec == 217 ? 5 : 6;
-		if ((a_sec == 210 || a_sec == 211) && PaintedIcon(dl, a_sec == 210 ? 0 : 1, c, r * 1.45f, ((col >> IM_COL32_A_SHIFT) & 0xFF) / 255.0f)) return;   // (Dec 6: painted)
+		// (Noah, Dec 14: "The tabs icons also don't match the your kit and armory tabs have color and the rest don't") every tab its carved
+		// glyph, in the same tint - the painted Kit and Armory icons no longer on the tabs
 		if (AltarIcon(dl, idx, c, r * 1.25f, col)) return;
 	}
 	const float w = std::max(1.0f, r * 0.16f);
@@ -1051,15 +1095,19 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		TTextR(dl, HF(), 0.9f * u, rx, py, Fade(can ? kTGold : IM_COL32(200, 90, 70, 255), bodyA), Num(cost));
 	};
 	auto line = [&](int a_row, float x0, float x1, ImU32 a_dot, const std::string& a_name, const std::string& a_sub, const std::string& a_right, ImU32 a_rightCol, int a_tier = -1, bool a_lock = false, int a_icon = -1) {
-		const float h = (a_sub.empty() ? 2.2f : 3.0f) * u;
+		const float h = (a_sub.empty() ? 2.2f : 3.2f) * u;
 		rowBg(a_row, x0, y, x1, y + h, a_lock);
-		const float tx = x0 + 1.0f * u + (a_dot ? 1.6f * u : 0.0f);
+		// (Noah, Dec 14: "the circle is touching the words there needs to be a small gap there so it looks cleaner")
+		const float tx = x0 + 1.0f * u + (a_dot ? 2.3f * u : 0.0f);
 		if (a_dot) {
 			const ImVec2 c{ x0 + 1.6f * u, y + h * 0.5f };
 			// (the item's own glyph in its colour, in a soft ring of it; the old diamond where the glyphs are missing)
 			dl->AddCircleFilled(c, 0.95f * u, Fade(a_dot, 0.16f * bodyA), 24);
 			dl->AddCircle(c, 0.95f * u, Fade(a_dot, 0.45f * bodyA), 24, 0.06f * u);
-			if (PaintedFor(a_icon) >= 0 && PaintedIcon(dl, PaintedFor(a_icon), c, 0.92f * u, bodyA * (a_lock ? 0.5f : 1.0f))) {
+			// its own emblem, centred in the circle, in a light tint of its colour
+			const int em = a_icon == 100 ? 18 : Emblem(a_name);
+			if (em >= 0 && EmblemIcon(dl, em, c, 0.66f * u, Fade(IM_COL32(245, 238, 226, 255), bodyA * (a_lock ? 0.5f : 1.0f)))) {
+			} else if (PaintedFor(a_icon) >= 0 && PaintedIcon(dl, PaintedFor(a_icon), c, 0.92f * u, bodyA * (a_lock ? 0.5f : 1.0f))) {
 			} else if (a_icon < 0 || a_icon == 100 || !AltarIcon(dl, a_icon, c, 0.72f * u, Fade(a_dot, bodyA * (a_lock ? 0.5f : 1.0f)))) {
 				const float r = 0.45f * u;
 				dl->AddQuadFilled({ c.x, c.y - r }, { c.x + r, c.y }, { c.x, c.y + r }, { c.x - r, c.y }, Fade(a_dot, bodyA));
@@ -1068,7 +1116,8 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		const float al = a_lock ? 0.45f : 1.0f;
 		TText(dl, HF(), 1.0f * u, { tx, y + (a_sub.empty() ? 0.55f : 0.35f) * u }, Fade(kTInk, bodyA * al), a_name, 0.03f);
 		if (a_tier >= 0) pips(tx + TMeasure(HF(), 1.0f * u, a_name, 0.03f).x + 0.8f * u, y + 0.55f * u, a_tier, 3, a_dot ? a_dot : kTAcc);
-		if (!a_sub.empty()) TText(dl, Inter(), 0.62f * u, { tx, y + 1.65f * u }, Fade(kTTxt, bodyA * al), a_sub);
+		// (Noah, Dec 14: "It's also hard to read the perk, trial, armory, and kit tabs descriptions") larger, brighter, a dark edge
+		if (!a_sub.empty()) TText(dl, Inter(), 0.72f * u, { tx, y + 1.6f * u }, Fade(kTRead, bodyA * al), a_sub, 0.0f, IM_COL32(0, 0, 0, 190), 0.05f * u);
 		if (!a_right.empty()) TTextR(dl, HF(), 0.9f * u, x1 - 1.0f * u, y + h * 0.5f - 0.6f * u, Fade(a_rightCol, bodyA * al), a_right);
 		y += h + 0.5f * u;
 	};
@@ -1098,11 +1147,11 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			TText(dl, Inter(), 0.7f * u, { px0 + 1.2f * u, py1 - 1.5f * u }, Fade(kTTxt, bodyA), fmt::format("Tier {}", tier <= 0 ? std::string("I") : tier == 1 ? std::string("I") : tier == 2 ? std::string("II") : std::string("III")));
 		}
 		const float lx0 = cls >= 0 ? px0 + pw + 2.0f * u : L0, lx1 = R0;
-		line(30, lx0, lx1, 0, cls < 0 ? std::string("Choose your class") : "Class: " + std::string(Classes::Name(cls)), cls < 0 ? std::string("Summoner, Destruction, Alchemist or Spellsword - free, your first path") : std::string("Change class - your gear and spells stay with you"),
+		line(30, lx0, lx1, 0, cls < 0 ? std::string("Choose your class") : "Class: " + std::string(Classes::Name(cls)), cls < 0 ? std::string("Necromancer, Battle-mage, Alchemist or Spellsword - free, your first path") : std::string("Change class - your gear and spells stay with you"),
 			cls >= 0 ? Num(Classes::SwitchCost()) : std::string("Choose"), cls >= 0 && s.points >= Classes::SwitchCost() ? kTGold : cls < 0 ? kTAcc : IM_COL32(200, 90, 70, 255));
 		for (const auto& l : s.kitLines) {
 			const bool all = l.tier < 0;
-			const std::string right = !l.carried ? std::string(all ? "Claim all" : "Claim") : l.cost > 0 ? (l.cost > 0 ? Num(l.cost) : std::string()) : std::string();
+			const std::string right = !l.carried ? std::string(all ? (l.name == "Collect Starting Kit" ? "Collect" : "Claim all") : "Claim") : l.cost > 0 ? (l.cost > 0 ? Num(l.cost) : std::string()) : std::string();
 			line(l.id, lx0, lx1, all ? 0 : rgb(l.color), l.name, l.info, right, !l.carried ? kTAcc : l.can ? kTGold : IM_COL32(200, 90, 70, 255), all ? -1 : std::clamp(l.tier, 0, 3), false, KitIcon(l.name));
 		}
 		if (cls >= 0) {   // the dragon glider (its bonds)
@@ -1126,8 +1175,10 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 				}
 				bx += 3.0f * u;
 			}
-			if (any) TText(dl, Inter(), 0.62f * u, { bx + 0.4f * u, y + 0.8f * u }, Fade(kTTxt, bodyA), "Your brews");
-			y += 3.2f * u;
+			// (Noah, Dec 14: "when a perk is owned it says Your brews at the bottom of the box but it's cut off") its words beside the
+			// icons, centred on them, the row tall enough for both
+			if (any) TText(dl, Inter(), 0.72f * u, { bx + 0.4f * u, y + 0.75f * u }, Fade(kTRead, bodyA), "Your brews", 0.0f, IM_COL32(0, 0, 0, 190), 0.05f * u);
+			y += 3.6f * u;
 		}
 	} else if (open == 211) {   // the Armory: each with its colour, its tier as pips, the cost; locked ones faint
 		for (const auto& l : s.armoryLines) {
@@ -1144,7 +1195,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		const bool rowOn = s.altarFocus == 3;
 		if (rowOn) focusY0 = y, focusY1 = y + 12 * u;
 		const int cols = 5;
-		const float gap = 0.8f * u, cw = (R0 - L0 - gap * (cols - 1)) / cols, ch = 9.6f * u;
+		const float gap = 0.8f * u, cw = (R0 - L0 - gap * (cols - 1)) / cols, ch = 10.8f * u;
 		const int sel = menu.empty() ? -1 : menu[std::clamp(s.perkSel, 0, static_cast<int>(menu.size()) - 1)];
 		for (int j = 0; j < static_cast<int>(menu.size()); ++j) {
 			const int q = menu[j];
@@ -1163,10 +1214,10 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 				std::istringstream in{ std::string(gen::kPerkDesc[q]) };
 				std::string wd;
 				while (in >> wd) {
-					if (!rows.back().empty() && Measure(Inter(), 0.58f * u, rows.back() + " " + wd).x > cw - 1.0f * u) { if (rows.size() >= 2) { rows.back() += "..."; break; } rows.emplace_back(); }
+					if (!rows.back().empty() && Measure(Inter(), 0.66f * u, rows.back() + " " + wd).x > cw - 1.0f * u) { if (rows.size() >= 3) { rows.back() += "..."; break; } rows.emplace_back(); }
 					rows.back() += (rows.back().empty() ? "" : " ") + wd;
 				}
-				for (std::size_t r = 0; r < rows.size(); ++r) TTextC(dl, Inter(), 0.58f * u, ic.x, y0 + 6.0f * u + r * 0.8f * u, Fade(kTTxt, bodyA), rows[r]);
+				for (std::size_t r = 0; r < rows.size(); ++r) TTextC(dl, Inter(), 0.66f * u, ic.x, y0 + 5.9f * u + r * 0.92f * u, Fade(kTRead, bodyA), rows[r], 0.0f, IM_COL32(0, 0, 0, 190), 0.05f * u);
 			}
 			TTextC(dl, HFB(), 0.8f * u, ic.x, y0 + ch - 1.3f * u, Fade(have ? kTAcc : s.points >= gen::kPerks[q].cost ? kTGold : IM_COL32(200, 90, 70, 255), bodyA), have ? (on ? "Drunk - refund +" + Num(gen::kPerks[q].cost / 2) : std::string("Drunk")) : Num(gen::kPerks[q].cost));
 		}
@@ -1242,10 +1293,10 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			std::istringstream in{ s.trialDesc[q] };
 			std::string wd;
 			while (in >> wd) {
-				if (!rows.back().empty() && Measure(Inter(), 0.56f * u, rows.back() + " " + wd).x > sw) { if (rows.size() >= 3) { rows.back() += "..."; break; } rows.emplace_back(); }
+				if (!rows.back().empty() && Measure(Inter(), 0.64f * u, rows.back() + " " + wd).x > sw) { if (rows.size() >= 4) { rows.back() += "..."; break; } rows.emplace_back(); }
 				rows.back() += (rows.back().empty() ? "" : " ") + wd;
 			}
-			for (std::size_t r = 0; r < rows.size(); ++r) TTextC(dl, Inter(), 0.56f * u, cx, y + 6.2f * u + r * 0.8f * u, Fade(kTTxt, bodyA * al * 0.9f), rows[r]);
+			for (std::size_t r = 0; r < rows.size(); ++r) TTextC(dl, Inter(), 0.64f * u, cx, y + 6.2f * u + r * 0.9f * u, Fade(kTRead, bodyA * std::max(al, 0.7f)), rows[r], 0.0f, IM_COL32(0, 0, 0, 190), 0.05f * u);
 		}
 		y += 10.0f * u;
 		const bool bossUp = s.trialActive == 6;

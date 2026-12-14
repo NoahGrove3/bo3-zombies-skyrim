@@ -51,6 +51,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_menuBg = nullptr;   // the main menu's backdrop (tools/cover.py, MENU=1)
 		ID3D11ShaderResourceView* g_menuFog = nullptr;  // a tileable fog layer that drifts over it
 		ID3D11ShaderResourceView* g_mapIcons = nullptr;  // the world map's marker icons, an 8x8 atlas (tools/mapicons.py)
+		ID3D11ShaderResourceView* g_itemEmblems = nullptr;    // (Noah, Dec 14: each altar row its own emblem - tools/altaremblems.py, 8 x 3)
 		ID3D11ShaderResourceView* g_paintedIcons = nullptr;   // (Noah, Dec 6 pick: painted kit, Armory and Dragon Glider icons - tools/paintedicons.py, 8 x 1)
 		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
 		ID3D11ShaderResourceView* g_tallyTex = nullptr;   // (Noah, Nov 28: the tallies as carved runes) 4 groove strokes (tools/tallytex.py)
@@ -761,14 +762,15 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// (Noah, 2026-11-21: "update the wording of the class descriptions and have the text centered and match the UI theme text font
 			// design" - the drafts approved) a motto, then what it fights with, how it grows, what it starts with
 			static const Card kCards[4] = {
-				{ "SUMMONER", "Conjurer of the College of Winterhold", IM_COL32(170, 120, 255, 255), "Never fight alone.",
-				  "Summoned beasts, the risen dead, Daedra and Dwemer machines, with the Void Staff in hand",
-				  "Each freed city opens a new family of summons; every one can be raised to Legendary",
-				  "Void Staff \xC2\xB7 Conjure Wolf \xC2\xB7 Conjure Skeleton \xC2\xB7 Summoner Set" },
-				{ "DESTRUCTION", "Battle-mage of the College of Winterhold", IM_COL32(255, 120, 60, 255), "Unmake the dead with the elements.",
-				  "Fire, frost, shock, sun and arcane spells cast from range, and the Carian Wand",
-				  "Freed cities open new elements; every spell and the wand climb to Legendary",
-				  "Firebolt \xC2\xB7 Ice Spike \xC2\xB7 Carian Wand \xC2\xB7 Destruction Set" },
+				// (Noah, Dec 14: "the class cards need to be updated ... the necromancer class still says summoner")
+				{ "NECROMANCER", "Conjurer of the College of Winterhold", IM_COL32(170, 120, 255, 255), "Never fight alone.",
+				  "The Necromancer's Scythe - it marks the living dead and tears out their souls - and the dead you raise to fight for you",
+				  "Each freed city opens new summons; the scythe and every summon climb to Legendary",
+				  "Necromancer's Scythe \xC2\xB7 Conjure Wolf \xC2\xB7 Conjure Skeleton \xC2\xB7 Necromancer Set" },
+				{ "BATTLE-MAGE", "Battle-mage of the College of Winterhold", IM_COL32(255, 120, 60, 255), "Unmake the dead with the elements.",
+				  "Six spells of fire, frost, lightning, arcane, sunlight and void, and the Carian Wand",
+				  "Freed cities open a new spell each; every spell and the wand climb to Legendary",
+				  "Fireball \xC2\xB7 Carian Wand \xC2\xB7 Battle-mage Set" },
 				{ "ALCHEMIST", "A wanderer of the Drifter's road", IM_COL32(150, 230, 90, 255), "Every brew is a weapon.",
 				  "An acid sickle, six ingredient spells, and the Catalyst Wand",
 				  "Freed cities open a new spell each; the sickle and the spells climb to Legendary",
@@ -2871,12 +2873,12 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 
 			// Boss bar: name over a long ornate bar at the top.
-			if (Hud::kTally && !s.bossName.empty() && !s.perkMenu) {   // (Ember Tally: under the compass)
+			if (false && Hud::kTally && !s.bossName.empty() && !s.perkMenu) {   // (Noah, Dec 14: "remove the boss heath bar on the top of the screen only keep it above the enemies head")
 				static float tallyGhost = 1;
 				tallyGhost = s.bossHp > tallyGhost ? s.bossHp : std::max(s.bossHp, tallyGhost - dt * 0.25f);
 				TallyBoss(dl, s, size, tallyGhost);
 			}
-			if (!Hud::kEdgeHud && !s.bossName.empty()) {
+			if (false && !Hud::kEdgeHud && !s.bossName.empty()) {
 				const float w = size.x * 0.42f, h = 14 * k, x = size.x * 0.5f - w / 2, y = 74 * k;  // (where the compass was: it steps aside for the fight)
 				TxtC(dl, g_title, 26 * k, size.x * 0.5f, y - 36 * k, s.bossEnraged ? IM_COL32(255, 120, 60, 255) : kParch, s.bossName, s.bossEnraged ? 3 * k : 0, IM_COL32(255, 60, 20, 255));
 				static float bossGhost = 1;
@@ -3447,7 +3449,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					const ImU32 cc = cls < 0 ? IM_COL32(255, 210, 120, 255) : kParch;
 					Txt(dl, g_title, 21 * k, { L + 36 * k, y + 3 * k }, cc, cls < 0 ? std::string("CHOOSE YOUR CLASS") : "CLASS: " + Upper(std::string(Classes::Name(cls))));
 					Txt(dl, g_body, 17 * k, { L + 36 * k, y + 32 * k }, IM_COL32(196, 182, 160, 235),
-						cls < 0 ? std::string("Summoner, Destruction, Alchemist or Spellsword - free, your first path") : std::string("Change class - 10,000 Cursed Essence; your gear and spells stay with you"));
+						cls < 0 ? std::string("Necromancer, Battle-mage, Alchemist or Spellsword - free, your first path") : std::string("Change class - 10,000 Cursed Essence; your gear and spells stay with you"));
 					if (cls >= 0) price(y + 2 * k, Classes::SwitchCost(), s.points >= Classes::SwitchCost());
 					y += 64 * k;
 					Divider(dl, cx, y, w * 0.30f, k, 0.6f);
@@ -6321,6 +6323,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			DirectX::CreateWICTextureFromFile(g_device, g_context, L"Data\\Interface\\CurseOfAlduin\\tally.png", nullptr, &g_tallyTex);   // (Dec 10: mip-mapped, so its edges stay smooth drawn small)
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\altaricons.png", nullptr, &g_altarIcons);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\paintedicons.png", nullptr, &g_paintedIcons);
+			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\itememblems.png", nullptr, &g_itemEmblems);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\bloodmoon.png", nullptr, &g_moon);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\divider.png", nullptr, &g_divider);
 			g_init = true;
