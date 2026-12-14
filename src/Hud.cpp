@@ -7479,7 +7479,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					}
 				}
 				const bool hideRoll = s.orbAim || s.ownAim || s.lootOn || onNothing;
-				if (static int lastAim = -1; true) {  // (every frame: Skyrim keeps fading its own back in)
+				// (Dec 14: his playtest crashed in Scaleform under these sets - ~30 path lookups a frame, 3,000 a second: now every other frame for the
+				// prompt, every tenth for the rest; the count of GFx path lookups a tenth of what it was)
+				static unsigned hudSetFrame = 0;
+				++hudSetFrame;
+				if (static int lastAim = -1; hudSetFrame % 2 == 0) {  // (every other frame: Skyrim keeps fading its own back in)
 					if (auto hud = SafeHud(uiM); hud && hud->uiMovie) {
 						lastAim = hideRoll ? 1 : 0;
 						// its words come back when it is Skyrim's turn; its button glyph and the grey line under it never do
@@ -7500,7 +7504,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// (Noah: "remove the shout meter from Edge's UI on the bottom left") every frame (the HUD's own script shows its
 				// parts again): the shout meter's bar, its alternate bar and both warnings - the compass they share a holder
 				// with stays
-				if (auto hud = SafeHud(uiM); hud && hud->uiMovie) {
+				if (auto hud = hudSetFrame % 10 == 1 ? SafeHud(uiM) : nullptr; hud && hud->uiMovie) {
 					for (const char* v : { "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutMeterInstance", "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutMeterBarAlt",
 						     "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutWarningInstance", "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutWarningInstanceAlt",
 						     "_root.HUDMovieBaseInstance.ShoutMeter_mc", "_root.HUDMovieBaseInstance.ShoutMeterAlt_mc" }) {
@@ -7560,7 +7564,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// (2026-11-24, again: "the weird gold marks are back" - two small gold ticks hanging in the air: Skyrim's floating quest
 			// marker, Edge UI's look, over the quest's target - here Before the Storm's Jarl in Whiterun, shown once Riverwood's
 			// part was done) the floating markers hidden every frame; the compass still shows where a quest points
-			if (InGame()) {
+			if (static unsigned qm = 0; InGame() && qm++ % 10 == 0) {
 				if (auto hud = SafeHud(uiM); hud && hud->uiMovie) {
 					for (const char* v : { "_root.HUDMovieBaseInstance.FloatingQuestMarkerInstance", "_root.HUDMovieBaseInstance.FloatingQuestMarker_mc",
 						     "_root.HUDMovieBaseInstance.Health", "_root.HUDMovieBaseInstance.Magica", "_root.HUDMovieBaseInstance.Stamina", "_root.HUDMovieBaseInstance.EnemyHealth_mc" }) {

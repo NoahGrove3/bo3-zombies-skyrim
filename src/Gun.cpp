@@ -1760,7 +1760,10 @@ namespace coa
 			auto mix = [&](const RE::NiPoint3& a, const RE::NiPoint3& b, float k) { return nrm(a * (1.0f - k) + b * k); };
 			// the keys: (upper arm, forearm)
 			const RE::NiPoint3 uaRest = nrm(r * 0.35f - up * 0.9f + f * 0.1f), faRest = nrm(f * 0.6f - up * 0.6f);
-			const RE::NiPoint3 uaCock = nrm(r * 0.8f + up * 0.35f - f * 0.45f), faCock = nrm(up * 0.95f - f * 0.3f + r * 0.05f);
+			// (Dec 14, K1: in first person the cocked hand went up and behind the camera - the javelin seen hanging in the air with no hand)
+			// in first person it is drawn back only as far as the view still holds it: beside your head, the hand in sight at the right
+			const RE::NiPoint3 uaCock = a_first ? nrm(r * 0.75f - up * 0.35f + f * 0.3f) : nrm(r * 0.8f + up * 0.35f - f * 0.45f);
+			const RE::NiPoint3 faCock = a_first ? nrm(up * 0.7f + f * 0.6f + r * 0.1f) : nrm(up * 0.95f - f * 0.3f + r * 0.05f);
 			const RE::NiPoint3 uaRel = nrm(aim * 0.75f + up * 0.5f + r * 0.35f), faRel = nrm(aim + up * 0.2f);
 			const RE::NiPoint3 uaFol = nrm(f * 0.8f - up * 0.35f + r * 0.05f), faFol = nrm(f * 0.7f - up * 0.6f - r * 0.25f);
 			constexpr float tFollow = 0.62f;
@@ -1789,7 +1792,9 @@ namespace coa
 			// thrown, pointed down and on through the follow-through - so the point never trails behind the hand
 			if (auto* wn = a_root->GetObjectByName(L ? "SHIELD" : "WEAPON"); wn && hd) {
 				const auto& R = wn->world.rotate;
-				RE::NiPoint3 cur{ R.entry[0][1], R.entry[1][1], R.entry[2][1] };
+				// (Dec 14, K1, seen in game: charged, the javelin lay across the view, its point sideways) the remade javelin (Dec 11,
+				// tools/outlineweapon.py - across, through, up) points along its node's +Z, not +Y as the old Wyrmspine did
+				RE::NiPoint3 cur{ R.entry[0][2], R.entry[1][2], R.entry[2][2] };
 				RE::NiPoint3 want = t < kJavRelease ? nrm(aim + up * 0.12f) : nrm(f * 0.9f - up * 0.4f);
 				if (cur.Length() > 1e-3f) {
 					cur.Unitize();
@@ -1852,8 +1857,13 @@ namespace coa
 		// (Noah, Dec 14, D3: spells' hand effects sit at the wrist, not the palm - "make sure all of them are good", first and third person)
 		// each hand's magic node - where Skyrim hangs every spell's hand art and casts from - set on the middle of the palm: between the
 		// wrist and the knuckles (the four fingers' first joints), a little nearer the knuckles, every frame, in both views
+		bool g_magOn = false, g_magLog = false;
+		RE::NiPoint3 g_magOff{};
 		void PoseMagicNodes(RE::PlayerCharacter* a_player)
 		{
+			static auto logAt = std::chrono::steady_clock::now();
+			g_magLog = std::chrono::steady_clock::now() - logAt > std::chrono::seconds(3) && (a_player->GetEquippedObject(false) && a_player->GetEquippedObject(false)->Is(RE::FormType::Spell));
+			if (g_magLog) logAt = std::chrono::steady_clock::now();
 			for (const bool first : { false, true }) {
 				auto* root = a_player->Get3D(first);
 				if (!root) continue;
@@ -1869,7 +1879,26 @@ namespace coa
 					}
 					if (n < 2) continue;
 					knuck = knuck * (1.0f / n);
-					const RE::NiPoint3 want = hand->world.translate * 0.4f + knuck * 0.6f;
+					RE::NiPoint3 want = hand->world.translate * 0.4f + knuck * 0.6f;
+					// (Dec 14, K3: still at the back of the hand in game) a dev offset in the hand's own frame (magoff x y z, mirrored in x
+					// for the left hand), to set it in game: the place found goes into the code
+					if (g_magOn) {
+						const RE::NiPoint3 o{ L ? -g_magOff.x : g_magOff.x, g_magOff.y, g_magOff.z };
+						want = hand->world.translate + hand->world.rotate * o * hand->world.scale;
+					}
+					if (g_magLog && !L) {
+						const auto inv = hand->world.rotate.Transpose();
+						const float hs = hand->world.scale > 1e-4f ? hand->world.scale : 1.0f;
+						const RE::NiPoint3 k = inv * (knuck - hand->world.translate) * (1.0f / hs), m0 = inv * (mag->world.translate - hand->world.translate) * (1.0f / hs);
+						std::string kids;
+						RE::NiPoint3 artC{};
+						if (auto* mn = mag->AsNode()) for (auto& c : mn->GetChildren()) if (c) {
+							kids += fmt::format("{} ", c->name.c_str());
+							if (c->worldBound.radius > 0) artC = inv * (c->worldBound.center - hand->world.translate) * (1.0f / hs);
+						}
+						logger::info("magic node {}: knuckles at ({:.1f},{:.1f},{:.1f}) in the hand's frame, node at ({:.1f},{:.1f},{:.1f}), art centre ({:.1f},{:.1f},{:.1f}), children: {}",
+							first ? "1st" : "3rd", k.x, k.y, k.z, m0.x, m0.y, m0.z, artC.x, artC.y, artC.z, kids);
+					}
 					auto* par = mag->parent;
 					const float sc = par->world.scale > 1e-4f ? par->world.scale : 1.0f;
 					mag->local.translate = (par->world.rotate.Transpose() * (want - par->world.translate)) * (1.0f / sc);
@@ -3607,6 +3636,7 @@ namespace coa
 					p->GetPositionX(), p->GetPositionY(), p->GetPositionZ(), g_orb.fx.obj->parent ? g_orb.fx.obj->parent->name.c_str() : "none", g_orb.fx.obj->GetAppCulled(), g_orb.light ? "on" : "off");
 			} else logger::info("dev: orb not hung (want {})", g_orb.want);
 		}
+		void  DevMagOff(bool a_on, float a_x, float a_y, float a_z) { g_magOn = a_on, g_magOff = { a_x, a_y, a_z }; logger::info("dev: magic node offset {} ({:.1f},{:.1f},{:.1f}) in the hand's frame", a_on ? "on" : "off", a_x, a_y, a_z); }
 		void  StartThrow(bool a_left, std::function<void()> a_release) { StartThrowImpl(a_left, std::move(a_release)); }
 		void  JavelinDraw(bool a_left) { JavelinDrawImpl(a_left); }
 		void  JavelinLoose(std::function<void()> a_release) { JavelinLooseImpl(std::move(a_release)); }
@@ -4422,7 +4452,7 @@ namespace coa
 		}
 
 		bool g_kitPending = false;
-		constexpr float kKitVersion = 8.0f;   // (8: the Tablet of Mysteries' weapons)  // (raised whenever the kit gains something: test characters get the new things on load)
+		constexpr float kKitVersion = 9.0f;   // (9, Dec 14: the retired ladders taken out) (8: the Tablet of Mysteries' weapons)  // (raised whenever the kit gains something: test characters get the new things on load)
 		// (Noah: every spell from my mods that imbues a weapon or does direct damage, to choose the Echo Altar's from)
 		// every castable spell of a mod (not the base game's own) with a damaging effect on health, or one that imbues a
 		// weapon; each named for its element first ("Fire: ...") so the Magic menu lists them by element. The names are
@@ -4544,11 +4574,14 @@ namespace coa
 				p->AddObjectToContainer(bane, nullptr, 1, nullptr);  // Alduin's Bane
 			}
 			// (the story's overhaul: the Falmer staffs are cut, and the altars teach no shouts - Updraft comes with the dragon below)
-			for (int i = 0; i < 64; ++i) {  // every Echo Altar spell (all 17)
-				if (Arcana::Spell(i)) {
-					if (!Arcana::Known(i)) Arcana::Give(i, false);
-					++spells, ++byEl[std::string(Arcana::Name(i))];
-				}
+			// (Noah, Dec 14, K6: "update the entire test kit to the current mod state ... no old items") the old kit gave every rung of every
+			// ladder the altar ever had - the retired Destruction and Alchemist ladders too. Now: every spell of a ladder no class offers any more
+			// is forgotten, and each class's live spells come from its own kit below (Kit::DevTestKit: the top of each, at Tier III)
+			for (int i = 0; i < static_cast<int>(coffer::kSpells.size()); ++i) {
+				const auto& sd = coffer::kSpells[i];
+				if (!Arcana::Spell(i)) continue;
+				if (!Kit::LadderLive(static_cast<int>(sd.cls), sd.ladderLabel)) { if (Arcana::Known(i)) Arcana::Forget(i); continue; }
+				++spells, ++byEl[std::string(Arcana::Name(i))];
 			}
 			if (auto* bane = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESObjectWEAP>(gen::kFangWeap, gen::kPlugin)) {  // Alduin's Bane, in your hands
 				RE::ActorEquipManager::GetSingleton()->EquipObject(p, bane);
@@ -4580,7 +4613,7 @@ namespace coa
 			if (auto* av = p->AsActorValueOwner(); av && av->GetActorValue(RE::ActorValue::kCarryWeight) < 10000.0f) {
 				av->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kPermanent, RE::ActorValue::kCarryWeight, 10000.0f - av->GetActorValue(RE::ActorValue::kCarryWeight));
 			}
-			Hud::Banner(fmt::format("TEST KIT: the Echo Altar's {} spells, every class's spells, weapons, flasks and robes (Tier III), the four wonders, Dragon's Updraft and Tiny Terrors, the ten Dragon Priest weapons, the Tablet's weapons, Alduin's Bane, the glider, 150,000 Cursed Essence", spells), 8.0f);
+			Hud::Banner(fmt::format("TEST KIT: every class's {} spells, weapons and robes (Tier III), the four wonders, Dragon's Updraft and Tiny Terrors, the ten Dragon Priest weapons, the Tablet's weapons, Alduin's Bane, the glider, 150,000 Cursed Essence", spells), 8.0f);
 			std::string list;
 			for (auto& [el, c] : byEl) list += fmt::format("{} {}, ", el, c);
 			logger::info("testkit: {} altar spells ({}) - {} others taken away; essence {}", spells, list, removed, Points::Get());

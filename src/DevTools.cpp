@@ -1369,6 +1369,12 @@ namespace coa
 				float u = 0;
 				in >> u;
 				Classes::DevScytheSlide(u);
+			} else if (cmd == "magoff") {  // magoff <x> <y> <z> | magoff off: each hand's magic node at that place in the hand's own frame
+				std::string a;
+				in >> a;
+				float x = 0, y = 0, z = 0;
+				if (a != "off") { try { x = std::stof(a); } catch (...) {} in >> y >> z; }
+				Gun::DevMagOff(a != "off", x, y, z);
 			} else if (cmd == "nodes") {
 				Gun::DevNodes();
 			} else if (cmd == "acidlook") {  // acidlook <a|b|c>: the sickle's acid look (drips, bubbles, vapor) - the three to film for Noah's pick

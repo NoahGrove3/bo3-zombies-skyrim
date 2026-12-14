@@ -1371,7 +1371,7 @@ namespace coa::Classes
 		GiveFlask(6);
 		if (auto* sc = Soulcaller(); sc && p->GetItemCount(sc) <= 0) GiveItem(p, sc, 1, false);   // (the Summoner's: the Soulcaller's Staff)
 		for (int c = 0; c < 4; ++c) g_wStep[c] = kWonderTaken;   // (every class's wonder: the Dragon Slayer is given beside the kit)
-		logger::info("testkit: the four wonders - the Soulcaller's Staff, the Spectral Javelin, the Flask Lock Pistol, the Dragon Slayer");
+		logger::info("testkit: the four wonders - Bonelord's Greatblade, the Spectral Javelin, the Catalyst Wand, the Dragon Slayer");
 	}
 	void DevGiveWonder(int a_cls)
 	{

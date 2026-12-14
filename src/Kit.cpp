@@ -873,6 +873,12 @@ namespace coa::Kit
 	// at the last Ascend for the dev command
 	void DevGiveAll(int kTop);
 	void DevTestKit() { DevGiveAll(3); }
+	// a class's ladder still offered (a retired one - kGone, or a label no longer in its list - is not)
+	bool LadderLive(int a_cls, std::string_view a_label)
+	{
+		for (const auto& d : Defs(a_cls)) if (d.kind == Kind::Ladder && a_label == d.ref) return d.at != kGone;
+		return false;
+	}
 	void DevAll() { DevGiveAll(kMaxTier); }
 	void DevGiveAll(int kTop)
 	{

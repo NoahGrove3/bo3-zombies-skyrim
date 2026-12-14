@@ -430,7 +430,17 @@ void CarrierSweep(float a_delta)
 		}
 		return RE::BSContainer::ForEachResult::kContinue;
 	});
-	for (auto& h : gone) if (auto r = h.get()) { r->Disable(); r->SetDelete(true); ++n; }
+	// (Dec 14: his game crashed in Havok a second after "carriers: 1 spent spell carriers taken away" - a projectile disabled and deleted from
+	// outside while the physics still held it) a projectile carrier now ends its own flight - the game lets it go itself, its way
+	for (auto& h : gone) if (auto r = h.get()) {
+		if (auto* pr = r->As<RE::Projectile>()) {
+			auto& rd = pr->GetProjectileRuntimeData();
+			rd.explosion = nullptr;
+			rd.range = std::max(1.0f, rd.distanceMoved);
+			if (auto* r3 = pr->Get3D()) r3->SetAppCulled(true);
+		} else { r->Disable(); r->SetDelete(true); }
+		++n;
+	}
 	if (n > 0) if (static int said = 0; said++ < 20) logger::info("carriers: {} spent spell carriers taken away", n);
 }
 

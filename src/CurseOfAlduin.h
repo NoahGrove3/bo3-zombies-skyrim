@@ -1027,6 +1027,7 @@ namespace coa
 		void                  StartThrow(bool a_left, std::function<void()> a_release);  // the underhand throw on that arm; a_release at the top of the swing
 		bool                  Throwing();  // the Light Orb over your head, lit or put away
 		void                  DevFlaskCurl(float a_k, float a_along, float a_pad, float a_side);   // dev: flaskcurl <k> <along> <pad> <side> - the held flask's grip and seat
+		void                  DevMagOff(bool a_on, float a_x, float a_y, float a_z);   // dev: magoff <x> <y> <z> | off - the magic nodes in the hand's frame
 		void                  Lob(const std::string& a_model, const RE::NiPoint3& a_from, const RE::NiPoint3& a_vel, float a_scale, std::function<void(const RE::NiPoint3&)> a_land, float a_spin = 12.0f, float a_grav = 900.0f);  // (a_spin 0: it flies nose first - a meteor)  // a thrown thing flown on its arc; a_land where it comes down
 		void                  Hazard(const std::string& a_model, const RE::NiPoint3& a_at, float a_scale, float a_life, float a_yaw = 0.0f, std::vector<RE::ObjectRefHandle>* a_placed = nullptr);  // a model of light lingering a_life seconds where it's set (drawn as the flasks' ground fires are)
 		RE::ObjectRefHandle   PlaceAt(RE::TESBoundObject* a_obj, const RE::NiPoint3& a_at, float a_yaw);  // a placed object made at the point itself (its 3D drawn there, not made at the player and moved)
@@ -1595,6 +1596,7 @@ namespace coa
 		void  DevAll();                          // dev: every class's whole kit at its highest tier
 		void  DevBase();                         // dev: every class's whole kit owned, at Base
 		void  DevTestKit();                      // the test kit: every class's whole kit at Tier III
+		bool  LadderLive(int a_cls, std::string_view a_label);   // that class still offers that ladder
 		bool  Loaded();                           // this save carries the rework's record
 		void PriestDrop(int a_town);  // (Noah: "all players receive the weapon") a city's Dragon Priest slain: his weapon to you, and the card
 		void  DevGiveClass(int a_cls, int a_tier);  // (the Tester's Kit) one class's whole kit at a tier (0 Base, 1-3 Tier I-III, 4-13 its Ascends)
