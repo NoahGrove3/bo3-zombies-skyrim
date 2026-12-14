@@ -114,7 +114,7 @@ struct AlchMark { float until = 0; int tier = 0; bool spread = false; };
 std::unordered_map<RE::FormID, AlchMark> g_poisoned, g_weakened;
 std::unordered_map<RE::FormID, std::pair<float, float>> g_frostTime;   // (seconds in the mist, last seen)
 std::unordered_map<RE::FormID, float> g_slowedUntil;
-constexpr float kPoisonSecs = 4.0f, kWeakSecs = 3.0f, kWeakTaken = 1.35f;
+constexpr float kPoisonSecs = 4.0f, kWeakSecs = 5.0f, kWeakTaken = 1.35f;
 
 void Poison(RE::Actor* a_f, int a_t, float a_mult = 1.0f)
 {
@@ -336,7 +336,7 @@ void AlchStreams(float a_delta)
 		case kFrostSalts: { // freezing mist: 18% a second, half their speed; at Legendary 1.5 s in the mist freezes them solid 2 s
 			for (auto* f : foes) {
 				AlchHurt(f, 0.18f * AlchPow(t) * mult);
-				Slow(f, 1.0f);
+				Slow(f, 10.0f);
 				auto& ft = g_frostTime[f->GetFormID()];
 				ft.first = g_alchClock - ft.second > 0.4f ? 0.1f : ft.first + 0.1f, ft.second = g_alchClock;
 				if (t >= 3 && ft.first >= 1.5f) { Gun::Freeze(f, 2.0f); ft.first = -2.0f; }

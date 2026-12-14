@@ -875,8 +875,8 @@ int Emblem(const std::string& a_name)
 }
 bool EmblemIcon(ImDrawList* dl, int a_idx, ImVec2 c, float r, ImU32 col)
 {
-	if (!g_itemEmblems || a_idx < 0 || a_idx > 23) return false;
-	const ImVec2 uv0{ (a_idx % 8) / 8.0f, (a_idx / 8) / 3.0f }, uv1{ uv0.x + 0.125f, uv0.y + 1.0f / 3.0f };
+	if (!g_itemEmblems || a_idx < 0 || a_idx > 31) return false;   // (Dec 14, 02:29: the sheet painted in colour, 8 x 4 - its tab cells 20-25)
+	const ImVec2 uv0{ (a_idx % 8) / 8.0f, (a_idx / 8) / 4.0f }, uv1{ uv0.x + 0.125f, uv0.y + 0.25f };
 	const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(g_itemEmblems));
 	const float al = ((col >> IM_COL32_A_SHIFT) & 0xFF) / 255.0f, o = std::max(1.0f, r * 0.07f);
 	dl->AddImage(tex, { c.x - r + o, c.y - r + o }, { c.x + r + o, c.y + r + o }, uv0, uv1, IM_COL32(0, 0, 0, static_cast<int>(170 * al)));
@@ -897,6 +897,11 @@ int KitIcon(const std::string& a_name)
 }
 void TallyTabIcon(ImDrawList* dl, int a_sec, ImVec2 c, float r, ImU32 col)
 {
+	{   // (Noah, Dec 14, 02:29: "The tab icons should also have color") each tab its painted emblem in its own colours, dimmed when not chosen
+		const int em = a_sec == 210 ? 20 : a_sec == 211 ? 21 : a_sec == 212 ? 19 : a_sec == 213 ? 22 : a_sec == 214 ? 23 : a_sec == 217 ? 24 : 25;
+		const float al = ((col >> IM_COL32_A_SHIFT) & 0xFF) / 255.0f;
+		if (EmblemIcon(dl, em, c, r * 1.25f, IM_COL32(255, 255, 255, static_cast<int>(255 * al)))) return;
+	}
 	{   // (Noah, Nov 28: "the icons ... need to be enhanced and polished") the carved glyphs, where they are installed
 		const int idx = a_sec == 210 ? 0 : a_sec == 211 ? 1 : a_sec == 212 ? 2 : a_sec == 213 ? 3 : a_sec == 214 ? 4 : a_sec == 217 ? 5 : 6;
 		// (Noah, Dec 14: "The tabs icons also don't match the your kit and armory tabs have color and the rest don't") every tab its carved
@@ -1055,7 +1060,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			}
 			const ImVec2 ic{ x + 1.2f * u + 0.65f * u, A.y + tabH * 0.5f };
 			if (on) dl->AddCircleFilled(ic, 1.0f * u, IM_COL32(255, 122, 60, static_cast<int>(40 * fade)), 20);
-			TallyTabIcon(dl, t, ic, 0.62f * u, Fade(on ? kTAcc : kTTxt, fade));
+			TallyTabIcon(dl, t, ic, 0.62f * u, Fade(on ? kTAcc : kTTxt, fade * (on ? 1.0f : 0.7f)));
 			TText(dl, HF(), 0.78f * u, { x + 1.2f * u + 1.3f * u + 0.5f * u, A.y + tabH * 0.5f - 0.5f * u }, Fade(on ? kTInk : kTTxt, fade), nm, 0.2f);
 			x += tw + 0.2f * u;
 		}
@@ -1106,7 +1111,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			dl->AddCircle(c, 0.95f * u, Fade(a_dot, 0.45f * bodyA), 24, 0.06f * u);
 			// its own emblem, centred in the circle, in a light tint of its colour
 			const int em = a_icon == 100 ? 18 : Emblem(a_name);
-			if (em >= 0 && EmblemIcon(dl, em, c, 0.66f * u, Fade(IM_COL32(245, 238, 226, 255), bodyA * (a_lock ? 0.5f : 1.0f)))) {
+			if (em >= 0 && EmblemIcon(dl, em, c, 0.66f * u, Fade(IM_COL32(255, 255, 255, 255), bodyA * (a_lock ? 0.5f : 1.0f)))) {
 			} else if (PaintedFor(a_icon) >= 0 && PaintedIcon(dl, PaintedFor(a_icon), c, 0.92f * u, bodyA * (a_lock ? 0.5f : 1.0f))) {
 			} else if (a_icon < 0 || a_icon == 100 || !AltarIcon(dl, a_icon, c, 0.72f * u, Fade(a_dot, bodyA * (a_lock ? 0.5f : 1.0f)))) {
 				const float r = 0.45f * u;

@@ -219,6 +219,8 @@ namespace coa
 		// (Noah, Dec 5: "i want the night enemies to not drop any XP" - Experience is told 0 for every kind of ours, and in case a 0
 		// falls back to its race's XP) XP that comes in the moment one of ours dies, other than our own trial or city XP, is taken back
 		std::atomic<std::int64_t> g_ourDiedAt{ 0 }, g_shareAt{ 0 };
+		constexpr float kNightXpShare = 0.1f, kNightSkillShare = 0.15f;   // (Dec 14, I4: the night's XP and skill XP kept low - small calls, in the workshop)
+		thread_local bool g_ourSkillGrant = false;
 		void KillXpGuard(RE::PlayerCharacter* a_p)
 		{
 			auto* sk = a_p ? a_p->GetInfoRuntimeData().skills : nullptr;
@@ -229,8 +231,9 @@ namespace coa
 			const auto            lvl = a_p->GetLevel();
 			const std::int64_t    now = NowMs();
 			if (last >= 0.0f && lvl == lastLvl && xp > last + 0.01f && now - g_ourDiedAt.load() < 1500 && now - g_shareAt.load() > 3000) {
-				if (static int told = 0; told++ < 8) logger::info("xp: {:.1f} from one of the dead taken back", xp - last);
-				sk->data->xp = last;
+				// (Noah, Dec 14: "Bring back XP" - "Since there's a lot of zombies in the night, that needs to be low") a tenth of it kept
+				if (static int told = 0; told++ < 8) logger::info("xp: {:.1f} from one of the dead, a tenth kept", xp - last);
+				sk->data->xp = last + (xp - last) * kNightXpShare;
 				return;
 			}
 			last = xp, lastLvl = lvl;
@@ -244,9 +247,10 @@ namespace coa
 				// (Noah, Dec 5: "i want the night enemies to not drop any XP or skills experience" - his pick: both) no skill rises from
 				// fighting the dead: striking them, being struck, or anything used while a night is under way
 				if (!ours && Director::DevNightUp()) ours = true;
-				if (ours) {
-					if (static int told = 0; told++ < 6) logger::info("skills: {:.1f} toward skill {} held back (the dead give none)", a_points, static_cast<int>(a_av));
-					return;
+				// (Noah, Dec 14, E1/E2/I4: skill XP back for every weapon and spell, each its own skill, but low) a small share kept
+				if (ours && !g_ourSkillGrant) {
+					if (static int told = 0; told++ < 6) logger::info("skills: {:.1f} toward skill {} - {:.0f}% kept (a night of the dead)", a_points, static_cast<int>(a_av), kNightSkillShare * 100);
+					a_points *= kNightSkillShare;
 				}
 				func(a_this, a_av, a_points, a_arg3);
 			}
@@ -1970,6 +1974,14 @@ namespace coa
 		int  Toucher(RE::Actor* a_z, float a_secs) { return Touched(a_z, a_secs); }
 		void FreeCamTick() { FreeCamTickImpl(); }
 		void NoteLevelShare() { g_shareAt = NowMs(); }
+		void OurSkillXp(RE::ActorValue a_av, float a_points)
+		{
+			auto* pc = RE::PlayerCharacter::GetSingleton();
+			if (!pc || a_points <= 0.0f || !PlayerUseSkill::func.address()) return;
+			g_ourSkillGrant = true;
+			PlayerUseSkill::func(pc, a_av, a_points, nullptr);
+			g_ourSkillGrant = false;
+		}
 		bool OurKillXpWindow() { const auto n = NowMs(); return n - g_ourDiedAt.load() < 1500 && n - g_shareAt.load() > 3000; }
 		void InstallLoadGuard()
 		{

@@ -981,7 +981,7 @@ namespace coa
 		void                  ArcaneRayLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 12) the Carian Wand's Legendary ray
 		void                  ArcaneRayOff();
 		// (Dec 12) the debuffs on a foe, for the pips over its bar: fire, frost (slowed or frozen), shock, poison, weakened, drained, acid
-		enum DebuffKind : int { kDebuffFire, kDebuffFrost, kDebuffShock, kDebuffPoison, kDebuffWeak, kDebuffDrain, kDebuffAcid, kDebuffKinds };
+		enum DebuffKind : int { kDebuffFire, kDebuffFrost, kDebuffShock, kDebuffPoison, kDebuffWeak, kDebuffDrain, kDebuffAcid, kDebuffShadow, kDebuffKinds };
 		void                  MarkDebuff(RE::Actor* a_a, int a_kind, float a_secs);
 		std::uint32_t         DebuffsOf(RE::FormID a_id);
 		float                 DebuffLeft(RE::FormID a_id, int a_kind);   // how much of that debuff's time is left (1 just laid, 0 gone)
@@ -1429,7 +1429,7 @@ namespace coa
 			std::string questNote;        // quest news in the tracker
 			// the quest's objective marker: where on screen (0..1), in front of you or not, how far (units), what
 			// floating health bars over the wounded undead near you (screen x, y 0..1, health 0..1, a name for the great ones)
-			struct EnemyBar { float x, y, frac, scale; std::string name; std::uint32_t color; std::uint32_t id{ 0 }; int rank{ 0 }; int fury{ 0 }; std::uint32_t debuffs{ 0 }; float debuffLeft[7]{}; };  // rank 0 risen, 1 elite / great, 2 champion, 3 another foe; fury: the fire round it (0 none, 1 special, 2 elite, 3 champion)
+			struct EnemyBar { float x, y, frac, scale; std::string name; std::uint32_t color; std::uint32_t id{ 0 }; int rank{ 0 }; int fury{ 0 }; std::uint32_t debuffs{ 0 }; float debuffLeft[8]{}; };  // rank 0 risen, 1 elite / great, 2 champion, 3 another foe; fury: the fire round it (0 none, 1 special, 2 elite, 3 champion)
 			std::vector<EnemyBar> enemyBars;
 			// the ritual circle (Circle / Hold rites): its words over the altar, progress, reset flash
 			bool        ringOn{ false }, ringHold{ false };
@@ -1548,6 +1548,7 @@ namespace coa
 		void InstallMenuWatch();
 		void InstallLoadGuard();  // (a save holding an extra twice no longer crashes as it loads)
 		void NoteLevelShare();    // (Dec 5) XP given for a trial or a city freed - the kill guard lets it through
+		void OurSkillXp(RE::ActorValue a_av, float a_points);   // (Dec 14, E1/E2) skill XP for a kill by one of our weapons or spells (Skyrim's own use path)
 		bool OurKillXpWindow();   // (Dec 5) one of ours just died, no trial XP due: XP now is the kill's, and is taken back
 		void FreeCamTick();       // (the free camera: the mod's frame from the screen's frame, since Skyrim stops updating you)
 		// (Noah: "I wasn't getting Cursed Essence from every kill") who last laid a blow on one of the dead: 1 you, 2 your

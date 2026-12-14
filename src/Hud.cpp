@@ -51,7 +51,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_menuBg = nullptr;   // the main menu's backdrop (tools/cover.py, MENU=1)
 		ID3D11ShaderResourceView* g_menuFog = nullptr;  // a tileable fog layer that drifts over it
 		ID3D11ShaderResourceView* g_mapIcons = nullptr;  // the world map's marker icons, an 8x8 atlas (tools/mapicons.py)
-		ID3D11ShaderResourceView* g_itemEmblems = nullptr;    // (Noah, Dec 14: each altar row its own emblem - tools/altaremblems.py, 8 x 3)
+		ID3D11ShaderResourceView* g_itemEmblems = nullptr;    // (Noah, Dec 14: each altar row its own emblem - tools/altaremblems.py, 8 x 4, in colour, with the tabs)
 		ID3D11ShaderResourceView* g_paintedIcons = nullptr;   // (Noah, Dec 6 pick: painted kit, Armory and Dragon Glider icons - tools/paintedicons.py, 8 x 1)
 		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
 		ID3D11ShaderResourceView* g_tallyTex = nullptr;   // (Noah, Nov 28: the tallies as carved runes) 4 groove strokes (tools/tallytex.py)
@@ -3102,19 +3102,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					// centered and if there are multiple it stacks next to the other ones shown. Don't make them too large either") a small
 					// coin for each debuff on it, in its element's colour, side by side, centred over the bar (and over its name)
 					if (b.debuffs) {
-						static constexpr ImU32 kPip[7][2] = {   // (lit middle, deep rim) fire, frost, shock (lightning yellow - filmed: a violet one read as the weakened), poison, weakened, drained, acid
+						static constexpr ImU32 kPip[8][2] = {   // (lit middle, deep rim) fire, frost, shock (lightning yellow - filmed: a violet one read as the weakened), poison, weakened, drained, acid
 							{ IM_COL32(255, 168, 70, 255), IM_COL32(170, 52, 10, 255) },  { IM_COL32(200, 236, 255, 255), IM_COL32(60, 130, 200, 255) },
 							{ IM_COL32(255, 246, 170, 255), IM_COL32(190, 150, 20, 255) }, { IM_COL32(120, 210, 110, 255), IM_COL32(30, 100, 40, 255) },
 							{ IM_COL32(206, 140, 255, 255), IM_COL32(96, 30, 150, 255) }, { IM_COL32(255, 110, 120, 255), IM_COL32(130, 10, 24, 255) },
-							{ IM_COL32(220, 255, 90, 255), IM_COL32(100, 150, 10, 255) } };
+							{ IM_COL32(220, 255, 90, 255), IM_COL32(100, 150, 10, 255) }, { IM_COL32(168, 96, 255, 255), IM_COL32(40, 8, 70, 255) } };   // (+ Dec 14: Shadowflame)
 						int n = 0;
-						for (int d = 0; d < 7; ++d) if (b.debuffs & (1u << d)) ++n;
+						for (int d = 0; d < 8; ++d) if (b.debuffs & (1u << d)) ++n;
 						const float r = std::round(4.0f * k * sc), gap = std::round(3.0f * k * sc);
 						float nameH = 0;
 						if ((b.rank == 1 || b.rank == 2) && !b.name.empty()) nameH = std::max(10.0f * k, 12.0f * k * sc) * 1.2f + 3 * k;
 						const float cy = a.y - 2 * k - nameH - r - 3 * k;
 						float x = c.x - (n * 2 * r + (n - 1) * gap) * 0.5f + r;
-						for (int d = 0; d < 7; ++d) {
+						for (int d = 0; d < 8; ++d) {
 							if (!(b.debuffs & (1u << d))) continue;
 							dl->AddCircleFilled({ x, cy }, r + 1.2f * k, Fade(IM_COL32(6, 6, 8, 200), al), 16);   // (a dark edge, so it reads on any sky)
 							dl->AddCircleFilled({ x, cy }, r, Fade(kPip[d][1], al), 16);

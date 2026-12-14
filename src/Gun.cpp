@@ -2189,6 +2189,7 @@ namespace coa
 		// (Noah: the Alchemist's Shadowflame mace) a burn: a_perSecond of damage for a_seconds, the Gun's own damage-over-time
 		void  Burn(RE::Actor* a_target, float a_perSecond, float a_seconds, int a_fec)
 		{
+			if (a_fec == 0) a_seconds = 4.0f;   // (Noah, Dec 14, 02:29: "Make the fire debuff last 4 seconds" - every fire burn, its strength a second unchanged)
 			if (a_fec == 0) MarkDebuff(a_target, kDebuffFire, a_seconds); else if (a_fec == 3) MarkDebuff(a_target, kDebuffPoison, a_seconds);
 			if (a_target && !a_target->IsDead() && a_perSecond > 0 && a_seconds > 0) g_dots.push_back({ a_target->GetHandle(), a_perSecond, a_seconds, a_fec });
 		}

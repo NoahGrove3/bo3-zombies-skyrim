@@ -38,7 +38,7 @@ std::unordered_map<RE::FormID, int> g_reapStacks;   // (Reaping Arc) how many sw
 // one within 8 m as a shadow wisp that heals you; Legendary Soul-fed Blade - every soul ripped feeds the scythe; at 10 it ignites in shadow
 // for 8 s and every hit marks and rips at once. (Small calls, in the workshop: the mark 8 s and +25% taken; a rip a quarter of a zombie's
 // health and 3% of your health back.)
-constexpr float kMarkSecs = 8.0f, kMarkTaken = 1.25f, kRipR = 560.0f, kRipShare = 0.25f, kRipHeal = 0.03f, kFedSecs = 8.0f;   // (kRipR: 8 m)
+constexpr float kMarkSecs = 10.0f, kMarkTaken = 1.25f, kRipR = 560.0f, kRipShare = 0.25f, kRipHeal = 0.03f, kFedSecs = 8.0f;   // (kRipR: 8 m)
 constexpr int kFedSouls = 10;
 float g_necroClock = 0.0f;
 std::unordered_map<RE::FormID, float> g_deathMark;   // (Death Mark) each marked one: until when (g_necroClock)

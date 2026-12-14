@@ -85,7 +85,7 @@
 			CatLook(a_f, step++);
 		}
 		SetAlight(a_f, a_t);
-		Slow(a_f, 1.0f);
+		Slow(a_f, 10.0f);
 		Poison(a_f, a_t);
 		Weaken(a_f, a_t);
 		if (a_drained < 2) {   // (Vampire Dust's drain: 3% of your health a second from each, two at most)

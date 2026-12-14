@@ -633,8 +633,42 @@ namespace coa::Classes
 	// the Spellsword, and your summons' kills (or your own, a summon spell in hand) for the Summoner
 	void SlayerKill();
 	void GreatbladeKill(RE::Actor* a_dying);   // (below, with the Bonelord)
+	// (Noah, Dec 14, E1/E2: "Skyrim's own skills by type") the skill a kill by this weapon or spell of ours levels: two-handed ->
+	// Two-Handed, one-handed -> One-Handed, the javelin -> Archery, a wand or a spell -> its magic school
+	RE::ActorValue SkillOf(RE::TESForm* a_f)
+	{
+		if (!a_f) return RE::ActorValue::kNone;
+		if (auto* w = a_f->As<RE::TESObjectWEAP>()) {
+			if (std::string_view(w->GetName()).find("Javelin") != std::string_view::npos) return RE::ActorValue::kArchery;
+			switch (w->weaponData.animationType.get()) {
+			case RE::WEAPON_TYPE::kTwoHandSword: case RE::WEAPON_TYPE::kTwoHandAxe: return RE::ActorValue::kTwoHanded;
+			case RE::WEAPON_TYPE::kBow: case RE::WEAPON_TYPE::kCrossbow: return RE::ActorValue::kArchery;
+			case RE::WEAPON_TYPE::kStaff: {
+				if (auto* e = w->formEnchanting) for (auto* ef : e->effects) if (ef && ef->baseEffect) return ef->baseEffect->data.associatedSkill;
+				return RE::ActorValue::kDestruction;
+			}
+			default: return RE::ActorValue::kOneHanded;
+			}
+		}
+		if (auto* s = a_f->As<RE::MagicItem>()) for (auto* ef : s->effects) if (ef && ef->baseEffect && ef->baseEffect->data.associatedSkill != RE::ActorValue::kNone) return ef->baseEffect->data.associatedSkill;
+		return RE::ActorValue::kNone;
+	}
+	// a two-handed weapon of ours levels Two-Handed, whatever record it was made from (the scythe levelled One-Handed - E2)
+	void FitSkill(RE::TESObjectWEAP* a_w)
+	{
+		if (!a_w) return;
+		const auto t = a_w->weaponData.animationType.get();
+		if (t == RE::WEAPON_TYPE::kTwoHandSword || t == RE::WEAPON_TYPE::kTwoHandAxe) a_w->weaponData.skill = RE::ActorValue::kTwoHanded;
+		else if (t == RE::WEAPON_TYPE::kOneHandSword || t == RE::WEAPON_TYPE::kOneHandAxe || t == RE::WEAPON_TYPE::kOneHandMace || t == RE::WEAPON_TYPE::kOneHandDagger) a_w->weaponData.skill = RE::ActorValue::kOneHanded;
+	}
 	void OnKill(bool a_bySummon, RE::Actor* a_dying, RE::Actor* a_killer)
 	{
+		if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && a_dying && !a_bySummon && (a_killer == pc || !a_killer)) {   // (Dec 14, E1/E2/I4: a little skill XP a kill)
+			RE::TESForm* by = nullptr;
+			if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) by = RE::TESForm::LookupByID(it->second);
+			if (!by) by = pc->GetEquippedObject(false);
+			if (const auto av = SkillOf(by); av != RE::ActorValue::kNone) Events::OurSkillXp(av, 1.5f);
+		}
 		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) GreatbladeKill(a_dying);   // (Dec 13 on film: our own blows' kills come with no killer - "died to nobody - paid as your kill" - and never counted)
 		Picks::FireAsh(a_dying);   // (his fire death: to ash)
 		if (a_dying && !a_bySummon) {
@@ -3489,6 +3523,7 @@ namespace coa::Classes
 		a_w->SetModel(a_s->GetModel());
 		a_w->firstPersonModelObject = a_s->firstPersonModelObject;
 		a_w->weaponData.animationType = a_s->weaponData.animationType;
+		FitSkill(a_w);
 		a_w->weaponData.reach = a_s->weaponData.reach;
 		a_w->weaponData.speed = a_s->weaponData.speed;
 		a_w->SetEquipSlot(a_s->GetEquipSlot());
@@ -3544,6 +3579,7 @@ namespace coa::Classes
 		}
 		a_w->weaponData.animationType = RE::WEAPON_TYPE::kTwoHandAxe;
 		a_w->weaponData.reach = 1.4f, a_w->weaponData.speed = 0.8f;
+		FitSkill(a_w);
 		if (auto* both = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F45)) a_w->SetEquipSlot(both);
 		std::vector<RE::BGSKeyword*> drop;
 		for (std::uint32_t i = 0; i < a_w->numKeywords; ++i) {
@@ -3574,6 +3610,7 @@ namespace coa::Classes
 		else {
 			changed |= a_w->weaponData.animationType != a_type;
 			a_w->weaponData.animationType = a_type;
+			FitSkill(a_w);
 			if (a_twoHands) { if (auto* both = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F45)) a_w->SetEquipSlot(both); }
 		}
 		a_w->SetModel(a_model);
@@ -3801,7 +3838,7 @@ namespace coa::Classes
 		// (Nocturnal's, from the game's files), set burning a moment where it's wanted
 		struct Shadowflame { RE::ActorHandle who; float left = 0, tick = 0; bool acid = false; };
 		std::vector<Shadowflame> g_shadow;
-		constexpr float kShadowSeconds = 2.0f;   // (Noah, Dec 7: "the Shadowflame debuff which damages them for 2s and does 2x damage than the normal fire debuff"; was 5 s)
+		constexpr float kShadowSeconds = 4.0f;   // (Noah, Dec 14, 02:29: "make Shadow Flame also last 4 seconds")   // (Noah, Dec 7: "the Shadowflame debuff which damages them for 2s and does 2x damage than the normal fire debuff"; was 5 s)
 		bool g_shadowChain = false;               // the Shadowflame Whip's Tier III: the burning dead explode (set by TickSwords)
 		int  g_shadowTier = 1;
 		// (Noah: "it should set enemies on fire with purple flames") the burning one wrapped in violet fire for as long as it burns
@@ -3823,9 +3860,10 @@ namespace coa::Classes
 		{
 			if (!a_f || a_f->IsDead()) return;
 			const float perSec = Director::RoundHealth() * gen::kRounds.hpScale * 0.06f * 2.0f * UpgradeMult(a_t) * (0.7f + 0.3f * Arcana::Power());
-			for (auto& s : g_shadow) if (!s.acid && s.who.get().get() == a_f) {   // (caught again: renewed to its full 2 s, never doubled)
+			for (auto& s : g_shadow) if (!s.acid && s.who.get().get() == a_f) {   // (caught again: renewed to its full 4 s, never doubled)
 				if (s.left < kShadowSeconds - 0.25f) Gun::Burn(a_f, perSec, kShadowSeconds - s.left, -1);
 				s.left = kShadowSeconds;
+				Gun::MarkDebuff(a_f, Gun::kDebuffShadow, kShadowSeconds);
 				ShadowCloak(a_f);
 				return;
 			}
@@ -3835,6 +3873,7 @@ namespace coa::Classes
 			// mod set the body alight in Skyrim's orange) no fire death: the violet fire burns the body down (CorpseBurn)
 			Gun::Burn(a_f, perSec, kShadowSeconds, -1);
 			g_shadow.push_back({ a_f->GetHandle(), kShadowSeconds, 0.0f });
+			Gun::MarkDebuff(a_f, Gun::kDebuffShadow, kShadowSeconds);
 			ShadowCloak(a_f);
 		}
 		// (Noah, Dec 7: the Herbalist's Sickle's acid - his pick "Fast burn": a strong 2 s burn, each hit renews it, never stacked) the
@@ -4366,7 +4405,7 @@ namespace coa::Classes
 			// moves, as they unlock: Light at Tier I, Heavy at Tier II, Special at Tier III (his pick)
 			// (Dec 13: the Necromancer's scythe, his picture's model - its moves are the next build; until then the card says so)
 			{ "Necromancer's Scythe", "The Necromancer's scythe of bone and shadow, swung in two hands. Its moves wake as it is upgraded.",
-				{ "Tier I - Death Mark: your light blows mark the dead for 8 s; the marked take 25% more.", "Tier II - Soul Rip: your heavy tears the soul from every marked one within 8 m - a quarter of a zombie's health - and each heals you 3%.",
+				{ "Tier I - Death Mark: your light blows mark the dead for 10 s; the marked take 25% more.", "Tier II - Soul Rip: your heavy tears the soul from every marked one within 8 m - a quarter of a zombie's health - and each heals you 3%.",
 				  "Legendary - Soul-fed Blade: ten souls ripped ignite the scythe in shadow for 8 s; every hit marks and rips at once." } },
 			{ "Carian Wand", "The Battle-mage's Elder Wand. Tap attack: a mote of magicka that seeks the nearest of the dead (one tap every 0.75 s).",
 				{ "Tier I - Seeker Motes: each tap looses two motes of magicka that loop out and seek two of the dead (one tap every 0.75 s).", "Tier II - Forking Beam: hold attack for a beam from the tip that forks to two more of the dead near the one it holds; it drains magicka.",

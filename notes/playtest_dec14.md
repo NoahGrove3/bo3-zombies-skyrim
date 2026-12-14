@@ -72,8 +72,8 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [ ] D5. Spellsword needs the most work - later (its own round).
 
 ## E. Progression
-- [ ] E1. Bring back XP and skill XP for every weapon and spell of ours.
-- [ ] E2. Each one levels the right skill (the Necromancer's scythe levelled One-Handed - it's two-handed).
+- [~] E1. Bring back XP and skill XP for every weapon and spell of ours.
+- [~] E2. Each one levels the right skill (the Necromancer's scythe levelled One-Handed - it's two-handed).
 
 ## F. Bugs
 - [~] F1. After dying and respawning the wrists went invisible again. Also: first autosave 10 s after choosing a class.
@@ -93,6 +93,18 @@ Rules for this round: he playtests from now on (don't open his game); I build an
   difficulty by 10% each tier and plus 10% for the harder." (He played on Master and it was too hard.) his pick: **Adept** feels like BO3 (Expert +10%,
   Master +20%, Legendary +30%; Apprentice -10%, Novice -20%).
 - B9 tier icons: **Both** - a coloured ring per tier (Base grey, Tier I green, Tier II blue, Legendary gold) and pips (none, 1, 2, 3).
+
+## I. His notes, Dec 14 02:29
+- [~] I1. Emblems "a lot higher quality with color instead of black and white"; "some of the shapes don't attach properly" (from emb.png).
+- [~] I2. Tab icons in colour too.
+- [~] I3. Debuffs: fire 4 s, Shadowflame 4 s, Weakened 5 s, Death Mark 10 s, frost slow 10 s.
+- [~] I4. XP and skill XP: "Since there's a lot of zombies in the night, that needs to be low."
+  Built (batch 2): the emblems repainted in colour (tools/altaremblems.py: each part its own gradient, a bevel and a dark outline, drawn at
+  1024 px, every piece joined - the sickle's blade off its grip, the scythe's off its shaft, the wind's curls one stroke); the tabs use six
+  new painted cells (shield, crossed swords, voice, hourglass, word, spiral), dimmed when not chosen; fire burns 4 s (every fire burn),
+  Shadowflame 4 s with its own violet coin over the bar, Weakened 5 s, Death Mark 10 s, every frost slow 10 s (Ice Lance, Frost Salts, the
+  Catalyst beam); XP from the dead a tenth kept, Skyrim's own skill use in a night 15% kept, and each kill of ours gives a little skill XP
+  to its skill by type (two-handed weapons now level Two-Handed, the javelin Archery, wands and spells their school).
 
 ## G. Asked for now
 - [x] G1. A list of every debuff: what it does and how long it lasts (sent Dec 14).

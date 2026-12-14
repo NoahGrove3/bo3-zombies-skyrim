@@ -86,7 +86,7 @@ void IceLance(int a_t, float a_mult, float a_reach)
 		if (auto it = g_frozen.find(a->GetFormID()); it != g_frozen.end() && it->second.first > g_flaskClock) { Shatter(a, 0, 0); return; }
 		const bool slowed = g_slowedUntil.count(a->GetFormID()) && g_slowedUntil[a->GetFormID()] > g_alchClock;
 		DestHurt(a, 0.35f * AlchPow(a_t) * a_mult);
-		Slow(a, 2.0f);
+		Slow(a, 10.0f);
 		if (a_t >= 3 && slowed && !a->IsDead()) { Gun::Freeze(a, 2.0f); g_frozen[a->GetFormID()] = { g_flaskClock + 2.0f, 0 }; }
 	};
 	Gun::Slash(sl);

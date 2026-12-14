@@ -795,7 +795,7 @@ SWORD_DESC = {   # (Noah, 2026-11-12: "update all the weapons descriptions so th
     'slayer': "The Spellsword's wonder, a two-handed dragonbone sword. Light: a golden fireball, double damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m. Swings 50% faster.",
 }
 TIER_TEXT = {   # (the look's enchantment on the item card: what this tier adds)
-    'radiant': ("Death Mark: light blows mark the dead for 8 s (they take 25% more).", "Soul Rip: a heavy tears the soul from every marked one within 8 m; each heals you.", "Soul-fed Blade: ten souls ripped ignite the scythe for 8 s - every hit marks and rips."),   # (Dec 13: the Necromancer's scythe)
+    'radiant': ("Death Mark: light blows mark the dead for 10 s (they take 25% more).", "Soul Rip: a heavy tears the soul from every marked one within 8 m; each heals you.", "Soul-fed Blade: ten souls ripped ignite the scythe for 8 s - every hit marks and rips."),   # (Dec 13: the Necromancer's scythe)
     'carian': ("The pebble ricochets from the one it strikes to two more nearby.", "A storm of pebbles: four a second while held, each bouncing once.", "Hold for the Arcane Ray: a thin, steady ray of blue light that burns through every one of the dead along it."),
     'alch': ("Hooking Slash: each light blow that lands coats the dead in acid (5 s burn).", "Acid Ball: a light swing throws a glob of acid that bursts 5 m round (every 2 s).", "Acid Shockwave: a heavy blow sends a ring of acid 5 m round you (every 5 s)."),
     'ss': ("Light attacks fire bolts of that element.", "Heavy attacks raise a tornado that casts your spell on all it hits.", "Heavy attacks raise a great tornado."),
