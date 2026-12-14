@@ -6,8 +6,7 @@ even moon of shadow (not the sickle's hooked acid cut), built from Skyrim's own 
   textures\\effects\\fxglowspotlinear.dds      sampled across its middle: one thin line of pale violet light, the cutting edge
   textures\\effects\\fxglowysparksmoving.dds   its sheet of fine glints: violet motes shed off the trailing side
 
-  shadow_cleave.nif        the cleave (+Y its flight, X across, the moon lying in the swing's plane; standing thickness so it reads
-                           from behind)
+  shadow_cleave.nif        the cleave (+Y its flight; the moon standing across it, X across and Z up, so it faces you as it flies)
   shadow_cleave_trail.nif  one length of an unbroken streak of shadow along its path (laid down as it flies, faded over 0.35 s)
 
     python3 tools/shadowcleave.py"""
@@ -42,7 +41,9 @@ def moon(L, name, tex, col, scale, *, w_out, w_in, uv, alpha_in=1.0, uscroll=Non
                 x, y, z = cx + nx * off, cy + ny * off, 0.0
                 al = (1 - t) + t * alpha_in
             u, v = uv(s, t)
-            L.append(f'v {x:.3f} {y:.3f} {z:.3f} {u:.4f} {v:.4f} 1 1 1 {al:.3f}')
+            # (Dec 13 on film: lying in the swing's plane it was seen edge-on from behind - a thin line) the moon stands across its
+            # flight, facing you as it flies away: its curve in X (across) and Z (up), its thickness along the flight (+Y)
+            L.append(f'v {x:.3f} {z:.3f} {y:.3f} {u:.4f} {v:.4f} 1 1 1 {al:.3f}')
     for i in range(segs):
         for j in range(rows):
             a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
@@ -73,7 +74,7 @@ def trail():
         for j in range(rows + 1):
             t = j / rows
             tri = 1.0 - abs(2 * t - 1)
-            L.append(f'v {cx:.3f} {cy + TH - 2 * TH * t:.3f} 0 {t * 0.5:.4f} {0.15 + sa * 0.7:.4f} 1 1 1 {tri * taper * 0.55:.3f}')
+            L.append(f'v {cx:.3f} {TH - 2 * TH * t:.3f} {cy:.3f} {t * 0.5:.4f} {0.15 + sa * 0.7:.4f} 1 1 1 {tri * taper * 0.55:.3f}')
     for i in range(segs):
         for j in range(rows):
             a0 = i * (rows + 1) + j; b0 = a0 + rows + 1
