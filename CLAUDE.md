@@ -675,6 +675,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   flies (`keepRoll` - every slash had been re-turned to the blade's sweep in flight), its trail lengths of dark violet mist in its shape;
   one Bonelord at a time ("THE BONELORD STILL STANDS"); its body's effects and its fireballs laid on our violet ramp (pal_purple) - the
   fireballs' bursts still showed orange on film.
+- **The Bonelord's fire (Dec 13, ~21:55):** his pick "Our violet shadow fire and it should apply to all the flame effects, the ones on
+  the body and the spiral when it charges an attack". Built (c9f60be): its fireballs put out on leaving the hand (no burst) and our Shadow
+  Fireball (shadowfireball.nif, burst_shadowfire.nif, 3 m, a third of a zombie + Shadowburn) flown in their place; its body and spiral on
+  pal_purple ten times a second. On film (22:15): an orange flare still at its rise and the ramp swap not seen taking on its fire - next:
+  log its fire shapes' shader flags and textures and find what colours them (not yet seen throwing a fireball on film).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
