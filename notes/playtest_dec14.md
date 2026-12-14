@@ -47,7 +47,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 ## C. Weapons and moves
 - [~] C1. Sickle sheath/draw: sheathing teleports it back into the hand in third person; the sheath animation has the hand grab the
       blade and put it at the side. Wanted: mace attack animations, one-handed sword sheath/draw animations (if possible).
-- [ ] C2. Third person, sprinting with a weapon in the right hand: the left arm plays the unarmed run (looks fine with the weapon in
+- [~] C2. Third person, sprinting with a weapon in the right hand: the left arm plays the unarmed run (looks fine with the weapon in
       the left hand).
 - [~] C3. Carian Wand: remove its idle hum while held.
       Built (3cd4c9c): the Carian Wand's cast effect made silent (hum, cast loop, carrier) - please confirm the hum is gone.
@@ -67,7 +67,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 ## D. Spells
 - [~] D1. Every class spell gets a 3D model that fits what it does (as Ancestor's Wrath is an animated 3D fireball).
 - [~] D2. Battle-mage spell inventory models are far too big.
-- [ ] D3. Fireball sits at the wrist, not the palm - every spell's hand visual centred in the palm.
+- [~] D3. Fireball sits at the wrist, not the palm - every spell's hand visual centred in the palm.
 - [~] D4. Void Rift: hand effect light blue, and its closing explosion light blue (now red).
 - [ ] D5. Spellsword needs the most work - later (its own round).
 
@@ -152,4 +152,8 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - F5 his pick (15:32): "just make them ignore the night enemies so they aren't in combat" - built: through a night every NPC who isn't
   against you, yours or the dead is unaggressive and helps nobody (its own values back from its record at dawn); any already fighting the
   dead lets go (Director TickCalm).
+- C2 his answers: left hand **empty**, wanted **Like the weapon arm** - built: sprinting in third person, one-handed weapon right, left
+  empty: the left arm takes the right arm's pose mirrored (Gun PoseSprintArm). D3 his answers: first and third person, "make sure all of
+  them are good" - built: each hand's magic node set every frame on the middle of the palm (0.4 wrist, 0.6 knuckles; Gun PoseMagicNodes),
+  so every spell's hand art and cast sit in the palm.
 

@@ -1823,6 +1823,62 @@ namespace coa
 		}
 		// (Noah, Dec 14, C12: "the hand faces the wrong way while just holding it") held, not thrown: the hand rolled about the javelin's own
 		// line so its palm turns toward you, as it does in the charged hold - the javelin's line itself left where the grip has it
+		// (Noah, Dec 14, C2: sprinting in third person with a weapon in the right hand only, the empty left arm "swings like fists" - his
+		// pick "Like the weapon arm") while you sprint so, the left arm takes the right arm's own pose, mirrored (Skyrim's arm bones are
+		// built as mirrors of each other, so the same turn on each side is a mirrored pose): clavicle, upper arm, forearm, hand
+		void PoseSprintArm(RE::PlayerCharacter* a_player)
+		{
+			auto* cam = RE::PlayerCamera::GetSingleton();
+			if (!cam || cam->IsInFirstPerson() || !a_player->AsActorState()->IsSprinting() || !a_player->AsActorState()->IsWeaponDrawn()) return;
+			auto* right = a_player->GetEquippedObject(false);
+			auto* rw = right ? right->As<RE::TESObjectWEAP>() : nullptr;
+			if (!rw || rw->IsStaff() || rw->IsBow() || rw->IsCrossbow() || rw->IsTwoHandedSword() || rw->IsTwoHandedAxe() || a_player->GetEquippedObject(true)) return;
+			auto* root = a_player->Get3D(false);
+			if (!root) return;
+			g_turnFirst = false;
+			static constexpr std::pair<const char*, const char*> kPairs[] = { { "NPC L Clavicle [LClv]", "NPC R Clavicle [RClv]" }, { "NPC L UpperArm [LUar]", "NPC R UpperArm [RUar]" },
+				{ "NPC L Forearm [LLar]", "NPC R Forearm [RLar]" }, { "NPC L Hand [LHnd]", "NPC R Hand [RHnd]" } };
+			RE::NiUpdateData ud;
+			ud.time = 0.0f;
+			for (const auto& [l, r] : kPairs) {
+				auto* L = root->GetObjectByName(l);
+				auto* R = root->GetObjectByName(r);
+				if (!L || !R) return;
+				if (!g_keptFrame.contains(L)) g_keptFrame[L] = { L->name.c_str(), false, L->local.rotate, {} };
+				L->local.rotate = R->local.rotate;
+				L->UpdateDownwardPass(ud, 0);
+			}
+		}
+		// (Noah, Dec 14, D3: spells' hand effects sit at the wrist, not the palm - "make sure all of them are good", first and third person)
+		// each hand's magic node - where Skyrim hangs every spell's hand art and casts from - set on the middle of the palm: between the
+		// wrist and the knuckles (the four fingers' first joints), a little nearer the knuckles, every frame, in both views
+		void PoseMagicNodes(RE::PlayerCharacter* a_player)
+		{
+			for (const bool first : { false, true }) {
+				auto* root = a_player->Get3D(first);
+				if (!root) continue;
+				for (const bool L : { false, true }) {
+					auto* hand = root->GetObjectByName(L ? "NPC L Hand [LHnd]" : "NPC R Hand [RHnd]");
+					auto* mag = root->GetObjectByName(L ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]");
+					if (!hand || !mag || !mag->parent) continue;
+					RE::NiPoint3 knuck{};
+					int n = 0;
+					for (const char* f : { "Finger10", "Finger20", "Finger30", "Finger40" }) {
+						const std::string nm = std::string(L ? "NPC L " : "NPC R ") + f + (L ? " [LF" : " [RF") + std::string(f + 6) + "]";
+						if (auto* b = root->GetObjectByName(nm)) knuck += b->world.translate, ++n;
+					}
+					if (n < 2) continue;
+					knuck = knuck * (1.0f / n);
+					const RE::NiPoint3 want = hand->world.translate * 0.4f + knuck * 0.6f;
+					auto* par = mag->parent;
+					const float sc = par->world.scale > 1e-4f ? par->world.scale : 1.0f;
+					mag->local.translate = (par->world.rotate.Transpose() * (want - par->world.translate)) * (1.0f / sc);
+					RE::NiUpdateData ud;
+					ud.time = 0.0f;
+					mag->UpdateDownwardPass(ud, 0);
+				}
+			}
+		}
 		void PoseJavIdle(RE::PlayerCharacter* a_player)
 		{
 			if (g_throw.on || !a_player->AsActorState()->IsWeaponDrawn()) return;
@@ -2159,6 +2215,8 @@ namespace coa
 					if constexpr (kPalmHold) PoseFlaskHand(a_this, a_delta);
 					PoseThrow(a_this);
 					PoseJavIdle(a_this);
+					PoseSprintArm(a_this);
+					PoseMagicNodes(a_this);
 					PoseEnd();
 					if constexpr (kPalmHold) PlaceHeldFlask(a_this);
 					Movement::PoseGlideArms(a_this);
