@@ -687,6 +687,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **His own playtest (Dec 14, 01:33):** 45 notes, kept item by item in notes/playtest_dec14.md (status per item) - "ORGANIZE ALL OF
   THESE IN NOTES SO YOU DONT MISS ANY OF THEM OR HALF ASS IT". From now: "don't use my pc to open the game ... I will playtest from now on
   so I save usage" - I build and install with the game closed; he tests. The Dragonslayer sword is "perfect", the damage reference.
+- **Dec 14 playtest (his 45 notes, notes/playtest_dec14.md):** he tests from now on, I build and install with the game closed and never
+  open it. His picks: skill XP **Skyrim's own by type**, kept low at night; difficulty **Adept = BO3**, 10% a step; tier icons **ring + pips**,
+  the **3D model shows the tier look** and **the name shows the tier**; debuffs fire 4 s, Shadowflame 4 s, weakened 5 s, Death Mark 10 s,
+  frost slow 10 s; the emblems in colour; the sickle **sword swings + sheath** again; the spells' Magic-menu models **our own per spell** -
+  "hyper realistic and take form of what the spell does with animations and 4k textures and no large orbs or poorly done models".
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

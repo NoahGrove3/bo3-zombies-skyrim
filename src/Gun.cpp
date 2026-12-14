@@ -3083,7 +3083,11 @@ namespace coa
 			static auto fixedAt = std::chrono::steady_clock::now() - std::chrono::seconds(10);
 			const auto now = std::chrono::steady_clock::now();
 			bool bad = false;
-			if (p && p->Is3DLoaded() && Save::SinceWorldReady() > 4.0f && p->AsActorState()->IsWeaponDrawn() && !ItemMenusOpen()) {
+			// (Noah, Dec 14, C1: "sheathing teleports it back into the hand in third person") only a weapon drawn and left drawn a good while
+			// counts: a draw or a sheathe in its course (the model on its way between hip and hand) is never pulled into the hand
+			static auto settledFrom = now;
+			if (!p || p->AsActorState()->GetWeaponState() != RE::WEAPON_STATE::kDrawn) settledFrom = now;
+			if (p && now - settledFrom > std::chrono::milliseconds(2500) && p->Is3DLoaded() && Save::SinceWorldReady() > 4.0f && p->AsActorState()->IsWeaponDrawn() && !ItemMenusOpen()) {
 				auto* eq = p->GetEquippedObject(false);
 				auto* cam = RE::PlayerCamera::GetSingleton();
 				const bool first = cam && cam->IsInFirstPerson();

@@ -3648,17 +3648,18 @@ namespace coa::Classes
 			(void)a_tier;
 			// (Noah, Dec 9, 21:51: "change the sickle combat moveset to a single handed sword"; 23:48: "change the combat moves to a mace
 			// for the sickle please the one handed sword animations dont look right") swung as a mace
-			const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\sickle.nif", gen::kCwFirstSickle, nullptr, RE::WEAPON_TYPE::kOneHandMace, false);
+			// (Noah, Dec 14, C1: his pick "Sword swings + sheath") a one-handed sword again: its swings, its draw and its sheath at the hip
+			const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\sickle.nif", gen::kCwFirstSickle, nullptr, RE::WEAPON_TYPE::kOneHandSword, false);
 			// (Noah, Dec 9, 23:16: "The sickle and the spells should be able to be wielded on left or right hand") either hand
 			if (auto* either = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F44)) a_w->SetEquipSlot(either);
 			a_w->weaponData.reach = 1.0f, a_w->weaponData.speed = 1.0f;
 			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x01E790); k && a_w->HasKeyword(k)) a_w->RemoveKeyword(k);   // (no longer a war axe)
-			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x01E711); k && a_w->HasKeyword(k)) a_w->RemoveKeyword(k);   // (no longer a sword)
-			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x01E714); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeMace
+			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x01E714); k && a_w->HasKeyword(k)) a_w->RemoveKeyword(k);   // (no longer a mace)
+			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x01E711); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeSword
 			// (Noah: "It currently looks like daggers and move my opposite hand with it as if I'm holding 2 blades") the flasks were dagger
 			// records, so a flask in the other hand made the game swing both hands as a pair; they are staves now - held, never swung
 			for (int el = 0; el < 6; ++el) if (auto* fw = FlaskItem(el) ? FlaskItem(el)->As<RE::TESObjectWEAP>() : nullptr) fw->weaponData.animationType = RE::WEAPON_TYPE::kStaff;
-			if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x00013982); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kOneHandMace) {   // (the Iron Mace's sounds)
+			if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x00012EB7); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kOneHandSword) {   // (the Iron Sword's sounds)
 				a_w->attackSound = ref->attackSound, a_w->attackSound2D = ref->attackSound2D, a_w->attackFailSound = ref->attackFailSound;
 				a_w->equipSound = ref->equipSound, a_w->unequipSound = ref->unequipSound, a_w->impactDataSet = ref->impactDataSet;
 			}

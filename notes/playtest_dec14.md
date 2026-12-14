@@ -45,7 +45,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [ ] B9. Each weapon tier changes its inventory 3D model and the small icon next to its name.
 
 ## C. Weapons and moves
-- [ ] C1. Sickle sheath/draw: sheathing teleports it back into the hand in third person; the sheath animation has the hand grab the
+- [~] C1. Sickle sheath/draw: sheathing teleports it back into the hand in third person; the sheath animation has the hand grab the
       blade and put it at the side. Wanted: mace attack animations, one-handed sword sheath/draw animations (if possible).
 - [ ] C2. Third person, sprinting with a weapon in the right hand: the left arm plays the unarmed run (looks fine with the weapon in
       the left hand).
@@ -124,3 +124,13 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 
 ## G. Asked for now
 - [x] G1. A list of every debuff: what it does and how long it lasts (sent Dec 14).
+
+## J. His picks, Dec 14 (12:30)
+- C1 sickle: **Sword swings + sheath** - built (batch 5): a one-handed sword again (its swings, draw and hip sheath, the Iron Sword's
+  sounds); the hand fix no longer pulls it into the hand while a draw or sheathe is under way.
+- D1/D2 spell models: **Our own per spell** - "make them hyper realistic and take form of what the spell does with animations and 4k
+  textures and no large orbs or poorly done models". To build: one model for each of the 12 class spells (Alchemist's six, Battle-mage's
+  six), each shaped as what it does.
+- B9 tier looks: **Ring + pips icon**, **3D model shows tier look**, **Name shows the tier** (e.g. Carian Wand II).
+- C2 sprint: the left arm **swings like fists** (the unarmed run) with a weapon in the right hand only.
+
