@@ -5858,6 +5858,46 @@ namespace coa
 			}
 		}
 		float g_duskFade = 0.0f;           // (its first seconds: those already out fade; later comers vanish at once)
+		// (Noah, Dec 14, F5: NPCs "repeating ... 'you'll pay for that' or 'what was that?'" - "just make them ignore the night enemies so they
+		// aren't in combat") through a night every NPC who isn't against you, isn't yours and isn't the dead is made unaggressive and helps
+		// nobody (Skyrim's own aggression and assistance), so it never picks the dead as a fight to start or to join; at dawn - or the moment
+		// the night is over - each is given back its own (read from its record, so a save made mid-night loses nothing)
+		std::unordered_set<RE::FormID> g_calmed;
+		void CalmRestore(RE::Actor* a)
+		{
+			auto* base = a ? a->GetActorBase() : nullptr;
+			if (!base) return;
+			const auto& d = base->aiData;
+			a->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAggression, static_cast<float>(d.aggression1 | (d.aggression2 << 1)));
+			a->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAssistance, static_cast<float>(d.assistance1 | (d.assistance2 << 1)));
+		}
+		void TickCalm(RE::PlayerCharacter* a_player, float a_delta)
+		{
+			static float scan = 0;
+			if ((scan -= a_delta) > 0) return;
+			scan = 0.5f;
+			const bool night = g_phase == Phase::Break || g_phase == Phase::Fighting;
+			if (!night) {
+				if (!g_calmed.empty()) {
+					for (const auto id : g_calmed) if (auto* a = RE::TESForm::LookupByID<RE::Actor>(id)) CalmRestore(a);
+					logger::info("calm: {} townsfolk given back their own aggression", g_calmed.size());
+					g_calmed.clear();
+				}
+				return;
+			}
+			for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
+				auto npc = h.get();
+				if (!npc || npc.get() == a_player || IsOurs(npc.get()) || npc->IsDead() || Director::PlayerSide(npc.get(), a_player) || npc->IsHostileToActor(a_player)) continue;
+				if (g_calmed.insert(npc->GetFormID()).second) {
+					npc->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAggression, 0.0f);
+					npc->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAssistance, 0.0f);
+				}
+				if (npc->IsInCombat()) {
+					auto tgt = npc->GetActorRuntimeData().currentCombatTarget.get();
+					if (tgt && IsOurs(tgt.get())) npc->StopCombat();
+				}
+			}
+		}
 		void TickShelter(RE::PlayerCharacter* a_player, float a_delta)
 		{
 			static float scan = 0;
@@ -6687,6 +6727,7 @@ namespace coa
 			{ DTScope dt_("TickTruce"); TickTruce(player, a_delta); }
 			{ DTScope dt_("TickPeace"); TickPeace(player, a_delta); }
 			{ DTScope dt_("TickShelter"); TickShelter(player, a_delta); }
+			{ DTScope dt_("TickCalm"); TickCalm(player, a_delta); }
 			{ DTScope dt_("TickLantern"); TickLantern(player, a_delta); }
 			{ DTScope dt_("ShrinkSpellFx"); ShrinkSpellFx(player); }
 			{ DTScope dt_("TickDread"); TickDread(player, a_delta); }

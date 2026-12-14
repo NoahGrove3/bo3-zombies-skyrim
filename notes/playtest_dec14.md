@@ -83,7 +83,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
 - [~] F3. Boss corpses open the loot window - hide it as for normal enemies.
       Built (3cd4c9c): the boss and Dragon Priest corpses can't be searched.
 - [~] F4. Crash: Settings, "townsfolk disappearing" unticked, then talking to an NPC.
-- [ ] F5. NPCs repeat the same few lines over and over.
+- [~] F5. NPCs repeat the same few lines over and over.
 
   Built (batch 3): A10 - a pad button's let-go and a stick back to the middle always reach Skyrim (the altar's menu and ours had eaten
   them, so Skyrim's own repeat ran on); C3 - the Carian Wand's held hum (our own idle loop) silenced too; C4 - blasts measure to the body
@@ -149,4 +149,7 @@ Rules for this round: he playtests from now on (don't open his game); I build an
   frames gently alive (fire and sun shimmering, void/poison/spores/missiles turning, lightning flickering, crystals and blood glinting),
   laid on one relief of itself (pushed out where full, seen from both sides), 12 units tall. The batch-6 models and their textures
   (cs_bolt, cs_motes, cs_sporetile) moved out.
+- F5 his pick (15:32): "just make them ignore the night enemies so they aren't in combat" - built: through a night every NPC who isn't
+  against you, yours or the dead is unaggressive and helps nobody (its own values back from its record at dawn); any already fighting the
+  dead lets go (Director TickCalm).
 
