@@ -714,6 +714,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   WeaponFx::Shatter) "and make sure the javelin can't be thrown through objects it should explode chain (if there are other zombies
   nearby) and return on impact with anything", and **Yes, spectral trail** (WeaponFx::Wake). Sickle, scythe, greatblade and javelin
   shells replaced by blade particles by tier (build 3868962; not installed - previews first).
+- **His playtest, Dec 15 (00:22) and his picks:** "I approve the current weapon effects no need to add the rest just make them all as
+  good as the ones currently shown in the other previews." Alduin's Bane **World-Eater** (light: every swing flings a fast ember slash
+  8 m; heavy: Alduin's fire breath, an 8 m cone of dragonfire; every 20 kills a meteor storm round you 8 s), its hilt and pommel turned
+  round and the dragon skull raised in 3D; the greatblade's skull no longer squashed; the Dragon Slayer gets golden blade particles.
+  The old conjures **Remove them all** until the six undead summons are built (they also caused the night crash: a deleted conjured
+  Wolf still in the movement controller). The trial's stuck last zombies: a watchdog (gone/no body 6 s - dropped; still and far 12 s -
+  brought back near you; stuck twice - removed). Felldir's lore and voice lines removed from the mod entirely (not packaged). Sounds
+  from ElevenLabs, his picks **Weapon impacts, Element impacts, Spell casts** (assets/sound/v2/22_Dec15, Gun::Sfx). "PLEASE MAKSE SURE
+  EVERY WEAPON SPELL AND TIERS ON ALL MY MODS WEAPONS HAVE DESCRIPTIONS" - blank cards filled from the plugin's own descriptions.
+  Also: the beam led on by your movement; the javelin's third-person wrist and the POV-switch blur. Built in 9593ff0.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
