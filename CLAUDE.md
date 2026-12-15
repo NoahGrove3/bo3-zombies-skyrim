@@ -746,3 +746,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   not staying on the wand or hand while moving. He must see previews of each model and its blade effects beside the reference (99% identical)
   before they are final. The catch-up board (docs/workshop/catchup_dec14.html, https://claude.ai/artifact/WS6tTAvhQD6pTUSMAtyrRW) holds the
   to-do list, the last two days and 50 prompts; it becomes a workshop tab at the next full workshop build.
+- **His weapon pictures and the Tablet's pool (Dec 14, 19:37):** he sends his ElevenLabs pictures in the catch-up board's prompt order
+  (#1 to #50); each is saved as references/eleven/NN.png and shown on its prompt (tools/catchup_board.py rebuilds the board). "I want to
+  remove number 7 from the Tablet of Mysteries loot pool, as well as number 8. 16. 14. 23. 24. 29. 30. 32. 33. 34. 35" - Frostmourn
+  Rapier, Silver Reaping Scythe, The Wandering Star (Tablet copy), Bloodmoon Scythe, Aetherium Disc Blade, Harkon's Bloodbite, Razor of
+  Dagon, Grasp of Apocrypha, Skyforge Thunder Maul, Spriggan's Heartroot, Frostbite Egg Sac, Tusk of the Herd - out of the pool at the
+  next build. "at 9:30, we will complete the whole doc."
