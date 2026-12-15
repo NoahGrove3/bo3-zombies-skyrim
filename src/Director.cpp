@@ -2756,9 +2756,48 @@ namespace coa
 		}
 		// (the round flow) a wave's last three come straight for you: on your trail, a little quicker, and drawn up from
 		// far off - no hunting the town for a straggler
-		void Stragglers(RE::PlayerCharacter* a_player)
+		// (Noah, Dec 15 playtest: "when the red icons pop up following the last 4 zombies some nights the final zombies are gone and it gets
+		// stuck ... the red diamond logo is showing but they don't move and there is no enemy in them") a last one that is gone (deleted,
+		// or put away for more than a few seconds) is let go and the wave goes on; one that stands still out of reach is set down near
+		// you again, and if it is still stuck after that, it crumbles - a wave can never hang on a straggler you can't find
+		struct StuckWatch { RE::NiPoint3 at; float still = 0, off = 0; int moved = 0; };
+		std::unordered_map<RE::FormID, StuckWatch> g_stuck;
+		void Stragglers(RE::PlayerCharacter* a_player, float a_delta)
 		{
-			if (g_waveSpawned < g_waveSize || g_alive.empty() || g_alive.size() > 3) return;
+			if (g_waveSpawned < g_waveSize || g_alive.empty() || g_alive.size() > 4) { g_stuck.clear(); return; }
+			bool drop = false;
+			std::unordered_set<RE::FormID> gone;
+			for (auto& s : g_alive) {
+				auto a = s.handle.get();
+				if (!a || a->IsDeleted()) { drop = true; continue; }
+				if (a->IsDead() || Director::IsBoss(a.get()) || Director::IsGreat(a.get())) continue;
+				auto& w = g_stuck[a->GetFormID()];
+				if (a->IsDisabled() || !a->Is3DLoaded()) {
+					if ((w.off += a_delta) > 6.0f) {
+						logger::warn("night {}: a last one ({}) gone from the world {:.0f} s - let go, the wave goes on", g_current, a->GetName(), w.off);
+						gone.insert(a->GetFormID()), Vanish(a.get()), drop = true;
+					}
+					continue;
+				}
+				w.off = 0;
+				if (Director::Rising(a.get())) { w.at = a->GetPosition(), w.still = 0; continue; }
+				const float apart = a->GetPosition().GetDistance(a_player->GetPosition());
+				if (a->GetPosition().GetDistance(w.at) > 80.0f || apart < 400.0f) { w.at = a->GetPosition(), w.still = 0; }
+				else if ((w.still += a_delta) > 12.0f) {
+					w.still = 0;
+					if (++w.moved > 2) {
+						logger::warn("night {}: a last one ({}) still stuck {:.0f} away after being set down twice - it crumbles", g_current, a->GetName(), apart);
+						gone.insert(a->GetFormID()), Vanish(a.get()), drop = true;
+						continue;
+					}
+					logger::info("night {}: a last one ({}) stuck {:.0f} away - set down near you", g_current, a->GetName(), apart);
+					Resurface(a.get(), a_player);
+					w.at = {};
+					continue;
+				}
+			}
+			if (drop) std::erase_if(g_alive, [&](const Spawned& z) { auto a = z.handle.get(); return !a || a->IsDeleted() || gone.contains(a->GetFormID()); });
+			if (g_alive.size() > 3) return;
 			for (auto& s : g_alive) {
 				auto a = s.handle.get();
 				if (!a || a->IsDead() || Director::IsBoss(a.get()) || Director::Rising(a.get())) continue;
@@ -2858,7 +2897,7 @@ namespace coa
 				}
 				return;
 			}
-			Stragglers(a_player);
+			Stragglers(a_player, a_delta);
 			// (the audit: saving is locked at night, so a wave that can't finish ends the run) the progress watchdog: should
 			// neither a spawn nor a kill come for two minutes, the wave is helped along - the ones that can't be reached (no
 			// body, or far off) crumble, and any still to come are let go - and why is logged. Those near you and whole are
@@ -6759,7 +6798,7 @@ namespace coa
 					if (auto* cam = RE::Main::WorldRootCamera()) {
 						for (auto& sp : g_alive) {
 							auto a = sp.handle.get();
-							if (!a || a->IsDead()) continue;
+							if (!a || a->IsDead() || a->IsDisabled() || !a->Is3DLoaded()) continue;   // (a mark only over one you can find)
 							RE::NiPoint3 at = a->GetPosition();
 							at.z += 120.0f;
 							float x = 0, y = 0, z = 0;

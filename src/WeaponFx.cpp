@@ -351,6 +351,11 @@ namespace coa::WeaponFx
 			{ "curseofalduin\\classweap\\soulcaller.nif", 2, {
 				{ 3, 0, 12.6f, 30.8f, 0.65f, 1.3f, 2.4f, 4.5f, 2.6f, 6.0f, 14.0f, 5.0f, 4.0f, 1.2f, 20.0f, 0.75f, 1.8f, { 0.55f, 0.25f, 1.0f }, { 0.15f, 0.04f, 0.3f } },
 				{ 0, 0, 7.0f, 18.0f, 0.5f, 0.8f, 1.6f, 1.71f, 0.4f, 8.0f, 18.0f, 8.0f, 8.0f, 1.6f, 35.0f, 0.9f, 2.6f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
+			// the Dragon Slayer (Noah, Dec 15: "needs a weapon effect animation like the other legendary weapons") its golden fire: small
+			// tongues of flame licking off its keen edge, golden embers rising from its glowing letters
+			{ "curseofalduin\\slayer\\dragonslayer.nif", 2, {
+				{ 0, 0, 14.0f, 36.0f, 0.4f, 0.6f, 1.3f, 1.6f, 0.4f, 22.0f, 50.0f, 12.0f, 40.0f, 1.5f, 60.0f, 1.0f, 2.6f, { 1.0f, 0.95f, 0.6f }, { 0.85f, 0.35f, 0.05f } },
+				{ 1, 0, 9.0f, 30.0f, 0.75f, 0.2f, 0.4f, 2.2f, 0.55f, 40.0f, 70.0f, 8.0f, 30.0f, 3.0f, 25.0f, 0.75f, 1.4f, { 1, 1, 1 }, { 1, 1, 1 } } } },
 			// the Spectral Javelin (a wonder; "ethereal and magical but not overwhelming"): pale ghost wisps and fine motes off its head and
 			// butt spike only, never the shaft
 			{ "curseofalduin\\wyrmspine\\wyrmspine.nif", 2, {
@@ -360,7 +365,7 @@ namespace coa::WeaponFx
 		constexpr int kKinds = 6;   // 0 spark, 1 flame, 2 smoke, 3 mist, 4 shard, 5 glint
 		constexpr const char* kPools[kKinds] = { "CurseOfAlduin\\fx\\pe_ember.nif", "CurseOfAlduin\\fx\\pe_flame.nif", "CurseOfAlduin\\fx\\pe_smoke.nif", "CurseOfAlduin\\fx\\pe_mist.nif",
 			"CurseOfAlduin\\fx\\pe_shard.nif", "CurseOfAlduin\\fx\\pe_glint.nif" };
-		constexpr int kPoolN[kKinds] = { 64, 48, 20, 40, 48, 4 };
+		constexpr int kPoolN[kKinds] = { 160, 128, 20, 40, 48, 4 };   // (Dec 15: Alduin's breath and its slash need many more flames and embers)
 		struct Part { RE::NiPoint3 at, v; float age = 0, life = 0, size = 0, seed = 0; const Style* st = nullptr; bool on = false; };
 		struct Pool
 		{
@@ -459,6 +464,13 @@ namespace coa::WeaponFx
 		constexpr Style kGlint{ 5, 0, 0, 0, 0, 0.14f, 0.16f, 70.0f, 1.0f, 0, 0, 0, 0, 0, 0, 1.0f, 3.0f, { 0.85f, 0.95f, 1.0f }, { 0.4f, 0.7f, 1.0f } };
 		constexpr Style kWakeMote{ 0, 0, 0, 0, 0, 0.3f, 0.6f, 0.8f, 0.4f, 0, 0, 0, 0, 3.0f, 60.0f, 0.9f, 2.2f, { 0.92f, 0.98f, 1.0f }, { 0.3f, 0.6f, 1.0f } };
 		constexpr Style kWakeMist{ 3, 0, 0, 0, 0, 0.35f, 0.6f, 3.0f, 2.2f, 0, 0, 0, 10.0f, 2.0f, 15.0f, 0.28f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } };
+		// (Dec 15, Alduin's Bane - World-Eater) the breath: tongues of Skyrim's fire poured out and swelling, embers flung with them; the
+		// slash: a running crescent of flame and embers shed behind it
+		constexpr Style kBreathFlame{ 1, 0, 0, 0, 0, 0.32f, 0.55f, 9.0f, 0.55f, 0, 0, 0, 60.0f, 1.6f, 40.0f, 0.85f, 1.4f, { 1, 1, 1 }, { 1, 1, 1 } };
+		constexpr Style kBreathEmber{ 0, 0, 0, 0, 0, 0.5f, 1.0f, 1.8f, 0.4f, 0, 0, 0, 120.0f, 1.8f, 80.0f, 1.0f, 2.6f, { 1.0f, 0.9f, 0.5f }, { 0.6f, 0.08f, 0.02f } };
+		constexpr Style kSlashFlame{ 1, 0, 0, 0, 0, 0.18f, 0.3f, 5.0f, 0.55f, 0, 0, 0, 80.0f, 3.0f, 30.0f, 0.85f, 1.4f, { 1, 1, 1 }, { 1, 1, 1 } };
+		constexpr Style kSlashEmber{ 0, 0, 0, 0, 0, 0.35f, 0.7f, 1.6f, 0.4f, 0, 0, 0, 60.0f, 2.4f, 60.0f, 1.0f, 2.6f, { 1.0f, 0.92f, 0.55f }, { 0.7f, 0.12f, 0.03f } };
+		float g_breathOwed[2]{}, g_slashOwed[2]{};
 		struct Ring { RE::NiPointer<RE::NiAVObject> obj; RE::BSEffectShaderMaterial* mat = nullptr; RE::NiPoint3 at; float t = 9, radius = 0; };
 		Ring g_ring[3];
 
@@ -619,6 +631,35 @@ namespace coa::WeaponFx
 			R.at = a_at + RE::NiPoint3{ 0, 0, 6.0f }, R.radius = a_radius, R.t = 0;
 			break;
 		}
+	}
+	void FireBreath(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_dt)
+	{
+		RE::NiPoint3 d = a_dir;
+		if (d.Length() < 1e-3f) return;
+		d.Unitize();
+		RE::NiPoint3 sx = d.Cross({ 0, 0, 1 });
+		if (sx.Length() < 1e-3f) sx = { 1, 0, 0 };
+		sx.Unitize();
+		const RE::NiPoint3 sy = sx.Cross(d);
+		auto cone = [&](float a_speed, float a_wide) {
+			const float a = Rand(0.0f, 6.2832f), r = Rand(0.0f, a_wide);
+			RE::NiPoint3 v = d + sx * (std::cos(a) * r) + sy * (std::sin(a) * r);
+			v.Unitize();
+			return v * a_speed * Rand(0.75f, 1.15f);
+		};
+		g_breathOwed[0] += 180.0f * a_dt, g_breathOwed[1] += 90.0f * a_dt;
+		while (g_breathOwed[0] >= 1.0f) g_breathOwed[0] -= 1.0f, BirthAt(kBreathFlame, a_from + d * Rand(10.0f, 40.0f), cone(1100.0f, 0.45f));
+		while (g_breathOwed[1] >= 1.0f) g_breathOwed[1] -= 1.0f, BirthAt(kBreathEmber, a_from + d * Rand(10.0f, 60.0f), cone(1300.0f, 0.55f));
+	}
+	void EmberSlash(const RE::NiPoint3& a_at, const RE::NiPoint3& a_dir, const RE::NiPoint3& a_right, float a_half, float a_dt)
+	{
+		g_slashOwed[0] += 260.0f * a_dt, g_slashOwed[1] += 160.0f * a_dt;
+		auto onArc = [&]() {   // (a crescent across your swing: its ends trailing a little behind its middle)
+			const float u = Rand(-1.0f, 1.0f);
+			return a_at + a_right * (u * a_half) - a_dir * (u * u * a_half * 0.45f) + RE::NiPoint3{ 0, 0, Rand(-6.0f, 6.0f) };
+		};
+		while (g_slashOwed[0] >= 1.0f) g_slashOwed[0] -= 1.0f, BirthAt(kSlashFlame, onArc(), a_dir * 300.0f);
+		while (g_slashOwed[1] >= 1.0f) g_slashOwed[1] -= 1.0f, BirthAt(kSlashEmber, onArc(), a_dir * 500.0f + RE::NiPoint3{ Rand(-60.0f, 60.0f), Rand(-60.0f, 60.0f), Rand(0.0f, 80.0f) });
 	}
 	// its wake in flight: fine pale motes and a thin ghost streak shed behind it, drifting off where it passed
 	void Wake(const RE::NiPoint3& a_at, const RE::NiPoint3& a_v, float a_dt)

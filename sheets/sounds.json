@@ -15426,6 +15426,654 @@
    "atten": 0,
    "loop": false,
    "use": "(his Sounds tab) The game saves"
+  },
+  {
+   "id": "sx_arcane_ray",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_arcane_ray",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\arcane_ray_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\arcane_ray_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Carian Wand: the arcane ray pulse"
+  },
+  {
+   "id": "sx_arcanemissiles_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_arcanemissiles_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\arcanemissiles_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\arcanemissiles_cast_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Arcane Missiles cast"
+  },
+  {
+   "id": "sx_bane_breath",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_bane_breath",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\bane_breath_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\bane_breath_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Alduin's Bane: the heavy's fire breath"
+  },
+  {
+   "id": "sx_bane_slash",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_bane_slash",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\bane_slash_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\bane_slash_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Alduin's Bane: the light's ember slash"
+  },
+  {
+   "id": "sx_carian_pebble",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_carian_pebble",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\carian_pebble_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\carian_pebble_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Carian Wand: a pebble cast"
+  },
+  {
+   "id": "sx_cat_beam",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_cat_beam",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\cat_beam_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\cat_beam_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Catalyst Wand: the beam pulse"
+  },
+  {
+   "id": "sx_chainlightning",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_chainlightning",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\chainlightning_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\chainlightning_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Chain Lightning pulse"
+  },
+  {
+   "id": "sx_death_mark",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_death_mark",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\death_mark_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\death_mark_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Necromancer scythe: Death Mark"
+  },
+  {
+   "id": "sx_deathbell_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_deathbell_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\deathbell_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\deathbell_cast_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Deathbell cast"
+  },
+  {
+   "id": "sx_fireball_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_fireball_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\fireball_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\fireball_cast_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Fireball cast"
+  },
+  {
+   "id": "sx_firesalts_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_firesalts_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\firesalts_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\firesalts_cast_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Fire Salts cast"
+  },
+  {
+   "id": "sx_frostsalts",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_frostsalts",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\frostsalts_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\frostsalts_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Frost Salts pulse"
+  },
+  {
+   "id": "sx_icelance_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_icelance_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\icelance_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\icelance_cast_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Ice Lance cast"
+  },
+  {
+   "id": "sx_imp_acid",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_acid",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_acid_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_acid_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) acid element impact"
+  },
+  {
+   "id": "sx_imp_arcane",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_arcane",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_arcane_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_arcane_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) arcane element impact"
+  },
+  {
+   "id": "sx_imp_drain",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_drain",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_drain_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_drain_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) drain element impact"
+  },
+  {
+   "id": "sx_imp_fire",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_fire",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_fire_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_fire_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) fire element impact"
+  },
+  {
+   "id": "sx_imp_frost",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_frost",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_frost_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_frost_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) frost element impact"
+  },
+  {
+   "id": "sx_imp_poison",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_poison",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_poison_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_poison_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) poison element impact"
+  },
+  {
+   "id": "sx_imp_shadow",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_shadow",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_shadow_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_shadow_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) shadow element impact"
+  },
+  {
+   "id": "sx_imp_shock",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_shock",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_shock_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_shock_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) shock element impact"
+  },
+  {
+   "id": "sx_imp_sun",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_sun",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_sun_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_sun_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) sun element impact"
+  },
+  {
+   "id": "sx_imp_void",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_void",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_void_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_void_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) void element impact"
+  },
+  {
+   "id": "sx_imp_wind",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_imp_wind",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_wind_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\imp_wind_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) wind element impact"
+  },
+  {
+   "id": "sx_jav_shatter",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_jav_shatter",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\jav_shatter_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\jav_shatter_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Spectral Javelin: the shatter on impact"
+  },
+  {
+   "id": "sx_jav_throw",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_jav_throw",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\jav_throw_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\jav_throw_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Spectral Javelin: the throw"
+  },
+  {
+   "id": "sx_nightshade",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_nightshade",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\nightshade_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\nightshade_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Nightshade Spray pulse"
+  },
+  {
+   "id": "sx_shadow_cleave",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_shadow_cleave",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\shadow_cleave_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\shadow_cleave_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Bonelord's Greatblade: Shadow Cleave"
+  },
+  {
+   "id": "sx_sickle_acidball",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sickle_acidball",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\sickle_acidball_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\sickle_acidball_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Sickle: the acid ball bursts"
+  },
+  {
+   "id": "sx_sickle_shockwave",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sickle_shockwave",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\sickle_shockwave_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\sickle_shockwave_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Sickle: the acid shockwave"
+  },
+  {
+   "id": "sx_slayer_swing",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_slayer_swing",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\slayer_swing_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\slayer_swing_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Dragonslayer swing"
+  },
+  {
+   "id": "sx_soul_rip",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_soul_rip",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\soul_rip_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\soul_rip_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Necromancer scythe: Soul Rip"
+  },
+  {
+   "id": "sx_sunbeam",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_sunbeam",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\sunbeam_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\sunbeam_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Sunbeam pulse"
+  },
+  {
+   "id": "sx_vampiredust",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_vampiredust",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\vampiredust_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\vampiredust_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Vampire Dust pulse"
+  },
+  {
+   "id": "sx_voidrift_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_voidrift_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\voidrift_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\voidrift_cast_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Void Rift cast"
+  },
+  {
+   "id": "sx_voidsalts_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_voidsalts_cast",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\voidsalts_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\voidsalts_cast_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) Void Salts cast"
   }
  ]
 }

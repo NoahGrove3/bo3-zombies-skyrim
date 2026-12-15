@@ -20,7 +20,7 @@ MESH = ROOT / 'assets' / 'fx' / 'Meshes' / 'CurseOfAlduin' / 'fx'
 WORK = ROOT / 'build' / 'bladeemit'
 TOOLS = pathlib.Path('/home/claude/tools')
 FX = 'CurseOfAlduin\\fx\\'
-POOLS = {'ember': 64, 'flame': 48, 'smoke': 20, 'mist': 40, 'shard': 48, 'glint': 4}
+POOLS = {'ember': 160, 'flame': 128, 'smoke': 20, 'mist': 40, 'shard': 48, 'glint': 4}
 
 
 def textures():

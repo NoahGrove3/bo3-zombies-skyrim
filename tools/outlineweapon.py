@@ -101,8 +101,11 @@ W = {
     # scaled grip lathe-turned between its gold bands
     'bane': dict(length=118.0, foot=-20.0, tex_full=True, skulls=[], body=2.4, blade=1.1, metal=None, glass=None, black=True, rot=0,
                     src='build/bane/up4.png', src_crop=(500, 0), src_scale=2.0, mask='references/bane/outline.png',
-                    relief=0.40, smooth=1.0, sdf_blur=1.2, geo_relief=0.5, grip=(530, 0, 632), grip_x=(118, 157), keep_frac=0.002, mask_erode=1,
-                    skullrelief=[(140, 478, 30, 26, 2.0)], skullpow=2.0,
+                    relief=0.40, smooth=1.0, sdf_blur=1.2, geo_relief=0.5, grip=(530, 0, 706), grip_x=(100, 178), keep_frac=0.002, mask_erode=1,
+                    # (Noah, Dec 15: "the models hilt and handle looks very bad and the dragon skull is not 3D and it's distorted") the skull's
+                    # mound was placed by crop-relative x (140) where the picture's own x is meant - it sat off the model; now on the skull
+                    # (638, 480) and raised; the grip turned down through the claw and its ember orb so the pommel is round, not a flat slab
+                    skullrelief=[(638, 480, 34, 42, 3.0)], skullpow=1.6,
                     bladepoly=[(139, 4), (96, 110), (94, 300), (96, 424), (182, 424), (184, 300), (182, 110)]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
@@ -331,8 +334,8 @@ def build(key, picture, out):
             else: px_, py_, ax_, ay_ = qy * sc_, (big.shape[0] - 1) - qx * sc_, ry, rx
             rr = np.hypot((gx_ - px_) / (ax_ * sc_), (gy_ - py_) / (ay_ * sc_))
             mound = np.clip(1 - rr ** 2, 0, 1) ** w.get('skullpow', 1.5)   # (a gentle rise from its rim: no steep wall for the picture to smear down)
-            lit = np.clip((lum - 0.18) / 0.5, 0, 1)
-            Z = Z + sh * mound * (0.25 + 0.75 * lit) * (mask > 0)
+            lit = np.clip((cv2.GaussianBlur(lum, (0, 0), 3.0) - 0.18) / 0.5, 0, 1)   # (Dec 15: "distorted" - the light's pits softened)
+            Z = Z + sh * mound * (0.55 + 0.45 * lit) * (mask > 0)
     # the mesh: a grid over the shape, its rim pulled exactly onto the outline
     H, Wd = mask.shape
     gy, gx = np.mgrid[max(0, y0 - 2 * STEP):min(H, y1 + 2 * STEP):STEP, max(0, x0 - 2 * STEP):min(Wd, x1 + 2 * STEP):STEP]
@@ -856,7 +859,12 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         Vv = body['V'].copy(); yy = Vv[:, 1]   # (the body's axes: 0 across, 1 along its length, 2 its thickness)
         wgt = np.clip((y1_ - yy) / (y1_ - y0_), 0.0, 1.0); wgt = wgt * wgt * (3 - 2 * wgt)
         sc_ = 1.0 - (1.0 - k) * wgt
-        Vv[:, 0] *= sc_; Vv[:, 2] *= 1.0 - (1.0 - k) * 0.5 * wgt
+        # (Noah, Dec 15: "The bone lords greatsword is also distorted with the skull on that weapon being distorted") narrowed only
+        # across, the skull was squashed: its middle (the skull, about 6 units either side of the blade's line) keeps its own width,
+        # the horns and guard beyond it narrow as before
+        mid_ = np.clip(1.0 - (np.abs(Vv[:, 0]) - 5.5) / 3.0, 0.0, 1.0)
+        sc_ = sc_ + (1.0 - sc_) * mid_ * mid_ * (3 - 2 * mid_)
+        Vv[:, 0] *= sc_; Vv[:, 2] *= 1.0 - (1.0 - k) * 0.5 * wgt * (1.0 - mid_)
         body = dict(body); body['V'] = Vv
     nf = len(body['F']) // 2
     isb = (np.r_[B['wb'], B['wb']][body['F']].mean(1) > 0.5)

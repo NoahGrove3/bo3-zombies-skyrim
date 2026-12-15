@@ -1629,12 +1629,7 @@ def lore_text():
            "Every mage who fell in the Dragon War gave a last spell to them, which is why an altar can still make your weapons and spells stronger, "
            "brew your draughts and call your dragon.</p>",
            "<p>Alduin's return woke the altars only halfway. Each one is held silent by a <b>Dragon Priest</b>, still bound by his old oath to Alduin.</p>",
-           "<p>And at night, some say, a <b>voice</b> speaks from the stone.</p>",
-           "<p>{freed>=2}The altars are older than the Empire, older than the first Emperor's grandfathers. They were raised while dragons still ruled the sky.</p>",
-           "<p>{freed>=4}They were raised by the <b>Tongues</b>, the first masters of the Voice, who turned the dragons' own tongue against them. "
-           "Three of them fought Alduin on the Throat of the World. Gormlaith fell there; Hakon has not been heard from since. The third is still here.</p>",
-           "<p>{freed>=6}The voice is <b>Felldir the Old</b>, the Tongue who read the Elder Scroll and cast Alduin out of time. He waits in Sovngarde behind "
-           "Alduin's mist, and through the altars he raised he whispers to the living. Now that six cities are free, he will lead you to the wonders the Tongues hid.</p>",
+           "<p>{freed>=2}The altars are older than the Empire, older than the first Emperor's grandfathers. They were raised while dragons still ruled the sky.</p>",   # (Dec 15: Felldir's lore removed)
            "[pagebreak]", "<p align='center'><font size='24'>IV. Waking an Altar</font></p>",
            "<p>Stand at an altar and it sets you four <b>trials</b>, one after another. Lay the restless dead to rest in its light, so their souls can pass the mist. "
            "Follow the riddle carved in its runes to a place in the city. Sing its song back to it at midnight, the way the Tongues once did. "
@@ -1719,7 +1714,7 @@ def guide_text():
              "Kill the Echo and the Curse of Alduin is broken - the nights are only nights again."),
            "[pagebreak]", h("The Hall of the Awakened"),
            p("With the curse broken, the Reliquary becomes the <b>Hall of the Awakened</b>. Its stations:"),
-           p("<b>Alduin's Bane</b> - a blade of dragon bone: every blow that lands calls a great meteor down on the one struck, and a heavy swing looses a shockwave of wind from you - the Thu'um's force and a white ring racing out - that throws every one of the dead within 10 metres far away. Its kills fill it with souls; full, Alduin's shade rains fireballs round you. "
+           p("<b>Alduin's Bane</b> - a black blade of dragon bone, its cracks glowing like embers: every swing flings a slash of embers and flame 8 m down the line, and a heavy swing pours Alduin's own fire breath over the dead before you. Its kills fill it with souls; at twenty, meteors storm down round you for 8 s. "
              "<b>The First Dragonborn's Regalia</b> - while you wear its robes, everything you wield hits 25% harder, every blow on you is 25% softer, and your magic costs a quarter less and returns faster. "
              "<b>The Bone-Wyrm's Skull</b> - your dragon wears Alduin's bones (touch it again to change back)."),
            p("<b>Brazier of the Endless Night</b> - while it burns the curse comes back and never sleeps: each night's last wave brings the next night at once. A freed city is still safe. "
@@ -1877,7 +1872,7 @@ for name, hx in T['weap_draugr_gs']['subs']:
     elif name == 'FULL': b = z("Alduin's Bane")
     elif name == 'MODL': b = z(BANE)   # (Dec 14: his Picture 1, our own model - tools/outlineweapon.py gamebane)
     elif name == 'MODT': continue
-    elif name == 'DESC': b = z("Taken from the Echo of Alduin. Hits call a meteor down on the one struck. Heavy: a wind shockwave that hurls the dead within 10 m. Every 20 kills: a rain of fireballs. Kills heal you. Swings 50% faster.")
+    elif name == 'DESC': b = z("Taken from the Echo of Alduin. Light: every swing flings a slash of embers and flame 8 m ahead, cutting and burning all it passes. Heavy: Alduin's fire breath, an 8 m cone of dragonfire for a second. Every 20 kills: a meteor storm round you for 8 s. Kills heal you a little; your shouts return twice as fast.")
     elif name == 'DNAM': struct.pack_into('<f', b, 4, 0.75 * 1.5)   # (Noah: "make 2hand attacks faster by 50% only while holding those 2 weapons")
     elif name == 'WNAM': b = struct.pack('<I', fid('STAT', '1st_fang'))
     elif name == 'DATA': b = bytearray(struct.pack('<IfH', 5000, 16.0, 38))

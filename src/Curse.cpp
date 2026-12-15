@@ -130,7 +130,7 @@ namespace coa
 		// (Noah: "The Stone's Whisper" - the Codex keeps Felldir's name until six altars are free; then the trial wears it)
 		std::string_view Title(int a_trial)
 		{
-			if (a_trial == gen::kTrial_whisper && FreedCount() >= 6) return "Felldir's Whisper";
+			(void)0;   // (Dec 15: Felldir removed - the trial keeps its own name)
 			return a_trial >= 0 && a_trial < kTrialCount ? gen::kTrials[a_trial].title : std::string_view{};
 		}
 		std::string_view BossName(int a_town) { return gen::kCityBosses[a_town].name; }

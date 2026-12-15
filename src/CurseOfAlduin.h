@@ -172,6 +172,8 @@ namespace coa
 		void             SpellModels();   // (Nov 29) every spell of ours its own animated model in the Magic menu (data loaded)
 		void             Shatter(const RE::NiPoint3& a_at, float a_radius);   // (Dec 14) the Spectral Javelin's burst
 		void             Wake(const RE::NiPoint3& a_at, const RE::NiPoint3& a_v, float a_dt);   // its wake in flight
+		void             FireBreath(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, float a_dt);   // (Dec 15) Alduin's Bane's breath
+		void             EmberSlash(const RE::NiPoint3& a_at, const RE::NiPoint3& a_dir, const RE::NiPoint3& a_right, float a_half, float a_dt);   // its ember slash
 		void             Shatter(const RE::NiPoint3& a_at, float a_radius);   // (Dec 14) the Spectral Javelin's burst
 		void             Wake(const RE::NiPoint3& a_at, const RE::NiPoint3& a_v, float a_dt);   // its wake in flight
 	}
@@ -435,6 +437,7 @@ namespace coa
 		int HandLookKey();     // (Noah, 2026-11-24) the look the class weapon in your right hand wears, or -1 (src/WeaponFx.cpp)
 		int JavelinLook(const RE::TESForm* a_w, bool a_left);   // the Spectral Javelin's look by its other hand's element (0 fire 1 frost 2 shock), or -1 if not it
 		bool HeldCard(std::string& a_title, std::string& a_text);   // the weapon in hand's card (its name, what it does at its tier)
+		void TickMagicCard();   // (Dec 15) a spell card that reads "undefined" filled with its own words
 		void TickItemCard();   // (Noah: the swords' item cards "way too long" - each tier's card tells only what it is and what that tier does; the charge bar hidden)
 		int              Get();            // -1 none chosen yet
 		RE::TESObjectARMO* Underwear();    // (Noah: no bare body) Underwear.esp's bra and underwear
@@ -989,6 +992,8 @@ namespace coa
 		void                  MarkDebuff(RE::Actor* a_a, int a_kind, float a_secs);
 		std::uint32_t         DebuffsOf(RE::FormID a_id);
 		float                 DebuffLeft(RE::FormID a_id, int a_kind);   // how much of that debuff's time is left (1 just laid, 0 gone)
+		RE::NiPoint3          LeadOn(const RE::NiPoint3& a_at);
+		void                  Sfx(gen::Sound a_s, const RE::NiPoint3* a_at, float a_vol = 1.0f, float a_gap = 0.0f);   // (Dec 15) an ElevenLabs sound, at most once a_gap s (no point: 2D)   // (Dec 15) a beam's start led on by your own movement so it stays on the hand
 		RE::NiPoint3          ViewmodelToWorld(const RE::NiPoint3& a_at);   // a point on the first-person arms where it shows on screen in the world's view
 		void                  DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz);   // (the Flask Lock Pistol in the hand: its turn in degrees and offset, tuned in game)
 		std::vector<RE::Actor*> LineHurt(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_radius, float a_share);   // every one of the dead along a line struck (share of one's health); those struck

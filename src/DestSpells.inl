@@ -174,6 +174,13 @@ void DestLoose(int a_k, bool a_dual)
 {
 	const int   t = DestTier(a_k);
 	const float mult = a_dual ? kDualMult : 1.0f, reach = a_dual ? kDualReach : 1.0f;
+	switch (a_k) {   // (Dec 15) each cast its own sound
+	case kFireball: Gun::Sfx(gen::Sound::sx_fireball_cast, nullptr, 0.8f); break;
+	case kIceLance: Gun::Sfx(gen::Sound::sx_icelance_cast, nullptr, 0.8f); break;
+	case kArcaneMissiles: Gun::Sfx(gen::Sound::sx_arcanemissiles_cast, nullptr, 0.7f); break;
+	case kVoidRift: Gun::Sfx(gen::Sound::sx_voidrift_cast, nullptr, 0.8f); break;
+	default: break;
+	}
 	switch (a_k) {
 	case kFireball: Fireball(t, mult, reach); break;
 	case kIceLance: IceLance(t, mult, reach); break;
@@ -249,6 +256,8 @@ void DestHeld(float a_delta)
 	auto hands = [&](int k) { return (pouring[0] == k ? 1 : 0) + (pouring[1] == k ? 1 : 0); };
 	// Chain Lightning: a bolt every 0.35 s while held
 	static float chain = 0;
+	if (hands(kChainLightning)) Gun::Sfx(gen::Sound::sx_chainlightning, nullptr, 0.5f, 1.3f);   // (Dec 15) the held spells' pulse
+	if (hands(kSunbeam)) Gun::Sfx(gen::Sound::sx_sunbeam, nullptr, 0.5f, 1.3f);
 	if (const int n = hands(kChainLightning); n && (chain -= a_delta) <= 0) {
 		g_castHand = pouring[1] == kChainLightning ? 1 : 0;   // (from the hand that holds it)
 		chain = 0.35f;
@@ -347,7 +356,20 @@ void DestRetire(float a_delta)
 	if ((check -= a_delta) > 0) return;
 	check = 5.0f;
 	auto* p = RE::PlayerCharacter::GetSingleton();
-	if (!p || !p->Is3DLoaded() || Get() != coffer::kDestruction) return;
+	if (!p || !p->Is3DLoaded()) return;
+	// (Noah, Dec 15, his pick "Remove them all": the old conjure spells out of the Necromancer's hands until its six undead are built -
+	// tonight's crash was one of their conjured wolves) every spell of a ladder no class offers any more is taken back
+	if (Get() == coffer::kSummoner) {
+		int m = 0;
+		for (int j = 0; j < static_cast<int>(coffer::kSpells.size()); ++j) {
+			const auto& s = coffer::kSpells[j];
+			if (s.cls != coffer::kSummoner || Kit::LadderLive(static_cast<int>(s.cls), s.ladderLabel)) continue;
+			if (auto* sp = Arcana::Spell(j); sp && p->HasSpell(sp)) { p->RemoveSpell(sp); ++m; }
+		}
+		if (m) logger::info("necromancer: {} of the old conjure spells taken back", m);
+		return;
+	}
+	if (Get() != coffer::kDestruction) return;
 	int n = 0;
 	for (int j = 0; j < static_cast<int>(coffer::kSpells.size()); ++j) {
 		const auto& s = coffer::kSpells[j];

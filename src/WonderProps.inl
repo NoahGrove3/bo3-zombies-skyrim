@@ -225,6 +225,18 @@ namespace Props
 		const RE::NiPoint3 turned = r1 * local.Dot(r0) + f1 * local.Dot(f0) + u1 * local.Dot(u0);
 		return cw.translate + (cur.pos - prev.pos) + turned;
 	}
+	// (Noah, Dec 15: "The beam still disconnects from the weapon it's being casted from when moving") a beam's start is read from
+	// the hand's place as the last frame left it, and its pieces are set down a frame after that: led on by where you are going, two
+	// frames of your own speed, so the beam stays on the wand or palm while you run
+	RE::NiPoint3 LeadOn(const RE::NiPoint3& a_at)
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (!p) return a_at;
+		RE::NiPoint3 v;
+		p->GetLinearVelocity(v);
+		const float dt = std::clamp(RE::GetSecondsSinceLastFrame(), 0.0f, 0.05f);
+		return a_at + v * (2.0f * dt);
+	}
 	bool PalmOrb(RE::NiPoint3& a_at)
 	{
 		auto* cam = RE::PlayerCamera::GetSingleton();
@@ -234,6 +246,7 @@ namespace Props
 		const auto& w = st->world;
 		a_at = w.translate + (w.rotate * kMuzzle) * w.scale;
 		if (b == 1) a_at = ViewmodelToWorld(a_at);
+		a_at = LeadOn(a_at);
 		return true;
 	}
 	// the beam: segments of the element's beam (tools/gauntlet.py gauntlet_beam_<el>.nif, 64 units along +Y) laid end to
@@ -364,9 +377,10 @@ namespace Props
 		for (auto& f : g_aray.segs) f.Detach();
 		g_aray.segs.clear();
 	}
-	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { BeamSound(3, gen::Sound::sx_arcane_travel_loop); PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f); }
+	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { Gun::Sfx(gen::Sound::sx_arcane_ray, nullptr, 0.5f, 1.3f); BeamSound(3, gen::Sound::sx_arcane_travel_loop); PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f); }
 	void CatBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b)
 	{
+		Gun::Sfx(gen::Sound::sx_cat_beam, nullptr, 0.5f, 1.3f);   // (Dec 15) the beam's pulse
 		BeamSound(2, gen::Sound::sx_poison_travel_loop);
 		const RE::NiPoint3 d = b - a;
 		const float len = d.Length();
@@ -472,7 +486,7 @@ namespace Props
 		av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.04f);
 		if (g_baneStorm > 0) return;
 		if (++g_baneSouls >= 20) {
-			g_baneSouls = 0, g_baneStorm = 10.0f, g_baneMeteor = 0;
+			g_baneSouls = 0, g_baneStorm = 8.0f, g_baneMeteor = 0;   // (Dec 15, World-Eater: a meteor storm round you for 8 s)
 			Forms::Play(gen::Sound::champ_arrive);
 			Hud::Banner("WORLD-EATER'S END - Alduin's shade answers", 3.0f);
 		} else if (g_baneSouls == 10 || g_baneSouls == 15) {
@@ -542,21 +556,9 @@ namespace Props
 		// down on the one struck, chasing it; where it lands the dead round it are struck hard (the heavy: BaneWind's tornado)
 		// (Noah, Nov 27 final - Alduin's Bane, Light: "Ash of Helgen") hits burn the dead to ash: the one struck catches fire, a
 		// patch of embers smoulders under it, and a moment later the fire spreads to those next to it (the meteors are gone)
-		if (!a_power) {
-			const float burn = FangBase() * BaneMult() * 0.45f;
-			if (!killed) Gun::Burn(a_z, burn, 4.0f, 0);
-			// (Noah, Nov 27 decision: "the light attack just does a fire explosion") Ash of Helgen as the Wonders page plays it: the fire
-			// pulled into the one struck until it pops (impact: drain), then the embers' mist rolling over the ground under it, and the
-			// fire spreading to those beside it
-			Gun::BakedAt("drain_fire", at, Gun::kBakedScale * 0.7f);
-			Gun::BakedAt("mist_fire", at, Gun::kBakedScale * 0.8f, 0.58f);
-			Tasks::Later(0.78f, [at, burn, h = a_z->GetHandle()] {
-				for (auto* f : Foes(at, 240.0f)) {
-					if (!f || f->IsDead() || f == h.get().get()) continue;
-					Gun::Burn(f, burn * 0.6f, 3.0f, 0);
-				}
-			});
-		}
+		// (Noah, Dec 15, his pick "World-Eater": the light's ember slash and the heavy's breath do the work) a blow that lands sets the
+		// struck alight
+		if (!killed) Gun::Burn(a_z, FangBase() * BaneMult() * 0.3f, 4.0f, 0);
 	}
 	// the Ranger's wind slash: a crescent of wind down the line from every swing - hit or not - that hurls the dead far away
 	// (Noah: "for Alduin's Bane and the Dragon Slayer, their light attacks should be a close-range area of damage, and the
@@ -581,46 +583,73 @@ namespace Props
 	// size meteor in 5m in front of the player and every 20 kills rains meteors on enemies for 10 seconds") a light swing: a
 	// long blade of pale light down the line through every one of the dead in its path, throwing them back; a heavy one: a
 	// meteor out of the sky 5 m before you, the dead round it struck hard and hurled away (the 20 souls' rain: TickBane)
+	// (Noah, Dec 15: "Alduin's bane needs its abilities remade" - his pick "World-Eater") Light: every swing, hit or not, flings a fast
+	// slash of embers and flame 8 m down the line, cutting every one of the dead it passes. Heavy: Alduin's own fire breath, an 8 m cone
+	// of real dragonfire poured from the blade for a second, burning all inside. Every 20 kills: a meteor storm round you for 8 s
+	// (TickBane). Its fire is our blade particles (src/WeaponFx.cpp EmberSlash, FireBreath) - flames, embers, sparks - never a card.
+	struct BaneSlash { RE::NiPoint3 at, dir, right; float gone = 0; std::unordered_set<RE::FormID> cut; };
+	std::vector<BaneSlash> g_baneSlash;
+	float g_baneBreath = 0, g_baneBreathTick = 0;
+	RE::NiPoint3 g_baneBreathDir{ 0, 1, 0 };
+	constexpr float kBaneSlashReach = 560.0f, kBaneSlashSpeed = 2600.0f, kBaneBreathReach = 560.0f, kBaneBreathSecs = 1.0f;
 	void BaneWind(RE::PlayerCharacter* p, bool a_power)
 	{
 		static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(5);
 		const auto now = std::chrono::steady_clock::now();
 		if (now - last < std::chrono::milliseconds(200)) return;   // (one swing heard from both bodies)
 		last = now;
-		if (!a_power) return;   // (Noah: the light attack is the meteor on each hit - FangHit; no slash)
-		// (Noah, then: "change Alduin's Bane heavy attack to a wind shockwave instead of a lingering tornado" - "Both together";
-		// "make the heavy attack one wind circle instead of 5 the attack range should be within 10m of the player")
-		// (Noah, Nov 27 decision: "Doesn't cast the tornado looking pillar from the preview" - "In front, like the preview") the
-		// Wonders page's white tornado: a pillar of white wind pours down 3 m before you; the dead near it are hurled away (the
-		// "insanely strong" throw kept), and a moment later every one of the dead round you staggers
 		const Aim aim = AimAt(400.0f);
-		RE::NiPoint3 dir = aim.dir; dir.z = 0;
+		RE::NiPoint3 dir = aim.dir;
 		if (dir.Length() < 0.01f) dir = { 0, 1, 0 };
 		dir.Unitize();
-		const RE::NiPoint3 c = p->GetPosition() + dir * 210.0f;
-		Gun::BakedAt("pillar_wind", c, Gun::kBakedScale, 0.2f);
-		Gun::BlastSound("lightmassive", c, 0.7f);
-		Tasks::Later(0.5f, [c]() {
-			for (auto* f : Foes(c, 450.0f)) {
-				auto* pl = RE::PlayerCharacter::GetSingleton();
-				if (!f || !pl || f->IsDead()) continue;
-				if (auto* proc = pl->GetActorRuntimeData().currentProcess) {
-					RE::NiPoint3 away = f->GetPosition() - c;
-					away.z = 0;
-					if (away.Length() < 1.0f) away = f->GetPosition() - pl->GetPosition(), away.z = 0;
-					if (away.Length() < 1.0f) away = { 0, 1, 0 };
-					away.Unitize();
-					proc->KnockExplosion(f, f->GetPosition() - away * 120.0f - RE::NiPoint3{ 0, 0, 90.0f }, 85.0f);
+		RE::NiPoint3 flat{ dir.x, dir.y, 0 };
+		if (flat.Length() < 0.01f) flat = { 0, 1, 0 };
+		flat.Unitize();
+		const RE::NiPoint3 right{ flat.y, -flat.x, 0 };
+		if (!a_power) {
+			g_baneSlash.push_back({ p->GetPosition() + RE::NiPoint3{ 0, 0, 95.0f } + flat * 60.0f, dir, right, 0.0f, {} });
+			{ const RE::NiPoint3 at = p->GetPosition() + flat * 120.0f; Gun::Sfx(gen::Sound::sx_bane_slash, &at, 0.9f); }   // (Dec 15)
+			logger::info("bane: an ember slash");
+			return;
+		}
+		g_baneBreath = kBaneBreathSecs, g_baneBreathTick = 0, g_baneBreathDir = dir;
+		{ const RE::NiPoint3 at = p->GetPosition() + flat * 150.0f; Gun::Sfx(gen::Sound::sx_bane_breath, &at, 1.0f); }   // (Dec 15)
+		logger::info("bane: Alduin's breath");
+	}
+	void TickBaneMoves(RE::PlayerCharacter* p, float a_delta)
+	{
+		for (auto& s : g_baneSlash) {
+			const float step = kBaneSlashSpeed * a_delta;
+			s.at += s.dir * step, s.gone += step;
+			WeaponFx::EmberSlash(s.at, s.dir, s.right, 95.0f, a_delta);
+			for (auto* f : Foes(s.at, 160.0f)) {
+				if (!f || f->IsDead() || !s.cut.insert(f->GetFormID()).second) continue;
+				if (Damage(f, FangBase() * BaneMult() * 1.0f, false, false, true)) BaneKilled(p);
+				else Gun::Burn(f, FangBase() * BaneMult() * 0.3f, 4.0f, 0);
+			}
+		}
+		std::erase_if(g_baneSlash, [](const BaneSlash& s) { return s.gone >= kBaneSlashReach; });
+		if (g_baneBreath > 0) {
+			g_baneBreath -= a_delta;
+			// (it follows where you look while you pour it)
+			const Aim aim = AimAt(400.0f);
+			if (aim.dir.Length() > 0.01f) g_baneBreathDir = aim.dir;
+			RE::NiPoint3 from = Gun::SwingFrom();
+			WeaponFx::FireBreath(Gun::LeadOn(from), g_baneBreathDir, a_delta);
+			if ((g_baneBreathTick -= a_delta) <= 0) {
+				g_baneBreathTick = 0.2f;
+				for (auto* f : Foes(from + g_baneBreathDir * (kBaneBreathReach * 0.5f), kBaneBreathReach * 0.6f)) {
+					if (!f || f->IsDead()) continue;
+					RE::NiPoint3 to = f->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f } - from;
+					const float d = to.Length();
+					if (d > kBaneBreathReach || d < 1.0f) continue;
+					to *= 1.0f / d;
+					if (to.Dot(g_baneBreathDir) < 0.82f) continue;   // (a cone of about 35 degrees either side)
+					if (Damage(f, FangBase() * BaneMult() * 0.4f, false, false, true)) BaneKilled(p);
+					else Gun::Burn(f, FangBase() * BaneMult() * 0.25f, 4.0f, 0);
 				}
-				if (Damage(f, FangBase() * BaneMult() * 1.6f, false, false, true)) BaneKilled(pl);
 			}
-		});
-		Tasks::Later(1.4f, [c]() {
-			for (auto* f : Foes(c, 1500.0f)) {
-				if (f && !f->IsDead() && f->GetPosition().GetDistance(c) > 450.0f) Stagger(f, 0.6f);
-			}
-		});
-		logger::info("bane: the white tornado");
+		}
 	}
 	// (Noah: "the dragon slayer sword ... is supposed to send lightning slashes similar to Alduin's Bane but not as strong in
 	// damage") the Spellsword's wonder: every swing looses a crescent of lightning down the line - a power attack a wider,
@@ -707,6 +736,7 @@ namespace Props
 			auto& vt = p->GetActorRuntimeData().voiceTimer;
 			if (vt > 0) vt = std::max(0.0f, vt - a_delta);
 		}
+		TickBaneMoves(p, a_delta);
 		if (g_baneStorm > 0) {  // Alduin's shade: meteors on the dead round you
 			g_baneStorm -= a_delta;
 			if ((g_baneMeteor -= a_delta) <= 0) {

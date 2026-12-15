@@ -49,6 +49,7 @@ void DeathMark(RE::Actor* a_a)
 {
 	if (!a_a || a_a->IsDead()) return;
 	g_deathMark[a_a->GetFormID()] = g_necroClock + kMarkSecs;
+	{ const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }; Gun::Sfx(gen::Sound::sx_death_mark, &at, 0.7f, 0.2f); }   // (Dec 15)
 	Gun::MarkDebuff(a_a, Gun::kDebuffWeak, kMarkSecs);
 	// (Dec 13 on film: the Soulcaller's soulpurple lit the whole body bright pink-violet - a glowing figure) a thin dark-violet film with a
 	// cold rim, Skyrim's enchantment membrane (tools/gen_esp.py deathmark)
@@ -60,6 +61,7 @@ void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 {
 	if (!a_p || !a_a) return;
 	g_deathMark.erase(a_a->GetFormID());
+	{ const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }; Gun::Sfx(gen::Sound::sx_soul_rip, &at, 0.85f, 0.12f); }   // (Dec 15)
 	// (its mark's film taken off with the soul)
 	static auto* mark = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kDeathMarkShader, gen::kPlugin);
 	if (mark)
@@ -144,6 +146,7 @@ void GreatbladeSwing(bool a_power)
 		sl.onHit = [](RE::Actor* a_f, bool) { if (a_f) Shadowburn(a_f, 3); };
 		Gun::Slash(sl);
 	});
+	{ const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ 0, 0, 90.0f }; Gun::Sfx(gen::Sound::sx_shadow_cleave, &at, 0.9f); }   // (Dec 15)
 	logger::info("greatblade: Shadow Cleave");
 }
 
@@ -381,6 +384,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		sl.shatterFx = "CurseOfAlduin\\fx\\acid_ball_burst.nif";
 		const float share = 0.25f * pw;
 		sl.onBurst = [t, share](const RE::NiPoint3& a_at) {
+			Gun::Sfx(gen::Sound::sx_sickle_acidball, &a_at, 0.9f);   // (Dec 15)
 			Gun::AreaHurt(a_at, kAcidBallR, share, "");
 			for (auto* f : NearFoes(a_at, kAcidBallR, 24)) Acidburn(f, t);
 			logger::info("moves: Acid Ball bursts ({:.0f},{:.0f},{:.0f})", a_at.x, a_at.y, a_at.z);
@@ -417,6 +421,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 			Gun::AreaHurt(me, kAcidWaveR, share, "");
 			for (auto* f : NearFoes(me, kAcidWaveR, 24)) { Acidburn(f, t); Gun::Knock(f, 0.3f); }
 		});
+		{ const RE::NiPoint3 at = me; Gun::Sfx(gen::Sound::sx_sickle_shockwave, &at, 0.9f); }   // (Dec 15)
 		logger::info("moves: Acid Shockwave (tier {})", t);
 		return;
 	}
@@ -534,6 +539,7 @@ void CarianBurst(const RE::NiPoint3& a_at, float a_r)
 void MagicPebble(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
 	const RE::NiPoint3 from = WandTip(a_p);
+	Gun::Sfx(gen::Sound::sx_carian_pebble, nullptr, 0.7f, 0.08f);   // (Dec 15)
 	RE::NiPoint3 dir = Gun::CrosshairPoint(4000.0f) - from;
 	if (dir.Length() < 50.0f) dir = Gun::SwingDir();
 	dir.Unitize();
@@ -559,6 +565,7 @@ void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w) { MagicPebble(a
 // Tier I, the Ricochet pebble: the pebble bounces from the one it strikes to the nearest other within 6 m, twice
 void PebbleFrom(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, RE::Actor* a_seek, float a_share, int a_bounces, std::vector<RE::FormID> a_hit)
 {
+	if (a_hit.empty()) Gun::Sfx(gen::Sound::sx_carian_pebble, nullptr, 0.6f, 0.08f);   // (Dec 15) a pebble leaving the wand
 	Gun::SlashSpec sl;
 	sl.model = "CurseOfAlduin\\fx\\carian_pebble.nif";
 	sl.from = a_from, sl.dir = a_dir, sl.keepFrom = true, sl.roll = 0.0f;

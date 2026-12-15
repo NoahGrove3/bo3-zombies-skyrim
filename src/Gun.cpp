@@ -1743,8 +1743,7 @@ namespace coa
 			RE::NiPoint3 f{ std::sin(yaw), std::cos(yaw), 0 }, up{ 0, 0, 1 };
 			const bool L = g_throw.left;
 			const float side = L ? -1.0f : 1.0f;
-			if (!a_first) f = f * g_jav3Flip;
-			RE::NiPoint3 r = RE::NiPoint3{ std::cos(yaw), -std::sin(yaw), 0 } * side * (a_first ? 1.0f : g_jav3Flip);   // (out, toward the throwing side)
+			RE::NiPoint3 r = RE::NiPoint3{ std::cos(yaw), -std::sin(yaw), 0 } * side;   // (out, toward the throwing side)
 			RE::NiPoint3 aim = f * std::cos(pitch) - up * std::sin(pitch);
 			// (Noah, 2026-11-26: "when using the wyrmspine javelin, my arm, when looking around, looks broken and my wrist is twisted
 			// when charging") in first person the arms hang off the camera: the throw's keys are the view's own - its forward, up and
@@ -1765,8 +1764,11 @@ namespace coa
 			const RE::NiPoint3 uaRest = nrm(r * 0.35f - up * 0.9f + f * 0.1f), faRest = nrm(f * 0.6f - up * 0.6f);
 			// (Dec 14, K1: in first person the cocked hand went up and behind the camera - the javelin seen hanging in the air with no hand)
 			// in first person it is drawn back only as far as the view still holds it: beside your head, the hand in sight at the right
-			const RE::NiPoint3 uaCock = a_first ? nrm(r * 0.75f - up * 0.35f + f * 0.3f) : nrm(r * 0.8f + up * 0.35f - f * 0.45f);
-			const RE::NiPoint3 faCock = a_first ? nrm(up * 0.7f + f * 0.6f + r * 0.1f) : nrm(up * 0.95f - f * 0.3f + r * 0.05f);
+			// (Noah, Dec 15: "my players wrist looks broken when holding the throw in 3rd person ... it looks good in first person") third
+			// person takes the first person's cocked hold - the hand up beside the head, the javelin over the shoulder - drawn back a
+			// little further since the arm is seen whole
+			const RE::NiPoint3 uaCock = a_first ? nrm(r * 0.75f - up * 0.35f + f * 0.3f) : nrm(r * 0.8f - up * 0.3f + f * 0.05f);
+			const RE::NiPoint3 faCock = a_first ? nrm(up * 0.7f + f * 0.6f + r * 0.1f) : nrm(up * 0.8f + f * 0.4f + r * 0.1f);
 			const RE::NiPoint3 uaRel = nrm(aim * 0.75f + up * 0.5f + r * 0.35f), faRel = nrm(aim + up * 0.2f);
 			const RE::NiPoint3 uaFol = nrm(f * 0.8f - up * 0.35f + r * 0.05f), faFol = nrm(f * 0.7f - up * 0.6f - r * 0.25f);
 			constexpr float tFollow = 0.62f;
@@ -1819,7 +1821,17 @@ namespace coa
 					auto flat = [&](RE::NiPoint3 v) { return nrm(v - want * v.Dot(want)); };
 					const RE::NiPoint3 pa = flat(palm), pb = flat(toYou);
 					if (pa.Length() > 0.5f && pb.Length() > 0.5f) {
-						const float ang = std::atan2(pa.Cross(pb).Dot(want), std::clamp(pa.Dot(pb), -1.0f, 1.0f));
+						// (Noah, Dec 15: switching views mid-hold "shaking the weapon and my hand really fast like a blur") near a half
+						// turn the roll's sign flipped frame to frame: it keeps the side it was turning to, eased, and starts afresh on
+						// a change of view
+						static float lastAng[2] = { 0, 0 };
+						static bool lastFirst = false;
+						float ang = std::atan2(pa.Cross(pb).Dot(want), std::clamp(pa.Dot(pb), -1.0f, 1.0f));
+						const int vi = a_first ? 1 : 0;
+						if (lastFirst != a_first) lastAng[0] = lastAng[1] = 0, lastFirst = a_first;
+						if (std::abs(ang - lastAng[vi]) > 3.0f) ang = lastAng[vi];
+						ang = lastAng[vi] + (ang - lastAng[vi]) * 0.35f;
+						lastAng[vi] = ang;
 						TurnBone(hd, AxisAngle(want, ang * w));
 					}
 				}
@@ -2374,6 +2386,12 @@ namespace coa
 			if (!a_a || a_kind < 0 || a_kind >= kDebuffKinds || a_a->IsDead()) return;
 			auto& m = g_debuffs[a_a->GetFormID()];
 			const float now = DebuffNow();
+			{   // (Dec 15) the element's own impact, heard where it lands
+				static const gen::Sound kImp[kDebuffKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
+					gen::Sound::sx_imp_poison, gen::Sound::sx_imp_void, gen::Sound::sx_imp_drain, gen::Sound::sx_imp_acid, gen::Sound::sx_imp_shadow };
+				const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f };
+				Sfx(kImp[a_kind], &at, 0.7f, 0.15f);
+			}
 			if (now + a_secs >= m[a_kind]) {   // (renewed: its ring full again)
 				m[a_kind] = now + a_secs;
 				g_debuffFrom[a_a->GetFormID()][a_kind] = now;
@@ -2402,6 +2420,19 @@ namespace coa
 			return m;
 		}
 		RE::NiPoint3 ViewmodelToWorld(const RE::NiPoint3& a_at) { return Props::ViewmodelToWorld(a_at); }
+		RE::NiPoint3 LeadOn(const RE::NiPoint3& a_at) { return Props::LeadOn(a_at); }
+		// (Noah, Dec 15: "make sounds in ElevenLabs for the mod's spells, weapon impacts and element impacts" - his picks Weapon impacts,
+		// Element impacts, Spell casts) each sound held to once every a_gap seconds, so a held beam pulses and a crowd's debuffs don't pile up
+		void Sfx(gen::Sound a_s, const RE::NiPoint3* a_at, float a_vol, float a_gap)
+		{
+			static std::unordered_map<int, std::chrono::steady_clock::time_point> last;
+			const auto now = std::chrono::steady_clock::now();
+			auto& l = last[static_cast<int>(a_s)];
+			if (a_gap > 0 && l.time_since_epoch().count() && now - l < std::chrono::duration<float>(a_gap)) return;
+			l = now;
+			if (a_at) Audio::Mine(a_s, *a_at, a_vol);
+			else Audio::Ui(a_s, a_vol);
+		}
 		void DevPistolPose(float a_rx, float a_ry, float a_rz, float a_ox, float a_oy, float a_oz)
 		{
 			const float v[6]{ a_rx, a_ry, a_rz, a_ox, a_oy, a_oz };

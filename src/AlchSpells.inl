@@ -79,7 +79,7 @@ RE::NiPoint3 AlchFrom()
 	auto* cam = RE::PlayerCamera::GetSingleton();
 	const bool first = cam && cam->IsInFirstPerson();
 	if (auto* root = p ? p->Get3D(first) : nullptr) {
-		if (auto* node = root->GetObjectByName(g_castHand == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) return first ? Gun::ViewmodelToWorld(node->world.translate) : node->world.translate;   // (Dec 12: where the palm shows)
+		if (auto* node = root->GetObjectByName(g_castHand == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) return Gun::LeadOn(first ? Gun::ViewmodelToWorld(node->world.translate) : node->world.translate);   // (Dec 12: where the palm shows)
 	}
 	return Gun::SwingFrom();
 }
@@ -261,6 +261,12 @@ void AlchLoose(int a_k, bool a_dual)
 {
 	const int   t = AlchTier(a_k);
 	const float mult = a_dual ? kDualMult : 1.0f, reach = (a_dual ? kDualReach : 1.0f) * AlchReach();
+	switch (a_k) {   // (Dec 15) each cast its own sound
+	case kFireSalts: Gun::Sfx(gen::Sound::sx_firesalts_cast, nullptr, 0.8f); break;
+	case kVoidSalts: Gun::Sfx(gen::Sound::sx_voidsalts_cast, nullptr, 0.8f); break;
+	case kDeathbell: Gun::Sfx(gen::Sound::sx_deathbell_cast, nullptr, 0.8f); break;
+	default: break;
+	}
 	switch (a_k) {
 	case kFireSalts: FireSalts(t, mult, reach); break;
 	case kVoidSalts: VoidSalts(t, mult, reach); break;
@@ -324,6 +330,7 @@ void AlchStreams(float a_delta)
 	for (int k : { static_cast<int>(kNightshade), static_cast<int>(kFrostSalts), static_cast<int>(kVampireDust) }) {
 		const int hands = (pouring[0] == k ? 1 : 0) + (pouring[1] == k ? 1 : 0);
 		if (!hands) continue;
+		Gun::Sfx(k == kNightshade ? gen::Sound::sx_nightshade : k == kFrostSalts ? gen::Sound::sx_frostsalts : gen::Sound::sx_vampiredust, nullptr, 0.45f, 1.3f);   // (Dec 15) the stream's pulse
 		g_castHand = pouring[1] == k ? 1 : 0;
 		const bool  dual = hands == 2;
 		const int   t = AlchTier(k);

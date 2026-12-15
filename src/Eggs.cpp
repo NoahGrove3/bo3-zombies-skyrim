@@ -423,6 +423,9 @@ namespace coa::Eggs
 
 		// ---- (Noah, 2026-11-19: the Wonder Easter Eggs design) Felldir the Old whispers through the altars: lines queued and
 		// spoken one after another, each with its words under the compass while it plays ----
+		// (Noah, Dec 15: "I want to remove the whole feldir lore and voice lines from the echo alter and my mod entirely") no line of
+		// the voice is queued or spoken any more - the steps it once named go on in silence
+		constexpr bool kVoiceGone = true;
 		struct Said { gen::Sound snd; std::string text; float secs; int card = -1; std::string file{}; };   // (file: a Talk line, played by its file)
 		// (Noah, 2026-11-24: the altar's Talk) Felldir's answers are files of their own (Sound\fx\CurseOfAlduin\altarvo\<key>.wav),
 		// played as the whispers are: one voice at a time, through Skyrim's UI output (the whispers' own, 0xB75FB)
@@ -458,7 +461,7 @@ namespace coa::Eggs
 		{
 			StopTalk();
 			auto* am = RE::BSAudioManager::GetSingleton();
-			if (!am || a_vol <= 0.001f) return;
+			if (kVoiceGone || !am || a_vol <= 0.001f) return;
 			{   // (his Sounds tab: Felldir speaks from the centre stone - under his voice, as a talk begins)
 				static auto last = std::chrono::steady_clock::now() - std::chrono::minutes(5);
 				if (std::chrono::steady_clock::now() - last > std::chrono::seconds(20)) Audio::Ui(gen::Sound::sx_felldir_appear, 0.5f);
@@ -499,6 +502,7 @@ namespace coa::Eggs
 		int              g_visited = -1;   // the city whose altar has whispered this visit (walk away and it may again)
 		bool Say(std::string_view a_key, std::string_view a_text)
 		{
+			if (kVoiceGone) return true;
 			for (const auto& w : gen::kWhispers) {
 				if (w.key == a_key) {
 					g_say.push_back({ w.sound, std::string(a_text), w.secs });
@@ -1890,7 +1894,7 @@ namespace coa::Eggs
 		void SayTalk(int a_p, bool a_all)   // its lines, one after another (a greeting or goodbye: one of them)
 		{
 			const auto& p = gen::kTalkPrompts[a_p];
-			if (!p.count) return;
+			if (kVoiceGone || !p.count) return;
 			const int one = a_all ? -1 : p.first + std::rand() % p.count;
 			for (int i = p.first; i < p.first + p.count; ++i) {
 				if (one >= 0 && i != one) continue;

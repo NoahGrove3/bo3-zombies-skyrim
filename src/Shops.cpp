@@ -1985,7 +1985,7 @@ namespace coa
 				}
 				// (Noah, 2026-11-24: "a Talk row in the altar menu") speak with the voice: its four topics, each opening to what you can ask
 				// (Noah, 2026-11-24: "the echo altar should be freed first to really converse with the echo altar") only a freed altar talks
-				const bool talkHere = t >= 0 && Curse::Freed(t);
+				const bool talkHere = false && t >= 0 && Curse::Freed(t);   // (Noah, Dec 15: Felldir and his voice removed from the mod)
 				const auto talk = talkHere && g_talkOpen > 0 ? Eggs::TalkRows(t, g_talkOpen) : std::vector<Eggs::TalkRow>{};
 				if (talkHere) rows.push_back(kSecTalk);
 				if (talkHere && g_open == kSecTalk) {
@@ -1996,7 +1996,7 @@ namespace coa
 						if (g_talkOpen == g) for (int q = 0; q < static_cast<int>(talk.size()) && q < 200; ++q) rows.push_back(kRowTalk + q);
 					}
 				}
-				const auto whispers = r ? Eggs::Whispers(TownOf(r)) : std::vector<Eggs::Whisper>{};
+				const auto whispers = std::vector<Eggs::Whisper>{};   // (Dec 15: the voice's whisper cards gone with him)
 				if (!whispers.empty()) {
 					rows.push_back(kSecWhispers);
 					// (Noah: "Whispers tab -> sub tabs with the wonders names -> whispers for that wonder") the voice, then the four
@@ -2569,11 +2569,11 @@ namespace coa
 					if (auto r = g_menuRef.get()) {
 						const int t = TownOf(r.get());
 						h.shrineShout = Curse::ClaimableShout(t);
-						h.whispers = Eggs::Whispers(t);  // (Noah: the hidden quest's whispers, a card more for each step found)
+						h.whispers = {};   // (Dec 15: Felldir removed)  // (Noah: the hidden quest's whispers, a card more for each step found)
 						h.whisperSpeaking = Eggs::Speaking();
 						h.whisperGroup = g_whOpen;
 						h.whisperNamed = Eggs::Named();
-						h.talkOn = t >= 0 && Curse::Freed(t);
+						h.talkOn = false;   // (Dec 15: Felldir removed)
 						for (int g = 1; g <= 4; ++g) h.talkAny[g] = !Eggs::TalkRows(t, g).empty(), h.talkNew[g] = Eggs::TalkNew(t, g);
 						h.talkTopic = g_talkOpen;
 						h.talkRows = g_talkOpen > 0 ? Eggs::TalkRows(t, g_talkOpen) : std::vector<Eggs::TalkRow>{};

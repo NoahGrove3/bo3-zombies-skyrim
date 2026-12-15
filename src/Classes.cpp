@@ -1658,7 +1658,8 @@ namespace coa::Classes
 			// (Noah, Dec 14, 23:03: "kind of blurry and it needs to look cooler as a wonder weapon" - his pick "Spectral shatter") a sharp
 			// crack of light, fine shards and sparks, a thin shock ring to the burst's edge, ghost wisps rising (src/WeaponFx.cpp Shatter)
 			WeaponFx::Shatter(a_at, radius);
-			Gun::BlastSound(kSnd[1], a_at, 0.8f + 0.2f * c);
+			(void)kSnd;
+			Gun::Sfx(gen::Sound::sx_jav_shatter, &a_at, 0.8f + 0.2f * c, 0.1f);   // (Dec 15, ElevenLabs)
 			std::vector<RE::ActorHandle> caught;
 			for (auto* f : NearFoes(a_at, radius, 24)) {
 				caught.push_back(f->GetHandle());
@@ -4453,6 +4454,56 @@ namespace coa::Classes
 		}
 		return false;
 	}
+	// a card whose words came out "undefined" or empty: filled with what our plugin says of the item by that name
+	void FixBlankCard(RE::ItemCard* a_card, RE::GFxMovieView* a_movie, const char* a_update, const std::string& a_name)
+	{
+		if (!a_card || !a_card->view) return;
+		bool blank = false;
+		for (const char* f : { "description", "effects" }) {
+			RE::GFxValue v;
+			if (a_card->obj.GetMember(f, &v) && v.IsString() && v.GetString() && std::string_view(v.GetString()).find("undefined") != std::string_view::npos) blank = true;
+		}
+		if (!blank) return;
+		static std::unordered_map<std::string, std::string> texts;
+		if (texts.empty()) {
+			auto* dh = RE::TESDataHandler::GetSingleton();
+			auto keep = [&](RE::TESForm* f, const std::string& t) { if (f && f->GetName() && f->GetName()[0] && !t.empty()) texts.try_emplace(f->GetName(), t); };
+			auto ours = [](RE::TESForm* f) { return f && f->GetFile(0) && f->GetFile(0)->GetFilename() == gen::kPlugin; };
+			for (auto* w : dh->GetFormArray<RE::TESObjectWEAP>()) if (ours(w)) { RE::BSString d; w->GetDescription(d, w); keep(w, d.c_str()); }
+			for (auto* a : dh->GetFormArray<RE::TESObjectARMO>()) if (ours(a)) { RE::BSString d; a->GetDescription(d, a); keep(a, d.c_str()); }
+			for (auto* sp : dh->GetFormArray<RE::SpellItem>()) if (ours(sp)) {
+				RE::BSString d; sp->GetDescription(d, sp);
+				std::string t = d.c_str();
+				if (t.empty()) for (auto* e : sp->effects) if (e && e->baseEffect && e->baseEffect->magicItemDescription.c_str() && e->baseEffect->magicItemDescription.c_str()[0]) { t = e->baseEffect->magicItemDescription.c_str(); break; }
+				keep(sp, t);
+			}
+			texts.try_emplace("", "");
+		}
+		std::string want;
+		for (const auto& [n, t] : texts) if (!n.empty() && a_name.rfind(n, 0) == 0 && t.size() > want.size()) want = t;
+		if (want.empty()) want = "A weapon of the Curse of Alduin.";
+		RE::GFxValue text;
+		a_card->view->CreateString(&text, want.c_str());
+		for (const char* f : { "description", "effects" }) {
+			RE::GFxValue v;
+			if (!a_card->obj.GetMember(f, &v) || !v.IsString() || !v.GetString() || !v.GetString()[0] || std::string_view(v.GetString()).find("undefined") != std::string_view::npos) a_card->obj.SetMember(f, text);
+		}
+		if (a_movie) a_movie->Invoke(a_update, nullptr, &a_card->obj, 1);
+		if (static int said = 0; said++ < 20) logger::info("cards: {} read undefined - filled: {}", a_name, want);
+	}
+	// the Magic menu's card too: a spell of ours that reads "undefined" gets its own words
+	void TickMagicCard()
+	{
+		auto* ui = RE::UI::GetSingleton();
+		if (!ui || !ui->IsMenuOpen(RE::MagicMenu::MENU_NAME)) return;
+		auto menu = ui->GetMenu<RE::MagicMenu>();
+		if (!menu || !menu->uiMovie) return;
+		auto* card = menu->GetRuntimeData().itemCard;
+		if (!card || !card->obj.IsObject() || !card->view) return;
+		RE::GFxValue name;
+		if (!card->obj.GetMember("name", &name) || !name.IsString() || !name.GetString()) return;
+		FixBlankCard(card, menu->uiMovie.get(), "_root.Menu_mc.UpdateItemCardInfo", name.GetString());
+	}
 	void TickItemCard()
 	{
 		auto* ui = RE::UI::GetSingleton();
@@ -4484,10 +4535,14 @@ namespace coa::Classes
 		};
 		std::string want;
 		const Card* c = nullptr;
-		for (const auto& k : kCards) if (nm.rfind(k.name, 0) == 0) { c = &k; break; }
+		// (Noah, Dec 15: "the tier 3 herbalists sickle doesn't have a inventory description in its card" - its name with a tier word
+		// before or after it) found wherever its name stands in the card's title, its tier from " I/II/III" or the word Legendary
+		std::size_t at = std::string::npos;
+		for (const auto& k : kCards) if ((at = nm.find(k.name)) != std::string::npos) { c = &k; break; }
 		if (c) {
-			const std::string rest = nm.substr(std::strlen(c->name));
-			const int t = rest.rfind(" III", 0) == 0 || rest.find("Ascend") != std::string::npos ? 3 : rest.rfind(" II", 0) == 0 ? 2 : rest.rfind(" I", 0) == 0 ? 1 : 0;
+			const std::string rest = nm.substr(at + std::strlen(c->name));
+			const bool legend = nm.find("Legendary") != std::string::npos;
+			const int t = legend || rest.rfind(" III", 0) == 0 || rest.find("Ascend") != std::string::npos ? 3 : rest.rfind(" II", 0) == 0 ? 2 : rest.rfind(" I", 0) == 0 ? 1 : 0;
 			want = c->base;   // (Noah, Nov 27: every move unlocked so far - a tier keeps the ones before it)
 			for (int i = 0; i < t && i < 3; ++i) if (c->tier[i]) want += std::string(" ") + c->tier[i];
 		}
@@ -4501,7 +4556,12 @@ namespace coa::Classes
 			const int t = std::clamp(Kit::ArmourTier(k), 0, 3);
 			want = std::string(c->base) + " " + std::to_string(5 + 5 * t) + "% less harm taken." + (t >= 1 ? std::string(" ") + c->tier[t - 1] : std::string{});
 		}
-		if (!c) return;
+		if (!c) {
+			// (Noah, Dec 15: "PLEASE MAKE SURE EVERY WEAPON SPELL AND TIERS ON ALL MY MODS WEAPONS HAVE DESCRIPTIONS") any other card that
+			// reads "undefined" or nothing gets its item's own description from our plugin (its DESC, or its first effect's)
+			FixBlankCard(card, menu->uiMovie.get(), "_root.Menu_mc.UpdateItemCardInfo", nm);
+			return;
+		}
 		// the field the card shows its text from: whichever holds the long one (or the effects line)
 		const char* field = nullptr;
 		for (const char* f : { "description", "effects" }) {   // (the one with tiers in it, else the one with any text, else effects)
@@ -4760,6 +4820,7 @@ namespace coa::Classes
 		const auto now = std::chrono::steady_clock::now();
 		if (now - last < std::chrono::milliseconds(200)) return;   // (one swing heard from both bodies)
 		last = now;
+		if (!a_power) { const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ 0, 0, 100.0f }; Gun::Sfx(gen::Sound::sx_slayer_swing, &at, 0.7f); }   // (Dec 15)
 		if (a_power) {
 			Audio::LoopStart(7106, gen::Sound::sx_slayer_heavy_loop, p), Audio::LoopVolume(7106, 0.6f);   // (his Sounds tab: the five seconds of golden fire)
 			Tasks::Later(5.0f, [] { Audio::LoopStop(7106, 700); });
