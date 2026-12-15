@@ -752,3 +752,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Rapier, Silver Reaping Scythe, The Wandering Star (Tablet copy), Bloodmoon Scythe, Aetherium Disc Blade, Harkon's Bloodbite, Razor of
   Dagon, Grasp of Apocrypha, Skyforge Thunder Maul, Spriggan's Heartroot, Frostbite Egg Sac, Tusk of the Herd - out of the pool at the
   next build. "at 9:30, we will complete the whole doc."
+- **All the pictures in; more out of the pool; abilities on every swing (Dec 14, 21:48):** every weapon now has its picture
+  (references/eleven/01-50). Also out of the Tablet's pool: "I want weapons 11 and 12 removed as well. I also want to remove 18 and 20. And
+  I want to remove 27 and 28 and 37 also 38 and 39" (Talons of Woe, Wyrmspine Pike, The Jester's Cane, Chaurus Fang, Sweetroll of the
+  Damned, Lil' Atronach, Soul Cairn Lantern, Stalhrim Shatter Axe, Daedra Heart Flail) - 15 stay. "For weapon abilities ... I want them to
+  activate even if I'm not hitting an enemy with it. So a light attack ability should show on a light attack swing even if I'm not hitting
+  an enemy, unless it is supposed to mark the enemy, like the summoner scythe, or it gives a debuff." Bugs: "only certain weapons would work
+  to break the Echo Alter Trial seals. Like throwing the javelin wouldn't break the seal. So I need all magic and physical weapons including
+  throwables, to be able to break the seal after the elite has fallen"; "the Inventory slide speed increasing only happens after I use the
+  test kit."

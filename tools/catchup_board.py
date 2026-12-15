@@ -6,7 +6,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 OUT = sys.argv[1]; SP = sys.argv[2] if len(sys.argv) > 2 else ''
-REMOVED = {7, 8, 14, 16, 23, 24, 29, 30, 32, 33, 34, 35}   # (Noah, Dec 14, 19:37: out of the Tablet of Mysteries' loot pool)
+REMOVED = {7, 8, 11, 12, 14, 16, 18, 20, 23, 24, 27, 28, 29, 30, 32, 33, 34, 35, 37, 38, 39}   # (Noah, Dec 14, 19:37 and 21:48: out of the Tablet of Mysteries' loot pool)
 d = json.load(open('docs/workshop/v2/data.json'))
 E_ = html.escape
 def img(p, w=360):
@@ -53,7 +53,8 @@ todo = [('Weapon effects, all redone', ['Every weapon effect becomes real 3D eff
         ("Alduin's Bane", ['Model identical to Picture 1: the black dragon-bone blade, serrated edge, gold runes, wing crossguard, dragon skull with red glowing eyes, scaled grip with gold bands, claw pommel holding the ember orb.', 'Glowing ember cracks down the blade, smoke and embers coming off it, the eyes and the orb glowing.', 'New moves - asked before they are built.']),
         ('Wands', ['The wands must look much cooler and better made - new models from his ElevenLabs pictures (#1-3 below).', 'Beams still not connecting to the wand or hand while moving - unfinished; fix so the beam stays on the tip or palm every frame.']),
         ('Spellsword class', ['Polish the whole class: its six touch spells, the imbue on the blade, the rapier model (#4 below), its signature ability and wonder.']),
-        ('Tablet of Mysteries', ['Take #7, 8, 14, 16, 23, 24, 29, 30, 32, 33, 34 and 35 out of the loot pool (his pick, Dec 14).', 'Every weapon left in it rebuilt from his picture below, 99% identical.']),
+        ('Tablet of Mysteries', ['Take #7, 8, 11, 12, 14, 16, 18, 20, 23, 24, 27, 28, 29, 30, 32, 33, 34, 35, 37, 38 and 39 out of the loot pool (his picks, Dec 14). 15 stay.', 'Every weapon left in it rebuilt from his picture below, 99% identical.']),
+        ('Weapon abilities and bugs (Dec 14, 21:48)', ['Every weapon ability shows on its swing even with no enemy hit (a light ability on any light swing) - except marks and debuffs, which only show on an enemy actually hit.', 'The Echo Altar trial seals: every magic and physical weapon, throwables included (the javelin did not), breaks a seal once the elite has fallen.', 'The fast inventory scrolling only starts after the test kit is used - find what the kit leaves behind.']),
         ('Still open from the Dec 14 playtests', ['K1 javelin in third person: the arm goes up in front and the point faces back (first person fixed).', "K4/K9 coloured icons - from each item's own art; ElevenLabs sheets only for the Tablet weapons, Dragon Priest weapons and armour.", 'K5 greatblade depth and skull - built, to check.', 'K2, K8 built, to check in game. K13/K14 need his controller.']),
         ('Workshop', ['Rebuild the whole workshop from these notes once the effect pass is in (it has not been rebuilt since Dec 12).'])]
 done = [('Dec 13', ["The Summoner became the Necromancer: the scythe and Bonelord's Greatblade built from his pictures and installed; Death Mark, Soul Rip, Soul-fed Blade; Shadow Cleave on the greatblade; the Bonelord (Bone Colossus) with violet fire, one at a time.", 'Cleanup of old assets moved to _to_delete.', 'The road to release set (Necromancer, Tablet and Priest weapons, Alchemist and Battle-mage polish, Spellsword, Necromancer summons, Alduin\'s Bane, Easter eggs, High Hrothgar, then his full playthrough).']),
