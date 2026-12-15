@@ -196,3 +196,14 @@ He asks for a full audit of every item in this file, each one checked as actuall
 - K13/K14 need his controller: keys arriving with pad use are now logged and ignored for the mode switch; mouse look dropped in controller mode.
 - Found: his 17:23 crash was in Scaleform under our HUD's 30 path sets a frame (cut to a tenth); his 16:40 crash came right after spell
   carriers were deleted from outside (they now end their own flight).
+
+### Dec 14, late (build 995e5ba, installed)
+- Tablet pool = his 11 (Gravebell, Riverstone, Wyrmtooth, Rimewick, Eclipse, Bonereaper, Voice of the Mountain, Soulrender, Mace of the
+  Bound, Giant's Toe Club, Ward-Shield). Four he kept are not in the game yet and need building as new weapons: Dwemer Piston Lance,
+  Whisper Edge, Azura's Fallen Star, Hagraven's Fetish (board #21, 25, 31, 36).
+- A light swing that hits nothing still lets its power out (Voice of the Mountain's gust, Gravebell's toll on every 5th, Riverstone's
+  split stone, Giant's Toe Club's thump); debuffs, freezes, bleeds, brands and souls only on a struck enemy. Class weapons and wonders
+  already fire on the swing. Dragon Priest weapons: their lights are all debuffs (shackle, blind...) - to check their heavies.
+- Trial seals: any blow in reach, or any cast, shot or throw aimed within 1.6 m of the seal from up to 30 m (javelin included).
+- Not yet: the fast inventory scroll after the test kit (needs his controller log); javelin third person (dev javflip to try).
+
