@@ -361,6 +361,86 @@ namespace coa::WeaponFx
 			{ "curseofalduin\\wyrmspine\\wyrmspine.nif", 2, {
 				{ 3, 0, 11.2f, 25.2f, 0.8f, 0.8f, 1.4f, 2.8f, 2.4f, 4.0f, 10.0f, 4.0f, 3.0f, 1.6f, 16.0f, 0.56f, 1.8f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } },
 				{ 0, 0, 10.0f, 22.0f, 0.6f, 0.6f, 1.2f, 1.52f, 0.4f, 6.0f, 14.0f, 6.0f, 6.0f, 1.8f, 30.0f, 0.9f, 2.6f, { 0.92f, 0.98f, 1.0f }, { 0.35f, 0.65f, 1.0f } } } },
+			// (Noah, Dec 15: "make them all as good as the ones currently shown in the other previews") the Tablet's and the Dragon
+			// Priests' weapons: each its own element shed off its striking part (tools/addemitters.py --spread)
+			// the Gravebell Mace (its toll stuns): faint brass motes humming off the bell, a thin pale ring-dust
+			{ "curseofalduin\\tablet\\gravebell.nif", 2, {
+				{ 0, 0, 5.0f, 14.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 1.0f, 0.9f, 0.6f }, { 0.6f, 0.45f, 0.2f } },
+				{ 3, 0, 3.0f, 8.0f, 0.7f, 1.0f, 1.8f, 2.2f, 2.0f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.35f, 1.8f, { 0.75f, 0.7f, 0.6f }, { 0.3f, 0.28f, 0.24f } } } },
+			// the Riverstone Halberd (river water): drops of water falling off the stone head, a little spray mist
+			{ "curseofalduin\\tablet\\riverstone.nif", 2, {
+				{ 0, 0, 6.0f, 16.0f, 0.7f, 0.6f, 1.2f, 1.2f, 0.7f, -4.0f, 2.0f, 6.0f, -140.0f, 0.6f, 6.0f, 0.9f, 1.6f, { 0.85f, 0.95f, 1.0f }, { 0.35f, 0.55f, 0.75f } },
+				{ 3, 0, 3.0f, 9.0f, 0.7f, 1.0f, 1.8f, 2.4f, 2.2f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.4f, 1.8f, { 0.7f, 0.85f, 0.95f }, { 0.3f, 0.45f, 0.6f } } } },
+			// the Rimewick Quarterstaff (frost; its two heads only): frost mist off the iron heads, ice motes from the lantern glass
+			{ "curseofalduin\\tablet\\lanternwick.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.8f, 1.0f, 1.8f, 2.4f, 2.4f, 5.0f, 12.0f, 4.0f, -3.0f, 1.2f, 18.0f, 0.6f, 1.8f, { 0.7f, 0.88f, 1.0f }, { 0.25f, 0.4f, 0.6f } },
+				{ 0, 0, 5.0f, 12.0f, 0.3f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.95f, 1.0f, 1.0f }, { 0.45f, 0.7f, 1.0f } } } },
+			// the Eclipse Edge (frost and sun by turns): frost mist and golden sun motes off the blade together
+			{ "curseofalduin\\tablet\\eclipse.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 2.6f, 2.4f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.5f, 1.8f, { 0.65f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } },
+				{ 0, 0, 6.0f, 16.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 1.0f, 0.92f, 0.6f }, { 0.9f, 0.5f, 0.1f } } } },
+			// the Bonereaper (the dead rise for you): pale grave mist off the bone blade, bone shards drifting down
+			{ "curseofalduin\\reapers\\skeleton.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 3.0f, 2.4f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.5f, 1.8f, { 0.75f, 0.85f, 0.7f }, { 0.25f, 0.3f, 0.22f } },
+				{ 4, 0, 3.0f, 9.0f, 0.8f, 0.6f, 1.1f, 1.2f, 0.5f, 4.0f, 10.0f, 6.0f, -20.0f, 1.4f, 10.0f, 0.9f, 1.8f, { 0.95f, 0.93f, 0.85f }, { 0.6f, 0.56f, 0.48f } } } },
+			// the Wyrmtooth Scythe (bleeding): dark blood drops falling off the teeth
+			{ "curseofalduin\\reapers\\dragonteeth.nif", 1, {
+				{ 0, 0, 5.0f, 14.0f, 0.7f, 0.6f, 1.2f, 1.1f, 0.8f, -4.0f, 2.0f, 6.0f, -140.0f, 0.6f, 6.0f, 0.9f, 1.2f, { 0.75f, 0.05f, 0.04f }, { 0.3f, 0.0f, 0.0f } } } },
+			// Voice of the Mountain (the Thu'um): pale wind wisps torn off the stone head, fine grit blown with it
+			{ "curseofalduin\\tablet\\fushammer.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 2.8f, 2.6f, 5.0f, 12.0f, 30.0f, 4.0f, 1.2f, 40.0f, 0.45f, 1.8f, { 0.88f, 0.92f, 0.95f }, { 0.45f, 0.5f, 0.55f } },
+				{ 0, 0, 4.0f, 12.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 24.0f, 8.0f, 1.6f, 30.0f, 0.9f, 1.4f, { 0.85f, 0.82f, 0.75f }, { 0.4f, 0.38f, 0.34f } } } },
+			// Soulrender (souls): blue soul wisps rising from the cracked gem, cold motes off the ebony
+			{ "curseofalduin\\tablet\\soulrender.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.2f, 1.0f, 1.8f, 2.2f, 2.4f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.6f, 1.8f, { 0.55f, 0.7f, 1.0f }, { 0.15f, 0.2f, 0.55f } },
+				{ 0, 0, 5.0f, 14.0f, 0.6f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.8f, 0.9f, 1.0f }, { 0.3f, 0.4f, 1.0f } } } },
+			// the Mace of the Bound (Molag Bal's violet brand): violet shadow mist off the spiked head, violet motes
+			{ "curseofalduin\\tablet\\bound.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 2.8f, 2.6f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.6f, 1.8f, { 0.55f, 0.25f, 1.0f }, { 0.15f, 0.04f, 0.3f } },
+				{ 0, 0, 6.0f, 16.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
+			// the Giant's Toe Club (earth): dust shaken off the bone and rope, a few grit specks falling
+			{ "curseofalduin\\tablet\\giantclub.nif", 2, {
+				{ 2, 0, 3.0f, 10.0f, 0.7f, 1.0f, 1.8f, 2.6f, 2.4f, 5.0f, 12.0f, 4.0f, -2.0f, 1.2f, 18.0f, 0.3f, 1.8f, { 0.55f, 0.48f, 0.38f }, { 0.35f, 0.3f, 0.24f } },
+				{ 0, 0, 3.0f, 10.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, -2.0f, 4.0f, 6.0f, -90.0f, 1.6f, 30.0f, 0.9f, 1.0f, { 0.6f, 0.52f, 0.4f }, { 0.35f, 0.3f, 0.24f } } } },
+			// the Jailor's Keyhammer (shackles): cold grey-blue spectral motes off the iron head
+			{ "curseofalduin\\priests\\vahlok_keyhammer.nif", 2, {
+				{ 0, 0, 5.0f, 14.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.75f, 0.85f, 1.0f }, { 0.3f, 0.38f, 0.55f } },
+				{ 3, 0, 2.0f, 6.0f, 0.7f, 1.0f, 1.8f, 2.2f, 2.0f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.35f, 1.8f, { 0.6f, 0.68f, 0.8f }, { 0.25f, 0.28f, 0.35f } } } },
+			// the Mistblade (blinding fog): white fog rolling off the blade
+			{ "curseofalduin\\priests\\nahkriin_mistblade.nif", 2, {
+				{ 3, 0, 10.0f, 24.0f, 0.7f, 1.0f, 1.8f, 3.0f, 2.8f, 1.0f, 5.0f, 4.0f, -2.0f, 1.2f, 18.0f, 0.5f, 1.8f, { 0.92f, 0.94f, 0.96f }, { 0.5f, 0.52f, 0.55f } },
+				{ 0, 0, 3.0f, 8.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 1.0f, 1.0f, 1.0f }, { 0.6f, 0.65f, 0.7f } } } },
+			// the Windcutter (wind): pale cyan wind wisps streaming off the edge, fine motes from its runes
+			{ "curseofalduin\\priests\\volsung_windcutter.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 2.6f, 2.6f, 5.0f, 12.0f, 30.0f, 4.0f, 1.2f, 40.0f, 0.45f, 1.8f, { 0.75f, 0.92f, 1.0f }, { 0.3f, 0.45f, 0.55f } },
+				{ 0, 0, 5.0f, 14.0f, 0.4f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 20.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.85f, 0.97f, 1.0f }, { 0.35f, 0.65f, 0.85f } } } },
+			// the Glacier Greatsword (freezing): frost mist sinking off the ice blade, ice shards falling
+			{ "curseofalduin\\priests\\zahkriisos_greatsword.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 3.0f, 2.6f, 1.0f, 5.0f, 4.0f, -4.0f, 1.2f, 18.0f, 0.6f, 1.8f, { 0.7f, 0.88f, 1.0f }, { 0.25f, 0.4f, 0.6f } },
+				{ 4, 0, 4.0f, 12.0f, 0.8f, 0.6f, 1.1f, 1.2f, 0.5f, 4.0f, 10.0f, 6.0f, -20.0f, 1.4f, 10.0f, 0.9f, 1.8f, { 0.85f, 0.95f, 1.0f }, { 0.45f, 0.7f, 1.0f } } } },
+			// the Storm Blade (lightning): blue-white sparks snapping off the edge and the guard's bolts
+			{ "curseofalduin\\priests\\otar_stormblade.nif", 1, {
+				{ 0, 0, 8.0f, 26.0f, 0.7f, 0.15f, 0.35f, 1.2f, 0.3f, 20.0f, 50.0f, 40.0f, 0.0f, 3.0f, 120.0f, 0.9f, 3.0f, { 0.85f, 0.92f, 1.0f }, { 0.3f, 0.5f, 1.0f } } } },
+			// the Sacrifice Knife (poison): green poison vapour off the obsidian, sick green motes
+			{ "curseofalduin\\priests\\rahgot_dagger.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 2.2f, 2.4f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.55f, 1.8f, { 0.4f, 0.85f, 0.25f }, { 0.1f, 0.3f, 0.06f } },
+				{ 0, 0, 5.0f, 12.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.75f, 1.0f, 0.4f }, { 0.1f, 0.45f, 0.05f } } } },
+			// the Grief Blade (a wail): pale grieving wisps off the blade, motes from its crystal
+			{ "curseofalduin\\priests\\krosis_griefblade.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 2.6f, 2.4f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.45f, 1.8f, { 0.8f, 0.78f, 0.95f }, { 0.3f, 0.28f, 0.45f } },
+				{ 0, 0, 5.0f, 12.0f, 0.5f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.95f, 0.92f, 1.0f }, { 0.55f, 0.5f, 0.85f } } } },
+			// the Sealbreaker (green; armour shattered): stone grit and green motes off the axe head and its seal
+			{ "curseofalduin\\priests\\hevnoraak_sealbreaker.nif", 2, {
+				{ 0, 0, 6.0f, 16.0f, 0.6f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.6f, 1.0f, 0.5f }, { 0.1f, 0.5f, 0.1f } },
+				{ 2, 0, 2.0f, 7.0f, 0.7f, 1.0f, 1.8f, 2.4f, 2.2f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.3f, 1.8f, { 0.5f, 0.55f, 0.45f }, { 0.3f, 0.32f, 0.28f } } } },
+			// Nightcaller's Scythe (sleep and nightmare): a dark dream mist off the blade, dim violet-blue motes
+			{ "curseofalduin\\reapers\\daedric.nif", 2, {
+				{ 3, 0, 8.0f, 20.0f, 0.7f, 1.0f, 1.8f, 3.0f, 2.6f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.6f, 1.8f, { 0.4f, 0.35f, 0.85f }, { 0.1f, 0.08f, 0.3f } },
+				{ 0, 0, 5.0f, 14.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.7f, 0.7f, 1.0f }, { 0.25f, 0.2f, 0.7f } } } },
+			// the Arcane Maul (magic): arcane blue motes and mist off its crystal head
+			{ "curseofalduin\\priests\\morokei_maul.nif", 2, {
+				{ 0, 0, 7.0f, 20.0f, 0.4f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 0.75f, 0.88f, 1.0f }, { 0.2f, 0.4f, 1.0f } },
+				{ 3, 0, 8.0f, 20.0f, 0.4f, 1.0f, 1.8f, 2.4f, 2.4f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.6f, 1.8f, { 0.45f, 0.6f, 1.0f }, { 0.12f, 0.18f, 0.5f } } } },
 		};
 		constexpr int kKinds = 6;   // 0 spark, 1 flame, 2 smoke, 3 mist, 4 shard, 5 glint
 		constexpr const char* kPools[kKinds] = { "CurseOfAlduin\\fx\\pe_ember.nif", "CurseOfAlduin\\fx\\pe_flame.nif", "CurseOfAlduin\\fx\\pe_smoke.nif", "CurseOfAlduin\\fx\\pe_mist.nif",

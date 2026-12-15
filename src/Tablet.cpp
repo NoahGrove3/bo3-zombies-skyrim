@@ -1393,6 +1393,7 @@ namespace coa::Tablet
 		} else if (id == "fushammer") {   // (Voice of the Mountain; Noah's pick, Nov 29: Gale Hammer) each hit throws a gust through the
 			// one struck that pushes the dead behind it back too
 			Gun::Knock(a_target, 0.6f);
+			{ const RE::NiPoint3 at = Mid(a_target); Gun::Sfx(gen::Sound::sx_imp_wind, &at, 0.7f, 0.15f); }   // (Dec 15)
 			Gun::ElemBurst(3, Mid(a_target), 0.4f, 0.0f, 0.5f);
 			if (p) {
 				RE::NiPoint3 d = tp - p->GetPosition();

@@ -122,6 +122,7 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 		sl.shatterFx = DestFx("arcane_hit");
 		sl.onHit = [a_t, a_mult](RE::Actor* a, bool) {
 			if (!a || a->IsDead()) return;
+			{ const RE::NiPoint3 at = Gun::FoeCentre(a); Gun::Sfx(gen::Sound::sx_imp_arcane, &at, 0.7f, 0.12f); }   // (Dec 15)
 			DestHurt(a, 0.28f * AlchPow(a_t) * a_mult);
 			if (a_t >= 3 && a->IsDead())   // (Legendary, his pick: each kill gives a little magicka back)
 				if (auto* pp = RE::PlayerCharacter::GetSingleton()) pp->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, 5.0f);
@@ -311,6 +312,7 @@ void DestHeld(float a_delta)
 		if ((sunHurt -= a_delta) <= 0) {
 			sunHurt = 0.1f;
 			const auto struck = Gun::LineHurt(from, to, 70.0f * reach, 0.04f * AlchPow(t) * mult);   // (40% of a zombie's health a second)
+			if (!struck.empty()) { const RE::NiPoint3 at = Gun::FoeCentre(struck.front()); Gun::Sfx(gen::Sound::sx_imp_sun, &at, 0.6f, 0.6f); }   // (Dec 15)
 			if (!struck.empty() && static_cast<int>(g_alchClock * 10.0f) % 3 == 0) Gun::QueueFx(DestFx("sun_hit"), Gun::FoeCentre(struck.front()), 1.0f, 0.0f, 0.5f, false);
 		}
 		if (t >= 3 && (scorch -= a_delta) <= 0) {   // (Legendary, his pick: it scorches the ground where it ends)

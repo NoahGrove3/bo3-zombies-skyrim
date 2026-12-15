@@ -42,5 +42,47 @@ def main(nif, blade, hots, step=2.6):
     print(nif, n, 'edge', k, 'glowing')
 
 
+def world(nif):
+    """every shape's vertices in the NIF's own space (through its parents), by shape name (tools/modelconv/nifshapes.cpp)"""
+    out = subprocess.run([str(TOOLS / 'nifshapes'), nif, 'world'], capture_output=True, text=True, check=True).stdout.split('\n')
+    root, S = out[0].split(' ', 1)[1], {}
+    for l in out[1:]:
+        if not l.strip(): continue
+        n, x, y, z = l.rsplit(' ', 3)
+        S.setdefault(n, []).append((float(x), float(y), float(z)))
+    return root, {k: np.array(v) for k, v in S.items()}
+
+
+def pick(S, specs, gap, cap, seed):
+    """well-spread points over the named shapes ("Shape", "Shape@ymin" or "Shape@ymin@ymax", ymin/ymax optional with '_')"""
+    P = []
+    for sp in [x for x in specs.split(',') if x]:
+        name, *lim = sp.split('@')
+        V = np.concatenate([v for k, v in S.items() if k == name or k.split(':')[0] == name])
+        lo = float(lim[0]) if lim and lim[0] != '_' else -1e9
+        hi = float(lim[1]) if len(lim) > 1 and lim[1] != '_' else 1e9
+        P.append(V[(V[:, 1] >= lo) & (V[:, 1] <= hi)])
+    P = np.concatenate(P)
+    kept = []
+    for i in np.random.default_rng(seed).permutation(len(P)):
+        if all(np.linalg.norm(P[i] - P[j]) > gap for j in kept): kept.append(i)
+        if len(kept) >= cap: break
+    return P[kept]
+
+
+def spread(nif, edge, hot=''):
+    """(Dec 15: the Tablet's and the Dragon Priests' weapons, maces and heads that are no flat blade) emitters spread over the striking
+    part's own surface (edge) and its glowing parts (hot)"""
+    root, S = world(nif)
+    L = [f'node EME_{i:03d} {root} {x:.3f} {y:.3f} {z:.3f}' for i, (x, y, z) in enumerate(pick(S, edge, 2.4, 70, 1215))]
+    H = pick(S, hot, 1.6, 30, 1216) if hot else []
+    L += [f'node EMC_{i:03d} {root} {x:.3f} {y:.3f} {z:.3f}' for i, (x, y, z) in enumerate(H)]
+    job = pathlib.Path('/tmp') / (pathlib.Path(nif).stem + '_emit.job')
+    job.write_text(f'out {nif}\nbase {nif}\n' + '\n'.join(L) + '\n')
+    subprocess.run([str(TOOLS / 'fxwrite'), str(job)], check=True)
+    print(pathlib.Path(nif).name, len(L) - len(H), 'edge', len(H), 'glowing')
+
+
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3:])
+    if sys.argv[1] == '--spread': spread(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else '')
+    else: main(sys.argv[1], sys.argv[2], sys.argv[3:])
