@@ -756,6 +756,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   should retract from the hand out to where it ended, and look stronger; the Dragon Slayer better effects; the Bone Colossus 90 s and
   "the normal one not the fire version"; the javelin's charging wrist looks broken, no sheath, and after sheathing every weapon
   spazzed with afterimages; Alduin's Bane's attacks invisible.
+  Built (d050726, installed): every weapon's look grafted into its model as real Skyrim particle systems (tools/modelconv/psysgraft.cpp,
+  tools/fxlib.py from src/WeaponFx.cpp kSpecs; nodes PSYS_t<tier>_<i|f>_<kind>, gated by tier and fight); the Bane's slash a missile the
+  game flies (vis_baneslash) and its breath Skyrim's VoiceDragonFire01; the wand fires only on the cast's own fire event; the javelin's
+  charge ends on sheath/swap; the Bone Colossus the plain one (SUMMONmihailbonecolossus 8D1), 90 s. Then ("Finish all of the not done
+  yet tasks", 16:36): the Catalyst braid, the Arcane Ray and the Sunbeam poured by Skyrim as real beams (tools/beamproj.py: thicker,
+  brighter, sparks along them), the magic node moved onto a held wand's tip so beams leave the tip; let go, each beam leaves the hand and
+  runs out to where it struck; the beams' new sound (ElevenLabs: start, flowing loop, end - sx_beam_*); the Dragon Slayer holy gold
+  (denser sparks, gold haze, glints). The depth-from-picture step (MiDaS v3.1 run here - Hugging Face is blocked) was
+  stopped by a safety check before it ran.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
