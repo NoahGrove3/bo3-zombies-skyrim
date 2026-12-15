@@ -736,3 +736,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   identical, its new moves asked first. The coloured icons (inventory and Magic menu) **From the item's own art**: his approved reference
   pictures (the class weapons, wonders and the 12 spells) cut into icons; ElevenLabs sheets of 6 only for the Tablet and Dragon Priest
   weapons and the armour.
+- **Weapon effects come off the blade (Dec 14, 19:17):** "for the weapon effects, it should be not directly attached and painted over the model
+  like it currently is. It should be 3D and come from the weapon's blade. But not hard attached. So if you could imagine a sword blade on fire,
+  the flames would be moving like fire does with hyper-realistic physics ... It would be coming off of the sword, from the sword." Every class
+  weapon's and wonder's effect is redone this way (the new models changed their shapes). Alduin's Bane identical to Picture 1: the ember
+  cracks, the smoke and embers, the glowing eyes and the glowing orb in the pommel. "go back through all of the finalized reference photos and
+  make sure the in-game item is identical to the reference photo for the weapon model and visual effects around the weapon." Also still to do:
+  the Spellsword class polish, the wands "much cooler and well done" (new ElevenLabs pictures - prompts on the catch-up board), and the beams
+  not staying on the wand or hand while moving. He must see previews of each model and its blade effects beside the reference (99% identical)
+  before they are final. The catch-up board (docs/workshop/catchup_dec14.html, https://claude.ai/artifact/WS6tTAvhQD6pTUSMAtyrRW) holds the
+  to-do list, the last two days and 50 prompts; it becomes a workshop tab at the next full workshop build.
