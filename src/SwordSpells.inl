@@ -68,11 +68,11 @@ void SwordTouch(RE::Actor* a_f, int a_k, int a_t, float a_share, bool a_palm)
 		break;
 	case kSunTouch:
 		a_share *= 1.5f;   // (it sears the undead: all of the night's dead are)
-		if (a_t >= 3 && a_palm && p) p->AsActorValueOwner()->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kHealth, p->AsActorValueOwner()->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.02f);
+		if (a_t >= 3 && a_palm && p) p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kHealth, p->AsActorValueOwner()->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.02f);
 		break;
 	case kArcaneTouch:
 		Weaken(a_f, a_t);
-		if (a_t >= 3 && a_palm && p) p->AsActorValueOwner()->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kMagicka, 6.0f);
+		if (a_t >= 3 && a_palm && p) p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, 6.0f);
 		break;
 	case kGaleTouch:
 		Gun::Knock(a_f, a_palm ? (a_t >= 3 ? 1.6f : 0.9f) : 0.45f);
