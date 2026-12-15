@@ -9,7 +9,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from refcut import cut2
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # key: (picture, quarter turns to stand it point-up: np.rot90 k)
-PICS = {'pistonlance': ('21', -1), 'whisperedge': ('25', 1), 'fallenstar': ('31', -1), 'fetish': ('36', -1)}
+PICS = {'pistonlance': ('21', -1), 'whisperedge': ('25', 1), 'fallenstar': ('31', -1), 'fetish': ('36', -1),
+        # (Dec 15: "I already got you the wand reference models" - his pictures #1-3, the drawn sparks and glow left off: they are the effect)
+        'carianwand': ('01', -1), 'catalystwand': ('02', -1), 'wanderstarwand': ('03', -1)}
 
 
 def up4(img):
@@ -43,13 +45,16 @@ ONLY = sys.argv[1:]
 for key, (n, k) in PICS.items():
     if ONLY and key not in ONLY: continue
     im = cv2.imread(str(ROOT / 'references' / 'eleven' / f'{n}.png'))
-    m = plain(im) if key in ('fallenstar', 'fetish') else cut2(im)
+    m = plain(im, 22 if key == 'catalystwand' else 20) if key in ('fallenstar', 'fetish', 'catalystwand') else cut2(im)   # (the Catalyst's dark wood too)
     ys, xs = np.where(m)
     pad = 10
     y0, y1, x0, x1 = max(0, ys.min() - pad), min(im.shape[0], ys.max() + pad + 1), max(0, xs.min() - pad), min(im.shape[1], xs.max() + pad + 1)
     c, mc = np.rot90(im[y0:y1, x0:x1], k).copy(), np.rot90(m[y0:y1, x0:x1], k).copy()
     (ROOT / 'build' / key).mkdir(parents=True, exist_ok=True); (ROOT / 'references' / key).mkdir(parents=True, exist_ok=True)
     if key == 'pistonlance': mc[375:445, 141:] = 0   # (the drawn steam puff off its right valve: the effect, not the model)
+    # (Noah, Dec 15: "make sure for the models that have hanging things from the model aren't on the in game model") the Fetish's bone charms
+    # hanging below its head on twine (left of the shaft once stood up) left off
+    if key == 'fetish': mc[550:735, :186] = 0
     cv2.imwrite(str(ROOT / 'references' / key / 'outline.png'), mc * 255)
     cv2.imwrite(str(ROOT / 'build' / key / 'up4.png'), up4s(c))
     wd = mc.sum(1)

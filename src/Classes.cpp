@@ -2728,6 +2728,13 @@ namespace coa::Classes
 				if (F.tip[v] && F.tip[v]->parent) F.tip[v]->parent->DetachChild2(F.tip[v].get());
 				continue;
 			}
+			// (Noah, Dec 15: "the wand reference models and effects I would want on them are shown in the reference images") the wands built
+			// from his pictures carry their own motes and sparks (src/WeaponFx.cpp, off their EME_/EMC_ nodes): no orb on them
+			if (node->GetObjectByName("EME_000")) {
+				if (F.tip[v] && F.tip[v]->parent) F.tip[v]->parent->DetachChild2(F.tip[v].get());
+				if (a_slot == 0) g_wandTipMeasured = 38.5f;
+				continue;
+			}
 			if (!F.tip[v]) F.tip[v] = Gun::LoadModel("CurseOfAlduin\\fx\\wandtip.nif");
 			if (!F.tip[v]) continue;
 			if (F.tip[v]->parent != node) {

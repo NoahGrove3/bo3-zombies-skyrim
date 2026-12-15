@@ -61,7 +61,8 @@ def pick(S, specs, gap, cap, seed):
         V = np.concatenate([v for k, v in S.items() if k == name or k.split(':')[0] == name])
         lo = float(lim[0]) if lim and lim[0] != '_' else -1e9
         hi = float(lim[1]) if len(lim) > 1 and lim[1] != '_' else 1e9
-        P.append(V[(V[:, 1] >= lo) & (V[:, 1] <= hi)])
+        ax = float(lim[2]) if len(lim) > 2 else 0.0   # (and only out past |x| >= this: the Piston Lance's two valves)
+        P.append(V[(V[:, 1] >= lo) & (V[:, 1] <= hi) & (np.abs(V[:, 0]) >= ax)])
     P = np.concatenate(P)
     kept = []
     for i in np.random.default_rng(seed).permutation(len(P)):
@@ -74,9 +75,10 @@ def spread(nif, edge, hot=''):
     """(Dec 15: the Tablet's and the Dragon Priests' weapons, maces and heads that are no flat blade) emitters spread over the striking
     part's own surface (edge) and its glowing parts (hot)"""
     root, S = world(nif)
-    L = [f'node EME_{i:03d} {root} {x:.3f} {y:.3f} {z:.3f}' for i, (x, y, z) in enumerate(pick(S, edge, 2.4, 70, 1215))]
+    L = [f'node EME_{i:03d} {root} {x:.3f} {y:.3f} {z:.3f}' for i, (x, y, z) in enumerate(pick(S, edge, 2.4, 70, 1215))] if edge else []
+    first = int(sys.argv[5]) if len(sys.argv) > 5 else 0   # (added to a model that has its own already: numbered on from theirs)
     H = pick(S, hot, 1.6, 30, 1216) if hot else []
-    L += [f'node EMC_{i:03d} {root} {x:.3f} {y:.3f} {z:.3f}' for i, (x, y, z) in enumerate(H)]
+    L += [f'node EMC_{first + i:03d} {root} {x:.3f} {y:.3f} {z:.3f}' for i, (x, y, z) in enumerate(H)]
     job = pathlib.Path('/tmp') / (pathlib.Path(nif).stem + '_emit.job')
     job.write_text(f'out {nif}\nbase {nif}\n' + '\n'.join(L) + '\n')
     subprocess.run([str(TOOLS / 'fxwrite'), str(job)], check=True)

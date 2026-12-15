@@ -364,14 +364,21 @@ namespace coa::WeaponFx
 			// (Noah, Dec 15: "make them all as good as the ones currently shown in the other previews") the Tablet's and the Dragon
 			// Priests' weapons: each its own element shed off its striking part (tools/addemitters.py --spread)
 			// the Gravebell Mace (its toll stuns): faint brass motes humming off the bell, a thin pale ring-dust
-			// the Dwemer Piston Lance (Dec 15, from his picture #21): wisps of steam venting off the head and its piston, fine brass sparks
+			// the Dwemer Piston Lance (Dec 15, from his picture #21; "the steam on the Dwemer spear should be an effect not part of the model"): steam
+			// venting from its two piston valves (EMC_ nodes on them), fine brass sparks off its spearhead
 			{ "curseofalduin\\tablet\\pistonlance.nif", 2, {
-				{ 3, 0, 6.0f, 16.0f, 0.8f, 0.8f, 1.5f, 2.8f, 2.6f, 10.0f, 22.0f, 10.0f, 10.0f, 1.4f, 24.0f, 0.4f, 1.2f, { 0.9f, 0.9f, 0.88f }, { 0.45f, 0.45f, 0.44f } },
-				{ 0, 0, 3.0f, 10.0f, 0.8f, 0.3f, 0.6f, 1.2f, 0.3f, 14.0f, 30.0f, 14.0f, -60.0f, 1.6f, 40.0f, 0.9f, 2.4f, { 1.0f, 0.85f, 0.5f }, { 0.7f, 0.4f, 0.1f } } } },
+				{ 3, 0, 5.0f, 14.0f, 0.0f, 0.7f, 1.4f, 2.0f, 3.2f, 14.0f, 30.0f, 22.0f, 12.0f, 1.8f, 26.0f, 0.5f, 1.2f, { 0.92f, 0.92f, 0.9f }, { 0.5f, 0.5f, 0.49f } },
+				{ 0, 0, 3.0f, 10.0f, 1.0f, 0.3f, 0.6f, 1.2f, 0.3f, 14.0f, 30.0f, 14.0f, -60.0f, 1.6f, 40.0f, 0.9f, 2.4f, { 1.0f, 0.85f, 0.5f }, { 0.7f, 0.4f, 0.1f } } } },
 			// Whisper Edge (Dec 15, from his picture #25): a thin violet shadow off its blade, dim motes from its veins
 			{ "curseofalduin\\tablet\\whisperedge.nif", 2, {
 				{ 3, 0, 7.0f, 18.0f, 0.7f, 0.9f, 1.6f, 2.4f, 2.4f, 4.0f, 10.0f, 4.0f, 3.0f, 1.4f, 16.0f, 0.55f, 1.6f, { 0.5f, 0.25f, 0.9f }, { 0.12f, 0.04f, 0.25f } },
 				{ 0, 0, 4.0f, 12.0f, 0.3f, 0.6f, 1.2f, 1.4f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.4f, { 0.85f, 0.7f, 1.0f }, { 0.35f, 0.1f, 0.75f } } } },
+			// the wands from his pictures (Dec 15): the Carian Wand's blue motes drifting round its crystal; the Wandering Star's gold sparks off
+			// its star (the Catalyst Wand's six brews glow in its ball, as pictured - no particles)
+			{ "curseofalduin\\classweap\\wand.nif", 1, {
+				{ 0, 0, 7.0f, 18.0f, 0.5f, 0.8f, 1.6f, 1.2f, 0.3f, 3.0f, 8.0f, 8.0f, 4.0f, 1.8f, 40.0f, 0.9f, 2.4f, { 0.7f, 0.85f, 1.0f }, { 0.2f, 0.4f, 1.0f } } } },
+			{ "curseofalduin\\tablet\\wanderstar.nif", 1, {
+				{ 0, 0, 8.0f, 20.0f, 0.5f, 0.6f, 1.3f, 1.3f, 0.3f, 4.0f, 10.0f, 10.0f, 2.0f, 1.6f, 40.0f, 0.9f, 2.6f, { 1.0f, 0.95f, 0.7f }, { 1.0f, 0.65f, 0.15f } } } },
 			{ "curseofalduin\\tablet\\gravebell.nif", 2, {
 				{ 0, 0, 5.0f, 14.0f, 0.7f, 0.6f, 1.2f, 1.5f, 0.4f, 6.0f, 14.0f, 6.0f, 8.0f, 1.6f, 30.0f, 0.9f, 2.6f, { 1.0f, 0.9f, 0.6f }, { 0.6f, 0.45f, 0.2f } },
 				{ 3, 0, 3.0f, 8.0f, 0.7f, 1.0f, 1.8f, 2.2f, 2.0f, 5.0f, 12.0f, 4.0f, 4.0f, 1.2f, 18.0f, 0.35f, 1.8f, { 0.75f, 0.7f, 0.6f }, { 0.3f, 0.28f, 0.24f } } } },

@@ -130,6 +130,21 @@ W = {
                     src='build/fetish/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/fetish/outline.png',
                     relief=0.40, smooth=1.0, sdf_blur=1.2, geo_relief=0.5, grip=(780, 0, 1020), grip_x=(226, 314), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(295, 149), (240, 149), (250, 78), (263, 10), (267, 10), (273, 34)]),
+    # (Noah, Dec 15: "I already got you the wand reference models and effects I would want on them are shown in the reference images" - his
+    # pictures #1-3; the drawn sparks, motes and glow left off the models: they are the effects) each wand turned round on the lathe from below
+    # its head to its foot (the picture's front laid round, its mirror behind), the head - crystal, finial, star - flat on its outline
+    'carianwand': dict(length=55.5, foot=-16.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+                    src='build/carianwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/carianwand/outline.png',
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(150, 0, 1235), grip_x=(0, 123), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(100, 149), (24, 149), (11, 116), (10, 109), (32, 49), (57, 10), (61, 11), (86, 47), (106, 84), (112, 101), (111, 122)]),
+    'catalystwand': dict(length=26.0, foot=-7.5, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+                    src='build/catalystwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/catalystwand/outline.png',
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(45, 0, 1267), grip_x=(0, 332), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(209, 44), (116, 44), (123, 34), (160, 9), (164, 9), (201, 33)]),
+    'wanderstarwand': dict(length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+                    src='build/wanderstarwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/wanderstarwand/outline.png',
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(110, 0, 1248), grip_x=(0, 141), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(130, 75), (112, 109), (27, 109), (10, 72), (23, 55), (67, 11), (71, 10), (114, 51), (128, 67)]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
@@ -910,6 +925,10 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     def glowmap(f):
         if glow == 'ember':   # (Alduin's Bane, Dec 14: the ember cracks, the red eyes and the pommel's ember gem - red-orange light)
             return np.clip(((f[..., 0] - f[..., 2]) - 0.30) / 0.25, 0, 1) * np.clip((f[..., 0] - 0.45) / 0.3, 0, 1)
+        if glow == 'catalyst':   # (Dec 15, the Catalyst Wand's ball: its six bright brews lit, whatever their colour - the brass left dark)
+            return np.clip((f.max(-1) - f.min(-1) - 0.42) / 0.2, 0, 1) * np.clip((f.max(-1) - 0.5) / 0.25, 0, 1)
+        if glow == 'gold':   # (the Wandering Star's star: white-gold light - only its brightest, not the brass)
+            return np.clip((f.min(-1) - 0.55) / 0.2, 0, 1) * np.clip((f[..., 0] - f[..., 2] + 0.05) / 0.15, 0, 1)
         if glow == 'cyan':   # (the javelin's runes: cyan light - green and blue high, red low)
             return np.clip(((np.minimum(f[..., 1], f[..., 2]) - f[..., 0]) - 0.22) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.45) / 0.3, 0, 1)
         return np.clip(((f[..., 2] - f[..., 1]) - 0.12) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.30) / 0.30, 0, 1)
@@ -1104,11 +1123,26 @@ if __name__ == '__main__':
     if sys.argv[1] == 'gamebane':   # (Dec 14: Alduin's Bane from his Picture 1, 4K, a greatsword on the back)
         game_voidreaper('bane', 'bane', 'wonder', mirror=False, glow='ember', flare=False, prn='WeaponBack', emit='1.0,0.35,0.08', tex=(4096, 2048), split=True, emitters=True)
         sys.exit()
+    if sys.argv[1] == 'gamewands':   # (Dec 15: the three wands from his pictures #1-3, in the old ones' places; emitters for their motes)
+        for k_, (name_, folder_, glow_, emit_) in {'carianwand': ('wand', 'classweap', 'violet', '0.45,0.65,1.0'),
+                                                   'catalystwand': ('catalystwand', 'alchemist', 'catalyst', '1.0,1.0,1.0'),
+                                                   'wanderstarwand': ('wanderstar', 'tablet', 'gold', '1.0,0.85,0.5')}.items():
+            if len(sys.argv) > 2 and k_ not in sys.argv[2:]: continue
+            game_voidreaper(k_, name_, folder_, mirror=False, glow=glow_, flare=False, prn='WeaponStaff', emit=emit_, tex=(2048, 1024), split=True, emitters=True)
+            if k_ == 'catalystwand':   # (the game finds the wand by a node named Flpliquid - src/WonderProps.inl: at its ball's middle)
+                j_ = pathlib.Path('/tmp/catalyst_node.job'); nif_ = ROOT / 'assets/fx/Meshes/CurseOfAlduin/alchemist/catalystwand.nif'
+                j_.write_text(f'out {nif_}\nbase {nif_}\nnode Flpliquid Catalystwand 0.000 15.800 0.000\n')
+                import subprocess as sp_; sp_.run([str(pathlib.Path('/home/claude/tools/fxwrite')), str(j_)], check=True)
+        sys.exit()
     if sys.argv[1] == 'gametablet':   # (Dec 15: the four Tablet weapons he kept, from his pictures, 2K; blade emitters for their particles)
         for k_, glow_, emit_ in [(a, *b) for a, b in {'pistonlance': ('cyan', '0.35,0.95,1.0'), 'whisperedge': ('violet', '0.62,0.3,1.0'),
                                                      'fallenstar': ('violet', '0.55,0.6,1.0'), 'fetish': ('violet', '0.62,0.3,1.0')}.items()]:
             if len(sys.argv) > 2 and k_ not in sys.argv[2:]: continue
             game_voidreaper(k_, k_, 'tablet', mirror=False, glow=glow_, flare=False, prn={'whisperedge': 'WeaponSword', 'fallenstar': 'WeaponDagger', 'fetish': 'WeaponMace'}.get(k_, 'WeaponBack'), emit=emit_, tex=(2048, 1024), split=True, emitters=True)
+            if k_ == 'pistonlance':   # (Dec 15: its steam an effect - emitters on its two piston valves, numbered on from its own)
+                import subprocess as sp_
+                sp_.run(['python3', str(ROOT / 'tools' / 'addemitters.py'), '--spread', str(ROOT / 'assets/fx/Meshes/CurseOfAlduin/tablet/pistonlance.nif'),
+                         '', 'M0@25@34@4.4,M2@25@34@4.4', '0'], check=True)
         sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])
