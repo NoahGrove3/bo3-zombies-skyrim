@@ -334,28 +334,28 @@ namespace coa::WeaponFx
 			// Alduin's Bane (his Picture 1: "the ember cracks, the smoke and embers") fire licking off its edges, embers spitting from its
 			// cracks, eyes and gem, a thin ash smoke rising off it all
 			{ "curseofalduin\\wonder\\bane.nif", 3, {
-				{ 0, 0, 16.0f, 42.0f, 0.35f, 0.6f, 1.4f, 0.9f, 0.4f, 25.0f, 60.0f, 14.0f, 45.0f, 1.4f, 70.0f, 1.0f, 2.2f, { 1.0f, 0.9f, 0.55f }, { 0.6f, 0.08f, 0.02f } },
-				{ 1, 0, 12.0f, 38.0f, 0.7f, 0.22f, 0.45f, 2.6f, 0.55f, 45.0f, 75.0f, 8.0f, 30.0f, 3.0f, 25.0f, 0.85f, 1.3f, { 1, 1, 1 }, { 1, 1, 1 } },
+				{ 0, 0, 16.0f, 42.0f, 0.35f, 0.6f, 1.4f, 1.71f, 0.4f, 25.0f, 60.0f, 14.0f, 45.0f, 1.4f, 70.0f, 1.0f, 2.6f, { 1.0f, 0.9f, 0.55f }, { 0.6f, 0.08f, 0.02f } },
+				{ 1, 0, 12.0f, 38.0f, 0.7f, 0.22f, 0.45f, 2.6f, 0.55f, 45.0f, 75.0f, 8.0f, 30.0f, 3.0f, 25.0f, 0.85f, 1.3f, { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f } },
 				{ 2, 0, 2.5f, 7.0f, 0.5f, 1.2f, 2.0f, 3.0f, 2.2f, 18.0f, 30.0f, 6.0f, 10.0f, 1.0f, 12.0f, 0.14f, 1.0f, { 0.5f, 0.47f, 0.45f }, { 0.5f, 0.47f, 0.45f } } } },
 			// the Herbalist's Sickle (acid; his picture = Base): Tier I acid motes drifting off the green edge, Tier II + acid vapour,
 			// Legendary + bright acid sparks spitting off it
 			{ "curseofalduin\\classweap\\sickle.nif", 3, {
-				{ 0, 1, 10.0f, 24.0f, 0.75f, 0.8f, 1.6f, 0.6f, 0.5f, 6.0f, 14.0f, 6.0f, 10.0f, 2.0f, 30.0f, 0.9f, 1.8f, { 0.75f, 1.0f, 0.4f }, { 0.1f, 0.45f, 0.05f } },
-				{ 3, 2, 6.0f, 14.0f, 0.75f, 1.0f, 1.8f, 2.4f, 2.4f, 8.0f, 16.0f, 4.0f, 6.0f, 1.5f, 18.0f, 0.32f, 1.0f, { 0.35f, 0.9f, 0.25f }, { 0.08f, 0.3f, 0.06f } },
-				{ 0, 3, 8.0f, 22.0f, 0.5f, 0.4f, 0.8f, 0.5f, 0.4f, 20.0f, 40.0f, 14.0f, 20.0f, 2.0f, 50.0f, 1.0f, 2.4f, { 1.0f, 1.0f, 0.6f }, { 0.3f, 0.9f, 0.2f } } } },
+				{ 0, 1, 10.0f, 24.0f, 0.75f, 0.8f, 1.6f, 1.71f, 0.5f, 6.0f, 14.0f, 6.0f, 10.0f, 2.0f, 30.0f, 0.9f, 2.6f, { 0.75f, 1.0f, 0.4f }, { 0.1f, 0.45f, 0.05f } },
+				{ 3, 2, 8.4f, 19.6f, 0.75f, 1.0f, 1.8f, 3.2f, 2.4f, 8.0f, 16.0f, 4.0f, 6.0f, 1.5f, 18.0f, 0.62f, 1.8f, { 0.35f, 0.9f, 0.25f }, { 0.08f, 0.3f, 0.06f } },
+				{ 0, 3, 8.0f, 22.0f, 0.5f, 0.4f, 0.8f, 0.95f, 0.4f, 20.0f, 40.0f, 14.0f, 20.0f, 2.0f, 50.0f, 1.0f, 2.6f, { 1.0f, 1.0f, 0.6f }, { 0.3f, 0.9f, 0.2f } } } },
 			// the Necromancer's Scythe (his picture = Legendary): Tier II violet shadow mist off the blade, Legendary + cold violet motes
 			{ "curseofalduin\\classweap\\staff.nif", 2, {
-				{ 3, 2, 8.0f, 18.0f, 0.7f, 1.2f, 2.2f, 3.0f, 2.6f, 6.0f, 14.0f, 5.0f, 4.0f, 1.2f, 20.0f, 0.42f, 1.0f, { 0.55f, 0.25f, 1.0f }, { 0.15f, 0.04f, 0.3f } },
-				{ 0, 3, 8.0f, 20.0f, 0.5f, 0.8f, 1.6f, 0.6f, 0.4f, 8.0f, 18.0f, 8.0f, 8.0f, 1.6f, 35.0f, 0.9f, 2.0f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
+				{ 3, 2, 11.2f, 25.2f, 0.7f, 1.2f, 2.2f, 4.0f, 2.6f, 6.0f, 14.0f, 5.0f, 4.0f, 1.2f, 20.0f, 0.75f, 1.8f, { 0.55f, 0.25f, 1.0f }, { 0.15f, 0.04f, 0.3f } },
+				{ 0, 3, 8.0f, 20.0f, 0.5f, 0.8f, 1.6f, 1.71f, 0.4f, 8.0f, 18.0f, 8.0f, 8.0f, 1.6f, 35.0f, 0.9f, 2.6f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
 			// Bonelord's Greatblade (a wonder: all of it, always - calm at rest, flaring in a fight)
 			{ "curseofalduin\\classweap\\soulcaller.nif", 2, {
-				{ 3, 0, 9.0f, 22.0f, 0.65f, 1.3f, 2.4f, 3.6f, 2.6f, 6.0f, 14.0f, 5.0f, 4.0f, 1.2f, 20.0f, 0.42f, 1.0f, { 0.55f, 0.25f, 1.0f }, { 0.15f, 0.04f, 0.3f } },
-				{ 0, 0, 7.0f, 18.0f, 0.5f, 0.8f, 1.6f, 0.6f, 0.4f, 8.0f, 18.0f, 8.0f, 8.0f, 1.6f, 35.0f, 0.9f, 2.0f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
+				{ 3, 0, 12.6f, 30.8f, 0.65f, 1.3f, 2.4f, 4.5f, 2.6f, 6.0f, 14.0f, 5.0f, 4.0f, 1.2f, 20.0f, 0.75f, 1.8f, { 0.55f, 0.25f, 1.0f }, { 0.15f, 0.04f, 0.3f } },
+				{ 0, 0, 7.0f, 18.0f, 0.5f, 0.8f, 1.6f, 1.71f, 0.4f, 8.0f, 18.0f, 8.0f, 8.0f, 1.6f, 35.0f, 0.9f, 2.6f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
 			// the Spectral Javelin (a wonder; "ethereal and magical but not overwhelming"): pale ghost wisps and fine motes off its head and
 			// butt spike only, never the shaft
 			{ "curseofalduin\\wyrmspine\\wyrmspine.nif", 2, {
-				{ 3, 0, 8.0f, 18.0f, 0.8f, 0.8f, 1.4f, 2.0f, 2.4f, 4.0f, 10.0f, 4.0f, 3.0f, 1.6f, 16.0f, 0.3f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } },
-				{ 0, 0, 10.0f, 22.0f, 0.6f, 0.6f, 1.2f, 0.5f, 0.4f, 6.0f, 14.0f, 6.0f, 6.0f, 1.8f, 30.0f, 0.9f, 2.0f, { 0.92f, 0.98f, 1.0f }, { 0.35f, 0.65f, 1.0f } } } },
+				{ 3, 0, 11.2f, 25.2f, 0.8f, 0.8f, 1.4f, 2.8f, 2.4f, 4.0f, 10.0f, 4.0f, 3.0f, 1.6f, 16.0f, 0.56f, 1.8f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } },
+				{ 0, 0, 10.0f, 22.0f, 0.6f, 0.6f, 1.2f, 1.52f, 0.4f, 6.0f, 14.0f, 6.0f, 6.0f, 1.8f, 30.0f, 0.9f, 2.6f, { 0.92f, 0.98f, 1.0f }, { 0.35f, 0.65f, 1.0f } } } },
 		};
 		constexpr int kKinds = 6;   // 0 spark, 1 flame, 2 smoke, 3 mist, 4 shard, 5 glint
 		constexpr const char* kPools[kKinds] = { "CurseOfAlduin\\fx\\pe_ember.nif", "CurseOfAlduin\\fx\\pe_flame.nif", "CurseOfAlduin\\fx\\pe_smoke.nif", "CurseOfAlduin\\fx\\pe_mist.nif",
@@ -453,10 +453,10 @@ namespace coa::WeaponFx
 		// (Noah, Dec 14, 23:03: "remake the spectral javelin impact effect because currently it's kind of blurry and it needs to look cooler
 		// as a wonder weapon" - his pick "Spectral shatter", and "Yes, spectral trail") its burst and its wake, in the same particles:
 		//   kind, minTier, idle, fight, edge, life0, life1, size0, size1, up0, up1, side, lift, drag, wander, alpha, bright, c0, c1
-		constexpr Style kShard{ 4, 0, 0, 0, 0, 0.45f, 0.8f, 3.2f, 0.4f, 0, 0, 0, -700.0f, 2.2f, 0, 1.0f, 2.2f, { 0.9f, 0.98f, 1.0f }, { 0.3f, 0.6f, 1.0f } };
-		constexpr Style kSpark{ 0, 0, 0, 0, 0, 0.35f, 0.7f, 1.0f, 0.4f, 0, 0, 0, -500.0f, 2.8f, 0, 1.0f, 2.6f, { 1.0f, 1.0f, 1.0f }, { 0.35f, 0.65f, 1.0f } };
-		constexpr Style kWisp{ 3, 0, 0, 0, 0, 0.9f, 1.5f, 6.0f, 2.6f, 0, 0, 0, 30.0f, 1.4f, 20.0f, 0.32f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } };
-		constexpr Style kGlint{ 5, 0, 0, 0, 0, 0.14f, 0.16f, 40.0f, 1.0f, 0, 0, 0, 0, 0, 0, 1.0f, 3.0f, { 0.85f, 0.95f, 1.0f }, { 0.4f, 0.7f, 1.0f } };
+		constexpr Style kShard{ 4, 0, 0, 0, 0, 0.45f, 0.8f, 6.0f, 0.4f, 0, 0, 0, -700.0f, 2.2f, 0, 1.0f, 2.2f, { 0.9f, 0.98f, 1.0f }, { 0.3f, 0.6f, 1.0f } };
+		constexpr Style kSpark{ 0, 0, 0, 0, 0, 0.35f, 0.7f, 1.6f, 0.4f, 0, 0, 0, -500.0f, 2.8f, 0, 1.0f, 2.6f, { 1.0f, 1.0f, 1.0f }, { 0.35f, 0.65f, 1.0f } };
+		constexpr Style kWisp{ 3, 0, 0, 0, 0, 0.9f, 1.5f, 10.0f, 2.6f, 0, 0, 0, 30.0f, 1.4f, 20.0f, 0.32f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } };
+		constexpr Style kGlint{ 5, 0, 0, 0, 0, 0.14f, 0.16f, 70.0f, 1.0f, 0, 0, 0, 0, 0, 0, 1.0f, 3.0f, { 0.85f, 0.95f, 1.0f }, { 0.4f, 0.7f, 1.0f } };
 		constexpr Style kWakeMote{ 0, 0, 0, 0, 0, 0.3f, 0.6f, 0.8f, 0.4f, 0, 0, 0, 0, 3.0f, 60.0f, 0.9f, 2.2f, { 0.92f, 0.98f, 1.0f }, { 0.3f, 0.6f, 1.0f } };
 		constexpr Style kWakeMist{ 3, 0, 0, 0, 0, 0.35f, 0.6f, 3.0f, 2.2f, 0, 0, 0, 10.0f, 2.0f, 15.0f, 0.28f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } };
 		struct Ring { RE::NiPointer<RE::NiAVObject> obj; RE::BSEffectShaderMaterial* mat = nullptr; RE::NiPoint3 at; float t = 9, radius = 0; };
@@ -577,7 +577,7 @@ namespace coa::WeaponFx
 				R.obj->local.translate = (inv * (R.at - pw.translate)) / std::max(0.0001f, pw.scale);
 				R.obj->local.scale = std::max(1.0f, R.radius * (0.1f + 0.9f * e)) / std::max(0.0001f, pw.scale);
 				R.obj->SetAppCulled(R.t > 0.4f);
-				if (R.mat) R.mat->baseColor.alpha = std::clamp(1.0f - k, 0.0f, 1.0f), R.mat->baseColorScale = 2.0f;
+				if (R.mat) R.mat->baseColor.alpha = std::clamp(1.0f - k, 0.0f, 1.0f), R.mat->baseColorScale = 1.2f;
 				RE::NiUpdateData ud;
 				ud.time = 0.0f;
 				R.obj->Update(ud);
@@ -594,11 +594,11 @@ namespace coa::WeaponFx
 	{
 		BirthAt(kGlint, a_at + RE::NiPoint3{ 0, 0, 30.0f }, {});
 		const float sp = std::clamp(a_radius * 2.4f, 450.0f, 1100.0f);
-		for (int i = 0; i < 26; ++i) {
+		for (int i = 0; i < 36; ++i) {
 			const float a = Rand(0.0f, 6.2832f), up = Rand(0.15f, 0.9f), s = sp * Rand(0.5f, 1.0f);
 			BirthAt(kShard, a_at + RE::NiPoint3{ 0, 0, 25.0f }, { std::cos(a) * s * (1.0f - up * 0.5f), std::sin(a) * s * (1.0f - up * 0.5f), s * up });
 		}
-		for (int i = 0; i < 30; ++i) {
+		for (int i = 0; i < 40; ++i) {
 			const float a = Rand(0.0f, 6.2832f), up = Rand(0.1f, 1.0f), s = sp * Rand(0.7f, 1.3f);
 			BirthAt(kSpark, a_at + RE::NiPoint3{ 0, 0, 25.0f }, { std::cos(a) * s, std::sin(a) * s, s * up });
 		}

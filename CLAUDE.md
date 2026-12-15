@@ -702,6 +702,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   and src/WeaponFx.cpp EmitTick sheds pooled cards into the world from them (tools/bladeemit.py pe_ember / pe_flame - Skyrim's own fire
   flipbook / pe_smoke), each rising, slowing, wandering and fading on its own, calm out of a fight and flaring in one; the board's clip
   is tools/emitpreview.py (same numbers). Not yet seen in game; the Bane's new moves still to ask; the hall's greyed hg_bane still the old model.
+- **Previews first, then one test of everything (Dec 14, 22:57-23:08):** "Make sure all the previews are animated how they would be in-game,
+  so we can perfect it in the catch-up board and then install it in-game ... when I test, I want to test all the weapons in my mod" - every
+  weapon (class weapons, wands, wonders, Tablet, Dragon Priest) gets an animated preview on the board per tier (tools/emitpreview.py, its
+  numbers read from src/WeaponFx.cpp), he perfects them there, then one install and one test of all of them. The four Tablet weapons not yet
+  in game - his picks **Approve as is** (Nov 29): Dwemer Piston Lance (steam thrusts that stagger; heavy fires a spike through a line,
+  pinning 4 s), Whisper Edge (a kill hides you 2 s; heavy a shadow step 8 m cutting all passed), Azura's Fallen Star (throwable x3: pulls
+  the dead into a spinning knot, bursts, souls drift to you), Hagraven's Fetish (throwable x3: 3 of the dead turn and fight for you 10 s).
+  The Spectral Javelin: "remake the spectral javelin impact effect because currently it's kind of blurry and it needs to look cooler as a
+  wonder weapon" - his picks **Spectral shatter** (a crack of light, fine shards and sparks, a thin shock ring, wisps rising;
+  WeaponFx::Shatter) "and make sure the javelin can't be thrown through objects it should explode chain (if there are other zombies
+  nearby) and return on impact with anything", and **Yes, spectral trail** (WeaponFx::Wake). Sickle, scythe, greatblade and javelin
+  shells replaced by blade particles by tier (build 3868962; not installed - previews first).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
