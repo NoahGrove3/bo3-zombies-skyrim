@@ -110,38 +110,38 @@ W = {
     # (Noah, Dec 14: the four Tablet weapons he kept, "Approve as is" - their models from his ElevenLabs pictures references/eleven/21, 25,
     # 31, 36, stood point-up, cropped and upscaled 4x by tools/tabletnew.py; the outlines the pictures' own) the Dwemer Piston Lance: the
     # brass shaft lathe-turned between its collars, the spearhead and the piston housing flat on the picture's outline; the drawn steam puff cut off
-    'pistonlance': dict(length=112.0, foot=-46.0, tex_full=True, skulls=[], body=2.2, blade=0.9, metal=None, glass=None, black=True, rot=0,
+    'pistonlance': dict(wrap_lin=True, length=112.0, foot=-46.0, tex_full=True, skulls=[], body=2.2, blade=0.9, metal=None, glass=None, black=True, rot=0,
                     src='build/pistonlance/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/pistonlance/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(640, 0, 1090), grip_x=(50, 102), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(118, 249), (34, 249), (26, 239), (71, 18), (75, 10), (79, 11), (126, 237), (125, 242)]),
     # Whisper Edge: the black blade with its violet veins (lit by its glow map), the leather grip turned round
-    'whisperedge': dict(length=84.0, foot=-13.0, tex_full=True, skulls=[], body=1.8, blade=0.7, metal=None, glass=None, black=True, rot=0,
+    'whisperedge': dict(wrap_lin=True, length=84.0, foot=-13.0, tex_full=True, skulls=[], body=1.8, blade=0.7, metal=None, glass=None, black=True, rot=0,
                     src='build/whisperedge/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/whisperedge/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(1000, 0, 1135), grip_x=(112, 156), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(180, 889), (105, 889), (112, 215), (122, 97), (130, 49), (138, 16), (142, 10), (146, 11), (161, 87), (171, 173), (174, 260), (182, 885)]),
     # Azura's Fallen Star (thrown, 3 a find): the star-shot crystal blade and its silver crescent guard flat on the outline, the wrapped
     # grip turned round
-    'fallenstar': dict(length=48.0, foot=-9.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+    'fallenstar': dict(wrap_lin=True, length=48.0, foot=-9.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
                     src='build/fallenstar/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/fallenstar/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(900, 0, 1105), grip_x=(70, 152), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(184, 559), (31, 559), (29, 480), (46, 306), (70, 154), (93, 48), (104, 10), (108, 10), (160, 212), (178, 323), (196, 495)]),
     # Hagraven's Fetish (thrown, 3 a find): bird skull, feathers, bones and twine flat on the outline, the bound bone shaft turned round
-    'fetish': dict(step=6, length=56.0, foot=-16.0, tex_full=True, skulls=[], body=2.2, blade=0.9, metal=None, glass=None, black=True, rot=0,
+    'fetish': dict(wrap_lin=True, step=6, length=56.0, foot=-16.0, tex_full=True, skulls=[], body=0.9, blade=0.45, metal=None, glass=None, black=True, rot=0,
                     src='build/fetish/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/fetish/outline.png',
-                    relief=0.40, smooth=1.0, sdf_blur=1.2, geo_relief=0.5, grip=(780, 0, 1020), grip_x=(226, 314), keep_frac=0.002, mask_erode=1,
+                    relief=0.25, smooth=1.0, sdf_blur=0.8, geo_relief=0.3, grip=(780, 0, 1020), grip_x=(226, 314), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(295, 149), (240, 149), (250, 78), (263, 10), (267, 10), (273, 34)]),
     # (Noah, Dec 15: "I already got you the wand reference models and effects I would want on them are shown in the reference images" - his
     # pictures #1-3; the drawn sparks, motes and glow left off the models: they are the effects) each wand turned round on the lathe from below
     # its head to its foot (the picture's front laid round, its mirror behind), the head - crystal, finial, star - flat on its outline
-    'carianwand': dict(length=55.5, foot=-16.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+    'carianwand': dict(wrap_lin=True, length=55.5, foot=-16.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
                     src='build/carianwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/carianwand/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(150, 0, 1235), grip_x=(0, 123), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(100, 149), (24, 149), (11, 116), (10, 109), (32, 49), (57, 10), (61, 11), (86, 47), (106, 84), (112, 101), (111, 122)]),
-    'catalystwand': dict(length=26.0, foot=-7.5, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+    'catalystwand': dict(wrap_lin=True, length=26.0, foot=-7.5, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
                     src='build/catalystwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/catalystwand/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(45, 0, 1267), grip_x=(0, 332), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(209, 44), (116, 44), (123, 34), (160, 9), (164, 9), (201, 33)]),
-    'wanderstarwand': dict(length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+    'wanderstarwand': dict(wrap_lin=True, length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
                     src='build/wanderstarwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/wanderstarwand/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(110, 0, 1248), grip_x=(0, 141), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(130, 75), (112, 109), (27, 109), (10, 72), (23, 55), (67, 11), (71, 10), (114, 51), (128, 67)]),
@@ -545,7 +545,11 @@ def build(key, picture, out):
         ci = np.interp(np.linspace(0, len(rows) - 1, THg), np.arange(len(rows)), np.full(len(rows), cax))
         wyi = np.linspace(rows[0], rows[-1], THg)
         rin_ = 0.93 if w.get('mask_erode') else 1.0   # (Dec 13: the picture's soft rim kept off the grip's sides)
-        mx = (ci[:, None] + ri[:, None] * rin_ * np.cos(th)[None, :]).astype(np.float32); my = np.repeat(wyi[:, None], TWg, 1).astype(np.float32)
+        # (Noah, Dec 15: "the back of it looks smeared. It needs to be properly mirrored on the other half ... Make sure you don't smear any
+        # textures") round the lathe the picture's columns run evenly with the angle (a triangle wave: the front as pictured, the back its
+        # mirror), not by its projection - cos() held the picture's two edge columns over a wide arc at each side, a smeared band
+        wav_ = np.cos(th) if not w.get('wrap_lin') else 0.25 * np.cos(th) + 0.75 * (2.0 * np.abs(((th / np.pi) % 2.0) - 1.0) - 1.0)
+        mx = (ci[:, None] + ri[:, None] * rin_ * wav_[None, :]).astype(np.float32); my = np.repeat(wyi[:, None], TWg, 1).astype(np.float32)
         if w.get('tex_full'):   # (the full 4x picture: twice the worked size)
             f_ = 4.0 / w['src_scale']
             srcF_ = np.ascontiguousarray(np.rot90(cv2.imread(str(ROOT / w['src']))[..., ::-1], w.get('rot', 0))).astype(np.float32)
@@ -1128,7 +1132,7 @@ if __name__ == '__main__':
                                                    'catalystwand': ('catalystwand', 'alchemist', 'catalyst', '1.0,1.0,1.0'),
                                                    'wanderstarwand': ('wanderstar', 'tablet', 'gold', '1.0,0.85,0.5')}.items():
             if len(sys.argv) > 2 and k_ not in sys.argv[2:]: continue
-            game_voidreaper(k_, name_, folder_, mirror=False, glow=glow_, flare=False, prn='WeaponStaff', emit=emit_, tex=(2048, 1024), split=True, emitters=True)
+            game_voidreaper(k_, name_, folder_, mirror=False, glow=glow_, flare=False, prn='WeaponStaff', emit=emit_, tex=(1024, 4096), split=True, emitters=True)
             if k_ == 'catalystwand':   # (the game finds the wand by a node named Flpliquid - src/WonderProps.inl: at its ball's middle)
                 j_ = pathlib.Path('/tmp/catalyst_node.job'); nif_ = ROOT / 'assets/fx/Meshes/CurseOfAlduin/alchemist/catalystwand.nif'
                 j_.write_text(f'out {nif_}\nbase {nif_}\nnode Flpliquid Catalystwand 0.000 15.800 0.000\n')
@@ -1138,7 +1142,7 @@ if __name__ == '__main__':
         for k_, glow_, emit_ in [(a, *b) for a, b in {'pistonlance': ('cyan', '0.35,0.95,1.0'), 'whisperedge': ('violet', '0.62,0.3,1.0'),
                                                      'fallenstar': ('violet', '0.55,0.6,1.0'), 'fetish': ('violet', '0.62,0.3,1.0')}.items()]:
             if len(sys.argv) > 2 and k_ not in sys.argv[2:]: continue
-            game_voidreaper(k_, k_, 'tablet', mirror=False, glow=glow_, flare=False, prn={'whisperedge': 'WeaponSword', 'fallenstar': 'WeaponDagger', 'fetish': 'WeaponMace'}.get(k_, 'WeaponBack'), emit=emit_, tex=(2048, 1024), split=True, emitters=True)
+            game_voidreaper(k_, k_, 'tablet', mirror=False, glow=glow_, flare=False, prn={'whisperedge': 'WeaponSword', 'fallenstar': 'WeaponDagger', 'fetish': 'WeaponMace'}.get(k_, 'WeaponBack'), emit=emit_, tex=(1024, 4096), split=True, emitters=True)
             if k_ == 'pistonlance':   # (Dec 15: its steam an effect - emitters on its two piston valves, numbered on from its own)
                 import subprocess as sp_
                 sp_.run(['python3', str(ROOT / 'tools' / 'addemitters.py'), '--spread', str(ROOT / 'assets/fx/Meshes/CurseOfAlduin/tablet/pistonlance.nif'),

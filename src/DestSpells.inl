@@ -169,12 +169,15 @@ void VoidRift(int a_t, float a_mult, float a_reach)
 	Gun::Slash(sl);
 }
 
-struct DestPending { int kind = -1; float wait = 0; int casts = 0; };
+struct DestPending { int kind = -1; float wait = 0; int casts = 0; int other = -1; };
 DestPending g_destPending;
+bool g_overcharge = false;   // (the Battle-mage's Overcharge: this loose is one of two fused)
+// the hand a spell is in (true: the left)
+bool h_left(RE::FormID a_spell, RE::PlayerCharacter* a_p) { auto* l = a_p ? a_p->GetEquippedObject(true) : nullptr; return l && l->GetFormID() == a_spell; }
 void DestLoose(int a_k, bool a_dual)
 {
 	const int   t = DestTier(a_k);
-	const float mult = a_dual ? kDualMult : 1.0f, reach = a_dual ? kDualReach : 1.0f;
+	const float mult = a_dual ? kDualMult : (g_overcharge ? 1.5f : 1.0f), reach = a_dual ? kDualReach : (g_overcharge ? 1.25f : 1.0f);
 	switch (a_k) {   // (Dec 15) each cast its own sound
 	case kFireball: Gun::Sfx(gen::Sound::sx_fireball_cast, nullptr, 0.8f); break;
 	case kIceLance: Gun::Sfx(gen::Sound::sx_icelance_cast, nullptr, 0.8f); break;
@@ -200,6 +203,15 @@ bool DestCast(RE::FormID a_spell)
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	auto* sp = DestSpell(k);
 	const bool both = p && sp && p->GetEquippedObject(true) == sp && p->GetEquippedObject(false) == sp;
+	// (Noah, Dec 12: the Battle-mage's signature, his pick "Overcharge" - built Dec 15) two different tap spells, one in each hand, cast
+	// together: they fuse - both loose at once, each half again as strong and a quarter wider, in one flare of both
+	auto* oh = p ? p->GetEquippedObject(h_left(a_spell, p) ? false : true) : nullptr;
+	const int ok2 = oh ? DestKindOf(oh->GetFormID()) : -1;
+	if (!both && ok2 >= 0 && ok2 != k && !kDestHeld[ok2]) {
+		if (g_destPending.kind == ok2 && g_destPending.wait > 0 && g_destPending.other < 0) { g_destPending.other = k; g_destPending.wait = 0.0f; return true; }
+		g_destPending = { k, 0.2f, 1, -1 };
+		return true;
+	}
 	if (!both) { DestLoose(k, false); return true; }
 	if (g_destPending.kind == k && g_destPending.wait > 0) { ++g_destPending.casts; return true; }
 	g_destPending = { k, 0.15f, 1 };
@@ -401,10 +413,17 @@ void TickDestSpells(float a_delta)
 		}
 	}
 	if (g_destPending.kind >= 0 && (g_destPending.wait -= a_delta) <= 0) {
-		const int k = g_destPending.kind;
+		const int k = g_destPending.kind, o = g_destPending.other;
 		const bool dual = g_destPending.casts >= 2;
 		g_destPending = {};
-		DestLoose(k, dual);
+		if (o >= 0) {   // (Overcharge: the two fused)
+			g_overcharge = true;
+			DestLoose(k, false), DestLoose(o, false);
+			g_overcharge = false;
+			if (auto* p = RE::PlayerCharacter::GetSingleton()) Gun::ElemBurst(6, p->GetPosition() + RE::NiPoint3{ 0, 0, 100.0f } + Gun::SwingDir() * 80.0f, 0.5f, 0.0f, 0.5f);
+			Hud::Banner("OVERCHARGE", 1.0f);
+			logger::info("destruction: Overcharge - {} and {} fused", kDestName[k], kDestName[o]);
+		} else DestLoose(k, dual);
 	}
 	DestHeld(a_delta);
 }

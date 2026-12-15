@@ -599,6 +599,65 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
         sub('EDID', z('COA_Dest_' + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
         sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
         sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'dest_' + key))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
+# (Noah, Dec 15: the Spellsword's six touches, tools/esp_ids.py SWORD_SPELLS) made as the Battle-mage's are: a tap that plays the throw cast
+# through the modelless carrier (what the palm strike and the imbued blade do is ours: src/SwordSpells.inl)
+from esp_ids import SWORD_SPELLS, NECRO_SUMMONS, PACT
+def _hand_spell(pre, key, label, text, cast, cost, hand_fid, mdob_key):
+    md = bytearray(tsub('mgef_firebolt', 'DATA'))
+    struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)
+    struct.pack_into('<f', md, 4, 0.0)
+    struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
+    struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)
+    struct.pack_into('<I', md, 72, fid('PROJ', 'castheld' if cast == 2 else 'castbolt')); struct.pack_into('<I', md, 76, 0)
+    struct.pack_into('<I', md, 80, cast)
+    struct.pack_into('<I', md, 84, 2)
+    for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
+    struct.pack_into('<I', md, 92, hand_fid)
+    _mdob = struct.pack('<I', fid('STAT', mdob_key)) if ('STAT', mdob_key) in IDS else tsub('mgef_firebolt', 'MDOB')
+    recs['MGEF'].append(record('MGEF', fid('MGEF', pre + key), [
+        sub('EDID', z('COA_' + pre + key)), sub('FULL', z(label)), sub('MDOB', _mdob), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
+    sp = bytearray(tsub('spel_firebolt', 'SPIT'))
+    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 2, 0.35 if cast == 1 else 0.0, 0.0, 0)
+    recs['SPEL'].append(record('SPEL', fid('SPEL', pre + key), [
+        sub('EDID', z('COA_' + pre + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
+        sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
+        sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', pre + key))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
+for key, label, text, cast, cost, elem, hand, stream, at in SWORD_SPELLS:
+    arto('sword_' + key, hand, 0)
+    _hand_spell('sword_', key, label, text, cast, cost, fid('ARTO', 'sword_' + key), f'sm_spellsword_{key}_1')
+# (Noah, Dec 15: the Necromancer's six undead, tools/esp_ids.py NECRO_SUMMONS) each a tap cast (the throw, its hand in Skyrim's dark
+# paralysis art); what it calls up and for how long is ours (src/NecroSummons.inl) - each tier's creature our own record on Skyrim's own
+arto('necro_hand', 'magic\\paralyzemasshandeffects.nif', 0)
+for key, label, text, cost, tiers, at in NECRO_SUMMONS:
+    _hand_spell('necro_', key, label, text, 1, cost, fid('ARTO', 'necro_hand'), f'sm_summoner_{key}_1')
+    if not tiers[0]: continue
+    for t, tmpl in enumerate(tiers):
+        acbs = bytearray(tsub('npc_draugr', 'ACBS'))
+        struct.pack_into('<I', acbs, 0, 0x4010)
+        struct.pack_into('<H', acbs, 18, 0x1F3F)
+        recs['NPC_'].append(record('NPC_', fid('NPC_', f'necro_{key}_{t}'), [sub('EDID', z(f'COA_Necro_{key}_{t}')), sub('OBND', tsub('npc_draugr', 'OBND')), sub('ACBS', bytes(acbs)),
+             sub('TPLT', struct.pack('<I', tmpl)), sub('RNAM', tsub('npc_draugr', 'RNAM')), sub('AIDT', tsub('npc_draugr', 'AIDT')),
+             sub('CNAM', tsub('npc_draugr', 'CNAM')), sub('FULL', z(label.replace('Raise ', ''))), sub('DATA', b''), sub('DNAM', tsub('npc_draugr', 'DNAM')),
+             sub('NAM5', tsub('npc_draugr', 'NAM5')), sub('NAM6', struct.pack('<f', 1.0)), sub('NAM7', tsub('npc_draugr', 'NAM7')),
+             sub('NAM8', tsub('npc_draugr', 'NAM8')), sub('QNAM', tsub('npc_draugr', 'QNAM'))]))
+# (Dec 15: Bound Pact - each kind of undead out lends you its gift, an ability of ours, given and taken by src/NecroSummons.inl)
+for key, (av, mag) in PACT.items():
+    md = bytearray(tsub('mgef_firebolt', 'DATA'))
+    struct.pack_into('<I', md, 0, 0x2)                 # recover (its gift goes when it is taken)
+    struct.pack_into('<f', md, 4, 0.0)
+    struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
+    struct.pack_into('<I', md, 64, 0); struct.pack_into('<i', md, 68, av)   # a value modifier of that actor value
+    struct.pack_into('<I', md, 72, 0); struct.pack_into('<I', md, 76, 0)
+    struct.pack_into('<I', md, 80, 0); struct.pack_into('<I', md, 84, 0)   # constant, on yourself
+    for off in (92, 96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
+    recs['MGEF'].append(record('MGEF', fid('MGEF', 'pact_' + key), [
+        sub('EDID', z('COA_Pact_' + key)), sub('FULL', z('Bound Pact')), sub('MDOB', tsub('mgef_firebolt', 'MDOB')), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
+    sp = bytearray(tsub('spel_firebolt', 'SPIT'))
+    struct.pack_into('<IIIfIIffI', sp, 0, 0, 0x1, 4, 0.0, 0, 0, 0.0, 0.0, 0)   # an ability, constant, self
+    recs['SPEL'].append(record('SPEL', fid('SPEL', 'pact_' + key), [
+        sub('EDID', z('COA_Pact_' + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z('Bound Pact')),
+        sub('MDOB', tsub('mgef_firebolt', 'MDOB')), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z('')),
+        sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'pact_' + key))), sub('EFIT', struct.pack('<fII', mag, 0, 0))]))
    # (Nov 27 final: the armour look "Embers" - tools/auraembers.py, painted in the class's colour)
 for r in SCRAFT.values():
     arto('fx_' + r['id'] + '_hand', 'CurseOfAlduin\\fx\\' + r['id'] + '_hand.nif', 0)          # magic casting art

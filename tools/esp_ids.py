@@ -82,6 +82,42 @@ DEST_SPELLS = [
 ]
 
 
+# (Noah, Dec 15: "add the 6 new spell sword touch spells" - his Dec 11 picks: Fire, Frost, Shock, Sun, Arcane and Wind (Gale Touch: hurls
+# the struck back), "Tap for a palm strike" (a 2 m burst from the palm), imbue "Automatic while held" (a touch spell in one hand, a weapon
+# in the other: its element on each of the blade's hits), "Imbue gets stronger too") as DEST_SPELLS: key, name, card, cast, magicka,
+# element, hand art, stream, cities freed to unlock
+SWORD_SPELLS = [
+    ('flame', 'Flame Touch', 'Strike with the palm: a burst of fire 2 m before you. Burning for 4 s. Held with a blade in the other hand, the blade burns the dead it cuts. Legendary: the burst reaches 3 m and sets the ground alight.', 1, 22, 'fire',
+     'magic\\fireball01handeffects.nif', '', -1),
+    ('frost', 'Frost Touch', 'Strike with the palm: a burst of frost 2 m before you. Slowed for 10 s. Held with a blade, the blade slows the dead it cuts. Legendary: the slowed freeze solid for 2 s.', 1, 22, 'frost',
+     'magic\\frosthandfx01.nif', '', 2),
+    ('shock', 'Shock Touch', 'Strike with the palm: a burst of lightning 2 m before you that arcs to one more. Held with a blade, the blade shocks the dead it cuts. Legendary: arcs to three.', 1, 24, 'shock',
+     'magic\\shockhandeffects.nif', '', 4),
+    ('sun', 'Sun Touch', 'Strike with the palm: a burst of sunlight 2 m before you that sears the undead for half again as much. Held with a blade, the blade sears the dead it cuts. Legendary: each strike heals you a little.', 1, 26, 'sun',
+     'magic\\fxlightspellhandeffects.nif', '', 6),
+    ('arcane', 'Arcane Touch', 'Strike with the palm: a burst of arcane force 2 m before you. Weakened: the dead take more damage for 5 s. Held with a blade, the blade weakens the dead it cuts. Legendary: each strike gives magicka back.', 1, 24, 'arcane',
+     'magic\\absorbbluehandfx01.nif', '', 8),
+    ('gale', 'Gale Touch', 'Strike with the palm: a blast of wind 2 m before you that hurls the dead back. Held with a blade, the blade knocks the dead it cuts. Legendary: hurled twice as far.', 1, 24, 'wind',
+     'magic\\frostbolthandfx01.nif', '', 9),
+]
+
+# (Noah, Dec 15: "add ... the necromancer's 6 undead summons" - his Dec 13 picks: Spectral wolves, Draugr, Ghost warrior, Wrathman,
+# Bonelord, Dragon Priest; Dec 11: tiers "Both" (a stronger form each tier, a second one at Legendary), "Times 60s and max summon slots is
+# 4 or 8 if the summons are legendary", unlocks like the others) key, name, card, magicka, the creature each tier stands on (Skyrim's own
+# - the Bonelord is Mihail's Bone Colossus, called up in code), cities freed to unlock
+NECRO_SUMMONS = [
+    ('wolves', 'Spectral Wolves', 'Call a spectral wolf from the dark for 60 s. Each tier a stronger one. Legendary: two come.', 40, [0x000640B5] * 4, -1),
+    ('draugr', 'Raise Draugr', 'Raise a draugr from its tomb for 60 s: a wight, then a deathlord, then a death overlord. Legendary: two rise.', 60, [0x0003B549, 0x0003B549, 0x0004247E, 0x0004247F], 2),
+    ('ghost', 'Ghost Warrior', 'Call a ghost warrior of old for 60 s. Each tier a stronger one. Legendary: two come.', 60, [0x00039D31, 0x00039D43, 0x00039D51, 0x00039D58], 4),
+    ('wrathman', 'Wrathman', 'Call a Wrathman out of the Soul Cairn for 60 s. Each tier stronger. Legendary: two come.', 80, [0x020045B4] * 4, 6),
+    ('bonelord', 'Bonelord', 'Raise the Bonelord, a colossus of bone wreathed in violet fire. One at a time. Each tier stronger.', 120, [0] * 4, 8),
+    ('dragonpriest', 'Dragon Priest', 'Call a Dragon Priest out of its barrow for 60 s. Each tier stronger. Legendary: two come.', 120, [0x0010FC15] * 4, 9),
+]
+# (Dec 15: each summon out lends you a small gift of its kind - the Necromancer's signature, Bound Pact) ability per kind: actor value
+# index, magnitude
+PACT = {'wolves': (30, 10.0), 'draugr': (39, 60.0), 'ghost': (25, 50.0), 'wrathman': (33, 10.0), 'bonelord': (24, 50.0), 'dragonpriest': (44, 15.0)}
+
+
 def sheets():
     return {json.load(open(p))['sheet']: json.load(open(p)) for p in sorted((ROOT / 'sheets').glob('*.json'))}
 def assign(S=None, write=False):
@@ -119,6 +155,10 @@ def assign(S=None, write=False):
     wanted += [('ARMO', f'ca_{c}_{p}') for c in CLASS_ARMOUR for p in CLASS_SET[c]] + [('ARMA', f'ca_{c}_{p}_t{t}') for c in CLASS_ARMOUR for p in CLASS_SET[c] for t in range(4)]   # (the class sets, tools/armoursets.py)
     wanted += [(k, 'alch_' + a[0]) for a in ALCH_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')] + [('ARTO', 'alch_ward')] + [('PROJ', 'alchstream_' + a[0]) for a in ALCH_SPELLS if a[3] == 2]   # (Dec 9: the Alchemist's six spells)
     wanted += [(k, 'dest_' + a[0]) for a in DEST_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')]   # (Dec 11: the Battle-mage's six spells)
+    wanted += [(k, 'sword_' + a[0]) for a in SWORD_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')]   # (Dec 15: the Spellsword's six touches)
+    wanted += [(k, 'necro_' + a[0]) for a in NECRO_SUMMONS for k in ('MGEF', 'SPEL')] + [('ARTO', 'necro_hand')]   # (Dec 15: the six undead)
+    wanted += [('NPC_', f'necro_{a[0]}_{t}') for a in NECRO_SUMMONS if a[4][0] for t in range(4)]
+    wanted += [(k, 'pact_' + a) for a in PACT for k in ('MGEF', 'SPEL')]   # (Dec 15: Bound Pact's gifts)
     wanted += [('PROJ', 'castbolt'), ('PROJ', 'castheld')]   # (Dec 11, 12:07: the tap spells' modelless aimed carrier - the throw animation)
     wanted += [('PROJ', 'sunbeam_beam')]
     wanted += [('EFSH', 'deathmark')]   # (Dec 13: the Necromancer's Death Mark, a thin dark-violet film)   # (Dec 12, his pick: the Sunbeam pours Auriel's sun beam)

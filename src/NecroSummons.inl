@@ -1,0 +1,120 @@
+// (Noah, Dec 15: "add ... the necromancer's 6 undead summons. And each class's signature ability" - his picks Dec 11 and 13) the
+// Necromancer's six undead, each one spell growing Base to Legendary (tools/esp_ids.py NECRO_SUMMONS): Spectral Wolves, Raise Draugr,
+// Ghost Warrior, Wrathman, Bonelord and Dragon Priest. A tap calls one up where you aim for 60 s, a stronger one each tier ("Both": its
+// creature or its strength), two at Legendary; 4 out at once, 8 when the one called is Legendary. Its signature, Bound Pact: each kind
+// out lends you its gift (tools/esp_ids.py PACT - an ability of ours, given while one of that kind stands, taken when none does).
+// Included by Classes.cpp after SwordSpells.inl.
+
+enum NecroKind : int { kWolves, kDraugr, kGhost, kWrathman, kBonelord, kDragonPriest, kNecroKinds };
+constexpr const char* kNecroName[kNecroKinds] = { "Spectral Wolves", "Raise Draugr", "Ghost Warrior", "Wrathman", "Bonelord", "Dragon Priest" };
+constexpr float kNecroSecs = 60.0f;
+
+void CallCat(RE::PlayerCharacter* p);   // (below: the Bonelord's rise - Mihail's Bone Colossus in violet fire)
+
+RE::SpellItem* NecroSpell(int a_k)
+{
+	for (int j = 0; j < static_cast<int>(coffer::kSpells.size()); ++j) {
+		const auto& s = coffer::kSpells[j];
+		if (s.cls == coffer::kSummoner && std::string_view(s.plugin) == gen::kPlugin && std::string_view(s.name) == kNecroName[a_k]) return Arcana::Spell(j);
+	}
+	return nullptr;
+}
+int NecroKindOf(RE::FormID a_spell)
+{
+	if (!a_spell) return -1;
+	for (int k = 0; k < kNecroKinds; ++k) if (auto* sp = NecroSpell(k); sp && sp->GetFormID() == a_spell) return k;
+	return -1;
+}
+int NecroTier(int a_k)
+{
+	auto* sp = NecroSpell(a_k);
+	const int i = sp ? Arcana::IndexOf(sp) : -1;
+	return i >= 0 ? std::clamp(Arcana::Ups(i), 0, 3) : 0;
+}
+
+struct NecroUp { RE::ActorHandle who; int kind = 0; };
+std::vector<NecroUp> g_necro;
+float g_bonelordUntil = 0, g_necroClock2 = 0;
+
+// one of the six called up where you aim (on the ground, never inside a wall), on your side for 60 s
+RE::Actor* NecroRaise(RE::PlayerCharacter* p, int a_k, int a_t, const RE::NiPoint3& a_at)
+{
+	auto* dh = RE::TESDataHandler::GetSingleton();
+	auto* npc = dh ? dh->LookupForm<RE::TESNPC>(gen::kNecroNpc[a_k][a_t], gen::kPlugin) : nullptr;
+	if (!npc) return nullptr;
+	auto ref = p->PlaceObjectAtMe(npc, false);
+	auto* a = ref ? ref->As<RE::Actor>() : nullptr;
+	if (!a) return nullptr;
+	a->SetPosition(a_at, true);
+	static auto* playerFaction = RE::TESForm::LookupByID<RE::TESFaction>(0x00000DB1);
+	if (playerFaction) a->AddToFaction(playerFaction, 0);
+	Console(a, "SetPlayerTeammate 1");
+	// ("a stronger form each tier") where the creature stays the same, its strength grows: a third more health each tier
+	if (a_t > 0) if (auto* av = a->AsActorValueOwner()) av->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kPermanent, RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.33f * static_cast<float>(a_t));
+	Gun::FxBlast("dark", a_at + RE::NiPoint3{ 0, 0, 50.0f });
+	g_ownSummons.push_back({ a->GetHandle(), kNecroSecs });   // (its time, and its end, the Summoner's own: TickSummons, EndThrall)
+	g_necro.push_back({ a->GetHandle(), a_k });
+	return a;
+}
+bool NecroCast(RE::FormID a_spell)
+{
+	const int k = NecroKindOf(a_spell);
+	if (k < 0) return false;
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return true;
+	AlchHandFor(a_spell);
+	const int t = NecroTier(k);
+	if (k == kBonelord) {   // (one at a time - the Greatblade's own rise)
+		if (g_bonelordUntil > g_necroClock2) { Hud::Banner("THE BONELORD STILL STANDS", 2.0f); return true; }
+		CallCat(p);
+		g_bonelordUntil = g_necroClock2 + 20.0f;
+		logger::info("necromancer: the Bonelord called (tier {})", t);
+		return true;
+	}
+	std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
+	const int cap = t >= 3 ? 8 : 4, want = t >= 3 ? 2 : 1;
+	while (!g_necro.empty() && static_cast<int>(g_necro.size()) + want > cap) {   // (the oldest goes)
+		if (auto a = g_necro.front().who.get()) EndThrall(a.get());
+		g_necro.erase(g_necro.begin());
+	}
+	RE::NiPoint3 at = Gun::CrosshairPoint(1500.0f);
+	if (at.GetDistance(p->GetPosition()) > 1500.0f || at.GetDistance(p->GetPosition()) < 120.0f) {
+		const float yaw = p->GetAngleZ();
+		at = p->GetPosition() + RE::NiPoint3{ std::sin(yaw) * 250.0f, std::cos(yaw) * 250.0f, 0 };
+	}
+	for (int i = 0; i < want; ++i) {
+		const float yaw = p->GetAngleZ() + 1.5708f;
+		const RE::NiPoint3 side{ std::sin(yaw) * 90.0f * (i ? 1.0f : -1.0f) * (want > 1 ? 1.0f : 0.0f), std::cos(yaw) * 90.0f * (i ? 1.0f : -1.0f) * (want > 1 ? 1.0f : 0.0f), 0 };
+		NecroRaise(p, k, t, at + side);
+	}
+	logger::info("necromancer: {} (tier {}) - {} up", kNecroName[k], t, g_necro.size());
+	return true;
+}
+
+// Bound Pact: each kind out lends you its gift
+void NecroPact(RE::PlayerCharacter* p)
+{
+	std::array<bool, kNecroKinds> out{};
+	for (auto& u : g_necro) if (auto a = u.who.get(); a && !a->IsDead() && !a->IsDisabled()) out[u.kind] = true;
+	out[kBonelord] = g_bonelordUntil > g_necroClock2;
+	const bool necro = Get() == coffer::kSummoner;
+	auto* dh = RE::TESDataHandler::GetSingleton();
+	for (int k = 0; k < kNecroKinds; ++k) {
+		auto* sp = dh ? dh->LookupForm<RE::SpellItem>(gen::kPactSpell[k], gen::kPlugin) : nullptr;
+		if (!sp) continue;
+		const bool want = necro && out[k], has = p->HasSpell(sp);
+		if (want && !has) p->AddSpell(sp);
+		else if (!want && has) p->RemoveSpell(sp);
+	}
+}
+void TickNecro(float a_delta)
+{
+	g_necroClock2 += a_delta;
+	static float every = 0;
+	if ((every -= a_delta) > 0) return;
+	every = 0.5f;
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p || !p->Is3DLoaded()) return;
+	std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
+	NecroPact(p);
+}

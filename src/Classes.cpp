@@ -1890,7 +1890,7 @@ namespace coa::Classes
 		Gun::JavelinLoose([]() { JavThrow(); });
 	}
 
-	namespace { void MaceHit(RE::PlayerCharacter* a_p, RE::Actor* a_target, bool a_power); void DraugrHit(RE::Actor* a_target); }
+	namespace { void MaceHit(RE::PlayerCharacter* a_p, RE::Actor* a_target, bool a_power); void DraugrHit(RE::Actor* a_target); void SwordImbueHit(RE::Actor* a_target, const RE::TESForm* a_src, bool a_power); }
 	void NoteHit(RE::Actor* a_target, RE::FormID a_source, bool a_power)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -1908,6 +1908,7 @@ namespace coa::Classes
 		if (!Director::IsFoe(a_target) || a_target->IsDead()) return;
 		if (!src) return;
 		DraugrHit(a_target);   // (Draugr's Breath: the frozen shatter at the next blow)
+		SwordImbueHit(a_target, src, a_power);   // (Dec 15: the Spellsword's imbued blade)
 		MovesHit(a_target, src, a_power);   // (the class weapons' own Light moves on contact: Radiant Strike, Spellthrust)
 		(void)&MutagenStrike;   // (Dec 10: the wonder is the Shadowflame Scythe - its moves on its swings, ClassMoves.inl ReaperSwing)
 		if (auto* w = src->As<RE::TESObjectWEAP>(); w && !w->IsBow() && !w->IsCrossbow() && !w->IsStaff()) Perks::OnMeleeHit();  // (Bladesong Mead)
@@ -3062,7 +3063,7 @@ namespace coa::Classes
 			logger::info("classes: {} spare Carian Wand(s) taken away - one wand at a time", n - 1);
 		}
 	}
-	namespace { bool AlchCast(RE::FormID a_spell); bool DestCast(RE::FormID a_spell); }   // (src/AlchSpells.inl, src/DestSpells.inl)
+	namespace { bool AlchCast(RE::FormID a_spell); bool DestCast(RE::FormID a_spell); bool SwordCast(RE::FormID a_spell); bool NecroCast(RE::FormID a_spell); }   // (src/AlchSpells.inl, src/DestSpells.inl)
 	bool OnCast(RE::FormID a_spell)
 	{
 		if (g_wandEchoArmed && a_spell == g_wandEcho && std::chrono::steady_clock::now() - g_wandEchoAt < std::chrono::milliseconds(150)) {
@@ -3073,6 +3074,8 @@ namespace coa::Classes
 		if (const int k = ArcaneKind(a_spell); k >= 0 && k < 3) { ArcaneCast(k, a_spell); return true; }
 		if (AlchCast(a_spell)) return true;   // (Dec 9: the Alchemist's six spells - src/AlchSpells.inl)
 		if (DestCast(a_spell)) return true;   // (Dec 11: the Battle-mage's six spells - src/DestSpells.inl)
+		if (SwordCast(a_spell)) return true;   // (Dec 15: the Spellsword's six touches - src/SwordSpells.inl)
+		if (NecroCast(a_spell)) return true;   // (Dec 15: the Necromancer's six undead - src/NecroSummons.inl)
 		if (ThrowFlask(a_spell)) return true;
 		if (CarianBlade() && CarianBlade()->formEnchanting && a_spell == CarianBlade()->formEnchanting->GetFormID()) return true;   // (its bolts: TickWand, while held)
 		if (auto* horn = WyrmSpell(); horn && a_spell == horn->GetFormID()) {
@@ -3750,6 +3753,8 @@ namespace coa::Classes
 #include "Flasks.inl"
 #include "AlchSpells.inl"
 #include "DestSpells.inl"   // (Dec 11: the Battle-mage's six spells)
+#include "SwordSpells.inl"   // (Dec 15: the Spellsword's six touches)
+#include "NecroSummons.inl"   // (Dec 15: the Necromancer's six undead)
 		// (Dec 9, the new bottles: tools/flaskvessels.py) the thrown one at its tier, tumbling end over end; the Flask Lock Pistol's its own
 		std::string FlaskModel(int a_el, int a_tier)
 		{
@@ -5843,6 +5848,8 @@ namespace coa::Classes
 		TickNewFlasks(a_delta);
 		TickAlchSpells(a_delta);
 		TickDestSpells(a_delta);
+		TickSwordSpells(a_delta);
+		TickNecro(a_delta);
 		FlaskHeldLook();
 		TickGauntletBeam(a_delta);
 		TickMutagen(a_delta);

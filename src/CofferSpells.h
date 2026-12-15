@@ -8,11 +8,11 @@ namespace coa::coffer
 	enum Element : std::uint8_t { kFire, kFrost, kShock, kPoison, kCorrosion, kSun, kBlood, kArcane, kElements };
 	inline constexpr const char* kElementName[kElements] = { "fire", "frost", "shock", "poison", "corrosion", "sun", "blood", "arcane" };
 	enum Class : std::uint8_t { kSummoner, kDestruction, kAlchemist, kSpellsword, kClasses };
-	inline constexpr const char* kClassName[kClasses] = { "Necromancer", "Battle-mage", "Alchemist", "Spellsword" };   // (Noah, Dec 14: "the necromancer class still says summoner")
+	inline constexpr const char* kClassName[kClasses] = { "Summoner", "Destruction", "Alchemist", "Spellsword" };
 	struct Spell { const char* plugin; std::uint32_t id; const char* name; Element element; std::uint8_t tier; std::uint16_t cost; bool concentration; float power;
 		Class cls; std::uint8_t ladder, rung, rungs; const char* ladderLabel; };   // rung 1 is what the altar rolls; the last rung is Legendary
-	inline constexpr int kLadders = 33;
-	inline constexpr std::array<Spell, 91> kSpells{ {
+	inline constexpr int kLadders = 45;
+	inline constexpr std::array<Spell, 103> kSpells{ {
 		{ "Skyrim.esm", 0x012FD0, "Firebolt", kFire, 0, 11, false, 1.0f, kDestruction, 0, 1, 4, "Fire" },
 		{ "Skyrim.esm", 0x01C789, "Fireball", kFire, 1, 33, false, 1.0f, kDestruction, 0, 2, 4, "Fire" },
 		{ "Skyrim.esm", 0x10F7ED, "Incinerate", kFire, 2, 60, false, 1.0f, kDestruction, 0, 3, 4, "Fire" },
@@ -104,6 +104,18 @@ namespace coa::coffer
 		{ "CurseOfAlduin.esp", 0x000667, "Arcane Missiles", kArcane, 0, 24, false, 1.0f, kDestruction, 30, 1, 1, "Arcane Missiles" },
 		{ "CurseOfAlduin.esp", 0x00066A, "Sunbeam", kSun, 0, 18, true, 1.0f, kDestruction, 31, 1, 1, "Sunbeam" },
 		{ "CurseOfAlduin.esp", 0x00066D, "Void Rift", kArcane, 0, 40, false, 1.0f, kDestruction, 32, 1, 1, "Void Rift" },
+		{ "CurseOfAlduin.esp", 0x0006AE, "Flame Touch", kFire, 0, 22, false, 1.0f, kSpellsword, 33, 1, 1, "Flame Touch" },
+		{ "CurseOfAlduin.esp", 0x0006B1, "Frost Touch", kFrost, 0, 22, false, 1.0f, kSpellsword, 34, 1, 1, "Frost Touch" },
+		{ "CurseOfAlduin.esp", 0x0006B4, "Shock Touch", kShock, 0, 24, false, 1.0f, kSpellsword, 35, 1, 1, "Shock Touch" },
+		{ "CurseOfAlduin.esp", 0x0006B7, "Sun Touch", kSun, 0, 26, false, 1.0f, kSpellsword, 36, 1, 1, "Sun Touch" },
+		{ "CurseOfAlduin.esp", 0x0006BA, "Arcane Touch", kArcane, 0, 24, false, 1.0f, kSpellsword, 37, 1, 1, "Arcane Touch" },
+		{ "CurseOfAlduin.esp", 0x0006BD, "Gale Touch", kArcane, 0, 24, false, 1.0f, kSpellsword, 38, 1, 1, "Gale Touch" },
+		{ "CurseOfAlduin.esp", 0x0006C0, "Spectral Wolves", kBlood, 0, 40, false, 1.0f, kSummoner, 39, 1, 1, "Spectral Wolves" },
+		{ "CurseOfAlduin.esp", 0x0006C2, "Raise Draugr", kBlood, 0, 60, false, 1.0f, kSummoner, 40, 1, 1, "Raise Draugr" },
+		{ "CurseOfAlduin.esp", 0x0006C4, "Ghost Warrior", kBlood, 0, 60, false, 1.0f, kSummoner, 41, 1, 1, "Ghost Warrior" },
+		{ "CurseOfAlduin.esp", 0x0006C6, "Wrathman", kBlood, 0, 80, false, 1.0f, kSummoner, 42, 1, 1, "Wrathman" },
+		{ "CurseOfAlduin.esp", 0x0006C8, "Bonelord", kBlood, 0, 120, false, 1.0f, kSummoner, 43, 1, 1, "Bonelord" },
+		{ "CurseOfAlduin.esp", 0x0006CA, "Dragon Priest", kBlood, 0, 120, false, 1.0f, kSummoner, 44, 1, 1, "Dragon Priest" },
 	} };
 	// the spells a rung casts by script (their hits are the rung's): its index in kSpells, the proc's plugin and id
 	struct Proc { int spell; const char* plugin; std::uint32_t id; };

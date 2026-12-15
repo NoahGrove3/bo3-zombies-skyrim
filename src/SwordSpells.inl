@@ -1,0 +1,171 @@
+// (Noah, Dec 15: "Go ahead and add the 6 new spell sword touch spells" - his Dec 11 picks) the Spellsword's six touches, each one spell
+// growing Base to Legendary (tools/esp_ids.py SWORD_SPELLS): Flame, Frost, Shock, Sun, Arcane and Gale Touch. "Tap for a palm strike": a
+// cast strikes from the palm, a burst 2 m before you (3 m at Legendary). Imbue "Automatic while held": a touch in one hand and a blade in
+// the other - each of the blade's hits carries the touch's element ("Imbue gets stronger too": more each tier). Included by Classes.cpp
+// after DestSpells.inl (it shares the Alchemist's marks: alight, slowed, weakened).
+
+enum SwordKind : int { kFlameTouch, kFrostTouch, kShockTouch, kSunTouch, kArcaneTouch, kGaleTouch, kSwordKinds };
+constexpr const char* kSwordName[kSwordKinds] = { "Flame Touch", "Frost Touch", "Shock Touch", "Sun Touch", "Arcane Touch", "Gale Touch" };
+constexpr int kSwordElem[kSwordKinds] = { 0, 1, 2, 4, 6, 3 };   // (Gun::ElemBurst's elements: fire, frost, shock, sun, void-arcane, wind)
+
+RE::SpellItem* SwordSpell(int a_k)
+{
+	for (int j = 0; j < static_cast<int>(coffer::kSpells.size()); ++j) {
+		const auto& s = coffer::kSpells[j];
+		if (s.cls == coffer::kSpellsword && std::string_view(s.plugin) == gen::kPlugin && std::string_view(s.name) == kSwordName[a_k]) return Arcana::Spell(j);
+	}
+	return nullptr;
+}
+int SwordKindOf(RE::FormID a_spell)
+{
+	if (!a_spell) return -1;
+	for (int k = 0; k < kSwordKinds; ++k) if (auto* sp = SwordSpell(k); sp && sp->GetFormID() == a_spell) return k;
+	return -1;
+}
+int SwordTier(int a_k)
+{
+	auto* sp = SwordSpell(a_k);
+	const int i = sp ? Arcana::IndexOf(sp) : -1;
+	return i >= 0 ? std::clamp(Arcana::Ups(i), 0, 3) : 0;
+}
+
+// the touch's element laid on one of the dead (the palm's full share, or the blade's smaller one)
+void SwordTouch(RE::Actor* a_f, int a_k, int a_t, float a_share, bool a_palm)
+{
+	if (!a_f || a_f->IsDead()) return;
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	const RE::NiPoint3 at = Gun::FoeCentre(a_f);
+	switch (a_k) {
+	case kFlameTouch:
+		SetAlight(a_f, a_t);
+		Gun::Sfx(gen::Sound::sx_imp_fire, &at, 0.6f, 0.12f);
+		break;
+	case kFrostTouch:
+		Slow(a_f, 10.0f);
+		Gun::MarkDebuff(a_f, Gun::kDebuffFrost, 10.0f);
+		if (a_t >= 3 && a_palm) Gun::Freeze(a_f, 2.0f);   // (Legendary: the slowed freeze solid)
+		break;
+	case kShockTouch:
+		Gun::MarkDebuff(a_f, Gun::kDebuffShock, 1.5f);
+		{   // arcs on: to one more (three at Legendary; the blade's always one)
+			int hops = a_palm ? (a_t >= 3 ? 3 : 1) : 1;
+			RE::Actor* from = a_f;
+			std::vector<RE::Actor*> hit{ a_f };
+			while (hops-- > 0) {
+				RE::Actor* next = nullptr;
+				float best = 1e9f;
+				for (auto* f : NearFoes(from->GetPosition(), 450.0f, 10)) {
+					if (std::find(hit.begin(), hit.end(), f) != hit.end() || f->IsDead()) continue;
+					if (const float d = f->GetPosition().GetDistance(from->GetPosition()); d < best) best = d, next = f;
+				}
+				if (!next) break;
+				Gun::LightningArc(Gun::FoeCentre(from), Gun::FoeCentre(next), 0.0f);
+				Gun::HurtOne(next, a_share * 0.6f);
+				Gun::MarkDebuff(next, Gun::kDebuffShock, 1.5f);
+				hit.push_back(next), from = next;
+			}
+		}
+		break;
+	case kSunTouch:
+		a_share *= 1.5f;   // (it sears the undead: all of the night's dead are)
+		if (a_t >= 3 && a_palm && p) p->AsActorValueOwner()->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kHealth, p->AsActorValueOwner()->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.02f);
+		break;
+	case kArcaneTouch:
+		Weaken(a_f, a_t);
+		if (a_t >= 3 && a_palm && p) p->AsActorValueOwner()->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kMagicka, 6.0f);
+		break;
+	case kGaleTouch:
+		Gun::Knock(a_f, a_palm ? (a_t >= 3 ? 1.6f : 0.9f) : 0.45f);
+		break;
+	default: break;
+	}
+	Gun::HurtOne(a_f, a_share);
+}
+
+// the palm strike: a burst 2 m before you (3 m at Legendary)
+void SwordPalm(int a_k)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return;
+	const int t = SwordTier(a_k);
+	RE::NiPoint3 fwd = Gun::SwingDir();
+	fwd.z = 0.0f;
+	if (fwd.Length() < 0.01f) fwd = { 0, 1, 0 };
+	fwd.Unitize();
+	const float reach = t >= 3 ? 300.0f : 200.0f;
+	const RE::NiPoint3 at = p->GetPosition() + fwd * (reach * 0.55f) + RE::NiPoint3{ 0, 0, 80.0f };
+	Gun::ElemBurst(kSwordElem[a_k], at, 0.45f + 0.1f * static_cast<float>(t), 0.0f, 0.5f);
+	static constexpr gen::Sound kSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
+		gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };
+	Gun::Sfx(kSnd[a_k], &at, 0.85f, 0.1f);
+	const float share = 0.35f * AlchPow(t);
+	int n = 0;
+	for (auto* f : NearFoes(p->GetPosition() + fwd * (reach * 0.5f), reach * 0.6f + 60.0f, 16)) {
+		RE::NiPoint3 to = f->GetPosition() - p->GetPosition();
+		to.z = 0.0f;
+		const float d = to.Length();
+		if (d > reach + 40.0f || (d > 60.0f && (to.x * fwd.x + to.y * fwd.y) / d < 0.35f)) continue;   // (before you: a wide cone)
+		SwordTouch(f, a_k, t, share, true);
+		++n;
+	}
+	if (a_k == kFlameTouch && t >= 3) {   // (Legendary: the ground alight 3 s - the Fire Salts' own burning patch)
+		const RE::NiPoint3 g = p->GetPosition() + fwd * (reach * 0.6f);
+		Gun::QueueFx(AlchFx(kFireSalts, "patch"), g, 1.0f, 0.1f, 3.0f, true);
+		g_alchPatches.push_back({ g, 0.0f, 3.0f, 0.0f, 170.0f, t, kFireSalts, 1.0f });
+	}
+	logger::info("spellsword: {} (tier {}) struck {}", kSwordName[a_k], t, n);
+}
+bool SwordCast(RE::FormID a_spell)
+{
+	const int k = SwordKindOf(a_spell);
+	if (k < 0) return false;
+	AlchHandFor(a_spell);
+	SwordPalm(k);
+	return true;
+}
+
+// the touch held while a blade is in the other hand: which (-1 none)
+int SwordImbued()
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return -1;
+	for (bool left : { true, false }) {
+		auto* f = p->GetEquippedObject(left);
+		const int k = f ? SwordKindOf(f->GetFormID()) : -1;
+		if (k < 0) continue;
+		auto* o = p->GetEquippedObject(!left);
+		auto* w = o ? o->As<RE::TESObjectWEAP>() : nullptr;
+		if (w && !w->IsBow() && !w->IsCrossbow() && !w->IsStaff()) return k;
+	}
+	return -1;
+}
+// (the imbued blade) each of its hits carries the touch: its element and a share that grows each tier
+void SwordImbueHit(RE::Actor* a_target, const RE::TESForm* a_src, bool a_power)
+{
+	auto* w = a_src ? a_src->As<RE::TESObjectWEAP>() : nullptr;
+	if (!a_target || !w || w->IsBow() || w->IsCrossbow() || w->IsStaff()) return;
+	const int k = SwordImbued();
+	if (k < 0) return;
+	const int t = SwordTier(k);
+	SwordTouch(a_target, k, t, (a_power ? 0.12f : 0.06f) * AlchPow(t), false);
+	Gun::ElemBurst(kSwordElem[k], Gun::FoeCentre(a_target), 0.2f + 0.05f * static_cast<float>(t), 0.0f, 0.35f);
+}
+
+// (once) the six touches cast with Skyrim's own sounds: Flames', Frostbite's, Sparks', Sun Fire's, Firebolt's, Frostbite's
+void SwordPatch()
+{
+	static bool done = false;
+	if (done || !SwordSpell(0)) return;
+	done = true;
+	constexpr RE::FormID kSrc[kSwordKinds] = { 0x00012FCD, 0x0002B96B, 0x0002DD2A, 0x00012FD0, 0x00012FD0, 0x0002B96B };
+	for (int k = 0; k < kSwordKinds; ++k) {
+		auto* sp = SwordSpell(k);
+		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
+		auto* src = RE::TESForm::LookupByID<RE::SpellItem>(kSrc[k]);
+		auto* sm = src && !src->effects.empty() && src->effects[0] ? src->effects[0]->baseEffect : nullptr;
+		if (!me || !sm) continue;
+		me->effectSounds = sm->effectSounds;
+		me->data.castingSoundLevel = sm->data.castingSoundLevel;
+	}
+}
+void TickSwordSpells(float) { SwordPatch(); }

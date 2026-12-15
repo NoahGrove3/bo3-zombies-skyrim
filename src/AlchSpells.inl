@@ -44,9 +44,34 @@ float AlchReach() { return (Kit::ArmourTier(coffer::kAlchemist) >= 2 ? 1.2f : 1.
 std::vector<RE::ActorHandle> g_alchStruck;   // (the Set's Tier III: an alchemy kill heals you 2%)
 // one of the dead struck by an alchemy spell: an alchemy kill if it falls (the class's quests count it as the flasks' were),
 // Catalyst Philter's mark
+void Acidburn(RE::Actor* a_f, int a_t);   // (Classes.cpp, the sickle's acid burn)
+// (Noah, Dec 12: the Alchemist's signature, his pick "Acid catalyst" - built Dec 15) any of your spells striking one of the dead who
+// carries the sickle's acid burn bursts the acid out onto the dead round it (3 m): each burns too, and takes a little; once a second
+// for each one burst
+void AcidCatalyst(RE::Actor* a_f)
+{
+	if (!a_f || Get() != coffer::kAlchemist || Gun::DebuffLeft(a_f->GetFormID(), Gun::kDebuffAcid) <= 0.0f) return;
+	static std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> last;
+	const auto now = std::chrono::steady_clock::now();
+	auto& l = last[a_f->GetFormID()];
+	if (now - l < std::chrono::seconds(1)) return;
+	l = now;
+	if (last.size() > 300) last.clear();
+	const RE::NiPoint3 at = Gun::FoeCentre(a_f);
+	Gun::QueueFx("CurseOfAlduin\\fx\\acid_ball_burst.nif", at, 0.8f, 0.0f, 0.9f, false);
+	Gun::Sfx(gen::Sound::sx_sickle_acidball, &at, 0.7f, 0.2f);
+	const int t = std::max(1, Kit::TierOfWeapon(nullptr));
+	for (auto* f : NearFoes(a_f->GetPosition(), 300.0f, 12)) {
+		if (f == a_f || f->IsDead()) continue;
+		Acidburn(f, t);
+		Gun::HurtOne(f, 0.08f);
+	}
+	if (static int said = 0; said++ < 8) logger::info("alchemist: Acid Catalyst - the acid bursts out of {}", a_f->GetName());
+}
 void AlchHurt(RE::Actor* a_f, float a_share)
 {
 	if (!a_f || a_f->IsDead()) return;
+	AcidCatalyst(a_f);
 	if (g_flaskMark.size() > 400) g_flaskMark.clear();
 	g_flaskMark[a_f->GetFormID()] = std::chrono::steady_clock::now();
 	Perks::Catalyze(a_f);

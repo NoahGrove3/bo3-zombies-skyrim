@@ -18,9 +18,11 @@ namespace coa::Kit
 		struct Def { Kind kind; const char* ref; int at; };  // ref: a ladder's label, a blade's id, a flask's element; at: cities freed (-1: the start)
 		// (Noah, Dec 15: "the your kit still shows Conjure Skeleton which should not be in the kit and I can't even collect it" - his pick
 		// "Remove them all" until the Necromancer's six undead summons are built) every old conjure ladder no longer offered
-		constexpr Def kSummoner[] = { { Kind::Blade, "riftblade", -1 }, { Kind::Ladder, "Beasts", kGone }, { Kind::Ladder, "The Dead", kGone },
-			{ Kind::Ladder, "Daedra", kGone }, { Kind::Ladder, "The Wild", kGone }  /* (Noah, 2026-11-18: Summonable Spriggans cut from the mod) */, { Kind::Ladder, "Dwemer", kGone },
-			{ Kind::Armour, "armour", -1 }, { Kind::Ladder, "Atronachs", kGone }, { Kind::Ladder, "Ash", kGone }, { Kind::Ladder, "The Night", kGone }, { Kind::Ladder, "The Wrath", kGone } };  // (Noah: "I want them all to be 7")  // (Noah: the Dwarven Spider at 1 city freed, the Spriggan at 3, the Dremora - the strongest - at 5) (the list's order is the save's: the Armory shows them by when they open)
+		// (Noah, Dec 15: "add ... the necromancer's 6 undead summons") the six in the old conjure ladders' places (a save's owned bits by
+		// place), each one spell growing Base to Legendary, opening as the others' do (first free, then the 2nd, 4th, 6th, 8th, 9th city)
+		constexpr Def kSummoner[] = { { Kind::Blade, "riftblade", -1 }, { Kind::Ladder, "Spectral Wolves", -1 }, { Kind::Ladder, "Raise Draugr", 2 },
+			{ Kind::Ladder, "Ghost Warrior", 4 }, { Kind::Ladder, "Wrathman", 6 }, { Kind::Ladder, "Bonelord", 8 },
+			{ Kind::Armour, "armour", -1 }, { Kind::Ladder, "Dragon Priest", 9 }, { Kind::Ladder, "Ash", kGone }, { Kind::Ladder, "The Night", kGone }, { Kind::Ladder, "The Wrath", kGone } };  // (the list's order is the save's)  // (Noah: "I want them all to be 7")  // (Noah: the Dwarven Spider at 1 city freed, the Spriggan at 3, the Dremora - the strongest - at 5) (the list's order is the save's: the Armory shows them by when they open)
 		// (Noah, Dec 11: the Battle-mage's six spells, his picks - "Replace them all", unlocks "As listed") each one spell on its own level,
 		// Base to Legendary, in the old ladders' places (a save's owned bits by place); the old ladders never offered again
 		constexpr Def kDestruction[] = { { Kind::Ladder, "Fireball", -1 }, { Kind::Ladder, "Ice Lance", 2 }, { Kind::Ladder, "Chain Lightning", 4 }, { Kind::Ladder, "Arcane Missiles", 6 },
@@ -33,9 +35,10 @@ namespace coa::Kit
 		// removed) the six spells in the flasks' places (a save's owned bits by place), each one spell on its own level, Base to Legendary
 		constexpr Def kAlchemist[] = { { Kind::Blade, "knife", -1 }, { Kind::Ladder, "Nightshade Spray", -1 }, { Kind::Ladder, "Fire Salts", 2 }, { Kind::Ladder, "Frost Salts", 4 },
 			{ Kind::Ladder, "Void Salts", 6 }, { Kind::Ladder, "Deathbell Cloud", 8 }, { Kind::Ladder, "Vampire Dust", 9 }, { Kind::Armour, "armour", -1 } };  // (Noah: "replace the crossbows with ... throwing daggers") (last: the saves' order)
-		constexpr Def kSpellsword[] = { { Kind::Blade, "sword", -1 }, { Kind::Ladder, "Fire", -1 }, { Kind::Ladder, "Frost", 1 }, { Kind::Ladder, "Flame Breath", kGone },
-			{ Kind::Ladder, "Shock", 3 }, { Kind::Ladder, "Frost Breath", kGone }, { Kind::Ladder, "Sun", 5 }, { Kind::Ladder, "Storm Breath", kGone },
-			{ Kind::Ladder, "Arcane", 7 }, { Kind::Ladder, "Poison", kGone }, { Kind::Ladder, "Blood Breath", kGone }, { Kind::Ladder, "Poison Breath", kGone },
+		// (Noah, Dec 15: "add the 6 new spell sword touch spells") the six touches in the old ladders' places (a save's owned bits by place)
+		constexpr Def kSpellsword[] = { { Kind::Blade, "sword", -1 }, { Kind::Ladder, "Flame Touch", -1 }, { Kind::Ladder, "Frost Touch", 2 }, { Kind::Ladder, "Flame Breath", kGone },
+			{ Kind::Ladder, "Shock Touch", 4 }, { Kind::Ladder, "Frost Breath", kGone }, { Kind::Ladder, "Sun Touch", 6 }, { Kind::Ladder, "Storm Breath", kGone },
+			{ Kind::Ladder, "Arcane Touch", 8 }, { Kind::Ladder, "Gale Touch", 9 }, { Kind::Ladder, "Blood Breath", kGone }, { Kind::Ladder, "Poison Breath", kGone },
 			{ Kind::Armour, "armour", -1 } };
 		std::span<const Def> Defs(int a_cls)
 		{

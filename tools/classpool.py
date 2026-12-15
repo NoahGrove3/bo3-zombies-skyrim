@@ -104,6 +104,10 @@ def load():
         out[(OURS, a[1])] = (ids[('SPEL', 'alch_' + a[0])], a[4] * (4 if a[3] == 2 else 1), a[3] == 2, 'Alteration')
     for a in esp_ids.DEST_SPELLS:   # (Dec 11: the Battle-mage's six spells, our own)
         out[(OURS, a[1])] = (ids[('SPEL', 'dest_' + a[0])], a[4] * (4 if a[3] == 2 else 1), a[3] == 2, 'Destruction')
+    for a in esp_ids.SWORD_SPELLS:   # (Dec 15: the Spellsword's six touches, our own)
+        out[(OURS, a[1])] = (ids[('SPEL', 'sword_' + a[0])], a[4], False, 'Destruction')
+    for a in esp_ids.NECRO_SUMMONS:   # (Dec 15: the Necromancer's six undead, our own)
+        out[(OURS, a[1])] = (ids[('SPEL', 'necro_' + a[0])], a[3], False, 'Conjuration')
     for key, spell, label, tmpl, cost in esp_ids.CONJURE:
         out[(OURS, spell)] = (ids[('SPEL', 'conj_' + key)], cost, False, 'Conjuration')
     for n, (fid, cost) in VANILLA.items():
@@ -144,6 +148,16 @@ def main():
     for a in esp_ids.DEST_SPELLS:
         r = row('destruction', a[0], a[1], a[5], 0, (OURS, a[1]), 1)
         r['cost'], r['tier'] = a[4], 0
+        rows.append(r)
+    # (Noah, Dec 15: the Spellsword's six touches and the Necromancer's six undead, the same way - the old ladders stay in the list, their
+    # places in the saves, never offered again: src/Kit.cpp)
+    for a in esp_ids.SWORD_SPELLS:
+        r = row('spellsword', 'touch_' + a[0], a[1], a[5] if a[5] in ELEMENTS else 'arcane', 0, (OURS, a[1]), 1)   # (wind: none of the pool's elements)
+        r['cost'], r['tier'] = a[4], 0
+        rows.append(r)
+    for a in esp_ids.NECRO_SUMMONS:
+        r = row('summoner', 'undead_' + a[0], a[1], 'blood', 0, (OURS, a[1]), 1)
+        r['cost'], r['tier'] = a[3], 0
         rows.append(r)
     sheet = dict(sheet='coffer_spells', about='The Echo Altar\'s spells, one pool per class (tools/classpool.py): the altar rolls a ladder\'s first rung; '
                  'the class\'s own upgrade climbs it, its last rung Legendary.', columns=list(rows[0].keys()), count=len(rows), rows=rows)
