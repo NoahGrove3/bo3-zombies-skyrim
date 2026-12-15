@@ -724,6 +724,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   from ElevenLabs, his picks **Weapon impacts, Element impacts, Spell casts** (assets/sound/v2/22_Dec15, Gun::Sfx). "PLEASE MAKSE SURE
   EVERY WEAPON SPELL AND TIERS ON ALL MY MODS WEAPONS HAVE DESCRIPTIONS" - blank cards filled from the plugin's own descriptions.
   Also: the beam led on by your movement; the javelin's third-person wrist and the POV-switch blur. Built in 9593ff0.
+  Then (Dec 15, 08:58, "Get as much of what's not done yet as possible"): blade particles on the 10 Tablet pool weapons and the 10 Dragon
+  Priest weapons (tools/addemitters.py --spread, src/WeaponFx.cpp kSpecs); the arcane, sun and wind impacts hooked; the four Tablet
+  weapons he kept built from his pictures #21/25/31/36 (tools/tabletnew.py, outlineweapon.py `gametablet`) with their Nov 29 abilities
+  and put in the pool - installed (6309c77). The wands wait for their new pictures.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
