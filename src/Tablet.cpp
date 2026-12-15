@@ -1899,9 +1899,9 @@ namespace coa::Tablet
 				Gun::FxScope fxs("tab_fallenstar_hit");
 				Gun::ElemBurst(4, c, 1.3f, 0.0f, 0.8f);
 				Gun::Ring("sun", a_at, 40.0f, 300.0f, 0.6f);
-				const auto near = Gun::FoesNear(a_at, 300.0f);
+				const auto around = Gun::FoesNear(a_at, 300.0f);
 				std::vector<RE::ActorHandle> hs;
-				for (auto* o : near) hs.push_back(o->GetHandle());
+				for (auto* o : around) hs.push_back(o->GetHandle());
 				Gun::AreaHurt(c, 300.0f, S * 2.5f, "");
 				int souls = 0;
 				for (auto& h : hs) if (auto x = h.get(); x && x->IsDead()) ++souls;
