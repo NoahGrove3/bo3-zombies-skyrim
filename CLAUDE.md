@@ -765,6 +765,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   runs out to where it struck; the beams' new sound (ElevenLabs: start, flowing loop, end - sx_beam_*); the Dragon Slayer holy gold
   (denser sparks, gold haze, glints). The depth-from-picture step (MiDaS v3.1 run here - Hugging Face is blocked) was
   stopped by a safety check before it ran.
+  Then (17:20-18:20): Depth Anything V2 ran (he allowed Hugging Face; tools/depthmap.py detail, outlineweapon depth3d) on the 11 models
+  from his pictures - his verdict "the models look like 10% better so I think we need better tools". His picks: **Hunyuan3D 2.1** for
+  the models, on **his PC, low-memory mode** (his RTX 5070 laptop has 8 GB; 2.1's shape needs ~10 GB, so ComfyUI's own Hunyuan3D 2.1
+  template with its memory offloading). Inputs ready in D:\un_tmp\hy3d\in (each model's clean front view on white; the sickle its
+  picture cut out); he saves each result as D:\un_tmp\hy3d\out\<name>.glb, I fit it to the game (scale, grip, triangles, his
+  picture's texture projected front and back, the emitters and particle systems) and show previews beside his picture first.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
