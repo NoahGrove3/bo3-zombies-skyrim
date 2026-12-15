@@ -808,6 +808,7 @@ TIER_NAME = {'radiant': 'Void Light', 'carian': 'Carian Sorcery', 'alch': 'Acid'
 # that mod (a requirement): the class swords drawn at 85% by src/Classes.cpp (one-handed), the Bane and the Slayer as they are
 LGS = {'radiant': 'silver', 'carian': 'stahlrim', 'shadowflame': 'daedric', 'spellbound': 'nordic', 'bane': 'dragonbone', 'slayer': 'akaviri'}
 def lgs(k): return f'Light Greatswords\\{LGS[k]}\\LightGreatsword.nif'
+BANE = 'CurseOfAlduin\\wonder\\bane.nif'   # (Dec 14: Alduin's Bane from his Picture 1, in Light Greatswords' Dragonbone's place)
 # (Noah: "hang them at the hip") the four class swords: our copies sheathed at the hip (src/ArmorForge.cpp BuildHipBlades)
 def hip(k): return f'CurseOfAlduin\\hipblades\\{LGS[k]}.nif'
 crystal_weapon('riftblade', 'COA_Riftblade', "Necromancer's Scythe", hip('radiant'), '1st_riftblade',
@@ -1847,7 +1848,7 @@ recs['ACTI'].append(record('ACTI', fid('ACTI', 'rel_portal'), [sub('EDID', z('CO
 # (Fulcimentum's Glass Staff), the Alchemist's Flask Lock Pistol; their greyed likenesses made by tools/modelconv/ghostnif.cpp
 for key, model, r in (('hf_gravecaller', 'CurseOfAlduin\\classweap\\soulcaller.nif', 80), ('hf_frostbinder', 'CurseOfAlduin\\wyrmspine\\wyrmspine.nif', 80),
                       ('hf_wolfcrown', 'CurseOfAlduin\\alchemist\\mutagen_staff.nif', 80), ('hf_barrowhorn', 'CurseOfAlduin\\slayer\\dragonslayer.nif', 60),
-                      ('hf_bane', lgs('bane'), 90), ('hf_glow', 'CurseOfAlduin\\fx\\hall_glow.nif', 60),
+                      ('hf_bane', BANE, 90), ('hf_glow', 'CurseOfAlduin\\fx\\hall_glow.nif', 60),
                       ('hf_glowtall', 'CurseOfAlduin\\fx\\hall_glow_tall.nif', 120), ('hf_pillar', 'CurseOfAlduin\\reliquary\\pillar_runes.nif', 170)):
     recs['ACTI'].append(record('ACTI', fid('ACTI', key), [sub('EDID', z('COA_' + key)), sub('OBND', struct.pack('<6h', -r, -r, -r, r, r, r * 2)),
         sub('MODL', z(model)), sub('FNAM', b'\0\0')]))
@@ -1859,7 +1860,7 @@ for key, name, verb in (('hall_fang', "Alduin's Bane", 'Take'), ('hall_robes', "
                         ('hall_skull', "The Bone-Wyrm's Skull", 'Bind'), ('hall_endless', 'Brazier of the Endless Night', 'Kindle'),
                         ('hall_throne', 'Seat of the Awakened', 'Begin again')):
     rel_acti(key, name, verb, 'pedestal.nif', 60)
-for key, model, r in (('hall_fang_show', lgs('bane'), 70), ('1st_fang', lgs('bane'), 70)):
+for key, model, r in (('hall_fang_show', BANE, 70), ('1st_fang', BANE, 70)):
     recs['STAT'].append(record('STAT', fid('STAT', key), [sub('EDID', z('COA_' + key)), sub('OBND', struct.pack('<6h', -r, -r, 0, r, r, r)),
         sub('MODL', z(model)), sub('DNAM', struct.pack('<fI', 90.0, 0))]))
 for key, model in (('summon', 'emptysummonfx_instant.nif'), ('crystal', 'diamondwallspawnexp.nif'), ('orb', 'lightningrail_orb.nif'),
@@ -1874,7 +1875,7 @@ for name, hx in T['weap_draugr_gs']['subs']:
     b = bytearray(bytes.fromhex(hx))
     if name == 'EDID': b = z('COA_AlduinsFang')
     elif name == 'FULL': b = z("Alduin's Bane")
-    elif name == 'MODL': b = z(lgs('bane'))   # (Noah: Light Greatswords' Dragonbone - the mod's own model)
+    elif name == 'MODL': b = z(BANE)   # (Dec 14: his Picture 1, our own model - tools/outlineweapon.py gamebane)
     elif name == 'MODT': continue
     elif name == 'DESC': b = z("Taken from the Echo of Alduin. Hits call a meteor down on the one struck. Heavy: a wind shockwave that hurls the dead within 10 m. Every 20 kills: a rain of fireballs. Kills heal you. Swings 50% faster.")
     elif name == 'DNAM': struct.pack_into('<f', b, 4, 0.75 * 1.5)   # (Noah: "make 2hand attacks faster by 50% only while holding those 2 weapons")

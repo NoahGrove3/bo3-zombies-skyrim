@@ -552,7 +552,7 @@ def finish(M, name, mats, fx_lines=None, prn='WeaponSword', root=None):
             if l.startswith('shape '):
                 skip = l.split()[1] in DROP_FX
             if not skip: out.append(l)
-        fx_lines = out if any(l.startswith('shape ') for l in out) else []
+        fx_lines = out if any(l.startswith(('shape ', 'node ')) for l in out) else []
     if fx_lines:
         L = [f'base {static}', f'out {nif}'] + ms.turn_y(fx_lines)
         (WORK / f'{name}_fx.job').write_text('\n'.join(g.fx_fix(L)) + '\n')

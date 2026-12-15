@@ -94,6 +94,16 @@ W = {
                     skullrelief=[(398, 338, 70, 38, 2.2)], skullpow=2.2,   # (Dec 14, K5: 3.4 read as distorted - a lower, rounder mound)   # (Dec 13: the guard's skull raised in 3D, shaped by the picture's own light)
                     bladepoly=[(y - 100, 1279 - x) for x, y in [(470, 232), (700, 230), (900, 258), (1140, 276), (1268, 340),
                                (1140, 404), (900, 424), (700, 438), (470, 442)]]),
+    # (Noah, Dec 14: "the in-game weapon should look identical to that. So the ember glowing cracks in the sword's blade and the smoke in the
+    # embers, as well as the glowing eyes and the glowing orb in the bottom of the handle" - Alduin's Bane, his ElevenLabs Picture 1,
+    # references/bane/bane_eleven.png; its columns 500..780 upscaled 4x to build/bane/up4.png) standing point-up as pictured; the outline
+    # his picture's own (tools/refcut.py: the grey and the drawn smoke and embers left off - those are the effect, not the model); the
+    # scaled grip lathe-turned between its gold bands
+    'bane': dict(length=118.0, foot=-20.0, tex_full=True, skulls=[], body=2.4, blade=1.1, metal=None, glass=None, black=True, rot=0,
+                    src='build/bane/up4.png', src_crop=(500, 0), src_scale=2.0, mask='references/bane/outline.png',
+                    relief=0.40, smooth=1.0, sdf_blur=1.2, geo_relief=0.5, grip=(530, 0, 632), grip_x=(118, 157), keep_frac=0.002, mask_erode=1,
+                    skullrelief=[(140, 478, 30, 26, 2.0)], skullpow=2.0,
+                    bladepoly=[(139, 4), (96, 110), (94, 300), (96, 424), (182, 424), (184, 300), (182, 110)]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
@@ -255,8 +265,9 @@ def build(key, picture, out):
     full = mask.copy()
     gcut = None
     if w.get('grip'):   # (his pick "Round grip": the handle turned round on a lathe below; the flat cut-out stops at the ferrule)
-        gcut = int(round((w['grip'][0] - w['src_crop'][0]) * w['src_scale']))
-        gend = int(round((w['grip'][2] - w['src_crop'][0]) * w['src_scale'])) if len(w['grip']) > 2 else None
+        oc_ = w['src_crop'][1 if w.get('rot', 0) == 0 else 0]   # (rows: the picture's own rows when it stands as drawn, else its columns)
+        gcut = int(round((w['grip'][0] - oc_) * w['src_scale']))
+        gend = int(round((w['grip'][2] - oc_) * w['src_scale'])) if len(w['grip']) > 2 else None
         gx0, gx1 = [int(round(v * w['src_scale'])) for v in w.get('grip_x', (0, 1e5))]
         mask[gcut:gend, gx0:gx1] = 0
         n, lab, st, _ = cv2.connectedComponentsWithStats(mask)
@@ -776,7 +787,7 @@ def game_scythe(key='greatscythe'):
     print('game:', key)
 
 
-def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None, tex=(4096, 2048), split=False, necro=False, shards=True):
+def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None, tex=(4096, 2048), split=False, necro=False, shards=True, emitters=False):
     """(Noah, Dec 10, 21:43: "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my scythe as
     in the imagine provided" - his picks "Swap the model too", "Veins always, fire flares in combat") the Void Reaper as the game's
     Shadowflame Scythe (same model path): cut on his picture's traced outline, its colours at 4K, its violet veins and eye ring its own
@@ -821,6 +832,8 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     # (Dec 7 / Dec 10: the blade and the metal shine, the rest matte) the dark steel shines; the violet veins are light, not metal
     f = col / 255.0
     def glowmap(f):
+        if glow == 'ember':   # (Alduin's Bane, Dec 14: the ember cracks, the red eyes and the pommel's ember gem - red-orange light)
+            return np.clip(((f[..., 0] - f[..., 2]) - 0.30) / 0.25, 0, 1) * np.clip((f[..., 0] - 0.45) / 0.3, 0, 1)
         if glow == 'cyan':   # (the javelin's runes: cyan light - green and blue high, red low)
             return np.clip(((np.minimum(f[..., 1], f[..., 2]) - f[..., 0]) - 0.22) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.45) / 0.3, 0, 1)
         return np.clip(((f[..., 2] - f[..., 1]) - 0.12) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.30) / 0.30, 0, 1)
@@ -832,12 +845,17 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     spec = 30 + 220 * np.clip(np.maximum(wbt * 1.1, metal), 0, 1) * (1 - 0.7 * vio)
     if key == 'bonegreatblade':   # (Dec 14, seen in game: its pale bone read as chrome - "metal" by its colour) bone: a soft sheen, never a mirror
         spec = 22 + 70 * np.clip(wbt, 0, 1) * (1 - 0.7 * vio)
+    if key == 'bane':   # (Dec 14: the turntable's blade read silver beside his charcoal picture) blackened dragon bone: a dull sheen
+        spec = 18 + 105 * np.clip(np.maximum(wbt * 0.8, metal * 0.6), 0, 1) * (1 - 0.7 * vio)
     D = g.save(col, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
     G = g.save(col * vio[..., None], f'{name}_g.dds')   # (the veins and the eye ring: always lit)
     mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'}
     if key == 'bonegreatblade': mats['m0'] = f'diffuse={D} normal={Nn} spec=0.9 gloss=40 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     if key == 'bonegreatblade': mats['m3'] = f'diffuse={D} normal={Nn} spec=1.2 gloss=60 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
+    if key == 'bane':
+        mats['m0'] = f'diffuse={D} normal={Nn} spec=1.0 gloss=55 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=2.2'
+        mats['m3'] = f'diffuse={D} normal={Nn} spec=1.4 gloss=80 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=2.2'
     gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
     gf = gt / 255.0
     gvio = glowmap(gf)
@@ -950,6 +968,41 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         pw.finish(M, name, mats, fx.L, prn)
         print('game:', key, '->', name)
         return
+    if emitters:
+        # (Noah, Dec 14, 19:17: "It should be 3D and come from the weapon's blade. But not hard attached ... the flames would be moving
+        # like fire does with hyper-realistic physics") the places its effect is born: small empty nodes on the model - EME_ along the
+        # blade's two edges and its point, EMC_ in its glowing cracks, eyes and gem - where the game sheds its particles each frame,
+        # into the world, so they rise, drift and trail behind a swing (src/WeaponFx.cpp Emit; tools/bladeemit.py the particles)
+        V = kit(body['V']); UVv = body['UV']; nv = len(V)   # (the kit's frame: across, through, up)
+        bmask = np.zeros(nv, bool); bmask[np.unique(body['F'][isb])] = True
+        L = []
+        yb = V[bmask, 2]; y0, y1 = yb.min(), yb.max()
+        n_e = 0
+        for yc in np.arange(y0 + 1.5, y1 - 0.5, 2.6):
+            sel = bmask & (np.abs(V[:, 2] - yc) < 1.3)
+            if sel.sum() < 2: continue
+            xs = V[sel, 0]
+            for xv in (xs.min(), xs.max()):
+                L.append(f'node EME_{n_e:03d} {"".join(w.capitalize() for w in name.split("_"))} {xv:.3f} 0.000 {yc:.3f}'); n_e += 1
+        tipy = y1 - 0.3; tsel = bmask & (V[:, 2] > y1 - 1.0)
+        L.append(f'node EME_{n_e:03d} {"".join(w.capitalize() for w in name.split("_"))} {V[tsel, 0].mean():.3f} 0.000 {tipy:.3f}'); n_e += 1
+        # the glowing parts: vertices whose texel is lit in the glow map, kept ~2.2 units apart
+        gl = vio
+        uu = np.clip((UVv[:, 0] * (gl.shape[1] - 1)).round().astype(int), 0, gl.shape[1] - 1)
+        vv = np.clip((UVv[:, 1] * (gl.shape[0] - 1)).round().astype(int), 0, gl.shape[0] - 1)
+        hot = np.where(gl[vv, uu] > 0.5)[0]
+        rng_ = np.random.default_rng(1214); rng_.shuffle(hot)
+        kept = []
+        for i in hot:
+            if all(np.linalg.norm(V[i] - V[j]) > 2.2 for j in kept[-400:]): kept.append(i)
+            if len(kept) >= 90: break
+        rootn = "".join(w.capitalize() for w in name.split("_"))
+        for k, i in enumerate(kept): L.append(f'node EMC_{k:03d} {rootn} {V[i, 0]:.3f} {V[i, 1]:.3f} {V[i, 2]:.3f}')
+        print('emitters:', n_e, 'edge,', len(kept), 'glowing')
+        np.save(pathlib.Path(tempfile.gettempdir()) / f'{key}_emitters.npy', np.array([[0 if l.split()[1].startswith('EME') else 1] + [float(q) for q in l.split()[3:6]] for l in L]))
+        pw.finish(M, name, mats, L, prn)
+        print('game:', key, '->', name)
+        return
     if not flare:
         pw.finish(M, name, mats, None, prn)
         print('game:', key, '->', name)
@@ -1004,6 +1057,9 @@ if __name__ == '__main__':
         game_voidreaper('necroscythe', 'staff', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(2048, 1024), split=True, necro=True, shards=False)
         # (Noah, Dec 13, 21:10: "just the dark purple mist effect [surrounding] the blade") the greatblade takes the scythe's violet mist shell too
         game_voidreaper('bonegreatblade', 'soulcaller', 'classweap', mirror=False, flare=False, prn='WeaponBack', emit='0.62,0.3,1.0', tex=(4096, 2048), split=True, necro=True, shards=False)
+        sys.exit()
+    if sys.argv[1] == 'gamebane':   # (Dec 14: Alduin's Bane from his Picture 1, 4K, a greatsword on the back)
+        game_voidreaper('bane', 'bane', 'wonder', mirror=False, glow='ember', flare=False, prn='WeaponBack', emit='1.0,0.35,0.08', tex=(4096, 2048), split=True, emitters=True)
         sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])
