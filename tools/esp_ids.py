@@ -68,7 +68,7 @@ ALCH_SPELLS = [
 # (Noah, Dec 11: each its own hand art - Fireball, Ice Lance and Void Rift no longer share the Alchemist's)
 DEST_SPELLS = [
     ('fireball', 'Fireball', 'Hurl a ball of fire that bursts 3 m round where it strikes. Burning: fire damage for 4 s. Legendary: leaves a burning patch for 3 s.', 1, 30, 'fire',
-     'magic\\firestormhandeffects.nif', '', -1),
+     'CurseOfAlduin\\fx\\fireball_hand.nif', '', -1),   # (Noah, Dec 15: Fire Storm's art "sits at my wrist" - its flames run up the forearm: our own fire held in the palm, real Skyrim flames and embers - tools/fxlib.py)
     ('icelance', 'Ice Lance', 'Throw a lance of ice that pierces a line of the dead. Slowed for 10 s. Legendary: one already slowed freezes solid 2 s; the next hit shatters it.', 1, 26, 'frost',
      'magic\\frostbolthandfx01.nif', '', 2),
     ('chainlightning', 'Chain Lightning', 'Hold to pour lightning into the dead ahead, arcing on to two more (four at Legendary). Shocked while it holds.', 2, 16, 'shock',

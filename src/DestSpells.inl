@@ -269,8 +269,7 @@ void DestHeld(float a_delta)
 	auto hands = [&](int k) { return (pouring[0] == k ? 1 : 0) + (pouring[1] == k ? 1 : 0); };
 	// Chain Lightning: a bolt every 0.35 s while held
 	static float chain = 0;
-	if (hands(kChainLightning)) Gun::Sfx(gen::Sound::sx_chainlightning, nullptr, 0.5f, 1.3f);   // (Dec 15) the held spells' pulse
-	if (hands(kSunbeam)) Gun::Sfx(gen::Sound::sx_sunbeam, nullptr, 0.5f, 1.3f);
+	// (Dec 15: the held spells' repeating pulse gone - "instead of the same one sound looped": their beams' own hum, BeamHum)
 	if (const int n = hands(kChainLightning); n && (chain -= a_delta) <= 0) {
 		g_castHand = pouring[1] == kChainLightning ? 1 : 0;   // (from the hand that holds it)
 		chain = 0.35f;

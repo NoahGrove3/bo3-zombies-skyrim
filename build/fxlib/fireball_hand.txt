@@ -1,0 +1,58 @@
+point hot -1.59 -0.45 -1.02
+point hot -0.56 -0.57 0.17
+point hot 0.19 -0.32 -1.59
+point hot 1.86 -0.05 -1.17
+point hot -1.87 0.28 1.72
+point hot -1.41 -1.60 -2.08
+point hot -0.14 -2.62 0.12
+point hot 0.06 -1.20 -2.15
+point hot 2.68 0.53 -1.18
+point hot -0.58 -2.94 -0.16
+point hot 1.60 -0.86 0.86
+point hot -2.32 0.84 1.86
+point hot 0.63 0.44 0.89
+point hot 1.70 -0.37 -1.20
+point hot -0.69 2.09 0.58
+point hot -1.41 1.92 -0.56
+point hot 2.15 -1.47 0.45
+point hot 1.01 -1.28 2.73
+point hot 1.45 2.38 1.02
+point hot 0.74 -0.50 2.24
+point hot 0.64 2.56 1.25
+point hot -0.17 0.78 0.12
+point hot 0.67 -0.04 0.67
+point hot -0.84 0.53 0.75
+point hot 0.32 -2.70 -1.23
+point hot -0.21 -0.18 -0.62
+point hot -1.32 2.36 1.31
+point hot -0.88 -0.03 3.07
+point hot 2.03 1.07 -0.94
+point hot 0.23 0.67 -1.92
+point hot 0.36 0.53 0.15
+point hot -0.83 1.95 2.30
+point hot -0.95 0.92 1.72
+point hot -1.53 -1.94 0.10
+point hot -2.24 -2.11 0.37
+point hot -2.47 1.14 0.04
+point hot -0.85 2.56 -1.66
+point hot -0.33 -0.10 0.01
+point hot -0.39 -0.22 -0.08
+point hot -0.51 -0.56 0.18
+sys hand_flame /tmp/claude-0/vfx/meshes/effects/bfxfirevol01.nif 1 hot
+set rate 70
+set life 0.4 0.1
+set size 2.6 0.8
+set speed 6 4
+set grav 40
+set scale 0.7 1.2
+sys hand_ember /tmp/claude-0/vfx/meshes/dlc02/effects/dlc2castlekarstaagtorch.nif 2 hot
+set rate 30
+set life 0.7 0.25
+set size 0.45 0.15
+set speed 18 10
+set grav 35
+set scale 1 0.2
+set c1 1 0.9 0.5 0
+set c2 1 0.7 0.3 1
+set c3 0.6 0.08 0.02 0
+set fade 0.05 0.6
