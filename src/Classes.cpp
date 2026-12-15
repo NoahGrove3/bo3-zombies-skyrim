@@ -1642,6 +1642,7 @@ namespace coa::Classes
 			Gun::Lob(JavFlyModel(g_jav.el), a_from, v, 1.0f, [a_c](const RE::NiPoint3& at) { JavBurst(at, a_c, false); }, 0.0f, 0.0f);
 			Gun::LobReachLast(kJavReach, [](const RE::NiPoint3& at) { JavHome(at); });
 			Gun::LobChaseLast(a_to);
+			Gun::LobTrailLast([](const RE::NiPoint3& at, const RE::NiPoint3& v, float dt) { WeaponFx::Wake(at, v, dt); });
 		}
 		void JavBurst(const RE::NiPoint3& a_at, float a_c, bool a_first)
 		{
@@ -1654,7 +1655,9 @@ namespace coa::Classes
 			// sized to the charge (fxmap jav_spectral_burst), and the frost blast's sound
 			static constexpr const char* kSnd[8] = { "fireball", "frost", "runeshock", "fireball", "light", "bloodplague", "fireball", "poisongas" };
 			(void)el;
-			Gun::QueueFx("CurseOfAlduin\\fx\\jav_spectral_burst.nif", a_at + RE::NiPoint3{ 0, 0, 40.0f }, (0.6f + 0.9f * c) * (radius / 300.0f), 0.0f, 1.1f, false);
+			// (Noah, Dec 14, 23:03: "kind of blurry and it needs to look cooler as a wonder weapon" - his pick "Spectral shatter") a sharp
+			// crack of light, fine shards and sparks, a thin shock ring to the burst's edge, ghost wisps rising (src/WeaponFx.cpp Shatter)
+			WeaponFx::Shatter(a_at, radius);
 			Gun::BlastSound(kSnd[1], a_at, 0.8f + 0.2f * c);
 			std::vector<RE::ActorHandle> caught;
 			for (auto* f : NearFoes(a_at, radius, 24)) {
@@ -1668,13 +1671,15 @@ namespace coa::Classes
 			Tasks::Later(0.2f, [caught, a_at, c]() {
 				auto* pl = RE::PlayerCharacter::GetSingleton();
 				if (!pl) return;
-				bool killed = false;
-				for (auto& h : caught) if (auto a = h.get(); a && a->IsDead()) killed = true;
+				// (Noah, Dec 14, 23:08: "it should explode chain (if there are other zombies nearby) and return on impact with anything")
+				// whatever it struck - one of the dead, a wall, the ground - it chains on to the nearest of the dead it hasn't struck
+				// yet within 14 m, then comes home
+				(void)caught;
 				const int most = 1 + static_cast<int>(std::floor(g_jav.power * 2.0f + 0.01f));   // (one more; at full charge up to three)
-				if (killed && g_jav.bounces < most) {
+				if (g_jav.bounces < most) {
 					RE::Actor* next = nullptr;
-					float best = 1400.0f;
-					for (auto* f : NearFoes(a_at, 1400.0f, 32)) {
+					float best = 1000.0f;
+					for (auto* f : NearFoes(a_at, 1000.0f, 32)) {
 						if (std::find(g_jav.struck.begin(), g_jav.struck.end(), f->GetFormID()) != g_jav.struck.end()) continue;
 						if (const float d = f->GetPosition().GetDistance(a_at); d < best) best = d, next = f;
 					}
@@ -1703,6 +1708,7 @@ namespace coa::Classes
 				logger::info("javelin: back in your hand");
 			}, 0.0f, 0.0f);
 			Gun::LobHomeLast(p);
+			Gun::LobTrailLast([](const RE::NiPoint3& at, const RE::NiPoint3& v, float dt) { WeaponFx::Wake(at, v, dt); });
 		}
 		void JavThrow()
 		{
@@ -1720,6 +1726,7 @@ namespace coa::Classes
 			JavHide(p, true);
 			Gun::Lob(JavFlyModel(g_jav.el), from, aim * (2300.0f + 700.0f * c) + RE::NiPoint3{ 0, 0, 60.0f }, 1.0f, [c](const RE::NiPoint3& at) { JavBurst(at, c, true); }, 0.0f, 260.0f);
 			Gun::LobReachLast(kJavReach, [](const RE::NiPoint3& at) { logger::info("javelin: 50 m out with nothing struck - home"); JavHome(at); });
+			Gun::LobTrailLast([](const RE::NiPoint3& at, const RE::NiPoint3& v, float dt) { WeaponFx::Wake(at, v, dt); });   // (his pick: "Yes, spectral trail")
 			// (Noah's workshop pick: the javelin flies with nothing on it until it lands - no torn-air sound either; its picked throw sound plays)
 			logger::info("javelin: thrown at charge {:.2f}, element {}", c, g_jav.el);
 		}

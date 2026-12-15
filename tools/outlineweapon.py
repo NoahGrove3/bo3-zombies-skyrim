@@ -587,6 +587,51 @@ def build(key, picture, out):
     return dict(tf=tf, P=P, col=col, bline=bline, height_full=height, wbt=wbt[..., 0], height=cv2.resize(hcrop.astype(np.float32), (TW, TH)), grain=gm[..., 0], X=X, Y=Y, Z=Zv, wb=wbv, d=dv, F0=F[:len(F) // 2], UV0=np.stack([U, Vv], 1))
 
 
+def emitter_lines(key, V, UV, bmask, gl, rootn, zr=None, nhot=90, sx=1.0, step=2.6, F=None):
+    """(Noah, Dec 14, 19:17: the effect "3D and come from the weapon's blade. But not hard attached") the places a weapon's particles
+    are born (src/WeaponFx.cpp EmitTick): empty nodes on the model - EME_ along its blade's two edges and point, EMC_ in the texels its
+    glow map lights (cracks, runes, eyes, gems). V the kit frame (across, through, up); zr: only these heights (e.g. a javelin's head
+    and butt). Also saved for the board's preview (tools/emitpreview.py) in the picture's own frame."""
+    import tempfile
+    nv = len(V)
+    keep = (lambda z: any(a <= z <= b for a, b in zr)) if zr else (lambda z: True)
+    L = []; n_e = 0
+    if F is not None:   # the blade's own outline: the edges its faces use once, points kept about a step apart along it
+        Fs = F[bmask[F].all(1)]
+        E = np.sort(np.concatenate([Fs[:, [0, 1]], Fs[:, [1, 2]], Fs[:, [2, 0]]]), 1)
+        u, c = np.unique(E, axis=0, return_counts=True)
+        rim = np.unique(u[c == 1])
+        rim = rim[[keep(V[i, 2]) for i in rim]]
+        rng0 = np.random.default_rng(7); rng0.shuffle(rim)
+        pts = []
+        for i in rim:
+            if all(abs(V[i, 0] - V[j, 0]) + abs(V[i, 2] - V[j, 2]) > step for j in pts): pts.append(i)
+        for i in pts: L.append(f'node EME_{n_e:03d} {rootn} {V[i, 0]:.3f} 0.000 {V[i, 2]:.3f}'); n_e += 1
+    else:
+      yb = V[bmask, 2]; y0, y1 = yb.min(), yb.max()
+      for yc in np.arange(y0 + 1.5, y1 - 0.5, step):
+        if not keep(yc): continue
+        sel = bmask & (np.abs(V[:, 2] - yc) < step / 2)
+        if sel.sum() < 2: continue
+        xs = V[sel, 0]
+        for xv in (xs.min(), xs.max()):
+            L.append(f'node EME_{n_e:03d} {rootn} {xv:.3f} 0.000 {yc:.3f}'); n_e += 1
+    kept = []
+    if gl is not None and nhot:
+        uu = np.clip((UV[:, 0] * (gl.shape[1] - 1)).round().astype(int), 0, gl.shape[1] - 1)
+        vv = np.clip((UV[:, 1] * (gl.shape[0] - 1)).round().astype(int), 0, gl.shape[0] - 1)
+        hot = np.where((gl[vv, uu] > 0.5) & np.array([keep(z) for z in V[:, 2]]))[0]
+        rng_ = np.random.default_rng(1214); rng_.shuffle(hot)
+        for i in hot:
+            if all(np.linalg.norm(V[i] - V[j]) > 2.2 for j in kept[-400:]): kept.append(i)
+            if len(kept) >= nhot: break
+        for k, i in enumerate(kept): L.append(f'node EMC_{k:03d} {rootn} {V[i, 0]:.3f} {V[i, 1]:.3f} {V[i, 2]:.3f}')
+    print(key, 'emitters:', n_e, 'edge,', len(kept), 'glowing')
+    rows = [[0 if l.split()[1].startswith('EME') else 1, float(l.split()[3]) * sx, float(l.split()[4]), float(l.split()[5])] for l in L]
+    np.save(pathlib.Path(tempfile.gettempdir()) / f'{key}_emitters.npy', np.array(rows))
+    return L
+
+
 def game(key, picture):
     """(his approval, Dec 8: "Approved, put it in game ... Looks very well done") the approved model as the game's: its colour,
     normal and shine maps, the blade's glow, the skulls in dark metal - and the acid as the blade's own surface (his pick "On the
@@ -647,11 +692,10 @@ def game(key, picture):
     P = Vb[used]; Nv = Nb[used] / (np.linalg.norm(Nb[used], axis=1, keepdims=True) + 1e-9)
     span = float(np.ptp(P, axis=0).max())
     fx = pw.Fx()
-    for nm, tex, col, off, sc, flow, uvk in (('glow', 'Effects\\EnchFlameProject01.dds', '0.25,1,0.3,1', 0.035, 1.25, 3.0, 2.0),
-                                              ('mist', 'Effects\\CloudTileFrostSmall.dds', '0.3,0.85,0.25,1', 0.11, 0.55, 7.0, 1.2)):
-        Q = P + Nv * off
-        UV = np.stack([(Q[:, 0] + Q[:, 2]) / span * uvk, Q[:, 1] / span * uvk * 2.0], 1)
-        fx.mesh(f'{key}_fx_{nm} tex={tex} color={col} scale={sc} blend=add vscroll={flow}', Q, Nv, UV, TT)
+    # (Noah, Dec 14, 19:17: "not directly attached and painted over the model") the glow and mist shells are gone: the blade's edges
+    # and its lit glass are emitters now, shedding acid motes and vapour into the world by tier (src/WeaponFx.cpp)
+    bm_ = np.zeros(len(body['V']), bool); bm_[np.unique(body['F'][isb])] = True
+    fx.L += emitter_lines(key, Vb, body['UV'], bm_, bright, ''.join(w.capitalize() for w in key.split('_')), F=body['F'][:nf])
     # (Noah, Dec 9: the drips "Yes, and falling") the picture's acid drops hang modelled on the edge; from the drip points along it a
     # drop swells, lets go and falls away (a crisp green glass drop, 8 frames)
     if W[key].get('drips'):
@@ -868,22 +912,11 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         # magical but not overwhelming") the head and the butt spike only - their own triangles again, a hair above them, in Skyrim's own
         # effect textures: a pale cold sheen flowing along the steel (EnchFlameProject01, ice-white) and a thin ghost-mist drifting off it
         # (CloudTileFrostSmall, spectral blue) - faint, always on, never past the steel's own shape
-        Vb = kit(body['V']); Nb = kit(body['N']); yv = body['V'][:, 1]
-        Fy = yv[body['F']].mean(1)
-        sel = np.zeros(len(body['F']), bool)
-        for y0_, y1_ in spectral: sel |= (Fy >= y0_) & (Fy <= y1_)
-        Fb = body['F'][sel]; used = np.unique(Fb)
-        re_ = -np.ones(len(Vb), int); re_[used] = np.arange(len(used)); TT = re_[Fb]
-        P = Vb[used]; Nv = Nb[used] / (np.linalg.norm(Nb[used], axis=1, keepdims=True) + 1e-9)
-        span = float(np.ptp(P, axis=0).max())
-        fxs = pw.Fx()
-        for nm, tex, col_, off, sc, flow, uvk in (('sheen', 'Effects\\EnchFlameProject01.dds', '0.55,0.85,1,1', 0.03, 0.7, 2.2, 2.0),
-                                                  ('ghost', 'Effects\\CloudTileFrostSmall.dds', '0.35,0.7,1,1', 0.14, 0.5, 4.5, 1.1)):
-            Q = P + Nv * off
-            UV = np.stack([(Q[:, 0] + Q[:, 1]) / span * uvk, Q[:, 2] / span * uvk * 2.0], 1)
-            fxs.mesh(f'{name}_spectral_{nm} tex={tex} color={col_} scale={sc} blend=add vscroll={flow}', Q, Nv, UV, TT)
-        print('spectral shells:', len(TT), 'triangles')
-        pw.finish(M, name, mats, fxs.L, prn); return
+        # (Noah, Dec 14, 19:17: "not directly attached and painted over the model ... 3D and come from the weapon's blade") the two
+        # shells are gone: the head's and the butt's edges are emitters now, shedding spectral wisps and motes (src/WeaponFx.cpp)
+        bmask = np.ones(len(body['V']), bool)
+        L = emitter_lines(key, kit(body['V']), body['UV'], bmask, vio, ''.join(w.capitalize() for w in name.split('_')), zr=spectral, nhot=30, sx=sx, F=body['F'][:nf])
+        pw.finish(M, name, mats, L, prn); return
     if necro:   # (Dec 13, the Necromancer's scythe - his picks "Picture = Legendary": Tier II black smoke off the blade, Legendary bone
         # shards drifting, as pictured) both laid here and shown by their tier in game (src/Gun.cpp NecroLook):
         #   the smoke: Skyrim's own necromancy smoke (Effects\fxsmokenecroanim.dds, 16x8 frames, in its dark smoke ramp
@@ -916,7 +949,10 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         span = float(np.ptp(P, axis=0).max())
         Q = P + Nv * 0.11
         UV = np.stack([(Q[:, 0] + Q[:, 2]) / span * 1.2, Q[:, 1] / span * 2.4], 1)
-        fx.mesh('necro_smoke_mist tex=Effects\\CloudTileFrostSmall.dds color=0.42,0.14,0.8,1 scale=0.6 blend=add vscroll=6.0', Q, Nv, UV, TT)
+        # (Noah, Dec 14, 19:17: "not directly attached and painted over the model") the mist shell is gone: the blade's edges and its
+        # glowing runes and eyes are emitters now, shedding violet shadow mist and motes into the world (src/WeaponFx.cpp)
+        bmask = np.zeros(len(body['V']), bool); bmask[np.unique(body['F'][isb])] = True
+        fx.L += emitter_lines(key, kit(body['V']), body['UV'], bmask, vio, ''.join(w.capitalize() for w in name.split('_')), sx=sx, F=body['F'][:nf])
         for i in []:   # (the wisp cards of before - dark never drew)
             if seg[i] - last < 4.0: continue
             last = seg[i]
@@ -973,33 +1009,8 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         # like fire does with hyper-realistic physics") the places its effect is born: small empty nodes on the model - EME_ along the
         # blade's two edges and its point, EMC_ in its glowing cracks, eyes and gem - where the game sheds its particles each frame,
         # into the world, so they rise, drift and trail behind a swing (src/WeaponFx.cpp Emit; tools/bladeemit.py the particles)
-        V = kit(body['V']); UVv = body['UV']; nv = len(V)   # (the kit's frame: across, through, up)
-        bmask = np.zeros(nv, bool); bmask[np.unique(body['F'][isb])] = True
-        L = []
-        yb = V[bmask, 2]; y0, y1 = yb.min(), yb.max()
-        n_e = 0
-        for yc in np.arange(y0 + 1.5, y1 - 0.5, 2.6):
-            sel = bmask & (np.abs(V[:, 2] - yc) < 1.3)
-            if sel.sum() < 2: continue
-            xs = V[sel, 0]
-            for xv in (xs.min(), xs.max()):
-                L.append(f'node EME_{n_e:03d} {"".join(w.capitalize() for w in name.split("_"))} {xv:.3f} 0.000 {yc:.3f}'); n_e += 1
-        tipy = y1 - 0.3; tsel = bmask & (V[:, 2] > y1 - 1.0)
-        L.append(f'node EME_{n_e:03d} {"".join(w.capitalize() for w in name.split("_"))} {V[tsel, 0].mean():.3f} 0.000 {tipy:.3f}'); n_e += 1
-        # the glowing parts: vertices whose texel is lit in the glow map, kept ~2.2 units apart
-        gl = vio
-        uu = np.clip((UVv[:, 0] * (gl.shape[1] - 1)).round().astype(int), 0, gl.shape[1] - 1)
-        vv = np.clip((UVv[:, 1] * (gl.shape[0] - 1)).round().astype(int), 0, gl.shape[0] - 1)
-        hot = np.where(gl[vv, uu] > 0.5)[0]
-        rng_ = np.random.default_rng(1214); rng_.shuffle(hot)
-        kept = []
-        for i in hot:
-            if all(np.linalg.norm(V[i] - V[j]) > 2.2 for j in kept[-400:]): kept.append(i)
-            if len(kept) >= 90: break
-        rootn = "".join(w.capitalize() for w in name.split("_"))
-        for k, i in enumerate(kept): L.append(f'node EMC_{k:03d} {rootn} {V[i, 0]:.3f} {V[i, 1]:.3f} {V[i, 2]:.3f}')
-        print('emitters:', n_e, 'edge,', len(kept), 'glowing')
-        np.save(pathlib.Path(tempfile.gettempdir()) / f'{key}_emitters.npy', np.array([[0 if l.split()[1].startswith('EME') else 1] + [float(q) for q in l.split()[3:6]] for l in L]))
+        bmask = np.zeros(len(body['V']), bool); bmask[np.unique(body['F'][isb])] = True
+        L = emitter_lines(key, kit(body['V']), body['UV'], bmask, vio, ''.join(w.capitalize() for w in name.split('_')), sx=sx, F=body['F'][:nf])
         pw.finish(M, name, mats, L, prn)
         print('game:', key, '->', name)
         return

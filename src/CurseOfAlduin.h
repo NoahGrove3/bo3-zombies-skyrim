@@ -170,6 +170,10 @@ namespace coa
 		void             Pulse();   // a cast: the wand's glowing tip swells and settles
 		void             CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w);   // its parts for the tier it's at
 		void             SpellModels();   // (Nov 29) every spell of ours its own animated model in the Magic menu (data loaded)
+		void             Shatter(const RE::NiPoint3& a_at, float a_radius);   // (Dec 14) the Spectral Javelin's burst
+		void             Wake(const RE::NiPoint3& a_at, const RE::NiPoint3& a_v, float a_dt);   // its wake in flight
+		void             Shatter(const RE::NiPoint3& a_at, float a_radius);   // (Dec 14) the Spectral Javelin's burst
+		void             Wake(const RE::NiPoint3& a_at, const RE::NiPoint3& a_v, float a_dt);   // its wake in flight
 	}
 
 	namespace Director
@@ -1023,6 +1027,7 @@ namespace coa
 		void                  JavelinLoose(std::function<void()> a_release);  // ...and whipped through: a_release as it leaves the hand
 		void                  LobChaseLast(RE::Actor* a_target);  // the last thing lobbed steers onto that one
 		void                  LobHomeLast(RE::Actor* a_to);  // the last thing lobbed flies home to that one, through anything
+		void                  LobTrailLast(std::function<void(const RE::NiPoint3&, const RE::NiPoint3&, float)> a_fn);   // (Dec 14) called each frame of the last lob's flight
 		void                  LobReachLast(float a_units, std::function<void(const RE::NiPoint3&)> a_far);  // (Dec 14, K2) past this far from where it left: its far call, not a landing
 		void                  StartThrow(bool a_left, std::function<void()> a_release);  // the underhand throw on that arm; a_release at the top of the swing
 		bool                  Throwing();  // the Light Orb over your head, lit or put away

@@ -317,28 +317,51 @@ namespace coa::WeaponFx
 		// leaves its fire and embers behind it. Calm when you're out of a fight, flaring in one (the Dec 1 art direction).
 		struct Style
 		{
-			const char* pool;
-			int         count;
+			int         kind;                 // 0 spark, 1 flame (Skyrim's fire), 2 smoke (alpha), 3 mist (its light added)
+			int         minTier;              // a class weapon shows it from this tier (Base 0 .. Legendary 3); wonders show all
 			float       idle, fight;          // births a second
 			float       edgeShare;            // the share born on the edges (the rest in the glowing cracks)
 			float       life0, life1;         // seconds
 			float       size0, size1;         // its size at birth (units), its size at the end (a multiple)
 			float       up0, up1, side;       // first speed up, and sideways
 			float       lift, drag, wander;   // buoyancy, slowing, turbulence
-			float       alpha;                // peak opacity
-			float       bright;               // light (embers: their heat)
-			int         kind;                 // 0 ember, 1 flame, 2 smoke
+			float       alpha, bright;        // peak opacity, light
+			float       c0[3], c1[3];         // its colour at birth and at the end
 		};
-		struct Spec { const char* model; Style styles[3]; };
-		// Alduin's Bane (Dec 14, his Picture 1: "the ember cracks, the smoke and embers") fire licking off its edges, embers spitting from
-		// its cracks, eyes and gem, a thin ash smoke rising off it all
+		struct Spec { const char* model; int n; Style s[4]; };
+		// (Dec 14: every weapon's look shed off its own blade - the board's previews play these same numbers, tools/emitpreview.py STYLES)
 		constexpr Spec kSpecs[] = {
-			{ "curseofalduin\\wonder\\bane.nif", {
-				{ "CurseOfAlduin\\fx\\pe_ember.nif", 64, 16.0f, 42.0f, 0.35f, 0.6f, 1.4f, 0.9f, 0.4f, 25.0f, 60.0f, 14.0f, 45.0f, 1.4f, 70.0f, 1.0f, 2.2f, 0 },
-				{ "CurseOfAlduin\\fx\\pe_flame.nif", 48, 12.0f, 38.0f, 0.7f, 0.22f, 0.45f, 2.6f, 0.55f, 45.0f, 75.0f, 8.0f, 30.0f, 3.0f, 25.0f, 0.85f, 1.3f, 1 },
-				{ "CurseOfAlduin\\fx\\pe_smoke.nif", 20, 2.5f, 7.0f, 0.5f, 1.2f, 2.0f, 3.0f, 2.2f, 18.0f, 30.0f, 6.0f, 10.0f, 1.0f, 12.0f, 0.14f, 1.0f, 2 } } },
+			// Alduin's Bane (his Picture 1: "the ember cracks, the smoke and embers") fire licking off its edges, embers spitting from its
+			// cracks, eyes and gem, a thin ash smoke rising off it all
+			{ "curseofalduin\\wonder\\bane.nif", 3, {
+				{ 0, 0, 16.0f, 42.0f, 0.35f, 0.6f, 1.4f, 0.9f, 0.4f, 25.0f, 60.0f, 14.0f, 45.0f, 1.4f, 70.0f, 1.0f, 2.2f, { 1.0f, 0.9f, 0.55f }, { 0.6f, 0.08f, 0.02f } },
+				{ 1, 0, 12.0f, 38.0f, 0.7f, 0.22f, 0.45f, 2.6f, 0.55f, 45.0f, 75.0f, 8.0f, 30.0f, 3.0f, 25.0f, 0.85f, 1.3f, { 1, 1, 1 }, { 1, 1, 1 } },
+				{ 2, 0, 2.5f, 7.0f, 0.5f, 1.2f, 2.0f, 3.0f, 2.2f, 18.0f, 30.0f, 6.0f, 10.0f, 1.0f, 12.0f, 0.14f, 1.0f, { 0.5f, 0.47f, 0.45f }, { 0.5f, 0.47f, 0.45f } } } },
+			// the Herbalist's Sickle (acid; his picture = Base): Tier I acid motes drifting off the green edge, Tier II + acid vapour,
+			// Legendary + bright acid sparks spitting off it
+			{ "curseofalduin\\classweap\\sickle.nif", 3, {
+				{ 0, 1, 10.0f, 24.0f, 0.75f, 0.8f, 1.6f, 0.6f, 0.5f, 6.0f, 14.0f, 6.0f, 10.0f, 2.0f, 30.0f, 0.9f, 1.8f, { 0.75f, 1.0f, 0.4f }, { 0.1f, 0.45f, 0.05f } },
+				{ 3, 2, 6.0f, 14.0f, 0.75f, 1.0f, 1.8f, 2.4f, 2.4f, 8.0f, 16.0f, 4.0f, 6.0f, 1.5f, 18.0f, 0.32f, 1.0f, { 0.35f, 0.9f, 0.25f }, { 0.08f, 0.3f, 0.06f } },
+				{ 0, 3, 8.0f, 22.0f, 0.5f, 0.4f, 0.8f, 0.5f, 0.4f, 20.0f, 40.0f, 14.0f, 20.0f, 2.0f, 50.0f, 1.0f, 2.4f, { 1.0f, 1.0f, 0.6f }, { 0.3f, 0.9f, 0.2f } } } },
+			// the Necromancer's Scythe (his picture = Legendary): Tier II violet shadow mist off the blade, Legendary + cold violet motes
+			{ "curseofalduin\\classweap\\staff.nif", 2, {
+				{ 3, 2, 8.0f, 18.0f, 0.7f, 1.2f, 2.2f, 3.0f, 2.6f, 6.0f, 14.0f, 5.0f, 4.0f, 1.2f, 20.0f, 0.42f, 1.0f, { 0.55f, 0.25f, 1.0f }, { 0.15f, 0.04f, 0.3f } },
+				{ 0, 3, 8.0f, 20.0f, 0.5f, 0.8f, 1.6f, 0.6f, 0.4f, 8.0f, 18.0f, 8.0f, 8.0f, 1.6f, 35.0f, 0.9f, 2.0f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
+			// Bonelord's Greatblade (a wonder: all of it, always - calm at rest, flaring in a fight)
+			{ "curseofalduin\\classweap\\soulcaller.nif", 2, {
+				{ 3, 0, 9.0f, 22.0f, 0.65f, 1.3f, 2.4f, 3.6f, 2.6f, 6.0f, 14.0f, 5.0f, 4.0f, 1.2f, 20.0f, 0.42f, 1.0f, { 0.55f, 0.25f, 1.0f }, { 0.15f, 0.04f, 0.3f } },
+				{ 0, 0, 7.0f, 18.0f, 0.5f, 0.8f, 1.6f, 0.6f, 0.4f, 8.0f, 18.0f, 8.0f, 8.0f, 1.6f, 35.0f, 0.9f, 2.0f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
+			// the Spectral Javelin (a wonder; "ethereal and magical but not overwhelming"): pale ghost wisps and fine motes off its head and
+			// butt spike only, never the shaft
+			{ "curseofalduin\\wyrmspine\\wyrmspine.nif", 2, {
+				{ 3, 0, 8.0f, 18.0f, 0.8f, 0.8f, 1.4f, 2.0f, 2.4f, 4.0f, 10.0f, 4.0f, 3.0f, 1.6f, 16.0f, 0.3f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } },
+				{ 0, 0, 10.0f, 22.0f, 0.6f, 0.6f, 1.2f, 0.5f, 0.4f, 6.0f, 14.0f, 6.0f, 6.0f, 1.8f, 30.0f, 0.9f, 2.0f, { 0.92f, 0.98f, 1.0f }, { 0.35f, 0.65f, 1.0f } } } },
 		};
-		struct Part { RE::NiPoint3 at, v; float age = 0, life = 0, size = 0, seed = 0; bool on = false; };
+		constexpr int kKinds = 6;   // 0 spark, 1 flame, 2 smoke, 3 mist, 4 shard, 5 glint
+		constexpr const char* kPools[kKinds] = { "CurseOfAlduin\\fx\\pe_ember.nif", "CurseOfAlduin\\fx\\pe_flame.nif", "CurseOfAlduin\\fx\\pe_smoke.nif", "CurseOfAlduin\\fx\\pe_mist.nif",
+			"CurseOfAlduin\\fx\\pe_shard.nif", "CurseOfAlduin\\fx\\pe_glint.nif" };
+		constexpr int kPoolN[kKinds] = { 64, 48, 20, 40, 48, 4 };
+		struct Part { RE::NiPoint3 at, v; float age = 0, life = 0, size = 0, seed = 0; const Style* st = nullptr; bool on = false; };
 		struct Pool
 		{
 			RE::NiPointer<RE::NiAVObject> obj;
@@ -346,29 +369,24 @@ namespace coa::WeaponFx
 			std::vector<RE::BSGeometry*>  geo;
 			std::vector<RE::BSEffectShaderMaterial*> mat;
 			std::vector<Part>             p;
-			float                         owed = 0;
 		};
-		Pool g_pool[3];
-		RE::NiAVObject* g_emHost = nullptr;
-		std::vector<RE::NiAVObject*> g_emEdge, g_emHot;
+		Pool g_pool[kKinds];
+		struct Emitters { RE::NiAVObject* host = nullptr; std::vector<RE::NiAVObject*> edge, hot; float owed[4]{}; };
+		float g_wakeOwed[2]{};
+		Emitters g_em[2];   // [hand]
 		std::uint32_t g_rng = 0x1214u;
 		float Rand() { g_rng ^= g_rng << 13, g_rng ^= g_rng >> 17, g_rng ^= g_rng << 5; return (g_rng & 0xFFFFFF) / float(0x1000000); }
 		float Rand(float a, float b) { return a + (b - a) * Rand(); }
 
-		void PoolHide(Pool& P)
+		bool PoolReady(int k, RE::NiNode* a_scene)
 		{
-			for (std::size_t i = 0; i < P.p.size(); ++i) {
-				if (P.p[i].on && i < P.geo.size() && P.geo[i]) P.geo[i]->SetAppCulled(true);
-				P.p[i].on = false;
-			}
-		}
-		bool PoolReady(Pool& P, const Style& S, RE::NiNode* a_scene)
-		{
+			auto& P = g_pool[k];
 			if (!P.obj) {
-				P.obj = Gun::LoadModel(S.pool);
-				if (!P.obj) { logger::warn("weaponfx: the particles {} could not be loaded", S.pool); return false; }
-				P.node.assign(S.count, nullptr), P.geo.assign(S.count, nullptr), P.mat.assign(S.count, nullptr), P.p.assign(S.count, Part{});
-				for (int i = 0; i < S.count; ++i) {
+				P.obj = Gun::LoadModel(kPools[k]);
+				if (!P.obj) { logger::warn("weaponfx: the particles {} could not be loaded", kPools[k]); return false; }
+				const int n = kPoolN[k];
+				P.node.assign(n, nullptr), P.geo.assign(n, nullptr), P.mat.assign(n, nullptr), P.p.assign(n, Part{});
+				for (int i = 0; i < n; ++i) {
 					P.node[i] = P.obj->GetObjectByName(fmt::format("p{:02d}_bb", i).c_str());
 					auto* sh = P.obj->GetObjectByName(fmt::format("p{:02d}", i).c_str());
 					P.geo[i] = sh ? sh->AsGeometry() : nullptr;
@@ -378,7 +396,7 @@ namespace coa::WeaponFx
 						P.geo[i]->SetAppCulled(true);
 					}
 				}
-				logger::info("weaponfx: blade particles {} ready", S.pool);
+				logger::info("weaponfx: blade particles {} ready", kPools[k]);
 			}
 			if (P.obj->parent != a_scene) {
 				if (P.obj->parent) P.obj->parent->DetachChild2(P.obj.get());
@@ -391,119 +409,178 @@ namespace coa::WeaponFx
 			P.obj->local.scale = 1.0f / std::max(0.0001f, pw.scale);
 			return true;
 		}
+		void Birth(const Style& S, const Emitters& E, int a_view)
+		{
+			auto& P = g_pool[S.kind];
+			int slot = -1;
+			float oldest = -1.0f;
+			for (int i = 0; i < static_cast<int>(P.p.size()); ++i) {
+				if (!P.p[i].on) { slot = i; break; }
+				const float f = P.p[i].age / std::max(0.01f, P.p[i].life);
+				if (f > oldest) oldest = f, slot = i;
+			}
+			if (slot < 0) return;
+			const bool edge = !E.edge.empty() && (E.hot.empty() || Rand() < S.edgeShare);
+			const auto& from = edge ? E.edge : E.hot;
+			auto* o = from[static_cast<std::size_t>(Rand() * from.size()) % from.size()];
+			RE::NiPoint3 w = o->world.translate;
+			if (a_view == 1) w = Gun::ViewmodelToWorld(w);
+			Part& q = P.p[slot];
+			q.at = w + RE::NiPoint3{ Rand(-0.6f, 0.6f), Rand(-0.6f, 0.6f), Rand(-0.6f, 0.6f) };
+			const float a = Rand(0.0f, 6.2832f), sd = Rand(0.0f, S.side);
+			q.v = { std::cos(a) * sd, std::sin(a) * sd, Rand(S.up0, S.up1) };
+			q.age = 0, q.life = Rand(S.life0, S.life1), q.size = S.size0 * Rand(0.7f, 1.3f), q.seed = Rand(0.0f, 100.0f), q.st = &S, q.on = true;
+		}
+		// one born at a place with its own first speed (a burst's shards, a flight's wake)
+		void BirthAt(const Style& S, const RE::NiPoint3& a_at, const RE::NiPoint3& a_v)
+		{
+			auto& st = RE::BSShaderManager::State::GetSingleton();
+			RE::NiNode* scene = st.shadowSceneNode[0];
+			if (!scene || !PoolReady(S.kind, scene)) return;
+			auto& P = g_pool[S.kind];
+			int slot = -1;
+			float oldest = -1.0f;
+			for (int i = 0; i < static_cast<int>(P.p.size()); ++i) {
+				if (!P.p[i].on) { slot = i; break; }
+				const float f = P.p[i].age / std::max(0.01f, P.p[i].life);
+				if (f > oldest) oldest = f, slot = i;
+			}
+			if (slot < 0) return;
+			Part& q = P.p[slot];
+			q.at = a_at, q.v = a_v;
+			q.age = 0, q.life = Rand(S.life0, S.life1), q.size = S.size0 * Rand(0.7f, 1.3f), q.seed = Rand(0.0f, 100.0f), q.st = &S, q.on = true;
+		}
+		// (Noah, Dec 14, 23:03: "remake the spectral javelin impact effect because currently it's kind of blurry and it needs to look cooler
+		// as a wonder weapon" - his pick "Spectral shatter", and "Yes, spectral trail") its burst and its wake, in the same particles:
+		//   kind, minTier, idle, fight, edge, life0, life1, size0, size1, up0, up1, side, lift, drag, wander, alpha, bright, c0, c1
+		constexpr Style kShard{ 4, 0, 0, 0, 0, 0.45f, 0.8f, 3.2f, 0.4f, 0, 0, 0, -700.0f, 2.2f, 0, 1.0f, 2.2f, { 0.9f, 0.98f, 1.0f }, { 0.3f, 0.6f, 1.0f } };
+		constexpr Style kSpark{ 0, 0, 0, 0, 0, 0.35f, 0.7f, 1.0f, 0.4f, 0, 0, 0, -500.0f, 2.8f, 0, 1.0f, 2.6f, { 1.0f, 1.0f, 1.0f }, { 0.35f, 0.65f, 1.0f } };
+		constexpr Style kWisp{ 3, 0, 0, 0, 0, 0.9f, 1.5f, 6.0f, 2.6f, 0, 0, 0, 30.0f, 1.4f, 20.0f, 0.32f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } };
+		constexpr Style kGlint{ 5, 0, 0, 0, 0, 0.14f, 0.16f, 40.0f, 1.0f, 0, 0, 0, 0, 0, 0, 1.0f, 3.0f, { 0.85f, 0.95f, 1.0f }, { 0.4f, 0.7f, 1.0f } };
+		constexpr Style kWakeMote{ 0, 0, 0, 0, 0, 0.3f, 0.6f, 0.8f, 0.4f, 0, 0, 0, 0, 3.0f, 60.0f, 0.9f, 2.2f, { 0.92f, 0.98f, 1.0f }, { 0.3f, 0.6f, 1.0f } };
+		constexpr Style kWakeMist{ 3, 0, 0, 0, 0, 0.35f, 0.6f, 3.0f, 2.2f, 0, 0, 0, 10.0f, 2.0f, 15.0f, 0.28f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } };
+		struct Ring { RE::NiPointer<RE::NiAVObject> obj; RE::BSEffectShaderMaterial* mat = nullptr; RE::NiPoint3 at; float t = 9, radius = 0; };
+		Ring g_ring[3];
 
 		void EmitTick(float a_dt, int a_view)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
-			const Spec* spec = nullptr;
-			RE::NiNode* host = nullptr;
-			if (p && p->Is3DLoaded() && p->AsActorState()->IsWeaponDrawn()) {
-				auto* held = p->GetEquippedObject(false);
-				const std::string m = held && held->IsWeapon() ? ModelOf(held) : std::string{};
-				for (const auto& s : kSpecs) if (m == s.model) spec = &s;
-				if (spec) host = Host(p->Get3D(a_view == 1), nullptr, false);
-			}
 			auto& st = RE::BSShaderManager::State::GetSingleton();
 			RE::NiNode* scene = st.shadowSceneNode[0];
 			if (!scene) return;
-			// its emitters (found again whenever its model is a new one)
-			if (host != g_emHost) {
-				g_emHost = host, g_emEdge.clear(), g_emHot.clear();
-				if (host) {
-					for (auto& ch : host->GetChildren()) {
-						if (!ch) continue;
-						const std::string_view n = ch->name.c_str();
-						if (n.starts_with("EME_")) g_emEdge.push_back(ch.get());
-						else if (n.starts_with("EMC_")) g_emHot.push_back(ch.get());
-					}
-					logger::info("weaponfx: the blade sheds particles from {} edge and {} glowing points", g_emEdge.size(), g_emHot.size());
-				}
-			}
-			const bool emit = host && (!g_emEdge.empty() || !g_emHot.empty());
+			const bool drawn = p && p->Is3DLoaded() && p->AsActorState()->IsWeaponDrawn();
 			const bool fight = p && p->IsInCombat();
 			const auto as = p ? p->AsActorState()->GetAttackState() : RE::ATTACK_STATE_ENUM::kNone;
 			const bool swing = as == RE::ATTACK_STATE_ENUM::kSwing || as == RE::ATTACK_STATE_ENUM::kHit || as == RE::ATTACK_STATE_ENUM::kFollowThrough;
-			const auto where = [&](RE::NiAVObject* o) {
-				RE::NiPoint3 w = o->world.translate;
-				return a_view == 1 ? Gun::ViewmodelToWorld(w) : w;
-			};
-			for (int k = 0; k < 3; ++k) {
-				auto& P = g_pool[k];
-				if (!spec) {
-					if (P.obj) PoolHide(P);
+			bool any = false;
+			for (int hand = 0; hand < 2; ++hand) {
+				auto& E = g_em[hand];
+				const Spec* spec = nullptr;
+				RE::NiNode* host = nullptr;
+				int tier = 3;
+				if (drawn) {
+					auto* held = p->GetEquippedObject(hand == 1);
+					const std::string m = held && held->IsWeapon() ? ModelOf(held) : std::string{};
+					for (const auto& s : kSpecs) if (m == s.model) spec = &s;
+					if (spec) {
+						host = Host(p->Get3D(a_view == 1), nullptr, hand == 1);
+						if (const int t = Kit::TierOfWeapon(held); t >= 0) tier = t;
+					}
+				}
+				if (host != E.host) {   // its emitters, found again whenever its model is a new one
+					E.host = host, E.edge.clear(), E.hot.clear();
+					if (host) {
+						for (auto& ch : host->GetChildren()) {
+							if (!ch) continue;
+							const std::string_view n = ch->name.c_str();
+							if (n.starts_with("EME_")) E.edge.push_back(ch.get());
+							else if (n.starts_with("EMC_")) E.hot.push_back(ch.get());
+						}
+						logger::info("weaponfx: the {}-hand blade sheds particles from {} edge and {} glowing points", hand ? "left" : "right", E.edge.size(), E.hot.size());
+					}
+				}
+				if (!spec || !host || (E.edge.empty() && E.hot.empty())) {
+					for (auto& o : E.owed) o = 0;
 					continue;
 				}
-				const Style& S = spec->styles[k];
-				if (!PoolReady(P, S, scene)) continue;
-				// births
-				if (emit) {
-					P.owed += (fight ? S.fight : S.idle) * (swing ? 1.6f : 1.0f) * a_dt;
-					while (P.owed >= 1.0f) {
-						P.owed -= 1.0f;
-						int slot = -1;
-						float oldest = -1.0f;
-						for (int i = 0; i < S.count; ++i) {
-							if (!P.p[i].on) { slot = i; break; }
-							const float f = P.p[i].age / std::max(0.01f, P.p[i].life);
-							if (f > oldest) oldest = f, slot = i;
-						}
-						if (slot < 0) break;
-						const bool edge = !g_emEdge.empty() && (g_emHot.empty() || Rand() < S.edgeShare);
-						auto& from = edge ? g_emEdge : g_emHot;
-						auto* o = from[static_cast<std::size_t>(Rand() * from.size()) % from.size()];
-						Part& q = P.p[slot];
-						q.at = where(o) + RE::NiPoint3{ Rand(-0.6f, 0.6f), Rand(-0.6f, 0.6f), Rand(-0.6f, 0.6f) };
-						const float a = Rand(0.0f, 6.2832f), sd = Rand(0.0f, S.side);
-						q.v = { std::cos(a) * sd, std::sin(a) * sd, Rand(S.up0, S.up1) };
-						q.age = 0, q.life = Rand(S.life0, S.life1), q.size = S.size0 * Rand(0.7f, 1.3f), q.seed = Rand(0.0f, 100.0f), q.on = true;
-					}
-				} else {
-					P.owed = 0;
+				any = true;
+				for (int i = 0; i < spec->n; ++i) {
+					const Style& S = spec->s[i];
+					if (tier < S.minTier || !PoolReady(S.kind, scene)) continue;
+					E.owed[i] += (fight ? S.fight : S.idle) * (swing ? 1.6f : 1.0f) * a_dt;
+					while (E.owed[i] >= 1.0f) E.owed[i] -= 1.0f, Birth(S, E, a_view);
 				}
-				// each one on its own
-				for (int i = 0; i < S.count; ++i) {
+			}
+			// each one on its own, wherever it was born
+			for (int k = 0; k < kKinds; ++k) {
+				auto& P = g_pool[k];
+				if (!P.obj || !PoolReady(k, scene)) continue;
+				bool live = false;
+				for (int i = 0; i < static_cast<int>(P.p.size()); ++i) {
 					Part& q = P.p[i];
 					if (!q.on) continue;
 					q.age += a_dt;
-					if (q.age >= q.life || !P.node[i] || !P.geo[i]) {
+					if (q.age >= q.life || !q.st || !P.node[i] || !P.geo[i]) {
 						q.on = false;
 						if (P.geo[i]) P.geo[i]->SetAppCulled(true);
 						continue;
 					}
+					live = true;
+					const Style& S = *q.st;
 					const float t = q.age / q.life;
-					// turbulence: a slow sideways push turning with time, each its own
-					const float ph = q.seed + q.age * 3.1f;
+					const float ph = q.seed + q.age * 3.1f;   // (turbulence: a slow sideways push turning with time, each its own)
 					q.v.x += std::sin(ph) * S.wander * a_dt, q.v.y += std::cos(ph * 1.3f) * S.wander * a_dt;
 					q.v.z += S.lift * a_dt;
 					q.v *= std::exp(-S.drag * a_dt);
 					q.at += q.v * a_dt;
 					float sz, al;
-					RE::NiColorA c{ 1, 1, 1, 1 };
-					if (S.kind == 0) {   // an ember: a point that cools - white-yellow, orange, a dull red - and winks out, flickering
+					const float hot = 1.0f - t, mix = 1.0f - hot * hot;
+					RE::NiColorA c{ S.c0[0] + (S.c1[0] - S.c0[0]) * mix, S.c0[1] + (S.c1[1] - S.c0[1]) * mix, S.c0[2] + (S.c1[2] - S.c0[2]) * mix, 1.0f };
+					if (k == 5) {   // the crack of light: there and gone
+						sz = q.size * (0.6f + 0.4f * t);
+						al = S.alpha * (1.0f - t);
+					} else if (k == 0 || k == 4) {   // a spark or a shard: cools from its first colour to its last and winks out, flickering
 						sz = q.size * (1.0f - 0.6f * t);
-						const float hot = 1.0f - t;
-						c.red = 1.0f, c.green = 0.25f + 0.65f * hot * hot, c.blue = 0.05f + 0.45f * hot * hot * hot;
 						al = S.alpha * (t < 0.7f ? 1.0f : (1.0f - t) / 0.3f) * (0.75f + 0.25f * std::sin(q.seed * 7.0f + q.age * 40.0f));
-					} else if (S.kind == 1) {   // a tongue of fire: swells as it leaves the steel, then thins and goes
+					} else if (k == 1) {   // a tongue of fire: swells as it leaves the steel, then thins and goes
 						sz = q.size * (t < 0.25f ? 0.6f + 1.6f * t : 1.0f - 0.45f * (t - 0.25f) / 0.75f);
 						al = S.alpha * (t < 0.15f ? t / 0.15f : 1.0f - (t - 0.15f) / 0.85f);
-					} else {   // smoke: grows as it climbs, thin from the start, gone at the end
+					} else {   // smoke and mist: grow as they climb, thin from the start, gone at the end
 						sz = q.size * (1.0f + (S.size1 - 1.0f) * t);
 						al = S.alpha * (t < 0.2f ? t / 0.2f : 1.0f - (t - 0.2f) / 0.8f);
 					}
 					c.alpha = std::clamp(al, 0.0f, 1.0f);
 					if (auto* m = P.mat[i]) {
-						if (S.kind == 0) m->baseColor = c;
-						else m->baseColor.alpha = c.alpha;
+						if (k == 1) m->baseColor.alpha = c.alpha;
+						else m->baseColor = c;
 						m->baseColorScale = S.bright;
 					}
 					P.node[i]->local.translate = q.at;
 					P.node[i]->local.scale = std::max(0.01f, sz);
 					P.geo[i]->SetAppCulled(false);
 				}
+				if (live || any) {
+					RE::NiUpdateData ud;
+					ud.time = 0.0f;
+					P.obj->Update(ud);
+				}
+			}
+			// the shock rings: racing out flat over the ground to the burst's edge, thinning as they go
+			for (auto& R : g_ring) {
+				if (!R.obj || R.t > 0.4f) continue;
+				R.t += a_dt;
+				const float k = std::min(1.0f, R.t / 0.32f), e = 1.0f - (1.0f - k) * (1.0f - k);
+				if (R.obj->parent != scene) { if (R.obj->parent) R.obj->parent->DetachChild2(R.obj.get()); scene->AttachChild(R.obj.get(), true); }
+				const auto& pw = scene->world;
+				const RE::NiMatrix3 inv = pw.rotate.Transpose();
+				R.obj->local.rotate = inv;
+				R.obj->local.translate = (inv * (R.at - pw.translate)) / std::max(0.0001f, pw.scale);
+				R.obj->local.scale = std::max(1.0f, R.radius * (0.1f + 0.9f * e)) / std::max(0.0001f, pw.scale);
+				R.obj->SetAppCulled(R.t > 0.4f);
+				if (R.mat) R.mat->baseColor.alpha = std::clamp(1.0f - k, 0.0f, 1.0f), R.mat->baseColorScale = 2.0f;
 				RE::NiUpdateData ud;
 				ud.time = 0.0f;
-				P.obj->Update(ud);
+				R.obj->Update(ud);
 			}
 		}
 	}
@@ -511,6 +588,52 @@ namespace coa::WeaponFx
 	// (Noah, Nov 29: the inventory's model - "if the weapon has animations it should show the animations"; his answer: its look
 	// moving on it) the look an item wears, for the inventory's turning model: ours by the weapon, a class weapon's as you hold it
 	std::string_view ItemArt(const RE::TESForm* a_w) { return ArtFor(a_w, false); }
+	// (Dec 14, his pick "Spectral shatter") where the Spectral Javelin strikes: a sharp crack of pale-blue light, fine spectral shards
+	// and sparks flung out (falling as they go), a thin shock ring racing over the ground to the burst's edge, ghost wisps rising after
+	void Shatter(const RE::NiPoint3& a_at, float a_radius)
+	{
+		BirthAt(kGlint, a_at + RE::NiPoint3{ 0, 0, 30.0f }, {});
+		const float sp = std::clamp(a_radius * 2.4f, 450.0f, 1100.0f);
+		for (int i = 0; i < 26; ++i) {
+			const float a = Rand(0.0f, 6.2832f), up = Rand(0.15f, 0.9f), s = sp * Rand(0.5f, 1.0f);
+			BirthAt(kShard, a_at + RE::NiPoint3{ 0, 0, 25.0f }, { std::cos(a) * s * (1.0f - up * 0.5f), std::sin(a) * s * (1.0f - up * 0.5f), s * up });
+		}
+		for (int i = 0; i < 30; ++i) {
+			const float a = Rand(0.0f, 6.2832f), up = Rand(0.1f, 1.0f), s = sp * Rand(0.7f, 1.3f);
+			BirthAt(kSpark, a_at + RE::NiPoint3{ 0, 0, 25.0f }, { std::cos(a) * s, std::sin(a) * s, s * up });
+		}
+		for (int i = 0; i < 10; ++i) {
+			const float a = Rand(0.0f, 6.2832f), r = Rand(0.0f, a_radius * 0.6f);
+			BirthAt(kWisp, a_at + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 10.0f }, { 0, 0, Rand(30.0f, 70.0f) });
+		}
+		for (auto& R : g_ring) {
+			if (R.t <= 0.4f) continue;
+			if (!R.obj) {
+				R.obj = Gun::LoadModel("CurseOfAlduin\\fx\\pe_ring.nif");
+				if (!R.obj) break;
+				RE::BSVisit::TraverseScenegraphGeometries(R.obj.get(), [&](RE::BSGeometry* g) {
+					if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get())) R.mat = static_cast<RE::BSEffectShaderMaterial*>(ep->material);
+					return RE::BSVisit::BSVisitControl::kContinue;
+				});
+			}
+			R.at = a_at + RE::NiPoint3{ 0, 0, 6.0f }, R.radius = a_radius, R.t = 0;
+			break;
+		}
+	}
+	// its wake in flight: fine pale motes and a thin ghost streak shed behind it, drifting off where it passed
+	void Wake(const RE::NiPoint3& a_at, const RE::NiPoint3& a_v, float a_dt)
+	{
+		g_wakeOwed[0] += 140.0f * a_dt, g_wakeOwed[1] += 45.0f * a_dt;
+		const RE::NiPoint3 back = a_v * -0.04f;
+		while (g_wakeOwed[0] >= 1.0f) {
+			g_wakeOwed[0] -= 1.0f;
+			BirthAt(kWakeMote, a_at + back * Rand(0.0f, 1.0f) + RE::NiPoint3{ Rand(-3.0f, 3.0f), Rand(-3.0f, 3.0f), Rand(-3.0f, 3.0f) }, a_v * 0.05f + RE::NiPoint3{ Rand(-40.0f, 40.0f), Rand(-40.0f, 40.0f), Rand(-20.0f, 40.0f) });
+		}
+		while (g_wakeOwed[1] >= 1.0f) {
+			g_wakeOwed[1] -= 1.0f;
+			BirthAt(kWakeMist, a_at + back * Rand(0.0f, 1.0f), a_v * 0.03f);
+		}
+	}
 	void Pulse() { g_pulseAt = std::chrono::steady_clock::now(); }
 	// (Noah, Nov 29: "give it a skyrim magic model like when viewing the fire bolt spell in the base Skyrim UI ... This model animation
 	// should apply to ALL spells I have in my mod" - his picks: one per ladder, growing each rung; ours on the other mods' spells too)
