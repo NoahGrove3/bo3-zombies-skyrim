@@ -5,7 +5,7 @@ Skyrim skulls set into it (tools/kitbash.py). Drawn by tools/turntable.py for hi
 
     python3 tools/outlineweapon.py sickle <picture.png> <out.npz>
 """
-import sys, pathlib
+import os, sys, pathlib
 import numpy as np, cv2
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import kitbash
@@ -338,6 +338,18 @@ def build(key, picture, out):
     relief = np.clip(hp, -1, 1) * w.get('relief', 0.20) * np.clip((d - 0.25) / 0.8, 0, 1) * (1 - 0.75 * wb)
     geo = w.get('geo_relief', 1.0)    # (his pick "Smooth shape, detail in texture": the designs in the normal map only, the shape smooth)
     Z = zc * (1 - wb) + zb * wb + relief * geo
+    # (Noah, Dec 15: "all of the models need the 3D depth and details too" - his pick "Depth from picture", run with Depth Anything V2) the
+    # fine depth of every carving, ridge, rune channel and skull read off his picture (tools/depthmap.py detail: in tiles, its slow rise
+    # taken away), raised in the model itself - away from the very rim so the outline stays clean - and laid in the normal map too
+    d3 = w.get('depth3d', 0.45)
+    if d3 and os.environ.get('COA_NODEPTH') != '1':
+        sys.path.insert(0, str(ROOT / 'tools')); import depthmap
+        dd = depthmap.detail(np.ascontiguousarray(big.astype(np.uint8)), full, tile=518, overlap=140, sigma=14.0 * max(1.0, big.shape[0] / 2880.0))
+        rim = np.clip((d - 0.15) / 0.6, 0, 1)
+        add_ = dd * d3 * rim * (1 - 0.5 * wb)
+        Z = Z + np.maximum(add_, -0.4 * Z)   # (a pit never sinks deeper than 40% of the face's own height: thin heads keep their body)
+        relief = relief + dd * 0.18 * rim
+        print('depth: raised', key, f'{d3:.2f} units')
     we = None
     if w.get('edge'):   # (Noah, Dec 11: "Make sure the blade parts come to an edge, including the wings on the javelin blade, so it doesn't look
         # dull or smooth. It needs to look sharp, like an actual blade") in these rows each face is a flat bevel rising straight from

@@ -61,3 +61,30 @@ if __name__ == '__main__':
     im = cv2.cvtColor(cv2.imread(sys.argv[1]), cv2.COLOR_BGR2RGB)
     t = time.time(); d = depth(im); print(_model[0], 'depth', d.shape, round(time.time() - t, 1), 's')
     cv2.imwrite(sys.argv[2], (d * 255).astype(np.uint8))
+
+
+def detail(rgb, mask=None, tile=560, overlap=160, sigma=18.0):
+    """(Dec 15: a whole picture's depth is only "the weapon stands before the wall") the fine depth of the carvings: the picture in
+    overlapping tiles, each tile's own depth, its slow rise taken away (high-pass at sigma pixels) and the tiles feathered together.
+    Returns float32 HxW, about -1..1 (raised positive)."""
+    import cv2
+    H, W = rgb.shape[:2]
+    acc = np.zeros((H, W), np.float32); wsum = np.zeros((H, W), np.float32)
+    step = tile - overlap
+    ys = list(range(0, max(1, H - tile), step)) + [max(0, H - tile)]
+    xs = list(range(0, max(1, W - tile), step)) + [max(0, W - tile)]
+    ramp = np.minimum(np.linspace(0, 1, tile) * tile / overlap, 1)
+    feather = np.minimum.outer(np.minimum(ramp, ramp[::-1]), np.minimum(ramp, ramp[::-1])).astype(np.float32) + 1e-3
+    for y in sorted(set(ys)):
+        for x in sorted(set(xs)):
+            t = rgb[y:y + tile, x:x + tile]
+            if mask is not None and mask[y:y + tile, x:x + tile].mean() < 0.01: continue
+            d = depth(t, tile)
+            hp = d - cv2.GaussianBlur(d, (0, 0), sigma)
+            f = feather[:t.shape[0], :t.shape[1]]
+            acc[y:y + t.shape[0], x:x + t.shape[1]] += hp * f
+            wsum[y:y + t.shape[0], x:x + t.shape[1]] += f
+    out = acc / np.maximum(wsum, 1e-3)
+    if mask is not None: out *= (mask > 0)
+    s = np.percentile(np.abs(out[mask > 0] if mask is not None else out), 98) or 1.0
+    return np.clip(out / s, -1, 1).astype(np.float32)
