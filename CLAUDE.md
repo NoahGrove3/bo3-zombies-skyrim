@@ -728,6 +728,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Priest weapons (tools/addemitters.py --spread, src/WeaponFx.cpp kSpecs); the arcane, sun and wind impacts hooked; the four Tablet
   weapons he kept built from his pictures #21/25/31/36 (tools/tabletnew.py, outlineweapon.py `gametablet`) with their Nov 29 abilities
   and put in the pool - installed (6309c77). The wands wait for their new pictures.
+  Then (11:00): "Make sure for the models that have hanging things from the model aren't on the in game model and the steam on the Dwemer
+  spear should be an effect not part of the model itself I already got you the wand reference models and effects I would want on them are
+  shown in the reference images" - the Fetish's hanging charms cut off; the Lance's steam vents from its valves as particles; the three
+  wands built from his pictures #1-3 (outlineweapon.py `gamewands`, lathe-turned, drawn sparks left off: the Carian's blue motes and the
+  Star's gold sparks are particles, the Catalyst's brews glow in its ball, no tip orb). Installed (d30410a).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
