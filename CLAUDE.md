@@ -730,3 +730,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   magicka, Tier II they reach 20% wider, Tier III each spell kill heals 2%; Volatile Tincture spells reach 25% wider, Quickhand
   Elixir spells cost 25% less, Catalyst Philter the dead your spells hit take 15% more for 5 s. (src/AlchSpells.inl; the numbers of
   each spell are small calls, listed in the workshop for him to overrule.)
+- **Alduin's Bane and the icons (Dec 14, evening, his picks):** Alduin's Bane from **Picture 1** of the ElevenLabs concepts
+  (references/bane/bane_eleven.png: a black dragon-bone greatsword, ember cracks and gold runes down the blade, a serrated edge, a dragon
+  skull with red eyes at a wing crossguard, a scaled grip with gold bands, a dragon claw holding an ember gem at the pommel) - built 99%
+  identical, its new moves asked first. The coloured icons (inventory and Magic menu) **From the item's own art**: his approved reference
+  pictures (the class weapons, wonders and the 12 spells) cut into icons; ElevenLabs sheets of 6 only for the Tablet and Dragon Priest
+  weapons and the armour.
