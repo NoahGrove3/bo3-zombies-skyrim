@@ -177,3 +177,22 @@ He asks for a full audit of every item in this file, each one checked as actuall
 - [ ] K13. (A10 not fixed) D-pad scrolling far too fast on the PS5 controller in any spell or inventory menu.
 - [ ] K14. (F2 not fixed) Left trigger still spins the camera - only when the right stick is idle; if he is already looking around, no
       spin.
+
+### Audit, Dec 14 evening (I played it with the real buttons; builds ee9a85c to 511a4f6)
+- K1 half done: in first person the charged javelin is now held in view, gripped, pointing ahead (seen). Third person still wrong (the arm
+  goes up in front and the point faces back - that raised sleeve was the "after-image") - dev `javflip` in 511a4f6 to test the fix next.
+  The idle roll (PoseJavIdle) is off.
+- K2 built (50 m, then home to the hand), not yet thrown that far in game.
+- K3 SEEN FIXED: the hand art cupped in front of the palm in first and third person (set in game with `magoff`, now the default).
+- K4 / K9 not started: plan in the status message (icon sheets).
+- K5 built: deeper ribs, a rounder guard skull, and its bone no longer chrome-shiny (it read as silver in game). To check.
+- K6 SEEN FIXED: the kit forgets the retired Destruction/Alchemist ladders; the Magic menu shows only the current spells.
+- K7 done: all saves but the newest deleted.
+- K8 built (the reveal 34 units out, not 40+), not seen.
+- K10 waiting: 4 ElevenLabs concepts made for his pick.
+- K11 FOUND: the sickle's model sat on the axe's sheath node (WeaponAxe) while it now swings as a sword - every draw left it at the hip.
+  The sheath fixed (WeaponSword) and any weapon of ours found on a sheath while drawn is put in the hand in 0.5 s.
+- K12 SEEN FIXED: no usage bar while another weapon is held.
+- K13/K14 need his controller: keys arriving with pad use are now logged and ignored for the mode switch; mouse look dropped in controller mode.
+- Found: his 17:23 crash was in Scaleform under our HUD's 30 path sets a frame (cut to a tenth); his 16:40 crash came right after spell
+  carriers were deleted from outside (they now end their own flight).
