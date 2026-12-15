@@ -2408,7 +2408,7 @@ namespace coa::gen
 	} };
 	inline constexpr std::uint32_t kArtIceShell = 0xBC0, kArtRoots = 0xBC1, kArtBurn = 0xBC2, kArtPoison = 0xBC3, kArtPortal = 0xCB2, kArtPortalBig = 0xCB5;  // status looks on the struck
 	struct TabletWeapon { std::string_view id, label; bool battered; int type, uses, rarity; bool pool; std::uint32_t form, show, gloves; std::string_view lookPlugin; std::uint32_t look, left; };  // look: another mod's weapon it wears (left: its left-hand twin)  // type: 0 fists 1 mace 2 dagger 3 battleaxe 4 bow 5 staff 6 greatsword 7 book 8 scythe 9 throw 10 shield 11 warhammer 12 sword
-	inline constexpr std::array<TabletWeapon, 25> kTabletWeapons{ {
+	inline constexpr std::array<TabletWeapon, 29> kTabletWeapons{ {
 		TabletWeapon{ "stormtalons", "Stormtalons", false, 2, 100, 1, false, 0xEE5, 0xEE0, 0x000, "NewArmoury.esp", 0x19AAAA, 0x19AAE0 },
 		TabletWeapon{ "gravebell", "Gravebell Mace", false, 1, 100, 0, true, 0xEBE, 0xEB5, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "talons", "Talons of Woe", true, 2, 30, 0, false, 0xEE6, 0xEE1, 0x000, "NewArmoury.esp", 0x19AAB2, 0x19AAEE },
@@ -2434,6 +2434,10 @@ namespace coa::gen
 		TabletWeapon{ "atronach", "Lil' Atronach", false, 9, 3, 1, false, 0x412, 0x408, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "eggsac", "Frostbite Egg Sac", false, 9, 4, 0, false, 0x413, 0x409, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "wardshield", "Dragonguard Ward-Shield", false, 10, 100, 0, true, 0x416, 0x40A, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "pistonlance", "Dwemer Piston Lance", false, 3, 100, 1, true, 0x6A9, 0x6A5, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "whisperedge", "Whisper Edge", true, 12, 60, 1, true, 0x6AA, 0x6A6, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "fallenstar", "Azura's Fallen Star", false, 9, 3, 2, true, 0x6AB, 0x6A7, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "fetish", "Hagraven's Fetish", false, 9, 3, 1, true, 0x6AC, 0x6A8, 0x000, "", 0x0, 0x0 },
 	} };
 	inline constexpr std::uint32_t kTabletArrow = 0xEC9;
 	inline constexpr std::array<std::pair<std::string_view, std::uint32_t>, 10> kScytheFirst{ { { "CurseOfAlduin\\reapers\\forsworn.nif", 0xF1C }, { "CurseOfAlduin\\reapers\\falmer.nif", 0xF1D }, { "CurseOfAlduin\\reapers\\dwarven.nif", 0xF1E }, { "CurseOfAlduin\\scythes\\glass.nif", 0xF1F }, { "CurseOfAlduin\\reapers\\dragonpriest.nif", 0xF20 }, { "CurseOfAlduin\\reapers\\silver.nif", 0xF21 }, { "CurseOfAlduin\\reapers\\Skeleton.nif", 0xF22 }, { "CurseOfAlduin\\reapers\\dragonTeeth.nif", 0xF23 }, { "CurseOfAlduin\\reapers\\vampire.nif", 0xF24 }, { "CurseOfAlduin\\reapers\\daedric.nif", 0xF25 } } };  // (each scythe model: its first-person STAT, the item menu's view)

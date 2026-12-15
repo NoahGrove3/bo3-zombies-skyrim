@@ -107,6 +107,29 @@ W = {
                     # (638, 480) and raised; the grip turned down through the claw and its ember orb so the pommel is round, not a flat slab
                     skullrelief=[(638, 480, 34, 42, 3.0)], skullpow=1.6,
                     bladepoly=[(139, 4), (96, 110), (94, 300), (96, 424), (182, 424), (184, 300), (182, 110)]),
+    # (Noah, Dec 14: the four Tablet weapons he kept, "Approve as is" - their models from his ElevenLabs pictures references/eleven/21, 25,
+    # 31, 36, stood point-up, cropped and upscaled 4x by tools/tabletnew.py; the outlines the pictures' own) the Dwemer Piston Lance: the
+    # brass shaft lathe-turned between its collars, the spearhead and the piston housing flat on the picture's outline; the drawn steam puff cut off
+    'pistonlance': dict(length=112.0, foot=-46.0, tex_full=True, skulls=[], body=2.2, blade=0.9, metal=None, glass=None, black=True, rot=0,
+                    src='build/pistonlance/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/pistonlance/outline.png',
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(640, 0, 1090), grip_x=(50, 102), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(118, 249), (34, 249), (26, 239), (71, 18), (75, 10), (79, 11), (126, 237), (125, 242)]),
+    # Whisper Edge: the black blade with its violet veins (lit by its glow map), the leather grip turned round
+    'whisperedge': dict(length=84.0, foot=-13.0, tex_full=True, skulls=[], body=1.8, blade=0.7, metal=None, glass=None, black=True, rot=0,
+                    src='build/whisperedge/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/whisperedge/outline.png',
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(1000, 0, 1135), grip_x=(112, 156), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(180, 889), (105, 889), (112, 215), (122, 97), (130, 49), (138, 16), (142, 10), (146, 11), (161, 87), (171, 173), (174, 260), (182, 885)]),
+    # Azura's Fallen Star (thrown, 3 a find): the star-shot crystal blade and its silver crescent guard flat on the outline, the wrapped
+    # grip turned round
+    'fallenstar': dict(length=48.0, foot=-9.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+                    src='build/fallenstar/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/fallenstar/outline.png',
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(900, 0, 1105), grip_x=(70, 152), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(184, 559), (31, 559), (29, 480), (46, 306), (70, 154), (93, 48), (104, 10), (108, 10), (160, 212), (178, 323), (196, 495)]),
+    # Hagraven's Fetish (thrown, 3 a find): bird skull, feathers, bones and twine flat on the outline, the bound bone shaft turned round
+    'fetish': dict(step=6, length=56.0, foot=-16.0, tex_full=True, skulls=[], body=2.2, blade=0.9, metal=None, glass=None, black=True, rot=0,
+                    src='build/fetish/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/fetish/outline.png',
+                    relief=0.40, smooth=1.0, sdf_blur=1.2, geo_relief=0.5, grip=(780, 0, 1020), grip_x=(226, 314), keep_frac=0.002, mask_erode=1,
+                    bladepoly=[(295, 149), (240, 149), (250, 78), (263, 10), (267, 10), (273, 34)]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
 UP = 2          # the picture worked at twice its size (smoother outline)
@@ -338,6 +361,7 @@ def build(key, picture, out):
             Z = Z + sh * mound * (0.55 + 0.45 * lit) * (mask > 0)
     # the mesh: a grid over the shape, its rim pulled exactly onto the outline
     H, Wd = mask.shape
+    STEP = w.get('step', 4)   # (Dec 15: the Fetish's wide feathers - a coarser grid keeps each shape under the game's 65,535 triangles)
     gy, gx = np.mgrid[max(0, y0 - 2 * STEP):min(H, y1 + 2 * STEP):STEP, max(0, x0 - 2 * STEP):min(Wd, x1 + 2 * STEP):STEP]
     s = sdf[gy, gx]
     inc = s > -STEP * 0.95
@@ -1079,6 +1103,12 @@ if __name__ == '__main__':
         sys.exit()
     if sys.argv[1] == 'gamebane':   # (Dec 14: Alduin's Bane from his Picture 1, 4K, a greatsword on the back)
         game_voidreaper('bane', 'bane', 'wonder', mirror=False, glow='ember', flare=False, prn='WeaponBack', emit='1.0,0.35,0.08', tex=(4096, 2048), split=True, emitters=True)
+        sys.exit()
+    if sys.argv[1] == 'gametablet':   # (Dec 15: the four Tablet weapons he kept, from his pictures, 2K; blade emitters for their particles)
+        for k_, glow_, emit_ in [(a, *b) for a, b in {'pistonlance': ('cyan', '0.35,0.95,1.0'), 'whisperedge': ('violet', '0.62,0.3,1.0'),
+                                                     'fallenstar': ('violet', '0.55,0.6,1.0'), 'fetish': ('violet', '0.62,0.3,1.0')}.items()]:
+            if len(sys.argv) > 2 and k_ not in sys.argv[2:]: continue
+            game_voidreaper(k_, k_, 'tablet', mirror=False, glow=glow_, flare=False, prn={'whisperedge': 'WeaponSword', 'fallenstar': 'WeaponDagger', 'fetish': 'WeaponMace'}.get(k_, 'WeaponBack'), emit=emit_, tex=(2048, 1024), split=True, emitters=True)
         sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])

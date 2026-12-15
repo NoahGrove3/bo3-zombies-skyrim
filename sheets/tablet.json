@@ -432,6 +432,66 @@
    "rarity": "rare",
    "pool": true,
    "cut": "Noah, Nov 30: cut from the Tablet (his doc: no)"
+  },
+  {
+   "id": "pistonlance",
+   "label": "Dwemer Piston Lance",
+   "grade": "worn",
+   "type": "battleaxe",
+   "uses": 100,
+   "model": "CurseOfAlduin\\tablet\\pistonlance.nif",
+   "power": "A Dwemer lance driven by a steam piston. Every thrust vents steam that staggers the dead. Heavy: the piston fires a spike through a 12 m line, pinning every one of the dead it passes for 4 s.",
+   "owner": "Pulled from a Dwemer ruin's guardian, its piston still warm.",
+   "verify": [],
+   "show": "CurseOfAlduin\\tablet\\pistonlance.nif",
+   "gloves": [],
+   "rarity": "epic",
+   "pool": true
+  },
+  {
+   "id": "whisperedge",
+   "label": "Whisper Edge",
+   "grade": "battered",
+   "type": "sword",
+   "uses": 60,
+   "model": "CurseOfAlduin\\tablet\\whisperedge.nif",
+   "power": "A blackened blade veined with violet shadow. A kill hides you for 2 s. Heavy: a shadow step 8 m ahead, cutting every one of the dead you pass through.",
+   "owner": "Left on a Dark Brotherhood sanctuary's door, wrapped in black cloth.",
+   "verify": [],
+   "show": "CurseOfAlduin\\tablet\\whisperedge.nif",
+   "gloves": [],
+   "rarity": "epic",
+   "pool": true
+  },
+  {
+   "id": "fallenstar",
+   "label": "Azura's Fallen Star",
+   "grade": "worn",
+   "type": "throw",
+   "uses": 3,
+   "model": "CurseOfAlduin\\tablet\\fallenstar.nif",
+   "power": "Thrown: it pulls the dead within 8 m into a spinning knot, then bursts; the souls of those it kills drift back to you and heal you. 3 throws.",
+   "owner": "A shard of Azura's Star that fell burning over Winterhold.",
+   "verify": [],
+   "show": "CurseOfAlduin\\tablet\\fallenstar.nif",
+   "gloves": [],
+   "rarity": "legendary",
+   "pool": true
+  },
+  {
+   "id": "fetish",
+   "label": "Hagraven's Fetish",
+   "grade": "worn",
+   "type": "throw",
+   "uses": 3,
+   "model": "CurseOfAlduin\\tablet\\fetish.nif",
+   "power": "Thrown: 3 of the dead where it lands turn on their own kind and fight for you for 10 s. 3 throws.",
+   "owner": "Bone, feathers and twine, taken from a hagraven's altar in the Reach.",
+   "verify": [],
+   "show": "CurseOfAlduin\\tablet\\fetish.nif",
+   "gloves": [],
+   "rarity": "epic",
+   "pool": true
   }
  ]
 }

@@ -2858,6 +2858,18 @@
   "SNDR:sx_sunbeam": "0x69d",
   "SNDR:sx_vampiredust": "0x69e",
   "SNDR:sx_voidrift_cast": "0x69f",
-  "SNDR:sx_voidsalts_cast": "0x6a0"
+  "SNDR:sx_voidsalts_cast": "0x6a0",
+  "STAT:1st_tab_pistonlance": "0x6a1",
+  "STAT:1st_tab_whisperedge": "0x6a2",
+  "STAT:1st_tab_fallenstar": "0x6a3",
+  "STAT:1st_tab_fetish": "0x6a4",
+  "STAT:tabshow_pistonlance": "0x6a5",
+  "STAT:tabshow_whisperedge": "0x6a6",
+  "STAT:tabshow_fallenstar": "0x6a7",
+  "STAT:tabshow_fetish": "0x6a8",
+  "WEAP:tab_pistonlance": "0x6a9",
+  "WEAP:tab_whisperedge": "0x6aa",
+  "WEAP:tab_fallenstar": "0x6ab",
+  "WEAP:tab_fetish": "0x6ac"
  }
 }

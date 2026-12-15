@@ -1084,6 +1084,26 @@ namespace coa::Tablet
 			}
 			return out;
 		}
+		// (Dec 15, Whisper Edge's shadow step) how far you can go along a_dir before the world stops you (your own body not counted)
+		float ClearAhead(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_dir, float a_want)
+		{
+			auto* world = a_p && a_p->GetParentCell() ? a_p->GetParentCell()->GetbhkWorld() : nullptr;
+			if (!world) return 0.0f;
+			const RE::NiPoint3 from = a_p->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f }, to = from + a_dir * a_want;
+			const float sc = RE::bhkWorld::GetWorldScale();
+			RE::CFilter self{};
+			a_p->GetCollisionFilterInfo(self);
+			RE::bhkPickData pick;
+			pick.rayInput.from = RE::hkVector4(from * sc);
+			pick.rayInput.to = RE::hkVector4(to * sc);
+			pick.rayInput.filterInfo.SetSystemGroup(self.GetSystemGroup());
+			pick.rayInput.filterInfo.SetCollisionLayer(RE::COL_LAYER::kLOS);
+			{
+				RE::BSReadLockGuard lock(world->worldLock);
+				world->PickObject(pick);
+			}
+			return pick.rayOutput.HasHit() ? std::max(0.0f, pick.rayOutput.hitFraction * a_want - 60.0f) : a_want;
+		}
 		RE::NiPoint3 Fwd(RE::Actor* a)
 		{
 			const float z = a->GetAngleZ();
@@ -1435,6 +1455,11 @@ namespace coa::Tablet
 				Tasks::Add([h, from] { if (auto t = h.get(); t && !t->IsDead()) Gun::Fling(t.get(), from, 34.0f); });
 			}
 			Gun::ElemBurst(3, Mid(a_target), 0.5f, 0.0f, 0.5f);
+		} else if (id == "pistonlance") {   // (Dec 15, Dwemer Piston Lance - Nov 29, "Approve as is") every thrust vents steam that staggers
+			Gun::ElemBurst(3, tp + RE::NiPoint3{ 0, 0, 60.0f }, 0.45f, 0.0f, 0.5f);
+			Gun::Knock(a_target, a_power ? 1.0f : 0.7f);
+		} else if (id == "whisperedge") {   // (Dec 15, Whisper Edge) a cut that leaves a breath of shadow (its kills hide you: OnDeath)
+			Gun::ElemBurst(6, tp + RE::NiPoint3{ 0, 0, 70.0f }, 0.25f, 0.0f, 0.4f);
 		} else if (id == "spriggan") {   // (Spriggan's Heartroot) hits heal you a little
 			if (p) {
 				auto* av = p->AsActorValueOwner();
@@ -1525,6 +1550,9 @@ namespace coa::Tablet
 			for (auto* o : Gun::FoesNear(at, 160.0f)) Gun::Knock(o, 0.8f);
 		} else if (id == "giantclub") {
 			Gun::ElemBurst(3, at + RE::NiPoint3{ 0, 0, 30.0f }, 0.5f, 0.0f, 0.5f);
+		} else if (id == "pistonlance") {   // (the steam vents with every thrust, struck or not; those right before it staggered)
+			Gun::ElemBurst(3, at + RE::NiPoint3{ 0, 0, 70.0f }, 0.45f, 0.0f, 0.5f);
+			for (auto* o : Cone(me, fwd, 260.0f, 0.75f)) Gun::Knock(o, 0.7f);
 		}
 		(void)S;
 	}
@@ -1617,6 +1645,33 @@ namespace coa::Tablet
 					Gun::Knock(o, 1.0f);
 				}
 			});
+		} else if (id == "pistonlance") {   // (Dec 15) the piston fires a spike through a 12 m line: every one of the dead it passes pinned 4 s
+			g_heavyCool = 1.2f;
+			const RE::NiPoint3 from = me + RE::NiPoint3{ 0, 0, 90.0f } + fwd * 60.0f;
+			Gun::ElemBurst(3, from, 0.7f, 0.0f, 0.6f);
+			Gun::SlashSpec sl;
+			sl.model = "CurseOfAlduin\\fx\\drill_bolt.nif";
+			sl.from = from, sl.keepFrom = true, sl.dir = fwd;
+			sl.speed = 3200.0f, sl.range = 840.0f, sl.radius = 70.0f, sl.scale = 1.4f, sl.bolt = true;
+			sl.share = 0.0f, sl.damage = 0.0f;
+			Gun::Slash(sl);
+			for (auto* o : Gun::LineHurt(from, from + fwd * 840.0f, 80.0f, S * 1.2f)) {
+				Gun::Freeze(o, 4.0f);
+				Gun::Knock(o, 0.6f);
+			}
+		} else if (id == "whisperedge") {   // (Dec 15) a shadow step 8 m ahead, cutting every one of the dead you pass through (never into a wall)
+			g_heavyCool = 1.5f;
+			RE::NiPoint3 flat{ fwd.x, fwd.y, 0.0f };
+			if (flat.Length() < 0.01f) flat = { 0, 1, 0 };
+			flat.Unitize();
+			const float go = ClearAhead(p, flat, 560.0f);
+			if (go > 60.0f) {
+				const RE::NiPoint3 to = me + flat * go;
+				Gun::ElemBurst(6, me + RE::NiPoint3{ 0, 0, 70.0f }, 0.6f, 0.0f, 0.6f);
+				for (auto* o : Gun::LineHurt(me + RE::NiPoint3{ 0, 0, 70.0f }, to + RE::NiPoint3{ 0, 0, 70.0f }, 110.0f, S * 1.1f)) Gun::Knock(o, 0.5f);
+				p->SetPosition(to, true);
+				Gun::ElemBurst(6, to + RE::NiPoint3{ 0, 0, 70.0f }, 0.6f, 0.05f, 0.6f);
+			}
 		} else if (id == "giantclub") {   // a ground stomp that knocks down every one of the dead within 8 m
 			g_heavyCool = 0.8f;
 			Gun::FxBlast("giantslam", me);
@@ -1682,6 +1737,18 @@ namespace coa::Tablet
 		const int w = InHand();
 		if (w < 0) return;
 		const std::string_view id = gen::kTabletWeapons[w].id;
+		if (id == "whisperedge") {   // (Dec 15) a kill hides you 2 s: the dead lose you
+			if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+				pl->AsActorValueOwner()->SetActorValue(RE::ActorValue::kInvisibility, 1.0f);
+				Gun::ElemBurst(6, pl->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, 0.4f, 0.0f, 0.5f);
+				static int s_hide = 0;
+				const int mine = ++s_hide;
+				Tasks::Later(2.0f, [mine] {
+					if (mine != s_hide) return;   // (a later kill keeps you hidden longer)
+					if (auto* q = RE::PlayerCharacter::GetSingleton()) q->AsActorValueOwner()->SetActorValue(RE::ActorValue::kInvisibility, 0.0f);
+				});
+			}
+		}
 		if (id == "fushammer" && !g_fusArmed && ++g_fusKills >= 20) {
 			g_fusArmed = true;
 			Hud::Banner("Voice of the Mountain: FUS RO DAH is ready - your next heavy", 3.0f);
@@ -1747,6 +1814,8 @@ namespace coa::Tablet
 		{
 			if (a_id == "sweetroll") return "Clutter\\Ingredients\\SweetRoll01.nif";
 			if (a_id == "atronach") return "Clutter\\SoulGem\\SoulGemPetty01.nif";
+			if (a_id == "fallenstar") return "CurseOfAlduin\\tablet\\fallenstar.nif";
+			if (a_id == "fetish") return "CurseOfAlduin\\tablet\\fetish.nif";
 			return "Clutter\\Ingredients\\SpiderEgg01.nif";
 		}
 		// (the Sweetroll) where it lands it sits; every one of the dead nearby runs to it; after 6 s it explodes in a fireball
@@ -1817,6 +1886,50 @@ namespace coa::Tablet
 				Gun::Burn(o, S * 0.08f, 6.0f, 1);
 			}
 		}
+		// (Dec 15, Azura's Fallen Star) the dead within 8 m pulled into a spinning knot for 2 s, then it bursts; the souls of those it
+		// kills drift back to you and heal you
+		void FallenStar(const RE::NiPoint3& a_at, float S)
+		{
+			const RE::NiPoint3 c = a_at + RE::NiPoint3{ 0, 0, 60.0f };
+			Gun::ElemBurst(4, c, 0.6f, 0.0f, 0.6f);
+			Gun::Ring("purple", a_at, 560.0f, 60.0f, 2.0f);
+			Gun::Motes(6, a_at, 0.6f, 2.0f);
+			for (auto* o : Gun::FoesNear(a_at, 560.0f)) Pull(o, a_at, 2.0f);
+			Tasks::Later(2.0f, [a_at, c, S] {
+				Gun::FxScope fxs("tab_fallenstar_hit");
+				Gun::ElemBurst(4, c, 1.3f, 0.0f, 0.8f);
+				Gun::Ring("sun", a_at, 40.0f, 300.0f, 0.6f);
+				const auto near = Gun::FoesNear(a_at, 300.0f);
+				std::vector<RE::ActorHandle> hs;
+				for (auto* o : near) hs.push_back(o->GetHandle());
+				Gun::AreaHurt(c, 300.0f, S * 2.5f, "");
+				int souls = 0;
+				for (auto& h : hs) if (auto x = h.get(); x && x->IsDead()) ++souls;
+				if (auto* pl = RE::PlayerCharacter::GetSingleton(); pl && souls > 0) {
+					Gun::Motes(6, a_at, 0.4f, 1.2f);
+					Tasks::Later(0.8f, [souls] {
+						auto* q = RE::PlayerCharacter::GetSingleton();
+						if (!q || q->IsDead()) return;
+						auto* av = q->AsActorValueOwner();
+						av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.03f * static_cast<float>(std::min(souls, 8)));
+						Gun::ElemBurst(4, q->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f }, 0.35f, 0.0f, 0.5f);
+					});
+				}
+			});
+		}
+		// (Dec 15, Hagraven's Fetish) three of the dead where it lands turn on their own kind for 10 s
+		void Fetish(const RE::NiPoint3& a_at)
+		{
+			Gun::ElemBurst(6, a_at + RE::NiPoint3{ 0, 0, 50.0f }, 0.7f, 0.0f, 0.6f);
+			Gun::Ring("purple", a_at, 40.0f, 560.0f, 0.7f);
+			int n = 0;
+			for (auto* o : Gun::FoesNearest(a_at, 560.0f, 3)) {
+				if (!o || o->IsDead() || Director::IsBoss(o)) continue;
+				Director::Frenzy(o, 10.0f);
+				Gun::ElemBurst(6, o->GetPosition() + RE::NiPoint3{ 0, 0, 90.0f }, 0.3f, 0.0f, 0.5f);
+				if (++n >= 3) break;
+			}
+		}
 		void ThrowRelease(bool a_left)
 		{
 			const int w = g_held;
@@ -1845,6 +1958,8 @@ namespace coa::Tablet
 				Picks::Owner("tab_" + std::string(id) + "_hit", "impact", land);   // (his Sounds tab: where it lands)
 				if (id == "sweetroll") Sweetroll(land, S);
 				else if (id == "atronach") Atronach(land, S);
+				else if (id == "fallenstar") FallenStar(land, S);
+				else if (id == "fetish") Fetish(land);
 				else EggSac(land, S);
 			}, 8.0f, 900.0f);
 			SpendUse();
