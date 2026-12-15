@@ -1148,10 +1148,25 @@ namespace coa
 				for (auto src : { RE::MagicSystem::CastingSource::kLeftHand, RE::MagicSystem::CastingSource::kRightHand }) {
 					if (auto* mc = a_p->GetMagicCaster(src); mc && mc->state.get() == RE::MagicCaster::State::kCasting) swing = true;
 				}
+				if (Gun::Throwing()) swing = true;   // (Noah, Dec 14: "throwing the javelin wouldn't break the seal")
 				const bool blow = swing && !g.swung[i];
 				g.swung[i] = swing;
-				const bool inReach = d < 260.0f && std::abs(pp.z - at.z) < 400.0f;
-				if (!g.down[i] && inReach && blow && g.cool[i] <= 0.0f) {
+				// (Noah, Dec 14, 21:48: "I need all magic and physical weapons including throwables, to be able to break the seal after the
+				// elite has fallen") a blow within reach, or a cast, shot or throw aimed at the seal from up to 30 m
+				bool aimed = false;
+				if (d < 3000.0f) {
+					const float yaw = a_p->data.angle.z, pitch = a_p->data.angle.x;
+					const RE::NiPoint3 look{ std::sin(yaw) * std::cos(pitch), std::cos(yaw) * std::cos(pitch), -std::sin(pitch) };
+					RE::NiPoint3 to = (at + RE::NiPoint3{ 0, 0, 150.0f }) - (pp + RE::NiPoint3{ 0, 0, 120.0f });
+					const float len = to.Length();
+					if (len > 1.0f) {
+						to = to * (1.0f / len);
+						const float lateral = len * std::sqrt(std::max(0.0f, 1.0f - std::pow(look.Dot(to), 2.0f)));
+						aimed = look.Dot(to) > 0.0f && lateral < 160.0f;   // (the aim passing within 1.6 m of the seal)
+					}
+				}
+				const bool close = d < 260.0f && std::abs(pp.z - at.z) < 400.0f, inReach = close || aimed;
+				if (!g.down[i] && close && blow && g.cool[i] <= 0.0f) {
 					g.cool[i] = 1.2f;
 					Audio::Mine(gen::Sound::sx_gravebell_toll, at + RE::NiPoint3{ 0, 0, 140.0f }, 0.6f);
 					Gun::FxBlastSized("dark", at + RE::NiPoint3{ 0, 0, 140.0f }, 0.6f);

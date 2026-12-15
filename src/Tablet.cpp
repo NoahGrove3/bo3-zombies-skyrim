@@ -959,6 +959,7 @@ namespace coa::Tablet
 	namespace
 	{
 		float g_pclock = 0;            // (seconds, for the powers' timers)
+		float g_struckAt = -100.0f;   // (g_pclock of the last blow that landed)
 		int   g_count = 0, g_countFor = -1;   // blows or casts with the weapon held (the bell's fifth, the wraps' fourth, the sun and moon by turns, the Codex's tenth)
 		float g_slamCool = 0, g_eclipseCool = 0, g_splitCool = 0;
 		std::unordered_map<RE::FormID, float> g_salt;   // (struck by the sickle: they take 30% more until then)
@@ -1177,6 +1178,7 @@ namespace coa::Tablet
 		const float S = Share();
 		const RE::NiPoint3 tp = a_target->GetPosition();
 		const std::string_view id = gen::kTabletWeapons[held].id;
+		g_struckAt = g_pclock;   // (a light swing that lands: its power goes off here, not as a miss)
 		Gun::FxScope fxs("tab_" + std::string(id) + (a_power ? "_heavy" : "_hit"));   // (Noah, 2026-11-25: each weapon's effects its own)
 		// (his Sounds tab) the powers that go off with every blow: their own sound on it
 		if (id == "fushammer" || id == "giantclub" || id == "bound" || id == "apocrypha" || id == "chaurus") Picks::Owner("tab_" + std::string(id) + (a_power ? "_heavy" : "_hit"), "impact", tp);
@@ -1495,10 +1497,45 @@ namespace coa::Tablet
 		}
 	}
 	// ---- (Nov 27, build 3) the eleven new ones' heavies: on the swing itself, hit or miss
+	// (Noah, Dec 14, 21:48: "a light attack ability should show on a light attack swing even if I'm not hitting an enemy, unless it is
+	// supposed to mark the enemy ... or it gives a debuff") a light swing that strikes nothing still lets its power out ahead of you - the
+	// gust, the toll, the split stone, the giant's thump; the bleeds, freezes, brands and souls only ever show on one of the dead struck
+	void MissedLight(int a_w)
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (!p || a_w != InHand()) return;
+		const std::string_view id = gen::kTabletWeapons[a_w].id;
+		const RE::NiPoint3 me = p->GetPosition(), fwd = Fwd(p), at = me + fwd * 140.0f;
+		const float S = Share();
+		Gun::FxScope fxs("tab_" + std::string(id) + "_hit");
+		if (id == "fushammer") {
+			Gun::FxBlast("shoutarea", at + RE::NiPoint3{ 0, 0, 60.0f });
+			for (auto* o : Cone(me, fwd, 450.0f, 0.6f)) Gun::Knock(o, 0.6f);
+		} else if (id == "gravebell") {
+			if (g_countFor != a_w) g_countFor = a_w, g_count = 0;
+			if (++g_count % 5 == 0) {
+				Gun::Ring("gold", at, 30.0f, 360.0f, 0.7f);
+				Gun::FxBlast("turnundead", at + RE::NiPoint3{ 0, 0, 40.0f });
+				Forms::PlayAt(gen::Sound::shout_toll, p);
+				for (auto* o : Gun::FoesNear(at, 360.0f)) { Gun::Knock(o, 1.5f); Gun::Freeze(o, 1.5f); }
+			}
+		} else if (id == "riverstone") {
+			Gun::FxBlast("giantslam", at);
+			for (auto* o : Gun::FoesNear(at, 160.0f)) Gun::Knock(o, 0.8f);
+		} else if (id == "giantclub") {
+			Gun::ElemBurst(3, at + RE::NiPoint3{ 0, 0, 30.0f }, 0.5f, 0.0f, 0.5f);
+		}
+		(void)S;
+	}
 	void OnSwing(bool a_power)
 	{
 		const int w = InHand();
 		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (w >= 0 && p && !a_power) {   // (a light swing: if nothing is struck by the time it lands, its power goes off on the air)
+			const float at = g_pclock;
+			Tasks::Later(0.4f, [w, at] { if (g_struckAt < at) MissedLight(w); });
+			return;
+		}
 		if (w < 0 || !p || !a_power || g_heavyCool > 0.0f) return;
 		const std::string_view id = gen::kTabletWeapons[w].id;
 		const float S = Share();

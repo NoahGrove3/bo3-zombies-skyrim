@@ -1,6 +1,6 @@
 {
  "sheet": "tablet",
- "about": "(Noah) the Tablet of Mysteries' donated weapons (docs/TABLET_OF_MYSTERIES.md): worn = one tier above your class sword, battered = two; uses = hits / arrows / casts before it breaks; lost if you fall. model: the weapon's own (tools/tabletweapons.py; the fists have none - they are gloves, tools/tabletgloves.py); show: the model that rises out of the tablet's pool; gloves: the fists' gloves (first-person and third-person models). (Nov 27: Noah's lineup - seven cut from the pool (kept as forms so old saves load), rarity Rare/Epic/Legendary, rarer rolls less often: 60/30/10.) (Nov 27, build 3: eleven more of his picks - Rare 100 uses, Epic 60, Legendary 30; the throwables by their throws; the Ward-Shield in the left hand, its blocked blows its uses.) (Dec 2: his final workshop lineup - the Sweetroll of the Damned and the Frostbite Egg Sac cut from the pool (kept as forms so old saves load); eleven roll: Gravebell, Frostmourn, Lanternwick, Wyrmspine, Eclipse, Voice of the Mountain, Soulrender, Chaurus Fang, Mace of the Bound, Giant's Toe Club, Grasp of Apocrypha.)",
+ "about": "(Noah) the Tablet of Mysteries' donated weapons (docs/TABLET_OF_MYSTERIES.md): worn = one tier above your class sword, battered = two; uses = hits / arrows / casts before it breaks; lost if you fall. model: the weapon's own (tools/tabletweapons.py; the fists have none - they are gloves, tools/tabletgloves.py); show: the model that rises out of the tablet's pool; gloves: the fists' gloves (first-person and third-person models). (Nov 27: Noah's lineup - seven cut from the pool (kept as forms so old saves load), rarity Rare/Epic/Legendary, rarer rolls less often: 60/30/10.) (Nov 27, build 3: eleven more of his picks - Rare 100 uses, Epic 60, Legendary 30; the throwables by their throws; the Ward-Shield in the left hand, its blocked blows its uses.) (Dec 2: his final workshop lineup - the Sweetroll of the Damned and the Frostbite Egg Sac cut from the pool (kept as forms so old saves load); eleven roll: Gravebell, Frostmourn, Lanternwick, Wyrmspine, Eclipse, Voice of the Mountain, Soulrender, Chaurus Fang, Mace of the Bound, Giant's Toe Club, Grasp of Apocrypha.) (Dec 14: his picks from the pictures - eleven roll: Gravebell, Riverstone Halberd, Wyrmtooth Scythe, Rimewick Quarterstaff, Eclipse Edge, Bonereaper, Voice of the Mountain, Soulrender, Mace of the Bound, Giant's Toe Club, Dragonguard Ward-Shield; Wyrmspine Pike, Frostmourn Rapier, Chaurus Fang and Grasp of Apocrypha cut from the pool (kept as forms so old saves load).)",
  "columns": [
   "id",
   "label",
@@ -87,7 +87,7 @@
     "id": "0x16801F"
    },
    "rarity": "rare",
-   "pool": false
+   "pool": true
   },
   {
    "id": "wyrmspine",
@@ -106,7 +106,7 @@
    "show": "weapons\\NewArmoury\\Pikes\\DragonBonePike.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": true
+   "pool": false
   },
   {
    "id": "lanternwick",
@@ -203,7 +203,7 @@
    "show": "weapons\\NewArmoury\\Rapier\\StahlrimRapier.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": true
+   "pool": false
   },
   {
    "id": "silverscythe",
@@ -233,7 +233,7 @@
    "show": "CurseOfAlduin\\reapers\\Skeleton.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": false
+   "pool": true
   },
   {
    "id": "wyrmtooth",
@@ -248,7 +248,7 @@
    "show": "CurseOfAlduin\\reapers\\dragonTeeth.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": false
+   "pool": true
   },
   {
    "id": "bloodmoon",
@@ -308,7 +308,7 @@
    "show": "CurseOfAlduin\\tablet\\chaurus.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": true
+   "pool": false
   },
   {
    "id": "bound",
@@ -369,7 +369,7 @@
    "show": "CurseOfAlduin\\tablet\\apocrypha_r.nif",
    "gloves": [],
    "rarity": "legendary",
-   "pool": true
+   "pool": false
   },
   {
    "id": "sweetroll",
@@ -430,7 +430,7 @@
    "show": "Weapons\\Blades\\BladesShield.nif",
    "gloves": [],
    "rarity": "rare",
-   "pool": false,
+   "pool": true,
    "cut": "Noah, Nov 30: cut from the Tablet (his doc: no)"
   }
  ]
