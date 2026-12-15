@@ -733,6 +733,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   shown in the reference images" - the Fetish's hanging charms cut off; the Lance's steam vents from its valves as particles; the three
   wands built from his pictures #1-3 (outlineweapon.py `gamewands`, lathe-turned, drawn sparks left off: the Carian's blue motes and the
   Star's gold sparks are particles, the Catalyst's brews glow in its ball, no tip orb). Installed (d30410a).
+  Then (14:40): "add the 6 new spell sword touch spells and the necromancer's 6 undead summons. And each class's signature ability ...
+  the catalyst wand, the back of it looks smeared ... the raven looking wand ... they don't look like feathers ... Make sure you don't smear
+  any textures for the models." Built (6784706, installed): src/SwordSpells.inl (Flame/Frost/Shock/Sun/Arcane/Gale Touch - palm strike
+  2 m, 3 m Legendary; imbue automatic while held), src/NecroSummons.inl (the six undead, 60 s, a stronger one each tier, two at
+  Legendary, 4 out / 8 Legendary; Bound Pact - each kind out lends an ability: wolves speed, draugr armour, ghost magicka, wrathman
+  crits, Bonelord health, Dragon Priest magic resistance), Acid Catalyst (AlchSpells.inl), Overcharge (DestSpells.inl). My calls for
+  him to overrule: each touch's Legendary layer, the Pact gifts, the Bonelord summon lasting its 20 s rise. Lathe parts wrap the picture
+  evenly (`wrap_lin`), long models' textures 1024x4096. Not yet: the imbued blade's own look (its hits burst the element).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
