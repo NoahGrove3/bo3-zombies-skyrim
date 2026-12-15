@@ -609,10 +609,23 @@ namespace Props
 		if (!a_power) {
 			g_baneSlash.push_back({ p->GetPosition() + RE::NiPoint3{ 0, 0, 95.0f } + flat * 60.0f, dir, right, 0.0f, {} });
 			{ const RE::NiPoint3 at = p->GetPosition() + flat * 120.0f; Gun::Sfx(gen::Sound::sx_bane_slash, &at, 0.9f); }   // (Dec 15)
+			// (Noah, Dec 15: "alduins banes attack abilities were invisible" - our cards never drew; his pick "Library + real spells") the
+			// slash the game itself flies down the same line: a crescent of Skyrim's own fire and embers (tools/fxlib.py,
+			// fx\bane_emberslash.nif), harmless in itself - the cut is ours (TickBaneMoves) - and seen by every co-op player
+			if (auto* sp = RE::TESDataHandler::GetSingleton()->LookupForm<RE::SpellItem>(gen::kVisBaneSlash, gen::kPlugin)) Forms::CastOnce(p, sp, nullptr, 1.0f, p);
 			logger::info("bane: an ember slash");
 			return;
 		}
 		g_baneBreath = kBaneBreathSecs, g_baneBreathTick = 0, g_baneBreathDir = dir;
+		// (Dec 15, the same) Skyrim's own dragon fire breath (VoiceDragonFire01) poured for the second - the real dragonfire, seen by all
+		if (auto* br = RE::TESForm::LookupByID<RE::SpellItem>(0x000252C2)) {
+			if (auto* c = p->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) {
+				c->CastSpellImmediate(br, false, nullptr, 1.0f, false, 0.0f, p);
+				Tasks::Later(kBaneBreathSecs, [] {
+					if (auto* pl = RE::PlayerCharacter::GetSingleton()) if (auto* mc = pl->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) mc->InterruptCast(false);
+				});
+			}
+		}
 		{ const RE::NiPoint3 at = p->GetPosition() + flat * 150.0f; Gun::Sfx(gen::Sound::sx_bane_breath, &at, 1.0f); }   // (Dec 15)
 		logger::info("bane: Alduin's breath");
 	}

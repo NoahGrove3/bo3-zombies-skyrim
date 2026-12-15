@@ -67,7 +67,7 @@ bool NecroCast(RE::FormID a_spell)
 	if (k == kBonelord) {   // (one at a time - the Greatblade's own rise)
 		if (g_bonelordUntil > g_necroClock2) { Hud::Banner("THE BONELORD STILL STANDS", 2.0f); return true; }
 		CallCat(p);
-		g_bonelordUntil = g_necroClock2 + 20.0f;
+		g_bonelordUntil = g_necroClock2 + 90.0f;   // (Noah, Dec 15: 90 s)
 		logger::info("necromancer: the Bonelord called (tier {})", t);
 		return true;
 	}

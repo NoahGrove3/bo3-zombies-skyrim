@@ -1,0 +1,258 @@
+// psysgraft <weapon.nif> <out.nif> <spec.txt>
+// (Noah, Dec 15, his pick "Library + real spells": the weapon's effect made of real Skyrim particle systems - part of the weapon's own
+// model, so the engine runs them, they come off the blade's own shape and every co-op player sees them)
+// Each "sys" line copies one particle system out of one of Skyrim's own effect files (the donor: its shader, texture, modifiers and
+// data, all proven in the game) into the weapon, under a node of its own (PSYS_<name>, so the game can hide it by tier or calm), and
+// points its mesh emitter at an invisible emitter mesh made from the weapon's EME_ (edge) / EMC_ (glowing) points. Its controllers are
+// set to run on their own, forever (the donors' sequences and blend interpolators replaced by plain constant ones).
+//
+// spec lines (# comments):
+//   (weapon.nif NEW: a new model of its own)
+//   point <edge|hot> x y z     (an emitter point the model lacks)
+//   sys <name> <donor.nif> <psys index in donor> <edge|hot|all>
+//   set <key> <values...>      (applies to the last sys)
+//     rate <births/s>   life <s> <var>   size <radius> <var>   speed <u/s> <var>
+//     c1|c2|c3 <r g b a>   fade <in%> <out%>   tex <path>   grav <strength>  (positive: rises)   scale <start> <end>
+//     declination <rad> <var>   bright <emissive scale>   axis <x y z>
+#include "NifFile.hpp"
+#include "Particles.hpp"
+#include "Animation.hpp"
+#include "Shaders.hpp"
+#include "ExtraData.hpp"
+#include <cstdio>
+#include <fstream>
+#include <sstream>
+#include <map>
+#include <functional>
+using namespace nifly;
+
+struct Sys { std::string name, donor, mode; int index = 0; std::map<std::string, std::vector<float>> num; std::map<std::string, std::string> str; };
+static std::vector<std::pair<std::string, Vector3>> g_extra;   // (point lines: emitter points the model itself lacks - a slash's crescent)
+
+static std::vector<Vector3> EmitPoints(NifFile& w, const std::string& mode)
+{
+	std::vector<Vector3> pts;
+	auto* root = w.GetRootNode();
+	for (auto* n : w.GetChildren<NiNode>(root)) {
+		const std::string nm = n->name.get();
+		const bool edge = nm.rfind("EME_", 0) == 0, hot = nm.rfind("EMC_", 0) == 0;
+		if ((edge && (mode == "edge" || mode == "all")) || (hot && (mode == "hot" || mode == "all"))) pts.push_back(n->GetTransformToParent().translation);
+	}
+	for (const auto& [k, p] : g_extra) if (k == mode || mode == "all") pts.push_back(p);
+	return pts;
+}
+
+int main(int argc, char** argv)
+{
+	if (argc < 4) { fprintf(stderr, "usage: psysgraft weapon.nif out.nif spec.txt\n"); return 1; }
+	NifFile w;
+	if (std::string(argv[1]) == "NEW") {   // (a new effect model of its own: a root and nothing else yet)
+		w.Create(NiVersion::getSSE());
+		w.GetRootNode()->name.get() = "PsysFX";
+	} else if (w.Load(argv[1])) { fprintf(stderr, "load %s failed\n", argv[1]); return 1; }
+	std::vector<Sys> spec;
+	{
+		std::ifstream f(argv[3]);
+		std::string line;
+		while (std::getline(f, line)) {
+			if (auto h = line.find('#'); h != std::string::npos) line.resize(h);
+			std::istringstream s(line);
+			std::string k;
+			if (!(s >> k)) continue;
+			if (k == "sys") { Sys y; s >> y.name >> y.donor >> y.index >> y.mode; spec.push_back(y); }
+			else if (k == "point") { std::string m; float x, yy, zz; s >> m >> x >> yy >> zz; g_extra.push_back({ m, Vector3(x, yy, zz) }); }
+			else if (k == "set" && !spec.empty()) {
+				std::string key; s >> key;
+				if (key == "tex") { std::string t; s >> t; spec.back().str[key] = t; continue; }
+				float v; std::vector<float> vs; while (s >> v) vs.push_back(v);
+				spec.back().num[key] = vs;
+			}
+		}
+	}
+	auto& H = w.GetHeader();
+	auto* root = w.GetRootNode();
+	// the root marked animated, so the game runs its controllers
+	{
+		bool have = false;
+		for (auto& r : root->extraDataRefs) if (auto* x = H.GetBlock<BSXFlags>(r)) { x->integerData |= 1u; have = true; }
+		if (!have) {
+			auto b = std::make_unique<BSXFlags>();
+			b->name.get() = "BSX";
+			b->integerData = 1u;
+			const uint32_t id = H.AddBlock(std::move(b));
+			root->extraDataRefs.AddBlockRef(id);
+			for (auto& r : root->extraDataRefs) if (auto* x = H.GetBlock<BSXFlags>(r)) { std::vector<NiStringRef*> ss; x->GetStringRefs(ss); for (auto* st : ss) st->SetIndex(H.AddOrFindStringId(st->get())); }
+		}
+	}
+	int made = 0;
+	for (auto& y : spec) {
+		NifFile d;
+		if (d.Load(y.donor)) { fprintf(stderr, "donor %s failed\n", y.donor.c_str()); return 1; }
+		auto& DH = d.GetHeader();
+		uint32_t psysId = NIF_NPOS;
+		int seen = 0;
+		for (uint32_t i = 0; i < DH.GetNumBlocks(); ++i)
+			if (dynamic_cast<NiParticleSystem*>(DH.GetBlock<NiObject>(i)) && seen++ == y.index) { psysId = i; break; }
+		if (psysId == NIF_NPOS) { fprintf(stderr, "%s: no particle system %d\n", y.donor.c_str(), y.index); return 1; }
+		// the donor's blocks this one system needs: its own refs, followed down (never another node of the scene)
+		std::vector<uint32_t> order;
+		std::map<uint32_t, uint32_t> remap;
+		std::function<void(uint32_t)> walk = [&](uint32_t id) {
+			if (id == NIF_NPOS || remap.count(id)) return;
+			auto* b = DH.GetBlock<NiObject>(id);
+			if (!b) return;
+			if (id != psysId && dynamic_cast<NiAVObject*>(b)) return;   // (nodes and shapes of the donor's scene stay behind)
+			if (dynamic_cast<NiControllerManager*>(b) || dynamic_cast<NiControllerSequence*>(b) || dynamic_cast<NiDefaultAVObjectPalette*>(b)) return;
+			remap[id] = NIF_NPOS;
+			order.push_back(id);
+			std::set<NiRef*> refs;
+			b->GetChildRefs(refs);
+			for (auto* r : refs) walk(r->index);
+		};
+		walk(psysId);
+		for (uint32_t id : order) {
+			auto c = DH.GetBlock<NiObject>(id)->Clone();
+			remap[id] = H.AddBlock(std::move(c));
+		}
+		auto fix = [&](NiRef* r) {
+			if (r->index == NIF_NPOS) return;
+			auto it = remap.find(r->index);
+			r->index = it != remap.end() ? it->second : NIF_NPOS;
+		};
+		for (uint32_t id : order) {
+			auto* b = H.GetBlock<NiObject>(remap[id]);
+			std::set<NiRef*> refs; b->GetChildRefs(refs); for (auto* r : refs) fix(r);
+			std::set<NiPtr*> ptrs; b->GetPtrs(ptrs); for (auto* p : ptrs) fix(p);
+			std::vector<NiStringRef*> ss; b->GetStringRefs(ss);
+			for (auto* st : ss) st->SetIndex(H.AddOrFindStringId(st->get()));
+		}
+		auto* ps = H.GetBlock<NiParticleSystem>(remap[psysId]);
+		ps->name.get() = y.name;
+		ps->SetTransformToParent(MatTransform());
+		ps->flags &= ~1u;
+		{ std::vector<NiStringRef*> ss; ps->GetStringRefs(ss); for (auto* st : ss) st->SetIndex(H.AddOrFindStringId(st->get())); }
+		// its own node under the weapon's root: PSYS_<name>
+		auto nd = std::make_unique<NiNode>();
+		nd->name.get() = "PSYS_" + y.name;
+		nd->flags = 524302;
+		const uint32_t ndId = H.AddBlock(std::move(nd));
+		auto* node = H.GetBlock<NiNode>(ndId);
+		node->name.SetIndex(H.AddOrFindStringId(node->name.get()));
+		root->childRefs.AddBlockRef(ndId);
+		node->childRefs.AddBlockRef(remap[psysId]);
+		// the emitter mesh: a tiny triangle at each of the weapon's emitter points, never drawn
+		const auto pts = EmitPoints(w, y.mode);
+		if (pts.empty()) { fprintf(stderr, "%s: the weapon has no %s emitter points\n", y.name.c_str(), y.mode.c_str()); return 1; }
+		std::vector<Vector3> v;
+		std::vector<Triangle> t;
+		std::vector<Vector3> nrm;
+		for (const auto& p : pts) {
+			const uint16_t b0 = static_cast<uint16_t>(v.size());
+			v.push_back(p + Vector3(0.15f, 0, 0)), v.push_back(p + Vector3(-0.1f, 0.12f, 0)), v.push_back(p + Vector3(-0.1f, -0.12f, 0));
+			for (int k = 0; k < 3; ++k) nrm.push_back(Vector3(0, 0, 1));
+			t.push_back(Triangle(b0, b0 + 1, b0 + 2));
+		}
+		auto* em = w.CreateShapeFromData("Emit_" + y.name + ":0", &v, &t, nullptr, &nrm);
+		if (!em) { fprintf(stderr, "emitter mesh failed\n"); return 1; }
+		// (CreateShapeFromData hangs it on the root with a lighting shader: off the root, under our node, no shader, hidden)
+		{
+			const uint32_t emId = w.GetBlockID(em);
+			for (auto& r : root->childRefs) if (r.index == emId) r.index = NIF_NPOS;
+			root->childRefs.RemoveBlockRef(NIF_NPOS);
+			auto* sh = w.GetShader(em);
+			if (sh) { const uint32_t sid = w.GetBlockID(sh); em->ShaderPropertyRef()->Clear(); H.DeleteBlock(sid); }
+			em->flags |= 1u;
+			node->childRefs.AddBlockRef(w.GetBlockID(em));
+		}
+		const uint32_t emId = w.GetBlockID(em);
+		const uint32_t psId = w.GetBlockID(ps);
+		const uint32_t ndId2 = w.GetBlockID(node);
+		// the modifiers: the emitter pointed at our mesh, the donor's numbers replaced where the spec says
+		auto num = [&](const char* k, size_t i, float def) { auto it = y.num.find(k); return it != y.num.end() && it->second.size() > i ? it->second[i] : def; };
+		auto has = [&](const char* k) { return y.num.count(k) > 0; };
+		// a donor that births from a box, sphere or cylinder: its emitter swapped for a mesh emitter with the same numbers
+		for (auto& mr : ps->modifierRefs) {
+			auto* m = H.GetBlock<NiPSysModifier>(mr);
+			auto* e = dynamic_cast<NiPSysEmitter*>(m);
+			if (!e || dynamic_cast<NiPSysMeshEmitter*>(m)) continue;
+			auto me = std::make_unique<NiPSysMeshEmitter>();
+			static_cast<NiPSysEmitter&>(*me) = *e;
+			me->name = e->name;
+			const uint32_t meId = H.AddBlock(std::move(me));
+			const uint32_t old = mr.index;
+			mr.index = meId;
+			(void)old;   // (left unreferenced: deleting would renumber the blocks)
+			break;
+		}
+		for (auto& mr : ps->modifierRefs) {
+			auto* m = H.GetBlock<NiPSysModifier>(mr);
+			if (!m) continue;
+			if (auto* e = dynamic_cast<NiPSysEmitter*>(m)) {
+				if (has("life")) e->lifeSpan = num("life", 0, 1), e->lifeSpanVariation = num("life", 1, 0);
+				if (has("size")) e->radius = num("size", 0, 1), e->radiusVariation = num("size", 1, 0);
+				if (has("speed")) e->speed = num("speed", 0, 0), e->speedVariation = num("speed", 1, 0);
+				if (has("declination")) e->declination = num("declination", 0, 0), e->declinationVariation = num("declination", 1, 0);
+			}
+			if (auto* me = dynamic_cast<NiPSysMeshEmitter*>(m)) {
+				me->meshRefs.Clear();
+				me->meshRefs.AddBlockRef(emId);
+				me->emissionType = EMIT_FROM_VERTICES;
+				me->velocityType = has("axis") ? VELOCITY_USE_DIRECTION : VELOCITY_USE_RANDOM;
+				if (has("axis")) me->emissionAxis = Vector3(num("axis", 0, 0), num("axis", 1, 0), num("axis", 2, 1));
+			}
+			if (auto* ve = dynamic_cast<NiPSysVolumeEmitter*>(m)) ve->emitterNodeRef.index = ndId2;
+			if (auto* g = dynamic_cast<NiPSysGravityModifier*>(m)) {
+				g->gravityObjRef.index = ndId2;
+				g->worldAligned = true;
+				g->gravityAxis = Vector3(0, 0, 1);
+				if (has("grav")) g->strength = num("grav", 0, 0);
+			}
+			if (auto* c = dynamic_cast<BSPSysSimpleColorModifier*>(m)) {
+				auto col = [&](const char* k, Color4& to) { if (has(k)) to = Color4(num(k, 0, 1), num(k, 1, 1), num(k, 2, 1), num(k, 3, 1)); };
+				col("c1", c->color1), col("c2", c->color2), col("c3", c->color3);
+				if (has("fade")) c->fadeInPercent = num("fade", 0, 0.1f), c->fadeOutPercent = num("fade", 1, 0.6f);
+			}
+			if (auto* sc = dynamic_cast<BSPSysScaleModifier*>(m); sc && has("scale")) {
+				const float a = num("scale", 0, 1), b = num("scale", 1, 0.2f);
+				std::vector<float> f(80);
+				for (int i = 0; i < 80; ++i) f[i] = a + (b - a) * i / 79.0f;
+				sc->floats.clear(); for (auto& x : f) sc->floats.push_back(x);
+			}
+			if (auto* bomb = dynamic_cast<NiPSysBombModifier*>(m)) bomb->isActive = false;   // (the donors' bursts: off)
+			// (what leaned on the donor's own scene - its colliders, the node it inherited speed from: off, never left pointing at nothing)
+			if (dynamic_cast<NiPSysColliderManager*>(m) || dynamic_cast<BSPSysInheritVelocityModifier*>(m)) m->isActive = false;
+			if (auto* pm = dynamic_cast<NiPSysModifier*>(m)) pm->targetRef.index = psId;
+		}
+		// its shader: the texture and brightness the spec gives
+		if (auto* es = H.GetBlock<BSEffectShaderProperty>(ps->shaderPropertyRef)) {
+			if (y.str.count("tex")) es->sourceTexture.get() = y.str["tex"];
+			if (has("bright")) es->baseColorScale = num("bright", 0, 1);
+			es->controllerRef.Clear();   // (the donor's fades over its one burst: off - a weapon's look never ends)
+		}
+		// its controllers: on their own and forever - the birth rate and the emitter's on/off constants
+		for (auto* c = H.GetBlock<NiTimeController>(ps->controllerRef); c; c = H.GetBlock<NiTimeController>(c->nextControllerRef)) {
+			c->targetRef.index = psId;
+			c->flags = static_cast<uint16_t>((c->flags & ~0x6u) | 0x8u);   // (active, looping)
+			c->startTime = 0.0f, c->stopTime = std::max(c->stopTime, 1.0f);
+			if (auto* ic = dynamic_cast<NiInterpController*>(c)) ic->managerControlled = false;
+			if (auto* ec = dynamic_cast<NiPSysEmitterCtlr*>(c)) {
+				auto fi = std::make_unique<NiFloatInterpolator>();
+				fi->floatValue = num("rate", 0, 30.0f);
+				ec->interpolatorRef.index = H.AddBlock(std::move(fi));
+				auto bi = std::make_unique<NiBoolInterpolator>();
+				bi->boolValue = 1;
+				ec->visInterpolatorRef.index = H.AddBlock(std::move(bi));
+				ec->dataRef.Clear();
+			} else if (auto* mc = dynamic_cast<NiPSysModifierCtlr*>(c)) {
+				auto bi = std::make_unique<NiBoolInterpolator>();
+				bi->boolValue = 1;
+				mc->interpolatorRef.index = H.AddBlock(std::move(bi));
+			}
+		}
+		++made;
+		printf("%s: %s #%d from %zu %s points\n", y.name.c_str(), y.donor.c_str(), y.index, pts.size(), y.mode.c_str());
+	}
+	if (w.Save(argv[2])) { fprintf(stderr, "save failed\n"); return 1; }
+	printf("%d systems -> %s\n", made, argv[2]);
+	return 0;
+}

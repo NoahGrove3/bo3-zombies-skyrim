@@ -2,7 +2,7 @@
 Records: Perk-a-Cola magic effects (MGEF) and potions (ALCH), gun items (WEAP, stand-in crossbow models),
 and activators (ACTI) for the Mystery Box, perk machines and wall-buys."""
 import json, struct, pathlib
-from esp_ids import ROOT, sheets, assign, PLUGIN, MASTERS, dressing, blasts, CONJURE
+from esp_ids import ROOT, sheets, assign, PLUGIN, MASTERS, dressing, blasts, CONJURE, VIS_MISSILES
 S = sheets(); IDS, NEXT = assign(S, write=True)
 SELF = len(MASTERS) << 24
 T = {n: json.load(open(ROOT / 'tools/templates' / (n + '.json'))) for n in ['npc_necro_tmpl', 'weap_draugr_gs', 'mgef', 'alch', 'weap_crossbow', 'weap_dwarven', 'acti', 'sndr_ui', 'sndr_3d', 'ligh', 'weap_staff', 'arma_skin', 'armo_skin', 'npc_draugr', 'proj_bullet', 'spel_firebolt', 'mgef_firebolt', 'weap_longbow', 'ammo_iron', 'proj_arrow', 'weap_daedricdagger', 'efsh_enchfire', 'mgef_enchfire', 'ench_fire05', 'weap_madness', 'stat_madness1st', 'efsh_enchpurple', 'efsh_ghostwolf', 'npc_mihailzombie', 'weap_daedricmace', 'mgef_summon', 'spel_conjure', 'armo_bladesshield']}
@@ -137,6 +137,34 @@ recs['SPEL'].append(record('SPEL', fid('SPEL', 'throwdagger'), [
     sub('EDID', z('COA_ThrowDaggerHitSpell')), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('ETYP', tsub('spel_firebolt', 'ETYP')),
     sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'throwdagger'))), sub('EFIT', struct.pack('<fII', 20.0, 0, 0))]))
 cast_mgef('throwdaggers', 'Throwing Daggers', 1)
+
+# (Dec 15, his pick "Library + real spells") the missiles the game itself flies, so every co-op player sees them: each harmless (our
+# code does the harm along the same line), its look a model of real particle systems (tools/fxlib.py)
+for vkey, (vmodel, vspeed, vrange) in VIS_MISSILES.items():
+    pd = bytearray(tsub('proj_bullet', 'DATA'))
+    struct.pack_into('<H', pd, 0, 0x0)                 # a plain magic missile
+    struct.pack_into('<f', pd, 4, 0.0)                 # no drop
+    struct.pack_into('<f', pd, 8, vspeed)
+    struct.pack_into('<f', pd, 12, vrange)
+    struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
+    struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
+    struct.pack_into('<I', pd, 56, 0); struct.pack_into('<I', pd, 60, 0)
+    recs['PROJ'].append(record('PROJ', fid('PROJ', 'vis_' + vkey), [
+        sub('EDID', z('COA_Vis_' + vkey)), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z(vmodel)),
+        sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
+    md = bytearray(tsub('mgef_firebolt', 'DATA'))
+    struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)
+    struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0)
+    struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)
+    struct.pack_into('<I', md, 72, fid('PROJ', 'vis_' + vkey))
+    for off in (76, 92, 96, 100): struct.pack_into('<I', md, off, 0)
+    recs['MGEF'].append(record('MGEF', fid('MGEF', 'vis_' + vkey), [
+        sub('EDID', z('COA_VisFlight_' + vkey)), sub('MDOB', tsub('mgef_firebolt', 'MDOB')), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
+    sp = bytearray(tsub('spel_firebolt', 'SPIT'))
+    struct.pack_into('<I', sp, 0, 0); struct.pack_into('<I', sp, 4, 0x1)
+    recs['SPEL'].append(record('SPEL', fid('SPEL', 'vis_' + vkey), [
+        sub('EDID', z('COA_VisSpell_' + vkey)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('ETYP', tsub('spel_firebolt', 'ETYP')),
+        sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', 'vis_' + vkey))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
 
 # (Noah: "replace the Ranger class with the Alchemist") the Alchemist's flasks: each a hand spell (fire-and-forget, self:
 # only the throw's animation) - src/Classes.cpp ThrowFlask lobs the flask itself (a tumbling glass flask, tools/flasks.py,

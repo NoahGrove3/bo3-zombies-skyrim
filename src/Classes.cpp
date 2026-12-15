@@ -2903,7 +2903,9 @@ namespace coa::Classes
 	// played), 0.6 s held stands in for it
 	namespace { std::atomic<bool> g_wandFired{ false }; }
 	void WandSpellFire(bool a_fired) { g_wandFired = a_fired; }
-	bool WandCastReady(float a_heldFor) { return g_wandFired.load() || a_heldFor >= 0.6f; }
+	// (Noah, Dec 15: after a jump the held wand fired on landing with no cast played - "make it so that the wand doesn't shoot until
+	// after the casting animation has been drawn") the 0.6 s stand-in is gone: no cast seen, no shot
+	bool WandCastReady(float) { return g_wandFired.load(); }
 	bool WandInHand(bool a_left)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -5364,12 +5366,14 @@ namespace coa::Classes
 		// ESO Bone Colossus, already in his game, "a fire version" - Dragonfire - its fire "Tint it violet") one at a time
 		constexpr int   kPack = 1;
 		constexpr int   kSoulsPerCat = 20;
-		constexpr float kCatSecs = 20.0f, kCatScale = 1.0f, kCatStrength = 3.0f;
+		// (Noah, Dec 15: "make the bone collosus last 90s and make it the normal one not the fire version")
+		constexpr bool  kCatFire = false;
+		constexpr float kCatSecs = 90.0f, kCatScale = 1.0f, kCatStrength = 3.0f;
 		RE::TESNPC* SoulCat()
 		{
 			static RE::TESNPC* cat = nullptr;
 			if (cat) return cat;
-			cat = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESNPC>(0x8D2, "mihailesobonecolossus.esp");   // (SUMMONmihailbonecolossusFIRE, the Dragonfire Bone Colossus)
+			cat = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESNPC>(kCatFire ? 0x8D2 : 0x8D1, "mihailesobonecolossus.esp");   // (SUMMONmihailbonecolossus - the plain one; 8D2 the Dragonfire one)
 			if (!cat) cat = RE::TESForm::LookupByID<RE::TESNPC>(0x00023AB6);   // (without his mod: Skyrim's EncSabreCatSnow)
 			if (!cat) cat = SoulWolf();
 			logger::info("summoner: the Soulcaller's cats are {} {:08X}", cat ? cat->GetName() : "none", cat ? cat->GetFormID() : 0);
@@ -5546,7 +5550,7 @@ namespace coa::Classes
 				// zombie's health and the Shadowburn to each. Its body's flames and its charging spiral: our violet ramp, ten times a second.
 				static float shotT = 0;
 				static std::unordered_set<RE::FormID> putOut;
-				if ((shotT -= a_delta) <= 0.0f) {
+				if (kCatFire && (shotT -= a_delta) <= 0.0f) {
 					shotT = 0.1f;
 					Gun::TintPal(w->Get3D(), "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
 					// (Dec 13, 22:28 - the ramp swap never showed on its fire) what wears it: every effect shader Skyrim lays over its body (a

@@ -533,13 +533,13 @@ void WandStrike(const RE::NiPoint3& a_hit, RE::ActorHandle a_q, float a_r, float
 void CarianBurst(const RE::NiPoint3& a_at, float a_r)
 {
 	Gun::QueueFx("CurseOfAlduin\\fx\\carian_burst.nif", a_at, a_r / 60.0f, 0.0f, 1.2f, false);   // (fxmap: scale 1 is the pebble's burst, 60 units round)
+	Gun::Sfx(gen::Sound::sx_imp_arcane, &a_at, 0.85f, 0.05f);   // (Noah, Dec 15: "there is no sound for projectile impacts")
 }
 // Base, the Magic pebble (tools/carianpebble.py): one fast, small crystal of starlight loosed straight where you aim - no homing - that
 // strikes hard, the first it meets
 void MagicPebble(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
 	const RE::NiPoint3 from = WandTip(a_p);
-	Gun::Sfx(gen::Sound::sx_carian_pebble, nullptr, 0.7f, 0.08f);   // (Dec 15)
 	RE::NiPoint3 dir = Gun::CrosshairPoint(4000.0f) - from;
 	if (dir.Length() < 50.0f) dir = Gun::SwingDir();
 	dir.Unitize();
@@ -565,7 +565,6 @@ void GlintBolt(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w) { MagicPebble(a
 // Tier I, the Ricochet pebble: the pebble bounces from the one it strikes to the nearest other within 6 m, twice
 void PebbleFrom(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir, RE::Actor* a_seek, float a_share, int a_bounces, std::vector<RE::FormID> a_hit)
 {
-	if (a_hit.empty()) Gun::Sfx(gen::Sound::sx_carian_pebble, nullptr, 0.6f, 0.08f);   // (Dec 15) a pebble leaving the wand
 	Gun::SlashSpec sl;
 	sl.model = "CurseOfAlduin\\fx\\carian_pebble.nif";
 	sl.from = a_from, sl.dir = a_dir, sl.keepFrom = true, sl.roll = 0.0f;

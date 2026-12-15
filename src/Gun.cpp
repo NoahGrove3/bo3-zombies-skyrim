@@ -1806,7 +1806,11 @@ namespace coa
 					cur.Unitize();
 					RE::NiPoint3 ax = cur.Cross(want);
 					const float sn = ax.Length(), cs = std::clamp(cur.Dot(want), -1.0f, 1.0f);
-					if (sn > 1e-4f) TurnBone(hd, AxisAngle(ax * (1.0f / sn), std::atan2(sn, cs) * w));
+					// (Noah, Dec 15: "the hand grip makes the wrist look broken when charging" in third person) the wrist bends at most 50
+					// degrees there - the rest of the javelin's line is left to the arm, as a real wrist would
+					float bend = std::atan2(sn, cs);
+					if (!a_first) bend = std::min(bend, 0.87f);
+					if (sn > 1e-4f) TurnBone(hd, AxisAngle(ax * (1.0f / sn), bend * w));
 					// (Noah, Nov 26 night: "my players hands should be holding it palm facing towards the player not away") the hand
 					// rolled about the javelin's line so its palm (the hand bone's -Y) turns back toward you
 					const auto& H = hd->world.rotate;
@@ -2202,6 +2206,20 @@ namespace coa
 			if (!g_throw.on) return;
 			g_throw.t += a_delta;
 			if (g_throw.over) {   // (the javelin: held drawn back while it charges; its own sounds are its thrower's)
+				// (Noah, Dec 15: put away mid-charge, the javelin vanished and every weapon after "started spazzing out ... it looks like there
+				// are afterimages and it stayed broken for all weapons") the charge left on forever posed the arm on whatever was held next: a
+				// sheath, a swap, or the javelin gone ends it, and the hand's weapon node is shown again
+				auto* pl = RE::PlayerCharacter::GetSingleton();
+				const bool drawn = pl && pl->AsActorState()->IsWeaponDrawn();
+				if (!drawn || (!g_throw.released && !Classes::JavelinInHand(g_throw.left))) {
+					for (const bool p1 : { false, true }) {
+						auto* rt = pl ? pl->Get3D(p1) : nullptr;
+						if (auto* node = rt ? rt->GetObjectByName(g_throw.left ? "SHIELD" : "WEAPON") : nullptr) node->SetAppCulled(false);
+					}
+					g_throw = {};
+					logger::info("javelin: the charge ended (put away or swapped)");
+					return;
+				}
 				if (g_throw.hold) g_throw.t = std::min(g_throw.t, kJavBack);
 				if (!g_throw.released && !g_throw.hold && g_throw.t >= kJavRelease) {
 					g_throw.released = true;

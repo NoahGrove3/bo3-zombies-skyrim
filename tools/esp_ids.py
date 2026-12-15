@@ -86,6 +86,9 @@ DEST_SPELLS = [
 # the struck back), "Tap for a palm strike" (a 2 m burst from the palm), imbue "Automatic while held" (a touch spell in one hand, a weapon
 # in the other: its element on each of the blade's hits), "Imbue gets stronger too") as DEST_SPELLS: key, name, card, cast, magicka,
 # element, hand art, stream, cities freed to unlock
+# (Dec 15, his pick "Library + real spells") missiles the game itself flies - their look real particle systems (tools/fxlib.py) - so
+# every co-op player sees them; harmless in themselves (our code does the harm): key -> (model, speed, range)
+VIS_MISSILES = {'baneslash': ('CurseOfAlduin\\fx\\bane_emberslash.nif', 2600.0, 600.0)}
 SWORD_SPELLS = [
     ('flame', 'Flame Touch', 'Strike with the palm: a burst of fire 2 m before you. Burning for 4 s. Held with a blade in the other hand, the blade burns the dead it cuts. Legendary: the burst reaches 3 m and sets the ground alight.', 1, 22, 'fire',
      'magic\\fireball01handeffects.nif', '', -1),
@@ -158,6 +161,7 @@ def assign(S=None, write=False):
     wanted += [(k, 'sword_' + a[0]) for a in SWORD_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')]   # (Dec 15: the Spellsword's six touches)
     wanted += [(k, 'necro_' + a[0]) for a in NECRO_SUMMONS for k in ('MGEF', 'SPEL')] + [('ARTO', 'necro_hand')]   # (Dec 15: the six undead)
     wanted += [('NPC_', f'necro_{a[0]}_{t}') for a in NECRO_SUMMONS if a[4][0] for t in range(4)]
+    wanted += [(k, 'vis_' + v) for v in VIS_MISSILES for k in ('PROJ', 'MGEF', 'SPEL')]   # (Dec 15, "Library + real spells": seen by every player)
     wanted += [(k, 'pact_' + a) for a in PACT for k in ('MGEF', 'SPEL')]   # (Dec 15: Bound Pact's gifts)
     wanted += [('PROJ', 'castbolt'), ('PROJ', 'castheld')]   # (Dec 11, 12:07: the tap spells' modelless aimed carrier - the throw animation)
     wanted += [('PROJ', 'sunbeam_beam')]

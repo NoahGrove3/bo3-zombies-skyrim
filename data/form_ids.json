@@ -2945,6 +2945,9 @@
   "STAT:sm_summoner_undead_ghost_1": "0x6f4",
   "STAT:sm_summoner_undead_wrathman_1": "0x6f5",
   "STAT:sm_summoner_undead_bonelord_1": "0x6f6",
-  "STAT:sm_summoner_undead_dragonpriest_1": "0x6f7"
+  "STAT:sm_summoner_undead_dragonpriest_1": "0x6f7",
+  "PROJ:vis_baneslash": "0x6f8",
+  "MGEF:vis_baneslash": "0x6f9",
+  "SPEL:vis_baneslash": "0x6fa"
  }
 }

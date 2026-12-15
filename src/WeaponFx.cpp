@@ -569,8 +569,37 @@ namespace coa::WeaponFx
 		struct Ring { RE::NiPointer<RE::NiAVObject> obj; RE::BSEffectShaderMaterial* mat = nullptr; RE::NiPoint3 at; float t = 9, radius = 0; };
 		Ring g_ring[3];
 
+		// (Noah, Dec 15, his pick "Library + real spells": the cards below never drew in game) the weapon's look is now real Skyrim particle
+		// systems inside its own model (tools/fxlib.py: PSYS_t<tier>_<i|f>_<kind>), run by the game itself and seen by every co-op player;
+		// here each is only shown or hidden - from its tier on, and the "f" (fight) ones only in a fight
+		void PsysGate(int a_view)
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			if (!p || !p->Is3DLoaded()) return;
+			const bool fight = p->IsInCombat();
+			for (int hand = 0; hand < 2; ++hand) {
+				auto* held = p->GetEquippedObject(hand == 1);
+				if (!held || !held->IsWeapon()) continue;
+				auto* host = Host(p->Get3D(a_view == 1), nullptr, hand == 1);
+				if (!host) continue;
+				int tier = Kit::TierOfWeapon(held);
+				if (tier < 0) tier = 3;   // (wonders, the Tablet's and the priests' weapons: all of it)
+				for (auto& ch : host->GetChildren()) {
+					if (!ch) continue;
+					const std::string_view n = ch->name.c_str();
+					if (!n.starts_with("PSYS_t") || n.size() < 9) continue;
+					const int need = n[6] - '0';
+					const bool fightOnly = n[8] == 'f';
+					const bool show = tier >= need && (!fightOnly || fight);
+					if (ch->GetAppCulled() == show) ch->SetAppCulled(!show);
+				}
+			}
+		}
+		constexpr bool kCards = false;   // (the old pooled cards: off)
 		void EmitTick(float a_dt, int a_view)
 		{
+			PsysGate(a_view);
+			if constexpr (!kCards) return;
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			auto& st = RE::BSShaderManager::State::GetSingleton();
 			RE::NiNode* scene = st.shadowSceneNode[0];

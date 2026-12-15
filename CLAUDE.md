@@ -741,6 +741,21 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   crits, Bonelord health, Dragon Priest magic resistance), Acid Catalyst (AlchSpells.inl), Overcharge (DestSpells.inl). My calls for
   him to overrule: each touch's Legendary layer, the Pact gifts, the Bonelord summon lasting its 20 s rise. Lathe parts wrap the picture
   evenly (`wrap_lin`), long models' textures 1024x4096. Not yet: the imbued blade's own look (its hits burst the element).
+- **His playtest, Dec 15 (15:54) and the new way of working (16:00-16:15, his picks):** Claude Max again for one month ("so we can
+  finish the mod"). Found: none of the runtime particles of src/WeaponFx.cpp ever drew in game (the blade particles, the Bane's ember
+  slash and breath, the javelin's shatter) - the log shows them born, he saw nothing; the new wand models also unseen by him. His picks:
+  models **Depth from picture** - "all of the models need the 3D depth and details too": the exact outline kept, every carving, skull
+  and rune raised from a depth map read off his picture (Depth Anything V2), a preview beside his picture before it goes in; backs
+  **Mirror, backs where needed** (the front mirrored; he makes a back only for those I list where the back truly differs, with
+  ElevenLabs' edit on his original picture); effects **Library + real spells** - one kit of real Skyrim particle files per element,
+  built once and checked in a preview, each weapon picking from it (the particles part of the weapon's own model, so they are seen by
+  other co-op players), and beams and projectiles real Skyrim spells cast from the weapon; the beam sound **Yes, spend credits**
+  (a flowing magical laser: start, loop, end). His notes to fix: the wand fires on landing from a jump without the cast animation
+  ("doesn't shoot until after the casting animation"); no effect on the wand or its casting; hand spells sit at the wrist, not the
+  palm; two cast sounds layered on the wands and no projectile impact sound; the beam drawn on and not attached to the weapon, it
+  should retract from the hand out to where it ended, and look stronger; the Dragon Slayer better effects; the Bone Colossus 90 s and
+  "the normal one not the fire version"; the javelin's charging wrist looks broken, no sheath, and after sheathing every weapon
+  spazzed with afterimages; Alduin's Bane's attacks invisible.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
