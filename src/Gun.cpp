@@ -1907,6 +1907,22 @@ namespace coa
 						const RE::NiPoint3 o{ L ? -g_magOff.x : g_magOff.x, g_magOff.y, g_magOff.z };
 						want = hand->world.translate + hand->world.rotate * o * hand->world.scale;
 					}
+					// (Noah, Dec 15: "the beam is also still drawn on and isnt attached to the weapon" - his pick "Library + real spells") with a
+					// wand in this hand the magic node sits on the wand's tip, so the beams and bolts Skyrim itself pours leave the tip and
+					// stay on it however the arm moves
+					if (auto* held = a_player->GetEquippedObject(L); held && held->IsWeapon()) {
+						const std::string_view m = held->As<RE::TESObjectWEAP>()->GetModel();
+						float tipY = 0.0f;
+						auto ends = [&](std::string_view e) { return m.size() >= e.size() && std::equal(e.rbegin(), e.rend(), m.rbegin(), [](char a, char b) { return std::tolower(a) == std::tolower(b); }); };
+						if (ends("classweap\\wand.nif")) tipY = 38.5f;
+						else if (ends("alchemist\\catalystwand.nif")) tipY = 17.3f;
+						else if (ends("tablet\\wanderstar.nif")) tipY = 56.0f;
+						if (tipY > 0.0f) if (auto* wn = root->GetObjectByName(L ? "SHIELD" : "WEAPON"); wn && wn->AsNode()) {
+							RE::NiAVObject* model = nullptr;
+							for (auto& ch : wn->AsNode()->GetChildren()) if (ch && ch->AsNode()) { model = ch.get(); break; }
+							if (model) want = model->world.translate + model->world.rotate * RE::NiPoint3{ 0.0f, tipY, 0.0f } * model->world.scale;
+						}
+					}
 					if (g_magLog && !L) {
 						const auto inv = hand->world.rotate.Transpose();
 						const float hs = hand->world.scale > 1e-4f ? hand->world.scale : 1.0f;
@@ -2392,6 +2408,7 @@ namespace coa
 		void SunBeamLay(float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::SunBeamLay(a_from, a_to, a_width); }
 		void SunBeamOff() { Props::SunBeamOff(); }
 		void CatBeamLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::CatBeamLay(a_from, a_to); }
+		void BeamHum(int a_i) { Props::BeamHum(a_i); }   // (Dec 15: a held beam's start, flowing hum and release)
 		void CatBeamOff() { Props::CatBeamOff(); }
 		void ArcaneRayLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to) { Props::ArcaneRayLay(a_from, a_to); }
 		void ArcaneRayOff() { Props::ArcaneRayOff(); }

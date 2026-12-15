@@ -984,6 +984,7 @@ namespace coa
 		void                  SunBeamLay(float a_width, const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 11) the Sunbeam: the Dawnguard light beam's light
 		void                  SunBeamOff();
 		void                  CatBeamLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 12) the Catalyst Wand's braided beam
+		void                  BeamHum(int a_i);   // (Dec 15) a held beam's surge, flowing hum and release (0 chain, 1 sun, 2 catalyst, 3 arcane ray)
 		void                  CatBeamOff();
 		void                  ArcaneRayLay(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to);   // (Dec 12) the Carian Wand's Legendary ray
 		void                  ArcaneRayOff();

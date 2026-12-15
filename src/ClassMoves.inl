@@ -640,7 +640,23 @@ float WandEvery(RE::TESObjectWEAP* a_w) { return Kit::TierOfWeapon(a_w) == 2 ? 0
 bool WandRays(RE::TESObjectWEAP* a_w) { return Kit::TierOfWeapon(a_w) >= 3; }
 // Legendary, the Arcane ray (tools/arcaneray.py): held, a thin steady ray of blue light from the wand's tip to where you aim (the first
 // wall, ground or body), burning through every one of the dead along it - growing out of the tip over a moment, drawn back after
-struct RayState { bool on = false; float t = 0, hurt = 0, len = 0, back = 0, spark = 0; RE::NiPoint3 dir{ 0, 1, 0 }; };
+struct RayState { bool on = false; float t = 0, hurt = 0, len = 0, back = 0, spark = 0; RE::NiPoint3 dir{ 0, 1, 0 }, lastEnd{}; };
+// (Noah, Dec 15: "the beam is also still drawn on and isnt attached to the weapon ... I also want all the visuals in my mod to show up for
+// other players" - his pick "Library + real spells") a held cast's carrier swapped for a real beam Skyrim pours itself from the wand's tip
+// (tools/beamproj.py) - 0: back to its own carrier
+void SetBeamCarrier(std::uint32_t a_mgef, std::uint32_t a_proj)
+{
+	static std::unordered_map<std::uint32_t, RE::BGSProjectile*> own;
+	auto* dh = RE::TESDataHandler::GetSingleton();
+	auto* m = dh ? dh->LookupForm<RE::EffectSetting>(a_mgef, gen::kPlugin) : nullptr;
+	if (!m) return;
+	if (!own.contains(a_mgef)) own[a_mgef] = m->data.projectileBase;
+	auto* want = a_proj ? dh->LookupForm<RE::BGSProjectile>(a_proj, gen::kPlugin) : own[a_mgef];
+	if (want && m->data.projectileBase != want) {
+		m->data.projectileBase = want;
+		logger::info("beams: {:03X} now pours {}", a_mgef, a_proj ? "its real beam" : "its own carrier");
+	}
+}
 RayState g_ray;
 void RayStop()
 {
@@ -650,10 +666,10 @@ void RayStop()
 void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt)
 {
 	const RE::NiPoint3 from = WandTip(a_p);
-	if (!a_w) {   // (let go: the ray draws back into the tip)
+	if (!a_w) {   // (let go: the ray leaves the tip and runs out to where it last struck - Noah, Dec 15: "reverse the way it currently disappears")
 		if (g_ray.back > 0) {
-			g_ray.back -= a_dt * std::max(g_ray.back, 400.0f) / 0.2f;
-			if (g_ray.back > 8.0f) Gun::ArcaneRayLay(from, from + g_ray.dir * g_ray.back);
+			g_ray.back -= a_dt * std::max(g_ray.back, 400.0f) / 0.25f;
+			if (g_ray.back > 8.0f) Gun::ArcaneRayLay(g_ray.lastEnd - g_ray.dir * g_ray.back, g_ray.lastEnd);
 			else g_ray.back = 0, Gun::ArcaneRayOff();
 		}
 		return;
@@ -672,7 +688,9 @@ void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt)
 	g_ray.dir = d;
 	g_ray.len = std::min(full, g_ray.len + full * a_dt / 0.2f);   // (it grows out of the tip over a fifth of a second)
 	const RE::NiPoint3 end = from + d * g_ray.len;
-	Gun::ArcaneRayLay(from, end);
+	g_ray.lastEnd = end;
+	Gun::ArcaneRayOff();   // (while held the ray is Skyrim's own, poured from the tip: SetBeamCarrier)
+	Gun::BeamHum(3);
 	if ((g_ray.hurt -= a_dt) <= 0.0f) {
 		g_ray.hurt = 0.1f;
 		const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 0.4f;   // (a tenth of a second's worth - Dec 14, C5: 2.5x)

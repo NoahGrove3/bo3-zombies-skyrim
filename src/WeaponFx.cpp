@@ -353,9 +353,12 @@ namespace coa::WeaponFx
 				{ 0, 0, 7.0f, 18.0f, 0.5f, 0.8f, 1.6f, 1.71f, 0.4f, 8.0f, 18.0f, 8.0f, 8.0f, 1.6f, 35.0f, 0.9f, 2.6f, { 0.9f, 0.75f, 1.0f }, { 0.4f, 0.1f, 0.8f } } } },
 			// the Dragon Slayer (Noah, Dec 15: "needs a weapon effect animation like the other legendary weapons") its golden fire: small
 			// tongues of flame licking off its keen edge, golden embers rising from its glowing letters
-			{ "curseofalduin\\slayer\\dragonslayer.nif", 2, {
-				{ 0, 0, 14.0f, 36.0f, 0.4f, 0.6f, 1.3f, 1.6f, 0.4f, 22.0f, 50.0f, 12.0f, 40.0f, 1.5f, 60.0f, 1.0f, 2.6f, { 1.0f, 0.95f, 0.6f }, { 0.85f, 0.35f, 0.05f } },
-				{ 1, 0, 9.0f, 30.0f, 0.75f, 0.2f, 0.4f, 2.2f, 0.55f, 40.0f, 70.0f, 8.0f, 30.0f, 3.0f, 25.0f, 0.75f, 1.4f, { 1, 1, 1 }, { 1, 1, 1 } } } },
+			// (Noah, Dec 15: "The dragon slayer sword also needs better weapon visual effects") holy gold: a dense spray of golden sparks
+			// off its edges, a gold haze of light rolling off the whole blade, and bright points of light glinting along its engravings
+			{ "curseofalduin\\slayer\\dragonslayer.nif", 3, {
+				{ 0, 0, 22.0f, 55.0f, 0.55f, 0.6f, 1.3f, 1.7f, 0.4f, 22.0f, 55.0f, 14.0f, 40.0f, 1.5f, 60.0f, 1.0f, 2.6f, { 1.0f, 0.95f, 0.6f }, { 0.95f, 0.55f, 0.08f } },
+				{ 3, 0, 12.0f, 28.0f, 0.8f, 0.9f, 1.5f, 3.0f, 2.2f, 8.0f, 18.0f, 5.0f, 8.0f, 1.4f, 18.0f, 0.5f, 1.6f, { 1.0f, 0.85f, 0.4f }, { 0.6f, 0.35f, 0.05f } },
+				{ 5, 0, 6.0f, 16.0f, 0.2f, 0.25f, 0.4f, 3.2f, 0.3f, 2.0f, 6.0f, 2.0f, 0.0f, 2.0f, 4.0f, 1.0f, 2.8f, { 1.0f, 1.0f, 0.85f }, { 1.0f, 0.75f, 0.25f } } } },
 			// the Spectral Javelin (a wonder; "ethereal and magical but not overwhelming"): pale ghost wisps and fine motes off its head and
 			// butt spike only, never the shaft
 			{ "curseofalduin\\wyrmspine\\wyrmspine.nif", 2, {

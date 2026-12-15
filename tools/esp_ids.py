@@ -161,7 +161,7 @@ def assign(S=None, write=False):
     wanted += [(k, 'sword_' + a[0]) for a in SWORD_SPELLS for k in ('MGEF', 'SPEL', 'ARTO')]   # (Dec 15: the Spellsword's six touches)
     wanted += [(k, 'necro_' + a[0]) for a in NECRO_SUMMONS for k in ('MGEF', 'SPEL')] + [('ARTO', 'necro_hand')]   # (Dec 15: the six undead)
     wanted += [('NPC_', f'necro_{a[0]}_{t}') for a in NECRO_SUMMONS if a[4][0] for t in range(4)]
-    wanted += [(k, 'vis_' + v) for v in VIS_MISSILES for k in ('PROJ', 'MGEF', 'SPEL')]   # (Dec 15, "Library + real spells": seen by every player)
+    wanted += [(k, 'vis_' + v) for v in VIS_MISSILES for k in ('PROJ', 'MGEF', 'SPEL')] + [('PROJ', 'beam_catalyst'), ('PROJ', 'beam_arcane')]   # (Dec 15, "Library + real spells": seen by every player)
     wanted += [(k, 'pact_' + a) for a in PACT for k in ('MGEF', 'SPEL')]   # (Dec 15: Bound Pact's gifts)
     wanted += [('PROJ', 'castbolt'), ('PROJ', 'castheld')]   # (Dec 11, 12:07: the tap spells' modelless aimed carrier - the throw animation)
     wanted += [('PROJ', 'sunbeam_beam')]

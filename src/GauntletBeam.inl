@@ -12,7 +12,7 @@
 		float t = 0, next = 0, arc = 0, len = 0, back = 0;
 		bool  held = false, left = false;
 		int   el = 0;             // the glass ball's colour of the moment (fire, frost, poison in turn)
-		RE::NiPoint3 dir{ 0, 1, 0 };
+		RE::NiPoint3 dir{ 0, 1, 0 }, lastEnd{};
 	};
 	CatalystState g_gb;
 	constexpr float kCatLift = 0.25f, kCatEvery = 0.1f, kCatCostSec = 12.0f, kCatGrow = 0.25f, kCatDraw = 0.25f, kCatRadius = 40.0f;
@@ -113,6 +113,7 @@
 	}
 	void TickGauntletBeam(float a_delta)
 	{
+		SetBeamCarrier(gen::kMgefMutagenCast, gen::kBeamCatalyst);
 		g_catClock += a_delta;
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		const int hand = FlaskHeld(false) == 6 ? 0 : (FlaskHeld(true) == 6 ? 1 : -1);
@@ -140,7 +141,11 @@
 					// (it grows out from the ball over a quarter second, never all at once)
 					g_gb.len = std::min(full, g_gb.len + full * a_delta / kCatGrow);
 					const RE::NiPoint3 end = from + d * g_gb.len;
-					Gun::CatBeamLay(from, end);
+					// (Noah, Dec 15, his pick "Library + real spells") while held the braid is Skyrim's own beam poured from the glass ball
+					// (the staff cast's carrier: tools/beamproj.py catalyst_beam_proj), seen by every player and fixed to the wand
+					g_gb.lastEnd = end;
+					Gun::CatBeamOff();
+					Gun::BeamHum(2);
 					if ((g_gb.next -= a_delta) <= 0) {
 						g_gb.next = kCatEvery;
 						const bool arc = (g_gb.arc -= kCatEvery) <= 0;
@@ -159,7 +164,8 @@
 			if (g_gb.back > 0 && !paused) {
 				g_gb.back -= a_delta * std::max(g_gb.back, 300.0f) / kCatDraw;
 				RE::NiPoint3 from, to;
-				if (g_gb.back > 8.0f && Gun::GauntletBeam(kCatGlobe[g_gb.el], -1.0f, from, to)) Gun::CatBeamLay(from, from + g_gb.dir * g_gb.back);
+				// (Noah, Dec 15: "When the spell ends its cast it should be retracted from the weapon to the end of where the beam last was")
+				if (g_gb.back > 8.0f && Gun::GauntletBeam(kCatGlobe[g_gb.el], -1.0f, from, to)) Gun::CatBeamLay(g_gb.lastEnd - g_gb.dir * g_gb.back, g_gb.lastEnd);
 				else g_gb.back = 0, Gun::CatBeamOff();
 			} else if (g_gb.back <= 0) Gun::CatBeamOff();
 		}

@@ -278,14 +278,29 @@ void DestHeld(float a_delta)
 	} else if (!n) chain = 0;
 	// (Dec 11, filmed: neither Sparks' nor Lightning Bolt's beam showed when poured) the lightning from the hand laid every frame as
 	// the shock beam - to the first of the dead along your aim, or to where you aim
-	static bool chainOn = false;
+	static bool chainOn = false, chainHeld = false;
+	static float chainBack = 0, chainFull = 1;
+	static RE::NiPoint3 chainEnd{}, chainDir{ 0, 1, 0 };
 	if (const int n = hands(kChainLightning); n) {
 		g_castHand = pouring[1] == kChainLightning ? 1 : 0;
 		const RE::NiPoint3 from = AlchFrom(), dir = AlchDir(2600.0f);
 		RE::Actor* first = DestFirst(from, dir, 2600.0f);
-		if (Gun::g_chainBeam) Gun::BeamLay(2, 1.6f * (n == 2 ? kDualReach : 1.0f), from, first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(2600.0f));
+		const RE::NiPoint3 to = first ? Gun::FoeCentre(first) : Gun::CrosshairPoint(2600.0f);
+		if (Gun::g_chainBeam) Gun::BeamLay(2, 1.6f * (n == 2 ? kDualReach : 1.0f), from, to);
 		chainOn = Gun::g_chainBeam;
-	} else if (chainOn) { chainOn = false; Gun::GauntletBeamOff(); }
+		chainHeld = true, chainEnd = to, chainBack = 0;
+		Gun::BeamHum(0);
+		chainDir = to - from; chainFull = std::max(30.0f, chainDir.Length()); chainDir.Unitize();
+	} else {
+		if (chainOn) { chainOn = false; Gun::GauntletBeamOff(); }
+		// (Noah, Dec 15) let go, Skyrim's own Sparks beam is gone at once: a shock beam leaves the hand and runs out to where it struck
+		if (chainHeld) chainHeld = false, chainBack = chainFull;
+		if (chainBack > 0) {
+			chainBack -= chainFull * a_delta / 0.25f;
+			if (chainBack > 8.0f) Gun::BeamLay(2, 1.6f, chainEnd - chainDir * chainBack, chainEnd);
+			else { chainBack = 0; Gun::GauntletBeamOff(); }
+		}
+	}
 	// Sunbeam: sunlight flown from the hand in a fast unbroken stream, burning all along it; at Legendary its end scorches the ground
 	static float sunHurt = 0, scorch = 0;
 	static bool sunOn = false;
@@ -300,7 +315,9 @@ void DestHeld(float a_delta)
 		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
 		return me ? me->data.projectileBase : nullptr;
 	}();
-	if (static bool short0 = false; sunProj && !short0) { short0 = true; sunProj->data.range = 1.0f; }   // (its own beam unseen)
+	// (Noah, Dec 15, his pick "Library + real spells") the beam Skyrim pours is the one seen now - by every co-op player - its full reach
+	if (static bool full0 = false; sunProj && !full0) { full0 = true; sunProj->data.range = 2500.0f; }
+	static RE::NiPoint3 sunEnd{};
 	if (const int n = hands(kSunbeam); n) {
 		g_castHand = pouring[1] == kSunbeam ? 1 : 0;
 		const int t = DestTier(kSunbeam);
@@ -315,7 +332,9 @@ void DestHeld(float a_delta)
 		back = 0;
 		backDir = dir;
 		const RE::NiPoint3 to = from + dir * sunLen;
-		Gun::SunBeamLay(1.0f, from, to);
+		sunEnd = to;
+		Gun::SunBeamOff();
+		Gun::BeamHum(1);
 		// (Dec 11, filmed: the stream of small sun-puffs never showed as a beam) one unbroken shaft of sunlight laid from the hand to
 		// where you aim, its flare at both ends (the holy light beam, gauntlet_beam_holy)
 		// (Dec 12, his pick "Auriel's sun beam": the strip laid here never showed by day) the beam is Skyrim's own, poured by the spell
@@ -336,8 +355,8 @@ void DestHeld(float a_delta)
 		if (sunOn) { sunOn = false; back = backFull = std::max(30.0f, sunLen); sunLen = 0; }
 		if (back > 0) {
 			back -= backFull * a_delta / 0.3f;
-			const RE::NiPoint3 from = AlchFrom();
-			if (back > 8.0f) Gun::SunBeamLay(1.0f, from, from + backDir * back);
+			// (Noah, Dec 15: "retracted from the weapon to the end of where the beam last was") let go, it leaves the hand and runs out
+			if (back > 8.0f) Gun::SunBeamLay(1.0f, sunEnd - backDir * back, sunEnd);
 			else { back = 0; Gun::SunBeamOff(); }
 		}
 	}

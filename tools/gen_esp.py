@@ -78,12 +78,23 @@ recs['PROJ'].append(record('PROJ', fid('PROJ', 'castheld'), [
 # reaches (Auriel's own runs 19000 units into the sky), no light and no explosion of its own - our code does the burning
 pd = bytearray(tsub('proj_bullet', 'DATA'))
 struct.pack_into('<H', pd, 0, 0x200); struct.pack_into('<H', pd, 2, 0x04)   # (Skyrim's own aimed beams' flags) type: beam
-struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 20000.0); struct.pack_into('<f', pd, 12, 1.0)   # (Dec 12: the beam laid by src/DestSpells.inl so it can grow and draw back; this one a hand's breadth)
+struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 20000.0); struct.pack_into('<f', pd, 12, 2500.0)   # (Dec 15, his pick "Library + real spells": Skyrim pours the whole beam, seen by every player; ours only draws it back out after)
 struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
 struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
 recs['PROJ'].append(record('PROJ', fid('PROJ', 'sunbeam_beam'), [
-    sub('EDID', z('COA_SunbeamBeam')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('CurseOfAlduin\\fx\\sunbeam_beam.nif')),
+    sub('EDID', z('COA_SunbeamBeam')), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z('CurseOfAlduin\\fx\\sunbeam_beam_fx.nif')),
     sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
+
+# (Dec 15, the same) the Catalyst Wand's braid and the Carian Wand's Arcane Ray poured by Skyrim from the wand (tools/beamproj.py)
+for bkey, bmodel, brange in (('beam_catalyst', 'CurseOfAlduin\\fx\\catalyst_beam_proj.nif', 2400.0), ('beam_arcane', 'CurseOfAlduin\\fx\\arcane_ray_proj.nif', 2600.0)):
+    pd = bytearray(tsub('proj_bullet', 'DATA'))
+    struct.pack_into('<H', pd, 0, 0x200); struct.pack_into('<H', pd, 2, 0x04)
+    struct.pack_into('<f', pd, 4, 0.0); struct.pack_into('<f', pd, 8, 20000.0); struct.pack_into('<f', pd, 12, brange)
+    struct.pack_into('<I', pd, 16, 0); struct.pack_into('<I', pd, 20, 0)
+    struct.pack_into('<I', pd, 36, 0); struct.pack_into('<I', pd, 40, 0)
+    recs['PROJ'].append(record('PROJ', fid('PROJ', bkey), [
+        sub('EDID', z('COA_' + bkey)), sub('OBND', tsub('proj_bullet', 'OBND')), sub('MODL', z(bmodel)),
+        sub('DATA', bytes(pd)), sub('NAM1', b'\0'), sub('VNAM', struct.pack('<I', 0))]))
 
 def cast_mgef(key, label, cast=2, aimed=False):
     md = bytearray(tsub('mgef_firebolt', 'DATA'))

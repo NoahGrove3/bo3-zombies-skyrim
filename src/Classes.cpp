@@ -40,6 +40,7 @@ namespace coa::Classes
 		bool WandRays(RE::TESObjectWEAP* a_w);
 		void RayTick(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w, float a_dt);
 		void RayStop();
+		void SetBeamCarrier(std::uint32_t a_mgef, std::uint32_t a_proj);   // (Dec 15: a held cast poured as a real beam - ClassMoves.inl)
 		float AegisBlock(RE::Actor* a_by);
 		void MovesTick(float a_dt);
 		void MutagenStrike(RE::Actor* a_target, RE::TESForm* a_src, bool a_power);
@@ -3031,6 +3032,7 @@ namespace coa::Classes
 		static float heldFor = 0.0f;
 		static bool  wasHeld = false;
 		g_wandNext = std::max(0.0f, g_wandNext - a_delta);
+		SetBeamCarrier(gen::kMgefWandHold, w && WandRays(w) ? gen::kBeamArcane : 0);   // (Dec 15: the Legendary ray Skyrim's own beam)
 		if (held) {
 			heldFor += a_delta;
 			// (Dec 2, his ask: "revert the wand back to the original casting when holding it fires a spell every half a second")

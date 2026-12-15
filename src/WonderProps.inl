@@ -99,11 +99,21 @@ namespace Props
 		Audio::LoopStart(b.key, a_s, RE::PlayerCharacter::GetSingleton());
 		Audio::LoopVolume(b.key, 0.55f);
 	}
+	// (Noah, Dec 15: "The beam attack sound need to sound more like a magical laser of flowing power instead of the same one sound looped")
+	// every held beam: a surge as it leaves the weapon, one flowing hum while it pours, and a release as it runs out (ElevenLabs, his pick)
+	void BeamHum(int a_i)
+	{
+		if (!g_bsnd[a_i].on) Gun::Sfx(gen::Sound::sx_beam_start, nullptr, 0.8f, 0.3f);
+		BeamSound(a_i, gen::Sound::sx_beam_loop);
+	}
 	void TickBeamSounds(float a_delta)
 	{
 		for (auto& b : g_bsnd) {
 			if (!b.on) continue;
-			if ((b.since += a_delta) > 0.15f) b.on = false, Audio::LoopStop(b.key, 250);
+			if ((b.since += a_delta) > 0.15f) {
+				b.on = false, Audio::LoopStop(b.key, 250);
+				if (b.s == gen::Sound::sx_beam_loop) Gun::Sfx(gen::Sound::sx_beam_end, nullptr, 0.8f, 0.3f);
+			}
 		}
 	}
 	void TickGauntlet(float a_delta)
@@ -270,7 +280,6 @@ namespace Props
 		a_el = std::clamp(a_el, 0, 5);
 		static constexpr gen::Sound kSnd[6] = { gen::Sound::sx_fire_travel_loop, gen::Sound::sx_frost_travel_loop, gen::Sound::sx_shock_travel_loop,
 			gen::Sound::sx_poison_travel_loop, gen::Sound::sx_holy_travel_loop, gen::Sound::sx_shadowfire_travel_loop };
-		BeamSound(0, kSnd[a_el]);
 		const std::string seg = std::string("CurseOfAlduin\\alchemist\\gauntlet_beam_") + kName[a_el] + ".nif";
 		if (a_el != g_gbeam.el) {
 			GBeamOff();
@@ -314,7 +323,6 @@ namespace Props
 		// (Noah, Dec 12, 14:17: "fade coming back to the hand") the Sunbeam as it draws back into the palm after the cast ends: pieces of
 		// its own tube (tools/sunbeam_beam.py) end to end - the palm's fading in, the far end's fading out, a lone one when short
 		(void)w;
-		BeamSound(1, gen::Sound::sx_holy_travel_loop);
 		const RE::NiPoint3 d = b - a;
 		const float len = d.Length();
 		const int n = std::clamp(static_cast<int>(std::ceil(len / kGSeg)), 1, 40);
@@ -377,11 +385,9 @@ namespace Props
 		for (auto& f : g_aray.segs) f.Detach();
 		g_aray.segs.clear();
 	}
-	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { Gun::Sfx(gen::Sound::sx_arcane_ray, nullptr, 0.5f, 1.3f); BeamSound(3, gen::Sound::sx_arcane_travel_loop); PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f); }
+	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f); }   // (Dec 15: its sound BeamHum while held)
 	void CatBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b)
 	{
-		Gun::Sfx(gen::Sound::sx_cat_beam, nullptr, 0.5f, 1.3f);   // (Dec 15) the beam's pulse
-		BeamSound(2, gen::Sound::sx_poison_travel_loop);
 		const RE::NiPoint3 d = b - a;
 		const float len = d.Length();
 		const int n = std::clamp(static_cast<int>(std::ceil(len / kGSeg)), 1, 40);

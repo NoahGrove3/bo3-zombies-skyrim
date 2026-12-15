@@ -2948,6 +2948,11 @@
   "STAT:sm_summoner_undead_dragonpriest_1": "0x6f7",
   "PROJ:vis_baneslash": "0x6f8",
   "MGEF:vis_baneslash": "0x6f9",
-  "SPEL:vis_baneslash": "0x6fa"
+  "SPEL:vis_baneslash": "0x6fa",
+  "PROJ:beam_catalyst": "0x6fb",
+  "PROJ:beam_arcane": "0x6fc",
+  "SNDR:sx_beam_loop": "0x6fd",
+  "SNDR:sx_beam_start": "0x6fe",
+  "SNDR:sx_beam_end": "0x6ff"
  }
 }

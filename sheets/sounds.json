@@ -16074,6 +16074,60 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 15) Void Salts cast"
+  },
+  {
+   "id": "sx_beam_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_beam_loop",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\beam_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\beam_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 15, his \"magical laser of flowing power\") every beam held: its flowing hum"
+  },
+  {
+   "id": "sx_beam_start",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_beam_start",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\beam_start_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\beam_start_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) a beam leaving the weapon"
+  },
+  {
+   "id": "sx_beam_end",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_beam_end",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\22_Dec15\\beam_end_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\22_Dec15\\beam_end_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 15) a beam let go, running out"
   }
  ]
 }
