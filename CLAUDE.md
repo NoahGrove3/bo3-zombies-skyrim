@@ -695,6 +695,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **Spell models, round 2 (Dec 14, 12:55):** the twelve I built (comets, ribbons, crystal clusters) were "the wrong direction" - too
   flat, too abstract, not realistic, too busy. His picks: each spell's Magic-menu model **like Skyrim's Fire Bolt** (one compact, solid,
   animated object of the element turning in place), from **his ElevenLabs pictures** (my prompt per spell, built 99% from his picture).
+- **Alduin's Bane built; blade particles (Dec 14, 22:28-22:45, build 4655a03):** "Continue with building the models and the tablet
+  weapons use the abilities from Nov 29th". The Bane cut on Picture 1 (tools/outlineweapon.py `gamebane`, 4K, CurseOfAlduin\wonder\bane.nif
+  in Light Greatswords' Dragonbone's place; its ember cracks, runes, eyes and gem lit by its glow map; a dull blackened sheen). The 3D
+  effect off the blade, the way every weapon will get it: emitter nodes on the model (EME_ edges, EMC_ glowing cracks; `emitters=True`)
+  and src/WeaponFx.cpp EmitTick sheds pooled cards into the world from them (tools/bladeemit.py pe_ember / pe_flame - Skyrim's own fire
+  flipbook / pe_smoke), each rising, slowing, wandering and fading on its own, calm out of a fight and flaring in one; the board's clip
+  is tools/emitpreview.py (same numbers). Not yet seen in game; the Bane's new moves still to ask; the hall's greyed hg_bane still the old model.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

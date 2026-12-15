@@ -17,10 +17,11 @@ def img(p, w=360):
 pairs = [("Herbalist's Sickle (Alchemist)", 'references/sickle_eleven.png', '', 'Model built from it; tier looks and the acid effect need the new 3D effect pass.'),
          ("Necromancer's Scythe", 'references/necroscythe/necro_eleven.png', SP and SP + '/necro_tt.png', 'Model approved Dec 13; its violet mist to redo as 3D smoke coming off the blade.'),
          ("Bonelord's Greatblade (wonder)", 'references/bonegreatblade/greatblade_eleven.png', SP and SP + '/gb_tt.png', 'Deeper ribs, rounder skull, matte bone (Dec 14) - to check in game.'),
-         ("Alduin's Bane (final reward)", 'references/bane/bane_eleven.png', '', 'Not built yet: model, ember cracks, smoke and embers, red eyes, ember orb - all identical to this.'),
+         ("Alduin's Bane (final reward)", 'references/bane/bane_eleven.png', 'VIDEO:bane_emit.mp4', 'Built from it and installed with build 4655a03 (4K): the ember cracks, runes, red eyes and pommel gem lit by its own glow map; embers, small flames and thin smoke shed off its edges and cracks into the world, so they rise and trail behind a swing. The clip: 2 s calm, then in a fight with a swing (the flames there are a drawn stand-in for Skyrim\'s own fire). Its new moves are still to ask.'),
          ("Spectral Javelin (wonder)", 'build/javelin/up.png', '', 'Model from his picture (Dec 11); spectral effect to redo as 3D wisps off the head.')]
 rows = ''.join(f'<div class="pair"><h3>{E_(n)}</h3><div class="imgs"><figure><img src="{img(r)}" alt=""><figcaption>Reference</figcaption></figure>'
-               + (f'<figure><img src="{img(t)}" alt=""><figcaption>Our model now (render)</figcaption></figure>' if t and os.path.exists(t) else '<figure class="empty"><div>Not rendered yet</div><figcaption>Our model now</figcaption></figure>')
+               + (f'<figure><video src="{t[6:]}" autoplay loop muted playsinline style="width:100%;max-width:360px;border-radius:6px"></video><figcaption>Ours, its effect playing (preview)</figcaption></figure>' if t.startswith('VIDEO:') else
+                  f'<figure><img src="{img(t)}" alt=""><figcaption>Our model now (render)</figcaption></figure>' if t and os.path.exists(t) else '<figure class="empty"><div>Not rendered yet</div><figcaption>Our model now</figcaption></figure>')
                + f'</div><p>{E_(note)}</p></div>' for n, r, t, note in pairs)
 spells = ''.join(f'<figure class="sm"><img src="{img("references/spells/" + f, 200)}" alt=""><figcaption>{E_(f[:-4].split("_", 1)[1].title())}</figcaption></figure>' for f in sorted(os.listdir('references/spells')))
 STYLE = ("Shown complete from tip to pommel, perfectly straight, flat side view, centered, on a plain neutral grey studio background, sharp focus, "
