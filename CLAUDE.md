@@ -844,6 +844,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Ward-Shield, Riverstone, Wyrmtooth, Bonereaper, the Giant's Toe Club. The Gravebell back to its Nov 29 model (git 32081f16, plain - Rare);
   the Dragon Slayer's drawn fire painted out of its texture (the steel copied from the blade's other side) and its golden edge fire run
   from the guard to the point. Eclipse, Mistblade and Grief Blade still waiting for his word.
+- **Round 4 (Dec 16, 14:20, his picks):** the Dragon Slayer "Blade still not clean, Fire looks wrong, Model shape off, Runes need to glow" -
+  its blade rebuilt as one clean katana curve (the spine fitted off his picture, near a handle's width, a kissaki at the point; refbuild
+  SMOOTHBLADE), its steel made new (dark blue-black, brushed, a pale tempered edge with its hamon) with only the picture's gold runes kept,
+  the runes lit and Skyrim's fire flowing along the edge guard to point (outlineweapon GLOWMODE 'katana'; no outside strip, no particles);
+  the Gravebell "Textures need sharpening" (tools/sharpentex.py on its five sheets); Eclipse, Mistblade, Grief Blade "I want them to be apart
+  of the model in runes or cracks instead of an outside animation" - "Whatever fits each picture": Eclipse its frost cracks, the Mistblade
+  and the Grief Blade the glyphs down their fuller, lit and flowing on the model (GLOWMODE 'veins' / 'runes'), nothing outside.
+  Found: the gamerefs textures were 1024 along by 4096 across (the whole length squeezed into 1024 texels) - now 4096 along; only these
+  four rebuilt so far.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

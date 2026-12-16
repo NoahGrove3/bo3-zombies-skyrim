@@ -24,7 +24,7 @@ PICS = {
     'bound': ('22', 0, 'tablet/bound.nif', 'WeaponMace', 'violet', '0.6,0.2,0.95'),
     'giantclub': ('26', -1, 'tablet/giantclub.nif', 'WeaponBack', 'ember', '0.6,0.5,0.36'),
     'keyhammer': ('41', -1, 'priests/vahlok_keyhammer.nif', 'WeaponBack', 'cyan', '0.62,0.72,0.9'),
-    'mistblade': ('42_clean', -1, 'priests/nahkriin_mistblade.nif', 'WeaponSword', 'cyan', '0.92,0.95,1.0'),
+    'mistblade': ('42_clean', -1, 'priests/nahkriin_mistblade.nif', 'WeaponSword', 'cyan', '0.7,0.86,1.0'),
     'windcutter': ('43', -1, 'priests/volsung_windcutter.nif', 'WeaponSword', 'cyan', '0.6,0.95,1.0'),
     'glacier': ('44', -1, 'priests/zahkriisos_greatsword.nif', 'WeaponBack', 'cyan', '0.6,0.85,1.0'),
     'stormblade': ('45', 1, 'priests/otar_stormblade.nif', 'WeaponSword', 'cyan', '0.5,0.7,1.0'),
@@ -211,19 +211,40 @@ def main(keys):
         ys, xs = np.where(m); pad = 10
         y0, y1, x0, x1 = max(0, ys.min() - pad), min(im.shape[0], ys.max() + pad + 1), max(0, xs.min() - pad), min(im.shape[1], xs.max() + pad + 1)
         c, mc = np.rot90(im[y0:y1, x0:x1], k).copy(), np.rot90(m[y0:y1, x0:x1], k).copy()
-        if key in SMOOTHBLADE:
-            from scipy.ndimage import median_filter, uniform_filter1d, maximum_filter1d
+        if key in SMOOTHBLADE:   # (Dec 16, 14:20, the Dragon Slayer: "Blade still not clean, Fire looks wrong, Model shape off, Runes need to
+            # glow") a katana's blade is one clean curve: its back (the spine, clean of the drawn fire) read row by row and fitted, the blade a
+            # handle's most of a handle's width wide down its whole length, narrowing a little toward the point and swept to it in a kissaki - none of the
+            # drawn fire in the outline (the fire is the game's effect now)
             mcb = mc.astype(bool); rows = np.where(mcb.any(1))[0]
             L_ = np.array([np.where(mcb[i])[0][[0, -1]] if mcb[i].any() else (0, 0) for i in range(mc.shape[0])]).astype(np.float32)
             wd = L_[:, 1] - L_[:, 0]; top = rows[0]
             bw = np.median(wd[top + 40: top + (rows[-1] - top) // 2])
             gy = next(i for i in range(top + 40, rows[-1]) if wd[i] > bw * 2.2)   # (the guard)
-            bl = np.arange(top, gy - 4)
-            ctr = uniform_filter1d(median_filter((L_[bl, 0] + L_[bl, 1]) / 2, 41), 25)
-            w2 = uniform_filter1d(maximum_filter1d(median_filter(wd[bl], 21), 61), 31)
-            w2 *= np.clip((bl - top) / 60.0, 0.15, 1.0) ** 0.5   # (to its point)
-            for i, c_, w_ in zip(bl, ctr, w2): mc[i] = 0; mc[i, int(max(0, c_ - w_ / 2)):int(c_ + w_ / 2) + 1] = 1
-            print(key, 'blade edges smoothed above the guard at row', gy)
+            gr = [i for i in range(gy, rows[-1]) if wd[i] < bw * 2.0]   # (the handle below it)
+            handle = float(np.median(wd[gr[len(gr) // 4: 3 * len(gr) // 4]]))
+            hsv1 = cv2.cvtColor(c, cv2.COLOR_BGR2HSV).astype(np.float32)
+            nbg = (hsv1[..., 1] > 25) | (np.abs(hsv1[..., 2] - np.median(hsv1[..., 2][:, :6])) > 14)
+            bl = np.arange(top, gy - 2)
+            ext = np.array([np.where(nbg[i])[0][[0, -1]] if nbg[i].any() else (np.nan, np.nan) for i in bl], np.float32)
+            fire1 = (hsv1[..., 0] > 6) & (hsv1[..., 0] < 40) & (hsv1[..., 1] > 90) & (hsv1[..., 2] > 150)
+            lf = np.nanmean([fire1[i, int(e0):int(e0) + 6].mean() for i, (e0, e1) in zip(bl, ext) if e0 == e0])
+            rf = np.nanmean([fire1[i, max(0, int(e1) - 5):int(e1) + 1].mean() for i, (e0, e1) in zip(bl, ext) if e1 == e1])
+            sp_side = 1 if lf >= rf else 0   # (the spine: the side the fire is not drawn along)
+            sp = ext[:, sp_side]; ok = ~np.isnan(sp); yy = bl.astype(np.float64)
+            fit = ok & (yy > top + 0.06 * (gy - top))
+            for _ in range(3):   # (a smooth curve, its stray rows - the fire's licks over the spine - thrown out)
+                pc = np.polyfit(yy[fit], sp[fit], 3); res = np.abs(np.polyval(pc, yy) - sp)
+                fit = fit & (res < max(1.5, 2.5 * np.median(res[fit])))
+            spine = np.polyval(pc, yy)
+            W0 = 0.78 * handle; Lb = gy - top; Lk = 2.2 * W0
+            sgn = -1 if sp_side == 1 else 1   # (from the spine toward the edge)
+            for j, i in enumerate(bl):
+                d = i - top; Wd = W0 * (0.86 + 0.14 * d / Lb)
+                if d < Lk: Wd *= np.sqrt(max(d, 0.0) / Lk) * 0.97 + 0.03
+                a_, b_ = sorted((spine[j], spine[j] + sgn * Wd))
+                mc[i] = 0; mc[i, int(round(a_)):int(round(b_)) + 1] = 1
+            KAT = dict(top=int(top), gy=int(gy), spine=spine, W0=W0, Lb=Lb, Lk=Lk, sgn=sgn)
+            print(key, 'katana: guard row', gy, 'handle', round(handle, 1), 'blade', round(W0, 1), 'wide, spine on the', 'right' if sp_side else 'left')
         if key in SYM:
             mcb = mc.astype(bool); rows = np.where(mcb.any(1))[0]
             ax = float(np.median([(np.where(mcb[i])[0][0] + np.where(mcb[i])[0][-1]) / 2 for i in rows]))
@@ -236,30 +257,39 @@ def main(keys):
         cv2.imwrite(str(ROOT / 'references' / key / 'outline.png'), mc * 255)
         if not (ROOT / 'build' / key / 'up4.png').exists() or '--up' in sys.argv:
             cv2.imwrite(str(ROOT / 'build' / key / 'up4.png'), up4s(c))
-        if key in SMOOTHBLADE and '--up' in sys.argv:   # (Dec 16, 14:03: "the dragon slayer swords blade needs to look cleaner") the fire drawn
-            # along the edges painted out of the steel (it is the effect now, laid on by the game) - the runes down its middle kept
-            u4 = cv2.imread(str(ROOT / 'build' / key / 'up4.png')); m4 = cv2.resize(mc.astype(np.uint8), (u4.shape[1], u4.shape[0]), interpolation=cv2.INTER_NEAREST)
-            hsv = cv2.cvtColor(u4, cv2.COLOR_BGR2HSV).astype(np.float32)
-            fire = ((hsv[..., 0] > 4) & (hsv[..., 0] < 46) & (hsv[..., 1] > 40) & (hsv[..., 2] > 100)) | (hsv[..., 2] > 205)
-            dist = cv2.distanceTransform(m4, cv2.DIST_L2, 5)
-            near = np.zeros_like(fire); gy4 = gy * 4
-            for i in range(gy4):
-                row = dist[i]; mx = row.max()
-                if mx > 0: near[i] = (row > 0) & (row < mx * 0.42)
-            bad = cv2.dilate((fire & near).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & (m4 > 0)
-            # each fire-lit texel takes the steel from the far side of the blade's middle (that side's edge is clean steel); what is lit on
-            # both sides takes the row's own clean steel colour
-            for i in range(gy4):
-                xs_ = np.where(m4[i] > 0)[0]
-                if len(xs_) < 4 or not bad[i].any(): continue
-                c_ = (xs_[0] + xs_[-1]) / 2.0
-                clean = xs_[~bad[i, xs_] & ~fire[i, xs_]]
-                base_ = np.median(u4[i, clean], 0) if len(clean) else np.array([70, 72, 75])
-                for x in np.where(bad[i])[0]:
-                    mx_ = int(round(2 * c_ - x))
-                    u4[i, x] = u4[i, mx_] if 0 <= mx_ < u4.shape[1] and m4[i, mx_] and not bad[i, mx_] and not fire[i, mx_] else base_
-            cv2.imwrite(str(ROOT / 'build' / key / 'up4.png'), u4)
-            print(key, 'edge fire painted out:', int((bad > 0).sum()), 'px')
+        if key in SMOOTHBLADE and '--up' in sys.argv:   # (Dec 16, 14:20: "Blade still not clean") the steel itself made new: dark polished
+            # katana steel - a brushed grain down its length, a pale tempered edge with its wavy hamon line, the ridge line catching the light
+            # - and only the picture's gold runes down its middle kept on it (they glow in the game); none of the drawn fire left on it
+            u4 = cv2.imread(str(ROOT / 'build' / key / 'up4.png')).astype(np.float32); H4, W4 = u4.shape[:2]
+            hsv4 = cv2.cvtColor(u4.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
+            rng = np.random.default_rng(52)
+            grain = cv2.GaussianBlur(rng.normal(0, 1, (H4, W4)).astype(np.float32), (0, 0), sigmaX=1.2, sigmaY=40.0); grain /= grain.std() + 1e-6
+            wave = cv2.GaussianBlur(rng.normal(0, 1, (H4, 1)).astype(np.float32), (0, 0), 30)[:, 0]; wave = wave / (np.abs(wave).max() + 1e-6)
+            top4, gy4 = KAT['top'] * 4, (KAT['gy'] - 2) * 4
+            RUNE = ((hsv4[..., 0] > 6) & (hsv4[..., 0] < 40) & (hsv4[..., 1] > 60) & (hsv4[..., 2] > 150)).astype(np.uint8)
+            RUNE = cv2.morphologyEx(RUNE, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(bool)   # (each glyph whole)
+            yy1 = np.arange(KAT['top'], KAT['gy'] - 2)
+            n_r = 0
+            for i in range(top4, gy4):
+                y1 = i / 4.0; sp_ = np.interp(y1, yy1, KAT['spine']) * 4 + 1.5
+                d = y1 - KAT['top']; Wd = KAT['W0'] * (0.86 + 0.14 * d / KAT['Lb'])
+                if d < KAT['Lk']: Wd *= np.sqrt(max(d, 0.0) / KAT['Lk']) * 0.97 + 0.03
+                Wd *= 4; xs_ = np.arange(W4); u = (xs_ - sp_) * KAT['sgn'] / max(Wd, 1.0)   # (0 the spine, 1 the edge)
+                inb = (u >= -0.3) & (u <= 1.3)
+                if not inb.any(): continue
+                ham = 0.68 + 0.07 * wave[i] + 0.025 * np.sin(i / 23.0)   # (the hamon: where the tempered edge begins)
+                edge = np.clip((u - ham) / 0.06, 0, 1)
+                base = 0.115 + 0.05 * (1 - u) * 0.4 + 0.10 * edge + 0.06 * np.exp(-((u - 0.28) / 0.035) ** 2)   # (dark body, pale edge, the ridge line)
+                base = base + 0.006 * grain[i] * (1 + edge)
+                tone = np.array([1.06, 1.0, 0.94], np.float32)   # (BGR: a cold blue-black steel)
+                steel = np.clip(base[:, None] * tone[None, :] * 255, 0, 255)
+                rune = RUNE[i] & (u > 0.04) & (u < 0.72) & (d > KAT['Lk'])
+                ra = cv2.GaussianBlur(rune.astype(np.float32)[None], (0, 0), 0.8)[0] if rune.any() else np.zeros(W4, np.float32)
+                ra = np.clip(ra * 1.6, 0, 1)
+                row = steel * (1 - ra[:, None]) + u4[i] * ra[:, None]
+                u4[i, inb] = row[inb]; n_r += int(rune.sum())
+            cv2.imwrite(str(ROOT / 'build' / key / 'up4.png'), np.clip(u4, 0, 255).astype(np.uint8))
+            print(key, 'blade steel made new; rune texels kept:', n_r)
         lo, hi = bounds(MESH / model)
         st = settings(key, mc)
         cfg = dict(wrap_lin=True, length=round(hi - lo, 1), foot=round(lo, 1), tex_full=True, skulls=[], body=1.8, blade=0.8, metal=None, glass=None,

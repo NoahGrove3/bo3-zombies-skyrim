@@ -25,12 +25,12 @@ W = {
     # Tier I, more at Tier II, the full fall at Legendary (each tier its own set, src/WeaponFx.cpp _et<n>)
     'sickle': ('classweap/sickle.nif', "Herbalist's Sickle", 'wrap', (0.45, 1.0, 0.22), dict(tex='acidgap', turns=1.25, width=0.8, period=7.0, tiers=(0.6, 1.0, 1.6)), None),
     # the Dragon Slayer (holy gold): fine gold motes rising off the blade
-    'dragonslayer': ('slayer/dragonslayer.nif', 'Dragon Slayer', 'edge', (1.0, 0.7, 0.22), dict(tex='edgefire', gain=1.5, top=0.74), None),   # (his katana #52: golden fire along its edge)
+    'dragonslayer': ('slayer/dragonslayer.nif', 'Dragon Slayer', None, (1.0, 0.7, 0.22), dict(drop=['_ext']), None),   # (Dec 16, 14:20: its gold runes glow, Skyrim's fire flows along its edge - both on the blade itself)
     'pistonlance': ('tablet/pistonlance.nif', 'Dwemer Piston Lance', 'wrap', (0.93, 0.95, 0.98), dict(tex='steamgap', turns=0.75, width=2.0, radius=1.5, period=7.5, gain=1.6), 'epic'),
     'gravebell': ('tablet/gravebell.nif', 'Gravebell Mace', 'edge', (1.0, 0.88, 0.62), dict(tex='mistgap', gain=0.9, top=0.3), 'rare'),
     'riverstone': ('tablet/riverstone.nif', 'Riverstone Halberd', 'edge', (0.5, 0.8, 1.0), dict(tex='watergap', gain=1.4, top=0.3), 'rare'),
     'lanternwick': ('tablet/lanternwick.nif', 'Rimewick Quarterstaff', 'wrap', (0.7, 0.9, 1.0), dict(tex='frostgap', turns=1.0, width=1.3, period=8.0, gain=2.0, ends=True), 'epic'),
-    'eclipse': ('tablet/eclipse.nif', 'Eclipse Edge', 'dust', (0.62, 0.88, 1.0), dict(tex='frostmote', gain=2.0), 'epic'),
+    'eclipse': ('tablet/eclipse.nif', 'Eclipse Edge', None, (0.62, 0.88, 1.0), dict(drop=['_ext']), 'epic'),   # (Dec 16, 14:20: its frost cracks lit on the model, nothing outside)
     'bonereaper': ('reapers/Skeleton.nif', 'Bonereaper', 'wrap', (0.86, 0.88, 0.8), dict(tex='ashgap', turns=1.0, width=1.4, period=9.0, gain=2.4), 'rare'),
     'wyrmtooth': ('reapers/dragonTeeth.nif', 'Wyrmtooth Scythe', 'wrap', (0.85, 0.08, 0.05), dict(tex='veingap', turns=1.0, width=0.9, period=9.0, gain=1.2), 'rare'),
     'fushammer': ('tablet/fushammer.nif', 'Voice of the Mountain', 'wrap', (0.85, 0.92, 1.0), dict(tex='windgap', bands=3, turns=0.75, width=1.6, radius=1.2, period=3.5, gain=2.0), 'legendary'),
@@ -41,12 +41,12 @@ W = {
     'fallenstar': ('tablet/fallenstar.nif', "Azura's Fallen Star", None, None, {}, 'legendary'),
     'fetish': ('tablet/fetish.nif', "Hagraven's Fetish", None, None, {}, 'epic'),
     'keyhammer': ('priests/vahlok_keyhammer.nif', "Jailor's Keyhammer", 'wrap', (0.45, 1.0, 0.55), dict(tex='chaingap', turns=0.75, width=1.7, period=9.0, gain=1.8), None),
-    'mistblade': ('priests/nahkriin_mistblade.nif', 'Mistblade', 'dust', (0.9, 0.93, 0.97), dict(tex='mistmote', gain=1.6, top=0.76), None),
+    'mistblade': ('priests/nahkriin_mistblade.nif', 'Mistblade', None, (0.7, 0.86, 1.0), dict(drop=['_ext']), None),   # (Dec 16, 14:20: its runes lit on the blade, nothing outside)
     'windcutter': ('priests/volsung_windcutter.nif', 'Windcutter', 'wrap', (0.75, 0.95, 1.0), dict(tex='galegap', turns=1.25, width=1.5, period=3.0, gain=2.3), None),
     'glacier': ('priests/zahkriisos_greatsword.nif', 'Glacier Greatsword', 'wrap', (0.7, 0.88, 1.0), dict(tex='snowgap', turns=1.0, width=1.5, period=10.0, gain=1.6), None),
     'stormblade': ('priests/otar_stormblade.nif', 'Storm Blade', 'wrap', (0.5, 0.7, 1.0), dict(tex='bolt', bands=3, turns=1.0, width=1.1, period=2.2, gain=1.8), None),
     'sacrifice': ('priests/rahgot_dagger.nif', 'Sacrifice Knife', 'wrap', (0.45, 1.0, 0.3), dict(tex='venomgap', turns=1.0, width=1.4, period=7.0, gain=1.5), None),
-    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'dust', (1.0, 0.22, 0.1), dict(tex='embermote', gain=2.4, top=0.76), None),
+    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', None, (1.0, 0.22, 0.1), dict(drop=['_ext']), None),   # (Dec 16, 14:20: its runes and red lines lit on the blade, nothing outside)
     'sealbreaker': ('priests/hevnoraak_sealbreaker.nif', 'Sealbreaker', 'wrap', (0.4, 1.0, 0.45), dict(tex='runegap', turns=1.0, width=1.4, period=9.0, gain=1.6, top=0.45), None),
     'nightcaller': ('reapers/daedric.nif', "Nightcaller's Scythe", 'wrap', (0.55, 0.65, 1.0), dict(tex='dreamgap', turns=1.0, width=1.4, period=8.0, gain=1.8, top=0.3), None),
     'rapier': ('classweap/rapier.nif', 'Spellbound Rapier', 'wrap', (0.82, 0.85, 0.9), dict(bands=2, turns=1.0, width=1.0, period=6.0, gain=1.8, tiers=(0.55, 0.85, 1.2), top=0.78,

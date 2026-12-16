@@ -937,10 +937,60 @@ def _texel(img, UV):
     return (img[y0, x0] * (1 - fx_) * (1 - fy_) + img[y0, x0 + 1] * fx_ * (1 - fy_) + img[y0 + 1, x0] * (1 - fx_) * fy_ + img[y0 + 1, x0 + 1] * fx_ * fy_)
 
 
+# (Noah, Dec 16, 14:20: Eclipse, Mistblade, Grief Blade - "I want them to be apart of the model in runes or cracks instead of an outside
+# animation", "Whatever fits each picture"; the Dragon Slayer - "Runes need to glow") what lights up is read from the picture's own marks:
+#   runes   the dark engraved glyphs down the blade's middle (the Mistblade; the Grief Blade with its red lines too)
+#   veins   the pale frost cracks over the head and down the shaft (Eclipse)
+#   katana  the gold runes down the blade lit; the fire flowing along the tempered edge (the flow layer only, never a painted stripe)
+GLOWMODE = {'dragonslayer': 'katana', 'mistblade': 'runes', 'griefblade': 'runes', 'eclipse': 'veins'}
+
+
+def glow_mode(key, f, wbt=None):
+    """(vio, flowmask or None) for a GLOWMODE weapon: f its colour 0..1 (RGB), wbt its blade weight (None on the turned grip)"""
+    mode = GLOWMODE[key]; H_, W_ = f.shape[:2]; lum = f.mean(-1).astype(np.float32)
+    if wbt is None:   # (the turned shaft: only Eclipse's cracks run down it)
+        if mode != 'veins': return np.zeros((H_, W_), np.float32), None
+        reg = np.ones((H_, W_), bool)
+    else:
+        reg = wbt > 0.5
+        wd = reg.sum(1); med = np.median(wd[wd > 0]) if (wd > 0).any() else 0
+        reg &= (wd < 1.6 * med)[:, None]   # (the blade's own rows - the guard and the head's wings left out)
+    # each row's span across the blade: u 0..1 from its left side to its right
+    xs = np.arange(W_)[None, :].astype(np.float32)
+    lo = np.where(reg.any(1), reg.argmax(1), 0).astype(np.float32)[:, None]
+    hi = np.where(reg.any(1), W_ - 1 - reg[:, ::-1].argmax(1), 0).astype(np.float32)[:, None]
+    u = np.clip((xs - lo) / np.maximum(hi - lo, 1), 0, 1)
+    k = max(5, int(round(W_ / 90))) | 1
+    if mode == 'runes':
+        bh = cv2.morphologyEx(lum, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) - lum
+        m = np.clip((bh - 0.09) / 0.08, 0, 1) * reg * ((u > 0.36) & (u < 0.64))   # (only the glyphs in the fuller down its middle)
+        if False:   # (its red lines drawn glowing down the blade)
+            m = np.maximum(m, np.clip(((f[..., 0] - f[..., 1]) - 0.20) / 0.2, 0, 1) * np.clip((f[..., 0] - 0.35) / 0.2, 0, 1) * cv2.erode(reg.astype(np.uint8), np.ones((5, 5), np.uint8)))
+        m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.6)
+        return m, cv2.GaussianBlur(m, (0, 0), 1.5) * 0.7   # (the light flowing through the glyphs only, never washed over the blade)
+    if mode == 'veins':
+        th = lum - cv2.morphologyEx(lum, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+        cool = (f[..., 2] >= f[..., 0] - 0.03)   # (the white-blue cracks, not the gold)
+        inner = cv2.erode(reg.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) if wbt is not None else ((u > 0.12) & (u < 0.88))
+        t0 = 0.06 if wbt is not None else 0.13   # (the turned shaft: only its clearest cracks - its wrap's own highlights left dark)
+        m = np.clip((th - t0) / 0.08, 0, 1) * cool * inner
+        m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.6)
+        return m, cv2.GaussianBlur(m, (0, 0), 1.5) * 0.7
+    # katana: the gold glyphs; the edge - the brighter, tempered side of each row - a band flowing with fire
+    runes = np.clip((f[..., 0] - 0.5) / 0.2, 0, 1) * np.clip(((f[..., 0] - f[..., 2]) - 0.22) / 0.15, 0, 1) * reg
+    l_side = np.where(reg & (u < 0.25), lum, 0).sum() / max(1, (reg & (u < 0.25)).sum())
+    r_side = np.where(reg & (u > 0.75), lum, 0).sum() / max(1, (reg & (u > 0.75)).sum())
+    ue = u if l_side > r_side else 1 - u   # (0 at the edge)
+    rows = np.arange(H_, dtype=np.float32)[:, None]; r_ = np.where(reg.any(1))[0]
+    alongt = np.clip((rows - r_.min()) / max(1, r_.max() - r_.min()), 0, 1) if len(r_) else rows * 0
+    band = (np.clip(1 - ue / 0.42, 0, 1) ** 1.3) * reg * np.clip(alongt / 0.02, 0, 1)   # (guard to point, the whole edge)
+    return cv2.GaussianBlur(runes.astype(np.float32), (0, 0), 0.6), cv2.GaussianBlur(band.astype(np.float32), (0, 0), 1.5)
+
+
 LIVE_GAIN = {'wanderstarwand': 0.6, 'whisperedge': 0.5, 'bonegreatblade': 1.35, 'necroscythe': 1.2}
 
 
-def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag='', extra=()):
+def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag='', extra=(), flowmask=None):
     """(Noah, Dec 15, 19:06: "Some of the reference images contain magical looks or effects those should be the visual effects for the
     weapon instead of painted on the models like the Catylist wand liquid should be animated inside of the glass orb not painted on the
     model") the light his picture draws, laid on the model as moving effect layers a hair above its own surface:
@@ -1004,6 +1054,7 @@ def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag='', extra=
     K = kit(V)
     flowuv = lambda ids: np.stack([K[ids, 0] * 0.09, K[ids, 2] * 0.045], 1)
     a = np.clip(gsoft * 1.6, 0, 1) * 0.85 * min(1.0, gn_)
+    if flowmask is not None: a = np.clip(_texel(flowmask, UV) * 1.2, 0, 1)   # (the katana: the fire on its edge, not its runes)
     if glow == 'ember':
         opts = 'tex=Effects\\FXFireScrollTileGrey.dds palette=Effects\\Gradients\\GradFireStream02.dds color=1,1,1,1 scale=1.3 blend=add single=0 vscroll=-1.6'
     else:
@@ -1957,7 +2008,10 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         if glow == 'cyan':   # (the javelin's runes: cyan light - green and blue high, red low)
             return np.clip(((np.minimum(f[..., 1], f[..., 2]) - f[..., 0]) - 0.22) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.45) / 0.3, 0, 1)
         return np.clip(((f[..., 2] - f[..., 1]) - 0.12) / 0.25, 0, 1) * np.clip((f.max(-1) - 0.30) / 0.30, 0, 1)
-    vio = glowmap(f)
+    vio = glowmap(f); flowm = None; colg = col
+    if key in GLOWMODE:
+        vio, flowm = glow_mode(key, f, rs(B['wbt']))
+        if GLOWMODE[key] != 'katana': colg = np.ones_like(col) * np.array([float(c_) for c_ in emit.split(',')], np.float32) * 255   # (the glyphs and cracks light in the weapon's own colour)
     sat = (col.max(-1) - col.min(-1))
     metal = np.clip(1 - sat / 70.0, 0, 1) * np.clip((col.mean(-1) - 12) / 40.0, 0, 1)
     if glow == 'cyan':   # (its gold shines: warm and bright)
@@ -1986,7 +2040,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         else:
             col_live = col * (1 - 0.72 * vsoft[..., None])
     D = g.save(col_live, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
-    G = g.save(col * vio[..., None] * ((0.0 if ball is not None else 0.22) if living else 1.0), f'{name}_g.dds')   # (the veins and the eye ring: always lit)
+    G = g.save(colg * vio[..., None] * ((0.0 if ball is not None else 0.22) if living else 1.0), f'{name}_g.dds')   # (the veins and the eye ring: always lit)
     extra_ = []
     for rg_ in (w.get('pulse') or []):
         mo_ = cv2.imread(str(ROOT / w['mask']), 0); Ho_, Wo_ = mo_.shape
@@ -1998,7 +2052,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         mk_ = cv2.GaussianBlur((pm_.astype(bool) & cond_).astype(np.float32), (0, 0), 1.2)
         extra_.append((rg_['rgb'], mk_, rg_['period']))
     star_ = bool(w.get('gem3d') and len(w['gem3d']) > 2 and w['gem3d'][2] == 'star')
-    live_L = live_layers(key, name, body, kit, vio, col, glow, emit, ball, extra=extra_) if living and not star_ else []
+    live_L = live_layers(key, name, body, kit, vio, colg, glow, emit, ball, extra=extra_, flowmask=flowm) if living and not star_ else []
     if key in EXTERIOR:
         Kx = kit(body['V'])[np.unique(body['F'][isb])]
         if key == 'javelin' and spectral: Kx = Kx[Kx[:, 2] > spectral[0][0]]   # (its head only)
@@ -2013,9 +2067,12 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     if grip is not None:
         gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
         gf = gt / 255.0
-        gvio = glowmap(gf)
+        gvio = glowmap(gf); gtg = gt
+        if key in GLOWMODE:
+            gvio, _ = glow_mode(key, gf, None)
+            gtg = np.ones_like(gt) * np.array([float(c_) for c_ in emit.split(',')], np.float32) * 255
         GD = g.save(gt, f'{name}_grip_d.dds'); GN = g.save(np.dstack([gn, 40 + 190 * (1 - gvio)]), f'{name}_grip_n.dds', True)
-        GG = g.save(gt * gvio[..., None] * (0.35 if living else 1.0), f'{name}_grip_g.dds')
+        GG = g.save(gtg * gvio[..., None] * (0.35 if living else 1.0), f'{name}_grip_g.dds')
         mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit={emit} emitmult=1.6'
     if w.get('gem3d') and len(w['gem3d']) > 2 and w['gem3d'][2] == 'star':
         # the star's own gold: white-hot at its heart to deep gold at its points (u = from the middle out), lit as its own light and
@@ -2038,7 +2095,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     elif living and glow == 'catalyst':
         live_L += catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror)
     elif living and gvio.max() > 0.3:   # (a wand's runes down its turned shaft: alive the same way)
-        live_L += live_layers(key, name, {'V': grip['V'], 'N': grip['N'], 'UV': grip['UV'], 'F': np.asarray(grip['F'])}, kit, gvio, gt, glow, emit, None, tag='_grip')
+        live_L += live_layers(key, name, {'V': grip['V'], 'N': grip['N'], 'UV': grip['UV'], 'F': np.asarray(grip['F'])}, kit, gvio, gtg, glow, emit, None, tag='_grip')
     if split: mats['m2'] = mats['m0']; mats['m5'] = mats['m3']
     for m in mats: pw.ROUGH.pop(m, None)
     if spectral:   # (Noah, Dec 11, 12:29: "remove [the gold hue] and make the javelin have a spectral weapon effect that looks ethereal and
@@ -2231,7 +2288,7 @@ if __name__ == '__main__':
         for k_ in (sys.argv[2:] or [k for k, v in W.items() if '_model' in v]):
             w_ = W[k_]; md_ = pathlib.Path(w_['_model'])
             import priestweapons as pw_; pw_.FIT.pop(md_.stem, None)   # (its size is the old model's, already fitted)
-            game_voidreaper(k_, md_.stem, md_.parent.as_posix(), mirror=False, glow=w_['_glow'], flare=False, prn=w_['_prn'], emit=w_['_emit'], tex=((2048, 2048) if w_['_prn'] == 'SHIELD' else (1024, 4096)), split=True, emitters=True)   # (a shield's picture is near square)
+            game_voidreaper(k_, md_.stem, md_.parent.as_posix(), mirror=False, glow=w_['_glow'], flare=False, prn=w_['_prn'], emit=w_['_emit'], tex=((2048, 2048) if w_['_prn'] == 'SHIELD' else (4096, 1024)), split=True, emitters=True)   # (a shield's picture is near square; the rest 4096 along by 1024 across - Dec 16: it was the other way round, the whole length squeezed into 1024 texels)
         sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])
