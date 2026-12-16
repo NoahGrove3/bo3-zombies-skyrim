@@ -34,6 +34,7 @@ PICS = {
     'nightcaller': ('49', 0, 'reapers/daedric.nif', 'WeaponBack', 'cyan', '0.5,0.42,1.0'),
     'arcanemaul': ('50', -1, 'priests/morokei_maul.nif', 'WeaponBack', 'cyan', '0.45,0.65,1.0'),
     'rapier': ('04', 1, 'classweap/rapier.nif', 'WeaponSword', 'cyan', '0.6,0.8,1.0'),   # (Dec 16: the Spellbound Rapier, #4)
+    'dragonslayer': ('51', -1, 'slayer/dragonslayer.nif', 'WeaponBack', 'gold', '1.0,0.78,0.35'),   # (Dec 16: his Dragon Slayer picture, #51)
     'wardshield': ('40', 0, 'tablet/wardshield.nif', 'SHIELD', 'gold', '1.0,0.8,0.4'),   # (Dec 16: the Dragonguard Ward-Shield, #40 - no grip: a shield)
 }
 
@@ -100,6 +101,79 @@ def settings(key, mc):
     return dict(grip=(int(g0), 0, int(r1)), grip_x=gx, bladepoly=poly)
 
 
+# (Dec 16: "Shapes don't match pictures") outline clean-ups: the Grief Blade's red glow cut away from its edges (the glow is its effect, not its
+# shape), the Ward-Shield's rim smoothed of the matte's chips; every outline kept to its one largest piece with its holes filled
+MASKFIX = {'griefblade': ('lum_sym', 14), 'wardshield': ('bg_close', 31), 'dragonslayer': ('bg', 0)}
+
+
+def bgcut(im, thr=24.0, nored=False):
+    """(tools/bgmask.py's way) the weapon is whatever differs from the picture's flat grey backdrop, row by row; nored: a red glow drawn
+    round it is light, not the weapon - a texel that differs only by being red, not darker or lighter, is backdrop"""
+    f = im.astype(np.float32); H = f.shape[0]
+    side = np.concatenate([f[:, :12], f[:, -12:]], 1)
+    rowbg = cv2.GaussianBlur(np.median(side, 1).reshape(H, 1, 3), (1, 0), 25).reshape(H, 1, 3)
+    d = np.abs(f - rowbg).max(-1); sat = f.max(-1) - f.min(-1)
+    if nored:
+        lum = f @ np.array([0.11, 0.59, 0.30], np.float32); lbg = rowbg @ np.array([0.11, 0.59, 0.30], np.float32)
+        redness = f[..., 2] - np.maximum(f[..., 0], f[..., 1])
+        obj = (np.abs(lum - lbg) > thr * 1.2) | ((sat > 40) & (redness < 30) & (d > thr))
+        obj &= ~((redness > 45) & (lum - lbg > -thr * 2.0) & (lum - lbg < thr * 2.5))   # (the halo: red, about as bright as the grey)
+    else:
+        obj = (d > thr) | ((sat > 40) & (np.abs(f - rowbg).sum(-1) > thr * 1.5))
+    obj = cv2.morphologyEx(obj.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    obj = cv2.morphologyEx(obj, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    return (cv2.GaussianBlur(obj.astype(np.float32), (0, 0), 1.2) > 0.5)
+
+
+def fixmask(key, im, m):
+    m = m.astype(np.uint8)
+    kind, r = MASKFIX.get(key, (None, 0))
+    if kind in ('bg', 'bg_nored'): m = bgcut(im, nored=kind == 'bg_nored').astype(np.uint8)
+    f = im.astype(np.float32); H = f.shape[0]
+    side = np.concatenate([f[:, :12], f[:, -12:]], 1)
+    rowbg = cv2.GaussianBlur(np.median(side, 1).reshape(H, 1, 3), (1, 0), 25).reshape(H, 1, 3)
+    if kind == 'bg_close':   # (the Ward-Shield: its rim's shadows and studs left out - one clean heater outline)
+        m = (np.abs(f - rowbg).max(-1) > 30).astype(np.uint8)
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    if kind == 'lum_sym':   # (the Grief Blade: its red glow is light - only what is lighter or darker than the grey is the sword; the
+        # blade's two edges then read row by row and made straight and even about its middle, as drawn)
+        w3 = np.array([0.11, 0.59, 0.30], np.float32)
+        m = (np.abs(f @ w3 - rowbg @ w3) > r).astype(np.uint8)
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))
+        n_, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+        horiz = m.shape[1] > m.shape[0]
+        mm = m.T.copy() if horiz else m.copy()   # (rows across the blade)
+        cols = np.where(mm.any(1))[0]; L_ = np.array([np.where(mm[i])[0][[0, -1]] if mm[i].any() else (0, 0) for i in range(mm.shape[0])])
+        wdt = L_[:, 1] - L_[:, 0]; ctr = (L_[:, 0] + L_[:, 1]) / 2
+        # the blade: from its point to where the guard widens it past twice the blade's own middle width
+        tipside = 0 if (wdt[cols[:40]].mean() < wdt[cols[-40:]].mean()) else 1
+        order = cols if tipside == 0 else cols[::-1]
+        bw = np.median(wdt[order[len(order) // 5: len(order) // 2]])
+        g_ = next((j for j in range(len(order) // 3, len(order)) if wdt[order[j]] > bw * 2.0), len(order) * 2 // 3)
+        blade = order[:g_ - 6]
+        from scipy.ndimage import median_filter, uniform_filter1d
+        hw = uniform_filter1d(median_filter(wdt[blade] / 2.0, 41), 15); cc = uniform_filter1d(median_filter(ctr[blade], 61), 31)
+        for i, h_, c_ in zip(blade, hw, cc):
+            mm[i] = 0; mm[i, int(max(0, c_ - h_)):int(c_ + h_) + 1] = 1
+        m = mm.T.copy() if horiz else mm
+    if kind == 'noglow':
+        hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(np.float32)
+        red = ((hsv[..., 0] < 12) | (hsv[..., 0] > 168)) & (hsv[..., 1] > 110) & (hsv[..., 2] > 70)
+        inner = cv2.erode(m, np.ones((9, 9), np.uint8))   # (the red lines inside the blade stay: only the halo off its edge goes)
+        m = (m.astype(bool) & ~(red & ~inner.astype(bool))).astype(np.uint8)
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+    if kind == 'smooth':
+        ke = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+        m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, ke), cv2.MORPH_CLOSE, ke)
+        m = (cv2.GaussianBlur(m.astype(np.float32), (0, 0), r * 0.8) > 0.5).astype(np.uint8)
+    n_, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    if n_ > 1: m = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+    ff = m.copy(); h_, w_ = m.shape; msk = np.zeros((h_ + 2, w_ + 2), np.uint8); cv2.floodFill(ff, msk, (0, 0), 1)
+    return (m | (1 - ff)).astype(bool)
+
+
 def main(keys):
     from refcut import cut2
     for key in keys:
@@ -107,6 +181,7 @@ def main(keys):
         im = cv2.imread(str(ROOT / 'references' / 'eleven' / f'{n}.png'))
         m1 = cut2(im); m2 = plain(im, 20)
         m = m1 if (m1.sum() > 0.75 * m2.sum() or key in DRAWN) else m2
+        if key in MASKFIX: m = fixmask(key, im, m)
         ys, xs = np.where(m); pad = 10
         y0, y1, x0, x1 = max(0, ys.min() - pad), min(im.shape[0], ys.max() + pad + 1), max(0, xs.min() - pad), min(im.shape[1], xs.max() + pad + 1)
         c, mc = np.rot90(im[y0:y1, x0:x1], k).copy(), np.rot90(m[y0:y1, x0:x1], k).copy()

@@ -127,6 +127,9 @@ def build(key):
     r = subprocess.run([str(TOOLS / 'fxwrite'), str(job)], capture_output=True, text=True)
     if r.returncode: print(r.stdout[-2000:], r.stderr[-2000:]); raise SystemExit('fxwrite failed: ' + key)
     subprocess.run([str(TOOLS / 'fxbreathe'), str(nif)], check=True, capture_output=True)   # (Dec 16, 02:46: its painted light breathing slowly)
+    # (Dec 16: the preview draws the model's own effect shapes too - the glow shells, the Catalyst's brews - from the finished NIF)
+    subprocess.run([str(TOOLS / 'nifobj'), str(nif), str(TMP / f'{key}_final.obj'), str(TMP / f'{key}_fx.json')], check=True)
+    for f_ in TMP.glob(f'{key}_t?.obj'): shutil.copy(TMP / f'{key}_fx.json', TMP / f'{f_.stem}_fx.json')
     print(key, label, kind, rarity, '->', nif.relative_to(ROOT))
 
 

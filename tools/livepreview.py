@@ -162,6 +162,71 @@ def ext_overlay(key, box, size, k, pid):
     return spiral
 
 
+def fx_overlay(key, box, size, k, pid):
+    """(Dec 16: "The catalyst wand also didn't have any visual effects in that video") the model's own effect shapes as the game draws them
+    (tools/modelconv/nifobj's JSON): each triangle filled with points carrying its UV, alpha and colour, its texture scrolled by its own
+    controllers, its light by its pulse; additive, the parts behind the model hidden. The outside effects (_ext/_et/_rar/_cast) are drawn
+    from their own JSON by ext_overlay, so they are left out here; a tier key (<key>_t<n>) shows only its tier's _et shapes"""
+    import json, re, cv2 as _cv
+    f_ = TMP / f'{key}_fx.json'
+    if not f_.exists(): return None
+    shapes = json.loads(f_.read_text())
+    m_ = re.match(r'.*_t(\d)$', key); tier = int(m_.group(1)) if m_ else 3
+    ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
+    def texfile(p):
+        p = p.replace('\\', '/').lower()
+        for c in (ROOT / 'build/vanilla/textures' / p, ROOT / 'assets/fx/Textures' / p):
+            if c.exists(): return c
+        for c in (ROOT / 'assets/fx/Textures').rglob(pathlib.Path(p).name):
+            return c
+        return None
+    cache = {}
+    def tex(p):
+        if p not in cache:
+            fp = texfile(p) if p else None
+            cache[p] = (np.asarray(Image.open(fp).convert('RGBA'), np.float32) / 255) if fp else None
+        return cache[p]
+    rng = np.random.default_rng(7); prep = []
+    for sh in shapes:
+        nm = sh['name']
+        if sh['hidden'] or any(w in nm for w in ('_ext', '_rar', 'cast', 'PSYS')): continue
+        mt = re.search(r'_et(\d)', nm)
+        if mt and int(mt.group(1)) != tier: continue
+        P = np.array(sh['P'], np.float32); UV = np.array(sh['UV'], np.float32); A = np.array(sh['A'], np.float32); F = np.array(sh['F'], int)
+        a_, b_, c_ = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]
+        area = np.linalg.norm(np.cross(b_ - a_, c_ - a_), axis=1) * 0.5 * k * k
+        n_ = np.minimum((area * 3).astype(int) + 1, 400)
+        ti = np.repeat(np.arange(len(F)), n_)
+        r1 = np.sqrt(rng.random(len(ti))); r2 = rng.random(len(ti))
+        w0, w1, w2 = 1 - r1, r1 * (1 - r2), r1 * r2
+        def bary(X): return X[F[ti, 0]] * w0[:, None] + X[F[ti, 1]] * w1[:, None] + X[F[ti, 2]] * w2[:, None]
+        Pd = bary(P); Ud = bary(UV); Ad = bary(A[:, None])[:, 0]
+        Cd = bary(np.array(sh['C'], np.float32)) if sh.get('vc') and 'C' in sh else np.ones((len(Pd), 3), np.float32)
+        px = ((Pd[:, 0] - box[0]) * k + ox_).astype(int); py = (size - ((Pd[:, 1] - box[1]) * k + oy_)).astype(int)
+        ok = (px >= 1) & (px < size - 1) & (py >= 1) & (py < size - 1) & (Ad > 0.01)
+        cz = float(np.median(Pd[:, 2]))
+        beh = np.zeros(len(Pd), bool); beh[ok] = (Pd[ok, 2] < cz - 0.3) & (pid[py[ok], px[ok]] >= 0)
+        ok &= ~beh
+        T = tex(sh['tex'])
+        if T is None or not ok.any(): continue
+        prep.append((sh, px[ok], py[ok], Ud[ok], Ad[ok], T, tex(sh['pal']) if sh['pal'] else None, Cd[ok]))
+    if not prep: return None
+    def draw(t):
+        acc = np.zeros((size, size, 3), np.float32)
+        for sh, px, py, Ud, Ad, T, pal, Cd in prep:
+            uv = Ud + np.array([sh['us'], sh['vs']], np.float32) * t
+            c = look(T, uv % 1.0, wrap=True)
+            if pal is not None: rgb = look(pal, np.stack([np.clip(c[:, 0], 0, 0.99), np.full(len(c), 0.5)], -1))[:, :3]; al = c[:, 3] * c[:, 0]
+            else: rgb = c[:, :3]; al = c[:, 3]
+            pp, lo, hi = sh['pulse']
+            lv = (lo + (hi - lo) * 0.5 * (1 - math.cos(2 * math.pi * t / pp))) if pp > 0 else sh['scale']
+            col = np.array(sh['col'][:3], np.float32)
+            v = rgb * col * Cd * (al * Ad * lv)[:, None] * 0.35
+            for ch in range(3): np.add.at(acc[..., ch], (py, px), v[:, ch])
+        return _cv.GaussianBlur(acc, (0, 0), 0.7)
+    return draw
+
+
 def main(key, out, secs=6.0, size=640, fps=30):
     import cv2
     name, glow, emit, ref = KEYS[key]
@@ -318,18 +383,20 @@ def main_nif(key, out, label='', secs=6.0, size=720, fps=30):
         m = pid == pi
         if not m.any(): continue
         rel = nm_.replace('\\', '/').lower()
-        for suf in ('_live.dds', '_g.dds'):
+        for suf in ('_g.dds',):   # (the glow shells themselves are drawn by fx_overlay)
             cand = [q for q in (ROOT / 'assets/fx/Textures').rglob('*' + pathlib.Path(rel).name.replace('_d.dds', suf))] if rel.endswith('_d.dds') else []
             if cand:
                 gt = np.asarray(Image.open(cand[0]).convert('RGB'), np.float32) / 255
                 glow[m] = look(gt, UV[m] % 1.0) * (1.2 if suf == '_live.dds' else 2.0); gk += 1; break
     spiral = ext_overlay(key, box, size, k, pid)
+    fxo = fx_overlay(key, box, size, k, pid)
     ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{size}x{size}', '-r', str(fps), '-i', '-',
                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out) + '.tmp.mp4'], stdin=subprocess.PIPE)
     for i in range(int(secs * fps)):
         t = i / fps
         fr = base.copy()
         if gk: fr += glow * (0.1 + 0.9 * 0.5 * (1 - math.cos(2 * math.pi * t / 5.0)))
+        if fxo is not None: fr += fxo(t)
         if spiral is not None: fr += spiral(t)
         ff.stdin.write((np.clip(fr, 0, 1) ** (1 / 1.15) * 255).astype(np.uint8).tobytes())
     ff.stdin.close(); ff.wait()
