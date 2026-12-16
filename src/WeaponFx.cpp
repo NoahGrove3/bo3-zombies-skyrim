@@ -336,7 +336,7 @@ namespace coa::WeaponFx
 			{ "curseofalduin\\wonder\\bane.nif", 3, {
 				{ 0, 0, 16.0f, 42.0f, 0.35f, 0.6f, 1.4f, 1.71f, 0.4f, 25.0f, 60.0f, 14.0f, 45.0f, 1.4f, 70.0f, 1.0f, 2.6f, { 1.0f, 0.9f, 0.55f }, { 0.6f, 0.08f, 0.02f } },
 				{ 1, 0, 12.0f, 38.0f, 0.7f, 0.22f, 0.45f, 2.6f, 0.55f, 45.0f, 75.0f, 8.0f, 30.0f, 3.0f, 25.0f, 0.85f, 1.3f, { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f } },
-				{ 2, 0, 2.5f, 7.0f, 0.5f, 1.2f, 2.0f, 3.0f, 2.2f, 18.0f, 30.0f, 6.0f, 10.0f, 1.0f, 12.0f, 0.14f, 1.0f, { 0.5f, 0.47f, 0.45f }, { 0.5f, 0.47f, 0.45f } } } },
+				{ 2, 0, 2.5f, 7.0f, 0.5f, 1.2f, 2.0f, 3.0f, 2.2f, 18.0f, 30.0f, 6.0f, 10.0f, 1.0f, 12.0f, 0.14f, 1.0f, { 1.0f, 0.42f, 0.1f }, { 0.55f, 0.12f, 0.03f } } } },   // (Dec 15, 20:57: the wisps the colour of its cracks' fire)
 			// the Herbalist's Sickle (acid; his picture = Base): Tier I acid motes drifting off the green edge, Tier II + acid vapour,
 			// Legendary + bright acid sparks spitting off it
 			{ "curseofalduin\\classweap\\sickle.nif", 3, {
@@ -613,6 +613,26 @@ namespace coa::WeaponFx
 					const bool fightOnly = n[8] == 'f';
 					const bool show = tier >= need && (!fightOnly || fight);
 					PsysFadeTo(ch.get(), show, a_dt);
+				}
+				// (Noah, Dec 15, 20:57: "they should rise faster when swinging then slow down to its idle speed when not swinging") the effects
+				// round a weapon (tools/outlineweapon.py exterior: shapes <model>_ext<n>, <model>_cast<n>) run their scroll faster through a
+				// swing and ease back after; the cast ones (a wand's stars round its crystal) show only while it casts, eased in and out
+				const auto as = p->AsActorState()->GetAttackState();
+				const bool swing = as == RE::ATTACK_STATE_ENUM::kSwing || as == RE::ATTACK_STATE_ENUM::kHit || as == RE::ATTACK_STATE_ENUM::kFollowThrough || as == RE::ATTACK_STATE_ENUM::kDraw;
+				static float speed[2]{ 1.0f, 1.0f };
+				speed[hand] += ((swing ? 2.6f : 1.0f) - speed[hand]) * std::clamp(a_dt * (swing ? 8.0f : 2.0f), 0.0f, 1.0f);
+				const bool casting = Classes::WandCasting();
+				for (auto& ch : host->GetChildren()) {
+					if (!ch) continue;
+					const std::string_view n = ch->name.c_str();
+					const bool cast = n.find("_cast") != std::string_view::npos;
+					if (n.find("_ext") == std::string_view::npos && !cast) continue;
+					if (cast) PsysFadeTo(ch.get(), casting, a_dt);
+					for (auto* c = ch->GetControllers(); c; c = c->next.get()) c->frequency = speed[hand];
+					if (auto* geo = ch->AsGeometry()) {
+						if (auto* sp = geo->GetGeometryRuntimeData().shaderProperty.get())
+							for (auto* c = sp->GetControllers(); c; c = c->next.get()) c->frequency = speed[hand];
+					}
 				}
 			}
 		}

@@ -186,7 +186,7 @@ namespace Props
 				const bool cast = nm[3] == 'c';
 				// (Noah, Dec 15, 20:12: fade in and out smooth) the casting sparks ease in over 0.3 s and out over 0.5 s
 				static float castFade[2]{};
-				if (cast) castFade[b] = std::clamp(castFade[b] + (s.phase >= 1 ? g_glDelta / 0.3f : -g_glDelta / 0.5f), 0.0f, 1.0f);
+				if (cast) castFade[b] = std::clamp(castFade[b] + (s.phase >= 1 ? g_glDelta / 0.6f : -g_glDelta / 0.9f), 0.0f, 1.0f);   // (Dec 15, 20:57: "so its not so sudden")
 				const float cf = castFade[b] * castFade[b] * (3.0f - 2.0f * castFade[b]);
 				sg->SetAppCulled(cast && cf <= 0.0f);
 				if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(sg->GetGeometryRuntimeData().shaderProperty.get())) {

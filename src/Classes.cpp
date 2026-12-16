@@ -2898,6 +2898,7 @@ namespace coa::Classes
 		}
 	}
 	void WandButton(bool a_down) { g_wandButton = a_down; }
+	bool WandCasting() { return g_wandButton; }
 	// (Noah, Dec 12, 22:09: "For all wands can you make sure the projectil or beam casted from them doesn't shoot until right at the end of
 	// the wand casting animation?") the aimed cast sends "MRh_SpellFire_Event" (the left hand's MLh_) as its arm comes out to the end of
 	// the move - 0.31 s after BeginCastRight, filmed - and only then does a wand loose its first shot; if the event never comes (no cast

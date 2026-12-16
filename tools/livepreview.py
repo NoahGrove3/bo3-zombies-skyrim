@@ -84,10 +84,30 @@ def look(img, uv, wrap=False):
     return img[np.clip((v * h).astype(int), 0, h - 1), np.clip((u * w).astype(int), 0, w - 1)]
 
 
+def load_obj(path):
+    """the game's own model as exported (tools/priestweapons.py finish: its .obj, Y up): the body (m0/m2/m3/m5), the turned grip (m4) and
+    the glass (m6) as three parts, in the preview's frame (x, up, toward you)"""
+    groups, cur = {}, None; Vs, Ns, Ts = [], [], []
+    for ln in open(path):
+        if ln.startswith('v '): Vs.append([float(q) for q in ln.split()[1:4]])
+        elif ln.startswith('vn '): Ns.append([float(q) for q in ln.split()[1:4]])
+        elif ln.startswith('vt '): Ts.append([float(q) for q in ln.split()[1:3]])
+        elif ln.startswith('usemtl '): cur = ln.split()[1]
+        elif ln.startswith('f '):
+            groups.setdefault(cur, []).append([int(q.split('/')[0]) - 1 for q in ln.split()[1:4]])
+    V = np.array(Vs, np.float32); N = np.array(Ns, np.float32); T = np.array(Ts, np.float32)
+    V[:, 2] *= -1; N[:, 2] *= -1; T[:, 1] = 1 - T[:, 1]
+    parts = []
+    for mats in (('m0', 'm2', 'm3', 'm5'), ('m4',), ('m6',)):
+        F = np.array(sum((groups.get(m, []) for m in mats), []), np.int64).reshape(-1, 3)
+        parts.append(dict(V=V, N=N, UV=T, F=F))
+    return parts
+
+
 def main(key, out, secs=6.0, size=640, fps=30):
     import cv2
     name, glow, emit, ref = KEYS[key]
-    parts = tt.load(TMP / f'{key}_outline.npz')
+    parts = load_obj(WORK / f'{name}.obj')
     A = np.concatenate([p['V'][np.unique(p['F'])] for p in parts]); r = np.linalg.norm(A[:, [0, 2]], axis=1).max()
     box = (-r, A[:, 1].min(), r, A[:, 1].max())
     if key.endswith('wand'):   # (a wand's magic is at its head: the clip close on its top third)
@@ -99,11 +119,11 @@ def main(key, out, secs=6.0, size=640, fps=30):
     base = np.tile(bg, (size, size, 1))
     layers = []   # (mask, per-frame function giving added light)
     seed = sum(map(ord, key)); period = 1.8 + (seed % 9) * 0.15
-    for pi, tag in ((0, ''), (1, '_grip')):
+    for pi, tag in ((0, ''), (1, '_grip'), (2, '_glass')):
         m = pid == pi
         if not m.any(): continue
         uvm = UV[m]
-        if glow == 'catalyst' and pi == 1:
+        if pi == 2:
             G = np.asarray(Image.open(WORK / f'{name}_glass_d.dds.png').convert('RGBA'), np.float32) / 255
             c4 = look(G, uvm); a = c4[:, 3:4]
             base[m] = c4[:, :3] * sh[m, None] * 1.45 * a + bg * (1 - a) + c4[:, :3] * (1 - a) * 0.15
@@ -162,7 +182,11 @@ def main(key, out, secs=6.0, size=640, fps=30):
         texs = {'tongues': np.asarray(Image.open(WORK / 'ext_tongues.dds.png').convert('RGBA'), np.float32) / 255,
                 'wisps': np.asarray(Image.open(WORK / 'ext_wisps.dds.png').convert('RGBA'), np.float32) / 255,
                 'rings': np.asarray(Image.open(WORK / 'ext_rings.dds.png').convert('RGBA'), np.float32) / 255,
-                'sparks': np.asarray(Image.open(WORK / 'ext_sparks.dds.png').convert('RGBA'), np.float32) / 255}
+                'sparks': np.asarray(Image.open(WORK / 'ext_sparks.dds.png').convert('RGBA'), np.float32) / 255,
+                'strand': np.asarray(Image.open(WORK / 'ext_strand.dds.png').convert('RGBA'), np.float32) / 255,
+                'dust': np.asarray(Image.open(WORK / 'ext_dust.dds.png').convert('RGBA'), np.float32) / 255,
+                'stars': np.asarray(Image.open(WORK / 'ext_stars.dds.png').convert('RGBA'), np.float32) / 255,
+                'smoke': np.asarray(Image.open(WORK / 'ext_smoke.dds.png').convert('RGBA'), np.float32) / 255}
         grd = vtex('gradients/gradfirestream02')
         ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
         prep = []
@@ -188,7 +212,11 @@ def main(key, out, secs=6.0, size=640, fps=30):
                 T = look(texs[st['tex']], uv, wrap=True)
                 if st['palette']: c = look(grd, np.stack([np.clip(T[:, 0], 0, 0.99), np.full(len(T), 0.5)], -1))[:, :3]
                 else: c = T[:, :3] * np.array(st['colour'], np.float32)
-                c = c * (T[:, 3] * Ad * st['scale'])[:, None]
+                cf = 1.0
+                if st.get('cast'):   # (shown while it casts: the clip casts from 1.5 s to 4 s, eased in 0.6 s and out 0.9 s)
+                    cf = float(np.clip((t - 1.5) / 0.6, 0, 1) * np.clip((4.9 - t) / 0.9, 0, 1)); cf = cf * cf * (3 - 2 * cf)
+                    if cf <= 0: continue
+                c = c * (T[:, 3] * Ad * st['scale'] * cf)[:, None]
                 for ch in range(3): np.add.at(acc[..., ch], (py, px), c[:, ch])
             acc = _cv.GaussianBlur(acc, (0, 0), 0.6)
             return acc / dens[..., None] * np.clip(dens[..., None] * 3, 0, 1)

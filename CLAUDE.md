@@ -771,6 +771,23 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   template with its memory offloading). Inputs ready in D:\un_tmp\hy3d\in (each model's clean front view on white; the sickle its
   picture cut out); he saves each result as D:\un_tmp\hy3d\out\<name>.glb, I fit it to the game (scale, grip, triangles, his
   picture's texture projected front and back, the emitters and particle systems) and show previews beside his picture first.
+- **Magic in the pictures is effect, not paint (Dec 15, 19:06-20:57):** "Some of the reference images contain magical looks or effects
+  those should be the visual effects for the weapon instead of painted on the models like the Catylist wand liquid should be animated
+  inside of the glass orb not painted on the model". His pick then: **Keep current models** (Hunyuan stopped). Built (tools/outlineweapon.py
+  live_layers, exterior, gem3d, catalyst_ball; previews tools/livepreview.py): the glowing cracks, runes and eyes left dark in the paint and
+  lit by breathing and flowing layers on the model; the Catalyst's ball real glass with **all six brews swirling at once** ("the beam shoots
+  all of them at once"); "I also want effects outside of the model effect like around the outside of the weapon" - **each its own** ("dont
+  give all of them the same effect"): the Bane two spiral flame streaks, rising "slower and smoother disconnected", "faster when swinging
+  then slow down" (src/WeaponFx.cpp: every _ext shape's scroll 2.6x through a swing); "the effects neeed to fade in and out smooth" (every
+  particle system and cast effect eased, never cut); "no blurry effects they need to be clear 4k textures particles and lighting" (our own
+  crisp tiles up to 1024x4096). His numbered notes (20:57): 1 Catalyst cast sparks fade slower; 2 Wandering Star wand and star shape like
+  the picture (the star a cut 3D gem); 3 Carian crystal a cut gem, "tiny carian magic stars floating around the animated crystal as the
+  casting animation"; 4 Bane wisps the cracks' fire colour, spirals without bumps; 5 Whisper Edge "identical to the reference" (outline cut
+  from the backdrop, tools/bgmask.py) and "a more subtle weapon effect"; 6 Fallen Star "tiny pink particles that rotate the blade slowly";
+  7 Fetish thicker, "skull eyes pulse dark purple ... feathers and tip pulse purple"; 8 javelin "spectral spiral star looking strains ...
+  moving towards the blade tip"; 9 scythe "dark purple smoke trails like in the reference image ... animated"; 10 greatblade "dark purple
+  smoke and glowing runes and skull eyes". "all of the visuals should be visible from every angle and look real not just painted on
+  because I want all players to see the same stuff when multiplayer is in" - every effect lives in the weapon's own model.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
