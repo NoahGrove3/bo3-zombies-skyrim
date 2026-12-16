@@ -1,0 +1,126 @@
+"""(Noah, Dec 15, 23:03: "now let's do the rest of the weapons then install them all. And make sure they're labeled with their tiers and
+the different rarity tablet weapon looks"; his picks "All 24", "Rarity aura + own effect", the sickle's "Grows each tier", "One numbered
+reel") the effect round each of the weapons not cut by tools/outlineweapon.py's newer path - the Tablet's, the Dragon Priests', the Dragon
+Slayer and the sickle - each its own (tools/outlineweapon.py exterior), laid into its finished model with fxwrite's base mode; the Tablet's
+also a rarity aura (Rare blue, Epic violet, Legendary gold - fainter for the commoner). The striking part is read off the model's own
+emitter points (EME_), so the effect is round the head or blade, never the handle.
+
+    python3 tools/weaponlive.py [key ...]        (default: all) - writes the models, and /tmp/<key>_*exterior.json + /tmp/<key>.obj for
+                                                  tools/livepreview.py nif mode
+A model is kept as it was before its first effect (build/weaponlive/src), so a rerun starts clean."""
+import json, pathlib, shutil, subprocess, sys, tempfile
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+MESH = ROOT / 'assets/fx/Meshes/CurseOfAlduin'
+KEEP = ROOT / 'build/weaponlive/src'
+TMP = pathlib.Path(tempfile.gettempdir())
+TOOLS = pathlib.Path('/home/claude/tools')
+RARITY = {'rare': ((0.35, 0.6, 1.0), 0.9), 'epic': ((0.68, 0.32, 1.0), 1.3), 'legendary': ((1.0, 0.78, 0.3), 1.8)}
+
+# key: (model, label, kind, colour, extra options, rarity or None)
+W = {
+    # the Herbalist's Sickle (acid; his pick "Grows each tier"): acid drops gathering and falling off the blade - none at Base, a few at
+    # Tier I, more at Tier II, the full fall at Legendary (each tier its own set, src/WeaponFx.cpp _et<n>)
+    'sickle': ('classweap/sickle.nif', "Herbalist's Sickle", 'drip', (0.45, 1.0, 0.25), dict(tex='dust', tiers=(0.45, 0.75, 1.1)), None),
+    # the Dragon Slayer (holy gold): fine gold motes rising off the blade
+    'dragonslayer': ('slayer/dragonslayer.nif', 'Dragon Slayer', 'rise', (1.0, 0.82, 0.35), dict(tex='sparks'), None),
+    'pistonlance': ('tablet/pistonlance.nif', 'Dwemer Piston Lance', 'rise', (0.92, 0.94, 0.98), dict(tex='smoke', gain=0.8), 'epic'),
+    'gravebell': ('tablet/gravebell.nif', 'Gravebell Mace', 'ripple', (1.0, 0.8, 0.45), {}, 'rare'),
+    'riverstone': ('tablet/riverstone.nif', 'Riverstone Halberd', 'spiral_mist', (0.45, 0.75, 1.0), dict(tex='wisps'), 'rare'),
+    'lanternwick': ('tablet/lanternwick.nif', 'Rimewick Quarterstaff', 'dust', (0.7, 0.9, 1.0), {}, 'epic'),
+    'eclipse': ('tablet/eclipse.nif', 'Eclipse Edge', 'twin', (0.55, 0.8, 1.0), dict(colour2=(1.0, 0.8, 0.35)), 'epic'),
+    'bonereaper': ('reapers/Skeleton.nif', 'Bonereaper', 'rise', (0.82, 0.86, 0.8), dict(tex='smoke'), 'rare'),
+    'wyrmtooth': ('reapers/dragonTeeth.nif', 'Wyrmtooth Scythe', 'drip', (0.75, 0.06, 0.05), dict(tex='dust'), 'rare'),
+    'fushammer': ('tablet/fushammer.nif', 'Voice of the Mountain', 'vortex', (0.85, 0.9, 0.95), {}, 'legendary'),
+    'soulrender': ('tablet/soulrender.nif', 'Soulrender', 'orbit', (0.45, 0.7, 1.0), {}, 'legendary'),
+    'bound': ('tablet/bound.nif', 'Mace of the Bound', 'edge', (0.6, 0.2, 0.95), dict(tex='smoke'), 'epic'),
+    'giantclub': ('tablet/giantclub.nif', "Giant's Toe Club", 'drip', (0.62, 0.5, 0.36), dict(tex='dust', gain=0.8), 'rare'),
+    'whisperedge': ('tablet/whisperedge.nif', 'Whisper Edge', None, None, {}, 'epic'),
+    'fallenstar': ('tablet/fallenstar.nif', "Azura's Fallen Star", None, None, {}, 'legendary'),
+    'fetish': ('tablet/fetish.nif', "Hagraven's Fetish", None, None, {}, 'epic'),
+    'keyhammer': ('priests/vahlok_keyhammer.nif', "Jailor's Keyhammer", 'rings', (0.62, 0.72, 0.9), {}, None),
+    'mistblade': ('priests/nahkriin_mistblade.nif', 'Mistblade', 'edge', (0.92, 0.95, 1.0), dict(tex='wisps'), None),
+    'windcutter': ('priests/volsung_windcutter.nif', 'Windcutter', 'spiral_mist', (0.6, 0.95, 1.0), {}, None),
+    'glacier': ('priests/zahkriisos_greatsword.nif', 'Glacier Greatsword', 'drip', (0.6, 0.85, 1.0), dict(tex='wisps'), None),
+    'stormblade': ('priests/otar_stormblade.nif', 'Storm Blade', 'edge', (0.6, 0.8, 1.0), dict(tex='bolt', speed=2.5, gain=1.3), None),
+    'sacrifice': ('priests/rahgot_dagger.nif', 'Sacrifice Knife', 'rise', (0.45, 0.95, 0.3), dict(tex='wisps'), None),
+    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'corona', (0.85, 0.88, 1.0), dict(tex='wisps'), None),
+    'sealbreaker': ('priests/hevnoraak_sealbreaker.nif', 'Sealbreaker', 'orbit', (0.45, 1.0, 0.45), {}, None),
+    'nightcaller': ('reapers/daedric.nif', "Nightcaller's Scythe", 'dust', (0.5, 0.42, 1.0), {}, None),
+    'arcanemaul': ('priests/morokei_maul.nif', 'Arcane Maul', 'starorbit', (0.45, 0.65, 1.0), {}, None),
+}
+
+
+def read_obj(path):
+    V, nodes = [], []
+    for ln in open(path):
+        if ln.startswith('v '): V.append([float(q) for q in ln.split()[1:4]])
+        elif ln.startswith('# node EME_'): nodes.append([float(q) for q in ln.split()[3:6]])
+    return np.array(V), np.array(nodes)
+
+
+def striking(V, E):
+    """the model's vertices about its edge emitters (its head or blade), in the kit frame (across, through, up)"""
+    if len(E) < 3:
+        y0 = V[:, 1].min() + 0.6 * np.ptp(V[:, 1]); S = V[V[:, 1] >= y0]
+    else:
+        lo, hi = E.min(0) - 1.5, E.max(0) + 1.5
+        S = V[np.all((V >= lo) & (V <= hi), axis=1)]
+    return np.stack([S[:, 0], S[:, 2], S[:, 1]], 1)
+
+
+def to_nif(lines):
+    """kit frame (x, through, up) back to the NIF's own (x, up, through)"""
+    out = []
+    for l in lines:
+        p = l.split(' ')
+        if p[0] in ('v', 'n') and len(p) >= 4:
+            p[1], p[2], p[3] = p[1], p[3], p[2]
+        out.append(' '.join(p))
+    return out
+
+
+def build(key):
+    import outlineweapon as ow, gauntlet as g
+    model, label, kind, colour, opt, rarity = W[key]
+    nif = MESH / model
+    keep = KEEP / model
+    keep.parent.mkdir(parents=True, exist_ok=True)
+    if not keep.exists(): shutil.copy(nif, keep)
+    folder = pathlib.Path(model).parent.as_posix()
+    g.WORK = ROOT / 'build' / 'priests'
+    g.TEXDIR = ROOT / 'assets/fx/Textures/CurseOfAlduin' / folder; g.TEXREL = f'CurseOfAlduin\\{folder}\\'
+    subprocess.run([str(TOOLS / 'nifobj'), str(keep), str(TMP / f'{key}.obj')], check=True)
+    V, E = read_obj(TMP / f'{key}.obj')
+    K = striking(V, E)
+    name = pathlib.Path(model).stem
+    L = []
+    for f_ in TMP.glob(f'{key}_*exterior.json'): f_.unlink()
+    if kind and opt.get('tiers'):
+        o = dict(opt); tiers = o.pop('tiers')
+        for f_ in TMP.glob(f'{key}_t*'): f_.unlink()
+        for n_, gn_ in enumerate(tiers, 1):
+            L += ow.exterior(f'{key}_t{n_}', name, K, kind, colour, gain=gn_, tag=f'et{n_}', **o)
+            shutil.copy(TMP / f'{key}.obj', TMP / f'{key}_t{n_}.obj')
+            src_ = TMP / f'{key}_t{n_}_et{n_}_exterior.json'
+            if src_.exists(): src_.rename(TMP / f'{key}_t{n_}_exterior.json')
+    elif kind:
+        o = dict(opt)
+        L += ow.exterior(key, name, K, kind, colour, gain=o.pop('gain', 1.0), **o)
+    if rarity:
+        c_, gn = RARITY[rarity]
+        L += ow.exterior(key, name, K, 'aura', c_, gain=gn, tag='rar')
+    job = TMP / f'{key}_live.job'
+    job.write_text(f'base {keep}\nout {nif}\n' + '\n'.join(g.fx_fix(to_nif(L))) + '\n')
+    r = subprocess.run([str(TOOLS / 'fxwrite'), str(job)], capture_output=True, text=True)
+    if r.returncode: print(r.stdout[-2000:], r.stderr[-2000:]); raise SystemExit('fxwrite failed: ' + key)
+    print(key, label, kind, rarity, '->', nif.relative_to(ROOT))
+
+
+if __name__ == '__main__':
+    import priestweapons as pw
+    import outlineweapon as ow
+    ow.pw = pw
+    for k in (sys.argv[1:] or W): build(k)

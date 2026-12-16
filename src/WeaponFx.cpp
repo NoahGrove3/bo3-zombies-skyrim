@@ -626,8 +626,13 @@ namespace coa::WeaponFx
 					if (!ch) continue;
 					const std::string_view n = ch->name.c_str();
 					const bool cast = n.find("_cast") != std::string_view::npos;
-					if (n.find("_ext") == std::string_view::npos && !cast) continue;
+					// (Dec 15, 23:03, his pick for the sickle "Grows each tier") <model>_et<n>: that tier's own effect round the blade, shown at
+					// that tier only (a fainter one at Tier I, more at Tier II, the full one at Legendary - never stacked), eased in and out
+					const auto et = n.find("_et");
+					const bool tiered = et != std::string_view::npos && et + 3 < n.size() && n[et + 3] >= '1' && n[et + 3] <= '3';
+					if (n.find("_ext") == std::string_view::npos && !cast && !tiered && n.find("_rar") == std::string_view::npos) continue;
 					if (cast) PsysFadeTo(ch.get(), casting, a_dt);
+					if (tiered) PsysFadeTo(ch.get(), tier == n[et + 3] - '0', a_dt);
 					for (auto* c = ch->GetControllers(); c; c = c->next.get()) c->frequency = speed[hand];
 					if (auto* geo = ch->AsGeometry()) {
 						if (auto* sp = geo->GetGeometryRuntimeData().shaderProperty.get())

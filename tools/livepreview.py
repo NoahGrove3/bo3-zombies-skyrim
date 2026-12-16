@@ -104,6 +104,62 @@ def load_obj(path):
     return parts
 
 
+def ext_overlay(key, box, size, k, pid):
+    """the effects round the weapon (tools/outlineweapon.py exterior, and the rarity aura): a per-frame light layer, the parts behind the
+    model hidden by it"""
+    import json, cv2 as _cv
+    strips = []
+    for f_ in sorted(TMP.glob(f'{key}_*exterior.json')):
+        if f_.name.startswith(f'{key}_') and f_.name.endswith('exterior.json') and (f_.name == f'{key}_exterior.json' or f_.name.count('_') == key.count('_') + 2):
+            strips += json.loads(f_.read_text())
+    if not strips: return None
+    if True:
+        texs = {'tongues': np.asarray(Image.open(WORK / 'ext_tongues.dds.png').convert('RGBA'), np.float32) / 255,
+                'wisps': np.asarray(Image.open(WORK / 'ext_wisps.dds.png').convert('RGBA'), np.float32) / 255,
+                'rings': np.asarray(Image.open(WORK / 'ext_rings.dds.png').convert('RGBA'), np.float32) / 255,
+                'sparks': np.asarray(Image.open(WORK / 'ext_sparks.dds.png').convert('RGBA'), np.float32) / 255,
+                'strand': np.asarray(Image.open(WORK / 'ext_strand.dds.png').convert('RGBA'), np.float32) / 255,
+                'dust': np.asarray(Image.open(WORK / 'ext_dust.dds.png').convert('RGBA'), np.float32) / 255,
+                'stars': np.asarray(Image.open(WORK / 'ext_stars.dds.png').convert('RGBA'), np.float32) / 255,
+                'smoke': np.asarray(Image.open(WORK / 'ext_smoke.dds.png').convert('RGBA'), np.float32) / 255,
+                'smokegap': np.asarray(Image.open(WORK / 'ext_smokegap.dds.png').convert('RGBA'), np.float32) / 255,
+                'bolt': np.asarray(Image.open(WORK / 'ext_bolt.dds.png').convert('RGBA'), np.float32) / 255}
+        grd = vtex('gradients/gradfirestream02')
+        ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
+        prep = []
+        for st in strips:
+            P, UVs, As = np.array(st['P'], np.float32), np.array(st['UV'], np.float32), np.array(st['A'], np.float32)
+            nv, nu = As.shape; fy, fx = max(8, 1600 // nv), max(10, 240 // nu)
+            up = lambda a: _cv.resize(a, (nu * fx, nv * fy), interpolation=_cv.INTER_LINEAR)
+            Pd = np.stack([up(P[..., c]) for c in range(3)], -1).reshape(-1, 3)
+            Ud = np.stack([up(UVs[..., c]) for c in range(2)], -1).reshape(-1, 2); Ad = up(As).ravel()
+            px = ((Pd[:, 0] - box[0]) * k + ox_).astype(int); py = (size - ((Pd[:, 2] - box[1]) * k + oy_)).astype(int)
+            ok = (px >= 1) & (px < size - 1) & (py >= 1) & (py < size - 1) & (Ad > 0.01)
+            cyv = float(np.median(Pd[:, 1]))
+            beh = np.zeros(len(Pd), bool); beh[ok] = (Pd[ok, 1] < cyv - 1e-3) & (pid[py[ok], px[ok]] >= 0)
+            ok &= ~beh
+            prep.append((st, px[ok], py[ok], Ud[ok], Ad[ok]))
+        dens = np.zeros((size, size), np.float32)
+        for _, px, py, _, _ in prep: np.add.at(dens, (py, px), 1.0)
+        dens = _cv.GaussianBlur(dens, (0, 0), 0.6) + 1e-3
+        def spiral(t, prep=prep, dens=dens):
+            acc = np.zeros((size, size, 3), np.float32)
+            for st, px, py, Ud, Ad in prep:
+                uv = Ud.copy(); uv[:, 0 if st['axis'] == 'u' else 1] += t / st['period']
+                T = look(texs[st['tex']], uv, wrap=True)
+                if st['palette']: c = look(grd, np.stack([np.clip(T[:, 0], 0, 0.99), np.full(len(T), 0.5)], -1))[:, :3]
+                else: c = T[:, :3] * np.array(st['colour'], np.float32)
+                cf = 1.0
+                if st.get('cast'):   # (shown while it casts: the clip casts from 1.5 s to 4 s, eased in 0.6 s and out 0.9 s)
+                    cf = float(np.clip((t - 1.5) / 0.6, 0, 1) * np.clip((4.9 - t) / 0.9, 0, 1)); cf = cf * cf * (3 - 2 * cf)
+                    if cf <= 0: continue
+                c = c * (T[:, 3] * Ad * st['scale'] * cf)[:, None]
+                for ch in range(3): np.add.at(acc[..., ch], (py, px), c[:, ch])
+            acc = _cv.GaussianBlur(acc, (0, 0), 0.6)
+            return acc / dens[..., None] * np.clip(dens[..., None] * 3, 0, 1)
+    return spiral
+
+
 def main(key, out, secs=6.0, size=640, fps=30):
     import cv2
     name, glow, emit, ref = KEYS[key]
@@ -183,52 +239,7 @@ def main(key, out, secs=6.0, size=640, fps=30):
                 fl = T[:, :3] * T[:, 3:4] * np.array(emit) * 2.6
             return lv * pul * 1.2 + fl * alpha
         layers.append((m, light))
-    spiral = None
-    if (TMP / f'{key}_exterior.json').is_file():   # (the effect round the weapon: tools/outlineweapon.py exterior)
-        import json, cv2 as _cv
-        strips = json.loads((TMP / f'{key}_exterior.json').read_text())
-        texs = {'tongues': np.asarray(Image.open(WORK / 'ext_tongues.dds.png').convert('RGBA'), np.float32) / 255,
-                'wisps': np.asarray(Image.open(WORK / 'ext_wisps.dds.png').convert('RGBA'), np.float32) / 255,
-                'rings': np.asarray(Image.open(WORK / 'ext_rings.dds.png').convert('RGBA'), np.float32) / 255,
-                'sparks': np.asarray(Image.open(WORK / 'ext_sparks.dds.png').convert('RGBA'), np.float32) / 255,
-                'strand': np.asarray(Image.open(WORK / 'ext_strand.dds.png').convert('RGBA'), np.float32) / 255,
-                'dust': np.asarray(Image.open(WORK / 'ext_dust.dds.png').convert('RGBA'), np.float32) / 255,
-                'stars': np.asarray(Image.open(WORK / 'ext_stars.dds.png').convert('RGBA'), np.float32) / 255,
-                'smoke': np.asarray(Image.open(WORK / 'ext_smoke.dds.png').convert('RGBA'), np.float32) / 255,
-                'smokegap': np.asarray(Image.open(WORK / 'ext_smokegap.dds.png').convert('RGBA'), np.float32) / 255}
-        grd = vtex('gradients/gradfirestream02')
-        ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
-        prep = []
-        for st in strips:
-            P, UVs, As = np.array(st['P'], np.float32), np.array(st['UV'], np.float32), np.array(st['A'], np.float32)
-            nv, nu = As.shape; fy, fx = max(8, 1600 // nv), max(10, 240 // nu)
-            up = lambda a: _cv.resize(a, (nu * fx, nv * fy), interpolation=_cv.INTER_LINEAR)
-            Pd = np.stack([up(P[..., c]) for c in range(3)], -1).reshape(-1, 3)
-            Ud = np.stack([up(UVs[..., c]) for c in range(2)], -1).reshape(-1, 2); Ad = up(As).ravel()
-            px = ((Pd[:, 0] - box[0]) * k + ox_).astype(int); py = (size - ((Pd[:, 2] - box[1]) * k + oy_)).astype(int)
-            ok = (px >= 1) & (px < size - 1) & (py >= 1) & (py < size - 1) & (Ad > 0.01)
-            cyv = float(np.median(Pd[:, 1]))
-            beh = np.zeros(len(Pd), bool); beh[ok] = (Pd[ok, 1] < cyv - 1e-3) & (pid[py[ok], px[ok]] >= 0)
-            ok &= ~beh
-            prep.append((st, px[ok], py[ok], Ud[ok], Ad[ok]))
-        dens = np.zeros((size, size), np.float32)
-        for _, px, py, _, _ in prep: np.add.at(dens, (py, px), 1.0)
-        dens = _cv.GaussianBlur(dens, (0, 0), 0.6) + 1e-3
-        def spiral(t, prep=prep, dens=dens):
-            acc = np.zeros((size, size, 3), np.float32)
-            for st, px, py, Ud, Ad in prep:
-                uv = Ud.copy(); uv[:, 0 if st['axis'] == 'u' else 1] += t / st['period']
-                T = look(texs[st['tex']], uv, wrap=True)
-                if st['palette']: c = look(grd, np.stack([np.clip(T[:, 0], 0, 0.99), np.full(len(T), 0.5)], -1))[:, :3]
-                else: c = T[:, :3] * np.array(st['colour'], np.float32)
-                cf = 1.0
-                if st.get('cast'):   # (shown while it casts: the clip casts from 1.5 s to 4 s, eased in 0.6 s and out 0.9 s)
-                    cf = float(np.clip((t - 1.5) / 0.6, 0, 1) * np.clip((4.9 - t) / 0.9, 0, 1)); cf = cf * cf * (3 - 2 * cf)
-                    if cf <= 0: continue
-                c = c * (T[:, 3] * Ad * st['scale'] * cf)[:, None]
-                for ch in range(3): np.add.at(acc[..., ch], (py, px), c[:, ch])
-            acc = _cv.GaussianBlur(acc, (0, 0), 0.6)
-            return acc / dens[..., None] * np.clip(dens[..., None] * 3, 0, 1)
+    spiral = ext_overlay(key, box, size, k, pid)
     left = Image.new('RGB', (size, size), (33, 33, 36))
     if (ROOT / ref).is_file():
         rp = Image.open(ROOT / ref).convert('RGB')
@@ -251,5 +262,65 @@ def main(key, out, secs=6.0, size=640, fps=30):
     print(out)
 
 
+def tex_of(rel):
+    """a NIF's texture path to its file here: ours from assets, Skyrim's from build/vanilla; grey if neither"""
+    rel = rel.replace('\\', '/').lower()
+    if rel.startswith('textures/'): rel = rel[9:]
+    for base in (ROOT / 'assets/fx/Textures', ROOT / 'build/vanilla/textures'):
+        for cand in base.rglob('*.dds') if False else [base / rel]:
+            if cand.is_file():
+                try: return np.asarray(Image.open(cand).convert('RGB'), np.float32) / 255
+                except Exception: pass
+        lo = {q.as_posix().lower(): q for q in [base / rel]}
+    hits = [q for q in (ROOT / 'assets/fx/Textures').rglob('*.dds') if q.as_posix().lower().endswith(rel)]
+    if hits:
+        try: return np.asarray(Image.open(hits[0]).convert('RGB'), np.float32) / 255
+        except Exception: pass
+    return np.full((4, 4, 3), 0.45, np.float32)
+
+
+def main_nif(key, out, label='', secs=6.0, size=720, fps=30):
+    """(Dec 15, 23:03) a finished NIF (tools/weaponlive.py: /tmp/<key>.obj, its textures) turned to face you, its effects round it"""
+    groups, cur = {}, None; Vs, Ns, Ts = [], [], []
+    for ln in open(TMP / f'{key}.obj'):
+        if ln.startswith('v '): Vs.append([float(q) for q in ln.split()[1:4]])
+        elif ln.startswith('vn '): Ns.append([float(q) for q in ln.split()[1:4]])
+        elif ln.startswith('vt '): Ts.append([float(q) for q in ln.split()[1:3]])
+        elif ln.startswith('usemtl '): cur = ln.split(' ', 1)[1].strip(); groups.setdefault(cur, [])
+        elif ln.startswith('f '): groups[cur].append([int(q.split('/')[0]) - 1 for q in ln.split()[1:4]])
+    V = np.array(Vs, np.float32); N = np.array(Ns, np.float32); T = np.array(Ts, np.float32); T[:, 1] = 1 - T[:, 1]
+    # (preview frame: x, up, toward you - the NIF's own x, y, z)
+    parts, texs = [], []
+    for tx, F in groups.items():
+        parts.append(dict(V=V, N=N, UV=T, F=np.array(F, np.int64).reshape(-1, 3))); texs.append(tex_of(tx))
+    A = V[np.unique(np.concatenate([p['F'].ravel() for p in parts]))]
+    # the exterior may reach past the model: the frame holds both
+    import json
+    E = []
+    for f_ in TMP.glob(f'{key}_*exterior.json'): E += [np.array(st['P']).reshape(-1, 3) for st in json.loads(f_.read_text())]
+    Ex = np.concatenate(E) if E else np.zeros((0, 3))
+    xs = np.r_[A[:, 0], Ex[:, 0]] if len(Ex) else A[:, 0]; ys = np.r_[A[:, 1], Ex[:, 2]] if len(Ex) else A[:, 1]
+    r = max(abs(xs.min()), abs(xs.max()))
+    box = (-r, ys.min(), r, ys.max())
+    pid, UV, sh = raster(parts, size, box)
+    k = (size - 40) / max(box[2] - box[0], box[3] - box[1])
+    base = np.tile(np.array([0.13, 0.13, 0.14], np.float32), (size, size, 1))
+    for pi, tx in enumerate(texs):
+        m = pid == pi
+        if m.any(): base[m] = np.clip(look(tx, UV[m] % 1.0) * sh[m, None] * 1.45, 0, 1)
+    spiral = ext_overlay(key, box, size, k, pid)
+    ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{size}x{size}', '-r', str(fps), '-i', '-',
+                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out) + '.tmp.mp4'], stdin=subprocess.PIPE)
+    for i in range(int(secs * fps)):
+        t = i / fps
+        fr = base.copy()
+        if spiral is not None: fr += spiral(t)
+        ff.stdin.write((np.clip(fr, 0, 1) ** (1 / 1.15) * 255).astype(np.uint8).tobytes())
+    ff.stdin.close(); ff.wait()
+    pathlib.Path(str(out) + '.tmp.mp4').rename(out)
+    print(out)
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == '--nif': main_nif(sys.argv[2], sys.argv[3], secs=float(sys.argv[4]) if len(sys.argv) > 4 else 6.0); sys.exit()
     main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 6.0)

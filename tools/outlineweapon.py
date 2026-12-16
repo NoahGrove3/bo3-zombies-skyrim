@@ -1112,7 +1112,24 @@ def ext_textures():
     vv_ = ym / Hm
     gap_ = np.clip(np.sin(np.pi * np.clip((vv_ - 0.08) / 0.38, 0, 1)), 0, 1) ** 0.8
     smokegap = g.save(np.dstack([np.full((Hm, Wm), 255.0)] * 3 + [Sm * gap_ * 255]), 'ext_smokegap.dds', True)
-    return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap)
+    # bolt (the Storm Blade): jagged forks of lightning down the tile, a hard white core and a thin glow, gaps between
+    Hb, Wb = 2048, 512
+    Bt = np.zeros((Hb, Wb), np.float32)
+    for _ in range(5):
+        y_ = rng.uniform(0, Hb); x_ = rng.uniform(80, Wb - 80); L_ = rng.uniform(250, 500)
+        pts_ = [(x_, y_)]
+        while pts_[-1][1] < y_ + L_:
+            px_, py_ = pts_[-1]; pts_.append((float(np.clip(px_ + rng.uniform(-22, 22), 20, Wb - 20)), py_ + rng.uniform(10, 26)))
+        P_ = np.array(pts_)
+        for o_ in (0, Hb):
+            cv2.polylines(Bt, [np.round(P_ - [0, o_]).astype(np.int32)], False, 1.0, 2, cv2.LINE_AA)
+            if rng.random() < 0.8:
+                i0 = int(rng.integers(1, len(P_) - 2)); br_ = [tuple(P_[i0])]
+                for _ in range(8): bx, by = br_[-1]; br_.append((bx + rng.uniform(-24, 6), by + rng.uniform(8, 20)))
+                cv2.polylines(Bt, [np.round(np.array(br_) - [0, o_]).astype(np.int32)], False, 0.7, 1, cv2.LINE_AA)
+    Bt = np.clip(Bt + cv2.GaussianBlur(Bt, (0, 0), 4) * 0.8, 0, 1)
+    bolt = g.save(np.dstack([np.full((Hb, Wb), 255.0)] * 3 + [Bt * 255]), 'ext_bolt.dds', True)
+    return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap, bolt=bolt)
 
 
 def _ramp(s_, a, b):
@@ -1123,7 +1140,7 @@ def _ramp(s_, a, b):
     return e(max(0.0, x)) * e(max(0.0, y))
 
 
-def exterior(key, name, K, kind, colour, gain=1.0):
+def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext', colour2=None):
     """(Noah, Dec 15, 20:00-20:20: effects "outside of the model effect like around the outside of the weapon"; the Bane's "2 flame streaks
     spiraling around the blade rising to just above the weapon then fading out and looping moving like real fire", "rise slower and
     smoother disconnected"; "dont give all of them the same effect"; "fade in and out smooth"; "no blurry effects") one effect round each
@@ -1145,7 +1162,15 @@ def exterior(key, name, K, kind, colour, gain=1.0):
     col = ','.join(f'{c:.2f}' for c in colour)
     rng = np.random.default_rng(sum(map(ord, key)))
     L, strips = [], []
-    def strip(sname, tex, P, UV, A, scale, axis, period, palette=False):
+    tex_over, col_base = tex, col
+    def strip(sname, tex, P, UV, A, scale, axis, period, palette=False, col=None):
+        # (Dec 15, 23:03: the rest of the weapons - a texture or pace of their own, a second shape set (the rarity aura) named apart)
+        tex = tex_over or tex
+        if tex_over: palette = palette and tex_over == 'tongues'
+        col = col or col_base
+        period = period / speed
+        sname = sname.replace(f'{name}_ext', f'{name}_{tag}')
+        if kind == 'starorbit': sname = sname.replace('_cast', f'_{tag}')
         nv, nu = A.shape
         scale = round(scale * gain, 2)
         if palette:
@@ -1159,7 +1184,7 @@ def exterior(key, name, K, kind, colour, gain=1.0):
             for iu in range(nu - 1):
                 a = jv * nu + iu; b = a + nu
                 L.extend([f't {a} {b} {a + 1}', f't {a + 1} {b} {b + 1}'])
-        strips.append(dict(cast=int('_cast' in sname), tex=tex, palette=int(palette), colour=[1, 1, 1] if palette else list(colour), scale=scale, axis=axis, period=period,
+        strips.append(dict(cast=int('_cast' in sname), tex=tex, palette=int(palette), colour=[1, 1, 1] if palette else [float(q) for q in col.split(',')], scale=scale, axis=axis, period=period,
                            P=np.round(P, 4).tolist(), UV=np.round(UV, 4).tolist(), A=np.round(A, 4).tolist()))
     # (Noah, Dec 15, 20:57: "make the spirals smoother so there arent any bumps in them") the blade's width read at 48 heights and smoothed
     # hard (a serrated edge or a guard's horns never jog the path), then eased between
@@ -1368,7 +1393,7 @@ def exterior(key, name, K, kind, colour, gain=1.0):
                     UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * 2.0 + 0.5 * k)
                     A[jv, iu] = _ramp(s_, 0.12, 0.22) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
             strip(f'{name}_ext{k}', 'smokegap', P, UV, A, 4.2, 'v', 6.0 + 0.8 * k)
-    elif kind == 'cast_stars':   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
+    elif kind in ('cast_stars', 'starorbit'):   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
         R = max(np.ptp(K[:, 0]), H_ * 0.5) * 0.75
         cz = (z0 + z1) / 2
         for k, (tilt, per, rk) in enumerate(((0.3, 5.0, 1.0), (-0.6, -6.5, 1.25), (1.2, 7.5, 0.85))):
@@ -1385,6 +1410,48 @@ def exterior(key, name, K, kind, colour, gain=1.0):
                     UV[jv, iu] = (jv / (nv - 1) * 2.0, iu / (nu - 1) * 0.5 + k * 0.25)
                     A[jv, iu] = math.sin(math.pi * iu / (nu - 1)) ** 1.2
             strip(f'{name}_cast{k}', 'stars', P, UV, A, 3.0, 'u', per)
+    elif kind == 'ripple':   # the Gravebell: rings of its toll spreading flat round the head, out and gone
+        cz = z0 + H_ * 0.45; R = max(np.ptp(K[:, 0]), np.ptp(K[:, 1])) * 0.5
+        nv, nu = 20, 73
+        P, UV, A = grid(nv, nu)
+        for jv in range(nv):
+            s_ = jv / (nv - 1); rr = R * (1.05 + 1.6 * s_)
+            for iu in range(nu):
+                th = 2 * math.pi * iu / (nu - 1)
+                P[jv, iu] = (cx + rr * math.cos(th), cy + rr * math.sin(th) * 0.94, cz + rr * math.sin(th) * 0.34)   # (tipped a little toward you)
+                UV[jv, iu] = (iu / (nu - 1) * 2, 1 - s_)
+                A[jv, iu] = _ramp(s_, 0.15, 0.55)
+        strip(f'{name}_ext0', 'rings', P, UV, A, 3.0, 'v', 2.4)
+    elif kind == 'twin':   # the Eclipse Edge: a frost band and a sun band wound round the blade, half a turn apart, each rising
+        zt = z1 + H_ * 0.06
+        for k, (tx_, c_) in enumerate((('wisps', colour), ('sparks', colour2 or colour))):
+            nv, nu = 160, 5
+            P, UV, A = grid(nv, nu)
+            for jv in range(nv):
+                s_ = jv / (nv - 1); z = z0 + (zt - z0) * s_
+                r = halfw(min(z, z1)) * 1.1 + H_ * 0.015
+                th = 2 * math.pi * (1.5 * s_ + k / 2)
+                d = np.array([math.cos(th), math.sin(th) * 0.6, 0.0]); d /= np.linalg.norm(d)
+                wid = H_ * 0.05 * (1.0 - 0.4 * s_)
+                for iu in range(nu):
+                    w_ = iu / (nu - 1) - 0.5
+                    P[jv, iu] = np.array([cx, cy, z]) + d * r + np.array([0, 0, w_ * wid])
+                    UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * 2.0)
+                    A[jv, iu] = _ramp(s_, 0.15, 0.25) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
+            strip(f'{name}_ext{k}', tx_, P, UV, A, 2.6, 'v', 4.0 + 0.6 * k, col=','.join(f'{q:.2f}' for q in c_))
+    elif kind == 'aura':   # (his pick "Rarity aura + own effect") a fine shimmer of rarity-coloured motes rising slowly round the striking part
+        for k, (rk, per) in enumerate(((1.3, 7.0), (1.6, 9.5))):
+            nv, nu = 30, 49
+            P, UV, A = grid(nv, nu)
+            for jv in range(nv):
+                s_ = jv / (nv - 1); z = z0 + H_ * (-0.02 + 1.1 * s_)
+                r = halfw(min(max(z, z0), z1)) * rk + H_ * 0.03
+                for iu in range(nu):
+                    th = 2 * math.pi * iu / (nu - 1)
+                    P[jv, iu] = (cx + r * math.cos(th), cy + r * math.sin(th), z)
+                    UV[jv, iu] = (iu / (nu - 1) * 2 + 0.37 * k, (1 - s_) * H_ / (2 * math.pi * r) * 2)
+                    A[jv, iu] = _ramp(s_, 0.2, 0.35)
+            strip(f'{name}_ext{k}', 'dust', P, UV, A, 2.0, 'v', per)
     elif kind == 'orbit':
         R = max(np.ptp(K[:, 0]), np.ptp(K[:, 1]), H_ * 0.6) * 1.0   # (clear of the head's own feathers and charms)
         cz = (z0 + z1) / 2
@@ -1400,7 +1467,7 @@ def exterior(key, name, K, kind, colour, gain=1.0):
                     P[jv, iu] = np.array([cx, cy, cz]) + np.array([p0[0], p0[1] * ct, p0[1] * st + w_ * 0.3])
                     UV[jv, iu] = (jv / (nv - 1) * 2.0, iu / (nu - 1) * 0.25); A[jv, iu] = math.sin(math.pi * iu / (nu - 1)) ** 1.6
             strip(f'{name}_ext{k}', 'sparks', P, UV, A, 3.4, 'u', per)
-    pathlib.Path(tempfile.gettempdir(), f'{key}_exterior.json').write_text(json.dumps(strips))
+    pathlib.Path(tempfile.gettempdir(), f'{key}_exterior.json' if tag == 'ext' else f'{key}_{tag}_exterior.json').write_text(json.dumps(strips))
     print(key, 'exterior:', kind, len(strips), 'strips')
     return L
 
