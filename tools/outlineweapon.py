@@ -992,44 +992,168 @@ def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag=''):
     return fx.L
 
 
-def spiral_flames(name, K, turns=1.75, streaks=2, width=4.2, over=0.12):
-    """(Noah, Dec 15, 20:00: "A cool one for alduins bane would be 2 flame streaks spiraling around the blade rising to just above the
-    weapon then fading out and looping moving like real fire") two ribbons of Skyrim's own scrolling fire (FXFireScrollTileGrey in its fire
-    stream gradient) wound round the blade, half a turn apart, from its base to a little above its point; the fire runs up each ribbon
-    without end, fading in at the base and out above the point, soft at both edges. K: the blade's own points (kit frame, Z up)."""
+def ext_textures():
+    """our own two tiles for the effects round a weapon (procedural, so nothing of Skyrim's is copied):
+    tongues: separate flame tongues up a tile (grey = how hot, for Skyrim's fire gradient; the gaps clear), so a ribbon of them reads as
+    flames rising one after another, never one band; wisps: soft separate puffs of mist the same way"""
+    import gauntlet as g
+    rng = np.random.default_rng(41)
+    H, Wd = 512, 128
+    y, x = np.mgrid[0:H, 0:Wd].astype(np.float32)
+    def fbm(sc, oct_=4):
+        out = np.zeros((H, Wd), np.float32); a = 1.0
+        for o in range(oct_):
+            n = rng.random((max(2, H // (sc >> o)), max(2, Wd // (sc >> o)))).astype(np.float32)
+            n = np.vstack([n, n[:1]]); n = np.hstack([n, n[:, :1]])
+            out += a * cv2.resize(n, (Wd + Wd // (n.shape[1] - 1), H + H // (n.shape[0] - 1)), interpolation=cv2.INTER_CUBIC)[:H, :Wd]; a *= 0.5
+        return out / 1.9
+    T = np.zeros((H, Wd), np.float32)
+    for c0 in (0.0, 0.5):   # two tongues a tile, each a teardrop (wide hot base, licking tip upward = toward v 0), its sides torn by noise
+        v = ((y / H - c0) % 1.0) / 0.42          # 0 at its tip .. 1 at its base
+        inside = (v <= 1.0)
+        half = 0.40 * np.clip(v, 0, 1) ** 0.6
+        wob = (fbm(64) - 0.5) * 0.25 * (1 - np.clip(v, 0, 1) * 0.6)
+        d = np.abs(x / Wd - 0.5 + wob) / (half + 1e-3)
+        base_ = 1 - np.clip((v - 0.72) / 0.28, 0, 1); base_ = base_ * base_ * (3 - 2 * base_)   # (its foot fades, round, not pointed)
+        T = np.maximum(T, np.where(inside, np.clip(1 - d, 0, 1) ** 1.1 * np.clip(v * 3, 0, 1) * base_ * (0.65 + 0.55 * fbm(16)), 0))
+    T = cv2.GaussianBlur(T, (0, 0), 1.5)
+    tongues = g.save(np.dstack([T * 255] * 3 + [np.clip(T * 1.6, 0, 1) * 255]), 'ext_tongues.dds', True)
+    Wp = np.zeros((H, Wd), np.float32)
+    for c0 in (0.0, 0.5):
+        v = ((y / H - c0) % 1.0)
+        blob = np.exp(-(((x / Wd - 0.5) / 0.28) ** 2 + ((v - 0.25) / 0.17) ** 2))
+        Wp = np.maximum(Wp, blob * (0.55 + 0.9 * fbm(32)))
+    Wp = np.clip((cv2.GaussianBlur(Wp, (0, 0), 3) - 0.12) * 1.4, 0, 1)   # (clear between the puffs)
+    wisps = g.save(np.dstack([np.full((H, Wd), 255.0)] * 3 + [Wp * 255]), 'ext_wisps.dds', True)
+    return tongues, wisps, T, Wp
+
+
+def _ramp(s_, a, b):
+    """(Noah, Dec 15, 20:12: "the effects neeed to fade in and out smooth too") fade in over the first a, out over the last b - eased"""
     import math
-    z0, z1 = float(K[:, 2].min()), float(K[:, 2].max())
-    zt = z1 + (z1 - z0) * over
+    x = min(1.0, s_ / a) if a > 0 else 1.0; y = min(1.0, (1.0 - s_) / b) if b > 0 else 1.0
+    e = lambda q: q * q * (3 - 2 * q)
+    return e(max(0.0, x)) * e(max(0.0, y))
+
+
+def exterior(key, name, K, kind, colour):
+    """(Noah, Dec 15, 20:00-20:05: effects "outside of the model effect like around the outside of the weapon", the Bane's "2 flame streaks
+    spiraling around the blade rising to just above the weapon then fading out and looping moving like real fire" - "rise slower and
+    smoother disconnected not one static strain") one effect round each weapon, from its own element and shape (the rest of his list):
+      spiral_fire  two ribbons wound round the blade, half a turn apart, flame tongues rising up them one after another and fading out
+                   above the point (Alduin's Bane)
+      spiral_mist  the same in soft separate wisps of the weapon's colour (the greatblade, the javelin's head)
+      edge         wisps streaming along the blade's own outline, a little outside it, out to its point (Whisper Edge, the scythe)
+      orbit        two tilted rings of fine sparks turning round the head, one each way (the wands' crystal and star, the Fallen Star, the
+                   Fetish's head)
+    K: the part it is round (kit frame, Z up). Saved for the board's preview too (tools/livepreview.py)."""
+    import math, json, tempfile
+    tongues, wisps, _, _ = ext_textures()
+    z0, z1 = float(K[:, 2].min()), float(K[:, 2].max()); H_ = z1 - z0
     cx = float(np.median(K[:, 0])); cy = float(np.median(K[:, 1]))
-    def halfw(z):   # the blade's own half-width at that height (narrowing to the point), the ribbon a little outside it
-        sel = np.abs(K[:, 2] - z) < (z1 - z0) * 0.03
-        return float(np.abs(K[sel, 0] - cx).max()) if sel.any() else 0.5
-    L = []; pts = []
-    nv, nu = 140, 4
-    for k in range(streaks):
-        L.append(f'shape {name}_spiral{k} tex=Effects\\FXFireScrollTileGrey.dds palette=Effects\\Gradients\\GradFireStream02.dds '
-                 f'color=1,1,1,1 scale=2.2 blend=add single=0 vscroll={0.9 + 0.15 * k:.2f}')   # (the texture's flames stand tip-up; v falls up the ribbon, so they run upward
-        for j in range(nv + 1):
-            s_ = j / nv; z = z0 + (zt - z0) * s_
-            r = max(halfw(min(z, z1)), 0.6) * 1.15 + 1.0 + 0.8 * s_
-            th = 2 * math.pi * (turns * s_ + k / streaks)
-            d = np.array([math.cos(th), math.sin(th) * 0.55, 0.0])   # (flattened like the blade: hugging its faces)
-            fade = math.sin(math.pi * min(1.0, s_ / 0.92)) ** 0.8 if s_ < 0.92 else 0.0
-            for i in range(nu + 1):
-                w_ = (i / nu - 0.5) * width * (1.0 - 0.5 * s_)
-                P = np.array([cx, cy, z]) + d * r + np.array([0, 0, w_])
-                edge = math.sin(math.pi * i / nu) ** 1.5
-                a_ = fade * edge
-                L.append(f'v {P[0]:.4f} {P[1]:.4f} {P[2]:.4f} {i / nu:.4f} {(1.0 - s_) * 3.0:.4f} 1 1 1 {a_:.3f}')
-                L.append(f'n {d[0]:.4f} {d[1]:.4f} 0.0000')
-                pts.append((k, s_, i / nu, P[0], P[1], P[2], a_))
-        for j in range(nv):
-            for i in range(nu):
-                a = j * (nu + 1) + i; b = a + nu + 1
+    col = ','.join(f'{c:.2f}' for c in colour)
+    L, strips = [], []
+    def strip(sname, opts, P, UV, A, meta):
+        nv, nu = P.shape[:2]
+        L.append(f'shape {sname} {opts}')
+        for jv in range(nv):
+            for iu in range(nu):
+                L.append(f'v {P[jv, iu, 0]:.4f} {P[jv, iu, 1]:.4f} {P[jv, iu, 2]:.4f} {UV[jv, iu, 0]:.4f} {UV[jv, iu, 1]:.4f} 1 1 1 {A[jv, iu]:.3f}')
+        for jv in range(nv - 1):
+            for iu in range(nu - 1):
+                a = jv * nu + iu; b = a + nu
                 L.extend([f't {a} {b} {a + 1}', f't {a + 1} {b} {b + 1}'])
-    np.save(pathlib.Path(__import__('tempfile').gettempdir()) / f'{name}_spiral.npy', np.array(pts, np.float32))
-    print(name, 'spiral flames:', streaks, 'streaks,', turns, 'turns, to %.1f' % zt)
+        strips.append(dict(meta, P=P.tolist(), UV=UV.tolist(), A=A.tolist()))
+    def halfw(z):
+        sel = np.abs(K[:, 2] - z) < H_ * 0.04
+        return float(np.abs(K[sel, 0] - cx).max()) if sel.any() else 0.5
+    if kind in ('spiral_fire', 'spiral_mist'):
+        fire = kind == 'spiral_fire'
+        turns, nv, nu = (1.5, 180, 5) if fire else (1.25, 160, 5)
+        zt = z1 + H_ * 0.12
+        for k in range(2):
+            P = np.zeros((nv, nu, 3)); UV = np.zeros((nv, nu, 2)); A = np.zeros((nv, nu))
+            for jv in range(nv):
+                s_ = jv / (nv - 1); z = z0 + (zt - z0) * s_
+                r = max(halfw(min(z, z1)), 0.4) * 1.12 + H_ * 0.012 + H_ * 0.01 * s_
+                th = 2 * math.pi * (turns * s_ + k / 2)
+                d = np.array([math.cos(th), math.sin(th) * 0.6, 0.0]); d /= np.linalg.norm(d)
+                fade = _ramp(s_, 0.22, 0.30)
+                wid = H_ * (0.05 if fire else 0.08) * (1.0 - 0.45 * s_)
+                for iu in range(nu):
+                    w_ = (iu / (nu - 1) - 0.5)
+                    # (the ribbon stands across its own path, half out from the blade: seen from any side)
+                    P[jv, iu] = np.array([cx, cy, z]) + d * (r + w_ * wid * 0.6) + np.array([0, 0, w_ * wid * 0.8])
+                    UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * 2.0)
+                    A[jv, iu] = fade * math.sin(math.pi * iu / (nu - 1)) ** 1.3
+            per = 2.6 + 0.4 * k
+            if fire:
+                opts = f'tex={tongues} palette=Effects\\Gradients\\GradFireStream02.dds color=1,1,1,1 scale=2.4 blend=add single=0 vscroll={per:.2f}'
+                meta = dict(tex='tongues', palette=1, colour=[1, 1, 1], scale=2.4, axis='v', period=per)
+            else:
+                opts = f'tex={wisps} color={col},1 scale=2.8 blend=add single=0 vscroll={per + 0.8:.2f}'
+                meta = dict(tex='wisps', palette=0, colour=list(colour), scale=2.8, axis='v', period=per + 0.8)
+            strip(f'{name}_ext{k}', opts, P, UV, A, meta)
+    elif kind == 'edge':
+        # the blade's outline in its own plane (across, up), a little outside it; wisps run along it from the base to the point
+        sc_ = 40.0 / max(1e-3, max(np.ptp(K[:, 0]), H_)) * 20
+        ox, oz = K[:, 0].min() - 2, z0 - 2
+        img = np.zeros((int((H_ + 4) * sc_) + 4, int((np.ptp(K[:, 0]) + 4) * sc_) + 4), np.uint8)
+        for x_, z_ in K[:, [0, 2]]: cv2.circle(img, (int((x_ - ox) * sc_), int((z_ - oz) * sc_)), max(2, int(sc_ * 0.5)), 1, -1)
+        img = cv2.morphologyEx(img, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+        cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        c_ = max(cs, key=len)[:, 0, :].astype(np.float64) / sc_ + [ox, oz]
+        c_ = cv2.GaussianBlur(c_.reshape(-1, 1, 2), (1, 0), 6).reshape(-1, 2) if len(c_) > 20 else c_
+        # the two edges: from the outline's lowest point round each way to its tip (its point farthest from the base)
+        base = int(np.argmin(c_[:, 1])); n_ = len(c_)
+        cen2 = c_.mean(0)
+        tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))
+        for k, path in enumerate([(base + np.arange((tip - base) % n_ + 1)) % n_, (base - np.arange((base - tip) % n_ + 1)) % n_]):
+            Q = c_[path][::max(1, len(path) // 120)]
+            if len(Q) < 8: continue
+            tg = np.gradient(Q, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
+            nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
+            if np.mean(np.sum(nr * (Q - cen2), 1)) < 0: nr = -nr
+            nv, nu = len(Q), 4
+            P = np.zeros((nv, nu, 3)); UV = np.zeros((nv, nu, 2)); A = np.zeros((nv, nu))
+            seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; Ls = seg[-1]
+            for jv in range(nv):
+                s_ = seg[jv] / Ls
+                wid = H_ * 0.045 * (1 - 0.5 * s_)
+                fade = _ramp(s_, 0.20, 0.30)
+                for iu in range(nu):
+                    w_ = iu / (nu - 1)
+                    xz = Q[jv] + nr[jv] * (H_ * 0.008 + w_ * wid)
+                    P[jv, iu] = (xz[0], cy, xz[1]); UV[jv, iu] = (w_, (1 - s_) * Ls / (H_ * 0.18)); A[jv, iu] = fade * math.sin(math.pi * w_) ** 1.2
+            per = 2.2 + 0.3 * k
+            strip(f'{name}_ext{k}', f'tex={wisps} color={col},1 scale=1.8 blend=add single=0 vscroll={per:.2f}', P, UV, A,
+                  dict(tex='wisps', palette=0, colour=list(colour), scale=1.8, axis='v', period=per))
+    elif kind == 'orbit':
+        R = max(np.ptp(K[:, 0]), np.ptp(K[:, 1]), H_ * 0.6) * 0.62
+        cz = (z0 + z1) / 2
+        for k, (tilt, per) in enumerate(((0.35, 3.2), (-0.5, -4.1))):
+            nv, nu = 96, 3
+            P = np.zeros((nv, nu, 3)); UV = np.zeros((nv, nu, 2)); A = np.zeros((nv, nu))
+            for jv in range(nv):
+                th = 2 * math.pi * jv / (nv - 1)
+                for iu in range(nu):
+                    w_ = (iu / (nu - 1) - 0.5) * R * 0.32
+                    p0 = np.array([math.cos(th) * (R + w_), math.sin(th) * (R + w_), 0.0])
+                    ct, st = math.cos(tilt), math.sin(tilt)   # (tipped about the across axis, and a little about its own)
+                    p1 = np.array([p0[0], p0[1] * ct, p0[1] * st]) + np.array([0, 0, w_ * 0.3])
+                    P[jv, iu] = np.array([cx, cy, cz]) + p1
+                    UV[jv, iu] = (jv / (nv - 1) * 3.0, iu / (nu - 1)); A[jv, iu] = math.sin(math.pi * iu / (nu - 1)) ** 1.6
+            strip(f'{name}_ext{k}', f'tex=Effects\\fxglowysparksmoving.dds color={col},1 scale=3.6 blend=add single=0 uscroll={per:.2f}', P, UV, A,
+                  dict(tex='sparks', palette=0, colour=list(colour), scale=3.6, axis='u', period=per))
+    pathlib.Path(tempfile.gettempdir(), f'{key}_exterior.json').write_text(json.dumps(strips))
+    print(key, 'exterior:', kind, len(strips), 'strips')
     return L
+
+
+EXTERIOR = {'bane': ('spiral_fire', (1.0, 0.5, 0.15)), 'bonegreatblade': ('spiral_mist', (0.62, 0.3, 1.0)),
+            'javelin': ('spiral_mist', (0.45, 0.95, 1.0)), 'whisperedge': ('edge', (0.62, 0.3, 1.0)), 'necroscythe': ('edge', (0.62, 0.3, 1.0)),
+            'carianwand': ('orbit', (0.45, 0.65, 1.0)), 'wanderstarwand': ('orbit', (1.0, 0.82, 0.4)), 'fallenstar': ('orbit', (0.6, 0.6, 1.0)),
+            'fetish': ('orbit', (0.62, 0.3, 1.0))}
 
 
 def catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror):
@@ -1195,7 +1319,10 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     D = g.save(col_live, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
     G = g.save(col * vio[..., None] * ((0.0 if ball is not None else 0.22) if living else 1.0), f'{name}_g.dds')   # (the veins and the eye ring: always lit)
     live_L = live_layers(key, name, body, kit, vio, col, glow, emit, ball) if living else []
-    if key == 'bane': live_L += spiral_flames(name, kit(body['V'])[np.unique(body['F'][isb])])
+    if key in EXTERIOR:
+        Kx = kit(body['V'])[np.unique(body['F'][isb])]
+        if key == 'javelin' and spectral: Kx = Kx[Kx[:, 2] > spectral[0][0]]   # (its head only)
+        live_L += exterior(key, name, Kx, *EXTERIOR[key])
     mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'}
     if key == 'bonegreatblade': mats['m0'] = f'diffuse={D} normal={Nn} spec=0.9 gloss=40 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'

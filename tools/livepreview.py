@@ -156,33 +156,41 @@ def main(key, out, secs=6.0, size=640, fps=30):
             return lv * pul * 1.2 + fl * alpha
         layers.append((m, light))
     spiral = None
-    if (TMP / f'{name}_spiral.npy').is_file() and key == 'bane':   # (the Bane's two flame streaks round its blade: tools/outlineweapon.py spiral_flames)
-        S = np.load(TMP / f'{name}_spiral.npy').astype(np.float32)   # k, s, u, x, y(through), z(up), alpha
-        ftx, grd = vtex('fxfirescrolltilegrey'), vtex('gradients/gradfirestream02')
+    if (TMP / f'{key}_exterior.json').is_file():   # (the effect round the weapon: tools/outlineweapon.py exterior)
+        import json, cv2 as _cv
+        strips = json.loads((TMP / f'{key}_exterior.json').read_text())
+        texs = {'tongues': np.asarray(Image.open(WORK / 'ext_tongues.dds.png').convert('RGBA'), np.float32) / 255,
+                'wisps': np.asarray(Image.open(WORK / 'ext_wisps.dds.png').convert('RGBA'), np.float32) / 255,
+                'sparks': np.asarray(Image.open(ROOT / 'build/vanilla/textures/effects/fxglowysparksmoving.dds').convert('RGBA'), np.float32) / 255}
+        grd = vtex('gradients/gradfirestream02')
         ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
-        dense = []
-        for kk in np.unique(S[:, 0]):
-            G = S[S[:, 0] == kk]; nu1 = len(np.unique(G[:, 2])); G = G.reshape(-1, nu1, 7)
-            import cv2 as _cv
-            Gd = np.stack([_cv.resize(G[..., c], (nu1 * 6, G.shape[0] * 6), interpolation=_cv.INTER_LINEAR) for c in range(7)], -1).reshape(-1, 7)
-            dense.append(Gd)
-        D_ = np.concatenate(dense)
-        px = ((D_[:, 3] - box[0]) * k + ox_).astype(int); py = (size - ((D_[:, 5] - box[1]) * k + oy_)).astype(int)
-        cyv = np.median(D_[:, 4])
-        ok = (px >= 1) & (px < size - 1) & (py >= 1) & (py < size - 1)
-        behind = np.zeros(len(D_), bool); behind[ok] = (D_[ok, 4] < cyv) & (pid[py[ok], px[ok]] >= 0)
-        ok &= ~behind
-        px, py, D_ = px[ok], py[ok], D_[ok]
-        dens = np.zeros((size, size), np.float32); np.add.at(dens, (py, px), 1.0)
-        dens = _cv.GaussianBlur(dens, (0, 0), 1.2) + 1e-3
-        def spiral(t, px=px, py=py, D_=D_, dens=dens):
-            v = (1.0 - D_[:, 1]) * 3.0 + t / (0.9 + 0.15 * D_[:, 0])
-            T = look(ftx, np.stack([D_[:, 2], v], -1), wrap=True)
-            c = look(grd, np.stack([np.clip(T[:, 0], 0, 0.99), np.full(len(T), 0.5)], -1))[:, :3] * (T[:, 3] * D_[:, 6] * 2.2)[:, None]
+        prep = []
+        for st in strips:
+            P, UVs, As = np.array(st['P'], np.float32), np.array(st['UV'], np.float32), np.array(st['A'], np.float32)
+            nv, nu = As.shape; fy, fx = 8, 10
+            up = lambda a: _cv.resize(a, (nu * fx, nv * fy), interpolation=_cv.INTER_LINEAR)
+            Pd = np.stack([up(P[..., c]) for c in range(3)], -1).reshape(-1, 3)
+            Ud = np.stack([up(UVs[..., c]) for c in range(2)], -1).reshape(-1, 2); Ad = up(As).ravel()
+            px = ((Pd[:, 0] - box[0]) * k + ox_).astype(int); py = (size - ((Pd[:, 2] - box[1]) * k + oy_)).astype(int)
+            ok = (px >= 1) & (px < size - 1) & (py >= 1) & (py < size - 1) & (Ad > 0.01)
+            cyv = float(np.median(Pd[:, 1]))
+            beh = np.zeros(len(Pd), bool); beh[ok] = (Pd[ok, 1] < cyv - 1e-3) & (pid[py[ok], px[ok]] >= 0)
+            ok &= ~beh
+            prep.append((st, px[ok], py[ok], Ud[ok], Ad[ok]))
+        dens = np.zeros((size, size), np.float32)
+        for _, px, py, _, _ in prep: np.add.at(dens, (py, px), 1.0)
+        dens = _cv.GaussianBlur(dens, (0, 0), 1.0) + 1e-3
+        def spiral(t, prep=prep, dens=dens):
             acc = np.zeros((size, size, 3), np.float32)
-            for ch in range(3): np.add.at(acc[..., ch], (py, px), c[:, ch])
-            acc = _cv.GaussianBlur(acc, (0, 0), 1.2)
-            return acc / dens[..., None] * np.clip(dens[..., None] * 4, 0, 1)
+            for st, px, py, Ud, Ad in prep:
+                uv = Ud.copy(); uv[:, 0 if st['axis'] == 'u' else 1] += t / st['period']
+                T = look(texs[st['tex']], uv, wrap=True)
+                if st['palette']: c = look(grd, np.stack([np.clip(T[:, 0], 0, 0.99), np.full(len(T), 0.5)], -1))[:, :3]
+                else: c = T[:, :3] * np.array(st['colour'], np.float32)
+                c = c * (T[:, 3] * Ad * st['scale'])[:, None]
+                for ch in range(3): np.add.at(acc[..., ch], (py, px), c[:, ch])
+            acc = _cv.GaussianBlur(acc, (0, 0), 1.0)
+            return acc / dens[..., None] * np.clip(dens[..., None] * 3, 0, 1)
     left = Image.new('RGB', (size, size), (33, 33, 36))
     if (ROOT / ref).is_file():
         rp = Image.open(ROOT / ref).convert('RGB')

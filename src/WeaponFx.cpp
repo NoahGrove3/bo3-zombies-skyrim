@@ -575,8 +575,26 @@ namespace coa::WeaponFx
 		// (Noah, Dec 15, his pick "Library + real spells": the cards below never drew in game) the weapon's look is now real Skyrim particle
 		// systems inside its own model (tools/fxlib.py: PSYS_t<tier>_<i|f>_<kind>), run by the game itself and seen by every co-op player;
 		// here each is only shown or hidden - from its tier on, and the "f" (fight) ones only in a fight
-		void PsysGate(int a_view)
+		// (Noah, Dec 15, 20:12: "the effects neeed to fade in and out smooth too") a weapon's systems are never cut on and off: each eases
+		// its light in over 0.5 s when its tier and the fight call for it, and out over 0.8 s, hidden only once it is dark
+		std::unordered_map<RE::NiAVObject*, std::pair<float, float>> g_psysFade;   // node -> (fade 0..1, its shader's own brightness)
+		void PsysFadeTo(RE::NiAVObject* a_n, bool a_show, float a_dt)
 		{
+			auto* geo = a_n->AsGeometry();
+			auto* ep = geo ? netimmerse_cast<RE::BSEffectShaderProperty*>(geo->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;
+			auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
+			if (!m) { if (a_n->GetAppCulled() == a_show) a_n->SetAppCulled(!a_show); return; }
+			auto [it, fresh] = g_psysFade.try_emplace(a_n, std::pair<float, float>{ a_show ? 1.0f : 0.0f, m->baseColorScale });
+			float& f = it->second.first;
+			f = std::clamp(f + (a_show ? a_dt / 0.5f : -a_dt / 0.8f), 0.0f, 1.0f);
+			const float e = f * f * (3.0f - 2.0f * f);
+			m->baseColorScale = it->second.second * e;
+			const bool cull = f <= 0.0f;
+			if (a_n->GetAppCulled() != cull) a_n->SetAppCulled(cull);
+		}
+		void PsysGate(int a_view, float a_dt)
+		{
+			if (g_psysFade.size() > 512) g_psysFade.clear();   // (models come and go: never let it grow)
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!p || !p->Is3DLoaded()) return;
 			const bool fight = p->IsInCombat();
@@ -594,14 +612,14 @@ namespace coa::WeaponFx
 					const int need = n[6] - '0';
 					const bool fightOnly = n[8] == 'f';
 					const bool show = tier >= need && (!fightOnly || fight);
-					if (ch->GetAppCulled() == show) ch->SetAppCulled(!show);
+					PsysFadeTo(ch.get(), show, a_dt);
 				}
 			}
 		}
 		constexpr bool kCards = false;   // (the old pooled cards: off)
 		void EmitTick(float a_dt, int a_view)
 		{
-			PsysGate(a_view);
+			PsysGate(a_view, a_dt);
 			if constexpr (!kCards) return;
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			auto& st = RE::BSShaderManager::State::GetSingleton();

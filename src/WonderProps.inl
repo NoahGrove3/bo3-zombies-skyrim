@@ -184,14 +184,26 @@ namespace Props
 				auto* sg = o ? o->AsGeometry() : nullptr;
 				if (!sg) continue;
 				const bool cast = nm[3] == 'c';
-				sg->SetAppCulled(cast && s.phase < 1);
+				// (Noah, Dec 15, 20:12: fade in and out smooth) the casting sparks ease in over 0.3 s and out over 0.5 s
+				static float castFade[2]{};
+				if (cast) castFade[b] = std::clamp(castFade[b] + (s.phase >= 1 ? g_glDelta / 0.3f : -g_glDelta / 0.5f), 0.0f, 1.0f);
+				const float cf = castFade[b] * castFade[b] * (3.0f - 2.0f * castFade[b]);
+				sg->SetAppCulled(cast && cf <= 0.0f);
 				if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(sg->GetGeometryRuntimeData().shaderProperty.get())) {
 					if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
 						// (Noah, Dec 15, 19:40: all six brews swirl at once - the beam pours them all; their colours are the spheres' own)
 						m->baseColor = { 1.0f, 1.0f, 1.0f, m->baseColor.alpha };
 						static std::unordered_map<RE::BSEffectShaderMaterial*, float> base;
 						const float b0 = base.try_emplace(m, m->baseColorScale).first->second;
-						m->baseColorScale = b0 * (cast ? (0.8f + 0.4f * pulse) : (s.phase == 2 ? 1.6f + 0.4f * pulse : 0.85f));
+						static float lvl[2][2]{ { 0.85f, 0.85f }, { 0.85f, 0.85f } };   // (the swirl eases between rest and pouring, never jumps)
+						float swirl = 0.0f;
+						if (!cast) {
+							float& l = lvl[b][nm[8] == '1' ? 1 : 0];
+							const float want = s.phase == 2 ? 1.6f + 0.4f * pulse : 0.85f;
+							l += (want - l) * std::clamp(g_glDelta * 6.0f, 0.0f, 1.0f);
+							swirl = l;
+						}
+						m->baseColorScale = b0 * (cast ? (0.8f + 0.4f * pulse) * cf : swirl);
 					}
 				}
 			}
