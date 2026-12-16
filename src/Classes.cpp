@@ -3601,7 +3601,7 @@ namespace coa::Classes
 				break;
 			}
 		}
-		a_w->weaponData.animationType = RE::WEAPON_TYPE::kTwoHandAxe;
+		a_w->weaponData.animationType = RE::WEAPON_TYPE::kTwoHandSword;   // (Dec 16, his: "I also want the scythes in my game to use the greatsword moveset")
 		a_w->weaponData.reach = 1.4f, a_w->weaponData.speed = 0.8f;
 		FitSkill(a_w);
 		if (auto* both = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F45)) a_w->SetEquipSlot(both);
@@ -3611,12 +3611,12 @@ namespace coa::Classes
 			if (!k) continue;
 			auto* file = k->GetFile(0);
 			const std::string_view ed(k->GetFormEditorID() ? k->GetFormEditorID() : "");
-			if ((file && std::string_view(file->GetFilename()) == "NewArmoury.esp") || (ed.starts_with("WeapType") && ed != "WeapTypeBattleaxe")) drop.push_back(k);
+			if ((file && std::string_view(file->GetFilename()) == "NewArmoury.esp") || (ed.starts_with("WeapType") && ed != "WeapTypeGreatsword")) drop.push_back(k);
 		}
 		if (!drop.empty()) a_w->RemoveKeywords(drop);
-		if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x06D932); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeBattleaxe
+		if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x06D931); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeGreatsword
 		if (auto* k = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSKeyword>(gen::kScytheKeyword, gen::kPlugin); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);
-		if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x00013980); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kTwoHandAxe) {   // (the Iron Battleaxe's swings' sounds)
+		if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x0001359D); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kTwoHandSword) {   // (the Iron Greatsword's swings' sounds)
 			a_w->attackSound = ref->attackSound, a_w->attackSound2D = ref->attackSound2D, a_w->attackFailSound = ref->attackFailSound;
 			a_w->equipSound = ref->equipSound, a_w->unequipSound = ref->unequipSound, a_w->impactDataSet = ref->impactDataSet;
 		}
@@ -3698,12 +3698,12 @@ namespace coa::Classes
 		// model at every tier (tools/outlineweapon.py gamenecro: classweap/staff.nif), swung as a battleaxe with the Iron Battleaxe's sounds
 		if (c == 0) {
 			(void)a_tier; (void)kQStaff;
-			const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\staff.nif", gen::kCwFirstStaff, nullptr, RE::WEAPON_TYPE::kTwoHandAxe, true);
+			const bool changed = OurLook(a_w, "CurseOfAlduin\\classweap\\staff.nif", gen::kCwFirstStaff, nullptr, RE::WEAPON_TYPE::kTwoHandSword, true);   // (Dec 16, his pick: the greatsword moveset)
 			if (auto* both = RE::TESForm::LookupByID<RE::BGSEquipSlot>(0x013F45)) a_w->SetEquipSlot(both);
 			a_w->weaponData.reach = 1.3f, a_w->weaponData.speed = 0.75f;
-			for (const std::uint32_t k : { 0x01E711u, 0x06D931u, 0x06D930u, 0x01E716u, 0x01E714u }) if (auto* kw = RE::TESForm::LookupByID<RE::BGSKeyword>(k); kw && a_w->HasKeyword(kw)) a_w->RemoveKeyword(kw);
-			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x06D932); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeBattleaxe
-			if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x00013980); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kTwoHandAxe) {   // (the Iron Battleaxe's sounds)
+			for (const std::uint32_t k : { 0x01E711u, 0x06D932u, 0x06D930u, 0x01E716u, 0x01E714u }) if (auto* kw = RE::TESForm::LookupByID<RE::BGSKeyword>(k); kw && a_w->HasKeyword(kw)) a_w->RemoveKeyword(kw);
+			if (auto* k = RE::TESForm::LookupByID<RE::BGSKeyword>(0x06D931); k && !a_w->HasKeyword(k)) a_w->AddKeyword(k);   // WeapTypeGreatsword
+			if (auto* ref = RE::TESForm::LookupByID<RE::TESObjectWEAP>(0x0001359D); ref && ref->weaponData.animationType == RE::WEAPON_TYPE::kTwoHandSword) {   // (the Iron Greatsword's sounds)
 				a_w->attackSound = ref->attackSound, a_w->attackSound2D = ref->attackSound2D, a_w->attackFailSound = ref->attackFailSound;
 				a_w->equipSound = ref->equipSound, a_w->unequipSound = ref->unequipSound, a_w->impactDataSet = ref->impactDataSet;
 			}

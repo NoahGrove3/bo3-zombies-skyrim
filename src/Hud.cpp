@@ -7403,6 +7403,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			} else if (Hud::kTally && !Hud::kDiaryItems && uiM && !uiM->IsMenuOpen(RE::MainMenu::MENU_NAME) && (uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME))) {
 				// (Noah, Nov 27: the Inventory and Magic menus remade - its 3D model and item card kept)
 				TallyItemMenu(uiM, io.DisplaySize, clicks, uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME) && !uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME));
+			} else if (Hud::kDiaryItems && uiM && !uiM->IsMenuOpen(RE::MainMenu::MENU_NAME) && (uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME) ||
+							uiM->IsMenuOpen(RE::ContainerMenu::MENU_NAME) || uiM->IsMenuOpen(RE::BarterMenu::MENU_NAME))) {
+				DiaryItemCard(uiM, io.DisplaySize);   // (Dec 16: Dear Diary's menus - the tier dots on its card, our model centred and tiered)
 			} else if (journal || escJournal) {
 				if (journal && Hud::kTally && !Hud::kDiaryTween) TallyTween(uiM, io.DisplaySize, s, static_cast<float>(ImGui::GetTime()), clicks);   // (Noah, Nov 27: the Tab menu remade; Nov 28: its keys ours)
 				if (!journal) g_tweenOwn = false;
@@ -7472,6 +7475,20 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					// foe - the night's undead, or anything out to hurt you - has nothing to do: Skyrim leaves its words empty there, and
 					// Dear Diary's button and line stood alone. No prompt on them either (a body, once dead, gets ours: quick loot)
 					if (auto* act = ref ? ref->As<RE::Actor>() : nullptr; act && !act->IsDead() && Director::IsFoe(act)) onNothing = true;
+					// (Dec 16, his photo of the Bonelord: "the line with the A still shows up when I look at my summons") your own summons and
+					// risen allies: no prompt either - their name and health stand over their heads (Director's plates)
+					if (auto* act = ref ? ref->As<RE::Actor>() : nullptr; act && !act->IsDead() && act->IsPlayerTeammate()) onNothing = true;
+					// (Dec 16, his photo: "the UI pop up shows on dead enemies too" - "Search / Zombie / Empty") a body with nothing on it gets no
+					// prompt (one with something on it gets ours: quick loot)
+					if (auto* act = ref ? ref->As<RE::Actor>() : nullptr; act && act->IsDead()) {
+						static RE::FormID lastBody = 0;
+						static bool lastEmpty = false;
+						if (act->GetFormID() != lastBody) {
+							lastBody = act->GetFormID();
+							lastEmpty = act->GetInventory([](RE::TESBoundObject& o) { return o.GetPlayable() && !o.Is(RE::FormType::LeveledItem); }).empty();
+						}
+						if (lastEmpty) onNothing = true;
+					}
 					// (Dec 4, the play-test: "E Search - Ash Pile" over the ashes of one of the dead the fire killed) an ash or ice pile: ours
 					// shows (quick loot) when there is anything in it - an empty one, as all the night's dead are, gets no prompt
 					if (auto* base = ref ? ref->GetBaseObject() : nullptr; base && base->Is(RE::FormType::Activator) && nm && *nm) {

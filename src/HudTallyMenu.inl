@@ -1078,6 +1078,18 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 	static int page = 0, sel = -1, askFocus = 0;
 	static float pageA = 0, askA = 0;
 	static auto lastList = std::chrono::steady_clock::time_point{};
+	// (Dec 16, his: "when a player quits to main menu it should bring them to the main menu not the load save screen") each time the
+	// main menu opens anew it starts on its front page - the page last shown (the Load page a save was picked from) was kept
+	{
+		static const void* lastMenu = nullptr;
+		static auto lastSeen = std::chrono::steady_clock::time_point{};
+		const auto t = std::chrono::steady_clock::now();
+		if ((mv && mv != lastMenu) || t - lastSeen > std::chrono::seconds(3)) {   // (a new menu, or ours not drawn for a while: it was closed)
+			if (mv) lastMenu = mv;
+			page = 0, sel = -1, askFocus = 0, pageA = 0;
+		}
+		lastSeen = t;
+	}
 	// a message box of Skyrim's own over the menu (a missing-content warning): it keeps the keys, and shows through
 	const bool otherMenu = ui && ui->IsMenuOpen(RE::MessageBoxMenu::MENU_NAME);
 	// Skyrim's (Edge UI's) menu: hidden - the mouse can't reach its buttons under our words

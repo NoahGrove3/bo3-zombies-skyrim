@@ -166,6 +166,19 @@ void InvModelTouch()
 	// emitter points and effect shells whose bounds reach far past the blade, so the old middle (all of it) sat off the weapon and it swung
 	// round that point; the effect parts are left out
 	if (auto* item = lm[0].itemBase; item && item->IsWeapon()) WeaponFx::ClassTierModel(node, item);   // (and a class weapon at its tier)
+	// (Dec 16, his second look: still "I can move it instead of zoom in or rotate" - the scythe stood small and far off in the world) the
+	// game places and turns the inspected model by its whole bound, and its particle systems' bounds (their particles left in world
+	// space) and the emitter points reach far past the blade: they are taken off the menu's copy, so its bound is the weapon's own
+	{
+		std::vector<RE::NiPointer<RE::NiAVObject>> drop;
+		RE::BSVisit::TraverseScenegraphObjects(node, [&](RE::NiAVObject* o) {
+			const std::string_view n = o->name.c_str() ? o->name.c_str() : "";
+			if (o != node && (n.starts_with("PSYS") || n.starts_with("EME_") || n.starts_with("EMC_") || netimmerse_cast<RE::NiParticleSystem*>(o))) drop.emplace_back(o);
+			return RE::BSVisit::BSVisitControl::kContinue;
+		});
+		for (auto& o : drop) if (auto* par = o->parent) par->DetachChild2(o.get());
+		if (!drop.empty()) node->Update(ud);
+	}
 	RE::NiPoint3 lo{ 1e9f, 1e9f, 1e9f }, hi{ -1e9f, -1e9f, -1e9f };
 	RE::BSVisit::TraverseScenegraphGeometries(node, [&](RE::BSGeometry* g) {
 		const std::string_view n = g->name.c_str() ? g->name.c_str() : "";
@@ -198,6 +211,81 @@ void InvModelTouch()
 		}
 	}
 	node->Update(ud);
+}
+// (Dec 16, his: "I also still don't see the tier indicators on the item cards for my weapons and armor or spells in my mod") an item of
+// ours that has tiers: its tier (0 Base .. 3 Legendary), -1 none - a class weapon, the class's armour set, one of our spells
+int TierOfItem(RE::TESForm* a_f)
+{
+	if (!a_f) return -1;
+	if (a_f->IsWeapon()) return Kit::TierOfWeapon(a_f);
+	if (a_f->Is(RE::FormType::Armor)) {
+		for (int c = 0; c < 4; ++c)
+			for (const auto id : gen::kClassArmour[c])
+				if (auto* f = Forms::Ours(id); f && f == a_f) return Kit::ArmourTier(c);
+		return -1;
+	}
+	if (a_f->Is(RE::FormType::Spell)) {
+		const int i = Arcana::IndexOf(a_f);
+		return i >= 0 ? std::clamp(Arcana::Ups(i), 0, 3) : -1;
+	}
+	return -1;
+}
+// Dear Diary's own Inventory and Magic menus (his pick): their item card is theirs - the chosen item of ours with tiers gets three dots
+// under its name on it (filled up to its tier), and the turning model is centred and tiered as in ours
+void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
+{
+	SKSE::GetTaskInterface()->AddUITask([] { InvModelTouch(); });
+	const bool magic = a_ui->IsMenuOpen(RE::MagicMenu::MENU_NAME) && !a_ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME);
+	const char* mname = magic ? RE::MagicMenu::MENU_NAME.data() : a_ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME) ? RE::InventoryMenu::MENU_NAME.data() :
+	                    a_ui->IsMenuOpen(RE::ContainerMenu::MENU_NAME) ? RE::ContainerMenu::MENU_NAME.data() : RE::BarterMenu::MENU_NAME.data();
+	auto menu = a_ui->GetMenu(mname);
+	auto* mv = menu ? menu->uiMovie.get() : nullptr;
+	if (!mv) return;
+	static MenuLists lists[4];
+	auto& L = lists[magic ? 1 : std::string_view(mname) == RE::InventoryMenu::MENU_NAME ? 0 : std::string_view(mname) == RE::ContainerMenu::MENU_NAME ? 2 : 3];
+	if (!ResolveLists(mv, L, mname)) return;
+	int sel = -1;
+	auto rows = ReadList(mv, L.items, sel, false);
+	if (sel < 0 || sel >= static_cast<int>(rows.size()) || !rows[sel].form) return;
+	const int tier = TierOfItem(RE::TESForm::LookupByID(rows[sel].form));
+	if (tier < 0) return;
+	// where its name stands on the card: the card's name field's bounds, from the movie, put on the screen
+	float cx = size.x * 0.7335f, cy = size.y * 0.698f;
+	{
+		static std::string found;
+		static bool looked = false;
+		RE::GFxValue root, fld;
+		if (mv->GetVariable(&root, "_root")) {
+			auto tryPath = [&](const std::string& p) { return mv->GetVariable(&fld, p.c_str()) && fld.IsDisplayObject(); };
+			bool ok = !found.empty() && tryPath(found);
+			if (!ok && !looked) {
+				looked = true;
+				for (const char* card : { "_root.Menu_mc.itemCard", "_root.Menu_mc.itemCardFadeHolder.ItemCard_mc", "_root.Menu_mc.ItemCardFadeHolder_mc.ItemCard_mc", "_root.ItemCard_mc", "_root.Menu_mc.ItemCard_mc" })
+					for (const char* nm : { "ItemName", "ItemName_tf", "itemName", "ItemNameText", "SpellName" })
+						if (!ok && tryPath(std::string(card) + "." + nm)) ok = true, found = std::string(card) + "." + nm;
+				logger::info("menus: Dear Diary's item card name {}", ok ? found : std::string("not found - the dots stand at the card's usual place"));
+			}
+			RE::GFxValue b;
+			if (ok && fld.Invoke("getBounds", &b, &root, 1) && b.IsObject()) {
+				RE::GFxValue x0, x1, y1;
+				b.GetMember("xMin", &x0), b.GetMember("xMax", &x1), b.GetMember("yMax", &y1);
+				const auto r = mv->GetVisibleFrameRect();
+				const float rw = r.right - r.left, rh = r.bottom - r.top;
+				if (x0.IsNumber() && x1.IsNumber() && y1.IsNumber() && rw > 1 && rh > 1) {
+					const float mid = static_cast<float>(x0.GetNumber() + x1.GetNumber()) * 0.5f;
+					cx = (mid - r.left) / rw * size.x, cy = (static_cast<float>(y1.GetNumber()) - r.top) / rh * size.y + size.y * 0.008f;
+				}
+			}
+		}
+	}
+	auto* dl = ImGui::GetForegroundDrawList();
+	const float u = TU(size), dr = 0.3f * u, gap = 1.05f * u;
+	for (int i = 0; i < 3; ++i) {
+		const ImVec2 c{ cx + (i - 1) * gap, cy };
+		dl->AddCircleFilled(c, dr + 0.12f * u, IM_COL32(8, 5, 3, 200), 16);
+		dl->AddCircle(c, dr, kTGold, 16, std::max(1.0f, 0.09f * u));
+		if (i < tier) dl->AddCircleFilled(c, dr * 0.7f, kTGold, 16);
+	}
 }
 void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 {

@@ -641,8 +641,10 @@ for key, label, text, cast, cost, elem, hand, stream, at in DEST_SPELLS:
 # (Noah, Dec 15: the Spellsword's six touches, tools/esp_ids.py SWORD_SPELLS) made as the Battle-mage's are: a tap that plays the throw cast
 # through the modelless carrier (what the palm strike and the imbued blade do is ours: src/SwordSpells.inl)
 from esp_ids import SWORD_SPELLS, NECRO_SUMMONS, PACT
-def _hand_spell(pre, key, label, text, cast, cost, hand_fid, mdob_key):
+def _hand_spell(pre, key, label, text, cast, cost, hand_fid, mdob_key, school=None):
     md = bytearray(tsub('mgef_firebolt', 'DATA'))
+    if school is not None:   # (Dec 16, his: "the necromancers spells show up as destruction") its own school, no fire resistance
+        struct.pack_into('<ii', md, 12, school, -1)
     struct.pack_into('<I', md, 0, 0x200 | 0x400 | 0x800)
     struct.pack_into('<f', md, 4, 0.0)
     struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
@@ -668,7 +670,7 @@ for key, label, text, cast, cost, elem, hand, stream, at in SWORD_SPELLS:
 # paralysis art); what it calls up and for how long is ours (src/NecroSummons.inl) - each tier's creature our own record on Skyrim's own
 arto('necro_hand', 'magic\\reanimatehandfx01.nif', 0)   # (Dec 16, his pick: dark violet for all six - Skyrim's reanimate hand)
 for key, label, text, cost, tiers, at in NECRO_SUMMONS:
-    _hand_spell('necro_', key, label, text, 1, cost, fid('ARTO', 'necro_hand'), f'sm_summoner_{key}_1')
+    _hand_spell('necro_', key, label, text, 1, cost, fid('ARTO', 'necro_hand'), f'sm_summoner_{key}_1', school=19)   # Conjuration
     if not tiers[0]: continue
     for t, tmpl in enumerate(tiers):
         acbs = bytearray(tsub('npc_draugr', 'ACBS'))
@@ -679,7 +681,7 @@ for key, label, text, cost, tiers, at in NECRO_SUMMONS:
         struct.pack_into('<H', acbs, 18, 0x1F3F & ~(0x4 | 0x10 | 0x20))
         recs['NPC_'].append(record('NPC_', fid('NPC_', f'necro_{key}_{t}'), [sub('EDID', z(f'COA_Necro_{key}_{t}')), sub('OBND', tsub('npc_draugr', 'OBND')), sub('ACBS', bytes(acbs)),
              sub('TPLT', struct.pack('<I', tmpl)), sub('RNAM', tsub('npc_draugr', 'RNAM')), sub('AIDT', struct.pack('<8BIII', 1, 4, 50, 0, 0, 2, 0, 0, 0, 0, 0)),
-             sub('PKID', struct.pack('<I', 0x0010ACD1)), sub('CNAM', tsub('npc_draugr', 'CNAM')), sub('FULL', z(label.replace('Raise ', ''))), sub('DATA', b''), sub('DNAM', tsub('npc_draugr', 'DNAM')),
+             sub('PKID', struct.pack('<I', 0x0010ACD1)), sub('CNAM', tsub('npc_draugr', 'CNAM')), sub('FULL', z({'wolves': 'Spectral Wolf'}.get(key, label.replace('Raise ', '')))), sub('DATA', b''), sub('DNAM', tsub('npc_draugr', 'DNAM')),
              sub('NAM5', tsub('npc_draugr', 'NAM5')), sub('NAM6', struct.pack('<f', 1.0)), sub('NAM7', tsub('npc_draugr', 'NAM7')),
              sub('NAM8', tsub('npc_draugr', 'NAM8')), sub('QNAM', tsub('npc_draugr', 'QNAM'))]))
 # (Dec 15: Bound Pact - each kind of undead out lends you its gift, an ability of ours, given and taken by src/NecroSummons.inl)
