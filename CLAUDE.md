@@ -870,7 +870,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the weapon name**; the inspect turned about the weapon's solid body (it swung off screen round its effects' bounds), for every modded
   weapon; the crosshair hidden while any menu is up. The D-pad fast scroll: his pick **Remove it**; he saw "one press moves several items", "holding it speeds up a lot" and the list
   sliding - its cause not found, so the d-pad's up and down in Skyrim's item menus are now held to one pace (one row a press, held one
-  every 0.12 s after 0.4 s). Installed: build 6a0f003, then the pace in the next build.
+  every 0.12 s after 0.4 s). Installed: build f203dff (all of the above).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
