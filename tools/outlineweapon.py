@@ -151,6 +151,12 @@ W = {
                     bladepoly=[(0, 0), (141, 0), (141, 95), (0, 95)]),   # (Dec 15, 20:57: the star alone - its holder below is the turned part)
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
+# (Dec 15, 23:52: "Make sure you're using the new models with the references I gave you recently") the Tablet's and the Dragon Priests'
+# weapons from his pictures: their settings worked out by tools/refbuild.py (build/<key>/auto.json)
+import json as _json
+for _p in (pathlib.Path(__file__).resolve().parent.parent / 'build').glob('*/auto.json'):
+    _k = _p.parent.name
+    if _k not in W: W[_k] = {kk: (tuple(v) if isinstance(v, list) and kk in ('grip', 'grip_x', 'src_crop') else v) for kk, v in _json.loads(_p.read_text()).items()}
 UP = 2          # the picture worked at twice its size (smoother outline)
 STEP = 4        # the mesh's grid, in worked pixels
 
@@ -1958,6 +1964,12 @@ if __name__ == '__main__':
                 import subprocess as sp_
                 sp_.run(['python3', str(ROOT / 'tools' / 'addemitters.py'), '--spread', str(ROOT / 'assets/fx/Meshes/CurseOfAlduin/tablet/pistonlance.nif'),
                          '', 'M0@25@34@4.4,M2@25@34@4.4', '0'], check=True)
+        sys.exit()
+    if sys.argv[1] == 'gamerefs':   # (Dec 15, 23:52) the Tablet's and Dragon Priests' weapons from his pictures, in their old models' places
+        for k_ in (sys.argv[2:] or [k for k, v in W.items() if '_model' in v]):
+            w_ = W[k_]; md_ = pathlib.Path(w_['_model'])
+            import priestweapons as pw_; pw_.FIT.pop(md_.stem, None)   # (its size is the old model's, already fitted)
+            game_voidreaper(k_, md_.stem, md_.parent.as_posix(), mirror=False, glow=w_['_glow'], flare=False, prn=w_['_prn'], emit=w_['_emit'], tex=(1024, 4096), split=True, emitters=True)
         sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])

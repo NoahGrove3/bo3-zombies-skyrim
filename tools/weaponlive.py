@@ -23,7 +23,7 @@ RARITY = {'rare': ((0.35, 0.6, 1.0), 0.9), 'epic': ((0.68, 0.32, 1.0), 1.3), 'le
 W = {
     # the Herbalist's Sickle (acid; his pick "Grows each tier"): acid drops gathering and falling off the blade - none at Base, a few at
     # Tier I, more at Tier II, the full fall at Legendary (each tier its own set, src/WeaponFx.cpp _et<n>)
-    'sickle': ('classweap/sickle.nif', "Herbalist's Sickle", 'drip', (0.45, 1.0, 0.25), dict(tex='dust', tiers=(0.45, 0.75, 1.1)), None),
+    'sickle': ('classweap/sickle.nif', "Herbalist's Sickle", 'drip', (0.45, 1.0, 0.25), dict(tex='wisps', tiers=(0.8, 1.3, 2.0)), None),
     # the Dragon Slayer (holy gold): fine gold motes rising off the blade
     'dragonslayer': ('slayer/dragonslayer.nif', 'Dragon Slayer', 'rise', (1.0, 0.82, 0.35), dict(tex='sparks'), None),
     'pistonlance': ('tablet/pistonlance.nif', 'Dwemer Piston Lance', 'rise', (0.92, 0.94, 0.98), dict(tex='smoke', gain=0.8), 'epic'),
@@ -46,7 +46,7 @@ W = {
     'glacier': ('priests/zahkriisos_greatsword.nif', 'Glacier Greatsword', 'drip', (0.6, 0.85, 1.0), dict(tex='wisps'), None),
     'stormblade': ('priests/otar_stormblade.nif', 'Storm Blade', 'edge', (0.6, 0.8, 1.0), dict(tex='bolt', speed=2.5, gain=1.3), None),
     'sacrifice': ('priests/rahgot_dagger.nif', 'Sacrifice Knife', 'rise', (0.45, 0.95, 0.3), dict(tex='wisps'), None),
-    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'corona', (0.85, 0.88, 1.0), dict(tex='wisps'), None),
+    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'rise', (0.85, 0.88, 1.0), dict(tex='strand', gain=1.2), None),
     'sealbreaker': ('priests/hevnoraak_sealbreaker.nif', 'Sealbreaker', 'orbit', (0.45, 1.0, 0.45), {}, None),
     'nightcaller': ('reapers/daedric.nif', "Nightcaller's Scythe", 'dust', (0.5, 0.42, 1.0), {}, None),
     'arcanemaul': ('priests/morokei_maul.nif', 'Arcane Maul', 'starorbit', (0.45, 0.65, 1.0), {}, None),
