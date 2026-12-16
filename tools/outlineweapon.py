@@ -1336,22 +1336,33 @@ def exterior(key, name, K, kind, colour, gain=1.0):
         seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(mid, axis=0), axis=1))]; Ls = seg[-1]
         thick = float(np.ptp(K[:, 1])) / 2 + Ls * 0.012
         turns = max(2.0, Ls / (np.mean(hw) * 2 * math.pi) * 0.35)
-        nv, nu = len(mid), 5
+        # (22:32: "make separated strains at different timings rising around the blade instead of one connected string") each band broken
+        # into short strands, staggered up the blade, each fading in and out on its own and flowing at its own pace
+        nu, n_ = 5, 0
+        sm = seg / Ls
         for k in range(3):
-            P, UV, A = grid(nv, nu)
-            for jv in range(nv):
-                s_ = seg[jv] / Ls
-                th = 2 * math.pi * (turns * s_ + k / 3)
-                rr = hw[jv] * 1.06 + Ls * 0.012
-                wid = Ls * 0.05 * (1 - 0.4 * s_)
-                for iu in range(nu):
-                    w_ = iu / (nu - 1) - 0.5
-                    q = mid[jv] + tg[jv] * w_ * wid
-                    off = nr[jv] * rr * math.cos(th)
-                    P[jv, iu] = (q[0] + off[0], cy + thick * 1.35 * math.sin(th), q[1] + off[1])
-                    UV[jv, iu] = (iu / (nu - 1), (1 - s_) * Ls / (Ls * 0.35))
-                    A[jv, iu] = _ramp(s_, 0.12, 0.25) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
-            strip(f'{name}_ext{k}', 'smoke', P, UV, A, 2.2, 'v', 2.8 + 0.4 * k)
+            for a0 in (0.0, 0.24, 0.48, 0.72):
+                a0 = a0 + 0.08 * k
+                if a0 >= 0.9: continue
+                lo_, hi_ = a0, min(1.0, a0 + 0.26)
+                ss = np.linspace(lo_, hi_, 40)
+                P, UV, A = grid(len(ss), nu)
+                for jv, s_ in enumerate(ss):
+                    q_ = (s_ - lo_) / (hi_ - lo_)
+                    mi = np.array([np.interp(s_, sm, mid[:, 0]), np.interp(s_, sm, mid[:, 1])])
+                    t_ = np.array([np.interp(s_, sm, tg[:, 0]), np.interp(s_, sm, tg[:, 1])]); t_ /= np.linalg.norm(t_) + 1e-9
+                    nrm = np.array([t_[1], -t_[0]])
+                    th = 2 * math.pi * (turns * s_ + k / 3)
+                    rr = float(np.interp(s_, sm, hw)) * 1.06 + Ls * 0.012
+                    wid = Ls * 0.05 * (1 - 0.4 * s_) * math.sin(math.pi * q_) ** 0.4
+                    for iu in range(nu):
+                        w_ = iu / (nu - 1) - 0.5
+                        q = mi + t_ * w_ * wid + nrm * rr * math.cos(th)
+                        P[jv, iu] = (q[0], cy + thick * 1.35 * math.sin(th), q[1])
+                        UV[jv, iu] = (iu / (nu - 1), (1 - q_) * 0.6 + 0.29 * n_)
+                        A[jv, iu] = _ramp(q_, 0.3, 0.4) * _ramp(s_, 0.05, 0.12) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
+                strip(f'{name}_ext{n_}', 'smoke', P, UV, A, 3.0, 'v', 2.2 + 0.37 * ((n_ * 5) % 7))
+                n_ += 1
     elif kind == 'cast_stars':   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
         R = max(np.ptp(K[:, 0]), H_ * 0.5) * 0.75
         cz = (z0 + z1) / 2
