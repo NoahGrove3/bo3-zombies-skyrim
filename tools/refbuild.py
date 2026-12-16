@@ -34,7 +34,7 @@ PICS = {
     'nightcaller': ('49', 0, 'reapers/daedric.nif', 'WeaponBack', 'cyan', '0.5,0.42,1.0'),
     'arcanemaul': ('50', -1, 'priests/morokei_maul.nif', 'WeaponBack', 'cyan', '0.45,0.65,1.0'),
     'rapier': ('04', 1, 'classweap/rapier.nif', 'WeaponSword', 'cyan', '0.6,0.8,1.0'),   # (Dec 16: the Spellbound Rapier, #4)
-    'dragonslayer': ('51', -1, 'slayer/dragonslayer.nif', 'WeaponBack', 'gold', '1.0,0.78,0.35'),   # (Dec 16: his Dragon Slayer picture, #51)
+    'dragonslayer': ('52', -1, 'slayer/dragonslayer.nif', 'WeaponBack', 'gold', '1.0,0.78,0.35'),   # (Dec 16, 13:46: his Dragon Slayer katana, #52; #51 the first)
     'wardshield': ('40', 0, 'tablet/wardshield.nif', 'SHIELD', 'gold', '1.0,0.8,0.4'),   # (Dec 16: the Dragonguard Ward-Shield, #40 - no grip: a shield)
 }
 
@@ -103,7 +103,13 @@ def settings(key, mc):
 
 # (Dec 16: "Shapes don't match pictures") outline clean-ups: the Grief Blade's red glow cut away from its edges (the glow is its effect, not its
 # shape), the Ward-Shield's rim smoothed of the matte's chips; every outline kept to its one largest piece with its holes filled
-MASKFIX = {'griefblade': ('lum_sym', 14), 'wardshield': ('bg_close', 31), 'dragonslayer': ('bg', 0)}
+MASKFIX = {'griefblade': ('lum_sym', 14), 'wardshield': ('hull', 30), 'dragonslayer': ('nofire', 0), 'mistblade': ('bg', 0), 'eclipse': ('bg', 0)}
+# (Dec 16, 13:27: "Some of their models are missing parts/edges") a weapon drawn the same on both sides of its middle: its outline made whole
+# from both halves (what one side lost, the other gives back), and the picture filled from the mirror where the outline grew
+SYM = {'eclipse', 'mistblade', 'griefblade'}
+# a blade whose edges the drawn fire ate into: its edges read row by row above the guard, their dips filled (a running maximum of its
+# width) and both edges smoothed - one clean curve from guard to point (the Dragon Slayer's katana)
+SMOOTHBLADE = {'dragonslayer'}
 
 
 def bgcut(im, thr=24.0, nored=False):
@@ -132,6 +138,26 @@ def fixmask(key, im, m):
     f = im.astype(np.float32); H = f.shape[0]
     side = np.concatenate([f[:, :12], f[:, -12:]], 1)
     rowbg = cv2.GaussianBlur(np.median(side, 1).reshape(H, 1, 3), (1, 0), 25).reshape(H, 1, 3)
+    if kind == 'hull':   # (the Ward-Shield: a kite shield's outline is convex - its true rim, no chips, no backdrop round it)
+        # (the backdrop read from each side's own border: it darkens toward one side, and one row's colour for both took a band of it in)
+        W_ = f.shape[1]; bgl = cv2.GaussianBlur(np.median(f[:, :12], 1).reshape(H, 1, 3), (1, 0), 25).reshape(H, 1, 3)
+        bgr = cv2.GaussianBlur(np.median(f[:, -12:], 1).reshape(H, 1, 3), (1, 0), 25).reshape(H, 1, 3)
+        wx = (np.arange(W_, dtype=np.float32) / (W_ - 1)).reshape(1, W_, 1); bg2 = bgl * (1 - wx) + bgr * wx
+        m = (np.abs(f - bg2).max(-1) > r).astype(np.uint8)
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+        n_, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+        hull = cv2.convexHull(cv2.findNonZero(m)); m = np.zeros_like(m); cv2.fillPoly(m, [hull], 1)
+    if kind == 'nofire':   # (the Dragon Slayer: the golden fire drawn along its edge is light, the effect - only the steel is the blade;
+        # the gold guard, fittings and cap keep their gold - the fire is only taken off the blade, left of the guard)
+        m = bgcut(im).astype(np.uint8)
+        hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(np.float32)
+        fire = (hsv[..., 0] > 8) & (hsv[..., 0] < 38) & (hsv[..., 1] > 90) & (hsv[..., 2] > 120)
+        cols = np.where(m.any(0))[0]; guardx = cols[0] + int(0.6 * (cols[-1] - cols[0]))
+        fire[:, guardx:] = False
+        m = (m.astype(bool) & ~fire).astype(np.uint8)
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     if kind == 'bg_close':   # (the Ward-Shield: its rim's shadows and studs left out - one clean heater outline)
         m = (np.abs(f - rowbg).max(-1) > 30).astype(np.uint8)
         m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (r, r)))
@@ -185,6 +211,27 @@ def main(keys):
         ys, xs = np.where(m); pad = 10
         y0, y1, x0, x1 = max(0, ys.min() - pad), min(im.shape[0], ys.max() + pad + 1), max(0, xs.min() - pad), min(im.shape[1], xs.max() + pad + 1)
         c, mc = np.rot90(im[y0:y1, x0:x1], k).copy(), np.rot90(m[y0:y1, x0:x1], k).copy()
+        if key in SMOOTHBLADE:
+            from scipy.ndimage import median_filter, uniform_filter1d, maximum_filter1d
+            mcb = mc.astype(bool); rows = np.where(mcb.any(1))[0]
+            L_ = np.array([np.where(mcb[i])[0][[0, -1]] if mcb[i].any() else (0, 0) for i in range(mc.shape[0])]).astype(np.float32)
+            wd = L_[:, 1] - L_[:, 0]; top = rows[0]
+            bw = np.median(wd[top + 40: top + (rows[-1] - top) // 2])
+            gy = next(i for i in range(top + 40, rows[-1]) if wd[i] > bw * 2.2)   # (the guard)
+            bl = np.arange(top, gy - 4)
+            ctr = uniform_filter1d(median_filter((L_[bl, 0] + L_[bl, 1]) / 2, 41), 25)
+            w2 = uniform_filter1d(maximum_filter1d(median_filter(wd[bl], 21), 61), 31)
+            w2 *= np.clip((bl - top) / 60.0, 0.15, 1.0) ** 0.5   # (to its point)
+            for i, c_, w_ in zip(bl, ctr, w2): mc[i] = 0; mc[i, int(max(0, c_ - w_ / 2)):int(c_ + w_ / 2) + 1] = 1
+            print(key, 'blade edges smoothed above the guard at row', gy)
+        if key in SYM:
+            mcb = mc.astype(bool); rows = np.where(mcb.any(1))[0]
+            ax = float(np.median([(np.where(mcb[i])[0][0] + np.where(mcb[i])[0][-1]) / 2 for i in rows]))
+            xs_ = np.arange(mc.shape[1]); mir = np.clip(np.round(2 * ax - xs_).astype(int), 0, mc.shape[1] - 1)
+            grown = mcb[:, mir] & ~mcb
+            c[grown] = c[:, mir][grown]; mc = (mcb | grown).astype(np.uint8)
+            mc = cv2.morphologyEx(mc, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+            print(key, 'made whole from its mirror:', int(grown.sum()), 'px')
         (ROOT / 'build' / key).mkdir(parents=True, exist_ok=True); (ROOT / 'references' / key).mkdir(parents=True, exist_ok=True)
         cv2.imwrite(str(ROOT / 'references' / key / 'outline.png'), mc * 255)
         if not (ROOT / 'build' / key / 'up4.png').exists() or '--up' in sys.argv:

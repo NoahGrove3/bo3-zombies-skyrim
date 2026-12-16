@@ -1339,11 +1339,50 @@ def ext_textures():
     for _ in range(70): stamp(Sp, rng.uniform(0, Hg), Wg * (0.5 + rng.normal(0, 0.05)), star4p(rng.uniform(3, 7), rng.uniform(0.6, 1.0)))
     Sp = np.clip(Sp + cv2.GaussianBlur(Sp, (0, 0), 8) * 0.5, 0, 1)
     spellgap = save_g(Sp * gapenv, 'ext_spellgap.dds')
+    # (Dec 16, 13:27: "the visual effects look poor" - his picks "Look like flat lines, Wrong idea for the weapon, Too busy or detached")
+    # motes in place of lines: tileable fields of single particles for the slow sleeves round a blade (the Fallen Star's way), each its own
+    def save_m(a, nm): return g.save(np.dstack([np.full((1024, 1024), 255.0)] * 3 + [np.clip(a, 0, 1) * 255]), nm, True)
+    Fm = np.zeros((1024, 1024), np.float32)   # frost: ice-crystal glints, six thin arms each, a few larger
+    for _ in range(170):
+        y_, x_ = rng.uniform(0, 1024), rng.uniform(0, 1024); r_ = rng.uniform(3, 9) if rng.random() < 0.85 else rng.uniform(10, 15)
+        P6 = np.zeros((int(r_ * 2.4) * 2 + 1,) * 2, np.float32); c6 = P6.shape[0] // 2
+        for k6 in range(3):
+            a6 = math.pi * k6 / 3 + rng.uniform(0, 1.0)
+            cv2.line(P6, (int(c6 - r_ * math.cos(a6)), int(c6 - r_ * math.sin(a6))), (int(c6 + r_ * math.cos(a6)), int(c6 + r_ * math.sin(a6))), 1.0, 1, cv2.LINE_AA)
+        P6 = np.clip(P6 + cv2.GaussianBlur(P6, (0, 0), 1.5) * 0.6, 0, 1) * rng.uniform(0.5, 1.0); stamp(Fm, y_, x_, P6)
+    frostmote = save_m(Fm, 'ext_frostmote.dds')
+    Em = np.zeros((1024, 1024), np.float32)   # embers: hot points with a short streak behind, as sparks rising off a blade
+    for _ in range(260):
+        y_, x_ = rng.uniform(0, 1024), rng.uniform(0, 1024); r_ = rng.uniform(1.4, 3.2); tl = rng.uniform(8, 26)
+        Y, Xx = np.mgrid[0:int(tl + 12), 0:13].astype(np.float32); cx6 = 6.0
+        e_ = np.clip(1.5 - np.sqrt((Xx - cx6) ** 2 + (Y - 6) ** 2) / r_, 0, 1) + np.exp(-((Xx - cx6) ** 2) / (2 * (r_ * 0.45) ** 2)) * np.clip(1 - (Y - 6) / tl, 0, 1) * (Y > 6) * 0.55
+        stamp(Em, y_ + tl / 2, x_, np.clip(e_, 0, 1) * rng.uniform(0.45, 1.0))
+    embermote = save_m(Em, 'ext_embermote.dds')
+    Mm = np.zeros((1024, 1024), np.float32)   # mist: small curls of mist, soft-bodied with a crisp torn rim
+    mf2 = fbm(1024, 1024, 24, 24, 4, 0.55)
+    for _ in range(70):
+        y_, x_ = rng.uniform(0, 1024), rng.uniform(0, 1024); ry, rx = rng.uniform(18, 40), rng.uniform(10, 22)
+        Y, Xx = np.mgrid[0:int(ry * 3), 0:int(rx * 3)].astype(np.float32); e = ((Y - ry * 1.5) / ry) ** 2 + ((Xx - rx * 1.5) / rx) ** 2
+        stamp(Mm, y_, x_, np.clip(1.0 - e, 0, 1) ** 0.8 * rng.uniform(0.4, 0.9))
+    Mm = Mm * np.clip((mf2 - 0.3) * 2.2, 0, 1)
+    mistmote = save_m(Mm, 'ext_mistmote.dds')
+    # edge fire (the Dragon Slayer's katana: "golden fire" clinging to its edge): one unbroken band of flame along the edge - its root a
+    # bright line on the steel (u=0), its tips torn and flickering outward (u->1), continuous along the blade (v), crisp at the texel
+    Hf, Wf = 2048, 512
+    yf, xf = np.mgrid[0:Hf, 0:Wf].astype(np.float32); uf = xf / Wf
+    tongue = fbm(Hf, Wf, 40, 3, 5, 0.55)   # (tall thin licks along the edge)
+    reach = 0.25 + 0.75 * np.clip((tongue - 0.3) * 1.8, 0, 1)   # (how far out each lick reaches)
+    body = np.clip(1 - uf / reach, 0, 1) ** 0.8
+    root = np.exp(-(uf / 0.05) ** 2)
+    detail = 0.65 + 0.35 * fbm(Hf, Wf, 12, 60, 4, 0.5)
+    Ef = np.clip(body * detail * 0.85 + root * 0.6, 0, 1) * np.clip(uf / 0.012, 0, 1)
+    edgefire = g.save(np.dstack([np.full((Hf, Wf), 255.0)] * 3 + [Ef * 255]), 'ext_edgefire.dds', True)
     return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap, bolt=bolt,
                 acidgap=acidgap, glintgap=glintgap, steamgap=steamgap, watergap=watergap, veingap=veingap, tollgap=tollgap, incense=incense,
                 frostgap=frostgap, windgap=windgap, soulgap=soulgap, ashgap=ashgap,
                 chaingap=chaingap, mistgap=mistgap, galegap=galegap, snowgap=snowgap, gritgap=gritgap,
-                venomgap=venomgap, tearsgap=tearsgap, runegap=runegap, dreamgap=dreamgap, arcanegap=arcanegap, spellgap=spellgap)
+                venomgap=venomgap, tearsgap=tearsgap, runegap=runegap, dreamgap=dreamgap, arcanegap=arcanegap, spellgap=spellgap,
+                frostmote=frostmote, embermote=embermote, mistmote=mistmote, edgefire=edgefire)
 
 
 def _ramp(s_, a, b):
@@ -1463,9 +1502,9 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
                     s_ = seg[jv] / Ls; wid = H_ * 0.045 * (1 - 0.5 * s_)
                     for iu in range(nu):
                         w_ = iu / (nu - 1)
-                        xz = Q[jv] + Nq[jv] * (H_ * 0.008 + w_ * wid)
+                        xz = Q[jv] + Nq[jv] * ((0.0 if tex_over == 'edgefire' else H_ * 0.008) + w_ * wid)
                         P[jv, iu] = (xz[0], cy, xz[1]); UV[jv, iu] = (w_, (1 - s_) * Ls / (H_ * 0.18))
-                        A[jv, iu] = _ramp(s_, 0.20, 0.30) * math.sin(math.pi * w_) ** 1.2
+                        A[jv, iu] = _ramp(s_, 0.20, 0.30) * (1.0 if tex_over == 'edgefire' else math.sin(math.pi * w_) ** 1.2)   # (edge fire: rooted on the steel)
                 strip(f'{name}_ext{k}', 'wisps', P, UV, A, 2.6, 'v', 2.2 + 0.3 * k)
         else:   # drip: from points along the blade's underside (outline points whose outward side faces down), mist falls away
             low = np.where(nr[:, 1] < -0.5)[0]

@@ -830,6 +830,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   effect shapes (third argument) and tools/livepreview.py fx_overlay draws them as the game does (scroll, pulse, vertex colours).
   Outlines from the picture's backdrop (tools/refbuild.py MASKFIX: the Grief Blade's red halo left out and its blade made straight and even,
   the Ward-Shield's rim one clean heater outline). fxwrite takes `drop <name part>` (an old outside effect replaced).
+- **Round 2 review (Dec 16, 13:27-13:46):** "1 looks worse remove the outside effects" (the javelin: none outside, its glow kept); the class
+  weapons' tiers **approved**; "common weapons from the tablet shouldn't have any visual effects only purple and legendary" - his pick
+  **Nothing at all** for the Rare ones (tools/modelconv/nifplain: no effect shapes, no particle systems, glow maps out - Gravebell,
+  Riverstone, Wyrmtooth, Bonereaper, Giant's Toe Club); "All of the dragon priest weapons should have visual effects". Models missing
+  parts/edges: **Eclipse, Ward-Shield, Mistblade / Grief Blade** (outlines made whole from their mirrored halves - refbuild SYM; the shield
+  its convex outline - MASKFIX 'hull'); effects poor: **Look like flat lines, Wrong idea for the weapon, Too busy or detached** (motes in
+  sleeves round the blade in place of lines: Eclipse frost glints, Grief Blade embers, Mistblade mist curls). The Dragon Slayer: "a cool 2
+  hand katana with golden rune engravings and golden fire" - his picture references/eleven/52.png, the drawn fire left off the outline
+  (MASKFIX 'nofire', SMOOTHBLADE), its golden fire one unbroken band rooted on the edge (ext_edgefire).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
