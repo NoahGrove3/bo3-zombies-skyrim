@@ -155,6 +155,34 @@ def main(key, out, secs=6.0, size=640, fps=30):
                 fl = T[:, :3] * T[:, 3:4] * np.array(emit) * 2.6
             return lv * pul * 1.2 + fl * alpha
         layers.append((m, light))
+    spiral = None
+    if (TMP / f'{name}_spiral.npy').is_file() and key == 'bane':   # (the Bane's two flame streaks round its blade: tools/outlineweapon.py spiral_flames)
+        S = np.load(TMP / f'{name}_spiral.npy').astype(np.float32)   # k, s, u, x, y(through), z(up), alpha
+        ftx, grd = vtex('fxfirescrolltilegrey'), vtex('gradients/gradfirestream02')
+        ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
+        dense = []
+        for kk in np.unique(S[:, 0]):
+            G = S[S[:, 0] == kk]; nu1 = len(np.unique(G[:, 2])); G = G.reshape(-1, nu1, 7)
+            import cv2 as _cv
+            Gd = np.stack([_cv.resize(G[..., c], (nu1 * 6, G.shape[0] * 6), interpolation=_cv.INTER_LINEAR) for c in range(7)], -1).reshape(-1, 7)
+            dense.append(Gd)
+        D_ = np.concatenate(dense)
+        px = ((D_[:, 3] - box[0]) * k + ox_).astype(int); py = (size - ((D_[:, 5] - box[1]) * k + oy_)).astype(int)
+        cyv = np.median(D_[:, 4])
+        ok = (px >= 1) & (px < size - 1) & (py >= 1) & (py < size - 1)
+        behind = np.zeros(len(D_), bool); behind[ok] = (D_[ok, 4] < cyv) & (pid[py[ok], px[ok]] >= 0)
+        ok &= ~behind
+        px, py, D_ = px[ok], py[ok], D_[ok]
+        dens = np.zeros((size, size), np.float32); np.add.at(dens, (py, px), 1.0)
+        dens = _cv.GaussianBlur(dens, (0, 0), 1.2) + 1e-3
+        def spiral(t, px=px, py=py, D_=D_, dens=dens):
+            v = (1.0 - D_[:, 1]) * 3.0 + t / (0.9 + 0.15 * D_[:, 0])
+            T = look(ftx, np.stack([D_[:, 2], v], -1), wrap=True)
+            c = look(grd, np.stack([np.clip(T[:, 0], 0, 0.99), np.full(len(T), 0.5)], -1))[:, :3] * (T[:, 3] * D_[:, 6] * 2.2)[:, None]
+            acc = np.zeros((size, size, 3), np.float32)
+            for ch in range(3): np.add.at(acc[..., ch], (py, px), c[:, ch])
+            acc = _cv.GaussianBlur(acc, (0, 0), 1.2)
+            return acc / dens[..., None] * np.clip(dens[..., None] * 4, 0, 1)
     left = Image.new('RGB', (size, size), (33, 33, 36))
     if (ROOT / ref).is_file():
         rp = Image.open(ROOT / ref).convert('RGB')
@@ -168,6 +196,7 @@ def main(key, out, secs=6.0, size=640, fps=30):
         for m, fn in layers:
             if m is None: fr += fn(t)
             else: fr[m] += fn(t)
+        if spiral is not None: fr += spiral(t)
         im = Image.fromarray((np.clip(fr, 0, 1) ** (1 / 1.15) * 255).astype(np.uint8))
         both = Image.new('RGB', (size * 2, size)); both.paste(left, (0, 0)); both.paste(im, (size, 0))
         ff.stdin.write(both.tobytes())

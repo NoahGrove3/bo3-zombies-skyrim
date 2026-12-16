@@ -992,6 +992,46 @@ def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag=''):
     return fx.L
 
 
+def spiral_flames(name, K, turns=1.75, streaks=2, width=4.2, over=0.12):
+    """(Noah, Dec 15, 20:00: "A cool one for alduins bane would be 2 flame streaks spiraling around the blade rising to just above the
+    weapon then fading out and looping moving like real fire") two ribbons of Skyrim's own scrolling fire (FXFireScrollTileGrey in its fire
+    stream gradient) wound round the blade, half a turn apart, from its base to a little above its point; the fire runs up each ribbon
+    without end, fading in at the base and out above the point, soft at both edges. K: the blade's own points (kit frame, Z up)."""
+    import math
+    z0, z1 = float(K[:, 2].min()), float(K[:, 2].max())
+    zt = z1 + (z1 - z0) * over
+    cx = float(np.median(K[:, 0])); cy = float(np.median(K[:, 1]))
+    def halfw(z):   # the blade's own half-width at that height (narrowing to the point), the ribbon a little outside it
+        sel = np.abs(K[:, 2] - z) < (z1 - z0) * 0.03
+        return float(np.abs(K[sel, 0] - cx).max()) if sel.any() else 0.5
+    L = []; pts = []
+    nv, nu = 140, 4
+    for k in range(streaks):
+        L.append(f'shape {name}_spiral{k} tex=Effects\\FXFireScrollTileGrey.dds palette=Effects\\Gradients\\GradFireStream02.dds '
+                 f'color=1,1,1,1 scale=2.2 blend=add single=0 vscroll={0.9 + 0.15 * k:.2f}')   # (the texture's flames stand tip-up; v falls up the ribbon, so they run upward
+        for j in range(nv + 1):
+            s_ = j / nv; z = z0 + (zt - z0) * s_
+            r = max(halfw(min(z, z1)), 0.6) * 1.15 + 1.0 + 0.8 * s_
+            th = 2 * math.pi * (turns * s_ + k / streaks)
+            d = np.array([math.cos(th), math.sin(th) * 0.55, 0.0])   # (flattened like the blade: hugging its faces)
+            fade = math.sin(math.pi * min(1.0, s_ / 0.92)) ** 0.8 if s_ < 0.92 else 0.0
+            for i in range(nu + 1):
+                w_ = (i / nu - 0.5) * width * (1.0 - 0.5 * s_)
+                P = np.array([cx, cy, z]) + d * r + np.array([0, 0, w_])
+                edge = math.sin(math.pi * i / nu) ** 1.5
+                a_ = fade * edge
+                L.append(f'v {P[0]:.4f} {P[1]:.4f} {P[2]:.4f} {i / nu:.4f} {(1.0 - s_) * 3.0:.4f} 1 1 1 {a_:.3f}')
+                L.append(f'n {d[0]:.4f} {d[1]:.4f} 0.0000')
+                pts.append((k, s_, i / nu, P[0], P[1], P[2], a_))
+        for j in range(nv):
+            for i in range(nu):
+                a = j * (nu + 1) + i; b = a + nu + 1
+                L.extend([f't {a} {b} {a + 1}', f't {a + 1} {b} {b + 1}'])
+    np.save(pathlib.Path(__import__('tempfile').gettempdir()) / f'{name}_spiral.npy', np.array(pts, np.float32))
+    print(name, 'spiral flames:', streaks, 'streaks,', turns, 'turns, to %.1f' % zt)
+    return L
+
+
 def catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror):
     """(Noah, Dec 15, 19:06: "the Catylist wand liquid should be animated inside of the glass orb not painted on the model") the ball of
     his picture, lathe-turned, made glass: the brews painted in it taken out (clear, faintly smoky glass with its own highlights, the brass
@@ -1155,6 +1195,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     D = g.save(col_live, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
     G = g.save(col * vio[..., None] * ((0.0 if ball is not None else 0.22) if living else 1.0), f'{name}_g.dds')   # (the veins and the eye ring: always lit)
     live_L = live_layers(key, name, body, kit, vio, col, glow, emit, ball) if living else []
+    if key == 'bane': live_L += spiral_flames(name, kit(body['V'])[np.unique(body['F'][isb])])
     mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'}
     if key == 'bonegreatblade': mats['m0'] = f'diffuse={D} normal={Nn} spec=0.9 gloss=40 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
