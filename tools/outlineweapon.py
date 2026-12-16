@@ -1290,10 +1290,60 @@ def ext_textures():
         pts = np.array([(x_ + r_ * rng.uniform(0.5, 1.2) * math.cos(a_), y_ + r_ * rng.uniform(0.5, 1.2) * math.sin(a_)) for a_ in np.sort(rng.uniform(0, 2 * math.pi, 4))], np.int32)
         cv2.fillPoly(Gr, [pts], float(rng.uniform(0.5, 1.0)), cv2.LINE_AA)
     gritgap = save_g(Gr * gapenv, 'ext_gritgap.dds')
+    def star4p(r_, br):   # a small four-point star patch
+        n4 = int(r_ * 8) | 1; Y, Xx = np.mgrid[0:n4, 0:n4].astype(np.float32); c4 = n4 // 2; dx, dy = np.abs(Xx - c4), np.abs(Y - c4)
+        return (np.exp(-(dx * dy) / (r_ * 0.3) ** 2) * np.exp(-np.maximum(dx, dy) / (r_ * 1.3)) + np.exp(-(dx ** 2 + dy ** 2) / (2 * (r_ * 0.3) ** 2))) * br
+    # venom (the Sacrifice Knife): curling vapour of poison - torn fine filaments, a few heavy drops hanging in it
+    vb = np.clip((fbm(Hg, Wg, 8, 5, 5, 0.6) - 0.4) / 0.18, 0, 1); vf = np.clip((fbm(Hg, Wg, 6, 50, 4, 0.5) - 0.38) * 2.6, 0, 1)
+    Ve = vb * (0.35 + 0.75 * vf) * np.exp(-((ug - 0.5 - wand * 1.5) / 0.3) ** 2)
+    for _ in range(18):
+        y_ = rng.uniform(0, Hg); x_ = Wg * (0.5 + rng.normal(0, 0.1)); ry, rx = rng.uniform(22, 40), rng.uniform(12, 20)
+        Y, Xx = np.mgrid[0:int(ry * 3), 0:int(rx * 3)].astype(np.float32); e = ((Y - ry * 1.5) / ry) ** 2 + ((Xx - rx * 1.5) / rx) ** 2
+        stamp(Ve, y_, x_, np.clip(1.2 - e, 0, 1) ** 0.5)
+    venomgap = save_g(Ve * gapenv, 'ext_venomgap.dds')
+    # tears (the Grief Blade): tears of red light running down - long thin streaks, each ending in a bright drop
+    Te = np.zeros((Hg, Wg), np.float32)
+    for _ in range(40):
+        y_ = rng.uniform(0, Hg); x_ = Wg * (0.5 + rng.normal(0, 0.15)); L_ = rng.uniform(80, 260)
+        cv2.line(Te, (int(x_), int(y_)), (int(x_), int(y_ + L_)), 0.45, 2, cv2.LINE_AA)
+        cv2.ellipse(Te, (int(x_), int(y_ + L_)), (7, 12), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+    Te = np.clip(Te + cv2.GaussianBlur(Te, (0, 0), 5) * 0.6, 0, 1)
+    Te = np.vstack([Te[-Hg:], Te])[:Hg] if False else Te
+    tearsgap = save_g(Te * gapenv, 'ext_tearsgap.dds')
+    # runes (the Sealbreaker): broken seal-glyphs drifting - small angular rune strokes, hard lines, a thin glow
+    Ru = np.zeros((Hg, Wg), np.float32)
+    for _ in range(46):
+        y_ = rng.uniform(40, Hg - 40); x_ = Wg * (0.5 + rng.normal(0, 0.12)); sz = rng.uniform(18, 30)
+        for _ in range(int(rng.integers(2, 5))):
+            a_ = (rng.uniform(-1, 1) * sz, rng.uniform(-1, 1) * sz); b_ = (rng.uniform(-1, 1) * sz, rng.uniform(-1, 1) * sz)
+            cv2.line(Ru, (int(x_ + a_[0]), int(y_ + a_[1])), (int(x_ + b_[0]), int(y_ + b_[1])), 1.0, 3, cv2.LINE_AA)
+    Ru = np.clip(Ru + cv2.GaussianBlur(Ru, (0, 0), 6) * 0.7, 0, 1)
+    runegap = save_g(Ru * gapenv, 'ext_runegap.dds')
+    # dream (the Nightcaller's Scythe): a trail of dream-dust - fine glittering motes with a faint haze trailing behind them
+    Dr = np.clip((fbm(Hg, Wg, 6, 4, 4, 0.55) - 0.45) / 0.3, 0, 1) * 0.25 * np.exp(-((ug - 0.5 - wand) / 0.3) ** 2)
+    for _ in range(380):
+        stamp(Dr, rng.uniform(0, Hg), Wg * (0.5 + rng.normal(0, 0.14)), star4p(rng.uniform(1.6, 3.8), rng.uniform(0.4, 1.0)))
+    dreamgap = save_g(Dr * gapenv, 'ext_dreamgap.dds')
+    # arcane (the Arcane Maul): crackling arcane filaments - curling threads of force that loop and fork, a hard core and a glow
+    Ar = np.zeros((Hg, Wg), np.float32)
+    for _ in range(14):
+        y_ = rng.uniform(0, Hg); x_ = Wg * 0.5 + rng.uniform(-90, 90); a_ = rng.uniform(0, 6.28); pts_ = []
+        for j in range(70):
+            a_ += rng.normal(0, 0.45); x_ = float(np.clip(x_ + 9 * math.sin(a_), 40, Wg - 40)); y_ += 6 + 4 * abs(math.cos(a_)); pts_.append((x_, y_))
+        P_ = np.array(pts_)
+        for o_ in (0, Hg): cv2.polylines(Ar, [np.round(P_ - [0, o_]).astype(np.int32)], False, 1.0, 2, cv2.LINE_AA)
+    Ar = np.clip(Ar + cv2.GaussianBlur(Ar, (0, 0), 6) * 0.8, 0, 1)
+    arcanegap = save_g(Ar * gapenv, 'ext_arcanegap.dds')
+    # spell (the Spellbound Rapier): a thin line of spell-light along the blade, small four-point stars strung on it
+    Sp = np.exp(-((ug - 0.5 - wand * 0.5) / 0.012) ** 2) * (0.35 + 0.4 * noise(Hg, Wg, 60, 1))
+    for _ in range(70): stamp(Sp, rng.uniform(0, Hg), Wg * (0.5 + rng.normal(0, 0.05)), star4p(rng.uniform(3, 7), rng.uniform(0.6, 1.0)))
+    Sp = np.clip(Sp + cv2.GaussianBlur(Sp, (0, 0), 8) * 0.5, 0, 1)
+    spellgap = save_g(Sp * gapenv, 'ext_spellgap.dds')
     return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap, bolt=bolt,
                 acidgap=acidgap, glintgap=glintgap, steamgap=steamgap, watergap=watergap, veingap=veingap, tollgap=tollgap, incense=incense,
                 frostgap=frostgap, windgap=windgap, soulgap=soulgap, ashgap=ashgap,
-                chaingap=chaingap, mistgap=mistgap, galegap=galegap, snowgap=snowgap, gritgap=gritgap)
+                chaingap=chaingap, mistgap=mistgap, galegap=galegap, snowgap=snowgap, gritgap=gritgap,
+                venomgap=venomgap, tearsgap=tearsgap, runegap=runegap, dreamgap=dreamgap, arcanegap=arcanegap, spellgap=spellgap)
 
 
 def _ramp(s_, a, b):
@@ -1844,8 +1894,8 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     # (split: each face its own shape - one shape holds 65,535 triangles at most, and the greatblade's lattice runs past that on one face pair)
     group(f'{name}_front', 'm0', front & ~isb); group(f'{name}_back', 'm2' if split else 'm0', ~front & ~isb)
     group(f'{name}_bladef', 'm3', front & isb); group(f'{name}_bladeb', 'm5' if split else 'm3', ~front & isb)
-    grip = B['P'][1]
-    M.add(f'{name}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], (np.asarray(grip['F'])[:, ::-1] if mirror else np.asarray(grip['F'])))
+    grip = B['P'][1] if len(B['P']) > 1 else None   # (a shield has no handle turned on the lathe)
+    if grip is not None: M.add(f'{name}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], (np.asarray(grip['F'])[:, ::-1] if mirror else np.asarray(grip['F'])))
     TH, TW = tex   # (Dec 13: 4K for the wonders, 2K for the class weapons)
     rs = lambda A, i=cv2.INTER_AREA: cv2.resize(A, (TW, TH), interpolation=i)
     col = rs(B['col']).astype(np.float32); wbt = rs(B['wbt']); hgt = rs(B['height_full'])
@@ -1915,12 +1965,13 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     if key == 'bane':
         mats['m0'] = f'diffuse={D} normal={Nn} spec=1.0 gloss=55 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=2.2'
         mats['m3'] = f'diffuse={D} normal={Nn} spec=1.4 gloss=80 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=2.2'
-    gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
-    gf = gt / 255.0
-    gvio = glowmap(gf)
-    GD = g.save(gt, f'{name}_grip_d.dds'); GN = g.save(np.dstack([gn, 40 + 190 * (1 - gvio)]), f'{name}_grip_n.dds', True)
-    GG = g.save(gt * gvio[..., None] * (0.35 if living else 1.0), f'{name}_grip_g.dds')
-    mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit={emit} emitmult=1.6'
+    if grip is not None:
+        gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
+        gf = gt / 255.0
+        gvio = glowmap(gf)
+        GD = g.save(gt, f'{name}_grip_d.dds'); GN = g.save(np.dstack([gn, 40 + 190 * (1 - gvio)]), f'{name}_grip_n.dds', True)
+        GG = g.save(gt * gvio[..., None] * (0.35 if living else 1.0), f'{name}_grip_g.dds')
+        mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit={emit} emitmult=1.6'
     if w.get('gem3d') and len(w['gem3d']) > 2 and w['gem3d'][2] == 'star':
         # the star's own gold: white-hot at its heart to deep gold at its points (u = from the middle out), lit as its own light and
         # breathing (a shell of its own facets, pulsing)
@@ -1938,7 +1989,8 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         fxs_ = pw.Fx(); fxs_.mesh(f'{name}_starpulse tex={SP} color=1,1,1,1 scale=1.0 blend=add single=0 pulse=2.2,0.1,0.55',
                                   kit(body['V'][ids_] + Nb_ * 0.02), kit(Nb_), body['UV'][ids_], re_[Fs_], None)
         live_L += fxs_.L
-    if living and glow == 'catalyst':
+    if grip is None: pass
+    elif living and glow == 'catalyst':
         live_L += catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror)
     elif living and gvio.max() > 0.3:   # (a wand's runes down its turned shaft: alive the same way)
         live_L += live_layers(key, name, {'V': grip['V'], 'N': grip['N'], 'UV': grip['UV'], 'F': np.asarray(grip['F'])}, kit, gvio, gt, glow, emit, None, tag='_grip')

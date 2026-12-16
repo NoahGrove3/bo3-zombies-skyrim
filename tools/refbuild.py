@@ -24,7 +24,7 @@ PICS = {
     'bound': ('22', 0, 'tablet/bound.nif', 'WeaponMace', 'violet', '0.6,0.2,0.95'),
     'giantclub': ('26', -1, 'tablet/giantclub.nif', 'WeaponBack', 'ember', '0.6,0.5,0.36'),
     'keyhammer': ('41', -1, 'priests/vahlok_keyhammer.nif', 'WeaponBack', 'cyan', '0.62,0.72,0.9'),
-    'mistblade': ('42', -1, 'priests/nahkriin_mistblade.nif', 'WeaponSword', 'cyan', '0.92,0.95,1.0'),
+    'mistblade': ('42_clean', -1, 'priests/nahkriin_mistblade.nif', 'WeaponSword', 'cyan', '0.92,0.95,1.0'),
     'windcutter': ('43', -1, 'priests/volsung_windcutter.nif', 'WeaponSword', 'cyan', '0.6,0.95,1.0'),
     'glacier': ('44', -1, 'priests/zahkriisos_greatsword.nif', 'WeaponBack', 'cyan', '0.6,0.85,1.0'),
     'stormblade': ('45', 1, 'priests/otar_stormblade.nif', 'WeaponSword', 'cyan', '0.5,0.7,1.0'),
@@ -33,6 +33,8 @@ PICS = {
     'sealbreaker': ('48', 0, 'priests/hevnoraak_sealbreaker.nif', 'WeaponBack', 'violet', '0.45,1.0,0.45'),
     'nightcaller': ('49', 0, 'reapers/daedric.nif', 'WeaponBack', 'cyan', '0.5,0.42,1.0'),
     'arcanemaul': ('50', -1, 'priests/morokei_maul.nif', 'WeaponBack', 'cyan', '0.45,0.65,1.0'),
+    'rapier': ('04', 1, 'classweap/rapier.nif', 'WeaponSword', 'cyan', '0.6,0.8,1.0'),   # (Dec 16: the Spellbound Rapier, #4)
+    'wardshield': ('40', 0, 'tablet/wardshield.nif', 'SHIELD', 'gold', '1.0,0.8,0.4'),   # (Dec 16: the Dragonguard Ward-Shield, #40 - no grip: a shield)
 }
 
 
@@ -118,6 +120,8 @@ def main(keys):
                    black=True, rot=0, src=f'build/{key}/up4.png', src_crop=(0, 0), src_scale=2.0, mask=f'references/{key}/outline.png',
                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, keep_frac=0.002, mask_erode=1, **st,
                    _model=model, _prn=prn, _glow=glow, _emit=emit)
+        if prn == 'SHIELD':   # (a shield: no handle to turn, the whole face its plate)
+            cfg.pop('grip', None); cfg.pop('grip_x', None); cfg['bladepoly'] = [[0, mc.shape[0]], [mc.shape[1], mc.shape[0]], [mc.shape[1], 0], [0, 0]]
         (ROOT / 'build' / key / 'auto.json').write_text(json.dumps(cfg))
         print(key, '#' + n, 'crop', c.shape[1], 'x', c.shape[0], 'grip', st['grip'], st['grip_x'], 'length', cfg['length'], 'foot', cfg['foot'])
 

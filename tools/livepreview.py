@@ -124,7 +124,7 @@ def ext_overlay(key, box, size, k, pid):
                 'smoke': np.asarray(Image.open(WORK / 'ext_smoke.dds.png').convert('RGBA'), np.float32) / 255,
                 'smokegap': np.asarray(Image.open(WORK / 'ext_smokegap.dds.png').convert('RGBA'), np.float32) / 255,
                 'bolt': np.asarray(Image.open(WORK / 'ext_bolt.dds.png').convert('RGBA'), np.float32) / 255}
-        for nm_ in ('acidgap', 'glintgap', 'steamgap', 'watergap', 'veingap', 'tollgap', 'incense', 'ashgap', 'chaingap', 'mistgap', 'galegap', 'snowgap', 'gritgap', 'frostgap', 'windgap', 'soulgap', 'emberwisp', 'rimegap', 'shadowgap', 'arcgap', 'dreamgap', 'grit', 'venomgap'):
+        for nm_ in ('acidgap', 'glintgap', 'steamgap', 'watergap', 'veingap', 'tollgap', 'incense', 'ashgap', 'chaingap', 'mistgap', 'galegap', 'snowgap', 'gritgap', 'venomgap', 'tearsgap', 'runegap', 'dreamgap', 'arcanegap', 'spellgap', 'frostgap', 'windgap', 'soulgap', 'emberwisp', 'rimegap', 'shadowgap', 'arcgap', 'dreamgap', 'grit', 'venomgap'):
             if (WORK / f'ext_{nm_}.dds.png').exists(): texs[nm_] = np.asarray(Image.open(WORK / f'ext_{nm_}.dds.png').convert('RGBA'), np.float32) / 255
         grd = vtex('gradients/gradfirestream02')
         ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
@@ -311,12 +311,25 @@ def main_nif(key, out, label='', secs=6.0, size=720, fps=30):
     for pi, tx in enumerate(texs):
         m = pid == pi
         if m.any(): base[m] = np.clip(look(tx, UV[m] % 1.0) * sh[m, None] * 1.45, 0, 1)
+    # (Dec 16, 02:46: the painted light on the model breathing slowly in its own colour - tools/modelconv/fxbreathe: the glow shell's
+    # light (<name>_live.dds, else the glow map) eased from a low ember up to full and back over 5 s)
+    glow = np.zeros_like(base); gk = 0
+    for pi, nm_ in enumerate(groups):
+        m = pid == pi
+        if not m.any(): continue
+        rel = nm_.replace('\\', '/').lower()
+        for suf in ('_live.dds', '_g.dds'):
+            cand = [q for q in (ROOT / 'assets/fx/Textures').rglob('*' + pathlib.Path(rel).name.replace('_d.dds', suf))] if rel.endswith('_d.dds') else []
+            if cand:
+                gt = np.asarray(Image.open(cand[0]).convert('RGB'), np.float32) / 255
+                glow[m] = look(gt, UV[m] % 1.0) * (1.2 if suf == '_live.dds' else 2.0); gk += 1; break
     spiral = ext_overlay(key, box, size, k, pid)
     ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{size}x{size}', '-r', str(fps), '-i', '-',
                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out) + '.tmp.mp4'], stdin=subprocess.PIPE)
     for i in range(int(secs * fps)):
         t = i / fps
         fr = base.copy()
+        if gk: fr += glow * (0.1 + 0.9 * 0.5 * (1 - math.cos(2 * math.pi * t / 5.0)))
         if spiral is not None: fr += spiral(t)
         ff.stdin.write((np.clip(fr, 0, 1) ** (1 / 1.15) * 255).astype(np.uint8).tobytes())
     ff.stdin.close(); ff.wait()
