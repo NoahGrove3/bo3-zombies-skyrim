@@ -1309,10 +1309,10 @@ def exterior(key, name, K, kind, colour, gain=1.0):
                     UV[jv, iu] = (iu / (nu - 1) * 2, s_ * H_ / (2 * math.pi * r) * 2)
                     A[jv, iu] = _ramp(s_, 0.15, 0.2)
             strip(f'{name}_ext{k}', 'dust', P, UV, A, 2.2, 'u', per)
-    elif kind == 'smoke':   # (the scythe, the greatblade: "dark purple smoke trails like in the reference image ... animated"; 21:33 "too cube
-        # like ... a clean and pleasing flow"; 22:08 "very poorly done compared to the rest") tendrils of smoke rising off the blade's edge as
-        # real smoke does: each born thin at the steel, swelling as it climbs and leans away, curling in a slow S, thinning to a wisp - and
-        # each made of two ribbons crossed along its path, so it has body from every side
+    elif kind == 'smoke':   # (the scythe, the greatblade: "dark purple smoke trails like in the reference image ... animated"; 22:28: "I want
+        # their effects to move around the blade not a line coming off of the blade detached") smoke wound round the blade itself, hugging it:
+        # the blade's own middle line and width read from its two edges (base to point, the scythe's curve followed), three bands of smoke
+        # wrapping round it a little off the steel, flowing toward the point and thinning out there
         sc_ = 800.0 / max(np.ptp(K[:, 0]), H_)
         ox, oz = K[:, 0].min() - 2, z0 - 2
         img = np.zeros((int((H_ + 4) * sc_) + 4, int((np.ptp(K[:, 0]) + 4) * sc_) + 4), np.uint8)
@@ -1321,42 +1321,37 @@ def exterior(key, name, K, kind, colour, gain=1.0):
         cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
         c_ = max(cs, key=len)[:, 0, :].astype(np.float64) / sc_ + [ox, oz]
         c_ = cv2.GaussianBlur(c_.reshape(-1, 1, 2), (1, 0), 10).reshape(-1, 2)
-        tg = np.gradient(c_, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
-        nr = np.stack([tg[:, 1], -tg[:, 0]], 1); cen2 = c_.mean(0)
-        if np.mean(np.sum(nr * (c_ - cen2), 1)) < 0: nr = -nr
-        S_ = max(H_, float(np.ptp(K[:, 0])))
-        # born on the upper two thirds of the outline, never off its bottom (the guard)
-        cand = np.where(c_[:, 1] > z0 + H_ * 0.25)[0]
-        picks = cand[np.linspace(0, len(cand) - 1, 12).astype(int)]
-        for k, ii in enumerate(picks):
-            at = np.array([c_[ii, 0], cy, c_[ii, 1]])
-            out = np.array([nr[ii, 0], 0.0, nr[ii, 1]])
-            L_ = S_ * rng.uniform(0.18, 0.3); amp = S_ * rng.uniform(0.02, 0.04); ph = rng.uniform(0, 6.28)
-            nv = 40
-            path = []
+        n_ = len(c_)
+        base = int(np.argmin(c_[:, 1])); tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))
+        e1 = c_[(base + np.arange((tip - base) % n_ + 1)) % n_]; e2 = c_[(base - np.arange((base - tip) % n_ + 1)) % n_]
+        def resample(Q, m=160):
+            sg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; t_ = np.linspace(0, sg[-1], m)
+            return np.stack([np.interp(t_, sg, Q[:, 0]), np.interp(t_, sg, Q[:, 1])], 1)
+        A1, A2 = resample(e1), resample(e2)
+        mid = (A1 + A2) / 2; hw = np.linalg.norm(A1 - A2, axis=1) / 2
+        mid = cv2.GaussianBlur(mid.reshape(-1, 1, 2), (1, 0), 4).reshape(-1, 2)
+        hw = np.convolve(np.pad(hw, 10, mode='edge'), np.hanning(21) / np.hanning(21).sum(), mode='same')[10:-10]
+        tg = np.gradient(mid, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
+        nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
+        seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(mid, axis=0), axis=1))]; Ls = seg[-1]
+        thick = float(np.ptp(K[:, 1])) / 2 + Ls * 0.012
+        turns = max(2.0, Ls / (np.mean(hw) * 2 * math.pi) * 0.35)
+        nv, nu = len(mid), 5
+        for k in range(3):
+            P, UV, A = grid(nv, nu)
             for jv in range(nv):
-                s_ = jv / (nv - 1)
-                d_ = out * (1 - s_) * 0.7 + np.array([0, 0, 1.0]) * (0.3 + 0.7 * s_); d_ /= np.linalg.norm(d_)
-                path.append(d_)
-            pts = [at]
-            for jv in range(1, nv): pts.append(pts[-1] + path[jv] * L_ / (nv - 1))
-            pts = np.array(pts)
-            for cross in range(2):   # two ribbons crossed at right angles along the tendril
-                P, UV, A = grid(nv, 4)
-                for jv in range(nv):
-                    s_ = jv / (nv - 1)
-                    fwd = path[jv]
-                    side0 = np.cross(fwd, np.array([0, 1.0, 0])); side0 /= np.linalg.norm(side0) + 1e-9
-                    side1 = np.cross(fwd, side0); side1 /= np.linalg.norm(side1) + 1e-9
-                    side = side0 if cross == 0 else side1
-                    curl = side0 * math.sin(ph + s_ * 4.0) * amp * s_ + side1 * math.cos(ph + s_ * 3.0) * amp * 0.6 * s_
-                    wid = S_ * 0.085 * (0.25 + 0.75 * s_) * math.sin(math.pi * min(1.0, s_ * 1.02)) ** 0.6
-                    for iu in range(4):
-                        w_ = iu / 3 - 0.5
-                        P[jv, iu] = pts[jv] + curl + side * w_ * wid
-                        UV[jv, iu] = (iu / 3, (1 - s_) * 0.9 + cross * 0.37 + k * 0.13)
-                        A[jv, iu] = _ramp(s_, 0.15, 0.4) * math.sin(math.pi * iu / 3) ** 1.3
-                strip(f'{name}_ext{k * 2 + cross}', 'smoke', P, UV, A, 2.3, 'v', 3.2 + 0.25 * (k % 4))
+                s_ = seg[jv] / Ls
+                th = 2 * math.pi * (turns * s_ + k / 3)
+                rr = hw[jv] * 1.06 + Ls * 0.012
+                wid = Ls * 0.05 * (1 - 0.4 * s_)
+                for iu in range(nu):
+                    w_ = iu / (nu - 1) - 0.5
+                    q = mid[jv] + tg[jv] * w_ * wid
+                    off = nr[jv] * rr * math.cos(th)
+                    P[jv, iu] = (q[0] + off[0], cy + thick * 1.35 * math.sin(th), q[1] + off[1])
+                    UV[jv, iu] = (iu / (nu - 1), (1 - s_) * Ls / (Ls * 0.35))
+                    A[jv, iu] = _ramp(s_, 0.12, 0.25) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
+            strip(f'{name}_ext{k}', 'smoke', P, UV, A, 2.2, 'v', 2.8 + 0.4 * k)
     elif kind == 'cast_stars':   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
         R = max(np.ptp(K[:, 0]), H_ * 0.5) * 0.75
         cz = (z0 + z1) / 2

@@ -788,6 +788,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   moving towards the blade tip"; 9 scythe "dark purple smoke trails like in the reference image ... animated"; 10 greatblade "dark purple
   smoke and glowing runes and skull eyes". "all of the visuals should be visible from every angle and look real not just painted on
   because I want all players to see the same stuff when multiplayer is in" - every effect lives in the weapon's own model.
+  Then (21:33-22:28): the javelin's strands "separate strains not one connected spiral"; the Wandering Star's wand thinner, necked into
+  the star, and the star a clean cut 8-point gold star (gem3d 'star') - **#2 approved**; no outside effects on Whisper Edge and the Fallen
+  Star; the scythe's and greatblade's smoke "move around the blade not a line coming off of the blade detached" (bands wound round the
+  blade's own middle line, flowing to the point).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
