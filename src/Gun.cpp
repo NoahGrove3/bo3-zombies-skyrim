@@ -1636,7 +1636,7 @@ namespace coa
 		// (Noah, 2026-11-21: the Spectral Javelin, "hold to charge it like a bow draw") a javelin's throw is overhand: the arm
 		// raised back behind the head with the elbow bent and the shoulders turned away - held there for as long as you charge -
 		// then whipped over and forward, the shoulders turning through, let go above and ahead of the head
-		constexpr float kJavBack = 0.32f, kJavRelease = 0.47f, kJavLen = 0.9f;
+		constexpr float kJavBack = 0.32f, kJavRelease = 0.44f, kJavLen = 1.15f;   // (Dec 16: a quicker whip, a longer follow-through)
 		float Ease(float k) { k = std::clamp(k, 0.0f, 1.0f); return k * k * (3.0f - 2.0f * k); }
 		// the throw's channels at time t: the upper arm about your right (+ forward and up), the elbow's bend, the wrist's
 		// cock (- back, + the flick), the shoulders' turn (+ toward the throwing side, back)
@@ -1767,27 +1767,39 @@ namespace coa
 			// (Noah, Dec 15: "my players wrist looks broken when holding the throw in 3rd person ... it looks good in first person") third
 			// person takes the first person's cocked hold - the hand up beside the head, the javelin over the shoulder - drawn back a
 			// little further since the arm is seen whole
-			const RE::NiPoint3 uaCock = a_first ? nrm(r * 0.75f - up * 0.35f + f * 0.3f) : nrm(r * 0.8f - up * 0.3f + f * 0.05f);
-			const RE::NiPoint3 faCock = a_first ? nrm(up * 0.7f + f * 0.6f + r * 0.1f) : nrm(up * 0.8f + f * 0.4f + r * 0.1f);
-			const RE::NiPoint3 uaRel = nrm(aim * 0.75f + up * 0.5f + r * 0.35f), faRel = nrm(aim + up * 0.2f);
-			const RE::NiPoint3 uaFol = nrm(f * 0.8f - up * 0.35f + r * 0.05f), faFol = nrm(f * 0.7f - up * 0.6f - r * 0.25f);
-			constexpr float tFollow = 0.62f;
+			// (Dec 16, his: "Wind-up looks stiff, Throw has no follow-through, Wrist bends wrong") drawn further back over the shoulder with
+			// the forearm laid along the javelin's line (so the wrist has little to do), the body leaning back and turning away; held,
+			// the cocked arm breathes; whipped through fast, the arm carries on down and across the body after the release, the
+			// shoulders turning right through, before it comes home
+			const RE::NiPoint3 uaCock = a_first ? nrm(r * 0.75f - up * 0.3f + f * 0.2f) : nrm(r * 0.85f - up * 0.2f - f * 0.15f);
+			const RE::NiPoint3 faCock = a_first ? nrm(up * 0.55f + aim * 0.75f + r * 0.1f) : nrm(up * 0.6f + aim * 0.7f + r * 0.05f);
+			const RE::NiPoint3 uaRel = nrm(aim * 0.8f + up * 0.45f + r * 0.3f), faRel = nrm(aim + up * 0.15f);
+			const RE::NiPoint3 uaFol = nrm(f * 0.6f - up * 0.65f - r * 0.35f), faFol = nrm(f * 0.45f - up * 0.6f - r * 0.65f);
+			constexpr float tFollow = 0.78f;
 			RE::NiPoint3 ua, fa;
-			float w = 1.0f, turn = 0.0f;
+			float w = 1.0f, turn = 0.0f, lean = 0.0f;
 			if (t < kJavBack) {
 				const float k = Ease(t / kJavBack);
-				ua = mix(uaRest, uaCock, k), fa = mix(faRest, faCock, k), w = Ease(std::min(1.0f, t / 0.12f)), turn = 0.45f * k;
+				ua = mix(uaRest, uaCock, k), fa = mix(faRest, faCock, k), w = Ease(std::min(1.0f, t / 0.12f)), turn = 0.7f * k, lean = 0.18f * k;
+				if (g_throw.hold && t >= kJavBack - 0.01f) {   // (held cocked: a slow breath in the arm, never a statue)
+					static const auto t0 = std::chrono::steady_clock::now();
+					const float ph = std::chrono::duration<float>(std::chrono::steady_clock::now() - t0).count();
+					ua = nrm(ua + up * (0.035f * std::sin(ph * 2.4f)) + f * (0.02f * std::sin(ph * 1.7f)));
+				}
 			} else if (t < kJavRelease) {
 				const float k = Ease((t - kJavBack) / (kJavRelease - kJavBack));
-				ua = mix(uaCock, uaRel, k), fa = mix(faCock, faRel, k), turn = 0.45f - 0.7f * k;
+				ua = mix(uaCock, uaRel, k), fa = mix(faCock, faRel, k), turn = 0.7f - 1.15f * k, lean = 0.18f - 0.33f * k;
 			} else if (t < tFollow) {
 				const float k = Ease((t - kJavRelease) / (tFollow - kJavRelease));
-				ua = mix(uaRel, uaFol, k), fa = mix(faRel, faFol, k), turn = -0.25f;
+				ua = mix(uaRel, uaFol, k), fa = mix(faRel, faFol, k), turn = -0.45f - 0.15f * k, lean = -0.15f - 0.05f * k;
 			} else {
 				const float k = Ease((t - tFollow) / (kJavLen - tFollow));
-				ua = uaFol, fa = faFol, w = 1.0f - k, turn = -0.25f * (1.0f - k);
+				ua = uaFol, fa = faFol, w = 1.0f - k, turn = -0.6f * (1.0f - k), lean = -0.2f * (1.0f - k);
 			}
-			if (!a_first) TurnBone(a_root->GetObjectByName("NPC Spine2 [Spn2]"), AxisAngle(up, side * turn * w));
+			if (!a_first) {
+				TurnBone(a_root->GetObjectByName("NPC Spine2 [Spn2]"), AxisAngle(up, side * turn * w));
+				TurnBone(a_root->GetObjectByName("NPC Spine1 [Spn1]"), AxisAngle(r * side, -lean * w));   // (the lean back, then over)
+			}
 			auto* uab = a_root->GetObjectByName(L ? "NPC L UpperArm [LUar]" : "NPC R UpperArm [RUar]");
 			auto* fab = a_root->GetObjectByName(L ? "NPC L Forearm [LLar]" : "NPC R Forearm [RLar]");
 			auto* hd = a_root->GetObjectByName(L ? "NPC L Hand [LHnd]" : "NPC R Hand [RHnd]");
@@ -1809,7 +1821,7 @@ namespace coa
 					// (Noah, Dec 15: "the hand grip makes the wrist look broken when charging" in third person) the wrist bends at most 50
 					// degrees there - the rest of the javelin's line is left to the arm, as a real wrist would
 					float bend = std::atan2(sn, cs);
-					if (!a_first) bend = std::min(bend, 0.87f);
+					bend = std::min(bend, a_first ? 0.75f : 0.6f);   // (Dec 16: "Wrist bends wrong" - the forearm now carries the line; the wrist only finishes it)
 					if (sn > 1e-4f) TurnBone(hd, AxisAngle(ax * (1.0f / sn), bend * w));
 					// (Noah, Nov 26 night: "my players hands should be holding it palm facing towards the player not away") the hand
 					// rolled about the javelin's line so its palm (the hand bone's -Y) turns back toward you
