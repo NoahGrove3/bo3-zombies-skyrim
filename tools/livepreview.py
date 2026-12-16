@@ -115,9 +115,9 @@ def main(key, out, secs=6.0, size=640, fps=30):
             sw = vtex('swirltile'); sp = np.asarray(Image.open(ROOT / 'build/vanilla/textures/effects/fxglowysparksmoving.dds').convert('RGBA'), np.float32) / 255
             dx, dz = (gx - cx) / Rp, -(gy - cy) / Rp
             def ball_light(t, dx=dx, dz=dz, sw=sw, sp=sp):
-                el = int(t / 2.0) % 6; c = np.array(GLOBE[el]); casting = (t % 2.0) > 1.2
+                casting = (t % 2.0) > 1.2   # (all six brews at once: each sphere's sixths, as the game's vertex colours)
                 acc = np.zeros((size, size, 3), np.float32)
-                for rr, twist, us, vs, sc, a0, tex in ((0.84, 1.0, 2.6, 4.0, 1.6, 0.9, sw), (0.60, -1.4, -3.4, 5.5, 1.4, 0.8, sw), (1.12, 2.0, 0.6, 1.1, 2.2, 0.95, sp)):
+                for rr, twist, us, vs, sc, a0, tex, turn in ((0.84, 1.0, 2.6, 4.0, 1.6, 0.9, sw, 0.0), (0.60, -1.4, -3.4, 5.5, 1.4, 0.8, sw, 0.5), (1.12, 2.0, 0.6, 1.1, 2.2, 0.95, sp, 0.0)):
                     if tex is sp and not casting: continue
                     q = dx * dx + dz * dz; ins = q < rr * rr
                     zz = np.clip(dz / rr, -1, 1); ph = np.arccos(zz)
@@ -126,6 +126,8 @@ def main(key, out, secs=6.0, size=640, fps=30):
                         th = np.arctan2(sgn * y, dx) % (2 * np.pi)
                         u = th / (2 * np.pi) * 2 + twist * ph / np.pi + t / us; v = ph / np.pi + t / vs
                         T = look(tex, np.stack([u, v], -1), wrap=True)
+                        x6 = ((th / (2 * np.pi) + turn + 0.15 * ph / np.pi) % 1.0) * 6; i0 = x6.astype(int) % 6; w = x6 - np.floor(x6); w = w * w * (3 - 2 * w)
+                        G6 = np.array(GLOBE); c = G6[i0] * (1 - w[..., None]) + G6[(i0 + 1) % 6] * w[..., None]
                         fall = np.clip(y / rr, 0, 1)   # (falloff=1: faint where it turns edge-on)
                         br = (1.6 if casting else 0.85) if tex is sw else (0.8 + 0.4 * math.sin(t * 7) ** 2)
                         acc += (T[..., :3] * T[..., 3:4] * c * sc * a0 * br * 0.5)[...] * (fall * ins)[..., None]
@@ -141,16 +143,16 @@ def main(key, out, secs=6.0, size=640, fps=30):
         fu, fv = gx[m] / k * 0.09, (size - gy[m]) / k * 0.045
         alpha = (np.clip(gsoft * 1.6, 0, 1) * 0.85)[:, None]
         if glow == 'ember': ftex, grad = vtex('fxfirescrolltilegrey'), vtex('gradients/gradfirestream02')
-        else: ftex, grad = vtex('cloudtilefrostsmall'), None
+        else: ftex, grad = vtex('fxfirescrolltilegrey'), None
         def light(t, lv=lv, fu=fu, fv=fv, alpha=alpha, ftex=ftex, grad=grad):
-            pul = 0.35 + 1.1 * 0.5 * (1 - math.cos(2 * math.pi * t / period))
+            pul = 0.35 + ((1.45 if grad is not None else 2.1) - 0.35) * 0.5 * (1 - math.cos(2 * math.pi * t / period))
             if grad is not None:
                 T = look(ftex, np.stack([fu, fv + t / 1.6], -1), wrap=True)
                 g_ = T[:, 0] * T[:, 3]
                 fl = look(grad, np.stack([np.clip(g_, 0, 0.99), np.full(len(g_), 0.5)], -1))[:, :3] * g_[:, None] * 1.3
             else:
-                T = look(ftex, np.stack([fu + t / 7.0, fv + t / 3.0], -1), wrap=True)
-                fl = T[:, :3] * T[:, 3:4] * np.array(emit) * 1.4
+                T = look(ftex, np.stack([fu, fv + t / 1.6], -1), wrap=True)
+                fl = T[:, :3] * T[:, 3:4] * np.array(emit) * 2.6
             return lv * pul * 1.2 + fl * alpha
         layers.append((m, light))
     left = Image.new('RGB', (size, size), (33, 33, 36))

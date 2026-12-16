@@ -187,7 +187,8 @@ namespace Props
 				sg->SetAppCulled(cast && s.phase < 1);
 				if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(sg->GetGeometryRuntimeData().shaderProperty.get())) {
 					if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
-						m->baseColor = { kGlobeCol[el][0], kGlobeCol[el][1], kGlobeCol[el][2], m->baseColor.alpha };
+						// (Noah, Dec 15, 19:40: all six brews swirl at once - the beam pours them all; their colours are the spheres' own)
+						m->baseColor = { 1.0f, 1.0f, 1.0f, m->baseColor.alpha };
 						static std::unordered_map<RE::BSEffectShaderMaterial*, float> base;
 						const float b0 = base.try_emplace(m, m->baseColorScale).first->second;
 						m->baseColorScale = b0 * (cast ? (0.8f + 0.4f * pulse) : (s.phase == 2 ? 1.6f + 0.4f * pulse : 0.85f));

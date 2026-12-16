@@ -141,9 +141,9 @@ W = {
                     src='build/catalystwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/catalystwand/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(45, 0, 1267), grip_x=(0, 332), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(209, 44), (116, 44), (123, 34), (160, 9), (164, 9), (201, 33)]),
-    'wanderstarwand': dict(wrap_lin=True, length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+    'wanderstarwand': dict(defringe=10, star=((283, 292), [(0, 224), (45, 120), (90, 222), (135, 118), (180, 224), (225, 118), (270, 221), (315, 120)], 40, 380), star_holder_to=525, wrap_lin=True, length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
                     src='build/wanderstarwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/wanderstarwand/outline.png',
-                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(110, 0, 1248), grip_x=(0, 141), keep_frac=0.002, mask_erode=1,
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(128, 0, 1248), grip_x=(0, 141), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(130, 75), (112, 109), (27, 109), (10, 72), (23, 55), (67, 11), (71, 10), (114, 51), (128, 67)]),
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
@@ -242,6 +242,32 @@ def build(key, picture, out):
         if w.get('mask_erode'): mk_ = cv2.erode(mk_, np.ones((2 * w['mask_erode'] + 1,) * 2, np.uint8))   # (the picture's soft rim left off: no grey halo)
         mk_ = cv2.resize(mk_.astype(np.float32), (int(round(ws_ * w['src_scale'])), int(round(hs_ * w['src_scale']))), interpolation=cv2.INTER_LINEAR)
         mask = np.ascontiguousarray(np.rot90((mk_ > 127).astype(np.uint8), w['rot']))
+        if w.get('star'):   # (Noah, Dec 15, 19:42: the star cut on its own eight points, not the glow round it - its glow is the effect's)
+            (scx, scy), tips, rin, ycut = w['star']; f_ = w['src_scale'] / 4
+            P_ = []
+            for k_, (ang_, r_) in enumerate(tips):
+                a0_ = np.radians(ang_); P_.append((scx + r_ * np.sin(a0_), scy - r_ * np.cos(a0_)))
+                a1_ = np.radians(ang_ + 22.5); P_.append((scx + rin * np.sin(a1_), scy - rin * np.cos(a1_)))
+            st_ = np.zeros(mask.shape, np.uint8); cv2.fillPoly(st_, [np.round(np.array(P_) * f_).astype(np.int32)], 1)
+            mask = mask.copy(); yc_ = int(ycut * f_); mask[:yc_] = st_[:yc_]
+            # (the holder just below it: the picture's grey backdrop and the star's soft glow round its claws cut away by colour)
+            yc2_ = int(w['star_holder_to'] * f_)
+            sat_ = big.max(-1) - big.min(-1); lum_ = big.mean(-1)
+            bg_ = (sat_ < 72) & (lum_ > 88) & (lum_ < 168) & (big[..., 1] - big[..., 2] < 36)   # (the picture's warm grey backdrop)
+            bg_[:yc_] = False; bg_[yc2_:] = False
+            mask[bg_] = 0
+            mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+            n_, lab_, st2_, _ = cv2.connectedComponentsWithStats(mask); mask = (lab_ == 1 + st2_[1:, 4].argmax()).astype(np.uint8)
+        if w.get('defringe') and mask.shape == big.shape[:2]:   # (Noah, Dec 15, 19:42: "i can see the outline of the greay background around
+            # the star it needs to be cut cleaner like the reference image") the picture's grey backdrop caught inside the outline's rim -
+            # texels near the edge that are the backdrop's own colour (grey, unsaturated) - cut away, then the rim smoothed again
+            bgc = np.median(big[mask == 0], axis=0)
+            rim_ = (mask > 0) & (cv2.erode(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * w['defringe'] + 1,) * 2)) == 0)
+            sat_ = big.max(-1) - big.min(-1)
+            bgl = (np.abs(big - bgc).max(-1) < 34) & (sat_ < 30)
+            mask = mask.copy(); mask[rim_ & bgl] = 0
+            mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+            print(key, 'defringe: cut', int((rim_ & bgl).sum()), 'backdrop texels off the rim')
     elif w.get('polys'):   # (traced by hand: the picture's quarter grid, x2 at the worked size)
         mask = np.zeros(big.shape[:2], np.uint8)
         for P_ in w['polys'] + [w['bladepoly']]: cv2.fillPoly(mask, [np.round(np.array(P_, float) * 2).astype(np.int32)], 1)
@@ -950,7 +976,7 @@ def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag=''):
     seed = sum(map(ord, key))
     period = 1.8 + (seed % 9) * 0.15
     M_ = g.save(col * vio[..., None], f'{name}{tag}_live.dds')
-    n1 = shell(f'{root}{tag}_glow', f'tex={M_} color=1,1,1,1 scale=1.0 blend=add single=0 pulse={period:.2f},0.35,1.45',
+    n1 = shell(f'{root}{tag}_glow', f'tex={M_} color=1,1,1,1 scale=1.0 blend=add single=0 pulse={period:.2f},0.35,{1.45 if glow == "ember" else 2.1}',
                gv > 0.05, lambda ids: UV[ids], np.ones(len(V)))
     K = kit(V)
     flowuv = lambda ids: np.stack([K[ids, 0] * 0.09, K[ids, 2] * 0.045], 1)
@@ -958,7 +984,9 @@ def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag=''):
     if glow == 'ember':
         opts = 'tex=Effects\\FXFireScrollTileGrey.dds palette=Effects\\Gradients\\GradFireStream02.dds color=1,1,1,1 scale=1.3 blend=add single=0 vscroll=-1.6'
     else:
-        opts = f'tex=Effects\\CloudTileFrostSmall.dds color={emit},1 scale=1.4 blend=add single=0 vscroll=-3.0 uscroll=7.0'
+        # (Noah, Dec 15, 19:40: "alduins bane looks the best out of all of them. the other ones its way to hard to see the animated
+        # effects") the rest flow the Bane's way too - Skyrim's own fire scroll licking through them - in each weapon's own colour
+        opts = f'tex=Effects\\FXFireScrollTileGrey.dds color={emit},1 scale=2.6 blend=add single=0 vscroll=-1.6'
     n2 = shell(f'{root}{tag}_flow', opts, a > 0.05, flowuv, a)
     print(key, tag, 'live layers:', n1, 'glow +', n2, 'flow triangles')
     return fx.L
@@ -1008,22 +1036,30 @@ def catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror):
     R = min((z1 - z0) / 2, float(np.linalg.norm(K[:, :2] - cen[:2], axis=1).max()))
     print(name, 'glass ball: centre', cen.round(2), 'radius %.2f' % R, int(isg.sum()), 'glass triangles')
     L = []
-    def sphere(sname, tex, r, sc, us, vs, alpha, nu=36, nv=18, twist=0.0):
-        L.append(f'shape {sname} tex={tex} color=1,0.45,0.1,1 scale={sc} blend=add falloff=1 single=0 uscroll={us} vscroll={vs}')
+    # (Noah, Dec 15, 19:40: "the catalyst wand should swirl all the colors at the same time in the glass ball because the beam shoots all of
+    # them at once not cycling through them") the six brews round the ball at once, each its own sixth of each sphere blending into the next
+    # (poison, fire, frost, shock, deathbell, drain - src/WonderProps.inl kGlobeCol), the two spheres turned apart so they weave
+    brews = np.array([(0.35, 1.0, 0.25), (1.0, 0.42, 0.08), (0.45, 0.8, 1.0), (0.55, 0.65, 1.0), (0.6, 0.28, 1.0), (1.0, 0.12, 0.12)])
+    def brew(a):
+        x = (a % 1.0) * 6; i0 = int(x) % 6; w = x - int(x); w = w * w * (3 - 2 * w)
+        return brews[i0] * (1 - w) + brews[(i0 + 1) % 6] * w
+    def sphere(sname, tex, r, sc, us, vs, alpha, nu=36, nv=18, twist=0.0, turn=0.0):
+        L.append(f'shape {sname} tex={tex} color=1,1,1,1 scale={sc} blend=add falloff=1 single=0 uscroll={us} vscroll={vs}')
         for j in range(nv + 1):
             ph = math.pi * j / nv
             for i_ in range(nu + 1):
                 th = 2 * math.pi * i_ / nu
                 d = np.array([math.sin(ph) * math.cos(th), math.sin(ph) * math.sin(th), math.cos(ph)])
                 P = cen + r * d
-                L.append(f'v {P[0]:.4f} {P[1]:.4f} {P[2]:.4f} {i_ / nu * 2 + twist * j / nv:.4f} {j / nv:.4f} 1 1 1 {alpha:.2f}')
+                c_ = brew(i_ / nu + turn + 0.15 * j / nv)
+                L.append(f'v {P[0]:.4f} {P[1]:.4f} {P[2]:.4f} {i_ / nu * 2 + twist * j / nv:.4f} {j / nv:.4f} {c_[0]:.3f} {c_[1]:.3f} {c_[2]:.3f} {alpha:.2f}')
                 L.append(f'n {d[0]:.4f} {d[1]:.4f} {d[2]:.4f}')
         for j in range(nv):
             for i_ in range(nu):
                 a = j * (nu + 1) + i_; b = a + nu + 1
                 L.extend([f't {a} {b} {a + 1}', f't {a + 1} {b} {b + 1}'])
     sphere('Flpswirl0', 'Effects\\swirltile.dds', R * 0.84, 1.6, 2.6, 4.0, 0.9, twist=1.0)
-    sphere('Flpswirl1', 'Effects\\swirltile.dds', R * 0.60, 1.4, -3.4, 5.5, 0.8, twist=-1.4)
+    sphere('Flpswirl1', 'Effects\\swirltile.dds', R * 0.60, 1.4, -3.4, 5.5, 0.8, twist=-1.4, turn=0.5)
     sphere('Flpcast', 'Effects\\fxglowysparksmoving.dds', R * 1.12, 2.2, 0.6, 1.1, 0.95, twist=2.0)
     np.save(pathlib.Path(__import__('tempfile').gettempdir()) / 'catalystwand_ballgeo.npy', np.r_[cen, R])
     return L
