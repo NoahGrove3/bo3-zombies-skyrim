@@ -1930,6 +1930,14 @@ namespace coa
 						close.push_back({ a.get(), d, -1 });
 					}
 				}
+				// (Dec 16, his: "display the summon's name and their health above their head") your own - summons, the Bonelord, anyone
+				// on your side: name and bar always (row -3)
+				for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
+					auto a = h.get();
+					if (!a || a.get() == a_player || a->IsDead() || a->IsDisabled() || !a->Is3DLoaded() || !a->IsPlayerTeammate()) continue;
+					const float d = a->GetPosition().GetDistance(pp);
+					if (d < 2600.0f) close.push_back({ a.get(), d, -3 });
+				}
 				// (Noah, Dec 14: "remove the boss heath bar on the top of the screen only keep it above the enemies head" and "Make sure the
 				// debuff icons show up for boss health bars too") the boss: its bar over its head, always, with its debuffs (row -2)
 				if (auto b = g_boss.handle.get(); b && !b->IsDead() && !b->IsDisabled() && b->Is3DLoaded()) {
@@ -1949,20 +1957,21 @@ namespace coa
 					}
 					auto*      av = n.a->AsActorValueOwner();
 					const bool boss = n.row == -2;
-					const bool other = n.row < 0 && !boss;
+					const bool ally = n.row == -3;
+					const bool other = n.row < 0 && !boss && !ally;
 					const bool champ = !other && !boss && g_champ.handle.get().get() == n.a;
-					const bool great = boss || (!other && (gen::kEnemies[n.row].kind == 1 || gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].elite || champ));
+					const bool great = boss || (!other && !ally && (gen::kEnemies[n.row].kind == 1 || gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].elite || champ));
 					Hud::State::EnemyBar b;
 					b.x = x, b.y = 1.0f - y;
 					b.id = n.a->GetFormID();
 					b.frac = std::clamp(av->GetActorValue(RE::ActorValue::kHealth) / std::max(1.0f, av->GetPermanentActorValue(RE::ActorValue::kHealth)), 0.0f, 1.0f);
 					b.scale = std::clamp(900.0f / std::max(300.0f, n.d), 0.45f, 1.0f) * (great ? 1.25f : 1.0f);
-					b.name = other || boss ? std::string(n.a->GetDisplayFullName()) : champ ? g_champ.name : great ? std::string(gen::kEnemies[n.row].label) : std::string();
-					b.rank = other ? 3 : champ || boss ? 2 : great ? 1 : 0;
+					b.name = other || boss || ally ? std::string(n.a->GetDisplayFullName()) : champ ? g_champ.name : great ? std::string(gen::kEnemies[n.row].label) : std::string();
+					b.rank = ally ? 4 : other ? 3 : champ || boss ? 2 : great ? 1 : 0;
 					b.color = 0xC03028;  // every foe bleeds red; toughness shows as fire round the plate
 					b.debuffs = Gun::DebuffsOf(b.id);
 					for (int k = 0; k < 8; ++k) b.debuffLeft[k] = (b.debuffs & (1u << k)) ? Gun::DebuffLeft(b.id, k) : 0.0f;
-					b.fury = other ? 0 : champ || boss ? 3 : (gen::kEnemies[n.row].elite || gen::kEnemies[n.row].kind == 1) ? 2 : (gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].specialRound) ? 1 : 0;
+					b.fury = other || ally ? 0 : champ || boss ? 3 : (gen::kEnemies[n.row].elite || gen::kEnemies[n.row].kind == 1) ? 2 : (gen::kEnemies[n.row].kind == 2 || gen::kEnemies[n.row].specialRound) ? 1 : 0;
 					bars.push_back(std::move(b));
 				}
 			}
@@ -2709,11 +2718,19 @@ namespace coa
 			if (auto* pl = RE::ProcessLists::GetSingleton())
 				for (auto* list : { &pl->highActorHandles, &pl->middleHighActorHandles, &pl->middleLowActorHandles, &pl->lowActorHandles })
 					for (auto& h : *list)
-						if (auto a = h.get()) held.insert(a.get());
+						if (auto a = h.get()) {
+							held.insert(a.get());
+							// (Dec 16, his crash: a summon's movement still chasing a zombie already let go - "Deranged Zombie", FormID 0, in
+							// MovementControllerNPC) whatever any actor still has as its combat target is still held
+							if (auto tgt = a->GetActorRuntimeData().currentCombatTarget.get()) held.insert(tgt.get());
+						}
+			// (and once free, it stays free 2 s before it goes: nothing of the game's let go of it only this moment)
+			static std::unordered_map<RE::Actor*, float> freeFor;
+			std::erase_if(freeFor, [&](const auto& e) { return std::none_of(g_purge.begin(), g_purge.end(), [&](const auto& g) { auto x = g.first.get(); return x && x.get() == e.first; }); });
 			auto safe = [&](RE::Actor* a) {
-				if (a->Is3DLoaded() || held.contains(a)) return false;
 				const auto& rd = a->GetActorRuntimeData();
-				return !rd.movementController && !rd.combatController;
+				if (a->Is3DLoaded() || held.contains(a) || rd.movementController || rd.combatController) { freeFor.erase(a); return false; }
+				return (freeFor[a] += step) >= 2.0f;
 			};
 			for (auto& [h, t] : g_purge) {
 				if (t <= -1.0e8f) continue;

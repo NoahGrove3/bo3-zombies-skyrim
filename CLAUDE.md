@@ -857,6 +857,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the sharpness fix on the other 18 picture-built weapons his pick **Yes, rebuild all** - approved from their reel. Installed with the game closed
   (his "Now, the game is closed"): every model, texture and sound changed since d050726 (496 files) and the plugin of build 937f52d (the
   Spellsword element gate). Next: his test of all the weapons in game.
+- **His playtest, Dec 16 (16:18) and his picks:** summons - the Spectral Wolves' hand "should be the color of the spell": his pick **Dark
+  violet for all six** (Skyrim's reanimate hand); the "red explosion on impact" (the dark blast where a summon rose) gone; the wolves ran off
+  and roamed, the Ghost Warrior was "a normal guy casting spells" (bandit-mage templates) - every summon now on its own AI (aggressive,
+  foolhardy, helps allies, follows you with Skyrim's HowlSummonedWolfFollowPlayer), the ghosts Skyrim's ghost warriors; "max summons out at a
+  time should be 4" (Legendary too); "display the summon's name and their health above their head instead of the A in the line" (no
+  activate prompt; a violet bar and name over each of yours); one cast no longer calls two. His crash: a summon chasing a zombie already
+  let go - nothing is deleted while any actor still targets it, and only 2 s after the game lets it go. Tiers - "the base version should
+  have no flaming skull eyes or rune glow. That should be tier 1, and then tier 2 would be the wisps ... tier 3 would be the full
+  animation": his pick **Yes, all class weapons** (Base unlit; Tier I the glow map and glow shells; Tier II + its Tier II effect and
+  particles; Legendary the full look), the same in the hand, put away and in the inventory's model; the inventory card **tier dots under
+  the weapon name**; the inspect turned about the weapon's solid body (it swung off screen round its effects' bounds), for every modded
+  weapon; the crosshair hidden while any menu is up. The D-pad fast scroll: his pick **Remove it** - its cause not yet found.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

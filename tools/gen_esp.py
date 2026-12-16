@@ -666,17 +666,20 @@ for key, label, text, cast, cost, elem, hand, stream, at in SWORD_SPELLS:
     _hand_spell('sword_', key, label, text, cast, cost, fid('ARTO', 'sword_' + key), f'sm_spellsword_{key}_1')
 # (Noah, Dec 15: the Necromancer's six undead, tools/esp_ids.py NECRO_SUMMONS) each a tap cast (the throw, its hand in Skyrim's dark
 # paralysis art); what it calls up and for how long is ours (src/NecroSummons.inl) - each tier's creature our own record on Skyrim's own
-arto('necro_hand', 'magic\\paralyzemasshandeffects.nif', 0)
+arto('necro_hand', 'magic\\reanimatehandfx01.nif', 0)   # (Dec 16, his pick: dark violet for all six - Skyrim's reanimate hand)
 for key, label, text, cost, tiers, at in NECRO_SUMMONS:
     _hand_spell('necro_', key, label, text, 1, cost, fid('ARTO', 'necro_hand'), f'sm_summoner_{key}_1')
     if not tiers[0]: continue
     for t, tmpl in enumerate(tiers):
         acbs = bytearray(tsub('npc_draugr', 'ACBS'))
         struct.pack_into('<I', acbs, 0, 0x4010)
-        struct.pack_into('<H', acbs, 18, 0x1F3F)
+        # (Dec 16, his test: the ghost "a normal guy casting spells", the wolves running off and roaming) their factions, AI and
+        # packages no longer the template's: ours - aggressive, foolhardy, helps friends and allies, following you (Skyrim's
+        # HowlSummonedWolfFollowPlayer); the ghosts Skyrim's own ghost warriors, not bandit mages
+        struct.pack_into('<H', acbs, 18, 0x1F3F & ~(0x4 | 0x10 | 0x20))
         recs['NPC_'].append(record('NPC_', fid('NPC_', f'necro_{key}_{t}'), [sub('EDID', z(f'COA_Necro_{key}_{t}')), sub('OBND', tsub('npc_draugr', 'OBND')), sub('ACBS', bytes(acbs)),
-             sub('TPLT', struct.pack('<I', tmpl)), sub('RNAM', tsub('npc_draugr', 'RNAM')), sub('AIDT', tsub('npc_draugr', 'AIDT')),
-             sub('CNAM', tsub('npc_draugr', 'CNAM')), sub('FULL', z(label.replace('Raise ', ''))), sub('DATA', b''), sub('DNAM', tsub('npc_draugr', 'DNAM')),
+             sub('TPLT', struct.pack('<I', tmpl)), sub('RNAM', tsub('npc_draugr', 'RNAM')), sub('AIDT', struct.pack('<8BIII', 1, 4, 50, 0, 0, 2, 0, 0, 0, 0, 0)),
+             sub('PKID', struct.pack('<I', 0x0010ACD1)), sub('CNAM', tsub('npc_draugr', 'CNAM')), sub('FULL', z(label.replace('Raise ', ''))), sub('DATA', b''), sub('DNAM', tsub('npc_draugr', 'DNAM')),
              sub('NAM5', tsub('npc_draugr', 'NAM5')), sub('NAM6', struct.pack('<f', 1.0)), sub('NAM7', tsub('npc_draugr', 'NAM7')),
              sub('NAM8', tsub('npc_draugr', 'NAM8')), sub('QNAM', tsub('npc_draugr', 'QNAM'))]))
 # (Dec 15: Bound Pact - each kind of undead out lends you its gift, an ability of ours, given and taken by src/NecroSummons.inl)
@@ -2048,8 +2051,8 @@ for key, spell, label, tmpl, cost in CONJURE:
     struct.pack_into('<I', acbs, 0, 0x4010)    # summonable, its stats worked out by level
     struct.pack_into('<H', acbs, 18, 0x1F3F)   # its template's everything but its name (base data) and the unused model flag
     nsubs = [sub('EDID', z('COA_Conj_' + key)), sub('OBND', tsub('npc_draugr', 'OBND')), sub('ACBS', bytes(acbs)),
-             sub('TPLT', struct.pack('<I', tmpl)), sub('RNAM', tsub('npc_draugr', 'RNAM')), sub('AIDT', tsub('npc_draugr', 'AIDT')),
-             sub('CNAM', tsub('npc_draugr', 'CNAM')), sub('FULL', z(label)), sub('DATA', b''), sub('DNAM', tsub('npc_draugr', 'DNAM')),
+             sub('TPLT', struct.pack('<I', tmpl)), sub('RNAM', tsub('npc_draugr', 'RNAM')), sub('AIDT', struct.pack('<8BIII', 1, 4, 50, 0, 0, 2, 0, 0, 0, 0, 0)),
+             sub('PKID', struct.pack('<I', 0x0010ACD1)), sub('CNAM', tsub('npc_draugr', 'CNAM')), sub('FULL', z(label)), sub('DATA', b''), sub('DNAM', tsub('npc_draugr', 'DNAM')),
              sub('NAM5', tsub('npc_draugr', 'NAM5')), sub('NAM6', struct.pack('<f', 1.0)), sub('NAM7', tsub('npc_draugr', 'NAM7')),
              sub('NAM8', tsub('npc_draugr', 'NAM8')), sub('QNAM', tsub('npc_draugr', 'QNAM'))]
     recs['NPC_'].append(record('NPC_', fid('NPC_', 'conj_' + key), nsubs))

@@ -169,6 +169,7 @@ namespace coa
 		std::string_view ItemArt(const RE::TESForm* a_w);                 // the look an item wears (the inventory's model)
 		void             Pulse();   // a cast: the wand's glowing tip swells and settles
 		void             CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w);   // its parts for the tier it's at
+		void             ClassTierModel(RE::NiAVObject* a_root, const RE::TESForm* a_w);   // (Dec 16) a class weapon's own model at its tier (Base unlit .. Legendary)
 		void             SpellModels();   // (Nov 29) every spell of ours its own animated model in the Magic menu (data loaded)
 		void             Shatter(const RE::NiPoint3& a_at, float a_radius);   // (Dec 14) the Spectral Javelin's burst
 		void             Wake(const RE::NiPoint3& a_at, const RE::NiPoint3& a_v, float a_dt);   // its wake in flight

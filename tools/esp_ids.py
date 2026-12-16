@@ -111,7 +111,7 @@ SWORD_SPELLS = [
 NECRO_SUMMONS = [
     ('wolves', 'Spectral Wolves', 'Call a spectral wolf from the dark for 60 s. Each tier a stronger one. Legendary: two come.', 40, [0x000640B5] * 4, -1),
     ('draugr', 'Raise Draugr', 'Raise a draugr from its tomb for 60 s: a wight, then a deathlord, then a death overlord. Legendary: two rise.', 60, [0x0003B549, 0x0003B549, 0x0004247E, 0x0004247F], 2),
-    ('ghost', 'Ghost Warrior', 'Call a ghost warrior of old for 60 s. Each tier a stronger one. Legendary: two come.', 60, [0x00039D31, 0x00039D43, 0x00039D51, 0x00039D58], 4),
+    ('ghost', 'Ghost Warrior', 'Call a ghost warrior of old for 60 s. Each tier a stronger one. Legendary: two come.', 60, [0x000DE517, 0x000DE519, 0x000CD643, 0x000CD643], 4),
     ('wrathman', 'Wrathman', 'Call a Wrathman out of the Soul Cairn for 60 s. Each tier stronger. Legendary: two come.', 80, [0x020045B4] * 4, 6),
     ('bonelord', 'Bonelord', 'Raise the Bonelord, a colossus of bone wreathed in violet fire. One at a time. Each tier stronger.', 120, [0] * 4, 8),
     ('dragonpriest', 'Dragon Priest', 'Call a Dragon Priest out of its barrow for 60 s. Each tier stronger. Legendary: two come.', 120, [0x0010FC15] * 4, 9),

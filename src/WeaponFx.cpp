@@ -592,6 +592,62 @@ namespace coa::WeaponFx
 			const bool cull = f <= 0.0f;
 			if (a_n->GetAppCulled() != cull) a_n->SetAppCulled(cull);
 		}
+		// (Dec 16, his test: "the base version should have no flaming skull eyes or rune glow. That should be tier 1, and then tier 2 would
+		// be the wisps that rotate around the next layer of the animation, and then tier 3 would be the full animation" - his pick: every
+		// class weapon the same four steps) a class weapon's parts at its tier: Base nothing lit; Tier I its glow (the glow map's eyes,
+		// runes and cracks, and its _glow / _flow / _pulse shells); Tier II + its Tier II effect and particles; Legendary its full look.
+		// -1: not a tier part. (The Spellsword's Rapier keeps its element's colour from Tier I.)
+		int ClassPart(std::string_view n, int a_tier, bool a_fight, bool a_casting)
+		{
+			constexpr auto npos = std::string_view::npos;
+			if (n.starts_with("PSYS_t") && n.size() >= 9) return a_tier >= std::max(n[6] - '0', 2) && (n[8] != 'f' || a_fight) ? 1 : 0;
+			const bool cast = n.find("_cast") != npos;
+			const auto et = n.find("_et");
+			if (et != npos && et + 3 < n.size() && n[et + 3] >= '1' && n[et + 3] <= '3') {
+				const int t = n[et + 3] - '0';
+				const auto el = n.find("_el");
+				if (el != npos && el + 3 < n.size() && n[el + 3] >= '0' && n[el + 3] <= '9') {
+					const int want = n[el + 3] - '0', has = Classes::SpellswordElement();
+					return t == a_tier && (want == 9 ? has < 0 : has == want) && (!cast || a_casting) ? 1 : 0;
+				}
+				return t == a_tier && t >= 2 && (!cast || a_casting) ? 1 : 0;
+			}
+			if (cast) return a_casting && a_tier >= 2 ? 1 : 0;
+			if (n.find("_glow") != npos || n.find("_flow") != npos || n.find("_pulse") != npos) return a_tier >= 1 ? 1 : 0;
+			return -1;
+		}
+		// its glow map's light (the eyes, runes and cracks painted to glow) put out below Tier I, and given back from it
+		std::unordered_map<RE::BSLightingShaderProperty*, RE::NiColor> g_dark;
+		void GlowGate(RE::NiAVObject* a_root, bool a_on)
+		{
+			if (!a_root || (a_on && g_dark.empty())) return;
+			if (g_dark.size() > 4096) g_dark.clear();   // (the inventory's models come and go: never let it grow)
+			RE::BSVisit::TraverseScenegraphGeometries(a_root, [&](RE::BSGeometry* g) {
+				auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+				if (!lp || !lp->emissiveColor) return RE::BSVisit::BSVisitControl::kContinue;
+				auto& c = *lp->emissiveColor;
+				const auto it = g_dark.find(lp);
+				if (!a_on) {
+					if (it == g_dark.end()) g_dark.emplace(lp, c);
+					c.red = c.green = c.blue = 0.0f;
+				} else if (it != g_dark.end()) {
+					if (c.red == 0.0f && c.green == 0.0f && c.blue == 0.0f) c = it->second;
+					g_dark.erase(it);
+				}
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
+		// the same, at once (no easing), on a model not in the hand: the inventory's turning model, the weapon at your hip or back
+		void TierStatic(RE::NiAVObject* a_root, int a_tier)
+		{
+			if (!a_root || a_tier < 0) return;
+			RE::BSVisit::TraverseScenegraphObjects(a_root, [&](RE::NiAVObject* o) {
+				const int r = ClassPart(o->name.c_str() ? o->name.c_str() : "", a_tier, false, false);
+				if (r >= 0 && o->GetAppCulled() != (r == 0)) o->SetAppCulled(r == 0);
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+			GlowGate(a_root, a_tier >= 1);
+		}
 		void PsysGate(int a_view, float a_dt)
 		{
 			if (g_psysFade.size() > 512) g_psysFade.clear();   // (models come and go: never let it grow)
@@ -604,12 +660,14 @@ namespace coa::WeaponFx
 				auto* host = Host(p->Get3D(a_view == 1), nullptr, hand == 1);
 				if (!host) continue;
 				int tier = Kit::TierOfWeapon(held);
+				const bool cls = tier >= 0;   // (a class weapon: Dec 16's four steps)
 				if (tier < 0) tier = 3;   // (wonders, the Tablet's and the priests' weapons: all of it)
+				GlowGate(host, !cls || tier >= 1);
 				for (auto& ch : host->GetChildren()) {
 					if (!ch) continue;
 					const std::string_view n = ch->name.c_str();
 					if (!n.starts_with("PSYS_t") || n.size() < 9) continue;
-					const int need = n[6] - '0';
+					const int need = cls ? std::max(n[6] - '0', 2) : n[6] - '0';
 					const bool fightOnly = n[8] == 'f';
 					const bool show = tier >= need && (!fightOnly || fight);
 					PsysFadeTo(ch.get(), show, a_dt);
@@ -634,8 +692,14 @@ namespace coa::WeaponFx
 					// hand it should be grey") <model>_et<n>_el<e>: the Rapier's look for the touch beside it (0 Flame .. 5 Gale, 9 none - silver)
 					const auto el = n.find("_el");
 					const bool elem = el != std::string_view::npos && el + 3 < n.size() && n[el + 3] >= '0' && n[el + 3] <= '9';
+					const int part = cls ? ClassPart(n, tier, fight, casting) : -1;
+					if (part >= 0 && !n.starts_with("PSYS_t")) {
+						// (the glow shells breathe by their own controllers - shown or hidden whole, never faded over their breathing)
+						if (!cast && !tiered) { if (ch->GetAppCulled() != (part == 0)) ch->SetAppCulled(part == 0); }
+						else PsysFadeTo(ch.get(), part == 1, a_dt);
+					}
 					if (n.find("_ext") == std::string_view::npos && !cast && !tiered && !elem && n.find("_rar") == std::string_view::npos) continue;
-					if (cast || tiered || elem) {   // (every gate at once - one fade, never two pulling against each other)
+					if (part < 0 && (cast || tiered || elem)) {   // (every gate at once - one fade, never two pulling against each other)
 						bool show = true;
 						if (cast) show = show && casting;
 						if (tiered) show = show && tier == n[et + 3] - '0';
@@ -875,6 +939,10 @@ namespace coa::WeaponFx
 		}
 		logger::info("spell models: {} spells show their own model in the Magic menu ({} not here)", n, missing);
 	}
+	void ClassTierModel(RE::NiAVObject* a_root, const RE::TESForm* a_w)
+	{
+		if (a_root && a_w) TierStatic(a_root, Kit::TierOfWeapon(a_w));
+	}
 	void CullForTier(RE::NiAVObject* a_obj, const RE::TESForm* a_w)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -897,6 +965,33 @@ namespace coa::WeaponFx
 		last = nowT;
 		const auto* cam = RE::PlayerCamera::GetSingleton();
 		const int view = cam && cam->IsInFirstPerson() ? 1 : 0;   // (the trail follows the blade you see)
+		// (Dec 16, his test: "The Summoner's Scythe shows the tier 3 weapon animation when I first equip it, and then it goes away to the
+		// base version when I draw it") a class weapon put away - at your hip or on your back - wears its tier too, four times a second
+		if (static float every = 0; p && p->Is3DLoaded() && !ok && (every -= dt) <= 0) {
+			every = 0.25f;
+			for (const bool left : { false, true }) {
+				auto* w = p->GetEquippedObject(left);
+				const int t = w && w->IsWeapon() ? Kit::TierOfWeapon(w) : -1;
+				if (t < 0) continue;
+				const auto id = fmt::format("{:08X}", w->GetFormID()), idl = fmt::format("{:08x}", w->GetFormID());
+				bool found = false;
+				std::string seen;
+				for (const bool fp : { false, true }) {
+					if (!p->Get3D(fp)) continue;
+					RE::BSVisit::TraverseScenegraphObjects(p->Get3D(fp), [&](RE::NiAVObject* o) {
+						const std::string_view n = o->name.c_str() ? o->name.c_str() : "";
+						if (!o->AsNode() || !n.starts_with("Weapon")) return RE::BSVisit::BSVisitControl::kContinue;
+						if (n.find(id) == std::string_view::npos && n.find(idl) == std::string_view::npos) {
+							if (seen.size() < 200) seen += std::string(n) + "; ";
+							return RE::BSVisit::BSVisitControl::kContinue;
+						}
+						TierStatic(o, t), found = true;
+						return RE::BSVisit::BSVisitControl::kContinue;
+					});
+				}
+				if (static int told = 0; !found && told++ < 3) logger::info("weaponfx: {} put away - its model not found by name (seen: {})", w->GetName(), seen);
+			}
+		}
 		for (int hand = 0; hand < 2; ++hand) {
 			auto* held = ok ? p->GetEquippedObject(hand == 1) : nullptr;
 			const auto art = held && held->IsWeapon() ? ArtFor(held, hand == 1) : std::string_view{};

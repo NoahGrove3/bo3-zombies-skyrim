@@ -3088,7 +3088,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					pale = b.frac > pale ? b.frac : std::max(b.frac, pale - dt * 0.5f);
 					in = std::min(1.0f, in + dt * 6.0f);
 					const float  sc = std::clamp(b.scale, 0.6f, 1.4f);
-					const float  w = std::round((b.rank == 2 ? 120.0f : b.rank == 1 ? 96.0f : 72.0f) * k * sc), h = std::max(2.0f, std::round((b.rank >= 1 && b.rank <= 2 ? 5.0f : 4.0f) * k * sc));
+					const float  w = std::round((b.rank == 2 ? 120.0f : b.rank == 1 || b.rank == 4 ? 96.0f : 72.0f) * k * sc), h = std::max(2.0f, std::round((b.rank >= 1 && b.rank <= 2 ? 5.0f : 4.0f) * k * sc));
 					const ImVec2 c{ std::round(b.x * size.x), std::round(b.y * size.y) };
 					const ImVec2 a{ c.x - w * 0.5f, c.y - h * 0.5f }, z{ c.x + w * 0.5f, c.y + h * 0.5f };
 					const float  al = in;
@@ -3096,7 +3096,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					if (!Hud::kTally) dl->AddRect({ a.x - 2 * k, a.y - 2 * k }, { z.x + 2 * k, z.y + 2 * k }, Fade(kGoldDim, al), 0.0f, 0, 1.0f);       // the bronze hairline (Ember Tally: none)
 					dl->AddRectFilled(a, z, Fade(IM_COL32(40, 14, 14, 200), al));                                                   // the trough
 					if (pale > b.frac) dl->AddRectFilled({ a.x + w * b.frac, a.y }, { a.x + w * pale, z.y }, Fade(IM_COL32(232, 214, 186, 170), al));
-					const ImU32 lit = b.rank == 2 ? IM_COL32(214, 72, 46, 255) : IM_COL32(186, 34, 30, 255), deep = IM_COL32(110, 16, 16, 255);
+					// (Dec 16, his: "display the summon's name and their health above their head") your own (rank 4) in the Necromancer's violet
+					const ImU32 lit = b.rank == 4 ? IM_COL32(176, 112, 255, 255) : b.rank == 2 ? IM_COL32(214, 72, 46, 255) : IM_COL32(186, 34, 30, 255), deep = b.rank == 4 ? IM_COL32(60, 20, 110, 255) : IM_COL32(110, 16, 16, 255);
 					dl->AddRectFilledMultiColor(a, { a.x + w * b.frac, z.y }, Fade(lit, al), Fade(lit, al), Fade(deep, al), Fade(deep, al));
 					// (Noah, Dec 12, 19:26: "Showing debuffs above the enemy health bar like a small circle of the debuffs element ... make them
 					// centered and if there are multiple it stacks next to the other ones shown. Don't make them too large either") a small
@@ -3111,7 +3112,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						for (int d = 0; d < 8; ++d) if (b.debuffs & (1u << d)) ++n;
 						const float r = std::round(4.0f * k * sc), gap = std::round(3.0f * k * sc);
 						float nameH = 0;
-						if ((b.rank == 1 || b.rank == 2) && !b.name.empty()) nameH = std::max(10.0f * k, 12.0f * k * sc) * 1.2f + 3 * k;
+						if ((b.rank == 1 || b.rank == 2 || b.rank == 4) && !b.name.empty()) nameH = std::max(10.0f * k, 12.0f * k * sc) * 1.2f + 3 * k;
 						const float cy = a.y - 2 * k - nameH - r - 3 * k;
 						float x = c.x - (n * 2 * r + (n - 1) * gap) * 0.5f + r;
 						for (int d = 0; d < 8; ++d) {
@@ -3129,7 +3130,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							x += 2 * r + gap;
 						}
 					}
-					if (b.rank == 1 || b.rank == 2) {  // a small diamond at each end, as Edge's dividers
+					if (b.rank == 1 || b.rank == 2 || b.rank == 4) {  // a small diamond at each end, as Edge's dividers
 						if (!Hud::kTally) for (float x : { a.x - 6 * k, z.x + 6 * k }) {
 							dl->AddQuadFilled({ x, c.y - 3 * k }, { x + 3 * k, c.y }, { x, c.y + 3 * k }, { x - 3 * k, c.y }, Fade(kGold, al));
 						}
@@ -7587,6 +7588,21 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(true));
 						}
 						logger::info("hud: Skyrim's crosshair shown again, for SmoothCam to place");
+					}
+				}
+			}
+			// (Dec 16, his test: "the crosshair in ... first person, needs to be hidden when navigating UIs and menus") hidden while any
+			// menu - Skyrim's or ours - is up, and given back once as the last one closes (left to Skyrim and SmoothCam between)
+			{
+				static bool hidX = false;
+				const bool menuUp = ourScreen || skyMenu || (uiM && (uiM->IsMenuOpen(RE::MapMenu::MENU_NAME) || uiM->IsMenuOpen(RE::LoadingMenu::MENU_NAME)));
+				if (menuUp != hidX) {
+					if (auto hud = SafeHud(uiM); hud && hud->uiMovie) {
+						for (const char* v : { "_root.HUDMovieBaseInstance.CrosshairInstance", "_root.HUDMovieBaseInstance.Crosshair" }) {
+							hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(menuUp ? 0.0 : 100.0));
+							hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(!menuUp));
+						}
+						hidX = menuUp;
 					}
 				}
 			}

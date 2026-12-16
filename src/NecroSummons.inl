@@ -1,7 +1,7 @@
 // (Noah, Dec 15: "add ... the necromancer's 6 undead summons. And each class's signature ability" - his picks Dec 11 and 13) the
 // Necromancer's six undead, each one spell growing Base to Legendary (tools/esp_ids.py NECRO_SUMMONS): Spectral Wolves, Raise Draugr,
 // Ghost Warrior, Wrathman, Bonelord and Dragon Priest. A tap calls one up where you aim for 60 s, a stronger one each tier ("Both": its
-// creature or its strength), two at Legendary; 4 out at once, 8 when the one called is Legendary. Its signature, Bound Pact: each kind
+// creature or its strength), two at Legendary; 4 out at once (Dec 16, his: 4 at most). Its signature, Bound Pact: each kind
 // out lends you its gift (tools/esp_ids.py PACT - an ability of ours, given while one of that kind stands, taken when none does).
 // Included by Classes.cpp after SwordSpells.inl.
 
@@ -51,7 +51,10 @@ RE::Actor* NecroRaise(RE::PlayerCharacter* p, int a_k, int a_t, const RE::NiPoin
 	Console(a, "SetPlayerTeammate 1");
 	// ("a stronger form each tier") where the creature stays the same, its strength grows: a third more health each tier
 	if (a_t > 0) if (auto* av = a->AsActorValueOwner()) av->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kPermanent, RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.33f * static_cast<float>(a_t));
-	Gun::FxBlast("dark", a_at + RE::NiPoint3{ 0, 0, 50.0f });
+	// (Dec 16, his test: "shooting a projectile with a red explosion on impact" - the dark blast at its feet is gone; and "a line and then
+	// the A" over them: no activate prompt - its name and health stand over its head instead, Hud's summon plates)
+	a->SetActivationBlocked(true);
+	if (auto* xf = a->extraList.GetByType<RE::ExtraFlags>()) xf->flags.set(RE::ExtraFlags::Flag::kBlockActivateText);
 	g_ownSummons.push_back({ a->GetHandle(), kNecroSecs });   // (its time, and its end, the Summoner's own: TickSummons, EndThrall)
 	g_necro.push_back({ a->GetHandle(), a_k });
 	return a;
@@ -62,6 +65,11 @@ bool NecroCast(RE::FormID a_spell)
 	if (k < 0) return false;
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	if (!p) return true;
+	// (Dec 16: the one cast came in twice - two up a millisecond apart) a repeat of the same cast within 0.3 s is the same one
+	static int lastK = -1;
+	static float lastAt = -10.0f;
+	if (k == lastK && g_necroClock2 - lastAt < 0.3f) return true;
+	lastK = k, lastAt = g_necroClock2;
 	AlchHandFor(a_spell);
 	const int t = NecroTier(k);
 	if (k == kBonelord) {   // (one at a time - the Greatblade's own rise)
@@ -72,7 +80,8 @@ bool NecroCast(RE::FormID a_spell)
 		return true;
 	}
 	std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
-	const int cap = t >= 3 ? 8 : 4, want = t >= 3 ? 2 : 1;
+	// (Dec 16, his: "the max summons out at a time should be 4") 4 at most, Legendary too (a Legendary cast still calls two)
+	const int cap = 4, want = t >= 3 ? 2 : 1;
 	while (!g_necro.empty() && static_cast<int>(g_necro.size()) + want > cap) {   // (the oldest goes)
 		if (auto a = g_necro.front().who.get()) EndThrall(a.get());
 		g_necro.erase(g_necro.begin());

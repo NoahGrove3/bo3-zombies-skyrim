@@ -161,8 +161,26 @@ void InvModelTouch()
 	done = node;
 	RE::NiUpdateData ud;
 	node->Update(ud);
+	// (Dec 16, his test: "when I click my right stick to inspect it ... I can move it off my screen instead of just rotating it ... Make sure
+	// that this fix applies to all of my modded weapons") the middle taken from its solid body only - our models carry particle systems,
+	// emitter points and effect shells whose bounds reach far past the blade, so the old middle (all of it) sat off the weapon and it swung
+	// round that point; the effect parts are left out
+	if (auto* item = lm[0].itemBase; item && item->IsWeapon()) WeaponFx::ClassTierModel(node, item);   // (and a class weapon at its tier)
+	RE::NiPoint3 lo{ 1e9f, 1e9f, 1e9f }, hi{ -1e9f, -1e9f, -1e9f };
+	RE::BSVisit::TraverseScenegraphGeometries(node, [&](RE::BSGeometry* g) {
+		const std::string_view n = g->name.c_str() ? g->name.c_str() : "";
+		if (!netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get())) return RE::BSVisit::BSVisitControl::kContinue;
+		for (auto bad : { "_glow", "_flow", "_pulse", "_ext", "_cast", "_et", "_rar", "PSYS", "EME_", "EMC_" })
+			if (n.find(bad) != std::string_view::npos) return RE::BSVisit::BSVisitControl::kContinue;
+		const auto& b = g->worldBound;
+		if (b.radius <= 0.0f) return RE::BSVisit::BSVisitControl::kContinue;
+		lo = { std::min(lo.x, b.center.x - b.radius), std::min(lo.y, b.center.y - b.radius), std::min(lo.z, b.center.z - b.radius) };
+		hi = { std::max(hi.x, b.center.x + b.radius), std::max(hi.y, b.center.y + b.radius), std::max(hi.z, b.center.z + b.radius) };
+		return RE::BSVisit::BSVisitControl::kContinue;
+	});
+	const RE::NiPoint3 mid = hi.x >= lo.x ? (lo + hi) * 0.5f : node->worldBound.center;
 	const float sc = node->world.scale > 0.0001f ? node->world.scale : 1.0f;
-	RE::NiPoint3 d = node->world.rotate.Transpose() * (node->worldBound.center - node->world.translate);
+	RE::NiPoint3 d = node->world.rotate.Transpose() * (mid - node->world.translate);
 	d = d * (1.0f / sc);
 	if (d.Length() < 2000.0f) {
 		for (auto& ch : node->GetChildren()) {
@@ -317,7 +335,19 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 		std::string nm = Upper(r.text);
 		while (nm.size() > 4 && TMeasure(HFB(), 1.5f * u, nm, 0.1f).x > px1 - px0 - 3.0f * u) nm = nm.substr(0, nm.size() - 4) + "...";
 		TTextR(dl, HFB(), 1.5f * u, px1 - 1.0f * u, py0 + 0.8f * u, rc ? rc : kTInk, nm, 0.1f);
-		if (r.equipped) TTextR(dl, HF(), 0.62f * u, px1 - 1.0f * u, py0 + 2.55f * u, kTGold, "EQUIPPED", 0.35f);
+		// (Dec 16, his test: "put the tier dots on the inventory card as well" - his pick: under the weapon name) a class weapon's tier:
+		// three dots under its name, filled up to its tier (Base none, Legendary all three)
+		float eqRight = px1 - 1.0f * u;
+		if (const int tier = !a_magic && r.form ? Kit::TierOfWeapon(RE::TESForm::LookupByID(r.form)) : -1; tier >= 0) {
+			const float dr = 0.28f * u, gap = 0.95f * u, cy = py0 + 2.85f * u;
+			for (int i = 0; i < 3; ++i) {
+				const ImVec2 c{ px1 - 1.0f * u - dr - (2 - i) * gap, cy };
+				dl->AddCircle(c, dr, Fade(kTGold, 0.9f), 14, std::max(1.0f, 0.08f * u));
+				if (i < tier) dl->AddCircleFilled(c, dr * 0.72f, kTGold, 14);
+			}
+			eqRight = px1 - 1.0f * u - 2 * gap - 2 * dr - 0.9f * u;
+		}
+		if (r.equipped) TTextR(dl, HF(), 0.62f * u, eqRight, py0 + 2.55f * u, kTGold, "EQUIPPED", 0.35f);
 		const float cw = std::min(7.0f * u, (px1 - px0 - 2.0f * u) / std::max<std::size_t>(1, facts.size()));
 		float fx = px1 - 1.0f * u - cw * static_cast<float>(facts.size());
 		for (const auto& [k, v] : facts) {
