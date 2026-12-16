@@ -1,6 +1,6 @@
 # Noah's playtest, Dec 16 (16:18 - 18:04) - every note, with its status
 
-[x] built and installed (f203dff, then build 3a9e1ab... all [b] items installed Dec 16 ~18:55), [b] built and installed this round, [ ] to do, [?] asked
+[x] built and installed (f203dff, then build 2f7b672 - every [b] item installed Dec 16 evening), [b] built and installed this round, [ ] to do, [?] asked
 
 ## 16:18
 - [x] Necromancer weapon showed the Tier 3 look in the inventory preview (class weapons now Base unlit .. Legendary full, in hand, put away and in the inventory model)
