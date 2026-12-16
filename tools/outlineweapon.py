@@ -145,9 +145,9 @@ W = {
                     src='build/catalystwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/catalystwand/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(45, 0, 1267), grip_x=(0, 332), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(209, 44), (116, 44), (123, 34), (160, 9), (164, 9), (201, 33)]),
-    'wanderstarwand': dict(gem3d=(0.34, 0.012), defringe=10, star=((283, 292), [(0, 224), (45, 120), (90, 222), (135, 118), (180, 224), (225, 118), (270, 221), (315, 120)], 40, 380), star_holder_to=525, wrap_lin=True, length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+    'wanderstarwand': dict(gem3d=(0.34, 0.012), grip_scale=0.72, grip_neck=(10.0, 0.3), defringe=10, star=((283, 292), [(0, 224), (45, 120), (90, 222), (135, 118), (180, 224), (225, 118), (270, 221), (315, 120)], 40, 380), star_holder_to=380, wrap_lin=True, length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
                     src='build/wanderstarwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/wanderstarwand/outline.png',
-                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(128, 0, 1248), grip_x=(0, 141), keep_frac=0.002, mask_erode=1,
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(96, 0, 1248), grip_x=(0, 141), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(0, 0), (141, 0), (141, 95), (0, 95)]),   # (Dec 15, 20:57: the star alone - its holder below is the turned part)
     'sickle_dec8': dict(length=64.0, foot=-27.0, skulls=[(660, 178, 47), (647, 367, 32)], body=1.45, blade=0.8,
                     metal='weapons/daedric/daedricaxe.dds', glass='weapons/glass/glassgreatsword.dds')}
@@ -576,7 +576,11 @@ def build(key, picture, out):
         st = 3 * int(round(w.get('src_scale', 1.0)))
         pick = list(range(len(rows) - 1, -1, -st)) + ([0] if (len(rows) - 1) % st else [])
         gs_ = w.get('grip_scale', 1.0)   # (Dec 13: "the handle on the greatsword looks too thick in my players hand" - the turned grip slimmer than the picture's)
-        prof = [(Yv[-1], 0.0)] + [(Yv[i], max(rad[i], 2.0) * k * gs_) for i in pick] + [(Yv[0] + 0.01, 0.0)]
+        def neck_(y):   # (Noah, Dec 15, 21:33: the Wandering Star "too thick especially right under the star, it needs to blend better")
+            if not w.get('grip_neck'): return 1.0
+            L_, mf_ = w['grip_neck']; t_ = np.clip((y - (Yv[0] - L_)) / L_, 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
+            return 1.0 - (1.0 - mf_) * t_
+        prof = [(Yv[-1], 0.0)] + [(Yv[i], max(rad[i], 2.0) * k * gs_ * neck_(Yv[i])) for i in pick] + [(Yv[0] + 0.01, 0.0)]
         Vg, Ng, UVg, Fg = fl_.lathe(prof, 72)
         Vg = Vg + [(cax - cx) * k, 0, 0]
         UVg = np.stack([UVg[:, 0], (Yv[0] - Vg[:, 1]) / (Yv[0] - Yv[-1])], 1)
@@ -1272,22 +1276,26 @@ def exterior(key, name, K, kind, colour, gain=1.0):
         if kind == 'corona': strip(f'{name}_ext0', 'sparks', P, UV, A, 3.4, 'v', 2.2)
         else: strip(f'{name}_ext0', 'wisps', P, UV, A, 2.4, 'u', -3.6)
     elif kind == 'strands':   # the javelin: spectral star strands wound round the head, running up to its point like the Bane's flames
-        nv, nu, turns = 200, 4, 2.0
+        # (Noah, Dec 15, 21:33: "separate strains not one connected spiral") short strands, each its own piece of a turn, staggered up
+        # the head - each fades in and out on its own as its stars run along it toward the point
+        nv, nu, turns = 60, 4, 2.0
         zt = z1 + H_ * 0.08
-        for k in range(3):
+        pieces = [(k, a) for k in range(3) for a in (0.0, 0.34, 0.68)]
+        for n_, (k, a0) in enumerate(pieces):
+            a0 = a0 + 0.11 * k
             P, UV, A = grid(nv, nu)
             for jv in range(nv):
-                s_ = jv / (nv - 1); z = z0 + (zt - z0) * s_
+                s_ = min(1.0, a0 + 0.3 * jv / (nv - 1)); q_ = jv / (nv - 1); z = z0 + (zt - z0) * s_
                 r = halfw(min(z, z1)) * 1.1 + H_ * 0.03 * (1 - 0.6 * s_)
                 th = 2 * math.pi * (turns * s_ + k / 3)
                 d = np.array([math.cos(th), math.sin(th) * 0.8, 0.0]); d /= np.linalg.norm(d)
-                wid = H_ * 0.045
+                wid = H_ * 0.075
                 for iu in range(nu):
                     w_ = iu / (nu - 1) - 0.5
                     P[jv, iu] = np.array([cx, cy, z]) + d * r + np.array([0, 0, w_ * wid])
                     UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * 1.2)
-                    A[jv, iu] = _ramp(s_, 0.2, 0.3)
-            strip(f'{name}_ext{k}', 'strand', P, UV, A, 2.6, 'v', 2.4 + 0.3 * k)
+                    A[jv, iu] = _ramp(q_, 0.3, 0.4)
+            strip(f'{name}_ext{n_}', 'strand', P, UV, A, 2.6, 'v', 2.4 + 0.3 * k)
     elif kind == 'dust':   # the Fallen Star: tiny pink motes turning slowly round its blade (three sleeves, each its own pace)
         for k, (rk, per) in enumerate(((1.35, 9.0), (1.7, -12.0), (2.1, 15.0))):
             nv, nu = 40, 49
@@ -1301,8 +1309,10 @@ def exterior(key, name, K, kind, colour, gain=1.0):
                     UV[jv, iu] = (iu / (nu - 1) * 2, s_ * H_ / (2 * math.pi * r) * 2)
                     A[jv, iu] = _ramp(s_, 0.15, 0.2)
             strip(f'{name}_ext{k}', 'dust', P, UV, A, 2.2, 'u', per)
-    elif kind == 'smoke':   # (the scythe, the greatblade: "dark purple smoke trails like in the reference image") long curling trails of
-        # smoke strands off the blade's outline, streaming up and back and thinning away - each its own length, curl and pace
+    elif kind == 'smoke':   # (the scythe, the greatblade: "dark purple smoke trails like in the reference image ... animated"; 21:33: "too
+        # cube like and should blend better with the weapon with a clean and pleasing flow") the smoke streams along the blade's own two
+        # edges, hugging them, widening and lifting away a little as it goes, runs on past the point and curls off it, thinning to nothing
+        # - pointed at both ends, never a square-ended card
         sc_ = 800.0 / max(np.ptp(K[:, 0]), H_)
         ox, oz = K[:, 0].min() - 2, z0 - 2
         img = np.zeros((int((H_ + 4) * sc_) + 4, int((np.ptp(K[:, 0]) + 4) * sc_) + 4), np.uint8)
@@ -1310,16 +1320,38 @@ def exterior(key, name, K, kind, colour, gain=1.0):
         img = cv2.morphologyEx(img, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
         cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
         c_ = max(cs, key=len)[:, 0, :].astype(np.float64) / sc_ + [ox, oz]
+        c_ = cv2.GaussianBlur(c_.reshape(-1, 1, 2), (1, 0), 12).reshape(-1, 2)
+        n_ = len(c_); cen2 = c_.mean(0)
         S_ = max(H_, float(np.ptp(K[:, 0])))
-        idx = np.linspace(0, len(c_) - 1, 9)[:-1].astype(int) + rng.integers(0, max(1, len(c_) // 16), 8)
-        for k, ii in enumerate(idx % len(c_)):
-            at = np.array([c_[ii, 0], cy, c_[ii, 1]])
-            out = np.array([c_[ii, 0] - c_[:, 0].mean(), 0.0, c_[ii, 1] - c_[:, 1].mean()]); out /= np.linalg.norm(out) + 1e-9
-            up = out * 0.45 + np.array([0, 0, 1.0]); up /= np.linalg.norm(up)
-            side = np.cross(up, np.array([0, 1.0, 0])); side /= np.linalg.norm(side) + 1e-9
-            P, UV, A = column(at, up, side, S_ * rng.uniform(0.32, 0.48), S_ * 0.11, curl=S_ * 0.07, phase=k * 1.3)
-            UV[..., 1] *= 0.8
-            strip(f'{name}_ext{k}', 'smoke', P, UV, A, 2.2, 'v', 3.4 + 0.35 * k)
+        base = int(np.argmin(c_[:, 1])); tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))
+        for k, path in enumerate([(base + np.arange((tip - base) % n_ + 1)) % n_, (base - np.arange((base - tip) % n_ + 1)) % n_]):
+            Q = c_[path]
+            if len(Q) < 12: continue
+            Q = Q[np.linspace(0, len(Q) - 1, 90).astype(int)]
+            # on past the point: along its last heading, bending upward, a third of the weapon's length
+            hd = Q[-1] - Q[-6]; hd /= np.linalg.norm(hd) + 1e-9
+            ext = []
+            for e in range(1, 31):
+                t_ = e / 30; d_ = hd * (1 - 0.6 * t_) + np.array([0, 1.0]) * 0.6 * t_; d_ /= np.linalg.norm(d_)
+                ext.append((ext[-1] if ext else Q[-1]) + d_ * S_ * 0.33 / 30)
+            Q = np.vstack([Q, ext])
+            tg = np.gradient(Q, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
+            nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
+            if np.mean(np.sum(nr[:90] * (Q[:90] - cen2), 1)) < 0: nr = -nr
+            nv, nu = len(Q), 5
+            P, UV, A = grid(nv, nu)
+            seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; Ls = seg[-1]
+            for jv in range(nv):
+                s_ = seg[jv] / Ls
+                wid = S_ * (0.03 + 0.07 * s_) * math.sin(math.pi * min(1.0, s_ * 1.05)) ** 0.5   # (pointed at both ends)
+                lift = S_ * (0.006 + 0.03 * s_ * s_)
+                for iu in range(nu):
+                    w_ = iu / (nu - 1)
+                    xz = Q[jv] + nr[jv] * (lift + w_ * wid)
+                    P[jv, iu] = (xz[0], cy + (w_ - 0.5) * wid * 0.5, xz[1])
+                    UV[jv, iu] = (w_, (1 - s_) * Ls / (S_ * 0.5))
+                    A[jv, iu] = _ramp(s_, 0.12, 0.3) * math.sin(math.pi * w_) ** 1.4
+            strip(f'{name}_ext{k}', 'smoke', P, UV, A, 2.4, 'v', 2.6 + 0.4 * k)
     elif kind == 'cast_stars':   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
         R = max(np.ptp(K[:, 0]), H_ * 0.5) * 0.75
         cz = (z0 + z1) / 2
@@ -1361,9 +1393,9 @@ def exterior(key, name, K, kind, colour, gain=1.0):
 # particles that rotate the blade slowly"; 8 the javelin "spectral spiral star looking strains ... twist around the weapon moving towards the
 # blade tip"; 9 the scythe and 10 the greatblade "dark purple smoke trails like in the reference image ... animated"; 3 the Carian Wand
 # "tiny carian magic stars floating around the animated crystal as the casting animation"; 2 the Wandering Star its corona (kept)
-EXTERIOR = {'bane': ('spiral_fire', (1.0, 0.5, 0.15)), 'whisperedge': ('edge', (0.62, 0.3, 1.0), 0.5), 'necroscythe': ('smoke', (0.42, 0.16, 0.7)),
+EXTERIOR = {'bane': ('spiral_fire', (1.0, 0.5, 0.15)), 'necroscythe': ('smoke', (0.42, 0.16, 0.7)),
             'bonegreatblade': ('smoke', (0.42, 0.16, 0.7)), 'javelin': ('strands', (0.55, 0.95, 1.0), 1.5), 'carianwand': ('cast_stars', (0.6, 0.75, 1.0)),
-            'wanderstarwand': ('corona', (1.0, 0.82, 0.4)), 'fallenstar': ('dust', (1.0, 0.45, 0.8), 1.6)}
+            'wanderstarwand': ('corona', (1.0, 0.82, 0.4))}
 
 
 def gem3d(key, body, isb, nf, opt):
