@@ -853,6 +853,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   and the Grief Blade the glyphs down their fuller, lit and flowing on the model (GLOWMODE 'veins' / 'runes'), nothing outside.
   Found: the gamerefs textures were 1024 along by 4096 across (the whole length squeezed into 1024 texels) - now 4096 along; only these
   four rebuilt so far.
+- **All approved, installed (Dec 16, ~16:00):** round 4 all approved ("1 Dragon Slayer, 2 Gravebell, 3 Eclipse, 4 Mistblade + 5 Grief Blade");
+  the sharpness fix on the other 18 picture-built weapons his pick **Yes, rebuild all** - approved from their reel. Installed with the game closed
+  (his "Now, the game is closed"): every model, texture and sound changed since d050726 (496 files) and the plugin of build 937f52d (the
+  Spellsword element gate). Next: his test of all the weapons in game.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
