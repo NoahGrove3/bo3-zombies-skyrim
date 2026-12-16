@@ -889,6 +889,146 @@ def game_scythe(key='greatscythe'):
     print('game:', key)
 
 
+def _texel(img, UV):
+    """img sampled (bilinear) at each UV"""
+    H, Wd = img.shape[:2]
+    x = np.clip(UV[:, 0] * (Wd - 1), 0, Wd - 1.001); y = np.clip(UV[:, 1] * (H - 1), 0, H - 1.001)
+    x0, y0 = x.astype(int), y.astype(int); fx_, fy_ = x - x0, y - y0
+    return (img[y0, x0] * (1 - fx_) * (1 - fy_) + img[y0, x0 + 1] * fx_ * (1 - fy_) + img[y0 + 1, x0] * (1 - fx_) * fy_ + img[y0 + 1, x0 + 1] * fx_ * fy_)
+
+
+def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag=''):
+    """(Noah, Dec 15, 19:06: "Some of the reference images contain magical looks or effects those should be the visual effects for the
+    weapon instead of painted on the models like the Catylist wand liquid should be animated inside of the glass orb not painted on the
+    model") the light his picture draws, laid on the model as moving effect layers a hair above its own surface:
+      <root>_glow  the glowing cracks, runes, eyes and gems themselves, breathing (their light eases up and down, each weapon its own beat)
+      <root>_flow  light flowing through them toward the tip - Skyrim's own fire scroll for the ember ones, its frost-cloud tile in the
+                   weapon's colour for the rest - only where they glow (each vertex's own glow)
+    the Catalyst Wand's ball instead: the brews swirling inside the glass (Flpswirl0/1, turning round the ball's middle, coloured by the
+    game with the brew it will pour - src/WonderProps.inl) and fine sparks racing round it while it casts (Flpcast)"""
+    import priestweapons as pw, gauntlet as g
+    V, N, UV, F = body['V'], body['N'], body['UV'], np.asarray(body['F'])
+    Nn = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9)
+    fx = pw.Fx(); root = ''.join(w.capitalize() for w in name.split('_'))
+    import tempfile as _tf   # (for the board's preview, tools/livepreview.py: the same masks)
+    np.save(pathlib.Path(_tf.gettempdir()) / f'{key}{tag}_vio.npy', vio.astype(np.float16))
+    if ball is not None: return []   # (the Catalyst's ball is its lathe-turned part: catalyst_ball)
+    span = float(np.ptp(V, axis=0).max())
+    lift = 0.0006 * span + 0.006
+    def shell(sname, opts, sel_v, uvf, alpha):
+        Fs = F[sel_v[F].any(1)]
+        ids = np.unique(Fs); re_ = -np.ones(len(V), int); re_[ids] = np.arange(len(ids))
+        P = V[ids] + Nn[ids] * lift
+        fx.mesh(f'{sname} {opts}', kit(P), kit(Nn[ids]), uvf(ids), re_[Fs], alpha[ids])
+        return len(Fs)
+    if ball is not None:
+        bv = _texel(ball, UV)
+        sel = bv > 0.25
+        K = kit(V)
+        c = K[sel][:, [0, 2]]; cen = (c.min(0) + c.max(0)) / 2; R = float(np.linalg.norm(c - cen, axis=1).max())
+        rel = K[:, [0, 2]] - cen; ang = np.arctan2(rel[:, 1], rel[:, 0]) / (2 * np.pi); rr = np.linalg.norm(rel, axis=1) / R
+        Fs = F[sel[F].all(1)]
+        n_ = 0
+        for sname, tex_, twist, us, vs, sc, a0, extra in (('Flpswirl0', 'Effects\\swirltile.dds', 1.0, 2.6, 4.0, 1.6, 0.95, 1.0),
+                                                           ('Flpswirl1', 'Effects\\swirltile.dds', -1.4, -3.4, 5.5, 1.4, 0.85, 2.0),
+                                                           ('Flpcast', 'Effects\\fxglowysparksmoving.dds', 2.0, 0.6, 1.1, 2.2, 0.95, 3.0)):
+            # (each triangle its own corners, so the turn's seam - where the angle wraps - never smears across one)
+            Vl, Nl, UVl, Al, Fl = [], [], [], [], []
+            for t in Fs:
+                u = ang[t] * 2 + twist * rr[t]
+                if u.max() - u.min() > 1.0: u = np.where(u < u.mean(), u + 2, u)
+                for k_, i in enumerate(t):
+                    Vl.append(V[i] + Nn[i] * lift * extra); Nl.append(Nn[i]); UVl.append((u[k_], rr[i])); Al.append(float(np.clip(bv[i], 0, 1)) * a0)
+                Fl.append((len(Vl) - 3, len(Vl) - 2, len(Vl) - 1))
+            fx.mesh(f'{sname} tex={tex_} color=1,0.45,0.1,1 scale={sc} blend=add falloff=0 single=0 uscroll={us} vscroll={vs}',
+                    kit(np.array(Vl)), kit(np.array(Nl)), np.array(UVl), Fl, Al)
+            n_ += len(Fl)
+        print(key, 'ball: centre', cen.round(2), 'radius %.2f' % R, n_, 'triangles of swirl and sparks')
+        return fx.L
+    gv = _texel(vio, UV)
+    gsoft = _texel(cv2.GaussianBlur(vio, (0, 0), 6.0), UV)
+    seed = sum(map(ord, key))
+    period = 1.8 + (seed % 9) * 0.15
+    M_ = g.save(col * vio[..., None], f'{name}{tag}_live.dds')
+    n1 = shell(f'{root}{tag}_glow', f'tex={M_} color=1,1,1,1 scale=1.0 blend=add single=0 pulse={period:.2f},0.35,1.45',
+               gv > 0.05, lambda ids: UV[ids], np.ones(len(V)))
+    K = kit(V)
+    flowuv = lambda ids: np.stack([K[ids, 0] * 0.09, K[ids, 2] * 0.045], 1)
+    a = np.clip(gsoft * 1.6, 0, 1) * 0.85
+    if glow == 'ember':
+        opts = 'tex=Effects\\FXFireScrollTileGrey.dds palette=Effects\\Gradients\\GradFireStream02.dds color=1,1,1,1 scale=1.3 blend=add single=0 vscroll=-1.6'
+    else:
+        opts = f'tex=Effects\\CloudTileFrostSmall.dds color={emit},1 scale=1.4 blend=add single=0 vscroll=-3.0 uscroll=7.0'
+    n2 = shell(f'{root}{tag}_flow', opts, a > 0.05, flowuv, a)
+    print(key, tag, 'live layers:', n1, 'glow +', n2, 'flow triangles')
+    return fx.L
+
+
+def catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror):
+    """(Noah, Dec 15, 19:06: "the Catylist wand liquid should be animated inside of the glass orb not painted on the model") the ball of
+    his picture, lathe-turned, made glass: the brews painted in it taken out (clear, faintly smoky glass with its own highlights, the brass
+    cage left as it is), and inside it the brews swirling - two turning spheres of Skyrim's swirl tile (Flpswirl0/1), coloured by the game
+    with the brew it will pour next and brighter while it pours, and fine sparks racing round it while it casts (Flpcast) - the Dec 10
+    swirl, now in his picture's ball (src/WonderProps.inl finds them by name). The glass writes no depth (tools/modelconv/glassz.cpp),
+    so the swirl inside is seen from every side."""
+    import priestweapons as pw, gauntlet as g
+    import math
+    # the glass: the band of the turned part that is the ball (its widest), less the brass cage (gold-brown: red over green over blue)
+    Kg = kit(grip['V']); rad = np.linalg.norm(Kg[:, :2], axis=1); wide = rad > 0.6 * rad.max()
+    Ht = gt.shape[0]; band = np.zeros(gt.shape[:2], bool)
+    band[int(grip['UV'][wide, 1].min() * Ht):int(grip['UV'][wide, 1].max() * Ht) + 1] = True
+    r_, g_, b_ = gf[..., 0], gf[..., 1], gf[..., 2]
+    brass = (r_ >= g_ * 0.98) & (g_ >= b_) & (g_ > 0.55 * r_) & (b_ < 0.8 * g_) & (b_ > 0.22 * g_) & (gf.mean(-1) > 0.12)
+    brass = cv2.morphologyEx(brass.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(bool)
+    gl = cv2.morphologyEx((band & ~brass).astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    gl = cv2.morphologyEx(gl, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    nlab, lab, st, _ = cv2.connectedComponentsWithStats(gl)
+    gl = np.isin(lab, [i for i in range(1, nlab) if st[i, cv2.CC_STAT_AREA] > 2000])
+    gball = cv2.GaussianBlur(gl.astype(np.float32), (0, 0), 1.5)
+    lum = gt.mean(-1, keepdims=True)
+    glass = lum * np.array([0.30, 0.33, 0.38]) + np.clip(lum - 150, 0, 255) * np.array([0.9, 0.95, 1.0])
+    rgb = gt * (1 - gball[..., None]) + glass * gball[..., None]
+    Dg = g.save(np.dstack([rgb, 255 * (1 - 0.8 * gball)]), f'{name}_glass_d.dds', True)
+    GG = g.save(gt * gvio[..., None] * 0.35 * (1 - gball[..., None]), f'{name}_grip_g.dds')
+    mats['m4'] = mats['m4'].split(' glow=')[0] + f' glow={GG} ' + mats['m4'].split(' glow=')[1].split(' ', 1)[1]
+    mats['m6'] = f'diffuse={Dg} normal={GN} spec=3.0 gloss=220 alpha=blend doublesided=1'
+    pw.ROUGH.pop('m6', None)
+    gv = _texel(gball, grip['UV'])
+    i = next(j for j, gr in enumerate(M.groups) if gr[0] == f'{name}_grip')
+    gname, m, V, N, UV, F = M.groups[i]
+    isg = (gv[F] > 0.3).any(1)
+    def part(sel):
+        Fq = F[sel]; ids = np.unique(Fq); re_ = -np.ones(len(V), int); re_[ids] = np.arange(len(ids))
+        return V[ids], N[ids], UV[ids], re_[Fq]
+    M.groups[i] = (gname, m, *part(~isg))
+    M.add(f'{name}_glass', 'm6', *part(isg))
+    K = kit(grip['V'])[gv > 0.5]
+    z0, z1 = K[:, 2].min(), K[:, 2].max()
+    cen = np.array([(K[:, 0].min() + K[:, 0].max()) / 2, (K[:, 1].min() + K[:, 1].max()) / 2, (z0 + z1) / 2])
+    R = min((z1 - z0) / 2, float(np.linalg.norm(K[:, :2] - cen[:2], axis=1).max()))
+    print(name, 'glass ball: centre', cen.round(2), 'radius %.2f' % R, int(isg.sum()), 'glass triangles')
+    L = []
+    def sphere(sname, tex, r, sc, us, vs, alpha, nu=36, nv=18, twist=0.0):
+        L.append(f'shape {sname} tex={tex} color=1,0.45,0.1,1 scale={sc} blend=add falloff=1 single=0 uscroll={us} vscroll={vs}')
+        for j in range(nv + 1):
+            ph = math.pi * j / nv
+            for i_ in range(nu + 1):
+                th = 2 * math.pi * i_ / nu
+                d = np.array([math.sin(ph) * math.cos(th), math.sin(ph) * math.sin(th), math.cos(ph)])
+                P = cen + r * d
+                L.append(f'v {P[0]:.4f} {P[1]:.4f} {P[2]:.4f} {i_ / nu * 2 + twist * j / nv:.4f} {j / nv:.4f} 1 1 1 {alpha:.2f}')
+                L.append(f'n {d[0]:.4f} {d[1]:.4f} {d[2]:.4f}')
+        for j in range(nv):
+            for i_ in range(nu):
+                a = j * (nu + 1) + i_; b = a + nu + 1
+                L.extend([f't {a} {b} {a + 1}', f't {a + 1} {b} {b + 1}'])
+    sphere('Flpswirl0', 'Effects\\swirltile.dds', R * 0.84, 1.6, 2.6, 4.0, 0.9, twist=1.0)
+    sphere('Flpswirl1', 'Effects\\swirltile.dds', R * 0.60, 1.4, -3.4, 5.5, 0.8, twist=-1.4)
+    sphere('Flpcast', 'Effects\\fxglowysparksmoving.dds', R * 1.12, 2.2, 0.6, 1.1, 0.95, twist=2.0)
+    np.save(pathlib.Path(__import__('tempfile').gettempdir()) / 'catalystwand_ballgeo.npy', np.r_[cen, R])
+    return L
+
+
 def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mirror=True, glow='violet', flare=True, prn='WeaponBack', emit='0.62,0.3,1.0', spectral=None, tex=(4096, 2048), split=False, necro=False, shards=True, emitters=False):
     """(Noah, Dec 10, 21:43: "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my scythe as
     in the imagine provided" - his picks "Swap the model too", "Veins always, fire flares in combat") the Void Reaper as the game's
@@ -958,8 +1098,27 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         spec = 22 + 70 * np.clip(wbt, 0, 1) * (1 - 0.7 * vio)
     if key == 'bane':   # (Dec 14: the turntable's blade read silver beside his charcoal picture) blackened dragon bone: a dull sheen
         spec = 18 + 105 * np.clip(np.maximum(wbt * 0.8, metal * 0.6), 0, 1) * (1 - 0.7 * vio)
-    D = g.save(col, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
-    G = g.save(col * vio[..., None], f'{name}_g.dds')   # (the veins and the eye ring: always lit)
+    # (Noah, Dec 15, 19:06: "Some of the reference images contain magical looks or effects those should be the visual effects for the
+    # weapon instead of painted on the models like the Catylist wand liquid should be animated inside of the glass orb") what glows in his
+    # picture is no longer the model's own paint: its grooves are left dark (the crack, rune or eye they are), a faint underglow only, and
+    # the light itself is laid on as moving effect layers (live_layers below) plus the particles off them (EMC_ emitters)
+    living = bool(emitters or spectral or necro)
+    col_live = col
+    ball = None
+    if living:
+        vsoft = cv2.GaussianBlur(vio, (0, 0), 2.0)
+        if glow == 'catalyst':   # the ball's liquid: the glass left dark and smoky (its own highlights kept), the brew drawn by the game inside
+            liq = cv2.morphologyEx((vio > 0.15).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((41, 41), np.uint8))
+            brass = (f[..., 0] - f[..., 2] > 0.12) & (f.max(-1) < 0.78) & (vio < 0.2)   # (the cage's bars stay brass)
+            ball = cv2.GaussianBlur((liq.astype(bool) & ~brass).astype(np.float32), (0, 0), 1.5)
+            lum = col.mean(-1, keepdims=True)
+            glass = lum * np.array([0.30, 0.33, 0.38]) + np.clip(lum - 150, 0, 255) * np.array([0.9, 0.95, 1.0])
+            col_live = col * (1 - ball[..., None]) + glass * ball[..., None]
+        else:
+            col_live = col * (1 - 0.72 * vsoft[..., None])
+    D = g.save(col_live, f'{name}_d.dds'); Nn = g.save(np.dstack([nrm, np.clip(spec, 0, 255)]), f'{name}_n.dds', True)
+    G = g.save(col * vio[..., None] * ((0.0 if ball is not None else 0.22) if living else 1.0), f'{name}_g.dds')   # (the veins and the eye ring: always lit)
+    live_L = live_layers(key, name, body, kit, vio, col, glow, emit, ball) if living else []
     mats = {'m0': f'diffuse={D} normal={Nn} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'}
     if key == 'bonegreatblade': mats['m0'] = f'diffuse={D} normal={Nn} spec=0.9 gloss=40 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
@@ -971,8 +1130,12 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     gf = gt / 255.0
     gvio = glowmap(gf)
     GD = g.save(gt, f'{name}_grip_d.dds'); GN = g.save(np.dstack([gn, 40 + 190 * (1 - gvio)]), f'{name}_grip_n.dds', True)
-    GG = g.save(gt * gvio[..., None], f'{name}_grip_g.dds')
+    GG = g.save(gt * gvio[..., None] * (0.35 if living else 1.0), f'{name}_grip_g.dds')
     mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit={emit} emitmult=1.6'
+    if living and glow == 'catalyst':
+        live_L += catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror)
+    elif living and gvio.max() > 0.3:   # (a wand's runes down its turned shaft: alive the same way)
+        live_L += live_layers(key, name, {'V': grip['V'], 'N': grip['N'], 'UV': grip['UV'], 'F': np.asarray(grip['F'])}, kit, gvio, gt, glow, emit, None, tag='_grip')
     if split: mats['m2'] = mats['m0']; mats['m5'] = mats['m3']
     for m in mats: pw.ROUGH.pop(m, None)
     if spectral:   # (Noah, Dec 11, 12:29: "remove [the gold hue] and make the javelin have a spectral weapon effect that looks ethereal and
@@ -983,7 +1146,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         # shells are gone: the head's and the butt's edges are emitters now, shedding spectral wisps and motes (src/WeaponFx.cpp)
         bmask = np.ones(len(body['V']), bool)
         L = emitter_lines(key, kit(body['V']), body['UV'], bmask, vio, ''.join(w.capitalize() for w in name.split('_')), zr=spectral, nhot=30, sx=sx, F=body['F'][:nf])
-        pw.finish(M, name, mats, L, prn); return
+        pw.finish(M, name, mats, L + live_L, prn); return
     if necro:   # (Dec 13, the Necromancer's scythe - his picks "Picture = Legendary": Tier II black smoke off the blade, Legendary bone
         # shards drifting, as pictured) both laid here and shown by their tier in game (src/Gun.cpp NecroLook):
         #   the smoke: Skyrim's own necromancy smoke (Effects\fxsmokenecroanim.dds, 16x8 frames, in its dark smoke ramp
@@ -1068,7 +1231,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
             M.add(f'{name}_shard{j}', f'm{6 + j}', kit(Vs), kit(Ns), UVs, np.array(Fs))
             mats[f'm{6 + j}'] = mats['m0'].replace('emitmult=1.6', 'emitmult=0.0')
             pw.ROUGH.pop(f'm{6 + j}', None)
-        pw.finish(M, name, mats, fx.L, prn)
+        pw.finish(M, name, mats, fx.L + live_L, prn)
         print('game:', key, '->', name)
         return
     if emitters:
@@ -1078,7 +1241,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         # into the world, so they rise, drift and trail behind a swing (src/WeaponFx.cpp Emit; tools/bladeemit.py the particles)
         bmask = np.zeros(len(body['V']), bool); bmask[np.unique(body['F'][isb])] = True
         L = emitter_lines(key, kit(body['V']), body['UV'], bmask, vio, ''.join(w.capitalize() for w in name.split('_')), sx=sx, F=body['F'][:nf])
-        pw.finish(M, name, mats, L, prn)
+        pw.finish(M, name, mats, L + live_L, prn)
         print('game:', key, '->', name)
         return
     if not flare:
@@ -1149,6 +1312,7 @@ if __name__ == '__main__':
                 j_ = pathlib.Path('/tmp/catalyst_node.job'); nif_ = ROOT / 'assets/fx/Meshes/CurseOfAlduin/alchemist/catalystwand.nif'
                 j_.write_text(f'out {nif_}\nbase {nif_}\nnode Flpliquid Catalystwand 0.000 15.800 0.000\n')
                 import subprocess as sp_; sp_.run([str(pathlib.Path('/home/claude/tools/fxwrite')), str(j_)], check=True)
+                sp_.run([str(pathlib.Path('/home/claude/tools/glassz')), str(nif_)], check=True)   # (its glass ball: no depth write)
         sys.exit()
     if sys.argv[1] == 'gametablet':   # (Dec 15: the four Tablet weapons he kept, from his pictures, 2K; blade emitters for their particles)
         for k_, glow_, emit_ in [(a, *b) for a, b in {'pistonlance': ('cyan', '0.35,0.95,1.0'), 'whisperedge': ('violet', '0.62,0.3,1.0'),

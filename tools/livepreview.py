@@ -1,0 +1,178 @@
+"""(Noah, Dec 15, 19:06: "Some of the reference images contain magical looks or effects those should be the visual effects for the
+weapon instead of painted on the models like the Catylist wand liquid should be animated inside of the glass orb") the board's clip of a
+weapon's living light, beside his picture: the model from the front (its new diffuse - the grooves dark), and over it, frame by frame,
+the very layers tools/outlineweapon.py live_layers lays in the game - the cracks, runes and eyes breathing on their own beat, light
+flowing through them in Skyrim's own fire scroll or frost-cloud tile, and for the Catalyst Wand the brews swirling inside the glass
+(Skyrim's swirl tile, in each brew's colour in turn as the game shows it) with the casting sparks round it while it pours.
+The game's particles off the weapon are not drawn here (their own clips: tools/emitpreview.py).
+
+    python3 tools/livepreview.py <key> <out.mp4> [secs]"""
+import math, pathlib, subprocess, sys, tempfile
+import numpy as np
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import turntable as tt
+
+TMP = pathlib.Path(tempfile.gettempdir())
+WORK = ROOT / 'build' / 'priests'
+VAN = ROOT / 'build' / 'vanilla' / 'textures' / 'effects'
+# key: (name in game, glow kind, colour, his picture)
+KEYS = {
+    'bane': ('bane', 'ember', (1.0, 0.35, 0.08), 'references/bane/bane_eleven.png'),
+    'carianwand': ('wand', 'violet', (0.45, 0.65, 1.0), 'references/eleven/01.png'),
+    'catalystwand': ('catalystwand', 'catalyst', (1, 1, 1), 'references/eleven/02.png'),
+    'wanderstarwand': ('wanderstar', 'gold', (1.0, 0.85, 0.5), 'references/eleven/03.png'),
+    'pistonlance': ('pistonlance', 'cyan', (0.35, 0.95, 1.0), 'references/eleven/21.png'),
+    'whisperedge': ('whisperedge', 'violet', (0.62, 0.3, 1.0), 'references/eleven/25.png'),
+    'fallenstar': ('fallenstar', 'violet', (0.55, 0.6, 1.0), 'references/eleven/31.png'),
+    'fetish': ('fetish', 'violet', (0.62, 0.3, 1.0), 'references/eleven/36.png'),
+    'javelin': ('wyrmspine', 'cyan', (0.35, 0.95, 1.0), 'build/javelin/up.png'),
+    'necroscythe': ('staff', 'violet', (0.62, 0.3, 1.0), 'references/necroscythe/necro_eleven.png'),
+    'bonegreatblade': ('soulcaller', 'violet', (0.62, 0.3, 1.0), 'references/bonegreatblade/greatblade_eleven.png'),
+}
+GLOBE = [(0.35, 1.0, 0.25), (1.0, 0.42, 0.08), (0.45, 0.8, 1.0), (0.55, 0.65, 1.0), (0.6, 0.28, 1.0), (1.0, 0.12, 0.12)]
+
+
+def png(n):
+    return np.asarray(Image.open(WORK / f'{n}.png').convert('RGB'), np.float32) / 255
+
+
+def vtex(n):
+    return np.asarray(Image.open(VAN / f'{n}.dds').convert('RGBA'), np.float32) / 255
+
+
+def raster(parts, size, box):
+    """per pixel: which part, its UV, its light (tools/turntable.py's own placing and shading, front on)"""
+    x0, y0, x1, y1 = box; k = (size - 40) / max(x1 - x0, y1 - y0)
+    ox = (size - (x1 - x0) * k) / 2; oy = (size - (y1 - y0) * k) / 2
+    pid = -np.ones((size, size), np.int8); UVo = np.zeros((size, size, 2), np.float32); sh = np.zeros((size, size), np.float32)
+    zb = np.full((size, size), -1e9, np.float32)
+    Ld = np.array([0.35, 0.55, 0.75]); Ld /= np.linalg.norm(Ld)
+    for pi, p in enumerate(parts):
+        P, Nn = p['V'], p['N']
+        X = (P[:, 0] - x0) * k + ox; Y = size - ((P[:, 1] - y0) * k + oy); Z = P[:, 2]
+        for a, b, cc in p['F']:
+            xs = X[[a, b, cc]]; ys = Y[[a, b, cc]]
+            xa, xb = int(max(0, np.floor(xs.min()))), int(min(size - 1, np.ceil(xs.max())))
+            ya, yb = int(max(0, np.floor(ys.min()))), int(min(size - 1, np.ceil(ys.max())))
+            if xb < xa or yb < ya: continue
+            d = (ys[1] - ys[2]) * (xs[0] - xs[2]) + (xs[2] - xs[1]) * (ys[0] - ys[2])
+            if abs(d) < 1e-9: continue
+            gx, gy = np.meshgrid(np.arange(xa, xb + 1) + 0.5, np.arange(ya, yb + 1) + 0.5)
+            w0 = ((ys[1] - ys[2]) * (gx - xs[2]) + (xs[2] - xs[1]) * (gy - ys[2])) / d
+            w1 = ((ys[2] - ys[0]) * (gx - xs[2]) + (xs[0] - xs[2]) * (gy - ys[2])) / d
+            w2 = 1 - w0 - w1
+            z = w0 * Z[a] + w1 * Z[b] + w2 * Z[cc]
+            m = (w0 >= -1e-4) & (w1 >= -1e-4) & (w2 >= -1e-4) & (z > zb[ya:yb + 1, xa:xb + 1])
+            if not m.any(): continue
+            n = w0[..., None] * Nn[a] + w1[..., None] * Nn[b] + w2[..., None] * Nn[cc]
+            n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-6)
+            n = np.where(n[..., 2:3] < 0, -n, n)
+            uv = w0[..., None] * p['UV'][a] + w1[..., None] * p['UV'][b] + w2[..., None] * p['UV'][cc]
+            s = 0.28 + 0.85 * np.clip(n @ Ld, 0, 1)
+            sl = (slice(ya, yb + 1), slice(xa, xb + 1))
+            pid[sl][m] = pi; UVo[sl][m] = uv[m]; sh[sl][m] = s[m]; zb[sl][m] = z[m]
+    return pid, UVo, sh
+
+
+def look(img, uv, wrap=False):
+    h, w = img.shape[:2]
+    u, v = uv[..., 0], uv[..., 1]
+    if wrap: u, v = u % 1, v % 1
+    return img[np.clip((v * h).astype(int), 0, h - 1), np.clip((u * w).astype(int), 0, w - 1)]
+
+
+def main(key, out, secs=6.0, size=640, fps=30):
+    import cv2
+    name, glow, emit, ref = KEYS[key]
+    parts = tt.load(TMP / f'{key}_outline.npz')
+    A = np.concatenate([p['V'][np.unique(p['F'])] for p in parts]); r = np.linalg.norm(A[:, [0, 2]], axis=1).max()
+    box = (-r, A[:, 1].min(), r, A[:, 1].max())
+    if key.endswith('wand'):   # (a wand's magic is at its head: the clip close on its top third)
+        top = A[:, 1].max(); h = (top - A[:, 1].min()) * 0.36; box = (-h / 2, top - h, h / 2, top + h * 0.02)
+    pid, UV, sh = raster(parts, size, box)
+    k = (size - 40) / max(box[2] - box[0], box[3] - box[1])
+    gy, gx = np.mgrid[0:size, 0:size].astype(np.float32)
+    bg = np.array([0.13, 0.13, 0.14], np.float32)
+    base = np.tile(bg, (size, size, 1))
+    layers = []   # (mask, per-frame function giving added light)
+    seed = sum(map(ord, key)); period = 1.8 + (seed % 9) * 0.15
+    for pi, tag in ((0, ''), (1, '_grip')):
+        m = pid == pi
+        if not m.any(): continue
+        uvm = UV[m]
+        if glow == 'catalyst' and pi == 1:
+            G = np.asarray(Image.open(WORK / f'{name}_glass_d.dds.png').convert('RGBA'), np.float32) / 255
+            c4 = look(G, uvm); a = c4[:, 3:4]
+            base[m] = c4[:, :3] * sh[m, None] * 1.45 * a + bg * (1 - a) + c4[:, :3] * (1 - a) * 0.15
+            # the swirl spheres inside, seen through the glass: their own screen disc round the ball's middle
+            cen_, R_ = np.load(TMP / 'catalystwand_ballgeo.npy')[:3], float(np.load(TMP / 'catalystwand_ballgeo.npy')[3])
+            gm = (a[:, 0] < 0.6)
+            xs, ys = gx[m][gm], gy[m][gm]
+            cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2; Rp = (xs.max() - xs.min()) / 2
+            sw = vtex('swirltile'); sp = np.asarray(Image.open(ROOT / 'build/vanilla/textures/effects/fxglowysparksmoving.dds').convert('RGBA'), np.float32) / 255
+            dx, dz = (gx - cx) / Rp, -(gy - cy) / Rp
+            def ball_light(t, dx=dx, dz=dz, sw=sw, sp=sp):
+                el = int(t / 2.0) % 6; c = np.array(GLOBE[el]); casting = (t % 2.0) > 1.2
+                acc = np.zeros((size, size, 3), np.float32)
+                for rr, twist, us, vs, sc, a0, tex in ((0.84, 1.0, 2.6, 4.0, 1.6, 0.9, sw), (0.60, -1.4, -3.4, 5.5, 1.4, 0.8, sw), (1.12, 2.0, 0.6, 1.1, 2.2, 0.95, sp)):
+                    if tex is sp and not casting: continue
+                    q = dx * dx + dz * dz; ins = q < rr * rr
+                    zz = np.clip(dz / rr, -1, 1); ph = np.arccos(zz)
+                    y = np.sqrt(np.clip(rr * rr - q, 0, None))
+                    for sgn in (1, -1):
+                        th = np.arctan2(sgn * y, dx) % (2 * np.pi)
+                        u = th / (2 * np.pi) * 2 + twist * ph / np.pi + t / us; v = ph / np.pi + t / vs
+                        T = look(tex, np.stack([u, v], -1), wrap=True)
+                        fall = np.clip(y / rr, 0, 1)   # (falloff=1: faint where it turns edge-on)
+                        br = (1.6 if casting else 0.85) if tex is sw else (0.8 + 0.4 * math.sin(t * 7) ** 2)
+                        acc += (T[..., :3] * T[..., 3:4] * c * sc * a0 * br * 0.5)[...] * (fall * ins)[..., None]
+                return acc
+            layers.append((None, ball_light))
+            continue
+        D = png(f'{name}{"_grip" if pi else ""}_d.dds')
+        base[m] = np.clip(look(D, uvm) * sh[m, None] * 1.45, 0, 1)
+        if glow == 'catalyst' or not (TMP / f'{key}{tag}_vio.npy').is_file() or not (WORK / f'{name}{tag}_live.dds.png').is_file(): continue
+        vio = np.load(TMP / f'{key}{tag}_vio.npy').astype(np.float32)
+        gsoft = look(cv2.GaussianBlur(vio, (0, 0), 6.0), uvm)
+        lv = look(png(f'{name}{tag}_live.dds'), uvm)
+        fu, fv = gx[m] / k * 0.09, (size - gy[m]) / k * 0.045
+        alpha = (np.clip(gsoft * 1.6, 0, 1) * 0.85)[:, None]
+        if glow == 'ember': ftex, grad = vtex('fxfirescrolltilegrey'), vtex('gradients/gradfirestream02')
+        else: ftex, grad = vtex('cloudtilefrostsmall'), None
+        def light(t, lv=lv, fu=fu, fv=fv, alpha=alpha, ftex=ftex, grad=grad):
+            pul = 0.35 + 1.1 * 0.5 * (1 - math.cos(2 * math.pi * t / period))
+            if grad is not None:
+                T = look(ftex, np.stack([fu, fv + t / 1.6], -1), wrap=True)
+                g_ = T[:, 0] * T[:, 3]
+                fl = look(grad, np.stack([np.clip(g_, 0, 0.99), np.full(len(g_), 0.5)], -1))[:, :3] * g_[:, None] * 1.3
+            else:
+                T = look(ftex, np.stack([fu + t / 7.0, fv + t / 3.0], -1), wrap=True)
+                fl = T[:, :3] * T[:, 3:4] * np.array(emit) * 1.4
+            return lv * pul * 1.2 + fl * alpha
+        layers.append((m, light))
+    left = Image.new('RGB', (size, size), (33, 33, 36))
+    if (ROOT / ref).is_file():
+        rp = Image.open(ROOT / ref).convert('RGB')
+        if rp.width > rp.height * 1.4: rp = rp.rotate(-90, expand=True)   # (his wand pictures lie tip-left: stood tip-up as the model)
+        rp.thumbnail((size, size)); left.paste(rp, ((size - rp.width) // 2, (size - rp.height) // 2))
+    ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{size * 2}x{size}', '-r', str(fps), '-i', '-',
+                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out) + '.tmp.mp4'], stdin=subprocess.PIPE)
+    for i in range(int(secs * fps)):
+        t = i / fps
+        fr = base.copy()
+        for m, fn in layers:
+            if m is None: fr += fn(t)
+            else: fr[m] += fn(t)
+        im = Image.fromarray((np.clip(fr, 0, 1) ** (1 / 1.15) * 255).astype(np.uint8))
+        both = Image.new('RGB', (size * 2, size)); both.paste(left, (0, 0)); both.paste(im, (size, 0))
+        ff.stdin.write(both.tobytes())
+    ff.stdin.close(); ff.wait()
+    pathlib.Path(str(out) + '.tmp.mp4').rename(out)
+    print(out)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 6.0)
