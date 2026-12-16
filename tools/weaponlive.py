@@ -40,7 +40,7 @@ W = {
     'whisperedge': ('tablet/whisperedge.nif', 'Whisper Edge', None, None, {}, 'epic'),
     'fallenstar': ('tablet/fallenstar.nif', "Azura's Fallen Star", None, None, {}, 'legendary'),
     'fetish': ('tablet/fetish.nif', "Hagraven's Fetish", None, None, {}, 'epic'),
-    'keyhammer': ('priests/vahlok_keyhammer.nif', "Jailor's Keyhammer", 'rings', (0.62, 0.72, 0.9), {}, None),
+    'keyhammer': ('priests/vahlok_keyhammer.nif', "Jailor's Keyhammer", 'rise', (0.62, 0.72, 0.9), dict(tex='sparks'), None),
     'mistblade': ('priests/nahkriin_mistblade.nif', 'Mistblade', 'edge', (0.92, 0.95, 1.0), dict(tex='wisps'), None),
     'windcutter': ('priests/volsung_windcutter.nif', 'Windcutter', 'spiral_mist', (0.6, 0.95, 1.0), {}, None),
     'glacier': ('priests/zahkriisos_greatsword.nif', 'Glacier Greatsword', 'drip', (0.6, 0.85, 1.0), dict(tex='wisps'), None),

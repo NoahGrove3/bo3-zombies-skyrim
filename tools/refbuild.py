@@ -63,6 +63,9 @@ def plain(im, t=20):
     return (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
 
 
+DRAWN = set()   # (its picture draws the mist round the blade: the cut that leaves drawn smoke off, whatever it costs in area)
+
+
 def bounds(nif):
     """its lit shapes' height (effects and particle systems left out)"""
     o = pathlib.Path('/tmp') / (nif.stem + '_bounds.obj')
@@ -101,7 +104,7 @@ def main(keys):
         n, k, model, prn, glow, emit = PICS[key]
         im = cv2.imread(str(ROOT / 'references' / 'eleven' / f'{n}.png'))
         m1 = cut2(im); m2 = plain(im, 20)
-        m = m1 if m1.sum() > 0.75 * m2.sum() else m2
+        m = m1 if (m1.sum() > 0.75 * m2.sum() or key in DRAWN) else m2
         ys, xs = np.where(m); pad = 10
         y0, y1, x0, x1 = max(0, ys.min() - pad), min(im.shape[0], ys.max() + pad + 1), max(0, xs.min() - pad), min(im.shape[1], xs.max() + pad + 1)
         c, mc = np.rot90(im[y0:y1, x0:x1], k).copy(), np.rot90(m[y0:y1, x0:x1], k).copy()

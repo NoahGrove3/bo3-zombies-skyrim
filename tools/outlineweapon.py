@@ -1459,7 +1459,7 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
                     A[jv, iu] = _ramp(s_, 0.2, 0.35)
             strip(f'{name}_ext{k}', 'dust', P, UV, A, 2.0, 'v', per)
     elif kind == 'orbit':
-        R = max(np.ptp(K[:, 0]), np.ptp(K[:, 1]), H_ * 0.6) * 1.0   # (clear of the head's own feathers and charms)
+        R = max(np.ptp(K[:, 0]) * 0.5, np.ptp(K[:, 1]), H_ * 0.4) * 1.15   # (just clear of the head itself)
         cz = (z0 + z1) / 2
         for k, (tilt, per) in enumerate(((0.35, 3.2), (-0.5, -4.1))):
             nv, nu = 96, 3
