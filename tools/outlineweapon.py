@@ -993,39 +993,68 @@ def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag=''):
 
 
 def ext_textures():
-    """our own two tiles for the effects round a weapon (procedural, so nothing of Skyrim's is copied):
-    tongues: separate flame tongues up a tile (grey = how hot, for Skyrim's fire gradient; the gaps clear), so a ribbon of them reads as
-    flames rising one after another, never one band; wisps: soft separate puffs of mist the same way"""
+    """our own tiles for the effects round a weapon (procedural - nothing of Skyrim's copied), drawn crisp at full size (Noah, Dec 15,
+    20:20: "no blurry effects they need to be clear 4k textures particles and lighting"): every one 1024 across and up to 4096 along,
+    its detail drawn at the texel - fine filaments, hard little sparks - never a soft blob blown up.
+      tongues  separate flame tongues up the tile, torn and streaked with fine filaments (grey = heat, for Skyrim's fire gradient)
+      wisps    separate curls of smoke made of fine strands
+      rings    thin bright rings across the tile, broken into runic dashes, with a faint haze each side
+      sparks   hard pin-points of light, each with a short tail, scattered (they slide along the tile)"""
     import gauntlet as g
     rng = np.random.default_rng(41)
-    H, Wd = 512, 128
-    y, x = np.mgrid[0:H, 0:Wd].astype(np.float32)
-    def fbm(sc, oct_=4):
-        out = np.zeros((H, Wd), np.float32); a = 1.0
+    def noise(H, Wd, gy, gx):   # tileable value noise: a random grid gy x gx, smoothly enlarged and wrapped
+        n = rng.random((gy, gx)).astype(np.float32)
+        n = np.vstack([n, n[:1]]); n = np.hstack([n, n[:, :1]])
+        return cv2.resize(n, (Wd + Wd // gx, H + H // gy), interpolation=cv2.INTER_CUBIC)[:H, :Wd]
+    def fbm(H, Wd, gy, gx, oct_=6, gain=0.55):
+        out = np.zeros((H, Wd), np.float32); a = 1.0; tot = 0.0
         for o in range(oct_):
-            n = rng.random((max(2, H // (sc >> o)), max(2, Wd // (sc >> o)))).astype(np.float32)
-            n = np.vstack([n, n[:1]]); n = np.hstack([n, n[:, :1]])
-            out += a * cv2.resize(n, (Wd + Wd // (n.shape[1] - 1), H + H // (n.shape[0] - 1)), interpolation=cv2.INTER_CUBIC)[:H, :Wd]; a *= 0.5
-        return out / 1.9
+            out += a * noise(H, Wd, gy << o, gx << o); tot += a; a *= gain
+        return out / tot
+    H, Wd = 4096, 1024
+    y, x = np.mgrid[0:H, 0:Wd].astype(np.float32); u = x / Wd
+    # tongues
+    warp = (fbm(H, Wd, 8, 2) - 0.5) * 0.22
+    fil = fbm(H, Wd, 6, 48, 4, 0.5)                                   # (filaments: fine across, long along)
+    fil = np.clip((fil - 0.35) * 2.4, 0, 1)
     T = np.zeros((H, Wd), np.float32)
-    for c0 in (0.0, 0.5):   # two tongues a tile, each a teardrop (wide hot base, licking tip upward = toward v 0), its sides torn by noise
-        v = ((y / H - c0) % 1.0) / 0.42          # 0 at its tip .. 1 at its base
-        inside = (v <= 1.0)
+    for c0 in (0.0, 0.5):
+        v = ((y / H - c0) % 1.0) / 0.42
         half = 0.40 * np.clip(v, 0, 1) ** 0.6
-        wob = (fbm(64) - 0.5) * 0.25 * (1 - np.clip(v, 0, 1) * 0.6)
-        d = np.abs(x / Wd - 0.5 + wob) / (half + 1e-3)
-        base_ = 1 - np.clip((v - 0.72) / 0.28, 0, 1); base_ = base_ * base_ * (3 - 2 * base_)   # (its foot fades, round, not pointed)
-        T = np.maximum(T, np.where(inside, np.clip(1 - d, 0, 1) ** 1.1 * np.clip(v * 3, 0, 1) * base_ * (0.65 + 0.55 * fbm(16)), 0))
-    T = cv2.GaussianBlur(T, (0, 0), 1.5)
-    tongues = g.save(np.dstack([T * 255] * 3 + [np.clip(T * 1.6, 0, 1) * 255]), 'ext_tongues.dds', True)
+        d = np.abs(u - 0.5 + warp * (1 - 0.5 * np.clip(v, 0, 1))) / (half + 1e-4)
+        base_ = 1 - np.clip((v - 0.72) / 0.28, 0, 1); base_ = base_ * base_ * (3 - 2 * base_)
+        core = np.clip(1 - d, 0, 1)
+        T = np.maximum(T, np.where(v <= 1.0, core ** 0.9 * np.clip(v * 3, 0, 1) * base_ * (0.45 + 0.75 * fil) * (0.7 + 0.3 * core), 0))
+    tongues = g.save(np.dstack([np.clip(T, 0, 1) * 255] * 3 + [np.clip(T * 1.5, 0, 1) * 255]), 'ext_tongues.dds', True)
+    # wisps
+    strands = fbm(H, Wd, 4, 64, 4, 0.5); strands = np.clip((strands - 0.42) * 3.0, 0, 1) ** 1.4
+    curl = (fbm(H, Wd, 6, 3) - 0.5) * 0.3
     Wp = np.zeros((H, Wd), np.float32)
     for c0 in (0.0, 0.5):
         v = ((y / H - c0) % 1.0)
-        blob = np.exp(-(((x / Wd - 0.5) / 0.28) ** 2 + ((v - 0.25) / 0.17) ** 2))
-        Wp = np.maximum(Wp, blob * (0.55 + 0.9 * fbm(32)))
-    Wp = np.clip((cv2.GaussianBlur(Wp, (0, 0), 3) - 0.12) * 1.4, 0, 1)   # (clear between the puffs)
+        env = np.exp(-(((u - 0.5 + curl) / 0.30) ** 2 + ((v - 0.25) / 0.19) ** 2) * 1.6)
+        Wp = np.maximum(Wp, env * (0.25 + 0.95 * strands))
+    Wp = np.clip((Wp - 0.06) * 1.35, 0, 1)
     wisps = g.save(np.dstack([np.full((H, Wd), 255.0)] * 3 + [Wp * 255]), 'ext_wisps.dds', True)
-    return tongues, wisps, T, Wp
+    # rings (2048 along: four rings)
+    Hr = 2048; yr = np.mgrid[0:Hr, 0:Wd][0].astype(np.float32)
+    ph = (yr / Hr * 4) % 1.0
+    dash = np.clip((noise(Hr, Wd, 4, 24) - 0.3) * 4, 0, 1)
+    ring = np.exp(-((ph - 0.5) / 0.008) ** 2) * (0.55 + 0.45 * dash) + np.exp(-((ph - 0.5) / 0.04) ** 2) * 0.18
+    rings = g.save(np.dstack([np.full((Hr, Wd), 255.0)] * 3 + [np.clip(ring, 0, 1) * 255]), 'ext_rings.dds', True)
+    # sparks (2048 along u, 512 across): hard points, tails trailing behind their travel (toward -u)
+    Hs, Ws = 256, 1024   # (seen on a weapon a sixth of a tile is a few units: each spark must stay a few texels wide there)
+    S = np.zeros((Hs, Ws), np.float32)
+    for _ in range(140):
+        cx_, cy_ = rng.uniform(0, Ws), rng.uniform(0, Hs); r_ = rng.uniform(2.0, 4.5); br = rng.uniform(0.6, 1.0); tl = rng.uniform(20, 70)
+        x0, x1 = int(cx_ - tl - 12), int(cx_ + 14); y0, y1 = int(cy_ - 14), int(cy_ + 15)
+        yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+        dd = np.sqrt((xx - cx_) ** 2 + (yy - cy_) ** 2)
+        dot = np.clip(1.6 - dd / r_, 0, 1) ** 1.5 + 0.35 * np.exp(-dd ** 2 / (2 * (r_ * 2.2) ** 2))   # (a hard core, a thin halo)
+        tail = np.exp(-((yy - cy_) ** 2) / (2 * (r_ * 0.6) ** 2)) * np.clip((xx - (cx_ - tl)) / tl, 0, 1) ** 2 * (xx <= cx_) * 0.55
+        S[np.arange(y0, y1)[:, None] % Hs, np.arange(x0, x1)[None, :] % Ws] = np.maximum(S[np.arange(y0, y1)[:, None] % Hs, np.arange(x0, x1)[None, :] % Ws], (dot + tail) * br)
+    sparks = g.save(np.dstack([np.full((Hs, Ws), 255.0)] * 3 + [np.clip(S, 0, 1) * 255]), 'ext_sparks.dds', True)
+    return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks)
 
 
 def _ramp(s_, a, b):
@@ -1037,25 +1066,33 @@ def _ramp(s_, a, b):
 
 
 def exterior(key, name, K, kind, colour):
-    """(Noah, Dec 15, 20:00-20:05: effects "outside of the model effect like around the outside of the weapon", the Bane's "2 flame streaks
-    spiraling around the blade rising to just above the weapon then fading out and looping moving like real fire" - "rise slower and
-    smoother disconnected not one static strain") one effect round each weapon, from its own element and shape (the rest of his list):
-      spiral_fire  two ribbons wound round the blade, half a turn apart, flame tongues rising up them one after another and fading out
-                   above the point (Alduin's Bane)
-      spiral_mist  the same in soft separate wisps of the weapon's colour (the greatblade, the javelin's head)
-      edge         wisps streaming along the blade's own outline, a little outside it, out to its point (Whisper Edge, the scythe)
-      orbit        two tilted rings of fine sparks turning round the head, one each way (the wands' crystal and star, the Fallen Star, the
-                   Fetish's head)
-    K: the part it is round (kit frame, Z up). Saved for the board's preview too (tools/livepreview.py)."""
+    """(Noah, Dec 15, 20:00-20:20: effects "outside of the model effect like around the outside of the weapon"; the Bane's "2 flame streaks
+    spiraling around the blade rising to just above the weapon then fading out and looping moving like real fire", "rise slower and
+    smoother disconnected"; "dont give all of them the same effect"; "fade in and out smooth"; "no blurry effects") one effect round each
+    weapon, its own, from what the weapon is:
+      spiral_fire  Alduin's Bane: two ribbons wound round the blade, flame tongues rising up them one after another, fading out above it
+      edge         Whisper Edge: shadow wisps streaming along both its edges out to the point
+      drip         the Necromancer's Scythe: violet mist pouring down off its blade's lower edge and falling away
+      rise         the Bonelord's Greatblade: dark violet smoke curling up off the blade in separate columns
+      rings        the Spectral Javelin: thin spectral rings sliding up its head to the point and fading
+      motes        the Carian Wand: hard blue motes drifting up off its crystal
+      corona       the Wandering Star: a crown of sparks streaming out from the star
+      vortex       Azura's Fallen Star: a swirl of wisps turning round the crystal, drawn inward (the knot it pulls the dead into)
+      orbit        Hagraven's Fetish: two tilted rings of sparks circling its head, one each way
+    K: the part it is round (kit frame, Z up). Each piece fades in and out at its ends. Saved for the board's preview (tools/livepreview.py)."""
     import math, json, tempfile
-    tongues, wisps, _, _ = ext_textures()
-    z0, z1 = float(K[:, 2].min()), float(K[:, 2].max()); H_ = z1 - z0
+    X = ext_textures()
+    z0, z1 = float(K[:, 2].min()), float(K[:, 2].max()); H_ = max(z1 - z0, 1e-3)
     cx = float(np.median(K[:, 0])); cy = float(np.median(K[:, 1]))
     col = ','.join(f'{c:.2f}' for c in colour)
+    rng = np.random.default_rng(sum(map(ord, key)))
     L, strips = [], []
-    def strip(sname, opts, P, UV, A, meta):
-        nv, nu = P.shape[:2]
-        L.append(f'shape {sname} {opts}')
+    def strip(sname, tex, P, UV, A, scale, axis, period, palette=False):
+        nv, nu = A.shape
+        if palette:
+            L.append(f'shape {sname} tex={X[tex]} palette=Effects\\Gradients\\GradFireStream02.dds color=1,1,1,1 scale={scale} blend=add single=0 {axis}scroll={period:.2f}')
+        else:
+            L.append(f'shape {sname} tex={X[tex]} color={col},1 scale={scale} blend=add single=0 {axis}scroll={period:.2f}')
         for jv in range(nv):
             for iu in range(nu):
                 L.append(f'v {P[jv, iu, 0]:.4f} {P[jv, iu, 1]:.4f} {P[jv, iu, 2]:.4f} {UV[jv, iu, 0]:.4f} {UV[jv, iu, 1]:.4f} 1 1 1 {A[jv, iu]:.3f}')
@@ -1063,40 +1100,43 @@ def exterior(key, name, K, kind, colour):
             for iu in range(nu - 1):
                 a = jv * nu + iu; b = a + nu
                 L.extend([f't {a} {b} {a + 1}', f't {a + 1} {b} {b + 1}'])
-        strips.append(dict(meta, P=P.tolist(), UV=UV.tolist(), A=A.tolist()))
+        strips.append(dict(tex=tex, palette=int(palette), colour=[1, 1, 1] if palette else list(colour), scale=scale, axis=axis, period=period,
+                           P=np.round(P, 4).tolist(), UV=np.round(UV, 4).tolist(), A=np.round(A, 4).tolist()))
     def halfw(z):
         sel = np.abs(K[:, 2] - z) < H_ * 0.04
         return float(np.abs(K[sel, 0] - cx).max()) if sel.any() else 0.5
-    if kind in ('spiral_fire', 'spiral_mist'):
-        fire = kind == 'spiral_fire'
-        turns, nv, nu = (1.5, 180, 5) if fire else (1.25, 160, 5)
+    def grid(nv, nu): return np.zeros((nv, nu, 3)), np.zeros((nv, nu, 2)), np.zeros((nv, nu))
+    def column(at, up, side, length, width, nv=48, nu=5, curl=0.0, phase=0.0):
+        """a ribbon from 'at' along 'up', its width along 'side', curling gently; v 1 at its foot to 0 at its end"""
+        P, UV, A = grid(nv, nu)
+        for jv in range(nv):
+            s_ = jv / (nv - 1)
+            wob = side * math.sin(phase + s_ * 3.0) * curl * s_
+            for iu in range(nu):
+                w_ = iu / (nu - 1) - 0.5
+                P[jv, iu] = at + up * (length * s_) + side * (w_ * width * (1 + 0.6 * s_)) + wob
+                UV[jv, iu] = (iu / (nu - 1), (1 - s_) * 1.5)
+                A[jv, iu] = _ramp(s_, 0.18, 0.45) * math.sin(math.pi * (iu / (nu - 1))) ** 1.3
+        return P, UV, A
+    if kind == 'spiral_fire':
+        nv, nu, turns = 200, 5, 1.5
         zt = z1 + H_ * 0.12
         for k in range(2):
-            P = np.zeros((nv, nu, 3)); UV = np.zeros((nv, nu, 2)); A = np.zeros((nv, nu))
+            P, UV, A = grid(nv, nu)
             for jv in range(nv):
                 s_ = jv / (nv - 1); z = z0 + (zt - z0) * s_
                 r = max(halfw(min(z, z1)), 0.4) * 1.12 + H_ * 0.012 + H_ * 0.01 * s_
                 th = 2 * math.pi * (turns * s_ + k / 2)
                 d = np.array([math.cos(th), math.sin(th) * 0.6, 0.0]); d /= np.linalg.norm(d)
-                fade = _ramp(s_, 0.22, 0.30)
-                wid = H_ * (0.05 if fire else 0.08) * (1.0 - 0.45 * s_)
+                wid = H_ * 0.05 * (1.0 - 0.45 * s_)
                 for iu in range(nu):
-                    w_ = (iu / (nu - 1) - 0.5)
-                    # (the ribbon stands across its own path, half out from the blade: seen from any side)
+                    w_ = iu / (nu - 1) - 0.5
                     P[jv, iu] = np.array([cx, cy, z]) + d * (r + w_ * wid * 0.6) + np.array([0, 0, w_ * wid * 0.8])
                     UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * 2.0)
-                    A[jv, iu] = fade * math.sin(math.pi * iu / (nu - 1)) ** 1.3
-            per = 2.6 + 0.4 * k
-            if fire:
-                opts = f'tex={tongues} palette=Effects\\Gradients\\GradFireStream02.dds color=1,1,1,1 scale=2.4 blend=add single=0 vscroll={per:.2f}'
-                meta = dict(tex='tongues', palette=1, colour=[1, 1, 1], scale=2.4, axis='v', period=per)
-            else:
-                opts = f'tex={wisps} color={col},1 scale=2.8 blend=add single=0 vscroll={per + 0.8:.2f}'
-                meta = dict(tex='wisps', palette=0, colour=list(colour), scale=2.8, axis='v', period=per + 0.8)
-            strip(f'{name}_ext{k}', opts, P, UV, A, meta)
-    elif kind == 'edge':
-        # the blade's outline in its own plane (across, up), a little outside it; wisps run along it from the base to the point
-        sc_ = 40.0 / max(1e-3, max(np.ptp(K[:, 0]), H_)) * 20
+                    A[jv, iu] = _ramp(s_, 0.22, 0.30) * math.sin(math.pi * iu / (nu - 1)) ** 1.3
+            strip(f'{name}_ext{k}', 'tongues', P, UV, A, 2.4, 'v', 2.6 + 0.4 * k, palette=True)
+    elif kind in ('edge', 'drip'):
+        sc_ = 800.0 / max(np.ptp(K[:, 0]), H_)
         ox, oz = K[:, 0].min() - 2, z0 - 2
         img = np.zeros((int((H_ + 4) * sc_) + 4, int((np.ptp(K[:, 0]) + 4) * sc_) + 4), np.uint8)
         for x_, z_ in K[:, [0, 2]]: cv2.circle(img, (int((x_ - ox) * sc_), int((z_ - oz) * sc_)), max(2, int(sc_ * 0.5)), 1, -1)
@@ -1104,56 +1144,102 @@ def exterior(key, name, K, kind, colour):
         cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
         c_ = max(cs, key=len)[:, 0, :].astype(np.float64) / sc_ + [ox, oz]
         c_ = cv2.GaussianBlur(c_.reshape(-1, 1, 2), (1, 0), 6).reshape(-1, 2) if len(c_) > 20 else c_
-        # the two edges: from the outline's lowest point round each way to its tip (its point farthest from the base)
-        base = int(np.argmin(c_[:, 1])); n_ = len(c_)
-        cen2 = c_.mean(0)
-        tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))
-        for k, path in enumerate([(base + np.arange((tip - base) % n_ + 1)) % n_, (base - np.arange((base - tip) % n_ + 1)) % n_]):
-            Q = c_[path][::max(1, len(path) // 120)]
-            if len(Q) < 8: continue
-            tg = np.gradient(Q, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
-            nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
-            if np.mean(np.sum(nr * (Q - cen2), 1)) < 0: nr = -nr
-            nv, nu = len(Q), 4
-            P = np.zeros((nv, nu, 3)); UV = np.zeros((nv, nu, 2)); A = np.zeros((nv, nu))
-            seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; Ls = seg[-1]
-            for jv in range(nv):
-                s_ = seg[jv] / Ls
-                wid = H_ * 0.045 * (1 - 0.5 * s_)
-                fade = _ramp(s_, 0.20, 0.30)
-                for iu in range(nu):
-                    w_ = iu / (nu - 1)
-                    xz = Q[jv] + nr[jv] * (H_ * 0.008 + w_ * wid)
-                    P[jv, iu] = (xz[0], cy, xz[1]); UV[jv, iu] = (w_, (1 - s_) * Ls / (H_ * 0.18)); A[jv, iu] = fade * math.sin(math.pi * w_) ** 1.2
-            per = 2.2 + 0.3 * k
-            strip(f'{name}_ext{k}', f'tex={wisps} color={col},1 scale=1.8 blend=add single=0 vscroll={per:.2f}', P, UV, A,
-                  dict(tex='wisps', palette=0, colour=list(colour), scale=1.8, axis='v', period=per))
+        n_ = len(c_); cen2 = c_.mean(0)
+        tg = np.gradient(c_, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
+        nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
+        if np.mean(np.sum(nr * (c_ - cen2), 1)) < 0: nr = -nr
+        if kind == 'edge':
+            base = int(np.argmin(c_[:, 1])); tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))
+            for k, path in enumerate([(base + np.arange((tip - base) % n_ + 1)) % n_, (base - np.arange((base - tip) % n_ + 1)) % n_]):
+                Q = c_[path][::max(1, len(path) // 140)]; Nq = nr[path][::max(1, len(path) // 140)]
+                if len(Q) < 8: continue
+                nv, nu = len(Q), 4
+                P, UV, A = grid(nv, nu)
+                seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; Ls = seg[-1]
+                for jv in range(nv):
+                    s_ = seg[jv] / Ls; wid = H_ * 0.045 * (1 - 0.5 * s_)
+                    for iu in range(nu):
+                        w_ = iu / (nu - 1)
+                        xz = Q[jv] + Nq[jv] * (H_ * 0.008 + w_ * wid)
+                        P[jv, iu] = (xz[0], cy, xz[1]); UV[jv, iu] = (w_, (1 - s_) * Ls / (H_ * 0.18))
+                        A[jv, iu] = _ramp(s_, 0.20, 0.30) * math.sin(math.pi * w_) ** 1.2
+                strip(f'{name}_ext{k}', 'wisps', P, UV, A, 2.6, 'v', 2.2 + 0.3 * k)
+        else:   # drip: from points along the blade's underside (outline points whose outward side faces down), mist falls away
+            low = np.where(nr[:, 1] < -0.5)[0]
+            if len(low) == 0: low = np.argsort(c_[:, 1])[:20]
+            picks = low[np.linspace(0, len(low) - 1, 6).astype(int)]
+            for k, ii in enumerate(picks):
+                at = np.array([c_[ii, 0], cy, c_[ii, 1]])
+                S_ = max(H_, float(np.ptp(K[:, 0])))   # (a scythe's blade lies across: its size is its length, not its height)
+                P, UV, A = column(at, np.array([0, 0, -1.0]), np.array([1.0, 0, 0]), S_ * rng.uniform(0.16, 0.24), S_ * 0.05, curl=S_ * 0.02, phase=k)
+                strip(f'{name}_ext{k}', 'wisps', P, UV, A, 2.4, 'v', -(2.8 + 0.25 * k))
+    elif kind in ('rise', 'motes'):
+        smoke = kind == 'rise'
+        n = 7 if smoke else 5
+        for k in range(n):
+            z = z0 + H_ * (rng.uniform(0.1, 0.85) if smoke else rng.uniform(0.55, 0.95))
+            sd = 1 if k % 2 else -1
+            at = np.array([cx + sd * halfw(z) * rng.uniform(0.5, 1.0), cy, z])
+            ang = rng.uniform(0, math.pi)   # (each its own turn about the upright: the pair reads from any side)
+            side = np.array([math.cos(ang), math.sin(ang), 0.0])
+            P, UV, A = column(at, np.array([sd * 0.15, 0, 1.0]) / 1.011, side, H_ * (rng.uniform(0.18, 0.28) if smoke else rng.uniform(0.5, 0.8)),
+                              H_ * (0.06 if smoke else 0.05), curl=H_ * (0.03 if smoke else 0.01), phase=k * 1.7)
+            strip(f'{name}_ext{k}', 'wisps' if smoke else 'sparks', P, UV, A, 2.6 if smoke else 3.2, 'v', 3.4 + 0.3 * k if smoke else 2.4 + 0.2 * k)
+    elif kind == 'rings':
+        nv, nu = 64, 49
+        zt = z1 + H_ * 0.05
+        P, UV, A = grid(nv, nu)
+        for jv in range(nv):
+            s_ = jv / (nv - 1); z = z0 + (zt - z0) * s_
+            r = max(halfw(min(z, z1)), 0.3) * 1.25 + H_ * 0.02
+            for iu in range(nu):
+                th = 2 * math.pi * iu / (nu - 1)
+                P[jv, iu] = (cx + r * math.cos(th), cy + r * math.sin(th) * 0.7, z)
+                UV[jv, iu] = (iu / (nu - 1) * 2, (1 - s_) * 1.5)
+                A[jv, iu] = _ramp(s_, 0.15, 0.35)
+        strip(f'{name}_ext0', 'rings', P, UV, A, 3.6, 'v', 1.8)
+    elif kind in ('corona', 'vortex'):
+        cz = (z0 + z1) / 2; R = max(np.ptp(K[:, 0]), H_) * 0.5
+        nv, nu = 24, 73
+        r0, r1 = (0.55, 1.9) if kind == 'corona' else (0.45, 1.6)
+        P, UV, A = grid(nv, nu)
+        tilt = 0.0 if kind == 'corona' else 0.5
+        for jv in range(nv):
+            s_ = jv / (nv - 1); rr = R * (r0 + (r1 - r0) * s_)
+            for iu in range(nu):
+                th = 2 * math.pi * iu / (nu - 1)
+                p0 = np.array([rr * math.cos(th), rr * math.sin(th), 0.0])
+                if kind == 'corona': p0 = np.array([p0[0], 0.0, p0[1]])   # (facing you, round the star)
+                else: p0 = np.array([p0[0], p0[1] * math.cos(tilt), p0[1] * math.sin(tilt)])
+                P[jv, iu] = np.array([cx, cy, cz]) + p0
+                if kind == 'corona': UV[jv, iu] = (iu / (nu - 1) * 1.0, 1 - s_)
+                else: UV[jv, iu] = (iu / (nu - 1) * 2 + s_ * 0.6, s_ * 0.5)
+                A[jv, iu] = _ramp(s_, 0.25, 0.5)
+        if kind == 'corona': strip(f'{name}_ext0', 'sparks', P, UV, A, 3.4, 'v', 2.2)
+        else: strip(f'{name}_ext0', 'wisps', P, UV, A, 2.4, 'u', -3.6)
     elif kind == 'orbit':
-        R = max(np.ptp(K[:, 0]), np.ptp(K[:, 1]), H_ * 0.6) * 0.62
+        R = max(np.ptp(K[:, 0]), np.ptp(K[:, 1]), H_ * 0.6) * 1.0   # (clear of the head's own feathers and charms)
         cz = (z0 + z1) / 2
         for k, (tilt, per) in enumerate(((0.35, 3.2), (-0.5, -4.1))):
             nv, nu = 96, 3
-            P = np.zeros((nv, nu, 3)); UV = np.zeros((nv, nu, 2)); A = np.zeros((nv, nu))
+            P, UV, A = grid(nv, nu)
             for jv in range(nv):
                 th = 2 * math.pi * jv / (nv - 1)
                 for iu in range(nu):
                     w_ = (iu / (nu - 1) - 0.5) * R * 0.32
                     p0 = np.array([math.cos(th) * (R + w_), math.sin(th) * (R + w_), 0.0])
-                    ct, st = math.cos(tilt), math.sin(tilt)   # (tipped about the across axis, and a little about its own)
-                    p1 = np.array([p0[0], p0[1] * ct, p0[1] * st]) + np.array([0, 0, w_ * 0.3])
-                    P[jv, iu] = np.array([cx, cy, cz]) + p1
-                    UV[jv, iu] = (jv / (nv - 1) * 3.0, iu / (nu - 1)); A[jv, iu] = math.sin(math.pi * iu / (nu - 1)) ** 1.6
-            strip(f'{name}_ext{k}', f'tex=Effects\\fxglowysparksmoving.dds color={col},1 scale=3.6 blend=add single=0 uscroll={per:.2f}', P, UV, A,
-                  dict(tex='sparks', palette=0, colour=list(colour), scale=3.6, axis='u', period=per))
+                    ct, st = math.cos(tilt), math.sin(tilt)
+                    P[jv, iu] = np.array([cx, cy, cz]) + np.array([p0[0], p0[1] * ct, p0[1] * st + w_ * 0.3])
+                    UV[jv, iu] = (jv / (nv - 1) * 2.0, iu / (nu - 1) * 0.25); A[jv, iu] = math.sin(math.pi * iu / (nu - 1)) ** 1.6
+            strip(f'{name}_ext{k}', 'sparks', P, UV, A, 3.4, 'u', per)
     pathlib.Path(tempfile.gettempdir(), f'{key}_exterior.json').write_text(json.dumps(strips))
     print(key, 'exterior:', kind, len(strips), 'strips')
     return L
 
 
-EXTERIOR = {'bane': ('spiral_fire', (1.0, 0.5, 0.15)), 'bonegreatblade': ('spiral_mist', (0.62, 0.3, 1.0)),
-            'javelin': ('spiral_mist', (0.45, 0.95, 1.0)), 'whisperedge': ('edge', (0.62, 0.3, 1.0)), 'necroscythe': ('edge', (0.62, 0.3, 1.0)),
-            'carianwand': ('orbit', (0.45, 0.65, 1.0)), 'wanderstarwand': ('orbit', (1.0, 0.82, 0.4)), 'fallenstar': ('orbit', (0.6, 0.6, 1.0)),
-            'fetish': ('orbit', (0.62, 0.3, 1.0))}
+EXTERIOR = {'bane': ('spiral_fire', (1.0, 0.5, 0.15)), 'whisperedge': ('edge', (0.62, 0.3, 1.0)), 'necroscythe': ('drip', (0.62, 0.3, 1.0)),
+            'bonegreatblade': ('rise', (0.5, 0.25, 0.85)), 'javelin': ('rings', (0.5, 0.95, 1.0)), 'carianwand': ('motes', (0.5, 0.7, 1.0)),
+            'wanderstarwand': ('corona', (1.0, 0.82, 0.4)), 'fallenstar': ('vortex', (0.6, 0.6, 1.0)), 'fetish': ('orbit', (0.7, 0.35, 1.0))}
 
 
 def catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror):

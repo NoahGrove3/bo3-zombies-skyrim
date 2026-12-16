@@ -161,13 +161,14 @@ def main(key, out, secs=6.0, size=640, fps=30):
         strips = json.loads((TMP / f'{key}_exterior.json').read_text())
         texs = {'tongues': np.asarray(Image.open(WORK / 'ext_tongues.dds.png').convert('RGBA'), np.float32) / 255,
                 'wisps': np.asarray(Image.open(WORK / 'ext_wisps.dds.png').convert('RGBA'), np.float32) / 255,
-                'sparks': np.asarray(Image.open(ROOT / 'build/vanilla/textures/effects/fxglowysparksmoving.dds').convert('RGBA'), np.float32) / 255}
+                'rings': np.asarray(Image.open(WORK / 'ext_rings.dds.png').convert('RGBA'), np.float32) / 255,
+                'sparks': np.asarray(Image.open(WORK / 'ext_sparks.dds.png').convert('RGBA'), np.float32) / 255}
         grd = vtex('gradients/gradfirestream02')
         ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
         prep = []
         for st in strips:
             P, UVs, As = np.array(st['P'], np.float32), np.array(st['UV'], np.float32), np.array(st['A'], np.float32)
-            nv, nu = As.shape; fy, fx = 8, 10
+            nv, nu = As.shape; fy, fx = max(8, 1600 // nv), max(10, 240 // nu)
             up = lambda a: _cv.resize(a, (nu * fx, nv * fy), interpolation=_cv.INTER_LINEAR)
             Pd = np.stack([up(P[..., c]) for c in range(3)], -1).reshape(-1, 3)
             Ud = np.stack([up(UVs[..., c]) for c in range(2)], -1).reshape(-1, 2); Ad = up(As).ravel()
@@ -179,7 +180,7 @@ def main(key, out, secs=6.0, size=640, fps=30):
             prep.append((st, px[ok], py[ok], Ud[ok], Ad[ok]))
         dens = np.zeros((size, size), np.float32)
         for _, px, py, _, _ in prep: np.add.at(dens, (py, px), 1.0)
-        dens = _cv.GaussianBlur(dens, (0, 0), 1.0) + 1e-3
+        dens = _cv.GaussianBlur(dens, (0, 0), 0.6) + 1e-3
         def spiral(t, prep=prep, dens=dens):
             acc = np.zeros((size, size, 3), np.float32)
             for st, px, py, Ud, Ad in prep:
@@ -189,7 +190,7 @@ def main(key, out, secs=6.0, size=640, fps=30):
                 else: c = T[:, :3] * np.array(st['colour'], np.float32)
                 c = c * (T[:, 3] * Ad * st['scale'])[:, None]
                 for ch in range(3): np.add.at(acc[..., ch], (py, px), c[:, ch])
-            acc = _cv.GaussianBlur(acc, (0, 0), 1.0)
+            acc = _cv.GaussianBlur(acc, (0, 0), 0.6)
             return acc / dens[..., None] * np.clip(dens[..., None] * 3, 0, 1)
     left = Image.new('RGB', (size, size), (33, 33, 36))
     if (ROOT / ref).is_file():
