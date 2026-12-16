@@ -1504,7 +1504,7 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
                         w_ = iu / (nu - 1)
                         xz = Q[jv] + Nq[jv] * ((0.0 if tex_over == 'edgefire' else H_ * 0.008) + w_ * wid)
                         P[jv, iu] = (xz[0], cy, xz[1]); UV[jv, iu] = (w_, (1 - s_) * Ls / (H_ * 0.18))
-                        A[jv, iu] = _ramp(s_, 0.20, 0.30) * (1.0 if tex_over == 'edgefire' else math.sin(math.pi * w_) ** 1.2)   # (edge fire: rooted on the steel)
+                        A[jv, iu] = (_ramp(s_, 0.03, 0.05) if tex_over == 'edgefire' else _ramp(s_, 0.20, 0.30) * math.sin(math.pi * w_) ** 1.2)   # (edge fire: rooted on the steel, guard to point)
                 strip(f'{name}_ext{k}', 'wisps', P, UV, A, 2.6, 'v', 2.2 + 0.3 * k)
         else:   # drip: from points along the blade's underside (outline points whose outward side faces down), mist falls away
             low = np.where(nr[:, 1] < -0.5)[0]

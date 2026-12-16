@@ -839,6 +839,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   sleeves round the blade in place of lines: Eclipse frost glints, Grief Blade embers, Mistblade mist curls). The Dragon Slayer: "a cool 2
   hand katana with golden rune engravings and golden fire" - his picture references/eleven/52.png, the drawn fire left off the outline
   (MASKFIX 'nofire', SMOOTHBLADE), its golden fire one unbroken band rooted on the edge (ext_edgefire).
+- **Round 3 (Dec 16, 14:03):** "1,2,5,9,10,11,12 are approved. I want to use our old model for the gravebell mace and the dragon slayer
+  swords blade needs to look cleaner with the gold fire effect reaching the whole blade." Approved: the javelin, the Catalyst Wand, the
+  Ward-Shield, Riverstone, Wyrmtooth, Bonereaper, the Giant's Toe Club. The Gravebell back to its Nov 29 model (git 32081f16, plain - Rare);
+  the Dragon Slayer's drawn fire painted out of its texture (the steel copied from the blade's other side) and its golden edge fire run
+  from the guard to the point. Eclipse, Mistblade and Grief Blade still waiting for his word.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

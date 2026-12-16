@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MESH = ROOT / 'assets/fx/Meshes/CurseOfAlduin'
 # key: (picture, quarter turns point-up, the game model it replaces, its Prn, glow kind, emit colour)
 PICS = {
-    'gravebell': ('05', -1, 'tablet/gravebell.nif', 'WeaponMace', 'gold', '1.0,0.8,0.45'),
+    # (Dec 16, 14:03: "I want to use our old model for the gravebell mace" - its Nov 29 model, git 32081f16, not rebuilt from #5)
     'riverstone': ('06', -1, 'tablet/riverstone.nif', 'WeaponBack', 'cyan', '0.45,0.75,1.0'),
     'wyrmtooth': ('09', 0, 'reapers/dragonTeeth.nif', 'WeaponBack', 'ember', '0.9,0.15,0.1'),
     'lanternwick': ('10', 1, 'tablet/lanternwick.nif', 'WeaponBack', 'cyan', '0.6,0.85,1.0'),
@@ -236,6 +236,30 @@ def main(keys):
         cv2.imwrite(str(ROOT / 'references' / key / 'outline.png'), mc * 255)
         if not (ROOT / 'build' / key / 'up4.png').exists() or '--up' in sys.argv:
             cv2.imwrite(str(ROOT / 'build' / key / 'up4.png'), up4s(c))
+        if key in SMOOTHBLADE and '--up' in sys.argv:   # (Dec 16, 14:03: "the dragon slayer swords blade needs to look cleaner") the fire drawn
+            # along the edges painted out of the steel (it is the effect now, laid on by the game) - the runes down its middle kept
+            u4 = cv2.imread(str(ROOT / 'build' / key / 'up4.png')); m4 = cv2.resize(mc.astype(np.uint8), (u4.shape[1], u4.shape[0]), interpolation=cv2.INTER_NEAREST)
+            hsv = cv2.cvtColor(u4, cv2.COLOR_BGR2HSV).astype(np.float32)
+            fire = ((hsv[..., 0] > 4) & (hsv[..., 0] < 46) & (hsv[..., 1] > 40) & (hsv[..., 2] > 100)) | (hsv[..., 2] > 205)
+            dist = cv2.distanceTransform(m4, cv2.DIST_L2, 5)
+            near = np.zeros_like(fire); gy4 = gy * 4
+            for i in range(gy4):
+                row = dist[i]; mx = row.max()
+                if mx > 0: near[i] = (row > 0) & (row < mx * 0.42)
+            bad = cv2.dilate((fire & near).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & (m4 > 0)
+            # each fire-lit texel takes the steel from the far side of the blade's middle (that side's edge is clean steel); what is lit on
+            # both sides takes the row's own clean steel colour
+            for i in range(gy4):
+                xs_ = np.where(m4[i] > 0)[0]
+                if len(xs_) < 4 or not bad[i].any(): continue
+                c_ = (xs_[0] + xs_[-1]) / 2.0
+                clean = xs_[~bad[i, xs_] & ~fire[i, xs_]]
+                base_ = np.median(u4[i, clean], 0) if len(clean) else np.array([70, 72, 75])
+                for x in np.where(bad[i])[0]:
+                    mx_ = int(round(2 * c_ - x))
+                    u4[i, x] = u4[i, mx_] if 0 <= mx_ < u4.shape[1] and m4[i, mx_] and not bad[i, mx_] and not fire[i, mx_] else base_
+            cv2.imwrite(str(ROOT / 'build' / key / 'up4.png'), u4)
+            print(key, 'edge fire painted out:', int((bad > 0).sum()), 'px')
         lo, hi = bounds(MESH / model)
         st = settings(key, mc)
         cfg = dict(wrap_lin=True, length=round(hi - lo, 1), foot=round(lo, 1), tex_full=True, skulls=[], body=1.8, blade=0.8, metal=None, glass=None,
