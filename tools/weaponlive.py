@@ -41,18 +41,18 @@ W = {
     'fallenstar': ('tablet/fallenstar.nif', "Azura's Fallen Star", None, None, {}, 'legendary'),
     'fetish': ('tablet/fetish.nif', "Hagraven's Fetish", None, None, {}, 'epic'),
     'keyhammer': ('priests/vahlok_keyhammer.nif', "Jailor's Keyhammer", 'wrap', (0.45, 1.0, 0.55), dict(tex='chaingap', turns=0.75, width=1.7, period=9.0, gain=1.8), None),
-    'mistblade': ('priests/nahkriin_mistblade.nif', 'Mistblade', 'edge', (0.92, 0.94, 0.98), dict(tex='mistgap', gain=1.3), None),
+    'mistblade': ('priests/nahkriin_mistblade.nif', 'Mistblade', 'edge', (0.92, 0.94, 0.98), dict(gain=1.2), None),
     'windcutter': ('priests/volsung_windcutter.nif', 'Windcutter', 'wrap', (0.75, 0.95, 1.0), dict(tex='galegap', turns=1.25, width=1.5, period=3.0, gain=2.3), None),
     'glacier': ('priests/zahkriisos_greatsword.nif', 'Glacier Greatsword', 'wrap', (0.7, 0.88, 1.0), dict(tex='snowgap', turns=1.0, width=1.5, period=10.0, gain=1.6), None),
     'stormblade': ('priests/otar_stormblade.nif', 'Storm Blade', 'wrap', (0.5, 0.7, 1.0), dict(tex='bolt', bands=3, turns=1.0, width=1.1, period=2.2, gain=1.8), None),
     'sacrifice': ('priests/rahgot_dagger.nif', 'Sacrifice Knife', 'wrap', (0.45, 1.0, 0.3), dict(tex='venomgap', turns=1.0, width=1.4, period=7.0, gain=1.5), None),
-    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'edge', (1.0, 0.12, 0.08), dict(tex='mistgap', gain=1.6), None),
+    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'edge', (1.0, 0.16, 0.1), dict(gain=1.5), None),
     'sealbreaker': ('priests/hevnoraak_sealbreaker.nif', 'Sealbreaker', 'wrap', (0.4, 1.0, 0.45), dict(tex='runegap', turns=1.0, width=1.4, period=9.0, gain=1.6, top=0.45), None),
     'nightcaller': ('reapers/daedric.nif', "Nightcaller's Scythe", 'wrap', (0.55, 0.65, 1.0), dict(tex='dreamgap', turns=1.0, width=1.4, period=8.0, gain=1.8, top=0.3), None),
-    'rapier': ('classweap/rapier.nif', 'Spellbound Rapier', 'wrap', (0.82, 0.85, 0.9), dict(bands=2, turns=1.0, width=1.0, period=6.0, gain=1.8, tiers=(0.55, 0.85, 1.2),
-               elements={9: ('spellgap', (0.82, 0.85, 0.9)), 0: ('tongues', (1.0, 0.45, 0.12)), 1: ('frostgap', (0.55, 0.85, 1.0)), 2: ('bolt', (0.6, 0.7, 1.0)),
-                         3: ('glintgap', (1.0, 0.85, 0.45)), 4: ('arcanegap', (0.45, 0.6, 1.0)), 5: ('galegap', (0.8, 0.95, 0.9))}), None),
-    'necroscythe': ('classweap/staff.nif', "Necromancer's Scythe", 'smoke', (0.42, 0.16, 0.7), dict(tiers=(0.45, 0.75, 1.0), drop=['_ext']), None),
+    'rapier': ('classweap/rapier.nif', 'Spellbound Rapier', 'wrap', (0.82, 0.85, 0.9), dict(bands=2, turns=1.0, width=1.0, period=6.0, gain=1.8, tiers=(0.55, 0.85, 1.2), top=0.78,
+               elements={9: ('spellgap', (0.82, 0.85, 0.9), 2.2), 0: ('tongues', (1.0, 0.45, 0.12), 0.9), 1: ('frostgap', (0.55, 0.85, 1.0), 2.0), 2: ('bolt', (0.6, 0.7, 1.0), 1.8),
+                         3: ('glintgap', (1.0, 0.85, 0.45), 2.2), 4: ('arcanegap', (0.45, 0.6, 1.0), 2.0), 5: ('galegap', (0.8, 0.95, 0.9), 2.2)}), None),
+    'necroscythe': ('classweap/staff.nif', "Necromancer's Scythe", 'smoke', (0.42, 0.16, 0.7), dict(tiers=(0.3, 0.65, 1.0), drop=['_ext']), None),
     'carianwand': ('classweap/wand.nif', 'Carian Wand', 'cast_stars', (0.6, 0.75, 1.0), dict(tiers=(0.5, 0.8, 1.0), tiertag='cast_et{n}', drop=['_cast']), None),
     'javelin': ('wyrmspine/wyrmspine.nif', 'Spectral Javelin', 'wrap', (0.55, 0.95, 1.0), dict(tex='strand', bands=3, turns=2.5, width=2.0, radius=1.8, period=8.0, gain=2.2, whole=True, drop=['_ext']), None),
     'wardshield': ('tablet/wardshield.nif', 'Dragonguard Ward-Shield', None, None, {}, None),
@@ -113,11 +113,13 @@ def build(key):
         # (Dec 16: the Spellbound Rapier - "the color of whatever element is in the other hand ... if there is no spell in the other hand it
         # should be grey", his picks "Pale silver spell-light", "Colour and material", and every class weapon "One effect, grows each tier")
         o = dict(opt); tiers = o.pop('tiers'); els = o.pop('elements'); o.pop('drop', None); gn0 = o.pop('gain', 1.0)
+        top = o.pop('top', None)
+        if top: K = K[K[:, 2] >= K[:, 2].max() - top * np.ptp(K[:, 2])]   # (the blade only, not its swept guard)
         for f_ in list(TMP.glob(f'{key}_t*')) + list(TMP.glob(f'{key}_e*')): f_.unlink()
         for n_, gn_ in enumerate(tiers, 1):
-            for code, (tx, col) in els.items():
+            for code, (tx, col, ge) in els.items():
                 o_ = dict(o); o_['tex'] = tx; o_['width'] = o.get('width', 1.0) * (0.55 + 0.25 * n_); o_['bands'] = n_
-                L += ow.exterior(f'{key}_x', name, K, kind, col, gain=gn_ * gn0, tag=f'et{n_}_el{code}', **o_)
+                L += ow.exterior(f'{key}_x', name, K, kind, col, gain=gn_ * gn0 * ge, tag=f'et{n_}_el{code}', **o_)
                 src_ = TMP / f'{key}_x_et{n_}_el{code}_exterior.json'
                 if not src_.exists(): continue
                 if code == 9: shutil.copy(TMP / f'{key}.obj', TMP / f'{key}_t{n_}.obj'); src_.rename(TMP / f'{key}_t{n_}_exterior.json')

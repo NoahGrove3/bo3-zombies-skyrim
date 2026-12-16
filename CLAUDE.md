@@ -818,6 +818,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   tools/modelconv/fxbreathe: every <root>_glow shell eased from a tenth up to full over 5 s, and every glow-mapped part an emissive
   controller doing the same (run by tools/weaponlive.py after each build; run by hand on the wonders and wands). Then (02:47): he was
   asleep - "do your best to assume what I'm looking for ... send me the summary and video of all of them for me to review in the morning".
+- **The morning review (Dec 16, 12:07):** "8,10,12,14,15,18,27,29,34 all need work on their model and weapon visual effects to match the higher
+  standard I'm looking for. All the class weapons need base-legendary looks and the spellsword needs to have the color of whatever element is
+  in the other hand if there is no spell in the other hand it should be grey in color." His picks: what falls short **Shapes don't match
+  pictures, Textures blurry or smeared, Effects don't match pictures**; class weapons **One effect, grows each tier**; the Rapier empty-handed
+  **Pale silver spell-light**, with an element **Colour and material** (Flame tongues, Frost crystals, Shock bolts, Sun glints, Arcane
+  filaments, Gale gusts - names <model>_et<tier>_el<0-5|9>, gated in src/WeaponFx.cpp by Classes::SpellswordElement()); the Dragon Slayer
+  **Give me a prompt** - his picture is references/eleven/51.png, the model rebuilt from it; Gravebell and Riverstone (no magic in their
+  pictures) **Subtle, from its power** (a dim pale light along the bell's edge; a thin sheen of water off the axe edge). Also: "The catalyst
+  wand also didn't have any visual effects in that video" - the previews drew only the solid model; now tools/modelconv/nifobj writes the
+  effect shapes (third argument) and tools/livepreview.py fx_overlay draws them as the game does (scroll, pulse, vertex colours).
+  Outlines from the picture's backdrop (tools/refbuild.py MASKFIX: the Grief Blade's red halo left out and its blade made straight and even,
+  the Ward-Shield's rim one clean heater outline). fxwrite takes `drop <name part>` (an old outside effect replaced).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
