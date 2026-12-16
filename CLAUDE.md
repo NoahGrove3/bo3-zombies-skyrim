@@ -871,6 +871,21 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   weapon; the crosshair hidden while any menu is up. The D-pad fast scroll: his pick **Remove it**; he saw "one press moves several items", "holding it speeds up a lot" and the list
   sliding - its cause not found, so the d-pad's up and down in Skyrim's item menus are now held to one pace (one row a press, held one
   every 0.12 s after 0.4 s). Installed: build f203dff (all of the above).
+- **His playtest, Dec 16 (17:34-18:18), kept item by item in notes/playtest_dec16.md:** quit to the main menu now opens its front page;
+  summons named singular; the Necromancer's spells Conjuration; no prompt over your summons or empty bodies; Dear Diary's item cards
+  (his menus) get the tier dots under the name - weapons, class armour, spells; scythes **greatsword moveset**; the Echo Altar at 4K and
+  the heart stone re-laid on its own 4K sheet - runes and the sigil cut as V-grooves, cracks, the runes pulsing dark blue over 4 s, the
+  cracks faintly - **Approve, put in game** (tools/echoaltar4k.py, preview tools/altarpreview.py); the Bonelord's Greatblade and Alduin's
+  Bane normal maps calmed (they read as marbled chrome - tools/calmnormals.py); the greatblade edge **Yes, rebuild with sharp edges**
+  (tools/edgegrind.py: its blade faces ground to a keen edge, effects kept); one Bonelord from the greatblade and one from the spell at
+  once; the javelin a real frost-blue burst on impact and cutting the dead on its way home ("like thor's hammer as a spear"), its throw
+  reworked (his picks: wind-up stiff, no follow-through, wrist bends wrong); the Catalyst Wand's handle 1.25x longer and thicker, bursts
+  of its brews where the beam lands, the wand's aim eased (jitter), and "make the visuals of it give that lag effect so we get best of
+  both worlds" - Skyrim's beam still pours (co-op, the hurt) but hidden on your screen, our braid drawn trailing the aim; the Bane's light
+  a wave of ember we fly (fx/ember_cleave.nif), its heavy the Dragonborn's Fire Breath. Found: the freeze at the end of his test - the
+  Catalyst beam started element sounds on all it held for minutes, Skyrim's audio wedged (the ringing) and the menu's click waited on it -
+  every sound of ours now keeps a budget; a weapon particle system's bound gone wild is taken off (suspected cause of his body going
+  invisible in third person with any mod weapon, and of the inventory models vanishing after 2 s).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
