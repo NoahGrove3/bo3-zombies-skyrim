@@ -98,7 +98,7 @@ def load_obj(path):
     V = np.array(Vs, np.float32); N = np.array(Ns, np.float32); T = np.array(Ts, np.float32)
     V[:, 2] *= -1; N[:, 2] *= -1; T[:, 1] = 1 - T[:, 1]
     parts = []
-    for mats in (('m0', 'm2', 'm3', 'm5'), ('m4',), ('m6',)):
+    for mats in (('m0', 'm2', 'm3', 'm5'), ('m4',), ('m6',), ('m7',)):
         F = np.array(sum((groups.get(m, []) for m in mats), []), np.int64).reshape(-1, 3)
         parts.append(dict(V=V, N=N, UV=T, F=F))
     return parts
@@ -119,10 +119,18 @@ def main(key, out, secs=6.0, size=640, fps=30):
     base = np.tile(bg, (size, size, 1))
     layers = []   # (mask, per-frame function giving added light)
     seed = sum(map(ord, key)); period = 1.8 + (seed % 9) * 0.15
-    for pi, tag in ((0, ''), (1, '_grip'), (2, '_glass')):
+    for pi, tag in ((0, ''), (1, '_grip'), (2, '_glass'), (3, '_star')):
         m = pid == pi
         if not m.any(): continue
         uvm = UV[m]
+        if pi == 3:   # the cut star: its own gold, lit, breathing (tools/outlineweapon.py: m7 and its pulse shell)
+            Sd = png(f'{name}_star_d.dds'); c3 = look(Sd, uvm)
+            base[m] = np.clip(c3 * sh[m, None] * 1.45, 0, 1)
+            def starl(t, c3=c3):
+                pul = 0.1 + 0.45 * 0.5 * (1 - math.cos(2 * math.pi * t / 2.2))
+                return c3 * (0.55 * 0.9 + pul) * 0.5
+            layers.append((m, starl))
+            continue
         if pi == 2:
             G = np.asarray(Image.open(WORK / f'{name}_glass_d.dds.png').convert('RGBA'), np.float32) / 255
             c4 = look(G, uvm); a = c4[:, 3:4]

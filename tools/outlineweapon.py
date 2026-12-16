@@ -145,7 +145,7 @@ W = {
                     src='build/catalystwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/catalystwand/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(45, 0, 1267), grip_x=(0, 332), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(209, 44), (116, 44), (123, 34), (160, 9), (164, 9), (201, 33)]),
-    'wanderstarwand': dict(gem3d=(0.34, 0.012), grip_scale=0.72, grip_neck=(10.0, 0.3), defringe=10, star=((283, 292), [(0, 224), (45, 120), (90, 222), (135, 118), (180, 224), (225, 118), (270, 221), (315, 120)], 40, 380), star_holder_to=380, wrap_lin=True, length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
+    'wanderstarwand': dict(gem3d=(0.34, 0.012, 'star'), grip_scale=0.72, grip_neck=(10.0, 0.3), defringe=10, star=((283, 292), [(0, 224), (45, 120), (90, 222), (135, 118), (180, 224), (225, 118), (270, 221), (315, 120)], 40, 380), star_holder_to=380, wrap_lin=True, length=77.0, foot=-20.0, tex_full=True, skulls=[], body=1.6, blade=0.8, metal=None, glass=None, black=True, rot=0,
                     src='build/wanderstarwand/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/wanderstarwand/outline.png',
                     relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(96, 0, 1248), grip_x=(0, 141), keep_frac=0.002, mask_erode=1,
                     bladepoly=[(0, 0), (141, 0), (141, 95), (0, 95)]),   # (Dec 15, 20:57: the star alone - its holder below is the turned part)
@@ -1309,10 +1309,10 @@ def exterior(key, name, K, kind, colour, gain=1.0):
                     UV[jv, iu] = (iu / (nu - 1) * 2, s_ * H_ / (2 * math.pi * r) * 2)
                     A[jv, iu] = _ramp(s_, 0.15, 0.2)
             strip(f'{name}_ext{k}', 'dust', P, UV, A, 2.2, 'u', per)
-    elif kind == 'smoke':   # (the scythe, the greatblade: "dark purple smoke trails like in the reference image ... animated"; 21:33: "too
-        # cube like and should blend better with the weapon with a clean and pleasing flow") the smoke streams along the blade's own two
-        # edges, hugging them, widening and lifting away a little as it goes, runs on past the point and curls off it, thinning to nothing
-        # - pointed at both ends, never a square-ended card
+    elif kind == 'smoke':   # (the scythe, the greatblade: "dark purple smoke trails like in the reference image ... animated"; 21:33 "too cube
+        # like ... a clean and pleasing flow"; 22:08 "very poorly done compared to the rest") tendrils of smoke rising off the blade's edge as
+        # real smoke does: each born thin at the steel, swelling as it climbs and leans away, curling in a slow S, thinning to a wisp - and
+        # each made of two ribbons crossed along its path, so it has body from every side
         sc_ = 800.0 / max(np.ptp(K[:, 0]), H_)
         ox, oz = K[:, 0].min() - 2, z0 - 2
         img = np.zeros((int((H_ + 4) * sc_) + 4, int((np.ptp(K[:, 0]) + 4) * sc_) + 4), np.uint8)
@@ -1320,38 +1320,43 @@ def exterior(key, name, K, kind, colour, gain=1.0):
         img = cv2.morphologyEx(img, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
         cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
         c_ = max(cs, key=len)[:, 0, :].astype(np.float64) / sc_ + [ox, oz]
-        c_ = cv2.GaussianBlur(c_.reshape(-1, 1, 2), (1, 0), 12).reshape(-1, 2)
-        n_ = len(c_); cen2 = c_.mean(0)
+        c_ = cv2.GaussianBlur(c_.reshape(-1, 1, 2), (1, 0), 10).reshape(-1, 2)
+        tg = np.gradient(c_, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
+        nr = np.stack([tg[:, 1], -tg[:, 0]], 1); cen2 = c_.mean(0)
+        if np.mean(np.sum(nr * (c_ - cen2), 1)) < 0: nr = -nr
         S_ = max(H_, float(np.ptp(K[:, 0])))
-        base = int(np.argmin(c_[:, 1])); tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))
-        for k, path in enumerate([(base + np.arange((tip - base) % n_ + 1)) % n_, (base - np.arange((base - tip) % n_ + 1)) % n_]):
-            Q = c_[path]
-            if len(Q) < 12: continue
-            Q = Q[np.linspace(0, len(Q) - 1, 90).astype(int)]
-            # on past the point: along its last heading, bending upward, a third of the weapon's length
-            hd = Q[-1] - Q[-6]; hd /= np.linalg.norm(hd) + 1e-9
-            ext = []
-            for e in range(1, 31):
-                t_ = e / 30; d_ = hd * (1 - 0.6 * t_) + np.array([0, 1.0]) * 0.6 * t_; d_ /= np.linalg.norm(d_)
-                ext.append((ext[-1] if ext else Q[-1]) + d_ * S_ * 0.33 / 30)
-            Q = np.vstack([Q, ext])
-            tg = np.gradient(Q, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
-            nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
-            if np.mean(np.sum(nr[:90] * (Q[:90] - cen2), 1)) < 0: nr = -nr
-            nv, nu = len(Q), 5
-            P, UV, A = grid(nv, nu)
-            seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; Ls = seg[-1]
+        # born on the upper two thirds of the outline, never off its bottom (the guard)
+        cand = np.where(c_[:, 1] > z0 + H_ * 0.25)[0]
+        picks = cand[np.linspace(0, len(cand) - 1, 12).astype(int)]
+        for k, ii in enumerate(picks):
+            at = np.array([c_[ii, 0], cy, c_[ii, 1]])
+            out = np.array([nr[ii, 0], 0.0, nr[ii, 1]])
+            L_ = S_ * rng.uniform(0.18, 0.3); amp = S_ * rng.uniform(0.02, 0.04); ph = rng.uniform(0, 6.28)
+            nv = 40
+            path = []
             for jv in range(nv):
-                s_ = seg[jv] / Ls
-                wid = S_ * (0.03 + 0.07 * s_) * math.sin(math.pi * min(1.0, s_ * 1.05)) ** 0.5   # (pointed at both ends)
-                lift = S_ * (0.006 + 0.03 * s_ * s_)
-                for iu in range(nu):
-                    w_ = iu / (nu - 1)
-                    xz = Q[jv] + nr[jv] * (lift + w_ * wid)
-                    P[jv, iu] = (xz[0], cy + (w_ - 0.5) * wid * 0.5, xz[1])
-                    UV[jv, iu] = (w_, (1 - s_) * Ls / (S_ * 0.5))
-                    A[jv, iu] = _ramp(s_, 0.12, 0.3) * math.sin(math.pi * w_) ** 1.4
-            strip(f'{name}_ext{k}', 'smoke', P, UV, A, 2.4, 'v', 2.6 + 0.4 * k)
+                s_ = jv / (nv - 1)
+                d_ = out * (1 - s_) * 0.7 + np.array([0, 0, 1.0]) * (0.3 + 0.7 * s_); d_ /= np.linalg.norm(d_)
+                path.append(d_)
+            pts = [at]
+            for jv in range(1, nv): pts.append(pts[-1] + path[jv] * L_ / (nv - 1))
+            pts = np.array(pts)
+            for cross in range(2):   # two ribbons crossed at right angles along the tendril
+                P, UV, A = grid(nv, 4)
+                for jv in range(nv):
+                    s_ = jv / (nv - 1)
+                    fwd = path[jv]
+                    side0 = np.cross(fwd, np.array([0, 1.0, 0])); side0 /= np.linalg.norm(side0) + 1e-9
+                    side1 = np.cross(fwd, side0); side1 /= np.linalg.norm(side1) + 1e-9
+                    side = side0 if cross == 0 else side1
+                    curl = side0 * math.sin(ph + s_ * 4.0) * amp * s_ + side1 * math.cos(ph + s_ * 3.0) * amp * 0.6 * s_
+                    wid = S_ * 0.085 * (0.25 + 0.75 * s_) * math.sin(math.pi * min(1.0, s_ * 1.02)) ** 0.6
+                    for iu in range(4):
+                        w_ = iu / 3 - 0.5
+                        P[jv, iu] = pts[jv] + curl + side * w_ * wid
+                        UV[jv, iu] = (iu / 3, (1 - s_) * 0.9 + cross * 0.37 + k * 0.13)
+                        A[jv, iu] = _ramp(s_, 0.15, 0.4) * math.sin(math.pi * iu / 3) ** 1.3
+                strip(f'{name}_ext{k * 2 + cross}', 'smoke', P, UV, A, 2.3, 'v', 3.2 + 0.25 * (k % 4))
     elif kind == 'cast_stars':   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
         R = max(np.ptp(K[:, 0]), H_ * 0.5) * 0.75
         cz = (z0 + z1) / 2
@@ -1405,7 +1410,8 @@ def gem3d(key, body, isb, nf, opt):
     point on each face - each facet flat (hard light on each, as cut crystal catches it), coloured by his picture laid on from the front.
     opt: (depth as a share of its width, how closely the outline's points are kept)"""
     import math
-    depth_k, eps_k = opt
+    depth_k, eps_k = opt[:2]
+    star = len(opt) > 2 and opt[2] == 'star'
     V, N, UV, F = body['V'], body['N'], body['UV'], np.asarray(body['F'])
     front = np.arange(len(F)) < nf
     Fr = F[front & isb]
@@ -1429,7 +1435,25 @@ def gem3d(key, body, isb, nf, opt):
     ring = cen + (poly - cen) * 0.55
     nP = len(poly)
     tris = []
-    for side in (1.0, -1.0):
+    if star:   # (Noah, Dec 15, 22:08: "The star model on 2 looks like a terrible cut out") a clean cut star, not his picture's outline:
+        # four long points and four short ones between, every point a sharp ridge rising to the middle on each face - exact and even
+        R_ = float(np.max(np.linalg.norm(poly - cen, axis=1)))
+        tipsA = [(a, R_ * (1.0 if i % 2 == 0 else 0.52)) for i, a in enumerate(np.arange(8) * 45.0)]
+        rim = []
+        for a, r_ in tipsA:
+            rim.append((a, r_)); rim.append((a + 22.5, R_ * 0.27))
+        rimP = np.array([[cen[0] + r_ * math.sin(math.radians(a)), cen[1] + r_ * math.cos(math.radians(a))] for a, r_ in rim])
+        d = R_ * 0.26
+        for side in (1.0, -1.0):
+            apex = np.array([cen[0], cen[1], side * d])
+            for i in range(len(rimP)):
+                j = (i + 1) % len(rimP)
+                t = np.array([[*rimP[i], 0.0], [*rimP[j], 0.0], apex])
+                n = np.cross(t[1] - t[0], t[2] - t[0])
+                if np.dot(n, [0, 0, side]) < 0: t = t[[0, 2, 1]]; n = -n
+                tris.append((t, n / (np.linalg.norm(n) + 1e-12), side))
+        uvof = lambda q: np.c_[np.clip(np.linalg.norm(q[:, :2] - cen, axis=1) / R_, 0, 1), np.full(len(q), 0.5)]
+    for side in ((1.0, -1.0) if not star else ()):
         apex = np.array([cen[0], cen[1], side * d])
         Po = np.c_[poly, np.zeros(nP)]; Pr = np.c_[ring, np.full(nP, side * d * 0.62)]
         for i in range(nP):
@@ -1451,7 +1475,7 @@ def gem3d(key, body, isb, nf, opt):
     F2 = np.vstack([Fk_front, Fg_front, Fk_back, Fg_back])
     nf2 = len(Fk_front) + len(Fg_front)
     isb2 = np.r_[np.zeros(len(Fk_front), bool), np.ones(len(Fg_front), bool), np.zeros(len(Fk_back), bool), np.ones(len(Fg_back), bool)]
-    print(key, 'gem: %d points, %.2f deep, %d facets' % (nP, d, len(tris)))
+    print(key, 'gem: %s, %.2f deep, %d facets' % ('star' if star else f'{nP} points', d, len(tris)))
     b2 = dict(body); b2.update(V=V2, N=N2, UV=UV2, F=F2)
     return b2, isb2, nf2
 
@@ -1629,7 +1653,8 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
         cond_ = {'any': np.ones_like(lum_, bool), 'dark': lum_ < 70, 'feather': (lum_ < 125) & (sat_ < 90)}[rg_['cond']]
         mk_ = cv2.GaussianBlur((pm_.astype(bool) & cond_).astype(np.float32), (0, 0), 1.2)
         extra_.append((rg_['rgb'], mk_, rg_['period']))
-    live_L = live_layers(key, name, body, kit, vio, col, glow, emit, ball, extra=extra_) if living else []
+    star_ = bool(w.get('gem3d') and len(w['gem3d']) > 2 and w['gem3d'][2] == 'star')
+    live_L = live_layers(key, name, body, kit, vio, col, glow, emit, ball, extra=extra_) if living and not star_ else []
     if key in EXTERIOR:
         Kx = kit(body['V'])[np.unique(body['F'][isb])]
         if key == 'javelin' and spectral: Kx = Kx[Kx[:, 2] > spectral[0][0]]   # (its head only)
@@ -1647,6 +1672,23 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     GD = g.save(gt, f'{name}_grip_d.dds'); GN = g.save(np.dstack([gn, 40 + 190 * (1 - gvio)]), f'{name}_grip_n.dds', True)
     GG = g.save(gt * gvio[..., None] * (0.35 if living else 1.0), f'{name}_grip_g.dds')
     mats['m4'] = f'diffuse={GD} normal={GN} spec=1.8 gloss=110 alpha=0 doublesided=1 glow={GG} emit={emit} emitmult=1.6'
+    if w.get('gem3d') and len(w['gem3d']) > 2 and w['gem3d'][2] == 'star':
+        # the star's own gold: white-hot at its heart to deep gold at its points (u = from the middle out), lit as its own light and
+        # breathing (a shell of its own facets, pulsing)
+        u_ = np.linspace(0, 1, 512)[None, :, None]
+        hot = np.array([255, 246, 214.0]); mid = np.array([255, 205, 96.0]); deep = np.array([205, 128, 30.0])
+        gr_ = np.where(u_ < 0.35, hot + (mid - hot) * (u_ / 0.35), mid + (deep - mid) * ((u_ - 0.35) / 0.65)); gr_ = np.repeat(gr_, 32, 0)
+        SD = g.save(gr_, f'{name}_star_d.dds'); SG = g.save(gr_ * 0.55, f'{name}_star_g.dds')
+        SN = g.save(np.dstack([np.full((64, 64), 128.0), np.full((64, 64), 128.0), np.full((64, 64), 255.0), np.full((64, 64), 230.0)]), f'{name}_star_n.dds', True)
+        mats['m7'] = f'diffuse={SD} normal={SN} spec=3.0 gloss=240 alpha=0 doublesided=1 glow={SG} emit=1.0,0.85,0.5 emitmult=0.9'
+        pw.ROUGH.pop('m7', None)
+        M.groups = [(gn_, 'm7' if gn_ in (f'{name}_bladef', f'{name}_bladeb') else m_, V_, N_, UV_, F_) for gn_, m_, V_, N_, UV_, F_ in M.groups]
+        SP = g.save(gr_, f'{name}_star_p.dds')
+        Fs_ = np.asarray(body['F'])[isb]; ids_ = np.unique(Fs_); re_ = -np.ones(len(body['V']), int); re_[ids_] = np.arange(len(ids_))
+        Nb_ = body['N'][ids_] / (np.linalg.norm(body['N'][ids_], axis=1, keepdims=True) + 1e-9)
+        fxs_ = pw.Fx(); fxs_.mesh(f'{name}_starpulse tex={SP} color=1,1,1,1 scale=1.0 blend=add single=0 pulse=2.2,0.1,0.55',
+                                  kit(body['V'][ids_] + Nb_ * 0.02), kit(Nb_), body['UV'][ids_], re_[Fs_], None)
+        live_L += fxs_.L
     if living and glow == 'catalyst':
         live_L += catalyst_ball(name, grip, kit, gt, gf, gvio, GN, M, mats, mirror)
     elif living and gvio.max() > 0.3:   # (a wand's runes down its turned shaft: alive the same way)
