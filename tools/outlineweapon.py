@@ -1252,9 +1252,48 @@ def ext_textures():
         pts = np.array([(x_ + r_ * rng.uniform(0.6, 1.3) * math.cos(a_), y_ + r_ * rng.uniform(0.6, 1.3) * math.sin(a_)) for a_ in np.sort(rng.uniform(0, 2 * math.pi, n_))], np.int32)
         cv2.fillPoly(As_, [pts], float(rng.uniform(0.35, 1.0)), cv2.LINE_AA)
     ashgap = save_g(As_ * gapenv * np.exp(-((ug - 0.5) / 0.4) ** 2), 'ext_ashgap.dds')
+    # chains (the Jailor's Keyhammer): a spectral chain of linked oval links running round the head - each link a hard bright outline
+    Ch = np.zeros((Hg, Wg), np.float32)
+    for j_ in range(0, Hg, 120):
+        cxl = int(Wg * (0.5 + wand[j_ % Hg, 0] * 0.6))
+        if (j_ // 120) % 2 == 0: cv2.ellipse(Ch, (cxl, j_ + 60), (46, 78), 0, 0, 360, 1.0, 9, cv2.LINE_AA)
+        else: cv2.ellipse(Ch, (cxl, j_ + 60), (14, 78), 0, 0, 360, 1.0, 9, cv2.LINE_AA)
+    Ch = np.clip(Ch + cv2.GaussianBlur(Ch, (0, 0), 8) * 0.6, 0, 1)
+    chaingap = save_g(Ch * gapenv, 'ext_chaingap.dds')
+    # mist (the Mistblade): a thick drifting bank of mist - soft body, fine torn filaments at its edges, flowing along
+    mb = fbm(Hg, Wg, 6, 4, 6, 0.6); mf = np.clip((fbm(Hg, Wg, 5, 44, 4, 0.5) - 0.3) * 2.0, 0, 1)
+    Mi = np.clip((mb - 0.32) / 0.3, 0, 1) * (0.5 + 0.5 * mf) * np.exp(-((ug - 0.5 - wand) / 0.42) ** 2)
+    mistgap = save_g(Mi * gapenv, 'ext_mistgap.dds')
+    # gale (the Windcutter): sharp crescents of cutting wind - thin curved slashes, bright at their middles, thinning to points
+    Ga = np.zeros((Hg, Wg), np.float32)
+    for _ in range(60):
+        y_ = rng.uniform(0, Hg); x_ = Wg * (0.5 + rng.normal(0, 0.1)); R_ = rng.uniform(90, 220); a0 = rng.uniform(-40, 40)
+        for t_ in np.linspace(-1, 1, 60):
+            ang = math.radians(a0 + 70 * t_); px_ = x_ + R_ * math.sin(ang) * 0.5; py_ = y_ - R_ * (1 - math.cos(ang))
+            cv2.circle(Ga, (int(px_), int(py_) % Hg), max(1, int(3 * (1 - abs(t_)))), float((1 - abs(t_)) ** 0.7), -1, cv2.LINE_AA)
+    Ga = np.clip(Ga + cv2.GaussianBlur(Ga, (0, 0), 4) * 0.5, 0, 1)
+    galegap = save_g(Ga * gapenv, 'ext_galegap.dds')
+    # snow (the Glacier Greatsword): cold vapour sinking with fine six-point snow crystals caught in it
+    Sn = np.clip((fbm(Hg, Wg, 8, 6, 5, 0.55) - 0.4) / 0.25, 0, 1) * 0.35 * np.exp(-((ug - 0.5 - wand) / 0.35) ** 2)
+    for _ in range(300):
+        y_ = rng.uniform(0, Hg); x_ = Wg * (0.5 + rng.normal(0, 0.15)); r_ = rng.uniform(4, 10); br = rng.uniform(0.6, 1.0)
+        P6 = np.zeros((int(r_ * 2.6) * 2 + 1,) * 2, np.float32); c6 = P6.shape[0] // 2
+        for k6 in range(3):
+            a6 = math.pi * k6 / 3 + rng.uniform(0, 0.3)
+            cv2.line(P6, (int(c6 - r_ * math.cos(a6)), int(c6 - r_ * math.sin(a6))), (int(c6 + r_ * math.cos(a6)), int(c6 + r_ * math.sin(a6))), br, 1, cv2.LINE_AA)
+        stamp(Sn, y_, x_, P6)
+    snowgap = save_g(Sn * gapenv, 'ext_snowgap.dds')
+    # grit (the Giant's Toe Club): dust and chips of earth shaken loose - angular chips, a thin haze of dust behind them
+    Gr = np.clip((fbm(Hg, Wg, 10, 8, 4, 0.55) - 0.45) / 0.2, 0, 1) * 0.3 * np.exp(-((ug - 0.5) / 0.35) ** 2)
+    for _ in range(420):
+        y_ = rng.uniform(0, Hg); x_ = Wg * (0.5 + rng.normal(0, 0.15)); r_ = rng.uniform(2.5, 7.0)
+        pts = np.array([(x_ + r_ * rng.uniform(0.5, 1.2) * math.cos(a_), y_ + r_ * rng.uniform(0.5, 1.2) * math.sin(a_)) for a_ in np.sort(rng.uniform(0, 2 * math.pi, 4))], np.int32)
+        cv2.fillPoly(Gr, [pts], float(rng.uniform(0.5, 1.0)), cv2.LINE_AA)
+    gritgap = save_g(Gr * gapenv, 'ext_gritgap.dds')
     return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap, bolt=bolt,
                 acidgap=acidgap, glintgap=glintgap, steamgap=steamgap, watergap=watergap, veingap=veingap, tollgap=tollgap, incense=incense,
-                frostgap=frostgap, windgap=windgap, soulgap=soulgap, ashgap=ashgap)
+                frostgap=frostgap, windgap=windgap, soulgap=soulgap, ashgap=ashgap,
+                chaingap=chaingap, mistgap=mistgap, galegap=galegap, snowgap=snowgap, gritgap=gritgap)
 
 
 def _ramp(s_, a, b):
