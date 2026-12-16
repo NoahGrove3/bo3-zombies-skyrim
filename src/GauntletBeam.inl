@@ -144,6 +144,14 @@
 					// (Noah, Dec 15, his pick "Library + real spells") while held the braid is Skyrim's own beam poured from the glass ball
 					// (the staff cast's carrier: tools/beamproj.py catalyst_beam_proj), seen by every player and fixed to the wand
 					g_gb.lastEnd = end;
+					// (Dec 16, his: "the beam needs to have an impact visual on objects and enemies") where it lands - on one of the dead, a
+					// wall, the ground - a small burst of its brews in turn (poison, fire, frost, shock, spores, drain), five a second
+					if (static float imp = 0; full <= g_gb.len + 1.0f && (imp -= a_delta) <= 0) {
+						imp = 0.2f;
+						static int k = 0;
+						static constexpr int kEl[6] = { 7, 0, 1, 2, 6, 5 };
+						Gun::ElemBurst(kEl[k++ % 6], end - d * 12.0f, 0.32f, 0.0f, 0.6f);
+					}
 					Gun::CatBeamOff();
 					Gun::BeamHum(2);
 					if ((g_gb.next -= a_delta) <= 0) {

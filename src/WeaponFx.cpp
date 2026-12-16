@@ -578,8 +578,10 @@ namespace coa::WeaponFx
 		// (Noah, Dec 15, 20:12: "the effects neeed to fade in and out smooth too") a weapon's systems are never cut on and off: each eases
 		// its light in over 0.5 s when its tier and the fight call for it, and out over 0.8 s, hidden only once it is dark
 		std::unordered_map<RE::NiAVObject*, std::pair<float, float>> g_psysFade;   // node -> (fade 0..1, its shader's own brightness)
+		std::unordered_set<RE::NiAVObject*> g_wild;   // (Dec 16) particle systems whose bound went wild: kept hidden
 		void PsysFadeTo(RE::NiAVObject* a_n, bool a_show, float a_dt)
 		{
+			if (g_wild.contains(a_n)) { if (!a_n->GetAppCulled()) a_n->SetAppCulled(true); return; }
 			auto* geo = a_n->AsGeometry();
 			auto* ep = geo ? netimmerse_cast<RE::BSEffectShaderProperty*>(geo->GetGeometryRuntimeData().shaderProperty.get()) : nullptr;
 			auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
@@ -659,6 +661,33 @@ namespace coa::WeaponFx
 				if (!held || !held->IsWeapon()) continue;
 				auto* host = Host(p->Get3D(a_view == 1), nullptr, hand == 1);
 				if (!host) continue;
+				// (Dec 16, his test: "its with any weapon from my mod even the wonders and stays until i unequip the weapon" - he turned
+				// invisible in third person while swinging) a weapon's particle systems whose bound has gone wild (not a number, or
+				// far past the weapon - particles strewn through the world) carry the whole body's bound with them, and the game
+				// culls the body: such a system is hidden and logged
+				if (a_view == 0) {
+					std::vector<RE::NiPointer<RE::NiAVObject>> wild;
+					for (auto& ch : host->GetChildren()) {
+						if (!ch) continue;
+						const auto& b = ch->worldBound;
+						const bool bad = !std::isfinite(b.radius) || !std::isfinite(b.center.x) || !std::isfinite(b.center.y) || !std::isfinite(b.center.z) ||
+						                 b.radius > 1500.0f || b.center.GetDistance(host->world.translate) > 1500.0f;
+						if (bad && !g_wild.contains(ch.get())) {
+							if (g_wild.size() > 256) g_wild.clear();
+							g_wild.insert(ch.get());
+							wild.push_back(ch);
+							if (static int told = 0; told++ < 12) logger::warn("weaponfx: {} on {} - its bound gone wild (radius {}, {:.0f} from the hand): taken off", ch->name.c_str(), held->GetName(), b.radius, b.center.GetDistance(host->world.translate));
+						}
+					}
+					for (auto& w : wild) host->DetachChild2(w.get());   // (taken off the model: its bound no longer the body's)
+					if (auto* r3 = p->Get3D(false); r3) {
+						const auto& b = r3->worldBound;
+						if (static float said = 0; (!std::isfinite(b.radius) || b.radius > 5000.0f) && (said -= a_dt) <= 0) {
+							said = 5.0f;
+							logger::warn("weaponfx: your third-person body's bound is {} (centre {:.0f} {:.0f} {:.0f}) with {} in hand", b.radius, b.center.x, b.center.y, b.center.z, held->GetName());
+						}
+					}
+				}
 				int tier = Kit::TierOfWeapon(held);
 				const bool cls = tier >= 0;   // (a class weapon: Dec 16's four steps)
 				if (tier < 0) tier = 3;   // (wonders, the Tablet's and the priests' weapons: all of it)

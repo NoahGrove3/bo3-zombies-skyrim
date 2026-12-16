@@ -1659,6 +1659,9 @@ namespace coa::Classes
 			// (Noah, Dec 14, 23:03: "kind of blurry and it needs to look cooler as a wonder weapon" - his pick "Spectral shatter") a sharp
 			// crack of light, fine shards and sparks, a thin shock ring to the burst's edge, ghost wisps rising (src/WeaponFx.cpp Shatter)
 			WeaponFx::Shatter(a_at, radius);
+			// (Dec 16, his: "the spectral javelin doesnt have any impact visual effect" - the shatter's cards never draw in game) a real
+			// burst the game shows: our ice-blue frost burst, as wide as the blast it hurts
+			Gun::ElemBurst(1, a_at, std::clamp(radius / 220.0f, 0.7f, 2.2f), 0.0f, 1.2f);
 			(void)kSnd;
 			Gun::Sfx(gen::Sound::sx_jav_shatter, &a_at, 0.8f + 0.2f * c, 0.1f);   // (Dec 15, ElevenLabs)
 			std::vector<RE::ActorHandle> caught;
@@ -1710,7 +1713,20 @@ namespace coa::Classes
 				logger::info("javelin: back in your hand");
 			}, 0.0f, 0.0f);
 			Gun::LobHomeLast(p);
-			Gun::LobTrailLast([](const RE::NiPoint3& at, const RE::NiPoint3& v, float dt) { WeaponFx::Wake(at, v, dt); });
+			// (Dec 16, his: "it needs to deal damage when flying back to the player think of it like thor's hammer as a spear") on its way home
+			// it cuts every one of the dead it passes through - each once, a third of a zombie's health and more with the charge
+			auto cut = std::make_shared<std::unordered_set<RE::FormID>>();
+			const float share = (0.3f + 0.3f * std::clamp(g_jav.power, 0.0f, 1.0f)) * JavTop();
+			Gun::LobTrailLast([cut, share](const RE::NiPoint3& at, const RE::NiPoint3& v, float dt) {
+				WeaponFx::Wake(at, v, dt);
+				for (auto* f : NearFoes(at, 110.0f, 12)) {
+					if (!f || f->IsDead() || !cut->insert(f->GetFormID()).second) continue;
+					g_lastHit[f->GetFormID()] = Javelin() ? Javelin()->GetFormID() : 0;
+					Gun::HurtOne(f, share);
+					Gun::Knock(f, 0.6f);
+					Gun::ElemBurst(1, f->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 0.6f, 0.0f, 0.8f);
+				}
+			});
 		}
 		void JavThrow()
 		{
@@ -5362,6 +5378,9 @@ namespace coa::Classes
 		// your aim; each of them that dies while you still hold it gives a soul (up to 8), shown under the crosshair
 		std::vector<std::pair<RE::ActorHandle, float>> g_soulWolves;   // the pride: seconds since each was called
 		int g_soulPending = 0;   // a cat let go and about to be made
+		// (Dec 16, his: "this wonder should also allow 2 Bonelords at once if using the summon spell bonelord but only 1 max if not from
+		// the wonder") the ones the Necromancer's Bonelord spell raised: one of those beside the greatblade's own one
+		std::unordered_set<RE::FormID> g_spellLords;
 		// (Noah, 2026-11-19: "the spectral saber cats ... larger and have ... flaming eyes ... blue" - "each summon cost 20 souls
 		// with a maximum of 3 at a time ... stronger and larger"; the cat leaps out "Instantly at 20", lasts 45 s, 1.5x a sabre
 		// cat, 3x a wolf's health and damage, a Snowy sabre cat beneath the glow; at three out, the next "waits for a slot")
@@ -5481,7 +5500,7 @@ namespace coa::Classes
 			static int said = 0;
 			if (said++ < 4) logger::info("summoner: blue flames in the eyes of {:08X} (on its {})", a_c->GetFormID(), head->name.c_str());
 		}
-		void CallCat(RE::PlayerCharacter* p)
+		void CallCat(RE::PlayerCharacter* p, bool a_spell)
 		{
 			auto* base = SoulCat();
 			if (!base) return;
@@ -5492,21 +5511,22 @@ namespace coa::Classes
 			const float z = p->GetAngleZ();
 			// (Dec 13 on film: the Bone Colossus rising 2.4 m off, its portal and flames filled the whole view blue - it rises 7 m ahead)
 			const RE::NiPoint3 at = p->GetPosition() + RE::NiPoint3{ std::sin(z) * 500.0f, std::cos(z) * 500.0f, 0.0f };
-			++g_soulPending;
+			if (!a_spell) ++g_soulPending;
 			// (Noah, Nov 27 final: "the spectral cat should spawn from skyrims purple portals") Skyrim's own conjuring portal opens
 			// first, and the cat steps out of it as it turns
 			// (Noah, Nov 27 test: "no purple spawn portal for the cat" - set off as a burst with no lifetime, it was gone the frame it came)
 			// laid on the ground for 2.5 s with its own animation set going
 			Gun::QueueFx("CurseOfAlduin\\fx\\soul_portal.nif", at, 1.3f, 0.0f, 2.5f, true);
 			Gun::BlastSound("giantslam", at, 0.8f);   // (the Bonelord heaves up out of the ground)
-			Tasks::Later(0.7f, [base, at, hp, dmg] {
-				g_soulPending = std::max(0, g_soulPending - 1);
+			Tasks::Later(0.7f, [base, at, hp, dmg, a_spell] {
+				if (!a_spell) g_soulPending = std::max(0, g_soulPending - 1);
 				auto* pc = RE::PlayerCharacter::GetSingleton();
 				if (!pc || pc->IsDead()) return;
 				if (auto* c = RaiseAlly(pc, base, at, kCatSecs, hp, 12)) {
 					c->SetScale(kCatScale);
 					c->AsActorValueOwner()->SetActorValue(RE::ActorValue::kAttackDamageMult, kCatStrength);   // (its own blows, three times their weight)
 					g_soulWolves.push_back({ c->GetHandle(), 0.0f });
+					if (a_spell) g_spellLords.insert(c->GetFormID());
 					logger::info("summoner: the Bonelord rises ({:.0f} health, bite x{:.2f}, {} out)", hp, dmg, g_soulWolves.size());
 				}
 			});
@@ -5633,11 +5653,12 @@ namespace coa::Classes
 			// a cat for every 20 souls, the moment the 20th is taken - or, with three out, the moment a place frees
 			if (g_souls >= kSoulsPerCat) {
 				static bool toldFull = false;
-				if (static_cast<int>(g_soulWolves.size()) + g_soulPending < kPack) {
+				const int wonderOut = static_cast<int>(std::count_if(g_soulWolves.begin(), g_soulWolves.end(), [](const auto& e) { auto w = e.first.get(); return !w || !g_spellLords.contains(w->GetFormID()); }));
+				if (wonderOut + g_soulPending < kPack) {
 					g_souls -= kSoulsPerCat;
 
 					toldFull = false;
-					CallCat(p);
+					CallCat(p, false);
 				} else if (!std::exchange(toldFull, true)) {
 					Hud::Banner("THE BONELORD STILL STANDS - THE NEXT WAITS", 2.0f);   // (Noah, Dec 13: "only one colossus at a time")
 				}

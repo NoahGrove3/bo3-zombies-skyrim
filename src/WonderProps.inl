@@ -154,6 +154,13 @@ namespace Props
 					RE::NiPoint3 y = Gun::CrosshairPoint(3000.0f) - from;
 					if (y.Length() > 1.0f) {
 						y.Unitize();
+						// (Dec 16, his: "the wand also jitters a little bit when im casting the beam") the way it points eased toward the aim
+						// rather than snapped to it every frame (the crosshair's point leaps as it crosses near and far things)
+						static RE::NiPoint3 ys[2]{};
+						if (ys[b].Length() < 0.5f || aimBlend[b] < 0.05f) ys[b] = y;
+						ys[b] += (y - ys[b]) * std::clamp(a_delta * 9.0f, 0.0f, 1.0f);
+						if (ys[b].Length() > 1e-3f) ys[b].Unitize();
+						y = ys[b];
 						RE::NiPoint3 x = y.Cross(RE::NiPoint3{ 0, 0, 1 });
 						if (x.Length() < 1e-3f) x = { 1, 0, 0 };
 						x.Unitize();
@@ -631,13 +638,28 @@ namespace Props
 			// (Noah, Dec 15: "alduins banes attack abilities were invisible" - our cards never drew; his pick "Library + real spells") the
 			// slash the game itself flies down the same line: a crescent of Skyrim's own fire and embers (tools/fxlib.py,
 			// fx\bane_emberslash.nif), harmless in itself - the cut is ours (TickBaneMoves) - and seen by every co-op player
-			if (auto* sp = RE::TESDataHandler::GetSingleton()->LookupForm<RE::SpellItem>(gen::kVisBaneSlash, gen::kPlugin)) Forms::CastOnce(p, sp, nullptr, 1.0f, p);
+			// (Dec 16, his: "The light attack is invisible" - that missile never showed) a wave of ember flown by us along the same line, the
+			// Shadow Cleave's way (fx\ember_cleave.nif, tools/shadowcleave.py ember) - a sight only: the cut is TickBaneMoves'
+			{
+				Gun::SlashSpec sl;
+				sl.model = "CurseOfAlduin\\fx\\ember_cleave.nif";
+				sl.trail = "CurseOfAlduin\\fx\\ember_cleave_trail.nif", sl.trailEvery = 14.0f, sl.trailScale = 1.0f;
+				sl.dir = dir;
+				sl.from = p->GetPosition() + RE::NiPoint3{ 0, 0, 95.0f } + flat * 90.0f, sl.keepFrom = true;
+				sl.roll = 0.0f, sl.keepRoll = true;
+				sl.speed = kBaneSlashSpeed, sl.range = kBaneSlashReach, sl.radius = 1.0f;
+				sl.stopOnHit = false, sl.throughWorld = true, sl.scale = 1.0f, sl.bolt = false;
+				sl.damage = 0.0f, sl.share = 0.0f;
+				Gun::Slash(sl);
+			}
 			logger::info("bane: an ember slash");
 			return;
 		}
 		g_baneBreath = kBaneBreathSecs, g_baneBreathTick = 0, g_baneBreathDir = dir;
 		// (Dec 15, the same) Skyrim's own dragon fire breath (VoiceDragonFire01) poured for the second - the real dragonfire, seen by all
-		if (auto* br = RE::TESForm::LookupByID<RE::SpellItem>(0x000252C2)) {
+		// (Dec 16, his: "the heavy attack should be like the fire shout") the Dragonborn's own Fire Breath at its full three words
+		// (VoiceFireBreath3), as the shout breathes it
+		if (auto* br = RE::TESForm::LookupByID<RE::SpellItem>(0x0003F9ED)) {
 			if (auto* c = p->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) {
 				c->CastSpellImmediate(br, false, nullptr, 1.0f, false, 0.0f, p);
 				Tasks::Later(kBaneBreathSecs, [] {

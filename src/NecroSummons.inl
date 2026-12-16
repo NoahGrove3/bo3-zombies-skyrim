@@ -9,7 +9,7 @@ enum NecroKind : int { kWolves, kDraugr, kGhost, kWrathman, kBonelord, kDragonPr
 constexpr const char* kNecroName[kNecroKinds] = { "Spectral Wolves", "Raise Draugr", "Ghost Warrior", "Wrathman", "Bonelord", "Dragon Priest" };
 constexpr float kNecroSecs = 60.0f;
 
-void CallCat(RE::PlayerCharacter* p);   // (below: the Bonelord's rise - Mihail's Bone Colossus in violet fire)
+void CallCat(RE::PlayerCharacter* p, bool a_spell);   // (below: the Bonelord's rise - Mihail's Bone Colossus in violet fire)
 
 RE::SpellItem* NecroSpell(int a_k)
 {
@@ -74,7 +74,7 @@ bool NecroCast(RE::FormID a_spell)
 	const int t = NecroTier(k);
 	if (k == kBonelord) {   // (one at a time - the Greatblade's own rise)
 		if (g_bonelordUntil > g_necroClock2) { Hud::Banner("THE BONELORD STILL STANDS", 2.0f); return true; }
-		CallCat(p);
+		CallCat(p, true);   // (Dec 16: one of the spell's beside the greatblade's own)
 		g_bonelordUntil = g_necroClock2 + 90.0f;   // (Noah, Dec 15: 90 s)
 		logger::info("necromancer: the Bonelord called (tier {})", t);
 		return true;

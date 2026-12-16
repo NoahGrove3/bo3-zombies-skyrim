@@ -77,8 +77,20 @@ namespace coa::Audio
 		{
 			const auto now = Clock::now();
 			auto&      last = g_last[static_cast<std::size_t>(a_s)];
-			if (now - last < std::chrono::milliseconds(60)) {
+			if (now - last < std::chrono::milliseconds(110)) {
 				return false;  // the same sound twice in one beat (two events for one hit)
+			}
+			// (Dec 16, his playtest: "my entire audio cut off and it was a constant ringing sound then i went to the menu and it crashed" -
+			// the Catalyst beam held on the horde for minutes, each of its ticks starting element impacts on every one it held: Skyrim's
+			// voices ran out, its audio thread wedged, and the menu's next click waited on it for good) every sound of ours, not only
+			// the horde's, keeps to a budget: 8 starts in any quarter second, 40 in any two seconds
+			{
+				static std::deque<Clock::time_point> ours;
+				while (!ours.empty() && now - ours.front() > std::chrono::seconds(2)) ours.pop_front();
+				int recent = 0;
+				for (auto it = ours.rbegin(); it != ours.rend() && now - *it < std::chrono::milliseconds(250); ++it) ++recent;
+				if (recent >= 8 || ours.size() >= 40) return false;
+				ours.push_back(now);
 			}
 			if (a_world) {
 				while (!g_world.empty() && now - g_world.front() > std::chrono::milliseconds(250)) {

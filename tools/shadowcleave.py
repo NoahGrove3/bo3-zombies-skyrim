@@ -82,4 +82,14 @@ def job(name, L):
 
 
 if __name__ == '__main__':
+    import sys
+    if 'ember' in sys.argv:
+        # (Dec 16, his: "The light attack is invisible" - Alduin's Bane's ember slash, a missile the game flew, never showed) the same
+        # wave in ember: a band of fire-lit smoke, a white-hot cutting edge and sparks shed behind it, a third smaller - flown by us
+        EDGE, SHADOW, DEEP, MIST = '1,0.86,0.55', '1,0.42,0.1', '0.75,0.16,0.02', '0.55,0.16,0.04'
+        R, HALF, H = 200.0, 50.0, 42.0
+        _job = job
+        def job(name, L):
+            L[0] = L[0].replace('shadow_cleave', 'ember_cleave')
+            _job(name.replace('shadow_cleave', 'ember_cleave'), L)
     cleave(); trail()
