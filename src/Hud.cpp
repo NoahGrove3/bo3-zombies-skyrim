@@ -7972,6 +7972,46 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					}
 				}
 				auto* gui = RE::UI::GetSingleton();
+				// (Dec 16, his pick "Remove it": after the test kit the d-pad in the Inventory and Magic menus moved several rows a press and raced
+				// when held - "one press moves several items, holding it speeds up a lot") the d-pad's up and down in Skyrim's item menus kept to
+				// one steady pace whatever feeds them: one row a press (a second press within 0.08 s is the same one), and held, one row every
+				// 0.12 s after 0.4 s - each of those passed on as a fresh press, the game's own repeat never seen
+				if (a_ev && *a_ev && gui && !g_tmGame && !g_partyOpen && !g_menuOwn && !StartOwn(gui) &&
+					(gui->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || gui->IsMenuOpen(RE::MagicMenu::MENU_NAME) || gui->IsMenuOpen(RE::ContainerMenu::MENU_NAME) ||
+						gui->IsMenuOpen(RE::BarterMenu::MENU_NAME) || gui->IsMenuOpen(RE::FavoritesMenu::MENU_NAME) || gui->IsMenuOpen(RE::GiftMenu::MENU_NAME))) {
+					using clk = std::chrono::steady_clock;
+					static clk::time_point lastPass[2]{};
+					std::array<RE::InputEvent*, 96> all{};
+					std::array<RE::InputEvent*, 96> nexts{};
+					std::size_t n = 0;
+					bool dropped = false;
+					for (auto* e = *a_ev; e && n < all.size(); e = e->next) all[n] = e, nexts[n] = e->next, ++n;
+					RE::InputEvent*  head = nullptr;
+					RE::InputEvent** tail = &head;
+					const auto now = clk::now();
+					for (std::size_t i = 0; i < n; ++i) {
+						auto* b = all[i]->GetEventType() == RE::INPUT_EVENT_TYPE::kButton ? all[i]->AsButtonEvent() : nullptr;
+						const auto id = b ? b->GetIDCode() : 0u;
+						if (b && b->GetDevice() == RE::INPUT_DEVICE::kGamepad && (id == 0x0001 || id == 0x0002) && b->GetRuntimeData().value > 0.0f) {
+							auto& lp = lastPass[id == 0x0001 ? 0 : 1];
+							const float since = std::chrono::duration<float>(now - lp).count();
+							const float held = b->GetRuntimeData().heldDownSecs;
+							const bool pass = held <= 0.0f ? since >= 0.08f : (held >= 0.4f && since >= 0.12f);
+							if (!pass) { dropped = true; continue; }
+							b->GetRuntimeData().heldDownSecs = 0.0f;   // (a fresh press to the menu)
+							lp = now;
+						}
+						*tail = all[i], tail = &all[i]->next;
+					}
+					*tail = nullptr;
+					if (dropped) {
+						RE::BSEventNotifyControl r = RE::BSEventNotifyControl::kContinue;
+						if (head) { RE::InputEvent* const kept = head; r = func(a_this, &kept, a_src); }
+						for (std::size_t i = 0; i < n; ++i) all[i]->next = nexts[i];
+						return r;
+					}
+					for (std::size_t i = 0; i < n; ++i) all[i]->next = nexts[i];
+				}
 				// (Noah, Dec 5: "I am unable to select my map, inventory, magic, or skills menus with controller ... It also won't let me close the
 				// nav menu" - and the keyboard and clicks did nothing either) the Tab menu is Dear Diary's since his Dec 3 pick, not our ring:
 				// it was still taken for ours here, so every key, button and click was kept from it. Only our own ring takes them now
