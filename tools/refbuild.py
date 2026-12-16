@@ -121,7 +121,7 @@ def main(keys):
                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, keep_frac=0.002, mask_erode=1, **st,
                    _model=model, _prn=prn, _glow=glow, _emit=emit)
         if prn == 'SHIELD':   # (a shield: no handle to turn, the whole face its plate)
-            cfg.pop('grip', None); cfg.pop('grip_x', None); cfg['bladepoly'] = [[0, mc.shape[0]], [mc.shape[1], mc.shape[0]], [mc.shape[1], 0], [0, 0]]
+            cfg.pop('grip', None); cfg.pop('grip_x', None); cfg['bladepoly'] = [[0, mc.shape[0]], [mc.shape[1], mc.shape[0]], [mc.shape[1], 0], [0, 0]]; cfg['blade'] = cfg['body']; cfg['geo_relief'] = 0.25; cfg['step'] = 6   # (no knife edge: a plate as thick at its rim as its middle)
         (ROOT / 'build' / key / 'auto.json').write_text(json.dumps(cfg))
         print(key, '#' + n, 'crop', c.shape[1], 'x', c.shape[0], 'grip', st['grip'], st['grip_x'], 'length', cfg['length'], 'foot', cfg['foot'])
 

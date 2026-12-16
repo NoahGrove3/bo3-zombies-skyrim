@@ -1888,8 +1888,13 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     isb = (np.r_[B['wb'], B['wb']][body['F']].mean(1) > 0.5)
     if w.get('gem3d'): body, isb, nf = gem3d(key, body, isb, nf, w['gem3d'])
     def group(gname, mat, sel):
-        F = body['F'][sel]; ids = np.unique(F); re = -np.ones(len(body['V']), int); re[ids] = np.arange(len(ids))
-        M.add(gname, mat, kit(body['V'][ids]), kit(body['N'][ids]), body['UV'][ids], (re[F][:, ::-1] if mirror else re[F]))
+        Fa = body['F'][sel]
+        # (Dec 16: a shape holds 65,535 triangles at most - the Ward-Shield's face ran past it and lost half its lower triangles: in pieces)
+        for c_ in range(0, max(1, len(Fa)), 60000):
+            F = Fa[c_:c_ + 60000]
+            if not len(F): continue
+            ids = np.unique(F); re = -np.ones(len(body['V']), int); re[ids] = np.arange(len(ids))
+            M.add(gname + (str(c_ // 60000 + 1) if c_ else ''), mat, kit(body['V'][ids]), kit(body['N'][ids]), body['UV'][ids], (re[F][:, ::-1] if mirror else re[F]))
     front = np.arange(len(body['F'])) < nf
     # (split: each face its own shape - one shape holds 65,535 triangles at most, and the greatblade's lattice runs past that on one face pair)
     group(f'{name}_front', 'm0', front & ~isb); group(f'{name}_back', 'm2' if split else 'm0', ~front & ~isb)
@@ -2186,7 +2191,7 @@ if __name__ == '__main__':
         for k_ in (sys.argv[2:] or [k for k, v in W.items() if '_model' in v]):
             w_ = W[k_]; md_ = pathlib.Path(w_['_model'])
             import priestweapons as pw_; pw_.FIT.pop(md_.stem, None)   # (its size is the old model's, already fitted)
-            game_voidreaper(k_, md_.stem, md_.parent.as_posix(), mirror=False, glow=w_['_glow'], flare=False, prn=w_['_prn'], emit=w_['_emit'], tex=(1024, 4096), split=True, emitters=True)
+            game_voidreaper(k_, md_.stem, md_.parent.as_posix(), mirror=False, glow=w_['_glow'], flare=False, prn=w_['_prn'], emit=w_['_emit'], tex=((2048, 2048) if w_['_prn'] == 'SHIELD' else (1024, 4096)), split=True, emitters=True)   # (a shield's picture is near square)
         sys.exit()
     if sys.argv[1] == 'game': game(sys.argv[2], sys.argv[3])
     else: build(sys.argv[1], sys.argv[2], sys.argv[3])

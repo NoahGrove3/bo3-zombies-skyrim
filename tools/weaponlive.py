@@ -48,7 +48,7 @@ W = {
     'sacrifice': ('priests/rahgot_dagger.nif', 'Sacrifice Knife', 'wrap', (0.45, 1.0, 0.3), dict(tex='venomgap', turns=1.0, width=1.4, period=7.0, gain=1.5), None),
     'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'wrap', (1.0, 0.18, 0.12), dict(tex='tearsgap', turns=0.75, width=1.3, period=8.0, gain=1.6), None),
     'sealbreaker': ('priests/hevnoraak_sealbreaker.nif', 'Sealbreaker', 'wrap', (0.4, 1.0, 0.45), dict(tex='runegap', turns=1.0, width=1.4, period=9.0, gain=1.6, top=0.45), None),
-    'nightcaller': ('reapers/daedric.nif', "Nightcaller's Scythe", 'wrap', (0.55, 0.65, 1.0), dict(tex='dreamgap', turns=1.0, width=1.4, period=8.0, gain=1.8), None),
+    'nightcaller': ('reapers/daedric.nif', "Nightcaller's Scythe", 'wrap', (0.55, 0.65, 1.0), dict(tex='dreamgap', turns=1.0, width=1.4, period=8.0, gain=1.8, top=0.3), None),
     'rapier': ('classweap/rapier.nif', 'Spellbound Rapier', 'wrap', (0.6, 0.8, 1.0), dict(tex='spellgap', bands=2, turns=1.0, width=1.0, period=6.0, gain=1.8), None),
     'wardshield': ('tablet/wardshield.nif', 'Dragonguard Ward-Shield', None, None, {}, None),
     'arcanemaul': ('priests/morokei_maul.nif', 'Arcane Maul', 'wrap', (0.4, 0.62, 1.0), dict(tex='arcanegap', bands=3, turns=0.75, width=1.3, radius=1.15, period=4.0, gain=1.8, top=0.35), None),

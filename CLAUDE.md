@@ -800,6 +800,24 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (tools/weaponlive.py; tools/livepreview.py --nif). (23:52): "Make sure you're using the new models with the references I gave you recently"
   - the 10 Tablet and 10 Dragon Priest weapons rebuilt from his pictures #5-26 and #41-50 (tools/refbuild.py -> outlineweapon `gamerefs`,
   their old models' size and grip kept); the Ward-Shield #40 and the Spellbound Rapier #4 not yet.
+- **The rest remade to the twelve's standard (Dec 16, 01:24):** "Literally all of these weapon visual effects need to be remade. The 12
+  we made before should be the standard when making the rest". His picks: **from each picture** (the magic drawn in it lit on the model,
+  plus one outside effect of its own - never shared), rarity **Faint colour in its glow** (no separate aura; the effect leans toward
+  blue/violet/gold), review **Batches of about 6**, the sickle **One effect, grows each tier**. Built as `wrap` (tools/outlineweapon.py
+  exterior: bands wound round the blade or head, single strands with long gaps sliding up to the tip like the scythe's smoke), each its own
+  material (ext_acidgap, glintgap, steamgap, incense, watergap, veingap, frostgap, windgap, soulgap, ashgap, chaingap, mistgap, galegap,
+  snowgap, gritgap, venomgap, tearsgap, runegap, dreamgap, arcanegap, spellgap; the Bound's violet fire tongues, the Storm Blade's bolts).
+  Batch 1 (sickle, Dragon Slayer, Piston Lance, Gravebell, Riverstone, Wyrmtooth) and batch 2 (Rimewick on both heads, Eclipse frost+sun,
+  Bonereaper, Voice of the Mountain, Soulrender, Mace of the Bound) **approved**. Also "Also do #40 and #4": the Spellbound Rapier
+  (classweap/rapier.nif) and the Dragonguard Ward-Shield (tablet/wardshield.nif - cut from #40, no grip, 2K square texture, bent to a
+  heater shield's curve with tools/modelconv/nifbend 0.03; a shape over 65,535 triangles is now split, and the shield's grid is coarser).
+  The Mistblade: his pick **ElevenLabs removes the mist** - one edit (references/eleven/42_clean.png) and the model rebuilt from it, its
+  mist now the effect. The Giant's Toe Club's hanging feathers at the pommel cut off its outline (they left floating bits).
+- **Breathing light (Dec 16, 02:46):** "make the visual effects on the actual weapon model breathe a glowing effect slowly in the color of
+  the effect ... the storm blades blue bolt to have a glowing pulse effect and this should apply to all of my weapons" -
+  tools/modelconv/fxbreathe: every <root>_glow shell eased from a tenth up to full over 5 s, and every glow-mapped part an emissive
+  controller doing the same (run by tools/weaponlive.py after each build; run by hand on the wonders and wands). Then (02:47): he was
+  asleep - "do your best to assume what I'm looking for ... send me the summary and video of all of them for me to review in the morning".
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
