@@ -60,6 +60,7 @@ int main(int argc, char** argv)
 	if (argc < 2) { fprintf(stderr, "usage: fxwrite job.txt\n"); return 1; }
 	std::ifstream in(argv[1]);
 	std::string   line, out, base;
+	std::vector<std::string> drops;   // (Dec 16) "drop <part of a name>": the base's shapes so named are taken out (an old outside effect replaced)
 	std::vector<Shape> shapes;
 	std::vector<NodeAdd> nodes;
 	while (std::getline(in, line)) {
@@ -68,6 +69,7 @@ int main(int argc, char** argv)
 		ss >> k;
 		if (k == "out") { std::getline(ss >> std::ws, out); }
 		else if (k == "base") { std::getline(ss >> std::ws, base); }
+		else if (k == "drop") { std::string d; ss >> d; if (!d.empty()) drops.push_back(d); }
 		else if (k == "node") { NodeAdd a; ss >> a.name >> a.parent >> a.x >> a.y >> a.z; nodes.push_back(a); }
 		else if (k == "w" && !shapes.empty()) {
 			auto& s = shapes.back(); s.w.resize(s.v.size());
@@ -119,6 +121,12 @@ int main(int argc, char** argv)
 	NifFile nif;
 	if (!base.empty()) {
 		if (nif.Load(base)) { fprintf(stderr, "cannot load %s\n", base.c_str()); return 1; }
+		for (const auto& d : drops) {
+			std::vector<NiShape*> gone;
+			for (auto* sh : nif.GetShapes()) if (sh->name.get().find(d) != std::string::npos) gone.push_back(sh);
+			for (auto* sh : gone) nif.DeleteShape(sh);
+			if (!gone.empty()) printf("dropped %zu shape(s) named *%s*\n", gone.size(), d.c_str());
+		}
 	} else {
 		nif.Create(NiVersion::getSSE());
 		nif.GetRootNode()->name.get() = "FX";

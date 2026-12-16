@@ -25,12 +25,12 @@ W = {
     # Tier I, more at Tier II, the full fall at Legendary (each tier its own set, src/WeaponFx.cpp _et<n>)
     'sickle': ('classweap/sickle.nif', "Herbalist's Sickle", 'wrap', (0.45, 1.0, 0.22), dict(tex='acidgap', turns=1.25, width=0.8, period=7.0, tiers=(0.6, 1.0, 1.6)), None),
     # the Dragon Slayer (holy gold): fine gold motes rising off the blade
-    'dragonslayer': ('slayer/dragonslayer.nif', 'Dragon Slayer', 'wrap', (1.0, 0.62, 0.18), dict(tex='glintgap', bands=3, turns=1.0, width=1.2, period=5.0, gain=3.5), None),
+    'dragonslayer': ('slayer/dragonslayer.nif', 'Dragon Slayer', 'wrap', (1.0, 0.66, 0.22), dict(tex='glintgap', bands=2, turns=1.0, width=0.9, radius=0.95, period=6.0, gain=2.0), None),
     'pistonlance': ('tablet/pistonlance.nif', 'Dwemer Piston Lance', 'wrap', (0.93, 0.95, 0.98), dict(tex='steamgap', turns=0.75, width=2.0, radius=1.5, period=7.5, gain=1.6), 'epic'),
-    'gravebell': ('tablet/gravebell.nif', 'Gravebell Mace', 'wrap', (1.0, 0.8, 0.45), dict(tex='incense', bands=2, turns=1.0, width=1.5, period=9.0, gain=1.6), 'rare'),
-    'riverstone': ('tablet/riverstone.nif', 'Riverstone Halberd', 'wrap', (0.45, 0.78, 1.0), dict(tex='watergap', turns=1.25, width=0.9, period=5.5), 'rare'),
+    'gravebell': ('tablet/gravebell.nif', 'Gravebell Mace', 'edge', (1.0, 0.88, 0.62), dict(tex='mistgap', gain=0.9, top=0.3), 'rare'),
+    'riverstone': ('tablet/riverstone.nif', 'Riverstone Halberd', 'edge', (0.5, 0.8, 1.0), dict(tex='watergap', gain=1.4, top=0.3), 'rare'),
     'lanternwick': ('tablet/lanternwick.nif', 'Rimewick Quarterstaff', 'wrap', (0.7, 0.9, 1.0), dict(tex='frostgap', turns=1.0, width=1.3, period=8.0, gain=2.0, ends=True), 'epic'),
-    'eclipse': ('tablet/eclipse.nif', 'Eclipse Edge', 'wrap', (0.6, 0.88, 1.0), dict(tex='frostgap', tex2='glintgap', colour2=(1.0, 0.75, 0.3), turns=1.25, width=1.2, period=6.5, gain=2.0), 'epic'),
+    'eclipse': ('tablet/eclipse.nif', 'Eclipse Edge', 'wrap', (0.6, 0.88, 1.0), dict(tex='frostgap', tex2='glintgap', colour2=(1.0, 0.75, 0.3), turns=1.25, width=0.8, radius=0.9, period=6.5, gain=1.8), 'epic'),
     'bonereaper': ('reapers/Skeleton.nif', 'Bonereaper', 'wrap', (0.86, 0.88, 0.8), dict(tex='ashgap', turns=1.0, width=1.4, period=9.0, gain=2.4), 'rare'),
     'wyrmtooth': ('reapers/dragonTeeth.nif', 'Wyrmtooth Scythe', 'wrap', (0.85, 0.08, 0.05), dict(tex='veingap', turns=1.0, width=0.9, period=9.0, gain=1.2), 'rare'),
     'fushammer': ('tablet/fushammer.nif', 'Voice of the Mountain', 'wrap', (0.85, 0.92, 1.0), dict(tex='windgap', bands=3, turns=0.75, width=1.6, radius=1.2, period=3.5, gain=2.0), 'legendary'),
@@ -41,15 +41,20 @@ W = {
     'fallenstar': ('tablet/fallenstar.nif', "Azura's Fallen Star", None, None, {}, 'legendary'),
     'fetish': ('tablet/fetish.nif', "Hagraven's Fetish", None, None, {}, 'epic'),
     'keyhammer': ('priests/vahlok_keyhammer.nif', "Jailor's Keyhammer", 'wrap', (0.45, 1.0, 0.55), dict(tex='chaingap', turns=0.75, width=1.7, period=9.0, gain=1.8), None),
-    'mistblade': ('priests/nahkriin_mistblade.nif', 'Mistblade', 'wrap', (0.9, 0.93, 0.98), dict(tex='mistgap', turns=1.0, width=1.6, radius=1.05, period=8.0, gain=1.2), None),
+    'mistblade': ('priests/nahkriin_mistblade.nif', 'Mistblade', 'edge', (0.92, 0.94, 0.98), dict(tex='mistgap', gain=1.3), None),
     'windcutter': ('priests/volsung_windcutter.nif', 'Windcutter', 'wrap', (0.75, 0.95, 1.0), dict(tex='galegap', turns=1.25, width=1.5, period=3.0, gain=2.3), None),
     'glacier': ('priests/zahkriisos_greatsword.nif', 'Glacier Greatsword', 'wrap', (0.7, 0.88, 1.0), dict(tex='snowgap', turns=1.0, width=1.5, period=10.0, gain=1.6), None),
     'stormblade': ('priests/otar_stormblade.nif', 'Storm Blade', 'wrap', (0.5, 0.7, 1.0), dict(tex='bolt', bands=3, turns=1.0, width=1.1, period=2.2, gain=1.8), None),
     'sacrifice': ('priests/rahgot_dagger.nif', 'Sacrifice Knife', 'wrap', (0.45, 1.0, 0.3), dict(tex='venomgap', turns=1.0, width=1.4, period=7.0, gain=1.5), None),
-    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'wrap', (1.0, 0.18, 0.12), dict(tex='tearsgap', turns=0.75, width=1.3, period=8.0, gain=1.6), None),
+    'griefblade': ('priests/krosis_griefblade.nif', 'Grief Blade', 'edge', (1.0, 0.12, 0.08), dict(tex='mistgap', gain=1.6), None),
     'sealbreaker': ('priests/hevnoraak_sealbreaker.nif', 'Sealbreaker', 'wrap', (0.4, 1.0, 0.45), dict(tex='runegap', turns=1.0, width=1.4, period=9.0, gain=1.6, top=0.45), None),
     'nightcaller': ('reapers/daedric.nif', "Nightcaller's Scythe", 'wrap', (0.55, 0.65, 1.0), dict(tex='dreamgap', turns=1.0, width=1.4, period=8.0, gain=1.8, top=0.3), None),
-    'rapier': ('classweap/rapier.nif', 'Spellbound Rapier', 'wrap', (0.6, 0.8, 1.0), dict(tex='spellgap', bands=2, turns=1.0, width=1.0, period=6.0, gain=1.8), None),
+    'rapier': ('classweap/rapier.nif', 'Spellbound Rapier', 'wrap', (0.82, 0.85, 0.9), dict(bands=2, turns=1.0, width=1.0, period=6.0, gain=1.8, tiers=(0.55, 0.85, 1.2),
+               elements={9: ('spellgap', (0.82, 0.85, 0.9)), 0: ('tongues', (1.0, 0.45, 0.12)), 1: ('frostgap', (0.55, 0.85, 1.0)), 2: ('bolt', (0.6, 0.7, 1.0)),
+                         3: ('glintgap', (1.0, 0.85, 0.45)), 4: ('arcanegap', (0.45, 0.6, 1.0)), 5: ('galegap', (0.8, 0.95, 0.9))}), None),
+    'necroscythe': ('classweap/staff.nif', "Necromancer's Scythe", 'smoke', (0.42, 0.16, 0.7), dict(tiers=(0.45, 0.75, 1.0), drop=['_ext']), None),
+    'carianwand': ('classweap/wand.nif', 'Carian Wand', 'cast_stars', (0.6, 0.75, 1.0), dict(tiers=(0.5, 0.8, 1.0), tiertag='cast_et{n}', drop=['_cast']), None),
+    'javelin': ('wyrmspine/wyrmspine.nif', 'Spectral Javelin', 'wrap', (0.55, 0.95, 1.0), dict(tex='strand', bands=3, turns=2.5, width=2.0, radius=1.8, period=8.0, gain=2.2, whole=True, drop=['_ext']), None),
     'wardshield': ('tablet/wardshield.nif', 'Dragonguard Ward-Shield', None, None, {}, None),
     'arcanemaul': ('priests/morokei_maul.nif', 'Arcane Maul', 'wrap', (0.4, 0.62, 1.0), dict(tex='arcanegap', bands=3, turns=0.75, width=1.3, radius=1.15, period=4.0, gain=1.8, top=0.35), None),
 }
@@ -102,17 +107,34 @@ def build(key):
     name = pathlib.Path(model).stem
     L = []
     for f_ in TMP.glob(f'{key}_*exterior.json'): f_.unlink()
-    if kind and opt.get('tiers'):
-        o = dict(opt); tiers = o.pop('tiers')
+    drops = opt.get('drop', [])
+    if opt.get('whole'): K = np.stack([V[:, 0], V[:, 2], V[:, 1]], 1)   # (the whole weapon, end to end - the javelin's spirals)
+    if kind and opt.get('elements'):
+        # (Dec 16: the Spellbound Rapier - "the color of whatever element is in the other hand ... if there is no spell in the other hand it
+        # should be grey", his picks "Pale silver spell-light", "Colour and material", and every class weapon "One effect, grows each tier")
+        o = dict(opt); tiers = o.pop('tiers'); els = o.pop('elements'); o.pop('drop', None); gn0 = o.pop('gain', 1.0)
+        for f_ in list(TMP.glob(f'{key}_t*')) + list(TMP.glob(f'{key}_e*')): f_.unlink()
+        for n_, gn_ in enumerate(tiers, 1):
+            for code, (tx, col) in els.items():
+                o_ = dict(o); o_['tex'] = tx; o_['width'] = o.get('width', 1.0) * (0.55 + 0.25 * n_); o_['bands'] = n_
+                L += ow.exterior(f'{key}_x', name, K, kind, col, gain=gn_ * gn0, tag=f'et{n_}_el{code}', **o_)
+                src_ = TMP / f'{key}_x_et{n_}_el{code}_exterior.json'
+                if not src_.exists(): continue
+                if code == 9: shutil.copy(TMP / f'{key}.obj', TMP / f'{key}_t{n_}.obj'); src_.rename(TMP / f'{key}_t{n_}_exterior.json')
+                elif n_ == 3: shutil.copy(TMP / f'{key}.obj', TMP / f'{key}_e{code}.obj'); src_.rename(TMP / f'{key}_e{code}_exterior.json')
+                else: src_.unlink()
+    elif kind and opt.get('tiers'):
+        o = dict(opt); tiers = o.pop('tiers'); o.pop('drop', None); o.pop('whole', None); ttag = o.pop('tiertag', 'et{n}')
         for f_ in TMP.glob(f'{key}_t*'): f_.unlink()
         for n_, gn_ in enumerate(tiers, 1):
             o_ = dict(o); o_['width'] = o.get('width', 1.0) * (0.55 + 0.25 * n_); o_['bands'] = n_   # (one effect, growing each tier: more of it, wider, brighter)
-            L += ow.exterior(f'{key}_t{n_}', name, K, kind, colour, gain=gn_, tag=f'et{n_}', **o_)
+            tg_ = ttag.format(n=n_)
+            L += ow.exterior(f'{key}_t{n_}', name, K, kind, colour, gain=gn_, tag=tg_, **o_)
             shutil.copy(TMP / f'{key}.obj', TMP / f'{key}_t{n_}.obj')
-            src_ = TMP / f'{key}_t{n_}_et{n_}_exterior.json'
+            src_ = TMP / f'{key}_t{n_}_{tg_}_exterior.json'
             if src_.exists(): src_.rename(TMP / f'{key}_t{n_}_exterior.json')
     elif kind:
-        o = dict(opt); ends = o.pop('ends', False); gn = o.pop('gain', 1.0)
+        o = dict(opt); ends = o.pop('ends', False); gn = o.pop('gain', 1.0); o.pop('drop', None); o.pop('whole', None)
         top = o.pop('top', None)
         if top: K = K[K[:, 2] >= K[:, 2].max() - top * np.ptp(K[:, 2])]   # (only the head)
         L += ow.exterior(key, name, K, kind, colour, gain=gn, **o)
@@ -123,13 +145,13 @@ def build(key):
     # (Dec 16, his pick "Faint colour in its glow": no separate aura - the weapon's own effect leans toward its rarity's colour)
 
     job = TMP / f'{key}_live.job'
-    job.write_text(f'base {keep}\nout {nif}\n' + '\n'.join(g.fx_fix(to_nif(L))) + '\n')
+    job.write_text(f'base {keep}\nout {nif}\n' + ''.join(f'drop {d}\n' for d in drops) + '\n'.join(g.fx_fix(to_nif(L))) + '\n')
     r = subprocess.run([str(TOOLS / 'fxwrite'), str(job)], capture_output=True, text=True)
     if r.returncode: print(r.stdout[-2000:], r.stderr[-2000:]); raise SystemExit('fxwrite failed: ' + key)
     subprocess.run([str(TOOLS / 'fxbreathe'), str(nif)], check=True, capture_output=True)   # (Dec 16, 02:46: its painted light breathing slowly)
     # (Dec 16: the preview draws the model's own effect shapes too - the glow shells, the Catalyst's brews - from the finished NIF)
     subprocess.run([str(TOOLS / 'nifobj'), str(nif), str(TMP / f'{key}_final.obj'), str(TMP / f'{key}_fx.json')], check=True)
-    for f_ in TMP.glob(f'{key}_t?.obj'): shutil.copy(TMP / f'{key}_fx.json', TMP / f'{f_.stem}_fx.json')
+    for f_ in list(TMP.glob(f'{key}_t?.obj')) + list(TMP.glob(f'{key}_e?.obj')): shutil.copy(TMP / f'{key}_fx.json', TMP / f'{f_.stem}_fx.json')
     print(key, label, kind, rarity, '->', nif.relative_to(ROOT))
 
 

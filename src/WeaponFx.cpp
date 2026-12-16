@@ -630,9 +630,18 @@ namespace coa::WeaponFx
 					// that tier only (a fainter one at Tier I, more at Tier II, the full one at Legendary - never stacked), eased in and out
 					const auto et = n.find("_et");
 					const bool tiered = et != std::string_view::npos && et + 3 < n.size() && n[et + 3] >= '1' && n[et + 3] <= '3';
-					if (n.find("_ext") == std::string_view::npos && !cast && !tiered && n.find("_rar") == std::string_view::npos) continue;
-					if (cast) PsysFadeTo(ch.get(), casting, a_dt);
-					if (tiered) PsysFadeTo(ch.get(), tier == n[et + 3] - '0', a_dt);
+					// (Dec 16: "the spellsword needs to have the color of whatever element is in the other hand if there is no spell in the other
+					// hand it should be grey") <model>_et<n>_el<e>: the Rapier's look for the touch beside it (0 Flame .. 5 Gale, 9 none - silver)
+					const auto el = n.find("_el");
+					const bool elem = el != std::string_view::npos && el + 3 < n.size() && n[el + 3] >= '0' && n[el + 3] <= '9';
+					if (n.find("_ext") == std::string_view::npos && !cast && !tiered && !elem && n.find("_rar") == std::string_view::npos) continue;
+					if (cast || tiered || elem) {   // (every gate at once - one fade, never two pulling against each other)
+						bool show = true;
+						if (cast) show = show && casting;
+						if (tiered) show = show && tier == n[et + 3] - '0';
+						if (elem) { const int want = n[el + 3] - '0', has = Classes::SpellswordElement(); show = show && (want == 9 ? has < 0 : has == want); }
+						PsysFadeTo(ch.get(), show, a_dt);
+					}
 					for (auto* c = ch->GetControllers(); c; c = c->next.get()) c->frequency = speed[hand];
 					if (auto* geo = ch->AsGeometry()) {
 						if (auto* sp = geo->GetGeometryRuntimeData().shaderProperty.get())

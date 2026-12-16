@@ -190,8 +190,7 @@ def fx_overlay(key, box, size, k, pid):
     for sh in shapes:
         nm = sh['name']
         if sh['hidden'] or any(w in nm for w in ('_ext', '_rar', 'cast', 'PSYS')): continue
-        mt = re.search(r'_et(\d)', nm)
-        if mt and int(mt.group(1)) != tier: continue
+        if re.search(r'_et\d', nm): continue   # (the tiered outside effects: drawn from their own JSON)
         P = np.array(sh['P'], np.float32); UV = np.array(sh['UV'], np.float32); A = np.array(sh['A'], np.float32); F = np.array(sh['F'], int)
         a_, b_, c_ = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]
         area = np.linalg.norm(np.cross(b_ - a_, c_ - a_), axis=1) * 0.5 * k * k

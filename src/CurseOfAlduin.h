@@ -515,6 +515,7 @@ namespace coa
 		void               DevScytheSlide(float a_units);   // (Dec 5) how far the Shadowflame Scythe sits up through the hands
 		void               WandButton(bool a_down);   // the attack pressed / let go with the Carian Wand drawn
 		bool               WandCasting();             // the wand's attack held (its cast pouring)
+		int                SpellswordElement();       // (Dec 16) the touch held beside a blade: 0 Flame .. 5 Gale, -1 none (the Rapier's look follows it)
 		void               WandSpellFire(bool a_fired);  // (Dec 12) the wand cast's own spell-fire moment came (true) / a cast began or stopped (false)
 		bool               WandCastReady(float a_heldFor);  // a held wand may loose its shot: the cast's arm has come to its end
 		void               WandKick(int a_slot);      // a wand's cast: its tip flares, the hand kicks (0 the class wand, 1 the Wandering Star)

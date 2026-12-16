@@ -565,7 +565,7 @@ def build(key, picture, out):
     hcrop = (relief * (mask > 0))[y0 - pad:y1 + pad, x0 - pad:x1 + pad]
     if gcut is not None:   # the round grip: its outline read row by row off the picture's handle, smoothed round, turned on a lathe
         import flasks as fl_
-        rows = np.arange(gcut - 6, (gend + 6) if gend is not None else y1 + 1)
+        rows = np.arange(gcut - 6, min((gend + 6) if gend is not None else y1 + 1, full.shape[0]))
         cen, rad = [], []
         for wy in rows:
             c_ = np.nonzero(full[wy, gx0:gx1])[0] + gx0
@@ -1385,6 +1385,7 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
         period = period / speed
         sname = sname.replace(f'{name}_ext', f'{name}_{tag}')
         if kind == 'starorbit': sname = sname.replace('_cast', f'_{tag}')
+        elif tag != 'ext' and '_cast' in sname and 'cast' in tag: sname = sname.replace(f'{name}_cast', f'{name}_{tag}')   # (the Carian's stars per tier: _cast_et<n>)
         nv, nu = A.shape
         scale = round(scale * gain, 2)
         if palette:
