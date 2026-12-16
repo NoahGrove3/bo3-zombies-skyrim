@@ -1340,11 +1340,14 @@ def exterior(key, name, K, kind, colour, gain=1.0):
         # into short strands, staggered up the blade, each fading in and out on its own and flowing at its own pace
         nu, n_ = 5, 0
         sm = seg / Ls
-        for k in range(3):
-            for a0 in (0.0, 0.24, 0.48, 0.72):
-                a0 = a0 + 0.08 * k
+        # (22:45: "Space the strains rising so it looks closer to the Alduin's bane effect") two bands half a turn apart, wound loosely
+        # (the Bane's turn and a half), each a few strands with clear gaps between
+        turns = 1.5
+        for k in range(2):
+            for a0 in (0.0, 0.36, 0.7):
+                a0 = a0 + 0.17 * k
                 if a0 >= 0.9: continue
-                lo_, hi_ = a0, min(1.0, a0 + 0.26)
+                lo_, hi_ = a0, min(1.0, a0 + 0.22)
                 ss = np.linspace(lo_, hi_, 40)
                 P, UV, A = grid(len(ss), nu)
                 for jv, s_ in enumerate(ss):
@@ -1352,7 +1355,7 @@ def exterior(key, name, K, kind, colour, gain=1.0):
                     mi = np.array([np.interp(s_, sm, mid[:, 0]), np.interp(s_, sm, mid[:, 1])])
                     t_ = np.array([np.interp(s_, sm, tg[:, 0]), np.interp(s_, sm, tg[:, 1])]); t_ /= np.linalg.norm(t_) + 1e-9
                     nrm = np.array([t_[1], -t_[0]])
-                    th = 2 * math.pi * (turns * s_ + k / 3)
+                    th = 2 * math.pi * (turns * s_ + k / 2)
                     rr = float(np.interp(s_, sm, hw)) * 1.06 + Ls * 0.012
                     wid = Ls * 0.05 * (1 - 0.4 * s_) * math.sin(math.pi * q_) ** 0.4
                     for iu in range(nu):
