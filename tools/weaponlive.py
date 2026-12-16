@@ -23,16 +23,16 @@ RARITY = {'rare': ((0.35, 0.6, 1.0), 0.9), 'epic': ((0.68, 0.32, 1.0), 1.3), 'le
 W = {
     # the Herbalist's Sickle (acid; his pick "Grows each tier"): acid drops gathering and falling off the blade - none at Base, a few at
     # Tier I, more at Tier II, the full fall at Legendary (each tier its own set, src/WeaponFx.cpp _et<n>)
-    'sickle': ('classweap/sickle.nif', "Herbalist's Sickle", 'drip', (0.45, 1.0, 0.25), dict(tex='wisps', tiers=(0.8, 1.3, 2.0)), None),
+    'sickle': ('classweap/sickle.nif', "Herbalist's Sickle", 'wrap', (0.45, 1.0, 0.22), dict(tex='acidgap', turns=1.25, width=0.8, period=7.0, tiers=(0.6, 1.0, 1.6)), None),
     # the Dragon Slayer (holy gold): fine gold motes rising off the blade
-    'dragonslayer': ('slayer/dragonslayer.nif', 'Dragon Slayer', 'rise', (1.0, 0.82, 0.35), dict(tex='sparks'), None),
-    'pistonlance': ('tablet/pistonlance.nif', 'Dwemer Piston Lance', 'rise', (0.92, 0.94, 0.98), dict(tex='smoke', gain=0.8), 'epic'),
-    'gravebell': ('tablet/gravebell.nif', 'Gravebell Mace', 'ripple', (1.0, 0.8, 0.45), {}, 'rare'),
-    'riverstone': ('tablet/riverstone.nif', 'Riverstone Halberd', 'spiral_mist', (0.45, 0.75, 1.0), dict(tex='wisps'), 'rare'),
+    'dragonslayer': ('slayer/dragonslayer.nif', 'Dragon Slayer', 'wrap', (1.0, 0.62, 0.18), dict(tex='glintgap', bands=3, turns=1.0, width=1.2, period=5.0, gain=3.5), None),
+    'pistonlance': ('tablet/pistonlance.nif', 'Dwemer Piston Lance', 'wrap', (0.93, 0.95, 0.98), dict(tex='steamgap', turns=0.75, width=2.0, radius=1.5, period=7.5, gain=1.6), 'epic'),
+    'gravebell': ('tablet/gravebell.nif', 'Gravebell Mace', 'wrap', (1.0, 0.8, 0.45), dict(tex='incense', bands=2, turns=1.0, width=1.5, period=9.0, gain=1.6), 'rare'),
+    'riverstone': ('tablet/riverstone.nif', 'Riverstone Halberd', 'wrap', (0.45, 0.78, 1.0), dict(tex='watergap', turns=1.25, width=0.9, period=5.5), 'rare'),
     'lanternwick': ('tablet/lanternwick.nif', 'Rimewick Quarterstaff', 'dust', (0.7, 0.9, 1.0), {}, 'epic'),
     'eclipse': ('tablet/eclipse.nif', 'Eclipse Edge', 'twin', (0.55, 0.8, 1.0), dict(colour2=(1.0, 0.8, 0.35)), 'epic'),
     'bonereaper': ('reapers/Skeleton.nif', 'Bonereaper', 'rise', (0.82, 0.86, 0.8), dict(tex='smoke'), 'rare'),
-    'wyrmtooth': ('reapers/dragonTeeth.nif', 'Wyrmtooth Scythe', 'drip', (0.75, 0.06, 0.05), dict(tex='dust'), 'rare'),
+    'wyrmtooth': ('reapers/dragonTeeth.nif', 'Wyrmtooth Scythe', 'wrap', (0.85, 0.08, 0.05), dict(tex='veingap', turns=1.0, width=0.9, period=9.0, gain=1.2), 'rare'),
     'fushammer': ('tablet/fushammer.nif', 'Voice of the Mountain', 'vortex', (0.85, 0.9, 0.95), {}, 'legendary'),
     'soulrender': ('tablet/soulrender.nif', 'Soulrender', 'orbit', (0.45, 0.7, 1.0), {}, 'legendary'),
     'bound': ('tablet/bound.nif', 'Mace of the Bound', 'edge', (0.6, 0.2, 0.95), dict(tex='smoke'), 'epic'),
@@ -54,9 +54,10 @@ W = {
 
 
 def read_obj(path):
-    V, nodes = [], []
+    V, nodes, skip = [], [], False
     for ln in open(path):
-        if ln.startswith('v '): V.append([float(q) for q in ln.split()[1:4]])
+        if ln.startswith('usemtl '): skip = any(w in ln.lower() for w in ('_scb_', 'sheath', 'scabbard'))   # (the blade, not its scabbard)
+        if ln.startswith('v ') and not skip: V.append([float(q) for q in ln.split()[1:4]])
         elif ln.startswith('# node EME_'): nodes.append([float(q) for q in ln.split()[3:6]])
     return np.array(V), np.array(nodes)
 
@@ -85,6 +86,7 @@ def to_nif(lines):
 def build(key):
     import outlineweapon as ow, gauntlet as g
     model, label, kind, colour, opt, rarity = W[key]
+    if rarity and colour: colour = tuple(0.78 * a + 0.22 * b for a, b in zip(colour, RARITY[rarity][0]))
     nif = MESH / model
     keep = KEEP / model
     keep.parent.mkdir(parents=True, exist_ok=True)
@@ -102,16 +104,16 @@ def build(key):
         o = dict(opt); tiers = o.pop('tiers')
         for f_ in TMP.glob(f'{key}_t*'): f_.unlink()
         for n_, gn_ in enumerate(tiers, 1):
-            L += ow.exterior(f'{key}_t{n_}', name, K, kind, colour, gain=gn_, tag=f'et{n_}', **o)
+            o_ = dict(o); o_['width'] = o.get('width', 1.0) * (0.55 + 0.25 * n_); o_['bands'] = n_   # (one effect, growing each tier: more of it, wider, brighter)
+            L += ow.exterior(f'{key}_t{n_}', name, K, kind, colour, gain=gn_, tag=f'et{n_}', **o_)
             shutil.copy(TMP / f'{key}.obj', TMP / f'{key}_t{n_}.obj')
             src_ = TMP / f'{key}_t{n_}_et{n_}_exterior.json'
             if src_.exists(): src_.rename(TMP / f'{key}_t{n_}_exterior.json')
     elif kind:
         o = dict(opt)
         L += ow.exterior(key, name, K, kind, colour, gain=o.pop('gain', 1.0), **o)
-    if rarity:
-        c_, gn = RARITY[rarity]
-        L += ow.exterior(key, name, K, 'aura', c_, gain=gn, tag='rar')
+    # (Dec 16, his pick "Faint colour in its glow": no separate aura - the weapon's own effect leans toward its rarity's colour)
+
     job = TMP / f'{key}_live.job'
     job.write_text(f'base {keep}\nout {nif}\n' + '\n'.join(g.fx_fix(to_nif(L))) + '\n')
     r = subprocess.run([str(TOOLS / 'fxwrite'), str(job)], capture_output=True, text=True)

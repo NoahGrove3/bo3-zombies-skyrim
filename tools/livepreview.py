@@ -124,6 +124,8 @@ def ext_overlay(key, box, size, k, pid):
                 'smoke': np.asarray(Image.open(WORK / 'ext_smoke.dds.png').convert('RGBA'), np.float32) / 255,
                 'smokegap': np.asarray(Image.open(WORK / 'ext_smokegap.dds.png').convert('RGBA'), np.float32) / 255,
                 'bolt': np.asarray(Image.open(WORK / 'ext_bolt.dds.png').convert('RGBA'), np.float32) / 255}
+        for nm_ in ('acidgap', 'glintgap', 'steamgap', 'watergap', 'veingap', 'tollgap', 'incense', 'frostgap', 'windgap', 'soulgap', 'emberwisp', 'rimegap', 'shadowgap', 'arcgap', 'dreamgap', 'grit', 'venomgap'):
+            if (WORK / f'ext_{nm_}.dds.png').exists(): texs[nm_] = np.asarray(Image.open(WORK / f'ext_{nm_}.dds.png').convert('RGBA'), np.float32) / 255
         grd = vtex('gradients/gradfirestream02')
         ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
         prep = []
@@ -288,6 +290,7 @@ def main_nif(key, out, label='', secs=6.0, size=720, fps=30):
         elif ln.startswith('vt '): Ts.append([float(q) for q in ln.split()[1:3]])
         elif ln.startswith('usemtl '): cur = ln.split(' ', 1)[1].strip(); groups.setdefault(cur, [])
         elif ln.startswith('f '): groups[cur].append([int(q.split('/')[0]) - 1 for q in ln.split()[1:4]])
+    groups = {k_: f_ for k_, f_ in groups.items() if not any(w in k_.lower() for w in ('_scb_', 'sheath', 'scabbard'))}   # (drawn, not sheathed)
     V = np.array(Vs, np.float32); N = np.array(Ns, np.float32); T = np.array(Ts, np.float32); T[:, 1] = 1 - T[:, 1]
     # (preview frame: x, up, toward you - the NIF's own x, y, z)
     parts, texs = [], []

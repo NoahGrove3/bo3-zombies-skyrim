@@ -1135,7 +1135,75 @@ def ext_textures():
                 cv2.polylines(Bt, [np.round(np.array(br_) - [0, o_]).astype(np.int32)], False, 0.7, 1, cv2.LINE_AA)
     Bt = np.clip(Bt + cv2.GaussianBlur(Bt, (0, 0), 4) * 0.8, 0, 1)
     bolt = g.save(np.dstack([np.full((Hb, Wb), 255.0)] * 3 + [Bt * 255]), 'ext_bolt.dds', True)
-    return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap, bolt=bolt)
+    # (Dec 16, 01:24: the rest remade to the standard of the first twelve) each weapon's own material for its bands round the blade - one
+    # strand a tile, a long clear gap after it (as smokegap), drawn crisp at the texel; white, coloured by the shape (4096 along, 512 across)
+    Hg, Wg = 4096, 512
+    yg, xg = np.mgrid[0:Hg, 0:Wg].astype(np.float32); vg = yg / Hg; ug = xg / Wg
+    gapenv = np.clip(np.sin(np.pi * np.clip((vg - 0.08) / 0.38, 0, 1)), 0, 1) ** 0.8
+    wand = (noise(Hg, Wg, 6, 1) - 0.5) * 0.18 + (noise(Hg, Wg, 30, 1) - 0.5) * 0.04
+    def save_g(a, nm): return g.save(np.dstack([np.full((Hg, Wg), 255.0)] * 3 + [np.clip(a, 0, 1) * 255]), nm, True)
+    # acid: a running stream of liquid acid - a bright wet core with a glossy edge, beads of it strung along and swelling
+    d_ = np.abs(ug - 0.5 - wand)
+    stream = np.clip(1 - d_ / 0.2, 0, 1) ** 0.6 * 0.7 + np.exp(-(d_ / 0.03) ** 2) * 0.45
+    Bd = np.zeros((Hg, Wg), np.float32)
+    for _ in range(26):
+        cy_ = rng.uniform(0, Hg); cx_ = Wg * (0.5 + float(np.interp(cy_, np.arange(Hg), wand[:, 0])))
+        ry, rx = rng.uniform(40, 90), rng.uniform(36, 70)
+        y0, y1 = int(cy_ - ry * 2), int(cy_ + ry * 2); x0, x1 = int(cx_ - rx * 2), int(cx_ + rx * 2)
+        Y, Xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); e = ((Y - cy_) / ry) ** 2 + ((Xx - cx_) / rx) ** 2
+        b_ = np.clip(1.25 - e, 0, 1) ** 0.6 * (0.7 + 0.5 * np.exp(-(((Y - cy_ + ry * 0.35) / (ry * 0.18)) ** 2 + ((Xx - cx_ - rx * 0.3) / (rx * 0.2)) ** 2)))
+        ys_, xs_ = np.arange(y0, y1) % Hg, np.clip(np.arange(x0, x1), 0, Wg - 1)
+        Bd[ys_[:, None], xs_[None, :]] = np.maximum(Bd[ys_[:, None], xs_[None, :]], b_)
+    acidgap = save_g((np.maximum(stream, Bd)) * gapenv, 'ext_acidgap.dds')
+    # glint: a stream of fine hard sparks of light, each a sharp point with a short trail, packed into the strand
+    Gl = np.zeros((Hg, Wg), np.float32)
+    for _ in range(520):
+        cy_ = rng.uniform(0, Hg); cx_ = Wg * (0.5 + rng.normal(0, 0.17)); r_ = rng.uniform(2.4, 5.0); tl = rng.uniform(14, 60)
+        y0, y1, x0, x1 = int(cy_ - 10), int(cy_ + tl + 10), int(cx_ - 10), int(cx_ + 11)
+        Y, Xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); dd = np.sqrt((Xx - cx_) ** 2 + (Y - cy_) ** 2)
+        v_ = np.clip(1.6 - dd / r_, 0, 1) ** 1.5 + np.exp(-((Xx - cx_) ** 2) / (2 * (r_ * 0.5) ** 2)) * np.clip(1 - (Y - cy_) / tl, 0, 1) ** 2 * (Y >= cy_) * 0.5
+        ys_, xs_ = np.arange(y0, y1) % Hg, np.clip(np.arange(x0, x1), 0, Wg - 1)
+        Gl[ys_[:, None], xs_[None, :]] = np.maximum(Gl[ys_[:, None], xs_[None, :]], v_ * rng.uniform(0.5, 1.0))
+    glintgap = save_g(Gl * gapenv * np.exp(-((ug - 0.5) / 0.42) ** 2), 'ext_glintgap.dds')
+    # steam: billows of steam with crisp curling edges and fine filaments inside, thinning out to its sides
+    bil = fbm(Hg, Wg, 10, 3, 5, 0.55); fl_ = np.clip((fbm(Hg, Wg, 8, 30, 4, 0.5) - 0.35) * 2.2, 0, 1)
+    edge_ = np.clip((bil - 0.36) / 0.22, 0, 1) ** 1.3
+    Stm = edge_ * (0.55 + 0.35 * fl_) * np.exp(-((ug - 0.5 - wand) / 0.36) ** 2) * 0.85
+    steamgap = save_g(Stm * gapenv, 'ext_steamgap.dds')
+    # water: a flowing sheet of water - long streamlines, bright running glints along them, a clean edge each side
+    sl_ = fbm(Hg, Wg, 3, 60, 4, 0.5); sl_ = np.clip((sl_ - 0.4) * 3.0, 0, 1)
+    gl_ = np.clip((fbm(Hg, Wg, 24, 40, 3, 0.5) - 0.62) * 8, 0, 1)
+    sheet = np.clip(1 - np.abs(ug - 0.5 - wand) / 0.38, 0, 1) ** 0.5
+    Wt = sheet * (0.3 + 0.55 * sl_ + 0.6 * gl_)
+    watergap = save_g(Wt * gapenv, 'ext_watergap.dds')
+    # veins: thin branching veins of blood-light creeping along, a hard core and a thin glow
+    Vn = np.zeros((Hg, Wg), np.float32)
+    for _ in range(9):
+        y_ = rng.uniform(0, Hg); x_ = Wg * 0.5 + rng.uniform(-150, 150); pts_ = [(x_, y_)]
+        while pts_[-1][1] < y_ + 1600:
+            px_, py_ = pts_[-1]; pts_.append((float(np.clip(px_ + rng.uniform(-18, 18), 40, Wg - 40)), py_ + rng.uniform(14, 30)))
+        P_ = np.array(pts_)
+        for o_ in (0, Hg):
+            cv2.polylines(Vn, [np.round(P_ - [0, o_]).astype(np.int32)], False, 1.0, 3, cv2.LINE_AA)
+            for _ in range(4):
+                i0 = int(rng.integers(1, len(P_) - 2)); br_ = [tuple(P_[i0])]; sd = rng.choice([-1, 1])
+                for _ in range(6): bx, by = br_[-1]; br_.append((bx + sd * rng.uniform(4, 16), by + rng.uniform(8, 20)))
+                cv2.polylines(Vn, [np.round(np.array(br_) - [0, o_]).astype(np.int32)], False, 0.75, 2, cv2.LINE_AA)
+    Vn = np.clip(Vn + cv2.GaussianBlur(Vn, (0, 0), 5) * 0.7, 0, 1)
+    veingap = save_g(Vn * gapenv, 'ext_veingap.dds')
+    # toll: rings of the bell's toll - thin bright bands across, broken into runic dashes, three to a strand
+    ph_ = (vg * 12) % 1.0; dash_ = np.clip((noise(Hg, Wg, 12, 16) - 0.3) * 4, 0, 1)
+    Tl = (np.exp(-((ph_ - 0.5) / 0.035) ** 2) * (0.55 + 0.45 * dash_) + np.exp(-((ph_ - 0.5) / 0.12) ** 2) * 0.15) * np.exp(-((ug - 0.5) / 0.45) ** 2)
+    tollgap = save_g(Tl * gapenv, 'ext_tollgap.dds')
+    # incense (the Gravebell, a temple bell of Arkay): thin curling ribbons of incense smoke, two or three twisting round each other
+    Ic = np.zeros((Hg, Wg), np.float32)
+    for k_ in range(3):
+        cw2 = (noise(Hg, Wg, 10, 1) - 0.5) * 0.5 + 0.12 * np.sin(vg * 2 * np.pi * (5 + k_) + k_ * 2.1)
+        Ic = np.maximum(Ic, np.exp(-((ug - 0.5 - cw2) / 0.035) ** 2) * (0.5 + 0.5 * noise(Hg, Wg, 40, 1)))
+    Ic = np.clip(Ic + cv2.GaussianBlur(Ic, (0, 0), 6) * 0.5, 0, 1)
+    incense = save_g(Ic * gapenv, 'ext_incense.dds')
+    return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap, bolt=bolt,
+                acidgap=acidgap, glintgap=glintgap, steamgap=steamgap, watergap=watergap, veingap=veingap, tollgap=tollgap, incense=incense)
 
 
 def _ramp(s_, a, b):
@@ -1146,7 +1214,7 @@ def _ramp(s_, a, b):
     return e(max(0.0, x)) * e(max(0.0, y))
 
 
-def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext', colour2=None):
+def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext', colour2=None, bands=2, turns=1.5, width=1.0, radius=1.0, period=6.0, palette=False):
     """(Noah, Dec 15, 20:00-20:20: effects "outside of the model effect like around the outside of the weapon"; the Bane's "2 flame streaks
     spiraling around the blade rising to just above the weapon then fading out and looping moving like real fire", "rise slower and
     smoother disconnected"; "dont give all of them the same effect"; "fade in and out smooth"; "no blurry effects") one effect round each
@@ -1345,7 +1413,7 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
                     UV[jv, iu] = (iu / (nu - 1) * 2, s_ * H_ / (2 * math.pi * r) * 2)
                     A[jv, iu] = _ramp(s_, 0.15, 0.2)
             strip(f'{name}_ext{k}', 'dust', P, UV, A, 2.2, 'u', per)
-    elif kind == 'smoke':   # (the scythe, the greatblade: "dark purple smoke trails like in the reference image ... animated"; 22:28: "I want
+    elif kind in ('smoke', 'wrap'):   # (the scythe, the greatblade: "dark purple smoke trails like in the reference image ... animated"; 22:28: "I want
         # their effects to move around the blade not a line coming off of the blade detached") smoke wound round the blade itself, hugging it:
         # the blade's own middle line and width read from its two edges (base to point, the scythe's curve followed), three bands of smoke
         # wrapping round it a little off the steel, flowing toward the point and thinning out there
@@ -1379,26 +1447,31 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
         # (22:45-22:51: spaced "like the Alduin's bane effect", "gaps larger", "slower when idle", "move up towards the tip") two bands
         # half a turn apart, a turn and a half round the blade like the Bane's, each one unbroken ribbon whose smoke comes in single strands
         # with long gaps between (smokegap), sliding up it to the point - slow at rest (src/WeaponFx.cpp runs it 2.6x through a swing)
-        turns = 1.5
+        # (Dec 16, 01:24: "all of these weapon visual effects need to be remade. The 12 we made before should be the standard when making
+        # the rest") 'wrap': the same bands round any blade or head, each weapon its own material (tex), count, turns, width and pace
+        wrap = kind == 'wrap'
+        turns_ = turns if wrap else 1.5
+        nb = bands if wrap else 2
         nu = 5
         sm = seg / Ls
-        for k in range(2):
+        for k in range(nb):
             ss = np.linspace(0, 1, 160)
             P, UV, A = grid(len(ss), nu)
             for jv, s_ in enumerate(ss):
                 mi = np.array([np.interp(s_, sm, mid[:, 0]), np.interp(s_, sm, mid[:, 1])])
                 t_ = np.array([np.interp(s_, sm, tg[:, 0]), np.interp(s_, sm, tg[:, 1])]); t_ /= np.linalg.norm(t_) + 1e-9
                 nrm = np.array([t_[1], -t_[0]])
-                th = 2 * math.pi * (turns * s_ + k / 2)
-                rr = float(np.interp(s_, sm, hw)) * 1.06 + Ls * 0.012
-                wid = Ls * 0.05 * (1 - 0.4 * s_)
+                th = 2 * math.pi * (turns_ * s_ + k / nb)
+                rr = (float(np.interp(s_, sm, hw)) * 1.06 + Ls * 0.012) * (radius if wrap else 1.0)
+                wid = Ls * 0.05 * (1 - 0.4 * s_) * (width * 1.7 if wrap else 1.0)
                 for iu in range(nu):
                     w_ = iu / (nu - 1) - 0.5
                     q = mi + t_ * w_ * wid + nrm * rr * math.cos(th)
-                    P[jv, iu] = (q[0], cy + thick * 1.35 * math.sin(th), q[1])
-                    UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * 2.0 + 0.5 * k)
+                    P[jv, iu] = (q[0], cy + (max(thick * 1.6, rr * 0.5) if wrap else thick * 1.35) * math.sin(th), q[1])
+                    UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * (float(np.clip(Ls / 28.0, 0.7, 2.5)) if wrap else 2.0) + (1.0 / nb) * k)
                     A[jv, iu] = _ramp(s_, 0.12, 0.22) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
-            strip(f'{name}_ext{k}', 'smokegap', P, UV, A, 4.2, 'v', 6.0 + 0.8 * k)
+            if wrap: strip(f'{name}_ext{k}', tex or 'smokegap', P, UV, A, 4.2, 'v', period + 0.8 * k, palette=palette)
+            else: strip(f'{name}_ext{k}', 'smokegap', P, UV, A, 4.2, 'v', 6.0 + 0.8 * k)
     elif kind in ('cast_stars', 'starorbit'):   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
         R = max(np.ptp(K[:, 0]), H_ * 0.5) * 0.75
         cz = (z0 + z1) / 2
