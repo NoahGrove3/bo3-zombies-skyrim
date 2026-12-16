@@ -1023,7 +1023,7 @@ def ext_textures():
       wisps    separate curls of smoke made of fine strands
       rings    thin bright rings across the tile, broken into runic dashes, with a faint haze each side
       sparks   hard pin-points of light, each with a short tail, scattered (they slide along the tile)"""
-    import gauntlet as g
+    import gauntlet as g, math
     rng = np.random.default_rng(41)
     def noise(H, Wd, gy, gx):   # tileable value noise: a random grid gy x gx, smoothly enlarged and wrapped
         n = rng.random((gy, gx)).astype(np.float32)
@@ -1202,8 +1202,59 @@ def ext_textures():
         Ic = np.maximum(Ic, np.exp(-((ug - 0.5 - cw2) / 0.035) ** 2) * (0.5 + 0.5 * noise(Hg, Wg, 40, 1)))
     Ic = np.clip(Ic + cv2.GaussianBlur(Ic, (0, 0), 6) * 0.5, 0, 1)
     incense = save_g(Ic * gapenv, 'ext_incense.dds')
+    def stamp(img, cy_, cx_, patch):
+        h_, w_ = patch.shape; y0, x0 = int(cy_ - h_ // 2), int(cx_ - w_ // 2)
+        ys_, xs_ = np.arange(y0, y0 + h_) % img.shape[0], np.clip(np.arange(x0, x0 + w_), 0, img.shape[1] - 1)
+        img[ys_[:, None], xs_[None, :]] = np.maximum(img[ys_[:, None], xs_[None, :]], patch)
+    # frost (Rimewick, the Eclipse's ice): needles of ice crystal growing off a frozen spine, fern-like, with rime glints - all hard-edged
+    Fr = np.zeros((Hg, Wg), np.float32)
+    spine = (Wg * (0.5 + wand[:, 0])).astype(np.float32)
+    for yy0 in range(0, Hg, 3):
+        cv2.circle(Fr, (int(spine[yy0]), yy0), 2, 0.9, -1, cv2.LINE_AA)
+    for _ in range(420):
+        y_ = rng.uniform(0, Hg); x_ = float(spine[int(y_) % Hg]); sd = rng.choice([-1, 1]); L_ = rng.uniform(25, 120); ang = rng.uniform(0.35, 0.9)
+        ex, ey = x_ + sd * L_ * math.sin(ang), y_ - L_ * math.cos(ang)
+        cv2.line(Fr, (int(x_), int(y_)), (int(ex), int(ey)), rng.uniform(0.55, 1.0), 2 if L_ > 60 else 1, cv2.LINE_AA)
+        if L_ > 60:
+            for t_ in (0.4, 0.7):
+                bx, by = x_ + (ex - x_) * t_, y_ + (ey - y_) * t_; l2 = L_ * 0.3
+                for s2 in (-1, 1):
+                    cv2.line(Fr, (int(bx), int(by)), (int(bx + s2 * l2 * 0.5), int(by - l2 * 0.85)), 0.6, 1, cv2.LINE_AA)
+    for _ in range(160):
+        y_ = rng.uniform(0, Hg); x_ = float(spine[int(y_) % Hg]) + rng.normal(0, 60)
+        r_ = rng.uniform(3, 7); P4 = np.zeros((int(r_ * 8) + 1, int(r_ * 8) + 1), np.float32); c4 = P4.shape[0] // 2
+        Y, Xx = np.mgrid[0:P4.shape[0], 0:P4.shape[1]].astype(np.float32); dx, dy = np.abs(Xx - c4), np.abs(Y - c4)
+        P4 = np.exp(-(dx * dy) / (r_ * 0.3) ** 2) * np.exp(-np.maximum(dx, dy) / (r_ * 1.2)) * rng.uniform(0.6, 1.0)
+        stamp(Fr, y_, x_, P4)
+    Fr = np.clip(Fr + cv2.GaussianBlur(Fr, (0, 0), 3) * 0.35, 0, 1) * np.exp(-((ug - 0.5) / 0.45) ** 2)
+    frostgap = save_g(Fr * gapenv, 'ext_frostgap.dds')
+    # wind (Voice of the Mountain): thin streamlines of rushing air, each its own length and brightness, curving together
+    Wn = np.zeros((Hg, Wg), np.float32)
+    for k_ in range(16):
+        off = rng.uniform(-0.38, 0.38); y0_ = rng.uniform(0, Hg); L_ = rng.uniform(500, 1500); br = rng.uniform(0.4, 1.0)
+        ys = np.arange(int(y0_), int(y0_ + L_)); xs = Wg * (0.5 + off + wand[ys % Hg, 0] * 1.4 + 0.04 * np.sin(ys / 180.0 + k_))
+        env2 = np.clip(np.sin(np.pi * (ys - y0_) / L_), 0, 1) ** 1.5
+        for y1_, x1_, e_ in zip(ys[::2], xs[::2], env2[::2]):
+            cv2.circle(Wn, (int(x1_), int(y1_ % Hg)), 1, float(br * e_), -1, cv2.LINE_AA)
+    Wn = np.clip(Wn + cv2.GaussianBlur(Wn, (0, 0), 4) * 0.6, 0, 1)
+    windgap = save_g(Wn * gapenv, 'ext_windgap.dds')
+    # soul (Soulrender): ghost-light tendrils - three thin twisting threads of soul light, a faint haze round them, star glints on them
+    So = np.zeros((Hg, Wg), np.float32)
+    for k_ in range(3):
+        cw3 = (noise(Hg, Wg, 14, 1) - 0.5) * 0.45 + 0.08 * np.sin(vg * 2 * np.pi * (3 + k_) + k_)
+        So = np.maximum(So, np.exp(-((ug - 0.5 - cw3) / 0.02) ** 2) * (0.45 + 0.55 * noise(Hg, Wg, 50, 1)))
+    So = np.clip(So + cv2.GaussianBlur(So, (0, 0), 10) * 0.9, 0, 1)
+    soulgap = save_g(So * gapenv, 'ext_soulgap.dds')
+    # ash (the Bonereaper): flakes of grave ash and bone dust drifting - small torn flakes, hard-edged, a few catching the light
+    As_ = np.zeros((Hg, Wg), np.float32)
+    for _ in range(700):
+        y_ = rng.uniform(0, Hg); x_ = Wg * (0.5 + rng.normal(0, 0.16)); r_ = rng.uniform(2.0, 6.0); n_ = int(rng.integers(4, 7))
+        pts = np.array([(x_ + r_ * rng.uniform(0.6, 1.3) * math.cos(a_), y_ + r_ * rng.uniform(0.6, 1.3) * math.sin(a_)) for a_ in np.sort(rng.uniform(0, 2 * math.pi, n_))], np.int32)
+        cv2.fillPoly(As_, [pts], float(rng.uniform(0.35, 1.0)), cv2.LINE_AA)
+    ashgap = save_g(As_ * gapenv * np.exp(-((ug - 0.5) / 0.4) ** 2), 'ext_ashgap.dds')
     return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap, bolt=bolt,
-                acidgap=acidgap, glintgap=glintgap, steamgap=steamgap, watergap=watergap, veingap=veingap, tollgap=tollgap, incense=incense)
+                acidgap=acidgap, glintgap=glintgap, steamgap=steamgap, watergap=watergap, veingap=veingap, tollgap=tollgap, incense=incense,
+                frostgap=frostgap, windgap=windgap, soulgap=soulgap, ashgap=ashgap)
 
 
 def _ramp(s_, a, b):
@@ -1214,7 +1265,7 @@ def _ramp(s_, a, b):
     return e(max(0.0, x)) * e(max(0.0, y))
 
 
-def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext', colour2=None, bands=2, turns=1.5, width=1.0, radius=1.0, period=6.0, palette=False):
+def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext', colour2=None, bands=2, turns=1.5, width=1.0, radius=1.0, period=6.0, palette=False, tex2=None, down=False):
     """(Noah, Dec 15, 20:00-20:20: effects "outside of the model effect like around the outside of the weapon"; the Bane's "2 flame streaks
     spiraling around the blade rising to just above the weapon then fading out and looping moving like real fire", "rise slower and
     smoother disconnected"; "dont give all of them the same effect"; "fade in and out smooth"; "no blurry effects") one effect round each
@@ -1239,7 +1290,7 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
     tex_over, col_base = tex, col
     def strip(sname, tex, P, UV, A, scale, axis, period, palette=False, col=None):
         # (Dec 15, 23:03: the rest of the weapons - a texture or pace of their own, a second shape set (the rarity aura) named apart)
-        tex = tex_over or tex
+        tex = tex if (tex2 and tex == tex2) else (tex_over or tex)
         if tex_over: palette = palette and tex_over == 'tongues'
         col = col or col_base
         period = period / speed
@@ -1311,7 +1362,7 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
         nr = np.stack([tg[:, 1], -tg[:, 0]], 1)
         if np.mean(np.sum(nr * (c_ - cen2), 1)) < 0: nr = -nr
         if kind == 'edge':
-            base = int(np.argmin(c_[:, 1])); tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))
+            base = int(np.argmax(c_[:, 1]) if down else np.argmin(c_[:, 1])); tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))   # (down: a staff's lower head, flowing to its own end)
             for k, path in enumerate([(base + np.arange((tip - base) % n_ + 1)) % n_, (base - np.arange((base - tip) % n_ + 1)) % n_]):
                 Q = c_[path][::max(1, len(path) // 140)]; Nq = nr[path][::max(1, len(path) // 140)]
                 if len(Q) < 8: continue
@@ -1426,7 +1477,7 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
         c_ = max(cs, key=len)[:, 0, :].astype(np.float64) / sc_ + [ox, oz]
         c_ = cv2.GaussianBlur(c_.reshape(-1, 1, 2), (1, 0), 10).reshape(-1, 2)
         n_ = len(c_)
-        base = int(np.argmin(c_[:, 1])); tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))
+        base = int(np.argmax(c_[:, 1]) if down else np.argmin(c_[:, 1])); tip = int(np.argmax(np.linalg.norm(c_ - c_[base], axis=1)))   # (down: a staff's lower head, flowing to its own end)
         e1 = c_[(base + np.arange((tip - base) % n_ + 1)) % n_]; e2 = c_[(base - np.arange((base - tip) % n_ + 1)) % n_]
         def resample(Q, m=160):
             sg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; t_ = np.linspace(0, sg[-1], m)
@@ -1470,7 +1521,9 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
                     P[jv, iu] = (q[0], cy + (max(thick * 1.6, rr * 0.5) if wrap else thick * 1.35) * math.sin(th), q[1])
                     UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * (float(np.clip(Ls / 28.0, 0.7, 2.5)) if wrap else 2.0) + (1.0 / nb) * k)
                     A[jv, iu] = _ramp(s_, 0.12, 0.22) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
-            if wrap: strip(f'{name}_ext{k}', tex or 'smokegap', P, UV, A, 4.2, 'v', period + 0.8 * k, palette=palette)
+            if wrap and tex2 and k % 2:   # (the Eclipse: a second band of its other half, in its own material and colour)
+                strip(f'{name}_ext{k}', tex2, P, UV, A, 4.2, 'v', period + 0.8 * k, col=','.join(f'{c:.2f}' for c in (colour2 or colour)))
+            elif wrap: strip(f'{name}_ext{k}', tex or 'smokegap', P, UV, A, 4.2, 'v', period + 0.8 * k, palette=palette)
             else: strip(f'{name}_ext{k}', 'smokegap', P, UV, A, 4.2, 'v', 6.0 + 0.8 * k)
     elif kind in ('cast_stars', 'starorbit'):   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
         R = max(np.ptp(K[:, 0]), H_ * 0.5) * 0.75

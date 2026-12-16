@@ -124,7 +124,7 @@ def ext_overlay(key, box, size, k, pid):
                 'smoke': np.asarray(Image.open(WORK / 'ext_smoke.dds.png').convert('RGBA'), np.float32) / 255,
                 'smokegap': np.asarray(Image.open(WORK / 'ext_smokegap.dds.png').convert('RGBA'), np.float32) / 255,
                 'bolt': np.asarray(Image.open(WORK / 'ext_bolt.dds.png').convert('RGBA'), np.float32) / 255}
-        for nm_ in ('acidgap', 'glintgap', 'steamgap', 'watergap', 'veingap', 'tollgap', 'incense', 'frostgap', 'windgap', 'soulgap', 'emberwisp', 'rimegap', 'shadowgap', 'arcgap', 'dreamgap', 'grit', 'venomgap'):
+        for nm_ in ('acidgap', 'glintgap', 'steamgap', 'watergap', 'veingap', 'tollgap', 'incense', 'ashgap', 'frostgap', 'windgap', 'soulgap', 'emberwisp', 'rimegap', 'shadowgap', 'arcgap', 'dreamgap', 'grit', 'venomgap'):
             if (WORK / f'ext_{nm_}.dds.png').exists(): texs[nm_] = np.asarray(Image.open(WORK / f'ext_{nm_}.dds.png').convert('RGBA'), np.float32) / 255
         grd = vtex('gradients/gradfirestream02')
         ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2

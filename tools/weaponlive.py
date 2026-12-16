@@ -29,13 +29,13 @@ W = {
     'pistonlance': ('tablet/pistonlance.nif', 'Dwemer Piston Lance', 'wrap', (0.93, 0.95, 0.98), dict(tex='steamgap', turns=0.75, width=2.0, radius=1.5, period=7.5, gain=1.6), 'epic'),
     'gravebell': ('tablet/gravebell.nif', 'Gravebell Mace', 'wrap', (1.0, 0.8, 0.45), dict(tex='incense', bands=2, turns=1.0, width=1.5, period=9.0, gain=1.6), 'rare'),
     'riverstone': ('tablet/riverstone.nif', 'Riverstone Halberd', 'wrap', (0.45, 0.78, 1.0), dict(tex='watergap', turns=1.25, width=0.9, period=5.5), 'rare'),
-    'lanternwick': ('tablet/lanternwick.nif', 'Rimewick Quarterstaff', 'dust', (0.7, 0.9, 1.0), {}, 'epic'),
-    'eclipse': ('tablet/eclipse.nif', 'Eclipse Edge', 'twin', (0.55, 0.8, 1.0), dict(colour2=(1.0, 0.8, 0.35)), 'epic'),
-    'bonereaper': ('reapers/Skeleton.nif', 'Bonereaper', 'rise', (0.82, 0.86, 0.8), dict(tex='smoke'), 'rare'),
+    'lanternwick': ('tablet/lanternwick.nif', 'Rimewick Quarterstaff', 'wrap', (0.7, 0.9, 1.0), dict(tex='frostgap', turns=1.0, width=1.3, period=8.0, gain=2.0, ends=True), 'epic'),
+    'eclipse': ('tablet/eclipse.nif', 'Eclipse Edge', 'wrap', (0.6, 0.88, 1.0), dict(tex='frostgap', tex2='glintgap', colour2=(1.0, 0.75, 0.3), turns=1.25, width=1.2, period=6.5, gain=2.0), 'epic'),
+    'bonereaper': ('reapers/Skeleton.nif', 'Bonereaper', 'wrap', (0.86, 0.88, 0.8), dict(tex='ashgap', turns=1.0, width=1.4, period=9.0, gain=2.4), 'rare'),
     'wyrmtooth': ('reapers/dragonTeeth.nif', 'Wyrmtooth Scythe', 'wrap', (0.85, 0.08, 0.05), dict(tex='veingap', turns=1.0, width=0.9, period=9.0, gain=1.2), 'rare'),
-    'fushammer': ('tablet/fushammer.nif', 'Voice of the Mountain', 'vortex', (0.85, 0.9, 0.95), {}, 'legendary'),
-    'soulrender': ('tablet/soulrender.nif', 'Soulrender', 'orbit', (0.45, 0.7, 1.0), {}, 'legendary'),
-    'bound': ('tablet/bound.nif', 'Mace of the Bound', 'edge', (0.6, 0.2, 0.95), dict(tex='smoke'), 'epic'),
+    'fushammer': ('tablet/fushammer.nif', 'Voice of the Mountain', 'wrap', (0.85, 0.92, 1.0), dict(tex='windgap', bands=3, turns=0.75, width=1.6, radius=1.2, period=3.5, gain=2.0), 'legendary'),
+    'soulrender': ('tablet/soulrender.nif', 'Soulrender', 'wrap', (0.6, 0.4, 1.0), dict(tex='soulgap', turns=1.25, width=1.3, period=7.0, gain=1.5), 'legendary'),
+    'bound': ('tablet/bound.nif', 'Mace of the Bound', 'wrap', (0.62, 0.18, 0.95), dict(tex='tongues', turns=1.0, width=1.3, period=5.0, gain=1.6, top=0.4), 'epic'),
     'giantclub': ('tablet/giantclub.nif', "Giant's Toe Club", 'drip', (0.62, 0.5, 0.36), dict(tex='dust', gain=0.8), 'rare'),
     'whisperedge': ('tablet/whisperedge.nif', 'Whisper Edge', None, None, {}, 'epic'),
     'fallenstar': ('tablet/fallenstar.nif', "Azura's Fallen Star", None, None, {}, 'legendary'),
@@ -110,8 +110,14 @@ def build(key):
             src_ = TMP / f'{key}_t{n_}_et{n_}_exterior.json'
             if src_.exists(): src_.rename(TMP / f'{key}_t{n_}_exterior.json')
     elif kind:
-        o = dict(opt)
-        L += ow.exterior(key, name, K, kind, colour, gain=o.pop('gain', 1.0), **o)
+        o = dict(opt); ends = o.pop('ends', False); gn = o.pop('gain', 1.0)
+        top = o.pop('top', None)
+        if top: K = K[K[:, 2] >= K[:, 2].max() - top * np.ptp(K[:, 2])]   # (only the head)
+        L += ow.exterior(key, name, K, kind, colour, gain=gn, **o)
+        if ends:   # (a quarterstaff: "effects go only on its two heads, not the handle" - the lower head its own, flowing down to its end)
+            zt0 = K[:, 2].min(); Vk = np.stack([V[:, 0], V[:, 2], V[:, 1]], 1); zmin = Vk[:, 2].min()
+            Kb = Vk[Vk[:, 2] <= zmin + (K[:, 2].max() - zt0)]
+            L += ow.exterior(key, name, Kb, kind, colour, gain=gn, tag='extb', down=True, **o)
     # (Dec 16, his pick "Faint colour in its glow": no separate aura - the weapon's own effect leans toward its rarity's colour)
 
     job = TMP / f'{key}_live.job'
