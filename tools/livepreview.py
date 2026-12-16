@@ -194,7 +194,8 @@ def main(key, out, secs=6.0, size=640, fps=30):
                 'strand': np.asarray(Image.open(WORK / 'ext_strand.dds.png').convert('RGBA'), np.float32) / 255,
                 'dust': np.asarray(Image.open(WORK / 'ext_dust.dds.png').convert('RGBA'), np.float32) / 255,
                 'stars': np.asarray(Image.open(WORK / 'ext_stars.dds.png').convert('RGBA'), np.float32) / 255,
-                'smoke': np.asarray(Image.open(WORK / 'ext_smoke.dds.png').convert('RGBA'), np.float32) / 255}
+                'smoke': np.asarray(Image.open(WORK / 'ext_smoke.dds.png').convert('RGBA'), np.float32) / 255,
+                'smokegap': np.asarray(Image.open(WORK / 'ext_smokegap.dds.png').convert('RGBA'), np.float32) / 255}
         grd = vtex('gradients/gradfirestream02')
         ox_ = (size - (box[2] - box[0]) * k) / 2; oy_ = (size - (box[3] - box[1]) * k) / 2
         prep = []

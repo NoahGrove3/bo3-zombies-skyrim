@@ -1107,7 +1107,12 @@ def ext_textures():
     str_ = np.clip((fbm(Hm, Wm, 6, 40, 4, 0.5) - 0.38) * 2.6, 0, 1) ** 1.3
     Sm = np.clip(env * (0.3 + 0.9 * str_) - 0.04, 0, 1)
     smoke = g.save(np.dstack([np.full((Hm, Wm), 255.0)] * 3 + [Sm * 255]), 'ext_smoke.dds', True)
-    return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke)
+    # smokegap (22:51: "Make the gaps larger between the strains ... move up towards the tip of the blade like the Alduin's bane"): the same
+    # smoke, one strand a tile with a long clear gap after it - slid along a band round the blade, each strand travels up it to the point
+    vv_ = ym / Hm
+    gap_ = np.clip(np.sin(np.pi * np.clip((vv_ - 0.08) / 0.38, 0, 1)), 0, 1) ** 0.8
+    smokegap = g.save(np.dstack([np.full((Hm, Wm), 255.0)] * 3 + [Sm * gap_ * 255]), 'ext_smokegap.dds', True)
+    return dict(tongues=tongues, wisps=wisps, rings=rings, sparks=sparks, strand=strand, dust=dust, stars=stars, smoke=smoke, smokegap=smokegap)
 
 
 def _ramp(s_, a, b):
@@ -1340,32 +1345,29 @@ def exterior(key, name, K, kind, colour, gain=1.0):
         # into short strands, staggered up the blade, each fading in and out on its own and flowing at its own pace
         nu, n_ = 5, 0
         sm = seg / Ls
-        # (22:45: "Space the strains rising so it looks closer to the Alduin's bane effect") two bands half a turn apart, wound loosely
-        # (the Bane's turn and a half), each a few strands with clear gaps between
+        # (22:45-22:51: spaced "like the Alduin's bane effect", "gaps larger", "slower when idle", "move up towards the tip") two bands
+        # half a turn apart, a turn and a half round the blade like the Bane's, each one unbroken ribbon whose smoke comes in single strands
+        # with long gaps between (smokegap), sliding up it to the point - slow at rest (src/WeaponFx.cpp runs it 2.6x through a swing)
         turns = 1.5
+        nu = 5
+        sm = seg / Ls
         for k in range(2):
-            for a0 in (0.0, 0.36, 0.7):
-                a0 = a0 + 0.17 * k
-                if a0 >= 0.9: continue
-                lo_, hi_ = a0, min(1.0, a0 + 0.22)
-                ss = np.linspace(lo_, hi_, 40)
-                P, UV, A = grid(len(ss), nu)
-                for jv, s_ in enumerate(ss):
-                    q_ = (s_ - lo_) / (hi_ - lo_)
-                    mi = np.array([np.interp(s_, sm, mid[:, 0]), np.interp(s_, sm, mid[:, 1])])
-                    t_ = np.array([np.interp(s_, sm, tg[:, 0]), np.interp(s_, sm, tg[:, 1])]); t_ /= np.linalg.norm(t_) + 1e-9
-                    nrm = np.array([t_[1], -t_[0]])
-                    th = 2 * math.pi * (turns * s_ + k / 2)
-                    rr = float(np.interp(s_, sm, hw)) * 1.06 + Ls * 0.012
-                    wid = Ls * 0.05 * (1 - 0.4 * s_) * math.sin(math.pi * q_) ** 0.4
-                    for iu in range(nu):
-                        w_ = iu / (nu - 1) - 0.5
-                        q = mi + t_ * w_ * wid + nrm * rr * math.cos(th)
-                        P[jv, iu] = (q[0], cy + thick * 1.35 * math.sin(th), q[1])
-                        UV[jv, iu] = (iu / (nu - 1), (1 - q_) * 0.6 + 0.29 * n_)
-                        A[jv, iu] = _ramp(q_, 0.3, 0.4) * _ramp(s_, 0.05, 0.12) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
-                strip(f'{name}_ext{n_}', 'smoke', P, UV, A, 3.0, 'v', 2.2 + 0.37 * ((n_ * 5) % 7))
-                n_ += 1
+            ss = np.linspace(0, 1, 160)
+            P, UV, A = grid(len(ss), nu)
+            for jv, s_ in enumerate(ss):
+                mi = np.array([np.interp(s_, sm, mid[:, 0]), np.interp(s_, sm, mid[:, 1])])
+                t_ = np.array([np.interp(s_, sm, tg[:, 0]), np.interp(s_, sm, tg[:, 1])]); t_ /= np.linalg.norm(t_) + 1e-9
+                nrm = np.array([t_[1], -t_[0]])
+                th = 2 * math.pi * (turns * s_ + k / 2)
+                rr = float(np.interp(s_, sm, hw)) * 1.06 + Ls * 0.012
+                wid = Ls * 0.05 * (1 - 0.4 * s_)
+                for iu in range(nu):
+                    w_ = iu / (nu - 1) - 0.5
+                    q = mi + t_ * w_ * wid + nrm * rr * math.cos(th)
+                    P[jv, iu] = (q[0], cy + thick * 1.35 * math.sin(th), q[1])
+                    UV[jv, iu] = (iu / (nu - 1), (1.0 - s_) * 2.0 + 0.5 * k)
+                    A[jv, iu] = _ramp(s_, 0.12, 0.22) * math.sin(math.pi * iu / (nu - 1)) ** 1.2
+            strip(f'{name}_ext{k}', 'smokegap', P, UV, A, 4.2, 'v', 6.0 + 0.8 * k)
     elif kind == 'cast_stars':   # the Carian Wand: tiny carian stars drifting round its crystal while it casts (shown only then: _cast)
         R = max(np.ptp(K[:, 0]), H_ * 0.5) * 0.75
         cz = (z0 + z1) / 2
