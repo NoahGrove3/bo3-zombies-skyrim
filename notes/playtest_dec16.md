@@ -20,8 +20,8 @@
 ## 17:34 - 17:50
 - [b] Quit to main menu opened the Load page -> the main menu starts on its front page each time it opens
 - [b] Summon names singular (Spectral Wolf)
-- [ ] Echo Altar textures blurry -> 4K (tools/echoaltar4k.py) + preview to approve
-- [ ] Heart stone: runes engraved, pulsing dark blue; cracks glow slightly ("cook hard") - built, preview pending his approval
+- [b] Echo Altar textures blurry -> 4K (tools/echoaltar4k.py) - preview approved ("Approve, put in game")
+- [b] Heart stone: runes engraved, pulsing dark blue over 4 s; cracks glow slightly; its own 4K sheet (re-laid UVs) - approved
 - [b] Necromancer spells showed as Destruction -> Conjuration
 - [b] Line with the A still over summons (Bone Colossus) -> prompt hidden for teammates
 - [b] Tier indicators on cards for weapons, armour, spells
@@ -31,9 +31,9 @@
 - [b] Inventory 3D models go invisible after ~2 s - "everything from my mod": the menu copy's particle systems taken off (their bounds), as for the hand
 
 ## 18:04
-- [b] Bonelord's Greatblade: textures strange (normal map rippling at full strength, high shine - calmed to a third, shine halved, tools/calmnormals.py); [ ] blade edge blunt - needs the model rebuilt with a ground edge (asked)
+- [b] Bonelord's Greatblade: textures strange (normal map rippling at full strength, high shine - calmed to a third, shine halved, tools/calmnormals.py); [b] blade edge: his pick "Yes, rebuild with sharp edges" - the blade's two faces ground to a keen edge 1.6 units in (tools/edgegrind.py, its effects kept)
 - [b] Bonelords: one from the greatblade and one from the spell at once
-- [b] Spectral Javelin: impact a real frost-blue burst sized to the blast; the way home cuts every one of the dead it passes (once each); [?] grip and throw animation (asked what reads wrong)
-- [b] Catalyst Wand: handle 1.25x longer and thicker (tools/modelconv/handlegrow); a burst of its brews where the beam lands, 5 a second; the wand's turn to the aim eased (jitter); [?] the beam's lag (Skyrim's own beam follows the aim exactly - asked)
+- [b] Spectral Javelin: impact a real frost-blue burst sized to the blast; the way home cuts every one of the dead it passes (once each); [ ] grip and throw: his picks "Wind-up looks stiff, Throw has no follow-through, Wrist bends wrong" - next
+- [b] Catalyst Wand: handle 1.25x longer and thicker (tools/modelconv/handlegrow); a burst of its brews where the beam lands, 5 a second; the wand's turn to the aim eased (jitter); [b] the beam's lag - his pick "make the visuals of it give that lag effect so we get best of both worlds": Skyrim's beam still pours (co-op, the hurt) but hidden on your screen, our braid drawn trailing the aim
 - [b] Alduin's Bane: textures calmed as the greatblade's; light a wave of ember flown by us (fx/ember_cleave.nif); heavy the Dragonborn's Fire Breath (VoiceFireBreath3)
 - [b] The freeze at the end: the Catalyst beam's ticks started element sounds on everyone it held for minutes - Skyrim's audio wedged (the ringing), then the menu's click waited on it forever. Every sound of ours now keeps to a budget (8 a quarter second, 40 in 2 s)

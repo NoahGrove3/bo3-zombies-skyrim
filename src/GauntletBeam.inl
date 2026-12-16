@@ -144,15 +144,32 @@
 					// (Noah, Dec 15, his pick "Library + real spells") while held the braid is Skyrim's own beam poured from the glass ball
 					// (the staff cast's carrier: tools/beamproj.py catalyst_beam_proj), seen by every player and fixed to the wand
 					g_gb.lastEnd = end;
+					// (Dec 16, his: "make the visuals of it give that lag effect so we get best of both worlds") Skyrim's own beam still pours
+					// (every co-op player sees it, and it is what is hurt by) but on your screen it is hidden and our braid drawn in its place,
+					// its far end trailing the aim a little - eased after it, never snapped - so it sways like magic
+					static RE::NiPoint3 lagDir{};
+					if (lagDir.Length() < 0.5f || g_gb.len < full * 0.3f) lagDir = d;
+					lagDir += (d - lagDir) * std::clamp(a_delta * 7.0f, 0.0f, 1.0f);
+					if (lagDir.Length() > 1e-3f) lagDir.Unitize();
+					const RE::NiPoint3 lagEnd = from + lagDir * g_gb.len;
+					if (static float look = 0; (look -= a_delta) <= 0) {
+						look = 0.05f;
+						static RE::TESForm* beamProj = nullptr;
+						if (!beamProj) beamProj = RE::TESDataHandler::GetSingleton()->LookupForm(gen::kBeamCatalyst, gen::kPlugin);
+						if (beamProj) RE::TES::GetSingleton()->ForEachReferenceInRange(p, 800.0f, [](RE::TESObjectREFR* r) {
+							if (r && r->GetBaseObject() == beamProj) if (auto* r3 = r->Get3D(); r3 && !r3->GetAppCulled()) r3->SetAppCulled(true);
+							return RE::BSContainer::ForEachResult::kContinue;
+						});
+					}
 					// (Dec 16, his: "the beam needs to have an impact visual on objects and enemies") where it lands - on one of the dead, a
 					// wall, the ground - a small burst of its brews in turn (poison, fire, frost, shock, spores, drain), five a second
 					if (static float imp = 0; full <= g_gb.len + 1.0f && (imp -= a_delta) <= 0) {
 						imp = 0.2f;
 						static int k = 0;
 						static constexpr int kEl[6] = { 7, 0, 1, 2, 6, 5 };
-						Gun::ElemBurst(kEl[k++ % 6], end - d * 12.0f, 0.32f, 0.0f, 0.6f);
+						Gun::ElemBurst(kEl[k++ % 6], lagEnd - lagDir * 12.0f, 0.32f, 0.0f, 0.6f);
 					}
-					Gun::CatBeamOff();
+					Gun::CatBeamLay(from, lagEnd);
 					Gun::BeamHum(2);
 					if ((g_gb.next -= a_delta) <= 0) {
 						g_gb.next = kCatEvery;
