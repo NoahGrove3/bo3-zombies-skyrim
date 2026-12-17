@@ -186,6 +186,7 @@ void FireSalts(int a_t, float a_mult, float a_reach)
 	sl.shatterFx = AlchFx(kFireSalts, "burst");
 	sl.onBurst = [a_t, a_mult, a_reach](const RE::NiPoint3& a_at) {
 		const float r = 220.0f * a_reach;
+		Eggs::OnFlask(kFireSalts, a_at);   // (Dec 16: the Alchemist's wonder quest hears its brews)
 		Gun::BlastSound("fire", a_at, 0.8f);
 		AlchArea(a_at, r, 0.45f * AlchPow(a_t) * a_mult);
 		for (auto* f : NearFoes(a_at, r, 20)) SetAlight(f, a_t);
@@ -224,6 +225,7 @@ void VoidSalts(int a_t, float a_mult, float a_reach)
 	bolt(pc, first);
 	Gun::QueueFx(AlchFx(kVoidSalts, "hit"), end, a_reach, 0.0f, 0.6f, false);
 	Gun::BlastSound("shock", end, 0.7f);
+	Eggs::OnFlask(kVoidSalts, end);
 	if (!first) return;
 	AlchHurt(first, 0.45f * AlchPow(a_t) * a_mult);
 	Gun::MarkDebuff(first, Gun::kDebuffShock, 1.5f);
@@ -243,7 +245,7 @@ void VoidSalts(int a_t, float a_mult, float a_reach)
 		const float delay = 0.07f * static_cast<float>(n + 1);
 		Tasks::Later(delay, [bolt, h0 = at->GetHandle(), h1 = next->GetHandle()]() { auto a0 = h0.get(); auto a1 = h1.get(); if (a0 && a1) bolt(a0.get(), a1.get()); });
 		Gun::QueueFx(AlchFx(kVoidSalts, "hit"), Gun::FoeCentre(next), 0.8f * a_reach, delay, 0.6f, false);
-		Tasks::Later(delay, [h = next->GetHandle(), a_t, a_mult]() { if (auto a = h.get(); a && !a->IsDead()) { AlchHurt(a.get(), 0.3f * AlchPow(a_t) * a_mult); Gun::MarkDebuff(a.get(), Gun::kDebuffShock, 1.5f); } });
+		Tasks::Later(delay, [h = next->GetHandle(), a_t, a_mult]() { if (auto a = h.get(); a && !a->IsDead()) { Eggs::OnFlask(kVoidSalts, a->GetPosition()); AlchHurt(a.get(), 0.3f * AlchPow(a_t) * a_mult); Gun::MarkDebuff(a.get(), Gun::kDebuffShock, 1.5f); } });
 		hit.push_back(next);
 		at = next;
 	}
@@ -273,6 +275,7 @@ void DeathbellCloud(int a_t, float a_mult, float a_reach)
 		Gun::QueueFx(AlchFx(kDeathbell, "burst"), a_at, a_reach, 0.0f, 1.0f, false);
 
 		Gun::BlastSound("poison", a_at, 0.6f);
+		Eggs::OnFlask(kDeathbell, a_at);
 		g_alchPatches.push_back({ a_at, 0.0f, 4.0f, 0.0f, 260.0f * a_reach, a_t, kDeathbell, a_mult });
 		logger::info("alchemy: Deathbell Cloud set down (tier {}{})", a_t, a_mult > 1.0f ? ", both hands" : "");
 	}, 6.0f, kGrav);
@@ -361,6 +364,9 @@ void AlchStreams(float a_delta)
 		const int   t = AlchTier(k);
 		const float mult = (dual ? kDualMult : 1.0f) * 0.1f, reach = (dual ? kDualReach : 1.0f) * AlchReach();   // (a tenth of a second's worth)
 		const auto  foes = AlchCone(520.0f * reach, 20.0f);
+		// (Dec 16: the Alchemist's wonder quest hears the streams too - on each one struck, and where the stream meets what you aim at)
+		for (auto* f : foes) Eggs::OnFlask(k, f->GetPosition());
+		if (foes.empty()) Eggs::OnFlask(k, Gun::CrosshairPoint(520.0f * reach));
 		switch (k) {
 		case kNightshade:   // a stream of nightshade poison: 30% of one of the dead a second, and the poison after
 			for (auto* f : foes) { AlchHurt(f, 0.30f * AlchPow(t) * mult); Poison(f, t, dual ? kDualMult : 1.0f); }

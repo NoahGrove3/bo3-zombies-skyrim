@@ -196,9 +196,11 @@ namespace coa::Eggs
 		std::unordered_map<RE::FormID, int> g_flaskHit;      // the last flask's element on each of the wrapped dead
 		bool g_dawnArmed = false;                            // (the crucible) the essences were carried by night
 		constexpr const char* kEl[5] = { "", "fire", "frost", "storm", "sun" };
-		constexpr const char* kFlaskEl[6] = { "fire", "frost", "shock", "acid", "holy water", "void" };   // (Classes' flasks, in order)
+		// (Dec 16, the eggs rethemed - his pick: the Alchemist's quest played with its six spells, no flasks) the brews, in the spells'
+		// own order (AlchSpells.inl AlchKind): what wraps one of the dead, what a brazier shows, what the Matriarch drinks
+		constexpr const char* kFlaskEl[6] = { "nightshade", "fire salts", "frost salts", "void salts", "deathbell", "vampire dust" };
 		constexpr int kElFx[5] = { 0, 0, 1, 2, 4 };          // an element's burst look (Gun::ElemBurst)
-		constexpr int kFlaskFx[6] = { 0, 1, 2, 7, 10, 5 };
+		constexpr int kFlaskFx[6] = { 7, 0, 1, 2, 6, 5 };   // (each brew's burst look: poison, fire, frost, shock, spores, drain)
 		int SpellEl(RE::TESForm* a_f)
 		{
 			auto* mi = a_f ? a_f->As<RE::MagicItem>() : nullptr;
@@ -500,9 +502,22 @@ namespace coa::Eggs
 		float            g_sayT = 0, g_whCd = 0;
 		int              g_sayCard = -1;   // (the altar's Whispers) the card whose line is being said
 		int              g_visited = -1;   // the city whose altar has whispered this visit (walk away and it may again)
+		// (Noah, Dec 16, his pick "Text only": the hints written, no voice) a line the altar would have said is shown in the subtitle
+		// line instead, for as long as it takes to read; it queues nothing (false: no card to mark)
+		std::string g_loreTitle;   // (a whisper card chosen: its words shown as a lore card under this title)
 		bool Say(std::string_view a_key, std::string_view a_text)
 		{
-			if (kVoiceGone) return true;
+			if (kVoiceGone) {
+				if (!g_loreTitle.empty() && !a_text.empty()) {
+					std::string up(g_loreTitle);
+					std::transform(up.begin(), up.end(), up.begin(), ::toupper);
+					Hud::Lore(up, std::string(a_text), std::clamp(0.07f * static_cast<float>(a_text.size()), 6.0f, 14.0f));
+					g_loreTitle.clear();
+					return false;
+				}
+				if (!a_text.empty()) Hud::Lore("THE ALTAR WHISPERS", std::string(a_text), std::clamp(0.07f * static_cast<float>(a_text.size()), 6.0f, 14.0f));   // (the subtitle line can be off in the MCM)
+				return false;
+			}
 			for (const auto& w : gen::kWhispers) {
 				if (w.key == a_key) {
 					g_say.push_back({ w.sound, std::string(a_text), w.secs });
@@ -518,6 +533,10 @@ namespace coa::Eggs
 			if (a_town < 0 || a_town >= 10) return;
 			std::string t(gen::kTowns[a_town]);
 			std::transform(t.begin(), t.end(), t.begin(), ::tolower);
+			if (kVoiceGone) {   // (the two as one written line)
+				Say("echo_city_" + t, std::string(gen::kWhisperNext) + " " + std::string(gen::kWhisperCity[a_town]));
+				return;
+			}
 			Say("echo_next", gen::kWhisperNext);
 			Say("echo_city_" + t, gen::kWhisperCity[a_town]);
 		}
@@ -541,7 +560,7 @@ namespace coa::Eggs
 		}
 		constexpr const char* kSignLine[4] = { "A lone spirit walks the night. Follow it softly... and see where it leads.",
 			                                   "When a star crosses the sky above you... strike it down.",
-			                                   "One of the dead burns brighter than the rest. Break it with glass, and catch what falls.",
+			                                   "One of the dead burns brighter than the rest. Bring it down with your brews, and catch what falls.",
 			                                   "Where the World-Eater first returned, a broken blade waits for a hand." };
 		constexpr int         kRevealAt[3] = { 2, 4, 6 };
 		constexpr const char* kRevealTitle[3] = { "Older Than the Empire", "The Three", "Felldir the Old" };
@@ -1173,7 +1192,7 @@ namespace coa::Eggs
 								continue;
 							}
 							if (aura && !a->IsDead()) Gun::ElemBurst(kFlaskFx[m.el], a->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f }, 0.6f, 0.0f, 0.8f);
-							if (!m.told && pp.GetDistance(a->GetPosition()) < 900.0f) m.told = true, Hud::QuestBanner(fmt::format("One of the dead, wrapped in {}.", kFlaskEl[m.el]), 3.0f);
+							if (!m.told && pp.GetDistance(a->GetPosition()) < 900.0f) m.told = true, Hud::QuestBanner(fmt::format("One of the dead, wrapped in {}. Answer it with its own.", kFlaskEl[m.el]), 3.0f);
 							if (!a->IsDead()) continue;
 							const auto it = g_flaskHit.find(a->GetFormID());
 							const int  by = it != g_flaskHit.end() ? it->second : -1;
@@ -1263,9 +1282,12 @@ namespace coa::Eggs
 						const int best = AimedMark(g_live.marks, pp, 1200.0f, false);
 						if (best >= 0) if (const int ce = CastNear(g_live.marks[best].at, 1200.0f); ce) hit = best, el = ce;
 					} else if (mech == "flaskorder") {   // a flask burst on it
+						// (Dec 16: the brews are the Alchemist's spells now - a held stream keeps landing on the brazier it struck: that
+						// one is passed over until another is struck)
 						for (const auto& f : g_flaskEvents) {
-							for (int i = 0; i < n && hit < 0; ++i) if (f.at.GetDistance(g_live.marks[i].at) < 240.0f) hit = i, el = f.el;
+							for (int i = 0; i < n && hit < 0; ++i) if (i != g_live.last && f.at.GetDistance(g_live.marks[i].at) < 240.0f) hit = i, el = f.el;
 						}
+						if (hit >= 0) g_live.last = hit;
 					} else {
 						for (int i = 0; i < n; ++i) {
 							const float d = pp.GetDistance(g_live.marks[i].at);
@@ -1291,7 +1313,7 @@ namespace coa::Eggs
 					} else {
 						SetRaw(e, st * 1000);
 						Forms::Play(gen::Sound::rite_fail);
-						Hud::QuestBanner(!elOk ? (mech == "prism" ? std::string("Wrong element - start again") : std::string("Wrong flask - watch the braziers again")) :
+						Hud::QuestBanner(!elOk ? (mech == "prism" ? std::string("Wrong element - start again") : std::string("Wrong brew - watch the braziers again")) :
 						                    mech == "sound" ? std::string("Wrong - listen to the stones again") : "Wrong - watch the " + std::string(s.name) + "s again", 3.0f);
 						g_live.showT = 0;
 					}
@@ -1467,7 +1489,7 @@ namespace coa::Eggs
 				for (int i = 0; i < 3; ++i) {
 					if (f < kRevealAt[i] || RevealSaid(i)) continue;
 					SetBit(20 + i, true);
-					if (Say(fmt::format("echo_voice_{}", kRevealAt[i]), kRevealLine[i])) g_say.back().card = 3 + i;
+					if (!kVoiceGone && Say(fmt::format("echo_voice_{}", kRevealAt[i]), kRevealLine[i])) g_say.back().card = 3 + i;
 				}
 			}
 			last = f;
@@ -1658,6 +1680,14 @@ namespace coa::Eggs
 	{
 		const int e = g_live.egg;
 		if (e < 0 || Done(e) || Curse::ZoneTown() != CurTown(e)) return;
+		{   // (Dec 16: a held stream lands ten times a second - the same brew on the same spot within half a second is the same drink)
+			static int                                    lastEl = -1;
+			static RE::NiPoint3                           lastAt{};
+			static std::chrono::steady_clock::time_point lastT{};
+			const auto now = std::chrono::steady_clock::now();
+			if (a_element == lastEl && a_at.GetDistance(lastAt) < 300.0f && now - lastT < std::chrono::milliseconds(500)) return;
+			lastEl = a_element, lastAt = a_at, lastT = now;
+		}
 		g_flaskEvents.push_back({ a_element, a_at });
 		const auto mech = Mech(e, Step(e));
 		if (mech == "wrapped") {
@@ -1720,7 +1750,7 @@ namespace coa::Eggs
 		static constexpr const char* kNum[9] = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" };
 		std::vector<Whisper> out;
 		if ((Gifts() >> 23) & 1) out.push_back({ "The Wonders Sleep", "the first altar awake", 1, 0 });
-		for (int i = 0; i < 3; ++i) if (RevealSaid(i)) out.push_back({ kRevealTitle[i], fmt::format("{} altars awake", kRevealAt[i]), 3 + i, 0 });
+		for (int i = 0; i < 3; ++i) if (!kVoiceGone && RevealSaid(i)) out.push_back({ kRevealTitle[i], fmt::format("{} altars awake", kRevealAt[i]), 3 + i, 0 });
 		const int act = Active();
 		const int sq = SignQuest();
 		for (int e = 0; e < kCount; ++e) {
@@ -1746,7 +1776,7 @@ namespace coa::Eggs
 	bool Named() { return RevealSaid(2) || FreedTowns() >= 6; }
 	std::string GroupName(int a_g)
 	{
-		if (a_g <= 0) return Named() ? "Felldir the Old" : "The Voice in the Stone";
+		if (a_g <= 0) return kVoiceGone ? "The Echo Altar" : Named() ? "Felldir the Old" : "The Voice in the Stone";
 		return std::string(Classes::WonderName(gen::kEggs[a_g - 1].cls));
 	}
 
@@ -1756,6 +1786,11 @@ namespace coa::Eggs
 		// again can be told from one the altar chose to say
 		logger::info("eggs: whisper card {} chosen at the altar - said again", a_id);
 		g_say.clear(), g_sayT = 0, g_sayCard = -1;
+		// (Dec 16, text only) a card chosen opens its words as a lore card under its own title
+		if (kVoiceGone) {
+			for (const auto& w : Whispers(Curse::ZoneTown())) if (w.id == a_id) g_loreTitle = w.title;
+			if (g_loreTitle.empty()) g_loreTitle = "The Echo Altar";
+		}
 		const auto at = g_say.size();
 		if (a_id == 1) {
 			Say("echo_asleep", gen::kWhisperAsleep);
@@ -1781,6 +1816,7 @@ namespace coa::Eggs
 				Hud::Lore("THE ALTAR SPEAKS PLAINLY", std::string(d.steps[Step(e)].text), 9.0f);
 			}
 		}
+		g_loreTitle.clear();
 		for (auto i = at; i < g_say.size(); ++i) g_say[i].card = a_id;
 		if (g_say.empty()) return;
 		StopTalk();

@@ -18,9 +18,9 @@
   },
   {
    "id": "wolfcrown",
-   "label": "Flask Lock Pistol",
-   "color": "FFD24A",
-   "text": "The Mutagen Staff. Its orb is fed by six vials of the elements: hold attack to loose a beam that pierces the dead, pouring each vial in turn for 5 seconds; let go and the emptied vials refill.",
+   "label": "Catalyst Wand",
+   "color": "7CFF6A",
+   "text": "The Alchemist's wonder, a wand of dark wood and brass with a glass ball at its tip. Hold attack: one beam of all six of the Alchemist's brews braided together - the dead it holds burn, slow, sicken, take arcs of lightning, are weakened, and give you their life. Costs a little magicka a second.",
    "cls": "Alchemist"
   },
   {

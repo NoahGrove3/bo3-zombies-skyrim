@@ -1996,7 +1996,7 @@ namespace coa
 						if (g_talkOpen == g) for (int q = 0; q < static_cast<int>(talk.size()) && q < 200; ++q) rows.push_back(kRowTalk + q);
 					}
 				}
-				const auto whispers = std::vector<Eggs::Whisper>{};   // (Dec 15: the voice's whisper cards gone with him)
+				const auto whispers = Eggs::Whispers(t);   // (Dec 16, his pick "Text only": the cards back, each opening its words as text)
 				if (!whispers.empty()) {
 					rows.push_back(kSecWhispers);
 					// (Noah: "Whispers tab -> sub tabs with the wonders names -> whispers for that wonder") the voice, then the four
@@ -2569,7 +2569,7 @@ namespace coa
 					if (auto r = g_menuRef.get()) {
 						const int t = TownOf(r.get());
 						h.shrineShout = Curse::ClaimableShout(t);
-						h.whispers = {};   // (Dec 15: Felldir removed)  // (Noah: the hidden quest's whispers, a card more for each step found)
+						h.whispers = Eggs::Whispers(t);   // (Dec 16: text only - Felldir's voice gone)  // (Noah: the hidden quest's whispers, a card more for each step found)
 						h.whisperSpeaking = Eggs::Speaking();
 						h.whisperGroup = g_whOpen;
 						h.whisperNamed = Eggs::Named();

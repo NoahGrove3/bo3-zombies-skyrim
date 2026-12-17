@@ -94,7 +94,15 @@ void SwordPalm(int a_k)
 	fwd.Unitize();
 	const float reach = t >= 3 ? 300.0f : 200.0f;
 	const RE::NiPoint3 at = p->GetPosition() + fwd * (reach * 0.55f) + RE::NiPoint3{ 0, 0, 80.0f };
-	Gun::ElemBurst(kSwordElem[a_k], at, 0.45f + 0.1f * static_cast<float>(t), 0.0f, 0.5f);
+	// (Dec 16, the Spellsword polish - his pick "Touch spells' looks") the strike rolls out of the palm: a small burst at the hand, then
+	// two more a beat apart along the reach, each a little wider - a wave, not one puff in the air - and its mark on each one struck
+	{
+		const RE::NiPoint3 hand = AlchFrom();
+		const float base = 0.3f + 0.06f * static_cast<float>(t);
+		Gun::ElemBurst(kSwordElem[a_k], hand, base * 0.7f, 0.0f, 0.35f);
+		Gun::ElemBurst(kSwordElem[a_k], at, base * 1.1f, 0.05f, 0.45f);
+		Gun::ElemBurst(kSwordElem[a_k], p->GetPosition() + fwd * reach + RE::NiPoint3{ 0, 0, 70.0f }, base * 1.4f, 0.1f, 0.5f);
+	}
 	static constexpr gen::Sound kSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
 		gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };
 	Gun::Sfx(kSnd[a_k], &at, 0.85f, 0.1f);
@@ -106,6 +114,7 @@ void SwordPalm(int a_k)
 		const float d = to.Length();
 		if (d > reach + 40.0f || (d > 60.0f && (to.x * fwd.x + to.y * fwd.y) / d < 0.35f)) continue;   // (before you: a wide cone)
 		SwordTouch(f, a_k, t, share, true);
+		Gun::ElemBurst(kSwordElem[a_k], Gun::FoeCentre(f), 0.28f + 0.04f * static_cast<float>(t), 0.08f, 0.4f);
 		++n;
 	}
 	if (a_k == kFlameTouch && t >= 3) {   // (Legendary: the ground alight 3 s - the Fire Salts' own burning patch)
@@ -148,7 +157,97 @@ void SwordImbueHit(RE::Actor* a_target, const RE::TESForm* a_src, bool a_power)
 	if (k < 0) return;
 	const int t = SwordTier(k);
 	SwordTouch(a_target, k, t, (a_power ? 0.12f : 0.06f) * AlchPow(t), false);
-	Gun::ElemBurst(kSwordElem[k], Gun::FoeCentre(a_target), 0.2f + 0.05f * static_cast<float>(t), 0.0f, 0.35f);
+	// (Dec 16, "How imbue feels") the element answers each cut where it lands, a heavy's twice the size, and with its own sound
+	Gun::ElemBurst(kSwordElem[k], Gun::FoeCentre(a_target), (0.2f + 0.05f * static_cast<float>(t)) * (a_power ? 1.7f : 1.0f), 0.0f, 0.35f);
+	static constexpr gen::Sound kHitSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
+		gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };
+	const RE::NiPoint3 at = Gun::FoeCentre(a_target);
+	Gun::Sfx(kHitSnd[k], &at, a_power ? 0.6f : 0.4f, 0.15f);
+}
+
+// (Noah, Dec 16, his pick "Element along the edge": any weapon carries the element on its blade, as the Spellbound Rapier does) while a
+// touch is held beside a drawn blade, the touch's own effect model (tools/imbuefx.py: real Skyrim particle systems emitted along a
+// line) hangs on that hand's weapon node - set at the blade's guard and stretched to its length - in first and third person alike. The
+// Rapier carries its own element looks in its model (src/WeaponFx.cpp, Classes::SpellswordElement), so it gets none of these.
+struct ImbueLook
+{
+	std::array<RE::NiPointer<RE::NiAVObject>, 2> obj{};
+	int                                         k = -1, t = -1;
+	std::array<float, 2>                        len{ 0.0f, 0.0f };
+};
+ImbueLook g_imbueLook;
+void TickImbueLook()
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return;
+	int  k = -1;
+	bool bladeLeft = false;
+	const RE::TESObjectWEAP* blade = nullptr;
+	for (bool left : { true, false }) {
+		auto* f = p->GetEquippedObject(left);
+		const int kk = f ? SwordKindOf(f->GetFormID()) : -1;
+		if (kk < 0) continue;
+		auto* o = p->GetEquippedObject(!left);
+		auto* w = o ? o->As<RE::TESObjectWEAP>() : nullptr;
+		if (w && !w->IsBow() && !w->IsCrossbow() && !w->IsStaff()) k = kk, bladeLeft = !left, blade = w;
+		break;
+	}
+	if (blade) {   // (the Rapier: its own looks)
+		std::string m(blade->GetModel() ? blade->GetModel() : "");
+		std::transform(m.begin(), m.end(), m.begin(), ::tolower);
+		if (m.find("rapier") != std::string::npos) k = -1;
+	}
+	const bool show = k >= 0 && p->AsActorState()->IsWeaponDrawn() && !p->IsDead();
+	const int  t = show ? SwordTier(k) : -1;
+	if (!show || k != g_imbueLook.k) {
+		for (auto& o : g_imbueLook.obj) if (o && o->parent) o->parent->DetachChild2(o.get());
+		if (!show) {
+			if (g_imbueLook.k >= 0) logger::info("spellsword: the imbued look put out");
+			g_imbueLook = {};
+			return;
+		}
+		static constexpr const char* kKey[kSwordKinds] = { "flame", "frost", "shock", "sun", "arcane", "gale" };
+		for (auto& o : g_imbueLook.obj) o = Gun::LoadModel(fmt::format("CurseOfAlduin\\fx\\imbue_{}.nif", kKey[k]));
+		g_imbueLook.k = k, g_imbueLook.len = { 0.0f, 0.0f };
+		// the blade takes the element: a small flare where the hand holds it, and the touch's own sound
+		Gun::ElemBurst(kSwordElem[k], AlchFrom(), 0.25f, 0.0f, 0.35f);
+		static constexpr gen::Sound kSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
+			gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };
+		Gun::Sfx(kSnd[k], nullptr, 0.35f, 0.1f);
+		logger::info("spellsword: {} laid along the {} ({} hand)", kSwordName[k], blade->GetName(), bladeLeft ? "left" : "right");
+	}
+	g_imbueLook.t = t;
+	for (int v = 0; v < 2; ++v) {
+		auto& o = g_imbueLook.obj[v];
+		auto* root = p->Get3D(v == 1);
+		auto* wn = root ? root->GetObjectByName(bladeLeft ? "SHIELD" : "WEAPON") : nullptr;
+		auto* node = wn ? wn->AsNode() : nullptr;
+		if (!o || !node) {
+			if (o && o->parent) o->parent->DetachChild2(o.get());
+			continue;
+		}
+		// the blade's length read off the model: the far end of its parts along +Y (our own look left out)
+		float tip = 0.0f;
+		const auto& W = node->world;
+		for (auto& ch : node->GetChildren()) {
+			if (!ch || ch.get() == o.get() || ch->worldBound.radius < 3.0f || ch->worldBound.radius > 250.0f) continue;
+			const RE::NiPoint3 local = (W.rotate.Transpose() * (ch->worldBound.center - W.translate)) / std::max(0.01f, W.scale);
+			tip = std::max(tip, local.y + ch->worldBound.radius / std::max(0.01f, W.scale) * 0.85f);
+		}
+		if (tip > 15.0f && std::abs(tip - g_imbueLook.len[v]) > 2.0f) g_imbueLook.len[v] = tip;
+		const float L = g_imbueLook.len[v] > 15.0f ? g_imbueLook.len[v] : 80.0f;
+		if (o->parent != node) {
+			if (o->parent) o->parent->DetachChild2(o.get());
+			node->AttachChild(o.get(), true);
+		}
+		const float guard = 0.22f * L;
+		o->local.rotate = RE::NiMatrix3{};
+		o->local.translate = RE::NiPoint3{ 0.0f, guard, 0.0f };
+		o->local.scale = std::clamp((L - guard) / 100.0f, 0.35f, 2.0f) * (0.85f + 0.08f * static_cast<float>(std::max(0, t)));   // (a little fuller each tier)
+		RE::NiUpdateData u;
+		u.time = 0.0f;
+		o->Update(u);
+	}
 }
 
 // (once) the six touches cast with Skyrim's own sounds: Flames', Frostbite's, Sparks', Sun Fire's, Firebolt's, Frostbite's
@@ -168,4 +267,8 @@ void SwordPatch()
 		me->data.castingSoundLevel = sm->data.castingSoundLevel;
 	}
 }
-void TickSwordSpells(float) { SwordPatch(); }
+void TickSwordSpells(float)
+{
+	SwordPatch();
+	TickImbueLook();
+}

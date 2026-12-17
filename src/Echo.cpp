@@ -412,7 +412,7 @@ namespace coa
 		// each model's middle along its long axis (+Y) and the size it floats at: the horn, the Staff of Magnus (Skyrim's: 175 long),
 		// the Philosopher's Flask (the hand's - no spin of its own), the Dragon Slayer, Alduin's Bane
 		constexpr float kFloatMid[5] = { 2.3f, 11.2f, -6.3f, 33.0f, 50.0f };   // (2026-11-21: Destruction's the Spectral Javelin, -50.6..73)
-		constexpr float kFloatScale[5] = { 1.6f, 0.75f, 2.6f, 1.1f, 0.95f };
+		constexpr float kFloatScale[5] = { 1.6f, 0.75f, 2.2f, 1.1f, 0.95f };
 		struct HallRefs { std::array<RE::ObjectRefHandle, 5> item, glow; RE::ObjectRefHandle pillar; };
 		HallRefs g_hall;
 		float    g_hallT = 0, g_hallSlow = 0;
@@ -749,7 +749,8 @@ namespace coa
 				if (i < 4 && g_native[i].r > 0) {
 					mc = g_native[i].c;
 					// the Staff of Magnus and the Flask Lock Pistol as long as the Soulcaller's Staff floats (its own size kept)
-					if ((i == 1 || i == 2) && g_native[0].r > 0) sc = g_native[0].r * kFloatScale[0] / g_native[i].r;
+					if (i == 1 && g_native[0].r > 0)   // (Dec 16: the Catalyst Wand a hand wand - shown at its own size, 2.2x, not a staff's length)
+					 sc = g_native[0].r * kFloatScale[0] / g_native[i].r;
 				}
 				const RE::NiPoint3 mid = FloatSpots()[i].at + RE::NiPoint3{ 0, 0, bob };
 				o->local.rotate = R;

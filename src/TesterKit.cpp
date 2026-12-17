@@ -169,15 +169,19 @@ namespace coa::Tester
 			std::vector<Row> v;
 			auto* dh = RE::TESDataHandler::GetSingleton();
 			if (a_sub == 0) {
-				static const std::vector<std::string> kTiers{ "BASE", "I", "II", "III", "ASCEND 1", "ASCEND 10" };
+				// (Dec 16, the kit made current - his "update the whole test kit to the mod's current state": no Ascends, each class its
+				// weapon, its six and its armour, by today's names)
+				static const std::vector<std::string> kTiers{ "BASE", "I", "II", "LEGENDARY" };
+				static constexpr const char* kPath[4] = { "Necromancer: scythe, the six undead", "Battle-mage: Carian Wand, the six spells",
+					                                      "Alchemist: sickle, the six brews", "Spellsword: Rapier, the six touches" };
 				for (int c = 0; c < 4; ++c) {
 					Row r;
-					r.name = std::string(coffer::kClassName[c]) + ": weapon, flasks and armour";
+					r.name = std::string(kPath[c]) + " and armour";
 					r.sub = "Becomes your class, its whole kit at that tier";
 					r.state = Classes::Get() == c ? "YOURS" : "";
 					r.acts = kTiers;
 					r.run = [c](int t) {
-						const int tier = t <= 4 ? t : 13;
+						const int tier = std::clamp(t, 0, 3);
 						if (Classes::Get() != c) Classes::Choose(c);
 						Kit::DevGiveClass(c, tier);
 						Said(fmt::format("{} at {}", coffer::kClassName[c], kTiers[t]));
@@ -185,7 +189,7 @@ namespace coa::Tester
 					v.push_back(std::move(r));
 				}
 				Row w;
-				w.name = "The four wonders, the Dragon Slayer and Alduin's Bane", w.acts = { "GIVE" };
+				w.name = "The four wonders, the Dragon Slayer and Alduin's Bane", w.sub = "Bonelord's Greatblade, Spectral Javelin, Catalyst Wand, Dragon Slayer, Alduin's Bane", w.acts = { "GIVE" };
 				w.run = [](int) {
 					auto* dh = RE::TESDataHandler::GetSingleton();
 					for (int c = 0; c < 4; ++c) Classes::DevGiveWonder(c);
@@ -252,13 +256,14 @@ namespace coa::Tester
 			auto* dh = RE::TESDataHandler::GetSingleton();
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!dh || !p) return v;
-			if (a_sub <= 2) {
-				static constexpr int kCls[3] = { coffer::kDestruction, coffer::kSpellsword, coffer::kSummoner };
+			if (a_sub <= 3) {
+				static constexpr int kCls[4] = { coffer::kSummoner, coffer::kDestruction, coffer::kAlchemist, coffer::kSpellsword };
+				static constexpr const char* kPathName[4] = { "Necromancer", "Battle-mage", "Alchemist", "Spellsword" };
 				const int cls = kCls[a_sub];
 				std::vector<RE::SpellItem*> mine;
-				for (const auto& s : coffer::kSpells) if (s.cls == cls) if (auto* sp = dh->LookupForm<RE::SpellItem>(s.id, s.plugin)) mine.push_back(sp);
+				for (const auto& s : coffer::kSpells) if (s.cls == cls && Kit::LadderLive(cls, s.ladderLabel)) if (auto* sp = dh->LookupForm<RE::SpellItem>(s.id, s.plugin)) mine.push_back(sp);   // (Dec 16: the retired ladders left out)
 				Row all;
-				all.name = fmt::format("Every {} spell ({})", coffer::kClassName[cls], mine.size()), all.acts = { "LEARN ALL", "FORGET ALL" };
+				all.name = fmt::format("Every {} spell ({})", kPathName[a_sub], mine.size()), all.acts = { "LEARN ALL", "FORGET ALL" };
 				all.run = [mine](int a) {
 					auto* p = RE::PlayerCharacter::GetSingleton();
 					for (auto* sp : mine) { if (a == 0) p->AddSpell(sp); else p->RemoveSpell(sp); }
@@ -267,12 +272,12 @@ namespace coa::Tester
 				v.push_back(std::move(all));
 				int ladder = -1;
 				for (const auto& s : coffer::kSpells) {
-					if (s.cls != cls) continue;
+					if (s.cls != cls || !Kit::LadderLive(cls, s.ladderLabel)) continue;
 					if (s.ladder != ladder) ladder = s.ladder, v.push_back(Head(std::string(s.ladderLabel)));
 					Row r;
 					r.name = s.name;
 					auto* sp = dh->LookupForm<RE::SpellItem>(s.id, s.plugin);
-					r.sub = fmt::format("Rung {} of {}{}  -  {}", s.rung, s.rungs, s.rung == s.rungs ? ", Legendary" : "", s.plugin);
+					r.sub = s.rungs > 1 ? fmt::format("Rung {} of {}{}", s.rung, s.rungs, s.rung == s.rungs ? ", Legendary" : "") : std::string("Base to Legendary as it is upgraded at the altar");
 					if (!sp) { r.sub += "  (not installed)"; v.push_back(std::move(r)); continue; }
 					r.state = p->HasSpell(sp) ? "KNOWN" : "";
 					r.acts = { "LEARN", "FORGET" };
@@ -590,8 +595,8 @@ namespace coa::Tester
 	std::vector<std::string> Subs(int a_shown)
 	{
 		switch (Page(a_shown)) {
-		case 0: return { "CLASS KITS", "WEAPONS", "ARMOUR", "POTIONS & FLASKS", "BOOKS & MORE" };
-		case 1: return { "DESTRUCTION", "SPELLSWORD", "SUMMONER", "OURS & SHOUTS" };
+		case 0: return { "CLASS KITS", "WEAPONS", "ARMOUR", "POTIONS", "BOOKS & MORE" };
+		case 1: return { "NECROMANCER", "BATTLE-MAGE", "ALCHEMIST", "SPELLSWORD", "OURS & SHOUTS" };
 		case 3: return { "COMMON", "HEAVIES", "CASTERS & ARCHERS", "OTHERS" };
 		case 4: return { "DRAGON PRIESTS", "NIGHT BOSSES", "MINI-BOSSES" };
 		default: return {};

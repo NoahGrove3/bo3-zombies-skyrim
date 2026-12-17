@@ -886,6 +886,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Catalyst beam started element sounds on all it held for minutes, Skyrim's audio wedged (the ringing) and the menu's click waited on it -
   every sound of ours now keeps a budget; a weapon particle system's bound gone wild is taken off (suspected cause of his body going
   invisible in third person with any mod weapon, and of the inventory models vanishing after 2 s).
+- **While he tests, the rest (Dec 16, 19:07-19:30, his picks):** "what else do we have left to polish in my mod that you can do in the
+  meantime?" - **all four**: the Easter eggs and the High Hrothgar room, the Spellsword polish, the old leftover bugs, the test kit /
+  icons / workshop. The eggs **Retheme the four** (each quest's five steps and mechanics kept, rewritten for its class now - Necromancer,
+  Battle-mage, Alchemist (its spells and acid, no flasks), Spellsword - each ending in today's wonder); the hints **Text only** (the
+  altar's Whispers tab, no voice - Felldir gone); the imbued weapon **Element along the edge** (any weapon carries its element on the
+  blade, as the Rapier does); the Spellsword round covers **Touch spells' looks, Rapier moves, How imbue feels** (he hasn't tried it
+  yet: polished by the rules for his test).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

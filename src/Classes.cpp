@@ -759,7 +759,7 @@ namespace coa::Classes
 			if (woke) {
 				Forms::Play(gen::Sound::quest_start);
 				Hud::Lore("THE FOUR SECRETS",
-					"Six cities are free, and the four wonders stir somewhere beneath the Echo Altars - the Soulcaller's Staff, the Spectral Javelin, the Catalyst Wand and the Dragon Slayer. Any of you may win any of them. Nobody will tell you how. Stand at a freed altar and listen to its whispers.", 12.0f);
+					"Six cities are free, and the four wonders stir somewhere beneath the Echo Altars - the Bonelord's Greatblade, the Spectral Javelin, the Catalyst Wand and the Dragon Slayer. Any of you may win any of them. Nobody will tell you how. Stand at a freed altar and read its whispers.", 12.0f);
 			}
 		}
 		// (Noah's plan, the Spellsword's resonance) its touch spells climb on melee kills only - a power attack counts twice

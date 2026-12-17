@@ -153,6 +153,9 @@ void GreatbladeSwing(bool a_power)
 // ---- the Spellsword's element: the spell in its other hand (0 fire 1 frost 2 shock 3 sun 4 arcane/blood), its burst and its pillar
 int SsEl()
 {
+	// (Dec 16, the Spellsword polish - "Rapier moves": the six touches) a touch in the other hand gives the moves its element; Gale Touch
+	// wears the arcane look (the pale one)
+	if (const int k = SwordImbued(); k >= 0) { static constexpr int kEl[kSwordKinds] = { 0, 1, 2, 3, 4, 4 }; return kEl[k]; }
 	switch (SpellswordElement()) {
 	case coffer::kFrost: return 1;
 	case coffer::kShock: return 2;
@@ -171,6 +174,12 @@ RE::SpellItem* SsSpell()
 void SsTouch(RE::Actor* a_a, int a_el, float a_pw, bool a_arc)
 {
 	if (!a_a || a_a->IsDead()) return;
+	// (Dec 16) with one of the six touches in the other hand, the moves lay the touch itself (its own debuff, its arcs, its knock-back;
+	// the move's own blow does the hurt) - the old casts of the spell at the struck were made for the Coffer's spells
+	if (const int k = SwordImbued(); k >= 0) {
+		SwordTouch(a_a, k, SwordTier(k), 0.02f * a_pw, a_arc);
+		return;
+	}
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	const float whole = MoveWhole();
 	switch (a_el) {
