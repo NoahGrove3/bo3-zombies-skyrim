@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "e252c80",
+  "sha": "b587e02",
   "date": "2026-12-16",
-  "label": "Everything from your Dec 16 tests, the Easter eggs rethemed, the hall's finalized wonders, the Spellsword's imbued blade",
-  "extra": "The DLL and plugin from e252c80, with every model, texture and sound changed since Dec 15. The game is closed."
+  "label": "The four wonder Easter eggs remade to fit their weapons; Gale Touch's wind as previewed",
+  "extra": "The DLL and plugin from b587e02, with the gust and hand models. The game is closed."
  },
  "systems": [
   {
@@ -4405,6 +4405,46 @@
  "decided": [
   {
    "when": "2026-12-16",
+   "sys": "wonders",
+   "q": "Gale Touch's wind (from the preview)",
+   "pick": "Build it as previewed",
+   "where": "chat",
+   "done": "Built and installed in b587e02"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "wonders",
+   "q": "Where the eggs are played",
+   "pick": "Any freed altar once 6 are free; a text hint to start and after each step",
+   "where": "chat",
+   "done": "Built and installed in b587e02"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "wonders",
+   "q": "The Javelin's and the Catalyst Wand's Easter eggs",
+   "pick": "BO3 build steps: Rebuild the Spear, Craft the Wand",
+   "where": "chat",
+   "done": "Built and installed in b587e02"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "wonders",
+   "q": "The Dragon Slayer's Easter egg",
+   "pick": "The Forging",
+   "where": "chat",
+   "done": "Built and installed in b587e02"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "wonders",
+   "q": "The Greatblade's Easter egg",
+   "pick": "The Ossuary",
+   "where": "chat",
+   "done": "Built and installed in b587e02"
+  },
+  {
+   "when": "2026-12-16",
    "sys": "eggs",
    "q": "How to redo the four Easter eggs",
    "pick": "Retheme the four (five steps each, today's classes and wonders)",
@@ -7376,6 +7416,13 @@
    "tab": "now",
    "sub": "",
    "where": "Now > To test",
+   "what": "The four new Easter eggs and Gale Touch",
+   "about": "Free six altars (or use the kit), read the hint card, play a step at any freed altar. Cast Gale Touch: the gust and the hand's swirl."
+  },
+  {
+   "tab": "now",
+   "sub": "",
+   "where": "Now > To test",
    "what": "Your Dec 16 notes, all built",
    "about": "Echo Altar 4K runes, javelin throw and return, Catalyst Wand beam and handle, greatblade edge, Bane attacks, summons, tier looks and dots, no audio freeze."
   },
@@ -7402,6 +7449,11 @@
   }
  ],
  "builds": [
+  {
+   "sha": "b587e02",
+   "when": "2026-12-16 20:40",
+   "what": "The wonders' Easter eggs remade: The Ossuary (Bonelord's Greatblade), Rebuild the Spear (Spectral Javelin), Craft the Wand (Catalyst Wand), The Forging (Dragon Slayer) - each played at any freed altar once six are free, with a written hint to start and one after each step. Gale Touch: the palm strike's gust of streaks and kicked-up dust, air swirling round the casting hand."
+  },
   {
    "sha": "e3dc7e7",
    "when": "2026-12-13 22:30",
@@ -23120,7 +23172,7 @@
    "name": "Bonelord's Greatblade",
    "el": "spirit",
    "look": "o2",
-   "who": "Necromancer's wonder (The Ghost Pride)",
+   "who": "Necromancer's wonder (The Ossuary)",
    "text": "A huge two-handed blade of fused bone, from your picture, swung as a greatsword, its edge ground sharp. Heavy: Shadow Cleave, a flat wave of violet shadow through a 10 m line (half a zombie's health to each). Every 20 kills a Bonelord (the Bone Colossus) rises beside you; one from the greatblade and one from the spell at once.",
    "slots": [
     [
@@ -23497,7 +23549,7 @@
     "shock"
    ],
    "look": "o5",
-   "who": "Battle-mage's wonder (The Eye of Magnus)",
+   "who": "Battle-mage's wonder (Rebuild the Spear)",
    "text": "Light jabs; hold to charge, let go to throw. It stops at anything it hits, bursts in frost-blue (chaining to the dead nearby) and flies home like Thor's hammer, cutting every one of the dead it passes.",
    "slots": [
     [
@@ -23858,7 +23910,7 @@
    "name": "Catalyst Wand",
    "el": "poison",
    "look": "o1",
-   "who": "Alchemist's wonder (The Elixir of Aetherius)",
+   "who": "Alchemist's wonder (Craft the Wand)",
    "text": "Hold attack: one beam of all six of the Alchemist's brews braided together - the dead it holds burn, slow, sicken, take arcs, are weakened and are drained; bursts of its brews where it lands. Your drawn beam trails your aim a little. 12 magicka a second.",
    "slots": [
     [
@@ -24294,7 +24346,7 @@
    "name": "Dragon Slayer",
    "el": "holy",
    "look": "o3",
-   "who": "Spellsword's wonder (The Slayer's Oath)",
+   "who": "Spellsword's wonder (The Forging)",
    "text": "A two-handed katana from your picture: dark steel, glowing gold runes, golden fire flowing along the edge. Every hit carries the touch in your other hand.",
    "slots": [
     [

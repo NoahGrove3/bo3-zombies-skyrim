@@ -56,7 +56,7 @@ His picks: all four - Easter eggs + Hrothgar, Spellsword polish, old leftover bu
 - Leftover bugs audited: every Dec 14 K item is built; K2 (javelin 50 m), K8 (Tablet reveal height), K13/K14 (controller) wait on his test.
 - Workshop updated (Dec 13-16 builds, picks, wonders, what to test) and published.
 
-## The Easter eggs remade, the wind (Dec 16, 20:01-20:45)
+## The Easter eggs remade, the wind (Dec 16, 20:01-20:45, build b587e02 - INSTALLED, game closed)
 His picks: the Greatblade **The Ossuary**, the Dragon Slayer **The Forging**, the Javelin and the Catalyst Wand **BO3 build steps**
 (Rebuild the Spear, Craft the Wand - approved as written); "playable at any freed altar once 6 are free, 1 text hint to start, a hint once a
 step is completed"; Gale Touch **Build it as previewed**.
