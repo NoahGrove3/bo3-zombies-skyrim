@@ -1004,7 +1004,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   body, crackling beam, sphere-shaded moon with drifting cloud) - "they all still need more work the sides of the 3D models look even
   worse than before and the beam for enemy spawns has a hard cut on the bottom of the visual when it goes back up into the sky"; the
   totem's skull **Skyrim's dragon skull** (meshes\clutter\deadanimals\dragonbonesskull01.nif or the mounted one, violet eyes, runes and
-  flame added on it).
+  flame added on it). Then (his picks): the runestone, marked stone and rot-seal **Keep my shapes, Skyrim rock on sides** (Skyrim's own
+  high-res cliff/rock texture on the sides in place of the made-up rock); the beam's foot **Soft fade at the foot** (fades out softly as
+  it lifts, embers falling from it); still to work: **Raven body/wings, Wraith mist, Beam lightning/ground** (the moon and clouds kept).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
