@@ -1047,6 +1047,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (Dec 17, ~18:15): build 15dc7af's plugin and all of batch A's models and textures (D:\un_tmp\instA). Next: batch B (the 11 egg pieces).
   Batch B's effects (18:25, his pick): **Copy from pictures** - each egg piece built clean, and the effects drawn in its picture made
   as real particle effects in the altar's style (his pictures already in references/eleven2/egg_*.png).
+  The three pictures with Skyrim's dragon emblem (spell ring centre, quench stone plate, brazier front): **Our winged dragon** (the
+  altar heart stone's own dragon carved there instead). Review: **One reel, all 11**.
 - **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
   describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
   a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.
