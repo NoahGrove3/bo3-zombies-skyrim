@@ -15,7 +15,7 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SFX = ROOT / 'build' / 'altarsfx'
 # his takes, picked by their shape: the freeing's that swells three seconds then bursts; the loops with the clearest pulse
-PICK = {'discover': 'discover_b', 'cursed': 'cursed_a', 'freed': 'freed_a', 'freeing': 'freeing_b'}
+PICK = {'discover': 'discover_b', 'cursed': 'cursed_a', 'freed': 'freed_a', 'freeing': 'freeing_b', 'rise': 'rise_a'}
 RATE = 100   # envelope samples a second
 
 
