@@ -124,8 +124,12 @@ def solid_frames(name, ground, col, secs, out_frames, label):
     V, T, F, _ = TP.model_frame(name, ground)
     texs = {name: load_tex(name), f'{name}_side': load_tex(f'{name}_side')}
     meshes = [(V, T, F, 0)]
-    runes = []
-    if name == 'totem':   # (round 3: Skyrim's own dragon skull on the stand - his game's copy, for the preview only)
+    runes = []; eyef = []
+    if name == 'totem':
+        eyef = TP.eye_flames()
+        fa = np.asarray(Image.open('/mnt/user-data/uploads/un_tmp/vrtex/textures/effects/fxfireanim04loop.dds').convert('RGBA'), np.float32) / 255
+        fire = fa[..., :3] * fa[..., 3:4] * np.array(TP.VIOLET, np.float32) * 1.6
+        fh, fw = fire.shape[0] // 4, fire.shape[1] // 8   # (round 3: Skyrim's own dragon skull on the stand - his game's copy, for the preview only)
         SV, ST, SF = TP.skull_native()
         SV = TP.to_totem(SV @ TP.skull_pitch().T)
         sk = TP.SKULL_SRC / 'textures' / 'actors' / 'dragon'
@@ -151,6 +155,7 @@ def solid_frames(name, ground, col, secs, out_frames, label):
         a = math.radians(-35 + 70 * t / secs) if FIXA is None else math.radians(FIXA)
         dist = size * 2.7
         eye = (mid[0] + math.sin(a) * dist, mid[1] - math.cos(a) * dist, mid[2] + size * 0.18)
+        eye_ = eye
         cam = AP.Cam(eye, tuple(mid), 40, RW, RH)
         G = AP.gbuffer(cam, meshes, texs)
         Z, alb, nrm, spec, glow, mat = G
@@ -163,8 +168,26 @@ def solid_frames(name, ground, col, secs, out_frames, label):
         img = img + em + cv2.GaussianBlur(em, (0, 0), 5) * 0.3 + cv2.GaussianBlur(em, (0, 0), 16) * 0.12
         img = np.where(np.isinf(Z)[..., None], bg, img)
         if runes:
+            gr = np.asarray(Image.open(TP.OUT / 'totem_runegroove.png').convert('RGBA'), np.float32) / 255
+            pre = np.dstack([gr[..., :3] * gr[..., 3:4], np.repeat(gr[..., 3:4], 3, -1)])   # (premultiplied colour, then its alpha)
+            gc = np.zeros_like(img); ga = np.zeros_like(img)
+            for RV, RU, RT, rt in runes:
+                add_mesh(gc, cam, RV, RU, RT, pre[..., :3], 1.0, Zbuf=Z)
+                add_mesh(ga, cam, RV, RU, RT, pre[..., 3:], 1.0, Zbuf=Z)
+            img = img * (1 - np.clip(ga, 0, 1)) + gc
             acc = np.zeros_like(img)
             for RV, RU, RT, rt in runes: add_mesh(acc, cam, RV, RU, RT, rt, 1.3 * breathe, Zbuf=Z)
+            # (the eye flames: Skyrim's fire flipbook, upright cards facing the camera)
+            for (ex, ey, ez, w, hgt, fps, ph) in eyef:
+                fi = int((t + ph) * fps) % 32; cx_, cy_ = fi % 8, fi // 8
+                cell = fire[cy_ * fh:(cy_ + 1) * fh, cx_ * fw:(cx_ + 1) * fw]
+                right = np.cross(np.array([0, 0, 1.0]), np.array(cam.target if hasattr(cam, 'target') else mid) - np.array(eye_))
+                right = right / (np.linalg.norm(right) + 1e-9)
+                c0 = np.array([ex, ey, ez])
+                cs = [c0 - right * w / 2 + [0, 0, hgt * 0.8], c0 + right * w / 2 + [0, 0, hgt * 0.8], c0 + right * w / 2 - [0, 0, hgt * 0.2], c0 - right * w / 2 - [0, 0, hgt * 0.2]]
+                fl = np.zeros_like(img); card(fl, cam, cs, cell, 1.6 * breathe)
+                vis = np.ones_like(Z)
+                acc += fl
             img = img + acc + cv2.GaussianBlur(acc, (0, 0), 4) * 0.4
         img = img + splat(cam, Z, sim.frame())
         out_frames(tone(img), t, label)
@@ -269,7 +292,9 @@ def raven_frames(secs, out_frames, label):
         for k, (P, UV, T, par) in parts.items():
             lr, lt = xf(par)
             Wp = (R @ (P @ lr.T + lt).T).T + pos
-            add_mesh(acc, cam, Wp, UV, T, tex, 1.3)
+            one = np.zeros_like(acc)
+            add_mesh(one, cam, Wp, UV, T, tex, 1.3)
+            acc = np.maximum(acc, one)   # (edges shared by two parts drawn once, as the game's rasteriser does)
         img = bg + acc * 1.05 + cv2.GaussianBlur(acc, (0, 0), 10) * 0.35 + splat(cam, None, sim.frame(), 0.8)
         out_frames(tone(img), t, label)
 
@@ -348,8 +373,9 @@ def foot_fade(h, top=1.0):
 
 
 def beam_frames(secs, out_frames, label):
-    core = light('beam_core'); gnd = light('beam_ground'); crk = light('beam_crackle')
-    smk = np.asarray(Image.open(TP.OUT / 'beam_smoke.png').convert('RGBA'), np.float32) / 255
+    sfx = '_green' if TP.BEAM_GREEN else ''
+    core = light('beam_core' + sfx); gnd = light('beam_ground' + sfx); crk = light('beam_crackle' + sfx)
+    smk = np.asarray(Image.open(TP.OUT / f'beam_smoke{sfx}.png').convert('RGBA'), np.float32) / 255
     sim = Sim(TP.beam_systems()); gsim = Sim(TP.beam_ground_systems())
     cam = AP.Cam((0, -1150, 200), (0, 0, 400), 52, RW, RH)
     bg = night_bg()

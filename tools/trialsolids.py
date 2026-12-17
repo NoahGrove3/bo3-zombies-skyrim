@@ -41,7 +41,7 @@ def write_obj(path, name, V, UV, groups):
             for a, b, c in F: f.write(f'f {a + 1}/{a + 1} {b + 1}/{b + 1} {c + 1}/{c + 1}\n')
 
 
-def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0.10, cells=70, taper=0.25, drum_from=None, drum_depth=0.85, side_tile=None, drum_only=False):
+def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0.10, cells=70, taper=0.25, drum_from=None, drum_depth=0.85, side_tile=None, drum_only=False, rimk=1.0):
     """the rounded body. bulge: how far the rolled wall swells past the outline (of the rim's half-thickness); carve: the picture's
     grooves sunk this deep (of the middle's half-thickness); lump: the rock's broad lumps raised; wallnoise: the wall's own lumps"""
     texw, texh, W, T, H, upt = info['texw'], info['texh'], info['W'], info['T'], info['height'], info['upt']
@@ -93,6 +93,7 @@ def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0
     loc = dt[np.clip(probe[:, 1].astype(int), 0, texh - 1), np.clip(probe[:, 0].astype(int), 0, texw - 1)]
     rk = np.clip(loc / (rimw * 0.5), taper, 1.0)
     rk = np.convolve(np.r_[rk[-3:], rk, rk[:3]], np.ones(7) / 7, 'same')[3:-3]
+    rk = rk * rimk   # (round 3: "make the in between the 2 faces thinner" - the wall between the faces slimmer than the rim's own roll)
     V, UV = [], []
     nv = len(allp)
     for side in (0, 1):

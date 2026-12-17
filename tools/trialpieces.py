@@ -39,15 +39,17 @@ GT = 'CurseOfAlduin\\trial\\'
 VIOLET = (0.62, 0.22, 1.00)
 BLUE = (0.25, 0.62, 1.00)
 RED = (1.00, 0.12, 0.06)
+BEAM_GREEN = os.environ.get('BEAM', '') == 'green'   # (Dec 17, his ask: the beam in the cursed altar's dark green, to see it)
+CURSE_GREEN = (0.16, 0.80, 0.26)                      # (tools/altarfx.py GREEN: the cursed altar's own green)
 rng = np.random.default_rng(1217)
 
 # name, picture, height, thickness, texture height, grid cells, hue of its light, its light's colour, glow cut, stands on its foot
 SOLID = [
-    ('rotseal', 'rot_seal.png', 150.0, 0.30, 2048, 50, 'violet', VIOLET, 0.14, True),
+    ('rotseal', 'rot_seal.png', 150.0, 0.22, 2048, 50, 'violet', VIOLET, 0.14, True),
     ('totem', 'trial_totem.png', 75.0, 0.55, 2048, 50, 'violet', VIOLET, 0.17, True),
-    ('runestone', 'trial_runestone.png', 170.0, 0.34, 2048, 50, 'blue', BLUE, 0.09, True),
-    ('markedstone', 'trial_markedstone.png', 40.0, 0.38, 2048, 40, 'blue', BLUE, 0.09, False),
-    ('echoshard', 'trial_echoshard.png', 30.0, 0.45, 1024, 30, 'blue', BLUE, 0.05, False),
+    ('runestone', 'trial_runestone.png', 170.0, 0.26, 2048, 50, 'blue', BLUE, 0.09, True),
+    ('markedstone', 'trial_markedstone.png', 40.0, 0.28, 2048, 40, 'blue', BLUE, 0.09, False),
+    ('echoshard', 'trial_echoshard.png', 30.0, 0.24, 1024, 30, 'blue', BLUE, 0.05, False),
 ]
 
 
@@ -174,10 +176,8 @@ def solid_systems(name):
             y = rng.uniform(-40, 20)
             h = raycast(V, tri, np.array([rng.uniform(-12, 12), y, 80], np.float32), np.array([0, 0, -1], np.float32))
             if h is not None: crown.append(tuple(float(x) for x in to_totem(h[0][None])[0]))
-        return [sysdef('totem_eyefire', eye, 170, (0.6, 0.2), (2.2, 0.6), (6, 3), 8, VIOLET, 0.75, axis=(0, 0, 1), decl=(0.3, 0.25),
-                       hot=1.8, fade=(0.08, 0.6), scale=(1.2, 0.3)),
-                sysdef('totem_spark', eye, 45, (0.9, 0.3), (0.32, 0.08), (10, 6), 5, VIOLET, 1.0, hot=2.2, fade=(0.05, 0.5)),
-                sysdef('totem_smoke', crown + eye[:10], 16, (2.2, 0.6), (3.2, 1.0), (8, 4), 6, VIOLET, 0.06, axis=(0, 0, 1), decl=(0.2, 0.2),
+        # (round 3: "purple flames in the eyes not the sparks") violet flame tongues licking up out of each socket
+        return [sysdef('totem_smoke', crown + eye[:10], 16, (2.2, 0.6), (3.2, 1.0), (8, 4), 6, VIOLET, 0.06, axis=(0, 0, 1), decl=(0.2, 0.2),
                        fade=(0.2, 0.7), scale=(0.6, 2.2), hot=1.1)]
     if name == 'runestone':
         V0, _, _, _ = model_frame('runestone', True)
@@ -203,7 +203,7 @@ def solid_systems(name):
 SKULL_NIF = 'Clutter\\DeadAnimals\\DragonBonesSkull01.nif'
 SKULL_SRC = pathlib.Path(os.environ.get('COA_SKULL', '/mnt/user-data/uploads/un_tmp/trialx'))
 SKULL_XF = (0.02, -311.01, -258.68)          # (its shape's own offset in the game's file: the skull about its middle)
-SKULL = dict(scale=0.42, pitch=12.0, yaw=-30.0, back=9.0)   # back: its middle set back from the stand's middle, along its heading   # yaw: its snout's heading from +x; at: its middle (z set on the stand)
+SKULL = dict(scale=0.42, pitch=18.0, yaw=-30.0, back=4.0, sink=14.0)   # back: its middle set back from the stand's middle, along its heading   # yaw: its snout's heading from +x; at: its middle (z set on the stand)
 SKULL_EYE = (18.6, 4.3)                      # (the socket in the game's skull frame: along, up)
 
 
@@ -230,9 +230,15 @@ def skull_origin():
     """where the skull's middle stands in the totem's frame: on the stand's top, its jaw just into it"""
     V, _, _, _ = model_frame('totem', True)
     Vn, _, _ = skull_native()
-    lowz = float((Vn @ skull_pitch().T)[:, 2].min()) * SKULL['scale']
+    # (round 3: "the dragon skull needs to sit better on the pedestal") as in his picture: the skull's head over the stand's middle,
+    # resting on its top - whatever of it is over the stand's top stands on it, its jaw and snout reaching out over the front edge
+    P = (Vn @ skull_pitch().T) * SKULL['scale'] @ skull_yawm().T
     h = skull_yawm() @ np.array([0, 1, 0], np.float32)
-    return np.array([-h[0] * SKULL['back'], -h[1] * SKULL['back'], float(V[:, 2].max()) - lowz - 3.0], np.float32)
+    off = -h[:2] * SKULL['back']
+    top = float(V[:, 2].max())
+    R = float(np.hypot(V[:, 0], V[:, 1]).max()) * 0.85
+    inside = np.hypot(P[:, 0] + off[0], P[:, 1] + off[1]) < R
+    return np.array([off[0], off[1], top - float(P[inside, 2].min()) - SKULL['sink']], np.float32)   # (its open jaw sunk into the stand)
 
 
 def to_totem(P):
@@ -287,7 +293,7 @@ RUNE_TEXT = [['f', 'r', 'r'], ['h', 'f', 'r', 'th'], ['k', 'm', 'z', 't']]
 def rune_atlas():
     """the runes as crisp light: each row a strip of the atlas (1024 x 256), carved strokes with a hot core and a soft violet edge"""
     S = 4; W, H = 1024, 256
-    out = np.zeros((H * 4, W, 3), np.float32)
+    out = np.zeros((H * 4, W, 3), np.float32); groove = np.zeros((H * 4, W, 4), np.float32)
     for r, word in enumerate(RUNE_TEXT):
         big = np.zeros((H * S, W * S), np.uint8)
         gw = (W * S) / (len(word) + 0.6)
@@ -303,13 +309,23 @@ def rune_atlas():
                 cv2.fillPoly(big, [np.round(poly * 16).astype(np.int32)], 255, cv2.LINE_AA, shift=4)
                 for p in (pa, pb): cv2.circle(big, (int(p[0] * 16), int(p[1] * 16)), int(w0 * 0.55 * 16) if p is pa else int(w1 * 16), 255, -1, cv2.LINE_AA, shift=4)
         m = cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-        core = np.clip(cv2.distanceTransform((m > 0.5).astype(np.uint8), cv2.DIST_L2, 5) / 5.0, 0, 1)
-        halo = cv2.GaussianBlur(m, (0, 0), 6)
+        # (round 3: "engraved instead of flat") the light only deep in the cut - the stroke's middle; the cut itself a dark groove
+        # a little wider than the stroke, its upper lip in shadow and its lower lip catching light, laid on the bone first
+        inner = cv2.GaussianBlur(cv2.erode(m, np.ones((5, 5), np.uint8)), (0, 0), 1.0)
+        core = np.clip(cv2.distanceTransform((m > 0.5).astype(np.uint8), cv2.DIST_L2, 5) / 6.0, 0, 1)
         v = np.array(VIOLET, np.float32)
-        col = m[..., None] * v * 0.7 + core[..., None] * (v * 0.55 + np.array([0.12, 0.02, 0.1], np.float32)) + halo[..., None] * v * 0.3
+        col = inner[..., None] * v * 0.65 + core[..., None] ** 1.5 * (v * 0.5 + np.array([0.1, 0.02, 0.08], np.float32))
         out[r * H:(r + 1) * H] = col
+        cut = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((7, 7), np.uint8)), (0, 0), 1.6), 0, 1)
+        lip_hi = np.clip(np.roll(cut, -3, 0) - cut, 0, 1)          # (the lower lip: a thin pale edge)
+        shade = 0.06 + 0.10 * np.clip(np.roll(cut, 4, 0) - cut + 0.5, 0, 1)
+        g_rgb = np.dstack([shade * 1.0 + lip_hi * 0.45, shade * 0.85 + lip_hi * 0.40, shade * 0.75 + lip_hi * 0.34])
+        g_a = np.clip(cut * 0.9 + lip_hi * 0.6, 0, 1)
+        groove[r * H:(r + 1) * H] = np.dstack([g_rgb, g_a])
     out = np.clip(out, 0, 1)
     Image.fromarray((out * 255).astype(np.uint8), 'RGB').save(OUT / 'totem_runes.png')
+    Image.fromarray((np.clip(groove, 0, 1) * 255).astype(np.uint8), 'RGBA').save(OUT / 'totem_runegroove.png')
+    dds(OUT / 'totem_runegroove.png', 'totem_runegroove.dds', True, 1024)
     return dds(OUT / 'totem_runes.png', 'totem_runes.dds', False, 1024)
 
 
@@ -374,10 +390,25 @@ def skull_eye_points(n, spread=2.2):
     e = skull_pitch() @ np.array([0, SKULL_EYE[0], SKULL_EYE[1]], np.float32)
     for side in (1, -1):
         h = raycast(*skull_tris(), np.array([side * 80.0, e[1], e[2] + 9], np.float32), np.array([-side, 0, 0], np.float32))
-        sx = abs(h[0][0]) * 0.6 if h is not None else 14.0
+        sx = abs(h[0][0]) * 0.85 if h is not None else 14.0   # (in the socket's mouth: the flames seen licking out of it)
         for _ in range(n // 2):
             p = np.array([side * sx, e[1], e[2]], np.float32) + rng.normal(0, spread, 3).astype(np.float32)
             out.append(tuple(float(x) for x in to_totem(p[None])[0]))
+    return out
+
+
+def eye_flames():
+    """each socket's flames: where (its middle, a touch out), how wide and tall, its pace and phase"""
+    r = np.random.default_rng(77)
+    out = []
+    e = skull_pitch() @ np.array([0, SKULL_EYE[0], SKULL_EYE[1]], np.float32)
+    for side in (1, -1):
+        h = raycast(*skull_tris(), np.array([side * 80.0, e[1], e[2] + 9], np.float32), np.array([-side, 0, 0], np.float32))
+        sx = abs(h[0][0]) * 0.8 if h is not None else 14.0
+        c = to_totem(np.array([[side * sx, e[1], e[2] - 2]], np.float32))[0]
+        for j in range(3):
+            out.append((c[0] + r.normal(0, 0.4), c[1] + r.normal(0, 0.4), c[2] + r.normal(0, 0.3), r.uniform(3.6, 4.6), r.uniform(6.0, 8.0),
+                        r.uniform(22, 30), r.uniform(0, 1.3)))
     return out
 
 
@@ -388,7 +419,19 @@ def build_totem_skullfx():
     rows = [f'base {nif}', f'out {nif}']
     for name, Vs, Ts in rune_strips():
         if not Ts: continue
-        rows += shape_rows(name, tex, 1.3, Vs, Ts, 'pulse=4,0.55,1.0')
+        g = shape_rows(name + '_cut', GT + 'totem_runegroove.dds', 1.0, Vs, Ts)
+        g[0] = g[0].replace('blend=add', 'blend=alpha')
+        rows += g
+        rows += shape_rows(name, tex, 1.3, [(x, y, z, u, v_) for x, y, z, u, v_ in Vs], Ts, 'pulse=4,0.55,1.0')
+    # (round 3: "purple flames in the eyes not the sparks") Skyrim's own animated fire (Effects\fxfireanim04loop.dds, the game's file by
+    #  its path) burning violet in each socket: a few upright flame cards each, their own pace, always turned to you
+    for k, (ex, ey, ez, w, hgt, fps, ph) in enumerate(eye_flames()):
+        rows.append(f'shape eyeflame{k} tex=Effects\\fxfireanim04loop.dds color={VIOLET[0]},{VIOLET[1]},{VIOLET[2]},1 scale=1.6 blend=add '
+                    f'billboard=2 at={ex:.2f},{ey:.2f},{ez:.2f} flip=8x4 fps={fps:.1f} phase={ph:.2f}')
+        cu, cv = 1 / 8, 1 / 4
+        for X, Y, u, v in ((-w / 2, hgt * 0.8, 0, 0), (w / 2, hgt * 0.8, cu, 0), (w / 2, -hgt * 0.2, cu, cv), (-w / 2, -hgt * 0.2, 0, cv)):
+            rows.append(f'v {X:.3f} {Y:.3f} 0 {u:.4f} {v:.4f}')
+        rows += ['t 0 1 2', 't 0 2 3']
     fxwrite(rows, nif)
     d = skull_dir(); o = skull_origin()
     (OUT / 'totem_skull.txt').write_text(f'{SKULL_NIF}\nat {o[0]:.2f} {o[1]:.2f} {o[2]:.2f}\ndir {d[0]:.4f} {d[1]:.4f} {d[2]:.4f}\nscale {SKULL["scale"]}\n')
@@ -396,9 +439,9 @@ def build_totem_skullfx():
 
 
 # (round 2) how each body is made, and how bright its light: his "Glow / magic too weak", runes "Brighter, like the picture"
-SHAPE = {'rotseal': ('vol', dict(bulge=0.4, carve=0.14, lump=0.10, taper=0.15, side_tile=90.0)), 'totem': ('vol', dict(drum_from=1422, drum_only=True)),
-         'runestone': ('vol', dict(bulge=0.6, carve=0.12, lump=0.08, side_tile=110.0)), 'markedstone': ('vol', dict(bulge=0.6, carve=0.14, lump=0.10, side_tile=45.0)),
-         'echoshard': ('crystal', {})}
+SHAPE = {'rotseal': ('vol', dict(bulge=0.0, rimk=0.6, carve=0.14, lump=0.10, taper=0.15, side_tile=90.0)), 'totem': ('vol', dict(drum_from=1422, drum_only=True)),
+         'runestone': ('vol', dict(bulge=0.0, rimk=0.6, carve=0.12, lump=0.08, side_tile=110.0)), 'markedstone': ('vol', dict(bulge=0.0, rimk=0.6, carve=0.14, lump=0.10, side_tile=45.0)),
+         'echoshard': ('vol', dict(bulge=0.0, rimk=0.55, carve=0.06, lump=0.0, taper=0.3))}   # (round 3: the shard his picture front and back, its edge thin)
 ASKW = {'totem': dict(paint='glow', glowcut=0.30), 'rotseal': dict(paint='glow'),
         'runestone': dict(glowmode='bright', glowcut=0.68, paint='glow', nscale=0.15, fxcut=0.10),
         'echoshard': dict(glowmode='bright', glowcut=0.80, nscale=0.1),
@@ -424,7 +467,9 @@ def build_solid(name, pic, height, thick, texh, cells, hue, col, cut, ground):
     (TS.vol if kind == 'vol' else TS.crystal)(name, info, OUT, **kw)
     if name in ('runestone', 'markedstone'): TS.calm_face(name, OUT)
     vanilla_side = kind == 'vol' and kw.get('side_tile')
-    if kind == 'vol' and not vanilla_side: TS.rock_side(name, OUT)
+    if kind == 'vol' and not vanilla_side:
+        if name == 'echoshard': TS.rock_side(name, OUT, grain=0.12, cracks=False)   # (its edge the crystal's own pale blue, no rock grain)
+        else: TS.rock_side(name, OUT)
     if vanilla_side: skyrim_rock_preview(name)
     d, n, g = dds(OUT / f'{name}_d.png', f'{name}_d.dds'), dds(OUT / f'{name}_n.png', f'{name}_n.dds', True), dds(OUT / f'{name}_g.png', f'{name}_g.dds')
     if vanilla_side:   # (his pick: Skyrim's own cliff rock on the sides - the game's file by its path, never copied into the mod)
@@ -566,7 +611,11 @@ def build_raven():
     u_sh_r = (cx + bw * 0.8) / W; u_el_r = (cx + bw * 0.8 + e / k) / W
     u_sh_l = (cx - bw * 0.8) / W; u_el_l = (cx - bw * 0.8 - e / k) / W
     # each wing part a slightly cambered sheet (two rows bowed up a little at its leading edge), not a flat card
-    def wing(x0, x1, u0, u1, parent, name):
+    ge = e / span
+
+    def wing(x0, x1, u0, u1, parent, name, g0=0.0, g1=1.0):
+        # (round 3: "The birds wings are separated and makes a line in the wings": the camber runs on across the whole wing - g its
+        #  place along the full span - so the inner wing and the hand meet edge to edge at the elbow, on its turning line, with no step)
         Vw, Tw = [], []
         nx, ny = 10, 12
         for i in range(ny + 1):
@@ -575,7 +624,8 @@ def build_raven():
                 f = j / nx
                 x = x0 + (x1 - x0) * f
                 y = ys(v * H)
-                camber = 3.0 * math.sin(math.pi * min(1.0, v * 1.4)) * (1 - 0.6 * f)
+                g = g0 + (g1 - g0) * f
+                camber = 3.0 * math.sin(math.pi * min(1.0, v * 1.4)) * (1 - 0.6 * g) * min(1.0, g / 0.12) * min(1.0, abs(g - ge) / 0.1)
                 Vw.append((x, y, camber, u0 + (u1 - u0) * f, v))
         for i in range(ny):
             for j in range(nx):
@@ -583,11 +633,11 @@ def build_raven():
                 Tw += [(a0, b0, a1), (a1, b0, b1)]
         RAVEN_MESH[name] = (Vw, Tw, parent)
         return shape_rows(name, tex, 1.3, Vw, Tw, f'parent={parent}')
-    o = 0.8; du = o / k / W   # (each part laps a hair over the next: no dark seam at the joints)
-    rows += wing(-o, e + o, u_sh_r - du, u_el_r + du, 'WR', 'wing_r')
-    rows += wing(0, span - e, u_el_r, 1.0, 'WR2', 'hand_r')
-    rows += wing(o, -e - o, u_sh_l + du, u_el_l - du, 'WL', 'wing_l')
-    rows += wing(0, -(span - e), u_el_l, 0.0, 'WL2', 'hand_l')
+    ge = e / span
+    rows += wing(0, e, u_sh_r, u_el_r, 'WR', 'wing_r', 0.0, ge)
+    rows += wing(0, span - e, u_el_r, 1.0, 'WR2', 'hand_r', ge, 1.0)
+    rows += wing(0, -e, u_sh_l, u_el_l, 'WL', 'wing_l', 0.0, ge)
+    rows += wing(0, -(span - e), u_el_l, 0.0, 'WL2', 'hand_l', ge, 1.0)
     nif = MESHD / 'trial' / 'raven.nif'
     if nif.exists(): nif.unlink()
     fxwrite(rows, nif)
@@ -749,6 +799,25 @@ BEAM_FOOT = 0.16    # (round 3: "Soft fade at the foot" - the lowest part of the
                     #  the sky its foot never shows a hard cut)
 
 
+def green_beam_textures():
+    """(his ask) the beam's textures turned from the picture's red to the cursed altar's dark green: each pixel's brightness laid on a
+    ramp - deep green in its glow, the altar's green through the body, pale green-white only in the hottest core"""
+    ramp_x = np.array([0.0, 0.25, 0.6, 1.0], np.float32)
+    ramp = np.array([[0.0, 0.0, 0.0], [0.01, 0.16, 0.04], [0.05, 0.48, 0.13], [0.30, 0.80, 0.36]], np.float32)   # (dark: never white)
+    for n in ('beam_core', 'beam_crackle', 'beam_ground'):
+        im = np.asarray(Image.open(OUT / f'{n}.png').convert('RGBA'), np.float32) / 255
+        l = np.clip(im[..., :3].max(-1), 0, 1)
+        rgb = np.stack([np.interp(l, ramp_x, ramp[:, c]) for c in range(3)], -1)
+        a = np.clip(rgb.max(-1), 0, 1)
+        Image.fromarray((np.dstack([rgb, a]) * 255).astype(np.uint8), 'RGBA').save(OUT / f'{n}_green.png')
+        dds(OUT / f'{n}_green.png', f'{n}_green.dds', True, 2048)
+    im = np.asarray(Image.open(OUT / 'beam_smoke.png').convert('RGBA'), np.float32) / 255
+    l = im[..., :3].max(-1, keepdims=True) / 0.2
+    rgb = l * np.array([0.02, 0.13, 0.04], np.float32)
+    Image.fromarray((np.dstack([np.clip(rgb, 0, 1), im[..., 3]]) * 255).astype(np.uint8), 'RGBA').save(OUT / 'beam_smoke_green.png')
+    dds(OUT / 'beam_smoke_green.png', 'beam_smoke_green.dds', True, 1024)
+
+
 def beam_card_rows(name, tex, br, a, half, reps, extra, top=1.0):
     """an upright card of the beam: three rows of corners - its foot clear, full from BEAM_FOOT of its height up, a little softer at
     its top - the fade in its vertex colours (they hold however the texture scrolls)"""
@@ -818,15 +887,17 @@ def beam_systems():
     """what rides on the column (its foot drawn up with it: the embers fall away from its foot as it lifts)"""
     strike = [(rng.normal(0, 14), rng.normal(0, 14), rng.uniform(2, 24)) for _ in range(40)]
     column = [(math.cos(a) * BEAM_W * 1.2, math.sin(a) * BEAM_W * 1.2, z) for a, z in zip(rng.uniform(0, 2 * math.pi, 80), rng.uniform(BEAM_H * 0.1, 700, 80))]
-    return [sysdef('beam_sparks', strike, 220, (0.7, 0.3), (0.45, 0.12), (260, 140), -300, RED, 1.0, axis=(0, 0, 1), decl=(1.1, 0.4), hot=1.9, fade=(0.03, 0.5), world=True),
-            sysdef('beam_glints', column, 70, (0.5, 0.2), (0.35, 0.1), (120, 40), 0, (1.0, 0.35, 0.2), 1.0, axis=(0, 0, 1), decl=(0.15, 0.1),
+    RC, GL = ((0.10, 0.55, 0.16), (0.30, 0.80, 0.36)) if BEAM_GREEN else (RED, (1.0, 0.35, 0.2))
+    return [sysdef('beam_sparks', strike, 220, (0.7, 0.3), (0.45, 0.12), (260, 140), -300, RC, 1.0, axis=(0, 0, 1), decl=(1.1, 0.4), hot=1.9, fade=(0.03, 0.5), world=True),
+            sysdef('beam_glints', column, 70, (0.5, 0.2), (0.35, 0.1), (120, 40), 0, GL, 1.0, axis=(0, 0, 1), decl=(0.15, 0.1),
                    hot=1.8, fade=(0.05, 0.5))]
 
 
 def beam_ground_systems():
     ring = [(math.cos(a) * r, math.sin(a) * r, 4.0) for a, r in zip(rng.uniform(0, 2 * math.pi, 120), rng.uniform(30, 260, 120))]
-    return [sysdef('beam_embers', ring, 110, (1.8, 0.5), (0.55, 0.15), (34, 14), 20, RED, 0.95, axis=(0, 0, 1), decl=(0.25, 0.2), hot=1.6),
-            sysdef('beam_dust', ring, 40, (2.4, 0.6), (14, 5), (10, 5), 4, (0.8, 0.12, 0.06), 0.12, fade=(0.2, 0.7), scale=(0.7, 2.0))]
+    RC, DU = ((0.10, 0.55, 0.16), (0.05, 0.35, 0.10)) if BEAM_GREEN else (RED, (0.8, 0.12, 0.06))
+    return [sysdef('beam_embers', ring, 110, (1.8, 0.5), (0.55, 0.15), (34, 14), 20, RC, 0.95, axis=(0, 0, 1), decl=(0.25, 0.2), hot=1.6),
+            sysdef('beam_dust', ring, 40, (2.4, 0.6), (14, 5), (10, 5), 4, DU, 0.12, fade=(0.2, 0.7), scale=(0.7, 2.0))]
 
 
 MOON_R = 2600.0

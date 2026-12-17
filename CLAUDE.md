@@ -1011,6 +1011,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   was closer to what I want" (his picture's own feathers on the parts, as round 1); the wraith mist **Too blobby, Should trail behind** -
   "I allso dont see the enemy model in the preview" (the preview must show the ghost body); the beam **Bolts too straight / like lines,
   Needs the dark smoke** (his picture's dark red smoke round it).
+  Round 3 reel (Dec 17): **Beam + moon approved**. "The stones totem and shard all look strange in between and I can't see the back of
+  the shard make sure the Shape on the front is the same on the back and make the in between the 2 faces thinner so it's not protruding
+  out of the model." "The birds wings are separated and makes a line in the wings. The runic symbols and marks should be engraved instead
+  of flat and make the dragon skull needs to sit better on the pedestal with purple flames in the eyes not the sparks".
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
