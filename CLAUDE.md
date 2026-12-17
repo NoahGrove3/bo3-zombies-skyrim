@@ -974,6 +974,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the echo alter so it lines up like the glow pulsing in rhythm with the idle sound and the freeing and idle sounds for cursed and freed" -
   tools/altarsound.py: each idle loop's loudness drives the glow, the freeing's burst lands on the sound's hit (3.28 s), the stones lock in
   on the discovery sound's thuds; src/AltarSync.h carries the same curves into the game.
+  The freeing with its sounds **Keep** (Dec 17, ~10:45). The discovery (10:29): "add something to the start before that animation kind
+  of like the rising out of the ground but cleaner and higher quality particles and effects also make the stones glow green as they
+  travel through the air and glow brightest when set on in their place also make the movement for the stones as smooth and clean as
+  possible and make them have a green trail" - his picks: **Platform, then pillars** rise (the platform first, then the pillars out of
+  it one by one), **About 4 s** before the stones lift, its sound **New ElevenLabs sound** (my prompt, he makes it).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

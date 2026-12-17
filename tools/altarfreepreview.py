@@ -305,14 +305,18 @@ def main(out, only=None):
     fr = ROOT / 'build' / 'altarfree'; fr.mkdir(parents=True, exist_ok=True)
     if only is not None:
         render(S, angs, parts, int(only * FPS), out); print(out); return
-    for f in fr.glob('*.jpg'): f.unlink()
+    if not os.environ.get('RESUME'):
+        for f in fr.glob('*.jpg'): f.unlink()
     n = int(SECS * FPS)
     jobs = int(os.environ.get('JOBS', '2'))
     pids = []
     for w in range(jobs):
         pid = os.fork()
         if pid == 0:
-            for i in range(w, n, jobs): render(S, angs, parts, i, fr / f'{i:04d}.jpg')
+            for i in range(w, n, jobs):
+                f = fr / f'{i:04d}.jpg'
+                if f.exists() and f.stat().st_size > 1000: continue
+                render(S, angs, parts, i, f)
             os._exit(0)
         pids.append(pid)
     for p in pids: os.waitpid(p, 0)
