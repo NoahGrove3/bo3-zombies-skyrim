@@ -55,3 +55,16 @@ His picks: all four - Easter eggs + Hrothgar, Spellsword polish, old leftover bu
 - [ ] Coloured inventory/Magic icons from each item's art - not built: needs one in-game look first (Dear Diary's icons are tinted glyphs).
 - Leftover bugs audited: every Dec 14 K item is built; K2 (javelin 50 m), K8 (Tablet reveal height), K13/K14 (controller) wait on his test.
 - Workshop updated (Dec 13-16 builds, picks, wonders, what to test) and published.
+
+## The Easter eggs remade, the wind (Dec 16, 20:01-20:45)
+His picks: the Greatblade **The Ossuary**, the Dragon Slayer **The Forging**, the Javelin and the Catalyst Wand **BO3 build steps**
+(Rebuild the Spear, Craft the Wand - approved as written); "playable at any freed altar once 6 are free, 1 text hint to start, a hint once a
+step is completed"; Gale Touch **Build it as previewed**.
+- [b] sheets/eggs.json: the four quests, five steps each (see CLAUDE.md for the steps). New counts in src/Eggs.cpp: `marked` (only the
+      Death-Marked on the bone-ground), `souls` (Soul Rip - ClassMoves SoulRip calls Eggs::OnSoulRip), `ring` (a spell kill while you stand
+      on the glowing ring), `heat` (5 imbued blade kills of each of the six touches), `temper` (40 blade kills, a wound starts it over). The
+      Old Bone Colossus is Mihail's mihailbonecolossus (sheets/enemies.json eg_colossus).
+- [b] Any freed altar: a step not yet begun follows you to the freed altar you're at; no signs to find, no city riddles. A lore card
+      with the opening and the first step's hint once six are free; one with what was done and the next hint after each step.
+- [b] Gale Touch: the palm strike flies our gust (fx/gale_gust.nif) forward its reach, streaks trailing, dust off the ground; the hand art
+      fx/gale_hand.nif (air and motes round the palm) in place of Skyrim's frost hand; imbued gale hits kick dust, no wind card.
