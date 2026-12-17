@@ -37,3 +37,21 @@
 - [b] Catalyst Wand: handle 1.25x longer and thicker (tools/modelconv/handlegrow); a burst of its brews where the beam lands, 5 a second; the wand's turn to the aim eased (jitter); [b] the beam's lag - his pick "make the visuals of it give that lag effect so we get best of both worlds": Skyrim's beam still pours (co-op, the hurt) but hidden on your screen, our braid drawn trailing the aim
 - [b] Alduin's Bane: textures calmed as the greatblade's; light a wave of ember flown by us (fx/ember_cleave.nif); heavy the Dragonborn's Fire Breath (VoiceFireBreath3)
 - [b] The freeze at the end: the Catalyst beam's ticks started element sounds on everyone it held for minutes - Skyrim's audio wedged (the ringing), then the menu's click waited on it forever. Every sound of ours now keeps to a budget (8 a quarter second, 40 in 2 s)
+
+## While he tests (Dec 16, 19:07-20:30, build e252c80)
+His picks: all four - Easter eggs + Hrothgar, Spellsword polish, old leftover bugs, kit/icons/workshop.
+- [b] The four wonder Easter eggs rethemed (sheets/eggs.json): Necromancer (Ghost Pride -> Bonelord's Greatblade, its risen undead do the
+      killing), Battle-mage (Eye of Magnus -> Spectral Javelin), Alchemist (Elixir of Aetherius -> Catalyst Wand, played with its six spells:
+      wrapped dead, braziers, the Matriarch hear Nightshade/Fire Salts/Frost Salts/Void Salts/Deathbell/Vampire Dust), Spellsword (Slayer's
+      Oath -> Dragon Slayer, a touch ready in the other hand). Hints "Text only": the altar's Whispers tab back, a card shows its words;
+      walking up to a freed altar shows its whisper as a lore card. Found: the first freed altar's voice line called g_say.back() on an
+      empty queue since Felldir's removal (a crash waiting) - fixed.
+- [b] High Hrothgar's hall: the Catalyst Wand floats in the Flask Lock Pistol's place (at its own size), the greyed Bane its 4K model.
+- [b] Spellsword: a touch beside any blade lays its element along the blade (tools/imbuefx.py, imbue_<el>.nif, both views; the Rapier keeps
+      its own); a flare and the touch's sound as it takes; imbued hits burst bigger on heavies with the element's sound; palm strikes roll out
+      as a wave with a burst on each struck; the Rapier's Spellthrust / Spell Pillar / Spell Aegis lay the six touches.
+- [b] Tester's Kit: no Ascend tiers (Base, I, II, Legendary), today's class names and kits, the Magic tabs Necromancer / Battle-mage /
+      Alchemist / Spellsword with only the live spells.
+- [ ] Coloured inventory/Magic icons from each item's art - not built: needs one in-game look first (Dear Diary's icons are tinted glyphs).
+- Leftover bugs audited: every Dec 14 K item is built; K2 (javelin 50 m), K8 (Tablet reveal height), K13/K14 (controller) wait on his test.
+- Workshop updated (Dec 13-16 builds, picks, wonders, what to test) and published.
