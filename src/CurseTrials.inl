@@ -269,10 +269,10 @@ void TickDefend(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPoint
 			}
 		}
 	}
-	int near = 0;
-	for (auto& h : R.foes) if (auto a = h.get(); a && Flat(a->GetPosition(), a_c) < 300.0f) ++near;
-	R.hp -= static_cast<float>(near) * 2.0f * a_dt;
-	if (near > 0 && (R.hitT -= a_dt) <= 0.0f) {
+	int atStone = 0;   // (not 'near': a Windows macro)
+	for (auto& h : R.foes) if (auto a = h.get(); a && Flat(a->GetPosition(), a_c) < 300.0f) ++atStone;
+	R.hp -= static_cast<float>(atStone) * 2.0f * a_dt;
+	if (atStone > 0 && (R.hitT -= a_dt) <= 0.0f) {
 		R.hitT = 1.0f;
 		Gun::FxBlastSized("dark", a_c + RE::NiPoint3{ 0, 0, 170.0f }, 0.5f);
 		Audio::Mine(gen::Sound::sx_sealbreaker_hit, a_c + RE::NiPoint3{ 0, 0, 140.0f }, 0.5f);
