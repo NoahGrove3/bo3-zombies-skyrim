@@ -1007,6 +1007,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   flame added on it). Then (his picks): the runestone, marked stone and rot-seal **Keep my shapes, Skyrim rock on sides** (Skyrim's own
   high-res cliff/rock texture on the sides in place of the made-up rock); the beam's foot **Soft fade at the foot** (fades out softly as
   it lifts, embers falling from it); still to work: **Raven body/wings, Wraith mist, Beam lightning/ground** (the moon and clouds kept).
+  His notes on those: the raven **Body looks like a blob, Too see-through / faint, Wings too stiff / flat** - "the first raven you made
+  was closer to what I want" (his picture's own feathers on the parts, as round 1); the wraith mist **Too blobby, Should trail behind** -
+  "I allso dont see the enemy model in the preview" (the preview must show the ghost body); the beam **Bolts too straight / like lines,
+  Needs the dark smoke** (his picture's dark red smoke round it).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
