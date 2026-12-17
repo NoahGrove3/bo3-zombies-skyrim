@@ -949,6 +949,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   also for the smaller floating rune stones above the pillars" - his pictures references/eleven2/altar_runestone_1..6.png ("6 different rune
   stones for the pillars so float and slowly rotate") and altar_heartstone.png; the heart stone's centre had Skyrim's dragon logo - "Ill send
   another one" - the new one (23:19) a winged dragon of our own in the rune circle (the logo one kept as altar_heartstone_logo_unused.png); backs **Same carving, mirrored**. Lit by the altar's state (green cursed, blue freed).
+  The freeing preview (23:22): "make the new freeing preview higher quality and make the floating stones rotate faster during the animation
+  the speed up and slow down to the idle should be smooth. the color change needs to look smoother with smaller higehr quality particles and
+  visual effects so it feels magical" (tools/altarfreepreview.py: a soft front climbing ground to stones, fine embers and motes, the stones
+  eased up to their peak spin and back). Then (23:54): "make the center stone a little smaller and it should be floating bobing and rotating
+  slowly with the stones above the pillars" (150 tall, floating, bobbing, turning slowly and speeding up with them).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

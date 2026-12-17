@@ -31,7 +31,8 @@ RW, RH = int(W * SS), int(H * SS)
 GREEN = np.array([0.16, 0.80, 0.26], np.float32)
 BLUE = np.array([0.10, 0.36, 1.00], np.float32)
 STONES = ROOT / 'build' / 'altarstones'
-HEART_BASE = 84.3
+HEART_BASE = 112.0                              # (floating: 150 tall, its foot ~28 over the platform's middle)
+HEART_IDLE, HEART_PEAK = 5.0, 150.0
 COLS = [(194, 0, 204.6), (96.5, -168, 231.6), (-96.6, -167.5, 282.0), (-193.4, 0, 231.6), (-96.6, 167.5, 282.0), (97.6, 168, 282.0)]
 IDLE = [6, 7, 8, 9, 10, 11]                     # deg/s, as sheets/dressing.json spins them
 PEAK = 240.0                                    # deg/s at the freeing
@@ -49,11 +50,12 @@ def spin_boost(t):
 
 def stone_angles():
     n = int(SECS * FPS) + 1
-    ang = np.zeros((n, 6)); a = np.array([20.0, 75, 140, 200, 260, 320])
+    ang = np.zeros((n, 7)); a = np.array([20.0, 75, 140, 200, 260, 320, 0.0])
+    idle = np.array(IDLE + [HEART_IDLE], float); peak = np.array([PEAK] * 6 + [HEART_PEAK])
     for i in range(n):
         t = i / FPS
         ang[i] = a
-        a = a + (np.array(IDLE) + (PEAK - np.array(IDLE)) * spin_boost(t)) / FPS
+        a = a + (idle + (peak - idle) * spin_boost(t)) / FPS
     return ang
 
 
@@ -79,6 +81,19 @@ def stone_mesh(i, ang, t):
     return (V, T, F, 2 + i)
 
 
+_HS = None
+
+
+def heart_mesh(ang, t):
+    global _HS
+    if _HS is None: _HS = AP.read_obj(STONES / 'heartstone.obj')
+    V, T, F = _HS
+    a = math.radians(ang)
+    R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]], np.float32)
+    V = V @ R.T + np.array([0, 0, HEART_BASE + 3.0 * math.sin(t * 0.8)], np.float32)
+    return (V, T, [('heart', a_, b_, c_) for _, a_, b_, c_ in F], 1)
+
+
 def world_pos(cam, Z):
     ys, xs = np.mgrid[0:Z.shape[0], 0:Z.shape[1]].astype(np.float32)
     q = np.stack([(xs - cam.W / 2) / cam.k, -(ys - cam.H / 2) / cam.k, np.ones_like(xs)], -1) * np.where(np.isinf(Z), 0, Z)[..., None]
@@ -92,9 +107,6 @@ class Scene:
         if not AP.WORK_OBJ['shrine'].exists():
             subprocess.run([str(AP.TOOLS / 'nifobj'), str(AP.MESH / 'shrine.nif'), str(AP.WORK_OBJ['shrine'])], check=True, capture_output=True)
         sV, sT, sF = AP.read_obj(AP.WORK_OBJ['shrine'])
-        hV, hT, hF = AP.read_obj(STONES / 'heartstone.obj')
-        hV = hV + np.array([0, 0, HEART_BASE], np.float32)
-        hF = [('heart', a, b, c) for _, a, b, c in hF]
         pl = 'textures\\CurseOfAlduin\\shrine\\altar_platform_d.dds'
         pi = 'textures\\CurseOfAlduin\\shrine\\altar_pillars_d.dds'
         self.texs = {pl: (AP.tex_new('altar_platform_d'), AP.tex_new('altar_platform_n'), AP.tex_new('altar_platform_g')),
@@ -102,21 +114,21 @@ class Scene:
                      'heart': load_tex('heartstone')}
         for i in range(6): self.texs[f'rs{i}'] = load_tex(f'runestone{i + 1}')
         self.cam = AP.Cam((120, -560, 250), (0, 0, 180), 44, RW, RH)
-        self.G = AP.gbuffer(self.cam, [(sV, sT, sF, 0), (hV, hT, hF, 1)], self.texs)
+        self.G = AP.gbuffer(self.cam, [(sV, sT, sF, 0)], self.texs)
         self.P = world_pos(self.cam, self.G[0])
         yy = np.linspace(0, 1, RH)[:, None, None]
         self.bg = (np.array([0.012, 0.016, 0.034]) * (1 - yy) + np.array([0.030, 0.034, 0.046]) * yy).astype(np.float32) * np.ones((1, RW, 1), np.float32)
-        Z, alb, nrm, spec, glow, mat = self.G
-        k = (glow.max(-1) > 0.45) & ~np.isinf(Z)
-        self.glowpts = self.P[k][::7]
+        G, P = frame_G(self, stone_angles()[0], 0.0)
+        k = (G[4].max(-1) > 0.45) & ~np.isinf(G[0])
+        self.glowpts = P[k][::7]
 
 
 EMPTY = (np.zeros((0, 3), np.float32), np.zeros((0, 2), np.float32), [], 0)
 
 
 def frame_G(S, angs, t):
-    meshes = [stone_mesh(i, angs[i], t) for i in range(6)]
-    Gs = AP.gbuffer(S.cam, [EMPTY, EMPTY] + meshes, S.texs)
+    meshes = [heart_mesh(angs[6], t)] + [stone_mesh(i, angs[i], t) for i in range(6)]
+    Gs = AP.gbuffer(S.cam, [EMPTY] + meshes, S.texs)
     fr = Gs[0] < S.G[0]
     G = [np.where(fr[..., None] if a.ndim == 3 else fr, b, a) for a, b in zip(S.G, Gs)]
     P = np.where(fr[..., None], world_pos(S.cam, Gs[0]), S.P)
@@ -163,7 +175,7 @@ def simulate(S):
     def add(p, v, life, size, col, lift=0.0, drag=0.4, wander=0.0, swirl=None):
         parts.append(dict(p=np.array(p, np.float32), v=np.array(v, np.float32), age=0.0, life=life, size=size, col=np.array(col, np.float32),
                           lift=lift, drag=drag, wander=wander, seed=rng.uniform(0, 9), swirl=swirl))
-    heart = np.array([0, 0, HEART_BASE + 100], np.float32)
+    heart = np.array([0, 0, HEART_BASE + 75], np.float32)
     for i in range(int(SECS * FPS)):
         t = i * dt
         k = 1 - ss(4.0, 6.5, t)                     # cursed: fine green motes drifting low round the platform

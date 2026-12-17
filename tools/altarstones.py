@@ -20,7 +20,7 @@ OUT = ROOT / 'build' / 'altarstones'
 OUT.mkdir(parents=True, exist_ok=True)
 
 # name, picture, height in game units, thickness at the middle (fraction of the width), texture height, grid cells down
-STONES = [('heartstone', 'altar_heartstone.png', 181.0, 0.40, 4096, 120)] + \
+STONES = [('heartstone', 'altar_heartstone.png', 150.0, 0.40, 4096, 80)] + \
          [(f"runestone{i}", f"altar_runestone_{i}.png", 52.0, 0.42, 2048, 40) for i in range(1, 7)]
 
 
