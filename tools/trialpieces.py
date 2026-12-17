@@ -203,7 +203,7 @@ def solid_systems(name):
 SKULL_NIF = 'Clutter\\DeadAnimals\\DragonBonesSkull01.nif'
 SKULL_SRC = pathlib.Path(os.environ.get('COA_SKULL', '/mnt/user-data/uploads/un_tmp/trialx'))
 SKULL_XF = (0.02, -311.01, -258.68)          # (its shape's own offset in the game's file: the skull about its middle)
-SKULL = dict(scale=0.42, pitch=18.0, yaw=-30.0, back=4.0, sink=14.0)   # back: its middle set back from the stand's middle, along its heading   # yaw: its snout's heading from +x; at: its middle (z set on the stand)
+SKULL = dict(scale=0.46, pitch=32.0, yaw=-30.0, back=5.0, sink=1.5)   # back: its middle set back from the stand's middle, along its heading   # yaw: its snout's heading from +x; at: its middle (z set on the stand)
 SKULL_EYE = (18.6, 4.3)                      # (the socket in the game's skull frame: along, up)
 
 
@@ -274,7 +274,7 @@ def raycast(V, tri, o, d):
 
 # (his picture's three rows of violet runes: over the brow, under the eye, along the jaw - as (along, up) paths on the skull's
 #  side, glyph height, how many glyphs)
-RUNE_ROWS = [(((-26.4, 19.9), (5.7, 17.2)), 6.0, 3), (((-22.4, 0.7), (35.7, -14.7)), 8.0, 4), (((-37.9, -5.2), (-10.0, -18.3)), 6.5, 4)]   # (in the game's skull frame: behind the eye, under it, the cheek by the jaw's hinge)
+RUNE_ROWS = [(((5.3, 17.9), (43.7, -5.5)), 7.4, 3), (((-16.5, 15.1), (24.8, -13.1)), 8.1, 4), (((-24.9, -21.0), (14.3, -52.6)), 8.8, 4)]   # (in the game's skull frame: along the brow plate over the eye, the cheek under it, the lower jaw - Dec 17 round 3b)
 RUNES = {   # (Elder Futhark-like letters as chisel strokes in a 0..1 box, x 0..0.62)
     'f': [((0.1, 0), (0.1, 1)), ((0.1, 0.55), (0.55, 0.8)), ((0.1, 0.3), (0.5, 0.52))],
     'r': [((0.1, 0), (0.1, 1)), ((0.1, 1), (0.5, 0.78)), ((0.5, 0.78), (0.1, 0.55)), ((0.1, 0.55), (0.52, 0))],
@@ -407,22 +407,48 @@ def eye_flames():
         sx = abs(h[0][0]) * 0.8 if h is not None else 14.0
         c = to_totem(np.array([[side * sx, e[1], e[2] - 7]], np.float32))[0]
         for j in range(3):
-            out.append((c[0] + r.normal(0, 0.5), c[1] + r.normal(0, 0.5), c[2] + r.normal(0, 0.3), r.uniform(5.5, 7.0), r.uniform(10.0, 13.0),
+            out.append((c[0] + r.normal(0, 0.5), c[1] + r.normal(0, 0.5), c[2] + r.normal(0, 0.3), r.uniform(3.2, 4.2), r.uniform(5.0, 6.5),
                         r.uniform(22, 30), r.uniform(0, 1.3)))
     return out
+
+
+def eye_cores():
+    """each socket's middle, a touch in from its opening"""
+    e = skull_pitch() @ np.array([0, SKULL_EYE[0], SKULL_EYE[1]], np.float32)
+    out = []
+    for side in (1, -1):
+        h = raycast(*skull_tris(), np.array([side * 80.0, e[1], e[2] + 9], np.float32), np.array([-side, 0, 0], np.float32))
+        sx = abs(h[0][0]) * 0.75 if h is not None else 14.0
+        out.append(tuple(float(x) for x in to_totem(np.array([[side * sx, e[1], e[2] - 2]], np.float32))[0]))
+    return out
+
+
+def eye_star_tex(S=256):
+    """a fine star: a hot point, thin rays tapering out, a faint soft bloom - our own, crisp at 256"""
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); c = (S - 1) / 2
+    dx, dy = (xx - c) / c, (yy - c) / c; r = np.hypot(dx, dy) + 1e-6; a = np.arctan2(dy, dx)
+    core = np.exp(-(r / 0.06) ** 2)
+    rays = np.zeros_like(r)
+    for k, (ang, w, L) in enumerate(((0, 0.02, 1.0), (math.pi / 2, 0.02, 0.8), (math.pi / 4, 0.012, 0.5), (-math.pi / 4, 0.012, 0.55))):
+        d = np.abs(np.sin(a - ang)) * r
+        rays = np.maximum(rays, np.exp(-(d / w) ** 2) * np.clip(1 - r / L, 0, 1) ** 2)
+    bloom = np.exp(-(r / 0.35) ** 2) * 0.25
+    v = np.clip(core + rays * 0.8 + bloom, 0, 1)
+    Image.fromarray((np.dstack([v, v, v]) * 255).astype(np.uint8), 'RGB').save(OUT / 'eye_star.png')
+    return dds(OUT / 'eye_star.png', 'eye_star.dds', False, 256)
 
 
 def build_totem_skullfx():
     """the runes on the skull and its fire, added to the stand's own nif"""
     nif = MESHD / 'trial' / 'totem.nif'
-    tex = GT + 'totem_runes.dds'; rune_atlas()
+    tex = GT + 'totem_runes.dds'; rune_atlas(); eye_star_tex()
     rows = [f'base {nif}', f'out {nif}']
     for name, Vs, Ts in rune_strips():
         if not Ts: continue
         g = shape_rows(name + '_cut', GT + 'totem_runegroove.dds', 1.0, Vs, Ts)
         g[0] = g[0].replace('blend=add', 'blend=alpha')
         rows += g
-        rows += shape_rows(name, tex, 1.3, [(x, y, z, u, v_) for x, y, z, u, v_ in Vs], Ts, 'pulse=4,0.55,1.0')
+        rows += shape_rows(name, tex, 0.95, [(x, y, z, u, v_) for x, y, z, u, v_ in Vs], Ts, 'pulse=4,0.55,1.0')
     # (round 3: "purple flames in the eyes not the sparks") Skyrim's own animated fire (Effects\fxfireanim04loop.dds, the game's file by
     #  its path) burning violet in each socket: a few upright flame cards each, their own pace, always turned to you
     for k, (ex, ey, ez, w, hgt, fps, ph) in enumerate(eye_flames()):
@@ -430,6 +456,13 @@ def build_totem_skullfx():
                     f'billboard=2 at={ex:.2f},{ey:.2f},{ez:.2f} flip=8x4 fps={fps:.1f} phase={ph:.2f}')
         cu, cv = 1 / 8, 1 / 4
         for X, Y, u, v in ((-w / 2, hgt * 0.8, 0, 0), (w / 2, hgt * 0.8, cu, 0), (w / 2, -hgt * 0.2, cu, cv), (-w / 2, -hgt * 0.2, 0, cv)):
+            rows.append(f'v {X:.3f} {Y:.3f} 0 {u:.4f} {v:.4f}')
+        rows += ['t 0 1 2', 't 0 2 3']
+    # (the bright point of light at the heart of each eye, as in his picture: a fine star of rays, breathing)
+    for k, (ex, ey, ez) in enumerate(eye_cores()):
+        rows.append(f'shape eyecore{k} tex={GT}eye_star.dds color={VIOLET[0]},{VIOLET[1]},{VIOLET[2]},1 scale=2.2 blend=add billboard=1 '
+                    f'at={ex:.2f},{ey:.2f},{ez:.2f} pulse=2.4,0.7,1.2')
+        for X, Y, u, v in ((-1.8, 1.8, 0, 0), (1.8, 1.8, 1, 0), (1.8, -1.8, 1, 1), (-1.8, -1.8, 0, 1)):
             rows.append(f'v {X:.3f} {Y:.3f} 0 {u:.4f} {v:.4f}')
         rows += ['t 0 1 2', 't 0 2 3']
     fxwrite(rows, nif)
@@ -443,9 +476,9 @@ SHAPE = {'rotseal': ('vol', dict(bulge=0.0, rimk=0.6, carve=0.14, lump=0.10, tap
          'runestone': ('vol', dict(bulge=0.0, rimk=0.6, carve=0.12, lump=0.08, side_tile=110.0)), 'markedstone': ('vol', dict(bulge=0.0, rimk=0.6, carve=0.14, lump=0.10, side_tile=45.0)),
          'echoshard': ('vol', dict(bulge=0.0, rimk=0.55, carve=0.06, lump=0.0, taper=0.3))}   # (round 3: the shard his picture front and back, its edge thin)
 ASKW = {'totem': dict(paint='glow', glowcut=0.30), 'rotseal': dict(paint='glow'),
-        'runestone': dict(glowmode='bright', glowcut=0.68, paint='glow', nscale=0.15, fxcut=0.10),
-        'echoshard': dict(glowmode='bright', glowcut=0.80, nscale=0.1),
-        'markedstone': dict(glowmode='bright', glowcut=0.60, paint='glow', nscale=0.15)}
+        'runestone': dict(glowmode='bright', glowcut=0.68, paint='glow', nscale=0.15, clean=dict(foot=0.13, band=0.08, open=0.05)),
+        'echoshard': dict(glowmode='bright', glowcut=0.6, nscale=0.1, clean=dict(band=0.03, open=0.02, fill=0.02, dark=0.9, cast=0.12)),
+        'markedstone': dict(glowmode='bright', glowcut=0.60, paint='glow', nscale=0.15, clean=dict(band=0.08, open=0.06))}
 EMIT = {'rotseal': 1.7, 'totem': 1.9, 'runestone': 2.4, 'markedstone': 2.4, 'echoshard': 2.0}
 
 
@@ -468,7 +501,7 @@ def build_solid(name, pic, height, thick, texh, cells, hue, col, cut, ground):
     if name in ('runestone', 'markedstone'): TS.calm_face(name, OUT)
     vanilla_side = kind == 'vol' and kw.get('side_tile')
     if kind == 'vol' and not vanilla_side:
-        if name == 'echoshard': TS.rock_side(name, OUT, grain=0.12, cracks=False)   # (its edge the crystal's own pale blue, no rock grain)
+        if name == 'echoshard': TS.rock_side(name, OUT, tint=np.array([0.52, 0.66, 0.78]), grain=0.12, cracks=False)   # (its edge the crystal's own pale blue, no rock grain)
         else: TS.rock_side(name, OUT)
     if vanilla_side: skyrim_rock_preview(name)
     d, n, g = dds(OUT / f'{name}_d.png', f'{name}_d.dds'), dds(OUT / f'{name}_n.png', f'{name}_n.dds', True), dds(OUT / f'{name}_g.png', f'{name}_g.dds')

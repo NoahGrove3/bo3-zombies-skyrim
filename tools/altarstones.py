@@ -54,7 +54,7 @@ def hue_of(big, hue):
 
 
 def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, mask=None, glowcut=0.09, glowmode='hue', nscale=1.0,
-          paint='hue', fxcut=None):
+          paint='hue', fxcut=None, clean=None):
     """(Dec 17: also the trial pieces - tools/trialpieces.py: any hue of light, any picture, a mask given or cut)"""
     if mask is None: img, m = cutout(REF / pic)
     else: img, m = mask
@@ -88,6 +88,50 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
         grey = (big @ np.array([0.3, 0.59, 0.11], np.float32))[..., None] / max(tl, 1e-3) * tint
         wf = cv2.GaussianBlur(fxm.astype(np.float32), (0, 0), 6)[..., None]
         big = big * (1 - wf) + np.clip(grey, 0, 1) * wf
+    # (Dec 17, 16:51: "it should be the clean stone and then the visual effects on top") the picture's drawn magic taken out of the
+    # stone entirely: the outline made one smooth solid (wisps of flame and mist cut off), its foot cut level where the fire begins,
+    # and every glowing or hazy texel near its edge and through its foot painted back as the stone round it
+    if clean is not None:
+        from scipy import ndimage as _nd
+        m_orig = mb.copy()
+        k = max(5, int(texh * clean.get('open', 0.03)) | 1)
+        mb = cv2.morphologyEx(mb, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+        n_m, lab_m, st_m, _ = cv2.connectedComponentsWithStats(mb)
+        mb = (lab_m == 1 + st_m[1:, 4].argmax()).astype(np.uint8)
+        ys_, xs_ = np.nonzero(mb)
+        if clean.get('foot'):   # (cut level a little above where the drawn fire licks up round the foot)
+            cut = int(ys_.min() + (ys_.max() - ys_.min()) * (1 - clean['foot']))
+            mb[cut:] = 0
+        mb = ((cv2.GaussianBlur(mb.astype(np.float32), (0, 0), texh / 250) > 0.5) & (m_orig > 0)).astype(np.uint8)
+        if clean.get('fill'):   # (a dark notch along its edge filled out to its hull, with the stone's own nearest texels)
+            cs, _ = cv2.findContours(mb, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            hull = cv2.convexHull(max(cs, key=cv2.contourArea))
+            hm = np.zeros_like(mb); cv2.fillPoly(hm, [hull], 1)
+            e = max(3, int(texh * clean['fill']))
+            mb = np.maximum(mb, cv2.erode(hm, np.ones((e, e), np.uint8)))
+        dtm = cv2.distanceTransform(mb, cv2.DIST_L2, 5)
+        lum0 = big @ np.array([0.3, 0.59, 0.11], np.float32)
+        band = texh * clean.get('band', 0.08)
+        inner = (mb > 0) & (dtm > band)
+        med, sd = np.median(lum0[inner]), lum0[inner].std()
+        cast = hue_of(big, hue)
+        # (how much of each texel near its edge is the drawn haze: its colour cast and its glare over the stone's own tone)
+        hz = np.clip((cast - clean.get('cast', 0.04)) / 0.08, 0, 1) + np.clip((lum0 - (med + 1.0 * sd)) / (sd + 1e-3), 0, 1) \
+            + np.clip(((med - clean.get('dark', 2.0) * sd) - lum0) / (sd + 1e-3), 0, 1)
+        edgew = np.clip(1 - dtm / band, 0, 1) ** 0.7 * (mb > 0)
+        if clean.get('foot'):
+            ysm = np.nonzero(mb)[0]; yy_ = np.arange(texh)[:, None]
+            edgew = np.maximum(edgew, np.clip((yy_ - (ysm.max() - (ysm.max() - ysm.min()) * 0.22)) / ((ysm.max() - ysm.min()) * 0.1), 0, 1) * (mb > 0))
+        w = np.clip(cv2.GaussianBlur((np.clip(hz, 0, 1) * edgew).astype(np.float32), (0, 0), 3), 0, 1)[..., None]
+        stone = np.median(big[inner], 0); tl = float(stone @ np.array([0.3, 0.59, 0.11]))
+        lumc = np.clip(lum0, med - 1.2 * sd, med + 0.8 * sd)
+        grey = np.clip(lumc[..., None] / max(tl, 1e-3) * stone, 0, 1)
+        big = big * (1 - w) + grey * w
+        # (beyond the outline (and in a filled notch): the stone's own nearest texel, so nothing of the backdrop is ever sampled)
+        idx = _nd.distance_transform_edt((m_orig == 0) | (mb == 0), return_distances=False, return_indices=True)
+        fillm = ((mb == 0) | (m_orig == 0))
+        big = np.where(fillm[..., None], big[idx[0], idx[1]], big)
+        clean_fx = (w[..., 0] > 0.3).astype(np.uint8)
     # his light out of the paint: how blue each texel is
     r, g, b = big[..., 0], big[..., 1], big[..., 2]
     blue = hue_of(big, hue)
@@ -101,6 +145,8 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
     big_ = np.zeros(n_, bool); big_[1:] = st_[1:, 4] >= texh / 160
     gl = gl * cv2.dilate(big_[lab_].astype(np.uint8), np.ones((5, 5), np.uint8))
     gl = cv2.GaussianBlur(gl, (0, 0), 0.8) * mb
+    if clean is not None:   # (no light left where the drawn haze was, nor in a band along its edge)
+        gl = gl * (1 - cv2.GaussianBlur(clean_fx.astype(np.float32), (0, 0), 4)) * np.clip((cv2.distanceTransform(mb, cv2.DIST_L2, 5) - texh * 0.012) / (texh * 0.01), 0, 1)
     lum = (0.3 * r + 0.59 * g + 0.11 * b)
     # the grooves painted dark slate (as the stone deep in a cut); a faint cool tint kept at their lips
     groove = np.stack([lum * 0.35 + 0.05, lum * 0.35 + 0.05, lum * 0.37 + 0.06], -1)

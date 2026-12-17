@@ -489,14 +489,13 @@ void TickWraiths(RE::PlayerCharacter* a_p, int a_z, const St& a_s, int a_kind, c
 		R.spawnT = 5.0f;
 		if (static_cast<int>(R.foes.size()) < std::min(2, left)) {
 			if (const auto at = TrialSpot(a_p, a_c, 1800.0f, 2600.0f, {}, 0.0f)) {
-				if (auto h = Director::RaiseTrial(*at + RE::NiPoint3{ 0, 0, 40.0f }, true); h) {
+				// (Dec 17, 16:51, his pick "Wispmother": Skyrim's own floating spectre - EncWispMother - made violet, our mist and motes
+				// riding on it - trial/wraith.nif)
+				if (auto h = Director::RaiseTrial(*at + RE::NiPoint3{ 0, 0, 40.0f }, true, 0x00023ABD); h) {
 					R.foes.push_back(h);
-					// (Dec 17, round 2: "Skyrim ghost body + our mist") the zombie's own body a see-through violet ghost, its legs lost in
-					// swirling violet mist and motes (trial/wraith.nif rides on it)
 					Tasks::Later(0.8f, [h] {
 						if (auto a = h.get(); a && a->Get3D()) {
 							if (auto* fx = Violet()) a->ApplyEffectShader(fx, -1.0f);
-							a->SetAlpha(0.35f);
 						}
 					});
 					TrialPiece mist;

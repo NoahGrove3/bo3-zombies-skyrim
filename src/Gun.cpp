@@ -5475,7 +5475,8 @@ namespace coa
 		// over the last; Director brings the body out at 2 s
 		struct RedColumn { WorldFx fx; RE::NiPoint3 at; float t = 0; bool landed = false; float h = -1; WorldFx ground; bool great = false; };
 		std::vector<RedColumn> g_redCols;
-		constexpr float kRedDrop = 1.0f, kRedStand = 1.0f, kRedLift = 1.0f, kRedHigh = 1800.0f, kRedSize = 1.0f;   // (Dec 17: his night-beam picture - tools/trialpieces.py build_beam - at its own size)
+		constexpr float kRedDrop = 0.15f, kRedStand = 1.0f, kRedLift = 2.5f,   // (Dec 17, 16:51: "come down a lot faster, like a lightning strike, and then slowly rise up")
+		                 kRedHigh = 1800.0f, kRedSize = 1.0f;   // (Dec 17: his night-beam picture - tools/trialpieces.py build_beam - at its own size)
 		void RedBeamImpl(const RE::NiPoint3& a_at, bool a_great)
 		{
 			if (g_redCols.size() >= 40) return;
@@ -5530,6 +5531,11 @@ namespace coa
 					Audio::AtPoint(gen::Sound::hit_drill, c.at, 0.0f, 0.3f);
 				}
 				c.fx.Place(c.at + RE::NiPoint3{ 0, 0, up }, m, kRedSize);
+				// ("the lightning should disappear as soon as it touches the ground. So it's just the beam and the particles that go up")
+				if (c.landed) if (auto* o = c.fx.Obj()) {
+					for (const char* nm : { "crackle0", "crackle1", "crackle2", "crackle3" })
+						if (auto* x = o->GetObjectByName(nm)) x->GetFlags().set(RE::NiAVObject::Flag::kHidden);
+				}
 				if (c.landed && c.ground.ok) {   // (its cracks close in on the middle as the column is drawn up)
 					const float g = c.t > kRedDrop + kRedStand ? std::max(0.05f, 1.0f - (c.t - kRedDrop - kRedStand) / kRedLift) : 1.0f;
 					c.ground.Place(c.at, upright, kRedSize * (0.3f + 0.7f * g));

@@ -742,7 +742,7 @@ namespace coa
 			// (an elite lost its portal and the portal's warning with it) it still announces itself as it claws up
 			if (g_elites.contains(a_a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a_a);
 		}
-		constexpr float    kRiseDepth = 115.0f, kRiseTime = 1.5f, kSoulFallSecs = 0.8f, kRedBeamFall = 2.0f;   // (Noah: "make the enemy spawn in a second after the beam touches the ground" - it lands 1 s after the call; 3 s in all)
+		constexpr float    kRiseDepth = 115.0f, kRiseTime = 1.5f, kSoulFallSecs = 0.8f, kRedBeamFall = 1.15f;   // (Dec 17: the beam strikes in 0.15 s; the dead show a second after)   // (Noah: "make the enemy spawn in a second after the beam touches the ground" - it lands 1 s after the call; 3 s in all)
 		void StartRise(RE::Actor* a_actor, RE::PlayerCharacter* a_player)
 		{
 			if (!a_actor || g_risers.size() > 40) {
@@ -1188,6 +1188,7 @@ namespace coa
 			for (const auto& [id, s] : kArrive) if (gen::kEnemies[a_row].id == id) return s;
 			return std::nullopt;
 		}
+		RE::FormID g_spawnBase = 0;   // (a trial's own creature: Skyrim.esm's base in the night's row's place)
 		bool SpawnOne(RE::PlayerCharacter* a_player, int a_force = -1, const RE::NiPoint3* a_at = nullptr)
 		{
 			if (g_devCalm) return false;
@@ -1215,7 +1216,7 @@ namespace coa
 				}
 			}
 
-			auto* npc = ResolveSpawnable(Forms::Enemy(*pick), a_player);
+			auto* npc = g_spawnBase ? RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESNPC>(g_spawnBase, "Skyrim.esm") : ResolveSpawnable(Forms::Enemy(*pick), a_player);
 			if (!npc) {
 				logger::warn("could not resolve {} to an NPC", gen::kEnemies[*pick].id);
 				return false;
@@ -1259,7 +1260,7 @@ namespace coa
 			// which of the new dead it is (Undead.cpp): its body, its gait and its own attacks
 			const std::string_view rowId = kindRow.id;
 			std::optional<Undead::Type> type;
-			if (!kindRow.rig) {
+			if (!kindRow.rig || g_spawnBase) {
 				// a creature from the party's mods: its own body, animations and attacks (no rig, no Undying body type)
 			} else if (rolled) {
 				type = rolled;
@@ -4754,7 +4755,7 @@ namespace coa
 		}
 		// a trial's wave (src/Curse.cpp): one of tonight's dead at a point (or a Thane of the Mound / Bone Jotunn when elite),
 		// beyond the night's usual crowd
-		RE::ActorHandle RaiseTrial(const RE::NiPoint3& a_at, bool a_elite)
+		RE::ActorHandle RaiseTrial(const RE::NiPoint3& a_at, bool a_elite, RE::FormID a_base)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!p || g_phase != Phase::Fighting || Coop::Client() || static_cast<int>(g_alive.size()) >= R.maxAlive + 24) {
@@ -4775,7 +4776,10 @@ namespace coa
 			}
 			std::optional<SummonScope> summon;
 			if (a_elite) summon.emplace();  // (a trial's elite steps out of a portal)
-			if (!row || !SpawnOne(p, static_cast<int>(*row), &a_at)) {
+			g_spawnBase = a_base;
+			const bool ok = row && SpawnOne(p, static_cast<int>(*row), &a_at);
+			g_spawnBase = 0;
+			if (!ok) {
 				return {};
 			}
 			auto a = g_alive.back().handle.get();
