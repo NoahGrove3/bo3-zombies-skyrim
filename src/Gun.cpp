@@ -4157,9 +4157,9 @@ namespace coa
 		}
 		void LightningArc(const RE::NiPoint3& a_from, const RE::NiPoint3& a_to, float a_delay) { g_arcs.push_back({ a_from, a_to, a_delay }); }
 		void RedStrikeImpl(const RE::NiPoint3& a_at);
-		void RedBeamImpl(const RE::NiPoint3& a_at);
+		void RedBeamImpl(const RE::NiPoint3& a_at, bool a_great);
 		void SoulFallImpl(const RE::NiPoint3& a_at, float a_secs);
-		void RedBeam(const RE::NiPoint3& a_at) { RedBeamImpl(a_at); }
+		void RedBeam(const RE::NiPoint3& a_at, bool a_great) { RedBeamImpl(a_at, a_great); }
 		void RedStrike(const RE::NiPoint3& a_at) { RedStrikeImpl(a_at); }
 		void SoulFall(const RE::NiPoint3& a_at, float a_secs) { SoulFallImpl(a_at, a_secs); }
 		void Knock(RE::Actor* a_a, float a_mag) { if (a_a && !a_a->IsDead()) Stagger(a_a, a_mag); }
@@ -5473,15 +5473,16 @@ namespace coa
 		// animation time") the red light of the College's fire pillar alone (its coals, ground plane and swirling arms hidden,
 		// fxmap.ini red_beam.nif), upright and still: let down out of the sky over a second, standing a second, drawn back up
 		// over the last; Director brings the body out at 2 s
-		struct RedColumn { WorldFx fx; RE::NiPoint3 at; float t = 0; bool landed = false; float h = -1; WorldFx ground; };
+		struct RedColumn { WorldFx fx; RE::NiPoint3 at; float t = 0; bool landed = false; float h = -1; WorldFx ground; bool great = false; };
 		std::vector<RedColumn> g_redCols;
 		constexpr float kRedDrop = 1.0f, kRedStand = 1.0f, kRedLift = 1.0f, kRedHigh = 1800.0f, kRedSize = 1.0f;   // (Dec 17: his night-beam picture - tools/trialpieces.py build_beam - at its own size)
-		void RedBeamImpl(const RE::NiPoint3& a_at)
+		void RedBeamImpl(const RE::NiPoint3& a_at, bool a_great)
 		{
 			if (g_redCols.size() >= 40) return;
 			// (Dec 17, round 3: his picture's beam - forked lightning up it, dark red smoke round it, its foot soft so it never shows a
 			// hard cut as it is drawn back up; the ground's cracks a model of their own that stays on the ground)
-			RedColumn c{ WorldFx("CurseOfAlduin\\fx\\night_beam.nif"), a_at };
+			RedColumn c{ WorldFx(a_great ? "CurseOfAlduin\\fx\\night_beam.nif" : "CurseOfAlduin\\fx\\night_beam_green.nif"), a_at };
+			c.great = a_great;
 			if (!c.fx.ok) { if (static int n = 0; n++ < 4) logger::warn("redbeam: night_beam.nif has no look"); return; }
 			g_redCols.push_back(std::move(c));
 			// (Noah, Dec 3: "I want to change the enemy spawn sound effect to something more subtle" - his pick: the same sound, subtle) it
@@ -5524,7 +5525,7 @@ namespace coa
 				}
 				if (!c.landed && c.t >= kRedDrop) {
 					c.landed = true;
-					c.ground = WorldFx("CurseOfAlduin\\fx\\night_beam_ground.nif");
+					c.ground = WorldFx(c.great ? "CurseOfAlduin\\fx\\night_beam_ground.nif" : "CurseOfAlduin\\fx\\night_beam_ground_green.nif");
 					// (Noah: "give them like a beam impact sound effect that's not loud, very subtle")
 					Audio::AtPoint(gen::Sound::hit_drill, c.at, 0.0f, 0.3f);
 				}

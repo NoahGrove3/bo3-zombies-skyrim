@@ -884,13 +884,10 @@ namespace coa
 						r.faded = true;
 						const bool great = Director::IsBoss(a.get()) || g_elites.contains(a->GetFormID());
 						r.t = 0;
-						if (great) {
-							r.anim = 5;
-							Gun::RedStrike({ f.x, f.y, r.floorZ });
-							if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} arrives in a red lightning strike", a->GetFormID(), a->GetName());
-						} else {
-							r.anim = 4, r.delay = Uniform(0.0f, 0.3f);   // (a crowd's beams never all at once)
-						}
+						// (Dec 17, his pick: "Make the green the normal enemies and the red bosses and elites") every arrival comes
+						// down in the night beam - the cursed altar's dark green for the common dead, his red one for elites and bosses
+						(void)great;
+						r.anim = 4, r.delay = Uniform(0.0f, 0.3f);   // (a crowd's beams never all at once)
 						continue;
 					}
 					if (r.t < 6.0f) continue;   // (its body not built yet: it waits, unseen)
@@ -908,7 +905,8 @@ namespace coa
 				if (r.anim == 4 || r.anim == 5) {  // the red beam / the red bolt: it shows in the flash, and hunts at once
 					if (r.anim == 4 && !r.struck && r.t >= r.delay) {
 						r.struck = true;
-						Gun::RedBeam({ a->GetPositionX(), a->GetPositionY(), r.floorZ });
+						const bool great = Director::IsBoss(a.get()) || g_elites.contains(a->GetFormID());
+						Gun::RedBeam({ a->GetPositionX(), a->GetPositionY(), r.floorZ }, great);
 						if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} arrives in a red beam at ({:.0f},{:.0f},{:.0f})", a->GetFormID(), a->GetName(), a->GetPositionX(), a->GetPositionY(), r.floorZ);
 					}
 					const float shows = r.anim == 4 ? r.delay + kRedBeamFall : 0.05f;
@@ -929,7 +927,7 @@ namespace coa
 							a->StopCombat();
 							SafeCombat(a, pc);
 						}
-						if (r.anim == 5 && g_elites.contains(a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a.get());
+						if (g_elites.contains(a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a.get());
 						r.anim = 9, r.t = 0, r.delay = 0.0f, r.beamed = true;   // (it fades in at once, over 0.6 s)
 					}
 					continue;

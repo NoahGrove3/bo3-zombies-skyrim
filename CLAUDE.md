@@ -1015,6 +1015,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the shard make sure the Shape on the front is the same on the back and make the in between the 2 faces thinner so it's not protruding
   out of the model." "The birds wings are separated and makes a line in the wings. The runic symbols and marks should be engraved instead
   of flat and make the dragon skull needs to sit better on the pedestal with purple flames in the eyes not the sparks".
+  The beam's colour (Dec 17, 15:26): "Can you make the enemy beam a dark green color so it matches the cursed echo alter theme" - from
+  the red/green clip, his pick: "Make the green the normal enemies and the red bosses and elites" (fx/night_beam_green.nif for the common
+  dead, fx/night_beam.nif for elites and bosses - the red lightning strike no longer used for their arrival).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

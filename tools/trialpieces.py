@@ -848,7 +848,18 @@ def build_beam():
     ctex = crackle_tex('beam_crackle')
     stex = smoke_tex('beam_smoke')
     gtex = cracks_tex('beam_ground')
-    nif = MESHD / 'fx' / 'night_beam.nif'
+    green_beam_textures()
+    global BEAM_GREEN
+    was = BEAM_GREEN
+    # (Dec 17, his pick: the common dead come down in the cursed altar's dark green, elites and bosses in his red)
+    for BEAM_GREEN, sfx in ((False, ''), (True, '_green')):
+        names = [GT + n + sfx + '.dds' for n in ('beam_core', 'beam_crackle', 'beam_smoke', 'beam_ground')]
+        build_beam_nifs(sfx, *names)
+    BEAM_GREEN = was
+
+
+def build_beam_nifs(sfx, tex, ctex, stex, gtex):
+    nif = MESHD / 'fx' / f'night_beam{sfx}.nif'
     if nif.exists(): nif.unlink()
     rows = [f'out {nif}']
     for i in range(3):
@@ -862,7 +873,7 @@ def build_beam():
             a = 2 * math.pi * (i + 0.5 * ring) / n
             ox, oy = math.cos(a) * rad, math.sin(a) * rad
             cw = rad * 0.9
-            rr = beam_card_rows(f'smoke{ring}_{i}', GT + 'beam_smoke.dds', 1.0, a + math.pi / 2, cw, BEAM_H / (cw * 2 * 2), f'vscroll={spd}', top=0.3)
+            rr = beam_card_rows(f'smoke{ring}_{i}', stex, 1.0, a + math.pi / 2, cw, BEAM_H / (cw * 2 * 2), f'vscroll={spd}', top=0.3)
             rr[0] = rr[0].replace('blend=add', 'blend=alpha')
             out = [rr[0]]
             for line in rr[1:]:
@@ -873,14 +884,14 @@ def build_beam():
                 out.append(line)
             rows += out
     fxwrite(rows, nif)
-    graft(nif, beam_systems(), 'night_beam')
+    graft(nif, beam_systems(), f'night_beam{sfx}')
     # (the ground under it: its own nif, left on the ground)
-    gnif = MESHD / 'fx' / 'night_beam_ground.nif'
+    gnif = MESHD / 'fx' / f'night_beam_ground{sfx}.nif'
     if gnif.exists(): gnif.unlink()
     gw = 300.0
     V, T = quad(-gw, -gw, gw, gw, 0, 0, 1, 1, z=2.0)
     fxwrite([f'out {gnif}'] + shape_rows('ground', gtex, 1.0, V, T, 'pulse=1.6,0.75,1.1'), gnif)
-    graft(gnif, beam_ground_systems(), 'night_beam_ground')
+    graft(gnif, beam_ground_systems(), f'night_beam_ground{sfx}')
 
 
 def beam_systems():
