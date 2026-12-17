@@ -1049,6 +1049,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   as real particle effects in the altar's style (his pictures already in references/eleven2/egg_*.png).
   The three pictures with Skyrim's dragon emblem (spell ring centre, quench stone plate, brazier front): **Our winged dragon** (the
   altar heart stone's own dragon carved there instead). Review: **One reel, all 11**.
+  Clean pictures (18:40, his pick): **Yes, all 11** - ElevenLabs edits of each egg picture with its effects removed (flow "Egg pieces
+  without effects"; he picks each file from D:\un_tmp\egg_refs in the upload widget), the models built from those.
+- **The seal floats; pieces on walkways; sounds tracked (Dec 17, 18:22-18:23):** "make the seal bob up and down slowly while it's
+  floating" (40 units up, 10 up and down over ~5 s); "the placement for them in the game should be along, like in the middle of walkways or
+  paths, so it doesn't phase in anything and that there's space" (Curse.cpp ClearSpot: nothing within 2.5-3.5 m at knee and head height,
+  open air above, level ground - used for the seals and runestones, and for every ground piece placed from now on, the egg pieces too);
+  "We're also going to need sound effects for all of these models that we're finalizing. So make sure that you keep track of which assets
+  need sound effects" - notes/sfx_needed.md, a row for every approved model or effect.
 - **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
   describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
   a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.

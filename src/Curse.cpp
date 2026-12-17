@@ -346,6 +346,29 @@ namespace coa
 			return std::nullopt;
 		}
 
+		// (Dec 17, 18:23, his ask: trial and egg pieces placed "in the middle of walkways or paths, so it doesn't phase in anything and
+		// that there's space") a spot with nothing round it: no wall, fence, cart or tree within a_rad at knee and head height in 16
+		// directions, a_high of open air above, and the ground level all round it (a path or a street, not a slope or a doorway)
+		bool ClearSpot(RE::TESObjectCELL* a_cell, const RE::NiPoint3& a_floor, float a_rad, float a_high)
+		{
+			if (!a_cell) return true;
+			if (RayHit(a_cell, a_floor + RE::NiPoint3{ 0, 0, 20.0f }, a_floor + RE::NiPoint3{ 0, 0, a_high })) return false;
+			for (int k = 0; k < 16; ++k) {
+				const float a = 6.2832f * k / 16.0f;
+				const RE::NiPoint3 d{ std::cos(a) * a_rad, std::sin(a) * a_rad, 0.0f };
+				for (const float h : { 40.0f, 150.0f }) {
+					const RE::NiPoint3 from = a_floor + RE::NiPoint3{ 0, 0, h };
+					if (RayHit(a_cell, from, from + d)) return false;
+				}
+				if (k % 2 == 0) {   // (level: the ground at the edge within half a metre of the middle's)
+					const RE::NiPoint3 e = a_floor + d;
+					const auto down = RayHit(a_cell, e + RE::NiPoint3{ 0, 0, 120.0f }, e - RE::NiPoint3{ 0, 0, 200.0f });
+					if (!down || std::abs(120.0f - *down) > 35.0f) return false;
+				}
+			}
+			return true;
+		}
+
 		[[maybe_unused]] float HealthFrac(RE::PlayerCharacter* a_player)
 		{
 			auto*       av = a_player->AsActorValueOwner();

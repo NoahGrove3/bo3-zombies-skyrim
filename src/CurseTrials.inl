@@ -81,20 +81,30 @@ void SetRing(const RE::NiPoint3& a_c, float a_r, float a_frac, std::string a_hea
 }
 float Flat(const RE::NiPoint3& a, const RE::NiPoint3& b) { return std::hypot(a.x - b.x, a.y - b.y); }
 // open, walkable ground round a point, a_apart from those taken (a few tries a frame)
-std::optional<RE::NiPoint3> TrialSpot(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_c, float a_min, float a_max, const std::vector<TrialPiece>& a_taken, float a_apart)
+std::optional<RE::NiPoint3> TrialSpot(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_c, float a_min, float a_max, const std::vector<TrialPiece>& a_taken, float a_apart, float a_clear = 0.0f)
 {
 	auto* cell = a_p->GetParentCell();
-	for (int k = 0; k < 6; ++k) {
+	// (Dec 17, 18:23: on open, level walkways with room round them - a_clear > 0 - many tries; if none passes, the old open-ground pick)
+	const int tries = a_clear > 0.0f ? 40 : 6;
+	std::optional<RE::NiPoint3> fallback;
+	for (int k = 0; k < tries; ++k) {
 		const float a = Rand01() * 6.2832f, r = a_min + (a_max - a_min) * Rand01();
 		const RE::NiPoint3 q = a_c + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 0.0f };
 		auto w = Walkable(a_p, q, 350.0f);
 		if (!w || std::abs(w->z - a_c.z) > 900.0f) continue;
-		if (cell) if (const auto open = OpenGroundNear(cell, *w)) *w = *open;
 		bool ok = true;
 		for (const auto& t : a_taken) ok &= Flat(t.at, *w) >= a_apart;
-		if (ok) return w;
+		if (!ok) continue;
+		if (a_clear > 0.0f) {
+			if (ClearSpot(cell, *w, a_clear, 420.0f)) return w;
+			if (!fallback && cell) if (const auto open = OpenGroundNear(cell, *w)) fallback = *open;
+			continue;
+		}
+		if (cell) if (const auto open = OpenGroundNear(cell, *w)) *w = *open;
+		return w;
 	}
-	return std::nullopt;
+	if (fallback) logger::info("curse: no clear walkway found - a piece on the best open ground near one");
+	return fallback;
 }
 void Alive(std::vector<RE::ActorHandle>& a_v) { std::erase_if(a_v, [](const RE::ActorHandle& h) { auto a = h.get(); return !a || a->IsDead() || a->IsDisabled(); }); }
 void RiseNear(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_at, float a_min, float a_max, bool a_elite, std::vector<RE::ActorHandle>& a_into, bool a_quiet = false)
@@ -177,7 +187,7 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 	auto& R = g_run;
 	const int n = N(a_kind), blows = std::max(2, Secs(a_kind));
 	if (static_cast<int>(R.pieces.size()) < n) {
-		if (const auto at = TrialSpot(a_p, a_c, 900.0f, 2800.0f, R.pieces, 900.0f)) {
+		if (const auto at = TrialSpot(a_p, a_c, 900.0f, 2800.0f, R.pieces, 900.0f, 250.0f)) {
 			TrialPiece pc;
 			pc.at = *at, pc.gone = (a_s.prog >> R.pieces.size()) & 1, pc.spawnT = 2.0f + Rand01() * 4.0f;
 			R.pieces.push_back(pc);
@@ -308,7 +318,7 @@ void TickStones(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 	auto& R = g_run;
 	const float T = static_cast<float>(std::max(8, Secs(a_kind)));
 	if (R.pieces.size() < 3) {
-		if (const auto at = TrialSpot(a_p, a_c, 700.0f, 1900.0f, R.pieces, 700.0f)) {
+		if (const auto at = TrialSpot(a_p, a_c, 700.0f, 1900.0f, R.pieces, 700.0f, 220.0f)) {
 			TrialPiece pc;
 			pc.at = *at, pc.gone = (a_s.prog >> R.pieces.size()) & 1, pc.ang = Rand01() * 6.2832f;
 			R.pieces.push_back(pc);
