@@ -163,9 +163,9 @@ def solid_systems(name):
         ground = [(math.cos(a) * r, math.sin(a) * r * 0.7, 3.0) for a, r in zip(rng.uniform(0, 2 * math.pi, 120), rng.uniform(10, 130, 120))]
         drips = edge_points('rotseal', True, 120, zmax=110)
         # (round 2: his picture's violet mist pouring off the seal and pooling on the ground, and the rot dripping off its roots)
-        return [sysdef('rot_mist', runes + low, 90, (3.0, 0.9), (12, 4), (10, 6), 5, CURSE_GREEN, 0.07, fade=(0.2, 0.7), scale=(0.7, 2.4), hot=1.3),
-                sysdef('rot_drip', drips, 30, (1.1, 0.3), (0.6, 0.15), (2, 2), -160, CURSE_GREEN, 0.95, fade=(0.05, 0.4), scale=(1.0, 0.5), hot=1.4),
-                sysdef('rot_ground', ground, 60, (3.5, 0.9), (16, 5), (6, 4), 1.0, CURSE_GREEN, 0.05, fade=(0.25, 0.7), scale=(0.8, 2.2))]
+        return [sysdef('rot_mist', runes + low, 90, (3.0, 0.9), (12, 4), (10, 6), 5, CURSE_GREEN, 0.04, fade=(0.2, 0.7), scale=(0.7, 2.4), hot=0.9),
+                sysdef('rot_drip', drips, 30, (1.1, 0.3), (0.6, 0.15), (2, 2), -160, CURSE_GREEN, 0.6, fade=(0.05, 0.4), scale=(1.0, 0.5), hot=1.0),
+                sysdef('rot_ground', ground, 60, (3.5, 0.9), (16, 5), (6, 4), 1.0, CURSE_GREEN, 0.03, fade=(0.25, 0.7), scale=(0.8, 2.2))]
     if name == 'totem':
         # (round 3: the fire burns in the dragon skull's own eyes - fine tongues of violet flame and sparks; smoke curling up off
         #  its brow and horns, as in his picture)
@@ -479,7 +479,7 @@ ASKW = {'totem': dict(paint='glow', glowcut=0.30), 'rotseal': dict(paint='glow')
         'runestone': dict(glowmode='bright', glowcut=0.68, paint='glow', nscale=0.15, clean=dict(foot=0.13, band=0.08, open=0.05)),
         'echoshard': dict(glowmode='bright', glowcut=0.6, nscale=0.1, clean=dict(band=0.03, open=0.02, fill=0.02, dark=0.9, cast=0.12)),
         'markedstone': dict(glowmode='bright', glowcut=0.60, paint='glow', nscale=0.15, clean=dict(band=0.08, open=0.06))}
-EMIT = {'rotseal': 1.3, 'totem': 1.9, 'runestone': 2.4, 'markedstone': 2.4, 'echoshard': 2.0}
+EMIT = {'rotseal': 0.75, 'totem': 1.9, 'runestone': 2.4, 'markedstone': 2.4, 'echoshard': 2.0}
 
 
 ROCK_D, ROCK_N = 'landscape\\mountains\\mountainslab01.dds', 'landscape\\mountains\\mountainslab01_n.dds'
@@ -1040,8 +1040,8 @@ def seal_ring_systems():
         t = np.array([-math.sin(a) * 0.45, math.cos(a) * 0.45, 1.0]); t /= np.linalg.norm(t)
         motes.append((math.cos(a) * r, math.sin(a) * r, z, *map(float, t)))
     MIST = (0.08, 0.46, 0.15)
-    return [sysdef('ring_mist', mist, 110, (4.2, 1.0), (30, 9), (20, 8), 0.5, MIST, 0.08, fade=(0.25, 0.7), scale=(0.7, 1.8), radial=True),
-            sysdef('ring_motes', motes, 45, (2.6, 0.6), (0.4, 0.12), (16, 6), 4, CURSE_GREEN, 1.0, fade=(0.1, 0.6), radial=True, hot=1.6)]
+    return [sysdef('ring_mist', mist, 110, (4.2, 1.0), (30, 9), (20, 8), 0.5, MIST, 0.05, fade=(0.25, 0.7), scale=(0.7, 1.8), radial=True),
+            sysdef('ring_motes', motes, 45, (2.6, 0.6), (0.4, 0.12), (16, 6), 4, CURSE_GREEN, 0.7, fade=(0.1, 0.6), radial=True, hot=1.1)]
 
 
 def seal_emerge_systems():
@@ -1054,13 +1054,13 @@ def seal_emerge_systems():
         burst.append((float(d[0] * 6), float(d[1] * 6), float(8 + d[2] * 6), *map(float, d)))
     disc = [(math.cos(a) * r, math.sin(a) * r, rng.uniform(4, 40)) for a, r in zip(rng.uniform(0, 2 * math.pi, 120), rng.uniform(0, 55, 120))]
     SMOKE = (0.05, 0.30, 0.10)
-    return [sysdef('em_flare', burst, 800, (0.8, 0.3), (0.45, 0.12), (230, 90), -260, (0.30, 0.85, 0.36), 1.0, fade=(0.02, 0.5),
-                   once=0.12, radial=True, hot=1.9),
-            sysdef('em_flash', burst, 160, (0.35, 0.1), (20, 6), (40, 20), 0, CURSE_GREEN, 0.22, fade=(0.05, 0.6), once=0.1, radial=True, hot=1.4),
+    return [sysdef('em_flare', burst, 800, (0.8, 0.3), (0.45, 0.12), (230, 90), -260, (0.30, 0.85, 0.36), 0.75, fade=(0.02, 0.5),
+                   once=0.12, radial=True, hot=1.3),
+            sysdef('em_flash', burst, 160, (0.35, 0.1), (20, 6), (40, 20), 0, CURSE_GREEN, 0.10, fade=(0.05, 0.6), once=0.1, radial=True, hot=1.0),
             sysdef('em_smoke', disc, 170, (1.8, 0.4), (26, 8), (34, 14), 6, SMOKE, 0.2, fade=(0.15, 0.75), scale=(0.5, 2.0),
                    axis=(0, 0, 1), decl=(0.6, 0.3), once=0.9),
-            sysdef('em_motes', disc, 60, (1.6, 0.4), (0.35, 0.1), (26, 10), 8, CURSE_GREEN, 1.0, fade=(0.1, 0.6), axis=(0, 0, 1),
-                   decl=(0.4, 0.3), once=1.2, hot=1.5)]
+            sysdef('em_motes', disc, 60, (1.6, 0.4), (0.35, 0.1), (26, 10), 8, CURSE_GREEN, 0.7, fade=(0.1, 0.6), axis=(0, 0, 1),
+                   decl=(0.4, 0.3), once=1.2, hot=1.1)]
 
 
 def build_sealfx():
