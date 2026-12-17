@@ -53,7 +53,8 @@ def hue_of(big, hue):
     return b - np.maximum(r, g)
 
 
-def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, mask=None, glowcut=0.09):
+def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, mask=None, glowcut=0.09, glowmode='hue', nscale=1.0,
+          paint='hue', fxcut=None):
     """(Dec 17: also the trial pieces - tools/trialpieces.py: any hue of light, any picture, a mask given or cut)"""
     if mask is None: img, m = cutout(REF / pic)
     else: img, m = mask
@@ -70,10 +71,31 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
     mb = cv2.resize(m.astype(np.float32), (texw, texh), interpolation=cv2.INTER_LINEAR)
     mb = (cv2.GaussianBlur(mb, (0, 0), 1.5) > 0.5).astype(np.uint8)
 
+    # (round 2) the magic drawn round it (fire at a stone's foot, mist) taken out of the paint and out of the outline - it is particles now
+    if fxcut is not None:
+        hb = cv2.GaussianBlur(hue_of(big, hue), (0, 0), texh / 400)
+        dtm = cv2.distanceTransform(mb, cv2.DIST_L2, 5)
+        fxm = ((hb > fxcut) & (dtm < texh * 0.06)).astype(np.uint8)
+        fxm = cv2.dilate(fxm, np.ones((9, 9), np.uint8))
+        mb = (mb & (1 - cv2.morphologyEx(fxm, cv2.MORPH_OPEN, np.ones((15, 15), np.uint8)))).astype(np.uint8)
+        n_m, lab_m, st_m, _ = cv2.connectedComponentsWithStats(mb)
+        mb = (lab_m == 1 + st_m[1:, 4].argmax()).astype(np.uint8)
+        b8 = (big * 255).astype(np.uint8)
+        b8 = cv2.inpaint(b8, (fxm & mb).astype(np.uint8), 9, cv2.INPAINT_TELEA)
+        big = b8.astype(np.float32) / 255
+        inner_m = (mb > 0) & (fxm == 0)
+        tint = np.median(big[inner_m], 0); tl = float(tint @ np.array([0.3, 0.59, 0.11]))
+        grey = (big @ np.array([0.3, 0.59, 0.11], np.float32))[..., None] / max(tl, 1e-3) * tint
+        wf = cv2.GaussianBlur(fxm.astype(np.float32), (0, 0), 6)[..., None]
+        big = big * (1 - wf) + np.clip(grey, 0, 1) * wf
     # his light out of the paint: how blue each texel is
     r, g, b = big[..., 0], big[..., 1], big[..., 2]
     blue = hue_of(big, hue)
     gl = np.clip((blue - glowcut) / 0.28, 0, 1)
+    if glowmode == 'bright':   # (pale runes: lines brighter than the stone round them, with a cool cast)
+        lum0 = 0.3 * r + 0.59 * g + 0.11 * b
+        hp = lum0 - cv2.GaussianBlur(lum0, (0, 0), texh / 120)
+        gl = np.clip((lum0 - glowcut) / 0.12, 0, 1) * np.clip((b - r + 0.02) / 0.06, 0, 1) * np.clip(hp / 0.05, 0, 1)
     keepm = cv2.morphologyEx((gl > 0.15).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n_, lab_, st_, _ = cv2.connectedComponentsWithStats(keepm)
     big_ = np.zeros(n_, bool); big_[1:] = st_[1:, 4] >= texh / 160
@@ -83,6 +105,7 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
     # the grooves painted dark slate (as the stone deep in a cut); a faint cool tint kept at their lips
     groove = np.stack([lum * 0.35 + 0.05, lum * 0.35 + 0.05, lum * 0.37 + 0.06], -1)
     gd = cv2.GaussianBlur(np.clip(blue / 0.12, 0, 1), (0, 0), 1.0)[..., None]   # (any blue cast out of the paint, not only the bright light)
+    if paint == 'glow': gd = cv2.GaussianBlur(np.clip(gl * 1.5, 0, 1), (0, 0), 1.2)[..., None] * 0.85
     diff = big * (1 - gd) + groove * gd
     # the glow map: the light's own strength (greyscale), so the game picks its colour
     glow = np.clip(gl * (0.55 + 0.6 * (b if hue == 'blue' else np.maximum(np.maximum(r, g), b))), 0, 1)
@@ -100,7 +123,7 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
     fine = lum - cv2.GaussianBlur(lum, (0, 0), 3)
     units_per_tex = height / texh
     T = thick * (texw * units_per_tex) / 2          # half-thickness at the middle, in game units
-    hz = hgt * T + fine * 0.10 - cv2.GaussianBlur(gl, (0, 0), 2.0) * 0.5
+    hz = (hgt * T + fine * 0.10 - cv2.GaussianBlur(gl, (0, 0), 2.0) * 0.5) * nscale
     gx = cv2.Sobel(hz, cv2.CV_32F, 1, 0, ksize=3) / (8 * units_per_tex)
     gy = cv2.Sobel(hz, cv2.CV_32F, 0, 1, ksize=3) / (8 * units_per_tex)
     n = np.stack([-gx, -gy, np.ones_like(gx)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
@@ -236,6 +259,8 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
         for a, b, c in Fs: f.write(f'f {a + 1}/{a + 1} {b + 1}/{b + 1} {c + 1}/{c + 1}\n')
     F = F + Fs
     print(name, f'{len(V)} verts {len(F)} tris  tex {texw}x{texh}  size {W:.1f} x {2 * T:.1f} x {height:.0f}')
+    Image.fromarray(mb * 255).save(OUT / f'{name}_m.png')
+    return dict(texw=texw, texh=texh, W=W, T=T, height=height, upt=units_per_tex, nr=nr, rim=rim, glow=glow, lum=lum, hgt=hgt)
 
 
 

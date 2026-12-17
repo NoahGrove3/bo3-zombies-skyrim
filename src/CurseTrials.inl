@@ -445,6 +445,10 @@ void TickRavens(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 			const float beat = std::sin(R.t * 5.5f + pc.ph) * (0.35f + 0.3f * std::max(0.0f, std::sin(R.t * 0.4f + pc.ph)));
 			if (auto* wr = o->GetObjectByName("WR")) wr->local.rotate.SetEulerAnglesXYZ(0.0f, beat, 0.0f);
 			if (auto* wl = o->GetObjectByName("WL")) wl->local.rotate.SetEulerAnglesXYZ(0.0f, -beat, 0.0f);
+			// (Dec 17, round 2: the jointed wing - the hand folds a beat behind the shoulder, so each stroke bends through the wing)
+			const float fold = std::sin(R.t * 5.5f + pc.ph - 0.9f) * 0.55f * (0.35f + 0.3f * std::max(0.0f, std::sin(R.t * 0.4f + pc.ph))) / 0.65f;
+			if (auto* wr2 = o->GetObjectByName("WR2")) wr2->local.rotate.SetEulerAnglesXYZ(0.0f, fold, 0.0f);
+			if (auto* wl2 = o->GetObjectByName("WL2")) wl2->local.rotate.SetEulerAnglesXYZ(0.0f, -fold, 0.0f);
 			RE::NiUpdateData ud;
 			o->Update(ud);
 		}
@@ -474,11 +478,30 @@ void TickWraiths(RE::PlayerCharacter* a_p, int a_z, const St& a_s, int a_kind, c
 			if (const auto at = TrialSpot(a_p, a_c, 1800.0f, 2600.0f, {}, 0.0f)) {
 				if (auto h = Director::RaiseTrial(*at + RE::NiPoint3{ 0, 0, 40.0f }, true); h) {
 					R.foes.push_back(h);
-					Tasks::Later(0.8f, [h] { if (auto a = h.get(); a && a->Get3D()) if (auto* fx = Violet()) a->ApplyEffectShader(fx, -1.0f); });
-					Gun::FxBlastSized("dark", *at + RE::NiPoint3{ 0, 0, 120.0f }, 0.9f);
+					// (Dec 17, round 2: "Skyrim ghost body + our mist") the zombie's own body a see-through violet ghost, its legs lost in
+					// swirling violet mist and motes (trial/wraith.nif rides on it)
+					Tasks::Later(0.8f, [h] {
+						if (auto a = h.get(); a && a->Get3D()) {
+							if (auto* fx = Violet()) a->ApplyEffectShader(fx, -1.0f);
+							a->SetAlpha(0.35f);
+						}
+					});
+					TrialPiece mist;
+					mist.foes.push_back(h);
+					mist.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\wraith.nif", *at);
+					R.pieces.push_back(mist);
 				}
 			}
 		}
+	}
+	// (each wraith's mist follows it; gone with it)
+	for (auto& pc : R.pieces) {
+		if (pc.gone || pc.foes.empty()) continue;
+		auto a = pc.foes[0].get();
+		if (!a || a->IsDead() || a->IsDisabled()) { pc.gone = true; Gun::RemoveModel(pc.ref); continue; }
+		pc.ang += a_dt;
+		const float yaw = a->GetAngleZ();
+		Gun::PoseModel(pc.ref, a->GetPosition(), RE::NiPoint3{ std::sin(yaw), std::cos(yaw), 0.0f }, 1.0f);
 	}
 	// outside the light nothing hurts them: whatever was taken comes back at once, with a dark flicker
 	R.hitT = std::max(0.0f, R.hitT - a_dt);
