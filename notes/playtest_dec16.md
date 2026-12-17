@@ -91,3 +91,6 @@ the seals gone - **the Dragon Priest after the fourth**. The twelve (src/CurseTr
 - To test: Tester's Kit > "The twelve trials (the pool)" takes any one up in the city you stand in, at night.
 - (22:39) Hold the Light's rune ring: "The ring looks great" - approved. The rot-seal, totem, runestone, Marked One's stone, Echo Shard and
       spirit raven looks wait on his ElevenLabs references (prompts given; the current ones are placeholders).
+- (22:52) His ElevenLabs references in (references/eleven2/): the Spellsword's six touches, five of the Necromancer's six (necro_ghost not
+      yet), rot_seal, trial_totem, trial_runestone, trial_markedstone, trial_echoshard, spirit_raven. "If you can make the 3D in game version
+      look just as good as the reference I will be very happy. Please dont make any mistakes". Next: prompts for the rest (egg pieces etc.).
