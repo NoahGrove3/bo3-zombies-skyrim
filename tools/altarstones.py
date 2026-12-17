@@ -20,11 +20,11 @@ OUT = ROOT / 'build' / 'altarstones'
 OUT.mkdir(parents=True, exist_ok=True)
 
 # name, picture, height in game units, thickness at the middle (fraction of the width), texture height, grid cells down
-STONES = [('heartstone', 'altar_heartstone.png', 150.0, 0.40, 4096, 80)] + \
-         [(f"runestone{i}", f"altar_runestone_{i}.png", 52.0, 0.42, 2048, 40) for i in range(1, 7)]
+STONES = [(f"runestone{i}", f"altar_runestone_{i}.png", 52.0, 0.42, 2048, 40) for i in range(1, 7)] + [('heartstone', 'altar_heartstone.png', 150.0, 0.40, 4096, 80)]
 
 
 _SESSION = None
+RIM = 0.5          # the rim's half-thickness (of the middle's): a real side wall, not a knife edge
 
 
 def cutout(path):
@@ -138,7 +138,7 @@ def build(name, pic, height, thick, texh, cells):
     V, UV, F = [], [], []
     for side in (0, 1):
         for k, (px, py) in enumerate(allp):
-            d = 0.18 * T if k < nr else depth(px, py)
+            d = RIM * T if k < nr else max(RIM * T, depth(px, py))
             V.append(((px / texw - 0.5) * W, -d if side == 0 else d, (1 - py / texh) * height))
             UV.append((px / texw, 1 - py / texh))
     # front faces toward -y: wind each triangle so its normal points out
@@ -147,22 +147,84 @@ def build(name, pic, height, thick, texh, cells):
         n = np.cross(P1 - P0, P2 - P0)
         if n[1] > 0: b_, c_ = c_, b_
         F.append((a_, b_, c_)); F.append((a_ + nv, c_ + nv, b_ + nv))
-    # the wall round the rim (rim points are 0..nr-1 in order)
-    sgn = 1 if cv2.contourArea(rim.astype(np.float32)) > 0 else -1
+    # the wall round the rim: its own vertices and its own texture strip - along the rim the stone's own rock (a clean patch of it,
+    # tinted to the rim's colour there), and at the front and back edges blended into the face's own edge pixels, so nothing stretches
+    perim = float(np.sum(np.linalg.norm(np.diff(np.vstack([rim, rim[:1]]), axis=0), axis=1)))     # in texels
+    dens = 0.5                                                     # wall texels per face texel
+    sw = int(min(4096, max(512, perim * dens)) // 4 * 4)
+    sh = int(min(1024, max(64, 2 * RIM * T / units_per_tex * dens)) // 4 * 4)
+    # a clean patch of rock (no glow, inside the outline) for the wall's middle
+    P = int(min(texw, texh) * 0.22)
+    best, bp = 1e9, (texw // 2 - P // 2, texh // 2 - P // 2)
+    glb = cv2.blur(glow, (P, P)); mbb = cv2.blur(mb.astype(np.float32), (P, P))
+    for yy in range(P // 2, texh - P // 2, max(8, P // 6)):
+        for xx in range(P // 2, texw - P // 2, max(8, P // 6)):
+            if mbb[yy, xx] > 0.999 and glb[yy, xx] < best: best, bp = glb[yy, xx], (xx - P // 2, yy - P // 2)
+    patch = cv2.cvtColor(diff8, cv2.COLOR_RGB2BGR)[bp[1]:bp[1] + P, bp[0]:bp[0] + P].astype(np.float32) / 255
+    patch = patch[..., ::-1]
+    # (the heart stone is carved nearly all over: its sides take the rune stones' plain rock, the same stone)
+    if name == 'heartstone' and (OUT / 'rock_patch.png').exists():
+        patch = np.asarray(Image.open(OUT / 'rock_patch.png').convert('RGB'), np.float32) / 255
+        patch = cv2.resize(patch, (P, P), interpolation=cv2.INTER_LANCZOS4)
+    elif name == 'runestone1':
+        Image.fromarray((patch * 255).astype(np.uint8)).save(OUT / 'rock_patch.png')
+    tile = np.concatenate([np.concatenate([patch, patch[:, ::-1]], 1), np.concatenate([patch[::-1], patch[::-1, ::-1]], 1)], 0)  # mirror-tiled: seamless
+    th, tw = tile.shape[:2]
+    # the rim's colour all round (the face's edge pixels, a little inside), smoothed along it
+    col_at = np.linspace(0, nr, sw, endpoint=False)
+    rx = np.interp(col_at, np.arange(nr + 1), np.r_[rim[:, 0], rim[0, 0]])
+    ry = np.interp(col_at, np.arange(nr + 1), np.r_[rim[:, 1], rim[0, 1]])
+    cxy = np.array([texw / 2, texh / 2])
+    inw = np.stack([cxy[0] - rx, cxy[1] - ry], 1); inw /= np.linalg.norm(inw, axis=1, keepdims=True) + 1e-6
+    ex, ey = np.clip(rx + inw[:, 0] * 4, 0, texw - 1).astype(int), np.clip(ry + inw[:, 1] * 4, 0, texh - 1).astype(int)
+    diff_f = diff8.astype(np.float32) / 255
+    edge = diff_f[ey, ex]                                           # (sw, 3)
+    edge_s = cv2.GaussianBlur(edge[None], (0, 0), sigmaX=sw / 60, sigmaY=0.1)[0]
+    # the strip: the rock tile at the face's own texel scale, shifted to the rim's colour, blended to the exact edge pixels at both edges
+    ys_, xs_ = np.mgrid[0:sh, 0:sw]
+    # two samplings of the tile at different scales and offsets, mixed by a soft noise, so no repeat reads along the wall
+    ra = tile[((ys_ / dens) % th).astype(int), ((xs_ / dens) % tw).astype(int)]
+    rb = tile[((ys_ / dens * 0.71 + th * 0.37) % th).astype(int), ((xs_ / dens * 0.71 + tw * 0.53) % tw).astype(int)]
+    nz = cv2.resize(np.random.default_rng(7).random((max(2, sh // 48), max(2, sw // 48))).astype(np.float32), (sw, sh), interpolation=cv2.INTER_CUBIC)
+    nz = np.clip((nz - 0.5) * 2.2 + 0.5, 0, 1)[..., None]
+    rock = ra * nz + rb * (1 - nz)
+    rock = rock - tile.mean((0, 1)) + edge_s[None]
+    r = (ys_ + 0.5) / sh
+    wgt = (np.clip(r / 0.28, 0, 1) * np.clip((1 - r) / 0.28, 0, 1))[..., None]
+    wgt = wgt * wgt * (3 - 2 * wgt)
+    strip = np.clip(edge[None] * (1 - wgt) + rock * wgt, 0, 1)
+    Image.fromarray((strip * 255).astype(np.uint8)).save(OUT / f'{name}_side_d.png')
+    sl = strip.mean(-1).astype(np.float32)
+    sx = cv2.Sobel(sl, cv2.CV_32F, 1, 0, ksize=3) / 8 * 3; sy = cv2.Sobel(sl, cv2.CV_32F, 0, 1, ksize=3) / 8 * 3
+    sn = np.stack([-sx, -sy, np.ones_like(sx)], -1); sn /= np.linalg.norm(sn, axis=-1, keepdims=True)
+    Image.fromarray((np.concatenate([sn * 0.5 + 0.5, np.full(sl.shape + (1,), 0.2)], -1) * 255).astype(np.uint8), 'RGBA').save(OUT / f'{name}_side_n.png')
+    Image.fromarray(np.zeros((8, 8), np.uint8)).save(OUT / f'{name}_side_g.png')
+    UVs = []
+    w0 = len(V)
+    for k in range(nr + 1):
+        px, py = rim[k % nr]
+        for side in (0, 1):
+            d = RIM * T
+            V.append(((px / texw - 0.5) * W, -d if side == 0 else d, (1 - py / texh) * height))
+            UVs.append((k / nr, 1 - side))
+    Fs = []
     for k in range(nr):
-        k2 = (k + 1) % nr
-        a0, a1, b0, b1 = k, k2, k + nv, k2 + nv
+        a0, b0, a1, b1 = w0 + 2 * k, w0 + 2 * k + 1, w0 + 2 * k + 2, w0 + 2 * k + 3
         P0, P1, P2 = np.array(V[a0]), np.array(V[a1]), np.array(V[b0])
         n = np.cross(P1 - P0, P2 - P0)
         mid = (P0 + P1) / 2; out = np.array([mid[0], 0, mid[2] - height / 2])
-        if np.dot(n, out) < 0: F.extend([(a0, b0, a1), (a1, b0, b1)])
-        else: F.extend([(a0, a1, b0), (a1, b1, b0)])
+        if np.dot(n, out) < 0: Fs.extend([(a0, b0, a1), (a1, b0, b1)])
+        else: Fs.extend([(a0, a1, b0), (a1, b1, b0)])
+    UV = UV + UVs
     with open(OUT / f'{name}.obj', 'w') as f:
         f.write(f'mtllib none\no {name}\n')
         for x, y, z in V: f.write(f'v {x:.3f} {y:.3f} {z:.3f}\n')
         for u, v in UV: f.write(f'vt {u:.5f} {v:.5f}\n')
         f.write(f'usemtl {name}\n')
         for a, b, c in F: f.write(f'f {a + 1}/{a + 1} {b + 1}/{b + 1} {c + 1}/{c + 1}\n')
+        f.write(f'usemtl {name}_side\n')
+        for a, b, c in Fs: f.write(f'f {a + 1}/{a + 1} {b + 1}/{b + 1} {c + 1}/{c + 1}\n')
+    F = F + Fs
     print(name, f'{len(V)} verts {len(F)} tris  tex {texw}x{texh}  size {W:.1f} x {2 * T:.1f} x {height:.0f}')
 
 

@@ -953,7 +953,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the speed up and slow down to the idle should be smooth. the color change needs to look smoother with smaller higehr quality particles and
   visual effects so it feels magical" (tools/altarfreepreview.py: a soft front climbing ground to stones, fine embers and motes, the stones
   eased up to their peak spin and back). Then (23:54): "make the center stone a little smaller and it should be floating bobing and rotating
-  slowly with the stones above the pillars" (150 tall, floating, bobbing, turning slowly and speeding up with them).
+  slowly with the stones above the pillars" (150 tall, floating, bobbing, turning slowly and speeding up with them). Then (Dec 17, 00:56): "In between the stones
+  textures look stretched can you blend it better?" - each stone's side wall now its own texture strip (tools/altarstones.py): plain rock
+  of the stones' own (the rune stones' clean patch, two samplings mixed so no repeat shows), tinted to the rim's colour, blending into the
+  face's own edge pixels at front and back; the rim a real wall (half the middle's thickness), not a knife edge.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

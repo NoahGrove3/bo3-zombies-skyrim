@@ -77,7 +77,7 @@ def stone_mesh(i, ang, t):
     R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]], np.float32)
     bob = 2.2 * math.sin(t * 1.1 + i * 1.7)
     V = V @ R.T + np.array([x, y, z + 6 + bob], np.float32)
-    F = [(f'rs{i}', a_, b_, c_) for _, a_, b_, c_ in F]
+    F = [(f'rs{i}_side' if m.endswith('_side') else f'rs{i}', a_, b_, c_) for m, a_, b_, c_ in F]
     return (V, T, F, 2 + i)
 
 
@@ -91,7 +91,7 @@ def heart_mesh(ang, t):
     a = math.radians(ang)
     R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]], np.float32)
     V = V @ R.T + np.array([0, 0, HEART_BASE + 3.0 * math.sin(t * 0.8)], np.float32)
-    return (V, T, [('heart', a_, b_, c_) for _, a_, b_, c_ in F], 1)
+    return (V, T, [('heart_side' if m.endswith('_side') else 'heart', a_, b_, c_) for m, a_, b_, c_ in F], 1)
 
 
 def world_pos(cam, Z):
@@ -111,8 +111,8 @@ class Scene:
         pi = 'textures\\CurseOfAlduin\\shrine\\altar_pillars_d.dds'
         self.texs = {pl: (AP.tex_new('altar_platform_d'), AP.tex_new('altar_platform_n'), AP.tex_new('altar_platform_g')),
                      pi: (AP.tex_new('altar_pillars_d'), AP.tex_new('altar_pillars_n'), None),
-                     'heart': load_tex('heartstone')}
-        for i in range(6): self.texs[f'rs{i}'] = load_tex(f'runestone{i + 1}')
+                     'heart': load_tex('heartstone'), 'heart_side': load_tex('heartstone_side')}
+        for i in range(6): self.texs[f'rs{i}'], self.texs[f'rs{i}_side'] = load_tex(f'runestone{i + 1}'), load_tex(f'runestone{i + 1}_side')
         self.cam = AP.Cam((120, -560, 250), (0, 0, 180), 44, RW, RH)
         self.G = AP.gbuffer(self.cam, [(sV, sT, sF, 0)], self.texs)
         self.P = world_pos(self.cam, self.G[0])
