@@ -75,9 +75,8 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
   first and give him an ElevenLabs prompt for its reference picture; no placeholder looks chosen by me (not even "small calls").
 - Ask about every new change before it's built.
 
-- **Usage (Dec 13, 12:38):** "I don't have Claude max anymore I have pro so you need to adjust with the usage change" - work lean:
-  fewer builds (gather fixes into one), fewer installs and game restarts, fewer pictures looked at (one contact sheet, not many
-  tries), and stop at a clean point with a short status rather than running long.
+- **Usage (Dec 17, 13:15, replaces Dec 13's "work lean"):** "You also don't have to worry about my usage because I have the max plan now" -
+  keep going through the work without stopping early to save usage (still one build per round of fixes).
 
 ## 4. The workshop (one permanent artifact)
 
@@ -986,6 +985,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Next, his picks: "lets do them all A-D don't forgot any of them" - after the altar's in-game build (installed **as soon as it's built**),
   preview all four batches: trial pieces (+ Blood Moon's red moon, the night beam), the 11 egg pieces, the 12 Magic-menu models, and the
   five touch palm strikes (fire, frost, shock, sun, arcane) - each beside his pictures, in his altar-particle style.
+  (13:15) "continue with the rest I want to build and include the visual effects for magic and abilities with the new particle textures
+  you made, because those look really good. next to A, and then do B, C, and D." - every magic and ability effect in these batches made
+  with the altar's particle style (fine motes, sparks, dust - tools/altarfx.py's kit), A then B, C, D.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

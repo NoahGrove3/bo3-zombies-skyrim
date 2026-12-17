@@ -45,8 +45,18 @@ def cutout(path):
     return np.asarray(im), m
 
 
-def build(name, pic, height, thick, texh, cells):
-    img, m = cutout(REF / pic)
+def hue_of(big, hue):
+    r, g, b = big[..., 0], big[..., 1], big[..., 2]
+    if hue == 'violet': return np.minimum(r * 1.1, b) - g
+    if hue == 'red': return r - np.maximum(g, b) * 1.15
+    if hue == 'green': return g - np.maximum(r, b)
+    return b - np.maximum(r, g)
+
+
+def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, mask=None, glowcut=0.09):
+    """(Dec 17: also the trial pieces - tools/trialpieces.py: any hue of light, any picture, a mask given or cut)"""
+    if mask is None: img, m = cutout(REF / pic)
+    else: img, m = mask
     ys, xs = np.nonzero(m)
     y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     pad = 6
@@ -62,8 +72,8 @@ def build(name, pic, height, thick, texh, cells):
 
     # his light out of the paint: how blue each texel is
     r, g, b = big[..., 0], big[..., 1], big[..., 2]
-    blue = b - np.maximum(r, g)
-    gl = np.clip((blue - 0.09) / 0.28, 0, 1)
+    blue = hue_of(big, hue)
+    gl = np.clip((blue - glowcut) / 0.28, 0, 1)
     keepm = cv2.morphologyEx((gl > 0.15).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n_, lab_, st_, _ = cv2.connectedComponentsWithStats(keepm)
     big_ = np.zeros(n_, bool); big_[1:] = st_[1:, 4] >= texh / 160
@@ -75,7 +85,7 @@ def build(name, pic, height, thick, texh, cells):
     gd = cv2.GaussianBlur(np.clip(blue / 0.12, 0, 1), (0, 0), 1.0)[..., None]   # (any blue cast out of the paint, not only the bright light)
     diff = big * (1 - gd) + groove * gd
     # the glow map: the light's own strength (greyscale), so the game picks its colour
-    glow = np.clip(gl * (0.55 + 0.6 * b), 0, 1)
+    glow = np.clip(gl * (0.55 + 0.6 * (b if hue == 'blue' else np.maximum(np.maximum(r, g), b))), 0, 1)
 
     # the height: a rounded slab (distance to the rim), the rock's lumps from the light, the grooves sunk
     dt = cv2.distanceTransform(mb, cv2.DIST_L2, 5)
