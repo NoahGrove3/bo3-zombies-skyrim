@@ -94,3 +94,13 @@ the seals gone - **the Dragon Priest after the fourth**. The twelve (src/CurseTr
 - (22:52) His ElevenLabs references in (references/eleven2/): the Spellsword's six touches, five of the Necromancer's six (necro_ghost not
       yet), rot_seal, trial_totem, trial_runestone, trial_markedstone, trial_echoshard, spirit_raven. "If you can make the 3D in game version
       look just as good as the reference I will be very happy. Please dont make any mistakes". Next: prompts for the rest (egg pieces etc.).
+
+## Echo Altar remade - INSTALLED (Dec 17, ~02:00, build f24a48c, game closed)
+- His seven stones from his pictures: the floating centre stone (smaller, bobbing, turning) and six rune stones over the columns.
+- Cursed: runes and cracks dark green, faint flicker, fine green motes low round the platform. Freed: deep blue breathing over 4 s.
+- The freeing (9.5 s): green embers lift off the runes, the blue climbs from the platform to the stones, blue motes stream from the six
+  stones into the heart, a burst of fine sparks and a ring of sparkles over the ground at 3.25 s; the stones spin up ~30x and ease back.
+- Gone (his "None - all new"): the six stones' lightning, the green explosion, the golden rune circle, the old motes, and the wayshrine
+  light beam over a freed altar (not in the approved preview - tell me if you want the beam back).
+- Compass orb and map icons: dark green cursed, deep blue freed.
+- To test: an altar before freeing (green), free one (the 9.5 s freeing), a freed altar later (blue idle), the compass and the map.
