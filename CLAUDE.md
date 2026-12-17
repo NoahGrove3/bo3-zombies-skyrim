@@ -945,6 +945,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   model kept; the pictures give the green-to-blue light, cracks, motes and timing); Blood Moon **Add the red moon** (a big red moon low over
   the city with the red sky); the night beam **Yes, replace them** (every arriving zombie comes down in fx_nightbeam's beam); order **Altar
   first**, then the trials, eggs and menu models - each batch previewed beside his pictures before it goes in game.
+- **The altar's stones (Dec 16, 23:10-23:18):** "write me a prompt for a new center stone you can make that matches the rest of the alter better
+  also for the smaller floating rune stones above the pillars" - his pictures references/eleven2/altar_runestone_1..6.png ("6 different rune
+  stones for the pillars so float and slowly rotate") and altar_heartstone.png; the heart stone's centre had Skyrim's dragon logo - "Ill send
+  another one"; backs **Same carving, mirrored**. Lit by the altar's state (green cursed, blue freed).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
