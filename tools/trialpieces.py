@@ -1025,10 +1025,56 @@ def build_moon():
     fxwrite(rows, nif)
 
 
+# ------------------------------------------------------------------------------------------------ the rot-seal's own dead (Dec 17, 17:36)
+SEAL_RING = 350.0        # (his "a ring within 5 meters around the floating seal": 5 m)
+
+
+def seal_ring_systems():
+    """(his pick "Band of mist") no line on the ground: a low band of the curse's green mist and fine motes turning slowly round
+    the seal at 5 m - drifting along the ring (the game turns the whole band too: src/CurseTrials.inl)"""
+    mist, motes = [], []
+    for a, r, z in zip(rng.uniform(0, 2 * math.pi, 220), rng.normal(SEAL_RING, 18, 220), rng.uniform(4, 24, 220)):
+        t = (-math.sin(a), math.cos(a))
+        mist.append((math.cos(a) * r, math.sin(a) * r, z, t[0], t[1], 0.04))
+    for a, r, z in zip(rng.uniform(0, 2 * math.pi, 160), rng.normal(SEAL_RING, 22, 160), rng.uniform(2, 28, 160)):
+        t = np.array([-math.sin(a) * 0.45, math.cos(a) * 0.45, 1.0]); t /= np.linalg.norm(t)
+        motes.append((math.cos(a) * r, math.sin(a) * r, z, *map(float, t)))
+    MIST = (0.08, 0.46, 0.15)
+    return [sysdef('ring_mist', mist, 110, (4.2, 1.0), (30, 9), (20, 8), 0.5, MIST, 0.08, fade=(0.25, 0.7), scale=(0.7, 1.8), radial=True),
+            sysdef('ring_motes', motes, 45, (2.6, 0.6), (0.4, 0.12), (16, 6), 4, CURSE_GREEN, 1.0, fade=(0.1, 0.6), radial=True, hot=1.6)]
+
+
+def seal_emerge_systems():
+    """(his pick "Green flare + smoke") where one of the seal's dead comes: a burst of green embers, then dark green smoke rolling up,
+    and it walks out of the smoke as it clears (it shows 0.6 s in - src/Director.cpp g_quietArrive). Skyrim's effect shaders cannot
+    draw black (found Dec 13), so the smoke is the curse's darkest green."""
+    burst = []
+    for _ in range(90):
+        d = rng.normal(0, 1, 3); d[2] = abs(d[2]) * 1.4 + 0.3; d /= np.linalg.norm(d)
+        burst.append((float(d[0] * 6), float(d[1] * 6), float(8 + d[2] * 6), *map(float, d)))
+    disc = [(math.cos(a) * r, math.sin(a) * r, rng.uniform(4, 40)) for a, r in zip(rng.uniform(0, 2 * math.pi, 120), rng.uniform(0, 55, 120))]
+    SMOKE = (0.05, 0.30, 0.10)
+    return [sysdef('em_flare', burst, 800, (0.8, 0.3), (0.45, 0.12), (230, 90), -260, (0.30, 0.85, 0.36), 1.0, fade=(0.02, 0.5),
+                   once=0.12, radial=True, hot=1.9),
+            sysdef('em_flash', burst, 160, (0.35, 0.1), (20, 6), (40, 20), 0, CURSE_GREEN, 0.22, fade=(0.05, 0.6), once=0.1, radial=True, hot=1.4),
+            sysdef('em_smoke', disc, 170, (1.8, 0.4), (26, 8), (34, 14), 6, SMOKE, 0.2, fade=(0.15, 0.75), scale=(0.5, 2.0),
+                   axis=(0, 0, 1), decl=(0.6, 0.3), once=0.9),
+            sysdef('em_motes', disc, 60, (1.6, 0.4), (0.35, 0.1), (26, 10), 8, CURSE_GREEN, 1.0, fade=(0.1, 0.6), axis=(0, 0, 1),
+                   decl=(0.4, 0.3), once=1.2, hot=1.5)]
+
+
+def build_sealfx():
+    for nm, fn in (('rotseal_ring', seal_ring_systems), ('seal_emerge', seal_emerge_systems)):
+        nif = MESHD / 'fx' / f'{nm}.nif'
+        nif.parent.mkdir(parents=True, exist_ok=True)
+        if nif.exists(): nif.unlink()
+        graft(nif, fn(), nm)
+
+
 def build(only=None):
     for s in SOLID:
         if not only or s[0] in only: build_solid(*s)
-    for name, fn in (('raven', build_raven), ('wraith', build_wraith), ('beam', build_beam), ('moon', build_moon)):
+    for name, fn in (('raven', build_raven), ('wraith', build_wraith), ('beam', build_beam), ('moon', build_moon), ('sealfx', build_sealfx)):
         if not only or name in only: fn()
 
 

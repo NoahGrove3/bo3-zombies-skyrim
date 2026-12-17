@@ -193,6 +193,12 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 		// (Dec 17, batch A: his rot-seal picture - tools/trialpieces.py) its face turned toward the altar
 		if (!pc.ref.get() && d < 9000.0f) pc.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\rotseal.nif", pc.at);
 		pc.ang += 22.0f * RE::NI_PI / 180.0f * a_dt;
+		// (Dec 17, his pick "Band of mist") its ring 5 m out: a low band of green mist and motes, turning slowly
+		if (!pc.ref2.get() && d < 9000.0f) pc.ref2 = Gun::PlaceModel("CurseOfAlduin\\fx\\rotseal_ring.nif", pc.at);
+		{
+			const float ra = pc.ang * 0.26f;
+			Gun::PoseModel(pc.ref2, pc.at, RE::NiPoint3{ std::cos(ra), std::sin(ra), 0.0f }, 1.0f);
+		}
 		{
 			RE::NiPoint3 away{ pc.at.x - a_c.x, pc.at.y - a_c.y, 0.0f };
 			const float l = std::max(1.0f, std::hypot(away.x, away.y));
@@ -230,7 +236,7 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 				Put(a_z, a_s);
 				Gun::FxBlastSized("lightmassive", pc.at + RE::NiPoint3{ 0, 0, 150.0f }, 0.8f);
 				Forms::Play(gen::Sound::shout_shatter);
-				Gun::RemoveModel(pc.ref);
+				Gun::RemoveModel(pc.ref), Gun::RemoveModel(pc.ref2);
 				const int left = n - std::popcount(static_cast<unsigned>(a_s.prog & ((1 << n) - 1)));
 				logger::info("curse: Purge the Rot - a rot-seal broken ({} left)", left);
 				if (left <= 0) { CompleteTrial(a_z); return; }

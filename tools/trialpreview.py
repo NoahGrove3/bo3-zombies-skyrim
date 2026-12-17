@@ -488,6 +488,64 @@ def moon_frames(secs, out_frames, label):
         out_frames(tone(img), t, label)
 
 
+def sealring_frames(secs, out_frames, label):
+    """(Dec 17, 17:36, his picks) the rot-seal floating over its band of green mist 5 m out, and its own dead coming: a green flare and
+    dark green smoke on the ring, the zombie walking out as it clears (the game's zombie - not drawn here)"""
+    import trialsolids as TS2
+    V, T, F, _ = TP.model_frame('rotseal', True)
+    V = V + np.array([0, 0, 140], np.float32)
+    texs = {'rotseal': load_tex('rotseal'), 'rotseal_side': load_tex('rotseal_side')}
+    g = TS2.fbm(1024, 1024, 77, 6, 24)
+    g = (g - g.min()) / (g.max() - g.min() + 1e-6)
+    earth = np.stack([0.10 + 0.10 * g, 0.09 + 0.08 * g, 0.07 + 0.06 * g], -1)
+    gd = np.dstack([(earth * 255).astype(np.uint8), np.full(g.shape, 255, np.uint8)])
+    gn = np.dstack([np.full(g.shape, 128, np.uint8), np.full(g.shape, 128, np.uint8), np.full(g.shape, 255, np.uint8), np.full(g.shape, 255, np.uint8)])
+    texs['ground'] = (gd, gn, None)
+    S = 900.0
+    GV = np.array([[-S, -S, 0], [S, -S, 0], [S, S, 0], [-S, S, 0]], np.float32)
+    GT = np.array([[0, 1], [1, 1], [1, 0], [0, 0]], np.float32)
+    GF = [('ground', (0, 0), (1, 1), (2, 2)), ('ground', (0, 0), (2, 2), (3, 3))]
+    meshes = [(V, T, F, 0), (GV, GT, GF, 0)]
+    seal = Sim([dict(q, pts=[(p[0], p[1], p[2] + 140) + tuple(p[3:]) for p in q['pts']]) for q in TP.solid_systems('rotseal')])
+    ring = Sim(TP.seal_ring_systems())
+    emerges = []
+    col = np.array((0.10, 0.55, 0.16), np.float32)
+    W_ = 0.10     # (the band turns: radians a second)
+    c, s_ = math.cos(W_ / FPS), math.sin(W_ / FPS)
+    Rz = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1]], np.float32)
+    def turn():
+        for q in ring.parts: q[0] = Rz @ q[0]; q[1] = Rz @ q[1]; q[2] = Rz @ q[2]
+    for k in range(int(3 * FPS)):
+        seal.step(-3 + k / FPS, 1 / FPS); ring.step(-3 + k / FPS, 1 / FPS); turn()
+    nxt = 0.6
+    bg = night_bg()
+    for i in range(int(secs * FPS)):
+        t = i / FPS
+        seal.step(t, 1 / FPS); ring.step(t, 1 / FPS); turn()
+        if t >= nxt:
+            a, r = rng.uniform(0, 2 * math.pi), rng.uniform(150, 320)
+            at = np.array([math.cos(a) * r, math.sin(a) * r, 0], np.float32)
+            e = Sim(TP.seal_emerge_systems(), emit_xf=(lambda at_: (lambda tt: (np.eye(3, dtype=np.float32), at_)))(at))
+            emerges.append([e, t]); nxt = t + 2.4
+        a = math.radians(-18 + 36 * t / secs)
+        eye = (math.sin(a) * 1050, -math.cos(a) * 1050, 430)
+        cam = AP.Cam(eye, (0, 0, 70), 50, RW, RH)
+        Z, alb, nrm, spec, glow, mat = AP.gbuffer(cam, meshes, texs)
+        L = np.array([0.4, -0.6, 0.7], np.float32); L /= np.linalg.norm(L)
+        nd = np.clip((nrm * L).sum(-1), 0, 1)[..., None]
+        img = alb * (np.array([0.62, 0.66, 0.78], np.float32) * nd * 0.9 + 0.22)
+        breathe = 0.8 + 0.35 * (0.5 - 0.5 * math.cos(2 * math.pi * t / 4.0))
+        em = glow.max(-1)[..., None] * col * TP.EMIT['rotseal'] * 0.85 * breathe
+        img = img + em + cv2.GaussianBlur(em, (0, 0), 5) * 0.3
+        img = np.where(np.isinf(Z)[..., None], bg, img)
+        img = img + splat(cam, Z, seal.frame()) + splat(cam, Z, ring.frame())
+        for e in emerges:
+            e[0].step(t - e[1], 1 / FPS)
+            img = img + splat(cam, Z, e[0].frame())
+        emerges = [e for e in emerges if t - e[1] < 3.2]
+        out_frames(tone(img), t, label)
+
+
 # ------------------------------------------------------------------------------------------------ the reel
 PIECES = [
     ('rotseal', 'rot_seal.png', 'Purge the Rot - the rot-seal'),
@@ -499,6 +557,7 @@ PIECES = [
     ('wraith', 'fx_wraith.png', 'The Wraiths - its mist (the body is the zombie itself, a see-through violet ghost)'),
     ('beam', 'fx_nightbeam.png', 'The night beam - the dead come down in it'),
     ('moon', 'fx_bloodmoon.png', 'Blood Moon - the red moon over the city'),
+    ('sealring', 'rot_seal.png', 'Purge the Rot - its own dead: the mist band at 5 m, a green flare and smoke where each comes'),
 ]
 
 
@@ -544,6 +603,7 @@ def main(only):
                 elif name == 'wraith': wraith_frames(SECS, wr, label)
                 elif name == 'beam': beam_frames(SECS * 1.5, wr, label)
                 elif name == 'moon': moon_frames(SECS, wr, label)
+                elif name == 'sealring': sealring_frames(SECS * 2.5, wr, label)
                 tmp = TP.OUT / f'clip_{name}.part.mp4'
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', str(d / '%05d.jpg'), '-c:v', 'libx264', '-preset', 'veryfast',
                                 '-pix_fmt', 'yuv420p', '-crf', '17', str(tmp)], check=True)

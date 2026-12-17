@@ -101,6 +101,8 @@ namespace coa
 		bool                    g_special = false;
 		std::vector<Spawned>    g_alive;
 		// the night's own dead still standing (a trial's extras left out: they never hold a wave up or take its places)
+		struct TimedFx { RE::ObjectRefHandle h; float left; };
+		std::vector<TimedFx> g_timedFx;   // (one-shot effects of ours placed in the world: taken away when done)
 		std::unordered_set<RE::FormID> g_quietArrive;   // (Dec 17, his pick: a rot-seal's dead come "only from the seal" - no beam from the sky)
 		int WaveAlive() { return static_cast<int>(std::count_if(g_alive.begin(), g_alive.end(), [](const Spawned& z) { return !z.extra; })); }
 		std::deque<RE::ActorHandle> g_corpses;
@@ -891,7 +893,13 @@ namespace coa
 						// (Dec 17, his pick: "Make the green the normal enemies and the red bosses and elites") every arrival comes
 						// down in the night beam - the cursed altar's dark green for the common dead, his red one for elites and bosses
 						(void)great;
-						if (g_quietArrive.erase(a->GetFormID())) { r.anim = 5, r.delay = 0.0f; continue; }   // (out of its seal: no beam)
+						if (g_quietArrive.erase(a->GetFormID())) {
+							// (Dec 17, his picks: "Green flare + smoke" on the seal's ring, no beam) the flare and smoke come now; it walks
+							// out of the smoke 0.6 s in, as it clears
+							if (auto h = Gun::PlaceModel("CurseOfAlduin\\fx\\seal_emerge.nif", { a->GetPositionX(), a->GetPositionY(), r.floorZ }); h) g_timedFx.push_back({ h, 3.5f });
+							r.anim = 5, r.delay = 0.6f;
+							continue;
+						}
 						r.anim = 4, r.delay = Uniform(0.0f, 0.3f);   // (a crowd's beams never all at once)
 						continue;
 					}
@@ -914,7 +922,7 @@ namespace coa
 						Gun::RedBeam({ a->GetPositionX(), a->GetPositionY(), r.floorZ }, great);
 						if (static int told = 0; told++ < 20) logger::info("riser: {:08X} {} arrives in a red beam at ({:.0f},{:.0f},{:.0f})", a->GetFormID(), a->GetName(), a->GetPositionX(), a->GetPositionY(), r.floorZ);
 					}
-					const float shows = r.anim == 4 ? r.delay + kRedBeamFall : 0.05f;
+					const float shows = r.anim == 4 ? r.delay + kRedBeamFall : r.delay + 0.05f;
 					if (((r.anim == 5 || r.struck) && r.t >= shows) || a->IsDead()) {
 						// (Noah: "they are half way into the ground then teleport to the surface then start moving ... make the enemies
 						// fade in when they spawn so its not instant") still unseen as it's set on its floor; it fades in over the next
@@ -6763,6 +6771,8 @@ namespace coa
 		void Tick(float a_delta)
 		{
 			TickRedMoon();
+			for (auto& f : g_timedFx) if ((f.left -= a_delta) <= 0.0f) Gun::RemoveModel(f.h);
+			std::erase_if(g_timedFx, [](const TimedFx& f) { return f.left <= 0.0f; });
 			DTReport();
 			DTScope dtAll_("(all)");
 			// (Noah: "my game crashed after I died" - it froze loading back) dead for good, the game is about to load the
