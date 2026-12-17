@@ -267,7 +267,7 @@ namespace coa
 		void             Hazard(const RE::NiPoint3& a_at, float a_delay, float a_radius, float a_share, std::string_view a_look, bool a_stagger);
 		void             HurtPlayer(float a_share, bool a_stagger);
 		void             RaiseAt(const RE::NiPoint3& a_at);
-		RE::ActorHandle  RaiseTrial(const RE::NiPoint3& a_at, bool a_elite, RE::FormID a_base = 0);  // a trial's wave: one more of tonight's dead (or an elite); a_base: Skyrim's own creature in its place (Skyrim.esm)
+		RE::ActorHandle  RaiseTrial(const RE::NiPoint3& a_at, bool a_elite, RE::FormID a_base = 0, bool a_quiet = false);  // a trial's wave: one more of tonight's dead (or an elite); a_base: Skyrim's own creature in its place (Skyrim.esm)
 		void             DevSpawn(std::string_view a_row, int a_count);  // DevTools: raise that undead in front of you
 		void             DevCalm(bool a_on);  // DevTools (filming): no undead rise while on, those up now put away; the night goes on
 		void             DevSpawnAt(std::string_view a_row, const RE::NiPoint3& a_at, float a_yawDeg);  // DevTools: ...at a point, facing yaw

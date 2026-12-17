@@ -42,6 +42,7 @@ namespace coa
 			float           loaded{ 0 };       // seconds it has had its body (nothing is taken off a body still being built)
 			float           noBody{ 0 };       // (Dec 3) seconds without a body while its cell is loaded (WatchBodies)
 			RE::FormID      fid{ 0 };          // (kept: once its handle is gone, its ID still leaves our books)
+			bool            extra{ false };    // (Noah, Dec 17: a trial's dead "should be in addition") never counted in the night's waves
 			// (Noah: "each brute its own unique ability" - the chain hook and the shared scythe gone) the brutes' moves
 			float           dash{ -1.0f };     // a charge / a leap in flight: seconds left
 			float           dashLen{ 0 };
@@ -99,6 +100,9 @@ namespace coa
 		float                   g_breakTimer = 0;
 		bool                    g_special = false;
 		std::vector<Spawned>    g_alive;
+		// the night's own dead still standing (a trial's extras left out: they never hold a wave up or take its places)
+		std::unordered_set<RE::FormID> g_quietArrive;   // (Dec 17, his pick: a rot-seal's dead come "only from the seal" - no beam from the sky)
+		int WaveAlive() { return static_cast<int>(std::count_if(g_alive.begin(), g_alive.end(), [](const Spawned& z) { return !z.extra; })); }
 		std::deque<RE::ActorHandle> g_corpses;
 		std::vector<RE::ObjectRefHandle> g_ashPiles;  // (dawn's aftermath: the dead's ash, cleared by midday)
 		struct Settle
@@ -887,6 +891,7 @@ namespace coa
 						// (Dec 17, his pick: "Make the green the normal enemies and the red bosses and elites") every arrival comes
 						// down in the night beam - the cursed altar's dark green for the common dead, his red one for elites and bosses
 						(void)great;
+						if (g_quietArrive.erase(a->GetFormID())) { r.anim = 5, r.delay = 0.0f; continue; }   // (out of its seal: no beam)
 						r.anim = 4, r.delay = Uniform(0.0f, 0.3f);   // (a crowd's beams never all at once)
 						continue;
 					}
@@ -2240,7 +2245,7 @@ namespace coa
 		float NightProgress()
 		{
 			if (g_phase != Phase::Fighting || g_waves <= 0) return -1.0f;
-			const int   killed = std::max(0, g_waveSpawned - static_cast<int>(g_alive.size()));
+			const int   killed = std::max(0, g_waveSpawned - WaveAlive());
 			const float frac = g_waveSize > 0 ? std::clamp(static_cast<float>(killed) / g_waveSize, 0.0f, 1.0f) : 0.0f;
 			return std::clamp((std::max(0, g_wave - 1) + frac) / static_cast<float>(g_waves), 0.0f, 1.0f);
 		}
@@ -2780,10 +2785,11 @@ namespace coa
 		std::unordered_map<RE::FormID, StuckWatch> g_stuck;
 		void Stragglers(RE::PlayerCharacter* a_player, float a_delta)
 		{
-			if (g_waveSpawned < g_waveSize || g_alive.empty() || g_alive.size() > 4) { g_stuck.clear(); return; }
+			if (g_waveSpawned < g_waveSize || WaveAlive() == 0 || WaveAlive() > 4) { g_stuck.clear(); return; }
 			bool drop = false;
 			std::unordered_set<RE::FormID> gone;
 			for (auto& s : g_alive) {
+				if (s.extra) continue;  // (a trial's own dead: never a wave's straggler)
 				auto a = s.handle.get();
 				if (!a || a->IsDeleted()) { drop = true; continue; }
 				if (a->IsDead() || Director::IsBoss(a.get()) || Director::IsGreat(a.get())) continue;
@@ -2813,8 +2819,9 @@ namespace coa
 				}
 			}
 			if (drop) std::erase_if(g_alive, [&](const Spawned& z) { auto a = z.handle.get(); return !a || a->IsDeleted() || gone.contains(a->GetFormID()); });
-			if (g_alive.size() > 3) return;
+			if (WaveAlive() > 3) return;
 			for (auto& s : g_alive) {
+				if (s.extra) continue;
 				auto a = s.handle.get();
 				if (!a || a->IsDead() || Director::IsBoss(a.get()) || Director::Rising(a.get())) continue;
 				if (!s.straggler) {
@@ -2921,7 +2928,7 @@ namespace coa
 			{
 				static int   lastSpawned = -1, lastAlive = -1, lastWave = -1;
 				static float still = 0;
-				const int alive = static_cast<int>(g_alive.size());
+				const int alive = WaveAlive();
 				// (the audit: a champion out held the watchdog off for good) with the boss or a champion up it waits four minutes,
 				// and the great are brought to you, never crumbled
 				const bool great = g_boss.handle.get() || g_champ.handle.get();
@@ -2987,7 +2994,7 @@ namespace coa
 						g_pause, g_spawnTimer, g_alive.size(), want, Movement::Gliding(), a_player->IsInMidair(), airborne, filmCam);
 				}
 				if (g_waveSpawned > 0) none = 0;
-				if (g_pause <= 0 && !g_bodyStall && (g_spawnTimer -= a_delta) <= 0 && static_cast<int>(g_alive.size()) < want && !Movement::Gliding() && (filmCam || !inAir)) {  // (none dropped in under you while you fly: the crash)
+				if (g_pause <= 0 && !g_bodyStall && (g_spawnTimer -= a_delta) <= 0 && WaveAlive() < want && !Movement::Gliding() && (filmCam || !inAir)) {  // (none dropped in under you while you fly: the crash)
 					const int th = ThemeNowImpl();
 					const int fin = th >= 0 ? gen::kEvents[th].finale : -1;
 					const bool last = g_waveSpawned == g_waveSize - 1;
@@ -3004,7 +3011,7 @@ namespace coa
 				}
 				return;
 			}
-			if (!g_alive.empty()) {
+			if (WaveAlive() > 0) {
 				return;
 			}
 			if (g_wave >= g_waves && Echo::SiegeActive()) {
@@ -3133,7 +3140,7 @@ namespace coa
 			if (since > nightHours) {
 				return;  // (not a night hour)
 			}
-			const int   killed = std::max(0, g_waveSpawned - static_cast<int>(g_alive.size()));
+			const int   killed = std::max(0, g_waveSpawned - WaveAlive());
 			const float frac = g_waveSize > 0 ? std::clamp(static_cast<float>(killed) / static_cast<float>(g_waveSize), 0.0f, 1.0f) : 0.0f;
 			const float p = std::clamp((static_cast<float>(std::max(0, g_wave - 1)) + frac) / static_cast<float>(g_waves), 0.0f, 0.97f);
 			const float target = p * (nightHours - 0.3f);
@@ -4755,7 +4762,7 @@ namespace coa
 		}
 		// a trial's wave (src/Curse.cpp): one of tonight's dead at a point (or a Thane of the Mound / Bone Jotunn when elite),
 		// beyond the night's usual crowd
-		RE::ActorHandle RaiseTrial(const RE::NiPoint3& a_at, bool a_elite, RE::FormID a_base)
+		RE::ActorHandle RaiseTrial(const RE::NiPoint3& a_at, bool a_elite, RE::FormID a_base, bool a_quiet)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!p || g_phase != Phase::Fighting || Coop::Client() || static_cast<int>(g_alive.size()) >= R.maxAlive + 24) {
@@ -4782,6 +4789,8 @@ namespace coa
 			if (!ok) {
 				return {};
 			}
+			g_alive.back().extra = true;  // (beyond the night's waves: never counted in them, never holding one up)
+			if (a_quiet) g_quietArrive.insert(g_alive.back().fid);
 			auto a = g_alive.back().handle.get();
 			return a ? a->GetHandle() : RE::ActorHandle{};
 		}
@@ -6848,13 +6857,14 @@ namespace coa
 				}
 				const bool waving = g_phase == Phase::Fighting && g_waves > 0;
 				h.wave = waving ? g_wave : 0, h.waves = waving ? g_waves : 0, h.waveSize = g_waveSize;
-				h.waveLeft = waving ? std::max(0, g_waveSize - g_waveSpawned) + static_cast<int>(g_alive.size()) : 0;
+				h.waveLeft = waving ? std::max(0, g_waveSize - g_waveSpawned) + WaveAlive() : 0;
 				h.waveRest = g_waveRest;
 				// the last of a wave: where each is (screen), for the HUD's markers
 				h.lastDead.clear();
-				if (waving && g_waveSpawned >= g_waveSize && !g_alive.empty() && g_alive.size() <= 3) {
+				if (waving && g_waveSpawned >= g_waveSize && WaveAlive() > 0 && WaveAlive() <= 3) {
 					if (auto* cam = RE::Main::WorldRootCamera()) {
 						for (auto& sp : g_alive) {
+							if (sp.extra) continue;
 							auto a = sp.handle.get();
 							if (!a || a->IsDead() || a->IsDisabled() || !a->Is3DLoaded()) continue;   // (a mark only over one you can find)
 							RE::NiPoint3 at = a->GetPosition();

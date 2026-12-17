@@ -97,12 +97,12 @@ std::optional<RE::NiPoint3> TrialSpot(RE::PlayerCharacter* a_p, const RE::NiPoin
 	return std::nullopt;
 }
 void Alive(std::vector<RE::ActorHandle>& a_v) { std::erase_if(a_v, [](const RE::ActorHandle& h) { auto a = h.get(); return !a || a->IsDead() || a->IsDisabled(); }); }
-void RiseNear(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_at, float a_min, float a_max, bool a_elite, std::vector<RE::ActorHandle>& a_into)
+void RiseNear(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_at, float a_min, float a_max, bool a_elite, std::vector<RE::ActorHandle>& a_into, bool a_quiet = false)
 {
 	const float a = Rand01() * 6.2832f, r = a_min + (a_max - a_min) * Rand01();
 	const auto w = Walkable(a_p, a_at + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 0.0f }, 500.0f);
 	if (!w) return;
-	if (auto h = Director::RaiseTrial(*w + RE::NiPoint3{ 0, 0, 40.0f }, a_elite); h) a_into.push_back(h);
+	if (auto h = Director::RaiseTrial(*w + RE::NiPoint3{ 0, 0, 40.0f }, a_elite, 0, a_quiet); h) a_into.push_back(h);
 }
 RE::TESEffectShader* Violet() { return RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin); }
 RE::ObjectRefHandle MarkerAt(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_at)
@@ -213,7 +213,8 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 			pc.spawnT = 6.0f;
 			Alive(pc.foes);
 			if (pc.foes.size() < 3) {
-				RiseNear(a_p, pc.at, 120.0f, 300.0f, false, pc.foes);
+				// (Dec 17, his picks: "in addition" to the waves, "only from the seal", inside a ring 5 m round it)
+				RiseNear(a_p, pc.at, 150.0f, 320.0f, false, pc.foes, true);
 				Gun::FxBlastSized("dark", pc.at + RE::NiPoint3{ 0, 0, 120.0f }, 0.7f);
 			}
 		}
@@ -378,12 +379,12 @@ void TickTotems(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 		{   // (Dec 17, round 3, his pick "Skyrim's dragon skull": the game's own skull on our stand, pitched and turned as
 			// tools/trialpieces.py SKULL sets it - build/trialpieces/totem_skull.txt; its runes and eye-fire are in totem.nif)
 			constexpr float kS = 1.3f;
-			const RE::NiPoint3 off{ -7.79f, 4.50f, 47.41f }, dir{ 0.8471f, -0.4891f, 0.2079f };
+			const RE::NiPoint3 off{ -4.33f, 2.50f, 42.98f }, dir{ 0.7344f, -0.4240f, 0.5299f };   // (round 3c: his approved skull, jaw on the drum)
 			const float c = std::cos(pc.ang - 1.5708f), sn = std::sin(pc.ang - 1.5708f);
 			auto turn = [&](const RE::NiPoint3& v) { return RE::NiPoint3{ v.x * c - v.y * sn, v.x * sn + v.y * c, v.z }; };
 			const RE::NiPoint3 at = pc.at + turn(off) * kS;
 			if (!pc.ref2.get()) pc.ref2 = Gun::PlaceModel("Clutter\\DeadAnimals\\DragonBonesSkull01.nif", at);
-			Gun::PoseModel(pc.ref2, at, turn(dir), 0.42f * kS);
+			Gun::PoseModel(pc.ref2, at, turn(dir), 0.46f * kS);
 		}
 		if (Struck(a_p, pc.at + RE::NiPoint3{ 0, 0, 55.0f }, 220.0f, 110.0f, 6000.0f)) {
 			pc.gone = true;
