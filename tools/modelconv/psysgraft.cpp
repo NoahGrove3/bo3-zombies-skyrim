@@ -16,6 +16,7 @@
 //     declination <rad> <var>   bright <emissive scale>   axis <x y z>
 //     max <n>           (the most particles alive at once - the donor's own buffer may be small)
 //     once <seconds>    (births only for that long after the model appears, then none: a one-shot burst)
+//   set world 1                (world-space particles: a moving system leaves a trail)
 //   pointn <mode> x y z nx ny nz   (an emitter point with its own direction: births fly along it - set radial 1 on the sys)
 //     radial 1          (each birth flies along its point's own direction, from pointn lines)
 #include "NifFile.hpp"
@@ -138,6 +139,7 @@ int main(int argc, char** argv)
 		ps->name.get() = y.name;
 		ps->SetTransformToParent(MatTransform());
 		ps->flags &= ~1u;
+		if (y.num.count("world")) ps->isWorldSpace = true;   // (a trail: its births stay where they were born as the system moves)
 		{ std::vector<NiStringRef*> ss; ps->GetStringRefs(ss); for (auto* st : ss) st->SetIndex(H.AddOrFindStringId(st->get())); }
 		// its own node under the weapon's root: PSYS_<name>
 		auto nd = std::make_unique<NiNode>();

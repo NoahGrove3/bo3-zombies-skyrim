@@ -2965,6 +2965,11 @@
   "GLOB:cursedraw_Dawnstar": "0x708",
   "GLOB:cursedraw_Winterhold": "0x709",
   "GLOB:curse_pool": "0x70a",
-  "STAT:curse_motes": "0x70b"
+  "STAT:curse_motes": "0x70b",
+  "SNDR:altar_rise": "0x70c",
+  "SNDR:altar_discover": "0x70d",
+  "SNDR:altar_cursed_loop": "0x70e",
+  "SNDR:altar_freed_loop": "0x70f",
+  "SNDR:altar_freeing": "0x710"
  }
 }

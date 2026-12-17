@@ -59,7 +59,7 @@ def col(c, k=1.0, add=0.0):
     return [min(1.0, x * k + add) for x in c]
 
 
-def sys(name, mode, rate, life, size, speed, grav, c0, cpk, alpha, fade=(0.12, 0.6), scale=(1.0, 0.5), axis=None, decl=None, once=None, radial=False):
+def sys(name, mode, rate, life, size, speed, grav, c0, cpk, alpha, fade=(0.12, 0.6), scale=(1.0, 0.5), axis=None, decl=None, once=None, radial=False, world=False):
     L = [f'sys {name} {DONOR} 2 {mode}', f'set rate {rate}', f'set life {life[0]} {life[1]}', f'set size {size[0]} {size[1]}',
          f'set speed {speed[0]} {speed[1]}', f'set grav {grav}', f'set scale {scale[0]} {scale[1]}',
          'set c1 {:.3f} {:.3f} {:.3f} 0'.format(*c0), 'set c2 {:.3f} {:.3f} {:.3f} {:.3f}'.format(*cpk, alpha),
@@ -70,6 +70,7 @@ def sys(name, mode, rate, life, size, speed, grav, c0, cpk, alpha, fade=(0.12, 0
     # (the donor's buffer holds 102: room for every birth alive at once)
     L.append(f'set max {int(min(4000, max(64, rate * (min(once, life[0] + life[1]) if once else life[0] + life[1]) * 1.3)))}')
     if radial: L.append('set radial 1')
+    if world: L.append('set world 1')
     return L
 
 
@@ -120,5 +121,43 @@ def main():
         sys('freed_ring', 'edge', 6000, (1.3, 0.15), (0.5, 0.1), (360, 12), 0, BLUE, col(BLUE, 1.6, 0.2), 1.0, fade=(0.05, 0.5), once=0.1, radial=True)])
 
 
+
+DUST = (0.20, 0.18, 0.15)
+
+
+def discovery():
+    """(Dec 17, 12:50: "That is absolutely perfect" - the approved discovery, tools/altardiscoverpreview.py) its particles:
+    fx/altar_risedust.nif     fine dust rolling off the platform's rim as it pushes up, a few faint green motes from the cracks (1.8 s)
+    fx/altar_landdust.nif     the ring of dust as the platform lands
+    fx/altar_pillardust.nif   dust round a pillar's socket as it rises (0.55 s), placed at the pillar; altar_pillarpuff its landing
+    fx/altar_trail.nif        a flying stone's green trail - world-space fine sparks, shed for the flight (1.05 s); _heart the heart's
+    fx/altar_lock.nif         the crackle of fine green sparks as a stone locks in; _heart the heart's"""
+    rim = [(math.cos(a) * 205, math.sin(a) * 205, 38.0, math.cos(a), math.sin(a), 0.25) for a in np.linspace(0, 2 * math.pi, 96, endpoint=False)]
+    cracks = [(math.cos(a) * r, math.sin(a) * r, 38.0) for a, r in zip(rng.uniform(0, 2 * math.pi, 60), rng.uniform(150, 230, 60))]
+    write('fx/altar_risedust.nif', {'edge': rim, 'hot': cracks}, [
+        sys('rise_dust', 'edge', 780, (1.4, 0.5), (0.9, 0.3), (30, 20), -14, DUST, col(DUST, 1.0), 0.75, fade=(0.1, 0.7), scale=(0.8, 1.4), once=1.75, radial=True),
+        sys('rise_motes', 'hot', 18, (1.9, 0.5), (0.5, 0.15), (20, 8), 2, GREEN, col(GREEN, 0.5), 0.6, axis=(0, 0, 1), decl=(0.2, 0.2), once=1.75)])
+    write('fx/altar_landdust.nif', {'edge': rim}, [
+        sys('land_dust', 'edge', 4200, (1.2, 0.4), (1.0, 0.3), (85, 55), -14, DUST, col(DUST, 1.0), 0.8, fade=(0.08, 0.7), scale=(0.8, 1.6), once=0.1, radial=True)])
+    sock = [(math.cos(a) * 18, math.sin(a) * 18, 65.0, math.cos(a), math.sin(a), 0.3) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
+    write('fx/altar_pillardust.nif', {'edge': sock}, [
+        sys('pillar_dust', 'edge', 300, (1.1, 0.4), (0.8, 0.25), (24, 16), -12, DUST, col(DUST, 1.0), 0.75, fade=(0.1, 0.7), scale=(0.8, 1.4), once=0.55, radial=True)])
+    write('fx/altar_pillarpuff.nif', {'edge': sock}, [
+        sys('pillar_puff', 'edge', 900, (1.2, 0.4), (0.9, 0.3), (70, 40), -14, DUST, col(DUST, 1.0), 0.8, fade=(0.08, 0.7), scale=(0.8, 1.5), once=0.1, radial=True)])
+    for tag, spread, rate, size in (('', 3.0, 1200, 0.45), ('_heart', 5.0, 1800, 0.55)):
+        pts = [tuple(rng.normal(0, spread, 3)) for _ in range(40)]
+        write(f'fx/altar_trail{tag}.nif', {'hot': pts}, [
+            sys('stone_trail', 'hot', rate, (0.3, 0.12), (size, size * 0.3), (4, 3), -4, GREEN, col(GREEN, 1.35, 0.05), 0.9,
+                fade=(0.05, 0.6), scale=(1.0, 0.4), once=1.05, world=True)])
+    for tag, n, spread in (('', 50, 8.0), ('_heart', 90, 14.0)):
+        pts = [tuple(rng.normal(0, spread, 3)) for _ in range(30)]
+        write(f'fx/altar_lock{tag}.nif', {'hot': pts}, [
+            sys('lock_sparks', 'hot', n / 0.08, (0.55, 0.25), (0.5, 0.15), (140, 80), -40, GREEN, col(GREEN, 2.0, 0.2), 1.0, fade=(0.05, 0.6), scale=(1.0, 0.4), once=0.08)])
+
+
 if __name__ == '__main__':
+    import sys as _s
+    if _s.argv[1:] == ['discovery']:
+        discovery()
+        raise SystemExit
     main()

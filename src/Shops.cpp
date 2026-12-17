@@ -1,4 +1,5 @@
 #include "CurseOfAlduin.h"
+#include "AltarSync.h"
 
 // Mystery Box, perk machines and wall-buys (sheets: objects, locations). Each is placed at runtime next to
 // its town's map marker, snapped to the nearest walkable navmesh point, and re-used if it is already there.
@@ -29,7 +30,7 @@ namespace coa
 		// the freed look is put up), then the motes fade in and the golden rune circle grows from nothing over the altar
 		struct Pulse { RE::ObjectRefHandle shrine; float t; int town; bool burst; bool started; bool toldGrow = false; float burstAt = 0; bool hung = false; bool conv = false; };
 		std::optional<Pulse>                     g_pulse;  // a freed shrine's moment (FreedPulse); t counts down
-		constexpr float                          kPulseSeconds = 9.5f, kPulseCharge = 3.25f, kPulseGrow = 3.2f;   // (Dec 17: the remade freeing - the burst 3.25 s in)
+		constexpr float                          kPulseSeconds = 9.5f, kPulseCharge = 3.28f, kPulseGrow = 3.2f;   // (Dec 17: the remade freeing - the burst 3.25 s in)
 		// the freed look waits for the burst (the charge plays on the cursed altar)
 		bool PulseHolds(int a_town) { return g_pulse && g_pulse->town == a_town && !g_pulse->burst; }
 		// (dev freeloop on a city not yet freed - Noah: "it's still missing the golden rune ... and the blue particles ... those should
@@ -297,15 +298,20 @@ namespace coa
 		}
 		// one piece's colour and strength: a_el the seconds into the freeing (<0: not begun - cursed; a large number: freed), a_d when
 		// the front reaches this piece, a_heart its flare at the burst is the strongest
+		float g_humT0 = 0.0f;   // (the clock when the altar's idle loop began: its glow follows the loop from there)
 		std::pair<RE::NiColor, float> AltarLook(float a_el, float a_d, bool a_heart, float a_clock)
 		{
-			const float flick = 1.0f + 0.07f * std::sin(a_clock * 7.3f) + 0.04f * std::sin(a_clock * 17.1f);
+			// (Noah, Dec 17: "the glow pulsing in rhythm with the idle sound") the cursed glow swells and ebbs with the cursed hum, the
+			// freed one breathes with the freed loop - each read off its own sound (AltarSync.h), in step with where the loop is playing
+			const float ht = a_clock - g_humT0;
+			const float flick = 0.78f + 0.44f * AltarSync::Pulse(AltarSync::kCursedPulse.data(), static_cast<int>(AltarSync::kCursedPulse.size()), AltarSync::kCursedSecs, ht);
 			if (a_el < 0.0f) return { kCurseGreen, flick };
 			const float x = a_el - a_d, k = SmoothStep(0.0f, 1.1f, x);
 			const float front = std::exp(-((x - 0.5f) / 0.22f) * ((x - 0.5f) / 0.22f)) * 1.1f;
-			const float burstAt = 3.25f;
+			const float burstAt = AltarSync::kFreeingBurst;
 			const float blaze = SmoothStep(burstAt - 0.3f, burstAt, a_el) * std::exp(-std::max(0.0f, a_el - burstAt) / 0.9f) * 1.6f;
-			const float breathe = 1.0f + 0.16f * std::sin(6.2832f * (a_clock) / 4.0f) * SmoothStep(5.3f, 6.3f, a_el);
+			const float fp = AltarSync::Pulse(AltarSync::kFreedPulse.data(), static_cast<int>(AltarSync::kFreedPulse.size()), AltarSync::kFreedSecs, ht);
+			const float breathe = 1.0f + (0.32f * fp - 0.16f) * SmoothStep(AltarSync::kFreeingBurst + 2.0f, AltarSync::kFreeingBurst + 3.0f, a_el);
 			const float s = ((1.0f - k) * flick + 1.55f * k + front) * breathe + blaze * (a_heart ? 1.0f : 0.5f);
 			const float w = front * 0.35f;
 			RE::NiColor c{ kCurseGreen.red * (1 - k) + kFreedBlue.red * k, kCurseGreen.green * (1 - k) + kFreedBlue.green * k, kCurseGreen.blue * (1 - k) + kFreedBlue.blue * k };
@@ -1180,11 +1186,17 @@ namespace coa
 		}
 
 		// ---- (Noah, 2026-11-19: "give the echo altar an entrance when first discovering it like the tablet does when it spawns in")
-		// an altar not yet found lies sunk under its own ground; come within about 40 m and the ground shakes, dust bursts and it grinds
-		// up out of the earth, its heart lighting blue as it settles. Found ones are kept (a bit a city); a freed one is found ----
-		constexpr float kRiseDepth = 340.0f, kRiseSecs = 4.2f, kRiseNear = 700.0f;   // (Noah, Dec 17: "activate when a player reaches within 10m of the echo alter")
+		// (Dec 17, 12:50, "That is absolutely perfect" - the approved discovery, tools/altardiscoverpreview.py, its timings in
+		// AltarSync.h from its sounds) an altar not yet found lies under its ground, its seven stones fallen on its sunk platform. Come
+		// within 10 m and the platform pushes up out of the earth, then its six pillars rise out of it one by one, each landing on a
+		// thump of the rise sound; then the stones lift one by one on one smooth curve, glowing green and trailing fine green sparks,
+		// each flaring brightest as it locks in its place on the discovery sound's thuds - the heart last; then the curse's idle ----
+		constexpr float kRiseDepth = 340.0f, kRiseNear = 700.0f;   // (Noah, Dec 17: "activate when a player reaches within 10m of the echo alter")
+		constexpr float kPlatDrop = 44.0f;                         // (the preview's 34, and a little for the ground under it)
+		constexpr float kDiscEnd = AltarSync::kLock[6] + 0.9f;
+		constexpr std::array<std::array<float, 2>, 6> kCols{ { { 194.0f, 0.0f }, { 96.5f, -168.0f }, { -96.6f, -167.5f }, { -193.4f, 0.0f }, { -96.6f, 167.5f }, { 97.6f, 168.0f } } };
 		std::array<float, 16> g_riseT = [] { std::array<float, 16> a{}; a.fill(-1.0f); return a; }();
-		std::array<float, 16> g_riseDust{};
+		std::array<std::uint32_t, 16> g_discDone{};   // which of the discovery's moments have played (bits)
 		std::array<float, 16> g_sinkOff{};   // how far each city's altar is drawn under its ground now (its spinning pieces follow)
 		RE::TESGlobal* SeenGlob() { return RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESGlobal>(gen::kAltarSeen, gen::kPlugin); }
 		bool AltarSeen(int t)
@@ -1209,14 +1221,104 @@ namespace coa
 			RE::NiUpdateData ud;
 			n->Update(ud);
 		}
+		float Smoother(float u) { u = std::clamp(u, 0.0f, 1.0f); return u * u * u * (u * (u * 6 - 15) + 10); }
+		// where the discovery stands a_t seconds in (a_t < 0: not found - all of it under the ground)
+		bool Discovering(int t) { return t >= 0 && t < 16 && (g_riseT[t] >= 0.0f || !AltarSeen(t)); }
+		float DiscT(int t) { return t >= 0 && t < 16 && g_riseT[t] >= 0.0f ? g_riseT[t] : 0.0f; }
+		float PlatOff(float t) { return -kPlatDrop * (1.0f - Smoother((t - 0.25f) / (AltarSync::kPlatLand - 0.25f))); }
+		float PillarOff(int i, float t) { return -AltarSync::kPillarDrop * (1.0f - Smoother((t - (AltarSync::kPillarLand[i] - 0.55f)) / 0.55f)); }
+		// the altar's frame: local +Y its front
+		RE::NiPoint3 AltarLocal(RE::TESObjectREFR* a_altar, float x, float y, float z)
+		{
+			const float a = a_altar->GetAngleZ(), c = std::cos(a), sn = std::sin(a);
+			const auto p = a_altar->GetPosition();
+			return { p.x + x * c + y * sn, p.y - x * sn + y * c, p.z + z };
+		}
+		// the platform's shapes: each pillar's (its base, column and top) found by where it stands, the rest the platform
+		struct ShrineShapes { RE::NiAVObject* root{ nullptr }; std::vector<std::pair<RE::NiAVObject*, int>> parts; std::vector<float> baseZ; };
+		std::array<ShrineShapes, 16> g_shrineShapes;
+		void PoseShrine(int a_town, RE::TESObjectREFR* a_platform, float a_t)
+		{
+			auto* root = a_platform ? a_platform->Get3D() : nullptr;
+			if (!root || a_town < 0 || a_town >= 16) return;
+			auto& ss = g_shrineShapes[a_town];
+			if (ss.root != root) {
+				ss = {};
+				ss.root = root;
+				const float a = a_platform->GetAngleZ(), c = std::cos(a), sn = std::sin(a);
+				const auto pp = a_platform->GetPosition();
+				RE::BSVisit::TraverseScenegraphGeometries(root, [&](RE::BSGeometry* g) {
+					const auto w = g->worldBound.center - pp;
+					const float lx = w.x * c - w.y * sn, ly = w.x * sn + w.y * c;   // (the inverse of AltarLocal)
+					int pil = -1;
+					for (int i = 0; i < 6; ++i)
+						if (std::hypot(lx - kCols[i][0], ly - kCols[i][1]) < 45.0f) pil = i;
+					ss.parts.push_back({ g, pil });
+					ss.baseZ.push_back(g->local.translate.z);
+					return RE::BSVisit::BSVisitControl::kContinue;
+				});
+			}
+			const float po = a_t < 0 ? -kPlatDrop : PlatOff(a_t);
+			bool moved = false;
+			for (std::size_t k = 0; k < ss.parts.size(); ++k) {
+				auto [o, pil] = ss.parts[k];
+				const float off = po + (pil < 0 ? 0.0f : (a_t < 0 ? -AltarSync::kPillarDrop : PillarOff(pil, a_t)));
+				const float want = ss.baseZ[k] + off;
+				if (std::abs(o->local.translate.z - want) > 0.05f) o->local.translate.z = want, moved = true;
+			}
+			if (moved) {
+				RE::NiUpdateData ud;
+				root->Update(ud);
+			}
+		}
+		// a stone in flight (index 0-5 the rune stones, 6 the heart): its centre and turn a_t seconds into the discovery, from lying
+		// fallen on the platform to its own place (a_home, its bob included) on one eased curve - no snap at either end
+		bool StonePose(RE::TESObjectREFR* a_altar, int q, float a_t, const RE::NiPoint3& a_home, float a_homeYaw, RE::NiPoint3& a_at, RE::NiMatrix3& a_rot)
+		{
+			const float lock = AltarSync::kLock[q];
+			if (a_t >= lock) return false;
+			const float u = std::clamp((a_t - (lock - AltarSync::kLift)) / AltarSync::kLift, 0.0f, 1.0f), e = Smoother(u);
+			const auto& f = AltarSync::kFallen[q];
+			const float halfT = q == 6 ? 18.0f : 6.0f;
+			const auto lying = AltarLocal(a_altar, f[0], f[1], AltarSync::kTop + halfT + PlatOff(a_t));
+			a_at = lying * (1.0f - e) + a_home * e + RE::NiPoint3{ 0, 0, 40.0f * std::sin(RE::NI_PI * e) };
+			RE::NiMatrix3 rz, rx;
+			rz.SetEulerAnglesXYZ(0.0f, 0.0f, -(a_homeYaw + f[2] * RE::NI_PI / 180.0f * (1.0f - e)));
+			rx.SetEulerAnglesXYZ(-RE::NI_PI * 0.5f * (1.0f - e), 0.0f, 0.0f);   // (on its back -> upright)
+			a_rot = rz * rx;
+			return true;
+		}
+		// a piece's light through the discovery (index 0 the platform, 1 the heart, 2-7 the rune stones; -1 when no discovery runs):
+		// dark until it lifts, a steady green swelling as it flies, brightest as it locks in, settling; the platform last, from the heart
+		float DiscGlow(int a_town, int i)
+		{
+			if (!Discovering(a_town)) return -1.0f;
+			if (g_riseT[a_town] < 0.0f) return 0.0f;
+			const float t = g_riseT[a_town];
+			if (i == 0) return Smoother((t - (AltarSync::kLock[6] + 0.25f)) / 1.2f);
+			const int q = i == 1 ? 6 : i - 2;
+			const float lock = AltarSync::kLock[q];
+			if (t >= lock) { const float k = t - lock; return (1.0f + 2.6f * std::exp(-k / 0.4f)) * std::min(1.0f, 0.9f + k / 0.06f); }
+			if (t > lock - AltarSync::kLift) { const float u = (t - (lock - AltarSync::kLift)) / AltarSync::kLift; return 0.9f * Smoother(u / 0.25f) * (0.75f + 0.35f * u); }
+			return 0.0f;
+		}
+		bool IsStoneOrPlatform(RE::TESBoundObject* b)
+		{
+			if (!b) return false;
+			if (b == Forms::Ours(gen::kHeartStone) || b == Forms::Ours(gen::kAltarPlatform)) return true;
+			for (int q = 0; q < 6; ++q) if (b == Forms::Ours(gen::kPillarRock[q])) return true;
+			return false;
+		}
+		// the altar's other pieces (its touch, its motes): under the ground until the stones are in
 		void SinkAltar(std::size_t a_index, RE::TESObjectREFR* a_main, float a_off)
 		{
-			if (const int t = gen::kLocations[a_index].town; t >= 0 && t < 16) g_sinkOff[t] = a_off;
+			if (const int t = gen::kLocations[a_index].town; t >= 0 && t < 16) g_sinkOff[t] = 0.0f;
 			SinkDrawn(a_main, a_off);
 			const int obj = gen::kLocations[a_index].object;
 			RE::TES::GetSingleton()->ForEachReferenceInRange(a_main, 450.0f, [&](RE::TESObjectREFR* r) {
 				if (!r || r == a_main || r->IsDeleted()) return RE::BSContainer::ForEachResult::kContinue;
 				auto* b = r->GetBaseObject();
+				if (IsStoneOrPlatform(b)) return RE::BSContainer::ForEachResult::kContinue;
 				for (const auto& d : gen::kDress) {
 					if (d.object != obj) continue;
 					if (auto* ob = Forms::Ours(d.formId); ob && b == ob) {
@@ -1227,8 +1329,31 @@ namespace coa
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
 		}
+		// a particle system of the discovery's at a point in the altar's frame (AltarFxAt's, moved)
+		void AltarFxOff(RE::TESObjectREFR* a_altar, const char* a_model, float a_life, float x, float y)
+		{
+			if (!a_altar || g_altarFx.size() > 24) return;
+			auto h = Gun::PlaceModel(std::string("CurseOfAlduin\\") + a_model, AltarLocal(a_altar, x, y, 0.0f));
+			if (h) g_altarFx.push_back({ h, a_altar->GetAngleZ(), a_life });
+		}
+		// the flying stones' trails: world-space sparks, their system carried along with the stone
+		struct Trail { RE::ObjectRefHandle ref; int town; int q; float left; };
+		std::vector<Trail> g_trails;
+		std::array<std::array<RE::NiPoint3, 7>, 16> g_stoneAt{};   // where each stone was drawn this frame (the trails follow)
+		void TickTrails(float a_dt)
+		{
+			for (auto& tr : g_trails) {
+				tr.left -= a_dt;
+				auto r = tr.ref.get();
+				if (!r) { tr.left = -1; continue; }
+				if (tr.left > 0.6f && r->Get3D()) Gun::PoseModel(tr.ref, g_stoneAt[tr.town][tr.q], RE::NiPoint3{ 0, 1, 0 }, 1.0f);
+				if (tr.left <= 0) r->Disable(), r->SetDelete(true);
+			}
+			std::erase_if(g_trails, [](const Trail& t) { return t.left <= 0; });
+		}
 		void TickRise(RE::PlayerCharacter* a_p, float a_dt)
 		{
+			TickTrails(a_dt);
 			if (!a_p || Coop::Client()) return;
 			static float scan = 0;
 			const bool   rescan = (scan -= a_dt) <= 0;
@@ -1241,37 +1366,50 @@ namespace coa
 				const int t = loc.town;
 				const auto pos = r->GetPosition();
 				float&     rt = g_riseT[t];
+				static std::array<RE::ObjectRefHandle, 16> plat;
+				if (rescan || !plat[t].get()) {
+					if (auto* pf = FindAltarParts(r.get()).platform) plat[t] = pf->CreateRefHandle();
+				}
+				auto pfr = plat[t].get();
 				if (rt < 0 && !AltarSeen(t)) {
-					if (rescan) SinkAltar(i, r.get(), -kRiseDepth);   // (hidden: drawn under its ground, its pieces with it)
-					else SinkDrawn(r.get(), -kRiseDepth);
+					if (rescan) SinkAltar(i, r.get(), -kRiseDepth);   // (hidden: its touch and motes under the ground)
+					PoseShrine(t, pfr.get(), -1.0f);
 					if (a_p->GetWorldspace() != r->GetWorldspace() || a_p->GetPosition().GetDistance(pos) > kRiseNear) continue;
 					// found: it rises
 					SetAltarSeen(t);
-					rt = 0.0f, g_riseDust[t] = 0.0f;
-					Audio::AtPoint(gen::Sound::boss_quake, pos, 0.0f, 1.0f);
-					Audio::AtPoint(gen::Sound::rise_dig, pos, 0.3f, 1.0f);
-					if (Settings::ScreenShake()) RE::ShakeCamera(0.55f, pos, kRiseSecs);
+					rt = 0.0f, g_discDone[t] = 0;
+					Audio::AtPoint(gen::Sound::altar_rise, pos, 0.0f, 1.0f);
+					if (Settings::ScreenShake()) RE::ShakeCamera(0.3f, pos, AltarSync::kPillarLand[5]);
 					logger::info("shops: the Echo Altar of {} found - it rises", gen::kTowns[t]);
 				}
 				if (rt < 0) continue;
 				rt += a_dt;
-				const float u = std::clamp(rt / kRiseSecs, 0.0f, 1.0f);
-				const float e = u * u * (3.0f - 2.0f * u);
-				const float jitter = u < 1.0f ? std::sin(rt * 47.0f) * 2.5f * (1.0f - u) : 0.0f;   // (it judders as it grinds up)
-				SinkAltar(i, r.get(), -kRiseDepth * (1.0f - e) + jitter);
-				if ((g_riseDust[t] -= a_dt) <= 0 && u < 0.95f) {
-					g_riseDust[t] = 0.7f;
-					static std::mt19937 rr{ std::random_device{}() };
-					std::uniform_real_distribution<float> ang(0.0f, 6.2832f);
-					const float a = ang(rr);
-					Gun::FxBlast("giantslam", { pos.x + std::cos(a) * 160.0f, pos.y + std::sin(a) * 160.0f, pos.z + 60.0f });
+				auto once = [&](int bit, float at) { if (rt < at || (g_discDone[t] >> bit & 1)) return false; g_discDone[t] |= 1u << bit; return true; };
+				PoseShrine(t, pfr.get(), rt);
+				if (once(0, 0.25f)) AltarFxAt(r.get(), "fx\\altar_risedust.nif", 4.0f);
+				if (once(1, AltarSync::kPlatLand)) AltarFxAt(r.get(), "fx\\altar_landdust.nif", 3.0f);
+				for (int k = 0; k < 6; ++k) {
+					if (once(2 + k, AltarSync::kPillarLand[k] - 0.55f)) AltarFxOff(r.get(), "fx\\altar_pillardust.nif", 3.0f, kCols[k][0], kCols[k][1]);
+					if (once(8 + k, AltarSync::kPillarLand[k])) AltarFxOff(r.get(), "fx\\altar_pillarpuff.nif", 3.0f, kCols[k][0], kCols[k][1]);
 				}
-				if (u >= 1.0f) {
+				if (once(14, AltarSync::kRise)) Audio::AtPoint(gen::Sound::altar_discover, pos, 0.0f, 1.0f);
+				for (int q = 0; q < 7; ++q) {
+					const bool heart = q == 6;
+					if (once(15 + q, AltarSync::kLock[q] - AltarSync::kLift + 0.03f) && g_trails.size() < 16) {
+						if (auto h = Gun::PlaceModel(heart ? "CurseOfAlduin\\fx\\altar_trail_heart.nif" : "CurseOfAlduin\\fx\\altar_trail.nif", g_stoneAt[t][q]); h)
+							g_trails.push_back({ h, t, q, AltarSync::kLift + 0.6f });
+					}
+					if (once(22 + q, AltarSync::kLock[q])) {
+						auto h = Gun::PlaceModel(heart ? "CurseOfAlduin\\fx\\altar_lock_heart.nif" : "CurseOfAlduin\\fx\\altar_lock.nif", g_stoneAt[t][q]);
+						if (h) g_altarFx.push_back({ h, r->GetAngleZ(), 2.0f });
+					}
+				}
+				// (its touch and the curse's motes come up once the stones are in)
+				SinkAltar(i, r.get(), rt < AltarSync::kLock[6] + 0.4f ? -kRiseDepth : 0.0f);
+				if (rt >= kDiscEnd) {
 					rt = -1.0f;
 					SinkAltar(i, r.get(), 0.0f);
-					Gun::ElemBurst(1, pos + RE::NiPoint3{ 0, 0, kOrbZ }, 1.6f, 0.0f, 1.2f);   // (its heart lights, blue)
-					Gun::FxBlast("light", pos + RE::NiPoint3{ 0, 0, kOrbZ });
-					Forms::PlayAt(gen::Sound::coffer_open, r.get());
+					PoseShrine(t, pfr.get(), 100.0f);
 					logger::info("shops: the Echo Altar of {} has risen", gen::kTowns[t]);
 				}
 			}
@@ -2396,7 +2534,7 @@ namespace coa
 					auto* pl = RE::PlayerCharacter::GetSingleton();
 					if (r && pl && r->Is3DLoaded() && pl->GetPosition().GetDistance(r->GetPosition()) < 2500.0f) {
 						g_pulse->started = true;
-						Forms::PlayAt(gen::Sound::coffer_charge, r.get());
+						Forms::PlayAt(gen::Sound::altar_freeing, r.get());   // (Dec 17: its burst lands on the flare)
 						AltarFxAt(r.get(), "fx\\altar_wake.nif", 5.0f);   // (the awakening: green embers lifting off the runes)
 						std::string city(gen::kTowns[g_pulse->town]);
 						for (auto& ch : city) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
@@ -2447,8 +2585,6 @@ namespace coa
 							// light burst itself, in blue (fxmap.ini altar_burst)
 							(void)at;
 							AltarFxAt(r.get(), "fx\\altar_freed.nif", 3.2f);   // (the burst of fine sparks and the ring rolling out over the ground)
-							Forms::Play(gen::Sound::nuke);
-							Forms::PlayAt(gen::Sound::shout_toll, r.get());
 							// (Noah: "I don't see the particles coming from the echo altar base or the golden rune" - 2 found by the altar,
 							// both with a model, neither drawn: a model given to a piece by hand never joined the scene) the rune and
 							// motes from before are taken away here and laid again fresh, so the game gives them their models
@@ -2686,7 +2822,8 @@ namespace coa
 						auto r = l.pieces[i].get();
 						if (!r || !r->Is3DLoaded()) continue;
 						const float d = i == 0 ? 0.3f : i == 1 ? 1.3f : 1.75f + 0.1f * static_cast<float>(i - 2);
-						const auto [c, m] = AltarLook(el, d, i == 1, clock);
+						auto [c, m] = AltarLook(el, d, i == 1, clock);
+						if (const float g = DiscGlow(l.town, i); g >= 0.0f) m *= g;   // (the discovery: lit as each piece locks in)
 						AltarTint(r.get(), c, m);
 					}
 				}
@@ -2745,10 +2882,35 @@ namespace coa
 						}
 					}
 					const float sink = s.town >= 0 && s.town < 16 ? g_sinkOff[s.town] : 0.0f;
+					const float ph = static_cast<float>(reinterpret_cast<std::uintptr_t>(node) % 628) * 0.01f;
+					const float bob = std::sin(clock * (s.degPerSec > 20.0f ? 1.3f : 0.7f) + ph) * (s.degPerSec > 20.0f ? 4.0f : 9.0f);
+					// (Dec 17, the approved discovery) an altar's stone still lying on its platform, or in flight to its place: posed by
+					// the discovery (StonePose); it turns again from where it locks in
+					if (Discovering(s.town)) {
+						int q = -1;
+						auto* sb = r->GetBaseObject();
+						if (sb && sb == Forms::Ours(gen::kHeartStone)) q = 6;
+						for (int k = 0; k < 6; ++k) if (sb && sb == Forms::Ours(gen::kPillarRock[k])) q = k;
+						auto* al = q >= 0 ? Placed(s.town, 0) : nullptr;
+						if (al) {
+							const auto home = RE::NiPoint3{ r->GetPosition().x, r->GetPosition().y, s.baseZ + bob };
+							RE::NiPoint3 at;
+							RE::NiMatrix3 rot;
+							if (StonePose(al, q, DiscT(s.town), home, s.ang, at, rot)) {
+								node->local.translate = at;
+								node->local.rotate = rot;
+								g_stoneAt[s.town][q] = at;
+								RE::NiUpdateData ud;
+								node->Update(ud);
+								continue;
+							}
+							g_stoneAt[s.town][q] = home;
+							node->local.translate.x = home.x, node->local.translate.y = home.y;
+						}
+					}
 					s.ang += s.degPerSec * boost * RE::NI_PI / 180.0f * a_delta;
 					node->local.rotate.SetEulerAnglesXYZ(0.0f, 0.0f, -s.ang);
-					const float ph = static_cast<float>(reinterpret_cast<std::uintptr_t>(node) % 628) * 0.01f;
-					node->local.translate.z = s.baseZ + sink + std::sin(clock * (s.degPerSec > 20.0f ? 1.3f : 0.7f) + ph) * (s.degPerSec > 20.0f ? 4.0f : 9.0f);  // floating
+					node->local.translate.z = s.baseZ + sink + bob;  // floating
 					RE::NiUpdateData ud;
 					node->Update(ud);
 					if (auto* hb = r->GetBaseObject(); hb && (hb == Forms::Ours(gen::kHeartStone) || hb == Forms::Ours(gen::kHeartStoneLit))) {  // the altar's heart stone: the nearest one is the one you look into
@@ -2765,20 +2927,35 @@ namespace coa
 			{
 				bool&        humming = g_humming;
 				static float vol = 0;
+				static int   playing = -1;   // (which loop: 0 the cursed hum, 1 the freed)
 				constexpr float kFar = 2200.0f, kNear = 260.0f;
 				float want = 0;
+				int   which = 0;
 				if (orbRef && orbDist < kFar) {
 					const float t = std::clamp((kFar - orbDist) / (kFar - kNear), 0.0f, 1.0f);
 					want = t * t * (3 - 2 * t);
 					want *= want;  // (faint for a long way, rising as you come close)
+					// (Noah, Dec 17: "the freeing and idle sounds for cursed and freed") its own loop by its state; through its discovery
+					// silent until the stones are in, then fading in
+					for (int t2 = 0; t2 < static_cast<int>(gen::kTowns.size()); ++t2) {
+						auto* al = Placed(t2, 0);
+						if (!al || al->GetPosition().GetDistance(orbRef->GetPosition()) > 600.0f) continue;
+						which = FreedLook(t2) && !PulseHolds(t2) ? 1 : 0;
+						if (t2 < 16 && Discovering(t2)) want *= g_riseT[t2] < 0 ? 0.0f : SmoothStep(AltarSync::kIdleAt, AltarSync::kIdleAt + 1.5f, g_riseT[t2]);
+						break;
+					}
+				}
+				if (humming && playing != which) {   // (freed: the cursed hum gives way to the freed loop)
+					Audio::LoopStop(Audio::kLoopShrine, 300);
+					humming = false;
 				}
 				if (!humming) vol = 0;
 				const float step = 0.35f * a_delta;
 				vol += std::clamp(want - vol, -step, step);
 				if (!humming && want > 0.001f && orbRef) {
 					// (on you - its loudness is the distance: a sound placed nowhere played at the world's origin, unheard)
-					Audio::LoopStart(Audio::kLoopShrine, gen::Sound::shrine_hum, RE::PlayerCharacter::GetSingleton());
-					humming = true;
+					Audio::LoopStart(Audio::kLoopShrine, which ? gen::Sound::altar_freed_loop : gen::Sound::altar_cursed_loop, RE::PlayerCharacter::GetSingleton());
+					humming = true, playing = which, g_humT0 = clock;
 				}
 				if (humming) {
 					Audio::LoopVolume(Audio::kLoopShrine, vol);

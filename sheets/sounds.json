@@ -16128,6 +16128,96 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 15) a beam let go, running out"
+  },
+  {
+   "id": "altar_rise",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_altar_rise",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_rise_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_rise_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 17, his approved discovery) the Echo Altar rises out of the ground: the platform, then its six pillars (ElevenLabs, made for him)"
+  },
+  {
+   "id": "altar_discover",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_altar_discover",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_discover_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_discover_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 17) the altar's seven stones lift and lock into place, the heart last"
+  },
+  {
+   "id": "altar_cursed_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_altar_cursed_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_cursed_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_cursed_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 17) a cursed altar's idle hum - its green glow swells and ebbs with it"
+  },
+  {
+   "id": "altar_freed_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_altar_freed_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_freed_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_freed_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 17) a freed altar's idle - its blue runes breathe with it"
+  },
+  {
+   "id": "altar_freeing",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_altar_freeing",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_freeing_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\23_Dec17\\altar_freeing_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 17) the freeing - the heart's flare lands on its burst (3.28 s)"
   }
  ]
 }

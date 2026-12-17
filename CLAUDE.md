@@ -982,6 +982,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (build/altarsfx/rise_a/b; rise_a used). (11:23) "make the reveal animation activate when a player reaches within 10m of the echo alter"
   (kRiseNear 700); and the red blast in front of Riverwood's inn on a new character: Embry (a placed NPC whose record is summonable) was
   put away as a "masterless summon" - only references made in play (FF......) count now (src/Classes.cpp).
+  (12:50) "That is absolutely perfect. That's exactly what I want for the Echo Altar" - the discovery (rise + assembly + trails) **approved**.
+  Next, his picks: "lets do them all A-D don't forgot any of them" - after the altar's in-game build (installed **as soon as it's built**),
+  preview all four batches: trial pieces (+ Blood Moon's red moon, the night beam), the 11 egg pieces, the 12 Magic-menu models, and the
+  five touch palm strikes (fire, frost, shock, sun, arcane) - each beside his pictures, in his altar-particle style.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

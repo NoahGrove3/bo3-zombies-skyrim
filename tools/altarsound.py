@@ -95,6 +95,17 @@ def header():
     f = Env('freeing')
     L.append(f'\tinline constexpr float kFreeingBurst = {f.attack:.3f}f;   // (the freeing sound\'s burst: the heart flares then)')
     L.append(f'\tinline constexpr float kFreeingSecs = {f.secs:.3f}f;')
+    # (the approved discovery, tools/altardiscoverpreview.py: the same timings) the rise, then the stones assembling
+    import altardiscoverpreview as D
+    plat, pil = D.rise_times()
+    locks = D.lock_times()
+    L.append(f'\tinline constexpr float kRise = {D.RISE:.3f}f;   // (the discovery sound starts here)')
+    L.append(f'\tinline constexpr float kPlatLand = {plat:.3f}f;   // (the platform lands on the rise sound\'s thump)')
+    L.append('\tinline constexpr std::array<float, 6> kPillarLand{ ' + ', '.join(f'{x:.3f}f' for x in pil) + ' };')
+    L.append('\tinline constexpr std::array<float, 7> kLock{ ' + ', '.join(f'{x:.3f}f' for x in locks) + ' };   // (the six stones, then the heart)')
+    L.append(f'\tinline constexpr float kLift = {D.LIFT:.3f}f, kIdleAt = {D.IDLE_T:.3f}f, kPlatDrop = {D.PLAT_DROP:.1f}f, kPillarDrop = {D.PILLAR_DROP:.1f}f;')
+    L.append('\tinline constexpr std::array<std::array<float, 3>, 7> kFallen{ { ' + ', '.join('{ %.1ff, %.1ff, %.1ff }' % tuple(f) for f in D.FALLEN + [D.HEART_FALLEN]) + ' } };   // (x, y, yaw deg on the platform)')
+    L.append(f'\tinline constexpr float kTop = {D.TOP:.1f}f;')
     L += ['\tinline float Pulse(const float* a_v, int a_n, float a_secs, float a_t)', '\t{',
           '\t\tfloat i = a_t / a_secs * a_n; i -= static_cast<float>(static_cast<int>(i / a_n)) * a_n; if (i < 0) i += a_n;',
           '\t\tconst int a = static_cast<int>(i) % a_n, b = (a + 1) % a_n; const float f = i - static_cast<float>(static_cast<int>(i));',
