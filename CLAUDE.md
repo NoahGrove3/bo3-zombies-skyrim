@@ -1057,6 +1057,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   open air above, level ground - used for the seals and runestones, and for every ground piece placed from now on, the egg pieces too);
   "We're also going to need sound effects for all of these models that we're finalizing. So make sure that you keep track of which assets
   need sound effects" - notes/sfx_needed.md, a row for every approved model or effect.
+  Installed with the game closed (Dec 17, ~18:36): build ba5c39d's plugin (the floating, bobbing seal and the walkway placement).
 - **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
   describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
   a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.
