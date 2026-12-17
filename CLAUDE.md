@@ -908,6 +908,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   wonders should be able to complete at any of the echo alters once 6 are free with 1 text hint to start the steps and a hint once a step
   is completed." The wind: Gale Touch from his preview (tools/galepreview.py) **Build it as previewed** - the palm strike's rushing
   streaks and kicked-up dust, and air swirling round the palm in place of the frost hand art.
+- **What's left before his playthrough (Dec 16, 20:41-20:50, his picks):** the workshop retired; while he tests, **all four**: the other
+  five touch spells' palm strikes remade like the wind (fire, frost, shock, sun, arcane - preview first), **12 Magic-menu models** (the
+  Spellsword's six touches and the Necromancer's six summons - my ElevenLabs prompts, his pictures, built like tools/spellrefmodels.py),
+  **coloured icons** (one test icon first for his look in game), **Echo Altar trials** (polish and the redesign he had as an idea); for
+  release: **Requirements list** and a **Co-op test** (two PCs, a friend). Not wanted now: the full zip, the Nexus page text.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
