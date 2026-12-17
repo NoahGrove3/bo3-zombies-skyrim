@@ -996,6 +996,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Beam ground impact weak, Moon too flat, Moon needs the red sky / clouds**. All nine: "Use the altars particle style more and instead of
   drawing on the reference image on the model actually make the assets for it so other players can see it and it overall looks better 3D" -
   the magic in a picture (mist, flame, fire at the base, smoke) made as real 3D effects and particles in the model, never left painted on.
+  How (his picks): the five solid pieces "Anything that will get you 100% identical to the reference image"; the raven **Our own raven
+  mesh** (a modelled body and two jointed wings that really flap, spectral blue feathers lit at the edges, a wispy trail); the wraith
+  **Skyrim ghost body + our mist** (the zombie's own body a see-through violet ghost, its lower body fading into swirling violet mist and motes).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

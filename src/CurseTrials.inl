@@ -189,9 +189,14 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 		auto& pc = R.pieces[i];
 		if (pc.gone) continue;
 		const float d = Flat(pp, pc.at);
-		if (!pc.ref.get() && d < 9000.0f) pc.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\seal.nif", pc.at);
+		// (Dec 17, batch A: his rot-seal picture - tools/trialpieces.py) its face turned toward the altar
+		if (!pc.ref.get() && d < 9000.0f) pc.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\rotseal.nif", pc.at);
 		pc.ang += 22.0f * RE::NI_PI / 180.0f * a_dt;
-		Gun::PoseModel(pc.ref, pc.at, {}, 1.0f);
+		{
+			RE::NiPoint3 away{ pc.at.x - a_c.x, pc.at.y - a_c.y, 0.0f };
+			const float l = std::max(1.0f, std::hypot(away.x, away.y));
+			Gun::PoseModel(pc.ref, pc.at, RE::NiPoint3{ away.x / l, away.y / l, 0.0f }, 1.0f);
+		}
 		if (auto sr = pc.ref.get(); sr && sr->Get3D()) {
 			auto* o = sr->Get3D();
 			if (auto* disc = o->GetObjectByName("SEAL")) {
@@ -304,8 +309,8 @@ void TickStones(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 	if (act < 0) { CompleteTrial(a_z); return; }
 	for (int i = 0; i < 3; ++i) {
 		auto& pc = R.pieces[i];
-		if (!pc.ref.get()) pc.ref = Gun::PlaceModel("CurseOfAlduin\\shrine\\pillarrock.nif", pc.at);
-		TrialPose(pc.ref, pc.at + RE::NiPoint3{ 0, 0, 92.0f }, pc.ang, 3.5f);   // (a runestone a man's height)
+		if (!pc.ref.get()) pc.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\runestone.nif", pc.at);
+		TrialPose(pc.ref, pc.at, pc.ang, 1.0f);   // (Dec 17: his runestone picture, a man's height and more)
 	}
 	auto& pc = R.pieces[act];
 	const bool in = Flat(a_p->GetPosition(), pc.at) < 260.0f;
@@ -366,13 +371,9 @@ void TickTotems(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 		auto& pc = R.pieces[i];
 		if (pc.gone) continue;
 		if (!pc.ref.get()) {
-			pc.ref = Gun::PlaceModel("Clutter\\DeadAnimals\\DragonBonesSkull01.nif", pc.at);
-			pc.cool = 0.5f;   // (its shader once its model is up)
+			pc.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\totem.nif", pc.at);   // (Dec 17: his totem picture - its eye and runes lit)
 		}
-		TrialPose(pc.ref, pc.at + RE::NiPoint3{ 0, 0, 8.0f }, pc.ang, 0.28f);
-		if (pc.cool > 0.0f && (pc.cool -= a_dt) <= 0.0f) {
-			if (auto r = pc.ref.get(); r && r->Get3D()) if (auto* fx = Violet()) r->ApplyEffectShader(fx, -1.0f);
-		}
+		TrialPose(pc.ref, pc.at, pc.ang, 1.3f);
 		if (Struck(a_p, pc.at + RE::NiPoint3{ 0, 0, 30.0f }, 220.0f, 110.0f, 6000.0f)) {
 			pc.gone = true;
 			a_s.prog |= 1 << i;
@@ -518,7 +519,7 @@ void TickMarked(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPoint
 		R.mark = MarkerAt(a_p, *goal);
 		if (auto a = h.get()) a->AsActorValueOwner()->SetActorValue(RE::ActorValue::kSpeedMult, 150.0f);
 		Tasks::Later(0.8f, [h] { if (auto a = h.get(); a && a->Get3D()) if (auto* fx = Violet()) a->ApplyEffectShader(fx, -1.0f); });
-		R.stone = Gun::PlaceModel("CurseOfAlduin\\shrine\\pillarrock.nif", *at);
+		R.stone = Gun::PlaceModel("CurseOfAlduin\\trial\\markedstone.nif", *at);   // (Dec 17: his marked-stone picture)
 		Forms::Play(gen::Sound::rite_fail);
 		Hud::QuestBanner("ONE OF THE DEAD HAS TORN A STONE FROM THE ALTAR - KILL IT BEFORE IT ESCAPES", 4.0f);
 		logger::info("curse: The Marked One - it runs for ({:.0f},{:.0f}), {:.0f} away", goal->x, goal->y, Flat(*at, *goal));
@@ -530,7 +531,7 @@ void TickMarked(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPoint
 	R.t += a_dt;
 	const auto ap = a->GetPosition();
 	R.aux += a_dt * 2.4f;
-	TrialPose(R.stone, ap + RE::NiPoint3{ 0, 0, 175.0f + std::sin(R.aux) * 8.0f }, R.aux, 1.0f);
+	TrialPose(R.stone, ap + RE::NiPoint3{ 0, 0, 175.0f + std::sin(R.aux) * 8.0f }, R.aux, 1.6f);
 	if ((R.pathT -= a_dt) <= 0.0f) {
 		R.pathT = 2.5f;
 		if (ap.GetDistance(pp) > 260.0f) {
@@ -612,7 +613,7 @@ void TickDrops(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::
 		if (a_kind == gen::kTrial_carry) {
 			Gun::PoseModelFacing(d.ref, at, RE::NiPoint3{ 0, 0, 1.0f }, eye, 0.8f);
 		} else {
-			TrialPose(d.ref, at, d.age * 2.5f + d.ang, 2.6f);   // (a cut shard turning in the air)
+			TrialPose(d.ref, at, d.age * 2.5f + d.ang, 1.3f);   // (a cut shard turning in the air)
 			if (auto r = d.ref.get(); r && r->Get3D()) r->Get3D()->SetAppCulled(d.life - d.age < 3.0f && static_cast<int>(d.age * 8.0f) % 2);   // (it blinks before it fades)
 		}
 		const bool take = Flat(pp, d.at) < 130.0f && std::abs(pp.z + 80.0f - d.at.z) < 220.0f;
@@ -738,7 +739,7 @@ void TrialDeath(int a_z, int a_kind, RE::Actor* a_actor)
 			if (Flat(at, c) > 6000.0f || ground >= (carry ? 10 : 6) || Rand01() > (carry ? 0.55f : 0.35f)) return;
 			TrialDrop d;
 			d.at = at + RE::NiPoint3{ 0, 0, carry ? 90.0f : 60.0f }, d.life = carry ? 20.0f : 10.0f, d.ang = Rand01() * 6.2832f;
-			d.ref = Gun::PlaceModel(carry ? "CurseOfAlduin\\trial\\soul.nif" : "CurseOfAlduin\\fx\\carian_pebble.nif", d.at);
+			d.ref = Gun::PlaceModel(carry ? "CurseOfAlduin\\trial\\soul.nif" : "CurseOfAlduin\\trial\\echoshard.nif", d.at);   // (Dec 17: his echo-shard picture)
 			R.drops.push_back(d);
 		}
 		break;
