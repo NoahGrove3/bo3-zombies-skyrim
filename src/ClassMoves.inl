@@ -60,6 +60,7 @@ void DeathMark(RE::Actor* a_a)
 void SoulRip(RE::PlayerCharacter* a_p, RE::Actor* a_a, float a_pw, int a_t)
 {
 	if (!a_p || !a_a) return;
+	Eggs::OnSoulRip(a_a);   // (Dec 16: the Ossuary's soul harvest)
 	g_deathMark.erase(a_a->GetFormID());
 	{ const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }; Gun::Sfx(gen::Sound::sx_soul_rip, &at, 0.85f, 0.12f); }   // (Dec 15)
 	// (its mark's film taken off with the soul)

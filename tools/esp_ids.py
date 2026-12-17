@@ -101,7 +101,7 @@ SWORD_SPELLS = [
     ('arcane', 'Arcane Touch', 'Strike with the palm: a burst of arcane force 2 m before you. Weakened: the dead take more damage for 5 s. Held with a blade, the blade weakens the dead it cuts. Legendary: each strike gives magicka back.', 1, 24, 'arcane',
      'magic\\absorbbluehandfx01.nif', '', 8),
     ('gale', 'Gale Touch', 'Strike with the palm: a blast of wind 2 m before you that hurls the dead back. Held with a blade, the blade knocks the dead it cuts. Legendary: hurled twice as far.', 1, 24, 'wind',
-     'magic\\frostbolthandfx01.nif', '', 9),
+     'CurseOfAlduin\\fx\\gale_hand.nif', '', 9),   # (Dec 16, his pick "Build it as previewed": air swirling round the palm - tools/galefx.py)
 ]
 
 # (Noah, Dec 15: "add ... the necromancer's 6 undead summons" - his Dec 13 picks: Spectral wolves, Draugr, Ghost warrior, Wrathman,

@@ -435,6 +435,7 @@ namespace coa
 
 	namespace Classes
 	{
+		bool DeathMarked(RE::Actor* a_a);   // (Dec 16, the Ossuary) one of the dead carries the Necromancer's Death Mark
 		int HandLookKey();     // (Noah, 2026-11-24) the look the class weapon in your right hand wears, or -1 (src/WeaponFx.cpp)
 		int JavelinLook(const RE::TESForm* a_w, bool a_left);   // the Spectral Javelin's look by its other hand's element (0 fire 1 frost 2 shock), or -1 if not it
 		bool HeldCard(std::string& a_title, std::string& a_text);   // the weapon in hand's card (its name, what it does at its tier)
@@ -1235,6 +1236,7 @@ namespace coa
 		void  OnUndeadDeath(RE::Actor* a_actor); // (marked ground)
 		void  OnClassKill(int a_how, int a_element);  // (Classes) a kill by summons 0, Destruction 1 (coffer element), flask 2, blade 3
 		void  OnPlayerHit(RE::Actor* a_target, RE::TESForm* a_source);  // (Events) your blow or spell landed
+		void  OnSoulRip(RE::Actor* a_from);   // (Dec 16, the Ossuary) a soul torn out by Soul Rip
 		void  OnFlask(int a_element, const RE::NiPoint3& a_at);          // (Classes) a flask burst: 0 fire 1 frost 2 shock 3 acid 4 holy 5 blood
 		bool  WantsDead();                       // a secret's step in this freed city wants the dead about (they don't crumble)
 		void  OnBossSlain(int a_town);           // its named foe fell (Director's champion, town -10 - city)

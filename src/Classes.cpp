@@ -6293,4 +6293,4 @@ namespace coa::Classes
 
 // (Dec 16: "the spellsword needs to have the color of whatever element is in the other hand if there is no spell in the other hand it should
 // be grey") the touch beside the blade, for the Rapier's look (src/WeaponFx.cpp)
-namespace coa::Classes { int SpellswordElement() { return SwordImbued(); } }
+namespace coa::Classes { int SpellswordElement() { return SwordImbued(); } bool DeathMarked(RE::Actor* a_a) { return Marked(a_a); } }

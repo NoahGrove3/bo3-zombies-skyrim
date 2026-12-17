@@ -893,6 +893,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   altar's Whispers tab, no voice - Felldir gone); the imbued weapon **Element along the edge** (any weapon carries its element on the
   blade, as the Rapier does); the Spellsword round covers **Touch spells' looks, Rapier moves, How imbue feels** (he hasn't tried it
   yet: polished by the rules for his test).
+- **The Easter eggs remade, the wind (Dec 16, 20:01-20:40, his picks):** "I want to remake the Easter eggs for the wonders so they fit the
+  weapons better" - the Greatblade **The Ossuary** (Death-Mark the dead on the bone-ground for 6 bones, your undead hold the altar, 3 bone
+  pillars struck with the scythe in rune order, Soul Rip 20 souls, slay the old Bone Colossus after its 3 chains), the Dragon Slayer **The
+  Forging** (5 blade shards from their guardians, heat it with 5 imbued kills of each of the six touches, quench at 3 rune-stones in order,
+  40 blade kills untouched, Thorgar with the blade alone), and **BO3 build steps** for the other two: the Javelin **Rebuild the Spear** (3
+  falling dragon-spine pieces caught at night; the ice-bound spearhead melted with fire then shattered with frost within 20 s; 30 spell
+  kills on the glowing ring; 4 spirit-stones struck with spells in order; the Spear's Ghost, hurt only by an element it isn't wearing) and
+  the Catalyst Wand **Craft the Wand** (3 pieces of blackened wood at night; 4 Dwemer brass fittings, each guarded; six brew-wrapped dead
+  killed with their own spell fill the glass ball; the braziers' formula with your spells; the Matriarch, never the same brew twice). "The
+  wonders should be able to complete at any of the echo alters once 6 are free with 1 text hint to start the steps and a hint once a step
+  is completed." The wind: Gale Touch from his preview (tools/galepreview.py) **Build it as previewed** - the palm strike's rushing
+  streaks and kicked-up dust, and air swirling round the palm in place of the frost hand art.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

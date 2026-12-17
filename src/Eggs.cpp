@@ -37,7 +37,10 @@ namespace coa::Eggs
 				g->value = static_cast<float>(a_on ? (v | (1 << a_bit)) : (v & ~(1 << a_bit)));
 			}
 		}
-		bool Begun(int e) { return ((Gifts() >> (12 + e)) & 1) || Raw(e) > 0; }   // (a quest already under way before the signs: begun)
+		int  FreedTowns();
+		// (Noah, Dec 16: "The wonders should be able to complete at any of the echo alters once 6 are free with 1 text hint to start the
+		// steps") no hidden sign to find any more: each quest is under way once six altars are free
+		bool Begun(int e) { return ((Gifts() >> (12 + e)) & 1) || Raw(e) > 0 || FreedTowns() >= 6; }
 		bool RevealSaid(int i) { return (Gifts() >> (20 + i)) & 1; }
 		bool Done(int e) { return Raw(e) >= kDone; }
 		int  Step(int e) { return Done(e) ? gen::kEggs[e].nSteps : std::clamp(Raw(e) / 1000, 0, std::max(0, static_cast<int>(gen::kEggs[e].nSteps) - 1)); }  // (the audit: a bad save or console edit never indexes past its steps)
@@ -584,8 +587,8 @@ namespace coa::Eggs
 				Say(fmt::format("echo_{}_open", gen::kEggs[e].voice), gen::kEggs[e].open);
 				SetOpenSaid(e, true);
 			}
-			if (a_town >= 0 && a_town == CurTown(e)) Say(StepKey(e, Step(e), false), gen::kEggs[e].steps[Step(e)].hint);
-			else SayCity(CurTown(e));
+			// (Dec 16: any freed altar plays the step) the step's own hint at whichever altar you stand
+			if (Step(e) < gen::kEggs[e].nSteps) Say(StepKey(e, Step(e), false), gen::kEggs[e].steps[Step(e)].hint);
 		}
 		void TickWhispers(RE::PlayerCharacter* a_p, int e, float a_dt)
 		{
@@ -988,6 +991,7 @@ namespace coa::Eggs
 			Award(e, true);
 			logger::info("eggs: {} done", gen::kEggs[e].id);
 		}
+		std::array<int, 6> g_heat{};   // (the Forging's heat) blade kills carrying each touch
 		void Advance(int e)
 		{
 			const int st = Step(e) + 1;
@@ -998,7 +1002,14 @@ namespace coa::Eggs
 				return;
 			}
 			SetRaw(e, st * 1000);
-			SetTowns(e, (CurTown(e) + 1) * 100);  // (this city did its step: the next is found in another)
+			SetTowns(e, (CurTown(e) + 1) * 100);  // (the next step waits at whichever freed altar you stand - this one too)
+			g_heat = {};
+			{   // (Noah, Dec 16: "a hint once a step is completed") what was done, and the next step's hint, written
+				const auto& d = gen::kEggs[e];
+				std::string t(d.steps[st].title);
+				std::transform(t.begin(), t.end(), t.begin(), ::toupper);
+				Hud::Lore(t, std::string(d.steps[st - 1].done) + "  " + std::string(d.steps[st].hint), 12.0f);
+			}
 			g_visited = -1, g_whCd = 0;  // (the next altar you reach tells you where to go)
 			logger::info("eggs: {} step {}", gen::kEggs[e].id, st);
 		}
@@ -1155,7 +1166,7 @@ namespace coa::Eggs
 					// (The Eye of Magnus) each seal opens to a spell of its own element cast close by
 					if (mech == "seals") {
 						for (auto& m : g_live.marks) {
-							if (!m.taken && !m.told && pp.GetDistance(m.at) < 400.0f) m.told = true, Hud::QuestBanner(fmt::format("{} seal. It wants {}.", m.el == 1 ? "An ember" : m.el == 2 ? "A rime" : "A storm", kEl[m.el]), 3.0f);
+							if (!m.taken && !m.told && pp.GetDistance(m.at) < 400.0f) m.told = true, Hud::QuestBanner(fmt::format("The {} - it wants {}.", s.name, kEl[m.el]), 3.0f);
 						}
 						if (const int i = AimedMark(g_live.marks, pp, 1400.0f, true); i >= 0) {
 							auto& m = g_live.marks[i];
@@ -1164,7 +1175,7 @@ namespace coa::Eggs
 									Gun::ElemBurst(kElFx[m.el], m.at + RE::NiPoint3{ 0, 0, 40.0f }, 1.0f, 0.0f, 0.9f);
 									take(m, "light");
 								} else {
-									Hud::QuestBanner(fmt::format("The {} seal doesn't answer {}.", kEl[m.el], kEl[el]), 2.5f);
+									Hud::QuestBanner(fmt::format("The {} doesn't answer {} - it wants {}.", s.name, kEl[el], kEl[m.el]), 2.5f);
 								}
 								return;
 							}
@@ -1502,15 +1513,28 @@ namespace coa::Eggs
 			if (g_live.egg >= 0) Clear();
 			return;
 		}
-		// (Noah, 2026-11-21) a Ghost Pride step waiting in a walled city, not yet begun there: moved out to an open town
-		if (OpenOnly(e) && CurTown(e) >= 0 && Walled(CurTown(e)) && Prog(e) == 0 && g_live.egg < 0) {
+		// (Noah, Dec 16: "1 text hint to start the steps") the quest's opening and its first step's hint, written once
+		if (!OpenSaid(e)) {
+			SetOpenSaid(e, true);
+			std::string t(gen::kEggs[e].title);
+			std::transform(t.begin(), t.end(), t.begin(), ::toupper);
+			Hud::Lore(t, std::string(gen::kEggs[e].open) + "  " + std::string(gen::kEggs[e].steps[Step(e)].hint), 14.0f);
+			Forms::Play(gen::Sound::quest_step);
+		}
+		// (Noah, Dec 16: "The wonders should be able to complete at any of the echo alters once 6 are free") the step is played at the
+		// freed altar you're at: one not yet begun follows you there
+		if (const int here = Curse::ZoneTown(); here >= 0 && Eligible(here) && here != CurTown(e) && (Prog(e) == 0 || CurTown(e) < 0) && g_live.egg < 0) {
+			SetTowns(e, (PrevTown(e) + 1) * 100 + here + 1);
+			logger::info("eggs: {} step {} taken up at {}'s altar", gen::kEggs[e].id, Step(e) + 1, gen::kTowns[here]);
+		}
+		if (false) {
 			if (const int t = PickTown(e); t >= 0 && !Walled(t)) {
 				logger::info("eggs: {} step {} moved from walled {} to {}", gen::kEggs[e].id, Step(e) + 1, gen::kTowns[CurTown(e)], gen::kTowns[t]);
 				SetTowns(e, (PrevTown(e) + 1) * 100 + t + 1);
 			}
 		}
 		// (Noah, 2026-11-19) the step's city is chosen as the step begins, so every altar's riddle can point to it
-		if (CurTown(e) < 0) {
+		if (false && CurTown(e) < 0) {   // (Dec 16: no city chosen ahead any more)
 			// (the desk check: carried by night to another city's altar, the essences could never beat dawn across Skyrim) the
 			// crucible's step is this same city's altar
 			if (Step(e) < gen::kEggs[e].nSteps && Mech(e, Step(e)) == "dawn" && PrevTown(e) >= 0) {
@@ -1579,6 +1603,9 @@ namespace coa::Eggs
 		const int e = g_live.egg;
 		if (e < 0 || Done(e)) return;
 		const auto& s = gen::kEggs[e].steps[Step(e)];
+		const auto  mech = Mech(e, Step(e));
+		if (mech == "souls" || mech == "ring") return;   // (counted by Soul Rip, and by your spells' kills: OnSoulRip, OnClassKill)
+		if (mech == "marked" && !Classes::DeathMarked(a_actor)) return;   // (the Ossuary: only the Death-Marked give bones)
 		if (s.type == gen::kEggKills && Director::NightNow() && a_actor->GetPosition().GetDistance(g_live.anchor) < 550.0f) {
 			const int prog = Prog(e) + 1;
 			SetRaw(e, Step(e) * 1000 + prog);
@@ -1601,6 +1628,14 @@ namespace coa::Eggs
 		return t == gen::kEggKills || t == gen::kEggClasskills || t == gen::kEggSurvive || t == gen::kEggBoss || m == "wrapped" || m == "guardians";
 	}
 
+	// (Dec 16, the Ossuary) a soul torn out by Soul Rip: the harvest counts it, at night, in the step's city
+	void OnSoulRip(RE::Actor*)
+	{
+		const int e = g_live.egg;
+		if (e < 0 || Done(e) || !Director::NightNow() || Curse::ZoneTown() != CurTown(e) || Mech(e, Step(e)) != "souls") return;
+		Bump(e, gen::kEggs[e].steps[Step(e)].n, "Souls");
+	}
+
 	// (Classes) a kill: 0 by your summons, 1 by Destruction (its coffer element), 2 by a flask, 3 by a blade - a quest counts its
 	// own class's way only
 	void OnClassKill(int a_how, int a_element)
@@ -1609,6 +1644,58 @@ namespace coa::Eggs
 		const int e = g_live.egg;
 		if (e < 0 || Done(e) || !Director::NightNow() || Curse::ZoneTown() != CurTown(e)) return;
 		const auto& s = gen::kEggs[e].steps[Step(e)];
+		{   // (Dec 16, the remade quests' own counts)
+			const auto m = Mech(e, Step(e));
+			auto* pl = RE::PlayerCharacter::GetSingleton();
+			if (m == "ring") {   // (Rebuild the Spear) a spell's kill while you stand on the glowing ring
+				if (a_how != 1) return;
+				if (!pl || pl->GetPosition().GetDistance(g_live.anchor) > 400.0f) {
+					if (Throttle(8.0f)) Hud::QuestBanner("Stand on the glowing ring to bind the spear.", 3.0f);
+					return;
+				}
+				Bump(e, s.n, "Bound");
+				return;
+			}
+			if (m == "heat") {   // (The Forging) a blade's kill carrying each touch, five of each
+				if (a_how != 3) return;
+				const int k = Classes::SpellswordElement();
+				if (k < 0 || k > 5) {
+					if (Throttle(8.0f)) Hud::QuestBanner("The blade is cold. Hold a touch spell in your other hand.", 3.0f);
+					return;
+				}
+				static constexpr const char* kTouch[6] = { "flame", "frost", "shock", "sun", "arcane", "gale" };
+				if (g_heat[k] >= 5) {
+					if (Throttle(6.0f)) Hud::QuestBanner(fmt::format("The {} heat is done - another touch.", kTouch[k]), 3.0f);
+					return;
+				}
+				++g_heat[k];
+				int sum = 0;
+				for (int v : g_heat) sum += v;
+				SetRaw(e, Step(e) * 1000 + std::max(sum, Prog(e) + 1));
+				if (Prog(e) >= s.n) Advance(e);
+				else {
+					Forms::Play(gen::Sound::quest_step);
+					Hud::QuestBanner(fmt::format("Flame {}  Frost {}  Shock {}  Sun {}  Arcane {}  Gale {}", g_heat[0], g_heat[1], g_heat[2], g_heat[3], g_heat[4], g_heat[5]), 3.0f);
+				}
+				return;
+			}
+			if (m == "temper") {   // (The Forging) blade kills untouched: a wound starts it over
+				if (a_how != 3) return;
+				if (g_live.hurt) {
+					g_live.hurt = false;
+					if (Prog(e) > 0) {
+						SetRaw(e, Step(e) * 1000);
+						Forms::Play(gen::Sound::rite_fail);
+						Hud::QuestBanner("You were wounded - the temper starts over.", 3.5f);
+					}
+				}
+				const int prog = Prog(e) + 1;
+				SetRaw(e, Step(e) * 1000 + prog);
+				if (prog >= s.n) Advance(e);
+				else if (prog % 10 == 0) { Forms::Play(gen::Sound::quest_step); Hud::QuestBanner(fmt::format("Tempered: {} of {}", prog, s.n), 2.5f); }
+				return;
+			}
+		}
 		if (s.type != gen::kEggClasskills || a_how != gen::kEggs[e].cls) return;
 		const auto mech = Mech(e, Step(e));
 		auto* p = RE::PlayerCharacter::GetSingleton();

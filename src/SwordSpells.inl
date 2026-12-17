@@ -96,7 +96,18 @@ void SwordPalm(int a_k)
 	const RE::NiPoint3 at = p->GetPosition() + fwd * (reach * 0.55f) + RE::NiPoint3{ 0, 0, 80.0f };
 	// (Dec 16, the Spellsword polish - his pick "Touch spells' looks") the strike rolls out of the palm: a small burst at the hand, then
 	// two more a beat apart along the reach, each a little wider - a wave, not one puff in the air - and its mark on each one struck
-	{
+	if (a_k == kGaleTouch) {
+		// (Noah, Dec 16, his pick "Build it as previewed" - tools/galepreview.py) the wind rushes out of the palm: our gust (tools/galefx.py,
+		// real Skyrim particles) flown forward the strike's reach, its streaks the trail it leaves; dust kicked up along the ground under it
+		const RE::NiPoint3 hand = AlchFrom();
+		Gun::SlashSpec g;
+		g.model = "CurseOfAlduin\\fx\\gale_gust.nif";
+		g.from = hand, g.dir = fwd, g.keepFrom = true, g.keepRoll = true;
+		g.speed = reach * 2.6f, g.range = reach + 40.0f, g.radius = 1.0f, g.share = 0.0f, g.damage = 0.0f, g.scale = 1.0f + 0.15f * static_cast<float>(t);
+		g.bolt = true, g.throughWorld = true;
+		Gun::Slash(g);
+		for (int i = 0; i < 3; ++i) Gun::Motes(3, p->GetPosition() + fwd * (reach * (0.35f + 0.3f * static_cast<float>(i))), 0.5f + 0.1f * static_cast<float>(t), 0.7f);
+	} else {
 		const RE::NiPoint3 hand = AlchFrom();
 		const float base = 0.3f + 0.06f * static_cast<float>(t);
 		Gun::ElemBurst(kSwordElem[a_k], hand, base * 0.7f, 0.0f, 0.35f);
@@ -114,7 +125,7 @@ void SwordPalm(int a_k)
 		const float d = to.Length();
 		if (d > reach + 40.0f || (d > 60.0f && (to.x * fwd.x + to.y * fwd.y) / d < 0.35f)) continue;   // (before you: a wide cone)
 		SwordTouch(f, a_k, t, share, true);
-		Gun::ElemBurst(kSwordElem[a_k], Gun::FoeCentre(f), 0.28f + 0.04f * static_cast<float>(t), 0.08f, 0.4f);
+		if (a_k != kGaleTouch) Gun::ElemBurst(kSwordElem[a_k], Gun::FoeCentre(f), 0.28f + 0.04f * static_cast<float>(t), 0.08f, 0.4f);   // (the wind's mark is its gust and the throw)
 		++n;
 	}
 	if (a_k == kFlameTouch && t >= 3) {   // (Legendary: the ground alight 3 s - the Fire Salts' own burning patch)
@@ -158,7 +169,8 @@ void SwordImbueHit(RE::Actor* a_target, const RE::TESForm* a_src, bool a_power)
 	const int t = SwordTier(k);
 	SwordTouch(a_target, k, t, (a_power ? 0.12f : 0.06f) * AlchPow(t), false);
 	// (Dec 16, "How imbue feels") the element answers each cut where it lands, a heavy's twice the size, and with its own sound
-	Gun::ElemBurst(kSwordElem[k], Gun::FoeCentre(a_target), (0.2f + 0.05f * static_cast<float>(t)) * (a_power ? 1.7f : 1.0f), 0.0f, 0.35f);
+	if (k == kGaleTouch) Gun::Motes(3, a_target->GetPosition(), (0.3f + 0.05f * static_cast<float>(t)) * (a_power ? 1.7f : 1.0f), 0.5f);   // (wind: dust off the struck, no card)
+	else Gun::ElemBurst(kSwordElem[k], Gun::FoeCentre(a_target), (0.2f + 0.05f * static_cast<float>(t)) * (a_power ? 1.7f : 1.0f), 0.0f, 0.35f);
 	static constexpr gen::Sound kHitSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
 		gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };
 	const RE::NiPoint3 at = Gun::FoeCentre(a_target);
@@ -210,7 +222,7 @@ void TickImbueLook()
 		for (auto& o : g_imbueLook.obj) o = Gun::LoadModel(fmt::format("CurseOfAlduin\\fx\\imbue_{}.nif", kKey[k]));
 		g_imbueLook.k = k, g_imbueLook.len = { 0.0f, 0.0f };
 		// the blade takes the element: a small flare where the hand holds it, and the touch's own sound
-		Gun::ElemBurst(kSwordElem[k], AlchFrom(), 0.25f, 0.0f, 0.35f);
+		if (k != kGaleTouch) Gun::ElemBurst(kSwordElem[k], AlchFrom(), 0.25f, 0.0f, 0.35f);
 		static constexpr gen::Sound kSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
 			gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };
 		Gun::Sfx(kSnd[k], nullptr, 0.35f, 0.1f);
