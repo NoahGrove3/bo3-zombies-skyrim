@@ -1,9 +1,9 @@
 {
  "installed": {
-  "sha": "3889c96",
-  "date": "2026-12-13",
-  "label": "The Necromancer's scythe and the Bonelord's Greatblade in game (models from your pictures)",
-  "extra": "The DLL and .asi from 3889c96, with the two models and their textures. The game is closed."
+  "sha": "e252c80",
+  "date": "2026-12-16",
+  "label": "Everything from your Dec 16 tests, the Easter eggs rethemed, the hall's finalized wonders, the Spellsword's imbued blade",
+  "extra": "The DLL and plugin from e252c80, with every model, texture and sound changed since Dec 15. The game is closed."
  },
  "systems": [
   {
@@ -93,8 +93,8 @@
   },
   {
    "id": "felldir",
-   "name": "Felldir's voice",
-   "about": "The altar's voice, its Talk and whispers."
+   "name": "The altar's whispers",
+   "about": "Felldir and his voice removed (Dec 15). The Easter egg hints are written in the altar's Whispers tab (Dec 16, your pick: text only)."
   },
   {
    "id": "world",
@@ -108,6 +108,28 @@
   }
  ],
  "features": [
+  {
+   "id": "imbue_edge",
+   "sys": "combat",
+   "t": "Imbued blade: the element along the edge",
+   "st": "built",
+   "what": "A Spellsword touch in one hand and any blade in the other: the touch's element runs along the blade (real Skyrim particles), first and third person; each imbued hit bursts in the element with its sound.",
+   "how": "Equip a touch spell and a sword, draw.",
+   "look": "",
+   "note": "",
+   "since": "e252c80"
+  },
+  {
+   "id": "egg_text",
+   "sys": "felldir",
+   "t": "Easter egg hints as text",
+   "st": "built",
+   "what": "The altar's Whispers tab back: each wonder's sign, calling, steps and where the next waits, written; chosen, a card shows its words. Walking up to a freed altar shows its whisper as text.",
+   "how": "Free six cities, stand at a freed altar, open Whispers.",
+   "look": "",
+   "note": "",
+   "since": "e252c80"
+  },
   {
    "id": "mv_sprint",
    "sys": "movement",
@@ -963,11 +985,11 @@
    "id": "fd_finish",
    "sys": "felldir",
    "t": "Answers play to the end",
-   "st": "ready",
+   "st": "removed",
    "what": "A question asked while Felldir is speaking waits until the answer ends, instead of cutting it off.",
    "how": "At a freed altar, Talk: ask a question, then click another while he answers.",
    "look": "The first answer finishes, then the second starts.",
-   "note": "\"The Echo Altar's voice sometimes cuts out\".",
+   "note": "Felldir removed Dec 15 (your pick); hints are text now (Dec 16).",
    "since": "3edd0b7"
   },
   {
@@ -985,11 +1007,11 @@
    "id": "fd_quiet",
    "sys": "felldir",
    "t": "The altar quiet during trials",
-   "st": "done",
+   "st": "removed",
    "what": "No subtitles until the altar is freed.",
    "how": "",
    "look": "",
-   "note": "",
+   "note": "Felldir removed Dec 15 (your pick); hints are text now (Dec 16).",
    "since": "76167f7"
   },
   {
@@ -1308,11 +1330,11 @@
    "id": "fd_runes",
    "sys": "felldir",
    "t": "Trial riddles carved on the altar",
-   "st": "ready",
+   "st": "removed",
    "what": "Your pick: before an altar is freed, Felldir is silent - the Whisper trial's riddle is carved on the stone (quest line, journal, Codex), never his speech. (Dec 6: he now also says a faint line at the dark altar - \"Felldir at a dark altar\".)",
    "how": "Take a city's Stone's Whisper trial.",
    "look": "\"Carved on the altar: ...\" - no quotes, no voice.",
-   "note": "\"the echo alter trials show Feldirs voice lines and hints ... but his voice is turned off until the echo alter is freed\".",
+   "note": "Felldir removed Dec 15 (your pick); hints are text now (Dec 16).",
    "since": "f88dc6b"
   },
   {
@@ -4030,11 +4052,11 @@
    "id": "fd_list",
    "sys": "felldir",
    "t": "Felldir: one short list",
-   "st": "ready",
+   "st": "removed",
    "what": "Your picks (Dec 6): less filler, more to the point. No topics: one list of 18 questions - the story's beats and Felldir's own story - opening as the story moves, four at a time, unasked first, straight under the header. 131 answers are out of the mod (kept in the repo's history).",
    "how": "Talk at a freed altar early and late in the story.",
    "look": "One short list, no topics; at most four questions.",
-   "note": "",
+   "note": "Felldir removed Dec 15 (your pick); hints are text now (Dec 16).",
    "since": "77e4280"
   },
   {
@@ -4052,11 +4074,11 @@
    "id": "fd_whcut",
    "sys": "felldir",
    "t": "The \"step done\" whispers cut",
-   "st": "ready",
+   "st": "removed",
    "what": "Your pick (Dec 6): the 20 whispers that said a wonder step was done are gone; the quest strip under the compass shows it.",
    "how": "Finish a step of your wonder quest.",
    "look": "No whisper after the step; the strip shows it done.",
-   "note": "",
+   "note": "Felldir removed Dec 15 (your pick); hints are text now (Dec 16).",
    "since": "77e4280"
   },
   {
@@ -4381,6 +4403,78 @@
  ],
  "decisions": [],
  "decided": [
+  {
+   "when": "2026-12-16",
+   "sys": "eggs",
+   "q": "How to redo the four Easter eggs",
+   "pick": "Retheme the four (five steps each, today's classes and wonders)",
+   "where": "chat",
+   "done": "Built in e252c80"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "eggs",
+   "q": "Who gives the hints now that Felldir is gone",
+   "pick": "Text only (the altar's Whispers tab)",
+   "where": "chat",
+   "done": "Built in e252c80"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "spellsword",
+   "q": "The imbued weapon's look",
+   "pick": "Element along the edge, on any weapon",
+   "where": "chat",
+   "done": "Built in e252c80"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "spellsword",
+   "q": "What the Spellsword round covers",
+   "pick": "Touch spells' looks, Rapier moves, How imbue feels",
+   "where": "chat",
+   "done": "Built in e252c80"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "altars",
+   "q": "The Echo Altar at 4K",
+   "pick": "Approve, put in game",
+   "where": "chat",
+   "done": "Built and installed in 2f7b672"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "wonders",
+   "q": "The greatblade's edge",
+   "pick": "Yes, rebuild with sharp edges",
+   "where": "chat",
+   "done": "Built and installed in 2f7b672"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "wonders",
+   "q": "The Catalyst beam's lag",
+   "pick": "Skyrim's beam exact, our drawn braid trails your aim",
+   "where": "chat",
+   "done": "Built and installed in 2f7b672"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "summons",
+   "q": "The summoning hand",
+   "pick": "Dark violet for all six",
+   "where": "chat",
+   "done": "Built and installed in f203dff"
+  },
+  {
+   "when": "2026-12-16",
+   "sys": "classes",
+   "q": "Class weapon looks by tier",
+   "pick": "Yes, all class weapons (Base unlit, I glow, II + effect, Legendary full)",
+   "where": "chat",
+   "done": "Built and installed in f203dff"
+  },
   {
    "when": "2026-12-13",
    "sys": "necromancer",
@@ -7282,11 +7376,87 @@
    "tab": "now",
    "sub": "",
    "where": "Now > To test",
-   "what": "The Tester's Kit's new page",
-   "about": "Cast it in game: every section, a few buttons in each."
+   "what": "Your Dec 16 notes, all built",
+   "about": "Echo Altar 4K runes, javelin throw and return, Catalyst Wand beam and handle, greatblade edge, Bane attacks, summons, tier looks and dots, no audio freeze."
+  },
+  {
+   "tab": "now",
+   "sub": "",
+   "where": "Now > To test",
+   "what": "Going invisible with a mod weapon",
+   "about": "If it happens again, send CurseOfAlduin.log - it now names the effect that caused it."
+  },
+  {
+   "tab": "now",
+   "sub": "",
+   "where": "Now > To test",
+   "what": "The Spellsword",
+   "about": "A touch spell in one hand, any blade in the other: the element along the blade, palm strikes, the Rapier's moves."
+  },
+  {
+   "tab": "now",
+   "sub": "",
+   "where": "Now > To test",
+   "what": "The Easter eggs and the hall",
+   "about": "Free six cities, read a freed altar's Whispers tab; High Hrothgar's hall shows the five finalized wonders."
   }
  ],
  "builds": [
+  {
+   "sha": "e3dc7e7",
+   "when": "2026-12-13 22:30",
+   "what": "The Bonelord's fire: Skyrim's fire shaders on its body put out and our violet Shadowburn fire laid on; its fireballs ours (Shadow Fireball, 3 m)."
+  },
+  {
+   "sha": "4655a03",
+   "when": "2026-12-14 22:45",
+   "what": "Alduin's Bane cut on your Picture 1 at 4K (ember cracks, runes, eyes and gem lit); blade particles off the model for every weapon."
+  },
+  {
+   "sha": "9593ff0",
+   "when": "2026-12-15 08:00",
+   "what": "Your Dec 15 playtest: Alduin's Bane World-Eater moves, the old conjures removed, the trial watchdog, Felldir removed, ElevenLabs sounds, every card described."
+  },
+  {
+   "sha": "6309c77",
+   "when": "2026-12-15 10:30",
+   "what": "Blade particles on the Tablet and Dragon Priest weapons; the four Tablet weapons you kept (Piston Lance, Whisper Edge, Fallen Star, Hagraven's Fetish) built from your pictures."
+  },
+  {
+   "sha": "d30410a",
+   "when": "2026-12-15 12:00",
+   "what": "The three wands from your pictures; the Fetish's charms cut off; the Lance's steam as particles."
+  },
+  {
+   "sha": "6784706",
+   "when": "2026-12-15 15:00",
+   "what": "The Spellsword's six touches, the Necromancer's six undead (Bound Pact), Acid Catalyst and Overcharge."
+  },
+  {
+   "sha": "d050726",
+   "when": "2026-12-15 16:30",
+   "what": "Every weapon's look made of real Skyrim particle systems in its model; the beams poured by Skyrim; the beam sound; the Bone Colossus the plain one, 90 s."
+  },
+  {
+   "sha": "937f52d",
+   "when": "2026-12-16 16:00",
+   "what": "All your approved weapon looks (round 4) and the sharpness rebuild of the 18 picture-built weapons; the Rapier's look follows the touch in the other hand."
+  },
+  {
+   "sha": "f203dff",
+   "when": "2026-12-16 17:00",
+   "what": "Your 16:18 notes: summons on their own AI (max 4), names and health over them, class weapon looks by tier (Base unlit), tier dots, the inspect centred, the D-pad paced, the summon crash fixed."
+  },
+  {
+   "sha": "2f7b672",
+   "when": "2026-12-16 18:50",
+   "what": "Your 17:34-18:18 notes: the Echo Altar at 4K with carved pulsing runes, quit to the main menu, Conjuration spells, the greatblade's sharp edge and calm textures, two Bonelords, the javelin's frost burst, return cuts and new throw, the Catalyst Wand's longer handle and trailing beam, the Bane's ember wave and Fire Breath, the audio freeze fixed."
+  },
+  {
+   "sha": "e252c80",
+   "when": "2026-12-16 20:30",
+   "what": "While you tested: the four wonder Easter eggs rethemed for today's classes and wonders (hints written in the altar's Whispers tab, no voice; the Alchemist's quest played with its six spells); High Hrothgar's hall shows the finalized wonders; the Spellsword's touch lays its element along any blade (fine flame, frost, sparks, sun motes, arcane filaments, gusts), palm strikes roll out as a wave, the Rapier's moves lay the six touches; the Tester's Kit current (no Ascends, every class's six, the Alchemist's tab)."
+  },
   {
    "sha": "3889c96",
    "when": "2026-12-13 10:15",
@@ -22950,8 +23120,8 @@
    "name": "Bonelord's Greatblade",
    "el": "spirit",
    "look": "o2",
-   "who": "Necromancer's wonder",
-   "text": "A huge two-handed blade of fused bone, from your picture (in game, greatsword swings). Next: its swings throw bone spikes up from the ground ahead; every 20 kills a Bonelord rises beside you for 20 s.",
+   "who": "Necromancer's wonder (The Ghost Pride)",
+   "text": "A huge two-handed blade of fused bone, from your picture, swung as a greatsword, its edge ground sharp. Heavy: Shadow Cleave, a flat wave of violet shadow through a 10 m line (half a zombie's health to each). Every 20 kills a Bonelord (the Bone Colossus) rises beside you; one from the greatblade and one from the spell at once.",
    "slots": [
     [
      "hold",
@@ -23327,8 +23497,8 @@
     "shock"
    ],
    "look": "o5",
-   "who": "Destruction's wonder (The Eye of Magnus)",
-   "text": "Hold attack to charge, let go to throw: it bursts in your other hand's element, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.",
+   "who": "Battle-mage's wonder (The Eye of Magnus)",
+   "text": "Light jabs; hold to charge, let go to throw. It stops at anything it hits, bursts in frost-blue (chaining to the dead nearby) and flies home like Thor's hammer, cutting every one of the dead it passes.",
    "slots": [
     [
      "throw",
@@ -23685,11 +23855,11 @@
    "id": "mutagen",
    "key": "flaskweap_philosopher",
    "cls": "alchemist",
-   "name": "Flask Lock Pistol",
+   "name": "Catalyst Wand",
    "el": "poison",
    "look": "o1",
    "who": "Alchemist's wonder (The Elixir of Aetherius)",
-   "text": "Hold block: throws a flask every 0.5 s, cycling the six elements. Power attack: throws the next flask. And its normal staff attacks.",
+   "text": "Hold attack: one beam of all six of the Alchemist's brews braided together - the dead it holds burn, slow, sicken, take arcs, are weakened and are drained; bursts of its brews where it lands. Your drawn beam trails your aim a little. 12 magicka a second.",
    "slots": [
     [
      "block",
@@ -24125,7 +24295,7 @@
    "el": "holy",
    "look": "o3",
    "who": "Spellsword's wonder (The Slayer's Oath)",
-   "text": "Light: a golden fireball, 2x damage to dragons. Heavy: 5 s of golden fireballs on the dead within 20 m.",
+   "text": "A two-handed katana from your picture: dark steel, glowing gold runes, golden fire flowing along the edge. Every hit carries the touch in your other hand.",
    "slots": [
     [
      "light",
@@ -24405,8 +24575,8 @@
    "name": "Alduin's Bane",
    "el": "fire",
    "look": "o2",
-   "who": "The last weapon (the Hall of the Awakened)",
-   "text": "Light: Ash of Helgen - the fire pulled into the one struck until it pops, embers on the ground, the fire spreading to those beside it. Heavy: a pillar of white wind 3 m before you that hurls the dead near it away.",
+   "who": "The final reward",
+   "text": "From your Picture 1, at 4K. Light: a wave of ember flies from every swing (8 m). Heavy: the Dragonborn's Fire Breath. Every 20 kills a meteor storm round you for 8 s.",
    "slots": [
     [
      "light",
