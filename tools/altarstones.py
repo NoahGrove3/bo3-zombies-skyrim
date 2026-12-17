@@ -50,6 +50,7 @@ def hue_of(big, hue):
     if hue == 'violet': return np.minimum(r * 1.1, b) - g
     if hue == 'red': return r - np.maximum(g, b) * 1.15
     if hue == 'green': return g - np.maximum(r, b)
+    if hue == 'gold': return np.minimum(r, g * 1.25) - b * 1.2   # (Dec 17, batch B: gold and orange fire)
     return b - np.maximum(r, g)
 
 

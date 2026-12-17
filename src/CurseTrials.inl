@@ -202,7 +202,10 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 		{
 			RE::NiPoint3 away{ pc.at.x - a_c.x, pc.at.y - a_c.y, 0.0f };
 			const float l = std::max(1.0f, std::hypot(away.x, away.y));
-			Gun::PoseModel(pc.ref, pc.at, RE::NiPoint3{ away.x / l, away.y / l, 0.0f }, 1.0f);
+			// (Dec 17, 18:22, his ask: "make the seal bob up and down slowly while it's floating") held off the ground and drifting up and
+			// down 10 units over about 5 s (its old SEAL-node bob found nothing in the new model)
+			const float bob = 40.0f + 10.0f * std::sin(pc.ang * 3.28f);
+			Gun::PoseModel(pc.ref, pc.at + RE::NiPoint3{ 0.0f, 0.0f, bob }, RE::NiPoint3{ away.x / l, away.y / l, 0.0f }, 1.0f);
 		}
 		if (auto sr = pc.ref.get(); sr && sr->Get3D()) {
 			auto* o = sr->Get3D();
