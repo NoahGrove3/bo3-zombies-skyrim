@@ -742,7 +742,7 @@ namespace coa
 			// (an elite lost its portal and the portal's warning with it) it still announces itself as it claws up
 			if (g_elites.contains(a_a->GetFormID())) Forms::PlayAt(gen::Sound::champ_telegraph, a_a);
 		}
-		constexpr float    kRiseDepth = 115.0f, kRiseTime = 1.5f, kSoulFallSecs = 0.8f, kRedBeamFall = 1.15f;   // (Dec 17: the beam strikes in 0.15 s; the dead show a second after)   // (Noah: "make the enemy spawn in a second after the beam touches the ground" - it lands 1 s after the call; 3 s in all)
+		constexpr float    kRiseDepth = 115.0f, kRiseTime = 1.5f, kSoulFallSecs = 0.8f, kRedBeamFall = 1.4f;   // (Dec 17: the beam strikes in 0.4 s; the dead show a second after)   // (Noah: "make the enemy spawn in a second after the beam touches the ground" - it lands 1 s after the call; 3 s in all)
 		void StartRise(RE::Actor* a_actor, RE::PlayerCharacter* a_player)
 		{
 			if (!a_actor || g_risers.size() > 40) {

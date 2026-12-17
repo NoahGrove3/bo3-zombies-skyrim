@@ -400,7 +400,7 @@ def beam_frames(secs, out_frames, label):
     sim = Sim(TP.beam_systems()); gsim = Sim(TP.beam_ground_systems())
     cam = AP.Cam((0, -1150, 200), (0, 0, 400), 52, RW, RH)
     bg = night_bg()
-    DROP, STAND, LIFT = 0.15, 1.0, 2.5      # (Dec 17: a lightning-fast strike, then slowly drawn up - src/Gun.cpp kRed*)
+    DROP, STAND, LIFT = 0.4, 1.0, 2.5      # (Dec 17: a lightning-fast strike, then slowly drawn up - src/Gun.cpp kRed*)
     period = DROP + STAND + LIFT + 0.4
     speeds = ((-0.6, 0.11), (-0.9, 0.17), (-0.5, 0.23), (-0.75, 0.13))
     coref = core * foot_fade(core.shape[0])
@@ -430,12 +430,15 @@ def beam_frames(secs, out_frames, label):
         for j in range(3):
             if sq < 0.003: continue
             a = math.pi * j / 3; c, s = math.cos(a), math.sin(a)
-            cs = [(-TP.BEAM_W * c, -TP.BEAM_W * s, up + Hh), (TP.BEAM_W * c, TP.BEAM_W * s, up + Hh), (TP.BEAM_W * c, TP.BEAM_W * s, up), (-TP.BEAM_W * c, -TP.BEAM_W * s, up)]
-            card(acc, cam, cs, coref, (1.0 + 0.15 * math.sin(t * 18)) / 1.6)
+            cw = TP.BEAM_W * 1.1
+            reps = TP.BEAM_H / (TP.BEAM_W * 1.6 * 6) * sq
+            strip = scrolled(core, t / (0.45 + 0.1 * j), max(0.05, reps)) * foot_fade(int(core.shape[0] * max(0.05, reps)))
+            cs = [(-cw * c, -cw * s, up + Hh), (cw * c, cw * s, up + Hh), (cw * c, cw * s, up), (-cw * c, -cw * s, up)]
+            card(acc, cam, cs, strip, 1.15 / 1.4)
         for j, (spd, per) in enumerate(speeds):
             a = math.pi * j / 4 + math.pi / 8; c, s = math.cos(a), math.sin(a); cw = TP.BEAM_W * 2.4
             reps = TP.BEAM_H / (cw * 2 * 4) * sq
-            if reps < 0.05 or tc >= DROP: continue   # (the lightning gone the moment it touches the ground)
+            if reps < 0.05: continue   # (the lightning stays with the beam - Dec 17, 17:29)
             fl = 0.1 + 1.4 * (0.5 - 0.5 * math.cos(2 * math.pi * (t / per)))
             fl *= 1.0 if rng.random() > 0.3 else 0.2
             strip = scrolled(crk, t / spd, max(0.05, reps)) * foot_fade(int(crk.shape[0] * max(0.05, reps)))

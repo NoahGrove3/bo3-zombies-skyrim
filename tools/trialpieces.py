@@ -45,7 +45,7 @@ rng = np.random.default_rng(1217)
 
 # name, picture, height, thickness, texture height, grid cells, hue of its light, its light's colour, glow cut, stands on its foot
 SOLID = [
-    ('rotseal', 'rot_seal.png', 150.0, 0.22, 2048, 50, 'violet', VIOLET, 0.14, True),
+    ('rotseal', 'rot_seal.png', 150.0, 0.22, 2048, 50, 'violet', (0.10, 0.55, 0.16), 0.14, True),   # (Dec 17: "should be green because that's the curse's color")
     ('totem', 'trial_totem.png', 75.0, 0.55, 2048, 50, 'violet', VIOLET, 0.17, True),
     ('runestone', 'trial_runestone.png', 170.0, 0.26, 2048, 50, 'blue', BLUE, 0.09, True),
     ('markedstone', 'trial_markedstone.png', 40.0, 0.28, 2048, 40, 'blue', BLUE, 0.09, False),
@@ -163,9 +163,9 @@ def solid_systems(name):
         ground = [(math.cos(a) * r, math.sin(a) * r * 0.7, 3.0) for a, r in zip(rng.uniform(0, 2 * math.pi, 120), rng.uniform(10, 130, 120))]
         drips = edge_points('rotseal', True, 120, zmax=110)
         # (round 2: his picture's violet mist pouring off the seal and pooling on the ground, and the rot dripping off its roots)
-        return [sysdef('rot_mist', runes + low, 90, (3.0, 0.9), (12, 4), (10, 6), 5, VIOLET, 0.07, fade=(0.2, 0.7), scale=(0.7, 2.4), hot=1.3),
-                sysdef('rot_drip', drips, 30, (1.1, 0.3), (0.6, 0.15), (2, 2), -160, VIOLET, 0.95, fade=(0.05, 0.4), scale=(1.0, 0.5), hot=1.4),
-                sysdef('rot_ground', ground, 60, (3.5, 0.9), (16, 5), (6, 4), 1.0, VIOLET, 0.05, fade=(0.25, 0.7), scale=(0.8, 2.2))]
+        return [sysdef('rot_mist', runes + low, 90, (3.0, 0.9), (12, 4), (10, 6), 5, CURSE_GREEN, 0.07, fade=(0.2, 0.7), scale=(0.7, 2.4), hot=1.3),
+                sysdef('rot_drip', drips, 30, (1.1, 0.3), (0.6, 0.15), (2, 2), -160, CURSE_GREEN, 0.95, fade=(0.05, 0.4), scale=(1.0, 0.5), hot=1.4),
+                sysdef('rot_ground', ground, 60, (3.5, 0.9), (16, 5), (6, 4), 1.0, CURSE_GREEN, 0.05, fade=(0.25, 0.7), scale=(0.8, 2.2))]
     if name == 'totem':
         # (round 3: the fire burns in the dragon skull's own eyes - fine tongues of violet flame and sparks; smoke curling up off
         #  its brow and horns, as in his picture)
@@ -479,7 +479,7 @@ ASKW = {'totem': dict(paint='glow', glowcut=0.30), 'rotseal': dict(paint='glow')
         'runestone': dict(glowmode='bright', glowcut=0.68, paint='glow', nscale=0.15, clean=dict(foot=0.13, band=0.08, open=0.05)),
         'echoshard': dict(glowmode='bright', glowcut=0.6, nscale=0.1, clean=dict(band=0.03, open=0.02, fill=0.02, dark=0.9, cast=0.12)),
         'markedstone': dict(glowmode='bright', glowcut=0.60, paint='glow', nscale=0.15, clean=dict(band=0.08, open=0.06))}
-EMIT = {'rotseal': 1.7, 'totem': 1.9, 'runestone': 2.4, 'markedstone': 2.4, 'echoshard': 2.0}
+EMIT = {'rotseal': 1.3, 'totem': 1.9, 'runestone': 2.4, 'markedstone': 2.4, 'echoshard': 2.0}
 
 
 ROCK_D, ROCK_N = 'landscape\\mountains\\mountainslab01.dds', 'landscape\\mountains\\mountainslab01_n.dds'
@@ -493,12 +493,27 @@ def skyrim_rock_preview(name):
     d.save(OUT / f'{name}_side_d.png'); n.save(OUT / f'{name}_side_n.png')
 
 
+def to_curse_green(png):
+    """(Dec 17) the rot-seal's violet turned the curse's dark green: every violet-hued texel's hue moved to green, its depth of colour
+    and its light kept"""
+    im = cv2.imread(str(png), cv2.IMREAD_UNCHANGED)
+    hsv = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2HSV)
+    h = hsv[..., 0].astype(np.int32)                    # (0..179: violet ~ 125-165)
+    vio = ((h >= 115) & (h <= 170)).astype(np.float32) * np.clip((hsv[..., 1].astype(np.float32) - 25) / 40, 0, 1)
+    hsv2 = hsv.copy(); hsv2[..., 0] = np.where(vio > 0, 62, hsv[..., 0])   # (~124 degrees: the altar's green)
+    g = cv2.cvtColor(hsv2, cv2.COLOR_HSV2BGR).astype(np.float32)
+    out = im[..., :3].astype(np.float32) * (1 - vio[..., None]) + g * vio[..., None]
+    im[..., :3] = np.clip(out, 0, 255).astype(np.uint8)
+    cv2.imwrite(str(png), im)
+
+
 def build_solid(name, pic, height, thick, texh, cells, hue, col, cut, ground):
     kw2 = dict(glowcut=cut, nscale=0.15); kw2.update(ASKW.get(name, {}))
     info = AS.build(name, pic, height, thick, texh, cells, hue=hue, OUT=OUT, REF=REF, **kw2)
     kind, kw = SHAPE[name]
     (TS.vol if kind == 'vol' else TS.crystal)(name, info, OUT, **kw)
     if name in ('runestone', 'markedstone'): TS.calm_face(name, OUT)
+    if name == 'rotseal': to_curse_green(OUT / f'{name}_d.png')
     vanilla_side = kind == 'vol' and kw.get('side_tile')
     if kind == 'vol' and not vanilla_side:
         if name == 'echoshard': TS.rock_side(name, OUT, tint=np.array([0.52, 0.66, 0.78]), grain=0.12, cracks=False)   # (its edge the crystal's own pale blue, no rock grain)
@@ -748,6 +763,31 @@ def bolt_path(r, x0, y0, x1, y1, rough, depth=6):
     return P
 
 
+def energy_tex(name, w=256, h=2048, seed=12):
+    """the beam's core: many fine strands of light running its length (each its own width, brightness and flicker along it - noise
+    that tiles top to bottom, so it can pour forever), a thin white-hot heart, red at its body and deep red at its edges"""
+    import trialsolids as TS2
+    r = np.random.default_rng(seed)
+    u = np.linspace(-1, 1, w)[None, :]
+    img = np.zeros((h, w), np.float32)
+    def tile_v(n):
+        k = np.abs(np.linspace(-1, 1, n.shape[0]))[:, None]
+        return n * (1 - k) + np.roll(n, n.shape[0] // 2, 0) * k
+    for _ in range(46):
+        x0 = r.normal(0, 0.32); wd = r.uniform(0.006, 0.03); amp = r.uniform(0.25, 1.0)
+        along = tile_v(TS2.fbm(h, 8, int(r.integers(1e6)), 4, 16))[:, :1]
+        along = np.clip((along - along.mean()) / (along.std() + 1e-6) * 0.5 + 0.6, 0, 1.4)
+        wav = 0.02 * tile_v(TS2.fbm(h, 8, int(r.integers(1e6)), 3, 48))[:, :1]     # (a strand wavers a little side to side)
+        img += amp * along * np.exp(-((u - x0 - wav) / wd) ** 2)
+    img = img / img.max()
+    heart = np.exp(-(u / 0.05) ** 2) * 0.9 + np.exp(-(u / 0.16) ** 2) * 0.35
+    side = np.clip((1 - np.abs(u)) / 0.35, 0, 1) ** 1.5
+    v = np.clip(img * 0.9 + heart, 0, 2) * side
+    rgb = np.stack([np.clip(v * 1.0, 0, 1), np.clip(v * 0.16 + np.clip(v - 1.0, 0, 1) * 0.8, 0, 1),
+                    np.clip(v * 0.08 + np.clip(v - 1.05, 0, 1) * 0.7, 0, 1)], -1)
+    return light_tex(rgb, name, 2048, gain=1.0, floor=0.0)
+
+
 def crackle_tex(name, w=512, h=2048, seed=4, bolts=5):
     """(round 3: "Bolts too straight / like lines") real forked lightning crawling up the beam's sides: each bolt a jagged zigzag
     at every scale (midpoint displacement) that forks two and three times, branches thinner and fainter; bolts of different lengths
@@ -867,17 +907,9 @@ def build_beam():
     """(the night's arrivals: his picture's beam) the bright core (three crossed cards of his picture's column), forked lightning
     crawling up its sides, dark red smoke rolling up round it, its foot fading to nothing; the strike's sparks falling. The ground's
     cracks and dust are a nif of their own (night_beam_ground.nif) that stays on the ground while the column is drawn up"""
-    im = np.asarray(Image.open(REF / 'fx_nightbeam.png').convert('RGB'), np.float32) / 255
-    H, W = im.shape[:2]
-    red = cv2.GaussianBlur(im[..., 0] - im[..., 2], (0, 0), 3)
-    cx = int(np.argmax(red[: H // 2].mean(0)))
-    half = int(W * 0.06)
-    col = im[:, max(0, cx - half):cx + half]
-    foot = int(H * 0.86)
-    core = col[:foot]
-    u = np.linspace(-1, 1, core.shape[1])[None, :, None]
-    strip = core * np.clip((1 - np.abs(u)) / 0.45, 0, 1) ** 1.6
-    tex = light_tex(strip, 'beam_core', 2048, gain=1.3)
+    # (Dec 17, 17:29: "make the beam actually real instead of just painting it on" - its core no longer his picture's column: a column
+    #  of energy of our own, fine strands of light streaming down through it, white-hot only along its heart, soft to nothing at its sides)
+    tex = energy_tex('beam_core')
     ctex = crackle_tex('beam_crackle')
     stex = smoke_tex('beam_smoke')
     gtex = cracks_tex('beam_ground')
@@ -896,7 +928,7 @@ def build_beam_nifs(sfx, tex, ctex, stex, gtex):
     if nif.exists(): nif.unlink()
     rows = [f'out {nif}']
     for i in range(3):
-        rows += beam_card_rows(f'core{i}', tex, 1.0, math.pi * i / 3, BEAM_W, 1.0, 'pulse=0.35,0.8,1.15')
+        rows += beam_card_rows(f'core{i}', tex, 1.15, math.pi * i / 3, BEAM_W * 1.1, BEAM_H / (BEAM_W * 1.6 * 6), f'vscroll={0.45 + 0.1 * i}')
     for i, (spd, per) in enumerate(((-0.6, 0.11), (-0.9, 0.17), (-0.5, 0.23), (-0.75, 0.13))):
         cw = BEAM_W * 2.4
         rows += beam_card_rows(f'crackle{i}', ctex, 1.2, math.pi * i / 4 + math.pi / 8, cw, BEAM_H / (cw * 2 * 4), f'vscroll={spd} pulse={per},0.1,1.5')
@@ -926,7 +958,10 @@ def beam_systems():
                     fade=(0.2, 0.7), scale=(0.6, 1.8), hot=1.0),
              sysdef('beam_motes', shell, 110, (1.6, 0.5), (0.4, 0.12), (70, 25), 40, GL, 1.0, axis=(0, 0, 1), decl=(0.35, 0.2),
                     hot=1.7, fade=(0.1, 0.6))]
-    return wisps + [sysdef('beam_sparks', strike, 220, (0.7, 0.3), (0.45, 0.12), (260, 140), -300, RC, 1.0, axis=(0, 0, 1), decl=(1.1, 0.4), hot=1.9, fade=(0.03, 0.5), world=True),
+    core = [(rng.normal(0, BEAM_W * 0.18), rng.normal(0, BEAM_W * 0.18), z) for z in rng.uniform(BEAM_H * 0.12, BEAM_H, 200)]
+    rush = [sysdef('beam_rush', core, 260, (0.35, 0.1), (0.3, 0.08), (700, 200), -200, GL, 1.0, axis=(0, 0, -1), decl=(0.05, 0.04),
+                   hot=2.0, fade=(0.05, 0.4), scale=(1.0, 0.6))]
+    return rush + wisps + [sysdef('beam_sparks', strike, 220, (0.7, 0.3), (0.45, 0.12), (260, 140), -300, RC, 1.0, axis=(0, 0, 1), decl=(1.1, 0.4), hot=1.9, fade=(0.03, 0.5), world=True),
             sysdef('beam_glints', column, 70, (0.5, 0.2), (0.35, 0.1), (120, 40), 0, GL, 1.0, axis=(0, 0, 1), decl=(0.15, 0.1),
                    hot=1.8, fade=(0.05, 0.5))]
 

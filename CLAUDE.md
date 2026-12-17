@@ -1029,6 +1029,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the visual effects in the reference and put it on the model ... when it should be the clean stone and then the visual effects on top";
   the echo shard "part of it on the corner on the left side of it is black". The wraith: "if there's a wraith enemy in Skyrim we can use
   for that base and just change the color and visual effects to purple, that could be cool."
+  Round 3c (Dec 17, 17:29): **approved - the moon, the wraith (Skyrim's Wispmother, his pick, violet), the spirit raven, the echo shard, the
+  Marked One's stone, the runestone, the dragon-skull totem, and the seal** - but "The Purge the Rot seal should be green because that's the
+  curse's color". The beam: "it's a little bit too fast and you can't even see the lightning bolts. So make the lightning bolts stay with
+  the beam and slow it down a little bit. It also just looks like the picture of the beam with a pulsing red outline. Can you make the beam
+  actually real instead of just painting it on? So what the beam looks like should be real, like visual effects." (This replaces 16:51's
+  "the lightning should disappear as soon as it touches the ground".)
 - **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
   describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
   a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.
