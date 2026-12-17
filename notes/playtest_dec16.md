@@ -104,3 +104,11 @@ the seals gone - **the Dragon Priest after the fourth**. The twelve (src/CurseTr
   light beam over a freed altar (not in the approved preview - tell me if you want the beam back).
 - Compass orb and map icons: dark green cursed, deep blue freed.
 - To test: an altar before freeing (green), free one (the 9.5 s freeing), a freed altar later (blue idle), the compass and the map.
+
+## Echo Altar discovery - INSTALLED (Dec 17, ~13:15, build aa43b4c)
+His approved preview built in (tools/altardiscoverpreview.py timings, src/AltarSync.h). To test on a new character (Riverwood's altar):
+- [ ] Walk within 10 m: the platform pushes up out of the ground (dust off its rim, a ring of dust as it lands), then the six pillars one by one.
+- [ ] The seven stones lift off the platform one by one, glowing green with a green spark trail, flaring as each locks in; the heart last.
+- [ ] Sounds: the rise rumble, then the stones' discovery sound; the cursed hum fades in after; its green glow pulses with the hum.
+- [ ] Freeing: the new freeing sound (no old charge / nuke / toll), the flare on its hit; then the freed loop, the blue breathing with it.
+- [ ] Riverwood's Embry is no longer taken away on a new character (no red burst by the inn).
