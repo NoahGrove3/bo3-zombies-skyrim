@@ -1182,7 +1182,7 @@ namespace coa
 		// ---- (Noah, 2026-11-19: "give the echo altar an entrance when first discovering it like the tablet does when it spawns in")
 		// an altar not yet found lies sunk under its own ground; come within about 40 m and the ground shakes, dust bursts and it grinds
 		// up out of the earth, its heart lighting blue as it settles. Found ones are kept (a bit a city); a freed one is found ----
-		constexpr float kRiseDepth = 340.0f, kRiseSecs = 4.2f, kRiseNear = 2800.0f;
+		constexpr float kRiseDepth = 340.0f, kRiseSecs = 4.2f, kRiseNear = 700.0f;   // (Noah, Dec 17: "activate when a player reaches within 10m of the echo alter")
 		std::array<float, 16> g_riseT = [] { std::array<float, 16> a{}; a.fill(-1.0f); return a; }();
 		std::array<float, 16> g_riseDust{};
 		std::array<float, 16> g_sinkOff{};   // how far each city's altar is drawn under its ground now (its spinning pieces follow)

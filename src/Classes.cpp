@@ -1118,6 +1118,10 @@ namespace coa::Classes
 			for (auto& h : RE::ProcessLists::GetSingleton()->highActorHandles) {
 				auto a = h.get();
 				if (!a || a.get() == p || a->IsDead() || a->IsDisabled() || a->IsCommandedActor() || IsOwnSummon(a.get()) || Echo::IsAlly(a.get()) || Party::IsFriend(a.get())) continue;
+				// (Noah, Dec 17: "a red explosion ... in front of the Inn door in riverwood" on a new character - Riverwood's own Embry,
+				// whose record is marked summonable, was taken for a masterless summon and put away) a summon is always a reference
+				// made in play (FF......), never one placed in the world
+				if ((a->GetFormID() >> 24) != 0xFF) continue;
 				auto* base = a->GetActorBase();
 				if (!base || !base->IsSummonable()) continue;
 				if (Director::IsRoundUndead(a.get()) || (base->GetFile(0) && std::string_view(base->GetFile(0)->GetFilename()) == gen::kPlugin)) continue;

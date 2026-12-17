@@ -978,7 +978,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   of like the rising out of the ground but cleaner and higher quality particles and effects also make the stones glow green as they
   travel through the air and glow brightest when set on in their place also make the movement for the stones as smooth and clean as
   possible and make them have a green trail" - his picks: **Platform, then pillars** rise (the platform first, then the pillars out of
-  it one by one), **About 4 s** before the stones lift, its sound **New ElevenLabs sound** (my prompt, he makes it).
+  it one by one), **About 4 s** before the stones lift, its sound **New ElevenLabs sound** (my prompt, he makes it). Then (10:58) "Can you use 11labs to get the sounds yourself please?" - made by me
+  (build/altarsfx/rise_a/b; rise_a used). (11:23) "make the reveal animation activate when a player reaches within 10m of the echo alter"
+  (kRiseNear 700); and the red blast in front of Riverwood's inn on a new character: Embry (a placed NPC whose record is summonable) was
+  put away as a "masterless summon" - only references made in play (FF......) count now (src/Classes.cpp).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
