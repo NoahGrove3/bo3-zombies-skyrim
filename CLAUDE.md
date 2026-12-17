@@ -1000,6 +1000,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   mesh** (a modelled body and two jointed wings that really flap, spectral blue feathers lit at the edges, a wispy trail); the wraith
   **Skyrim ghost body + our mist** (the zombie's own body a see-through violet ghost, its lower body fading into swirling violet mist and motes).
   Hunyuan3D on his PC: **"Don't use my PC, find another way"** - the solid pieces built by hand here from his pictures.
+  Round 2 (tools/trialsolids.py: rolled-wall volumes, a cut crystal, the totem's turned drum, a jointed raven, wraith mist on a ghost
+  body, crackling beam, sphere-shaded moon with drifting cloud) - "they all still need more work the sides of the 3D models look even
+  worse than before and the beam for enemy spawns has a hard cut on the bottom of the visual when it goes back up into the sky"; the
+  totem's skull **Skyrim's dragon skull** (meshes\clutter\deadanimals\dragonbonesskull01.nif or the mounted one, violet eyes, runes and
+  flame added on it).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

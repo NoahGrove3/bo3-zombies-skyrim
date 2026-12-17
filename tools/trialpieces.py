@@ -161,9 +161,9 @@ def solid_systems(name):
         ground = [(math.cos(a) * r, math.sin(a) * r * 0.7, 3.0) for a, r in zip(rng.uniform(0, 2 * math.pi, 120), rng.uniform(10, 130, 120))]
         drips = edge_points('rotseal', True, 120, zmax=110)
         # (round 2: his picture's violet mist pouring off the seal and pooling on the ground, and the rot dripping off its roots)
-        return [sysdef('rot_mist', runes + low, 90, (3.0, 0.9), (12, 4), (10, 6), 5, VIOLET, 0.16, fade=(0.2, 0.7), scale=(0.7, 2.4), hot=1.3),
+        return [sysdef('rot_mist', runes + low, 90, (3.0, 0.9), (12, 4), (10, 6), 5, VIOLET, 0.07, fade=(0.2, 0.7), scale=(0.7, 2.4), hot=1.3),
                 sysdef('rot_drip', drips, 30, (1.1, 0.3), (0.6, 0.15), (2, 2), -160, VIOLET, 0.95, fade=(0.05, 0.4), scale=(1.0, 0.5), hot=1.4),
-                sysdef('rot_ground', ground, 60, (3.5, 0.9), (16, 5), (6, 4), 1.0, VIOLET, 0.13, fade=(0.25, 0.7), scale=(0.8, 2.2))]
+                sysdef('rot_ground', ground, 60, (3.5, 0.9), (16, 5), (6, 4), 1.0, VIOLET, 0.05, fade=(0.25, 0.7), scale=(0.8, 2.2))]
     if name == 'totem':
         eye = glow_points('totem', True, 60, thresh=0.55)
         V0, _, _, _ = model_frame('totem', True)
@@ -401,8 +401,8 @@ def wraith_systems():
     legs = [(math.cos(a) * r, math.sin(a) * r, rng.uniform(0, 70)) for a, r in zip(rng.uniform(0, 2 * math.pi, 140), rng.uniform(4, 34, 140))]
     body = [(rng.normal(0, 14), rng.normal(0, 9), rng.uniform(60, 165)) for _ in range(100)]
     ring = [(math.cos(a) * 40, math.sin(a) * 40, rng.uniform(5, 40)) for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
-    return [sysdef('wraith_legs', legs, 120, (2.2, 0.6), (16, 5), (9, 6), 6, VIOLET, 0.16, fade=(0.2, 0.7), scale=(0.6, 2.6), world=True),
-            sysdef('wraith_swirl', ring, 70, (1.4, 0.4), (9, 3), (30, 8), 10, VIOLET, 0.18, fade=(0.15, 0.6), scale=(0.8, 1.8),
+    return [sysdef('wraith_legs', legs, 120, (2.2, 0.6), (16, 5), (9, 6), 6, VIOLET, 0.07, fade=(0.2, 0.7), scale=(0.6, 2.6), world=True),
+            sysdef('wraith_swirl', ring, 70, (1.4, 0.4), (9, 3), (30, 8), 10, VIOLET, 0.09, fade=(0.15, 0.6), scale=(0.8, 1.8),
                    axis=(0, 0, 1), decl=(1.2, 0.25), world=True),
             sysdef('wraith_wisps', body, 40, (1.8, 0.5), (11, 4), (12, 6), 14, VIOLET, 0.14, fade=(0.2, 0.7), scale=(0.6, 1.8),
                    axis=(0, 0, 1), decl=(0.4, 0.3)),
