@@ -38,7 +38,7 @@
 - [b] Alduin's Bane: textures calmed as the greatblade's; light a wave of ember flown by us (fx/ember_cleave.nif); heavy the Dragonborn's Fire Breath (VoiceFireBreath3)
 - [b] The freeze at the end: the Catalyst beam's ticks started element sounds on everyone it held for minutes - Skyrim's audio wedged (the ringing), then the menu's click waited on it forever. Every sound of ours now keeps to a budget (8 a quarter second, 40 in 2 s)
 
-## While he tests (Dec 16, 19:07-20:30, build e252c80)
+## While he tests (Dec 16, 19:07-20:30, build e252c80 - INSTALLED, game closed)
 His picks: all four - Easter eggs + Hrothgar, Spellsword polish, old leftover bugs, kit/icons/workshop.
 - [b] The four wonder Easter eggs rethemed (sheets/eggs.json): Necromancer (Ghost Pride -> Bonelord's Greatblade, its risen undead do the
       killing), Battle-mage (Eye of Magnus -> Spectral Javelin), Alchemist (Elixir of Aetherius -> Catalyst Wand, played with its six spells:
