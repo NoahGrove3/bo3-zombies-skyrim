@@ -2964,6 +2964,7 @@
   "GLOB:cursedraw_Morthal": "0x707",
   "GLOB:cursedraw_Dawnstar": "0x708",
   "GLOB:cursedraw_Winterhold": "0x709",
-  "GLOB:curse_pool": "0x70a"
+  "GLOB:curse_pool": "0x70a",
+  "STAT:curse_motes": "0x70b"
  }
 }

@@ -125,6 +125,7 @@ for oi, kind, key, r in DPIECES: o.append(f'\t\tDressDef{{ {oi}, 0x{IDS[(kind, k
 o.append('\t} };')
 o.append(f'\tinline constexpr std::uint32_t kHeartStone = 0x{IDS[("STAT", "heart_stone")]:03X}, kHeartStoneLit = 0x{IDS[("STAT", "heart_stone_lit")]:03X};  // the Echo Altar\'s heart stone (dressing)')
 o.append(f'\tinline constexpr std::uint32_t kFreedRunes = 0x{IDS[("STAT", "freed_runes")]:03X}, kHeartMotes = 0x{IDS[("STAT", "heart_motes")]:03X};  // a freed altar\'s golden rune circle and its rising motes (they grow / fade in as it is freed)')
+o.append(f'\tinline constexpr std::uint32_t kAltarPlatform = 0x{IDS[("STAT", "platform")]:03X};  // the Echo Altar\'s platform and columns (dressing)')
 o.append(f'\tinline constexpr std::array<std::uint32_t, 6> kPillarRock{{ {{ {", ".join("0x%03X" % IDS[("STAT", f"pillar_rock{k}")] for k in range(6))} }} }};  // the rune stones over its columns')
 o.append(f'\tinline constexpr std::array<std::uint32_t, 8> kShowElement{{ {{ {", ".join("0x%03X" % IDS[("STAT", "show_el_" + e)] for e in ["fire", "frost", "shock", "poison", "disease", "sun", "blood", "arcane"])} }} }};  // Coffer spells: the roll shows the element')
 sh = S['dressing']['show']

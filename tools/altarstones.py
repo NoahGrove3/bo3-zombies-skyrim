@@ -9,7 +9,7 @@ His blue light taken out of the paint: the grooves painted dark stone and the li
 preview) colours it - dark green while the altar is cursed, dark blue once freed.
 
     python3 tools/altarstones.py            -> build/altarstones/<name>.obj, <name>_d.png, <name>_n.png, <name>_g.png"""
-import pathlib, sys
+import pathlib, subprocess, sys
 import numpy as np
 import cv2
 from PIL import Image
@@ -228,7 +228,46 @@ def build(name, pic, height, thick, texh, cells):
     print(name, f'{len(V)} verts {len(F)} tris  tex {texw}x{texh}  size {W:.1f} x {2 * T:.1f} x {height:.0f}')
 
 
+
+
+# ---------------------------------------------------------------- into the game (Noah, Dec 17, 01:31: "Perfect that's done and approved")
+FXOUT = ROOT / 'assets' / 'fx'
+TOOLS = pathlib.Path('/home/claude/tools')
+
+
+def game():
+    """the seven stones as the game's models: shrine/heartstone.nif and shrine/runestone1..6.nif, each centred on its middle (the
+    dressing sheet stands it there and src/Shops.cpp turns and bobs it), its face's glow map greyscale - the altar's colour (green
+    cursed, blue freed) set on it at run time"""
+    texdir = FXOUT / 'Textures' / 'CurseOfAlduin' / 'shrine'
+    meshdir = FXOUT / 'Meshes' / 'CurseOfAlduin' / 'shrine'
+    texdir.mkdir(parents=True, exist_ok=True); meshdir.mkdir(parents=True, exist_ok=True)
+    work = ROOT / 'build' / 'altarstones' / 'game'; work.mkdir(parents=True, exist_ok=True)
+    def dds(src, name, alpha=False, size=None):
+        im = Image.open(src).convert('RGBA' if alpha else 'RGB')
+        if size and max(im.size) > size:
+            k = size / max(im.size); im = im.resize((max(4, int(im.width * k) // 4 * 4), max(4, int(im.height * k) // 4 * 4)), Image.LANCZOS)
+        im.save(texdir / name, pixel_format='DXT5' if alpha else 'DXT1')
+        return 'CurseOfAlduin\\shrine\\' + name
+    for name, _, height, *_ in STONES:
+        cap = 4096 if name == 'heartstone' else 2048
+        d, n, g = dds(OUT / f'{name}_d.png', f'{name}_d.dds', size=cap), dds(OUT / f'{name}_n.png', f'{name}_n.dds', True, cap), dds(OUT / f'{name}_g.png', f'{name}_g.dds', size=cap)
+        sd, sn = dds(OUT / f'{name}_side_d.png', f'{name}_side_d.dds', size=cap), dds(OUT / f'{name}_side_n.png', f'{name}_side_n.dds', True, cap)
+        lines = [f'in {OUT / (name + ".obj")}', f'out {meshdir / (name + ".nif")}', 'scale 1', 'ground 0',
+                 f'mat {name} diffuse={d} normal={n} glow={g} emit=0.16,0.80,0.26 emitmult=1.0 spec=0.25 gloss=28',
+                 f'mat {name}_side diffuse={sd} normal={sn} spec=0.2 gloss=24']
+        jf = work / f'{name}.job'; jf.write_text('\n'.join(lines) + '\n')
+        r = subprocess.run([str(TOOLS / 'modelconv'), str(jf)], capture_output=True, text=True)
+        print(name, '|', (r.stdout.strip() or r.stderr.strip())[-200:])
+        if r.returncode: raise SystemExit('modelconv failed: ' + name)
+        if name == 'heartstone':   # (a solid in it, as the old stone had: nobody walks through the heart)
+            subprocess.run([str(TOOLS / 'nifcollide'), str(meshdir / 'heartstone.nif'), str(meshdir / 'heartstone.nif'), '-30', '-18', '-72', '30', '18', '72'], check=True, capture_output=True)
+
+
 if __name__ == '__main__':
-    only = sys.argv[1:]
-    for s in STONES:
-        if not only or s[0] in only: build(*s)
+    if sys.argv[1:] == ['game']:
+        game()
+    else:
+        only = sys.argv[1:]
+        for s in STONES:
+            if not only or s[0] in only: build(*s)

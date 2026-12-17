@@ -675,11 +675,12 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					dl->AddQuadFilled({ c.x, c.y - q }, { c.x + q * 0.7f, c.y }, { c.x, c.y + q }, { c.x - q * 0.7f, c.y }, Fade(IM_COL32(255, 214, 130, 255), pu * f));
 					break;
 				}
-				case 2: {  // a shrine: the blue orb in its ring
+				case 2: {  // a shrine: the orb in its ring - an Echo Altar's dark green while cursed, its deep blue once freed
 					const float r = 6.5f * k, pu = 0.5f + 0.5f * std::sin(now * 1.6f);
-					dl->AddCircleFilled(c, r * 2.0f, IM_COL32(80, 150, 255, static_cast<int>((30 + 30 * pu) * f)), 20);
-					dl->AddCircle(c, r * 1.45f, Fade(IM_COL32(140, 200, 255, 255), 0.8f * f), 20, 1.2f * k);
-					dl->AddCircleFilled(c, r, Fade(IM_COL32(150, 210, 255, 255), f), 20);
+					const bool  g = m->tint == 1;
+					dl->AddCircleFilled(c, r * 2.0f, g ? IM_COL32(50, 170, 80, static_cast<int>((30 + 30 * pu) * f)) : IM_COL32(60, 120, 255, static_cast<int>((30 + 30 * pu) * f)), 20);
+					dl->AddCircle(c, r * 1.45f, Fade(g ? IM_COL32(110, 220, 130, 255) : IM_COL32(120, 175, 255, 255), 0.8f * f), 20, 1.2f * k);
+					dl->AddCircleFilled(c, r, Fade(g ? IM_COL32(70, 190, 100, 255) : m->tint == 2 ? IM_COL32(70, 130, 255, 255) : IM_COL32(150, 210, 255, 255), f), 20);
 					dl->AddCircleFilled({ c.x - r * 0.3f, c.y - r * 0.3f }, r * 0.35f, Fade(IM_COL32(240, 250, 255, 255), f), 10);
 					break;
 				}
@@ -4003,7 +4004,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				return true;
 			};
 			const float pulse = 0.85f + 0.15f * std::sin(a_now * 2.4f);
-			constexpr ImU32 kFreedC = IM_COL32(255, 206, 96, 255), kCursedC = IM_COL32(216, 64, 44, 255), kEmber = IM_COL32(232, 112, 63, 255);
+			// (Noah, Dec 16: the map's Echo Altars in the altar's own colours - freed a deep blue, cursed a dark green)
+			constexpr ImU32 kFreedC = IM_COL32(80, 140, 255, 255), kCursedC = IM_COL32(60, 180, 90, 255), kEmber = IM_COL32(232, 112, 63, 255);
 			constexpr ImU32 kInkC = IM_COL32(245, 226, 184, 255), kMutedC = IM_COL32(201, 180, 138, 255);
 			const float panelW = std::min(a_size.x * 0.15f, a_size.y * 0.25f);   // (the dark beside the paper map's frame)
 			// ---- the cities' Echo Altars on the map (freed: gold, a soft glow; cursed: a red ring)
@@ -4022,7 +4024,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					constexpr int kShrine = 34;  // (RE::MARKER_TYPE::kShrine: the Echo Altars' icon)
 					const ImVec2 uv0{ (kShrine % 8) / 8.0f, (kShrine / 8) / 8.0f }, uv1{ uv0.x + 0.125f, uv0.y + 0.125f };
 					const float  ir = r * 0.82f;
-					a_dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_mapIcons)), { at.x - ir, at.y - ir }, { at.x + ir, at.y + ir }, uv0, uv1, c.freed ? kFreedC : IM_COL32(236, 110, 90, 255));
+					a_dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_mapIcons)), { at.x - ir, at.y - ir }, { at.x + ir, at.y + ir }, uv0, uv1, c.freed ? kFreedC : IM_COL32(110, 215, 130, 255));
 				}
 			}
 			// ---- your quest's mark: an ember diamond

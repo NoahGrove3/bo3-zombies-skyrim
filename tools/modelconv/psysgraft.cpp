@@ -14,6 +14,10 @@
 //     rate <births/s>   life <s> <var>   size <radius> <var>   speed <u/s> <var>
 //     c1|c2|c3 <r g b a>   fade <in%> <out%>   tex <path>   grav <strength>  (positive: rises)   scale <start> <end>
 //     declination <rad> <var>   bright <emissive scale>   axis <x y z>
+//     max <n>           (the most particles alive at once - the donor's own buffer may be small)
+//     once <seconds>    (births only for that long after the model appears, then none: a one-shot burst)
+//   pointn <mode> x y z nx ny nz   (an emitter point with its own direction: births fly along it - set radial 1 on the sys)
+//     radial 1          (each birth flies along its point's own direction, from pointn lines)
 #include "NifFile.hpp"
 #include "Particles.hpp"
 #include "Animation.hpp"
@@ -25,9 +29,12 @@
 #include <map>
 #include <functional>
 using namespace nifly;
+// (the particle buffer's size: NiGeometryData keeps it protected)
+struct DataAcc : NiGeometryData { static uint16_t& Count(NiGeometryData* d) { return static_cast<DataAcc*>(d)->numVertices; } };
 
 struct Sys { std::string name, donor, mode; int index = 0; std::map<std::string, std::vector<float>> num; std::map<std::string, std::string> str; };
-static std::vector<std::pair<std::string, Vector3>> g_extra;   // (point lines: emitter points the model itself lacks - a slash's crescent)
+static std::vector<std::pair<std::string, Vector3>> g_extra;
+static std::vector<std::pair<std::string, std::pair<Vector3, Vector3>>> g_dir;   // (pointn: a point and its direction)   // (point lines: emitter points the model itself lacks - a slash's crescent)
 
 static std::vector<Vector3> EmitPoints(NifFile& w, const std::string& mode)
 {
@@ -60,6 +67,7 @@ int main(int argc, char** argv)
 			std::string k;
 			if (!(s >> k)) continue;
 			if (k == "sys") { Sys y; s >> y.name >> y.donor >> y.index >> y.mode; spec.push_back(y); }
+			else if (k == "pointn") { std::string m; float x, yy, zz, a, b, c; s >> m >> x >> yy >> zz >> a >> b >> c; g_dir.push_back({ m, { Vector3(x, yy, zz), Vector3(a, b, c) } }); }
 			else if (k == "point") { std::string m; float x, yy, zz; s >> m >> x >> yy >> zz; g_extra.push_back({ m, Vector3(x, yy, zz) }); }
 			else if (k == "set" && !spec.empty()) {
 				std::string key; s >> key;
@@ -141,15 +149,18 @@ int main(int argc, char** argv)
 		root->childRefs.AddBlockRef(ndId);
 		node->childRefs.AddBlockRef(remap[psysId]);
 		// the emitter mesh: a tiny triangle at each of the weapon's emitter points, never drawn
-		const auto pts = EmitPoints(w, y.mode);
+		auto pts = EmitPoints(w, y.mode);
+		std::vector<Vector3> dirs(pts.size(), Vector3(0, 0, 1));
+		for (const auto& [k, pd] : g_dir) if (k == y.mode) { pts.push_back(pd.first); Vector3 d = pd.second; d.Normalize(); dirs.push_back(d); }
 		if (pts.empty()) { fprintf(stderr, "%s: the weapon has no %s emitter points\n", y.name.c_str(), y.mode.c_str()); return 1; }
 		std::vector<Vector3> v;
 		std::vector<Triangle> t;
 		std::vector<Vector3> nrm;
-		for (const auto& p : pts) {
+		for (size_t pi = 0; pi < pts.size(); ++pi) {
+			const auto& p = pts[pi];
 			const uint16_t b0 = static_cast<uint16_t>(v.size());
 			v.push_back(p + Vector3(0.15f, 0, 0)), v.push_back(p + Vector3(-0.1f, 0.12f, 0)), v.push_back(p + Vector3(-0.1f, -0.12f, 0));
-			for (int k = 0; k < 3; ++k) nrm.push_back(Vector3(0, 0, 1));
+			for (int k = 0; k < 3; ++k) nrm.push_back(dirs[pi]);
 			t.push_back(Triangle(b0, b0 + 1, b0 + 2));
 		}
 		auto* em = w.CreateShapeFromData("Emit_" + y.name + ":0", &v, &t, nullptr, &nrm);
@@ -197,7 +208,7 @@ int main(int argc, char** argv)
 				me->meshRefs.Clear();
 				me->meshRefs.AddBlockRef(emId);
 				me->emissionType = EMIT_FROM_VERTICES;
-				me->velocityType = has("axis") ? VELOCITY_USE_DIRECTION : VELOCITY_USE_RANDOM;
+				me->velocityType = has("radial") ? VELOCITY_USE_NORMALS : has("axis") ? VELOCITY_USE_DIRECTION : VELOCITY_USE_RANDOM;
 				if (has("axis")) me->emissionAxis = Vector3(num("axis", 0, 0), num("axis", 1, 0), num("axis", 2, 1));
 			}
 			if (auto* ve = dynamic_cast<NiPSysVolumeEmitter*>(m)) ve->emitterNodeRef.index = ndId2;
@@ -223,6 +234,12 @@ int main(int argc, char** argv)
 			if (dynamic_cast<NiPSysColliderManager*>(m) || dynamic_cast<BSPSysInheritVelocityModifier*>(m)) m->isActive = false;
 			if (auto* pm = dynamic_cast<NiPSysModifier*>(m)) pm->targetRef.index = psId;
 		}
+		if (auto* pd = H.GetBlock<NiPSysData>(ps->psysDataRef)) {
+			auto& n = DataAcc::Count(pd);
+			printf("  %s: particle buffer %u", y.name.c_str(), n);
+			if (has("max")) n = static_cast<uint16_t>(num("max", 0, n)), printf(" -> %u", n);
+			printf("\n");
+		}
 		// its shader: the texture and brightness the spec gives
 		if (auto* es = H.GetBlock<BSEffectShaderProperty>(ps->shaderPropertyRef)) {
 			if (y.str.count("tex")) es->sourceTexture.get() = y.str["tex"];
@@ -241,6 +258,20 @@ int main(int argc, char** argv)
 				ec->interpolatorRef.index = H.AddBlock(std::move(fi));
 				auto bi = std::make_unique<NiBoolInterpolator>();
 				bi->boolValue = 1;
+				if (has("once")) {
+					// (a one-shot: on from the start, off after the window; the controller clamps at its end instead of looping)
+					auto bd = std::make_unique<NiBoolData>();
+					NiAnimationKey<uint8_t> k0, k1;
+					k0.type = k1.type = CONST_KEY;
+					k0.time = 0.0f, k0.value = 1;
+					k1.time = num("once", 0, 0.2f), k1.value = 0;
+					bd->data.SetInterpolationType(CONST_KEY);
+					bd->data.AddKey(k0), bd->data.AddKey(k1);
+					bi->dataRef.index = H.AddBlock(std::move(bd));
+					bi->boolValue = 2;   // (2: no constant - the keys decide, as vanilla effects have it)
+					c->flags = static_cast<uint16_t>((c->flags & ~0x6u) | 0x4u | 0x8u);   // (clamp, active)
+					c->stopTime = 60.0f;
+				}
 				ec->visInterpolatorRef.index = H.AddBlock(std::move(bi));
 				ec->dataRef.Clear();
 			} else if (auto* mc = dynamic_cast<NiPSysModifierCtlr*>(c)) {

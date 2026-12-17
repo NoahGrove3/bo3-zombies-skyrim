@@ -1468,7 +1468,7 @@ namespace coa
 			std::string objLabel;
 			float       objAng{ 0 };  // the objective's bearing from you (radians, 0 north, clockwise)
 			// the compass (The Curse of Alduin's own, over Skyrim's hidden one): which way you face, and what lies around you
-			struct CompassMark { float ang, dist; int kind; std::string label; int icon = -1; bool known = true; float wx = 0, wy = 0; bool world = false; std::uint32_t id = 0; };  // icon: the map marker type (its map icon)  // kind: 1 rite, 2 shrine, 3 city, 4 town, 5 dungeon, 6 place, 7 friend, 8 undead, 9 boss
+			struct CompassMark { float ang, dist; int kind; std::string label; int icon = -1; bool known = true; float wx = 0, wy = 0; bool world = false; std::uint32_t id = 0; int tint = 0; };  // tint: an Echo Altar's state (1 cursed green, 2 freed blue)  // icon: the map marker type (its map icon)  // kind: 1 rite, 2 shrine, 3 city, 4 town, 5 dungeon, 6 place, 7 friend, 8 undead, 9 boss
 			bool        compassOn{ false };
 			float       heading{ 0 };
 			float       shoutCd{ 0 };     // your shout's cooldown still to run (1 just shouted .. 0 ready), on the shout card

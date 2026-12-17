@@ -959,7 +959,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   face's own edge pixels at front and back; the rim a real wall (half the middle's thickness), not a knife edge. (01:31): "Perfect that's done and approved" - the stones and the freeing **approved**; next: built into the game. (01:32): "Those particle effects look the best you've ever
   made I would love to utilize those extremely high quality particles in other areas of my mod" - his picks: the same particle style
   (made as real in-game particles to match the preview) also for **Trial pieces, Spell and weapon impacts, Weapon looks, Easter egg
-  pieces**; tonight **Yes, build and install** (built while he sleeps, installed with the game closed, he tests tomorrow).
+  pieces**; tonight **Yes, build and install** (built while he sleeps, installed with the game closed, he tests tomorrow). Built (Dec 17): the seven stones
+  (tools/altarstones.py game: shrine/heartstone.nif at z 187 spinning 5, shrine/runestone1..6.nif on the columns), the altar's light set
+  each frame from src/Shops.cpp AltarLook (green cursed, the front climbing platform 0.3 s -> heart 1.3 s -> stones 1.75 s+, the flare at
+  the 3.25 s burst, the freed blue breathing over 4 s - only glow-mapped shapes), the freeing 9.5 s (no lightning, no green blast, no golden
+  rune circle, no wayshrine beam), the stones' spin eased to ~30x and back; its particles real Skyrim systems (tools/altarfx.py:
+  shrine/cursemotes.nif held, shrine/freemotes.nif freed, fx/altar_wake / altar_converge / altar_freed placed by AltarFxAt; psysgraft
+  now takes `once`, `max`, `pointn` + `radial`); the compass orb and map icons dark green cursed, deep blue freed.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

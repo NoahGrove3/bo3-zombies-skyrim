@@ -27,9 +27,9 @@ namespace coa
 		// runic symbol grow above the altar") a freed altar's moment, in three parts: the charge (the six rune stones strike
 		// the heart one after another with the roll's lightning, its runes burning brighter), the burst (the curse breaks:
 		// the freed look is put up), then the motes fade in and the golden rune circle grows from nothing over the altar
-		struct Pulse { RE::ObjectRefHandle shrine; float t; int town; bool burst; bool started; bool toldGrow = false; float burstAt = 0; bool hung = false; };
+		struct Pulse { RE::ObjectRefHandle shrine; float t; int town; bool burst; bool started; bool toldGrow = false; float burstAt = 0; bool hung = false; bool conv = false; };
 		std::optional<Pulse>                     g_pulse;  // a freed shrine's moment (FreedPulse); t counts down
-		constexpr float                          kPulseSeconds = 9.0f, kPulseCharge = 3.6f, kPulseGrow = 3.2f;
+		constexpr float                          kPulseSeconds = 9.5f, kPulseCharge = 3.25f, kPulseGrow = 3.2f;   // (Dec 17: the remade freeing - the burst 3.25 s in)
 		// the freed look waits for the burst (the charge plays on the cursed altar)
 		bool PulseHolds(int a_town) { return g_pulse && g_pulse->town == a_town && !g_pulse->burst; }
 		// (dev freeloop on a city not yet freed - Noah: "it's still missing the golden rune ... and the blue particles ... those should
@@ -252,6 +252,7 @@ namespace coa
 		{
 			RE::TESObjectREFR* heart{ nullptr };
 			std::array<RE::TESObjectREFR*, 6> rocks{};
+			RE::TESObjectREFR* platform{ nullptr };
 		};
 		AltarParts FindAltarParts(RE::TESObjectREFR* a_chest)
 		{
@@ -261,15 +262,78 @@ namespace coa
 					return RE::BSContainer::ForEachResult::kContinue;
 				}
 				auto* b = r->GetBaseObject();
-				if (b && (b == Forms::Ours(gen::kHeartStone) || b == Forms::Ours(gen::kHeartStoneLit))) {
-					o.heart = r;
-				}
+				if (b && b == Forms::Ours(gen::kHeartStone)) o.heart = r;
+				else if (b && b == Forms::Ours(gen::kHeartStoneLit) && !o.heart) o.heart = r;
+				if (b && b == Forms::Ours(gen::kAltarPlatform)) o.platform = r;
 				for (int q = 0; q < 6; ++q) {
 					if (b && b == Forms::Ours(gen::kPillarRock[q])) o.rocks[q] = r;
 				}
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
 			return o;
+		}
+		// ---- (Noah, Dec 16-17: the Echo Altar's freeing remade - his four pictures, the approved preview tools/altarfreepreview.py;
+		// "before the echo alter is freed make the color of the echo alter dark green to make it look cursed then play the freeing
+		// animation and its freed idle") the altar's light: every glowing rune and crack of its platform, its heart stone and its six
+		// rune stones takes the altar's colour - a sickly dark green while cursed, then through the freeing a soft front climbs from the
+		// platform to the stones turning it deep blue, a flare at the burst, and the freed idle a steady blue breathing over 4 s
+		constexpr RE::NiColor kCurseGreen{ 0.16f, 0.80f, 0.26f }, kFreedBlue{ 0.10f, 0.36f, 1.00f };
+		float SmoothStep(float a, float b, float x) { const float t = std::clamp((x - a) / (b - a), 0.0f, 1.0f); return t * t * (3 - 2 * t); }
+		void AltarTint(RE::TESObjectREFR* a_ref, const RE::NiColor& a_c, float a_mult)
+		{
+			static std::unordered_map<RE::BSLightingShaderProperty*, float> base;
+			auto* root = a_ref ? a_ref->Get3D() : nullptr;
+			if (!root) return;
+			RE::BSVisit::TraverseScenegraphGeometries(root, [&](RE::BSGeometry* g) {
+				auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+				// (only what has a glow map: the runes and cracks; the stone round them never lit flat)
+				if (!lp || !lp->flags.any(RE::BSShaderProperty::EShaderPropertyFlag::kGlowMap) || !lp->emissiveColor) return RE::BSVisit::BSVisitControl::kContinue;
+				if (base.size() > 4000) base.clear();
+				auto [it, fresh] = base.try_emplace(lp, lp->emissiveMult);
+				*lp->emissiveColor = a_c;
+				lp->emissiveMult = it->second * a_mult;
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
+		// one piece's colour and strength: a_el the seconds into the freeing (<0: not begun - cursed; a large number: freed), a_d when
+		// the front reaches this piece, a_heart its flare at the burst is the strongest
+		std::pair<RE::NiColor, float> AltarLook(float a_el, float a_d, bool a_heart, float a_clock)
+		{
+			const float flick = 1.0f + 0.07f * std::sin(a_clock * 7.3f) + 0.04f * std::sin(a_clock * 17.1f);
+			if (a_el < 0.0f) return { kCurseGreen, flick };
+			const float x = a_el - a_d, k = SmoothStep(0.0f, 1.1f, x);
+			const float front = std::exp(-((x - 0.5f) / 0.22f) * ((x - 0.5f) / 0.22f)) * 1.1f;
+			const float burstAt = 3.25f;
+			const float blaze = SmoothStep(burstAt - 0.3f, burstAt, a_el) * std::exp(-std::max(0.0f, a_el - burstAt) / 0.9f) * 1.6f;
+			const float breathe = 1.0f + 0.16f * std::sin(6.2832f * (a_clock) / 4.0f) * SmoothStep(5.3f, 6.3f, a_el);
+			const float s = ((1.0f - k) * flick + 1.55f * k + front) * breathe + blaze * (a_heart ? 1.0f : 0.5f);
+			const float w = front * 0.35f;
+			RE::NiColor c{ kCurseGreen.red * (1 - k) + kFreedBlue.red * k, kCurseGreen.green * (1 - k) + kFreedBlue.green * k, kCurseGreen.blue * (1 - k) + kFreedBlue.blue * k };
+			c = { c.red * (1 - w) + w, c.green * (1 - w) + w, c.blue * (1 - w) + w };
+			return { c, s / 1.55f };   // (1: the freed altar as approved)
+		}
+		// the freeing's particles (tools/altarfx.py): set off at the altar, turned with it, taken away when spent
+		struct AltarFx { RE::ObjectRefHandle ref; float angle; float left; bool posed = false; };
+		std::vector<AltarFx> g_altarFx;
+		void AltarFxAt(RE::TESObjectREFR* a_altar, const char* a_model, float a_life)
+		{
+			if (!a_altar || g_altarFx.size() > 12) return;
+			auto h = Gun::PlaceModel(std::string("CurseOfAlduin\\") + a_model, a_altar->GetPosition());
+			if (h) g_altarFx.push_back({ h, a_altar->GetAngleZ(), a_life });
+		}
+		void TickAltarFx(float a_delta)
+		{
+			for (auto& f : g_altarFx) {
+				f.left -= a_delta;
+				auto r = f.ref.get();
+				if (!r) { f.left = -1; continue; }
+				if (!f.posed && r->Get3D()) {   // (its frame the altar's: local +Y its front)
+					Gun::PoseModel(f.ref, r->GetPosition(), RE::NiPoint3{ std::sin(f.angle), std::cos(f.angle), 0.0f }, 1.0f);
+					f.posed = true;
+				}
+				if (f.left <= 0) r->Disable(), r->SetDelete(true);
+			}
+			std::erase_if(g_altarFx, [](const AltarFx& f) { return f.left <= 0; });
 		}
 		std::array<RE::ObjectRefHandle, 7> g_beamMk;  // a marker at each rune stone (0-5) and in the heart (6)
 		std::array<float, 6>               g_beamRecast{};
@@ -2333,6 +2397,7 @@ namespace coa
 					if (r && pl && r->Is3DLoaded() && pl->GetPosition().GetDistance(r->GetPosition()) < 2500.0f) {
 						g_pulse->started = true;
 						Forms::PlayAt(gen::Sound::coffer_charge, r.get());
+						AltarFxAt(r.get(), "fx\\altar_wake.nif", 5.0f);   // (the awakening: green embers lifting off the runes)
 						std::string city(gen::kTowns[g_pulse->town]);
 						for (auto& ch : city) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
 						Hud::Banner("THE ECHO ALTAR OF " + city + " WAKES", 4.0f);
@@ -2367,11 +2432,10 @@ namespace coa
 								}
 								return RE::BSContainer::ForEachResult::kContinue;
 							});
-							TickBeams(r.get(), a_delta, std::min(1.0f, u * 1.15f));
-							if (const auto parts = FindAltarParts(r.get()); parts.heart) {
-								HeartGlow(parts.heart, 1.0f + 6.0f * u + 2.5f * std::max(0.0f, std::sin(el * 38.0f)));
-								g_glowHeart = parts.heart->CreateRefHandle();
-							}
+							(void)u;
+							// (the remade freeing: no lightning - the light climbs on its own, AltarLightTick; the six stones pour their
+							// light into the heart just before the burst)
+							if (!g_pulse->conv && el >= 1.8f) g_pulse->conv = true, AltarFxAt(r.get(), "fx\\altar_converge.nif", 2.6f);
 						} else if (!g_pulse->burst) {
 							// the burst: the curse breaks and the freed look goes up (its motes and runes held at nothing, to grow)
 							g_pulse->burst = true;
@@ -2381,8 +2445,8 @@ namespace coa
 							const auto at = r->GetPosition() + RE::NiPoint3{ 0, 0, 175.0f + kAltarRaise };
 							// (Noah: "make the green explosion blue in color instead of green but keep the same effect") Skyrim's mass
 							// light burst itself, in blue (fxmap.ini altar_burst)
-							Gun::QueueFx("CurseOfAlduin\\fx\\altar_burst.nif", at, 1.0f, 0.0f, 3.0f, false);
-							Gun::FxBlast("shoutarea", at, 0.3f);
+							(void)at;
+							AltarFxAt(r.get(), "fx\\altar_freed.nif", 3.2f);   // (the burst of fine sparks and the ring rolling out over the ground)
 							Forms::Play(gen::Sound::nuke);
 							Forms::PlayAt(gen::Sound::shout_toll, r.get());
 							// (Noah: "I don't see the particles coming from the echo altar base or the golden rune" - 2 found by the altar,
@@ -2594,6 +2658,39 @@ namespace coa
 			}
 			static float clock = 0;
 			clock += a_delta;
+			TickAltarFx(a_delta);
+			{   // the altars' light (AltarLook): every nearby altar's platform, heart and stones in its colour each frame
+				struct Lit { int town; RE::ObjectRefHandle pieces[8]; };
+				static std::vector<Lit> lit;
+				static float rescan = 0;
+				auto* pl = RE::PlayerCharacter::GetSingleton();
+				if ((rescan -= a_delta) <= 0 && pl) {
+					rescan = 1.5f;
+					lit.clear();
+					for (int t = 0; t < static_cast<int>(gen::kTowns.size()); ++t) {
+						auto* al = Placed(t, 0);
+						if (!al || !al->Is3DLoaded() || al->GetWorldspace() != pl->GetWorldspace() || al->GetPosition().GetDistance(pl->GetPosition()) > 9000.0f) continue;
+						const auto parts = FindAltarParts(al);
+						Lit l{ t };
+						if (parts.platform) l.pieces[0] = parts.platform->CreateRefHandle();
+						if (parts.heart) l.pieces[1] = parts.heart->CreateRefHandle();
+						for (int q = 0; q < 6; ++q) if (parts.rocks[q]) l.pieces[2 + q] = parts.rocks[q]->CreateRefHandle();
+						lit.push_back(l);
+					}
+				}
+				for (const auto& l : lit) {
+					float el = -1.0f;   // (cursed - also while a freeing is owed and not yet played before you)
+					if (g_pulse && g_pulse->town == l.town) el = g_pulse->started ? kPulseSeconds - g_pulse->t : -1.0f;
+					else if (FreedLook(l.town) && !(l.town < 32 && (g_pulseOwed >> l.town & 1))) el = 1000.0f;
+					for (int i = 0; i < 8; ++i) {
+						auto r = l.pieces[i].get();
+						if (!r || !r->Is3DLoaded()) continue;
+						const float d = i == 0 ? 0.3f : i == 1 ? 1.3f : 1.75f + 0.1f * static_cast<float>(i - 2);
+						const auto [c, m] = AltarLook(el, d, i == 1, clock);
+						AltarTint(r.get(), c, m);
+					}
+				}
+			}
 			RE::NiPoint3 camPos{}, orbAt{};
 			float        orbDist = 1e9f;
 			RE::NiPointer<RE::TESObjectREFR> orbRef;
@@ -2612,10 +2709,11 @@ namespace coa
 					const float el = kPulseSeconds - g_pulse->t;
 					// (Noah, again 2026-11-11: "I want the stones to spin faster as the animation is playing then slow down to normal
 					// speed") far faster - up to twenty-five times their turn, wound up through the charge, held through the burst
-					const float u = std::clamp(el / kPulseCharge, 0.0f, 1.0f);
-					target = el < kPulseCharge ? 1.0f + 24.0f * u * u : el < kPulseCharge + 2.0f ? 25.0f : 1.0f;
+					// (Dec 17, the remade freeing: "the speed up and slow down to the idle should be smooth") eased up to about
+					// thirty times their turn by the burst, held a moment, eased back down
+					target = 1.0f + 29.0f * SmoothStep(0.0f, 3.1f, el) * (1.0f - SmoothStep(3.7f, 7.3f, el));
 				}
-				const float rate = target > spinBoost ? 2.5f : 0.6f;   // (quick to wind up, slow to settle)
+				const float rate = 10.0f;   // (the curve is smooth itself: followed closely)
 				spinBoost += (target - spinBoost) * std::min(1.0f, rate * a_delta);
 			}
 			for (auto& s : g_spinners) {

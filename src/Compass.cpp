@@ -264,6 +264,8 @@ namespace coa::Compass
 					if (d < 40000.0f && d > 150.0f) {
 						// (Noah, Nov 28: "The Echo Altars icon on the compass should be the shrine logo") Skyrim's Shrine icon (the map's own)
 						marks.push_back({ bearing(s->GetPosition()), d, 2, "Echo Altar", 34, true, s->GetPosition().x, s->GetPosition().y, true });
+						// (Noah, Dec 16: "Change the echo alter compass and map icons to match the colors of a freed and a cursed alter")
+						marks.back().tint = Curse::Freed(static_cast<int>(t)) ? 2 : 1;
 					}
 				}
 			}
