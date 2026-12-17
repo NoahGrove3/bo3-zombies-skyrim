@@ -988,6 +988,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (13:15) "continue with the rest I want to build and include the visual effects for magic and abilities with the new particle textures
   you made, because those look really good. next to A, and then do B, C, and D." - every magic and ability effect in these batches made
   with the altar's particle style (fine motes, sparks, dust - tools/altarfx.py's kit), A then B, C, D.
+- **Batch A, round 2 (Dec 17, ~15:00, from trial_preview.mp4):** none approved - "They all need more work". Solid pieces (rot-seal, totem,
+  runestone, marked stone, echo shard): **Shape doesn't match picture, Textures blurry or flat, Glow / magic too weak, Missing the picture's
+  effects**, and "In between the objects faces need to look more like what the object is made out of" (the side walls their own material, not
+  a smear). Raven and wraith: **Look flat, not 3D, Raven needs flapping wings, Wraith needs to move / drift more, Smoke and particles too
+  weak**; the raven **Bigger (about 1.5x)**. Runestone and marked stone runes **Brighter, like the picture**. Beam and moon: **Beam too plain,
+  Beam ground impact weak, Moon too flat, Moon needs the red sky / clouds**. All nine: "Use the altars particle style more and instead of
+  drawing on the reference image on the model actually make the assets for it so other players can see it and it overall looks better 3D" -
+  the magic in a picture (mist, flame, fire at the base, smoke) made as real 3D effects and particles in the model, never left painted on.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
