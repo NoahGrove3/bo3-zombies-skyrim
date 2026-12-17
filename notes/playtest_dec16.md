@@ -68,3 +68,20 @@ step is completed"; Gale Touch **Build it as previewed**.
       with the opening and the first step's hint once six are free; one with what was done and the next hint after each step.
 - [b] Gale Touch: the palm strike flies our gust (fx/gale_gust.nif) forward its reach, streaks trailing, dust off the ground; the hand art
       fx/gale_hand.nif (air and motes round the palm) in place of Skyrim's frost hand; imbued gale hits kick dust, no wind card.
+
+## The Echo Altar trials redesigned (Dec 16, 21:00-22:30, build 7748bed - not yet installed)
+His picks: a pool of **12**, **4 drawn at each altar**, **no repeats till all used**, **retry 30 s after a failure**, **all at night**,
+the seals gone - **the Dragon Priest after the fourth**. The twelve (src/CurseTrials.inl; counts per difficulty in sheets/curse.json):
+- [b] Hold the Light - kills inside the floating ring of runes fill it (tools/runering.py, preview build/trialfx/runering_preview.mp4 sent
+      for his Keep / change).
+- [b] Purge the Rot (3-5 rot-seals 9-28 m out, the dead crawl out of each; 5-8 blows each) - Defend the Altar (60-120 s, the dead sent
+      for the stone by their own pathing, 2 %/s per zombie at it) - Capture the Stones (three runestones 7-19 m out, 15-30 s each, drains
+      when you step away) - Shoot the Totems (6 skulls on roofs/ledges found by a ray down) - Blood Moon (Blood Fog's red sky, 2.2x the
+      dead, small heals taken back) - Spirit Ravens (6-10, tools/ravenfx.py, wings beating) - The Wraiths (2-4 elites, healed whole outside
+      the light) - The Marked One (an elite at 1.5x speed running 50-65 m out, 55-90 s) - The Altar's Challenge (steel only / magic only /
+      untouched, 15-35 kills) - Carry the Souls (55% of kills drop a soul, carry up to 5, a wound drops them) - Echo Shards (35% drop a
+      shard, 10 s, it blinks the last 3).
+- My calls (his to overrule): the rot-seal is the old Priest's seal model; the totems Skyrim's dragon skull at 0.28 with the violet soul
+      glow; the runestones the altar's own rune rock at 3.5x; the Marked One carries that rock over its head; the shards the Carian crystal.
+- The journal names the four by order ("the altar's first trial"); the altar's menu and the line under the compass name each one.
+- Co-op: each city's draw is its own global (cursedraw_<town>) - the party's sync of it still to check on the co-op test.
