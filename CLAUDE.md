@@ -936,6 +936,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   steady** (the dark-blue runes lit and breathing slowly); "before the echo alter is freed make the color of the echo alter dark green to
   make it look cursed then play the freeing animation and its freed idle. Change the echo alter compass and map icons to match the colors
   of a freed and a cursed alter" (cursed: dark green runes and icons; freed: dark blue).
+- **His ElevenLabs references, all in (Dec 16, 22:52-23:05):** references/eleven2/ - the Spellsword's six touches and the Necromancer's six
+  summons (Magic-menu models), the trial pieces (rot_seal, trial_totem, trial_runestone, trial_markedstone, trial_echoshard, spirit_raven,
+  fx_wraith, fx_nightbeam, fx_bloodmoon), the egg pieces (egg_bonepillar, egg_colossus_chains, egg_spineshard, egg_spearhead_ice,
+  egg_spellring, egg_spiritstone, egg_blackwood, egg_brassfitting, egg_brazier, egg_bladeshard, egg_quenchstone), tablet_of_mysteries and
+  altar_free_1..4. "If you can make the 3D in game version look just as good as the reference I will be very happy. Please dont make any
+  mistakes so we can get this done more efficiently." His picks (23:05): the altar **Light only, keep my altar** (the approved 4K altar
+  model kept; the pictures give the green-to-blue light, cracks, motes and timing); Blood Moon **Add the red moon** (a big red moon low over
+  the city with the red sky); the night beam **Yes, replace them** (every arriving zombie comes down in fx_nightbeam's beam); order **Altar
+  first**, then the trials, eggs and menu models - each batch previewed beside his pictures before it goes in game.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
