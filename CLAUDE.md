@@ -70,6 +70,9 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
     overrule. Anything new is still asked first.
   - **Whole batches:** all of a set (e.g. all six flasks, every tier) in one build and one test round, reviewed together.
 - When an effect has no match in a mod or in vanilla Skyrim, ask first.
+- **Never assume a look (Dec 16, 22:37):** "For any model or visual effect don't assume anything always ask me I can make you a
+  reference for what I want or what would look good if you write me a prompt for those items" - every new model or effect: ask him
+  first and give him an ElevenLabs prompt for its reference picture; no placeholder looks chosen by me (not even "small calls").
 - Ask about every new change before it's built.
 
 - **Usage (Dec 13, 12:38):** "I don't have Claude max anymore I have pro so you need to adjust with the usage change" - work lean:
