@@ -290,9 +290,9 @@ def ghost_body():
 def wraith_frames(secs, out_frames, label):
     """(round 3) the wraith: the zombie's body as the game draws it - see-through violet (its effect shader, alpha 0.35) - and the mist,
     wisps and motes it sheds, left hanging so they trail out behind it as it drifts"""
-    pos_at = lambda t: np.array([-40 + 80 * t, 25 * math.sin(t * 0.8), 6 * math.sin(t * 1.7)], np.float32)
+    pos_at = lambda t: np.array([-110 + 55 * t, 25 * math.sin(t * 0.8), 6 * math.sin(t * 1.7)], np.float32)
     sim = Sim(TP.wraith_systems(), lambda t: (np.eye(3, dtype=np.float32), pos_at(t)))
-    cam = AP.Cam((60, -470, 140), (60, 0, 95), 45, RW, RH)
+    cam = AP.Cam((0, -500, 140), (0, 0, 95), 45, RW, RH)
     bg = night_bg()
     GV, GT, GF = ghost_body()
     gl = {m: (np.full((8, 8, 4), 170, np.uint8), np.dstack([np.full((8, 8, 2), 128, np.uint8), np.full((8, 8, 1), 255, np.uint8), np.full((8, 8, 1), 255, np.uint8)]), None) for m in {f[0] for f in GF}}

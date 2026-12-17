@@ -710,7 +710,7 @@ def smoke_tex(name, w=512, h=1024, seed=33):
     f = tile_v(TS2.fbm(h, w, seed, 6, 40)); g = tile_v(TS2.fbm(h, w, seed + 5, 5, 12))
     f = (f - f.mean()) / (f.std() + 1e-6); g = (g - g.mean()) / (g.std() + 1e-6)
     wisp = np.clip((f * 0.7 + g * 0.45 - 0.15) / 1.3, 0, 1) ** 1.6
-    a = np.clip(wisp * 0.85, 0, 1)
+    a = np.clip(wisp * 0.85, 0, 1) * (np.sin(np.linspace(0, math.pi, w))[None] ** 1.5)   # (no card's edge ever shows)
     lum = 0.6 + 0.4 * np.clip(g * 0.5 + 0.5, 0, 1)
     rgb = np.stack([0.20 * lum, 0.025 * lum, 0.02 * lum], -1)
     im = Image.fromarray((np.dstack([rgb, a]) * 255).astype(np.uint8), 'RGBA')
