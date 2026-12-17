@@ -69,7 +69,7 @@ step is completed"; Gale Touch **Build it as previewed**.
 - [b] Gale Touch: the palm strike flies our gust (fx/gale_gust.nif) forward its reach, streaks trailing, dust off the ground; the hand art
       fx/gale_hand.nif (air and motes round the palm) in place of Skyrim's frost hand; imbued gale hits kick dust, no wind card.
 
-## The Echo Altar trials redesigned (Dec 16, 21:00-22:30, build 7748bed - not yet installed)
+## The Echo Altar trials redesigned (Dec 16, 21:00-22:30, build d851a55 - INSTALLED, game closed)
 His picks: a pool of **12**, **4 drawn at each altar**, **no repeats till all used**, **retry 30 s after a failure**, **all at night**,
 the seals gone - **the Dragon Priest after the fourth**. The twelve (src/CurseTrials.inl; counts per difficulty in sheets/curse.json):
 - [b] Hold the Light - kills inside the floating ring of runes fill it (tools/runering.py, preview build/trialfx/runering_preview.mp4 sent
@@ -85,3 +85,7 @@ the seals gone - **the Dragon Priest after the fourth**. The twelve (src/CurseTr
       glow; the runestones the altar's own rune rock at 3.5x; the Marked One carries that rock over its head; the shards the Carian crystal.
 - The journal names the four by order ("the altar's first trial"); the altar's menu and the line under the compass name each one.
 - Co-op: each city's draw is its own global (cursedraw_<town>) - the party's sync of it still to check on the co-op test.
+- Sent for his look: build/trialfx/runering_preview.mp4 (Hold the Light's ring) and build/palmpreview_touches.mp4 (the five touch
+      palm strikes beside the wind - tools/palmpreview.py) - the touches are built only once he picks.
+- notes/requirements.md: the requirements list from his load order (three questions in it).
+- To test: Tester's Kit > "The twelve trials (the pool)" takes any one up in the city you stand in, at night.
