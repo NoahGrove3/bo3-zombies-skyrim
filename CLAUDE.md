@@ -930,6 +930,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   spells only, or without being hit); **Carry the Souls** (kills drop a soul, carry it to the altar, a hit drops it); **Echo Shards** (kills
   sometimes drop a shard that fades in 10 s - grab 6). "give me more options to choose from that are easy to make in skyrim and feel like
   bo3" - the last eight were his picks from my second list.
+- **The Echo Altar's freeing remade (Dec 16, 22:53, his picks):** "I also want to remake the echo alter free animation to something that
+  matches its new look" - **Mix, from a reference** (my prompts, his ElevenLabs pictures, the animation built from them), **None - all new**
+  (the six stones' lightning, the green explosion, the golden rune circle and the motes all go), **About 10 s**; the freed idle **Runes glow
+  steady** (the dark-blue runes lit and breathing slowly); "before the echo alter is freed make the color of the echo alter dark green to
+  make it look cursed then play the freeing animation and its freed idle. Change the echo alter compass and map icons to match the colors
+  of a freed and a cursed alter" (cursed: dark green runes and icons; freed: dark blue).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
