@@ -965,7 +965,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the 3.25 s burst, the freed blue breathing over 4 s - only glow-mapped shapes), the freeing 9.5 s (no lightning, no green blast, no golden
   rune circle, no wayshrine beam), the stones' spin eased to ~30x and back; its particles real Skyrim systems (tools/altarfx.py:
   shrine/cursemotes.nif held, shrine/freemotes.nif freed, fx/altar_wake / altar_converge / altar_freed placed by AltarFxAt; psysgraft
-  now takes `once`, `max`, `pointn` + `radial`); the compass orb and map icons dark green cursed, deep blue freed.
+  now takes `once`, `max`, `pointn` + `radial`); the compass orb and map icons dark green cursed, deep blue freed. (Dec 17, 09:30-09:55): "show me a preview of first
+  discovering a cursed echo alter and the sound effects for the cursed and freed idle sounds and freeing animation sounds" - his picks: the
+  discovery **Something new** -> **the stones assemble** "and include the center stone in the animation along with the small ones" (the
+  seven stones lie fallen on the platform, lift one by one, float up to their places and light green as each locks in, the heart last;
+  tools/altardiscoverpreview.py); sounds **New ElevenLabs sounds, I make them** (flow "Echo Altar sounds", build/altarsfx/: discover,
+  cursed idle loop, freed idle loop, freeing - 2 takes each); idle **two different loops**. Then: "I need the audio to match the visuals on
+  the echo alter so it lines up like the glow pulsing in rhythm with the idle sound and the freeing and idle sounds for cursed and freed" -
+  tools/altarsound.py: each idle loop's loudness drives the glow, the freeing's burst lands on the sound's hit (3.28 s), the stones lock in
+  on the discovery sound's thuds; src/AltarSync.h carries the same curves into the game.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

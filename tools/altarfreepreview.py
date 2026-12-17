@@ -23,8 +23,9 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 import altarpreview as AP
+import altarsound as SND
 
-FPS, SECS = 30, 12.0
+FPS, SECS = 30, 14.0
 W, H = 1920, 1080
 SS = 1.5                                        # supersampled, then filtered down
 RW, RH = int(W * SS), int(H * SS)
@@ -36,7 +37,11 @@ HEART_IDLE, HEART_PEAK = 5.0, 150.0
 COLS = [(194, 0, 204.6), (96.5, -168, 231.6), (-96.6, -167.5, 282.0), (-193.4, 0, 231.6), (-96.6, 167.5, 282.0), (97.6, 168, 282.0)]
 IDLE = [6, 7, 8, 9, 10, 11]                     # deg/s, as sheets/dressing.json spins them
 PEAK = 240.0                                    # deg/s at the freeing
-T0 = 3.2                                        # the awakening begins
+T0 = 3.2                                        # the awakening begins (the freeing sound starts)
+# (Noah, Dec 17: "the audio to match the visuals") the glow pulses with the idle loops, the flare lands on the freeing sound's burst
+CURSED, FREED, FREEING = SND.Env('cursed', loop=True), SND.Env('freed', loop=True), SND.Env('freeing')
+BURST = T0 + FREEING.attack
+FREED_T = BURST + 1.6                           # the freed loop fades in
 
 
 def ss(a, b, x):
@@ -45,7 +50,7 @@ def ss(a, b, x):
 
 def spin_boost(t):
     """0 at idle, 1 at the peak: eased up through the awakening, held a moment at the freeing, eased back down"""
-    return float(ss(T0, 6.3, t) * (1 - ss(6.9, 10.5, t)))
+    return float(ss(T0, BURST - 0.1, t) * (1 - ss(BURST + 0.4, BURST + 4.0, t)))
 
 
 def stone_angles():
@@ -142,11 +147,11 @@ def light(t, P, mat):
     x = t - T0 - d
     k = ss(0.0, 1.1, x)[..., None]
     col = GREEN * (1 - k) + BLUE * k
-    flick = 1 + 0.07 * math.sin(t * 7.3) + 0.04 * math.sin(t * 17.1)
+    flick = 0.78 + 0.44 * CURSED(t)                                  # (the cursed glow swells and ebbs with its hum)
     base = 1.0 * flick * (1 - k[..., 0]) + 1.55 * k[..., 0]
     front = np.exp(-((x - 0.5) / 0.22) ** 2) * 1.1                # the shimmer at the front of the change
-    blaze = (ss(6.15, 6.45, t) * math.exp(-max(0.0, t - 6.45) / 0.9)) * 1.6
-    breathe = 1.0 + (0.16 * math.sin(2 * math.pi * (t - 8.5) / 4.0) if t > 8.5 else 0.0) * ss(8.5, 9.5, t)
+    blaze = (ss(BURST - 0.12, BURST, t) * math.exp(-max(0.0, t - BURST) / 0.9)) * 1.6
+    breathe = 1.0 + ((0.72 + 0.5 * FREED(t - FREED_T)) - 1.0) * ss(FREED_T, FREED_T + 1.5, t) if t > FREED_T else 1.0   # (the freed glow breathes with its hum)
     s = (base + front) * breathe + blaze * (0.5 + 0.5 * (mat == 1))
     whiten = front[..., None] * 0.35
     return col * (1 - whiten) + whiten, s
@@ -183,7 +188,7 @@ def simulate(S):
             a = rng.uniform(0, 2 * math.pi); r = rng.uniform(150, 380)
             add((math.cos(a) * r, math.sin(a) * r, rng.uniform(40, 70)), (rng.normal(0, 6), rng.normal(0, 6), rng.uniform(2, 8)), rng.uniform(2.5, 4.5),
                 0.45, GREEN * 0.5, lift=1, wander=8, drag=0.2)
-        if T0 < t < 6.3:                            # tiny green embers lifting off the runes as the front passes them
+        if T0 < t < BURST:                            # tiny green embers lifting off the runes as the front passes them
             for _ in range(rng.poisson(40)):
                 p = S.glowpts[rng.integers(len(S.glowpts))]
                 h = np.clip((p[2] - 40) / 260, 0, 1) * 1.9
@@ -193,14 +198,14 @@ def simulate(S):
                 if rng.random() < 0.5:
                     add(p + rng.normal(0, 1.5, 3), (rng.normal(0, 14), rng.normal(0, 14), rng.uniform(10, 30)), rng.uniform(0.5, 1.0), 0.32,
                         BLUE * 1.8 + 0.25, lift=4, wander=20, drag=1.0)
-        if 5.0 < t < 6.4:                           # the six stones pour fine blue motes spiralling into the heart
-            rate = 8 * ss(5.0, 5.6, t)
+        if BURST - 1.5 < t < BURST - 0.05:                           # the six stones pour fine blue motes spiralling into the heart
+            rate = 8 * ss(BURST - 1.5, BURST - 0.9, t)
             for j in range(6):
                 x, y, z = COLS[j]
                 for _ in range(rng.poisson(rate)):
                     add((x + rng.normal(0, 5), y + rng.normal(0, 5), z + 30 + rng.normal(0, 6)), (0, 0, 0), rng.uniform(0.9, 1.3), 0.38,
                         BLUE * 1.7 + 0.2, drag=0, swirl=(heart, rng.uniform(0.8, 1.1)))
-        if abs(t - 6.45) < dt / 2:                  # the freeing: a burst of fine sparks, a ring of sparkles riding out over the ground
+        if abs(t - BURST) < dt / 2:                  # the freeing: a burst of fine sparks, a ring of sparkles riding out over the ground
             for _ in range(520):
                 a = rng.uniform(0, 2 * math.pi); el = rng.uniform(-0.2, 1.35); sp = rng.uniform(110, 380)
                 add(heart + rng.normal(0, 18, 3), (math.cos(a) * math.cos(el) * sp, math.sin(a) * math.cos(el) * sp, math.sin(el) * sp),
@@ -209,7 +214,7 @@ def simulate(S):
                 a = rng.uniform(0, 2 * math.pi); sp = rng.uniform(330, 380)
                 add((math.cos(a) * 150, math.sin(a) * 150, 44 + rng.uniform(0, 6)), (math.cos(a) * sp, math.sin(a) * sp, rng.uniform(0, 30)),
                     rng.uniform(0.9, 1.4), 0.35, BLUE * 1.6 + 0.2, lift=-10, drag=0.9, wander=10)
-        if t > 6.8:                                 # freed: a few blue motes rising slowly off the runes
+        if t > BURST + 0.35:                                 # freed: a few blue motes rising slowly off the runes
             for _ in range(rng.poisson(2.5 if t > 8.5 else 6)):
                 p = S.glowpts[rng.integers(len(S.glowpts))]
                 add(p + rng.normal(0, 2, 3), (rng.normal(0, 4), rng.normal(0, 4), rng.uniform(10, 22)), rng.uniform(2.5, 4.0), 0.38,
@@ -259,8 +264,8 @@ def splat(S, Z, fr):
 
 def ring(S, t):
     """the thin ring of light rolling out over the ground at the freeing"""
-    if not (6.45 <= t < 7.95): return 0
-    k = (t - 6.45) / 1.5
+    if not (BURST <= t < BURST + 1.5): return 0
+    k = (t - BURST) / 1.5
     R = 150 + 560 * (1 - (1 - k) ** 2)
     pts = np.array([[math.cos(a) * R, math.sin(a) * R, 44.0] for a in np.linspace(0, 2 * math.pi, 720)], np.float32)
     Q = S.cam.proj(pts)
@@ -287,7 +292,7 @@ def render(S, angs, parts, i, out):
     img = shade(S, G, P, t) + mist(S, t) + splat(S, G[0], parts[i]) + ring(S, t)
     img = np.clip(img / (1 + 0.10 * img), 0, 1) ** (1 / 1.05)
     img = cv2.resize(img, (W, H), interpolation=cv2.INTER_AREA)
-    lab = 'cursed' if t < T0 else 'awakening' if t < 6.4 else 'freed' if t < 8.5 else 'freed idle'
+    lab = 'cursed' if t < T0 else 'awakening' if t < BURST else 'freed' if t < FREED_T else 'freed idle'
     im = np.ascontiguousarray((img * 255).astype(np.uint8))
     cv2.putText(im, f'{t:4.1f} s  {lab}', (24, 44), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (225, 220, 210), 2, cv2.LINE_AA)
     Image.fromarray(im).save(out, quality=95)
@@ -312,8 +317,10 @@ def main(out, only=None):
         pids.append(pid)
     for p in pids: os.waitpid(p, 0)
     tmp = str(out)[:-4] + '.part.mp4'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', str(fr / '%04d.jpg'), '-c:v', 'libx264', '-preset', 'veryfast',
-                    '-pix_fmt', 'yuv420p', '-crf', '16', tmp], check=True)
+    wav = SND.mix([('cursed', 0.0, 0.9, 0.5, T0 + 0.3, 1.2, True), ('freeing', T0, 1.0, 0, None, 0, False),
+                   ('freed', FREED_T, 0.9, 1.5, None, 0, True)], SECS, fr / 'mix.wav')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', str(fr / '%04d.jpg'), '-i', str(wav), '-c:v', 'libx264', '-preset', 'veryfast',
+                    '-pix_fmt', 'yuv420p', '-crf', '16', '-c:a', 'aac', '-b:a', '192k', '-shortest', tmp], check=True)
     os.replace(tmp, out)
     print(out)
 
