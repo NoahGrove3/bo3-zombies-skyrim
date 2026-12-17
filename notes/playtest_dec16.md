@@ -89,3 +89,5 @@ the seals gone - **the Dragon Priest after the fourth**. The twelve (src/CurseTr
       palm strikes beside the wind - tools/palmpreview.py) - the touches are built only once he picks.
 - notes/requirements.md: the requirements list from his load order (three questions in it).
 - To test: Tester's Kit > "The twelve trials (the pool)" takes any one up in the city you stand in, at night.
+- (22:39) Hold the Light's rune ring: "The ring looks great" - approved. The rot-seal, totem, runestone, Marked One's stone, Echo Shard and
+      spirit raven looks wait on his ElevenLabs references (prompts given; the current ones are placeholders).
