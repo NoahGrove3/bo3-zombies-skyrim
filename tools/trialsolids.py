@@ -41,7 +41,7 @@ def write_obj(path, name, V, UV, groups):
             for a, b, c in F: f.write(f'f {a + 1}/{a + 1} {b + 1}/{b + 1} {c + 1}/{c + 1}\n')
 
 
-def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0.10, cells=70, taper=0.25, drum_from=None, drum_depth=0.85):
+def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0.10, cells=70, taper=0.25, drum_from=None, drum_depth=0.85, side_tile=None, drum_only=False):
     """the rounded body. bulge: how far the rolled wall swells past the outline (of the rim's half-thickness); carve: the picture's
     grooves sunk this deep (of the middle's half-thickness); lump: the rock's broad lumps raised; wallnoise: the wall's own lumps"""
     texw, texh, W, T, H, upt = info['texw'], info['texh'], info['W'], info['T'], info['height'], info['upt']
@@ -112,6 +112,8 @@ def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0
     if np.mean(np.sum((rim - c2) * nrm, 1)) < 0: nrm = -nrm
     rimT = RIMF * T / upt                                     # (the rim's half-thickness in texels)
     along = _noise1(nr, 6, 1.0, 11)
+    rimc = np.vstack([rim, rim[:1]]) * upt
+    arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(rimc, axis=0), axis=1))]
     w0 = len(V)
     for k in range(nr + 1):
         kk = k % nr
@@ -122,7 +124,10 @@ def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0
             out = bulge * rimT * rk[kk] * sw * nz
             px, py = rim[kk] + nrm[kk] * out
             V.append(P(px, py, RIMF * T * rk[kk] * math.sin(th)))
-            UV.append((k / nr, 1 - j / (rings - 1)))
+            if side_tile:   # (round 3: Skyrim's own rock on the walls - tiled at its own scale in game units, never stretched)
+                UV.append((arc[k] / side_tile, (RIMF * T * rk[kk] * (th + math.pi / 2)) / side_tile))
+            else:
+                UV.append((k / nr, 1 - j / (rings - 1)))
     Fs = []
     for k in range(nr):
         for j in range(rings - 1):
@@ -134,6 +139,8 @@ def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0
             if np.dot(n, o) < 0: Fs += [(a0, b0, a1), (a1, b0, b1)]
             else: Fs += [(a0, a1, b0), (a1, b1, b0)]
     if drum_from is not None:
+        if drum_only:   # (round 3: the totem's skull is Skyrim's own - only its stand is ours)
+            V, UV, F, Fs = [], [], [], []
         y0d = int(drum_from); ys_ = np.nonzero(mfull.any(1))[0]; y1d = int(ys_.max())
         rows = np.linspace(y0d, y1d, 28)
         segs = 72
@@ -147,7 +154,12 @@ def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0
                 yy = rad * math.sin(a) * drum_depth
                 # front half: his picture straight on; back half: the same mirrored
                 V.append(((x / texw - 0.5) * W, yy * W / texw, (1 - py / texh) * H))
-                UV.append((x / texw, 1 - py / texh))
+                if drum_only:   # (round 3: only the front's own middle third, mirrored round - never its squeezed sides or the light behind)
+                    ph = math.degrees(a + math.pi / 2)
+                    ph = 36.0 - abs(((ph + 36.0) % 144.0) - 72.0)
+                    UV.append(((cx + rad * math.sin(math.radians(ph))) / texw, 1 - py / texh))
+                else:
+                    UV.append((x / texw, 1 - py / texh))
         Fd = []
         for i in range(len(rows) - 1):
             for j in range(segs):
@@ -155,6 +167,12 @@ def vol(name, info, OUT, bulge=0.55, rings=9, carve=0.10, lump=0.06, wallnoise=0
                 Fd += [(a0, b0, a1), (a1, b0, b1)]
         # the drum's top and bottom caps (plain rock of the stand)
         F += Fd
+        if drum_only:   # (a top cap under the skull: a fan from the top ring, the stand's own stone mid-picture)
+            c0 = len(V); top = V[d0:d0 + segs + 1]
+            cz = top[0][2]; cxm = float(np.mean([p[0] for p in top])); cym = float(np.mean([p[1] for p in top]))
+            V.append((cxm, cym, cz)); UV.append((0.5, 1 - (y0d + 120) / texh))
+            for j in range(segs):
+                F.append((c0, d0 + j + 1, d0 + j))
     write_obj(OUT / f'{name}.obj', name, V, UV, [(name, F), (f'{name}_side', Fs)])
     print(name, 'volume', len(V), 'verts', len(F) + len(Fs), 'tris')
 

@@ -165,14 +165,20 @@ def solid_systems(name):
                 sysdef('rot_drip', drips, 30, (1.1, 0.3), (0.6, 0.15), (2, 2), -160, VIOLET, 0.95, fade=(0.05, 0.4), scale=(1.0, 0.5), hot=1.4),
                 sysdef('rot_ground', ground, 60, (3.5, 0.9), (16, 5), (6, 4), 1.0, VIOLET, 0.05, fade=(0.25, 0.7), scale=(0.8, 2.2))]
     if name == 'totem':
-        eye = glow_points('totem', True, 60, thresh=0.55)
-        V0, _, _, _ = model_frame('totem', True)
-        top = V0[V0[:, 2] > V0[:, 2].max() * 0.72]
-        crown = [tuple(float(x) for x in top[i]) for i in rng.integers(0, len(top), 80)]
-        # (round 2: the violet flame rising off its crown, as in his picture, and wisps out of its eyes)
-        return [sysdef('totem_flame', crown, 120, (1.0, 0.35), (4.0, 1.2), (22, 9), 16, VIOLET, 0.35, axis=(0, 0, 1), decl=(0.15, 0.12),
-                       hot=1.5, fade=(0.08, 0.7), scale=(1.3, 0.3)),
-                sysdef('totem_wisp', eye, 30, (1.6, 0.4), (0.55, 0.15), (10, 5), 9, VIOLET, 0.85, axis=(0, 0, 1), decl=(0.35, 0.3), hot=1.4)]
+        # (round 3: the fire burns in the dragon skull's own eyes - fine tongues of violet flame and sparks; smoke curling up off
+        #  its brow and horns, as in his picture)
+        eye = skull_eye_points(60, 1.6)
+        V, tri = skull_tris()
+        crown = []
+        for _ in range(60):
+            y = rng.uniform(-40, 20)
+            h = raycast(V, tri, np.array([rng.uniform(-12, 12), y, 80], np.float32), np.array([0, 0, -1], np.float32))
+            if h is not None: crown.append(tuple(float(x) for x in to_totem(h[0][None])[0]))
+        return [sysdef('totem_eyefire', eye, 170, (0.6, 0.2), (2.2, 0.6), (6, 3), 8, VIOLET, 0.75, axis=(0, 0, 1), decl=(0.3, 0.25),
+                       hot=1.8, fade=(0.08, 0.6), scale=(1.2, 0.3)),
+                sysdef('totem_spark', eye, 45, (0.9, 0.3), (0.32, 0.08), (10, 6), 5, VIOLET, 1.0, hot=2.2, fade=(0.05, 0.5)),
+                sysdef('totem_smoke', crown + eye[:10], 16, (2.2, 0.6), (3.2, 1.0), (8, 4), 6, VIOLET, 0.06, axis=(0, 0, 1), decl=(0.2, 0.2),
+                       fade=(0.2, 0.7), scale=(0.6, 2.2), hot=1.1)]
     if name == 'runestone':
         V0, _, _, _ = model_frame('runestone', True)
         hw = float(V0[:, 0].max()); hd = float(V0[:, 1].max())
@@ -191,10 +197,207 @@ def solid_systems(name):
         return [sysdef('shard_glint', lit, 14, (0.8, 0.3), (0.35, 0.1), (8, 5), 1, BLUE, 1.0, hot=1.7, fade=(0.1, 0.5))]
     return []
 
+# ------------------------------------------------------------------------------------------------ the totem's skull (round 3)
+# (his pick "Skyrim's dragon skull": the game's own clutter skull, placed by the game beside our stand - never copied into the mod;
+#  ours are only the stand, the runes laid on the skull's bone, the violet fire in its eyes and the smoke off it)
+SKULL_NIF = 'Clutter\\DeadAnimals\\DragonBonesSkull01.nif'
+SKULL_SRC = pathlib.Path(os.environ.get('COA_SKULL', '/mnt/user-data/uploads/un_tmp/trialx'))
+SKULL_XF = (0.02, -311.01, -258.68)          # (its shape's own offset in the game's file: the skull about its middle)
+SKULL = dict(scale=0.42, pitch=12.0, yaw=-30.0, back=9.0)   # back: its middle set back from the stand's middle, along its heading   # yaw: its snout's heading from +x; at: its middle (z set on the stand)
+SKULL_EYE = (18.6, 4.3)                      # (the socket in the game's skull frame: along, up)
+
+
+def skull_native():
+    obj = OUT / 'skull_vanilla.obj'
+    if not obj.exists():
+        subprocess.run([str(TOOLS / 'nifobj'), str(SKULL_SRC / 'meshes' / 'clutter' / 'deadanimals' / 'dragonbonesskull01.nif'), str(obj)], check=True, capture_output=True)
+    V, T, F = read_obj(obj)
+    return V + np.array(SKULL_XF, np.float32), T, F
+
+
+def skull_pitch():
+    th = math.radians(SKULL['pitch'])
+    return np.array([[1, 0, 0], [0, math.cos(th), -math.sin(th)], [0, math.sin(th), math.cos(th)]], np.float32)
+
+
+def skull_yawm():
+    # (the game turns +y onto the heading: the skull's snout is its +y)
+    a = math.radians(SKULL['yaw'] - 90.0)
+    return np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]], np.float32)
+
+
+def skull_origin():
+    """where the skull's middle stands in the totem's frame: on the stand's top, its jaw just into it"""
+    V, _, _, _ = model_frame('totem', True)
+    Vn, _, _ = skull_native()
+    lowz = float((Vn @ skull_pitch().T)[:, 2].min()) * SKULL['scale']
+    h = skull_yawm() @ np.array([0, 1, 0], np.float32)
+    return np.array([-h[0] * SKULL['back'], -h[1] * SKULL['back'], float(V[:, 2].max()) - lowz - 3.0], np.float32)
+
+
+def to_totem(P):
+    """points in the skull's pitched frame (unscaled) -> the totem's frame"""
+    return (np.asarray(P, np.float32) * SKULL['scale']) @ skull_yawm().T + skull_origin()
+
+
+def skull_dir():
+    """the game's heading for the skull ref (local, before the totem's own yaw): its +y pitched up, turned to its yaw"""
+    d = skull_yawm() @ (skull_pitch() @ np.array([0, 1, 0], np.float32))
+    return d
+
+
+def skull_tris():
+    V0, T, F = skull_native()
+    V = V0 @ skull_pitch().T
+    tri = np.array([[a[0], b[0], c[0]] for m, a, b, c in F])
+    return V, tri
+
+
+def raycast(V, tri, o, d):
+    A, B, C = V[tri[:, 0]], V[tri[:, 1]], V[tri[:, 2]]
+    e1 = B - A; e2 = C - A; p = np.cross(d, e2); det = (e1 * p).sum(1)
+    inv = 1 / np.where(np.abs(det) < 1e-9, 1e-9, det)
+    s = o - A; u = (s * p).sum(1) * inv; q = np.cross(s, e1); v = (q * d).sum(1) * inv; t = (e2 * q).sum(1) * inv
+    ok = (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0) & (np.abs(det) > 1e-9)
+    if not ok.any(): return None
+    i = int(np.argmin(np.where(ok, t, 1e9)))
+    n = np.cross(e1[i], e2[i]); n /= np.linalg.norm(n) + 1e-9
+    if np.dot(n, d) > 0: n = -n
+    return o + d * t[i], n
+
+
+# (his picture's three rows of violet runes: over the brow, under the eye, along the jaw - as (along, up) paths on the skull's
+#  side, glyph height, how many glyphs)
+RUNE_ROWS = [(((-26.4, 19.9), (5.7, 17.2)), 6.0, 3), (((-22.4, 0.7), (35.7, -14.7)), 8.0, 4), (((-37.9, -5.2), (-10.0, -18.3)), 6.5, 4)]   # (in the game's skull frame: behind the eye, under it, the cheek by the jaw's hinge)
+RUNES = {   # (Elder Futhark-like letters as chisel strokes in a 0..1 box, x 0..0.62)
+    'f': [((0.1, 0), (0.1, 1)), ((0.1, 0.55), (0.55, 0.8)), ((0.1, 0.3), (0.5, 0.52))],
+    'r': [((0.1, 0), (0.1, 1)), ((0.1, 1), (0.5, 0.78)), ((0.5, 0.78), (0.1, 0.55)), ((0.1, 0.55), (0.52, 0))],
+    'th': [((0.1, 0), (0.1, 1)), ((0.1, 0.78), (0.5, 0.5)), ((0.5, 0.5), (0.1, 0.22))],
+    'h': [((0.08, 0), (0.08, 1)), ((0.52, 0), (0.52, 1)), ((0.08, 0.68), (0.52, 0.36))],
+    'n': [((0.3, 0), (0.3, 1)), ((0.08, 0.66), (0.52, 0.38))],
+    't': [((0.3, 0), (0.3, 1)), ((0.3, 1), (0.06, 0.7)), ((0.3, 1), (0.54, 0.7))],
+    'k': [((0.1, 0), (0.1, 1)), ((0.1, 0.55), (0.52, 0.92)), ((0.1, 0.55), (0.52, 0.18))],
+    'm': [((0.06, 0), (0.06, 1)), ((0.56, 0), (0.56, 1)), ((0.06, 1), (0.56, 0.45)), ((0.56, 1), (0.06, 0.45))],
+    'z': [((0.3, 0), (0.3, 1)), ((0.3, 0.55), (0.06, 0.92)), ((0.3, 0.55), (0.54, 0.92))],
+    'w': [((0.1, 0), (0.1, 1)), ((0.1, 1), (0.48, 0.78)), ((0.48, 0.78), (0.1, 0.55))],
+}
+RUNE_TEXT = [['f', 'r', 'r'], ['h', 'f', 'r', 'th'], ['k', 'm', 'z', 't']]
+
+
+def rune_atlas():
+    """the runes as crisp light: each row a strip of the atlas (1024 x 256), carved strokes with a hot core and a soft violet edge"""
+    S = 4; W, H = 1024, 256
+    out = np.zeros((H * 4, W, 3), np.float32)
+    for r, word in enumerate(RUNE_TEXT):
+        big = np.zeros((H * S, W * S), np.uint8)
+        gw = (W * S) / (len(word) + 0.6)
+        for k, ch in enumerate(word):
+            x0 = gw * (0.4 + k) ; y0 = H * S * 0.14; gh = H * S * 0.72
+            jit = np.random.default_rng(31 + r * 7 + k)
+            for (ax, ay), (bx, by) in RUNES[ch]:
+                pa = np.array([x0 + ax * gh * 0.9, y0 + (1 - ay) * gh]); pb = np.array([x0 + bx * gh * 0.9, y0 + (1 - by) * gh])
+                pa += jit.normal(0, 2 * S, 2); pb += jit.normal(0, 2 * S, 2)
+                d = pb - pa; L = np.linalg.norm(d) + 1e-6; n = np.array([-d[1], d[0]]) / L
+                w0, w1 = 13 * S, 7 * S                       # (a chisel stroke: broad where struck, thinning to its end)
+                poly = np.array([pa + n * w0, pa + d * 0.5 + n * (w0 + w1) * 0.55, pb + n * w1, pb - n * w1, pa + d * 0.5 - n * (w0 + w1) * 0.55, pa - n * w0])
+                cv2.fillPoly(big, [np.round(poly * 16).astype(np.int32)], 255, cv2.LINE_AA, shift=4)
+                for p in (pa, pb): cv2.circle(big, (int(p[0] * 16), int(p[1] * 16)), int(w0 * 0.55 * 16) if p is pa else int(w1 * 16), 255, -1, cv2.LINE_AA, shift=4)
+        m = cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        core = np.clip(cv2.distanceTransform((m > 0.5).astype(np.uint8), cv2.DIST_L2, 5) / 5.0, 0, 1)
+        halo = cv2.GaussianBlur(m, (0, 0), 6)
+        v = np.array(VIOLET, np.float32)
+        col = m[..., None] * v * 0.7 + core[..., None] * (v * 0.55 + np.array([0.12, 0.02, 0.1], np.float32)) + halo[..., None] * v * 0.3
+        out[r * H:(r + 1) * H] = col
+    out = np.clip(out, 0, 1)
+    Image.fromarray((out * 255).astype(np.uint8), 'RGB').save(OUT / 'totem_runes.png')
+    return dds(OUT / 'totem_runes.png', 'totem_runes.dds', False, 1024)
+
+
+def rune_strips():
+    """each row laid on both sides of the skull's bone: a grid along its path, each point cast onto the bone from the side and lifted
+    a hair off it (our own shapes, following the game's skull)"""
+    V, tri = skull_tris(); R = skull_pitch()
+    shapes = []
+    for r, (((a0, z0), (a1, z1)), gh, n) in enumerate(RUNE_ROWS):
+        for side in (1, -1):
+            nu, nv = 28, 4
+            P = np.full((nv + 1, nu + 1, 3), np.nan, np.float32); UV = np.zeros((nv + 1, nu + 1, 2), np.float32)
+            for i in range(nu + 1):
+                f = i / nu
+                yn = a0 + (a1 - a0) * f; zn = z0 + (z1 - z0) * f
+                for j in range(nv + 1):
+                    q = R @ np.array([0, yn, zn + gh * (j / nv - 0.5)], np.float32)
+                    h = raycast(V, tri, np.array([side * 80.0, q[1], q[2]], np.float32), np.array([-side, 0, 0], np.float32))
+                    if h is None or abs(h[0][0]) < 4: continue
+                    P[j, i] = h[0] + h[1] * 0.9
+                    u = f if side > 0 else 1 - f            # (read the right way round from each side)
+                    UV[j, i] = (u, (r + 1 - j / nv) / 4.0)
+            # (the bone is ridged: a plane fitted through the plate's hits; each point lies on the plate or the plane, whichever stands
+            #  further out, so a glyph lies whole over the bone and never sinks into it)
+            ok = ~np.isnan(P[..., 0])
+            if ok.sum() < 8: continue
+            Q = P[ok]; Afit = np.c_[Q[:, 1], Q[:, 2], np.ones(len(Q))]
+            cf = np.linalg.lstsq(Afit, Q[:, 0], rcond=None)[0]
+            # (kept a side-facing plate - a strip laid flat along the brow or under the jaw reads edge-on)
+            cf[0] = float(np.clip(cf[0], -0.45, 0.45)); cf[1] = float(np.clip(cf[1], -0.55, 0.55))
+            cf[2] = float(np.median(Q[:, 0] - cf[0] * Q[:, 1] - cf[1] * Q[:, 2]))
+            for j in range(nv + 1):
+                for i in range(nu + 1):
+                    f = i / nu; yn = a0 + (a1 - a0) * f; zn = z0 + (z1 - z0) * f
+                    q = R @ np.array([0, yn, zn + gh * (j / nv - 0.5)], np.float32)
+                    xp = cf[0] * q[1] + cf[1] * q[2] + cf[2]
+                    xh = P[j, i, 0] if ok[j, i] else xp
+                    x = side * max(side * xp, side * xh) + side * 0.5
+                    P[j, i] = (x, q[1], q[2])
+            for j in range(nv + 1):
+                P[j, :, 0] = np.convolve(np.r_[[P[j, 0, 0]] * 2, P[j, :, 0], [P[j, -1, 0]] * 2], np.ones(5) / 5, 'valid')
+            Vs, Ts, idx = [], [], {}
+            for j in range(nv + 1):
+                for i in range(nu + 1):
+                    if not np.isnan(P[j, i, 0]):
+                        idx[(j, i)] = len(Vs); Vs.append((*to_totem(P[j, i][None])[0], UV[j, i][0], UV[j, i][1]))
+            for j in range(nv):
+                for i in range(nu):
+                    q = [(j, i), (j, i + 1), (j + 1, i + 1), (j + 1, i)]
+                    if all(k in idx for k in q):
+                        a, b, c, d = (idx[k] for k in q)
+                        # (no strip stretched across a gap in the bone)
+                        if max(np.linalg.norm(np.subtract(Vs[x][:3], Vs[y][:3])) for x, y in ((a, b), (b, c), (c, d), (d, a))) > gh * SKULL['scale'] * 2.5: continue
+                        Ts += [(a, b, c), (a, c, d)] if side > 0 else [(a, c, b), (a, d, c)]
+            shapes.append((f'totem_runes{r}{"r" if side > 0 else "l"}', Vs, Ts))
+    return shapes
+
+
+def skull_eye_points(n, spread=2.2):
+    """inside the skull, where his picture's violet eye-fire burns: about each socket's middle"""
+    out = []
+    e = skull_pitch() @ np.array([0, SKULL_EYE[0], SKULL_EYE[1]], np.float32)
+    for side in (1, -1):
+        h = raycast(*skull_tris(), np.array([side * 80.0, e[1], e[2] + 9], np.float32), np.array([-side, 0, 0], np.float32))
+        sx = abs(h[0][0]) * 0.6 if h is not None else 14.0
+        for _ in range(n // 2):
+            p = np.array([side * sx, e[1], e[2]], np.float32) + rng.normal(0, spread, 3).astype(np.float32)
+            out.append(tuple(float(x) for x in to_totem(p[None])[0]))
+    return out
+
+
+def build_totem_skullfx():
+    """the runes on the skull and its fire, added to the stand's own nif"""
+    nif = MESHD / 'trial' / 'totem.nif'
+    tex = GT + 'totem_runes.dds'; rune_atlas()
+    rows = [f'base {nif}', f'out {nif}']
+    for name, Vs, Ts in rune_strips():
+        if not Ts: continue
+        rows += shape_rows(name, tex, 1.3, Vs, Ts, 'pulse=4,0.55,1.0')
+    fxwrite(rows, nif)
+    d = skull_dir(); o = skull_origin()
+    (OUT / 'totem_skull.txt').write_text(f'{SKULL_NIF}\nat {o[0]:.2f} {o[1]:.2f} {o[2]:.2f}\ndir {d[0]:.4f} {d[1]:.4f} {d[2]:.4f}\nscale {SKULL["scale"]}\n')
+    print('totem skull at', o, 'dir', d)
+
 
 # (round 2) how each body is made, and how bright its light: his "Glow / magic too weak", runes "Brighter, like the picture"
-SHAPE = {'rotseal': ('vol', dict(bulge=0.4, carve=0.14, lump=0.10, taper=0.15)), 'totem': ('vol', dict(bulge=0.35, carve=0.12, lump=0.12, taper=0.12, drum_from=1340)),
-         'runestone': ('vol', dict(bulge=0.6, carve=0.12, lump=0.08)), 'markedstone': ('vol', dict(bulge=0.6, carve=0.14, lump=0.10)),
+SHAPE = {'rotseal': ('vol', dict(bulge=0.4, carve=0.14, lump=0.10, taper=0.15, side_tile=90.0)), 'totem': ('vol', dict(drum_from=1422, drum_only=True)),
+         'runestone': ('vol', dict(bulge=0.6, carve=0.12, lump=0.08, side_tile=110.0)), 'markedstone': ('vol', dict(bulge=0.6, carve=0.14, lump=0.10, side_tile=45.0)),
          'echoshard': ('crystal', {})}
 ASKW = {'totem': dict(paint='glow', glowcut=0.30), 'rotseal': dict(paint='glow'),
         'runestone': dict(glowmode='bright', glowcut=0.68, paint='glow', nscale=0.15, fxcut=0.10),
@@ -203,15 +406,31 @@ ASKW = {'totem': dict(paint='glow', glowcut=0.30), 'rotseal': dict(paint='glow')
 EMIT = {'rotseal': 1.7, 'totem': 1.9, 'runestone': 2.4, 'markedstone': 2.4, 'echoshard': 2.0}
 
 
+ROCK_D, ROCK_N = 'landscape\\mountains\\mountainslab01.dds', 'landscape\\mountains\\mountainslab01_n.dds'
+ROCK_SRC = pathlib.Path(os.environ.get('COA_ROCK', '/mnt/user-data/uploads/un_tmp/trialx/textures'))
+
+
+def skyrim_rock_preview(name):
+    """(for the preview only: the player's own copy of Skyrim's cliff rock, staged from his game into build/ - never committed)"""
+    d = Image.open(ROCK_SRC / 'landscape' / 'mountains' / 'mountainslab01.dds').convert('RGB').resize((2048, 2048), Image.LANCZOS)
+    n = Image.open(ROCK_SRC / 'landscape' / 'mountains' / 'mountainslab01_n.dds').convert('RGBA').resize((2048, 2048), Image.LANCZOS)
+    d.save(OUT / f'{name}_side_d.png'); n.save(OUT / f'{name}_side_n.png')
+
+
 def build_solid(name, pic, height, thick, texh, cells, hue, col, cut, ground):
     kw2 = dict(glowcut=cut, nscale=0.15); kw2.update(ASKW.get(name, {}))
     info = AS.build(name, pic, height, thick, texh, cells, hue=hue, OUT=OUT, REF=REF, **kw2)
     kind, kw = SHAPE[name]
     (TS.vol if kind == 'vol' else TS.crystal)(name, info, OUT, **kw)
     if name in ('runestone', 'markedstone'): TS.calm_face(name, OUT)
-    if kind == 'vol': TS.rock_side(name, OUT)
+    vanilla_side = kind == 'vol' and kw.get('side_tile')
+    if kind == 'vol' and not vanilla_side: TS.rock_side(name, OUT)
+    if vanilla_side: skyrim_rock_preview(name)
     d, n, g = dds(OUT / f'{name}_d.png', f'{name}_d.dds'), dds(OUT / f'{name}_n.png', f'{name}_n.dds', True), dds(OUT / f'{name}_g.png', f'{name}_g.dds')
-    sd, sn = dds(OUT / f'{name}_side_d.png', f'{name}_side_d.dds'), dds(OUT / f'{name}_side_n.png', f'{name}_side_n.dds', True)
+    if vanilla_side:   # (his pick: Skyrim's own cliff rock on the sides - the game's file by its path, never copied into the mod)
+        sd, sn = ROCK_D, ROCK_N
+    else:
+        sd, sn = dds(OUT / f'{name}_side_d.png', f'{name}_side_d.dds'), dds(OUT / f'{name}_side_n.png', f'{name}_side_n.dds', True)
     nif = MESHD / 'trial' / f'{name}.nif'
     nif.parent.mkdir(parents=True, exist_ok=True)
     lines = [f'in {OUT / (name + ".obj")}', f'out {nif}', 'scale 1', f'ground {1 if ground else 0}',
@@ -222,6 +441,7 @@ def build_solid(name, pic, height, thick, texh, cells, hue, col, cut, ground):
     print(name, '|', (r.stdout.strip() or r.stderr.strip())[-160:])
     if r.returncode: raise SystemExit('modelconv failed: ' + name)
     subprocess.run([str(TOOLS / 'fxbreathe'), str(nif), '4'], capture_output=True)   # (its light breathes slowly)
+    if name == 'totem': build_totem_skullfx()
     graft(nif, solid_systems(name), name)
 
 
@@ -320,12 +540,24 @@ def build_raven():
     shoulders and folds the hands a beat behind, so the wing bends through each stroke), his picture's feathers on every part, lit
     feather edges; a wispy trail of pale blue mist and fine motes left hanging behind it"""
     rgb, W, H, k, cx, bw, sh = raven_parts()
-    tex = light_tex(rgb, 'raven_light', 2048, gain=1.25)
+    # (round 3: "the first raven you made was closer" - his picture itself on the parts again, brighter ("Too see-through / faint");
+    #  no lofted body ("looks like a blob"): the body his picture's own middle, folded a little along the spine like a bird's back)
+    tex = light_tex(rgb, 'raven_light', 2048, gain=1.35)
     ys = lambda py: (sh - py) * k
     rows = [f'out {MESHD / "trial" / "raven.nif"}']
-    V, T = raven_body(rgb, W, H, k, cx, bw, sh)
+    V, T = [], []
+    ny = 16
+    for i in range(ny + 1):
+        v = i / ny; py = v * H
+        for f in (-1.0, 0.0, 1.0):
+            x = f * bw * 0.8 * k
+            ridge = 4.5 * (1 - 0.7 * v) if f == 0 else 0.0
+            V.append((x, ys(py), ridge, (cx + f * bw * 0.8) / W, v))
+    for i in range(ny):
+        a = i * 3
+        T += [(a, a + 3, a + 1), (a + 1, a + 3, a + 4), (a + 1, a + 4, a + 2), (a + 2, a + 4, a + 5)]
     RAVEN_MESH['body'] = (V, T, None)
-    rows += shape_rows('body', tex, 1.0, V, T)
+    rows += shape_rows('body', tex, 1.3, V, T)
     sx = bw * k * 0.8
     span = (W / 2 - bw * 0.8) * k
     e = span * RAVEN_ELBOW
@@ -350,10 +582,11 @@ def build_raven():
                 a0 = i * (nx + 1) + j; a1 = a0 + 1; b0 = a0 + nx + 1; b1 = b0 + 1
                 Tw += [(a0, b0, a1), (a1, b0, b1)]
         RAVEN_MESH[name] = (Vw, Tw, parent)
-        return shape_rows(name, tex, 1.0, Vw, Tw, f'parent={parent}')
-    rows += wing(0, e, u_sh_r, u_el_r, 'WR', 'wing_r')
+        return shape_rows(name, tex, 1.3, Vw, Tw, f'parent={parent}')
+    o = 0.8; du = o / k / W   # (each part laps a hair over the next: no dark seam at the joints)
+    rows += wing(-o, e + o, u_sh_r - du, u_el_r + du, 'WR', 'wing_r')
     rows += wing(0, span - e, u_el_r, 1.0, 'WR2', 'hand_r')
-    rows += wing(0, -e, u_sh_l, u_el_l, 'WL', 'wing_l')
+    rows += wing(o, -e - o, u_sh_l + du, u_el_l - du, 'WL', 'wing_l')
     rows += wing(0, -(span - e), u_el_l, 0.0, 'WL2', 'hand_l')
     nif = MESHD / 'trial' / 'raven.nif'
     if nif.exists(): nif.unlink()
@@ -392,22 +625,19 @@ def build_raven_old():
 
 
 WRAITH_H = 230.0
+GHOST_SRC = SKULL_SRC if 'SKULL_SRC' in dir() else None
 
 
 def wraith_systems():
-    """(round 2: "Skyrim ghost body + our mist") the wraith is the zombie's own body made a see-through violet ghost in the game
-    (src/CurseTrials.inl); this is what rides on it: its legs lost in a swirl of violet mist that it leaves hanging behind as it moves,
-    wisps curling up round its body, fine violet motes rising off it - the altar's particle style"""
-    legs = [(math.cos(a) * r, math.sin(a) * r, rng.uniform(0, 70)) for a, r in zip(rng.uniform(0, 2 * math.pi, 140), rng.uniform(4, 34, 140))]
-    body = [(rng.normal(0, 14), rng.normal(0, 9), rng.uniform(60, 165)) for _ in range(100)]
-    ring = [(math.cos(a) * 40, math.sin(a) * 40, rng.uniform(5, 40)) for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
-    return [sysdef('wraith_legs', legs, 120, (2.2, 0.6), (16, 5), (9, 6), 6, VIOLET, 0.07, fade=(0.2, 0.7), scale=(0.6, 2.6), world=True),
-            sysdef('wraith_swirl', ring, 70, (1.4, 0.4), (9, 3), (30, 8), 10, VIOLET, 0.09, fade=(0.15, 0.6), scale=(0.8, 1.8),
-                   axis=(0, 0, 1), decl=(1.2, 0.25), world=True),
-            sysdef('wraith_wisps', body, 40, (1.8, 0.5), (11, 4), (12, 6), 14, VIOLET, 0.14, fade=(0.2, 0.7), scale=(0.6, 1.8),
-                   axis=(0, 0, 1), decl=(0.4, 0.3)),
-            sysdef('wraith_motes', body + legs[:40], 70, (1.8, 0.5), (0.4, 0.12), (16, 6), 12, VIOLET, 1.0, axis=(0, 0, 1),
-                   decl=(0.4, 0.3), hot=1.7, fade=(0.1, 0.6))]
+    """(round 3: "Too blobby, Should trail behind") the wraith is the zombie's own body made a see-through violet ghost in the game
+    (src/CurseTrials.inl); what rides on it is fine: many small wisps of violet mist shed round its legs and body that hang where they
+    were left - so as it drifts they stream out behind it in a long thin wake - and fine motes, the altar's particle style"""
+    legs = [(math.cos(a) * r, math.sin(a) * r, rng.uniform(0, 75)) for a, r in zip(rng.uniform(0, 2 * math.pi, 200), rng.uniform(2, 22, 200))]
+    body = [(rng.normal(0, 10), rng.normal(0, 6), rng.uniform(70, 160)) for _ in range(120)]
+    return [sysdef('wraith_legs', legs, 420, (2.4, 0.6), (4.5, 1.4), (3, 2), 2, VIOLET, 0.10, fade=(0.1, 0.75), scale=(0.6, 3.0), world=True),
+            sysdef('wraith_wisps', body, 90, (1.8, 0.5), (2.4, 0.8), (4, 2), 6, VIOLET, 0.12, fade=(0.12, 0.7), scale=(0.6, 2.0),
+                   axis=(0, 0, 1), decl=(0.5, 0.3), world=True),
+            sysdef('wraith_motes', body + legs[:60], 80, (2.0, 0.5), (0.35, 0.1), (5, 3), 5, VIOLET, 1.0, hot=1.7, fade=(0.1, 0.6), world=True)]
 
 
 def build_wraith():
@@ -420,29 +650,72 @@ BEAM_H = 1800.0
 BEAM_W = 70.0
 
 
-def crackle_tex(name, w=256, h=2048, seed=4, bolts=2):
-    """(round 2: "Beam too plain") lightning crackling up the beam's sides: thin jagged red-white bolts that branch, tiling top to
-    bottom so it can climb forever; soft to nothing at the strip's sides"""
+def bolt_path(r, x0, y0, x1, y1, rough, depth=6):
+    """a lightning bolt by midpoint displacement: sharp zigzags at every scale, never a smooth line"""
+    P = [(x0, y0), (x1, y1)]
+    amp = rough
+    for _ in range(depth):
+        Q = [P[0]]
+        for (ax, ay), (bx, by) in zip(P[:-1], P[1:]):
+            mx, my = (ax + bx) / 2, (ay + by) / 2
+            dx, dy = bx - ax, by - ay; L = math.hypot(dx, dy) + 1e-6
+            off = r.normal(0, amp)
+            Q += [(mx - dy / L * off, my + dx / L * off), (bx, by)]
+        P = Q; amp *= 0.55
+    return P
+
+
+def crackle_tex(name, w=512, h=2048, seed=4, bolts=5):
+    """(round 3: "Bolts too straight / like lines") real forked lightning crawling up the beam's sides: each bolt a jagged zigzag
+    at every scale (midpoint displacement) that forks two and three times, branches thinner and fainter; bolts of different lengths
+    up the strip, which tiles top to bottom so it climbs forever; soft to nothing at the strip's sides"""
     r = np.random.default_rng(seed)
-    img = np.zeros((h, w), np.float32)
-    for b in range(bolts):
-        x = r.uniform(w * 0.3, w * 0.7); pts = []
-        for y in np.linspace(-40, h + 40, 90):
-            x += r.normal(0, 14); x = np.clip(x, w * 0.12, w * 0.88); pts.append((x, y))
-        P = np.int32(pts)
-        cv2.polylines(img, [P], False, 1.0, 2, cv2.LINE_AA)
-        for _ in range(8):   # (forks)
-            k = r.integers(5, len(pts) - 20); fx, fy = pts[k]; a = r.uniform(-1.2, 1.2); fp = []
-            for _ in range(r.integers(6, 14)):
-                fp.append((fx, fy)); a += r.normal(0, 0.4); fx += math.sin(a) * 8; fy += abs(math.cos(a)) * 9
-            cv2.polylines(img, [np.int32(fp)], False, 0.7, 1, cv2.LINE_AA)
-    img = np.maximum(img, np.roll(img, h // 2, 0) * 0)       # (already tiles: the bolts run past both ends)
-    glow = cv2.GaussianBlur(img, (0, 0), 4) * 1.6 + cv2.GaussianBlur(img, (0, 0), 12) * 0.8
+    S = 2
+    img = np.zeros((h * S, w * S), np.float32)
+    def draw(P, width, val):
+        Pi = np.int32(np.round(np.array(P) * S * 16))
+        for off in (0, -h * S * 16, h * S * 16):   # (drawn again a strip up and down: it tiles)
+            Q = Pi.copy(); Q[:, 1] += off
+            cv2.polylines(img, [Q], False, val, max(1, int(width * S)), cv2.LINE_AA, shift=4)
+    def fork(x0, y0, x1, y1, rough, width, val, level):
+        P = bolt_path(r, x0, y0, x1, y1, rough)
+        draw(P, width, val)
+        if level >= 2: return
+        for _ in range(r.integers(1, 4)):
+            k = int(r.integers(len(P) // 6, len(P) * 5 // 6)); bx, by = P[k]
+            ang = math.atan2(y1 - y0, x1 - x0) + r.choice([-1, 1]) * r.uniform(0.35, 0.9)
+            L = math.hypot(x1 - x0, y1 - y0) * r.uniform(0.2, 0.45)
+            fork(bx, by, bx + math.cos(ang) * L, by + math.sin(ang) * L, rough * 0.6, width * 0.6, val * 0.65, level + 1)
+    for bi in range(bolts):
+        y0 = r.uniform(0, h); L = r.uniform(0.35, 0.8) * h
+        x0 = r.uniform(w * 0.35, w * 0.65); x1 = np.clip(x0 + r.normal(0, w * 0.12), w * 0.25, w * 0.75)
+        fork(x0, y0 + L, x1, y0, w * 0.13, 2.6, 1.0, 0)
+    img = cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
+    glow = cv2.GaussianBlur(img, (0, 0), 3) * 1.2 + cv2.GaussianBlur(img, (0, 0), 10) * 0.5
     core = np.clip(img + glow, 0, 4)
     u = np.abs(np.linspace(-1, 1, w))[None]
-    core *= np.clip((1 - u) / 0.3, 0, 1)
-    rgb = np.stack([np.clip(core * 1.0, 0, 1), np.clip(core * 0.18 + img * 0.6, 0, 1), np.clip(core * 0.10 + img * 0.5, 0, 1)], -1)
+    side = np.clip((1 - u) / 0.25, 0, 1)
+    core *= side; img = img * side
+    rgb = np.stack([np.clip(core * 1.0, 0, 1), np.clip(core * 0.16 + img * 0.75, 0, 1), np.clip(core * 0.08 + img * 0.6, 0, 1)], -1)
     return light_tex(rgb, name, 2048, gain=1.0, floor=0.0)
+
+
+def smoke_tex(name, w=512, h=1024, seed=33):
+    """(round 3: "Needs the dark smoke") his picture's dark red smoke rolling up round the beam: torn wisps of near-black red with
+    see-through gaps, tiling every way so it can climb and turn forever (drawn alpha-blended in the game: it darkens)"""
+    import trialsolids as TS2
+    def tile_v(n):
+        k = np.abs(np.linspace(-1, 1, n.shape[0]))[:, None]
+        return n * (1 - k) + np.roll(n, n.shape[0] // 2, 0) * k
+    f = tile_v(TS2.fbm(h, w, seed, 6, 40)); g = tile_v(TS2.fbm(h, w, seed + 5, 5, 12))
+    f = (f - f.mean()) / (f.std() + 1e-6); g = (g - g.mean()) / (g.std() + 1e-6)
+    wisp = np.clip((f * 0.7 + g * 0.45 - 0.15) / 1.3, 0, 1) ** 1.6
+    a = np.clip(wisp * 0.85, 0, 1)
+    lum = 0.6 + 0.4 * np.clip(g * 0.5 + 0.5, 0, 1)
+    rgb = np.stack([0.20 * lum, 0.025 * lum, 0.02 * lum], -1)
+    im = Image.fromarray((np.dstack([rgb, a]) * 255).astype(np.uint8), 'RGBA')
+    im.save(OUT / f'{name}.png')
+    return dds(im, f'{name}.dds', True, 1024)
 
 
 def cracks_tex(name, size=1024, seed=9):
@@ -472,10 +745,26 @@ def cracks_tex(name, size=1024, seed=9):
     return light_tex(rgb, name, 1024, gain=1.0, floor=0.0)
 
 
+BEAM_FOOT = 0.16    # (round 3: "Soft fade at the foot" - the lowest part of the column fades to nothing, so as it is drawn up into
+                    #  the sky its foot never shows a hard cut)
+
+
+def beam_card_rows(name, tex, br, a, half, reps, extra, top=1.0):
+    """an upright card of the beam: three rows of corners - its foot clear, full from BEAM_FOOT of its height up, a little softer at
+    its top - the fade in its vertex colours (they hold however the texture scrolls)"""
+    c, s_ = math.cos(a), math.sin(a)
+    rows = [f'shape {name} tex={tex} color=1,1,1,1 scale={br:.2f} blend=add clamp=0 {extra}'.rstrip()]
+    for z, v, k in ((BEAM_H, 0.0, top), (BEAM_H * BEAM_FOOT, (1 - BEAM_FOOT) * reps, 1.0), (0.0, reps, 0.0)):
+        for sgn, u in ((-1, 0.0), (1, 1.0)):
+            rows.append(f'v {sgn * half * c:.3f} {sgn * half * s_:.3f} {z:.3f} {u:.4f} {v:.4f} {k:.3f} {k:.3f} {k:.3f} {k:.3f}')
+    rows += ['t 0 1 3', 't 0 3 2', 't 2 3 5', 't 2 5 4']
+    return rows
+
+
 def build_beam():
-    """(the night's arrivals: his picture's beam) the bright core (three crossed cards of his picture's column), lightning crackling up
-    its sides (four strips climbing and flickering, each its own speed), the ground under it split in glowing cracks, and the strike's
-    sparks, embers and glints in the altar's particle style"""
+    """(the night's arrivals: his picture's beam) the bright core (three crossed cards of his picture's column), forked lightning
+    crawling up its sides, dark red smoke rolling up round it, its foot fading to nothing; the strike's sparks falling. The ground's
+    cracks and dust are a nif of their own (night_beam_ground.nif) that stays on the ground while the column is drawn up"""
     im = np.asarray(Image.open(REF / 'fx_nightbeam.png').convert('RGB'), np.float32) / 255
     H, W = im.shape[:2]
     red = cv2.GaussianBlur(im[..., 0] - im[..., 2], (0, 0), 3)
@@ -488,39 +777,55 @@ def build_beam():
     strip = core * np.clip((1 - np.abs(u)) / 0.45, 0, 1) ** 1.6
     tex = light_tex(strip, 'beam_core', 2048, gain=1.3)
     ctex = crackle_tex('beam_crackle')
+    stex = smoke_tex('beam_smoke')
     gtex = cracks_tex('beam_ground')
     nif = MESHD / 'fx' / 'night_beam.nif'
     if nif.exists(): nif.unlink()
     rows = [f'out {nif}']
     for i in range(3):
-        a = math.pi * i / 3
-        c, s_ = math.cos(a), math.sin(a)
-        P = [(-BEAM_W * c, -BEAM_W * s_, BEAM_H), (BEAM_W * c, BEAM_W * s_, BEAM_H), (BEAM_W * c, BEAM_W * s_, 0), (-BEAM_W * c, -BEAM_W * s_, 0)]
-        U = [(0, 0), (1, 0), (1, 1), (0, 1)]
-        rows += shape_rows(f'core{i}', tex, 1.0, [p + u for p, u in zip(P, U)], [(0, 1, 2), (0, 2, 3)], 'pulse=0.35,0.8,1.15')
-    for i, (spd, per) in enumerate(((-0.9, 0.13), (-1.3, 0.19), (-0.7, 0.23), (-1.1, 0.17))):
-        a = math.pi * i / 4 + math.pi / 8
-        c, s_ = math.cos(a), math.sin(a); cw = BEAM_W * 2.4
-        reps = BEAM_H / (cw * 2 * 8)        # (the strip's 1:8 shape kept up the beam's height)
-        P = [(-cw * c, -cw * s_, BEAM_H), (cw * c, cw * s_, BEAM_H), (cw * c, cw * s_, 0), (-cw * c, -cw * s_, 0)]
-        U = [(0, 0), (1, 0), (1, reps), (0, reps)]
-        rows += shape_rows(f'crackle{i}', ctex, 1.0, [p + u for p, u in zip(P, U)], [(0, 1, 2), (0, 2, 3)],
-                           f'vscroll={spd} pulse={per},0.15,1.4')
-    gw = 300.0
-    V, T = quad(-gw, -gw, gw, gw, 0, 0, 1, 1, z=2.0)
-    rows += shape_rows('ground', gtex, 1.0, V, T, 'pulse=1.6,0.75,1.1')
+        rows += beam_card_rows(f'core{i}', tex, 1.0, math.pi * i / 3, BEAM_W, 1.0, 'pulse=0.35,0.8,1.15')
+    for i, (spd, per) in enumerate(((-0.6, 0.11), (-0.9, 0.17), (-0.5, 0.23), (-0.75, 0.13))):
+        cw = BEAM_W * 2.4
+        rows += beam_card_rows(f'crackle{i}', ctex, 1.2, math.pi * i / 4 + math.pi / 8, cw, BEAM_H / (cw * 2 * 4), f'vscroll={spd} pulse={per},0.1,1.5')
+    # (the smoke: two loose rings of upright alpha cards round the column, turning slowly as they climb)
+    for ring, (rad, n, spd) in enumerate(((BEAM_W * 1.7, 8, -7.0), (BEAM_W * 2.6, 10, -10.0))):
+        for i in range(n):
+            a = 2 * math.pi * (i + 0.5 * ring) / n
+            ox, oy = math.cos(a) * rad, math.sin(a) * rad
+            cw = rad * 0.9
+            rr = beam_card_rows(f'smoke{ring}_{i}', GT + 'beam_smoke.dds', 1.0, a + math.pi / 2, cw, BEAM_H / (cw * 2 * 2), f'vscroll={spd}', top=0.3)
+            rr[0] = rr[0].replace('blend=add', 'blend=alpha')
+            out = [rr[0]]
+            for line in rr[1:]:
+                if line.startswith('v '):
+                    q = line.split(); q[1] = f'{float(q[1]) + ox:.3f}'; q[2] = f'{float(q[2]) + oy:.3f}'
+                    for k in (6, 7, 8): q[k] = '1.000'
+                    line = ' '.join(q)
+                out.append(line)
+            rows += out
     fxwrite(rows, nif)
     graft(nif, beam_systems(), 'night_beam')
+    # (the ground under it: its own nif, left on the ground)
+    gnif = MESHD / 'fx' / 'night_beam_ground.nif'
+    if gnif.exists(): gnif.unlink()
+    gw = 300.0
+    V, T = quad(-gw, -gw, gw, gw, 0, 0, 1, 1, z=2.0)
+    fxwrite([f'out {gnif}'] + shape_rows('ground', gtex, 1.0, V, T, 'pulse=1.6,0.75,1.1'), gnif)
+    graft(gnif, beam_ground_systems(), 'night_beam_ground')
 
 
 def beam_systems():
+    """what rides on the column (its foot drawn up with it: the embers fall away from its foot as it lifts)"""
     strike = [(rng.normal(0, 14), rng.normal(0, 14), rng.uniform(2, 24)) for _ in range(40)]
-    ring = [(math.cos(a) * r, math.sin(a) * r, 4.0) for a, r in zip(rng.uniform(0, 2 * math.pi, 120), rng.uniform(30, 260, 120))]
-    column = [(math.cos(a) * BEAM_W * 1.2, math.sin(a) * BEAM_W * 1.2, z) for a, z in zip(rng.uniform(0, 2 * math.pi, 80), rng.uniform(0, 700, 80))]
-    return [sysdef('beam_sparks', strike, 220, (0.7, 0.3), (0.45, 0.12), (260, 140), -300, RED, 1.0, axis=(0, 0, 1), decl=(1.1, 0.4), hot=1.9, fade=(0.03, 0.5)),
-            sysdef('beam_embers', ring, 110, (1.8, 0.5), (0.55, 0.15), (34, 14), 20, RED, 0.95, axis=(0, 0, 1), decl=(0.25, 0.2), hot=1.6),
+    column = [(math.cos(a) * BEAM_W * 1.2, math.sin(a) * BEAM_W * 1.2, z) for a, z in zip(rng.uniform(0, 2 * math.pi, 80), rng.uniform(BEAM_H * 0.1, 700, 80))]
+    return [sysdef('beam_sparks', strike, 220, (0.7, 0.3), (0.45, 0.12), (260, 140), -300, RED, 1.0, axis=(0, 0, 1), decl=(1.1, 0.4), hot=1.9, fade=(0.03, 0.5), world=True),
             sysdef('beam_glints', column, 70, (0.5, 0.2), (0.35, 0.1), (120, 40), 0, (1.0, 0.35, 0.2), 1.0, axis=(0, 0, 1), decl=(0.15, 0.1),
-                   hot=1.8, fade=(0.05, 0.5)),
+                   hot=1.8, fade=(0.05, 0.5))]
+
+
+def beam_ground_systems():
+    ring = [(math.cos(a) * r, math.sin(a) * r, 4.0) for a, r in zip(rng.uniform(0, 2 * math.pi, 120), rng.uniform(30, 260, 120))]
+    return [sysdef('beam_embers', ring, 110, (1.8, 0.5), (0.55, 0.15), (34, 14), 20, RED, 0.95, axis=(0, 0, 1), decl=(0.25, 0.2), hot=1.6),
             sysdef('beam_dust', ring, 40, (2.4, 0.6), (14, 5), (10, 5), 4, (0.8, 0.12, 0.06), 0.12, fade=(0.2, 0.7), scale=(0.7, 2.0))]
 
 

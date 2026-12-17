@@ -4441,8 +4441,25 @@ namespace coa
 		bool PriestHold() { return g_priestHold; }
 		// (Noah, Dec 16: the trial pool's Blood Moon) the sky over the city turned blood red for the trial's length, as the Blood Fog's;
 		// back to the night's own after (an event night's own weather kept)
+		// (Dec 17, his pick "Add the red moon": a big red moon low over the city with the red sky - tools/trialpieces.py build_moon,
+		// its face always to you; kept at the same bearing and height from wherever you stand, far off, as the sky's own moon is)
+		RE::ObjectRefHandle g_bloodMoon;
+		bool                g_bloodMoonOn = false;
+		void TickRedMoon()
+		{
+			if (!g_bloodMoonOn) return;
+			auto* pl = RE::PlayerCharacter::GetSingleton();
+			if (!pl) return;
+			const RE::NiPoint3 eye = pl->GetPosition() + RE::NiPoint3{ 0, 0, 120.0f };
+			const float az = 0.785f, el = 0.24f, dist = 30000.0f;
+			const RE::NiPoint3 at = eye + RE::NiPoint3{ std::cos(az) * std::cos(el), std::sin(az) * std::cos(el), std::sin(el) } * dist;
+			if (!g_bloodMoon.get()) g_bloodMoon = Gun::PlaceModel("CurseOfAlduin\\fx\\blood_moon.nif", at);
+			Gun::PoseModel(g_bloodMoon, at, RE::NiPoint3{}, 1.0f);
+		}
 		void TrialBloodSky(bool a_on)
 		{
+			g_bloodMoonOn = a_on;
+			if (!a_on) Gun::RemoveModel(g_bloodMoon);
 			static bool on = false;
 			auto* sky = RE::Sky::GetSingleton();
 			if (!sky || a_on == on) return;
@@ -6734,6 +6751,7 @@ namespace coa
 		}
 		void Tick(float a_delta)
 		{
+			TickRedMoon();
 			DTReport();
 			DTScope dtAll_("(all)");
 			// (Noah: "my game crashed after I died" - it froze loading back) dead for good, the game is about to load the

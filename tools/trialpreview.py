@@ -123,6 +123,19 @@ def load_tex(name):
 def solid_frames(name, ground, col, secs, out_frames, label):
     V, T, F, _ = TP.model_frame(name, ground)
     texs = {name: load_tex(name), f'{name}_side': load_tex(f'{name}_side')}
+    meshes = [(V, T, F, 0)]
+    runes = []
+    if name == 'totem':   # (round 3: Skyrim's own dragon skull on the stand - his game's copy, for the preview only)
+        SV, ST, SF = TP.skull_native()
+        SV = TP.to_totem(SV @ TP.skull_pitch().T)
+        sk = TP.SKULL_SRC / 'textures' / 'actors' / 'dragon'
+        texs[SF[0][0]] = (np.asarray(Image.open(sk / 'dragonskeleton.dds').convert('RGBA')), np.asarray(Image.open(sk / 'dragonskeleton_n.dds').convert('RGBA').resize((4096, 4096))), None)
+        meshes.append((SV, ST, SF, 0))
+        rt = np.asarray(Image.open(TP.OUT / 'totem_runes.png').convert('RGB'), np.float32) / 255
+        for nm, Vs, Ts in TP.rune_strips():
+            A = np.array(Vs, np.float32)
+            runes.append((A[:, :3], A[:, 3:5], Ts, rt))
+        V = np.vstack([V, SV])
     lo, hi = V.min(0), V.max(0)
     size = float(max(hi - lo))
     mid = (lo + hi) / 2
@@ -139,7 +152,7 @@ def solid_frames(name, ground, col, secs, out_frames, label):
         dist = size * 2.7
         eye = (mid[0] + math.sin(a) * dist, mid[1] - math.cos(a) * dist, mid[2] + size * 0.18)
         cam = AP.Cam(eye, tuple(mid), 40, RW, RH)
-        G = AP.gbuffer(cam, [(V, T, F, 0)], texs)
+        G = AP.gbuffer(cam, meshes, texs)
         Z, alb, nrm, spec, glow, mat = G
         L = np.array([0.4, -0.6, 0.7], np.float32); L /= np.linalg.norm(L)
         nd = np.clip((nrm * L).sum(-1), 0, 1)[..., None]
@@ -149,6 +162,10 @@ def solid_frames(name, ground, col, secs, out_frames, label):
         em = glow.max(-1)[..., None] * col * TP.EMIT.get(name, 1.2) * 0.85 * breathe
         img = img + em + cv2.GaussianBlur(em, (0, 0), 5) * 0.3 + cv2.GaussianBlur(em, (0, 0), 16) * 0.12
         img = np.where(np.isinf(Z)[..., None], bg, img)
+        if runes:
+            acc = np.zeros_like(img)
+            for RV, RU, RT, rt in runes: add_mesh(acc, cam, RV, RU, RT, rt, 1.3 * breathe, Zbuf=Z)
+            img = img + acc + cv2.GaussianBlur(acc, (0, 0), 4) * 0.4
         img = img + splat(cam, Z, sim.frame())
         out_frames(tone(img), t, label)
 
@@ -177,7 +194,7 @@ def night_bg(top=(0.008, 0.010, 0.022), bot=(0.03, 0.03, 0.04)):
     return (np.array(top) * (1 - yy) + np.array(bot) * yy).astype(np.float32) * np.ones((1, RW, 1), np.float32)
 
 
-def add_mesh(acc, cam, V, UV, tris, tex, gain=1.0):
+def add_mesh(acc, cam, V, UV, tris, tex, gain=1.0, Zbuf=None):
     """a mesh of light added into the frame (additive, no depth - as the game draws its spectral shapes): each triangle warped from
     its own corner of the texture"""
     S = cam.proj(np.asarray(V, np.float32))
@@ -196,6 +213,9 @@ def add_mesh(acc, cam, V, UV, tris, tex, gain=1.0):
         l1 = ((cy - ay) * (xx - cx) + (ax - cx) * (yy - cy)) / den
         l2 = 1 - l0 - l1
         ins = (l0 >= -1e-4) & (l1 >= -1e-4) & (l2 >= -1e-4)
+        if Zbuf is not None:   # (hidden behind what is solid)
+            z = 1 / (l0 / p[0, 2] + l1 / p[1, 2] + l2 / p[2, 2])
+            ins &= z < Zbuf[y0:y1 + 1, x0:x1 + 1] + 0.6
         if not ins.any(): continue
         uv = UV[a][None, None] * l0[..., None] + UV[b][None, None] * l1[..., None] + UV[c][None, None] * l2[..., None]
         tx = np.clip((uv[..., 0] * (tw - 1)).astype(int), 0, tw - 1); ty = np.clip((uv[..., 1] * (th - 1)).astype(int), 0, th - 1)
@@ -223,7 +243,7 @@ def raven_frames(secs, out_frames, label):
         right = np.cross(fwd, up)
         return np.stack([right, fwd, up], 1).astype(np.float32) * SC, pos
     sim.xf = pose
-    cam = AP.Cam((0, -900, 340), (0, 0, 520), 40, RW, RH)
+    cam = AP.Cam((0, -760, 120), (0, 0, 500), 50, RW, RH)
     bg = night_bg()
     def roty(a):
         c, s_ = math.cos(a), math.sin(a)
@@ -233,9 +253,9 @@ def raven_frames(secs, out_frames, label):
         t = i / FPS
         sim.step(t, 1 / FPS)
         R, pos = pose(t)
-        amp = 0.35 + 0.3 * max(0.0, math.sin(t * 0.4))
+        amp = 0.5 + 0.25 * max(0.0, math.sin(t * 0.4))
         beat = math.sin(t * 5.5) * amp
-        fold = math.sin(t * 5.5 - 0.9) * 0.55 * amp / 0.65
+        fold = math.sin(t * 5.5 - 0.9) * 0.8 * amp / 0.75
         # (the game's Euler Y turn, as NiMatrix3: positive lifts the right wing's tip)
         local = {'WR': (np.array(J['WR']), roty(-beat)), 'WL': (np.array(J['WL']), roty(beat)),
                  'WR2': (np.array(J['WR2']), roty(-fold)), 'WL2': (np.array(J['WL2']), roty(fold))}
@@ -249,23 +269,51 @@ def raven_frames(secs, out_frames, label):
         for k, (P, UV, T, par) in parts.items():
             lr, lt = xf(par)
             Wp = (R @ (P @ lr.T + lt).T).T + pos
-            add_mesh(acc, cam, Wp, UV, T, tex, 0.55 if k == 'body' else 1.0)
+            add_mesh(acc, cam, Wp, UV, T, tex, 1.3)
         img = bg + acc * 1.05 + cv2.GaussianBlur(acc, (0, 0), 10) * 0.35 + splat(cam, None, sim.frame(), 0.8)
         out_frames(tone(img), t, label)
 
 
+def ghost_body():
+    """(for the preview only) a stand-in for the zombie's body: the game's draugr from his own game, in its rest pose"""
+    obj = TP.OUT / 'ghost_draugr.obj'
+    if not obj.exists():
+        src = TP.SKULL_SRC / 'meshes' / 'actors' / 'draugr' / 'character assets' / 'draugrmale.nif'
+        subprocess.run([str(TP.TOOLS / 'nifobj'), str(src), str(obj)], check=True, capture_output=True)
+    V, T, F = AP.read_obj(obj)
+    F = [f for f in F if 'eyes' not in f[0].lower()]
+    V = V * 1.15
+    V = np.stack([V[:, 1], -V[:, 0], V[:, 2]], 1)      # (facing where it drifts, +x)
+    return V, T, F
+
+
 def wraith_frames(secs, out_frames, label):
-    """(round 2) what rides on the wraith - its mist, swirl, wisps and motes - drifting along with it as the game moves it (its body is
-    the zombie's own, a see-through violet ghost: only the game can show that)"""
-    pos_at = lambda t: np.array([-120 + 60 * t, 30 * math.sin(t * 0.8), 0], np.float32)
+    """(round 3) the wraith: the zombie's body as the game draws it - see-through violet (its effect shader, alpha 0.35) - and the mist,
+    wisps and motes it sheds, left hanging so they trail out behind it as it drifts"""
+    pos_at = lambda t: np.array([-40 + 80 * t, 25 * math.sin(t * 0.8), 6 * math.sin(t * 1.7)], np.float32)
     sim = Sim(TP.wraith_systems(), lambda t: (np.eye(3, dtype=np.float32), pos_at(t)))
-    cam = AP.Cam((40, -520, 150), (40, 0, 100), 40, RW, RH)
+    cam = AP.Cam((60, -470, 140), (60, 0, 95), 45, RW, RH)
     bg = night_bg()
-    for k_ in range(int(1.5 * FPS)): sim.step(-1.5 + k_ / FPS, 1 / FPS)
+    GV, GT, GF = ghost_body()
+    gl = {m: (np.full((8, 8, 4), 170, np.uint8), np.dstack([np.full((8, 8, 2), 128, np.uint8), np.full((8, 8, 1), 255, np.uint8), np.full((8, 8, 1), 255, np.uint8)]), None) for m in {f[0] for f in GF}}
+    vio = np.array(TP.VIOLET, np.float32)
+    for k_ in range(int(4 * FPS)): sim.step(-4 + k_ / FPS, 1 / FPS)
     for i in range(int(secs * FPS)):
         t = i / FPS
         sim.step(t, 1 / FPS)
-        img = bg + splat(cam, None, sim.frame())
+        p = pos_at(t)
+        Z, alb, nrm, spec, glow, mat = AP.gbuffer(cam, [(GV + p, GT, GF, 0)], gl)
+        hit = ~np.isinf(Z)
+        view = np.array(cam.eye if hasattr(cam, 'eye') else (30, -430, 130), np.float32)
+        nd = np.abs(nrm[..., 1])                      # (facing the camera: faint; its edges: bright - a ghost's rim)
+        rim = np.clip(1 - nd, 0, 1) ** 2
+        # (its legs lost in the mist: the body fades out below its knees - the world height of each pixel from its depth)
+        ys_, xs_ = np.mgrid[0:RH, 0:RW]
+        knee = cam.proj(np.array([[p[0], p[1], 55.0], [p[0], p[1], 15.0]], np.float32))[:, 1]
+        legfade = np.clip((knee[1] - ys_) / max(1.0, knee[1] - knee[0]), 0, 1)
+        ghost = (0.07 + 0.75 * rim)[..., None] * vio * (hit * legfade)[..., None]
+        img = bg + ghost + cv2.GaussianBlur(ghost, (0, 0), 5) * 0.4
+        img = img + splat(cam, None, sim.frame())
         out_frames(tone(img), t, label)
 
 
@@ -279,45 +327,81 @@ def scrolled(tex, off, reps=1.0):
     return big[:int(h * reps)]
 
 
+def card_alpha(rgb_acc, a_acc, cam, corners, tex_rgba, alpha=1.0):
+    """an alpha-blended card (the game's blend=alpha): laid over what is already in the layer"""
+    Q = cam.proj(np.array(corners, np.float32))
+    if (Q[:, 2] < 1).any(): return
+    h, w = tex_rgba.shape[:2]
+    src = np.float32([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]])
+    M = cv2.getPerspectiveTransform(src, Q[:, :2].astype(np.float32))
+    t = cv2.warpPerspective(tex_rgba, M, (RW, RH), flags=cv2.INTER_LINEAR, borderValue=0)
+    al = t[..., 3:4] * alpha
+    rgb_acc[:] = rgb_acc * (1 - al) + t[..., :3] * al
+    a_acc[:] = a_acc * (1 - al) + al
+
+
+def foot_fade(h, top=1.0):
+    """the beam cards' vertex fade, as rows down the card: top..full..clear at the foot"""
+    z = 1 - np.linspace(0, 1, h)          # (1 at the top row, 0 at the foot)
+    f = np.where(z > TP.BEAM_FOOT, top + (1 - top) * (1 - (z - TP.BEAM_FOOT) / (1 - TP.BEAM_FOOT)), z / TP.BEAM_FOOT)
+    return f.astype(np.float32)[:, None, None]
+
+
 def beam_frames(secs, out_frames, label):
     core = light('beam_core'); gnd = light('beam_ground'); crk = light('beam_crackle')
-    sim = Sim(TP.beam_systems())
+    smk = np.asarray(Image.open(TP.OUT / 'beam_smoke.png').convert('RGBA'), np.float32) / 255
+    sim = Sim(TP.beam_systems()); gsim = Sim(TP.beam_ground_systems())
     cam = AP.Cam((0, -1150, 200), (0, 0, 400), 52, RW, RH)
     bg = night_bg()
     period = 3.0
-    speeds = ((-0.9, 0.13), (-1.3, 0.19), (-0.7, 0.23), (-1.1, 0.17))
+    speeds = ((-0.6, 0.11), (-0.9, 0.17), (-0.5, 0.23), (-0.75, 0.13))
+    coref = core * foot_fade(core.shape[0])
     for i in range(int(secs * FPS)):
         t = i / FPS
         tc = t % period
         up, sq = 0.0, 1.0
         if tc < 1.0: f = tc; up = 1800 * (1 - f) * (1 - f)
         elif tc > 2.0: f = min(1.0, tc - 2.0); sq = max(0.002, 1 - f * f * (3 - 2 * f)); up = TP.BEAM_H * (1 - sq)
-        standing = 1.0 <= tc <= 2.4
-        if standing: sim.step(t, 1 / FPS)
-        else:
-            for q in sim.parts:
-                q[1] = q[0].copy(); q[2] = q[2] + np.array([0, 0, q[5]['grav']], np.float32) / FPS; q[0] = q[0] + q[2] / FPS; q[3] += 1 / FPS
-            sim.parts = [q for q in sim.parts if q[3] < q[4]]
+        # (what rides on the column moves with its foot; the sparks it sheds stay where they were let go, falling)
+        sim.xf = (lambda u_, s_: (lambda tt: (np.diag([1, 1, s_]).astype(np.float32), np.array([0, 0, u_], np.float32))))(up, sq)
+        sim.step(t, 1 / FPS)
+        ground_on = 0.95 <= tc
+        if ground_on: gsim.step(t, 1 / FPS)
         acc = np.zeros((RH, RW, 3), np.float32)
         Hh = TP.BEAM_H * sq
+        # (the smoke first: alpha cards round the column, darkening what is behind them)
+        srgb = np.zeros((RH, RW, 3), np.float32); sa = np.zeros((RH, RW, 1), np.float32)
+        cards = []
+        for ring, (rad, n, spd) in enumerate(((TP.BEAM_W * 1.7, 8, -7.0), (TP.BEAM_W * 2.6, 10, -10.0))):
+            for j in range(n):
+                a = 2 * math.pi * (j + 0.5 * ring) / n
+                ox, oy = math.cos(a) * rad, math.sin(a) * rad; cw = rad * 0.9; c, s = math.cos(a + math.pi / 2), math.sin(a + math.pi / 2)
+                cards.append((oy, [(ox - cw * c, oy - cw * s, up + Hh), (ox + cw * c, oy + cw * s, up + Hh), (ox + cw * c, oy + cw * s, up), (ox - cw * c, oy - cw * s, up)], TP.BEAM_H / (cw * 2 * 2), spd))
+        for _, cs, reps, spd in sorted(cards, key=lambda q: -q[0]):
+            st = scrolled(smk, t / spd, max(0.05, reps * sq))
+            st = st.copy(); st[..., 3:4] *= foot_fade(st.shape[0], 0.3)
+            card_alpha(srgb, sa, cam, cs, st)
         for j in range(3):
             a = math.pi * j / 3; c, s = math.cos(a), math.sin(a)
             cs = [(-TP.BEAM_W * c, -TP.BEAM_W * s, up + Hh), (TP.BEAM_W * c, TP.BEAM_W * s, up + Hh), (TP.BEAM_W * c, TP.BEAM_W * s, up), (-TP.BEAM_W * c, -TP.BEAM_W * s, up)]
-            card(acc, cam, cs, core, (1.0 + 0.15 * math.sin(t * 18)) / 1.6)
+            card(acc, cam, cs, coref, (1.0 + 0.15 * math.sin(t * 18)) / 1.6)
         for j, (spd, per) in enumerate(speeds):
             a = math.pi * j / 4 + math.pi / 8; c, s = math.cos(a), math.sin(a); cw = TP.BEAM_W * 2.4
-            reps = Hh / (cw * 2 * 8)
+            reps = TP.BEAM_H / (cw * 2 * 4) * sq
             if reps < 0.05: continue
-            fl = 0.15 + 1.25 * (0.5 - 0.5 * math.cos(2 * math.pi * (t / per)))
+            fl = 0.1 + 1.4 * (0.5 - 0.5 * math.cos(2 * math.pi * (t / per)))
             fl *= 1.0 if rng.random() > 0.3 else 0.2
-            strip = scrolled(crk, t / spd, max(0.05, reps))
+            strip = scrolled(crk, t / spd, max(0.05, reps)) * foot_fade(int(crk.shape[0] * max(0.05, reps)))
             cs = [(-cw * c, -cw * s, up + Hh), (cw * c, cw * s, up + Hh), (cw * c, cw * s, up), (-cw * c, -cw * s, up)]
-            card(acc, cam, cs, strip, fl * 0.8)
-        if tc >= 0.95:
-            gw = 300.0
+            card(acc, cam, cs, strip, fl * 0.95)
+        if ground_on:
+            # (the ground's cracks stay on the ground; as the column is drawn up they close in on its middle and go)
+            k = 1.0 if tc < 2.0 else max(0.0, 1 - (tc - 2.0))
+            gw = 300.0 * (0.3 + 0.7 * k)
             pul = 0.75 + 0.35 * (0.5 - 0.5 * math.cos(2 * math.pi * t / 1.6))
-            card(acc, cam, [(-gw, gw, 2), (gw, gw, 2), (gw, -gw, 2), (-gw, -gw, 2)], gnd, pul * smooth(0.95, 1.15, tc) * (1 - smooth(2.4, 3.0, tc)))
-        img = bg + acc + cv2.GaussianBlur(acc, (0, 0), 14) * 0.35 + splat(cam, None, sim.frame())
+            card(acc, cam, [(-gw, gw, 2), (gw, gw, 2), (gw, -gw, 2), (-gw, -gw, 2)], gnd, pul * smooth(0.95, 1.15, tc) * k)
+        base = bg * (1 - sa) + srgb * sa
+        img = base + acc * (1 - 0.6 * sa) + cv2.GaussianBlur(acc, (0, 0), 14) * 0.35 + splat(cam, None, sim.frame()) + splat(cam, None, gsim.frame())
         out_frames(tone(img), t, label)
 
 

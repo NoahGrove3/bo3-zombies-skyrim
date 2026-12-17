@@ -20,6 +20,7 @@ float g_wispT = 0;   // (the souls' rising sound: not more than one at a time)
 struct TrialPiece
 {
 	RE::ObjectRefHandle          ref;
+	RE::ObjectRefHandle          ref2;   // (a second model with it: the totem's dragon skull)
 	RE::NiPoint3                 at{};
 	int                          hits = 0;
 	float                        cool = 0, ang = 0, spawnT = 0, r = 0, h = 0, w = 0, ph = 0;
@@ -49,7 +50,7 @@ struct TrialRun
 void ClearTrialRun()
 {
 	auto& R = g_run;
-	for (auto& p : R.pieces) Gun::RemoveModel(p.ref);
+	for (auto& p : R.pieces) Gun::RemoveModel(p.ref), Gun::RemoveModel(p.ref2);
 	for (auto& d : R.drops) Gun::RemoveModel(d.ref);
 	Gun::RemoveModel(R.stone);
 	Gone(R.mark);
@@ -374,12 +375,23 @@ void TickTotems(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 			pc.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\totem.nif", pc.at);   // (Dec 17: his totem picture - its eye and runes lit)
 		}
 		TrialPose(pc.ref, pc.at, pc.ang, 1.3f);
-		if (Struck(a_p, pc.at + RE::NiPoint3{ 0, 0, 30.0f }, 220.0f, 110.0f, 6000.0f)) {
+		{   // (Dec 17, round 3, his pick "Skyrim's dragon skull": the game's own skull on our stand, pitched and turned as
+			// tools/trialpieces.py SKULL sets it - build/trialpieces/totem_skull.txt; its runes and eye-fire are in totem.nif)
+			constexpr float kS = 1.3f;
+			const RE::NiPoint3 off{ -7.79f, 4.50f, 47.41f }, dir{ 0.8471f, -0.4891f, 0.2079f };
+			const float c = std::cos(pc.ang - 1.5708f), sn = std::sin(pc.ang - 1.5708f);
+			auto turn = [&](const RE::NiPoint3& v) { return RE::NiPoint3{ v.x * c - v.y * sn, v.x * sn + v.y * c, v.z }; };
+			const RE::NiPoint3 at = pc.at + turn(off) * kS;
+			if (!pc.ref2.get()) pc.ref2 = Gun::PlaceModel("Clutter\\DeadAnimals\\DragonBonesSkull01.nif", at);
+			Gun::PoseModel(pc.ref2, at, turn(dir), 0.42f * kS);
+		}
+		if (Struck(a_p, pc.at + RE::NiPoint3{ 0, 0, 55.0f }, 220.0f, 110.0f, 6000.0f)) {
 			pc.gone = true;
 			a_s.prog |= 1 << i;
 			Put(a_z, a_s);
 			Gun::FxBlastSized("light", pc.at + RE::NiPoint3{ 0, 0, 40.0f }, 0.7f);
 			Gun::RemoveModel(pc.ref);
+			Gun::RemoveModel(pc.ref2);
 			SendSoul(pc.at, AltarStone(a_z, a_c));
 			const int left = n - std::popcount(static_cast<unsigned>(a_s.prog & ((1 << n) - 1)));
 			logger::info("curse: Shoot the Totems - a totem struck ({} left)", left);
@@ -442,11 +454,12 @@ void TickRavens(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 		Gun::PoseModel(pc.ref, pc.at, dir, 1.3f);
 		if (auto r = pc.ref.get(); r && r->Get3D()) {   // the wings beat (and glide a moment now and then)
 			auto* o = r->Get3D();
-			const float beat = std::sin(R.t * 5.5f + pc.ph) * (0.35f + 0.3f * std::max(0.0f, std::sin(R.t * 0.4f + pc.ph)));
+			const float amp = 0.5f + 0.25f * std::max(0.0f, std::sin(R.t * 0.4f + pc.ph));   // (round 3: "Wings too stiff / flat" - a deeper stroke)
+			const float beat = std::sin(R.t * 5.5f + pc.ph) * amp;
 			if (auto* wr = o->GetObjectByName("WR")) wr->local.rotate.SetEulerAnglesXYZ(0.0f, beat, 0.0f);
 			if (auto* wl = o->GetObjectByName("WL")) wl->local.rotate.SetEulerAnglesXYZ(0.0f, -beat, 0.0f);
 			// (Dec 17, round 2: the jointed wing - the hand folds a beat behind the shoulder, so each stroke bends through the wing)
-			const float fold = std::sin(R.t * 5.5f + pc.ph - 0.9f) * 0.55f * (0.35f + 0.3f * std::max(0.0f, std::sin(R.t * 0.4f + pc.ph))) / 0.65f;
+			const float fold = std::sin(R.t * 5.5f + pc.ph - 0.9f) * 0.8f * amp / 0.75f;
 			if (auto* wr2 = o->GetObjectByName("WR2")) wr2->local.rotate.SetEulerAnglesXYZ(0.0f, fold, 0.0f);
 			if (auto* wl2 = o->GetObjectByName("WL2")) wl2->local.rotate.SetEulerAnglesXYZ(0.0f, -fold, 0.0f);
 			RE::NiUpdateData ud;

@@ -5473,14 +5473,16 @@ namespace coa
 		// animation time") the red light of the College's fire pillar alone (its coals, ground plane and swirling arms hidden,
 		// fxmap.ini red_beam.nif), upright and still: let down out of the sky over a second, standing a second, drawn back up
 		// over the last; Director brings the body out at 2 s
-		struct RedColumn { WorldFx fx; RE::NiPoint3 at; float t = 0; bool landed = false; float h = -1; };
+		struct RedColumn { WorldFx fx; RE::NiPoint3 at; float t = 0; bool landed = false; float h = -1; WorldFx ground; };
 		std::vector<RedColumn> g_redCols;
-		constexpr float kRedDrop = 1.0f, kRedStand = 1.0f, kRedLift = 1.0f, kRedHigh = 1800.0f, kRedSize = 0.6f;
+		constexpr float kRedDrop = 1.0f, kRedStand = 1.0f, kRedLift = 1.0f, kRedHigh = 1800.0f, kRedSize = 1.0f;   // (Dec 17: his night-beam picture - tools/trialpieces.py build_beam - at its own size)
 		void RedBeamImpl(const RE::NiPoint3& a_at)
 		{
 			if (g_redCols.size() >= 40) return;
-			RedColumn c{ WorldFx("CurseOfAlduin\\fx\\red_beam.nif"), a_at };
-			if (!c.fx.ok) { if (static int n = 0; n++ < 4) logger::warn("redbeam: red_beam.nif has no look"); return; }
+			// (Dec 17, round 3: his picture's beam - forked lightning up it, dark red smoke round it, its foot soft so it never shows a
+			// hard cut as it is drawn back up; the ground's cracks a model of their own that stays on the ground)
+			RedColumn c{ WorldFx("CurseOfAlduin\\fx\\night_beam.nif"), a_at };
+			if (!c.fx.ok) { if (static int n = 0; n++ < 4) logger::warn("redbeam: night_beam.nif has no look"); return; }
 			g_redCols.push_back(std::move(c));
 			// (Noah, Dec 3: "I want to change the enemy spawn sound effect to something more subtle" - his pick: the same sound, subtle) it
 			// was heard at full in your ears from every beam, wherever it fell, stacking as a wave came down: now from where the beam lands
@@ -5522,12 +5524,17 @@ namespace coa
 				}
 				if (!c.landed && c.t >= kRedDrop) {
 					c.landed = true;
+					c.ground = WorldFx("CurseOfAlduin\\fx\\night_beam_ground.nif");
 					// (Noah: "give them like a beam impact sound effect that's not loud, very subtle")
 					Audio::AtPoint(gen::Sound::hit_drill, c.at, 0.0f, 0.3f);
 				}
 				c.fx.Place(c.at + RE::NiPoint3{ 0, 0, up }, m, kRedSize);
+				if (c.landed && c.ground.ok) {   // (its cracks close in on the middle as the column is drawn up)
+					const float g = c.t > kRedDrop + kRedStand ? std::max(0.05f, 1.0f - (c.t - kRedDrop - kRedStand) / kRedLift) : 1.0f;
+					c.ground.Place(c.at, upright, kRedSize * (0.3f + 0.7f * g));
+				}
 			}
-			for (auto& c : g_redCols) if (c.t >= kRedDrop + kRedStand + kRedLift) c.fx.Detach();
+			for (auto& c : g_redCols) if (c.t >= kRedDrop + kRedStand + kRedLift) c.fx.Detach(), c.ground.Detach();
 			std::erase_if(g_redCols, [](const RedColumn& c) { return c.t >= kRedDrop + kRedStand + kRedLift; });
 		}
 
