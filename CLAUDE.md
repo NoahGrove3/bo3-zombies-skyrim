@@ -1018,6 +1018,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   The beam's colour (Dec 17, 15:26): "Can you make the enemy beam a dark green color so it matches the cursed echo alter theme" - from
   the red/green clip, his pick: "Make the green the normal enemies and the red bosses and elites" (fx/night_beam_green.nif for the common
   dead, fx/night_beam.nif for elites and bosses - the red lightning strike no longer used for their arrival).
+  Then (16:23): "Also remove the fog behind the beam or make it look better with higher quality like the echo alter particles" - the
+  smoke cards removed; fine wisps and motes in the altar's style climb round the column (beam_systems).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

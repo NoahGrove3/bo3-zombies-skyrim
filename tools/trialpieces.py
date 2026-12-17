@@ -336,7 +336,7 @@ def rune_strips():
     shapes = []
     for r, (((a0, z0), (a1, z1)), gh, n) in enumerate(RUNE_ROWS):
         for side in (1, -1):
-            nu, nv = 28, 4
+            nu, nv = 56, 8
             P = np.full((nv + 1, nu + 1, 3), np.nan, np.float32); UV = np.zeros((nv + 1, nu + 1, 2), np.float32)
             for i in range(nu + 1):
                 f = i / nu
@@ -405,9 +405,9 @@ def eye_flames():
     for side in (1, -1):
         h = raycast(*skull_tris(), np.array([side * 80.0, e[1], e[2] + 9], np.float32), np.array([-side, 0, 0], np.float32))
         sx = abs(h[0][0]) * 0.8 if h is not None else 14.0
-        c = to_totem(np.array([[side * sx, e[1], e[2] - 2]], np.float32))[0]
+        c = to_totem(np.array([[side * sx, e[1], e[2] - 7]], np.float32))[0]
         for j in range(3):
-            out.append((c[0] + r.normal(0, 0.4), c[1] + r.normal(0, 0.4), c[2] + r.normal(0, 0.3), r.uniform(3.6, 4.6), r.uniform(6.0, 8.0),
+            out.append((c[0] + r.normal(0, 0.5), c[1] + r.normal(0, 0.5), c[2] + r.normal(0, 0.3), r.uniform(5.5, 7.0), r.uniform(10.0, 13.0),
                         r.uniform(22, 30), r.uniform(0, 1.3)))
     return out
 
@@ -867,22 +867,8 @@ def build_beam_nifs(sfx, tex, ctex, stex, gtex):
     for i, (spd, per) in enumerate(((-0.6, 0.11), (-0.9, 0.17), (-0.5, 0.23), (-0.75, 0.13))):
         cw = BEAM_W * 2.4
         rows += beam_card_rows(f'crackle{i}', ctex, 1.2, math.pi * i / 4 + math.pi / 8, cw, BEAM_H / (cw * 2 * 4), f'vscroll={spd} pulse={per},0.1,1.5')
-    # (the smoke: two loose rings of upright alpha cards round the column, turning slowly as they climb)
-    for ring, (rad, n, spd) in enumerate(((BEAM_W * 1.7, 8, -7.0), (BEAM_W * 2.6, 10, -10.0))):
-        for i in range(n):
-            a = 2 * math.pi * (i + 0.5 * ring) / n
-            ox, oy = math.cos(a) * rad, math.sin(a) * rad
-            cw = rad * 0.9
-            rr = beam_card_rows(f'smoke{ring}_{i}', stex, 1.0, a + math.pi / 2, cw, BEAM_H / (cw * 2 * 2), f'vscroll={spd}', top=0.3)
-            rr[0] = rr[0].replace('blend=add', 'blend=alpha')
-            out = [rr[0]]
-            for line in rr[1:]:
-                if line.startswith('v '):
-                    q = line.split(); q[1] = f'{float(q[1]) + ox:.3f}'; q[2] = f'{float(q[2]) + oy:.3f}'
-                    for k in (6, 7, 8): q[k] = '1.000'
-                    line = ' '.join(q)
-                out.append(line)
-            rows += out
+    # (Dec 17, 16:23: "remove the fog behind the beam or make it look better ... like the echo alter particles" - the smoke cards
+    #  gone; fine wisps and motes in the altar's style climb round the column instead - beam_systems)
     fxwrite(rows, nif)
     graft(nif, beam_systems(), f'night_beam{sfx}')
     # (the ground under it: its own nif, left on the ground)
@@ -899,7 +885,15 @@ def beam_systems():
     strike = [(rng.normal(0, 14), rng.normal(0, 14), rng.uniform(2, 24)) for _ in range(40)]
     column = [(math.cos(a) * BEAM_W * 1.2, math.sin(a) * BEAM_W * 1.2, z) for a, z in zip(rng.uniform(0, 2 * math.pi, 80), rng.uniform(BEAM_H * 0.1, 700, 80))]
     RC, GL = ((0.10, 0.55, 0.16), (0.30, 0.80, 0.36)) if BEAM_GREEN else (RED, (1.0, 0.35, 0.2))
-    return [sysdef('beam_sparks', strike, 220, (0.7, 0.3), (0.45, 0.12), (260, 140), -300, RC, 1.0, axis=(0, 0, 1), decl=(1.1, 0.4), hot=1.9, fade=(0.03, 0.5), world=True),
+    # (in the altar's style: fine wisps of the beam's own colour curling up round it, and fine motes spiralling up with them)
+    shell = [(math.cos(a) * BEAM_W * r_, math.sin(a) * BEAM_W * r_, z) for a, r_, z in
+             zip(rng.uniform(0, 2 * math.pi, 160), rng.uniform(1.3, 2.4, 160), rng.uniform(BEAM_H * 0.08, 900, 160))]
+    WC = (0.06, 0.40, 0.12) if BEAM_GREEN else (0.55, 0.06, 0.03)
+    wisps = [sysdef('beam_wisps', shell, 70, (1.6, 0.4), (5.0, 1.5), (40, 15), 30, WC, 0.07, axis=(0, 0, 1), decl=(0.3, 0.2),
+                    fade=(0.2, 0.7), scale=(0.6, 1.8), hot=1.0),
+             sysdef('beam_motes', shell, 110, (1.6, 0.5), (0.4, 0.12), (70, 25), 40, GL, 1.0, axis=(0, 0, 1), decl=(0.35, 0.2),
+                    hot=1.7, fade=(0.1, 0.6))]
+    return wisps + [sysdef('beam_sparks', strike, 220, (0.7, 0.3), (0.45, 0.12), (260, 140), -300, RC, 1.0, axis=(0, 0, 1), decl=(1.1, 0.4), hot=1.9, fade=(0.03, 0.5), world=True),
             sysdef('beam_glints', column, 70, (0.5, 0.2), (0.35, 0.1), (120, 40), 0, GL, 1.0, axis=(0, 0, 1), decl=(0.15, 0.1),
                    hot=1.8, fade=(0.05, 0.5))]
 

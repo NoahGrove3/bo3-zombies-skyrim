@@ -185,7 +185,7 @@ def solid_frames(name, ground, col, secs, out_frames, label):
                 right = right / (np.linalg.norm(right) + 1e-9)
                 c0 = np.array([ex, ey, ez])
                 cs = [c0 - right * w / 2 + [0, 0, hgt * 0.8], c0 + right * w / 2 + [0, 0, hgt * 0.8], c0 + right * w / 2 - [0, 0, hgt * 0.2], c0 - right * w / 2 - [0, 0, hgt * 0.2]]
-                fl = np.zeros_like(img); card(fl, cam, cs, cell, 1.6 * breathe)
+                fl = np.zeros_like(img); card(fl, cam, cs, cell, 1.0 * breathe)
                 vis = np.ones_like(Z)
                 acc += fl
             img = img + acc + cv2.GaussianBlur(acc, (0, 0), 4) * 0.4
@@ -403,10 +403,7 @@ def beam_frames(secs, out_frames, label):
                 a = 2 * math.pi * (j + 0.5 * ring) / n
                 ox, oy = math.cos(a) * rad, math.sin(a) * rad; cw = rad * 0.9; c, s = math.cos(a + math.pi / 2), math.sin(a + math.pi / 2)
                 cards.append((oy, [(ox - cw * c, oy - cw * s, up + Hh), (ox + cw * c, oy + cw * s, up + Hh), (ox + cw * c, oy + cw * s, up), (ox - cw * c, oy - cw * s, up)], TP.BEAM_H / (cw * 2 * 2), spd))
-        for _, cs, reps, spd in sorted(cards, key=lambda q: -q[0]):
-            st = scrolled(smk, t / spd, max(0.05, reps * sq))
-            st = st.copy(); st[..., 3:4] *= foot_fade(st.shape[0], 0.3)
-            card_alpha(srgb, sa, cam, cs, st)
+        cards = []
         for j in range(3):
             a = math.pi * j / 3; c, s = math.cos(a), math.sin(a)
             cs = [(-TP.BEAM_W * c, -TP.BEAM_W * s, up + Hh), (TP.BEAM_W * c, TP.BEAM_W * s, up + Hh), (TP.BEAM_W * c, TP.BEAM_W * s, up), (-TP.BEAM_W * c, -TP.BEAM_W * s, up)]
