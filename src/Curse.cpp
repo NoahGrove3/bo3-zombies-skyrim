@@ -19,12 +19,15 @@ namespace coa
 {
 	namespace
 	{
-		constexpr int kTrialCount = static_cast<int>(gen::kTrials.size());
+		// (Noah, Dec 16: the trials redesigned - "random from a pool of 12 different quests 4 at each alter then the dragon priest
+		// fight") four slots a city, each holding one of the pool's twelve kinds (its draw: KindOf)
+		constexpr int kKinds = static_cast<int>(gen::kTrials.size());
+		constexpr int kTrialCount = 4;        // the four slots
 		constexpr int kNeeded = kTrialCount;  // trials won before the Dragon Priest (all four, in order)
 		constexpr int kFreed = kNeeded + 1;   // steps: four trials and the Dragon Priest
 		constexpr int kOldBase = 1'000'000;   // (the old trials' values: a city part-way through them starts fresh - Noah)
 		constexpr int kBase = 5'000'000, kFreedValue = 9'000'000, kBossActive = 6;
-		static_assert(kTrialCount == 4);
+		static_assert(kKinds == 12);
 
 		float Rand01()
 		{
@@ -75,6 +78,43 @@ namespace coa
 			const St s = Get(a_town);
 			return s.freed ? kFreed : s.Count();
 		}
+
+		// ---- (Dec 16) the draw: the four of the pool's twelve each altar sets, never one another altar has had until all twelve have come
+		// up ("No repeats till all used" - his pick); a city's draw in its own global (1 + the four in base 12), the pool's used kinds in one
+		int GlobInt(std::uint32_t a_id) { auto* g = Global(a_id); return g ? static_cast<int>(std::lround(g->value)) : 0; }
+		void GlobSet(std::uint32_t a_id, int a_v) { if (auto* g = Global(a_id)) g->value = static_cast<float>(a_v); }
+		std::array<int, 4> DrawFor(int a_town)
+		{
+			std::array<int, 4> d{ -1, -1, -1, -1 };
+			if (a_town < 0 || a_town >= static_cast<int>(gen::kCurseDrawGlobals.size())) return d;
+			int v = GlobInt(gen::kCurseDrawGlobals[a_town]);
+			if (v >= 1 && v <= 20736) {
+				v -= 1;
+				for (int i = 0; i < 4; ++i) d[i] = v % 12, v /= 12;
+				return d;
+			}
+			// drawn now: the kinds not yet used first; when fewer than four are left the pool refills for the rest
+			static std::mt19937 r{ std::random_device{}() };
+			int used = GlobInt(gen::kCursePoolGlobal) & 0xFFF;
+			std::vector<int> fresh;
+			for (int k = 0; k < kKinds; ++k) if (!((used >> k) & 1)) fresh.push_back(k);
+			std::shuffle(fresh.begin(), fresh.end(), r);
+			int n = 0;
+			for (int k : fresh) if (n < 4) d[n++] = k;
+			if (n < 4) {
+				used = 0;
+				std::vector<int> rest;
+				for (int k = 0; k < kKinds; ++k) if (std::find(d.begin(), d.begin() + n, k) == d.begin() + n) rest.push_back(k);
+				std::shuffle(rest.begin(), rest.end(), r);
+				for (int k : rest) if (n < 4) d[n++] = k;
+			}
+			for (int k : d) used |= 1 << k;
+			GlobSet(gen::kCursePoolGlobal, used);
+			GlobSet(gen::kCurseDrawGlobals[a_town], 1 + d[0] + 12 * d[1] + 144 * d[2] + 1728 * d[3]);
+			logger::info("curse: {} draws its four trials: {}, {}, {}, {} (the pool's used: {:03X})", gen::kTowns[a_town], gen::kTrials[d[0]].id, gen::kTrials[d[1]].id, gen::kTrials[d[2]].id, gen::kTrials[d[3]].id, used);
+			return d;
+		}
+		int KindOf(int a_town, int a_slot) { return a_slot >= 0 && a_slot < kTrialCount ? DrawFor(a_town)[a_slot] : -1; }
 
 		// (co-save 'MINE') the trials you were there for, per city
 		std::array<std::uint8_t, 16> g_mine{};
@@ -128,11 +168,8 @@ namespace coa
 			return n;
 		}
 		// (Noah: "The Stone's Whisper" - the Codex keeps Felldir's name until six altars are free; then the trial wears it)
-		std::string_view Title(int a_trial)
-		{
-			(void)0;   // (Dec 15: Felldir removed - the trial keeps its own name)
-			return a_trial >= 0 && a_trial < kTrialCount ? gen::kTrials[a_trial].title : std::string_view{};
-		}
+		std::string_view KTitle(int a_kind) { return a_kind >= 0 && a_kind < kKinds ? gen::kTrials[a_kind].title : std::string_view{}; }
+		std::string_view Title(int a_town, int a_slot) { return KTitle(KindOf(a_town, a_slot)); }
 		std::string_view BossName(int a_town) { return gen::kCityBosses[a_town].name; }
 
 		// Quest news lives in the tracker (top right): a line under the goal for a few seconds. No pop-ups.
@@ -170,38 +207,13 @@ namespace coa
 		float g_normDelay = 3.0f;            // a moment after a load before old saves' values are read (MigrateRites goes first)
 		// ---- the trial under way (not saved: a load starts a song, a seal's guard or a riddle again)
 		std::unordered_map<RE::FormID, std::pair<std::chrono::steady_clock::time_point, bool>> g_lastBlow;
-		// Hold the Light (TickHold): the light held so far, out of the trial's seconds
 		bool g_testerForce = false;   // (the Tester's Kit: a trial taken up whatever the story says)
-		struct HoldRun { int town = -1; bool on = false, wasIn = true, begun = false; float held = 0, out = 0, call = 0; } g_hold;
-		// (Noah, Dec 2: "whats the best way I can make the trials more challenging so failing the trial is possible?" - his picks: each
-		// trial its own rule; a failure resets the trial and the altar's light stays out until the next night; shown by the Trial failed
-		// sound, the light snuffing out and a line on the HUD) the cities whose trial failed tonight (bit per city; cleared as a night begins)
-		std::uint32_t g_dark = 0;
-		float         g_whisperOut = 0;     // The Stone's Whisper: seconds out of the held place
-		bool Dark(int a_town) { return a_town >= 0 && a_town < 32 && ((g_dark >> a_town) & 1); }
-		constexpr float kHoldFrom = Picks::kHoldFrom, kHoldTo = 240.0f;   // (Noah's workshop pick: the ring starts 1410 out)
-		// Break the Priest's Seals: each seal (Noah's Dec 3 pick, "Floating rune seal": tools/trialfx.py seal.nif - a disc of dragon
-		// script standing upright and turning over cracked, glowing ground, chained to it at three points) and the elite who keeps it
-		struct SealRun
-		{
-			int                                town = -1;
-			std::array<RE::ObjectRefHandle, 3> stone, runes;
-			std::array<RE::ActorHandle, 3>     guard;
-			std::array<bool, 3>                down{}, raised{}, snapped{}, known{};   // (known: its spot set - snapped: settled on walkable ground)
-			std::array<RE::NiPoint3, 3>        at{};
-			std::array<float, 3>               retry{}, pulse{}, ang{}, open{};   // (open: seconds since its guard fell - 30 and he rises again)
-			std::array<int, 3>                 hits{};                            // (Dec 3: three blows to shatter it, a crack each)
-			std::array<float, 3>               cool{};                            // (between blows, and between the rebuffs while guarded)
-			std::array<bool, 3>                swung{};                           // (a blow counts once: the attack begun, not held)
-		} g_seals;
-		RE::NiPoint3 g_priestAt{};           // where the last seal broke: the Dragon Priest steps out there
+		// (Noah, Dec 16: a failed trial - "Retry right away") its progress lost and the altar's light out for 30 s, then the trial goes on
+		// the same night; the seconds left per city
+		std::array<float, 32> g_retry{};
+		bool Dark(int a_town) { return a_town >= 0 && a_town < 32 && g_retry[a_town] > 0.0f; }
+		RE::NiPoint3 g_priestAt{};           // where the Dragon Priest steps out (a little out from the altar, after the fourth trial)
 		bool         g_priestCall = false;
-		// The Stone's Whisper: the place, snapped to the navmesh once
-		int          g_whisperTown = -1;
-		RE::NiPoint3 g_whisperAt{};
-		bool         g_whisperSnapped = false;
-		float        g_whisperSay = 0;       // the riddle said again while you stand at the altar at night
-		float        g_wispT = 0;            // (Lay the Restless to Rest: the rising sound, not more than one at a time)
 		RE::ObjectRefHandle g_probe;
 
 		void Gone(RE::ObjectRefHandle& h)
@@ -212,18 +224,8 @@ namespace coa
 			}
 			h = {};
 		}
-		void ClearSeals()
-		{
-			for (auto& h : g_seals.stone) Gun::RemoveModel(h);
-			for (auto& h : g_seals.runes) Gone(h);
-			g_seals = {};
-		}
-
-		void ClearRun()
-		{
-			ClearSeals();
-			g_whisperTown = -1, g_whisperSay = 0, g_whisperSnapped = false;
-		}
+		void ClearTrialRun();   // (CurseTrials.inl: the trial under way's pieces taken away)
+		void ClearRun() { ClearTrialRun(); }
 
 		// The city the player is in: its own location (streets and interiors), or within reach of its station.
 		int ComputeZone(RE::PlayerCharacter* a_player)
@@ -360,17 +362,25 @@ namespace coa
 			return -1;
 		}
 
-		// what each trial asks tonight, in a line (the altar's menu and the trial's HUD line)
-		std::string Ask(int a_trial, int a_town = -1)
+		// what each trial asks tonight, in a line (the altar's menu and the trial's HUD line) - by its kind
+		std::string Ask(int a_kind, int a_town = -1)
 		{
-			const int n = N(a_trial);
-			switch (a_trial) {
-			case gen::kTrial_restless: return fmt::format("Slay {} of the risen in the altar's light", n);
-			case gen::kTrial_whisper:
-				if (a_town >= 0 && a_town < static_cast<int>(gen::kCurseCities.size())) return fmt::format("Carved on the altar: {} - find it, then slay {} there", gen::kCurseCities[a_town].riddle, n);   // (Noah, Nov 27: Felldir's voice is off until an altar is freed - his pick, "Runes on the altar": the riddle is carved in the stone, never spoken)
-				return fmt::format("Find the place the altar's runes name, then slay {} of the risen there", n);
-			case gen::kTrial_echo: return fmt::format("At midnight, touch the six stones in the order they sing ({} notes)", n);
-			case gen::kTrial_seals: return "Kill the three guards and break their seals - the last calls the Dragon Priest";
+			(void)a_town;
+			if (a_kind < 0 || a_kind >= kKinds) return {};
+			const int n = N(a_kind), sec = Secs(a_kind);
+			switch (a_kind) {
+			case gen::kTrial_hold: return fmt::format("Slay {} of the risen inside the ring of runes round the altar", n);
+			case gen::kTrial_rot: return fmt::format("Destroy the {} rot-seals spreading the dead through the city", n);
+			case gen::kTrial_defend: return fmt::format("Keep the dead off the altar for {} s - if it breaks, the trial fails", sec);
+			case gen::kTrial_stones: return fmt::format("Stand at each of the three runestones for {} s while the dead come", sec);
+			case gen::kTrial_totems: return fmt::format("Find and strike the {} dragon-skull totems hidden on roofs and walls", n);
+			case gen::kTrial_bloodmoon: return fmt::format("Survive the Blood Moon for {} s - more dead, faster, and no wound heals on its own", sec);
+			case gen::kTrial_ravens: return fmt::format("Shoot down the {} spirit ravens circling the city", n);
+			case gen::kTrial_wraiths: return fmt::format("Slay {} wraiths - nothing hurts them outside the altar's light", n);
+			case gen::kTrial_marked: return fmt::format("Kill the Marked One before it escapes the city ({} s)", sec);
+			case gen::kTrial_challenge: return fmt::format("Slay {} of the risen by the rule the altar sets - break it and the count starts over", n);
+			case gen::kTrial_carry: return fmt::format("Carry {} souls of the slain to the altar - a wound drops the souls you carry", n);
+			case gen::kTrial_shards: return fmt::format("Grab {} Echo Shards the dead drop before they fade", n);
 			default: return {};
 			}
 		}
@@ -423,16 +433,7 @@ namespace coa
 			}
 		}
 
-		// a riddle from the altar: its voice, subtitled (the trial's line under the compass keeps it at night, the journal always)
-		void SayRiddle(int a_town)
-		{
-			if (a_town < 0 || a_town >= static_cast<int>(gen::kCurseCities.size())) return;
-			// (Noah, 2026-11-26: "I saw the subtitles for the echo alter's voice but didn't hear it" - the altar only speaks once it is
-			// freed) the riddle is the trial's own words, in the quest line and the journal - never the altar's voice's subtitle
-			logger::info("curse: {} - the whisper's riddle: \"{}\"", gen::kTowns[a_town], gen::kCurseCities[a_town].riddle);
-			g_whisperSay = 120.0f;
-		}
-		// a trial done: the next one begins at once (in order); the last, the seals, calls the Dragon Priest out
+		// a trial done: the next one begins at once (in order); after the fourth, the Dragon Priest comes
 		void CompleteTrial(int a_town)
 		{
 			St s = Get(a_town);
@@ -440,6 +441,7 @@ namespace coa
 			if (tr < 0) {
 				return;
 			}
+			const int kind = KindOf(a_town, tr);
 			s.done |= 1 << tr;
 			s.prog = 0;
 			if (a_town >= 0 && a_town < 16) g_mine[a_town] |= static_cast<std::uint8_t>(1 << tr);
@@ -451,18 +453,24 @@ namespace coa
 			Points::Add(1000);   // (Noah, Dec 3: "make the echo alter trials give 1k cursed essence when completed")
 			GiveLevelShare("a trial");
 			if (next < kTrialCount) {
-				Hud::QuestBanner(Upper(std::string(Title(tr))) + " - COMPLETE   next: " + Upper(std::string(Title(next))), 6.0f);
-				if (next == gen::kTrial_whisper && Get(a_town).Trial() == gen::kTrial_whisper) SayRiddle(a_town);
+				Hud::QuestBanner(Upper(std::string(KTitle(kind))) + " - COMPLETE   next: " + Upper(std::string(Title(a_town, next))), 6.0f);
 			} else {
-				Hud::QuestBanner(Upper(std::string(Title(tr))) + " - COMPLETE   " + std::string(BossName(a_town)) + " comes", 6.0f);
+				// (Noah, Dec 16: "Priest comes after") the fourth won: the Dragon Priest steps out a little way from the altar
+				RE::NiPoint3 c{};
+				float yaw = 0;
+				RE::TESWorldSpace* ws = nullptr;
+				if (Shops::StandFrame(a_town, c, yaw, ws)) {
+					const float a = Rand01() * 6.2832f;
+					g_priestAt = c + RE::NiPoint3{ std::cos(a) * 1100.0f, std::sin(a) * 1100.0f, 0 }, g_priestCall = true;
+				}
+				Tasks::Later(1.5f, [] { Forms::Play(gen::Sound::sx_priest_called); });
+				Hud::QuestBanner(Upper(std::string(KTitle(kind))) + " - COMPLETE   " + std::string(BossName(a_town)) + " comes", 6.0f);
 			}
 			Stats::Note(Stats::kTrial);   // (the party page: trials completed, tonight and for good)
-			logger::info("curse: {} trial {} done ({} of {}), next {}", gen::kTowns[a_town], gen::kTrials[tr].id, s.Count(), kNeeded, next < kTrialCount ? gen::kTrials[next].id : std::string_view("the Dragon Priest"));
+			logger::info("curse: {} trial {} ({}) done ({} of {}), next {}", gen::kTowns[a_town], tr + 1, kind >= 0 ? gen::kTrials[kind].id : std::string_view("?"), s.Count(), kNeeded, next < kTrialCount ? std::string(Title(a_town, next)) : std::string("the Dragon Priest"));
 		}
-		// the city's places (the sheet's spot, or where it was snapped to the navmesh once the trial was near)
 		RE::NiPoint3 PlaceAt(const gen::CursePlace& a_p) { return { a_p.x, a_p.y, a_p.z }; }
-		RE::NiPoint3 SealAt(int a_town, int i) { return g_seals.town == a_town && g_seals.snapped[i] ? g_seals.at[i] : PlaceAt(gen::kCurseCities[a_town].seals[i]); }
-		RE::NiPoint3 WhisperAt(int a_town) { return g_whisperTown == a_town ? g_whisperAt : PlaceAt(gen::kCurseCities[a_town].whisper); }
+		RE::NiPoint3 TrialTargetAt(int a_town, int a_kind, RE::PlayerCharacter* a_p, std::string& a_label, bool& a_has);   // (CurseTrials.inl)
 
 		// Where the quest wants you now (in your current world): the altar to choose a trial or hold its circle, the
 		// nearest of the dead to kill, the Dragon Priest, a freed city's waiting shout, or from the wilds the nearest held city.
@@ -505,26 +513,13 @@ namespace coa
 					return Echo::Target(a_player, a_at, a_label);  // its Echo Stone, then the hunt
 				}
 				const int tr = s.Trial();  // (Noah: the ping stays over the altar - it doesn't chase the dead - save for the places a trial sends you)
-				if (tr == gen::kTrial_whisper) {
-					if (s.prog == 0) return false;  // (a riddle: no marker until you find it)
-					a_at = WhisperAt(z) + RE::NiPoint3{ 0, 0, 120.0f };
-					a_label = "Hold this place";
-					return true;
-				}
-				if (tr == gen::kTrial_seals) {  // the nearest seal still whole
-					float best = FLT_MAX;
-					for (int i = 0; i < 3; ++i) {
-						if ((s.prog >> i) & 1) continue;
-						const auto at = SealAt(z, i);
-						if (const float d = at.GetDistance(a_player->GetPosition()); d < best) {
-							best = d, a_at = at + RE::NiPoint3{ 0, 0, 200.0f };
-							a_label = "Break the seal - " + std::string(gen::kCurseCities[z].seals[i].place);
-						}
-					}
-					if (best < FLT_MAX) return true;
+				if (tr >= 0 && !Dark(z)) {
+					bool has = false;
+					const auto at = TrialTargetAt(z, KindOf(z, tr), a_player, a_label, has);
+					if (has) { a_at = at; return true; }
 				}
 				if (Shops::StationTarget(z, a_at)) {
-					a_label = s.Boss() ? std::string(BossName(z)) : tr >= 0 ? std::string(Title(tr)) : "Take up the trials";
+					a_label = s.Boss() ? std::string(BossName(z)) : tr >= 0 ? std::string(Title(z, tr)) : "Take up the trials";
 					return true;
 				}
 				return false;
@@ -541,7 +536,7 @@ namespace coa
 				}
 				if (const float d = at.GetDistance(a_player->GetPosition()); d < best) {
 					best = d, a_at = at;
-					a_label = std::string(gen::kTowns[t]) + ": " + (s.freed ? std::string("its shout waits") : s.Boss() ? std::string(BossName(t)) : s.Trial() >= 0 ? std::string(Title(s.Trial())) : std::string("take up the trials"));
+					a_label = std::string(gen::kTowns[t]) + ": " + (s.freed ? std::string("its shout waits") : s.Boss() ? std::string(BossName(t)) : s.Trial() >= 0 ? std::string(Title(t, s.Trial())) : std::string("take up the trials"));
 				}
 			}
 			// stage 2: a wonder's part, the Reliquary - whichever is nearer
@@ -577,12 +572,14 @@ namespace coa
 			St s = Get(a_town);
 			const int tr = s.freed ? -1 : s.Trial();
 			if (tr < 0 || Dark(a_town)) return;
-			s.prog = tr == gen::kTrial_whisper && s.prog >= 1 ? 1 : 0;
+			const int kind = KindOf(a_town, tr);
+			// (Noah, Dec 16: "Retry right away") its progress lost - a hunt keeps what it found (the rot-seals broken, the totems struck,
+			// the stones woken, the ravens and wraiths down): only what this run was holding starts over - and the light out for 30 s
+			const bool keeps = kind == gen::kTrial_rot || kind == gen::kTrial_totems || kind == gen::kTrial_stones || kind == gen::kTrial_ravens || kind == gen::kTrial_wraiths;
+			if (!keeps) s.prog = 0;
 			Put(a_town, s);
-			if (a_town < 32) g_dark |= 1u << a_town;
+			if (a_town < 32) g_retry[a_town] = 30.0f;
 			ClearRun();
-			g_hold = {}, g_hold.town = a_town;
-			g_whisperOut = 0;
 			g_ring.on = false;
 			Audio::LoopStop(Audio::kLoopRite, 400);
 			Forms::Play(gen::Sound::rite_fail);
@@ -591,8 +588,8 @@ namespace coa
 			RE::TESWorldSpace* ws = nullptr;
 			if (auto* alt = Shops::Placed(a_town, 0)) Gun::FxBlastSized("dark", alt->GetPosition() + RE::NiPoint3{ 0, 0, 170.0f }, 1.2f);
 			else if (Shops::StandFrame(a_town, c, yaw, ws)) Gun::FxBlastSized("dark", c + RE::NiPoint3{ 0, 0, 170.0f }, 1.2f);
-			Hud::QuestBanner(Upper(std::string(Title(tr))) + " - FAILED   " + std::string(a_why) + " - the altar's light is out until the next night", 6.0f);
-			logger::info("curse: {} trial {} failed ({})", gen::kTowns[a_town], gen::kTrials[tr].id, a_why);
+			Hud::QuestBanner(Upper(std::string(KTitle(kind))) + " - FAILED   " + std::string(a_why) + " - it begins again in 30 s", 6.0f);
+			logger::info("curse: {} trial {} ({}) failed ({})", gen::kTowns[a_town], tr + 1, kind >= 0 ? gen::kTrials[kind].id : std::string_view("?"), a_why);
 		}
 		// (Noah, 2026-11-24: "make sure the ring for the first quest around the altar is hyper realistic ... anything that is supposed
 		// to be glowing or illuminated should look like real light, not a circle in a color") the ring is light lying in the world now,
@@ -635,14 +632,85 @@ namespace coa
 			g_souls.push_back(so);
 		}
 		int RingModelFor(float a_r) { return a_r > 1000.0f ? 1400 : a_r > 700.0f ? 750 : 650; }
+		// a node's light scaled (each effect shader's own strength under it, kept the first time it is touched)
+		void ScaleLight(RE::NiAVObject* a_node, float a_k, std::unordered_map<RE::BSEffectShaderProperty*, float>& a_base)
+		{
+			if (!a_node) return;
+			RE::BSVisit::TraverseScenegraphGeometries(a_node, [&](RE::BSGeometry* g) {
+				auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+				if (auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr) {
+					auto it = a_base.find(ep);
+					if (it == a_base.end()) it = a_base.emplace(ep, m->baseColorScale).first;
+					m->baseColorScale = it->second * a_k;
+				}
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
+		// (Noah, Dec 16: Hold the Light - "a 3D 4k floating circle of runic symbols attached to a spectral band that fills up smooth the
+		// closer the trial is to being completed") tools/runering.py's ring, floating round the altar and turning slowly; its 96 steps lit
+		// round as the trial fills, the one it is passing through faded in by how far into it the trial is; a step where something stands
+		// taller than the band (a wall, a house) is hidden rather than cut through it
+		void RuneRing(float a_delta)
+		{
+			auto& W = g_wring;
+			constexpr float kBuilt = 700.0f;
+			constexpr int kSegs = 96;
+			const float sc = std::max(0.05f, g_ring.radius / kBuilt);
+			if (!W.ref.get() || W.R != -1 || W.c.GetDistance(g_ring.center) > 40.0f) {
+				if (W.ref) Gun::RemoveModel(W.ref);
+				W = {};
+				W.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\runering.nif", g_ring.center);
+				W.R = -1, W.c = g_ring.center;
+				logger::info("curse: the ring of runes raised ({:.0f} out)", g_ring.radius);
+			}
+			auto r = W.ref.get();
+			auto* o = r ? r->Get3D() : nullptr;
+			if (!o) return;
+			W.spin += a_delta * (0.05f + 0.1f * W.shown);   // (faster as it fills)
+			Gun::PoseModel(W.ref, W.c, RE::NiPoint3{ std::cos(W.spin), std::sin(W.spin), 0.0f }, sc);
+			if ((W.groundT -= a_delta) <= 0) {
+				W.groundT = 0.5f;
+				for (int i = 0; i < kSegs; ++i) {
+					auto* n = o->GetObjectByName(fmt::format("S{:02d}", i));
+					if (!n) continue;
+					const float a = (i + 0.5f) * 6.2832f / kSegs + W.spin - 1.5708f;   // (the model's +Y faces along the pose's direction)
+					const RE::NiPoint3 on = W.c + RE::NiPoint3{ std::cos(a) * g_ring.radius, std::sin(a) * g_ring.radius, 0.0f };
+					const auto top = Director::GroundAt({ on.x, on.y, W.c.z + 260.0f * sc }, 400.0f);
+					W.blocked[i] = top && *top > W.c.z + 40.0f * sc;
+					n->SetAppCulled(W.blocked[i]);
+				}
+			}
+			const float want = std::clamp(g_ring.frac, 0.0f, 1.0f);
+			W.shown += (want - W.shown) * std::min(1.0f, a_delta * 2.2f);
+			if (std::abs(want - W.shown) < 0.0005f) W.shown = want;
+			const float f = W.shown * static_cast<float>(kSegs);
+			const int lit = std::clamp(static_cast<int>(f), 0, kSegs);
+			const float k = f - static_cast<float>(lit);
+			if (lit != W.lit) {
+				if (W.lit >= 0 && W.lit < kSegs) ScaleLight(o->GetObjectByName(fmt::format("S{:02d}L", W.lit)), 1.0f, W.base);
+				W.lit = lit;
+				for (int i = 0; i < kSegs; ++i) {
+					if (auto* L = o->GetObjectByName(fmt::format("S{:02d}L", i))) L->SetAppCulled(i > lit || (i == lit && lit >= kSegs));
+					if (auto* D = o->GetObjectByName(fmt::format("S{:02d}D", i))) D->SetAppCulled(i < lit);
+				}
+			}
+			if (lit < kSegs) ScaleLight(o->GetObjectByName(fmt::format("S{:02d}L", lit)), std::max(0.02f, k), W.base);
+			RE::NiUpdateData ud;
+			o->Update(ud);
+		}
 		void RingWorld(float a_delta)
 		{
 			auto& W = g_wring;
+			if (g_ring.on && g_ring.model == -1) {
+				RuneRing(a_delta);
+				return;
+			}
 			if (!g_ring.on || !g_ring.runes) {
 				if (W.ref) Gun::RemoveModel(W.ref);
 				W = {};
 				return;
 			}
+			if (W.R == -1 && W.ref) Gun::RemoveModel(W.ref), W = {};
 			const int R = g_ring.model ? g_ring.model : RingModelFor(g_ring.radius);
 			const float sc = std::max(0.05f, g_ring.radius / static_cast<float>(R));
 			if (!W.ref.get() || R != W.R || W.c.GetDistance(g_ring.center) > 40.0f) {
@@ -813,6 +881,8 @@ namespace coa
 			h.objWorldOn = on, h.objWorld = { at.x, at.y, at.z };
 		}
 
+		void PublishTrial(Hud::State& h, int a_zone, const St& s, int a_kind, bool a_here, const RE::NiPoint3& a_c, RE::PlayerCharacter* a_p);   // (CurseTrials.inl)
+		bool TrialOwns(RE::TESObjectREFR* a_r);   // (CurseTrials.inl: a piece of the trial under way)
 		// The trial under way, as a slim line under the compass at night (its count and its clock)
 		void Publish(int a_zone, bool a_night)
 		{
@@ -846,10 +916,10 @@ namespace coa
 				h.questWarn = false;
 				return;
 			}
-			const int tr = s.Trial(), n = N(tr);
-			h.questTitle = Upper(std::string(Title(tr)));
-			if (Dark(a_zone)) {   // (Noah, Dec 2: a failed trial)
-				h.questGoal = "Failed - the altar's light returns with the next night";
+			const int tr = s.Trial(), kind = KindOf(a_zone, tr);
+			h.questTitle = Upper(std::string(KTitle(kind)));
+			if (Dark(a_zone)) {   // (Noah, Dec 16: a failed trial - "Retry right away")
+				h.questGoal = fmt::format("Failed - it begins again in {} s", static_cast<int>(std::ceil(g_retry[a_zone])));
 				h.questWarn = true;
 				return;
 			}
@@ -857,47 +927,7 @@ namespace coa
 			float yaw = 0;
 			RE::TESWorldSpace* ws = nullptr;
 			const bool here = player && Shops::StandFrame(a_zone, c, yaw, ws) && ws == player->GetWorldspace();
-			switch (tr) {
-			case gen::kTrial_restless:
-				{
-					const bool in = here && std::hypot(player->GetPosition().x - c.x, player->GetPosition().y - c.y) < gen::kCurseLight;
-					h.questGoal = fmt::format("{}  {} / {}", in ? "Slay the risen in the altar's light" : "Go back to the altar's light", s.prog, n);
-					h.questFrac = static_cast<float>(s.prog) / std::max(1, n);
-					h.questWarn = !in;
-				}
-				break;
-			case gen::kTrial_whisper:
-				if (s.prog == 0) {
-					h.questGoal = "Find the place the altar's runes name";
-					h.questSub = "Carved on the altar: " + std::string(gen::kCurseCities[a_zone].riddle);   // (Noah, Nov 27: Felldir's voice is off until an altar is freed - his pick, "Runes on the altar": the riddle is carved in the stone, never spoken)
-				} else {
-					const auto at = WhisperAt(a_zone);
-					const bool in = player && std::hypot(player->GetPosition().x - at.x, player->GetPosition().y - at.y) < gen::kCurseWhisperRadius + 300.0f;
-					h.questGoal = fmt::format("{} - {}  {} / {}", gen::kCurseCities[a_zone].whisper.place, in ? "slay the risen here" : "go back to it", s.prog - 1, n);
-					h.questFrac = static_cast<float>(s.prog - 1) / std::max(1, n);
-					h.questWarn = !in;
-				}
-				break;
-			case gen::kTrial_echo:
-				{
-					const float T = static_cast<float>(std::max(10, Secs(gen::kTrial_echo)));
-					const bool  in = here && std::hypot(player->GetPosition().x - c.x, player->GetPosition().y - c.y) < kHoldFrom + (kHoldTo - kHoldFrom) * std::clamp(g_hold.held / T, 0.0f, 1.0f);
-					h.questGoal = !g_hold.on ? "Step into the altar's light" : in ? fmt::format("Hold the light  {}s", static_cast<int>(std::ceil(T - g_hold.held))) : "Back into the altar's light";
-					h.questFrac = std::clamp(g_hold.held / T, 0.0f, 1.0f);
-					h.questWarn = g_hold.on && !in;
-				}
-				break;
-			case gen::kTrial_seals:
-				h.questGoal = fmt::format("Kill each seal's guard, then strike the seal  {} / 3", std::popcount(static_cast<unsigned>(s.prog & 7)));
-				if (g_seals.town == a_zone) {
-					float left = 99;
-					for (int i = 0; i < 3; ++i) if (g_seals.down[i] && !((s.prog >> i) & 1)) left = std::min(left, 30.0f - g_seals.open[i]);
-					if (left < 99) h.questGoal += fmt::format("  - strike the open seal: {}s", static_cast<int>(std::ceil(std::max(0.0f, left)))), h.questWarn = left < 10;
-				}
-				h.questFrac = std::popcount(static_cast<unsigned>(s.prog & 7)) / 3.0f;
-				break;
-			default: break;
-			}
+			PublishTrial(h, a_zone, s, kind, here, c, player);
 		}
 
 		// ---- (Noah, 2026-11-23) the four trials, run each frame in the city whose trial is under way
@@ -932,11 +962,7 @@ namespace coa
 			for (auto id : gen::kPillarRock) bases.push_back(Forms::Ours(id));
 			bases.push_back(Forms::Ours(gen::kFreedRunes));
 			bases.push_back(Forms::Ours(gen::kHeartStone));
-			auto mine = [&](RE::TESObjectREFR* r) {
-					for (auto& h : g_seals.stone) if (h.get().get() == r) return true;
-				for (auto& h : g_seals.runes) if (h.get().get() == r) return true;
-				return false;
-			};
+			auto mine = [&](RE::TESObjectREFR* r) { return TrialOwns(r); };
 			std::vector<RE::TESObjectREFR*> stray;
 			RE::TES::GetSingleton()->ForEachReferenceInRange(a_p, 12000.0f, [&](RE::TESObjectREFR* r) {
 				if (r && !r->IsDisabled() && (r->GetFormID() >> 24) == 0xFF && std::find(bases.begin(), bases.end(), r->GetBaseObject()) != bases.end() &&
@@ -949,255 +975,7 @@ namespace coa
 			if (!stray.empty()) logger::info("curse: {} stray trial stones cleared", stray.size());
 		}
 
-		// Lay the Restless to Rest: the altar's light, a ring round it (the deaths are counted in OnUndeadDeath)
-		void TickRestless(RE::PlayerCharacter* a_p, int a_z, const St& a_s, const RE::NiPoint3& a_c)
-		{
-			const int   n = N(gen::kTrial_restless);
-			const float d = std::hypot(a_p->GetPosition().x - a_c.x, a_p->GetPosition().y - a_c.y);
-			g_ring = { true, a_c, gen::kCurseLight, static_cast<float>(a_s.prog) / std::max(1, n), g_ring.flash, 0, 1, false,
-				d < gen::kCurseLight ? "LAY THE RESTLESS TO REST" : "BACK INTO THE ALTAR'S LIGHT", fmt::format("{} / {}", a_s.prog, n) };
-			// (Noah, 2026-11-24) its ring is the altar's own light lying on the ground (RingWorld), filling round as the souls come in
-			(void)a_z;
-		}
-
-		// The Stone's Whisper: the riddle (again, while you stand at the altar at night), the place found, then held
-		void TickWhisper(RE::PlayerCharacter* a_p, int a_z, St a_s, const RE::NiPoint3& a_c, bool a_fighting, float a_dt)
-		{
-			const auto& w = gen::kCurseCities[a_z].whisper;
-			if (g_whisperTown != a_z) g_whisperTown = a_z, g_whisperAt = { w.x, w.y, w.z }, g_whisperSnapped = false;
-			const auto pp = a_p->GetPosition();
-			if (!g_whisperSnapped && pp.GetDistance(g_whisperAt) < 2500.0f) {   // (Dec 4: settled once its ground is loaded round it, as the seals)
-				if (auto at = Walkable(a_p, g_whisperAt, 350.0f)) g_whisperAt = *at;
-				g_whisperSnapped = true;
-			}
-			const float d = std::hypot(pp.x - g_whisperAt.x, pp.y - g_whisperAt.y);
-			if (a_s.prog == 0) {
-				if (a_fighting && std::hypot(pp.x - a_c.x, pp.y - a_c.y) < 900.0f && (g_whisperSay -= a_dt) <= 0) SayRiddle(a_z);
-				if (a_fighting && d < 500.0f && std::abs(pp.z - g_whisperAt.z) < 500.0f) {
-					a_s.prog = 1;
-					Put(a_z, a_s);
-					if (!Picks::Trial("found")) Forms::Play(gen::Sound::quest_step);
-					Gun::FxBlastSized("light", g_whisperAt + RE::NiPoint3{ 0, 0, 100.0f }, 1.2f);
-					logger::info("curse: {} - the whisper's place found ({})", gen::kTowns[a_z], w.place);
-				}
-				return;
-			}
-			const int n = N(gen::kTrial_whisper);
-			// (Noah, Dec 2) the place held: out of it for 10 s while the night is fought fails it
-			const bool inPlace = d < gen::kCurseWhisperRadius + 300.0f;
-			if (a_fighting && !inPlace) g_whisperOut += a_dt;
-			else g_whisperOut = 0;
-			if (g_whisperOut > 10.0f) {
-				FailTrial(a_z, "the place was left");
-				return;
-			}
-			if (g_whisperOut > 0) {
-				g_ring = { true, g_whisperAt, gen::kCurseWhisperRadius, static_cast<float>(a_s.prog - 1) / std::max(1, n), g_ring.flash, static_cast<int>(std::ceil(10.0f - g_whisperOut)), 0, true,
-					"GO BACK TO IT", fmt::format("{}s", static_cast<int>(std::ceil(10.0f - g_whisperOut))) };
-				return;
-			}
-			g_ring = { true, g_whisperAt, gen::kCurseWhisperRadius, static_cast<float>(a_s.prog - 1) / std::max(1, n), g_ring.flash, 0, 1, false,
-				d < gen::kCurseWhisperRadius + 300.0f ? "HOLD THIS PLACE" : "GO BACK TO IT", fmt::format("{} / {}", a_s.prog - 1, n) };
-		}
-
-		// (Noah, 2026-11-24: "I want to change the trial where the stones sing to something else that fits better and is also fun" -
-		// "Hold the Light") Hold the Light: at night, step into the altar's light and it begins to close in on the stone - over the
-		// trial's seconds, from 1100 out down to 240 - while the night's dead come for you. Stand inside the ring until it closes; step
-		// out and it falters and slips back (the time held runs back, more slowly). Out for 12 s with nothing left held, it goes
-		// dark and waits for you to step in again.
-		void TickHold(RE::PlayerCharacter* a_p, int a_z, const RE::NiPoint3& a_c, bool a_fighting, float a_dt)
-		{
-			auto& H = g_hold;
-			if (H.town != a_z) H = {}, H.town = a_z;
-			const float T = static_cast<float>(std::max(10, Secs(gen::kTrial_echo)));
-			const auto  pp = a_p->GetPosition();
-			const float d = std::hypot(pp.x - a_c.x, pp.y - a_c.y);
-			const float k = std::clamp(H.held / T, 0.0f, 1.0f);
-			const float radius = kHoldFrom + (kHoldTo - kHoldFrom) * k;
-			if (!H.on) {
-				if (a_fighting && d < kHoldFrom) {
-					H.on = true, H.out = 0, H.call = 0;
-					Forms::Play(gen::Sound::echo_sing);
-					Gun::FxBlastSized("light", a_c + RE::NiPoint3{ 0, 0, 300.0f }, 1.2f);
-					logger::info("curse: Hold the Light - begun ({:.0f} s to hold, {:.0f} held)", T, H.held);
-				}
-				if (d < 4000.0f) {
-					g_ring = { true, a_c, radius, k, g_ring.flash, 0, 0, false, a_fighting ? "STEP INTO THE ALTAR'S LIGHT" : "THE LIGHT WAKES AT NIGHT", "" };
-					g_ring.model = 1400;
-				}
-				return;
-			}
-			if (!a_fighting) {   // (the night's lull or its end: what was held stays, the light waits)
-				H.on = false;
-				return;
-			}
-			const bool in = d < radius;
-			if (!in && H.wasIn) Picks::Trial("slip");   // (his pick: stepped out, it slips back)
-			H.wasIn = in;
-			if (in) H.held += a_dt, H.out = 0.0f;
-			else H.held = std::max(0.0f, H.held - 0.6f * a_dt), H.out += a_dt;
-			if (H.held >= 1.0f) H.begun = true;
-			if (H.begun && H.held <= 0.0f) {   // (Noah, Dec 2: once begun, the held time drained back to nothing fails it)
-				FailTrial(a_z, "the light slipped away");
-				return;
-			}
-			// every one of the dead in the city hears it
-			if ((H.call -= a_dt) <= 0.0f) H.call = 3.0f, Director::Noise(6.0f);
-			if (H.held >= T) {
-				Forms::Play(gen::Sound::echo_sing);
-				Gun::FxBlastSized("lightmassive", a_c + RE::NiPoint3{ 0, 0, 200.0f }, 1.2f);
-				logger::info("curse: Hold the Light - held to the stone");
-				H = {}, H.town = a_z;
-				g_ring.on = false;
-				CompleteTrial(a_z);
-				return;
-			}
-			if (H.out > 12.0f && H.held <= 0.0f) {
-				Forms::Play(gen::Sound::echo_wrong);
-				g_ring.flash = 1.0f;
-				H.on = false, H.out = 0;
-				logger::info("curse: Hold the Light - the light went dark (left too long)");
-				return;
-			}
-			const int left = static_cast<int>(std::ceil(T - H.held));
-			g_ring = { true, a_c, radius, k, g_ring.flash, left, in ? 1 : 0, true, in ? "HOLD THE LIGHT" : "BACK INTO THE LIGHT", fmt::format("{}s", left) };
-			g_ring.model = 1400;
-		}
-
-		// Break the Priest's Seals: each seal shielded while its guard lives; strike it once he falls. The last calls the priest out.
-		void TickSeals(RE::PlayerCharacter* a_p, int a_z, St a_s, bool a_fighting, float a_dt)
-		{
-			auto& g = g_seals;
-			if (g.town != a_z) {
-				ClearSeals();
-				g.town = a_z;
-			}
-			if (!a_fighting) {  // (by day the seals are hidden; their guards rise again the next night)
-				for (int i = 0; i < 3; ++i) Gun::RemoveModel(g.stone[i]), Gone(g.runes[i]), g.guard[i] = {}, g.down[i] = false, g.raised[i] = false, g.hits[i] = 0;
-				return;
-			}
-			const auto pp = a_p->GetPosition();
-			for (int i = 0; i < 3; ++i) {
-				if ((a_s.prog >> i) & 1) {
-					Gun::RemoveModel(g.stone[i]), Gone(g.runes[i]);
-					continue;
-				}
-				const auto& pl = gen::kCurseCities[a_z].seals[i];
-				if (!g.snapped[i]) {
-					// (Dec 4, the city tests: a seal far across the city was settled from the altar, its ground not yet loaded - the
-					// walkable search found nothing and it kept the sheet's height) the sheet's spot until you come within 25 m or so,
-					// then settled on the walkable ground there, its ground loaded round it
-					const RE::NiPoint3 raw{ pl.x, pl.y, pl.z };
-					if (pp.GetDistance(raw) > 9000.0f) continue;
-					if (!g.known[i]) g.at[i] = raw, g.known[i] = true;
-					if (pp.GetDistance(raw) < 2500.0f) {
-						if (auto w = Walkable(a_p, raw, 350.0f)) g.at[i] = *w;
-						if (const auto open = OpenGroundNear(a_p->GetParentCell(), g.at[i])) {
-							logger::info("curse: {} - the seal at {} had no room (a roof or walls round it): set {:.0f} away on open ground", gen::kTowns[a_z], pl.place, open->GetDistance(g.at[i]));
-							g.at[i] = *open;
-						}
-						g.snapped[i] = true;
-					}
-				}
-				const auto  at = g.at[i];
-				const float d = std::hypot(pp.x - at.x, pp.y - at.y);
-				if (!g.stone[i].get() && d < 9000.0f) g.stone[i] = Gun::PlaceModel("CurseOfAlduin\\trial\\seal.nif", at), g.hits[i] = 0;
-				// the disc turns slowly while its guard lives, faster once it is open; its cracks show the blows it has taken
-				g.ang[i] += (g.down[i] ? 40.0f : 14.0f) * RE::NI_PI / 180.0f * a_dt;
-				Gun::PoseModel(g.stone[i], at, {}, 1.0f);
-				if (auto sr = g.stone[i].get(); sr && sr->Get3D()) {
-					auto* o = sr->Get3D();
-					if (auto* disc = o->GetObjectByName("SEAL")) {
-						disc->local.rotate.SetEulerAnglesXYZ(0.0f, 0.0f, g.ang[i]);
-						disc->local.translate.z = 140.0f + std::sin(g.ang[i] * 1.7f) * 6.0f;
-					}
-					for (int k = 1; k <= 2; ++k) if (auto* c = o->GetObjectByName(k == 1 ? "K1" : "K2")) c->SetAppCulled(g.hits[i] < k);
-					RE::NiUpdateData ud;
-					o->Update(ud);
-				}
-				g.cool[i] = std::max(0.0f, g.cool[i] - a_dt);
-				// its guard: one of the dead's elites, raised at the seal when you come near; the seal opens when he falls
-				if (!g.down[i]) {
-					auto gd = g.guard[i].get();
-					if (gd && gd->IsDead()) {
-						g.down[i] = true, g.open[i] = 0;
-						Forms::Play(gen::Sound::quest_step);
-						Gun::FxBlast("light", at + RE::NiPoint3{ 0, 0, 170.0f });
-						logger::info("curse: {} - the guard of the seal at {} is down", gen::kTowns[a_z], pl.place);
-					} else if (!gd && d < 6000.0f && (g.retry[i] -= a_dt) <= 0) {
-						g.retry[i] = 3.0f;
-						g.guard[i] = Director::RaiseTrial(at + RE::NiPoint3{ 0, 0, 40.0f }, true);
-						if (g.guard[i].get() && !g.raised[i]) g.raised[i] = true, logger::info("curse: {} - a guard rises at the seal at {}", gen::kTowns[a_z], pl.place);
-					}
-				}
-				// (Noah, Dec 2) a seal left standing 30 s after its guard falls: he rises again
-				if (g.down[i] && (g.open[i] += a_dt) > 30.0f) {
-					g.down[i] = false, g.open[i] = 0, g.guard[i] = {}, g.retry[i] = 0;
-					Audio::Mine(gen::Sound::champ_summon, at, 0.9f);
-					Gun::FxBlast("dark", at + RE::NiPoint3{ 0, 0, 170.0f });
-					Hud::Banner("The seal stood too long - its guard rises again", 3.0f);
-					logger::info("curse: {} - the seal at {} stood 30 s: its guard rises again", gen::kTowns[a_z], pl.place);
-				}
-				if ((g.pulse[i] -= a_dt) <= 0) {  // shielded: dark; open: light, calling to be struck
-					g.pulse[i] = g.down[i] ? 1.6f : 3.0f;
-					if (d < 6000.0f) Gun::FxBlast(g.down[i] ? "light" : "dark", at + RE::NiPoint3{ 0, 0, 170.0f });
-				}
-				// struck: a blow or a cast within reach - each one begun counts once (Dec 3: three to shatter it, a crack at each); while
-				// its guard lives it rings and throws you back a step
-				bool swing = a_p->AsActorState()->GetAttackState() != RE::ATTACK_STATE_ENUM::kNone;
-				for (auto src : { RE::MagicSystem::CastingSource::kLeftHand, RE::MagicSystem::CastingSource::kRightHand }) {
-					if (auto* mc = a_p->GetMagicCaster(src); mc && mc->state.get() == RE::MagicCaster::State::kCasting) swing = true;
-				}
-				if (Gun::Throwing()) swing = true;   // (Noah, Dec 14: "throwing the javelin wouldn't break the seal")
-				const bool blow = swing && !g.swung[i];
-				g.swung[i] = swing;
-				// (Noah, Dec 14, 21:48: "I need all magic and physical weapons including throwables, to be able to break the seal after the
-				// elite has fallen") a blow within reach, or a cast, shot or throw aimed at the seal from up to 30 m
-				bool aimed = false;
-				if (d < 3000.0f) {
-					const float yaw = a_p->data.angle.z, pitch = a_p->data.angle.x;
-					const RE::NiPoint3 look{ std::sin(yaw) * std::cos(pitch), std::cos(yaw) * std::cos(pitch), -std::sin(pitch) };
-					RE::NiPoint3 to = (at + RE::NiPoint3{ 0, 0, 150.0f }) - (pp + RE::NiPoint3{ 0, 0, 120.0f });
-					const float len = to.Length();
-					if (len > 1.0f) {
-						to = to * (1.0f / len);
-						const float lateral = len * std::sqrt(std::max(0.0f, 1.0f - std::pow(look.Dot(to), 2.0f)));
-						aimed = look.Dot(to) > 0.0f && lateral < 160.0f;   // (the aim passing within 1.6 m of the seal)
-					}
-				}
-				const bool close = d < 260.0f && std::abs(pp.z - at.z) < 400.0f, inReach = close || aimed;
-				if (!g.down[i] && close && blow && g.cool[i] <= 0.0f) {
-					g.cool[i] = 1.2f;
-					Audio::Mine(gen::Sound::sx_gravebell_toll, at + RE::NiPoint3{ 0, 0, 140.0f }, 0.6f);
-					Gun::FxBlastSized("dark", at + RE::NiPoint3{ 0, 0, 140.0f }, 0.6f);
-					Gun::Knock(a_p, 0.35f);
-					Hud::Banner("Its guard still lives - the seal will not break", 2.5f);
-				}
-				if (g.down[i] && inReach && blow && g.cool[i] <= 0.0f && ++g.hits[i] < 3) {
-					g.cool[i] = 0.35f;
-					Audio::Mine(gen::Sound::sx_sealbreaker_hit, at + RE::NiPoint3{ 0, 0, 140.0f }, 0.8f);
-					Gun::FxBlastSized("light", at + RE::NiPoint3{ 0, 0, 140.0f }, 0.5f);
-					logger::info("curse: {} - the seal at {} cracks ({} of 3)", gen::kTowns[a_z], pl.place, g.hits[i]);
-				} else if (g.down[i] && g.hits[i] >= 3) {
-					{
-						a_s.prog |= 1 << i;
-						Gun::FxBlastSized("lightmassive", at + RE::NiPoint3{ 0, 0, 150.0f }, 0.8f);
-						if (!Picks::Trial("break", &at)) Forms::Play(gen::Sound::shout_shatter);
-						Gun::RemoveModel(g.stone[i]), Gone(g.runes[i]), g.hits[i] = 0;
-						logger::info("curse: {} - the seal at {} is broken ({} of 3)", gen::kTowns[a_z], pl.place, std::popcount(static_cast<unsigned>(a_s.prog & 7)));
-						if ((a_s.prog & 7) == 7) {
-							g_priestAt = at, g_priestCall = true;  // (Noah: "the last one calls the Dragon Priest out" - at once, here)
-							Tasks::Later(1.5f, [] { Forms::Play(gen::Sound::sx_priest_called); });   // (his Sounds tab, after the seal's break)
-							Put(a_z, a_s);
-							CompleteTrial(a_z);
-							return;
-						}
-						Put(a_z, a_s);
-					}
-				}
-			}
-		}
-
+#include "CurseTrials.inl"
 	}
 
 	namespace Curse
@@ -1210,7 +988,7 @@ namespace coa
 			return sh >= 0 && Get(a_town).freed && !Gun::KnowsShout(sh) ? sh : -1;
 		}
 		bool  SafeHere(RE::PlayerCharacter*) { return g_zone >= 0 && Get(g_zone).freed; }
-		float SpawnBoost() { return 1.0f; }  // (the Ward's swarm went with the old trials)
+		float SpawnBoost() { return TrialSpawnBoost(); }  // (Dec 16: the Blood Moon trial's swarm)
 		int   Steps(int a_town) { return a_town >= 0 && a_town < static_cast<int>(gen::kCurseCities.size()) ? Step(a_town) : 0; }
 
 		void StartTrial(int a_town, int a_trial);
@@ -1220,14 +998,19 @@ namespace coa
 		{
 			const int z = ZoneTown();
 			if (z < 0) { Hud::Banner("Stand in one of the ten cities for its Echo Altar's trials", 3.0f); return; }
-			if (a_trial < 0 || a_trial >= kTrialCount) return;
+			if (a_trial < 0 || a_trial >= kKinds) return;
+			// (Dec 16: the pool) that kind made the city's first trial (swapped with the slot that held it), the rest kept
+			auto d = DrawFor(z);
+			if (const auto it = std::find(d.begin(), d.end(), a_trial); it != d.end()) std::swap(*it, d[0]);
+			else d[0] = a_trial;
+			GlobSet(gen::kCurseDrawGlobals[z], 1 + d[0] + 12 * d[1] + 144 * d[2] + 1728 * d[3]);
 			St s;
-			s.done = (1 << a_trial) - 1, s.active = 0, s.prog = 0;
+			s.done = 0, s.active = 0, s.prog = 0;
 			Put(z, s);
 			ClearRun();
-			g_dark &= ~(1u << z);   // (Dec 4, the city tests: a trial failed earlier this night left the altar dark - the kit's trial never woke)
+			g_retry[z] = 0;   // (Dec 4, the city tests: a trial failed earlier this night left the altar dark - the kit's trial never woke)
 			g_testerForce = true;
-			StartTrial(z, a_trial);
+			StartTrial(z, 0);
 			g_testerForce = false;
 			logger::info("tester: {} - trial {} taken up", gen::kTowns[z], gen::kTrials[a_trial].id);
 		}
@@ -1284,7 +1067,7 @@ namespace coa
 					f.z - a_at.z, up ? fmt::format("something {:.0f} up", *up + 20.0f) : std::string("open sky"), walls, away, moved);
 			};
 			const auto& c = gen::kCurseCities[z];
-			check(fmt::format("whisper '{}'", c.whisper.place), PlaceAt(c.whisper));
+			check(fmt::format("place '{}'", c.whisper.place), PlaceAt(c.whisper));
 			for (int i = 0; i < 3; ++i) check(fmt::format("seal '{}'", c.seals[i].place), PlaceAt(c.seals[i]));
 			RE::NiPoint3 st;
 			float yaw = 0;
@@ -1418,7 +1201,8 @@ namespace coa
 				return;
 			}
 			St s = Get(a_town);
-			const std::string title(Title(a_trial));
+			const int kind = KindOf(a_town, a_trial);
+			const std::string title(KTitle(kind));
 			if (s.freed) {
 				Hud::QuestBanner("The Echo Altar of " + std::string(gen::kTowns[a_town]) + " is awake", 2.5f);
 				return;
@@ -1436,26 +1220,24 @@ namespace coa
 				return;
 			}
 			if (s.Trial() == a_trial && Dark(a_town)) {
-				Hud::QuestBanner(title + " failed tonight - the altar's light returns with the next night", 3.0f);
+				Hud::QuestBanner(title + fmt::format(" failed - it begins again in {} s", static_cast<int>(std::ceil(g_retry[a_town]))), 3.0f);
 				return;
 			}
 			if (s.Trial() == a_trial) {
 				Hud::QuestBanner(title + " is under way", 2.5f);
-				if (a_trial == gen::kTrial_whisper && s.prog == 0) SayRiddle(a_town);  // (the riddle again, for the asking)
 				return;
 			}
 			// (Noah: "fixed order") only the first not yet won can be taken up
 			if (const int next = NextTrial(s); a_trial != next) {
-				Hud::Banner("First: " + std::string(Title(next)), 3.0f);
+				Hud::Banner("First: " + std::string(Title(a_town, next)), 3.0f);
 				return;
 			}
 			s.active = a_trial + 1, s.prog = 0;
 			Put(a_town, s);
 			ClearRun();
 			if (!Picks::Trial("start")) Forms::Play(gen::Sound::quest_start);
-			Hud::QuestBanner(Upper(title) + ": " + Ask(a_trial) + (Director::Fighting() ? "" : " (at night)"), 6.0f);
-			if (a_trial == gen::kTrial_whisper) SayRiddle(a_town);  // (after the riddle's subtitle)
-			logger::info("curse: {} trial {} taken up (difficulty {})", gen::kTowns[a_town], gen::kTrials[a_trial].id, Diff());
+			Hud::QuestBanner(Upper(title) + ": " + Ask(kind) + (Director::Fighting() ? "" : " (at night)"), 6.0f);
+			logger::info("curse: {} trial {} ({}) taken up (difficulty {})", gen::kTowns[a_town], a_trial + 1, kind >= 0 ? gen::kTrials[kind].id : std::string_view("?"), Diff());
 		}
 
 		AltarView Altar(int a_town)
@@ -1468,10 +1250,12 @@ namespace coa
 			v.on = !s.freed;
 			v.done = s.done, v.active = s.active, v.next = NextTrial(s);
 			for (int i = 0; i < kTrialCount; ++i) {
-				v.desc[i] = Ask(i, a_town);
+				const int k = KindOf(a_town, i);
+				v.desc[i] = Ask(k, a_town);
+				v.title[i] = std::string(KTitle(k));
 			}
 			v.boss = std::string(BossName(a_town));
-			v.bossLine = s.Boss() ? std::string(Director::ChampionActive(a_town) ? "Out in the city - slay it to wake the altar" : "Called by the broken seals - it comes for you at night") : fmt::format("Comes when the last seal breaks ({} of {} trials won)", s.Count(), kNeeded);
+			v.bossLine = s.Boss() ? std::string(Director::ChampionActive(a_town) ? "Out in the city - slay it to wake the altar" : "Called by the four trials - it comes for you at night") : fmt::format("Comes when the four trials are won ({} of {})", s.Count(), kNeeded);
 			return v;
 		}
 
@@ -1500,44 +1284,23 @@ namespace coa
 				return;
 			}
 			const int z = g_zone;
-			if (Dark(z)) return;   // (a failed trial: the altar's light is out until the next night)
-			St s = Get(z);
+			if (Dark(z)) return;   // (a failed trial: the altar's light is out for a moment)
+			const St s = Get(z);
 			const int tr = s.freed ? -1 : s.Trial();
-			const auto at = a_actor->GetPosition();
-			if (tr == gen::kTrial_restless) {
-				// (Noah: "kill the risen inside the altar's light so their souls pass to Sovngarde, with wisps rising")
-				RE::NiPoint3 c{};
-				float yaw = 0;
-				RE::TESWorldSpace* ws = nullptr;
-				auto* p = RE::PlayerCharacter::GetSingleton();
-				if (!p || !Shops::StandFrame(z, c, yaw, ws) || ws != p->GetWorldspace() || std::hypot(at.x - c.x, at.y - c.y) > gen::kCurseLight) return;
-				// the soul goes home: a pale blue wisp out of the body and across into the altar's centre stone
-				RE::NiPoint3 stone = c + RE::NiPoint3{ 0, 0, 170.0f };
-				if (auto* alt = Shops::Placed(z, 0)) stone = alt->GetPosition() + RE::NiPoint3{ 0, 0, 170.0f };
-				SendSoul(at, stone);
-				if (g_wispT <= 0) {
-					if (!Picks::Trial("rise", &at)) Audio::Mine(gen::Sound::wisp_rise, at, 0.6f);
-					g_wispT = 0.7f;
-				}
-				g_ring.flash = 0;
-				if (++s.prog >= N(tr)) {
-					CompleteTrial(z);
-				} else {
-					Put(z, s);
-				}
-			} else if (tr == gen::kTrial_whisper && s.prog >= 1) {
-				const auto w = WhisperAt(z);
-				if (std::hypot(at.x - w.x, at.y - w.y) > gen::kCurseWhisperRadius) return;
-				if (++s.prog - 1 >= N(tr)) {
-					CompleteTrial(z);
-				} else {
-					Put(z, s);
-				}
-			}
+			if (tr >= 0) TrialDeath(z, KindOf(z, tr), a_actor);
 		}
 
-		std::string TrialTitle(int a_trial) { return a_trial >= 0 && a_trial < kTrialCount ? std::string(Title(a_trial)) : std::string(); }
-		void        OnClassKill(int, int, float) {}  // (the class trials went with the old trials: Noah, 2026-11-23)
+		std::string TrialTitle(int a_kind) { return std::string(KTitle(a_kind)); }
+		int         TrialKinds() { return kKinds; }
+		// (Dec 16: The Altar's Challenge) what made each kill: 0 summon, 1 Destruction spell, 2 alchemy, 3 blade
+		void        OnClassKill(int a_how, int, float)
+		{
+			if (!Director::Fighting() || g_zone < 0 || Dark(g_zone)) return;
+			const St s = Get(g_zone);
+			const int tr = s.freed ? -1 : s.Trial();
+			if (tr >= 0 && KindOf(g_zone, tr) == gen::kTrial_challenge) ChallengeKill(g_zone, a_how);
+		}
+		void        OnHurt() { TrialHurt(); }
 
 		// the night's waves (Director): each wave begun is counted (the old trials counted whole waves; none do now)
 		void OnWave(bool a_cleared)
@@ -1653,7 +1416,10 @@ namespace coa
 					mine.done |= in.done & kSharedMask;  // (the trials a friend won)
 					const int it = in.Trial();
 					if (it >= 0 && !((mine.done >> it) & 1) && !mine.Boss()) {  // (the trial under way: its count is the party's)
-						if (mine.active == in.active) mine.prog = it == gen::kTrial_seals ? (mine.prog | in.prog) : std::max(mine.prog, in.prog);
+						if (mine.active == in.active) {
+								const int k = KindOf(a_town, it);   // (the hunts' found pieces are bits: the party's put together)
+								mine.prog = (k == gen::kTrial_rot || k == gen::kTrial_totems || k == gen::kTrial_stones) ? (mine.prog | in.prog) : std::max(mine.prog, in.prog);
+							}
 						else if (mine.Trial() < it) mine.active = in.active, mine.prog = in.prog;  // (the party is further on)
 					}
 					if (mine.Trial() >= 0 && ((mine.done >> mine.Trial()) & 1)) {  // (won by a friend: on to the next, or the Dragon Priest)
@@ -1670,11 +1436,11 @@ namespace coa
 				if (((after.done >> i) & 1) && !((before.done >> i) & 1)) {
 					if (g_zone == a_town) g_mine[a_town] |= static_cast<std::uint8_t>(1 << i);  // (you were there: it is yours too)
 					Forms::Play(gen::Sound::quest_step);
-					Hud::QuestBanner(Upper(std::string(Title(i))) + " - COMPLETE (your party)", 5.0f);
+					Hud::QuestBanner(Upper(std::string(Title(a_town, i))) + " - COMPLETE (your party)", 5.0f);
 					Points::Add(500 * after.Count());
 					GiveLevelShare("a trial (your party)");
 					Stats::Note(Stats::kTrial);
-					logger::info("curse: {} trial {} done by the party", gen::kTowns[a_town], gen::kTrials[i].id);
+					logger::info("curse: {} trial {} done by the party", gen::kTowns[a_town], i + 1);
 				}
 			}
 			if (after.active != before.active || after.done != before.done) {
@@ -1859,7 +1625,7 @@ namespace coa
 					logger::info("curse: entered {}", z >= 0 ? std::string(gen::kTowns[z]) : std::string("the wilds"));
 				}
 				g_zone = z;
-				// the four trials won (a friend's seals, say) with no Dragon Priest called yet: he is called now
+				// the four trials won (a friend's, say) with no Dragon Priest called yet: he is called now
 				if (z >= 0) {
 					if (St cs = Get(z); !cs.freed && cs.active == 0 && PriestReady(z, cs)) {
 						cs.active = kBossActive;
@@ -1893,15 +1659,17 @@ namespace coa
 			const bool fighting = Director::Fighting();
 			{   // (Noah, Dec 2) a night begins: every failed altar's light returns; dawn: the trials that had to be done in one night fail
 				static bool was = false;
-				if (fighting && !was) g_dark = 0;
+				if (fighting && !was) g_retry.fill(0.0f);
 				if (!fighting && was) {
+					// (Dec 16: all at night) dawn: what a trial was holding this night ends with it (the souls carried, the shards on the
+					// ground, a defence or a Blood Moon under way, the challenge's count); what the hunts found stays
 					for (int t = 0; t < static_cast<int>(gen::kCurseCities.size()); ++t) {
-						const St st = Get(t);
+						St st = Get(t);
 						const int tr = st.freed ? -1 : st.Trial();
-						const char* why = tr == gen::kTrial_restless && st.prog > 0 ? "the night ended before the souls were laid to rest" :
-							tr == gen::kTrial_seals && (st.prog & 7) != 0 && (st.prog & 7) != 7 ? "the seals weren't all broken in one night" : nullptr;
-						if (why) Tasks::Later(3.0f, [t, why]() { FailTrial(t, why); g_dark &= ~(1u << t); });   // (after dawn's own sound; the next night is the retry)
+						const int k = KindOf(t, tr);
+						if (tr >= 0 && k == gen::kTrial_challenge) st.prog = (st.prog / 1000) * 1000, Put(t, st);
 					}
+					ClearRun();
 				}
 				was = fighting;
 				// (his Sounds tab) the night air between the fights: under a night with no event's own bed, faded in and out
@@ -1962,61 +1730,36 @@ namespace coa
 				std::scoped_lock l(Hud::Lock());
 				Hud::Edit().wardFrac = 0;
 			}
-			g_wispT = std::max(0.0f, g_wispT - a_delta);
+			for (auto& r : g_retry) r = std::max(0.0f, r - a_delta);
 			g_ring.on = false;
 			RE::NiPoint3       c;
 			float              yaw = 0;
 			RE::TESWorldSpace* ws = nullptr;
 			const bool         here = z >= 0 && Shops::StandFrame(z, c, yaw, ws) && ws == player->GetWorldspace();
 			const int          tr = here && !s.freed && !Dark(z) ? s.Trial() : -1;
-			// a trial's pieces belong to the trial under way in the city you're in: anything else is cleared
-			if (tr != gen::kTrial_seals && g_seals.town >= 0) ClearSeals();
 			if (here) {
 				static float sweep = 0;
 				if ((sweep -= a_delta) <= 0) sweep = 3.0f, SweepStrays(player, c);
 			}
-			// (Noah's workshop picks: the Restless altar keeps its hum; Hold the Light's is the Circle of Protection, while you stand inside)
-			if (tr == gen::kTrial_restless || (tr == gen::kTrial_echo && !Picks::HasTrial("inside"))) {
-				Audio::LoopStart(Audio::kLoopRite, gen::Sound::rite_hum, Shops::Placed(z, 0));
-			} else {
-				Audio::LoopStop(Audio::kLoopRite, 800);
-			}
-			Picks::TrialLoop(tr == gen::kTrial_echo && here && g_hold.on && g_hold.wasIn);
-			switch (tr) {
-			case gen::kTrial_echo:  // (Hold the Light)
-				TickHold(player, z, c, fighting, a_delta);
-				break;
-			case gen::kTrial_restless:
-				if (fighting) TickRestless(player, z, s, c);
-				break;
-			case gen::kTrial_whisper:
-				TickWhisper(player, z, s, c, fighting, a_delta);
-				if (!fighting) g_ring.on = false;
-				break;
-			case gen::kTrial_seals:
-				TickSeals(player, z, s, fighting, a_delta);
-				break;
-			default:
-				// (Noah: "the last seal calls the Dragon Priest out" - at once, where it broke; after a load, or if another champion
-				// held the night, anywhere out in the city while the night lasts, until he falls)
-				if (here && fighting && s.Boss() && s.prog == 0 && !Director::ChampionActive(z)) {
-					static float retry = 0;
-					if ((retry -= a_delta) <= 0) {
-						retry = 4.0f;
-						std::optional<RE::NiPoint3> at;
-						if (g_priestCall) at = Walkable(player, g_priestAt, 600.0f);
-						if (!at) {
-							const float a = Rand01() * 6.2832f, r = 1500.0f + 700.0f * Rand01();
-							at = Walkable(player, c + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 0 }, 800.0f);
-						}
-						const auto& b = gen::kCityBosses[z];
-						if (at && Director::RaiseChampion(z, b.row, b.name, b.health * kBossHealth[Diff()], *at + RE::NiPoint3{ 0, 0, 40.0f })) {
-							g_priestCall = false;
-							logger::info("curse: {} - {} comes out", gen::kTowns[z], b.name);
-						}
+			TickTrial(player, z, s, tr >= 0 ? KindOf(z, tr) : -1, c, fighting, a_delta);
+			// (the Dragon Priest: after the fourth trial, a little out from the altar; after a load, or if another champion held the night,
+			// anywhere out in the city while the night lasts, until he falls)
+			if (here && fighting && s.Boss() && s.prog == 0 && !Director::ChampionActive(z)) {
+				static float retry = 0;
+				if ((retry -= a_delta) <= 0) {
+					retry = 4.0f;
+					std::optional<RE::NiPoint3> at;
+					if (g_priestCall) at = Walkable(player, g_priestAt, 600.0f);
+					if (!at) {
+						const float a = Rand01() * 6.2832f, r = 1500.0f + 700.0f * Rand01();
+						at = Walkable(player, c + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 0 }, 800.0f);
+					}
+					const auto& b = gen::kCityBosses[z];
+					if (at && Director::RaiseChampion(z, b.row, b.name, b.health * kBossHealth[Diff()], *at + RE::NiPoint3{ 0, 0, 40.0f })) {
+						g_priestCall = false;
+						logger::info("curse: {} - {} comes out", gen::kTowns[z], b.name);
 					}
 				}
-				break;
 			}
 			PublishRing(a_delta);
 		}

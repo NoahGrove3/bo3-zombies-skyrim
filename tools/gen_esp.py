@@ -1676,16 +1676,19 @@ for c in CU['cities']:
     # (Noah: "much shorter text, and the steps you still need to do in view - no check mark until it's done") a line or two;
     # the steps themselves are the objectives below (ticked only once won)
     # (Noah, 2026-11-23: the trials remade to the story) four, one after another, the last calling the Dragon Priest out
-    overview = (f"Win the four trials at the Echo Altar of {c['town']}, one after another. Breaking the last seal calls out {boss['name']}, "
-                f"its Dragon Priest - slay it to free the city.")
+    # (Noah, Dec 16: the trials redesigned - four drawn from a pool of twelve at each altar, then the Dragon Priest) the journal can't
+    # know which four: it names them by their place in the order; the altar's menu and the line under the compass name each one
+    overview = (f"Win the four trials the Echo Altar of {c['town']} sets, one after another, at night. Then {boss['name']}, "
+                f"its Dragon Priest, comes for you - slay it to free the city.")
     stages = [(10, overview)]
-    stages += [(20 + i, overview + f"\n\nNow: {tr['title']} - {fill(tr['goal'], c)}." + (f"\n\nCarved on the altar: {c['whisper']['riddle']}" if tr['id'] == 'whisper' else '')) for i, tr in enumerate(CU['trials'])]
-    stages += [(100, f"The seals are broken. {boss['name']} walks the night in {c['town']} - slay it and the altar wakes.")]
+    ordn = ('first', 'second', 'third', 'fourth')
+    stages += [(20 + i, overview + f"\n\nNow: the altar's {ordn[i]} trial - its task is carved on the altar, and shown under the compass at night.") for i in range(4)]
+    stages += [(100, f"The four trials are won. {boss['name']} walks the night in {c['town']} - slay it and the altar wakes.")]
     for st, text in stages:
         assert '{' not in text, text
         subs += [sub('INDX', struct.pack('<HBB', st, 0, 0)), sub('QSDT', b'\x00'), sub('CNAM', z(text))]
     subs += [sub('INDX', struct.pack('<HBB', 200, 0, 0)), sub('QSDT', b'\x01'), sub('CNAM', z(c['town'] + ' is free. ' + CU['liftedText'].replace('{city}', c['town'])))]
-    objectives = [f"Take up the trials at the Echo Altar of {c['town']}"] + [f"{tr['title']}: {fill(tr['goal'], c)}" for tr in CU['trials']] + [f"Slay {boss['name']}, the Dragon Priest"]
+    objectives = [f"Take up the trials at the Echo Altar of {c['town']}"] + [f"Win the altar's {o} trial" for o in ('first', 'second', 'third', 'fourth')] + [f"Slay {boss['name']}, the Dragon Priest"]
     for i, text in enumerate(objectives):
         subs += [sub('QOBJ', struct.pack('<H', i)), sub('FNAM', struct.pack('<I', 0)), sub('NNAM', z(text)),
                  sub('QSTA', struct.pack('<iI', 0, 1))]
@@ -1701,7 +1704,7 @@ recs['FACT'].append(record('FACT', fid('FACT', 'undead'), [
     sub('DATA', struct.pack('<I', 0))]))
 
 # the Curse of Alduin: each city's progress (step*1000 + progress) and whether the prologue was read; saved with the game
-for key, edid in [('curse_' + c['town'], 'COA_Curse_' + c['town']) for c in S['curse']['cities']] + [('curse_intro', 'COA_CurseIntro'), ('stand_layout', 'COA_StandLayout')]:
+for key, edid in [('curse_' + c['town'], 'COA_Curse_' + c['town']) for c in S['curse']['cities']] + [('cursedraw_' + c['town'], 'COA_CurseDraw_' + c['town']) for c in S['curse']['cities']] + [('curse_pool', 'COA_CursePool')] + [('curse_intro', 'COA_CurseIntro'), ('stand_layout', 'COA_StandLayout')]:
     recs['GLOB'].append(record('GLOB', fid('GLOB', key), [sub('EDID', z(edid)), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))
 
 # The Curse of Alduin: the lore book, and A Survivor's Guide (both in the pack when a character is made)
@@ -1734,9 +1737,9 @@ def lore_text():
            "<p>Alduin's return woke the altars only halfway. Each one is held silent by a <b>Dragon Priest</b>, still bound by his old oath to Alduin.</p>",
            "<p>{freed>=2}The altars are older than the Empire, older than the first Emperor's grandfathers. They were raised while dragons still ruled the sky.</p>",   # (Dec 15: Felldir's lore removed)
            "[pagebreak]", "<p align='center'><font size='24'>IV. Waking an Altar</font></p>",
-           "<p>Stand at an altar and it sets you four <b>trials</b>, one after another. Lay the restless dead to rest in its light, so their souls can pass the mist. "
-           "Follow the riddle carved in its runes to a place in the city. Sing its song back to it at midnight, the way the Tongues once did. "
-           "Then break the three seals its Dragon Priest set in the city's great places: the last one calls him out. Kill him and the altar wakes.</p>",
+           "<p>Stand at an altar and it sets you four <b>trials</b>, one after another, chosen from the twelve the Tongues left behind - no two altars "
+           "the same until all twelve have been asked. Fill its ring of runes with souls, break the rot it has spread, hold it against the dead, "
+           "chase down the one that stole its stone. When the fourth is won its Dragon Priest comes for you. Kill him and the altar wakes.</p>",
            "<p>A woken altar makes its city a <b>sanctuary</b>: none of the curse's dead rise inside it, by night or by day. Step outside its walls and they find you again.</p>",
            "[pagebreak]", "<p align='center'><font size='24'>V. The Dragonborn's Road</font></p>",
            "<p>The Curse walks beside your own story; it does not replace it. Your own road against Alduin - the Greybeards, Paarthurnax, Sovngarde - is still ahead of you.</p>",
@@ -1775,14 +1778,16 @@ def guide_text():
            p("<b>The Armory</b> - each class has six spells (or summons, or touch spells) of its own: the first is free, the rest open with your 2nd, 4th, 6th, 8th and 9th city freed, and each grows from Base to Legendary."),
                       p("<b>Relics</b> - every Dragon Priest you slay leaves a relic for your class: take it at any altar."),
            p("<b>Perks</b> - one of each a life: death takes them all."),
-           p("<b>Trials</b> - the quest that wakes the altar. It sets four, won one after another (take up the first in its Trials section). "
-             "The last of them calls out the city's Dragon Priest. Slay it and the night ends at once - dawn breaks and the city is safe for good. Skyrim's difficulty sets how hard the trials are."),
-           "[pagebreak]", h("The Four Trials"),
-           p("All four are won at night, one after another, and your party shares them."),
-           p("<b>Slay the Undead</b> - slay the dead inside the altar's light, the circle round it. Their souls rise to Sovngarde."),
-           p("<b>The Stone's Whisper</b> - runes on the altar glow with a riddle naming a place in the city. Find it at night and slay the dead there."),
-           p("<b>Hold the Light</b> - step into the altar's light at night and it begins to close round the stone while the dead pour in. Stay inside until it closes. Step out and the light slips back."),
-           p("<b>Break the Priest's Seals</b> - three seals in the city's great places, each kept by an elite. Kill the guard, then strike the seal. The last one calls the Dragon Priest out."),
+           p("<b>Trials</b> - the quest that wakes the altar. It sets four, drawn from a pool of twelve, won one after another (take up the first in its Trials section). "
+             "After the fourth the city's Dragon Priest comes. Slay it and the night ends at once - dawn breaks and the city is safe for good. Skyrim's difficulty sets how hard the trials are."),
+           "[pagebreak]", h("The Twelve Trials"),
+           p("Every trial is won at night, and your party shares them. A failed trial begins again 30 s later."),
+           p("<b>Hold the Light</b> - slay the dead inside the ring of runes round the altar; it fills with their souls. <b>Purge the Rot</b> - break the rot-seals out in the city before more dead crawl from them. "
+             "<b>Defend the Altar</b> - the dead go for the stone, not you: keep it standing. <b>Capture the Stones</b> - stand at each lit runestone until it wakes."),
+           p("<b>Shoot the Totems</b> - small dragon skulls hide on roofs and ledges: hit each with anything. <b>Blood Moon</b> - survive a red sky, twice the dead and no wound healing on its own. "
+             "<b>Spirit Ravens</b> - bring down the ravens circling the city. <b>The Wraiths</b> - nothing hurts them outside the altar's light: lure them in."),
+           p("<b>The Marked One</b> - kill the one running off with the altar's stone before it escapes. <b>The Altar's Challenge</b> - kill by its rule: steel only, magic only, or untouched. "
+             "<b>Carry the Souls</b> - walk through the souls of the slain and bring them to the altar; a wound drops them. <b>Echo Shards</b> - grab the shards the dead drop before they fade."),
            "[pagebreak]", h("Spells"),
            p("Each spell casts in its own way: some are a tap - a fireball, a lance of ice - and some are held, pouring a stream or a beam for as long as you hold. "
              "The same spell in both hands casts together, stronger and wider. Magicka comes back fast."),

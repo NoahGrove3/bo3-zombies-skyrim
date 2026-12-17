@@ -294,6 +294,8 @@ for t in towns:
     assert len(c['seals']) == 3, t
     o.append(f'\t\tCurseCity{{ {cs(c["landmark"])}, 0x{int(c["location"], 16):06X}, 0x{IDS[("GLOB", "curse_" + t)]:03X}, {_pl(c["whisper"])}, {cs(c["whisper"]["riddle"])}, {{ ' + ', '.join(_pl(q) for q in c['seals']) + ' } },')
 o.append('\t} };')
+o.append('\tinline constexpr std::array<std::uint32_t, ' + str(len(towns)) + '> kCurseDrawGlobals{ ' + ', '.join(f'0x{IDS[("GLOB", "cursedraw_" + t)]:03X}' for t in towns) + ' };   // (Dec 16) the four trials drawn for each city')
+o.append(f'\tinline constexpr std::uint32_t kCursePoolGlobal = 0x{IDS[("GLOB", "curse_pool")]:03X};   // the pool\'s trials already drawn')
 o.append('\tinline constexpr std::array<std::uint32_t, ' + str(len(towns)) + '> kRiteQuests{ ' + ', '.join(f'0x{IDS[("QUST", "rites_" + t)]:03X}' for t in towns) + ' };   // the cities\' quests in the journal')
 o.append('\tstruct TrialDef { std::string_view id, title, shortText, goal, text; std::array<int, 6> n, seconds; };  // per Skyrim difficulty, Novice..Legendary')
 o.append(f'\tinline constexpr std::array<TrialDef, {len(CU["trials"])}> kTrials{{ {{')

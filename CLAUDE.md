@@ -913,6 +913,20 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Spellsword's six touches and the Necromancer's six summons - my ElevenLabs prompts, his pictures, built like tools/spellrefmodels.py),
   **coloured icons** (one test icon first for his look in game), **Echo Altar trials** (polish and the redesign he had as an idea); for
   release: **Requirements list** and a **Co-op test** (two PCs, a friend). Not wanted now: the full zip, the Nexus page text.
+- **The Echo Altar trials redesigned (Dec 16, ~21:00-21:30, his picks):** **Redesign them** - "random from a pool of 12 different quests
+  4 at each alter then the dragon priest fight"; the draw **No repeats till all used** (each altar draws 4 the others haven't had, the pool
+  refills when all 12 have come up); failing **Retry right away** (progress reset, the trial can start again after 30 s the same night);
+  **All at night**; the Seals gone - **Priest comes after** the fourth trial. The twelve: **Hold the Light** - "I like the soul box trial
+  within the ring but the ring needs to be a 3D 4k floating circle of runic symbols attached to a spectral band that fills up smooth the
+  closer the trial is to being completed" (kills inside the ring fill it); **Purge the Rot** (corruption nests round the city spawning the
+  dead - destroy them); **Defend the Altar** (90 s, the altar has health, the dead go for it); **Capture the Stones** (3 runestones, stand
+  in each 20 s while the dead rush you, step out and it drains); **Shoot the Totems** (6 small glowing dragon skulls on roofs and walls -
+  hit each with an arrow, spell or throw); **Blood Moon** (90 s, red sky, a dense fast wave, no health regen); **Spirit Ravens** (8
+  spectral ravens circling the city - shoot them down); **The Wraiths** (3 wraiths hurt only in the altar's light); **The Marked One** (an
+  elite carrying an altar stone flees - kill it before it escapes); **Altar's Challenge** (25 kills under a random rule: class weapon only,
+  spells only, or without being hit); **Carry the Souls** (kills drop a soul, carry it to the altar, a hit drops it); **Echo Shards** (kills
+  sometimes drop a shard that fades in 10 s - grab 6). "give me more options to choose from that are easy to make in skyrim and feel like
+  bo3" - the last eight were his picks from my second list.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

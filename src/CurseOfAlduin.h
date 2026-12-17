@@ -280,6 +280,7 @@ namespace coa
 		bool             RaiseChampion(int a_town, std::string_view a_row, std::string_view a_name, float a_healthMult, const RE::NiPoint3& a_at);  // a city's named champion
 		bool             ChampionActive(int a_town);  // walking, or slain this night
 		bool             PriestHold();                // the night's last wave is down and its Dragon Priest is still to come (the night waits for it)
+		void             TrialBloodSky(bool a_on);    // (Dec 16) the Blood Moon trial's red sky, on and off
 		bool             ChampionPos(RE::NiPoint3& a_at);          // a city freed: dawn comes now, the next night brings the next round
 		bool             ChampionAlive();  // a champion (a city's, a dragon's) is up and alive
 		RE::Actor*       Champion();       // that champion (null none)
@@ -818,12 +819,15 @@ namespace coa
 		void  DevFailTrial();                            // (the Tester's Kit) the trial taken up in the city you're in failed now
 		void  NoteHit(RE::FormID a_target, bool a_melee);  // the player's last blow on one of the dead (Trial of Steel)
 		void  OnClassKill(int a_how, int a_element, float a_dist);  // the class trial: 0 summon, 1 Destruction spell, 2 bow/crossbow, 3 melee
-		std::string TrialTitle(int a_trial);             // its name (the class trial's follows your class)
+		std::string TrialTitle(int a_kind);              // (Dec 16) one of the pool's twelve trials, by its kind
+		int         TrialKinds();                        // how many kinds the pool holds
+		void        OnHurt();                            // (Dec 16) you took a wound (Carry the Souls, the Altar's Challenge)
 		struct AltarView
 		{
 			bool                       on{ false };  // the city is still held (its trials are offered)
 			int                        done{ 0 }, active{ 0 }, next{ 0 };  // bits of trials done; 0 none, 1-4 a trial, 6 the Dragon Priest; next: the one to take up (0-3, 4 none)
 			std::array<std::string, 5> desc;         // each trial with tonight's numbers
+			std::array<std::string, 5> title;        // (Dec 16) each slot's trial, drawn from the pool
 			std::string                boss, bossLine;
 		};
 		AltarView Altar(int a_town);
@@ -1424,6 +1428,7 @@ namespace coa
 			std::string           holdText;            // what holding does ("to roll the tablet")
 			int         trialDone{ 0 }, trialActive{ 0 }, trialSel{ 0 }, trialNext{ 0 };  // trialNext: the one to take up next (in order)
 			std::array<std::string, 5> trialDesc;
+			std::array<std::string, 5> trialTitle;   // (Dec 16) the altar's four, drawn from the pool
 			std::string trialCity, trialBoss, trialBossLine, trialLock;  // (trialLock: why the altar's trials are shut)
 			float       questTimer{ -1 };  // the trial under way: seconds left on its clock (-1 none)
 			bool        questWarn{ false };  // ...and it is in danger (time short, health low)

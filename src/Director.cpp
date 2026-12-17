@@ -4439,6 +4439,27 @@ namespace coa
 			return true;
 		}
 		bool PriestHold() { return g_priestHold; }
+		// (Noah, Dec 16: the trial pool's Blood Moon) the sky over the city turned blood red for the trial's length, as the Blood Fog's;
+		// back to the night's own after (an event night's own weather kept)
+		void TrialBloodSky(bool a_on)
+		{
+			static bool on = false;
+			auto* sky = RE::Sky::GetSingleton();
+			if (!sky || a_on == on) return;
+			on = a_on;
+			const auto& ev = gen::kEvents[gen::kEvent_bloodfog];
+			if (a_on) {
+				if (auto* w = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESWeather>(ev.weatherId, ev.weatherPlugin)) {
+					TintSky(w, SkyLook::kBlood);
+					sky->SetWeather(w, true, false);
+				}
+				logger::info("sky: the Blood Moon trial's red sky");
+			} else if (g_event < 0) {
+				UntintSky();
+				sky->ReleaseWeatherOverride();
+				sky->ResetWeather();
+			}
+		}
 		bool ChampionActive(int a_town) { return g_champ.town == a_town && (g_champ.handle.get() || g_champ.slainTonight); }
 		bool ChampionAlive()
 		{

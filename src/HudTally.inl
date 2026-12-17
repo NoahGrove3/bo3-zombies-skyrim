@@ -1292,7 +1292,7 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			if (!AltarIcon(dl, 12 + q, c, 1.15f * u, Fade(next || active ? kTAcc : dn ? kTGold : kTInk, bodyA * al)))
 				TTextC(dl, g_title, 1.0f * u, c.x, c.y - 0.6f * u, Fade(next || active ? kTAcc : kTInk, bodyA * al), kRoman[q]);
 			else TTextC(dl, HF(), 0.5f * u, c.x, c.y + 1.85f * u, Fade(kTLab, bodyA * al), kRoman[q], 0.3f);
-			TTextC(dl, HFB(), 0.78f * u, cx, y + 4.0f * u, Fade(kTInk, bodyA * al), Curse::TrialTitle(q));
+			TTextC(dl, HFB(), 0.78f * u, cx, y + 4.0f * u, Fade(kTInk, bodyA * al), s.trialTitle[q]);
 			TTextC(dl, Inter(), 0.58f * u, cx, y + 5.1f * u, Fade(kTTxt, bodyA * al), dn ? std::string("Done") : active ? std::string("Under way") : next ? std::string("Next - tonight") : std::string("Locked"));
 			std::vector<std::string> rows(1);
 			std::istringstream in{ s.trialDesc[q] };

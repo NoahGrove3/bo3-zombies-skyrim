@@ -3636,7 +3636,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						const bool sel = s.altarFocus == 10 + q;
 						TxtC(dl, g_title, 18 * k, TL + 13 * k, ty + 4 * k, sel || done ? kGold : IM_COL32(170, 156, 132, 220), kRoman[qi]);
 						const ImU32 tc = done ? kGold : active ? IM_COL32(255, 196, 120, 255) : open ? kParch : IM_COL32(140, 130, 116, 220);
-						Txt(dl, g_title, 20 * k, { TL + 38 * k, ty + 2 * k }, tc, Curse::TrialTitle(q));
+						Txt(dl, g_title, 20 * k, { TL + 38 * k, ty + 2 * k }, tc, s.trialTitle[q]);
 						TxtWrap(dl, g_body, 16 * k, { TL + 38 * k, ty + 30 * k }, done || open || active ? IM_COL32(196, 182, 160, 235) : IM_COL32(130, 120, 108, 210), s.trialDesc[q], TR - TL - 40 * k, q == 1 && (open || active) ? 2 : 1);
 						const char* state = done ? "DONE" : active ? "UNDER WAY" : "";
 						if (*state) {

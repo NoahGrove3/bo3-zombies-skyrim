@@ -2953,6 +2953,17 @@
   "PROJ:beam_arcane": "0x6fc",
   "SNDR:sx_beam_loop": "0x6fd",
   "SNDR:sx_beam_start": "0x6fe",
-  "SNDR:sx_beam_end": "0x6ff"
+  "SNDR:sx_beam_end": "0x6ff",
+  "GLOB:cursedraw_Riverwood": "0x700",
+  "GLOB:cursedraw_Whiterun": "0x701",
+  "GLOB:cursedraw_Solitude": "0x702",
+  "GLOB:cursedraw_Windhelm": "0x703",
+  "GLOB:cursedraw_Markarth": "0x704",
+  "GLOB:cursedraw_Riften": "0x705",
+  "GLOB:cursedraw_Falkreath": "0x706",
+  "GLOB:cursedraw_Morthal": "0x707",
+  "GLOB:cursedraw_Dawnstar": "0x708",
+  "GLOB:cursedraw_Winterhold": "0x709",
+  "GLOB:curse_pool": "0x70a"
  }
 }

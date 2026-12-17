@@ -497,12 +497,12 @@ namespace coa::Tester
 			}
 			v.push_back(Head("A trial, taken up now in the city you're in"));
 			Row tr;
-			tr.name = "The four trials";
-			for (int t = 0; t < 4; ++t) tr.acts.push_back(Curse::TrialTitle(t));
+			tr.name = "The twelve trials (the pool)";
+			for (int t = 0; t < Curse::TrialKinds(); ++t) tr.acts.push_back(Curse::TrialTitle(t));
 			tr.run = [](int a) { Curse::DevTrial(a); Said(fmt::format("the trial: {}", Curse::TrialTitle(a))); };
 			v.push_back(std::move(tr));
 			Row fail;   // (Dec 2: trials can be failed)
-			fail.name = "Fail the trial taken up here", fail.sub = "Its progress lost, the altar dark until the next night, the Trial failed sound", fail.acts = { "FAIL IT" };
+			fail.name = "Fail the trial taken up here", fail.sub = "Its progress lost, the altar dark for 30 s, the Trial failed sound", fail.acts = { "FAIL IT" };
 			fail.run = [](int) { Curse::DevFailTrial(); Said("the trial failed"); };
 			v.push_back(std::move(fail));
 			Row hide;

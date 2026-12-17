@@ -118,6 +118,7 @@ namespace coa::Stats
 	void OnHurt()
 	{
 		Eggs::OnHurt();
+		Curse::OnHurt();
 		std::scoped_lock l(g_lock);
 		g_streak = 0;
 	}
