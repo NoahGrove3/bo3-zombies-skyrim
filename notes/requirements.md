@@ -1,0 +1,40 @@
+# The Curse of Alduin - requirements (draft for release, Dec 16)
+
+Checked against Noah's load order (Plugins.txt), his SKSE\Plugins, OAR folders and the archives in his Downloads (the Nexus ids
+come from their file names). His rule (CLAUDE.md 6): as few other mods required as possible - only the very hard to replace.
+
+## Required (the mod breaks or loses a core part without it)
+| Mod | Nexus | Why |
+|---|---|---|
+| SKSE64 (for 1.6.1170 / 1.7.104) | skse.silverlock.org | our plugin is an SKSE plugin |
+| Address Library for SKSE Plugins | 32444 | every offset the plugin uses |
+| Mihail's zombie pack (`mihailzombies.esp`) | **link to confirm** (his "Scary Zombie Pack.zip" has no id) | our plugin's master - it will not load without it |
+| Inventory Interface Information Injector | 85702 | our weapons' inventory icons and tier dots (his pick, Dec 11: "Put it back - a requirement") |
+| Open Animation Replacer | 92109 | the casting animations below run through it |
+| Goetia Animations - Magic Spell Casting | 70204 | every spell's cast (his pick, Dec 9: they stay as requirements) |
+| Dynamic Random Spell Idle | 77025 | the spell idles (same pick) |
+| Bone Colossus (SE) (`mihailesobonecolossus.esp`) | 24521 (to confirm it is the same file) | the Bonelord - the greatblade's rise and the Necromancer's summon (Dec 13: "a requirement now") |
+| Experience | 17751 | levels come only from the trials and freed cities, handed to Experience (night kills give none) - without it you never level |
+
+## Used if present (optional - the mod plays without them)
+| Mod | Nexus | Without it |
+|---|---|---|
+| Skyrim Immersive Creatures | 12680 | its 26 creatures sit out of the nights |
+| Diverse Dragons Collection SE | 695 | the dragon nights' named dragons (and the herald) sit out |
+| Mihail's High Fantasy pack (`mihailhighfantasypack.esp`) | link to confirm | its sounds and one blade's look fall back |
+| Animated Armoury (`NewArmoury.esp`) | 35978 | 8 Tablet weapons sit out; our class weapons swing as Skyrim's own |
+| Light Greatswords | 123515 | the class swords worn at the hip can't be made |
+| Skyrim's Paraglider | 53256 | no dragon glider |
+| TK Dodge (+ its sound, 39689) | link to confirm | our own roll |
+| Load Screen Compendium | 138294 | Skyrim's own loading paintings |
+| Skyrim Together | - | no co-op |
+| SkyUI | - | no MCM page (Esc > Settings has everything) |
+| RaceMenu | - | Skyrim's own character creator |
+
+## No longer used - to take out of the plugin's start-up check (src/Events.cpp kMods)
+Apocalypse - Magic of Skyrim, Mysticism, Spellsword.esp, Fulcimentum (all moved to `_to_delete` Dec 8), Thunderchild.
+
+## Questions for Noah (before the Nexus page)
+- Experience: required (as above) or optional (no levels without it)?
+- Skyrim Immersive Creatures and Diverse Dragons: keep optional, or required for the full night roster?
+- Mihail's zombie pack and High Fantasy pack: where players get them (Nexus or Mihail's Patreon) - needed for the links.
