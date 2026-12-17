@@ -1020,6 +1020,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   dead, fx/night_beam.nif for elites and bosses - the red lightning strike no longer used for their arrival).
   Then (16:23): "Also remove the fog behind the beam or make it look better with higher quality like the echo alter particles" - the
   smoke cards removed; fine wisps and motes in the altar's style climb round the column (beam_systems).
+  Round 3b (Dec 17, 16:51): **Beam look, spirit raven ("Those are perfect"), blood moon approved.** The beam: "come down a lot faster,
+  like a lightning strike, and then slowly rise up. And the lightning should disappear as soon as it touches the ground. So it's just the
+  beam and the particles that go up." The totem: "the dragon skull to be in the same position as the one in the reference image. With the
+  whole skull showing", "the runic engravings in a better place on the dragon skull", "the flaming eyes should look like the one in the
+  reference image", and "The dragon bones are also translucent, like I can see the eyeball effect through the dragon bones, which I
+  shouldn't be able to." The runestone and the Marked One's stone: "the bottom of it and the side of it looks like you picked up some of
+  the visual effects in the reference and put it on the model ... when it should be the clean stone and then the visual effects on top";
+  the echo shard "part of it on the corner on the left side of it is black". The wraith: "if there's a wraith enemy in Skyrim we can use
+  for that base and just change the color and visual effects to purple, that could be cool."
+- **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
+  describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
+  a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
