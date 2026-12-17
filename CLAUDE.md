@@ -78,6 +78,9 @@ Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
 
 ## 4. The workshop (one permanent artifact)
 
+- **Retired (Dec 16, 20:41):** "that workshop is very out of date but I think we are close enough to not need the workshop anymore" - no
+  more workshop updates; status lives in notes/ and the chat. (The rules below stay for the record.)
+
 https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 
 - Keep every tab current with every build, so nothing old is left over. Whatever it shows
