@@ -1035,6 +1035,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the beam and slow it down a little bit. It also just looks like the picture of the beam with a pulsing red outline. Can you make the beam
   actually real instead of just painting it on? So what the beam looks like should be real, like visual effects." (This replaces 16:51's
   "the lightning should disappear as soon as it touches the ground".)
+- **The rot-seal's own dead (Dec 17, 17:36, his picks):** "enemies are supposed to be coming from them, not a part of the night enemy
+  waves. It should be in addition" - **Both** (a ring on the ground 5 m round the floating seal, and each of the dead walks out of a
+  small portal on it), **Only from the seal** (no beam from the sky), **Extra, don't count** (never counted toward the night's waves).
+  Built (b4bb56f1): every trial's dead are extras (Spawned::extra, Director WaveAlive) - they never hold a wave up, take its places or
+  count in it; the seal's rise 2-4.5 m from it with no beam (RaiseTrial a_quiet). The ring's and portal's looks asked first.
 - **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
   describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
   a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.
