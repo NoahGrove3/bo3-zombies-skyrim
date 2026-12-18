@@ -1071,6 +1071,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
   describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
   a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.
+- **Every view from ElevenLabs (Dec 18, 15:08):** "In the future let's make the 11labs generations front, back, and sides so we don't
+  have to work as hard on the models" - every model's references come as front, back and side views (plus top where the shape needs
+  it), each bare on plain grey with no effects; the model is carved where the views agree and each face textured from its own view.
+  For the four still to fix (Dec 18, his pick **You make them**): side views of Voice of the Mountain, the Keyhammer, the Arcane Maul
+  and Whisper Edge made by me from his pictures (flow "Hammer and Whisper Edge side views"), the head sides **Like the side views**.
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
