@@ -1136,6 +1136,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   "Some need work" - **Hammers still off** and "11,14,17,30 need work on their models" (Piston Lance, Voice of the Mountain, Whisper Edge,
   Arcane Maul; plus the Keyhammer). Installed with the game closed (Dec 18, 18:52 UTC): 274 models/textures and the plugin of build
   ef8f5bc7 (no src change since) - everything except those five, which stay as they were in his game until fixed.
+  His notes on those (Dec 18, ~14:00, his picks): the Piston Lance and Whisper Edge **Shape doesn't match picture, Sides or textures
+  smeared**; the hammers **Head too deep / boxy, Spikes and horns look wrong, Side walls look bad, Head not like the picture** - approach
+  **Hand-model each head** (each hammer head shaped as a real 3D block in Blender - faces, bevels and spikes - with his picture's detail
+  projected on).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
