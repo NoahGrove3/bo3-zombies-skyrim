@@ -23,7 +23,7 @@ PICS = {
     'soulrender': ('19', 0, 'tablet/soulrender.nif', 'WeaponMace', 'violet', '0.55,0.35,1.0'),
     'bound': ('22', 0, 'tablet/bound.nif', 'WeaponMace', 'violet', '0.6,0.2,0.95'),
     'giantclub': ('26', -1, 'tablet/giantclub.nif', 'WeaponBack', 'ember', '0.6,0.5,0.36'),
-    'keyhammer': ('41', -1, 'priests/vahlok_keyhammer.nif', 'WeaponBack', 'cyan', '0.62,0.72,0.9'),
+    'keyhammer': ('41', -1, 'priests/vahlok_keyhammer.nif', 'WeaponBack', 'cyan', '0.45,1.0,0.55'),
     'mistblade': ('42_clean', -1, 'priests/nahkriin_mistblade.nif', 'WeaponSword', 'cyan', '0.7,0.86,1.0'),
     'windcutter': ('43', -1, 'priests/volsung_windcutter.nif', 'WeaponSword', 'cyan', '0.6,0.95,1.0'),
     'glacier': ('44', -1, 'priests/zahkriisos_greatsword.nif', 'WeaponBack', 'cyan', '0.6,0.85,1.0'),

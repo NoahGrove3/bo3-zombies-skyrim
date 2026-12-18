@@ -21,7 +21,9 @@ VFX = os.environ.get('COA_VFX', '/tmp/claude-0/vfx') + '/meshes/'
 KIT = {'mote': ('dlc02/effects/dlc2castlekarstaagtorch.nif', 2),     # fine sparks, embers, motes, dust (the altar's)
        'flame': ('effects/bfxfirevol01.nif', 1),                     # Skyrim's own fire flipbook
        'smoke': ('dlc02/effects/dlc2ashspawnparticleattach.nif', 2),  # soft smoke
-       'mist': ('dlc01/magic/dlc1vamplordfloatfx.nif', 1)}            # thin mist / wisps
+       'mist': ('dlc01/magic/dlc1vamplordfloatfx.nif', 1),            # thin mist / wisps
+       'streak': ('magic/healmystcontargetfx01.nif', 0)}              # (Dec 18) a strip system: each spark draws its own short trail - the motion blur he liked
+STREAK_TEX = 'textures\\effects\\FXGlowSpotLinearAlpha.dds'          # (the motes' own fine spot, drawn along the trail)
 rng = np.random.default_rng(1218)
 
 # key: (model, his picture, label)
@@ -166,20 +168,40 @@ def points(key, V, nodes):
 
 
 def systems(key, pts):
-    """the look as game systems: an idle one (always, from its tier) and the fight's extra births"""
+    """the look as game systems: an idle one (always, from its tier) and the fight's extra births.
+    (Dec 18, his notes on reel 1: "Make the particles very fine tiny in larger quantity without costing a lot of fps I also like the motion
+    blur when the particles are moving. The effects need more oomf now" - and for the mist "Both mixed")
+      motes: fine (about the size they were first drawn, half reel 1's) and ten times as many, a little hotter;
+      every weapon gets a streak layer: fewer, faster sparks, each a strip that draws its own short trail (the blur, real in game);
+      mist and smoke: denser, plus a fine-mote layer drifting in them;
+      the whole weapon's living particles held to about 900 at once in a fight, so two in hand stay light."""
     out = []
-    for s in LOOK[key]:
+    looks = list(LOOK[key])
+    first = next((l for l in looks if l['kit'] == 'mote'), looks[0])
+    adds = [dict(first, kit='streak', idle=max(3, first['idle'] * 0.8), fight=max(8, first['fight'] * 1.6), life=(0.5, 0.15),
+                 size=(first['size'][0] * 0.55, first['size'][1] * 0.3), speed=(first['speed'][0] * 2.2 + 5, first['speed'][1] * 1.5 + 2),
+                 alpha=1.0, hot=first['hot'] + 0.3, world=True, name='streaks')]
+    for l in looks:
+        if l['kit'] in ('mist', 'smoke') and not any(m['kit'] == 'mote' and m['pts'] == l['pts'] for m in looks):
+            adds.append(dict(l, kit='mote', idle=l['idle'] * 1.0, fight=l['fight'] * 1.0, life=(l['life'][0] * 0.9, 0.3), size=(0.2, 0.06),
+                             alpha=0.9, hot=1.5, world=True, name=l['name'] + 'fine'))
+    for s in looks + adds:
         P = pts[s['pts']]
         for when, rate in (('i', s['idle']), ('f', s['fight'] - s['idle'])):
             if rate <= 0: continue
-            # (Dec 18: the first stills - the motes a few pixels, the altar's lesson again: a fine mote still has to be seen) 1.8x their size,
-            # 1.5x as many
-            # (Dec 18, the whole reel checked: most still read as a few specks at arm's length - motes 1.4x larger again and 2.5x as many,
-            # mist and smoke twice as dense, so each weapon's idea shows)
-            soft = s['kit'] in ('mist', 'smoke')
-            out.append(dict(s, name=f"PSYS_t{s['tier']}_{when}_{s['name']}", rate=rate * (2.4 if soft else 3.75), P=P,
-                            size=(s['size'][0] * (1.8 if soft else 2.5), s['size'][1] * (1.8 if soft else 2.5)),
-                            alpha=min(0.6, s['alpha'] * 2.0) if soft else s['alpha']))
+            k = s['kit']
+            if k == 'mote':
+                r_, sz, a_, hot = rate * 10.0, (s['size'][0] * 1.1, s['size'][1] * 1.1), s['alpha'], s['hot'] * 1.15
+            elif k in ('mist', 'smoke'):
+                r_, sz, a_, hot = rate * 2.4, (s['size'][0] * 1.8, s['size'][1] * 1.8), min(0.6, s['alpha'] * 2.0), s['hot']
+            elif k == 'streak':
+                r_, sz, a_, hot = rate * 2.0, s['size'], s['alpha'], s['hot']
+            else:
+                r_, sz, a_, hot = rate * 2.0, (s['size'][0] * 1.4, s['size'][1] * 1.4), s['alpha'], s['hot']
+            out.append(dict(s, name=f"PSYS_t{s['tier']}_{when}_{s['name']}", rate=r_, P=P, size=sz, alpha=a_, hot=hot))
+    alive = sum(o['rate'] * o['life'][0] for o in out)
+    if alive > 900:
+        for o in out: o['rate'] *= 900 / alive
     return out
 
 
@@ -190,7 +212,9 @@ def spec_lines(sys_):
     for k, s in enumerate(sys_):
         donor, idx = KIT[s['kit']]
         c = s['col']; pk = [min(1.0, x * s['hot']) for x in c]
-        L += [f"sys {s['name']} {VFX}{donor} {idx} m{k}", f"set rate {s['rate']}", 'set life {} {}'.format(*s['life']),
+        if s['kit'] == 'streak': L.append(f"sys {s['name']} {VFX}{donor} {idx} m{k}"); L.append(f"set tex {STREAK_TEX}"); L.append(f"set rate {s['rate']}")
+        else: L += [f"sys {s['name']} {VFX}{donor} {idx} m{k}", f"set rate {s['rate']}"]
+        L += [ 'set life {} {}'.format(*s['life']),
               'set size {} {}'.format(*s['size']), 'set speed {} {}'.format(*s['speed']), f"set grav {s['grav']}",
               'set scale {} {}'.format(*s['scale']), 'set c1 {:.3f} {:.3f} {:.3f} 0'.format(*c),
               'set c2 {:.3f} {:.3f} {:.3f} {:.3f}'.format(*pk, s['alpha']), 'set c3 {:.3f} {:.3f} {:.3f} 0'.format(*c), 'set fade {} {}'.format(*s['fade'])]
@@ -206,7 +230,12 @@ def build(key):
     nif = MESH / model
     src = WORK / 'src' / (key + '.nif')
     if not src.exists(): shutil.copy(nif, src)     # (his approved model as it stood before this remake)
-    drops = ['Emit_', 'PSYS', '_et1', '_et2', '_et3'] + ([] if key in KEEP_EXT else ['_ext'])
+    # (Dec 18: the class weapons' tiers "Same as now" - each tier's own inner glow shell (_et<n>0) and the Carian Wand's casting stars kept;
+    # only the old outside wraps of a tier (_et<n>1, _et<n>2) give way to the particles)
+    drops = ['Emit_', 'PSYS'] + ([] if key in KEEP_EXT else ['_ext'])
+    drops += [f't{t}_{w}_' for t in range(4) for w in 'if']   # (Dec 18: the Dec 15 systems were named t<n>_<i|f>_<kind> - they had stayed, stacked under the new)
+    if key in ('sickle', 'necroscythe'): drops += ['_et11', '_et12', '_et21', '_et22', '_et31', '_et32']
+    elif key != 'carianwand': drops += ['_et1', '_et2', '_et3']
     job = WORK / f'{key}_drop.job'
     job.write_text(f'base {src}\nout {nif}\n' + ''.join(f'drop {d}\n' for d in drops))
     r = subprocess.run([str(TOOLS / 'fxwrite'), str(job)], capture_output=True, text=True)
@@ -239,6 +268,9 @@ def dds_png(rel, name, kind):
     if kind == 'g':
         g = cand.with_name(cand.name.replace('_d.dds', '_g.dds')) if cand else None
         im = I.open(g).convert('RGB') if g and g.exists() else I.new('RGB', (4, 4))
+        # (Dec 18: in game the lit cracks and runes are the glow shells laid over this faint underglow, breathing up to full; the preview
+        # draws the solid model only, so its underglow is raised to the shells' light at the top of a breath)
+        im = I.eval(im, lambda v: min(255, v * 4))
     elif kind == 'n':
         nn = cand.with_name(cand.name.replace('_d.dds', '_n.dds')) if cand else None
         im = I.open(nn).convert('RGBA') if nn and nn.exists() else I.new('RGBA', (4, 4), (128, 128, 255, 60))

@@ -1091,6 +1091,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   images, video and sound - no 3D models (checked Dec 18). Then (01:05): "All of the above ask as many questions as you need don't
   assume anything and always show preview of final draft for approval" - every weapon a new idea, his 30 picks in
   notes/vfx_remake_dec18.md (Inside + outside, calm idle / flare in fight, class tiers as now, one reel beside his pictures).
+- **Reel 1 of the remake (Dec 18, ~02:30, his picks):** **Good direction, go stronger** and **Inside glow missing** (light the cracks, runes and
+  glyphs on the models too) - "Make the particles very fine tiny in larger quantity without costing a lot of fps I also like the motion blur
+  when the particles are moving. The effects need more oomf now"; the mist effects **Both mixed** (thicker mist plus fine particles); the
+  Dragonborn Cloak **Keep, put in game**.
+- **Flat heads; polish every model (Dec 18, 02:40):** "some of the weapon models head of the weapon looks flat like a pancake but the handle is
+  the size it should be. Make sure ALL of the weapon models get a polish to make sure they look as good as possible".
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

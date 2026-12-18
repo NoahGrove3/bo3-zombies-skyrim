@@ -942,12 +942,29 @@ def _texel(img, UV):
 #   runes   the dark engraved glyphs down the blade's middle (the Mistblade; the Grief Blade with its red lines too)
 #   veins   the pale frost cracks over the head and down the shaft (Eclipse)
 #   katana  the gold runes down the blade lit; the fire flowing along the tempered edge (the flow layer only, never a painted stripe)
-GLOWMODE = {'dragonslayer': 'katana', 'mistblade': 'runes', 'griefblade': 'runes', 'eclipse': 'veins'}
+GLOWMODE = {'dragonslayer': 'katana', 'mistblade': 'runes', 'griefblade': 'runes', 'eclipse': 'veins',
+            # (Dec 18, his "Inside glow missing" on reel 1 of the effects remake: the cracks, runes and glyphs of the ones that had none lit -
+            # each mode tried on his picture first: the ice's rime cracks, the glyphs down a fuller, the green runes by their colour, the
+            # carved runes of a head or shaft)
+            'glacier': 'veins:0.12', 'lanternwick': 'veins:0.12', 'windcutter': 'runes', 'sacrifice': 'runes',
+            'keyhammer': 'hue:0.3,1,0.6', 'sealbreaker': 'hue:0.3,1,0.3', 'nightcaller': 'carve:0.16', 'arcanemaul': 'carve:0.22', 'fushammer': 'carve:0.22'}
 
 
 def glow_mode(key, f, wbt=None):
     """(vio, flowmask or None) for a GLOWMODE weapon: f its colour 0..1 (RGB), wbt its blade weight (None on the turned grip)"""
     mode = GLOWMODE[key]; H_, W_ = f.shape[:2]; lum = f.mean(-1).astype(np.float32)
+    mode, _, arg = mode.partition(':')
+    if mode in ('hue', 'carve'):   # (Dec 18) by colour, or the carved grooves, on the blade/head and the turned shaft alike
+        if mode == 'hue':
+            c = f - f.mean(-1, keepdims=True); t = np.array([float(v) for v in arg.split(',')], np.float32); t = t - t.mean(); t /= np.linalg.norm(t)
+            m = np.clip(((c * t).sum(-1) - 0.05) / 0.08, 0, 1) * np.clip((f.max(-1) - 0.22) / 0.2, 0, 1)
+        else:
+            k = max(5, int(round(max(H_, W_) / 90))) | 1
+            bh = cv2.morphologyEx(lum, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) - lum
+            m = np.clip((bh - float(arg)) / 0.08, 0, 1)
+            if wbt is not None: m = m * (wbt > 0.5)
+        m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.6)
+        return m, cv2.GaussianBlur(m, (0, 0), 1.5) * 0.7
     if wbt is None:   # (the turned shaft: only Eclipse's cracks run down it)
         if mode != 'veins': return np.zeros((H_, W_), np.float32), None
         reg = np.ones((H_, W_), bool)
@@ -972,7 +989,7 @@ def glow_mode(key, f, wbt=None):
         th = lum - cv2.morphologyEx(lum, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
         cool = (f[..., 2] >= f[..., 0] - 0.03)   # (the white-blue cracks, not the gold)
         inner = cv2.erode(reg.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) if wbt is not None else ((u > 0.12) & (u < 0.88))
-        t0 = 0.06 if wbt is not None else 0.13   # (the turned shaft: only its clearest cracks - its wrap's own highlights left dark)
+        t0 = (float(arg) if arg else 0.06) if wbt is not None else 0.13   # (the turned shaft: only its clearest cracks - its wrap's own highlights left dark)
         m = np.clip((th - t0) / 0.08, 0, 1) * cool * inner
         m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.6)
         return m, cv2.GaussianBlur(m, (0, 0), 1.5) * 0.7

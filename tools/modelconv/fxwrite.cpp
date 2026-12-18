@@ -126,6 +126,17 @@ int main(int argc, char** argv)
 			for (auto* sh : nif.GetShapes()) if (sh->name.get().find(d) != std::string::npos) gone.push_back(sh);
 			for (auto* sh : gone) nif.DeleteShape(sh);
 			if (!gone.empty()) printf("dropped %zu shape(s) named *%s*\n", gone.size(), d.c_str());
+			// (Dec 18) and the nodes so named, with all under them - a particle system grafted under its own PSYS_ node is no shape
+			size_t nn = 0;
+			for (auto* nd : nif.GetNodes()) {
+				auto& ch = nd->childRefs; std::vector<uint32_t> keep; bool any = false;
+				for (auto& r : ch) {
+					auto* c = nif.GetHeader().GetBlock<NiNode>(r);
+					if (c && c->name.get().find(d) != std::string::npos) { ++nn; any = true; } else keep.push_back(r.index);
+				}
+				if (any) ch.SetIndices(keep);
+			}
+			if (nn) { nif.DeleteUnreferencedBlocks(); printf("dropped %zu node(s) named *%s*\n", nn, d.c_str()); }
 		}
 	} else {
 		nif.Create(NiVersion::getSSE());
