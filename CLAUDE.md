@@ -1290,3 +1290,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   orange flame along the edge, Drain crimson-violet wisps drawn back to you, Paralysis pale cyan sparks, Frenzy hot magenta smoke; a
   poisoned zombie **matching fine particles** on its body (as the acid's poison hit); the risen dead **violet eyes + mist** (the
   Necromancer's dark violet mist off it, violet eyes, your violet bar over it); order **class redesign first**, then the egg fixes.
+  (Dec 18, 18:42) "make a emblem. It looks really high quality for all of the debuff effects in the game, and any weapon that causes the
+  debuff effect should have that little icon next to what the debuff does and how long it lasts, as well as the name of the debuff in
+  the weapons card in the inventory, so that players know what the icons mean." CC (paralysis, frenzy, frozen solid) keeps its own time
+  under the Alchemist's +10 s (his pick **Damage/slow only**).
