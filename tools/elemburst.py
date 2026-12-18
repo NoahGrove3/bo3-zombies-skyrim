@@ -27,6 +27,9 @@ EL = {
     # (Noah: the Shadowflame's purple pinwheels at every hit looked wrong) violet fire: Skyrim's own fire flipbook through
     # tools/realfire.py's violet ramp
     'shadowfire': ('emberstring', '0.95,0.8,1', ('0.62,0.3,1', '0.55,0.2,1', '0.7,0.4,1'), '0.45,0.1,0.9'),
+    # (Dec 17, his game: "The arcane touch has a blue hand effect, but the attack shows up as red. Make sure the attack shows up as
+    # blue") the arcane's own: the void's churning vortex in the arcane blue of its hand
+    'arcane': ('vortex', '0.85,0.92,1', ('0.35,0.55,1', '0.28,0.45,1', '0.45,0.65,1'), '0.15,0.3,1'),
     'gold':  ('dawnspire', '1,0.97,0.75', ('1,0.82,0.25', '1,0.75,0.15', '1,0.9,0.45'), '0.95,0.6,0.08'),
 }
 

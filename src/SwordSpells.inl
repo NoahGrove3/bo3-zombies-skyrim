@@ -6,7 +6,7 @@
 
 enum SwordKind : int { kFlameTouch, kFrostTouch, kShockTouch, kSunTouch, kArcaneTouch, kGaleTouch, kSwordKinds };
 constexpr const char* kSwordName[kSwordKinds] = { "Flame Touch", "Frost Touch", "Shock Touch", "Sun Touch", "Arcane Touch", "Gale Touch" };
-constexpr int kSwordElem[kSwordKinds] = { 0, 1, 2, 4, 6, 3 };   // (Gun::ElemBurst's elements: fire, frost, shock, sun, void-arcane, wind)
+constexpr int kSwordElem[kSwordKinds] = { 0, 1, 2, 4, 12, 3 };   // (Gun::ElemBurst's elements: fire, frost, shock, sun, arcane blue (Dec 17: "the attack shows up as red" - was the void's), wind)
 
 RE::SpellItem* SwordSpell(int a_k)
 {

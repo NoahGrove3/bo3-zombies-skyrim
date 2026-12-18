@@ -7,10 +7,10 @@
 | 3 | Echo Altar: no particles | found: the motes were 1-2 cm across in the game (a pixel from the path) - every altar particle 3.5x bigger, the idle motes 3-4x as many |
 | 4 | Heart stone: sides between the faces too thick, textures a little smeared - 4K, as good as the base | to rebuild: closed solid (no side wall), 4K |
 | 5 | (praise) the altar base and pillars look great | - |
-| 6 | Catalyst wand: a usage (charge) bar in the middle of the screen and on its inventory card - it's unlimited, so no bar | to do |
-| 7 | Catalyst wand: textures smeared, worst round the crystal | to do |
+| 6 | Carian Wand ("carrying wand"): a usage (charge) bar in the middle of the screen and on its inventory card - it's unlimited, so no bar | to do |
+| 7 | Carian Wand: textures smeared, worst round the crystal | to do |
 | 8 | All models need a fine polish so they're consistent and look fantastic | to do (after the wand) |
-| 9 | Catalyst wand not centred on the inventory card | to do |
+| 9 | Carian Wand not centred on the inventory card | to do |
 | 10 | Every modded model in the inventory not centred over the card - fix all of them | to do |
 | 11 | Spellsword Gale Touch: no visual (has sound) | to do |
 | 12 | Arcane Touch: blue hand, but the attack shows red - make it blue | to do |

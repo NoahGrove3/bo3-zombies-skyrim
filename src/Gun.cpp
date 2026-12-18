@@ -4463,13 +4463,14 @@ namespace coa
 		}
 		void  ElemBurst(int a_elem, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life)
 		{
-			static constexpr const char* kName[12] = { "fire", "frost", "shock", "wind", "sun", "blood", "void", "poison", "gold", "shadowfire", "holy", "crimson" };
-			if (a_elem < 0 || a_elem >= 12) return;
-			{ static constexpr int kFe[12] = { 0, 1, 2, -1, 5, 6, 7, 3, 5, 0, 5, 6 }; NoteElemAt(a_at, kFe[a_elem]); }
+			// (Dec 17: 12 arcane - the Arcane Touch's blue, tools/elemburst.py)
+			static constexpr const char* kName[13] = { "fire", "frost", "shock", "wind", "sun", "blood", "void", "poison", "gold", "shadowfire", "holy", "crimson", "arcane" };
+			if (a_elem < 0 || a_elem >= 13) return;
+			{ static constexpr int kFe[13] = { 0, 1, 2, -1, 5, 6, 7, 3, 5, 0, 5, 6, 7 }; NoteElemAt(a_at, kFe[a_elem]); }
 			QueueFx(std::string("CurseOfAlduin\\fx\\burst_") + kName[a_elem] + ".nif", a_at, a_scale, a_delay, a_life, false);
 			// (Noah, Dec 6: "Every hit lands" - an impact, a sound, a reaction) a burst no sound of its own came with is heard too: its
 			// element's, quietly (one every 90 ms at most, never over a sound just played for it)
-			static constexpr const char* kSnd[12] = { "fireball", "frost", "runeshock", "shoutarea", "light", "bloodplague", "dark", "poisongas", "light", "fireball", "turnundead", "bloodplague" };
+			static constexpr const char* kSnd[13] = { "fireball", "frost", "runeshock", "shoutarea", "light", "bloodplague", "dark", "poisongas", "light", "fireball", "turnundead", "bloodplague", "dark" };
 			auto sound = [snd = std::string(kSnd[a_elem]), a_at, v = std::clamp(0.25f + 0.3f * a_scale, 0.25f, 0.6f)] {
 				static auto last = std::chrono::steady_clock::time_point{};
 				const auto now = std::chrono::steady_clock::now();

@@ -7532,6 +7532,18 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(0.0));
 						hud->uiMovie->SetVariable((std::string(v) + "._visible").c_str(), RE::GFxValue(false));
 					}
+					// (Dec 17, his game: "When I equip the [Catalyst] wand, the usage bar for it pops up in the middle of my screen ...
+					// but it's unlimited") Skyrim's charge meters hidden while either hand holds one of ours (their charge never runs down)
+					{
+						auto ours = [](RE::TESForm* f) { return f && f->GetFile(0) && f->GetFile(0)->GetFilename() == gen::kPlugin; };
+						auto* pc = RE::PlayerCharacter::GetSingleton();
+						const bool hide = pc && (ours(pc->GetEquippedObject(false)) || ours(pc->GetEquippedObject(true)));
+						for (const char* v : { "_root.HUDMovieBaseInstance.LeftChargeMeterAnim", "_root.HUDMovieBaseInstance.RightChargeMeterAnim",
+							     "_root.HUDMovieBaseInstance.ChargeMeterBaseAlt", "_root.HUDMovieBaseInstance.ChargeMeterBase",
+							     "_root.HUDMovieBaseInstance.LeftChargeMeter", "_root.HUDMovieBaseInstance.RightChargeMeter" }) {
+							hud->uiMovie->SetVariable((std::string(v) + "._alpha").c_str(), RE::GFxValue(hide ? 0.0 : 100.0));
+						}
+					}
 					if (static bool told = false; !told) {
 						told = true;
 						for (const char* v : { "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutMeterInstance", "_root.HUDMovieBaseInstance.CompassShoutMeterHolder.ShoutMeterBarAlt" }) {

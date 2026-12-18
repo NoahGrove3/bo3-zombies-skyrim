@@ -240,10 +240,15 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		Gun::Knock(a_target, 0.25f);
 	} else if (cls == 3 && !a_power) {
 		// Spellthrust: each thrust carries the spell in your other hand - fire burns, frost slows, shock arcs to one more
-		const int el = SsEl();
-		static constexpr const char* kImp[5] = { "impact_fire", "impact_frost", "impact_shock", "impact_holy", "impact_arcane" };
-		Gun::BakedAt(kImp[std::clamp(el, 0, 4)], a_target->GetPosition() + RE::NiPoint3{ 0, 0, -10.0f });
-		SsTouch(a_target, el, pw, true);
+		// (Dec 17, his picks) the spell beside the blade: a touch lays itself; a spell that flies has flown from the swing (RapierLight);
+		// any other bursts on the one cut, in its element; no spell - a plain cut
+		const int el = Classes::SpellswordElement();
+		auto* sp = Classes::BesideBlade();
+		if (el >= 0 && (SwordImbued() >= 0 || (sp && !RapierFlies(sp)))) {
+			Gun::ElemBurst(RapierBurstEl(el), Gun::FoeCentre(a_target), 0.35f, 0.0f, 0.4f);
+			if (SwordImbued() >= 0) SsTouch(a_target, SsEl(), pw, true);
+			else if (auto* pl = RE::PlayerCharacter::GetSingleton()) CastFrom(pl, sp, a_target);
+		}
 	}
 }
 
@@ -357,6 +362,64 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 }
 
 // ---- a swing (hit or miss): the Alchemist's sweep, and each class's Heavy
+// ---- (Dec 17, his game, his picks) the Spellbound Rapier and any spell beside it: "the light attack should do the [spell] ... whichever is
+// in the left hand. And it should be a normal sword if there's not another spell in the other hand. It should be able to do any spell" -
+// his pick "Both, by spell type": a spell that flies (aimed, cast once) flies from the blade on each light swing, paid in its magicka;
+// any other (a touch, a stream, a ward, one on yourself) bursts on what the blade cuts. The heavy: his pick "Elemental wave" - a sweeping
+// slash throws a wave of the held element in a line ahead.
+bool RapierFlies(RE::SpellItem* a_sp)
+{
+	return a_sp && a_sp->GetDelivery() == RE::MagicSystem::Delivery::kAimed && a_sp->GetCastingType() == RE::MagicSystem::CastingType::kFireAndForget;
+}
+int RapierBurstEl(int a_el) { static constexpr int k[6] = { 0, 1, 2, 4, 12, 3 }; return k[std::clamp(a_el, 0, 5)]; }   // (Gun::ElemBurst's)
+void RapierLight(RE::PlayerCharacter* a_p)
+{
+	auto* sp = Classes::BesideBlade();
+	if (!sp || SwordKindOf(sp->GetFormID()) >= 0 || !RapierFlies(sp)) return;
+	auto* av = a_p->AsActorValueOwner();
+	const float cost = sp->CalculateMagickaCost(a_p);
+	if (av->GetActorValue(RE::ActorValue::kMagicka) < cost) return;   // (out of magicka: a plain cut)
+	auto* mc = a_p->GetMagicCaster(RE::MagicSystem::CastingSource::kRightHand);
+	if (!mc) return;
+	av->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kMagicka, -cost);
+	// (cast from the blade's hand, at the blade's swing - Skyrim's own projectile, its own hit and its own numbers)
+	Tasks::Later(0.12f, [sp] {
+		auto* pl = RE::PlayerCharacter::GetSingleton();
+		if (auto* c = pl ? pl->GetMagicCaster(RE::MagicSystem::CastingSource::kRightHand) : nullptr) c->CastSpellImmediate(sp, false, nullptr, 1.0f, false, 0.0f, pl);
+	});
+	if (static int said = 0; said++ < 20) logger::info("rapier: {} flown from the blade ({:.0f} magicka)", sp->GetName(), cost);
+}
+void RapierWave(RE::PlayerCharacter* a_p, float a_pw, int a_t)
+{
+	auto* sp = Classes::BesideBlade();
+	const int el = Classes::SpellswordElement();
+	if (el < 0) return;   // (no spell: a plain heavy blow)
+	const RE::NiPoint3 me = a_p->GetPosition(), fwd = MoveFwd(a_p);
+	const int be = RapierBurstEl(el);
+	const float reach = 700.0f + 70.0f * static_cast<float>(a_t);   // (10 m and more each tier)
+	const int steps = 7;
+	for (int i = 0; i < steps; ++i) {
+		const float d = reach * (0.18f + 0.82f * static_cast<float>(i) / static_cast<float>(steps - 1));
+		const RE::NiPoint3 at = me + fwd * d + RE::NiPoint3{ 0, 0, 60.0f };
+		const float delay = 0.1f + 0.05f * static_cast<float>(i);
+		Gun::ElemBurst(be, at, 0.45f + 0.05f * static_cast<float>(i), delay, 0.5f);
+		Tasks::Later(delay, [at, a_pw, el, sp] {
+			Gun::AreaHurt(at, 120.0f, 0.12f * a_pw, "");
+			auto* pl = RE::PlayerCharacter::GetSingleton();
+			for (auto* f : NearFoes(at, 130.0f, 6)) {
+				if (const int k = SwordImbued(); k >= 0) SwordTouch(f, k, SwordTier(k), 0.02f * a_pw, false);
+				else if (sp && pl) CastFrom(pl, sp, f);
+				Gun::Knock(f, 0.35f);
+			}
+			(void)el;
+		});
+	}
+	static constexpr gen::Sound kSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
+		gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };
+	const RE::NiPoint3 at = me + fwd * 200.0f;
+	Gun::Sfx(kSnd[std::clamp(el, 0, 5)], &at, 0.9f, 0.1f);
+	logger::info("rapier: Elemental wave (element {}, tier {})", el, a_t);
+}
 void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 {
 	auto* p = RE::PlayerCharacter::GetSingleton();
@@ -364,6 +427,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	const int t = std::clamp(Kit::TierOfWeapon(a_w), 0, 3);
 	const float pw = MovePw(a_w);
 	const RE::NiPoint3 me = p->GetPosition(), fwd = MoveFwd(p);
+	if (a_cls == 3 && !a_power) { if (t >= 1) RapierLight(p); return; }
 	if (a_cls == 2 && !a_power) {
 		// (the sickle's Hooking Slash works on contact: MovesHit)
 		// Acid Ball (Noah, Dec 9, 21:51: "shoot acid balls that explode on impact and give the acid debuff to enemies within 5m of the
@@ -437,25 +501,8 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 	}
 	if (t < kHeavyTier) { if (static int said = 0; said++ < 20) logger::info("moves: heavy at tier {} - its heavy waits for Tier II", t); return; }
 	if (a_cls == 3) {
-		// Spell Pillar: a pillar of your element pours down on the one you strike (the nearest just ahead)
-		const int el = SsEl();
-		RE::NiPoint3 at = me + fwd * 170.0f;
-		float best = 1e9f;
-		for (auto* f : NearFoes(me + fwd * 150.0f, 280.0f, 12)) {
-			const float d = f->GetPosition().GetDistance(me);
-			if (d < best) best = d, at = f->GetPosition();
-		}
-		// (Noah, Nov 27: the heavy "looks very poor in game but looks fantastic in the workshop preview") the preview's own pillar, baked
-		static constexpr const char* kPillar[5] = { "pillar_fire", "pillar_frost", "pillar_shock", "pillar_holy", "pillar_arcane" };
-		Gun::BakedAt(kPillar[el], at, Gun::kBakedScale * (1.0f + 0.1f * static_cast<float>(t - 2)));
-		// (Noah, Nov 27: "casting 2 beams instead of one") the pillar alone - no bolts of our own laid down beside it
-		static constexpr const char* kSnd[5] = { "fireball", "frost", "runeshock", "lightmassive", "shockmass" };
-		Gun::BlastSound(kSnd[el], at, 0.9f);
-		const float r = 260.0f + 40.0f * t;
-		Tasks::Later(0.4f, [at, r, el, pw] {
-			Gun::AreaHurt(at, r, 0.5f * pw, "");
-			for (auto* f : NearFoes(at, r, 16)) { SsTouch(f, el, pw, false); Gun::Knock(f, 0.5f); }
-		});
+		// (Dec 17, his pick "Elemental wave" - in the Spell Pillar's place) a wave of the held element through a line ahead
+		RapierWave(p, pw, t);
 		return;
 	}
 	if (a_cls == 0) {

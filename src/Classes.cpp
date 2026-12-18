@@ -4461,9 +4461,9 @@ namespace coa::Classes
 				{ "Tier I - Hooking Slash: each light blow that lands coats the dead in acid - a strong burn for 5 s, renewed by every hit.",
 				  "Tier II - Acid Ball: a light swing throws a glob of acid where you look; it bursts on what it strikes, a quarter of a zombie's health and the acid's burn to all within 5 m (every 2 s).",
 				  "Legendary - Acid Shockwave: a heavy blow sends a ring of acid out 5 m round you - half a zombie's health and the burn to each (every 5 s)." } },
-			{ "Spellbound Rapier", "The Spellsword's own Daedric rapier. Its moves follow the spell in your other hand.",
-				{ "Tier I - Spellthrust: each thrust that lands carries the spell - fire burns, frost slows, shock arcs to one more.",
-				  "Tier II - Spell Pillar: your heavy attack pours a pillar of your element down on the one ahead.",
+			{ "Spellbound Rapier", "The Spellsword's own rapier. Hold any spell in your other hand and the blade wears its element; with none it is plain steel.",
+				{ "Tier I - Spellthrust: a spell that flies leaves the blade with every light swing (its magicka); any other bursts on what you cut.",
+				  "Tier II - Elemental Wave: your heavy attack throws a wave of the held element through a line 10 m ahead.",
 				  "Tier III - Spell Aegis: block, and your element shields you from blows in front; at the 4th it bursts outward over the dead round you (6 s to form again)." } },
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
 			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
@@ -4611,7 +4611,13 @@ namespace coa::Classes
 		}
 		if (!field) field = "effects";
 		RE::GFxValue cur;
-		const bool same = card->obj.GetMember(field, &cur) && cur.IsString() && cur.GetString() && want == cur.GetString();
+		bool same = card->obj.GetMember(field, &cur) && cur.IsString() && cur.GetString() && want == cur.GetString();
+		// (Dec 17, his game: Herbalist's Sickle III "The description also says undefined" - its words were in one field and the card
+		// showed the other, still "undefined": never left alone while either field reads blank or undefined)
+		for (const char* f : { "description", "effects" }) {
+			RE::GFxValue v;
+			if (card->obj.GetMember(f, &v) && (!v.IsString() || !v.GetString() || !v.GetString()[0] || std::string_view(v.GetString()).find("undefined") != std::string_view::npos)) same = false;
+		}
 		// (Noah, Dec 5: "the description for the scythe says undefined" - the card's charge taken away left the enchanted weapon's card
 		// reading a charge that wasn't there) its charge kept, full
 		RE::GFxValue ch;
@@ -4624,7 +4630,7 @@ namespace coa::Classes
 		// fields hold it, so whichever the card shows has the words
 		for (const char* f : { "description", "effects" }) {
 			RE::GFxValue v;
-			if (std::strcmp(f, field) != 0 && (!card->obj.GetMember(f, &v) || !v.IsString() || !v.GetString() || !v.GetString()[0] || std::string(v.GetString()) == "undefined")) card->obj.SetMember(f, text);
+			if (std::strcmp(f, field) != 0 && (!card->obj.GetMember(f, &v) || !v.IsString() || !v.GetString() || !v.GetString()[0] || std::string_view(v.GetString()).find("undefined") != std::string_view::npos)) card->obj.SetMember(f, text);
 		}
 		if (card->obj.HasMember("charge")) card->obj.SetMember("charge", RE::GFxValue(100.0));
 		menu->uiMovie->Invoke("_root.Menu_mc.UpdateItemCardInfo", nullptr, &card->obj, 1);
@@ -6297,4 +6303,47 @@ namespace coa::Classes
 
 // (Dec 16: "the spellsword needs to have the color of whatever element is in the other hand if there is no spell in the other hand it should
 // be grey") the touch beside the blade, for the Rapier's look (src/WeaponFx.cpp)
-namespace coa::Classes { int SpellswordElement() { return SwordImbued(); } bool DeathMarked(RE::Actor* a_a) { return Marked(a_a); } }
+// (Dec 17, his game: "It should be able to do any spell, not just the touch ones. So I should be able to hold Fireball on my left hand, and
+// my light attack with my Spellbound Rapier should cast the Fireball with the fire visual effect on the blade") any spell beside the
+// blade gives it an element: a touch its own; any other by what it does (fire, frost, shock by the resistance it meets; the rest by name)
+namespace coa::Classes
+{
+	RE::SpellItem* BesideBlade()
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (!p) return nullptr;
+		for (bool left : { true, false }) {
+			auto* o = p->GetEquippedObject(!left);
+			auto* w = o ? o->As<RE::TESObjectWEAP>() : nullptr;
+			if (!w || w->IsBow() || w->IsCrossbow() || w->IsStaff()) continue;
+			if (auto* f = p->GetEquippedObject(left); f && f->Is(RE::FormType::Spell)) return f->As<RE::SpellItem>();
+		}
+		return nullptr;
+	}
+	int ElementOfSpell(RE::SpellItem* a_sp)
+	{
+		if (!a_sp) return -1;
+		if (const int k = SwordKindOf(a_sp->GetFormID()); k >= 0) return k;
+		std::string nm = a_sp->GetName() ? a_sp->GetName() : "";
+		std::transform(nm.begin(), nm.end(), nm.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+		for (auto* e : a_sp->effects) {
+			if (!e || !e->baseEffect) continue;
+			switch (e->baseEffect->data.resistVariable) {
+			case RE::ActorValue::kResistFire: return 0;
+			case RE::ActorValue::kResistFrost: return 1;
+			case RE::ActorValue::kResistShock: return 2;
+			default: break;
+			}
+		}
+		for (auto [w, el] : { std::pair{ "fire", 0 }, { "flame", 0 }, { "ember", 0 }, { "frost", 1 }, { "ice", 1 }, { "rime", 1 }, { "shock", 2 },
+			     { "lightning", 2 }, { "spark", 2 }, { "storm", 2 }, { "sun", 3 }, { "light", 3 }, { "holy", 3 }, { "gale", 5 }, { "wind", 5 } })
+			if (nm.find(w) != std::string::npos) return el;
+		return 4;   // (arcane, void, poison and the rest: the arcane look)
+	}
+	int SpellswordElement()
+	{
+		if (const int k = SwordImbued(); k >= 0) return k;
+		return ElementOfSpell(BesideBlade());
+	}
+	bool DeathMarked(RE::Actor* a_a) { return Marked(a_a); }
+}

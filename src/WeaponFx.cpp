@@ -610,7 +610,7 @@ namespace coa::WeaponFx
 				const auto el = n.find("_el");
 				if (el != npos && el + 3 < n.size() && n[el + 3] >= '0' && n[el + 3] <= '9') {
 					const int want = n[el + 3] - '0', has = Classes::SpellswordElement();
-					return t == a_tier && (want == 9 ? has < 0 : has == want) && (!cast || a_casting) ? 1 : 0;
+					return t == a_tier && want != 9 && has == want && (!cast || a_casting) ? 1 : 0;   // (Dec 17, his pick: no spell in the other hand - plain steel, no look)
 				}
 				return t == a_tier && t >= 2 && (!cast || a_casting) ? 1 : 0;
 			}
@@ -732,7 +732,7 @@ namespace coa::WeaponFx
 						bool show = true;
 						if (cast) show = show && casting;
 						if (tiered) show = show && tier == n[et + 3] - '0';
-						if (elem) { const int want = n[el + 3] - '0', has = Classes::SpellswordElement(); show = show && (want == 9 ? has < 0 : has == want); }
+						if (elem) { const int want = n[el + 3] - '0', has = Classes::SpellswordElement(); show = show && want != 9 && has == want; }
 						PsysFadeTo(ch.get(), show, a_dt);
 					}
 					for (auto* c = ch->GetControllers(); c; c = c->next.get()) c->frequency = speed[hand];

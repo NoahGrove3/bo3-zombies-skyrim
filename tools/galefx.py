@@ -35,8 +35,10 @@ def build(name, points, styles):
 if __name__ == '__main__':
     # the gust's face: a spread of points across the way it flies (+Y), 30 wide and 20 high - its streaks the trail it leaves
     gust = [(x, 0.0, z) for x in range(-15, 16, 5) for z in (-10, -3, 4, 10)]
-    build('gale_gust', gust, [(MIST, 200, 0.38, 0.1, 2.8, 0.8, 8, 6, 0, 2.2, PALE, 0.42),
-                              (SPARK, 70, 0.42, 0.12, 0.32, 0.08, 22, 10, -4, 0.3, WHITE, 0.8)])
+    # (Dec 17, his game: "the gale touch has no visual, but it has sound effects" - its streaks were a third of a metre and pale, its
+    # motes a centimetre: unseen in the game) the gust's air three times the size and stronger, its motes big enough to read
+    build('gale_gust', gust, [(MIST, 260, 0.45, 0.1, 8.5, 2.4, 8, 6, 0, 6.5, PALE, 0.6),
+                              (SPARK, 110, 0.5, 0.12, 1.2, 0.3, 22, 10, -4, 1.0, WHITE, 0.95)])
     ring = [(5 * math.cos(a), 5 * math.sin(a), 0.0) for a in [i * math.pi / 6 for i in range(12)]]
-    build('gale_hand', ring, [(MIST, 26, 0.6, 0.15, 1.3, 0.3, 6, 3, 3, 1.6, PALE, 0.32),
-                              (SPARK, 20, 0.5, 0.15, 0.24, 0.06, 9, 4, 4, 0.3, WHITE, 0.75)])
+    build('gale_hand', ring, [(MIST, 34, 0.6, 0.15, 3.2, 0.8, 6, 3, 3, 3.8, PALE, 0.45),
+                              (SPARK, 26, 0.5, 0.15, 0.8, 0.2, 9, 4, 4, 0.9, WHITE, 0.9)])
