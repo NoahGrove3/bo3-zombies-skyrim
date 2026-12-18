@@ -1081,6 +1081,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   textured from the side view itself (colour matched to his front picture); a hammer head's top and underside walk into the head's own
   metal; the Keyhammer **crossed** - its front fins a plate and the side view's fins a second plate across it at the handle (a box
   between the two views read as a flat mushroom); the Arcane Maul's glow only on its blue-drawn runes (GLOWMODE 'hue'), its iron plain.
+  His review (Dec 18, ~15:58): Whisper Edge (reel #17) **approved**; "the rest look pretty bad. The detail on the weapons look painted on and
+  unrealistic and the heads look too blocky or don't make sense with the model" (Voice of the Mountain, Keyhammer, Arcane Maul); install
+  **Not yet**.
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
