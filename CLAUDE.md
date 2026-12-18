@@ -1286,3 +1286,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   4 summon slots); the blade poisons **Magicka, low** (about 30 magicka a coat); the Alchemist's +10 s **only debuffs on enemies** (the
   60 s coating is not stretched); the egg and boss that leaned on the six brews **Six poisons instead** (Craft the Wand: the six
   poison-wrapped dead each killed with the matching blade poison; the Matriarch swirls the six poisons' colours).
+  The looks (Dec 18, ~18:50, his picks): the coatings **my suggested set** - Bleed deep red drips, Weakness sickly yellow haze, Fire oil
+  orange flame along the edge, Drain crimson-violet wisps drawn back to you, Paralysis pale cyan sparks, Frenzy hot magenta smoke; a
+  poisoned zombie **matching fine particles** on its body (as the acid's poison hit); the risen dead **violet eyes + mist** (the
+  Necromancer's dark violet mist off it, violet eyes, your violet bar over it); order **class redesign first**, then the egg fixes.
