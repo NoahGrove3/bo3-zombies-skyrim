@@ -1129,6 +1129,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   approved Dec 15-16 - the Bane's spirals, the smoke bands up the scythe and greatblade, the edge wisps - textured from Skyrim's own fire,
   smoke and mist upscaled and sharpened; fine sparks and embers stay particles), motion **Too fast / jittery, Not like real fire, Loops
   visibly** and "Make the VFX 60fps". Install: **Wait for my notes first**, then **Start the fixes now**.
+  Built (143c06aa): every bladed weapon made solid (SOLID/solidify), the three hammers true blocks, our dragon on the Ward-Shield
+  (tools/shielddragon.py), the shaped outside effects back (_ext and the class tier wraps kept; tools/weaponvfx.py keeps only motes and
+  streaks as particles) with Skyrim's own fire/smoke/mist detail (ext_textures skyd; build/skytex from his game, never committed - those
+  ext tiles are git-ignored) flowing 1.7x slower (EXT_SLOW). His review (Dec 18, ~13:50): the shaped effects **All approved**; models
+  "Some need work" - **Hammers still off** and "11,14,17,30 need work on their models" (Piston Lance, Voice of the Mountain, Whisper Edge,
+  Arcane Maul; plus the Keyhammer). Installed with the game closed (Dec 18, 18:52 UTC): 274 models/textures and the plugin of build
+  ef8f5bc7 (no src change since) - everything except those five, which stay as they were in his game until fixed.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
