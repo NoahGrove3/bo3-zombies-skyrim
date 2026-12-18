@@ -1,0 +1,1178 @@
+# The Curse of Alduin: build rules and quality standards
+
+This is Noah's standing context sheet. Read it before any change or new build, and follow
+it without being reminded. When he adds a rule, it goes here, in the same words he used
+where possible. The workshop's Rules tab shows this same sheet.
+
+## 1. Every effect (spells, abilities, weapon looks, impacts, trials, auras)
+
+Latest: Dec 6-7, 2026 ("I keep having to repeat myself").
+
+- **Hyper realistic.** It should look like Skyrim with modern-level visuals. Build it from
+  Skyrim's own full-resolution effect textures and models (or our own made to the same
+  standard). Never blurry, low resolution, or flat-shaded.
+- **Small particle effects.** Use fine sparks, embers, snow, frost crystals, arcs, motes and
+  wisps. Never colored orbs or glowing balls, and never flat cards that read as stickers.
+- **Its shape comes from what it is.** Shape the effect to what makes most sense for the
+  element or for the ability's description. Lightning has real lightning bolts and sparks
+  with blue particles. Fire has real flame. Frost has ice crystals and rime. And so on.
+- **A weapon's effect takes the weapon's shape.** It runs along the edges and form of the
+  model itself. The scythe's shadowflame engulfs the whole blade (Dec 10, 20:35). It isn't a
+  row of separate tiny flames sitting on top of the blade, and it isn't a sheet hung beside it.
+  Quarterstaff effects go only on its two heads, not the handle. Effects come to a point
+  in the weapon's shape, with no hard cut-offs.
+- **No layered duplicates.** Each effect appears once. Never stack the same effect two or
+  three times to make it look bigger.
+- **Never screen-filling.** The target and what's happening must always be visible. No
+  white-outs, no haze over the view, and no blast bigger than the area it hits.
+- **Every weapon and spell gets its own effect.** Build it from that weapon's description
+  and model. Never recycle one effect in a new color.
+- **Effects do damage that matches them.** Each element applies its own debuff with real
+  numbers. For example, Shadowflame applies the Shadowflame debuff: it burns for 2 s and
+  does 2x the damage of the normal fire debuff. Frost slows, shock arcs, and so on. Every
+  effect's numbers are listed in the workshop.
+- **Ours replaces mods.** Where an effect or model comes from another mod, ours replaces it.
+  It must match or beat the original's quality.
+
+## 2. Previews: the workshop's Spells & Abilities tab
+
+- Film every effect in the game. A preview counts only as footage from the game.
+- **Two views for each one:** one close up in first person (Dec 9, his pick), where the effect fills the frame (the weapon's
+  blade or the spell's hand), and one far away in third person, showing the whole move, the target and
+  the result.
+- The setting: a flat open area in daylight, grass hidden, and one zombie in front of you.
+  Nothing blocks the view. The camera is third person (close behind the shoulder for the
+  far view).
+- Your character really performs the move: a real swing, a real cast, a real heavy.
+  Never a block, never a pose. Each clip shows the move it's named for. Two clips must
+  never show the same thing.
+- **Film category by category, in order:** weapon looks, then class weapon moves (each
+  class: light, heavy, special), then relics, Tablet weapons, wonders, flasks, spells
+  (by class and ladder) and casting animations. Never in random order.
+- **Test as the player (Dec 11, 18:26):** "When you're testing be thorough and put yourself in the players shoes so nothing looks or
+  feels broken when it's released" - use the real buttons and the real flow (equip, draw, hold, let go, aim, run out of magicka), never
+  only a dev shortcut, and check how it looks and feels, not just that it fires.
+- **One shot, first person (Dec 11, 18:45):** "to make things quicker you can just film in first person one good shot of each thing you
+  need to show me" - this replaces the close-and-far pair: one good first-person clip per thing.
+- Check every clip myself before it goes into the workshop. Watch the frames and mark
+  anything that breaks these rules as "to redo". Never present a clip that breaks them.
+- Each clip gets Keep / Redo and a note box. Noah's notes are the next build's work.
+
+## 3. Asking and deciding
+
+- Ask multiple-choice questions. Never assume, and never decide for him. Ask as many
+  questions as needed.
+- **Speed without losing quality (Dec 9, his picks, "You've been at this one step for a long time now"):**
+  - **I check it in game first:** before anything reaches him, I look at it in his game myself (hand, bottle, blade, close up)
+    and fix whatever breaks these rules. He only sees what already passes.
+  - **One candidate, not 2-3:** I build my best version from his words and show it; he says Keep or what to change.
+  - **Small calls are mine:** sizes, speeds, brightness and the like, inside these rules - listed in the workshop for him to
+    overrule. Anything new is still asked first.
+  - **Whole batches:** all of a set (e.g. all six flasks, every tier) in one build and one test round, reviewed together.
+- When an effect has no match in a mod or in vanilla Skyrim, ask first.
+- **Never assume a look (Dec 16, 22:37):** "For any model or visual effect don't assume anything always ask me I can make you a
+  reference for what I want or what would look good if you write me a prompt for those items" - every new model or effect: ask him
+  first and give him an ElevenLabs prompt for its reference picture; no placeholder looks chosen by me (not even "small calls").
+- Ask about every new change before it's built.
+
+- **Usage (Dec 17, 13:15, replaces Dec 13's "work lean"):** "You also don't have to worry about my usage because I have the max plan now" -
+  keep going through the work without stopping early to save usage (still one build per round of fixes).
+
+## 4. The workshop (one permanent artifact)
+
+- **Retired (Dec 16, 20:41):** "that workshop is very out of date but I think we are close enough to not need the workshop anymore" - no
+  more workshop updates; status lives in notes/ and the chat. (The rules below stay for the record.)
+
+https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
+
+- Keep every tab current with every build, so nothing old is left over. Whatever it shows
+  as confirmed must match what's in the game. Keep the Systems tab accurate: what's
+  being built, and his ideas still to do.
+- His picks are recorded in DECIDED (History > Decisions you've made). His notes are
+  cleared from their boxes once built and kept in the build history with what was done.
+- It holds an in-game test list grouped by category, a progress-to-Nexus tab and a
+  "mod now" tab listing everything the mod includes.
+- His steps for when he's away go on the To-Do tab.
+
+## 5. Builds, his PC and his files
+
+- **Speed (Dec 8, his picks):** a push builds only the plugin (quick, ~6 min); the full mod zip only with `[full]` in the
+  commit or a hand-started build. Gather every fix from one test round into one build. After a test round, ask all his
+  questions at once. Film each move with one command (`filmmove.sh`).
+- Commit and push everything. Commit messages end with the attribution lines from the
+  session's reminder. Doc-only commits get `[skip ci]`.
+- Install only with the game closed. Close the game at the end of a session and tell him.
+- Never delete his files. Move them to a `_to_delete` folder. (Raw video frames in
+  SKSE\CurseOfAlduin-rec are the exception: he allowed deleting those once they're made
+  into clips.)
+- Never print or commit Party.txt or any key, token or password. The ElevenLabs key file
+  is D:\un_tmp\elevenlabs_key.txt; never print it.
+- Ask before anything that costs money.
+- Don't commit other authors' assets. Name the game's own paths, or link to them.
+- Never invite anyone, post, or send anything from his accounts. If the game opens a
+  Steam invite or the co-op party by mistake, close it.
+
+## 6. Quality bar and the mod's direction
+
+- As high quality as Nolvus, just not as large. It feels like a DLC with a night-time
+  game mode for a normal playthrough.
+- As few other mods required as possible. Only very hard-to-replace mods stay required.
+- Textures are 4K for the wonders and Alduin's Bane and 2K for the rest. Effects run at a
+  smooth 30 fps or better.
+- The whole UI uses one font (Philosopher) in the Ember Tally look. It must be playable
+  on both keyboard/mouse and controller, switching automatically.
+- Night enemies arrive in red beams of light from the sky and give no XP.
+- Art direction (Dec 1): living motion and 4K creature-level detail. A calm idle that
+  flares in fights. Like BO3 Zombies.
+- **Weapon models (Dec 7): "The models you made need to look 99% identical to the
+  references I gave you."** Every small detail in the reference goes on the model, every
+  piece attached (nothing floating or clipping), sharp edges that read as one clean edge,
+  and high-detail textures (never smooth or blocky). Made from his picture as one piece
+  on its outline (Dec 8, section 8; Hunyuan3D-2 is dropped), approved from a turntable. Because the pictures are
+  other people's art, the released models keep the reference's look with small changes so
+  the design is ours (his pick).
+- **Identical to his pictures (Dec 13, 01:52):** "For the models I give you I want you to make it identical to the photo
+  references without losing any quality or small details! Mirror the front with the back and blend the sides so it looks
+  right." Every model from his picture: the picture's full detail at full resolution on the front, the same mirrored on the
+  back, and the sides (the thickness between them) blended from the two faces so no seam or stretched band shows.
+
+## 7. Filming tools (for me)
+
+- `D:\un_tmp\filmmove.sh <class> <tier> <light|heavy|special>`: one class weapon move, close and far, real swings
+  (the right mouse button is the right hand: `hold 1`, never `hold 0`, for the class weapon). `pull`, `specialready`.
+- On the PC: `D:\un_tmp\filmsetup.sh` (open meadow west of Whiterun, grass off, midday,
+  HUD off, third person), `film.sh <name> <secs> "<actions>"`, `shoot.sh`, clips into
+  `D:\un_tmp\clips`.
+- Dev commands: `filmspot`, `filmcam <dist> <side> <up> <ahead> [lookUp]`, `pov 1|3`,
+  `rec`, `spawn`, `face`, `kit <class> <tier>`, `equip`, `hold`, `wondergive`.
+- `clearbodies` (Dec 9) takes the dead away between clips; `PULLD=350 filmmove.sh ...` sets the zombie farther off (projectiles).
+  Three crashes (Dec 8-9) came from ragdoll penetration on zombies pulled close together while being knocked/killed - keep pulled
+  zombies spread apart.
+- `D:\un_tmp\filmspell.sh <spell id> <tap|hold> <name> [tier] [dual]` (Dec 10): one of the Alchemist's spells in the right hand (the
+  sickle in the left), close and far. Spell ids FE034642 Nightshade, 645 Fire Salts, 648 Frost Salts, 64B Void Salts, 64E Deathbell, 651
+  Vampire Dust. `hold 1` casts the right hand, `hold 0` the left. Four filming crashes (Dec 8-10) were in the zombies' combat AI moments
+  after a `pull`: pull now ends the fight before the move and starts it again after (b17fa85). load.sh never presses Enter blind (a lost
+  `mainlist 0` once opened the co-op party): it checks "main list 0 pressed" and only confirms the Continue box once it's shown.
+- Never use `despawn` while filming (it crashed the game on Dec 6). Never use `mainlist`
+  to pick from the main menu without checking the list first (it opened the co-op party
+  and a Steam invite on Dec 6).
+
+## 8. His references
+
+- Before building or remaking an effect, check his reference images and notes for it.
+  They're in Weapons & Effects > Effect references and on each Spells & Abilities card,
+  in the workshop database collection `refs`, keyed by the effect's id. Build from the
+  reference, under these rules.
+- The order of work (Dec 7): wait until he has given all the reference images, then for each
+  category build the effects from his references, test them in the game, then film them
+  (close up and far). Never film before the references are in.
+- **One class at a time (Dec 7):** "Let's go through every class completely before we move on to the next one." The
+  Alchemist first: the scythe, then every tier of the scythe, then everything else in the class (the flasks, its wonder).
+- **The Alchemist's weapon (Dec 7):** the Shadowflame Scythe is dropped ("it doesn't really match the class's color, and it
+  doesn't really make sense with the Alchemist class"). His picks: the **Herbalist's Sickle**, one-handed (the other hand
+  free for flasks), green-glass edge dripping **acid** (armor melts, damage over time grows each hit). New moves: light,
+  quick hooking slashes that stack acid; heavy, a reaping spin that splashes acid round you; special, every 25 kills your
+  next hits melt the dead outright. He sends the reference picture for the model.
+- **Tiers (Dec 7):** "remove ascendant upgrade tiers so it's only base-3, three being legendary max level." Base, Tier I,
+  Tier II, Legendary. The Ascends are removed entirely (his pick): no Ascend upgrade, no Ascend bonuses.
+- **The sickle's acid look (Dec 7):** his pick: **C vapor**, "Smaller at Legendary", and "Make the effect more in the shape
+  of the blade with particle effects and green acid mist coming off of it". Base has none; it grows from Tier I to Legendary.
+- **The sickle's moves (Dec 8):** acid debuff a fast burn (2 s, renewed per hit, no stacks); Light at Tier I, Heavy at Tier II,
+  Special at Legendary; the spin a 4 m ring (50% of a zombie's health); Melt: every 25 kills the next 5 hits melt the dead (a boss
+  takes 2 zombies' worth). One spin per heavy. No class weapon has an ultimate any more.
+- **The sickle, second pass (Dec 8, after seeing it in game):** the move effects "look cheap or flat", are the "wrong idea for
+  acid", and "I don't like the big splash droplet effect": his pick **Sizzle on the zombie** (the struck hisses and smokes, eating
+  in; no splash). The blade look: **Liquid acid coating** (a wet green film on the edge, drops gathering at the tip and falling)
+  in place of the vapor. The skulls on the model "look distorted ... make sure the rest of the weapon model is just as high
+  quality" as the blade, like the reference: his pick **Both** - regenerate the head close up with Hunyuan3D-2, then sharper
+  detail maps on top.
+- **New strategy (Dec 8, his picks):** "The sickle model still looks distorted and the weapon effects dont look right I think we need
+  a new strategy that can make what I want quicker and higher quality. We've been working on this one weapon for 2 days now."
+  Models: **Build from Skyrim parts** (assembled from the game's own high-quality meshes, reshaped and retextured; no more
+  Hunyuan3D-2). Effects: **On the blade itself** (an animated material on the blade's own surface, plus Skyrim's real particle
+  emitters for drips and mist; never a separate shape hung beside it). Approval: **Turntable first** (a spinning close-up render
+  next to his reference; nothing goes into the game until he says it matches). The sickle is redone this way first.
+- **Sickle direction (Dec 8, after two parts turntables):** ready-made parts were the "Wrong direction"; he wants it "Darker, near
+  black" and "Make the blade part of the sickle blend better with the handle and head of the sickle just like how the reference
+  looks". His pick: **Reference outline, Skyrim metal** - one continuous piece cut on the reference's exact outline, clean sharp
+  edges, covered in Skyrim's own black metal and green glass, real Skyrim skulls set in (tools/outlineweapon.py).
+- **Sickle approved, then in game (Dec 8):** the outline model "Looks very well done" (approved from its turntable). In game: "The
+  models textures look stretched in between the faces of each side of the model. And the dripping effect on the weapon tip doesn't
+  look right so let's remake the weapon effect visual for each tier on the sickle make it easy to use Skyrims effects so it doesn't
+  get messed up again. The same process we're refining for making weapon models and effects will be how we make the rest of them.
+  Also remove the enemy dismembering effect because it doesn't look the way I'd hoped it would." His picks: dismembering - **All of
+  it** (limbs, bodies, head bursts); the drip - **Remove the drip**; the blade effect - candidates filmed from Skyrim's own effects
+  only (**Enchantment glow, green**, **Poison mist particles**, **Glow plus mist**), he picks from the clips.
+- **The weapon process from here (Dec 8):** every class weapon is made the sickle's way: the model cut on his reference's outline
+  (tools/outlineweapon.py), approved from a turntable, then its effect from Skyrim's own effects laid on the blade's shape.
+- **All weapons, his way (Dec 8):** "If you could make all the weapon models with just as high quality as we made the sickle and make
+  their weapon animations incredibly good quality, just have me approve or deny them with a notes tab in the workshop. That way you
+  could just build all of them and install them in my game, and then I can test play them." So: build every weapon the sickle's way,
+  install it, and he approves or denies with notes in the workshop (this replaces waiting on a turntable before installing).
+  "Animations": his pick **Both** (the effects' motion and the character's swing and attack moves). His references are artwork; each
+  is cleaned to a flat side view on his PC first - his pick **After Rocket League** (never while he is playing).
+- **Spell mods removed (Dec 8):** "uninstall and delete the spell and spell casting mods we have installed so its not confusing for
+  what we are making" - his pick **All of them now**. Moved to Data\_to_delete\spellmods_dec8 (his to delete). Our own spells replace
+  the borrowed ones; never build on those mods again.
+- **The sickle's tiers and abilities from Skyrim's effects (Dec 8):** the outline model "looks good". "I want to do the [sickle]
+  weapon effects for each tier. And the [sickle's] abilities." His picks: tiers - **A new layer each tier** (Tier I the green
+  enchantment glow, Tier II adds the poison mist, Legendary adds a brighter pulse; Base none); the abilities' acid on a struck
+  zombie - **Skyrim's poison hit** (the game's own green poison effect with wisps, no sizzle art of ours). He sees clips before
+  anything is called final.
+- **Weapon looks are pictures, moves are clips (Dec 8):** "For the weapon looks, don't use clips for those ... Make the weapon look
+  for each tier a close-up picture of it or screenshot from both sides of it. You can use FreeCam and set yourself up for that. For
+  the weapon's moves and abilities, use clips for those." (The clips showed the sickle at the hip during swings - the drawn-at-the-hip
+  bug, fixed in src/Gun.cpp HandWatch.) The Legendary pulse "is going a little past the tip of the model so it leaves a point
+  detached please fix this" - the pulse is now the blade's own glow map, not a second shader.
+- **The sickle's moves, third pass (Dec 8):** "I'm not seeing any magical effects other than the magical effects that are on the
+  enemy's body. I want this to have acid slashes as a projectile for the light attack at tier 2. And then the heavy will be the area
+  slashes within 8 meters of the player." His picks: Tier I keeps **Hooking Slash**; the Tier II light's acid slash **pierces a line**
+  (10 m, a quarter of a zombie's health to each, the acid burn); the 8 m area slashes **replace the spin, at Legendary** (Acid Storm:
+  8 slashes out all round, half a zombie's health each; Melt stays); the slash's look - film **all three** candidates for his pick:
+  green crescent arcs (tools/acidslash.py acid_crescent), Skyrim's Dragonborn poison spider spit, glowing cut lines (acid_cut)
+  - dev `acidslash 0|1|2`.
+- **The slashes, made new (Dec 8, 23:17):** "for the weapon slashes don't use our old ones you made. I want you to make new hyper
+  realistic magical slashes that come from the blade at the same angle the blade is being swung and have a particle effect trail as
+  they travel and disappear fading away after 10m make the flashes kind of fast moving through the air so it looks like it has some
+  power". So: the three candidates above are dropped (and arcfx's crescents never reused for these); each slash leaves the blade at
+  the swing's own angle, flies fast, sheds a particle trail, and fades out by 10 m.
+- **Sickle tier looks final (Dec 9):** after the pictures of each tier: "Good work finalize the sickle weapon effect for the tiers and
+  start on the moveset and abilites now send me clips of them for me to approve". The tier looks (blade shells: glow, + mist, + pulse)
+  are kept as they are.
+- **Hooking Slash kept; filming views (Dec 9):** "Great work the hooking slash looks good now time to work on the rest of the moves for
+  the alchemist sickle. Can you make the close up version in first person and the far shot in 3rd person?" So from here every move's
+  close clip is filmed in first person and its far clip in third person.
+- **Acid Storm removed (Dec 9):** after it crashed the game while filmed: "Remove the acid storm so it's just the light attack acid
+  effect from tier 1 then the slash at tier 2 and tier 3 will be the special". So the sickle: Tier I Hooking Slash (the acid on a
+  light hit), Tier II Acid Slash (the light's flying slash), Legendary Melt (the special). Its heavy is a plain heavy blow.
+- **The sickle's moves final (Dec 9):** from the clips: Acid Slash **A thin, Keep** (acid_slash_edge; acidslash 0 is the game's
+  default), Melt **Keep**. The Herbalist's Sickle is done: model, tier looks, Hooking Slash, Acid Slash, Melt.
+- **The slash's trail (Dec 9):** "Remake the trail effect on the slash to look more realistic instead of leaving green dots behind
+  it" - his picks **Streak ribbon**, **Short (~0.3 s)**: one unbroken streak of the cut's curve swept along its path (overlapping
+  half-lengths, src/Gun.cpp GrowTurned), fading out over 0.3 s; the glint cards are gone. From the clips: **Keep**.
+- **The flasks, all new (Dec 8):** "Since the sickle is acid/posion I want to replace the poison flask and the void flask", then "I
+  want new ideas for all of the flasks not just those 2". His six (Black Soul Gem dropped): **Dragonfire Flask** (a pool of
+  dragon's-breath flame rolling across the ground a few seconds), **Stormcaller Flask** (a storm cloud dropping real lightning bolts
+  on the dead below for 4 s), **Gravewell** (a small dark rift sucks the dead in and crushes them, like the Gersh Device),
+  **Draugr's Breath** (ancient tomb frost: the dead freeze solid, the next hit shatters them), **Aetherium Shard** (Dwemer Aetherium
+  shards orbit where it landed, slicing all who walk through), **Thu'um Flask** (shatters with Unrelenting Force, hurling every
+  zombie back). They replace Fire, Frost, Shock, Acid, Holy Water and Voidglass. Built after the sickle, in the class order (ask
+  their numbers and looks first).
+- **The flasks, how they work (Dec 9, his picks, "let's do the flasks now"):** throwing - **Own cooldowns**, "remove the trajectory
+  when aiming it so it's the one throwing way" = **Quick throw only** (one press throws it straight where you look; no aim mode, no
+  arc, no landing circle); recharge **Short (5-10 s)** each (Gravewell and Thu'um 10 s), **a bit shorter each tier** (~10% a tier,
+  ~30% at Legendary); strength **Crowd control** (less raw damage, the effect does the work); tiers **Both** (bigger and stronger each
+  tier, plus a new layer at Legendary); lasting ones (Dragonfire pool, Stormcaller cloud, Aetherium shards, Gravewell rift) **3-4 s**;
+  unlock order **as listed**: Dragonfire (free), Stormcaller (2nd city), Draugr's Breath (4th), Aetherium Shard (6th), Gravewell
+  (8th), Thu'um (9th). Legendary layers: Dragonfire **Spreading fire** (a burning zombie lights others it touches); Stormcaller **Final
+  strike** (one huge bolt at the end stuns all under it); Gravewell **Implodes** (a heavy hit on all still in it at the end);
+  Draugr's Breath frozen **2 s**, **chain shatter** (a shattering's ice shards shatter the frozen next to it); Aetherium **Shards fly
+  out** (at the end each shard pierces a line); Thu'um **Second shout** (a stronger push 1 s after). Looks: 2-3 candidates each from
+  Skyrim's own effects, **all six filmed together** for his picks.
+- **The flask bottles (Dec 9):** "Make sure to update the flask models with their new abilities and looks as well as make sure the
+  flasks look good in the players hand when holding it." His picks: made from **Skyrim's own vessels** (the game's potion bottles,
+  urns and Dwemer pieces, reshaped and retextured); the themes as written - Dragonfire dragon-bone-banded glass with glowing ember
+  liquid; Stormcaller clear glass with a tiny storm cloud flickering inside; Draugr's Breath a frosted Nordic burial-urn flask with
+  blue mist; Aetherium a Dwemer brass cage round a glowing Aetherium crystal; Gravewell black glass with a slow swirling void;
+  Thu'um a stone-grey vial carved with dragon-language runes. "Make sure the model for them fits in the player's hand and you can
+  actually see it visibly in the player's hand and during the throwing animation, as well as the projectile through the air. Maybe
+  make the potion spin in the air to give it some realism. I would also like to give the potions a visual effect based on their
+  upgraded tier." Held **cupped in the palm**; size **Larger, game-readable** (about 1.5x a real bottle, like BO3's Monkey Bomb);
+  tier looks **a new layer each tier** (Base plain, Tier I the liquid glows, Tier II element wisps off the neck, Legendary a brighter
+  pulse plus fine sparks); in flight **the tier look on the spinning bottle plus a short element trail from Tier II**; approval
+  **Both** (turntables first, and the bottles in the effect clips).
+- **The flask bottles, turntable round 1 (Dec 9):** all six approved, but "they should all be flask bottles": Draugr's Breath
+  **frosted glass** (frost-crusted glass, blue tomb mist inside, a Nordic knot-work band), Aetherium **Dwemer-fitted** (glass with a
+  Dwemer brass neck, base and straps, a glowing Aetherium crystal floating inside), Thu'um **rune-etched** (smoky grey glass etched
+  with glowing dragon-script, pale shout-wind inside). Tiers: "Stronger difference" - **Both** (bigger layers each step: Tier I the
+  inside glows bright; Tier II plus strong wisps and a glow on the glass; Legendary plus a big element aura and many sparks - and the
+  glow hotter and brighter in colour each tier).
+- **The flask bottles' quality (Dec 9, 13:59):** "Each of the bottles in game look hyper realistic with 4K textures, viewable from any
+  angle without it looking distorted, and make the particle effects and visual effects of the flasks hyper realistic, no blurry lights
+  or anything." So: every bottle texture 4K and our own (even-scaled UVs with no seam stretching), and their tier effects crisp
+  particles and sharp patterns - no soft glow blobs.
+- **The flask bottles, round 2 (Dec 9):** "Change first": shapes, colours/materials, inside effects, tier layers - and "Make our own
+  custom flasks". His picks: **I design, you pick** (2-3 original designs per flask, modelled from scratch, he picks from turntables);
+  style **Mix of both** (Skyrim materials with BO3-style bold shapes and glowing cores). The round-2 bottles (Skyrim potion shapes) are
+  not approved; nothing goes in game until he picks.
+- **The flask bottles, round 3 (Dec 9):** the custom designs were rejected ("Honestly I liked our original flask design more"): his picks
+  **The old round flasks** (tools/flasks.py flask_mesh: the round belly, long neck, cork, a rag or wire coil) keeping **New 4K textures,
+  New tier layers, Each flask's own colour**. Then: "For the bottle effects, can you make them in the actual bottle where the liquid is?
+  The swirling liquid? Make the liquid glow. And make the outline of the bottle where the liquid is coming from glow ... Keep the
+  elemental cork at the top of the bottle, and make the flask handle longer. So that players can actually see the bottom of the bottle
+  when it's in hand in first person." His picks: the top **Both** (the cork lit, its wisps rising); **Drop the aura** (Legendary = the
+  brightest liquid and glass glow plus a few fine sparks); **Liquid in all six** (each flask's inside - cloud, crystal, void, mist,
+  runes - floating in its own swirling liquid); the neck **1.25x longer** (tools/flaskvessels.py build_round).
+  From its turntable: "Change first" - the swirl **Near side only**, Legendary **Keep each colour** (as bright, never white), and "The
+  cork elemental effect is doubled make it only 1 and make the neck part of the flask all have the metal coil instead of the cloth"
+  (one wisp off the cork, Dragonfire's its burning wick; every neck wire-coiled - iron, the Aetherium's brass).
+  Approved from the 3b turntable ("Approve, put in game"), then: "I have 40,000 more credits to use on 11 Labs ... Write me a [prompt] to
+  use for our Flask designs, all 6 of them. I want to see what 11 Labs comes up with, and if you could use that for the model." His
+  picks: **I'll run them myself** (he runs the six prompts and sends the pictures he likes), **Wait for pictures** (the approved bottles
+  are held from install until he has seen them), and for the other classes' weapons **Yes, when we get there** (ElevenLabs concept
+  pictures as references, per class; he picks, I build from it). ElevenLabs makes pictures, not 3D models: a picture is a reference.
+- **The flask bottles from his ElevenLabs pictures (Dec 9, 15:34):** "When using these references, I need you to make the flasks in-game
+  99% identical to the ones that I'm giving you." His picks: Dragonfire **the wire loop** picture, Stormcaller **one spiral**, Aetherium
+  **the foot ring**, Gravewell **the wire over the belly**, Thu'um **the dragon plate**, Draugr's Breath its one picture with **the
+  gravestones kept** in the mist; the neck **as in the pictures**; the tiers **picture = Legendary** (Base dimmer, the glow growing each
+  tier up to the picture). Held: "instead of holding the flask head with the player's hand, it should hold it in the player's palm with
+  the fingers wrapping around the bottom of the flask. So the player's palm should be facing up while holding it." The pictures are in
+  references/flasks/ (his own ElevenLabs art). He also asked for an ElevenLabs prompt for the sickle (to see what it makes).
+- **The sickle from his ElevenLabs picture (Dec 9, 15:40):** "Use this model for the sickle. Make it 99% identical. including all the
+  detail and engravings, the wear on the blade, and the skulls." (references/sickle_eleven.png, his own ElevenLabs art.) His picks: the
+  acid drips **Yes, and falling** (the picture's glass drips modelled on the edge, a few slowly falling off); the tiers **Picture = Base**
+  (Base glows green as pictured; the tiers add the mist and the pulse on top); order **Flasks first** (the six bottles' turntable, then
+  the sickle).
+- **The bottles from his pictures, turntable (Dec 9, 16:40):** tools/flaskref.py (each round part on the picture's outline, the liquid the
+  picture itself wrapped round in thirds, the wires and plates modelled and painted out of the liquid). His picks: **Put in game, then
+  screenshots**; the gravestones and crystal **Fine as is** (in the liquid, from the picture); "I'm playing rocket league right now so
+  install then test later".
+- **The sickle from his picture, built (Dec 9):** tools/outlineweapon.py 'sickle' now cuts the model on his ElevenLabs picture
+  (upscaled 4x, turned handle-down, 52 units long, grip at the origin): its own colours at 4K, the engravings raised from the picture's
+  light, the three skulls raised as domes, the hanging drops in the outline; five drip points where a green drop swells, lets go and
+  falls (an 8-frame card); Base glows green as pictured (its glow map), Tier I adds the enchantment glow shell, Tier II the mist,
+  Legendary the pulse (unchanged). The old Dec 8 picture's settings stay as 'sickle_dec8'. Installed with the flasks for his test.
+- **After Rocket League (Dec 9, 17:33):** "in the Flask Tier 3 animations ... the particle effect on the bottle needs to be much more
+  higher quality. They just look like blurred circles that shimmer and are flat. They need to be 3D real particle effects coming from the
+  bottle." His picks: **Film 2-3 and pick** (look 0: Skyrim's cloak hand effects, look 1: the bolt/storm hand effects - fxmap
+  fl_<flask>a<look>_aura, dev `flaskaura 0|1`), **Off the whole bottle**; the flat spark cards are gone. The sickle: "it looks too rough.
+  I need it to look smoother, and the handle looks broken and really sharp and pointy" - his picks **Smooth shape, detail in texture**
+  (outline smoothed, engravings and skulls in the normal map only) and **Round grip** (the handle turned on a lathe, the picture's wrap
+  and pommel laid round it).
+  Then (18:40): "Remove the dripping from the blade please it's not falling the right way and looks wrong" - the falling drops are gone
+  (the drops in the picture's outline stay). In game the bottles' liquid tops showed streaks (the level line stretched to the middle):
+  the tops now take the swirl laid flat, the round parts are cut in thirds (UVs 0..1), and the liquid's added light is a third as
+  strong (it blew out white). His saves from before Dec 8 need the removed spell mods: his pick "delete that save, make a new
+  character" (the save moved to Saves\_to_delete; the test character's save is CurseOfAlduinFilm).
+- **The bottles' life is inside (Dec 9, 19:30):** the Legendary particle candidates (Skyrim's hand effects hung on the bottle) were
+  filmed; his answer: "Make the inside of the bottle have the cool animations", look 0 "Not what I want". His picks: **Each element
+  alive** (Dragonfire flames licking up inside, Stormcaller small bolts flickering through its cloud, Draugr's Breath frost growing and
+  mist drifting round the gravestones, Aetherium sparks circling the crystal, Gravewell the void turning into a dark core, Thu'um the
+  runes lighting one after another as wind swirls); **Nothing outside** - "the [cork] wisp should be gone" (Dragonfire's wick unlit
+  too); **Grows each tier** (Base still, Tier I slow, Tier II livelier, Legendary in full). tools/flaskinside.py, laid in by
+  tools/flaskref.py. (Found then: the held bottle's root is named "Weapon  (<id>)" in game, so its tier layers had never been hidden.)
+- **His test round, 19:47 (Dec 9):** "make the sickle blade a clean and sharp blade without the droplet parts on the model"; "make the
+  flasks glass not as transparent it's literally invisible" - his pick **Like real thick glass**; "The flasks liquid needs to be
+  animated"; "the flask size needs to be smaller so it fits in the players palm" - his pick **Fits the palm** (about 2/3 of before);
+  "The hand should be holding the flask from the bottom with their fingers wrapped around it"; "the flask is shaking in my players hand
+  ... my players fingers are straight when holding the flask"; "my mouse sensitivity is extremely high ... when I use controller
+  anytime I hit left trigger it makes my camera spazz out"; "remove the element effect above the flask corks"; "For the sickle slashes
+  make them fly in the direction the player is looking."
+- **The grip, clean (Dec 9, 21:31):** "The flask bottle should be in the center of the hand but I don't want fingers clipping through the
+  bottle it needs to look super clean and realistic" - the bottle's foot on the palm's middle, each finger closed round its belly and
+  stopped at the glass (src/Gun.cpp BottleInHand, PoseFlaskHand; dev `flaskcurl <k> <along> <pad> <side>` to tune in game).
+- **The sickle's moveset, remade (Dec 9, 21:51):** "change the sickle combat moveset to a single handed sword. It currently looks like
+  daggers and move my opposite hand with it as if I'm holding 2 blades"; "The sickle slashes also feel broken and clunky can we make it
+  shoot acid balls that explode on impact and give the acid debuff to enemies within 5m of the explosion make this acid ball a 2s
+  cooldown. I also want to remove the sickle special attack and replace it with a heavy attack ability that creates an acid shockwave
+  with a 5s cooldown." His picks: the acid ball on the **light attack from Tier II** (in Acid Slash's place; within its cooldown a
+  plain cut); its look **a glob of liquid acid** (wobbling, glassy and wet, fine drops and a thin vapour trail; it bursts into a splash
+  and acid mist); its hit **a quarter of a zombie's health + the acid burn** to all within 5 m; the shockwave **at Legendary, 5 m**,
+  half a zombie's health and the burn to each (in Melt's place - Melt and the Acid Slash removed).
+- **The acid burn 5 s (Dec 9, 21:56):** "Make the acid burn debuff last 5s for all the moves on the sickle" (kAcidSeconds; its strength a
+  second unchanged, renewed by each hit, never stacked).
+- **Six for every class (Dec 9):** "If there are 6 flasks, I want there to be 6 weapons for the other classes to choose from. So it's
+  all evenly distributed. So destruction class would have 6 elemental spells to unlock And upgrade. Summoner class would have 6
+  summons to unlock and upgrade. And spell sword class would have 6 touch spells to unlock and upgrade. Only for the spell sword class
+  can the left hand element imbue with the right hand weapon, and vice versa." His picks: settle each class's six **when we reach it**
+  (one class at a time); each of the six upgrades **like the flasks** (one spell or summon growing Base to Legendary, a new layer at
+  Legendary - no ladders of different spells); unlocked **like the flasks** (first free, then the 2nd, 4th, 6th, 8th, 9th city);
+  imbue **either hand to the other, Spellsword only**. (Today: Destruction 7 ladders, Summoner 9, Spellsword 5.)
+- **The spells from the clip reel (Dec 10, 11:11):** Nightshade, Fire Salts, Void Salts, Vampire Dust and the mace swings **Keep**; Frost Salts
+  **stronger** (a thicker, more visible frost spray); Deathbell **redo** - its cloud a **Dark spore haze** (fine dark-violet spore particles
+  drifting low over the ground, thin enough to see the zombies through; no big gas puffs) and its cast flash **Small and dark** (a small puff
+  of dark spores leaving the hand, no bright flash).
+- **The Flask Lock Pistol, of the six spells (Dec 10):** the flasks being gone, his pick **Pistol of the six spells**: **One beam, all six**
+  (one held beam that shifts through poison, fire, frost, shock, deathbell and drain while held, applying each spell's debuff as it passes),
+  **All six always** (a wonder, every element from the start), the model from **his old reference** (its workshop card).
+- **The wonder a great scythe (Dec 10, 12:21):** "Instead of the flask pistol what if we made the wonder a larger scythe with very strong
+  abilities to match the other wonders?" His picks: **Shadowflame** (violet-black fire; its debuff burns 2 s at 2x the fire debuff),
+  **Reaper's kit** (light swings fling scything waves; heavy a 6 m reaping spin; every 30 kills a held special sweeps a giant spectral
+  scythe 15 m round you), **Two hands, battleaxe swings**, its model from **a new ElevenLabs picture** (he makes it from my prompt; I build
+  it 99% identical). The Flask Lock Pistol is dropped (tools/pistol.py stays in the repo history).
+- **The Shadowflame Scythe from his picture (Dec 10, 15:12):** "Use the first image for the new shadow flame scythe as the new alchemist
+  class wonder" (references/scythe/scythe_eleven.png, his ElevenLabs art). tools/outlineweapon.py `gamescythe`: cut on its outline (the
+  blade traced clean under the drawn flames, its tip one point), the shaft lathe-turned, the pommel's four spikes; its shadowflame Skyrim's
+  own scrolling fire (Effects\fxfirescrolltilegrey.dds) in violet on a ribbon out from the blade's outline; the Reaper's Sweep's spectral
+  scythe the same shape in that fire (greatscythe_spectral.nif). Its moves in src/ClassMoves.inl ReaperSwing.
+- **The class change 10k (Dec 10, 15:28):** "Can you make the class change cost 10k cursed essence?" (Classes::SwitchCost).
+- **His look at the scythe and the tally (Dec 10, 15:48):** "I noticed this oval outline behind the tally marks can you clean up that and
+  make the tally mark edges more refined. Also show me the animation for the tally marks when they show up each night. The hand placement
+  on the scythe needs to be a little higher up so the right hand is in the middle of the handle. The scythe model textures need to be much
+  higher quality and fully filled not invisible parts. Make only the blade and metal parts shiny the rest should be Matt looking finish.
+  The abilites for the shadow flame scythe should be the purple fireball on light attack and purple hyper realistic tornado that sucks
+  zombies and lasts for 10s roaming towards the nearest zombie. Make sure the tornado can't go through objects so sucked in zombies don't
+  get stuck in a building." His picks: the tornado **Heavy, 15 s cooldown** (in the reaping spin's place); the Reaper's Sweep **Removed**;
+  the fireball **Bursts, small area** (about 3 m, the Shadowflame burn on each).
+- **The Reaper's rift (Dec 10, 17:33):** the fireball "looks great but the tornado looks bad" - his pick **Reaper's rift** in its place on
+  the heavy, cooldown **5 s**: a jagged tear of black void in the air ahead, its lips burning in shadowflame, embers drawn in; the dead
+  within 5 m dragged in for 5 s (never through walls), then it snaps shut in a violet burst (tools/reaperrift.py). The tornado removed.
+  Then (17:50): "Make the reapers rift slash appear from the angle the blade is being swung on the heavy attack so it looks like the scythe
+  casts it" - the blade flings a cut of shadowflame at the swing's angle (reaper_cut.nif), and the tear opens 4.5 m out along that same
+  line. Then (20:07): "Instead of making it the angle of the blade make it vertical and visibly sucking in particles and enemies within
+  10m of the rift" - the tear always upright (reaper_rift.nif), streams of fine embers drawn into it from all round, the dead within 10 m
+  pulled in.
+- **Engulfed blade, black-hole rift (Dec 10, 20:35):** "For the scythe make the shadow flames engulf the blade instead of around the
+  edges. It should look like the whole blade is on fire with shadow flame blades. For the rift sucking animations make it like a black
+  hole so wind effects and individual purple glowing particles getting sucked through the rift portal." So the Shadowflame Scythe's fire
+  covers both faces of the whole blade with tongues off its outline (this replaces "along the edges" for the scythe); the rift has a
+  turning wind disc of Skyrim's swirl smoke pouring inward and single violet sparks spiralling into the tear.
+- **Flames toward the tip; the rift a black hole (Dec 10, 21:22-21:23):** "Make the flames on the scythe blade move toward the tip of
+  the blade instead of against the grain" (the fire's rising axis laid along the blade toward its tip). "Make the rift a black hole of
+  shadow flame that sucks in all enemies within 10m then explodes with shadow flame. That should be easier to make than the rift
+  portal" - a round black void, a corona of shadowflame falling into it, three arms of shadowflame spiralling in, single sparks drawn
+  in; the dead within 10 m pulled in for 5 s, then it explodes in shadowflame 4 m round.
+- **The Void Reaper (Dec 10, 21:43):** "The flames on the blade look like a bunch of lines this is the exact weapon effect I want on my
+  scythe as in the imagine provided. The 2nd image is what I want the heavy attack to look like. The orb in the middle needs to look 3D
+  and animated as well as the outside effect swirling around it following my rules." His picks: **Swap the model too** (the scythe
+  rebuilt on his Void Reaper picture - head with the eye ring, spiked hook, crescent blade, spiked shaft, spear pommel; tools/outlineweapon.py
+  `gamevoidreaper`), **Veins always, fire flares in combat** (the violet veins and eye ring its glow map, always lit; Skyrim's animated
+  fire rolling off the blade, head and hook only in a fight - src/WonderProps.inl ReaperFlare), **Same job, new look** for the heavy
+  (still pulls the dead within 10 m for 5 s, then explodes; now a churning 3D violet orb with a crackling ring inside and a wide swirl
+  turning round it - tools/reapervortex.py).
+- **The Catalyst Wand (Dec 10, 22:18):** "Alright scratch the whole scythe with their abilities let's do another weapon easier for you to
+  make we've spent too long trying to correct this one" - the Shadowflame Scythe and its moves removed (its files only in the repo
+  history). His picks: an alchemist wand, the **Catalyst wand**, **One hand, spell in other**, model **From Skyrim's parts** - **Dark
+  wood, brass, glass tip** (the vial's liquid glows the next bolt's colour; tools/catalystwand.py); **Hold for a stream** of brew bolts
+  cycling fire, frost and poison, each its touch (burn, slow, poison); the **Catalyst reaction** made **Automatic** - one of the dead
+  carrying two different brews explodes, **3 m, half a zombie**, and those it catches carrying a brew explode in turn; ammo: "make it cost
+  mana but not too much mana" (src/GauntletBeam.inl).
+- **The Catalyst Wand's look (Dec 10, 23:14):** "make the want textures not shiny and remove the neck and cork so its just a glass ball
+  with the color of the liquid inside. make the liquid swirling around and glowing with a casting animation visual" - the wood, leather
+  and brass matte; the vial a closed glass ball; inside it two turning shells of Skyrim's swirl smoke in the brew's colour, lit at rest
+  and brighter while it pours; while it casts, fine sparks race round the ball (tools/catalystwand.py, src/WonderProps.inl).
+- **The Catalyst Wand shorter (Dec 11, from its preview):** his pick **Shorter wand** (about 3/4 the length, a hand wand: 35 units made
+  26). Tonight (00:01): "dont use my pc for the rest of the night im going to be using it so lets get as much done then test later so show
+  me previews for me to finalize" - previews rendered off his PC until he says; his picks for the night: **Update the workshop**,
+  **Alchemist's last pieces**.
+- **The Battle-mage next (Dec 11, 00:19):** "Now that alchemist class is done just a few final tests for it. Let's work on destruction class
+  now" (his PC in the background only - "I'm watching a movie so don't mess with that"). His picks: the six **Fire Frost Shock Arcane Sun
+  Void**, casting **Mixed, each its own**, **Set A** - Fireball (tap, a 3 m burst that sets them alight), Ice Lance (tap, pierces a line and
+  slows), Chain Lightning (hold, arcs to 2 more), Arcane Missiles (tap, 3 seeking missiles), Sunbeam (hold, a beam of sunlight), Void Rift
+  (tap, drags the dead in 3 s, then implodes); Legendary **Bigger + a new effect** - **These**: Fireball a burning patch 3 s, Ice Lance the
+  slowed freeze solid and the next hit shatters them, Chain Lightning arcs to 4, Arcane Missiles 5 and a little magicka back per kill,
+  Sunbeam scorches the ground where it ends, Void Rift twice as big holding them 5 s; looks **Skyrim's own spell art**; the old ladders
+  **Replace them all** (never offered again; their places in the saves kept); dual-cast **Yes, like the Alchemist**; unlocks **As listed**
+  (Fireball free, then the 2nd, 4th, 6th, 8th, 9th city); built **The six spells first** (src/DestSpells.inl). The Carian Wand: "Keep as
+  is" (Base the Glintstone Bolt, Tier I the Frost Lance, Tier II the Comet, Legendary Azur's Comet - a held cast every 0.5 s).
+- **The Battle-mage's wonder and the old spells (Dec 11):** the Wyrmspine Javelin **Keep it, remake the model** (the blade seated into the
+  handle, sharper textures); the old Destruction spells already learned **Remove from Battle-mages** (src/DestSpells.inl DestRetire).
+- **The Spectral Javelin (Dec 11):** the remade javelin (its blade seated in the gold head, his picture's 4K textures) - his pick
+  **Keep it**, "and change the name to spectral javelin" (the Wyrmspine Javelin renamed everywhere in the game and the workshop).
+- **The Spectral Javelin's head and butt (Dec 11, 11:11-11:18):** "make sure that the details and the design aren't smeared at all, and
+  they're mirrored on each side of the blade so it's symmetrical ... The handle itself looks good. Just change the bottom part and the top
+  part"; "Make sure the blade parts come to an edge, including the wings ... It needs to look sharp, like an actual blade." So: the head and
+  the butt spike straightened onto one axis and mirrored from the picture's clean gold side (tools/outlineweapon.py sym_rows), the white
+  glare painted back to gold, the wings retraced on the picture's own hooks, and the head and butt ground to a flat bevel meeting in one
+  keen edge (`edge`); the handle unchanged.
+- **Test round, Dec 11 (12:01-12:07):** "Can you make this the new cursed essence visual on the bottom right of the screen" (his own
+  ElevenLabs video, a dark-blue vortex in a ring of runes - tools/essence_video.py, an 11x10 looping flipbook); "the hand grip on the wand
+  looks wrong and my players hand is jittery when holding the wand" (the wand had taken the flask bottle's palm-up pose - now the staff's
+  own grip); "The spells are being casted from my players mouth instead of the hand. It also looks like it's missing the hold and throw
+  casting animations it's only doing the touch spell looking animation" (every spell of ours aimed through a modelless carrier so the
+  throw and hold animations play, and every bolt leaves the casting hand's magic node).
+- **Icons and the javelin's look (Dec 11, 12:14-12:29):** "update the inventory icons for all of our modded weapons so it actually shows
+  what the weapon is" (tools/weaponicons.py: our own SWF of kinds, pointed at by tools/gen.py; his pick **Put it back** - Inventory
+  Interface Information Injector restored to SKSE\Plugins, a requirement); "at the head of the javelin there is a gold hue please remove
+  that and make the javelin have a spectral weapon effect that looks ethereal and magical but not overwhelming" (the old element sheet
+  gone; a pale sheen and ghost-mist laid on the head and butt's own steel).
+- **The Battle-mage's spells, filmed (Dec 11, 13:39-14:45):** Fireball passed; the rest barely showed. His picks: **Skyrim's real
+  projectiles**, then **Bigger and slower** (Ice Lance's own ice spear at about half Ice Spike's speed and 1.4x its size, the missiles
+  and the void bolt slower and larger, Chain Lightning Lightning Bolt's thicker beam, the Sunbeam half again as wide; filmed with the
+  zombie held still 7 m off - film.sh `HOLDZ=1`), and hand art **Each its own** (Fireball firestorm, Ice Lance Ice Spike's frost bolt,
+  Chain Lightning shock, Arcane absorb-blue, Sunbeam the light spell, Void Rift the Skull of Corruption's - none shared with the
+  Alchemist's).
+- **One more round (Dec 11, 15:20, his picks):** only Ice Lance passed the bigger-and-slower round. **Yes, one more round** on all eight
+  (the Alchemist's Catalyst Wand, Frost Salts and Deathbell first, then the Battle-mage's five); the sickle's Acid Shockwave **Fix it**
+  (its green band read as a flat dome over the view - now three rings of fine acid spray rolling out to 5 m, no band, no gas puffs);
+  Deathbell's hand **Dark poison wisps** (Skyrim's reanimate wisps in place of the soul-trap orb). Small calls: Chain Lightning's beam the
+  shock beam laid from the hand (no Skyrim beam showed held), Void Rift's hand the dark illusion art (the Skull of Corruption's whited out
+  the view), the missiles smaller in the arcane colour, Frost Salts' spray puffs larger.
+- **The Alchemist not final yet; the way on (Dec 11, ~16:00, his picks):** the Catalyst Wand's held attack swung it like a club with
+  the real button (the stream had only been seen through the dev command) - **Fix it first**; the spells still failing (Deathbell,
+  Frost Salts, Chain Lightning, Arcane Missiles, Sunbeam, Void Rift) - **One reel, I pick**: 2-3 of Skyrim's own options each, side
+  by side in one reel, he picks by letter; the Summoner and Spellsword questions **asked now**, built while the reel is filmed.
+- **The Summoner's six (Dec 11, his picks):** **Set A with Ash Spawn in the Dremora's place** - Wolf pack, Draugr, Ash Spawn,
+  Atronach (one atronach whose element grows), Dwemer (Spider to Centurion), Spriggan; tiers **Both** (a stronger form each tier, plus
+  a second one at Legendary); limits: "Times 60s and max summon slots is 4 or 8 if the summons are legendary because legendary adds
+  an extra summon for that class" (each summon 60 s; 4 out at once, 8 when Legendary); unlocks **like the others**.
+- **The Spellsword's six (Dec 11, his picks):** Fire, Frost, Shock, Sun, Arcane and **Wind** (Gale Touch: hurls the struck back);
+  played **Tap for a palm strike** (a 2 m burst from the palm); imbue **Automatic while held** (a touch spell in one hand, a weapon in
+  the other: the blade carries that element - its look on the blade, its debuff on each hit); tiers **Imbue gets stronger too** (more
+  damage and reach each tier, a new effect at Legendary, and the imbued blade's debuff grows each tier).
+- **Picks from the spell look reel (Dec 11, 19:15-19:20):** Deathbell **Our own spore puff** (no hand art; a small dark puff of fine
+  spores leaves the hand - src/AlchSpells.inl, fxmap alch_deathbell_handpuff); Frost Salts **C** (mps\mpsfrostmagicespray); Void Rift's
+  hand **C** (mass paralysis); Chain Lightning **B** (Skyrim's own Sparks beam), Arcane Missiles **A** (arcane colour); Sunbeam: "should
+  be the normal Skyrim sun beam the one you made is too large and there is a hard cut on the visuals in between the hand and the beam" -
+  his pick **Dawnguard light beam** (tools/sunbeam.py: a thin shaft of the Dawnguard light beam's own Effects\CloudTileLight.dds, the
+  first segment fading in from nothing at the palm). And (19:20): "the wand casting looks completely wrong it should be pointing the wand
+  forward while it casts not the hand casting with the wand stuck to the hand" - the Catalyst Wand plays no staff cast pose; while it
+  pours it turns in the hand to point where you aim (src/WonderProps.inl).
+- **Stability first (Dec 11, 20:29-20:45):** "This seems to happen a lot will this freezing persist when new players play after public
+  release?" - his pick **Now, before more features**: a stability pass - the load-time freeze fixed first (the class armour taken off and
+  put back on all at once, applied on the spot, as the save finished loading - now a moment later through Skyrim's equip queue), then
+  long play sessions with the real buttons and none of the test commands, every freeze or crash from our code fixed, until they run clean.
+  Found and fixed in the first sessions (Dec 11, 21:00-23:05): the load freeze (10 loads clean after); every spell of ours left its
+  modelless carrier projectile behind for good, saved with the game (src/AlchSpells.inl CarrierSweep); the bodies waiting to be let go
+  were each checked against all the game's process lists every frame - 11 s of every minute by a night's end, halving the frame rate
+  (Director TickPurge, now twice a second). Dev `refcount` lists what piles up; the director's parts are timed in the log each minute.
+  Dec 12 (play-testing every class with the real buttons): the Catalyst Wand crashed on its first pour (a null update in its aim turn) -
+  fixed; the Spectral Javelin (and the Carian Wand, Wandering Star, Tablet throws) never answered the right mouse button since the
+  hands were set the natural way round - fixed; the wand's pour still played the staff's cast pose - its attack now kept from the game.
+  His notes (Dec 12, 10:49-11:02): the Sunbeam "looks like it's moving the wrong direction and it just looks like a rectangle" (the
+  light now flows outward, soft-sided, brighter); Arcane Missiles "fire in a straight line then split off to home in on enemies" (they
+  leave side by side, fly straight 4 m, then each bends hard onto its own); the Spellsword's third-person idle "keeps resetting and
+  cutting off the end" - the Spellsword Moveset's animations had been left behind when its plugin was removed on Dec 8 (their combat
+  and non-combat idles cut between each other with no blend); moved to Data\_to_delete\spellmods_dec8 with the rest.
+  Dev channel: a command left in the file from before a crash is dropped at the next launch, and no held mouse press reaches the main
+  menu (one had opened the co-op party - nothing hosted, closed at once).
+  Then (Dec 12, 11:50-13:30, his picks): the Sunbeam's strip never showed by day (Dawnguard's CloudTileLight is a greyscale tile coloured
+  by its gradient, Effects\Gradients\GradLightBeam.dds) - **Auriel's sun beam** tried (its model stands upright with a 14 m fan), then
+  **Our beam, sun textures**: our own tube model in Dawnguard's sun-beam textures with their gradient, poured as a real Skyrim beam
+  spell (tools/sunbeam_beam.py, PROJ COA_SunbeamBeam). From its clip (14:10): "that sun beam preview looks great approve that one" - **Keep**. The Catalyst Wand: "only the wand moves my players hand and arm stay in the same
+  position" - **Staff cast + wand forward**; then "The staff cast looks like a restoration spell cast not a staff or wand cast": the
+  Carian Wand's arm-out cast comes from its enchantment being aimed; the Catalyst Wand's was cast on yourself (the restoration
+  self-cast) - now aimed too (tools/gen_esp.py mutagenstaff). Fulcimentum was briefly restored on a wrong guess of mine, then his pick
+  **Remove it again** (back in Data\_to_delete\spellmods_dec8; not a requirement).
+  The Sunbeam, from its clip (14:17): "Make it gradually grow to its full beam size then fade coming back to the hand so it's not so
+  sudden when casting and stopping casting it" (grows from the palm over 0.35 s, draws back into the palm over 0.3 s; the whole beam
+  laid by us - Skyrim's own beam kept its reach once poured).
+- **Wands (Dec 12, 14:38):** "This is the wand casting animation I was looking for apply this to all the wand weapons currently in our
+  mod. Also make the Catalyst Wand a beam of energy combining the element effects from alchemist classes spells. The wands should be
+  able to be used on left or right hand." His picks: the beam **All six braided** (strands of poison, fire, frost, shock, deathbell
+  spores and drain at once), its touch **Every debuff at once** (each element's own debuff while the beam holds on a target - the
+  Catalyst reaction gone), **Yes, two wands** (a wand in each hand at once), **Every wand** gets the aimed cast.
+  Built (Dec 12, 47d5768-de4112d): the beam six strands twisted together in Skyrim's own textures and gradients (tools/catalystbeam.py),
+  laid in pieces from the glass ball (WonderProps CatBeamLay), growing out over 0.25 s and drawing back in; it holds up to 3 of the dead,
+  each burning, slowed, poisoned, weakened and drained, the first arcing Skyrim's Lightning Bolt to a neighbour every 0.5 s; 12 magicka a
+  second. The Carian Wand and the Wandering Star answer either hand (the left on its SHIELD node and caster). Found then: the first-person
+  arms are drawn at their own narrower FOV (80 vs the world's), so anything leaving a first-person hand began in mid-air - the Catalyst
+  ball and the wand tips are now mapped to where they show (Gun::ViewmodelToWorld); the spells' AlchFrom is not yet.
+- **The Carian Wand remade, FOV, the hand fix (Dec 12, 17:07-17:40):** "The catalyst beam doesn't look like it's twisting the smaller
+  beams together they look stationary" (the braid now turns round its own line, 1.5 turns a second); "I want to go over the powers of
+  the carian wand ... the explosions look pretty bad". His picks: all four powers replaced - Base **Magic pebble** (one fast crystal,
+  no homing, hits hard), Tier I **Moon slash** (a thin crescent through a line), Tier II **Spectral greatsword** "but make the cast
+  speed on it 1/s instead of every 0.5s since it's stronger", Legendary **Star swarm** (a dozen homing stars); the hits **Tight burst
+  of fine sparks** (only as big as the area hurt). The hand fix "Yes all the spells including the spellsword ... Can you also make the
+  FOV slider apply to the arms in first person as well? Make the fov slider for first and third person 60-200 fov" - his picks
+  **60-150** (past that the view stretches) and arms **Exactly the same FOV**. Built (becb89d-5272ff9): our own models for all four
+  (tools/carianpebble.py, tools/moonslash.py - the crescent standing across its flight -, tools/carianfx.py greatsword and star); the
+  sparks Skyrim's Shock impact only. Seen in game and dropped: Dragonborn's constellation burst and the metal sparks (each carried a
+  light that bloomed into a sunburst), Absorb's impact (a glowing ball), Azura's Star crystals (a sunburst), the bound sword (never
+  showed). Filming: the midday sun's glare bloomed behind casts - film.sh takes HOUR=16.
+- **The Carian Wand's tiers again, FOV 120, debuff pips (Dec 12, 19:26):** "Keep the carian wand pebble that looks great so does the
+  catalyst wand but for the catalyst make sure it gives the enemies the debuffs of the alchemist class. I want to give tier 1-3 for the
+  carian wand different abilities that make more sense with a wand weapon. For the fov make the slider only go from 60-120 so the arms
+  don't look too distorted." His picks: Tier I **Ricochet pebble** (bounces to 2 more), "Make storm of pebbles tier 2" (4 a second
+  while held), "Make arcane ray the tier 3 ability" (held, a thin steady blue ray burning through a line; tools/arcaneray.py); the Moon
+  slash, Spectral greatsword and Star swarm removed. The Catalyst: **Show each debuff on them** (each element's own look in turn on the
+  held one) and **Show them on the enemy bar** - "Showing debuffs above the enemy health bar like a small circle of the debuffs element
+  would be awesome make them centered and if there are multiple it stacks next to the other ones shown. Don't make them too large
+  either" (every foe's debuffs from any source: Gun::MarkDebuff / DebuffsOf, drawn in src/Hud.cpp over the bar).
+  Then (19:41): "make a thin white outline around the debuff emblem that drains smoothly for as long as the debuff lasts" (a thin white
+  ring round each coin, from the top clockwise, as much as is left). Filmed (Dec 12, 21:20-21:36, build 1febcb4): the bursts' glow
+  ball gone (impactshock01's flash card hidden - fxmap `nomesh`), the hits fine shock arcs only; the Catalyst's and Chain Lightning's
+  zombie-to-zombie arcs were Skyrim's Lightning Bolt cast by the zombie, which flew where it faced (at you and the ground) - now
+  Gun::LightningArc between the two bodies; the shock coin lightning yellow (a violet one read as the weakened).
+- **Wands at the end of the cast, bigger pebbles, the essence pop (Dec 12, 22:09):** "It's very hard to see the tier 1 and 2 carian
+  wand projectiles can you make them larger. For all wands can you make sure the projectil or beam casted from them doesn't shoot until
+  right at the end of the wand casting animation? I want to change the pop up above enemies head when cursed essence is earned. Make it
+  the cursed essence logo but smaller and the +(cursed essence amount earned)." Built (c91db7f-80833c5): every wand (Carian, Catalyst,
+  Wandering Star) waits for the cast's own MRh/MLh_SpellFire_Event (0.31 s after BeginCast; 0.6 s if it never comes) - seen in the log,
+  the first pebble 11 ms after it, the Catalyst beam at 0.33 s; the Ricochet and Storm pebbles leave the tip at 1.6x and swell as they
+  fly (SlashSpec.farGrow, ~3.5x by 10 m) and fly a third slower (2400) - at a flat 3.5x the streak flared into a white laser at the
+  tip; the kill pop read the Dec 11 emblem as the old 8x6 sheet - now the whole 11x10 emblem, about the number's height, centred
+  with its +amount (not yet seen on film).
+- **The Summoner's staff, filmed (Dec 12, 23:05, his ask "Can you also test the summoners staff abilities"):** never tested this way
+  before (only Dec 6 stills). Radiant Strike (Tier I light) showed nothing on its hits; Pillar of Dawn (Tier II heavy) a white-violet
+  pillar whiting out a third of the view (breaks "never screen-filling"); Radiant Orbit (Legendary) glowing violet orbs (breaks "no
+  glowing balls"). Not changed yet - asked first.
+  His answer (Dec 12, ~23:55): "Let's remake the moves and model for the summoner class and I want to change the class name to
+  necromancer what weapon do you think best fits this class?" - the Summoner becomes the **Necromancer**; its weapon, model and moves
+  remade (my suggestion asked as a question: a bone staff). His picks: the weapon **Necromancer's scythe** (over the bone staff and
+  the ritual dagger); its magic **Bone and shadow** (black smoke, bone shards, a cold violet glow); the six summons **All undead** (the
+  Dec 11 six - wolves, draugr, Ash Spawn, atronach, Dwemer, Spriggan - replaced; his six asked next); the model **Your ElevenLabs
+  picture** (I write the prompt, he makes the picture, I build it 99% identical).
+  The six (Dec 13, ~00:30): "Use set A but switch skeletons to spectral wolves" - **Spectral wolves, Draugr, Ghost warrior, Wrathman,
+  Bonelord, Dragon Priest**. The scythe's moves: none of my first three ideas per tier - "tiers 1-3 need to make sense together".
+  His pick (Dec 13): "Do soul but a different tier 3 ability" - Tier I light **Death Mark** (light hits mark the struck: they take more
+  damage), Tier II heavy **Soul Rip** (the heavy tears the soul from every marked one within 8 m as a shadow wisp that heals you); the
+  Legendary **Soul-fed blade** (each soul ripped feeds the scythe; at 10 it ignites in shadow for 8 s, and every hit marks and rips at
+  once).
+  His picture (Dec 13, 01:23): "Here is the model I want for the necromancer class weapon. Make the weapon animation the shadow effect
+  seen In the image. Let's also remake the wonder for this class that fits better." (references/necroscythe/necro_eleven.png, his own
+  ElevenLabs art: a skull-headed scythe - cracked skull with violet eyes, a vertebra spine down the blade's back, violet runes on the
+  blade, a bone-and-leather bound shaft, a small skull and spike at the pommel; black smoke and bone shards trailing off the blade.) The
+  model 99% identical to it; its effect the picture's shadow (black smoke, violet runes, bone shards). His picks: the tiers **Picture =
+  Legendary** (Base the runes dark and the eyes faintly lit; Tier I the runes glow violet; Tier II + black smoke off the blade;
+  Legendary + bone shards drifting, as pictured); the new wonder **Bonelord's Greatblade** (in the Soulcaller's Staff's place: a huge
+  two-handed blade of fused bone - its swings throw bone spikes up from the ground ahead; every 20 kills a Bonelord rises to fight
+  beside you for 20 s), its model from **Your ElevenLabs picture** (my prompt, his picture). His picture (Dec 13, 01:52): references/bonegreatblade/
+  greatblade_eleven.png - a greatsword of fused bone: a ribcage lattice down the blade with a row of violet runes on its spine, small
+  bone spikes along its back, a horned skull at the guard with violet eyes, two curved rib-horns as the crossguard bound with cord,
+  a leather grip bound with knuckle bones, a vertebra pommel with a spike; black smoke and bone shards off the blade.
+- **The two Necromancer models approved (Dec 13, ~02:15):** built from his pictures with tools/outlineweapon.py `necroscythe` and
+  `bonegreatblade` (the outline his picture's own - references/<weapon>/outline.png, the grey surround and drawn smoke cut away with a
+  matte, tools/refcut.py and rembg - the textures his picture at full 4x, front and mirrored back, the grip lathe-turned). The greatblade
+  **Approve, put in game**; the scythe "Make the blade tip shorter" and the straps **Hang down the shaft** (laid along the turned shaft,
+  front and back), then **Approve, put in game**.
+  How they play (Dec 13, ~02:20, his picks): the scythe **Two hands, battleaxe swings** (summons cast with it sheathed); the greatblade
+  **greatsword swings**; order **Models in game now, moves after** (swapped in for the quarterstaff and the Soulcaller's Staff, he tests
+  the look, then the tier looks and Death Mark / Soul Rip / Soul-fed blade and the greatblade's bone spikes). Exported the same night
+  (`outlineweapon.py gamenecro`: classweap/staff.nif the scythe at 2K, classweap/soulcaller.nif the greatblade at 4K); still to do before
+  install: src/Classes.cpp OurLook for both (battleaxe / greatsword, no lent Animated Armoury or Fulcimentum look, the Soulcaller's
+  enchantment and beam off, the old Radiant moves off), the names in the plugin, each shape checked under 65,535 triangles.
+  Installed (Dec 13, ~10:15, build 3889c96, assets copied with it): the scythe battleaxe-swung with the Iron Battleaxe's sounds (shapes
+  12-35k triangles each), the greatblade greatsword-swung (shapes 12-57k); the quarterstaff's Radiant Strike, Pillar of Dawn, Radiant
+  Orbit, its void-light tier look and fitted art off; the Soulcaller's beam off (no enchantment). Seen in game (stills, first-person
+  swing clips): both held right, hands on the grips. Filming note: a blind `key 28 menu` with the game window hidden behind File
+  Explorer opened the co-op party screen (nothing hosted - closed at once); the game window must be granted and in front (computer
+  use: Skyrimse) before load.sh.
+  His look and picks (Dec 13, ~10:45): "Scythe is awesome but the skull on the sword looks flat not 3D" (the greatblade's guard
+  skull raised in 3D); the bone spikes on **Every swing** (small on lights, a bigger line on heavies); the greatblade's look
+  **Always on, calm** (faint black smoke and a few bone shards at rest, flaring in a fight); order **Scythe tiers + moves first**,
+  then the greatblade.
+  Then (11:00): "the handle on the greatsword looks too thick in my players hand" - the turned grip slimmed to 0.55 of the picture's
+  width (about 2 units round, a Skyrim greatsword's; `grip_scale`).
+- **Cleanup and the order on (Dec 13, 14:57):** the mod is 6.1 GB on his PC (5.5 GB textures) - his pick "Yes to the mod cleanup for
+  old assets" (art of removed things - flasks, dropped scythes, old staffs - moved to _to_delete, never deleted, and kept out of the
+  release). "After the final tests on the summoners wonder and class scythe we will polish the tablet and echo alter dragon Priest
+  weapons." The Bonelord (Dec 13, 14:09-14:20, his picks): Mihail's ESO Bone Colossus (mihailesobonecolossus.esp, in his game) -
+  **a fire version**: **Dragonfire**, its fire **Tint it violet**; the Bonelord summon of the six **Same creature**.
+- **The road to release (Dec 13, 16:20):** "please finish them in the order you listed don't forget about the classes signature ability
+  and their wonders plus Alduin's bane which should be the strongest and coolest weapon of all since it's the final reward. We're going to
+  have to redo the Easter egg steps for unlocking the wonders and the high hrothgar room needs to be updated with the most recent finalized
+  models." The order: (1) the Necromancer's scythe and Bonelord's Greatblade tested and finished; (2) the Tablet and Echo Altar Dragon
+  Priest weapons polished; (3) the Alchemist, then the Battle-mage, tested and polished with the real buttons; (4) the Spellsword's six
+  touch spells; (5) the Necromancer's six undead summons - each class with its signature ability and its wonder; (6) Alduin's Bane, the
+  strongest and coolest weapon of all (the final reward); (7) the wonders' Easter egg steps redone; (8) the High Hrothgar room updated
+  with the finalized models; and the Echo Altar and Felldir (trials, voice lines) polished - many of their fixes are built but not yet
+  tested by him, and the trials' redesign is still an idea.
+- **Then his playthrough, then release (Dec 13, 16:39):** "I want the fully polished version and 100% mod completion then I will do a
+  full Skyrim playthrough with my mod as one big playtest and document anything I need fixed or changed then after that it will be full
+  released".
+- **Where step 1 stands (Dec 13, 18:10, build 14c9928 installed):** found in game - our effect-shader cards draw white or
+  bright through alpha but never dark (the scythe's black smoke invisible on billboards and on crossed cards alike; Skyrim's own inky
+  smoke drew only when white): black smoke needs lit (BSLightingShader) alpha cards next. The bone spike model draws when placed the
+  world-effect way (dev `look`), now how GrowSink hangs it; not yet seen from a swing - in the last clip the greatblade's heavy never
+  reached our swing hook (no "swing: heavy" in the log), to find first. Launching: the game starts from the Desktop folder's
+  "_Play The Curse of Alduin - Shortcut" (open File Explorer, Desktop, double-click; the desktop itself is hidden behind an MSI
+  window), and the game window is granted as Skyrimse by its full path.
+- **Shadow, easier (Dec 13, 19:08):** "For the scythe smoke could you just use the mist effect like what's on the mist blade and paint it
+  black? Also most of the tablet and dragon priest weapons should already be 90% done just gonna do one last skim over them when we get to
+  it. Let's change the scythe and summoner wonder abilities to something that involves shadow or dark purple magic and is easier to make."
+  His picks: the smoke **Dark violet mist** (the sickle's mist shell over the blade in deep violet - black can't draw); the scythe's moves
+  **Keep Death Mark set** (Death Mark, Soul Rip, Soul-fed Blade - fixed, not replaced); the greatblade **Shadow Cleave** (heavies fling a
+  big violet crescent of shadow through a 10 m line - tools/shadowcleave.py; the bone spikes dropped); the Bonelord **Keep it**.
+- **Step 1 tested (Dec 13, 20:10-20:47, builds e1c9b36-81cd596):** the greatblade's hilt narrowed (his "reduce the size of the bone
+  swords hilt": guard, skull and pommel 0.68 as wide, `hilt_scale`); Shadow Cleave seen and cutting (half a zombie's health to each on
+  its line, its kills counted); Death Mark's film, Soul Rip on the struck one and the Soul-fed Blade's ignition seen in the log and clips;
+  the Bonelord rises at 20 kills as Mihail's Bone Colossus, 7 m ahead (at 2.4 m its portal filled the view). Found: our own blows' kills
+  come with no killer ("died to nobody") and never counted - now they do; mihailesobonecolossus.esp was installed but off in his load
+  order - switched on (his pick of it; Plugins.txt before it kept as D:\un_tmp\Plugins_before_colossus.txt), a requirement now. Its
+  being a light plugin moved ours from FE034 to FE035 (the greatblade FE035F12, the scythe FE035D10; the scripts in D:\un_tmp updated).
+- **The Necromancer's look, round 2 (Dec 13, 21:10-21:12):** "Remove the floating bone effect from the scythe and the bone greatsword so
+  it's just the dark purple mist effect [surrounding] the blade. The purple slash needs to be larger on the bone sword and it needs to look
+  like a real slash currently it looks like ')' flying through the air not facing the right way. I also want the bone colossus to have
+  purple flames if it's possible right now it has red. Make it so there can only be one colossus at a time"; "Also give the shadow cleave
+  a dark purple mist trail". His pick for the cleave **Flat wave, curve forward**. Built (a9fb30e-ab47c4b): no shards on either blade, the
+  greatblade wears the scythe's violet mist shell; the cleave a level wave 6.4 m across, its middle leading, swelling from a third as it
+  flies (`keepRoll` - every slash had been re-turned to the blade's sweep in flight), its trail lengths of dark violet mist in its shape;
+  one Bonelord at a time ("THE BONELORD STILL STANDS"); its body's effects and its fireballs laid on our violet ramp (pal_purple) - the
+  fireballs' bursts still showed orange on film.
+- **The Bonelord's fire (Dec 13, ~21:55):** his pick "Our violet shadow fire and it should apply to all the flame effects, the ones on
+  the body and the spiral when it charges an attack". Built (c9f60be): its fireballs put out on leaving the hand (no burst) and our Shadow
+  Fireball (shadowfireball.nif, burst_shadowfire.nif, 3 m, a third of a zombie + Shadowburn) flown in their place; its body and spiral on
+  pal_purple ten times a second. On film (22:15): an orange flare still at its rise and the ramp swap not seen taking on its fire - next:
+  log its fire shapes' shader flags and textures and find what colours them (not yet seen throwing a fireball on film).
+  Then (22:28, his "go ahead and work on the colossus fix"; build e3dc7e7): the log named its fire - Skyrim's FireFXShader (0001B212) and
+  the flame cloak's shader (0002ACD8) laid over its body, coloured by their own records, not a ramp; its art Magic\FXFireCloak01.nif and
+  cast/charge shapes (EmbersHD's mx_ textures) all on pal_purple. Both shaders now put out and our Shadowburn violet fire laid on in their
+  place. On film: no orange at its rise; a fireball was replaced (logged) but the fireball and its charging spiral not yet caught in frame.
+- **His own playtest (Dec 14, 01:33):** 45 notes, kept item by item in notes/playtest_dec14.md (status per item) - "ORGANIZE ALL OF
+  THESE IN NOTES SO YOU DONT MISS ANY OF THEM OR HALF ASS IT". From now: "don't use my pc to open the game ... I will playtest from now on
+  so I save usage" - I build and install with the game closed; he tests. The Dragonslayer sword is "perfect", the damage reference.
+- **Dec 14 playtest (his 45 notes, notes/playtest_dec14.md):** he tests from now on, I build and install with the game closed and never
+  open it. His picks: skill XP **Skyrim's own by type**, kept low at night; difficulty **Adept = BO3**, 10% a step; tier icons **ring + pips**,
+  the **3D model shows the tier look** and **the name shows the tier**; debuffs fire 4 s, Shadowflame 4 s, weakened 5 s, Death Mark 10 s,
+  frost slow 10 s; the emblems in colour; the sickle **sword swings + sheath** again; the spells' Magic-menu models **our own per spell** -
+  "hyper realistic and take form of what the spell does with animations and 4k textures and no large orbs or poorly done models".
+- **Spell models, round 2 (Dec 14, 12:55):** the twelve I built (comets, ribbons, crystal clusters) were "the wrong direction" - too
+  flat, too abstract, not realistic, too busy. His picks: each spell's Magic-menu model **like Skyrim's Fire Bolt** (one compact, solid,
+  animated object of the element turning in place), from **his ElevenLabs pictures** (my prompt per spell, built 99% from his picture).
+- **Alduin's Bane built; blade particles (Dec 14, 22:28-22:45, build 4655a03):** "Continue with building the models and the tablet
+  weapons use the abilities from Nov 29th". The Bane cut on Picture 1 (tools/outlineweapon.py `gamebane`, 4K, CurseOfAlduin\wonder\bane.nif
+  in Light Greatswords' Dragonbone's place; its ember cracks, runes, eyes and gem lit by its glow map; a dull blackened sheen). The 3D
+  effect off the blade, the way every weapon will get it: emitter nodes on the model (EME_ edges, EMC_ glowing cracks; `emitters=True`)
+  and src/WeaponFx.cpp EmitTick sheds pooled cards into the world from them (tools/bladeemit.py pe_ember / pe_flame - Skyrim's own fire
+  flipbook / pe_smoke), each rising, slowing, wandering and fading on its own, calm out of a fight and flaring in one; the board's clip
+  is tools/emitpreview.py (same numbers). Not yet seen in game; the Bane's new moves still to ask; the hall's greyed hg_bane still the old model.
+- **Previews first, then one test of everything (Dec 14, 22:57-23:08):** "Make sure all the previews are animated how they would be in-game,
+  so we can perfect it in the catch-up board and then install it in-game ... when I test, I want to test all the weapons in my mod" - every
+  weapon (class weapons, wands, wonders, Tablet, Dragon Priest) gets an animated preview on the board per tier (tools/emitpreview.py, its
+  numbers read from src/WeaponFx.cpp), he perfects them there, then one install and one test of all of them. The four Tablet weapons not yet
+  in game - his picks **Approve as is** (Nov 29): Dwemer Piston Lance (steam thrusts that stagger; heavy fires a spike through a line,
+  pinning 4 s), Whisper Edge (a kill hides you 2 s; heavy a shadow step 8 m cutting all passed), Azura's Fallen Star (throwable x3: pulls
+  the dead into a spinning knot, bursts, souls drift to you), Hagraven's Fetish (throwable x3: 3 of the dead turn and fight for you 10 s).
+  The Spectral Javelin: "remake the spectral javelin impact effect because currently it's kind of blurry and it needs to look cooler as a
+  wonder weapon" - his picks **Spectral shatter** (a crack of light, fine shards and sparks, a thin shock ring, wisps rising;
+  WeaponFx::Shatter) "and make sure the javelin can't be thrown through objects it should explode chain (if there are other zombies
+  nearby) and return on impact with anything", and **Yes, spectral trail** (WeaponFx::Wake). Sickle, scythe, greatblade and javelin
+  shells replaced by blade particles by tier (build 3868962; not installed - previews first).
+- **His playtest, Dec 15 (00:22) and his picks:** "I approve the current weapon effects no need to add the rest just make them all as
+  good as the ones currently shown in the other previews." Alduin's Bane **World-Eater** (light: every swing flings a fast ember slash
+  8 m; heavy: Alduin's fire breath, an 8 m cone of dragonfire; every 20 kills a meteor storm round you 8 s), its hilt and pommel turned
+  round and the dragon skull raised in 3D; the greatblade's skull no longer squashed; the Dragon Slayer gets golden blade particles.
+  The old conjures **Remove them all** until the six undead summons are built (they also caused the night crash: a deleted conjured
+  Wolf still in the movement controller). The trial's stuck last zombies: a watchdog (gone/no body 6 s - dropped; still and far 12 s -
+  brought back near you; stuck twice - removed). Felldir's lore and voice lines removed from the mod entirely (not packaged). Sounds
+  from ElevenLabs, his picks **Weapon impacts, Element impacts, Spell casts** (assets/sound/v2/22_Dec15, Gun::Sfx). "PLEASE MAKSE SURE
+  EVERY WEAPON SPELL AND TIERS ON ALL MY MODS WEAPONS HAVE DESCRIPTIONS" - blank cards filled from the plugin's own descriptions.
+  Also: the beam led on by your movement; the javelin's third-person wrist and the POV-switch blur. Built in 9593ff0.
+  Then (Dec 15, 08:58, "Get as much of what's not done yet as possible"): blade particles on the 10 Tablet pool weapons and the 10 Dragon
+  Priest weapons (tools/addemitters.py --spread, src/WeaponFx.cpp kSpecs); the arcane, sun and wind impacts hooked; the four Tablet
+  weapons he kept built from his pictures #21/25/31/36 (tools/tabletnew.py, outlineweapon.py `gametablet`) with their Nov 29 abilities
+  and put in the pool - installed (6309c77). The wands wait for their new pictures.
+  Then (11:00): "Make sure for the models that have hanging things from the model aren't on the in game model and the steam on the Dwemer
+  spear should be an effect not part of the model itself I already got you the wand reference models and effects I would want on them are
+  shown in the reference images" - the Fetish's hanging charms cut off; the Lance's steam vents from its valves as particles; the three
+  wands built from his pictures #1-3 (outlineweapon.py `gamewands`, lathe-turned, drawn sparks left off: the Carian's blue motes and the
+  Star's gold sparks are particles, the Catalyst's brews glow in its ball, no tip orb). Installed (d30410a).
+  Then (14:40): "add the 6 new spell sword touch spells and the necromancer's 6 undead summons. And each class's signature ability ...
+  the catalyst wand, the back of it looks smeared ... the raven looking wand ... they don't look like feathers ... Make sure you don't smear
+  any textures for the models." Built (6784706, installed): src/SwordSpells.inl (Flame/Frost/Shock/Sun/Arcane/Gale Touch - palm strike
+  2 m, 3 m Legendary; imbue automatic while held), src/NecroSummons.inl (the six undead, 60 s, a stronger one each tier, two at
+  Legendary, 4 out / 8 Legendary; Bound Pact - each kind out lends an ability: wolves speed, draugr armour, ghost magicka, wrathman
+  crits, Bonelord health, Dragon Priest magic resistance), Acid Catalyst (AlchSpells.inl), Overcharge (DestSpells.inl). My calls for
+  him to overrule: each touch's Legendary layer, the Pact gifts, the Bonelord summon lasting its 20 s rise. Lathe parts wrap the picture
+  evenly (`wrap_lin`), long models' textures 1024x4096. Not yet: the imbued blade's own look (its hits burst the element).
+- **His playtest, Dec 15 (15:54) and the new way of working (16:00-16:15, his picks):** Claude Max again for one month ("so we can
+  finish the mod"). Found: none of the runtime particles of src/WeaponFx.cpp ever drew in game (the blade particles, the Bane's ember
+  slash and breath, the javelin's shatter) - the log shows them born, he saw nothing; the new wand models also unseen by him. His picks:
+  models **Depth from picture** - "all of the models need the 3D depth and details too": the exact outline kept, every carving, skull
+  and rune raised from a depth map read off his picture (Depth Anything V2), a preview beside his picture before it goes in; backs
+  **Mirror, backs where needed** (the front mirrored; he makes a back only for those I list where the back truly differs, with
+  ElevenLabs' edit on his original picture); effects **Library + real spells** - one kit of real Skyrim particle files per element,
+  built once and checked in a preview, each weapon picking from it (the particles part of the weapon's own model, so they are seen by
+  other co-op players), and beams and projectiles real Skyrim spells cast from the weapon; the beam sound **Yes, spend credits**
+  (a flowing magical laser: start, loop, end). His notes to fix: the wand fires on landing from a jump without the cast animation
+  ("doesn't shoot until after the casting animation"); no effect on the wand or its casting; hand spells sit at the wrist, not the
+  palm; two cast sounds layered on the wands and no projectile impact sound; the beam drawn on and not attached to the weapon, it
+  should retract from the hand out to where it ended, and look stronger; the Dragon Slayer better effects; the Bone Colossus 90 s and
+  "the normal one not the fire version"; the javelin's charging wrist looks broken, no sheath, and after sheathing every weapon
+  spazzed with afterimages; Alduin's Bane's attacks invisible.
+  Built (d050726, installed): every weapon's look grafted into its model as real Skyrim particle systems (tools/modelconv/psysgraft.cpp,
+  tools/fxlib.py from src/WeaponFx.cpp kSpecs; nodes PSYS_t<tier>_<i|f>_<kind>, gated by tier and fight); the Bane's slash a missile the
+  game flies (vis_baneslash) and its breath Skyrim's VoiceDragonFire01; the wand fires only on the cast's own fire event; the javelin's
+  charge ends on sheath/swap; the Bone Colossus the plain one (SUMMONmihailbonecolossus 8D1), 90 s. Then ("Finish all of the not done
+  yet tasks", 16:36): the Catalyst braid, the Arcane Ray and the Sunbeam poured by Skyrim as real beams (tools/beamproj.py: thicker,
+  brighter, sparks along them), the magic node moved onto a held wand's tip so beams leave the tip; let go, each beam leaves the hand and
+  runs out to where it struck; the beams' new sound (ElevenLabs: start, flowing loop, end - sx_beam_*); the Dragon Slayer holy gold
+  (denser sparks, gold haze, glints). The depth-from-picture step (MiDaS v3.1 run here - Hugging Face is blocked) was
+  stopped by a safety check before it ran.
+  Then (17:20-18:20): Depth Anything V2 ran (he allowed Hugging Face; tools/depthmap.py detail, outlineweapon depth3d) on the 11 models
+  from his pictures - his verdict "the models look like 10% better so I think we need better tools". His picks: **Hunyuan3D 2.1** for
+  the models, on **his PC, low-memory mode** (his RTX 5070 laptop has 8 GB; 2.1's shape needs ~10 GB, so ComfyUI's own Hunyuan3D 2.1
+  template with its memory offloading). Inputs ready in D:\un_tmp\hy3d\in (each model's clean front view on white; the sickle its
+  picture cut out); he saves each result as D:\un_tmp\hy3d\out\<name>.glb, I fit it to the game (scale, grip, triangles, his
+  picture's texture projected front and back, the emitters and particle systems) and show previews beside his picture first.
+- **Magic in the pictures is effect, not paint (Dec 15, 19:06-20:57):** "Some of the reference images contain magical looks or effects
+  those should be the visual effects for the weapon instead of painted on the models like the Catylist wand liquid should be animated
+  inside of the glass orb not painted on the model". His pick then: **Keep current models** (Hunyuan stopped). Built (tools/outlineweapon.py
+  live_layers, exterior, gem3d, catalyst_ball; previews tools/livepreview.py): the glowing cracks, runes and eyes left dark in the paint and
+  lit by breathing and flowing layers on the model; the Catalyst's ball real glass with **all six brews swirling at once** ("the beam shoots
+  all of them at once"); "I also want effects outside of the model effect like around the outside of the weapon" - **each its own** ("dont
+  give all of them the same effect"): the Bane two spiral flame streaks, rising "slower and smoother disconnected", "faster when swinging
+  then slow down" (src/WeaponFx.cpp: every _ext shape's scroll 2.6x through a swing); "the effects neeed to fade in and out smooth" (every
+  particle system and cast effect eased, never cut); "no blurry effects they need to be clear 4k textures particles and lighting" (our own
+  crisp tiles up to 1024x4096). His numbered notes (20:57): 1 Catalyst cast sparks fade slower; 2 Wandering Star wand and star shape like
+  the picture (the star a cut 3D gem); 3 Carian crystal a cut gem, "tiny carian magic stars floating around the animated crystal as the
+  casting animation"; 4 Bane wisps the cracks' fire colour, spirals without bumps; 5 Whisper Edge "identical to the reference" (outline cut
+  from the backdrop, tools/bgmask.py) and "a more subtle weapon effect"; 6 Fallen Star "tiny pink particles that rotate the blade slowly";
+  7 Fetish thicker, "skull eyes pulse dark purple ... feathers and tip pulse purple"; 8 javelin "spectral spiral star looking strains ...
+  moving towards the blade tip"; 9 scythe "dark purple smoke trails like in the reference image ... animated"; 10 greatblade "dark purple
+  smoke and glowing runes and skull eyes". "all of the visuals should be visible from every angle and look real not just painted on
+  because I want all players to see the same stuff when multiplayer is in" - every effect lives in the weapon's own model.
+  Then (21:33-22:28): the javelin's strands "separate strains not one connected spiral"; the Wandering Star's wand thinner, necked into
+  the star, and the star a clean cut 8-point gold star (gem3d 'star') - **#2 approved**; no outside effects on Whisper Edge and the Fallen
+  Star; the scythe's and greatblade's smoke "move around the blade not a line coming off of the blade detached" (bands wound round the
+  blade's own middle line, flowing to the point).
+  Then (22:45-23:03): the smoke strands spaced "like the Alduin's bane effect", "gaps larger", "slower when idle", moving "up towards the tip"
+  (smokegap strands sliding up two bands) - **"YES THATS IT!! i approve those"**. "now let's do the rest of the weapons then install them all.
+  And make sure they're labeled with their tiers and the different rarity tablet weapon looks" - his picks **All 24** (the sickle's tiers, the
+  Dragon Slayer, the Tablet's and Dragon Priests'), **Rarity aura + own effect** (Rare blue, Epic violet, Legendary gold shimmer round it,
+  stronger for rarer), the sickle **Grows each tier** (its own set per tier, `_et<n>`, never stacked), **One numbered reel** then install
+  (tools/weaponlive.py; tools/livepreview.py --nif). (23:52): "Make sure you're using the new models with the references I gave you recently"
+  - the 10 Tablet and 10 Dragon Priest weapons rebuilt from his pictures #5-26 and #41-50 (tools/refbuild.py -> outlineweapon `gamerefs`,
+  their old models' size and grip kept); the Ward-Shield #40 and the Spellbound Rapier #4 not yet.
+- **The rest remade to the twelve's standard (Dec 16, 01:24):** "Literally all of these weapon visual effects need to be remade. The 12
+  we made before should be the standard when making the rest". His picks: **from each picture** (the magic drawn in it lit on the model,
+  plus one outside effect of its own - never shared), rarity **Faint colour in its glow** (no separate aura; the effect leans toward
+  blue/violet/gold), review **Batches of about 6**, the sickle **One effect, grows each tier**. Built as `wrap` (tools/outlineweapon.py
+  exterior: bands wound round the blade or head, single strands with long gaps sliding up to the tip like the scythe's smoke), each its own
+  material (ext_acidgap, glintgap, steamgap, incense, watergap, veingap, frostgap, windgap, soulgap, ashgap, chaingap, mistgap, galegap,
+  snowgap, gritgap, venomgap, tearsgap, runegap, dreamgap, arcanegap, spellgap; the Bound's violet fire tongues, the Storm Blade's bolts).
+  Batch 1 (sickle, Dragon Slayer, Piston Lance, Gravebell, Riverstone, Wyrmtooth) and batch 2 (Rimewick on both heads, Eclipse frost+sun,
+  Bonereaper, Voice of the Mountain, Soulrender, Mace of the Bound) **approved**. Also "Also do #40 and #4": the Spellbound Rapier
+  (classweap/rapier.nif) and the Dragonguard Ward-Shield (tablet/wardshield.nif - cut from #40, no grip, 2K square texture, bent to a
+  heater shield's curve with tools/modelconv/nifbend 0.03; a shape over 65,535 triangles is now split, and the shield's grid is coarser).
+  The Mistblade: his pick **ElevenLabs removes the mist** - one edit (references/eleven/42_clean.png) and the model rebuilt from it, its
+  mist now the effect. The Giant's Toe Club's hanging feathers at the pommel cut off its outline (they left floating bits).
+- **Breathing light (Dec 16, 02:46):** "make the visual effects on the actual weapon model breathe a glowing effect slowly in the color of
+  the effect ... the storm blades blue bolt to have a glowing pulse effect and this should apply to all of my weapons" -
+  tools/modelconv/fxbreathe: every <root>_glow shell eased from a tenth up to full over 5 s, and every glow-mapped part an emissive
+  controller doing the same (run by tools/weaponlive.py after each build; run by hand on the wonders and wands). Then (02:47): he was
+  asleep - "do your best to assume what I'm looking for ... send me the summary and video of all of them for me to review in the morning".
+- **The morning review (Dec 16, 12:07):** "8,10,12,14,15,18,27,29,34 all need work on their model and weapon visual effects to match the higher
+  standard I'm looking for. All the class weapons need base-legendary looks and the spellsword needs to have the color of whatever element is
+  in the other hand if there is no spell in the other hand it should be grey in color." His picks: what falls short **Shapes don't match
+  pictures, Textures blurry or smeared, Effects don't match pictures**; class weapons **One effect, grows each tier**; the Rapier empty-handed
+  **Pale silver spell-light**, with an element **Colour and material** (Flame tongues, Frost crystals, Shock bolts, Sun glints, Arcane
+  filaments, Gale gusts - names <model>_et<tier>_el<0-5|9>, gated in src/WeaponFx.cpp by Classes::SpellswordElement()); the Dragon Slayer
+  **Give me a prompt** - his picture is references/eleven/51.png, the model rebuilt from it; Gravebell and Riverstone (no magic in their
+  pictures) **Subtle, from its power** (a dim pale light along the bell's edge; a thin sheen of water off the axe edge). Also: "The catalyst
+  wand also didn't have any visual effects in that video" - the previews drew only the solid model; now tools/modelconv/nifobj writes the
+  effect shapes (third argument) and tools/livepreview.py fx_overlay draws them as the game does (scroll, pulse, vertex colours).
+  Outlines from the picture's backdrop (tools/refbuild.py MASKFIX: the Grief Blade's red halo left out and its blade made straight and even,
+  the Ward-Shield's rim one clean heater outline). fxwrite takes `drop <name part>` (an old outside effect replaced).
+- **Round 2 review (Dec 16, 13:27-13:46):** "1 looks worse remove the outside effects" (the javelin: none outside, its glow kept); the class
+  weapons' tiers **approved**; "common weapons from the tablet shouldn't have any visual effects only purple and legendary" - his pick
+  **Nothing at all** for the Rare ones (tools/modelconv/nifplain: no effect shapes, no particle systems, glow maps out - Gravebell,
+  Riverstone, Wyrmtooth, Bonereaper, Giant's Toe Club); "All of the dragon priest weapons should have visual effects". Models missing
+  parts/edges: **Eclipse, Ward-Shield, Mistblade / Grief Blade** (outlines made whole from their mirrored halves - refbuild SYM; the shield
+  its convex outline - MASKFIX 'hull'); effects poor: **Look like flat lines, Wrong idea for the weapon, Too busy or detached** (motes in
+  sleeves round the blade in place of lines: Eclipse frost glints, Grief Blade embers, Mistblade mist curls). The Dragon Slayer: "a cool 2
+  hand katana with golden rune engravings and golden fire" - his picture references/eleven/52.png, the drawn fire left off the outline
+  (MASKFIX 'nofire', SMOOTHBLADE), its golden fire one unbroken band rooted on the edge (ext_edgefire).
+- **Round 3 (Dec 16, 14:03):** "1,2,5,9,10,11,12 are approved. I want to use our old model for the gravebell mace and the dragon slayer
+  swords blade needs to look cleaner with the gold fire effect reaching the whole blade." Approved: the javelin, the Catalyst Wand, the
+  Ward-Shield, Riverstone, Wyrmtooth, Bonereaper, the Giant's Toe Club. The Gravebell back to its Nov 29 model (git 32081f16, plain - Rare);
+  the Dragon Slayer's drawn fire painted out of its texture (the steel copied from the blade's other side) and its golden edge fire run
+  from the guard to the point. Eclipse, Mistblade and Grief Blade still waiting for his word.
+- **Round 4 (Dec 16, 14:20, his picks):** the Dragon Slayer "Blade still not clean, Fire looks wrong, Model shape off, Runes need to glow" -
+  its blade rebuilt as one clean katana curve (the spine fitted off his picture, near a handle's width, a kissaki at the point; refbuild
+  SMOOTHBLADE), its steel made new (dark blue-black, brushed, a pale tempered edge with its hamon) with only the picture's gold runes kept,
+  the runes lit and Skyrim's fire flowing along the edge guard to point (outlineweapon GLOWMODE 'katana'; no outside strip, no particles);
+  the Gravebell "Textures need sharpening" (tools/sharpentex.py on its five sheets); Eclipse, Mistblade, Grief Blade "I want them to be apart
+  of the model in runes or cracks instead of an outside animation" - "Whatever fits each picture": Eclipse its frost cracks, the Mistblade
+  and the Grief Blade the glyphs down their fuller, lit and flowing on the model (GLOWMODE 'veins' / 'runes'), nothing outside.
+  Found: the gamerefs textures were 1024 along by 4096 across (the whole length squeezed into 1024 texels) - now 4096 along; only these
+  four rebuilt so far.
+- **All approved, installed (Dec 16, ~16:00):** round 4 all approved ("1 Dragon Slayer, 2 Gravebell, 3 Eclipse, 4 Mistblade + 5 Grief Blade");
+  the sharpness fix on the other 18 picture-built weapons his pick **Yes, rebuild all** - approved from their reel. Installed with the game closed
+  (his "Now, the game is closed"): every model, texture and sound changed since d050726 (496 files) and the plugin of build 937f52d (the
+  Spellsword element gate). Next: his test of all the weapons in game.
+- **His playtest, Dec 16 (16:18) and his picks:** summons - the Spectral Wolves' hand "should be the color of the spell": his pick **Dark
+  violet for all six** (Skyrim's reanimate hand); the "red explosion on impact" (the dark blast where a summon rose) gone; the wolves ran off
+  and roamed, the Ghost Warrior was "a normal guy casting spells" (bandit-mage templates) - every summon now on its own AI (aggressive,
+  foolhardy, helps allies, follows you with Skyrim's HowlSummonedWolfFollowPlayer), the ghosts Skyrim's ghost warriors; "max summons out at a
+  time should be 4" (Legendary too); "display the summon's name and their health above their head instead of the A in the line" (no
+  activate prompt; a violet bar and name over each of yours); one cast no longer calls two. His crash: a summon chasing a zombie already
+  let go - nothing is deleted while any actor still targets it, and only 2 s after the game lets it go. Tiers - "the base version should
+  have no flaming skull eyes or rune glow. That should be tier 1, and then tier 2 would be the wisps ... tier 3 would be the full
+  animation": his pick **Yes, all class weapons** (Base unlit; Tier I the glow map and glow shells; Tier II + its Tier II effect and
+  particles; Legendary the full look), the same in the hand, put away and in the inventory's model; the inventory card **tier dots under
+  the weapon name**; the inspect turned about the weapon's solid body (it swung off screen round its effects' bounds), for every modded
+  weapon; the crosshair hidden while any menu is up. The D-pad fast scroll: his pick **Remove it**; he saw "one press moves several items", "holding it speeds up a lot" and the list
+  sliding - its cause not found, so the d-pad's up and down in Skyrim's item menus are now held to one pace (one row a press, held one
+  every 0.12 s after 0.4 s). Installed: build f203dff (all of the above).
+- **His playtest, Dec 16 (17:34-18:18), kept item by item in notes/playtest_dec16.md:** quit to the main menu now opens its front page;
+  summons named singular; the Necromancer's spells Conjuration; no prompt over your summons or empty bodies; Dear Diary's item cards
+  (his menus) get the tier dots under the name - weapons, class armour, spells; scythes **greatsword moveset**; the Echo Altar at 4K and
+  the heart stone re-laid on its own 4K sheet - runes and the sigil cut as V-grooves, cracks, the runes pulsing dark blue over 4 s, the
+  cracks faintly - **Approve, put in game** (tools/echoaltar4k.py, preview tools/altarpreview.py); the Bonelord's Greatblade and Alduin's
+  Bane normal maps calmed (they read as marbled chrome - tools/calmnormals.py); the greatblade edge **Yes, rebuild with sharp edges**
+  (tools/edgegrind.py: its blade faces ground to a keen edge, effects kept); one Bonelord from the greatblade and one from the spell at
+  once; the javelin a real frost-blue burst on impact and cutting the dead on its way home ("like thor's hammer as a spear"), its throw
+  reworked (his picks: wind-up stiff, no follow-through, wrist bends wrong); the Catalyst Wand's handle 1.25x longer and thicker, bursts
+  of its brews where the beam lands, the wand's aim eased (jitter), and "make the visuals of it give that lag effect so we get best of
+  both worlds" - Skyrim's beam still pours (co-op, the hurt) but hidden on your screen, our braid drawn trailing the aim; the Bane's light
+  a wave of ember we fly (fx/ember_cleave.nif), its heavy the Dragonborn's Fire Breath. Found: the freeze at the end of his test - the
+  Catalyst beam started element sounds on all it held for minutes, Skyrim's audio wedged (the ringing) and the menu's click waited on it -
+  every sound of ours now keeps a budget; a weapon particle system's bound gone wild is taken off (suspected cause of his body going
+  invisible in third person with any mod weapon, and of the inventory models vanishing after 2 s).
+- **While he tests, the rest (Dec 16, 19:07-19:30, his picks):** "what else do we have left to polish in my mod that you can do in the
+  meantime?" - **all four**: the Easter eggs and the High Hrothgar room, the Spellsword polish, the old leftover bugs, the test kit /
+  icons / workshop. The eggs **Retheme the four** (each quest's five steps and mechanics kept, rewritten for its class now - Necromancer,
+  Battle-mage, Alchemist (its spells and acid, no flasks), Spellsword - each ending in today's wonder); the hints **Text only** (the
+  altar's Whispers tab, no voice - Felldir gone); the imbued weapon **Element along the edge** (any weapon carries its element on the
+  blade, as the Rapier does); the Spellsword round covers **Touch spells' looks, Rapier moves, How imbue feels** (he hasn't tried it
+  yet: polished by the rules for his test).
+- **The Easter eggs remade, the wind (Dec 16, 20:01-20:40, his picks):** "I want to remake the Easter eggs for the wonders so they fit the
+  weapons better" - the Greatblade **The Ossuary** (Death-Mark the dead on the bone-ground for 6 bones, your undead hold the altar, 3 bone
+  pillars struck with the scythe in rune order, Soul Rip 20 souls, slay the old Bone Colossus after its 3 chains), the Dragon Slayer **The
+  Forging** (5 blade shards from their guardians, heat it with 5 imbued kills of each of the six touches, quench at 3 rune-stones in order,
+  40 blade kills untouched, Thorgar with the blade alone), and **BO3 build steps** for the other two: the Javelin **Rebuild the Spear** (3
+  falling dragon-spine pieces caught at night; the ice-bound spearhead melted with fire then shattered with frost within 20 s; 30 spell
+  kills on the glowing ring; 4 spirit-stones struck with spells in order; the Spear's Ghost, hurt only by an element it isn't wearing) and
+  the Catalyst Wand **Craft the Wand** (3 pieces of blackened wood at night; 4 Dwemer brass fittings, each guarded; six brew-wrapped dead
+  killed with their own spell fill the glass ball; the braziers' formula with your spells; the Matriarch, never the same brew twice). "The
+  wonders should be able to complete at any of the echo alters once 6 are free with 1 text hint to start the steps and a hint once a step
+  is completed." The wind: Gale Touch from his preview (tools/galepreview.py) **Build it as previewed** - the palm strike's rushing
+  streaks and kicked-up dust, and air swirling round the palm in place of the frost hand art.
+- **What's left before his playthrough (Dec 16, 20:41-20:50, his picks):** the workshop retired; while he tests, **all four**: the other
+  five touch spells' palm strikes remade like the wind (fire, frost, shock, sun, arcane - preview first), **12 Magic-menu models** (the
+  Spellsword's six touches and the Necromancer's six summons - my ElevenLabs prompts, his pictures, built like tools/spellrefmodels.py),
+  **coloured icons** (one test icon first for his look in game), **Echo Altar trials** (polish and the redesign he had as an idea); for
+  release: **Requirements list** and a **Co-op test** (two PCs, a friend). Not wanted now: the full zip, the Nexus page text.
+- **The Echo Altar trials redesigned (Dec 16, ~21:00-21:30, his picks):** **Redesign them** - "random from a pool of 12 different quests
+  4 at each alter then the dragon priest fight"; the draw **No repeats till all used** (each altar draws 4 the others haven't had, the pool
+  refills when all 12 have come up); failing **Retry right away** (progress reset, the trial can start again after 30 s the same night);
+  **All at night**; the Seals gone - **Priest comes after** the fourth trial. The twelve: **Hold the Light** - "I like the soul box trial
+  within the ring but the ring needs to be a 3D 4k floating circle of runic symbols attached to a spectral band that fills up smooth the
+  closer the trial is to being completed" (kills inside the ring fill it); **Purge the Rot** (corruption nests round the city spawning the
+  dead - destroy them); **Defend the Altar** (90 s, the altar has health, the dead go for it); **Capture the Stones** (3 runestones, stand
+  in each 20 s while the dead rush you, step out and it drains); **Shoot the Totems** (6 small glowing dragon skulls on roofs and walls -
+  hit each with an arrow, spell or throw); **Blood Moon** (90 s, red sky, a dense fast wave, no health regen); **Spirit Ravens** (8
+  spectral ravens circling the city - shoot them down); **The Wraiths** (3 wraiths hurt only in the altar's light); **The Marked One** (an
+  elite carrying an altar stone flees - kill it before it escapes); **Altar's Challenge** (25 kills under a random rule: class weapon only,
+  spells only, or without being hit); **Carry the Souls** (kills drop a soul, carry it to the altar, a hit drops it); **Echo Shards** (kills
+  sometimes drop a shard that fades in 10 s - grab 6). "give me more options to choose from that are easy to make in skyrim and feel like
+  bo3" - the last eight were his picks from my second list.
+- **The Echo Altar's freeing remade (Dec 16, 22:53, his picks):** "I also want to remake the echo alter free animation to something that
+  matches its new look" - **Mix, from a reference** (my prompts, his ElevenLabs pictures, the animation built from them), **None - all new**
+  (the six stones' lightning, the green explosion, the golden rune circle and the motes all go), **About 10 s**; the freed idle **Runes glow
+  steady** (the dark-blue runes lit and breathing slowly); "before the echo alter is freed make the color of the echo alter dark green to
+  make it look cursed then play the freeing animation and its freed idle. Change the echo alter compass and map icons to match the colors
+  of a freed and a cursed alter" (cursed: dark green runes and icons; freed: dark blue).
+- **His ElevenLabs references, all in (Dec 16, 22:52-23:05):** references/eleven2/ - the Spellsword's six touches and the Necromancer's six
+  summons (Magic-menu models), the trial pieces (rot_seal, trial_totem, trial_runestone, trial_markedstone, trial_echoshard, spirit_raven,
+  fx_wraith, fx_nightbeam, fx_bloodmoon), the egg pieces (egg_bonepillar, egg_colossus_chains, egg_spineshard, egg_spearhead_ice,
+  egg_spellring, egg_spiritstone, egg_blackwood, egg_brassfitting, egg_brazier, egg_bladeshard, egg_quenchstone), tablet_of_mysteries and
+  altar_free_1..4. "If you can make the 3D in game version look just as good as the reference I will be very happy. Please dont make any
+  mistakes so we can get this done more efficiently." His picks (23:05): the altar **Light only, keep my altar** (the approved 4K altar
+  model kept; the pictures give the green-to-blue light, cracks, motes and timing); Blood Moon **Add the red moon** (a big red moon low over
+  the city with the red sky); the night beam **Yes, replace them** (every arriving zombie comes down in fx_nightbeam's beam); order **Altar
+  first**, then the trials, eggs and menu models - each batch previewed beside his pictures before it goes in game.
+- **The altar's stones (Dec 16, 23:10-23:18):** "write me a prompt for a new center stone you can make that matches the rest of the alter better
+  also for the smaller floating rune stones above the pillars" - his pictures references/eleven2/altar_runestone_1..6.png ("6 different rune
+  stones for the pillars so float and slowly rotate") and altar_heartstone.png; the heart stone's centre had Skyrim's dragon logo - "Ill send
+  another one" - the new one (23:19) a winged dragon of our own in the rune circle (the logo one kept as altar_heartstone_logo_unused.png); backs **Same carving, mirrored**. Lit by the altar's state (green cursed, blue freed).
+  The freeing preview (23:22): "make the new freeing preview higher quality and make the floating stones rotate faster during the animation
+  the speed up and slow down to the idle should be smooth. the color change needs to look smoother with smaller higehr quality particles and
+  visual effects so it feels magical" (tools/altarfreepreview.py: a soft front climbing ground to stones, fine embers and motes, the stones
+  eased up to their peak spin and back). Then (23:54): "make the center stone a little smaller and it should be floating bobing and rotating
+  slowly with the stones above the pillars" (150 tall, floating, bobbing, turning slowly and speeding up with them). Then (Dec 17, 00:56): "In between the stones
+  textures look stretched can you blend it better?" - each stone's side wall now its own texture strip (tools/altarstones.py): plain rock
+  of the stones' own (the rune stones' clean patch, two samplings mixed so no repeat shows), tinted to the rim's colour, blending into the
+  face's own edge pixels at front and back; the rim a real wall (half the middle's thickness), not a knife edge. (01:31): "Perfect that's done and approved" - the stones and the freeing **approved**; next: built into the game. (01:32): "Those particle effects look the best you've ever
+  made I would love to utilize those extremely high quality particles in other areas of my mod" - his picks: the same particle style
+  (made as real in-game particles to match the preview) also for **Trial pieces, Spell and weapon impacts, Weapon looks, Easter egg
+  pieces**; tonight **Yes, build and install** (built while he sleeps, installed with the game closed, he tests tomorrow). Built (Dec 17): the seven stones
+  (tools/altarstones.py game: shrine/heartstone.nif at z 187 spinning 5, shrine/runestone1..6.nif on the columns), the altar's light set
+  each frame from src/Shops.cpp AltarLook (green cursed, the front climbing platform 0.3 s -> heart 1.3 s -> stones 1.75 s+, the flare at
+  the 3.25 s burst, the freed blue breathing over 4 s - only glow-mapped shapes), the freeing 9.5 s (no lightning, no green blast, no golden
+  rune circle, no wayshrine beam), the stones' spin eased to ~30x and back; its particles real Skyrim systems (tools/altarfx.py:
+  shrine/cursemotes.nif held, shrine/freemotes.nif freed, fx/altar_wake / altar_converge / altar_freed placed by AltarFxAt; psysgraft
+  now takes `once`, `max`, `pointn` + `radial`); the compass orb and map icons dark green cursed, deep blue freed. (Dec 17, 09:30-09:55): "show me a preview of first
+  discovering a cursed echo alter and the sound effects for the cursed and freed idle sounds and freeing animation sounds" - his picks: the
+  discovery **Something new** -> **the stones assemble** "and include the center stone in the animation along with the small ones" (the
+  seven stones lie fallen on the platform, lift one by one, float up to their places and light green as each locks in, the heart last;
+  tools/altardiscoverpreview.py); sounds **New ElevenLabs sounds, I make them** (flow "Echo Altar sounds", build/altarsfx/: discover,
+  cursed idle loop, freed idle loop, freeing - 2 takes each); idle **two different loops**. Then: "I need the audio to match the visuals on
+  the echo alter so it lines up like the glow pulsing in rhythm with the idle sound and the freeing and idle sounds for cursed and freed" -
+  tools/altarsound.py: each idle loop's loudness drives the glow, the freeing's burst lands on the sound's hit (3.28 s), the stones lock in
+  on the discovery sound's thuds; src/AltarSync.h carries the same curves into the game.
+  The freeing with its sounds **Keep** (Dec 17, ~10:45). The discovery (10:29): "add something to the start before that animation kind
+  of like the rising out of the ground but cleaner and higher quality particles and effects also make the stones glow green as they
+  travel through the air and glow brightest when set on in their place also make the movement for the stones as smooth and clean as
+  possible and make them have a green trail" - his picks: **Platform, then pillars** rise (the platform first, then the pillars out of
+  it one by one), **About 4 s** before the stones lift, its sound **New ElevenLabs sound** (my prompt, he makes it). Then (10:58) "Can you use 11labs to get the sounds yourself please?" - made by me
+  (build/altarsfx/rise_a/b; rise_a used). (11:23) "make the reveal animation activate when a player reaches within 10m of the echo alter"
+  (kRiseNear 700); and the red blast in front of Riverwood's inn on a new character: Embry (a placed NPC whose record is summonable) was
+  put away as a "masterless summon" - only references made in play (FF......) count now (src/Classes.cpp).
+  (12:50) "That is absolutely perfect. That's exactly what I want for the Echo Altar" - the discovery (rise + assembly + trails) **approved**.
+  Next, his picks: "lets do them all A-D don't forgot any of them" - after the altar's in-game build (installed **as soon as it's built**),
+  preview all four batches: trial pieces (+ Blood Moon's red moon, the night beam), the 11 egg pieces, the 12 Magic-menu models, and the
+  five touch palm strikes (fire, frost, shock, sun, arcane) - each beside his pictures, in his altar-particle style.
+  (13:15) "continue with the rest I want to build and include the visual effects for magic and abilities with the new particle textures
+  you made, because those look really good. next to A, and then do B, C, and D." - every magic and ability effect in these batches made
+  with the altar's particle style (fine motes, sparks, dust - tools/altarfx.py's kit), A then B, C, D.
+- **Batch A, round 2 (Dec 17, ~15:00, from trial_preview.mp4):** none approved - "They all need more work". Solid pieces (rot-seal, totem,
+  runestone, marked stone, echo shard): **Shape doesn't match picture, Textures blurry or flat, Glow / magic too weak, Missing the picture's
+  effects**, and "In between the objects faces need to look more like what the object is made out of" (the side walls their own material, not
+  a smear). Raven and wraith: **Look flat, not 3D, Raven needs flapping wings, Wraith needs to move / drift more, Smoke and particles too
+  weak**; the raven **Bigger (about 1.5x)**. Runestone and marked stone runes **Brighter, like the picture**. Beam and moon: **Beam too plain,
+  Beam ground impact weak, Moon too flat, Moon needs the red sky / clouds**. All nine: "Use the altars particle style more and instead of
+  drawing on the reference image on the model actually make the assets for it so other players can see it and it overall looks better 3D" -
+  the magic in a picture (mist, flame, fire at the base, smoke) made as real 3D effects and particles in the model, never left painted on.
+  How (his picks): the five solid pieces "Anything that will get you 100% identical to the reference image"; the raven **Our own raven
+  mesh** (a modelled body and two jointed wings that really flap, spectral blue feathers lit at the edges, a wispy trail); the wraith
+  **Skyrim ghost body + our mist** (the zombie's own body a see-through violet ghost, its lower body fading into swirling violet mist and motes).
+  Hunyuan3D on his PC: **"Don't use my PC, find another way"** - the solid pieces built by hand here from his pictures.
+  Round 2 (tools/trialsolids.py: rolled-wall volumes, a cut crystal, the totem's turned drum, a jointed raven, wraith mist on a ghost
+  body, crackling beam, sphere-shaded moon with drifting cloud) - "they all still need more work the sides of the 3D models look even
+  worse than before and the beam for enemy spawns has a hard cut on the bottom of the visual when it goes back up into the sky"; the
+  totem's skull **Skyrim's dragon skull** (meshes\clutter\deadanimals\dragonbonesskull01.nif or the mounted one, violet eyes, runes and
+  flame added on it). Then (his picks): the runestone, marked stone and rot-seal **Keep my shapes, Skyrim rock on sides** (Skyrim's own
+  high-res cliff/rock texture on the sides in place of the made-up rock); the beam's foot **Soft fade at the foot** (fades out softly as
+  it lifts, embers falling from it); still to work: **Raven body/wings, Wraith mist, Beam lightning/ground** (the moon and clouds kept).
+  His notes on those: the raven **Body looks like a blob, Too see-through / faint, Wings too stiff / flat** - "the first raven you made
+  was closer to what I want" (his picture's own feathers on the parts, as round 1); the wraith mist **Too blobby, Should trail behind** -
+  "I allso dont see the enemy model in the preview" (the preview must show the ghost body); the beam **Bolts too straight / like lines,
+  Needs the dark smoke** (his picture's dark red smoke round it).
+  Round 3 reel (Dec 17): **Beam + moon approved**. "The stones totem and shard all look strange in between and I can't see the back of
+  the shard make sure the Shape on the front is the same on the back and make the in between the 2 faces thinner so it's not protruding
+  out of the model." "The birds wings are separated and makes a line in the wings. The runic symbols and marks should be engraved instead
+  of flat and make the dragon skull needs to sit better on the pedestal with purple flames in the eyes not the sparks".
+  The beam's colour (Dec 17, 15:26): "Can you make the enemy beam a dark green color so it matches the cursed echo alter theme" - from
+  the red/green clip, his pick: "Make the green the normal enemies and the red bosses and elites" (fx/night_beam_green.nif for the common
+  dead, fx/night_beam.nif for elites and bosses - the red lightning strike no longer used for their arrival).
+  Then (16:23): "Also remove the fog behind the beam or make it look better with higher quality like the echo alter particles" - the
+  smoke cards removed; fine wisps and motes in the altar's style climb round the column (beam_systems).
+  Round 3b (Dec 17, 16:51): **Beam look, spirit raven ("Those are perfect"), blood moon approved.** The beam: "come down a lot faster,
+  like a lightning strike, and then slowly rise up. And the lightning should disappear as soon as it touches the ground. So it's just the
+  beam and the particles that go up." The totem: "the dragon skull to be in the same position as the one in the reference image. With the
+  whole skull showing", "the runic engravings in a better place on the dragon skull", "the flaming eyes should look like the one in the
+  reference image", and "The dragon bones are also translucent, like I can see the eyeball effect through the dragon bones, which I
+  shouldn't be able to." The runestone and the Marked One's stone: "the bottom of it and the side of it looks like you picked up some of
+  the visual effects in the reference and put it on the model ... when it should be the clean stone and then the visual effects on top";
+  the echo shard "part of it on the corner on the left side of it is black". The wraith: "if there's a wraith enemy in Skyrim we can use
+  for that base and just change the color and visual effects to purple, that could be cool."
+  Round 3c (Dec 17, 17:29): **approved - the moon, the wraith (Skyrim's Wispmother, his pick, violet), the spirit raven, the echo shard, the
+  Marked One's stone, the runestone, the dragon-skull totem, and the seal** - but "The Purge the Rot seal should be green because that's the
+  curse's color". The beam: "it's a little bit too fast and you can't even see the lightning bolts. So make the lightning bolts stay with
+  the beam and slow it down a little bit. It also just looks like the picture of the beam with a pulsing red outline. Can you make the beam
+  actually real instead of just painting it on? So what the beam looks like should be real, like visual effects." (This replaces 16:51's
+  "the lightning should disappear as soon as it touches the ground".)
+- **The rot-seal's own dead (Dec 17, 17:36, his picks):** "enemies are supposed to be coming from them, not a part of the night enemy
+  waves. It should be in addition" - **Both** (a ring on the ground 5 m round the floating seal, and each of the dead walks out of a
+  small portal on it), **Only from the seal** (no beam from the sky), **Extra, don't count** (never counted toward the night's waves).
+  Built (b4bb56f1): every trial's dead are extras (Spawned::extra, Director WaveAlive) - they never hold a wave up, take its places or
+  count in it; the seal's rise 2-4.5 m from it with no beam (RaiseTrial a_quiet). His looks (17:50): the ring **Band of mist** (no line on
+  the ground: a low band of the curse's green mist and fine motes turning slowly round the seal at 5 m - fx/rotseal_ring.nif), the
+  portal **Green flare + smoke** (a burst of green embers, then dark green smoke rolling up; the zombie walks out of it 0.6 s in -
+  fx/seal_emerge.nif; black can't draw, so the smoke is the curse's darkest green); **Preview, then install A**.
+  From clip_sealring.mp4 (18:10): **Approve, install A**; the real-effects night beam **Approved**. Installed with the game closed
+  (Dec 17, ~18:15): build 15dc7af's plugin and all of batch A's models and textures (D:\un_tmp\instA). Next: batch B (the 11 egg pieces).
+  Batch B's effects (18:25, his pick): **Copy from pictures** - each egg piece built clean, and the effects drawn in its picture made
+  as real particle effects in the altar's style (his pictures already in references/eleven2/egg_*.png).
+  The three pictures with Skyrim's dragon emblem (spell ring centre, quench stone plate, brazier front): **Our winged dragon** (the
+  altar heart stone's own dragon carved there instead). Review: **One reel, all 11**.
+  Clean pictures (18:40, his pick): **Yes, all 11** - ElevenLabs edits of each egg picture with its effects removed (flow "Egg pieces
+  without effects"; he picks each file from D:\un_tmp\egg_refs in the upload widget), the models built from those.
+- **Batch B, round 1 (Dec 17, 19:40-21:37):** built from the clean pictures (tools/eggpieces.py flat pieces with their original's light,
+  tools/eggturn.py the round ones, tools/eggpreview.py the reel). His notes, item by item, in notes/eggs_batchB_round1.md: "All of these
+  models need to look amazing from every single angle" - the slab sides between the faces (too thick, a black or blank band) and detail
+  "just drawn on" fail everywhere; only the blade shard is close ("Other than that, that looks perfect"). His picks for round 2: **Real
+  geometry + depth** (the real shapes modelled - brass teeth and clamps, chain links, basin, ring, the ice block with the spear inside it -
+  and the rest raised from a depth map of his picture; thin edges, no slab sides); the bosses Spear's Ghost, the Matriarch and Thorgar
+  **Skyrim creature + effects** (each a fitting Skyrim enemy recoloured with our particles - which creature asked first); also a
+  **Bone-ground marker** (scattered bones and violet mist by the altar, the Ossuary) and the **Brew-wrapped look** (each of the six dead
+  wrapped in its brew's fine particles). The bosses' bases (his picks): the Spear's Ghost **Dragon Priest, spectral**, the Matriarch
+  **Spriggan Matron**, Thorgar the Skulltaker **Dremora Valkynaz**.
+- **The seal floats; pieces on walkways; sounds tracked (Dec 17, 18:22-18:23):** "make the seal bob up and down slowly while it's
+  floating" (40 units up, 10 up and down over ~5 s); "the placement for them in the game should be along, like in the middle of walkways or
+  paths, so it doesn't phase in anything and that there's space" (Curse.cpp ClearSpot: nothing within 2.5-3.5 m at knee and head height,
+  open air above, level ground - used for the seals and runestones, and for every ground piece placed from now on, the egg pieces too);
+  "We're also going to need sound effects for all of these models that we're finalizing. So make sure that you keep track of which assets
+  need sound effects" - notes/sfx_needed.md, a row for every approved model or effect.
+  Installed with the game closed (Dec 17, ~18:36): build ba5c39d's plugin (the floating, bobbing seal and the walkway placement).
+- **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
+  describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
+  a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.
+- **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
+  particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
+  Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
+  consistent"; every modded model centred over its inventory card; Gale Touch no visual; Arcane Touch's attack red (make it blue); the
+  Rapier: his picks - light attack casts the spell in the other hand, ANY spell, **Both, by spell type** (projectiles fly from the
+  blade, touch and the rest burst on the hit; the blade wears the element), plain steel with **No effect at all** when the hand is
+  empty, heavy **Elemental wave** (a sweeping slash throwing a wave of the held element in a line ahead), its blade effect from hilt to
+  tip with no hard cut, the inventory showing the tier you have, the model from **a new picture** (my prompt, bare); the Sickle's
+  inventory model (no effects, inspect moving it not turning, scale, centring) and its "undefined" description.
+- **Every weapon's effects remade in the altar's particle style (Dec 18, 00:23):** "we should remake the weapon visual effects for all
+  of the weapons in my mod with your new skill making those 4k very high quality particle effects with the motion visuals also update the
+  Dragonborn cloak with the updated VFX. The goal here and what I've been trying to do for the past month is give my mod extremely high
+  quality and satisfying visuals with well structured gameplay. This has potential to be a big hit on nexus I'm shooting for 1mil+
+  downloads". His picks: the ideas **Mix** (he marks which keep their approved idea, rebuilt in the new quality, and which get new ideas),
+  **All at once**, review **One big reel**, the Dragonborn Cloak **Keep its idea, new quality** (its fire-embers drifting up round you).
+  The Rare Tablet weapons stay plain (his Dec 16 pick). The Rapier's new picture prompt (Dec 18): "a simple but cool design with a blade
+  thick enough to give it cracks and cool visual effects inside the model as well as around the outside of the blade". ElevenLabs makes
+  images, video and sound - no 3D models (checked Dec 18). Then (01:05): "All of the above ask as many questions as you need don't
+  assume anything and always show preview of final draft for approval" - every weapon a new idea, his 30 picks in
+  notes/vfx_remake_dec18.md (Inside + outside, calm idle / flare in fight, class tiers as now, one reel beside his pictures).
+- **Reel 1 of the remake (Dec 18, ~02:30, his picks):** **Good direction, go stronger** and **Inside glow missing** (light the cracks, runes and
+  glyphs on the models too) - "Make the particles very fine tiny in larger quantity without costing a lot of fps I also like the motion blur
+  when the particles are moving. The effects need more oomf now"; the mist effects **Both mixed** (thicker mist plus fine particles); the
+  Dragonborn Cloak **Keep, put in game**.
+- **Flat heads; polish every model (Dec 18, 02:40):** "some of the weapon models head of the weapon looks flat like a pancake but the handle is
+  the size it should be. Make sure ALL of the weapon models get a polish to make sure they look as good as possible".
+  His picks (Dec 18, ~03:00): the flat heads (Soulrender, Mace of the Bound, Hagraven's Fetish, Arcane Maul, Keyhammer, Voice of the
+  Mountain, Sealbreaker - measured far thinner than their handles) **Real 3D heads** (each head a solid shape - block, ball or flanged mace -
+  with his picture's detail on every face); the polish for every model **Smeared sides, Sharper textures, Edges and points, Turntable reel of
+  all** (no effects, for him to mark). He asked whether Blender (and "Obsidian") would give higher quality - asked what he means first.
+  His picks (Dec 18, ~03:15): **Yes, use Blender here** (Blender 5.3.1 as the bpy module in the workspace, headless - not his PC) for the
+  flat heads and the polish; "Obsidian" = **the Obsidian notes app**; the effects: "Make the new effects in blender".
+  Then: Blender effects **Both** (simulated fire/smoke/sparks/frost rendered into sprite sheets the game's particles play, and modelled
+  effect meshes animating on the weapon); Obsidian **Make a vault folder** (linked index, a page per weapon, to-do checklists, put on his PC
+  when connected); order **Everything at once** (flat heads, the polish of all models and the Blender effects together, one turntable reel).
+  (02:58) "I'm going to sleep so let's get all this done tomorrow" - stopped there; nothing of reel 2 installed (not approved yet).
+- **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
+  with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
+  catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
+  Battle-mage **Overcharge** (hold both hands' spells together: they fuse into one bigger spell); Summoner **Bound pact** (each summon out
+  gives you a small bonus of its kind - wolves speed, an atronach its element's resistance, draugr armour); built **With each class's
+  six** (the Summoner's with its six summons, and so on; the Alchemist's and Battle-mage's when their classes are next touched).
+- **Weapon shine (Dec 7):** "the handle and designs shouldnt be shiny but the blade of the weapons should be shiny." For
+  the scythe his pick is the whole metal head shining, only the handle matte (tools/weaponshine.json).
+- **The flasks replaced by hand spells (Dec 9, 23:16):** "I'm about done with how long the flasks have been taking us" - then "For the
+  alchemist kit I think I want to have the sickle as the class weapon that can be upgraded and 6 new alchemist style hand spells. The
+  sickle and the spells should be able to be wielded on left or right hand." His picks: the six **Ingredient spells** - Nightshade Spray
+  (poison stream), Fire Salts (burning splash), Frost Salts (freezing mist that slows), Void Salts (shock arcs), Deathbell Cloud (weakens:
+  they take more damage), Vampire Dust (drains life to you); hands **Any mix** (each hand the sickle or a spell; a spell in each hand;
+  never two sickles); casting **Magicka cost** (Skyrim's own casting, paid with magicka, no cooldowns); the six flasks **Removed** (out
+  of the game and the workshop; their files only in the repo history). Unlocked and upgraded like the other classes' six (first free,
+  then the 2nd, 4th, 6th, 8th, 9th city; Base to Legendary, a new layer at Legendary). (A blade-oils idea came first; superseded.)
+- **Casting animations (Dec 9, 23:20-23:58):** "I'm thinking about bringing back the dynamic casting animations mod" - he meant the
+  casting animations, not Dynamic Animation Casting (that one only casts spells off animation events; restored, then moved back to
+  Data\_to_delete\spellmods_dec8). His pick **The casting anims**: the spells use Goetia Animations - Magic Spell Casting and Dynamic
+  Random Spell Idle (OAR, both installed) - they stay as requirements. This replaces the Dec 6 plan of our own casting animations.
+- **The sickle complete (Dec 9, 23:45):** "the sickle is complete awesome work" - model, tier looks, Hooking Slash, Acid Ball (Tier II
+  light, 2 s), Acid Shockwave (Legendary heavy, 5 s: a green ring rolling 5 m along the ground with small acid bursts on its edge).
+- **The six spells, how they play (Dec 9, 23:47, his picks):** cast styles **Mixed, as listed** - Nightshade Spray hold (a poison
+  stream), Fire Salts tap (a thrown burning splash), Frost Salts hold (a freezing mist cone that slows), Void Salts tap (a bolt arcing
+  to 2-3 nearby), Deathbell Cloud tap (a lobbed cloud lingering 4 s, weakens: they take more damage), Vampire Dust hold (drains life
+  to you). Legendary layers **These**: Nightshade - the poison jumps to neighbours when one dies; Fire Salts - the splash leaves a
+  burning patch; Frost Salts - the slowed long enough freeze solid; Void Salts - the arcs chain twice as far; Deathbell - the weakened
+  burst into spores when they die; Vampire Dust - overflow healing becomes a short ward. Hands **Skyrim spell hands** (each spell's own
+  hand effect from Skyrim's spell art). Both hands **Skyrim dual-cast** (the same spell in both hands cast together is stronger).
+- **The sickle swung as a mace (Dec 9, 23:48):** "I want you to change the combat moves to a mace for the sickle please the one handed
+  sword animations dont look right" - kOneHandMace, WeapTypeMace, the Iron Mace's sounds.
+- **The set and brews carried over (Dec 10, 00:0x):** his pick **Carry over** - the Alchemist Set: Tier I spells cost 15% less
+  magicka, Tier II they reach 20% wider, Tier III each spell kill heals 2%; Volatile Tincture spells reach 25% wider, Quickhand
+  Elixir spells cost 25% less, Catalyst Philter the dead your spells hit take 15% more for 5 s. (src/AlchSpells.inl; the numbers of
+  each spell are small calls, listed in the workshop for him to overrule.)
+- **Alduin's Bane and the icons (Dec 14, evening, his picks):** Alduin's Bane from **Picture 1** of the ElevenLabs concepts
+  (references/bane/bane_eleven.png: a black dragon-bone greatsword, ember cracks and gold runes down the blade, a serrated edge, a dragon
+  skull with red eyes at a wing crossguard, a scaled grip with gold bands, a dragon claw holding an ember gem at the pommel) - built 99%
+  identical, its new moves asked first. The coloured icons (inventory and Magic menu) **From the item's own art**: his approved reference
+  pictures (the class weapons, wonders and the 12 spells) cut into icons; ElevenLabs sheets of 6 only for the Tablet and Dragon Priest
+  weapons and the armour.
+- **Weapon effects come off the blade (Dec 14, 19:17):** "for the weapon effects, it should be not directly attached and painted over the model
+  like it currently is. It should be 3D and come from the weapon's blade. But not hard attached. So if you could imagine a sword blade on fire,
+  the flames would be moving like fire does with hyper-realistic physics ... It would be coming off of the sword, from the sword." Every class
+  weapon's and wonder's effect is redone this way (the new models changed their shapes). Alduin's Bane identical to Picture 1: the ember
+  cracks, the smoke and embers, the glowing eyes and the glowing orb in the pommel. "go back through all of the finalized reference photos and
+  make sure the in-game item is identical to the reference photo for the weapon model and visual effects around the weapon." Also still to do:
+  the Spellsword class polish, the wands "much cooler and well done" (new ElevenLabs pictures - prompts on the catch-up board), and the beams
+  not staying on the wand or hand while moving. He must see previews of each model and its blade effects beside the reference (99% identical)
+  before they are final. The catch-up board (docs/workshop/catchup_dec14.html, https://claude.ai/artifact/WS6tTAvhQD6pTUSMAtyrRW) holds the
+  to-do list, the last two days and 50 prompts; it becomes a workshop tab at the next full workshop build.
+- **His weapon pictures and the Tablet's pool (Dec 14, 19:37):** he sends his ElevenLabs pictures in the catch-up board's prompt order
+  (#1 to #50); each is saved as references/eleven/NN.png and shown on its prompt (tools/catchup_board.py rebuilds the board). "I want to
+  remove number 7 from the Tablet of Mysteries loot pool, as well as number 8. 16. 14. 23. 24. 29. 30. 32. 33. 34. 35" - Frostmourn
+  Rapier, Silver Reaping Scythe, The Wandering Star (Tablet copy), Bloodmoon Scythe, Aetherium Disc Blade, Harkon's Bloodbite, Razor of
+  Dagon, Grasp of Apocrypha, Skyforge Thunder Maul, Spriggan's Heartroot, Frostbite Egg Sac, Tusk of the Herd - out of the pool at the
+  next build. "at 9:30, we will complete the whole doc."
+- **All the pictures in; more out of the pool; abilities on every swing (Dec 14, 21:48):** every weapon now has its picture
+  (references/eleven/01-50). Also out of the Tablet's pool: "I want weapons 11 and 12 removed as well. I also want to remove 18 and 20. And
+  I want to remove 27 and 28 and 37 also 38 and 39" (Talons of Woe, Wyrmspine Pike, The Jester's Cane, Chaurus Fang, Sweetroll of the
+  Damned, Lil' Atronach, Soul Cairn Lantern, Stalhrim Shatter Axe, Daedra Heart Flail) - 15 stay. "For weapon abilities ... I want them to
+  activate even if I'm not hitting an enemy with it. So a light attack ability should show on a light attack swing even if I'm not hitting
+  an enemy, unless it is supposed to mark the enemy, like the summoner scythe, or it gives a debuff." Bugs: "only certain weapons would work
+  to break the Echo Alter Trial seals. Like throwing the javelin wouldn't break the seal. So I need all magic and physical weapons including
+  throwables, to be able to break the seal after the elite has fallen"; "the Inventory slide speed increasing only happens after I use the
+  test kit."
+
+
+Back to [[Home]]

@@ -14,7 +14,8 @@ TEX = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'fx' / 'Textur
 
 
 def blur(a, s):
-    return np.stack([gaussian_filter(a[..., c], s) for c in range(a.shape[-1])], -1)
+    import cv2   # (Dec 18: OpenCV's blur - the same filter, a 4096 sheet in seconds)
+    return np.dstack([cv2.GaussianBlur(np.ascontiguousarray(a[..., c]), (0, 0), s) for c in range(a.shape[-1])])
 
 
 def sharpen(stem):
@@ -24,7 +25,7 @@ def sharpen(stem):
         rgb = a[..., :3]
         out = rgb + 1.1 * (rgb - blur(rgb, 1.2)) + 0.45 * (rgb - blur(rgb, 7.0))
         a[..., :3] = np.clip(out, 0, 1)
-        write_dds(a, d, 'DXT1')
+        write_dds(a, d, 'DXT5' if float(a[..., 3].min()) < 0.98 else 'DXT1')   # (a sheet with its own alpha keeps it)
         print(stem, '_d sharpened', a.shape[:2])
     n = TEX / f'{stem}_n.dds'
     if n.exists():

@@ -33,7 +33,7 @@ PICS = {
     'sealbreaker': ('48', 0, 'priests/hevnoraak_sealbreaker.nif', 'WeaponBack', 'violet', '0.45,1.0,0.45'),
     'nightcaller': ('49', 0, 'reapers/daedric.nif', 'WeaponBack', 'cyan', '0.5,0.42,1.0'),
     'arcanemaul': ('50', -1, 'priests/morokei_maul.nif', 'WeaponBack', 'cyan', '0.45,0.65,1.0'),
-    'rapier': ('04', 1, 'classweap/rapier.nif', 'WeaponSword', 'cyan', '0.6,0.8,1.0'),   # (Dec 16: the Spellbound Rapier, #4)
+    'rapier': ('04_v2', 0, 'classweap/rapier.nif', 'WeaponSword', 'cyan', '1.0,1.0,1.0'),   # (Dec 18: white - the game tints its cracks the element's colour)   # (Dec 16: the Spellbound Rapier, #4)
     'dragonslayer': ('52', -1, 'slayer/dragonslayer.nif', 'WeaponBack', 'gold', '1.0,0.78,0.35'),   # (Dec 16, 13:46: his Dragon Slayer katana, #52; #51 the first)
     'wardshield': ('40', 0, 'tablet/wardshield.nif', 'SHIELD', 'gold', '1.0,0.8,0.4'),   # (Dec 16: the Dragonguard Ward-Shield, #40 - no grip: a shield)
 }
@@ -96,7 +96,19 @@ def settings(key, mc):
     wide = np.where(smb[r0:r0 + int(0.9 * L_)] > max(2.2 * shaft, shaft + 12))[0]
     g0 = r0 + (int(wide.max()) + 3 if len(wide) else int(0.25 * L_))
     if g0 - r0 < 0.15 * L_: g0 = r0 + int(0.25 * L_)
+    if key == 'rapier':   # (Dec 18, his new picture: a knuckle-guard loop beside the handle - the shaft read as the one run of the outline
+        # through the handle's own middle in each row, never the loop beside it; the grip turned on that alone, the loop kept flat)
+        runs = []
+        for r in range(r0 + int(0.6 * L_), r1 + 1):
+            row = mc[r].astype(bool); c0 = int(round(cc))
+            if not row[c0]: continue
+            a, b = c0, c0
+            while a > 0 and row[a - 1]: a -= 1
+            while b < Wd - 1 and row[b + 1]: b += 1
+            runs.append(b - a + 1)
+        shaft = float(np.percentile(runs, 25)) if runs else shaft
     gx = (int(max(0, cc - 1.7 * shaft - 6)), int(min(Wd, cc + 1.7 * shaft + 7)))
+    if key == 'rapier': gx = (int(max(0, cc - 0.62 * shaft - 2)), int(min(Wd, cc + 0.62 * shaft + 3)))   # (the handle alone, not the loop)
     poly = [(0, int(g0)), (Wd, int(g0)), (Wd, 0), (0, 0)]
     return dict(grip=(int(g0), 0, int(r1)), grip_x=gx, bladepoly=poly)
 
@@ -207,6 +219,7 @@ def main(keys):
         im = cv2.imread(str(ROOT / 'references' / 'eleven' / f'{n}.png'))
         m1 = cut2(im); m2 = plain(im, 20)
         m = m1 if (m1.sum() > 0.75 * m2.sum() or key in DRAWN) else m2
+        if key == 'rapier': m = m2   # (Dec 18, his new picture on a flat grey: the matte lost the blade's dark face - the backdrop's own difference is exact)
         if key in MASKFIX: m = fixmask(key, im, m)
         ys, xs = np.where(m); pad = 10
         y0, y1, x0, x1 = max(0, ys.min() - pad), min(im.shape[0], ys.max() + pad + 1), max(0, xs.min() - pad), min(im.shape[1], xs.max() + pad + 1)

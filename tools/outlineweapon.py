@@ -947,7 +947,7 @@ GLOWMODE = {'dragonslayer': 'katana', 'mistblade': 'runes', 'griefblade': 'runes
             # each mode tried on his picture first: the ice's rime cracks, the glyphs down a fuller, the green runes by their colour, the
             # carved runes of a head or shaft)
             'glacier': 'veins:0.12', 'lanternwick': 'veins:0.12', 'windcutter': 'runes', 'sacrifice': 'runes',
-            'keyhammer': 'hue:0.3,1,0.6', 'sealbreaker': 'hue:0.3,1,0.3', 'nightcaller': 'carve:0.16', 'arcanemaul': 'carve:0.22', 'fushammer': 'carve:0.22'}
+            'keyhammer': 'hue:0.3,1,0.6', 'sealbreaker': 'hue:0.3,1,0.3', 'nightcaller': 'carve:0.16', 'rapier': 'carve:0.14', 'arcanemaul': 'carve:0.22', 'fushammer': 'carve:0.22'}
 
 
 def glow_mode(key, f, wbt=None):
@@ -1810,6 +1810,80 @@ EXTERIOR = {'bane': ('spiral_fire', (1.0, 0.5, 0.15)), 'necroscythe': ('smoke', 
             'wanderstarwand': ('corona', (1.0, 0.82, 0.4))}
 
 
+# (Noah, Dec 18, 02:40: "some of the weapon models head of the weapon looks flat like a pancake but the handle is the size it should be";
+# his pick "Real 3D heads" - each head a solid with his picture's detail on its faces) the head (the picture's blade/head faces) given its
+# volume: its front and back pushed out by a field of the distance in from its own outline - full depth inside, easing to the outline's
+# edge over a bevel, so the picture's detail stays on the faces and on the bevels (never a stretched wall); a mace also gets its head again
+# turned a quarter (and an eighth) round its shaft, flanges all round as a mace has
+#   (depth as a share of the head's deepest distance in, bevel as a share of it, the extra turns in degrees)
+HEAD3D = {'arcanemaul': (0.95, 0.55, ()), 'keyhammer': (0.85, 0.55, ()), 'fushammer': (0.9, 0.55, ()),
+          'soulrender': (0.75, 1.0, (90,)), 'bound': (0.7, 1.0, (45, 90, 135)),
+          'sealbreaker': (0.4, 1.0, ()), 'fetish': (0.65, 1.0, ()),
+          'rapier': (0.32, 1.0, ()),
+          # (Dec 18, his "Make sure ALL of the weapon models get a polish": the broad blades read as sheets - 1.6 units thick across 15-34 -
+          # given a blade's own section: thickest down the middle, ground straight down to one edge on each side)
+          'griefblade': (0.14, 1.0, ()), 'windcutter': (0.14, 1.0, ()), 'glacier': (0.12, 1.0, ()), 'stormblade': (0.15, 1.0, ()),
+          'sacrifice': (0.16, 1.0, ()), 'eclipse': (0.18, 1.0, ()), 'mistblade': (0.2, 1.0, ()), 'nightcaller': (0.14, 1.0, ())}   # (Dec 18, his prompt: "a blade thick enough to give it cracks" - a diamond-thick blade, ground to its edges)
+
+
+def head3d(key, body, isb, nf, opt):
+    import math
+    depth_k, bevel_k, turns = opt
+    V, N, UV, F = body['V'].copy(), body['N'].copy(), body['UV'], np.asarray(body['F'])
+    hv = np.unique(F[isb])
+    if not len(hv): return body, isb, nf
+    rng_ = np.ptp(V[hv], 0); th = int(np.argmin(rng_)); a0, a1 = [i for i in range(3) if i != th]
+    P2 = V[:, [a0, a1]]
+    lo = P2[hv].min(0) - 1; hi = P2[hv].max(0) + 1
+    sc = 1600.0 / float((hi - lo).max())
+    img = np.zeros((int((hi[1] - lo[1]) * sc) + 4, int((hi[0] - lo[0]) * sc) + 4), np.uint8)
+    for t in F[isb]: cv2.fillPoly(img, [np.round((P2[t] - lo) * sc).astype(np.int32)], 1)
+    img = cv2.morphologyEx(img, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    dist = cv2.distanceTransform(img, cv2.DIST_L2, 5) / sc
+    dmax = float(dist.max()); T = depth_k * dmax; b = max(1e-3, bevel_k * dmax)
+    q = np.clip(np.round((P2[hv] - lo) * sc).astype(int), 0, [img.shape[1] - 1, img.shape[0] - 1])
+    d = dist[q[:, 1], q[:, 0]]
+    u = np.clip(d / b, 0, 1); s_ = np.sin(u * math.pi / 2)   # (a round bevel: steep at the outline only as far as the picture allows)
+    push = T * s_
+    c0 = float(np.median(V[hv, th]))
+    sgn = np.sign(V[hv, th] - c0); sgn[sgn == 0] = 1
+    V[hv, th] += sgn * push
+    # normals from the field's slope: tilted out toward the outline on the bevels
+    gy, gx = np.gradient(cv2.GaussianBlur(dist, (0, 0), 2.0) * sc)
+    du = (np.cos(u * math.pi / 2) * math.pi / 2 / b) * T
+    gxq = gx[q[:, 1], q[:, 0]]; gyq = gy[q[:, 1], q[:, 0]]
+    nrm = np.zeros((len(hv), 3)); nrm[:, th] = sgn; nrm[:, a0] = -gxq * du * sgn * sgn; nrm[:, a1] = -gyq * du * sgn * sgn
+    nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-9
+    N[hv] = nrm
+    print(f'{key}: head3d depth {2 * T:.1f} (deepest {dmax:.1f}, bevel {b:.1f}), thickness axis {th}')
+    body = dict(body); body['V'] = V; body['N'] = N
+    if turns:
+        # the head again, turned round the shaft (the length axis: the head's long axis across the turns is a0/a1 - the one through x = 0)
+        ln = a1 if np.ptp(V[:, a1]) > np.ptp(V[:, a0]) else a0; ac = a0 if ln == a1 else a1
+        front = np.arange(len(F)) < nf
+        Fh = F[isb]; ids = np.unique(Fh); re = -np.ones(len(V), int); re[ids] = np.arange(len(ids))
+        addV, addN, addUV, addFf, addFb = [], [], [], [], []
+        base = len(V)
+        for k_, ang in enumerate(turns):
+            ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            Vr = V[ids].copy(); Nr = N[ids].copy()
+            for A_ in (Vr, Nr):
+                x_, z_ = A_[:, ac].copy(), A_[:, th].copy()
+                A_[:, ac] = x_ * ca - z_ * sa; A_[:, th] = x_ * sa + z_ * ca
+            off = base + sum(len(a) for a in addV)
+            addV.append(Vr); addN.append(Nr); addUV.append(UV[ids])
+            addFf.append(re[F[front & isb]] + off); addFb.append(re[F[~front & isb]] + off)
+        V2 = np.vstack([V] + addV); N2 = np.vstack([N] + addN); UV2 = np.vstack([UV] + addUV)
+        Ff, Fb = F[front], F[~front]
+        F2 = np.vstack([Ff] + addFf + [Fb] + addFb)
+        isb2 = np.r_[isb[front], np.ones(sum(len(a) for a in addFf), bool), isb[~front], np.ones(sum(len(a) for a in addFb), bool)]
+        nf = len(Ff) + sum(len(a) for a in addFf)
+        body['V'], body['N'], body['UV'], body['F'] = V2, N2, UV2, F2
+        isb = isb2
+    return body, isb, nf
+
+
+
 def gem3d(key, body, isb, nf, opt):
     """(Noah, Dec 15, 20:57: the Wandering Star "doesn't look like the reference models wand shape and star shape"; the Carian Wand "needs
     to look more like the reference in the shape") the head's crystal or star made a real cut gem, not a flat cut-out: its outline from
@@ -2001,6 +2075,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     nf = len(body['F']) // 2
     isb = (np.r_[B['wb'], B['wb']][body['F']].mean(1) > 0.5)
     if w.get('gem3d'): body, isb, nf = gem3d(key, body, isb, nf, w['gem3d'])
+    if key in HEAD3D: body, isb, nf = head3d(key, body, isb, nf, HEAD3D[key])
     def group(gname, mat, sel):
         Fa = body['F'][sel]
         # (Dec 16: a shape holds 65,535 triangles at most - the Ward-Shield's face ran past it and lost half its lower triangles: in pieces)

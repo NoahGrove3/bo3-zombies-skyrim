@@ -23,13 +23,15 @@ KIT = {'mote': ('dlc02/effects/dlc2castlekarstaagtorch.nif', 2),     # fine spar
        'smoke': ('dlc02/effects/dlc2ashspawnparticleattach.nif', 2),  # soft smoke
        'mist': ('dlc01/magic/dlc1vamplordfloatfx.nif', 1),            # thin mist / wisps
        'streak': ('magic/healmystcontargetfx01.nif', 0)}              # (Dec 18) a strip system: each spark draws its own short trail - the motion blur he liked
+BLSHEET = {'flame': 'textures\\CurseOfAlduin\\fx\\bl_fire.dds', 'smoke': 'textures\\CurseOfAlduin\\fx\\bl_smoke.dds', 'mist': 'textures\\CurseOfAlduin\\fx\\bl_mist.dds'}
 STREAK_TEX = 'textures\\effects\\FXGlowSpotLinearAlpha.dds'          # (the motes' own fine spot, drawn along the trail)
 rng = np.random.default_rng(1218)
 
 # key: (model, his picture, label)
-PICFILL = {'riverstone': 'references/eleven/06.png', 'wyrmtooth': 'references/eleven/09.png', 'lanternwick': 'references/eleven/10.png', 'eclipse': 'references/eleven/13.png', 'bonereaper': 'references/eleven/15.png', 'fushammer': 'references/eleven/17.png', 'soulrender': 'references/eleven/19.png', 'bound': 'references/eleven/22.png', 'giantclub': 'references/eleven/26.png', 'keyhammer': 'references/eleven/41.png', 'mistblade': 'references/eleven/42_clean.png', 'windcutter': 'references/eleven/43.png', 'glacier': 'references/eleven/44.png', 'stormblade': 'references/eleven/45.png', 'sacrifice': 'references/eleven/46.png', 'griefblade': 'references/eleven/47.png', 'sealbreaker': 'references/eleven/48.png', 'nightcaller': 'references/eleven/49.png', 'arcanemaul': 'references/eleven/50.png', 'rapier': 'references/eleven/04.png', 'dragonslayer': 'references/eleven/52.png', 'wardshield': 'references/eleven/40.png', 'pistonlance': 'references/eleven/21.png', 'whisperedge': 'references/eleven/25.png', 'fallenstar': 'references/eleven/31.png', 'fetish': 'references/eleven/36.png', 'javelin': 'build/javelin/up.png'}
+PICFILL = {'riverstone': 'references/eleven/06.png', 'wyrmtooth': 'references/eleven/09.png', 'lanternwick': 'references/eleven/10.png', 'eclipse': 'references/eleven/13.png', 'bonereaper': 'references/eleven/15.png', 'fushammer': 'references/eleven/17.png', 'soulrender': 'references/eleven/19.png', 'bound': 'references/eleven/22.png', 'giantclub': 'references/eleven/26.png', 'keyhammer': 'references/eleven/41.png', 'mistblade': 'references/eleven/42_clean.png', 'windcutter': 'references/eleven/43.png', 'glacier': 'references/eleven/44.png', 'stormblade': 'references/eleven/45.png', 'sacrifice': 'references/eleven/46.png', 'griefblade': 'references/eleven/47.png', 'sealbreaker': 'references/eleven/48.png', 'nightcaller': 'references/eleven/49.png', 'arcanemaul': 'references/eleven/50.png', 'rapier': 'references/eleven/04_v2.png', 'dragonslayer': 'references/eleven/52.png', 'wardshield': 'references/eleven/40.png', 'pistonlance': 'references/eleven/21.png', 'whisperedge': 'references/eleven/25.png', 'fallenstar': 'references/eleven/31.png', 'fetish': 'references/eleven/36.png', 'javelin': 'build/javelin/up.png'}
 WEAP = {
     'sickle': ('classweap/sickle.nif', 'references/sickle_eleven.png', "1 Herbalist's Sickle - Acid boil"),
+    'rapier': ('classweap/rapier.nif', 'references/eleven/04_v2.png', '3 Spellbound Rapier - Element in the cracks'),
     'carianwand': ('classweap/wand.nif', 'references/eleven/01.png', '2 Carian Wand - Starfall dust'),
     'necroscythe': ('classweap/staff.nif', 'references/necroscythe/necro_eleven.png', "4 Necromancer's Scythe - Soul wisps"),
     'greatblade': ('classweap/soulcaller.nif', 'references/bonegreatblade/greatblade_eleven.png', "5 Bonelord's Greatblade - Bone dust + runes"),
@@ -59,7 +61,7 @@ WEAP = {
     'nightcaller': ('reapers/daedric.nif', None, "29 Nightcaller's Scythe - Dream dust"),
     'arcanemaul': ('priests/morokei_maul.nif', None, '30 Arcane Maul - Arcane crystal pulse'),
 }
-CLASS = {'sickle', 'carianwand', 'necroscythe'}     # (tiered: particles from Tier II, the extra layer at Legendary)
+CLASS = {'sickle', 'carianwand', 'necroscythe', 'rapier'}     # (tiered: particles from Tier II, the extra layer at Legendary)
 KEEP_EXT = {'stormblade'}                           # (his "crawling lightning": its real bolts strip kept, sparks added)
 
 
@@ -75,6 +77,23 @@ EMBER, PALE, ICE = (1.0, 0.45, 0.12), (0.88, 0.93, 1.0), (0.65, 0.88, 1.0)
 
 # his picks, one look each (Dec 18) - the numbers are mine to tune from the reel
 LOOK = {
+    # (Dec 18, his pick "Element in the cracks" on his new picture: the held touch's element lit in the blade's cracks - tinted in game -
+    # and its own particles off the blade; nothing at all with no spell in the other hand. el<n>: 0 Flame, 1 Frost, 2 Shock, 3 Sun,
+    # 4 Arcane, 5 Gale - src/WeaponFx.cpp shows only the one in hand)
+    'rapier': [S('mote', 'crack', 8, 20, (1.0, 0.3), (0.22, 0.07), (3, 2), 7, EMBER, 1.0, world=True, hot=1.7, name='el0embers'),
+               S('flame', 'edge', 3, 8, (0.45, 0.1), (0.9, 0.25), (3, 1), 6, (1.0, 0.55, 0.2), 0.7, tier=3, world=True, name='el0tongues'),
+               S('streak', 'edge', 4, 10, (0.45, 0.15), (0.12, 0.04), (9, 4), 6, (1.0, 0.6, 0.25), 1.0, world=True, hot=1.6, name='el0streaks'),
+               S('mote', 'crack', 8, 18, (1.3, 0.3), (0.2, 0.06), (1.5, 1), -4, ICE, 1.0, world=True, hot=1.6, name='el1glints'),
+               S('mist', 'edge', 4, 9, (1.2, 0.3), (0.8, 0.2), (2, 1), -3, PALE, 0.22, tier=3, world=True, name='el1cold'),
+               S('streak', 'edge', 3, 8, (0.45, 0.15), (0.12, 0.04), (7, 3), -2, ICE, 1.0, world=True, hot=1.5, name='el1streaks'),
+               S('streak', 'edge', 8, 20, (0.25, 0.08), (0.1, 0.03), (16, 8), 0, (0.55, 0.72, 1.0), 1.0, world=True, hot=2.2, name='el2arcs'),
+               S('mote', 'crack', 6, 16, (0.3, 0.1), (0.16, 0.05), (8, 5), 0, (0.7, 0.85, 1.0), 1.0, tier=3, hot=2.0, name='el2sparks'),
+               S('mote', 'crack', 8, 18, (1.0, 0.3), (0.22, 0.07), (2.5, 1.5), 3, GOLD, 1.0, world=True, hot=1.8, name='el3glints'),
+               S('streak', 'edge', 3, 8, (0.45, 0.15), (0.12, 0.04), (8, 3), 2, (1.0, 0.85, 0.45), 1.0, tier=3, world=True, hot=1.6, name='el3rays'),
+               S('mote', 'crack', 8, 18, (1.2, 0.3), (0.2, 0.06), (2, 1.5), 2, (0.55, 0.5, 1.0), 1.0, world=True, hot=1.7, name='el4motes'),
+               S('streak', 'edge', 3, 8, (0.5, 0.15), (0.12, 0.04), (7, 3), 1, (0.65, 0.55, 1.0), 1.0, tier=3, world=True, hot=1.6, name='el4filaments'),
+               S('streak', 'edge', 6, 14, (0.4, 0.12), (0.1, 0.03), (12, 5), 0, (0.88, 0.92, 0.95), 0.8, world=True, axis=UP, decl=(0.1, 0.1), name='el5gusts'),
+               S('mote', 'edge', 5, 12, (0.9, 0.3), (0.14, 0.05), (6, 3), 0, (0.8, 0.78, 0.72), 0.8, tier=3, world=True, name='el5dust')],
     'sickle': [S('mote', 'crack', 10, 22, (0.8, 0.3), (0.28, 0.1), (3, 2), 6, GREEN, 0.9, world=True, axis=UP, decl=(0.3, 0.3), name='bubbles'),
                S('mist', 'edge', 5, 12, (1.2, 0.3), (1.1, 0.3), (3, 2), 4, GREEN, 0.22, world=True, name='vapour'),
                S('mote', 'crack', 6, 16, (0.35, 0.1), (0.2, 0.06), (10, 6), 0, (0.6, 1.0, 0.4), 1.0, tier=3, hot=1.8, name='pops')],
@@ -178,7 +197,7 @@ def systems(key, pts):
     out = []
     looks = list(LOOK[key])
     first = next((l for l in looks if l['kit'] == 'mote'), looks[0])
-    adds = [dict(first, kit='streak', idle=max(3, first['idle'] * 0.8), fight=max(8, first['fight'] * 1.6), life=(0.5, 0.15),
+    adds = [] if key == 'rapier' else [dict(first, kit='streak', idle=max(3, first['idle'] * 0.8), fight=max(8, first['fight'] * 1.6), life=(0.5, 0.15),
                  size=(first['size'][0] * 0.55, first['size'][1] * 0.3), speed=(first['speed'][0] * 2.2 + 5, first['speed'][1] * 1.5 + 2),
                  alpha=1.0, hot=first['hot'] + 0.3, world=True, name='streaks')]
     for l in looks:
@@ -200,6 +219,7 @@ def systems(key, pts):
                 r_, sz, a_, hot = rate * 2.0, (s['size'][0] * 1.4, s['size'][1] * 1.4), s['alpha'], s['hot']
             out.append(dict(s, name=f"PSYS_t{s['tier']}_{when}_{s['name']}", rate=r_, P=P, size=sz, alpha=a_, hot=hot))
     alive = sum(o['rate'] * o['life'][0] for o in out)
+    if key == 'rapier': alive /= 6   # (one element's set shows at a time)
     if alive > 900:
         for o in out: o['rate'] *= 900 / alive
     return out
@@ -213,7 +233,11 @@ def spec_lines(sys_):
         donor, idx = KIT[s['kit']]
         c = s['col']; pk = [min(1.0, x * s['hot']) for x in c]
         if s['kit'] == 'streak': L.append(f"sys {s['name']} {VFX}{donor} {idx} m{k}"); L.append(f"set tex {STREAK_TEX}"); L.append(f"set rate {s['rate']}")
-        else: L += [f"sys {s['name']} {VFX}{donor} {idx} m{k}", f"set rate {s['rate']}"]
+        else:
+            L += [f"sys {s['name']} {VFX}{donor} {idx} m{k}", f"set rate {s['rate']}"]
+            # (Dec 18, his "Make the new effects in blender": the flame, smoke and mist play our own simulated sheets - tools/blendfx.py - in
+            # the donors' own grids, so their frames line up)
+            if s['kit'] in BLSHEET: L.append(f"set tex {BLSHEET[s['kit']]}")
         L += [ 'set life {} {}'.format(*s['life']),
               'set size {} {}'.format(*s['size']), 'set speed {} {}'.format(*s['speed']), f"set grav {s['grav']}",
               'set scale {} {}'.format(*s['scale']), 'set c1 {:.3f} {:.3f} {:.3f} 0'.format(*c),

@@ -25,6 +25,14 @@ def _load():
             m = DepthAnythingV2(encoder='vitl', features=256, out_channels=[256, 512, 1024, 1024])
             m.load_state_dict(torch.load(ck, map_location='cpu', weights_only=True)); m.eval()
             _model = ('da2', m, None)
+        elif os.path.exists(os.path.join(DA2, 'checkpoints', 'depth_anything_v2_vits.pth')):
+            # (Dec 18: the large weights gone with the workspace's clean-up - the small Depth Anything V2 for new pictures; every older
+            # picture's depth stays the large model's, read from the cache)
+            sys.path.insert(0, DA2)
+            from depth_anything_v2.dpt import DepthAnythingV2
+            m = DepthAnythingV2(encoder='vits', features=64, out_channels=[48, 96, 192, 384])
+            m.load_state_dict(torch.load(os.path.join(DA2, 'checkpoints', 'depth_anything_v2_vits.pth'), map_location='cpu', weights_only=True)); m.eval()
+            _model = ('da2', m, None)
         else:
             sys.path.insert(0, MIDAS)
             from midas.model_loader import load_model
@@ -34,11 +42,16 @@ def _load():
 
 
 def depth(rgb, tile=1024):
-    import cv2, torch
+    import cv2
+    # (Dec 18: a cached tile is read before the network is loaded - the cache holds every picture's tiles already)
+    h_ = hashlib.sha1(rgb.tobytes()).hexdigest()[:16] + f'_{tile}'
+    for k_ in ('da2', 'midas'):
+        c_ = os.path.join(ROOT, 'build', 'depth', k_ + '_' + h_ + '.npy')
+        if os.path.exists(c_): return np.load(c_)
+    import torch
     kind, m, tf = _load()
-    key = kind + '_' + hashlib.sha1(rgb.tobytes()).hexdigest()[:16] + f'_{tile}'
+    key = kind + '_' + h_
     cache = os.path.join(ROOT, 'build', 'depth', key + '.npy')
-    if os.path.exists(cache): return np.load(cache)
     H, W = rgb.shape[:2]
     s = tile / max(H, W)
     w_, h_ = max(28, int(round(W * s / 28)) * 28), max(28, int(round(H * s / 28)) * 28)
