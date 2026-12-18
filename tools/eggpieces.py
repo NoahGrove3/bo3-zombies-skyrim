@@ -23,40 +23,126 @@ MESHD = TP.MESHD
 GT = 'CurseOfAlduin\\egg\\'
 TEXD = TP.FX / 'Textures' / 'CurseOfAlduin' / 'egg'
 rng = np.random.default_rng(1218)
+TP.OUT = OUT          # (trialpieces' helpers - glow_points, edge_points, model_frame, graft - read and write here)
+sysdef = TP.sysdef
 
 GREEN = (0.30, 0.95, 0.25)
 GOLD = (1.00, 0.62, 0.16)
+FIRE = (1.00, 0.45, 0.10)
+STEAM = (0.80, 0.82, 0.86)
+FROST = (0.75, 0.90, 1.00)
 VIOLET = TP.VIOLET
 BLUE = TP.BLUE
 ICE = (0.55, 0.85, 1.00)
 
-# name, picture, height (game units), thickness, texture height, grid cells, hue of its drawn magic, its light's colour, glow cut,
-# stands on its foot, fxcut (the drawn magic near its edge cut away), clean
+# (Dec 17, 19:40: his "Go ahead and do 1-4") the pieces built from the clean pictures ElevenLabs made of his (egg_<x>_clean.png, every
+# drawn effect taken out); the light comes back from his original, aligned, where it lit the piece itself (runes, cracks, edges) - glow:
+# 'sat' (any strongly coloured light) or a hue; gbox/gcut: keep or drop the light inside picture-pixel boxes (x0, y0, x1, y1); carve: our
+# winged dragon (the altar heart stone's) cut where Skyrim's emblem was - its picture quad (tl, tr, br, bl) and its light's colour (None:
+# carved only)
 FLAT = {
-    'blackwood':  dict(pic='egg_blackwood.png', height=30.0, thick=0.55, texh=1024, cells=40, hue='green', col=GREEN, cut=0.10, ground=False,
-                       fxcut=0.06, clean=dict(band=0.05, open=0.05)),
-    'bladeshard': dict(pic='egg_bladeshard.png', height=26.0, thick=0.10, texh=1024, cells=40, hue='gold', col=GOLD, cut=0.16, ground=False,
-                       fxcut=0.10, clean=dict(band=0.04, open=0.04)),
-    'bonepillar': dict(pic='egg_bonepillar.png', height=260.0, thick=0.45, texh=2048, cells=50, hue='violet', col=VIOLET, cut=0.12, ground=True,
-                       fxcut=None, clean=dict(band=0.04, open=0.05, foot=0.04), strip=0.05, detint=True),
-    'spearice':   dict(pic='egg_spearhead_ice.png', height=60.0, thick=0.35, texh=1024, cells=40, hue='blue', col=ICE, cut=0.30, ground=False,
-                       fxcut=None, clean=dict(band=0.02, open=0.03)),
-    'spineshard': dict(pic='egg_spineshard.png', height=40.0, thick=0.45, texh=1024, cells=40, hue='blue', col=BLUE, cut=0.12, ground=False,
-                       fxcut=None, clean=dict(band=0.04, open=0.04), strip=0.06, detint=True),
-    'spiritstone': dict(pic='egg_spiritstone.png', height=150.0, thick=0.32, texh=2048, cells=50, hue='blue', col=BLUE, cut=0.10, ground=True,
-                        fxcut=0.06, clean=dict(band=0.06, open=0.05, foot=0.10)),
-    'chainstake': dict(pic='egg_colossus_chains.png', height=150.0, thick=0.40, texh=2048, cells=50, hue='violet', col=VIOLET, cut=0.12, ground=True,
-                       fxcut=None, clean=dict(band=0.03, open=0.04, foot=0.03, cast=0.3), crop=(0.0, 0.33)),
+    'blackwood':  dict(pic='egg_blackwood', height=30.0, thick=0.55, texh=1024, cells=40, glow='green', col=GREEN, ground=False),
+    'bladeshard': dict(pic='egg_bladeshard', height=26.0, thick=0.10, texh=1024, cells=40, glow='sat', col=GOLD, ground=False),
+    'bonepillar': dict(pic='egg_bonepillar', height=260.0, thick=0.45, texh=2048, cells=50, glow='violet', col=VIOLET, ground=True,
+                       gbox=[(560, 60, 700, 420)]),
+    'spearice':   dict(pic='egg_spearhead_ice', height=60.0, thick=0.35, texh=1024, cells=40, glow='blue', col=ICE, ground=False,
+                       gbox=[(700, 40, 1150, 420)], gthr=0.05, thresh=0.05, selflit=0.22,
+                       carve=dict(quad=[(697, 296), (737, 278), (749, 318), (709, 336)], col=None, depth=0.6)),
+    'spineshard': dict(pic='egg_spineshard', height=40.0, thick=0.45, texh=1024, cells=40, glow=None, col=BLUE, ground=False),
+    'spiritstone': dict(pic='egg_spiritstone', height=150.0, thick=0.32, texh=2048, cells=50, glow='sat', col=(1.0, 1.0, 1.0), ground=True,
+                        gcut=[(0, 560, 1280, 720)]),
+    'chainstake': dict(pic='egg_colossus_chains', height=150.0, thick=0.40, texh=2048, cells=50, glow='sat', col=(1.0, 1.0, 1.0), ground=True,
+                       crop=(0.0, 0.36), cutbox=[(284, 0, 480, 560)], thresh=0.05, carve=dict(quad=[(205, 170), (243, 168), (252, 226), (212, 229)], col=None, depth=0.7)),
 }
-EMIT = {'blackwood': 1.6, 'bladeshard': 2.0, 'bonepillar': 1.8, 'spearice': 1.2, 'spineshard': 1.4, 'spiritstone': 2.2, 'chainstake': 1.8}
+EMIT = {'blackwood': 1.6, 'bladeshard': 2.0, 'bonepillar': 1.8, 'spearice': 1.2, 'spineshard': 1.0, 'spiritstone': 2.0, 'chainstake': 1.6}
+
+# (the round ones: tools/eggturn.py) - stands on its foot, the preview camera's height, the light's strength
+ROUND = {'spellring': dict(ground=True, elev=0.75, dist=1.45), 'brassfitting': dict(ground=True, elev=0.6, dist=1.7), 'quenchstone': dict(ground=True, elev=0.45, dist=1.9),
+         'brazier': dict(ground=True, elev=0.35, dist=2.1), 'chainrun': dict(ground=False, elev=0.35, dist=0.85)}
+REMIT = {'spellring': 1.6, 'brassfitting': 1.3, 'quenchstone': 1.6, 'brazier': 1.2, 'chainrun': 1.6}
+
+
+def align(o, c):
+    """his original laid onto the clean picture (ElevenLabs keeps the framing within a few pixels; ECC takes out the rest)"""
+    go = cv2.cvtColor(o, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255; gc = cv2.cvtColor(c, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
+    k = 0.5; a = cv2.resize(go, None, fx=k, fy=k); b = cv2.resize(gc, None, fx=k, fy=k)
+    W = np.eye(2, 3, dtype=np.float32)
+    try: _, W = cv2.findTransformECC(b, a, W, cv2.MOTION_AFFINE, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), None, 5)
+    except cv2.error: pass
+    W[:, 2] /= k
+    return cv2.warpAffine(o, W, (c.shape[1], c.shape[0]), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+
+
+def light_of(cfg, clean, m):
+    """the light his original carried on the piece itself, in its own colour (picture space, 0..1 RGB)"""
+    o = np.asarray(Image.open(REF / f"{cfg['pic']}.png").convert('RGB'))
+    if o.shape != clean.shape: o = cv2.resize(o, (clean.shape[1], clean.shape[0]))
+    of = align(o, clean).astype(np.float32) / 255; cf = clean.astype(np.float32) / 255
+    if cfg['glow'] == 'sat':
+        sat = of.max(-1) - of.min(-1); sc = cf.max(-1) - cf.min(-1)
+        raw = np.clip((sat - sc - 0.12) / 0.3, 0, 1) * np.clip((of.max(-1) - 0.3) / 0.3, 0, 1)
+    else:
+        raw = np.clip((AS.hue_of(of, cfg['glow']) - AS.hue_of(cf, cfg['glow']) - cfg.get('gthr', 0.06)) / 0.25, 0, 1) * np.clip((of.max(-1) - 0.2) / 0.3, 0, 1)
+    hp = np.clip(raw - cv2.GaussianBlur(raw, (0, 0), 9) * 0.8, 0, 1)     # (fine lines only: the drawn mist and flame across it are particles)
+    g = np.clip(hp * 1.6, 0, 1) * cv2.erode(m, np.ones((9, 9), np.uint8))
+    H, W = g.shape
+    if cfg.get('gbox'):
+        keep = np.zeros_like(g)
+        for x0, y0, x1, y1 in cfg['gbox']: keep[y0:y1, x0:x1] = 1
+        g = g * cv2.GaussianBlur(keep, (0, 0), 6)
+    for x0, y0, x1, y1 in cfg.get('gcut', []):
+        cut = np.zeros_like(g); cut[y0:y1, x0:x1] = 1; g = g * (1 - cv2.GaussianBlur(cut, (0, 0), 10))
+    if cfg.get('carve'):   # (Skyrim's emblem's old light taken out where it stood)
+        q = np.array(cfg['carve']['quad'], np.float32); c0 = q.mean(0); r = float(np.linalg.norm(q - c0, axis=1).max()) * 1.5
+        yy, xx = np.mgrid[:H, :W]; g = g * np.clip((np.hypot(xx - c0[0], yy - c0[1]) - r) / 6, 0, 1)
+    gc = of / np.maximum(of.max(-1, keepdims=True), 1e-3)              # (its colour, at full strength)
+    gc = cv2.GaussianBlur(gc, (0, 0), 2.5)
+    return np.clip(gc * g[..., None], 0, 1)
+
+
+def dragon_in(quad, shape):
+    """our winged dragon (the altar heart stone's) laid into a picture quad (tl, tr, br, bl), soft-edged 0..1"""
+    dm = np.asarray(Image.open(OUT / 'dragon_mask.png').convert('L'), np.float32) / 255
+    h, w = dm.shape
+    Hm = cv2.getPerspectiveTransform(np.float32([(0, 0), (w, 0), (w, h), (0, h)]), np.float32(quad))
+    return np.clip(cv2.warpPerspective(cv2.GaussianBlur(dm, (0, 0), 3), Hm, (shape[1], shape[0]), flags=cv2.INTER_AREA), 0, 1)
+
+
+def dragon_light(dm):
+    """the dragon's light as Skyrim's emblem's was in his pictures: its outline bright, its body only faintly lit"""
+    k = max(3, int(round(np.sqrt(dm.sum()) * 0.05)) | 1)
+    edge = np.clip(dm - cv2.erode(dm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))), 0, 1)
+    return np.clip(cv2.GaussianBlur(edge, (0, 0), 0.8) * 1.4 + dm * 0.28, 0, 1)
+
+
+def carve_dragon(img, quad, depth=0.6):
+    """the dragon cut into the surface as a groove: its floor darker, a lit lip on one side and a shadowed one on the other"""
+    f = img.astype(np.float32) / 255
+    dm = dragon_in(quad, f.shape)
+    gx = cv2.Sobel(cv2.GaussianBlur(dm, (0, 0), 1.0), cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(cv2.GaussianBlur(dm, (0, 0), 1.0), cv2.CV_32F, 0, 1, ksize=3)
+    lip = np.clip(-(gx * -0.6 + gy * -0.8) * 0.5, -1, 1)              # (light from the upper left: the lower-right lip catches it)
+    out = f * (1 - depth * 0.55 * dm[..., None]) + lip[..., None] * 0.18 * depth
+    return (np.clip(out, 0, 1) * 255).astype(np.uint8), dm
 
 
 def mask_for(name, cfg):
-    img = np.asarray(Image.open(REF / cfg['pic']).convert('RGB'))
-    m = np.load(OUT / (pathlib.Path(cfg['pic']).stem + '_mask.npy')) if (OUT / (pathlib.Path(cfg['pic']).stem + '_mask.npy')).exists() else AS.cutout(REF / cfg['pic'])[1]
+    src = REF / f"{cfg['pic']}_clean.png"
+    img = np.asarray(Image.open(src).convert('RGB'))
+    mp = OUT / f"{cfg['pic']}_clean_mask.npy"
+    if cfg.get('thresh'):   # (clear ice and a dark stake against pure black: the backdrop itself is the cut, not rembg)
+        f = cv2.GaussianBlur(img.max(-1).astype(np.float32) / 255, (0, 0), 1.5)
+        m = (f > cfg['thresh']).astype(np.uint8)
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+        inv = 1 - m; n2, lab2, st2, _ = cv2.connectedComponentsWithStats(inv)
+        for i in range(1, n2):
+            x, y, w, h, area = st2[i]
+            if x > 0 and y > 0 and x + w < m.shape[1] and y + h < m.shape[0] and area < 2500: m[lab2 == i] = 1
+    elif mp.exists(): m = np.load(mp)
+    else: m = AS.cutout(src)[1]; np.save(mp, m)
     if cfg.get('crop'):   # (a part of the picture only: the chains' stake)
         a, b = cfg['crop']; W = m.shape[1]
         m = m.copy(); m[:, :int(W * a)] = 0; m[:, int(W * b):] = 0
+        for x0, y0, x1, y1 in cfg.get('cutbox', []): m[y0:y1, x0:x1] = 0
         n, lab, st, _ = cv2.connectedComponentsWithStats(m)
         m = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
     if cfg.get('strip'):   # (the drawn flames or mist round it cut off the outline before anything else: wherever the magic's hue is
@@ -100,9 +186,15 @@ def dds(src, name, alpha=False, size=2048):
 
 def build_flat(name):
     c = FLAT[name]
-    info = AS.build(name, c['pic'], c['height'], c['thick'], c['texh'], c['cells'], hue=c['hue'], OUT=OUT, REF=REF, mask=mask_for(name, c),
-                    glowcut=c['cut'], nscale=0.15, paint='glow', fxcut=c['fxcut'], clean=c['clean'])
-    if c.get('detint'): detint(OUT / f'{name}_d.png', c['hue'])
+    img, m = mask_for(name, c)
+    gl = light_of(c, img, m) if c['glow'] else np.zeros(img.shape, np.float32)
+    if c.get('selflit'):   # (clear ice: light through it - its own colour glows faintly, so it reads as ice and not grey stone)
+        gl = np.maximum(gl, img.astype(np.float32) / 255 * c['selflit'] * m[..., None])
+    if c.get('carve'):
+        img, dm = carve_dragon(img, c['carve']['quad'], c['carve'].get('depth', 0.6))
+        if c['carve']['col'] is not None: gl = np.maximum(gl, dm[..., None] * np.array(c['carve']['col'], np.float32) * 0.9)
+    info = AS.build(name, c['pic'], c['height'], c['thick'], c['texh'], c['cells'], hue='blue', OUT=OUT, REF=REF, mask=(img, m),
+                    glowcut=1.0, nscale=0.15, paint='glow', glowimg=gl)
     TS.vol(name, info, OUT, bulge=0.0, rimk=0.6, carve=0.10, lump=0.06, taper=0.2)
     TS.rock_side(name, OUT, grain=0.3, cracks=False)
     return info
@@ -124,12 +216,111 @@ def write_nif(name, col, ground, emit):
     return nif
 
 
+def pts_where(name, ground, n, test):
+    """points on the piece's own surface (front or back faces) that pass test(p)"""
+    V, T, F, _ = TP.model_frame(name, ground)
+    tris = [(a, b, c) for m, a, b, c in F if not m.endswith('_side')]
+    out, tries = [], 0
+    while len(out) < n and tries < n * 600:
+        tries += 1
+        a, b, c = tris[rng.integers(len(tris))]
+        u, v = rng.random(), rng.random()
+        if u + v > 1: u, v = 1 - u, 1 - v
+        p = V[a[0]] * (1 - u - v) + V[b[0]] * u + V[c[0]] * v
+        if test(p): out.append(tuple(float(x) for x in p))
+    return out
+
+
+def bounds(name, ground):
+    V, _, _, _ = TP.model_frame(name, ground)
+    return V.min(0), V.max(0)
+
+
+def egg_systems(name):
+    """each piece's particles, copied from what is drawn in his original picture, in the altar's style (fine motes, sparks, wisps)"""
+    g = FLAT[name]['ground'] if name in FLAT else True
+    lo, hi = bounds(name, g); size = float(max(hi - lo))
+    if name == 'blackwood':      # (green smoke curling up off its glowing cracks)
+        lit = TP.glow_points(name, g, 120, 0.25)
+        return [sysdef('bw_wisp', lit, 40, (2.6, 0.6), (3.0, 0.9), (4, 2), 8, GREEN, 0.16, fade=(0.2, 0.7), scale=(0.5, 2.4), axis=(0, 0, 1), decl=(0.25, 0.2), hot=1.0),
+                sysdef('bw_mote', lit, 10, (1.6, 0.5), (0.18, 0.06), (3, 2), 3, GREEN, 0.9, fade=(0.1, 0.5), hot=1.5)]
+    if name == 'bladeshard':     # (gold flame licking along its back edge, embers lifting off it)
+        top = TP.edge_points(name, g, 160, zmin=lo[2] + (hi[2] - lo[2]) * 0.35)
+        return [sysdef('bs_flame', top, 220, (0.7, 0.25), (3.8, 1.0), (10, 4), 16, FIRE, 0.45, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(0, 0, 1), decl=(0.15, 0.1), hot=1.6),
+                sysdef('bs_ember', top, 12, (1.4, 0.5), (0.14, 0.05), (10, 5), 6, GOLD, 1.0, fade=(0.05, 0.5), hot=1.8)]
+    if name == 'bonepillar':     # (violet mist rolling round its foot and up its bones; motes off the runes)
+        foot = [(math.cos(a) * r, math.sin(a) * r * 0.8, rng.uniform(0, 30)) for a, r in zip(rng.uniform(0, 2 * math.pi, 140), rng.uniform(30, 95, 140))]
+        body = TP.edge_points(name, g, 80, zmax=lo[2] + (hi[2] - lo[2]) * 0.75)
+        runes = TP.glow_points(name, g, 60, 0.25)
+        return [sysdef('bp_mist', foot + body, 90, (3.4, 0.9), (20, 6), (8, 5), 4, VIOLET, 0.09, fade=(0.25, 0.7), scale=(0.7, 2.2), hot=0.9),
+                sysdef('bp_mote', runes + body, 10, (2.0, 0.6), (0.4, 0.12), (6, 3), 4, VIOLET, 0.9, fade=(0.1, 0.5), hot=1.5)]
+    if name == 'spearice':       # (cold breath sinking off the ice, frost glints)
+        rim = TP.edge_points(name, g, 140)
+        lit = TP.glow_points(name, g, 60, 0.12) or rim
+        return [sysdef('si_cold', rim, 40, (2.8, 0.7), (8, 2), (3, 2), -4, FROST, 0.07, fade=(0.2, 0.7), scale=(0.6, 2.0), hot=0.8),
+                sysdef('si_glint', lit + rim[:40], 16, (0.7, 0.3), (0.22, 0.07), (2, 1), 0, FROST, 1.0, fade=(0.1, 0.5), hot=2.0)]
+    if name == 'spineshard':     # (his picture: blue flame trailing off it, frost glints in it)
+        rim = TP.edge_points(name, g, 200)
+        return [sysdef('ss_flame', rim, 300, (0.75, 0.25), (3.2, 0.9), (10, 4), 14, BLUE, 0.45, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(-0.6, 0, 0.8), decl=(0.25, 0.15), hot=1.6),
+                sysdef('ss_mote', rim, 14, (1.4, 0.5), (0.16, 0.05), (6, 3), 2, FROST, 1.0, fade=(0.1, 0.5), hot=1.8)]
+    if name == 'spiritstone':    # (fire off the swirl's top arm, frost glints on its left, violet sparks on its right, blue mist at its foot)
+        V0, _, _, _ = TP.model_frame(name, g); hw = float(V0[:, 0].max()); hd = float(V0[:, 1].max())
+        lit = TP.glow_points(name, g, 400, 0.2)
+        zc = lo[2] + (hi[2] - lo[2]) * 0.6
+        fire = [p for p in lit if p[2] > zc + 12][:80]; frost = [p for p in lit if p[2] <= zc + 12 and p[0] < 0][:80]; shock = [p for p in lit if p[2] <= zc + 12 and p[0] >= 0][:80]
+        base = [(math.cos(a) * hw * rng.uniform(0.9, 1.15), math.sin(a) * hd * rng.uniform(0.9, 1.4), rng.uniform(0, 8)) for a in rng.uniform(0, 2 * math.pi, 140)]
+        return [sysdef('sp_fire', fire, 140, (0.8, 0.25), (4.5, 1.2), (14, 5), 18, FIRE, 0.42, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(0, -0.3, 1), decl=(0.15, 0.1), hot=1.6),
+                sysdef('sp_frost', frost, 16, (1.2, 0.4), (0.25, 0.08), (3, 2), -2, FROST, 1.0, fade=(0.1, 0.5), hot=1.9),
+                sysdef('sp_spark', shock, 40, (0.25, 0.1), (0.2, 0.06), (30, 12), 0, VIOLET, 1.0, fade=(0.02, 0.3), hot=2.2),
+                sysdef('sp_mist', base, 80, (2.8, 0.7), (14, 4), (8, 4), 6, BLUE, 0.10, fade=(0.2, 0.7), scale=(0.7, 2.2), hot=1.0)]
+    if name == 'spellring':      # (his picture: thin blue light rising off every rune, fine sparks hanging over the ring)
+        lit = TP.glow_points(name, g, 400, 0.3)
+        over = [(p[0] * rng.uniform(0.7, 1.05), p[1] * rng.uniform(0.7, 1.05), p[2] + rng.uniform(10, 80)) for p in lit[:120]]
+        return [sysdef('sr_rise', lit, 200, (1.1, 0.4), (7.0, 1.5), (26, 10), 10, BLUE, 0.20, fade=(0.1, 0.6), scale=(0.5, 1.6), axis=(0, 0, 1), decl=(0.05, 0.05), hot=1.4),
+                sysdef('sr_spark', over, 24, (2.0, 0.6), (0.3, 0.1), (3, 2), 2, BLUE, 1.0, fade=(0.2, 0.5), hot=1.8)]
+    if name == 'brassfitting':   # (his picture: a green light deep inside the ring - a few fine green motes rising out of it)
+        V0, _, _, _ = TP.model_frame(name, g); R = float(V0[:, 0].max())
+        inside = [(math.cos(a) * R * 0.6, math.sin(a) * R * 0.6, rng.uniform(0.5, 4)) for a in rng.uniform(0, 2 * math.pi, 60)]
+        return [sysdef('bf_mote', inside, 6, (1.8, 0.5), (0.08, 0.03), (1.5, 1), 1.5, GREEN, 0.9, fade=(0.2, 0.5), hot=1.6)]
+    if name == 'quenchstone':    # (his picture: soft steam curling up off the water)
+        R = float(hi[0]) * 0.97; zw = float(hi[2] - (hi[2] - lo[2]) * 0.27)
+        water = [(math.cos(a) * r, math.sin(a) * r, zw + 1) for a, r in zip(rng.uniform(0, 2 * math.pi, 160), np.sqrt(rng.uniform(0, 1, 160)) * R * 0.72)]
+        return [sysdef('qs_steam', water, 30, (3.6, 0.9), (16, 4), (9, 4), 5, STEAM, 0.25, fade=(0.25, 0.7), scale=(0.6, 2.6), axis=(0, 0, 1), decl=(0.25, 0.2), hot=0.9)]
+    if name == 'brazier':        # (his picture: a brew fire of many colours - orange, violet, green and blue flame twisting up out of the bowl, sparks)
+        V0, _, F0, _ = TP.model_frame(name, g)
+        rim = [V0[a[0]] for mt, a, b, c in F0 if mt == 'brazier_in']
+        ztop = float(max(p[2] for p in rim)); R = float(max(abs(p[0]) for p in rim))
+        bed = [(math.cos(a) * r, math.sin(a) * r, ztop - 6 + rng.uniform(0, 3)) for a, r in zip(rng.uniform(0, 2 * math.pi, 200), np.sqrt(rng.uniform(0, 1, 200)) * R * 0.8)]
+        out = []
+        for nm, col in (('bz_fire_o', FIRE), ('bz_fire_v', VIOLET), ('bz_fire_g', GREEN), ('bz_fire_b', BLUE)):
+            out.append(sysdef(nm, bed, 55, (1.0, 0.3), (4.2, 1.2), (20, 7), 20, col, 0.16, fade=(0.08, 0.6), scale=(1.2, 0.3), axis=(0, 0, 1), decl=(0.18, 0.12), hot=1.5))
+        out.append(sysdef('bz_spark', bed, 18, (1.4, 0.5), (0.2, 0.06), (24, 10), 10, GOLD, 1.0, fade=(0.05, 0.5), hot=1.9))
+        return out
+    if name == 'chainrun':       # (violet energy crawling along the links, motes drifting off)
+        lit = TP.glow_points(name, g, 300, 0.15)
+        return [sysdef('cr_crackle', lit, 90, (0.3, 0.12), (0.8, 0.25), (12, 6), 0, VIOLET, 0.9, fade=(0.03, 0.4), scale=(1.4, 0.4), hot=2.0),
+                sysdef('cr_mote', lit, 14, (2.0, 0.6), (0.2, 0.06), (5, 3), 3, VIOLET, 0.9, fade=(0.1, 0.5), hot=1.6)]
+    if name == 'chainstake':     # (violet energy crawling along its cracks and the chain, motes drifting off)
+        lit = TP.glow_points(name, g, 160, 0.2)
+        return [sysdef('cs_crackle', lit, 80, (0.3, 0.12), (0.8, 0.25), (14, 6), 0, VIOLET, 0.9, fade=(0.03, 0.4), scale=(1.4, 0.4), hot=2.0),
+                sysdef('cs_haze', lit, 30, (2.0, 0.5), (7, 2), (3, 2), 3, VIOLET, 0.08, fade=(0.2, 0.7), scale=(0.6, 2.0)),
+                sysdef('cs_mote', lit, 10, (2.0, 0.6), (0.25, 0.08), (6, 3), 4, VIOLET, 0.9, fade=(0.1, 0.5), hot=1.6)]
+    return []
+
+
 def build(only=None):
+    import eggturn as T
+    for name in ROUND:   # (the round ones turned: tools/eggturn.py)
+        if only and name not in only: continue
+        nif = getattr(T, f'build_{name}')()
+        TP.graft(nif, egg_systems(name), f'egg_{name}')
     for name in FLAT:
         if only and name not in only: continue
         build_flat(name)
         c = FLAT[name]
-        write_nif(name, c['col'], c['ground'], EMIT[name])
+        nif = write_nif(name, (1.0, 1.0, 1.0), c['ground'], EMIT[name])
+        sy = egg_systems(name)
+        if sy: TP.graft(nif, sy, f'egg_{name}')
 
 
 if __name__ == '__main__':

@@ -55,7 +55,7 @@ def hue_of(big, hue):
 
 
 def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, mask=None, glowcut=0.09, glowmode='hue', nscale=1.0,
-          paint='hue', fxcut=None, clean=None):
+          paint='hue', fxcut=None, clean=None, glowimg=None):
     """(Dec 17: also the trial pieces - tools/trialpieces.py: any hue of light, any picture, a mask given or cut)"""
     if mask is None: img, m = cutout(REF / pic)
     else: img, m = mask
@@ -64,6 +64,7 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
     pad = 6
     y0, x0 = max(0, y0 - pad), max(0, x0 - pad); y1, x1 = min(img.shape[0], y1 + pad), min(img.shape[1], x1 + pad)
     img, m = img[y0:y1, x0:x1], m[y0:y1, x0:x1]
+    if glowimg is not None: glowimg = glowimg[y0:y1, x0:x1]
     h0, w0 = m.shape
     texw = int(round(texh * w0 / h0 / 4)) * 4
     big = cv2.resize(img, (texw, texh), interpolation=cv2.INTER_LANCZOS4).astype(np.float32) / 255
@@ -146,6 +147,10 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
     big_ = np.zeros(n_, bool); big_[1:] = st_[1:, 4] >= texh / 160
     gl = gl * cv2.dilate(big_[lab_].astype(np.uint8), np.ones((5, 5), np.uint8))
     gl = cv2.GaussianBlur(gl, (0, 0), 0.8) * mb
+    gcol = None
+    if glowimg is not None:   # (Dec 17, batch B: the picture is clean - the light comes from his original, aligned, in its own colours)
+        gcol = cv2.resize(glowimg.astype(np.float32), (texw, texh), interpolation=cv2.INTER_LINEAR) * mb[..., None]
+        gl = gcol.max(-1)
     if clean is not None:   # (no light left where the drawn haze was, nor in a band along its edge)
         gl = gl * (1 - cv2.GaussianBlur(clean_fx.astype(np.float32), (0, 0), 4)) * np.clip((cv2.distanceTransform(mb, cv2.DIST_L2, 5) - texh * 0.012) / (texh * 0.01), 0, 1)
     lum = (0.3 * r + 0.59 * g + 0.11 * b)
@@ -153,9 +158,11 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
     groove = np.stack([lum * 0.35 + 0.05, lum * 0.35 + 0.05, lum * 0.37 + 0.06], -1)
     gd = cv2.GaussianBlur(np.clip(blue / 0.12, 0, 1), (0, 0), 1.0)[..., None]   # (any blue cast out of the paint, not only the bright light)
     if paint == 'glow': gd = cv2.GaussianBlur(np.clip(gl * 1.5, 0, 1), (0, 0), 1.2)[..., None] * 0.85
+    if gcol is not None: gd = gd * 0.0     # (a clean picture's own paint is already right: its light only adds on top)
     diff = big * (1 - gd) + groove * gd
     # the glow map: the light's own strength (greyscale), so the game picks its colour
     glow = np.clip(gl * (0.55 + 0.6 * (b if hue == 'blue' else np.maximum(np.maximum(r, g), b))), 0, 1)
+    if gcol is not None: glow = np.clip(gcol, 0, 1)
 
     # the height: a rounded slab (distance to the rim), the rock's lumps from the light, the grooves sunk
     dt = cv2.distanceTransform(mb, cv2.DIST_L2, 5)
@@ -184,6 +191,7 @@ def build(name, pic, height, thick, texh, cells, hue='blue', OUT=OUT, REF=REF, m
     Image.fromarray(diff8).save(OUT / f'{name}_d.png')
     Image.fromarray((nrm * 255).astype(np.uint8), 'RGBA').save(OUT / f'{name}_n.png')
     Image.fromarray((glow * 255).astype(np.uint8)).save(OUT / f'{name}_g.png')
+    if glow.ndim == 3: glow = glow.max(-1)
 
     # the mesh: the outline traced smooth (its own contour, not grid steps), points inside it, triangulated; front and back, and a wall
     # round the rim joining them
