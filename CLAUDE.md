@@ -1269,3 +1269,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   to break the Echo Alter Trial seals. Like throwing the javelin wouldn't break the seal. So I need all magic and physical weapons including
   throwables, to be able to break the seal after the elite has fallen"; "the Inventory slide speed increasing only happens after I use the
   test kit."
+- **The classes redrawn (Dec 18, 18:20-18:40, his picks):** "I need Alchemist to be more like of a melee support class. It's like a
+  rogue." The Alchemist's six hand spells (Nightshade, Fire Salts, Frost Salts, Void Salts, Deathbell, Vampire Dust) **Removed from the
+  Alchemist**; in their place six **blade poisons** for the sickle, **cast like a spell** from the other hand: each coats the sickle for
+  60 s and replaces its acid ("there can only be one debuff applied on the sickle at one time"), then the blade goes back to the acid
+  until a poison is cast again. Base sickle = the acid. Unlocks in this order: **Bleed** (free), **Weakness**, **Fire oil**, **Drain**,
+  **Paralysis**, **Frenzy** (2nd, 4th, 6th, 8th, 9th city). Tiers **Stronger + new layer at Legendary**: Bleed - a bleeding zombie that
+  dies sprays blood that bleeds those near; Weakness - the weakened take crits; Fire oil - leaves a burning patch; Drain - overflow
+  healing becomes a short ward; Paralysis - freezes those near the struck too; Frenzy - the frenzied explode when killed. Look **each its
+  own colour + particles** on the blade. Weapon **Keep the sickle**; wonder **Keep the Catalyst Wand**.
+  Signatures (18:33): "I do think I want each class to have their signature ability." Spellsword - holding any spell in the other hand
+  imbues it into the Spellbound Rapier, "Only that sword"; Alchemist - "debuffs last 10 seconds longer. All debuffs in the whole game"
+  (every debuff an Alchemist puts on, from any source; **Replace Toxic chain**, Acid Catalyst gone); Necromancer **Raise the fallen**
+  (zombies you kill have a chance to rise as your own undead for 15 s; replaces Bound Pact); Battle-mage **Keep Overcharge**.
