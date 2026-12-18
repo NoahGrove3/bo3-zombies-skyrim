@@ -39,3 +39,6 @@ assets/fx/Textures/CurseOfAlduin/*/ext_galegap.dds
 # (Dec 18) the hammers on Skyrim heads: recoloured from Skyrim's own warhammer/mace sheets (tools/skyheads.py) - never committed
 assets/fx/Textures/CurseOfAlduin/*/*_sky_*.dds
 build/skyheads/
+assets/fx/Meshes/CurseOfAlduin/tablet/fushammer.nif
+assets/fx/Meshes/CurseOfAlduin/priests/morokei_maul.nif
+assets/fx/Meshes/CurseOfAlduin/priests/vahlok_keyhammer.nif

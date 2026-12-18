@@ -1090,6 +1090,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   His picks from the clay sheet of Skyrim's 18 heads (Dec 18, ~16:20): Voice of the Mountain **3 Dwarven warhammer**, the Keyhammer **17
   Orcish mace**, the Arcane Maul **3 Dwarven warhammer**; the finish **Skyrim carving, my colours** (Skyrim's sculpted head and its own
   normal map kept, recoloured to his picture's iron, bone and rune colours, his runes cut in). Skyrim-derived textures stay git-ignored.
+  Built (Dec 18, tools/skyheads.py + tools/modelconv/headgraft): Skyrim's head cut off its haft, sized per axis to his picture's head and
+  seated on our approved grip, its colour map recoloured to his picture's head colours, Skyrim's normal map kept. His picks then:
+  heads **Approved as they are**; **Make them differ** (Voice of the Mountain wider, the Arcane Maul a taller, deeper block); runes
+  **Cut your runes in**, then their places **Voice: on the front of the head** (two bands across front and back), **Maul: on the front
+  of the block** (a column), **Keyhammer: on the shaft collar** (a ring on our grip's collar, its old key pattern worn smooth); glow
+  **As in each picture** (Voice pale blue-white, Maul blue, Keyhammer green), **Soft, breathing** (fxbreathe). The old heads' outside
+  effects dropped (shaped round the old outlines). **All approved**, installed with the game closed (Dec 18, ~22:16 UTC: the three
+  nifs and their _sky_ and Keyhammer grip sheets). Next, his pick: **New ones for the new heads** - an outside effect each, its own
+  idea, previewed first. The nifs hold Skyrim's geometry and stay uncommitted (like the _sky_ sheets).
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all

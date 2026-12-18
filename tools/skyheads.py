@@ -280,6 +280,7 @@ def main(keys):
         r = subprocess.run(args, capture_output=True, text=True, env={**__import__('os').environ, **env})
         print(key, r.stdout.strip().replace('\n', ' | '), r.stderr.strip())
         cut_runes(key, nif, stem, folder)
+        subprocess.run(['/home/claude/tools/fxbreathe', str(nif)], check=True, capture_output=True)   # the runes' glow breathing
 
 
 if __name__ == '__main__':
