@@ -119,8 +119,8 @@ LOOK = {
                     S('mist', 'ends', 4, 10, (1.4, 0.4), (1.0, 0.3), (1, 1), -5, PALE, 0.25, tier=0, world=True, name='coldmist')],
     'eclipse': [S('mote', 'edgeL', 8, 18, (0.9, 0.3), (0.18, 0.05), (1, 1), -2, ICE, 1.0, tier=0, hot=1.6, name='frost'),
                 S('mote', 'edgeR', 8, 18, (0.8, 0.3), (0.2, 0.06), (4, 2), 5, GOLD, 1.0, tier=0, world=True, hot=1.8, name='sun')],
-    'fushammer': [S('mote', 'head', 10, 24, (1.0, 0.3), (0.2, 0.06), (12, 5), -3, (0.95, 0.97, 1.0), 0.9, tier=0, world=True, name='snow'),
-                  S('mist', 'head', 4, 10, (0.8, 0.2), (1.0, 0.3), (14, 5), 0, PALE, 0.2, tier=0, world=True, name='wind')],
+    'fushammer': [S('mote', 'drums', 10, 24, (1.0, 0.3), (0.2, 0.06), (12, 5), -3, (0.95, 0.97, 1.0), 0.9, tier=0, world=True, name='snow'),
+                  S('mist', 'drums', 4, 10, (0.8, 0.2), (1.0, 0.3), (14, 5), 0, PALE, 0.2, tier=0, world=True, name='wind')],
     'soulrender': [S('mist', 'edge', 6, 14, (1.2, 0.3), (0.8, 0.2), (3, 2), 1, (0.6, 0.8, 1.0), 0.28, tier=0, name='wisps'),
                    S('mote', 'crack', 4, 10, (0.8, 0.2), (0.18, 0.05), (2, 1), 2, (0.7, 0.85, 1.0), 0.9, tier=0, world=True, name='motes')],
     'bound': [S('mist', 'head', 5, 12, (1.0, 0.3), (1.0, 0.3), (1, 1), 1, VIOLET, 0.18, tier=0, name='shimmer'),
@@ -129,8 +129,8 @@ LOOK = {
     'fallenstar': [S('mote', 'edge', 8, 18, (1.3, 0.4), (0.2, 0.06), (1, 1), -10, (1.0, 0.55, 0.85), 0.95, tier=0, world=True, hot=1.6, name='starfall')],
     'fetish': [S('smoke', 'head', 4, 10, (1.6, 0.4), (0.9, 0.3), (2, 1), 4, (0.32, 0.15, 0.45), 0.35, tier=0, world=True, name='hexsmoke')],
     'wardshield': [S('mote', 'crack', 3, 10, (1.2, 0.3), (0.18, 0.05), (2, 1), 3, GOLD, 0.8, tier=0, world=True, name='ward')],
-    'keyhammer': [S('mote', 'head', 5, 14, (0.7, 0.2), (0.16, 0.05), (6, 3), -25, (0.6, 1.0, 0.45), 1.0, tier=0, world=True, hot=1.8, name='sparks'),
-                  S('smoke', 'head', 2, 5, (1.4, 0.4), (0.7, 0.2), (1, 1), -2, (0.2, 0.22, 0.2), 0.3, tier=0, world=True, name='soot')],
+    # (Dec 18, on its Skyrim head, his pick "Iron sparks": fine green-tinted sparks shed off the flange tips, more in a fight - no soot)
+    'keyhammer': [S('mote', 'fltips', 8, 22, (0.7, 0.2), (0.16, 0.05), (6, 3), -25, (0.6, 1.0, 0.45), 1.0, tier=0, world=True, hot=1.8, name='sparks')],
     'mistblade': [S('mist', 'edge', 6, 14, (1.5, 0.4), (1.0, 0.3), (1, 1), -5, ICE, 0.25, tier=0, world=True, name='coldmist')],
     'windcutter': [S('mote', 'edge', 14, 30, (0.5, 0.15), (0.18, 0.05), (26, 6), 0, PALE, 0.8, tier=0, axis=UP, decl=(0.1, 0.1), scale=(2.0, 0.6), name='streaks'),
                    S('smoke', 'edge', 2, 6, (1.0, 0.3), (0.6, 0.2), (8, 3), 0, (0.7, 0.66, 0.58), 0.2, tier=0, world=True, name='dust')],
@@ -141,8 +141,8 @@ LOOK = {
     'griefblade': [S('mote', 'crack', 10, 24, (1.1, 0.3), (0.2, 0.06), (3, 2), 8, (1.0, 0.25, 0.12), 1.0, tier=0, world=True, hot=1.8, name='embers')],
     'sealbreaker': [S('mote', 'head', 8, 18, (1.2, 0.3), (0.2, 0.06), (3, 2), 6, (0.45, 1.0, 0.5), 0.95, tier=0, world=True, hot=1.6, name='runemotes')],
     'nightcaller': [S('mote', 'edge', 10, 22, (1.5, 0.4), (0.18, 0.05), (2, 1), 1, (0.6, 0.6, 1.0), 0.9, tier=0, world=True, name='dreamdust')],
-    'arcanemaul': [S('mote', 'head', 8, 20, (0.9, 0.3), (0.2, 0.06), (3, 2), 3, (0.4, 0.62, 1.0), 0.95, tier=0, world=True, hot=1.6, name='motes'),
-                   S('mote', 'head', 10, 24, (0.12, 0.04), (0.14, 0.04), (20, 8), 0, (0.7, 0.85, 1.0), 1.0, tier=0, hot=2.2, name='filaments')],
+    'arcanemaul': [S('mote', 'skyhead', 8, 20, (0.9, 0.3), (0.2, 0.06), (3, 2), 3, (0.4, 0.62, 1.0), 0.95, tier=0, world=True, hot=1.6, name='motes'),
+                   S('mote', 'skyhead', 10, 24, (0.12, 0.04), (0.14, 0.04), (20, 8), 0, (0.7, 0.85, 1.0), 1.0, tier=0, hot=2.2, name='filaments')],
 }
 
 
@@ -182,7 +182,16 @@ def points(key, V, nodes):
     head_v = V[V[:, 1] > hi - 0.30 * L]
     pick = lambda A, n=240: A[rng.choice(len(A), min(n, len(A)), replace=False)] if len(A) else edge
     ends = np.concatenate([pick(top_v, 120), pick(V[V[:, 1] < lo + 0.14 * L], 120)])
-    return {'edge': edge, 'crack': crack, 'top': pick(top_v), 'head': pick(head_v), 'tip': edge[edge[:, 1] > hi - 0.2 * L] if (edge[:, 1] > hi - 0.2 * L).any() else edge,
+    # (Dec 18: the three hammers on Skyrim heads - their particles born on the head itself: Voice's round its drums, the
+    # Keyhammer's off its flange tips, the Maul's over its whole head)
+    seat = {'fushammer': 33.0, 'arcanemaul': 42.0, 'keyhammer': 19.0}.get(key)
+    sky = V[V[:, 1] > seat + 0.5] if seat is not None else head_v
+    if not len(sky): sky = head_v
+    r_ = np.hypot(sky[:, 0], sky[:, 2])
+    drums = sky[np.abs(sky[:, 0]) > 0.35 * np.abs(sky[:, 0]).max()]
+    fltips = sky[r_ > 0.62 * r_.max()]
+    return {'skyhead': pick(sky), 'drums': pick(drums) if len(drums) else pick(sky), 'fltips': pick(fltips) if len(fltips) else pick(sky),
+            'edge': edge, 'crack': crack, 'top': pick(top_v), 'head': pick(head_v), 'tip': edge[edge[:, 1] > hi - 0.2 * L] if (edge[:, 1] > hi - 0.2 * L).any() else edge,
             'ends': ends, 'edgeL': edge[edge[:, 0] <= np.median(edge[:, 0])], 'edgeR': edge[edge[:, 0] > np.median(edge[:, 0])]}
 
 
