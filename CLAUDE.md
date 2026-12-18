@@ -1101,6 +1101,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Mountain, Sealbreaker - measured far thinner than their handles) **Real 3D heads** (each head a solid shape - block, ball or flanged mace -
   with his picture's detail on every face); the polish for every model **Smeared sides, Sharper textures, Edges and points, Turntable reel of
   all** (no effects, for him to mark). He asked whether Blender (and "Obsidian") would give higher quality - asked what he means first.
+  His picks (Dec 18, ~03:15): **Yes, use Blender here** (Blender 5.3.1 as the bpy module in the workspace, headless - not his PC) for the
+  flat heads and the polish; "Obsidian" = **the Obsidian notes app**; the effects: "Make the new effects in blender".
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
