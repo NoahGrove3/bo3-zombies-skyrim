@@ -1099,6 +1099,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   effects dropped (shaped round the old outlines). **All approved**, installed with the game closed (Dec 18, ~22:16 UTC: the three
   nifs and their _sky_ and Keyhammer grip sheets). Next, his pick: **New ones for the new heads** - an outside effect each, its own
   idea, previewed first. The nifs hold Skyrim's geometry and stay uncommitted (like the _sky_ sheets).
+  His picks for them (Dec 18): Voice **Mountain wind** (snow motes and pale wind round both drums), the Maul **Arcane crackle** (blue
+  motes and fast filaments over the head), the Keyhammer **Iron sparks** (fine green sparks off the flange tips, more in a fight; no soot)
+  - tools/weaponvfx.py, born on the Skyrim head itself ('drums', 'skyhead', 'fltips'). From the reel: **All approved**, installed with the
+  game closed (Dec 18, ~22:30 UTC: the three nifs).
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
