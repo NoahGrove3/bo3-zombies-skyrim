@@ -1294,3 +1294,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   debuff effect should have that little icon next to what the debuff does and how long it lasts, as well as the name of the debuff in
   the weapons card in the inventory, so that players know what the icons mean." CC (paralysis, frenzy, frozen solid) keeps its own time
   under the Alchemist's +10 s (his pick **Damage/slow only**).
+  His picks (18:50): emblems from **ElevenLabs prompts** (mine, he makes the pictures, I cut the icons), style **Round rune-coin** (dark
+  metal coin, rim, the symbol in its colour), shown **Over enemy bars, Weapon cards, Spell cards too, A legend page** (Dear Diary), card
+  times **your real time** (e.g. "Burning 14 s (+10 Alchemist)"). Prompts in notes/debuff_emblem_prompts.md.
