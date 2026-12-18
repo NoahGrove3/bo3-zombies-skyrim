@@ -48,6 +48,9 @@ def grow(key):
     src = WV.WORK / 'src' / f'{key}.nif'
     if not src.exists():
         src.parent.mkdir(parents=True, exist_ok=True); import shutil; shutil.copyfile(WV.MESH / model, src)
+    # (any crystals from before taken out first, so they are never read as part of the weapon's surface)
+    jb = OUT / f'{key}_drop.job'; jb.write_text(f'base {src}\nout {src}\ndrop _ice\ndrop Skyrim_ice\n')
+    subprocess.run([str(TOOLS / 'fxwrite'), str(jb)], capture_output=True)
     V, nodes = WV.obj_of(src, WV.WORK / f'{key}_ice.obj')
     P = WV.points(key, V, nodes)[PLAN[key][0]]
     setn, nclu, (l0, l1), (r0, r1) = PLAN[key]
@@ -113,13 +116,14 @@ def to_nif(key, work):
     G = g.save(np.asarray(Image.open(work / 'ice_g.png')).astype(np.float32), f'{key}_ice_g.dds')
     donor = work / 'ice.nif'
     job = work / 'ice.job'
-    job.write_text('\n'.join([f'in {work / "ice.obj"}', f'out {donor}', 'scale 1', 'ground 0',
+    job.write_text('\n'.join([f'in {work / "ice.obj"}', f'out {donor}', 'scale 1', 'ground 0', 'origin 1',
                               f'mat ice diffuse={D} normal={N} glow={G} emit=0.6,0.85,1.0 emitmult=1.3 spec=3.0 gloss=220']) + '\n')
     r = subprocess.run([str(TOOLS / 'modelconv'), str(job)], capture_output=True, text=True); print(r.stdout.strip()[-200:] or r.stderr[-300:])
     src = WV.WORK / 'src' / f'{key}.nif'
     root = subprocess.run([str(TOOLS / 'nifshapes'), str(src)], capture_output=True, text=True).stdout.split('\n')[0].split()[-1]
-    subprocess.run([str(TOOLS / 'nifgraft'), str(src), str(donor), str(src), '1', '0', '0', '0', '0', f'{root}_ice'], check=True)
-    subprocess.run([str(TOOLS / 'shapename'), str(src), str(src), 'ice', f'{root}_ice'], capture_output=True)
+    # (any crystals from before taken out first - grafted shapes come in named Skyrim_<name>, renamed <Root>_ice)
+    subprocess.run([str(TOOLS / 'nifgraft'), str(src), str(donor), str(src), '1', '0', '0', '0', '0', f'{root}_ice', 'Skyrim_ice:0'], check=True)
+    subprocess.run([str(TOOLS / 'shapename'), str(src), str(src), 'Skyrim_ice', f'{root}_ice'], check=True)
     print(key, 'ice grafted into', src)
 
 

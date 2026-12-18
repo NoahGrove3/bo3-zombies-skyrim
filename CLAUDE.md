@@ -1107,6 +1107,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   effect meshes animating on the weapon); Obsidian **Make a vault folder** (linked index, a page per weapon, to-do checklists, put on his PC
   when connected); order **Everything at once** (flat heads, the polish of all models and the Blender effects together, one turntable reel).
   (02:58) "I'm going to sleep so let's get all this done tomorrow" - stopped there; nothing of reel 2 installed (not approved yet).
+  Built (Dec 18, 09:31-, his "Alright you can start now"): the 7 heads given volume (tools/outlineweapon.py HEAD3D/head3d: the head pushed out
+  by a distance-from-outline field with a round bevel; Soulrender and the Bound turned again round the shaft as flanges); the broad blades
+  given a blade's section the same way (Grief Blade, Windcutter, Glacier, Storm Blade, Sacrifice, Eclipse, Mistblade, Nightcaller); every
+  weapon's sheets sharpened once (tools/polishall.py); the Rapier rebuilt from his new picture (references/eleven/04_v2.png - "Element in the
+  cracks": its cracks lit in the held touch's colour in game, src/WeaponFx.cpp, dark with no spell; its particles per element, _el<n>);
+  Blender's own fluid solver (Mantaflow) fails in the bpy build here, so fire, smoke and mist simulated by our own solver
+  (tools/c/fluid2d.c, tools/blendfx.py) into sheets the particle kits play (bl_fire/bl_smoke/bl_mist); real ice crystals modelled in
+  Blender on the Rimewick's heads and Eclipse's frost edge (tools/blendcrystals.py); turntables rendered in Blender's Cycles
+  (tools/blendturn.py); the Obsidian vault (tools/vault.py) on his PC at D:\The Curse of Alduin - Vault.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

@@ -1816,7 +1816,7 @@ EXTERIOR = {'bane': ('spiral_fire', (1.0, 0.5, 0.15)), 'necroscythe': ('smoke', 
 # edge over a bevel, so the picture's detail stays on the faces and on the bevels (never a stretched wall); a mace also gets its head again
 # turned a quarter (and an eighth) round its shaft, flanges all round as a mace has
 #   (depth as a share of the head's deepest distance in, bevel as a share of it, the extra turns in degrees)
-HEAD3D = {'arcanemaul': (0.95, 0.55, ()), 'keyhammer': (0.85, 0.55, ()), 'fushammer': (0.9, 0.55, ()),
+HEAD3D = {'arcanemaul': (0.9, 0.35, (), 'flat'), 'keyhammer': (0.8, 0.35, (), 'flat'), 'fushammer': (0.7, 0.3, (), 'flat'),
           'soulrender': (0.75, 1.0, (90,)), 'bound': (0.7, 1.0, (45, 90, 135)),
           'sealbreaker': (0.4, 1.0, ()), 'fetish': (0.65, 1.0, ()),
           'rapier': (0.32, 1.0, ()),
@@ -1828,7 +1828,7 @@ HEAD3D = {'arcanemaul': (0.95, 0.55, ()), 'keyhammer': (0.85, 0.55, ()), 'fusham
 
 def head3d(key, body, isb, nf, opt):
     import math
-    depth_k, bevel_k, turns = opt
+    depth_k, bevel_k, turns = opt[:3]; flat = len(opt) > 3 and opt[3] == 'flat'
     V, N, UV, F = body['V'].copy(), body['N'].copy(), body['UV'], np.asarray(body['F'])
     hv = np.unique(F[isb])
     if not len(hv): return body, isb, nf
@@ -1843,14 +1843,14 @@ def head3d(key, body, isb, nf, opt):
     dmax = float(dist.max()); T = depth_k * dmax; b = max(1e-3, bevel_k * dmax)
     q = np.clip(np.round((P2[hv] - lo) * sc).astype(int), 0, [img.shape[1] - 1, img.shape[0] - 1])
     d = dist[q[:, 1], q[:, 0]]
-    u = np.clip(d / b, 0, 1); s_ = np.sin(u * math.pi / 2)   # (a round bevel: steep at the outline only as far as the picture allows)
+    u = np.clip(d / b, 0, 1); s_ = u if flat else np.sin(u * math.pi / 2)   # (a round bevel; a hammer's a straight chamfer up to flat faces - a block, never a lump)
     push = T * s_
     c0 = float(np.median(V[hv, th]))
     sgn = np.sign(V[hv, th] - c0); sgn[sgn == 0] = 1
     V[hv, th] += sgn * push
     # normals from the field's slope: tilted out toward the outline on the bevels
     gy, gx = np.gradient(cv2.GaussianBlur(dist, (0, 0), 2.0) * sc)
-    du = (np.cos(u * math.pi / 2) * math.pi / 2 / b) * T
+    du = ((u < 1) / b if flat else np.cos(u * math.pi / 2) * math.pi / 2 / b) * T
     gxq = gx[q[:, 1], q[:, 0]]; gyq = gy[q[:, 1], q[:, 0]]
     nrm = np.zeros((len(hv), 3)); nrm[:, th] = sgn; nrm[:, a0] = -gxq * du * sgn * sgn; nrm[:, a1] = -gyq * du * sgn * sgn
     nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-9
