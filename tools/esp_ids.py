@@ -89,18 +89,19 @@ DEST_SPELLS = [
 # (Dec 15, his pick "Library + real spells") missiles the game itself flies - their look real particle systems (tools/fxlib.py) - so
 # every co-op player sees them; harmless in themselves (our code does the harm): key -> (model, speed, range)
 VIS_MISSILES = {'baneslash': ('CurseOfAlduin\\fx\\bane_emberslash.nif', 2600.0, 600.0)}
-# (Dec 18, his pick "Yes, each its own": every touch's casting hand its own look - tools/touchfx.py <elem>_hand.nif)
+# (Dec 18, 18:20, his: "the casting hand, when held on the palm animations, need to look like Skyrim magic, like the other spells" - the
+# touches' hands back on Skyrim's own hand art; tools/touchfx.py's <elem>_hand.nif not used)
 SWORD_SPELLS = [
     ('flame', 'Flame Touch', 'Strike with the palm: a burst of fire 2 m before you. Burning for 4 s. Held with a blade in the other hand, the blade burns the dead it cuts. Legendary: the burst reaches 3 m and sets the ground alight.', 1, 22, 'fire',
-     'CurseOfAlduin\\fx\\flame_hand.nif', '', -1),
+     'magic\\fireball01handeffects.nif', '', -1),
     ('frost', 'Frost Touch', 'Strike with the palm: a burst of frost 2 m before you. Slowed for 10 s. Held with a blade, the blade slows the dead it cuts. Legendary: the slowed freeze solid for 2 s.', 1, 22, 'frost',
-     'CurseOfAlduin\\fx\\frost_hand.nif', '', 2),
+     'magic\\frosthandfx01.nif', '', 2),
     ('shock', 'Shock Touch', 'Strike with the palm: a burst of lightning 2 m before you that arcs to one more. Held with a blade, the blade shocks the dead it cuts. Legendary: arcs to three.', 1, 24, 'shock',
-     'CurseOfAlduin\\fx\\shock_hand.nif', '', 4),
+     'magic\\shockhandeffects.nif', '', 4),
     ('sun', 'Sun Touch', 'Strike with the palm: a burst of sunlight 2 m before you that sears the undead for half again as much. Held with a blade, the blade sears the dead it cuts. Legendary: each strike heals you a little.', 1, 26, 'sun',
-     'CurseOfAlduin\\fx\\sun_hand.nif', '', 6),
+     'magic\\fxlightspellhandeffects.nif', '', 6),
     ('arcane', 'Arcane Touch', 'Strike with the palm: a burst of arcane force 2 m before you. Weakened: the dead take more damage for 5 s. Held with a blade, the blade weakens the dead it cuts. Legendary: each strike gives magicka back.', 1, 24, 'arcane',
-     'CurseOfAlduin\\fx\\arcane_hand.nif', '', 8),
+     'magic\\absorbbluehandfx01.nif', '', 8),
     ('gale', 'Gale Touch', 'Strike with the palm: a blast of wind 2 m before you that hurls the dead back. Held with a blade, the blade knocks the dead it cuts. Legendary: hurled twice as far.', 1, 24, 'wind',
      'CurseOfAlduin\\fx\\gale_hand.nif', '', 9),   # (Dec 16, his pick "Build it as previewed": air swirling round the palm - tools/galefx.py)
 ]

@@ -262,6 +262,21 @@ def build_spellring(R=200.0):
     w = np.clip((rho - 0.92) / 0.04, 0, 1)[..., None]
     top = (top * (1 - w) + rimtex * w).astype(np.uint8)
     topg = topg * (1 - w)
+    # (Dec 18, his round-2 note: "Three of the runes in the spell ring aren't drawn to be glowing" - his picture's light left some dark
+    # and frayed the rest with its drawn flame) every rune of the outer band lit evenly from the carving itself: its bright strokes in
+    # the band, the ring lines left out, in the picture's blue
+    lum = cv2.cvtColor(top, cv2.COLOR_RGB2GRAY)
+    th = cv2.morphologyEx(lum, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))).astype(np.float32)
+    band = ((rho > 0.605) & (rho < 0.80)).astype(np.uint8)
+    strokes = ((th > np.percentile(th[band > 0], 80)) & (band > 0)).astype(np.uint8)
+    strokes = cv2.morphologyEx(strokes, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    k_, lab, st, _ = cv2.connectedComponentsWithStats(strokes)
+    for i in range(1, k_):
+        if st[i, cv2.CC_STAT_AREA] < 60 or max(st[i, cv2.CC_STAT_WIDTH], st[i, cv2.CC_STAT_HEIGHT]) > 0.16 * n: strokes[lab == i] = 0
+    runeg = cv2.GaussianBlur(strokes.astype(np.float32), (0, 0), 1.6)
+    runeg = np.clip(runeg * 1.3, 0, 1)[..., None] * np.array([0.35, 0.70, 1.0], np.float32)
+    inner = (rho < 0.585)[..., None]
+    topg = np.where(inner, topg, 0) + runeg * (1 - inner)
     maps('spellring', top, topg, 1.0)
     side = wall_tex(imgf, 632.0, 348.0, 554.0, 291.0, 554.0, wall, 2048, 128)
     maps('spellring_side', side, None, 1.4)
