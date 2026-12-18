@@ -1084,6 +1084,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   His review (Dec 18, ~15:58): Whisper Edge (reel #17) **approved**; "the rest look pretty bad. The detail on the weapons look painted on and
   unrealistic and the heads look too blocky or don't make sense with the model" (Voice of the Mountain, Keyhammer, Arcane Maul); install
   **Not yet**.
+  Then his picks: Whisper Edge **Yes, install it now** - installed with the game closed (Dec 18, ~21:07 UTC: tablet/whisperedge.nif and
+  its nine textures); the three hammers **Skyrim hammer heads** (start from Skyrim's own sculpted warhammer and mace heads - real 3D
+  carving - reshaped toward his picture and recoloured; no more heads built from a flat picture).
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
