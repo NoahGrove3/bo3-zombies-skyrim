@@ -1087,6 +1087,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Then his picks: Whisper Edge **Yes, install it now** - installed with the game closed (Dec 18, ~21:07 UTC: tablet/whisperedge.nif and
   its nine textures); the three hammers **Skyrim hammer heads** (start from Skyrim's own sculpted warhammer and mace heads - real 3D
   carving - reshaped toward his picture and recoloured; no more heads built from a flat picture).
+  His picks from the clay sheet of Skyrim's 18 heads (Dec 18, ~16:20): Voice of the Mountain **3 Dwarven warhammer**, the Keyhammer **17
+  Orcish mace**, the Arcane Maul **3 Dwarven warhammer**; the finish **Skyrim carving, my colours** (Skyrim's sculpted head and its own
+  normal map kept, recoloured to his picture's iron, bone and rune colours, his runes cut in). Skyrim-derived textures stay git-ignored.
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
