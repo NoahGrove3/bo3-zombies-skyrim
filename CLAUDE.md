@@ -1147,6 +1147,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   block half as deep as it is tall (SOLID depth 0.5-0.55) with straight walls and a crisp chamfer, only the thin horns and spikes round in
   section, and the walls their own shape `<name>_side` in a plain forged-metal tile cut from the head's own metal (side_texture); the
   Arcane Maul's drawn blue halo taken off its iron (build/arcanemaul/up4_glow.png kept) - its glow is its shaped effect's job.
+  From the five's turntables (Dec 18, ~14:05): the Piston Lance **approved** and installed (game closed, its model and textures);
+  Voice of the Mountain, Whisper Edge, the Keyhammer and the Arcane Maul "need work" - his notes asked next.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
