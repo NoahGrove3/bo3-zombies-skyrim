@@ -96,23 +96,27 @@ void SwordPalm(int a_k)
 	const RE::NiPoint3 at = p->GetPosition() + fwd * (reach * 0.55f) + RE::NiPoint3{ 0, 0, 80.0f };
 	// (Dec 16, the Spellsword polish - his pick "Touch spells' looks") the strike rolls out of the palm: a small burst at the hand, then
 	// two more a beat apart along the reach, each a little wider - a wave, not one puff in the air - and its mark on each one struck
-	if (a_k == kGaleTouch) {
-		// (Noah, Dec 16, his pick "Build it as previewed" - tools/galepreview.py) the wind rushes out of the palm: our gust (tools/galefx.py,
-		// real Skyrim particles) flown forward the strike's reach, its streaks the trail it leaves; dust kicked up along the ground under it
+	// (Noah, Dec 16 the wind, Dec 18 the other five - his picks "Flame jet + embers", "Rime shards", "Thunderclap", "Sunflare rays",
+	// "Arcane filaments": tools/touchfx.py, previewed by tools/touchpreview.py) the strike rushes out of the palm: its own gust of real
+	// Skyrim particles flown forward the strike's reach, shedding its element as it goes; then its mark where the reach ends
+	{
+		static constexpr const char* kGust[kSwordKinds] = { "CurseOfAlduin\\fx\\flame_gust.nif", "CurseOfAlduin\\fx\\frost_gust.nif",
+			"CurseOfAlduin\\fx\\shock_gust.nif", "CurseOfAlduin\\fx\\sun_gust.nif", "CurseOfAlduin\\fx\\arcane_gust.nif",
+			"CurseOfAlduin\\fx\\gale_gust.nif" };
 		const RE::NiPoint3 hand = AlchFrom();
 		Gun::SlashSpec g;
-		g.model = "CurseOfAlduin\\fx\\gale_gust.nif";
+		g.model = kGust[a_k];
 		g.from = hand, g.dir = fwd, g.keepFrom = true, g.keepRoll = true;
 		g.speed = reach * 2.6f, g.range = reach + 40.0f, g.radius = 1.0f, g.share = 0.0f, g.damage = 0.0f, g.scale = 1.0f + 0.15f * static_cast<float>(t);
 		g.bolt = true, g.throughWorld = true;
 		Gun::Slash(g);
-		for (int i = 0; i < 3; ++i) Gun::Motes(3, p->GetPosition() + fwd * (reach * (0.35f + 0.3f * static_cast<float>(i))), 0.5f + 0.1f * static_cast<float>(t), 0.7f);
-	} else {
-		const RE::NiPoint3 hand = AlchFrom();
-		const float base = 0.3f + 0.06f * static_cast<float>(t);
-		Gun::ElemBurst(kSwordElem[a_k], hand, base * 0.7f, 0.0f, 0.35f);
-		Gun::ElemBurst(kSwordElem[a_k], at, base * 1.1f, 0.05f, 0.45f);
-		Gun::ElemBurst(kSwordElem[a_k], p->GetPosition() + fwd * reach + RE::NiPoint3{ 0, 0, 70.0f }, base * 1.4f, 0.1f, 0.5f);
+		const RE::NiPoint3 end = p->GetPosition() + fwd * reach + RE::NiPoint3{ 0, 0, 80.0f };
+		if (a_k == kGaleTouch) {
+			for (int i = 0; i < 3; ++i) Gun::Motes(3, p->GetPosition() + fwd * (reach * (0.35f + 0.3f * static_cast<float>(i))), 0.5f + 0.1f * static_cast<float>(t), 0.7f);
+		} else {
+			if (a_k == kShockTouch) Gun::LightningArc(hand, end, 0.0f);   // (Thunderclap: one heavy bolt from the palm)
+			Gun::ElemBurst(kSwordElem[a_k], end, 0.3f + 0.08f * static_cast<float>(t), 0.12f, 0.45f);   // (the scorch, the rime, the flash...)
+		}
 	}
 	static constexpr gen::Sound kSnd[kSwordKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
 		gen::Sound::sx_imp_sun, gen::Sound::sx_imp_arcane, gen::Sound::sx_imp_wind };

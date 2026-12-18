@@ -1103,6 +1103,19 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   motes and fast filaments over the head), the Keyhammer **Iron sparks** (fine green sparks off the flange tips, more in a fight; no soot)
   - tools/weaponvfx.py, born on the Skyrim head itself ('drums', 'skyhead', 'fltips'). From the reel: **All approved**, installed with the
   game closed (Dec 18, ~22:30 UTC: the three nifs).
+- **Release: Skyrim's own assets ship (Dec 18, 17:52):** "technically it's a Skyrim mod, so I don't see the issue there" - Skyrim's own
+  meshes and textures (edited) ship in the release; they stay out of the public GitHub repo only (git-ignored) and the release zip pulls
+  them in from the build. Before release: check every Skyrim-derived file against the vanilla/DLC archives only (my extractor reads all
+  of his Data BSAs, so another mod's override could have slipped in), and keep other mod authors' files (Mihail, EmbersHD) as requirements.
+- **While he tests (Dec 18, ~18:00, his picks):** **Magic-menu models, Touch spell palm strikes, Egg pieces round 2** (with the three
+  bosses' looks). Menu models (tools/spellrefmodels.py, from references/eleven2/spellsword_*/necro_*): **All approved** - "none of them are
+  3D but ... there is no option to view or rotate spells models in the inventory these should be perfect"; their motion "like a ripple or
+  water" - his pick **Each element its own** (no warping: flame flicker, frost glint, shock flash, sun pulse, arcane orbit, gale rise,
+  the undead's violet breathing); then "Stop making them spin ... keep them flat. Face up, because that's the way they would be viewed"
+  (flat cards facing the viewer). Their spells now point at them (gen_esp: sm_spellsword_touch_<k>_1, sm_summoner_undead_<k>_1).
+  Palm strikes (tools/touchfx.py, preview tools/touchpreview.py): Flame **Flame jet + embers**, Frost **Rime shards**, Shock
+  **Thunderclap** (one bolt from the palm, Gun::LightningArc), Sun **Sunflare rays**, Arcane **Arcane filaments** (blue); the hands
+  **Yes, each its own** (<elem>_hand.nif); flown like the Gale's gust (src/SwordSpells.inl SwordPalm). Preview sent; not installed.
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
