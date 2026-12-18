@@ -35,3 +35,7 @@ assets/fx/Textures/CurseOfAlduin/*/ext_venomgap.dds
 assets/fx/Textures/CurseOfAlduin/*/ext_incense.dds
 assets/fx/Textures/CurseOfAlduin/*/ext_windgap.dds
 assets/fx/Textures/CurseOfAlduin/*/ext_galegap.dds
+
+# (Dec 18) the hammers on Skyrim heads: recoloured from Skyrim's own warhammer/mace sheets (tools/skyheads.py) - never committed
+assets/fx/Textures/CurseOfAlduin/*/*_sky_*.dds
+build/skyheads/
