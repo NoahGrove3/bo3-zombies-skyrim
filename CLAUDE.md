@@ -1088,7 +1088,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   **All at once**, review **One big reel**, the Dragonborn Cloak **Keep its idea, new quality** (its fire-embers drifting up round you).
   The Rare Tablet weapons stay plain (his Dec 16 pick). The Rapier's new picture prompt (Dec 18): "a simple but cool design with a blade
   thick enough to give it cracks and cool visual effects inside the model as well as around the outside of the blade". ElevenLabs makes
-  images, video and sound - no 3D models (checked Dec 18).
+  images, video and sound - no 3D models (checked Dec 18). Then (01:05): "All of the above ask as many questions as you need don't
+  assume anything and always show preview of final draft for approval" - every weapon a new idea, his 30 picks in
+  notes/vfx_remake_dec18.md (Inside + outside, calm idle / flare in fight, class tiers as now, one reel beside his pictures).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
