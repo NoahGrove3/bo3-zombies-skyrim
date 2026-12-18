@@ -33,10 +33,12 @@ MOTION = {
     'alchemist_voidsalts': 'flicker', 'alchemist_deathbell': 'swirl', 'alchemist_vampiredust': 'swirl',
     # (Dec 16, his pick: the Spellsword's six touches and the Necromancer's six summons "built like tools/spellrefmodels.py", from his
     # pictures references/eleven2/spellsword_<key>.png and necro_<key>.png)
-    'spellsword_touch_flame': 'shimmer', 'spellsword_touch_frost': 'glint', 'spellsword_touch_shock': 'flicker',
-    'spellsword_touch_sun': 'shimmer', 'spellsword_touch_arcane': 'swirl', 'spellsword_touch_gale': 'swirl',
-    'summoner_undead_wolves': 'swirl', 'summoner_undead_draugr': 'swirl', 'summoner_undead_ghost': 'swirl',
-    'summoner_undead_wrathman': 'shimmer', 'summoner_undead_bonelord': 'swirl', 'summoner_undead_dragonpriest': 'swirl',
+    # (Dec 18, his look at them: "they move like a ripple or water and it doesnt make sense" - his pick "Each element its own": no
+    # warping at all, only the light moving the way its element does)
+    'spellsword_touch_flame': 'fireflicker', 'spellsword_touch_frost': 'glintsweep', 'spellsword_touch_shock': 'flash',
+    'spellsword_touch_sun': 'sunpulse', 'spellsword_touch_arcane': 'orbit', 'spellsword_touch_gale': 'rise',
+    'summoner_undead_wolves': 'violet', 'summoner_undead_draugr': 'violet', 'summoner_undead_ghost': 'violet',
+    'summoner_undead_wrathman': 'violet', 'summoner_undead_bonelord': 'violet', 'summoner_undead_dragonpriest': 'violet',
 }
 PICS = {f'spellsword_touch_{k}': ROOT / 'references/eleven2' / f'spellsword_{k}.png' for k in ('flame', 'frost', 'shock', 'sun', 'arcane', 'gale')}
 PICS.update({f'summoner_undead_{k}': ROOT / 'references/eleven2' / f'necro_{p}.png' for k, p in
@@ -89,6 +91,35 @@ def animate(a, kind, t):
         band = np.exp(-(((xx + yy) / (2 * n) - t * 1.6 + 0.3) / 0.08) ** 2)
         dx = 1.5 * np.sin(yy / n * 8 * math.pi + w); dy = 1.5 * np.cos(xx / n * 8 * math.pi + w)
         gain = 1.0 + 0.35 * band
+    # the light-only kinds (Dec 18): the picture never moves, only its light
+    lum = a.max(-1); r = np.hypot(xx - c, yy - c) / c
+    if kind == 'fireflicker':      # flame: the hot parts flickering brighter and dimmer at uneven times, a lick of light running upward
+        f = 0.5 + 0.5 * (0.55 * math.sin(w * 3) + 0.3 * math.sin(w * 7 + 0.9) + 0.15 * math.sin(w * 13 + 2.1))
+        hot = np.clip(a[..., 0] - a[..., 2], 0, 1)
+        lick = 0.5 + 0.5 * np.sin(yy / n * 6 * math.pi + w * 3)
+        return np.clip(a * (1 + hot * (0.35 * f + 0.15 * lick) - 0.1 * (1 - f))[..., None], 0, 1)
+    if kind == 'glintsweep':       # frost: a bright glint sweeping across the crystal, twice a loop
+        band = np.exp(-(((xx + yy) / (2 * n) - ((t * 2) % 1) * 1.6 + 0.3) / 0.06) ** 2)
+        return np.clip(a * (1 + 0.6 * band * lum)[..., None] + 0.25 * (band * lum ** 2)[..., None], 0, 1)
+    if kind == 'flash':            # shock: the arcs flashing hard at uneven moments, dim between
+        f = max(0.0, math.sin(w * 5)) ** 6 * 0.9 + max(0.0, math.sin(w * 3 + 1.7)) ** 8 * 0.7
+        return np.clip(a * (0.8 + 0.7 * f * lum)[..., None], 0, 1)
+    if kind == 'sunpulse':         # sun: the core pulsing, the rays brightening outward a moment after
+        core = np.exp(-(r / 0.25) ** 2)
+        wave = np.exp(-((r - ((t * 2) % 1) * 1.1) / 0.12) ** 2)
+        g = 1 + 0.35 * (0.5 + 0.5 * math.sin(w * 2)) * core + 0.4 * wave * lum
+        return np.clip(a * g[..., None], 0, 1)
+    if kind == 'orbit':            # arcane: a band of light circling round the threads
+        ang = np.arctan2(yy - c, xx - c)
+        band = np.exp(-(((ang - w + math.pi) % (2 * math.pi) - math.pi) / 0.5) ** 2)
+        return np.clip(a * (0.85 + 0.6 * band * lum)[..., None], 0, 1)
+    if kind == 'rise':             # gale: brightness running up the whirlwind, as air rising
+        band = np.exp(-(((1 - yy / n) - ((t * 2) % 1) * 1.3 + 0.15) / 0.1) ** 2)
+        return np.clip(a * (0.85 + 0.6 * band * lum)[..., None], 0, 1)
+    if kind == 'violet':           # the undead: the violet fire and eyes breathing, the bone and metal still
+        vio = np.clip((a[..., 2] + a[..., 0]) / 2 - a[..., 1], 0, 1) * 2
+        g = 1 + 0.45 * math.sin(w) * np.clip(vio, 0, 1)
+        return np.clip(a * g[..., None], 0, 1)
     out = np.stack([map_coordinates(a[..., k], [yy + dy, xx + dx], order=1, mode='constant') for k in range(3)], -1)
     return np.clip(out * gain[..., None], 0, 1)
 
