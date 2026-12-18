@@ -32,7 +32,7 @@ def tex_png(rel, kind, work):
     src = cand if kind == 'd' else cand.with_name(cand.name.replace('_d.dds', f'_{kind}.dds'))
     if not src.exists(): return None
     dst = work / (src.stem + '.png')
-    if not dst.exists():
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:   # (a rebuilt texture is read again, never a stale copy)
         im = Image.open(src)
         im = im.convert('RGBA' if kind == 'n' else 'RGB')
         if max(im.size) > 2048: im.thumbnail((2048, 2048))
