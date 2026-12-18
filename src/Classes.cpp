@@ -4491,6 +4491,23 @@ namespace coa::Classes
 		}
 		return false;
 	}
+	// (Dec 17, his game: the Carian Wand's card showed a charge bar - "it's unlimited, so it shouldn't be on the inventory card") the card's
+	// charge meters hidden on our items' cards (whichever of the card's known names this menu uses; the one found is logged once)
+	void HideCardCharge(RE::GFxMovieView* a_mv)
+	{
+		if (!a_mv) return;
+		static const char* kBase[] = { "_root.Menu_mc.ItemCard_mc", "_root.Menu_mc.itemCard", "_root.Menu_mc.ItemCardFadeHolder_mc.ItemCard_mc",
+			"_root.Menu_mc.itemCardFadeHolder.ItemCard_mc", "_root.ItemCard_mc", "_root.Menu_mc.ItemCardFadeHolder.ItemCard_mc" };
+		static const char* kMeter[] = { "ChargeMeter_Default", "ChargeMeter_Enchantment", "ChargeMeter_SoulGem", "ChargeMeter_Weapon", "ChargeMeter", "EnchantmentMeter", "WeaponChargeMeter" };
+		static int said = 0;
+		for (const char* b : kBase) for (const char* m : kMeter) {
+			const std::string path = std::string(b) + "." + m;
+			RE::GFxValue v;
+			if (!a_mv->GetVariable(&v, path.c_str()) || !v.IsDisplayObject()) continue;
+			a_mv->SetVariable((path + "._visible").c_str(), RE::GFxValue(false));
+			if (said++ < 4) logger::info("cards: charge meter hidden ({})", path);
+		}
+	}
 	// a card whose words came out "undefined" or empty: filled with what our plugin says of the item by that name
 	void FixBlankCard(RE::ItemCard* a_card, RE::GFxMovieView* a_movie, const char* a_update, const std::string& a_name)
 	{
@@ -4622,7 +4639,7 @@ namespace coa::Classes
 		// reading a charge that wasn't there) its charge kept, full
 		RE::GFxValue ch;
 		const bool full = !card->obj.HasMember("charge") || (card->obj.GetMember("charge", &ch) && ch.IsNumber() && ch.GetNumber() >= 100.0);
-		if (same && full) return;
+		if (same && full) { HideCardCharge(menu->uiMovie.get()); return; }
 		RE::GFxValue text;
 		card->view->CreateString(&text, want.c_str());
 		card->obj.SetMember(field, text);
@@ -4634,6 +4651,7 @@ namespace coa::Classes
 		}
 		if (card->obj.HasMember("charge")) card->obj.SetMember("charge", RE::GFxValue(100.0));
 		menu->uiMovie->Invoke("_root.Menu_mc.UpdateItemCardInfo", nullptr, &card->obj, 1);
+		HideCardCharge(menu->uiMovie.get());
 		if (static int said = 0; said++ < 12) logger::info("cards: {} - its card laid over ({}, charge full): {}", nm, field, want);
 	}
 	// (Noah, Dec 8: "none of the class weapons have ultimates anymore" - only the Specials unlocked at Legendary; the ladder's
