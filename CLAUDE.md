@@ -1282,3 +1282,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   imbues it into the Spellbound Rapier, "Only that sword"; Alchemist - "debuffs last 10 seconds longer. All debuffs in the whole game"
   (every debuff an Alchemist puts on, from any source; **Replace Toxic chain**, Acid Catalyst gone); Necromancer **Raise the fallen**
   (zombies you kill have a chance to rise as your own undead for 15 s; replaces Bound Pact); Battle-mage **Keep Overcharge**.
+  The details (Dec 18, ~18:45, his picks): Raise the fallen **10%, doesn't count toward the cap** (the risen dead never take one of the
+  4 summon slots); the blade poisons **Magicka, low** (about 30 magicka a coat); the Alchemist's +10 s **only debuffs on enemies** (the
+  60 s coating is not stretched); the egg and boss that leaned on the six brews **Six poisons instead** (Craft the Wand: the six
+  poison-wrapped dead each killed with the matching blade poison; the Matriarch swirls the six poisons' colours).
