@@ -1140,6 +1140,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   smeared**; the hammers **Head too deep / boxy, Spikes and horns look wrong, Side walls look bad, Head not like the picture** - approach
   **Hand-model each head** (each hammer head shaped as a real 3D block in Blender - faces, bevels and spikes - with his picture's detail
   projected on).
+  Built (Dec 18, ~14:30): Whisper Edge's outline taken fresh from its picture (the old one had lost the blade's steel edges - backup
+  references/whisperedge/outline_dec15.png); the Piston Lance turned round from the spearhead's foot to the butt (housing and valves
+  included, the picture's gaps painted as shadowed brass - build/pistonlance/up4_orig.png kept), its steam valves on the turned shape;
+  the hammers: each head's outline cleaned to straight runs and crisp corners (references/<key>/outline_dec16.png kept), the head a
+  block half as deep as it is tall (SOLID depth 0.5-0.55) with straight walls and a crisp chamfer, only the thin horns and spikes round in
+  section, and the walls their own shape `<name>_side` in a plain forged-metal tile cut from the head's own metal (side_texture); the
+  Arcane Maul's drawn blue halo taken off its iron (build/arcanemaul/up4_glow.png kept) - its glow is its shaped effect's job.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

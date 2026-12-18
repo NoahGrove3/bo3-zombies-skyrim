@@ -112,7 +112,7 @@ W = {
     # brass shaft lathe-turned between its collars, the spearhead and the piston housing flat on the picture's outline; the drawn steam puff cut off
     'pistonlance': dict(wrap_lin=True, length=112.0, foot=-46.0, tex_full=True, skulls=[], body=2.2, blade=0.9, metal=None, glass=None, black=True, rot=0,
                     src='build/pistonlance/up4.png', src_crop=(0, 0), src_scale=2.0, mask='references/pistonlance/outline.png',
-                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(640, 0, 1090), grip_x=(50, 102), keep_frac=0.002, mask_erode=1,
+                    relief=0.35, smooth=1.0, sdf_blur=1.2, geo_relief=0.4, grip=(252, 0, 1252), grip_x=(8, 150), keep_frac=0.002, mask_erode=1,   # (Dec 18: "Shape doesn't match picture, Sides or textures smeared" - the whole lance turned round below its spearhead, housing and butt too)
                     bladepoly=[(118, 249), (34, 249), (26, 239), (71, 18), (75, 10), (79, 11), (126, 237), (125, 242)]),
     # Whisper Edge: the black blade with its violet veins (lit by its glow map), the leather grip turned round
     'whisperedge': dict(wrap_lin=True, length=84.0, foot=-13.0, tex_full=True, skulls=[], body=1.8, blade=0.7, metal=None, glass=None, black=True, rot=0,
@@ -1932,9 +1932,8 @@ SOLID = {k: dict(mode='blade', bk=v) for k, v in {
     'eclipse': 0.18, 'dragonslayer': 0.2, 'glacier': 0.14, 'sacrifice': 0.18, 'rapier': 0.3, 'mistblade': 0.2, 'windcutter': 0.15,
     'riverstone': 0.16, 'wyrmtooth': 0.2, 'bonereaper': 0.16, 'nightcaller': 0.15, 'griefblade': 0.15, 'stormblade': 0.16}.items()}
 SOLID['dragonslayer']['fit'] = 0.45   # (a katana's tsuba: a plate, thinner than the grip)
-SOLID['javelin']['cut'] = 26.0; SOLID['fallenstar']['cut'] = 5.0   # (no guard: the spearhead's broad base and the dagger's swelling blade are blade)
-SOLID['pistonlance']['cut'] = 32.5   # (its piston housing a fitting, the spike past it the blade)
-SOLID.update({k: dict(mode='block', depth=v) for k, v in {'arcanemaul': 0.95, 'keyhammer': 0.9, 'fushammer': 0.9}.items()})
+SOLID['pistonlance']['cut'] = 45.0; SOLID['javelin']['cut'] = 26.0; SOLID['fallenstar']['cut'] = 5.0   # (no guard: the spearhead's broad base and the dagger's swelling blade are blade)
+SOLID.update({k: dict(mode='block', depth=v) for k, v in {'arcanemaul': 0.55, 'keyhammer': 0.5, 'fushammer': 0.55}.items()})   # (Dec 18: "Head too deep / boxy")
 
 
 def solidify(key, body, isb, nf, grip, cfg):
@@ -2006,13 +2005,22 @@ def solidify(key, body, isb, nf, grip, cfg):
         hb = np.minimum(dist * sl, Hb)
         tag = f'blade {2 * Hb:.2f} thick (width {2 * dmb:.1f})'
     else:
-        Hb = cfg['depth'] * dmb; cb = max(0.12, 0.08 * Hb)
-        # (the spikes and horns off a head stay as thin as they are wide - only the head's own body is the full block)
-        rb_ = max(1, int(0.5 * dmb * sc)); dbig = cv2.dilate(dist * (bim > 0), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rb_ + 1, 2 * rb_ + 1)))
-        Hbl = cv2.GaussianBlur(np.clip(dbig * 2.0, 0.15 * Hb, Hb).astype(np.float32), (0, 0), max(1.0, 0.6 * sc))
-        hr_b = 0.9 * Hbl
-        hb = hr_b + (Hbl - hr_b) * np.clip(dist / cb, 0, 1)
-        tag = f'block {2 * Hb:.2f} deep (head {2 * dmb:.1f})'
+        # (Dec 18, ~14:00, his notes on the hammers: "Head too deep / boxy, Spikes and horns look wrong, Side walls look bad, Head not like
+        # the picture" - his pick "Hand-model each head") the head split into its own body - what's left of it opened by a third of its
+        # height - and the horns, spikes and fins off it: the body a block half as deep as the head is tall, with straight walls and a crisp
+        # chamfer; every horn and spike round in section (as thick as it is wide, easing to its point), never a slab; the walls their own
+        # metal (a tile cut from the head's plainest metal, at its true scale - game_voidreaper's _side shape), never the face stretched
+        Hb = cfg['depth'] * dmb; cb = max(0.15, 0.06 * Hb)
+        ro_ = max(1, int(cfg.get("open", 0.15) * dmb * sc))   # (only what is thinner than this is a horn or spike: the head keeps its own crisp corners)
+        core_ = cv2.morphologyEx(bim, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ro_ + 1, 2 * ro_ + 1)))
+        cw_ = np.clip(cv2.GaussianBlur(core_.astype(np.float32), (0, 0), max(1.0, 0.15 * sc)) * 1.6 - 0.3, 0, 1)
+        r1_ = max(1, int(1.2 * sc)); dl_ = cv2.dilate(dist * (bim > 0), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r1_ + 1, 2 * r1_ + 1)))
+        horn_ = np.sqrt(np.clip(dist * (2 * dl_ - dist), 0, None)) * 0.95
+        hr_c = 0.92 * Hb
+        hcore_ = hr_c + (Hb - hr_c) * np.clip(dist / cb, 0, 1)
+        hb = cw_ * hcore_ + (1 - cw_) * np.minimum(horn_, hcore_)
+        hr_b = cw_ * hr_c
+        tag = f'block {2 * Hb:.2f} deep (head {2 * dmb:.1f}), horns round'
     Hr = (wr * hb + (1 - wr) * hf) * (img > 0)
     Hs = cv2.GaussianBlur(Hr, (0, 0), 0.6)
     gy, gx = np.gradient(Hs * 1.0); gx *= sc; gy *= sc   # (slope in units per unit)
@@ -2049,12 +2057,31 @@ def solidify(key, body, isb, nf, grip, cfg):
         newV.append([P2[a, 0], P2[a, 1], h * (1 - 2 * t)]); newN.append([-nin[a, 0], -nin[a, 1], 0.0]); newUV.append(uv)
         vmap[k_] = nv * 2 + len(newV) - 1
         return vmap[k_]
+    newW = []
+    side = cfg['mode'] == 'block'
+    arc = {}
+    if side:   # (the rim walked loop by loop: each wall's u its distance round the rim, its v across the thickness - a tile repeating at its own scale)
+        nxt = {int(a): int(b) for a, b in redges}
+        for a0_ in list(nxt):
+            if a0_ in arc: continue
+            a_, L_ = a0_, 0.0
+            while a_ not in arc and a_ in nxt:
+                arc[a_] = L_; b_ = nxt[a_]; L_ += float(np.linalg.norm(P2[b_] - P2[a_])); a_ = b_
+    TILE = 5.0
+    def sidev(a, z, u):
+        newV.append([P2[a, 0], P2[a, 1], z]); newN.append([-nin[a, 0], -nin[a, 1], 0.0]); newUV.append([u / TILE, z / TILE])
+        return nv * 2 + len(newV) - 1
     for a, b in redges:
         if hv[a] < 0.03 and hv[b] < 0.03: continue
+        if side and wv[a] > 0.5 and wv[b] > 0.5:
+            ua = arc.get(int(a), 0.0); ub = ua + float(np.linalg.norm(P2[b] - P2[a]))
+            a0, b0, a1, b1 = sidev(a, hv[a], ua), sidev(b, hv[b], ub), sidev(a, -hv[a], ua), sidev(b, -hv[b], ub)
+            newF += [[a0, a1, b0], [b0, a1, b1]]; newB += [True] * 2; newW += [True] * 2
+            continue
         for t0, t1 in zip(ROWS[:-1], ROWS[1:]):
             a0, b0, a1, b1 = wvert(a, t0), wvert(b, t0), wvert(a, t1), wvert(b, t1)
             newF += [[a0, a1, b0], [b0, a1, b1]]
-            newB += [bool(wv[a] > 0.5)] * 2
+            newB += [bool(wv[a] > 0.5)] * 2; newW += [False] * 2
     if newF:
         NV = np.array(newV); NF = np.array(newF)
         # (wound outward: a wall's normal along its rim's outward direction)
@@ -2067,8 +2094,48 @@ def solidify(key, body, isb, nf, grip, cfg):
         F = np.vstack([F, NF]); isb = np.r_[isb, np.array(newB, bool)]
     print(f'{key}: solid - {tag}, fittings {2 * Hg:.2f} thick (grip r {gr:.2f}), {len(newF)} wall triangles')
     body = dict(body); body['V'] = V; body['N'] = N; body['UV'] = UV; body['F'] = F
+    if side and any(newW):
+        body['iswall'] = np.r_[np.zeros(len(F) - len(newW), bool), np.array(newW, bool)]
+        qc_ = np.clip(np.round((P2[F[:nf]].mean(1) - lo) * sc).astype(int), 0, [Ww - 1, Hh - 1])
+        deep_ = (cw_[qc_[:, 1], qc_[:, 0]] > 0.9) & (dist[qc_[:, 1], qc_[:, 0]] > 0.35 * dmb)   # (well inside the head: its plain metal, never the inpainted surround)
+        body['side_uv'] = UV[np.unique(F[:nf][deep_])]
     return body, isb, nf
 
+
+
+def side_texture(name, col, uvs, g, height_to_normal, n=600):
+    """the walls' own metal: the plainest patch of the head's metal in his picture (least fine detail, a middle shade), made to repeat
+    seamlessly (crossfaded with itself turned half a tile), sharpened at 1024 - a tile the walls repeat at their own scale"""
+    col = np.asarray(col, np.float32); H, W = col.shape[:2]
+    lum = col.mean(-1); hf = np.abs(lum - cv2.GaussianBlur(lum, (0, 0), 3))
+    s = int(max(48, min(H, W) * 0.07)); s -= s % 2
+    rng = np.random.default_rng(7); best = None
+    pick = uvs[rng.choice(len(uvs), min(n, len(uvs)), replace=False)]
+    lv_ = lum[np.clip((pick[:, 1] * H).astype(int), 0, H - 1), np.clip((pick[:, 0] * W).astype(int), 0, W - 1)]
+    lo_, hi_ = np.percentile(lv_, 30), np.percentile(lv_, 80)   # (a middle shade of the head itself - never the surround's)
+    for uv in pick:
+        x, y = int(uv[0] * W) - s // 2, int(uv[1] * H) - s // 2
+        if x < 0 or y < 0 or x + s > W or y + s > H: continue
+        m_ = lum[y:y + s, x:x + s].mean()
+        if not (lo_ <= m_ <= hi_): continue
+        sat_ = (col[y:y + s, x:x + s].max(-1) - col[y:y + s, x:x + s].min(-1)).mean()   # (never a patch tinted by drawn glow)
+        sc_ = hf[y:y + s, x:x + s].mean() + 0.02 * lum[y:y + s, x:x + s].std() + 0.08 * sat_
+        if best is None or sc_ < best[0]: best = (sc_, x, y)
+    if best is None: x, y = W // 2 - s // 2, H // 2 - s // 2
+    else: _, x, y = best
+    P = col[y:y + s, x:x + s]
+    yy, xx = np.mgrid[0:s, 0:s] / s
+    w_ = (np.sin(np.pi * yy) * np.sin(np.pi * xx))[..., None] ** 0.5
+    # (Dec 18: a busy patch repeated read as stripes - the walls are plain forged metal: the patch's own colour, its fine grain kept faint)
+    P = cv2.GaussianBlur(P, (0, 0), s / 6.0) + 0.35 * (P - cv2.GaussianBlur(P, (0, 0), 2.0))
+    T = P * w_ + np.roll(np.roll(P, s // 2, 0), s // 2, 1) * (1 - w_)
+    T = cv2.resize(T, (1024, 1024), interpolation=cv2.INTER_CUBIC)
+    T = np.clip(T + 0.6 * (T - cv2.GaussianBlur(T, (0, 0), 2.0)), 0, 255)
+    hgt = cv2.GaussianBlur(T.mean(-1), (0, 0), 1.2) / 255.0
+    nrm = height_to_normal(hgt * 60, 1.0)
+    SD = g.save(T, f'{name}_side_d.dds'); SN = g.save(np.dstack([nrm, np.full((1024, 1024), 120.0)]), f'{name}_side_n.dds', True)
+    print(f'{name}: side metal from the picture at ({x}, {y}), {s} px')
+    return f'diffuse={SD} normal={SN} spec=1.0 gloss=45 alpha=0 doublesided=1'
 
 
 def gem3d(key, body, isb, nf, opt):
@@ -2273,9 +2340,11 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
             ids = np.unique(F); re = -np.ones(len(body['V']), int); re[ids] = np.arange(len(ids))
             M.add(gname + (str(c_ // 60000 + 1) if c_ else ''), mat, kit(body['V'][ids]), kit(body['N'][ids]), body['UV'][ids], (re[F][:, ::-1] if mirror else re[F]))
     front = np.arange(len(body['F'])) < nf
+    iswall = body.get('iswall', np.zeros(len(body['F']), bool))
     # (split: each face its own shape - one shape holds 65,535 triangles at most, and the greatblade's lattice runs past that on one face pair)
-    group(f'{name}_front', 'm0', front & ~isb); group(f'{name}_back', 'm2' if split else 'm0', ~front & ~isb)
-    group(f'{name}_bladef', 'm3', front & isb); group(f'{name}_bladeb', 'm5' if split else 'm3', ~front & isb)
+    group(f'{name}_front', 'm0', front & ~isb & ~iswall); group(f'{name}_back', 'm2' if split else 'm0', ~front & ~isb & ~iswall)
+    group(f'{name}_bladef', 'm3', front & isb & ~iswall); group(f'{name}_bladeb', 'm5' if split else 'm3', ~front & isb & ~iswall)
+    if iswall.any(): group(f'{name}_side', 'm8', iswall)
     grip = B['P'][1] if len(B['P']) > 1 else None   # (a shield has no handle turned on the lathe)
     if grip is not None: M.add(f'{name}_grip', 'm4', kit(grip['V']), kit(grip['N']), grip['UV'], (np.asarray(grip['F'])[:, ::-1] if mirror else np.asarray(grip['F'])))
     TH, TW = tex   # (Dec 13: 4K for the wonders, 2K for the class weapons)
@@ -2383,6 +2452,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     elif living and gvio.max() > 0.3:   # (a wand's runes down its turned shaft: alive the same way)
         live_L += live_layers(key, name, {'V': grip['V'], 'N': grip['N'], 'UV': grip['UV'], 'F': np.asarray(grip['F'])}, kit, gvio, gtg, glow, emit, None, tag='_grip')
     if split: mats['m2'] = mats['m0']; mats['m5'] = mats['m3']
+    if iswall.any(): mats['m8'] = side_texture(name, B['col'], body['side_uv'], g, height_to_normal)
     for m in mats: pw.ROUGH.pop(m, None)
     if spectral:   # (Noah, Dec 11, 12:29: "remove [the gold hue] and make the javelin have a spectral weapon effect that looks ethereal and
         # magical but not overwhelming") the head and the butt spike only - their own triangles again, a hair above them, in Skyrim's own
@@ -2568,7 +2638,7 @@ if __name__ == '__main__':
             if k_ == 'pistonlance':   # (Dec 15: its steam an effect - emitters on its two piston valves, numbered on from its own)
                 import subprocess as sp_
                 sp_.run(['python3', str(ROOT / 'tools' / 'addemitters.py'), '--spread', str(ROOT / 'assets/fx/Meshes/CurseOfAlduin/tablet/pistonlance.nif'),
-                         '', 'M0@25@34@4.4,M2@25@34@4.4', '0'], check=True)
+                         '', 'M4@25@34@4.4', '0'], check=True)
         sys.exit()
     if sys.argv[1] == 'gamerefs':   # (Dec 15, 23:52) the Tablet's and Dragon Priests' weapons from his pictures, in their old models' places
         for k_ in (sys.argv[2:] or [k for k, v in W.items() if '_model' in v]):
