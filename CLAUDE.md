@@ -1097,6 +1097,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Dragonborn Cloak **Keep, put in game**.
 - **Flat heads; polish every model (Dec 18, 02:40):** "some of the weapon models head of the weapon looks flat like a pancake but the handle is
   the size it should be. Make sure ALL of the weapon models get a polish to make sure they look as good as possible".
+  His picks (Dec 18, ~03:00): the flat heads (Soulrender, Mace of the Bound, Hagraven's Fetish, Arcane Maul, Keyhammer, Voice of the
+  Mountain, Sealbreaker - measured far thinner than their handles) **Real 3D heads** (each head a solid shape - block, ball or flanged mace -
+  with his picture's detail on every face); the polish for every model **Smeared sides, Sharper textures, Edges and points, Turntable reel of
+  all** (no effects, for him to mark). He asked whether Blender (and "Obsidian") would give higher quality - asked what he means first.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
