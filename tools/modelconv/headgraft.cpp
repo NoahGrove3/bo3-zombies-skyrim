@@ -41,6 +41,22 @@ int main(int argc, char** argv)
 	base.SetTextureSlot(sh, t0, 0); base.SetTextureSlot(sh, t1, 1);
 	if (t5 != "-") base.SetTextureSlot(sh, t5, 5);
 	if (const char* e = getenv("HG_TEX4")) { std::string t4 = e; base.SetTextureSlot(sh, t4, 4); }  // the env map (Dwarven's bronze one swapped for plain steel)
+	// HG_GLOW="<glow map> r g b mult": his runes lit (Dec 18, "Should glow too" - as in each picture, soft and breathing:
+	// tools/modelconv/fxbreathe gives every glow-mapped part its slow emissive breath)
+	if (const char* e = getenv("HG_GLOW")) {
+		char tex[512]; float r, g, b, m;
+		if (sscanf(e, "%511s %f %f %f %f", tex, &r, &g, &b, &m) == 5) {
+			auto* sp = dynamic_cast<BSLightingShaderProperty*>(base.GetShader(sh));
+			if (sp) {
+				sp->SetShaderType(BSLSP_GLOWMAP);
+				sp->shaderFlags2 |= SLSF2_GLOW_MAP;
+				sp->shaderFlags1 |= SLSF1_OWN_EMIT;
+				sp->SetEmissiveColor(Color4(r, g, b, 1.0f)); sp->SetEmissiveMultiple(m);
+				{ std::string ts(tex); base.SetTextureSlot(sh, ts, 2); }
+				printf("glow %s\n", tex);
+			}
+		}
+	}
 	sh->UpdateBounds();
 	if (base.Save(argv[3])) { fprintf(stderr, "save failed\n"); return 1; }
 	printf("grafted %zu verts (cut %zu)\n", W.size(), del.size());
