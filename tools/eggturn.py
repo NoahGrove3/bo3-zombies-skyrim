@@ -488,12 +488,9 @@ def build_brazier(R=34.0):
     n_, lab, st, _ = cv2.connectedComponentsWithStats(lm); lm = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
     ly, lx = np.nonzero(lm)
     leg_h = float((ly.max() - ly.min()) / cos_el * k)
-    info = AS.build('brazier_leg', 'egg_brazier_bowl', leg_h, 0.55, 1024, 40, hue='blue', OUT=OUT, REF=REF, mask=(img, lm), glowcut=1.0,
-                    nscale=0.15, paint='glow', glowimg=np.zeros(img.shape, np.float32))
-    TS.vol('brazier_leg', info, OUT, bulge=0.0, rimk=0.6, carve=0.10, lump=0.04, taper=0.3)
-    lf = np.asarray(Image.open(OUT / 'brazier_leg_d.png').convert('RGB'), np.float32) / 255
-    lmm = np.asarray(Image.open(OUT / 'brazier_leg_m.png')) > 127
-    TS.rock_side('brazier_leg', OUT, tint=np.median(lf[lmm], 0), grain=0.25, cracks=False)
+    import eggrelief as ER
+    # (round 2: a closed solid - front and mirrored back meeting at its outline, no slab sides - carved from the picture's depth)
+    ER.build('brazier_leg', img, lm, E.depth_of('brazier_bowl', img), None, leg_h, texh=1024, profile='round', kz=0.95, detail=0.05, pad=12)
     LV, LT, LF = E.TP.read_obj(OUT / 'brazier_leg.obj')
     top_x = (lx[ly < ly.min() + 12].mean() - lx.min()) / max(1, lx.max() - lx.min())     # (where its top sits across its width, 0..1)
     LV = LV.copy(); w_ = LV[:, 0].max() - LV[:, 0].min(); LV[:, 0] -= LV[:, 0].min() + top_x * w_
@@ -533,7 +530,7 @@ def build_brazier(R=34.0):
         if cm_.any():   # (only its biggest piece - stray specks left out)
             nn, ll, ss, _ = cv2.connectedComponentsWithStats(cm_); keep = 1 + ss[1:, 4].argmax()
             lab[(lab == i) & (ll != keep)] = 0; st[i, 4] = int(ss[keep, 4])
-    mats = ['brazier', 'brazier_in', 'brazier_leg', 'brazier_leg_side']
+    mats = ['brazier', 'brazier_in', 'brazier_leg']
     items = [i for i in range(1, n_) if st[i, 4] > 900]
     for q, i in enumerate(items):
         cm = (lab == i).astype(np.uint8)
@@ -543,11 +540,7 @@ def build_brazier(R=34.0):
         sl = np.zeros(ia.shape, np.float32)
         f = ia.astype(np.float32) / 255; sat = f.max(-1) - f.min(-1)
         sl = f * (np.clip((sat - 0.35) / 0.3, 0, 1) * cm)[..., None] * 0.35       # (the liquids in the bottles a little lit)
-        inf = AS.build(nm, 'egg_brazier_clean', hgt, 0.35, 512, 24, hue='blue', OUT=OUT, REF=REF, mask=(ia, cm), glowcut=1.0, nscale=0.15,
-                       paint='glow', glowimg=sl)
-        TS.vol(nm, inf, OUT, bulge=0.0, rimk=0.6, carve=0.05, lump=0.03, taper=0.3)
-        nf = np.asarray(Image.open(OUT / f'{nm}_d.png').convert('RGB'), np.float32) / 255; nmm = np.asarray(Image.open(OUT / f'{nm}_m.png')) > 127
-        TS.rock_side(nm, OUT, tint=np.median(nf[nmm], 0), grain=0.2, cracks=False)
+        ER.build(nm, ia, cm, E.depth_of('brazier', ia), sl, hgt, texh=1024, profile='round', kz=0.6, detail=0.04, pad=12)
         IV, IT, IF = E.TP.read_obj(OUT / f'{nm}.obj')
         IV = IV.copy(); IV[:, 0] -= (IV[:, 0].max() + IV[:, 0].min()) / 2; IV[:, 2] -= IV[:, 2].max()
         xc = float(xx.mean()); s_ = float(np.clip((xc - cx) / a, -0.97, 0.97)); ph = math.asin(s_)
@@ -558,12 +551,12 @@ def build_brazier(R=34.0):
         Q[:, :2] += rad * (rb + float(IV[:, 1].max()))
         o = len(M.V); M.V += [tuple(map(float, p_)) for p_ in Q]; M.UV += [tuple(map(float, t)) for t in IT]
         for mt, a_, b_, c_ in IF: M.G.setdefault(mt, []).append((a_[0] + o, b_[0] + o, c_[0] + o))
-        mats += [nm, f'{nm}_side']
+        mats += [nm]
     M.write(OUT / 'brazier.obj', 'brazier')
     return nif('brazier', mats, True, 1.2, 0.35, 36)
 
 
-def build_chainrun(n_links=12, L=13.0, Wd=7.6, r=1.45):
+def build_chainrun(n_links=12, L=14.0, Wd=6.6, r=1.0):
     """the Colossus's chain: real interlocking stone links (alternately turned a quarter), each straight side carrying the picture's
     carved knot diamond, the ends plain stone of the same link; the grooves faintly lit violet as his picture's chain glowed"""
     img = np.asarray(Image.open(REF / 'egg_colossus_chains_clean.png').convert('RGB'))
@@ -575,8 +568,8 @@ def build_chainrun(n_links=12, L=13.0, Wd=7.6, r=1.45):
     tex = np.concatenate([half, half[::-1]], 0)                             # (round the tube: the seen half, mirrored for the other)
     f = tex.astype(np.float32) / 255; lum = f @ np.array([0.3, 0.59, 0.11], np.float32)
     groove = np.clip((cv2.GaussianBlur(lum, (0, 0), 6) - lum - 0.07) / 0.12, 0, 1)
-    gl = cv2.GaussianBlur(groove, (0, 0), 1.0)[..., None] * np.array([0.62, 0.22, 1.0], np.float32) * 0.45
-    maps('chainrun', tex, gl, 1.6, 0.3)
+    gl = cv2.GaussianBlur(groove, (0, 0), 1.0)[..., None] * np.array([0.62, 0.22, 1.0], np.float32) * 0.2
+    maps('chainrun', tex, gl * 0.5, 1.0, 0.12)
     straight = L - 2 * (Wd / 2)
     Rm = Wd / 2 - r                                # (the loop's centre line: two straights joined by half circles)
     seg = 2 * straight + 2 * math.pi * Rm
@@ -622,4 +615,4 @@ def build_chainrun(n_links=12, L=13.0, Wd=7.6, r=1.45):
         V[:, 0] += li * pitch
         M.add('chainrun', V, UV, F)
     M.write(OUT / 'chainrun.obj', 'chainrun')
-    return nif('chainrun', ['chainrun'], False, 1.6, 0.3, 30)
+    return nif('chainrun', ['chainrun'], False, 1.0, 0.12, 14)

@@ -407,7 +407,7 @@ def egg_systems(name):
         out.append(sysdef('bz_spark', bed, 18, (1.4, 0.5), (0.2, 0.06), (24, 10), 10, GOLD, 1.0, fade=(0.05, 0.5), hot=1.9))
         return out
     if name == 'chainrun':       # (violet energy crawling along the links, motes drifting off)
-        lit = TP.glow_points(name, g, 300, 0.15)
+        lit = TP.glow_points(name, g, 300, 0.012)
         return [sysdef('cr_crackle', lit, 90, (0.3, 0.12), (0.8, 0.25), (12, 6), 0, VIOLET, 0.9, fade=(0.03, 0.4), scale=(1.4, 0.4), hot=2.0),
                 sysdef('cr_mote', lit, 14, (2.0, 0.6), (0.2, 0.06), (5, 3), 3, VIOLET, 0.9, fade=(0.1, 0.5), hot=1.6)]
     if name == 'chainstake':     # (violet energy crawling along its cracks and the chain, motes drifting off)
