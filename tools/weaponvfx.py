@@ -174,7 +174,12 @@ def systems(key, pts):
             if rate <= 0: continue
             # (Dec 18: the first stills - the motes a few pixels, the altar's lesson again: a fine mote still has to be seen) 1.8x their size,
             # 1.5x as many
-            out.append(dict(s, name=f"PSYS_t{s['tier']}_{when}_{s['name']}", rate=rate * 1.5, P=P, size=(s['size'][0] * 1.8, s['size'][1] * 1.8)))
+            # (Dec 18, the whole reel checked: most still read as a few specks at arm's length - motes 1.4x larger again and 2.5x as many,
+            # mist and smoke twice as dense, so each weapon's idea shows)
+            soft = s['kit'] in ('mist', 'smoke')
+            out.append(dict(s, name=f"PSYS_t{s['tier']}_{when}_{s['name']}", rate=rate * (2.4 if soft else 3.75), P=P,
+                            size=(s['size'][0] * (1.8 if soft else 2.5), s['size'][1] * (1.8 if soft else 2.5)),
+                            alpha=min(0.6, s['alpha'] * 2.0) if soft else s['alpha']))
     return out
 
 
@@ -348,8 +353,10 @@ def cloak_points(n=360):
     return np.array(P, np.float32)
 
 
-CLOAK = [S('mote', 'ring', 26, 26, (2.0, 0.7), (0.32, 0.12), (6, 4), 22, (1.0, 0.62, 0.22), 0.95, tier=0, world=True, hot=1.9, name='embers'),
-         S('mote', 'ring', 8, 8, (1.4, 0.5), (0.7, 0.2), (4, 2), 16, (1.0, 0.45, 0.12), 0.35, tier=0, world=True, hot=1.3, name='glows')]
+# (Dec 18, from its frame: the embers read as faint white specks and the glows as soft balls - the embers larger, three times as many and
+# kept orange (less white-hot), the glow balls dropped, a few bigger flecks for depth)
+CLOAK = [S('mote', 'ring', 80, 80, (2.0, 0.7), (0.8, 0.3), (6, 4), 22, (1.0, 0.5, 0.16), 1.0, tier=0, world=True, hot=1.25, name='embers'),
+         S('mote', 'ring', 14, 14, (1.6, 0.5), (1.4, 0.4), (4, 2), 16, (1.0, 0.4, 0.1), 0.9, tier=0, world=True, hot=1.15, name='flecks')]
 
 
 def cloak_systems():
