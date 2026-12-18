@@ -355,6 +355,7 @@ def main_nif(key, out, label='', secs=6.0, size=720, fps=30):
         elif ln.startswith('usemtl '): cur = ln.split(' ', 1)[1].strip(); groups.setdefault(cur, [])
         elif ln.startswith('f '): groups[cur].append([int(q.split('/')[0]) - 1 for q in ln.split()[1:4]])
     groups = {k_: f_ for k_, f_ in groups.items() if not any(w in k_.lower() for w in ('_scb_', 'sheath', 'scabbard'))}   # (drawn, not sheathed)
+    groups = {k_: f_ for k_, f_ in groups.items() if k_.lower().endswith('_d.dds')}   # (the solid model only: its effect shapes are drawn by the overlays)
     V = np.array(Vs, np.float32); N = np.array(Ns, np.float32); T = np.array(Ts, np.float32); T[:, 1] = 1 - T[:, 1]
     # (preview frame: x, up, toward you - the NIF's own x, y, z)
     parts, texs = [], []

@@ -1116,6 +1116,19 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (tools/c/fluid2d.c, tools/blendfx.py) into sheets the particle kits play (bl_fire/bl_smoke/bl_mist); real ice crystals modelled in
   Blender on the Rimewick's heads and Eclipse's frost edge (tools/blendcrystals.py); turntables rendered in Blender's Cycles
   (tools/blendturn.py); the Obsidian vault (tools/vault.py) on his PC at D:\The Curse of Alduin - Vault.
+- **His review of the Blender turntables (Dec 18, ~11:00, his picks):** models "Some need work" - "A lot of the models look unfinished or
+  refined like the side view shows a hard line from the hilt to the blade and the blade needs to come to a sharp edge since it's a blade and
+  the handle should match the blade so it looks like a real usable weapon" - **Every bladed weapon** (tools/outlineweapon.py SOLID/solidify:
+  the blade a ground section to one keen edge, the guard/fittings as thick as the turned grip with real side walls, a short ramp between,
+  the lathe grip's end rings kept off the guard); the hammers (Voice of the Mountain, Keyhammer, Arcane Maul) **Still too thin / flat, Sides
+  smeared, Edges too soft / blobby, Shape doesn't match picture** (true blocks on the picture's outline, walls folded from the picture's
+  own material); the Ward-Shield's Skyrim emblem **Yes, our dragon** (the heart stone's winged dragon in the emblem's glowing gold -
+  tools/shielddragon.py; his picture's emblem kept in build/wardshield/up4_skyrimlogo.png). The simulated fire/smoke/mist **Needs more work**:
+  **Too soft / blurry, Motion looks wrong, Shape looks boxy, Want a different approach** and "The shape of the effect needs to match the
+  model for exterior effects not individual small effects placed on the model" - then **Bring back the shaped ones** (the outside effects he
+  approved Dec 15-16 - the Bane's spirals, the smoke bands up the scythe and greatblade, the edge wisps - textured from Skyrim's own fire,
+  smoke and mist upscaled and sharpened; fine sparks and embers stay particles), motion **Too fast / jittery, Not like real fire, Loops
+  visibly** and "Make the VFX 60fps". Install: **Wait for my notes first**, then **Start the fixes now**.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

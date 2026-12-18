@@ -1083,6 +1083,9 @@ def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag='', extra=
     return fx.L
 
 
+EXT_SLOW = 1.7
+
+
 def ext_textures():
     """our own tiles for the effects round a weapon (procedural - nothing of Skyrim's copied), drawn crisp at full size (Noah, Dec 15,
     20:20: "no blurry effects they need to be clear 4k textures particles and lighting"): every one 1024 across and up to 4096 along,
@@ -1102,6 +1105,28 @@ def ext_textures():
         for o in range(oct_):
             out += a * noise(H, Wd, gy << o, gx << o); tot += a; a *= gain
         return out / tot
+    # (Noah, Dec 18, ~11:30: the outside effects "Too soft / blurry ... Want a different approach" - his pick "Bring back the shaped ones",
+    # textured from Skyrim's own fire, smoke and mist, upscaled and sharpened) each fire, smoke or mist tile keeps its own shape (the tongue,
+    # the strand and its gap - drawn below) as an envelope, and its inside detail is Skyrim's own: fxfirescrolltile02 for fire, cloudtile for
+    # smoke, fxfog01tile for mist and steam - each Real-ESRGAN x4 and sharpened (build/skytex, from his game's archives, never committed)
+    SKYT = {}
+    def skyd(A, src, keep=0.2):
+        if src not in SKYT:
+            f_ = ROOT / 'build' / 'skytex' / f'{src}.png'
+            SKYT[src] = cv2.imread(str(f_), 0).astype(np.float32) / 255.0 if f_.exists() else None
+        T_ = SKYT[src]
+        if T_ is None: return A
+        Hh, Ww = A.shape
+        t_ = cv2.resize(T_, (Ww, int(round(T_.shape[0] * Ww / T_.shape[1]))), interpolation=cv2.INTER_AREA)
+        # (read down the tile with a slow sideways drift, periodic over the whole tile: no seam, and no two repeats alike - no visible loop)
+        th_ = t_.shape[0]; yy_ = np.arange(Hh, dtype=np.float32)
+        off_ = (0.37 * Ww * np.sin(2 * np.pi * yy_ / Hh) + 0.21 * Ww * np.sin(4 * np.pi * yy_ / Hh + 1.3))
+        mx_ = ((np.arange(Ww, dtype=np.float32)[None, :] + off_[:, None]) % Ww).astype(np.float32)
+        my_ = np.repeat((yy_ % th_)[:, None], Ww, 1).astype(np.float32)
+        col_ = cv2.remap(t_, mx_, my_, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        D = np.clip((col_ - 0.08) / 0.62, 0, 1)
+        E = cv2.GaussianBlur(A.astype(np.float32), (0, 0), max(2.0, Ww / 180.0)); E = E / max(1e-3, float(E.max()))
+        return np.clip(E ** 0.85 * (0.1 + 1.25 * D) * (1 - keep) + A * keep, 0, 1)
     H, Wd = 4096, 1024
     y, x = np.mgrid[0:H, 0:Wd].astype(np.float32); u = x / Wd
     # tongues
@@ -1116,6 +1141,7 @@ def ext_textures():
         base_ = 1 - np.clip((v - 0.72) / 0.28, 0, 1); base_ = base_ * base_ * (3 - 2 * base_)
         core = np.clip(1 - d, 0, 1)
         T = np.maximum(T, np.where(v <= 1.0, core ** 0.9 * np.clip(v * 3, 0, 1) * base_ * (0.45 + 0.75 * fil) * (0.7 + 0.3 * core), 0))
+    T = skyd(T, 'fire', 0.15)
     tongues = g.save(np.dstack([np.clip(T, 0, 1) * 255] * 3 + [np.clip(T * 1.5, 0, 1) * 255]), 'ext_tongues.dds', True)
     # wisps
     strands = fbm(H, Wd, 4, 64, 4, 0.5); strands = np.clip((strands - 0.42) * 3.0, 0, 1) ** 1.4
@@ -1126,6 +1152,7 @@ def ext_textures():
         env = np.exp(-(((u - 0.5 + curl) / 0.30) ** 2 + ((v - 0.25) / 0.19) ** 2) * 1.6)
         Wp = np.maximum(Wp, env * (0.25 + 0.95 * strands))
     Wp = np.clip((Wp - 0.06) * 1.35, 0, 1)
+    Wp = skyd(Wp, 'cloud')
     wisps = g.save(np.dstack([np.full((H, Wd), 255.0)] * 3 + [Wp * 255]), 'ext_wisps.dds', True)
     # rings (2048 along: four rings)
     Hr = 2048; yr = np.mgrid[0:Hr, 0:Wd][0].astype(np.float32)
@@ -1180,6 +1207,7 @@ def ext_textures():
     env = np.exp(-((xm / Wm - 0.5 + cw_) / 0.26) ** 2)
     str_ = np.clip((fbm(Hm, Wm, 6, 40, 4, 0.5) - 0.38) * 2.6, 0, 1) ** 1.3
     Sm = np.clip(env * (0.3 + 0.9 * str_) - 0.04, 0, 1)
+    Sm = skyd(Sm, 'cloud')
     smoke = g.save(np.dstack([np.full((Hm, Wm), 255.0)] * 3 + [Sm * 255]), 'ext_smoke.dds', True)
     # smokegap (22:51: "Make the gaps larger between the strains ... move up towards the tip of the blade like the Alduin's bane"): the same
     # smoke, one strand a tile with a long clear gap after it - slid along a band round the blade, each strand travels up it to the point
@@ -1209,7 +1237,11 @@ def ext_textures():
     yg, xg = np.mgrid[0:Hg, 0:Wg].astype(np.float32); vg = yg / Hg; ug = xg / Wg
     gapenv = np.clip(np.sin(np.pi * np.clip((vg - 0.08) / 0.38, 0, 1)), 0, 1) ** 0.8
     wand = (noise(Hg, Wg, 6, 1) - 0.5) * 0.18 + (noise(Hg, Wg, 30, 1) - 0.5) * 0.04
-    def save_g(a, nm): return g.save(np.dstack([np.full((Hg, Wg), 255.0)] * 3 + [np.clip(a, 0, 1) * 255]), nm, True)
+    SKYG = {'ext_steamgap.dds': 'fog', 'ext_mistgap.dds': 'fog', 'ext_soulgap.dds': 'cloud', 'ext_venomgap.dds': 'cloud',
+            'ext_incense.dds': 'cloud', 'ext_windgap.dds': 'fog', 'ext_galegap.dds': 'fog'}
+    def save_g(a, nm):
+        if nm in SKYG: a = skyd(a, SKYG[nm]) * gapenv / max(1e-3, float(gapenv.max()))   # (the strand's gap kept clear)
+        return g.save(np.dstack([np.full((Hg, Wg), 255.0)] * 3 + [np.clip(a, 0, 1) * 255]), nm, True)
     # acid: a running stream of liquid acid - a bright wet core with a glossy edge, beads of it strung along and swelling
     d_ = np.abs(ug - 0.5 - wand)
     stream = np.clip(1 - d_ / 0.2, 0, 1) ** 0.6 * 0.7 + np.exp(-(d_ / 0.03) ** 2) * 0.45
@@ -1489,7 +1521,7 @@ def exterior(key, name, K, kind, colour, gain=1.0, tex=None, speed=1.0, tag='ext
         tex = tex if (tex2 and tex == tex2) else (tex_over or tex)
         if tex_over: palette = palette and tex_over == 'tongues'
         col = col or col_base
-        period = period / speed
+        period = period / speed * EXT_SLOW   # (Dec 18: "Too fast / jittery" - every outside effect flows slower)
         sname = sname.replace(f'{name}_ext', f'{name}_{tag}')
         if kind == 'starorbit': sname = sname.replace('_cast', f'_{tag}')
         elif tag != 'ext' and '_cast' in sname and 'cast' in tag: sname = sname.replace(f'{name}_cast', f'{name}_{tag}')   # (the Carian's stars per tier: _cast_et<n>)
@@ -1884,6 +1916,161 @@ def head3d(key, body, isb, nf, opt):
 
 
 
+# (Noah, Dec 18, from the Blender turntables: "A lot of the models look unfinished or refined like the side view shows a hard line from the
+# hilt to the blade and the blade needs to come to a sharp edge since it's a blade and the handle should match the blade so it looks like a
+# real usable weapon" - his pick "Every bladed weapon"; and the hammers "Still too thin / flat, Sides smeared, Edges too soft / blobby, Shape
+# doesn't match picture") the whole flat body made a solid, not a lens:
+#   the blade (the picture's blade faces) a ground blade - straight bevels from one keen edge up to a ridge or flat, a set share of its width;
+#   the hilt's fittings (guard, ferrule, pommel - everything flat that isn't blade or lathe-turned grip) as thick as the turned grip, with
+#   real side walls and a small chamfer, never a paper-thin disc beside the round handle; the two ramp into each other over a short length
+#   (a ricasso), no hard line between them; a hammer's head a true block (walls as tall as the head is deep, crisp chamfered corners).
+#   The walls take the picture from just inside the outline, folded at their middle - the part's own material at its own scale, never a
+#   smear of its rim pulled long.
+#   mode 'blade': bk = blade half-thickness as a share of the blade's deepest distance in; mode 'block': depth the same for a head block
+SOLID = {k: dict(mode='blade', bk=v) for k, v in {
+    'necroscythe': 0.16, 'bonegreatblade': 0.18, 'bane': 0.18, 'javelin': 0.2, 'pistonlance': 0.3, 'whisperedge': 0.16, 'fallenstar': 0.2,
+    'eclipse': 0.18, 'dragonslayer': 0.2, 'glacier': 0.14, 'sacrifice': 0.18, 'rapier': 0.3, 'mistblade': 0.2, 'windcutter': 0.15,
+    'riverstone': 0.16, 'wyrmtooth': 0.2, 'bonereaper': 0.16, 'nightcaller': 0.15, 'griefblade': 0.15, 'stormblade': 0.16}.items()}
+SOLID['dragonslayer']['fit'] = 0.45   # (a katana's tsuba: a plate, thinner than the grip)
+SOLID['javelin']['cut'] = 26.0; SOLID['fallenstar']['cut'] = 5.0   # (no guard: the spearhead's broad base and the dagger's swelling blade are blade)
+SOLID['pistonlance']['cut'] = 32.5   # (its piston housing a fitting, the spike past it the blade)
+SOLID.update({k: dict(mode='block', depth=v) for k, v in {'arcanemaul': 0.95, 'keyhammer': 0.9, 'fushammer': 0.9}.items()})
+
+
+def solidify(key, body, isb, nf, grip, cfg):
+    import math
+    w = W[key]
+    V, N, UV, F = body['V'].copy(), body['N'].copy(), body['UV'].copy(), np.asarray(body['F'])
+    nv = len(V) // 2
+    assert len(V) == 2 * nv and len(F) == 2 * nf and F[:nf].max() < nv, 'solidify runs on the plain slab only'
+    Ff = F[:nf]; isbf = isb[:nf]
+    P2 = V[:nv, :2]
+    lo = P2.min(0) - 2; hi = P2.max(0) + 2
+    sc = min(32.0, 7000.0 / float((hi - lo).max()))
+    Hh, Ww = int((hi[1] - lo[1]) * sc) + 4, int((hi[0] - lo[0]) * sc) + 4
+    tri = lambda T: [np.round((P2[t] - lo) * sc).astype(np.int32) for t in T]
+    img = np.zeros((Hh, Ww), np.uint8); cv2.fillPoly(img, tri(Ff), 1)
+    img = cv2.morphologyEx(img, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    bim = np.zeros((Hh, Ww), np.uint8)
+    if cfg['mode'] == 'blade':
+        # the blade is what stands beyond the hilt: the picture's blade outline often takes in the guard too, so the guard is found from
+        # the width along the length - above the grip's top, the widest band near it (a guard is wider than the blade past it); a weapon
+        # with no guard (spear, scythe, axe head) keeps only a short socket band. Everything below the grip (the pommel) is a fitting.
+        gtop = float(grip['V'][:, 1].max()) if grip is not None else float(P2[:, 1].min())
+        cut = cfg.get('cut')
+        if cut is None:
+            ys = np.arange(gtop - 1.0, P2[:, 1].max(), 0.5)
+            wid = np.array([np.ptp(P2[(P2[:, 1] >= y) & (P2[:, 1] < y + 0.5), 0]) if ((P2[:, 1] >= y) & (P2[:, 1] < y + 0.5)).sum() > 1 else 0.0 for y in ys])
+            n3 = max(4, int(0.3 * len(ys))); i0 = int(np.argmax(wid[:n3])); wmax = wid[i0]
+            beyond = wid[i0:][wid[i0:] > 0]
+            cut = gtop + 1.5
+            if wmax > 1.4 * np.median(beyond) if len(beyond) else False:
+                after = np.nonzero(wid[i0:] < 0.65 * wmax)[0]
+                if len(after): cut = float(ys[i0 + after[0]]) + 0.25
+        cy_ = P2[Ff].mean(1)[:, 1]
+        bsel = isbf & (cy_ > cut)
+        print(f'{key}: blade from y {cut:.1f} (grip top {gtop:.1f})')
+    else:
+        bsel = isbf
+    if bsel.any(): cv2.fillPoly(bim, tri(Ff[bsel]), 1)
+    dist = cv2.distanceTransform(img, cv2.DIST_L2, 5) / sc
+    s1 = max(1.0, 1.2 * sc)
+    wr = np.clip(cv2.GaussianBlur(bim.astype(np.float32), (0, 0), s1) / np.maximum(cv2.GaussianBlur(img.astype(np.float32), (0, 0), s1), 0.05), 0, 1)
+    wr = wr * wr * (3 - 2 * wr)
+    r_ = max(1, int(1.6 * sc)); dloc = cv2.dilate(dist, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_ + 1, 2 * r_ + 1)))
+    # (the lathe's last rows reached into the guard's own width in the picture: a wide thin disc stood between the grip and the guard -
+    # its end rings held to the grip's own radius just short of them, at both ends where a flat fitting meets it)
+    if grip is not None:
+        Gv = grip['V']; yy_ = np.round(Gv[:, 1], 3); uy = np.unique(yy_)
+        cxr = {y: (Gv[yy_ == y, 0].mean(), np.hypot(Gv[yy_ == y, 0] - Gv[yy_ == y, 0].mean(), Gv[yy_ == y, 2]).max()) for y in uy}
+        def clampend(sel_end, yref):
+            ref = cxr[uy[np.argmin(np.abs(uy - yref))]][1]
+            for y in uy[sel_end(uy)]:
+                c_, r_ = cxr[y]
+                if r_ > 1.1 * ref:
+                    m_ = yy_ == y; f_ = 1.1 * ref / r_
+                    Gv[m_, 0] = c_ + (Gv[m_, 0] - c_) * f_; Gv[m_, 2] *= f_
+        gt_, gb_ = uy.max(), uy.min()
+        clampend(lambda u: u > gt_ - 1.2, gt_ - 1.7)
+        if P2[:, 1].min() < gb_ - 0.5: clampend(lambda u: u < gb_ + 1.2, gb_ + 1.7)
+    # the grip's own radius (a turned ring's |z| has its median at 0.707 of it)
+    if grip is not None: gr = float(np.median(np.abs(grip['V'][:, 2]))) / 0.707
+    else: gr = w['body']
+    Hg = float(np.clip(gr * 0.95, 0.8, 3.2)) * cfg.get('fit', 1.0)
+    Hloc = np.clip(dloc * 1.15, 0.4 * Hg, Hg)
+    hr_f = 0.72 * Hloc; cf = 0.35
+    hf = hr_f + (Hloc - hr_f) * np.clip(dist / cf, 0, 1)
+    dmb = float(dist[bim > 0].max()) if bim.any() else 1.0
+    if cfg['mode'] == 'blade':
+        Hb = cfg['bk'] * dmb; sl = Hb / (0.9 * dmb)
+        hb = np.minimum(dist * sl, Hb)
+        tag = f'blade {2 * Hb:.2f} thick (width {2 * dmb:.1f})'
+    else:
+        Hb = cfg['depth'] * dmb; cb = max(0.12, 0.08 * Hb)
+        # (the spikes and horns off a head stay as thin as they are wide - only the head's own body is the full block)
+        rb_ = max(1, int(0.5 * dmb * sc)); dbig = cv2.dilate(dist * (bim > 0), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rb_ + 1, 2 * rb_ + 1)))
+        Hbl = cv2.GaussianBlur(np.clip(dbig * 2.0, 0.15 * Hb, Hb).astype(np.float32), (0, 0), max(1.0, 0.6 * sc))
+        hr_b = 0.9 * Hbl
+        hb = hr_b + (Hbl - hr_b) * np.clip(dist / cb, 0, 1)
+        tag = f'block {2 * Hb:.2f} deep (head {2 * dmb:.1f})'
+    Hr = (wr * hb + (1 - wr) * hf) * (img > 0)
+    Hs = cv2.GaussianBlur(Hr, (0, 0), 0.6)
+    gy, gx = np.gradient(Hs * 1.0); gx *= sc; gy *= sc   # (slope in units per unit)
+    dgy, dgx = np.gradient(cv2.GaussianBlur(dist, (0, 0), 1.0))
+    q = np.clip(np.round((P2 - lo) * sc).astype(int), 0, [Ww - 1, Hh - 1])
+    hv = Hr[q[:, 1], q[:, 0]]; wv = wr[q[:, 1], q[:, 0]]
+    # (the raised detail kept: skull domes, carvings - what stood above the old body's own plateau)
+    oldZ = np.abs(V[:nv, 2]); base = wv * w['blade'] + (1 - wv) * w['body']
+    extra = 0.8 * np.maximum(0, oldZ - base) * (1 - 0.6 * wv)
+    E = np.sort(np.concatenate([Ff[:, [0, 1]], Ff[:, [1, 2]], Ff[:, [2, 0]]]), 1)
+    ue, cnt = np.unique(E, axis=0, return_counts=True); rimv = np.unique(ue[cnt == 1])
+    extra[rimv] = 0.0
+    hv[rimv] = (wv * (hr_b[q[:, 1], q[:, 0]] if cfg['mode'] == 'block' else 0.0) + (1 - wv) * hr_f[q[:, 1], q[:, 0]])[rimv]
+    hz = hv + extra
+    V[:nv, 2] = hz; V[nv:, 2] = -hz
+    nx = -gx[q[:, 1], q[:, 0]]; ny = -gy[q[:, 1], q[:, 0]]
+    nrm = np.stack([nx, ny, np.ones(nv)], 1); nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
+    N[:nv] = nrm; N[nv:] = nrm * [1, 1, -1]
+    # the walls: along the front face's open rim, from its front vertex to its back one, folded picture
+    A_ = np.c_[P2, np.ones(nv)]; J, *_ = np.linalg.lstsq(A_, UV[:nv], rcond=None)   # (uv from x, y: J[:2] the 2x2)
+    nin = np.stack([dgx[q[:, 1], q[:, 0]], dgy[q[:, 1], q[:, 0]]], 1); nin /= np.linalg.norm(nin, axis=1, keepdims=True) + 1e-9
+    # edges in the front faces' own winding
+    Ed = np.concatenate([Ff[:, [0, 1]], Ff[:, [1, 2]], Ff[:, [2, 0]]])
+    key_ = np.sort(Ed, 1); _, inv, c2 = np.unique(key_, axis=0, return_inverse=True, return_counts=True)
+    redges = Ed[c2[np.asarray(inv).ravel()] == 1]
+    ROWS = (0.0, 0.5, 1.0)
+    newV, newN, newUV, newF, newB = [], [], [], [], []
+    vmap = {}
+    def wvert(a, t):
+        k_ = (a, t)
+        if k_ in vmap: return vmap[k_]
+        h = hv[a]; s = 2 * h * min(t, 1 - t)
+        uv = UV[a] + (J[:2].T @ (nin[a] * s))
+        newV.append([P2[a, 0], P2[a, 1], h * (1 - 2 * t)]); newN.append([-nin[a, 0], -nin[a, 1], 0.0]); newUV.append(uv)
+        vmap[k_] = nv * 2 + len(newV) - 1
+        return vmap[k_]
+    for a, b in redges:
+        if hv[a] < 0.03 and hv[b] < 0.03: continue
+        for t0, t1 in zip(ROWS[:-1], ROWS[1:]):
+            a0, b0, a1, b1 = wvert(a, t0), wvert(b, t0), wvert(a, t1), wvert(b, t1)
+            newF += [[a0, a1, b0], [b0, a1, b1]]
+            newB += [bool(wv[a] > 0.5)] * 2
+    if newF:
+        NV = np.array(newV); NF = np.array(newF)
+        # (wound outward: a wall's normal along its rim's outward direction)
+        Vall = np.vstack([V, NV])
+        e1 = Vall[NF[:, 1]] - Vall[NF[:, 0]]; e2 = Vall[NF[:, 2]] - Vall[NF[:, 0]]; fn = np.cross(e1, e2)
+        on = np.array(newN)[NF[:, 0] - 2 * nv]
+        flip = (fn * on).sum(1) < 0
+        NF[flip] = NF[flip][:, ::-1]
+        V = Vall; N = np.vstack([N, np.array(newN)]); UV = np.vstack([UV, np.array(newUV)])
+        F = np.vstack([F, NF]); isb = np.r_[isb, np.array(newB, bool)]
+    print(f'{key}: solid - {tag}, fittings {2 * Hg:.2f} thick (grip r {gr:.2f}), {len(newF)} wall triangles')
+    body = dict(body); body['V'] = V; body['N'] = N; body['UV'] = UV; body['F'] = F
+    return body, isb, nf
+
+
+
 def gem3d(key, body, isb, nf, opt):
     """(Noah, Dec 15, 20:57: the Wandering Star "doesn't look like the reference models wand shape and star shape"; the Carian Wand "needs
     to look more like the reference in the shape") the head's crystal or star made a real cut gem, not a flat cut-out: its outline from
@@ -2075,7 +2262,8 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     nf = len(body['F']) // 2
     isb = (np.r_[B['wb'], B['wb']][body['F']].mean(1) > 0.5)
     if w.get('gem3d'): body, isb, nf = gem3d(key, body, isb, nf, w['gem3d'])
-    if key in HEAD3D: body, isb, nf = head3d(key, body, isb, nf, HEAD3D[key])
+    if key in SOLID and os.environ.get('COA_NOSOLID') != '1': body, isb, nf = solidify(key, body, isb, nf, B['P'][1] if len(B['P']) > 1 else None, SOLID[key])
+    elif key in HEAD3D: body, isb, nf = head3d(key, body, isb, nf, HEAD3D[key])
     def group(gname, mat, sel):
         Fa = body['F'][sel]
         # (Dec 16: a shape holds 65,535 triangles at most - the Ward-Shield's face ran past it and lost half its lower triangles: in pieces)

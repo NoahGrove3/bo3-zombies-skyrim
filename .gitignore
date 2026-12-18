@@ -22,3 +22,16 @@ assets/fx/Meshes/CurseOfAlduin/classweap/sickle.nif
 # made by tools/pistol.py from build/pistol/up.png and copied to his game by hand
 assets/fx/Meshes/CurseOfAlduin/alchemist/flasklockpistol.nif
 assets/fx/Textures/CurseOfAlduin/alchemist/flasklockpistol*
+# (Dec 18) the outside effects' fire/smoke/mist tiles now carry Skyrim's own effect textures (upscaled from his game's archives -
+# tools/outlineweapon.py ext_textures skyd): built locally and copied to his game, never committed
+assets/fx/Textures/CurseOfAlduin/*/ext_tongues.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_wisps.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_smoke.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_smokegap.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_steamgap.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_mistgap.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_soulgap.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_venomgap.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_incense.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_windgap.dds
+assets/fx/Textures/CurseOfAlduin/*/ext_galegap.dds

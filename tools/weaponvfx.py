@@ -195,15 +195,21 @@ def systems(key, pts):
       mist and smoke: denser, plus a fine-mote layer drifting in them;
       the whole weapon's living particles held to about 900 at once in a fight, so two in hand stay light."""
     out = []
-    looks = list(LOOK[key])
+    # (Noah, Dec 18, ~11:30: "The shape of the effect needs to match the model for exterior effects not individual small effects placed on
+    # the model" - his pick "Bring back the shaped ones") fire, smoke and mist are the model's own shaped outside effects again (the _ext and
+    # tier wraps, textured from Skyrim's own, sharpened); the particles are only the fine sparks, embers, motes and streaks
+    looks = [l for l in LOOK[key] if l['kit'] not in ('flame', 'smoke', 'mist')]
+    fine = []
+    for l in [l for l in LOOK[key] if l['kit'] in ('mist', 'smoke')]:   # (fine motes drifting where the mist or smoke is)
+        if not any(m['kit'] == 'mote' and m['pts'] == l['pts'] for m in looks):
+            fine.append(dict(l, kit='mote', idle=l['idle'] * 1.0, fight=l['fight'] * 1.0, life=(l['life'][0] * 0.9, 0.3), size=(0.2, 0.06),
+                             alpha=0.9, hot=1.5, world=True, name=l['name'] + 'fine'))
+    looks += fine
+    if not looks: return out
     first = next((l for l in looks if l['kit'] == 'mote'), looks[0])
     adds = [] if key == 'rapier' else [dict(first, kit='streak', idle=max(3, first['idle'] * 0.8), fight=max(8, first['fight'] * 1.6), life=(0.5, 0.15),
                  size=(first['size'][0] * 0.55, first['size'][1] * 0.3), speed=(first['speed'][0] * 2.2 + 5, first['speed'][1] * 1.5 + 2),
                  alpha=1.0, hot=first['hot'] + 0.3, world=True, name='streaks')]
-    for l in looks:
-        if l['kit'] in ('mist', 'smoke') and not any(m['kit'] == 'mote' and m['pts'] == l['pts'] for m in looks):
-            adds.append(dict(l, kit='mote', idle=l['idle'] * 1.0, fight=l['fight'] * 1.0, life=(l['life'][0] * 0.9, 0.3), size=(0.2, 0.06),
-                             alpha=0.9, hot=1.5, world=True, name=l['name'] + 'fine'))
     for s in looks + adds:
         P = pts[s['pts']]
         for when, rate in (('i', s['idle']), ('f', s['fight'] - s['idle'])):
@@ -256,10 +262,9 @@ def build(key):
     if not src.exists(): shutil.copy(nif, src)     # (his approved model as it stood before this remake)
     # (Dec 18: the class weapons' tiers "Same as now" - each tier's own inner glow shell (_et<n>0) and the Carian Wand's casting stars kept;
     # only the old outside wraps of a tier (_et<n>1, _et<n>2) give way to the particles)
-    drops = ['Emit_', 'PSYS'] + ([] if key in KEEP_EXT else ['_ext'])
+    # (Dec 18, his pick "Bring back the shaped ones": the shaped outside effects (_ext, the class weapons' tier wraps _et<n>) stay)
+    drops = ['Emit_', 'PSYS']
     drops += [f't{t}_{w}_' for t in range(4) for w in 'if']   # (Dec 18: the Dec 15 systems were named t<n>_<i|f>_<kind> - they had stayed, stacked under the new)
-    if key in ('sickle', 'necroscythe'): drops += ['_et11', '_et12', '_et21', '_et22', '_et31', '_et32']
-    elif key != 'carianwand': drops += ['_et1', '_et2', '_et3']
     job = WORK / f'{key}_drop.job'
     job.write_text(f'base {src}\nout {nif}\n' + ''.join(f'drop {d}\n' for d in drops))
     r = subprocess.run([str(TOOLS / 'fxwrite'), str(job)], capture_output=True, text=True)
