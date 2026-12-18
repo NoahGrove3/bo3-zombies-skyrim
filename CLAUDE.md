@@ -1116,6 +1116,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Palm strikes (tools/touchfx.py, preview tools/touchpreview.py): Flame **Flame jet + embers**, Frost **Rime shards**, Shock
   **Thunderclap** (one bolt from the palm, Gun::LightningArc), Sun **Sunflare rays**, Arcane **Arcane filaments** (blue); the hands
   **Yes, each its own** (<elem>_hand.nif); flown like the Gale's gust (src/SwordSpells.inl SwordPalm). Preview sent; not installed.
+  Egg pieces round 2 (built Dec 17-18, reel sent Dec 18): approved - blackened wood, blade shard, bone pillar, quench stone, chain, spine
+  piece, spirit stone; to fix (notes/eggs_batchB_round1.md) - the brass fitting redone ("textures look stretched ... doesn't look like
+  the reference"), the brazier's legs and its hanging trinkets removed ("they look like they're floating"), the chain stake's chain
+  really wrapped round it (not painted) and its black strip between the faces, the spearhead's black strip, three spell-ring runes not
+  glowing; "the faces ... flush and even with no gap in between them or super blurry textures. It's got to be fitted." The bosses: the
+  Spear's Ghost **Pale spectral + element aura**, the Matriarch **Six brews swirling**, Thorgar **Golden-fire champion**.
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
