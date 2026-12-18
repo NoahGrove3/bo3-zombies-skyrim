@@ -342,10 +342,11 @@ def game():
     for name, _, height, *_ in STONES:
         cap = 4096 if name == 'heartstone' else 2048
         d, n, g = dds(OUT / f'{name}_d.png', f'{name}_d.dds', size=cap), dds(OUT / f'{name}_n.png', f'{name}_n.dds', True, cap), dds(OUT / f'{name}_g.png', f'{name}_g.dds', size=cap)
-        sd, sn = dds(OUT / f'{name}_side_d.png', f'{name}_side_d.dds', size=cap), dds(OUT / f'{name}_side_n.png', f'{name}_side_n.dds', True, cap)
         lines = [f'in {OUT / (name + ".obj")}', f'out {meshdir / (name + ".nif")}', 'scale 1', 'ground 0',
-                 f'mat {name} diffuse={d} normal={n} glow={g} emit=0.16,0.80,0.26 emitmult=1.0 spec=0.25 gloss=28',
-                 f'mat {name}_side diffuse={sd} normal={sn} spec=0.2 gloss=24']
+                 f'mat {name} diffuse={d} normal={n} glow={g} emit=0.16,0.80,0.26 emitmult=1.0 spec=0.25 gloss=28']
+        if name != 'heartstone':   # (the heart stone a closed solid since Dec 17 - heart_solid(): no side wall)
+            sd, sn = dds(OUT / f'{name}_side_d.png', f'{name}_side_d.dds', size=cap), dds(OUT / f'{name}_side_n.png', f'{name}_side_n.dds', True, cap)
+            lines.append(f'mat {name}_side diffuse={sd} normal={sn} spec=0.2 gloss=24')
         jf = work / f'{name}.job'; jf.write_text('\n'.join(lines) + '\n')
         r = subprocess.run([str(TOOLS / 'modelconv'), str(jf)], capture_output=True, text=True)
         print(name, '|', (r.stdout.strip() or r.stderr.strip())[-200:])
@@ -357,7 +358,29 @@ def game():
 if __name__ == '__main__':
     if sys.argv[1:] == ['game']:
         game()
+    elif sys.argv[1:] == ['heart']:
+        heart_solid()
     else:
         only = sys.argv[1:]
         for s in STONES:
             if not only or s[0] in only: build(*s)
+
+
+def heart_solid():
+    """(Dec 17, his game: "the center stone ... in-between the two faces are too thick, and it looks like the textures are smeared a
+    little bit. They need to be 4K") the heart stone as one closed solid the batch-B way (tools/eggrelief.py): its carved face in front,
+    mirrored behind, the two meeting at its outline in a rounded edge - no side wall, no stretched band; its face's carving raised from
+    the picture's depth; the 4K paint and greyscale light of the approved build kept"""
+    import eggrelief as ER, depthmap as D
+    img, m = cutout(REF / 'altar_heartstone.png')
+    ys, xs = np.nonzero(m); pad = 6
+    y0, x0 = max(0, ys.min() - pad), max(0, xs.min() - pad); y1, x1 = min(img.shape[0], ys.max() + 1 + pad), min(img.shape[1], xs.max() + 1 + pad)
+    d = np.asarray(Image.open(OUT / 'heartstone_d.png').convert('RGB'))
+    g = np.asarray(Image.open(OUT / 'heartstone_g.png').convert('L')).astype(np.float32) / 255
+    mm = cv2.resize(m[y0:y1, x0:x1].astype(np.float32), (d.shape[1], d.shape[0]), interpolation=cv2.INTER_LINEAR)
+    mm = (cv2.GaussianBlur(mm, (0, 0), 2) > 0.5).astype(np.uint8)
+    small = cv2.resize(d, (d.shape[1] // 3, d.shape[0] // 3), interpolation=cv2.INTER_AREA)
+    dp = cv2.resize(D.depth(small, tile=644).astype(np.float32), (d.shape[1], d.shape[0]), interpolation=cv2.INTER_CUBIC)
+    ER.OUT = OUT
+    ER.build('heartstone', d, mm, dp, np.dstack([g, g, g]), 150.0, texh=4096, profile='round', kz=0.22, detail=0.025, pad=4)
+    Image.open(OUT / 'heartstone_g.png').convert('L').save(OUT / 'heartstone_g.png')   # (greyscale: the altar picks its colour)

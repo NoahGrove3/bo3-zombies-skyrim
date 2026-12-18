@@ -1378,7 +1378,7 @@ namespace coa
 					// found: it rises
 					SetAltarSeen(t);
 					rt = 0.0f, g_discDone[t] = 0;
-					Audio::AtPoint(gen::Sound::altar_rise, pos, 0.0f, 1.0f);
+					Audio::Mine(gen::Sound::altar_rise, pos, 1.0f);   // (Dec 17, his game: "didn't play its rising animation sound effects" - a sound at a bare point plays to no one: carried on you)
 					if (Settings::ScreenShake()) RE::ShakeCamera(0.3f, pos, AltarSync::kPillarLand[5]);
 					logger::info("shops: the Echo Altar of {} found - it rises", gen::kTowns[t]);
 				}
@@ -1392,7 +1392,7 @@ namespace coa
 					if (once(2 + k, AltarSync::kPillarLand[k] - 0.55f)) AltarFxOff(r.get(), "fx\\altar_pillardust.nif", 3.0f, kCols[k][0], kCols[k][1]);
 					if (once(8 + k, AltarSync::kPillarLand[k])) AltarFxOff(r.get(), "fx\\altar_pillarpuff.nif", 3.0f, kCols[k][0], kCols[k][1]);
 				}
-				if (once(14, AltarSync::kRise)) Audio::AtPoint(gen::Sound::altar_discover, pos, 0.0f, 1.0f);
+				if (once(14, AltarSync::kRise)) Audio::Mine(gen::Sound::altar_discover, pos, 1.0f);
 				for (int q = 0; q < 7; ++q) {
 					const bool heart = q == 6;
 					if (once(15 + q, AltarSync::kLock[q] - AltarSync::kLift + 0.03f) && g_trails.size() < 16) {
@@ -2534,7 +2534,7 @@ namespace coa
 					auto* pl = RE::PlayerCharacter::GetSingleton();
 					if (r && pl && r->Is3DLoaded() && pl->GetPosition().GetDistance(r->GetPosition()) < 2500.0f) {
 						g_pulse->started = true;
-						Forms::PlayAt(gen::Sound::altar_freeing, r.get());   // (Dec 17: its burst lands on the flare)
+						Audio::Mine(gen::Sound::altar_freeing, r->GetPosition(), 1.0f);   // (Dec 17: its burst lands on the flare)
 						AltarFxAt(r.get(), "fx\\altar_wake.nif", 5.0f);   // (the awakening: green embers lifting off the runes)
 						std::string city(gen::kTowns[g_pulse->town]);
 						for (auto& ch : city) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));

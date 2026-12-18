@@ -1071,6 +1071,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **References without effects (Dec 17, 16:51):** "In the future, let's make the reference images not have the visual effects, and I will
   describe the visual effects that I want for the items." Every prompt I write for a model's reference picture asks for the bare object on
   a plain backdrop - no glow, fire, mist, smoke or particles - and he describes the effects in words.
+- **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
+  particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
+  Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all
+  consistent"; every modded model centred over its inventory card; Gale Touch no visual; Arcane Touch's attack red (make it blue); the
+  Rapier: his picks - light attack casts the spell in the other hand, ANY spell, **Both, by spell type** (projectiles fly from the
+  blade, touch and the rest burst on the hit; the blade wears the element), plain steel with **No effect at all** when the hand is
+  empty, heavy **Elemental wave** (a sweeping slash throwing a wave of the held element in a line ahead), its blade effect from hilt to
+  tip with no hard cut, the inventory showing the tier you have, the model from **a new picture** (my prompt, bare); the Sickle's
+  inventory model (no effects, inspect moving it not turning, scale, centring) and its "undefined" description.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

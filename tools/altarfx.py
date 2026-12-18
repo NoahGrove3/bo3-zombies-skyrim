@@ -59,7 +59,13 @@ def col(c, k=1.0, add=0.0):
     return [min(1.0, x * k + add) for x in c]
 
 
+SIZEK = 3.5
+
+
 def sys(name, mode, rate, life, size, speed, grav, c0, cpk, alpha, fade=(0.12, 0.6), scale=(1.0, 0.5), axis=None, decl=None, once=None, radial=False, world=False):
+    # (Dec 17, his game: "I also don't see the particles" - a radius of 1 unit is a centimetre or two, a pixel from a few metres
+    #  off; the preview drew every mote at least a few pixels wide) radii 3.5x in the game, still fine motes, readable from the path
+    size = (size[0] * SIZEK, size[1] * SIZEK)
     L = [f'sys {name} {DONOR} 2 {mode}', f'set rate {rate}', f'set life {life[0]} {life[1]}', f'set size {size[0]} {size[1]}',
          f'set speed {speed[0]} {speed[1]}', f'set grav {grav}', f'set scale {scale[0]} {scale[1]}',
          'set c1 {:.3f} {:.3f} {:.3f} 0'.format(*c0), 'set c2 {:.3f} {:.3f} {:.3f} {:.3f}'.format(*cpk, alpha),
@@ -95,11 +101,11 @@ def main():
     ring = [(math.cos(a) * r, math.sin(a) * r, rng.uniform(44, 60)) for a, r in zip(rng.uniform(0, 2 * math.pi, 80), rng.uniform(160, 370, 80))]
     # the cursed idle (the "edge" points: low round the platform; "hot": on its runes)
     write('shrine/cursemotes.nif', {'edge': ring, 'hot': runes[:200]}, [
-        sys('curse_motes', 'edge', 6, (3.5, 1.0), (0.9, 0.3), (6, 3), 1.5, GREEN, col(GREEN, 0.9), 0.55, scale=(1.0, 0.6)),
-        sys('curse_embers', 'hot', 3, (1.6, 0.5), (0.6, 0.2), (14, 6), 6, GREEN, col(GREEN, 1.3), 0.8, axis=(0, 0, 1), decl=(0.3, 0.3))])
+        sys('curse_motes', 'edge', 22, (3.5, 1.0), (0.9, 0.3), (6, 3), 1.5, GREEN, col(GREEN, 0.9), 0.55, scale=(1.0, 0.6)),
+        sys('curse_embers', 'hot', 12, (1.6, 0.5), (0.6, 0.2), (14, 6), 6, GREEN, col(GREEN, 1.3), 0.8, axis=(0, 0, 1), decl=(0.3, 0.3))])
     # the freed idle
     write('shrine/freemotes.nif', {'hot': runes[200:400] + heart_points(60)}, [
-        sys('free_motes', 'hot', 4, (3.5, 0.8), (0.6, 0.2), (15, 6), 2, BLUE, col(BLUE, 1.2, 0.1), 0.75, axis=(0, 0, 1), decl=(0.25, 0.25))])
+        sys('free_motes', 'hot', 14, (3.5, 0.8), (0.6, 0.2), (15, 6), 2, BLUE, col(BLUE, 1.2, 0.1), 0.75, axis=(0, 0, 1), decl=(0.25, 0.25))])
     # the awakening: green embers off the runes and the heart, fine blue sparks among them (3 s)
     write('fx/altar_wake.nif', {'hot': runes + heart_points(150)}, [
         sys('wake_embers', 'hot', 60, (1.4, 0.4), (0.7, 0.2), (30, 15), 12, GREEN, col(GREEN, 1.6), 0.9, axis=(0, 0, 1), decl=(0.45, 0.3), once=3.0),

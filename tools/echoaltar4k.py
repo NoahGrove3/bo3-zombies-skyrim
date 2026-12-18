@@ -108,8 +108,10 @@ def sheet(base, nrm, rough, emis, name, seed, glow_name=None):
     spec = spec * np.clip(1 + 0.25 * fbm((N, N), 1.2, 200, seed + 9), 0.5, 1.5)
     save(pack_normal(n, spec), f'{name}_n.dds', alpha=True)
     if emis:
-        g = load(emis, 2048) * np.array([0.75, 1.0, 1.15], np.float32)
-        save(g, glow_name or f'{name}_g.dds')
+        # (Dec 17, his game: the runes read teal while cursed - a coloured glow map tints the altar's own colour) grey: the light
+        # takes exactly the colour src/Shops.cpp AltarLook sets (dark green cursed, deep blue freed)
+        g = load(emis, 2048).max(-1, keepdims=True) * np.ones(3, np.float32)
+        save(np.clip(g * 1.15, 0, 1), glow_name or f'{name}_g.dds')
 
 
 def altar_sheets():
