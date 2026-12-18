@@ -665,12 +665,12 @@ def _hand_spell(pre, key, label, text, cast, cost, hand_fid, mdob_key, school=No
         sub('SPIT', bytes(sp)), sub('EFID', struct.pack('<I', fid('MGEF', pre + key))), sub('EFIT', struct.pack('<fII', 0.0, 0, 0))]))
 for key, label, text, cast, cost, elem, hand, stream, at in SWORD_SPELLS:
     arto('sword_' + key, hand, 0)
-    _hand_spell('sword_', key, label, text, cast, cost, fid('ARTO', 'sword_' + key), f'sm_spellsword_{key}_1')
+    _hand_spell('sword_', key, label, text, cast, cost, fid('ARTO', 'sword_' + key), f'sm_spellsword_touch_{key}_1')   # (the sheet's ladder names: spellsword_touch_<key>)
 # (Noah, Dec 15: the Necromancer's six undead, tools/esp_ids.py NECRO_SUMMONS) each a tap cast (the throw, its hand in Skyrim's dark
 # paralysis art); what it calls up and for how long is ours (src/NecroSummons.inl) - each tier's creature our own record on Skyrim's own
 arto('necro_hand', 'magic\\reanimatehandfx01.nif', 0)   # (Dec 16, his pick: dark violet for all six - Skyrim's reanimate hand)
 for key, label, text, cost, tiers, at in NECRO_SUMMONS:
-    _hand_spell('necro_', key, label, text, 1, cost, fid('ARTO', 'necro_hand'), f'sm_summoner_{key}_1', school=19)   # Conjuration
+    _hand_spell('necro_', key, label, text, 1, cost, fid('ARTO', 'necro_hand'), f'sm_summoner_undead_{key}_1', school=19)   # Conjuration
     if not tiers[0]: continue
     for t, tmpl in enumerate(tiers):
         acbs = bytearray(tsub('npc_draugr', 'ACBS'))

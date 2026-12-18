@@ -31,12 +31,21 @@ MOTION = {
     'destruction_arcanemissiles': 'swirl', 'destruction_sunbeam': 'shimmer', 'destruction_voidrift': 'swirl',
     'alchemist_nightshade': 'swirl', 'alchemist_firesalts': 'shimmer', 'alchemist_frostsalts': 'glint',
     'alchemist_voidsalts': 'flicker', 'alchemist_deathbell': 'swirl', 'alchemist_vampiredust': 'swirl',
+    # (Dec 16, his pick: the Spellsword's six touches and the Necromancer's six summons "built like tools/spellrefmodels.py", from his
+    # pictures references/eleven2/spellsword_<key>.png and necro_<key>.png)
+    'spellsword_touch_flame': 'shimmer', 'spellsword_touch_frost': 'glint', 'spellsword_touch_shock': 'flicker',
+    'spellsword_touch_sun': 'shimmer', 'spellsword_touch_arcane': 'swirl', 'spellsword_touch_gale': 'swirl',
+    'summoner_undead_wolves': 'swirl', 'summoner_undead_draugr': 'swirl', 'summoner_undead_ghost': 'swirl',
+    'summoner_undead_wrathman': 'shimmer', 'summoner_undead_bonelord': 'swirl', 'summoner_undead_dragonpriest': 'swirl',
 }
+PICS = {f'spellsword_touch_{k}': ROOT / 'references/eleven2' / f'spellsword_{k}.png' for k in ('flame', 'frost', 'shock', 'sun', 'arcane', 'gale')}
+PICS.update({f'summoner_undead_{k}': ROOT / 'references/eleven2' / f'necro_{p}.png' for k, p in
+             (('wolves', 'wolf'), ('draugr', 'draugr'), ('ghost', 'ghost'), ('wrathman', 'wrathman'), ('bonelord', 'bonelord'), ('dragonpriest', 'priest'))})
 
 
 def cut(name):
     """the object out of its picture: the bounding box of everything lit, squared and padded, at 1024"""
-    im = np.asarray(Image.open(REFS / f'{name}.png').convert('RGB'), np.float32) / 255
+    im = np.asarray(Image.open(PICS.get(name, REFS / f'{name}.png')).convert('RGB'), np.float32) / 255
     lum = im.max(-1)
     ys, xs = np.where(gaussian_filter(lum, 2) > 0.035)
     cy, cx = (ys.min() + ys.max()) / 2, (xs.min() + xs.max()) / 2
