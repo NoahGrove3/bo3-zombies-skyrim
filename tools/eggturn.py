@@ -215,6 +215,7 @@ def build_brassfitting(R=12.0):
     mo = (cv2.GaussianBlur(org.max(-1).astype(np.float32), (0, 0), 1.5) > 12).astype(np.uint8)
     g_ = org.astype(np.float32); green = (g_[..., 1] - np.maximum(g_[..., 0], g_[..., 2])) > 18
     img = lab_match(img, org, m, mo & ~green)
+    img = cv2.inpaint(img, (1 - cv2.erode(m, np.ones((5, 5), np.uint8))).astype(np.uint8), 7, cv2.INPAINT_TELEA)   # (no backdrop at its edges)
     outer = (632.0, 262.0, 492.0, 218.0)
     inner = (632.0, 226.0, 330.0, 104.0)
     rho_i = 0.68

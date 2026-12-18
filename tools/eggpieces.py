@@ -242,11 +242,11 @@ def egg_systems(name):
     lo, hi = bounds(name, g); size = float(max(hi - lo))
     if name == 'blackwood':      # (green smoke curling up off its glowing cracks)
         lit = TP.glow_points(name, g, 120, 0.25)
-        return [sysdef('bw_wisp', lit, 40, (2.6, 0.6), (3.0, 0.9), (4, 2), 8, GREEN, 0.16, fade=(0.2, 0.7), scale=(0.5, 2.4), axis=(0, 0, 1), decl=(0.25, 0.2), hot=1.0),
+        return [sysdef('bw_wisp', lit, 30, (2.6, 0.6), (3.4, 0.8), (4, 2), 8, GREEN, 0.035, fade=(0.2, 0.7), scale=(0.5, 2.4), axis=(0, 0, 1), decl=(0.25, 0.2), hot=1.0),
                 sysdef('bw_mote', lit, 10, (1.6, 0.5), (0.18, 0.06), (3, 2), 3, GREEN, 0.9, fade=(0.1, 0.5), hot=1.5)]
     if name == 'bladeshard':     # (gold flame licking along its back edge, embers lifting off it)
         top = TP.edge_points(name, g, 160, zmin=lo[2] + (hi[2] - lo[2]) * 0.35)
-        return [sysdef('bs_flame', top, 220, (0.7, 0.25), (3.8, 1.0), (10, 4), 16, FIRE, 0.45, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(0, 0, 1), decl=(0.15, 0.1), hot=1.6),
+        return [sysdef('bs_flame', top, 200, (0.6, 0.2), (3.2, 0.6), (10, 4), 16, FIRE, 0.10, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(0, 0, 1), decl=(0.15, 0.1), hot=1.6),
                 sysdef('bs_ember', top, 12, (1.4, 0.5), (0.14, 0.05), (10, 5), 6, GOLD, 1.0, fade=(0.05, 0.5), hot=1.8)]
     if name == 'bonepillar':     # (violet mist rolling round its foot and up its bones; motes off the runes)
         foot = [(math.cos(a) * r, math.sin(a) * r * 0.8, rng.uniform(0, 30)) for a, r in zip(rng.uniform(0, 2 * math.pi, 140), rng.uniform(30, 95, 140))]
@@ -261,7 +261,7 @@ def egg_systems(name):
                 sysdef('si_glint', lit + rim[:40], 16, (0.7, 0.3), (0.22, 0.07), (2, 1), 0, FROST, 1.0, fade=(0.1, 0.5), hot=2.0)]
     if name == 'spineshard':     # (his picture: blue flame trailing off it, frost glints in it)
         rim = TP.edge_points(name, g, 200)
-        return [sysdef('ss_flame', rim, 300, (0.75, 0.25), (3.2, 0.9), (10, 4), 14, BLUE, 0.45, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(-0.6, 0, 0.8), decl=(0.25, 0.15), hot=1.6),
+        return [sysdef('ss_flame', rim, 260, (0.6, 0.2), (3.2, 0.6), (10, 4), 14, BLUE, 0.12, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(-0.6, 0, 0.8), decl=(0.25, 0.15), hot=1.6),
                 sysdef('ss_mote', rim, 14, (1.4, 0.5), (0.16, 0.05), (6, 3), 2, FROST, 1.0, fade=(0.1, 0.5), hot=1.8)]
     if name == 'spiritstone':    # (fire off the swirl's top arm, frost glints on its left, violet sparks on its right, blue mist at its foot)
         V0, _, _, _ = TP.model_frame(name, g); hw = float(V0[:, 0].max()); hd = float(V0[:, 1].max())
@@ -269,7 +269,7 @@ def egg_systems(name):
         zc = lo[2] + (hi[2] - lo[2]) * 0.6
         fire = [p for p in lit if p[2] > zc + 12][:80]; frost = [p for p in lit if p[2] <= zc + 12 and p[0] < 0][:80]; shock = [p for p in lit if p[2] <= zc + 12 and p[0] >= 0][:80]
         base = [(math.cos(a) * hw * rng.uniform(0.9, 1.15), math.sin(a) * hd * rng.uniform(0.9, 1.4), rng.uniform(0, 8)) for a in rng.uniform(0, 2 * math.pi, 140)]
-        return [sysdef('sp_fire', fire, 140, (0.8, 0.25), (4.5, 1.2), (14, 5), 18, FIRE, 0.42, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(0, -0.3, 1), decl=(0.15, 0.1), hot=1.6),
+        return [sysdef('sp_fire', fire, 120, (0.7, 0.25), (3.6, 0.8), (14, 5), 18, FIRE, 0.14, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(0, -0.3, 1), decl=(0.15, 0.1), hot=1.6),
                 sysdef('sp_frost', frost, 16, (1.2, 0.4), (0.25, 0.08), (3, 2), -2, FROST, 1.0, fade=(0.1, 0.5), hot=1.9),
                 sysdef('sp_spark', shock, 40, (0.25, 0.1), (0.2, 0.06), (30, 12), 0, VIOLET, 1.0, fade=(0.02, 0.3), hot=2.2),
                 sysdef('sp_mist', base, 80, (2.8, 0.7), (14, 4), (8, 4), 6, BLUE, 0.10, fade=(0.2, 0.7), scale=(0.7, 2.2), hot=1.0)]
