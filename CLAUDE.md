@@ -1080,6 +1080,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   empty, heavy **Elemental wave** (a sweeping slash throwing a wave of the held element in a line ahead), its blade effect from hilt to
   tip with no hard cut, the inventory showing the tier you have, the model from **a new picture** (my prompt, bare); the Sickle's
   inventory model (no effects, inspect moving it not turning, scale, centring) and its "undefined" description.
+- **Every weapon's effects remade in the altar's particle style (Dec 18, 00:23):** "we should remake the weapon visual effects for all
+  of the weapons in my mod with your new skill making those 4k very high quality particle effects with the motion visuals also update the
+  Dragonborn cloak with the updated VFX. The goal here and what I've been trying to do for the past month is give my mod extremely high
+  quality and satisfying visuals with well structured gameplay. This has potential to be a big hit on nexus I'm shooting for 1mil+
+  downloads". His picks: the ideas **Mix** (he marks which keep their approved idea, rebuilt in the new quality, and which get new ideas),
+  **All at once**, review **One big reel**, the Dragonborn Cloak **Keep its idea, new quality** (its fire-embers drifting up round you).
+  The Rare Tablet weapons stay plain (his Dec 16 pick). The Rapier's new picture prompt (Dec 18): "a simple but cool design with a blade
+  thick enough to give it cracks and cool visual effects inside the model as well as around the outside of the blade". ElevenLabs makes
+  images, video and sound - no 3D models (checked Dec 18).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
