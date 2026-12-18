@@ -1051,6 +1051,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   altar heart stone's own dragon carved there instead). Review: **One reel, all 11**.
   Clean pictures (18:40, his pick): **Yes, all 11** - ElevenLabs edits of each egg picture with its effects removed (flow "Egg pieces
   without effects"; he picks each file from D:\un_tmp\egg_refs in the upload widget), the models built from those.
+- **Batch B, round 1 (Dec 17, 19:40-21:37):** built from the clean pictures (tools/eggpieces.py flat pieces with their original's light,
+  tools/eggturn.py the round ones, tools/eggpreview.py the reel). His notes, item by item, in notes/eggs_batchB_round1.md: "All of these
+  models need to look amazing from every single angle" - the slab sides between the faces (too thick, a black or blank band) and detail
+  "just drawn on" fail everywhere; only the blade shard is close ("Other than that, that looks perfect"). His picks for round 2: **Real
+  geometry + depth** (the real shapes modelled - brass teeth and clamps, chain links, basin, ring, the ice block with the spear inside it -
+  and the rest raised from a depth map of his picture; thin edges, no slab sides); the bosses Spear's Ghost, the Matriarch and Thorgar
+  **Skyrim creature + effects** (each a fitting Skyrim enemy recoloured with our particles - which creature asked first); also a
+  **Bone-ground marker** (scattered bones and violet mist by the altar, the Ossuary) and the **Brew-wrapped look** (each of the six dead
+  wrapped in its brew's fine particles).
 - **The seal floats; pieces on walkways; sounds tracked (Dec 17, 18:22-18:23):** "make the seal bob up and down slowly while it's
   floating" (40 units up, 10 up and down over ~5 s); "the placement for them in the game should be along, like in the middle of walkways or
   paths, so it doesn't phase in anything and that there's space" (Curse.cpp ClearSpot: nothing within 2.5-3.5 m at knee and head height,
