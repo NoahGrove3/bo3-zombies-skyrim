@@ -184,6 +184,104 @@ def dds(src, name, alpha=False, size=2048):
     return GT + name
 
 
+# (round 2, Dec 17, his pick "Real geometry + depth") each flat piece one closed solid - front and back meeting at the outline, no side
+# wall - its shape across from what it is (round: wood, bone, stone; plate: the blade), the picture's own depth raised in the mesh
+RELIEF = {
+    'blackwood':  dict(profile='round', kz=0.42, detail=0.05),
+    'bladeshard': dict(profile='plate', thick=0.55, edge=34.0, detail=0.008),
+    'bonepillar': dict(profile='round', kz=0.5, detail=0.07, groove=3.0),
+    'spineshard': dict(profile='round', kz=0.55, detail=0.06),
+    'spiritstone': dict(profile='round', kz=0.38, detail=0.035, groove=2.5),
+    'chainstake': dict(profile='round', kz=0.8, detail=0.05),
+}
+
+
+def depth_of(name, img):
+    import depthmap as D
+    p = OUT / f'depth_{name}.npy'
+    if p.exists():
+        d = np.load(p)
+        if d.shape == img.shape[:2]: return d
+    d = D.depth(img, tile=644); np.save(p, d)
+    return d
+
+
+def build_relief(name):
+    import eggrelief as ER
+    c = FLAT[name]; r = RELIEF[name]
+    img, m = mask_for(name, c)
+    gl = light_of(c, img, m) if c['glow'] else np.zeros(img.shape, np.float32)
+    if c.get('selflit'): gl = np.maximum(gl, img.astype(np.float32) / 255 * c['selflit'] * m[..., None])
+    if c.get('carve'):
+        img, dm = carve_dragon(img, c['carve']['quad'], c['carve'].get('depth', 0.6))
+        if c['carve']['col'] is not None: gl = np.maximum(gl, dragon_light(dm)[..., None] * np.array(c['carve']['col'], np.float32) * 0.9)
+    dp = depth_of(c['pic'].replace('egg_', ''), np.asarray(Image.open(REF / f"{c['pic']}_clean.png").convert('RGB')))
+    return ER.build(name, img, m, dp, gl, c['height'], texh=c['texh'] if c['texh'] >= 2048 else 2048, **r)
+
+
+def build_spearice():
+    """(round 2: "the spear looks painted on the surface of the ice. It needs to look like it's inside of the ice") two solids: the
+    spearhead itself (cut out of his clean picture - GrabCut on its outline, build/eggpieces/spear_mask.npy) and round it the block of
+    clear ice, see-through where it is clear and solid white where it is frosted, the spear painted out of it"""
+    import eggrelief as ER, eggturn as T
+    c = FLAT['spearice']
+    img, m = mask_for('spearice', c)
+    sm = np.load(OUT / 'spear_mask.npy').astype(np.uint8) & m
+    dp = depth_of('spearhead_ice', img)
+    gl = light_of(c, img, m)
+    imgc, dm = carve_dragon(img, c['carve']['quad'], c['carve'].get('depth', 0.6))
+    ys, xs = np.nonzero(m); upp = c['height'] / (ys.max() - ys.min() + 1)          # (units per picture pixel)
+    sy, sx = np.nonzero(sm)
+    # the spear: its own solid, a little slimmer than round
+    ER.build('spearice_spear', imgc, sm, dp, gl * sm[..., None], (sy.max() - sy.min() + 1 + 24) * upp, texh=2048, profile='round', kz=0.55, detail=0.03, pad=12)
+    # the ice: the spear painted out (the ice it sits in carried across), its clearness as alpha
+    ice = cv2.inpaint(img, cv2.dilate(sm, np.ones((9, 9), np.uint8)), 11, cv2.INPAINT_TELEA)
+    info = ER.build('spearice', ice, m, dp, gl * (1 - cv2.dilate(sm, np.ones((9, 9), np.uint8)))[..., None] * 0.6 + ice.astype(np.float32) / 255 * 0.10 * m[..., None],
+                    c['height'], texh=2048, profile='round', kz=0.5, detail=0.04, pad=12)
+    d = np.asarray(Image.open(OUT / 'spearice_d.png').convert('RGB')).astype(np.float32) / 255
+    lum = d @ np.array([0.3, 0.59, 0.11], np.float32)
+    a = np.clip(0.12 + (lum - 0.40) / 0.40 * 0.70, 0.10, 0.85)   # (clear ice see-through, frost and rime solid white)
+    Image.fromarray(np.dstack([(d * 255).astype(np.uint8), (a * 255).astype(np.uint8)]), 'RGBA').save(OUT / 'spearice_d.png')
+    # both in one model: the spear placed where his picture has it inside the ice
+    V1, T1, F1 = TP.read_obj(OUT / 'spearice.obj'); V2, T2, F2 = TP.read_obj(OUT / 'spearice_spear.obj')
+    pad = 12
+    cx_ice = (xs.min() - pad + xs.max() + pad + 1) / 2; cx_sp = (sx.min() - pad + sx.max() + pad + 1) / 2
+    z_ice0 = ys.max() + pad + 1; z_sp0 = sy.max() + pad + 1
+    V2 = V2.copy(); V2[:, 0] += (cx_sp - cx_ice) * upp; V2[:, 2] += (z_ice0 - z_sp0) * upp
+    M = T.Mesh()
+    M.add('spearice_spear', V2, T2, [(a_[0], b_[0], c_[0]) for _, a_, b_, c_ in F2])
+    M.add('spearice', V1, T1, [(a_[0], b_[0], c_[0]) for _, a_, b_, c_ in F1])
+    M.write(OUT / 'spearice.obj', 'spearice')
+    lines = [f'in {OUT / "spearice.obj"}', f'out {MESHD / "egg" / "spearice.nif"}', 'scale 1', 'ground 0']
+    for mt, alpha in (('spearice_spear', None), ('spearice', 'blend')):
+        dd = dds(OUT / f'{mt}_d.png', f'{mt}_d.dds', alpha is not None)
+        nn, gg = dds(OUT / f'{mt}_n.png', f'{mt}_n.dds', True), dds(OUT / f'{mt}_g.png', f'{mt}_g.dds')
+        lines.append(f'mat {mt} diffuse={dd} normal={nn} glow={gg} emit=1,1,1 emitmult=1.2 spec={0.45 if alpha else 0.35} gloss=60' + (f' alpha={alpha}' if alpha else ''))
+    jf = OUT / 'spearice.job'; jf.write_text('\n'.join(lines) + '\n')
+    r = subprocess.run([str(TP.TOOLS / 'modelconv'), str(jf)], capture_output=True, text=True)
+    print('spearice |', (r.stdout.strip() or r.stderr.strip())[-160:])
+    if r.returncode: raise SystemExit('modelconv failed: spearice')
+    nif = MESHD / 'egg' / 'spearice.nif'
+    subprocess.run([str(TP.TOOLS / 'fxbreathe'), str(nif), '4'], capture_output=True)
+    return nif
+
+
+def write_nif1(name, ground, emit, spec=0.25, gloss=28, alpha=None):
+    """one closed solid, one material"""
+    d = dds(OUT / f'{name}_d.png', f'{name}_d.dds', alpha is not None)
+    n, g = dds(OUT / f'{name}_n.png', f'{name}_n.dds', True), dds(OUT / f'{name}_g.png', f'{name}_g.dds')
+    nif = MESHD / 'egg' / f'{name}.nif'
+    am = f' alpha={alpha}' if alpha else ''
+    lines = [f'in {OUT / (name + ".obj")}', f'out {nif}', 'scale 1', f'ground {1 if ground else 0}',
+             f'mat {name} diffuse={d} normal={n} glow={g} emit=1,1,1 emitmult={emit} spec={spec} gloss={gloss}{am}']
+    jf = OUT / f'{name}.job'; jf.write_text('\n'.join(lines) + '\n')
+    r = subprocess.run([str(TP.TOOLS / 'modelconv'), str(jf)], capture_output=True, text=True)
+    print(name, '|', (r.stdout.strip() or r.stderr.strip())[-160:])
+    if r.returncode: raise SystemExit('modelconv failed: ' + name)
+    subprocess.run([str(TP.TOOLS / 'fxbreathe'), str(nif), '4'], capture_output=True)
+    return nif
+
+
 def build_flat(name):
     c = FLAT[name]
     img, m = mask_for(name, c)
@@ -231,6 +329,18 @@ def pts_where(name, ground, n, test):
     return out
 
 
+def edge_pts(name, ground, n, zmax=None, zmin=None):
+    """points round the piece's outline - its side wall, or (a closed solid) where its front and back meet"""
+    V, T, F, _ = TP.model_frame(name, ground)
+    if any(m.endswith('_side') for m, *_ in F): return TP.edge_points(name, ground, n, zmax=zmax, zmin=zmin)
+    ay = np.abs(V[:, 1]); cand = V[ay <= max(ay.max() * 0.08, 0.05)]
+    if zmax is not None: cand = cand[cand[:, 2] <= zmax]
+    if zmin is not None: cand = cand[cand[:, 2] >= zmin]
+    if not len(cand): return []
+    pick = cand[rng.integers(len(cand), size=n)]
+    return [tuple(float(x) for x in p) for p in pick]
+
+
 def bounds(name, ground):
     V, _, _, _ = TP.model_frame(name, ground)
     return V.min(0), V.max(0)
@@ -245,22 +355,22 @@ def egg_systems(name):
         return [sysdef('bw_wisp', lit, 30, (2.6, 0.6), (3.4, 0.8), (4, 2), 8, GREEN, 0.035, fade=(0.2, 0.7), scale=(0.5, 2.4), axis=(0, 0, 1), decl=(0.25, 0.2), hot=1.0),
                 sysdef('bw_mote', lit, 10, (1.6, 0.5), (0.18, 0.06), (3, 2), 3, GREEN, 0.9, fade=(0.1, 0.5), hot=1.5)]
     if name == 'bladeshard':     # (gold flame licking along its back edge, embers lifting off it)
-        top = TP.edge_points(name, g, 160, zmin=lo[2] + (hi[2] - lo[2]) * 0.35)
+        top = edge_pts(name, g, 160, zmin=lo[2] + (hi[2] - lo[2]) * 0.35)
         return [sysdef('bs_flame', top, 200, (0.6, 0.2), (3.2, 0.6), (10, 4), 16, FIRE, 0.10, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(0, 0, 1), decl=(0.15, 0.1), hot=1.6),
                 sysdef('bs_ember', top, 12, (1.4, 0.5), (0.14, 0.05), (10, 5), 6, GOLD, 1.0, fade=(0.05, 0.5), hot=1.8)]
     if name == 'bonepillar':     # (violet mist rolling round its foot and up its bones; motes off the runes)
         foot = [(math.cos(a) * r, math.sin(a) * r * 0.8, rng.uniform(0, 30)) for a, r in zip(rng.uniform(0, 2 * math.pi, 140), rng.uniform(30, 95, 140))]
-        body = TP.edge_points(name, g, 80, zmax=lo[2] + (hi[2] - lo[2]) * 0.75)
+        body = edge_pts(name, g, 80, zmax=lo[2] + (hi[2] - lo[2]) * 0.75)
         runes = TP.glow_points(name, g, 60, 0.25)
         return [sysdef('bp_mist', foot + body, 90, (3.4, 0.9), (20, 6), (8, 5), 4, VIOLET, 0.09, fade=(0.25, 0.7), scale=(0.7, 2.2), hot=0.9),
                 sysdef('bp_mote', runes + body, 10, (2.0, 0.6), (0.4, 0.12), (6, 3), 4, VIOLET, 0.9, fade=(0.1, 0.5), hot=1.5)]
     if name == 'spearice':       # (cold breath sinking off the ice, frost glints)
-        rim = TP.edge_points(name, g, 140)
+        rim = edge_pts(name, g, 140)
         lit = TP.glow_points(name, g, 60, 0.12) or rim
         return [sysdef('si_cold', rim, 40, (2.8, 0.7), (8, 2), (3, 2), -4, FROST, 0.07, fade=(0.2, 0.7), scale=(0.6, 2.0), hot=0.8),
                 sysdef('si_glint', lit + rim[:40], 16, (0.7, 0.3), (0.22, 0.07), (2, 1), 0, FROST, 1.0, fade=(0.1, 0.5), hot=2.0)]
     if name == 'spineshard':     # (his picture: blue flame trailing off it, frost glints in it)
-        rim = TP.edge_points(name, g, 200)
+        rim = edge_pts(name, g, 200)
         return [sysdef('ss_flame', rim, 260, (0.6, 0.2), (3.2, 0.6), (10, 4), 14, BLUE, 0.12, fade=(0.08, 0.6), scale=(1.3, 0.3), axis=(-0.6, 0, 0.8), decl=(0.25, 0.15), hot=1.6),
                 sysdef('ss_mote', rim, 14, (1.4, 0.5), (0.16, 0.05), (6, 3), 2, FROST, 1.0, fade=(0.1, 0.5), hot=1.8)]
     if name == 'spiritstone':    # (fire off the swirl's top arm, frost glints on its left, violet sparks on its right, blue mist at its foot)
@@ -316,9 +426,15 @@ def build(only=None):
         TP.graft(nif, egg_systems(name), f'egg_{name}')
     for name in FLAT:
         if only and name not in only: continue
-        build_flat(name)
         c = FLAT[name]
-        nif = write_nif(name, (1.0, 1.0, 1.0), c['ground'], EMIT[name])
+        if name == 'spearice':
+            nif = build_spearice()
+        elif name in RELIEF:
+            build_relief(name)
+            nif = write_nif1(name, c['ground'], EMIT[name])
+        else:
+            build_flat(name)
+            nif = write_nif(name, (1.0, 1.0, 1.0), c['ground'], EMIT[name])
         sy = egg_systems(name)
         if sy: TP.graft(nif, sy, f'egg_{name}')
 

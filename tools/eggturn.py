@@ -94,6 +94,50 @@ def maps(name, rgb, glow=None, strength=1.0, spec=0.25):
     Image.fromarray((np.clip(g, 0, 1) * 255).astype(np.uint8)).save(OUT / f'{name}_g.png')
 
 
+def relief_field(name, img, m=None, sig=9.0, lum_mix=0.35):
+    """the picture's carving as a height field (-1..1): Depth Anything's depth and the picture's own light, each high-passed"""
+    d = np.load(OUT / f'depth_{name}.npy').astype(np.float32)
+    d = cv2.resize(d, (img.shape[1], img.shape[0]))
+    hd = d - cv2.GaussianBlur(d, (0, 0), sig)
+    lum = img.astype(np.float32) @ np.array([0.3, 0.59, 0.11], np.float32) / 255
+    hl = cv2.GaussianBlur(lum, (0, 0), 1.2) - cv2.GaussianBlur(lum, (0, 0), sig)
+    sel = m > 0 if m is not None else np.ones(d.shape, bool)
+    hd /= hd[sel].std() + 1e-6; hl /= hl[sel].std() + 1e-6
+    h = (1 - lum_mix) * hd + lum_mix * hl
+    return np.clip(h / 2.2, -1, 1).astype(np.float32)
+
+
+def hat(H, u, v):
+    """the height field (in a texture's own uv, v up) at u, v"""
+    h, w = H.shape
+    x = min(max(u * (w - 1), 0), w - 1); y = min(max((1 - v) * (h - 1), 0), h - 1)
+    x0, y0 = int(x), int(y); x1, y1 = min(x0 + 1, w - 1), min(y0 + 1, h - 1); fx, fy = x - x0, y - y0
+    return float(H[y0, x0] * (1 - fx) * (1 - fy) + H[y0, x1] * fx * (1 - fy) + H[y1, x0] * (1 - fx) * fy + H[y1, x1] * fx * fy)
+
+
+def wall_relief(nu, nv, R, z0, z1, H, amp, inside=False, edge=0.06):
+    """a turned wall of radius R from z0 (top, v=1) to z1 (bottom), pushed out (in, inside) by amp x the height field; its top and bottom
+    rows held to R so it meets the faces above and below"""
+    def pos(i, j):
+        u, v = i / nu, 1 - j / nv
+        k = min(1.0, min(v, 1 - v) / edge)
+        r = R + (-amp if inside else amp) * hat(H, u % 1.0, v) * k
+        ph = u * 2 * math.pi
+        return (r * math.sin(ph), -r * math.cos(ph), z0 + (z1 - z0) * j / nv)
+    return ring_surface(nu, nv, pos, lambda i, j: (i / nu, 1 - j / nv))
+
+
+def annulus_relief(nu, nr, r0, r1, z, H, amp, edge=0.12):
+    """a flat ring raised by amp x the height field read in the disc texture's frame, held flat at both rims"""
+    V, UV, F = annulus(nu, nr, r0, r1, z, lambda x, y: (0.5 + x / (2 * r1), 0.5 + y / (2 * r1)))
+    out = []
+    for (x, y, zz), (u, v) in zip(V, UV):
+        r = math.hypot(x, y); t = (r - r0) / max(r1 - r0, 1e-6)
+        k = min(1.0, min(t, 1 - t) / edge) if r0 > 0 else min(1.0, (1 - t) / edge)
+        out.append((x, y, zz + amp * hat(H, u, v) * k))
+    return out, UV, F
+
+
 class Mesh:
     def __init__(self): self.V, self.UV, self.G = [], [], {}
     def add(self, mat, V, UV, F):
@@ -152,24 +196,74 @@ def nif(name, mats, ground=True, emit=1.4, spec=0.25, gloss=28):
 
 # ------------------------------------------------------------------------------------------------ the pieces
 # (each picture's top ellipse measured on it: cx, top of the back rim, bottom of the front rim, half-width; the wall's picture rows)
+def persp_disc(img, e1, e2, n=2048):
+    """a round top unstretched with the view's perspective: two of its circles seen as ellipses e = (rho, cx, cy, a, b) - the nearer
+    side of a bigger circle sits lower in the picture - every circle between and beyond read on the ellipse their trend gives"""
+    t = (np.arange(n) + 0.5) / n * 2 - 1
+    U, V = np.meshgrid(t, t)
+    rho = np.sqrt(U * U + V * V) + 1e-6
+    k = (rho - e1[0]) / (e2[0] - e1[0])
+    cx = e1[1] + (e2[1] - e1[1]) * k; cy = e1[2] + (e2[2] - e1[2]) * k
+    ka = e1[3] / e1[0] + (e2[3] / e2[0] - e1[3] / e1[0]) * k; kb = e1[4] / e1[0] + (e2[4] / e2[0] - e1[4] / e1[0]) * k
+    return sample(img, cx + ka * U, cy + kb * V)
+
+
+def fill_out(img, m):
+    """every pixel outside the piece given the nearest texel of the piece (a stretched read past its edge samples stone, never black)"""
+    from scipy import ndimage as nd
+    idx = nd.distance_transform_edt(m == 0, return_distances=False, return_indices=True)
+    return img[idx[0], idx[1]]
+
+
 def build_spellring(R=200.0):
-    """the spell ring: a low round platform, its top the picture's carved rings and runes, its wall the picture's rock edge"""
+    """the spell ring: a low round platform. (round 2: "the drawing is at an angle, and all of the runes and the dragon symbol are not
+    centered with the stone") its top is unstretched about the carving's own centre - the four pointed marks of the inner ring at
+    (640,153) (400,280) (887,280) (640,453) give its centre and its foreshortening - so the rings come out round and in the middle of
+    the stone; past the picture's stone edge the nearest stone is carried out"""
     import eggpieces as E
     img, m = load('egg_spellring_clean')
-    cx, a, ytop, yfront, wall = 632.0, 554.0, 57.0, 640.0, 66.0
-    cy, b = (ytop + yfront) / 2, (yfront - ytop) / 2
-    cos_el = math.sqrt(1 - (b / a) ** 2)
+    cx, cy = 642.0, 294.0
+    ratio = 150.0 / 243.0                             # (the carving's own height / width: the view's foreshortening)
+    a = 554.0; b = a * ratio
+    cos_el = math.sqrt(1 - ratio ** 2)
+    wall = 66.0
     Hw = wall / cos_el / a * R
-    # the light: his original's runes and rings (its own blue), aligned; the old emblem's light left out - our dragon carved and lit there
-    o = E.align(np.asarray(Image.open(REF / 'egg_spellring.png').convert('RGB')), img)
-    gl = E.light_of(dict(pic='egg_spellring', glow='sat', carve=dict(quad=[(540, 225), (725, 225), (725, 395), (540, 395)])), img, m)
-    dq = [(478, 200), (788, 200), (788, 420), (478, 420)]    # (our dragon on the centre disc, flattened as the picture sees it)
+    gl = E.light_of(dict(pic='egg_spellring', glow='sat', carve=dict(quad=[(500, 200), (785, 200), (785, 390), (500, 390)])), img, m)
+    dq = [(496, 204), (788, 204), (788, 384), (496, 384)]    # (our dragon on the centre disc, flattened as the picture sees it)
     imgc, dm = E.carve_dragon(img, dq, 0.7)
     gl = np.maximum(gl, E.dragon_light(dm)[..., None] * np.array([0.35, 0.70, 1.0], np.float32) * 0.9)
-    top = disc_tex(imgc, cx, cy, a, b, 2048)
-    topg = disc_tex((gl * 255).astype(np.uint8), cx, cy, a, b, 2048).astype(np.float32) / 255
+    imgf = fill_out(imgc, m)
+    # (the carving's two rings measured on the picture - the inner one through its four pointed marks, the outer one of the runes:
+    #  the bigger ring's middle sits lower, the picture's perspective)
+    e1 = (243.0 / 554.0, 642.0, 303.0, 243.0, 150.0)
+    e2 = (480.0 / 554.0, 640.0, 340.0, 480.0, 260.0)
+    top = persp_disc(imgf, e1, e2, 2048)
+    topg = persp_disc((gl * 255).astype(np.uint8), e1, e2, 2048).astype(np.float32) / 255
+    # (the stone's own rim, past the outer runes: the picture shows it whole only at the left and right sides - at the back it is cut
+    #  off and at the front it is the wall - so the rim all round is read from the sides, swung round in mirrored lengths)
+    n = 2048; t = (np.arange(n) + 0.5) / n * 2 - 1; U, Vv = np.meshgrid(t, t)
+    rho = np.sqrt(U * U + Vv * Vv); phi = np.arctan2(U, -Vv)
+    # (a patch of the plain stone between the inner circle and the middle ring, tiled mirrored round the rim in its own polar frame)
+    P = 70
+    gm = cv2.GaussianBlur(np.abs(cv2.Laplacian(cv2.cvtColor(top, cv2.COLOR_RGB2GRAY).astype(np.float32), cv2.CV_32F, ksize=5)), (0, 0), 6)
+    best = None
+    for rr in np.linspace(0.47, 0.53, 4):
+        for pa in np.linspace(0, 2 * math.pi, 48, endpoint=False):
+            px, py = int((1 + rr * math.sin(pa)) / 2 * n), int((1 - rr * math.cos(pa)) / 2 * n)
+            e = float(gm[py - P:py + P, px - P:px + P].mean())
+            if best is None or e < best[0]: best = (e, px, py)
+    _, px, py = best
+    patch = top[py - P:py + P, px - P:px + P]
+    tile = np.concatenate([np.concatenate([patch, patch[:, ::-1]], 1), np.concatenate([patch[::-1], patch[::-1, ::-1]], 1)], 0)
+    th = tile.shape[0]
+    arc = (phi + math.pi) * rho * n / 2                                   # (texels along the rim)
+    rad = (1 - rho) * n / 2                                               # (texels in from the edge)
+    rimtex = tile[(rad.astype(int) % th), (arc.astype(int) % th)]
+    w = np.clip((rho - 0.92) / 0.04, 0, 1)[..., None]
+    top = (top * (1 - w) + rimtex * w).astype(np.uint8)
+    topg = topg * (1 - w)
     maps('spellring', top, topg, 1.0)
-    side = wall_tex(img, cx, cy, a, b, a, wall, 2048, 128)
+    side = wall_tex(imgf, 632.0, 348.0, 554.0, 291.0, 554.0, wall, 2048, 128)
     maps('spellring_side', side, None, 1.4)
     M = Mesh()
     V, UV, F = annulus(96, 12, 0.0, R, Hw, lambda x, y: (0.5 + x / (2 * R), 0.5 + y / (2 * R)))
@@ -234,15 +328,32 @@ def build_brassfitting(R=12.0):
     maps('brassfitting_in', inw, glow_in, 1.6, 0.45)
     Hw = wall_px / cos_el / outer[2] * R
     Ri = R * rho_i
+    # (the teeth, clamps, key pattern and gears raised as real shape, from the picture's depth)
+    Hf = cv2.GaussianBlur(relief_field('brassfitting', img, m, 8.0, 0.15), (0, 0), 1.2)
+    Htop = lerp_disc(Hf, outer, inner, rho_i, 1024)
+    Hside = wall_tex(Hf, outer[0], outer[1], outer[2], outer[3], outer[2], wall_px, 1024, 256)
+    Hin = wall_tex(Hf, inner[0], inner[1], inner[2], inner[3], inner[2], 140.0, 1024, 192, inner=True)
     M = Mesh()
-    V, UV, F = annulus(128, 6, Ri, R, Hw, lambda x, y: (0.5 + x / (2 * R), 0.5 + y / (2 * R)))
+    V, UV, F = annulus_relief(256, 16, Ri, R, Hw, cv2.GaussianBlur(Htop, (0, 0), 6), R * 0.012, 0.1)
     M.add('brassfitting', V, UV, F)
-    nu = 128
-    V, UV, F = ring_surface(nu, 4, lambda i, j: (R * math.sin(i / nu * 2 * math.pi), -R * math.cos(i / nu * 2 * math.pi), Hw * (1 - j / 4)),
-                            lambda i, j: (i / nu, 1 - j / 4))
+    # (the toothed rims as real teeth: an outer row and an inner row of small brass blocks, and four clamps over the edge)
+    def patch(UV_, u0, v0, sz=0.035):
+        return [(u0 + uu * sz, v0 + vv * sz) for uu, vv in UV_]
+    for rr, cnt, tw, td, th in [(R * 0.93, 72, R * 0.042, R * 0.09, R * 0.075), (Ri * 1.06, 52, R * 0.04, R * 0.08, R * 0.065)]:
+        for k in range(cnt):
+            ph = (k + 0.5) / cnt * 2 * math.pi
+            V, UV, F = box(rr * math.sin(ph), -rr * math.cos(ph), Hw - 0.05, tw, td, th, ph)
+            M.add('brassfitting', V, patch(UV, 0.64, 0.065), F)
+    for k in range(4):
+        ph = math.pi / 4 + k * math.pi / 2
+        rc = (R + Ri) / 2
+        V, UV, F = box(rc * math.sin(ph), -rc * math.cos(ph), Hw - 0.05, R * 0.2, (R - Ri) * 1.12, R * 0.11, ph)
+        M.add('brassfitting', V, patch(UV, 0.64, 0.065, 0.035), F)
+        V, UV, F = box(R * 1.02 * math.sin(ph), -R * 1.02 * math.cos(ph), Hw * 0.1, R * 0.2, R * 0.07, Hw * 0.98, ph)
+        M.add('brassfitting', V, patch(UV, 0.64, 0.065, 0.035), F)
+    V, UV, F = wall_relief(512, 96, R, Hw, 0.0, Hside, R * 0.05, False, 0.06)
     M.add('brassfitting_side', V, UV, F)
-    V, UV, F = ring_surface(nu, 4, lambda i, j: (Ri * math.sin(i / nu * 2 * math.pi), -Ri * math.cos(i / nu * 2 * math.pi), Hw * (1 - j / 4)),
-                            lambda i, j: (i / nu, 1 - j / 4))
+    V, UV, F = wall_relief(384, 64, Ri, Hw, 0.0, Hin, R * 0.03, True, 0.08)
     M.add('brassfitting_in', V, UV, [(a_, c_, b_) for a_, b_, c_ in F])
     V, UV, F = annulus(128, 2, Ri, R, 0.0, lambda x, y: (0.5 + x / (2 * R), 0.5 + y / (2 * R)))
     M.add('brassfitting', V, UV, [(a_, c_, b_) for a_, b_, c_ in F])
@@ -297,16 +408,21 @@ def build_quenchstone(R=80.0):
     inw = wall_tex(img, inner[0], inner[1], inner[2], inner[3], inner[2], 120.0, 2048, 256, inner=True)
     maps('quenchstone_in', inw, None, 1.2)
     maps('quenchstone_water', water_tex(), None, 0.3, 0.55)
-    foot = img[555:662, 268:432]
-    maps('quenchstone_foot', cv2.resize(foot, (512, 336), interpolation=cv2.INTER_CUBIC), None, 1.4)
     Ri = R * rho_i
+    Hf = relief_field('quenchstone', imgc, m, 10.0)
+    Htop = lerp_disc(Hf, outer, inner, rho_i, 1024)
+    Hside = wall_tex(Hf, outer[0], outer[1], outer[2], outer[3], outer[2], wall_px, 1024, 384)
+    # (the feet the rim's own mossy stone, tiled at its true size - not a stretched crop)
+    pt = top[96:224, 960:1088]
+    pt = np.concatenate([np.concatenate([pt, pt[:, ::-1]], 1), np.concatenate([pt[::-1], pt[::-1, ::-1]], 1)], 0)
+    pt = np.clip(pt.astype(np.float32) * (side.reshape(-1, 3).mean(0) / (pt.reshape(-1, 3).mean(0) + 1)), 0, 255).astype(np.uint8)
+    maps('quenchstone_foot', pt, None, 1.4)
     M = Mesh()
-    V, UV, F = annulus(128, 4, Ri, R, Hw, lambda x, y: (0.5 + x / (2 * R), 0.5 + y / (2 * R)))
+    V, UV, F = annulus_relief(384, 24, Ri, R, Hw, Htop, R * 0.025, 0.1)
     M.add('quenchstone', V, UV, F)
-    nu = 128
-    V, UV, F = ring_surface(nu, 6, lambda i, j: (R * math.sin(i / nu * 2 * math.pi), -R * math.cos(i / nu * 2 * math.pi), Hw * (1 - j / 6)),
-                            lambda i, j: (i / nu, 1 - j / 6))
+    V, UV, F = wall_relief(440, 128, R, Hw, 0.0, Hside, R * 0.035, False, 0.03)
     M.add('quenchstone_side', V, UV, F)
+    nu = 128
     dep = Hw * 0.75
     V, UV, F = ring_surface(nu, 3, lambda i, j: (Ri * math.sin(i / nu * 2 * math.pi), -Ri * math.cos(i / nu * 2 * math.pi), Hw - dep * j / 3),
                             lambda i, j: (i / nu, 1 - j / 3))
@@ -315,9 +431,13 @@ def build_quenchstone(R=80.0):
     M.add('quenchstone_water', V, UV, F)
     V, UV, F = annulus(96, 2, 0.0, R, 0.0, lambda x, y: (0.5 + x / (2 * R), 0.5 + y / (2 * R)))
     M.add('quenchstone_in', V, UV, [(a_, c_, b_) for a_, b_, c_ in F])
+    S = 22.0                                                   # (world units one tile of the foot stone covers)
     for k in range(4):
         ang = math.pi / 4 + k * math.pi / 2
-        V, UV, F = box(R * 0.97 * math.sin(ang), -R * 0.97 * math.cos(ang), -Hw * 0.06, R * 0.32, R * 0.22, Hw * 0.28, ang)
+        w_, d_, h_ = R * 0.34, R * 0.30, Hw * 0.36
+        V, UV, F = box(R * 1.0 * math.sin(ang), -R * 1.0 * math.cos(ang), -Hw * 0.12, w_, d_, h_, ang)
+        dims = [(w_, h_), (d_, h_), (w_, h_), (d_, h_), (w_, d_)]
+        UV = [(uu * dims[q // 4][0] / S + 0.13 * k, vv * dims[q // 4][1] / S + 0.21 * k) for q, (uu, vv) in enumerate(UV)]
         M.add('quenchstone_foot', V, UV, F)
     M.write(OUT / 'quenchstone.obj', 'quenchstone')
     return nif('quenchstone', ['quenchstone', 'quenchstone_side', 'quenchstone_in', 'quenchstone_water', 'quenchstone_foot'], True, 1.6)

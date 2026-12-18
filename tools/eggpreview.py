@@ -52,7 +52,11 @@ def frames(name, secs, out, fixa=None):
     g = ground_of(name)
     V, T, F, _ = TP.model_frame(name, g)
     texs = {m: TV.load_tex(m) for m in mats_of(name)}
-    meshes = [(V, T, F, 0)]
+    # (see-through materials - the ice: drawn after the solid ones, blended by their own alpha)
+    clear = {m for m, t in texs.items() if t[0].shape[-1] == 4 and t[0][..., 3].min() < 250}
+    meshes = [(V, T, [f for f in F if f[0] not in clear], 0)]
+    cmesh = [(V, T, [f for f in F if f[0] in clear], 0)] if clear else None
+    atex = {m: (np.repeat(t[0][..., 3:4], 3, -1), t[1], None) for m, t in texs.items() if m in clear}
     lo, hi = V.min(0), V.max(0)
     size = float(max(hi - lo)); mid = (lo + hi) / 2
     sim = TV.Sim(E.egg_systems(name))
@@ -79,6 +83,15 @@ def frames(name, secs, out, fixa=None):
         em = glow * emit * 0.85 * breathe
         img = img + em + cv2.GaussianBlur(em, (0, 0), 5) * 0.3 + cv2.GaussianBlur(em, (0, 0), 16) * 0.12
         img = np.where(np.isinf(Z)[..., None], bg, img)
+        if cmesh:
+            Zc, albc, nrmc, specc, glowc, _ = AP.gbuffer(cam, cmesh, texs)
+            _, al, _, _, _, _ = AP.gbuffer(cam, cmesh, atex)
+            ndc = np.abs((nrmc * L).sum(-1))[..., None]
+            ic = albc * (np.array([0.78, 0.80, 0.90], np.float32) * ndc * 1.15 + 0.30) + glowc * emit * 0.85 * breathe
+            ic = ic + np.clip((nrmc * L).sum(-1), 0, 1)[..., None] ** 24 * 0.5        # (a glint off the ice)
+            a = np.where((Zc < Z)[..., None], al[..., :1], 0)
+            img = img * (1 - a) + ic * a
+            Z = np.minimum(Z, Zc)
         img = img + TV.splat(cam, Z, sim.frame())
         out(TV.tone(img), t)
 
@@ -105,9 +118,9 @@ def main(sel):
     if os.environ.get('STILL'):
         for name in sel:
             d = OUT / 'still'; d.mkdir(exist_ok=True)
-            for a in (-35, 35):
+            for a in [float(x) for x in os.environ.get('STILLA', '-35,35').split(',')]:
                 frames(name, 1, writer(name, d), fixa=a)
-                os.replace(d / '00000.jpg', OUT / f'still_{name}_{a}.jpg')
+                os.replace(d / '00000.jpg', OUT / f'still_{name}_{int(a)}.jpg')
         return
     jobs = int(os.environ.get('JOBS', '2')); pids = []
     for w in range(jobs):
