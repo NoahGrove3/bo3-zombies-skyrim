@@ -46,19 +46,21 @@ PRIEST_FIRST = {}   # (a first-person model of its own)
 # (Noah, Dec 9, 23:16-23:47: the Alchemist's flasks replaced by six ingredient hand spells - his picks) key, name, card, cast (1 a tap,
 # 2 held), magicka (a tap's, or a second's held), element (tools/classpool.py), the casting hand's art (Skyrim's own), the stream a
 # held one pours (Skyrim's own spray, flown as Flames' is), cities freed to unlock (-1 the start)
+# (Noah, Dec 18, 18:20-18:50: the Alchemist "a melee support class ... like a rogue" - the six spells' places, slot for slot (keys, form ids,
+# the saves' places and the cities that open them kept), are now six blade poisons cast onto the sickle; src/AlchSpells.inl CoatSickle)
 ALCH_SPELLS = [
-    ('nightshade', 'Nightshade Spray', 'Hold to pour a stream of nightshade poison. Poisoned: damage over time for 4 s. Legendary: the poison jumps to those nearby when one dies.', 2, 14, 'poison',
-     'magic\\absorbgreenhandfx01.nif', 'magic\\poisonsprayprojectile01.nif', -1),
-    ('firesalts', 'Fire Salts', 'Throw a handful of fire salts that bursts into a burning splash. Burning: fire damage for 4 s. Legendary: the splash leaves a burning patch.', 1, 28, 'fire',
-     'magic\\fireball01handeffects.nif', '', 2),
-    ('frostsalts', 'Frost Salts', 'Hold to breathe a freezing mist of frost salts. Slowed: the dead move slower for 10 s. Legendary: the slowed freeze solid.', 2, 12, 'frost',
-     'magic\\frosthandfx01.nif', 'magic\\icesprayprojectile01.nif', 4),
-    ('voidsalts', 'Void Salts', 'A bolt of void salts that arcs on to 2-3 of the dead nearby. Shocked for 1.5 s. Legendary: the arcs reach twice as far.', 1, 32, 'shock',
-     'magic\\lightningstormhandeffects.nif', '', 6),
-    ('deathbell', 'Deathbell Cloud', 'Lob a cloud of deathbell spores that lingers 4 s. Weakened: the dead take 35% more damage for 5 s. Legendary: the weakened burst into spores when they die.', 1, 36, 'corrosion',
-     '', '', 8),   # (Dec 11, his pick "Our own spore puff": no hand art - src/AlchSpells.inl puffs spores at the hand)
-    ('vampiredust', 'Vampire Dust', 'Hold to drain the life of the dead into your own. Drained while the stream holds. Legendary: healing past full becomes a short ward.', 2, 14, 'blood',
-     'magic\\absorbredhandfx01.nif', 'dlc01\\magic\\dlc1vampiredrainspray01.nif', 9),
+    ('nightshade', 'Bleed', 'Coat your sickle in a bleeding poison for 60 s (replaces its acid). Each blow bleeds them: 7% of one of the dead a second for 5 s. Legendary: a bleeding one that dies sprays blood that bleeds those near.', 1, 30, 'blood',
+     'magic\\illusionmassredhandeffects.nif', '', -1),
+    ('firesalts', 'Weakness', 'Coat your sickle in a weakening poison for 60 s (replaces its acid). Weakened: they take 35% more damage for 5 s. Legendary: blows on the weakened land as crits (half again as hard).', 1, 30, 'poison',
+     'magic\\absorbgreenhandfx01.nif', '', 2),
+    ('frostsalts', 'Fire Oil', 'Coat your sickle in fire oil for 60 s (replaces its acid). Each blow sets them alight: burning for 4 s. Legendary: a blow leaves a burning patch at their feet for 3 s.', 1, 30, 'fire',
+     'magic\\fireball01handeffects.nif', '', 4),
+    ('voidsalts', 'Drain', 'Coat your sickle in a draining poison for 60 s (replaces its acid). Each blow drains them and heals you 2% of your health. Legendary: healing past full becomes a ward for 5 s.', 1, 30, 'blood',
+     'magic\\absorbredhandfx01.nif', '', 6),
+    ('deathbell', 'Paralysis', 'Coat your sickle in a paralysing poison for 60 s (replaces its acid). A blow paralyses them for 1.5 s (once every 6 s each). Legendary: those near the struck are paralysed too.', 1, 30, 'frost',
+     'magic\\paralyzefxhand01.nif', '', 8),
+    ('vampiredust', 'Frenzy', 'Coat your sickle in a frenzy poison for 60 s (replaces its acid). A blow sends them into a frenzy for 6 s, attacking their own (once every 6 s each). Legendary: the frenzied explode when killed.', 1, 30, 'corrosion',
+     'magic\\illusionnegfxhand01.nif', '', 9),
 ]
 
 # (Noah, Dec 11, 00:19-00:40: the Battle-mage's six - his picks "Fire Frost Shock Arcane Sun Void", "Mixed, each its own", "Set A",

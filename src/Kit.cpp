@@ -33,8 +33,8 @@ namespace coa::Kit
 		// opening with the cities freed, and the Drifter's outfit
 		// (Noah, Dec 9, 23:16: "the sickle as the class weapon that can be upgraded and 6 new alchemist style hand spells" - the flasks
 		// removed) the six spells in the flasks' places (a save's owned bits by place), each one spell on its own level, Base to Legendary
-		constexpr Def kAlchemist[] = { { Kind::Blade, "knife", -1 }, { Kind::Ladder, "Nightshade Spray", -1 }, { Kind::Ladder, "Fire Salts", 2 }, { Kind::Ladder, "Frost Salts", 4 },
-			{ Kind::Ladder, "Void Salts", 6 }, { Kind::Ladder, "Deathbell Cloud", 8 }, { Kind::Ladder, "Vampire Dust", 9 }, { Kind::Armour, "armour", -1 } };  // (Noah: "replace the crossbows with ... throwing daggers") (last: the saves' order)
+		constexpr Def kAlchemist[] = { { Kind::Blade, "knife", -1 }, { Kind::Ladder, "Bleed", -1 }, { Kind::Ladder, "Weakness", 2 }, { Kind::Ladder, "Fire Oil", 4 },
+			{ Kind::Ladder, "Drain", 6 }, { Kind::Ladder, "Paralysis", 8 }, { Kind::Ladder, "Frenzy", 9 },   // (Dec 18: the six blade poisons in the spells' places) { Kind::Armour, "armour", -1 } };  // (Noah: "replace the crossbows with ... throwing daggers") (last: the saves' order)
 		// (Noah, Dec 15: "add the 6 new spell sword touch spells") the six touches in the old ladders' places (a save's owned bits by place)
 		constexpr Def kSpellsword[] = { { Kind::Blade, "sword", -1 }, { Kind::Ladder, "Flame Touch", -1 }, { Kind::Ladder, "Frost Touch", 2 }, { Kind::Ladder, "Flame Breath", kGone },
 			{ Kind::Ladder, "Shock Touch", 4 }, { Kind::Ladder, "Frost Breath", kGone }, { Kind::Ladder, "Sun Touch", 6 }, { Kind::Ladder, "Storm Breath", kGone },

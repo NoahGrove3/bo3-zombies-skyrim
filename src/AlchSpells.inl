@@ -11,8 +11,13 @@
 
 enum AlchKind : int { kNightshade, kFireSalts, kFrostSalts, kVoidSalts, kDeathbell, kVampireDust, kAlchKinds };
 constexpr const char* kAlchKey[kAlchKinds] = { "nightshade", "firesalts", "frostsalts", "voidsalts", "deathbell", "vampiredust" };
-constexpr const char* kAlchName[kAlchKinds] = { "Nightshade Spray", "Fire Salts", "Frost Salts", "Void Salts", "Deathbell Cloud", "Vampire Dust" };
-constexpr bool kAlchHeld[kAlchKinds] = { true, false, true, false, false, true };
+// (Noah, Dec 18, 18:20-18:40: "I need Alchemist to be more like of a melee support class. It's like a rogue." - the six spells removed
+// from the Alchemist; in their places, slot for slot (the saves' places and the cities that open them kept), six blade poisons cast onto
+// the sickle: Bleed, Weakness, Fire oil, Drain, Paralysis, Frenzy. The old spells' code below stays unreached.)
+enum PoisonKind : int { kBleed = kNightshade, kWeakness = kFireSalts, kFireOil = kFrostSalts, kDrain = kVoidSalts, kParalysis = kDeathbell, kFrenzy = kVampireDust };
+constexpr const char* kAlchName[kAlchKinds] = { "Bleed", "Weakness", "Fire Oil", "Drain", "Paralysis", "Frenzy" };
+constexpr const char* kPoisonKey[kAlchKinds] = { "bleed", "weakness", "fireoil", "drain", "paralysis", "frenzy" };
+constexpr bool kAlchHeld[kAlchKinds] = { false, false, false, false, false, false };
 
 float g_alchClock = 0;
 // which of the six a spell is (-1: none of them)
@@ -70,8 +75,7 @@ void AcidCatalyst(RE::Actor* a_f)
 }
 void AlchHurt(RE::Actor* a_f, float a_share)
 {
-	if (!a_f || a_f->IsDead()) return;
-	AcidCatalyst(a_f);
+	if (!a_f || a_f->IsDead()) return;   // (Dec 18: Acid Catalyst replaced by the +10 s signature)
 	if (g_flaskMark.size() > 400) g_flaskMark.clear();
 	g_flaskMark[a_f->GetFormID()] = std::chrono::steady_clock::now();
 	Perks::Catalyze(a_f);
@@ -147,14 +151,14 @@ void Poison(RE::Actor* a_f, int a_t, float a_mult = 1.0f)
 	auto& m = g_poisoned[a_f->GetFormID()];
 	// the poison: 6% of one of the dead a second for 4 s, renewed by the stream, never stacked
 	if (m.until < g_alchClock + 0.5f) Gun::Burn(a_f, WholeHealth() * 0.06f * AlchPow(a_t) * a_mult, kPoisonSecs, 3);
-	m.until = g_alchClock + kPoisonSecs, m.tier = std::max(m.tier, a_t);
+	m.until = g_alchClock + kPoisonSecs + Gun::DebuffExtra(Gun::kDebuffPoison), m.tier = std::max(m.tier, a_t);
 	Gun::MarkDebuff(a_f, Gun::kDebuffPoison, kPoisonSecs);
 }
 void Weaken(RE::Actor* a_f, int a_t)
 {
 	if (!a_f || a_f->IsDead()) return;
 	auto& m = g_weakened[a_f->GetFormID()];
-	m.until = g_alchClock + kWeakSecs, m.tier = std::max(m.tier, a_t);
+	m.until = g_alchClock + kWeakSecs + Gun::DebuffExtra(Gun::kDebuffWeak), m.tier = std::max(m.tier, a_t);
 	Gun::MarkDebuff(a_f, Gun::kDebuffWeak, kWeakSecs);
 }
 void Slow(RE::Actor* a_f, float a_secs)
@@ -164,7 +168,7 @@ void Slow(RE::Actor* a_f, float a_secs)
 	Gun::MarkDebuff(a_f, Gun::kDebuffFrost, a_secs);
 	if (until <= g_alchClock) {   // (half their speed while the mist is on them, given back a moment after)
 		a_f->AsActorValueOwner()->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, RE::ActorValue::kSpeedMult, -50.0f);
-		const float back = a_secs;
+		const float back = a_secs + Gun::DebuffExtra(Gun::kDebuffFrost);   // (Dec 18: the Alchemist's +10 s)
 		Tasks::Later(back, [h = a_f->GetHandle()]() { if (auto a = h.get()) a->AsActorValueOwner()->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kTemporary, RE::ActorValue::kSpeedMult, 50.0f); });
 		until = g_alchClock + back;
 	}
@@ -302,11 +306,14 @@ void AlchLoose(int a_k, bool a_dual)
 	default: break;
 	}
 }
+void CoatSickle(int a_k);   // (below: the blade poisons)
 bool AlchCast(RE::FormID a_spell)
 {
 	const int k = AlchKindOf(a_spell);
 	if (k < 0) return false;
 	AlchHandFor(a_spell);
+	CoatSickle(k);   // (Dec 18: the six are blade poisons now)
+	return true;
 	if (kAlchHeld[k]) return true;   // (the streams: TickAlchSpells, while they're held)
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	auto* sp = AlchSpell(k);
@@ -482,10 +489,12 @@ void CarrierSweep(float a_delta)
 	if (n > 0) if (static int said = 0; said++ < 20) logger::info("carriers: {} spent spell carriers taken away", n);
 }
 
+void TickPoisons(float a_delta);   // (below, Dec 18)
 void TickAlchSpells(float a_delta)
 {
 	CarrierSweep(a_delta);
 	g_alchClock += a_delta;
+	TickPoisons(a_delta);
 	AlchPatch();
 	if (g_alchPending.kind >= 0 && (g_alchPending.wait -= a_delta) <= 0) {
 		const int k = g_alchPending.kind;
@@ -558,5 +567,165 @@ void TickAlchSpells(float a_delta)
 		auto* p = RE::PlayerCharacter::GetSingleton();
 		if (dead && p && Kit::ArmourTier(coffer::kAlchemist) >= 3)
 			p->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kHealth, p->AsActorValueOwner()->GetPermanentActorValue(RE::ActorValue::kHealth) * std::min(0.1f, 0.02f * static_cast<float>(dead)));
+	}
+}
+
+
+// ======================================================================================================================================
+// (Noah, Dec 18, 18:20-18:50) the Alchemist's six blade poisons. His picks: "the debuff spells should last 60 seconds on the weapon before
+// it dissipates, and then it goes back to the acid until the spell is reapplied"; "there can only be one debuff applied on the sickle at
+// one time"; "Cast it like a spell"; "Magicka, low" (about 30 a coat); "Stronger + new layer at Legendary" ("These"): Bleed - a bleeding one
+// that dies sprays blood that bleeds those near; Weakness - the weakened take crits; Fire oil - a burning patch; Drain - healing past full
+// becomes a short ward; Paralysis - those near the struck freeze too; Frenzy - the frenzied explode when killed. Each poison's numbers are
+// small calls (listed in notes/alchemist_poisons.md for him to overrule).
+struct SickleCoat { int k = -1, t = 0; float until = 0; };
+SickleCoat g_coat;
+constexpr float kCoatSecs = 60.0f;
+int CoatNow() { return g_coat.k >= 0 && g_coat.until > g_alchClock ? g_coat.k : -1; }
+float CoatLeft() { return CoatNow() >= 0 ? (g_coat.until - g_alchClock) / kCoatSecs : 0.0f; }
+std::string PoisonFx(int a_k, const char* a_part) { return fmt::format("CurseOfAlduin\\fx\\poison_{}_{}.nif", kPoisonKey[a_k], a_part); }
+void CoatSickle(int a_k)
+{
+	if (a_k < 0 || a_k >= kAlchKinds) return;
+	g_coat = { a_k, AlchTier(a_k), g_alchClock + kCoatSecs };
+	if (auto* pl = RE::PlayerCharacter::GetSingleton()) Eggs::OnFlask(a_k, pl->GetPosition());   // (a coat cast at a brazier feeds it - Craft the Wand)
+	Gun::QueueFx(PoisonFx(a_k, "coat"), AlchFrom(), 1.0f, 0.0f, 0.8f, false);
+	Gun::Sfx(gen::Sound::sx_imp_poison, nullptr, 0.6f, 0.2f);
+	Hud::Banner(fmt::format("SICKLE COATED: {}", kAlchName[a_k]), 1.6f);
+	logger::info("alchemist: the sickle coated in {} (tier {}) for {:.0f} s", kAlchName[a_k], g_coat.t, kCoatSecs);
+}
+// the lasting marks the Legendary layers need (a bleeding or frenzied one's fall), and each one's own cooldown for the crowd control
+std::unordered_map<RE::FormID, AlchMark> g_bleeding, g_frenzied, g_critWeak;
+std::unordered_map<RE::FormID, float>    g_ccNext;
+constexpr float kBleedSecs = 5.0f, kParaSecs = 1.5f, kFrenzySecs = 6.0f, kCcGap = 6.0f;
+void Bleed(RE::Actor* a_f, int a_t)
+{
+	if (!a_f || a_f->IsDead()) return;
+	Gun::Burn(a_f, WholeHealth() * 0.07f * AlchPow(a_t), kBleedSecs, -1);
+	Gun::MarkDebuff(a_f, Gun::kDebuffBleed, kBleedSecs);
+	auto& m = g_bleeding[a_f->GetFormID()];
+	m.until = g_alchClock + kBleedSecs + Gun::DebuffExtra(Gun::kDebuffBleed), m.tier = std::max(m.tier, a_t);
+	Gun::QueueFx(PoisonFx(kBleed, "hit"), Gun::FoeCentre(a_f), 0.7f, 0.0f, 0.6f, false);
+}
+bool CcReady(RE::Actor* a_f)
+{
+	auto& n = g_ccNext[a_f->GetFormID()];
+	if (n > g_alchClock) return false;
+	n = g_alchClock + kCcGap;
+	if (g_ccNext.size() > 300) std::erase_if(g_ccNext, [](const auto& e) { return e.second < g_alchClock; });
+	return true;
+}
+void Paralyse(RE::Actor* a_f, int a_t)
+{
+	if (!a_f || a_f->IsDead() || Director::IsBoss(a_f) || !CcReady(a_f)) return;
+	const float secs = kParaSecs + 0.25f * static_cast<float>(a_t);
+	Gun::Hold(a_f, secs);
+	Gun::MarkDebuff(a_f, Gun::kDebuffParalysis, secs);
+	Gun::QueueFx(PoisonFx(kParalysis, "hit"), Gun::FoeCentre(a_f), 0.7f, 0.0f, secs, false);
+}
+void Enrage(RE::Actor* a_f, int a_t)
+{
+	if (!a_f || a_f->IsDead() || Director::IsBoss(a_f) || !CcReady(a_f)) return;
+	const float secs = kFrenzySecs + 1.0f * static_cast<float>(a_t);
+	Director::Frenzy(a_f, secs);
+	Gun::MarkDebuff(a_f, Gun::kDebuffFrenzy, secs);
+	auto& m = g_frenzied[a_f->GetFormID()];
+	m.until = g_alchClock + secs, m.tier = std::max(m.tier, a_t);
+	Gun::QueueFx(PoisonFx(kFrenzy, "hit"), Gun::FoeCentre(a_f), 0.7f, 0.0f, 0.8f, false);
+}
+void DrainHit(RE::Actor* a_f, int a_t)
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!a_f || !p) return;
+	Gun::HurtOne(a_f, 0.06f * AlchPow(a_t));
+	Gun::MarkDebuff(a_f, Gun::kDebuffDrain, 2.0f);
+	Gun::QueueFx(PoisonFx(kDrain, "hit"), Gun::FoeCentre(a_f), 0.7f, 0.0f, 0.7f, false);
+	auto* av = p->AsActorValueOwner();
+	const float maxHp = av->GetPermanentActorValue(RE::ActorValue::kHealth);
+	const float heal = maxHp * (0.02f + 0.005f * static_cast<float>(a_t));
+	const float missing = std::max(0.0f, maxHp - av->GetActorValue(RE::ActorValue::kHealth));
+	av->RestoreActorValue(RE::ActorValue::kHealth, std::min(heal, missing));
+	if (a_t >= 3 && heal > missing) {   // (Legendary: "overflow healing becomes a short ward")
+		g_ward = std::min(g_ward + (heal - missing), maxHp * 0.4f);
+		if (g_wardUntil < g_alchClock + 0.5f) {
+			if (auto* art = RE::TESDataHandler::GetSingleton()->LookupForm<RE::BGSArtObject>(gen::kAlchWardArt, gen::kPlugin)) p->ApplyArtObject(art, 5.0f);
+		}
+		g_wardUntil = g_alchClock + 5.0f;
+	}
+}
+// the sickle's blow that lands (Hooking Slash, the Acid Ball, the Acid Shockwave): the coat on the blade if there is one, else its acid
+void SickleTouch(RE::Actor* a_f, int a_weaponTier)
+{
+	if (!a_f || a_f->IsDead()) return;
+	const int k = CoatNow();
+	if (k < 0) { Acidburn(a_f, a_weaponTier); return; }
+	const int t = g_coat.t;
+	Eggs::OnFlask(k, a_f->GetPosition());   // (the Alchemist's wonder quest hears its poisons - Craft the Wand)
+	switch (k) {
+	case kBleed: Bleed(a_f, t); break;
+	case kWeakness:
+		Weaken(a_f, t);
+		if (t >= 3) g_critWeak[a_f->GetFormID()] = { g_alchClock + kWeakSecs + Gun::DebuffExtra(Gun::kDebuffWeak), t, false };
+		Gun::QueueFx(PoisonFx(kWeakness, "hit"), Gun::FoeCentre(a_f), 0.7f, 0.0f, 0.7f, false);
+		break;
+	case kFireOil: {
+		SetAlight(a_f, t);
+		static std::unordered_map<RE::FormID, float> patchNext;
+		if (t >= 3 && patchNext[a_f->GetFormID()] <= g_alchClock) {   // (Legendary: "leaves a burning patch")
+			patchNext[a_f->GetFormID()] = g_alchClock + 2.0f;
+			if (patchNext.size() > 200) patchNext.clear();
+			const RE::NiPoint3 at = a_f->GetPosition();
+			Gun::QueueFx(AlchFx(kFireSalts, "patch"), at, 0.8f, 0.0f, 3.0f, true);
+			g_alchPatches.push_back({ at, 0.0f, 3.0f, 0.0f, 150.0f, t, kFireSalts, 1.0f });
+		}
+		break;
+	}
+	case kDrain: DrainHit(a_f, t); break;
+	case kParalysis:
+		Paralyse(a_f, t);
+		if (t >= 3) for (auto* f : NearFoes(a_f->GetPosition(), 200.0f, 6)) if (f != a_f) Paralyse(f, t);   // (Legendary: those near freeze too)
+		break;
+	case kFrenzy: Enrage(a_f, t); break;
+	default: break;
+	}
+}
+// (Weakness at Legendary: "the weakened take crits") a blow on one of them lands half again as hard
+float PoisonCritMult(RE::Actor* a_a)
+{
+	if (!a_a) return 1.0f;
+	auto it = g_critWeak.find(a_a->GetFormID());
+	return it != g_critWeak.end() && it->second.until > g_alchClock ? 1.5f : 1.0f;
+}
+// the Legendary falls: a bleeding one sprays blood that bleeds those near; a frenzied one explodes
+void TickPoisons(float a_delta)
+{
+	static float look = 0;
+	if ((look -= a_delta) > 0) return;
+	look = 0.2f;
+	auto fall = [](std::unordered_map<RE::FormID, AlchMark>& a_marks, int a_k) {
+		for (auto it = a_marks.begin(); it != a_marks.end();) {
+			auto* a = RE::TESForm::LookupByID<RE::Actor>(it->first);
+			if (!a || a->IsDisabled() || a->IsDeleted() || it->second.until < g_alchClock - 0.3f) { it = a_marks.erase(it); continue; }
+			if (!a->IsDead()) { ++it; continue; }
+			const int t = it->second.tier;
+			const RE::NiPoint3 at = a->GetPosition();
+			it = a_marks.erase(it);
+			if (t < 3) continue;
+			if (a_k == kBleed) {
+				Gun::QueueFx(PoisonFx(kBleed, "spray"), at + RE::NiPoint3{ 0, 0, 60.0f }, 1.0f, 0.0f, 0.8f, false);
+				for (auto* f : NearFoes(at, 300.0f, 6)) if (!f->IsDead()) Bleed(f, t);
+			} else {
+				Gun::QueueFx(PoisonFx(kFrenzy, "burst"), at + RE::NiPoint3{ 0, 0, 60.0f }, 1.0f, 0.0f, 0.8f, false);
+				Gun::BlastSound("poison", at, 0.7f);
+				AlchArea(at, 250.0f, 0.4f * AlchPow(t));
+			}
+		}
+	};
+	fall(g_bleeding, kBleed);
+	fall(g_frenzied, kFrenzy);
+	if (g_critWeak.size() > 200) std::erase_if(g_critWeak, [](const auto& e) { return e.second.until < g_alchClock; });
+	if (g_coat.k >= 0 && g_coat.until <= g_alchClock) {   // (worn off: back to the acid)
+		logger::info("alchemist: the {} coat wore off - the sickle's acid again", kAlchName[g_coat.k]);
+		g_coat = {};
 	}
 }

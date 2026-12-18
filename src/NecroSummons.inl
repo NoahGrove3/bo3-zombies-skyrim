@@ -106,7 +106,7 @@ void NecroPact(RE::PlayerCharacter* p)
 	std::array<bool, kNecroKinds> out{};
 	for (auto& u : g_necro) if (auto a = u.who.get(); a && !a->IsDead() && !a->IsDisabled()) out[u.kind] = true;
 	out[kBonelord] = g_bonelordUntil > g_necroClock2;
-	const bool necro = Get() == coffer::kSummoner;
+	const bool necro = false;   // (Dec 18, his pick: Bound Pact replaced by Raise the fallen - its gifts taken off any who still carry them)
 	auto* dh = RE::TESDataHandler::GetSingleton();
 	for (int k = 0; k < kNecroKinds; ++k) {
 		auto* sp = dh ? dh->LookupForm<RE::SpellItem>(gen::kPactSpell[k], gen::kPlugin) : nullptr;

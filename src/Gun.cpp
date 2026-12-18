@@ -2331,7 +2331,18 @@ namespace coa
 		// (the Tablet's donated weapons, src/Tablet.cpp) the zones' and the blows' own pieces, for others
 		std::vector<RE::Actor*> FoesNear(const RE::NiPoint3& a_at, float a_radius) { return Foes(a_at, a_radius); }
 		void HitShare(RE::Actor* a_target, float a_share) { if (a_target && !a_target->IsDead()) Damage(a_target, Director::RoundHealth() * gen::kRounds.hpScale * a_share, false, false, true); }
-		void Freeze(RE::Actor* a_target, float a_seconds) { if (a_target && !a_target->IsDead()) { MarkDebuff(a_target, kDebuffFrost, a_seconds); FreezeSolid(a_target, a_seconds); } }
+		void Freeze(RE::Actor* a_target, float a_seconds) { if (a_target && !a_target->IsDead()) { MarkDebuff(a_target, kDebuffFrozen, a_seconds); FreezeSolid(a_target, a_seconds); } }
+		void Hold(RE::Actor* a_a, float a_secs) { if (a_a && !a_a->IsDead()) FreezeSolid(a_a, a_secs); }
+		// (Noah, Dec 18, 18:33: the Alchemist's signature - "debuffs last 10 seconds longer. All debuffs in the whole game"; his picks "only
+		// debuffs on enemies" and "Damage/slow only": paralysis, frenzy and frozen solid keep their own time; shock and drain last only as
+		// long as the strike or the beam, so there is nothing to lengthen)
+		float DebuffExtra(int a_kind)
+		{
+			switch (a_kind) {
+			case kDebuffParalysis: case kDebuffFrenzy: case kDebuffFrozen: case kDebuffShock: case kDebuffDrain: return 0.0f;
+			default: return Classes::Get() == coffer::kAlchemist ? 10.0f : 0.0f;
+			}
+		}
 		// (Noah: "the heavy attack for Sealbreaker doesn't do anything" - with Precision and MCO the hit's power-attack flag never
 		// came: no "(heavy)" in the log all night) a power attack told by the swing your body is making
 		bool PlayerPowerAttack() { auto* p = RE::PlayerCharacter::GetSingleton(); return p && PowerAttacking(p); }
@@ -2380,6 +2391,14 @@ namespace coa
 		{
 			if (a_fec == 0) a_seconds = 4.0f;   // (Noah, Dec 14, 02:29: "Make the fire debuff last 4 seconds" - every fire burn, its strength a second unchanged)
 			if (a_fec == 0) MarkDebuff(a_target, kDebuffFire, a_seconds); else if (a_fec == 3) MarkDebuff(a_target, kDebuffPoison, a_seconds);
+			// (Dec 18: the Alchemist's +10 s - every burn, poison, acid and bleed of yours burns that much longer; the pip above is lengthened
+			// by MarkDebuff itself)
+			const float extra = a_seconds > 0 ? DebuffExtra(a_fec == 0 ? kDebuffFire : kDebuffPoison) : 0.0f;
+			if (extra > 0 && a_target) {   // (longer, never more of them: a burn of the same kind already on them is drawn out instead)
+				const auto h = a_target->GetHandle();
+				for (auto& d : g_dots) if (d.target == h && d.fec == a_fec && d.left > 0) { d.left = std::max(d.left, a_seconds + extra); d.perSecond = std::max(d.perSecond, a_perSecond); return; }
+			}
+			a_seconds += extra;
 			if (a_target && !a_target->IsDead() && a_perSecond > 0 && a_seconds > 0) g_dots.push_back({ a_target->GetHandle(), a_perSecond, a_seconds, a_fec });
 		}
 
@@ -2431,11 +2450,13 @@ namespace coa
 		void MarkDebuff(RE::Actor* a_a, int a_kind, float a_secs)
 		{
 			if (!a_a || a_kind < 0 || a_kind >= kDebuffKinds || a_a->IsDead()) return;
+			a_secs += DebuffExtra(a_kind);
 			auto& m = g_debuffs[a_a->GetFormID()];
 			const float now = DebuffNow();
 			{   // (Dec 15) the element's own impact, heard where it lands
 				static const gen::Sound kImp[kDebuffKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
-					gen::Sound::sx_imp_poison, gen::Sound::sx_imp_void, gen::Sound::sx_imp_drain, gen::Sound::sx_imp_acid, gen::Sound::sx_imp_shadow };
+					gen::Sound::sx_imp_poison, gen::Sound::sx_imp_void, gen::Sound::sx_imp_drain, gen::Sound::sx_imp_acid, gen::Sound::sx_imp_shadow,
+					gen::Sound::sx_imp_drain, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_void, gen::Sound::sx_imp_shadow, gen::Sound::sx_imp_frost };   // (Dec 18: bleed, paralysis, frenzy, mark, frozen - nearest of the sounds we have)
 				const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f };
 				Sfx(kImp[a_kind], &at, 0.7f, 0.15f);
 			}

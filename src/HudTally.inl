@@ -859,7 +859,10 @@ int Emblem(const std::string& a_name)
 	if (has("Set") || has("Armor") || has("Armour") || has("Robe")) return 6;
 	if (has("Conjure") || has("Summon") || has("Beasts") || has("The Dead") || has("Daedra") || has("Dwemer") || has("Atronach") || has("Ash") || has("Bonelord") || has("Wolves")) return 7;
 	if (has("Void Rift")) return 13;
-	if (has("Nightshade")) return 14;
+	if (has("Nightshade") || has("Frenzy")) return 14;   // (Dec 18: the blade poisons on the nearest emblems until theirs come)
+	if (has("Weakness")) return 15;
+	if (has("Bleed")) return 16;
+	if (has("Paralysis")) return 9;
 	if (has("Deathbell")) return 15;
 	if (has("Vampire") || has("Blood") || has("Drain")) return 16;
 	if (has("Fire") || has("Flame") || has("Burning")) return 8;

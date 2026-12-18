@@ -201,9 +201,11 @@ namespace coa::Eggs
 		constexpr const char* kEl[5] = { "", "fire", "frost", "storm", "sun" };
 		// (Dec 16, the eggs rethemed - his pick: the Alchemist's quest played with its six spells, no flasks) the brews, in the spells'
 		// own order (AlchSpells.inl AlchKind): what wraps one of the dead, what a brazier shows, what the Matriarch drinks
-		constexpr const char* kFlaskEl[6] = { "nightshade", "fire salts", "frost salts", "void salts", "deathbell", "vampire dust" };
+		// (Dec 18, his pick "Six poisons instead": the brews are the Alchemist's blade poisons now, slot for slot - a coat cast at a brazier
+		// feeds it, a coated blow answers one of the wrapped dead, the Matriarch drinks them)
+		constexpr const char* kFlaskEl[6] = { "bleed", "weakness", "fire oil", "drain", "paralysis", "frenzy" };
 		constexpr int kElFx[5] = { 0, 0, 1, 2, 4 };          // an element's burst look (Gun::ElemBurst)
-		constexpr int kFlaskFx[6] = { 7, 0, 1, 2, 6, 5 };   // (each brew's burst look: poison, fire, frost, shock, spores, drain)
+		constexpr int kFlaskFx[6] = { 5, 7, 0, 5, 1, 6 };   // (each poison's burst look: blood, poison, fire, drain, frost, spores - until their own)
 		int SpellEl(RE::TESForm* a_f)
 		{
 			auto* mi = a_f ? a_f->As<RE::MagicItem>() : nullptr;
@@ -1324,7 +1326,7 @@ namespace coa::Eggs
 					} else {
 						SetRaw(e, st * 1000);
 						Forms::Play(gen::Sound::rite_fail);
-						Hud::QuestBanner(!elOk ? (mech == "prism" ? std::string("Wrong element - start again") : std::string("Wrong brew - watch the braziers again")) :
+						Hud::QuestBanner(!elOk ? (mech == "prism" ? std::string("Wrong element - start again") : std::string("Wrong poison - watch the braziers again")) :
 						                    mech == "sound" ? std::string("Wrong - listen to the stones again") : "Wrong - watch the " + std::string(s.name) + "s again", 3.0f);
 						g_live.showT = 0;
 					}

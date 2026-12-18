@@ -50,7 +50,7 @@ void DeathMark(RE::Actor* a_a)
 	if (!a_a || a_a->IsDead()) return;
 	g_deathMark[a_a->GetFormID()] = g_necroClock + kMarkSecs;
 	{ const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }; Gun::Sfx(gen::Sound::sx_death_mark, &at, 0.7f, 0.2f); }   // (Dec 15)
-	Gun::MarkDebuff(a_a, Gun::kDebuffWeak, kMarkSecs);
+	Gun::MarkDebuff(a_a, Gun::kDebuffMark, kMarkSecs);   // (Dec 18: its own emblem, not the weakened)
 	// (Dec 13 on film: the Soulcaller's soulpurple lit the whole body bright pink-violet - a glowing figure) a thin dark-violet film with a
 	// cold rim, Skyrim's enchantment membrane (tools/gen_esp.py deathmark)
 	static auto* mark = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kDeathMarkShader, gen::kPlugin);
@@ -213,6 +213,14 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 	if (!p || !a_target || a_target->IsDead() || !a_src) return;
 	const int cls = SwordClass(a_src);
 	if (cls < 0 || cls == 1) return;
+	// (Noah, Dec 18: "base sickle should be the acid debuff. And then the blade poisons would replace the debuff that the sickle does") every
+	// blow the sickle lands, from Base, carries its acid - or the poison coating it
+	if (cls == 2) {
+		const int t = std::clamp(Kit::TierOfWeapon(a_src), 0, 3);
+		SickleTouch(a_target, t);
+		if (static int said = 0; said++ < 40) logger::info("moves: sickle blow - {} on {} (tier {})", CoatNow() >= 0 ? kAlchName[CoatNow()] : "acid", a_target->GetName(), t);
+		return;
+	}
 	if (MoveTier(a_src) < kLightTier) return;
 	const float pw = MovePw(a_src);
 	[[maybe_unused]] const RE::NiPoint3 at = a_target->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f };
@@ -220,7 +228,7 @@ void MovesHit(RE::Actor* a_target, RE::TESForm* a_src, bool a_power)
 		const int t = std::clamp(Kit::TierOfWeapon(a_src), 0, 3);
 		if (!a_power) {
 			// Hooking Slash (Tier I): the blow that lands coats them in acid - its fast burn, renewed by every hit
-			Acidburn(a_target, t);
+			SickleTouch(a_target, t);
 			if (static int said = 0; said++ < 40) logger::info("moves: Hooking Slash - acid on {} (tier {})", a_target->GetName(), t);
 		}
 		return;
@@ -461,7 +469,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		sl.onBurst = [t, share](const RE::NiPoint3& a_at) {
 			Gun::Sfx(gen::Sound::sx_sickle_acidball, &a_at, 0.9f);   // (Dec 15)
 			Gun::AreaHurt(a_at, kAcidBallR, share, "");
-			for (auto* f : NearFoes(a_at, kAcidBallR, 24)) Acidburn(f, t);
+			for (auto* f : NearFoes(a_at, kAcidBallR, 24)) SickleTouch(f, t);
 			logger::info("moves: Acid Ball bursts ({:.0f},{:.0f},{:.0f})", a_at.x, a_at.y, a_at.z);
 		};
 		Gun::Slash(sl);
@@ -494,7 +502,7 @@ void MovesSwing(int a_cls, bool a_power, RE::TESForm* a_w)
 		const float share = 0.5f * pw;
 		Tasks::Later(0.12f, [me, t, share] {
 			Gun::AreaHurt(me, kAcidWaveR, share, "");
-			for (auto* f : NearFoes(me, kAcidWaveR, 24)) { Acidburn(f, t); Gun::Knock(f, 0.3f); }
+			for (auto* f : NearFoes(me, kAcidWaveR, 24)) { SickleTouch(f, t); Gun::Knock(f, 0.3f); }
 		});
 		{ const RE::NiPoint3 at = me; Gun::Sfx(gen::Sound::sx_sickle_shockwave, &at, 0.9f); }   // (Dec 15)
 		logger::info("moves: Acid Shockwave (tier {})", t);

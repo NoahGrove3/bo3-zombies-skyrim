@@ -662,6 +662,7 @@ namespace coa::Classes
 		if (t == RE::WEAPON_TYPE::kTwoHandSword || t == RE::WEAPON_TYPE::kTwoHandAxe) a_w->weaponData.skill = RE::ActorValue::kTwoHanded;
 		else if (t == RE::WEAPON_TYPE::kOneHandSword || t == RE::WEAPON_TYPE::kOneHandAxe || t == RE::WEAPON_TYPE::kOneHandMace || t == RE::WEAPON_TYPE::kOneHandDagger) a_w->weaponData.skill = RE::ActorValue::kOneHanded;
 	}
+	namespace { void RaiseFallen(RE::Actor* a_dying); void RisenLook(RE::Actor* a_a, float a_secs); }   // (Dec 18, below)
 	void OnKill(bool a_bySummon, RE::Actor* a_dying, RE::Actor* a_killer)
 	{
 		if (auto* pc = RE::PlayerCharacter::GetSingleton(); pc && a_dying && !a_bySummon && (a_killer == pc || !a_killer)) {   // (Dec 14, E1/E2/I4: a little skill XP a kill)
@@ -670,7 +671,8 @@ namespace coa::Classes
 			if (!by) by = pc->GetEquippedObject(false);
 			if (const auto av = SkillOf(by); av != RE::ActorValue::kNone) Events::OurSkillXp(av, 1.5f);
 		}
-		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) GreatbladeKill(a_dying);   // (Dec 13 on film: our own blows' kills come with no killer - "died to nobody - paid as your kill" - and never counted)
+		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) GreatbladeKill(a_dying);
+		if (auto* pc = RE::PlayerCharacter::GetSingleton(); a_dying && !a_bySummon && (a_killer == pc || !a_killer)) RaiseFallen(a_dying);   // (Dec 18: Raise the fallen)   // (Dec 13 on film: our own blows' kills come with no killer - "died to nobody - paid as your kill" - and never counted)
 		Picks::FireAsh(a_dying);   // (his fire death: to ash)
 		if (a_dying && !a_bySummon) {
 			if (auto it = g_lastHit.find(a_dying->GetFormID()); it != g_lastHit.end()) MovesKill(a_dying, RE::TESForm::LookupByID(it->second));
@@ -2049,10 +2051,13 @@ namespace coa::Classes
 						continue;
 					}
 				}
-				const float secs = 20.0f + 5.0f * static_cast<float>(pt.level);
-				const float hp = Director::RoundHealth() * gen::kRounds.hpScale * (1.5f + 1.0f * static_cast<float>(pt.level));
+				// (Dec 18, the Necromancer's Raise the fallen: level -1 - 15 s, a zombie's own health, outside the summon cap)
+				const bool risen = pt.level < 0;
+				const float secs = risen ? 15.0f : 20.0f + 5.0f * static_cast<float>(pt.level);
+				const float hp = Director::RoundHealth() * gen::kRounds.hpScale * (risen ? 1.0f : 1.5f + 1.0f * static_cast<float>(pt.level));
 				const RE::NiPoint3 at = a->GetPosition();
-				if (auto* t = RaiseAlly(p, base, at, secs, hp, pt.level >= 2 ? 3 : 2)) {
+				if (auto* t = RaiseAlly(p, base, at, secs, hp, risen ? 12 : pt.level >= 2 ? 3 : 2)) {
+					if (risen) RisenLook(t, secs);
 					Gun::FxBlast("dark", at + RE::NiPoint3{ 0, 0, 40.0f });
 					a->Disable();  // (the body it rose from is gone)
 					static int told = 0;
@@ -3507,6 +3512,25 @@ namespace coa::Classes
 		if (auto* p = RE::PlayerCharacter::GetSingleton(); p && a_form) GiveItem(p, a_form, a_count, a_equip);
 	}
 	void LearnSpell(RE::SpellItem* a_sp) { Learn(a_sp); }
+	// (Noah, Dec 18: the Necromancer's signature "Raise the fallen", his picks "10%, doesn't count toward the cap", "Violet eyes + mist")
+	// one of the night's dead you kill may rise on your side for 15 s - Skyrim's own reanimated look on it: ReanimateFXShader's violet
+	// film and ReanimateTargetFX's violet eyes and wisps
+	namespace {
+		void RisenLook(RE::Actor* a_a, float a_secs)
+		{
+			if (!a_a) return;
+			if (auto* fx = RE::TESForm::LookupByID<RE::TESEffectShader>(0x00075272)) a_a->ApplyEffectShader(fx, a_secs);
+			if (auto* art = RE::TESForm::LookupByID<RE::BGSArtObject>(0x00075271)) a_a->ApplyArtObject(art, a_secs);
+		}
+		void RaiseFallen(RE::Actor* a_dying)
+		{
+			if (!a_dying || g_class.load() != coffer::kSummoner || !Director::IsRoundUndead(a_dying) || Director::IsBoss(a_dying)) return;
+			if (std::uniform_real_distribution<float>(0.0f, 1.0f)(g_summonRng) >= 0.10f) return;
+			g_pendingThrall.push_back({ a_dying->GetHandle(), 0.6f, -1 });
+			static int told = 0;
+			if (told++ < 10) logger::info("necromancer: Raise the fallen - {} will rise", a_dying->GetName());
+		}
+	}
 	void QueueThrall(RE::Actor* a_struck, int a_level)
 	{
 		if (a_struck && Director::IsRoundUndead(a_struck) && !Director::IsBoss(a_struck)) g_pendingThrall.push_back({ a_struck->GetHandle(), 0.6f, a_level });
@@ -5882,7 +5906,7 @@ namespace coa::Classes
 		if (!a_actor) return 1.0f;
 		auto it = g_weakened.find(a_actor->GetFormID());
 		const float mark = Marked(a_actor) ? kMarkTaken : 1.0f;   // (Dec 13: the Necromancer's Death Mark)
-		return (it != g_weakened.end() && it->second.until > g_alchClock ? kWeakTaken : 1.0f) * mark;
+		return (it != g_weakened.end() && it->second.until > g_alchClock ? kWeakTaken : 1.0f) * mark * PoisonCritMult(a_actor);   // (Dec 18: Weakness at Legendary, crits)
 	}
 	bool NecroFed() { return g_fedT > 0.0f; }   // (the Soul-fed Blade burning: src/Gun.cpp NecroLook)
 	void NecroSouls(int a_n) { g_fedSouls = std::clamp(a_n, 0, kFedSouls - 1); g_souls = std::clamp(a_n * 2, 0, kSoulsPerCat - 1); logger::info("dev: {} souls toward the Soul-fed Blade, {} kills toward the Bonelord", g_fedSouls, g_souls); }   // (filming: dev necrosouls - n, and 2n for the greatblade)

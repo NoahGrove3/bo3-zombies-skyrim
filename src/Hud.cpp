@@ -766,18 +766,18 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// (Noah, Dec 14: "the class cards need to be updated ... the necromancer class still says summoner")
 				{ "NECROMANCER", "Conjurer of the College of Winterhold", IM_COL32(170, 120, 255, 255), "Never fight alone.",
 				  "The Necromancer's Scythe - it marks the living dead and tears out their souls - and the dead you raise to fight for you",
-				  "Each freed city opens new summons; the scythe and every summon climb to Legendary",
-				  "Necromancer's Scythe \xC2\xB7 Conjure Wolf \xC2\xB7 Conjure Skeleton \xC2\xB7 Necromancer Set" },
+				  "Each freed city opens new undead; 1 in 10 of the dead you kill rises to fight for you for 15 s",
+				  "Necromancer's Scythe \xC2\xB7 Spectral Wolves \xC2\xB7 Necromancer Set" },
 				{ "BATTLE-MAGE", "Battle-mage of the College of Winterhold", IM_COL32(255, 120, 60, 255), "Unmake the dead with the elements.",
 				  "Six spells of fire, frost, lightning, arcane, sunlight and void, and the Carian Wand",
 				  "Freed cities open a new spell each; every spell and the wand climb to Legendary",
 				  "Fireball \xC2\xB7 Carian Wand \xC2\xB7 Battle-mage Set" },
 				{ "ALCHEMIST", "A wanderer of the Drifter's road", IM_COL32(150, 230, 90, 255), "Every brew is a weapon.",
-				  "An acid sickle, six ingredient spells, and the Catalyst Wand",
-				  "Freed cities open a new spell each; the sickle and the spells climb to Legendary",
-				  "Herbalist's Sickle \xC2\xB7 Nightshade Spray \xC2\xB7 Alchemist Set" },
+				  "A rogue's acid sickle, six blade poisons cast onto it, and the Catalyst Wand",
+				  "Freed cities open a new poison each; every debuff you lay lasts 10 s longer",
+				  "Herbalist's Sickle \xC2\xB7 Bleed \xC2\xB7 Alchemist Set" },
 				{ "SPELLSWORD", "A Vigilant of Stendarr", IM_COL32(120, 180, 255, 255), "Steel in one hand, a spell in the other.",
-				  "A blade that takes on the element of the touch spell in your other hand",
+				  "The Spellbound Rapier, which takes on the spell held in your other hand",
 				  "Freed cities open frost, shock, sun and arcane touches; the blade and every spell climb to Legendary",
 				  "Spellbound Rapier \xC2\xB7 Burning Touch \xC2\xB7 Spellsword Set" } };
 			// (Noah: "the background for each class a photo of a character from the modded loading screens ... the selected box
@@ -3104,19 +3104,23 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					// centered and if there are multiple it stacks next to the other ones shown. Don't make them too large either") a small
 					// coin for each debuff on it, in its element's colour, side by side, centred over the bar (and over its name)
 					if (b.debuffs) {
-						static constexpr ImU32 kPip[8][2] = {   // (lit middle, deep rim) fire, frost, shock (lightning yellow - filmed: a violet one read as the weakened), poison, weakened, drained, acid
+						static constexpr ImU32 kPip[Gun::kDebuffKinds][2] = {   // (lit middle, deep rim) fire, frost, shock (lightning yellow - filmed: a violet one read as the weakened), poison, weakened, drained, acid
 							{ IM_COL32(255, 168, 70, 255), IM_COL32(170, 52, 10, 255) },  { IM_COL32(200, 236, 255, 255), IM_COL32(60, 130, 200, 255) },
 							{ IM_COL32(255, 246, 170, 255), IM_COL32(190, 150, 20, 255) }, { IM_COL32(120, 210, 110, 255), IM_COL32(30, 100, 40, 255) },
 							{ IM_COL32(206, 140, 255, 255), IM_COL32(96, 30, 150, 255) }, { IM_COL32(255, 110, 120, 255), IM_COL32(130, 10, 24, 255) },
-							{ IM_COL32(220, 255, 90, 255), IM_COL32(100, 150, 10, 255) }, { IM_COL32(168, 96, 255, 255), IM_COL32(40, 8, 70, 255) } };   // (+ Dec 14: Shadowflame)
+							{ IM_COL32(220, 255, 90, 255), IM_COL32(100, 150, 10, 255) }, { IM_COL32(168, 96, 255, 255), IM_COL32(40, 8, 70, 255) },   // (+ Dec 14: Shadowflame)
+							// (Dec 18: bleed, paralysis, frenzy, Death Mark, frozen solid - until his emblems come)
+							{ IM_COL32(230, 50, 50, 255), IM_COL32(110, 0, 10, 255) }, { IM_COL32(170, 245, 255, 255), IM_COL32(40, 140, 170, 255) },
+							{ IM_COL32(255, 90, 210, 255), IM_COL32(130, 10, 100, 255) }, { IM_COL32(150, 80, 220, 255), IM_COL32(30, 6, 60, 255) },
+							{ IM_COL32(245, 252, 255, 255), IM_COL32(120, 180, 230, 255) } };
 						int n = 0;
-						for (int d = 0; d < 8; ++d) if (b.debuffs & (1u << d)) ++n;
+						for (int d = 0; d < Gun::kDebuffKinds; ++d) if (b.debuffs & (1u << d)) ++n;
 						const float r = std::round(4.0f * k * sc), gap = std::round(3.0f * k * sc);
 						float nameH = 0;
 						if ((b.rank == 1 || b.rank == 2 || b.rank == 4) && !b.name.empty()) nameH = std::max(10.0f * k, 12.0f * k * sc) * 1.2f + 3 * k;
 						const float cy = a.y - 2 * k - nameH - r - 3 * k;
 						float x = c.x - (n * 2 * r + (n - 1) * gap) * 0.5f + r;
-						for (int d = 0; d < 8; ++d) {
+						for (int d = 0; d < Gun::kDebuffKinds; ++d) {
 							if (!(b.debuffs & (1u << d))) continue;
 							dl->AddCircleFilled({ x, cy }, r + 1.2f * k, Fade(IM_COL32(6, 6, 8, 200), al), 16);   // (a dark edge, so it reads on any sky)
 							dl->AddCircleFilled({ x, cy }, r, Fade(kPip[d][1], al), 16);

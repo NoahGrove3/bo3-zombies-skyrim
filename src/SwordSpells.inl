@@ -148,7 +148,16 @@ bool SwordCast(RE::FormID a_spell)
 	return true;
 }
 
-// the touch held while a blade is in the other hand: which (-1 none)
+// (Noah, Dec 18, 18:33: the Spellsword's signature - "holding any spell in the opposite hand Imbues its power in the spellbound rapier
+// sword. Only that sword.") the Spellbound Rapier is the only blade that takes the touch
+bool IsSpellboundRapier(const RE::TESObjectWEAP* a_w)
+{
+	if (!a_w || !a_w->GetModel()) return false;
+	std::string m(a_w->GetModel());
+	std::transform(m.begin(), m.end(), m.begin(), ::tolower);
+	return m.find("rapier") != std::string::npos;
+}
+// the touch held while the Rapier is in the other hand: which (-1 none)
 int SwordImbued()
 {
 	auto* p = RE::PlayerCharacter::GetSingleton();
@@ -159,7 +168,7 @@ int SwordImbued()
 		if (k < 0) continue;
 		auto* o = p->GetEquippedObject(!left);
 		auto* w = o ? o->As<RE::TESObjectWEAP>() : nullptr;
-		if (w && !w->IsBow() && !w->IsCrossbow() && !w->IsStaff()) return k;
+		if (IsSpellboundRapier(w)) return k;
 	}
 	return -1;
 }
@@ -167,7 +176,7 @@ int SwordImbued()
 void SwordImbueHit(RE::Actor* a_target, const RE::TESForm* a_src, bool a_power)
 {
 	auto* w = a_src ? a_src->As<RE::TESObjectWEAP>() : nullptr;
-	if (!a_target || !w || w->IsBow() || w->IsCrossbow() || w->IsStaff()) return;
+	if (!a_target || !IsSpellboundRapier(w)) return;
 	const int k = SwordImbued();
 	if (k < 0) return;
 	const int t = SwordTier(k);
@@ -212,6 +221,7 @@ void TickImbueLook()
 		std::string m(blade->GetModel() ? blade->GetModel() : "");
 		std::transform(m.begin(), m.end(), m.begin(), ::tolower);
 		if (m.find("rapier") != std::string::npos) k = -1;
+		k = -1;   // (Dec 18: only the Rapier imbues now, and it carries its own looks - no other blade wears a touch)
 	}
 	const bool show = k >= 0 && p->AsActorState()->IsWeaponDrawn() && !p->IsDead();
 	const int  t = show ? SwordTier(k) : -1;
