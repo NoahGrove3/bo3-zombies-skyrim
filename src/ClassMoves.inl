@@ -166,6 +166,12 @@ int SsEl()
 	}
 }
 [[maybe_unused]] int SsBurst(int a_el) { static constexpr int k[5] = { 0, 1, 2, 4, 6 }; return k[std::clamp(a_el, 0, 4)]; }   // (Gun::ElemBurst)
+// (Dec 17) the Rapier's spell: does it fly (aimed, cast once), and its element's burst
+bool RapierFlies(RE::SpellItem* a_sp)
+{
+	return a_sp && a_sp->GetDelivery() == RE::MagicSystem::Delivery::kAimed && a_sp->GetCastingType() == RE::MagicSystem::CastingType::kFireAndForget;
+}
+int RapierBurstEl(int a_el) { static constexpr int k[6] = { 0, 1, 2, 4, 12, 3 }; return k[std::clamp(a_el, 0, 5)]; }   // (Gun::ElemBurst's)
 RE::SpellItem* SsSpell()
 {
 	const int i = Arcana::Hands()[0] >= 0 ? Arcana::Hands()[0] : BladeSpell();
@@ -367,11 +373,6 @@ void MovesKill(RE::Actor* a_dying, RE::TESForm* a_src)
 // his pick "Both, by spell type": a spell that flies (aimed, cast once) flies from the blade on each light swing, paid in its magicka;
 // any other (a touch, a stream, a ward, one on yourself) bursts on what the blade cuts. The heavy: his pick "Elemental wave" - a sweeping
 // slash throws a wave of the held element in a line ahead.
-bool RapierFlies(RE::SpellItem* a_sp)
-{
-	return a_sp && a_sp->GetDelivery() == RE::MagicSystem::Delivery::kAimed && a_sp->GetCastingType() == RE::MagicSystem::CastingType::kFireAndForget;
-}
-int RapierBurstEl(int a_el) { static constexpr int k[6] = { 0, 1, 2, 4, 12, 3 }; return k[std::clamp(a_el, 0, 5)]; }   // (Gun::ElemBurst's)
 void RapierLight(RE::PlayerCharacter* a_p)
 {
 	auto* sp = Classes::BesideBlade();
@@ -381,7 +382,7 @@ void RapierLight(RE::PlayerCharacter* a_p)
 	if (av->GetActorValue(RE::ActorValue::kMagicka) < cost) return;   // (out of magicka: a plain cut)
 	auto* mc = a_p->GetMagicCaster(RE::MagicSystem::CastingSource::kRightHand);
 	if (!mc) return;
-	av->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kMagicka, -cost);
+	av->DamageActorValue(RE::ActorValue::kMagicka, cost);
 	// (cast from the blade's hand, at the blade's swing - Skyrim's own projectile, its own hit and its own numbers)
 	Tasks::Later(0.12f, [sp] {
 		auto* pl = RE::PlayerCharacter::GetSingleton();

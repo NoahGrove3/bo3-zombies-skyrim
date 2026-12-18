@@ -1857,6 +1857,12 @@ def gem3d(key, body, isb, nf, opt):
     Fk_front = F[front & keepF]; Fk_back = F[~front & keepF]
     Vg = np.concatenate([t for t, _, _ in tris]); Ng = np.repeat(np.array([n for _, n, _ in tris]), 3, 0)
     UVg = uvof(Vg)
+    if not star:
+        # (Dec 17, his game: the Carian Wand's "textures look really smeared, especially around the crystal" - his picture laid on from the
+        # front ran in streaks down every facet that turns away from it) each facet reads only the small patch of the picture under its
+        # own middle: cut crystal, every face its own clean colour and light, never a stretched streak
+        ctr = UVg.reshape(-1, 3, 2).mean(1, keepdims=True)
+        UVg = (ctr + (UVg.reshape(-1, 3, 2) - ctr) * 0.18).reshape(-1, 2)
     base = len(V)
     gidx = (np.arange(len(tris) * 3) + base).reshape(-1, 3)
     sides = np.array([sd for _, _, sd in tris])
@@ -2267,7 +2273,7 @@ if __name__ == '__main__':
                                                    'catalystwand': ('catalystwand', 'alchemist', 'catalyst', '1.0,1.0,1.0'),
                                                    'wanderstarwand': ('wanderstar', 'tablet', 'gold', '1.0,0.85,0.5')}.items():
             if len(sys.argv) > 2 and k_ not in sys.argv[2:]: continue
-            game_voidreaper(k_, name_, folder_, mirror=False, glow=glow_, flare=False, prn='WeaponStaff', emit=emit_, tex=(1024, 4096), split=True, emitters=True)
+            game_voidreaper(k_, name_, folder_, mirror=False, glow=glow_, flare=False, prn='WeaponStaff', emit=emit_, tex=(4096, 1024), split=True, emitters=True)   # (Dec 17: "textures look really smeared" - 4096 along the wand, not across)
             if k_ == 'catalystwand':   # (the game finds the wand by a node named Flpliquid - src/WonderProps.inl: at its ball's middle)
                 j_ = pathlib.Path('/tmp/catalyst_node.job'); nif_ = ROOT / 'assets/fx/Meshes/CurseOfAlduin/alchemist/catalystwand.nif'
                 j_.write_text(f'out {nif_}\nbase {nif_}\nnode Flpliquid Catalystwand 0.000 15.800 0.000\n')
