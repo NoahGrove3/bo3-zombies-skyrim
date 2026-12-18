@@ -1103,6 +1103,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   all** (no effects, for him to mark). He asked whether Blender (and "Obsidian") would give higher quality - asked what he means first.
   His picks (Dec 18, ~03:15): **Yes, use Blender here** (Blender 5.3.1 as the bpy module in the workspace, headless - not his PC) for the
   flat heads and the polish; "Obsidian" = **the Obsidian notes app**; the effects: "Make the new effects in blender".
+  Then: Blender effects **Both** (simulated fire/smoke/sparks/frost rendered into sprite sheets the game's particles play, and modelled
+  effect meshes animating on the weapon); Obsidian **Make a vault folder** (linked index, a page per weapon, to-do checklists, put on his PC
+  when connected); order **Everything at once** (flat heads, the polish of all models and the Blender effects together, one turntable reel).
+  (02:58) "I'm going to sleep so let's get all this done tomorrow" - stopped there; nothing of reel 2 installed (not approved yet).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
