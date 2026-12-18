@@ -1076,6 +1076,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   it), each bare on plain grey with no effects; the model is carved where the views agree and each face textured from its own view.
   For the four still to fix (Dec 18, his pick **You make them**): side views of Voice of the Mountain, the Keyhammer, the Arcane Maul
   and Whisper Edge made by me from his pictures (flow "Hammer and Whisper Edge side views"), the head sides **Like the side views**.
+  All four side views **approved** (references/views/*_side.png; upscaled 4x into build/views). Built (tools/outlineweapon.py SIDEVIEW,
+  side_profile, side_view_texture, cross_plate): the depth at every point along each weapon read off its side view and every wall
+  textured from the side view itself (colour matched to his front picture); a hammer head's top and underside walk into the head's own
+  metal; the Keyhammer **crossed** - its front fins a plate and the side view's fins a second plate across it at the handle (a box
+  between the two views read as a flat mushroom); the Arcane Maul's glow only on its blue-drawn runes (GLOWMODE 'hue'), its iron plain.
 - **His playtest, Dec 17 (23:11-23:23), item by item in notes/playtest_dec17.md:** the altar's rise silent, runes teal not green, no
   particles, the heart stone's sides thick and smeared ("4K, high quality, just like the Echo Altar base, which looks fantastic"); the
   Catalyst wand's charge bar (unlimited: no bar), smeared round its crystal; "all of our models need a fine polish so that they're all

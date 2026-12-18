@@ -947,7 +947,7 @@ GLOWMODE = {'dragonslayer': 'katana', 'mistblade': 'runes', 'griefblade': 'runes
             # each mode tried on his picture first: the ice's rime cracks, the glyphs down a fuller, the green runes by their colour, the
             # carved runes of a head or shaft)
             'glacier': 'veins:0.12', 'lanternwick': 'veins:0.12', 'windcutter': 'runes', 'sacrifice': 'runes',
-            'keyhammer': 'hue:0.3,1,0.6', 'sealbreaker': 'hue:0.3,1,0.3', 'nightcaller': 'carve:0.16', 'rapier': 'carve:0.14', 'arcanemaul': 'carve:0.22', 'fushammer': 'carve:0.22'}
+            'keyhammer': 'hue:0.3,1,0.6', 'sealbreaker': 'hue:0.3,1,0.3', 'nightcaller': 'carve:0.16', 'rapier': 'carve:0.14', 'arcanemaul': 'hue:0.25,0.55,1', 'fushammer': 'carve:0.22'}
 
 
 def glow_mode(key, f, wbt=None):
@@ -1936,6 +1936,106 @@ SOLID['pistonlance']['cut'] = 45.0; SOLID['javelin']['cut'] = 26.0; SOLID['falle
 SOLID.update({k: dict(mode='block', depth=v) for k, v in {'arcanemaul': 0.55, 'keyhammer': 0.5, 'fushammer': 0.55}.items()})   # (Dec 18: "Head too deep / boxy")
 
 
+SIDEVIEW = {'fushammer': ('fushammer_side', 'top'), 'keyhammer': ('keyhammer_side', 'left'), 'arcanemaul': ('arcanemaul_side', 'left'),
+            'whisperedge': ('whisperedge_side', 'right')}
+
+SIDEVIEW_SECTION = {'keyhammer': 'cross'}
+
+
+def side_profile(key, y0, y1):
+    """(Noah, Dec 18, 15:08: "make the 11labs generations front, back, and sides so we don't have to work as hard on the models") the
+    weapon's side view (references/views/<key>_side.png, its head at the end named): cut from its grey backdrop and turned head-up, its
+    rows laid on the model's length y1 (head) .. y0 (foot). Returns (ys, half, mid, scale, img): for each row its y, the half-depth in
+    model units, the row's middle column, units per pixel, and the turned picture (the walls' own texture)"""
+    fn, end = SIDEVIEW[key]
+    im = cv2.imread(str(ROOT / 'references' / 'views' / (fn + '.png')))
+    if end == 'left': im = cv2.rotate(im, cv2.ROTATE_90_CLOCKWISE)
+    elif end == 'right': im = cv2.rotate(im, cv2.ROTATE_90_COUNTERCLOCKWISE)
+    cache = ROOT / 'build' / 'views' / (fn + '_up4.png')
+    if cache.exists(): im = cv2.imread(str(cache))
+    else:   # (cut close round the weapon and upscaled 4x, so its sides carry the picture's full detail - never a 1K render stretched)
+        lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32); bg = np.median(np.concatenate([lab[:6].reshape(-1, 3), lab[-6:].reshape(-1, 3)]), 0)
+        mm = np.linalg.norm(lab - bg, axis=-1) > 14; rr = np.nonzero(mm.any(1))[0]; cc = np.nonzero(mm.any(0))[0]
+        im = im[max(0, rr.min() - 10):rr.max() + 11, max(0, cc.min() - 14):cc.max() + 15]
+        import refbuild; im = refbuild.up4s(np.ascontiguousarray(im))
+        cache.parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(cache), im)
+    lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32)
+    bd = np.concatenate([lab[:6].reshape(-1, 3), lab[-6:].reshape(-1, 3), lab[:, :6].reshape(-1, 3), lab[:, -6:].reshape(-1, 3)])
+    bg = np.median(bd, 0); d = np.linalg.norm(lab - bg, axis=-1)
+    m = (d > max(9.0, np.percentile(np.linalg.norm(bd - bg, axis=-1), 99.5) + 3)).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
+    n_, lb_, st_, _ = cv2.connectedComponentsWithStats(m); m = (lb_ == 1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
+    ff = m.copy(); h_, w_ = m.shape; msk = np.zeros((h_ + 2, w_ + 2), np.uint8); cv2.floodFill(ff, msk, (0, 0), 2); m[ff == 0] = 1
+    rows = np.nonzero(m.any(1))[0]; r0, r1 = rows.min(), rows.max()
+    scale = (y1 - y0) / float(r1 - r0)
+    half = np.zeros(h_); mid = np.full(h_, w_ / 2.0)
+    for r in range(r0, r1 + 1):
+        c = np.nonzero(m[r])[0]
+        if len(c): half[r] = 0.5 * (c.max() - c.min() + 1) * scale; mid[r] = 0.5 * (c.max() + c.min())
+    half = cv2.medianBlur(half.astype(np.float32).reshape(-1, 1), 5).ravel()
+    half = np.convolve(half, np.ones(9) / 9, 'same')
+    ys = y1 - (np.arange(h_) - r0) * scale
+    print(f'{key}: side view {fn} rows {r0}-{r1}, depth up to {2 * half.max():.2f}')
+    return ys, half, mid, scale, im
+
+
+def side_view_texture(name, im, g, height_to_normal, ref=None):
+    """the walls' texture: the side view itself, its fine detail kept and sharpened, at up to 1024 x 4096"""
+    h_, w_ = im.shape[:2]; k = min(4096 / h_, 1024 / w_) * 2
+    if ref is not None:   # (its colour matched to his front picture's: the same iron and bone, never a lighter render of them)
+        def stats(a):
+            a = a.astype(np.float32); e = np.concatenate([a[:8].reshape(-1, 3), a[-8:].reshape(-1, 3), a[:, :8].reshape(-1, 3), a[:, -8:].reshape(-1, 3)])
+            bg = np.median(e, 0); a = a.reshape(-1, 3)
+            sel = a[np.linalg.norm(a - bg, axis=1) > 18]; return sel.mean(0), sel.std(0) + 1e-3
+        mr, sr = stats(ref); mi, si = stats(im)
+        im = np.clip((im.astype(np.float32) - mi) * (sr / si) + mr, 0, 255)
+    T = cv2.resize(im, (int(w_ * k) // 4 * 4 or 4, int(h_ * k) // 4 * 4 or 4), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+    T = cv2.resize(T, (min(1024, T.shape[1]), min(4096, T.shape[0])), interpolation=cv2.INTER_AREA)
+    T = np.clip(T + 0.5 * (T - cv2.GaussianBlur(T, (0, 0), 1.5)), 0, 255)
+    hgt = cv2.GaussianBlur(T.mean(-1), (0, 0), 1.0) / 255.0
+    nrm = height_to_normal(hgt * 50, 1.0)
+    SD = g.save(T, f'{name}_side_d.dds'); SN = g.save(np.dstack([nrm, np.full(hgt.shape, 120.0)]), f'{name}_side_n.dds', True)
+    print(f'{name}: walls from its side view, {T.shape[1]}x{T.shape[0]}')
+    return f'diffuse={SD} normal={SN} spec=1.0 gloss=45 alpha=0 doublesided=1'
+
+
+def cross_plate(sv_, ytop, t, xa):
+    """the side view's head as a plate across the front one: its outline from the side picture (above the grip's top), a front and back
+    face t either side of the handle's axis, and its rim walls - textured from the side picture itself"""
+    from scipy.spatial import Delaunay
+    ys, half, mid, scl, im = sv_
+    lab = cv2.cvtColor(im, cv2.COLOR_BGR2LAB).astype(np.float32)
+    bd = np.concatenate([lab[:6].reshape(-1, 3), lab[-6:].reshape(-1, 3), lab[:, :6].reshape(-1, 3), lab[:, -6:].reshape(-1, 3)])
+    bg = np.median(bd, 0); m = (np.linalg.norm(lab - bg, axis=-1) > max(9.0, np.percentile(np.linalg.norm(bd - bg, axis=-1), 99.5) + 3)).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8))
+    rows = np.arange(m.shape[0]); m[ys < ytop + 0.3] = 0
+    n_, lb_, st_, _ = cv2.connectedComponentsWithStats(m); m = (lb_ == 1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))).astype(np.uint8)
+    m = cv2.erode(m, np.ones((11, 11), np.uint8))   # (its rim a couple of pixels in: the picture's own metal, never the grey backdrop)
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); c = max(cs, key=cv2.contourArea)
+    c = cv2.approxPolyDP(c, 3.0, True)[:, 0, :].astype(np.float64)
+    gx, gy = np.meshgrid(np.arange(0, m.shape[1], 20), np.arange(0, m.shape[0], 20))
+    gp = np.c_[gx.ravel(), gy.ravel()]; gp = gp[m[gp[:, 1], gp[:, 0]] > 0]
+    gp = gp[np.array([cv2.pointPolygonTest(c.astype(np.float32), (float(a), float(b)), True) > 8 for a, b in gp])] if len(gp) else gp
+    P = np.vstack([c, gp]); tri = Delaunay(P).simplices
+    cen = P[tri].mean(1); keep = np.array([cv2.pointPolygonTest(c.astype(np.float32), (float(a), float(b)), False) >= 0 for a, b in cen])
+    tri = tri[keep]
+    r_ = P[:, 1]; yv = np.interp(r_, rows, ys); midv = np.interp(r_, rows, mid); zv = (P[:, 0] - midv) * scl
+    uv = np.c_[P[:, 0] / im.shape[1], P[:, 1] / im.shape[0]]
+    n = len(P); V = np.vstack([np.c_[np.full(n, xa + t), yv, zv], np.c_[np.full(n, xa - t), yv, zv]])
+    N = np.vstack([np.tile([1.0, 0, 0], (n, 1)), np.tile([-1.0, 0, 0], (n, 1))]); U = np.vstack([uv, uv])
+    F = [tri, tri[:, ::-1] + n]
+    # rim walls along the outline (the first len(c) points, in order)
+    k = len(c); a = np.arange(k); b = (a + 1) % k
+    F.append(np.c_[a, b, a + n]); F.append(np.c_[b, b + n, a + n])
+    F = np.vstack(F)
+    # front faces wound to face +x
+    e = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); want = np.where(np.arange(len(F)) < len(tri), 1.0, -1.0)
+    flip = np.zeros(len(F), bool); flip[:2 * len(tri)] = (e[:2 * len(tri), 0] * np.r_[np.ones(len(tri)), -np.ones(len(tri))]) < 0
+    F[flip] = F[flip][:, ::-1]
+    print(f'cross plate: {len(tri)} face triangles, {k} rim points, {2 * t:.2f} thick')
+    return V, N, U, F
+
+
 def solidify(key, body, isb, nf, grip, cfg):
     import math
     w = W[key]
@@ -2021,6 +2121,33 @@ def solidify(key, body, isb, nf, grip, cfg):
         hb = cw_ * hcore_ + (1 - cw_) * np.minimum(horn_, hcore_)
         hr_b = cw_ * hr_c
         tag = f'block {2 * Hb:.2f} deep (head {2 * dmb:.1f}), horns round'
+    sv_ = None
+    if key in SIDEVIEW and os.environ.get('COA_NOSIDE') != '1':
+        # (Dec 18: the depth at every point along the weapon from his side view - where the two views agree - not guessed from the front)
+        y0_ = float(P2[:, 1].min()); y1_ = float(P2[:, 1].max())
+        if grip is not None: y0_ = min(y0_, float(grip['V'][:, 1].min())); y1_ = max(y1_, float(grip['V'][:, 1].max()))
+        sv_ = side_profile(key, y0_, y1_)
+        ry_ = lo[1] + (np.arange(Hh) + 0.5) / sc
+        HS = np.maximum(np.interp(ry_, sv_[0][::-1], sv_[1][::-1]), 0.15)[:, None]
+        if SIDEVIEW_SECTION.get(key) == 'cross':
+            # (the Keyhammer's head is a fan of fins all round: the front picture's fins stay a thin plate, and the side view's fins are a
+            # second plate across it - the two pictures each seen face-on from their own side, crossing at the handle)
+            gy_ = float(grip['V'][:, 1].max()) if grip is not None else 0.0
+            tf_ = float(np.interp(gy_ - 1.0, sv_[0][::-1], sv_[1][::-1])) * 0.7
+            HS = np.where(ry_[:, None] > gy_ + 0.3, np.minimum(HS, tf_), HS)
+        if SIDEVIEW_SECTION.get(key) == 'round':
+            # (a head that flares out all round - the Keyhammer's fan of fins: where only front and side are known, each slice is the oval
+            # that fits both, never the box between them, which reads as a flat mushroom)
+            xs_ = np.arange(Ww)[None, :]; inside_ = img > 0
+            l_ = np.where(inside_.any(1), np.argmax(inside_, 1), 0); r_ = np.where(inside_.any(1), Ww - 1 - np.argmax(inside_[:, ::-1], 1), 1)
+            xc_ = (0.5 * (l_ + r_))[:, None]; hx_ = np.maximum(0.5 * (r_ - l_), 1)[:, None]
+            HS = np.maximum(HS * np.sqrt(np.clip(1 - ((xs_ - xc_) / hx_) ** 2, 0.04, 1)), 0.15)
+        if cfg['mode'] == 'blade':
+            hb = np.minimum(dist * sl, HS)
+        else:
+            hcore_ = HS * (0.9 + 0.1 * np.clip(dist / cb, 0, 1)); hb = cw_ * hcore_ + (1 - cw_) * np.minimum(horn_, hcore_); hr_b = cw_ * 0.9 * HS
+        hf = HS * (0.85 + 0.15 * np.clip(dist / cf, 0, 1)); hr_f = 0.85 * HS * np.ones_like(dist)
+        tag += ', depth from its side view'
     Hr = (wr * hb + (1 - wr) * hf) * (img > 0)
     Hs = cv2.GaussianBlur(Hr, (0, 0), 0.6)
     gy, gx = np.gradient(Hs * 1.0); gx *= sc; gy *= sc   # (slope in units per unit)
@@ -2058,7 +2185,7 @@ def solidify(key, body, isb, nf, grip, cfg):
         vmap[k_] = nv * 2 + len(newV) - 1
         return vmap[k_]
     newW = []
-    side = cfg['mode'] == 'block'
+    side = cfg['mode'] == 'block' or sv_ is not None
     arc = {}
     if side:   # (the rim walked loop by loop: each wall's u its distance round the rim, its v across the thickness - a tile repeating at its own scale)
         nxt = {int(a): int(b) for a, b in redges}
@@ -2069,11 +2196,19 @@ def solidify(key, body, isb, nf, grip, cfg):
                 arc[a_] = L_; b_ = nxt[a_]; L_ += float(np.linalg.norm(P2[b_] - P2[a_])); a_ = b_
     TILE = 5.0
     def sidev(a, z, u):
-        newV.append([P2[a, 0], P2[a, 1], z]); newN.append([-nin[a, 0], -nin[a, 1], 0.0]); newUV.append([u / TILE, z / TILE])
+        if sv_ is not None:   # (the side view's own pixel for this height along the weapon and this depth)
+            ys_, _, mid_, svs_, im_ = sv_; r_ = float(np.interp(P2[a, 1], ys_[::-1], np.arange(len(ys_))[::-1]))
+            if abs(nin[a, 1]) > 0.6 and cfg['mode'] == 'block':   # (a wall facing along the handle - a head's top or underside: the side view
+                # shows it only as a line, so its texture walks into the head's own metal and back, never one row stretched)
+                bnd_ = max(8.0, 0.8 * hv[a] / svs_); q_ = (u / svs_) % (2 * bnd_); r_ -= np.sign(nin[a, 1]) * (bnd_ - abs(q_ - bnd_))
+            c_ = float(np.interp(r_, np.arange(len(mid_)), mid_)) + z / svs_
+            uv_ = [c_ / im_.shape[1], r_ / im_.shape[0]]
+        else: uv_ = [u / TILE, z / TILE]
+        newV.append([P2[a, 0], P2[a, 1], z]); newN.append([-nin[a, 0], -nin[a, 1], 0.0]); newUV.append(uv_)
         return nv * 2 + len(newV) - 1
     for a, b in redges:
         if hv[a] < 0.03 and hv[b] < 0.03: continue
-        if side and wv[a] > 0.5 and wv[b] > 0.5:
+        if side and (sv_ is not None or (wv[a] > 0.5 and wv[b] > 0.5)):
             ua = arc.get(int(a), 0.0); ub = ua + float(np.linalg.norm(P2[b] - P2[a]))
             a0, b0, a1, b1 = sidev(a, hv[a], ua), sidev(b, hv[b], ub), sidev(a, -hv[a], ua), sidev(b, -hv[b], ub)
             newF += [[a0, a1, b0], [b0, a1, b1]]; newB += [True] * 2; newW += [True] * 2
@@ -2092,13 +2227,20 @@ def solidify(key, body, isb, nf, grip, cfg):
         NF[flip] = NF[flip][:, ::-1]
         V = Vall; N = np.vstack([N, np.array(newN)]); UV = np.vstack([UV, np.array(newUV)])
         F = np.vstack([F, NF]); isb = np.r_[isb, np.array(newB, bool)]
+    if sv_ is not None and SIDEVIEW_SECTION.get(key) == 'cross':
+        CV, CN, CU, CF = cross_plate(sv_, gy_, tf_, float(grip['V'][:, 0].mean()) if grip is not None else 0.0)
+        o_ = len(V); V = np.vstack([V, CV]); N = np.vstack([N, CN]); UV = np.vstack([UV, CU]); F = np.vstack([F, CF + o_])
+        isb = np.r_[isb, np.zeros(len(CF), bool)]; newW += [True] * len(CF); newF += [None] * len(CF)
+        tag += f', crossed by its side view ({len(CF)} triangles)'
     print(f'{key}: solid - {tag}, fittings {2 * Hg:.2f} thick (grip r {gr:.2f}), {len(newF)} wall triangles')
     body = dict(body); body['V'] = V; body['N'] = N; body['UV'] = UV; body['F'] = F
     if side and any(newW):
         body['iswall'] = np.r_[np.zeros(len(F) - len(newW), bool), np.array(newW, bool)]
-        qc_ = np.clip(np.round((P2[F[:nf]].mean(1) - lo) * sc).astype(int), 0, [Ww - 1, Hh - 1])
-        deep_ = (cw_[qc_[:, 1], qc_[:, 0]] > 0.9) & (dist[qc_[:, 1], qc_[:, 0]] > 0.35 * dmb)   # (well inside the head: its plain metal, never the inpainted surround)
-        body['side_uv'] = UV[np.unique(F[:nf][deep_])]
+        if cfg['mode'] == 'block':
+            qc_ = np.clip(np.round((P2[F[:nf]].mean(1) - lo) * sc).astype(int), 0, [Ww - 1, Hh - 1])
+            deep_ = (cw_[qc_[:, 1], qc_[:, 0]] > 0.9) & (dist[qc_[:, 1], qc_[:, 0]] > 0.35 * dmb)   # (well inside the head: its plain metal, never the inpainted surround)
+            body['side_uv'] = UV[np.unique(F[:nf][deep_])]
+        if sv_ is not None: body['side_img'] = np.ascontiguousarray(sv_[4][..., ::-1])
     return body, isb, nf
 
 
@@ -2452,7 +2594,7 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     elif living and gvio.max() > 0.3:   # (a wand's runes down its turned shaft: alive the same way)
         live_L += live_layers(key, name, {'V': grip['V'], 'N': grip['N'], 'UV': grip['UV'], 'F': np.asarray(grip['F'])}, kit, gvio, gtg, glow, emit, None, tag='_grip')
     if split: mats['m2'] = mats['m0']; mats['m5'] = mats['m3']
-    if iswall.any(): mats['m8'] = side_texture(name, B['col'], body['side_uv'], g, height_to_normal)
+    if iswall.any(): mats['m8'] = side_view_texture(name, body['side_img'], g, height_to_normal, ref=cv2.imread(str(ROOT / W[key]['src']))[..., ::-1] if W[key].get('src') else None) if 'side_img' in body else side_texture(name, B['col'], body['side_uv'], g, height_to_normal)
     for m in mats: pw.ROUGH.pop(m, None)
     if spectral:   # (Noah, Dec 11, 12:29: "remove [the gold hue] and make the javelin have a spectral weapon effect that looks ethereal and
         # magical but not overwhelming") the head and the butt spike only - their own triangles again, a hair above them, in Skyrim's own
