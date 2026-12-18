@@ -1059,7 +1059,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   and the rest raised from a depth map of his picture; thin edges, no slab sides); the bosses Spear's Ghost, the Matriarch and Thorgar
   **Skyrim creature + effects** (each a fitting Skyrim enemy recoloured with our particles - which creature asked first); also a
   **Bone-ground marker** (scattered bones and violet mist by the altar, the Ossuary) and the **Brew-wrapped look** (each of the six dead
-  wrapped in its brew's fine particles).
+  wrapped in its brew's fine particles). The bosses' bases (his picks): the Spear's Ghost **Dragon Priest, spectral**, the Matriarch
+  **Spriggan Matron**, Thorgar the Skulltaker **Dremora Valkynaz**.
 - **The seal floats; pieces on walkways; sounds tracked (Dec 17, 18:22-18:23):** "make the seal bob up and down slowly while it's
   floating" (40 units up, 10 up and down over ~5 s); "the placement for them in the game should be along, like in the middle of walkways or
   paths, so it doesn't phase in anything and that there's space" (Curse.cpp ClearSpot: nothing within 2.5-3.5 m at knee and head height,
