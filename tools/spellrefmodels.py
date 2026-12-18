@@ -134,7 +134,7 @@ def sheet(name):
     return a
 
 
-def relief(a, N=72):
+def relief(a, N=72, flat=False):
     """the solid: a grid over the square, its front pushed out by how full the picture is there, the back the mirror of it"""
     lum = a.max(-1)
     fill = gaussian_filter((lum > 0.06).astype(np.float32), CELL / 40)   # (how deep inside the object this point is)
@@ -149,7 +149,7 @@ def relief(a, N=72):
                 u, v = j / N, i / N
                 d = depth[min(CELL - 1, int(v * (CELL - 1))), min(CELL - 1, int(u * (CELL - 1)))]
                 x, z = (u - 0.5) * SIZE, (0.5 - v) * SIZE
-                y = -side * d * half * 0.4          # (front toward -y; the back the same, pushed the other way)
+                y = 0.0 if flat else -side * d * half * 0.4   # (front toward -y; the back the same, pushed the other way)
                 V.append((x, y, z)); UV.append((u / GRID, v / GRID)); A.append(1.0)
         for i in range(N):
             for j in range(N):
@@ -161,7 +161,9 @@ def relief(a, N=72):
 def build(name):
     a = sheet(name)
     J = sm.Job()
-    V, UV, F, A = relief(a)
+    # (Dec 18, his: "Stop making them spin ... there's no way to do it in Skyrim for spells ... keep them flat. Face up, because that's
+    # the way they would be viewed") the touches' and summons' models a flat card facing the menu, no relief
+    V, UV, F, A = relief(a, flat=name.startswith(('spellsword_touch', 'summoner_undead')))
     J.mesh('Spell', f'tex={sm.tex("ref_" + name)} color=1,1,1,1 scale=1.0 blend=add flip={GRID}x{GRID} fps={FPS} phase=0', V, UV, F, A)
     sm.build(f'{name}_1', J)
     print(name)
