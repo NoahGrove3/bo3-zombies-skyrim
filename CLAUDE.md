@@ -1357,4 +1357,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Mechanics: Simon-says **stones light, you strike**, wrong = restart the round; dials **random per save, hinted** (4 of the 9 city
   symbols); Helgen **survive 2 min + an elite**; soul fill **the 7 altar stones on the Throat, 30 souls**; glyphs **5, night only**;
   song **Nordic metal** (ElevenLabs, made by me). Full list in notes/main_story_egg.md.
-
+- **The main egg built and installed (Dec 19, ~13:30, build 7f46a02):** his picks then - 10 altars, so **Riverwood starts it** (its Simon-says
+  gives the first whisper, the other nine a symbol each); his nine symbols (references/mainegg/city_symbols.png) cut into discs
+  (tools/citysymbols.py: sym_<i> blue over a won altar, glyph_<i> green) and carved into the dial's turning face (tools/dialface.py) -
+  **Keep all**; the 5th glyph **Western Watchtower** (Skuldafn can't be reached after the main quest); the bell **Floating, cursed**; the
+  dials **Strike to turn**. src/CurseMain.inl (in Curse.cpp): Simon-says (strike the heart stone to begin), the bell (strike at night:
+  2 min, up to 14 at once, then a red-beam elite), the glyphs (night only, 4 name a dial's city), the dials (answers per save from
+  COA_MainSeed), the soul fill (7 stones on the summit, 30 souls, green wisps), the skulls (Kynesgrove, Ustengrav, Ivarstead) and the
+  secret song (ElevenLabs music, mus_secret). The Echo of Alduin now waits on the soul fill (Echo.cpp Awake), its siege skipped; the
+  Hall opens at MQ104's end (the Greybeards' call). Sounds: assets/sound/v2/25_Dec19 (9 ElevenLabs, 6 synthesized stone notes).
+  Found and fixed: the whisper cards' words never showed (Hud::Lore was switched off) - Hud::Whisper shows a chosen card.
+  Dev: mainstate, mainset <bit>, mainreset, maindials. Still to do: the 12 lore shards (draft in notes/lore_shards_draft.md, his
+  approval), the 12 trial cards (his pictures), the Ossuary's bone-ground.
