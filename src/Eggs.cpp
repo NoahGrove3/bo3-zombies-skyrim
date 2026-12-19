@@ -140,14 +140,6 @@ namespace coa::Eggs
 			if (a_scale != 1.0f) ref->SetScale(a_scale);
 			return ref->CreateRefHandle();
 		}
-		// (Dec 19) an egg piece set on its spot: turned to a spot's own angle (so a row of them isn't all alike), the small ones
-		// hovering at chest height
-		RE::ObjectRefHandle PlacePiece(RE::PlayerCharacter* a_p, int a_piece, const RE::NiPoint3& a_floor, std::uint32_t a_spin)
-		{
-			auto h = Place(a_p, gen::kEggPiece[a_piece], a_floor + RE::NiPoint3{ 0, 0, EggPieceFloats(a_piece) ? 80.0f : 0.0f }, 1.0f);
-			if (auto r = h.get()) r->SetAngle(RE::NiPoint3{ 0, 0, (a_spin % 3600) * 0.0017453f });
-			return h;
-		}
 		// the element in your hands: a Coffer spell's (right hand first): 1 fire, 2 frost, 3 shock (0 other)
 		int HandElement()
 		{
@@ -214,7 +206,14 @@ namespace coa::Eggs
 			return -1;
 		}
 		bool EggPieceFloats(int a_piece) { return a_piece == kSpineShard || a_piece == kSpearIce || a_piece == kBlackWood || a_piece == kBladeShard; }
-		RE::ObjectRefHandle PlacePiece(RE::PlayerCharacter* a_p, int a_piece, const RE::NiPoint3& a_floor, std::uint32_t a_spin);
+		// (Dec 19) an egg piece set on its spot: turned to a spot's own angle (so a row of them isn't all alike), the small ones
+		// hovering at chest height
+		RE::ObjectRefHandle PlacePiece(RE::PlayerCharacter* a_p, int a_piece, const RE::NiPoint3& a_floor, std::uint32_t a_spin)
+		{
+			auto h = Place(a_p, gen::kEggPiece[a_piece], a_floor + RE::NiPoint3{ 0, 0, EggPieceFloats(a_piece) ? 80.0f : 0.0f }, 1.0f);
+			if (auto r = h.get()) r->SetAngle(RE::NiPoint3{ 0, 0, (a_spin % 3600) * 0.0017453f });
+			return h;
+		}
 		int  g_castEl = 0;                                   // your last cast: 1 fire 2 frost 3 storm 4 sun
 		std::chrono::steady_clock::time_point g_castAt{};
 		RE::NiPoint3 g_castFrom{};
