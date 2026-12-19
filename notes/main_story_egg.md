@@ -64,3 +64,16 @@ The voice behind the curse, and the one figure who watches you, are the mysterie
 ## Rewards to choose from
 Lore pages, a cosmetic (the Watcher's cloak), Alduin's Bane variant look, a "Nightmare" night mode,
 a perk point / power, the true ending cutscene and title.
+
+## DECIDED Dec 19 (~11:00) - looks and mechanics
+- Helgen's bell: **New picture** (prompt in notes/main_egg_prompts.md). Dials: **Dial picture, altar runes** (one dial
+  picture, four dials; the nine city symbols from the altar's rune stones). Lore shards: **the trial's echo shard**,
+  smaller, as an item. Song objects: **Cursed skulls** (three).
+- Simon-says: **Stones light, you strike** (the six floating stones flash an order, hit them in it with any weapon
+  or spell); wrong: **Restart that round** (a fizzle, try again at once). Solving it reveals that city's symbol.
+- Dials: **Random per save, hinted** (each playthrough draws 4 of the 9 city symbols; the altar's Whispers tab hints).
+- Helgen's bell: **Survive + elite at end** (2 minutes, then a red-beam elite must die).
+- Soul fill: **The 7 altar stones** appear on the Throat of the World and fill in turn; **30** souls.
+- Shootable glyphs: **5, visible only at night** (Throat of the World, Dragonsreach trap, Helgen tower, Sky Haven
+  bridge, Skuldafn portal).
+- Secret song: **Nordic metal** (heavy guitars, throat choir, war drums - ElevenLabs music, made by me).
