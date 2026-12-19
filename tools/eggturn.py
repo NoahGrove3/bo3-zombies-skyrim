@@ -555,34 +555,72 @@ def build_brazier(R=34.0):
     M.add('brazier_in', V, UV, [(a_, c_, b_) for a_, b_, c_ in F])
     V, UV, F = annulus(nu, 1, rs[0] * k * 0.94, rs[0] * k, zs[0], lambda x, y: (0.5, 0.02))
     M.add('brazier', V, UV, F)
-    # the legs: the picture's front-left leg cut out on its outline, given depth, set at three places round the bowl
+    # (Dec 18, round 3 - his pick "Real 3D clawed legs": the cut-out legs were at the wrong angle, didn't meet the bowl and their claws
+    # looked wrong) three modelled legs: each a round iron limb growing out of the bowl's underside, arching out and down (splayed as in
+    # his picture), knuckle rings down it, ending in a clawed foot - three talons forward and a spur behind - on the ground. Their iron
+    # a tile cut from his picture's own leg (its scales), never stretched
     lm = m.copy(); lm[:398] = 0; lm[:, :300] = 0; lm[:, 520:] = 0
     n_, lab, st, _ = cv2.connectedComponentsWithStats(lm); lm = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
     ly, lx = np.nonzero(lm)
-    leg_h = float((ly.max() - ly.min()) / cos_el * k)
-    import eggrelief as ER
-    # (round 2: a closed solid - front and mirrored back meeting at its outline, no slab sides - carved from the picture's depth)
-    ER.build('brazier_leg', img, lm, E.depth_of('brazier_bowl', img), None, leg_h, texh=1024, profile='round', kz=0.95, detail=0.05, pad=12)
-    LV, LT, LF = E.TP.read_obj(OUT / 'brazier_leg.obj')
-    top_x = (lx[ly < ly.min() + 12].mean() - lx.min()) / max(1, lx.max() - lx.min())     # (where its top sits across its width, 0..1)
-    LV = LV.copy(); w_ = LV[:, 0].max() - LV[:, 0].min(); LV[:, 0] -= LV[:, 0].min() + top_x * w_
-    z_top = -(ly.min() - cy) / cos_el * k
-    r_top = abs(lx[ly < ly.min() + 12].mean() - cx) * k
-    LV[:, 2] += z_top - LV[:, 2].max()
-    for ph, mirror in ((-math.pi / 3, False), (math.pi / 3, True), (math.pi, False)):
-        P = LV.copy()
-        if mirror: P[:, 0] = -P[:, 0]
-        rad = np.array([math.sin(ph), -math.cos(ph)])
-        xax = np.array([math.cos(ph), math.sin(ph)])     # (its carved face turned outward, across the way round the bowl)
-        yax = -rad if not mirror else -rad
-        Q = np.stack([P[:, 0] * xax[0] - P[:, 1] * rad[0], P[:, 0] * xax[1] - P[:, 1] * rad[1], P[:, 2]], 1)
-        Q[:, :2] += rad * r_top
-        groups = {}
-        for mt, a_, b_, c_ in LF:
-            if mirror: b_, c_ = c_, b_
-            groups.setdefault(mt, []).append((a_[0], b_[0], c_[0]))
-        o = len(M.V); M.V += [tuple(map(float, p)) for p in Q]; M.UV += [tuple(map(float, t)) for t in LT[:len(Q)]] if len(LT) == len(Q) else None
-        for mt, F in groups.items(): M.G.setdefault(mt, []).extend((x + o, y + o, z + o) for x, y, z in F)
+    cyl, cxl = int(np.median(ly)), int(np.median(lx))
+    tl = img[cyl - 28:cyl + 28, cxl - 14:cxl + 14]
+    tl = np.concatenate([np.concatenate([tl, tl[:, ::-1]], 1), np.concatenate([tl[::-1], tl[::-1, ::-1]], 1)], 0)
+    tl = cv2.resize(tl, (256, 512), interpolation=cv2.INTER_CUBIC)
+    maps('brazier_leg', tl, None, 1.4, 0.35)
+    Rmax = float(rs.max() * k); D = float(zs[0] - zs[-1])
+    jat = int(np.argmin(np.abs(rs * k - Rmax * 0.62)))
+    ra, za = float(rs[jat] * k) * 0.93, float(zs[jat])
+    zg = float(zs[-1]) - 0.72 * D                                   # (the ground: the legs about as tall as the bowl is deep)
+    Pc = [np.array([ra, za]), np.array([ra + 0.34 * Rmax, za - 0.10 * D]), np.array([ra + 0.40 * Rmax, zg + 0.45 * D]), np.array([ra + 0.30 * Rmax, zg + 0.10 * Rmax])]
+    bez = lambda t: (1 - t) ** 3 * Pc[0] + 3 * (1 - t) ** 2 * t * Pc[1] + 3 * (1 - t) * t ** 2 * Pc[2] + t ** 3 * Pc[3]
+    def tube(path, radii, nr=16, uv_len=1.0):
+        """a round tube along path (N x 3) with radius per point; frames carried along it (no twist)"""
+        V_, UV_, F_ = [], [], []
+        T = np.gradient(path, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
+        ref = np.array([0.0, 0.0, 1.0]) if abs(T[0][2]) < 0.9 else np.array([1.0, 0.0, 0.0])
+        Nn = np.cross(T[0], ref); Nn /= np.linalg.norm(Nn)
+        acc = 0.0
+        for i, (P, t_, r_) in enumerate(zip(path, T, radii)):
+            Nn = Nn - t_ * Nn.dot(t_); Nn /= np.linalg.norm(Nn) + 1e-9; Bn = np.cross(t_, Nn)
+            if i: acc += float(np.linalg.norm(path[i] - path[i - 1]))
+            for j in range(nr + 1):
+                a_ = j / nr * 2 * math.pi
+                V_.append(tuple(P + (Nn * math.cos(a_) + Bn * math.sin(a_)) * r_)); UV_.append((j / nr, acc / uv_len))
+        w_ = nr + 1
+        for i in range(len(path) - 1):
+            for j in range(nr):
+                a0, b0, c0, d0 = i * w_ + j, i * w_ + j + 1, (i + 1) * w_ + j, (i + 1) * w_ + j + 1
+                F_ += [(a0, c0, b0), (b0, c0, d0)]
+        o = len(V_); V_.append(tuple(path[-1] + T[-1] * radii[-1] * 0.3)); UV_.append((0.5, acc / uv_len))   # (a round cap at the end)
+        last = (len(path) - 1) * w_
+        F_ += [(last + j, o, last + j + 1) for j in range(nr)]
+        return V_, UV_, F_
+    for li in range(3):
+        ph = math.pi / 3 + li * 2 * math.pi / 3                     # (one at the back, two at the front corners, as his picture's)
+        rad = np.array([math.sin(ph), -math.cos(ph), 0.0]); up = np.array([0, 0, 1.0])
+        to3 = lambda q: rad * q[0] + up * q[1]
+        ts = np.linspace(0, 1, 40)
+        path = np.array([to3(bez(t)) for t in ts])
+        r0, r1 = 0.14 * Rmax, 0.09 * Rmax
+        radii = []
+        for t in ts:
+            base = r0 + (r1 - r0) * t
+            knuck = 0.012 * Rmax * sum(math.exp(-((t - c) / 0.025) ** 2) for c in (0.18, 0.42, 0.66))   # (knuckle rings down it)
+            radii.append(base + knuck + (0.05 * Rmax * math.exp(-(t / 0.08) ** 2)))                    # (flared where it meets the bowl)
+        V, UV, F = tube(path, radii, 18, 2 * math.pi * r0)
+        M.add('brazier_leg', V, UV, F)
+        # the foot: three talons spread forward and a spur behind, each curling down to a point on the ground
+        foot = path[-1].copy(); foot[2] = zg + 0.05 * Rmax
+        tan = np.array([math.cos(ph), math.sin(ph), 0.0])
+        for ang, ln in ((-0.6, 0.40), (0.0, 0.46), (0.6, 0.40), (math.pi, 0.24)):
+            dirv = rad * math.cos(ang) + tan * math.sin(ang)
+            L_ = ln * Rmax
+            tt = np.linspace(0, 1, 18)
+            tpath = np.array([foot + dirv * L_ * t + up * (0.07 * Rmax * (1 - t) ** 1.5 - 0.05 * Rmax * t * t) for t in tt])
+            tpath[:, 2] = np.maximum(tpath[:, 2], zg)
+            trad = [0.065 * Rmax * (1 - t) ** 0.8 + 0.002 for t in tt]
+            V, UV, F = tube(tpath, trad, 10, 2 * math.pi * r0)
+            M.add('brazier_leg', V, UV, F)
     # the hanging bottles, bag and herbs: what differs between his clean picture and the bowl-only one, each piece its own card with depth
     ia = np.asarray(Image.open(REF / 'egg_brazier_clean.png').convert('RGB'))
     d = np.abs(ia.astype(np.float32) - img.astype(np.float32)).max(-1)
