@@ -265,14 +265,22 @@ def build_spellring(R=200.0):
     # (Dec 18, his round-2 note: "Three of the runes in the spell ring aren't drawn to be glowing" - his picture's light left some dark
     # and frayed the rest with its drawn flame) every rune of the outer band lit evenly from the carving itself: its bright strokes in
     # the band, the ring lines left out, in the picture's blue
-    lum = cv2.cvtColor(top, cv2.COLOR_RGB2GRAY)
-    th = cv2.morphologyEx(lum, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))).astype(np.float32)
-    band = ((rho > 0.605) & (rho < 0.80)).astype(np.uint8)
-    strokes = ((th > np.percentile(th[band > 0], 80)) & (band > 0)).astype(np.uint8)
-    strokes = cv2.morphologyEx(strokes, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    # (Dec 18, round 3: the top-hat still missed runes on the left and right, where the picture saw them side-on) each rune its own bright
+    # carving against the stone round it, closed and cleaned; the band's ring lines (long thin arcs at one radius) and crack specks left out
+    lum = cv2.cvtColor(top, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    dlum = lum - cv2.GaussianBlur(lum, (0, 0), 18)
+    band = ((rho > 0.605) & (rho < 0.80))
+    strokes = ((dlum > 14) & band).astype(np.uint8)
+    strokes = cv2.morphologyEx(strokes, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    strokes = cv2.morphologyEx(strokes, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     k_, lab, st, _ = cv2.connectedComponentsWithStats(strokes)
     for i in range(1, k_):
-        if st[i, cv2.CC_STAT_AREA] < 60 or max(st[i, cv2.CC_STAT_WIDTH], st[i, cv2.CC_STAT_HEIGHT]) > 0.16 * n: strokes[lab == i] = 0
+        mk = lab == i
+        span = float(np.ptp(phi[mk])); span = span if span < math.pi else 2 * math.pi - span
+        rr = rho[mk]
+        arc = (rr.std() < 0.008 and span > 0.12) or (span * 0.7 > float(np.ptp(rr)) and rr.mean() < 0.64)
+        if st[i, cv2.CC_STAT_AREA] < 350 or max(st[i, cv2.CC_STAT_WIDTH], st[i, cv2.CC_STAT_HEIGHT]) > 0.16 * n or dlum[mk].mean() < 24 or arc:
+            strokes[mk] = 0
     runeg = cv2.GaussianBlur(strokes.astype(np.float32), (0, 0), 1.6)
     runeg = np.clip(runeg * 1.3, 0, 1)[..., None] * np.array([0.35, 0.70, 1.0], np.float32)
     inner = (rho < 0.585)[..., None]

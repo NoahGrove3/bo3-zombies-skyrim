@@ -192,7 +192,7 @@ RELIEF = {
     'bonepillar': dict(profile='round', kz=0.5, detail=0.07, groove=3.0),
     'spineshard': dict(profile='round', kz=0.55, detail=0.06),
     'spiritstone': dict(profile='round', kz=0.38, detail=0.035, groove=2.5),
-    'chainstake': dict(profile='round', kz=0.8, detail=0.05),
+    'chainstake': dict(profile='round', kz=0.8, detail=0.05, rim=10),
 }
 
 
@@ -233,11 +233,11 @@ def build_spearice():
     ys, xs = np.nonzero(m); upp = c['height'] / (ys.max() - ys.min() + 1)          # (units per picture pixel)
     sy, sx = np.nonzero(sm)
     # the spear: its own solid, a little slimmer than round
-    ER.build('spearice_spear', imgc, sm, dp, gl * sm[..., None], (sy.max() - sy.min() + 1 + 24) * upp, texh=2048, profile='round', kz=0.55, detail=0.03, pad=12)
+    ER.build('spearice_spear', imgc, sm, dp, gl * sm[..., None], (sy.max() - sy.min() + 1 + 24) * upp, texh=2048, profile='round', kz=0.55, detail=0.03, pad=12, rim=6)
     # the ice: the spear painted out (the ice it sits in carried across), its clearness as alpha
     ice = cv2.inpaint(img, cv2.dilate(sm, np.ones((9, 9), np.uint8)), 11, cv2.INPAINT_TELEA)
     info = ER.build('spearice', ice, m, dp, gl * (1 - cv2.dilate(sm, np.ones((9, 9), np.uint8)))[..., None] * 0.6 + ice.astype(np.float32) / 255 * 0.10 * m[..., None],
-                    c['height'], texh=2048, profile='round', kz=0.5, detail=0.04, pad=12)
+                    c['height'], texh=2048, profile='round', kz=0.5, detail=0.04, pad=12, rim=10)
     d = np.asarray(Image.open(OUT / 'spearice_d.png').convert('RGB')).astype(np.float32) / 255
     lum = d @ np.array([0.3, 0.59, 0.11], np.float32)
     a = np.clip(0.12 + (lum - 0.40) / 0.40 * 0.70, 0.10, 0.85)   # (clear ice see-through, frost and rime solid white)

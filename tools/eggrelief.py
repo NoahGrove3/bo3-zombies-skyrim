@@ -25,7 +25,7 @@ OUT = ROOT / 'build' / 'eggpieces'
 
 
 def build(name, img, mask, depth, glow, height, texh=2048, cells=90, profile='round', kz=0.6, edge=40.0, thick=None, detail=0.06,
-          groove=0.0, lean=0.0, back=1.0, spec=0.25, nstrength=1.0, pad=12, smooth=1.0):
+          groove=0.0, lean=0.0, back=1.0, spec=0.25, nstrength=1.0, pad=12, smooth=1.0, rim=0):
     """img uint8 HxWx3, mask 0/1, depth 0..1 (or None), glow float HxWx3 (or None); height in game units (the picture's rows across the
     piece). kz: a round body's depth as a share of its half-width; thick: a plate's half-thickness in units; detail: the picture's depth
     relief, as a share of the piece's height; groove: runes/cracks sunk (units); lean: how much of the picture's broad depth (one end
@@ -45,7 +45,10 @@ def build(name, img, mask, depth, glow, height, texh=2048, cells=90, profile='ro
     n_, lab, st, _ = cv2.connectedComponentsWithStats(mb); mb = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
     upt = height / texh                            # (game units per texel)
     # the texture: the piece's own texels carried out past its outline (the edge samples the piece, never the backdrop)
-    idx = nd.distance_transform_edt(mb == 0, return_distances=False, return_indices=True)
+    # (Dec 18, round 3: "in between the faces ... there's a black strip") rim > 0: the picture's own dark outline (its last few texels,
+    # shaded and blended with the backdrop) taken off too - the edge where front meets back is coloured from just inside it
+    src = cv2.erode(mb, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rim + 1, 2 * rim + 1))) if rim > 0 else mb
+    idx = nd.distance_transform_edt(src == 0, return_distances=False, return_indices=True)
     big = big[idx[0], idx[1]]
     f = big.astype(np.float32) / 255
     big = (np.clip(f + 0.45 * (f - cv2.GaussianBlur(f, (0, 0), 1.4)), 0, 1) * 255).astype(np.uint8)   # (crisp after the upscale)

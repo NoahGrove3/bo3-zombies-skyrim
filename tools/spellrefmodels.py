@@ -40,7 +40,14 @@ MOTION = {
     'summoner_undead_wolves': 'violet', 'summoner_undead_draugr': 'violet', 'summoner_undead_ghost': 'violet',
     'summoner_undead_wrathman': 'violet', 'summoner_undead_bonelord': 'violet', 'summoner_undead_dragonpriest': 'violet',
 }
+# (Dec 18: the six spells became the sickle's blade poisons - his pictures references/eleven2/poison_<name>.png, one take each; their
+# records keep the old spells' keys: nightshade = Bleed, firesalts = Weakness, frostsalts = Fire Oil, voidsalts = Drain, deathbell =
+# Paralysis, vampiredust = Frenzy) each lit the way its poison moves, flat like the touches
+POISONS = {'nightshade': ('bleed', 'glintsweep'), 'firesalts': ('weakness', 'orbit'), 'frostsalts': ('fireoil', 'fireflicker'),
+           'voidsalts': ('drain', 'orbit'), 'deathbell': ('paralysis', 'flash'), 'vampiredust': ('frenzy', 'sunpulse')}
+MOTION.update({f'alchemist_{k}': m for k, (_, m) in POISONS.items()})
 PICS = {f'spellsword_touch_{k}': ROOT / 'references/eleven2' / f'spellsword_{k}.png' for k in ('flame', 'frost', 'shock', 'sun', 'arcane', 'gale')}
+PICS.update({f'alchemist_{k}': ROOT / 'references/eleven2' / f'poison_{p}.png' for k, (p, _) in POISONS.items()})
 PICS.update({f'summoner_undead_{k}': ROOT / 'references/eleven2' / f'necro_{p}.png' for k, p in
              (('wolves', 'wolf'), ('draugr', 'draugr'), ('ghost', 'ghost'), ('wrathman', 'wrathman'), ('bonelord', 'bonelord'), ('dragonpriest', 'priest'))})
 
@@ -163,7 +170,7 @@ def build(name):
     J = sm.Job()
     # (Dec 18, his: "Stop making them spin ... there's no way to do it in Skyrim for spells ... keep them flat. Face up, because that's
     # the way they would be viewed") the touches' and summons' models a flat card facing the menu, no relief
-    V, UV, F, A = relief(a, flat=name.startswith(('spellsword_touch', 'summoner_undead')))
+    V, UV, F, A = relief(a, flat=name.startswith(('spellsword_touch', 'summoner_undead', 'alchemist_')))
     J.mesh('Spell', f'tex={sm.tex("ref_" + name)} color=1,1,1,1 scale=1.0 blend=add flip={GRID}x{GRID} fps={FPS} phase=0', V, UV, F, A)
     sm.build(f'{name}_1', J)
     print(name)
