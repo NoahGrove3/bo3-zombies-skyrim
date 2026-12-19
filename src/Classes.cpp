@@ -431,6 +431,8 @@ namespace coa::Classes
 		std::array<std::uint16_t, 4> g_wKills{};
 		std::array<std::uint32_t, 4> g_wTowns{};   // cities where a step was done (bits)
 		std::unordered_map<RE::FormID, RE::FormID> g_lastHit;  // a foe -> what you last hit it with
+		struct Blow { RE::FormID src = 0; bool power = false; std::chrono::steady_clock::time_point at{}; };
+		std::unordered_map<RE::FormID, Blow> g_blow;   // a foe -> your last blow on it (kept past its death: Director's ragdoll reads it)
 		std::unordered_set<RE::FormID> g_powerHit;  // foes your last blow on was a power attack (the Spellsword's resonance)
 		std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> g_lastBlade;  // a foe -> when your blade last struck it
 		std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> g_flaskMark;  // (the Alchemist) a foe -> when a flask's burst last caught it
@@ -1914,6 +1916,13 @@ namespace coa::Classes
 	}
 
 	namespace { void MaceHit(RE::PlayerCharacter* a_p, RE::Actor* a_target, bool a_power); void DraugrHit(RE::Actor* a_target); void SwordImbueHit(RE::Actor* a_target, const RE::TESForm* a_src, bool a_power); }
+	bool LastBlow(RE::FormID a_foe, RE::FormID& a_src, bool& a_power, float a_within)
+	{
+		const auto it = g_blow.find(a_foe);
+		if (it == g_blow.end() || std::chrono::duration<float>(std::chrono::steady_clock::now() - it->second.at).count() > a_within) return false;
+		a_src = it->second.src, a_power = it->second.power;
+		return true;
+	}
 	void NoteHit(RE::Actor* a_target, RE::FormID a_source, bool a_power)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -1926,6 +1935,8 @@ namespace coa::Classes
 		if (blade) g_lastBlade[a_target->GetFormID()] = std::chrono::steady_clock::now();
 		if (g_lastBlade.size() > 400) g_lastBlade.clear();
 		g_lastHit[a_target->GetFormID()] = a_source;
+		g_blow[a_target->GetFormID()] = { a_source, a_power, std::chrono::steady_clock::now() };   // (Dec 19: the ragdoll's force by what killed it)
+		if (g_blow.size() > 400) g_blow.clear();
 		if (a_power) g_powerHit.insert(a_target->GetFormID()); else g_powerHit.erase(a_target->GetFormID());
 		if (static int said = 0; said++ < 300) logger::info("hit: you struck {} with {} ({}, foe {})", a_target->GetName(), src ? src->GetName() : "?", a_power ? "power" : "light", Director::IsFoe(a_target));   // (Dec 8: every blow of yours logged)
 		if (!Director::IsFoe(a_target) || a_target->IsDead()) return;

@@ -465,7 +465,8 @@ namespace coa
 		// (Noah: the altar's rows keep their roll) what a class row won, given when it is taken off the altar after the roll
 		// a class row's win: its name, how it is given, and what the altar's reel turns through before landing on it (reel[at])
 		void             OnKill(bool a_bySummon, RE::Actor* a_dying, RE::Actor* a_killer = nullptr);  // you (or your summon) killed a foe: what you hold trains, the wonder trial counts
-		void             NoteHit(RE::Actor* a_target, RE::FormID a_source, bool a_power);  // your blow (what killed it; the wonders' on-hit)
+		void             NoteHit(RE::Actor* a_target, RE::FormID a_source, bool a_power);
+		bool             LastBlow(RE::FormID a_foe, RE::FormID& a_src, bool& a_power, float a_within);   // (Dec 19) your last blow on it, if within the seconds  // your blow (what killed it; the wonders' on-hit)
 		bool             OnCast(RE::FormID a_spell);   // the Tome of the Six Fires
 		void             NoteCast(RE::FormID a_spell); // a summon spell: called up here if Skyrim's own didn't come
 		bool             IsOwnSummon(RE::Actor* a_actor);

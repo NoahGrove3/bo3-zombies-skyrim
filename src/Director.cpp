@@ -112,8 +112,48 @@ namespace coa
 			RE::ActorHandle handle;
 			float           age;
 			int             tries = 0;
+			float           force = 1.0f, zoff = 55.0f;   // (Dec 19, his picks "Force by weapon": how hard and from how high the death throws it)
 		};
 		std::vector<Settle> g_settle;
+		// (Noah, Dec 19: "make the zombies ragdoll more effective on enemy kills" - his picks Force by weapon, Fix stiff/odd falls, Limp at
+		// once) the killing blow sets the throw: light swings crumple them, heavies and two-handers throw them, daggers barely move them, arrows
+		// snap them back from the head, spells by element (frost drops them, shock jolts, fire and sun throw, wind and shouts launch)
+		Settle DeathThrow(RE::Actor* a_dead, RE::ActorHandle a_h)
+		{
+			Settle st{ a_h, 0.0f };
+			RE::FormID src = 0;
+			bool power = false;
+			const char* why = "default";
+			if (Classes::LastBlow(a_dead->GetFormID(), src, power, 1.5f)) {
+				auto* f = RE::TESForm::LookupByID(src);
+				if (auto* w = f ? f->As<RE::TESObjectWEAP>() : nullptr) {
+					using T = RE::WEAPON_TYPE;
+					switch (w->GetWeaponType()) {
+					case T::kOneHandDagger: st.force = power ? 0.9f : 0.5f, st.zoff = 45.0f, why = "dagger"; break;
+					case T::kTwoHandSword:
+					case T::kTwoHandAxe:    st.force = power ? 2.4f : 1.5f, st.zoff = 70.0f, why = power ? "two-hander heavy" : "two-hander"; break;
+					case T::kBow:
+					case T::kCrossbow:      st.force = 1.3f, st.zoff = 120.0f, why = "arrow"; break;
+					case T::kStaff:         st.force = 1.2f, why = "staff"; break;
+					case T::kHandToHandMelee: st.force = power ? 1.4f : 0.8f, why = "fists"; break;
+					default:                st.force = power ? 1.7f : 0.6f, st.zoff = power ? 60.0f : 40.0f, why = power ? "heavy" : "light"; break;
+					}
+				} else if (f && f->Is(RE::FormType::Shout)) {
+					st.force = 3.0f, st.zoff = 40.0f, why = "shout";
+				} else if (auto* m = f ? f->As<RE::MagicItem>() : nullptr) {
+					const std::string nm = m->GetName();
+					auto* e = m->GetCostliestEffectItem();
+					const auto rv = e && e->baseEffect ? e->baseEffect->data.resistVariable : RE::ActorValue::kNone;
+					if (nm.find("Gale") != std::string::npos || nm.find("Wind") != std::string::npos || nm.find("Force") != std::string::npos) st.force = 3.0f, st.zoff = 40.0f, why = "wind";
+					else if (rv == RE::ActorValue::kResistFire) st.force = 1.4f, why = "fire";
+					else if (rv == RE::ActorValue::kResistFrost) st.force = 0.6f, st.zoff = 35.0f, why = "frost";
+					else if (rv == RE::ActorValue::kResistShock) st.force = 1.6f, st.zoff = 80.0f, why = "shock";
+					else st.force = 1.2f, why = "spell";
+				}
+			}
+			if (static int told = 0; told++ < 60) logger::info("ragdoll: {:08X} thrown by {} (force {:.1f}, from {:.0f} up)", a_dead->GetFormID(), why, st.force, st.zoff);
+			return st;
+		}
 		struct Floater { RE::ActorHandle h; float age = 0; int stage = 0; };
 		std::vector<Floater> g_floaters;   // (the dead watched a moment for a body left hanging in the air)
 		std::unordered_map<RE::FormID, std::size_t> g_ours;  // every undead we raised -> enemy row
@@ -3250,7 +3290,7 @@ namespace coa
 				} else if (a->IsDead()) {
 					g_corpses.push_back(it->handle);
 					g_fading.push_back({ it->handle, Settings::CorpseSeconds() });  // the body lies there 10 s (MCM), then crumbles
-					g_settle.push_back({ it->handle, 0.0f });
+					g_settle.push_back(DeathThrow(a.get(), it->handle));
 					g_floaters.push_back({ it->handle });
 					Curse::OnUndeadDeath(a.get());
 					it = g_alive.erase(it);
@@ -3302,12 +3342,12 @@ namespace coa
 				away.z = 0;
 				away.Unitize();
 				// pushed from waist height behind: they fold and drop (a push from below the feet floated them up)
-				const RE::NiPoint3 from = a->GetPosition() - away * 60.0f + RE::NiPoint3{ 0, 0, 55.0f };
+				const RE::NiPoint3 from = a->GetPosition() - away * 60.0f + RE::NiPoint3{ 0, 0, c.zoff };
 				if (c.tries == 0) {
-					proc->KnockExplosion(a.get(), from, 1.6f * Gun::kRagdoll);   // (Noah, 2026-11-26: "they fling too far" - half as hard)
+					proc->KnockExplosion(a.get(), from, 1.6f * Gun::kRagdoll * c.force);   // (Noah, 2026-11-26: "they fling too far" - half as hard; Dec 19: scaled by the killing blow)
 					++c.tries;
-				} else if (c.age > 0.6f && !a->IsInRagdollState()) {
-					proc->KnockExplosion(a.get(), from, 3.0f + c.tries);
+				} else if (c.age > 0.3f && !a->IsInRagdollState()) {   // (Dec 19, "Fix stiff/odd falls": a body still standing is knocked again sooner, 0.3 s not 0.6)
+					proc->KnockExplosion(a.get(), a->GetPosition() - away * 60.0f + RE::NiPoint3{ 0, 0, 55.0f }, 3.0f + c.tries);
 					if (c.tries++ == 1) {
 						logger::info("night: knocked over a standing corpse");
 					}

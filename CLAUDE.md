@@ -1381,3 +1381,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Textures\CurseOfAlduin\lore\lore_NN.dds), an Echo Shard hovering and turning near each place, walked into to take (COA_MainLore bits;
   src/CurseMain.inl TickLore). The Pillar of Time: Alduin's Bane its first row (taken or forged again from the Pillar), and the focused
   row's picture (references/cards/pillar_*.png -> assets/ui/pillar_*.jpg) under the menu's title.
+- **Ragdolls by the killing blow (Dec 19, his picks):** "make the zombies ragdoll more effective on enemy kills" - **Force by weapon**, **Fix
+  stiff/odd falls**, **Limp at once**: the death's push scaled by your last blow on it (src/Director.cpp DeathThrow, Classes::LastBlow):
+  light 1H 0.6x low, heavy 1.7x, two-hander 1.5x / heavy 2.4x, dagger 0.5x, bow/crossbow 1.3x from the head, staff 1.2x, frost 0.6x low,
+  fire 1.4x, shock 1.6x high, wind/Gale/shouts 3x; a body still standing knocked again after 0.3 s (was 0.6). Logged as "ragdoll:".
