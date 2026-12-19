@@ -1373,3 +1373,6 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   trial's column in the altar's Trials section (assets/ui/trial_<id>.jpg, src/HudTally.inl) - installed with the game closed (build f2eb7c1).
   More pictures: whisper cards **one per quest (6)**, lore shards **painted scenes** at **the top of the shard's book page**, the Pillar of
   Time **its 4 rewards + Alduin's Bane** - prompts in notes/whisper_lore_pillar_prompts.md (he makes them; references/cards/<name>.png).
+- **Whisper and lore pictures in (Dec 19):** his six whisper pictures (references/cards/whisper_*.png) shown as a banner over each open
+  quest in the altar's Whispers tab (the curse's own cards get theirs where they begin) - assets/ui/whisper_*.jpg. His 12 lore shard
+  pictures saved as references/cards/lore_01..12.png (in the draft's order), for the shards' book pages when the shards are built.

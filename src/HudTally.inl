@@ -1344,9 +1344,25 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 			const bool op = s.whisperGroup == g && n > 0;
 			line(400 + g, L0, R0, 0, (op ? "- " : "+ ") + Eggs::GroupName(g), std::string(), n == 0 ? std::string("not yet heard") : fmt::format("{} heard", n), kTTxt, -1, n == 0);
 			if (!op) continue;
+			// (Noah, Dec 19: his pictures, "One per quest") the open quest's painting as a banner over its cards; in the altar's own
+			// group the curse's own cards (ids 7000 up) get their own banner where they begin
+			auto banner = [&](int a_pic) {
+				if (a_pic < 0 || a_pic > 5 || !g_whisperCards[a_pic]) return;
+				const float x0 = L0 + 2.0f * u, x1 = R0, bw = x1 - x0, bh = bw * 0.42f;
+				const float vis = (bh / bw) * (16.0f / 9.0f), v0 = 0.5f - vis * 0.5f;   // (a band across the 16:9 picture's middle)
+				const ImVec2 a0{ x0, y + 0.4f * u }, a1{ x1, y + 0.4f * u + bh };
+				dl->AddImageRounded(ImTextureID(reinterpret_cast<std::uintptr_t>(g_whisperCards[a_pic])), a0, a1, { 0.0f, v0 }, { 1.0f, v0 + vis }, IM_COL32(255, 255, 255, static_cast<int>(235 * bodyA)), 0.4f * u);
+				const ImU32 clear = IM_COL32(10, 8, 7, 0), deep = IM_COL32(10, 8, 7, static_cast<int>(150 * bodyA));
+				dl->AddRectFilledMultiColor({ a0.x, a1.y - bh * 0.35f }, a1, clear, clear, deep, deep);
+				dl->AddRect(a0, a1, IM_COL32(241, 200, 110, static_cast<int>(50 * bodyA)), 0.4f * u, 0, 0.06f * u);
+				y += bh + 1.0f * u;
+			};
+			banner(g);
+			bool mainShown = false;
 			for (int wi = 0; wi < static_cast<int>(s.whispers.size()); ++wi) {
 				const auto& w = s.whispers[wi];
 				if (w.group != g) continue;
+				if (g == 0 && w.id >= 7000 && w.id < 7100 && !mainShown) mainShown = true, banner(5);
 				const bool saying = s.whisperSpeaking == w.id;
 				line(300 + wi, L0 + 2.0f * u, R0, 0, w.title, saying ? std::string(s.whisperNamed ? "Felldir speaks..." : "The voice speaks...") : w.info, saying ? std::string("speaking") : std::string(), IM_COL32(170, 200, 245, 255));
 			}

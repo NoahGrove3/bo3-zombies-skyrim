@@ -53,6 +53,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_mapIcons = nullptr;  // the world map's marker icons, an 8x8 atlas (tools/mapicons.py)
 		ID3D11ShaderResourceView* g_itemEmblems = nullptr;    // (Noah, Dec 14: each altar row its own emblem - tools/altaremblems.py, 8 x 4, in colour, with the tabs)
 		ID3D11ShaderResourceView* g_paintedIcons = nullptr;   // (Noah, Dec 6 pick: painted kit, Armory and Dragon Glider icons - tools/paintedicons.py, 8 x 1)
+		ID3D11ShaderResourceView* g_whisperCards[6]{};      // (Dec 19, his pictures) the Whispers' quests: 0 the altar's own, 1-4 the wonders' (Eggs order), 5 the curse's own
 		ID3D11ShaderResourceView* g_trialCards[12]{};       // (Dec 19, his pictures) each trial's card painting, faded behind its column (trial_<id>.jpg)
 		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
 		ID3D11ShaderResourceView* g_tallyTex = nullptr;   // (Noah, Nov 28: the tallies as carved runes) 4 groove strokes (tools/tallytex.py)
@@ -6344,6 +6345,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const std::wstring tp = L"Data\\Interface\\CurseOfAlduin\\trial_" + std::wstring(gen::kTrials[i].id.begin(), gen::kTrials[i].id.end()) + L".jpg";
 				DirectX::CreateWICTextureFromFile(g_device, g_context, tp.c_str(), nullptr, &g_trialCards[i]);
 			}
+			static constexpr const wchar_t* kWhisperPic[6] = { L"altar", L"ossuary", L"spear", L"wand", L"forging", L"main" };
+			for (int i = 0; i < 6; ++i)
+				DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\whisper_") + kWhisperPic[i] + L".jpg").c_str(), nullptr, &g_whisperCards[i]);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\paintedicons.png", nullptr, &g_paintedIcons);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\itememblems.png", nullptr, &g_itemEmblems);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\bloodmoon.png", nullptr, &g_moon);
