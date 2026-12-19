@@ -147,7 +147,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		}
 
 		// (Dec 19: the stone title) its carved letters and the green light in their cracks, and the light-adding blend that light is laid on with
-		ID3D11ShaderResourceView *g_mTitle = nullptr, *g_mTitleGlow = nullptr;
+		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr;
 		ID3D11BlendState* g_addBlend = nullptr;
 		void AddOn(const ImDrawList*, const ImDrawCmd*)
 		{
@@ -5155,7 +5155,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
-				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title.png", &g_mTitle }, { L"menu2_title_glow.png", &g_mTitleGlow } })
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title.png", &g_m2Title }, { L"menu2_title_glow.png", &g_m2TitleGlow } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
 			}
@@ -5424,7 +5424,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float br = 0.85f + 0.15f * std::sin(now * 1.2f);
 				// (Noah, Nov 27: "behind the curse of alduin text it looks blocky") its glow is a soft warm haze behind the words and a
 				// thin halo close round them - no longer eight wide copies of the title
-				if (!(g_menu2 && g_mTitle)) {
+				if (!(g_menu2 && g_m2Title)) {
 					const float tw = TMeasure(tf, 3.4f * u, "THE CURSE OF ALDUIN", 0.28f).x;
 					const float cy = y + 1.7f * u, hx = tw * 0.62f, hy = 3.2f * u;
 					const ImU32 hz = IM_COL32(gr, gg, gb, static_cast<int>(52 * br * in)), clr = IM_COL32(gr, gg, gb, 0);
@@ -5436,16 +5436,16 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// (Noah, Dec 19: "make 'The Curse Of Alduin' text 3D that look like stone with cracks and a green pulsing glow in the cracks") the
 				// title carved in stone (tools/titlestone.py: Cinzel Bold, bevelled, cut deep, cracked), its letters' ink the width the words
 				// would have; the green light in its cracks laid on as light, pulsing slowly
-				if (g_menu2 && g_mTitle) {
+				if (g_menu2 && g_m2Title) {
 					constexpr float kIx0 = 63, kIx1 = 3497, kIy0 = 91, kIW = 3563, kIH = 330;
 					const float tw = TMeasure(tf, 3.4f * u, "THE CURSE OF ALDUIN", 0.28f).x, sc = tw / (kIx1 - kIx0);
 					const ImVec2 p0{ W * 0.5f - tw * 0.5f - kIx0 * sc, y + 0.25f * u - kIy0 * sc }, p1{ p0.x + kIW * sc, p0.y + kIH * sc };
-					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_mTitle)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * in)));
-					if (g_mTitleGlow) {
+					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Title)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * in)));
+					if (g_m2TitleGlow) {
 						const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f);
 						const float g = (0.35f + 0.65f * pulse * pulse) * in;
 						fg->AddCallback(AddOn, nullptr);
-						fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_mTitleGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * g)));
+						fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2TitleGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * g)));
 						fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
 					}
 				} else
