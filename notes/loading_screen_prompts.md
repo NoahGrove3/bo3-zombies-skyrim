@@ -20,3 +20,12 @@ subject, the lower right corner kept dark and quiet, no text, no letters, no log
 8. The Echo of Alduin - A colossal ghostly black dragon made of storm and shadow coiling around the snowy summit of the Throat of the World, green lightning in its wings.
 9. The Wonders - Four legendary weapons on stone pedestals in a torch-lit crypt: a bone greatsword with violet runes, a spectral spear, a wand with a glowing glass orb, and a golden-runed katana.
 10. Dawn - A tired warrior sitting on the steps of a freed altar as the sun rises over the mountains, the night's undead crumbling into ash around them, the last green light fading from the sky.
+
+## The menu title logo (Dec 19)
+ElevenLabs' moderation blocked my own tries (the prompt named other games). His prompt, with no brand names:
+"A fantasy game title logo that reads exactly THE CURSE OF ALDUIN on one line, in large carved capital letters with classic Roman
+serifs. The letters are thick ancient dark grey stone, fully three-dimensional, with deep bevelled edges, chiselled sides, weathered
+chips and a little frost in the grooves. Jagged cracks run through every letter, and the cracks glow from inside with a sickly
+poison-green light that spills softly onto the stone around them. Beneath the words, a small carved stone ornament of a coiled dragon
+and runes, cracked with the same green glow. Dark northern fantasy, cinematic title-card quality, crisp and highly detailed, centred
+with a margin all round, on a plain flat pure black background. No scenery, no other text, no border."

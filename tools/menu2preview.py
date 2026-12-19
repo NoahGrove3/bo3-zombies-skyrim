@@ -130,8 +130,11 @@ for fr in range(FPS * SECS):
     pim = Image.fromarray((imf * 255).astype(np.uint8)[..., ::-1]).convert('RGBA')
     dr = ImageDraw.Draw(pim)
     sel = int(t / 2) % len(WORDS)
+    gl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).text((W * 0.075 + 8, H * 0.36 + sel * 46), WORDS[sel], font=fW, fill=(255, 185, 70, 255))
+    gl = gl.filter(ImageFilter.GaussianBlur(6)); pim = Image.alpha_composite(pim, gl); pim = Image.alpha_composite(pim, gl.filter(ImageFilter.GaussianBlur(2)))
+    dr = ImageDraw.Draw(pim)
     for i, wd in enumerate(WORDS):
-        dr.text((W * 0.075 + (8 if i == sel else 0), H * 0.36 + i * 46), wd, font=fW, fill=(120, 245, 160) if i == sel else (205, 214, 220))
+        dr.text((W * 0.075 + (8 if i == sel else 0), H * 0.36 + i * 46), wd, font=fW, fill=(255, 214, 120) if i == sel else (205, 214, 220))
     ff.stdin.write(np.asarray(pim.convert('RGB'))[..., ::-1].tobytes())
 ff.stdin.close(); ff.wait()
 print(out)

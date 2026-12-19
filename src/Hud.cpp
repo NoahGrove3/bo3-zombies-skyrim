@@ -5481,8 +5481,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// (Noah, Nov 27: "the selection options in the menu should be larger")
 			const float fs = 1.3f * u, track = 0.42f, rowH = 2.15f * u;
 			ImFont* const wf = g_menu2 && g_cinzel ? g_cinzel : HF();   // (Dec 19: the new scene's words in Cinzel, pale silver, the chosen one curse green)
-			const ImU32 wTxt = g_menu2 ? IM_COL32(205, 214, 220, 235) : kTTxt, wAcc = g_menu2 ? IM_COL32(120, 245, 160, 255) : kTAcc;
-			const int wr = g_menu2 ? 60 : 232, wg = g_menu2 ? 210 : 90, wb = g_menu2 ? 120 : 40;
+			const ImU32 wTxt = g_menu2 ? IM_COL32(205, 214, 220, 235) : kTTxt, wAcc = g_menu2 ? IM_COL32(255, 214, 120, 255) : kTAcc;   // (Noah, Dec 19: "Make the selected menu button glow a brighter gold")
+			const int wr = g_menu2 ? 255 : 232, wg = g_menu2 ? 185 : 90, wb = g_menu2 ? 70 : 40;
 			const float top = g_menu2 ? H * 0.36f : H * 0.30f + kTallyTitleGap * u + 1.5f * u;   // (under the title's orange line; Dec 19: the new scene's words down the left)
 			const float lx = W * 0.075f;   // (the new scene: the words' left edge)
 			static std::vector<float> glow;
@@ -5505,8 +5505,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				auto mix = [&](int sh) { const float a = static_cast<float>((base >> sh) & 0xFF), b = static_cast<float>((wAcc >> sh) & 0xFF); return static_cast<ImU32>(a + (b - a) * glow[i]) << sh; };
 				const ImU32 col = Fade(mix(IM_COL32_R_SHIFT) | mix(IM_COL32_G_SHIFT) | mix(IM_COL32_B_SHIFT) | mix(IM_COL32_A_SHIFT), in);
 				const float br = 0.8f + 0.2f * std::sin(now * 3.0f);
-				if (g_menu2) TText(fg, wf, fs, { lx + (1.0f - ease) * -0.8f * u + glow[i] * 0.5f * u, y }, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
-				else TTextC(fg, wf, fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
+				if (g_menu2) TText(fg, wf, fs, { lx + (1.0f - ease) * -0.8f * u + glow[i] * 0.5f * u, y }, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>((g_menu2 ? 255 : 200) * glow[i] * br * in)) : 0, 0.8f * u * glow[i]);
+				else TTextC(fg, wf, fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>((g_menu2 ? 255 : 200) * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
 			}
 			if (hovered >= 0 && hovered != lastHover && !entries[hovered].sel) PressMainList(mv, entries[hovered].index, false);
 			lastHover = hovered;
