@@ -5276,6 +5276,7 @@ namespace coa
 				// (Noah: "the abilities also don't work for this weapon" - a speed taken off for a while is put back by the night's own
 				// pacing of the dead) held as a web holds them, which the night respects
 				Director::Web(a_t->GetPosition(), 45.0f, 2.0f, 97.0f, false);
+				MarkDebuff(a_t, kDebuffParalysis, 2.0f);   // (Dec 18: its emblem over the bar - shackled)
 				LightningArc(pp + RE::NiPoint3{ 0, 0, 80.0f }, Chest(a_t), 0.0f);
 				ElemBurst(6, Chest(a_t), 0.4f, 0.0f, 0.5f);
 				if (heavy) {
@@ -5291,6 +5292,7 @@ namespace coa
 			case 1:   // Nahkriin's Mistblade: blinded (slowed, their blows weak); heavy - a fog where they wander lost
 				Director::Web(a_t->GetPosition(), 45.0f, 3.0f, 45.0f, false);
 				ForAWhile(a_t, RE::ActorValue::kAttackDamageMult, -0.5f, 3.0f);
+				MarkDebuff(a_t, kDebuffFrost, heavy ? 6.0f : 3.0f);   // (Dec 18: blinded - slowed, its blows weak)
 				// (Noah: you couldn't see it work) the blinded wrapped in pale mist while it lasts
 				if (auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kHallGhostShader, gen::kPlugin)) a_t->ApplyEffectShader(fx, heavy ? 6.0f : 3.0f);
 				Motes(3, tp, 0.5f, 2.0f);
@@ -5332,6 +5334,7 @@ namespace coa
 				// freezes it solid, held so while it lives - until a power attack shatters it
 				Mark(g_frozen, a_t, 3600.0f);
 				GlacierHold(a_t->GetHandle());
+				MarkDebuff(a_t, kDebuffFrozen, 3.0f);   // (Dec 18: its emblem)
 				ElemBurst(1, Chest(a_t), 0.5f, 0.0f, 0.5f);
 				if (heavy) {
 					for (auto* f : Foes(pp, 600.0f)) {
@@ -5344,6 +5347,7 @@ namespace coa
 				}
 				break;
 			case 4: {   // Otar's Storm Blade: lightning leaps to two more; heavy - lightning arcs out all round you
+				MarkDebuff(a_t, kDebuffShock, 1.5f);   // (Dec 18: its emblem)
 				int n = 0;
 				for (auto* f : Foes(tp, 450.0f)) {
 					if (f == a_t || n >= 2) continue;
@@ -5393,6 +5397,7 @@ namespace coa
 						ForAWhile(f, RE::ActorValue::kAttackDamageMult, -0.4f, 8.0f);
 						Director::Web(f->GetPosition(), 45.0f, 8.0f, 30.0f, false);
 						ForAWhile(f, RE::ActorValue::kDamageResist, -150.0f, 8.0f);
+						MarkDebuff(f, kDebuffWeak, 8.0f);   // (Dec 18: weakened by the wail)
 					}
 					ElemBurst(4, pp + RE::NiPoint3{ 0, 0, 60.0f }, 1.6f, 0.0f, 0.8f);
 					BlastSound("light", pp, 0.9f);
@@ -5401,6 +5406,7 @@ namespace coa
 			}
 			case 7:   // Hevnoraak's Sealbreaker: armour shattered; heavy - a shockwave through the ground
 				ForAWhile(a_t, RE::ActorValue::kDamageResist, -200.0f, 8.0f);
+				MarkDebuff(a_t, kDebuffWeak, 8.0f);   // (Dec 18: armour shattered - its emblem)
 				if (heavy) {
 					AreaHurt(pp, 520.0f, 1.4f, "");
 					for (auto* f : Foes(pp, 520.0f)) Knock(f, 0.9f);
@@ -5411,6 +5417,7 @@ namespace coa
 				// (Noah: "the night caller scythe abilities don't work" - Paralysis set by hand lays no one down) held where they
 				// stand, as a web holds them, wrapped in the dream's pale mist
 				Director::Web(a_t->GetPosition(), 45.0f, 1.5f, 97.0f, false);
+				MarkDebuff(a_t, kDebuffParalysis, 1.5f);   // (Dec 18: asleep - its emblem)
 				if (auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kHallGhostShader, gen::kPlugin)) a_t->ApplyEffectShader(fx, 1.5f);
 				Motes(6, tp, 0.5f, 2.0f);
 				if (heavy) {
@@ -5418,6 +5425,7 @@ namespace coa
 					for (auto* f : Foes(at, 420.0f)) {
 						Director::Web(f->GetPosition(), 45.0f, 6.0f, 60.0f, false);
 						ForAWhile(f, RE::ActorValue::kAttackDamageMult, -0.5f, 6.0f);
+						MarkDebuff(f, kDebuffFrost, 6.0f);   // (Dec 18: slowed in the nightmare fog)
 						if (auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kHallGhostShader, gen::kPlugin)) f->ApplyEffectShader(fx, 6.0f);
 						f->StopCombat();
 					}

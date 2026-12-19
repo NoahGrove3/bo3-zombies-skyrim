@@ -1247,6 +1247,7 @@ namespace coa::Tablet
 			Gun::ElemBurst(6, Mid(a_target), 0.3f, 0.0f, 0.4f);
 		} else if (id == "wyrmtooth") {   // its hits bleed; a heavy sweep - the shockwave, the dead within 8 m staggered
 			Gun::Burn(a_target, S * 0.07f, 4.0f, -1);
+			Gun::MarkDebuff(a_target, Gun::kDebuffBleed, 4.0f);   // (Dec 18: its emblem - it bleeds)
 			Gun::ElemBurst(11, Mid(a_target), 0.35f, 0.0f, 0.5f);
 			if (a_power && g_splitCool <= 0 && p) {
 				g_splitCool = 1.5f;

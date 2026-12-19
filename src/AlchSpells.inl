@@ -490,11 +490,13 @@ void CarrierSweep(float a_delta)
 }
 
 void TickPoisons(float a_delta);   // (below, Dec 18)
+void TickCoatLook();
 void TickAlchSpells(float a_delta)
 {
 	CarrierSweep(a_delta);
 	g_alchClock += a_delta;
 	TickPoisons(a_delta);
+	TickCoatLook();
 	AlchPatch();
 	if (g_alchPending.kind >= 0 && (g_alchPending.wait -= a_delta) <= 0) {
 		const int k = g_alchPending.kind;
@@ -727,5 +729,40 @@ void TickPoisons(float a_delta)
 	if (g_coat.k >= 0 && g_coat.until <= g_alchClock) {   // (worn off: back to the acid)
 		logger::info("alchemist: the {} coat wore off - the sickle's acid again", kAlchName[g_coat.k]);
 		g_coat = {};
+	}
+}
+
+// (Dec 18, his pick "my suggested set": each coat its own colour and particles on the blade - tools/coatfx.py fx/coat_<poison>.nif, real
+// Skyrim particle systems born on the sickle's own edge points, so it is hung on the sickle's hand node as the sickle itself is (same frame))
+struct CoatLook { std::array<RE::NiPointer<RE::NiAVObject>, 2> obj{}; int k = -1; };
+CoatLook g_coatLook;
+void TickCoatLook()
+{
+	auto* p = RE::PlayerCharacter::GetSingleton();
+	if (!p) return;
+	int  k = CoatNow();
+	bool left = false, found = false;
+	for (bool l : { false, true }) if (auto* f = p->GetEquippedObject(l); f && SwordClass(f) == 2) { left = l, found = true; break; }
+	if (!found || !p->AsActorState()->IsWeaponDrawn() || p->IsDead()) k = -1;
+	if (k != g_coatLook.k) {
+		for (auto& o : g_coatLook.obj) if (o && o->parent) o->parent->DetachChild2(o.get());
+		g_coatLook = {};
+		g_coatLook.k = k;
+		if (k >= 0) for (auto& o : g_coatLook.obj) o = Gun::LoadModel(fmt::format("CurseOfAlduin\\fx\\coat_{}.nif", kPoisonKey[k]));
+	}
+	if (k < 0) return;
+	for (int v = 0; v < 2; ++v) {
+		auto& o = g_coatLook.obj[v];
+		auto* root = p->Get3D(v == 1);
+		auto* wn = root ? root->GetObjectByName(left ? "SHIELD" : "WEAPON") : nullptr;
+		auto* node = wn ? wn->AsNode() : nullptr;
+		if (!o || !node) { if (o && o->parent) o->parent->DetachChild2(o.get()); continue; }
+		if (o->parent != node) {
+			if (o->parent) o->parent->DetachChild2(o.get());
+			node->AttachChild(o.get(), true);
+			o->local = RE::NiTransform{};
+			RE::NiUpdateData u;
+			o->Update(u);
+		}
 	}
 }

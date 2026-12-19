@@ -257,7 +257,8 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 	auto rows = ReadList(mv, L.items, sel, false);
 	if (sel < 0 || sel >= static_cast<int>(rows.size()) || !rows[sel].form) return;
 	const int tier = TierOfItem(RE::TESForm::LookupByID(rows[sel].form));
-	if (tier < 0) return;
+	const auto dbl = DebuffsOfItem(RE::TESForm::LookupByID(rows[sel].form));   // (Dec 18: the debuffs it lays, under its name)
+	if (tier < 0 && dbl.empty()) return;
 	// where its name stands on the card: the card's name field's bounds, from the movie, put on the screen
 	float cx = size.x * 0.7335f, cy = size.y * 0.698f;
 	{
@@ -289,6 +290,11 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 	}
 	auto* dl = ImGui::GetForegroundDrawList();
 	const float u = TU(size), dr = 0.3f * u, gap = 1.05f * u;
+	if (!dbl.empty()) {   // (under the dots, as wide as the card's middle)
+		const float half = std::min(9.0f * u, size.x * 0.12f);
+		DrawDebuffRows(dl, dbl, cx - half, cx + half, cy + (tier >= 0 ? 0.8f * u : 0.2f * u), u);
+	}
+	if (tier < 0) return;
 	for (int i = 0; i < 3; ++i) {
 		const ImVec2 c{ cx + (i - 1) * gap, cy };
 		dl->AddCircleFilled(c, dr + 0.12f * u, IM_COL32(8, 5, 3, 200), 16);
@@ -427,6 +433,11 @@ void TallyItemMenu(RE::UI* a_ui, ImVec2 size, int a_clicks, bool a_magic)
 		const float ph = 6.6f * u;
 		const float py0 = py1 - ph;
 		dl->AddRectFilledMultiColor({ px0, py0 }, { px1, py1 }, IM_COL32(12, 7, 4, 0), IM_COL32(12, 7, 4, 190), IM_COL32(12, 7, 4, 190), IM_COL32(12, 7, 4, 0));
+		// (Dec 18, his: each debuff it lays - his emblem, its name, what it does and how long - above the card)
+		if (const auto dbl = DebuffsOfItem(r.form ? RE::TESForm::LookupByID(r.form) : nullptr); !dbl.empty()) {
+			const float hh = 1.75f * u * static_cast<float>(dbl.size()) + 0.4f * u;
+			DrawDebuffRows(dl, dbl, px0, px1, py0 - hh - 0.3f * u, u);
+		}
 		dl->AddRectFilled({ px0 + 2.0f * u, py0 }, { px1, py0 + 0.06f * u }, IM_COL32(232, 112, 63, 110));
 		const ImU32 rc = RowRarity(r.form);
 		std::string nm = Upper(r.text);

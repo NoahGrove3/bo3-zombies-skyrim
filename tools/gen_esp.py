@@ -1862,6 +1862,7 @@ GUIDE_KEEP = ['The Dragon', 'The Reliquary', 'The Wonder Weapons', 'The Three Dr
 def guide_chapters(cls):
     out = [(c['title'], '', c['paras']) for c in cls['chapters']]
     out.insert(1, (G['progressTitle'], '@progress', []))   # (second: right after who you are)
+    out.insert(2, ('Debuffs', '@debuffs', []))   # (Dec 18, his pick "A legend page": every debuff's emblem, name and what it does - drawn by src/Hud.cpp)
     out += [(c['title'], '', c['paras']) for c in G['shared'][:-1]]
     return out
 def guide_tail():
@@ -1869,7 +1870,7 @@ def guide_tail():
 def class_book_text(cls, extra):
     out = ["<font face='$HandwrittenFont'>", f"<p align='center'><font size='28'>{cls['book'].upper()}</font></p>"]
     for title, image, paras in guide_chapters(cls) + extra + guide_tail():
-        if image == '@progress':
+        if image in ('@progress', '@debuffs'):
             continue
         out += ['[pagebreak]', f"<p align='center'><font size='24'>{title}</font></p>"] + [f'<p>{q}</p>' for q in paras]
     return '\n'.join(out + ['</font>'])

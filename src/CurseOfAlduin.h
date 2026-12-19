@@ -443,6 +443,7 @@ namespace coa
 		void TickMagicCard();   // (Dec 15) a spell card that reads "undefined" filled with its own words
 		void TickItemCard();   // (Noah: the swords' item cards "way too long" - each tier's card tells only what it is and what that tier does; the charge bar hidden)
 		int              Get();            // -1 none chosen yet
+		int              SickleCoat();     // (Dec 18) the blade poison on the sickle now (0 Bleed .. 5 Frenzy), -1 its acid
 		RE::TESObjectARMO* Underwear();    // (Noah: no bare body) Underwear.esp's bra and underwear
 		void             DressUnder(bool a_anySex = false);  // nothing on the body slot: the underwear goes on (women; anyone with a_anySex)
 		bool             Open();           // the class picker is up

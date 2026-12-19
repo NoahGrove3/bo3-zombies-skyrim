@@ -702,7 +702,12 @@ namespace coa::WeaponFx
 				bool rapier = false;
 				for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("Rapier_")) { rapier = true; break; }
 				const int rel = rapier ? Classes::SpellswordElement() : -1;
-				GlowGate(host, (!cls || tier >= 1) && (!rapier || rel >= 0));
+				// (Dec 18: the Alchemist's blade poisons - "replaces its acid": while a coat is on the sickle its acid looks (the tier wraps and
+				// particles) are put out; the coat's own look is hung on the blade by src/AlchSpells.inl TickCoatLook)
+				bool sickle = false;
+				for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("sickle_et")) { sickle = true; break; }
+				const bool coated = sickle && Classes::SickleCoat() >= 0;
+				GlowGate(host, (!cls || tier >= 1) && (!rapier || rel >= 0) && !coated);   // (Dec 18: under a coat, the acid's green glow out too)
 				if (rapier && rel >= 0 && rel <= 5) {
 					static const float kEl[6][3] = { { 1.0f, 0.45f, 0.12f }, { 0.62f, 0.86f, 1.0f }, { 0.55f, 0.72f, 1.0f },
 						{ 1.0f, 0.8f, 0.35f }, { 0.55f, 0.5f, 1.0f }, { 0.86f, 0.9f, 0.95f } };
@@ -724,7 +729,7 @@ namespace coa::WeaponFx
 					if (!n.starts_with("PSYS_t") || n.size() < 9) continue;
 					const int need = cls ? std::max(n[6] - '0', 2) : n[6] - '0';
 					const bool fightOnly = n[8] == 'f';
-					bool show = tier >= need && (!fightOnly || fight);
+					bool show = tier >= need && (!fightOnly || fight) && !coated;
 					const auto pe = n.find("_el");   // (the Rapier's element sets: only the touch in the other hand)
 					if (pe != std::string_view::npos && pe + 3 < n.size() && n[pe + 3] >= '0' && n[pe + 3] <= '9') show = show && n[pe + 3] - '0' == Classes::SpellswordElement();
 					PsysFadeTo(ch.get(), show, a_dt);
@@ -749,7 +754,8 @@ namespace coa::WeaponFx
 					// hand it should be grey") <model>_et<n>_el<e>: the Rapier's look for the touch beside it (0 Flame .. 5 Gale, 9 none - silver)
 					const auto el = n.find("_el");
 					const bool elem = el != std::string_view::npos && el + 3 < n.size() && n[el + 3] >= '0' && n[el + 3] <= '9';
-					const int part = cls ? ClassPart(n, tier, fight, casting) : -1;
+					int part = cls ? ClassPart(n, tier, fight, casting) : -1;
+					if (coated && tiered && part > 0) part = 0;   // (the acid's wraps out under a coat)
 					if (part >= 0 && !n.starts_with("PSYS_t")) {
 						// (the glow shells breathe by their own controllers - shown or hidden whole, never faded over their breathing)
 						if (!cast && !tiered) { if (ch->GetAppCulled() != (part == 0)) ch->SetAppCulled(part == 0); }

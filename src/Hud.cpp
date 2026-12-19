@@ -55,6 +55,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_paintedIcons = nullptr;   // (Noah, Dec 6 pick: painted kit, Armory and Dragon Glider icons - tools/paintedicons.py, 8 x 1)
 		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
 		ID3D11ShaderResourceView* g_tallyTex = nullptr;   // (Noah, Nov 28: the tallies as carved runes) 4 groove strokes (tools/tallytex.py)
+		ID3D11ShaderResourceView* g_debuffIcons = nullptr;  // (Dec 18) his 13 debuff rune-coins, 4x4 cells of 256 (tools/emblems.py)
 		ID3D11ShaderResourceView* g_essence = nullptr;  // the Cursed Essence emblem: 11x10 flipbook of his video (tools/essence_video.py)
 		ID3D11ShaderResourceView* g_moon = nullptr;     // the night box's blood moon: 8x6 flipbook (tools/bloodmoon.py)
 		ID3D11ShaderResourceView* g_fire = nullptr;     // the shrine orb's purple magic fire: 16x8 flipbook (tools/magicfire.py)
@@ -786,16 +787,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// shipped): the Conjurer, the Destruction mage's fire orb, the Alchemist, the Battlemage. The card in focus - under
 			// the mouse, or chosen by keys / pad - eases wider and taller, its words fading in over a darkened foot; the others
 			// ease back to the painting and their name
-			static constexpr const wchar_t* kPic[4] = { L"Data\\Textures\\loreloadscreens\\MagicConjurer.dds", L"Data\\Textures\\loreloadscreens\\MagicSchoolDestruction.dds",
-				L"Data\\Textures\\loreloadscreens\\SkillAlchemyAlchemist.dds", L"Data\\Textures\\loreloadscreens\\MagicBattlemage.dds" };
-			static constexpr float kFocusX[4] = { 0.44f, 0.50f, 0.50f, 0.42f };   // where in each painting its figure stands
+			// (Noah, Dec 18: "I want to give my mod new menu music and new class pictures ... 11 lab pictures for each one that fit the
+			// class and what they use in class" - his pick "Hero in action", his own ElevenLabs pictures, references/classart/) our own
+			// paintings now, shipped with the mod (16:9, 2560 x 1440): Lore-Based Loading Screens is no longer needed for them
+			static constexpr const wchar_t* kPic[4] = { L"Data\\Interface\\CurseOfAlduin\\class_necromancer.jpg", L"Data\\Interface\\CurseOfAlduin\\class_battlemage.jpg",
+				L"Data\\Interface\\CurseOfAlduin\\class_alchemist.jpg", L"Data\\Interface\\CurseOfAlduin\\class_spellsword.jpg" };
+			static constexpr float kFocusX[4] = { 0.55f, 0.48f, 0.50f, 0.55f };   // where in each painting its figure stands
 			static ID3D11ShaderResourceView* pic[4]{};
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
 				for (int i = 0; i < 4; ++i) {
-					if (FAILED(DirectX::CreateDDSTextureFromFile(g_device, kPic[i], nullptr, &pic[i]))) pic[i] = nullptr;
-					logger::info("hud: class card {} painting {}", i, pic[i] ? "loaded" : "missing (Lore-Based Loading Screens) - a plain card");
+					if (FAILED(DirectX::CreateWICTextureFromFile(g_device, g_context, kPic[i], nullptr, &pic[i]))) pic[i] = nullptr;
+					logger::info("hud: class card {} painting {}", i, pic[i] ? "loaded" : "missing - a plain card");
 				}
 			}
 			dl->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 4, 8, 215));
@@ -839,8 +843,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float  w = xs[i + 1] - xs[i] - gap, ch = chS + (chB - chS) * e;
 				const ImVec2 a{ xs[i], cy0 - ch * 0.5f }, b{ a.x + w, a.y + ch };
 				Panel(dl, a, b, k, 0.75f + 0.25f * e);
-				if (pic[i]) {   // the painting, cropped to the card round its figure (the picture is the middle 2048 x 1152 of its texture)
-					const float v0 = 448.0f / 2048.0f, v1 = 1600.0f / 2048.0f, picAsp = 2048.0f / 1152.0f, asp = w / ch;
+				if (pic[i]) {   // the painting (16:9, its whole height), cropped to the card round its figure
+					const float v0 = 0.0f, v1 = 1.0f, picAsp = 16.0f / 9.0f, asp = w / ch;
 					const float uw = std::min(1.0f, asp / picAsp);
 					const float u0 = std::clamp(kFocusX[i] - uw * 0.5f, 0.0f, 1.0f - uw);
 					const int   lit = static_cast<int>(140 + 115 * eo);
@@ -3115,7 +3119,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							{ IM_COL32(245, 252, 255, 255), IM_COL32(120, 180, 230, 255) } };
 						int n = 0;
 						for (int d = 0; d < Gun::kDebuffKinds; ++d) if (b.debuffs & (1u << d)) ++n;
-						const float r = std::round(4.0f * k * sc), gap = std::round(3.0f * k * sc);
+						const float r = std::round((g_debuffIcons ? 7.0f : 4.0f) * k * sc), gap = std::round(3.0f * k * sc);   // (Dec 18: his emblems, read at a glance)
 						float nameH = 0;
 						if ((b.rank == 1 || b.rank == 2 || b.rank == 4) && !b.name.empty()) nameH = std::max(10.0f * k, 12.0f * k * sc) * 1.2f + 3 * k;
 						const float cy = a.y - 2 * k - nameH - r - 3 * k;
@@ -3123,8 +3127,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						for (int d = 0; d < Gun::kDebuffKinds; ++d) {
 							if (!(b.debuffs & (1u << d))) continue;
 							dl->AddCircleFilled({ x, cy }, r + 1.2f * k, Fade(IM_COL32(6, 6, 8, 200), al), 16);   // (a dark edge, so it reads on any sky)
-							dl->AddCircleFilled({ x, cy }, r, Fade(kPip[d][1], al), 16);
-							dl->AddCircleFilled({ x - r * 0.15f, cy - r * 0.2f }, r * 0.58f, Fade(kPip[d][0], al), 14);
+							if (g_debuffIcons) {   // (Dec 18: his rune-coin for it)
+								const float u = static_cast<float>(d % 4) * 0.25f, v = static_cast<float>(d / 4) * 0.25f;
+								dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_debuffIcons)), { x - r, cy - r }, { x + r, cy + r }, { u, v }, { u + 0.25f, v + 0.25f }, Fade(IM_COL32(255, 255, 255, 255), al));
+							} else {
+								dl->AddCircleFilled({ x, cy }, r, Fade(kPip[d][1], al), 16);
+								dl->AddCircleFilled({ x - r * 0.15f, cy - r * 0.2f }, r * 0.58f, Fade(kPip[d][0], al), 14);
+							}
 							// (Noah, Dec 12, 19:41: "make a thin white outline around the debuff emblem that drains smoothly for as long as the
 							// debuff lasts") a thin white ring, from the top round clockwise, as much of it as the debuff has left
 							if (const float left = b.debuffLeft[d]; left > 0.01f) {
@@ -6327,6 +6336,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\flame_ring.png", nullptr, &g_flame);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\menu_fire.png", nullptr, &g_fire);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\essence.png", nullptr, &g_essence);
+			DirectX::CreateWICTextureFromFile(g_device, g_context, L"Data\\Interface\\CurseOfAlduin\\debuffs.png", nullptr, &g_debuffIcons);   // (Dec 18: mip-mapped, drawn small)
 			DirectX::CreateWICTextureFromFile(g_device, g_context, L"Data\\Interface\\CurseOfAlduin\\tally.png", nullptr, &g_tallyTex);   // (Dec 10: mip-mapped, so its edges stay smooth drawn small)
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\altaricons.png", nullptr, &g_altarIcons);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\paintedicons.png", nullptr, &g_paintedIcons);
@@ -6502,6 +6512,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			return tex[a_index];
 		}
 
+#include "DebuffInfo.inl"   // (Dec 18: the debuffs' names, what they do, and who lays them)
 #include "HudMenus.inl"
 #include "HudTester.inl"
 		void DrawCodex(ImVec2 size, float now, int clicks)
@@ -6635,7 +6646,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					const bool   on = j == at, hv = hover(a, z);
 					dl->AddRectFilled(a, z, on ? kGold : hv ? IM_COL32(40, 37, 31, 240) : kCard);
 					if (!on) dl->AddRect(a, z, kLine, 0, 0, 1.0f * k);
-					const std::string t = ch.image == "@progress" ? "YOUR PROGRESS" : Upper(std::string(ch.title));
+					const std::string t = ch.image == "@progress" ? "YOUR PROGRESS" : ch.image == "@debuffs" ? "DEBUFFS" : Upper(std::string(ch.title));
 					Txt(dl, g_title, 18 * k, { a.x + 16 * k, a.y + 13 * k }, on ? IM_COL32(18, 17, 15, 255) : kParch, t);
 					if (hv && click) pickChapter(j), click = false;
 					ly += 54 * k;
@@ -6653,7 +6664,25 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				dl->PushClipRect({ pa.x - 2 * k, viewTop - 6 * k }, { pz.x + 2 * k, viewBot }, true);
 				float       y = viewTop - g_cxY;
 				const float w = pz.x - pa.x;
-				if (ch.image == "@progress") {
+				if (ch.image == "@debuffs") {
+					// (Dec 18, his pick "A legend page") every debuff: his emblem, its name, what it does
+					y += RichText(dl, "Each mark over a foe's health bar is a debuff on it; the white ring round it drains as it wears off. Your weapons' and spells' cards show which they lay and for how long.", { pa.x, y }, w, 19 * k, true) + 18 * k;
+					for (int d = 0; d < Gun::kDebuffKinds; ++d) {
+						const ImVec2 a{ pa.x, y }, z{ pa.x + w, y + 64 * k };
+						dl->AddRectFilled(a, z, kCard);
+						dl->AddRect(a, z, kLine, 0, 0, 1.0f * k);
+						const float r = 25 * k;
+						const ImVec2 c{ a.x + 18 * k + r, a.y + 32 * k };
+						if (g_debuffIcons) {
+							const float u0 = static_cast<float>(d % 4) * 0.25f, v0 = static_cast<float>(d / 4) * 0.25f;
+							dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_debuffIcons)), { c.x - r, c.y - r }, { c.x + r, c.y + r }, { u0, v0 }, { u0 + 0.25f, v0 + 0.25f });
+						}
+						Txt(dl, g_title, 20 * k, { c.x + r + 18 * k, a.y + 10 * k }, kParch, kDebuffNames[d].name);
+						Txt(dl, g_body, 15 * k, { c.x + r + 18 * k, a.y + 36 * k }, kMuted, kDebuffNames[d].does);
+						y += 72 * k;
+					}
+					g_cxH = y + g_cxY - viewTop;
+				} else if (ch.image == "@progress") {
 					const auto snap = Classes::Codex();
 					const int  bookCls = g_cxOpenBook - 1;
 					// the four tiles

@@ -1297,3 +1297,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   His picks (18:50): emblems from **ElevenLabs prompts** (mine, he makes the pictures, I cut the icons), style **Round rune-coin** (dark
   metal coin, rim, the symbol in its colour), shown **Over enemy bars, Weapon cards, Spell cards too, A legend page** (Dear Diary), card
   times **your real time** (e.g. "Burning 14 s (+10 Alchemist)"). Prompts in notes/debuff_emblem_prompts.md.
+  His 13 emblem pictures (Dec 18, 19:09) in references/emblems/<debuff>.png, cut by tools/emblems.py into assets/ui/debuffs.png (4x4
+  cells of 256, in Gun::DebuffKind order). Shown: over enemy bars (in place of the plain coins, 7 px radius at 1080p, the draining ring
+  kept), on weapon and spell cards (our Inventory/Magic card: rows above it; Dear Diary's card: under its name - src/DebuffInfo.inl), and a
+  Debuffs page in each class guide (Codex '@debuffs'). New debuff kinds: Bleed, Paralysis, Frenzy, Death Mark (was the Weakened pip) and
+  Frozen (was the Slowed pip); the Dragon Priest weapons' effects now show theirs (Keyhammer paralysis, Mistblade slowed, Glacier frozen,
+  Storm Blade shocked, Grief Blade and Sealbreaker weakened, Nightcaller paralysis/slowed); Wyrmtooth bleeds.
+  The coats' first reel (Dec 18, ~19:25, "Sickle poison coats.mp4"): **Too faint / small** and **Blade's green clashes**; his picks then:
+  the edge's green glass **Takes the coat's colour** (back to green on acid), and the coat cast **Hand passes over the blade**, **Posed in
+  code** (the free hand sweeps guard to tip in ~0.6 s, the coat lighting along the blade behind it).
+- **Class pictures and menu music (Dec 18, 19:52-20:32, his picks):** "I want to give my mod new menu music and new class pictures" -
+  the class picker's cards **Hero in action**, his own ElevenLabs pictures (references/classart/, prompts notes/class_art_prompts.md),
+  shipped as Data\Interface\CurseOfAlduin\class_<class>.jpg (2x, 2560 x 1440) in place of Lore-Based Loading Screens' paintings
+  (src/Hud.cpp DrawClassPicker); the menu music **Nordic epic + BO3 Zombies feel**, **Skyrim main menu**: his "The Shadow of Alduin"
+  (references/music/) as assets/music/mus_menu.wav (peak -2.4 dB, faded out over its last 4 s, looping) - installed Dec 18; the old
+  Broken Clock track kept at D:\un_tmp\backup_dec18\mus_menu_brokenclock.wav.
