@@ -1312,3 +1312,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (src/Hud.cpp DrawClassPicker); the menu music **Nordic epic + BO3 Zombies feel**, **Skyrim main menu**: his "The Shadow of Alduin"
   (references/music/) as assets/music/mus_menu.wav (peak -2.4 dB, faded out over its last 4 s, looping) - installed Dec 18; the old
   Broken Clock track kept at D:\un_tmp\backup_dec18\mus_menu_brokenclock.wav.
+- **While he gamed (Dec 18, 20:41-21:55, his picks):** commits now made without signing (his "Fix the commits"; the signing helper
+  was lost). Poison coats round 2 (tools/coatfx.py, tools/modelconv/coatshell): each coat carries the sickle's blade with its glass in
+  the coat's colour (the sickle's own blade hidden meanwhile), denser/brighter particles; the free hand sweeps guard to tip, posed in
+  code (Movement::PoseCoatSweep), the coat's particles lighting along the blade behind it; the poisoned wear fine particles of their
+  poison (poison_<k>_body.nif). His six poison pictures (references/eleven2/poison_<k>.png) are the poisons' Magic-menu models (flat).
+  The Alchemist class picture: our dragon in place of Skyrim's emblem (tools/classart_emblems.py). Egg pieces round 3: spell ring runes
+  all lit, the stake's chain real links wound round it, the brazier's trinkets gone and legs set right, the brass fitting's teeth/
+  clamps/boss real blocks on a brass tile, side seams unwrapped (eggrelief `rim`, `unwrap`). The egg bosses' looks (src/Eggs.cpp).
+  Installed with the game closed (build ddf5dd4 + coats, poison menu models, emblems, class pictures); the egg pieces wait for his look.
