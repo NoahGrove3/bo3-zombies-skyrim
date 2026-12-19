@@ -2314,6 +2314,7 @@ namespace coa
 					Movement::SwingBody(a_this);
 					Classes::PoseWand(a_this);
 					Movement::PoseMoves(a_this);
+					Movement::PoseCoatSweep(a_this, a_delta);
 				} catch (...) {
 				}
 			}

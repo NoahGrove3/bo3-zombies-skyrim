@@ -19,7 +19,7 @@ OUT = ROOT / 'assets/fx/Meshes/CurseOfAlduin/fx'
 WORK = ROOT / 'build' / 'coatfx'; WORK.mkdir(parents=True, exist_ok=True)
 W.BLSHEET = {}   # (the donors' own Skyrim textures - his simulated sheets were turned down)
 S = W.S
-RED, YEL, ORG, CRIM, CYAN, MAG = (0.62, 0.03, 0.04), (0.86, 0.80, 0.26), (1.0, 0.5, 0.14), (0.72, 0.1, 0.4), (0.55, 0.95, 1.0), (0.95, 0.16, 0.62)
+RED, YEL, ORG, CRIM, CYAN, MAG = (0.62, 0.03, 0.04), (0.86, 0.80, 0.26), (1.0, 0.5, 0.14), (0.7, 0.06, 0.3), (0.55, 0.95, 1.0), (1.0, 0.15, 0.85)
 HILT = (0, -1, 0)
 COATS = {
     'bleed': [S('mote', 'edge', 14, 14, (0.9, 0.3), (0.2, 0.06), (1, 1), -40, RED, 1.0, hot=1.0, world=True, name='drips'),
@@ -42,10 +42,40 @@ def coat_systems(key, pts):
     out = []
     for s in COATS[key]:
         # (from my own look at the first reel: too faint to read against the blade - denser and a little larger)
-        rate = s['idle'] * (25.0 if s['kit'] == 'mote' else 5.0 if s['kit'] in ('mist', 'smoke') else 4.0)
-        sz = (s['size'][0] * 1.6, s['size'][1] * 1.6)
-        out.append(dict(s, name='PSYS_' + s['name'], rate=rate, size=sz, alpha=min(1.0, s['alpha'] * 1.6), P=pts[s['pts']]))
+        rate = s['idle'] * (50.0 if s['kit'] == 'mote' else 9.0 if s['kit'] in ('mist', 'smoke') else 8.0)
+        sz = (s['size'][0] * 2.2, s['size'][1] * 2.2)
+        out.append(dict(s, name='PSYS_' + s['name'], rate=rate, size=sz, alpha=min(1.0, s['alpha'] * 2.4), P=pts[s['pts']]))
     return out
+
+
+TEX = ROOT / 'assets/fx/Textures/CurseOfAlduin/ref'
+
+
+def coat_textures(key):
+    """(his pick "Takes the coat's colour") the sickle's diffuse and glow map with the edge's green glass turned the coat's colour, its
+    light and grain kept - the steel, skulls and engravings untouched"""
+    from PIL import Image
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from assets import write_dds_mips
+    col = np.array(COL[key], np.float32)
+    col = col / max(1e-3, col.max()) * (0.72 if key == 'drain' else 1.0)   # (Drain a deeper crimson, never Frenzy's magenta)
+    names = {}
+    for t in ('d', 'g'):
+        im = Image.open(TEX / f'sickle_0_{t}.dds').convert('RGBA')
+        a = np.asarray(im, np.float32)
+        rgb = a[..., :3]
+        green = np.clip((rgb[..., 1] - np.maximum(rgb[..., 0] * 0.85, rgb[..., 2]) - 8) / 45.0, 0, 1)
+        lum = rgb.max(-1)
+        new = lum[..., None] * col[None, None, :]
+        # (the glass's bright cores stay near-white hot in the new colour, as the green's do)
+        core = np.clip((lum - 200) / 55.0, 0, 1)[..., None]
+        new = new * (1 - core * 0.45) + core * 0.45 * (lum[..., None] * (0.55 + 0.45 * col[None, None, :]))
+        rgb = rgb * (1 - green[..., None]) + new * green[..., None]
+        out = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a[..., 3]]).astype(np.uint8), 'RGBA')
+        name = f'sickle_coat_{key}_{t}.dds'
+        write_dds_mips(out, TEX / name, 'DXT5')
+        names[t] = f'textures\\CurseOfAlduin\\ref\\{name}'
+    return names
 
 
 def sickle_points():
@@ -71,23 +101,44 @@ def build():
     for key in COATS:
         spec = WORK / f'coat_{key}.txt'; spec.write_text('\n'.join(W.spec_lines(coat_systems(key, pts))) + '\n')
         out = OUT / f'coat_{key}.nif'
-        r = subprocess.run([str(W.TOOLS / 'psysgraft'), 'NEW', str(out), str(spec)], capture_output=True, text=True)
+        # (round 2) the coat's own blade: the sickle's, its glass in the coat's colour and lit in it
+        tx = coat_textures(key)
+        shell = WORK / f'coat_{key}_shell.nif'
+        r = subprocess.run([str(W.TOOLS / 'coatshell'), str(W.MESH / 'classweap/sickle.nif'), str(shell), tx['d'], tx['g'], *[f'{c:.3f}' for c in COL[key]], '2.2'],
+                           capture_output=True, text=True)
+        if r.returncode: raise SystemExit(f'coatshell {key}: ' + r.stderr[-300:])
+        r = subprocess.run([str(W.TOOLS / 'psysgraft'), str(shell), str(out), str(spec)], capture_output=True, text=True)
         if r.returncode: raise SystemExit(f'psysgraft coat {key}: ' + r.stderr[-300:])
         burst(key, 'hit', 260, (0.7, 0.2), (0.18, 0.05), (6, 3), -6 if key == 'bleed' else 4)
         burst(key, 'coat', 160, (0.6, 0.2), (0.14, 0.04), (5, 2), 3, r=8.0)
+        burst(key, 'body', 40, (0.6, 0.2), (0.13, 0.04), (3, 1), -6 if key == 'bleed' else 2, r=26.0)   # (worn while it lasts)
         print(key, 'built')
     burst('bleed', 'spray', 500, (0.9, 0.3), (0.2, 0.06), (14, 5), -30, r=30.0)
     burst('frenzy', 'burst', 600, (0.8, 0.2), (0.2, 0.06), (22, 6), 2, r=40.0)
 
 
 def preview():
+    SP = sickle_points()
     for key in COATS:
-        W.WEAP['coat_' + key] = ('classweap/sickle.nif', 'references/sickle_eleven.png', f"Herbalist's Sickle - {key.title()} coat")
+        # (round 2: the coat's own model - the sickle's blade in the coat's colour, and its particles)
+        W.WEAP['coat_' + key] = ('fx/coat_' + key + '.nif', 'references/sickle_eleven.png', f"Herbalist's Sickle - {key.replace('fireoil', 'fire oil').title()} coat")
         W.LOOK['coat_' + key] = COATS[key]
-    real = W.systems
-    real_png = W.dds_png   # (a coated sickle in game has its acid glow put out - src/WeaponFx.cpp - so the preview's is dark too)
-    W.dds_png = lambda rel, name, kind: real_png(rel, name, kind) if kind != 'g' else __import__('PIL.Image', fromlist=['Image']).new('RGB', (4, 4)).save(__import__('eggpieces').OUT / f'{name}_g.png')
-    W.systems = lambda key, pts: coat_systems(key[5:], pts) if key.startswith('coat_') else real(key, pts)
+    real, real_pts = W.systems, W.points
+    W.points = lambda key, V, nodes: {} if key.startswith('coat_') else real_pts(key, V, nodes)
+    W.systems = lambda key, pts: coat_systems(key[5:], SP) if key.startswith('coat_') else real(key, pts)
+    real_png = W.dds_png
+    def coat_png(rel, name, kind):
+        real_png(rel, name, kind)
+        if kind != 'g' or 'sickle_coat_' not in rel: return
+        # (as the game lights it: the glow map times the coat's emissive colour at 2.2 - not the preview's usual raised underglow)
+        from PIL import Image
+        import eggpieces as E
+        key = rel.split('sickle_coat_')[1].split('_')[0]
+        g = np.asarray(Image.open(TEX / f'sickle_coat_{key}_g.dds').convert('RGB'), np.float32)
+        lum = g.max(-1, keepdims=True)
+        out = np.clip(lum * np.array(COL[key], np.float32)[None, None, :] * 2.2, 0, 255).astype(np.uint8)
+        Image.fromarray(out).resize((512, 1024)).save(E.OUT / f'{name}_g.png')
+    W.dds_png = coat_png
     W.WORK = WORK
     clips = W.preview(['coat_' + k for k in COATS])
     lst = WORK / 'list.txt'; lst.write_text(''.join(f"file '{c}'\n" for c in clips))

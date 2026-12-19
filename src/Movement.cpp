@@ -2932,6 +2932,73 @@ namespace coa
 			}
 		}
 
+		// ---- the blade poison's cast: the free hand drawn over the sickle, guard to tip ----
+		namespace
+		{
+			float        g_sweepT = -1.0f;   // (seconds into the sweep, or below 0: none)
+			bool         g_sweepSickleLeft = false;
+			RE::NiPoint3 g_sweepAt[2]{};     // (the blade point under the hand: third person, first person)
+			bool         g_sweepHave[2]{};
+			constexpr float kSweepIn = 0.15f, kSweepRun = 0.6f, kSweepOut = 0.2f;
+			// along the sickle's blade in its own model (tools/outlineweapon.py 'sickle': grip at the origin, the blade up +y, its arc
+			// bending toward -x): guard, the arc's middle, the point
+			RE::NiPoint3 SweepLocal(float a_s)
+			{
+				static const RE::NiPoint3 P[4] = { { 1.5f, 11.0f, 0 }, { -1.0f, 21.0f, 0 }, { -5.5f, 31.0f, 0 }, { -12.0f, 38.5f, 0 } };
+				const float f = std::clamp(a_s, 0.0f, 1.0f) * 3.0f;
+				const int   i = std::min(2, static_cast<int>(f));
+				const float u = f - i;
+				return P[i] * (1 - u) + P[i + 1] * u;
+			}
+		}
+		void CoatSweep(bool a_sickleLeft)
+		{
+			g_sweepT = 0.0f;
+			g_sweepSickleLeft = a_sickleLeft;
+			g_sweepHave[0] = g_sweepHave[1] = false;
+		}
+		float CoatSweepDone()
+		{
+			if (g_sweepT < 0) return -1.0f;
+			return std::clamp((g_sweepT - kSweepIn) / kSweepRun, 0.0f, 1.0f);
+		}
+		bool CoatSweepAt(RE::NiPoint3& a_out)
+		{
+			if (g_sweepT < 0) return false;
+			auto* cam = RE::PlayerCamera::GetSingleton();
+			const int v = cam && cam->IsInFirstPerson() ? 1 : 0;
+			if (!g_sweepHave[v]) return false;
+			a_out = v == 1 ? Gun::ViewmodelToWorld(g_sweepAt[1]) : g_sweepAt[0];
+			return true;
+		}
+		void PoseCoatSweep(RE::PlayerCharacter* a_p, float a_delta)
+		{
+			if (g_sweepT < 0 || !a_p) return;
+			g_sweepT += std::clamp(a_delta, 0.0f, 0.1f);
+			const float total = kSweepIn + kSweepRun + kSweepOut;
+			if (g_sweepT > total || !a_p->AsActorState()->IsWeaponDrawn() || a_p->IsDead()) { g_sweepT = -1.0f; return; }
+			const float w = g_sweepT < kSweepIn ? Smooth(g_sweepT / kSweepIn) : g_sweepT > kSweepIn + kSweepRun ? 1.0f - Smooth((g_sweepT - kSweepIn - kSweepRun) / kSweepOut) : 1.0f;
+			const float s = Smooth(CoatSweepDone());
+			const bool  freeLeft = !g_sweepSickleLeft;
+			for (int v = 0; v < 2; ++v) {
+				auto* root = a_p->Get3D(v == 1);
+				if (!root) continue;
+				auto* wn = root->GetObjectByName(g_sweepSickleLeft ? "SHIELD" : "WEAPON");
+				const Arm A = GetArm(root, freeLeft);
+				if (!wn || !A.ua || !A.fa || !A.hand) continue;
+				const auto& W = wn->world;
+				const RE::NiPoint3 onBlade = W.translate + W.rotate * (SweepLocal(s) * W.scale);
+				// the palm a hand's breadth off the blade's flat, on the side toward the free shoulder
+				RE::NiPoint3 flat{ W.rotate.entry[0][2], W.rotate.entry[1][2], W.rotate.entry[2][2] };
+				if ((A.ua->world.translate - W.translate).Dot(flat) < 0) flat = flat * -1.0f;
+				const RE::NiPoint3 target = onBlade + flat * 4.0f;
+				g_sweepAt[v] = onBlade, g_sweepHave[v] = true;
+				RE::NiUpdateData ud;
+				ud.time = 0.0f;
+				ArmReach(A.ua, A.fa, A.hand, target, RE::NiPoint3{ 0, 0, -1 }, w, ud);
+			}
+		}
+
 		void PoseGlideArms(RE::PlayerCharacter* a_player)
 		{
 			// (Noah: "the dragon glider should hide the weapons in hand while gliding") what's in your hands is put out of sight

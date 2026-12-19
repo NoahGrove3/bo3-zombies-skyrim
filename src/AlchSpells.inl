@@ -591,7 +591,13 @@ void CoatSickle(int a_k)
 	if (a_k < 0 || a_k >= kAlchKinds) return;
 	g_coat = { a_k, AlchTier(a_k), g_alchClock + kCoatSecs };
 	if (auto* pl = RE::PlayerCharacter::GetSingleton()) Eggs::OnFlask(a_k, pl->GetPosition());   // (a coat cast at a brazier feeds it - Craft the Wand)
-	Gun::QueueFx(PoisonFx(a_k, "coat"), AlchFrom(), 1.0f, 0.0f, 0.8f, false);
+	// (Noah, Dec 18: "Hand passes over the blade", "Posed in code") the free hand sweeps the poison on, guard to tip - the coat's own look
+	// waits for it (TickCoatLook) and its particles light along the blade behind the hand
+	bool sickleLeft = false;
+	if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+		for (bool l : { false, true }) if (auto* f = pl->GetEquippedObject(l); f && SwordClass(f) == 2) { sickleLeft = l; break; }
+	}
+	Movement::CoatSweep(sickleLeft);
 	Gun::Sfx(gen::Sound::sx_imp_poison, nullptr, 0.6f, 0.2f);
 	Hud::Banner(fmt::format("SICKLE COATED: {}", kAlchName[a_k]), 1.6f);
 	logger::info("alchemist: the sickle coated in {} (tier {}) for {:.0f} s", kAlchName[a_k], g_coat.t, kCoatSecs);
@@ -704,6 +710,26 @@ void TickPoisons(float a_delta)
 	static float look = 0;
 	if ((look -= a_delta) > 0) return;
 	look = 0.2f;
+	// (Dec 18, his pick "Matching fine particles") a poisoned one wears its poison while it lasts: a few of the poison's own fine particles
+	// on its body every 0.4 s (bleeding, weakened, drained, paralysed, frenzied; fire keeps its own burning look)
+	static float body = 0;
+	if ((body -= 0.2f) <= 0) {
+		body = 0.4f;
+		static constexpr std::pair<int, int> kOn[] = { { Gun::kDebuffBleed, kBleed }, { Gun::kDebuffWeak, kWeakness }, { Gun::kDebuffDrain, kDrain },
+			{ Gun::kDebuffParalysis, kParalysis }, { Gun::kDebuffFrenzy, kFrenzy } };
+		if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+			int shown = 0;
+			for (auto* f : NearFoes(pl->GetPosition(), 3000.0f, 24)) {
+				const std::uint32_t d = Gun::DebuffsOf(f->GetFormID());
+				for (const auto& [kind, pk] : kOn) {
+					if (!(d & (1u << kind)) || pk >= kAlchKinds) continue;
+					Gun::QueueFx(PoisonFx(pk, "body"), Gun::FoeCentre(f), 1.0f, 0.0f, 0.5f, false);
+					if (++shown >= 10) break;   // (never more than ten at once)
+				}
+				if (shown >= 10) break;
+			}
+		}
+	}
 	auto fall = [](std::unordered_map<RE::FormID, AlchMark>& a_marks, int a_k) {
 		for (auto it = a_marks.begin(); it != a_marks.end();) {
 			auto* a = RE::TESForm::LookupByID<RE::Actor>(it->first);
@@ -744,11 +770,24 @@ void TickCoatLook()
 	bool left = false, found = false;
 	for (bool l : { false, true }) if (auto* f = p->GetEquippedObject(l); f && SwordClass(f) == 2) { left = l, found = true; break; }
 	if (!found || !p->AsActorState()->IsWeaponDrawn() || p->IsDead()) k = -1;
+	// (round 2) while the hand sweeps the poison on: its particles laid along the blade under the hand, the coat's whole look only at the end
+	if (const float sw = Movement::CoatSweepDone(); sw >= 0.0f && k >= 0) {
+		static float trail = 0;
+		RE::NiPoint3 at;
+		if (g_alchClock >= trail && Movement::CoatSweepAt(at)) {
+			trail = g_alchClock + 0.05f;
+			Gun::QueueFx(PoisonFx(k, "coat"), at, 0.7f, 0.0f, 0.6f, false);
+		}
+		if (sw < 1.0f) k = -1;
+	}
 	if (k != g_coatLook.k) {
 		for (auto& o : g_coatLook.obj) if (o && o->parent) o->parent->DetachChild2(o.get());
 		g_coatLook = {};
 		g_coatLook.k = k;
-		if (k >= 0) for (auto& o : g_coatLook.obj) o = Gun::LoadModel(fmt::format("CurseOfAlduin\\fx\\coat_{}.nif", kPoisonKey[k]));
+		if (k >= 0) for (auto& o : g_coatLook.obj) {
+			o = Gun::LoadModel(fmt::format("CurseOfAlduin\\fx\\coat_{}.nif", kPoisonKey[k]));
+			if (o) o->name = "CoatLook";   // (src/WeaponFx.cpp hides the sickle's own blade while this one is beside it)
+		}
 	}
 	if (k < 0) return;
 	for (int v = 0; v < 2; ++v) {

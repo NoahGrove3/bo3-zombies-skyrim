@@ -1213,6 +1213,12 @@ namespace coa
 		void PoseGlideArms(RE::PlayerCharacter* a_player);
 		void SwingBody(RE::PlayerCharacter* a_player);
 		void PoseMoves(RE::PlayerCharacter* a_player);   // (Gun's pose hook, last) the slide's own body: our movement, no animation files
+		// (Noah, Dec 18: a blade poison's cast - his picks "Hand passes over the blade", "Posed in code") the free hand sweeps over the
+		// sickle from its guard to its tip in about 0.6 s; while it does, CoatSweepAt gives the point on the blade under the hand
+		void  CoatSweep(bool a_sickleLeft);
+		void  PoseCoatSweep(RE::PlayerCharacter* a_player, float a_delta);
+		float CoatSweepDone();                      // 0..1 along the blade, or -1 when no sweep is on
+		bool  CoatSweepAt(RE::NiPoint3& a_out);     // the blade point under the hand, where it shows (first person mapped)
 		void FovPunch(float a_deg, float a_seconds);   // the view widened (+) or drawn in (-) a while, eased in and out (real seconds)
 		void DevChase(bool a_on, float a_dist, float a_yaw, float a_pitch, float a_height, float a_spin);  // dev: a camera following you  // hanging from the dragon's harness, your body swings
 		// the Echo Altar's dragon bonds: I Wind-Rider, II Talon Strike, III Alduin's Thrall (kept for the whole game)

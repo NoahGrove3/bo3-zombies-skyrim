@@ -302,7 +302,7 @@ namespace coa::WeaponFx
 			// (the weapon's own model hangs under the hand's node: ours goes under the model's own root, beside its geometry - the
 			// art is built in that root's space, so a root turned in its file (the scythes') turns ours with it)
 			for (auto& ch : node->GetChildren()) {
-				if (!ch || ch.get() == a_ours) continue;
+				if (!ch || ch.get() == a_ours || std::string_view(ch->name.c_str()) == "CoatLook") continue;   // (a poison coat's blade beside it is not the weapon)
 				if (auto* n = ch->AsNode()) return n;
 			}
 			return a_left ? nullptr : node;
@@ -707,6 +707,17 @@ namespace coa::WeaponFx
 				bool sickle = false;
 				for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("sickle_et")) { sickle = true; break; }
 				const bool coated = sickle && Classes::SickleCoat() >= 0;
+				// (round 2, his pick "Takes the coat's colour") the coat's own blade - the sickle's, its glass in the coat's colour - hangs beside
+				// it on the hand node: the sickle's own blade (its faces and walls) is hidden meanwhile, never both drawn
+				if (sickle) {
+					bool look = false;
+					if (auto* par = host->parent) for (auto& ch : par->GetChildren()) if (ch && std::string_view(ch->name.c_str()) == "CoatLook") { look = true; break; }
+					for (auto& ch : host->GetChildren()) {
+						if (!ch) continue;
+						const std::string_view n = ch->name.c_str();
+						if ((n == "M0:0" || n == "M2:1" || n == "M3:2") && ch->GetAppCulled() != look) ch->SetAppCulled(look);
+					}
+				}
 				GlowGate(host, (!cls || tier >= 1) && (!rapier || rel >= 0) && !coated);   // (Dec 18: under a coat, the acid's green glow out too)
 				if (rapier && rel >= 0 && rel <= 5) {
 					static const float kEl[6][3] = { { 1.0f, 0.45f, 0.12f }, { 0.62f, 0.86f, 1.0f }, { 0.55f, 0.72f, 1.0f },
