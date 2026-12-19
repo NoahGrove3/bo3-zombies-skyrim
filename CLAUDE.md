@@ -1351,3 +1351,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   lifts (no more night spawns). The four wonders and the three dragons stay **side quests** (no longer gates). "the hall of the awakened
   should be accessible when a player learns their first shout and get called to high hrothgar. The pillar of time in there should be where
   you access the new game plus, endless nights, and get Alduin's bane".
+- **The main egg's pieces (Dec 19, 10:47-11:36, his picks):** pictures references/mainegg/ (bell, dial, skull); looks: bell runes glow
+  green + mist at its foot, dials a beam each toward the Throat once all four are set, skulls faint violet eyes + a whisper within 10 m;
+  lore shards the trial's echo shard. Built by carving every view at once (tools/viewhull.py, viewbake.py, mainegg.py) - **approved**.
+  Mechanics: Simon-says **stones light, you strike**, wrong = restart the round; dials **random per save, hinted** (4 of the 9 city
+  symbols); Helgen **survive 2 min + an elite**; soul fill **the 7 altar stones on the Throat, 30 souls**; glyphs **5, night only**;
+  song **Nordic metal** (ElevenLabs, made by me). Full list in notes/main_story_egg.md.
+

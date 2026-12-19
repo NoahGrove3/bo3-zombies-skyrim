@@ -80,3 +80,5 @@ a perk point / power, the true ending cutscene and title.
 - His pictures (10:47): references/mainegg/helgen_bell.png, symbol_dial.png, cursed_skull.png. Effects: the bell
   **Runes glow green, Faint mist at its foot**; the dials **All four set = beam** (a thin beam from each dial toward
   the Throat of the World); the skulls **Faint violet eyes, Whisper when near** (within 10 m).
+- The three models **approved** (Dec 19, 11:36: "Good work those are approved") - tools/viewhull.py -> viewbake.py -> mainegg.py,
+  CurseOfAlduin\mainegg\helgen_bell.nif, symbol_dial.nif, cursed_skull.nif. Next: the main quest's mechanics in game.
