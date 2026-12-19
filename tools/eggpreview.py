@@ -65,6 +65,7 @@ def frames(name, secs, out, fixa=None):
     bg = (np.array([0.010, 0.012, 0.022]) * (1 - yy) + np.array([0.035, 0.034, 0.040]) * yy).astype(np.float32) * np.ones((1, RW, 1), np.float32)
     emit = E.EMIT.get(name) or E.REMIT.get(name, 1.4)
     elev = E.ROUND[name].get('elev', 0.30) if name in E.ROUND else 0.18
+    if os.environ.get('ELEV'): elev = float(os.environ['ELEV'])
     dk = E.ROUND[name].get('dist', 2.5) if name in E.ROUND else 2.5
     for k in range(int(1.5 * FPS)): sim.step(-1.5 + k / FPS, 1 / FPS)
     n = 1 if fixa is not None else int(secs * FPS)

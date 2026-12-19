@@ -108,7 +108,16 @@ def splat(cam, Z, fr, k=1.0):
             lay = np.zeros((RH, RW, 3), np.float32)
             np.add.at(lay, (Q[m, 1].astype(int), Q[m, 0].astype(int)), col[m])
             sig = max(1.0, float(np.median(rad[m])) * 0.6)
-            out += cv2.GaussianBlur(lay, (0, 0), sig) * (2.2 * sig * sig) * 0.5 * k
+            puff = cv2.GaussianBlur(lay, (0, 0), sig) * (2.2 * sig * sig) * 0.5 * k
+            if Z is not None:
+                # (Dec 19: as the game draws them - each puff hidden where the model stands in front of it, never laid over a wall
+                # that hides it)
+                dz = np.zeros((RH, RW), np.float32); wz = np.zeros((RH, RW), np.float32)
+                np.add.at(dz, (Q[m, 1].astype(int), Q[m, 0].astype(int)), Q[m, 2]); np.add.at(wz, (Q[m, 1].astype(int), Q[m, 0].astype(int)), 1.0)
+                dz = cv2.GaussianBlur(dz, (0, 0), sig); wz = cv2.GaussianBlur(wz, (0, 0), sig)
+                pd = dz / np.maximum(wz, 1e-6)
+                puff *= (~(Z < pd - 2))[..., None]
+            out += puff
     return out
 
 

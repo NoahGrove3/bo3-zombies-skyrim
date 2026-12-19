@@ -505,10 +505,12 @@ def egg_systems(name):
         # (Dec 18, his pick "Skyrim's cauldron": the brew fire over the cauldron's own mouth - its top ring of vertices)
         ztop_ = float(V0[:, 2].max()); rim = [p for p in V0 if p[2] > ztop_ - 2.5]
         ztop = float(max(p[2] for p in rim)); R = float(max(abs(p[0]) for p in rim)) * 0.85
-        bed = [(math.cos(a) * r, math.sin(a) * r, ztop - 6 + rng.uniform(0, 3)) for a, r in zip(rng.uniform(0, 2 * math.pi, 200), np.sqrt(rng.uniform(0, 1, 200)) * R * 0.8)]
+        # (Dec 19, his note: "make them only visible if you're looking inside of the pot ... rising out of the middle") born deep in
+        # the pot's middle, small, so from straight on the wall hides them until they rise out of its mouth
+        bed = [(math.cos(a) * r, math.sin(a) * r, ztop - 16 + rng.uniform(0, 4)) for a, r in zip(rng.uniform(0, 2 * math.pi, 200), np.sqrt(rng.uniform(0, 1, 200)) * R * 0.33)]
         out = []
         for nm, col in (('bz_fire_o', FIRE), ('bz_fire_v', VIOLET), ('bz_fire_g', GREEN), ('bz_fire_b', BLUE)):
-            out.append(sysdef(nm, bed, 55, (1.0, 0.3), (4.2, 1.2), (20, 7), 20, col, 0.16, fade=(0.08, 0.6), scale=(1.2, 0.3), axis=(0, 0, 1), decl=(0.18, 0.12), hot=1.5))
+            out.append(sysdef(nm, bed, 60, (1.5, 0.35), (3.4, 0.9), (26, 7), 16, col, 0.2, fade=(0.08, 0.6), scale=(1.2, 0.3), axis=(0, 0, 1), decl=(0.08, 0.06), hot=1.5))
         out.append(sysdef('bz_spark', bed, 18, (1.4, 0.5), (0.2, 0.06), (24, 10), 10, GOLD, 1.0, fade=(0.05, 0.5), hot=1.9))
         return out
     if name == 'chainrun':       # (violet energy crawling along the links, motes drifting off)
