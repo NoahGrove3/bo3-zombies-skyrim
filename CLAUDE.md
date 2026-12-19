@@ -1321,3 +1321,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   all lit, the stake's chain real links wound round it, the brazier's trinkets gone and legs set right, the brass fitting's teeth/
   clamps/boss real blocks on a brass tile, side seams unwrapped (eggrelief `rim`, `unwrap`). The egg bosses' looks (src/Eggs.cpp).
   Installed with the game closed (build ddf5dd4 + coats, poison menu models, emblems, class pictures); the egg pieces wait for his look.
+- **The Brewing's cauldron (Dec 18-19, his picks):** the brazier dropped ("looks terrible") for **Skyrim's cauldron** (tools/cauldron.py:
+  Skyrim's cauldron smoothed, its textures 4x sharper with grain; egg/brazier.nif), "increase the textures and detail and make the edges
+  smoother", and its fire "only visible if you're looking inside of the pot ... rising out of the middle" (deep in the pot, hidden by its
+  wall). **Approved** (Dec 19, 01:10) and installed with the game closed.
+- **The egg pieces in their steps (Dec 19):** every approved piece now stands where its step's relic stood (STAT egg_<name>, gen::kEggPiece,
+  src/Eggs.cpp EggPieceOf): the Ossuary's bone pillars and the Colossus's chain stakes, the Spear's spine shards, spearhead, spell ring
+  (the Binding's ground) and spirit-stones, the Wand's blackened wood, brass fittings and cauldrons, the Forging's blade shards and quench
+  stones; the small ones (shards, spearhead, wood) hover 80 units up, the rest on clear walkway spots (Curse::SpotClear).

@@ -322,6 +322,9 @@ def dressing(S):
         records[('STAT', '1st_cw_' + n)] = {'model': 'CurseOfAlduin\\classweap\\' + n + '.nif', 'color': '', 'radius': 0}
     records[('STAT', 'tablet_beacon')] = {'model': 'DLC01\\Effects\\DLC1WayshrineLightBeam01.nif', 'color': '', 'radius': 0}
     records[('STAT', 'tablet_mask')] = {'model': 'Armor\\DragonPriestHelms\\dragonhelm_ultra_go.nif', 'color': '', 'radius': 0}
+    # (Dec 19, the egg pieces approved Dec 17-19) each Easter-egg piece its own model, set out in place of the old relic
+    for n in ('bonepillar', 'chainstake', 'spineshard', 'spearice', 'spellring', 'spiritstone', 'blackwood', 'brassfitting', 'brazier', 'bladeshard', 'quenchstone'):
+        records[('STAT', 'egg_' + n)] = {'model': 'CurseOfAlduin\\egg\\' + n + '.nif', 'color': '', 'radius': 0}
     records[('STAT', 'whirlwind')] = {'model': 'CurseOfAlduin\\fx\\whirlwind.nif', 'color': '', 'radius': 0}  # Bond II's Updraft shout: the whirlwind round you
     records[('STAT', 'rise_fx')] = {'model': S['dressing']['show']['riseFxModel'], 'color': '', 'radius': 0}
     # (Noah: "dust and debris coming from where they're clawing up from, like dirt") a cloud of dust with the ground's burst

@@ -2970,6 +2970,17 @@
   "SNDR:altar_discover": "0x70d",
   "SNDR:altar_cursed_loop": "0x70e",
   "SNDR:altar_freed_loop": "0x70f",
-  "SNDR:altar_freeing": "0x710"
+  "SNDR:altar_freeing": "0x710",
+  "STAT:egg_bonepillar": "0x711",
+  "STAT:egg_chainstake": "0x712",
+  "STAT:egg_spineshard": "0x713",
+  "STAT:egg_spearice": "0x714",
+  "STAT:egg_spellring": "0x715",
+  "STAT:egg_spiritstone": "0x716",
+  "STAT:egg_blackwood": "0x717",
+  "STAT:egg_brassfitting": "0x718",
+  "STAT:egg_brazier": "0x719",
+  "STAT:egg_bladeshard": "0x71a",
+  "STAT:egg_quenchstone": "0x71b"
  }
 }

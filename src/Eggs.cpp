@@ -140,6 +140,14 @@ namespace coa::Eggs
 			if (a_scale != 1.0f) ref->SetScale(a_scale);
 			return ref->CreateRefHandle();
 		}
+		// (Dec 19) an egg piece set on its spot: turned to a spot's own angle (so a row of them isn't all alike), the small ones
+		// hovering at chest height
+		RE::ObjectRefHandle PlacePiece(RE::PlayerCharacter* a_p, int a_piece, const RE::NiPoint3& a_floor, std::uint32_t a_spin)
+		{
+			auto h = Place(a_p, gen::kEggPiece[a_piece], a_floor + RE::NiPoint3{ 0, 0, EggPieceFloats(a_piece) ? 80.0f : 0.0f }, 1.0f);
+			if (auto r = h.get()) r->SetAngle(RE::NiPoint3{ 0, 0, (a_spin % 3600) * 0.0017453f });
+			return h;
+		}
 		// the element in your hands: a Coffer spell's (right hand first): 1 fire, 2 frost, 3 shock (0 other)
 		int HandElement()
 		{
@@ -192,6 +200,21 @@ namespace coa::Eggs
 		} g_live;
 		// ---- (Noah, 2026-11-19: the Wonder Easter Eggs design - stage 2) what the twists need to know ----
 		std::string_view Mech(int e, int st) { return gen::kEggs[e].steps[st].mech; }
+		// (Dec 19, the egg pieces approved Dec 17-19 from his ElevenLabs pictures) each step's own piece in the old relic's place:
+		// its index in gen::kEggPiece (-1: none - the relic stays), and whether it floats (the small pieces: a shard, a spearhead, a
+		// piece of wood) or stands on the ground
+		enum EggModel { kBonePillar, kChainStake, kSpineShard, kSpearIce, kSpellRing, kSpiritStone, kBlackWood, kBrassFitting, kCauldron, kBladeShard, kQuenchStone };
+		int EggPieceOf(int e, int st)
+		{
+			const std::string_view id = gen::kEggs[e].id, m = Mech(e, st);
+			if (id == "wyrm") return st == 2 ? kBonePillar : m == "chains" ? kChainStake : -1;
+			if (id == "sixfires") return st == 0 ? kSpineShard : m == "seals" ? kSpearIce : m == "ring" ? kSpellRing : m == "prism" ? kSpiritStone : -1;
+			if (id == "vortex") return st == 0 ? kBlackWood : m == "guardians" ? kBrassFitting : m == "flaskorder" ? kCauldron : -1;
+			if (id == "slayer") return m == "guardians" ? kBladeShard : st == 2 ? kQuenchStone : -1;
+			return -1;
+		}
+		bool EggPieceFloats(int a_piece) { return a_piece == kSpineShard || a_piece == kSpearIce || a_piece == kBlackWood || a_piece == kBladeShard; }
+		RE::ObjectRefHandle PlacePiece(RE::PlayerCharacter* a_p, int a_piece, const RE::NiPoint3& a_floor, std::uint32_t a_spin);
 		int  g_castEl = 0;                                   // your last cast: 1 fire 2 frost 3 storm 4 sun
 		std::chrono::steady_clock::time_point g_castAt{};
 		RE::NiPoint3 g_castFrom{};
@@ -357,12 +380,22 @@ namespace coa::Eggs
 							if (at && std::abs(at->z - c.z) > 1800.0f) at.reset();
 						}
 					}
-					for (int tries = 0; tries < 6 && !at; ++tries) {
+					// (Dec 17, 18:23: egg pieces "in the middle of walkways or paths, so it doesn't phase in anything and that there's space")
+					// a piece on the ground only where nothing stands round it (Curse::SpotClear); if no such spot turns up, the first
+					// walkable one
+					const int piece = EggPieceOf(e, st);
+					std::optional<RE::NiPoint3> loose;
+					for (int tries = 0; tries < (piece >= 0 ? 14 : 6) && !at; ++tries) {
 						const float ang = (h % 3600) * 0.0017453f + tries * 1.1f + (s.type == gen::kEggOrder ? 6.2832f * i / s.n : 0.0f);
-						const float r = s.r0 + ((h >> 12) % 1000) / 1000.0f * (s.r1 - s.r0);
+						const float r = s.r0 + ((h >> 12) % 1000) / 1000.0f * (s.r1 - s.r0) * (tries < 7 ? 1.0f : 0.6f);
 						at = Walkable(a_p, c + RE::NiPoint3{ std::cos(ang) * r, std::sin(ang) * r, 0 }, 350.0f);
 						if (at && std::abs(at->z - c.z) > 600.0f) at.reset();  // (never up on a roof)
+						if (at && piece >= 0 && !Curse::SpotClear(*at, piece == kBonePillar || piece == kSpiritStone ? 180.0f : 140.0f, 360.0f)) {
+							if (!loose) loose = at;
+							at.reset();
+						}
 					}
+					if (!at) at = loose;
 					// (Dec 5, the Easter egg pass: come into Winterhold, the three spirit cats were set in a row by the altar - the ground
 					// round it not yet loaded) no ground found: the step is set out again in a moment, up to five times, before the altar
 					// stands in for it
@@ -382,7 +415,7 @@ namespace coa::Eggs
 					if (mech == "wrapped") m.el = i;                                // one of the dead for each flask's element
 					if (!m.taken && mech == "flee") {                               // a shy spirit cat, not a relic (made as you come near)
 					} else if (!m.taken && mech != "wrapped") {
-						m.obj = Place(a_p, gen::kRelRelic, m.at, s.type == gen::kEggOrder ? 0.55f : 0.32f);
+						m.obj = piece >= 0 ? PlacePiece(a_p, piece, m.at, h) : Place(a_p, gen::kRelRelic, m.at, s.type == gen::kEggOrder ? 0.55f : 0.32f);
 						m.light = Place(a_p, gen::kRelRelicLight, m.at + RE::NiPoint3{ 0, 0, 90.0f }, 1.0f);
 					}
 					g_live.marks.push_back(m);
@@ -413,7 +446,8 @@ namespace coa::Eggs
 					return;
 				}
 				g_live.anchor = ground.value_or(c);
-				g_live.anchorObj = Place(a_p, gen::kRelBeam, g_live.anchor, 0.5f);  // (the marked ground: a pale beam)
+				// (the marked ground: a pale beam; the Binding's its spell ring, Dec 19)
+				g_live.anchorObj = EggPieceOf(e, st) == kSpellRing ? PlacePiece(a_p, kSpellRing, g_live.anchor, h) : Place(a_p, gen::kRelBeam, g_live.anchor, 0.5f);
 				g_live.anchorLight = Place(a_p, gen::kRelRelicLight, g_live.anchor + RE::NiPoint3{ 0, 0, 120.0f }, 1.0f);
 				logger::info("eggs: {} step {} ({}) hallowed ground at ({:.0f},{:.0f},{:.0f}), {:.0f} out", gen::kEggs[e].id, st + 1, s.title, g_live.anchor.x, g_live.anchor.y, g_live.anchor.z, std::hypot(g_live.anchor.x - c.x, g_live.anchor.y - c.y));
 			} else if (s.type == gen::kEggBoss && Mech(e, st) == "chains") {
@@ -422,7 +456,7 @@ namespace coa::Eggs
 					const float ang = 6.2832f * i / 3 + 0.4f;
 					Mark m;
 					m.at = Walkable(a_p, c + RE::NiPoint3{ std::cos(ang) * 650.0f, std::sin(ang) * 650.0f, 0 }, 350.0f).value_or(c + RE::NiPoint3{ 300.0f * (i + 1), 0, 0 });
-					m.obj = Place(a_p, gen::kRelRelic, m.at, 0.6f);
+					m.obj = PlacePiece(a_p, kChainStake, m.at, Hash(static_cast<std::uint32_t>(i * 977 + 5)));   // (Dec 19: the chain stake)
 					m.light = Place(a_p, gen::kRelRelicLight, m.at + RE::NiPoint3{ 0, 0, 90.0f }, 1.0f);
 					g_live.marks.push_back(m);
 				}

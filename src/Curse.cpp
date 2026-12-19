@@ -1003,6 +1003,8 @@ namespace coa
 
 	namespace Curse
 	{
+		bool SpotClear(const RE::NiPoint3& a_floor, float a_rad, float a_high) { return ClearSpot(RE::TES::GetSingleton()->GetCell(a_floor), a_floor, a_rad, a_high); }
+
 		int  ZoneTown() { return g_zone; }
 		int ClaimableShout(int a_town)
 		{

@@ -2111,6 +2111,7 @@ namespace coa::gen
 	inline constexpr std::uint32_t kAltarPlatform = 0x61D;  // the Echo Altar's platform and columns (dressing)
 	inline constexpr std::array<std::uint32_t, 6> kPillarRock{ { 0xC8B, 0xC8C, 0xC8D, 0xC8E, 0xC8F, 0xC90 } };  // the rune stones over its columns
 	inline constexpr std::array<std::uint32_t, 8> kShowElement{ { 0xBC5, 0xBC6, 0xBC7, 0xBC8, 0xBC9, 0xBCA, 0xBCB, 0xBCC } };  // Coffer spells: the roll shows the element
+	inline constexpr std::uint32_t kEggPiece[] = { 0x711, 0x712, 0x713, 0x714, 0x715, 0x716, 0x717, 0x718, 0x719, 0x71A, 0x71B };   // (Dec 19) the egg pieces, in Eggs.cpp EggModel order
 	inline constexpr std::uint32_t kShowCheese = 0x870, kRiseFx = 0x8A2, kRiseDust = 0xF2A, kDragonAway = 0xC01, kWhirlwind = 0xC02;
 	inline constexpr std::uint32_t kUpdraftShout = 0xC09;  // Bond II: the Updraft shout
 	inline constexpr std::array<std::uint32_t, 3> kUpdraftWords{ { 0xC03, 0xC05, 0xC07 } }, kUpdraftSpells{ { 0xC04, 0xC06, 0xC08 } };

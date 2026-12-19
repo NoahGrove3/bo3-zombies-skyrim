@@ -788,6 +788,7 @@ namespace coa
 	// Alduin's Curse (sheet: curse): four night quests per city; a freed city is a sanctuary.
 	namespace Curse
 	{
+		bool  SpotClear(const RE::NiPoint3& a_floor, float a_rad, float a_high);   // (Dec 17) nothing round it, open air above, level ground
 		void  DevSet(int a_town, int a_value);  // dev (trailer filming): a city's curse value as is (1010000 = Ward under way, 3760000 = its Dragon Priest walks)
 		void  Tick(float a_delta);
 		void  Reset();
