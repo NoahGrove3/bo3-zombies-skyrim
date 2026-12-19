@@ -527,7 +527,9 @@ def build(only=None):
     import eggturn as T
     for name in ROUND:   # (the round ones turned: tools/eggturn.py)
         if only and name not in only: continue
-        nif = build_cauldron() if name == 'brazier' else getattr(T, f'build_{name}')()
+        if name == 'brazier':   # (Skyrim's cauldron made finer: tools/cauldron.py does it all, its brew fire too)
+            subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / 'cauldron.py')], check=True); continue
+        nif = getattr(T, f'build_{name}')()
         TP.graft(nif, egg_systems(name), f'egg_{name}')
     for name in FLAT:
         if only and name not in only: continue
