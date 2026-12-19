@@ -207,7 +207,9 @@ namespace coa
 		{
 			if (a_w < 0 || a_w >= kWordCount || Silenced(a_w)) return false;
 			if (a_w < kDragons) return AllWonders();
-			return DragonsDead() && FreedCount() >= kTownCount;  // (the curse's nights end with it: no city may be left under the curse)
+			// (Noah, Dec 19: the main story egg - "Alduins echo should be the boss fight after all the echo alters are freed"; the wonders
+			// and the dragons side quests now) it comes once the main egg's soul fill on the Throat is done (Curse::MainEchoCalled)
+			return Curse::MainEchoCalled();
 		}
 		RE::TESObjectWEAP* Bane() { return RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESObjectWEAP>(gen::kFangWeap, gen::kPlugin); }
 		RE::TESObjectARMO* RegaliaBody() { return RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESObjectARMO>(0x02B0F7, "Dragonborn.esm"); }
@@ -232,7 +234,7 @@ namespace coa
 		bool AnyCalled()  // the Greybeards have called you at least once: the sealed door opens
 		{
 			for (int c = 0; c < kWonders; ++c) if (Classes::WonderState(c) >= 4) return true;
-			return Flag(kFlagWondersAll) || Flag(kFlagHallOpen);
+			return Flag(kFlagWondersAll) || Flag(kFlagHallOpen) || Curse::MainHallOpen();   // (Dec 19: open at the Greybeards' call)
 		}
 		struct HallSpot
 		{
@@ -1033,6 +1035,10 @@ namespace coa
 				g_siege.stage = 1, g_siege.wave = 0, g_siege.night = Night();
 				Forms::Play(gen::Sound::curse_lifted);
 				Hud::Lore(w == kEchoRow ? std::string("THE ECHO OF ALDUIN") : std::string(W.word) + " - " + Upper(std::string(W.meaning)), std::string(W.wake), 10.0f);
+				if (w == kEchoRow) {   // (Dec 19: the soul fill was its siege - the Echo itself comes now)
+					g_siege.wave = std::max(0, static_cast<int>(W.nWaves) - 1), g_siege.owed = false, g_siege.retry = 2.5f;
+					return;
+				}
 				RaiseWave(a_p, w);
 				return;
 			}
@@ -1089,8 +1095,7 @@ namespace coa
 			Hud::Lore(std::string(W.word) + " IS SILENCED",
 				std::string(W.silenced) + "  " + std::string(W.power) +
 					(left > 0 ? fmt::format("  {} {} still {}.", left, left == 1 ? "dragon" : "dragons", left == 1 ? "flies" : "fly")
-					          : FreedCount() >= kTownCount ? std::string("  The three dragons are dead, and your wonders wake to their Legendary form. Only Alduin's echo is left - on the summit of the Throat of the World.")
-					                                       : fmt::format("  The three dragons are dead, and your wonders wake to their Legendary form. Only Alduin's echo is left - and it waits until every Echo Altar is awake ({} of {} freed).", FreedCount(), kTownCount)),
+					          : std::string("  The three dragons are dead, and your wonders wake to their Legendary form.")),
 				16.0f);
 			Hud::Banner(std::string(W.word) + " IS SILENCED - " + std::string(W.power), 8.0f);
 			logger::info("words: {} silenced ({} dragons left)", W.word, left);

@@ -8661,6 +8661,17 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			g_state.slainLine = std::move(a_line);
 			g_state.slainTime = g_state.slainTotal = std::clamp(a_seconds, 3.0f, 12.0f);
 		}
+		// (Dec 19) the altar's Whispers, chosen by hand: shown even with the lore cards off (the text-only hints - his Dec 16 pick - had
+		// gone to the log only since the lore cards were switched off)
+		void Whisper(std::string a_title, std::string a_text, float a_seconds)
+		{
+			std::scoped_lock l(g_lock);
+			a_seconds = std::clamp(a_seconds, 5.0f, 16.0f);
+			g_loreQ.clear();
+			g_state.loreTitle = std::move(a_title);
+			g_state.loreText = std::move(a_text);
+			g_state.loreTime = g_state.loreTotal = a_seconds;
+		}
 		void Lore(std::string a_title, std::string a_text, float a_seconds)
 		{
 			// (Noah, 2026-11-23: "switch off the lore cards too") never shown: the card's words go to the log

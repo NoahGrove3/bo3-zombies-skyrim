@@ -571,7 +571,7 @@ namespace coa::Eggs
 				if (!g_loreTitle.empty() && !a_text.empty()) {
 					std::string up(g_loreTitle);
 					std::transform(up.begin(), up.end(), up.begin(), ::toupper);
-					Hud::Lore(up, std::string(a_text), std::clamp(0.07f * static_cast<float>(a_text.size()), 6.0f, 14.0f));
+					Hud::Whisper(up, std::string(a_text), std::clamp(0.07f * static_cast<float>(a_text.size()), 6.0f, 14.0f));
 					g_loreTitle.clear();
 					return false;
 				}
@@ -1971,6 +1971,10 @@ namespace coa::Eggs
 			else if (cur >= 0) out.push_back({ "The Next Whisper", fmt::format("where step {} waits", kNum[st]), base + 15, g });
 			if (g_plain && g_hintKey == e * 100 + st) out.push_back({ "The Altar Speaks Plainly", "what it wants, spelled out", base + 16, g });
 		}
+		{   // (Dec 19) the main story egg's whispers, with the altar's own (ids 7000 up: Curse::MainWhispers' order)
+			const auto mw = Curse::MainWhispers();
+			for (int i = 0; i < static_cast<int>(mw.size()); ++i) out.push_back({ mw[i].first, "the curse's own", 7000 + i, 0 });
+		}
 		return out;
 	}
 	bool Named() { return RevealSaid(2) || FreedTowns() >= 6; }
@@ -1990,6 +1994,12 @@ namespace coa::Eggs
 		if (kVoiceGone) {
 			for (const auto& w : Whispers(Curse::ZoneTown())) if (w.id == a_id) g_loreTitle = w.title;
 			if (g_loreTitle.empty()) g_loreTitle = "The Echo Altar";
+		}
+		if (a_id >= 7000 && a_id < 7100) {   // (Dec 19) a main-egg whisper: its words shown under its title
+			const auto mw = Curse::MainWhispers();
+			if (a_id - 7000 < static_cast<int>(mw.size())) Hud::Whisper(mw[a_id - 7000].first, mw[a_id - 7000].second, 14.0f);
+			g_loreTitle.clear();
+			return;
 		}
 		const auto at = g_say.size();
 		if (a_id == 1) {

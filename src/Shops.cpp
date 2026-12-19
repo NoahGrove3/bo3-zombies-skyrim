@@ -2824,6 +2824,7 @@ namespace coa
 						const float d = i == 0 ? 0.3f : i == 1 ? 1.3f : 1.75f + 0.1f * static_cast<float>(i - 2);
 						auto [c, m] = AltarLook(el, d, i == 1, clock);
 						if (const float g = DiscGlow(l.town, i); g >= 0.0f) m *= g;   // (the discovery: lit as each piece locks in)
+						m *= Curse::SimonGlow(l.town, i);   // (Dec 19: the main egg's Simon-says - a stone flaring with its note)
 						AltarTint(r.get(), c, m);
 					}
 				}
@@ -3170,6 +3171,28 @@ namespace coa::Shops
 		const auto tb = Tablet::State();
 		out.insert(out.end(), tb.begin(), tb.end());
 		return out;
+	}
+	bool AltarStone(int a_town, int a_q, RE::NiPoint3& a_at)
+	{
+		auto* al = Placed(a_town, 0);
+		if (!al || !al->Is3DLoaded() || a_town < 0 || a_town >= 16 || a_q < 0 || a_q > 6) return false;
+		// (the altar's parts looked up at most every 2 s a city: the search walks every reference round it)
+		struct Cache { std::array<RE::ObjectRefHandle, 7> h; std::chrono::steady_clock::time_point at{}; };
+		static std::array<Cache, 16> cache;
+		auto& C = cache[a_town];
+		const auto now = std::chrono::steady_clock::now();
+		if (now - C.at > std::chrono::seconds(2)) {
+			const auto parts = FindAltarParts(al);
+			for (int q = 0; q < 6; ++q) C.h[q] = parts.rocks[q] ? parts.rocks[q]->CreateRefHandle() : RE::ObjectRefHandle{};
+			C.h[6] = parts.heart ? parts.heart->CreateRefHandle() : RE::ObjectRefHandle{};
+			C.at = now;
+		}
+		auto rp = C.h[a_q].get();
+		auto* r = rp.get();
+		if (!r) return false;
+		auto* o = r->Get3D();
+		a_at = o ? o->world.translate : r->GetPosition();
+		return true;
 	}
 	void SetRollState(const std::vector<std::uint8_t>& a_s)
 	{

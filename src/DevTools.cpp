@@ -690,6 +690,10 @@ namespace coa
 				std::string arg;
 				std::getline(in >> std::ws, arg);
 				Eggs::Dev(cmd, arg);
+			} else if (cmd == "mainstate" || cmd == "mainset" || cmd == "mainreset" || cmd == "maindials") {   // (Dec 19) the main story egg
+				std::string arg;
+				std::getline(in >> std::ws, arg);
+				Curse::MainDev(cmd, arg);
 			} else if (cmd == "altarhide") {  // altarhide: the altars not yet freed sink back, to rise again when you come near
 				Shops::DevAltarHide();
 			} else if (cmd == "eyes") {  // eyes <ahead> <up> <side>: the Soulcaller's cats' eye flames moved, on every cat out

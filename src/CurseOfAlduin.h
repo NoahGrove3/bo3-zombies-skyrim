@@ -789,6 +789,12 @@ namespace coa
 	namespace Curse
 	{
 		bool  SpotClear(const RE::NiPoint3& a_floor, float a_rad, float a_high);   // (Dec 17) nothing round it, open air above, level ground
+		// (Dec 19) the main story egg (src/CurseMain.inl)
+		std::vector<std::pair<std::string, std::string>> MainWhispers();   // its whisper cards: title, words
+		bool  MainEchoCalled();                 // the soul fill is done: the Echo of Alduin waits on the summit
+		bool  MainHallOpen();                   // the Hall of the Awakened opens: your first shout, the Greybeards' call
+		float SimonGlow(int a_town, int a_piece);   // an altar piece's extra light from its Simon-says (1: none) - 0 platform, 1 heart, 2-7 stones
+		void  MainDev(std::string_view a_cmd, std::string_view a_arg);   // mainegg <step> (dev)
 		void  DevSet(int a_town, int a_value);  // dev (trailer filming): a city's curse value as is (1010000 = Ward under way, 3760000 = its Dragon Priest walks)
 		void  Tick(float a_delta);
 		void  Reset();
@@ -1144,6 +1150,7 @@ namespace coa
 		int         TownOfRef(RE::TESObjectREFR* a_ref);
 		bool        StationTarget(int a_town, RE::NiPoint3& a_at);  // where to head for the town's station, in your current world (a walled city from outside: its gate)
 		bool        Discovered(int a_town);
+		bool        AltarStone(int a_town, int a_q, RE::NiPoint3& a_at);   // (Dec 19) an altar's stone where it shows now: 0-5 the pillar stones, 6 the heart
 	}
 
 	namespace Perks
@@ -1540,6 +1547,7 @@ namespace coa
 		void        Say(std::string a_who, std::string a_line, float a_seconds = 4.5f);  // a townsperson's words, as a subtitle
 		void        Essence(const RE::NiPoint3& a_at);  // a kill's essence flies from the body to your count
 		void        Lore(std::string a_title, std::string a_text, float a_seconds = 14.0f);
+		void        Whisper(std::string a_title, std::string a_text, float a_seconds = 12.0f);   // (Dec 19) a whisper card chosen: shown even with the lore cards off
 		void        Slain(std::string a_title, std::string a_line, float a_seconds = 7.0f);  // a Dragon Priest's fall and his weapon received (never switched off)
 		void        SetPopups(bool a_on);  // the one-time cards on or off (kept across restarts)
 		void        ClearMessages();  // the Banner, the Lore card and their queues emptied (a load)

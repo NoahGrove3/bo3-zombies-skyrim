@@ -1893,6 +1893,8 @@ for _i in range(6):   # (Noah, 2026-11-24: the altar's Talk) the prompts already
     recs['GLOB'].append(record('GLOB', fid('GLOB', f'talk_heard_{_i}'), [sub('EDID', z(f'COA_TalkHeard{_i}')), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))
 for k, e in (('ritual_souls', 'COA_RitualSouls'), ('ritual_stand', 'COA_RitualStand')):   # (the staffs' last step: souls fed to each, the one on its stand)
     recs['GLOB'].append(record('GLOB', fid('GLOB', k), [sub('EDID', z(e)), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))
+for k, e in (('main_egg', 'COA_MainEgg'), ('main_dials', 'COA_MainDials'), ('main_seed', 'COA_MainSeed')):   # (Dec 19: the main story egg - src/CurseMain.inl)
+    recs['GLOB'].append(record('GLOB', fid('GLOB', k), [sub('EDID', z(e)), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))
 recs['GLOB'].append(record('GLOB', fid('GLOB', 'test_kit'), [sub('EDID', z('COA_TestKit')), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))  # (Noah's test characters)
 
 def how_text(q):

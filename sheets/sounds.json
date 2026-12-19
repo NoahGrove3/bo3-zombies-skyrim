@@ -17046,6 +17046,294 @@
    "atten": 0,
    "loop": true,
    "use": "(Dec 19) the quench stone's steam (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "sx_simon_1",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_simon_1",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_1_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_1_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19, the main egg) a Simon-says stone's note (synthesized stone chime)"
+  },
+  {
+   "id": "sx_simon_2",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_simon_2",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_2_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_2_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19, the main egg) a Simon-says stone's note (synthesized stone chime)"
+  },
+  {
+   "id": "sx_simon_3",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_simon_3",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_3_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_3_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19, the main egg) a Simon-says stone's note (synthesized stone chime)"
+  },
+  {
+   "id": "sx_simon_4",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_simon_4",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_4_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_4_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19, the main egg) a Simon-says stone's note (synthesized stone chime)"
+  },
+  {
+   "id": "sx_simon_5",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_simon_5",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_5_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_5_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19, the main egg) a Simon-says stone's note (synthesized stone chime)"
+  },
+  {
+   "id": "sx_simon_6",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_simon_6",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_6_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_6_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19, the main egg) a Simon-says stone's note (synthesized stone chime)"
+  },
+  {
+   "id": "sx_simon_solved",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_simon_solved",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_solved_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_simon_solved_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a Simon-says won / the heart stone wakes"
+  },
+  {
+   "id": "sx_bell_toll",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_bell_toll",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_bell_toll_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_bell_toll_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) Helgen's cursed bell struck"
+  },
+  {
+   "id": "sx_curse_hum_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_curse_hum_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_curse_hum_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_curse_hum_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) the bell and the night glyphs: the curse humming"
+  },
+  {
+   "id": "sx_glyph_shatter",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_glyph_shatter",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_glyph_shatter_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_glyph_shatter_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a night glyph struck"
+  },
+  {
+   "id": "sx_dial_turn",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_dial_turn",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_dial_turn_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_dial_turn_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a symbol dial turns one step"
+  },
+  {
+   "id": "sx_dial_beam",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_dial_beam",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_dial_beam_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_dial_beam_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the four dials set: their beams fire"
+  },
+  {
+   "id": "sx_soul_in",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_soul_in",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_soul_in_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_soul_in_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a green soul taken by a summit stone"
+  },
+  {
+   "id": "sx_skull_whisper_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_skull_whisper_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_skull_whisper_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_skull_whisper_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a cursed skull whispering (within 10 m)"
+  },
+  {
+   "id": "sx_skull_wake",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_skull_wake",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_skull_wake_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\sx_skull_wake_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a cursed skull woken"
+  },
+  {
+   "id": "mus_secret",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_mus_secret",
+   "verify": [],
+   "space": "2d",
+   "cat": "ui",
+   "file": "fx\\CurseOfAlduin\\v2\\25_Dec19\\mus_secret_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\25_Dec19\\mus_secret_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the secret song (ElevenLabs music, Nordic metal)"
   }
  ]
 }

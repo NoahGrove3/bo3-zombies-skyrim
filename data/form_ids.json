@@ -3027,6 +3027,26 @@
   "SNDR:ring_tick": "0x746",
   "SNDR:spine_fall": "0x747",
   "SNDR:all_lit": "0x748",
-  "SNDR:steam_loop": "0x749"
+  "SNDR:steam_loop": "0x749",
+  "SNDR:sx_simon_1": "0x74a",
+  "SNDR:sx_simon_2": "0x74b",
+  "SNDR:sx_simon_3": "0x74c",
+  "SNDR:sx_simon_4": "0x74d",
+  "SNDR:sx_simon_5": "0x74e",
+  "SNDR:sx_simon_6": "0x74f",
+  "SNDR:sx_simon_solved": "0x750",
+  "SNDR:sx_bell_toll": "0x751",
+  "SNDR:sx_curse_hum_loop": "0x752",
+  "SNDR:sx_glyph_shatter": "0x753",
+  "SNDR:sx_dial_turn": "0x754",
+  "SNDR:sx_dial_beam": "0x755",
+  "SNDR:sx_soul_in": "0x756",
+  "SNDR:sx_skull_whisper_loop": "0x757",
+  "SNDR:sx_skull_wake": "0x758",
+  "SNDR:mus_secret": "0x759",
+  "STAT:main_dial": "0x75a",
+  "GLOB:main_egg": "0x75b",
+  "GLOB:main_dials": "0x75c",
+  "GLOB:main_seed": "0x75d"
  }
 }

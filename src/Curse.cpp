@@ -626,7 +626,7 @@ namespace coa
 		// falling behind it") the soul is a model in the world - a white fireball, its flames streaming back on the wind of its flight
 		// (tools/trialfx.py soul.nif) - not a dot drawn over the screen; the stone takes it with a flash and a ring of light
 		// (soul_take.nif), a whisper and a muffled thunk ("Whisper + thunk")
-		struct Soul { RE::NiPoint3 a, c, b; float t = 0, dur = 1.5f; RE::ObjectRefHandle ref; };
+		struct Soul { RE::NiPoint3 a, c, b; float t = 0, dur = 1.5f; RE::ObjectRefHandle ref; bool green = false; };
 		struct Taken { RE::NiPoint3 at; float t = 0; };
 		std::vector<Soul>  g_souls;
 		std::vector<Taken> g_taken;
@@ -637,7 +637,7 @@ namespace coa
 			const float v = 1.0f - u;
 			return a_s.a * (v * v) + a_s.c * (2.0f * v * u) + a_s.b * (u * u);
 		}
-		void SendSoul(const RE::NiPoint3& a_from, const RE::NiPoint3& a_stone)
+		void SendSoul(const RE::NiPoint3& a_from, const RE::NiPoint3& a_stone, bool a_green = false)
 		{
 			if (g_souls.size() >= 24) return;
 			Audio::AtPoint(gen::Sound::sx_soul_fly, a_from, 0.0f, 0.6f);   // (his Sounds tab: the soul flies to the stone)
@@ -651,7 +651,8 @@ namespace coa
 			const float al = std::max(1.0f, std::hypot(across.x, across.y));
 			so.c = (so.a + so.b) * 0.5f + RE::NiPoint3{ across.x / al * side, across.y / al * side, 220.0f + dist * 0.18f };
 			so.dur = std::clamp(dist / 520.0f, 1.5f, 3.6f);   // (slow enough to follow it with the eye)
-			so.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\soul.nif", so.a);
+			so.green = a_green;   // (Dec 19: the main egg's soul fill - his pick "Green wisp")
+			so.ref = Gun::PlaceModel(a_green ? "CurseOfAlduin\\trial\\soul_green.nif" : "CurseOfAlduin\\trial\\soul.nif", so.a);
 			g_souls.push_back(so);
 		}
 		int RingModelFor(float a_r) { return a_r > 1000.0f ? 1400 : a_r > 700.0f ? 750 : 650; }
@@ -847,8 +848,8 @@ namespace coa
 				it->t += a_delta;
 				if (it->t >= it->dur) {
 					Gun::RemoveModel(it->ref);
-					Gun::QueueFx("CurseOfAlduin\\trial\\soul_take.nif", it->b, 1.0f, 0.0f, 0.8f, false);
-					if (!Picks::Trial("soul", &it->b)) Audio::Mine(static_cast<gen::Sound>(static_cast<int>(gen::Sound::echo_tone_0) + std::rand() % 6), it->b, 0.55f);   // (the soul's whisper and the stone's thunk: tools/soulsfx.py)
+					Gun::QueueFx(it->green ? "CurseOfAlduin\\trial\\soul_take_green.nif" : "CurseOfAlduin\\trial\\soul_take.nif", it->b, 1.0f, 0.0f, 0.8f, false);
+					if (!it->green && !Picks::Trial("soul", &it->b)) Audio::Mine(static_cast<gen::Sound>(static_cast<int>(gen::Sound::echo_tone_0) + std::rand() % 6), it->b, 0.55f);   // (the soul's whisper and the stone's thunk: tools/soulsfx.py)
 					it = g_souls.erase(it);
 					continue;
 				}
@@ -999,6 +1000,7 @@ namespace coa
 		}
 
 #include "CurseTrials.inl"
+#include "CurseMain.inl"
 	}
 
 	namespace Curse
@@ -1006,6 +1008,35 @@ namespace coa
 		bool SpotClear(const RE::NiPoint3& a_floor, float a_rad, float a_high) { return ClearSpot(RE::TES::GetSingleton()->GetCell(a_floor), a_floor, a_rad, a_high); }
 
 		int  ZoneTown() { return g_zone; }
+		// (Dec 19) the main story egg (CurseMain.inl)
+		std::vector<std::pair<std::string, std::string>> MainWhispers() { return MGlob(gen::kMainEgg) ? MainWhisperCards() : std::vector<std::pair<std::string, std::string>>{}; }
+		bool  MainEchoCalled() { return MBit(kMSouls); }
+		bool  MainHallOpen() { return MGlob(gen::kMainEgg) && HallCalled(); }
+		float SimonGlow(int a_town, int a_piece)
+		{
+			const auto& S = g_simon;
+			if (a_piece == 1) return 1.0f + (S.town == -1 && S.winGlow > 0 ? S.winGlow : 0.0f) * 1.2f;
+			if (S.town != a_town || a_piece < 2 || a_piece > 7) return 1.0f;
+			const int q = a_piece - 2;
+			return 1.0f + (S.lit == q ? 2.6f : 0.0f) + S.hit[q] * 1.8f;
+		}
+		void MainDev(std::string_view a_cmd, std::string_view a_arg)
+		{
+			const int n = a_arg.empty() ? -1 : std::atoi(std::string(a_arg).c_str());
+			if (a_cmd == "mainstate") {
+				logger::info("main: bits {:#x} dials {:#x} seed {} answers {} {} {} {} (pos {} {} {} {})", MRead(gen::kMainEgg), MRead(gen::kMainDials), MRead(gen::kMainSeed),
+					DialAnswer(0), DialAnswer(1), DialAnswer(2), DialAnswer(3), DialPos(0), DialPos(1), DialPos(2), DialPos(3));
+			} else if (a_cmd == "mainset" && n >= 0 && n < 24) {
+				MSet(n);
+				logger::info("main: dev - bit {} set", n);
+			} else if (a_cmd == "mainreset") {
+				MWrite(gen::kMainEgg, 0), MWrite(gen::kMainDials, 0);
+				logger::info("main: dev - reset");
+			} else if (a_cmd == "maindials") {
+				for (int d = 0; d < 4; ++d) SetDialPos(d, DialAnswer(d));
+				logger::info("main: dev - the dials set to their answers");
+			}
+		}
 		int ClaimableShout(int a_town)
 		{
 			const int sh = a_town >= 0 ? ShoutOf(a_town) : -1;
@@ -1305,6 +1336,7 @@ namespace coa
 		{
 			Echo::OnUndeadDeath(a_actor);  // (a barrow that wants the dead: stage 2's hunt)
 			Eggs::OnUndeadDeath(a_actor);  // (a hidden quest's marked ground)
+			FillDeath(a_actor);            // (Dec 19: the main egg's soul fill on the Throat)
 			if (!a_actor || !Director::Fighting() || g_zone < 0) {
 				return;
 			}
@@ -1786,6 +1818,7 @@ namespace coa
 					}
 				}
 			}
+			TickMain(player, z, a_delta);   // (Dec 19: the main story egg)
 			PublishRing(a_delta);
 		}
 	}
