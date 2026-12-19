@@ -1369,3 +1369,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Found and fixed: the whisper cards' words never showed (Hud::Lore was switched off) - Hud::Whisper shows a chosen card.
   Dev: mainstate, mainset <bit>, mainreset, maindials. Still to do: the 12 lore shards (draft in notes/lore_shards_draft.md, his
   approval), the 12 trial cards (his pictures), the Ossuary's bone-ground.
+- **Trial cards and more pictures (Dec 19, his picks):** the 12 trial pictures (references/trialcards/) shown **Faded background** behind each
+  trial's column in the altar's Trials section (assets/ui/trial_<id>.jpg, src/HudTally.inl) - installed with the game closed (build f2eb7c1).
+  More pictures: whisper cards **one per quest (6)**, lore shards **painted scenes** at **the top of the shard's book page**, the Pillar of
+  Time **its 4 rewards + Alduin's Bane** - prompts in notes/whisper_lore_pillar_prompts.md (he makes them; references/cards/<name>.png).
