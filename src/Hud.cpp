@@ -53,6 +53,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_mapIcons = nullptr;  // the world map's marker icons, an 8x8 atlas (tools/mapicons.py)
 		ID3D11ShaderResourceView* g_itemEmblems = nullptr;    // (Noah, Dec 14: each altar row its own emblem - tools/altaremblems.py, 8 x 4, in colour, with the tabs)
 		ID3D11ShaderResourceView* g_paintedIcons = nullptr;   // (Noah, Dec 6 pick: painted kit, Armory and Dragon Glider icons - tools/paintedicons.py, 8 x 1)
+		ID3D11ShaderResourceView* g_trialCards[12]{};       // (Dec 19, his pictures) each trial's card painting, faded behind its column (trial_<id>.jpg)
 		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
 		ID3D11ShaderResourceView* g_tallyTex = nullptr;   // (Noah, Nov 28: the tallies as carved runes) 4 groove strokes (tools/tallytex.py)
 		ID3D11ShaderResourceView* g_debuffIcons = nullptr;  // (Dec 18) his 13 debuff rune-coins, 4x4 cells of 256 (tools/emblems.py)
@@ -6339,6 +6340,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			DirectX::CreateWICTextureFromFile(g_device, g_context, L"Data\\Interface\\CurseOfAlduin\\debuffs.png", nullptr, &g_debuffIcons);   // (Dec 18: mip-mapped, drawn small)
 			DirectX::CreateWICTextureFromFile(g_device, g_context, L"Data\\Interface\\CurseOfAlduin\\tally.png", nullptr, &g_tallyTex);   // (Dec 10: mip-mapped, so its edges stay smooth drawn small)
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\altaricons.png", nullptr, &g_altarIcons);
+			for (std::size_t i = 0; i < gen::kTrials.size() && i < 12; ++i) {   // (Dec 19) the trial cards, mip-mapped (drawn small)
+				const std::wstring tp = L"Data\\Interface\\CurseOfAlduin\\trial_" + std::wstring(gen::kTrials[i].id.begin(), gen::kTrials[i].id.end()) + L".jpg";
+				DirectX::CreateWICTextureFromFile(g_device, g_context, tp.c_str(), nullptr, &g_trialCards[i]);
+			}
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\paintedicons.png", nullptr, &g_paintedIcons);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\itememblems.png", nullptr, &g_itemEmblems);
 			DirectX::CreateWICTextureFromFile(g_device, L"Data\\Interface\\CurseOfAlduin\\bloodmoon.png", nullptr, &g_moon);

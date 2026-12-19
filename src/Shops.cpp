@@ -2785,6 +2785,7 @@ namespace coa
 							h.trialDone = v.done, h.trialActive = v.active, h.trialSel = g_trialSel, h.trialNext = v.next;
 							h.trialDesc = v.desc;
 							h.trialTitle = v.title;
+							h.trialKind = v.kind;
 							h.trialCity = std::string(gen::kTowns[t]);
 							h.trialBoss = v.boss, h.trialBossLine = v.bossLine;
 							if (std::string why; !Story::TrialsOpen(t, &why)) h.trialLock = why.empty() ? std::string("the altar sleeps") : why;  // (Noah: each altar locked until its city's quest is done)

@@ -838,6 +838,7 @@ namespace coa
 			int                        done{ 0 }, active{ 0 }, next{ 0 };  // bits of trials done; 0 none, 1-4 a trial, 6 the Dragon Priest; next: the one to take up (0-3, 4 none)
 			std::array<std::string, 5> desc;         // each trial with tonight's numbers
 			std::array<std::string, 5> title;        // (Dec 16) each slot's trial, drawn from the pool
+			std::array<int, 5>         kind{ -1, -1, -1, -1, -1 };   // (Dec 19) each slot's gen::TrialId (its card picture)
 			std::string                boss, bossLine;
 		};
 		AltarView Altar(int a_town);
@@ -1450,6 +1451,7 @@ namespace coa
 			int         trialDone{ 0 }, trialActive{ 0 }, trialSel{ 0 }, trialNext{ 0 };  // trialNext: the one to take up next (in order)
 			std::array<std::string, 5> trialDesc;
 			std::array<std::string, 5> trialTitle;   // (Dec 16) the altar's four, drawn from the pool
+			std::array<int, 5>         trialKind{ -1, -1, -1, -1, -1 };   // (Dec 19) their gen::TrialId - the card's picture
 			std::string trialCity, trialBoss, trialBossLine, trialLock;  // (trialLock: why the altar's trials are shut)
 			float       questTimer{ -1 };  // the trial under way: seconds left on its clock (-1 none)
 			bool        questWarn{ false };  // ...and it is in danger (time short, health low)

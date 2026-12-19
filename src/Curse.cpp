@@ -1309,6 +1309,7 @@ namespace coa
 				const int k = KindOf(a_town, i);
 				v.desc[i] = Ask(k, a_town);
 				v.title[i] = std::string(KTitle(k));
+				v.kind[i] = k;
 			}
 			v.boss = std::string(BossName(a_town));
 			v.bossLine = s.Boss() ? std::string(Director::ChampionActive(a_town) ? "Out in the city - slay it to wake the altar" : "Called by the four trials - it comes for you at night") : fmt::format("Comes when the four trials are won ({} of {})", s.Count(), kNeeded);
