@@ -1,5 +1,6 @@
 #include "CurseOfAlduin.h"
 #include "Codex.h"
+#include "MenuScene2.h"
 #include <sstream>
 #include <unordered_set>
 
@@ -5126,6 +5127,155 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			const float px = du * 0.7f * std::sin(t * kTau / 53.0f), py = dv * 0.6f * std::sin(t * kTau / 67.0f + 1.1f);
 			a_u0 += du + px, a_u1 -= du - px, a_v0 += dv + py, a_v1 -= dv - py;
 		}
+		// (Noah, Dec 19: "Splitting it into different layers with animations sounds awesome" - his ElevenLabs picture of our cursed Echo
+		// Altar on its rise, the Throat and the dragon's echo behind; his picks: "Aurora + dragon, Fog + snow, Altar alive", "Title top,
+		// words left") the new main menu: the picture drawn as a mesh bent by its own depth (tools/menuscene2.py) so the near rocks and dead
+		// lean further than the mountains as the cursor moves; the aurora's folds ripple and breathe, the dragon in the clouds drifts and
+		// swells, the six rune stones bob, sway and turn, the altar's runes pulse, fog rolls along the slope and snow falls.
+		bool g_menu2 = false;
+		void MenuScene2(ImDrawList* fg, ImVec2 size, float now, float dt, float fade)
+		{
+			static ID3D11ShaderResourceView *base = nullptr, *aur = nullptr, *rune = nullptr, *stone = nullptr;
+			static bool tried = false;
+			if (!tried && g_device) {
+				tried = true;
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone } })
+					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
+				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
+			}
+			g_menu2 = base != nullptr;
+			if (!g_menu2) return;
+			const float W = size.x, H = size.y;
+			constexpr float kPW = 2560.0f, kPH = 1440.0f, kTau = 6.2831853f;
+			// the cursor leans the scene a little; it drifts on its own too
+			static ImVec2 lean{ 0, 0 };
+			const ImVec2 cur = Cursor(size);
+			const ImVec2 want = cur.x >= 0 ? ImVec2{ std::clamp(cur.x / W - 0.5f, -0.5f, 0.5f), std::clamp(cur.y / H - 0.5f, -0.5f, 0.5f) } : ImVec2{ 0, 0 };
+			lean.x += (want.x - lean.x) * std::min(1.0f, dt * 1.2f), lean.y += (want.y - lean.y) * std::min(1.0f, dt * 1.2f);
+			const ImVec2 drift{ std::sin(now * kTau / 53.0f) * 0.35f, std::sin(now * kTau / 67.0f + 1.1f) * 0.3f };
+			const float S = std::max(W / kPW, H / kPH) * (1.06f + 0.02f * std::sin(now * kTau / 36.0f - 1.5708f));   // (covers the screen; breathes in and out)
+			auto depthAt = [&](float px, float py) {
+				const float gx = std::clamp(px / kPW * menu2::kGW, 0.0f, static_cast<float>(menu2::kGW)), gy = std::clamp(py / kPH * menu2::kGH, 0.0f, static_cast<float>(menu2::kGH));
+				return menu2::kDepth[static_cast<int>(gy + 0.5f) * (menu2::kGW + 1) + static_cast<int>(gx + 0.5f)] / 255.0f;
+			};
+			auto map = [&](float px, float py, float d) {
+				const float k = 0.12f + 0.88f * d;
+				return ImVec2{ W * 0.5f + (px - kPW * 0.5f) * S - (lean.x * 0.9f + drift.x) * W * 0.011f * k, H * 0.5f + (py - kPH * 0.5f) * S - (lean.y * 0.9f + drift.y) * H * 0.008f * k };
+			};
+			constexpr int GW = menu2::kGW, GH = menu2::kGH;
+			static std::vector<ImVec2> P((GW + 1) * (GH + 1));
+			const float dcx = menu2::kDragon[0], dcy = menu2::kDragon[1], drx = menu2::kDragon[2], dry = menu2::kDragon[3];
+			for (int j = 0; j <= GH; ++j)
+				for (int i = 0; i <= GW; ++i) {
+					const int   n = j * (GW + 1) + i;
+					float px = kPW * i / GW, py = kPH * j / GH;
+					const float d = menu2::kDepth[n] / 255.0f, w = menu2::kAurora[n] / 255.0f;
+					// the aurora's folds lifted on slow waves along its length
+					py += (std::sin(now * 0.31f + px * 0.0042f) * 8.0f + std::sin(now * 0.73f - px * 0.011f) * 3.5f) * w;
+					px += std::sin(now * 0.17f + py * 0.01f) * 3.0f * w;
+					// the dragon in the clouds: drifting and swelling as if it breathed
+					if (const float e = 1.0f - ((px - dcx) / drx) * ((px - dcx) / drx) - ((py - dcy) / dry) * ((py - dcy) / dry); e > 0.0f) {
+						const float sm = e * e * (3.0f - 2.0f * e), br = 0.016f * std::sin(now * 0.42f);
+						px += ((px - dcx) * br + std::sin(now * 0.13f) * 9.0f) * sm;
+						py += ((py - dcy) * br + std::sin(now * 0.21f + 0.6f) * 5.0f) * sm;
+					}
+					P[n] = map(px, py, d);
+				}
+			auto mesh = [&](ID3D11ShaderResourceView* t, int j0, int j1, int i0, int i1, auto&& alphaAt) {
+				const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(t));
+				for (int j = std::max(0, j0); j < std::min(GH, j1); ++j)
+					for (int i = std::max(0, i0); i < std::min(GW, i1); ++i) {
+						const int a = j * (GW + 1) + i, b = a + 1, c = a + GW + 2, e = a + GW + 1;
+						const float al[4] = { alphaAt(i, j), alphaAt(i + 1, j), alphaAt(i + 1, j + 1), alphaAt(i, j + 1) };
+						if (al[0] + al[1] + al[2] + al[3] <= 0.004f) continue;
+						const int v0 = fg->VtxBuffer.Size;
+						fg->AddImageQuad(tex, P[a], P[b], P[c], P[e], { static_cast<float>(i) / GW, static_cast<float>(j) / GH }, { static_cast<float>(i + 1) / GW, static_cast<float>(j) / GH },
+							{ static_cast<float>(i + 1) / GW, static_cast<float>(j + 1) / GH }, { static_cast<float>(i) / GW, static_cast<float>(j + 1) / GH }, IM_COL32_WHITE);
+						for (int q = 0; q < 4 && v0 + q < fg->VtxBuffer.Size; ++q)
+							fg->VtxBuffer[v0 + q].col = IM_COL32(255, 255, 255, static_cast<int>(std::clamp(al[q], 0.0f, 1.0f) * 255.0f));
+					}
+			};
+			mesh(base, 0, GH, 0, GW, [&](int, int) { return fade; });
+			// the aurora's own light again on top: its folds brightening and dimming along their length
+			if (aur) mesh(aur, 0, GH * 6 / 10, 0, GW, [&](int i, int) {
+				const float x = kPW * i / GW;
+				return fade * (0.25f + 0.55f * (0.5f + 0.5f * std::sin(now * 0.45f + x * 0.0027f) * std::sin(now * 0.19f - x * 0.0013f + 1.0f)));
+			});
+			// the altar's runes: a slow pulse, a brighter wave running round the circle now and then
+			if (rune) {
+				const int i0 = static_cast<int>(menu2::kAltar[0] / kPW * GW) - 1, i1 = static_cast<int>(menu2::kAltar[2] / kPW * GW) + 2;
+				const int j0 = static_cast<int>(menu2::kAltar[1] / kPH * GH) - 1, j1 = static_cast<int>(menu2::kAltar[3] / kPH * GH) + 2;
+				const float pulse = 0.5f + 0.5f * std::sin(now * 1.15f);
+				mesh(rune, j0, j1, i0, i1, [&](int i, int) {
+					const float x = kPW * i / GW;
+					return fade * (0.15f + 0.45f * pulse + 0.25f * std::max(0.0f, std::sin(now * 0.8f - x * 0.012f)));
+				});
+			}
+			// the six rune stones: each bobbing, swaying and slowly turning (narrowing and widening as it spins)
+			if (stone) {
+				const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(stone));
+				int idx = 0;
+				for (const auto& st : menu2::kStones) {
+					const float ph = idx * 1.7f;
+					const float hw = st.hw + 12.0f, hh = st.hh + 12.0f;
+					const float bob = std::sin(now * 0.9f + ph) * 6.0f, rot = 0.06f * std::sin(now * 0.55f + ph), turn = 0.86f + 0.14f * std::cos(now * 0.6f + ph);
+					const float d = depthAt(st.cx, st.cy + st.hh);
+					const ImVec2 c = map(st.cx, st.cy + bob, d);
+					const float cs = std::cos(rot), sn = std::sin(rot);
+					auto Q = [&](float x, float y) { x *= turn * S, y *= S; return ImVec2{ c.x + x * cs - y * sn, c.y + x * sn + y * cs }; };
+					const ImVec2 u0{ (st.cx - hw) / kPW, (st.cy - hh) / kPH }, u1{ (st.cx + hw) / kPW, (st.cy + hh) / kPH };
+					fg->AddImageQuad(tex, Q(-hw, -hh), Q(hw, -hh), Q(hw, hh), Q(-hw, hh), u0, { u1.x, u0.y }, u1, { u0.x, u1.y }, IM_COL32(255, 255, 255, static_cast<int>(255 * fade)));
+					++idx;
+				}
+			}
+			// fog rolling along the slope under the altar, and a thicker bank over the front
+			if (g_mGroundFog) {
+				const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(g_mGroundFog));
+				auto band = [&](float py0, float py1, float d, float speed, float rep, int al, ImU32 rgb) {
+					const ImVec2 a = map(0, py0, d), b = map(kPW, py1, d);
+					const float bob = std::sin(now * 0.21f) * 0.01f * H;
+					for (int k = 0; k < 2; ++k) {   // (densest along its middle, thinning up and down: the fog's soft top drawn twice, the lower copy flipped - no hard edge)
+						const float u = std::fmod(k == 0 ? now * speed : -now * speed * 0.63f + 0.37f, 1.0f), r = k == 0 ? rep : rep * 0.7f;
+						const float y0 = a.y + bob * (k ? -0.6f : 1.0f), y1 = b.y + bob * (k ? -0.6f : 1.0f), ym = (y0 + y1) * 0.5f;
+						const ImU32 c = (rgb & 0x00FFFFFF) | (static_cast<ImU32>(al * (k ? 0.7f : 0.85f) * fade) << 24);
+						fg->AddImage(tex, { a.x - W * 0.05f, y0 }, { b.x + W * 0.05f, ym }, { u, 0 }, { u + r, 1 }, c);
+						fg->AddImage(tex, { a.x - W * 0.05f, ym }, { b.x + W * 0.05f, y1 }, { u, 1 }, { u + r, 0 }, c);
+					}
+				};
+				band(880.0f, 1080.0f, 0.45f, 0.007f, 1.3f, 120, IM_COL32(150, 165, 180, 0));
+				band(1060.0f, 1300.0f, 0.65f, 0.010f, 1.1f, 110, IM_COL32(135, 150, 165, 0));
+				band(1240.0f, 1500.0f, 0.9f, 0.013f, 0.9f, 140, IM_COL32(120, 132, 148, 0));
+			}
+			// snow: fine flakes falling at three depths, each a short streak along its fall (its blur), swaying on the wind
+			{
+				struct Flake { float x, y, vx, vy, ph, depth; };
+				static std::vector<Flake> fl;
+				static std::mt19937 rng{ 1219 };
+				std::uniform_real_distribution<float> U(0, 1);
+				auto born = [&](Flake& f, bool a_first) {
+					const float r = U(rng);
+					f.depth = r < 0.55f ? 0.0f : r < 0.88f ? 0.5f : 1.0f;
+					f.x = U(rng) * 1.2f - 0.1f, f.y = a_first ? U(rng) : -0.03f - 0.05f * U(rng);
+					f.vy = (0.025f + 0.03f * U(rng)) * (0.6f + 0.9f * f.depth), f.vx = 0.006f + 0.01f * U(rng), f.ph = U(rng) * 6.2832f;
+				};
+				if (fl.empty()) { fl.resize(700); for (auto& f : fl) born(f, true); }
+				const float step = std::min(dt, 0.05f), u = std::min(W, H * 16.0f / 9.0f) / 1920.0f;
+				for (auto& f : fl) {
+					f.x += (f.vx + std::sin(now * 0.7f + f.ph + f.y * 6.0f) * 0.012f) * step, f.y += f.vy * step;
+					if (f.y > 1.04f || f.x > 1.12f || f.x < -0.12f) { born(f, false); continue; }
+					const float a = fade * (0.35f + 0.5f * f.depth) * std::clamp(f.y * 20.0f, 0.0f, 1.0f);
+					const ImVec2 head{ f.x * W, f.y * H };
+					const float len = (1.0f + 3.5f * f.depth) * u, th = (0.8f + 1.4f * f.depth) * u;
+					fg->AddLine({ head.x - f.vx * 40.0f * u, head.y - len }, head, IM_COL32(225, 235, 245, static_cast<int>(200 * a)), th);
+				}
+			}
+			// the edges darkened (cool night), the left deeper behind the menu's words, the sky under the title a little darker
+			const ImU32 clr = IM_COL32(4, 7, 10, 0), dk = IM_COL32(4, 7, 10, 150), dkL = IM_COL32(4, 7, 10, 205);
+			fg->AddRectFilledMultiColor({ 0, 0 }, { W * 0.42f, H }, dkL, clr, clr, dkL);
+			fg->AddRectFilledMultiColor({ W * 0.85f, 0 }, size, clr, dk, dk, clr);
+			fg->AddRectFilledMultiColor({ 0, 0 }, { W, H * 0.22f }, dk, dk, clr, clr);
+			fg->AddRectFilledMultiColor({ 0, H * 0.82f }, size, clr, clr, dk, dk);
+		}
 		float g_tmPageA = 0.0f;   // a page over the menu's words (Load, Settings): the title gives way to it
 		constexpr float kTallyTitleGap = 3.45f;   // (the title's orange line, in u under its top: clear of the letters)
 		void TallyMenuScene(ImDrawList* fg, ImVec2 size, float now, float dt, float fade, float openT)
@@ -5149,7 +5299,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			const float W = size.x, H = size.y, u = TU(size);
 			fg->AddRectFilled({ 0, 0 }, size, IM_COL32(0, 0, 0, 255));
-			if (pic) {   // (the painting is the middle 2048 x 1152 of its texture, cropped to the screen's shape - never letterboxed)
+			MenuScene2(fg, size, now, dt, fade);
+			if (!g_menu2 && pic) {   // (the painting is the middle 2048 x 1152 of its texture, cropped to the screen's shape - never letterboxed)
 				const float v0 = 448.0f / 2048.0f, v1 = 1600.0f / 2048.0f, picAsp = picSize.x / (picSize.y * (v1 - v0)), asp = W / H;
 				float u0 = 0, u1 = 1, a0 = v0, a1 = v1;
 				if (asp > picAsp) { const float keep = (v1 - v0) * picAsp / asp; a0 = (v0 + v1 - keep) * 0.5f, a1 = a0 + keep; }
@@ -5157,7 +5308,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				PaintingWindow(u0, u1, a0, a1);
 				fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { 0, 0 }, size, { u0, a0 }, { u1, a1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * fade)));
 			}
-			// the warm dark at the foot the embers rise out of, and the vignette
+			// the warm dark at the foot the embers rise out of, and the vignette (the old painting's; the new scene has its own)
+			if (!g_menu2) {
 			const ImU32 clear = IM_COL32(6, 3, 2, 0), dark = IM_COL32(6, 3, 2, 160), deep = IM_COL32(10, 4, 2, 215);
 			fg->AddRectFilledMultiColor({ 0, 0 }, { W * 0.2f, H }, dark, clear, clear, dark);
 			fg->AddRectFilledMultiColor({ W * 0.8f, 0 }, size, clear, dark, dark, clear);
@@ -5221,10 +5373,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					fg->AddLine({ head.x - v.x * len * 0.3f, head.y - v.y * len * 0.3f }, head, IM_COL32(255, static_cast<int>(std::min(255.0f, G + 40)), static_cast<int>(std::min(255.0f, B + 60)), static_cast<int>(235 * a * t)), th * 0.8f);
 				}
 			}
+			}   // (!g_menu2: the old painting's vignette, glow and embers)
 			// the title: spaced capitals, ember-glowing, settling in; the thin orange line under it
 			{
 				const float in = std::clamp(openT / 1.6f, 0.0f, 1.0f) * (1.0f - g_tmPageA), ease = 1.0f - (1.0f - std::clamp(openT / 1.6f, 0.0f, 1.0f)) * (1.0f - std::clamp(openT / 1.6f, 0.0f, 1.0f));
-				const float y = H * 0.30f + (1.0f - ease) * 1.2f * u;
+				const float y = (g_menu2 ? H * 0.065f : H * 0.30f) + (1.0f - ease) * 1.2f * u;   // (Dec 19, "Title top, words left": the title in the sky)
 				const float br = 0.85f + 0.15f * std::sin(now * 1.2f);
 				// (Noah, Nov 27: "behind the curse of alduin text it looks blocky") its glow is a soft warm haze behind the words and a
 				// thin halo close round them - no longer eight wide copies of the title
@@ -5268,7 +5421,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			const float W = size.x, H = size.y, u = TU(size);
 			// (Noah, Nov 27: "the selection options in the menu should be larger")
 			const float fs = 1.3f * u, track = 0.42f, rowH = 2.15f * u;
-			const float top = H * 0.30f + kTallyTitleGap * u + 1.5f * u;   // (under the title's orange line)
+			const float top = g_menu2 ? H * 0.36f : H * 0.30f + kTallyTitleGap * u + 1.5f * u;   // (under the title's orange line; Dec 19: the new scene's words down the left)
+			const float lx = W * 0.075f;   // (the new scene: the words' left edge)
 			static std::vector<float> glow;
 			glow.resize(entries.size(), 0.0f);
 			static int lastHover = -1;
@@ -5280,7 +5434,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float y = top + rowH * static_cast<float>(i);
 				const float tw = TMeasure(HF(), fs, up, track).x;
 				const float hw = std::max(tw * 0.5f + 1.2f * u, 6.0f * u);
-				if (!e.disabled && cur.x >= W * 0.5f - hw && cur.x <= W * 0.5f + hw && cur.y >= y - 0.25f * u && cur.y < y + rowH - 0.25f * u) hovered = static_cast<int>(i);
+				const float hx0 = g_menu2 ? lx - 1.2f * u : W * 0.5f - hw, hx1 = g_menu2 ? lx + tw + 1.2f * u : W * 0.5f + hw;
+				if (!e.disabled && cur.x >= hx0 && cur.x <= hx1 && cur.y >= y - 0.25f * u && cur.y < y + rowH - 0.25f * u) hovered = static_cast<int>(i);
 				glow[i] += ((e.sel ? 1.0f : 0.0f) - glow[i]) * std::min(1.0f, dt * 10.0f);
 				const float in = std::clamp((openT - 0.6f - 0.08f * static_cast<float>(i)) / 0.45f, 0.0f, 1.0f);
 				const float ease = 1.0f - (1.0f - in) * (1.0f - in);
@@ -5288,7 +5443,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				auto mix = [&](int sh) { const float a = static_cast<float>((base >> sh) & 0xFF), b = static_cast<float>((kTAcc >> sh) & 0xFF); return static_cast<ImU32>(a + (b - a) * glow[i]) << sh; };
 				const ImU32 col = Fade(mix(IM_COL32_R_SHIFT) | mix(IM_COL32_G_SHIFT) | mix(IM_COL32_B_SHIFT) | mix(IM_COL32_A_SHIFT), in);
 				const float br = 0.8f + 0.2f * std::sin(now * 3.0f);
-				TTextC(fg, HF(), fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, up, track, glow[i] > 0.02f ? IM_COL32(232, 90, 40, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
+				if (g_menu2) TText(fg, HF(), fs, { lx + (1.0f - ease) * -0.8f * u + glow[i] * 0.5f * u, y }, col, up, track, glow[i] > 0.02f ? IM_COL32(232, 90, 40, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
+				else TTextC(fg, HF(), fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, up, track, glow[i] > 0.02f ? IM_COL32(232, 90, 40, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
 			}
 			if (hovered >= 0 && hovered != lastHover && !entries[hovered].sel) PressMainList(mv, entries[hovered].index, false);
 			lastHover = hovered;

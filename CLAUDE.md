@@ -1385,3 +1385,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   stiff/odd falls**, **Limp at once**: the death's push scaled by your last blow on it (src/Director.cpp DeathThrow, Classes::LastBlow):
   light 1H 0.6x low, heavy 1.7x, two-hander 1.5x / heavy 2.4x, dagger 0.5x, bow/crossbow 1.3x from the head, staff 1.2x, frost 0.6x low,
   fire 1.4x, shock 1.6x high, wind/Gale/shouts 3x; a body still standing knocked again after 0.3 s (was 0.6). Logged as "ragdoll:".
+- **The new main menu (Dec 19, his picks):** his ElevenLabs picture with our cursed Echo Altar (references/cards/menu_bg_eleven.png; my
+  reference still references/cards/echo_altar_reference.png) **Use it, I upscale**; animated **Aurora + dragon, Fog + snow, Altar alive**;
+  layout **Title top, words left**. tools/menuscene2.py: 4x upscale to 2560x1440 (menu2_base.jpg), the aurora's light (menu2_aurora.png),
+  the altar's runes (menu2_runes.png), the six floating stones cut out and the picture under them filled (menu2_stones.png), and
+  src/MenuScene2.h (Depth Anything V2 depth and aurora weight on a 128x72 grid, the stones' boxes, the dragon's ellipse). src/Hud.cpp
+  MenuScene2: the picture drawn as a mesh bent by its depth (parallax with the cursor), aurora folds rippling and breathing, the dragon
+  drifting and swelling, the stones bobbing/swaying/turning, runes pulsing, three fog bands, falling snow (in place of the old embers),
+  the title at the top, the words down the left. Preview tools/menu2preview.py. The old Alduin painting stays the fallback and the
+  loading screens' picture.
