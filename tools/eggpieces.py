@@ -192,7 +192,7 @@ RELIEF = {
     'bonepillar': dict(profile='round', kz=0.5, detail=0.07, groove=3.0),
     'spineshard': dict(profile='round', kz=0.55, detail=0.06),
     'spiritstone': dict(profile='round', kz=0.38, detail=0.035, groove=2.5),
-    'chainstake': dict(profile='round', kz=0.8, detail=0.05, rim=10),
+    'chainstake': dict(profile='round', kz=0.8, detail=0.05, rim=10, unwrap=True),
 }
 
 
@@ -219,6 +219,90 @@ def build_relief(name):
     return ER.build(name, img, m, dp, gl, c['height'], texh=c['texh'] if c['texh'] >= 2048 else 2048, **r)
 
 
+def build_chainstake():
+    """(Dec 18, round 3: "the chain is like painted on the model when the chain should be wrapped around it") the stake built bare - the
+    picture's coil of chain taken out of it (the stake's own stone carried down through the band, mirrored from above it) - and the
+    chain wound round it as real interlocking stone links (tools/eggturn.py's chain, the same links as the chain run), two turns as
+    his picture has them"""
+    import eggrelief as ER, eggturn as T
+    c = FLAT['chainstake']; r = RELIEF['chainstake']
+    img, m = mask_for('chainstake', c)
+    img = img.copy(); m = m.copy()
+    y0b, y1b = 304, 498                                   # (the coil's band in his picture)
+    L0, R0, L1, R1 = 140, 269, 109, 274                    # (the stake's own edges just above and below it)
+    src = img.copy()
+    for y in range(y0b, y1b):
+        t = (y - y0b) / (y1b - y0b)
+        lt, rt = int(L0 + (L1 - L0) * t), int(R0 + (R1 - R0) * t)
+        m[y, :] = 0; m[y, lt:rt + 1] = 1
+        ys = max(120, 2 * y0b - y)                       # (the stone above the band, mirrored down into it)
+        xs_ = np.nonzero(m[ys])[0]
+        if not len(xs_): continue
+        ls, rs = xs_.min(), xs_.max()
+        xx = np.linspace(ls, rs, rt - lt + 1)
+        row = np.stack([np.interp(xx, np.arange(src.shape[1]), src[ys, :, k]) for k in range(3)], -1)
+        f = np.clip((y - (y1b - 24)) / 24.0, 0, 1)        # (eased into the stone below the band)
+        img[y, lt:rt + 1] = (row * (1 - f) + src[y, lt:rt + 1] * f).astype(np.uint8)
+    gl = light_of(c, img, m) if c['glow'] else np.zeros(img.shape, np.float32)
+    gl[y0b:y1b] = gl[[max(120, 2 * y0b - y) for y in range(y0b, y1b)]] * m[y0b:y1b, :, None]
+    if c.get('carve'):
+        img, dm = carve_dragon(img, c['carve']['quad'], c['carve'].get('depth', 0.6))
+    dp = depth_of(c['pic'].replace('egg_', ''), np.asarray(Image.open(REF / f"{c['pic']}_clean.png").convert('RGB')))
+    dp = dp.copy(); dp[y0b:y1b] = dp[[max(120, 2 * y0b - y) for y in range(y0b, y1b)]]
+    info = ER.build('chainstake', img, m, dp, gl, c['height'], texh=2048, **r)
+    # the coil: links round the stake's own body at each height (its half-width from the built mask, its depth the round profile's)
+    mb = np.asarray(Image.open(OUT / 'chainstake_m.png')) > 0
+    texh, texw, W, H = info['texh'], info['texw'], info['W'], info['height']
+    ys, xs = np.nonzero(m); pad = 12
+    py0 = max(0, ys.min() - pad); h0 = min(m.shape[0], ys.max() + pad + 1) - py0
+    rowtex = lambda y: (y - py0) / h0 * texh
+    def body(zu):   # (its centre X and half-width at height zu, in units)
+        row = int(np.clip((1 - zu / H) * texh, 0, texh - 1)); xr = np.nonzero(mb[row])[0]
+        return ((xr.min() + xr.max()) / 2 / texw - 0.5) * W, (xr.max() - xr.min()) / 2 / texw * W
+    upp = H / h0
+    zA, zB = (1 - rowtex(y1b - 30) / texh) * H, (1 - rowtex(y0b + 18) / texh) * H
+    Lk, Wk, rk = 30.0 * upp / 0.227 * 0.227, 14.0, 2.8     # (a link's length, width and stone thickness, units - his picture's)
+    Lk = 31.0
+    turns, pts = 2.0, []
+    for i in range(4000):
+        th = i / 3999 * turns * 2 * math.pi
+        zu = zA + (zB - zA) * i / 3999
+        cx, hw = body(zu)
+        a = hw + rk * 1.2; b = r['kz'] * hw + rk * 1.2
+        pts.append((cx + a * math.sin(th), -b * math.cos(th), zu))
+    pts = np.array(pts); seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    pitch = Lk - 4 * rk
+    nl = int(seg[-1] / pitch)
+    M = T.Mesh()
+    V1, T1, F1 = TP.read_obj(OUT / 'chainstake.obj')
+    M.add('chainstake', V1, T1, [(a_[0], b_[0], c_[0]) for _, a_, b_, c_ in F1])
+    for li in range(nl):
+        s0 = li * pitch + pitch / 2
+        j = int(np.searchsorted(seg, s0)); j = min(max(j, 1), len(pts) - 2)
+        P = pts[j]; tg = pts[j + 1] - pts[j - 1]; tg /= np.linalg.norm(tg)
+        cx, _ = body(P[2])
+        out = np.array([P[0] - cx, P[1], 0.0]); out -= tg * out.dot(tg); out /= np.linalg.norm(out) + 1e-9
+        up = np.cross(tg, out)
+        Vl, UVl, Fl = T.link_mesh(Lk, Wk, rk)
+        Vl = np.array(Vl)
+        ax2 = up if li % 2 == 0 else out                  # (flat on the stone, then standing out from it: they interlock)
+        Vw = P[None, :] + Vl[:, :1] * tg[None, :] + Vl[:, 1:2] * ax2[None, :] + Vl[:, 2:3] * np.cross(tg, ax2)[None, :]
+        if li % 2 == 1: Fl = [(a_, c_, b_) for a_, b_, c_ in Fl]
+        M.add('chainrun', Vw, UVl, Fl)
+    M.write(OUT / 'chainstake.obj', 'chainstake')
+    lines = [f'in {OUT / "chainstake.obj"}', f'out {MESHD / "egg" / "chainstake.nif"}', 'scale 1', 'ground 1']
+    for mt, em in (('chainstake', EMIT['chainstake']), ('chainrun', 1.6)):
+        dd = dds(OUT / f'{mt}_d.png', f'{mt}_d.dds'); nn, gg = dds(OUT / f'{mt}_n.png', f'{mt}_n.dds', True), dds(OUT / f'{mt}_g.png', f'{mt}_g.dds')
+        lines.append(f'mat {mt} diffuse={dd} normal={nn} glow={gg} emit=1,1,1 emitmult={em} spec=0.25 gloss=28')
+    jf = OUT / 'chainstake.job'; jf.write_text('\n'.join(lines) + '\n')
+    rr = subprocess.run([str(TP.TOOLS / 'modelconv'), str(jf)], capture_output=True, text=True)
+    print('chainstake |', (rr.stdout.strip() or rr.stderr.strip())[-160:], f'| {nl} links')
+    if rr.returncode: raise SystemExit('modelconv failed: chainstake')
+    nif = MESHD / 'egg' / 'chainstake.nif'
+    subprocess.run([str(TP.TOOLS / 'fxbreathe'), str(nif), '4'], capture_output=True)
+    return nif
+
+
 def build_spearice():
     """(round 2: "the spear looks painted on the surface of the ice. It needs to look like it's inside of the ice") two solids: the
     spearhead itself (cut out of his clean picture - GrabCut on its outline, build/eggpieces/spear_mask.npy) and round it the block of
@@ -233,11 +317,11 @@ def build_spearice():
     ys, xs = np.nonzero(m); upp = c['height'] / (ys.max() - ys.min() + 1)          # (units per picture pixel)
     sy, sx = np.nonzero(sm)
     # the spear: its own solid, a little slimmer than round
-    ER.build('spearice_spear', imgc, sm, dp, gl * sm[..., None], (sy.max() - sy.min() + 1 + 24) * upp, texh=2048, profile='round', kz=0.55, detail=0.03, pad=12, rim=6)
+    ER.build('spearice_spear', imgc, sm, dp, gl * sm[..., None], (sy.max() - sy.min() + 1 + 24) * upp, texh=2048, profile='round', kz=0.55, detail=0.03, pad=12, rim=6, unwrap=True)
     # the ice: the spear painted out (the ice it sits in carried across), its clearness as alpha
     ice = cv2.inpaint(img, cv2.dilate(sm, np.ones((9, 9), np.uint8)), 11, cv2.INPAINT_TELEA)
     info = ER.build('spearice', ice, m, dp, gl * (1 - cv2.dilate(sm, np.ones((9, 9), np.uint8)))[..., None] * 0.6 + ice.astype(np.float32) / 255 * 0.10 * m[..., None],
-                    c['height'], texh=2048, profile='round', kz=0.5, detail=0.04, pad=12, rim=10)
+                    c['height'], texh=2048, profile='round', kz=0.5, detail=0.04, pad=12, rim=10, unwrap=True)
     d = np.asarray(Image.open(OUT / 'spearice_d.png').convert('RGB')).astype(np.float32) / 255
     lum = d @ np.array([0.3, 0.59, 0.11], np.float32)
     a = np.clip(0.12 + (lum - 0.40) / 0.40 * 0.70, 0.10, 0.85)   # (clear ice see-through, frost and rime solid white)
@@ -429,6 +513,8 @@ def build(only=None):
         c = FLAT[name]
         if name == 'spearice':
             nif = build_spearice()
+        elif name == 'chainstake':
+            nif = build_chainstake()
         elif name in RELIEF:
             build_relief(name)
             nif = write_nif1(name, c['ground'], EMIT[name])

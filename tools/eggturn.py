@@ -357,8 +357,41 @@ def build_brassfitting(R=12.0):
     Hside = wall_tex(Hf, outer[0], outer[1], outer[2], outer[3], outer[2], wall_px, 1024, 256)
     Hin = wall_tex(Hf, inner[0], inner[1], inner[2], inner[3], inner[2], 140.0, 1024, 192, inner=True)
     M = Mesh()
-    V, UV, F = annulus_relief(256, 16, Ri, R, Hw, cv2.GaussianBlur(Htop, (0, 0), 6), R * 0.012, 0.1)
+    V, UV, F = annulus_relief(256, 16, Ri, R, Hw, cv2.GaussianBlur(Htop, (0, 0), 6), R * 0.004, 0.1)   # (round 3: low - the teeth are blocks of their own)
     M.add('brassfitting', V, UV, F)
+    # (Dec 18, round 3: "some of the textures look stretched and it doesn't look like what's in the reference image") the teeth, the clamps
+    # and the raised band all wear a brass tile cut from his picture's own plain brass (each face its whole tile, never a few texels
+    # stretched across it); the band between the two rows of teeth a real rounded rib, as in his picture
+    # (the tile: his brass's own colour and its fine hammered grain - from the picture's plain band - over a soft wear, seamless)
+    band_ = img[430:452, 520:660].astype(np.float32)
+    sf_ = side.reshape(-1, 3).astype(np.float32); sl_ = sf_.mean(1)
+    col_ = sf_[(sl_ > np.percentile(sl_, 55)) & (sl_ < np.percentile(sl_, 85))].mean(0)   # (the walls' own lit gold, so the parts match them)
+    hp = band_.mean(-1) - cv2.GaussianBlur(band_.mean(-1), (0, 0), 3)
+    sd_ = float(hp.std())
+    f1 = TS.fbm(512, 512, 31, 5, 20); f2 = TS.fbm(512, 512, 32, 3, 12)
+    rng_ = np.random.default_rng(5)
+    dents = cv2.GaussianBlur(rng_.standard_normal((512, 512)).astype(np.float32), (0, 0), 3.0); dents /= dents.std()
+    grain = cv2.GaussianBlur(rng_.standard_normal((512, 512)).astype(np.float32), (0, 0), 0.8); grain /= grain.std()
+    uu = np.minimum(np.arange(512), 511 - np.arange(512)) / 511.0
+    edge_ = np.clip(np.minimum(uu[None, :], uu[:, None]) / 0.06, 0, 1)        # (each face's own worn, darker edge: it reads as a block)
+    lumv = (1.0 + 0.10 * (f1 - 0.5) + 0.07 * dents + 0.05 * grain) * (0.72 + 0.28 * edge_)
+    tl = np.clip(col_[None, None, :] * lumv[..., None], 0, 255).astype(np.uint8)
+    maps('brassfitting_part', tl, None, 1.6, 0.45)
+    Rm, rb = (R + Ri) / 2, (R - Ri) * 0.17
+    nu_, nv_ = 256, 10
+    Vb, UVb, Fb = [], [], []
+    for i in range(nu_ + 1):
+        ph = i / nu_ * 2 * math.pi
+        for j in range(nv_ + 1):
+            a_ = j / nv_ * math.pi
+            rr_ = Rm + rb * math.cos(a_); zz_ = Hw - rb * 0.25 + rb * 0.85 * math.sin(a_)
+            Vb.append((rr_ * math.sin(ph), -rr_ * math.cos(ph), zz_)); UVb.append((i / nu_ * 40, j / nv_))
+    w_ = nv_ + 1
+    for i in range(nu_):
+        for j in range(nv_):
+            a0, b0, c0, d0 = i * w_ + j, i * w_ + j + 1, (i + 1) * w_ + j, (i + 1) * w_ + j + 1
+            Fb += [(a0, b0, c0), (b0, d0, c0)]
+    M.add('brassfitting_part', Vb, UVb, Fb)
     # (the toothed rims as real teeth: an outer row and an inner row of small brass blocks, and four clamps over the edge)
     def patch(UV_, u0, v0, sz=0.035):
         return [(u0 + uu * sz, v0 + vv * sz) for uu, vv in UV_]
@@ -366,14 +399,30 @@ def build_brassfitting(R=12.0):
         for k in range(cnt):
             ph = (k + 0.5) / cnt * 2 * math.pi
             V, UV, F = box(rr * math.sin(ph), -rr * math.cos(ph), Hw - 0.05, tw, td, th, ph)
-            M.add('brassfitting', V, patch(UV, 0.64, 0.065), F)
+            M.add('brassfitting_part', V, [(u * 0.25, v * 0.25) for u, v in UV], F)
     for k in range(4):
         ph = math.pi / 4 + k * math.pi / 2
         rc = (R + Ri) / 2
         V, UV, F = box(rc * math.sin(ph), -rc * math.cos(ph), Hw - 0.05, R * 0.2, (R - Ri) * 1.12, R * 0.11, ph)
-        M.add('brassfitting', V, patch(UV, 0.64, 0.065, 0.035), F)
+        M.add('brassfitting_part', V, UV, F)
         V, UV, F = box(R * 1.02 * math.sin(ph), -R * 1.02 * math.cos(ph), Hw * 0.1, R * 0.2, R * 0.07, Hw * 0.98, ph)
-        M.add('brassfitting', V, patch(UV, 0.64, 0.065, 0.035), F)
+        M.add('brassfitting_part', V, UV, F)
+        # (its round boss on the outer plate: a short disc standing out of it, as his picture's)
+        ro, bz, br, bt = R * 1.055, Hw * 0.55, R * 0.065, R * 0.03
+        out_ = np.array([math.sin(ph), -math.cos(ph), 0.0]); tg_ = np.array([math.cos(ph), math.sin(ph), 0.0]); up_ = np.array([0, 0, 1.0])
+        c0 = out_ * ro + up_ * bz
+        Vd, UVd, Fd = [], [], []
+        nseg = 32
+        for q in range(nseg + 1):
+            t_ = q / nseg * 2 * math.pi
+            e_ = tg_ * math.cos(t_) + up_ * math.sin(t_)
+            for k_, (rr2, dd) in enumerate(((br, 0.0), (br, bt), (br * 0.92, bt * 1.25), (0.0, bt * 1.25))):
+                Vd.append(tuple(c0 + e_ * rr2 + out_ * dd)); UVd.append((0.5 + 0.5 * math.cos(t_) * rr2 / br, 0.5 + 0.5 * math.sin(t_) * rr2 / br))
+        for q in range(nseg):
+            for k_ in range(3):
+                a0, b0, c1, d0 = q * 4 + k_, q * 4 + k_ + 1, (q + 1) * 4 + k_, (q + 1) * 4 + k_ + 1
+                Fd += [(a0, c1, b0), (b0, c1, d0)]
+        M.add('brassfitting_part', Vd, UVd, Fd)
     V, UV, F = wall_relief(512, 96, R, Hw, 0.0, Hside, R * 0.05, False, 0.06)
     M.add('brassfitting_side', V, UV, F)
     V, UV, F = wall_relief(384, 64, Ri, Hw, 0.0, Hin, R * 0.03, True, 0.08)
@@ -381,7 +430,7 @@ def build_brassfitting(R=12.0):
     V, UV, F = annulus(128, 2, Ri, R, 0.0, lambda x, y: (0.5 + x / (2 * R), 0.5 + y / (2 * R)))
     M.add('brassfitting', V, UV, [(a_, c_, b_) for a_, b_, c_ in F])
     M.write(OUT / 'brassfitting.obj', 'brassfitting')
-    return nif('brassfitting', ['brassfitting', 'brassfitting_side', 'brassfitting_in'], True, 1.3, 0.45, 48)
+    return nif('brassfitting', ['brassfitting', 'brassfitting_side', 'brassfitting_in', 'brassfitting_part'], True, 1.3, 0.45, 48)
 
 
 def box(cx, cy, z0, w, d, h, ang):
@@ -502,7 +551,7 @@ def build_brazier(R=34.0):
         return (r * math.sin(ph), -r * math.cos(ph), zs[j] + dz)
     V, UV, F = ring_surface(nu, nv, lambda i, j: bowl(i, j), lambda i, j: (i / nu, 1 - j / nv))
     M.add('brazier', V, UV, F)
-    V, UV, F = ring_surface(nu, nv, lambda i, j: bowl(i, j, 0.94, -1.0 * (j > 0)), lambda i, j: (i / nu, 1 - j / nv))
+    V, UV, F = ring_surface(nu, nv, lambda i, j: bowl(i, j, 0.94, 1.2 * (j > 0)), lambda i, j: (i / nu, 1 - j / nv))
     M.add('brazier_in', V, UV, [(a_, c_, b_) for a_, b_, c_ in F])
     V, UV, F = annulus(nu, 1, rs[0] * k * 0.94, rs[0] * k, zs[0], lambda x, y: (0.5, 0.02))
     M.add('brazier', V, UV, F)
@@ -525,7 +574,6 @@ def build_brazier(R=34.0):
         if mirror: P[:, 0] = -P[:, 0]
         rad = np.array([math.sin(ph), -math.cos(ph)])
         xax = np.array([math.cos(ph), math.sin(ph)])     # (its carved face turned outward, across the way round the bowl)
-        if mirror: xax = -xax
         yax = -rad if not mirror else -rad
         Q = np.stack([P[:, 0] * xax[0] - P[:, 1] * rad[0], P[:, 0] * xax[1] - P[:, 1] * rad[1], P[:, 2]], 1)
         Q[:, :2] += rad * r_top
@@ -555,6 +603,9 @@ def build_brazier(R=34.0):
             lab[(lab == i) & (ll != keep)] = 0; st[i, 4] = int(ss[keep, 4])
     mats = ['brazier', 'brazier_in', 'brazier_leg']
     items = [i for i in range(1, n_) if st[i, 4] > 900]
+    # (Dec 18, his round-2 note: "remove all of the trinkets that are hanging on the bowl because they're not connected ... they look like
+    # they're floating") none hung now
+    items = []
     for q, i in enumerate(items):
         cm = (lab == i).astype(np.uint8)
         yy, xx = np.nonzero(cm)
@@ -639,3 +690,38 @@ def build_chainrun(n_links=12, L=14.0, Wd=6.6, r=1.0):
         M.add('chainrun', V, UV, F)
     M.write(OUT / 'chainrun.obj', 'chainrun')
     return nif('chainrun', ['chainrun'], False, 1.0, 0.12, 14)
+
+
+def link_mesh(L=14.0, Wd=6.6, r=1.0, nu=64, nv=12):
+    """one chain link as build_chainrun makes them (centred, its length along x, lying in the xy plane), with the chain run's UVs - for
+    links laid anywhere (the chain stake's coil)"""
+    straight = L - 2 * (Wd / 2); Rm = Wd / 2 - r; seg = 2 * straight + 2 * math.pi * Rm
+    def loop(t):
+        s_ = t * seg
+        if s_ < straight: return np.array([-straight / 2 + s_, -Rm]), np.array([1.0, 0.0])
+        s_ -= straight
+        if s_ < math.pi * Rm:
+            a = -math.pi / 2 + s_ / Rm; return np.array([straight / 2 + Rm * math.cos(a), Rm * math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+        s_ -= math.pi * Rm
+        if s_ < straight: return np.array([straight / 2 - s_, Rm]), np.array([-1.0, 0.0])
+        s_ -= straight
+        a = math.pi / 2 + s_ / Rm; return np.array([-straight / 2 + Rm * math.cos(a), Rm * math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+    def u_of(t):
+        ks = straight / seg; ke = math.pi * Rm / seg
+        acc_t, acc_u = 0.0, 0.0
+        for dt, du in ((ks, 0.375), (ke, 0.125), (ks, 0.375), (ke, 0.125)):
+            if t <= acc_t + dt + 1e-9: return acc_u + (t - acc_t) / dt * du
+            acc_t += dt; acc_u += du
+        return 1.0
+    V, UV, F = [], [], []
+    for i in range(nu + 1):
+        t = i / nu; c, tg = loop(t % 1.0); n2 = np.array([tg[1], -tg[0]])
+        for j in range(nv + 1):
+            th = j / nv * 2 * math.pi; p2 = c + n2 * r * math.cos(th)
+            V.append((p2[0], p2[1], r * math.sin(th))); UV.append((u_of(t % 1.0) if i < nu else 1.0, 1 - j / nv))
+    w = nv + 1
+    for i in range(nu):
+        for j in range(nv):
+            a, b, c_, d = i * w + j, i * w + j + 1, (i + 1) * w + j, (i + 1) * w + j + 1
+            F += [(a, c_, b), (b, c_, d)]
+    return V, UV, F

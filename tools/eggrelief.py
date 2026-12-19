@@ -25,7 +25,7 @@ OUT = ROOT / 'build' / 'eggpieces'
 
 
 def build(name, img, mask, depth, glow, height, texh=2048, cells=90, profile='round', kz=0.6, edge=40.0, thick=None, detail=0.06,
-          groove=0.0, lean=0.0, back=1.0, spec=0.25, nstrength=1.0, pad=12, smooth=1.0, rim=0):
+          groove=0.0, lean=0.0, back=1.0, spec=0.25, nstrength=1.0, pad=12, smooth=1.0, rim=0, unwrap=False):
     """img uint8 HxWx3, mask 0/1, depth 0..1 (or None), glow float HxWx3 (or None); height in game units (the picture's rows across the
     piece). kz: a round body's depth as a share of its half-width; thick: a plate's half-thickness in units; detail: the picture's depth
     relief, as a share of the piece's height; groove: runes/cracks sunk (units); lean: how much of the picture's broad depth (one end
@@ -49,7 +49,15 @@ def build(name, img, mask, depth, glow, height, texh=2048, cells=90, profile='ro
     # shaded and blended with the backdrop) taken off too - the edge where front meets back is coloured from just inside it
     src = cv2.erode(mb, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rim + 1, 2 * rim + 1))) if rim > 0 else mb
     idx = nd.distance_transform_edt(src == 0, return_distances=False, return_indices=True)
-    big = big[idx[0], idx[1]]
+    if unwrap:
+        # (Dec 18, round 3: the faces' meeting showed stretched streaks seen side-on) past the outline the piece's texels mirrored back
+        # in - the edge's own detail continued, not one texel smeared - for the unwrapped UVs below to read
+        yy_, xx_ = np.mgrid[0:texh, 0:texw]
+        ry = np.clip(2 * idx[0] - yy_, 0, texh - 1); rx = np.clip(2 * idx[1] - xx_, 0, texw - 1)
+        okr = src[ry, rx] > 0
+        big = np.where((src == 0)[..., None], np.where(okr[..., None], big[ry, rx], big[idx[0], idx[1]]), big)
+    else:
+        big = big[idx[0], idx[1]]
     f = big.astype(np.float32) / 255
     big = (np.clip(f + 0.45 * (f - cv2.GaussianBlur(f, (0, 0), 1.4)), 0, 1) * 255).astype(np.uint8)   # (crisp after the upscale)
     g = np.zeros((texh, texw, 3), np.float32) if glow is None else R(glow.astype(np.float32), cv2.INTER_LINEAR)[idx[0], idx[1]]
@@ -81,6 +89,24 @@ def build(name, img, mask, depth, glow, height, texh=2048, cells=90, profile='ro
         z = z - groove * gg * np.clip(dt / (texh * 0.02), 0, 1)
     z = (np.clip(z, 0, None) * (mb > 0)).astype(np.float32)
     z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 0.8)
+    uvoff = None
+    if unwrap and profile == 'round':
+        # each point's texel read as far in from the outline as its surface is (the round body's arc, not its flat distance), so the
+        # steep sides near the outline spread over the mirrored texels past it instead of stretching the last one
+        Rt = np.maximum(Rl, 1.0); d_ = np.minimum(dt, Rt)
+        def slack(dd):
+            acc = np.zeros_like(dd); px_, pz_ = np.zeros_like(dd), np.zeros_like(dd)
+            for i in range(1, 25):
+                x = dd * (i / 24.0) ** 2
+                zz = kz * np.sqrt(np.clip(2 * Rt * x - x * x, 0, None))
+                acc += np.sqrt((x - px_) ** 2 + (zz - pz_) ** 2); px_, pz_ = x, zz
+            return acc - dd
+        sl = slack(d_) - slack(Rt)                                   # (<= 0: how far outward to read)
+        lim = pad * texh / h0 * 0.85
+        sl = np.clip(sl, -lim, 0).astype(np.float32)
+        gyd = cv2.Sobel(dt, cv2.CV_32F, 0, 1, ksize=5); gxd = cv2.Sobel(dt, cv2.CV_32F, 1, 0, ksize=5)
+        gn = np.sqrt(gxd ** 2 + gyd ** 2) + 1e-6
+        uvoff = (cv2.GaussianBlur(gxd / gn * sl, (0, 0), 2), cv2.GaussianBlur(gyd / gn * sl, (0, 0), 2))
     # the normal map: the surface's own slope (the mesh carries the big shape; the map the texel-fine relief) + the picture's grain
     lum = f @ np.array([0.3, 0.59, 0.11], np.float32)
     fine = lum - cv2.GaussianBlur(lum, (0, 0), 3)
@@ -136,7 +162,19 @@ def build(name, img, mask, depth, glow, height, texh=2048, cells=90, profile='ro
         for i, p in enumerate(allp):
             d = 0.0 if i < nr else zf(p) * (1.0 if side == 0 else back)
             V.append(((p[0] / texw - 0.5) * W, -d if side == 0 else d, (1 - p[1] / texh) * height))
-            UV.append((p[0] / texw, 1 - p[1] / texh))
+            if uvoff is not None:
+                iy, ix = min(texh - 1, max(0, int(round(p[1])))), min(texw - 1, max(0, int(round(p[0]))))
+                ux, uy = p[0] + uvoff[0][iy, ix], p[1] + uvoff[1][iy, ix]
+                if i < nr:   # (the outline itself: pushed out along its own normal - its dt gradient is ill-defined right on it)
+                    t = allp[(i + 1) % nr] - allp[i - 1]; nn_ = np.array([t[1], -t[0]]); nn_ /= np.linalg.norm(nn_) + 1e-9
+                    q = p + nn_ * 2
+                    if 0 <= q[0] < texw and 0 <= q[1] < texh and mb[int(q[1]), int(q[0])] > 0: nn_ = -nn_
+                    iy2, ix2 = min(texh - 1, max(0, int(round(p[1] - nn_[1] * 3)))), min(texw - 1, max(0, int(round(p[0] - nn_[0] * 3))))
+                    o = float(np.hypot(uvoff[0][iy2, ix2], uvoff[1][iy2, ix2]))
+                    ux, uy = p[0] + nn_[0] * o, p[1] + nn_[1] * o
+                UV.append((ux / texw, 1 - uy / texh))
+            else:
+                UV.append((p[0] / texw, 1 - p[1] / texh))
     for a, b, c_ in tri:
         P0, P1, P2 = (np.array(V[i]) for i in (a, b, c_))
         if np.cross(P1 - P0, P2 - P0)[1] > 0: b, c_ = c_, b
