@@ -5452,13 +5452,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					{
 						const std::string ttl = "THE CURSE OF ALDUIN";
 						float x = W * 0.5f - TMeasure(tf, px, ttl, 0.28f).x * 0.5f;
-						const float sc = px / tf->FontSize;
+						ImFontBaked* const bk = tf->GetFontBaked(px);   // (ImGui 1.92: a font's glyphs at a size)
 						for (char c : ttl) {
 							const std::string ch(1, c);
 							if (c != ' ')
-								if (const ImFontGlyph* g = tf->FindGlyph(static_cast<ImWchar>(c)))
+								if (const ImFontGlyph* g = bk ? bk->FindGlyph(static_cast<ImWchar>(c)) : nullptr)
 									for (const auto& L : titlefire::kLetters)
-										if (L.c == c) boxes.push_back({ x + g->X0 * sc, y + g->Y0 * sc, x + g->X1 * sc, y + g->Y1 * sc, L.first, L.count });
+										if (L.c == c) boxes.push_back({ x + g->X0, y + g->Y0, x + g->X1, y + g->Y1, L.first, L.count });
 							x += Measure(tf, px, ch).x + 0.28f * px;
 						}
 					}
