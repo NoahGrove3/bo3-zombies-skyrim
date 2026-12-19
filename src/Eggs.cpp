@@ -185,7 +185,8 @@ namespace coa::Eggs
 			// (stage 2: the design's twists)
 			RE::ActorHandle              boss, ally;
 			bool                         allyUp = false, struck = false, ghosted = false;
-			float                        mechT = 0, saidT = 0;
+			float                        mechT = 0, saidT = 0, lookT = 0;
+			bool                         looked = false;   // (Dec 18: the boss's own look laid on once)
 			int                          worn = 1, lastEl = -1, shownLit = -1;
 			std::array<int, 3>           elKills{};
 		} g_live;
@@ -1416,6 +1417,33 @@ namespace coa::Eggs
 							if (f) g_live.boss = f->GetHandle(), b = f->GetHandle().get();
 						}
 						if (!b || b->IsDead()) break;
+						// (Dec 18, his picks for the bosses' looks) the Spear's Ghost "Pale spectral + element aura" (Skyrim's ghost shader, the
+						// element it wears as fine motes round it, swapping when it does); the Matriarch "Six brews swirling" (the six poisons'
+						// fine particles turning round her, the one she just drank gone dark); Thorgar "Golden-fire champion" (golden fire off his
+						// shoulders and blade)
+						if ((g_live.lookT -= a_dt) <= 0 && b->Is3DLoaded()) {
+							g_live.lookT = 0.35f;
+							const RE::NiPoint3 at = b->GetPosition();
+							static float spin = 0; spin += 1.1f;
+							if (mech == "anomaly") {
+								if (!g_live.looked) {
+									if (auto* fx = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0003B6CB)) b->ApplyEffectShader(fx, -1.0f);   // GhostFXShader
+									g_live.looked = true;
+								}
+								Gun::Motes(kElFx[std::clamp(g_live.worn, 1, 4)], at, 0.45f, 0.7f);
+							} else if (mech == "matriarch") {
+								static constexpr const char* kKeys[6] = { "bleed", "weakness", "fireoil", "drain", "paralysis", "frenzy" };
+								for (int k = 0; k < 6; ++k) {
+									if (k == g_live.lastEl) continue;
+									const float a = spin + 6.2832f * k / 6;
+									Gun::QueueFx(fmt::format("CurseOfAlduin\\fx\\poison_{}_body.nif", kKeys[k]), at + RE::NiPoint3{ std::cos(a) * 70.0f, std::sin(a) * 70.0f, 90.0f + 30.0f * std::sin(a * 2) }, 1.0f, 0.0f, 0.6f, false);
+								}
+							} else if (mech == "thorgar") {
+								for (const char* n : { "NPC L UpperArm [LUar]", "NPC R UpperArm [RUar]", "WEAPON" }) {
+									if (auto* nd = b->Get3D() ? b->Get3D()->GetObjectByName(n) : nullptr) Gun::ElemBurst(4, nd->world.translate, 0.35f, 0.0f, 0.5f);
+								}
+							}
+						}
 						if (mech == "chains") {   // (The Ghost Pride) untouchable while a soul-chain stands
 							const int left = static_cast<int>(std::count_if(g_live.marks.begin(), g_live.marks.end(), [](const Mark& m) { return !m.taken; }));
 							if (left > 0 && !g_live.ghosted) Con(b.get(), "SetGhost 1"), g_live.ghosted = true, Hud::QuestBanner("Three soul-chains hold him. Break them.", 3.5f);
