@@ -341,8 +341,28 @@ namespace coa::Eggs
 		float                        g_stuck = 0;                     // night seconds spent on it without getting anywhere
 		bool                         g_plain = false;                 // the altar has said plainly what it wants
 
+		// (Dec 19: his egg pieces' own sounds, ElevenLabs - notes/sfx_needed.md) each piece's idle loop rides on its model
+		std::set<std::uint64_t> g_eggLoops;
+		std::uint64_t EKey(int a_i) { return 0x7B000000ull + static_cast<std::uint64_t>(a_i); }
+		void ELoopStop(int a_i, int a_fade = 400) { Audio::LoopStop(EKey(a_i), a_fade); g_eggLoops.erase(EKey(a_i)); }
+		std::optional<gen::Sound> PieceLoop(int a_piece)
+		{
+			switch (a_piece) {
+			case kBlackWood: return gen::Sound::smoulder_loop;
+			case kBladeShard: return gen::Sound::goldflame_loop;
+			case kBonePillar: return gen::Sound::bone_moan_loop;
+			case kBrassFitting: return gen::Sound::brass_hum_loop;
+			case kSpearIce: return gen::Sound::ice_creak_loop;
+			case kCauldron: return gen::Sound::cauldron_fire_loop;
+			case kQuenchStone: return gen::Sound::steam_loop;
+			case kChainStake: return gen::Sound::chain_strain_loop;
+			default: return std::nullopt;
+			}
+		}
 		void Clear()
 		{
+			for (const auto k : g_eggLoops) Audio::LoopStop(k, 600);
+			g_eggLoops.clear();
 			for (auto& m : g_live.marks) Remove(m.obj), Remove(m.light), Gone(m.guard), Remove(m.goal);
 			Remove(g_live.anchorObj), Remove(g_live.anchorLight);
 			Gone(g_live.ally);
@@ -417,6 +437,7 @@ namespace coa::Eggs
 						m.obj = piece >= 0 ? PlacePiece(a_p, piece, m.at, h) : Place(a_p, gen::kRelRelic, m.at, s.type == gen::kEggOrder ? 0.55f : 0.32f);
 						m.light = Place(a_p, gen::kRelRelicLight, m.at + RE::NiPoint3{ 0, 0, 90.0f }, 1.0f);
 					}
+					if (piece == kSpineShard && !m.taken) Audio::Mine(gen::Sound::spine_fall, m.at, 1.0f);   // (Dec 19: it falls from the sky)
 					g_live.marks.push_back(m);
 				}
 				if (s.type == gen::kEggOrder) {
@@ -1069,6 +1090,23 @@ namespace coa::Eggs
 			const auto  pp = a_p->GetPosition();
 			const auto  c = a_altar->GetPosition();
 			g_live.saidT = std::max(0.0f, g_live.saidT - a_dt);
+			{   // (Dec 19) the pieces' idle sounds while you are near; the Binding's ring hums
+				const int piece = EggPieceOf(e, st);
+				const auto snd = PieceLoop(s.type == gen::kEggBoss && Mech(e, st) == "chains" ? kChainStake : piece);
+				for (int i = 0; i < static_cast<int>(g_live.marks.size()) && snd; ++i) {
+					auto& m = g_live.marks[i];
+					auto r = m.obj.get();
+					const bool on = r && !m.taken && pp.GetDistance(m.at) < 2500.0f;
+					if (on && !Audio::Looping(EKey(i))) Audio::LoopStart(EKey(i), *snd, r.get()), g_eggLoops.insert(EKey(i));
+					else if (!on && g_eggLoops.contains(EKey(i))) ELoopStop(i);
+				}
+				if (piece == kSpellRing) {
+					auto r = g_live.anchorObj.get();
+					const bool on = r && pp.GetDistance(g_live.anchor) < 2500.0f;
+					if (on && !Audio::Looping(EKey(63))) Audio::LoopStart(EKey(63), gen::Sound::rune_hum_loop, r.get()), g_eggLoops.insert(EKey(63));
+					else if (!on && g_eggLoops.contains(EKey(63))) ELoopStop(63);
+				}
+			}
 			switch (s.type) {
 			case gen::kEggTouch:
 				{
@@ -1089,6 +1127,8 @@ namespace coa::Eggs
 					}
 					const auto take = [&](Mark& m, const char* a_fx) {
 						m.taken = true;
+						ELoopStop(static_cast<int>(&m - g_live.marks.data()), 150);
+						Audio::Mine(EggPieceOf(e, st) == kBrassFitting ? gen::Sound::brass_pickup : gen::Sound::relic_pickup, m.at, 0.9f);   // (Dec 19)
 						Remove(m.obj), Remove(m.light);
 						Gun::FxBlast(a_fx, m.at + RE::NiPoint3{ 0, 0, 40.0f });
 						if (s.seconds > 0 && g_live.timer < 0) g_live.timer = 0;
@@ -1209,6 +1249,7 @@ namespace coa::Eggs
 							if (const int el = CastNear(m.at, 1400.0f); el) {
 								if (el == m.el) {
 									Gun::ElemBurst(kElFx[m.el], m.at + RE::NiPoint3{ 0, 0, 40.0f }, 1.0f, 0.0f, 0.9f);
+									Audio::Mine(m.el == 1 ? gen::Sound::ice_melt : gen::Sound::ice_shatter, m.at, 1.0f);   // (Dec 19: fire melts, frost shatters)
 									take(m, "light");
 								} else {
 									Hud::QuestBanner(fmt::format("The {} doesn't answer {} - it wants {}.", s.name, kEl[el], kEl[m.el]), 2.5f);
@@ -1356,10 +1397,17 @@ namespace coa::Eggs
 					if (prog < n && g_live.order[prog] == hit && elOk) {
 						if (mech == "prism") Gun::ElemBurst(kElFx[std::clamp(el, 0, 4)], g_live.marks[hit].at + RE::NiPoint3{ 0, 0, 60.0f }, 1.0f, 0.0f, 0.9f);
 						Gun::FxBlast("light", g_live.marks[hit].at + RE::NiPoint3{ 0, 0, 60.0f });
+						{   // (Dec 19) each piece its own answer; the last one lights them all
+							const int piece = EggPieceOf(e, st);
+							const auto at = g_live.marks[hit].at;
+							Audio::Mine(piece == kBonePillar ? gen::Sound::bonepillar_strike : piece == kCauldron ? gen::Sound::cauldron_ignite :
+							            piece == kQuenchStone ? gen::Sound::quench : gen::Sound::spiritstone_strike, at, 1.0f);
+							if (prog + 1 >= n) Audio::Mine(gen::Sound::all_lit, at, 1.0f);
+						}
 						Bump(e, n, std::string(s.name) + (n > 1 ? "s" : ""));
 					} else {
 						SetRaw(e, st * 1000);
-						Forms::Play(gen::Sound::rite_fail);
+						Audio::Mine(gen::Sound::wrong_fizzle, g_live.marks[hit].at, 1.0f);   // (Dec 19: in rite_fail's place)
 						Hud::QuestBanner(!elOk ? (mech == "prism" ? std::string("Wrong element - start again") : std::string("Wrong poison - watch the braziers again")) :
 						                    mech == "sound" ? std::string("Wrong - listen to the stones again") : "Wrong - watch the " + std::string(s.name) + "s again", 3.0f);
 						g_live.showT = 0;
@@ -1483,9 +1531,10 @@ namespace coa::Eggs
 							for (auto& m : g_live.marks) {
 								if (m.taken || pp.GetDistance(m.at) > 170.0f) continue;
 								m.taken = true;
+								ELoopStop(static_cast<int>(&m - g_live.marks.data()), 100);
 								Remove(m.obj), Remove(m.light);
 								Gun::FxBlast("light", m.at + RE::NiPoint3{ 0, 0, 40.0f });
-								Forms::Play(gen::Sound::quest_step);
+								Audio::Mine(gen::Sound::chain_break, m.at, 1.0f);   // (Dec 19: in quest_step's place)
 								Hud::QuestBanner(left - 1 > 0 ? fmt::format("A chain breaks - {} left", left - 1) : std::string("The last chain breaks - he can be hurt"), 3.0f);
 								if (left - 1 == 0) Con(b.get(), "SetGhost 0"), g_live.ghosted = false;
 								break;
@@ -1716,6 +1765,7 @@ namespace coa::Eggs
 					if (Throttle(8.0f)) Hud::QuestBanner("Stand on the glowing ring to bind the spear.", 3.0f);
 					return;
 				}
+				Audio::Mine(Prog(e) + 1 >= s.n ? gen::Sound::ring_complete : gen::Sound::ring_tick, g_live.anchor, 0.9f);   // (Dec 19)
 				Bump(e, s.n, "Bound");
 				return;
 			}

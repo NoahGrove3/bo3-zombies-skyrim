@@ -14,13 +14,13 @@ come from their file names). His rule (CLAUDE.md 6): as few other mods required 
 | Goetia Animations - Magic Spell Casting | 70204 | every spell's cast (his pick, Dec 9: they stay as requirements) |
 | Dynamic Random Spell Idle | 77025 | the spell idles (same pick) |
 | Bone Colossus (SE) (`mihailesobonecolossus.esp`) | 24521 (to confirm it is the same file) | the Bonelord - the greatblade's rise and the Necromancer's summon (Dec 13: "a requirement now") |
-| Experience | 17751 | levels come only from the trials and freed cities, handed to Experience (night kills give none) - without it you never level |
+| Experience | 17751 | levels come only from the trials and freed cities, handed to Experience (night kills give none) - without it you never level (his pick Dec 19: required) |
+| Skyrim Immersive Creatures | 12680 | the full night roster (his pick Dec 19: required) - its 26 creatures |
+| Diverse Dragons Collection SE | 695 | the dragon nights' named dragons and the herald (his pick Dec 19: required) |
 
 ## Used if present (optional - the mod plays without them)
 | Mod | Nexus | Without it |
 |---|---|---|
-| Skyrim Immersive Creatures | 12680 | its 26 creatures sit out of the nights |
-| Diverse Dragons Collection SE | 695 | the dragon nights' named dragons (and the herald) sit out |
 | Mihail's High Fantasy pack (`mihailhighfantasypack.esp`) | link to confirm | its sounds and one blade's look fall back |
 | Animated Armoury (`NewArmoury.esp`) | 35978 | 8 Tablet weapons sit out; our class weapons swing as Skyrim's own |
 | Light Greatswords | 123515 | the class swords worn at the hip can't be made |
@@ -42,6 +42,6 @@ own archives (Skyrim - *.bsa, Dawnguard, Dragonborn, HearthFires, Update): **all
 override (his game has loose texture packs and USSEP over 83 of those paths, but none of them reached our files).
 
 ## Questions for Noah (before the Nexus page)
-- Experience: required (as above) or optional (no levels without it)?
-- Skyrim Immersive Creatures and Diverse Dragons: keep optional, or required for the full night roster?
+- Experience: **required** (his pick, Dec 19).
+- Skyrim Immersive Creatures and Diverse Dragons: **required** for the full night roster (his pick, Dec 19).
 - Mihail's zombie pack and High Fantasy pack: where players get them (Nexus or Mihail's Patreon) - needed for the links.

@@ -5504,7 +5504,7 @@ namespace coa
 		// animation time") the red light of the College's fire pillar alone (its coals, ground plane and swirling arms hidden,
 		// fxmap.ini red_beam.nif), upright and still: let down out of the sky over a second, standing a second, drawn back up
 		// over the last; Director brings the body out at 2 s
-		struct RedColumn { WorldFx fx; RE::NiPoint3 at; float t = 0; bool landed = false; float h = -1; WorldFx ground; bool great = false; };
+		struct RedColumn { WorldFx fx; RE::NiPoint3 at; float t = 0; bool landed = false; float h = -1; WorldFx ground; bool great = false; bool rising = false; };
 		std::vector<RedColumn> g_redCols;
 		constexpr float kRedDrop = 0.4f, kRedStand = 1.0f, kRedLift = 2.5f,   // (Dec 17, 16:51: "come down a lot faster ... then slowly rise up"; 17:29: "slow it down a little bit")
 		                 kRedHigh = 1800.0f, kRedSize = 1.0f;   // (Dec 17: his night-beam picture - tools/trialpieces.py build_beam - at its own size)
@@ -5558,8 +5558,18 @@ namespace coa
 				if (!c.landed && c.t >= kRedDrop) {
 					c.landed = true;
 					c.ground = WorldFx(c.great ? "CurseOfAlduin\\fx\\night_beam_ground.nif" : "CurseOfAlduin\\fx\\night_beam_ground_green.nif");
-					// (Noah: "give them like a beam impact sound effect that's not loud, very subtle")
-					Audio::AtPoint(gen::Sound::hit_drill, c.at, 0.0f, 0.3f);
+					// (Noah: "give them like a beam impact sound effect that's not loud, very subtle") - (Dec 19) its own strike, made for
+					// him with ElevenLabs: the green's light, the red's (an elite's or a boss's) heavier
+					Audio::AtPoint(c.great ? gen::Sound::beam_strike_heavy : gen::Sound::beam_strike, c.at, 0.0f, c.great ? 0.5f : 0.3f);
+				}
+				if (!c.rising && c.t > kRedDrop + kRedStand) {   // (Dec 19) the slow lift back into the sky, soft - one at a time
+					c.rising = true;
+					static auto lastRise = std::chrono::steady_clock::now() - std::chrono::seconds(10);
+					auto* pl = RE::PlayerCharacter::GetSingleton();
+					if (pl && pl->GetPosition().GetDistance(c.at) < 2400.0f && std::chrono::steady_clock::now() - lastRise > std::chrono::milliseconds(1500)) {
+						lastRise = std::chrono::steady_clock::now();
+						Audio::AtPoint(gen::Sound::beam_rise, c.at + RE::NiPoint3{ 0, 0, 300.0f }, 0.0f, 0.2f);
+					}
 				}
 				c.fx.Place(c.at + RE::NiPoint3{ 0, 0, up }, m, kRedSize);
 				if (c.landed && c.ground.ok) {   // (its cracks close in on the middle as the column is drawn up)

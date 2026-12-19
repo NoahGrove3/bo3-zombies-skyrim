@@ -40,3 +40,18 @@ Status: [ ] none yet · [~] some in game, more needed · [x] done
 ## Already done (for reference)
 
 - Echo Altar: discover/rise, cursed idle loop, freed idle loop, freeing (assets/sound/v2/23_Dec17).
+
+
+## Made Dec 19 (ElevenLabs, flow "Trial and egg piece sounds") - in the game, waiting for his ear
+46 sounds in assets/sound/v2/24_Dec19 (mono 44.1 kHz, levelled), each its own record in sheets/sounds.json, played from
+src/CurseTrials.inl (trial pieces), src/Eggs.cpp (egg pieces) and src/Gun.cpp (the night beam):
+- Night beam: beam_strike (green), beam_strike_heavy (red, elites and bosses), beam_rise (its lift) - soft, as he asked Dec 3.
+- Rot-seal: seal_hum_loop on the seal, mist_whisper_loop on its ring, seal_emerge as each of its dead steps out.
+- Runestone: bluefire_loop on the lit stone, stone_charge stepping in, stone_drain stepping out, runestone_captured.
+- Totem: eyefire_loop (near ones only), totem_shatter. Blood Moon: bloodmoon_rise, bloodmoon_loop.
+- Spirit raven: raven_wings_loop, raven_caw every 7-16 s, raven_shot. Wraith: wraith_whisper_loop, wraith_ward (struck in the dark).
+- Marked One: relic_glint_loop on it, relic_recovered. Echo shards: echoshard_drop, relic_pickup, shard_fade.
+- Egg pieces: loops - smoulder (wood), goldflame (blade shard), bone_moan (pillar), brass_hum (fitting), ice_creak (spearhead),
+  cauldron_fire (cauldron), steam (quench stone), chain_strain (chain stakes), rune_hum (spell ring); pickups relic_pickup / brass_pickup;
+  ice_melt / ice_shatter (the spearhead's seals), bonepillar_strike / spiritstone_strike / cauldron_ignite / quench in order, all_lit
+  on the last, wrong_fizzle on a wrong one, chain_break, ring_tick / ring_complete (the Binding), spine_fall (a spine shard appearing).

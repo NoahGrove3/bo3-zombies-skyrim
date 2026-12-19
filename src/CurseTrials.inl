@@ -47,8 +47,41 @@ struct TrialRun
 	std::vector<TrialDrop>       drops;
 } g_run;
 
+// (Dec 19: his trial pieces' own sounds, ElevenLabs - notes/sfx_needed.md) each piece's idle loop rides on its model, keyed by
+// the piece; all of them stopped whenever the run is cleared
+std::set<std::uint64_t> g_trialLoops;
+std::uint64_t TKey(int a_slot, int a_i) { return 0x7A000000ull + static_cast<std::uint64_t>(a_slot) * 64ull + static_cast<std::uint64_t>(a_i); }
+void TLoop(int a_slot, int a_i, gen::Sound a_s, RE::ObjectRefHandle a_on)
+{
+	const auto k = TKey(a_slot, a_i);
+	if (Audio::Looping(k)) return;
+	auto r = a_on.get();
+	if (!r || !r->Get3D()) return;
+	Audio::LoopStart(k, a_s, r.get());
+	g_trialLoops.insert(k);
+}
+void TLoopActor(int a_slot, int a_i, gen::Sound a_s, RE::Actor* a_on)
+{
+	const auto k = TKey(a_slot, a_i);
+	if (Audio::Looping(k) || !a_on) return;
+	Audio::LoopStart(k, a_s, a_on);
+	g_trialLoops.insert(k);
+}
+void TLoopStop(int a_slot, int a_i, int a_fade = 400)
+{
+	const auto k = TKey(a_slot, a_i);
+	Audio::LoopStop(k, a_fade);
+	g_trialLoops.erase(k);
+}
+void TLoopStopAll()
+{
+	for (const auto k : g_trialLoops) Audio::LoopStop(k, 600);
+	g_trialLoops.clear();
+}
+
 void ClearTrialRun()
 {
+	TLoopStopAll();
 	auto& R = g_run;
 	for (auto& p : R.pieces) Gun::RemoveModel(p.ref), Gun::RemoveModel(p.ref2);
 	for (auto& d : R.drops) Gun::RemoveModel(d.ref);
@@ -205,6 +238,8 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 		pc.ang += 22.0f * RE::NI_PI / 180.0f * a_dt;
 		// (Dec 17, his pick "Band of mist") its ring 5 m out: a low band of green mist and motes, turning slowly
 		if (!pc.ref2.get() && d < 9000.0f) pc.ref2 = Gun::PlaceModel("CurseOfAlduin\\fx\\rotseal_ring.nif", pc.at);
+		if (d < 4500.0f) TLoop(0, i, gen::Sound::seal_hum_loop, pc.ref), TLoop(1, i, gen::Sound::mist_whisper_loop, pc.ref2);
+		else TLoopStop(0, i), TLoopStop(1, i);
 		{
 			const float ra = pc.ang * 0.26f;
 			Gun::PoseModel(pc.ref2, pc.at, RE::NiPoint3{ std::cos(ra), std::sin(ra), 0.0f }, 1.0f);
@@ -235,6 +270,7 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 				// (Dec 17, his picks: "in addition" to the waves, "only from the seal", inside a ring 5 m round it)
 				RiseNear(a_p, pc.at, 150.0f, 320.0f, false, pc.foes, true);
 				Gun::FxBlastSized("dark", pc.at + RE::NiPoint3{ 0, 0, 120.0f }, 0.7f);
+				Audio::Mine(gen::Sound::seal_emerge, pc.at, 0.8f);
 			}
 		}
 		pc.cool = std::max(0.0f, pc.cool - a_dt);
@@ -250,6 +286,7 @@ void TickRot(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::Ni
 				Gun::FxBlastSized("lightmassive", pc.at + RE::NiPoint3{ 0, 0, 150.0f }, 0.8f);
 				Forms::Play(gen::Sound::shout_shatter);
 				Gun::RemoveModel(pc.ref), Gun::RemoveModel(pc.ref2);
+				TLoopStop(0, i, 150), TLoopStop(1, i, 800);
 				const int left = n - std::popcount(static_cast<unsigned>(a_s.prog & ((1 << n) - 1)));
 				logger::info("curse: Purge the Rot - a rot-seal broken ({} left)", left);
 				if (left <= 0) { CompleteTrial(a_z); return; }
@@ -335,6 +372,11 @@ void TickStones(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 	}
 	auto& pc = R.pieces[act];
 	const bool in = Flat(a_p->GetPosition(), pc.at) < 260.0f;
+	TLoop(2, act, gen::Sound::bluefire_loop, pc.ref);
+	// (Dec 19) stepping in: the stone's charge rises; stepping out with some charge held: it drains
+	if (in && !pc.cool) Audio::Mine(gen::Sound::stone_charge, pc.at, 0.8f);
+	if (!in && pc.cool && R.aux > 0.5f) Audio::Mine(gen::Sound::stone_drain, pc.at, 0.8f);
+	pc.cool = in ? 1.0f : 0.0f;
 	R.aux = in ? R.aux + a_dt : std::max(0.0f, R.aux - 0.66f * a_dt);
 	if ((pc.spawnT -= a_dt) <= 0.0f) {
 		pc.spawnT = 2.5f;
@@ -347,7 +389,8 @@ void TickStones(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 		pc.gone = true, R.aux = 0;
 		a_s.prog |= 1 << act;
 		Put(a_z, a_s);
-		Forms::Play(gen::Sound::quest_step);
+		TLoopStop(2, act, 800);
+		Audio::Mine(gen::Sound::runestone_captured, pc.at, 1.0f);
 		Gun::FxBlastSized("lightmassive", pc.at + RE::NiPoint3{ 0, 0, 150.0f }, 0.8f);
 		SendSoul(pc.at + RE::NiPoint3{ 0, 0, 120.0f }, AltarStone(a_z, a_c));
 		const int left = 3 - std::popcount(static_cast<unsigned>(a_s.prog & 7));
@@ -395,6 +438,8 @@ void TickTotems(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 			pc.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\totem.nif", pc.at);   // (Dec 17: his totem picture - its eye and runes lit)
 		}
 		TrialPose(pc.ref, pc.at, pc.ang, 1.3f);
+		if (Flat(a_p->GetPosition(), pc.at) < 2200.0f) TLoop(3, i, gen::Sound::eyefire_loop, pc.ref);   // (only the near ones: up to 16 stand)
+		else TLoopStop(3, i);
 		{   // (Dec 17, round 3, his pick "Skyrim's dragon skull": the game's own skull on our stand, pitched and turned as
 			// tools/trialpieces.py SKULL sets it - build/trialpieces/totem_skull.txt; its runes and eye-fire are in totem.nif)
 			constexpr float kS = 1.3f;
@@ -410,6 +455,8 @@ void TickTotems(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 			a_s.prog |= 1 << i;
 			Put(a_z, a_s);
 			Gun::FxBlastSized("light", pc.at + RE::NiPoint3{ 0, 0, 40.0f }, 0.7f);
+			Audio::Mine(gen::Sound::totem_shatter, pc.at, 1.0f);
+			TLoopStop(3, i, 100);
 			Gun::RemoveModel(pc.ref);
 			Gun::RemoveModel(pc.ref2);
 			SendSoul(pc.at, AltarStone(a_z, a_c));
@@ -430,7 +477,8 @@ void TickBloodMoon(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPo
 		if (Flat(a_p->GetPosition(), a_c) < 3500.0f) {
 			R.begun = true, R.t = 0, R.lastHealth = av->GetActorValue(RE::ActorValue::kHealth);
 			Director::TrialBloodSky(true);
-			Forms::Play(gen::Sound::rite_fail);
+			Forms::Play(gen::Sound::bloodmoon_rise);
+			Audio::LoopStart(TKey(4, 0), gen::Sound::bloodmoon_loop), g_trialLoops.insert(TKey(4, 0));
 			Hud::QuestBanner("THE BLOOD MOON RISES - SURVIVE", 4.0f);
 			logger::info("curse: Blood Moon - begun ({:.0f} s)", T);
 		}
@@ -444,6 +492,7 @@ void TickBloodMoon(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPo
 	if ((R.callT -= a_dt) <= 0.0f) R.callT = 3.0f, Director::Noise(5.0f);
 	if (R.t >= T) {
 		Director::TrialBloodSky(false);
+		TLoopStop(4, 0, 2500);
 		CompleteTrial(a_z);
 	}
 }
@@ -472,6 +521,15 @@ void TickRavens(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 		const RE::NiPoint3 dir{ -std::sin(pc.ang) * pc.w, std::cos(pc.ang) * pc.w, 0.0f };
 		if (!pc.ref.get()) pc.ref = Gun::PlaceModel("CurseOfAlduin\\trial\\raven.nif", pc.at);
 		Gun::PoseModel(pc.ref, pc.at, dir, 1.3f);
+		{   // (Dec 19) its wings while near; a caw now and then
+			const int i = static_cast<int>(&pc - R.pieces.data());
+			if (pc.at.GetDistance(a_p->GetPosition()) < 3500.0f) TLoop(5, i, gen::Sound::raven_wings_loop, pc.ref);
+			else TLoopStop(5, i);
+			if ((pc.spawnT -= a_dt) <= 0.0f) {
+				pc.spawnT = 7.0f + 9.0f * Rand01();
+				Audio::Mine(gen::Sound::raven_caw, pc.at, 0.7f);
+			}
+		}
 		if (auto r = pc.ref.get(); r && r->Get3D()) {   // the wings beat (and glide a moment now and then)
 			auto* o = r->Get3D();
 			const float amp = 0.5f + 0.25f * std::max(0.0f, std::sin(R.t * 0.4f + pc.ph));   // (round 3: "Wings too stiff / flat" - a deeper stroke)
@@ -487,6 +545,8 @@ void TickRavens(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE:
 		}
 		if (Struck(a_p, pc.at, 0.0f, 140.0f, 7000.0f)) {
 			pc.gone = true;
+			TLoopStop(5, static_cast<int>(&pc - R.pieces.data()), 100);
+			Audio::Mine(gen::Sound::raven_shot, pc.at, 1.0f);
 			Gun::RemoveModel(pc.ref);
 			Gun::QueueFx("CurseOfAlduin\\trial\\soul_take.nif", pc.at, 1.0f, 0.0f, 0.8f, false);
 			SendSoul(pc.at, AltarStone(a_z, a_c));
@@ -530,7 +590,9 @@ void TickWraiths(RE::PlayerCharacter* a_p, int a_z, const St& a_s, int a_kind, c
 	for (auto& pc : R.pieces) {
 		if (pc.gone || pc.foes.empty()) continue;
 		auto a = pc.foes[0].get();
-		if (!a || a->IsDead() || a->IsDisabled()) { pc.gone = true; Gun::RemoveModel(pc.ref); continue; }
+		const int wi = static_cast<int>(&pc - R.pieces.data());
+		if (!a || a->IsDead() || a->IsDisabled()) { pc.gone = true; Gun::RemoveModel(pc.ref); TLoopStop(6, wi, 800); continue; }
+		TLoopActor(6, wi, gen::Sound::wraith_whisper_loop, a.get());
 		pc.ang += a_dt;
 		const float yaw = a->GetAngleZ();
 		Gun::PoseModel(pc.ref, a->GetPosition(), RE::NiPoint3{ std::sin(yaw), std::cos(yaw), 0.0f }, 1.0f);
@@ -548,6 +610,7 @@ void TickWraiths(RE::PlayerCharacter* a_p, int a_z, const St& a_s, int a_kind, c
 				if (R.hitT <= 0.0f) {
 					R.hitT = 0.6f;
 					Gun::FxBlastSized("dark", a->GetPosition() + RE::NiPoint3{ 0, 0, 110.0f }, 0.4f);
+					Audio::Mine(gen::Sound::wraith_ward, a->GetPosition() + RE::NiPoint3{ 0, 0, 110.0f }, 0.9f);
 					if ((R.warnT -= 0.6f) <= 0.0f) R.warnT = 8.0f, Hud::Banner("It heals in the dark - lure it into the altar's light", 3.0f);
 				}
 			}
@@ -587,6 +650,7 @@ void TickMarked(RE::PlayerCharacter* a_p, int a_z, int a_kind, const RE::NiPoint
 	const auto ap = a->GetPosition();
 	R.aux += a_dt * 2.4f;
 	TrialPose(R.stone, ap + RE::NiPoint3{ 0, 0, 175.0f + std::sin(R.aux) * 8.0f }, R.aux, 1.6f);
+	TLoopActor(7, 0, gen::Sound::relic_glint_loop, a.get());
 	if ((R.pathT -= a_dt) <= 0.0f) {
 		R.pathT = 2.5f;
 		if (ap.GetDistance(pp) > 260.0f) {
@@ -659,6 +723,7 @@ void TickDrops(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::
 		}
 		d.age += a_dt;
 		if (d.age >= d.life) {
+			if (a_kind == gen::kTrial_shards) Audio::Mine(gen::Sound::shard_fade, d.at, 0.7f);
 			Gun::RemoveModel(d.ref);
 			Gun::QueueFx("CurseOfAlduin\\trial\\soul_take.nif", d.at, 0.6f, 0.0f, 0.8f, false);
 			it = R.drops.erase(it);
@@ -678,7 +743,7 @@ void TickDrops(RE::PlayerCharacter* a_p, int a_z, St a_s, int a_kind, const RE::
 		} else if (take && a_kind == gen::kTrial_shards) {
 			Gun::RemoveModel(d.ref);
 			Gun::QueueFx("CurseOfAlduin\\trial\\soul_take.nif", d.at, 0.7f, 0.0f, 0.8f, false);
-			Audio::Mine(static_cast<gen::Sound>(static_cast<int>(gen::Sound::echo_tone_0) + std::rand() % 6), d.at, 0.7f);
+			Audio::Mine(gen::Sound::relic_pickup, d.at, 0.8f);   // (Dec 19: his shards' own pickup)
 			it = R.drops.erase(it);
 			a_s.prog = std::min(n, a_s.prog + 1);
 			Put(a_z, a_s);
@@ -782,6 +847,8 @@ void TrialDeath(int a_z, int a_kind, RE::Actor* a_actor)
 			Gun::FxBlastSized("lightmassive", at + RE::NiPoint3{ 0, 0, 150.0f }, 0.8f);
 			SendSoul(at + RE::NiPoint3{ 0, 0, 100.0f }, AltarStone(a_z, c));
 			Gun::RemoveModel(R.stone);
+			TLoopStop(7, 0, 100);
+			Audio::Mine(gen::Sound::relic_recovered, at, 1.0f);
 			CompleteTrial(a_z);
 		}
 		break;
@@ -795,6 +862,7 @@ void TrialDeath(int a_z, int a_kind, RE::Actor* a_actor)
 			TrialDrop d;
 			d.at = at + RE::NiPoint3{ 0, 0, carry ? 90.0f : 60.0f }, d.life = carry ? 20.0f : 10.0f, d.ang = Rand01() * 6.2832f;
 			d.ref = Gun::PlaceModel(carry ? "CurseOfAlduin\\trial\\soul.nif" : "CurseOfAlduin\\trial\\echoshard.nif", d.at);   // (Dec 17: his echo-shard picture)
+			if (!carry) Audio::Mine(gen::Sound::echoshard_drop, d.at, 0.8f);
 			R.drops.push_back(d);
 		}
 		break;

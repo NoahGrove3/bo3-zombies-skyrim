@@ -16218,6 +16218,834 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 17) the freeing - the heart's flare lands on its burst (3.28 s)"
+  },
+  {
+   "id": "seal_emerge",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_seal_emerge",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\seal_emerge_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\seal_emerge_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a rot-seal's dead step out of its green flare (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "beam_strike",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_beam_strike",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\beam_strike_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\beam_strike_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the green night beam strikes the ground (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "beam_strike_heavy",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_beam_strike_heavy",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\beam_strike_heavy_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\beam_strike_heavy_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the red beam of an elite or boss strikes (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "totem_shatter",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_totem_shatter",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\totem_shatter_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\totem_shatter_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a dragon-skull totem shot and shattered (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "runestone_captured",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_runestone_captured",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\runestone_captured_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\runestone_captured_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a runestone captured (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "echoshard_drop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_echoshard_drop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\echoshard_drop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\echoshard_drop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) an echo shard drops (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "relic_pickup",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_relic_pickup",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\relic_pickup_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\relic_pickup_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) an egg piece or shard picked up (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "raven_shot",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_raven_shot",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\raven_shot_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\raven_shot_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a spirit raven shot down (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "wraith_ward",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_wraith_ward",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\wraith_ward_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\wraith_ward_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a wraith struck outside the altar's light (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "relic_recovered",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_relic_recovered",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\relic_recovered_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\relic_recovered_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the Marked One's stone recovered (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "chain_break",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_chain_break",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\chain_break_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\chain_break_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) one of the Colossus's chains breaks (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "bonepillar_strike",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_bonepillar_strike",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\bonepillar_strike_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\bonepillar_strike_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a bone pillar struck (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "ice_melt",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_ice_melt",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\ice_melt_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\ice_melt_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the spearhead's ice melted with fire (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "ice_shatter",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_ice_shatter",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\ice_shatter_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\ice_shatter_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the spearhead's ice shattered with frost (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "spiritstone_strike",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_spiritstone_strike",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\spiritstone_strike_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\spiritstone_strike_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a spirit-stone or quench stone struck in order (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "quench",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_quench",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\quench_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\quench_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the blade quenched (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "ring_complete",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_ring_complete",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\ring_complete_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\ring_complete_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the glowing ring's binding complete (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "cauldron_ignite",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_cauldron_ignite",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\cauldron_ignite_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\cauldron_ignite_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a cauldron lit by the right poison (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "seal_hum_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_seal_hum_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\seal_hum_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\seal_hum_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a rot-seal's hum while it floats (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "mist_whisper_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_mist_whisper_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\mist_whisper_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\mist_whisper_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) the seal's band of mist (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "bloodmoon_rise",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_bloodmoon_rise",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\bloodmoon_rise_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\bloodmoon_rise_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the blood moon rises (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "bloodmoon_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_bloodmoon_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\bloodmoon_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\bloodmoon_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) under the blood moon (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "eyefire_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_eyefire_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\eyefire_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\eyefire_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a totem's violet eye-fire (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "bluefire_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_bluefire_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\bluefire_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\bluefire_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a runestone's blue fire (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "stone_charge",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_stone_charge",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\stone_charge_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\stone_charge_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) standing in a runestone, charging (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "stone_drain",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_stone_drain",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\stone_drain_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\stone_drain_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) stepping out - the runestone drains (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "relic_glint_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_relic_glint_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\relic_glint_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\relic_glint_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) the Marked One's stone glinting (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "raven_wings_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_raven_wings_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\raven_wings_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\raven_wings_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a spirit raven's wings (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "raven_caw",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_raven_caw",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\raven_caw_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\raven_caw_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a spirit raven's caw now and then (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "wraith_whisper_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_wraith_whisper_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\wraith_whisper_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\wraith_whisper_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a wraith's whispers (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "beam_rise",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_beam_rise",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\beam_rise_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\beam_rise_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the night beam lifting back to the sky (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "shard_fade",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_shard_fade",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\shard_fade_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\shard_fade_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) an echo shard fading out (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "smoulder_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_smoulder_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\smoulder_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\smoulder_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) blackened wood smouldering (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "goldflame_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_goldflame_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\goldflame_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\goldflame_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a blade shard's gold flame (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "bone_moan_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_bone_moan_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\bone_moan_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\bone_moan_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a bone pillar's moan (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "brass_hum_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_brass_hum_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\brass_hum_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\brass_hum_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a brass fitting's hum (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "brass_pickup",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_brass_pickup",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\brass_pickup_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\brass_pickup_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a brass fitting picked up (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "cauldron_fire_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_cauldron_fire_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\cauldron_fire_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\cauldron_fire_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) a lit cauldron's fire and brew (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "wrong_fizzle",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_wrong_fizzle",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\wrong_fizzle_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\wrong_fizzle_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) the wrong one struck - an egg step's mistake (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "chain_strain_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_chain_strain_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\chain_strain_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\chain_strain_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) the Colossus's chains straining (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "ice_creak_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_ice_creak_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\ice_creak_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\ice_creak_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) the ice-bound spearhead creaking (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "rune_hum_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_rune_hum_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\rune_hum_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\rune_hum_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) the spell ring's hum (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "ring_tick",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_ring_tick",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\ring_tick_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\ring_tick_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a soul into the spell ring (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "spine_fall",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_spine_fall",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\spine_fall_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\spine_fall_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) a dragon-spine shard falls from the sky (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "all_lit",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_all_lit",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\all_lit_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\all_lit_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 19) an order step solved (ElevenLabs, Dec 19)"
+  },
+  {
+   "id": "steam_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_steam_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\24_Dec19\\steam_loop_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\24_Dec19\\steam_loop_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 19) the quench stone's steam (ElevenLabs, Dec 19)"
   }
  ]
 }
