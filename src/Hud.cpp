@@ -5135,11 +5135,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		bool g_menu2 = false;
 		void MenuScene2(ImDrawList* fg, ImVec2 size, float now, float dt, float fade)
 		{
-			static ID3D11ShaderResourceView *base = nullptr, *aur = nullptr, *rune = nullptr, *stone = nullptr;
+			static ID3D11ShaderResourceView *base = nullptr, *aur = nullptr, *rune = nullptr, *stone = nullptr, *fogTex = nullptr;
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
-				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone } })
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
 			}
@@ -5229,24 +5229,43 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					++idx;
 				}
 			}
-			// fog rolling along the slope under the altar, and a thicker bank over the front
-			if (g_mGroundFog) {
-				const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(g_mGroundFog));
-				auto band = [&](float py0, float py1, float d, float speed, float rep, int al, ImU32 rgb) {
-					const ImVec2 a = map(0, py0, d), b = map(kPW, py1, d);
-					const float bob = std::sin(now * 0.21f) * 0.01f * H;
-					for (int k = 0; k < 2; ++k) {   // (densest along its middle, thinning up and down: the fog's soft top drawn twice, the lower copy flipped - no hard edge)
-						const float u = std::fmod(k == 0 ? now * speed : -now * speed * 0.63f + 0.37f, 1.0f), r = k == 0 ? rep : rep * 0.7f;
-						const float y0 = a.y + bob * (k ? -0.6f : 1.0f), y1 = b.y + bob * (k ? -0.6f : 1.0f), ym = (y0 + y1) * 0.5f;
-						const ImU32 c = (rgb & 0x00FFFFFF) | (static_cast<ImU32>(al * (k ? 0.7f : 0.85f) * fade) << 24);
-						// (Noah, Dec 19: "white flickering lines on the bottom of the screen" - the texture's edge rows bled through at v 0 and 1: kept inside)
-						fg->AddImage(tex, { a.x - W * 0.05f, y0 }, { b.x + W * 0.05f, ym }, { u, 0.02f }, { u + r, 0.985f }, c);
-						fg->AddImage(tex, { a.x - W * 0.05f, ym }, { b.x + W * 0.05f, y1 }, { u, 0.985f }, { u + r, 0.02f }, c);
-					}
+			// (Noah, Dec 19: "The fog layers need to blend to the landscape and the dark area on the left side better so it doesn't just look like
+			// 3 lines of fog") the fog is one sheet laid over the picture's own grid (it leans with the ground), two seamless layers of flat
+			// wisps drifting opposite ways; how thick it lies is a field - a thin veil over the far valleys thickening into the banks below
+			// the altar, its top edge rolling along the land, thinner over the altar's platform - so there is no band and no edge anywhere
+			if (fogTex) {
+				const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(fogTex));
+				auto sstep = [](float e0, float e1, float x) { const float t = std::clamp((x - e0) / (e1 - e0), 0.0f, 1.0f); return t * t * (3.0f - 2.0f * t); };
+				auto thick = [&](float px, float py) {
+					const float top = 900.0f + 70.0f * std::sin(px * 0.0021f + now * 0.05f) + 45.0f * std::sin(px * 0.0057f - now * 0.08f + 1.3f);
+					float d = 0.25f * sstep(620.0f, 880.0f, py) + 0.75f * sstep(top, top + 300.0f, py);
+					const float ax = std::max(sstep(menu2::kAltar[0] - 120.0f, menu2::kAltar[0] + 120.0f, px) * (1.0f - sstep(menu2::kAltar[2] - 120.0f, menu2::kAltar[2] + 120.0f, px)), 0.0f);
+					const float ay = 1.0f - sstep(menu2::kAltar[3] - 60.0f, menu2::kAltar[3] + 140.0f, py);
+					return d * (1.0f - 0.55f * ax * ay);
 				};
-				band(880.0f, 1080.0f, 0.45f, 0.007f, 1.3f, 120, IM_COL32(150, 165, 180, 0));
-				band(1060.0f, 1300.0f, 0.65f, 0.010f, 1.1f, 110, IM_COL32(135, 150, 165, 0));
-				band(1240.0f, 1500.0f, 0.9f, 0.013f, 0.9f, 140, IM_COL32(120, 132, 148, 0));
+				const int j0 = static_cast<int>(600.0f / kPH * GH);
+				for (int k = 0; k < 2; ++k) {
+					const float tw = k ? 900.0f : 1400.0f, th = tw * 0.5f, al = k ? 0.34f : 0.46f;
+					const float u0 = k ? 0.37f - now * 0.0045f : now * 0.006f, v0 = k ? 0.2f + 0.02f * std::sin(now * 0.07f) : 0.01f * std::sin(now * 0.05f);
+					for (int j = j0; j < GH; ++j)
+						for (int i = 0; i < GW; ++i) {
+							const int a = j * (GW + 1) + i, b = a + 1, c = a + GW + 2, e = a + GW + 1;
+							const int ii[4] = { i, i + 1, i + 1, i }, jj[4] = { j, j, j + 1, j + 1 };
+							float av[4]; ImVec2 uv[4]; float sum = 0;
+							for (int q = 0; q < 4; ++q) {
+								const float px = kPW * ii[q] / GW, py = kPH * jj[q] / GH;
+								av[q] = thick(px, py) * al * fade, sum += av[q];
+								uv[q] = { px / tw + u0, py / th + v0 };
+							}
+							if (sum <= 0.004f) continue;
+							const int vb = fg->VtxBuffer.Size;
+							fg->AddImageQuad(tex, P[a], P[b], P[c], P[e], uv[0], uv[1], uv[2], uv[3], IM_COL32_WHITE);
+							for (int q = 0; q < 4 && vb + q < fg->VtxBuffer.Size; ++q) {
+								const float py = kPH * jj[q] / GH, f = std::clamp((py - 700.0f) / 740.0f, 0.0f, 1.0f);   // (paler far off, cooler and darker near)
+								fg->VtxBuffer[vb + q].col = IM_COL32(static_cast<int>(165 - 40 * f), static_cast<int>(178 - 40 * f), static_cast<int>(190 - 36 * f), static_cast<int>(std::clamp(av[q], 0.0f, 1.0f) * 255.0f));
+							}
+						}
+				}
 			}
 			// snow: fine flakes falling at three depths, each a short streak along its fall (its blur), swaying on the wind
 			{

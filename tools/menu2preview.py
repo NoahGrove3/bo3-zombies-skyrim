@@ -22,7 +22,7 @@ aur = cv2.imread(os.path.join(UI, 'menu2_aurora.png'), -1).astype(np.float32) / 
 aur = cv2.resize(aur, (2560, 1440))
 rune = cv2.imread(os.path.join(UI, 'menu2_runes.png'), -1).astype(np.float32) / 255
 stone = cv2.imread(os.path.join(UI, 'menu2_stones.png'), -1).astype(np.float32) / 255
-fog = cv2.imread(os.path.join(UI, 'menu_groundfog.png'), -1).astype(np.float32) / 255
+fog = cv2.imread(os.path.join(UI, 'menu2_fog.png'), -1).astype(np.float32) / 255
 # the grid's depth and aurora weight at full grid resolution, upsampled to the output
 dep_full = cv2.resize(DEP, (W, H), interpolation=cv2.INTER_LINEAR)
 aur_full = cv2.resize(AUR, (W, H), interpolation=cv2.INTER_LINEAR)
@@ -78,26 +78,21 @@ for fr in range(FPS * SECS):
         T = np.hstack([A, (np.array([sx, sy]) - A @ np.array([hw, hh]))[:, None]]).astype(np.float32)
         warped = cv2.warpAffine(patch, T, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
         al = warped[..., 3:4]; img = img * (1 - al) + warped[..., :3] * al
-    # fog bands
-    def band(py0, py1, d, speed, rep, al, rgb):
-        kk = 0.12 + 0.88 * d
-        y0 = H / 2 + (py0 - PH / 2) * S - (lean[1] * 0.9 + drift[1]) * H * 0.008 * kk
-        y1 = H / 2 + (py1 - PH / 2) * S - (lean[1] * 0.9 + drift[1]) * H * 0.008 * kk
-        bob = math.sin(t * 0.21) * 0.01 * H
-        global img
-        for k2 in range(2):
-            u = (t * speed if k2 == 0 else -t * speed * 0.63 + 0.37) % 1.0; rr = rep if k2 == 0 else rep * 0.7
-            a0, a1 = int(y0 + bob * (-0.6 if k2 else 1)), int(y1 + bob * (-0.6 if k2 else 1))
-            hgt = max(2, a1 - a0); h2 = hgt // 2
-            xsrc = ((np.arange(W) / W * rr + u) % 1.0) * fog.shape[1]
-            top = cv2.resize(fog, (fog.shape[1], h2)); strip = np.concatenate([top, top[::-1], top[:1]], 0)[:hgt][:, xsrc.astype(int) % fog.shape[1]]
-            ya, yb = max(0, a0), min(H, a1)
-            if yb <= ya: continue
-            s2 = strip[ya - a0:yb - a0]
-            alf = s2[..., 3:4] * al / 255 * (0.7 if k2 else 0.85)
-            col = np.array(rgb[::-1], np.float32) / 255 * s2[..., :3]
-            img[ya:yb] = img[ya:yb] * (1 - alf) + col * alf
-    band(880, 1080, 0.45, 0.007, 1.3, 120, (150, 165, 180)); band(1060, 1300, 0.65, 0.010, 1.1, 110, (135, 150, 165)); band(1240, 1500, 0.9, 0.013, 0.9, 140, (120, 132, 148))
+    # the fog sheet (as src/Hud.cpp: two seamless layers over the picture, how thick a field rising out of the valleys)
+    def sst(e0, e1, x): u = np.clip((x - e0) / (e1 - e0), 0, 1); return u * u * (3 - 2 * u)
+    top = 900 + 70 * np.sin(px * 0.0021 + t * 0.05) + 45 * np.sin(px * 0.0057 - t * 0.08 + 1.3)
+    thick = 0.25 * sst(620, 880, py) + 0.75 * sst(top, top + 300, py)
+    ax = sst(ALT[0] - 120, ALT[0] + 120, px) * (1 - sst(ALT[2] - 120, ALT[2] + 120, px)); ay = 1 - sst(ALT[3] - 60, ALT[3] + 140, py)
+    thick = thick * (1 - 0.55 * ax * ay)
+    f = np.clip((py - 700) / 740, 0, 1)[..., None]
+    fc = np.dstack([190 - 36 * f[..., 0], 178 - 40 * f[..., 0], 165 - 40 * f[..., 0]]) / 255   # (BGR)
+    for k2 in range(2):
+        tw = 900.0 if k2 else 1400.0; th = tw / 2; al = 0.34 if k2 else 0.46
+        u0 = 0.37 - t * 0.0045 if k2 else t * 0.006; v0 = 0.2 + 0.02 * math.sin(t * 0.07) if k2 else 0.01 * math.sin(t * 0.05)
+        mx = ((px / tw + u0) % 1.0) * fog.shape[1]; my = ((py / th + v0) % 1.0) * fog.shape[0]
+        fa = cv2.remap(fog[..., 3], mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        alf = (fa * thick * al)[..., None]
+        img = img * (1 - alf) + fc * alf
     # vignette (the left deeper behind the words)
     v = np.ones((H, W), np.float32)
     v *= 1 - 0.8 * np.clip(1 - xs / (W * 0.42), 0, 1); v *= 1 - 0.59 * np.clip((xs - W * 0.85) / (W * 0.15), 0, 1)
