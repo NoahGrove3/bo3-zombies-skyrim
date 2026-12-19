@@ -22,7 +22,7 @@ SECS = float(os.environ.get('PSECS', '4.0'))
 LABELS = {
     'blackwood': 'Craft the Wand - the blackened wood',
     'brassfitting': 'Craft the Wand - a Dwemer brass fitting',
-    'brazier': "Craft the Wand - the brew brazier",
+    'brazier': "Craft the Wand - the brew cauldron",
     'bladeshard': 'The Forging - a blade shard',
     'quenchstone': 'The Forging - the quench stone',
     'bonepillar': 'The Ossuary - a bone pillar',

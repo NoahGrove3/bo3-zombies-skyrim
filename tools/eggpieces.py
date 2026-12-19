@@ -219,6 +219,26 @@ def build_relief(name):
     return ER.build(name, img, m, dp, gl, c['height'], texh=c['texh'] if c['texh'] >= 2048 else 2048, **r)
 
 
+def build_cauldron():
+    """(Dec 18, 22:14: "the brazier looks terrible" - his pick "Skyrim's cauldron") the Brewing's vessel is Skyrim's own iron cauldron
+    (meshes\\clutter\\common\\cauldronempty02.nif, its own textures from the game - nothing of ours on it), the brew fire of many
+    colours rising out of its mouth. The model holds Skyrim's geometry: git-ignored, shipped from the build like the _sky_ heads."""
+    import shutil
+    src = pathlib.Path('/mnt/user-data/uploads/un_tmp/cauld/meshes/clutter/common/cauldronempty02.nif')
+    nif = MESHD / 'egg' / 'brazier.nif'
+    shutil.copy(src, nif)
+    # the preview's copy: its mesh and the game's kettle textures, under the piece's own name
+    tmp = OUT / 'cauldron_raw.obj'
+    subprocess.run([str(TP.TOOLS / 'nifobj'), str(src), str(tmp)], check=True, capture_output=True)
+    lines = [('usemtl brazier' if ln.startswith('usemtl ') else ln) for ln in tmp.read_text().splitlines() if not ln.startswith('mtllib')]
+    (OUT / 'brazier.obj').write_text('\n'.join(lines) + '\n')
+    T_ = pathlib.Path('/mnt/user-data/uploads/un_tmp/cauld/textures/clutter')
+    Image.open(T_ / 'kettle01.dds').convert('RGB').save(OUT / 'brazier_d.png')
+    Image.open(T_ / 'kettle01_n.dds').convert('RGBA').save(OUT / 'brazier_n.png')
+    Image.new('RGB', (4, 4)).save(OUT / 'brazier_g.png')
+    return nif
+
+
 def build_chainstake():
     """(Dec 18, round 3: "the chain is like painted on the model when the chain should be wrapped around it") the stake built bare - the
     picture's coil of chain taken out of it (the stake's own stone carried down through the band, mirrored from above it) - and the
@@ -482,8 +502,9 @@ def egg_systems(name):
         return [sysdef('qs_steam', water, 30, (3.6, 0.9), (16, 4), (9, 4), 5, STEAM, 0.25, fade=(0.25, 0.7), scale=(0.6, 2.6), axis=(0, 0, 1), decl=(0.25, 0.2), hot=0.9)]
     if name == 'brazier':        # (his picture: a brew fire of many colours - orange, violet, green and blue flame twisting up out of the bowl, sparks)
         V0, _, F0, _ = TP.model_frame(name, g)
-        rim = [V0[a[0]] for mt, a, b, c in F0 if mt == 'brazier_in']
-        ztop = float(max(p[2] for p in rim)); R = float(max(abs(p[0]) for p in rim))
+        # (Dec 18, his pick "Skyrim's cauldron": the brew fire over the cauldron's own mouth - its top ring of vertices)
+        ztop_ = float(V0[:, 2].max()); rim = [p for p in V0 if p[2] > ztop_ - 2.5]
+        ztop = float(max(p[2] for p in rim)); R = float(max(abs(p[0]) for p in rim)) * 0.85
         bed = [(math.cos(a) * r, math.sin(a) * r, ztop - 6 + rng.uniform(0, 3)) for a, r in zip(rng.uniform(0, 2 * math.pi, 200), np.sqrt(rng.uniform(0, 1, 200)) * R * 0.8)]
         out = []
         for nm, col in (('bz_fire_o', FIRE), ('bz_fire_v', VIOLET), ('bz_fire_g', GREEN), ('bz_fire_b', BLUE)):
@@ -506,7 +527,7 @@ def build(only=None):
     import eggturn as T
     for name in ROUND:   # (the round ones turned: tools/eggturn.py)
         if only and name not in only: continue
-        nif = getattr(T, f'build_{name}')()
+        nif = build_cauldron() if name == 'brazier' else getattr(T, f'build_{name}')()
         TP.graft(nif, egg_systems(name), f'egg_{name}')
     for name in FLAT:
         if only and name not in only: continue
