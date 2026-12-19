@@ -1394,3 +1394,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   drifting and swelling, the stones bobbing/swaying/turning, runes pulsing, three fog bands, falling snow (in place of the old embers),
   the title at the top, the words down the left. Preview tools/menu2preview.py. The old Alduin painting stays the fallback and the
   loading screens' picture.
+- **The menu, cleaned (Dec 19, 14:35, his picks):** "clean up the smearing around the Echo Altar's rune stones above the pillars", the "white
+  flickering lines on the bottom of the screen", and the type and colours to suit the new picture - **Cinzel** (title Cinzel Bold, words
+  Cinzel Regular - assets/fonts, Interface\CurseOfAlduin\fonts) in **Pale silver + curse green** (silver letters, the chosen word, the title
+  line and glows green). The two stones over the pillars now stay in the picture (nothing cut or filled - MOVES in tools/menuscene2.py); the
+  four in the sky carry a feathered ring of their own sky. The lines were the fog texture's dense bottom row bleeding in at its v 0/1 edge -
+  the bands' uvs kept inside (0.02-0.985). Installed with the game closed (build 932c335 + the four menu2 pictures + both Cinzel files).
+  Next: his 10 loading pictures (notes/loading_screen_prompts.md) - our own loading screen, then Load Screen Compendium dropped.
