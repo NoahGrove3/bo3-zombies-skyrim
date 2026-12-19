@@ -1,7 +1,6 @@
 #include "CurseOfAlduin.h"
 #include "Codex.h"
 #include "MenuScene2.h"
-#include "TitleFire.h"
 #include <sstream>
 #include <unordered_set>
 
@@ -147,8 +146,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			g_device->CreateBuffer(&bd, nullptr, &g_keyCb);
 		}
 
-		// (Dec 19: the title's green fire) its flame tongue, and the light-adding blend its flames are drawn with
-		ID3D11ShaderResourceView* g_mFlame = nullptr;
+		// (Dec 19: the stone title) its carved letters and the green light in their cracks, and the light-adding blend that light is laid on with
+		ID3D11ShaderResourceView *g_mTitle = nullptr, *g_mTitleGlow = nullptr;
 		ID3D11BlendState* g_addBlend = nullptr;
 		void AddOn(const ImDrawList*, const ImDrawCmd*)
 		{
@@ -5156,7 +5155,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
-				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_flame.png", &g_mFlame } })
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title.png", &g_mTitle }, { L"menu2_title_glow.png", &g_mTitleGlow } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
 			}
@@ -5297,7 +5296,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					f.x = U(rng) * 1.2f - 0.1f, f.y = a_first ? U(rng) : -0.03f - 0.05f * U(rng);
 					f.vy = (0.025f + 0.03f * U(rng)) * (0.6f + 0.9f * f.depth), f.vx = 0.006f + 0.01f * U(rng), f.ph = U(rng) * 6.2832f;
 				};
-				if (fl.empty()) { fl.resize(1100); for (auto& f : fl) born(f, true); }
+				if (fl.empty()) { fl.resize(500); for (auto& f : fl) born(f, true); }
 				const float step = std::min(dt, 0.05f), u = std::min(W, H * 16.0f / 9.0f) / 1920.0f;
 				for (auto& f : fl) {
 					f.x += (f.vx + std::sin(now * 0.7f + f.ph + f.y * 6.0f) * 0.012f) * step, f.y += f.vy * step;
@@ -5425,7 +5424,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float br = 0.85f + 0.15f * std::sin(now * 1.2f);
 				// (Noah, Nov 27: "behind the curse of alduin text it looks blocky") its glow is a soft warm haze behind the words and a
 				// thin halo close round them - no longer eight wide copies of the title
-				{
+				if (!(g_menu2 && g_mTitle)) {
 					const float tw = TMeasure(tf, 3.4f * u, "THE CURSE OF ALDUIN", 0.28f).x;
 					const float cy = y + 1.7f * u, hx = tw * 0.62f, hy = 3.2f * u;
 					const ImU32 hz = IM_COL32(gr, gg, gb, static_cast<int>(52 * br * in)), clr = IM_COL32(gr, gg, gb, 0);
@@ -5434,80 +5433,25 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					fg->AddRectFilledMultiColor({ W * 0.5f - hx, cy }, { W * 0.5f, cy + hy }, clr, hz, clr, clr);
 					fg->AddRectFilledMultiColor({ W * 0.5f, cy }, { W * 0.5f + hx, cy + hy }, hz, clr, clr, clr);
 				}
-				TTextC(fg, tf, 3.4f * u, W * 0.5f, y, Fade(tInk, in), "THE CURSE OF ALDUIN", 0.28f, IM_COL32(gr, gg, gb, static_cast<int>(110 * br * in)), 0.09f * u);
-				// (Noah, Dec 19: "make 'The Curse Of Alduin' text have a visual effect? Maybe make the letters on fire with green flames") tongues of
-				// the curse's green fire born on the letters' upper edges (src/TitleFire.h, each letter's own ink box), rising, swaying and
-				// thinning as they go - white-green at the root, curse green, then deep green as they die - laid on as light, with a few
-				// sparks lifting off above them
-				if (g_menu2 && g_mFlame && in > 0.0f) {
-					struct Flame { float x, y, vx, vy, age, life, size, ph; bool spark; };
-					static std::vector<Flame> fl;
-					static std::mt19937 rng{ 1924 };
-					static float owe = 0.0f;
-					std::uniform_real_distribution<float> UF(0, 1);
-					const float px = 3.4f * u, step = std::min(dt, 0.05f);
-					// the letters' boxes, laid out as TText lays them
-					struct Box { float x0, y0, x1, y1; int first, count; };
-					std::vector<Box> boxes;
-					{
-						const std::string ttl = "THE CURSE OF ALDUIN";
-						float x = W * 0.5f - TMeasure(tf, px, ttl, 0.28f).x * 0.5f;
-						ImFontBaked* const bk = tf->GetFontBaked(px);   // (ImGui 1.92: a font's glyphs at a size)
-						for (char c : ttl) {
-							const std::string ch(1, c);
-							if (c != ' ')
-								if (const ImFontGlyph* g = bk ? bk->FindGlyph(static_cast<ImWchar>(c)) : nullptr)
-									for (const auto& L : titlefire::kLetters)
-										if (L.c == c) boxes.push_back({ x + g->X0, y + g->Y0, x + g->X1, y + g->Y1, L.first, L.count });
-							x += Measure(tf, px, ch).x + 0.28f * px;
-						}
+				// (Noah, Dec 19: "make 'The Curse Of Alduin' text 3D that look like stone with cracks and a green pulsing glow in the cracks") the
+				// title carved in stone (tools/titlestone.py: Cinzel Bold, bevelled, cut deep, cracked), its letters' ink the width the words
+				// would have; the green light in its cracks laid on as light, pulsing slowly
+				if (g_menu2 && g_mTitle) {
+					constexpr float kIx0 = 63, kIx1 = 3497, kIy0 = 91, kIW = 3563, kIH = 330;
+					const float tw = TMeasure(tf, 3.4f * u, "THE CURSE OF ALDUIN", 0.28f).x, sc = tw / (kIx1 - kIx0);
+					const ImVec2 p0{ W * 0.5f - tw * 0.5f - kIx0 * sc, y + 0.25f * u - kIy0 * sc }, p1{ p0.x + kIW * sc, p0.y + kIH * sc };
+					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_mTitle)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * in)));
+					if (g_mTitleGlow) {
+						const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f);
+						const float g = (0.35f + 0.65f * pulse * pulse) * in;
+						fg->AddCallback(AddOn, nullptr);
+						fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_mTitleGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * g)));
+						fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
 					}
-					if (!boxes.empty()) {
-						owe += step * 1000.0f;
-						for (; owe >= 1.0f; owe -= 1.0f) {
-							const Box& b = boxes[static_cast<std::size_t>(UF(rng) * boxes.size()) % boxes.size()];
-							const auto& P = titlefire::kPts[b.first + static_cast<int>(UF(rng) * b.count) % b.count];
-							Flame f{};
-							f.x = b.x0 + P.u * (b.x1 - b.x0), f.y = b.y0 + P.v * (b.y1 - b.y0) + 2.0f;
-							f.spark = UF(rng) < 0.03f;
-							f.vx = (UF(rng) - 0.5f) * 0.12f * px * (f.spark ? 2.5f : 1.0f);
-							f.vy = -px * (f.spark ? 1.2f + UF(rng) : 0.45f + 0.4f * UF(rng));
-							f.life = f.spark ? 0.9f + 0.7f * UF(rng) : 0.35f + 0.35f * UF(rng);
-							f.size = px * (0.3f + 0.25f * UF(rng)), f.ph = UF(rng) * 6.2832f;
-							if (fl.size() < 2400) fl.push_back(f);
-						}
-					}
-					const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(g_mFlame));
-					fg->AddCallback(AddOn, nullptr);
-					for (std::size_t i = 0; i < fl.size();) {
-						Flame& f = fl[i];
-						f.age += step;
-						if (f.age >= f.life) { f = fl.back(); fl.pop_back(); continue; }
-						const float ft = f.age / f.life;
-						f.x += (f.vx + std::sin(now * 7.0f + f.ph) * 0.25f * px * ft) * step, f.y += f.vy * step;
-						if (f.spark) {
-							const float a = (1.0f - ft) * in;
-							fg->AddCircleFilled({ f.x, f.y }, 0.03f * px, IM_COL32(150, 255, 160, static_cast<int>(230 * a)), 6);
-						} else {
-							const float h = f.size * (0.6f + 0.8f * ft), w = h * 0.6f * (1.0f - 0.45f * ft);
-							const float a = std::pow(1.0f - ft, 1.3f) * std::min(1.0f, ft * 8.0f) * in;
-							const float k1 = std::min(1.0f, ft * 2.2f), k2 = std::max(0.0f, ft - 0.6f) * 2.0f;
-							float R = 200 + (77 - 200) * k1, G = 255 + (235 - 255) * k1, B = 205 + (120 - 205) * k1;
-							R += (31 - R) * k2, G += (140 - G) * k2, B += (69 - B) * k2;
-							const float sway = std::sin(now * 5.0f + f.ph) * 0.18f * ft;   // (the tongue leans as it flickers)
-							const ImVec2 root{ f.x, f.y + h * 0.3f }, tip{ f.x + sway * h, f.y - h * 0.7f };
-							const ImVec2 dir{ tip.x - root.x, tip.y - root.y };
-							const float dl = std::max(0.001f, std::sqrt(dir.x * dir.x + dir.y * dir.y));
-							const ImVec2 n{ -dir.y / dl * w * 0.5f, dir.x / dl * w * 0.5f };
-							fg->AddImageQuad(tex, { tip.x - n.x, tip.y - n.y }, { tip.x + n.x, tip.y + n.y }, { root.x + n.x, root.y + n.y }, { root.x - n.x, root.y - n.y },
-								{ 0, 0 }, { 1, 0 }, { 1, 1 }, { 0, 1 }, IM_COL32(static_cast<int>(R), static_cast<int>(G), static_cast<int>(B), static_cast<int>(std::clamp(a, 0.0f, 1.0f) * 255)));
-						}
-						++i;
-					}
-					fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
-				}
+				} else
+					TTextC(fg, tf, 3.4f * u, W * 0.5f, y, Fade(tInk, in), "THE CURSE OF ALDUIN", 0.28f, IM_COL32(gr, gg, gb, static_cast<int>(110 * br * in)), 0.09f * u);
 				// (Noah: "the bar under 'The Curse Of Alduin' should be gapped a little bit so the orange bar isnt touching the letters")
-				const float ly = y + kTallyTitleGap * u, hw = 11.0f * u * ease;
+				const float ly = y + kTallyTitleGap * u, hw = g_menu2 ? 0.0f : 11.0f * u * ease;   // (Noah, Dec 19: the line under the new menu's title removed)
 				fg->AddRectFilledMultiColor({ W * 0.5f - hw, ly }, { W * 0.5f, ly + 0.1f * u + 1.0f }, tAcc & 0x00FFFFFF, Fade(tAcc, in), Fade(tAcc, in), tAcc & 0x00FFFFFF);
 				fg->AddRectFilledMultiColor({ W * 0.5f, ly }, { W * 0.5f + hw, ly + 0.1f * u + 1.0f }, Fade(tAcc, in), tAcc & 0x00FFFFFF, tAcc & 0x00FFFFFF, Fade(tAcc, in));
 			}
