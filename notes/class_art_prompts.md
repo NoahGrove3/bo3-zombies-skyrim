@@ -51,3 +51,11 @@ music box melody and a low synth drone, like a Call of Duty Black Ops zombies me
 choir humming (no words), low cellos and a throat-sung chant swell in, the music box melody now carried by strings and
 horns over the choir; a haunting, ominous, majestic mood - the curse of Alduin falling over Skyrim at night. Builds to one
 powerful peak, then fades back to the music box and drone. Instrumental, no lyrics, no spoken words.
+
+## Spellsword, square version (Dec 18 touch-up)
+Dark-fantasy concept art, Skyrim style, **square 1:1**, the figure filling the frame from the knees up. A Spellsword in sleek dark steel
+and leather armour lunging toward the viewer, both hands in frame close to her body: the right hand holds a slender rapier angled
+across her chest, its blade cracked down its length with fire glowing inside the cracks and flame licking along the edge; her left
+palm thrust forward beside it releasing a burst of fire, faint frost, lightning and wind swirling round that forearm. A zombie lunges
+in from one side, others behind her in a ruined Nordic courtyard at night. Fine embers and sparks. Lower third darker and calm.
+Painterly, cinematic rim light, highly detailed, 4K. No text, no logo, no border.
