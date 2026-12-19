@@ -1339,3 +1339,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   pieces and the night beam: notes/sfx_needed.md) - installed with the game closed (build d131456); the Ossuary's bone-ground from his
   picture references/eleven2/egg_boneground.png (top and side views): "make the center have a runic summoner symbol and light purple mist
   over the ground" - not built yet (preview first). (02:25) "Stop after install I'm ready for bed and we'll continue in the morning"
+- **The bone-ground's symbol (Dec 19, ~10:20, his pick):** **Necromancer's runes** (the centre slab's summoner symbol built from the
+  violet runes on the Necromancer's scythe); light purple mist over the ground.
+- **The main story egg (Dec 19, 09:53-10:45, his picks):** my four story acts **not wanted** ("Don't like the sound of this"); "I like the
+  puzzles that bo3 has" - **Symbol dials, Simon-says runes, Lockdown / soul fill**; places **Mix** (altar cities and main-quest landmarks);
+  lore **text only**: "echo shard with the lore on the items description", **about 12 hidden around Skyrim**; the secret song's three
+  objects at **main-quest places**, playing **a new track**; shootable glyphs **part of the egg**. The main quest, confirmed ("Yes that's
+  right"): free all 9 Echo Altars (each freed altar's floating stones play a **Simon-says** - solving it reveals **that city's symbol**) ->
+  ring **Helgen's bell** and survive the lockdown -> hit the **shootable glyphs** on main-quest landmarks -> set the **four symbol dials**
+  (Bleak Falls, Dragonsreach, Sky Haven, High Hrothgar) -> the **soul fill on the Throat of the World** -> **Alduin's Echo** -> the curse
+  lifts (no more night spawns). The four wonders and the three dragons stay **side quests** (no longer gates). "the hall of the awakened
+  should be accessible when a player learns their first shout and get called to high hrothgar. The pillar of time in there should be where
+  you access the new game plus, endless nights, and get Alduin's bane".
