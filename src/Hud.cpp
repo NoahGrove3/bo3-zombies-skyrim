@@ -5437,8 +5437,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// title carved in stone (tools/titlestone.py: Cinzel Bold, bevelled, cut deep, cracked), its letters' ink the width the words
 				// would have; the green light in its cracks laid on as light, pulsing slowly
 				if (g_menu2 && g_m2Title) {
-					constexpr float kIx0 = 63, kIx1 = 3497, kIy0 = 91, kIW = 3563, kIH = 330;
-					const float tw = TMeasure(tf, 3.4f * u, "THE CURSE OF ALDUIN", 0.28f).x, sc = tw / (kIx1 - kIx0);
+					constexpr float kIx0 = 94, kIx1 = 4274, kIy0 = 137, kIW = 4373, kIH = 495;
+					const float tw = std::min(W * 0.74f, H * 1.32f), sc = tw / (kIx1 - kIx0);   // (its letters set closer and larger than the words' title)
 					const ImVec2 p0{ W * 0.5f - tw * 0.5f - kIx0 * sc, y + 0.25f * u - kIy0 * sc }, p1{ p0.x + kIW * sc, p0.y + kIH * sc };
 					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Title)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * in)));
 					if (g_m2TitleGlow) {

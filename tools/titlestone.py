@@ -1,87 +1,81 @@
-"""(Noah, Dec 19: "make 'The Curse Of Alduin' text 3D that look like stone with cracks and a green pulsing glow in the cracks") the menu
-title carved in stone: Cinzel Bold letters with a rounded bevel and a cut depth below them, rough cool-grey rock lit from the upper left,
-cracks running through each letter. Two layers, the game pulses the second:
-  assets/ui/menu2_title.png       the stone letters (and their soft shadow), RGBA
-  assets/ui/menu2_title_glow.png  the curse-green light in the cracks and its soft bleed, RGBA (laid on as light)"""
+"""(Noah, Dec 19: "make 'The Curse Of Alduin' text 3D that look like stone with cracks and a green pulsing glow in the cracks", then "The
+text you made needs to look much higher quality on the stone effect and green pulsing glowing cracks in the letters stone") the menu title
+carved out of his ElevenLabs stone (references/cards/title_stone_eleven.png - dark rock, frost, green-lit cracks; upscaled 4x): the exact
+Cinzel Bold letters cut from it, a rounded bevel lit from the upper left and a cut depth below, his cracks running through them.
+  assets/ui/menu2_title.png       the stone letters (the cracks dark), their cut sides and soft shadow, RGBA
+  assets/ui/menu2_title_glow.png  the green light of his cracks alone, RGBA (laid on as light and pulsed by the game)"""
 import os, math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TXT, SIZE, TRACK = 'THE CURSE OF ALDUIN', 200, 0.28
+TXT, SIZE, TRACK = 'THE CURSE OF ALDUIN', 300, 0.10
 F = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Cinzel-Bold.ttf'), SIZE)
-rng = np.random.default_rng(1219)
-# the letters, spaced as the game spaces them (each letter's advance + 0.28 x size)
 adv = [F.getlength(c) for c in TXT]
-W = int(sum(adv) + TRACK * SIZE * (len(TXT) - 1)) + 120; H = 330
-PAD_X, BASE_Y = 60, 40
+PAD_X, BASE_Y = 90, 60
+W = int(sum(adv) + TRACK * SIZE * (len(TXT) - 1)) + 2 * PAD_X; H = 495
 m = Image.new('L', (W, H)); d = ImageDraw.Draw(m); x = PAD_X
-spans = []
 for c, a in zip(TXT, adv):
-    d.text((x, BASE_Y), c, font=F, fill=255); spans.append((c, x, x + a)); x += a + TRACK * SIZE
-M = (np.array(m).astype(np.float32) / 255)
+    d.text((x, BASE_Y), c, font=F, fill=255); x += a + TRACK * SIZE
+M = np.array(m).astype(np.float32) / 255
 inside = M > 0.5
-def fbm(h, w, oct_, base, seed):
-    r = np.random.default_rng(seed); out = np.zeros((h, w), np.float32); amp = 1.0
-    for o in range(oct_):
-        s = base * 2 ** o
-        n = cv2.resize(r.random((int(h / s) + 2, int(w / s) + 2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
-        out += n * amp; amp *= 0.5
-    return out / out.max()
-# --- cracks: walks through each letter, branching now and then, staying inside the stroke
-crack = np.zeros((H, W), np.float32)
+# --- his stone, laid in letter by letter: each letter cut from its own window of the picture (at 1.6x his picture's own scale, so a
+# letter carries one or two of his cracks), the windows chosen where the cracks run, so no seam ever crosses a letter
+SC = 1.6
+pic = cv2.imread(os.path.join(ROOT, 'build/titlestone/up4.png')).astype(np.float32) / 255
+pic = cv2.resize(pic, (int(pic.shape[1] * SC / 4), int(pic.shape[0] * SC / 4)), interpolation=cv2.INTER_AREA)
+pg = np.clip(pic[..., 1] - np.maximum(pic[..., 0], pic[..., 2]) - 0.10, 0, 1)
+rng = np.random.default_rng(1219)
+band = np.zeros((H, W, 3), np.float32); gr = np.zeros((H, W), np.float32)
+x = PAD_X
+for c, a_ in zip(TXT, adv):
+    x0, x1 = int(x) - 8, int(x + a_) + 8
+    if c != ' ':
+        w_ = x1 - x0; best = None
+        for _ in range(60):
+            ox, oy = rng.integers(0, pic.shape[1] - w_), rng.integers(0, pic.shape[0] - H)
+            sc_ = pg[oy + 130:oy + 370, ox:ox + w_].mean()
+            if best is None or abs(sc_ - 0.035) < best[0]: best = (abs(sc_ - 0.035), ox, oy)
+        _, ox, oy = best
+        band[:, x0:x1] = pic[oy:oy + H, ox:ox + w_]; gr[:, x0:x1] = pg[oy:oy + H, ox:ox + w_]
+    x += a_ + TRACK * SIZE
+# split his picture: the light of the cracks (glow) and the stone with the cracks dark
+glow_m = np.clip(gr * 3.0, 0, 1)
+glow_m = cv2.GaussianBlur(glow_m, (0, 0), 0.6)
+crack_dark = np.clip(cv2.GaussianBlur(glow_m, (0, 0), 1.2) * 1.6, 0, 1)
+lum = band.mean(2, keepdims=True)
+stone = band * (1 - glow_m[..., None]) + np.minimum(lum, 0.18) * glow_m[..., None] * np.array([0.9, 1.0, 0.9])   # (green taken out)
+stone = stone * (1 - 0.75 * crack_dark[..., None])                                                                   # (the cracks deep and dark)
+stone = cv2.cvtColor(np.clip(stone, 0, 1).astype(np.float32), cv2.COLOR_BGR2HSV); stone[..., 1] *= 0.35; stone = cv2.cvtColor(stone, cv2.COLOR_HSV2BGR)
+# --- the letters' bevel: a rounded edge off the outline, lit from the upper left; his stone's own relief kept on the face
 dist = cv2.distanceTransform(inside.astype(np.uint8), cv2.DIST_L2, 5)
-def walk(x, y, ang, n, w):
-    pts = [(x, y)]
-    for i in range(n):
-        ang += rng.normal(0, 0.45); x += math.cos(ang) * 3; y += math.sin(ang) * 3
-        xi, yi = int(x), int(y)
-        if not (0 <= xi < W and 0 <= yi < H) or dist[yi, xi] < 1.0: break
-        pts.append((x, y))
-        if rng.random() < 0.07 and w > 0.7: walk(x, y, ang + rng.choice([-1, 1]) * rng.uniform(0.6, 1.1), int(n * 0.4), w * 0.6)
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        cv2.line(crack, (int(x0 * 4), int(y0 * 4)), (int(x1 * 4), int(y1 * 4)), 1.0, max(1, int(w * 4)), cv2.LINE_AA, shift=2)
-for c, x0, x1 in spans:
-    if c == ' ': continue
-    ys, xs = np.nonzero(inside[:, int(x0):int(x1) + 1] & (dist[:, int(x0):int(x1) + 1] > 6))
-    for k in range(4 if c not in 'I' else 2):
-        j = rng.integers(len(ys)); walk(xs[j] + int(x0), ys[j], rng.uniform(0, 6.28), rng.integers(30, 70), rng.uniform(0.9, 1.4))
-crack = np.clip(crack, 0, 1) * inside
-# --- the stone's height: a rounded bevel off the outline, rough rock on its face, the cracks cut down into it
-bevel = np.clip(dist / 11.0, 0, 1); bevel = np.sin(bevel * math.pi / 2)
-rock = fbm(H, W, 6, 2.0, 3); pits = fbm(H, W, 3, 1.0, 9)
-hgt = bevel * 1.0 + (rock - 0.5) * 0.35 * bevel + (pits > 0.82) * -0.15 - crack * 0.9
-hgt = cv2.GaussianBlur(hgt, (0, 0), 0.7)
-gy, gx = np.gradient(hgt * 9.0)
+bev = np.sin(np.clip(dist / 14.0, 0, 1) * math.pi / 2)
+rel = cv2.GaussianBlur(lum[..., 0], (0, 0), 1.0)
+hgt = bev * 1.0 + (rel - rel.mean()) * 0.3 * bev - crack_dark * 0.35
+gy, gx = np.gradient(cv2.GaussianBlur(hgt, (0, 0), 0.8) * 10)
 n = np.dstack([-gx, -gy, np.ones_like(gx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
-L = np.array([-0.5, -0.65, 0.58]); L /= np.linalg.norm(L)
-diff = np.clip((n * L).sum(2), 0, 1)
-ao = np.clip(1 - (cv2.GaussianBlur(hgt, (0, 0), 6) - hgt) * 1.5, 0.45, 1)
-alb = 0.44 + 0.22 * (rock - 0.5) + 0.10 * (fbm(H, W, 4, 6.0, 5) - 0.5)
-base_col = np.array([0.80, 0.78, 0.74], np.float32)   # (BGR: a cool grey stone)
-shade = (0.22 + 0.95 * diff) * ao * alb
-face = np.clip(shade[..., None] * base_col * 1.25, 0, 1)
-face = face * (1 - crack[..., None] * 0.85)            # (the cracks dark where the light doesn't reach)
-# --- the cut depth: the letter pushed back down-right, its sides darker rock
-DEP = 14
+Lv = np.array([-0.5, -0.65, 0.58]); Lv /= np.linalg.norm(Lv)
+diff = np.clip((n * Lv).sum(2), 0, 1)
+rim = np.clip(1 - np.abs(dist - 2.5) / 2.5, 0, 1) * np.clip(-gy * 0.3 - gx * 0.2, 0, 1)   # (a catch of light on the upper-left edges)
+face = np.clip(stone * (0.75 + 0.9 * diff[..., None]) + rim[..., None] * 0.14, 0, 1)
+# --- the cut depth below and right: the same stone, darker, its sides streaked by the drop
+DEP = 20
 side = np.zeros((H, W), np.float32)
 for k in range(DEP, 0, -1):
-    Mk = np.roll(np.roll(inside, k, 0), int(k * 0.35), 1)
-    side = np.maximum(side, Mk * (1 - k / DEP * 0.4))
-side = side * (~inside)
-side_col = (0.13 + 0.10 * side[..., None]) * base_col * (0.85 + 0.3 * rock[..., None])
-shadow = cv2.GaussianBlur(np.roll(np.roll(inside | (side > 0), 10, 0), 6, 1).astype(np.float32), (0, 0), 9) * 0.75
-rgb = face * inside[..., None] + side_col * (side > 0)[..., None]
+    side = np.maximum(side, np.roll(np.roll(inside, k, 0), int(k * 0.35), 1) * (1 - k / DEP * 0.55))
+side *= ~inside
+side_col = stone * 0.33 * (0.55 + 0.45 * side[..., None])
+shadow = cv2.GaussianBlur(np.roll(np.roll(inside | (side > 0), 14, 0), 8, 1).astype(np.float32), (0, 0), 12) * 0.8
 a = np.clip(M + (side > 0), 0, 1)
+rgb = face * inside[..., None] + side_col * ((side > 0) & ~inside)[..., None]
 a_all = np.clip(a + shadow * (1 - a), 0, 1)
-rgb = np.where(a[..., None] > 0, rgb / np.maximum(a[..., None], 1e-3) * a[..., None], 0)
-out = np.dstack([rgb / np.maximum(a_all[..., None], 1e-3) * a[..., None], a_all])   # (shadow: black under the letters)
-cv2.imwrite(os.path.join(ROOT, 'assets/ui/menu2_title.png'), (np.clip(out, 0, 1) * 255).astype(np.uint8))
-# --- the glow: hot pale green in the crack's heart, curse green round it, a soft bleed onto the stone beside it
-core = cv2.GaussianBlur(crack, (0, 0), 0.6)
-bleed = cv2.GaussianBlur(crack, (0, 0), 4) * inside * 1.1 + cv2.GaussianBlur(crack, (0, 0), 12) * 0.5
-col = core[..., None] * np.array([0.50, 1.0, 0.55]) + bleed[..., None] * np.array([0.35, 0.95, 0.40])
-ga = np.clip(core + bleed, 0, 1)
+out = np.dstack([np.clip(rgb * a[..., None] / np.maximum(a_all[..., None], 1e-3), 0, 1), a_all])
+cv2.imwrite(os.path.join(ROOT, 'assets/ui/menu2_title.png'), (out * 255).astype(np.uint8))
+# --- the glow: his cracks' own green inside the letters (the hot heart kept), a soft bleed onto the stone and just past the edges
+gin = glow_m * cv2.GaussianBlur(M, (0, 0), 0.8)
+hot = band * gin[..., None]
+bleed = cv2.GaussianBlur(gin, (0, 0), 5) * 0.35 + cv2.GaussianBlur(gin, (0, 0), 16) * 0.22
+col = hot + bleed[..., None] * np.array([0.30, 0.95, 0.38])
+ga = np.clip(col.max(2), 0, 1)
 g = np.dstack([np.clip(col / np.maximum(ga[..., None], 1e-3), 0, 1), ga])
-cv2.imwrite(os.path.join(ROOT, 'assets/ui/menu2_title_glow.png'), (np.clip(g, 0, 1) * 255).astype(np.uint8))
-# the box of the letters in the image (for the game to place it): the ink's own span
+cv2.imwrite(os.path.join(ROOT, 'assets/ui/menu2_title_glow.png'), (g * 255).astype(np.uint8))
 ys, xs = np.nonzero(inside)
 print(f'size {W}x{H}; ink x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()}')

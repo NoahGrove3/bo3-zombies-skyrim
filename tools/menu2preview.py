@@ -118,8 +118,8 @@ for fr in range(FPS * SECS):
     im8 = np.clip(img * 255, 0, 255).astype(np.uint8)
     # title and words
     ty = H * 0.065
-    tw = 0.72 * W; sc = tw / (3497 - 63)
-    ow, oh = int(3563 * sc), int(330 * sc); ox, oy = int(W / 2 - tw / 2 - 63 * sc), int(ty + 6 - 91 * sc)
+    tw = 0.74 * W; sc = tw / (4274 - 94)
+    ow, oh = int(4373 * sc), int(495 * sc); ox, oy = int(W / 2 - tw / 2 - 94 * sc), int(ty + 6 - 137 * sc)
     st_ = cv2.resize(TST, (ow, oh), interpolation=cv2.INTER_AREA); gl_ = cv2.resize(TGL, (ow, oh), interpolation=cv2.INTER_AREA)
     imf = im8.astype(np.float32) / 255
     reg = imf[oy:oy + oh, ox:ox + ow]
