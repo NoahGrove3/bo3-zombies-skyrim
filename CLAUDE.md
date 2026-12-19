@@ -1376,3 +1376,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
 - **Whisper and lore pictures in (Dec 19):** his six whisper pictures (references/cards/whisper_*.png) shown as a banner over each open
   quest in the altar's Whispers tab (the curse's own cards get theirs where they begin) - assets/ui/whisper_*.jpg. His 12 lore shard
   pictures saved as references/cards/lore_01..12.png (in the draft's order), for the shards' book pages when the shards are built.
+- **Lore shards and the Pillar's pictures built (Dec 19, his picks):** the lore texts **Yes, build with the draft** (sheets/lore.json); shard 7's
+  picture **Keep as is** (Skyrim's emblem on its stone). The 12 shards: BOOK lore_01..12 (his painting at the top of the page,
+  Textures\CurseOfAlduin\lore\lore_NN.dds), an Echo Shard hovering and turning near each place, walked into to take (COA_MainLore bits;
+  src/CurseMain.inl TickLore). The Pillar of Time: Alduin's Bane its first row (taken or forged again from the Pillar), and the focused
+  row's picture (references/cards/pillar_*.png -> assets/ui/pillar_*.jpg) under the menu's title.

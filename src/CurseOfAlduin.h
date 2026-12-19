@@ -1517,7 +1517,7 @@ namespace coa
 			bool        ownAim{ false };   // something of ours under the crosshair: Skyrim's own prompt hidden
 			// (Noah: High Hrothgar's hall - the wonders and Alduin's Bane floating to be taken up, the fiery pillar's menu)
 			std::string hallAim;            // the floating thing in your sights: what Activate / left click does ("" none)
-			struct HallRow { std::string title, desc, state; bool live; };
+			struct HallRow { std::string title, desc, state; bool live; int pic = -1; };   // (pic: Dec 19, his Pillar pictures - 0 Bane, 1 Regalia, 2 Bones, 3 Endless, 4 Again)
 			bool        hallMenu{ false };
 			std::string hallTitle;
 			std::vector<HallRow> hallRows;  // the last is Leave

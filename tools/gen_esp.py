@@ -1895,6 +1895,16 @@ for k, e in (('ritual_souls', 'COA_RitualSouls'), ('ritual_stand', 'COA_RitualSt
     recs['GLOB'].append(record('GLOB', fid('GLOB', k), [sub('EDID', z(e)), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))
 for k, e in (('main_egg', 'COA_MainEgg'), ('main_dials', 'COA_MainDials'), ('main_seed', 'COA_MainSeed')):   # (Dec 19: the main story egg - src/CurseMain.inl)
     recs['GLOB'].append(record('GLOB', fid('GLOB', k), [sub('EDID', z(e)), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))
+recs['GLOB'].append(record('GLOB', fid('GLOB', 'main_lore'), [sub('EDID', z('COA_MainLore')), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))   # (Dec 19) the lore shards found, a bit each
+for _n, r in enumerate(S['lore']['rows'], 1):   # (Dec 19, his pictures) the 12 lore shards: his painting at the top, the shard's words under it
+    _txt = '\n'.join(["<font face='$HandwrittenFont'>", f"<p align='center'><img src='img://Textures/CurseOfAlduin/lore/{r['id']}.dds' width='290' height='163'></p>",
+                      f"<p align='center'><font size='24'>{r['title'].upper()}</font></p>", f"<p align='center'><font size='16'><i>Echo Shard {_n} of 12</i></font></p>",
+                      f"<p>{r['text']}</p>", "</font>"])
+    recs.setdefault('BOOK', []).append(record('BOOK', fid('BOOK', r['id']), [
+        sub('EDID', z('COA_Lore_' + r['id'])), sub('OBND', bytes.fromhex('f5fff1fffdff0b000f000300')), sub('FULL', z('Echo Shard: ' + r['title'])),
+        sub('MODL', z('Clutter\\Books\\Book02LowPoly02.nif')), sub('DESC', z(_txt)),
+        sub('KSIZ', struct.pack('<I', 1)), sub('KWDA', struct.pack('<I', 0x000937A2)),
+        sub('DATA', struct.pack('<BBHIIf', 0, 0, 0, 0, 0, 0.1)), sub('INAM', struct.pack('<I', 0x0008ADAE)), sub('CNAM', struct.pack('<I', 0))]))
 recs['GLOB'].append(record('GLOB', fid('GLOB', 'test_kit'), [sub('EDID', z('COA_TestKit')), sub('FNAM', b'f'), sub('FLTV', struct.pack('<f', 0.0))]))  # (Noah's test characters)
 
 def how_text(q):

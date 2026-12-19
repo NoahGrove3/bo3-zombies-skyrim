@@ -53,6 +53,7 @@ namespace coa
 		ID3D11ShaderResourceView* g_mapIcons = nullptr;  // the world map's marker icons, an 8x8 atlas (tools/mapicons.py)
 		ID3D11ShaderResourceView* g_itemEmblems = nullptr;    // (Noah, Dec 14: each altar row its own emblem - tools/altaremblems.py, 8 x 4, in colour, with the tabs)
 		ID3D11ShaderResourceView* g_paintedIcons = nullptr;   // (Noah, Dec 6 pick: painted kit, Armory and Dragon Glider icons - tools/paintedicons.py, 8 x 1)
+		ID3D11ShaderResourceView* g_pillarCards[5]{};       // (Dec 19, his pictures) the Pillar of Time's rows: 0 Bane, 1 Regalia, 2 Bones, 3 Endless Night, 4 Begin Again
 		ID3D11ShaderResourceView* g_whisperCards[6]{};      // (Dec 19, his pictures) the Whispers' quests: 0 the altar's own, 1-4 the wonders' (Eggs order), 5 the curse's own
 		ID3D11ShaderResourceView* g_trialCards[12]{};       // (Dec 19, his pictures) each trial's card painting, faded behind its column (trial_<id>.jpg)
 		ID3D11ShaderResourceView* g_altarIcons = nullptr;   // (Noah, Nov 28: the altar's icons polished) 16 carved glyphs (tools/altaricons.py)
@@ -1520,7 +1521,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// the fiery pillar's menu: the Hall of the Awakened's rewards, each row its state; the Echo Altar's look
 			if (s.hallMenu && !s.hallRows.empty()) {
 				const float w = 470 * k, rowH = 70 * k;
-				const float h = 96 * k + rowH * s.hallRows.size() + 20 * k;
+				const float picH = (w - 40 * k) * 0.42f;   // (Dec 19, his pictures) the focused row's painting under the title
+				const float h = 96 * k + picH + 14 * k + rowH * s.hallRows.size() + 20 * k;
 				const ImVec2 a{ size.x * 0.5f - w * 0.5f, std::max(24 * k, size.y * 0.5f - h * 0.5f - 10 * k) }, b{ a.x + w, a.y + h };
 				{
 					const float  pad = 150 * k;
@@ -1540,6 +1542,18 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				TxtC(dl, g_title, 27 * k, cx, a.y + 16 * k, IM_COL32(232, 214, 176, 255), s.hallTitle, 0.0f, 0);
 				Divider(dl, cx, a.y + 54 * k, w * 0.38f, k);
 				float y = a.y + 72 * k;
+				{   // the focused reward's picture (the last one kept while LEAVE is focused), a band across its middle, faded at the foot
+					static int shown = 0;
+					if (s.hallFocus >= 0 && s.hallFocus < static_cast<int>(s.hallRows.size()) && s.hallRows[s.hallFocus].pic >= 0) shown = s.hallRows[s.hallFocus].pic;
+					if (shown >= 0 && shown < 5 && g_pillarCards[shown]) {
+						const ImVec2 p0{ L, y }, p1{ Rr, y + picH };
+						const float vis = (picH / (Rr - L)) * (16.0f / 9.0f), v0 = 0.5f - vis * 0.5f;
+						dl->AddImageRounded(ImTextureID(reinterpret_cast<std::uintptr_t>(g_pillarCards[shown])), p0, p1, { 0.0f, v0 }, { 1.0f, v0 + vis }, IM_COL32(255, 255, 255, 240), 4 * k);
+						dl->AddRectFilledMultiColor({ L, p1.y - picH * 0.3f }, p1, IM_COL32(6, 6, 7, 0), IM_COL32(6, 6, 7, 0), IM_COL32(6, 6, 7, 150), IM_COL32(6, 6, 7, 150));
+						dl->AddRect(p0, p1, IM_COL32(196, 170, 112, 90), 4 * k, 0, 1.0f * k);
+					}
+					y += picH + 14 * k;
+				}
 				for (int i = 0; i < static_cast<int>(s.hallRows.size()); ++i) {
 					const auto& r = s.hallRows[i];
 					const bool  on = s.hallFocus == i;
@@ -6345,6 +6359,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const std::wstring tp = L"Data\\Interface\\CurseOfAlduin\\trial_" + std::wstring(gen::kTrials[i].id.begin(), gen::kTrials[i].id.end()) + L".jpg";
 				DirectX::CreateWICTextureFromFile(g_device, g_context, tp.c_str(), nullptr, &g_trialCards[i]);
 			}
+			static constexpr const wchar_t* kPillarPic[5] = { L"bane", L"regalia", L"bones", L"endless", L"again" };
+			for (int i = 0; i < 5; ++i)
+				DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\pillar_") + kPillarPic[i] + L".jpg").c_str(), nullptr, &g_pillarCards[i]);
 			static constexpr const wchar_t* kWhisperPic[6] = { L"altar", L"ossuary", L"spear", L"wand", L"forging", L"main" };
 			for (int i = 0; i < 6; ++i)
 				DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\whisper_") + kWhisperPic[i] + L".jpg").c_str(), nullptr, &g_whisperCards[i]);

@@ -503,6 +503,42 @@ void TickSkulls(RE::PlayerCharacter* a_p)
 	}
 }
 
+// ================================================================== the 12 lore shards (Dec 19, his pictures)
+// An Echo Shard hovers and turns at each of the twelve places (sheet: lore); walk into it and its book is yours - his painting at the top
+// of the page, the shard's words under it. Found shards are bits in COA_MainLore. Each sits a little way off its seed, on a clear spot.
+std::array<MPiece, gen::kLoreShards.size()> g_lore;
+void TickLore(RE::PlayerCharacter* a_p, float a_dt)
+{
+	static float spin = 0;
+	spin += a_dt * 0.9f;
+	const int found = MRead(gen::kMainLore);
+	for (std::size_t i = 0; i < g_lore.size(); ++i) {
+		auto& P = g_lore[i];
+		const auto& L = gen::kLoreShards[i];
+		const RE::NiPoint3 seed{ L.x + 450.0f, L.y + 350.0f, L.z };   // (off the seed: never on another piece's spot)
+		const bool here = !((found >> i) & 1) && InWorld(a_p, L.whiterun ? kWWhiterun : kWTamriel) && Flat(a_p->GetPosition(), seed) < 5000.0f;
+		if (!here) { Unplace(P); continue; }
+		if (!P.placed) {
+			if (const auto at = ClearNear(seed, 250.0f, 1400.0f)) P.at = *at, P.placed = true;
+			else continue;
+		}
+		const RE::NiPoint3 hover = P.at + RE::NiPoint3{ 0, 0, 70.0f + 8.0f * std::sin(spin * 1.3f + i) };
+		if (!P.h.get()) P.h = Gun::PlaceModel("CurseOfAlduin\\trial\\echoshard.nif", hover);
+		Gun::PoseModel(P.h, hover, RE::NiPoint3{ std::cos(spin + i), std::sin(spin + i), 0.0f }, 0.6f);
+		const auto me = a_p->GetPosition();
+		if (Flat(me, P.at) < 130.0f && std::abs(me.z - P.at.z) < 220.0f) {
+			MWrite(gen::kMainLore, MRead(gen::kMainLore) | (1 << i));
+			if (auto* book = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESObjectBOOK>(L.book, gen::kPlugin)) a_p->AddObjectToContainer(book, nullptr, 1, nullptr);
+			Audio::Mine(gen::Sound::echoshard_drop, P.at, 1.0f);
+			Unplace(P);
+			int n = 0;
+			for (std::size_t k = 0; k < g_lore.size(); ++k) n += (MRead(gen::kMainLore) >> k) & 1;
+			Hud::Banner(fmt::format("ECHO SHARD: {}  -  {} of 12  (read it in your books)", Upper(std::string(L.title)), n), 5.0f);
+			logger::info("main: lore shard {} found ({} of 12)", L.title, n);
+		}
+	}
+}
+
 // ================================================================== the whispers (the altar's Whispers, its first group)
 std::vector<std::pair<std::string, std::string>> MainWhisperCards()
 {
@@ -551,4 +587,5 @@ void TickMain(RE::PlayerCharacter* a_p, int a_z, float a_dt)
 	TickDials(a_p, a_dt);
 	TickFill(a_p, a_dt);
 	TickSkulls(a_p);
+	TickLore(a_p, a_dt);
 }

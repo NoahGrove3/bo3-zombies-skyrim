@@ -535,17 +535,25 @@ namespace coa
 			const bool open = Flag(kFlagHallOpen);
 			const std::string locked = "Wakes when the Echo of Alduin falls";
 			std::vector<Hud::State::HallRow> r;
+			// (Noah, Dec 19: "The pillar of time in there should be where you ... get Alduin's bane") the Bane first, then the rest
+			{
+				auto* pl = RE::PlayerCharacter::GetSingleton();
+				const bool held = pl && Bane() && pl->GetItemCount(Bane()) > 0;
+				r.push_back({ "ALDUIN'S BANE", !open ? locked : held ? "The World-Eater's blade is in your hands" :
+				              Flag(kFlagBaneOut) ? "Forge it again from the Pillar's fire (10,000 Cursed Essence)" : "The strongest blade of all: take it from the Pillar",
+					!open ? "LOCKED" : held ? "IN HAND" : Flag(kFlagBaneOut) ? "10,000" : "", open && !held, 0 });
+			}
 			r.push_back({ "THE FIRST DRAGONBORN'S REGALIA", open ? "Robes, gloves, boots and mask: everything you wield hits 25% harder, every blow on you is 25% softer, magic costs a quarter less" : locked,
-				!open ? "LOCKED" : Flag(kFlagRobes) ? "TAKEN" : "", open });
+				!open ? "LOCKED" : Flag(kFlagRobes) ? "TAKEN" : "", open, 1 });
 			r.push_back({ "ALDUIN'S BONES", open ? "Your glider's dragon wears Alduin's own bones, or its own scales again" : locked,
-				!open ? "LOCKED" : Flag(kFlagBone) ? "WORN" : "", open });
+				!open ? "LOCKED" : Flag(kFlagBone) ? "WORN" : "", open, 2 });
 			r.push_back({ "THE ENDLESS NIGHT", open ? "Light it and the curse returns: each night's last wave brings the next. A freed city stays safe" : locked,
-				!open ? "LOCKED" : Flag(kFlagEndless) ? "BURNING" : "COLD", open });
+				!open ? "LOCKED" : Flag(kFlagEndless) ? "BURNING" : "COLD", open, 3 });
 			const bool again = open && Broken();
 			r.push_back({ "BEGIN AGAIN", again ? (g_throneAsk > 0 ? "Press again to begin: every city falls back under the curse, the dead stronger. Your wonders, powers and gear stay yours"
 			                                                      : "New Game+: the nights start over with the dead stronger - you keep your wonders, powers and gear")
 			                               : "Wakes when the Echo of Alduin falls",
-				!again ? std::string("LOCKED") : "CYCLE " + std::to_string(Cycle() + 1), again });
+				!again ? std::string("LOCKED") : "CYCLE " + std::to_string(Cycle() + 1), again, 4 });
 			r.push_back({ "LEAVE THE PILLAR", "", "", true });
 			return r;
 		}
@@ -837,10 +845,11 @@ namespace coa
 				g_hallMenu = false;
 			} else if (Flag(kFlagHallOpen)) {
 				switch (g_hallFocus) {
-				case 0: (void)HallRegalia(a_p); break;
-				case 1: HallBones(); break;
-				case 2: HallEndless(); break;
-				case 3: if (HallBeginAgain()) g_hallMenu = false; break;
+				case 0: if (TakeBane(a_p)) g_hallMenu = false; break;
+				case 1: (void)HallRegalia(a_p); break;
+				case 2: HallBones(); break;
+				case 3: HallEndless(); break;
+				case 4: if (HallBeginAgain()) g_hallMenu = false; break;
 				}
 			}
 			PushHallHud(a_p);

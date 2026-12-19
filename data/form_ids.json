@@ -3047,6 +3047,19 @@
   "STAT:main_dial": "0x75a",
   "GLOB:main_egg": "0x75b",
   "GLOB:main_dials": "0x75c",
-  "GLOB:main_seed": "0x75d"
+  "GLOB:main_seed": "0x75d",
+  "GLOB:main_lore": "0x75e",
+  "BOOK:lore_01": "0x75f",
+  "BOOK:lore_02": "0x760",
+  "BOOK:lore_03": "0x761",
+  "BOOK:lore_04": "0x762",
+  "BOOK:lore_05": "0x763",
+  "BOOK:lore_06": "0x764",
+  "BOOK:lore_07": "0x765",
+  "BOOK:lore_08": "0x766",
+  "BOOK:lore_09": "0x767",
+  "BOOK:lore_10": "0x768",
+  "BOOK:lore_11": "0x769",
+  "BOOK:lore_12": "0x76a"
  }
 }

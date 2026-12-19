@@ -172,7 +172,8 @@ def assign(S=None, write=False):
     wanted += [('EFSH', 'deathmark')]   # (Dec 13: the Necromancer's Death Mark, a thin dark-violet film)   # (Dec 12, his pick: the Sunbeam pours Auriel's sun beam)
     wanted += [('KYWD', f'tier{t}') for t in range(4)]   # (Dec 14, B9: a weapon's tier, for its inventory icon - src/Kit.cpp Look)
     wanted += [('WEAP', 'javelin')]   # (Noah, 2026-11-21: Destruction's wonder, the Spectral Javelin - tools/wyrmspine.py)
-    wanted += [('GLOB', 'main_egg'), ('GLOB', 'main_dials'), ('GLOB', 'main_seed')]   # (Dec 19: the main story egg, src/CurseMain.inl)
+    wanted += [('GLOB', 'main_egg'), ('GLOB', 'main_dials'), ('GLOB', 'main_seed')]
+    wanted += [('GLOB', 'main_lore')] + [('BOOK', r['id']) for r in S['lore']['rows']]   # (Dec 19: the 12 lore shards)   # (Dec 19: the main story egg, src/CurseMain.inl)
     wanted += [('MGEF', 'testerkit'), ('SPEL', 'testerkit')]   # (Noah, 2026-11-26: the Tester's Kit - a power, only with CurseOfAlduin_Test.ini)
     # (Noah, Nov 29: every spell its own animated model in the Magic menu, tools/spellmenu.py - one per ladder and rung; the Grasp of
     # Apocrypha's book in Green Mist, and that mist on the casting hand)
