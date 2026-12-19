@@ -7,6 +7,7 @@
 
 ImFont* g_hf = nullptr;    // Barlow Condensed SemiBold: the words
 ImFont* g_hfb = nullptr;   // Barlow Condensed Bold: the numbers and the titles
+ImFont* g_cinzel = nullptr, *g_cinzelB = nullptr;   // (Dec 19, his pick "Cinzel") the new main menu's title and words
 ImFont* g_inter = nullptr; // Inter: the running text
 ImFont* HF() { return g_hf ? g_hf : g_title; }
 ImFont* HFB() { return g_hfb ? g_hfb : g_num; }

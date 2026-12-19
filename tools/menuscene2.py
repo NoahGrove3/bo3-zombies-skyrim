@@ -50,6 +50,11 @@ smask = np.zeros((1440, 2560), np.uint8)
 lum = cv2.cvtColor(img8, cv2.COLOR_BGR2GRAY).astype(np.float32)
 grn = (Gc - np.maximum(Rc, Bc)) > 25
 CUT = {1: 741, 3: 760}   # (a stone sitting on a pillar's capital: nothing of the capital taken with it)
+# (Noah, Dec 19: "clean up the smearing around the Echo Altar's rune stones above the pillars") the two stones over the pillars stay
+# where they are, in the picture itself (nothing cut, nothing filled); the four in the open sky move, each carrying a feathered ring of the
+# sky round it so the filled hole under it never shows
+MOVES = [True, False, True, False, True, True]
+masks = []
 for i, (cx, cy, hw, hh) in enumerate(STONES):
     ell = (((xx - cx) / (hw + 9)) ** 2 + ((yy - cy) / (hh + 9)) ** 2) <= 1.0
     ring = ((((xx - cx) / (hw + 18)) ** 2 + ((yy - cy) / (hh + 18)) ** 2) <= 1.0) & ~ell
@@ -63,10 +68,19 @@ for i, (cx, cy, hw, hh) in enumerate(STONES):
         part = np.isin(lab, keep).astype(np.uint8) * 255
     cnts, _ = cv2.findContours(part, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     fill = np.zeros_like(part); cv2.drawContours(fill, cnts, -1, 255, -1)
-    smask = np.maximum(smask, fill)
+    masks.append(fill)
+    if MOVES[i]: smask = np.maximum(smask, fill)
 smask = cv2.morphologyEx(smask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
 soft = cv2.GaussianBlur(smask.astype(np.float32), (0, 0), 1.2)
-stones = np.dstack([img8, np.clip(soft, 0, 255).astype(np.uint8)])
+# each moving stone's sprite: the stone, and round it a ring of its own sky fading out over 16 px (the hole under it is 8 px)
+dist = cv2.distanceTransform(255 - smask, cv2.DIST_L2, 5)
+ring = np.clip(1.0 - (dist - 9.0) / 8.0, 0, 1) * 255
+others = np.zeros_like(smask)
+for i, m in enumerate(masks):
+    if not MOVES[i]: others = np.maximum(others, cv2.dilate(m, np.ones((5, 5), np.uint8)))
+ring[others > 0] = 0
+alpha = np.maximum(soft, ring)
+stones = np.dstack([img8, np.clip(alpha, 0, 255).astype(np.uint8)])
 cv2.imwrite(os.path.join(UI, 'menu2_stones.png'), stones)
 hole = cv2.dilate(smask, np.ones((17, 17), np.uint8))
 base = cv2.inpaint(img8, hole, 9, cv2.INPAINT_TELEA).astype(np.float32)
@@ -108,8 +122,8 @@ lines.append('\tinline constexpr std::uint8_t kAurora[(kGH + 1) * (kGW + 1)] = {
 for i in range(0, len(ag), 40):
     lines.append('\t\t' + ', '.join(str(int(v)) for v in ag[i:i + 40]) + ',')
 lines.append('\t};')
-lines.append('\tstruct Stone { float cx, cy, hw, hh; };')
-lines.append('\tinline constexpr Stone kStones[] = { ' + ', '.join(f'{{ {a}.0f, {b}.0f, {c}.0f, {e}.0f }}' for a, b, c, e in STONES) + ' };')
+lines.append('\tstruct Stone { float cx, cy, hw, hh; bool moves; };')
+lines.append('\tinline constexpr Stone kStones[] = { ' + ', '.join(f'{{ {a}.0f, {b}.0f, {c}.0f, {e}.0f, {str(m).lower()} }}' for (a, b, c, e), m in zip(STONES, MOVES)) + ' };')
 lines.append(f'\tconstexpr float kDragon[4] = {{ {DRAGON[0]}.0f, {DRAGON[1]}.0f, {DRAGON[2]}.0f, {DRAGON[3]}.0f }};   // centre x y, radii x y')
 lines.append(f'\tconstexpr float kAltar[4] = {{ {ALT[0]}.0f, {ALT[1]}.0f, {ALT[2]}.0f, {ALT[3]}.0f }};')
 lines.append('}')

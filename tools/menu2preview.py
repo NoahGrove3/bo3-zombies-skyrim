@@ -13,7 +13,7 @@ def arr(name):
     m = re.search(name + r'\[[^\]]*\] = \{(.*?)\};', hdr, re.S)
     return np.array([int(v) for v in re.findall(r'\d+', m.group(1))], np.float32).reshape(GH + 1, GW + 1) / 255.0
 DEP, AUR = arr('kDepth'), arr('kAurora')
-STONES = [tuple(float(v) for v in t) for t in re.findall(r'\{ ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f \}', hdr.split('kStones')[1].split(';')[0])]
+STONES = [(float(a), float(b), float(c), float(d), m == 'true') for a, b, c, d, m in re.findall(r'\{ ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, ([\d.]+)f, (\w+) \}', hdr.split('kStones')[1].split(';')[0])]
 DRAG = [float(v) for v in re.findall(r'([\d.]+)f', hdr.split('kDragon[4] = ')[1].split(';')[0])]
 ALT = [float(v) for v in re.findall(r'([\d.]+)f', hdr.split('kAltar[4] = ')[1].split(';')[0])]
 PW, PH = 2560.0, 1440.0
@@ -27,8 +27,8 @@ fog = cv2.imread(os.path.join(UI, 'menu_groundfog.png'), -1).astype(np.float32) 
 dep_full = cv2.resize(DEP, (W, H), interpolation=cv2.INTER_LINEAR)
 aur_full = cv2.resize(AUR, (W, H), interpolation=cv2.INTER_LINEAR)
 ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
-fT = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Philosopher-Bold.ttf'), 52)
-fW = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Philosopher-Regular.ttf'), 25)
+fT = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Cinzel-Bold.ttf'), 50)
+fW = ImageFont.truetype(os.path.join(ROOT, 'assets/fonts/Cinzel-Regular.ttf'), 25)
 WORDS = ['CONTINUE', 'NEW', 'LOAD', 'CO-OP PARTY', 'SETTINGS', 'CREDITS', 'QUIT']
 rng = np.random.default_rng(1219)
 N = 700
@@ -63,8 +63,9 @@ for fr in range(FPS * SECS):
     rg = 0.15 + 0.45 * pul + 0.25 * np.maximum(0, np.sin(t * 0.8 - px * 0.012))
     al = (r[..., 3] * rg)[..., None]; img = img * (1 - al) + r[..., :3] * al
     # the stones
-    for i, (cx, cy, hw0, hh0) in enumerate(STONES):
-        ph = i * 1.7; hw, hh = hw0 + 12, hh0 + 12
+    for i, (cx, cy, hw0, hh0, mv) in enumerate(STONES):
+        if not mv: continue
+        ph = i * 1.7; hw, hh = hw0 + 24, hh0 + 24
         bob = math.sin(t * 0.9 + ph) * 6; rot = 0.06 * math.sin(t * 0.55 + ph); turn = 0.86 + 0.14 * math.cos(t * 0.6 + ph)
         d = DEP[min(GH, int((cy + hh0) / PH * GH + .5)), min(GW, int(cx / PW * GW + .5))]
         kk = 0.12 + 0.88 * d
@@ -89,7 +90,7 @@ for fr in range(FPS * SECS):
             a0, a1 = int(y0 + bob * (-0.6 if k2 else 1)), int(y1 + bob * (-0.6 if k2 else 1))
             hgt = max(2, a1 - a0); h2 = hgt // 2
             xsrc = ((np.arange(W) / W * rr + u) % 1.0) * fog.shape[1]
-            top = cv2.resize(fog, (fog.shape[1], h2)); strip = np.concatenate([top, top[::-1], top[-1:]], 0)[:hgt][:, xsrc.astype(int) % fog.shape[1]]
+            top = cv2.resize(fog, (fog.shape[1], h2)); strip = np.concatenate([top, top[::-1], top[:1]], 0)[:hgt][:, xsrc.astype(int) % fog.shape[1]]
             ya, yb = max(0, a0), min(H, a1)
             if yb <= ya: continue
             s2 = strip[ya - a0:yb - a0]
@@ -119,15 +120,15 @@ for fr in range(FPS * SECS):
     pim = Image.fromarray(im8[..., ::-1])
     glow = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
     ty = H * 0.065
-    gd.text((W / 2, ty), 'THE CURSE OF ALDUIN', font=fT, fill=(232, 90, 40, 160), anchor='mt')
+    gd.text((W / 2, ty), 'THE CURSE OF ALDUIN', font=fT, fill=(60, 210, 120, 150), anchor='mt')
     glow = glow.filter(ImageFilter.GaussianBlur(10))
     pim = Image.alpha_composite(pim.convert('RGBA'), glow)
     dr = ImageDraw.Draw(pim)
-    dr.text((W / 2, ty), 'THE CURSE OF ALDUIN', font=fT, fill=(240, 228, 205), anchor='mt')
-    ly = ty + 66; dr.line([(W / 2 - 200, ly), (W / 2 + 200, ly)], fill=(255, 122, 60), width=2)
+    dr.text((W / 2, ty), 'THE CURSE OF ALDUIN', font=fT, fill=(226, 232, 236), anchor='mt')
+    ly = ty + 66; dr.line([(W / 2 - 200, ly), (W / 2 + 200, ly)], fill=(110, 240, 150), width=2)
     sel = int(t / 2) % len(WORDS)
     for i, wd in enumerate(WORDS):
-        dr.text((W * 0.075 + (8 if i == sel else 0), H * 0.36 + i * 46), wd, font=fW, fill=(255, 140, 70) if i == sel else (226, 214, 190))
+        dr.text((W * 0.075 + (8 if i == sel else 0), H * 0.36 + i * 46), wd, font=fW, fill=(120, 245, 160) if i == sel else (205, 214, 220))
     ff.stdin.write(np.asarray(pim.convert('RGB'))[..., ::-1].tobytes())
 ff.stdin.close(); ff.wait()
 print(out)

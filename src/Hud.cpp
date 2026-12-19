@@ -5216,8 +5216,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(stone));
 				int idx = 0;
 				for (const auto& st : menu2::kStones) {
+					if (!st.moves) { ++idx; continue; }   // (the two over the pillars stay in the picture)
 					const float ph = idx * 1.7f;
-					const float hw = st.hw + 12.0f, hh = st.hh + 12.0f;
+					const float hw = st.hw + 24.0f, hh = st.hh + 24.0f;   // (the stone and its feathered ring of sky)
 					const float bob = std::sin(now * 0.9f + ph) * 6.0f, rot = 0.06f * std::sin(now * 0.55f + ph), turn = 0.86f + 0.14f * std::cos(now * 0.6f + ph);
 					const float d = depthAt(st.cx, st.cy + st.hh);
 					const ImVec2 c = map(st.cx, st.cy + bob, d);
@@ -5238,8 +5239,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 						const float u = std::fmod(k == 0 ? now * speed : -now * speed * 0.63f + 0.37f, 1.0f), r = k == 0 ? rep : rep * 0.7f;
 						const float y0 = a.y + bob * (k ? -0.6f : 1.0f), y1 = b.y + bob * (k ? -0.6f : 1.0f), ym = (y0 + y1) * 0.5f;
 						const ImU32 c = (rgb & 0x00FFFFFF) | (static_cast<ImU32>(al * (k ? 0.7f : 0.85f) * fade) << 24);
-						fg->AddImage(tex, { a.x - W * 0.05f, y0 }, { b.x + W * 0.05f, ym }, { u, 0 }, { u + r, 1 }, c);
-						fg->AddImage(tex, { a.x - W * 0.05f, ym }, { b.x + W * 0.05f, y1 }, { u, 1 }, { u + r, 0 }, c);
+						// (Noah, Dec 19: "white flickering lines on the bottom of the screen" - the texture's edge rows bled through at v 0 and 1: kept inside)
+						fg->AddImage(tex, { a.x - W * 0.05f, y0 }, { b.x + W * 0.05f, ym }, { u, 0.02f }, { u + r, 0.985f }, c);
+						fg->AddImage(tex, { a.x - W * 0.05f, ym }, { b.x + W * 0.05f, y1 }, { u, 0.985f }, { u + r, 0.02f }, c);
 					}
 				};
 				band(880.0f, 1080.0f, 0.45f, 0.007f, 1.3f, 120, IM_COL32(150, 165, 180, 0));
@@ -5378,23 +5380,27 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			{
 				const float in = std::clamp(openT / 1.6f, 0.0f, 1.0f) * (1.0f - g_tmPageA), ease = 1.0f - (1.0f - std::clamp(openT / 1.6f, 0.0f, 1.0f)) * (1.0f - std::clamp(openT / 1.6f, 0.0f, 1.0f));
 				const float y = (g_menu2 ? H * 0.065f : H * 0.30f) + (1.0f - ease) * 1.2f * u;   // (Dec 19, "Title top, words left": the title in the sky)
+				// (Dec 19, his picks "Cinzel", "Pale silver + curse green") the new scene's title: carved capitals in pale silver, a green glow
+				ImFont* const tf = g_menu2 && g_cinzelB ? g_cinzelB : HFB();
+				const ImU32 tInk = g_menu2 ? IM_COL32(226, 232, 236, 255) : kTInk, tAcc = g_menu2 ? IM_COL32(110, 240, 150, 255) : kTAcc;
+				const int gr = g_menu2 ? 60 : 232, gg = g_menu2 ? 210 : 90, gb = g_menu2 ? 120 : 40;
 				const float br = 0.85f + 0.15f * std::sin(now * 1.2f);
 				// (Noah, Nov 27: "behind the curse of alduin text it looks blocky") its glow is a soft warm haze behind the words and a
 				// thin halo close round them - no longer eight wide copies of the title
 				{
-					const float tw = TMeasure(HFB(), 3.4f * u, "THE CURSE OF ALDUIN", 0.28f).x;
+					const float tw = TMeasure(tf, 3.4f * u, "THE CURSE OF ALDUIN", 0.28f).x;
 					const float cy = y + 1.7f * u, hx = tw * 0.62f, hy = 3.2f * u;
-					const ImU32 hz = IM_COL32(232, 90, 40, static_cast<int>(52 * br * in)), clr = IM_COL32(232, 90, 40, 0);
+					const ImU32 hz = IM_COL32(gr, gg, gb, static_cast<int>(52 * br * in)), clr = IM_COL32(gr, gg, gb, 0);
 					fg->AddRectFilledMultiColor({ W * 0.5f - hx, cy - hy }, { W * 0.5f, cy }, clr, clr, hz, clr);
 					fg->AddRectFilledMultiColor({ W * 0.5f, cy - hy }, { W * 0.5f + hx, cy }, clr, clr, clr, hz);
 					fg->AddRectFilledMultiColor({ W * 0.5f - hx, cy }, { W * 0.5f, cy + hy }, clr, hz, clr, clr);
 					fg->AddRectFilledMultiColor({ W * 0.5f, cy }, { W * 0.5f + hx, cy + hy }, hz, clr, clr, clr);
 				}
-				TTextC(fg, HFB(), 3.4f * u, W * 0.5f, y, Fade(kTInk, in), "THE CURSE OF ALDUIN", 0.28f, IM_COL32(232, 90, 40, static_cast<int>(110 * br * in)), 0.09f * u);
+				TTextC(fg, tf, 3.4f * u, W * 0.5f, y, Fade(tInk, in), "THE CURSE OF ALDUIN", 0.28f, IM_COL32(gr, gg, gb, static_cast<int>(110 * br * in)), 0.09f * u);
 				// (Noah: "the bar under 'The Curse Of Alduin' should be gapped a little bit so the orange bar isnt touching the letters")
 				const float ly = y + kTallyTitleGap * u, hw = 11.0f * u * ease;
-				fg->AddRectFilledMultiColor({ W * 0.5f - hw, ly }, { W * 0.5f, ly + 0.1f * u + 1.0f }, IM_COL32(255, 122, 60, 0), Fade(kTAcc, in), Fade(kTAcc, in), IM_COL32(255, 122, 60, 0));
-				fg->AddRectFilledMultiColor({ W * 0.5f, ly }, { W * 0.5f + hw, ly + 0.1f * u + 1.0f }, Fade(kTAcc, in), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, 0), Fade(kTAcc, in));
+				fg->AddRectFilledMultiColor({ W * 0.5f - hw, ly }, { W * 0.5f, ly + 0.1f * u + 1.0f }, tAcc & 0x00FFFFFF, Fade(tAcc, in), Fade(tAcc, in), tAcc & 0x00FFFFFF);
+				fg->AddRectFilledMultiColor({ W * 0.5f, ly }, { W * 0.5f + hw, ly + 0.1f * u + 1.0f }, Fade(tAcc, in), tAcc & 0x00FFFFFF, tAcc & 0x00FFFFFF, Fade(tAcc, in));
 			}
 		}
 		// (Noah, Nov 27 decision on the main menu's words: "Our centred words") Skyrim's own entries (Edge UI's list, CO-OP PARTY in it)
@@ -5421,6 +5427,9 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			const float W = size.x, H = size.y, u = TU(size);
 			// (Noah, Nov 27: "the selection options in the menu should be larger")
 			const float fs = 1.3f * u, track = 0.42f, rowH = 2.15f * u;
+			ImFont* const wf = g_menu2 && g_cinzel ? g_cinzel : HF();   // (Dec 19: the new scene's words in Cinzel, pale silver, the chosen one curse green)
+			const ImU32 wTxt = g_menu2 ? IM_COL32(205, 214, 220, 235) : kTTxt, wAcc = g_menu2 ? IM_COL32(120, 245, 160, 255) : kTAcc;
+			const int wr = g_menu2 ? 60 : 232, wg = g_menu2 ? 210 : 90, wb = g_menu2 ? 120 : 40;
 			const float top = g_menu2 ? H * 0.36f : H * 0.30f + kTallyTitleGap * u + 1.5f * u;   // (under the title's orange line; Dec 19: the new scene's words down the left)
 			const float lx = W * 0.075f;   // (the new scene: the words' left edge)
 			static std::vector<float> glow;
@@ -5432,19 +5441,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				std::string up = e.text;
 				std::transform(up.begin(), up.end(), up.begin(), [](unsigned char ch) { return static_cast<char>(std::toupper(ch)); });
 				const float y = top + rowH * static_cast<float>(i);
-				const float tw = TMeasure(HF(), fs, up, track).x;
+				const float tw = TMeasure(wf, fs, up, track).x;
 				const float hw = std::max(tw * 0.5f + 1.2f * u, 6.0f * u);
 				const float hx0 = g_menu2 ? lx - 1.2f * u : W * 0.5f - hw, hx1 = g_menu2 ? lx + tw + 1.2f * u : W * 0.5f + hw;
 				if (!e.disabled && cur.x >= hx0 && cur.x <= hx1 && cur.y >= y - 0.25f * u && cur.y < y + rowH - 0.25f * u) hovered = static_cast<int>(i);
 				glow[i] += ((e.sel ? 1.0f : 0.0f) - glow[i]) * std::min(1.0f, dt * 10.0f);
 				const float in = std::clamp((openT - 0.6f - 0.08f * static_cast<float>(i)) / 0.45f, 0.0f, 1.0f);
 				const float ease = 1.0f - (1.0f - in) * (1.0f - in);
-				const ImU32 base = e.disabled ? IM_COL32(150, 140, 125, 150) : kTTxt;
-				auto mix = [&](int sh) { const float a = static_cast<float>((base >> sh) & 0xFF), b = static_cast<float>((kTAcc >> sh) & 0xFF); return static_cast<ImU32>(a + (b - a) * glow[i]) << sh; };
+				const ImU32 base = e.disabled ? IM_COL32(150, 140, 125, 150) : wTxt;
+				auto mix = [&](int sh) { const float a = static_cast<float>((base >> sh) & 0xFF), b = static_cast<float>((wAcc >> sh) & 0xFF); return static_cast<ImU32>(a + (b - a) * glow[i]) << sh; };
 				const ImU32 col = Fade(mix(IM_COL32_R_SHIFT) | mix(IM_COL32_G_SHIFT) | mix(IM_COL32_B_SHIFT) | mix(IM_COL32_A_SHIFT), in);
 				const float br = 0.8f + 0.2f * std::sin(now * 3.0f);
-				if (g_menu2) TText(fg, HF(), fs, { lx + (1.0f - ease) * -0.8f * u + glow[i] * 0.5f * u, y }, col, up, track, glow[i] > 0.02f ? IM_COL32(232, 90, 40, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
-				else TTextC(fg, HF(), fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, up, track, glow[i] > 0.02f ? IM_COL32(232, 90, 40, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
+				if (g_menu2) TText(fg, wf, fs, { lx + (1.0f - ease) * -0.8f * u + glow[i] * 0.5f * u, y }, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
+				else TTextC(fg, wf, fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>(200 * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
 			}
 			if (hovered >= 0 && hovered != lastHover && !entries[hovered].sel) PressMainList(mv, entries[hovered].index, false);
 			lastHover = hovered;
@@ -6452,6 +6461,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				g_hfb = own("BarlowCondensed-Bold.ttf");
 				g_inter = own("Inter-Regular.ttf");
 			}
+			g_cinzel = own("Cinzel-Regular.ttf"), g_cinzelB = own("Cinzel-Bold.ttf");   // (Dec 19: the new main menu's title and words)
 			logger::info("hud: the UI's type: {}", g_hf && g_hf == g_inter ? "Philosopher" : "Barlow Condensed + Inter (Philosopher missing)");
 			if (!ImGui_ImplDX11_Init(g_device, g_context)) {
 				g_failed = true;
