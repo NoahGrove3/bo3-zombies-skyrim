@@ -82,3 +82,10 @@ a perk point / power, the true ending cutscene and title.
   the Throat of the World); the skulls **Faint violet eyes, Whisper when near** (within 10 m).
 - The three models **approved** (Dec 19, 11:36: "Good work those are approved") - tools/viewhull.py -> viewbake.py -> mainegg.py,
   CurseOfAlduin\mainegg\helgen_bell.nif, symbol_dial.nif, cursed_skull.nif. Next: the main quest's mechanics in game.
+- Looks (Dec 19, ~12:10, his picks): the 9 city symbols **New ElevenLabs sheet** (prompt sent: 3x3 grid of carved rune discs); the
+  glyphs **a city symbol, glowing green** (fine motes, shatters into sparks when hit); the Simon-says flash **each stone its own note**;
+  the soul fill's souls **green wisp**; the dials' beams **freed-altar blue**. The Pillar of Time **locked until the Echo falls**; the 12
+  lore shards **I write, he approves**; Simon-says uses **the six pillar stones** (the heart lights when won). Flow confirmed ("Yes, build it").
+- (12:08-12:20) His nine city symbols: references/mainegg/city_symbols.png (3x3: fehu, uruz, thurisaz / ansuz, gebo, raido /
+  hagalaz, algiz, othala). The 5th glyph **Western Watchtower** (in Skuldafn's place - unreachable after the main quest); the bell
+  **Floating, cursed** (~2 m up, bobbing like the rot-seal); the dials **Strike to turn** (any weapon or spell, one step a hit).

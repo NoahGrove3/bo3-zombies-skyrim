@@ -254,8 +254,8 @@ void TickBell(RE::PlayerCharacter* a_p, float a_dt)
 {
 	auto& B = g_bell;
 	B.retry = std::max(0.0f, B.retry - a_dt);
-	const bool near = InWorld(a_p, kBellSite.world) && Flat(a_p->GetPosition(), SiteAt(kBellSite)) < 7000.0f;
-	if (!near || MBit(kMBell) || !AllFreed()) { if (B.stage) BellEnd("left"); Unplace(B.bell); Audio::LoopStop(0x7C000002, 600); return; }
+	const bool close = InWorld(a_p, kBellSite.world) && Flat(a_p->GetPosition(), SiteAt(kBellSite)) < 7000.0f;
+	if (!close || MBit(kMBell) || !AllFreed()) { if (B.stage) BellEnd("left"); Unplace(B.bell); Audio::LoopStop(0x7C000002, 600); return; }
 	if (!B.bell.placed) {
 		if (const auto at = ClearNear(SiteAt(kBellSite), 300.0f, 1600.0f)) B.bell.at = *at, B.bell.placed = true;
 		else return;
