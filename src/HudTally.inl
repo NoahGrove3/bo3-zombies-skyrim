@@ -1277,10 +1277,10 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 				const ImVec2 a0{ cx - sw * 0.5f, y - 0.6f * u }, a1{ cx + sw * 0.5f, y + 10.0f * u };
 				const float bw = a1.x - a0.x, bh = a1.y - a0.y, fx = std::min(1.0f, (bw / bh) * (9.0f / 16.0f));
 				const ImVec2 uv0{ 0.5f - fx * 0.5f, 0.0f }, uv1{ 0.5f + fx * 0.5f, 1.0f };
-				const float lit = (next || active || on) ? 0.42f : dn ? 0.30f : 0.20f;
+				const float lit = (next || active || on) ? 0.85f : dn ? 0.70f : 0.55f;   // (Noah, Dec 19: "a little brighter so players can actually see" it)
 				dl->AddImageRounded(ImTextureID(reinterpret_cast<std::uintptr_t>(g_trialCards[kd])), a0, a1, uv0, uv1, IM_COL32(255, 255, 255, static_cast<int>(255 * lit * bodyA)), 0.5f * u);
-				const ImU32 clear = IM_COL32(10, 8, 7, 0), deep = IM_COL32(10, 8, 7, static_cast<int>(200 * bodyA));
-				dl->AddRectFilledMultiColor({ a0.x, y + 3.2f * u }, a1, clear, clear, deep, deep);   // (the foot under the words darkened)
+				const ImU32 clear = IM_COL32(10, 8, 7, 0), deep = IM_COL32(10, 8, 7, static_cast<int>(170 * bodyA));
+				dl->AddRectFilledMultiColor({ a0.x, y + 3.8f * u }, a1, clear, clear, deep, deep);   // (the foot under the words darkened)
 				dl->AddRect(a0, a1, IM_COL32(241, 200, 110, static_cast<int>((on ? 90 : 35) * bodyA)), 0.5f * u, 0, 0.06f * u);
 			}
 			if (q < 3) dl->AddRectFilled({ cx + 2.2f * u, y + 1.65f * u }, { cx + sw * 0.5f + gap + sw * 0.5f - 2.2f * u, y + 1.75f * u }, IM_COL32(232, 112, 63, static_cast<int>(89 * bodyA)));
