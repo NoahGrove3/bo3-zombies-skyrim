@@ -21,6 +21,7 @@ base = cv2.imread(os.path.join(UI, 'menu2_base.jpg')).astype(np.float32) / 255
 aur = cv2.imread(os.path.join(UI, 'menu2_aurora.png'), -1).astype(np.float32) / 255
 aur = cv2.resize(aur, (2560, 1440))
 rune = cv2.imread(os.path.join(UI, 'menu2_runes.png'), -1).astype(np.float32) / 255
+RGLOW = cv2.imread(os.path.join(UI, 'menu2_runes_glow.png'), -1).astype(np.float32) / 255
 stone = cv2.imread(os.path.join(UI, 'menu2_stones.png'), -1).astype(np.float32) / 255
 fog = cv2.imread(os.path.join(UI, 'menu2_fog.png'), -1).astype(np.float32) / 255
 # the grid's depth and aurora weight at full grid resolution, upsampled to the output
@@ -62,9 +63,11 @@ for fr in range(FPS * SECS):
     g = 0.25 + 0.55 * (0.5 + 0.5 * np.sin(t * 0.45 + px * 0.0027) * np.sin(t * 0.19 - px * 0.0013 + 1))
     al = (a[..., 3] * g)[..., None]; img = img * (1 - al) + a[..., :3] * al
     r = cv2.remap(rune, px, py, cv2.INTER_LINEAR)
-    pul = 0.5 + 0.5 * math.sin(t * 1.15)
-    rg = 0.15 + 0.45 * pul + 0.25 * np.maximum(0, np.sin(t * 0.8 - px * 0.012))
+    pul = 0.5 + 0.5 * math.sin(t * 2.4)
+    rg = 0.25 + 0.55 * pul + 0.25 * np.maximum(0, np.sin(t * 0.8 - px * 0.012))
     al = (r[..., 3] * rg)[..., None]; img = img * (1 - al) + r[..., :3] * al
+    rgw = cv2.remap(RGLOW, px, py, cv2.INTER_LINEAR)
+    img = np.clip(img + rgw[..., :3] * rgw[..., 3:] * (0.15 + 0.6 * pul * pul), 0, 1)
     # the stones
     for i, (cx, cy, hw0, hh0, mv) in enumerate(STONES):
         if not mv: continue

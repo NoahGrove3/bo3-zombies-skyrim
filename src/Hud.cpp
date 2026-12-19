@@ -5151,11 +5151,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		bool g_menu2 = false;
 		void MenuScene2(ImDrawList* fg, ImVec2 size, float now, float dt, float fade)
 		{
-			static ID3D11ShaderResourceView *base = nullptr, *aur = nullptr, *rune = nullptr, *stone = nullptr, *fogTex = nullptr;
+			static ID3D11ShaderResourceView *base = nullptr, *aur = nullptr, *rune = nullptr, *stone = nullptr, *fogTex = nullptr, *runeGlow = nullptr;
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
-				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title.png", &g_m2Title }, { L"menu2_title_glow.png", &g_m2TitleGlow } })
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title.png", &g_m2Title }, { L"menu2_title_glow.png", &g_m2TitleGlow }, { L"menu2_runes_glow.png", &runeGlow } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
 				g_m2Fog = fogTex;   // (the title's mist shares the ground fog's wisps)
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
@@ -5222,11 +5222,17 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			if (rune) {
 				const int i0 = static_cast<int>(menu2::kAltar[0] / kPW * GW) - 1, i1 = static_cast<int>(menu2::kAltar[2] / kPW * GW) + 2;
 				const int j0 = static_cast<int>(menu2::kAltar[1] / kPH * GH) - 1, j1 = static_cast<int>(menu2::kAltar[3] / kPH * GH) + 2;
-				const float pulse = 0.5f + 0.5f * std::sin(now * 1.15f);
+				const float pulse = 0.5f + 0.5f * std::sin(now * 2.4f);   // (Noah, Dec 19: "make the green on the alter in the background pulse and glow a little bit")
 				mesh(rune, j0, j1, i0, i1, [&](int i, int) {
 					const float x = kPW * i / GW;
-					return fade * (0.15f + 0.45f * pulse + 0.25f * std::max(0.0f, std::sin(now * 0.8f - x * 0.012f)));
+					return fade * (0.25f + 0.55f * pulse + 0.25f * std::max(0.0f, std::sin(now * 0.8f - x * 0.012f)));
 				});
+				// its light spilling round the runes, laid on as light and breathing with them
+				if (runeGlow) {
+					fg->AddCallback(AddOn, nullptr);
+					mesh(runeGlow, j0 - 2, j1 + 2, i0 - 2, i1 + 2, [&](int, int) { return fade * (0.15f + 0.6f * pulse * pulse); });
+					fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+				}
 			}
 			// the six rune stones: each bobbing, swaying and slowly turning (narrowing and widening as it spins)
 			if (stone) {
