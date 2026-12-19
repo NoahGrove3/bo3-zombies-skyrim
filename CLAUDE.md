@@ -1406,3 +1406,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   seamless layers of flat wisps (assets/ui/menu2_fog.png, tools/menufog.py) drifting opposite ways, its thickness a field: a thin veil over the
   far valleys thickening into banks below the altar, its top rolling along the land, thinner over the altar's platform, carried right across
   into the dark left. Installed with the game closed (build 300999c + menu2_fog.png).
+- **The menu's title, snow, gold, wind (Dec 19, 16:19-17:46, his picks):** snow "more fine particles instead of a blur" (tiny soft dots with a
+  faint halo), then "too many" (500 flakes); the green-fire title tried and dropped ("I don't like the text effect"); "make 'The Curse Of
+  Alduin' text 3D that look like stone with cracks and a green pulsing glow in the cracks" - ElevenLabs blocks any picture spelling "Alduin",
+  so his pick **Stone sheet + my letters**: his stone picture (references/cards/title_stone_eleven.png) cut into the exact Cinzel Bold letters,
+  each letter from its own patch of it, bevelled and cut deep (tools/titlestone.py -> menu2_title.png + menu2_title_glow.png, the green laid
+  on as light pulsing over 3.2 s; Hud.cpp g_m2Title, AddOn additive blend), set closer (0.10 tracking) and 0.74 of the screen wide; "remove
+  that line under the title" (gone on the new menu); "Make the selected menu button glow a brighter gold"; the old fire crackle bed gone -
+  his pick **Cold wind + snow** (ElevenLabs, made by me: menu_wind_loop_1.wav as sx_menu_ambience_loop). Installed with the game closed
+  (build 9ef58a4 + the two title pictures + the wind). Loading screen: his 9 pictures (references/loading, #5 not sent, #10 was a copy of
+  #1's Hall) as assets/ui/load_NN.jpg and a preview (tools/loadpreview.py: silver rune ring, green arc of motes) - waiting on his OK.
