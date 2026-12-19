@@ -1329,3 +1329,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   src/Eggs.cpp EggPieceOf): the Ossuary's bone pillars and the Colossus's chain stakes, the Spear's spine shards, spearhead, spell ring
   (the Binding's ground) and spirit-stones, the Wand's blackened wood, brass fittings and cauldrons, the Forging's blade shards and quench
   stones; the small ones (shards, spearhead, wood) hover 80 units up, the rest on clear walkway spots (Curse::SpotClear).
+  Installed with the game closed (Dec 19, ~06:40 UTC): build a87c804's plugin and the six pieces not yet in game (blackened wood, blade
+  shard, bone pillar, quench stone, spine shard, spirit stone) with their textures; also the five touch palm-strike gusts (flame, frost,
+  shock, sun, arcane - fx/<elem>_gust.nif), which the plugin used but had never been copied over.
+- **Release check (Dec 19):** all 262 Skyrim files our tools read are byte-identical to Skyrim's own archives (notes/requirements.md);
+  the start-up mod check no longer lists the removed spell mods and names the Bone Colossus as required.

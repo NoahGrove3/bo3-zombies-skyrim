@@ -31,8 +31,15 @@ come from their file names). His rule (CLAUDE.md 6): as few other mods required 
 | SkyUI | - | no MCM page (Esc > Settings has everything) |
 | RaceMenu | - | Skyrim's own character creator |
 
-## No longer used - to take out of the plugin's start-up check (src/Events.cpp kMods)
-Apocalypse - Magic of Skyrim, Mysticism, Spellsword.esp, Fulcimentum (all moved to `_to_delete` Dec 8), Thunderchild.
+## No longer used - taken out of the plugin's start-up check (Dec 19)
+Apocalypse - Magic of Skyrim, Mysticism, Spellsword.esp, Fulcimentum (all moved to `_to_delete` Dec 8), Thunderchild. The Bone Colossus
+plugin added to the check as required.
+
+## Skyrim-derived files checked (Dec 19)
+Every Skyrim file our tools read to make shipped models and textures (262 meshes and textures: the hammer heads, the cauldron, the
+totem's dragon skull, the rock and metal sheets, the effect tiles, the old class-weapon parts) compared byte for byte against Skyrim's
+own archives (Skyrim - *.bsa, Dawnguard, Dragonborn, HearthFires, Update): **all 262 identical** - none came from another mod's
+override (his game has loose texture packs and USSEP over 83 of those paths, but none of them reached our files).
 
 ## Questions for Noah (before the Nexus page)
 - Experience: required (as above) or optional (no levels without it)?
