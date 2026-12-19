@@ -1401,3 +1401,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   four in the sky carry a feathered ring of their own sky. The lines were the fog texture's dense bottom row bleeding in at its v 0/1 edge -
   the bands' uvs kept inside (0.02-0.985). Installed with the game closed (build 932c335 + the four menu2 pictures + both Cinzel files).
   Next: his 10 loading pictures (notes/loading_screen_prompts.md) - our own loading screen, then Load Screen Compendium dropped.
+- **The menu's fog, one sheet (Dec 19, 15:22):** "The fog layers need to blend to the landscape and the dark area on the left side better so it
+  doesn't just look like 3 lines of fog" - the three bands gone; the fog is one sheet on the picture's own grid (it leans with the land), two
+  seamless layers of flat wisps (assets/ui/menu2_fog.png, tools/menufog.py) drifting opposite ways, its thickness a field: a thin veil over the
+  far valleys thickening into banks below the altar, its top rolling along the land, thinner over the altar's platform, carried right across
+  into the dark left. Installed with the game closed (build 300999c + menu2_fog.png).
