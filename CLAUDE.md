@@ -1334,3 +1334,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   shock, sun, arcane - fx/<elem>_gust.nif), which the plugin used but had never been copied over.
 - **Release check (Dec 19):** all 262 Skyrim files our tools read are byte-identical to Skyrim's own archives (notes/requirements.md);
   the start-up mod check no longer lists the removed spell mods and names the Bone Colossus as required.
+- **Dec 19 (01:51-02:25, his picks):** requirements - Experience, Skyrim Immersive Creatures and Diverse Dragons **required**; sounds
+  **Make them all** (46 made with ElevenLabs - he added credits - in assets/sound/v2/24_Dec19, wired into the trial pieces, the egg
+  pieces and the night beam: notes/sfx_needed.md) - installed with the game closed (build d131456); the Ossuary's bone-ground from his
+  picture references/eleven2/egg_boneground.png (top and side views): "make the center have a runic summoner symbol and light purple mist
+  over the ground" - not built yet (preview first). (02:25) "Stop after install I'm ready for bed and we'll continue in the morning"
