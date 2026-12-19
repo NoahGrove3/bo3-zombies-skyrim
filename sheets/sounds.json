@@ -9225,15 +9225,15 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_ambience_loop_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_wind_loop_1.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_ambience_loop_1.wav"
+    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_wind_loop_1.wav"
    ],
    "shift": 0,
    "layer": "none",
    "atten": 0,
    "loop": true,
-   "use": "(his Sounds tab) Behind the main menu (under the menu music)"
+   "use": "(Dec 19) the main menu's bed under its music: a cold winter wind (ElevenLabs); the old fire crackle went with the old painting"
   },
   {
    "id": "sx_menu_start",
