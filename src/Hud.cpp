@@ -147,7 +147,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		}
 
 		// (Dec 19: the stone title) its carved letters and the green light in their cracks, and the light-adding blend that light is laid on with
-		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr;
+		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr;
 		ID3D11BlendState* g_addBlend = nullptr;
 		void AddOn(const ImDrawList*, const ImDrawCmd*)
 		{
@@ -5157,6 +5157,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				tried = true;
 				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title.png", &g_m2Title }, { L"menu2_title_glow.png", &g_m2TitleGlow } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
+				g_m2Fog = fogTex;   // (the title's mist shares the ground fog's wisps)
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
 			}
 			g_menu2 = base != nullptr;
@@ -5416,7 +5417,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// the title: spaced capitals, ember-glowing, settling in; the thin orange line under it
 			{
 				const float in = std::clamp(openT / 1.6f, 0.0f, 1.0f) * (1.0f - g_tmPageA), ease = 1.0f - (1.0f - std::clamp(openT / 1.6f, 0.0f, 1.0f)) * (1.0f - std::clamp(openT / 1.6f, 0.0f, 1.0f));
-				const float y = (g_menu2 ? H * 0.065f : H * 0.30f) + (1.0f - ease) * 1.2f * u;   // (Dec 19, "Title top, words left": the title in the sky)
+				const float y = (g_menu2 ? H * 0.105f : H * 0.30f) + (1.0f - ease) * 1.2f * u;   // (Dec 19, "Title top, words left": the title in the sky)
 				// (Dec 19, his picks "Cinzel", "Pale silver + curse green") the new scene's title: carved capitals in pale silver, a green glow
 				ImFont* const tf = g_menu2 && g_cinzelB ? g_cinzelB : HFB();
 				const ImU32 tInk = g_menu2 ? IM_COL32(214, 236, 222, 255) : kTInk, tAcc = g_menu2 ? IM_COL32(110, 240, 150, 255) : kTAcc;
@@ -5440,7 +5441,42 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					constexpr float kIx0 = 94, kIx1 = 4274, kIy0 = 137, kIW = 4373, kIH = 495;
 					const float tw = std::min(W * 0.74f, H * 1.32f), sc = tw / (kIx1 - kIx0);   // (its letters set closer and larger than the words' title)
 					const ImVec2 p0{ W * 0.5f - tw * 0.5f - kIx0 * sc, y + 0.25f * u - kIy0 * sc }, p1{ p0.x + kIW * sc, p0.y + kIH * sc };
+					// (Noah, Dec 19, his picks "Darken the sky a little bit", "Mist round the letters") the sky behind the words a little darker, and
+					// thin curse-green mist drifting slowly through them - a sheet behind the stone and a fainter one in front, fading out at its edges
+					const float cx = W * 0.5f, cy = p0.y + (kIy0 + 110.0f) * sc, rx = tw * 0.62f, ry = 260.0f * sc;
+					{
+						const ImU32 dk = IM_COL32(3, 6, 8, static_cast<int>(120 * in)), cl = IM_COL32(3, 6, 8, 0);
+						fg->AddRectFilledMultiColor({ cx - rx, cy - ry }, { cx, cy }, cl, cl, dk, cl);
+						fg->AddRectFilledMultiColor({ cx, cy - ry }, { cx + rx, cy }, cl, cl, cl, dk);
+						fg->AddRectFilledMultiColor({ cx - rx, cy }, { cx, cy + ry }, cl, dk, cl, cl);
+						fg->AddRectFilledMultiColor({ cx, cy }, { cx + rx, cy + ry }, dk, cl, cl, cl);
+					}
+					auto mist = [&](float a_alpha, float a_speed, float a_ph, float a_scale) {
+						if (!g_m2Fog) return;
+						const auto ft = ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Fog));
+						constexpr int NX = 24, NY = 6;
+						const float mw = rx * 1.05f, mh = ry * 0.85f;
+						const float u0 = std::fmod(now * a_speed + a_ph, 1.0f), v0 = 0.25f * std::sin(now * 0.05f + a_ph);
+						for (int j = 0; j < NY; ++j)
+							for (int i = 0; i < NX; ++i) {
+								ImVec2 P[4]; ImVec2 UV[4]; float A[4];
+								const int ii[4] = { i, i + 1, i + 1, i }, jj[4] = { j, j, j + 1, j + 1 };
+								for (int q = 0; q < 4; ++q) {
+									const float fx = static_cast<float>(ii[q]) / NX * 2 - 1, fy = static_cast<float>(jj[q]) / NY * 2 - 1;
+									P[q] = { cx + fx * mw, cy + fy * mh + std::sin(now * 0.4f + fx * 3.0f + a_ph) * 0.06f * mh };
+									UV[q] = { (fx * mw) / (900.0f * sc * a_scale) + u0, (fy * mh) / (450.0f * sc * a_scale) + v0 };
+									const float e = std::clamp(1.0f - (fx * fx + fy * fy * 1.6f), 0.0f, 1.0f);
+									A[q] = e * e * a_alpha * in;
+								}
+								if (A[0] + A[1] + A[2] + A[3] < 0.003f) continue;
+								const int vb = fg->VtxBuffer.Size;
+								fg->AddImageQuad(ft, P[0], P[1], P[2], P[3], UV[0], UV[1], UV[2], UV[3], IM_COL32_WHITE);
+								for (int q = 0; q < 4 && vb + q < fg->VtxBuffer.Size; ++q) fg->VtxBuffer[vb + q].col = IM_COL32(80, 190, 120, static_cast<int>(std::clamp(A[q], 0.0f, 1.0f) * 255));
+							}
+					};
+					mist(0.42f, 0.006f, 0.0f, 1.0f);
 					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Title)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * in)));
+					mist(0.16f, -0.004f, 0.47f, 0.7f);
 					if (g_m2TitleGlow) {
 						const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f);
 						const float g = (0.35f + 0.65f * pulse * pulse) * in;

@@ -29,3 +29,10 @@ chips and a little frost in the grooves. Jagged cracks run through every letter,
 poison-green light that spills softly onto the stone around them. Beneath the words, a small carved stone ornament of a coiled dragon
 and runes, cracked with the same green glow. Dark northern fantasy, cinematic title-card quality, crisp and highly detailed, centred
 with a margin all round, on a plain flat pure black background. No scenery, no other text, no border."
+
+## The title's stone crest (Dec 19, his pick "Stone crest under it")
+"A carved stone crest ornament, wide and low, made to sit beneath a game title: a coiled dragon with spread wings carved in relief from
+ancient dark grey stone, flanked by long tapering bands of Nordic knotwork and runes that fade out to points at both ends. Weathered,
+chipped, a little frost in the grooves. Jagged cracks run through the stone and glow from inside with a sickly poison-green light. Seen
+straight on, centred, symmetrical, crisp and highly detailed, on a plain flat pure black background. No text, no letters, no scenery,
+no border." (Wide 16:9.)

@@ -117,16 +117,32 @@ for fr in range(FPS * SECS):
     img = img * (1 - lay) + np.array([0.96, 0.93, 0.89], np.float32) * lay
     im8 = np.clip(img * 255, 0, 255).astype(np.uint8)
     # title and words
-    ty = H * 0.065
+    ty = H * 0.105
     tw = 0.74 * W; sc = tw / (4274 - 94)
     ow, oh = int(4373 * sc), int(495 * sc); ox, oy = int(W / 2 - tw / 2 - 94 * sc), int(ty + 6 - 137 * sc)
     st_ = cv2.resize(TST, (ow, oh), interpolation=cv2.INTER_AREA); gl_ = cv2.resize(TGL, (ow, oh), interpolation=cv2.INTER_AREA)
     imf = im8.astype(np.float32) / 255
+    # (as src/Hud.cpp) the sky behind the words darker, and green mist through them: a sheet behind the stone, a fainter one in front
+    tcx, tcy = W / 2, oy + (137 + 110) * sc; trx, try_ = tw * 0.62, 260 * sc
+    dx_ = np.abs(xs - tcx) / trx; dy_ = np.abs(ys - tcy) / try_
+    dkm = (np.clip(1 - dx_, 0, 1) * np.clip(1 - dy_, 0, 1) * 120 / 255)[..., None]
+    imf = imf * (1 - dkm) + np.array([8, 6, 3], np.float32) / 255 * dkm
+    def tmist(img_, alpha, speed, ph, scl):
+        mw, mh = trx * 1.05, try_ * 0.85
+        fx = (xs - tcx) / mw; fy = (ys - tcy) / mh
+        e = np.clip(1 - (fx * fx + fy * fy * 1.6), 0, 1); e = e * e
+        u0 = (t * speed + ph) % 1.0; v0 = 0.25 * math.sin(t * 0.05 + ph)
+        mx_ = (((xs - tcx) / (900 * sc * scl) + u0) % 1.0) * fog.shape[1]; my_ = (((ys - tcy) / (450 * sc * scl) + v0) % 1.0) * fog.shape[0]
+        fa = cv2.remap(fog[..., 3], mx_.astype(np.float32), my_.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        al_ = (fa * e * alpha)[..., None]
+        return img_ * (1 - al_) + np.array([120, 190, 80], np.float32) / 255 * al_
+    imf = tmist(imf, 0.42, 0.006, 0.0, 1.0)
     reg = imf[oy:oy + oh, ox:ox + ow]
     reg = reg * (1 - st_[..., 3:]) + st_[..., :3] * st_[..., 3:]
     pulse = 0.5 + 0.5 * math.sin(t * 6.2832 / 3.2); gg_ = 0.35 + 0.65 * pulse * pulse
     reg = np.clip(reg + gl_[..., :3] * gl_[..., 3:] * gg_, 0, 1)
     imf[oy:oy + oh, ox:ox + ow] = reg
+    imf = tmist(imf, 0.16, -0.004, 0.47, 0.7)
     pim = Image.fromarray((imf * 255).astype(np.uint8)[..., ::-1]).convert('RGBA')
     dr = ImageDraw.Draw(pim)
     sel = int(t / 2) % len(WORDS)
