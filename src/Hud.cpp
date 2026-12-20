@@ -147,7 +147,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		}
 
 		// (Dec 19: the stone title) its carved letters and the green light in their cracks, and the light-adding blend that light is laid on with
-		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr;
+		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr, *g_m2Plaque = nullptr, *g_m2PlaqueGlow = nullptr;
 		ID3D11BlendState* g_addBlend = nullptr;
 		void AddOn(const ImDrawList*, const ImDrawCmd*)
 		{
@@ -5155,7 +5155,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
-				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title.png", &g_m2Title }, { L"menu2_title_glow.png", &g_m2TitleGlow }, { L"menu2_runes_glow.png", &runeGlow } })
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title2.png", &g_m2Title }, { L"menu2_title2_glow.png", &g_m2TitleGlow }, { L"menu2_plaque.png", &g_m2Plaque }, { L"menu2_plaque_glow.png", &g_m2PlaqueGlow }, { L"menu2_runes_glow.png", &runeGlow } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
 				g_m2Fog = fogTex;   // (the title's mist shares the ground fog's wisps)
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
@@ -5444,12 +5444,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// title carved in stone (tools/titlestone.py: Cinzel Bold, bevelled, cut deep, cracked), its letters' ink the width the words
 				// would have; the green light in its cracks laid on as light, pulsing slowly
 				if (g_menu2 && g_m2Title) {
-					constexpr float kIx0 = 94, kIx1 = 4274, kIy0 = 137, kIW = 4373, kIH = 495;
-					const float tw = std::min(W * 0.74f, H * 1.32f), sc = tw / (kIx1 - kIx0);   // (its letters set closer and larger than the words' title)
-					const ImVec2 p0{ W * 0.5f - tw * 0.5f - kIx0 * sc, y + 0.25f * u - kIy0 * sc }, p1{ p0.x + kIW * sc, p0.y + kIH * sc };
+					// (Noah, Dec 19: "I also want ... a background behind the text that matches my mods theme", his picks "B: two lines", "Smaller") his
+					// stone plaque (tools/titleplaque.py: dragons at its ends, green-lit cracks) about 3/5 of the screen wide, and in its smooth band
+					// the carved title on two lines - THE CURSE OF over a large ALDUIN (tools/titlestone.py TITLE_LAYOUT=two)
+					constexpr float kPW_ = 3072, kPH_ = 840, kBx0 = 744, kBy0 = 276, kBx1 = 2328, kBy1 = 588;     // (the plaque and its band)
+					constexpr float kIx0 = 92, kIx1 = 1800, kIy0 = 94, kIy1 = 557, kIW = 1899, kIH = 700;         // (the two-line title and its ink)
+					const float pw = std::min(W * 0.60f, H * 1.07f), ps = pw / kPW_;
+					const ImVec2 q0{ W * 0.5f - pw * 0.5f, y - H * 0.055f }, q1{ q0.x + pw, q0.y + kPH_ * ps };
+					const float bx0 = q0.x + kBx0 * ps, by0 = q0.y + kBy0 * ps, bw = (kBx1 - kBx0) * ps, bh = (kBy1 - kBy0) * ps;
+					const float sc = 0.86f * bh / (kIy1 - kIy0), tw = (kIx1 - kIx0) * sc;
+					const ImVec2 p0{ bx0 + (bw - tw) * 0.5f - kIx0 * sc, by0 + (bh - (kIy1 - kIy0) * sc) * 0.5f - kIy0 * sc }, p1{ p0.x + kIW * sc, p0.y + kIH * sc };
 					// (Noah, Dec 19, his picks "Darken the sky a little bit", "Mist round the letters") the sky behind the words a little darker, and
 					// thin curse-green mist drifting slowly through them - a sheet behind the stone and a fainter one in front, fading out at its edges
-					const float cx = W * 0.5f, cy = p0.y + (kIy0 + 110.0f) * sc, rx = tw * 0.62f, ry = 260.0f * sc;
+					const float cx = W * 0.5f, cy = (q0.y + q1.y) * 0.5f, rx = pw * 0.62f, ry = (q1.y - q0.y) * 0.85f;
 					{
 						const ImU32 dk = IM_COL32(3, 6, 8, static_cast<int>(120 * in)), cl = IM_COL32(3, 6, 8, 0);
 						fg->AddRectFilledMultiColor({ cx - rx, cy - ry }, { cx, cy }, cl, cl, dk, cl);
@@ -5470,7 +5477,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 								for (int q = 0; q < 4; ++q) {
 									const float fx = static_cast<float>(ii[q]) / NX * 2 - 1, fy = static_cast<float>(jj[q]) / NY * 2 - 1;
 									P[q] = { cx + fx * mw, cy + fy * mh + std::sin(now * 0.4f + fx * 3.0f + a_ph) * 0.06f * mh };
-									UV[q] = { (fx * mw) / (900.0f * sc * a_scale) + u0, (fy * mh) / (450.0f * sc * a_scale) + v0 };
+									UV[q] = { (fx * mw) / (900.0f * ps * 1.4f * a_scale) + u0, (fy * mh) / (450.0f * ps * 1.4f * a_scale) + v0 };
 									const float e = std::clamp(1.0f - (fx * fx + fy * fy * 1.6f), 0.0f, 1.0f);
 									A[q] = e * e * a_alpha * in;
 								}
@@ -5481,15 +5488,16 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							}
 					};
 					mist(0.42f, 0.006f, 0.0f, 1.0f);
-					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Title)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * in)));
-					mist(0.16f, -0.004f, 0.47f, 0.7f);
-					if (g_m2TitleGlow) {
-						const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f);
-						const float g = (0.35f + 0.65f * pulse * pulse) * in;
-						fg->AddCallback(AddOn, nullptr);
-						fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2TitleGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * g)));
-						fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
-					}
+					const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f);
+					const float g = (0.35f + 0.65f * pulse * pulse) * in;
+					auto img = [&](ID3D11ShaderResourceView* t, ImVec2 a, ImVec2 b, float al) { if (t) fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(t)), a, b, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * std::clamp(al, 0.0f, 1.0f)))); };
+					img(g_m2Plaque, q0, q1, in);
+					img(g_m2Title, p0, p1, in);
+					fg->AddCallback(AddOn, nullptr);
+					img(g_m2PlaqueGlow, q0, q1, g * 0.85f);
+					img(g_m2TitleGlow, p0, p1, g);
+					fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+					mist(0.07f, -0.004f, 0.47f, 0.7f);
 				} else
 					TTextC(fg, tf, 3.4f * u, W * 0.5f, y, Fade(tInk, in), "THE CURSE OF ALDUIN", 0.28f, IM_COL32(gr, gg, gb, static_cast<int>(110 * br * in)), 0.09f * u);
 				// (Noah: "the bar under 'The Curse Of Alduin' should be gapped a little bit so the orange bar isnt touching the letters")
