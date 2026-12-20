@@ -664,6 +664,7 @@ namespace coa::WeaponFx
 		// where they were born) start each life with their bound at the world's origin, which pulls the weapon's and the whole body's
 		// bound out there - the game then culls the blade and fades the body as if far away. On anything of ours on you (in a hand, at
 		// the hip or back, a coat's look) they are kept in the weapon's own space: they follow the blade, and the bound stays on it.
+		float g_localGrace = 0.0f;   // (Dec 20: a system just moved into its weapon's space keeps its old world bound a frame or two - the wild check waits)
 		void LocalizePsys(RE::NiAVObject* a_root)
 		{
 			if (!a_root) return;
@@ -677,6 +678,7 @@ namespace coa::WeaponFx
 					return RE::BSVisit::BSVisitControl::kContinue;
 				});
 				for (auto& [par, o] : drop) par->DetachChild2(o);
+				if (!drop.empty()) g_localGrace = 0.6f;
 				if (!drop.empty() && told++ < 8) logger::info("weaponfx: {} old emitter points taken off (their bound sat at the world's origin)", drop.size());
 			}
 			RE::BSVisit::TraverseScenegraphGeometries(a_root, [&](RE::BSGeometry* g) {
@@ -690,6 +692,7 @@ namespace coa::WeaponFx
 				if (!ours) return RE::BSVisit::BSVisitControl::kContinue;
 				ps->isWorldspace = false;
 				ps->resetSystem = true;
+				g_localGrace = 0.6f;
 				if (told++ < 8) logger::info("weaponfx: {} kept in its weapon's space (a world-space system pulls the body's bound to the origin)", g->name.c_str());
 				return RE::BSVisit::BSVisitControl::kContinue;
 			});
@@ -697,11 +700,10 @@ namespace coa::WeaponFx
 		void PsysGate(int a_view, float a_dt)
 		{
 			{
-				static float scan[2]{};
-				if ((scan[a_view == 1] -= a_dt) <= 0) {
-					scan[a_view == 1] = 0.25f;
-					if (auto* pl = RE::PlayerCharacter::GetSingleton(); pl) LocalizePsys(pl->Get3D(a_view == 1));
-				}
+				// (Dec 20, his test: after a load the sickle's fresh copy was caught by the wild check below before this ran, and its
+				// particles were taken off for good) every frame now - the weapon's subtree is small - and the check waits out the grace
+				if (g_localGrace > 0) g_localGrace -= a_dt;
+				if (auto* pl = RE::PlayerCharacter::GetSingleton(); pl) LocalizePsys(pl->Get3D(a_view == 1));
 			}
 			if (g_psysFade.size() > 512) g_psysFade.clear();   // (models come and go: never let it grow)
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -716,7 +718,7 @@ namespace coa::WeaponFx
 				// invisible in third person while swinging) a weapon's particle systems whose bound has gone wild (not a number, or
 				// far past the weapon - particles strewn through the world) carry the whole body's bound with them, and the game
 				// culls the body: such a system is hidden and logged
-				if (a_view == 0) {
+				if (a_view == 0 && g_localGrace <= 0) {
 					std::vector<RE::NiPointer<RE::NiAVObject>> wild;
 					for (auto& ch : host->GetChildren()) {
 						if (!ch) continue;
