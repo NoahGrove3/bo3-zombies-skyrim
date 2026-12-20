@@ -149,7 +149,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		}
 
 		// (Dec 19: the stone title) its carved letters and the green light in their cracks, and the light-adding blend that light is laid on with
-		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr, *g_m2Plaque = nullptr, *g_m2PlaqueGlow = nullptr, *g_m2Logo = nullptr, *g_m2LogoGlow = nullptr, *g_m2LogoRunes = nullptr, *g_m2LogoEyes = nullptr, *g_m2Plate = nullptr, *g_m2PlateGlow = nullptr;
+		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr, *g_m2Plaque = nullptr, *g_m2PlaqueGlow = nullptr, *g_m2Logo = nullptr, *g_m2LogoGlow = nullptr, *g_m2LogoRunes = nullptr, *g_m2LogoEyes = nullptr, *g_m2Plate = nullptr, *g_m2PlateGlow = nullptr, *g_m2Panel = nullptr, *g_m2PanelGlow = nullptr;
 		ID3D11BlendState* g_addBlend = nullptr;
 		void AddOn(const ImDrawList*, const ImDrawCmd*)
 		{
@@ -4835,8 +4835,12 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// Skyrim's own list leaves the screen (it keeps working for keys and pad)
 			RE::GFxValue::DisplayInfo li;
 			list.GetDisplayInfo(&li);
-			if (li.GetX() < 5000.0) {
-				li.SetX(li.GetX() + 10000.0);
+			// (Noah, Dec 20: "I still have to double click all of the menu buttons") moved off to the side only, the list still took the
+			// mouse's height: a click on our QUIT read LOAD in it (the line at that height), and pressed that first. Off below too now, so
+			// no line of it is ever under the mouse at any height
+			if (li.GetX() < 5000.0 || li.GetY() < 5000.0) {
+				if (li.GetX() < 5000.0) li.SetX(li.GetX() + 10000.0);
+				if (li.GetY() < 5000.0) li.SetY(li.GetY() + 10000.0);
 				list.SetDisplayInfo(li);
 			}
 			if (a_movie) {
@@ -5175,11 +5179,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		bool g_menu2 = false;
 		void MenuScene2(ImDrawList* fg, ImVec2 size, float now, float dt, float fade)
 		{
-			static ID3D11ShaderResourceView *base = nullptr, *aur = nullptr, *rune = nullptr, *stone = nullptr, *fogTex = nullptr, *runeGlow = nullptr;
+			static ID3D11ShaderResourceView *base = nullptr, *aur = nullptr, *rune = nullptr, *stone = nullptr, *fogTex = nullptr, *runeGlow = nullptr, *stoneGlow = nullptr;
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
-				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title2.png", &g_m2Title }, { L"menu2_title2_glow.png", &g_m2TitleGlow }, { L"menu2_plaque.png", &g_m2Plaque }, { L"menu2_plaque_glow.png", &g_m2PlaqueGlow }, { L"menu2_logo.png", &g_m2Logo }, { L"menu2_logo_glow.png", &g_m2LogoGlow }, { L"menu2_logo_runes.png", &g_m2LogoRunes }, { L"menu2_logo_eyes.png", &g_m2LogoEyes }, { L"menu2_plate.png", &g_m2Plate }, { L"menu2_plate_glow.png", &g_m2PlateGlow }, { L"menu2_runes_glow.png", &runeGlow } })
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title2.png", &g_m2Title }, { L"menu2_title2_glow.png", &g_m2TitleGlow }, { L"menu2_plaque.png", &g_m2Plaque }, { L"menu2_plaque_glow.png", &g_m2PlaqueGlow }, { L"menu2_logo.png", &g_m2Logo }, { L"menu2_logo_glow.png", &g_m2LogoGlow }, { L"menu2_logo_runes.png", &g_m2LogoRunes }, { L"menu2_logo_eyes.png", &g_m2LogoEyes }, { L"menu2_plate.png", &g_m2Plate }, { L"menu2_plate_glow.png", &g_m2PlateGlow }, { L"menu2_panel.png", &g_m2Panel }, { L"menu2_panel_glow.png", &g_m2PanelGlow }, { L"menu2_runes_glow.png", &runeGlow }, { L"menu2_stones_glow.png", &stoneGlow } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
 				g_m2Fog = fogTex;   // (the title's mist shares the ground fog's wisps)
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
@@ -5263,16 +5267,23 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(stone));
 				int idx = 0;
 				for (const auto& st : menu2::kStones) {
-					if (!st.moves) { ++idx; continue; }   // (the two over the pillars stay in the picture)
+					if (!st.moves) { ++idx; continue; }
 					const float ph = idx * 1.7f;
-					const float hw = st.hw + 24.0f, hh = st.hh + 24.0f;   // (the stone and its feathered ring of sky)
-					const float bob = std::sin(now * 0.9f + ph) * 6.0f, rot = 0.06f * std::sin(now * 0.55f + ph), turn = 0.86f + 0.14f * std::cos(now * 0.6f + ph);
+					const float hw = st.hw + 24.0f, hh = st.hh + 24.0f;
+					// (Noah, Dec 20: "All 5 move, I fix smearing") each lifts up to 7 px off its pillar and settles back - never sinks into it
+					const float bob = -3.5f * (1.0f - std::cos(now * 0.9f + ph)), rot = 0.05f * std::sin(now * 0.55f + ph), turn = 0.88f + 0.12f * std::cos(now * 0.6f + ph);
 					const float d = depthAt(st.cx, st.cy + st.hh);
 					const ImVec2 c = map(st.cx, st.cy + bob, d);
 					const float cs = std::cos(rot), sn = std::sin(rot);
 					auto Q = [&](float x, float y) { x *= turn * S, y *= S; return ImVec2{ c.x + x * cs - y * sn, c.y + x * sn + y * cs }; };
 					const ImVec2 u0{ (st.cx - hw) / kPW, (st.cy - hh) / kPH }, u1{ (st.cx + hw) / kPW, (st.cy + hh) / kPH };
 					fg->AddImageQuad(tex, Q(-hw, -hh), Q(hw, -hh), Q(hw, hh), Q(-hw, hh), u0, { u1.x, u0.y }, u1, { u0.x, u1.y }, IM_COL32(255, 255, 255, static_cast<int>(255 * fade)));
+					if (stoneGlow) {   // (its runes pulse with the altar's, carried with the stone)
+						const float pl = 0.5f + 0.5f * std::sin(now * 2.4f);
+						fg->AddCallback(AddOn, nullptr);
+						fg->AddImageQuad(ImTextureID(reinterpret_cast<std::uintptr_t>(stoneGlow)), Q(-hw, -hh), Q(hw, -hh), Q(hw, hh), Q(-hw, hh), u0, { u1.x, u0.y }, u1, { u0.x, u1.y }, IM_COL32(255, 255, 255, static_cast<int>(255 * fade * (0.15f + 0.6f * pl * pl))));
+						fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+					}
 					++idx;
 				}
 			}

@@ -85,7 +85,7 @@ for fr in range(FPS * SECS):
     for i, (cx, cy, hw0, hh0, mv) in enumerate(STONES):
         if not mv: continue
         ph = i * 1.7; hw, hh = hw0 + 24, hh0 + 24
-        bob = math.sin(t * 0.9 + ph) * 6; rot = 0.06 * math.sin(t * 0.55 + ph); turn = 0.86 + 0.14 * math.cos(t * 0.6 + ph)
+        bob = -3.5 * (1 - math.cos(t * 0.9 + ph)); rot = 0.05 * math.sin(t * 0.55 + ph); turn = 0.88 + 0.12 * math.cos(t * 0.6 + ph)
         d = DEP[min(GH, int((cy + hh0) / PH * GH + .5)), min(GW, int(cx / PW * GW + .5))]
         kk = 0.12 + 0.88 * d
         sx = W / 2 + (cx - PW / 2) * S - (lean[0] * 0.9 + drift[0]) * W * 0.011 * kk

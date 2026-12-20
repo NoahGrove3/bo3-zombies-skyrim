@@ -9,17 +9,32 @@ ImFont* g_hf = nullptr;    // Barlow Condensed SemiBold: the words
 ImFont* g_hfb = nullptr;   // Barlow Condensed Bold: the numbers and the titles
 ImFont* g_cinzel = nullptr, *g_cinzelB = nullptr;   // (Dec 19, his pick "Cinzel") the new main menu's title and words
 ImFont* g_inter = nullptr; // Inter: the running text
-ImFont* HF() { return g_hf ? g_hf : g_title; }
-ImFont* HFB() { return g_hfb ? g_hfb : g_num; }
+// (Noah, Dec 20: "the main menu UI pop-ups still match the old main menu loading screen" - his picks: the question boxes, Load page, Settings
+// page and co-op party panel in the new look, the questions on a "Stone panel, green cracks", the choices "Like the menu words") while the
+// new main menu draws its pages, the menu's words are Cinzel, silver lit in the curse's green (TallyMenu sets g_tmNew); Cinzel is far wider
+// than Barlow Condensed, so the pages' words are set 0.8 the size with half the spacing to keep to their columns (g_tmWords: the main
+// menu's own words, which keep the sizes he approved)
+bool g_tmNew = false, g_tmWords = false;
+ImFont* HF() { return g_tmNew && g_cinzel ? g_cinzel : g_hf ? g_hf : g_title; }
+ImFont* HFB() { return g_tmNew && g_cinzelB ? g_cinzelB : g_hfb ? g_hfb : g_num; }
+inline bool TmShrink(ImFont* f) { return g_tmNew && !g_tmWords && f && (f == g_cinzel || f == g_cinzelB); }
 ImFont* Inter() { return g_inter ? g_inter : g_body; }
 
-constexpr ImU32 kTAcc = IM_COL32(255, 122, 60, 255);    // #ff7a3c ember
+constexpr ImU32 kTAcc_ = IM_COL32(255, 122, 60, 255);
+#define kTAcc (g_tmNew ? IM_COL32(120, 235, 145, 255) : kTAcc_)    // #ff7a3c ember
 constexpr ImU32 kTEmb = IM_COL32(232, 112, 63, 255);    // #e8703f the bars' ember
 constexpr ImU32 kTGold = IM_COL32(241, 200, 110, 255);  // #f1c86e essence gold
-constexpr ImU32 kTInk = IM_COL32(245, 226, 184, 255);   // #f5e2b8 titles
-constexpr ImU32 kTTxt = IM_COL32(220, 207, 185, 255);   // #dccfb9 words
-constexpr ImU32 kTRead = IM_COL32(242, 234, 218, 255);  // (Dec 14, "hard to read") the descriptions: near white
-constexpr ImU32 kTLab = IM_COL32(230, 214, 187, 255);   // #e6d6bb small labels
+constexpr ImU32 kTInk_ = IM_COL32(245, 226, 184, 255);
+#define kTInk (g_tmNew ? IM_COL32(236, 241, 245, 255) : kTInk_)   // #f5e2b8 titles
+constexpr ImU32 kTTxt_ = IM_COL32(220, 207, 185, 255);
+#define kTTxt (g_tmNew ? IM_COL32(205, 214, 220, 255) : kTTxt_)   // #dccfb9 words
+constexpr ImU32 kTRead_ = IM_COL32(242, 234, 218, 255);
+#define kTRead (g_tmNew ? IM_COL32(236, 240, 244, 255) : kTRead_)  // (Dec 14, "hard to read") the descriptions: near white
+constexpr ImU32 kTLab_ = IM_COL32(230, 214, 187, 255);
+#define TGR (g_tmNew ? 90 : 232)
+#define TGG (g_tmNew ? 255 : 90)
+#define TGB (g_tmNew ? 120 : 40)
+#define kTLab (g_tmNew ? IM_COL32(200, 210, 216, 255) : kTLab_)   // #e6d6bb small labels
 constexpr ImU32 kTRed = IM_COL32(192, 57, 43, 255);     // #c0392b blood
 
 float TU(ImVec2 a_size) { return a_size.y / 62.5f; }
@@ -27,6 +42,7 @@ float TU(ImVec2 a_size) { return a_size.y / 62.5f; }
 // a line with its letters spaced (a_track: of the type's size, as CSS letter-spacing in em)
 ImVec2 TMeasure(ImFont* f, float px, const std::string& s, float a_track = 0.0f)
 {
+	if (TmShrink(f)) px *= 0.8f, a_track *= 0.5f;
 	ImVec2 m = Measure(f, px, s);
 	if (a_track != 0.0f && !s.empty()) {
 		int n = 0;
@@ -38,6 +54,7 @@ ImVec2 TMeasure(ImFont* f, float px, const std::string& s, float a_track = 0.0f)
 // the text itself: a soft drop shadow under it, an optional glow round it (several faint copies), its letters spaced
 void TText(ImDrawList* dl, ImFont* f, float px, ImVec2 p, ImU32 col, const std::string& s, float a_track = 0.0f, ImU32 a_glow = 0, float a_glowR = 0.0f, bool a_shadow = true)
 {
+	if (TmShrink(f)) px *= 0.8f, a_track *= 0.5f;
 	if (s.empty() || !f) return;
 	const float alpha = ((col >> IM_COL32_A_SHIFT) & 0xFF) / 255.0f;
 	auto run = [&](ImVec2 at, ImU32 c) {

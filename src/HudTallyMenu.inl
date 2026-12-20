@@ -53,6 +53,24 @@ std::string TmUpper(std::string a_s)
 	return a_s;
 }
 
+// (Dec 20, his pick "Stone panel, green cracks") a question's backing on the new menu: the logo's stone, chamfered, its cracks breathing
+// green; the old soft shade otherwise
+void TmPanel(ImDrawList* fg, ImVec2 a, ImVec2 b, float r, float al)
+{
+	if (!g_tmNew || !g_m2Panel) { TShade(fg, a, b, r, al); return; }
+	const float pad = r * 0.6f;
+	a.x -= pad, a.y -= pad, b.x += pad, b.y += pad;
+	const float sx = (b.x - a.x) / 1480.0f, sy = (b.y - a.y) / 610.0f;   // (the slab 1480 x 610 in its 1600 x 720 picture)
+	const ImVec2 p0{ a.x - 60.0f * sx, a.y - 40.0f * sy }, p1{ p0.x + 1600.0f * sx, p0.y + 720.0f * sy };
+	fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Panel)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(245 * al)));
+	if (g_m2PanelGlow) {
+		const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(ImGui::GetTime()) * 6.2831853f / 3.2f);
+		fg->AddCallback(AddOn, nullptr);
+		fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2PanelGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * al * (0.25f + 0.35f * pulse * pulse))));
+		fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+	}
+}
+
 // a word in the menu's style: parchment, ember orange (with a soft halo) when chosen or under the mouse; true when clicked
 bool TmWord(ImDrawList* fg, ImFont* f, float px, float cx, float y, const std::string& s, bool lit, ImVec2 cur, bool click, float track, float a, bool* a_hover = nullptr, ImU32 a_col = kTTxt)
 {
@@ -60,7 +78,23 @@ bool TmWord(ImDrawList* fg, ImFont* f, float px, float cx, float y, const std::s
 	const bool  over = cur.x >= cx - tw * 0.5f - px * 0.6f && cur.x <= cx + tw * 0.5f + px * 0.6f && cur.y >= y - px * 0.3f && cur.y <= y + px * 1.3f;
 	if (a_hover) *a_hover = over;
 	const bool on = lit || over;
-	TTextC(fg, f, px, cx, y, Fade(on ? kTAcc : a_col, a), s, track, on ? IM_COL32(232, 90, 40, static_cast<int>(150 * a)) : 0, on ? 0.06f * px : 0.0f);
+	if (g_tmNew) {
+		// (Dec 20, his pick "Like the menu words") silver, the chosen one bright on the menu's stone plate, lit green
+		if (on && g_m2Plate) {
+			const float ps = (tw + 3.0f * px) / 1480.0f, pcy = y + px * 0.5f;
+			const ImVec2 p0{ cx - tw * 0.5f - 1.5f * px - 60.0f * ps, pcy - 145.0f * ps }, p1{ p0.x + 1600.0f * ps, p0.y + 320.0f * ps };
+			fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Plate)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(235 * a)));
+			if (g_m2PlateGlow) {
+				const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(ImGui::GetTime()) * 6.2831853f / 3.2f);
+				fg->AddCallback(AddOn, nullptr);
+				fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2PlateGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * a * (0.45f + 0.55f * pulse * pulse))));
+				fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+			}
+		}
+		TTextC(fg, f, px, cx, y, Fade(on ? IM_COL32(242, 246, 250, 255) : a_col, a), s, track, on ? IM_COL32(90, 255, 120, static_cast<int>(150 * a)) : 0, on ? 0.06f * px : 0.0f);
+		return over && click;
+	}
+	TTextC(fg, f, px, cx, y, Fade(on ? kTAcc : a_col, a), s, track, on ? IM_COL32(TGR, TGG, TGB, static_cast<int>(150 * a)) : 0, on ? 0.06f * px : 0.0f);
 	return over && click;
 }
 
@@ -68,10 +102,10 @@ bool TmWord(ImDrawList* fg, ImFont* f, float px, float cx, float y, const std::s
 void TmHeading(ImDrawList* fg, ImVec2 size, float y, const std::string& s, float a)
 {
 	const float W = size.x, u = TU(size);
-	TTextC(fg, HFB(), 2.6f * u, W * 0.5f, y, Fade(kTInk, a), s, 0.3f, IM_COL32(232, 90, 40, static_cast<int>(100 * a)), 0.08f * u);
+	TTextC(fg, HFB(), 2.6f * u, W * 0.5f, y, Fade(kTInk, a), s, 0.3f, IM_COL32(TGR, TGG, TGB, static_cast<int>(100 * a)), 0.08f * u);
 	const float ly = y + 3.0f * u, hw = 8.0f * u;
-	fg->AddRectFilledMultiColor({ W * 0.5f - hw, ly }, { W * 0.5f, ly + 0.1f * u + 1.0f }, IM_COL32(255, 122, 60, 0), Fade(kTAcc, a), Fade(kTAcc, a), IM_COL32(255, 122, 60, 0));
-	fg->AddRectFilledMultiColor({ W * 0.5f, ly }, { W * 0.5f + hw, ly + 0.1f * u + 1.0f }, Fade(kTAcc, a), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, 0), Fade(kTAcc, a));
+	fg->AddRectFilledMultiColor({ W * 0.5f - hw, ly }, { W * 0.5f, ly + 0.1f * u + 1.0f }, (g_tmNew ? IM_COL32(120, 235, 145, 0) : IM_COL32(255, 122, 60, 0)), Fade(kTAcc, a), Fade(kTAcc, a), (g_tmNew ? IM_COL32(120, 235, 145, 0) : IM_COL32(255, 122, 60, 0)));
+	fg->AddRectFilledMultiColor({ W * 0.5f, ly }, { W * 0.5f + hw, ly + 0.1f * u + 1.0f }, Fade(kTAcc, a), (g_tmNew ? IM_COL32(120, 235, 145, 0) : IM_COL32(255, 122, 60, 0)), (g_tmNew ? IM_COL32(120, 235, 145, 0) : IM_COL32(255, 122, 60, 0)), Fade(kTAcc, a));
 }
 
 // the keys along the foot, both ways (pad or keyboard, whichever was touched last): a key in a small gold frame, then what it
@@ -126,8 +160,8 @@ int TmAsk(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, const
 	const float W = size.x, H = size.y, u = TU(size);
 	fg->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 2, 1, static_cast<int>(170 * a)));
 	const float tw = std::max(TMeasure(HFB(), 2.0f * u, a_text, 0.12f).x, TMeasure(Inter(), 1.05f * u, a_sub).x);
-	TShade(fg, { W * 0.5f - tw * 0.5f - 3.0f * u, H * 0.40f - 1.5f * u }, { W * 0.5f + tw * 0.5f + 3.0f * u, H * 0.58f }, 4.0f * u, a);
-	TTextC(fg, HFB(), 2.0f * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(232, 90, 40, static_cast<int>(90 * a)), 0.06f * u);
+	TmPanel(fg, { W * 0.5f - tw * 0.5f - 3.0f * u, H * 0.40f - 1.5f * u }, { W * 0.5f + tw * 0.5f + 3.0f * u, H * 0.58f }, 4.0f * u, a);
+	TTextC(fg, HFB(), 2.0f * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(TGR, TGG, TGB, static_cast<int>(90 * a)), 0.06f * u);
 	if (!a_sub.empty()) TTextC(fg, Inter(), 1.05f * u, W * 0.5f, H * 0.40f + 3.0f * u, Fade(kTTxt, 0.85f * a), a_sub);
 	a_focus = std::clamp(a_focus + in.sides + in.moves, 0, 1);
 	bool hy = false, hn = false;
@@ -151,8 +185,8 @@ int TmChoose(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, co
 	const float w1 = TMeasure(HFB(), 1.6f * u, a_one, 0.35f).x, w2 = TMeasure(HFB(), 1.6f * u, a_two, 0.35f).x;
 	const float gap = 5.0f * u, span = w1 + gap + w2;
 	const float tw = std::max({ TMeasure(HFB(), 2.0f * u, a_text, 0.12f).x, TMeasure(Inter(), 1.05f * u, a_sub).x, span });
-	TShade(fg, { W * 0.5f - tw * 0.5f - 3.0f * u, H * 0.40f - 1.5f * u }, { W * 0.5f + tw * 0.5f + 3.0f * u, H * 0.58f }, 4.0f * u, a);
-	TTextC(fg, HFB(), 2.0f * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(232, 90, 40, static_cast<int>(90 * a)), 0.06f * u);
+	TmPanel(fg, { W * 0.5f - tw * 0.5f - 3.0f * u, H * 0.40f - 1.5f * u }, { W * 0.5f + tw * 0.5f + 3.0f * u, H * 0.58f }, 4.0f * u, a);
+	TTextC(fg, HFB(), 2.0f * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(TGR, TGG, TGB, static_cast<int>(90 * a)), 0.06f * u);
 	if (!a_sub.empty()) TTextC(fg, Inter(), 1.05f * u, W * 0.5f, H * 0.40f + 3.0f * u, Fade(kTTxt, 0.85f * a), a_sub);
 	a_focus = std::clamp(a_focus + in.sides + in.moves, 0, 1);
 	bool h1 = false, h2 = false;
@@ -357,7 +391,7 @@ bool TmLoad(ImDrawList* fg, ImVec2 size, float now, float dt, float a, ImVec2 cu
 		if (lit) {
 			const float pl = 0.8f + 0.2f * std::sin(now * 3.0f);
 			const int   al = static_cast<int>((on ? 52 : 22) * pl * a);
-			fg->AddRectFilledMultiColor({ listL, y }, { listR, y + rowH - 0.3f * u }, IM_COL32(255, 122, 60, al), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, al));
+			fg->AddRectFilledMultiColor({ listL, y }, { listR, y + rowH - 0.3f * u }, IM_COL32(255, 122, 60, al), (g_tmNew ? IM_COL32(120, 235, 145, 0) : IM_COL32(255, 122, 60, 0)), (g_tmNew ? IM_COL32(120, 235, 145, 0) : IM_COL32(255, 122, 60, 0)), IM_COL32(255, 122, 60, al));
 			if (on) fg->AddRectFilled({ listL, y + 0.4f * u }, { listL + 0.22f * u, y + rowH - 0.7f * u }, Fade(kTAcc, a));
 		} else {
 			fg->AddLine({ listL + 1.4f * u, y + rowH - 0.15f * u }, { listR - 1.4f * u, y + rowH - 0.15f * u }, IM_COL32(220, 207, 185, static_cast<int>(26 * a)), 1.0f);
@@ -876,7 +910,7 @@ bool TmSettings(ImDrawList* fg, ImVec2 size, float now, float a, ImVec2 cur, boo
 		const bool lit = i == sel;
 		if (lit) {
 			const float pl = 0.8f + 0.2f * std::sin(now * 3.0f);
-			fg->AddRectFilledMultiColor({ colL, y - 0.4f * u }, { colR, y + rowH - 0.5f * u }, IM_COL32(255, 122, 60, static_cast<int>(40 * pl * a)), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, 0), IM_COL32(255, 122, 60, static_cast<int>(40 * pl * a)));
+			fg->AddRectFilledMultiColor({ colL, y - 0.4f * u }, { colR, y + rowH - 0.5f * u }, IM_COL32(255, 122, 60, static_cast<int>(40 * pl * a)), (g_tmNew ? IM_COL32(120, 235, 145, 0) : IM_COL32(255, 122, 60, 0)), (g_tmNew ? IM_COL32(120, 235, 145, 0) : IM_COL32(255, 122, 60, 0)), IM_COL32(255, 122, 60, static_cast<int>(40 * pl * a)));
 			fg->AddRectFilled({ colL, y - 0.1f * u }, { colL + 0.22f * u, y + rowH - 0.8f * u }, Fade(kTAcc, a));
 		}
 		TText(fg, HF(), 1.2f * u, { colL + 1.4f * u, y + 0.1f * u }, Fade(lit ? kTAcc : kTInk, a), TmUpper(o.label), 0.16f);
@@ -1082,6 +1116,7 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 	auto* ui = RE::UI::GetSingleton();
 	auto  menu = ui ? ui->GetMenu(RE::MainMenu::MENU_NAME) : nullptr;
 	RE::GFxMovieView* mv = menu ? menu->uiMovie.get() : nullptr;
+	struct NewLook { NewLook() { g_tmNew = g_menu2; } ~NewLook() { g_tmNew = false, g_tmWords = false; } } newLook;   // (Dec 20: the pages in the new look)
 	static int page = 0, sel = -1, askFocus = 0, pendPress = -1;
 	static float pendT = 0.0f;
 	static float pageA = 0, askA = 0;
@@ -1179,6 +1214,7 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 		ImFont* const wf = m2 && g_cinzel ? g_cinzel : HF();
 		const float top = m2 ? H * 0.36f : H * 0.30f + kTallyTitleGap * u + 1.5f * u;
 		const float lx = W * 0.075f;
+		g_tmWords = true;   // (the main menu's own words keep their approved sizes)
 		const ImU32 wTxt = m2 ? IM_COL32(205, 214, 220, 235) : kTTxt, wAcc = m2 ? IM_COL32(242, 246, 250, 255) : kTAcc;
 		static std::vector<float> glow;
 		glow.resize(rows.size(), 0.0f);
@@ -1245,8 +1281,9 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 				const float hh = rowH * 0.12f;
 				TSoftBox(fg, { cx - half + 3.5f * u, cy - hh }, { cx + half - 3.5f * u, cy + hh }, 4.5f * u, rowH * 0.24f, hh, IM_COL32(0, 0, 0, 175), a);
 			}
-			TTextC(fg, HF(), fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, r.text, track, glow[i] > 0.02f ? IM_COL32(232, 90, 40, static_cast<int>(170 * glow[i] * br * in0 * wordsA)) : 0, 0.07f * fs * glow[i]);
+			TTextC(fg, HF(), fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, r.text, track, glow[i] > 0.02f ? IM_COL32(TGR, TGG, TGB, static_cast<int>(170 * glow[i] * br * in0 * wordsA)) : 0, 0.07f * fs * glow[i]);
 		}
+		g_tmWords = false;
 		// (Noah, Nov 28: "The menu UI isnt working when I try to navigate") the word under a still mouse no longer takes the choice
 		// back from the keys every frame: it is the choice when the mouse moves onto it, or is clicked
 		if (hovered >= 0 && (mouse.on || click)) sel = hovered;
@@ -1276,8 +1313,15 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 		// (Noah, Dec 20: "I have to click it twice") Skyrim's own words are pressed only once its list reads the word chosen - pressed the
 		// same frame, the press went to the one chosen before. A tenth of a second at most, then pressed anyway
 		if (pendPress >= 0) {
+			static int held = 0;
 			pendT += dt;
-			if (MainListSel(lmv) == pendPress || pendT > 0.1f) PressMainList(lmv, pendPress, true), pendPress = -1;
+			const int now_sel = MainListSel(lmv);
+			held = now_sel == pendPress ? held + 1 : 0;
+			if (held < 2 && now_sel != pendPress) PressMainList(lmv, pendPress, false);   // (set again until it holds)
+			if (held >= 2 || pendT > 0.3f) {
+				logger::info("menu: pressing {} ({} held {} frames, list reads {})", pendPress, held >= 2 ? "choice" : "late", held, now_sel);
+				PressMainList(lmv, pendPress, true), pendPress = -1, held = 0;
+			}
 		}
 		// the keys at the foot
 		if (live) {

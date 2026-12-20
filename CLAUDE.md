@@ -1252,6 +1252,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   stay 1024 x 576 DXT1 (a book page shows them small); the Alchemist's picture keeps its emblem swap (classart_emblems.py reads the same).
   Installed with the game closed (Dec 20, ~18:50 UTC): build 85f1dea's plugin (the new menu scene and the one-click fix), the nine menu
   layers and his logo's four, and all 58 upscaled pictures.
+  (13:52) "at the main menu there are 7 stones and only 5 pillars visible" - his picks **Remove the 2 extra stones** (the two high ones painted
+  out, FSR fill) and **All 5 move, I fix smearing** (each cut clean down to its capital, lifted up to 7 px and back, never into the pillar;
+  its runes pulse with it - menu2_stones_glow.png). (13:54) "the main menu UI pop-ups still match the old main menu loading screen" and "I
+  still have to double click all of the menu buttons" - the log: a click on QUIT read LOAD in Skyrim's hidden list (moved off sideways only,
+  it still took the mouse's height) - now off below too, and the press waits until the list holds the choice 2 frames (logged "menu:
+  pressing"). The pages - his picks **Question boxes, Load page, Settings page, Co-op party panel**, the questions on a **Stone panel, green
+  cracks** (tools/menuplate.py PANEL=1: menu2_panel.png), choices **Like the menu words**: on the new menu (g_tmNew) HF/HFB are Cinzel (0.8
+  size, half tracking, to keep the columns), the palette silver with the curse's green, the chosen word on the stone plate.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

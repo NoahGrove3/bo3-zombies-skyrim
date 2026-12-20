@@ -44,11 +44,16 @@ img8 = np.clip(f, 0, 255).astype(np.uint8)
 smask = np.zeros((1440, 2560), np.uint8)
 lum = cv2.cvtColor(img8, cv2.COLOR_BGR2GRAY).astype(np.float32)
 grn = (Gc - np.maximum(Rc, Bc)) > 25
-CUT = {1: 797, 5: 806}   # (a stone sitting on a pillar's capital: nothing of the capital taken with it)
 # (Noah, Dec 19: "clean up the smearing around the Echo Altar's rune stones above the pillars") the two stones over the pillars stay
 # where they are, in the picture itself (nothing cut, nothing filled); the four in the open sky move, each carrying a feathered ring of the
 # sky round it so the filled hole under it never shows
-MOVES = [True, False, False, False, True, False, False]   # (Dec 20 picture: the two high in the open sky move; the five just over the pillars stay)
+# (Noah, Dec 20, 13:52: "there are 7 stones and only 5 pillars visible" - his picks "Remove the 2 extra stones" and "All 5 move, I fix
+# smearing") the two high ones (0, 4) painted out of the picture; the five over the pillars cut out clean - nothing of a capital taken (CAP:
+# the capital's top row under each) - and lifted UP off it and back (src/Hud.cpp), so a stone never sinks into its pillar
+REMOVE = {0, 4}
+MOVES = [False, True, True, True, False, True, True]
+CAP = {1: 797, 2: 761, 3: 764, 5: 806, 6: 807}
+CUT = dict(CAP)
 masks = []
 for i, (cx, cy, hw, hh) in enumerate(STONES):
     ell = (((xx - cx) / (hw + 9)) ** 2 + ((yy - cy) / (hh + 9)) ** 2) <= 1.0
@@ -61,25 +66,37 @@ for i, (cx, cy, hw, hh) in enumerate(STONES):
     if n > 1:
         keep = 1 + np.argsort(-st[1:, 4])[:1]
         part = np.isin(lab, keep).astype(np.uint8) * 255
+    # (Dec 20) its thin pointed tip down to the capital taken with it: grown into the darker pixels joined to it, never past the capital
+    loose = ((lum < bgl * 0.92) & ell).astype(np.uint8) * 255
+    if i in CUT: loose[CUT[i]:] = 0
+    for _ in range(14): part = cv2.dilate(part, np.ones((3, 3), np.uint8)) & loose | part
     cnts, _ = cv2.findContours(part, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     fill = np.zeros_like(part); cv2.drawContours(fill, cnts, -1, 255, -1)
+    if i in REMOVE: fill = np.maximum(fill, ell.astype(np.uint8) * 255)   # (a removed stone: its whole place filled)
     masks.append(fill)
     if MOVES[i]: smask = np.maximum(smask, fill)
-smask = cv2.morphologyEx(smask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-soft = cv2.GaussianBlur(smask.astype(np.float32), (0, 0), 1.2)
-# each moving stone's sprite: the stone, and round it a ring of its own sky fading out over 16 px (the hole under it is 8 px)
-dist = cv2.distanceTransform(255 - smask, cv2.DIST_L2, 5)
-ring = np.clip(1.0 - (dist - 9.0) / 8.0, 0, 1) * 255
-others = np.zeros_like(smask)
-for i, m in enumerate(masks):
-    if not MOVES[i]: others = np.maximum(others, cv2.dilate(m, np.ones((5, 5), np.uint8)))
-ring[others > 0] = 0
-alpha = np.maximum(soft, ring)
+smask = cv2.morphologyEx(smask, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+alpha = cv2.GaussianBlur(smask.astype(np.float32), (0, 0), 1.0)   # (the stone alone, a soft edge - no ring of sky that smeared the capitals)
 stones = np.dstack([img8, np.clip(alpha, 0, 255).astype(np.uint8)])
 cv2.imwrite(os.path.join(UI, 'menu2_stones.png'), stones)
-hole = cv2.dilate(smask, np.ones((17, 17), np.uint8))
-base = cv2.inpaint(img8, hole, 9, cv2.INPAINT_TELEA).astype(np.float32)
-
+# their runes' own light, to pulse with the stone as it moves (the altar's rune layer leaves the moving stones out)
+sg = np.clip(Gc - np.maximum(Rc, Bc) * 1.05 - 18, 0, 255) * (alpha / 255.0)
+sg = np.clip(sg * 1.8 + cv2.GaussianBlur(sg, (0, 0), 4) * 1.4, 0, 255)
+cv2.imwrite(os.path.join(UI, 'menu2_stones_glow.png'), np.dstack([np.full_like(sg, 140), np.full_like(sg, 255), np.full_like(sg, 110), sg]).astype(np.uint8))
+# the picture under them: each moving stone's own place, 5 px round and 9 px below (it lifts up to 7 px), never into its capital; the two
+# removed stones a little wider. Filled by FSR (texture-aware) so the mountains behind keep their grain
+hole = np.zeros_like(smask)
+for i, m in enumerate(masks):
+    if i in REMOVE:
+        hole = np.maximum(hole, cv2.dilate(m, np.ones((11, 11), np.uint8)))
+    elif MOVES[i]:
+        h = cv2.dilate(m, np.ones((11, 11), np.uint8))
+        for dy in range(1, 10): h = np.maximum(h, np.roll(m, dy, 0))
+        if i in CAP: h[CAP[i]:] = 0
+        hole = np.maximum(hole, h)
+fill = np.zeros_like(img8)
+cv2.xphoto.inpaint(img8, (hole == 0).astype(np.uint8) * 255, fill, cv2.xphoto.INPAINT_FSR_FAST)
+base = np.where(hole[..., None] > 0, fill, img8).astype(np.float32)
 base *= (1.0 - 0.32 * title)[..., None]
 cv2.imwrite(os.path.join(UI, 'menu2_base.jpg'), np.clip(base, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
 a = np.clip(aur * 2.2, 0, 255)
@@ -90,7 +107,7 @@ ALT = (1330, 620, 2010, 1090)   # x0 y0 x1 y1 of the altar in the 2560 picture
 box = np.zeros((1440, 2560), np.float32); box[ALT[1]:ALT[3], ALT[0]:ALT[2]] = 1
 box = cv2.GaussianBlur(box, (0, 0), 12)
 rune = np.clip(Gc - np.maximum(Rc, Bc) * 1.05 - 18, 0, 255) * box
-rune = cv2.GaussianBlur(rune, (0, 0), 1.0) * (1.0 - cv2.dilate(smask, np.ones((9, 9), np.uint8)) / 255.0)
+rune = cv2.GaussianBlur(rune, (0, 0), 1.0) * (1.0 - cv2.dilate(np.maximum(smask, hole), np.ones((9, 9), np.uint8)) / 255.0)   # (the moving stones and the removed ones left out)
 r = np.clip(rune * 1.8, 0, 255)
 cv2.imwrite(os.path.join(UI, 'menu2_runes.png'), np.dstack([np.full_like(r, 150), np.full_like(r, 255), np.full_like(r, 120), r]).astype(np.uint8))
 # the runes' light spilling round them (laid on as light, breathing with them): two soft blurs of the runes, its green the same
@@ -122,7 +139,7 @@ for i in range(0, len(ag), 40):
     lines.append('\t\t' + ', '.join(str(int(v)) for v in ag[i:i + 40]) + ',')
 lines.append('\t};')
 lines.append('\tstruct Stone { float cx, cy, hw, hh; bool moves; };')
-lines.append('\tinline constexpr Stone kStones[] = { ' + ', '.join(f'{{ {a}.0f, {b}.0f, {c}.0f, {e}.0f, {str(m).lower()} }}' for (a, b, c, e), m in zip(STONES, MOVES)) + ' };')
+lines.append('\tinline constexpr Stone kStones[] = { ' + ', '.join(f'{{ {a}.0f, {b}.0f, {c}.0f, {e}.0f, {str(m).lower()} }}' for k, ((a, b, c, e), m) in enumerate(zip(STONES, MOVES)) if k not in REMOVE) + ' };')
 lines.append(f'\tconstexpr float kDragon[4] = {{ {DRAGON[0]}.0f, {DRAGON[1]}.0f, {DRAGON[2]}.0f, {DRAGON[3]}.0f }};   // centre x y, radii x y')
 lines.append(f'\tconstexpr float kAltar[4] = {{ {ALT[0]}.0f, {ALT[1]}.0f, {ALT[2]}.0f, {ALT[3]}.0f }};')
 lines.append('}')

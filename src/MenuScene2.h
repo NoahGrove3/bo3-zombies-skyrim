@@ -480,7 +480,7 @@ namespace menu2 {
 		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	};
 	struct Stone { float cx, cy, hw, hh; bool moves; };
-	inline constexpr Stone kStones[] = { { 1409.0f, 681.0f, 20.0f, 34.0f, true }, { 1412.0f, 764.0f, 19.0f, 34.0f, false }, { 1539.0f, 728.0f, 15.0f, 29.0f, false }, { 1787.0f, 732.0f, 15.0f, 28.0f, false }, { 1872.0f, 692.0f, 17.0f, 33.0f, true }, { 1869.0f, 772.0f, 18.0f, 35.0f, false }, { 1973.0f, 776.0f, 13.0f, 29.0f, false } };
+	inline constexpr Stone kStones[] = { { 1412.0f, 764.0f, 19.0f, 34.0f, true }, { 1539.0f, 728.0f, 15.0f, 29.0f, true }, { 1787.0f, 732.0f, 15.0f, 28.0f, true }, { 1869.0f, 772.0f, 18.0f, 35.0f, true }, { 1973.0f, 776.0f, 13.0f, 29.0f, true } };
 	constexpr float kDragon[4] = { 1660.0f, 80.0f, 380.0f, 75.0f };   // centre x y, radii x y
 	constexpr float kAltar[4] = { 1330.0f, 620.0f, 2010.0f, 1090.0f };
 }
