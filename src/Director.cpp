@@ -30,6 +30,7 @@ namespace coa
 			float           still{ 0 };     // seconds it has barely moved while out of reach
 			bool            freed{ false }; // (its graph already set back once from the emerge's animation-driven state)
 			float           idleNear{ 0 };  // seconds it has stood by you without swinging (wedged in a rock or a pillar)
+			int             reburied{ 0 };  // (Dec 20) times it has been set down again near you for being stuck
 			float           ability{ 4.0f };   // Iron Reaper: next reap / Necromancer: next summon
 			float           windup{ -1.0f };   // Iron Reaper: seconds until the telegraphed sweep lands
 			float           mounted{ 0 };      // the extra speed it has while the player rides (MountChase)
@@ -4235,6 +4236,14 @@ namespace coa
 							here.z, a_player->GetPositionZ(), nav ? nav->GetFormEditorID() : "");
 					}
 					relocGap = 2.5f, s.stuck = 0, s.stall = 0, s.still = 0, s.idleNear = 0, s.lastDist = -1;  // (no more than one set down every 2.5 s)
+					// (Dec 20, the test at Riverwood: the wave's last one, caught between its two cells, was set down near you and stuck again
+					// over and over for minutes - the 2-minute watchdog leaves one near you alone, so the wave never ended) set down three
+					// times already and stuck again: it crumbles, and the wave goes on without it
+					if (++s.reburied > 3 && !boss) {
+						logger::info("night: {} stuck again after {} set-downs - it crumbles", gen::kEnemies[s.enemy].id, s.reburied - 1);
+						Vanish(a.get());
+						continue;
+					}
 					Resurface(a.get(), a_player);
 					s.lastPos = a->GetPosition();
 					logger::info("night: {} {} ({:.0f} away) - risen again near you", gen::kEnemies[s.enemy].id, wedged ? "wedged in stone beside you" : pinned ? "caught on something" : "not getting closer", dist);

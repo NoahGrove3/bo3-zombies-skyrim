@@ -323,6 +323,15 @@ namespace Props
 				a_local = host == c.n ? c.l : host->world.Invert() * (c.n->world * c.l);
 			}
 		}
+		if (!found) {   // (Dec 20: Chain Lightning's beam found no hand - what was near, and how far)
+			static float said = 0;
+			if (const float now = static_cast<float>(RE::GetDurationOfApplicationRunTime()) * 0.001f; now - said > 2.0f) {
+				said = now;
+				std::string ln;
+				for (auto& c : cs) { const RE::NiPoint3 w = c.n->world * c.l; ln += fmt::format(" {} {:.0f}/{:.0f}", c.n->name.c_str(), w.GetDistance(a_near), (first ? ViewmodelToWorld(w) : w).GetDistance(a_near)); }
+				logger::info("beam: no hand near its start ({:.0f} {:.0f} {:.0f}, {} view):{}", a_near.x, a_near.y, a_near.z, first ? "first" : "third", ln);
+			}
+		}
 		return found;
 	}
 	// lays the pieces (one model each) from the hand to b; false when no hand holds it (the caller lays it the old way)

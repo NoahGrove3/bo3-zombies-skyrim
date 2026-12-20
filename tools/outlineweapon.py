@@ -1931,7 +1931,7 @@ SOLID = {k: dict(mode='blade', bk=v) for k, v in {
     'necroscythe': 0.16, 'bonegreatblade': 0.18, 'bane': 0.18, 'javelin': 0.2, 'pistonlance': 0.3, 'whisperedge': 0.16, 'fallenstar': 0.2,
     'eclipse': 0.18, 'dragonslayer': 0.2, 'glacier': 0.14, 'sacrifice': 0.18, 'rapier': 0.3, 'mistblade': 0.2, 'windcutter': 0.15,
     'riverstone': 0.16, 'wyrmtooth': 0.2, 'bonereaper': 0.16, 'nightcaller': 0.15, 'griefblade': 0.15, 'stormblade': 0.16}.items()}
-SOLID['dragonslayer']['fit'] = 0.45   # (a katana's tsuba: a plate, thinner than the grip)
+SOLID['dragonslayer']['fit'] = 0.7   # (a katana's tsuba: a plate, thinner than the grip; Dec 20 "Keep circle, cleaner" - thicker, so the ring and dragon read in 3D)
 SOLID['pistonlance']['cut'] = 45.0; SOLID['javelin']['cut'] = 26.0; SOLID['fallenstar']['cut'] = 5.0   # (no guard: the spearhead's broad base and the dagger's swelling blade are blade)
 SOLID.update({k: dict(mode='block', depth=v) for k, v in {'arcanemaul': 0.55, 'keyhammer': 0.5, 'fushammer': 0.55}.items()})   # (Dec 18: "Head too deep / boxy")
 

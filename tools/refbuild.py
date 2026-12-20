@@ -122,6 +122,10 @@ SYM = {'eclipse', 'mistblade', 'griefblade'}
 # a blade whose edges the drawn fire ate into: its edges read row by row above the guard, their dips filled (a running maximum of its
 # width) and both edges smoothed - one clean curve from guard to point (the Dragon Slayer's katana)
 SMOOTHBLADE = {'dragonslayer'}
+# (Dec 20, his pick "Keep circle, cleaner": the Dragon Slayer's tsuba "looks strange" - it is pierced openwork in his picture, a gold ring with
+# the dragon coiled inside and the backdrop showing through, but the outline's holes were filled and those gaps painted solid) inside the ring's
+# oval (centre x, y, radii in his picture's pixels) every gap that shows the backdrop - grey, or the backdrop's own shadow - is cut out again
+OPENWORK = {'dragonslayer': (838, 346, 44, 53)}
 
 
 def bgcut(im, thr=24.0, nored=False):
@@ -221,6 +225,20 @@ def main(keys):
         m = m1 if (m1.sum() > 0.75 * m2.sum() or key in DRAWN) else m2
         if key == 'rapier': m = m2   # (Dec 18, his new picture on a flat grey: the matte lost the blade's dark face - the backdrop's own difference is exact)
         if key in MASKFIX: m = fixmask(key, im, m)
+        if key in OPENWORK:
+            cx_, cy_, rx_, ry_ = OPENWORK[key]
+            f_ = im.astype(np.float32); H_, W_ = f_.shape[:2]
+            side_ = np.concatenate([f_[:, :12], f_[:, -12:]], 1)
+            lbg_ = cv2.GaussianBlur(np.median(side_, 1).reshape(H_, 1, 3), (1, 0), 25).reshape(H_, 1, 3).mean(-1)
+            lum_ = f_.mean(-1); sat_ = f_.max(-1) - f_.min(-1)
+            yy_, xx_ = np.mgrid[0:H_, 0:W_]
+            ins_ = ((xx_ - cx_) / rx_) ** 2 + ((yy_ - cy_) / ry_) ** 2 < 1
+            gap_ = cv2.morphologyEx(((sat_ < 24) & (lum_ > 30) & (lum_ < lbg_ + 18) & ins_).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+            n_, lab_, st_, _ = cv2.connectedComponentsWithStats(gap_)
+            gap_ = np.isin(lab_, [i for i in range(1, n_) if st_[i, 4] >= 18])
+            gap_ = cv2.morphologyEx(gap_.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)).astype(bool)
+            m = m & ~gap_
+            print(key, 'openwork: cut', int(gap_.sum()), 'px of gaps in the tsuba')
         ys, xs = np.where(m); pad = 10
         y0, y1, x0, x1 = max(0, ys.min() - pad), min(im.shape[0], ys.max() + pad + 1), max(0, xs.min() - pad), min(im.shape[1], xs.max() + pad + 1)
         c, mc = np.rot90(im[y0:y1, x0:x1], k).copy(), np.rot90(m[y0:y1, x0:x1], k).copy()

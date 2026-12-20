@@ -3,7 +3,7 @@ Each weapon's game model (its solid shapes, as the game draws them: diffuse, nor
 in Blender's Cycles turning once, his picture on the left. Runs headless (the bpy module) in the workspace.
 
     python3 tools/blendturn.py [key ...]          (no keys: all of tools/weaponvfx.py WEAP)
-    env FRAMES (48), RES (1080 high), SPP (24 samples, denoised)
+    env FRAMES (48), RES (1080 high), SPP (24 samples, denoised), FOCUS="y,size" (a close look at one part), KEEP=1 (keep the frames)
 Out: build/blendturn/clip_<key>.mp4 and build/blendturn/still_<key>.png (the first frame)."""
 import math, os, pathlib, subprocess, sys
 import numpy as np
@@ -80,6 +80,9 @@ def scene_for(key, model):
     co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co)
     dist = size * 2.75
     co.location = (0, -dist, size * 0.06); co.rotation_euler = (math.radians(88.5), 0, 0)
+    if os.environ.get('FOCUS'):   # (Dec 20: a close look at one part - FOCUS="<height on the weapon (its own y)>,<size to frame>")
+        fy_, fs_ = [float(v) for v in os.environ['FOCUS'].split(',')]
+        co.location = (0, -fs_ * 2.75, fy_ - c[1]); co.rotation_euler = (math.radians(90), 0, 0)
     sc.camera = co
     for nm, loc, en, col in (('key', (-0.6, -1.0, 0.9), 4.0, (1.0, 0.97, 0.92)), ('rim', (0.9, 0.9, 0.5), 5.0, (0.85, 0.9, 1.0)),
                              ('fill', (1.0, -0.6, -0.2), 1.3, (1.0, 1.0, 1.0))):
