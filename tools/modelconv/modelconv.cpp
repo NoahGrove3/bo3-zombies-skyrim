@@ -195,6 +195,7 @@ int main(int argc, char** argv)
 				nif.SetTextureSlot(shape, t2, 2);
 				sh->SetShaderType(BSLSP_GLOWMAP);
 				sh->shaderFlags2 |= SLSF2_GLOW_MAP;
+				sh->shaderFlags1 |= SLSF1_OWN_EMIT;   // (Dec 20: without it Skyrim never adds the glow map's light - none of ours had ever lit in game)
 				sh->emissiveColor = mat.emit;
 				sh->emissiveMultiple = mat.emitMult;
 			}
