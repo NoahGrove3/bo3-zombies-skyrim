@@ -1284,6 +1284,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   **"Yes, test in my game and test EVERYTHING not just what I found in today's playtest"** (I launch his game while he works, test with the
   real buttons, fix, and close it before he is home). His two altar chapter pictures: references/cards/codex_echoaltars.png,
   codex_wakingaltar.png (installed).
+- **The Dec 20 test pass (while he worked), found and fixed:** none of our glow maps had ever lit in game - modelconv never set
+  Own_Emit on the shader (vanilla glow meshes carry it): tools/modelconv/ownemit sets it on every glow-mapped shader (run on all
+  assets and on his installed Meshes\CurseOfAlduin, 155 files; list in D:\un_tmp\backup_dec20_ownemit), modelconv sets it from now on
+  (other tools that make glow-mapped parts: run ownemit after them). World-space particle systems on a held model pulled the body's
+  bound to the world origin (the invisible sickle blade and his invisible body): src/WeaponFx.cpp LocalizePsys keeps every PSYS_/CoatLook
+  system in its weapon's space, every frame, and takes the old EME_/EMC_ emitter points off. The old fitted art shells (ArtFor) never hang
+  on models under CurseOfAlduin\ (the katana's yellow wash). Tablet throwables (Fallen Star, Fetish) found by the hand they're in
+  (Tablet ThrowIndex). Tablet AdoptLooks treats every CurseOfAlduin\ model as ours (Rimewick/Riverstone/Eclipse were on lent models).
+  The Piston Lance a pike (Dragonbone Pike's moveset). The test kit gives only the pool's weapons.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
