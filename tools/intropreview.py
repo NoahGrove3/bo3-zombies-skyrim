@@ -21,7 +21,7 @@ TL = dict(
     embers=(0.0, 1.6),  # faint green embers drift in
     dust=(0.6, 4.6),    # stone dust spirals in and lands (centre first)
     cracks=(4.4, 5.6),  # the cracks light, centre outward
-    runes=(5.4, 6.8),   # the ring's runes light round the ring from the top
+    runes=(3.5, 6.85),  # (01:43) the runes light round the ring from the moment the ring itself shows, all lit just before the drop
     eyes=(6.99, 7.5),   # the eyes flare - on the music's beat drop (Noah, Dec 20 00:47: "as soon as these eyes get lit up, that's when
     title=(6.99, 7.6),  # the text should show up as well, so that it's synced on the beat drop") - THE CURSE OF ALDUIN slams in with them
                         # in a burst of stone dust and green sparks (01:00, his picks "Burst of dust", "Green embers rising", "Whole letters glow"),
@@ -101,6 +101,18 @@ def mistlayer(seed, sx, sy):
     big = cv2.GaussianBlur(big, (0, 0), sx * 0.6, sigmaY=sy * 0.6)
     return np.clip((big - 0.35) * 1.8, 0, 1)
 MIST1, MIST2 = mistlayer(11, 64, 16), mistlayer(23, 40, 10)
+# the background fog: soft billows, seamless both ways (filtered in frequency, so it wraps with no seam), made at a quarter size
+def foglayer(seed, beta):
+    h, w = H // 4, W // 4
+    f = np.fft.fft2(np.random.default_rng(seed).standard_normal((h, w)))
+    ky, kx = np.meshgrid(np.fft.fftfreq(h) * h, np.fft.fftfreq(w) * w, indexing='ij')
+    k = np.sqrt((kx / 1.6) ** 2 + ky ** 2)   # (a little wider than tall: banks, not stripes)
+    k[0, 0] = 1
+    n = np.real(np.fft.ifft2(f / k ** beta)).astype(np.float32)
+    n = (n - n.min()) / (n.max() - n.min())
+    n = np.clip((n - 0.30) / 0.55, 0, 1) ** 1.4
+    return cv2.resize(np.tile(n, (2, 2)), (W * 2, H * 2), interpolation=cv2.INTER_CUBIC)   # (tiled 2x2: rolled windows never meet an edge)
+FOG1, FOG2 = foglayer(31, 1.35), foglayer(47, 1.15)
 th_ = np.nonzero(title[..., 3].max(1) > 0.3)[0]
 TBOT = th_.max() if len(th_) else int(H * 0.8)
 MISTBAND = (np.exp(-((yy - (TBOT + 26)) / 26.0) ** 2) * np.exp(-((xx - TCX) / (W * 0.30)) ** 4)).astype(np.float32)
@@ -166,6 +178,19 @@ def frame(t):
     w0, w1 = TL['world']
     if T > w0:
         img += world * ease((T - w0) / (w1 - w0))
+    # (01:43: "remove the fog under the letters. I was thinking the fog would be in the background that slowly pours in when the particles
+    # start forming the logo at the very beginning") a dark green fog behind everything, pouring up from below as the dust starts, rolling
+    # slowly; it goes as the black lifts off the game (01:10: "the fog should fade in sync with the black background fading out")
+    d0 = TL['dust'][0]; w0, w1 = TL['world']
+    fa = ease((T - d0) / 1.2) * (1 - ease((T - w0) / (w1 - w0)))
+    if fa > 0:
+        pour = ease((T - d0) / 4.5)                              # the front climbing from the bottom of the screen
+        front = np.clip(((yy / H) - (1.0 - 1.15 * pour)) / 0.35, 0, 1)
+        x1, y1 = int(T * 16) % W, int(T * 3) % H          # two layers rolling slowly opposite ways, the near one a little faster
+        x2, y2 = int(-T * 26) % W, int(T * 5) % H
+        m = 0.6 * FOG1[y1:y1 + H, x1:x1 + W] + 0.5 * FOG2[y2:y2 + H, x2:x2 + W]
+        dens = np.clip((0.30 + 0.70 * (yy / H)) * front * m * fa, 0, 1)
+        img += np.array([0.08, 0.17, 0.11], np.float32)[None, None, :] * dens[..., None] * 1.3
     # the stone: each pixel there once its dust has landed, gone again as it comes apart (drawn in the logo's own space, then zoomed)
     Z = zoom(T)
     vis = ease((T - land) / 0.35) * (1 - ease((T - leave) / 0.45))
@@ -184,7 +209,7 @@ def frame(t):
     # the runes (01:25: "I want the runes to have a brighter glow when they're filling up, and then pulse when the eyes light up, so it
     # all matches"): each flares bright as it lights round the ring, they hold lit, then from the eyes on they flare and pulse with them
     r0, r1 = TL['runes']
-    tl_ = r0 + (r1 - r0) * ang
+    tl_ = np.maximum(r0 + (r1 - r0) * ang, land + 0.35)
     rl = ease((T - tl_) / 0.2) * (1.0 + 1.6 * np.exp(-np.maximum(T - tl_, 0) * 3.0))
     rl = rl * (ef if T >= e0 else 1.0) * (1 - ease((T - leave) / 0.3))
     ll += runes[..., :3] * (runes[..., 3] * rl)[..., None] * 3.0
@@ -219,15 +244,6 @@ def frame(t):
                 cx = x0 + (x1 - x0) * ease(u)
                 band = np.exp(-((xx - cx - (yy - TCY) * 0.35) / (W * 0.035)) ** 2) * math.sin(math.pi * u)
                 light += np.array([0.75, 1.0, 0.8], np.float32)[None, None, :] * (ti[..., 3] * ta * band)[..., None] * 0.9
-    # (01:10, his pick C) a thin band of dark green mist drifting slowly beneath the letters, never over them: it fades in with the
-    # title and fades out in sync with the black lifting off the game
-    t0 = TL['title'][0]; w0, w1 = TL['world']
-    ma = ease((T - t0) / 1.4) * (1 - ease((T - w0) / (w1 - w0)))
-    if ma > 0:
-        sh1, sh2 = int(T * 22) % W, int(-T * 14) % W
-        m = 0.55 * np.roll(MIST1, sh1, axis=1) + 0.45 * np.roll(MIST2, sh2, axis=1)
-        a = np.clip(m * MISTBAND * ma, 0, 1)
-        img += np.array([0.10, 0.30, 0.15], np.float32)[None, None, :] * a[..., None] * 1.6
     img += bloom(light, 0.9) * 1.0
     # the dust in flight: a spiral that tightens as it lands, the grains brightening as they slow
     p = (T - (gland - gdur)) / gdur
