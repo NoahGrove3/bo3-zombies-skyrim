@@ -1170,10 +1170,40 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 	if (n > 0 && wordsA > 0.01f) {
 		const float W = size.x, H = size.y, u = TU(size);
 		const float fs = 1.3f * u, track = 0.42f, rowH = 2.15f * u;
-		const float top = H * 0.30f + kTallyTitleGap * u + 1.5f * u;
+		// (Noah, Dec 20, 12:43: "the menu looks wrong" - the Dec 19 layout had been built into TallyMenuWords, which this menu never
+		// uses, so the words stood in the middle in orange on the black band) the new scene's words: a column down the left under the
+		// logo, Cinzel, pale silver, the chosen one bright silver lit curse green and stepping right, on the carved stone plate that
+		// glides to it (his Dec 19 picks: Stone plate, Silver lit green, Slides to the word, Word steps right, Sound on move)
+		const bool m2 = g_menu2;
+		ImFont* const wf = m2 && g_cinzel ? g_cinzel : HF();
+		const float top = m2 ? H * 0.36f : H * 0.30f + kTallyTitleGap * u + 1.5f * u;
+		const float lx = W * 0.075f;
+		const ImU32 wTxt = m2 ? IM_COL32(205, 214, 220, 235) : kTTxt, wAcc = m2 ? IM_COL32(242, 246, 250, 255) : kTAcc;
 		static std::vector<float> glow;
 		glow.resize(rows.size(), 0.0f);
 		const bool live = page == 0 && !question && !g_partyOpen;
+		if (m2 && g_m2Plate) {
+			static float plateY = -1.0f;
+			static int lastSel = -1;
+			if (live && sel != lastSel && lastSel >= 0 && openT > 0.7f) Audio::Ui(gen::Sound::sx_menu_move, 0.7f);
+			lastSel = sel;
+			float capMid = fs * 0.55f;
+			if (auto* bk = wf->GetFontBaked(fs)) if (auto* gl = bk->FindGlyph('O')) capMid = (gl->Y0 + gl->Y1) * 0.5f;
+			const float want = top + rowH * static_cast<float>(sel) + capMid;
+			if (plateY < 0.0f || openT < 0.7f) plateY = want;
+			else plateY += (want - plateY) * std::min(1.0f, dt * 14.0f);
+			const float colW = TMeasure(wf, fs, "CO-OP PARTY", track).x;
+			const float ps = (colW + 6.0f * u) / 1480.0f;   // (the bar 1480 x 210 in its 1600 x 320 picture)
+			const ImVec2 p0{ lx - 2.8f * u - 60.0f * ps, plateY - 145.0f * ps }, p1{ p0.x + 1600.0f * ps, p0.y + 320.0f * ps };
+			const float pin = std::clamp((openT - 0.6f) / 0.45f, 0.0f, 1.0f) * wordsA * (live ? 1.0f : 0.35f);
+			const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f), gp = (0.45f + 0.55f * pulse * pulse) * pin;
+			fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Plate)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * pin)));
+			if (g_m2PlateGlow) {
+				fg->AddCallback(AddOn, nullptr);
+				fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2PlateGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * std::clamp(gp, 0.0f, 1.0f))));
+				fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+			}
+		}
 		static TmMouse mouse;
 		if (live) mouse.Note(cur, in);
 		// keys: up / down, skipping what can't be chosen
@@ -1189,18 +1219,24 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 		for (int i = 0; i < n; ++i) {
 			const auto& r = rows[i];
 			const float y = top + rowH * static_cast<float>(i);
-			const float tw = TMeasure(HF(), fs, r.text, track).x;
+			const float tw = TMeasure(wf, fs, r.text, track).x;
 			const float hw = std::max(tw * 0.5f + 1.4f * u, 7.0f * u);
-			if (live && !r.disabled && cur.x >= W * 0.5f - hw && cur.x <= W * 0.5f + hw && cur.y >= y - 0.3f * u && cur.y < y + rowH - 0.3f * u) hovered = i;
+			const float hx0 = m2 ? lx - 1.4f * u : W * 0.5f - hw, hx1 = m2 ? lx + tw + 1.4f * u : W * 0.5f + hw;
+			if (live && !r.disabled && cur.x >= hx0 && cur.x <= hx1 && cur.y >= y - 0.3f * u && cur.y < y + rowH - 0.3f * u) hovered = i;
 			glow[i] += ((i == sel && live ? 1.0f : 0.0f) - glow[i]) * std::min(1.0f, dt * 10.0f);
 			const float in0 = std::clamp((openT - 0.6f - 0.08f * static_cast<float>(i)) / 0.45f, 0.0f, 1.0f);
 			const float ease = 1.0f - (1.0f - in0) * (1.0f - in0);
-			const ImU32 base = r.disabled ? IM_COL32(150, 140, 125, 150) : kTTxt;
-			auto mix = [&](int sh) { const float x0 = static_cast<float>((base >> sh) & 0xFF), x1 = static_cast<float>((kTAcc >> sh) & 0xFF); return static_cast<ImU32>(x0 + (x1 - x0) * glow[i]) << sh; };
+			const ImU32 base = r.disabled ? IM_COL32(150, 140, 125, 150) : wTxt;
+			auto mix = [&](int sh) { const float x0 = static_cast<float>((base >> sh) & 0xFF), x1 = static_cast<float>((wAcc >> sh) & 0xFF); return static_cast<ImU32>(x0 + (x1 - x0) * glow[i]) << sh; };
 			const ImU32 col = Fade(mix(IM_COL32_R_SHIFT) | mix(IM_COL32_G_SHIFT) | mix(IM_COL32_B_SHIFT) | mix(IM_COL32_A_SHIFT), in0 * wordsA * (question ? 0.35f : 1.0f));
 			const float br = 0.8f + 0.2f * std::sin(now * 3.0f);
 			// (Noah, Dec 3: "give the menu buttons a black background, a gradient, when hovering over the selected menu button") a band of
 			// black behind the chosen word, fading out to both sides and softly above and below - no hard edge anywhere
+			if (m2) {   // (the new scene: the stone plate stands behind the chosen word - no black band)
+				const float wa = in0 * wordsA * (question ? 0.35f : 1.0f);
+				TText(fg, wf, fs, { lx + (1.0f - ease) * -0.8f * u + glow[i] * 0.9f * u, y }, col, r.text, track, glow[i] > 0.02f ? IM_COL32(90, 255, 120, static_cast<int>(255 * glow[i] * br * wa)) : 0, 0.8f * u * glow[i]);
+				continue;
+			}
 			if (glow[i] > 0.01f) {
 				const float a = glow[i] * in0 * wordsA * (question ? 0.35f : 1.0f);
 				const float cx = W * 0.5f, cy = y + (1.0f - ease) * 0.6f * u + fs * 0.5f, half = tw * 0.5f + 4.5f * u;
