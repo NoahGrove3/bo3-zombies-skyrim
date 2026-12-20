@@ -1931,6 +1931,7 @@ SOLID = {k: dict(mode='blade', bk=v) for k, v in {
     'necroscythe': 0.16, 'bonegreatblade': 0.18, 'bane': 0.18, 'javelin': 0.2, 'pistonlance': 0.3, 'whisperedge': 0.16, 'fallenstar': 0.2,
     'eclipse': 0.18, 'dragonslayer': 0.2, 'glacier': 0.14, 'sacrifice': 0.18, 'rapier': 0.3, 'mistblade': 0.2, 'windcutter': 0.15,
     'riverstone': 0.16, 'wyrmtooth': 0.2, 'bonereaper': 0.16, 'nightcaller': 0.15, 'griefblade': 0.15, 'stormblade': 0.16}.items()}
+SOLID['bane'].update(hmax=6.5, hk=0.8)   # (Dec 20: the Bane's guard and skull given depth)
 SOLID['dragonslayer']['fit'] = 0.7   # (a katana's tsuba: a plate, thinner than the grip; Dec 20 "Keep circle, cleaner" - thicker, so the ring and dragon read in 3D)
 SOLID['pistonlance']['cut'] = 45.0; SOLID['javelin']['cut'] = 26.0; SOLID['fallenstar']['cut'] = 5.0   # (no guard: the spearhead's broad base and the dagger's swelling blade are blade)
 SOLID.update({k: dict(mode='block', depth=v) for k, v in {'arcanemaul': 0.55, 'keyhammer': 0.5, 'fushammer': 0.55}.items()})   # (Dec 18: "Head too deep / boxy")
@@ -2095,8 +2096,11 @@ def solidify(key, body, isb, nf, grip, cfg):
     # the grip's own radius (a turned ring's |z| has its median at 0.707 of it)
     if grip is not None: gr = float(np.median(np.abs(grip['V'][:, 2]))) / 0.707
     else: gr = w['body']
-    Hg = float(np.clip(gr * 0.95, 0.8, 3.2)) * cfg.get('fit', 1.0)
-    Hloc = np.clip(dloc * 1.15, 0.4 * Hg, Hg)
+    # (Dec 20, his: Alduin's Bane "doesn't look 3D around the hilt" - its wide wing guard and dragon skull were a 4.6-unit plate, gone
+    # edge-on) hmax/hk: fittings allowed thicker than the grip, their depth growing with the distance in from their outline - a domed
+    # skull in the middle, the wings tapering thin to their tips
+    Hg = float(np.clip(gr * 0.95, 0.8, cfg.get('hmax', 3.2))) * cfg.get('fit', 1.0)
+    Hloc = np.clip(dloc * cfg.get('hk', 1.15), 0.4 * Hg, Hg)
     hr_f = 0.72 * Hloc; cf = 0.35
     hf = hr_f + (Hloc - hr_f) * np.clip(dist / cf, 0, 1)
     dmb = float(dist[bim > 0].max()) if bim.any() else 1.0
@@ -2559,8 +2563,9 @@ def game_voidreaper(key='voidreaper', name='greatscythe', folder='alchemist', mi
     mats['m3'] = f'diffuse={D} normal={Nn} spec=2.6 gloss=170 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     if key == 'bonegreatblade': mats['m3'] = f'diffuse={D} normal={Nn} spec=1.2 gloss=60 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.6'
     if key == 'bane':
-        mats['m0'] = f'diffuse={D} normal={Nn} spec=1.0 gloss=55 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=2.2'
-        mats['m3'] = f'diffuse={D} normal={Nn} spec=1.4 gloss=80 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=2.2'
+        # (Dec 20: with Own_Emit set the glow map finally lights in game - at 2.2 its cracks blew out white) 1.2
+        mats['m0'] = f'diffuse={D} normal={Nn} spec=1.0 gloss=55 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.2'
+        mats['m3'] = f'diffuse={D} normal={Nn} spec=1.4 gloss=80 alpha=0 doublesided=1 glow={G} emit={emit} emitmult=1.2'
     if grip is not None:
         gt = grip['gtex'].astype(np.float32); gn = height_to_normal(cv2.resize(grip['gheight'], (gt.shape[1], gt.shape[0])) * 110, 1.0)
         gf = gt / 255.0
@@ -2776,7 +2781,7 @@ if __name__ == '__main__':
         for k_, glow_, emit_ in [(a, *b) for a, b in {'pistonlance': ('cyan', '0.35,0.95,1.0'), 'whisperedge': ('violet', '0.62,0.3,1.0'),
                                                      'fallenstar': ('violet', '0.55,0.6,1.0'), 'fetish': ('violet', '0.62,0.3,1.0')}.items()]:
             if len(sys.argv) > 2 and k_ not in sys.argv[2:]: continue
-            game_voidreaper(k_, k_, 'tablet', mirror=False, glow=glow_, flare=False, prn={'whisperedge': 'WeaponSword', 'fallenstar': 'WeaponDagger', 'fetish': 'WeaponMace'}.get(k_, 'WeaponBack'), emit=emit_, tex=(1024, 4096), split=True, emitters=True)
+            game_voidreaper(k_, k_, 'tablet', mirror=False, glow=glow_, flare=False, prn={'whisperedge': 'WeaponSword', 'fallenstar': 'WeaponDagger', 'fetish': 'WeaponMace'}.get(k_, 'WeaponBack'), emit=emit_, tex=(4096, 1024), split=True, emitters=True)   # (Dec 20, his "textures look pretty terrible": they were 1024 along the weapon by 4096 across - its whole length squeezed into 1024 texels; now 4096 along, as gamerefs since Dec 16)
             if k_ == 'pistonlance':   # (Dec 15: its steam an effect - emitters on its two piston valves, numbered on from its own)
                 import subprocess as sp_
                 sp_.run(['python3', str(ROOT / 'tools' / 'addemitters.py'), '--spread', str(ROOT / 'assets/fx/Meshes/CurseOfAlduin/tablet/pistonlance.nif'),
