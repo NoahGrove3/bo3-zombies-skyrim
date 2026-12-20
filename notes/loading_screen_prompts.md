@@ -36,3 +36,10 @@ ancient dark grey stone, flanked by long tapering bands of Nordic knotwork and r
 chipped, a little frost in the grooves. Jagged cracks run through the stone and glow from inside with a sickly poison-green light. Seen
 straight on, centred, symmetrical, crisp and highly detailed, on a plain flat pure black background. No text, no letters, no scenery,
 no border." (Wide 16:9.)
+
+## The mod's logo (Dec 19, for the menu's top left, above the words)
+"A game logo emblem, no text: a fierce black dragon skull carved from ancient cracked dark stone, set inside a circular ring of Nordic
+runes and knotwork, with two spread dragon wings of weathered stone sweeping out from behind the ring. Jagged cracks run through the skull,
+wings and ring and glow from inside with a sickly poison-green light; the skull's eye sockets burn with the same green. Frost in the
+grooves. Bold, readable silhouette that works small, symmetrical, seen straight on, centred with margin, crisp and highly detailed,
+dark fantasy game-logo quality, on a plain flat pure black background. No text, no letters, no scenery, no border."
