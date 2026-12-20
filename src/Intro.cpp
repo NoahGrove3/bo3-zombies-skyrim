@@ -159,6 +159,20 @@ namespace coa
 		// Survival Mode stays off in The Curse of Alduin: hunger/cold/fatigue fight the nights' own pacing, and its attribute
 		// penalties (it keeps them in Variable02-04) fought the mod's old save values. When the game has it on (the
 		// Gameplay setting, or a new game's prompt) we switch it off the way its own toggle does.
+		void StopSurvival()
+		{
+			if (auto* toggle = RE::TESForm::LookupByEditorID<RE::TESGlobal>("Survival_ModeToggle")) toggle->value = 0.0f;
+			auto* quest = RE::TESForm::LookupByEditorID<RE::TESQuest>("SurvivalModeMainQuest");
+			auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+			if (!quest || !vm) {
+				logger::warn("intro: survival mode is on but its quest or the script machine is missing");
+				return;
+			}
+			const auto handle = vm->GetObjectHandlePolicy()->GetHandleForObject(quest->GetFormType(), quest);
+			RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
+			const bool ok = vm->DispatchMethodCall(handle, "Survival_MainScript", "StopSurvivalMode", RE::MakeFunctionArguments(), none);
+			logger::info("intro: survival mode switched off ({})", ok ? "its StopSurvivalMode runs" : "call failed");
+		}
 		void KeepSurvivalOff()
 		{
 			static auto last = std::chrono::steady_clock::now() - std::chrono::seconds(60);
@@ -176,19 +190,7 @@ namespace coa
 				return;  // the script is still shutting it down
 			}
 			lastStop = std::chrono::steady_clock::now();
-			if (auto* toggle = RE::TESForm::LookupByEditorID<RE::TESGlobal>("Survival_ModeToggle")) {
-				toggle->value = 0.0f;
-			}
-			auto* quest = RE::TESForm::LookupByEditorID<RE::TESQuest>("SurvivalModeMainQuest");
-			auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
-			if (!quest || !vm) {
-				logger::warn("intro: survival mode is on but its quest or the script machine is missing");
-				return;
-			}
-			const auto handle = vm->GetObjectHandlePolicy()->GetHandleForObject(quest->GetFormType(), quest);
-			RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
-			const bool ok = vm->DispatchMethodCall(handle, "Survival_MainScript", "StopSurvivalMode", RE::MakeFunctionArguments(), none);
-			logger::info("intro: survival mode was on: switched off ({})", ok ? "its StopSurvivalMode runs" : "call failed");
+			StopSurvival();
 		}
 
 	}
@@ -235,6 +237,22 @@ namespace coa
 		}
 		bool NewGameThisSession() { return g_moved; }
 		bool SetupOpen() { return g_setupOpen.load(); }
+		// (Noah, Dec 20: "the survival mode option should be changeable in the future. So make it like a setting that people can
+		// toggle and it actually works" - his picks: in the Mod Settings menu, any time) Skyrim's own Survival Mode switched on or
+		// off for this character, the way the setup's choice does it
+		bool SurvivalOn() { return (Save::Setup() & Save::kSetupSurvival) != 0; }
+		bool SurvivalSettable()
+		{
+			auto* p = RE::PlayerCharacter::GetSingleton();
+			return p && p->Is3DLoaded() && (Save::Setup() & Save::kSetupDone) && !g_setupOpen;
+		}
+		void SetSurvival(bool a_on)
+		{
+			if (!SurvivalSettable() || a_on == SurvivalOn()) return;
+			Save::SetSetup(a_on ? (Save::Setup() | Save::kSetupSurvival) : (Save::Setup() & ~Save::kSetupSurvival));
+			SKSE::GetTaskInterface()->AddTask([a_on] { a_on ? StartSurvival() : StopSurvival(); });
+			logger::info("intro: survival mode set {} from the settings", a_on ? "on" : "off");
+		}
 		int  SetupStep() { return g_setupStep.load(); }
 		int  SetupSel() { return g_setupSel.load(); }
 		std::atomic<bool> g_setupOver{ false };   // (the mouse is on a card: a click chooses it)

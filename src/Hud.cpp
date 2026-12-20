@@ -954,20 +954,20 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			struct Card { const char* name; const char* side; ImU32 col; const char* line; const wchar_t* pic; float fx; };
 			static const Card kCards[2][2] = {
 				{ { "RALOF", "THE STORMCLOAKS", IM_COL32(110, 150, 235, 255), "His sister Gerdur takes you in at Riverwood's lumber mill.",
-					L"Data\\Textures\\loreloadscreens\\CivilWarStormcloak01.dds", 0.42f },
+					L"Data\\Interface\\CurseOfAlduin\\setup_stormcloak.jpg", 0.44f },
 				  { "HADVAR", "THE IMPERIAL LEGION", IM_COL32(220, 80, 64, 255), "His uncle Alvor, Riverwood's smith, takes you in.",
-					L"Data\\Textures\\loreloadscreens\\CivilWarLegion01.dds", 0.38f } },
+					L"Data\\Interface\\CurseOfAlduin\\setup_legion.jpg", 0.56f } },
 				{ { "YES", "SURVIVAL MODE", IM_COL32(150, 205, 235, 255), "Hunger, cold and fatigue. No fast travel, a lighter pack, and you sleep to level up.",
-					L"Data\\Textures\\loreloadscreens\\GeneralSurvival.dds", 0.62f },
+					L"Data\\Interface\\CurseOfAlduin\\setup_survival.jpg", 0.34f },
 				  { "NO", "SKYRIM AS USUAL", IM_COL32(222, 190, 120, 255), "No hunger, cold or fatigue. Fast travel and your full carry weight.",
-					L"Data\\Textures\\loreloadscreens\\CityRiverwood.dds", 0.46f } } };
+					L"Data\\Interface\\CurseOfAlduin\\setup_riverwood.jpg", 0.50f } } };
 			static ID3D11ShaderResourceView* pic[2][2]{};
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
 				for (int st = 0; st < 2; ++st)
 					for (int i = 0; i < 2; ++i)
-						if (FAILED(DirectX::CreateDDSTextureFromFile(g_device, kCards[st][i].pic, nullptr, &pic[st][i]))) pic[st][i] = nullptr;
+						if (FAILED(DirectX::CreateWICTextureFromFile(g_device, g_context, kCards[st][i].pic, nullptr, &pic[st][i]))) pic[st][i] = nullptr;
 			}
 			const int   step = std::clamp(Intro::SetupStep(), 0, 1);
 			static int   lastStep = -1;
@@ -985,7 +985,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			TxtC(dl, g_title, 46 * k, size.x * 0.5f, size.y * 0.12f, Fade(kParch, in), step == 0 ? "WHO BROUGHT YOU OUT OF HELGEN?" : "SURVIVAL MODE", 3 * k, Fade(kGold, 0.6f * in));
 			TxtC(dl, g_body, 20 * k, size.x * 0.5f, size.y * 0.12f + 58 * k, Fade(IM_COL32(210, 200, 180, 230), in),
 				step == 0 ? "Your friend from the escape waits in Riverwood. Either side can still be joined later."
-				          : "Skyrim's own Survival Mode, chosen once for this character.");
+				          : "Skyrim's own Survival Mode. You can switch it on or off any time in Settings.");
 			const float cwS = 520 * k, cwB = 600 * k, gap = 34 * k, chS = 420 * k, chB = 480 * k;
 			const float x0 = size.x * 0.5f - (cwS + cwB + gap) * 0.5f, cy0 = size.y * 0.5f + 40 * k + (1.0f - in) * 20 * k;
 			const ImVec2 m = Cursor(size);
@@ -1013,8 +1013,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float  w = xs[i + 1] - xs[i] - gap, ch = chS + (chB - chS) * e;
 				const ImVec2 a{ xs[i], cy0 - ch * 0.5f }, b{ a.x + w, a.y + ch };
 				Panel(dl, a, b, k, (0.75f + 0.25f * e) * in);
-				if (auto* tex = pic[step][i]) {   // (the painting is the middle 2048 x 1152 of its texture: cropped round its figure)
-					const float v0 = 448.0f / 2048.0f, v1 = 1600.0f / 2048.0f, picAsp = 2048.0f / 1152.0f, asp = w / ch;
+				if (auto* tex = pic[step][i]) {   // (Dec 20: his own 16:9 pictures, references/cards/setup_*.png - cropped round its figure)
+					const float v0 = 0.0f, v1 = 1.0f, picAsp = 16.0f / 9.0f, asp = w / ch;
 					const float uw = std::min(1.0f, asp / picAsp);
 					const float u0 = std::clamp(c.fx - uw * 0.5f, 0.0f, 1.0f - uw);
 					const int   lit = static_cast<int>(120 + 135 * eo);
@@ -5333,7 +5333,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			if (!tried && g_device) {
 				tried = true;
 				ID3D11Resource* res = nullptr;
-				if (SUCCEEDED(DirectX::CreateDDSTextureFromFile(g_device, L"Data/Textures/loreloadscreens/DragonNamedAlduin03.dds", &res, &pic)) && res) {
+				if (SUCCEEDED(DirectX::CreateWICTextureFromFile(g_device, g_context, L"Data\\Interface\\CurseOfAlduin\\menu2_base.jpg", &res, &pic)) && res) {   // (Dec 20: the new menu picture, not Lore-Based's)
 					if (ID3D11Texture2D* tex = nullptr; SUCCEEDED(res->QueryInterface(__uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&tex))) && tex) {
 						D3D11_TEXTURE2D_DESC td{};
 						tex->GetDesc(&td);
@@ -5348,7 +5348,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			fg->AddRectFilled({ 0, 0 }, size, IM_COL32(0, 0, 0, 255));
 			MenuScene2(fg, size, now, dt, fade);
 			if (!g_menu2 && pic) {   // (the painting is the middle 2048 x 1152 of its texture, cropped to the screen's shape - never letterboxed)
-				const float v0 = 448.0f / 2048.0f, v1 = 1600.0f / 2048.0f, picAsp = picSize.x / (picSize.y * (v1 - v0)), asp = W / H;
+				const float v0 = 0.0f, v1 = 1.0f, picAsp = picSize.x / (picSize.y * (v1 - v0)), asp = W / H;
 				float u0 = 0, u1 = 1, a0 = v0, a1 = v1;
 				if (asp > picAsp) { const float keep = (v1 - v0) * picAsp / asp; a0 = (v0 + v1 - keep) * 0.5f, a1 = a0 + keep; }
 				else { const float keep = asp / picAsp; u0 = (1 - keep) * 0.5f, u1 = u0 + keep; }
@@ -6833,12 +6833,12 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			if (opens("<i>") > opens("</i>")) o += "</i>";
 			return o;
 		}
-		bool LoreArtOwn(int a_index) { return a_index == 3 || a_index == 4; }
+		bool LoreArtOwn(int) { return true; }   // (Dec 20: every chapter's picture ours, whole 16:9)
 		// the lore's paintings (Lore Load Screens' own files): each chapter's, by its place in the book
 		ID3D11ShaderResourceView* LoreArt(int a_index)
 		{
-			static constexpr const char* kArt[8] = { "FactionGreybeard01", "DragonNamedAlduin01", "EnemyUndeadZombie", "RuinsNordicWordWall",
-				"ShoutUnrelentingForce", "LoreMainDragonborn01", "TamrielProvinceSkyrim", "LoreSovngarde01" };
+			// (Dec 20: his ElevenLabs pictures in place of Lore-Based Loading Screens' paintings - references/cards/codex_*.png)
+			static constexpr const char* kArt[8] = { "codex_account", "codex_whathappened", "codex_thedead", "", "", "codex_dragonbornroad", "codex_holds", "codex_epilogue" };
 			static std::array<ID3D11ShaderResourceView*, 8> tex{};
 			static std::array<bool, 8> tried{};
 			if (a_index < 0 || a_index >= 8 || !g_device) return nullptr;
@@ -6847,10 +6847,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				// (Noah, 2026-11-23: "change the images for the Echo Altars and Waking an Altar tabs" - "our own Echo Altar") those
 				// two are the mod's own altar, rendered (tools/codexaltar.py): full 16:9 pictures, no bars
 				const std::wstring path = LoreArtOwn(a_index) ? std::wstring(a_index == 3 ? L"Data/Textures/CurseOfAlduin/codex/echoaltars.dds" : L"Data/Textures/CurseOfAlduin/codex/wakingaltar.dds")
-				                                              : L"Data/textures/loreloadscreens/" + std::wstring(kArt[a_index], kArt[a_index] + std::strlen(kArt[a_index])) + L".dds";
+				                                              : L"Data\\Interface\\CurseOfAlduin\\" + std::wstring(kArt[a_index], kArt[a_index] + std::strlen(kArt[a_index])) + L".jpg";
 				ID3D11Resource* res = nullptr;
-				if (SUCCEEDED(DirectX::CreateDDSTextureFromFile(g_device, path.c_str(), &res, &tex[a_index])) && res) res->Release();
-				logger::info("hud: the Codex's painting for chapter {} ({}) {}", a_index, kArt[a_index], tex[a_index] ? "loaded" : "not found - is Lore Load Screens installed?");
+				if (SUCCEEDED(a_index == 3 || a_index == 4 ? DirectX::CreateDDSTextureFromFile(g_device, path.c_str(), &res, &tex[a_index])
+				                                           : DirectX::CreateWICTextureFromFile(g_device, g_context, path.c_str(), &res, &tex[a_index])) && res) res->Release();
+				logger::info("hud: the Codex's painting for chapter {} ({}) {}", a_index, kArt[a_index], tex[a_index] ? "loaded" : "not found");
 			}
 			return tex[a_index];
 		}

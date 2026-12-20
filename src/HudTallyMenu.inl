@@ -655,6 +655,13 @@ std::vector<std::vector<TOpt>>& SettingsTabs()
 			o.set = [](float v) { TPrefSet("iDifficulty:GamePlay", std::clamp(v, 0.0f, 5.0f)); };
 			t.push_back(o);
 		}
+		{   // (Noah, Dec 20: Survival Mode a setting that really works, changed any time - Skyrim's own, this character's)
+			TOpt o;
+			o.label = "Survival mode", o.kind = 0;
+			o.get = [] { return Intro::SurvivalOn() ? 1.0f : 0.0f; };
+			o.set = [](float v) { Intro::SetSurvival(v > 0.5f); };
+			t.push_back(o);
+		}
 		t.push_back(ours("The dead follow the difficulty", 0, L"Difficulty", L"bFollowSkyrim", 1.0f, 0, 1, 1, true));
 		t.push_back(ours("Melee swing speed", 2, L"General", L"iMeleeSpeedStep", 3.0f, 0, 10, 1, true, [](float v) { char b[16]; std::snprintf(b, sizeof(b), "%.1fx", 1.0f + 0.1f * v); return std::string(b); }));
 		t.push_back(ours("Bow draw speed", 2, L"General", L"iDrawSpeedStep", 0.0f, 0, 10, 1, true, [](float v) { char b[16]; std::snprintf(b, sizeof(b), "%.1fx", 1.0f + 0.1f * v); return std::string(b); }));

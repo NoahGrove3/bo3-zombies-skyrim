@@ -893,6 +893,9 @@ namespace coa
 		// Hadvar's Legion) and whether Skyrim's Survival Mode is on
 		bool SetupOpen();
 		int  SetupStep();   // 0 the side, 1 survival
+		bool SurvivalOn();        // (Dec 20) this character has Skyrim's Survival Mode on
+		bool SurvivalSettable();  // a character is in the world past its setup
+		void SetSurvival(bool a_on);   // the Mod Settings switch: on or off any time
 		int  SetupSel();
 		void SetupHover(int a_i, bool a_moved);
 		bool SetupButton(const RE::ButtonEvent* a_b);   // true = consumed

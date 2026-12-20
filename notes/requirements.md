@@ -31,7 +31,7 @@ come from their file names). His rule (CLAUDE.md 6): as few other mods required 
 | RaceMenu | - | Skyrim's own character creator |
 
 ## No longer used - taken out of the plugin's start-up check (Dec 19)
-Load Screen Compendium (Dec 19: every loading screen is now ours; its plugin moved to `_to_delete`, and every loading-screen record in the load order is set aside in code), Apocalypse - Magic of Skyrim, Mysticism, Spellsword.esp, Fulcimentum (all moved to `_to_delete` Dec 8), Thunderchild. The Bone Colossus
+Lore-Based Loading Screens (Dec 20: its last 15 paintings replaced by his own pictures - the setup cards, the Codex chapters, the class guide and the old menu fallback; its textures can go to `_to_delete`), Load Screen Compendium (Dec 19: every loading screen is now ours; its plugin moved to `_to_delete`, and every loading-screen record in the load order is set aside in code), Apocalypse - Magic of Skyrim, Mysticism, Spellsword.esp, Fulcimentum (all moved to `_to_delete` Dec 8), Thunderchild. The Bone Colossus
 plugin added to the check as required.
 
 ## Skyrim-derived files checked (Dec 19)

@@ -1222,6 +1222,21 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   over its tail (15%, 40-300 ms); loops untouched in the files but eased in by Audio.cpp over 0.35 s; every stop in code a fade (at least
   150 ms; all loops 300 ms on a stop-all; the glider's wind 400 ms, its breath 250 ms) - never Stop(). Installed with the game closed
   (build ad43ecd's plugin and the 866 sounds).
+- **Lore-Based Loading Screens replaced; Survival a setting; the intro (Dec 20, 00:31-00:37, his picks):** "make sure all the images are
+  matched with their descriptions" - every ElevenLabs set checked against its prompt (contact sheets): only load_01 and load_08 were
+  swapped (01 the Echo of Alduin, 08 the dead rising - renamed; loading pictures are drawn at random, so nothing showed wrong). His 10 new
+  pictures (references/cards/setup_*, codex_*; assets/ui *.jpg, 2560 x 1440) on the new character's setup cards and the Codex chapters;
+  "I'm okay with reusing those 5" - the class guide's paintings are the class pictures, the old menu fallback is menu2_base.jpg. Nothing of
+  Lore-Based Loading Screens is read any more (notes/requirements.md). "the survival mode option should be changeable in the future. So make
+  it like a setting that people can toggle and it actually works" - **Mod Settings menu** (Gameplay, "Survival mode"), **Any time**: it
+  really starts or stops Skyrim's Survival Mode for this character (Intro::SetSurvival; the setup card says so). The intro after the setup
+  - "Logo reveal only", **Animated pictures**, **About 10 s**, **Music + sounds, text on screen**, **Rises from stone dust**, **THE CURSE OF
+  ALDUIN**; then (00:37) "After a player selects survival mode, yes or no, the screen should fade black. For 3 seconds and then fade into
+  our intro. And from our intro, the transition to the gameplay starting should be really smooth and seamless." Preview
+  tools/intropreview.py (its TL table the timing): fade 0.8 s, black 3 s, then embers, stone dust spiralling in and landing centre first,
+  cracks lit outward, runes round the ring, eyes flare, the title rising in, then the stone coming apart into green embers as the black
+  lifts off the game. Sounds made by me (ElevenLabs flow "Curse of Alduin intro reveal sounds"): assets/sound/v2/26_Dec20 intro_music_1
+  (its hit at 8.2 s, started 1.2 s before the intro so it lands on the eyes), intro_dust_1, intro_runes_1. Waiting on his OK.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

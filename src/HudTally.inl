@@ -975,14 +975,15 @@ const char* TallyTabName(int a_sec)
 // the class paintings (Lore-Based Loading Screens, from the player's own install, never shipped)
 ID3D11ShaderResourceView* ClassPainting(int a_cls)
 {
-	static constexpr const wchar_t* kPic[4] = { L"Data\\Textures\\loreloadscreens\\MagicConjurer.dds", L"Data\\Textures\\loreloadscreens\\MagicSchoolDestruction.dds",
-		L"Data\\Textures\\loreloadscreens\\SkillAlchemyAlchemist.dds", L"Data\\Textures\\loreloadscreens\\MagicBattlemage.dds" };
+	// (Dec 20: his class pictures, the class picker's own - Lore-Based Loading Screens no longer needed)
+	static constexpr const wchar_t* kPic[4] = { L"Data\\Interface\\CurseOfAlduin\\class_necromancer.jpg", L"Data\\Interface\\CurseOfAlduin\\class_battlemage.jpg",
+		L"Data\\Interface\\CurseOfAlduin\\class_alchemist.jpg", L"Data\\Interface\\CurseOfAlduin\\class_spellsword.jpg" };
 	static ID3D11ShaderResourceView* pic[4]{};
 	static bool tried[4]{};
 	if (a_cls < 0 || a_cls > 3) return nullptr;
 	if (!tried[a_cls] && g_device) {
 		tried[a_cls] = true;
-		if (FAILED(DirectX::CreateDDSTextureFromFile(g_device, kPic[a_cls], nullptr, &pic[a_cls]))) pic[a_cls] = nullptr;
+		if (FAILED(DirectX::CreateWICTextureFromFile(g_device, g_context, kPic[a_cls], nullptr, &pic[a_cls]))) pic[a_cls] = nullptr;
 	}
 	return pic[a_cls];
 }
@@ -1136,13 +1137,13 @@ void TallyAltar(ImDrawList* dl, const Hud::State& s, ImVec2 size, float now)
 		if (cls >= 0) {
 			if (auto* pic = ClassPainting(cls)) {
 				// (cover: cropped to the panel's tall shape, its figure kept)
-				static constexpr float kFocusX[4] = { 0.44f, 0.50f, 0.50f, 0.42f };
+				static constexpr float kFocusX[4] = { 0.55f, 0.48f, 0.50f, 0.55f };   // (the class picker's own)
 				const float ar = (pw / (py1 - py0)) / (16.0f / 9.0f);
 				const float u0 = std::clamp(kFocusX[cls] - ar * 0.5f, 0.0f, 1.0f - ar);
 				// (Noah, Nov 28: "the character class picture is stretched in the card under your kit" - the clip: a black band over a squashed
 				// figure; the painting is only the middle 2048 x 1152 of its square texture, and the whole square was drawn) only the
 				// painting's own rows, at its own shape
-				constexpr float kV0 = (2048.0f - 1152.0f) * 0.5f / 2048.0f, kV1 = 1.0f - kV0;
+				constexpr float kV0 = 0.0f, kV1 = 1.0f;   // (Dec 20: our 16:9 pictures, whole)
 				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { px0, py0 }, { px0 + pw, py1 }, { u0, kV0 }, { u0 + ar, kV1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * bodyA)));
 			} else {
 				dl->AddRectFilled({ px0, py0 }, { px0 + pw, py1 }, IM_COL32(30, 20, 14, static_cast<int>(220 * bodyA)));
