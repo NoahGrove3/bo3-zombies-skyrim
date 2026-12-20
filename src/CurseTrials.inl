@@ -118,8 +118,12 @@ std::optional<RE::NiPoint3> TrialSpot(RE::PlayerCharacter* a_p, const RE::NiPoin
 {
 	auto* cell = a_p->GetParentCell();
 	// (Dec 17, 18:23: on open, level walkways with room round them - a_clear > 0 - many tries; if none passes, the old open-ground pick)
-	const int tries = a_clear > 0.0f ? 40 : 6;
-	std::optional<RE::NiPoint3> fallback;
+	// (Dec 20, the test at Riverwood: Purge the Rot placed 1-2 of its 5 seals and Capture the Stones none of its 3 in 30 s, and the 40
+	// tries a frame cost 6% of the frame - an open spot that failed the strict walkway test was thrown away, since "the nearest open
+	// ground" gives nothing back for a spot already open) 12 tries a frame; failing the walkway test, the open spot itself is kept, and
+	// failing that any walkable spot that keeps its distance from the others - a piece is always placed
+	const int tries = a_clear > 0.0f ? 12 : 6;
+	std::optional<RE::NiPoint3> fallback, anyOk;
 	for (int k = 0; k < tries; ++k) {
 		const float a = Rand01() * 6.2832f, r = a_min + (a_max - a_min) * Rand01();
 		const RE::NiPoint3 q = a_c + RE::NiPoint3{ std::cos(a) * r, std::sin(a) * r, 0.0f };
@@ -130,14 +134,19 @@ std::optional<RE::NiPoint3> TrialSpot(RE::PlayerCharacter* a_p, const RE::NiPoin
 		if (!ok) continue;
 		if (a_clear > 0.0f) {
 			if (ClearSpot(cell, *w, a_clear, 420.0f)) return w;
-			if (!fallback && cell) if (const auto open = OpenGroundNear(cell, *w)) fallback = *open;
+			if (!anyOk) anyOk = *w;
+			if (!fallback && cell) {
+				if (const auto open = OpenGroundNear(cell, *w)) fallback = *open;
+				else if (const auto room = RoomAt(cell, *w); room && Roomy(*room)) fallback = room->floor;   // (open already: it is the spot)
+			}
 			continue;
 		}
 		if (cell) if (const auto open = OpenGroundNear(cell, *w)) *w = *open;
 		return w;
 	}
-	if (fallback) logger::info("curse: no clear walkway found - a piece on the best open ground near one");
-	return fallback;
+	if (fallback) { if (static int said = 0; said++ < 6) logger::info("curse: no clear walkway found - a piece on the best open ground near one"); return fallback; }
+	if (anyOk) { if (static int said = 0; said++ < 6) logger::info("curse: no open ground either - a piece on walkable ground"); return anyOk; }
+	return std::nullopt;
 }
 void Alive(std::vector<RE::ActorHandle>& a_v) { std::erase_if(a_v, [](const RE::ActorHandle& h) { auto a = h.get(); return !a || a->IsDead() || a->IsDisabled(); }); }
 void RiseNear(RE::PlayerCharacter* a_p, const RE::NiPoint3& a_at, float a_min, float a_max, bool a_elite, std::vector<RE::ActorHandle>& a_into, bool a_quiet = false)
