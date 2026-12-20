@@ -1250,6 +1250,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   trial, 6 whisper, 5 Pillar, 12 lore pages) from their 1280 x 720 originals: Real-ESRGAN general-x4v3 (x4plus tried: as soft, 12x slower),
   down to 2560 x 1440, the original's own fine detail laid back on (the network alone smoothed the paintings' texture away); the lore pages
   stay 1024 x 576 DXT1 (a book page shows them small); the Alchemist's picture keeps its emblem swap (classart_emblems.py reads the same).
+  Installed with the game closed (Dec 20, ~18:50 UTC): build 85f1dea's plugin (the new menu scene and the one-click fix), the nine menu
+  layers and his logo's four, and all 58 upscaled pictures.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
