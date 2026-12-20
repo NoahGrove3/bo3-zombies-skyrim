@@ -1215,6 +1215,7 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   short haunting reverb tails, faint breathy whisper-air, one shared prompt style) and the big moments **Clearly bigger** (level up, tier up,
   countdown's last second, NEW/CONTINUE, the tally, shout ready, essence spent); all 25 remade and run through one chain
   (tools/uisoundglue.py: one shared synthesised reverb, the same EQ and loudness per class) into the same ui_soft_*.wav names.
+  His verdict (23:03): "PERFECT" - installed with the game closed (build c0e8f8e's plugin, the two plate pictures and the 26 sounds).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
