@@ -1666,10 +1666,10 @@ namespace coa::Classes
 			(void)el;
 			// (Noah, Dec 14, 23:03: "kind of blurry and it needs to look cooler as a wonder weapon" - his pick "Spectral shatter") a sharp
 			// crack of light, fine shards and sparks, a thin shock ring to the burst's edge, ghost wisps rising (src/WeaponFx.cpp Shatter)
-			WeaponFx::Shatter(a_at, radius);
-			// (Dec 16, his: "the spectral javelin doesnt have any impact visual effect" - the shatter's cards never draw in game) a real
-			// burst the game shows: our ice-blue frost burst, as wide as the blast it hurts
-			Gun::ElemBurst(1, a_at, std::clamp(radius / 220.0f, 0.7f, 2.2f), 0.0f, 1.2f);
+			// (Dec 20, his test: the burst "looks terrible" - his pick "Altar-style motes") the Echo Altar's freeing particles in pale spectral
+			// blue: a burst of fine motes from the point struck and a ring of sparkles rolling out over the ground (tools/altarfx.py reveal), sized
+			// to the blast it hurts - the old frost burst and the shatter's cards gone
+			Gun::QueueFx("CurseOfAlduin\\fx\\javelin_burst.nif", a_at, std::clamp(radius / 300.0f, 0.6f, 1.6f), 0.0f, 2.0f, false);
 			(void)kSnd;
 			Gun::Sfx(gen::Sound::sx_jav_shatter, &a_at, 0.8f + 0.2f * c, 0.1f);   // (Dec 15, ElevenLabs)
 			std::vector<RE::ActorHandle> caught;

@@ -83,6 +83,9 @@ namespace coa::WeaponFx
 			if (Classes::JavelinLook(a_w, a_left) >= 0) return {};
 			// (Dec 13: the Necromancer's scythe and the Bonelord's Greatblade - their own looks from his pictures come next; the old staffs' art off)
 			if (const std::string m0 = ModelOf(a_w); m0 == "curseofalduin\\classweap\\staff.nif" || m0 == "curseofalduin\\classweap\\soulcaller.nif" || m0 == "curseofalduin\\wonder\\bane.nif") return {};   // (Dec 14: Alduin's Bane from his Picture 1 - its own glow and particles, the old fitted art off)
+			// (Dec 20, his test: "the Dragon Slayer katana, it has this weird yellow outline around the blade") every model of ours carries its
+			// own look since Dec 15 (lit in the model, its particles grafted in): the old fitted art shells hung over them are never worn again
+			if (const std::string m1 = ModelOf(a_w); m1.rfind("curseofalduin\\", 0) == 0) return {};
 			if (const auto it = g_arts.find(a_w->GetFormID()); it != g_arts.end()) return it->second;   // (in either hand: a one-handed weapon of ours in the left wears its look there too)
 			// a class weapon: its model changes at every tier, and its look with the tier (and the Spellbound Rapier's with the
 			// spell in the other hand) - the art fitted to the model it has now, in the look it wears now
@@ -665,6 +668,17 @@ namespace coa::WeaponFx
 		{
 			if (!a_root) return;
 			static int told = 0;
+			// (the old pooled cards' emitter points, EME_/EMC_ - empty nodes whose bound sits at the world's origin: off every model of ours)
+			{
+				std::vector<std::pair<RE::NiNode*, RE::NiAVObject*>> drop;
+				RE::BSVisit::TraverseScenegraphObjects(a_root, [&](RE::NiAVObject* o) {
+					const std::string_view nm = o->name.c_str() ? o->name.c_str() : "";
+					if ((nm.starts_with("EME_") || nm.starts_with("EMC_")) && o->parent) drop.push_back({ o->parent, o });
+					return RE::BSVisit::BSVisitControl::kContinue;
+				});
+				for (auto& [par, o] : drop) par->DetachChild2(o);
+				if (!drop.empty() && told++ < 8) logger::info("weaponfx: {} old emitter points taken off (their bound sat at the world's origin)", drop.size());
+			}
 			RE::BSVisit::TraverseScenegraphGeometries(a_root, [&](RE::BSGeometry* g) {
 				auto* ps = netimmerse_cast<RE::NiParticleSystem*>(g);
 				if (!ps || !ps->isWorldspace) return RE::BSVisit::BSVisitControl::kContinue;

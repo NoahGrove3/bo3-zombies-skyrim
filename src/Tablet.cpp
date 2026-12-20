@@ -1803,11 +1803,24 @@ namespace coa::Tablet
 		}
 	}
 	// ---- the throwables (the Sweetroll, Lil' Atronach, the Egg Sac): held like the Alchemist's flasks, thrown underhand
+	// (Dec 20, his test: Azura's Fallen Star and the Hagraven's Fetish only swung as daggers) the throwable is the one in that hand - found
+	// by what is equipped, not by the carried-weapon slot (a kit copy, or one taken back out of the pack, never set it)
+	int ThrowIndex(bool a_left)
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		auto* eq = p ? p->GetEquippedObject(a_left) : nullptr;
+		if (!eq) return -1;
+		for (int i = 0; i < static_cast<int>(gen::kTabletWeapons.size()); ++i)
+			if (gen::kTabletWeapons[i].type == 9 && FormOf(i) == eq) return i;
+		return -1;
+	}
 	bool ThrowInHand(bool a_left)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
-		auto* f = FormOf(g_held);
-		return p && f && gen::kTabletWeapons[g_held].type == 9 && p->AsActorState()->IsWeaponDrawn() && p->GetEquippedObject(a_left) == f;
+		const int i = ThrowIndex(a_left);
+		if (!p || i < 0 || !p->AsActorState()->IsWeaponDrawn()) return false;
+		if (g_held != i) g_held = i, g_uses = gen::kTabletWeapons[i].uses;
+		return true;
 	}
 	namespace
 	{

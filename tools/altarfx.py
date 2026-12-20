@@ -161,8 +161,36 @@ def discovery():
             sys('lock_sparks', 'hot', n / 0.08, (0.55, 0.25), (0.5, 0.15), (140, 80), -40, GREEN, col(GREEN, 2.0, 0.2), 1.0, fade=(0.05, 0.6), scale=(1.0, 0.4), once=0.08)])
 
 
+def reveal():
+    """(Dec 20, his: "The echo alter reveal aniamtion needs to have the same particle effects as the freeing animation coming from the base
+    of the alter but in green since its still cursed on reveal") the freeing's own base particles, green:
+    fx/altar_reveal.nif       the awakening's embers and fine sparks lifting off the platform's runes (3 s), as the platform lands
+    fx/altar_reveal_ring.nif  the freeing's burst from the heart and its ring of sparkles rolling out over the ground, as the heart locks in
+    and (his pick "Altar-style motes") the Spectral Javelin's burst where it strikes:
+    fx/javelin_burst.nif      the freeing's burst and ring in pale spectral blue, sized to the javelin's 4 m"""
+    runes = rune_points(500)
+    write('fx/altar_reveal.nif', {'hot': runes}, [
+        sys('reveal_embers', 'hot', 60, (1.4, 0.4), (0.7, 0.2), (30, 15), 12, GREEN, col(GREEN, 1.6), 0.9, axis=(0, 0, 1), decl=(0.45, 0.3), once=3.0),
+        sys('reveal_sparks', 'hot', 30, (0.7, 0.3), (0.55, 0.15), (25, 14), 4, GREEN, col(GREEN, 1.9, 0.25), 1.0, once=3.0)])
+    burst = [tuple(np.array(HEART) + rng.normal(0, 10, 3)) for _ in range(24)]
+    ringn = [(math.cos(a) * 150, math.sin(a) * 150, 46.0, math.cos(a), math.sin(a), 0.02) for a in np.linspace(0, 2 * math.pi, 120, endpoint=False)]
+    write('fx/altar_reveal_ring.nif', {'hot': burst, 'edge': ringn}, [
+        sys('reveal_burst', 'hot', 5000, (1.5, 0.6), (0.55, 0.15), (260, 130), -60, GREEN, col(GREEN, 1.9, 0.3), 1.0, once=0.12),
+        sys('reveal_ring', 'edge', 6000, (1.3, 0.15), (0.5, 0.1), (360, 12), 0, GREEN, col(GREEN, 1.6, 0.2), 1.0, fade=(0.05, 0.5), once=0.1, radial=True)])
+    PALE = (0.62, 0.82, 1.0)
+    core = [tuple(rng.normal(0, 6, 3) + np.array([0, 0, 30])) for _ in range(24)]
+    jring = [(math.cos(a) * 30, math.sin(a) * 30, 8.0, math.cos(a), math.sin(a), 0.02) for a in np.linspace(0, 2 * math.pi, 96, endpoint=False)]
+    write('fx/javelin_burst.nif', {'hot': core, 'edge': jring}, [
+        sys('jav_burst', 'hot', 4000, (1.1, 0.45), (0.5, 0.15), (230, 120), -50, PALE, col(PALE, 1.9, 0.3), 1.0, once=0.12),
+        sys('jav_ring', 'edge', 5000, (1.1, 0.15), (0.45, 0.1), (320, 12), 0, PALE, col(PALE, 1.6, 0.2), 1.0, fade=(0.05, 0.5), once=0.1, radial=True),
+        sys('jav_motes', 'hot', 40, (1.8, 0.5), (0.45, 0.12), (40, 20), 6, PALE, col(PALE, 1.4, 0.15), 0.85, axis=(0, 0, 1), decl=(0.4, 0.3), once=0.8)])
+
+
 if __name__ == '__main__':
     import sys as _s
+    if _s.argv[1:] == ['reveal']:
+        reveal()
+        raise SystemExit
     if _s.argv[1:] == ['discovery']:
         discovery()
         raise SystemExit

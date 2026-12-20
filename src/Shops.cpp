@@ -285,6 +285,21 @@ namespace coa
 			static std::unordered_map<RE::BSLightingShaderProperty*, float> base;
 			auto* root = a_ref ? a_ref->Get3D() : nullptr;
 			if (!root) return;
+			{   // (Dec 20: the stones read unlit in his game - what each piece holds, once)
+				static std::unordered_set<RE::FormID> told;
+				if (told.size() < 16 && told.insert(a_ref->GetFormID()).second) {
+					int all = 0, lit = 0;
+					float em = -1;
+					RE::BSVisit::TraverseScenegraphGeometries(root, [&](RE::BSGeometry* g) {
+						++all;
+						auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+						if (lp && lp->flags.any(RE::BSShaderProperty::EShaderPropertyFlag::kGlowMap) && lp->emissiveColor) ++lit, em = lp->emissiveMult;
+						return RE::BSVisit::BSVisitControl::kContinue;
+					});
+					logger::info("altar look: {} ({}) - {} shapes, {} glow-mapped, emissive x{:.2f}, now x{:.2f}", a_ref->GetBaseObject() ? a_ref->GetBaseObject()->GetName() : "?",
+						a_ref->GetBaseObject() && a_ref->GetBaseObject()->As<RE::TESObjectSTAT>() ? a_ref->GetBaseObject()->As<RE::TESObjectSTAT>()->GetModel() : "", all, lit, em, a_mult);
+				}
+			}
 			RE::BSVisit::TraverseScenegraphGeometries(root, [&](RE::BSGeometry* g) {
 				auto* lp = netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
 				// (only what has a glow map: the runes and cracks; the stone round them never lit flat)
@@ -1388,6 +1403,10 @@ namespace coa
 				PoseShrine(t, pfr.get(), rt);
 				if (once(0, 0.25f)) AltarFxAt(r.get(), "fx\\altar_risedust.nif", 4.0f);
 				if (once(1, AltarSync::kPlatLand)) AltarFxAt(r.get(), "fx\\altar_landdust.nif", 3.0f);
+				// (Dec 20, his: "the same particle effects as the freeing animation coming from the base of the alter but in green") the
+				// freeing's embers off the runes as the platform lands, and its burst and ring rolling out as the heart locks in - green
+				if (once(29, AltarSync::kPlatLand)) AltarFxAt(r.get(), "fx\\altar_reveal.nif", 4.0f);
+				if (once(30, AltarSync::kLock[6])) AltarFxAt(r.get(), "fx\\altar_reveal_ring.nif", 2.5f);
 				for (int k = 0; k < 6; ++k) {
 					if (once(2 + k, AltarSync::kPillarLand[k] - 0.55f)) AltarFxOff(r.get(), "fx\\altar_pillardust.nif", 3.0f, kCols[k][0], kCols[k][1]);
 					if (once(8 + k, AltarSync::kPillarLand[k])) AltarFxOff(r.get(), "fx\\altar_pillarpuff.nif", 3.0f, kCols[k][0], kCols[k][1]);
