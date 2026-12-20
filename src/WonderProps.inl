@@ -311,7 +311,8 @@ namespace Props
 		if (auto* st = g_staff[first ? 1 : 0]) cs.push_back({ st, kMuzzle });
 		for (const char* nm : { "NPC R MagicNode [RMag]", "NPC L MagicNode [LMag]" })
 			if (auto* n = root->GetObjectByName(nm)) cs.push_back({ n, {} });
-		float best = 80.0f;   // (a beam drawing back runs out from the hand: past this it isn't on the hand)
+		float best = 140.0f;  // (a beam drawing back runs out from the hand: past this it isn't on the hand. Dec 20: 80 missed Chain Lightning -
+		                      //  its start, the third-person palm, sat 94 from the first-person magic node, so it was never hung on the hand)
 		bool found = false;
 		for (auto& c : cs) {
 			const RE::NiPoint3 w = c.n->world * c.l;
