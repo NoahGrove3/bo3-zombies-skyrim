@@ -1990,6 +1990,14 @@ namespace coa::Tablet
 		for (int i = 0; i < static_cast<int>(gen::kTabletWeapons.size()); ++i) {
 			auto* f = FormOf(i);
 			if (!f) continue;
+			// (Dec 20: "a lot of the test kit weapons ... are out of date") only the weapons still in the Tablet's pool; one of the
+			// removed ones an older kit gave is taken back
+			if (!gen::kTabletWeapons[i].pool) {
+				if (auto* b = f->As<RE::TESBoundObject>(); b && p->GetItemCount(b) > 0) p->RemoveItem(b, p->GetItemCount(b), RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+				if (auto* l = LeftOf(i); l && p->GetItemCount(l) > 0) p->RemoveItem(l, p->GetItemCount(l), RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+				if (auto* sp = f->As<RE::SpellItem>(); sp && p->HasSpell(sp)) p->RemoveSpell(sp);
+				continue;
+			}
 			Rename(i, gen::kTabletWeapons[i].uses);
 			if (auto* sp = f->As<RE::SpellItem>()) { if (!p->HasSpell(sp)) p->AddSpell(sp); }
 			else if (auto* b = f->As<RE::TESBoundObject>(); b && p->GetItemCount(b) <= 0) p->AddObjectToContainer(b, nullptr, 1, nullptr);
@@ -2368,7 +2376,9 @@ namespace coa::Tablet
 			// weapon lends only how it's held and swung, its reach and its sounds
 			const std::string own = w->GetModel() ? w->GetModel() : "";
 			auto* ownFirst = w->firstPersonModelObject;
-			const bool ours = own.size() > 23 && _strnicmp(own.c_str(), "CurseOfAlduin\\classweap", 23) == 0;
+			// (Dec 20, his test: the Rimewick on its old model and without its effects - the Riverstone and the Eclipse too) every model of
+			// ours counts, the Tablet's folder as well as the class weapons'
+			const bool ours = own.size() > 14 && _strnicmp(own.c_str(), "CurseOfAlduin\\", 14) == 0;
 			Classes::AdoptLook(w, s);
 			if (ours) w->SetModel(own.c_str()), w->firstPersonModelObject = ownFirst;
 			// (Noah: "the wandering star weapon should be a wand") Fulcimentum's wood wand, held and cast as a wand (its held cast: TickStarWand)

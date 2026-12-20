@@ -2603,7 +2603,7 @@ namespace coa::gen
 		TabletWeapon{ "atronach", "Lil' Atronach", false, 9, 3, 1, false, 0x412, 0x408, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "eggsac", "Frostbite Egg Sac", false, 9, 4, 0, false, 0x413, 0x409, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "wardshield", "Dragonguard Ward-Shield", false, 10, 100, 0, true, 0x416, 0x40A, 0x000, "", 0x0, 0x0 },
-		TabletWeapon{ "pistonlance", "Dwemer Piston Lance", false, 3, 100, 1, true, 0x6A9, 0x6A5, 0x000, "", 0x0, 0x0 },
+		TabletWeapon{ "pistonlance", "Dwemer Piston Lance", false, 3, 100, 1, true, 0x6A9, 0x6A5, 0x000, "NewArmoury.esp", 0x153BB9, 0x0 },
 		TabletWeapon{ "whisperedge", "Whisper Edge", true, 12, 60, 1, true, 0x6AA, 0x6A6, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "fallenstar", "Azura's Fallen Star", false, 9, 3, 2, true, 0x6AB, 0x6A7, 0x000, "", 0x0, 0x0 },
 		TabletWeapon{ "fetish", "Hagraven's Fetish", false, 9, 3, 1, true, 0x6AC, 0x6A8, 0x000, "", 0x0, 0x0 },

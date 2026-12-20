@@ -656,8 +656,39 @@ namespace coa::WeaponFx
 			});
 			GlowGate(a_root, a_tier >= 1);
 		}
+		// (Dec 20, his test: the sickle's blade invisible in first person and at the hip, and his body gone invisible - the log: the body's
+		// bound 23,750 units, its centre halfway to the world's origin) our particle systems in world space (psysgraft `world`: trails left
+		// where they were born) start each life with their bound at the world's origin, which pulls the weapon's and the whole body's
+		// bound out there - the game then culls the blade and fades the body as if far away. On anything of ours on you (in a hand, at
+		// the hip or back, a coat's look) they are kept in the weapon's own space: they follow the blade, and the bound stays on it.
+		void LocalizePsys(RE::NiAVObject* a_root)
+		{
+			if (!a_root) return;
+			static int told = 0;
+			RE::BSVisit::TraverseScenegraphGeometries(a_root, [&](RE::BSGeometry* g) {
+				auto* ps = netimmerse_cast<RE::NiParticleSystem*>(g);
+				if (!ps || !ps->isWorldspace) return RE::BSVisit::BSVisitControl::kContinue;
+				bool ours = false;
+				for (auto* n = g->parent; n && !ours; n = n->parent) {
+					const std::string_view nm = n->name.c_str() ? n->name.c_str() : "";
+					ours = nm.starts_with("PSYS_") || nm == "CoatLook";
+				}
+				if (!ours) return RE::BSVisit::BSVisitControl::kContinue;
+				ps->isWorldspace = false;
+				ps->resetSystem = true;
+				if (told++ < 8) logger::info("weaponfx: {} kept in its weapon's space (a world-space system pulls the body's bound to the origin)", g->name.c_str());
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+		}
 		void PsysGate(int a_view, float a_dt)
 		{
+			{
+				static float scan[2]{};
+				if ((scan[a_view == 1] -= a_dt) <= 0) {
+					scan[a_view == 1] = 0.25f;
+					if (auto* pl = RE::PlayerCharacter::GetSingleton(); pl) LocalizePsys(pl->Get3D(a_view == 1));
+				}
+			}
 			if (g_psysFade.size() > 512) g_psysFade.clear();   // (models come and go: never let it grow)
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!p || !p->Is3DLoaded()) return;
