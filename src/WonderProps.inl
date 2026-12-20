@@ -298,7 +298,7 @@ namespace Props
 		h.names.clear();
 	}
 	// the hand nearest a beam's start: the held wand's tip, or a casting hand's magic node (none within 1.5 m: false)
-	bool HBeamAnchor(const RE::NiPoint3& a_near, RE::NiNode*& a_host, RE::NiPoint3& a_local)
+	bool HBeamAnchor(const RE::NiPoint3& a_near, RE::NiNode*& a_host, RE::NiPoint3& a_local, float a_reach = 140.0f)
 	{
 		auto* pc = RE::PlayerCharacter::GetSingleton();
 		auto* cam = RE::PlayerCamera::GetSingleton();
@@ -311,7 +311,7 @@ namespace Props
 		if (auto* st = g_staff[first ? 1 : 0]) cs.push_back({ st, kMuzzle });
 		for (const char* nm : { "NPC R MagicNode [RMag]", "NPC L MagicNode [LMag]" })
 			if (auto* n = root->GetObjectByName(nm)) cs.push_back({ n, {} });
-		float best = 140.0f;  // (a beam drawing back runs out from the hand: past this it isn't on the hand. Dec 20: 80 missed Chain Lightning -
+		float best = a_reach; // (a beam drawing back runs out from the hand: past this it isn't on the hand. Dec 20: 80 missed Chain Lightning -
 		                      //  its start, the third-person palm, sat 94 from the first-person magic node, so it was never hung on the hand)
 		bool found = false;
 		for (auto& c : cs) {
@@ -336,11 +336,11 @@ namespace Props
 		return found;
 	}
 	// lays the pieces (one model each) from the hand to b; false when no hand holds it (the caller lays it the old way)
-	bool HBeamLay(HBeam& h, const std::vector<std::string>& a_models, const RE::NiPoint3& a_near, const RE::NiPoint3& b, const RE::NiMatrix3& a_roll)
+	bool HBeamLay(HBeam& h, const std::vector<std::string>& a_models, const RE::NiPoint3& a_near, const RE::NiPoint3& b, const RE::NiMatrix3& a_roll, float a_reach = 140.0f)
 	{
 		RE::NiNode* host = nullptr;
 		RE::NiPoint3 l;
-		if (a_models.empty() || !HBeamAnchor(a_near, host, l)) { HBeamOff(h); return false; }
+		if (a_models.empty() || !HBeamAnchor(a_near, host, l, a_reach)) { HBeamOff(h); return false; }
 		if (!h.root) { h.root.reset(RE::NiNode::Create(0)); h.root->name = "COA_HandBeam"; }
 		if (h.root->parent != host) {
 			if (h.root->parent) h.root->parent->DetachChild2(h.root.get());
@@ -419,7 +419,9 @@ namespace Props
 		const float step = kGSeg * w;
 		const int n = std::clamp(static_cast<int>(std::ceil(len / std::max(1.0f, step))), 1, 40);
 		const float pulse = 1.0f + 0.12f * std::sin(static_cast<float>(Spellcraft::g_time) * 23.0f);
-		if (HBeamLay(g_hgbeam, std::vector<std::string>(n, seg), a, b, NoRoll())) {   // (hung on the hand: Dec 20)
+		// (Dec 20, his test then mine: Chain Lightning's start, the spell's own palm point, sat 1-2 m off the first-person hand it showed in, so
+		// it was never hung on it) a casting hand's beam takes the nearest hand within 4 m
+		if (HBeamLay(g_hgbeam, std::vector<std::string>(n, seg), a, b, NoRoll(), 400.0f)) {   // (hung on the hand: Dec 20)
 			for (auto& f : g_gbeam.segs) f.Detach();
 			g_gbeam.segs.clear();
 			g_gbeam.f0.Detach();
