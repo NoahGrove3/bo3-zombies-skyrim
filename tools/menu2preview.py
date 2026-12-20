@@ -45,6 +45,11 @@ LOGOR = cv2.imread(os.path.join(UI, 'menu2_logo_runes.png'), -1).astype(np.float
 LOGOE = cv2.imread(os.path.join(UI, 'menu2_logo_eyes.png'), -1).astype(np.float32) / 255
 PLQ = cv2.imread(os.path.join(UI, 'menu2_plaque.png'), -1).astype(np.float32) / 255
 PLG = cv2.imread(os.path.join(UI, 'menu2_plaque_glow.png'), -1).astype(np.float32) / 255
+PLATE = cv2.imread(os.path.join(UI, 'menu2_plate.png'), -1).astype(np.float32) / 255
+PLATEG = cv2.imread(os.path.join(UI, 'menu2_plate_glow.png'), -1).astype(np.float32) / 255
+# (Dec 19: the stone plate under the chosen word) when the choice moves: (time, word) - one step at a time, as the keys or the mouse move it
+MOVES = [(0.0, 1), (1.6, 2), (2.3, 3), (3.0, 4), (4.6, 3), (5.3, 2), (6.0, 1), (6.7, 0), (8.2, 1), (9.4, 4), (10.6, 6)]
+plate_y = None; wstep = [0.0] * 7
 NOTITLE = os.environ.get('NOTITLE') == '1'
 LOGOMODE = os.environ.get('PLAQUE') != '1'   # (Dec 19: his logo at the top left - the menu's own; PLAQUE=1 the plaque trial)
 out = os.path.join(B, 'menu2_preview_notitle.mp4' if NOTITLE else 'menu2_preview.mp4')
@@ -166,12 +171,41 @@ for fr in range(FPS * SECS):
     if not NOTITLE and not LOGOMODE: imf = tmist(imf, 0.07, -0.004, 0.47, 0.7)
     pim = Image.fromarray((imf * 255).astype(np.uint8)[..., ::-1]).convert('RGBA')
     dr = ImageDraw.Draw(pim)
-    sel = int(t / 2) % len(WORDS)
-    gl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).text((W * 0.075 + 8, H * 0.36 + sel * 46), WORDS[sel], font=fW, fill=(255, 185, 70, 255))
-    gl = gl.filter(ImageFilter.GaussianBlur(6)); pim = Image.alpha_composite(pim, gl); pim = Image.alpha_composite(pim, gl.filter(ImageFilter.GaussianBlur(2)))
+    sel = [w for tm, w in MOVES if tm <= t][-1]
+    rowy = lambda i: H * 0.36 + i * 46
+    cap = 0.5 * (fW.getbbox('O')[1] + fW.getbbox('O')[3])
+    want = rowy(sel) + cap
+    plate_y = want if plate_y is None else plate_y + (want - plate_y) * min(1.0, 14.0 / FPS)
+    for i in range(len(WORDS)): wstep[i] += ((1.0 if i == sel else 0.0) - wstep[i]) * min(1.0, 10.0 / FPS)
+    u = 25 / 1.3   # (the words are 1.3u tall in game)
+    colw = fW.getlength('CO-OP PARTY')
+    sc = (colw + 6.0 * u) / 1480.0
+    pw_, ph_ = int(1600 * sc), int(320 * sc); px0, py0 = int(W * 0.075 - 2.8 * u - 60 * sc), int(plate_y - 145 * sc)
+    pp = 0.5 + 0.5 * math.sin(t * 6.2832 / 3.2); gpl = 0.45 + 0.55 * pp * pp
+    lay(imf, PLATE, px0, py0, pw_, ph_); lay(imf, PLATEG, px0, py0, pw_, ph_, gpl)
+    pim = Image.fromarray((np.clip(imf, 0, 1) * 255).astype(np.uint8)[..., ::-1]).convert('RGBA')
+    gl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(gl)
+    for i, wd in enumerate(WORDS):
+        if wstep[i] > 0.02: gd.text((W * 0.075 + 14 * wstep[i], rowy(i)), wd, font=fW, fill=(90, 255, 120, int(255 * wstep[i])))
+    pim = Image.alpha_composite(pim, gl.filter(ImageFilter.GaussianBlur(2.2)))
     dr = ImageDraw.Draw(pim)
     for i, wd in enumerate(WORDS):
-        dr.text((W * 0.075 + (8 if i == sel else 0), H * 0.36 + i * 46), wd, font=fW, fill=(255, 214, 120) if i == sel else (205, 214, 220))
+        k = wstep[i]; c = tuple(int(a + (b - a) * k) for a, b in zip((205, 214, 220), (242, 246, 250)))
+        dr.text((W * 0.075 + 14 * k + 1, rowy(i) + 2), wd, font=fW, fill=(0, 0, 0, 200))
+        dr.text((W * 0.075 + 14 * k, rowy(i)), wd, font=fW, fill=c)
     ff.stdin.write(np.asarray(pim.convert('RGB'))[..., ::-1].tobytes())
 ff.stdin.close(); ff.wait()
+# the sound: the menu's wind under, the stone scrape on each move (as the game: 0.7)
+mv = os.path.join(ROOT, 'assets/sound/v2/02_Main_Menu/menu_move_stone_1.wav'); wind = os.path.join(ROOT, 'assets/sound/v2/02_Main_Menu/menu_wind_loop_1.wav')
+if os.path.exists(mv):
+    ins = ['-stream_loop', '-1', '-i', wind] if os.path.exists(wind) else []
+    fl = []; args = []
+    for k, (tm, _) in enumerate(MOVES[1:]):
+        args += ['-i', mv]; fl.append(f'[{k + (2 if ins else 1)}:a]adelay={int(tm * 1000)}|{int(tm * 1000)},volume=0.7[m{k}]')
+    mix = ''.join(f'[m{k}]' for k in range(len(MOVES) - 1)); n = len(MOVES) - 1
+    if ins: fl.append(f'[1:a]volume=0.45,atrim=0:{SECS}[w]'); mix = '[w]' + mix; n += 1
+    fl.append(f'{mix}amix=inputs={n}:normalize=0:duration=longest,atrim=0:{SECS}[a]')
+    tmp = out[:-4] + '_snd.mp4'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', out] + ins + args + ['-filter_complex', ';'.join(fl), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', tmp], check=True)
+    os.replace(tmp, out)
 print(out)

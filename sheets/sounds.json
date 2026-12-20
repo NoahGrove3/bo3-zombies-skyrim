@@ -9326,6 +9326,24 @@
    "use": "(his Sounds tab) A key rebound"
   },
   {
+   "id": "sx_menu_move",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_menu_move",
+   "verify": [],
+   "space": "2d",
+   "cat": "ui",
+   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_move_stone_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_move_stone_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Noah, Dec 19) the main menu's stone plate gliding to a new word"
+  },
+  {
    "id": "sx_last_kill_slowmo",
    "plugin": "CurseOfAlduin.esp",
    "localId": "auto",

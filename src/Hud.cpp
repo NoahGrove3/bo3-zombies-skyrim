@@ -148,7 +148,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		}
 
 		// (Dec 19: the stone title) its carved letters and the green light in their cracks, and the light-adding blend that light is laid on with
-		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr, *g_m2Plaque = nullptr, *g_m2PlaqueGlow = nullptr, *g_m2Logo = nullptr, *g_m2LogoGlow = nullptr, *g_m2LogoRunes = nullptr, *g_m2LogoEyes = nullptr;
+		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr, *g_m2Plaque = nullptr, *g_m2PlaqueGlow = nullptr, *g_m2Logo = nullptr, *g_m2LogoGlow = nullptr, *g_m2LogoRunes = nullptr, *g_m2LogoEyes = nullptr, *g_m2Plate = nullptr, *g_m2PlateGlow = nullptr;
 		ID3D11BlendState* g_addBlend = nullptr;
 		void AddOn(const ImDrawList*, const ImDrawCmd*)
 		{
@@ -5156,7 +5156,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
-				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title2.png", &g_m2Title }, { L"menu2_title2_glow.png", &g_m2TitleGlow }, { L"menu2_plaque.png", &g_m2Plaque }, { L"menu2_plaque_glow.png", &g_m2PlaqueGlow }, { L"menu2_logo.png", &g_m2Logo }, { L"menu2_logo_glow.png", &g_m2LogoGlow }, { L"menu2_logo_runes.png", &g_m2LogoRunes }, { L"menu2_logo_eyes.png", &g_m2LogoEyes }, { L"menu2_runes_glow.png", &runeGlow } })
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title2.png", &g_m2Title }, { L"menu2_title2_glow.png", &g_m2TitleGlow }, { L"menu2_plaque.png", &g_m2Plaque }, { L"menu2_plaque_glow.png", &g_m2PlaqueGlow }, { L"menu2_logo.png", &g_m2Logo }, { L"menu2_logo_glow.png", &g_m2LogoGlow }, { L"menu2_logo_runes.png", &g_m2LogoRunes }, { L"menu2_logo_eyes.png", &g_m2LogoEyes }, { L"menu2_plate.png", &g_m2Plate }, { L"menu2_plate_glow.png", &g_m2PlateGlow }, { L"menu2_runes_glow.png", &runeGlow } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
 				g_m2Fog = fogTex;   // (the title's mist shares the ground fog's wisps)
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
@@ -5549,12 +5549,42 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// (Noah, Nov 27: "the selection options in the menu should be larger")
 			const float fs = 1.3f * u, track = 0.42f, rowH = 2.15f * u;
 			ImFont* const wf = g_menu2 && g_cinzel ? g_cinzel : HF();   // (Dec 19: the new scene's words in Cinzel, pale silver, the chosen one curse green)
-			const ImU32 wTxt = g_menu2 ? IM_COL32(205, 214, 220, 235) : kTTxt, wAcc = g_menu2 ? IM_COL32(255, 214, 120, 255) : kTAcc;   // (Noah, Dec 19: "Make the selected menu button glow a brighter gold")
-			const int wr = g_menu2 ? 255 : 232, wg = g_menu2 ? 185 : 90, wb = g_menu2 ? 70 : 40;
+			// (Noah, Dec 19: "the menu selection look needs some elevation so it matches my mod better" - his picks: Stone plate, Silver lit green,
+			// Slides to the word, Word steps right, Sound on move) the chosen word bright silver with a green rim, standing on a carved stone plate
+			const ImU32 wTxt = g_menu2 ? IM_COL32(205, 214, 220, 235) : kTTxt, wAcc = g_menu2 ? IM_COL32(242, 246, 250, 255) : kTAcc;
+			const int wr = g_menu2 ? 90 : 232, wg = g_menu2 ? 255 : 90, wb = g_menu2 ? 120 : 40;
 			const float top = g_menu2 ? H * 0.36f : H * 0.30f + kTallyTitleGap * u + 1.5f * u;   // (under the title's orange line; Dec 19: the new scene's words down the left)
 			const float lx = W * 0.075f;   // (the new scene: the words' left edge)
 			static std::vector<float> glow;
 			glow.resize(entries.size(), 0.0f);
+			if (g_menu2) {
+				// the stone plate (tools/menuplate.py: his stone, chamfered ends, a lit groove and two rune notches) behind the chosen word, as
+				// wide as the words' column; it glides to each new word and its cracks breathe with the logo; a stone scrape on each move
+				int selI = -1;
+				for (std::size_t i = 0; i < entries.size(); ++i) if (entries[i].sel) selI = static_cast<int>(i);
+				static float plateY = -1.0f;
+				static int lastSel = -1;
+				if (selI >= 0 && selI != lastSel && lastSel >= 0 && openT > 0.7f) Audio::Ui(gen::Sound::sx_menu_move, 0.7f);
+				lastSel = selI;
+				if (selI >= 0 && g_m2Plate) {
+					float capMid = fs * 0.55f;
+					if (auto* bk = wf->GetFontBaked(fs)) if (auto* gl = bk->FindGlyph('O')) capMid = (gl->Y0 + gl->Y1) * 0.5f;
+					const float want = top + rowH * static_cast<float>(selI) + capMid;
+					if (plateY < 0.0f || openT < 0.7f) plateY = want;
+					else plateY += (want - plateY) * std::min(1.0f, dt * 14.0f);
+					const float colW = TMeasure(wf, fs, "CO-OP PARTY", track).x;
+					const float s = (colW + 6.0f * u) / 1480.0f;                       // (the bar 1480 x 210 in its 1600 x 320 picture)
+					const ImVec2 p0{ lx - 2.8f * u - 60.0f * s, plateY - 145.0f * s }, p1{ p0.x + 1600.0f * s, p0.y + 320.0f * s };
+					const float pin = std::clamp((openT - 0.6f) / 0.45f, 0.0f, 1.0f);
+					const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f), gp = (0.45f + 0.55f * pulse * pulse) * pin;
+					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Plate)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * pin)));
+					if (g_m2PlateGlow) {
+						fg->AddCallback(AddOn, nullptr);
+						fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2PlateGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * std::clamp(gp, 0.0f, 1.0f))));
+						fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+					}
+				}
+			}
 			static int lastHover = -1;
 			int hovered = -1;
 			for (std::size_t i = 0; i < entries.size(); ++i) {
@@ -5573,7 +5603,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				auto mix = [&](int sh) { const float a = static_cast<float>((base >> sh) & 0xFF), b = static_cast<float>((wAcc >> sh) & 0xFF); return static_cast<ImU32>(a + (b - a) * glow[i]) << sh; };
 				const ImU32 col = Fade(mix(IM_COL32_R_SHIFT) | mix(IM_COL32_G_SHIFT) | mix(IM_COL32_B_SHIFT) | mix(IM_COL32_A_SHIFT), in);
 				const float br = 0.8f + 0.2f * std::sin(now * 3.0f);
-				if (g_menu2) TText(fg, wf, fs, { lx + (1.0f - ease) * -0.8f * u + glow[i] * 0.5f * u, y }, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>((g_menu2 ? 255 : 200) * glow[i] * br * in)) : 0, 0.8f * u * glow[i]);
+				if (g_menu2) TText(fg, wf, fs, { lx + (1.0f - ease) * -0.8f * u + glow[i] * 0.9f * u, y }, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>((g_menu2 ? 255 : 200) * glow[i] * br * in)) : 0, 0.8f * u * glow[i]);
 				else TTextC(fg, wf, fs, W * 0.5f, y + (1.0f - ease) * 0.6f * u, col, up, track, glow[i] > 0.02f ? IM_COL32(wr, wg, wb, static_cast<int>((g_menu2 ? 255 : 200) * glow[i] * br * in)) : 0, 0.5f * u * glow[i]);
 			}
 			if (hovered >= 0 && hovered != lastHover && !entries[hovered].sel) PressMainList(mv, entries[hovered].index, false);
