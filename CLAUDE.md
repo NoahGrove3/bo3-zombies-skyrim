@@ -1203,6 +1203,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   horns wrong, Textures blurry or smeared**; Whisper Edge **Sides or textures smeared, Handle / guard looks wrong**; the Arcane Maul
   **Plain iron, no blue**. Seen in the turntables: the walls' tile is a blurred blotch with a visible crossfade, and the Keyhammer's head is
   an openwork fan of fins and bone horns, not a block - one front picture can't say what the sides are.
+- **The menu selection, soft UI sounds (Dec 19, 20:37-21:16, his picks):** "the menu selection look needs some elevation so it matches my
+  mod better" - **Stone plate** (a carved bar of his title stone behind the chosen word, chamfered ends, a lit groove and two rune notches,
+  its cracks breathing with the logo - tools/menuplate.py, assets/ui/menu2_plate*.png), the word **Silver, lit green**, **Slides to the
+  word**, **Word steps right**, **Sound on move**; previewed, not yet installed. Then: "Remove the wind sound effects and only have the
+  menu music. Also for the UI sounds I want it to be like Elden ring where it's very soft and subtle UI sound effect for all the UI in my
+  mod" - the wind bed gone (Audio.cpp MenuMusic); a **New set, ElevenLabs** (25 sounds, ui_soft_*.wav: menus and inventory, the altar and
+  essence, combat feedback, the night countdown), muted and quiet; the menu's move **Part of the soft set**. Sampler build/softui.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
