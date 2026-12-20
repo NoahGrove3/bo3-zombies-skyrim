@@ -1416,3 +1416,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   his pick **Cold wind + snow** (ElevenLabs, made by me: menu_wind_loop_1.wav as sx_menu_ambience_loop). Installed with the game closed
   (build 9ef58a4 + the two title pictures + the wind). Loading screen: his 9 pictures (references/loading, #5 not sent, #10 was a copy of
   #1's Hall) as assets/ui/load_NN.jpg and a preview (tools/loadpreview.py: silver rune ring, green arc of motes) - waiting on his OK.
+- **The logo, the loading screens (Dec 19, 18:22-20:04, his picks):** the title tried lower, with a darker sky and green mist, then on his
+  stone plaque (references/cards/title_plaque_eleven.png, tools/titleplaque.py; two lines in its band - kept in Hud.cpp, unused); then "a logo
+  above the menu selections on the top left" - his ElevenLabs logo (references/cards/logo_eleven.png: a stone dragon skull in a rune ring,
+  stone wings, its own transparency) **is the mod's logo** (tools/menulogo.py: menu2_logo.png, and its light in three layers -
+  menu2_logo_glow.png the cracks, _runes the ring's runes, _eyes). On the menu: "smaller and centered with the menu buttons", cracks and runes
+  breathing over 3.2 s, "make the green eyes pulse green" (1.6 s). The altar in the picture "pulse and glow a little bit" (its runes deeper,
+  menu2_runes_glow.png laid on as light). Loading: **every** loading screen ours (Hud.cpp DrawBootScreen - the launch, a new game, a save,
+  and doors/fast travel drawn over Skyrim's, g_doorCover): one of his 9 pictures per load (load_NN.jpg) pushing in, and the logo in the
+  lower right as the loading ring - "make the runic symbols glow green in a circle indicating a loading circle", "glow brighter" (a fan of
+  wedges round the ring's middle, each lit by how lately the turning head passed, laid on twice), the eyes pulsing, LOADING under it.
+  Load Screen Compendium no longer needed (out of the start-up check and notes/requirements.md); Lore-Based Loading Screens still gives the
+  new character's setup cards their paintings. Reddit avatar: build/logo/CurseOfAlduin_avatar_512/256.png. Installed with the game closed
+  (build ed3552a + the logo layers, the altar glow and the 9 loading pictures).
