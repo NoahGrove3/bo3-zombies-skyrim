@@ -1004,7 +1004,7 @@ def glow_mode(key, f, wbt=None):
     return cv2.GaussianBlur(runes.astype(np.float32), (0, 0), 0.6), cv2.GaussianBlur(band.astype(np.float32), (0, 0), 1.5)
 
 
-LIVE_GAIN = {'wanderstarwand': 0.6, 'whisperedge': 0.5, 'bonegreatblade': 1.35, 'necroscythe': 1.2}
+LIVE_GAIN = {'bane': 0.55, 'wanderstarwand': 0.6, 'whisperedge': 0.5, 'bonegreatblade': 1.35, 'necroscythe': 1.2}
 
 
 def live_layers(key, name, body, kit, vio, col, glow, emit, ball, tag='', extra=(), flowmask=None):
