@@ -10,7 +10,9 @@ import math, os, subprocess, sys
 import numpy as np, cv2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-W, H, FPS = 1920, 1080, 30
+# (Dec 20, 01:51: "all the animations on this should be 60 FPS, full resolution") - 1440p (the menu pictures' size), 60 fps
+W, H, FPS = 2560, 1440, 60
+S = W / 1920.0   # (speeds and offsets below were set at 1080p)
 UI = os.path.join(ROOT, 'assets/ui')
 
 # ---- the timeline, seconds from the survival choice (the game uses the same) ----
@@ -27,7 +29,8 @@ TL = dict(
                         # in a burst of stone dust and green sparks (01:00, his picks "Burst of dust", "Green embers rising", "Whole letters glow"),
                         # "slowly getting larger until they dissipate"
     world=(8.6, 10.2),  # the black lifts off the game first (01:04: "make the background fade first into the gameplay, and then the logo
-    out=(10.0, 11.6),   # and fade just after it") - then the logo and title come apart into embers over it
+    out=(9.1, 10.7),    # and fade just after it") - then the logo and title come apart into embers over it; (01:51: "make the logo and
+                        # letters fade away half a second after the background fades" - his pick "0.5 s after it starts")
 )
 T_INTRO = TL['fadeOut'] + TL['black']
 TOTAL = T_INTRO + TL['intro'] + 1.5
@@ -83,7 +86,7 @@ leave = o0 + (o1 - o0 - 0.4) * np.clip((1 - dist) * 0.8 + noise * 0.3, 0, 1)
 # ---- the dust: grains sampled from the logo's own stone, each flying a spiral in to its spot ----
 alpha = logo[..., 3]
 ys, xs = np.nonzero(alpha > 0.5)
-pick = rng.choice(len(xs), 14000, replace=False)
+pick = rng.choice(len(xs), 22000, replace=False)
 gx, gy = xs[pick].astype(np.float32), ys[pick].astype(np.float32)
 gcol = np.clip(logo[gy.astype(int), gx.astype(int), :3] * 1.4 + 0.05, 0, 1)
 gland = land[gy.astype(int), gx.astype(int)]
@@ -92,37 +95,53 @@ gr0 = rng.uniform(0.55, 1.1, len(gx)) * W * 0.55
 gth0 = np.arctan2(gy - LCY, gx - LCX) + rng.uniform(1.8, 3.2, len(gx))
 gsz = rng.choice([1, 1, 1, 2], len(gx))
 
-# the mist under the title: two seamless layers of soft, horizontally stretched noise, and the band they live in (just below the
-# letters, tapering at its ends; nothing over the letters themselves)
-def mistlayer(seed, sx, sy):
-    r = np.random.default_rng(seed).random((H // sy, W // sx)).astype(np.float32)
-    r = np.concatenate([r, r[:, :4]], 1)
-    big = cv2.resize(r, (W + 4 * sx, H), interpolation=cv2.INTER_CUBIC)[:, :W]
-    big = cv2.GaussianBlur(big, (0, 0), sx * 0.6, sigmaY=sy * 0.6)
-    return np.clip((big - 0.35) * 1.8, 0, 1)
-MIST1, MIST2 = mistlayer(11, 64, 16), mistlayer(23, 40, 10)
-# the background fog: soft billows, seamless both ways (filtered in frequency, so it wraps with no seam), made at a quarter size
-def foglayer(seed, beta):
-    h, w = H // 4, W // 4
-    f = np.fft.fft2(np.random.default_rng(seed).standard_normal((h, w)))
-    ky, kx = np.meshgrid(np.fft.fftfreq(h) * h, np.fft.fftfreq(w) * w, indexing='ij')
-    k = np.sqrt((kx / 1.6) ** 2 + ky ** 2)   # (a little wider than tall: banks, not stripes)
-    k[0, 0] = 1
-    n = np.real(np.fft.ifft2(f / k ** beta)).astype(np.float32)
-    n = (n - n.min()) / (n.max() - n.min())
-    n = np.clip((n - 0.30) / 0.55, 0, 1) ** 1.4
-    return cv2.resize(np.tile(n, (2, 2)), (W * 2, H * 2), interpolation=cv2.INTER_CUBIC)   # (tiled 2x2: rolled windows never meet an edge)
-FOG1, FOG2 = foglayer(31, 1.35), foglayer(47, 1.15)
-th_ = np.nonzero(title[..., 3].max(1) > 0.3)[0]
-TBOT = th_.max() if len(th_) else int(H * 0.8)
-MISTBAND = (np.exp(-((yy - (TBOT + 26)) / 26.0) ** 2) * np.exp(-((xx - TCX) / (W * 0.30)) ** 4)).astype(np.float32)
-MISTBAND *= np.clip((yy - (TBOT - 6)) / 22.0, 0, 1)
+# (01:51: "make the fog quality more realistic" - his pick "Low ground fog", drawn at full resolution): thick fog hugging the ground,
+# wisps curling up off it and thinning toward the logo. Two layers of many-octave cloud noise made once at full size (periodic, so they
+# wrap with no seam), each slid sideways and swirled every frame by a slowly turning warp field, so the fog curls rather than scrolls.
+def fbm(seed, beta, stretch):
+    f = np.fft.fft2(np.random.default_rng(seed).standard_normal((H, W)))
+    ky, kx = np.meshgrid(np.fft.fftfreq(H) * H, np.fft.fftfreq(W) * W, indexing='ij')
+    k = np.sqrt((kx / stretch) ** 2 + ky ** 2); k[0, 0] = 1
+    amp = k ** -beta; amp[k < 2.5] = 0          # (no screen-sized blobs)
+    n = np.real(np.fft.ifft2(f * amp)).astype(np.float32)
+    return (n - n.mean()) / n.std()
+FOG_A, FOG_B = fbm(31, 1.85, 2.4), fbm(47, 1.6, 1.8)   # (steep spectra: soft billows with only a little fine grain)
+def warpfield(seed):
+    r = np.random.default_rng(seed).standard_normal((H // 32, W // 32)).astype(np.float32)
+    r = cv2.GaussianBlur(np.tile(r, (3, 3)), (0, 0), 2.0)[H // 32:2 * H // 32, W // 32:2 * W // 32]
+    return cv2.resize(r / r.std(), (W, H), interpolation=cv2.INTER_CUBIC)
+WX1, WY1, WX2, WY2 = warpfield(5), warpfield(6), warpfield(8), warpfield(9)
+HGT = (H - yy) / H                               # 0 at the bottom of the screen, 1 at the top
+
+
+def groundfog(T, fa):
+    # (01:43: "the fog would be in the background that slowly pours in when the particles start forming the logo")
+    pour = ease((T - TL['dust'][0]) / 4.5)
+    top = 0.05 + 0.50 * pour                     # how high the bank reaches
+    c1, s1 = math.cos(T * 0.21), math.sin(T * 0.17)
+    mx = xx + T * 22 * S + (WX1 * c1 + WX2 * s1) * 38 * S
+    my = yy + T * 9 * S + (WY1 * c1 + WY2 * s1) * 26 * S      # (+y: the pattern rises through the screen - wisps lift)
+    a = cv2.remap(FOG_A, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+    mx = xx - T * 35 * S + (WX2 * c1 - WX1 * s1) * 30 * S
+    my = yy + T * 16 * S + (WY2 * c1 - WY1 * s1) * 22 * S
+    b = cv2.remap(FOG_B, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+    n = 0.62 * a + 0.48 * b
+    h = HGT / top                                # 0 at the ground, 1 at the bank's top
+    # dense near the ground, breaking into wisps higher up: only the noise's strongest parts survive as it climbs
+    dens = np.clip((0.55 * n + 1.15 - 2.4 * h) / 1.9, 0, 1) ** 1.6 + 0.22 * np.exp(-h * 5.0)   # (+ a thin haze lying on the ground)
+    dens = np.clip(dens, 0, 1) * fa
+    # its own light, soft: the tops of the billows a little brighter (lit from above, by the logo), measured on a blurred copy so it
+    # shades the fog's volume, not its grain
+    sm = cv2.resize(cv2.GaussianBlur(cv2.resize(dens, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 3), (W, H))
+    lit = np.clip((sm - np.roll(sm, -int(24 * S), axis=0)) * 2.2, -0.3, 0.6)
+    col = np.array([0.05, 0.115, 0.075], np.float32)[None, None, :] * (1.0 + lit[..., None])
+    return col * dens[..., None] * 1.9
 # the title's burst on the drop: stone grains blown off its letters, a few green sparks among them
 tp = rng.choice(len(txs), 5000, replace=False)
 bx0, by0 = txs[tp].astype(np.float32), tys[tp].astype(np.float32)
 bdir = np.arctan2(by0 - TCY, bx0 - TCX) + rng.normal(0, 0.5, len(tp))
-bsp = rng.uniform(80, 420, len(tp))
-bvx, bvy = np.cos(bdir) * bsp, np.sin(bdir) * bsp * 0.6 - rng.uniform(20, 160, len(tp))
+bsp = rng.uniform(80, 420, len(tp)) * S
+bvx, bvy = np.cos(bdir) * bsp, np.sin(bdir) * bsp * 0.6 - rng.uniform(20, 160, len(tp)) * S
 bspark = rng.random(len(tp)) < 0.3
 bcol = np.where(bspark[:, None], np.array([0.45, 1.0, 0.5], np.float32), np.clip(title[tys[tp], txs[tp], :3] * 1.5, 0, 1))
 blife = rng.uniform(0.7, 1.6, len(tp))
@@ -135,9 +154,9 @@ tlife = rng.uniform(1.4, 2.6, NT)
 # where the title comes apart (the edges first, ragged)
 tleave_x = np.abs(txs - TCX) / (np.abs(txs - TCX).max() + 1)
 # green embers (the opening drift, and the outro's lift)
-NE = 420
+NE = 560
 ex, ey = rng.uniform(0, W, NE), rng.uniform(0, H, NE)
-evx, evy = rng.normal(0, 8, NE), rng.uniform(-28, -10, NE)
+evx, evy = rng.normal(0, 8, NE) * S, rng.uniform(-28, -10, NE) * S
 eph = rng.uniform(0, 6.28, NE)
 
 
@@ -184,13 +203,7 @@ def frame(t):
     d0 = TL['dust'][0]; w0, w1 = TL['world']
     fa = ease((T - d0) / 1.2) * (1 - ease((T - w0) / (w1 - w0)))
     if fa > 0:
-        pour = ease((T - d0) / 4.5)                              # the front climbing from the bottom of the screen
-        front = np.clip(((yy / H) - (1.0 - 1.15 * pour)) / 0.35, 0, 1)
-        x1, y1 = int(T * 16) % W, int(T * 3) % H          # two layers rolling slowly opposite ways, the near one a little faster
-        x2, y2 = int(-T * 26) % W, int(T * 5) % H
-        m = 0.6 * FOG1[y1:y1 + H, x1:x1 + W] + 0.5 * FOG2[y2:y2 + H, x2:x2 + W]
-        dens = np.clip((0.30 + 0.70 * (yy / H)) * front * m * fa, 0, 1)
-        img += np.array([0.08, 0.17, 0.11], np.float32)[None, None, :] * dens[..., None] * 1.3
+        img += groundfog(T, fa)
     # the stone: each pixel there once its dust has landed, gone again as it comes apart (drawn in the logo's own space, then zoomed)
     Z = zoom(T)
     vis = ease((T - land) / 0.35) * (1 - ease((T - leave) / 0.45))
@@ -264,7 +277,7 @@ def frame(t):
         a = T - t0
         al = np.clip(1 - a / blife, 0, 1) ** 1.5
         if (al > 0).any():
-            splat(e, bx0 + bvx * a * (1 - 0.35 * a), by0 + bvy * a + 120 * a * a, bcol, al * 0.9)
+            splat(e, bx0 + bvx * a * (1 - 0.35 * a), by0 + bvy * a + 120 * S * a * a, bcol, al * 0.9)
         # (01:10: no embers rising off the letters while they stand - "I don't like particles coming off of the letters") only as the
         # title comes apart at the end (his pick "Keep the embers"): each point leaves the letters when its stone goes
         k = Z
@@ -273,15 +286,15 @@ def frame(t):
         ok = (age > 0) & (age < 2.2)
         if ok.any():
             ag = age[ok]
-            ex_ = TCX + (tex0[ok] - TCX) * k + 18 * np.sin(ag * 1.9 + tborn[ok] * 20) * ag
-            ey_ = TCY + (tey0[ok] - TCY) * k - 70 * ag
+            ex_ = TCX + (tex0[ok] - TCX) * k + 18 * S * np.sin(ag * 1.9 + tborn[ok] * 20) * ag
+            ey_ = TCY + (tey0[ok] - TCY) * k - 70 * S * ag
             fade = np.exp(-ag * 1.5) * np.minimum(1, ag * 6)
             splat(e, ex_, ey_, np.tile(GREEN, (int(ok.sum()), 1)), fade * 0.9)
     k0, k1 = TL['embers']
     ein = ease(T / 1.8)   # (01:10: "make the particles in the beginning fade in")
     ein = ein * (1 - ease((T - k1) / 1.2)) * 0.6
     tt = T
-    x = (ex + evx * tt + 14 * np.sin(tt * 0.9 + eph)) % W
+    x = (ex + evx * tt + 14 * S * np.sin(tt * 0.9 + eph)) % W
     y = (ey + evy * tt) % H
     tw = 0.5 + 0.5 * np.sin(tt * 3 + eph * 2)
     splat(e, x, y, np.tile(GREEN, (NE, 1)), ein * tw * 0.8)
@@ -293,8 +306,8 @@ def frame(t):
         ok = (age > 0) & (age < 2.4)
         if ok.any():
             ag = age[ok]
-            bx = LCX + (gx[sel][ok] - LCX) * Z + 22 * np.sin(ag * 1.7 + gth0[sel][ok]) * ag
-            by = LCY + (gy[sel][ok] - LCY) * Z - (60 + 40 * gdur[sel][ok]) * ag
+            bx = LCX + (gx[sel][ok] - LCX) * Z + 22 * S * np.sin(ag * 1.7 + gth0[sel][ok]) * ag
+            by = LCY + (gy[sel][ok] - LCY) * Z - (60 + 40 * gdur[sel][ok]) * S * ag
             fade = np.exp(-ag * 1.4) * np.minimum(1, ag * 6)
             col = np.tile(GREEN, (ok.sum(), 1)) * 0.7 + gcol[sel][ok] * 0.3
             splat(e, bx, by, col, fade * 0.9)
@@ -302,17 +315,29 @@ def frame(t):
     return img
 
 
-def main(out):
-    tmp = out + '.v.mp4'
+def part(i, n, out):
+    N = int(TOTAL * FPS); a, b = N * i // n, N * (i + 1) // n
+    tmp = out[:-4] + '.tmp.mp4'
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-                           '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
-    n = int(TOTAL * FPS)
-    for i in range(n):
-        f = frame(i / FPS)
+                           '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
+    for k in range(a, b):
+        f = frame(k / FPS)
         f = 1 - np.exp(-f * 1.15)   # (a soft shoulder: lights roll off, never clip flat)
         pr.stdin.write((np.clip(f, 0, 1) * 255).astype(np.uint8).tobytes())
-        if i % 60 == 0: print(f'{i}/{n}', flush=True)
-    pr.stdin.close(); pr.wait()
+        if k % 60 == 0: print(f'{k}/{N}', flush=True)
+    pr.stdin.close()
+    if pr.wait() == 0: os.replace(tmp, out)
+
+
+def main(out, n=2):
+    tmp = out + '.v.mp4'
+    parts = [f'{out}.p{i}.mp4' for i in range(n)]
+    procs = [subprocess.Popen([sys.executable, __file__, 'part', str(i), str(n), parts[i]]) for i in range(n)]
+    assert all(p.wait() == 0 for p in procs) and all(os.path.exists(p) for p in parts)
+    lst = out + '.txt'
+    open(lst, 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', tmp], check=True)
+    for p in parts + [lst]: os.remove(p)
     snd = os.path.join(ROOT, 'build/introsfx/intro_mix.wav')
     if os.path.exists(snd):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', snd, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
@@ -325,5 +350,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == 'still':
         f = frame(float(sys.argv[2])); f = 1 - np.exp(-f * 1.15)
         cv2.imwrite(sys.argv[3], (np.clip(f, 0, 1) * 255).astype(np.uint8)[..., ::-1])
+    elif len(sys.argv) > 4 and sys.argv[1] == 'part':
+        part(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
     else:
         main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'build/intro_preview.mp4'))
