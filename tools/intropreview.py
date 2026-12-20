@@ -92,6 +92,19 @@ gr0 = rng.uniform(0.55, 1.1, len(gx)) * W * 0.55
 gth0 = np.arctan2(gy - LCY, gx - LCX) + rng.uniform(1.8, 3.2, len(gx))
 gsz = rng.choice([1, 1, 1, 2], len(gx))
 
+# the mist under the title: two seamless layers of soft, horizontally stretched noise, and the band they live in (just below the
+# letters, tapering at its ends; nothing over the letters themselves)
+def mistlayer(seed, sx, sy):
+    r = np.random.default_rng(seed).random((H // sy, W // sx)).astype(np.float32)
+    r = np.concatenate([r, r[:, :4]], 1)
+    big = cv2.resize(r, (W + 4 * sx, H), interpolation=cv2.INTER_CUBIC)[:, :W]
+    big = cv2.GaussianBlur(big, (0, 0), sx * 0.6, sigmaY=sy * 0.6)
+    return np.clip((big - 0.35) * 1.8, 0, 1)
+MIST1, MIST2 = mistlayer(11, 64, 16), mistlayer(23, 40, 10)
+th_ = np.nonzero(title[..., 3].max(1) > 0.3)[0]
+TBOT = th_.max() if len(th_) else int(H * 0.8)
+MISTBAND = (np.exp(-((yy - (TBOT + 26)) / 26.0) ** 2) * np.exp(-((xx - TCX) / (W * 0.30)) ** 4)).astype(np.float32)
+MISTBAND *= np.clip((yy - (TBOT - 6)) / 22.0, 0, 1)
 # the title's burst on the drop: stone grains blown off its letters, a few green sparks among them
 tp = rng.choice(len(txs), 5000, replace=False)
 bx0, by0 = txs[tp].astype(np.float32), tys[tp].astype(np.float32)
@@ -178,6 +191,24 @@ def frame(t):
         whole = 1.3 * math.exp(-(T - t0) * 2.2)
         light += GREEN[None, None, :] * (ti[..., 3] * ta * whole)[..., None] * 0.8
         light += tg[..., :3] * (tg[..., 3] * ta * (breathe + 1.3 * math.exp(-(T - t0) * 4.0)))[..., None] * 2.0
+        # (01:10, his pick A) a slow band of pale green light gliding across the letters left to right, like light catching carved
+        # stone: once just after the drop, then every 3.2 s (with the breathing)
+        x0, x1 = TCX - W * 0.34, TCX + W * 0.34
+        for sw in (t0 + 0.45, t0 + 3.65):
+            u = (T - sw) / 1.9
+            if 0 < u < 1:
+                cx = x0 + (x1 - x0) * ease(u)
+                band = np.exp(-((xx - cx - (yy - TCY) * 0.35) / (W * 0.035)) ** 2) * math.sin(math.pi * u)
+                light += np.array([0.75, 1.0, 0.8], np.float32)[None, None, :] * (ti[..., 3] * ta * band)[..., None] * 0.9
+    # (01:10, his pick C) a thin band of dark green mist drifting slowly beneath the letters, never over them: it fades in with the
+    # title and fades out in sync with the black lifting off the game
+    t0 = TL['title'][0]; w0, w1 = TL['world']
+    ma = ease((T - t0) / 1.4) * (1 - ease((T - w0) / (w1 - w0)))
+    if ma > 0:
+        sh1, sh2 = int(T * 22) % W, int(-T * 14) % W
+        m = 0.55 * np.roll(MIST1, sh1, axis=1) + 0.45 * np.roll(MIST2, sh2, axis=1)
+        a = np.clip(m * MISTBAND * ma, 0, 1)
+        img += np.array([0.10, 0.30, 0.15], np.float32)[None, None, :] * a[..., None] * 1.6
     img += bloom(light, 0.9) * 1.0
     # the dust in flight: a spiral that tightens as it lands, the grains brightening as they slow
     p = (T - (gland - gdur)) / gdur
@@ -199,16 +230,21 @@ def frame(t):
         al = np.clip(1 - a / blife, 0, 1) ** 1.5
         if (al > 0).any():
             splat(e, bx0 + bvx * a * (1 - 0.35 * a), by0 + bvy * a + 120 * a * a, bcol, al * 0.9)
-        # its green embers rising off the letters, steady until the title is gone
+        # (01:10: no embers rising off the letters while they stand - "I don't like particles coming off of the letters") only as the
+        # title comes apart at the end (his pick "Keep the embers"): each point leaves the letters when its stone goes
         k = 1.0 + 0.07 * min(1.0, (T - t0) / (TL['out'][1] - t0))
-        age = (T - t0 - tborn * 0.9) % tlife
-        live = (T - t0 > tborn * 0.9)
-        f = np.sin(np.pi * age / tlife) * live * (1 - ease((T - (TL['out'][0] + 1.0)) / 0.6)) * 0.7
-        ex_ = TCX + (tex0 - TCX) * k + 10 * np.sin(age * 2.1 + tborn * 20)
-        ey_ = TCY + (tey0 - TCY) * k - 42 * age
-        splat(e, ex_, ey_, np.tile(GREEN, (NT, 1)), f)
+        gone_at = o0 + 0.5 + (o1 - o0 - 0.9) * np.clip(np.abs(tex0 - TCX) / (W * 0.33) * 0.7 + noise[tey0.astype(int), tex0.astype(int)] * 0.4, 0, 1)
+        age = T - gone_at
+        ok = (age > 0) & (age < 2.2)
+        if ok.any():
+            ag = age[ok]
+            ex_ = TCX + (tex0[ok] - TCX) * k + 18 * np.sin(ag * 1.9 + tborn[ok] * 20) * ag
+            ey_ = TCY + (tey0[ok] - TCY) * k - 70 * ag
+            fade = np.exp(-ag * 1.5) * np.minimum(1, ag * 6)
+            splat(e, ex_, ey_, np.tile(GREEN, (int(ok.sum()), 1)), fade * 0.9)
     k0, k1 = TL['embers']
-    ein = ease(T / 0.8) * (1 - ease((T - k1) / 1.2)) * 0.6
+    ein = ease(T / 1.8)   # (01:10: "make the particles in the beginning fade in")
+    ein = ein * (1 - ease((T - k1) / 1.2)) * 0.6
     tt = T
     x = (ex + evx * tt + 14 * np.sin(tt * 0.9 + eph)) % W
     y = (ey + evy * tt) % H
