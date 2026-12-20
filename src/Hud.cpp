@@ -1,6 +1,7 @@
 #include "CurseOfAlduin.h"
 #include "Codex.h"
 #include "MenuScene2.h"
+#include "IntroReveal.h"   // (Dec 20: the new character's intro, baked from its approved preview)
 #include <sstream>
 #include <unordered_set>
 
@@ -1069,6 +1070,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			if (!g_padLast && m.x >= 0) DrawPingCursor(dl, m, k, now, false);
 		}
+
+#include "IntroReveal.inl"
 
 		// (Noah, Nov 29: the co-op bleed-out bar - "the same fill bar as the death screen but reversed so it would start full and slowly
 		// drain starting green then yellow halfway through and red at the end") a_left 1 full .. 0 empty
@@ -7859,7 +7862,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					g_journalRaw = false, g_startTab = -1;   // (the journal closed: ours again next time, on its own tab)
 					Tester::UiClose();   // (the journal closed: the kit's page with it)
 				}
-			} else if (InGame() && (!DevTools::HudOff() || keepUi)) {
+			} else if (InGame() && (!DevTools::HudOff() || keepUi) && !g_revealOn) {   // (Dec 20: none of it under the intro)
 				Draw(s, io.DisplaySize);
 				g_drewHud = !Classes::Open() && !Intro::SetupOpen();
 				// looking at the Echo Altar: Skyrim's own "Commune" prompt gives way to ours (s.orbAim), back for everything else
@@ -8117,6 +8120,16 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			if (g_veil > 0 && !g_filmOn && !mainMenu) {
 				ImGui::GetForegroundDrawList()->AddRectFilled({ 0, 0 }, io.DisplaySize, IM_COL32(0, 0, 0, static_cast<int>(255 * g_veil * g_veil * (3 - 2 * g_veil))));
+			}
+			// (Dec 20) the new character's intro, over everything: after the survival choice, until the logo has come apart
+			if (mainMenu) g_revealOn = false, g_revealReq = false;
+			else TickReveal(ImGui::GetForegroundDrawList(), io.DisplaySize);
+			{   // (Skyrim's own HUD stays hidden under it, back when it ends)
+				static bool rvHid = false;
+				if (g_revealOn != rvHid) {
+					rvHid = g_revealOn;
+					if (auto hud = SafeHud(uiM); hud && hud->uiMovie && !DevTools::HudOff()) hud->uiMovie->SetVisible(!rvHid);
+				}
 			}
 			if (coverPhase) {   // the new game's loading screen: the painting to black (0.6 s), then the black off the creator (1 s)
 				float paint = 1.0f, black = 1.0f, fin = 0.0f;
@@ -8944,10 +8957,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			logger::info("intro: character made: a moment of black, then the game (and its first save)");
 		}
 		bool IntroActive() { return g_filmOn || g_filmReq; }
+		// (Dec 20) the new character's intro: begun by the survival choice (Intro::SetupChoose)
+		void StartReveal() { g_revealReq = true; }
+		bool RevealOn() { return g_revealOn || g_revealReq; }
 		bool IntroBusy()
 		{
 			const long long ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
-			return g_filmOn || g_filmReq || g_outro || ms < g_holdUntilMs;
+			return g_filmOn || g_filmReq || g_outro || ms < g_holdUntilMs || g_revealOn || g_revealReq;   // (Dec 20: the intro too - no night, no pop-ups)
 		}
 		void IntroVeil(float a_seconds, bool a_instant)
 		{

@@ -153,6 +153,7 @@ namespace coa
 			if (survival) StartSurvival();
 			g_setupOpen = false;
 			g_setupClosed = std::chrono::steady_clock::now();
+			Hud::StartReveal();   // (Noah, Dec 20: "Right after the survival mode choice should be a Curse of Alduin intro animation")
 			logger::info("intro: setup done - {}, survival {}", (Save::Setup() & Save::kSetupImperial) ? "Imperial" : "Stormcloak", survival ? "on" : "off");
 		}
 
@@ -264,7 +265,7 @@ namespace coa
 		bool SetupEats(RE::InputEvent* a_e)
 		{
 			if (!a_e || !a_e->AsButtonEvent()) return false;
-			return g_setupOpen || std::chrono::steady_clock::now() - g_setupClosed < std::chrono::milliseconds(350);
+			return g_setupOpen || Hud::RevealOn() || std::chrono::steady_clock::now() - g_setupClosed < std::chrono::milliseconds(350);   // (and nothing through the intro)
 		}
 		bool SetupButton(const RE::ButtonEvent* a_b)
 		{

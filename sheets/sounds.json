@@ -17352,6 +17352,60 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 19) the secret song (ElevenLabs music, Nordic metal)"
+  },
+  {
+   "id": "intro_music",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_intro_music",
+   "verify": [],
+   "space": "2d",
+   "cat": "ui",
+   "file": "fx\\CurseOfAlduin\\v2\\26_Dec20\\intro_music_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\26_Dec20\\intro_music_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 20) the intro's music - its beat drop (8.19 s) lands on the eyes and the title"
+  },
+  {
+   "id": "intro_dust",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_intro_dust",
+   "verify": [],
+   "space": "2d",
+   "cat": "ui",
+   "file": "fx\\CurseOfAlduin\\v2\\26_Dec20\\intro_dust_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\26_Dec20\\intro_dust_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 20) the intro's stone dust spiralling in"
+  },
+  {
+   "id": "intro_whoosh",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_intro_whoosh",
+   "verify": [],
+   "space": "2d",
+   "cat": "ui",
+   "file": "fx\\CurseOfAlduin\\v2\\26_Dec20\\intro_runes_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\26_Dec20\\intro_runes_1.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 20) the intro's deep whoosh on the eyes (its chime cut away, 01:25)"
   }
  ]
 }
