@@ -22,8 +22,8 @@ TL = dict(
     dust=(0.6, 4.6),    # stone dust spirals in and lands (centre first)
     cracks=(4.4, 5.6),  # the cracks light, centre outward
     runes=(5.4, 6.8),   # the ring's runes light round the ring from the top
-    eyes=(6.8, 7.3),    # the eyes flare
-    title=(7.1, 8.5),   # THE CURSE OF ALDUIN rises in
+    eyes=(6.99, 7.5),   # the eyes flare - on the music's beat drop (Noah, Dec 20 00:47: "as soon as these eyes get lit up, that's when
+    title=(6.99, 7.6),  # the text should show up as well, so that it's synced on the beat drop") - THE CURSE OF ALDUIN with them
     out=(8.6, 10.0),    # the logo and title come apart into embers ...
     world=(8.9, 11.4),  # ... while the black lifts off the game
 )
@@ -148,7 +148,7 @@ def frame(t):
         sh = int(14 * (1 - ease((T - t0) / (t1 - t0))))
         ti, tg = np.roll(title, sh, axis=0), np.roll(tglow, sh, axis=0)
         img = img * (1 - (ti[..., 3] * ta)[..., None]) + ti[..., :3] * 1.35 * (ti[..., 3] * ta)[..., None]
-        light += tg[..., :3] * (tg[..., 3] * ta * breathe)[..., None] * 2.0
+        light += tg[..., :3] * (tg[..., 3] * ta * (breathe + 1.3 * math.exp(-max(0.0, T - t0) * 4.0)))[..., None] * 2.0
     img += bloom(light, 0.9) * 1.0
     # the dust in flight: a spiral that tightens as it lands, the grains brightening as they slow
     p = (T - (gland - gdur)) / gdur

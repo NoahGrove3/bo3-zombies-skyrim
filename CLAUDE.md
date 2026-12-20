@@ -1236,7 +1236,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   tools/intropreview.py (its TL table the timing): fade 0.8 s, black 3 s, then embers, stone dust spiralling in and landing centre first,
   cracks lit outward, runes round the ring, eyes flare, the title rising in, then the stone coming apart into green embers as the black
   lifts off the game. Sounds made by me (ElevenLabs flow "Curse of Alduin intro reveal sounds"): assets/sound/v2/26_Dec20 intro_music_1
-  (its hit at 8.2 s, started 1.2 s before the intro so it lands on the eyes), intro_dust_1, intro_runes_1. Waiting on his OK.
+  (its beat drop at 8.19 s, started 1.2 s before the intro so it lands at 6.99 s - "as soon as these eyes get lit up, that's when the text should show up as well, so that it's synced on the beat drop": the eyes and the title both on it), intro_dust_1, intro_runes_1. Waiting on his OK. Installed with the game closed (Dec 20, ~05:55 UTC): build 5793673's plugin
+  (the pictures, the Survival switch) and the 10 pictures + the swapped load_01/08 - not the intro (not built into the game yet).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
