@@ -16,19 +16,21 @@ UI = os.path.join(ROOT, 'assets/ui')
 # ---- the timeline, seconds from the survival choice (the game uses the same) ----
 TL = dict(
     fadeOut=0.8,        # the setup screen fades to black
-    black=3.0,          # then 3 s of black
-    intro=10.0,         # the reveal
+    black=1.5,          # then black (Dec 20, 01:04: "fade in 1.5 seconds instead of 3")
+    intro=11.8,         # the reveal
     embers=(0.0, 1.6),  # faint green embers drift in
     dust=(0.6, 4.6),    # stone dust spirals in and lands (centre first)
     cracks=(4.4, 5.6),  # the cracks light, centre outward
     runes=(5.4, 6.8),   # the ring's runes light round the ring from the top
     eyes=(6.99, 7.5),   # the eyes flare - on the music's beat drop (Noah, Dec 20 00:47: "as soon as these eyes get lit up, that's when
-    title=(6.99, 7.6),  # the text should show up as well, so that it's synced on the beat drop") - THE CURSE OF ALDUIN with them
-    out=(8.6, 10.0),    # the logo and title come apart into embers ...
-    world=(8.9, 11.4),  # ... while the black lifts off the game
+    title=(6.99, 7.6),  # the text should show up as well, so that it's synced on the beat drop") - THE CURSE OF ALDUIN slams in with them
+                        # in a burst of stone dust and green sparks (01:00, his picks "Burst of dust", "Green embers rising", "Whole letters glow"),
+                        # "slowly getting larger until they dissipate"
+    world=(8.6, 10.2),  # the black lifts off the game first (01:04: "make the background fade first into the gameplay, and then the logo
+    out=(10.0, 11.6),   # and fade just after it") - then the logo and title come apart into embers over it
 )
 T_INTRO = TL['fadeOut'] + TL['black']
-TOTAL = T_INTRO + TL['intro'] + 3.0
+TOTAL = T_INTRO + TL['intro'] + 1.5
 
 
 def ease(x):
@@ -61,6 +63,8 @@ eyes = place(load('menu2_logo_eyes.png'), 0.50, 0.40)
 title = place(load('menu2_title.png'), 0.13, 0.75, w_max=0.64)
 tglow = place(load('menu2_title_glow.png'), 0.13, 0.75, w_max=0.64)
 
+TCX, TCY = W * 0.5, H * 0.75
+tys, txs = np.nonzero(title[..., 3] > 0.5)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 LCX, LCY = W * 0.5, H * 0.40
 dist = np.hypot(xx - LCX, (yy - LCY) * 1.25)
@@ -88,6 +92,23 @@ gr0 = rng.uniform(0.55, 1.1, len(gx)) * W * 0.55
 gth0 = np.arctan2(gy - LCY, gx - LCX) + rng.uniform(1.8, 3.2, len(gx))
 gsz = rng.choice([1, 1, 1, 2], len(gx))
 
+# the title's burst on the drop: stone grains blown off its letters, a few green sparks among them
+tp = rng.choice(len(txs), 5000, replace=False)
+bx0, by0 = txs[tp].astype(np.float32), tys[tp].astype(np.float32)
+bdir = np.arctan2(by0 - TCY, bx0 - TCX) + rng.normal(0, 0.5, len(tp))
+bsp = rng.uniform(80, 420, len(tp))
+bvx, bvy = np.cos(bdir) * bsp, np.sin(bdir) * bsp * 0.6 - rng.uniform(20, 160, len(tp))
+bspark = rng.random(len(tp)) < 0.3
+bcol = np.where(bspark[:, None], np.array([0.45, 1.0, 0.5], np.float32), np.clip(title[tys[tp], txs[tp], :3] * 1.5, 0, 1))
+blife = rng.uniform(0.7, 1.6, len(tp))
+# the title's own rising embers: each born on a letter at its own moment, drifting up and fading
+NT = 1600
+tq = rng.choice(len(txs), NT)
+tex0, tey0 = txs[tq].astype(np.float32), tys[tq].astype(np.float32)
+tborn = rng.uniform(0, 1, NT)
+tlife = rng.uniform(1.4, 2.6, NT)
+# where the title comes apart (the edges first, ragged)
+tleave_x = np.abs(txs - TCX) / (np.abs(txs - TCX).max() + 1)
 # green embers (the opening drift, and the outro's lift)
 NE = 420
 ex, ey = rng.uniform(0, W, NE), rng.uniform(0, H, NE)
@@ -141,14 +162,22 @@ def frame(t):
     ef = 0.0 if T < e0 else (1.0 + 1.4 * math.exp(-(T - e0) * 5.0)) * (0.8 + 0.2 * math.sin((T - e0) * 2 * math.pi / 1.6))
     ef *= 1 - ease((T - (o1 - 0.35)) / 0.35)
     light += eyes[..., :3] * (eyes[..., 3] * ef)[..., None] * 1.3
-    # the title: rises 14 px into place as it fades in, its cracks lit and breathing
+    # the title: on the drop it slams in whole, then grows slowly (1.0 -> 1.07) until it comes apart into embers with the logo
     t0, t1 = TL['title']
-    ta = ease((T - t0) / (t1 - t0)) * (1 - ease((T - (o0 + 0.5)) / 0.7))
-    if ta > 0:
-        sh = int(14 * (1 - ease((T - t0) / (t1 - t0))))
-        ti, tg = np.roll(title, sh, axis=0), np.roll(tglow, sh, axis=0)
+    if T > t0:
+        k = 1.0 + 0.07 * min(1.0, (T - t0) / (o1 - t0))
+        pop = 1.0 + 0.05 * math.exp(-(T - t0) * 9.0)   # (a hard hit: a hair over-size for a moment, then home)
+        sc = k * pop
+        M = np.float32([[sc, 0, TCX * (1 - sc)], [0, sc, TCY * (1 - sc)]])
+        ti = cv2.warpAffine(title, M, (W, H), flags=cv2.INTER_LINEAR)
+        tg = cv2.warpAffine(tglow, M, (W, H), flags=cv2.INTER_LINEAR)
+        tgone = o0 + 0.5 + (o1 - o0 - 0.9) * np.clip(np.abs(xx - TCX) / (W * 0.33) * 0.7 + noise * 0.4, 0, 1)
+        ta = ease((T - t0) / 0.08) * (1 - ease((T - tgone) / 0.45))
         img = img * (1 - (ti[..., 3] * ta)[..., None]) + ti[..., :3] * 1.35 * (ti[..., 3] * ta)[..., None]
-        light += tg[..., :3] * (tg[..., 3] * ta * (breathe + 1.3 * math.exp(-max(0.0, T - t0) * 4.0)))[..., None] * 2.0
+        # the whole letters lit green with the eyes, settling to their cracks
+        whole = 1.3 * math.exp(-(T - t0) * 2.2)
+        light += GREEN[None, None, :] * (ti[..., 3] * ta * whole)[..., None] * 0.8
+        light += tg[..., :3] * (tg[..., 3] * ta * (breathe + 1.3 * math.exp(-(T - t0) * 4.0)))[..., None] * 2.0
     img += bloom(light, 0.9) * 1.0
     # the dust in flight: a spiral that tightens as it lands, the grains brightening as they slow
     p = (T - (gland - gdur)) / gdur
@@ -163,6 +192,21 @@ def frame(t):
         splat(img, x, y, gcol[fl], aa)
     # embers: the opening drift and the outro's lift (the stone breaking up into them)
     e = np.zeros((H, W, 3), np.float32)
+    t0 = TL['title'][0]
+    if T > t0:
+        # the burst off the title on the drop
+        a = T - t0
+        al = np.clip(1 - a / blife, 0, 1) ** 1.5
+        if (al > 0).any():
+            splat(e, bx0 + bvx * a * (1 - 0.35 * a), by0 + bvy * a + 120 * a * a, bcol, al * 0.9)
+        # its green embers rising off the letters, steady until the title is gone
+        k = 1.0 + 0.07 * min(1.0, (T - t0) / (TL['out'][1] - t0))
+        age = (T - t0 - tborn * 0.9) % tlife
+        live = (T - t0 > tborn * 0.9)
+        f = np.sin(np.pi * age / tlife) * live * (1 - ease((T - (TL['out'][0] + 1.0)) / 0.6)) * 0.7
+        ex_ = TCX + (tex0 - TCX) * k + 10 * np.sin(age * 2.1 + tborn * 20)
+        ey_ = TCY + (tey0 - TCY) * k - 42 * age
+        splat(e, ex_, ey_, np.tile(GREEN, (NT, 1)), f)
     k0, k1 = TL['embers']
     ein = ease(T / 0.8) * (1 - ease((T - k1) / 1.2)) * 0.6
     tt = T
