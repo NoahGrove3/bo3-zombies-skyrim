@@ -1245,6 +1245,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   over the near ground so the crawling draugr stay clear. "when I click the menu buttons I have to click it twice please fix that" - Skyrim's
   list took its choice too late for the same frame's press: the choice now set through the list's own doSetSelectedIndex, and Skyrim's words
   pressed only once the list reads them (at most 0.1 s later).
+  (13:07) "are you able to upcale all the other images we got from 11laps so they all have 4k resolution and clear picture?" - his picks
+  **All of them**, **You do it here**, **2560x1440**: tools/upscale_ui.py - the 58 shown in game (9 loading, 4 class, 10 setup/Codex, 12
+  trial, 6 whisper, 5 Pillar, 12 lore pages) from their 1280 x 720 originals: Real-ESRGAN general-x4v3 (x4plus tried: as soft, 12x slower),
+  down to 2560 x 1440, the original's own fine detail laid back on (the network alone smoothed the paintings' texture away); the lore pages
+  stay 1024 x 576 DXT1 (a book page shows them small); the Alchemist's picture keeps its emblem swap (classart_emblems.py reads the same).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

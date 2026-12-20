@@ -6,8 +6,9 @@ import pathlib, cv2, numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 S = 2
 src0 = cv2.imread(str(ROOT / 'references/classart/alchemist.png'))
-up = cv2.resize(src0, (src0.shape[1] * S, src0.shape[0] * S), interpolation=cv2.INTER_LANCZOS4)
-up = cv2.addWeighted(up, 1.35, cv2.GaussianBlur(up, (0, 0), 1.6), -0.35, 0).astype(np.float32)
+# (Dec 20: from the upscale every UI picture now has - tools/upscale_ui.py: the network's 4x with the original's fine detail laid back on)
+import sys; sys.path.insert(0, str(ROOT / 'tools')); import upscale_ui
+up = upscale_ui.hybrid(str(ROOT / 'references/classart/alchemist.png'), upscale_ui.up(str(ROOT / 'references/classart/alchemist.png'), 'class_alchemist'), src0.shape[1] * S, src0.shape[0] * S).astype(np.float32)
 hs = cv2.imread(str(ROOT / 'references/eleven2/altar_heartstone.png')).astype(np.float32)
 
 # our dragon's mask off the heart stone (as tools/shielddragon.py)
