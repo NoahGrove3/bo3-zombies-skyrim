@@ -23,7 +23,13 @@ namespace coa::Audio
 			RE::BSSoundHandle   handle;
 			RE::ObjectRefHandle owner;
 			bool                owned{ false };
+			// (Noah, Dec 20: "make sure all the sound effects in my mod fade in and out so it's not a hard pause or a hard start") a
+			// loop starts silent and eases up to its volume over kLoopFadeIn (Tick), and every stop fades (never cut)
+			float               target{ 1.0f };
+			float               rampT{ 0.0f };
 		};
+		constexpr float kLoopFadeIn = 0.35f;
+		constexpr std::uint16_t kMinFadeMs = 150;
 		std::unordered_map<std::uint64_t, Loop>          g_loops;
 		std::array<Clock::time_point, gen::kSounds.size()> g_last{};
 		std::deque<Clock::time_point>                    g_world;  // recent world one-shots (the voice budget)
@@ -234,7 +240,7 @@ namespace coa::Audio
 			g_loops.erase(it);
 		}
 		Loop l;
-		if (Start(l.handle, a_s, a_owner, nullptr, 1.0f)) {
+		if (Start(l.handle, a_s, a_owner, nullptr, 0.01f)) {
 			l.owned = a_owner != nullptr;
 			if (a_owner) {
 				l.owner = a_owner->CreateRefHandle();
@@ -246,11 +252,7 @@ namespace coa::Audio
 	void LoopStop(std::uint64_t a_key, int a_fadeMs)
 	{
 		if (auto it = g_loops.find(a_key); it != g_loops.end()) {
-			if (a_fadeMs > 0) {
-				it->second.handle.FadeOutAndRelease(static_cast<std::uint16_t>(a_fadeMs));
-			} else {
-				it->second.handle.Stop();
-			}
+			it->second.handle.FadeOutAndRelease(std::max(kMinFadeMs, static_cast<std::uint16_t>(std::max(0, a_fadeMs))));
 			g_loops.erase(it);
 		}
 	}
@@ -260,7 +262,9 @@ namespace coa::Audio
 	void LoopVolume(std::uint64_t a_key, float a_vol)
 	{
 		if (auto it = g_loops.find(a_key); it != g_loops.end()) {
-			it->second.handle.SetVolume(std::clamp(a_vol, 0.0f, 1.0f));
+			auto& l = it->second;
+			l.target = std::clamp(a_vol, 0.0f, 1.0f);
+			if (l.rampT >= kLoopFadeIn) l.handle.SetVolume(l.target);   // (still easing in: Tick carries it up to this)
 		}
 	}
 
@@ -271,7 +275,8 @@ namespace coa::Audio
 			return;
 		}
 		Loop l;
-		if (Start(l.handle, a_s, nullptr, &a_at, a_vol)) {
+		l.target = std::clamp(a_vol, 0.0f, 1.0f);
+		if (Start(l.handle, a_s, nullptr, &a_at, 0.01f)) {
 			g_loops[a_key] = std::move(l);
 		}
 	}
@@ -571,6 +576,13 @@ namespace coa::Audio
 		for (const auto& p : due) {
 			AtPoint(p.s, p.at, 0.0f, p.vol);
 		}
+		for (auto& [k, l] : g_loops) {   // each new loop eased in (a smooth S over kLoopFadeIn)
+			if (l.rampT < kLoopFadeIn) {
+				l.rampT = std::min(kLoopFadeIn, l.rampT + a_delta);
+				const float x = l.rampT / kLoopFadeIn;
+				l.handle.SetVolume(std::max(0.01f, l.target * x * x * (3.0f - 2.0f * x)));
+			}
+		}
 		for (auto it = g_loops.begin(); it != g_loops.end();) {
 			auto& l = it->second;
 			const bool gone = l.owned && !Alive(l.owner.get().get());
@@ -626,7 +638,7 @@ namespace coa::Audio
 	void StopAll()
 	{
 		for (auto& [k, l] : g_loops) {
-			l.handle.Stop();
+			l.handle.FadeOutAndRelease(300);
 		}
 		g_loops.clear();
 		g_pending.clear();

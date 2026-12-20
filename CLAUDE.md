@@ -1216,6 +1216,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   countdown's last second, NEW/CONTINUE, the tally, shout ready, essence spent); all 25 remade and run through one chain
   (tools/uisoundglue.py: one shared synthesised reverb, the same EQ and loudness per class) into the same ui_soft_*.wav names.
   His verdict (23:03): "PERFECT" - installed with the game closed (build c0e8f8e's plugin, the two plate pictures and the 26 sounds).
+- **Every sound eased in and out (Dec 20):** "make sure all the sound effects in my mod fade in and out so it's not a hard pause or a hard
+  start when hearing the sound effect. So it needs to be blended in a way where the sound effect is still heard." Every one-shot we ship
+  (866 files, tools/sfxfades.py) a raised-cosine fade-in of 4% of its length (6-30 ms, so the hit still lands) and an equal-power fade-out
+  over its tail (15%, 40-300 ms); loops untouched in the files but eased in by Audio.cpp over 0.35 s; every stop in code a fade (at least
+  150 ms; all loops 300 ms on a stop-all; the glider's wind 400 ms, its breath 250 ms) - never Stop().
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

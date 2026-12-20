@@ -1634,7 +1634,7 @@ namespace coa
 					g_windSound.SetVolume(std::min(1.0f, level * 1.1f));
 				}
 			} else if (g_windSound.IsValid()) {
-				g_windSound.Stop();
+				g_windSound.FadeOutAndRelease(400);
 			}
 			if (auto* cam = RE::PlayerCamera::GetSingleton()) {
 				const float want = 9.0f * level;
@@ -1687,7 +1687,7 @@ namespace coa
 				}
 				g_hadDragon = false, letGone = false, sawGliding = false;
 				EndHold();
-				if (g_breathSound.IsValid()) g_breathSound.Stop();
+				if (g_breathSound.IsValid()) g_breathSound.FadeOutAndRelease(250);
 				DiveRush(a_player, 0.0f);  // (eases the view back)
 				lastYaw = yaw, turn = 0, breath = 0, jaw = 0, deployT = -1, roll = 0, g_roll = 0, pitch = 0;
 				g_armHoldOn = false, g_armHold = 0, g_flapT = -1, g_liftT = -1;
@@ -1816,7 +1816,7 @@ namespace coa
 					// ... and the paraglider's own slow fall ends with it (left on, you ran in the air with no glider at all)
 					ParaNotify(a_player, "EndPara");
 					g_armHoldOn = false, g_armHold = 0, g_flapT = -1, g_liftT = -1, g_divePitch = 0;
-					if (g_breathSound.IsValid()) g_breathSound.Stop();
+					if (g_breathSound.IsValid()) g_breathSound.FadeOutAndRelease(250);
 					DiveRush(a_player, 0.0f);
 					g_sinceGlide = 0;
 					logger::info("glider: {} - the dragon lets go", landed ? "landed" : "the glide is over");
@@ -2148,7 +2148,7 @@ namespace coa
 			}
 			const bool breathing = breath > 0;
 			if (breathing && (breath -= dt) <= 0 && g_breathSound.IsValid()) {
-				g_breathSound.Stop();
+				g_breathSound.FadeOutAndRelease(250);
 			}
 			breathT_ = breathing ? breathT_ + dt : 0.0f;
 			jaw += ((breathing ? 0.38f : 0.03f * (0.5f + 0.5f * std::sin(wanderT * 0.9f))) - jaw) * std::min(1.0f, dt * 8.0f);
