@@ -1,5 +1,4 @@
 #include "CurseOfAlduin.h"
-#include "LoadScreens.h"
 #include "CofferSpells.h"
 #include "Perf.h"
 #include "WorkshopPicks.h"
@@ -1486,22 +1485,17 @@ namespace coa
 		// The nights are a little darker (Noah: 'make night time a little bit darker'): every weather's night light -
 		// ambient, moon light, the directional ambient, fog, sky and horizon - turned down once at start-up. Day,
 		// dusk and dawn are untouched; whatever weather mod is installed is darkened the same way.
-		// (Noah: "use Load Screen Compendium for all the loading screens - random") with its plugin on, every other loading
-		// screen (Skyrim's, the DLCs', other mods', our own) gets a condition that is never true, so the engine picks
-		// at random among the Compendium's alone
-		void OnlyCompendiumScreens()
+		// (Noah, Dec 19, 23:35: "If there is a risk of the old stuff showing just delete the old loading screens so everything is up to
+		// date with no risk of showing old content") every loading screen is ours now (Hud.cpp DrawBootScreen and the door cover), so
+		// every loading-screen record in the load order - Skyrim's, the DLCs', any mod's - gets a condition that is never true: the
+		// engine has no 3D picture or tip of its own to show under ours. (Load Screen Compendium itself moved to _to_delete.)
+		void NoOldLoadScreens()
 		{
 			auto* dh = RE::TESDataHandler::GetSingleton();
-			if (!dh || !dh->LookupModByName("LoadScreenCompendium.esp")) return;
-			int off = 0, on = 0;
+			if (!dh) return;
+			int off = 0;
 			for (auto* ls : dh->GetFormArray<RE::TESLoadScreen>()) {
 				if (!ls) continue;
-				auto* f = ls->GetFile(0);
-				if (f && std::string_view(f->GetFilename()) == "LoadScreenCompendium.esp" &&
-					std::find(std::begin(gen::kLoadScreensUsed), std::end(gen::kLoadScreensUsed), ls->GetLocalFormID()) != std::end(gen::kLoadScreensUsed)) {
-					++on;   // (Noah, Nov 26: only the ones that fit the Curse - the workshop's Loading screens tab)
-					continue;
-				}
 				auto* never = new RE::TESConditionItem();
 				never->data.functionData.function = RE::FUNCTION_DATA::FunctionID::kGetRandomPercent;
 				never->data.functionData.params[0] = nullptr, never->data.functionData.params[1] = nullptr;
@@ -1513,7 +1507,7 @@ namespace coa
 				ls->conditions.head = never;
 				++off;
 			}
-			logger::info("world: loading screens - {} from the Compendium, {} others set aside", on, off);
+			logger::info("world: loading screens - all {} of the game's own set aside (ours only)", off);
 		}
 		// (Noah: "Are you able to remove taunting from the night enemies?") Skyrim's combat and stagger taunts - the dead
 		// flinging their arms and calling you on instead of coming - each given a condition: not one of the night's
@@ -1827,7 +1821,7 @@ namespace coa
 					logger::info("hit: Skyrim's get-hit screen flash {:08X} switched off", id);
 				}
 			}
-			OnlyCompendiumScreens();
+			NoOldLoadScreens();
 			NoUndeadTaunts();
 			// (Noah: "Obtain the Spellsword Manual" still in the journal) the Spellsword mod's start quest never starts on a
 			// new game at all (stopping it once it ran didn't hold) - the class gives the Spellsword's kit
