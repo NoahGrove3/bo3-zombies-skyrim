@@ -39,9 +39,12 @@ os.makedirs(B, exist_ok=True)
 # the stone title (as src/Hud.cpp: tools/titlestone.py's letters, the green in their cracks pulsing)
 TST = cv2.imread(os.path.join(UI, 'menu2_title2.png'), -1).astype(np.float32) / 255
 TGL = cv2.imread(os.path.join(UI, 'menu2_title2_glow.png'), -1).astype(np.float32) / 255
+LOGO = cv2.imread(os.path.join(UI, 'menu2_logo.png'), -1).astype(np.float32) / 255
+LOGOG = cv2.imread(os.path.join(UI, 'menu2_logo_glow.png'), -1).astype(np.float32) / 255
 PLQ = cv2.imread(os.path.join(UI, 'menu2_plaque.png'), -1).astype(np.float32) / 255
 PLG = cv2.imread(os.path.join(UI, 'menu2_plaque_glow.png'), -1).astype(np.float32) / 255
 NOTITLE = os.environ.get('NOTITLE') == '1'
+LOGOMODE = os.environ.get('PLAQUE') != '1'   # (Dec 19: his logo at the top left - the menu's own; PLAQUE=1 the plaque trial)
 out = os.path.join(B, 'menu2_preview_notitle.mp4' if NOTITLE else 'menu2_preview.mp4')
 ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
@@ -133,7 +136,7 @@ for fr in range(FPS * SECS):
     tcx, tcy = W / 2, qy + qh / 2; trx, try_ = pw * 0.62, qh * 0.85
     dx_ = np.abs(xs - tcx) / trx; dy_ = np.abs(ys - tcy) / try_
     dkm = (np.clip(1 - dx_, 0, 1) * np.clip(1 - dy_, 0, 1) * 120 / 255)[..., None]
-    if not NOTITLE: imf = imf * (1 - dkm) + np.array([8, 6, 3], np.float32) / 255 * dkm
+    if not NOTITLE and not LOGOMODE: imf = imf * (1 - dkm) + np.array([8, 6, 3], np.float32) / 255 * dkm
     def tmist(img_, alpha, speed, ph, scl):
         mw, mh = trx * 1.05, try_ * 0.85
         fx = (xs - tcx) / mw; fy = (ys - tcy) / mh
@@ -143,17 +146,20 @@ for fr in range(FPS * SECS):
         fa = cv2.remap(fog[..., 3], mx_.astype(np.float32), my_.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
         al_ = (fa * e * alpha)[..., None]
         return img_ * (1 - al_) + np.array([120, 190, 80], np.float32) / 255 * al_
-    if not NOTITLE: imf = tmist(imf, 0.42, 0.006, 0.0, 1.0)
+    if not NOTITLE and not LOGOMODE: imf = tmist(imf, 0.42, 0.006, 0.0, 1.0)
     pulse = 0.5 + 0.5 * math.sin(t * 6.2832 / 3.2); gg_ = 0.35 + 0.65 * pulse * pulse
     def lay(img_, src, x, y, w, h, add=0.0):
         sp = cv2.resize(src, (w, h), interpolation=cv2.INTER_AREA); r_ = img_[y:y + h, x:x + w]
         if add: r_ = np.clip(r_ + sp[..., :3] * sp[..., 3:] * add, 0, 1)
         else: r_ = r_ * (1 - sp[..., 3:]) + sp[..., :3] * sp[..., 3:]
         img_[y:y + h, x:x + w] = r_
-    if not NOTITLE:
+    if LOGOMODE:
+        lw = min(W * 0.27, H * 0.48); lh = lw * 933 / 1600; lx0, ly0 = int(W * 0.045), int(H * 0.36 - lh - H * 0.035)
+        lay(imf, LOGO, lx0, ly0, int(lw), int(lh)); lay(imf, LOGOG, lx0, ly0, int(lw), int(lh), gg_)
+    elif not NOTITLE:
         lay(imf, PLQ, int(qx), int(qy), int(pw), int(qh)); lay(imf, TST, ox, oy, ow, oh)
         lay(imf, PLG, int(qx), int(qy), int(pw), int(qh), gg_ * 0.85); lay(imf, TGL, ox, oy, ow, oh, gg_)
-    if not NOTITLE: imf = tmist(imf, 0.07, -0.004, 0.47, 0.7)
+    if not NOTITLE and not LOGOMODE: imf = tmist(imf, 0.07, -0.004, 0.47, 0.7)
     pim = Image.fromarray((imf * 255).astype(np.uint8)[..., ::-1]).convert('RGBA')
     dr = ImageDraw.Draw(pim)
     sel = int(t / 2) % len(WORDS)
