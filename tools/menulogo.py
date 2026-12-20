@@ -4,13 +4,12 @@ of the ring) and split like the title: assets/ui/menu2_logo.png (the stone, crac
 green light alone, pulsed by the game). Cropped to the logo; 1600 wide."""
 import os, numpy as np, cv2
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-up = cv2.imread(os.path.join(ROOT, 'build/logo/up4.png')).astype(np.float32) / 255
-# his picture comes with its own transparency (the backdrop and the ring's open middle already clear): that alpha, brought up 4x
-src_a = cv2.imread(os.path.join(ROOT, 'references/cards/logo_eleven.png'), -1)[..., 3].astype(np.float32) / 255
-a = np.clip(cv2.resize(src_a, (up.shape[1], up.shape[0]), interpolation=cv2.INTER_CUBIC), 0, 1)
-a = np.clip((a - 0.5) * 1.6 + 0.5, 0, 1)   # (its soft edge firmed a little after the upscale)
+# (Noah, Dec 20: "I upscaled the menu image and my logo so its as high quality as possible") his own 2560 x 1440 upscale of the same logo
+# (references/cards/logo_eleven2.png), its colour and transparency used as they are - the crop and the 1600 width below unchanged
+L = cv2.imread(os.path.join(ROOT, 'references/cards/logo_eleven2.png'), -1).astype(np.float32) / 255
+up, a = L[..., :3], L[..., 3]
 img = up
-ys, xs = np.nonzero(a > 0.05); y0, y1, x0, x1 = ys.min() - 8, ys.max() + 8, xs.min() - 8, xs.max() + 8
+ys, xs = np.nonzero(a > 0.05); y0, y1, x0, x1 = max(0, ys.min() - 8), ys.max() + 8, max(0, xs.min() - 8), xs.max() + 8
 img, a = img[y0:y1, x0:x1], a[y0:y1, x0:x1]
 OW = 1600; OH = int(img.shape[0] * OW / img.shape[1])
 img = cv2.resize(img, (OW, OH), interpolation=cv2.INTER_AREA); a = cv2.resize(a, (OW, OH), interpolation=cv2.INTER_AREA)

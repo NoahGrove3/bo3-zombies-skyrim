@@ -1082,7 +1082,8 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 	auto* ui = RE::UI::GetSingleton();
 	auto  menu = ui ? ui->GetMenu(RE::MainMenu::MENU_NAME) : nullptr;
 	RE::GFxMovieView* mv = menu ? menu->uiMovie.get() : nullptr;
-	static int page = 0, sel = -1, askFocus = 0;
+	static int page = 0, sel = -1, askFocus = 0, pendPress = -1;
+	static float pendT = 0.0f;
 	static float pageA = 0, askA = 0;
 	static auto lastList = std::chrono::steady_clock::time_point{};
 	// (Dec 16, his: "when a player quits to main menu it should bring them to the main menu not the load save screen") each time the
@@ -1259,7 +1260,7 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 		if (lmv && rows[sel].index >= 0 && openT >= 1.5f) {
 			RE::GFxValue list, cv;
 			if (lmv->GetVariable(&list, "_root.MenuHolder.Menu_mc.MainList") && list.IsDisplayObject() && list.GetMember("selectedIndex", &cv) && (!cv.IsNumber() || static_cast<int>(cv.GetNumber()) != rows[sel].index)) {
-				list.SetMember("selectedIndex", RE::GFxValue(static_cast<double>(rows[sel].index)));
+				SetMainListSel(list, rows[sel].index);
 			}
 		}
 		if (live && ((click && hovered >= 0) || in.accepts > 0) && !rows[sel].disabled && !Net::OverlayBusy()) {
@@ -1269,8 +1270,14 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 			if (r.kind == 1) page = 1, RequestSaves(), g_menuNewAt = g_menuNewPressed = {};
 			else if (r.kind == 3) page = 2;
 			else if (r.kind == 2) g_partyOpen = true, g_partyFocus = 0;
-			else PressMainList(lmv, r.index, true);
+			else pendPress = r.index, pendT = 0.0f, PressMainList(lmv, r.index, false);   // (chosen now; pressed below once the list shows it)
 			click = false;
+		}
+		// (Noah, Dec 20: "I have to click it twice") Skyrim's own words are pressed only once its list reads the word chosen - pressed the
+		// same frame, the press went to the one chosen before. A tenth of a second at most, then pressed anyway
+		if (pendPress >= 0) {
+			pendT += dt;
+			if (MainListSel(lmv) == pendPress || pendT > 0.1f) PressMainList(lmv, pendPress, true), pendPress = -1;
 		}
 		// the keys at the foot
 		if (live) {
@@ -1281,7 +1288,7 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 				if (r.kind == 1) page = 1, RequestSaves();
 				else if (r.kind == 3) page = 2;
 				else if (r.kind == 2) g_partyOpen = true, g_partyFocus = 0;
-				else PressMainList(lmv, r.index, true);
+				else pendPress = r.index, pendT = 0.0f, PressMainList(lmv, r.index, false);
 			}
 		}
 	}

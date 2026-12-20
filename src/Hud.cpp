@@ -4844,6 +4844,26 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			return out;
 		}
+		// (Noah, Dec 20: "when I click the menu buttons I have to click it twice") the list's choice set through its own setter (as the
+		// journal's list is, HudMenus.inl) - a plain write of selectedIndex had not taken by the time the press was read, so the press
+		// went to the word chosen before (CO-OP PARTY) and only a second click found the new one
+		void SetMainListSel(RE::GFxValue& a_list, int a_index)
+		{
+			if (a_list.HasMember("doSetSelectedIndex")) {
+				RE::GFxValue args[2] = { RE::GFxValue(static_cast<double>(a_index)), RE::GFxValue(1.0) };
+				a_list.Invoke("doSetSelectedIndex", nullptr, args, 2);
+			}
+			RE::GFxValue cur;
+			if (!a_list.GetMember("selectedIndex", &cur) || !cur.IsNumber() || static_cast<int>(cur.GetNumber()) != a_index)
+				a_list.SetMember("selectedIndex", RE::GFxValue(static_cast<double>(a_index)));
+		}
+		// the list's choice as it reads now (-1: none or no list)
+		int MainListSel(RE::GFxMovieView* a_mv)
+		{
+			RE::GFxValue list, cur;
+			if (!a_mv || !a_mv->GetVariable(&list, "_root.MenuHolder.Menu_mc.MainList") || !list.IsDisplayObject() || !list.GetMember("selectedIndex", &cur) || !cur.IsNumber()) return -1;
+			return static_cast<int>(cur.GetNumber());
+		}
 		void PressMainList(RE::GFxMovieView* a_mv, int a_index, bool a_press)
 		{
 			RE::GFxValue list;
@@ -4853,7 +4873,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			RE::GFxValue cur;
 			list.GetMember("selectedIndex", &cur);
 			if (!cur.IsNumber() || static_cast<int>(cur.GetNumber()) != a_index) {
-				list.SetMember("selectedIndex", RE::GFxValue(static_cast<double>(a_index)));
+				SetMainListSel(list, a_index);
 			}
 			if (a_press) {
 				// (Noah, 2026-11-23: the new game's loading screen never came up - NEW was clicked, and the menu closed before
@@ -5265,7 +5285,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				auto sstep = [](float e0, float e1, float x) { const float t = std::clamp((x - e0) / (e1 - e0), 0.0f, 1.0f); return t * t * (3.0f - 2.0f * t); };
 				auto thick = [&](float px, float py) {
 					const float top = 900.0f + 70.0f * std::sin(px * 0.0021f + now * 0.05f) + 45.0f * std::sin(px * 0.0057f - now * 0.08f + 1.3f);
-					float d = 0.25f * sstep(620.0f, 880.0f, py) + 0.75f * sstep(top, top + 300.0f, py);
+					float d = (0.25f * sstep(620.0f, 880.0f, py) + 0.75f * sstep(top, top + 300.0f, py)) * (1.0f - 0.7f * sstep(1060.0f, 1380.0f, py));   // (Dec 20 picture: the near ground and its draugr left clear)
 					const float ax = std::max(sstep(menu2::kAltar[0] - 120.0f, menu2::kAltar[0] + 120.0f, px) * (1.0f - sstep(menu2::kAltar[2] - 120.0f, menu2::kAltar[2] + 120.0f, px)), 0.0f);
 					const float ay = 1.0f - sstep(menu2::kAltar[3] - 60.0f, menu2::kAltar[3] + 140.0f, py);
 					return d * (1.0f - 0.55f * ax * ay);

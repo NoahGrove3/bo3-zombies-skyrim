@@ -6,7 +6,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UI = os.path.join(ROOT, 'assets/ui'); B = os.path.join(ROOT, 'build/menu2')
-W, H, FPS, SECS = 1280, 720, 30, 12
+W, H = (int(v) for v in os.environ.get("SIZE", "1280x720").split("x")); FPS, SECS = 30, 12
 hdr = open(os.path.join(ROOT, 'src/MenuScene2.h')).read()
 GW, GH = 128, 72
 def arr(name):
@@ -100,7 +100,7 @@ for fr in range(FPS * SECS):
     # the fog sheet (as src/Hud.cpp: two seamless layers over the picture, how thick a field rising out of the valleys)
     def sst(e0, e1, x): u = np.clip((x - e0) / (e1 - e0), 0, 1); return u * u * (3 - 2 * u)
     top = 900 + 70 * np.sin(px * 0.0021 + t * 0.05) + 45 * np.sin(px * 0.0057 - t * 0.08 + 1.3)
-    thick = 0.25 * sst(620, 880, py) + 0.75 * sst(top, top + 300, py)
+    thick = (0.25 * sst(620, 880, py) + 0.75 * sst(top, top + 300, py)) * (1 - 0.7 * sst(1060, 1380, py))   # (Dec 20 picture: the near ground and its draugr left clear)
     ax = sst(ALT[0] - 120, ALT[0] + 120, px) * (1 - sst(ALT[2] - 120, ALT[2] + 120, px)); ay = 1 - sst(ALT[3] - 60, ALT[3] + 140, py)
     thick = thick * (1 - 0.55 * ax * ay)
     f = np.clip((py - 700) / 740, 0, 1)[..., None]

@@ -16,20 +16,15 @@ import os, sys
 import numpy as np, cv2
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-SRC = os.path.join(ROOT, 'references/cards/menu_bg_eleven.png')
-B = os.path.join(ROOT, 'build/menu2'); os.makedirs(B, exist_ok=True)
+# (Noah, Dec 20: "here is the new background image ... I upscaled the menu image") his new picture, already 2560 x 1440 (his own upscale):
+# used as it is, no upscale of ours and no sharpening. The Dec 19 picture's settings are in the repo history.
+SRC = os.path.join(ROOT, 'references/cards/menu_bg_eleven2.png')
+B = os.path.join(ROOT, 'build/menu3'); os.makedirs(B, exist_ok=True)
 UI = os.path.join(ROOT, 'assets/ui')
 GW, GH = 128, 72   # the parallax grid (cells of 20 px at 2560)
 
-src = cv2.imread(SRC)
-up_p = os.path.join(B, 'up4.png')
-if not os.path.exists(up_p):
-    from refbuild import up4s
-    cv2.imwrite(up_p, up4s(src, 180))
-big = cv2.resize(cv2.imread(up_p), (2560, 1440), interpolation=cv2.INTER_AREA)
-# a touch of crispness back after the network's smoothing
-blur = cv2.GaussianBlur(big, (0, 0), 1.2)
-big = cv2.addWeighted(big, 1.35, blur, -0.35, 0)
+big = cv2.imread(SRC)
+if big.shape[:2] != (1440, 2560): big = cv2.resize(big, (2560, 1440), interpolation=cv2.INTER_LANCZOS4)
 
 f = big.astype(np.float32)
 Bc, Gc, Rc = f[..., 0], f[..., 1], f[..., 2]
@@ -38,22 +33,22 @@ yy, xx = np.mgrid[0:1440, 0:2560].astype(np.float32)
 green = np.clip(Gc - np.maximum(Rc, Bc) * 1.02, 0, 255)
 sky = np.clip((760 - yy) / 160.0, 0, 1)
 aur = cv2.GaussianBlur(green * sky, (0, 0), 1.5)
-ALT0 = (1380, 600, 1930, 1040)
+ALT0 = (1330, 620, 2010, 1090)
 aur[ALT0[1]:ALT0[3], ALT0[0]:ALT0[2]] = 0
 # behind the title (top middle): the picture's aurora a little darker so the words read
-title = np.exp(-(((xx - 1280) / 820.0) ** 2 + ((yy - 190) / 170.0) ** 2))
+title = 0.0 * np.exp(-(((xx - 1280) / 820.0) ** 2 + ((yy - 190) / 170.0) ** 2))
 base = f.copy()
 # --- the floating stones cut out (GrabCut in each box), the picture under them filled in, so each can bob and sway on its own
-STONES = [(1447, 633, 30, 44), (1444, 717, 18, 27), (1596, 676, 13, 25), (1770, 716, 28, 45), (1793, 675, 16, 26), (1916, 757, 13, 32)]
+STONES = [(1409, 681, 20, 34), (1412, 764, 19, 34), (1539, 728, 15, 29), (1787, 732, 15, 28), (1872, 692, 17, 33), (1869, 772, 18, 35), (1973, 776, 13, 29)]
 img8 = np.clip(f, 0, 255).astype(np.uint8)
 smask = np.zeros((1440, 2560), np.uint8)
 lum = cv2.cvtColor(img8, cv2.COLOR_BGR2GRAY).astype(np.float32)
 grn = (Gc - np.maximum(Rc, Bc)) > 25
-CUT = {1: 741, 3: 760}   # (a stone sitting on a pillar's capital: nothing of the capital taken with it)
+CUT = {1: 797, 5: 806}   # (a stone sitting on a pillar's capital: nothing of the capital taken with it)
 # (Noah, Dec 19: "clean up the smearing around the Echo Altar's rune stones above the pillars") the two stones over the pillars stay
 # where they are, in the picture itself (nothing cut, nothing filled); the four in the open sky move, each carrying a feathered ring of the
 # sky round it so the filled hole under it never shows
-MOVES = [True, False, True, False, True, True]
+MOVES = [True, False, False, False, True, False, False]   # (Dec 20 picture: the two high in the open sky move; the five just over the pillars stay)
 masks = []
 for i, (cx, cy, hw, hh) in enumerate(STONES):
     ell = (((xx - cx) / (hw + 9)) ** 2 + ((yy - cy) / (hh + 9)) ** 2) <= 1.0
@@ -64,7 +59,7 @@ for i, (cx, cy, hw, hh) in enumerate(STONES):
     part = cv2.morphologyEx(part, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(part)
     if n > 1:
-        keep = 1 + np.argsort(-st[1:, 4])[:2 if i in (3, 4) else 1]
+        keep = 1 + np.argsort(-st[1:, 4])[:1]
         part = np.isin(lab, keep).astype(np.uint8) * 255
     cnts, _ = cv2.findContours(part, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     fill = np.zeros_like(part); cv2.drawContours(fill, cnts, -1, 255, -1)
@@ -91,13 +86,17 @@ a = np.clip(aur * 2.2, 0, 255)
 rgba = np.dstack([np.full_like(a, 165), np.full_like(a, 255), np.full_like(a, 140), a]).astype(np.uint8)   # (BGRA)
 cv2.imwrite(os.path.join(UI, 'menu2_aurora.png'), cv2.resize(rgba, (1280, 720), interpolation=cv2.INTER_AREA))
 # --- the altar's runes: the bright green on the altar (its rune circle, the heart stone, the stones' runes)
-ALT = (1380, 600, 1930, 1040)   # x0 y0 x1 y1 of the altar in the 2560 picture
+ALT = (1330, 620, 2010, 1090)   # x0 y0 x1 y1 of the altar in the 2560 picture
 box = np.zeros((1440, 2560), np.float32); box[ALT[1]:ALT[3], ALT[0]:ALT[2]] = 1
 box = cv2.GaussianBlur(box, (0, 0), 12)
 rune = np.clip(Gc - np.maximum(Rc, Bc) * 1.05 - 18, 0, 255) * box
 rune = cv2.GaussianBlur(rune, (0, 0), 1.0) * (1.0 - cv2.dilate(smask, np.ones((9, 9), np.uint8)) / 255.0)
 r = np.clip(rune * 1.8, 0, 255)
 cv2.imwrite(os.path.join(UI, 'menu2_runes.png'), np.dstack([np.full_like(r, 150), np.full_like(r, 255), np.full_like(r, 120), r]).astype(np.uint8))
+# the runes' light spilling round them (laid on as light, breathing with them): two soft blurs of the runes, its green the same
+gl = cv2.GaussianBlur(rune, (0, 0), 6) * 2.2 + cv2.GaussianBlur(rune, (0, 0), 18) * 1.6
+gl = np.clip(gl, 0, 255)
+cv2.imwrite(os.path.join(UI, 'menu2_runes_glow.png'), np.dstack([np.full_like(gl, 140), np.full_like(gl, 255), np.full_like(gl, 110), gl]).astype(np.uint8))
 # --- the depth grid (Depth Anything V2 small, at 1280x720; cached)
 dp = os.path.join(B, 'depth.npy')
 if not os.path.exists(dp):
@@ -108,7 +107,7 @@ d = cv2.GaussianBlur(d, (0, 0), 3.0)   # (soft: the mesh bends, never tears)
 g = cv2.resize(d, (GW + 1, GH + 1), interpolation=cv2.INTER_AREA)
 q = np.clip(g * 255, 0, 255).astype(np.uint8)
 # --- the floating stones (2560 px boxes: cx, cy, half-width, half-height) and the dragon in the clouds (an ellipse)
-DRAGON = (1960, 150, 620, 230)
+DRAGON = (1660, 80, 380, 75)
 lines = ['// tools/menuscene2.py - the new main menu\'s parallax depth and moving pieces (Noah, Dec 19). Generated: do not edit.',
          '#pragma once', '#include <cstdint>', 'namespace menu2 {',
          f'\tconstexpr int kGW = {GW}, kGH = {GH};',
