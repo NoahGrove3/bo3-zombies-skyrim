@@ -404,11 +404,14 @@ namespace coa::Eggs
 					// walkable one
 					const int piece = EggPieceOf(e, st);
 					std::optional<RE::NiPoint3> loose;
-					for (int tries = 0; tries < (piece >= 0 ? 14 : 6) && !at; ++tries) {
+					for (int tries = 0; tries < (piece >= 0 ? 20 : 12) && !at; ++tries) {
 						const float ang = (h % 3600) * 0.0017453f + tries * 1.1f + (s.type == gen::kEggOrder ? 6.2832f * i / s.n : 0.0f);
 						const float r = s.r0 + ((h >> 12) % 1000) / 1000.0f * (s.r1 - s.r0) * (tries < 7 ? 1.0f : 0.6f);
 						at = Walkable(a_p, c + RE::NiPoint3{ std::cos(ang) * r, std::sin(ang) * r, 0 }, 350.0f);
 						if (at && std::abs(at->z - c.z) > 600.0f) at.reset();  // (never up on a roof)
+						// (Dec 20, his test: two of a step's pieces stood in one spot - the nearest walkable ground of two tries was the
+						// same point) never within 2.5 m of one already set out
+						if (at) for (const auto& o : g_live.marks) if (o.at.GetDistance(*at) < 250.0f) { at.reset(); break; }
 						if (at && piece >= 0 && !Curse::SpotClear(*at, piece == kBonePillar || piece == kSpiritStone ? 180.0f : 140.0f, 360.0f)) {
 							if (!loose) loose = at;
 							at.reset();
@@ -575,7 +578,7 @@ namespace coa::Eggs
 					g_loreTitle.clear();
 					return false;
 				}
-				if (!a_text.empty()) Hud::Lore("THE ALTAR WHISPERS", std::string(a_text), std::clamp(0.07f * static_cast<float>(a_text.size()), 6.0f, 14.0f));   // (the subtitle line can be off in the MCM)
+				if (!a_text.empty()) Hud::Whisper("THE ALTAR WHISPERS", std::string(a_text), std::clamp(0.07f * static_cast<float>(a_text.size()), 6.0f, 14.0f));   // (Dec 20: was Hud::Lore, which shows nothing since the lore cards were switched off - his Dec 16 "1 text hint to start the steps and a hint once a step is completed" never reached the screen)
 				return false;
 			}
 			for (const auto& w : gen::kWhispers) {
@@ -1065,7 +1068,7 @@ namespace coa::Eggs
 				const auto& d = gen::kEggs[e];
 				std::string t(d.steps[st].title);
 				std::transform(t.begin(), t.end(), t.begin(), ::toupper);
-				Hud::Lore(t, std::string(d.steps[st - 1].done) + "  " + std::string(d.steps[st].hint), 12.0f);
+				Hud::Whisper(t, std::string(d.steps[st - 1].done) + "  " + std::string(d.steps[st].hint), 12.0f);
 			}
 			g_visited = -1, g_whCd = 0;  // (the next altar you reach tells you where to go)
 			logger::info("eggs: {} step {}", gen::kEggs[e].id, st);
@@ -1630,7 +1633,7 @@ namespace coa::Eggs
 			SetOpenSaid(e, true);
 			std::string t(gen::kEggs[e].title);
 			std::transform(t.begin(), t.end(), t.begin(), ::toupper);
-			Hud::Lore(t, std::string(gen::kEggs[e].open) + "  " + std::string(gen::kEggs[e].steps[Step(e)].hint), 14.0f);
+			Hud::Whisper(t, std::string(gen::kEggs[e].open) + "  " + std::string(gen::kEggs[e].steps[Step(e)].hint), 14.0f);
 			Forms::Play(gen::Sound::quest_step);
 		}
 		// (Noah, Dec 16: "The wonders should be able to complete at any of the echo alters once 6 are free") the step is played at the
@@ -1689,7 +1692,7 @@ namespace coa::Eggs
 			if (Director::NightNow() && !g_plain && (g_stuck += a_delta) > 480.0f) {
 				g_plain = true;
 				Forms::Play(gen::Sound::quest_step);
-				Hud::Lore("THE ALTAR SPEAKS PLAINLY", std::string(gen::kEggs[e].steps[st].text), 9.0f);
+				Hud::Whisper("THE ALTAR SPEAKS PLAINLY", std::string(gen::kEggs[e].steps[st].text), 9.0f);
 			}
 		}
 		if (g_live.egg != e || g_live.step != st) {
@@ -2023,7 +2026,7 @@ namespace coa::Eggs
 				Say(fmt::format("echo_{}_sign", d.voice), kSignLine[e]);
 			} else if (k == 16 && Step(e) < d.nSteps) {
 				Forms::Play(gen::Sound::quest_step);
-				Hud::Lore("THE ALTAR SPEAKS PLAINLY", std::string(d.steps[Step(e)].text), 9.0f);
+				Hud::Whisper("THE ALTAR SPEAKS PLAINLY", std::string(d.steps[Step(e)].text), 9.0f);
 			}
 		}
 		g_loreTitle.clear();

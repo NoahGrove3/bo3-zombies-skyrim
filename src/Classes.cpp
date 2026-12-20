@@ -4823,6 +4823,9 @@ namespace coa::Classes
 		last = now;
 		// (Noah, Nov 27 final: each class's own moves - src/ClassMoves.inl) the old arcs and cyclones give way to them
 		if (cls != 1) { MovesSwing(cls, a_power, w); return; }
+		// (Dec 20, the full test: the Battle-mage's class weapon is the Carian Wand, whose powers are its casts (Dec 12, his picks) - a
+		// heavy swung with it still raised the old Destruction sword's storm cyclone at Tier II+, and lights its arc bolts: none of his)
+		if (cls == 1) return;
 		const int t = std::clamp(Kit::TierOfWeapon(w), 0, 3);
 		if (t < 1) return;
 		const int asc = AscOf(w);

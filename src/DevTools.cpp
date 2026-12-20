@@ -201,6 +201,23 @@ namespace coa
 				logger::info("dev: turn {} px a frame ({} up) for {:.1f}s", dx, dy, secs);
 				return;
 			}
+			if (cmd == "facestone" && player) {   // facestone <0-6>: stand 2.6 m from this city's altar stone (6 the heart) and look at it (Dec 20 tests)
+				int q = 6;
+				in >> q;
+				RE::NiPoint3 at;
+				const int z = Curse::ZoneTown();
+				if (z >= 0 && Shops::AltarStone(z, q, at)) {
+					RE::NiPoint3 d = player->GetPosition() - at;
+					d.z = 0;
+					const float l = std::max(1.0f, d.Length());
+					const RE::NiPoint3 stand = at + d * (260.0f / l);
+					player->SetPosition({ stand.x, stand.y, player->GetPosition().z }, true);
+					const RE::NiPoint3 eye = player->GetPosition() + RE::NiPoint3{ 0, 0, 120.0f }, v = at - eye;
+					player->SetAngle({ -std::atan2(v.z, std::hypot(v.x, v.y)), 0.0f, std::atan2(v.x, v.y) });
+				}
+				logger::info("dev: facestone {} ({})", q, z >= 0 ? gen::kTowns[z] : "no city");
+				return;
+			}
 			if (cmd == "javflip") { std::string v; in >> v; Gun::DevJavFlip(v != "off"); return; }
 			if (cmd == "javaxis") {  // javaxis <0-5>: the javelin's point taken as its node's +X -X +Y -Y +Z -Z
 				int k = 4;
