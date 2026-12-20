@@ -1442,3 +1442,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Load Screen Compendium no longer needed (out of the start-up check and notes/requirements.md); Lore-Based Loading Screens still gives the
   new character's setup cards their paintings. Reddit avatar: build/logo/CurseOfAlduin_avatar_512/256.png. Installed with the game closed
   (build ed3552a + the logo layers, the altar glow and the 9 loading pictures).
+- **No old loading screens (Dec 19, 23:35):** "If there is a risk of the old stuff showing just delete the old loading screens so everything
+  is up to date with no risk of showing old content" - every loading-screen record in the load order set aside in code (src/Events.cpp
+  NoOldLoadScreens); on his PC moved to Data\_to_delete\loadscreens_dec19 (never deleted): LoadScreenCompendium.esp (and taken out of
+  Plugins.txt - the list before kept as D:\un_tmp\Plugins_before_loadscreens_dec19.txt), Meshes\loreloadscreens, and 455 of the 470
+  paintings in Textures\loreloadscreens - the 15 our menus still show (the setup cards, the Codex chapters, the class guide, the old
+  menu's fallback) stay. Installed with the game closed (build bbbca5c).
