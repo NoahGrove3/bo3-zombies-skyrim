@@ -193,6 +193,14 @@ namespace coa
 			in >> cmd;
 			auto* player = RE::PlayerCharacter::GetSingleton();
 			// (Dec 6: the chain below is at the compiler's nesting limit - newer commands answer here, before it, and return)
+			if (cmd == "turn") {   // (its own early branch: the else-if chain below is at the compiler's nesting limit)
+				int dx = 0, dy = 0;
+				float secs = 1.0f;
+				in >> dx >> secs >> dy;
+				g_turn = { dx, dy, secs, std::chrono::steady_clock::now(), true };
+				logger::info("dev: turn {} px a frame ({} up) for {:.1f}s", dx, dy, secs);
+				return;
+			}
 			if (cmd == "javflip") { std::string v; in >> v; Gun::DevJavFlip(v != "off"); return; }
 			if (cmd == "javaxis") {  // javaxis <0-5>: the javelin's point taken as its node's +X -X +Y -Y +Z -Z
 				int k = 4;
@@ -783,12 +791,6 @@ namespace coa
 				const RE::BSFixedString ev(RE::ControlMap::GetSingleton()->GetUserEventName(id, RE::INPUT_DEVICE::kMouse, RE::UserEvents::INPUT_CONTEXT_ID::kGameplay));
 				g_pendingKeys.push_back({ RE::INPUT_DEVICE::kMouse, id, ev, 0, secs });
 				logger::info("dev: hold mouse {} for {:.1f}s ({})", id, secs, ev.c_str());
-			} else if (cmd == "turn") {
-				int dx = 0, dy = 0;
-				float secs = 1.0f;
-				in >> dx >> secs >> dy;
-				g_turn = { dx, dy, secs, std::chrono::steady_clock::now(), true };
-				logger::info("dev: turn {} px a frame ({} up) for {:.1f}s", dx, dy, secs);
 			} else if (cmd == "keyhold") {
 				// keyhold <dik> <seconds>: hold a key down (sprinting, running)
 				std::uint32_t id = 0;

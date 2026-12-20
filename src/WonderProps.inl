@@ -283,6 +283,7 @@ namespace Props
 	// weapon when looking around)") every beam's pieces had been placed objects the game moves a frame or more after the hand, so turning
 	// pulled the start off the wand or palm. Now they hang on the hand itself - the wand's tip (its staff node) or the casting hand's magic
 	// node - under a node set each frame to undo that hand's last pose: whatever the hand does this frame, the beam goes with it
+	constexpr float kGSeg = 256.0f;   // (tools/gauntlet.py: a beam segment's length along +Y)
 	struct HBeam
 	{
 		RE::NiPointer<RE::NiNode> root;
@@ -381,7 +382,6 @@ namespace Props
 	struct GBeam { std::vector<WorldFx> segs; int el = -1; WorldFx f0, f1; bool f0on = false; };
 	GBeam g_gbeam;
 	HBeam g_hgbeam;
-	constexpr float kGSeg = 256.0f;   // (tools/gauntlet.py: a beam segment's length along +Y)
 	void GBeamOff()
 	{
 		for (auto& f : g_gbeam.segs) f.Detach();
