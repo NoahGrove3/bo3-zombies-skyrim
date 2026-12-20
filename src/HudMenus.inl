@@ -214,6 +214,7 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 	if (tier < 0 && dbl.empty()) return;
 	// where its name stands on the card: the card's name field's bounds, from the movie, put on the screen
 	float cx = size.x * 0.7335f, cy = size.y * 0.698f;
+	float cardTop = -1.0f;   // (Dec 20: the card's own top edge on the screen - the debuff rows stand above it)
 	{
 		static std::string found;
 		static bool looked = false;
@@ -238,6 +239,11 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 					const float mid = static_cast<float>(x0.GetNumber() + x1.GetNumber()) * 0.5f;
 					cx = (mid - r.left) / rw * size.x, cy = (static_cast<float>(y1.GetNumber()) - r.top) / rh * size.y + size.y * 0.008f;
 				}
+				// the card the name sits on: its top
+				RE::GFxValue card, cb, cy0;
+				if (const auto dot = found.rfind('.'); dot != std::string::npos && mv->GetVariable(&card, found.substr(0, dot).c_str()) && card.IsDisplayObject() &&
+					card.Invoke("getBounds", &cb, &root, 1) && cb.IsObject() && (cb.GetMember("yMin", &cy0), cy0.IsNumber()) && rh > 1)
+					cardTop = (static_cast<float>(cy0.GetNumber()) - r.top) / rh * size.y;
 			}
 		}
 	}
@@ -245,7 +251,10 @@ void DiaryItemCard(RE::UI* a_ui, ImVec2 size)
 	const float u = TU(size), dr = 0.3f * u, gap = 1.05f * u;
 	if (!dbl.empty()) {   // (under the dots, as wide as the card's middle)
 		const float half = std::min(9.0f * u, size.x * 0.12f);
-		DrawDebuffRows(dl, dbl, cx - half, cx + half, cy + (tier >= 0 ? 0.8f * u : 0.2f * u), u);
+		// (Dec 20, seen in game: under the name they lay over the card's DAMAGE / WEIGHT line) above the card, clear of it
+		const float rowsH = 1.75f * u * static_cast<float>(dbl.size()) + 0.4f * u;
+		const float top = cardTop > 0.0f ? cardTop - rowsH - 0.3f * u : cy - 3.2f * u - rowsH;
+		DrawDebuffRows(dl, dbl, cx - half, cx + half, top, u);
 	}
 	if (tier < 0) return;
 	for (int i = 0; i < 3; ++i) {
