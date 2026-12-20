@@ -74,6 +74,12 @@ bool NecroCast(RE::FormID a_spell)
 	const int t = NecroTier(k);
 	if (k == kBonelord) {   // (one at a time - the Greatblade's own rise)
 		if (g_bonelordUntil > g_necroClock2) { Hud::Banner("THE BONELORD STILL STANDS", 2.0f); return true; }
+		// (Dec 20, the full test: 5 out - the spell's Bonelord was never counted in the 4) it takes one of the 4 places: the oldest goes
+		std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
+		while (!g_necro.empty() && static_cast<int>(g_necro.size()) + 1 > 4) {
+			if (auto a = g_necro.front().who.get()) EndThrall(a.get());
+			g_necro.erase(g_necro.begin());
+		}
 		CallCat(p, true);   // (Dec 16: one of the spell's beside the greatblade's own)
 		g_bonelordUntil = g_necroClock2 + 90.0f;   // (Noah, Dec 15: 90 s)
 		logger::info("necromancer: the Bonelord called (tier {})", t);
@@ -81,7 +87,7 @@ bool NecroCast(RE::FormID a_spell)
 	}
 	std::erase_if(g_necro, [](const NecroUp& u) { auto a = u.who.get(); return !a || a->IsDead() || a->IsDisabled(); });
 	// (Dec 16, his: "the max summons out at a time should be 4") 4 at most, Legendary too (a Legendary cast still calls two)
-	const int cap = 4, want = t >= 3 ? 2 : 1;
+	const int cap = g_bonelordUntil > g_necroClock2 ? 3 : 4, want = t >= 3 ? 2 : 1;   // (the spell's Bonelord standing takes one place)
 	while (!g_necro.empty() && static_cast<int>(g_necro.size()) + want > cap) {   // (the oldest goes)
 		if (auto a = g_necro.front().who.get()) EndThrall(a.get());
 		g_necro.erase(g_necro.begin());
