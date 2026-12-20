@@ -148,6 +148,14 @@ world = cv2.resize(cv2.imread(os.path.join(ROOT, 'references/cards/setup_riverwo
 setup = cv2.GaussianBlur(world * 0.35, (0, 0), 3)   # (a stand-in for the setup screen under its veil)
 
 
+def zoom(T):
+    # (01:25: "I also want the Curse of Alduin logo to grow as the video is playing, just like the text. And the slow zooming effect for
+    # the text and the logo should be smooth and not suddenly start when they are fully visible") one slow push for both, running from
+    # the intro's first moment: its speed eases up from nothing and is still growing when they come apart
+    x = min(max(T / TL['out'][1], 0.0), 1.0)
+    return 1.0 + 0.09 * x * x * (2.0 - x)
+
+
 def frame(t):
     img = np.zeros((H, W, 3), np.float32)
     if t < T_INTRO:   # the setup screen fading to black, then black
@@ -158,27 +166,38 @@ def frame(t):
     w0, w1 = TL['world']
     if T > w0:
         img += world * ease((T - w0) / (w1 - w0))
-    # the stone: each pixel there once its dust has landed, gone again as it comes apart
+    # the stone: each pixel there once its dust has landed, gone again as it comes apart (drawn in the logo's own space, then zoomed)
+    Z = zoom(T)
     vis = ease((T - land) / 0.35) * (1 - ease((T - leave) / 0.45))
-    a = logo[..., 3] * vis
+    la = logo[..., 3] * vis
     lit = 0.82 + 0.18 * ease((T - TL['cracks'][0]) / 1.0)   # the stone itself warms a little as the cracks light
-    img = img * (1 - a[..., None]) + logo[..., :3] * lit * a[..., None]
+    lc = logo[..., :3] * lit * la[..., None]
     # light: cracks spreading out from the centre, then breathing (3.2 s, as on the menu)
     c0, c1 = TL['cracks']
     breathe = 0.78 + 0.22 * math.sin((T - c1) * 2 * math.pi / 3.2)
     crack = ease((T - (c0 + (c1 - c0) * dist)) / 0.4) * (breathe if T > c1 else 1.0) * (1 - ease((T - leave) / 0.3))
-    light = glow[..., :3] * (glow[..., 3] * crack)[..., None] * 2.2
-    r0, r1 = TL['runes']
-    rl = ease((T - (r0 + (r1 - r0) * ang)) / 0.25) * (breathe if T > r1 + 0.3 else 1.0) * (1 - ease((T - leave) / 0.3))
-    light += runes[..., :3] * (runes[..., 3] * rl)[..., None] * 2.2
+    ll = glow[..., :3] * (glow[..., 3] * crack)[..., None] * 2.2
+    # the eyes: they flare when the last rune lights, then pulse (1.6 s)
     e0, e1 = TL['eyes']
     ef = 0.0 if T < e0 else (1.0 + 1.4 * math.exp(-(T - e0) * 5.0)) * (0.8 + 0.2 * math.sin((T - e0) * 2 * math.pi / 1.6))
     ef *= 1 - ease((T - (o1 - 0.35)) / 0.35)
-    light += eyes[..., :3] * (eyes[..., 3] * ef)[..., None] * 1.3
+    # the runes (01:25: "I want the runes to have a brighter glow when they're filling up, and then pulse when the eyes light up, so it
+    # all matches"): each flares bright as it lights round the ring, they hold lit, then from the eyes on they flare and pulse with them
+    r0, r1 = TL['runes']
+    tl_ = r0 + (r1 - r0) * ang
+    rl = ease((T - tl_) / 0.2) * (1.0 + 1.6 * np.exp(-np.maximum(T - tl_, 0) * 3.0))
+    rl = rl * (ef if T >= e0 else 1.0) * (1 - ease((T - leave) / 0.3))
+    ll += runes[..., :3] * (runes[..., 3] * rl)[..., None] * 3.0
+    ll += eyes[..., :3] * (eyes[..., 3] * ef)[..., None] * 1.3
+    Ml = np.float32([[Z, 0, LCX * (1 - Z)], [0, Z, LCY * (1 - Z)]])
+    la_w = cv2.warpAffine(la, Ml, (W, H), flags=cv2.INTER_LINEAR)
+    lc_w = cv2.warpAffine(lc, Ml, (W, H), flags=cv2.INTER_LINEAR)
+    img = img * (1 - la_w[..., None]) + lc_w
+    light = cv2.warpAffine(ll, Ml, (W, H), flags=cv2.INTER_LINEAR)
     # the title: on the drop it slams in whole, then grows slowly (1.0 -> 1.07) until it comes apart into embers with the logo
     t0, t1 = TL['title']
     if T > t0:
-        k = 1.0 + 0.07 * min(1.0, (T - t0) / (o1 - t0))
+        k = Z
         pop = 1.0 + 0.05 * math.exp(-(T - t0) * 9.0)   # (a hard hit: a hair over-size for a moment, then home)
         sc = k * pop
         M = np.float32([[sc, 0, TCX * (1 - sc)], [0, sc, TCY * (1 - sc)]])
@@ -192,9 +211,9 @@ def frame(t):
         light += GREEN[None, None, :] * (ti[..., 3] * ta * whole)[..., None] * 0.8
         light += tg[..., :3] * (tg[..., 3] * ta * (breathe + 1.3 * math.exp(-(T - t0) * 4.0)))[..., None] * 2.0
         # (01:10, his pick A) a slow band of pale green light gliding across the letters left to right, like light catching carved
-        # stone: once just after the drop, then every 3.2 s (with the breathing)
+        # stone: once, just after the drop (01:25: "the sheen ... goes over the letters twice. It needs to be only once")
         x0, x1 = TCX - W * 0.34, TCX + W * 0.34
-        for sw in (t0 + 0.45, t0 + 3.65):
+        for sw in (t0 + 0.45,):
             u = (T - sw) / 1.9
             if 0 < u < 1:
                 cx = x0 + (x1 - x0) * ease(u)
@@ -217,8 +236,8 @@ def frame(t):
         q = ease(p[fl]) ** 0.8
         r = gr0[fl] * (1 - q) ** 1.6
         th = gth0[fl] - 2.6 * q
-        x = gx[fl] + np.cos(th) * r
-        y = gy[fl] + np.sin(th) * r * 0.8
+        x = LCX + (gx[fl] + np.cos(th) * r - LCX) * Z
+        y = LCY + (gy[fl] + np.sin(th) * r * 0.8 - LCY) * Z
         aa = np.minimum(1, p[fl] * 4) * (0.35 + 0.65 * q) * 0.85
         splat(img, x, y, gcol[fl], aa)
     # embers: the opening drift and the outro's lift (the stone breaking up into them)
@@ -232,7 +251,7 @@ def frame(t):
             splat(e, bx0 + bvx * a * (1 - 0.35 * a), by0 + bvy * a + 120 * a * a, bcol, al * 0.9)
         # (01:10: no embers rising off the letters while they stand - "I don't like particles coming off of the letters") only as the
         # title comes apart at the end (his pick "Keep the embers"): each point leaves the letters when its stone goes
-        k = 1.0 + 0.07 * min(1.0, (T - t0) / (TL['out'][1] - t0))
+        k = Z
         gone_at = o0 + 0.5 + (o1 - o0 - 0.9) * np.clip(np.abs(tex0 - TCX) / (W * 0.33) * 0.7 + noise[tey0.astype(int), tex0.astype(int)] * 0.4, 0, 1)
         age = T - gone_at
         ok = (age > 0) & (age < 2.2)
@@ -258,8 +277,8 @@ def frame(t):
         ok = (age > 0) & (age < 2.4)
         if ok.any():
             ag = age[ok]
-            bx = gx[sel][ok] + 22 * np.sin(ag * 1.7 + gth0[sel][ok]) * ag
-            by = gy[sel][ok] - (60 + 40 * gdur[sel][ok]) * ag
+            bx = LCX + (gx[sel][ok] - LCX) * Z + 22 * np.sin(ag * 1.7 + gth0[sel][ok]) * ag
+            by = LCY + (gy[sel][ok] - LCY) * Z - (60 + 40 * gdur[sel][ok]) * ag
             fade = np.exp(-ag * 1.4) * np.minimum(1, ag * 6)
             col = np.tile(GREEN, (ok.sum(), 1)) * 0.7 + gcol[sel][ok] * 0.3
             splat(e, bx, by, col, fade * 0.9)
