@@ -1210,6 +1210,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   menu music. Also for the UI sounds I want it to be like Elden ring where it's very soft and subtle UI sound effect for all the UI in my
   mod" - the wind bed gone (Audio.cpp MenuMusic); a **New set, ElevenLabs** (25 sounds, ui_soft_*.wav: menus and inventory, the altar and
   essence, combat feedback, the night countdown), muted and quiet; the menu's move **Part of the soft set**. Sampler build/softui.
+  Then (22:50): "I don't like this sound batch they don't go together very well. Make them satisfying and sound like the sounds are in a
+  pack with the same theme. High quality modern sounds nothing tooney or annoying" - his picks: the pack **Cursed echo** (muted stone taps,
+  short haunting reverb tails, faint breathy whisper-air, one shared prompt style) and the big moments **Clearly bigger** (level up, tier up,
+  countdown's last second, NEW/CONTINUE, the tally, shout ready, essence spent); all 25 remade and run through one chain
+  (tools/uisoundglue.py: one shared synthesised reverb, the same EQ and loudness per class) into the same ui_soft_*.wav names.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
