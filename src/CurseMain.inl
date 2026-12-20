@@ -169,6 +169,7 @@ void SimonNewRound()
 		S.order.push_back(s);
 	}
 	S.shown = 0, S.got = 0, S.t = 1.0f, S.playing = true, S.lit = -1;
+	{ std::string o; for (int v : S.order) o += std::to_string(v) + " "; logger::info("main: Simon-says round {} - {}", S.round + 1, o); }   // (for testing)
 }
 void TickSimon(RE::PlayerCharacter* a_p, int a_z, float a_dt)
 {
