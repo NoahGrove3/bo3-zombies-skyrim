@@ -1262,6 +1262,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   size, half tracking, to keep the columns), the palette silver with the curse's green, the chosen word on the stone plate.
   From the two previews (the altar's 5 stones, the quit question on the stone panel): **Approve, install all** - installed with the game
   closed (Dec 20, ~19:10 UTC): build ba9062e's plugin, the menu's base/runes/stones layers, the stones' glow and the panel pair.
+- **Sliders, the altar's stones, the book's pictures (Dec 20, 14:13-14:16):** "the settings tab still has the echo to your voice, and make
+  sure changing any of the volume sliders applies to my modded sounds as well" - the Echo Altar's voice slider removed (the altar has no
+  voice); our sounds' records each in the branch of Skyrim's sound tree its slider governs (tools/gen_esp.py): the undead's voices under
+  Voice (AudioCategoryVOC), their footsteps under Footsteps (AudioCategoryFST), our music (mus_*, intro_music, the dance song) under Music
+  (AudioCategoryMUS), the rest under Effects - all under Master; the menu track (played from its file, outside the tree) set by hand to
+  Master x Music. "the echo alter green particle effect in the rune symbols aren't glowing" - the seven stones were built at a third of
+  the platform's light and read dark by day: their light carried up 2.8x at run time (Shops.cpp). "none of the images in the Curse of
+  Alduin book are shown" - every chapter had been sent to the two old altar renders' paths (moved to _to_delete on Dec 13); each chapter
+  now reads its own Interface\CurseOfAlduin\codex_<name>.jpg (The Echo Altars and Waking an Altar: codex_echoaltars / codex_wakingaltar,
+  no picture yet - asked).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

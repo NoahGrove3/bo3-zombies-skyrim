@@ -1458,7 +1458,18 @@ for s in S['sounds']['rows']:
     tpl = 'sndr_3d' if s['space'] == '3d' else 'sndr_ui'
     files = s.get('files') or [s['file']]
     # category: UI sounds in Skyrim's UI category, everything else in SFX (so the effects slider governs it)
-    gnam = tsub('sndr_ui', 'GNAM') if s.get('cat') == 'ui' else struct.pack('<I', 0x000172A1)
+    # (Noah, Dec 20: "make sure changing any of the volume sliders applies to my modded sounds as well") each sound in the branch of
+    # Skyrim's sound tree its slider governs: voices under Voice (AudioCategoryVOC), the undead's footsteps under Footsteps
+    # (AudioCategoryFST), our music under Music (AudioCategoryMUS), the rest under Effects; all of them under Master
+    sid = s['id']
+    if sid.startswith('vo_') or sid.startswith('wh_voice'):
+        gnam = struct.pack('<I', 0x000876BB)
+    elif sid.startswith('step_'):
+        gnam = struct.pack('<I', 0x000F5FFC)
+    elif sid.startswith('mus_') or sid == 'intro_music':
+        gnam = struct.pack('<I', 0x00071E64)
+    else:
+        gnam = tsub('sndr_ui', 'GNAM') if s.get('cat') == 'ui' else struct.pack('<I', 0x000172A1)
     lnam = bytearray(tsub(tpl, 'LNAM'))
     if s.get('loop'):
         lnam[1] = 0x08                                  # loop (charge hums, the ritual circle)
@@ -1471,7 +1482,7 @@ for s in S['sounds']['rows']:
 # (Noah) the Dance Of Death's song: 20 s cut from a track Noah supplied - not shipped with the mod (his own copy is
 # installed beside it: Data\Sound\fx\CurseOfAlduin\dance\dance_of_death.wav); the record plays nothing when it's absent
 recs['SNDR'].append(record('SNDR', fid('SNDR', 'dance_song'), [
-    sub('EDID', z('COA_dance_song')), sub('CNAM', tsub('sndr_ui', 'CNAM')), sub('GNAM', struct.pack('<I', 0x000172A1)),
+    sub('EDID', z('COA_dance_song')), sub('CNAM', tsub('sndr_ui', 'CNAM')), sub('GNAM', struct.pack('<I', 0x00071E64)),
     sub('ANAM', z('fx\\CurseOfAlduin\\dance\\dance_of_death.wav')), sub('ONAM', tsub('sndr_ui', 'ONAM')), sub('LNAM', tsub('sndr_ui', 'LNAM')),
     sub('BNAM', struct.pack('<bBBBH', 0, 3, 128, 0, 0))]))
 

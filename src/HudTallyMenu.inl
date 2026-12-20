@@ -743,7 +743,7 @@ std::vector<std::vector<TOpt>>& SettingsTabs()
 		t.push_back(onoff("Controller vibration", "bGamePadRumble:Controls"));
 		t.push_back(ours("PlayStation button icons", 0, L"Controls", L"bPlayStationIcons", 0.0f, 0, 1, 1, true));
 	}
-	// AUDIO: the master, then every sound category Skyrim's own audio menu lists (by its name), then the altar's voice
+	// AUDIO: the master, then every sound category Skyrim's own audio menu lists (by its name)
 	{
 		auto& t = tabs[4];
 		auto* dh = RE::TESDataHandler::GetSingleton();
@@ -778,14 +778,7 @@ std::vector<std::vector<TOpt>>& SettingsTabs()
 			o.set = [val, cat](float v) { TPrefSet(val.c_str(), v); cat->SetCategoryVolume(v); };
 			t.push_back(o);
 		}
-		{
-			TOpt o;
-			o.label = "The Echo Altar's voice", o.kind = 2, o.mn = 0, o.mx = 100, o.step = 5;
-			o.get = [] { return Settings::Number(L"Voices", L"fAltarVoiceVolume", 100.0f); };
-			o.set = [](float v) { Settings::SetNumber(L"Voices", L"fAltarVoiceVolume", v, false); };
-			o.show = [](float v) { return std::to_string(static_cast<int>(v)) + "%"; };
-			t.push_back(o);
-		}
+		// (Noah, Dec 20: the Echo Altar's voice slider removed - the altar has no voice now, its hints are text)
 		logger::info("settings: the main menu's page - {} sound categories, {} screen sizes", cats.size(), ScreenModes().size());
 	}
 	return tabs;

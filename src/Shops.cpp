@@ -2826,6 +2826,9 @@ namespace coa
 						auto [c, m] = AltarLook(el, d, i == 1, clock);
 						if (const float g = DiscGlow(l.town, i); g >= 0.0f) m *= g;   // (the discovery: lit as each piece locks in)
 						m *= Curse::SimonGlow(l.town, i);   // (Dec 19: the main egg's Simon-says - a stone flaring with its note)
+						// (Noah, Dec 20, in game: "the echo alter green particle effect in the rune symbols aren't glowing") the seven stones
+						// were built at a third of the platform's light (emitmult 1.0, thin rune lines) and read dark by day: carried up to it
+						if (i >= 1) m *= 2.8f;
 						AltarTint(r.get(), c, m);
 					}
 				}

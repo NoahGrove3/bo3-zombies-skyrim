@@ -817,6 +817,25 @@ namespace coa::Audio
 		static RE::BSSoundHandle h;
 		static auto startedAt = std::chrono::steady_clock::now() - std::chrono::hours(1), triedAt = startedAt;
 		const auto now = std::chrono::steady_clock::now();
+		// (Noah, Dec 20: "make sure changing any of the volume sliders applies to my modded sounds as well") the track plays from its
+		// file, outside Skyrim's sound tree, so it is set by hand to Master x Music (read from the audio settings, and followed while it plays)
+		const auto level = [] {
+			auto* c = RE::INIPrefSettingCollection::GetSingleton();
+			auto pref = [c](const std::string& n, float d) {
+				auto* st = c ? c->GetSetting(n.c_str()) : nullptr;
+				if (!st) return d;
+				return n[0] == 'u' ? static_cast<float>(st->data.u) : st->data.f;
+			};
+			float music = 1.0f;
+			for (int i = 0; i < 8; ++i)
+				if (static_cast<RE::FormID>(pref("uID" + std::to_string(i) + ":AudioMenu", 0.0f)) == 0x00071E64) music = pref("fVal" + std::to_string(i) + ":AudioMenu", 1.0f);
+			return 0.8f * std::clamp(pref("fAudioMasterVolume:AudioMenu", 1.0f), 0.0f, 1.0f) * std::clamp(music, 0.0f, 1.0f);
+		};
+		if (a_want && h.IsValid() && now - startedAt > std::chrono::milliseconds(2600)) {
+			static float set = -1.0f;
+			const float v = level();
+			if (std::abs(v - set) > 0.004f) h.SetVolume(std::max(0.0f, v)), set = v;
+		}
 		if (!a_want) {
 			if (h.IsValid()) {
 				h.FadeOutAndRelease(3000);
@@ -847,7 +866,7 @@ namespace coa::Audio
 			if (h.IsValid() && how < 0) how = k, logger::info("audio: menu music plays from '{}'", kRoot[k]);
 		}
 		if (!h.IsValid()) return;
-		h.SetVolume(0.8f);
+		h.SetVolume(level());
 		if (again) h.Play();
 		else h.FadeInPlay(2500);
 		startedAt = now;

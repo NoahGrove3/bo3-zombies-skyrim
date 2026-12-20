@@ -6872,7 +6872,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		ID3D11ShaderResourceView* LoreArt(int a_index)
 		{
 			// (Dec 20: his ElevenLabs pictures in place of Lore-Based Loading Screens' paintings - references/cards/codex_*.png)
-			static constexpr const char* kArt[8] = { "codex_account", "codex_whathappened", "codex_thedead", "", "", "codex_dragonbornroad", "codex_holds", "codex_epilogue" };
+			static constexpr const char* kArt[8] = { "codex_account", "codex_whathappened", "codex_thedead", "codex_echoaltars", "codex_wakingaltar", "codex_dragonbornroad", "codex_holds", "codex_epilogue" };
 			static std::array<ID3D11ShaderResourceView*, 8> tex{};
 			static std::array<bool, 8> tried{};
 			if (a_index < 0 || a_index >= 8 || !g_device) return nullptr;
@@ -6880,11 +6880,11 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				tried[a_index] = true;
 				// (Noah, 2026-11-23: "change the images for the Echo Altars and Waking an Altar tabs" - "our own Echo Altar") those
 				// two are the mod's own altar, rendered (tools/codexaltar.py): full 16:9 pictures, no bars
-				const std::wstring path = LoreArtOwn(a_index) ? std::wstring(a_index == 3 ? L"Data/Textures/CurseOfAlduin/codex/echoaltars.dds" : L"Data/Textures/CurseOfAlduin/codex/wakingaltar.dds")
-				                                              : L"Data\\Interface\\CurseOfAlduin\\" + std::wstring(kArt[a_index], kArt[a_index] + std::strlen(kArt[a_index])) + L".jpg";
+				// (Noah, Dec 20: "none of the images in the Curse of Alduin book are shown" - every chapter had been sent to the two old altar
+				// renders' paths, moved out on Dec 13) each chapter's own picture, Interface\CurseOfAlduin\<name>.jpg
+				const std::wstring path = L"Data\\Interface\\CurseOfAlduin\\" + std::wstring(kArt[a_index], kArt[a_index] + std::strlen(kArt[a_index])) + L".jpg";
 				ID3D11Resource* res = nullptr;
-				if (SUCCEEDED(a_index == 3 || a_index == 4 ? DirectX::CreateDDSTextureFromFile(g_device, path.c_str(), &res, &tex[a_index])
-				                                           : DirectX::CreateWICTextureFromFile(g_device, g_context, path.c_str(), &res, &tex[a_index])) && res) res->Release();
+				if (SUCCEEDED(DirectX::CreateWICTextureFromFile(g_device, g_context, path.c_str(), &res, &tex[a_index])) && res) res->Release();
 				logger::info("hud: the Codex's painting for chapter {} ({}) {}", a_index, kArt[a_index], tex[a_index] ? "loaded" : "not found");
 			}
 			return tex[a_index];
