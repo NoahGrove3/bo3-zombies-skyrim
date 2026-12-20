@@ -133,7 +133,11 @@ def groundfog(T, fa):
     # its own light, soft: the tops of the billows a little brighter (lit from above, by the logo), measured on a blurred copy so it
     # shades the fog's volume, not its grain
     sm = cv2.resize(cv2.GaussianBlur(cv2.resize(dens, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 3), (W, H))
-    lit = np.clip((sm - np.roll(sm, -int(24 * S), axis=0)) * 2.2, -0.3, 0.6)
+    # (02:16: "the bottom of the screen ... makes a hard line across the bottom") - a roll wrapped the empty top of the screen round
+    # under its bottom rows, lighting them as billow tops; the rows below the screen now repeat its last row instead
+    d = int(24 * S)
+    below = np.concatenate([sm[d:], np.repeat(sm[-1:], d, axis=0)], axis=0)
+    lit = np.clip((sm - below) * 2.2, -0.3, 0.6)
     col = np.array([0.05, 0.115, 0.075], np.float32)[None, None, :] * (1.0 + lit[..., None])
     return col * dens[..., None] * 1.9
 # the title's burst on the drop: stone grains blown off its letters, a few green sparks among them
