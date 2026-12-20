@@ -147,7 +147,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 		}
 
 		// (Dec 19: the stone title) its carved letters and the green light in their cracks, and the light-adding blend that light is laid on with
-		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr, *g_m2Plaque = nullptr, *g_m2PlaqueGlow = nullptr, *g_m2Logo = nullptr, *g_m2LogoGlow = nullptr;
+		ID3D11ShaderResourceView *g_m2Title = nullptr, *g_m2TitleGlow = nullptr, *g_m2Fog = nullptr, *g_m2Plaque = nullptr, *g_m2PlaqueGlow = nullptr, *g_m2Logo = nullptr, *g_m2LogoGlow = nullptr, *g_m2LogoRunes = nullptr, *g_m2LogoEyes = nullptr;
 		ID3D11BlendState* g_addBlend = nullptr;
 		void AddOn(const ImDrawList*, const ImDrawCmd*)
 		{
@@ -5155,7 +5155,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			static bool tried = false;
 			if (!tried && g_device) {
 				tried = true;
-				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title2.png", &g_m2Title }, { L"menu2_title2_glow.png", &g_m2TitleGlow }, { L"menu2_plaque.png", &g_m2Plaque }, { L"menu2_plaque_glow.png", &g_m2PlaqueGlow }, { L"menu2_logo.png", &g_m2Logo }, { L"menu2_logo_glow.png", &g_m2LogoGlow }, { L"menu2_runes_glow.png", &runeGlow } })
+				for (auto [f, t] : { std::pair{ L"menu2_base.jpg", &base }, { L"menu2_aurora.png", &aur }, { L"menu2_runes.png", &rune }, { L"menu2_stones.png", &stone }, { L"menu2_fog.png", &fogTex }, { L"menu2_title2.png", &g_m2Title }, { L"menu2_title2_glow.png", &g_m2TitleGlow }, { L"menu2_plaque.png", &g_m2Plaque }, { L"menu2_plaque_glow.png", &g_m2PlaqueGlow }, { L"menu2_logo.png", &g_m2Logo }, { L"menu2_logo_glow.png", &g_m2LogoGlow }, { L"menu2_logo_runes.png", &g_m2LogoRunes }, { L"menu2_logo_eyes.png", &g_m2LogoEyes }, { L"menu2_runes_glow.png", &runeGlow } })
 					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
 				g_m2Fog = fogTex;   // (the title's mist shares the ground fog's wisps)
 				logger::info("hud: the new main menu (his altar picture) - base {} aurora {} runes {} stones {}", base != nullptr, aur != nullptr, rune != nullptr, stone != nullptr);
@@ -5447,15 +5447,19 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					// (Noah, Dec 19: "a logo above the menu selections on the top left could look good", then "Make this my mods logo") his logo
 					// (tools/menulogo.py: the stone dragon skull in its rune ring, stone wings) over the words at the top left, the green of its
 					// cracks, runes and eyes laid on as light, pulsing with the altar's slow breath
-					const float lw = std::min(W * 0.27f, H * 0.48f), lh = lw * (933.0f / 1600.0f);
-					const ImVec2 l0{ W * 0.045f, H * 0.36f - lh - H * 0.035f + (1.0f - ease) * 0.6f * u }, l1{ l0.x + lw, l0.y + lh };
+					// (Dec 19: "make the logo smaller and centered with the menu buttons ... Also make the green eyes pulse green") centred over the
+					// words' column (as wide as CO-OP PARTY); the cracks and runes breathe slowly, the eyes pulse on their own, quicker and brighter
+					const float colW = g_cinzel ? TMeasure(g_cinzel, 1.3f * u, "CO-OP PARTY", 0.42f).x : W * 0.13f;
+					const float lw = std::min(W * 0.19f, H * 0.34f), lh = lw * (933.0f / 1600.0f);
+					const float lcx = W * 0.075f + colW * 0.5f;
+					const ImVec2 l0{ lcx - lw * 0.5f, H * 0.36f - lh - H * 0.04f + (1.0f - ease) * 0.6f * u }, l1{ l0.x + lw, l0.y + lh };
 					const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f), g = (0.35f + 0.65f * pulse * pulse) * in;
-					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Logo)), l0, l1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * in)));
-					if (g_m2LogoGlow) {
-						fg->AddCallback(AddOn, nullptr);
-						fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2LogoGlow)), l0, l1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * g)));
-						fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
-					}
+					const float ep = 0.5f + 0.5f * std::sin(now * 6.2831853f / 1.6f), ge = (0.25f + 0.95f * ep * ep) * in;
+					auto img = [&](ID3D11ShaderResourceView* t, float al) { if (t) fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(t)), l0, l1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * std::clamp(al, 0.0f, 1.0f)))); };
+					img(g_m2Logo, in);
+					fg->AddCallback(AddOn, nullptr);
+					img(g_m2LogoGlow, g); img(g_m2LogoRunes, g); img(g_m2LogoEyes, ge);
+					fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
 				} else if (g_menu2 && g_m2Title) {
 					// (Noah, Dec 19: "I also want ... a background behind the text that matches my mods theme", his picks "B: two lines", "Smaller") his
 					// stone plaque (tools/titleplaque.py: dragons at its ends, green-lit cracks) about 3/5 of the screen wide, and in its smooth band

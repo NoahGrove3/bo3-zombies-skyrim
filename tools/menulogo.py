@@ -21,9 +21,23 @@ stone = img * (1 - gm[..., None]) + np.minimum(lum, 0.16)[..., None] * gm[..., N
 stone = stone * (1 - 0.6 * np.clip(cv2.GaussianBlur(gm, (0, 0), 1.2) * 1.6, 0, 1))[..., None]
 stone = stone * 0.82   # (a little darker than the picture's white-lit stone, for the night scene)
 cv2.imwrite(os.path.join(ROOT, 'assets/ui/menu2_logo.png'), (np.dstack([np.clip(stone, 0, 1), a]) * 255).astype(np.uint8))
-hot = img * gm[..., None]
-bleed = cv2.GaussianBlur(gm, (0, 0), 5) * 0.4 + cv2.GaussianBlur(gm, (0, 0), 14) * 0.2
-col = hot + bleed[..., None] * np.array([0.30, 0.95, 0.38])
-ga = np.clip(col.max(2), 0, 1)
-cv2.imwrite(os.path.join(ROOT, 'assets/ui/menu2_logo_glow.png'), (np.dstack([np.clip(col / np.maximum(ga[..., None], 1e-3), 0, 1), ga]) * 255).astype(np.uint8))
+# the green split three ways (Noah, Dec 19: "make the runic symbols glow green in a circle indicating a loading circle. Also make the green
+# eyes pulse green"): the runes in the ring (a band round its middle), the two eyes, and the cracks - each its own layer of light
+RC, R0, R1 = (800, 448), 300, 405                     # (the ring's middle and the runes' band, in this 1600-wide image)
+EYES = [(701, 451), (898, 451)]
+yy, xx = np.mgrid[0:OH, 0:OW].astype(np.float32)
+rr = np.hypot(xx - RC[0], yy - RC[1])
+m_runes = ((rr > R0) & (rr < R1)).astype(np.float32)
+m_eyes = np.zeros((OH, OW), np.float32)
+for ex, ey in EYES: m_eyes = np.maximum(m_eyes, (np.hypot(xx - ex, yy - ey) < 70).astype(np.float32))
+m_runes = cv2.GaussianBlur(m_runes, (0, 0), 4); m_eyes = cv2.GaussianBlur(m_eyes, (0, 0), 4)
+m_cracks = np.clip(1 - m_runes - m_eyes, 0, 1)
+def glow(mask, name, bleed_k=1.0):
+    g = gm * mask
+    hot = img * g[..., None]
+    bl = (cv2.GaussianBlur(g, (0, 0), 5) * 0.4 + cv2.GaussianBlur(g, (0, 0), 14) * 0.2) * bleed_k
+    col = hot + bl[..., None] * np.array([0.30, 0.95, 0.38])
+    ga = np.clip(col.max(2), 0, 1)
+    cv2.imwrite(os.path.join(ROOT, 'assets/ui', name), (np.dstack([np.clip(col / np.maximum(ga[..., None], 1e-3), 0, 1), ga]) * 255).astype(np.uint8))
+glow(m_cracks, 'menu2_logo_glow.png'); glow(m_runes, 'menu2_logo_runes.png', 1.3); glow(m_eyes, 'menu2_logo_eyes.png', 1.6)
 print('logo', OW, OH)

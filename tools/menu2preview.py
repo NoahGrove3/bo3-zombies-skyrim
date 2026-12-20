@@ -41,6 +41,8 @@ TST = cv2.imread(os.path.join(UI, 'menu2_title2.png'), -1).astype(np.float32) / 
 TGL = cv2.imread(os.path.join(UI, 'menu2_title2_glow.png'), -1).astype(np.float32) / 255
 LOGO = cv2.imread(os.path.join(UI, 'menu2_logo.png'), -1).astype(np.float32) / 255
 LOGOG = cv2.imread(os.path.join(UI, 'menu2_logo_glow.png'), -1).astype(np.float32) / 255
+LOGOR = cv2.imread(os.path.join(UI, 'menu2_logo_runes.png'), -1).astype(np.float32) / 255
+LOGOE = cv2.imread(os.path.join(UI, 'menu2_logo_eyes.png'), -1).astype(np.float32) / 255
 PLQ = cv2.imread(os.path.join(UI, 'menu2_plaque.png'), -1).astype(np.float32) / 255
 PLG = cv2.imread(os.path.join(UI, 'menu2_plaque_glow.png'), -1).astype(np.float32) / 255
 NOTITLE = os.environ.get('NOTITLE') == '1'
@@ -154,8 +156,10 @@ for fr in range(FPS * SECS):
         else: r_ = r_ * (1 - sp[..., 3:]) + sp[..., :3] * sp[..., 3:]
         img_[y:y + h, x:x + w] = r_
     if LOGOMODE:
-        lw = min(W * 0.27, H * 0.48); lh = lw * 933 / 1600; lx0, ly0 = int(W * 0.045), int(H * 0.36 - lh - H * 0.035)
-        lay(imf, LOGO, lx0, ly0, int(lw), int(lh)); lay(imf, LOGOG, lx0, ly0, int(lw), int(lh), gg_)
+        colw = fW.getlength('CO-OP PARTY')   # (the preview's words have no spacing; in game the column is as wide as the spaced word)
+        lw = min(W * 0.19, H * 0.34); lh = lw * 933 / 1600; lx0, ly0 = int(W * 0.075 + colw / 2 - lw / 2), int(H * 0.36 - lh - H * 0.04)
+        ep = 0.5 + 0.5 * math.sin(t * 6.2832 / 1.6); ge = 0.25 + 0.95 * ep * ep
+        lay(imf, LOGO, lx0, ly0, int(lw), int(lh)); lay(imf, LOGOG, lx0, ly0, int(lw), int(lh), gg_); lay(imf, LOGOR, lx0, ly0, int(lw), int(lh), gg_); lay(imf, LOGOE, lx0, ly0, int(lw), int(lh), min(1.0, ge))
     elif not NOTITLE:
         lay(imf, PLQ, int(qx), int(qy), int(pw), int(qh)); lay(imf, TST, ox, oy, ow, oh)
         lay(imf, PLG, int(qx), int(qy), int(pw), int(qh), gg_ * 0.85); lay(imf, TGL, ox, oy, ow, oh, gg_)
