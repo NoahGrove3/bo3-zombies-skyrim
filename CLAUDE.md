@@ -1272,6 +1272,18 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Alduin book are shown" - every chapter had been sent to the two old altar renders' paths (moved to _to_delete on Dec 13); each chapter
   now reads its own Interface\CurseOfAlduin\codex_<name>.jpg (The Echo Altars and Waking an Altar: codex_echoaltars / codex_wakingaltar,
   no picture yet - asked).
+- **His playtest, Dec 20 (14:17-14:31), and a full test while he works:** the sickle's blade invisible in first person and at the hip; his
+  body going invisible; Alduin's Bane not 3D at the hilt, its textures bad in game, fingers through its handle, the inspect's right stick
+  moving it instead of turning it; the Catalyst beam still disconnecting; the Dragon Slayer's yellow outline round the blade (remove) and
+  its hilt's dragon circle - his pick **Keep circle, cleaner** (re-cut sharp and 3D); the Spectral Javelin's burst "terrible" - his pick
+  **Altar-style motes** (the Echo Altar's fine particles bursting out in pale blue); Azura's Fallen Star and Hagraven's Fetish swing as
+  daggers (must throw); the test kit out of date (all finalized and approved weapons only); the Piston Lance a **spear moveset**; the
+  Giant's Toe Club, Voice of the Mountain and Whisper Edge textures bad; the Rimewick on its old model and no effects on it or the
+  Frostmourn Rapier; the altar's reveal to carry the freeing's particles from its base, in green. "Ive gotta go to work so I want you to
+  do all the testing you can for every single aspect of my mod from start to finish to its ready for me to play tonight" - his pick
+  **"Yes, test in my game and test EVERYTHING not just what I found in today's playtest"** (I launch his game while he works, test with the
+  real buttons, fix, and close it before he is home). His two altar chapter pictures: references/cards/codex_echoaltars.png,
+  codex_wakingaltar.png (installed).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
