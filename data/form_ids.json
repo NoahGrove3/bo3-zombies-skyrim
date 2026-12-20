@@ -3060,6 +3060,7 @@
   "BOOK:lore_09": "0x767",
   "BOOK:lore_10": "0x768",
   "BOOK:lore_11": "0x769",
-  "BOOK:lore_12": "0x76a"
+  "BOOK:lore_12": "0x76a",
+  "SNDR:sx_menu_move": "0x76b"
  }
 }
