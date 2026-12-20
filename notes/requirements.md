@@ -26,13 +26,12 @@ come from their file names). His rule (CLAUDE.md 6): as few other mods required 
 | Light Greatswords | 123515 | the class swords worn at the hip can't be made |
 | Skyrim's Paraglider | 53256 | no dragon glider |
 | TK Dodge (+ its sound, 39689) | link to confirm | our own roll |
-| Load Screen Compendium | 138294 | Skyrim's own loading paintings |
 | Skyrim Together | - | no co-op |
 | SkyUI | - | no MCM page (Esc > Settings has everything) |
 | RaceMenu | - | Skyrim's own character creator |
 
 ## No longer used - taken out of the plugin's start-up check (Dec 19)
-Apocalypse - Magic of Skyrim, Mysticism, Spellsword.esp, Fulcimentum (all moved to `_to_delete` Dec 8), Thunderchild. The Bone Colossus
+Load Screen Compendium (Dec 19: every loading screen is now ours), Apocalypse - Magic of Skyrim, Mysticism, Spellsword.esp, Fulcimentum (all moved to `_to_delete` Dec 8), Thunderchild. The Bone Colossus
 plugin added to the check as required.
 
 ## Skyrim-derived files checked (Dec 19)

@@ -1716,7 +1716,6 @@ namespace coa
 					{ "NewArmoury.esp", "our class weapons swing as Skyrim's own; the Tablet's claws and pike unseen" },
 					{ "Light Greatswords.esp", "the class swords at the hip can't be made" },
 					{ "TKDodge.esp", "our own roll (its rolls only if picked)" },
-					{ "LoadScreenCompendium.esp", "the loading screens' paintings are Skyrim's" },
 					{ "SkyrimTogether.esp", "no co-op" },
 					{ "SkyUI_SE.esp", "no Mod Configuration menu (our Esc > Settings has everything)" },
 					{ "RaceMenu.esp", "Skyrim's own character creator" },

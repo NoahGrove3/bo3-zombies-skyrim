@@ -37,6 +37,7 @@ namespace coa
 		PresentFn            g_present = nullptr;
 		std::mutex           g_lock;
 		float                g_loadCover = 0;   // (a saved game from the main menu) our loading screen's alpha
+		float                g_doorCover = 0;   // (Dec 19) every other loading screen - doors, fast travel - ours over Skyrim's: its alpha
 		float                g_loadP = 0;       // its bar: filling while Skyrim loads, full as the world comes in
 		Hud::State           g_state;
 		std::deque<std::pair<std::string, float>>                    g_bannerQ;  // (messages waiting their turn)
@@ -7190,91 +7191,111 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			return atReady + (1.0f - atReady) * std::clamp(g_bootFade * 1.6f, 0.0f, 1.0f);
 		}
 		// (a_progress, a_status, a_lore: the new game's own; a_black: the black under the painting, when it fades apart from it)
+		// (Noah, Dec 19: "a loading screen with a loading circle matching our mods UI and use our mods photos for all the in game loading
+		// screens", then "make a new loading circle using the logo and make the runic symbols glow green in a circle indicating a loading
+		// circle. Also make the green eyes pulse green", "make the loading circle runes glow brighter") every loading screen is ours: one of
+		// his pictures (Interface\CurseOfAlduin\load_NN.jpg, a new one each load) slowly pushing in, and in the lower right his logo with its
+		// runes lit one after another round the ring, its eyes pulsing, LOADING under it in Cinzel. (The launch, a new game, a save loaded,
+		// and every door and fast travel - the last drawn over Skyrim's own loading screen.)
 		void DrawBootScreen(ImVec2 a_size, float a_alpha = 1.0f, float a_progress = -1.0f, const char* a_status = nullptr, const char* a_lore = nullptr, float a_black = -1.0f)
 		{
-			static ID3D11ShaderResourceView* pic = nullptr;
-			static ImVec2                    picSize{ 2048, 2048 };
-			static ID3D11ShaderResourceView* title = nullptr;
-			static ImVec2                    titleSize{ 3200, 430 };
-			static bool                      tried = false;
-			const auto load = [](const std::filesystem::path& a_p, ID3D11ShaderResourceView** a_srv, ImVec2* a_sz, bool a_dds) {
-				ID3D11Resource* res = nullptr;
-				const bool ok = a_dds ? SUCCEEDED(DirectX::CreateDDSTextureFromFile(g_device, a_p.wstring().c_str(), &res, a_srv)) : SUCCEEDED(DirectX::CreateWICTextureFromFile(g_device, a_p.wstring().c_str(), &res, a_srv));
-				if (ok && res) {
-					if (ID3D11Texture2D* tex = nullptr; SUCCEEDED(res->QueryInterface(__uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&tex))) && tex) {
-						D3D11_TEXTURE2D_DESC td{};
-						tex->GetDesc(&td);
-						*a_sz = { static_cast<float>(td.Width), static_cast<float>(td.Height) };
-						tex->Release();
-					}
-				}
-				if (res) res->Release();
-				return ok && *a_srv;
-			};
+			(void)a_progress, (void)a_status, (void)a_lore;
+			struct Pic { ID3D11ShaderResourceView* srv = nullptr; ImVec2 sz{ 2560, 1440 }; };
+			static std::vector<Pic> pics;
+			static ID3D11ShaderResourceView *logo = nullptr, *lCracks = nullptr, *lRunes = nullptr, *lEyes = nullptr;
+			static bool tried = false;
+			static std::size_t which = 0;
+			static auto lastDrawn = std::chrono::steady_clock::now() - std::chrono::hours(1), shownAt = lastDrawn;
 			if (!tried && g_device) {
 				tried = true;
-				if (!load("Data/Textures/loreloadscreens/DragonNamedAlduin03.dds", &pic, &picSize, true)) {
-					std::vector<std::filesystem::path> all;
-					std::error_code ec;
-					for (const auto& e : std::filesystem::directory_iterator("Data/Textures/loreloadscreens", ec)) {
-						if (e.is_regular_file(ec) && e.path().extension() == ".dds") all.push_back(e.path());
+				std::vector<std::filesystem::path> all;
+				std::error_code ec;
+				for (const auto& e : std::filesystem::directory_iterator("Data/Interface/CurseOfAlduin", ec)) {
+					const auto n = e.path().filename().string();
+					if (e.is_regular_file(ec) && n.rfind("load_", 0) == 0 && e.path().extension() == ".jpg") all.push_back(e.path());
+				}
+				std::sort(all.begin(), all.end());
+				for (const auto& f : all) {
+					Pic pc;
+					ID3D11Resource* res = nullptr;
+					if (SUCCEEDED(DirectX::CreateWICTextureFromFile(g_device, g_context, f.wstring().c_str(), &res, &pc.srv)) && pc.srv) {
+						if (ID3D11Texture2D* tex = nullptr; res && SUCCEEDED(res->QueryInterface(__uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&tex))) && tex) {
+							D3D11_TEXTURE2D_DESC td{};
+							tex->GetDesc(&td);
+							pc.sz = { static_cast<float>(td.Width), static_cast<float>(td.Height) };
+							tex->Release();
+						}
+						pics.push_back(pc);
 					}
-					std::shuffle(all.begin(), all.end(), std::mt19937(static_cast<unsigned>(std::chrono::steady_clock::now().time_since_epoch().count())));
-					for (std::size_t i = 0; i < all.size() && i < 5 && !pic; ++i) load(all[i], &pic, &picSize, true);
+					if (res) res->Release();
 				}
-				load("Data/Interface/CurseOfAlduin/menu_title.png", &title, &titleSize, false);
-				logger::info("hud: the launch's loading screen - painting {}, title {}", pic != nullptr, title != nullptr);
+				for (auto [f, t] : { std::pair{ L"menu2_logo.png", &logo }, { L"menu2_logo_glow.png", &lCracks }, { L"menu2_logo_runes.png", &lRunes }, { L"menu2_logo_eyes.png", &lEyes } })
+					DirectX::CreateWICTextureFromFile(g_device, g_context, (std::wstring(L"Data\\Interface\\CurseOfAlduin\\") + f).c_str(), nullptr, t);
+				logger::info("hud: our loading screen - {} pictures, logo {}", pics.size(), logo != nullptr);
+				which = static_cast<std::size_t>(std::chrono::steady_clock::now().time_since_epoch().count());
 			}
+			const auto tNow = std::chrono::steady_clock::now();
+			if (std::chrono::duration<float>(tNow - lastDrawn).count() > 1.5f) {   // (a new load: a new picture, never the last one twice)
+				if (pics.size() > 1) which = (which + 1 + static_cast<std::size_t>(std::rand()) % (pics.size() - 1)) % pics.size();
+				shownAt = tNow;
+			}
+			lastDrawn = tNow;
+			const float shown = std::chrono::duration<float>(tNow - shownAt).count();
+			const float now = static_cast<float>(ImGui::GetTime());
 			auto*       dl = ImGui::GetForegroundDrawList();
-			const float k = a_size.y / 1080.0f, al = std::clamp(a_alpha, 0.0f, 1.0f), W = a_size.x, H = a_size.y;
+			const float al = std::clamp(a_alpha, 0.0f, 1.0f), W = a_size.x, H = a_size.y;
 			dl->AddRectFilled({ 0, 0 }, a_size, Fade(IM_COL32(0, 0, 0, 255), a_black < 0.0f ? al : std::clamp(a_black, 0.0f, 1.0f)));
-			if (pic) {   // (the painting is the middle 2048 x 1152 of its texture; cropped to the screen's shape, breathing in a little)
-				const float v0 = 448.0f / 2048.0f, v1 = 1600.0f / 2048.0f, picAsp = picSize.x / (picSize.y * (v1 - v0)), asp = W / H;
-				float u0 = 0, u1 = 1, a0 = v0, a1 = v1;
-				if (asp > picAsp) { const float keep = (v1 - v0) * picAsp / asp; a0 = (v0 + v1 - keep) * 0.5f, a1 = a0 + keep; }
-				else { const float keep = asp / picAsp; u0 = (1 - keep) * 0.5f, u1 = u0 + keep; }
-				PaintingWindow(u0, u1, a0, a1);
-				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pic)), { 0, 0 }, a_size, { u0, a0 }, { u1, a1 }, Fade(IM_COL32(255, 255, 255, 255), al));
+			if (!pics.empty()) {   // (cover-cropped to the screen, pushing in about 4.5% over 30 s)
+				const Pic& pc = pics[which % pics.size()];
+				const float picAsp = pc.sz.x / pc.sz.y, asp = W / H, z = 1.0f / (1.0f + 0.045f * std::min(1.0f, shown / 30.0f));
+				float uw = 1.0f, vh = 1.0f;
+				if (asp > picAsp) vh = picAsp / asp; else uw = asp / picAsp;
+				uw *= z, vh *= z;
+				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(pc.srv)), { 0, 0 }, a_size, { 0.5f - uw * 0.5f, 0.5f - vh * 0.5f }, { 0.5f + uw * 0.5f, 0.5f + vh * 0.5f }, Fade(IM_COL32(255, 255, 255, 255), al));
 			}
-			// the vignette, and the foot darkened into a band for the words
-			const ImU32 clear = IM_COL32(4, 4, 6, 0), dark = Fade(IM_COL32(4, 4, 6, 150), al), deep = Fade(IM_COL32(4, 4, 6, 235), al);
-			dl->AddRectFilledMultiColor({ 0, 0 }, { W * 0.22f, H }, dark, clear, clear, dark);
-			dl->AddRectFilledMultiColor({ W * 0.78f, 0 }, { W, H }, clear, dark, dark, clear);
-			dl->AddRectFilledMultiColor({ 0, 0 }, { W, H * 0.18f }, dark, dark, clear, clear);
-			dl->AddRectFilledMultiColor({ 0, H * 0.66f }, { W, H * 0.90f }, clear, clear, deep, deep);
-			dl->AddRectFilled({ 0, H * 0.90f }, a_size, deep);
-			if (title) {
-				const float tw = 620 * k, th = tw * titleSize.y / titleSize.x;
-				dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(title)), { 96 * k, H - 214 * k }, { 96 * k + tw, H - 214 * k + th }, { 0, 0 }, { 1, 1 }, Fade(IM_COL32(255, 255, 255, 255), al));
-			} else {
-				Txt(dl, g_title, 40 * k, { 100 * k, H - 210 * k }, Fade(kParch, al), "THE CURSE OF ALDUIN");
-			}
+			// the lower right darkened a little for the logo
 			{
-				const std::string lore = a_lore ? a_lore : "Alduin wakes, and the dead of Skyrim answer his call.";
-				Txt(dl, g_body, 19 * k, { 100 * k, H - 128 * k - Measure(g_body, 19 * k, lore).y * 0.5f }, Fade(IM_COL32(196, 182, 160, 215), al), lore);
+				const ImU32 clr = IM_COL32(3, 4, 6, 0), dk = Fade(IM_COL32(3, 4, 6, 150), al);
+				dl->AddRectFilledMultiColor({ W * 0.45f, H * 0.72f }, { W, H }, clr, clr, dk, clr);
 			}
-			// the progress: a bronze hairline, lit as far as the launch has come, a diamond at its head
-			const float x0 = 100 * k, x1 = W - 100 * k, y = H - 70 * k, xp = x0 + (x1 - x0) * std::clamp(a_progress >= 0.0f ? a_progress : BootProgress(), 0.0f, 1.0f);
-			dl->AddRectFilled({ x0, y - 1 * k }, { x1, y + 1 * k }, Fade(kGold, 0.24f * al));
-			const float lead = std::min(xp, x0 + 90 * k);
-			const ImU32 lit = Fade(IM_COL32(222, 196, 132, 235), al), none = Fade(IM_COL32(222, 196, 132, 0), al);
-			dl->AddRectFilledMultiColor({ x0, y - 1.5f * k }, { lead, y + 1.5f * k }, none, lit, lit, none);
-			if (xp > lead) dl->AddRectFilled({ lead, y - 1.5f * k }, { xp, y + 1.5f * k }, lit);
-			const float d = 6 * k;
-			dl->AddQuadFilled({ xp, y - d }, { xp + d, y }, { xp, y + d }, { xp - d, y }, Fade(IM_COL32(244, 224, 166, 255), al));
-			{   // what is loading, its letters spaced, over the line's right end
-				const std::string st = a_status ? a_status : g_dataReady.load() ? "RAISING THE CURSE" : "READING THE ELDER SCROLLS";
-				const float px = 17 * k, tr = 3 * k;
-				float w = 0;
-				for (const char ch : st) w += Measure(g_title, px, std::string(1, ch)).x;
-				w += tr * static_cast<float>(st.size() - 1);
-				float x = x1 - w;
-				const float top = y - 28 * k - Measure(g_title, px, st).y * 0.5f;
-				for (const char ch : st) {
-					const std::string c1(1, ch);
-					dl->AddText(g_title, px, { x, top }, Fade(kParch, 0.92f * al), c1.c_str());
-					x += Measure(g_title, px, c1).x + tr;
+			if (logo) {
+				const float lw = W * 0.17f, lh = lw * (933.0f / 1600.0f);
+				const ImVec2 l0{ W - lw - W * 0.031f, H - lh - H * 0.083f }, l1{ l0.x + lw, l0.y + lh };
+				auto img = [&](ID3D11ShaderResourceView* t, float a) { if (t) dl->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(t)), l0, l1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * std::clamp(a, 0.0f, 1.0f)))); };
+				img(logo, al);
+				dl->AddCallback(AddOn, nullptr);
+				img(lCracks, 0.35f * al);
+				const float ep = 0.5f + 0.5f * std::sin(now * 6.2831853f / 1.6f);
+				img(lEyes, (0.25f + 0.95f * ep * ep) * al);
+				if (lRunes) {   // the runes round the ring lit one after another: a fan of thin wedges about the ring's middle, each as bright as how
+					// lately the turning head passed it (a turn every 2.4 s, clockwise)
+					const auto tex = ImTextureID(reinterpret_cast<std::uintptr_t>(lRunes));
+					const float cu = 800.0f / 1600.0f, cv = 448.0f / 933.0f, ru = 420.0f / 1600.0f, rv = 420.0f / 933.0f;
+					const ImVec2 c{ l0.x + cu * lw, l0.y + cv * lh };
+					const float head = std::fmod(now * 6.2831853f / 2.4f, 6.2831853f) - 3.14159265f;
+					auto chase = [&](float ang) { const float b = std::fmod(std::fmod(head - ang, 6.2831853f) + 6.2831853f, 6.2831853f); return std::clamp((0.10f + 2.6f * std::exp(-b * 1.6f)) * al, 0.0f, 1.0f); };
+					constexpr int N = 96;
+					auto fan = [&](float a_k) {
+						for (int i = 0; i < N; ++i) {
+							const float a0 = -3.14159265f + 6.2831853f * i / N, a1 = -3.14159265f + 6.2831853f * (i + 1) / N;
+							const float ca = chase(a0) * a_k, cb = chase(a1) * a_k, cm = (ca + cb) * 0.5f;
+							if (cm < 0.004f) continue;
+							const ImVec2 ua{ cu + std::cos(a0) * ru, cv + std::sin(a0) * rv }, ub{ cu + std::cos(a1) * ru, cv + std::sin(a1) * rv };
+							const int vb = dl->VtxBuffer.Size;
+							dl->AddImageQuad(tex, c, { l0.x + ua.x * lw, l0.y + ua.y * lh }, { l0.x + ub.x * lw, l0.y + ub.y * lh }, c, { cu, cv }, ua, ub, { cu, cv }, IM_COL32_WHITE);
+							const float av[4] = { cm, ca, cb, cm };
+							for (int q = 0; q < 4 && vb + q < dl->VtxBuffer.Size; ++q) dl->VtxBuffer[vb + q].col = IM_COL32(255, 255, 255, static_cast<int>(255 * std::clamp(av[q], 0.0f, 1.0f)));
+						}
+					};
+					fan(1.0f);
+					fan(0.8f);   // (laid on twice as light: the lit runes brighter than the layer alone can be)
 				}
+				dl->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
+				const float px = lh * 0.12f;
+				ImFont* const f = g_cinzel ? g_cinzel : g_title;
+				const std::string st = "LOADING";
+				const ImVec2 m = TMeasure(f, px, st, 0.55f);
+				TText(dl, f, px, { (l0.x + l1.x) * 0.5f - m.x * 0.5f, l1.y + lh * 0.04f }, Fade(IM_COL32(205, 214, 220, 235), al), st, 0.55f);
 			}
 		}
 		// (the launch, before Skyrim's data has loaded) the loading screen alone: nothing else of ours runs yet
@@ -7643,6 +7664,13 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			}
 			g_loadCover = loadCover == 1 ? 1.0f : loadCover == 2 ? std::max(0.0f, 1.0f - secs(tCover - loadFade) / 1.0f) : 0.0f;
 			if (loadCover == 2 && g_loadCover <= 0.0f) loadCover = 0;
+			// (Noah, Dec 19: "use our mods photos for all the in game loading screens") doors and fast travel too: ours up at once over
+			// Skyrim's while its loading screen is open, faded off over 0.6 s once the world is back
+			{
+				const bool other = loadingNow && !onMainMenu && coverPhase == 0 && loadCover == 0;
+				if (other) g_doorCover = std::min(1.0f, g_doorCover + dt / 0.12f);
+				else g_doorCover = std::max(0.0f, g_doorCover - dt / 0.6f);
+			}
 			constexpr const char* kNewGameFile = "Data/SKSE/Plugins/CurseOfAlduin/newgame_seconds.txt";
 			static double newGameLen = [] {
 				double d = 30.0;
@@ -7689,7 +7717,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			// inventory and magic lists on a controller, ours only once the mouse moved) the Inventory and Magic are ours; on a controller
 			// no cursor menu opens with them, so this frame was given up as "hidden" before they were drawn - they count on their own now
 			const bool itemMenus = Hud::kTally && !Hud::kDiaryItems && uiM && !onMainMenu && (uiM->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || uiM->IsMenuOpen(RE::MagicMenu::MENU_NAME));
-			if (((!InGame() && !mainMenu && !journal && !escJournal && !cursorUp && !codex && !itemMenus) || (DevTools::HudOff() && !keepUi && !mainMenu && !codex)) && !g_filmOn && g_veil <= 0 && !bootScreen && !coverOn && g_loadCover <= 0.0f) {   // (Noah, Nov 28: "the curse of alduin loading screen only shows at the end of loading an existing save" - a save's own cover was skipped here, behind Skyrim's loading, until the world was in)
+			if (((!InGame() && !mainMenu && !journal && !escJournal && !cursorUp && !codex && !itemMenus) || (DevTools::HudOff() && !keepUi && !mainMenu && !codex)) && !g_filmOn && g_veil <= 0 && !bootScreen && !coverOn && g_loadCover <= 0.0f && g_doorCover <= 0.0f) {   // (Noah, Nov 28: "the curse of alduin loading screen only shows at the end of loading an existing save" - a save's own cover was skipped here, behind Skyrim's loading, until the world was in)
 				if (static int m = 0; m++ % 1200 == 0) {
 					auto* ui = RE::UI::GetSingleton();
 					auto* pl = RE::PlayerCharacter::GetSingleton();
@@ -8077,6 +8105,10 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				const float u = g_loadCover;
 				// (Noah, Nov 27: "The curse of Alduin loading screen on an existing save should say 'loading save' on the bottom right")
 				DrawBootScreen(io.DisplaySize, u * u * (3.0f - 2.0f * u), std::clamp(g_loadP, 0.0f, 1.0f), "LOADING SAVE");
+			}
+			if (g_doorCover > 0.0f && !coverPhase && g_loadCover <= 0.0f) {
+				const float u = g_doorCover;
+				DrawBootScreen(io.DisplaySize, u * u * (3.0f - 2.0f * u));
 			}
 			// (the launch's loading screen, once Skyrim's data is in and our menu ready: faded off over it)
 			if (!g_bootDone && !bootScreen) {

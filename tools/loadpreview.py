@@ -39,7 +39,7 @@ for fr in range(frames):
     reg = reg * (1 - LOGO[..., 3:]) + LOGO[..., :3] * LOGO[..., 3:]
     head = (t * 2 * math.pi / 2.4) % (2 * math.pi) - math.pi
     behind = (head - LANG) % (2 * math.pi)                                  # (how far each rune is behind the lit head, clockwise)
-    chase = 0.10 + 1.9 * np.exp(-behind * 1.6)
+    chase = 0.10 + 3.4 * np.exp(-behind * 1.6)   # (as the game: the fan laid on twice)
     ep = 0.5 + 0.5 * math.sin(t * 2 * math.pi / 1.6)
     reg = reg + LCR[..., :3] * LCR[..., 3:] * 0.35 + LRU[..., :3] * LRU[..., 3:] * chase[..., None] + LEY[..., :3] * LEY[..., 3:] * (0.25 + 0.95 * ep * ep)
     img[LY0:LY0 + LH, LX0:LX0 + LW] = np.clip(reg, 0, 1)
