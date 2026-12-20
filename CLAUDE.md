@@ -1260,6 +1260,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   pressing"). The pages - his picks **Question boxes, Load page, Settings page, Co-op party panel**, the questions on a **Stone panel, green
   cracks** (tools/menuplate.py PANEL=1: menu2_panel.png), choices **Like the menu words**: on the new menu (g_tmNew) HF/HFB are Cinzel (0.8
   size, half tracking, to keep the columns), the palette silver with the curse's green, the chosen word on the stone plate.
+  From the two previews (the altar's 5 stones, the quit question on the stone panel): **Approve, install all** - installed with the game
+  closed (Dec 20, ~19:10 UTC): build ba9062e's plugin, the menu's base/runes/stones layers, the stones' glow and the panel pair.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
