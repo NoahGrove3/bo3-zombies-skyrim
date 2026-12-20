@@ -71,6 +71,9 @@ namespace coa
 			std::chrono::steady_clock::time_point t0{};
 		};
 		std::vector<PendingKey> g_pendingKeys;
+		// (Dec 20: to test the beams while looking around) turn <dx per frame> <seconds> [dy]: real mouse-look moves fed into Skyrim's
+		// input queue each frame, as a player's mouse would
+		struct PendingTurn { int dx = 0, dy = 0; float secs = 0; std::chrono::steady_clock::time_point t0; bool on = false; } g_turn;
 		std::deque<std::uint32_t> g_pendingChars;  // 'type <text>': one character a frame into Skyrim's text boxes
 		int                      g_frame = 0;
 
@@ -780,6 +783,12 @@ namespace coa
 				const RE::BSFixedString ev(RE::ControlMap::GetSingleton()->GetUserEventName(id, RE::INPUT_DEVICE::kMouse, RE::UserEvents::INPUT_CONTEXT_ID::kGameplay));
 				g_pendingKeys.push_back({ RE::INPUT_DEVICE::kMouse, id, ev, 0, secs });
 				logger::info("dev: hold mouse {} for {:.1f}s ({})", id, secs, ev.c_str());
+			} else if (cmd == "turn") {
+				int dx = 0, dy = 0;
+				float secs = 1.0f;
+				in >> dx >> secs >> dy;
+				g_turn = { dx, dy, secs, std::chrono::steady_clock::now(), true };
+				logger::info("dev: turn {} px a frame ({} up) for {:.1f}s", dx, dy, secs);
 			} else if (cmd == "keyhold") {
 				// keyhold <dik> <seconds>: hold a key down (sprinting, running)
 				std::uint32_t id = 0;
@@ -1868,6 +1877,13 @@ namespace coa
 			auto* q = RE::BSInputEventQueue::GetSingleton();
 			if (!q) {
 				return;
+			}
+			if (g_turn.on) {
+				if (std::chrono::duration<float>(std::chrono::steady_clock::now() - g_turn.t0).count() > g_turn.secs) g_turn.on = false;
+				else {
+					static const RE::BSFixedString kLook("Look");
+					q->AddMouseMoveEvent(g_turn.dx, g_turn.dy, kLook);
+				}
 			}
 			if (!g_pendingChars.empty()) {
 				q->AddCharEvent(g_pendingChars.front());

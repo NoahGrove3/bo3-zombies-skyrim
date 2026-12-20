@@ -279,12 +279,108 @@ namespace Props
 		a_at = LeadOn(a_at);
 		return true;
 	}
+	// (Dec 20, his: "Please test the catalyst beam and I think all of the beams are still broken in that way (disconnecting from the
+	// weapon when looking around)") every beam's pieces had been placed objects the game moves a frame or more after the hand, so turning
+	// pulled the start off the wand or palm. Now they hang on the hand itself - the wand's tip (its staff node) or the casting hand's magic
+	// node - under a node set each frame to undo that hand's last pose: whatever the hand does this frame, the beam goes with it
+	struct HBeam
+	{
+		RE::NiPointer<RE::NiNode> root;
+		std::vector<std::string> names;
+		std::vector<std::pair<RE::NiPointer<RE::NiAVObject>, RE::NiTransform>> segs;
+	};
+	void HBeamOff(HBeam& h)
+	{
+		if (h.root && h.root->parent) h.root->parent->DetachChild2(h.root.get());
+		h.root.reset();
+		h.segs.clear();
+		h.names.clear();
+	}
+	// the hand nearest a beam's start: the held wand's tip, or a casting hand's magic node (none within 1.5 m: false)
+	bool HBeamAnchor(const RE::NiPoint3& a_near, RE::NiNode*& a_host, RE::NiPoint3& a_local)
+	{
+		auto* pc = RE::PlayerCharacter::GetSingleton();
+		auto* cam = RE::PlayerCamera::GetSingleton();
+		if (!pc || !cam) return false;
+		const bool first = cam->IsInFirstPerson();
+		auto* root = pc->Get3D(first);
+		if (!root) return false;
+		struct C { RE::NiAVObject* n; RE::NiPoint3 l; };
+		std::vector<C> cs;
+		if (auto* st = g_staff[first ? 1 : 0]) cs.push_back({ st, kMuzzle });
+		for (const char* nm : { "NPC R MagicNode [RMag]", "NPC L MagicNode [LMag]" })
+			if (auto* n = root->GetObjectByName(nm)) cs.push_back({ n, {} });
+		float best = 80.0f;   // (a beam drawing back runs out from the hand: past this it isn't on the hand)
+		bool found = false;
+		for (auto& c : cs) {
+			const RE::NiPoint3 w = c.n->world * c.l;
+			const float d = std::min(w.GetDistance(a_near), (first ? ViewmodelToWorld(w) : w).GetDistance(a_near));
+			if (d < best) {
+				auto* host = c.n->AsNode() ? c.n->AsNode() : c.n->parent;
+				if (!host) continue;
+				best = d, found = true, a_host = host;
+				a_local = host == c.n ? c.l : host->world.Invert() * (c.n->world * c.l);
+			}
+		}
+		return found;
+	}
+	// lays the pieces (one model each) from the hand to b; false when no hand holds it (the caller lays it the old way)
+	bool HBeamLay(HBeam& h, const std::vector<std::string>& a_models, const RE::NiPoint3& a_near, const RE::NiPoint3& b, const RE::NiMatrix3& a_roll)
+	{
+		RE::NiNode* host = nullptr;
+		RE::NiPoint3 l;
+		if (a_models.empty() || !HBeamAnchor(a_near, host, l)) { HBeamOff(h); return false; }
+		if (!h.root) { h.root.reset(RE::NiNode::Create(0)); h.root->name = "COA_HandBeam"; }
+		if (h.root->parent != host) {
+			if (h.root->parent) h.root->parent->DetachChild2(h.root.get());
+			host->AttachChild(h.root.get(), true);
+		}
+		if (h.names != a_models) {
+			for (auto& s : h.segs) if (s.first) h.root->DetachChild2(s.first.get());
+			h.segs.clear();
+			h.names = a_models;
+			for (auto& m : a_models) {
+				auto o = Gun::FxClone(m);
+				if (o) h.root->AttachChild(o.get(), true);
+				h.segs.push_back({ o, o ? o->local : RE::NiTransform{} });
+			}
+		}
+		const RE::NiPoint3 a = host->world * l;
+		h.root->local = host->world.Invert();   // (so the pieces below are set in the world's terms, carried on by the hand's move)
+		const RE::NiPoint3 d = b - a;
+		const int n = static_cast<int>(h.segs.size());
+		RE::NiPoint3 prev = a;
+		for (int i = 0; i < n; ++i) {
+			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
+			auto& [o, own] = h.segs[i];
+			if (!o) { prev = next; continue; }
+			RE::NiTransform t;
+			t.translate = prev;
+			t.rotate = Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f) * a_roll;
+			t.scale = std::max(0.01f, (next - prev).Length() / kGSeg);
+			o->local = t * own;
+			prev = next;
+		}
+		RE::NiUpdateData ud;
+		h.root->Update(ud);
+		if (static int said = 0; said++ < 6) logger::info("beam: {} pieces hung on {} (the hand)", n, host->name.c_str());
+		return true;
+	}
+	RE::NiMatrix3 NoRoll() { RE::NiMatrix3 m; m.entry[0][0] = m.entry[1][1] = m.entry[2][2] = 1.0f; return m; }
+	std::vector<std::string> PieceNames(const char* a_dir, const char* a_prefix, int n)
+	{
+		std::vector<std::string> v;
+		for (int i = 0; i < n; ++i) v.push_back(fmt::format("CurseOfAlduin\\{}\\{}_{}.nif", a_dir, a_prefix, n == 1 ? "one" : i == 0 ? "head" : i == n - 1 ? "tip" : "mid"));
+		return v;
+	}
+
 	// the beam: segments of the element's beam (tools/gauntlet.py gauntlet_beam_<el>.nif, 64 units along +Y) laid end to
 	// end from the palm to where it strikes, each face-on to the camera; a flare at each end
 	// (seen in game: models hung on the scene's root were never drawn - the renderer drops them) each piece of the beam is a
 	// placed object wearing its model (WorldFx), posed every frame
 	struct GBeam { std::vector<WorldFx> segs; int el = -1; WorldFx f0, f1; bool f0on = false; };
 	GBeam g_gbeam;
+	HBeam g_hgbeam;
 	constexpr float kGSeg = 256.0f;   // (tools/gauntlet.py: a beam segment's length along +Y)
 	void GBeamOff()
 	{
@@ -293,6 +389,7 @@ namespace Props
 		g_gbeam.f0.Detach(), g_gbeam.f1.Detach();
 		g_gbeam.f0 = WorldFx{}, g_gbeam.f1 = WorldFx{};
 		g_gbeam.el = -1;
+		HBeamOff(g_hgbeam);
 	}
 	void GBeamLay(int a_el, const RE::NiPoint3& a, const RE::NiPoint3& b, float w)
 	{
@@ -311,20 +408,26 @@ namespace Props
 		const float len = d.Length();
 		const float step = kGSeg * w;
 		const int n = std::clamp(static_cast<int>(std::ceil(len / std::max(1.0f, step))), 1, 40);
-		while (static_cast<int>(g_gbeam.segs.size()) > n) { g_gbeam.segs.back().Detach(); g_gbeam.segs.pop_back(); }
-		while (static_cast<int>(g_gbeam.segs.size()) < n) g_gbeam.segs.emplace_back(seg);
-		RE::NiPoint3 prev = a;
-		for (int i = 0; i < n; ++i) {
-			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
-			g_gbeam.segs[i].Place(prev, Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f), std::max(0.01f, (next - prev).Length() / kGSeg));
-			prev = next;
-		}
 		const float pulse = 1.0f + 0.12f * std::sin(static_cast<float>(Spellcraft::g_time) * 23.0f);
-		g_gbeam.f0.Place(a, Spellcraft::FaceView(), 0.32f * w * pulse);
+		if (HBeamLay(g_hgbeam, std::vector<std::string>(n, seg), a, b, NoRoll())) {   // (hung on the hand: Dec 20)
+			for (auto& f : g_gbeam.segs) f.Detach();
+			g_gbeam.segs.clear();
+			g_gbeam.f0.Detach();
+		} else {
+			while (static_cast<int>(g_gbeam.segs.size()) > n) { g_gbeam.segs.back().Detach(); g_gbeam.segs.pop_back(); }
+			while (static_cast<int>(g_gbeam.segs.size()) < n) g_gbeam.segs.emplace_back(seg);
+			RE::NiPoint3 prev = a;
+			for (int i = 0; i < n; ++i) {
+				const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
+				g_gbeam.segs[i].Place(prev, Spellcraft::FacingCam(next - prev, (prev + next) * 0.5f), std::max(0.01f, (next - prev).Length() / kGSeg));
+				prev = next;
+			}
+			g_gbeam.f0.Place(a, Spellcraft::FaceView(), 0.32f * w * pulse);
+		}
 		g_gbeam.f1.Place(b, Spellcraft::FaceView(), 1.4f * w * pulse);
 		if (static float said = 0; (said -= 0.016f) <= 0) {
 			said = 1.0f;
-			logger::info("gauntlet beam: {} segments, {:.0f} long, drawn {}", n, len, g_gbeam.segs.empty() ? false : g_gbeam.segs[0].drawn);
+			logger::info("gauntlet beam: {} segments, {:.0f} long, on the hand {}", n, len, g_hgbeam.root != nullptr);
 		}
 	}
 
@@ -333,10 +436,12 @@ namespace Props
 	// end to end from the hand - the first segment fading in from nothing at the palm, so it never starts on a hard edge
 	struct SBeam { std::vector<WorldFx> segs; };
 	SBeam g_sbeam;
+	HBeam g_hsbeam, g_hcbeam, g_haray;
 	void SunBeamOff()
 	{
 		for (auto& f : g_sbeam.segs) f.Detach();
 		g_sbeam.segs.clear();
+		HBeamOff(g_hsbeam);
 	}
 	void SunBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b, float w)
 	{
@@ -350,6 +455,15 @@ namespace Props
 			if (n == 1) return "CurseOfAlduin\\fx\\sunbeam_piece_one.nif";
 			return i == 0 ? "CurseOfAlduin\\fx\\sunbeam_piece_head.nif" : (i == n - 1 ? "CurseOfAlduin\\fx\\sunbeam_piece_tip.nif" : "CurseOfAlduin\\fx\\sunbeam_piece_mid.nif");
 		};
+		{
+			std::vector<std::string> names;
+			for (int i = 0; i < n; ++i) names.emplace_back(model(i));
+			if (HBeamLay(g_hsbeam, names, a, b, NoRoll())) {   // (hung on the hand: Dec 20)
+				for (auto& f : g_sbeam.segs) f.Detach();
+				g_sbeam.segs.clear();
+				return;
+			}
+		}
 		// (pieces keep their place in the line: when the count changes they are laid afresh, each in its own model)
 		if (static_cast<int>(g_sbeam.segs.size()) != n) {
 			SunBeamOff();
@@ -371,9 +485,10 @@ namespace Props
 	{
 		for (auto& f : g_cbeam.segs) f.Detach();
 		g_cbeam.segs.clear();
+		HBeamOff(g_hcbeam);
 	}
 	// a beam laid in 256-unit pieces from a to b (its <prefix>_head/_mid/_tip/_one models), every piece turned a_spin round the line
-	void PieceBeamLay(SBeam& a_beam, const char* a_prefix, const RE::NiPoint3& a, const RE::NiPoint3& b, float a_spin)
+	void PieceBeamLay(SBeam& a_beam, const char* a_prefix, const RE::NiPoint3& a, const RE::NiPoint3& b, float a_spin, HBeam* a_hung = nullptr)
 	{
 		const RE::NiPoint3 d = b - a;
 		const float len = d.Length();
@@ -381,15 +496,24 @@ namespace Props
 		auto model = [n, a_prefix](int i) {
 			return fmt::format("CurseOfAlduin\\fx\\{}_{}.nif", a_prefix, n == 1 ? "one" : i == 0 ? "head" : i == n - 1 ? "tip" : "mid");
 		};
+		RE::NiMatrix3 roll;
+		roll.entry[0][0] = std::cos(a_spin), roll.entry[0][1] = 0.0f, roll.entry[0][2] = std::sin(a_spin);
+		roll.entry[1][0] = 0.0f, roll.entry[1][1] = 1.0f, roll.entry[1][2] = 0.0f;
+		roll.entry[2][0] = -std::sin(a_spin), roll.entry[2][1] = 0.0f, roll.entry[2][2] = std::cos(a_spin);
+		if (a_hung) {
+			std::vector<std::string> names;
+			for (int i = 0; i < n; ++i) names.emplace_back(model(i));
+			if (HBeamLay(*a_hung, names, a, b, roll)) {   // (hung on the hand: Dec 20)
+				for (auto& f : a_beam.segs) f.Detach();
+				a_beam.segs.clear();
+				return;
+			}
+		}
 		if (static_cast<int>(a_beam.segs.size()) != n) {
 			for (auto& f : a_beam.segs) f.Detach();
 			a_beam.segs.clear();
 			for (int i = 0; i < n; ++i) a_beam.segs.emplace_back(model(i));
 		}
-		RE::NiMatrix3 roll;
-		roll.entry[0][0] = std::cos(a_spin), roll.entry[0][1] = 0.0f, roll.entry[0][2] = std::sin(a_spin);
-		roll.entry[1][0] = 0.0f, roll.entry[1][1] = 1.0f, roll.entry[1][2] = 0.0f;
-		roll.entry[2][0] = -std::sin(a_spin), roll.entry[2][1] = 0.0f, roll.entry[2][2] = std::cos(a_spin);
 		RE::NiPoint3 prev = a;
 		for (int i = 0; i < n; ++i) {
 			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);
@@ -404,8 +528,9 @@ namespace Props
 	{
 		for (auto& f : g_aray.segs) f.Detach();
 		g_aray.segs.clear();
+		HBeamOff(g_haray);
 	}
-	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f); }   // (Dec 15: its sound BeamHum while held)
+	void ArcaneRayLay(const RE::NiPoint3& a, const RE::NiPoint3& b) { PieceBeamLay(g_aray, "arcane_ray", a, b, 0.0f, &g_haray); }   // (Dec 15: its sound BeamHum while held)
 	void CatBeamLay(const RE::NiPoint3& a, const RE::NiPoint3& b)
 	{
 		const RE::NiPoint3 d = b - a;
@@ -415,10 +540,8 @@ namespace Props
 			if (n == 1) return "CurseOfAlduin\\fx\\catalyst_beam_one.nif";
 			return i == 0 ? "CurseOfAlduin\\fx\\catalyst_beam_head.nif" : (i == n - 1 ? "CurseOfAlduin\\fx\\catalyst_beam_tip.nif" : "CurseOfAlduin\\fx\\catalyst_beam_mid.nif");
 		};
-		if (static_cast<int>(g_cbeam.segs.size()) != n) {
-			CatBeamOff();
-			for (int i = 0; i < n; ++i) g_cbeam.segs.emplace_back(model(i));
-		}
+		bool hungOk = false;
+		RE::NiMatrix3 rollH;
 		// (each piece one whole turn of the braid, so the strands run on unbroken) (Noah, Dec 12: "The catalyst beam doesn't look like it's
 		// twisting the smaller beams together they look stationary") the whole braid turns round its own line, 1.5 turns a second, so the
 		// strands wind round one another as it pours - every piece the same turn, so they stay joined
@@ -428,6 +551,22 @@ namespace Props
 		roll.entry[0][0] = std::cos(spin), roll.entry[0][1] = 0.0f, roll.entry[0][2] = std::sin(spin);
 		roll.entry[1][0] = 0.0f, roll.entry[1][1] = 1.0f, roll.entry[1][2] = 0.0f;
 		roll.entry[2][0] = -std::sin(spin), roll.entry[2][1] = 0.0f, roll.entry[2][2] = std::cos(spin);
+		{
+			std::vector<std::string> names;
+			for (int i = 0; i < n; ++i) names.emplace_back(model(i));
+			hungOk = HBeamLay(g_hcbeam, names, a, b, roll);   // (hung on the hand: Dec 20)
+		}
+		(void)rollH;
+		if (hungOk) {
+			for (auto& f : g_cbeam.segs) f.Detach();
+			g_cbeam.segs.clear();
+			return;
+		}
+		if (static_cast<int>(g_cbeam.segs.size()) != n) {
+			for (auto& f : g_cbeam.segs) f.Detach();
+			g_cbeam.segs.clear();
+			for (int i = 0; i < n; ++i) g_cbeam.segs.emplace_back(model(i));
+		}
 		RE::NiPoint3 prev = a;
 		for (int i = 0; i < n; ++i) {
 			const RE::NiPoint3 next = a + d * (static_cast<float>(i + 1) / n);

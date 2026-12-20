@@ -151,6 +151,9 @@ ImU32 RowRarity(RE::FormID a_form)
 // the model's bound centres on the point it turns round), and a weapon of ours wearing its look, at the tier it's at
 void InvModelTouch()
 {
+	// (Dec 20, his: "The inspect should be the normal Skyrim inspect for all my weapons in my mod") the model is left where and as big as
+	// Skyrim puts it - no re-centring, no resizing, no moving its root - so Skyrim's own inspect turns it as it does any weapon; only the
+	// look of the tier it's at is set on it
 	auto* m = RE::Inventory3DManager::GetSingleton();
 	if (!m) return;
 	auto& lm = m->GetRuntimeData().loadedModels;
@@ -159,66 +162,16 @@ void InvModelTouch()
 	auto* node = lm[0].spModel ? lm[0].spModel->AsNode() : nullptr;
 	if (!node || node == done) return;
 	done = node;
+	auto* item = lm[0].itemBase;
+	if (!item || !item->IsWeapon()) return;
+	WeaponFx::ClassTierModel(node, item);
+	if (const auto art = WeaponFx::ItemArt(item); !art.empty()) {
+		if (auto look = Gun::LoadModel(std::string(art))) {
+			node->AttachChild(look.get(), true);
+			WeaponFx::CullForTier(look.get(), item);
+		}
+	}
 	RE::NiUpdateData ud;
-	node->Update(ud);
-	// (Dec 17, his game: "the models in the inventory are not centered with the cards for all of my models", the sickle "not the proper
-	// scale") the game framed and sized the model by its whole bound as it loaded - effects and all, far wider than the weapon - so
-	// once those parts go the weapon sat small and off to one side: that bound (its middle and size) kept, and the weapon's own body
-	// below is made to fill it, centred on the point the game framed
-	const RE::NiPoint3 c0w = node->worldBound.center;
-	const float r0 = node->worldBound.radius;
-	// (Dec 16, his test: "when I click my right stick to inspect it ... I can move it off my screen instead of just rotating it ... Make sure
-	// that this fix applies to all of my modded weapons") the middle taken from its solid body only - our models carry particle systems,
-	// emitter points and effect shells whose bounds reach far past the blade, so the old middle (all of it) sat off the weapon and it swung
-	// round that point; the effect parts are left out
-	if (auto* item = lm[0].itemBase; item && item->IsWeapon()) WeaponFx::ClassTierModel(node, item);   // (and a class weapon at its tier)
-	// (Dec 17, his game: the Herbalist's Sickle "does not show any of the animations" in the inventory - its particle systems had been
-	// taken off the menu's copy to shrink its bound (Dec 16); the framing below no longer needs that: they stay, and move)
-	RE::NiPoint3 lo{ 1e9f, 1e9f, 1e9f }, hi{ -1e9f, -1e9f, -1e9f };
-	RE::BSVisit::TraverseScenegraphGeometries(node, [&](RE::BSGeometry* g) {
-		const std::string_view n = g->name.c_str() ? g->name.c_str() : "";
-		if (!netimmerse_cast<RE::BSLightingShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get())) return RE::BSVisit::BSVisitControl::kContinue;
-		for (auto bad : { "_glow", "_flow", "_pulse", "_ext", "_cast", "_et", "_rar", "PSYS", "EME_", "EMC_" })
-			if (n.find(bad) != std::string_view::npos) return RE::BSVisit::BSVisitControl::kContinue;
-		const auto& b = g->worldBound;
-		if (b.radius <= 0.0f) return RE::BSVisit::BSVisitControl::kContinue;
-		lo = { std::min(lo.x, b.center.x - b.radius), std::min(lo.y, b.center.y - b.radius), std::min(lo.z, b.center.z - b.radius) };
-		hi = { std::max(hi.x, b.center.x + b.radius), std::max(hi.y, b.center.y + b.radius), std::max(hi.z, b.center.z + b.radius) };
-		return RE::BSVisit::BSVisitControl::kContinue;
-	});
-	const RE::NiPoint3 mid = hi.x >= lo.x ? (lo + hi) * 0.5f : node->worldBound.center;
-	const float sc = node->world.scale > 0.0001f ? node->world.scale : 1.0f;
-	RE::NiPoint3 d = node->world.rotate.Transpose() * (mid - node->world.translate);
-	d = d * (1.0f / sc);
-	// the body's own size (half its longest side) against the bound the game sized it by: grown to fill nine tenths of it
-	const float rs = hi.x >= lo.x ? std::max({ hi.x - lo.x, hi.y - lo.y, hi.z - lo.z }) * 0.5f : r0;
-	const float k = (rs > 0.01f && r0 > rs * 1.15f) ? std::clamp(r0 * 0.9f / rs, 1.0f, 6.0f) : 1.0f;
-	if (d.Length() < 2000.0f) {
-		for (auto& ch : node->GetChildren()) {
-			if (!ch) continue;
-			ch->local.translate = (ch->local.translate - d) * k;   // (its middle on the point it turns round, then grown about it)
-			ch->local.scale *= k;
-		}
-		// and that point put where the game framed the model as it loaded (so it turns in place, over the card)
-		const RE::NiPoint3 shift = c0w - node->world.translate;
-		if (shift.Length() < 2000.0f && node->parent) {
-			const float ps = node->parent->world.scale > 0.0001f ? node->parent->world.scale : 1.0f;
-			node->local.translate = node->local.translate + node->parent->world.rotate.Transpose() * shift * (1.0f / ps);
-		}
-		if (static int said = 0; said++ < 40 && lm[0].itemBase)
-			logger::info("inventory: {} centred - body middle ({:.1f},{:.1f},{:.1f}), framed bound r {:.1f} vs body {:.1f}: grown {:.2f}", lm[0].itemBase->GetName(), d.x, d.y, d.z, r0, rs, k);
-	}
-	if (auto* item = lm[0].itemBase; item && item->IsWeapon()) {
-		if (const auto art = WeaponFx::ItemArt(item); !art.empty()) {
-			if (auto look = Gun::LoadModel(std::string(art))) {
-				look->local.translate = (RE::NiPoint3{} - d) * k;
-				look->local.scale *= k;
-				node->AttachChild(look.get(), true);
-				WeaponFx::CullForTier(look.get(), item);
-				logger::info("inventory: {} turned about its middle ({:.1f},{:.1f},{:.1f}), wearing {}", item->GetName(), d.x, d.y, d.z, art);
-			}
-		}
-	}
 	node->Update(ud);
 }
 // (Dec 16, his: "I also still don't see the tier indicators on the item cards for my weapons and armor or spells in my mod") an item of

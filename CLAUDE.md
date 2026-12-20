@@ -1293,6 +1293,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   on models under CurseOfAlduin\ (the katana's yellow wash). Tablet throwables (Fallen Star, Fetish) found by the hand they're in
   (Tablet ThrowIndex). Tablet AdoptLooks treats every CurseOfAlduin\ model as ours (Rimewick/Riverstone/Eclipse were on lent models).
   The Piston Lance a pike (Dragonbone Pike's moveset). The test kit gives only the pool's weapons.
+- **His answers, Dec 20 (16:44):** "The inspect should be the normal Skyrim inspect for all my weapons in my mod"; "Please test the
+  catalyst beam and I think all of the beams are still broken in that way (disconnecting from the weapon when looking around)"; the full
+  test - "You have 8hr until I get home which should be plenty of time for you to test my entire mod (don't worry about the co-op stuff
+  because we gotta get single player finished before we setup co-op)" (night waves, altar trials, Easter eggs, main story egg, every
+  class); "For Alduin's bane fix the hilt and textures"; "Show me a preview of dragon slayer with its fixes"; "Sharpen and fix Giant's Toe
+  Club, Voice of the Mountain and Whisper Edge textures so it doesn't look bad"; the Frostmourn Rapier stays out ("Keep the forstmourn
+  rapier weapon effect looks out").
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
