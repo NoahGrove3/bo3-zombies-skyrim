@@ -799,8 +799,9 @@ namespace coa::Audio
 		// (his Sounds tab) the main menu's own bed under its music, faded out with it as a game starts
 		// (Noah, Dec 19: "Since our new menu effect is snow remove the old fire sound from the old background embers") the fire crackle is
 		// gone; his pick "Cold wind + snow": the bed is now a winter wind over the mountain (menu_wind_loop_1.wav)
-		if (a_want && !Looping(kLoopMenu)) LoopStart(kLoopMenu, gen::Sound::sx_menu_ambience_loop, nullptr), LoopVolume(kLoopMenu, 0.6f);
-		else if (!a_want && Looping(kLoopMenu)) LoopStop(kLoopMenu, 3000);
+		// (Noah, Dec 19, 21:16: "Remove the wind sound effects and only have the menu music") no bed under the music now; one left playing
+		// from before is faded out
+		if (Looping(kLoopMenu)) LoopStop(kLoopMenu, 1500);
 		static RE::BSSoundHandle h;
 		static auto startedAt = std::chrono::steady_clock::now() - std::chrono::hours(1), triedAt = startedAt;
 		const auto now = std::chrono::steady_clock::now();

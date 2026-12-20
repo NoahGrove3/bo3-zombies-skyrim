@@ -196,7 +196,7 @@ for fr in range(FPS * SECS):
     ff.stdin.write(np.asarray(pim.convert('RGB'))[..., ::-1].tobytes())
 ff.stdin.close(); ff.wait()
 # the sound: the menu's wind under, the stone scrape on each move (as the game: 0.7)
-mv = os.path.join(ROOT, 'assets/sound/v2/02_Main_Menu/menu_move_stone_1.wav'); wind = os.path.join(ROOT, 'assets/sound/v2/02_Main_Menu/menu_wind_loop_1.wav')
+mv = os.path.join(ROOT, 'assets/sound/v2/02_Main_Menu/ui_soft_menu_move.wav'); wind = os.path.join(ROOT, 'assets/music/mus_menu.wav')   # (Dec 19, 21:16: no wind - the menu music only)
 if os.path.exists(mv):
     ins = ['-stream_loop', '-1', '-i', wind] if os.path.exists(wind) else []
     fl = []; args = []

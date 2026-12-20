@@ -6742,9 +6742,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_move_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_move.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_move_1.wav",
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_move.wav",
     "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_move_2.wav",
     "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_move_3.wav",
     "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_move_4.wav"
@@ -6766,9 +6766,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_select_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_select.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_select_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_select.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -6787,9 +6787,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_back_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_close.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_back_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_close.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -8919,9 +8919,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_open_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_tab_open.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_open_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_tab_open.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -8937,9 +8937,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_close_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_tab_close.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_close_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_tab_close.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -8955,9 +8955,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_switch_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_tab_switch.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_tab_switch_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_tab_switch.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -8973,9 +8973,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_page_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_page.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_page_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_page.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -8991,9 +8991,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_equip_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_equip.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_equip_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_equip.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9009,9 +9009,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_error_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_error.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_error_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_ui_error.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9027,9 +9027,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\essence_gain_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_essence_gain.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\essence_gain_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_essence_gain.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9045,9 +9045,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\essence_spend_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_essence_spend.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\essence_spend_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_essence_spend.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9063,9 +9063,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\kill_confirm_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_kill_confirm.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\kill_confirm_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_kill_confirm.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9081,9 +9081,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\style_tag_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_style_tag.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\style_tag_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_style_tag.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9099,9 +9099,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\shout_ready_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_shout_ready.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\shout_ready_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_shout_ready.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9117,9 +9117,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\tier_up_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_tier_up.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\tier_up_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_tier_up.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9135,9 +9135,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\level_up_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_level_up.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\level_up_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_level_up.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9153,9 +9153,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\perk_used_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_perk_used.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\perk_used_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_perk_used.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9171,9 +9171,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\night_tally_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_night_tally.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\night_tally_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_night_tally.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9189,9 +9189,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\countdown_tick_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_countdown_tick.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\countdown_tick_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_countdown_tick.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9207,9 +9207,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\countdown_last_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_countdown_last.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\countdown_last_1.wav"
+    "fx\\CurseOfAlduin\\v2\\01_UI_and_HUD\\ui_soft_countdown_last.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9243,9 +9243,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_start_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_start.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_start_1.wav"
+    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_start.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9261,9 +9261,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_slider_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_slider.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_slider_1.wav"
+    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_slider.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9279,9 +9279,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_save_load_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_save_load.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_save_load_1.wav"
+    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_save_load.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9297,9 +9297,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_save_delete_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_save_delete.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_save_delete_1.wav"
+    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_save_delete.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9315,9 +9315,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_keybind_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_keybind.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_keybind_1.wav"
+    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_keybind.wav"
    ],
    "shift": 0,
    "layer": "none",
@@ -9333,9 +9333,9 @@
    "verify": [],
    "space": "2d",
    "cat": "ui",
-   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_move_stone_1.wav",
+   "file": "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_move.wav",
    "files": [
-    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\menu_move_stone_1.wav"
+    "fx\\CurseOfAlduin\\v2\\02_Main_Menu\\ui_soft_menu_move.wav"
    ],
    "shift": 0,
    "layer": "none",
