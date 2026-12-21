@@ -1032,6 +1032,19 @@ namespace coa
 			} else if (a_cmd == "mainreset") {
 				MWrite(gen::kMainEgg, 0), MWrite(gen::kMainDials, 0);
 				logger::info("main: dev - reset");
+			} else if (a_cmd == "mainto") {   // (Dec 20 tests) mainto <bell|summit|glyph0-4|dial0-3|skull0-2>: to that place, if it's in Tamriel
+				const std::string a(a_arg);
+				const MSite* st = a == "bell" ? &kBellSite : a == "summit" ? &kSummit : nullptr;
+				if (a.rfind("glyph", 0) == 0) st = &kGlyphSite[std::clamp(std::atoi(a.c_str() + 5), 0, 4)];
+				if (a.rfind("dial", 0) == 0) st = &kDialSite[std::clamp(std::atoi(a.c_str() + 4), 0, 3)];
+				if (a.rfind("skull", 0) == 0) st = &kSkullSite[std::clamp(std::atoi(a.c_str() + 5), 0, 2)];
+				auto* p = RE::PlayerCharacter::GetSingleton();
+				if (st && p && st->world == kWTamriel && InWorld(p, kWTamriel)) {
+					RE::NiPoint3 at = SiteAt(*st) + RE::NiPoint3{ 0, -300.0f, 300.0f };
+					if (a == "bell" && g_bell.bell.placed) at = g_bell.bell.at + RE::NiPoint3{ 0, -350.0f, 60.0f };
+					p->SetPosition(at, true);
+				}
+				logger::info("main: dev - to {} ({})", a, st ? st->name : "no such place");
 			} else if (a_cmd == "maindials") {
 				for (int d = 0; d < 4; ++d) SetDialPos(d, DialAnswer(d));
 				logger::info("main: dev - the dials set to their answers");

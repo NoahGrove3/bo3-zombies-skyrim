@@ -714,7 +714,7 @@ namespace coa
 				in >> b;
 				Save::SetDragonBond(b);
 				logger::info("dev: dragon bond {}", Save::DragonBond());
-			} else if (cmd == "egg" || cmd == "eggjump" || cmd == "eggnext" || cmd == "eggto" || cmd == "eggsay" || cmd == "eggsign" || cmd == "eggreset" || cmd == "eggcast" || cmd == "eggflask" || cmd == "eggkill" || cmd == "eggslay" || cmd == "mainstate" || cmd == "mainset" || cmd == "mainreset" || cmd == "maindials") {
+			} else if (cmd == "egg" || cmd == "eggjump" || cmd == "eggnext" || cmd == "eggto" || cmd == "eggsay" || cmd == "eggsign" || cmd == "eggreset" || cmd == "eggcast" || cmd == "eggflask" || cmd == "eggkill" || cmd == "eggslay" || cmd == "mainstate" || cmd == "mainset" || cmd == "mainreset" || cmd == "maindials" || cmd == "mainto") {
 				std::string arg;
 				std::getline(in >> std::ws, arg);
 				if (cmd.rfind("main", 0) == 0) Curse::MainDev(cmd, arg);   // (Dec 19: the main story egg)

@@ -258,8 +258,13 @@ void TickBell(RE::PlayerCharacter* a_p, float a_dt)
 	const bool close = InWorld(a_p, kBellSite.world) && Flat(a_p->GetPosition(), SiteAt(kBellSite)) < 7000.0f;
 	if (!close || MBit(kMBell) || !AllFreed()) { if (B.stage) BellEnd("left"); Unplace(B.bell); Audio::LoopStop(0x7C000002, 600); return; }
 	if (!B.bell.placed) {
-		if (const auto at = ClearNear(SiteAt(kBellSite), 300.0f, 1600.0f)) B.bell.at = *at, B.bell.placed = true;
-		else return;
+		if (const auto at = ClearNear(SiteAt(kBellSite), 300.0f, 1600.0f)) {
+			B.bell.at = *at, B.bell.placed = true;
+			logger::info("main: Helgen's bell set at ({:.0f},{:.0f},{:.0f})", at->x, at->y, at->z);
+		} else {
+			if (static float said = 0; (said -= a_dt) <= 0) said = 10.0f, logger::info("main: Helgen's bell - no clear ground near its site yet");
+			return;
+		}
 	}
 	// (his pick "Floating, cursed") ~2 m up, bobbing slowly; its runes glow green, curse mist at its foot
 	B.bob += a_dt;
