@@ -1336,10 +1336,9 @@ namespace coa::Tablet
 				const RE::NiPoint3 at = tp;
 				Audio::LoopAt(7110, gen::Sound::sx_rimewick_blizzard_loop, at, 0.7f);   // (his Sounds tab: the blizzard, its 6 s)
 				Tasks::Later(6.0f, [] { Audio::LoopStop(7110, 900); });
-				Gun::CycloneSpec cs;
-				cs.model = "CurseOfAlduin\\fx\\cyclone_frost.nif";
-				cs.from = at, cs.fwd = { 0, 1, 0 }, cs.dist = 0.0f, cs.life = 6.0f, cs.size = 3.2f, cs.fec = 1, cs.share = S * 0.12f, cs.noPull = true;
-				Gun::ElemCyclone(std::move(cs));
+				// (Dec 20: our own blizzard - a spinning column of fine snow, frost crystals and cold mist - placed where it stands for its
+				// 6 s; its hurt is the AreaHurt below each second)
+				Gun::PsysFxAt("CurseOfAlduin\\fx\\cyclone_frost.nif", at, 3.2f, 0.0f, 6.0f);
 				Director::Web(at, 700.0f, 6.0f, 55.0f, true);
 				for (int k = 0; k < 6; ++k) {
 					Tasks::Later(1.0f * k, [at, S]() {

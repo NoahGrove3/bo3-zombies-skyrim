@@ -2560,8 +2560,42 @@ namespace coa
 		// its model, its place and scale, gone when its time is up
 		struct EBurst { Spellcraft::Fx fx; std::string path; RE::NiPoint3 at; float t = 0, delay = 0, life = 1, scale = 1; bool flat = false; };
 		std::vector<EBurst> g_eb;
+		// (Dec 20, filmed in his game: an explosion or a world effect wearing one of our particle models never ran its particles - nothing
+		// showed, the javelin's burst too) our one-shot particle effects (tools/impactfx.py, the altar's kit) stand in the world as placed
+		// models, as the seal's rising does: the game runs their particle systems, every co-op player sees them, and they are taken away
+		// once their particles have died
+		std::vector<std::pair<RE::ObjectRefHandle, float>> g_psysFx;
+		bool IsPsysFx(const std::string& a_model)
+		{
+			std::string m = a_model;
+			std::transform(m.begin(), m.end(), m.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+			for (const char* k : { "\\fx\\imp_", "\\fx\\burst_shock.nif", "\\fx\\burst_gold.nif", "\\fx\\burst_shadowfire.nif", "\\fx\\burst_blood.nif",
+				 "\\fx\\purplefire.nif", "\\fx\\javelin_burst.nif", "\\fx\\cyclone_frost.nif" })
+				if (m.find(k) != std::string::npos) return true;
+			return false;
+		}
+		void PsysFxAt(const std::string& a_model, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life)
+		{
+			if (a_delay > 0.01f) { Tasks::Later(a_delay, [a_model, a_at, a_scale, a_life] { PsysFxAt(a_model, a_at, a_scale, 0.0f, a_life); }); return; }
+			if (g_psysFx.size() > 40) return;   // (never a screen of them)
+			(void)Spellcraft::LoadPath(a_model);
+			if (auto r = PlaceAtPoint(ModelActivator(a_model), a_at)) {
+				r->GetReferenceRuntimeData().refScale = static_cast<std::uint16_t>(std::clamp(a_scale, 0.1f, 9.0f) * 100.0f);
+				g_psysFx.push_back({ r->GetHandle(), std::max(a_life, 2.5f) });
+			}
+		}
+		void TickPsysFx(float a_delta)
+		{
+			for (auto& [h, left] : g_psysFx) {
+				left -= a_delta;
+				if (left > 0) continue;
+				if (auto r = h.get()) r->Disable(), r->SetDelete(true);
+			}
+			std::erase_if(g_psysFx, [](const auto& e) { return e.second <= 0; });
+		}
 		void QueueFx(std::string a_path, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life, bool a_flat)
 		{
+			if (IsPsysFx(a_path)) { PsysFxAt(a_path, a_at, a_scale, a_delay, std::max(a_life, 3.0f)); return; }
 			// a burst: an explosion wearing our model; a pool: a hazard lying its lifetime (see ModelExplosion) - or the
 			// stand-ins named for it in the effects map, each its own
 			const auto parts = FxParts(a_path);
@@ -5743,6 +5777,7 @@ namespace coa
 			Spellcraft::Tick(a_delta);
 			TickEBursts(a_delta);
 			TickBaked(a_delta);
+			TickPsysFx(a_delta);
 			TickLobs(a_delta);
 			TickGrows(a_delta);
 			TickOrbits(a_delta);
