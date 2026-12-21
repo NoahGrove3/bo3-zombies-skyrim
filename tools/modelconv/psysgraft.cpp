@@ -139,7 +139,9 @@ int main(int argc, char** argv)
 		ps->name.get() = y.name;
 		ps->SetTransformToParent(MatTransform());
 		ps->flags &= ~1u;
-		if (y.num.count("world")) ps->isWorldSpace = true;   // (a trail: its births stay where they were born as the system moves)
+		// (Dec 21, filmed in his game: every system left in world space - the donors' own setting - was born at the world's origin, kilometres
+		// off, and never seen; in its model's own space it draws where it stands) its model's own space unless the spec asks for a trail
+		ps->isWorldSpace = y.num.count("world") > 0;
 		{ std::vector<NiStringRef*> ss; ps->GetStringRefs(ss); for (auto* st : ss) st->SetIndex(H.AddOrFindStringId(st->get())); }
 		// its own node under the weapon's root: PSYS_<name>
 		auto nd = std::make_unique<NiNode>();
@@ -176,6 +178,9 @@ int main(int argc, char** argv)
 			if (sh) { const uint32_t sid = w.GetBlockID(sh); em->ShaderPropertyRef()->Clear(); H.DeleteBlock(sid); }
 			// (never hidden: Skyrim's own emitter meshes are left shown with no shader - a hidden one births nothing in game, Dec 21)
 			em->flags &= ~1u;
+			// (Dec 21, his game: births came out at the world's origin, kilometres off - the game reads a mesh emitter's points only in
+			// Skyrim's own emitter format: position and normal, no UVs or tangents)
+			if (auto* bs = dynamic_cast<BSTriShape*>(em); bs && !y.num.count("rawfmt")) bs->SetUVs(false), bs->SetTangents(false);
 			node->childRefs.AddBlockRef(w.GetBlockID(em));
 		}
 		const uint32_t emId = w.GetBlockID(em);
