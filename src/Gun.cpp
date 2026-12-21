@@ -2592,7 +2592,16 @@ namespace coa
 				auto r = f.h.get();
 				// (filmed: a model placed this way was left out of the scene - hung in it and set where it stands once its 3D is in, as the
 				// altar's own effects are)
-				if (r && !f.posed && r->Get3D()) PoseModel(f.h, f.at, RE::NiPoint3{ 0, 1, 0 }, f.scale), f.posed = true;
+				if (r && !f.posed && r->Get3D()) {
+					PoseModel(f.h, f.at, RE::NiPoint3{ 0, 1, 0 }, f.scale), f.posed = true;
+					// (filmed: the ring stood but the burst never came - its controllers ran on the game's clock, so a one-shot's moment had
+					// long gone before it was placed) every controller in it counted from now
+					RE::BSVisit::TraverseScenegraphObjects(r->Get3D(), [](RE::NiAVObject* x) {
+						for (auto* c = x->GetControllers(); c; c = c->next.get()) c->flags.reset(RE::NiTimeController::Flag::kAnimType_Mask), c->flags.set(RE::NiTimeController::Flag::kAnimType_AppInit);
+						return RE::BSVisit::BSVisitControl::kContinue;
+					});
+					RE::NiTimeController::StartAnimations(r->Get3D());
+				}
 				if (f.left > 0) continue;
 				if (r) r->Disable(), r->SetDelete(true);
 			}
