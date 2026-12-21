@@ -1367,6 +1367,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   "Really really good work I think those particle effects you showed me could be amazing if they take the right shape and color for each
   weapon/spell in my mod" - his picks: an audit of every weapon and spell's particles for shape and colour, **Class by class** (one in-game
   reel per class: weapon tiers, its spells/abilities, its wonder; he marks Keep/Redo), and **Yes, use it now** (his PC for filming).
+  His notes and picks (Dec 21, 14:21-14:32): "the Dragonborn cloak embers look blurry and move too fast" (smaller, slow drift up); the
+  strip trails (healmyst/paralyze donors) scale 1.5x, not 3.75x (they drew laser lines off the sickle); the sickle's acid **Bubbling acid
+  on blade** (fine green bubbles rising off the edge and popping, a thin green vapour, no streak lines); daylight brightness **Same as now**.
+  Found filming the sickle: a weapon's particles never ran in the hand - a placed copy of the same model emitted, the held one never did
+  (the game starts no controllers on a held weapon: src/WeaponFx.cpp now starts them once per model in the hand); and every psysgraft node
+  was named PSYS_PSYS_<..>, so the tier/fight gate never matched (fixed in psysgraft) - build ad08849b.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
