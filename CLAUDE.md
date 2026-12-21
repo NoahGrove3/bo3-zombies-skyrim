@@ -1390,6 +1390,16 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the Necromancer smoke too); a weapon's effect made of **Glowing engravings, Particles off the edge** (staying on the blade as it moves),
   **Swing trail** (only while swinging) and **Element in cracks**; previews **Blender** ("Im gonna game so use C" - rendered here, not on his
   PC); each effect from **his words only** (he describes it, I build it, he marks Keep/Redo).
+- **The Alchemist's looks, his words (Dec 21, 16:48):** the Herbalist's Sickle - "base should have no visual effect. It should be just
+  the weapon. Tier 1 should be the symbols and cracks start pulsing a glow in the weapon's color. So it would be green. Tier 2 should make
+  the blade start releasing acid mist and particles from the cracks and runic symbols. Legendary should make the blade edge glow in the color
+  of the class. So it would be the acid green color. And make sure the edge on the sickle is a sharp blade. When you're making the visual
+  effects, make sure you're using the model of the actual weapon in the game so that it looks good and is accurate." The six poison coats:
+  "Should change the color of these effects. But keep the same visual effects." The Catalyst Wand: "should feel like a very powerful magic
+  wand that gives the debuffs from all of the 6 poisons in the alchemist class and is a constant beam of energy mixing and intertwining all
+  of the poison [coats]. So on the Catalyst['s] model inside of the glass ball at the head of the wand, it should have the 6 poison liquids
+  mixing together, and they should mix faster and bubble when it's being casted. And I also think the particle effects should surround the
+  outside of the glass ball in all 6 of the colors."
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
