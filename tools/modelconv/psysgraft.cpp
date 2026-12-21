@@ -261,6 +261,7 @@ int main(int argc, char** argv)
 			if (dynamic_cast<NiPSysUpdateCtlr*>(c)) continue;
 			c->flags = static_cast<uint16_t>((c->flags & ~0x6u) | 0x8u);   // (active, looping)
 			c->startTime = 0.0f, c->stopTime = std::max(c->stopTime, 1.0f);
+			c->phase = 0.0f;   // (Dec 21, his game: the donors' phase, ~60 s, put a one-shot's window long past before its first frame - nothing born)
 			if (auto* ic = dynamic_cast<NiInterpController*>(c)) ic->managerControlled = false;
 			if (auto* ec = dynamic_cast<NiPSysEmitterCtlr*>(c)) {
 				auto fi = std::make_unique<NiFloatInterpolator>();

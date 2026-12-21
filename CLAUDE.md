@@ -1348,6 +1348,11 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   fixed: the emitter mesh left unhidden and the update controller as Skyrim has it. Seen in game after the fix: the sparks draw where
   placed, but faint and sparse - the sizes and burst counts were tuned in previews that never matched the game. Testing note: loose files
   copied into Data while the game runs are not seen until it restarts.
+  Two more found the same day: every controller kept its donor's phase (~60 s), so a one-shot's emit window was over before its first
+  frame (psysgraft and psyslocal now zero it - 134 models); and the altar's placed effects and the seal's portal ran on the game's clock
+  (Gun::StartFromNow, build 912d8d9 installed). After all three, the impacts and altar motes fire in game but read as a few faint specks:
+  their sizes, counts and brightness need calibrating against the approved previews (his pick "Match my previews", then a reel before
+  the 114 other models go in). Seen too: the Riverwood altar's pillars and platform read pale/white at night, the preview's dark stone.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
