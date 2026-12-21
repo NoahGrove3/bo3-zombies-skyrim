@@ -1554,7 +1554,9 @@ namespace coa
 		void        Say(std::string a_who, std::string a_line, float a_seconds = 4.5f);  // a townsperson's words, as a subtitle
 		void        Essence(const RE::NiPoint3& a_at);  // a kill's essence flies from the body to your count
 		void        Lore(std::string a_title, std::string a_text, float a_seconds = 14.0f);
-		void        Whisper(std::string a_title, std::string a_text, float a_seconds = 12.0f);   // (Dec 19) a whisper card chosen: shown even with the lore cards off
+		void        Whisper(std::string a_title, std::string a_text, float a_seconds = 12.0f);
+		void        Moment(std::string a_line, std::string a_text, float a_seconds = 5.0f);
+		inline void Moment(std::string a_line, float a_seconds) { Moment(std::move(a_line), std::string{}, a_seconds); }   // (Dec 20, his pick: the main story's moments, a city freed) shown as a whisper card even with banners off   // (Dec 19) a whisper card chosen: shown even with the lore cards off
 		void        Slain(std::string a_title, std::string a_line, float a_seconds = 7.0f);  // a Dragon Priest's fall and his weapon received (never switched off)
 		void        SetPopups(bool a_on);  // the one-time cards on or off (kept across restarts)
 		void        ClearMessages();  // the Banner, the Lore card and their queues emptied (a load)

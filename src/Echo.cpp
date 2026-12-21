@@ -988,7 +988,7 @@ namespace coa
 			if (Awake(kEchoRow) && !Flag(kFlagEchoTold)) {
 				SetFlag(kFlagEchoTold, true);
 				Forms::Play(gen::Sound::quest_start);
-				Hud::Lore("THE ECHO OF ALDUIN", std::string(gen::kWords[kEchoRow].wake), 16.0f);
+				Hud::Whisper("THE ECHO OF ALDUIN", std::string(gen::kWords[kEchoRow].wake), 16.0f);   // (Dec 20: shown - a main story moment)
 				logger::info("words: Act IV - the Echo of Alduin waits on the Throat of the World");
 			}
 		}
@@ -1090,7 +1090,7 @@ namespace coa
 			EndSiege("slain");
 			if (a_w == kEchoRow) {
 				SetFlag(kFlagHallOpen, true);
-				Hud::Lore("THE CURSE OF ALDUIN IS BROKEN",
+				Hud::Whisper("THE CURSE OF ALDUIN IS BROKEN",   // (Dec 20: shown - the ending)
 					std::string(W.silenced) + "  Beneath High Hrothgar the Reliquary wakes as the Hall of the Awakened: Alduin's Bane, the First Dragonborn's Regalia, "
 					"the Bone-Wyrm's Skull for your dragon, the Brazier of the Endless Night - and the Seat of the Awakened, for when you would face it all again.",
 					22.0f);

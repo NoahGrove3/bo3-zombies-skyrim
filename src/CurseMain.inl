@@ -208,7 +208,7 @@ void TickSimon(RE::PlayerCharacter* a_p, int a_z, float a_dt)
 	S.hit[s] = 1.0f;
 	if (s != S.order[S.got]) {   // wrong: the round again
 		Audio::Mine(gen::Sound::wrong_fizzle, at[s], 0.8f);
-		Hud::Banner("THE STONES FALL SILENT - AGAIN", 2.0f);
+		Hud::Moment("THE STONES FALL SILENT - AGAIN", 2.0f);
 		SimonNewRound();
 		S.t = 1.6f;
 		return;
@@ -219,7 +219,7 @@ void TickSimon(RE::PlayerCharacter* a_p, int a_z, float a_dt)
 	MSet(kMSimon + a_z);
 	S.winGlow = 3.0f;
 	Audio::Mine(gen::Sound::sx_simon_solved, at[6], 1.0f);
-	Hud::Banner(a_z == 0 ? "THE FIRST ALTAR ANSWERS" : "THE SIGN OF " + Upper(std::string(gen::kTowns[a_z])) + " BURNS", 4.0f);
+	Hud::Moment(a_z == 0 ? "THE FIRST ALTAR ANSWERS" : "THE SIGN OF " + Upper(std::string(gen::kTowns[a_z])) + " BURNS", 4.0f);
 	logger::info("main: {} - the Simon-says is won", gen::kTowns[a_z]);
 	S.town = -1;
 }
@@ -281,16 +281,16 @@ void TickBell(RE::PlayerCharacter* a_p, float a_dt)
 	if (B.stage == 0) {
 		if (StruckOf(a_p, { hang + RE::NiPoint3{ 0, 0, -30.0f } }, 400.0f, 110.0f, 4000.0f) != 0) return;
 		Audio::Mine(gen::Sound::sx_bell_toll, hang, 1.0f);
-		if (!night) { Hud::Banner("The bell answers only at night", 3.0f); return; }
-		if (B.retry > 0) { Hud::Banner("The bell is still ringing", 2.0f); return; }
+		if (!night) { Hud::Moment("The bell answers only at night", 3.0f); return; }
+		if (B.retry > 0) { Hud::Moment("The bell is still ringing", 2.0f); return; }
 		B.stage = 1, B.t = kBellSecs, B.spawn = 0;
-		Hud::Banner("HELGEN IS SEALED - SURVIVE", 4.0f);
+		Hud::Moment("HELGEN IS SEALED - SURVIVE", 4.0f);
 		Audio::Duck(2.0f);
 		logger::info("main: Helgen's bell rung - the lockdown begins");
 		return;
 	}
 	if (!night) { BellEnd("dawn"); B.retry = 30.0f; return; }
-	if (d > 3500.0f) { BellEnd("you left Helgen"); Hud::Banner("YOU LEFT HELGEN - THE BELL FALLS SILENT", 4.0f); B.retry = 30.0f; return; }
+	if (d > 3500.0f) { BellEnd("you left Helgen"); Hud::Moment("YOU LEFT HELGEN - THE BELL FALLS SILENT", 4.0f); B.retry = 30.0f; return; }
 	std::erase_if(B.dead, [](const RE::ActorHandle& h) { auto a = h.get(); return !a || a->IsDead() || a->IsDisabled(); });
 	if (B.stage == 1) {
 		B.t -= a_dt;
@@ -303,7 +303,7 @@ void TickBell(RE::PlayerCharacter* a_p, float a_dt)
 		if (B.t <= 0) {
 			if (auto h = Director::RaiseTrial(B.bell.at + RE::NiPoint3{ 600.0f, 0, 0 }, true); h) {
 				B.elite = h, B.stage = 2;
-				Hud::Banner("THE BELL'S WARDEN COMES", 4.0f);
+				Hud::Moment("THE BELL'S WARDEN COMES", 4.0f);
 			}
 		}
 		return;
@@ -315,7 +315,7 @@ void TickBell(RE::PlayerCharacter* a_p, float a_dt)
 		BellEnd("won");
 		Audio::Mine(gen::Sound::sx_bell_toll, hang, 1.0f);
 		Audio::AtPoint(gen::Sound::sx_bell_toll, hang, 2.5f, 0.8f);
-		Hud::Banner("THE BELL TOLLS ACROSS SKYRIM", 5.0f);
+		Hud::Moment("THE BELL TOLLS ACROSS SKYRIM", 5.0f);
 		logger::info("main: Helgen's bell - won; the glyphs wake");
 	}
 }
@@ -358,7 +358,7 @@ void TickGlyphs(RE::PlayerCharacter* a_p, float a_dt)
 	Audio::LoopStop(0x7C000010 + g, 300);
 	int n = 0;
 	for (int i = 0; i < 5; ++i) n += MBit(kMGlyph + i) ? 1 : 0;
-	Hud::Banner(fmt::format("A GLYPH SHATTERS ({} OF 5)", n), 3.5f);
+	Hud::Moment(fmt::format("A GLYPH SHATTERS ({} OF 5)", n), 3.5f);
 	logger::info("main: the glyph at {} struck ({} of 5)", kGlyphSite[g].name, n);
 }
 
@@ -423,7 +423,7 @@ void TickDials(RE::PlayerCharacter* a_p, float a_dt)
 	if (GlyphsAll() && DialsRight()) {
 		MSet(kMDials);
 		Audio::Mine(gen::Sound::sx_dial_beam, faces[k], 1.0f);
-		Hud::Banner("FOUR SIGNS ANSWER - THE SUMMIT WAKES", 5.0f);
+		Hud::Moment("FOUR SIGNS ANSWER - THE SUMMIT WAKES", 5.0f);
 		logger::info("main: the four dials are set");
 	}
 }
@@ -441,7 +441,7 @@ void TickFill(RE::PlayerCharacter* a_p, float a_dt)
 	auto& F = g_fill;
 	const bool here = MBit(kMDials) && !MBit(kMSouls) && Director::Fighting() && InWorld(a_p, kSummit.world) && Flat(a_p->GetPosition(), SiteAt(kSummit)) < 5000.0f;
 	if (!here) { for (auto& s : F.stone) Unplace(s); F.told = false; return; }
-	if (!F.told) { F.told = true; Hud::Banner("THE SEVEN STONES HUNGER - SLAY THE DEAD AMONG THEM", 5.0f); }
+	if (!F.told) { F.told = true; Hud::Moment("THE SEVEN STONES HUNGER - SLAY THE DEAD AMONG THEM", 5.0f); }
 	F.spin += a_dt * 0.05f;
 	for (int q = 0; q < 7; ++q) {
 		auto& S = F.stone[q];
@@ -468,7 +468,7 @@ void FillDeath(RE::Actor* a_a)
 	Audio::AtPoint(gen::Sound::sx_soul_in, FillStoneAt(q, F.spin), 1.2f, 0.9f);
 	if (++F.souls < kFillSouls) return;
 	MSet(kMSouls);
-	Hud::Banner("THE STONES ARE FULL - THE ECHO OF ALDUIN COMES", 6.0f);
+	Hud::Moment("THE STONES ARE FULL - THE ECHO OF ALDUIN COMES", 6.0f);
 	Audio::Mine(gen::Sound::sx_simon_solved, SiteAt(kSummit), 1.0f);
 	logger::info("main: the soul fill is done - the Echo of Alduin is called");
 }
@@ -539,7 +539,7 @@ void TickLore(RE::PlayerCharacter* a_p, float a_dt)
 			Unplace(P);
 			int n = 0;
 			for (std::size_t k = 0; k < g_lore.size(); ++k) n += (MRead(gen::kMainLore) >> k) & 1;
-			Hud::Banner(fmt::format("ECHO SHARD: {}  -  {} of 12  (read it in your books)", Upper(std::string(L.title)), n), 5.0f);
+			Hud::Moment(fmt::format("ECHO SHARD: {}  -  {} of 12  (read it in your books)", Upper(std::string(L.title)), n), 5.0f);
 			logger::info("main: lore shard {} found ({} of 12)", L.title, n);
 		}
 	}

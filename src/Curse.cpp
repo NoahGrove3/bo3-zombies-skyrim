@@ -1435,7 +1435,7 @@ namespace coa
 				if (St st = Get(t); st.Boss() && (st.prog >= 1 || t == g_pendingLift)) {
 					st.prog = 2;
 					Put(t, st);
-					Hud::QuestBanner("LAY A HAND ON " + Upper(std::string(gen::kTowns[t])) + "'S ECHO ALTAR TO FREE IT", 8.0f);
+					Hud::Moment("LAY A HAND ON " + Upper(std::string(gen::kTowns[t])) + "'S ECHO ALTAR", "Its Dragon Priest has fallen - step onto the altar and lay your hand on it to free the city.", 9.0f);
 					logger::info("curse: {} waits for a hand on its altar", gen::kTowns[t]);
 				}
 			}

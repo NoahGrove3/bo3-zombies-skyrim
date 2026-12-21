@@ -2621,6 +2621,7 @@ namespace coa
 								}
 							}
 							logger::info("shops: {}'s altar bursts - the freed look rises", gen::kTowns[g_pulse->town]);
+							{ std::string up(gen::kTowns[g_pulse->town]); for (auto& ch : up) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch))); Hud::Moment(up + " IS FREE", {}, 6.0f); }   // (Dec 20, his pick: a city freed shown)
 						}
 						if (g_pulse->burst) {
 							// the motes fade in, the golden runes grow (eased: quick at first, settling into place)

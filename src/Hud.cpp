@@ -9094,6 +9094,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 			g_state.loreText = std::move(a_text);
 			g_state.loreTime = g_state.loreTotal = a_seconds;
 		}
+		void Moment(std::string a_line, std::string a_text, float a_seconds) { Whisper(std::move(a_line), a_text.empty() ? std::string(" ") : std::move(a_text), std::max(4.0f, a_seconds)); }
 		void Lore(std::string a_title, std::string a_text, float a_seconds)
 		{
 			// (Noah, 2026-11-23: "switch off the lore cards too") never shown: the card's words go to the log
