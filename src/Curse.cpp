@@ -1020,6 +1020,7 @@ namespace coa
 			const int q = a_piece - 2;
 			return 1.0f + (S.lit == q ? 2.6f : 0.0f) + S.hit[q] * 1.8f;
 		}
+		bool SoulFillDue() { return MBit(kMDials) && !MBit(kMSouls); }
 		void MainDev(std::string_view a_cmd, std::string_view a_arg)
 		{
 			const int n = a_arg.empty() ? -1 : std::atoi(std::string(a_arg).c_str());

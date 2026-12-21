@@ -817,6 +817,7 @@ namespace coa
 		void                      SetMineState(const std::vector<std::uint8_t>& a_s);
 		bool  SafeHere(RE::PlayerCharacter* a_player);  // in a freed city: no undead rise here
 		float SpawnBoost();                              // holding a shrine: the night pushes harder
+		bool SoulFillDue();                        // (Dec 20) the main egg's soul fill is the next step (the dials set, the souls not yet)
 		int   ZoneTown();                                // city the player is in (-1)
 		int   ClaimableShout(int a_town);                // the freed city's Thu'um not yet learned (-1)
 		int   Raw(int a_town);                           // the city's progress value (1000000 + done*100000 + active*10000 + progress; 9000000 freed)

@@ -96,7 +96,8 @@ namespace coa::Story
 		if (Running("The Fallen") && InPlace(p, "Dragonsreach")) return true;
 		// (the story audit: the Echo of Alduin waits on this summit - a player stalled mid-quest could never fight it) held only
 		// until the Echo wakes
-		if (Running("Alduin's Bane") && InPlace(p, "Throat of the World") && !Echo::EchoAwake()) return true;
+		// (Dec 20, the full test: the hold also stopped the main egg's soul fill there - its 30 dead never came) not while it is due
+		if (Running("Alduin's Bane") && InPlace(p, "Throat of the World") && !Echo::EchoAwake() && !Curse::SoulFillDue()) return true;
 		if (Running("Season Unending") && InPlace(p, "High Hrothgar")) return true;
 		return false;
 	}
