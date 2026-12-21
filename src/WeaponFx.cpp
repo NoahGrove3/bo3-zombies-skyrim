@@ -733,7 +733,12 @@ namespace coa::WeaponFx
 				if (static std::unordered_set<RE::NiAVObject*> started; !started.contains(host)) {
 					if (started.size() > 64) started.clear();
 					started.insert(host);
-					Gun::StartFromNow(host);
+					// (app time, counted by our own clock below - AppInit counted from the game's start time ran our clock far negative)
+					for (auto* ps : HandPsys(p->Get3D(a_view == 1), hand == 1))
+						RE::BSVisit::TraverseScenegraphObjects(ps, [](RE::NiAVObject* x) {
+							for (auto* c = x->GetControllers(); c; c = c->next.get()) c->flags.reset(RE::NiTimeController::Flag::kAnimType_Mask);
+							return RE::BSVisit::BSVisitControl::kContinue;
+						});
 					if (static int told = 0; told++ < 12) logger::info("weaponfx: controllers started on {} ({} view)", held->GetName(), a_view == 1 ? "1st" : "3rd");
 				}
 				// (Dec 21, started and still still: nothing advances a held weapon's controllers - placed models are run by the game's own
@@ -745,7 +750,7 @@ namespace coa::WeaponFx
 					const auto psysAll = HandPsys(p->Get3D(a_view == 1), hand == 1);
 					for (auto* ch : psysAll) {
 						RE::BSVisit::TraverseScenegraphObjects(ch, [t](RE::NiAVObject* x) {
-							for (auto* c = x->GetControllers(); c; c = c->next.get()) c->Update(t);
+							for (auto* c = x->GetControllers(); c; c = c->next.get()) c->flags.reset(RE::NiTimeController::Flag::kAnimType_Mask), c->Update(t);
 							return RE::BSVisit::BSVisitControl::kContinue;
 						});
 					}
