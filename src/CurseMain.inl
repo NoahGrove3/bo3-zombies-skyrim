@@ -335,7 +335,7 @@ void TickGlyphs(RE::PlayerCharacter* a_p, float a_dt)
 		const bool here = on && !MBit(kMGlyph + g) && InWorld(a_p, s.world) && Flat(a_p->GetPosition(), SiteAt(s)) < 8000.0f;
 		if (!here) { Unplace(P); continue; }
 		if (!P.placed) {
-			if (const auto at = ClearNear(SiteAt(s), 200.0f, 1400.0f)) P.at = *at + RE::NiPoint3{ 0, 0, 260.0f }, P.placed = true;
+			if (const auto at = ClearNear(SiteAt(s), 200.0f, 1400.0f)) P.at = *at + RE::NiPoint3{ 0, 0, 260.0f }, P.placed = true, logger::info("main: the glyph at {} set at ({:.0f},{:.0f},{:.0f})", s.name, P.at.x, P.at.y, P.at.z);
 			else continue;
 		}
 		if (!P.h.get()) {

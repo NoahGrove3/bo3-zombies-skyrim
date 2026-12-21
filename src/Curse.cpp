@@ -1043,10 +1043,16 @@ namespace coa
 				if (st && p && st->world == kWTamriel && InWorld(p, kWTamriel)) {
 					RE::NiPoint3 at = SiteAt(*st) + RE::NiPoint3{ 0, -300.0f, 300.0f };
 					RE::NiPoint3 look = SiteAt(*st);
-					if (a == "bell" && g_bell.bell.placed) look = g_bell.bell.at + RE::NiPoint3{ 0, 0, 180.0f };
-					if (a == "bell" && g_bell.bell.placed) {   // (on open ground beside it, 2.5 m off)
-						at = g_bell.bell.at + RE::NiPoint3{ 0, -250.0f, 0 };
-						if (const auto g = ClearNear(g_bell.bell.at, 200.0f, 450.0f)) at = *g;
+					std::optional<RE::NiPoint3> piece;   // (the piece itself, once it is set out: stood 2.5 m from it on open ground, facing it)
+					if (a == "bell" && g_bell.bell.placed) piece = g_bell.bell.at + RE::NiPoint3{ 0, 0, 180.0f };
+					if (a.rfind("glyph", 0) == 0) if (auto& P = g_glyph[std::clamp(std::atoi(a.c_str() + 5), 0, 4)]; P.placed) piece = P.at;
+					if (a.rfind("dial", 0) == 0) if (auto& D = g_dial[std::clamp(std::atoi(a.c_str() + 4), 0, 3)]; D.placed) piece = D.at + RE::NiPoint3{ 0, 0, 67.0f };
+					if (a.rfind("skull", 0) == 0) if (auto& P = g_skull[std::clamp(std::atoi(a.c_str() + 5), 0, 2)]; P.placed) piece = P.at;
+					if (piece) {
+						look = *piece;
+						RE::NiPoint3 foot{ piece->x, piece->y, piece->z - 260.0f };
+						at = foot + RE::NiPoint3{ 0, -250.0f, 0 };
+						if (const auto g = ClearNear(foot, 200.0f, 450.0f)) at = *g;
 					}
 					p->SetPosition(at, true);
 					const RE::NiPoint3 eye = at + RE::NiPoint3{ 0, 0, 120.0f }, v = look - eye;   // (facing it)
