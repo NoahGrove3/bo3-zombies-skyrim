@@ -4541,6 +4541,7 @@ namespace coa
 			}
 		}
 		bool ChampionActive(int a_town) { return g_champ.town == a_town && (g_champ.handle.get() || g_champ.slainTonight); }
+		bool IsEchoOfAlduin(RE::Actor* a_actor) { auto c = g_champ.handle.get(); return a_actor && c && c.get() == a_actor && g_champ.name.find("Echo of Alduin") != std::string::npos; }
 		bool ChampionAlive()
 		{
 			auto c = g_champ.handle.get();

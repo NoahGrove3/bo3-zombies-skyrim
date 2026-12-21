@@ -498,6 +498,7 @@ namespace coa::Picks
 				}
 				const auto rs = a->GetReferenceRuntimeData().refScale;
 				if (rs < 100) continue;
+				if (Director::IsEchoOfAlduin(a)) continue;   // (Dec 20, his pick "Full size or bigger": the final boss keeps its 1.35)
 				a->SetScale(rs / 100.0f * kDragonScale);
 				logger::info("dragons: {} at half its size ({:.2f} -> {:.2f})", a->GetName(), rs / 100.0f, rs / 100.0f * kDragonScale);
 			}

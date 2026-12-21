@@ -279,6 +279,7 @@ namespace coa
 		bool             BossPos(RE::NiPoint3& a_at);  // Grimmvar, if he walks
 		bool             RaiseChampion(int a_town, std::string_view a_row, std::string_view a_name, float a_healthMult, const RE::NiPoint3& a_at);  // a city's named champion
 		bool             ChampionActive(int a_town);  // walking, or slain this night
+		bool             IsEchoOfAlduin(RE::Actor* a_actor);   // (Dec 20) the final boss, walking now
 		bool             PriestHold();                // the night's last wave is down and its Dragon Priest is still to come (the night waits for it)
 		void             TrialBloodSky(bool a_on);    // (Dec 16) the Blood Moon trial's red sky, on and off
 		bool             ChampionPos(RE::NiPoint3& a_at);          // a city freed: dawn comes now, the next night brings the next round
