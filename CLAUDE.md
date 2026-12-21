@@ -1324,6 +1324,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Alduin **Full size or bigger** (keeps its 1.35 - Director::IsEchoOfAlduin skips the world's dragon halving); the Alchemist Set: "The
   alchemist set bonus is supposed to be every debuff caused from the sickle last 10s longer", then **Signature only** and **Grows: +4 / +7
   / +10 s**, Base **+2 s** - the signature's extra time now comes with the set (Gun::DebuffExtra: Base 2, I 4, II 7, III 10; no set, none).
+- **The debuff audit (Dec 20, 21:42, his picks):** "I also want all of my mods debuffs to be audited and I think some weapons that aren't
+  should give debuffs like the dragon slayer sword should give a Golden Fire debuff that does 2x fire damage for 5s and the dragon slayer
+  sword should deal double damage to dragons". The Golden Fire (Gun::kDebuffGold): twice a burn a second, 5 s, renewed never stacked; its
+  coin **Fire coin, made gold** (references/emblems/goldfire.png), its look **Skyrim's fire in gold** (EFSH goldburn); on dragons **All of
+  it** doubled (blows, fireballs, gold rain, the burn). Alduin's Bane: "should do normal fire debuff damage from all of its attacks (light,
+  heavy, special)". New: Javelin Slowed 5 s, Carian Wand Weakened 4 s, Riverstone Slowed 4 s, Soulrender Drained 3 s, Mace of the Bound
+  Shadowflame 4 s, Whisper Edge Bleed 4 s, Voice of the Mountain Slowed 4 s, Giant's Toe Club Weakened 4 s, Ward-Shield bash Paralysis 1 s,
+  Sunbeam and Sun Touch Burning 4 s, Arcane Missiles Weakened 4 s, Void Rift Shadowflame 4 s, Gale Touch Slowed 3 s (Classes::Lay*).
+  Not picked: Wandering Star, Bonereaper.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
