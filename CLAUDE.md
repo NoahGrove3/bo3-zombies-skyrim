@@ -1311,6 +1311,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Easter eggs (eggnext), Riverwood's Simon-says (3 rounds, a wrong stone restarts), the Altar's Challenge count, Hold the Light, night 1.
   Dev: facestone <0-6>, mainto <bell|summit|glyphN|dialN|skullN>, turn. Still in fxmap.ini: 64 lines pointing at the removed Apocalypse
   spell mod (apocnew\...) - none seen firing after the Carian fix; to ask him.
+  Later the same evening (builds 0c9d7d1-e7bcf5d, all installed): the Throat's main-quest hold stopped the soul fill (no dead came) - lifted
+  while it is due (Curse::SoulFillDue); the whole main egg played through (Simon-says, bell lockdown + warden, a glyph, a dial turning, a
+  skull, the soul fill, the Echo of Alduin slain, the curse broken and the sunrise); the Dragon Priest after four trials and the hand on
+  the altar freeing it; Echo Shards counting; Voice of the Mountain's old grip glow/flow shells dropped (white blotches on the shaft);
+  the Giant's Toe Club's backdrop filled from its wood (tools/debackdrop.py). Seen: the banners and lore cards being off means the main
+  egg's wins and "THE CURSE OF ALDUIN IS BROKEN" never show on screen - to ask him; the Echo of Alduin is drawn at half size (0.68).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
