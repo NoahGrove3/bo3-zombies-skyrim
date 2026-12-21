@@ -5281,11 +5281,21 @@ namespace coa
 			// its element's impact
 			static constexpr const char* kImp[10] = { "impact_spirit", "impact_holy", "impact_wind", "impact_frost", "impact_shock", "impact_poison", "impact_blood", "impact_spirit", "impact_spirit", "impact_arcane" };
 			static constexpr const char* kBig[10] = { "pillar_spirit", "nova_holy", "pillar_wind", "nova_frost", "nova_shock", "flask_poison", "flask_blood", "nova_holy", "pillar_spirit", "nova_arcane" };
-			if (kImp[w]) BakedAt(kImp[w], tp + RE::NiPoint3{ 0, 0, -10.0f }, kBakedScale * (heavy ? 1.1f : 0.75f));
+			// (Noah, Dec 20: the Apocalypse stand-ins "replaced in the alters particle style with fine high quality particles" - his list:
+			// the Glacier's, the Storm Blade's, the Sealbreaker's heavies, the Nightcaller's and the Arcane Maul's hits and heavies) our own
+			// one-shot particle effects (tools/impactfx.py) in their place
+			static constexpr const char* kOwnHit[10] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+				"CurseOfAlduin\\fx\\imp_nightcaller_hit.nif", "CurseOfAlduin\\fx\\imp_maul_hit.nif" };
+			static constexpr const char* kOwnBig[10] = { nullptr, nullptr, nullptr, "CurseOfAlduin\\fx\\imp_glacier_heavy.nif",
+				"CurseOfAlduin\\fx\\imp_storm_heavy.nif", nullptr, nullptr, "CurseOfAlduin\\fx\\imp_seal_heavy.nif",
+				"CurseOfAlduin\\fx\\imp_nightcaller_heavy.nif", "CurseOfAlduin\\fx\\imp_maul_heavy.nif" };
+			if (kOwnHit[w]) QueueFx(kOwnHit[w], Chest(a_t), heavy ? 1.3f : 1.0f, 0.0f, 2.0f, false);
+			else if (kImp[w]) BakedAt(kImp[w], tp + RE::NiPoint3{ 0, 0, -10.0f }, kBakedScale * (heavy ? 1.1f : 0.75f));
 			else ElemBurst(kLook[w].elem, Chest(a_t), kLook[w].scale * (heavy ? 1.6f : 1.0f), 0.0f, 0.6f);
 			if (heavy) {
 				const RE::NiPoint3 at = (w == 0 || w == 1) ? tp : w == 2 ? pp + fwd * 400.0f : w == 8 ? pp + fwd * 200.0f : pp;
-				BakedAt(kBig[w], at, kBakedScale * (w == 2 ? 1.3f : 1.0f), 0.05f);
+				if (kOwnBig[w]) QueueFx(kOwnBig[w], at + RE::NiPoint3{ 0, 0, 2.0f }, 1.0f, 0.05f, 4.0f, false);
+				else BakedAt(kBig[w], at, kBakedScale * (w == 2 ? 1.3f : 1.0f), 0.05f);
 			}
 			BlastSound(kLook[w].sound, tp, heavy ? 0.9f : 0.45f);
 			if (w == 0 || w == 6) LightningArc(pp + RE::NiPoint3{ 0, 0, 80.0f }, Chest(a_t), 0.0f);   // (the Jailor's chain; the Grief Blade drinking your foe)

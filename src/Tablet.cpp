@@ -1170,13 +1170,13 @@ namespace coa::Tablet
 	{
 		// (Noah: "Wyrm spine spike heavy attack should be a shockwave that staggers enemies within 8 meters. Same heavy attack should
 		// be used on the wyrm tooth scythe") the ground struck: a ring of force out from you, the dead within 8 m staggered and hurt
-		void Shockwave(float a_share)
+		void Shockwave(float a_share, const char* a_own = nullptr)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
 			if (!p) return;
 			const RE::NiPoint3 at = p->GetPosition();
-			Gun::FxBlast("giantslam", at);
-			Gun::Ring("white", at, 40.0f, 560.0f, 0.6f);
+			if (a_own) Gun::QueueFx(a_own, at + RE::NiPoint3{ 0, 0, 2.0f }, 1.0f, 0.0f, 3.0f, false);   // (its own look in place of the slam and ring)
+			else Gun::FxBlast("giantslam", at), Gun::Ring("white", at, 40.0f, 560.0f, 0.6f);
 			Gun::AreaHurt(at, 560.0f, a_share, "");
 			for (auto* o : Gun::FoesNear(at, 560.0f)) Gun::Knock(o, 1.0f);
 		}
@@ -1251,7 +1251,7 @@ namespace coa::Tablet
 			Gun::ElemBurst(11, Mid(a_target), 0.35f, 0.0f, 0.5f);
 			if (a_power && g_splitCool <= 0 && p) {
 				g_splitCool = 1.5f;
-				Shockwave(S * 1.0f);
+				Shockwave(S * 1.0f, "CurseOfAlduin\\fx\\imp_wyrmtooth_heavy.nif");   // (Dec 20: a ring of red dust and crimson motes, ours)
 			}
 		} else if (id == "bloodmoon") {   // each hit drains a little of the dead's blood to you; a power sweep drains all it touches
 			auto heal = [&](float a_frac) { if (auto* av = p ? p->AsActorValueOwner() : nullptr) av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * a_frac); };
@@ -1358,7 +1358,8 @@ namespace coa::Tablet
 				RE::NiPoint3 d = Gun::SwingDir(); d.z = 0;
 				if (d.Length() > 1e-3f) d = d * (1.0f / d.Length());
 				const RE::NiPoint3 to = from + d * 700.0f;
-				for (int k = 1; k <= 6; ++k) Gun::FxBlast("giantslam", from + (to - from) * (k / 6.0f), 0.05f * k);
+				// (Dec 20, his pick: "fine water spray and mist along the split, dust" - our own, in the giant's slam's place)
+				for (int k = 1; k <= 6; ++k) Gun::QueueFx("CurseOfAlduin\\fx\\imp_riverstone_heavy.nif", from + (to - from) * (k / 6.0f) + RE::NiPoint3{ 0, 0, 2.0f }, 1.0f, 0.05f * k, 3.0f, false);
 				for (auto* o : Gun::LineHurt(from + RE::NiPoint3{ 0, 0, 40.0f }, to + RE::NiPoint3{ 0, 0, 40.0f }, 110.0f, S * 1.5f)) Gun::Knock(o, 1.5f);
 			}
 		} else if (id == "rattlebone") {   // every arrow bounces to a second of the dead
