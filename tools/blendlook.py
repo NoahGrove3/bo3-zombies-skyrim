@@ -133,7 +133,11 @@ def simulate(systems, frames, seed=7):
         for q in live:
             q[2] += dt
             if q[2] >= q[3]: continue
-            q[1] = q[1] + np.array([0, s_grav(q[5]), 0]) * dt * 0.25
+            if q[5].get('attract') is not None:   # (spherical gravity toward a point - psysgraft `attract`)
+                to = np.array(q[5]['attract']) - q[0]; dd = np.linalg.norm(to) + 1e-6
+                q[1] = q[1] + to / dd * q[5]['grav'] * dt
+            else:
+                q[1] = q[1] + np.array([0, s_grav(q[5]), 0]) * dt * 0.25
             q[0] = q[0] + q[1] * dt
             nl.append(q)
         live = nl
@@ -311,29 +315,33 @@ def catalyst_passes():
         o.data.materials.append(m)
         return o, m
     liqs = [liquid('liq0', CL.R * 0.86, 0, 1.0), liquid('liq1', CL.R * 0.68, 1, -1.4), liquid('liq2', CL.R * 0.48, 2, 2.2)]
-    # the beam: six strands braided round one line out of the ball's top (the game's braid: radius 4.6, one turn in 256 units)
+    # the beam as tools/catalystlook.py writes it: a pale core and six thin strands wound tight round it (six turns a 256-unit piece)
     beam = []
-    for k in range(6):
+    strands = [(None, (0.92, 0.95, 1.0), 0.35, 0.0)] + [(k, tuple(CL.COLS[k]), 0.2, 0.9) for k in range(6)]
+    for si, (k, c, rad, braid) in enumerate(strands):
         pts = []
-        for j in range(61):
-            t = j / 60; yy = -CL.R * 0.3 + t * 90.0; th = 2 * math.pi * 5.0 * (yy / 256.0) + 2 * math.pi * k / 6
-            br = 2.6 * min(1.0, 0.1 + max(yy, 0) / 25.0)
-            pts.append((br * math.cos(th), CL.CEN[1] + CL.R + yy, br * math.sin(th)))
-        cu = bpy.data.curves.new(f'strand{k}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.45; cu.bevel_resolution = 3
+        for j in range(721):
+            t = j / 720; yy = -CL.R * 0.3 + t * 90.0; th = 2 * math.pi * 21.0 * (yy / 256.0) + (2 * math.pi * k / 6 if k is not None else 0)
+            br = braid * min(1.0, 0.15 + max(yy, 0) / 15.0)
+            pts.append((br * math.cos(th), CL.CEN[1] + CL.R * 0.85 + yy, br * math.sin(th)))
+        cu = bpy.data.curves.new(f'strand{si}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = rad * (1.0 if k is None else 1.0); cu.bevel_resolution = 4
         sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
-        for i, p in enumerate(pts): sp.points[i].co = (*p, 1)
-        o = bpy.data.objects.new(f'strand{k}', cu); sc.collection.objects.link(o)
+        for i, p in enumerate(pts): sp.points[i].co = (*p, 1); sp.points[i].radius = min(1.0, 0.25 + i / 30)
+        o = bpy.data.objects.new(f'strand{si}', cu); sc.collection.objects.link(o)
         o.parent = ref; o.matrix_parent_inverse.identity()
-        m = bpy.data.materials.new(f'strand{k}_m'); m.use_nodes = True; nt = m.node_tree
+        m = bpy.data.materials.new(f'strand{si}_m'); m.use_nodes = True; nt = m.node_tree
         for n_ in list(nt.nodes): nt.nodes.remove(n_)
         out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); em.name = 'em'
         tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.name = 'map'
-        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 5.0
-        ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[1].position = 0.8
-        c = CL.COLS[k]
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.6; nz.inputs['Detail'].default_value = 5.0
+        ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.25; ramp.color_ramp.elements[0].color = (0.35, 0.35, 0.35, 1); ramp.color_ramp.elements[1].position = 0.75
         mul = nt.nodes.new('ShaderNodeMixRGB'); mul.blend_type = 'MULTIPLY'; mul.inputs['Fac'].default_value = 1.0; mul.inputs[1].default_value = (*c, 1)
+        lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.35
+        inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+        sm = nt.nodes.new('ShaderNodeMath'); sm.operation = 'MULTIPLY'; sm.inputs[1].default_value = 1.6 if k is None else 1.3
         nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
-        nt.links.new(ramp.outputs['Color'], mul.inputs[2]); nt.links.new(mul.outputs['Color'], em.inputs['Color']); em.inputs['Strength'].default_value = 2.2
+        nt.links.new(ramp.outputs['Color'], mul.inputs[2]); nt.links.new(mul.outputs['Color'], em.inputs['Color'])
+        nt.links.new(lw.outputs['Facing'], inv.inputs[1]); nt.links.new(inv.outputs[0], sm.inputs[0]); nt.links.new(sm.outputs[0], em.inputs['Strength'])
         nt.links.new(em.outputs[0], out.inputs['Surface'])
         cu.materials.append(m)
         beam.append(o)
@@ -357,6 +365,7 @@ def catalyst_passes():
             for k, o in enumerate(beam):
                 o.hide_render = not pour
                 o.rotation_euler = (0, 2 * math.pi * 1.5 * t, 0)   # (the braid turns round its own line, as in game)
+                o.location = (0, 0, 0)
                 m = o.data.materials[0]; m.node_tree.nodes['map'].inputs['Location'].default_value = (0, -t * 40.0, 0)
             sc.render.filepath = str(fr / f'{"pour" if pour else "rest"}_{f:03d}.jpg'); bpy.ops.render.render(write_still=True)
     np.save(work / 'clip.npy', np.array(mats_out))
@@ -379,9 +388,22 @@ def catalyst():
     c, ax, half = box_of(bub)
     bubble = dict(kind='mote', c=c, ax=ax, half=np.minimum(half, CL.R * 0.6), rate=60.0, life=(0.7, 0.2), size=(0.07, 0.03), speed=(0.4, 0.2), grav=6.0,
                   axis=(0, 1, 0), decl=0.3, alpha=0.9, hot=1.2, fade=(0.1, 0.4), scale=(0.6, 1.2), tint=(0.95, 0.95, 0.9))
+    root_at = (CL.CEN[0], CL.CEN[1] + CL.R * 0.85, CL.CEN[2])
+    inflow = []
+    for k, (nm, col) in enumerate(CL.POISONS):
+        P = CL.ball_points(CL.R * 1.3, CL.R * 2.4, seed=7); c, ax, half = box_of(P)
+        inflow.append(dict(kind='mote', c=c, ax=ax, half=half, rate=22.0, life=(0.75, 0.2), size=(0.1, 0.03), speed=(0.3, 0.2), grav=20.0,
+                           axis=None, decl=0, alpha=1.0, hot=1.7, fade=(0.3, 0.35), scale=(1.0, 0.25), tint=col, attract=root_at))
+    along = []
+    for k, (nm, col) in enumerate(CL.POISONS):
+        ys = np.linspace(root_at[1] + 6, root_at[1] + 90, 50)
+        P = np.stack([np.full(50, 0.75), ys, np.zeros(50)], 1); P = np.r_[P, P * [-1, 1, 1]]
+        c, ax, half = box_of(P); half = np.maximum(half, [0.9, 0.9, 0.9])
+        along.append(dict(kind='mote', c=c, ax=ax, half=half, rate=18.0 * 0.35, life=(0.7, 0.25), size=(0.09, 0.03), speed=(3.0, 1.5), grav=0.0,
+                          axis=None, decl=0, alpha=1.0, hot=1.7, fade=(0.15, 0.6), scale=(1.0, 0.3), tint=col))
     frames = []; cache = {}
     for nm, title, sub, sysl in (('rest', 'Catalyst Wand - at rest', "the six poisons' liquids mixing in the ball, their motes drifting round it", systems),
-                                 ('pour', 'Catalyst Wand - casting', 'the liquids mix faster and bubble; the beam braids all six poisons', systems + [bubble])):
+                                 ('pour', 'Catalyst Wand - casting', 'a bright core, the six poisons wound round it; motes flowing into it from the ball', systems + [bubble] + inflow + along)):
         sf = simulate(sysl, FRAMES, seed=3)
         for f in range(FRAMES):
             img = cv2.cvtColor(cv2.imread(str(work / 'passes' / f'{nm}_{f:03d}.jpg')), cv2.COLOR_BGR2RGB).astype(np.float32) / 255

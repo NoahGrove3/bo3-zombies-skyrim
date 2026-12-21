@@ -4513,7 +4513,7 @@ namespace coa::Classes
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
 			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
 			// (Noah, Dec 14, B7/B8: every item's card current, with what each debuff does and how long)
-			{ "Catalyst Wand", "The Alchemist's wonder. Hold attack to pour a beam of all six blade poisons braided together into up to 3 of the dead: each bleeds (5 s), is weakened (5 s), set burning (4 s), drained (2 s), paralysed (1.5 s) and frenzied (6 s), and the first arcs lightning to its neighbour. Costs a little magicka a second.", {} },
+			{ "Catalyst Wand", "The Alchemist's wonder. Hold attack to pour a beam of all six blade poisons braided together into up to 3 of the dead: each bleeds (5 s), is weakened (5 s), set burning (4 s), drained (2 s), paralysed (1.5 s) and frenzied (6 s). Costs a little magicka a second.", {} },
 			{ "Bonelord's Greatblade", "The Necromancer's wonder, a greatsword of fused bone. Heavy blows fling Shadow Cleave, a wave of shadow through a 10 m line (half a zombie's health to each). Every 20 kills a Bonelord rises to fight beside you for 20 s (one at a time).", {} },
 		};
 	}

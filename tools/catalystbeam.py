@@ -16,6 +16,8 @@ FXW = pathlib.Path('/home/claude/tools/fxwrite')
 LEN = 256.0
 TWIST = 1.0            # turns of the braid a piece
 BRAID_R = 4.6          # how far each strand winds from the beam's middle
+SIDES, ROWS = 6, 49    # (round each strand, along each piece)
+OPEN = 50.0           # (units over which the braid opens out from the wand)
 # name, texture, gradient, strand radius, alpha, brightness, scroll (seconds a turn of the texture)
 # (Dec 12, seen in game: six strands of similar brightness added up to white - each now in its own strong colour, softer, so each reads)
 STRANDS = (('CatPoison', 'Effects\\MagicCausticTile.dds', 'Effects\\Gradients\\GradGreenEnch.dds', 2.2, 0.9, 1.5, 0.7),
@@ -37,16 +39,19 @@ def cross(a, b):
 
 def write(out, fade_in, fade_out):
     L = [f'out {out}']
-    sides, rows = 6, 49
-    for k, (name, tex, grad, r, alpha, sc, vs) in enumerate(STRANDS):
+    sides, rows = SIDES, ROWS
+    braided = [st for st in STRANDS if len(st) < 8 or st[7] is None]
+    for k, st in enumerate(STRANDS):
+        name, tex, grad, r, alpha, sc, vs = st[:7]
+        own = st[7] if len(st) > 7 else None   # (Dec 21: a strand of its own radius - the core, 0 - wound apart from the braid)
         L.append(f'shape {name} tex={tex} palette={grad} color=1,1,1,{alpha} scale={sc} blend=add vscroll={vs}')
-        phase = 2 * math.pi * k / len(STRANDS)
+        phase = 2 * math.pi * (braided.index(st) if st in braided else 0) / max(1, len(braided))
         for j in range(rows):
             t = j / (rows - 1)
             y = LEN * t
             th = 2 * math.pi * TWIST * t + phase
             # (the braid gathers to a point at the wand and opens out over the first 50 units - no hard start)
-            br = BRAID_R * (min(1.0, 0.15 + y / 50.0) if fade_in else 1.0)
+            br = (BRAID_R if own is None else own) * (min(1.0, 0.15 + y / OPEN) if fade_in else 1.0)
             c = (br * math.cos(th), y, br * math.sin(th))
             tang = norm((-br * math.sin(th) * 2 * math.pi * TWIST / LEN, 1.0, br * math.cos(th) * 2 * math.pi * TWIST / LEN))
             n = norm(cross(tang, (math.cos(th), 0.0, math.sin(th))))

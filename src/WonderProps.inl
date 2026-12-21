@@ -192,7 +192,13 @@ namespace Props
 			static float pourK[2]{};
 			pourK[b] = std::clamp(pourK[b] + (s.phase == 2 ? g_glDelta / 0.4f : -g_glDelta / 0.8f), 0.0f, 1.0f);
 			const float pk = pourK[b] * pourK[b] * (3.0f - 2.0f * pourK[b]);
-			if (auto* bub = root ? root->GetObjectByName("PSYS_cast_bubbles") : nullptr) {
+			// (and Dec 21: the six colours' motes drawn in to where the beam leaves the ball, PSYS_cast_in_* - the same fade)
+			std::vector<RE::NiAVObject*> castPsys;
+			if (root) RE::BSVisit::TraverseScenegraphObjects(root, [&](RE::NiAVObject* o) {
+				if (o->name.c_str() && std::string_view(o->name.c_str()).starts_with("PSYS_cast_")) { castPsys.push_back(o); return RE::BSVisit::BSVisitControl::kContinue; }
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+			for (auto* bub : castPsys) {
 				RE::BSVisit::TraverseScenegraphGeometries(bub, [&](RE::BSGeometry* g) {
 					if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()))
 						if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
@@ -370,7 +376,16 @@ namespace Props
 			h.names = a_models;
 			for (auto& m : a_models) {
 				auto o = Gun::FxClone(m);
-				if (o) h.root->AttachChild(o.get(), true);
+				if (o) {
+					h.root->AttachChild(o.get(), true);
+					// (Dec 21: a beam's own particle systems - the Catalyst's motes peeling off - started and always drawn: a hung system starts
+					// empty, its bound nothing, and the engine would never draw it or run it)
+					Gun::StartFromNow(o.get());
+					RE::BSVisit::TraverseScenegraphObjects(o.get(), [](RE::NiAVObject* x) {
+						x->GetFlags().set(RE::NiAVObject::Flag::kAlwaysDraw);
+						return RE::BSVisit::BSVisitControl::kContinue;
+					});
+				}
 				h.segs.push_back({ o, o ? o->local : RE::NiTransform{} });
 			}
 		}

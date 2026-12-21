@@ -13,7 +13,7 @@
 //   set <key> <values...>      (applies to the last sys)
 //     rate <births/s>   life <s> <var>   size <radius> <var>   speed <u/s> <var>
 //     c1|c2|c3 <r g b a>   fade <in%> <out%>   tex <path>   grav <strength>  (positive: rises)   scale <start> <end>
-//     declination <rad> <var>   bright <emissive scale>   axis <x y z>   tint <r g b> (the shader's base colour)
+//     declination <rad> <var>   bright <emissive scale>   axis <x y z>   attract <x y z> (grav pulls toward that point)   tint <r g b> (the shader's base colour)
 //     max <n>           (the most particles alive at once - the donor's own buffer may be small)
 //     once <seconds>    (births only for that long after the model appears, then none: a one-shot burst)
 //   set world 1                (world-space particles: a moving system leaves a trail)
@@ -265,6 +265,18 @@ int main(int argc, char** argv)
 				g->worldAligned = true;
 				g->gravityAxis = Vector3(0, 0, 1);
 				if (has("grav")) g->strength = num("grav", 0, 0);
+				if (has("attract")) {   // (Dec 21: drawn in toward a point of the model - the Catalyst's motes flowing into its beam)
+					auto an = std::make_unique<NiNode>();
+					an->name.get() = "Attract_" + y.name;
+					MatTransform at; at.translation = Vector3(num("attract", 0, 0), num("attract", 1, 0), num("attract", 2, 0));
+					an->SetTransformToParent(at);
+					const uint32_t anId = H.AddBlock(std::move(an));
+					auto* anode = H.GetBlock<NiNode>(anId);
+					anode->name.SetIndex(H.AddOrFindStringId(anode->name.get()));
+					if (auto* host2 = H.GetBlock<NiNode>(ndId2)) host2->childRefs.AddBlockRef(anId);
+					g->gravityObjRef.index = anId;
+					g->forceType = FORCE_SPHERICAL, g->worldAligned = false, g->decay = 0.0f, g->turbulence = 0.0f;
+				}
 			}
 			if (auto* c = dynamic_cast<BSPSysSimpleColorModifier*>(m)) {
 				auto col = [&](const char* k, Color4& to) { if (has(k)) to = Color4(num(k, 0, 1), num(k, 1, 1), num(k, 2, 1), num(k, 3, 1)); };

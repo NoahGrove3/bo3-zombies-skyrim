@@ -1414,6 +1414,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Reels sent (Dec 21, ~18:20): build/blendlook/sickle_reel.mp4 and catalyst_reel.mp4. Not installed yet (he is gaming): the install set
   is /mnt/user-data/outputs/alch_dec21.zip (build 7cfc2c4's plugin - also the menu cards' YES centring - and the 23 models/textures).
   His review (Dec 21, 18:12): "sickle is perfect but the Wands beam needs some work" - the sickle's tiers and coats **approved**.
+  The beam (18:20, his picks): **Strands look like flat ribbons, Colours look washed out, Too thick / too wide, Not twisting together**, and
+  "where the beam connects to the wand needs to look much cleaner like the particles floating around while idle should flow towards the
+  beam smoothly"; its make-up **Core + strands round it** (a bright inner core, the six coloured strands wrapping round it); **Fine motes
+  along it** (the six colours peeling off as it flows); the lightning arc **Remove it** (only the six poisons).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

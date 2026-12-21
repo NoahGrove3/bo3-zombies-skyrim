@@ -89,7 +89,18 @@ def wand():
     sys_.append(dict(kit='mote', P=ball_points(0.0, R * 0.7, seed=5), rate=60.0, life=(0.7, 0.2), size=(0.07, 0.03), speed=(0.4, 0.2),
                      grav=6.0, col=(0.95, 0.95, 0.9), alpha=0.9, hot=1.2, world=False, axis=(0, 1, 0), decl=(0.3, 0.2), fade=(0.1, 0.4),
                      scale=(0.6, 1.2), name='PSYS_cast_bubbles'))
-    (WORK / 'psys.txt').write_text('\n'.join(W.spec_lines(sys_)) + '\n')
+    # (Dec 21, 18:20, his: "the particles floating around while idle should flow towards the beam smoothly") while it pours, motes of the six
+    # colours drawn in from all round the ball to where the beam leaves it (PSYS_cast_in_*, faded in and out with the pour by WonderProps)
+    root_at = (CEN[0], CEN[1] + R * 0.85, CEN[2])
+    for nm, col in POISONS:
+        sys_.append(dict(kit='mote', P=ball_points(R * 1.3, R * 2.4, seed=7), rate=22.0, life=(0.75, 0.2), size=(0.1, 0.03), speed=(0.3, 0.2),
+                         grav=20.0, col=col, alpha=1.0, hot=1.7, world=False, axis=None, decl=None, fade=(0.3, 0.35), scale=(1.0, 0.25),
+                         name=f'PSYS_cast_in_{nm}', attract=root_at))
+    lines = []
+    for ln in W.spec_lines(sys_):
+        lines.append(ln)
+        if ln.startswith('sys PSYS_cast_in_'): lines.append('set attract %.3f %.3f %.3f' % root_at)
+    (WORK / 'psys.txt').write_text('\n'.join(lines) + '\n')
     print(run(TOOLS / 'psysgraft', tmp, tmp, WORK / 'psys.txt').strip().splitlines()[-1])
     shutil.copy(tmp, NIF)
     run(TOOLS / 'glassz', NIF)   # (its glass ball: no depth write, as before)
@@ -100,7 +111,8 @@ def grad(name, col):
     """a palette strip for Skyrim's greyscale effect tiles: dark at the low end, the poison's colour, a hot pale core at the top"""
     x = np.linspace(0, 1, 256)[:, None]
     c = np.array(col)[None]
-    rgb = np.where(x < 0.7, c * (x / 0.7) ** 1.3, c + (np.minimum(1, c * 0.4 + 0.75) - c) * ((x - 0.7) / 0.3))
+    # (Dec 21, his "Colours look washed out": each strand its own colour all the way up - only a little brighter at the top, never white)
+    rgb = np.where(x < 0.8, c * (x / 0.8) ** 1.2, np.minimum(1.0, c * (1.0 + 0.35 * (x - 0.8) / 0.2)))
     img = (np.clip(np.repeat(rgb[None], 8, 0), 0, 1) * 255).astype(np.uint8)
     png = WORK / f'grad_{name}.png'; Image.fromarray(img).save(png)
     FXTEX.mkdir(parents=True, exist_ok=True)
@@ -109,14 +121,29 @@ def grad(name, col):
 
 
 def beam():
+    """(Dec 21, 18:20, his picks for the beam: "Core + strands round it", "Fine motes along it"; his notes: flat ribbons, washed out, too thick,
+    not twisting) a bright pale core, the six poisons' strands - thin, round, in their own full colours - wound tight round it (six turns a
+    256-unit piece), and fine motes of the six colours peeling off it as it flows"""
     import catalystbeam as CB
     tex = {'bleed': 'Effects\\CloudTileLight.dds', 'weakness': 'Effects\\FXpuffsTile.dds', 'fireoil': 'Effects\\FXFireScrollTileGrey.dds',
            'drain': 'Effects\\CloudTileLight.dds', 'paralysis': 'Effects\\ShockTile01.dds', 'frenzy': 'Effects\\FXpuffsTile.dds'}
-    # name, texture, gradient, strand radius, alpha, brightness, scroll
-    # ("mixing and intertwining": five turns of the braid a piece, the strands thinner and wound closer - one piece is 256 units)
-    CB.TWIST = 5.0; CB.BRAID_R = 2.6
-    CB.STRANDS = tuple((f'Cat{nm.capitalize()}', tex[nm], grad(nm, col), 0.9, 0.95, 1.8, 0.4 + 0.15 * k) for k, (nm, col) in enumerate(POISONS))
+    CB.TWIST = 21.0; CB.BRAID_R = 0.9; CB.SIDES = 8; CB.ROWS = 257; CB.OPEN = 15.0
+    core = ('CatCore', 'Effects\\CloudTileLight.dds', grad('core', (0.92, 0.95, 1.0)), 0.35, 0.8, 1.4, 0.3, 0.0)
+    CB.STRANDS = (core,) + tuple((f'Cat{nm.capitalize()}', tex[nm], grad(nm, col), 0.2, 1.0, 2.2, 0.35 + 0.12 * k) for k, (nm, col) in enumerate(POISONS))
     CB.main()
+    # the motes peeling off along each piece of the beam (in the piece's own space: they flow with it)
+    rng = np.random.default_rng(9)
+    for piece in ('head', 'mid', 'tip', 'one'):
+        nif = CB.OUTDIR / f'catalyst_beam_{piece}.nif'
+        y0 = 25.0 if piece in ('head', 'one') else 0.0
+        y1 = CB.LEN * (0.85 if piece in ('tip', 'one') else 1.0)
+        ys = rng.uniform(y0, y1, 200); th = rng.uniform(0, 2 * np.pi, 200)
+        P = np.stack([CB.BRAID_R * np.cos(th), ys, CB.BRAID_R * np.sin(th)], 1)
+        sys_ = [dict(kit='mote', P=P, rate=18.0, life=(0.7, 0.25), size=(0.09, 0.03), speed=(3.0, 1.5), grav=0.0, col=col, alpha=1.0, hot=1.7,
+                     world=False, axis=None, decl=None, fade=(0.15, 0.6), scale=(1.0, 0.3), name=f'PSYS_beam_{nm}') for nm, col in POISONS]
+        spec = WORK / f'beam_{piece}.txt'; spec.write_text('\n'.join(W.spec_lines(sys_)) + '\n')
+        run(TOOLS / 'psysgraft', nif, nif, spec)
+    print('beam: core + six strands, motes along each piece')
 
 
 if __name__ == '__main__':

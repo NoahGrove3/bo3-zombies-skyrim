@@ -94,7 +94,7 @@
 				if (missing > 0) av->RestoreActorValue(RE::ActorValue::kHealth, std::min(missing, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.03f * kCatEvery));
 			}
 		}
-		if (!a_arc) return;
+		if (constexpr bool kArc = false; !kArc || !a_arc) return;   // (Dec 21, his pick: the lightning arc removed - only the six poisons)
 		// (Void Salts' arc: Skyrim's own Lightning Bolt from the held one to the nearest beside it, 4.5 m at most)
 		RE::Actor* next = nullptr;
 		float nearest = 450.0f;
