@@ -937,7 +937,7 @@ namespace coa
 						if (g_quietArrive.erase(a->GetFormID())) {
 							// (Dec 17, his picks: "Green flare + smoke" on the seal's ring, no beam) the flare and smoke come now; it walks
 							// out of the smoke 0.6 s in, as it clears
-							if (auto h = Gun::PlaceModel("CurseOfAlduin\\fx\\seal_emerge.nif", { a->GetPositionX(), a->GetPositionY(), r.floorZ }); h) g_timedFx.push_back({ h, 3.5f });
+							Gun::PsysFxAt("CurseOfAlduin\\fx\\seal_emerge.nif", { a->GetPositionX(), a->GetPositionY(), r.floorZ }, 1.0f, 0.0f, 3.5f);   // (Dec 21: placed and counted from now, as every one-shot of ours)
 							r.anim = 5, r.delay = 0.6f;
 							continue;
 						}

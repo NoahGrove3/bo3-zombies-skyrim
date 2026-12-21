@@ -351,6 +351,7 @@ namespace coa
 				if (!f.posed && r->Get3D()) {   // (its frame the altar's: local +Y its front)
 					Gun::PoseModel(f.ref, r->GetPosition(), RE::NiPoint3{ std::sin(f.angle), std::cos(f.angle), 0.0f }, 1.0f);
 					f.posed = true;
+					Gun::StartFromNow(r->Get3D());   // (Dec 21: its one-shot bursts had run on the game's clock - long over before it stood)
 				}
 				if (f.left <= 0) r->Disable(), r->SetDelete(true);
 			}

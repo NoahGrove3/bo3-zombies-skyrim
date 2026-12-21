@@ -2564,6 +2564,16 @@ namespace coa
 		// showed, the javelin's burst too) our one-shot particle effects (tools/impactfx.py, the altar's kit) stand in the world as placed
 		// models, as the seal's rising does: the game runs their particle systems, every co-op player sees them, and they are taken away
 		// once their particles have died
+		// (Dec 21) a placed model's controllers counted from now, not from the game's clock: a one-shot's moment comes after it is placed
+		void StartFromNow(RE::NiAVObject* a_root)
+		{
+			if (!a_root) return;
+			RE::BSVisit::TraverseScenegraphObjects(a_root, [](RE::NiAVObject* x) {
+				for (auto* c = x->GetControllers(); c; c = c->next.get()) c->flags.reset(RE::NiTimeController::Flag::kAnimType_Mask), c->flags.set(RE::NiTimeController::Flag::kAnimType_AppInit);
+				return RE::BSVisit::BSVisitControl::kContinue;
+			});
+			RE::NiTimeController::StartAnimations(a_root);
+		}
 		struct PsysFx { RE::ObjectRefHandle h; float left; RE::NiPoint3 at; float scale; bool posed = false; float age = 0; bool told = false; std::string model; };
 		std::vector<PsysFx> g_psysFx;
 		bool IsPsysFx(const std::string& a_model)
@@ -2596,11 +2606,7 @@ namespace coa
 					PoseModel(f.h, f.at, RE::NiPoint3{ 0, 1, 0 }, f.scale), f.posed = true;
 					// (filmed: the ring stood but the burst never came - its controllers ran on the game's clock, so a one-shot's moment had
 					// long gone before it was placed) every controller in it counted from now
-					RE::BSVisit::TraverseScenegraphObjects(r->Get3D(), [](RE::NiAVObject* x) {
-						for (auto* c = x->GetControllers(); c; c = c->next.get()) c->flags.reset(RE::NiTimeController::Flag::kAnimType_Mask), c->flags.set(RE::NiTimeController::Flag::kAnimType_AppInit);
-						return RE::BSVisit::BSVisitControl::kContinue;
-					});
-					RE::NiTimeController::StartAnimations(r->Get3D());
+					StartFromNow(r->Get3D());
 				}
 				f.age += a_delta;
 				// (Dec 21, his game: Skyrim's own effect drew from its archive but the same file as a loose file never did - where it stands, what holds
