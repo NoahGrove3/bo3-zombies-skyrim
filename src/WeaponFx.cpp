@@ -722,6 +722,20 @@ namespace coa::WeaponFx
 					Gun::StartFromNow(host);
 					if (static int told = 0; told++ < 12) logger::info("weaponfx: controllers started on {} ({} view)", held->GetName(), a_view == 1 ? "1st" : "3rd");
 				}
+				// (Dec 21, started and still still: nothing advances a held weapon's controllers - placed models are run by the game's own
+				// list of animated objects, a weapon in the hand is not on it) its particle systems' controllers are run here, every frame
+				{
+					static float clock[2][2]{};
+					clock[a_view == 1][hand] += a_dt;
+					const float t = clock[a_view == 1][hand];
+					for (auto& ch : host->GetChildren()) {
+						if (!ch || !std::string_view(ch->name.c_str()).starts_with("PSYS_")) continue;
+						RE::BSVisit::TraverseScenegraphObjects(ch.get(), [t](RE::NiAVObject* x) {
+							for (auto* c = x->GetControllers(); c; c = c->next.get()) c->Update(t);
+							return RE::BSVisit::BSVisitControl::kContinue;
+						});
+					}
+				}
 				// (Dec 16, his test: "its with any weapon from my mod even the wonders and stays until i unequip the weapon" - he turned
 				// invisible in third person while swinging) a weapon's particle systems whose bound has gone wild (not a number, or
 				// far past the weapon - particles strewn through the world) carry the whole body's bound with them, and the game
