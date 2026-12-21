@@ -35,6 +35,8 @@ struct DataAcc : NiGeometryData { static uint16_t& Count(NiGeometryData* d) { re
 
 struct Sys { std::string name, donor, mode; int index = 0; std::map<std::string, std::vector<float>> num; std::map<std::string, std::string> str; };
 static std::vector<std::pair<std::string, Vector3>> g_extra;
+static bool g_gameCal = true;
+static std::string g_emitShape;   // (Dec 21: "dyn" a BSDynamicTriShape, "tri" an NiTriShape - the game keeps their points to emit from)
 static std::vector<std::pair<std::string, std::pair<Vector3, Vector3>>> g_dir;   // (pointn: a point and its direction)   // (point lines: emitter points the model itself lacks - a slash's crescent)
 
 static std::vector<Vector3> EmitPoints(NifFile& w, const std::string& mode)
@@ -69,7 +71,9 @@ int main(int argc, char** argv)
 			if (!(s >> k)) continue;
 			if (k == "sys") { Sys y; s >> y.name >> y.donor >> y.index >> y.mode; spec.push_back(y); }
 			else if (k == "pointn") { std::string m; float x, yy, zz, a, b, c; s >> m >> x >> yy >> zz >> a >> b >> c; g_dir.push_back({ m, { Vector3(x, yy, zz), Vector3(a, b, c) } }); }
-			else if (k == "point") { std::string m; float x, yy, zz; s >> m >> x >> yy >> zz; g_extra.push_back({ m, Vector3(x, yy, zz) }); }
+			else if (k == "emitshape") { s >> g_emitShape; }
+			else if (k == "gamecal") { int v = 1; s >> v; g_gameCal = v != 0; }
+				else if (k == "point") { std::string m; float x, yy, zz; s >> m >> x >> yy >> zz; g_extra.push_back({ m, Vector3(x, yy, zz) }); }
 			else if (k == "set" && !spec.empty()) {
 				std::string key; s >> key;
 				if (key == "tex") { std::string t; s >> t; spec.back().str[key] = t; continue; }
@@ -77,6 +81,18 @@ int main(int argc, char** argv)
 				spec.back().num[key] = vs;
 			}
 		}
+	}
+	// (Dec 21, his pick "Match my previews"): the game draws our particles far smaller and dimmer than the previews' renderer. Filmed in
+	// his game, the fine kinds (motes, sparks, streaks - size under 6) match the approved previews at 5x the size, 2.5x the brightness (4x washed their colour to white) and
+	// 4x the count; the big soft ones (flame cores, mist, smoke) stay as written, or they swell into a glowing ball. `gamecal 0` turns it off.
+	if (g_gameCal) for (auto& y : spec) {
+		auto sz = y.num.find("size");
+		if (sz == y.num.end() || sz->second.empty() || sz->second[0] >= 6.0f) continue;
+		for (auto& v : sz->second) v *= 5.0f;
+		if (auto r = y.num.find("rate"); r != y.num.end() && !r->second.empty()) r->second[0] *= 4.0f;
+		if (auto m = y.num.find("max"); m != y.num.end() && !m->second.empty()) m->second[0] = std::min(4000.0f, m->second[0] * 4.0f);
+		auto b = y.num.find("bright");
+		if (b != y.num.end() && !b->second.empty()) b->second[0] *= 2.5f; else y.num["bright"] = {2.5f};
 	}
 	auto& H = w.GetHeader();
 	auto* root = w.GetRootNode();
@@ -167,7 +183,28 @@ int main(int argc, char** argv)
 			for (int k = 0; k < 3; ++k) nrm.push_back(dirs[pi]);
 			t.push_back(Triangle(b0, b0 + 1, b0 + 2));
 		}
-		auto* em = w.CreateShapeFromData("Emit_" + y.name + ":0", &v, &t, nullptr, &nrm);
+		NiShape* em = nullptr;
+		if (g_emitShape == "dyn" || g_emitShape == "tri") {
+			// (Dec 21, his game: a plain BSTriShape's points are not kept once it is on the card - every birth came at the system's middle,
+			//  one bright blob) an emitter shape whose points the game keeps
+			auto ver = H.GetVersion();
+			if (g_emitShape == "dyn") {
+				auto ds = std::make_unique<BSDynamicTriShape>();
+				ds->Create(ver, &v, &t, nullptr, &nrm);
+				ds->name.get() = "Emit_" + y.name + ":0";
+				em = ds.get();
+				root->childRefs.AddBlockRef(H.AddBlock(std::move(ds)));
+			} else {
+				auto td = std::make_unique<NiTriShapeData>();
+				td->Create(ver, &v, &t, nullptr, &nrm);
+				auto ts = std::make_unique<NiTriShape>();
+				ts->name.get() = "Emit_" + y.name + ":0";
+				ts->DataRef()->index = H.AddBlock(std::move(td));
+				em = ts.get();
+				root->childRefs.AddBlockRef(H.AddBlock(std::move(ts)));
+			}
+			em->name.SetIndex(H.AddOrFindStringId(em->name.get()));
+		} else em = w.CreateShapeFromData("Emit_" + y.name + ":0", &v, &t, nullptr, &nrm);
 		if (!em) { fprintf(stderr, "emitter mesh failed\n"); return 1; }
 		// (CreateShapeFromData hangs it on the root with a lighting shader: off the root, under our node, no shader, hidden)
 		{
@@ -180,7 +217,7 @@ int main(int argc, char** argv)
 			em->flags &= ~1u;
 			// (Dec 21, his game: births came out at the world's origin, kilometres off - the game reads a mesh emitter's points only in
 			// Skyrim's own emitter format: position and normal, no UVs or tangents)
-			if (auto* bs = dynamic_cast<BSTriShape*>(em); bs && !y.num.count("rawfmt")) bs->SetUVs(false), bs->SetTangents(false);
+			if (auto* bs = dynamic_cast<BSTriShape*>(em); bs && !dynamic_cast<BSDynamicTriShape*>(em) && !y.num.count("rawfmt")) bs->SetUVs(false), bs->SetTangents(false);
 			node->childRefs.AddBlockRef(w.GetBlockID(em));
 		}
 		const uint32_t emId = w.GetBlockID(em);
@@ -242,6 +279,65 @@ int main(int argc, char** argv)
 			if (dynamic_cast<NiPSysColliderManager*>(m) || dynamic_cast<BSPSysInheritVelocityModifier*>(m)) m->isActive = false;
 			if (auto* pm = dynamic_cast<NiPSysModifier*>(m)) pm->targetRef.index = psId;
 		}
+		// (Dec 21, his game: the game never emitted from a mesh of ours, of any kind - every birth at the system's middle, one bright blob)
+		// the default since: the mesh emitter swapped for a box emitter laid along the points' own spread (their principal axes, so a
+		// blade's points give a thin box along the blade, a ring's a flat square), on a node of its own at their middle.
+		// `emitshape mesh` keeps the mesh emitter.
+		if (g_emitShape != "mesh" && g_emitShape != "dyn" && g_emitShape != "tri" && !pts.empty()) {
+			Vector3 c(0, 0, 0);
+			for (const auto& p : pts) c += p;
+			c /= static_cast<float>(pts.size());
+			double C[3][3] = {};
+			for (const auto& p : pts) { const double d[3] = {p.x - c.x, p.y - c.y, p.z - c.z}; for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) C[i][j] += d[i] * d[j]; }
+			double V[3][3] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+			for (int sweep = 0; sweep < 50; ++sweep) {   // (Jacobi: V's columns the axes)
+				int p = 0, q = 1; double big = std::fabs(C[0][1]);
+				if (std::fabs(C[0][2]) > big) p = 0, q = 2, big = std::fabs(C[0][2]);
+				if (std::fabs(C[1][2]) > big) p = 1, q = 2, big = std::fabs(C[1][2]);
+				if (big < 1e-9) break;
+				const double th = 0.5 * std::atan2(2 * C[p][q], C[q][q] - C[p][p]), cs = std::cos(th), sn = std::sin(th);
+				for (int k = 0; k < 3; ++k) { const double a = C[k][p], b = C[k][q]; C[k][p] = cs * a - sn * b, C[k][q] = sn * a + cs * b; }
+				for (int k = 0; k < 3; ++k) { const double a = C[p][k], b = C[q][k]; C[p][k] = cs * a - sn * b, C[q][k] = sn * a + cs * b; }
+				for (int k = 0; k < 3; ++k) { const double a = V[k][p], b = V[k][q]; V[k][p] = cs * a - sn * b, V[k][q] = sn * a + cs * b; }
+			}
+			const bool axisSet = has("axis");
+			if (axisSet) for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) V[i][j] = (i == j);   // (a set direction: the box kept square to the model)
+			// right-handed
+			const double det = V[0][0] * (V[1][1] * V[2][2] - V[1][2] * V[2][1]) - V[0][1] * (V[1][0] * V[2][2] - V[1][2] * V[2][0]) + V[0][2] * (V[1][0] * V[2][1] - V[1][1] * V[2][0]);
+			if (det < 0) for (int k = 0; k < 3; ++k) V[k][2] = -V[k][2];
+			double lo[3] = {1e9, 1e9, 1e9}, hi[3] = {-1e9, -1e9, -1e9};
+			for (const auto& p : pts) { const double d[3] = {p.x - c.x, p.y - c.y, p.z - c.z}; for (int a = 0; a < 3; ++a) { const double u = d[0] * V[0][a] + d[1] * V[1][a] + d[2] * V[2][a]; lo[a] = std::min(lo[a], u), hi[a] = std::max(hi[a], u); } }
+			Vector3 mid = c;
+			for (int a = 0; a < 3; ++a) { const double m = (lo[a] + hi[a]) / 2; mid.x += m * V[0][a], mid.y += m * V[1][a], mid.z += m * V[2][a]; }
+			auto bn = std::make_unique<NiNode>();
+			bn->name.get() = "EmitBox_" + y.name;
+			bn->flags = 14;
+			MatTransform bt; bt.translation = mid;
+			for (int i = 0; i < 3; ++i) bt.rotation[i] = Vector3(V[i][0], V[i][1], V[i][2]);
+			bn->SetTransformToParent(bt);
+			const uint32_t bnId = H.AddBlock(std::move(bn));
+			auto* bnode = H.GetBlock<NiNode>(bnId);
+			bnode->name.SetIndex(H.AddOrFindStringId(bnode->name.get()));
+			H.GetBlock<NiNode>(ndId2)->childRefs.AddBlockRef(bnId);
+			for (auto& mr : ps->modifierRefs) {
+				auto* me = dynamic_cast<NiPSysMeshEmitter*>(H.GetBlock<NiPSysModifier>(mr));
+				if (!me) continue;
+				auto be = std::make_unique<NiPSysBoxEmitter>();
+				static_cast<NiPSysEmitter&>(*be) = *me;
+				be->name = me->name;
+				be->width = std::max(2.0f, float(hi[0] - lo[0])), be->height = std::max(2.0f, float(hi[1] - lo[1])), be->depth = std::max(2.0f, float(hi[2] - lo[2]));
+				be->emitterNodeRef.index = bnId;
+				if (axisSet) {
+					Vector3 ax = me->emissionAxis; ax.Normalize();
+					be->declination = std::acos(std::clamp(ax.z, -1.0f, 1.0f)), be->planarAngle = std::atan2(ax.y, ax.x);
+					be->declinationVariation = std::max(be->declinationVariation, 0.25f), be->planarAngleVariation = 3.14159f;
+				} else be->declination = 0.0f, be->declinationVariation = 3.14159f, be->planarAngle = 0.0f, be->planarAngleVariation = 3.14159f;
+				const uint32_t beId = H.AddBlock(std::move(be));
+				if (auto* bb = H.GetBlock<NiPSysBoxEmitter>(beId)) { std::vector<NiStringRef*> ss; bb->GetStringRefs(ss); for (auto* st : ss) st->SetIndex(H.AddOrFindStringId(st->get())); }
+				mr.index = beId;
+				break;
+			}
+		}
 		if (auto* pd = H.GetBlock<NiPSysData>(ps->psysDataRef)) {
 			auto& n = DataAcc::Count(pd);
 			printf("  %s: particle buffer %u", y.name.c_str(), n);
@@ -252,6 +348,9 @@ int main(int argc, char** argv)
 		if (auto* es = H.GetBlock<BSEffectShaderProperty>(ps->shaderPropertyRef)) {
 			if (y.str.count("tex")) es->sourceTexture.get() = y.str["tex"];
 			if (has("bright")) es->baseColorScale = num("bright", 0, 1);
+			// (Dec 21, his game: a donor's palette gradient recoloured ours - the Glacier's rime mist came out vampire-red): a system we
+			// colour ourselves draws its texture's grey in our colours, never through the donor's palette
+			if (has("c1") && !has("keeppal")) es->greyscaleTexture.get().clear(), es->shaderFlags1 &= ~0x30u;
 			es->controllerRef.Clear();   // (the donor's fades over its one burst: off - a weapon's look never ends)
 		}
 		// its controllers: on their own and forever - the birth rate and the emitter's on/off constants
