@@ -1374,7 +1374,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (the game starts no controllers on a held weapon: src/WeaponFx.cpp now starts them once per model in the hand); and every psysgraft node
   was named PSYS_PSYS_<..>, so the tier/fight gate never matched (fixed in psysgraft) - build ad08849b.
   Then: the held weapon's systems hang deeper than the host's children (HandPsys finds them anywhere under WEAPON/SHIELD), and their
-  controllers are run each frame on our own app-time clock (AppInit counted from the game's start ran it far negative).
+  the real cause (build 69228c9): a held system starts empty, its bound radius 0, so the engine never drew it and so never ran it -
+  every held PSYS_ system is now drawn always (kAlwaysDraw, as the cloak is); in game they run (bound ~40, ticking). Seen on the first
+  night clip: the sickle's bubbles drift off to one side of the blade (check the emitter box's place), and the struck zombie's acid shows
+  as a big soft green blob (breaks "no glowing balls") - both still to fix.
 - **The menu's question cards (Dec 21, 15:40):** "Can you make these cards on the main menu smaller and make sure the stone behind the
   selected choice is centered with the text and clearly visible. Make sure this change effects any other pop up cards that have this same
   look" - on the new menu TmAsk/TmChoose are smaller (title 1.5u, choices 1.3u, margins 2u, the slab ending under the choices); the stone
