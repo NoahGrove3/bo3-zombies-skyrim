@@ -1383,6 +1383,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   look" - on the new menu TmAsk/TmChoose are smaller (title 1.5u, choices 1.3u, margins 2u, the slab ending under the choices); the stone
   bar's own middle (row 163 of its picture, not 145) on the capitals' middle everywhere it shows (the question cards, the menu words,
   every TmWord page), with a soft shadow under it, its glow steadier and a thin green edge so it stands off the dark panel.
+- **Weapon effects, a new way (Dec 21, 16:23):** "the particles themselves don't look bad. The shape of them don't look good, and they're
+  more on my hand than they're on the weapon. And the slowly circulating strings rotating around the blade, I want to get rid of ... One thing
+  I do want to keep are the engravings on the weapons should glow. So if there's dragon language, they should glow, just like how the Dragon
+  Slayer's runic symbols glow, and Alduin's Bane." His picks: the circling strands and bands gone from **Every weapon** (the Bane's spirals and
+  the Necromancer smoke too); a weapon's effect made of **Glowing engravings, Particles off the edge** (staying on the blade as it moves),
+  **Swing trail** (only while swinging) and **Element in cracks**; previews **Blender** ("Im gonna game so use C" - rendered here, not on his
+  PC); each effect from **his words only** (he describes it, I build it, he marks Keep/Redo).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
