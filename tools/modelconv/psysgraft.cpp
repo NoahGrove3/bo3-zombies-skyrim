@@ -174,7 +174,8 @@ int main(int argc, char** argv)
 			root->childRefs.RemoveBlockRef(NIF_NPOS);
 			auto* sh = w.GetShader(em);
 			if (sh) { const uint32_t sid = w.GetBlockID(sh); em->ShaderPropertyRef()->Clear(); H.DeleteBlock(sid); }
-			em->flags |= 1u;
+			// (never hidden: Skyrim's own emitter meshes are left shown with no shader - a hidden one births nothing in game, Dec 21)
+			em->flags &= ~1u;
 			node->childRefs.AddBlockRef(w.GetBlockID(em));
 		}
 		const uint32_t emId = w.GetBlockID(em);
@@ -251,6 +252,8 @@ int main(int argc, char** argv)
 		// its controllers: on their own and forever - the birth rate and the emitter's on/off constants
 		for (auto* c = H.GetBlock<NiTimeController>(ps->controllerRef); c; c = H.GetBlock<NiTimeController>(c->nextControllerRef)) {
 			c->targetRef.index = psId;
+			// (the update controller kept exactly as Skyrim has it - clamped, 0..0: looped over 0..1 its time ran backwards each second)
+			if (dynamic_cast<NiPSysUpdateCtlr*>(c)) continue;
 			c->flags = static_cast<uint16_t>((c->flags & ~0x6u) | 0x8u);   // (active, looping)
 			c->startTime = 0.0f, c->stopTime = std::max(c->stopTime, 1.0f);
 			if (auto* ic = dynamic_cast<NiInterpController*>(c)) ic->managerControlled = false;
