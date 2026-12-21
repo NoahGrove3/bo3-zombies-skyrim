@@ -2564,7 +2564,7 @@ namespace coa
 		// showed, the javelin's burst too) our one-shot particle effects (tools/impactfx.py, the altar's kit) stand in the world as placed
 		// models, as the seal's rising does: the game runs their particle systems, every co-op player sees them, and they are taken away
 		// once their particles have died
-		struct PsysFx { RE::ObjectRefHandle h; float left; RE::NiPoint3 at; float scale; bool posed = false; };
+		struct PsysFx { RE::ObjectRefHandle h; float left; RE::NiPoint3 at; float scale; bool posed = false; float age = 0; bool told = false; std::string model; };
 		std::vector<PsysFx> g_psysFx;
 		bool IsPsysFx(const std::string& a_model)
 		{
@@ -2582,7 +2582,7 @@ namespace coa
 			(void)Spellcraft::LoadPath(a_model);
 			if (auto r = PlaceAtPoint(ModelActivator(a_model), a_at)) {
 				r->GetReferenceRuntimeData().refScale = static_cast<std::uint16_t>(std::clamp(a_scale, 0.1f, 9.0f) * 100.0f);
-				g_psysFx.push_back({ r->GetHandle(), std::max(a_life, 2.5f), a_at, a_scale });
+				g_psysFx.push_back({ r->GetHandle(), std::max(a_life, 2.5f), a_at, a_scale, false, 0.0f, false, a_model });
 			}
 		}
 		void TickPsysFx(float a_delta)
@@ -2601,6 +2601,25 @@ namespace coa
 						return RE::BSVisit::BSVisitControl::kContinue;
 					});
 					RE::NiTimeController::StartAnimations(r->Get3D());
+				}
+				f.age += a_delta;
+				// (Dec 21, his game: Skyrim's own effect drew from its archive but the same file as a loose file never did - where it stands, what holds
+				// it, what's culled and how many particles live, logged once a second into its life)
+				if (r && !f.told && f.age > 1.0f) {
+					f.told = true;
+					auto* o = r->Get3D();
+					logger::info("psysfx: '{}' 3D {} parent '{}' world ({:.0f},{:.0f},{:.0f}) x{:.2f} bound r{:.0f} culled {} disabled {} 3Dloaded {}", f.model, o ? o->name.c_str() : "-",
+						o && o->parent ? o->parent->name.c_str() : "-", o ? o->world.translate.x : 0.0f, o ? o->world.translate.y : 0.0f, o ? o->world.translate.z : 0.0f,
+						o ? o->world.scale : 0.0f, o ? o->worldBound.radius : 0.0f, o ? o->GetAppCulled() : false, r->IsDisabled(), r->Is3DLoaded());
+					if (o) RE::BSVisit::TraverseScenegraphObjects(o, [](RE::NiAVObject* x) {
+						if (auto* ps = netimmerse_cast<RE::NiParticleSystem*>(x)) {
+							std::string chain; for (auto* p = x->parent; p && chain.size() < 120; p = p->parent) chain += std::string(p->name.c_str()) + (p->GetAppCulled() ? "(culled)<" : "<");
+							int ctl = 0; for (auto* c = x->GetControllers(); c; c = c->next.get()) ++ctl;
+							logger::info("psysfx:   psys '{}' culled {} world ({:.0f},{:.0f},{:.0f}) bound r{:.0f} ctls {} up {}", x->name.c_str(), x->GetAppCulled(),
+								x->world.translate.x, x->world.translate.y, x->world.translate.z, x->worldBound.radius, ctl, chain);
+						}
+						return RE::BSVisit::BSVisitControl::kContinue;
+					});
 				}
 				if (f.left > 0) continue;
 				if (r) r->Disable(), r->SetDelete(true);
