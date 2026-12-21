@@ -1353,6 +1353,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   (Gun::StartFromNow, build 912d8d9 installed). After all three, the impacts and altar motes fire in game but read as a few faint specks:
   their sizes, counts and brightness need calibrating against the approved previews (his pick "Match my previews", then a reel before
   the 114 other models go in). Seen too: the Riverwood altar's pillars and platform read pale/white at night, the preview's dark stone.
+  The fourth cause (Dec 21, his "please continue until it's done"): the game never emitted from a mesh emitter of ours, of any kind (BSTriShape,
+  BSDynamicTriShape, NiTriShape) - every birth at the system's middle, one bright blob. psysgraft now swaps it for a box emitter laid along
+  the points' own spread (principal axes - a blade's points a thin box along the blade; `emitshape mesh` keeps the mesh), and applies an
+  in-game calibration (`gamecal 0` off): the fine kinds (size under 6) 2.5x the size, 2.5x the brightness, 4x the count; the big soft ones
+  as written (5x made the flame cores glowing balls and the cloak's embers soft balls near the camera). A system we colour no longer draws
+  through its donor's palette gradient (the Glacier's rime mist came out vampire-red). All 114 particle models rebuilt and installed
+  (e2ad9ec1); the altar's pillars and platform darkened again (x^1.6*0.52) - at Riverwood by night now charcoal with the blue runes standing
+  out. In-game reel filmed (clips\reel_impacts.mp4): every effect fires and spreads; how big they should read is his call.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
