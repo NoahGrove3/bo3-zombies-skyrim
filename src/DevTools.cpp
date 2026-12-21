@@ -225,6 +225,18 @@ namespace coa
 				Gun::DevJavAxis(k);
 				return;
 			}
+			if (cmd == "putfx" && player) {  // putfx <model> [scale] [ahead] [up] [seconds]: one of our particle effects placed ahead of you, as the game places it
+				std::string model;
+				float scale = 1.0f, ahead = 350.0f, up = 0.0f, secs = 4.0f;
+				in >> model >> scale >> ahead >> up >> secs;
+				const float yaw = player->GetAngleZ();
+				RE::NiPoint3 at = player->GetPosition() + RE::NiPoint3{ std::sin(yaw), std::cos(yaw), 0 } * ahead;
+				if (float land = 0; RE::TES::GetSingleton()->GetLandHeight(at, land) && std::abs(land - at.z) < 300.0f) at.z = land;
+				at.z += up;
+				Gun::PsysFxAt(model, at, scale, 0.0f, secs);
+				logger::info("dev: putfx {} x{:.2f} at ({:.0f},{:.0f},{:.0f})", model, scale, at.x, at.y, at.z);
+				return;
+			}
 			if (cmd == "magoff") {  // magoff <x> <y> <z> | magoff off: each hand's magic node at that place in the hand's own frame
 				std::string a;
 				in >> a;
@@ -1257,16 +1269,6 @@ namespace coa
 				float side = 0;
 				in >> path >> root >> side;
 				Gun::DevFx(path, root, side);
-			} else if (cmd == "putfx" && player) {  // putfx <model> [scale] [ahead] [up] [seconds]: one of our particle effects placed ahead of you, as the game places it
-				std::string model;
-				float scale = 1.0f, ahead = 350.0f, up = 0.0f, secs = 4.0f;
-				in >> model >> scale >> ahead >> up >> secs;
-				const float yaw = player->GetAngleZ();
-				RE::NiPoint3 at = player->GetPosition() + RE::NiPoint3{ std::sin(yaw), std::cos(yaw), 0 } * ahead;
-				if (float land = 0; RE::TES::GetSingleton()->GetLandHeight(at, land) && std::abs(land - at.z) < 300.0f) at.z = land;
-				at.z += up;
-				Gun::PsysFxAt(model, at, scale, 0.0f, secs);
-				logger::info("dev: putfx {} x{:.2f} at ({:.0f},{:.0f},{:.0f})", model, scale, at.x, at.y, at.z);
 			} else if (cmd == "look") {  // look <model> [w|x|h] [scale] [pal|-] [seconds]
 				std::string model, mode = "w", pal = "-";
 				float scale = 1.0f, secs = 4.0f;
