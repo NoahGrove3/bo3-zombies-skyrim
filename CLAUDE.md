@@ -1418,6 +1418,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   "where the beam connects to the wand needs to look much cleaner like the particles floating around while idle should flow towards the
   beam smoothly"; its make-up **Core + strands round it** (a bright inner core, the six coloured strands wrapping round it); **Fine motes
   along it** (the six colours peeling off as it flows); the lightning arc **Remove it** (only the six poisons).
+  Built (4f8ab34): a pale core (0.35) with the six strands (0.2, full colours) wound round it at 0.9 - 21 turns a 256-unit piece (a 6-turn
+  braid read as straight stripes), opening out over 15 units from the ball; motes of the six colours along each piece; while it pours, the
+  six colours' motes drawn in from round the ball to where the beam leaves (PSYS_cast_in_*, psysgraft `attract`: spherical gravity); held
+  beams' particle systems started and always drawn (HBeamLay). Reel sent ("Catalyst Wand beam round 2.mp4"); install set alch_dec21.zip.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
