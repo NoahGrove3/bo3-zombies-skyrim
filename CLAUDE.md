@@ -1317,6 +1317,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the altar freeing it; Echo Shards counting; Voice of the Mountain's old grip glow/flow shells dropped (white blotches on the shaft);
   the Giant's Toe Club's backdrop filled from its wood (tools/debackdrop.py). Seen: the banners and lore cards being off means the main
   egg's wins and "THE CURSE OF ALDUIN IS BROKEN" never show on screen - to ask him; the Echo of Alduin is drawn at half size (0.68).
+- **His answers after the test (Dec 20, ~21:30, his picks):** "Show main story moments as well as city freed and dragon priest falls" -
+  Hud::Moment (a whisper card, shown with banners off): every main-egg banner (src/CurseMain.inl), the Echo of Alduin's waking and the
+  ending card, "LAY A HAND ON <CITY>'S ECHO ALTAR" and "<CITY> IS FREE" (the Priest's fall already shows on its Slain card); the old
+  Apocalypse stand-ins **Remove unused, list used** (29 commented out of fxmap.ini; the 35 still referenced listed for him); the Echo of
+  Alduin **Full size or bigger** (keeps its 1.35 - Director::IsEchoOfAlduin skips the world's dragon halving); the Alchemist Set: "The
+  alchemist set bonus is supposed to be every debuff caused from the sickle last 10s longer", then **Signature only** and **Grows: +4 / +7
+  / +10 s**, Base **+2 s** - the signature's extra time now comes with the set (Gun::DebuffExtra: Base 2, I 4, II 7, III 10; no set, none).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
