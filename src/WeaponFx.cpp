@@ -733,12 +733,7 @@ namespace coa::WeaponFx
 				if (static std::unordered_set<RE::NiAVObject*> started; !started.contains(host)) {
 					if (started.size() > 64) started.clear();
 					started.insert(host);
-					// (app time, counted by our own clock below - AppInit counted from the game's start time ran our clock far negative)
-					for (auto* ps : HandPsys(p->Get3D(a_view == 1), hand == 1))
-						RE::BSVisit::TraverseScenegraphObjects(ps, [](RE::NiAVObject* x) {
-							for (auto* c = x->GetControllers(); c; c = c->next.get()) c->flags.reset(RE::NiTimeController::Flag::kAnimType_Mask);
-							return RE::BSVisit::BSVisitControl::kContinue;
-						});
+					Gun::StartFromNow(host);
 					if (static int told = 0; told++ < 12) logger::info("weaponfx: controllers started on {} ({} view)", held->GetName(), a_view == 1 ? "1st" : "3rd");
 				}
 				// (Dec 21, started and still still: nothing advances a held weapon's controllers - placed models are run by the game's own
@@ -749,8 +744,11 @@ namespace coa::WeaponFx
 					const float t = clock[a_view == 1][hand];
 					const auto psysAll = HandPsys(p->Get3D(a_view == 1), hand == 1);
 					for (auto* ch : psysAll) {
-						RE::BSVisit::TraverseScenegraphObjects(ch, [t](RE::NiAVObject* x) {
-							for (auto* c = x->GetControllers(); c; c = c->next.get()) c->flags.reset(RE::NiTimeController::Flag::kAnimType_Mask), c->Update(t);
+						// (Dec 21, the diagnostic: a held system's bound sat at radius 0 - the engine skips what it doesn't draw, so a system that
+						// starts empty is never drawn and never run; the cloak, drawn always, ran) every held system drawn always, like the cloak
+						(void)t;
+						RE::BSVisit::TraverseScenegraphObjects(ch, [](RE::NiAVObject* x) {
+							if (!x->GetFlags().all(RE::NiAVObject::Flag::kAlwaysDraw)) x->GetFlags().set(RE::NiAVObject::Flag::kAlwaysDraw);
 							return RE::BSVisit::BSVisitControl::kContinue;
 						});
 					}
