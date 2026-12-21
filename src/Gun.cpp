@@ -2341,7 +2341,12 @@ namespace coa
 		{
 			switch (a_kind) {
 			case kDebuffParalysis: case kDebuffFrenzy: case kDebuffFrozen: case kDebuffShock: case kDebuffDrain: return 0.0f;
-			default: return Classes::Get() == coffer::kAlchemist ? 10.0f : 0.0f;
+			default: {   // (Dec 20, his picks: the signature's +10 s grows with the Alchemist Set - Base +2, Tier I +4, II +7, III +10)
+				if (Classes::Get() != coffer::kAlchemist) return 0.0f;
+				static constexpr float kBySet[4] = { 2.0f, 4.0f, 7.0f, 10.0f };
+				const int t = Kit::ArmourTier(coffer::kAlchemist);
+				return t < 0 ? 0.0f : kBySet[std::min(t, 3)];
+			}
 			}
 		}
 		// (Noah: "the heavy attack for Sealbreaker doesn't do anything" - with Precision and MCO the hit's power-attack flag never

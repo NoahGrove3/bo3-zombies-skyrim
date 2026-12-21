@@ -4619,7 +4619,7 @@ namespace coa::Classes
 		static const Card kSets[] = {
 			{ "Necromancer Set", "The Necromancer's robes.", { "Tier I: your summons take 20% less harm.", "Tier II: you can hold one more summon.", "Tier III: your summons' kills heal you." } },
 			{ "Battle-mage Set", "The Battle-mage's robes.", { "Tier I: spells cost 10% less.", "Tier II: magicka returns faster.", "Tier III: spells cost 25% less." } },
-			{ "Alchemist Set", "The Alchemist's armour.", { "Tier I: your spells cost 15% less magicka.", "Tier II: your spells reach 20% wider.", "Tier III: each spell kill heals you 2%." } },
+			{ "Alchemist Set", "The Alchemist's armour. Every debuff you lay on the dead lasts longer: 2 s at Base.", { "Tier I: debuffs last 4 s longer.", "Tier II: debuffs last 7 s longer.", "Tier III: debuffs last 10 s longer." } },
 			{ "Spellsword Set", "The Spellsword's plate.", { "Tier I: you heal slowly while fighting.", "Tier II: blade hits restore magicka.", "Tier III: your blade hits 15% harder." } },
 		};
 		std::string want;

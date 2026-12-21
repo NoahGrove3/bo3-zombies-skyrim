@@ -797,7 +797,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 				  "Fireball \xC2\xB7 Carian Wand \xC2\xB7 Battle-mage Set" },
 				{ "ALCHEMIST", "A wanderer of the Drifter's road", IM_COL32(150, 230, 90, 255), "Every brew is a weapon.",
 				  "A rogue's acid sickle, six blade poisons cast onto it, and the Catalyst Wand",
-				  "Freed cities open a new poison each; every debuff you lay lasts 10 s longer",
+				  "Freed cities open a new poison each; every debuff you lay lasts longer - up to 10 s with the Alchemist Set",
 				  "Herbalist's Sickle \xC2\xB7 Bleed \xC2\xB7 Alchemist Set" },
 				{ "SPELLSWORD", "A Vigilant of Stendarr", IM_COL32(120, 180, 255, 255), "Steel in one hand, a spell in the other.",
 				  "The Spellbound Rapier, which takes on the spell held in your other hand",
