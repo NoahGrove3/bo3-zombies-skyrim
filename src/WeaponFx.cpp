@@ -735,6 +735,28 @@ namespace coa::WeaponFx
 							return RE::BSVisit::BSVisitControl::kContinue;
 						});
 					}
+					// (Dec 21: a look at the held weapon's systems, a few times, while they still don't show in the hand)
+					static float diag = 2.0f; static int diagN = 0;
+					if ((diag -= a_dt) <= 0 && diagN < 6) {
+						diag = 4.0f; ++diagN;
+						std::string chain; for (auto* q = host; q && chain.size() < 200; q = q->parent) chain += std::string(q->name.c_str() ? q->name.c_str() : "") + (q->GetAppCulled() ? "(c)" : "") + "<";
+						logger::info("weaponfx diag: {} view {} host '{}' world {:.0f},{:.0f},{:.0f} chain {}", held->GetName(), a_view, host->name.c_str(), host->world.translate.x, host->world.translate.y, host->world.translate.z, chain);
+						for (auto& ch : host->GetChildren()) {
+							if (!ch || !std::string_view(ch->name.c_str()).starts_with("PSYS_")) continue;
+							RE::BSVisit::TraverseScenegraphGeometries(ch.get(), [&](RE::BSGeometry* g) {
+								auto* ps = netimmerse_cast<RE::NiParticleSystem*>(g);
+								if (!ps) return RE::BSVisit::BSVisitControl::kContinue;
+								auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+								auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr;
+								auto& rd = ps->GetParticleSystemRuntimeData();
+								int nc = 0; for (auto* c = g->GetControllers(); c; c = c->next.get()) ++nc;
+								logger::info("weaponfx diag:   {} node culled {} geo culled {} bound r{:.0f} at {:.0f},{:.0f},{:.0f} world {} lastUpdate {:.2f} ctls {} scale {:.2f}",
+									g->name.c_str(), ch->GetAppCulled(), g->GetAppCulled(), g->worldBound.radius, g->worldBound.center.x, g->worldBound.center.y, g->worldBound.center.z,
+									rd.isWorldspace, rd.lastUpdate, nc, m ? m->baseColorScale : -1.0f);
+								return RE::BSVisit::BSVisitControl::kContinue;
+							});
+						}
+					}
 				}
 				// (Dec 16, his test: "its with any weapon from my mod even the wonders and stays until i unequip the weapon" - he turned
 				// invisible in third person while swinging) a weapon's particle systems whose bound has gone wild (not a number, or
