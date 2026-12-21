@@ -164,7 +164,7 @@ int main(int argc, char** argv)
 		{ std::vector<NiStringRef*> ss; ps->GetStringRefs(ss); for (auto* st : ss) st->SetIndex(H.AddOrFindStringId(st->get())); }
 		// its own node under the weapon's root: PSYS_<name>
 		auto nd = std::make_unique<NiNode>();
-		nd->name.get() = "PSYS_" + y.name;
+		nd->name.get() = y.name.rfind("PSYS_", 0) == 0 ? y.name : "PSYS_" + y.name;   // (Dec 21: never PSYS_PSYS_ - src/WeaponFx.cpp gates on "PSYS_t<tier>_<i|f>")
 		nd->flags = 524302;
 		const uint32_t ndId = H.AddBlock(std::move(nd));
 		auto* node = H.GetBlock<NiNode>(ndId);

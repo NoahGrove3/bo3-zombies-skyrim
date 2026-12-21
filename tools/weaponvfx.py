@@ -94,9 +94,10 @@ LOOK = {
                S('streak', 'edge', 3, 8, (0.5, 0.15), (0.12, 0.04), (7, 3), 1, (0.65, 0.55, 1.0), 1.0, tier=3, world=True, hot=1.6, name='el4filaments'),
                S('streak', 'edge', 6, 14, (0.4, 0.12), (0.1, 0.03), (12, 5), 0, (0.88, 0.92, 0.95), 0.8, world=True, axis=UP, decl=(0.1, 0.1), name='el5gusts'),
                S('mote', 'edge', 5, 12, (0.9, 0.3), (0.14, 0.05), (6, 3), 0, (0.8, 0.78, 0.72), 0.8, tier=3, world=True, name='el5dust')],
-    'sickle': [S('mote', 'crack', 10, 22, (0.8, 0.3), (0.28, 0.1), (3, 2), 6, GREEN, 0.9, world=True, axis=UP, decl=(0.3, 0.3), name='bubbles'),
-               S('mist', 'edge', 5, 12, (1.2, 0.3), (1.1, 0.3), (3, 2), 4, GREEN, 0.22, world=True, name='vapour'),
-               S('mote', 'crack', 6, 16, (0.35, 0.1), (0.2, 0.06), (10, 6), 0, (0.6, 1.0, 0.4), 1.0, tier=3, hot=1.8, name='pops')],
+    # (Dec 21, his pick "Bubbling acid on blade": fine green bubbles rising off the edge and popping, a thin green vapour; grows each tier)
+    'sickle': [S('mote', 'edge', 12, 26, (1.1, 0.3), (0.5, 0.15), (1.2, 0.8), 5, GREEN, 1.0, world=True, axis=UP, decl=(0.5, 0.3), hot=1.6, name='bubbles'),
+               S('mist', 'edge', 4, 9, (1.4, 0.3), (0.9, 0.25), (1.5, 1), 3, (0.45, 0.95, 0.35), 0.16, world=True, name='vapour'),
+               S('mote', 'edge', 8, 18, (0.25, 0.08), (0.35, 0.1), (5, 3), 0, (0.7, 1.0, 0.5), 1.0, tier=3, hot=1.8, name='pops')],
     'carianwand': [S('mote', 'top', 14, 30, (1.5, 0.4), (0.22, 0.08), (2, 1.5), -9, BLUE, 0.95, world=True, name='starfall'),
                    S('mote', 'top', 5, 12, (0.5, 0.2), (0.4, 0.1), (1, 1), 0, (0.85, 0.92, 1.0), 1.0, tier=3, hot=2.0, name='glints')],
     'necroscythe': [S('mist', 'edge', 7, 18, (1.4, 0.3), (0.9, 0.25), (8, 3), 0, VIOLET, 0.3, axis=UP, decl=(0.25, 0.2), name='soulwisps'),
@@ -216,7 +217,8 @@ def systems(key, pts):
     looks += fine
     if not looks: return out
     first = next((l for l in looks if l['kit'] == 'mote'), looks[0])
-    adds = [] if key == 'rapier' else [dict(first, kit='streak', idle=max(3, first['idle'] * 0.8), fight=max(8, first['fight'] * 1.6), life=(0.5, 0.15),
+    # (the sickle's acid: no streak lines - Dec 21)
+    adds = [] if key in ('rapier', 'sickle') else [dict(first, kit='streak', idle=max(3, first['idle'] * 0.8), fight=max(8, first['fight'] * 1.6), life=(0.5, 0.15),
                  size=(first['size'][0] * 0.55, first['size'][1] * 0.3), speed=(first['speed'][0] * 2.2 + 5, first['speed'][1] * 1.5 + 2),
                  alpha=1.0, hot=first['hot'] + 0.3, world=True, name='streaks')]
     for s in looks + adds:

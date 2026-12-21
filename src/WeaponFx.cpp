@@ -714,6 +714,14 @@ namespace coa::WeaponFx
 				if (!held || !held->IsWeapon()) continue;
 				auto* host = Host(p->Get3D(a_view == 1), nullptr, hand == 1);
 				if (!host) continue;
+				// (Dec 21, the sickle's bubbles in his game: a placed copy of the model ran its particles, the one in the hand never did - a
+				// held weapon's controllers are never started by the game) each new model in the hand has its controllers started once
+				if (static std::unordered_set<RE::NiAVObject*> started; !started.contains(host)) {
+					if (started.size() > 64) started.clear();
+					started.insert(host);
+					Gun::StartFromNow(host);
+					if (static int told = 0; told++ < 12) logger::info("weaponfx: controllers started on {} ({} view)", held->GetName(), a_view == 1 ? "1st" : "3rd");
+				}
 				// (Dec 16, his test: "its with any weapon from my mod even the wonders and stays until i unequip the weapon" - he turned
 				// invisible in third person while swinging) a weapon's particle systems whose bound has gone wild (not a number, or
 				// far past the weapon - particles strewn through the world) carry the whole body's bound with them, and the game
