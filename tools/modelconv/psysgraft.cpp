@@ -88,9 +88,12 @@ int main(int argc, char** argv)
 	if (g_gameCal) for (auto& y : spec) {
 		auto sz = y.num.find("size");
 		if (sz == y.num.end() || sz->second.empty() || sz->second[0] >= 6.0f) continue;
-		for (auto& v : sz->second) v *= 3.75f;
-		if (auto r = y.num.find("rate"); r != y.num.end() && !r->second.empty()) r->second[0] *= 4.0f;
-		if (auto m = y.num.find("max"); m != y.num.end() && !m->second.empty()) m->second[0] = std::min(4000.0f, m->second[0] * 4.0f);
+		// (Dec 21, the sickle's tiers in his game: a strip system's trail grows with its size - at 3.75x they drew as long laser lines)
+		const bool strip = y.donor.find("healmystcon") != std::string::npos || y.donor.find("paralyzetarget") != std::string::npos;
+		const float ks = strip ? 1.5f : 3.75f, kc = strip ? 1.5f : 4.0f;
+		for (auto& v : sz->second) v *= ks;
+		if (auto r = y.num.find("rate"); r != y.num.end() && !r->second.empty()) r->second[0] *= kc;
+		if (auto m = y.num.find("max"); m != y.num.end() && !m->second.empty()) m->second[0] = std::min(4000.0f, m->second[0] * kc);
 		auto b = y.num.find("bright");
 		if (b != y.num.end() && !b->second.empty()) b->second[0] *= 1.3f; else y.num["bright"] = {1.3f};
 	}

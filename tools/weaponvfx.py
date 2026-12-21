@@ -425,8 +425,9 @@ def cloak_points(n=360):
 
 # (Dec 18, from its frame: the embers read as faint white specks and the glows as soft balls - the embers larger, three times as many and
 # kept orange (less white-hot), the glow balls dropped, a few bigger flecks for depth)
-CLOAK = [S('mote', 'ring', 80, 80, (2.0, 0.7), (0.8, 0.3), (6, 4), 22, (1.0, 0.5, 0.16), 1.0, tier=0, world=True, hot=1.25, name='embers'),
-         S('mote', 'ring', 14, 14, (1.6, 0.5), (1.4, 0.4), (4, 2), 16, (1.0, 0.4, 0.1), 0.9, tier=0, world=True, hot=1.15, name='flecks')]
+# (Dec 21, his "the Dragonborn cloak embers look blurry and move too fast": smaller, crisper and a slow drift up)
+CLOAK = [S('mote', 'ring', 90, 90, (2.6, 0.7), (0.38, 0.12), (1.5, 1.0), 6, (1.0, 0.5, 0.16), 1.0, tier=0, world=True, hot=1.3, name='embers'),
+         S('mote', 'ring', 14, 14, (2.2, 0.5), (0.6, 0.15), (1.0, 0.6), 4, (1.0, 0.4, 0.1), 0.9, tier=0, world=True, hot=1.2, name='flecks')]
 
 
 def cloak_systems():
