@@ -1333,6 +1333,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Shadowflame 4 s, Whisper Edge Bleed 4 s, Voice of the Mountain Slowed 4 s, Giant's Toe Club Weakened 4 s, Ward-Shield bash Paralysis 1 s,
   Sunbeam and Sun Touch Burning 4 s, Arcane Missiles Weakened 4 s, Void Rift Shadowflame 4 s, Gale Touch Slowed 3 s (Classes::Lay*).
   Not picked: Wandering Star, Bonereaper.
+- **Apocalypse stand-ins replaced (Dec 20, 22:22, his picks):** "any that aren't old I want them replaced in the alters particle style with
+  fine high quality particles at 60fps for explosions impacts. My mod should have all its own weapon visuals not reliant on other mods and
+  these visuals need to be the highest quality possible with 4k textures and 60fps with slight motion blur and make sense for what the
+  weapon does" - **Build all 16 as listed** (15 live; the Arcane Familiar's burst is never reached), **Streaks on fast ones**
+  (tools/impactfx.py; every apocnew line out of fxmap.ini; hooks in Gun.cpp PriestHit, Tablet riverstone/wyrmtooth/Rimewick). Filmed in
+  his game (Dec 21, ~00:40): NONE of our psysgraft particle models render - not the new 15, not cyclone_frost, not shrine\cursemotes -
+  while Skyrim's own donor nifs placed the same way (Gun::PsysFxAt, dev putfx) do. So the altar-style particles (psysgraft output) have
+  likely never shown in game; tools/modelconv/psysgraft is the thing to fix next (compare a grafted nif with its donor block by block).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
