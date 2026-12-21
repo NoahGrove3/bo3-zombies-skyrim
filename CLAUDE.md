@@ -1300,6 +1300,17 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   class); "For Alduin's bane fix the hilt and textures"; "Show me a preview of dragon slayer with its fixes"; "Sharpen and fix Giant's Toe
   Club, Voice of the Mountain and Whisper Edge textures so it doesn't look bad"; the Frostmourn Rapier stays out ("Keep the forstmourn
   rapier weapon effect looks out").
+- **The 8-hour test, found and fixed (Dec 20, evening):** the Tablet's four (Whisper Edge, Piston Lance, Fallen Star, Fetish) had their
+  sheets 1024 along the weapon by 4096 across (gametablet tex) - rebuilt 4096 along, sharpened; the Bane's runes burned white once its
+  glow lit (LIVE_GAIN bane 0.55); Chain Lightning's beam now hangs on the casting hand (its start sat 1-4 m off the first-person hand -
+  HBeamAnchor reach 400 for hand beams); the Easter eggs' start and step hints went to the switched-off lore cards - now Hud::Whisper;
+  an egg step's pieces could stand in one spot (2.5 m apart now); the Carian Wand's heavy still raised the old Destruction sword's storm
+  cyclone (its art from the removed Apocalypse mod) - gone; the spell's Bonelord was never counted in the 4 summon places - it is now;
+  Dear Diary's card drew the debuff rows over DAMAGE / WEIGHT - now above the card; stuck zombies crumble after 3 set-downs; the trial
+  pieces' placement (Purge the Rot 5 of 5, Capture the Stones 3 of 3; Curse::Tick 3.6 s a minute -> 0.3 s). Played to the end: all four
+  Easter eggs (eggnext), Riverwood's Simon-says (3 rounds, a wrong stone restarts), the Altar's Challenge count, Hold the Light, night 1.
+  Dev: facestone <0-6>, mainto <bell|summit|glyphN|dialN|skullN>, turn. Still in fxmap.ini: 64 lines pointing at the removed Apocalypse
+  spell mod (apocnew\...) - none seen firing after the Carian fix; to ask him.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
