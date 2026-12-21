@@ -1400,6 +1400,17 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   of the poison [coats]. So on the Catalyst['s] model inside of the glass ball at the head of the wand, it should have the 6 poison liquids
   mixing together, and they should mix faster and bubble when it's being casted. And I also think the particle effects should surround the
   outside of the glass ball in all 6 of the colors."
+  Built (Dec 21, 7cfc2c4 - tools/sicklelook.py on the game's own sickle model; tools/catalystlook.py on the game's own wand): the sickle's
+  strands and old particles gone; its glass's cutting edge one clean curve ground keen (`keen`); its glow map dark (Base just the weapon);
+  Sickle_glow - the knotwork's outlines and the glass's veins read off its own texture, pulsing green (Tier I); PSYS_t2_* acid mist and
+  fine motes born on those runes and cracks, in 7 small boxes (k-means of the glowing texels - one box over the whole crescent had put
+  the births in its hollow, by the hand), in the blade's own space so they stay on it (Tier II); Sickle_edge_et3 the edge lit (Legendary);
+  everything white, coloured by its shader's base colour - green, or the coat's (src/WeaponFx.cpp); the coats' own blade and particles
+  (CoatLook) no longer hung. The struck one's acid: fine motes (fx/poison_acid_hit/body.nif) in place of the chaurus shader's green blob.
+  The Catalyst: three nested liquid shells of the six poisons' colours (Flpswirl0..2) turning faster while it pours, bubbles inside only
+  then (PSYS_cast_bubbles), each poison's motes round the ball; its beam's six strands the six poisons (grad_<poison>.dds); its touch the
+  six poisons' own (AlchSpells PoisonTouch, every 0.5 s while held). Previews: tools/blendlook.py (Blender, the game's model, the same
+  masks and emitter boxes - one turn rendered, every tier and colour composed from its passes).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

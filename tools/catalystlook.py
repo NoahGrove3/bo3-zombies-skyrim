@@ -73,9 +73,9 @@ def wand():
     run(TOOLS / 'fxwrite', job)
     # the six liquids mixing inside the ball
     L = []
-    sphere(L, 'Flpswirl0', 'Effects\\swirltile.dds', R * 0.86, 1.5, 2.6, 4.0, 0.85, 1.0, 0.0)
-    sphere(L, 'Flpswirl1', 'Effects\\swirltile.dds', R * 0.68, 1.4, -3.4, 5.5, 0.80, -1.4, 0.33)
-    sphere(L, 'Flpswirl2', 'Effects\\MagicCausticTile.dds', R * 0.48, 1.2, 1.8, -3.0, 0.75, 2.2, 0.66)
+    sphere(L, 'Flpswirl0', 'Effects\\swirltile.dds', R * 0.86, 0.75, 2.6, 4.0, 0.85, 1.0, 0.0)
+    sphere(L, 'Flpswirl1', 'Effects\\swirltile.dds', R * 0.68, 0.65, -3.4, 5.5, 0.80, -1.4, 0.33)
+    sphere(L, 'Flpswirl2', 'Effects\\MagicCausticTile.dds', R * 0.48, 0.55, 1.8, -3.0, 0.75, 2.2, 0.66)
     j = WORK / 'ball.job'; j.write_text(f'base {tmp}\nout {tmp}\n' + '\n'.join(L) + '\n')
     run(TOOLS / 'fxwrite', j)
     # the poisons' motes round the ball (always: a calm drift; more in a fight), and the bubbles inside it (only while casting)
@@ -113,7 +113,9 @@ def beam():
     tex = {'bleed': 'Effects\\CloudTileLight.dds', 'weakness': 'Effects\\FXpuffsTile.dds', 'fireoil': 'Effects\\FXFireScrollTileGrey.dds',
            'drain': 'Effects\\CloudTileLight.dds', 'paralysis': 'Effects\\ShockTile01.dds', 'frenzy': 'Effects\\FXpuffsTile.dds'}
     # name, texture, gradient, strand radius, alpha, brightness, scroll
-    CB.STRANDS = tuple((f'Cat{nm.capitalize()}', tex[nm], grad(nm, col), 2.1, 0.9, 1.5, 0.4 + 0.15 * k) for k, (nm, col) in enumerate(POISONS))
+    # ("mixing and intertwining": three turns of the braid a piece, the strands thinner and wound closer - one piece is 256 units)
+    CB.TWIST = 3.0; CB.BRAID_R = 3.0
+    CB.STRANDS = tuple((f'Cat{nm.capitalize()}', tex[nm], grad(nm, col), 1.5, 0.9, 1.6, 0.4 + 0.15 * k) for k, (nm, col) in enumerate(POISONS))
     CB.main()
 
 

@@ -183,7 +183,7 @@ def compose(work, layers_on, tints, systems_frames, clip, t0, title, sub, out_fr
             k = lo + (hi - lo) * 0.5 * (1 - math.cos(2 * math.pi * t / per)) if per else hi
             col = np.array(tints[ln])
             glow = e[..., None] * col * gain * k
-            add += glow + cv2.GaussianBlur(glow, (0, 0), max(1.5, RES / 260)) * 0.9
+            add += glow * 0.8 + cv2.GaussianBlur(glow, (0, 0), max(1.5, RES / 300)) * 0.45
         if systems_frames is not None:
             M = clip[f]
             for p, size, a, kind, s in systems_frames[f]:
@@ -222,7 +222,7 @@ def sickle():
     glow = np.load(W_ / 'glow.npy').astype(np.float32)
     edge = np.load(W_ / 'edgemask.npy').astype(np.float32)
     work = OUT / 'sickle'
-    os.environ.setdefault('FOCUS', '29,17')
+    os.environ.setdefault('FOCUS', '27,25')
     if not (work / 'clip.npy').exists() or os.environ.get('REDO'):
         render_passes('sickle', nif, {'glow': (glow, 'sickle_0_d'), 'edge': (edge, 'sickle_0_d')})
     clip = np.load(work / 'clip.npy')
@@ -241,11 +241,11 @@ def sickle():
     t2 = [s for s in systems]
     idle = [s for s in t2 if s['when'] == 'i']
     seg = [('Base', 'just the weapon', {}, None, GREEN),
-           ('Tier I', 'symbols and cracks pulse a green glow', {'glow': (1.0, (2.8, 0.18, 1.7))}, None, GREEN),
-           ('Tier II', '+ acid mist and particles from the cracks and runes', {'glow': (1.0, (2.8, 0.18, 1.7))}, idle, GREEN),
-           ('Legendary', '+ the blade edge glows acid green', {'glow': (1.0, (2.8, 0.18, 1.7)), 'edge': (1.6, (3.6, 0.75, 1.25))}, idle, GREEN)]
+           ('Tier I', 'symbols and cracks pulse a green glow', {'glow': (1.0, (2.8, 0.15, 1.25))}, None, GREEN),
+           ('Tier II', '+ acid mist and particles from the cracks and runes', {'glow': (1.0, (2.8, 0.15, 1.25))}, idle, GREEN),
+           ('Legendary', '+ the blade edge glows acid green', {'glow': (1.0, (2.8, 0.15, 1.25)), 'edge': (1.3, (3.6, 0.75, 1.25))}, idle, GREEN)]
     for name, col in COATS:
-        seg.append((f'Legendary + {name} coat', 'the same effects in the coat\'s colour', {'glow': (1.0, (2.8, 0.18, 1.7)), 'edge': (1.6, (3.6, 0.75, 1.25))}, idle, col))
+        seg.append((f'Legendary + {name} coat', 'the same effects in the coat\'s colour', {'glow': (1.0, (2.8, 0.15, 1.25)), 'edge': (1.3, (3.6, 0.75, 1.25))}, idle, col))
     for i, (title, sub, lay, sysl, col) in enumerate(seg):
         sf = None
         if sysl is not None:
@@ -258,6 +258,148 @@ def sickle():
     print('reel', path)
 
 
+# ------------------------------------------------------------------ the Catalyst Wand
+def catalyst_passes():
+    """the wand turning; two renders a frame - at rest and pouring - each with its glass ball see-through and the six poisons' liquids
+    inside it (three nested shells, as tools/catalystlook.py writes them, their swirl turning faster as it pours), and pouring, the
+    beam's six strands braided out of the ball"""
+    import bpy
+    import blendturn as BT, catalystlook as CL
+    BT.RES = RES; BT.SPP = SPP; BT.OUT = OUT
+    os.environ['FOCUS'] = '24,24'
+    piv, work = BT.scene_for('catalyst', 'alchemist/catalystwand.nif')
+    sc = bpy.context.scene
+    parts = [o for o in sc.objects if o.type == 'MESH']
+    for o in parts:   # (the glass ball: see-through, as the game draws it)
+        for sl in o.material_slots:
+            m = sl.material
+            if m is None or not m.node_tree: continue
+            imgs = [n_.image.filepath for n_ in m.node_tree.nodes if n_.type == 'TEX_IMAGE' and n_.image]
+            if any('glass' in pathlib.Path(i_).name for i_ in imgs):
+                bs = m.node_tree.nodes['Principled BSDF']
+                bs.inputs['Transmission Weight'].default_value = 0.92; bs.inputs['Roughness'].default_value = 0.05; bs.inputs['IOR'].default_value = 1.2
+                bs.inputs['Alpha'].default_value = 0.35
+    ref = parts[0]
+    # the liquids: spheres in the model's own frame, children of the model so they turn with it
+    def liquid(name, r, k, twist):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=r)
+        o = bpy.context.active_object; o.name = name
+        me = o.data
+        col = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
+        for i, v in enumerate(me.vertices):
+            x, y, z = v.co
+            a = (math.atan2(y, x) / (2 * math.pi) + k / 3 + 0.25 * (z / r + 1) * twist) % 1.0
+            c = CL.mix(a)
+            col.data[i].color = (*c, 1.0)
+        o.location = (CL.CEN[0], CL.CEN[1], CL.CEN[2])
+        o.parent = ref; o.matrix_parent_inverse.identity()
+        o.rotation_mode = 'XYZ'; o.rotation_euler = (math.pi / 2, 0, 0)
+        m = bpy.data.materials.new(name + '_m'); m.use_nodes = True; nt = m.node_tree
+        for n_ in list(nt.nodes): nt.nodes.remove(n_)
+        out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+        mx = nt.nodes.new('ShaderNodeMixShader'); add = nt.nodes.new('ShaderNodeAddShader')
+        attr = nt.nodes.new('ShaderNodeVertexColor'); attr.layer_name = 'Col'
+        tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.name = 'map'
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.2; nz.inputs['Detail'].default_value = 6.0; nz.inputs['Distortion'].default_value = 2.5
+        ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.48; ramp.color_ramp.elements[1].position = 0.68
+        mul = nt.nodes.new('ShaderNodeMixRGB'); mul.blend_type = 'MULTIPLY'; mul.inputs['Fac'].default_value = 1.0
+        nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], nz.inputs['Vector'])
+        nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(attr.outputs['Color'], mul.inputs[1]); nt.links.new(ramp.outputs['Color'], mul.inputs[2])
+        nt.links.new(mul.outputs['Color'], em.inputs['Color']); em.inputs['Strength'].default_value = 2.2; em.name = 'em'
+        nt.links.new(em.outputs[0], add.inputs[0]); nt.links.new(tr.outputs[0], add.inputs[1]); nt.links.new(add.outputs[0], out.inputs['Surface'])
+        m.blend_method = 'BLEND' if hasattr(m, 'blend_method') else None
+        o.data.materials.append(m)
+        return o, m
+    liqs = [liquid('liq0', CL.R * 0.86, 0, 1.0), liquid('liq1', CL.R * 0.68, 1, -1.4), liquid('liq2', CL.R * 0.48, 2, 2.2)]
+    # the beam: six strands braided round one line out of the ball's top (the game's braid: radius 4.6, one turn in 256 units)
+    beam = []
+    for k in range(6):
+        pts = []
+        for j in range(61):
+            t = j / 60; yy = -CL.R * 0.3 + t * 90.0; th = 2 * math.pi * 3.0 * (yy / 256.0) + 2 * math.pi * k / 6
+            br = 3.0 * min(1.0, 0.1 + max(yy, 0) / 25.0)
+            pts.append((br * math.cos(th), CL.CEN[1] + CL.R + yy, br * math.sin(th)))
+        cu = bpy.data.curves.new(f'strand{k}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.75; cu.bevel_resolution = 3
+        sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+        for i, p in enumerate(pts): sp.points[i].co = (*p, 1)
+        o = bpy.data.objects.new(f'strand{k}', cu); sc.collection.objects.link(o)
+        o.parent = ref; o.matrix_parent_inverse.identity()
+        m = bpy.data.materials.new(f'strand{k}_m'); m.use_nodes = True; nt = m.node_tree
+        for n_ in list(nt.nodes): nt.nodes.remove(n_)
+        out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); em.name = 'em'
+        tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.name = 'map'
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 5.0
+        ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[1].position = 0.8
+        c = CL.COLS[k]
+        mul = nt.nodes.new('ShaderNodeMixRGB'); mul.blend_type = 'MULTIPLY'; mul.inputs['Fac'].default_value = 1.0; mul.inputs[1].default_value = (*c, 1)
+        nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+        nt.links.new(ramp.outputs['Color'], mul.inputs[2]); nt.links.new(mul.outputs['Color'], em.inputs['Color']); em.inputs['Strength'].default_value = 2.2
+        nt.links.new(em.outputs[0], out.inputs['Surface'])
+        cu.materials.append(m)
+        beam.append(o)
+    fr = work / 'passes'; fr.mkdir(exist_ok=True)
+    cam = sc.camera; mats_out = []
+    sc.render.image_settings.file_format = 'JPEG'
+    for f in range(FRAMES):
+        piv.rotation_euler = (0, 0, SWING * 0.6 * math.sin(2 * math.pi * f / FRAMES))
+        bpy.context.view_layer.update()
+        dg = bpy.context.evaluated_depsgraph_get()
+        P = np.array(cam.calc_matrix_camera(dg, x=sc.render.resolution_x, y=sc.render.resolution_y))
+        mats_out.append(P @ np.array(cam.matrix_world.inverted()) @ np.array(ref.matrix_world))
+        t = f / FPS
+        for pour in (0, 1):
+            sp_ = 3.2 if pour else 1.0
+            for i, (o, m) in enumerate(liqs):
+                mp = m.node_tree.nodes['map']
+                mp.inputs['Rotation'].default_value = (0, 0, (1 if i % 2 == 0 else -1) * t * sp_ * (1.6 - 0.3 * i))
+                mp.inputs['Location'].default_value = (0, 0, t * 0.3 * sp_)
+                m.node_tree.nodes['em'].inputs['Strength'].default_value = 1.5 if pour else 0.85
+            for k, o in enumerate(beam):
+                o.hide_render = not pour
+                o.rotation_euler = (0, 2 * math.pi * 1.5 * t, 0)   # (the braid turns round its own line, as in game)
+                m = o.data.materials[0]; m.node_tree.nodes['map'].inputs['Location'].default_value = (0, -t * 40.0, 0)
+            sc.render.filepath = str(fr / f'{"pour" if pour else "rest"}_{f:03d}.jpg'); bpy.ops.render.render(write_still=True)
+    np.save(work / 'clip.npy', np.array(mats_out))
+    return work
+
+
+def catalyst():
+    import catalystlook as CL
+    work = OUT / 'catalyst'
+    if not (work / 'clip.npy').exists() or os.environ.get('REDO'):
+        catalyst_passes()
+    clip = np.load(work / 'clip.npy')
+    out_pts = CL.ball_points(CL.R * 1.0, CL.R * 1.35)
+    systems = []
+    for k, (nm, col) in enumerate(CL.POISONS):
+        c, ax, half = box_of(out_pts)
+        systems.append(dict(kind='mote', c=c, ax=ax, half=half, rate=14.0, life=(1.3, 0.4), size=(0.11, 0.04), speed=(1.1, 0.6), grav=0.6,
+                            axis=None, decl=0, alpha=1.0, hot=1.6, fade=(0.25, 0.5), scale=(1.0, 0.4), tint=col))
+    bub = CL.ball_points(0.0, CL.R * 0.7, seed=5)
+    c, ax, half = box_of(bub)
+    bubble = dict(kind='mote', c=c, ax=ax, half=np.minimum(half, CL.R * 0.6), rate=60.0, life=(0.7, 0.2), size=(0.07, 0.03), speed=(0.4, 0.2), grav=6.0,
+                  axis=(0, 1, 0), decl=0.3, alpha=0.9, hot=1.2, fade=(0.1, 0.4), scale=(0.6, 1.2), tint=(0.95, 0.95, 0.9))
+    frames = []; cache = {}
+    for nm, title, sub, sysl in (('rest', 'Catalyst Wand - at rest', "the six poisons' liquids mixing in the ball, their motes drifting round it", systems),
+                                 ('pour', 'Catalyst Wand - casting', 'the liquids mix faster and bubble; the beam braids all six poisons', systems + [bubble])):
+        sf = simulate(sysl, FRAMES, seed=3)
+        for f in range(FRAMES):
+            img = cv2.cvtColor(cv2.imread(str(work / 'passes' / f'{nm}_{f:03d}.jpg')), cv2.COLOR_BGR2RGB).astype(np.float32) / 255
+            H, Wd = img.shape[:2]; add = np.zeros_like(img); M = clip[f]
+            for p, size, a, kind, s in sf[f]:
+                q = M @ np.array([*p, 1.0])
+                if q[3] <= 0: continue
+                x = (q[0] / q[3] * 0.5 + 0.5) * Wd; y = (1 - (q[1] / q[3] * 0.5 + 0.5)) * H
+                q2 = M @ np.array([p[0] + size, p[1], p[2], 1.0]); px = float(np.clip(abs((q2[0] / q2[3] - q[0] / q[3]) * 0.5 * Wd), 1.0, 60))
+                spr = cache.setdefault((kind, int(px * 2)), sprite(kind, px)); n = spr.shape[0]; x0 = int(x - n / 2); y0 = int(y - n / 2)
+                xa, ya, xb, yb = max(0, x0), max(0, y0), min(Wd, x0 + n), min(H, y0 + n)
+                if xa >= xb or ya >= yb: continue
+                add[ya:yb, xa:xb] += spr[ya - y0:yb - y0, xa - x0:xb - x0, None] * np.array(s['tint']) * s['hot'] * a
+            img = 1 - (1 - img) * np.exp(-add)
+            frames.append(label((np.clip(img, 0, 1) * 255).astype(np.uint8), title, sub))
+    path = OUT / 'catalyst_reel.mp4'; write_reel(frames, path); print('reel', path)
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    {'sickle': sickle}[sys.argv[1]]()
+    {'sickle': sickle, 'catalyst': catalyst}[sys.argv[1]]()

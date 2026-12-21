@@ -105,8 +105,8 @@ def masks(D):
     band = ((Lb > 0.21) & (Pm > 0)).astype(np.uint8)
     band = cv2.morphologyEx(band, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(band, 8); keep = np.zeros(n, bool); keep[1:] = st[1:, 4] > 120; band = keep[lab].astype(np.uint8)
-    ring = cv2.dilate(band, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))) - band
-    rune = ring.astype(np.float32) * np.clip((0.24 - Lb) / 0.10, 0, 1) * Pm
+    ring = cv2.dilate(band, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))) - band
+    rune = ring.astype(np.float32) * np.clip((0.21 - Lb) / 0.08, 0, 1) * Pm
     rune = cv2.GaussianBlur(rune, (0, 0), 0.9); crack = cv2.GaussianBlur(crack, (0, 0), 0.7)
     return np.clip(np.maximum(rune * 1.15, crack), 0, 1), rune, crack
 
@@ -174,14 +174,14 @@ def main():
         return len(fs)
     gsoft = cv2.dilate(glow, np.ones((5, 5), np.uint8))
     faces = ['M0:0', 'M2:1', 'M3:2']
-    n1 = shell('Sickle_glow', 'tex=%s color=%.2f,%.2f,%.2f,1 scale=1.0 blend=add single=0 pulse=2.80,0.18,1.70' % (glow_tex, *GREEN), faces,
+    n1 = shell('Sickle_glow', 'tex=%s color=%.2f,%.2f,%.2f,1 scale=1.0 blend=add single=0 pulse=2.80,0.15,1.25' % (glow_tex, *GREEN), faces,
                lambda g, vi, ti: texel(gsoft, T[ti]).max() > 0.02, lambda g, v, t: 1.0, 0.012)
     # the edge: the glass's faces within reach of its cutting edge, brightest on the edge itself (each vertex's own distance to it)
     Pall = V
     d = Pall[:, :2] - cen; rr = np.hypot(*d.T); ee = rr - rs(np.arctan2(d[:, 1], d[:, 0]))
-    na = lambda g, v, t: float(np.exp(-max(ee[v], 0) / 0.30)) if g == 'M3:2' else 0.0
+    na = lambda g, v, t: float(np.exp(-max(ee[v], 0) / 0.16)) if g == 'M3:2' else 0.0
     n3 = shell('Sickle_edge_et3', 'tex=textures\\CurseOfAlduin\\ref\\sickle_edgeline.dds color=%.2f,%.2f,%.2f,1 scale=1.6 blend=add single=0 pulse=3.6,0.75,1.25' % GREEN,
-               ['M3:2'], lambda g, vi, ti: g == 'M3:2' and ee[vi].min() < 1.2, na, 0.010)
+               ['M3:2'], lambda g, vi, ti: g == 'M3:2' and ee[vi].min() < 0.7, na, 0.010)
     save_dds(np.ones((64, 64), np.float32), 'sickle_edgeline')
     job = WORK / 'shells.job'
     job.write_text(f'base {tmp}\nout {tmp}\n' + '\n'.join(L) + '\n')
@@ -228,7 +228,7 @@ def main():
     em = np.zeros(glow.shape, np.float32)
     F = G['M3:2']; Hh, Ww = glow.shape
     for f in F:
-        uv = T[f[:, 1]]; px = np.stack([uv[:, 0] * Ww, (1 - uv[:, 1]) * Hh], -1); val = np.exp(-np.maximum(ee[f[:, 0]], 0) / 0.30)
+        uv = T[f[:, 1]]; px = np.stack([uv[:, 0] * Ww, (1 - uv[:, 1]) * Hh], -1); val = np.exp(-np.maximum(ee[f[:, 0]], 0) / 0.16)
         if val.max() < 0.02: continue
         x0, y0 = np.floor(px.min(0)).astype(int); x1, y1 = np.ceil(px.max(0)).astype(int)
         x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, Ww - 1), min(y1, Hh - 1)
