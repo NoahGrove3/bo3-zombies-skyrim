@@ -19,6 +19,7 @@ constexpr DebuffName kDebuffNames[Gun::kDebuffKinds] = {
 	{ "Frenzy", "They turn on their own kind" },
 	{ "Death Mark", "They take 25% more damage" },
 	{ "Frozen", "Frozen solid where they stand" },
+	{ "Golden Fire", "Golden flame: twice a burn's damage" },   // (Dec 20, the Dragon Slayer)
 };
 struct DebuffLine { int kind; float secs; };   // (secs 0: while the strike or beam holds)
 // the base times, from the code that lays them (src/Gun.cpp, Classes.cpp, AlchSpells.inl, Tablet.cpp ...)
@@ -28,11 +29,20 @@ constexpr DebuffSource kDebuffSources[] = {
 	{ "Bonelord's Greatblade", { { { Gun::kDebuffShadow, 4.0f } } }, 1 },
 	{ "Catalyst Wand", { { { Gun::kDebuffFire, 4.0f }, { Gun::kDebuffFrost, 10.0f }, { Gun::kDebuffShock, 0.0f }, { Gun::kDebuffPoison, 4.0f }, { Gun::kDebuffWeak, 5.0f }, { Gun::kDebuffDrain, 0.0f } } }, 6 },
 	{ "Alduin's Bane", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
-	{ "Dragon Slayer", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
+	{ "Dragon Slayer", { { { Gun::kDebuffGold, 5.0f } } }, 1 },   // (Dec 20: the Golden Fire - and twice the damage to dragons)
+	{ "Javelin", { { { Gun::kDebuffFrost, 5.0f } } }, 1 },
+	{ "Carian Wand", { { { Gun::kDebuffWeak, 4.0f } } }, 1 },
 	{ "Gravebell", { { { Gun::kDebuffFrozen, 1.5f } } }, 1 },
 	{ "Rimewick", { { { Gun::kDebuffFrozen, 3.0f } } }, 1 },
 	{ "Eclipse", { { { Gun::kDebuffFrozen, 1.2f }, { Gun::kDebuffFire, 4.0f } } }, 2 },
 	{ "Wyrmtooth", { { { Gun::kDebuffBleed, 4.0f } } }, 1 },
+	{ "Riverstone", { { { Gun::kDebuffFrost, 4.0f } } }, 1 },
+	{ "Soulrender", { { { Gun::kDebuffDrain, 3.0f } } }, 1 },
+	{ "Mace of the Bound", { { { Gun::kDebuffShadow, 4.0f } } }, 1 },
+	{ "Whisper Edge", { { { Gun::kDebuffBleed, 4.0f } } }, 1 },
+	{ "Voice of the Mountain", { { { Gun::kDebuffFrost, 4.0f } } }, 1 },
+	{ "Giant's Toe Club", { { { Gun::kDebuffWeak, 4.0f } } }, 1 },
+	{ "Ward-Shield", { { { Gun::kDebuffParalysis, 1.0f } } }, 1 },
 	{ "Cinderclaws", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
 	{ "Piston Lance", { { { Gun::kDebuffFrozen, 4.0f } } }, 1 },
 	{ "Hagraven's Fetish", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
@@ -48,10 +58,15 @@ constexpr DebuffSource kDebuffSources[] = {
 	{ "Fireball", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
 	{ "Ice Lance", { { { Gun::kDebuffFrost, 10.0f }, { Gun::kDebuffFrozen, 2.0f } } }, 2 },
 	{ "Chain Lightning", { { { Gun::kDebuffShock, 0.0f } } }, 1 },
+	{ "Arcane Missiles", { { { Gun::kDebuffWeak, 4.0f } } }, 1 },
+	{ "Sunbeam", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
+	{ "Void Rift", { { { Gun::kDebuffShadow, 4.0f } } }, 1 },
 	{ "Flame Touch", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
 	{ "Frost Touch", { { { Gun::kDebuffFrost, 10.0f }, { Gun::kDebuffFrozen, 2.0f } } }, 2 },
 	{ "Shock Touch", { { { Gun::kDebuffShock, 1.5f } } }, 1 },
 	{ "Arcane Touch", { { { Gun::kDebuffWeak, 5.0f } } }, 1 },
+	{ "Sun Touch", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
+	{ "Gale Touch", { { { Gun::kDebuffFrost, 3.0f } } }, 1 },
 	{ "Bleed", { { { Gun::kDebuffBleed, 5.0f } } }, 1 },
 	{ "Weakness", { { { Gun::kDebuffWeak, 5.0f } } }, 1 },
 	{ "Fire Oil", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
@@ -75,7 +90,7 @@ std::vector<DebuffLine> DebuffsOfItem(RE::TESForm* a_f)
 		return out;
 	}
 	if (a_f->IsWeapon() && Classes::SwordClass(a_f) == 3) {   // (the Spellbound Rapier: the touch in the other hand)
-		static constexpr DebuffLine kEl[6] = { { Gun::kDebuffFire, 4.0f }, { Gun::kDebuffFrost, 10.0f }, { Gun::kDebuffShock, 1.5f }, { -1, 0 }, { Gun::kDebuffWeak, 5.0f }, { -1, 0 } };
+		static constexpr DebuffLine kEl[6] = { { Gun::kDebuffFire, 4.0f }, { Gun::kDebuffFrost, 10.0f }, { Gun::kDebuffShock, 1.5f }, { Gun::kDebuffFire, 4.0f }, { Gun::kDebuffWeak, 5.0f }, { Gun::kDebuffFrost, 3.0f } };   // (Dec 20: Sun burns, Gale slows)
 		const int e = Classes::SpellswordElement();
 		if (e >= 0 && e < 6 && kEl[e].kind >= 0) out.push_back(kEl[e]);
 		return out;

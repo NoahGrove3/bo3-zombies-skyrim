@@ -3064,6 +3064,7 @@
   "SNDR:sx_menu_move": "0x76b",
   "SNDR:intro_music": "0x76c",
   "SNDR:intro_dust": "0x76d",
-  "SNDR:intro_whoosh": "0x76e"
+  "SNDR:intro_whoosh": "0x76e",
+  "EFSH:goldburn": "0x76f"
  }
 }

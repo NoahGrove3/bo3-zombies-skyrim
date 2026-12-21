@@ -34,7 +34,7 @@ void SetAlight(RE::Actor* a_f, int a_t)
 	if (until > g_flaskClock + 0.4f) return;   // (still burning: renewed near its end, never stacked)
 	// the fire debuff: 6% of one of the dead a second for 2 s (Shadowflame burns twice this)
 	Gun::Burn(a_f, WholeHealth() * 0.06f * FlaskHit(a_t), 2.0f, 0);
-	until = g_flaskClock + 2.0f;
+	until = g_flaskClock + 4.0f;   // (Dec 20, the audit: every fire burn lasts 4 s since Dec 14 - renewed at 2 s it was laid twice over)
 }
 void TickRollingFire(float a_delta)
 {

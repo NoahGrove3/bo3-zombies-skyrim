@@ -1,4 +1,4 @@
-"""(Noah, Dec 18, 18:42: "make a emblem ... really high quality for all of the debuff effects in the game") his 13 ElevenLabs rune-coins
+"""(Noah, Dec 18, 18:42: "make a emblem ... really high quality for all of the debuff effects in the game") his 13 ElevenLabs rune-coins (+ Dec 20: Golden Fire, his pick "Fire coin, made gold" - goldfire.png, the fire coin turned gold)
 (references/emblems/<debuff>.png, from notes/debuff_emblem_prompts.md) cut out on their round rim, 256 px each, into one atlas in the
 game's debuff order (src/CurseOfAlduin.h Gun::DebuffKind): assets/ui/debuffs.png, 4 x 4 cells.
 
@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ORDER = ['fire', 'frost', 'shock', 'poison', 'weak', 'drain', 'acid', 'shadowflame', 'bleed', 'paralysis', 'frenzy', 'mark', 'frozen']
+ORDER = ['fire', 'frost', 'shock', 'poison', 'weak', 'drain', 'acid', 'shadowflame', 'bleed', 'paralysis', 'frenzy', 'mark', 'frozen', 'goldfire']
 CELL = 256
 
 

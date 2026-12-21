@@ -1677,6 +1677,7 @@ namespace coa::Classes
 				caught.push_back(f->GetHandle());
 				g_jav.struck.push_back(f->GetFormID());
 				g_lastHit[f->GetFormID()] = Javelin() ? Javelin()->GetFormID() : 0;
+				LaySlow(f, 5.0f);   // (Dec 20, his pick: the frost-blue burst chills - Slowed 5 s)
 			}
 			Gun::AreaHurt(a_at, radius, share, "");
 			logger::info("javelin: burst {} at charge {:.2f} - radius {:.0f}, {} caught (bounce {})", el, c, radius, caught.size(), g_jav.bounces);
@@ -1731,6 +1732,7 @@ namespace coa::Classes
 					if (!f || f->IsDead() || !cut->insert(f->GetFormID()).second) continue;
 					g_lastHit[f->GetFormID()] = Javelin() ? Javelin()->GetFormID() : 0;
 					Gun::HurtOne(f, share);
+					LaySlow(f, 5.0f);   // (Dec 20)
 					Gun::Knock(f, 0.6f);
 					Gun::ElemBurst(1, f->GetPosition() + RE::NiPoint3{ 0, 0, 80.0f }, 0.6f, 0.0f, 0.8f);
 				}
@@ -1923,6 +1925,7 @@ namespace coa::Classes
 		a_src = it->second.src, a_power = it->second.power;
 		return true;
 	}
+	void SlayerHit(RE::Actor* a_t, bool a_power);   // (Dec 20, below)
 	void NoteHit(RE::Actor* a_target, RE::FormID a_source, bool a_power)
 	{
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -1943,6 +1946,7 @@ namespace coa::Classes
 		if (!src) return;
 		DraugrHit(a_target);   // (Draugr's Breath: the frozen shatter at the next blow)
 		SwordImbueHit(a_target, src, a_power);   // (Dec 15: the Spellsword's imbued blade)
+		if (auto* sl = Slayer(); sl && src == sl) SlayerHit(a_target, a_power);   // (Dec 20: the Golden Fire on every blow; twice on dragons)
 		MovesHit(a_target, src, a_power);   // (the class weapons' own Light moves on contact: Radiant Strike, Spellthrust)
 		(void)&MutagenStrike;   // (Dec 10: the wonder is the Shadowflame Scythe - its moves on its swings, ClassMoves.inl ReaperSwing)
 		if (auto* w = src->As<RE::TESObjectWEAP>(); w && !w->IsBow() && !w->IsCrossbow() && !w->IsStaff()) Perks::OnMeleeHit();  // (Bladesong Mead)
@@ -4882,12 +4886,20 @@ namespace coa::Classes
 		}
 		float SlayerTop() { return UpgradeMult(AfterSovngarde() ? kWonderUps + 1 : kWonderUps); }
 		// the gold fire's burn on one struck: twice over on a dragon
+		// (Noah, Dec 20: "the dragon slayer sword should give a Golden Fire debuff that does 2x fire damage for 5s and the dragon slayer
+		// sword should deal double damage to dragons" - his picks: the look "Skyrim's fire in gold", on dragons "All of it") the Golden
+		// Fire: twice the fire debuff's burn a second, 5 s, renewed by each hit, the body wreathed in gold flame; on a dragon the burn
+		// doubled again and the blow itself landed twice
+		constexpr float kGoldSecs = 5.0f;
 		void GoldBurn(RE::Actor* a_a, float a_share)
 		{
 			if (!a_a || a_a->IsDead()) return;
 			const float whole = Director::RoundHealth() * gen::kRounds.hpScale;
-			Gun::Burn(a_a, whole * 0.06f * SlayerTop() * (IsDragon(a_a) ? 2.0f : 1.0f), 4.0f);
-			if (IsDragon(a_a) && a_share > 0) Gun::AreaHurt(a_a->GetPosition(), 10.0f, a_share, "");   // (the blow itself doubled on a dragon)
+			const bool dragon = IsDragon(a_a);
+			Gun::Burn(a_a, whole * 0.06f * 2.0f * SlayerTop() * (dragon ? 2.0f : 1.0f), kGoldSecs, 10);
+			if (dragon && a_share > 0) Gun::HurtOne(a_a, a_share);   // (the blow itself doubled on a dragon)
+			static auto* fx = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kGoldburnShader, gen::kPlugin);
+			if (fx && a_a->Is3DLoaded()) a_a->ApplyEffectShader(fx, kGoldSecs, nullptr, false, false, nullptr, false);
 			Gun::ElemBurst(8, a_a->GetPosition() + RE::NiPoint3{ 0, 0, 60.0f }, 0.45f, 0.0f, 0.4f);
 		}
 		void TickGoldRain(RE::PlayerCharacter* p, float a_delta)
@@ -4908,6 +4920,12 @@ namespace coa::Classes
 				for (auto* g : NearFoes(hit, 240.0f, 12)) GoldBurn(g, share * 1.6f);
 			});
 		}
+	}
+	// (Dec 20) a blow of the Dragon Slayer's own blade: the Golden Fire on the struck, and on a dragon the blow landed twice
+	void SlayerHit(RE::Actor* a_t, bool a_power)
+	{
+		if (!a_t || a_t->IsDead()) return;
+		GoldBurn(a_t, BladeShare(Slayer()) * (a_power ? 1.7f : 1.0f) * (0.7f + 0.3f * Arcana::Power()));
 	}
 	void SlayerKill() {}       // (its dragon embers are gone: the heavy attack's rain of gold has their place)
 	int  SlayerEmbers() { return 0; }
@@ -5913,6 +5931,42 @@ namespace coa::Classes
 		g_holdSet = true, g_holdAt = { a_x, a_y, a_z }, g_holdRot = { a_rx, a_ry, a_rz }, g_holdScale = a_s;
 		logger::info("dev: flaskhold {:.1f} {:.1f} {:.1f} / {:.0f} {:.0f} {:.0f} x{:.2f}", a_x, a_y, a_z, a_rx, a_ry, a_rz, a_s);
 	}
+
+	// (Noah, Dec 20: "I also want all of my mods debuffs to be audited and I think some weapons that aren't should give debuffs" - his
+	// picks: the Javelin slows, the Carian Wand weakens, Riverstone and Voice of the Mountain slow, Soulrender drains, the Mace of the Bound
+	// lays the Shadowflame, Whisper Edge bleeds, the Giant's Toe Club weakens, the Ward-Shield's bash paralyses; Sunbeam and Sun Touch burn,
+	// Arcane Missiles weaken, Void Rift lays the Shadowflame, Gale Touch slows) each one the real thing, the same as the spells' own
+	void LaySlow(RE::Actor* a_a, float a_secs) { Slow(a_a, a_secs); }
+	void LayWeak(RE::Actor* a_a, float a_secs)
+	{
+		if (!a_a || a_a->IsDead()) return;
+		auto& m = g_weakened[a_a->GetFormID()];
+		m.until = std::max(m.until, g_alchClock + a_secs + Gun::DebuffExtra(Gun::kDebuffWeak));
+		Gun::MarkDebuff(a_a, Gun::kDebuffWeak, a_secs);
+	}
+	void LayDrain(RE::Actor* a_a, float a_secs)
+	{
+		auto* p = RE::PlayerCharacter::GetSingleton();
+		if (!a_a || a_a->IsDead() || !p) return;
+		if (Gun::DebuffLeft(a_a->GetFormID(), Gun::kDebuffDrain) < 0.3f) Gun::Burn(a_a, WholeHealth() * 0.05f, a_secs, -1);   // (renewed near its end, never stacked)
+		Gun::MarkDebuff(a_a, Gun::kDebuffDrain, a_secs);
+		auto* av = p->AsActorValueOwner();
+		av->RestoreActorValue(RE::ActorValue::kHealth, av->GetPermanentActorValue(RE::ActorValue::kHealth) * 0.01f);   // (1% of yours a hit)
+	}
+	void LayShadow(RE::Actor* a_a, int a_tier) { Shadowburn(a_a, a_tier); }
+	void LayBleed(RE::Actor* a_a, float a_secs)
+	{
+		if (!a_a || a_a->IsDead()) return;
+		if (Gun::DebuffLeft(a_a->GetFormID(), Gun::kDebuffBleed) < 0.3f) Gun::Burn(a_a, WholeHealth() * 0.07f, a_secs, -1);
+		Gun::MarkDebuff(a_a, Gun::kDebuffBleed, a_secs);
+	}
+	void LayParalysis(RE::Actor* a_a, float a_secs)
+	{
+		if (!a_a || a_a->IsDead() || Director::IsBoss(a_a)) return;
+		Gun::Hold(a_a, a_secs);
+		Gun::MarkDebuff(a_a, Gun::kDebuffParalysis, a_secs);
+	}
+	void LayBurn(RE::Actor* a_a) { SetAlight(a_a, 0); }
 
 	// (Dec 9: Deathbell Cloud) the weakened take 35% more; (Vampire Dust at Legendary) its ward takes a blow first
 	float AlchTakenMult(RE::Actor* a_actor)

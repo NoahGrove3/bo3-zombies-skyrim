@@ -1351,6 +1351,7 @@ namespace coa::Tablet
 			}
 		} else if (id == "riverstone") {   // hits knock the dead back; a heavy attack splits the ground in a line
 			Gun::Knock(a_target, 1.2f);
+			Classes::LaySlow(a_target, 4.0f);   // (Dec 20, his pick: Slowed 4 s - its water drags them)
 			if (a_power && g_splitCool <= 0 && p) {
 				g_splitCool = 1.2f;
 				const RE::NiPoint3 from = p->GetPosition();
@@ -1414,6 +1415,7 @@ namespace coa::Tablet
 		} else if (id == "fushammer") {   // (Voice of the Mountain; Noah's pick, Nov 29: Gale Hammer) each hit throws a gust through the
 			// one struck that pushes the dead behind it back too
 			Gun::Knock(a_target, 0.6f);
+			Classes::LaySlow(a_target, 4.0f);   // (Dec 20, his pick: the mountain wind - Slowed 4 s)
 			{ const RE::NiPoint3 at = Mid(a_target); Gun::Sfx(gen::Sound::sx_imp_wind, &at, 0.7f, 0.15f); }   // (Dec 15)
 			Gun::ElemBurst(3, Mid(a_target), 0.4f, 0.0f, 0.5f);
 			if (p) {
@@ -1431,6 +1433,7 @@ namespace coa::Tablet
 			}
 		} else if (id == "soulrender") {   // (its kills fill the gem: OnDeath) a wisp of the soul it tears at
 			Gun::ElemBurst(6, Mid(a_target), 0.35f, 0.0f, 0.5f);
+			Classes::LayDrain(a_target, 3.0f);   // (Dec 20, his pick: Drained 3 s)
 		} else if (id == "chaurus") {   // (Chaurus Fang; Noah's pick, Nov 29: Paralytic Bite) three hits on the same one of the dead
 			// paralyse it for 2 s
 			if (g_bites.size() > 200) g_bites.clear();
@@ -1444,6 +1447,7 @@ namespace coa::Tablet
 			}
 		} else if (id == "bound") {   // (Mace of the Bound) hits brand the dead with a violet mark
 			Mark(g_brand, a_target, 8.0f);
+			Classes::LayShadow(a_target, 1);   // (Dec 20, his pick: the Shadowflame 4 s)
 			if (auto* sh = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kSoulPurple, gen::kPlugin)   /* (Dec 3: no bound object - Forms::Ours never found it) */) a_target->ApplyEffectShader(sh, 8.0f);
 			Gun::ElemBurst(6, Mid(a_target), 0.35f, 0.0f, 0.5f);
 		} else if (id == "giantclub") {   // (Giant's Toe Club) every hit sends the one struck flying into the sky
@@ -1456,11 +1460,15 @@ namespace coa::Tablet
 				Tasks::Add([h, from] { if (auto t = h.get(); t && !t->IsDead()) Gun::Fling(t.get(), from, 34.0f); });
 			}
 			Gun::ElemBurst(3, Mid(a_target), 0.5f, 0.0f, 0.5f);
+			Classes::LayWeak(a_target, 4.0f);   // (Dec 20, his pick: Weakened 4 s - bones cracked by the blow)
 		} else if (id == "pistonlance") {   // (Dec 15, Dwemer Piston Lance - Nov 29, "Approve as is") every thrust vents steam that staggers
 			Gun::ElemBurst(3, tp + RE::NiPoint3{ 0, 0, 60.0f }, 0.45f, 0.0f, 0.5f);
 			Gun::Knock(a_target, a_power ? 1.0f : 0.7f);
 		} else if (id == "whisperedge") {   // (Dec 15, Whisper Edge) a cut that leaves a breath of shadow (its kills hide you: OnDeath)
 			Gun::ElemBurst(6, tp + RE::NiPoint3{ 0, 0, 70.0f }, 0.25f, 0.0f, 0.4f);
+			Classes::LayBleed(a_target, 4.0f);   // (Dec 20, his pick: Bleed 4 s)
+		} else if (id == "wardshield") {   // (Dec 20, his pick: a shield bash stuns - Paralysis 1 s)
+			Classes::LayParalysis(a_target, 1.0f);
 		} else if (id == "spriggan") {   // (Spriggan's Heartroot) hits heal you a little
 			if (p) {
 				auto* av = p->AsActorValueOwner();
@@ -1793,6 +1801,7 @@ namespace coa::Tablet
 				auto* pl = RE::PlayerCharacter::GetSingleton();
 				if (!t || t->IsDead() || !pl) return;
 				Gun::HitShare(t.get(), S * 0.9f);
+				Classes::LayParalysis(t.get(), 1.0f);   // (Dec 20, his pick: the bash stuns)
 				// (flung aside: away from your path, and on)
 				RE::NiPoint3 side = t->GetPosition() - pl->GetPosition();
 				side.z = 0;

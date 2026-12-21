@@ -554,6 +554,7 @@ namespace coa
 			RE::ActorHandle target;
 			float           perSecond, left;
 			int             fec = -1;  // (Noah: "their death effect animations should use the mod ... from dying by fire") a burn kills by fire (0)
+			bool            gold = false;   // (Dec 20) the Golden Fire
 		};
 		std::vector<Dot> g_dots;
 		void TickDots(float a_delta)
@@ -2395,6 +2396,18 @@ namespace coa
 		// (Noah: the Alchemist's Shadowflame mace) a burn: a_perSecond of damage for a_seconds, the Gun's own damage-over-time
 		void  Burn(RE::Actor* a_target, float a_perSecond, float a_seconds, int a_fec)
 		{
+			// (Noah, Dec 20: "the dragon slayer sword should give a Golden Fire debuff that does 2x fire damage for 5s") its own time,
+			// renewed by each hit, never stacked; its kill dies in fire
+			if (a_fec == 10) {
+				if (!a_target || a_target->IsDead() || a_perSecond <= 0) return;
+				MarkDebuff(a_target, kDebuffGold, a_seconds);
+				const auto h = a_target->GetHandle();
+				for (auto& d : g_dots) if (d.target == h && d.gold && d.left > 0) { d.left = std::max(d.left, a_seconds); d.perSecond = std::max(d.perSecond, a_perSecond); return; }
+				Dot d{ h, a_perSecond, a_seconds, 0 };
+				d.gold = true;
+				g_dots.push_back(d);
+				return;
+			}
 			if (a_fec == 0) a_seconds = 4.0f;   // (Noah, Dec 14, 02:29: "Make the fire debuff last 4 seconds" - every fire burn, its strength a second unchanged)
 			if (a_fec == 0) MarkDebuff(a_target, kDebuffFire, a_seconds); else if (a_fec == 3) MarkDebuff(a_target, kDebuffPoison, a_seconds);
 			// (Dec 18: the Alchemist's +10 s - every burn, poison, acid and bleed of yours burns that much longer; the pip above is lengthened
@@ -2402,7 +2415,7 @@ namespace coa
 			const float extra = a_seconds > 0 ? DebuffExtra(a_fec == 0 ? kDebuffFire : kDebuffPoison) : 0.0f;
 			if (extra > 0 && a_target) {   // (longer, never more of them: a burn of the same kind already on them is drawn out instead)
 				const auto h = a_target->GetHandle();
-				for (auto& d : g_dots) if (d.target == h && d.fec == a_fec && d.left > 0) { d.left = std::max(d.left, a_seconds + extra); d.perSecond = std::max(d.perSecond, a_perSecond); return; }
+				for (auto& d : g_dots) if (d.target == h && d.fec == a_fec && !d.gold && d.left > 0) { d.left = std::max(d.left, a_seconds + extra); d.perSecond = std::max(d.perSecond, a_perSecond); return; }
 			}
 			a_seconds += extra;
 			if (a_target && !a_target->IsDead() && a_perSecond > 0 && a_seconds > 0) g_dots.push_back({ a_target->GetHandle(), a_perSecond, a_seconds, a_fec });
@@ -2462,7 +2475,7 @@ namespace coa
 			{   // (Dec 15) the element's own impact, heard where it lands
 				static const gen::Sound kImp[kDebuffKinds] = { gen::Sound::sx_imp_fire, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_shock,
 					gen::Sound::sx_imp_poison, gen::Sound::sx_imp_void, gen::Sound::sx_imp_drain, gen::Sound::sx_imp_acid, gen::Sound::sx_imp_shadow,
-					gen::Sound::sx_imp_drain, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_void, gen::Sound::sx_imp_shadow, gen::Sound::sx_imp_frost };   // (Dec 18: bleed, paralysis, frenzy, mark, frozen - nearest of the sounds we have)
+					gen::Sound::sx_imp_drain, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_void, gen::Sound::sx_imp_shadow, gen::Sound::sx_imp_frost, gen::Sound::sx_imp_fire };   // (Dec 20: + the Golden Fire)   // (Dec 18: bleed, paralysis, frenzy, mark, frozen - nearest of the sounds we have)
 				const RE::NiPoint3 at = a_a->GetPosition() + RE::NiPoint3{ 0, 0, 70.0f };
 				Sfx(kImp[a_kind], &at, 0.7f, 0.15f);
 			}
@@ -5404,6 +5417,7 @@ namespace coa
 						Director::Web(f->GetPosition(), 45.0f, 8.0f, 30.0f, false);
 						ForAWhile(f, RE::ActorValue::kDamageResist, -150.0f, 8.0f);
 						MarkDebuff(f, kDebuffWeak, 8.0f);   // (Dec 18: weakened by the wail)
+						MarkDebuff(f, kDebuffFrost, 8.0f);   // (Dec 20, the audit: and slowed - its card said so, its pip never showed)
 					}
 					ElemBurst(4, pp + RE::NiPoint3{ 0, 0, 60.0f }, 1.6f, 0.0f, 0.8f);
 					BlastSound("light", pp, 0.9f);

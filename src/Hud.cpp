@@ -3153,7 +3153,8 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 							// (Dec 18: bleed, paralysis, frenzy, Death Mark, frozen solid - until his emblems come)
 							{ IM_COL32(230, 50, 50, 255), IM_COL32(110, 0, 10, 255) }, { IM_COL32(170, 245, 255, 255), IM_COL32(40, 140, 170, 255) },
 							{ IM_COL32(255, 90, 210, 255), IM_COL32(130, 10, 100, 255) }, { IM_COL32(150, 80, 220, 255), IM_COL32(30, 6, 60, 255) },
-							{ IM_COL32(245, 252, 255, 255), IM_COL32(120, 180, 230, 255) } };
+							{ IM_COL32(245, 252, 255, 255), IM_COL32(120, 180, 230, 255) },
+							{ IM_COL32(255, 226, 110, 255), IM_COL32(170, 110, 10, 255) } };   // (Dec 20: the Golden Fire)
 						int n = 0;
 						for (int d = 0; d < Gun::kDebuffKinds; ++d) if (b.debuffs & (1u << d)) ++n;
 						const float r = std::round((g_debuffIcons ? 7.0f : 4.0f) * k * sc), gap = std::round(3.0f * k * sc);   // (Dec 18: his emblems, read at a glance)

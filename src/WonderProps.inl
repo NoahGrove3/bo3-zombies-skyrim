@@ -955,6 +955,9 @@ namespace Props
 				Gun::Meteor(at, false, 1.2f, [](const RE::NiPoint3& hit) {
 					Gun::MeteorImpact(hit, false, 0.9f);
 					g_zones.push_back({ 4, hit, 240.0f, 0.15f, 0.0f, FangBase() * 2.0f, 0, false, 0 });   // (struck at once: it has landed)
+					// (Noah, Dec 20: "Alduins bane should do normal fire debuff damage from all of its attacks (light, heavy, special)") the
+					// storm's meteors set alight the dead they land among, as the light's slash and the heavy's breath do
+					for (auto* f : Foes(hit, 240.0f)) Gun::Burn(f, FangBase() * BaneMult() * 0.3f, 4.0f, 0);
 				});
 			}
 		}

@@ -598,6 +598,8 @@ void WandStrike(const RE::NiPoint3& a_hit, RE::ActorHandle a_q, float a_r, float
 // Each lands in fine blue sparks and Absorb's small blue impact, only as big as the area it hurts (fxmap carian_burst).
 void CarianBurst(const RE::NiPoint3& a_at, float a_r)
 {
+	// (Noah, Dec 20, the debuff audit - his pick "Carian Wand: Weakened 4 s") every one its starlight strikes is weakened
+	for (auto* f : NearFoes(a_at, std::max(a_r, 60.0f), 12)) if (Gun::DebuffLeft(f->GetFormID(), Gun::kDebuffWeak) < 0.5f) LayWeak(f, 4.0f);
 	Gun::QueueFx("CurseOfAlduin\\fx\\carian_burst.nif", a_at, a_r / 60.0f, 0.0f, 1.2f, false);   // (fxmap: scale 1 is the pebble's burst, 60 units round)
 	Gun::Sfx(gen::Sound::sx_imp_arcane, &a_at, 0.85f, 0.05f);   // (Noah, Dec 15: "there is no sound for projectile impacts")
 }

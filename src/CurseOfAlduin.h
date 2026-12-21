@@ -488,6 +488,14 @@ namespace coa
 		RE::Actor*       RaiseFor(RE::TESNPC* a_base, const RE::NiPoint3& a_at, float a_seconds, float a_health, int a_cap, bool a_spirit);   // an ally for a while (a_spirit: a ghost of light)
 		RE::TESObjectWEAP* Riftblade();
 		float               AlchTakenMult(RE::Actor* a_actor);   // (Dec 9: Deathbell Cloud's weakened take more)
+		// (Dec 20, the debuff audit - his picks) each debuff laid for real by any weapon or spell of ours: its effect, its emblem, its time
+		void                LaySlow(RE::Actor* a_a, float a_secs);       // half speed
+		void                LayWeak(RE::Actor* a_a, float a_secs);       // takes more damage
+		void                LayDrain(RE::Actor* a_a, float a_secs);      // its life drawn to you
+		void                LayShadow(RE::Actor* a_a, int a_tier);       // the Shadowflame (4 s, twice a burn)
+		void                LayBleed(RE::Actor* a_a, float a_secs);      // bleeds over time
+		void                LayParalysis(RE::Actor* a_a, float a_secs);  // held fast (never a boss)
+		void                LayBurn(RE::Actor* a_a);                     // the fire debuff (4 s), renewed near its end, never stacked
 		bool                NecroFed();   // (Dec 13) the Necromancer's Soul-fed Blade burning
 		void                NecroSouls(int a_n);   // (filming: dev necrosouls) souls already fed toward the Soul-fed Blade
 		float               AlchWard(float a_amount);            // (Vampire Dust at Legendary: its ward takes a blow first - what's left)
@@ -958,7 +966,7 @@ namespace coa
 		RE::BGSExplosion*     Quiet(RE::BGSExplosion* a_src);  // that burst's quiet copy (no damage, no knockdown, no tint)
 		void                  AreaHurt(const RE::NiPoint3& a_at, float a_radius, float a_share, std::string_view a_blast);
 		void                  HurtOne(RE::Actor* a_a, float a_share);   // one struck (a share of one of the dead's health)
-		void                  Burn(RE::Actor* a_target, float a_perSecond, float a_seconds, int a_fec = 0);  // damage over time (a_fec: the element its kill dies in - 0 fire, 3 poison, -1 none)
+		void                  Burn(RE::Actor* a_target, float a_perSecond, float a_seconds, int a_fec = 0);  // damage over time (a_fec: the element its kill dies in - 0 fire, 3 poison, -1 none; 10 the Golden Fire: dies in fire, its own time, renewed never stacked)
 		// (the class swords) a crescent flying out from a swing, cutting through every one of the dead it passes (share: of one
 		// of the night's dead's health); its angle, where it flies; and the Summoner's circling blades of light
 		struct SlashSpec { std::string model; RE::NiPoint3 from, dir; float roll = 0, speed = 1700, range = 1500, radius = 110, share = 0.3f, scale = 1.0f, damage = 0; bool sideways = false, stopOnHit = false, bolt = false, keepFrom = false, keepRoll = false;  /* keepRoll: flies at .roll, never turned to the blade's sweep */  /* keepFrom: it sets out from .from (a wand's tip, a bounce), never from where you swing */  /* bolt: a spell bolt - its full size the whole way (no crescent's growing) */ float flingKill = 0; int fec = -1;  /* the element its kills die by (FEC) */ std::function<void(RE::Actor*, bool)> onHit; std::function<void(const RE::NiPoint3&)> onBurst;  /* onBurst: where it burst - on what it struck, or at the end of its flight */ float shatter = 1.0f; std::string shatterFx; RE::ActorHandle seek; float turn = 0.0f; float seekAfter = 0.0f;  /* seekAfter: it flies straight this far before it starts to home */ std::string trail; float trailEvery = 30.0f, trailScale = 1.0f; bool throughWorld = false;  /* throughWorld: it passes the ground and rocks (a cut of acid, not a thrown thing) */  /* trail: a model left hanging every trailEvery units of its flight, faded in place */  /* seek: it homes on that one (turn: how fast it bends, in turns of its heading a second) */  /* its burst where it strikes: that much the size, or that model in place of its colour's */ float farGrow = 0.0f;  /* farGrow: it swells this much more for every 10 m flown, so a far bolt still reads */ };  // (flingKill: a blow that kills throws the body that hard)
@@ -1016,7 +1024,7 @@ namespace coa
 		// (Dec 12) the debuffs on a foe, for the pips over its bar: fire, frost (slowed or frozen), shock, poison, weakened, drained, acid
 		// (Dec 18: + the Alchemist's Bleed, Paralysis, Frenzy, the Necromancer's Death Mark and frozen solid, each its own emblem)
 		enum DebuffKind : int { kDebuffFire, kDebuffFrost, kDebuffShock, kDebuffPoison, kDebuffWeak, kDebuffDrain, kDebuffAcid, kDebuffShadow,
-			kDebuffBleed, kDebuffParalysis, kDebuffFrenzy, kDebuffMark, kDebuffFrozen, kDebuffKinds };
+			kDebuffBleed, kDebuffParalysis, kDebuffFrenzy, kDebuffMark, kDebuffFrozen, kDebuffGold, kDebuffKinds };   // (Dec 20: + the Dragon Slayer's Golden Fire)
 		float                 DebuffExtra(int a_kind);   // (Dec 18, the Alchemist's signature) seconds added to a debuff you lay: +10 as an Alchemist, none on crowd control
 		void                  Hold(RE::Actor* a_a, float a_secs);   // held where they stand (paralysed), no frost on them
 		void                  MarkDebuff(RE::Actor* a_a, int a_kind, float a_secs);

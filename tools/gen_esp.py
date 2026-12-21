@@ -1389,6 +1389,25 @@ for name, hx in T['efsh_enchfire']['subs']:
     subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
 recs['EFSH'].append(record('EFSH', fid('EFSH', 'acidburn'), subs))
 
+# (Noah, Dec 20: the Dragon Slayer's Golden Fire - "2x fire damage for 5s", his pick "Skyrim's fire in gold") the enchantment fire's
+# flames over the body in gold (src/Classes.cpp GoldBurn lays it on, 5 s)
+d = bytearray(tsub('efsh_enchfire', 'DATA'))
+d[0] &= ~0x08
+struct.pack_into('<f', d, 0x20, 1.3)
+struct.pack_into('<f', d, 0x24, 0.25)
+d[0x10:0x13] = bytes((255, 190, 40))
+d[0x38:0x3B] = bytes((255, 225, 120))
+struct.pack_into('<f', d, 0x7C, 220.0)
+struct.pack_into('<fff', d, 0xC8, 0.2, 0.9, 0.2)
+struct.pack_into('<f', d, 0xB0, 14.0)
+struct.pack_into('<f', d, 0x84, 0.9)
+for k, rgb in enumerate(((255, 248, 200), (255, 200, 60), (190, 110, 10))): d[0xBC + 4 * k:0xBC + 4 * k + 3] = bytes(rgb)
+subs = [sub('EDID', z('COA_GoldburnShader'))]
+for name, hx in T['efsh_enchfire']['subs']:
+    if name == 'EDID': continue
+    subs.append(sub(name, bytes(d) if name == 'DATA' else bytes.fromhex(hx)))
+recs['EFSH'].append(record('EFSH', fid('EFSH', 'goldburn'), subs))
+
 # (Noah: "for all the bows' animations in hand they should be high quality and flow with the model of the bow, not circulating
 # orbs") each bow's element as a living skin over the whole bow - the enchantment shader's membrane and its particles running
 # over the model as it bends (src/Bows.inl TickSkin lays it on the bow in your hands)

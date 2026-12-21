@@ -124,6 +124,7 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 			if (!a || a->IsDead()) return;
 			{ const RE::NiPoint3 at = Gun::FoeCentre(a); Gun::Sfx(gen::Sound::sx_imp_arcane, &at, 0.7f, 0.12f); }   // (Dec 15)
 			DestHurt(a, 0.28f * AlchPow(a_t) * a_mult);
+			LayWeak(a, 4.0f);   // (Dec 20, his pick: Arcane Missiles - Weakened 4 s)
 			if (a_t >= 3 && a->IsDead())   // (Legendary, his pick: each kill gives a little magicka back)
 				if (auto* pp = RE::PlayerCharacter::GetSingleton()) pp->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, 5.0f);
 		};
@@ -149,7 +150,7 @@ void VoidRift(int a_t, float a_mult, float a_reach)
 		const auto now = std::chrono::steady_clock::now();
 		if (now < openUntil) {
 			Gun::QueueFx(DestFx("void_implode"), a_at + RE::NiPoint3{ 0, 0, 40.0f }, 0.5f, 0.0f, 1.0f, false);
-			for (auto* f : NearFoes(a_at, 160.0f, 8)) DestHurt(f, 0.25f * AlchPow(a_t) * a_mult);
+			for (auto* f : NearFoes(a_at, 160.0f, 8)) { DestHurt(f, 0.25f * AlchPow(a_t) * a_mult); LayShadow(f, a_t); }
 			return;
 		}
 		openUntil = now + std::chrono::milliseconds(static_cast<int>((legend ? 5.0f : 3.0f) * 1000.0f) + 300);
@@ -161,7 +162,7 @@ void VoidRift(int a_t, float a_mult, float a_reach)
 		cs.burst = [a_t, a_mult, size, a_reach](const RE::NiPoint3& a_b) {
 			Gun::QueueFx(DestFx("void_implode"), a_b + RE::NiPoint3{ 0, 0, 60.0f }, size, 0.0f, 1.2f, false);
 			Gun::BlastSound("shockmass", a_b, 0.9f);
-			for (auto* f : NearFoes(a_b, 220.0f * size * a_reach, 24)) DestHurt(f, 0.6f * AlchPow(a_t) * a_mult);
+			for (auto* f : NearFoes(a_b, 220.0f * size * a_reach, 24)) { DestHurt(f, 0.6f * AlchPow(a_t) * a_mult); LayShadow(f, a_t); }   // (Dec 20, his pick: Void Rift lays the Shadowflame 4 s)
 			logger::info("destruction: Void Rift implodes (tier {})", a_t);
 		};
 		Gun::ElemCyclone(std::move(cs));
@@ -342,6 +343,7 @@ void DestHeld(float a_delta)
 		if ((sunHurt -= a_delta) <= 0) {
 			sunHurt = 0.1f;
 			const auto struck = Gun::LineHurt(from, to, 70.0f * reach, 0.04f * AlchPow(t) * mult);   // (40% of a zombie's health a second)
+			for (auto* f : struck) LayBurn(f);   // (Dec 20, his pick: the Sunbeam burns - Burning 4 s)
 			if (!struck.empty()) { const RE::NiPoint3 at = Gun::FoeCentre(struck.front()); Gun::Sfx(gen::Sound::sx_imp_sun, &at, 0.6f, 0.6f); }   // (Dec 15)
 			if (!struck.empty() && static_cast<int>(g_alchClock * 10.0f) % 3 == 0) Gun::QueueFx(DestFx("sun_hit"), Gun::FoeCentre(struck.front()), 1.0f, 0.0f, 0.5f, false);
 		}
