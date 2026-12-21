@@ -222,7 +222,7 @@ def sickle():
     glow = np.load(W_ / 'glow.npy').astype(np.float32)
     edge = np.load(W_ / 'edgemask.npy').astype(np.float32)
     work = OUT / 'sickle'
-    os.environ.setdefault('FOCUS', '27,25')
+    os.environ.setdefault('FOCUS', '29,35')
     if not (work / 'clip.npy').exists() or os.environ.get('REDO'):
         render_passes('sickle', nif, {'glow': (glow, 'sickle_0_d'), 'edge': (edge, 'sickle_0_d')})
     clip = np.load(work / 'clip.npy')
@@ -266,7 +266,7 @@ def catalyst_passes():
     import bpy
     import blendturn as BT, catalystlook as CL
     BT.RES = RES; BT.SPP = SPP; BT.OUT = OUT
-    os.environ['FOCUS'] = '24,24'
+    os.environ['FOCUS'] = '20,15'
     piv, work = BT.scene_for('catalyst', 'alchemist/catalystwand.nif')
     sc = bpy.context.scene
     parts = [o for o in sc.objects if o.type == 'MESH']
@@ -316,10 +316,10 @@ def catalyst_passes():
     for k in range(6):
         pts = []
         for j in range(61):
-            t = j / 60; yy = -CL.R * 0.3 + t * 90.0; th = 2 * math.pi * 3.0 * (yy / 256.0) + 2 * math.pi * k / 6
-            br = 3.0 * min(1.0, 0.1 + max(yy, 0) / 25.0)
+            t = j / 60; yy = -CL.R * 0.3 + t * 90.0; th = 2 * math.pi * 5.0 * (yy / 256.0) + 2 * math.pi * k / 6
+            br = 2.6 * min(1.0, 0.1 + max(yy, 0) / 25.0)
             pts.append((br * math.cos(th), CL.CEN[1] + CL.R + yy, br * math.sin(th)))
-        cu = bpy.data.curves.new(f'strand{k}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.75; cu.bevel_resolution = 3
+        cu = bpy.data.curves.new(f'strand{k}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.45; cu.bevel_resolution = 3
         sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
         for i, p in enumerate(pts): sp.points[i].co = (*p, 1)
         o = bpy.data.objects.new(f'strand{k}', cu); sc.collection.objects.link(o)

@@ -113,9 +113,9 @@ def beam():
     tex = {'bleed': 'Effects\\CloudTileLight.dds', 'weakness': 'Effects\\FXpuffsTile.dds', 'fireoil': 'Effects\\FXFireScrollTileGrey.dds',
            'drain': 'Effects\\CloudTileLight.dds', 'paralysis': 'Effects\\ShockTile01.dds', 'frenzy': 'Effects\\FXpuffsTile.dds'}
     # name, texture, gradient, strand radius, alpha, brightness, scroll
-    # ("mixing and intertwining": three turns of the braid a piece, the strands thinner and wound closer - one piece is 256 units)
-    CB.TWIST = 3.0; CB.BRAID_R = 3.0
-    CB.STRANDS = tuple((f'Cat{nm.capitalize()}', tex[nm], grad(nm, col), 1.5, 0.9, 1.6, 0.4 + 0.15 * k) for k, (nm, col) in enumerate(POISONS))
+    # ("mixing and intertwining": five turns of the braid a piece, the strands thinner and wound closer - one piece is 256 units)
+    CB.TWIST = 5.0; CB.BRAID_R = 2.6
+    CB.STRANDS = tuple((f'Cat{nm.capitalize()}', tex[nm], grad(nm, col), 0.9, 0.95, 1.8, 0.4 + 0.15 * k) for k, (nm, col) in enumerate(POISONS))
     CB.main()
 
 

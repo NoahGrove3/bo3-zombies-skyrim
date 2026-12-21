@@ -1411,6 +1411,8 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   then (PSYS_cast_bubbles), each poison's motes round the ball; its beam's six strands the six poisons (grad_<poison>.dds); its touch the
   six poisons' own (AlchSpells PoisonTouch, every 0.5 s while held). Previews: tools/blendlook.py (Blender, the game's model, the same
   masks and emitter boxes - one turn rendered, every tier and colour composed from its passes).
+  Reels sent (Dec 21, ~18:20): build/blendlook/sickle_reel.mp4 and catalyst_reel.mp4. Not installed yet (he is gaming): the install set
+  is /mnt/user-data/outputs/alch_dec21.zip (build 7cfc2c4's plugin - also the menu cards' YES centring - and the 23 models/textures).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
