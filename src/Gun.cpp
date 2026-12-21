@@ -2564,7 +2564,8 @@ namespace coa
 		// showed, the javelin's burst too) our one-shot particle effects (tools/impactfx.py, the altar's kit) stand in the world as placed
 		// models, as the seal's rising does: the game runs their particle systems, every co-op player sees them, and they are taken away
 		// once their particles have died
-		std::vector<std::pair<RE::ObjectRefHandle, float>> g_psysFx;
+		struct PsysFx { RE::ObjectRefHandle h; float left; RE::NiPoint3 at; float scale; bool posed = false; };
+		std::vector<PsysFx> g_psysFx;
 		bool IsPsysFx(const std::string& a_model)
 		{
 			std::string m = a_model;
@@ -2581,17 +2582,21 @@ namespace coa
 			(void)Spellcraft::LoadPath(a_model);
 			if (auto r = PlaceAtPoint(ModelActivator(a_model), a_at)) {
 				r->GetReferenceRuntimeData().refScale = static_cast<std::uint16_t>(std::clamp(a_scale, 0.1f, 9.0f) * 100.0f);
-				g_psysFx.push_back({ r->GetHandle(), std::max(a_life, 2.5f) });
+				g_psysFx.push_back({ r->GetHandle(), std::max(a_life, 2.5f), a_at, a_scale });
 			}
 		}
 		void TickPsysFx(float a_delta)
 		{
-			for (auto& [h, left] : g_psysFx) {
-				left -= a_delta;
-				if (left > 0) continue;
-				if (auto r = h.get()) r->Disable(), r->SetDelete(true);
+			for (auto& f : g_psysFx) {
+				f.left -= a_delta;
+				auto r = f.h.get();
+				// (filmed: a model placed this way was left out of the scene - hung in it and set where it stands once its 3D is in, as the
+				// altar's own effects are)
+				if (r && !f.posed && r->Get3D()) PoseModel(f.h, f.at, RE::NiPoint3{ 0, 1, 0 }, f.scale), f.posed = true;
+				if (f.left > 0) continue;
+				if (r) r->Disable(), r->SetDelete(true);
 			}
-			std::erase_if(g_psysFx, [](const auto& e) { return e.second <= 0; });
+			std::erase_if(g_psysFx, [](const PsysFx& e) { return e.left <= 0; });
 		}
 		void QueueFx(std::string a_path, const RE::NiPoint3& a_at, float a_scale, float a_delay, float a_life, bool a_flat)
 		{
