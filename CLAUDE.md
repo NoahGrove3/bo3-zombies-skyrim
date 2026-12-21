@@ -1341,6 +1341,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   his game (Dec 21, ~00:40): NONE of our psysgraft particle models render - not the new 15, not cyclone_frost, not shrine\cursemotes -
   while Skyrim's own donor nifs placed the same way (Gun::PsysFxAt, dev putfx) do. So the altar-style particles (psysgraft output) have
   likely never shown in game; tools/modelconv/psysgraft is the thing to fix next (compare a grafted nif with its donor block by block).
+- **Why our particles never showed (Dec 21, found in his game):** every particle system tools/modelconv/psysgraft made was left in world
+  space (the donors' setting), and in game a world-space system of ours is born at the world's origin, kilometres off - Skyrim's own effects
+  drew, ours never did (the altar's motes, the impacts, the blade particles, trial and egg pieces). psysgraft now makes every system in its
+  model's own space (`set world 1` only on request) and tools/modelconv/psyslocal flipped the 114 models already built (8ad4f81a). Also
+  fixed: the emitter mesh left unhidden and the update controller as Skyrim has it. Seen in game after the fix: the sparks draw where
+  placed, but faint and sparse - the sizes and burst counts were tuned in previews that never matched the game. Testing note: loose files
+  copied into Data while the game runs are not seen until it restarts.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
