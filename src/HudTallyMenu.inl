@@ -84,10 +84,22 @@ bool TmWord(ImDrawList* fg, ImFont* f, float px, float cx, float y, const std::s
 			// (Dec 21, his "make sure the stone behind the selected choice is centered with the text and clearly visible") the bar's own
 			// middle (rows 39-287 of its 1600 x 320 picture: 163) on the capitals' middle, a shadow under it and a thin green edge so the
 			// dark bar stands off the dark panel
-			float capMid = px * 0.55f;
-			if (auto* bk = f->GetFontBaked(px)) if (auto* gl = bk->FindGlyph('O')) capMid = (gl->Y0 + gl->Y1) * 0.5f;
+			// (Dec 21, 16:23, his "the yes is not properly centered with the green outlined box") measured at the size the letters are
+			// really drawn (the new menu's fonts draw at 0.8), the box's middle on the letters' ink, not their advance widths
+			const float pe = TmShrink(f) ? px * 0.8f : px;
+			float capMid = pe * 0.55f, inkShift = 0.0f;
+			if (auto* bk = f->GetFontBaked(pe)) {
+				if (auto* gl = bk->FindGlyph('O')) capMid = (gl->Y0 + gl->Y1) * 0.5f;
+				if (!s.empty()) {
+					auto* g0 = bk->FindGlyph(static_cast<unsigned char>(s.front()));
+					auto* g1 = bk->FindGlyph(static_cast<unsigned char>(s.back()));
+					if (g0 && g1) inkShift = (g0->X0 - (g1->AdvanceX - g1->X1)) * 0.5f;
+				}
+			}
+			const float icx = cx + inkShift;
 			const float ps = (tw + 3.0f * px) / 1480.0f, pcy = y + capMid;
-			const ImVec2 p0{ cx - tw * 0.5f - 1.5f * px - 60.0f * ps, pcy - 163.0f * ps }, p1{ p0.x + 1600.0f * ps, p0.y + 320.0f * ps };
+			// the slab (columns 59-1557 of the picture) centred on the ink: its middle is column 808
+			const ImVec2 p0{ icx - 808.0f * ps, pcy - 163.0f * ps }, p1{ p0.x + 1600.0f * ps, p0.y + 320.0f * ps };
 			const ImVec2 s0{ p0.x + 59.0f * ps, p0.y + 39.0f * ps }, s1{ p0.x + 1557.0f * ps, p0.y + 287.0f * ps };
 			for (int k = 3; k >= 1; --k) { const float o = 0.18f * px * k; fg->AddRectFilled({ s0.x - o, s0.y - o * 0.6f + 0.12f * px }, { s1.x + o, s1.y + o + 0.12f * px }, IM_COL32(0, 0, 0, static_cast<int>(55 * a)), 0.3f * px + o); }
 			fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Plate)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * a)));
