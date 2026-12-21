@@ -186,7 +186,24 @@ namespace Props
 			// (Noah, Dec 10, 23:14: "make the liquid swirling around and glowing with a casting animation visual") the swirl inside the
 			// ball (tools/catalystwand.py Flpswirl0/1) in the brew's colour, brighter while it pours; the sparks racing round the ball
 			// (Flpcast) only while it casts
-			for (const char* nm : { "Flpswirl0", "Flpswirl1", "Flpcast" }) {
+			// (Noah, Dec 21, 16:48: "the 6 poison liquids mixing together, and they should mix faster and bubble when it's being casted")
+			// three shells of the six poisons' liquids turning against each other (tools/catalystlook.py), turning faster while it pours,
+			// and fine bubbles rising inside the ball only then (PSYS_cast_bubbles)
+			static float pourK[2]{};
+			pourK[b] = std::clamp(pourK[b] + (s.phase == 2 ? g_glDelta / 0.4f : -g_glDelta / 0.8f), 0.0f, 1.0f);
+			const float pk = pourK[b] * pourK[b] * (3.0f - 2.0f * pourK[b]);
+			if (auto* bub = root ? root->GetObjectByName("PSYS_cast_bubbles") : nullptr) {
+				RE::BSVisit::TraverseScenegraphGeometries(bub, [&](RE::BSGeometry* g) {
+					if (auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get()))
+						if (auto* m = static_cast<RE::BSEffectShaderMaterial*>(ep->material)) {
+							static std::unordered_map<RE::BSEffectShaderMaterial*, float> base;
+							m->baseColorScale = base.try_emplace(m, m->baseColorScale).first->second * pk;
+						}
+					return RE::BSVisit::BSVisitControl::kContinue;
+				});
+				if (bub->GetAppCulled() != (pk <= 0.0f)) bub->SetAppCulled(pk <= 0.0f);
+			}
+			for (const char* nm : { "Flpswirl0", "Flpswirl1", "Flpswirl2", "Flpcast" }) {
 				auto* o = root ? root->GetObjectByName(nm) : nullptr;
 				auto* sg = o ? o->AsGeometry() : nullptr;
 				if (!sg) continue;
@@ -205,12 +222,13 @@ namespace Props
 						static float lvl[2][2]{ { 0.85f, 0.85f }, { 0.85f, 0.85f } };   // (the swirl eases between rest and pouring, never jumps)
 						float swirl = 0.0f;
 						if (!cast) {
-							float& l = lvl[b][nm[8] == '1' ? 1 : 0];
+							float& l = lvl[b][nm[8] == '0' ? 0 : 1];
 							const float want = s.phase == 2 ? 1.6f + 0.4f * pulse : 0.85f;
 							l += (want - l) * std::clamp(g_glDelta * 6.0f, 0.0f, 1.0f);
 							swirl = l;
 						}
 						m->baseColorScale = b0 * (cast ? (0.8f + 0.4f * pulse) * cf : swirl);
+						if (!cast) for (auto* c = ep->GetControllers(); c; c = c->next.get()) c->frequency = 1.0f + 2.2f * pk;   // (the liquids mix faster as it pours)
 					}
 				}
 			}

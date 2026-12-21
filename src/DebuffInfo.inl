@@ -27,7 +27,7 @@ struct DebuffSource { const char* name; std::array<DebuffLine, 6> lines; int n; 
 constexpr DebuffSource kDebuffSources[] = {
 	{ "Necromancer's Scythe", { { { Gun::kDebuffMark, 10.0f } } }, 1 },
 	{ "Bonelord's Greatblade", { { { Gun::kDebuffShadow, 4.0f } } }, 1 },
-	{ "Catalyst Wand", { { { Gun::kDebuffFire, 4.0f }, { Gun::kDebuffFrost, 10.0f }, { Gun::kDebuffShock, 0.0f }, { Gun::kDebuffPoison, 4.0f }, { Gun::kDebuffWeak, 5.0f }, { Gun::kDebuffDrain, 0.0f } } }, 6 },
+	{ "Catalyst Wand", { { { Gun::kDebuffBleed, 5.0f }, { Gun::kDebuffWeak, 5.0f }, { Gun::kDebuffFire, 4.0f }, { Gun::kDebuffDrain, 2.0f }, { Gun::kDebuffParalysis, 1.5f }, { Gun::kDebuffFrenzy, 6.0f } } }, 6 },   // (Dec 21: the six blade poisons)
 	{ "Alduin's Bane", { { { Gun::kDebuffFire, 4.0f } } }, 1 },
 	{ "Dragon Slayer", { { { Gun::kDebuffGold, 5.0f } } }, 1 },   // (Dec 20: the Golden Fire - and twice the damage to dragons)
 	{ "Javelin", { { { Gun::kDebuffFrost, 5.0f } } }, 1 },

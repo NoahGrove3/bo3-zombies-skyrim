@@ -661,14 +661,20 @@ void DrainHit(RE::Actor* a_f, int a_t)
 		g_wardUntil = g_alchClock + 5.0f;
 	}
 }
+void PoisonTouch(RE::Actor* a_f, int k, int t);
 // the sickle's blow that lands (Hooking Slash, the Acid Ball, the Acid Shockwave): the coat on the blade if there is one, else its acid
 void SickleTouch(RE::Actor* a_f, int a_weaponTier)
 {
 	if (!a_f || a_f->IsDead()) return;
 	const int k = CoatNow();
 	if (k < 0) { Acidburn(a_f, a_weaponTier); return; }
-	const int t = g_coat.t;
 	Eggs::OnFlask(k, a_f->GetPosition());   // (the Alchemist's wonder quest hears its poisons - Craft the Wand)
+	PoisonTouch(a_f, k, g_coat.t);
+}
+// one of the six blade poisons landing on one of the dead at a tier (the sickle's coat, and the Catalyst Wand's beam - all six at once)
+void PoisonTouch(RE::Actor* a_f, int k, int t)
+{
+	if (!a_f || a_f->IsDead()) return;
 	switch (k) {
 	case kBleed: Bleed(a_f, t); break;
 	case kWeakness:
@@ -766,7 +772,11 @@ void TickCoatLook()
 {
 	auto* p = RE::PlayerCharacter::GetSingleton();
 	if (!p) return;
+	// (Dec 21, 16:48, his words: a coat "Should change the color of these effects. But keep the same visual effects.") the coat's own
+	// blade and particles are no longer hung beside the sickle: its own looks take the coat's colour (src/WeaponFx.cpp); the hand's
+	// sweep still lays the coat's sparks along the blade as it is cast
 	int  k = CoatNow();
+	constexpr bool kOwnLook = false;
 	bool left = false, found = false;
 	for (bool l : { false, true }) if (auto* f = p->GetEquippedObject(l); f && SwordClass(f) == 2) { left = l, found = true; break; }
 	if (!found || !p->AsActorState()->IsWeaponDrawn() || p->IsDead()) k = -1;
@@ -780,6 +790,7 @@ void TickCoatLook()
 		}
 		if (sw < 1.0f) k = -1;
 	}
+	if (!kOwnLook) k = -1;
 	if (k != g_coatLook.k) {
 		for (auto& o : g_coatLook.obj) if (o && o->parent) o->parent->DetachChild2(o.get());
 		g_coatLook = {};

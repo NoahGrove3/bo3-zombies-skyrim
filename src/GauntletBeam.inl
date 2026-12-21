@@ -55,7 +55,7 @@
 		auto* me = sp && !sp->effects.empty() && sp->effects[0] ? sp->effects[0]->baseEffect : nullptr;
 		return me ? me->data.effectShader : nullptr;
 	}
-	void CatLook(RE::Actor* a_f, int a_step)
+	[[maybe_unused]] void CatLook(RE::Actor* a_f, int a_step)
 	{
 		if (!a_f || a_f->IsDead() || !a_f->Is3DLoaded()) return;
 		static RE::TESEffectShader* sh[5]{};
@@ -77,18 +77,16 @@
 	{
 		if (!a_f || a_f->IsDead()) return;
 		AlchHurt(a_f, 0.14f * FlaskShare(a_t));   // (Dec 14, C9: twice the damage)
-		Gun::MarkDebuff(a_f, Gun::kDebuffShock, 0.6f);   // (the beam's shock strand, and Void Salts' arc off it)
-		Gun::MarkDebuff(a_f, Gun::kDebuffDrain, 0.6f);
-		if (static float lookAt = 0; g_catClock >= lookAt) {
-			lookAt = g_catClock + 0.5f;
-			static int step = 0;
-			CatLook(a_f, step++);
+		// (Noah, Dec 21, 16:48: "a very powerful magic wand that gives the debuffs from all of the 6 poisons in the alchemist class") the six
+		// blade poisons' own touches - Bleed, Weakness, Fire Oil, Drain, Paralysis, Frenzy - each with its own look on the body
+		// (renewed every 0.5 s while held - each poison's own burst on the body, never sixty a second)
+		static std::unordered_map<RE::FormID, float> poisonNext;
+		if (float& nx = poisonNext[a_f->GetFormID()]; nx <= g_catClock) {
+			nx = g_catClock + 0.5f;
+			if (poisonNext.size() > 128) poisonNext.clear();
+			for (int k = 0; k < 6; ++k) PoisonTouch(a_f, k, a_t);
 		}
-		SetAlight(a_f, a_t);
-		Slow(a_f, 10.0f);
-		Poison(a_f, a_t);
-		Weaken(a_f, a_t);
-		if (a_drained < 2) {   // (Vampire Dust's drain: 3% of your health a second from each, two at most)
+		if (constexpr bool kOldDrain = false; kOldDrain && a_drained < 2) {   // (the old Vampire Dust drain: the Drain poison's own now)   // (Vampire Dust's drain: 3% of your health a second from each, two at most)
 			++a_drained;
 			if (auto* p = RE::PlayerCharacter::GetSingleton()) {
 				auto* av = p->AsActorValueOwner();

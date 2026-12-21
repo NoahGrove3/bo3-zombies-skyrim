@@ -3968,11 +3968,13 @@ namespace coa::Classes
 		// dead it hisses and smokes, eating in: our own sizzle hung on the body (tools/acidlook2.py), the Melt's thicker
 		// (Noah, Dec 8: the abilities' acid from Skyrim's own effects - his pick "Skyrim's poison hit") the struck one wears the game's
 		// own poison effect (ChaurusPoisonFXShader: a green tinge, wisps rising off the body) while the acid burns; nothing of ours
+		// (Dec 21, seen in his game: the struck one's acid read as a big soft green blob - against "no glowing balls") no shader over the
+		// body any more: fine acid motes burst where it was struck (fx/poison_acid_hit.nif) and a few worn on it while the acid lasts
+		// (fx/poison_acid_body.nif, TickShadow), as the coats' poisons are
 		void AcidCloak(RE::Actor* a_f, float a_secs, bool a_big = false)
 		{
-			(void)a_big;
-			auto* fx = RE::TESForm::LookupByID<RE::TESEffectShader>(0x0010CC64);
-			if (fx && a_f && a_f->Is3DLoaded()) a_f->ApplyEffectShader(fx, a_secs, nullptr, false, false, nullptr, false);
+			(void)a_secs; (void)a_big;
+			if (a_f && a_f->Is3DLoaded()) Gun::QueueFx("CurseOfAlduin\\fx\\poison_acid_hit.nif", Gun::FoeCentre(a_f), 0.7f, 0.0f, 0.6f, false);
 		}
 		constexpr float kAcidSeconds = 5.0f;   // (Noah, Dec 9, 21:56: "Make the acid burn debuff last 5s for all the moves on the sickle")
 		float AcidPerSec(int a_t) { return Director::RoundHealth() * gen::kRounds.hpScale * 0.06f * 2.0f * UpgradeMult(a_t) * (0.7f + 0.3f * Arcana::Power()); }
@@ -4006,6 +4008,10 @@ namespace coa::Classes
 					continue;
 				}
 				s.left -= a_delta;
+				if (s.acid && (s.tick -= a_delta) <= 0) {   // (the acid worn while it lasts: a few fine motes every 0.4 s)
+					s.tick = 0.4f;
+					Gun::QueueFx("CurseOfAlduin\\fx\\poison_acid_body.nif", Gun::FoeCentre(a.get()), 1.0f, 0.0f, 0.5f, false);
+				}
 				// (Noah: "remove the purple ash pile" - Nocturnal's fire flaring at their feet brought its bed of embers, a pile of
 				// ash with violet flames on it) the violet fire on the body alone
 			}
@@ -4507,7 +4513,7 @@ namespace coa::Classes
 			// (Noah, 2026-11-21: the descriptions approved) Skyrim's own staff, its card in our words
 			{ "Spectral Javelin", "The Battle-mage's wonder, carried on your back like a staff. Hold attack to charge it overhand, let go to throw: it bursts in a spectral blast, bigger the longer you held. A kill sends it on to the next enemy; then it flies back to you.", {} },
 			// (Noah, Dec 14, B7/B8: every item's card current, with what each debuff does and how long)
-			{ "Catalyst Wand", "The Alchemist's wonder. Hold attack to pour a beam of all six brews braided together into up to 3 of the dead: each is burning (4 s), slowed (10 s), poisoned (4 s), weakened (5 s - 35% more damage) and drained, and the first arcs lightning to its neighbour. Costs a little magicka a second.", {} },
+			{ "Catalyst Wand", "The Alchemist's wonder. Hold attack to pour a beam of all six blade poisons braided together into up to 3 of the dead: each bleeds (5 s), is weakened (5 s), set burning (4 s), drained (2 s), paralysed (1.5 s) and frenzied (6 s), and the first arcs lightning to its neighbour. Costs a little magicka a second.", {} },
 			{ "Bonelord's Greatblade", "The Necromancer's wonder, a greatsword of fused bone. Heavy blows fling Shadow Cleave, a wave of shadow through a 10 m line (half a zombie's health to each). Every 20 kills a Bonelord rises to fight beside you for 20 s (one at a time).", {} },
 		};
 	}

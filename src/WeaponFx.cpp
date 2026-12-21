@@ -814,20 +814,27 @@ namespace coa::WeaponFx
 				// (Dec 18: the Alchemist's blade poisons - "replaces its acid": while a coat is on the sickle its acid looks (the tier wraps and
 				// particles) are put out; the coat's own look is hung on the blade by src/AlchSpells.inl TickCoatLook)
 				bool sickle = false;
-				for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("sickle_et")) { sickle = true; break; }
-				const bool coated = sickle && Classes::SickleCoat() >= 0;
-				// (round 2, his pick "Takes the coat's colour") the coat's own blade - the sickle's, its glass in the coat's colour - hangs beside
-				// it on the hand node: the sickle's own blade (its faces and walls) is hidden meanwhile, never both drawn
+				for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("Sickle_")) { sickle = true; break; }
+				// (Dec 21, 16:48, his words for the coats: "Should change the color of these effects. But keep the same visual effects.") the
+				// sickle's own looks (tools/sicklelook.py: the runes' and cracks' glow, the Tier II mist and motes, the Legendary edge) stay on
+				// under a coat, drawn in its colour instead of the acid's green
+				const int coat = sickle ? Classes::SickleCoat() : -1;
+				constexpr bool coated = false;
 				if (sickle) {
-					bool look = false;
-					if (auto* par = host->parent) for (auto& ch : par->GetChildren()) if (ch && std::string_view(ch->name.c_str()) == "CoatLook") { look = true; break; }
-					for (auto& ch : host->GetChildren()) {
-						if (!ch) continue;
-						const std::string_view n = ch->name.c_str();
-						if ((n == "M0:0" || n == "M2:1" || n == "M3:2") && ch->GetAppCulled() != look) ch->SetAppCulled(look);
-					}
+					static const float kCoat[7][3] = { { 0.9f, 0.06f, 0.05f }, { 0.95f, 0.85f, 0.25f }, { 1.0f, 0.5f, 0.12f }, { 0.8f, 0.1f, 0.45f },
+						{ 0.5f, 0.92f, 1.0f }, { 1.0f, 0.18f, 0.85f }, { 0.42f, 1.0f, 0.22f } };
+					const float* c = kCoat[coat >= 0 && coat <= 5 ? coat : 6];
+					auto tint = [&](RE::NiAVObject* o) {
+						RE::BSVisit::TraverseScenegraphGeometries(o, [&](RE::BSGeometry* g) {
+							auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
+							if (auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr) m->baseColor.red = c[0], m->baseColor.green = c[1], m->baseColor.blue = c[2];
+							return RE::BSVisit::BSVisitControl::kContinue;
+						});
+					};
+					for (auto& ch : host->GetChildren()) if (ch && std::string_view(ch->name.c_str()).starts_with("Sickle_")) tint(ch.get());
+					for (auto* ch : HandPsys(p->Get3D(a_view == 1), hand == 1)) tint(ch);
 				}
-				GlowGate(host, (!cls || tier >= 1) && (!rapier || rel >= 0) && !coated);   // (Dec 18: under a coat, the acid's green glow out too)
+				GlowGate(host, (!cls || tier >= 1) && (!rapier || rel >= 0) && !coated);
 				if (rapier && rel >= 0 && rel <= 5) {
 					static const float kEl[6][3] = { { 1.0f, 0.45f, 0.12f }, { 0.62f, 0.86f, 1.0f }, { 0.55f, 0.72f, 1.0f },
 						{ 1.0f, 0.8f, 0.35f }, { 0.55f, 0.5f, 1.0f }, { 0.86f, 0.9f, 0.95f } };

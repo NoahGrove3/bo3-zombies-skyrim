@@ -13,7 +13,7 @@
 //   set <key> <values...>      (applies to the last sys)
 //     rate <births/s>   life <s> <var>   size <radius> <var>   speed <u/s> <var>
 //     c1|c2|c3 <r g b a>   fade <in%> <out%>   tex <path>   grav <strength>  (positive: rises)   scale <start> <end>
-//     declination <rad> <var>   bright <emissive scale>   axis <x y z>
+//     declination <rad> <var>   bright <emissive scale>   axis <x y z>   tint <r g b> (the shader's base colour)
 //     max <n>           (the most particles alive at once - the donor's own buffer may be small)
 //     once <seconds>    (births only for that long after the model appears, then none: a one-shot burst)
 //   set world 1                (world-space particles: a moving system leaves a trail)
@@ -351,6 +351,7 @@ int main(int argc, char** argv)
 		if (auto* es = H.GetBlock<BSEffectShaderProperty>(ps->shaderPropertyRef)) {
 			if (y.str.count("tex")) es->sourceTexture.get() = y.str["tex"];
 			if (has("bright")) es->baseColorScale = num("bright", 0, 1);
+			if (has("tint")) es->baseColor = Color4(num("tint", 0, 1), num("tint", 1, 1), num("tint", 2, 1), 1.0f);   // (Dec 21: a tint the game can swap - the sickle's coats)
 			// (Dec 21, his game: a donor's palette gradient recoloured ours - the Glacier's rime mist came out vampire-red): a system we
 			// colour ourselves draws its texture's grey in our colours, never through the donor's palette
 			if (has("c1") && !has("keeppal")) es->greyscaleTexture.get().clear(), es->shaderFlags1 &= ~0x30u;
