@@ -1361,6 +1361,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   through its donor's palette gradient (the Glacier's rime mist came out vampire-red). All 114 particle models rebuilt and installed
   (e2ad9ec1); the altar's pillars and platform darkened again (x^1.6*0.52) - at Riverwood by night now charcoal with the blue runes standing
   out. In-game reel filmed (clips\reel_impacts.mp4): every effect fires and spreads; how big they should read is his call.
+  His picks (Dec 21, 13:55-14:10): size **In between** (now 3.75x for the fine kinds, brightness 1.3x so colours hold); impact punch
+  **Fine as they are**; "Make sure the visual effects match the weapon being used so frost should be light blue and fire should be
+  red/orange" (frost ICE/RIME light blue, shock blue, never near-white). Installed (cf91f720), filmed (clips\reel_impacts2.mp4). Then:
+  "Really really good work I think those particle effects you showed me could be amazing if they take the right shape and color for each
+  weapon/spell in my mod" - his picks: an audit of every weapon and spell's particles for shape and colour, **Class by class** (one in-game
+  reel per class: weapon tiers, its spells/abilities, its wonder; he marks Keep/Redo), and **Yes, use it now** (his PC for filming).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
