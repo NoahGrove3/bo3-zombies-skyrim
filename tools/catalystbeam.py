@@ -40,12 +40,16 @@ def cross(a, b):
 def write(out, fade_in, fade_out):
     L = [f'out {out}']
     sides, rows = SIDES, ROWS
-    braided = [st for st in STRANDS if len(st) < 8 or st[7] is None]
+    braided = [st for st in STRANDS if (len(st) < 8 or st[7] is None) and 'phase' not in (st[8] if len(st) > 8 else {})]
     for k, st in enumerate(STRANDS):
         name, tex, grad, r, alpha, sc, vs = st[:7]
         own = st[7] if len(st) > 7 else None   # (Dec 21: a strand of its own radius - the core, 0 - wound apart from the braid)
-        L.append(f'shape {name} tex={tex} palette={grad} color=1,1,1,{alpha} scale={sc} blend=add vscroll={vs}')
-        phase = 2 * math.pi * (braided.index(st) if st in braided else 0) / max(1, len(braided))
+        ex = st[8] if len(st) > 8 else {}      # (Dec 21, 18:35: soft edges (falloff), swirl (uscroll), flicker (pulse), uneven thickness (lump), phase)
+        extra = (' falloff=1' if ex.get('falloff') else '') + (f" uscroll={ex['uscroll']}" if ex.get('uscroll') else '') + \
+                (' pulse=' + ','.join(f'{v:g}' for v in ex['pulse']) if ex.get('pulse') else '')
+        L.append(f'shape {name} tex={tex} palette={grad} color=1,1,1,{alpha} scale={sc} blend=add vscroll={vs}{extra}')
+        phase = 2 * math.pi * (ex['phase'] if 'phase' in ex else (braided.index(st) if st in braided else 0) / max(1, len(braided)))
+        lump = ex.get('lump', 0.0)
         for j in range(rows):
             t = j / (rows - 1)
             y = LEN * t
@@ -58,10 +62,14 @@ def write(out, fade_in, fade_out):
             b = norm(cross(tang, n))
             a = (min(1.0, y / 40.0) if fade_in else 1.0) * (min(1.0, (1.0 - t) / 0.12) if fade_out else 1.0)
             rr = r * (0.4 + 0.6 * min(1.0, y / 50.0)) if fade_in else r
+            if lump:   # (thicker and thinner along it, looping each piece so the pieces join)
+                rr *= 1.0 + lump * (0.6 * math.sin(2 * math.pi * 7 * t + 3 * phase) + 0.4 * math.sin(2 * math.pi * 17 * t + phase))
             for i in range(sides + 1):
                 ph = 2 * math.pi * i / sides
                 p = tuple(c[m] + rr * (math.cos(ph) * n[m] + math.sin(ph) * b[m]) for m in range(3))
                 L.append(f'v {p[0]:.3f} {p[1]:.3f} {p[2]:.3f} {i / sides:.4f} {2.0 * y / LEN:.4f} 1 1 1 {a:.3f}')
+                if ex.get('falloff'):
+                    L.append('n ' + ' '.join(f'{math.cos(ph) * n[m] + math.sin(ph) * b[m]:.4f}' for m in range(3)))
         for j in range(rows - 1):
             for i in range(sides):
                 a0 = j * (sides + 1) + i

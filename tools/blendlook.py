@@ -311,39 +311,56 @@ def catalyst_passes():
         nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac']); nt.links.new(attr.outputs['Color'], mul.inputs[1]); nt.links.new(ramp.outputs['Color'], mul.inputs[2])
         nt.links.new(mul.outputs['Color'], em.inputs['Color']); em.inputs['Strength'].default_value = 2.2; em.name = 'em'
         nt.links.new(em.outputs[0], add.inputs[0]); nt.links.new(tr.outputs[0], add.inputs[1]); nt.links.new(add.outputs[0], out.inputs['Surface'])
-        m.blend_method = 'BLEND' if hasattr(m, 'blend_method') else None
         o.data.materials.append(m)
         return o, m
     liqs = [liquid('liq0', CL.R * 0.86, 0, 1.0), liquid('liq1', CL.R * 0.68, 1, -1.4), liquid('liq2', CL.R * 0.48, 2, 2.2)]
     # the beam as tools/catalystlook.py writes it: a pale core and six thin strands wound tight round it (six turns a 256-unit piece)
     beam = []
-    strands = [(None, (0.92, 0.95, 1.0), 0.35, 0.0)] + [(k, tuple(CL.COLS[k]), 0.2, 0.9) for k in range(6)]
-    for si, (k, c, rad, braid) in enumerate(strands):
-        pts = []
+    # (Dec 21, 18:35: each poison a soft-edged shell of flowing, swirling energy (its dark parts clear), a hot thread down its middle,
+    # each flickering on its own beat and thicker/thinner along it; all additive so crossing strands mix their colours)
+    flick = (0.23, 0.31, 0.37, 0.29, 0.43, 0.34)
+    strands = [('core', None, (0.92, 0.95, 1.0), 0.22, 0.0, 0.3, 0.41, 0.0, False)]
+    for k in range(6):
+        c = tuple(CL.COLS[k])
+        strands.append(('shell', k, c, 0.3, 0.9, 0.9, flick[k], 0.3, True))
+        strands.append(('hot', k, tuple(0.75 * np.array(c) + 0.25), 0.06, 0.9, 0.7, flick[k] * 1.3, 0.35, False))
+    for si, (kind, k, c, rad, braid, gain, per, lump, flow) in enumerate(strands):
+        pts = []; rads = []
+        ph0 = k / 6 if k is not None else 0.0
         for j in range(721):
-            t = j / 720; yy = -CL.R * 0.3 + t * 90.0; th = 2 * math.pi * 21.0 * (yy / 256.0) + (2 * math.pi * k / 6 if k is not None else 0)
+            t = j / 720; yy = -CL.R * 0.3 + t * 90.0; th = 2 * math.pi * 21.0 * (yy / 256.0) + 2 * math.pi * ph0
             br = braid * min(1.0, 0.15 + max(yy, 0) / 15.0)
             pts.append((br * math.cos(th), CL.CEN[1] + CL.R * 0.85 + yy, br * math.sin(th)))
-        cu = bpy.data.curves.new(f'strand{si}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = rad * (1.0 if k is None else 1.0); cu.bevel_resolution = 4
+            tt = yy / 256.0
+            lm = 1.0 + lump * (0.6 * math.sin(2 * math.pi * 7 * tt + 6 * math.pi * ph0) + 0.4 * math.sin(2 * math.pi * 17 * tt + 2 * math.pi * ph0))
+            rads.append(min(1.0, 0.25 + j / 30) * lm)
+        cu = bpy.data.curves.new(f'strand{si}', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = rad; cu.bevel_resolution = 4
         sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
-        for i, p in enumerate(pts): sp.points[i].co = (*p, 1); sp.points[i].radius = min(1.0, 0.25 + i / 30)
+        for i, p in enumerate(pts): sp.points[i].co = (*p, 1); sp.points[i].radius = rads[i]
         o = bpy.data.objects.new(f'strand{si}', cu); sc.collection.objects.link(o)
         o.parent = ref; o.matrix_parent_inverse.identity()
         m = bpy.data.materials.new(f'strand{si}_m'); m.use_nodes = True; nt = m.node_tree
         for n_ in list(nt.nodes): nt.nodes.remove(n_)
         out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission'); em.name = 'em'
+        tr = nt.nodes.new('ShaderNodeBsdfTransparent'); ad = nt.nodes.new('ShaderNodeAddShader')
         tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.name = 'map'
-        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.6; nz.inputs['Detail'].default_value = 5.0
-        ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.25; ramp.color_ramp.elements[0].color = (0.35, 0.35, 0.35, 1); ramp.color_ramp.elements[1].position = 0.75
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.4 if flow else 0.6; nz.inputs['Detail'].default_value = 6.0
+        if flow: nz.inputs['Distortion'].default_value = 1.2
+        ramp = nt.nodes.new('ShaderNodeValToRGB'); e0, e1 = ramp.color_ramp.elements
+        if flow: e0.position, e0.color, e1.position = 0.42, (0, 0, 0, 1), 0.72   # (the dark half clear: wisps of energy, not a solid tube)
+        else: e0.position, e0.color, e1.position = 0.25, (0.55, 0.55, 0.55, 1), 0.75
         mul = nt.nodes.new('ShaderNodeMixRGB'); mul.blend_type = 'MULTIPLY'; mul.inputs['Fac'].default_value = 1.0; mul.inputs[1].default_value = (*c, 1)
-        lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.35
+        lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
         inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
-        sm = nt.nodes.new('ShaderNodeMath'); sm.operation = 'MULTIPLY'; sm.inputs[1].default_value = 1.6 if k is None else 1.3
+        sq = nt.nodes.new('ShaderNodeMath'); sq.operation = 'POWER'; sq.inputs[1].default_value = 1.6   # (soft edges)
+        sm = nt.nodes.new('ShaderNodeMath'); sm.operation = 'MULTIPLY'; sm.name = 'gain'; sm.inputs[1].default_value = gain
         nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], nz.inputs['Vector']); nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
         nt.links.new(ramp.outputs['Color'], mul.inputs[2]); nt.links.new(mul.outputs['Color'], em.inputs['Color'])
-        nt.links.new(lw.outputs['Facing'], inv.inputs[1]); nt.links.new(inv.outputs[0], sm.inputs[0]); nt.links.new(sm.outputs[0], em.inputs['Strength'])
-        nt.links.new(em.outputs[0], out.inputs['Surface'])
+        nt.links.new(lw.outputs['Facing'], inv.inputs[1]); nt.links.new(inv.outputs[0], sq.inputs[0]); nt.links.new(sq.outputs[0], sm.inputs[0])
+        nt.links.new(sm.outputs[0], em.inputs['Strength'])
+        nt.links.new(em.outputs[0], ad.inputs[0]); nt.links.new(tr.outputs[0], ad.inputs[1]); nt.links.new(ad.outputs[0], out.inputs['Surface'])
         cu.materials.append(m)
+        o['gain'] = gain; o['per'] = per; o['flow'] = int(flow); o['swirl'] = (0.9 + 0.2 * (k or 0)) * (1 if (k or 0) % 2 else -1)
         beam.append(o)
     fr = work / 'passes'; fr.mkdir(exist_ok=True)
     cam = sc.camera; mats_out = []
@@ -366,7 +383,11 @@ def catalyst_passes():
                 o.hide_render = not pour
                 o.rotation_euler = (0, 2 * math.pi * 1.5 * t, 0)   # (the braid turns round its own line, as in game)
                 o.location = (0, 0, 0)
-                m = o.data.materials[0]; m.node_tree.nodes['map'].inputs['Location'].default_value = (0, -t * 40.0, 0)
+                m = o.data.materials[0]; mp_ = m.node_tree.nodes['map']
+                mp_.inputs['Location'].default_value = (0, -t * (90.0 if o['flow'] else 40.0), 0)
+                mp_.inputs['Rotation'].default_value = (0, 2 * math.pi * t / o['swirl'] if o['flow'] else 0, 0)
+                fl = 1.0 + 0.4 * math.sin(2 * math.pi * t / o['per']) * (0.6 + 0.4 * math.sin(2 * math.pi * t / (o['per'] * 2.7)))
+                m.node_tree.nodes['gain'].inputs[1].default_value = o['gain'] * fl
             sc.render.filepath = str(fr / f'{"pour" if pour else "rest"}_{f:03d}.jpg'); bpy.ops.render.render(write_still=True)
     np.save(work / 'clip.npy', np.array(mats_out))
     return work

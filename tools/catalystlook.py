@@ -120,6 +120,24 @@ def grad(name, col):
     return f'CurseOfAlduin\\fx\\grad_{name}.dds'
 
 
+def grad_flow(name, col):
+    """(Dec 21, 18:35, his "make the beam strands look like magic not just a solid color string": "Flowing energy inside") the strand's
+    energy palette: the tile's dark half clear, so only its bright wisps show and flow - its colour through the middle, hotter at the top"""
+    x = np.linspace(0, 1, 256)[:, None]; c = np.array(col)[None]
+    w = np.clip((x - 0.28) / 0.5, 0, 1) ** 1.4
+    rgb = c * w + (1.0 - c) * np.clip((x - 0.85) / 0.15, 0, 1) * 0.35
+    img = (np.clip(np.repeat(rgb[None], 8, 0), 0, 1) * 255).astype(np.uint8)
+    png = WORK / f'gradf_{name}.png'; Image.fromarray(img).save(png)
+    run('convert', png, '-define', 'dds:compression=none', '-define', 'dds:mipmaps=1', FXTEX / f'gradf_{name}.dds')
+    return f'CurseOfAlduin\\fx\\gradf_{name}.dds'
+
+
+def grad_hot(name, col):
+    """("Hot core, soft edges") the thread down each strand's middle: its colour pushed most of the way to white"""
+    c = 0.75 * np.array(col) + 0.25
+    return grad(f'hot_{name}', tuple(c))
+
+
 def beam():
     """(Dec 21, 18:20, his picks for the beam: "Core + strands round it", "Fine motes along it"; his notes: flat ribbons, washed out, too thick,
     not twisting) a bright pale core, the six poisons' strands - thin, round, in their own full colours - wound tight round it (six turns a
@@ -129,7 +147,19 @@ def beam():
            'drain': 'Effects\\CloudTileLight.dds', 'paralysis': 'Effects\\ShockTile01.dds', 'frenzy': 'Effects\\FXpuffsTile.dds'}
     CB.TWIST = 21.0; CB.BRAID_R = 0.9; CB.SIDES = 8; CB.ROWS = 257; CB.OPEN = 15.0
     core = ('CatCore', 'Effects\\CloudTileLight.dds', grad('core', (0.92, 0.95, 1.0)), 0.35, 0.8, 1.4, 0.3, 0.0)
-    CB.STRANDS = (core,) + tuple((f'Cat{nm.capitalize()}', tex[nm], grad(nm, col), 0.2, 1.0, 2.2, 0.35 + 0.12 * k) for k, (nm, col) in enumerate(POISONS))
+    # (Dec 21, 18:35, his picks "Flowing energy inside, Hot core, soft edges, Flicker and pulse", "Blend where they cross") each poison a
+    # soft-edged shell of its own magic tile flowing up the beam and swirling round it (dark parts clear, additive: where two cross their
+    # colours add), a thin hot thread down its middle, each flickering on its own beat, thicker and thinner along its length
+    core = ('CatCore', 'Effects\\CloudTileLight.dds', grad('core', (0.92, 0.95, 1.0)), 0.22, 0.45, 0.8, 0.3, 0.0,
+            dict(falloff=1, pulse=(0.41, 0.75, 1.2)))
+    flick = (0.23, 0.31, 0.37, 0.29, 0.43, 0.34)
+    sh, th = [], []
+    for k, (nm, col) in enumerate(POISONS):
+        sh.append((f'Cat{nm.capitalize()}', tex[nm], grad_flow(nm, col), 0.3, 0.95, 1.6, 0.22 + 0.05 * k, None,
+                   dict(phase=k / 6, falloff=1, uscroll=(0.9 + 0.2 * k) * (1 if k % 2 else -1), pulse=(flick[k], 0.6, 1.4), lump=0.3)))
+        th.append((f'Cat{nm.capitalize()}Hot', 'Effects\\CloudTileLight.dds', grad_hot(nm, col), 0.06, 0.9, 1.1, 0.15 + 0.03 * k, None,
+                   dict(phase=k / 6, pulse=(flick[k] * 1.3, 0.5, 1.3), lump=0.35)))
+    CB.STRANDS = (core,) + tuple(sh) + tuple(th)
     CB.main()
     # the motes peeling off along each piece of the beam (in the piece's own space: they flow with it)
     rng = np.random.default_rng(9)
