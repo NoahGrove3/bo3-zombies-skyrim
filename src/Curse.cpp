@@ -1041,8 +1041,15 @@ namespace coa
 				auto* p = RE::PlayerCharacter::GetSingleton();
 				if (st && p && st->world == kWTamriel && InWorld(p, kWTamriel)) {
 					RE::NiPoint3 at = SiteAt(*st) + RE::NiPoint3{ 0, -300.0f, 300.0f };
-					if (a == "bell" && g_bell.bell.placed) at = g_bell.bell.at + RE::NiPoint3{ 0, -350.0f, 60.0f };
+					RE::NiPoint3 look = SiteAt(*st);
+					if (a == "bell" && g_bell.bell.placed) look = g_bell.bell.at + RE::NiPoint3{ 0, 0, 180.0f };
+					if (a == "bell" && g_bell.bell.placed) {   // (on open ground beside it, 2.5 m off)
+						at = g_bell.bell.at + RE::NiPoint3{ 0, -250.0f, 0 };
+						if (const auto g = ClearNear(g_bell.bell.at, 200.0f, 450.0f)) at = *g;
+					}
 					p->SetPosition(at, true);
+					const RE::NiPoint3 eye = at + RE::NiPoint3{ 0, 0, 120.0f }, v = look - eye;   // (facing it)
+					p->SetAngle({ -std::atan2(v.z, std::hypot(v.x, v.y)), 0.0f, std::atan2(v.x, v.y) });
 				}
 				logger::info("main: dev - to {} ({})", a, st ? st->name : "no such place");
 			} else if (a_cmd == "maindials") {
