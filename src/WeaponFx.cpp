@@ -697,6 +697,20 @@ namespace coa::WeaponFx
 				return RE::BSVisit::BSVisitControl::kContinue;
 			});
 		}
+		// (Dec 21, his game: the hand node's first child is not always the weapon's own root - the systems of a held weapon were never
+		// found among the host's children) every PSYS_ node anywhere under the hand's node, not descending into them
+		std::vector<RE::NiAVObject*> HandPsys(RE::NiAVObject* a_root, bool a_left)
+		{
+			std::vector<RE::NiAVObject*> out;
+			auto* wn = a_root ? a_root->GetObjectByName(a_left ? "SHIELD" : "WEAPON") : nullptr;
+			std::function<void(RE::NiAVObject*)> walk = [&](RE::NiAVObject* o) {
+				if (!o) return;
+				if (std::string_view(o->name.c_str() ? o->name.c_str() : "").starts_with("PSYS_")) { out.push_back(o); return; }
+				if (auto* n = o->AsNode()) for (auto& ch : n->GetChildren()) walk(ch.get());
+			};
+			walk(wn);
+			return out;
+		}
 		void PsysGate(int a_view, float a_dt)
 		{
 			{
@@ -728,22 +742,23 @@ namespace coa::WeaponFx
 					static float clock[2][2]{};
 					clock[a_view == 1][hand] += a_dt;
 					const float t = clock[a_view == 1][hand];
-					for (auto& ch : host->GetChildren()) {
-						if (!ch || !std::string_view(ch->name.c_str()).starts_with("PSYS_")) continue;
-						RE::BSVisit::TraverseScenegraphObjects(ch.get(), [t](RE::NiAVObject* x) {
+					const auto psysAll = HandPsys(p->Get3D(a_view == 1), hand == 1);
+					for (auto* ch : psysAll) {
+						RE::BSVisit::TraverseScenegraphObjects(ch, [t](RE::NiAVObject* x) {
 							for (auto* c = x->GetControllers(); c; c = c->next.get()) c->Update(t);
 							return RE::BSVisit::BSVisitControl::kContinue;
 						});
 					}
 					// (Dec 21: a look at the held weapon's systems, a few times, while they still don't show in the hand)
-					static float diag = 2.0f; static int diagN = 0;
-					if ((diag -= a_dt) <= 0 && diagN < 6) {
+					static float diagT[2]{ 2.0f, 2.0f }; static int diagC[2]{};
+					float& diag = diagT[a_view == 1]; int& diagN = diagC[a_view == 1];
+					if ((diag -= a_dt) <= 0 && diagN < 4) {
 						diag = 4.0f; ++diagN;
+						logger::info("weaponfx diag: {} PSYS nodes under the hand", psysAll.size());
 						std::string chain; for (auto* q = host; q && chain.size() < 200; q = q->parent) chain += std::string(q->name.c_str() ? q->name.c_str() : "") + (q->GetAppCulled() ? "(c)" : "") + "<";
 						logger::info("weaponfx diag: {} view {} host '{}' world {:.0f},{:.0f},{:.0f} chain {}", held->GetName(), a_view, host->name.c_str(), host->world.translate.x, host->world.translate.y, host->world.translate.z, chain);
-						for (auto& ch : host->GetChildren()) {
-							if (!ch || !std::string_view(ch->name.c_str()).starts_with("PSYS_")) continue;
-							RE::BSVisit::TraverseScenegraphGeometries(ch.get(), [&](RE::BSGeometry* g) {
+						for (auto* ch : psysAll) {
+							RE::BSVisit::TraverseScenegraphGeometries(ch, [&](RE::BSGeometry* g) {
 								auto* ps = netimmerse_cast<RE::NiParticleSystem*>(g);
 								if (!ps) return RE::BSVisit::BSVisitControl::kContinue;
 								auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());
@@ -825,8 +840,7 @@ namespace coa::WeaponFx
 						}
 					}
 				}
-				for (auto& ch : host->GetChildren()) {
-					if (!ch) continue;
+				for (auto* ch : HandPsys(p->Get3D(a_view == 1), hand == 1)) {
 					const std::string_view n = ch->name.c_str();
 					if (!n.starts_with("PSYS_t") || n.size() < 9) continue;
 					const int need = cls ? std::max(n[6] - '0', 2) : n[6] - '0';
@@ -834,7 +848,7 @@ namespace coa::WeaponFx
 					bool show = tier >= need && (!fightOnly || fight) && !coated;
 					const auto pe = n.find("_el");   // (the Rapier's element sets: only the touch in the other hand)
 					if (pe != std::string_view::npos && pe + 3 < n.size() && n[pe + 3] >= '0' && n[pe + 3] <= '9') show = show && n[pe + 3] - '0' == Classes::SpellswordElement();
-					PsysFadeTo(ch.get(), show, a_dt);
+					PsysFadeTo(ch, show, a_dt);
 				}
 				// (Noah, Dec 15, 20:57: "they should rise faster when swinging then slow down to its idle speed when not swinging") the effects
 				// round a weapon (tools/outlineweapon.py exterior: shapes <model>_ext<n>, <model>_cast<n>) run their scroll faster through a
