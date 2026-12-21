@@ -19,8 +19,8 @@ import galefx
 
 SPARK, FLAME, SMOKE, MIST, SHARD, GLINT = 0, 1, 2, 3, 4, 5
 EMBER, FIREGOLD = (1.0, 0.55, 0.18), (1.0, 0.78, 0.35)
-ICE, RIME = (0.70, 0.88, 1.0), (0.92, 0.97, 1.0)
-VOLT, VOLTW = (0.45, 0.62, 1.0), (0.80, 0.88, 1.0)
+ICE, RIME = (0.50, 0.78, 1.0), (0.62, 0.84, 1.0)   # (Dec 21: frost light blue, never near-white)
+VOLT, VOLTW = (0.45, 0.62, 1.0), (0.62, 0.75, 1.0)
 GOLD, SUNW = (1.0, 0.80, 0.38), (1.0, 0.95, 0.78)
 ARC, ARCW = (0.35, 0.58, 1.0), (0.72, 0.85, 1.0)
 

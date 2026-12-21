@@ -73,7 +73,7 @@ def S(kit, pts, idle, fight, life, size, speed, grav, col, alpha, tier=2, world=
 
 UP = (0, 1, 0)   # (the model's own frame: +y up the blade to its tip)
 GREEN, VIOLET, BLUE, GOLD = (0.35, 1.0, 0.3), (0.62, 0.3, 1.0), (0.5, 0.7, 1.0), (1.0, 0.78, 0.3)
-EMBER, PALE, ICE = (1.0, 0.45, 0.12), (0.88, 0.93, 1.0), (0.65, 0.88, 1.0)
+EMBER, PALE, ICE = (1.0, 0.45, 0.12), (0.88, 0.93, 1.0), (0.50, 0.80, 1.0)
 
 # his picks, one look each (Dec 18) - the numbers are mine to tune from the reel
 LOOK = {

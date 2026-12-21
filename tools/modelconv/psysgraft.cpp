@@ -83,16 +83,16 @@ int main(int argc, char** argv)
 		}
 	}
 	// (Dec 21, his pick "Match my previews"): the game draws our particles far smaller and dimmer than the previews' renderer. Filmed in
-	// his game, the fine kinds (motes, sparks, streaks - size under 6) match the approved previews at 2.5x the size (5x read as soft balls from close by, round the player), 2.5x the brightness (4x washed their colour to white) and
+	// his game, the fine kinds (motes, sparks, streaks - size under 6) match the approved previews at 3.75x the size (his pick "In between": 2.5x read small at range, 5x as soft balls near the camera), 1.3x the brightness (more washed each element's colour to white - his "frost should be light blue and fire should be red/orange") and
 	// 4x the count; the big soft ones (flame cores, mist, smoke) stay as written, or they swell into a glowing ball. `gamecal 0` turns it off.
 	if (g_gameCal) for (auto& y : spec) {
 		auto sz = y.num.find("size");
 		if (sz == y.num.end() || sz->second.empty() || sz->second[0] >= 6.0f) continue;
-		for (auto& v : sz->second) v *= 2.5f;
+		for (auto& v : sz->second) v *= 3.75f;
 		if (auto r = y.num.find("rate"); r != y.num.end() && !r->second.empty()) r->second[0] *= 4.0f;
 		if (auto m = y.num.find("max"); m != y.num.end() && !m->second.empty()) m->second[0] = std::min(4000.0f, m->second[0] * 4.0f);
 		auto b = y.num.find("bright");
-		if (b != y.num.end() && !b->second.empty()) b->second[0] *= 2.5f; else y.num["bright"] = {2.5f};
+		if (b != y.num.end() && !b->second.empty()) b->second[0] *= 1.3f; else y.num["bright"] = {1.3f};
 	}
 	auto& H = w.GetHeader();
 	auto* root = w.GetRootNode();

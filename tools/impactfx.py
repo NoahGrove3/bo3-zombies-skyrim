@@ -31,11 +31,11 @@ STREAKY = {STREAK}   # (drawn with a tail along their flight)
 SIZEK = 3.5          # (the altar's in-game size for its fine motes: readable from the path, still fine)
 
 # colours
-BLUE, BLUEW, WHITE = (0.40, 0.62, 1.0), (0.80, 0.90, 1.0), (1.0, 1.0, 1.0)
+BLUE, BLUEW, WHITE = (0.40, 0.62, 1.0), (0.62, 0.80, 1.0), (1.0, 1.0, 1.0)
 GOLD, GOLDW, EMBERG = (1.0, 0.76, 0.28), (1.0, 0.93, 0.70), (1.0, 0.62, 0.20)
 VIOLET, VIOLETW, VIOLETD = (0.62, 0.30, 1.0), (0.85, 0.70, 1.0), (0.30, 0.10, 0.55)
 CRIMSON, BLOODD = (0.85, 0.08, 0.10), (0.40, 0.02, 0.04)
-ICE, RIME = (0.70, 0.88, 1.0), (0.92, 0.97, 1.0)
+ICE, RIME = (0.45, 0.75, 1.0), (0.62, 0.84, 1.0)   # (Dec 21, his "frost should be light blue": never near-white)
 DREAM, DREAMG = (0.78, 0.68, 0.95), (0.55, 0.50, 0.66)
 ARCANE, ARCANEW = (0.30, 0.55, 1.0), (0.70, 0.85, 1.0)
 DUST, GRIT, SEALGOLD = (0.55, 0.48, 0.40), (0.30, 0.26, 0.22), (1.0, 0.92, 0.70)
@@ -136,7 +136,7 @@ def L(kit, pts, rate, once, life, lv, size, sv, speed, spv, rise, end, col, alph
 EFFECTS = {
     # 1 every shock hit (ElemBurst 2: the Storm Blade, the Keyhammer, the Rapier's shock...)
     'burst_shock': dict(view_k=0.5, sizek=1.8, title='Shock impact', who='every shock hit - Storm Blade, Keyhammer, shock touches', secs=1.2, layers=[
-        L(GLINT, sphere(6, 1), 70, 0.05, 0.10, 0.02, 3.2, 0.5, 0, 0, 0, 0.4, WHITE),
+        L(GLINT, sphere(6, 1), 70, 0.05, 0.10, 0.02, 3.2, 0.5, 0, 0, 0, 0.4, BLUEW),
         L(STREAK, sphere(40, 4), 900, 0.08, 0.26, 0.08, 0.55, 0.15, 520, 220, -120, 0.5, BLUEW),
         L(SPARK, sphere(24, 4), 280, 0.10, 0.50, 0.15, 0.35, 0.10, 120, 60, 20, 0.6, BLUE)]),
     # 2 the Dragon Slayer's Golden Fire and gold rain (ElemBurst 8)
@@ -170,7 +170,7 @@ EFFECTS = {
         L(SHARD, ring(48, 20, 6, 0.30), 520, 0.10, 0.70, 0.15, 1.30, 0.35, 520, 160, -380, 0.8, ICE),
         L(STREAK, ring(40, 20, 6, 0.20), 420, 0.08, 0.40, 0.10, 0.40, 0.10, 640, 160, -120, 0.5, RIME),
         L(MIST, ring(28, 30, 4, 0.05), 160, 0.12, 1.10, 0.20, 5.5, 1.2, 300, 60, 5, 2.4, RIME, 0.45),
-        L(GLINT, disc_up(30, 250, 8, 1.2), 160, 0.40, 1.20, 0.30, 0.30, 0.08, 30, 15, 20, 0.6, WHITE)]),
+        L(GLINT, disc_up(30, 250, 8, 1.2), 160, 0.40, 1.20, 0.30, 0.30, 0.08, 30, 15, 20, 0.6, RIME)]),
     # 8 Otar's Storm Blade - heavy: lightning arcs out all round you
     'imp_storm_heavy': dict(title='Storm Blade - heavy', who='sparks racing out along the ground, a blue flash', secs=1.4, ground=True, layers=[
         L(GLINT, sphere(6, 1, 40), 70, 0.05, 0.12, 0.03, 5.0, 0.8, 0, 0, 0, 0.4, BLUEW),
@@ -198,7 +198,7 @@ EFFECTS = {
     'imp_maul_heavy': dict(title='Arcane Maul - heavy', who='a blue ring of motes rolling out along the ground, sparks rising', secs=1.8, ground=True, layers=[
         L(SPARK, ring(64, 20, 6, 0.04), 900, 0.12, 0.80, 0.15, 0.35, 0.08, 560, 80, 10, 0.6, ARCANE),
         L(STREAK, disc_up(40, 200, 6, 0.4), 420, 0.25, 0.60, 0.15, 0.40, 0.10, 360, 120, 60, 0.4, ARCANEW),
-        L(GLINT, disc_up(20, 120, 10, 1.0), 120, 0.30, 1.00, 0.25, 0.30, 0.08, 40, 20, 30, 0.6, WHITE)]),
+        L(GLINT, disc_up(20, 120, 10, 1.0), 120, 0.30, 1.00, 0.25, 0.30, 0.08, 40, 20, 30, 0.6, ARCANEW)]),
     # 14 the Riverstone Halberd - heavy: the ground split in a line (one at each of its six points)
     'imp_riverstone_heavy': dict(title='Riverstone Halberd - heavy', who='fine water spray and mist along the split, dust', secs=1.8, ground=True, layers=[
         L(SPARK, disc_up(30, 30, 4, 0.7), 520, 0.12, 0.90, 0.20, 0.32, 0.08, 380, 120, -820, 0.8, WATER),
