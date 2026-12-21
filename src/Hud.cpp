@@ -5609,7 +5609,7 @@ float4 main(float4 pos : SV_POSITION, float4 col : COLOR0, float2 uv : TEXCOORD0
 					else plateY += (want - plateY) * std::min(1.0f, dt * 14.0f);
 					const float colW = TMeasure(wf, fs, "CO-OP PARTY", track).x;
 					const float s = (colW + 6.0f * u) / 1480.0f;                       // (the bar 1480 x 210 in its 1600 x 320 picture)
-					const ImVec2 p0{ lx - 2.8f * u - 60.0f * s, plateY - 145.0f * s }, p1{ p0.x + 1600.0f * s, p0.y + 320.0f * s };
+					const ImVec2 p0{ lx - 2.8f * u - 60.0f * s, plateY - 163.0f * s }, p1{ p0.x + 1600.0f * s, p0.y + 320.0f * s };
 					const float pin = std::clamp((openT - 0.6f) / 0.45f, 0.0f, 1.0f);
 					const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f), gp = (0.45f + 0.55f * pulse * pulse) * pin;
 					fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Plate)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * pin)));

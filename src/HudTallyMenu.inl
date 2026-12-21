@@ -58,7 +58,7 @@ std::string TmUpper(std::string a_s)
 void TmPanel(ImDrawList* fg, ImVec2 a, ImVec2 b, float r, float al)
 {
 	if (!g_tmNew || !g_m2Panel) { TShade(fg, a, b, r, al); return; }
-	const float pad = r * 0.6f;
+	const float pad = r * 0.3f;   // (Dec 21, his "make these cards on the main menu smaller")
 	a.x -= pad, a.y -= pad, b.x += pad, b.y += pad;
 	const float sx = (b.x - a.x) / 1480.0f, sy = (b.y - a.y) / 610.0f;   // (the slab 1480 x 610 in its 1600 x 720 picture)
 	const ImVec2 p0{ a.x - 60.0f * sx, a.y - 40.0f * sy }, p1{ p0.x + 1600.0f * sx, p0.y + 720.0f * sy };
@@ -81,15 +81,23 @@ bool TmWord(ImDrawList* fg, ImFont* f, float px, float cx, float y, const std::s
 	if (g_tmNew) {
 		// (Dec 20, his pick "Like the menu words") silver, the chosen one bright on the menu's stone plate, lit green
 		if (on && g_m2Plate) {
-			const float ps = (tw + 3.0f * px) / 1480.0f, pcy = y + px * 0.5f;
-			const ImVec2 p0{ cx - tw * 0.5f - 1.5f * px - 60.0f * ps, pcy - 145.0f * ps }, p1{ p0.x + 1600.0f * ps, p0.y + 320.0f * ps };
-			fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Plate)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(235 * a)));
+			// (Dec 21, his "make sure the stone behind the selected choice is centered with the text and clearly visible") the bar's own
+			// middle (rows 39-287 of its 1600 x 320 picture: 163) on the capitals' middle, a shadow under it and a thin green edge so the
+			// dark bar stands off the dark panel
+			float capMid = px * 0.55f;
+			if (auto* bk = f->GetFontBaked(px)) if (auto* gl = bk->FindGlyph('O')) capMid = (gl->Y0 + gl->Y1) * 0.5f;
+			const float ps = (tw + 3.0f * px) / 1480.0f, pcy = y + capMid;
+			const ImVec2 p0{ cx - tw * 0.5f - 1.5f * px - 60.0f * ps, pcy - 163.0f * ps }, p1{ p0.x + 1600.0f * ps, p0.y + 320.0f * ps };
+			const ImVec2 s0{ p0.x + 59.0f * ps, p0.y + 39.0f * ps }, s1{ p0.x + 1557.0f * ps, p0.y + 287.0f * ps };
+			for (int k = 3; k >= 1; --k) { const float o = 0.18f * px * k; fg->AddRectFilled({ s0.x - o, s0.y - o * 0.6f + 0.12f * px }, { s1.x + o, s1.y + o + 0.12f * px }, IM_COL32(0, 0, 0, static_cast<int>(55 * a)), 0.3f * px + o); }
+			fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Plate)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * a)));
+			const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(ImGui::GetTime()) * 6.2831853f / 3.2f);
 			if (g_m2PlateGlow) {
-				const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(ImGui::GetTime()) * 6.2831853f / 3.2f);
 				fg->AddCallback(AddOn, nullptr);
-				fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2PlateGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * a * (0.45f + 0.55f * pulse * pulse))));
+				fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2PlateGlow)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * a * (0.75f + 0.25f * pulse * pulse))));
 				fg->AddCallback(ImDrawCallback_ResetRenderState, nullptr);
 			}
+			fg->AddRect(s0, s1, IM_COL32(90, 255, 120, static_cast<int>(a * (110 + 60 * pulse))), 0.25f * px, 0, std::max(1.0f, 0.07f * px));
 		}
 		TTextC(fg, f, px, cx, y, Fade(on ? IM_COL32(242, 246, 250, 255) : a_col, a), s, track, on ? IM_COL32(90, 255, 120, static_cast<int>(150 * a)) : 0, on ? 0.06f * px : 0.0f);
 		return over && click;
@@ -159,15 +167,15 @@ int TmAsk(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, const
 {
 	const float W = size.x, H = size.y, u = TU(size);
 	fg->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 2, 1, static_cast<int>(170 * a)));
-	const float tw = std::max(TMeasure(HFB(), 2.0f * u, a_text, 0.12f).x, TMeasure(Inter(), 1.05f * u, a_sub).x);
-	TmPanel(fg, { W * 0.5f - tw * 0.5f - 3.0f * u, H * 0.40f - 1.5f * u }, { W * 0.5f + tw * 0.5f + 3.0f * u, H * 0.58f }, 4.0f * u, a);
-	TTextC(fg, HFB(), 2.0f * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(TGR, TGG, TGB, static_cast<int>(90 * a)), 0.06f * u);
-	if (!a_sub.empty()) TTextC(fg, Inter(), 1.05f * u, W * 0.5f, H * 0.40f + 3.0f * u, Fade(kTTxt, 0.85f * a), a_sub);
+	const float tw = std::max(TMeasure(HFB(), (g_tmNew ? 1.5f : 2.0f) * u, a_text, 0.12f).x, TMeasure(Inter(), 1.05f * u, a_sub).x);
+	TmPanel(fg, { W * 0.5f - tw * 0.5f - (g_tmNew ? 2.0f : 3.0f) * u, H * 0.40f - (g_tmNew ? 1.2f : 1.5f) * u }, { W * 0.5f + tw * 0.5f + (g_tmNew ? 2.0f : 3.0f) * u, g_tmNew ? H * 0.40f + (a_sub.empty() ? 7.4f : 9.0f) * u : H * 0.58f }, (g_tmNew ? 2.5f : 4.0f) * u, a);
+	TTextC(fg, HFB(), (g_tmNew ? 1.5f : 2.0f) * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(TGR, TGG, TGB, static_cast<int>(90 * a)), 0.06f * u);
+	if (!a_sub.empty()) TTextC(fg, Inter(), (g_tmNew ? 0.9f : 1.05f) * u, W * 0.5f, H * 0.40f + (g_tmNew ? 2.7f : 3.0f) * u, Fade(kTTxt, 0.85f * a), a_sub);
 	a_focus = std::clamp(a_focus + in.sides + in.moves, 0, 1);
 	bool hy = false, hn = false;
-	const float y = H * 0.50f;
-	const bool  cy = TmWord(fg, HFB(), 1.6f * u, W * 0.5f - 6.0f * u, y, a_yes, a_focus == 0, cur, click, 0.35f, a, &hy);
-	const bool  cn = TmWord(fg, HFB(), 1.6f * u, W * 0.5f + 6.0f * u, y, a_no, a_focus == 1, cur, click, 0.35f, a, &hn);
+	const float y = g_tmNew ? H * 0.40f + (a_sub.empty() ? 4.2f : 5.8f) * u : H * 0.50f;
+	const bool  cy = TmWord(fg, HFB(), (g_tmNew ? 1.3f : 1.6f) * u, W * 0.5f - (g_tmNew ? 5.0f : 6.0f) * u, y, a_yes, a_focus == 0, cur, click, 0.35f, a, &hy);
+	const bool  cn = TmWord(fg, HFB(), (g_tmNew ? 1.3f : 1.6f) * u, W * 0.5f + (g_tmNew ? 5.0f : 6.0f) * u, y, a_no, a_focus == 1, cur, click, 0.35f, a, &hn);
 	if (hy) a_focus = 0;
 	if (hn) a_focus = 1;
 	const int  h = TmHints(fg, size, { { g_padLast ? Hud::PadWord("A") : std::string("ENTER"), "CHOOSE" }, { g_padLast ? Hud::PadWord("B") : std::string("ESC"), "NO" } }, cur, click, a);
@@ -182,17 +190,18 @@ int TmChoose(ImDrawList* fg, ImVec2 size, float a, const std::string& a_text, co
 {
 	const float W = size.x, H = size.y, u = TU(size);
 	fg->AddRectFilled({ 0, 0 }, size, IM_COL32(4, 2, 1, static_cast<int>(170 * a)));
-	const float w1 = TMeasure(HFB(), 1.6f * u, a_one, 0.35f).x, w2 = TMeasure(HFB(), 1.6f * u, a_two, 0.35f).x;
-	const float gap = 5.0f * u, span = w1 + gap + w2;
-	const float tw = std::max({ TMeasure(HFB(), 2.0f * u, a_text, 0.12f).x, TMeasure(Inter(), 1.05f * u, a_sub).x, span });
-	TmPanel(fg, { W * 0.5f - tw * 0.5f - 3.0f * u, H * 0.40f - 1.5f * u }, { W * 0.5f + tw * 0.5f + 3.0f * u, H * 0.58f }, 4.0f * u, a);
-	TTextC(fg, HFB(), 2.0f * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(TGR, TGG, TGB, static_cast<int>(90 * a)), 0.06f * u);
-	if (!a_sub.empty()) TTextC(fg, Inter(), 1.05f * u, W * 0.5f, H * 0.40f + 3.0f * u, Fade(kTTxt, 0.85f * a), a_sub);
+	const float wp = (g_tmNew ? 1.3f : 1.6f) * u;
+	const float w1 = TMeasure(HFB(), wp, a_one, 0.35f).x, w2 = TMeasure(HFB(), wp, a_two, 0.35f).x;
+	const float gap = (g_tmNew ? 4.0f : 5.0f) * u, span = w1 + gap + w2;
+	const float tw = std::max({ TMeasure(HFB(), (g_tmNew ? 1.5f : 2.0f) * u, a_text, 0.12f).x, TMeasure(Inter(), 1.05f * u, a_sub).x, span });
+	TmPanel(fg, { W * 0.5f - tw * 0.5f - (g_tmNew ? 2.0f : 3.0f) * u, H * 0.40f - (g_tmNew ? 1.2f : 1.5f) * u }, { W * 0.5f + tw * 0.5f + (g_tmNew ? 2.0f : 3.0f) * u, g_tmNew ? H * 0.40f + (a_sub.empty() ? 7.4f : 9.0f) * u : H * 0.58f }, (g_tmNew ? 2.5f : 4.0f) * u, a);
+	TTextC(fg, HFB(), (g_tmNew ? 1.5f : 2.0f) * u, W * 0.5f, H * 0.40f, Fade(kTInk, a), a_text, 0.12f, IM_COL32(TGR, TGG, TGB, static_cast<int>(90 * a)), 0.06f * u);
+	if (!a_sub.empty()) TTextC(fg, Inter(), (g_tmNew ? 0.9f : 1.05f) * u, W * 0.5f, H * 0.40f + (g_tmNew ? 2.7f : 3.0f) * u, Fade(kTTxt, 0.85f * a), a_sub);
 	a_focus = std::clamp(a_focus + in.sides + in.moves, 0, 1);
 	bool h1 = false, h2 = false;
-	const float y = H * 0.50f, x0 = W * 0.5f - span * 0.5f;
-	const bool  c1 = TmWord(fg, HFB(), 1.6f * u, x0 + w1 * 0.5f, y, a_one, a_focus == 0, cur, click, 0.35f, a, &h1);
-	const bool  c2 = TmWord(fg, HFB(), 1.6f * u, x0 + w1 + gap + w2 * 0.5f, y, a_two, a_focus == 1, cur, click, 0.35f, a, &h2);
+	const float y = g_tmNew ? H * 0.40f + (a_sub.empty() ? 4.2f : 5.8f) * u : H * 0.50f, x0 = W * 0.5f - span * 0.5f;
+	const bool  c1 = TmWord(fg, HFB(), wp, x0 + w1 * 0.5f, y, a_one, a_focus == 0, cur, click, 0.35f, a, &h1);
+	const bool  c2 = TmWord(fg, HFB(), wp, x0 + w1 + gap + w2 * 0.5f, y, a_two, a_focus == 1, cur, click, 0.35f, a, &h2);
 	if (h1) a_focus = 0;
 	if (h2) a_focus = 1;
 	const int  h = TmHints(fg, size, { { g_padLast ? Hud::PadWord("A") : std::string("ENTER"), "CHOOSE" }, { g_padLast ? Hud::PadWord("B") : std::string("ESC"), "BACK" } }, cur, click, a);
@@ -1224,7 +1233,7 @@ void TallyMenu(ImDrawList* fg, ImVec2 size, float now, float dt, float openT, Im
 			else plateY += (want - plateY) * std::min(1.0f, dt * 14.0f);
 			const float colW = TMeasure(wf, fs, "CO-OP PARTY", track).x;
 			const float ps = (colW + 6.0f * u) / 1480.0f;   // (the bar 1480 x 210 in its 1600 x 320 picture)
-			const ImVec2 p0{ lx - 2.8f * u - 60.0f * ps, plateY - 145.0f * ps }, p1{ p0.x + 1600.0f * ps, p0.y + 320.0f * ps };
+			const ImVec2 p0{ lx - 2.8f * u - 60.0f * ps, plateY - 163.0f * ps }, p1{ p0.x + 1600.0f * ps, p0.y + 320.0f * ps };
 			const float pin = std::clamp((openT - 0.6f) / 0.45f, 0.0f, 1.0f) * wordsA * (live ? 1.0f : 0.35f);
 			const float pulse = 0.5f + 0.5f * std::sin(now * 6.2831853f / 3.2f), gp = (0.45f + 0.55f * pulse * pulse) * pin;
 			fg->AddImage(ImTextureID(reinterpret_cast<std::uintptr_t>(g_m2Plate)), p0, p1, { 0, 0 }, { 1, 1 }, IM_COL32(255, 255, 255, static_cast<int>(255 * pin)));

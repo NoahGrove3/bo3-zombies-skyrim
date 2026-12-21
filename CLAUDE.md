@@ -1373,6 +1373,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Found filming the sickle: a weapon's particles never ran in the hand - a placed copy of the same model emitted, the held one never did
   (the game starts no controllers on a held weapon: src/WeaponFx.cpp now starts them once per model in the hand); and every psysgraft node
   was named PSYS_PSYS_<..>, so the tier/fight gate never matched (fixed in psysgraft) - build ad08849b.
+  Then: the held weapon's systems hang deeper than the host's children (HandPsys finds them anywhere under WEAPON/SHIELD), and their
+  controllers are run each frame on our own app-time clock (AppInit counted from the game's start ran it far negative).
+- **The menu's question cards (Dec 21, 15:40):** "Can you make these cards on the main menu smaller and make sure the stone behind the
+  selected choice is centered with the text and clearly visible. Make sure this change effects any other pop up cards that have this same
+  look" - on the new menu TmAsk/TmChoose are smaller (title 1.5u, choices 1.3u, margins 2u, the slab ending under the choices); the stone
+  bar's own middle (row 163 of its picture, not 145) on the capitals' middle everywhere it shows (the question cards, the menu words,
+  every TmWord page), with a soft shadow under it, its glow steadier and a thin green edge so it stands off the dark panel.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
