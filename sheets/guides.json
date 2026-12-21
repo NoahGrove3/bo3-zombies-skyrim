@@ -100,7 +100,7 @@
                 {
                     "title": "The Alchemist",
                     "paras": [
-                        "A rogue of the Drifter's road: a sickle dripping <b>acid</b> and six <b>blade poisons</b> cast onto it - bleed, weakness, fire oil, drain, paralysis and frenzy. <b>Signature:</b> every debuff you lay lasts <b>10 s longer</b> (crowd control - paralysis, frenzy, frozen solid - keeps its own time).",
+                        "A rogue of the Drifter's road: a sickle dripping <b>acid</b> and six <b>blade poisons</b> cast onto it - bleed, weakness, fire oil, drain, paralysis and frenzy. <b>Signature:</b> every debuff you lay lasts longer - <b>+2 s</b> in the Alchemist Set, <b>+4 / +7 / +10 s</b> at its Tiers I / II / III (crowd control - paralysis, frenzy, frozen solid - keeps its own time).",
                         "<b>You start with</b> the <b>Herbalist's Sickle</b> (one-handed, every blow burns them with acid, 12% of one of the dead a second for 5 s, renewed by every hit; Tier I <b>Hooking Slash</b>; Tier II <b>Acid Ball</b>: a light swing throws a glob of acid that bursts over 5 m (every 2 s); Legendary <b>Acid Shockwave</b>: a heavy blow sends a ring of acid out 5 m round you (every 5 s)), the poison <b>Bleed</b> and the <b>Alchemist Set</b> - your armor set: Tier I your poisons cost 15% less magicka, Tier II they reach 20% wider, Tier III each kill heals you 2%.",
                         "An Alchemist in your party lets everyone mend slowly in a fight."
                     ]
