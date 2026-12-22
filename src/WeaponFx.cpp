@@ -861,6 +861,9 @@ namespace coa::WeaponFx
 				// under a coat, drawn in its colour instead of the acid's green
 				const int coat = sickle ? Classes::SickleCoat() : -1;
 				constexpr bool coated = false;
+				// (Dec 21, ~20:35, his pick: "Yes, show the poison") the Base sickle is just the weapon, but while a poison is on it the runes and
+				// cracks pulse in that poison's colour, as at Tier I
+				if (sickle && coat >= 0 && tier < 1) tier = 1;
 				if (sickle) {
 					static const float kCoat[7][3] = { { 0.9f, 0.06f, 0.05f }, { 0.95f, 0.85f, 0.25f }, { 1.0f, 0.5f, 0.12f }, { 0.8f, 0.1f, 0.45f },
 						{ 0.5f, 0.92f, 1.0f }, { 1.0f, 0.18f, 0.85f }, { 0.42f, 1.0f, 0.22f } };

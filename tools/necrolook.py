@@ -143,49 +143,79 @@ def scythe_masks(D):
     return cv2.GaussianBlur(rune, (0, 0), 0.6), cv2.GaussianBlur(crack, (0, 0), 0.7), cv2.GaussianBlur(eye, (0, 0), 1.0)
 
 
-def cutting_edge(V, G):
-    """the blade's inner curve, tip to its foot, read off its own silhouette; and a height field of its two faces"""
-    K = 30; x0, y0 = -43.5, 52.0; Wd, H = int(44 * K), int(23 * K)
-    tris = {s: V[G[g][:, :, 0]] for s, g in ((-1, 'M3:2'), (1, 'M5:3'))}
-    sil = np.zeros((H, Wd), np.uint8); Z = {}
-    for s, tr in tris.items():
-        z = np.zeros((H, Wd), np.float32)
-        for t in tr[np.argsort(s * tr[:, :, 2].mean(1))]:
-            p = np.round(np.stack([(t[:, 0] - x0) * K, (t[:, 1] - y0) * K], -1)).astype(np.int32)
-            cv2.fillPoly(z, [p], float(t[:, 2].mean())); cv2.fillPoly(sil, [p], 1)
-        Z[s] = cv2.GaussianBlur(z, (0, 0), 3)
-    # for every column the lowest point of the blade: from the tip to where its broken plates begin (x -8.5)
-    xs = np.arange(int(np.nonzero(sil.any(0))[0][0]) + 2, int((-9.0 - x0) * K))   # (from its very point)
-    ys = sil[:, xs].argmax(0).astype(np.float32)
-    ys = cv2.GaussianBlur(cv2.medianBlur(ys.reshape(1, -1), 5), (0, 0), 5).ravel()
-    c = np.stack([xs / K + x0, ys / K + y0], -1)
+def round_masks(D):
+    """what glows, on the round head's own sheet (tools/scythehead.py): the strokes, cracks and eyes found again in the picture's own
+    paint, each looked for only where the approved ones (the old sheet's) were"""
+    from scipy.spatial import cKDTree
+    import scythehead as R
+    old = paint(WORK / 'staff_d_src.dds'); parts = scythe_masks(old); H0, W0 = parts[0].shape
+    V, Tc, N, G = S.load_obj(WORK / 'staff_flat.obj'); F = np.concatenate([G[g].reshape(-1, 3) for g in ('M2:1', 'M5:3')]); F = F[(N[F[:, 2], 2] > .8) & (V[F[:, 0], 1] > 36)]
+    tree = cKDTree(Tc[F[:, 1]] * [W0, H0]); a = R.PARTS['head']; x0, _, _, y1 = a['win']; u0, v0, ku, kv = a['at']
+    def carry(xy):
+        """old sheet pixels -> the new sheet's (through the model)"""
+        xy = np.asarray(xy, float); d, k = tree.query(np.c_[xy[:, 0], H0 - xy[:, 1]], k=6); p = V[F[k, 0], :2].mean(1)
+        return np.c_[u0 + (p[:, 0] - x0) * ku, v0 + (y1 - p[:, 1]) * kv]
+    H, Wd = D.shape[:2]; L = lum(D); near = []
+    for m, r in zip(parts, (71, 9, 41)):
+        y, x = np.nonzero(m > .3); q = np.round(carry(np.c_[x, y])).astype(int); n = np.zeros((H, Wd), np.uint8)
+        k = (q[:, 0] >= 0) & (q[:, 0] < Wd) & (q[:, 1] >= 0) & (q[:, 1] < H); n[q[k, 1], q[k, 0]] = 1; near.append(cv2.dilate(n, el(r)) > 0)
+    bg = cv2.GaussianBlur(L, (0, 0), 14); rune = np.clip((L - np.maximum(bg + 0.12, 0.40)) / 0.18, 0, 1) * near[0] * (cv2.GaussianBlur(D[..., 2], (0, 0), 9) > cv2.GaussianBlur(D[..., 1], (0, 0), 9) * 1.10)
+    rune = rune * comps(rune > .25, 25, 14)
+    r_, g_, b_ = D[..., 0], D[..., 1], D[..., 2]
+    e = cv2.morphologyEx(((b_ > g_ * 1.45) & (b_ > r_ * 1.05) & (b_ > .10) & near[2]).astype(np.uint8), cv2.MORPH_CLOSE, el(9)); e = comps(e, 250); eye = np.zeros((H, Wd), np.float32)
+    n, lab = cv2.connectedComponents(e.astype(np.uint8)); dt = cv2.distanceTransform(e.astype(np.uint8), cv2.DIST_L2, 5)
+    for i in range(1, n): q = lab == i; eye[q] = np.clip(dt[q] / max(dt[q].max() * .7, 1), 0, 1) * (0.45 + 0.55 * np.clip(L[q] / .35, 0, 1))
+    crack = np.zeros((H, Wd), np.float32); cost = 0.02 + np.clip(cv2.GaussianBlur(L, (0, 0), 1.2), 0, 1) ** 1.5
+    # (the plates' cracks carried over; the skull's read off his picture in the model's own units)
+    skull = [[(8.3, 42.85), (9.0, 42.75), (10.4, 43.05), (11.95, 43.7), (13.3, 42.75), (14.0, 42.35), (14.6, 42.85)], [(11.95, 43.7), (11.75, 44.9), (11.3, 46.2), (10.75, 47.3)], [(14.0, 42.35), (13.9, 41.3)]]
+    lines = [np.round(carry([S1(*a_) for a_ in ln])).astype(int) for ln in CRACKS[:4]] + [np.round([(u0 + (x - x0) * ku, v0 + (y1 - y) * kv) for x, y in ln]).astype(int) for ln in skull]
+    for q in lines:
+        for A, B_ in zip(q, q[1:]):
+            lo, hi = np.maximum(np.minimum(A, B_) - 26, 0), np.minimum(np.maximum(A, B_) + 26, [Wd - 1, H - 1]); sub = cost[lo[1]:hi[1] + 1, lo[0]:hi[0] + 1]
+            path, _ = route_through_array(sub, tuple((A - lo)[::-1]), tuple((B_ - lo)[::-1]), fully_connected=True, geometric=True)
+            cv2.polylines(crack, [np.array([(x + lo[0], y + lo[1]) for y, x in path], np.int32)], False, 1.0, 4, cv2.LINE_AA)
+    return cv2.GaussianBlur(rune.astype(np.float32), (0, 0), 0.8), cv2.GaussianBlur(crack, (0, 0), 1.2), cv2.GaussianBlur(eye, (0, 0), 2.0)
+
+
+def cutting_edge():
+    """the blade's inner curve, tip to where its broken plates begin, off the sculpted head's own outline; and the height of its faces"""
+    import scythehead as R
+    q = np.load(WORK / 'round.npz'); M, Z = q['head_M'], q['head']; K = R.K; x0, _, _, y1 = R.PARTS['head']['win']
+    xs = np.arange(int((-42.1 - x0) * K), int((-9.0 - x0) * K)); xs = xs[M[:, xs].any(0)]
+    ys = (M.shape[0] - M[::-1, xs].argmax(0)).astype(np.float32); ys = cv2.GaussianBlur(cv2.medianBlur(ys.reshape(1, -1), 5), (0, 0), 4).ravel()
+    c = np.stack([xs / K + x0, y1 - ys / K], -1)
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]; u = np.linspace(0, d[-1], 260)
     c = np.stack([np.interp(u, d, c[:, 0]), np.interp(u, d, c[:, 1])], -1)
     t = np.gradient(c, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); n = np.stack([-t[:, 1], t[:, 0]], -1); n *= np.sign(n[:, 1:2])   # (into the blade)
-    hz = lambda s, p: Z[s][np.clip(((p[:, 1] - y0) * K).astype(int), 0, H - 1), np.clip(((p[:, 0] - x0) * K).astype(int), 0, Wd - 1)]
+    hz = lambda s, p: s * Z[np.clip(((y1 - p[:, 1]) * K).astype(int), 0, Z.shape[0] - 1), np.clip(((p[:, 0] - x0) * K).astype(int), 0, Z.shape[1] - 1)]
     return c, n, hz
 
 
 def scythe():
-    src, nif = WORK / 'staff_src.nif', MESH / 'classweap/staff.nif'
-    D = paint(WORK / 'staff_d_src.dds')
-    rune, crack, eye = scythe_masks(D)
+    """(Dec 21, ~20:35: "The effects are perfect. Keep it like that. But can you make the scythe's model not so blocky and flat?") the same
+    looks, numbers unchanged, on the sculpted head (tools/scythehead.py)"""
+    if not (WORK / 'staff_flat.obj').exists(): S.run(T / 'nifobj', WORK / 'staff_src.nif', WORK / 'staff_flat.obj')
+    src, nif = WORK / 'staff_round.nif', MESH / 'classweap/staff.nif'
+    D = paint(WORK / 'staff_d_round.png')
+    rune, crack, eye = round_masks(D)
     glow = np.clip(np.maximum(np.maximum(rune, crack * 0.8), eye * 0.62), 0, 1)
-    # Base: "just the weapon" - the runes painted white cut dark into the steel, the eyes' lit violet gone to dusk
-    k = cv2.dilate((rune > 0.12).astype(np.uint8), el(3))
-    B = cv2.inpaint((D * 255).astype(np.uint8), k, 4, cv2.INPAINT_TELEA).astype(np.float32) / 255
-    soft = cv2.GaussianBlur(k.astype(np.float32), (0, 0), 0.8)[..., None]
-    B = D * (1 - soft) + B * soft; B *= 1 - 0.62 * np.clip(rune * 1.3, 0, 1)[..., None]
+    # Base: "just the weapon" - the runes painted lit cut dark into the steel with their halo gone, the eyes' lit violet gone to dusk
+    k = cv2.dilate((rune > 0.12).astype(np.uint8), el(9))
+    B = cv2.inpaint((D * 255).astype(np.uint8), k, 6, cv2.INPAINT_TELEA).astype(np.float32) / 255
+    soft = cv2.GaussianBlur(k.astype(np.float32), (0, 0), 1.6)[..., None]; B = D * (1 - soft) + B * soft
+    halo = np.clip(cv2.GaussianBlur(k.astype(np.float32), (0, 0), 22) * 2.2, 0, 1)[..., None]; B = B * (1 - 0.5 * halo) + 0.5 * halo * lum(B)[..., None] * np.array([1.0, 0.95, 1.12])
+    B *= 1 - 0.62 * np.clip(rune * 1.3, 0, 1)[..., None]
     B *= 1 - 0.55 * np.clip(eye * 1.4, 0, 1)[..., None]
     dds(B, TEX / 'staff_d.dds'); dds(np.zeros((64, 32), np.float32), TEX / 'staff_g.dds', mips=1)
+    S.run('convert', WORK / 'staff_n_round.png', '-define', 'dds:compression=dxt5', '-define', 'dds:mipmaps=12', TEX / 'staff_n.dds')
     gt = dds(glow, TEX / 'staff_runeglow.dds')
     write([], src, nif, ('staff_et', 'Emit_', 'PSYS', 'Staff_', 'EME_', 'EMC_'))
     S.run(T / 'nifobj', nif, WORK / 'staff.obj'); V, Tc, N, G = S.load_obj(WORK / 'staff.obj')
-    head = [g for g in G if g[:2] in ('M0', 'M2', 'M3', 'M5')]
-    fat = cv2.dilate(glow, el(7)); L = []
+    head = [g for g in G if g.startswith('MH_head')]
+    fat = cv2.dilate(glow, el(11)); L = []
     n1 = shell(L, 'Staff_glow', f'tex={gt} color={f2(VIOLET)},1 scale=1.5 blend=add single=0 pulse=2.80,0.15,1.25', V, Tc, N, G, head,
                lambda f: S.texel(fat, Tc[f[:, 1]]).max() > 0.02 or S.texel(fat, Tc[f[:, 1]].mean(0, keepdims=True))[0] > 0.02, lambda v, t: 1.0, 0.012)
-    c, n, hz = cutting_edge(V, G)
+    c, n, hz = cutting_edge()
     white = dds(np.ones((32, 32), np.float32), TEX / 'staff_edgeline.dds', mips=1)
     L.append(f'shape Staff_edge_et3 tex={white} color={f2(VIOLET)},1 scale=1.8 blend=add single=0 pulse=3.6,0.75,1.25')
     rows = (0.0, 0.05, 0.12, 0.22, 0.36, 0.55, 0.85); b = 0; ends = np.minimum(1, np.minimum(np.linspace(0.35, 90, len(c)), np.linspace(18, 0, len(c))))
@@ -212,14 +242,14 @@ def scythe():
                 sy.append(sysd(f'PSYS_t2_{when}_{kit}{i}', kit, q, r * sh, life, size, speed, grav, tint, al, hot, (0, 1, 0) if kit == 'mist' else None, (0.6, 0.4) if kit == 'mist' else None))
     graft(nif, sy, 'staff')
     # for the preview: the masks in the sheet's own space
-    F = G['M3:2'].reshape(-1, 3); A = np.c_[Tc[F[:, 1]], np.ones(len(F))]; M = np.linalg.lstsq(A, V[F[:, 0], :2], rcond=None)[0]
-    H, Wd = glow.shape; yy, xx = np.mgrid[0:H, 0:Wd]; fp = footprint(G, Tc, ('M3:2', 'M5:3'), H, Wd)
-    em = np.zeros((H, Wd), np.float32); q = np.c_[(xx[fp] + .5) / Wd, 1 - (yy[fp] + .5) / H, np.ones(fp.sum())] @ M
-    dist = np.sqrt(((q[:, None] - c[None, ::2]) ** 2).sum(-1).min(1)); em[fp] = np.exp(-dist / 0.17)
+    import scythehead as R
+    H, Wd = glow.shape; a = R.PARTS['head']; yy, xx = np.mgrid[0:H, 0:Wd]; q = np.stack([(xx + .5 - a['at'][0]) / a['at'][2] + a['win'][0], a['win'][3] - (yy + .5 - a['at'][1]) / a['at'][3]], -1)
+    from scipy.spatial import cKDTree
+    f = (yy < a['at'][1] + 21 * a['at'][3]) & (q[..., 0] < -6); em = np.zeros((H, Wd), np.float32); em[f] = np.exp(-cKDTree(c).query(q[f])[0] / 0.17)
     np.savez_compressed(WORK / 'staff_masks.npz', glow=glow, edge=em)
     print('scythe: %d glow triangles, %d emit points; edge %.1f units long' % (n1, len(P), np.hypot(*np.diff(c, axis=0).T).sum()))
     o = (B * 200).astype(np.uint8).copy(); o = np.clip(o + (glow[..., None] * np.array(VIOLET) * 255) + em[..., None] * np.array([60, 255, 60]), 0, 255).astype(np.uint8)
-    cv2.imwrite(str(WORK / 'staff_check.png'), np.vstack([cv2.resize(q[0:620, 40:1024], None, fx=1.5, fy=1.5) for q in ((B * 255).astype(np.uint8), o)])[:, :, ::-1])
+    cv2.imwrite(str(WORK / 'staff_check.png'), np.vstack([cv2.resize(q[0:1690], None, fx=.7, fy=.7) for q in ((np.clip(B, 0, 1) * 255).astype(np.uint8), o)])[:, :, ::-1])
 
 
 # ------------------------------------------------------------------------------------------------ the greatblade: the soul cage
