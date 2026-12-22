@@ -1488,6 +1488,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   different zombie) and **Long Cut** (the next heavy swing throws a giant ghost blade through everything). Four still to pick, offered last: Giant's Club,
   Mammoth Charge, Axe Storm, Spear Rain (my four), Skull Hunter, Sabre Pounce, Shield Wall, Ghost Longship. Not picked (two batches): Tomb Chill, Grave Bell,
   Dead Man's Word, Circling Steel, Word of Passage, Sovngarde's Judgment, Crypt Call, Grave Runes, Giant's Step, Wisp's Veil, Blood Toll, Bone Harvest.
+- **The Doomcaller (Dec 21, 22:27, his picks; replaces the Stormvoice above):** "I want to make the greatsword class a dark magic user with 6 different dark
+  magic shouts that go together well" - the class in the Spellsword's place is the **Doomcaller**, its magic **Black smoke and cold white**, its six shouts
+  the **Living Shadow** set: **Shadow Twin** (your shadow copies your swings), **Creeping Dark** (shadow spikes along the ground), **Maw** (a mouth opens in
+  the floor and eats zombies), **Black Wings** (a dash through them), **Nightfall** (hides you), **Raven Storm** (black ravens each diving at a zombie). Long
+  Cut is not in this set. Still as picked before: Rising Voice, Skyrim's shout button, the Dragon Slayer as its wonder, the Rapier and touch spells removed.
+  Its greatsword the Word-Wall Blade in a **darker version** (black stone, dark iron, runes and cracks; prompt given 22:35 - waiting for his front, back and
+  side pictures and his words for its magic). Still to ask: each shout's numbers, tiers and Legendary layer. Black never drew through effect-shader cards:
+  its black must be opaque geometry or lit (BSLightingShader) alpha.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
