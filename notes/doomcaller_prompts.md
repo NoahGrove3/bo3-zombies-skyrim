@@ -38,3 +38,6 @@ Behind him his own shadow rises as a solid black warrior with pale white eyes, c
 around them; jagged black spikes tear out of the snowy ground through a charging horde of rotting undead. Night, ruined Nordic stone, cold
 white rim light, thick black smoke, fine ash. Hero centred, lower third darker and calm. Painterly, cinematic, highly detailed, 4K. No
 text, no logo, no border.
+
+## Where the six shouts stand (Dec 22, ~04:20)
+Previews with sound sent for his word (tools/doomshouts.py, shoutkit.py, shoutsounds.py; not in the plugin): Creeping Dark, Black Wings, Raven Storm, Nightfall, Maw, Shadow Twin. Also waiting: the six Magic-menu pictures and the class picture.

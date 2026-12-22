@@ -259,10 +259,10 @@ def ravens():
     def bird(R, so, fx_, li, sh, cs, u, t, k, size):
         q = cs(u); v = cs(u, 1); v = v / np.linalg.norm(v); ac = cs(u, 2); sid = np.cross(v, [0, 0, 1.]); sid /= np.linalg.norm(sid) + 1e-9; bank = np.clip(ac @ sid / 900, -1.0, 1.0); upv = np.cross(sid, v); xr = sid * np.cos(bank) - upv * np.sin(bank); zr = np.cross(xr, v); Rm = np.c_[xr, v, zr]; dive = smooth((u - .74) / .12); fl = .72 * np.sin(t * 15 + k * 1.9) * (1 - .8 * dive) + .12 + .25 * dive
         M = G.trs(q, Rm, size)
-        for V_, N, U, T, n in K.raven(fl, .85 * dive): so.append((R.vao(V_, N, U, T), tt if n == 'raven_top' else bt, (.30, .31, .35), M, (.008, .06), tn if n == 'raven_top' else bn))
+        for V_, N, U, T, n in K.raven(fl, .85 * dive): so.append((R.vao(V_, N, U, T), tt if n == 'raven_top' else bt, (.34, .345, .38), M, (.012, .16), tn if n == 'raven_top' else bn))
         ex = np.concatenate([EV + [s_ * 2.6, 29.5, 2.2] for s_ in (-1, 1)]); eT = np.concatenate([ET, ET + len(EV)]); fx_.append((Dyn(G, [(R.vao(ex, np.r_[EV, EV], np.zeros((len(ex), 2)) + .5, eT, G.FX), PALE, G.tex(None), 2.2, 0, False)]), M, t, 1., None)); return M
     for leg, speed, cam, cap in ((0, 1., 0, 'Base, five ravens - full speed, your view'), (1, 1., 1, 'Legendary, ten ravens - full speed, from the side'), (1, .35, 1, 'Legendary - slowed down: the one that kills dives again')):
-        n = 10 if leg else 5; sc = G.Scene((0, -40, 132), (0, 420, 104), 62) if cam == 0 else G.Scene((-520, -30, 210), (10, 390, 128), 56); R.start(sc, .1 if speed == 1 else .62, 7); END = 3.7 if speed == 1 else 2.6
+        n = 10 if leg else 5; sc = G.Scene((0, -40, 132), (0, 420, 104), 62) if cam == 0 else G.Scene((-330, 10, 92), (-6, 372, 172), 60); R.start(sc, .1 if speed == 1 else .62, 7); END = 3.7 if speed == 1 else 2.6
         FL = [path(k, n, T0 + .035 * k, 1.35 + .05 * (k % 5) + .03 * k) for k in range(n)]; hits = [a_ + b_ for _, a_, b_ in FL]
         if leg:                                       # (The flock returns: the first to kill turns over and takes one more)
             from scipy.interpolate import CubicSpline as CS; e = np.array(pos[0], float) + [0, -8, 92]; f = np.array(pos[10], float) + [0, -8, 92]; FL.append((CS([0, .25, .62, 1.], np.array([e, e + [40, 90, 90], (e + f) / 2 + [20, 60, 170], f]), bc_type='natural'), hits[0] + .02, .95)); hits.append(hits[0] + .97)
@@ -348,7 +348,7 @@ def maw():
         def draw(t, so, fx_, li, sh):
             if cam == 0: shoutcam(R, t, T0, (0, -50, 140), (0, 330, 62)); M = HOLD(t); R.me(so, M); fx_.extend(R.look.fx(M, t))
             a = t - TU
-            if a > -.10: fx_.append((gc, scaled(G, at_, k0, uni=min(1, (a + .10) * 7) * k0), t, (.55 * np.exp(-max(a, 0) * 1.4) + .10) * (1 - smooth((t - TB - .7) / .6)), None))
+            if a > -.10: fx_.append((gc, scaled(G, at_, k0, uni=min(1, (a + .10) * 7) * k0), t, (.20 * np.exp(-max(a, 0) * 1.4) + .06) * (1 - smooth((t - TB - .7) / .6)), None))
             sink = smooth((t - TB - .55) / .65)
             if a > 0 and sink < 1:
                 up = smooth(a / .42) + .06 * np.sin(np.clip((a - .34) / .3, 0, 1) * np.pi); br = .012 * np.sin(t * 5.2) + .03 * sum(np.exp(-((t - e - .34) / .09) ** 2) for e in eat); sn = np.clip((t - TB + .07) / .07, 0, 1); gape = 1 - .24 * sn ** 2; op = smooth((a - .22) / .40); z = -(K.HGT + 80) * (1 - up) - (K.HGT + 110) * sink; Mb = G.trs(at_ + [0, 0, z * k0], G.rotz(.1), k0 * (1 + br) * (1 - .12 * sn))

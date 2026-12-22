@@ -66,12 +66,12 @@ def raven(flap, fold=0.):
     """(V, N, UV, T) for the top (back) and the belly; one unit = one picture pixel / 9; beak to +y"""
     m = cv2.imread(str(W / 'raven_top_m.png'), 0); f = cv2.imread(str(W / 'raven_front_m.png'), 0); o = []
     for side, mk, n in ((1, m, 'raven_top'), (-1, f, 'raven_front')):
-        nx, ny = 97, 55; X, Y = np.meshgrid(np.linspace(6, 1273, nx), np.linspace(8, 712, ny)); x = (X - 636) / 9; y = (330 - Y) / 9; d = np.abs(x)
+        nx, ny = 73, 41; X, Y = np.meshgrid(np.linspace(6, 1273, nx), np.linspace(8, 712, ny)); x = (X - 636) / 9; y = (330 - Y) / 9; d = np.abs(x)
         by = np.interp(y, [-42, -20, -8, 4, 14, 24, 30, 36], [.2, .8, 4.5, 7.4, 7.2, 5.2, 3.2, .6]); bw = np.interp(y, [-42, -20, -8, 4, 14, 24, 30, 36], [9, 7, 7, 8.2, 8, 5.4, 3.2, 1.2]); body = np.sqrt(np.clip(1 - (d / bw) ** 2, 0, 1)) * by
         lead = np.clip((y + 12) / 26, 0, 1); wing = np.clip(1 - d / 72, 0, 1) ** .6 * 1.5 * np.sin(np.pi * np.clip(lead, .05, .95)); z = np.maximum(body, np.where(d > 5, wing, 0)) * side * (1 if side > 0 else .8)
         q = np.clip((d - 6) / 26, 0, 1); q = q * q * (3 - 2 * q); out = np.clip((d - 30) / 34, 0, 1); a1 = flap; a2 = flap * .75 - .25 * np.cos(flap * 2) * .3; s1 = np.minimum(d, 30) - np.minimum(d, 5); s2 = np.maximum(d - 30, 0); sg = np.sign(x)
         xx = np.minimum(d, 5) + s1 * np.cos(a1) + s2 * np.cos(a1 + a2) * (1 - .55 * fold); zz = z + s1 * np.sin(a1) + s2 * np.sin(a1 + a2); yy = y - fold * (s2 * .72 + s1 * .10)
-        V = np.dstack([xx * sg, yy, zz]).reshape(-1, 3); U = np.dstack([X / 1280, Y / 720]).reshape(-1, 2); T = grid(ny, nx); T = T if side > 0 else T[:, ::-1]; keep = cv2.dilate(mk, np.ones((23, 23), np.uint8)); c = V[T]; uv = U[T].mean(1); T = T[keep[(uv[:, 1] * 719).astype(int), (uv[:, 0] * 1279).astype(int)] > 0]; N = smooth_n(V, T) * (-1); N = N * np.sign(N[:, 2:3] * side + 1e-6) if abs(flap) < .2 else N; o.append((V, N, U, T, n))
+        V = np.dstack([xx * sg, yy, zz]).reshape(-1, 3); U = np.dstack([X / 1280, Y / 720]).reshape(-1, 2); T = grid(ny, nx); T = T if side > 0 else T[:, ::-1]; keep = cv2.dilate(mk, np.ones((29, 29), np.uint8)); c = V[T]; uv = U[T].mean(1); T = T[keep[(uv[:, 1] * 719).astype(int), (uv[:, 0] * 1279).astype(int)] > 0]; N = smooth_n(V, T) * (-1); N = N * np.sign(N[:, 2:3] * side + 1e-6) if abs(flap) < .2 else N; o.append((V, N, U, T, n))
     return o
 def feather_tex():
     """one great feather, 256 x 1024, point up: barbs swept off the shaft, splits in the vane, its edge caught by a cold light, as shout_wings has them"""
