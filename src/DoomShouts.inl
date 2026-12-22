@@ -356,7 +356,7 @@ void DoomKill(RE::TESForm* a_src)
 	// (the shout you have ready to speak first; that one not cooling, the longest still to come)
 	if (auto* p = RE::PlayerCharacter::GetSingleton()) if (auto* pw = p->GetActorRuntimeData().selectedPower) if (const int k = ShoutKindOf(pw->GetFormID()); k >= 0 && g_doom.left[k] > 0) top = k;
 	if (top >= 0) g_doom.left[top] = std::max(0.0f, g_doom.left[top] - (Kit::ArmourTier(3) >= 2 ? 3.0f : 2.0f));
-	if (a_src == SpellswordBlade() && MoveTier(a_src) >= kSpecialTier && !g_doom.awake && ++g_doom.kills >= 15) {
+	if (a_src == SpellswordBlade() && Kit::TierOfWeapon(a_src) >= 3 && !g_doom.awake && ++g_doom.kills >= 15) {
 		g_doom.kills = 0, g_doom.awake = true;
 		Gun::DoomAwake(true);
 		logger::info("doomcaller: Doom - the sword wakes");
