@@ -7,13 +7,15 @@ import shoutkit as K, doomshouts as D
 from doommoves import COLD, PALE, WHITE, WISP, tube, f2
 from PIL import Image
 ROOT = K.ROOT; W = K.W; MESH = ROOT / 'assets/fx/Meshes/CurseOfAlduin/fx'; TEX = ROOT / 'assets/fx/Textures/CurseOfAlduin/fx'; P_ = 'textures\\CurseOfAlduin\\fx\\'; ODD = []
+# (Dec 22, his game: by day Skyrim lights these far brighter than the clips did - each darker, its colour drawn back toward the cold black he approved)
+DAY = {'feather': 1.0, 'raven_top': 1.0, 'raven_front': 1.0, 'maw_fang': .62, 'maw_gum': .62}; GREY = {'thorn': .85, 'maw_rock': .75, 'maw_fang': .45, 'maw_pit': .5, 'feather': .6}
 def dds(n, size=None, cut=False):
     from assets import write_dds_mips
-    a = cv2.imread(str(W / f'{n}_d.png'), -1); b = cv2.imread(str(W / f'{n}_n.png'))
+    a = cv2.imread(str(W / f'{n}_d.png'), -1); y = a[..., :3].astype(np.float32); a[..., :3] = y + (y.mean(2, keepdims=True) - y) * GREY.get(n, 0); b = cv2.imread(str(W / f'{n}_n.png'))
     pw = lambda x: 2 ** int(round(np.log2(x))); w, h = size or (min(2048, pw(a.shape[1])), min(2048, pw(a.shape[0]))); a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA); b = cv2.resize(b, (w, h), interpolation=cv2.INTER_AREA)
     L = a[..., :3].mean(2); write_dds_mips(Image.fromarray(cv2.cvtColor(a, cv2.COLOR_BGRA2RGBA) if a.shape[2] == 4 else a[..., ::-1].copy()), TEX / f'sh_{n}.dds', 'DXT5' if a.shape[2] == 4 else 'DXT1'); write_dds_mips(Image.fromarray(np.dstack([b[..., ::-1], np.clip(40 + L * 1.1, 0, 255).astype(np.uint8)])), TEX / f'sh_{n}_n.dds', 'DXT5')
 def lit(L, name, tex, tint, V, N, U, T, parent='', cut=False, spec=.6, gloss=40, k=1.9):
-    c = np.clip(np.array(tint) * k, 0, 1); L.append(f"shape {name} tex={P_}sh_{tex}.dds ntex={P_}sh_{tex}_n.dds blend=lit spec={spec} gloss={gloss}{' cut=1' if cut else ''}{f' parent={parent}' if parent else ''}")
+    c = np.clip(np.array(tint) * k * DAY.get(tex, .5), 0, 1); L.append(f"shape {name} tex={P_}sh_{tex}.dds ntex={P_}sh_{tex}_n.dds blend=lit spec={spec} gloss={gloss}{' cut=1' if cut else ''}{f' parent={parent}' if parent else ''}")
     use = np.unique(T); r = np.zeros(len(V), int); r[use] = np.arange(len(use)); T = r[T]; V, N, U = V[use], N[use], U[use]; assert len(V) < 65000
     for p, n, u in zip(V, N, U): L.append('v %.4f %.4f %.4f %.5f %.5f %.3f %.3f %.3f 1' % (*p, *u, *c)); L.append('n %.4f %.4f %.4f' % tuple(n))
     L += ['t %d %d %d' % tuple(t) for t in T]
@@ -69,7 +71,7 @@ def wings():
         comp[b:] = np.clip(np.abs(V[b:, 0]) / 190 * NW, 0, NW - 1).astype(int); tc = comp[T].min(1)
         for i in range(NW):
             m = tc == i
-            if m.any(): lit(L, f'Feathers{i}', 'feather', (.19, .175, .17), V - [sg * i * 190 / NW, 0, 0], N, U, T[m], f'W{i}', cut=True, spec=1.6, gloss=30, k=2.6)
+            if m.any(): lit(L, f'Feathers{i}', 'feather', (.150, .158, .175), V - [sg * i * 190 / NW, 0, 0], N, U, T[m], f'W{i}', cut=True, spec=.55, gloss=30, k=1.35)   # (Dec 22, his game: by day the old paint read as gold)
         write(f'wing_{nm}', L, nodes)
     H.append(f'\tinline constexpr int kWingParts = {NW};')
 

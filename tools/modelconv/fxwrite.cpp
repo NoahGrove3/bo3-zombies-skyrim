@@ -155,6 +155,11 @@ int main(int argc, char** argv)
 		nif.AddNode(a.name, x, pn);
 	}
 	for (auto& s : shapes) {
+		if (s.blend == "opaque" && s.n.empty()) {   // (Dec 22, his game: a solid glow shape without normals is never drawn there)
+			s.n.assign(s.v.size(), Vector3(0, 0, 0));
+			for (auto& t : s.t) { const Vector3 f = (s.v[t.p2] - s.v[t.p1]).cross(s.v[t.p3] - s.v[t.p1]); s.n[t.p1] += f, s.n[t.p2] += f, s.n[t.p3] += f; }
+			for (auto& q : s.n) { if (q.length() < 1e-6f) q = Vector3(0, 0, 1); else q.Normalize(); }
+		}
 		const bool withNormals = !s.n.empty();
 		if (withNormals) s.n.resize(s.v.size(), Vector3(0, 0, 1));
 		auto* sh = nif.CreateShapeFromData(s.name, &s.v, &s.t, &s.uv, withNormals ? &s.n : nullptr);

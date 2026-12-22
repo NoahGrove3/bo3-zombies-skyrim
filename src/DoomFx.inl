@@ -612,7 +612,7 @@ void ShadeBody(RE::Actor* a_a, bool a_on)
 			return RE::BSVisit::BSVisitControl::kContinue;
 		});
 	}
-	logger::info("doom: {} turned to shadow ({} shapes)", a_a->GetName(), n);
+	if (n) logger::info("doom: {} turned to shadow ({} shapes)", a_a->GetName(), n);
 	if (auto* rim = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESEffectShader>(gen::kShadeRim, gen::kPlugin)) a_a->ApplyEffectShader(rim, 20.0f);
 }
 

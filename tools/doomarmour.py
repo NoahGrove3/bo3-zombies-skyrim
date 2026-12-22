@@ -368,13 +368,17 @@ def textures():
         write_dds_mips(Image.fromarray(c if cut else c[..., :3]), D / f'{pc}_d.dds', 'DXT5' if cut else 'DXT1'); write_dds_mips(Image.fromarray(np.dstack([n, sp_])), D / f'{pc}_n.dds', 'DXT5')
         r, e = [cv2.resize(cv2.imread(str(W / f'{pc}_{k}.png'), 0), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA) for k in ('rune', 'edge')]
         for k, q in (('g1', r), ('g3', cv2.max(r, (e * .75).astype(np.uint8)))): write_dds_mips(Image.fromarray(np.repeat(q[..., None], 3, 2)), D / f'{pc}_{k}.dds', 'DXT1')
+        # (Dec 22, his game: Skyrim multiplies a glow by the paint under it, and this leather is nearly black - on the tiers that light them the strokes are painted pale)
+        for k, q in (('d1', r), ('d3', cv2.max(r, (e * .75).astype(np.uint8)))):
+            m = np.clip(cv2.resize(q, (c.shape[1], c.shape[0]), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255 * 1.25, 0, 1)[..., None]; q2 = c.copy(); q2[..., :3] = c[..., :3] * (1 - m) + np.array([196, 214, 232], np.float32) * m
+            write_dds_mips(Image.fromarray(q2 if cut else q2[..., :3]), D / f'{pc}_{k}.dds', 'DXT5' if cut else 'DXT1')
 def write(path, rig, shapes, tier, part, cape=False):
     import subprocess, doomcape as K; path.parent.mkdir(parents=True, exist_ok=True); L = [f'template x', f'out {path}']; used = sorted({b for s in shapes for b in np.unique(s['bi']) if b < len(rig.names)} | ({rig.ix[K.SPINE]} | {rig.ix[b] for b, _, _ in K.BODY} if cape else set())); re_ = {b: i for i, b in enumerate(used)}
     for b in used: g = rig.nodes[rig.names[b]]['g']; L.append(f'bone {rig.names[b]}| ' + ' '.join(f'{x:.6f}' for x in g[10:] + g[1:10]))
     if cape:                                              # (Dec 22: the cloak's own cloth bones, each column a chain under the upper back; the file FSMP reads)
         nb = len(used); L += [f'bone {n}| ' + ' '.join(f'{x:.6f}' for x in (*p, 1, 0, 0, 0, 1, 0, 0, 0, 1)) for n, p in zip(K.NAMES, K.GRID)] + [f'under {nb + i} {nb + i - K.C if i >= K.C else re_[rig.ix[K.SPINE]]}' for i in range(K.C * K.R)] + ['compact', f'extra HDT Skinned Mesh Physics Object|{K.XMLPATH}']; re_.update({len(rig.names) + i: nb + i for i in range(K.C * K.R)})
     for s in shapes:
-        gl = f" glow={TXD}{s['sheet']}_g{3 if tier == 3 else 1}.dds emit=0.80,0.92,1.0 emitmult=1.7" if tier else ''; L.append(f"shape {s['name']} diffuse={TXD}{s['sheet']}_d.dds normal={TXD}{s['sheet']}_n.dds{gl} spec=1.1 gloss=42" + (' alpha=test' if s['cut'] else ''))
+        gl = f" glow={TXD}{s['sheet']}_g{3 if tier == 3 else 1}.dds emit=0.80,0.92,1.0 emitmult=1.7" if tier else ''; L.append(f"shape {s['name']} diffuse={TXD}{s['sheet']}_d{(0, 1, 1, 3)[tier] or ''}.dds normal={TXD}{s['sheet']}_n.dds{gl} spec=.5 gloss=42" + (' alpha=test' if s['cut'] else ''))
         w = s['bw']; L += [' '.join([f'v {a[0]:.4f} {a[1]:.4f} {a[2]:.4f} {t[0]:.6f} {t[1]:.6f} {n[0]:.4f} {n[1]:.4f} {n[2]:.4f}'] + [f'{re_[b]} {x:.4f}' for b, x in zip(bi, bw) if x > 0]) for a, t, n, bi, bw in zip(s['V'], s['UV'], s['N'], s['bi'], w)]; L += [f't {a} {b} {c}' for a, b, c in s['F']]
     j = W / 'rig.job'; j.write_text('\n'.join(L) + '\n'); r = subprocess.run(['/home/claude/tools/rigwrite', str(j)], capture_output=True, text=True); assert r.returncode == 0, r.stderr
     t = path.with_suffix('.part.nif'); subprocess.run(['/home/claude/tools/setpart', str(path), str(t), str(part)], check=True, capture_output=True); t.replace(path); subprocess.run(['/home/claude/tools/zerobounds', str(path)], check=True, capture_output=True)
