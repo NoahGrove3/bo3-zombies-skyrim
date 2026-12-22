@@ -797,7 +797,7 @@ namespace coa::WeaponFx
 					v = 1.5f * u * (l.charge < 1.0f || !held ? 1.0f : 0.55f) + 0.9f * l.flare;   // (its climbing front bright, then resting; every shot runs through it)
 				} else {
 					const float fill = std::clamp(l.charge * 1.8f - 0.8f, 0.0f, 1.0f);   // (the crystal last)
-					v = n.ends_with("in") ? 0.9f * fill + 2.2f * flare : 0.35f * fill + 1.9f * flare;
+					v = n.ends_with("in") ? 0.55f * fill + 1.35f * flare : 0.25f * fill + 1.1f * flare;
 				}
 				if (ch->GetAppCulled() != (v < 0.01f)) ch->SetAppCulled(v < 0.01f);
 				if (auto* geo = ch->AsGeometry()) {
@@ -1203,7 +1203,7 @@ namespace coa::WeaponFx
 		static RE::NiPoint3 last{};
 		static int n = 0;
 		const float gone = a_at.GetDistance(last);
-		if (gone < 105.0f || a_v.Length() < 1.0f) return;
+		if (gone < 60.0f || a_v.Length() < 1.0f) return;
 		last = a_at;
 		if (gone > 1500.0f) { n = 0; return; }   // (a new throw: nothing left in your own hand)
 		RE::NiPoint3 y = a_v;
@@ -1216,7 +1216,7 @@ namespace coa::WeaponFx
 		m.entry[1][0] = x.y, m.entry[1][1] = y.y, m.entry[1][2] = z.y;
 		m.entry[2][0] = x.z, m.entry[2][1] = y.z, m.entry[2][2] = z.z;
 		const RE::NiPoint3 back = a_at - y * 60.0f;
-		Gun::GrowTurned("CurseOfAlduin\\fx\\javelin_ghost.nif", back, m, 1.0f, 0.33f, 0.8f);
+		Gun::GrowTurned("CurseOfAlduin\\fx\\javelin_ghost.nif", back, m, 1.0f, 0.33f, 0.5f);
 		if (n++ % 2 == 0) Gun::PsysFxAt("CurseOfAlduin\\fx\\javelin_wake.nif", back, 1.0f, 0.0f, 1.2f, y);
 	}
 	void Pulse() { g_pulseAt = std::chrono::steady_clock::now(); }
