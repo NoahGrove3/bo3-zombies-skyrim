@@ -1496,6 +1496,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   Its greatsword the Word-Wall Blade in a **darker version** (black stone, dark iron, runes and cracks; prompt given 22:35 - waiting for his front, back and
   side pictures and his words for its magic). Still to ask: each shout's numbers, tiers and Legendary layer. Black never drew through effect-shader cards:
   its black must be opaque geometry or lit (BSLightingShader) alpha.
+- **The Doomcaller's sword (Dec 21, 22:35-22:55):** his pictures references/doomcaller/sword_front/back/side.png (black stone blade in a dark iron frame, a
+  column of claw-cut runes, tattered-wing guard with a stone mask, black leather grip with three silver bands, clawed stone pommel). His picks: **Mask on
+  both sides** (as the side picture; the back picture's plain guard not used), the tiers the **same steps** as the sickle, scythe and wand, its look "Black
+  smoke and cold white magic visuals on the sword". Its abilities: he asked for ideas (given in chat, his pick waiting).
+- **Clips and question cards (Dec 21, 22:55):** "I don't see the clips until after I answer these" - never ask Keep/Redo on a card in the same turn as the
+  clips: send the clips, end the turn, and ask in the reply's own words.
+  Waiting on his word: arcane_serpents.mp4, void_rift.mp4, javelin_ghost_burst.mp4 (tools/voidlook.py, tools/glpreview.py). Their flight, opening and
+  growth are only in the preview so far - src/Gun.cpp, DestSpells.inl, Classes.cpp and fxmap.ini still to be written once he keeps them.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
