@@ -21,3 +21,10 @@ Asked Dec 22: remake the ones he chose Skyrim's art for?; new armour for the thr
 - 34 files in his game differ from the repo; cause not checked yet.
 - Lessons: an unblended effect-shader shape needs normals or the game never draws it; glow is multiplied by the paint under it (lit runes need pale paint); paint must be much darker than in previews (noon light);
   loose files copied while the game runs are not seen until it restarts.
+
+## Evening of Dec 22 (~18:45)
+- Seen working in his game: the black bodies draw (Long Cut's blade, the Afterimage, stones, cracks), the wings dark and pointed, the armour black by day with its runes lit, first-person sleeves, the cape close to the body on hard turns.
+- Fixed after that, installed (plugin a4eb937 + thorns and Maw models), NOT yet seen in game: the Maw tilts with sloping ground (its low side had stood up like a drum); the thorns' and Maw's gold glitter taken down.
+- Clips sent, waiting on Keep / Redo: Ice Lance, Chain Lightning, Sunbeam, Overcharge (tools/magespells.py, magesounds.py). None in the game code yet, nor the approved Fireball.
+- Battle-mage armour B: side, back and woman pictures made (references/battlemage), sent. Then the model, its robe, cape and sleeves on cloth bones.
+- Still to remake for the Battle-mage: the wand's pebble hits, the Arcane Ray.
