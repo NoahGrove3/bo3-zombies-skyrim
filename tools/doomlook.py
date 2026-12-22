@@ -57,7 +57,7 @@ def passes(name, frames, res, rx, foc, ang, layers=True):
     os.environ.pop('FOCUS', None)
     if foc: os.environ['FOCUS'] = foc
     import bpy, blendturn as BT
-    BT.RES, BT.SPP, BT.OUT = res, 14, OUT; OUT.mkdir(parents=True, exist_ok=True); g, E = masks(); solid = 'classweap/_doom_solid.nif'; subprocess.run(['cp', WORK / 'new.nif', MESH / solid], check=True); piv, w = BT.scene_for(name, solid); (MESH / solid).unlink(); sc = bpy.context.scene; sc.render.resolution_x = rx; sc.render.film_transparent = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (.16, .17, .19, 1)
+    BT.RES, BT.SPP, BT.OUT = res, 14, OUT; OUT.mkdir(parents=True, exist_ok=True); g, E = masks(); solid = 'classweap/_doom_solid.nif'; subprocess.run(['cp', WORK / 'new.nif', MESH / solid], check=True); piv, w = BT.scene_for(name, solid); (MESH / solid).unlink(); sc = bpy.context.scene; sc.render.resolution_x = rx; sc.render.film_transparent = True; sc.render.use_persistent_data = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (.16, .17, .19, 1)
     parts = [o for o in sc.objects if o.type == 'MESH']; plain = {o.name: [s.material for s in o.material_slots] for o in parts}; hx = np.abs((np.arange(2048) % 1024 + .5 - 512) / 88.0 * D.S)[None]; z = np.load(WORK / 'blade_masks.npz'); ed = np.exp(-np.clip(z['w'][:, None] - hx, 0, None) / D.S / .16).astype(np.float32) * (np.arange(4096)[:, None] < 4060); mats = {}
     for ln, im in (('glow', (g, E)), ('edge', (ed, E * 0))):
         for tag, a in (('blade', im[0]), ('hilt', im[1])):
@@ -65,6 +65,8 @@ def passes(name, frames, res, rx, foc, ang, layers=True):
     which = lambda m0: 'blade' if any('blade_blade' in n.image.filepath for n in m0.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image) else 'hilt'; clip = []; fr = w / 'p'; fr.mkdir(exist_ok=True); sun = [o for o in sc.objects if o.type == 'LIGHT']
     for f in range(frames):
         piv.rotation_euler = (0, 0, math.radians(ang(f))); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); cam = sc.camera; clip.append(np.array(cam.calc_matrix_camera(dg, x=rx, y=res)) @ np.array(cam.matrix_world.inverted()) @ np.array(parts[0].matrix_world))
+        twin = next((k for k in range(f) if abs(ang(k) - ang(f)) < 1e-6), None)            # (a swing passes each angle twice: drawn once)
+        if twin is not None: [shutil.copy(fr / f'{k}{twin:03d}.png', fr / f'{k}{f:03d}.png') for k in (('b', 'glow', 'edge') if layers else ('b',))]; continue
         sc.cycles.samples = 14; sc.cycles.use_denoising = True; sc.view_settings.view_transform = 'AgX'; sc.render.filepath = str(fr / f'b{f:03d}.png'); bpy.ops.render.render(write_still=True)
         if not layers: continue
         sc.view_settings.view_transform = 'Raw'; sc.view_settings.look = 'None'; sc.cycles.samples = 8; sc.cycles.use_denoising = False
@@ -150,16 +152,16 @@ def reel(path, frames):
 
 
 NT = 84; LOOPS = 2
-def tiers(frames=None, still=None):
-    w = OUT / 'full'; c = OUT / 'close'; Cw, Cc = np.load(w / 'clip.npy'), np.load(c / 'clip.npy'); idle = sim(systems(), NT * LOOPS, 5); T_ = (('Base', 'just the weapon', 0), ('Tier I', 'runes, cracks and eyes pulse', 1), ('Tier II', '+ black smoke and cold sparks', 2), ('Legendary', '+ the edges glow', 3)); r = range(NT) if frames is None else frames
+def tiers(frames=None, still=None, part=None):
+    w = OUT / 'full'; c = OUT / 'close'; Cw = np.load(w / 'clip.npy'); Cc = np.load(c / 'clip.npy') if (c / 'clip.npy').exists() else None; idle = sim(systems(), NT * LOOPS, 5); T_ = (('Base', 'just the weapon', 0), ('Tier I', 'runes, cracks and eyes pulse', 1), ('Tier II', '+ black smoke and cold sparks', 2), ('Legendary', '+ the edges glow', 3)); r = range(NT) if frames is None else frames
     def gen():
         q = r if frames else range(NT * LOOPS)
-        for f in q: yield np.hstack([label(compose(w, f % NT, k, idle[f] if k >= 2 else None, f / FPS, Cw[f % NT]), a, b) for a, b, k in T_]).copy()
-        for k, a, b in ((2, 'Tier II, close', 'black smoke rolls out of the runes and cracks'), (3, 'Legendary, close', '+ both edges glow cold white')):
-            for f in (r if frames else range(NT if k == 2 else NT * LOOPS)): yield label(compose(c, f % NT, k, idle[f], f / FPS, Cc[f % NT]), a, b, 1.5)
+        for f in (() if part == 'close' else q): yield np.hstack([label(compose(w, f % NT, k, idle[f] if k >= 2 else None, f / FPS, Cw[f % NT]), a, b) for a, b, k in T_]).copy()
+        for k, a, b in () if part == 'full' else ((2, 'Tier II, close', 'black smoke rolls out of the runes and cracks'), (3, 'Legendary, close', '+ both edges glow cold white')):
+            for f in (r if frames else range(NT if k == 2 else NT * LOOPS)): yield label(compose(c, f % NT, k, idle[f], f / FPS, Cc[f % NT]), a, b, 1.1)
     if still:
         for i, im in enumerate(gen()): cv2.imwrite(str(WORK / f'{still}{i}.jpg'), im)
-    else: reel(D.ROOT / 'build/blendlook/Doomcaller sword 2 tiers.mp4', gen())
+    else: reel(D.ROOT / f"build/blendlook/Doomcaller sword {dict(full='2 tiers', close='3 close up')[part]}.mp4", gen())
 
 
 def turn():
@@ -176,6 +178,8 @@ if __name__ == '__main__':
     if a == 'build': build()
     if a == 'passes':
         n = int(sys.argv[2]) if len(sys.argv) > 2 else NT; sw = lambda f: 32 * math.sin(2 * math.pi * f / NT)
-        passes('full', n, 1080, 480, '22,92', sw); passes('close', n, 1080, 1920, '19,33', lambda f: 6 + 34 * math.sin(2 * math.pi * f / NT))
+        only = sys.argv[3] if len(sys.argv) > 3 else ''
+        if only != 'close': passes('full', n, 1080, 480, '22,92', sw)
+        if only != 'full': passes('close', n, 720, 1280, '19,33', lambda f: 6 + 34 * math.sin(2 * math.pi * f / NT))
     if a == 'still': np.save(OUT / 'full/clip.npy', np.repeat(np.load(OUT / 'full/clip.npy')[:1], 60, 0)); np.save(OUT / 'close/clip.npy', np.repeat(np.load(OUT / 'close/clip.npy')[:1], 60, 0)); [shutil.copy(OUT / d / 'p' / f'{k}000.png', OUT / d / 'p' / f'{k}042.png') for d in ('full', 'close') for k in ('b', 'glow', 'edge')]; tiers([42], 'tier')
-    if a == 'tiers': tiers()
+    if a == 'tiers': tiers(part=sys.argv[2])
