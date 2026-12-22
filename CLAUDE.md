@@ -1459,6 +1459,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   film** - not started: Rocket League was running. Next class **Battle-mage** (his words first).
   Then (20:50): "I see it now. It looks good. I approve." - the rounded scythe **approved** and installed (what it replaced kept in
   D:\un_tmp\backup_dec21_scythe). The Necromancer's looks are settled from their previews; the in-game test still to do.
+- **The Battle-mage's looks, his words (Dec 21, 20:52):** "We can play test when all the classes are done." The Carian Wand: "make it the same tier
+  steps looks as the sickle and scythe. And show me what that would look like in a preview." The Spectral Javelin: "I'm not sure. Can you just come up
+  with something that you think makes the most sense and looks the best?" (my design, previewed for his Keep). "For Fireball and Ice Lance, use the
+  Skyrim spells for that, as well as Chain Lightning. Arcane Missiles and Void Rift are the other changes that we have to make for the spells."
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
