@@ -1447,6 +1447,13 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   own portal opens first, the dead rises in it 0.6 s later (fx/soul_portal.nif, summon_hand.nif - copied from Skyrim's archive, git-ignored;
   soul_portal had been missing from the game, so the Bonelord's portal never showed). Reels sent, waiting on his Keep/Redo; nothing seen in game
   yet. One install pack for both classes: D:\un_tmp\alch_necro_dec21.zip (56 files, paths from Data\; replaces alch_dec21.zip).
+  His review (Dec 21, ~20:35): the scythe's effects "are perfect. Keep it like that. But can you make the scythe's model not so blocky and flat?
+  Because around the skull, in between the handle and the blade, it looks blocky. Can you round the edges?"; the Bonelord's Greatblade **Keep all of
+  it**; a poison on a Base sickle **Yes, show the poison** (src/WeaponFx.cpp: the runes and cracks pulse in the poison's colour while it lasts). Both
+  classes' pack installed with the game closed (~20:20; what it replaced kept in D:\un_tmp\backup_dec21). The scythe's head and pommel sculpted
+  round (tools/scythehead.py): the outline cut again from his picture (the vertebrae's spikes and the skull's crown had been lost), the thickness
+  from round forms plus the depth read off the picture, both faces meeting in one rounded rim with no side walls, the paint the picture at 4x on a
+  2K sheet; the grip unchanged; the same effects on it (tools/necrolook.py scythe). Any other picture-cut weapon that reads flat can be done this way.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);

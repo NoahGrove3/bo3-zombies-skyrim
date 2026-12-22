@@ -66,7 +66,7 @@ def fields(name):
         yy = np.arange(H)[:, None]; M[:, :c[-1] + 1] = 0; M[:, c] = (yy >= top) & (yy <= top + w)
     if name == 'head': M = np.where((Y < 37.4) & (np.abs(X) > 3.5 + 1.9 * sm(36.55, 37.4, Y)) & (X < 5.5), 0, M).astype(np.float32); M[(Y < 36.6) & (X > 3.5)] = 0     # (drawn in to the grip it sits on)
     if name == 'head': M[(Y < 36.75) & (np.abs(X) < 3.5)] = 1
-    if name == 'pommel': M = np.where(Y > -37.5, (np.abs(X - 0.1) < 3.3).astype(np.float32), M)      # (its collar's neck inside the grip's end)
+    if name == 'pommel': M = np.where(Y > -37.5, (np.abs(X - 0.1) < 2.6).astype(np.float32), M)      # (its collar's neck inside the grip's end)
     M = (g(M, 1.4) > 0.5)
     n, lab, st, _ = cv2.connectedComponentsWithStats(M.astype(np.uint8), 8); M = lab == 1 + np.argmax(st[1:, 4])
     n, lab, st, _ = cv2.connectedComponentsWithStats((~M).astype(np.uint8), 4)      # (pin-holes filled)
