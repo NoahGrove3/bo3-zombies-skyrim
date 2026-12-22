@@ -529,6 +529,8 @@ namespace coa
 		void               DevScytheSlide(float a_units);   // (Dec 5) how far the Shadowflame Scythe sits up through the hands
 		void               WandButton(bool a_down);   // the attack pressed / let go with the Carian Wand drawn
 		bool               WandCasting();             // the wand's attack held (its cast pouring)
+		int                WandShots();               // how many shots the Carian Wand has loosed (counted as each leaves)
+		bool               WandRayOn();               // its Legendary ray pouring
 		int                SpellswordElement();       // (Dec 16) the touch held beside a blade: 0 Flame .. 5 Gale, -1 none (the Rapier's look follows it)
 		RE::SpellItem*     BesideBlade();             // (Dec 17) the spell held in the hand beside a drawn blade, or none
 		int                ElementOfSpell(RE::SpellItem* a_sp);   // (Dec 17) any spell's element, as the Rapier wears it: 0 fire 1 frost 2 shock 3 sun 4 arcane 5 wind

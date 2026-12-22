@@ -2738,9 +2738,14 @@ namespace coa::Classes
 		struct WandFx { RE::NiPointer<RE::NiAVObject> tip[2]; float pulse = 0.0f, kick = 0.0f, t = 0.0f; };
 		WandFx g_wfx[3];   // (2: any other wand of the pack in your right hand)
 	}
+	// (Noah, Dec 21, 21:28: the Carian Wand's "casting visuals ... in sync with the projectiles shot and the wand sound effects") counted on the
+	// very frame each shot leaves with its sounds: src/WeaponFx.cpp WandCastLight flares by it
+	namespace { int g_wandShots = 0; }
+	int WandShots() { return g_wandShots; }
 	void WandKick(int a_slot)
 	{
 		if (a_slot < 0 || a_slot > 2) return;
+		++g_wandShots;
 		g_wfx[a_slot].pulse = 1.0f;   // (Noah: "remove the wand recoil effect" - the tip's flare alone)
 		Forms::Play(gen::Sound::wand_pulse);   // (Noah: "a sound effect while casting that matches the pulsing animation" - a deep arcane thrum)
 	}
@@ -2773,7 +2778,7 @@ namespace coa::Classes
 			}
 			// (Noah, Dec 15: "the wand reference models and effects I would want on them are shown in the reference images") the wands built
 			// from his pictures carry their own motes and sparks (src/WeaponFx.cpp, off their EME_/EMC_ nodes): no orb on them
-			if (node->GetObjectByName("EME_000")) {
+			if (node->GetObjectByName("EME_000") || node->GetObjectByName("MW_gem")) {
 				if (F.tip[v] && F.tip[v]->parent) F.tip[v]->parent->DetachChild2(F.tip[v].get());
 				if (a_slot == 0) g_wandTipMeasured = 38.5f;
 				continue;

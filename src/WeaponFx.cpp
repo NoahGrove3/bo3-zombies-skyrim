@@ -748,6 +748,65 @@ namespace coa::WeaponFx
 			}
 			last[0] = tip, last[1] = mid, lastView = a_view;
 		}
+		// (Noah, Dec 21, 21:28: the Carian Wand "needs casting visuals too in sync with the projectiles shot and the wand sound effects") the
+		// cast's light, run by the cast itself: the star-charts down the shaft light from the hand up over the arm's own 0.31 s, fine stars drawn
+		// in to the crystal; on the frame a shot leaves (WandKick - its sounds play there too) the crystal's cracks and edges flare and its
+		// eight-pointed star opens at the tip with a throw of sparks; the Legendary ray holds the flare, swelling and settling as its sound does
+		void WandCastLight(RE::NiNode* a_host, const std::vector<RE::NiAVObject*>& a_psys, int a_view, int a_hand, float a_dt)
+		{
+			struct Light { float charge = 0, flare = 0, ray = 0, t = 0, spark = 0; int shots = -1; };
+			static Light g[2][2];
+			Light& l = g[a_view == 1][a_hand];
+			const bool held = Classes::WandCasting(), ready = Classes::WandCastReady(0.0f), ray = Classes::WandRayOn();
+			l.t += a_dt;
+			// (it fills as the arm comes out; while held it stays lit; let go, it sinks away over 0.45 s)
+			l.charge = held ? std::min(1.0f, l.charge + a_dt / 0.31f) : std::max(0.0f, l.charge - a_dt / 0.45f);
+			if (held && ready) l.charge = 1.0f;
+			l.flare *= std::exp(-a_dt / 0.11f);
+			l.ray = std::clamp(l.ray + (ray ? a_dt / 0.6f : -a_dt / 0.5f), 0.0f, 1.0f);   // (the beam's sounds: a 0.6 s swell in, half a second out)
+			auto star = [&](float a_scale, float a_light) {
+				const RE::NiPoint3 w = a_host->world * RE::NiPoint3{ 0, 39.7f, 0 };
+				const RE::NiPoint3 at = a_view == 1 ? Gun::ViewmodelToWorld(w) : w;
+				RE::NiPoint3 y = Gun::CrosshairPoint(4000.0f) - at;
+				if (y.Length() < 1.0f) return;
+				y.Unitize();
+				RE::NiPoint3 x = std::abs(y.z) < 0.98f ? y.Cross(RE::NiPoint3{ 0, 0, 1 }) : RE::NiPoint3{ 1, 0, 0 };
+				x.Unitize();
+				const RE::NiPoint3 z = x.Cross(y);
+				RE::NiMatrix3 m;
+				m.entry[0][0] = x.x, m.entry[0][1] = y.x, m.entry[0][2] = z.x;
+				m.entry[1][0] = x.y, m.entry[1][1] = y.y, m.entry[1][2] = z.y;
+				m.entry[2][0] = x.z, m.entry[2][1] = y.z, m.entry[2][2] = z.z;
+				if (a_light > 0) Gun::GrowTurned("CurseOfAlduin\\fx\\carian_flash.nif", at, m, a_scale, 0.16f, a_light, a_scale * 0.35f);
+				Gun::PsysFxAt("CurseOfAlduin\\fx\\carian_sparks.nif", at, a_scale, 0.0f, 0.8f, y);
+			};
+			const int shots = Classes::WandShots();
+			if (l.shots < 0) l.shots = shots;
+			// (the view you're not in keeps count without drawing; with a wand in each hand the shot is the right hand's)
+			if (shots != l.shots) l.shots = shots, l.flare = 1.0f, star(1.0f, 1.0f);
+			if (ray && (l.spark -= a_dt) <= 0) l.spark = 0.3f, star(0.6f, 0.0f);   // (the ray: sparks off the tip as it pours)
+			const float pour = l.ray * (0.72f + 0.16f * std::sin(l.t * 23.0f) + 0.12f * std::sin(l.t * 37.0f));
+			const float flare = std::max(l.flare, pour);
+			for (auto& ch : a_host->GetChildren()) {
+				const std::string_view n = ch && ch->name.c_str() ? ch->name.c_str() : "";
+				const bool ch6 = n.starts_with("Wand_charge"), fl = n.starts_with("Wand_flare");
+				if (!ch6 && !fl) continue;
+				float v = 0;
+				if (ch6) {
+					const float u = std::clamp(l.charge * 7.0f - static_cast<float>(n.back() - '0'), 0.0f, 1.0f);
+					v = 1.5f * u * (l.charge < 1.0f || !held ? 1.0f : 0.55f) + 0.9f * l.flare;   // (its climbing front bright, then resting; every shot runs through it)
+				} else {
+					const float fill = std::clamp(l.charge * 1.8f - 0.8f, 0.0f, 1.0f);   // (the crystal last)
+					v = n.ends_with("in") ? 0.9f * fill + 2.2f * flare : 0.35f * fill + 1.9f * flare;
+				}
+				if (ch->GetAppCulled() != (v < 0.01f)) ch->SetAppCulled(v < 0.01f);
+				if (auto* geo = ch->AsGeometry()) {
+					auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(geo->GetGeometryRuntimeData().shaderProperty.get());
+					if (auto* m = ep ? static_cast<RE::BSEffectShaderMaterial*>(ep->material) : nullptr) m->baseColorScale = v;
+				}
+			}
+			for (auto* o : a_psys) if (std::string_view(o->name.c_str()).starts_with("PSYS_cast_in")) PsysFadeTo(o, held, a_dt);
+		}
 		void PsysGate(int a_view, float a_dt)
 		{
 			{
@@ -841,6 +900,7 @@ namespace coa::WeaponFx
 					}
 				}
 				if (hand == 0 && host->GetObjectByName("Soulcaller_cagesoul")) SoulWisps(p, host, a_view, a_dt);
+				if (host->GetObjectByName("Wand_flare_in")) WandCastLight(host, HandPsys(p->Get3D(a_view == 1), hand == 1), a_view, hand, a_dt);
 				int tier = Kit::TierOfWeapon(held);
 				const bool cls = tier >= 0;   // (a class weapon: Dec 16's four steps)
 				if (tier < 0) tier = 3;   // (wonders, the Tablet's and the priests' weapons: all of it)

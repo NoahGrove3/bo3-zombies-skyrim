@@ -693,7 +693,7 @@ void PebbleStorm(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 	const float share = BladeShare(a_w) * (0.7f + 0.3f * Arcana::Power()) * 1.0f;
 	PebbleFrom(from, d, nullptr, share, 1, {});
 	WandKick(0);
-	if (n % 2 == 0) if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.6f);
+	if (auto* snd = ReleaseSound(0x0002DD2A)) Audio::Game(snd->GetFormID(), a_p, 0.5f);   // (Dec 21: every shot its own, not every other)
 }
 void WandSpell(RE::PlayerCharacter* a_p, RE::TESObjectWEAP* a_w)
 {
@@ -726,6 +726,7 @@ void SetBeamCarrier(std::uint32_t a_mgef, std::uint32_t a_proj)
 	}
 }
 RayState g_ray;
+bool WandRayOn() { return g_ray.on; }   // (the crystal's flare held while it pours)
 void RayStop()
 {
 	if (g_ray.on) g_ray.back = g_ray.len;

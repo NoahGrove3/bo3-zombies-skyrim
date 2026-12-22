@@ -6,7 +6,12 @@ The Carian Wand: "make it the same tier steps looks as the sickle and scythe" (t
   Tier I       Wand_glow, Wand_gem_glow: the stars, moons and constellations down the shaft and the fractures inside the crystal pulse blue
   Tier II      PSYS_t2_*: blue mist and fine motes off the crystal, its claws' setting and the upper stars
   Legendary    Wand_edge_et3: the crystal's cut edges and the claws' points glow
-(its casting stars, wand_cast_*, his Dec 15 pick, stay)
+  casting      (21:28: "it needs casting visuals too in sync with the projectiles shot and the wand sound effects") at every tier:
+               Wand_charge0-5  the shaft's star-charts lit one after another from the hand up, over the cast's own arm (0.31 s)
+               PSYS_cast_in    fine stars drawn in to the crystal as it fills, and while it is held
+               Wand_flare_*    the crystal's cracks and cut edges flaring with every shot, on the frame its sound plays
+               fx/carian_flash.nif, carian_sparks.nif   the wand's own eight-pointed star opening at the tip, and sparks thrown the shot's way
+               (src/WeaponFx.cpp WandCastLight; they take the place of the old wand_cast_* sheets)
 
     python3 tools/magelook.py wand
 """
@@ -54,6 +59,26 @@ def wand_glow():
     return D, G
 
 
+def star_shape(L, name, tex, col, scale, arms, w, roll=0.0):
+    """an eight-pointed star of light across the shot's way (+Y): each arm a keen sliver, bright down its middle, nothing at its edge"""
+    L.append(f'shape {name} tex={tex} color={f2(col)},1 scale={scale} blend=add single=0'); b = 0
+    for k in range(8):
+        a = k * np.pi / 4 + roll; ln = arms[0] if k % 2 == 0 else arms[1]; d, n = np.array([np.sin(a), 0, np.cos(a)]), np.array([np.cos(a), 0, -np.sin(a)])
+        for r, half, al in ((0, w * .55, 1.0), (ln * .12, w, 1.0), (ln * .45, w * .45, .7), (ln, 0.01, 0.0)):
+            for s_, m in ((-1, 0), (0, 1), (1, 0)): q = d * r + n * half * s_; L.append('v %.4f %.4f %.4f .5 .5 1 1 1 %.3f' % (*q, al * m))
+        for i in range(3):
+            for j in range(2): c = b + i * 3 + j; L += [f't {c} {c + 3} {c + 4}', f't {c} {c + 4} {c + 1}']
+        b += 12
+
+
+def cast_fx(white):
+    fx = MESH / 'fx'; base = fx / 'soul_wisp0.nif'; shapes = tuple(l.split()[1] for l in S.run(T / 'nifshapes', base).splitlines() if l.startswith('shape')); L = []
+    star_shape(L, 'Star_blue', white, BLUE, 1.6, (6.2, 3.2), .42); star_shape(L, 'Star_core', white, PALE, 1.4, (3.4, 1.7), .16); write(L, base, fx / 'carian_flash.nif', shapes)
+    out = fx / 'carian_sparks.nif'; S.run('cp', fx / 'soul_wisps.nif', out); write([], out, out, ('Emit_', 'PSYS')); P = rng.normal(0, .5, (60, 3))
+    graft(out, [sysd('PSYS_sparks', 'mote', P, 900, (.26, .09), (.12, .04), (95, 45), 0, PALE, 1.0, 1.9, (0, 1, 0), (.42, .3), fade=(.02, .7), scale=(1.0, .3), once=.05),
+                sysd('PSYS_dust', 'mote', P, 300, (.5, .15), (.09, .03), (16, 10), -10, BLUE, 1.0, 1.8, fade=(.05, .6), once=.06)], 'wand_sparks')
+
+
 def wand():
     src, nif = WORK / 'wand_new.nif', MESH / 'classweap/wand.nif'; import wandmodel as M
     D, G = wand_glow(); G = np.clip(G, 0, 1)
@@ -73,11 +98,16 @@ def wand():
     F = np.clip(F + .55 * cv2.GaussianBlur(F, (0, 0), 7) + .5 * cv2.GaussianBlur(F, (0, 0), 26), 0, 1)
     F2 = np.zeros((2048, 2048), np.float32); F2[:1024] = F
     gt, ct = dds(G, TEX / 'wand_starglow.dds'), dds(F2, TEX / 'wand_gemglow.dds')
-    write([], src, nif, ('Emit_', 'PSYS', 'Wand_', 'EME_', 'EMC_'))
+    write([], src, nif, ('Emit_', 'PSYS', 'Wand_', 'wand_cast', 'EME_', 'EMC_'))
     S.run(T / 'nifobj', nif, WORK / 'wand.obj'); V, Tc, N, Gr = S.load_obj(WORK / 'wand.obj'); g = lambda n: [k for k in Gr if k.startswith(n)]
     fat = cv2.dilate(G, el(25)); L = []; P_ = 'pulse=2.80,0.15,1.25'
     n1 = shell(L, 'Wand_glow', f'tex={gt} color={f2(BLUE)},1 scale=1.5 blend=add single=0 {P_}', V, Tc, N, Gr, g('MW_shaft'), lambda f: S.texel(fat, Tc[f[:, 1]]).max() > .02, lambda v, t: 1.0, 0.012)
     shell(L, 'Wand_gem_glow', f'tex={ct} color={f2(BLUE)},1 scale=1.6 blend=add single=0 {P_}', V, Tc, N, Gr, g('MW_gem'), lambda f: True, lambda v, t: 1.0, 0.012)
+    # the cast: the shaft's charts in six lengths from the hand to the bell; the crystal's cracks again, for the flare
+    for i in range(6):
+        lo, hi = 2.6 + i * 5.0, 2.6 + (i + 1) * 5.0
+        shell(L, f'Wand_charge{i}', f'tex={gt} color={f2(PALE)},1 scale=0.0 blend=add single=0', V, Tc, N, Gr, g('MW_shaft'), lambda f: lo <= V[f[:, 0], 1].mean() < hi and S.texel(fat, Tc[f[:, 1]]).max() > .02, lambda v, t: 1.0, 0.018)
+    shell(L, 'Wand_flare_in', f'tex={ct} color={f2(PALE)},1 scale=0.0 blend=add single=0', V, Tc, N, Gr, g('MW_gem'), lambda f: True, lambda v, t: 1.0, 0.018); fl = len(L)
     # Legendary: a hair of light along every cut edge of the crystal, soft to either side on its own facets; and the claws' keen last third
     white = dds(np.ones((32, 32), np.float32), TEX / 'wand_edgeline.dds', mips=1)
     L.append(f'shape Wand_edge_et3 tex={white} color={f2(PALE)},1 scale=1.8 blend=add single=0 pulse=3.6,0.75,1.25'); b = 0; Q = M.gem_points(); E = []
@@ -94,6 +124,7 @@ def wand():
                         p = p + t * s_ * min(d, ln * .4) + u * d + m * .014; L.append('v %.4f %.4f %.4f .5 .5 1 1 1 %.2f' % (*p, a))
                 for r in range(3): a = b + r * 2; L.extend([f't {a} {a + 1} {a + 3}', f't {a} {a + 3} {a + 2}'])
                 b += 8
+    ei = next(i for i, l in enumerate(L) if l.startswith('shape Wand_edge_et3')); L += [f'shape Wand_flare_edge tex={white} color={f2(PALE)},1 scale=0.0 blend=add single=0'] + L[ei + 1:]
     write(L, nif, nif)
     L = []; shell(L, 'Wand_claw_et3', f'tex={white} color={f2(PALE)},1 scale=1.3 blend=add single=0 pulse=3.6,0.75,1.25', V, Tc, N, Gr, g('MW_claw'), lambda f: V[f[:, 0], 1].min() > 34.6,
                   lambda v, t: float(np.clip((V[v, 1] - 34.7) / 1.5, 0, 1) ** 1.6) * (1.0 if min(abs(Tc[t, 0]), abs(Tc[t, 0] - .5)) < .06 else .25), 0.01); write(L, nif, nif)
@@ -105,7 +136,13 @@ def wand():
         for j, q in enumerate(Ps):
             for kit, idle, fight, life, size, speed, grav, tint, al, hot in (('mist', 6, 15, (1.7, .4), (.75, .2), (.7, .4), 1.0, DEEP, .40, 1.1), ('mote', 30, 80, (1.4, .4), (.085, .03), (1.1, .7), 1.4, BLUE, 1.0, 1.8)):
                 for when, rt in (('i', idle), ('f', fight - idle)): sy.append(sysd(f'PSYS_t2_{when}_{kit}_{tag}{j}', kit, q, rt * sh / len(Ps), life, size, speed, grav, tint, al, hot, (0, 1, 0) if kit == 'mist' else None, (.6, .4) if kit == 'mist' else None))
+    th = rng.uniform(0, 2 * np.pi, 500); ph = rng.uniform(-1, 1, 500); rr = rng.uniform(4.2, 6.6, 500); ball = np.c_[rr * np.sqrt(1 - ph ** 2) * np.cos(th), 36.0 + rr * ph * .9, rr * np.sqrt(1 - ph ** 2) * np.sin(th)]
+    cin = sysd('PSYS_cast_in', 'mote', ball, 130, (.42, .1), (.10, .035), (0, 0), 95, PALE, 1.0, 1.9, fade=(.25, .3), scale=(1.0, .45)); sy.append(cin)
     graft(nif, sy, 'wand')
+    # (graft's own list has no `attract`: written in, and the systems laid again)
+    q = (WORK / 'wand_psys.txt').read_text().replace('sys PSYS_cast_in ', 'sys PSYS_cast_in ', 1).split('\n'); i = next(i for i, l in enumerate(q) if l.startswith('sys PSYS_cast_in')); q.insert(i + 1, 'set attract 0 36.2 0'); (WORK / 'wand_psys.txt').write_text('\n'.join(q))
+    write([], nif, nif, ('Emit_', 'PSYS')); print(S.run(T / 'psysgraft', nif, nif, WORK / 'wand_psys.txt').strip().splitlines()[-1])
+    cast_fx(white)
     # for the preview: the same lights as masks on the head's sheet
     ed = np.zeros((2048, 2048), np.float32); yy, xx = np.mgrid[0:1024, 0:2048].astype(np.float32); ytex = lambda y: (39.5 - y) / (39.5 - M.RING[0][0]) * 1022
     for f in range(6):
