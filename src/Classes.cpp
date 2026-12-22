@@ -1670,9 +1670,9 @@ namespace coa::Classes
 			// (Dec 20, his test: the burst "looks terrible" - his pick "Altar-style motes") the Echo Altar's freeing particles in pale spectral
 			// blue: a burst of fine motes from the point struck and a ring of sparkles rolling out over the ground (tools/altarfx.py reveal), sized
 			// to the blast it hurts - the old frost burst and the shatter's cards gone
-			Gun::QueueFx("CurseOfAlduin\\fx\\javelin_burst.nif", a_at, std::clamp(radius / 300.0f, 0.6f, 1.6f), 0.0f, 2.0f, false);
+			// (Dec 21, 23:20, approved) ghosts torn loose, the ground split, stone and dust thrown: src/MageFx.inl JavelinStrike
 			(void)kSnd;
-			Gun::Sfx(gen::Sound::sx_jav_shatter, &a_at, 0.8f + 0.2f * c, 0.1f);   // (Dec 15, ElevenLabs)
+			Tasks::Later(0.02f, [a_at, radius, c] { Gun::JavelinStrike(a_at, radius, c); });   // (after the harm: only those still standing are thrown)
 			std::vector<RE::ActorHandle> caught;
 			for (auto* f : NearFoes(a_at, radius, 24)) {
 				caught.push_back(f->GetHandle());

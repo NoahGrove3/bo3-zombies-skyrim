@@ -924,7 +924,10 @@ namespace coa::WeaponFx
 				if (sickle) {
 					static const float kCoat[7][3] = { { 0.9f, 0.06f, 0.05f }, { 0.95f, 0.85f, 0.25f }, { 1.0f, 0.5f, 0.12f }, { 0.8f, 0.1f, 0.45f },
 						{ 0.5f, 0.92f, 1.0f }, { 1.0f, 0.18f, 0.85f }, { 0.42f, 1.0f, 0.22f } };
-					const float* c = kCoat[coat >= 0 && coat <= 5 ? coat : 6];
+					const float* to = kCoat[coat >= 0 && coat <= 5 ? coat : 6];
+					// (Dec 21: the colour eases over as the coat runs up the blade)
+					const float run = coat >= 0 ? Movement::CoatSweepDone() : -1.0f, k = run >= 0.0f ? run : 1.0f;
+					const float c[3] = { kCoat[6][0] + (to[0] - kCoat[6][0]) * k, kCoat[6][1] + (to[1] - kCoat[6][1]) * k, kCoat[6][2] + (to[2] - kCoat[6][2]) * k };
 					auto tint = [&](RE::NiAVObject* o) {
 						RE::BSVisit::TraverseScenegraphGeometries(o, [&](RE::BSGeometry* g) {
 							auto* ep = netimmerse_cast<RE::BSEffectShaderProperty*>(g->GetGeometryRuntimeData().shaderProperty.get());

@@ -971,7 +971,7 @@ namespace coa
 		void                  Burn(RE::Actor* a_target, float a_perSecond, float a_seconds, int a_fec = 0);  // damage over time (a_fec: the element its kill dies in - 0 fire, 3 poison, -1 none; 10 the Golden Fire: dies in fire, its own time, renewed never stacked)
 		// (the class swords) a crescent flying out from a swing, cutting through every one of the dead it passes (share: of one
 		// of the night's dead's health); its angle, where it flies; and the Summoner's circling blades of light
-		struct SlashSpec { std::string model; RE::NiPoint3 from, dir; float roll = 0, speed = 1700, range = 1500, radius = 110, share = 0.3f, scale = 1.0f, damage = 0; bool sideways = false, stopOnHit = false, bolt = false, keepFrom = false, keepRoll = false;  /* keepRoll: flies at .roll, never turned to the blade's sweep */  /* keepFrom: it sets out from .from (a wand's tip, a bounce), never from where you swing */  /* bolt: a spell bolt - its full size the whole way (no crescent's growing) */ float flingKill = 0; int fec = -1;  /* the element its kills die by (FEC) */ std::function<void(RE::Actor*, bool)> onHit; std::function<void(const RE::NiPoint3&)> onBurst;  /* onBurst: where it burst - on what it struck, or at the end of its flight */ float shatter = 1.0f; std::string shatterFx; RE::ActorHandle seek; float turn = 0.0f; float seekAfter = 0.0f;  /* seekAfter: it flies straight this far before it starts to home */ std::string trail; float trailEvery = 30.0f, trailScale = 1.0f; bool throughWorld = false;  /* throughWorld: it passes the ground and rocks (a cut of acid, not a thrown thing) */  /* trail: a model left hanging every trailEvery units of its flight, faded in place */  /* seek: it homes on that one (turn: how fast it bends, in turns of its heading a second) */  /* its burst where it strikes: that much the size, or that model in place of its colour's */ float farGrow = 0.0f;  /* farGrow: it swells this much more for every 10 m flown, so a far bolt still reads */ };  // (flingKill: a blow that kills throws the body that hard)
+		struct SlashSpec { std::string model; RE::NiPoint3 from, dir; float roll = 0, speed = 1700, range = 1500, radius = 110, share = 0.3f, scale = 1.0f, damage = 0; bool sideways = false, stopOnHit = false, bolt = false, keepFrom = false, keepRoll = false;  /* keepRoll: flies at .roll, never turned to the blade's sweep */  /* keepFrom: it sets out from .from (a wand's tip, a bounce), never from where you swing */  /* bolt: a spell bolt - its full size the whole way (no crescent's growing) */ float flingKill = 0; int fec = -1;  /* the element its kills die by (FEC) */ std::function<void(RE::Actor*, bool)> onHit; std::function<void(const RE::NiPoint3&)> onBurst;  /* onBurst: where it burst - on what it struck, or at the end of its flight */ float shatter = 1.0f; std::string shatterFx; RE::ActorHandle seek; float turn = 0.0f; float seekAfter = 0.0f;  /* seekAfter: it flies straight this far before it starts to home */ std::string trail; float trailEvery = 30.0f, trailScale = 1.0f; bool throughWorld = false;  /* throughWorld: it passes the ground and rocks (a cut of acid, not a thrown thing) */  /* trail: a model left hanging every trailEvery units of its flight, faded in place */  /* seek: it homes on that one (turn: how fast it bends, in turns of its heading a second) */  /* its burst where it strikes: that much the size, or that model in place of its colour's */ float farGrow = 0.0f;  /* farGrow: it swells this much more for every 10 m flown, so a far bolt still reads */ int segs = 0; float segGap = 15.0f, phase = 0.0f;  /* (Dec 21, the Arcane serpents) a body of that many lengths on nodes S0.. following the head's weaving path */ float spin = 0.0f;  /* turns about its flight, radians a second */ };  // (flingKill: a blow that kills throws the body that hard)
 		void                  Slash(const SlashSpec& a_s);
 		std::vector<RE::Actor*> FoesNearest(const RE::NiPoint3& a_from, float a_range, int a_count);   // the nearest fighting you (the night's dead, anyone whose target you are - in the sky too), in sight of a_from, nearest first
 		RE::NiPoint3          FoeCentre(RE::Actor* a_a);   // the middle of one's body (a dragon's too, wherever it flies)
@@ -1006,8 +1006,21 @@ namespace coa
 			float roam = 0.0f;   /* (Dec 10, the Shadowflame Scythe's tornado: it roams toward the nearest of the dead at this speed, never through walls or objects) */
 			float pullR = 0.0f;  /* (its pull's reach; 0: 420 x size) */
 			bool still = false;  /* (Dec 10, the Reaper's rift: it hangs where it was torn, unturned - its look faces you) */
+			bool tear = false;   /* (Dec 21, the Void Rift: src/MageFx.inl's torn reality - opened, its stones flown, snapped shut) */
 		};
 		void                  ElemCyclone(CycloneSpec a_s);
+		// (Dec 21, src/MageFx.inl) the approved looks' own helpers - every later effect may use them
+		void                  Shake(float a_strength, const RE::NiPoint3& a_at, float a_secs);   // the camera shaken, less the farther off (the ScreenShake setting)
+		bool                  GroundUnder(const RE::NiPoint3& a_at, float a_reach, RE::NiPoint3& a_out);   // the floor or ground below a point
+		void                  ThrowStones(const RE::NiPoint3& a_at, float a_speed, float a_size);   // broken stone thrown out of the ground
+		void                  ThrowBack(const RE::NiPoint3& a_at, float a_radius, float a_mag);   // the dead thrown off their feet away from a point
+		void                  FlashLight(std::uint32_t a_ligh, const RE::NiPoint3& a_at, float a_life, float a_peak, float a_hold);   // a real light flaring (held a_hold s first)
+		void                  SerpentCast(const RE::NiPoint3& a_from, const RE::NiPoint3& a_dir);
+		void                  SerpentBite(const RE::NiPoint3& a_at, bool a_coil);
+		void                  RiftOpen(const RE::NiPoint3& a_at, float a_size, float a_life);
+		void                  RiftBlast(const RE::NiPoint3& a_at, float a_size, float a_reach);
+		void                  RiftFizzle(const RE::NiPoint3& a_at);
+		void                  JavelinStrike(const RE::NiPoint3& a_at, float a_radius, float a_charge);
 		// (Noah: the Mutagen Gauntlet "shoot a beam coming from the palm/glass ball while holding attack") its state, set by
 		// Classes every frame for the glove's look (the vials' levels, which one pours, the orb's colour) and the arm's pose
 		struct GauntletState { float fill[6]{ 1, 1, 1, 1, 1, 1 }; int active = -1; int phase = 0; float t = 0; bool left = false; };   // phase: 0 idle, 1 the charge's gesture, 2 the beam
@@ -1243,7 +1256,7 @@ namespace coa
 		// (Noah, Dec 18: a blade poison's cast - his picks "Hand passes over the blade", "Posed in code") the free hand sweeps over the
 		// sickle from its guard to its tip in about 0.6 s; while it does, CoatSweepAt gives the point on the blade under the hand
 		void  CoatSweep(bool a_sickleLeft);
-		void  PoseCoatSweep(RE::PlayerCharacter* a_player, float a_delta);
+		void  TickCoatSweep(RE::PlayerCharacter* a_player, float a_delta);
 		float CoatSweepDone();                      // 0..1 along the blade, or -1 when no sweep is on
 		bool  CoatSweepAt(RE::NiPoint3& a_out);     // the blade point under the hand, where it shows (first person mapped)
 		void FovPunch(float a_deg, float a_seconds);   // the view widened (+) or drawn in (-) a while, eased in and out (real seconds)

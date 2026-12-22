@@ -55,3 +55,5 @@ src/CurseTrials.inl (trial pieces), src/Eggs.cpp (egg pieces) and src/Gun.cpp (t
   cauldron_fire (cauldron), steam (quench stone), chain_strain (chain stakes), rune_hum (spell ring); pickups relic_pickup / brass_pickup;
   ice_melt / ice_shatter (the spearhead's seals), bonepillar_strike / spiritstone_strike / cauldron_ignite / quench in order, all_lit
   on the last, wrong_fizzle on a wrong one, chain_break, ring_tick / ring_complete (the Binding), spine_fall (a spine shard appearing).
+
+(Dec 21, approved 23:20) Arcane serpents (cast, flight, bite), Void Rift (cast, tear, pull loop, snap) and the Javelin's strike: made (assets/sound/v2/27_Dec21, tools/voidsounds.py), wired in src/MageFx.inl.

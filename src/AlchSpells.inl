@@ -591,8 +591,7 @@ void CoatSickle(int a_k)
 	if (a_k < 0 || a_k >= kAlchKinds) return;
 	g_coat = { a_k, AlchTier(a_k), g_alchClock + kCoatSecs };
 	if (auto* pl = RE::PlayerCharacter::GetSingleton()) Eggs::OnFlask(a_k, pl->GetPosition());   // (a coat cast at a brazier feeds it - Craft the Wand)
-	// (Noah, Dec 18: "Hand passes over the blade", "Posed in code") the free hand sweeps the poison on, guard to tip - the coat's own look
-	// waits for it (TickCoatLook) and its particles light along the blade behind the hand
+	// (Dec 21, his pick A) the hand casts it as Skyrim casts on yourself; on the release the coat runs up the blade, guard to tip
 	bool sickleLeft = false;
 	if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
 		for (bool l : { false, true }) if (auto* f = pl->GetEquippedObject(l); f && SwordClass(f) == 2) { sickleLeft = l; break; }
@@ -785,7 +784,7 @@ void TickCoatLook()
 		static float trail = 0;
 		RE::NiPoint3 at;
 		if (g_alchClock >= trail && Movement::CoatSweepAt(at)) {
-			trail = g_alchClock + 0.05f;
+			trail = g_alchClock + 0.035f;
 			Gun::QueueFx(PoisonFx(k, "coat"), at, 0.7f, 0.0f, 0.6f, false);
 		}
 		if (sw < 1.0f) k = -1;

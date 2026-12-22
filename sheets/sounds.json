@@ -17406,6 +17406,153 @@
    "atten": 0,
    "loop": false,
    "use": "(Dec 20) the intro's deep whoosh on the eyes (its chime cut away, 01:25)"
+  },
+  {
+   "id": "sx_serpent_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_serpent_cast",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\27_Dec21\\serpent_cast_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\serpent_cast_1.wav",
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\serpent_cast_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 21, approved with its clip) Arcane serpents: the cast"
+  },
+  {
+   "id": "sx_serpent_fly",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_serpent_fly",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\27_Dec21\\serpent_fly.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\serpent_fly.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 21, approved with its clip) Arcane serpents: their flight"
+  },
+  {
+   "id": "sx_serpent_bite",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_serpent_bite",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\27_Dec21\\serpent_bite_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\serpent_bite_1.wav",
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\serpent_bite_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 21, approved with its clip) Arcane serpents: a bite"
+  },
+  {
+   "id": "sx_rift_cast",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_rift_cast",
+   "verify": [],
+   "space": "2d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\27_Dec21\\rift_cast.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\rift_cast.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 21, approved with its clip) Void Rift: the shard thrown"
+  },
+  {
+   "id": "sx_rift_open",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_rift_open",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\27_Dec21\\rift_open.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\rift_open.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 21, approved with its clip) Void Rift: it tears open"
+  },
+  {
+   "id": "sx_rift_pull_loop",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_rift_pull_loop",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\27_Dec21\\rift_loop.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\rift_loop.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": true,
+   "use": "(Dec 21, approved with its clip) Void Rift: its pull"
+  },
+  {
+   "id": "sx_rift_snap",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_rift_snap",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\27_Dec21\\rift_snap.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\rift_snap.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 21, approved with its clip) Void Rift: the breath drawn in, the slam 1.0 s in"
+  },
+  {
+   "id": "sx_jav_ghost",
+   "plugin": "CurseOfAlduin.esp",
+   "localId": "auto",
+   "editorId": "COA_sx_jav_ghost",
+   "verify": [],
+   "space": "3d",
+   "cat": "sfx",
+   "file": "fx\\CurseOfAlduin\\v2\\27_Dec21\\jav_ghost_1.wav",
+   "files": [
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\jav_ghost_1.wav",
+    "fx\\CurseOfAlduin\\v2\\27_Dec21\\jav_ghost_2.wav"
+   ],
+   "shift": 0,
+   "layer": "none",
+   "atten": 0,
+   "loop": false,
+   "use": "(Dec 21, approved with its clip) the Spectral Javelin where it strikes"
   }
  ]
 }

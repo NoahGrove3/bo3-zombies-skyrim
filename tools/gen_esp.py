@@ -592,17 +592,17 @@ for key, label, text, cast, cost, elem, hand, stream, at in ALCH_SPELLS:
     struct.pack_into('<f', md, 4, 0.0)
     struct.pack_into('<I', md, 24, 0); struct.pack_into('<I', md, 32, 0); struct.pack_into('<I', md, 36, 0)
     struct.pack_into('<I', md, 64, 1); struct.pack_into('<i', md, 68, -1)   # script archetype: does nothing itself
-    struct.pack_into('<I', md, 72, fid('PROJ', 'alchstream_' + key) if stream else fid('PROJ', 'castbolt'))
+    struct.pack_into('<I', md, 72, 0)
     struct.pack_into('<I', md, 76, 0)
     struct.pack_into('<I', md, 80, cast)               # 1 fire-and-forget, 2 concentration
-    struct.pack_into('<I', md, 84, 2)                  # aimed (Dec 11: the throw and hold animations, never the self-cast)
+    struct.pack_into('<I', md, 84, 0)                  # on yourself (Dec 21, his pick: Skyrim's own self-cast - these are the blade poisons now)
     for off in (96, 100, 108, 116): struct.pack_into('<I', md, off, 0)
     struct.pack_into('<I', md, 92, fid('ARTO', 'alch_' + key) if hand else 0)   # its hand's look (Skyrim's own spell art; none for Deathbell - its puff is ours)
     _mdob = struct.pack('<I', fid('STAT', f'sm_alchemist_{key}_1')) if ('STAT', f'sm_alchemist_{key}_1') in IDS else tsub('mgef_firebolt', 'MDOB')
     recs['MGEF'].append(record('MGEF', fid('MGEF', 'alch_' + key), [
         sub('EDID', z('COA_Alch_' + key)), sub('FULL', z(label)), sub('MDOB', _mdob), sub('DATA', bytes(md)), sub('DNAM', z(''))]))
     sp = bytearray(tsub('spel_firebolt', 'SPIT'))
-    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 2, 0.35 if cast == 1 else 0.0, 0.0, 0)
+    struct.pack_into('<IIIfIIffI', sp, 0, cost, 0x1, 0, 0.0, cast, 0, 0.35 if cast == 1 else 0.0, 0.0, 0)
     recs['SPEL'].append(record('SPEL', fid('SPEL', 'alch_' + key), [
         sub('EDID', z('COA_Alch_' + key)), sub('OBND', tsub('spel_firebolt', 'OBND')), sub('FULL', z(label)),
         sub('MDOB', _mdob), sub('ETYP', tsub('spel_firebolt', 'ETYP')), sub('DESC', z(text)),
@@ -2030,12 +2030,13 @@ for name, hx in T['weap_draugr_gs']['subs']:
     elif name == 'DATA': b = bytearray(struct.pack('<IfH', 5000, 16.0, 38))
     ws.append(sub(name, bytes(b)))
 recs['WEAP'].append(record('WEAP', fid('WEAP', 'fang'), ws))
-for key, col, radius in (('rel_blue', '5AA8FF', 620), ('rel_warm', 'FFD9A0', 1100), ('rel_relic', '6AB8FF', 700), ('lantern', 'FF9A4A', 700), ('tablet_lamp', 'FFEBD2', 240)):  # (Noah: the Tablet "needs more lighting so you can see what you roll")  # (Noah, 2026-11-11: the Light Orb "radius to 10 meters around the player and make it slightly dimmer")  # (Noah: "a soft, warm light that makes everywhere around me visible, but not blindingly bright, within 15 meters")
+for key, col, radius in (('rel_blue', '5AA8FF', 620), ('rel_warm', 'FFD9A0', 1100), ('rel_relic', '6AB8FF', 700), ('lantern', 'FF9A4A', 700), ('tablet_lamp', 'FFEBD2', 240),
+                         ('fx_arcane', '6E90FF', 520), ('fx_void', '9A4CFF', 680), ('fx_ghost', '7CD0F4', 720)):  # (Noah: the Tablet "needs more lighting so you can see what you roll")  # (Noah, 2026-11-11: the Light Orb "radius to 10 meters around the player and make it slightly dimmer")  # (Noah: "a soft, warm light that makes everywhere around me visible, but not blindingly bright, within 15 meters")
     data = bytearray(tsub('ligh', 'DATA')); c = int(col, 16)
     struct.pack_into('<I', data, 4, radius); struct.pack_into('<BBBB', data, 8, c >> 16, (c >> 8) & 255, c & 255, 0)
     # (the Light Orb: a steady light, no flicker. Its omnidirectional shadows (0x1000, added with the orb) went with the crash
     # that came after a while in a lamp-heavy interior (Dragonsreach, three times): a plain dynamic light, as the belt lantern's was)
-    if key in ('lantern', 'tablet_lamp'): struct.pack_into('<I', data, 12, 0x1)
+    if key in ('lantern', 'tablet_lamp', 'fx_arcane', 'fx_void', 'fx_ghost'): struct.pack_into('<I', data, 12, 0x1)
     recs['LIGH'].append(record('LIGH', fid('LIGH', key), [sub('EDID', z('COA_' + key)), sub('OBND', tsub('ligh', 'OBND')), sub('DATA', bytes(data)), sub('FNAM', struct.pack('<f', 1.2 if key == 'lantern' else 0.65 if key == 'tablet_lamp' else 1.0))]))  # (soft: a warm fill, not a glare)
 
 # (Noah: "the belt lantern should be an equipable item like the book for battle mage classes - when unequipped it shouldn't

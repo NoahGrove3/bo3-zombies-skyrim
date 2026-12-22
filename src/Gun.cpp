@@ -2315,7 +2315,7 @@ namespace coa
 					Movement::SwingBody(a_this);
 					Classes::PoseWand(a_this);
 					Movement::PoseMoves(a_this);
-					Movement::PoseCoatSweep(a_this, a_delta);
+					Movement::TickCoatSweep(a_this, a_delta);
 				} catch (...) {
 				}
 			}
@@ -2744,8 +2744,9 @@ namespace coa
 		// Bane's "white arc aligning with the blade swing angle") a crescent flying out from a swing: placed in the world each
 		// frame (tools/arcfx.py's models, hung on your body's root), turned to the angle the blade swept, cutting through every
 		// one of the dead it passes - each once - then fading at the end of its run
-		struct LiveSlash { WorldFx fx; Gun::SlashSpec s; RE::NiPoint3 at; float gone = 0, wait = 0.08f, trailNext = 0; std::unordered_set<RE::FormID> hit; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; };
+		struct LiveSlash { WorldFx fx; Gun::SlashSpec s; RE::NiPoint3 at; float gone = 0, wait = 0.08f, trailNext = 0; std::unordered_set<RE::FormID> hit; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; std::deque<RE::NiPoint3> path; };
 		std::vector<LiveSlash> g_slashes;
+		void SerpentPose(LiveSlash& l);   // (src/MageFx.inl)
 		RE::NiMatrix3 RotY(float a)
 		{
 			RE::NiMatrix3 m;
@@ -2923,7 +2924,9 @@ namespace coa
 				l.at = to;
 				l.gone += broke ? l.s.range + 1 : step;
 				const float f = std::min(1.0f, l.gone / std::max(1.0f, l.s.range));
-				l.fx.Place(l.at, SlashTurn(l), l.s.scale * grow * (1.0f + l.s.farGrow * l.gone / 1000.0f));
+				l.s.roll += l.s.spin * a_delta;
+				if (l.s.segs > 0) SerpentPose(l);
+				else l.fx.Place(l.at, SlashTurn(l), l.s.scale * grow * (1.0f + l.s.farGrow * l.gone / 1000.0f));
 				const float fade = f > 0.72f ? std::max(0.0f, 1.0f - (f - 0.72f) / 0.28f) : 1.0f;
 				// (Noah, Dec 9: "Remake the trail effect on the slash to look more realistic instead of leaving green dots behind it" -
 				// his pick the Streak ribbon, short) lengths of one unbroken streak laid along its path, turned and rolled as the
@@ -2974,7 +2977,7 @@ namespace coa
 				if (stopped) broke = true, l.gone = l.s.range + 1.0f;
 				if (!broke && l.s.onBurst && l.gone > l.s.range) broke = true;   // (one that bursts: at the end of its flight too)
 				if (broke && l.s.onBurst) l.s.onBurst(l.at);
-				if (broke) {   // its shatter where it struck: a burst of its own colour
+				if (broke && l.s.shatter > 0.0f) {   // its shatter where it struck: a burst of its own colour
 					static const std::unordered_map<std::string_view, int> kElem{ { "purple", 9 }, { "void", 9 }, { "carian", 1 }, { "white", 4 }, { "red", 0 }, { "fire", 0 }, { "frost", 1 },
 						{ "shock", 2 }, { "sun", 4 }, { "blood", 5 }, { "arcane", 5 }, { "gold", 8 }, { "bane", 3 } };
 					int el = 4;
@@ -4038,7 +4041,7 @@ namespace coa
 		// (Dec 4, the play-test: the moves' 3D effects never showed - "most of them are invisible" - a model of ours made only of effect
 		// shapes, placed as a reference, the game never drew; hung on the cell's own scene it draws) our own models hang on the scene
 		// (own), each with its own copy of its materials so two of them fade apart; Skyrim's and the effects map's stand-ins stay placed
-		struct GrowFx { WorldFx fx; Spellcraft::Fx own; RE::NiPoint3 at; float yaw, s0, s1, grow, life, fadeFrom, t = 0; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; bool turned = false; RE::NiMatrix3 mat; float light0 = 1.0f; float rise = 0.0f, depth = 0.0f; };
+		struct GrowFx { WorldFx fx; Spellcraft::Fx own; RE::NiPoint3 at; float yaw, s0, s1, grow, life, fadeFrom, t = 0; std::unordered_map<RE::BSEffectShaderMaterial*, float> base; bool turned = false; RE::NiMatrix3 mat; float light0 = 1.0f; float rise = 0.0f, depth = 0.0f; float shrink = 0.0f; };   // (shrink: drawn in to nothing over its last seconds)
 		RE::NiNode* SceneFor(const RE::NiPoint3&)
 		{
 			auto* p = RE::PlayerCharacter::GetSingleton();
@@ -4205,6 +4208,8 @@ namespace coa
 						}
 					return RE::BSVisit::BSVisitControl::kContinue;
 				}); };
+				const float cl = r.shrink > 0.0f ? std::clamp((r.t - (r.life - r.shrink)) / r.shrink, 0.0f, 1.0f) : 0.0f;
+				const float size = (r.s0 + (r.s1 - r.s0) * e) * (1.0f - 0.98f * cl * cl);
 				// (GrowSink: driven up out of the ground over `rise`, held, drawn back down over its last 0.3 s)
 				RE::NiPoint3 at = r.at;
 				if (r.depth > 0.0f) {
@@ -4214,11 +4219,11 @@ namespace coa
 				}
 				if (r.own.obj) {
 					if (!r.own.obj->parent) { r.t = r.life + 1.0f; continue; }   // (its cell let go of it)
-					r.own.Place(at, turn, r.s0 + (r.s1 - r.s0) * e);
+					r.own.Place(at, turn, size);
 					fade(r.own.obj.get());
 					continue;
 				}
-				r.fx.Place(at, turn, r.s0 + (r.s1 - r.s0) * e);
+				r.fx.Place(at, turn, size);
 				r.fx.Each(fade);
 			}
 			for (auto& r : g_grows) if (r.t > r.life) r.fx.Detach(), r.own.Detach();
@@ -4292,10 +4297,14 @@ namespace coa
 			bool  follow = false, push = false;   // (on you the whole while; the dead thrown out, not drawn in)
 			float roam = 0.0f;                    // (roaming toward the nearest of the dead at this speed; never through what stands in its way)
 			bool  still = false;                  // (unturned: a rift hanging in the air)
+			bool  tear = false;                   // (the Void Rift's own look)
+			std::uint64_t hum = 0;                // (its pull's sound)
 			float pullR = 0.0f;
 			std::unordered_map<RE::FormID, float> thrown;   // (push: when each was last thrown)
 		};
 		std::vector<Cyclone> g_cyclones;
+		bool NearBody(const RE::NiPoint3& a_at, float a_r);
+#include "MageFx.inl"
 		void FireCyclone(const RE::NiPoint3& a_from, const RE::NiPoint3& a_fwd, float a_dist, float a_life, float a_share,
 			std::function<void(RE::Actor*)> a_touch, std::function<void(const RE::NiPoint3&)> a_burst)
 		{
@@ -4314,7 +4323,13 @@ namespace coa
 			}
 			c.size = std::max(0.1f, a_s.size), c.fec = a_s.fec, c.dragons = a_s.dragons, c.noPull = a_s.noPull || a_s.push;
 			c.follow = a_s.follow, c.push = a_s.push;
-			c.roam = a_s.roam, c.still = a_s.still, c.pullR = a_s.pullR;
+			c.roam = a_s.roam, c.still = a_s.still, c.pullR = a_s.pullR, c.tear = a_s.tear;
+			if (c.tear && c.fx.ok) {
+				static std::uint64_t n = 0;
+				c.hum = 0x52494654000ull + (n++ & 0xFF);
+				RiftOpen(c.from, c.size, c.life);
+				Audio::LoopAt(c.hum, gen::Sound::sx_rift_pull_loop, c.from + RE::NiPoint3{ 0, 0, 100.0f }, 0.62f);
+			}
 			if (c.fx.ok) g_cyclones.push_back(std::move(c));
 			else logger::warn("cyclone: {} has no look", a_s.model);
 		}
@@ -4388,8 +4403,11 @@ namespace coa
 					}
 				} else c.at = c.from + c.fwd * (c.dist * go);
 				if (c.follow) if (auto* pl = RE::PlayerCharacter::GetSingleton()) c.at = pl->GetPosition();
-				if (float land = 0; RE::TES::GetSingleton()->GetLandHeight(c.at, land) && std::abs(land - c.at.z) < 160.0f) c.at.z = land;
-				if (world) {
+				if (float land = 0; !c.tear && RE::TES::GetSingleton()->GetLandHeight(c.at, land) && std::abs(land - c.at.z) < 160.0f) c.at.z = land;
+				if (c.tear) {
+					if (world) RiftLook(c.fx, c.at, c.t, c.life, c.size);
+					if (c.hum && c.t > c.life - 0.25f) Audio::LoopStop(c.hum, 200), c.hum = 0;
+				} else if (world) {
 					RE::NiMatrix3 spin;
 					spin.SetEulerAnglesXYZ(0, 0, c.still ? 0.0f : c.t * 9.0f);
 					const float grow = std::min(1.0f, c.t / 0.25f) * (f > 0.9f ? 1.0f + (f - 0.9f) * 3.0f : 1.0f);   // (swelling as it's about to burst)
@@ -4466,7 +4484,7 @@ namespace coa
 				}
 				if (c.t >= c.life) burst.push_back({ c.burst, c.at });
 			}
-			for (auto& c : g_cyclones) if (c.t >= c.life) c.fx.Detach();
+			for (auto& c : g_cyclones) if (c.t >= c.life) { c.fx.Detach(); if (c.hum) Audio::LoopStop(c.hum, 150); }
 			std::erase_if(g_cyclones, [](const Cyclone& c) { return c.t >= c.life; });
 			for (auto& [fn, at] : burst) if (fn) fn(at);
 		}
@@ -5819,6 +5837,7 @@ namespace coa
 			TickPsysFx(a_delta);
 			TickLobs(a_delta);
 			TickGrows(a_delta);
+			TickLights(a_delta), TickStones(a_delta);
 			TickOrbits(a_delta);
 			TickCyclones(a_delta);
 			TickLightOrb(a_delta);

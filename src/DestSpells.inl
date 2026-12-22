@@ -111,33 +111,38 @@ void ArcaneMissiles(int a_t, float a_mult, float a_reach)
 		const float k = static_cast<float>(i) - (n - 1) * 0.5f;
 		RE::NiPoint3 side{ dir.y, -dir.x, 0.0f };
 		if (side.Length() > 1e-3f) side.Unitize();
-		const RE::NiPoint3 at = from + side * (k * 22.0f) + RE::NiPoint3{ 0, 0, (i % 2 ? 9.0f : -9.0f) };
+		const RE::NiPoint3 at = from + side * (k * 16.0f) + RE::NiPoint3{ 0, 0, (i % 2 ? 7.0f : -7.0f) };
 		Gun::SlashSpec sl;
-		sl.model = DestFx("arcane_missile");
+		// (Noah, Dec 21, 23:20, approved as they are) the Arcane serpents: src/MageFx.inl
+		sl.model = "CurseOfAlduin\\fx\\arcane_serpent.nif", sl.segs = 14, sl.segGap = 15.0f, sl.phase = static_cast<float>(i) * 2.4f, sl.keepRoll = true, sl.shatter = 0.0f;
 		sl.from = at, sl.dir = dir, sl.keepFrom = true;
-		sl.speed = 900.0f, sl.range = 3000.0f, sl.radius = 50.0f, sl.scale = 1.0f;   // (Dec 11: slower, to be seen)
-		sl.turn = 10.0f, sl.seekAfter = 280.0f;
+		sl.speed = 1150.0f, sl.range = 3000.0f, sl.radius = 50.0f, sl.scale = 1.0f;
+		sl.turn = 13.0f, sl.seekAfter = 230.0f;
 		if (tgt) sl.seek = tgt->GetHandle();
 		sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
-		sl.shatterFx = DestFx("arcane_hit");
-		sl.onHit = [a_t, a_mult](RE::Actor* a, bool) {
+		auto bitten = std::make_shared<bool>(false);
+		sl.onBurst = [bitten](const RE::NiPoint3& at) { if (!*bitten) Gun::SerpentBite(at, false); };   // (on a wall, or at the end of its flight; on one of the dead onHit has it)
+		sl.onHit = [a_t, a_mult, bitten](RE::Actor* a, bool) {
+			*bitten = true;
 			if (!a || a->IsDead()) return;
-			{ const RE::NiPoint3 at = Gun::FoeCentre(a); Gun::Sfx(gen::Sound::sx_imp_arcane, &at, 0.7f, 0.12f); }   // (Dec 15)
+			const RE::NiPoint3 mid = Gun::FoeCentre(a);
+			Gun::SerpentBite(mid, true);
+			Gun::Knock(a, 0.6f);   // (as the clip: each bite knocks it back)
 			DestHurt(a, 0.28f * AlchPow(a_t) * a_mult);
 			LayWeak(a, 4.0f);   // (Dec 20, his pick: Arcane Missiles - Weakened 4 s)
 			if (a_t >= 3 && a->IsDead())   // (Legendary, his pick: each kill gives a little magicka back)
 				if (auto* pp = RE::PlayerCharacter::GetSingleton()) pp->AsActorValueOwner()->RestoreActorValue(RE::ActorValue::kMagicka, 5.0f);
 		};
-		Tasks::Later(0.04f * static_cast<float>(i), [sl]() { Gun::Slash(sl); });
+		Tasks::Later(0.035f * static_cast<float>(i), [sl]() { Gun::Slash(sl); });
 	}
-	Gun::BlastSound("shockmass", from, 0.4f);
+	Gun::SerpentCast(from, dir);
 }
 void VoidRift(int a_t, float a_mult, float a_reach)
 {
 	// a bolt of the void to where you aim; there a rift opens, drags the dead within 4 m in (8 m at Legendary) for 3 s (5 s), then
 	// implodes
 	Gun::SlashSpec sl;
-	sl.model = DestFx("void_bolt");
+	sl.model = "CurseOfAlduin\\fx\\rift_shard.nif", sl.spin = 9.0f, sl.keepRoll = true, sl.shatter = 0.0f;   // (Dec 21: a sliver of the void, its edges burning)
 	sl.from = AlchFrom(), sl.dir = AlchDir(2000.0f), sl.keepFrom = true;
 	sl.speed = 1000.0f, sl.range = 2000.0f, sl.radius = 45.0f, sl.scale = 1.0f;   // (Dec 11: slower, to be seen)
 	sl.bolt = true, sl.stopOnHit = true, sl.throughWorld = false, sl.damage = 0.0f, sl.share = 0.0f;
@@ -149,20 +154,21 @@ void VoidRift(int a_t, float a_mult, float a_reach)
 		static auto openUntil = std::chrono::steady_clock::time_point{};
 		const auto now = std::chrono::steady_clock::now();
 		if (now < openUntil) {
-			Gun::QueueFx(DestFx("void_implode"), a_at + RE::NiPoint3{ 0, 0, 40.0f }, 0.5f, 0.0f, 1.0f, false);
+			Gun::RiftFizzle(a_at);
 			for (auto* f : NearFoes(a_at, 160.0f, 8)) { DestHurt(f, 0.25f * AlchPow(a_t) * a_mult); LayShadow(f, a_t); }
 			return;
 		}
 		openUntil = now + std::chrono::milliseconds(static_cast<int>((legend ? 5.0f : 3.0f) * 1000.0f) + 300);
 		Gun::CycloneSpec cs;
-		cs.model = DestFx("void_rift");
-		cs.from = a_at + RE::NiPoint3{ 0, 0, 20.0f }, cs.fwd = { 0, 1, 0 }, cs.dist = 0.0f, cs.life = legend ? 5.0f : 3.0f;
+		cs.model = "CurseOfAlduin\\fx\\rift_tear.nif", cs.tear = true;   // (Dec 21, approved: torn reality, black and violet - src/MageFx.inl)
+		RE::NiPoint3 foot;
+		Gun::GroundUnder(a_at, 260.0f, foot);
+		cs.from = foot, cs.fwd = { 0, 1, 0 }, cs.dist = 0.0f, cs.life = legend ? 5.0f : 3.0f;
 		cs.share = 0.03f * AlchPow(a_t) * a_mult;
-		cs.size = size * a_reach, cs.fec = -1, cs.still = true, cs.pullR = 280.0f * size * a_reach;
+		cs.size = legend ? 1.4f : 1.0f, cs.fec = -1, cs.still = true, cs.pullR = 280.0f * size * a_reach;
 		cs.burst = [a_t, a_mult, size, a_reach](const RE::NiPoint3& a_b) {
-			Gun::QueueFx(DestFx("void_implode"), a_b + RE::NiPoint3{ 0, 0, 60.0f }, size, 0.0f, 1.2f, false);
-			Gun::BlastSound("shockmass", a_b, 0.9f);
 			for (auto* f : NearFoes(a_b, 220.0f * size * a_reach, 24)) { DestHurt(f, 0.6f * AlchPow(a_t) * a_mult); LayShadow(f, a_t); }   // (Dec 20, his pick: Void Rift lays the Shadowflame 4 s)
+			Gun::RiftBlast(a_b, size > 1.5f ? 1.4f : 1.0f, 240.0f * size * a_reach);   // (after the harm: only those still standing are thrown)
 			logger::info("destruction: Void Rift implodes (tier {})", a_t);
 		};
 		Gun::ElemCyclone(std::move(cs));
@@ -182,8 +188,8 @@ void DestLoose(int a_k, bool a_dual)
 	switch (a_k) {   // (Dec 15) each cast its own sound
 	case kFireball: Gun::Sfx(gen::Sound::sx_fireball_cast, nullptr, 0.8f); break;
 	case kIceLance: Gun::Sfx(gen::Sound::sx_icelance_cast, nullptr, 0.8f); break;
-	case kArcaneMissiles: Gun::Sfx(gen::Sound::sx_arcanemissiles_cast, nullptr, 0.7f); break;
-	case kVoidRift: Gun::Sfx(gen::Sound::sx_voidrift_cast, nullptr, 0.8f); break;
+	case kArcaneMissiles: break;   // (its own: Gun::SerpentCast)
+	case kVoidRift: Gun::Sfx(gen::Sound::sx_rift_cast, nullptr, 0.9f); break;
 	default: break;
 	}
 	switch (a_k) {
@@ -420,7 +426,7 @@ void TickDestSpells(float a_delta)
 {
 	DestPatch();
 	DestRetire(a_delta);
-	// (Noah, Dec 14, D4: "Void Rift: hand effect light blue") the hand holding Void Rift: its spell art laid on our pale ice-blue ramp
+	// (Noah, Dec 14, D4: "Void Rift: hand effect light blue") the hand holding Void Rift: its spell art laid on our violet ramp (Dec 21: black and violet)
 	if (static float every = 0; (every -= a_delta) <= 0) {
 		every = 0.1f;
 		auto* p = RE::PlayerCharacter::GetSingleton();
@@ -428,7 +434,7 @@ void TickDestSpells(float a_delta)
 		if (p && vr) for (int h = 0; h < 2; ++h) {
 			if (p->GetEquippedObject(h == 0) != vr) continue;
 			for (bool first : { false, true }) if (auto* root = p->Get3D(first)) {
-				if (auto* node = root->GetObjectByName(h == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) Gun::TintPal(node, "textures\\CurseOfAlduin\\fx\\pal_iceblue.dds", false);
+				if (auto* node = root->GetObjectByName(h == 0 ? "NPC L MagicNode [LMag]" : "NPC R MagicNode [RMag]")) Gun::TintPal(node, "textures\\CurseOfAlduin\\fx\\pal_purple.dds", false);
 			}
 		}
 	}

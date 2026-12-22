@@ -867,5 +867,15 @@
 "assets/sound/v2/25_Dec19/sx_soul_in_1.wav": "d6db34c0660dac2b5f6fc5b259c54f8828a5cf8d5ef189570574cb7664216377",
 "assets/sound/v2/26_Dec20/intro_dust_1.wav": "1c419cf205ae9341228e2ca5471b244aae9186423c2cd7e2c55e424a21f57002",
 "assets/sound/v2/26_Dec20/intro_music_1.wav": "7f33b1cfb79143b8d3933e4594b4f11f4e0b9aead3f259f9ae60bb8c4180f5b7",
-"assets/sound/v2/26_Dec20/intro_runes_1.wav": "99ddfa97e7fc7249d182bc95a99acca1cf485503aa4f7f77def46a3fbe346091"
+"assets/sound/v2/26_Dec20/intro_runes_1.wav": "99ddfa97e7fc7249d182bc95a99acca1cf485503aa4f7f77def46a3fbe346091",
+"assets/sound/v2/27_Dec21/jav_ghost_1.wav": "cc01cf80cf2ae0dd4e7df266194eeaee99c2ff8be30a96b5ee19d369b40aa9d4",
+"assets/sound/v2/27_Dec21/jav_ghost_2.wav": "0edcd8fa36b8468077746e3fc17bfe31e9bb8b1f60aabfde7278d96e6125e9a8",
+"assets/sound/v2/27_Dec21/rift_cast.wav": "bdc269dc6094cec3917d8284e4413972ff0b41e405033fa37dca2f67aa0e92ad",
+"assets/sound/v2/27_Dec21/rift_open.wav": "c717ddc608bca8f31fefbfdd736d604c51f4567baeb12545b42ed9bf0f9c3b59",
+"assets/sound/v2/27_Dec21/rift_snap.wav": "825cf2a2b1b458b28482f081311a99380a68d609299ec76fe3d9cde787e24196",
+"assets/sound/v2/27_Dec21/serpent_bite_1.wav": "372eda6fc5caba3e65891d6093ae4f513ff517af9f39b0e2924e8bbf96dce9b5",
+"assets/sound/v2/27_Dec21/serpent_bite_2.wav": "0fefc250f9c47578eb74fab85fd2cd541af89c02f3b50f9ea4e845501563d305",
+"assets/sound/v2/27_Dec21/serpent_cast_1.wav": "723c9ee7fb809135242a14579fe50c95c2793c43b9a79ce36d8c903d28d40fdb",
+"assets/sound/v2/27_Dec21/serpent_cast_2.wav": "540166faf50778e4736c89493ef30115e46b4379f61273e33bc662606e0ad192",
+"assets/sound/v2/27_Dec21/serpent_fly.wav": "f10395c4b3c6cc0ea288488275e6021afe1565945cd1e4cccb11ce5aeae44d3a"
 }

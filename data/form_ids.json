@@ -3065,6 +3065,17 @@
   "SNDR:intro_music": "0x76c",
   "SNDR:intro_dust": "0x76d",
   "SNDR:intro_whoosh": "0x76e",
-  "EFSH:goldburn": "0x76f"
+  "EFSH:goldburn": "0x76f",
+  "SNDR:sx_serpent_cast": "0x770",
+  "SNDR:sx_serpent_fly": "0x771",
+  "SNDR:sx_serpent_bite": "0x772",
+  "SNDR:sx_rift_cast": "0x773",
+  "SNDR:sx_rift_open": "0x774",
+  "SNDR:sx_rift_pull_loop": "0x775",
+  "SNDR:sx_rift_snap": "0x776",
+  "SNDR:sx_jav_ghost": "0x777",
+  "LIGH:fx_arcane": "0x778",
+  "LIGH:fx_void": "0x779",
+  "LIGH:fx_ghost": "0x77a"
  }
 }
