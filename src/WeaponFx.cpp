@@ -478,7 +478,6 @@ namespace coa::WeaponFx
 		};
 		Pool g_pool[kKinds];
 		struct Emitters { RE::NiAVObject* host = nullptr; std::vector<RE::NiAVObject*> edge, hot; float owed[4]{}; };
-		float g_wakeOwed[2]{};
 		Emitters g_em[2];   // [hand]
 		std::uint32_t g_rng = 0x1214u;
 		float Rand() { g_rng ^= g_rng << 13, g_rng ^= g_rng >> 17, g_rng ^= g_rng << 5; return (g_rng & 0xFFFFFF) / float(0x1000000); }
@@ -563,8 +562,6 @@ namespace coa::WeaponFx
 		constexpr Style kSpark{ 0, 0, 0, 0, 0, 0.35f, 0.7f, 1.6f, 0.4f, 0, 0, 0, -500.0f, 2.8f, 0, 1.0f, 2.6f, { 1.0f, 1.0f, 1.0f }, { 0.35f, 0.65f, 1.0f } };
 		constexpr Style kWisp{ 3, 0, 0, 0, 0, 0.9f, 1.5f, 10.0f, 2.6f, 0, 0, 0, 30.0f, 1.4f, 20.0f, 0.32f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } };
 		constexpr Style kGlint{ 5, 0, 0, 0, 0, 0.14f, 0.16f, 70.0f, 1.0f, 0, 0, 0, 0, 0, 0, 1.0f, 3.0f, { 0.85f, 0.95f, 1.0f }, { 0.4f, 0.7f, 1.0f } };
-		constexpr Style kWakeMote{ 0, 0, 0, 0, 0, 0.3f, 0.6f, 0.8f, 0.4f, 0, 0, 0, 0, 3.0f, 60.0f, 0.9f, 2.2f, { 0.92f, 0.98f, 1.0f }, { 0.3f, 0.6f, 1.0f } };
-		constexpr Style kWakeMist{ 3, 0, 0, 0, 0, 0.35f, 0.6f, 3.0f, 2.2f, 0, 0, 0, 10.0f, 2.0f, 15.0f, 0.28f, 1.0f, { 0.6f, 0.85f, 1.0f }, { 0.2f, 0.35f, 0.6f } };
 		// (Dec 15, Alduin's Bane - World-Eater) the breath: tongues of Skyrim's fire poured out and swelling, embers flung with them; the
 		// slash: a running crescent of flame and embers shed behind it
 		constexpr Style kBreathFlame{ 1, 0, 0, 0, 0, 0.32f, 0.55f, 9.0f, 0.55f, 0, 0, 0, 60.0f, 1.6f, 40.0f, 0.85f, 1.4f, { 1, 1, 1 }, { 1, 1, 1 } };
@@ -1137,19 +1134,30 @@ namespace coa::WeaponFx
 		while (g_slashOwed[0] >= 1.0f) g_slashOwed[0] -= 1.0f, BirthAt(kSlashFlame, onArc(), a_dir * 300.0f);
 		while (g_slashOwed[1] >= 1.0f) g_slashOwed[1] -= 1.0f, BirthAt(kSlashEmber, onArc(), a_dir * 500.0f + RE::NiPoint3{ Rand(-60.0f, 60.0f), Rand(-60.0f, 60.0f), Rand(0.0f, 80.0f) });
 	}
-	// its wake in flight: fine pale motes and a thin ghost streak shed behind it, drifting off where it passed
+	// (Noah, Dec 21, 20:52: "come up with something that you think makes the most sense and looks the best") the Spectral Javelin's wake: every
+	// 1.5 m it leaves its own pale ghost hanging where it passed, gone in a third of a second (fx/javelin_ghost.nif), and a scatter of the fine
+	// cyan and gold stars it sheds (fx/javelin_wake.nif) - real systems of ours in place of the cards that never drew (tools/magelook.py)
 	void Wake(const RE::NiPoint3& a_at, const RE::NiPoint3& a_v, float a_dt)
 	{
-		g_wakeOwed[0] += 140.0f * a_dt, g_wakeOwed[1] += 45.0f * a_dt;
-		const RE::NiPoint3 back = a_v * -0.04f;
-		while (g_wakeOwed[0] >= 1.0f) {
-			g_wakeOwed[0] -= 1.0f;
-			BirthAt(kWakeMote, a_at + back * Rand(0.0f, 1.0f) + RE::NiPoint3{ Rand(-3.0f, 3.0f), Rand(-3.0f, 3.0f), Rand(-3.0f, 3.0f) }, a_v * 0.05f + RE::NiPoint3{ Rand(-40.0f, 40.0f), Rand(-40.0f, 40.0f), Rand(-20.0f, 40.0f) });
-		}
-		while (g_wakeOwed[1] >= 1.0f) {
-			g_wakeOwed[1] -= 1.0f;
-			BirthAt(kWakeMist, a_at + back * Rand(0.0f, 1.0f), a_v * 0.03f);
-		}
+		(void)a_dt;
+		static RE::NiPoint3 last{};
+		static int n = 0;
+		const float gone = a_at.GetDistance(last);
+		if (gone < 105.0f || a_v.Length() < 1.0f) return;
+		last = a_at;
+		if (gone > 1500.0f) { n = 0; return; }   // (a new throw: nothing left in your own hand)
+		RE::NiPoint3 y = a_v;
+		y.Unitize();
+		RE::NiPoint3 x = std::abs(y.z) < 0.98f ? y.Cross(RE::NiPoint3{ 0, 0, 1 }) : RE::NiPoint3{ 1, 0, 0 };
+		x.Unitize();
+		const RE::NiPoint3 z = x.Cross(y);
+		RE::NiMatrix3 m;
+		m.entry[0][0] = x.x, m.entry[0][1] = y.x, m.entry[0][2] = z.x;
+		m.entry[1][0] = x.y, m.entry[1][1] = y.y, m.entry[1][2] = z.y;
+		m.entry[2][0] = x.z, m.entry[2][1] = y.z, m.entry[2][2] = z.z;
+		const RE::NiPoint3 back = a_at - y * 60.0f;
+		Gun::GrowTurned("CurseOfAlduin\\fx\\javelin_ghost.nif", back, m, 1.0f, 0.33f, 0.8f);
+		if (n++ % 2 == 0) Gun::PsysFxAt("CurseOfAlduin\\fx\\javelin_wake.nif", back, 1.0f, 0.0f, 1.2f, y);
 	}
 	void Pulse() { g_pulseAt = std::chrono::steady_clock::now(); }
 	// (Noah, Nov 29: "give it a skyrim magic model like when viewing the fire bolt spell in the base Skyrim UI ... This model animation

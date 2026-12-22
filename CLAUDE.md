@@ -1463,6 +1463,15 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   steps looks as the sickle and scythe. And show me what that would look like in a preview." The Spectral Javelin: "I'm not sure. Can you just come up
   with something that you think makes the most sense and looks the best?" (my design, previewed for his Keep). "For Fireball and Ice Lance, use the
   Skyrim spells for that, as well as Chain Lightning. Arcane Missiles and Void Rift are the other changes that we have to make for the spells."
+  Built (tools/wandmodel.py, javelinmodel.py, magelook.py; previews tools/magepreview.py; waiting on his Keep, nothing installed): the
+  Carian Wand's model made again from his picture first (the old one's shaft dented, its crystal lopsided, the four silver claws missing), then
+  the tiers: Wand_glow (stars, moons, constellations) and Wand_gem_glow (the crystal's cracks) pulsing blue, PSYS_t2_* mist and motes,
+  Wand_edge_et3 / Wand_claw_et3 the crystal's cut edges and claw tips. The Spectral Javelin, my design: a spear out of the night sky - its
+  paint made clean (the picture's light had been painted into the gold), every rune cut new and lit cyan, the dark windows in the blade full of
+  stars drifting to the point, fine cyan and gold stars off the edge; thrown, it leaves its pale ghost and stars behind it (javelin_ghost,
+  javelin_wake; WeaponFx::Wake - the old wake's cards never drew); its burst his Dec 20 one, unchanged. Fireball's hand now Skyrim's own
+  (magic\fireball01handeffects.nif); its bolt and burst, Ice Lance and Chain Lightning were Skyrim's already. Arcane Missiles and Void
+  Rift: asked.
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
