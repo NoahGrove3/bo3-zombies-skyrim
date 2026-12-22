@@ -128,6 +128,9 @@ int main(int argc, char** argv)
 				ls->emissiveColor = s.emit, ls->emissiveMultiple = s.emitMult;
 			}
 		}
+		if (s.alpha == "test") {   // (cut-out cloth: a hard edge from the texture's alpha)
+			auto a = std::make_unique<NiAlphaProperty>(); a->flags = 0x12EC; a->threshold = 118; nif.AssignAlphaProperty(sh, std::move(a));
+		}
 		if (s.alpha == "add") {
 			auto a = std::make_unique<NiAlphaProperty>();
 			a->flags = 0x000D;
