@@ -1524,7 +1524,10 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   picture-built weapon is made from here. Nothing of the class is in the plugin yet.
   The sword's moves (tools/doommoves.py, sounds tools/doomsounds.py, assets/sound/v2/28_Dec22): Afterimage (the shadow sword alone repeats the cut 0.5 s later, half your
   hit), Long Cut (half a zombie's health along a 9 m line, 5 s cooldown), Doom (the 15th kill wakes the sword, lit until the next shout) - from the clips (Dec 22, 01:36)
-  "Those moves are approved". The game must match the clips. Next: the six shouts' looks, numbers and tiers, asked first.
+  "Those moves are approved". The game must match the clips.
+  The six shouts (Dec 22, 01:39, his picks): upgraded **like the other classes** (each Base to Legendary, stronger each tier, a new effect at Legendary - no three-word
+  hold), unlocked in this order: **Creeping Dark** (free), **Black Wings** (2nd city), **Raven Storm** (4th), **Nightfall** (6th), **Maw** (8th), **Shadow Twin** (9th).
+  Their numbers, Legendary effects and looks proposed to him next, not yet picked.
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.
