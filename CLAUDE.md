@@ -1441,6 +1441,12 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   its heavy Shadow Cleave **Rebuild it to match** (same wide wave, reach and damage, made of the soul cage's wisps and energy). The six
   summons: "The necromancer should use the Skyrim conjuration look and portal" - Skyrim's own conjuration hands and summon portal (this
   replaces Dec 16's dark violet reanimate hands and the portal-less rise).
+  Built (Dec 21, 0ecbb72 - tools/necrolook.py, on the game's own models; previews tools/necropreview.py): the scythe Staff_glow / Staff_edge_et3 /
+  PSYS_t2_*; the greatblade Soulcaller_glow, _cagelight, _cagesoul (soul light flowing between the ribs), PSYS_t0_*; a swing throws curling
+  ribbons (fx/soul_wisp0-2.nif, src/WeaponFx.cpp SoulWisps); Shadow Cleave's body, edge and trail from the same souls. The summons: Skyrim's
+  own portal opens first, the dead rises in it 0.6 s later (fx/soul_portal.nif, summon_hand.nif - copied from Skyrim's archive, git-ignored;
+  soul_portal had been missing from the game, so the Bonelord's portal never showed). Reels sent, waiting on his Keep/Redo; nothing seen in game
+  yet. One install pack for both classes: D:\un_tmp\alch_necro_dec21.zip (56 files, paths from Data\; replaces alch_dec21.zip).
 - **A signature ability for every class (Dec 12, 14:50):** "so far only the spellsword has a special class ability that imbues the sword
   with a spell what kind of special ability could we add to the other classes to make them unique?" His picks: Alchemist **Acid
   catalyst** (any of your spells hitting a zombie that carries the sickle's acid burn bursts the acid out to the zombies round it);
