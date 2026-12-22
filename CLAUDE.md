@@ -1519,7 +1519,9 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   the dead thrown, camera shake, a layered sound on every beat - each effect still its own idea and colour. The game must match the clips.
   In code (88173d8a, compiles; not installed or seen in game): src/MageFx.inl and its callers; the poisons a self-cast. The Doomcaller's sword built from his
   three views (tools/doomsword.py: each round part turned from the front and side outlines, relief off a depth map) with its tier looks (tools/doomlook.py,
-  its own solved smoke tools/doomsmoke.py) - previews sent, waiting on his word; nothing of the class is in the plugin yet.
+  its own solved smoke tools/doomsmoke.py) - previews sent (Dec 22, 01:08). (01:11) "It's perfect this is the level of quality I've been looking for", the tier looks
+  "look perfect. Proceed with the swords moves" - model and tiers **approved, unchanged**; doomsword.py's way (three views, turned parts, depth relief) is how every
+  picture-built weapon is made from here. Nothing of the class is in the plugin yet.
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.
