@@ -1527,7 +1527,14 @@ https://claude.ai/code/artifact/YJ7GLd5KjbFKjMisq7ijUC
   "Those moves are approved". The game must match the clips.
   The six shouts (Dec 22, 01:39, his picks): upgraded **like the other classes** (each Base to Legendary, stronger each tier, a new effect at Legendary - no three-word
   hold), unlocked in this order: **Creeping Dark** (free), **Black Wings** (2nd city), **Raven Storm** (4th), **Nightfall** (6th), **Maw** (8th), **Shadow Twin** (9th).
-  Their numbers, Legendary effects and looks proposed to him next, not yet picked.
+  Their numbers and Legendary effects (01:43, "All of the above looks good"; damage a share of a zombie's health, Base -> Legendary):
+  Creeping Dark - spikes in a line 8 -> 14 m, 50 -> 100%, 15 -> 10 s; Legendary **Impaled** (survivors pinned 3 s). Black Wings - a dash 8 -> 12 m on smoke wings, 40 -> 80% to all
+  passed, unhurt meanwhile, 12 -> 8 s; **Second flight** (again within 3 s). Raven Storm - 5 -> 10 ravens, a zombie each, 50 -> 100%, 20 -> 14 s; **The flock returns** (a raven that kills
+  dives at one more). Nightfall - hidden 5 -> 8 s, 40 -> 28 s; **From the dark** (the first hit out of hiding 4x). Maw - 3 -> 5 m wide, drags in for 4 s, swallows 4 -> 8 whole, bosses lose
+  10 -> 20%, 45 -> 32 s; **Still hungry** (as it closes a blast of bone and shadow, 50% within 6 m). Shadow Twin - your full shadow copies every swing 10 -> 15 s at half your hit, 60 -> 42 s;
+  **Twin's voice** (it copies your next shout). Rising Voice: each sword kill takes 2 s off the current shout cooldown. Doom on Nightfall doubles its time, on the Maw the number swallowed.
+  Looks: solid black bodies with cold white edges, real black smoke, cracked ground, thrown stone, each its own sounds. His reference pictures from my prompts (notes/doomcaller_prompts.md):
+  the Maw and the raven (3 views each), six Magic-menu pictures, the class picture.
 - **Coating the sickle, the cast (Dec 21, 22:55):** the arm sweep posed in code "feels clunky and not smooth" - his pick **A, Skyrim's own self-cast** with a
   one-handed weapon out (mlh/mrh_self*, as Oakflesh is cast): the free hand charges and releases, and on the release the coat lights the blade guard to tip.
   Movement::PoseCoatSweep goes.
